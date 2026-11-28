@@ -108,7 +108,8 @@ FILM_A100_FROM_GIB = 24  # a job needing more than this runs on an A100 (rates u
 # (Wan2.2-TI2V-5B, 1280x704, 121 frames). A T4 (15 GiB) is below it and is always refused.
 L4_MIN_VRAM_GIB = 22
 GPU_FALLBACKS = ("l4", "none")
-GPU_FALLBACK_DEFAULT = {"film_clips": "l4", "stills": "l4"}   # every other kind: "none" unless the spec says "l4"
+GPU_FALLBACK_DEFAULT = {"film_clips": "l4", "stills": "l4", "retouch": "l4", "music": "l4",
+                        "narration": "l4"}   # edit (NF4 came out grainy) and any other kind: "none" unless the spec says "l4"
 FILM_RES = {(1280, 704): "hd", (896, 512): "sd"}  # the shot plan's wan_res values
 # One film_clips job fits one Colab session: the notebook's own hard stop is its forecast, at most 70 minutes
 # (spec builder-check "Film animation jobs"). A longer request is split into several jobs (split_film_spec).
@@ -490,7 +491,8 @@ def min_vram_gib(spec: dict) -> int:
 def gpu_fallback(kind: str, spec: dict) -> str:
     """The job's optional top-level gpu_fallback: "l4" runs a job that prefers an A100 on an L4 (22 GiB) with the
     L4's own settings and pace when no A100 is attached; "none" keeps the hard stop. Default "l4" for film_clips
-    and stills (the model runs unchanged in 22 GiB: Wan 2.2 TI2V-5B offloaded, FLUX int8) and "none" for the rest."""
+    stills, retouch, music and narration (the model runs in 22 GiB: Wan 2.2 TI2V-5B offloaded, FLUX int8, SDXL fp16,
+    ACE-Step, Parler) and "none" for edit (its L4 path is NF4, which came out grainy)."""
     v = spec.get("gpu_fallback", GPU_FALLBACK_DEFAULT.get(kind, "none"))
     if v not in GPU_FALLBACKS:
         raise ValueError(f"gpu_fallback must be one of {', '.join(GPU_FALLBACKS)}, not {v!r}")

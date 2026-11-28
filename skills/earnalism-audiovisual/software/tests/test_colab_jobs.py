@@ -984,12 +984,20 @@ class FilmClipsTests(unittest.TestCase):
         self.assertIn("settings: fallback", printed)
         music = self.build("music", {"items": [{"key": "m", "prompt": "soft piano", "seed": 2, "duration_s": 60}],
                                      "min_vram_gib": 30})
-        self.assertIsNone(json.loads(Path(music["manifest"]).read_text())["gpu"]["fallback"])
+        self.assertEqual(json.loads(Path(music["manifest"]).read_text())["gpu"]["fallback"], "l4")
+        self.assertIn("settings: fallback", self.gpu_run(music, 23034)[1])
+        hard = self.build("music", {"items": [{"key": "m", "prompt": "soft piano", "seed": 2, "duration_s": 60}],
+                                    "min_vram_gib": 30, "gpu_fallback": "none", "job_id": "music-hard"})
         with self.assertRaises(RuntimeError):
-            self.gpu_run(music, 23034)
-        l4_music = self.build("music", {"items": [{"key": "m", "prompt": "soft piano", "seed": 2, "duration_s": 60}],
-                                        "min_vram_gib": 30, "gpu_fallback": "l4", "job_id": "music-fb"})
-        self.assertIn("settings: fallback", self.gpu_run(l4_music, 23034)[1])
+            self.gpu_run(hard, 23034)
+
+    def test_gpu_fallback_default_per_kind(self):
+        for kind in ("film_clips", "stills", "retouch", "music", "narration"):
+            self.assertEqual(colab_jobs.gpu_fallback(kind, {}), "l4", kind)
+        self.assertEqual(colab_jobs.gpu_fallback("edit", {}), "none")
+        self.assertEqual(colab_jobs.gpu_fallback("edit", {"gpu_fallback": "l4"}), "l4")
+        for kind in ("film_clips", "narration"):
+            self.assertEqual(colab_jobs.gpu_fallback(kind, {"gpu_fallback": "none"}), "none")
 
     def test_resume_notebook_rearms_the_fallback_stop_too(self):
         r = self.build("film_clips", self.spec(2, min_vram_gib=30, job_id="film-fb"))

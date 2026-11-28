@@ -88,7 +88,7 @@ sets up in 5–8 minutes. Without a measured value for every key the CLI refuses
 #### L4 fallback (spec `"gpu_fallback": "l4" | "none"`)
 
 A job that prefers an A100 (`min_vram_gib` above 24) normally runs on an L4 when Colab has no A100. The
-default is `"l4"` for `film_clips` and `stills`, and `"none"` for narration, music, retouch and edit; any
+default is `"l4"` for `film_clips`, `stills`, retouch, music and narration, and `"none"` for edit; any
 notebook kind may say `"l4"` (not `reel_clips`). The job's GPU cell reads the GPU's memory and chooses by
 it: at or above `min_vram_gib` the preferred settings, from 22 GiB (an L4 reports 22.5) up to that the L4
 settings, below 22 GiB (a T4 has 15) a refusal before any download. The run log prints
@@ -105,7 +105,7 @@ settings, below 22 GiB (a T4 has 15) a refusal before any download. The run log 
 - `stills`: the FLUX transformer loads 8-bit below 30 GiB already, at the same rate, so the fallback only
   lowers the floor.
 - `edit`: the L4 run would load the transformer NF4, which came out grainy (owner, 26 Nov), so edit keeps
-  its hard stop unless the spec says `"l4"`. Narration, music and retouch are measured on an L4 and fit.
+  its hard stop unless the spec says `"l4"`. Narration, music and retouch are measured on an L4 and fit, so they default to `"l4"`.
 
 Per-film forecast (বিচারক at the new density, about 275 shots, 25–35% animated at 1.3 takes each, so
 about 90–125 clips): **about 25–34 CU on an A100** (about 0.27 CU per HD clip), about 55–75 CU on an
