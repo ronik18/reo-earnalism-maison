@@ -143,7 +143,7 @@ class InvoiceHistoryTests(TestCase):
     def test_paid_and_refund_history_does_not_rewrite_invoice_snapshot(self):
         row=self.invoice()
         payment=Payment.objects.create(order=row.order,provider='local_test',provider_payment_id='synthetic-payment',amount_minor=100,
-            currency='INR',status='captured',captured_at=timezone.now(),verification_source='local_test',evidence_sha256='2'*64)
+            currency='INR',status='captured',captured_at=timezone.now(),verification_source='synthetic_test',evidence_sha256='2'*64)
         PaymentAllocation.objects.create(payment=payment,invoice=row,amount_minor=100)
         first=invoice_data(row);self.assertEqual(first['status'],'paid');self.assertEqual(first['paid_amount_minor'],100)
         self.assertEqual(first['refund_status'],'none');validate_schema(first,'Invoice')
@@ -198,7 +198,7 @@ class InvoiceHistoryTests(TestCase):
     def test_allocation_bounds_and_cross_owner_records_are_enforced_in_postgresql(self):
         row=self.invoice();foreign=self.invoice(self.other)
         payment=Payment.objects.create(order=row.order,provider='local_test',provider_payment_id='bounded-payment',amount_minor=100,
-            currency='INR',status='captured',captured_at=timezone.now(),verification_source='local_test',evidence_sha256='2'*64)
+            currency='INR',status='captured',captured_at=timezone.now(),verification_source='synthetic_test',evidence_sha256='2'*64)
         with self.assertRaises(IntegrityError),transaction.atomic():
             PaymentAllocation.objects.create(payment=payment,invoice=foreign,amount_minor=100)
         with self.assertRaises(IntegrityError),transaction.atomic():
@@ -212,7 +212,7 @@ class InvoiceHistoryTests(TestCase):
     def test_split_payment_refund_attribution_never_guesses_an_invoice_refund(self):
         row=self.invoice()
         payment=Payment.objects.create(order=row.order,provider='local_test',provider_payment_id='split-payment',amount_minor=200,
-            currency='INR',status='captured',captured_at=timezone.now(),verification_source='local_test',evidence_sha256='2'*64)
+            currency='INR',status='captured',captured_at=timezone.now(),verification_source='synthetic_test',evidence_sha256='2'*64)
         PaymentAllocation.objects.create(payment=payment,invoice=row,amount_minor=100)
         Refund.objects.create(payment=payment,operation_id=uuid.uuid4(),proposed_amount_minor=50,amount_minor=50,currency='INR',reason='synthetic',
             status='processed',approved_by=self.finance,approved_at=timezone.now(),processed_at=timezone.now(),provider_refund_id='split-refund')
@@ -224,7 +224,7 @@ class InvoiceHistoryTests(TestCase):
     def test_same_owner_wrong_order_allocation_is_denied_by_db_and_dto(self):
         paid_row=self.invoice();different_order_invoice=self.invoice()
         payment=Payment.objects.create(order=paid_row.order,provider='local_test',provider_payment_id='wrong-order-payment',amount_minor=100,
-            currency='INR',status='captured',captured_at=timezone.now(),verification_source='local_test',evidence_sha256='2'*64)
+            currency='INR',status='captured',captured_at=timezone.now(),verification_source='synthetic_test',evidence_sha256='2'*64)
         with self.assertRaises(IntegrityError),transaction.atomic():
             PaymentAllocation.objects.create(payment=payment,invoice=different_order_invoice,amount_minor=100)
         # A retained inconsistent allocation must not be projected as paid history.
@@ -243,7 +243,7 @@ class InvoiceHistoryTests(TestCase):
         order=Order.objects.create(user=self.user,offer=other_offer,total_minor=100,currency='INR',offer_snapshot={},
             operation_id=uuid.uuid4(),request_sha256='0'*64,expires_at=timezone.now()+timedelta(hours=1))
         wrong=Payment.objects.create(order=order,provider='local_test',provider_payment_id='wrong-plan-payment',amount_minor=100,
-            currency='INR',status='captured',captured_at=timezone.now(),verification_source='local_test',evidence_sha256='2'*64)
+            currency='INR',status='captured',captured_at=timezone.now(),verification_source='synthetic_test',evidence_sha256='2'*64)
         with self.assertRaises(IntegrityError),transaction.atomic():
             PaymentAllocation.objects.create(payment=wrong,invoice=row,amount_minor=100)
         row._prefetched_objects_cache={'paymentallocation_set':[PaymentAllocation(payment=wrong,invoice=row,amount_minor=100)]}
@@ -252,7 +252,7 @@ class InvoiceHistoryTests(TestCase):
         row._prefetched_objects_cache={}
         matching=self.invoice().order
         correct=Payment.objects.create(order=matching,provider='local_test',provider_payment_id='matching-plan-payment',amount_minor=100,
-            currency='INR',status='captured',captured_at=timezone.now(),verification_source='local_test',evidence_sha256='2'*64)
+            currency='INR',status='captured',captured_at=timezone.now(),verification_source='synthetic_test',evidence_sha256='2'*64)
         # Same member and offer still cannot identify a subscription or cycle.
         with self.assertRaises(IntegrityError),transaction.atomic():
             PaymentAllocation.objects.create(payment=correct,invoice=row,amount_minor=100)

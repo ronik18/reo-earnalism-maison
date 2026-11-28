@@ -15,8 +15,9 @@ class RefundWorkerTests(TestCase):
     setUp=fixtures.BillingStateMachineTests.setUp
     order=fixtures.BillingStateMachineTests.order
     facts=fixtures.BillingStateMachineTests.facts
+    razorpay_order=fixtures.BillingStateMachineTests.razorpay_order
     def approved(self,amount=None):
-        order=self.order();order.provider='razorpay';order.provider_order_id='order_fixture';order.save()
+        order=self.razorpay_order()
         facts=replace(self.facts(order,payment_id='pay_fixture'),provider='razorpay',verification_source='razorpay_api_test',order_reference='order_fixture')
         services.apply_capture(order.id,facts,event_id='fixture_capture')
         _,proposal=services.request_refund(self.user,order.id,uuid.uuid4())

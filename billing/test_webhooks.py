@@ -20,6 +20,7 @@ from . import services,views
 class DurableWebhookTests(TestCase):
     setUp=existing_tests.BillingStateMachineTests.setUp
     order=existing_tests.BillingStateMachineTests.order
+    razorpay_order=existing_tests.BillingStateMachineTests.razorpay_order
     facts=existing_tests.BillingStateMachineTests.facts
     captured=existing_tests.BillingStateMachineTests.captured
 
@@ -42,7 +43,7 @@ class DurableWebhookTests(TestCase):
         self.assertFalse(Payment.objects.exists());self.assertFalse(Entitlement.objects.exists())
 
     def test_complete_event_queues_then_applies_authoritative_capture_exactly_once(self):
-        order=self.order();order.provider='razorpay';order.provider_order_id='order_fixture';order.status='created';order.save()
+        order=self.razorpay_order(status='created')
         data={'event':'payment.captured','payload':{'payment':{'entity':{'id':'pay_fixture','order_id':'order_fixture'}}}}
         self.assertEqual(self.send(data).status_code,200)
         self.assertFalse(Payment.objects.exists());self.assertFalse(Entitlement.objects.exists())
@@ -107,7 +108,7 @@ class DurableWebhookTests(TestCase):
         self.assertEqual(self.call(self.request(path,{'reason':'Changed input'},key=key)).status_code,409)
 
     def test_order_reconcile_never_trusts_wrong_or_truncated_provider_collection(self):
-        order=self.order();order.provider='razorpay';order.provider_order_id='order_fixture';order.status='created';order.save()
+        order=self.razorpay_order(status='created')
         request_order_reconciliation(self.staff,order.id,uuid.uuid4(),'Synthetic collection check')
         job=OutboxJob.objects.get(kind='order_payment_reconcile')
         for response in [{'count':2,'items':[]},{'items':[{'order_id':'order_other'}]}]:

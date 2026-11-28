@@ -8,6 +8,7 @@ from core.api import DomainError
 from core.models import OutboxJob
 from .models import Offer,Entitlement
 from .subscription_models import BillingPlan,Mandate,Subscription
+from .testing import paid_order
 from . import subscriptions as svc
 
 class SubscriptionLifecycleTests(TestCase):
@@ -19,7 +20,7 @@ class SubscriptionLifecycleTests(TestCase):
         self.plan=BillingPlan.objects.create(offer=self.offer,interval_unit='month')
         self.mandate=Mandate.objects.create(user=self.user,status='authorized',provider_mandate_id='mandate-fixture',max_amount_minor=100,authorized_at=now)
         self.subscription=Subscription.objects.create(user=self.user,plan=self.plan,mandate=self.mandate,status='active',provider_status='active',current_period_start=now-timedelta(days=1),current_period_end=now+timedelta(days=29),paid_through=now+timedelta(days=29),next_charge_at=now+timedelta(days=29))
-        self.entitlement=Entitlement.objects.create(grant_key='subscription-existing-fixture',user=self.user,source='subscription_invoice',scope='platform',formats=['reader'],valid_from=now-timedelta(days=1),valid_until=now+timedelta(days=29))
+        self.entitlement=Entitlement.objects.create(grant_key='subscription-existing-fixture',user=self.user,source='subscription_invoice',order=paid_order(self.user,subscription=self.subscription),scope='platform',formats=['reader'],valid_from=now-timedelta(days=1),valid_until=now+timedelta(days=29))
     def request(self,method,path,body=None,version=1,key=None,fresh=True,user=None):
         factory=RequestFactory();request=factory.get(path) if method=='get' else getattr(factory,method)(path,data=json.dumps(body or {}),content_type='application/json',HTTP_IF_MATCH=f'"v{version}"',HTTP_IDEMPOTENCY_KEY=str(key or uuid.uuid4()))
         request.user=user or self.user;request.session={'reauthenticated_at':timezone.now().isoformat()} if fresh else {};request.territory='IN';return request

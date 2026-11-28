@@ -3,6 +3,7 @@ import re
 from types import SimpleNamespace
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import AnonymousUser
+from django.db import IntegrityError, transaction
 from django.test import TestCase, RequestFactory, override_settings
 from django.utils import timezone
 from billing import founding
@@ -63,10 +64,20 @@ class PassPageFoundingTests(TestCase):
         self.assertNotIn('INR 99/month', html)
         self.assertIn('INR 129.50/month or INR 1299/year', self.main('bn'))  # English-only UI (owner decision)
 
-    def test_non_inr_founding_offer_hides_the_wording(self):
+    def test_india_founding_wording_ignores_us_and_gb_offers(self):
+        # O2: US/GB offers carry the founding label too, but India's INR wording is read only from India's offers.
         self.open_founding()
-        Offer.objects.filter(code='founding-pass-year').update(currency='USD')
-        self.assertNotIn('Founding member', self.main())
+        for market, currency, price in (('US', 'USD', 399), ('GB', 'GBP', 349)):
+            Offer.objects.create(code=f'pass-{market.lower()}-month', name='Earnalism Pass — founding member (monthly)', kind='pass_subscription',
+                                 market=market, provider='paddle', currency=currency, price_minor=price, duration_seconds=2592000,
+                                 formats=['audio', 'reader'], terms_version=f'pass-{market.lower()}-v1', approved=True, active=True, test_only=False)
+        self.assertEqual(founding.founding_prices(), {'month': 9900, 'year': 99900})
+        html = self.main()
+        self.assertIn('Founding member: ' + WORDING, html)
+        self.assertNotIn('USD', html)
+        self.assertNotIn('GBP', html)
+        with self.assertRaises(IntegrityError), transaction.atomic():  # an India founding offer cannot be re-priced in USD
+            Offer.objects.filter(code='founding-pass-year').update(currency='USD')
 
     def test_every_anchor_has_a_source_link(self):
         self.open_founding()

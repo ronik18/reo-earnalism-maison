@@ -34,6 +34,13 @@ class BillingStateMachineTests(TestCase):
         self.assertEqual(status,201);validate_schema(data,'Order')
         return Order.objects.get(pk=data['order_id'])
 
+    def razorpay_order(self,provider_order_id='order_fixture',status='creating'):
+        """A Razorpay test-mode order as checkout creates it: the provider is fixed at insert (snapshot guard, 0016)."""
+        offer=self.offer
+        snapshot={'edition_id':str(offer.edition_id) if offer.edition_id else None,'formats':offer.formats,'duration_seconds':offer.duration_seconds,'terms_version':offer.terms_version,'offer_version':offer.version,'test_only':True}
+        return Order.objects.create(user=self.user,offer=offer,operation_id=uuid.uuid4(),request_sha256='0'*64,status=status,currency=offer.currency,total_minor=offer.price_minor,
+            offer_snapshot=snapshot,provider='razorpay',provider_order_id=provider_order_id,test_only=True,return_path='/vault/',expires_at=timezone.now()+timedelta(minutes=30))
+
     def facts(self,order,payment_id='local_payment_001',amount=None,currency='INR',reference=None):
         return svc.CaptureFacts(provider='local_test',payment_id=payment_id,order_reference=reference or str(order.id),
             amount_minor=order.total_minor if amount is None else amount,currency=currency,evidence_sha256=hashlib.sha256(payment_id.encode()).hexdigest())

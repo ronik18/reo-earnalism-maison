@@ -26,6 +26,7 @@ class ReinvestmentEntry(models.Model):
     month=models.DateField()
     kind=models.CharField(max_length=10,choices=[('set_aside','set_aside'),('spend','spend')])
     amount_minor=models.PositiveBigIntegerField()
+    currency=models.CharField(max_length=3,default='INR')
     purpose=models.CharField(max_length=200,blank=True,default='')
     approved_by=models.ForeignKey(settings.AUTH_USER_MODEL,null=True,blank=True,on_delete=models.PROTECT,related_name='+')
     payback_due=models.DateField(null=True,blank=True)
@@ -36,4 +37,4 @@ class ReinvestmentEntry(models.Model):
                      models.CheckConstraint(condition=Q(kind__in=['set_aside','spend']),name='maison_reinvest_kind'),
                      models.CheckConstraint(condition=~Q(kind='spend')|Q(approved_by__isnull=False,payback_due__isnull=False),name='maison_reinvest_spend_approved'),
                      models.CheckConstraint(condition=~Q(kind='spend')|Q(amount_minor__gt=0),name='maison_reinvest_spend_positive'),
-                     models.UniqueConstraint(fields=['month'],condition=Q(kind='set_aside'),name='maison_reinvest_set_aside_once')]
+                     models.UniqueConstraint(fields=['month','currency'],condition=Q(kind='set_aside'),name='maison_reinvest_set_aside_once')]

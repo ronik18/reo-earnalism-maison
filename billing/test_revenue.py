@@ -16,7 +16,8 @@ class RevenueTests(TestCase):
         self.user=get_user_model().objects.create_user('rev@example.test','Revenue-local-test-Strong47',is_verified=True,is_staff=True)
     def pass_invoice(self,code=None,amount=100000,issued=None,currency='INR',test_only=False):
         code=code or 'founding-pass-'+uuid.uuid4().hex[:6]
-        offer=Offer.objects.create(code=code,name=code,currency=currency,price_minor=amount,duration_seconds=86400,formats=['reader'],terms_version='x',test_only=test_only)
+        market={'INR':{},'USD':dict(market='US',provider='paddle',kind='pass_subscription'),'GBP':dict(market='GB',provider='paddle',kind='pass_subscription')}[currency]
+        offer=Offer.objects.create(code=code,name=code,currency=currency,price_minor=amount,duration_seconds=86400,formats=['reader'],terms_version='x',test_only=test_only,**market)
         plan=BillingPlan.objects.create(offer=offer,interval_unit='year')
         sub=Subscription.objects.create(user=self.user,plan=plan)
         inv=Invoice.objects.create(subscription=sub,number='R-'+str(uuid.uuid4()),amount_minor=amount,currency=currency,line_snapshot={},document_sha256='a'*64,issued_at=issued or datetime(2026,12,10,12,tzinfo=dtz.utc))
