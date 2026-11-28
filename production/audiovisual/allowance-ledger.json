@@ -1244,10 +1244,15 @@
     "job_id": "narration-90d5e987-u1",
     "title": "thakurda",
     "month": "2026-11",
-    "units": 0.6473618333333332,
+    "units": 0.0,
     "state": "reserved",
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
-    "root": "thakurda"
+    "root": "thakurda",
+    "reserved_units": 0.6473618333333332,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-11-28T20:17:11+00:00",
+    "modal_runs_issued": 1
   },
   {
     "job_id": "narration-23e7ceb3-u2",
@@ -1885,6 +1890,14 @@
         "usd": 0.577755,
         "seconds": 0.0,
         "at": "2026-11-28T19:24:08+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "narration-90d5e987-u1#1",
+        "job_id": "narration-90d5e987-u1",
+        "usd": 0.5830275,
+        "seconds": 0.0,
+        "at": "2026-11-28T20:17:11+00:00",
         "status": "pending"
       }
     ]
