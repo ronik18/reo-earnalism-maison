@@ -912,14 +912,16 @@
     "title": "atithi",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "cf7ae583-f5ff-4f18-9852-27ce39e7f0c6",
     "root": "atithi",
     "reserved_units": 1.2673319444444444,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-28T12:40:30+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.256897,
+    "cu_equivalent": 2.57
   },
   {
     "job_id": "narration-953c72e0",
