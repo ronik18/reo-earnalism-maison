@@ -54,6 +54,33 @@ class PeriodCheckTests(unittest.TestCase):
         self.assertEqual(periodcheck.check({"p": "a lane with no wires, without a chimney"}, LEXICON), [])
         self.assertEqual(terms(periodcheck.check({"p": "no clouds. A chimney rises"}, LEXICON)), {"chimney"})
 
+    def test_lexicon_covers_electricity_lampposts_and_streetlights(self):
+        """Task 3 minor: "electric" missed "electricity"/"electrical", "lamp post" missed "lamppost"/"lamp-post",
+        and there was no "streetlight"."""
+        text = {"p": "electricity, an electrical hum, a lamppost, a lamp-post, streetlights, a street light"}
+        self.assertEqual(terms(periodcheck.check(text, LEXICON)),
+                         {"electricity", "electrical", "lamppost", "lamp-post", "streetlight", "street light"})
+
+    def test_light_palette_and_attire_fields_are_scanned(self):
+        """Task 3 minor: light_by_time, palette_and_light and judge_attire were never read."""
+        bible = {"light_by_time": "night shots lit by a gas lamp", "palette_and_light": "streetlight amber",
+                 "judge_attire": "a coat with an electric torch"}
+        found = periodcheck.check(periodcheck.bible_texts(bible), LEXICON)
+        self.assertEqual({(f["where"], f["term"]) for f in found},
+                         {("light_by_time", "gas lamp"), ("palette_and_light", "streetlight"),
+                          ("judge_attire", "electric")})
+
+    def test_a_malformed_overrides_file_is_a_clear_refusal(self):
+        """Task 3 minor: a gate-overrides.json that is not an object raised AttributeError."""
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / "picks").mkdir()
+            path = Path(t) / "picks" / "gate-overrides.json"
+            for body, words in (("[1, 2]", "must be a JSON object"), ("{ broken", "is not valid JSON")):
+                path.write_text(body, encoding="utf-8")
+                with self.assertRaises(ValueError) as cm:
+                    periodcheck.overrides(t)
+                self.assertIn(words, str(cm.exception))
+
     def test_corrected_bible_passes(self):
         bible = json.loads(BIBLE.read_text(encoding="utf-8"))
         self.assertEqual(periodcheck.check(periodcheck.bible_texts(bible), LEXICON), [])
@@ -117,6 +144,7 @@ class StillsBuildTests(unittest.TestCase):
         r = self.build("a kerosene lamp on a wall bracket")
         manifest = json.loads(Path(r["manifest"]).read_text(encoding="utf-8"))
         self.assertEqual(manifest["checked_lexicon"]["period"], "bengal-1880s")
+        self.assertIsNone(manifest["checked_lexicon"]["bible"])   # Task 3 minor: no bible here, prompts only
         self.assertNotIn("overridden", manifest["checked_lexicon"])
         with zipfile.ZipFile(r["inputs_zip"]) as z:
             self.assertNotIn("large luminous", json.loads(z.read("job.json"))["items"][0]["prompt"])
@@ -154,6 +182,16 @@ class LookbookCheckCommandTests(unittest.TestCase):
         code, out = self.run_cmd("--bible", BIBLE)
         self.assertEqual(code, 0, out)
         self.assertIn("no period-wrong terms", out)
+
+    def test_overridden_terms_are_named_as_standing_for_job_stills(self):
+        """Task 3 minor: lookbook-check exits 1 on an overridden term while job stills lets it through; it says so."""
+        old = self.root / "old.json"
+        old.write_text(json.dumps(OLD_BIBLE), encoding="utf-8")
+        (self.record.root / "picks").mkdir()
+        (self.record.root / "picks" / "gate-overrides.json").write_text(json.dumps({"period:gas lamp": "owner"}))
+        code, out = self.run_cmd("--bible", old)
+        self.assertEqual(code, 1)
+        self.assertIn("job stills lets those terms through", out)
 
     def test_default_bible_path_and_missing_file(self):
         code, out = self.run_cmd()

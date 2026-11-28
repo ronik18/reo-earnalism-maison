@@ -27,13 +27,17 @@ needs the owner.
   refused at job build, house style included (see Prompt wording).
 - The world bible's `lens_and_look` names the house style; it never adds a second style.
 - Look-book period check: `lookbook-check --root <dir> [--bible F]` reads the bible's `period_and_place`,
-  `clean_frame` and character lines (word-boundary match, `references/period-lexicons.json`, the bible's
+  `clean_frame`, `palette_and_light`, `light_by_time`, `judge_attire` and character lines (word-boundary match, `references/period-lexicons.json`, the bible's
   `"period"` field picks the entry, `bengal-1880s` by default) and exits 1 on any period-wrong term, each with
   a reason and a replacement (green shutters, gas lamps on posts, pitched tile roofs, overhead wires, house
   numbers, signboards, chimneys). `job stills` runs the same check over the bible and every prompt and refuses
   on a finding unless `picks/gate-overrides.json` holds `"period:<term>": "<reason>"`; the job's build manifest
-  records `checked_lexicon` (period and sha256). A negated term (`no wires`) is not a period finding: the
-  builder's no-negatives rule refuses it.
+  records `checked_lexicon` (period and sha256). `job stills` reads the bible at `<root>/specs/world-bible.json`
+  only (no `--bible`): a title whose bible lives elsewhere has only its prompts checked, and the manifest's
+  `checked_lexicon.bible` says which file was read or `null`. A negated term (`no wires`) is not a period
+  finding: in a prompt the builder's no-negatives rule refuses it, but in a bible field nothing refuses it, so
+  a bible line "no gas lamps" is skipped silently; write bible lines positively. A recorded `period:<term>`
+  reason lets the term through `job stills`; `lookbook-check` still lists it and exits 1.
 
 ## Prompt wording: positive only
 

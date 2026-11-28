@@ -53,7 +53,8 @@ def _preflight_ledger(ledger, job_id: str, units) -> None:
         raise ImportHeld(str(e)) from None
     entry = next((e for e in ledger._load() if e["job_id"] == job_id), None)
     if entry is None:
-        raise ImportHeld(f"job not reserved on the ledger: {job_id!r}")
+        raise ImportHeld(f"job not reserved on the ledger: {job_id!r} has no reservation on {ledger.path} (the "
+                         "ledger this root pins; a reservation written into another checkout's copy is not seen)")
     if entry["state"] == "settled":
         raise ImportHeld(f"job already settled: {job_id!r}")
 

@@ -247,6 +247,18 @@ def _ledger(rec, args) -> budget.Ledger:
     return budget.Ledger(path, caps=caps)
 
 
+def _require_reservation(ledger, job_id, rec) -> None:
+    """Stop before any download or import when the pinned ledger holds no open reservation for the job, naming the
+    ledger file read (clips-f01s014-fix-r1: the reservation was written only into a worktree's copy of the ledger)."""
+    entry = next((e for e in ledger._load() if e["job_id"] == job_id), None)
+    if entry is None or entry["state"] != "reserved":
+        raise Stop(f"Import held: job {job_id} has {'no reservation' if entry is None else 'no open reservation (' + entry['state'] + ')'} "
+                   f"on the ledger this root pins, {ledger.path}. Nothing was downloaded or imported.",
+                   f"Find where the job was reserved (a reservation written into another checkout's or a worktree's "
+                   f"copy of the ledger is not seen here) and record it on {ledger.path}; never rerun the job to get "
+                   f"past it. {PROG} status --root {rec.root}", code=4)
+
+
 def _cap_note(ledger, title) -> str:
     """The title's lifetime cap and the file it comes from (G11: never a silent default)."""
     src = budget.caps_path(ledger.path, ledger.caps)
@@ -1934,6 +1946,7 @@ def cmd_exchange_collect(args):
     account, bucket, token = _r2_target(args)
     k = staged[-1]["detail"]["outputs_key"]
     ledger = _ledger(rec, args)
+    _require_reservation(ledger, job["job_id"], rec)
     work = Path(tempfile.mkdtemp(dir=rec.root, prefix=".exchange-"))
     try:
         tar_path = work / exchange.OUTPUTS
@@ -2058,8 +2071,9 @@ def _motion_verdicts(rec, files, sid, n) -> dict:
     """I12: the motion gate verdict of each Wan take of a shot, {take key: notes} of those that need review.
     A take whose <key>.motion.json says pass false (a clear stutter or jump) does not enter the film unless its key
     has a reason in picks/gate-overrides.json {"<key>": "<reason>"} (the file the still gate uses). A missing,
-    unreadable or edited motion.json (its sha256 differs from the one recorded at import) never passes silently: the
-    take is gated again on demand, here, and that verdict is used. needs_review takes are returned so `film --shots`
+    unreadable or edited motion.json (its sha256 differs from the one recorded at import), one with no recorded
+    motion_gate artifact (N3: a sidecar of a job imported before the record), or one naming another clip (its "sha256")
+    never passes silently: the take is gated again on demand, here, and that verdict is used. needs_review takes are returned so `film --shots`
     prints them and records them in the film's meta, and qc lists them."""
     allowed = {}
     path = rec.root / "picks" / "gate-overrides.json"
@@ -2071,11 +2085,13 @@ def _motion_verdicts(rec, files, sid, n) -> dict:
     for f in files:
         mj = f.with_name(f.stem + ".motion.json")
         gate = None
-        if mj.is_file() and recorded.get(mj.relative_to(rec.root).as_posix()) in (None, sha256_file(mj)):
+        if mj.is_file() and recorded.get(_root_path(rec, mj)) == sha256_file(mj):
             try:
                 gate = json.loads(mj.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 gate = None
+        if isinstance(gate, dict) and gate.get("sha256") not in (None, sha256_file(f)):
+            gate = None   # the verdict of another clip with this name
         if not isinstance(gate, dict) or not isinstance(gate.get("pass"), bool):
             print(f"Motion gate: {f.stem} has no readable recorded motion.json; gating it now.")
             gate = motiongate.gate_clip(f)
@@ -2128,6 +2144,16 @@ def _expects_face(shot) -> bool:
     return bool(shot.get("bible_refs")) or any(w in framing for w in ("close", "medium"))
 
 
+def _root_path(rec, path) -> str:
+    """A media path as the face record keeps it: root-relative when inside the title root, else absolute (a pick may
+    name a file outside the root; relative_to would raise ValueError and stop qc with a traceback)."""
+    path = Path(path)
+    try:
+        return path.resolve().relative_to(rec.root.resolve()).as_posix()
+    except ValueError:
+        return path.resolve().as_posix()
+
+
 def _scene_face_media(rec, t, sid) -> tuple:
     """([{"scene", "shot", "kind": clip|still, "key", "path" (root-relative), "sha256", "expect_face"}], [why a shot's
     media could not be found]) of one scene as it would be assembled now: the Wan takes of each shot's picked chain and
@@ -2148,7 +2174,7 @@ def _scene_face_media(rec, t, sid) -> tuple:
         missing.append(str(e))
 
     def entry(n, kind, key, path, shot):
-        return {"scene": sid, "shot": n, "kind": kind, "key": key, "path": Path(path).relative_to(rec.root).as_posix(),
+        return {"scene": sid, "shot": n, "kind": kind, "key": key, "path": _root_path(rec, path),
                 "sha256": sha256_file(path), "expect_face": _expects_face(shot)}
     for shot in sp.get("shots") or []:
         n = shot.get("n")
@@ -2224,8 +2250,8 @@ def _scene_faces(rec, t, sid, recorded=None) -> dict:
         reason = _override_for(overrides, key, r["sha256"])
         items[key] = {"shot": n, "kind": kind, "verdict": verdict, "sha256": r["sha256"],
                       "judged_fraction": r.get("judged_fraction"), "expect_face": r.get("expect_face"),
-                      "face_json": (out / f"{key}.face.json").relative_to(rec.root).as_posix(),
-                      "sheet": (out / r["sheet"]).relative_to(rec.root).as_posix() if r.get("sheet") else None,
+                      "face_json": _root_path(rec, out / f"{key}.face.json"),
+                      "sheet": _root_path(rec, out / r["sheet"]) if r.get("sheet") else None,
                       **({"override": reason} if reason else {})}
         for f in r["findings"]:
             flagged.append({"scene": sid, "shot": n, "key": key, "kind": f["kind"], "severity": f["severity"],
@@ -2298,13 +2324,13 @@ def _shot_face_media(rec, t, sid, shot, asset, scene_picks) -> list:
     """The media film --shots puts on screen for one shot, as qc's face gate will judge it (I3)."""
     n, expect = shot["n"], _expects_face(shot)
     if "clips" in asset:
-        return [{"scene": sid, "shot": n, "kind": "clip", "key": f.stem, "path": f.relative_to(rec.root).as_posix(),
+        return [{"scene": sid, "shot": n, "kind": "clip", "key": f.stem, "path": _root_path(rec, f),
                  "sha256": sha256_file(f), "expect_face": expect} for f in asset["clips"]]
     key = f"{sid}-{n}"
     if sid not in scene_picks:
         scene_picks[sid] = _scene_picks(rec, t, sid)
     src = scene_picks[sid].get(key, {}).get("path") or asset["image"]   # the pick itself, not the rebuilt link
-    return [{"scene": sid, "shot": n, "kind": "still", "key": key, "path": Path(src).relative_to(rec.root).as_posix(),
+    return [{"scene": sid, "shot": n, "kind": "still", "key": key, "path": _root_path(rec, src),
              "sha256": sha256_file(asset["image"]), "expect_face": expect}]
 
 
@@ -3609,6 +3635,9 @@ def cmd_qc(args):
                 item["faces"]["stale"] = face_stale
                 report["advisory_only"].append(f"{target} faces: the picks changed after the cut was assembled ("
                                                + "; ".join(face_stale) + "): faces fails until film --shots rebuilds it")
+            if unrecorded:   # the current picks were judged, not the cut: no verdict on the cut until it is rebuilt
+                face_missing.append("this cut predates the face media record, so what it shows was not judged "
+                                    "(rebuild it with film --shots)")
             if face_missing:
                 not_run["faces"] = "; ".join(face_missing)
             else:
@@ -4169,7 +4198,8 @@ def cmd_lookbook_check(args):
         held = periodcheck.overrides(rec.root)
         if any(f["term"] in held for f in findings):
             print("Recorded reasons stand in picks/gate-overrides.json for: "
-                  + ", ".join(sorted({f["term"] for f in findings} & set(held))))
+                  + ", ".join(sorted({f["term"] for f in findings} & set(held)))
+                  + " (job stills lets those terms through; this check still lists them)")
         print(f"Next: correct the bible, rerun {PROG} lookbook-check --root {rec.root}")
         return 1
     print(f"Look-book check ({period}): no period-wrong terms in {bible}.")
@@ -4180,6 +4210,8 @@ def cmd_cost_report(args):
     """What a title's SETTLED ledger entries cost per job kind and per scene, and an estimate for a new title:
     N scenes times the median settled cost per scene, labelled with how many scenes it rests on. Read-only."""
     path = Path(args.ledger)
+    if args.scenes is not None and args.scenes < 1:
+        raise Stop(f"--scenes {args.scenes}: a new title has at least one scene", "Pass --scenes N with N >= 1")
     if not path.is_file():
         raise Stop(f"ledger {path} does not exist", "Pass --ledger <allowance-ledger.json>")
     summary = budget.cost_summary(json.loads(path.read_text(encoding="utf-8")), args.title)
@@ -4425,8 +4457,9 @@ def _scene_clauses(film_dir, sid) -> list:
 
 
 TIMING_TOLERANCE = (f"each clause boundary's pause within {retime.POS_TOL_CHARS} characters at the local speaking rate of "
-                    f"its local estimate, {retime.POS_TOL_MIN_S:g}-{retime.POS_TOL_MAX_S:g} s (x{retime.POS_TOL_LONG:g} for a "
-                    "pause already as long as its punctuation pause); see each boundary's tol_s")
+                    f"its local estimate, {retime.POS_TOL_MIN_S:g}-{retime.POS_TOL_MAX_S:g} s (a pause already as "
+                    f"long as its punctuation pause adds {retime.POS_TOL_LONG_FRAC:g} x its length, up to "
+                    f"{retime.POS_TOL_LONG_MAX_S:g} s); see each boundary's tol_s")
 
 
 def _passage_clauses(wav: Path, plain: str, offset: float, pid: str, threshold_db: float, min_pause: float) -> tuple:
@@ -4452,10 +4485,8 @@ def _passage_clauses(wav: Path, plain: str, offset: float, pid: str, threshold_d
             bad.append(f"{where} ends at no measured pause of at least {min_pause:g} s within {r['tol_s']:.2f} s of where "
                        f"its words put the end ({offset + r['expected_s']:.2f} s)"
                        + (f"; the nearest pause, at {offset + near[0]:.2f} s, is too far to be it and is not used" if near else ""))
-        elif abs(r["error_s"]) > r["tol_s"]:
-            ps = pauses[r["pause"]][0]
-            bad.append(f"{where} would end at the pause at {offset + ps:.2f} s, {abs(r['error_s']):.1f} s from where "
-                       f"its words put it ({offset + r['expected_s']:.2f} s)")
+        # a matched pause is always inside its window: match_pauses drops every pair outside it (tested), so no
+        # second distance check is made here
     if bad:
         raise Stop(f"passage {pid}: the measured pauses do not match its punctuation by position: " + "; ".join(bad)
                    + f" ({len(pauses)} pause(s) of at least {min_pause:g} s for {len(rows)} clause boundar"

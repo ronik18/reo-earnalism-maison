@@ -102,12 +102,12 @@ FILM_GUIDANCE = 5.0
 FILM_FRAMES = 121     # 121 frames at 24 fps = 5.041667 s per clip
 FILM_FPS = 24
 FILM_DIFFUSERS = "diffusers==0.37.0"
-FILM_MIN_VRAM_GIB = 21  # an L4 (22 GB) or larger; the GPU cell stops before any download on less
 FILM_A100_FROM_GIB = 24  # a job needing more than this runs on an A100 (rates units_per_hour_a100)
 # Every GPU job that prefers an A100 carries an L4 fallback (spec "gpu_fallback": "l4" | "none"). An L4 reports
 # 22.5 GiB, so the fallback floor is 22 GiB: the same floor as the door-r3 / fix-r1/r2 jobs that ran on an L4
 # (Wan2.2-TI2V-5B, 1280x704, 121 frames). A T4 (15 GiB) is below it and is always refused.
 L4_MIN_VRAM_GIB = 22
+FILM_MIN_VRAM_GIB = L4_MIN_VRAM_GIB  # one L4 floor: an L4 or larger; the GPU cell stops before any download on less
 A100_CLASS_GIB = 30   # an A100 40 GB reports about 40 GiB; below this a GPU is an L4 class and takes the L4 stop
 GPU_FALLBACKS = ("l4", "none")
 GPU_FALLBACK_DEFAULT = {"film_clips": "l4", "stills": "l4", "retouch": "l4", "music": "l4",
@@ -292,8 +292,9 @@ try:
 except (OSError, ValueError):
     _prev = {}
 if _prev.get("job_id") == JOB_ID and _prev.get("status") == "COMPLETE":
-    raise RuntimeError("this job already finished and uploaded; collect it with exchange-collect, or build a "
-                       "new job to re-run (a second run is billed again; nothing was started)")
+    raise RuntimeError("this job already finished: its Drive folder holds a COMPLETE manifest; collect it "
+                       "(exchange-collect, or import from the Drive folder), or build a new job to re-run (a second "
+                       "run is billed again; nothing was started)")
 '''
 
 _GPU = _GUARD + '''import shutil, subprocess
@@ -770,17 +771,21 @@ def derive_compute(kind: str, spec: dict, rates: dict, items: int) -> dict:
         compute["gpu"] = "a100"          # priced at the A100 rate; the L4 fallback run is priced at the L4's
         if gpu_fallback(kind, spec) == "l4":
             compute["fallback_gpu"] = "l4"
-    declared = spec.get("compute")
-    if declared is not None:
-        if not isinstance(declared, dict):
-            raise ValueError("spec compute must be an object; it is derived from the job, so omit it")
-        bad = sorted(k for k, v in declared.items()
-                     if k not in compute or isinstance(v, bool) or v != compute[k])
-        if bad:
-            raise ValueError(f"spec compute disagrees with the job on {', '.join(bad)}: the forecast is "
-                             f"derived from the job ({items} items, {steps} pinned steps, 1 take) and "
-                             "the measured rates.json; remove the compute block")
+    _check_declared(compute, spec.get("compute"), f"the job ({items} items, {steps} pinned steps, 1 take) and the "
+                    "measured rates.json")
     return compute
+
+
+def _check_declared(compute: dict, declared, basis: str) -> None:
+    """A spec's optional "compute" block must agree with the derived forecast inputs on every key it names."""
+    if declared is None:
+        return
+    if not isinstance(declared, dict):
+        raise ValueError("spec compute must be an object; it is derived from the job, so omit it")
+    bad = sorted(k for k, v in declared.items() if k not in compute or isinstance(v, bool) or v != compute[k])
+    if bad:
+        raise ValueError(f"spec compute disagrees with the job on {', '.join(bad)}: the forecast is derived from "
+                         f"{basis}; remove the compute block")
 
 
 def _derive_sfx(spec: dict, rates: dict, items: int) -> dict:
@@ -792,14 +797,7 @@ def _derive_sfx(spec: dict, rates: dict, items: int) -> dict:
         raise ValueError("a sfx job needs \"sfx\": {\"<name>\": \"<search words>\"}")
     compute = {"kind": "sfx", "steps": 1, "items": items, "takes": 1, "gpu": "cpu",
                "sfx_s": SFX_BUDGET_S, "setup_s": SFX_SETUP_S, "wav_s": SFX_WAV_S}
-    declared = spec.get("compute")
-    if declared is not None:
-        if not isinstance(declared, dict):
-            raise ValueError("spec compute must be an object; it is derived from the job, so omit it")
-        bad = sorted(k for k, v in declared.items() if k not in compute or isinstance(v, bool) or v != compute[k])
-        if bad:
-            raise ValueError(f"spec compute disagrees with the job on {', '.join(bad)}: the forecast is derived "
-                             "from the job and rates.json; remove the compute block")
+    _check_declared(compute, spec.get("compute"), "the job and rates.json")
     return compute
 
 
@@ -1366,6 +1364,7 @@ def _period_check(record, spec: dict) -> dict:
                          f"or the prompt, or record why one stands as \"period:<term>\": \"<reason>\" in "
                          f"picks/gate-overrides.json:\n{periodcheck.describe(open_)}")
     return {"period": period, "sha256": periodcheck.lexicon_sha256(lexicon, period),
+            "bible": "specs/world-bible.json" if bible_path.is_file() else None,   # None: prompts only
             "overridden": sorted({f["term"] for f in findings} - {f["term"] for f in open_})}
 
 
@@ -1666,7 +1665,8 @@ def _write_notebook_bundle(kind, plan, job_id, title, job_dir: Path, deadline_s:
         manifest["mask_model"] = {"repo": plan["mask_repo"], "revision": "resolved-at-run-time"}
     if "period_check" in plan:
         manifest["checked_lexicon"] = {"period": plan["period_check"]["period"],
-                                       "sha256": plan["period_check"]["sha256"]}
+                                       "sha256": plan["period_check"]["sha256"],
+                                       "bible": plan["period_check"]["bible"]}   # None: prompts only
         if plan["period_check"]["overridden"]:
             manifest["checked_lexicon"]["overridden"] = plan["period_check"]["overridden"]
     if "licences" in plan:

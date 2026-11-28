@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from eav import cli, film, shotplan
+from eav import cli, facegate, film, shotplan, touchup
 from eav.record import Record
 from tests import test_cli
 
@@ -356,21 +356,52 @@ class AdoptTests(unittest.TestCase):
             code, out = self.touch(job, scene=scene)
             self.assertEqual(code, 2, out)
             self.assertIn(words, out)
-        # the approved scene, but a key _scene_picks would never bind to it (<scene>-extra-1)
+        # the approved scene, but a key _scene_picks would never bind to it (<scene>-extra-1): a real imported
+        # still with that key, no monkeypatching (touch-up review minor)
+        buf = io.BytesIO()
+        Image.fromarray(np.full((180, 320, 3), 90, np.uint8)).save(buf, format="PNG")
+        extra = self.imported("stills", {f"{self.sid}-extra-1--c1.png": buf.getvalue()}, {"items": []},
+                              model={"repo": FLUX})
+        before = (self.root / "record.json").read_bytes()
         spec = self.d / "foreign.json"
         spec.write_text(json.dumps({"scene": self.sid, "items": [
-            {"key": f"{self.sid}-1", "source": {"job": job, "file": f"{self.sid}-1--c1.png"},
+            {"key": f"{self.sid}-extra-1", "source": {"job": extra, "file": f"{self.sid}-extra-1--c1.png"},
              "ops": [{"op": "inpaint", "box": [95, 45, 111, 61], "radius": 5}]}]}), encoding="utf-8")
-        real = cli._touchup_items
-        cli._touchup_items = lambda rec, t, spec: [(f"{self.sid}-extra-1", *x[1:]) for x in real(rec, t, spec)]
-        try:
-            code, out = run("touchup", "--root", self.root, "--film", 1, "--spec", spec, "--job-id", "touchup-foreign")
-        finally:
-            cli._touchup_items = real
+        code, out = run("touchup", "--root", self.root, "--film", 1, "--spec", spec, "--job-id", "touchup-foreign")
         self.assertEqual(code, 2, out)
         self.assertIn("is not a key of scene", out)
         self.assertEqual((self.root / "record.json").read_bytes(), before)
         self.assertFalse((self.root / "touchup").exists())
+
+    def test_touchup_refuses_without_opencv_and_writes_nothing(self):
+        """Touch-up review minor: the OpenCV-missing refusal had no test."""
+        job = self.dotted_job({"repo": FLUX})
+        before = (self.root / "record.json").read_bytes()
+        saved = touchup.cv2
+        touchup.cv2 = None
+        try:
+            code, out = self.touch(job, scene=self.sid)
+        finally:
+            touchup.cv2 = saved
+        self.assertEqual(code, 2, out)
+        self.assertIn("opencv-python-headless", out)
+        self.assertEqual((self.root / "record.json").read_bytes(), before)
+        self.assertFalse((self.root / "touchup").exists())
+        self.assertEqual([p.name for p in self.root.iterdir() if p.name.startswith(".touchup-")], [])
+
+    def test_a_touched_pick_is_refused_at_film_when_the_face_gate_cannot_run(self):
+        """Touch-up review minor: film --shots refuses a touched still it cannot face-gate (OpenCV missing)."""
+        self.picked_face_touchup("one")
+        self.overrides(**{f"{self.sid}-1": "owner viewed the touch-up at full size"})
+        stills = self.stills_of_shot_1()
+        saved = facegate.cv2
+        facegate.cv2 = None
+        try:
+            with self.assertRaises(cli.Stop) as stop:
+                stills()
+        finally:
+            facegate.cv2 = saved
+        self.assertIn("cannot be face-gated: OpenCV is not importable", str(stop.exception))
 
     def test_touchup_output_is_adopted_by_hand_copy_with_the_source_licence(self):
         """The 7-c1 route inside one root: a touch-up's output traced to its job, no crash on the job's missing

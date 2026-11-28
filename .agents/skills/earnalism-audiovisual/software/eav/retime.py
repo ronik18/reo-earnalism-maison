@@ -138,12 +138,14 @@ def clauses(text: str) -> list[tuple[str, str | None]]:
 #    the neighbouring accepted pairs (the local speaking rate), within a tight window: POS_TOL_CHARS characters at
 #    that local rate, clamped to POS_TOL_MIN_S..POS_TOL_MAX_S (about 1.5 Bengali words). A pause that is already
 #    as long as its mark's own shortest target (TARGETS low end less the jitter: a held "!" of 1.6 s, say) is
-#    stronger evidence and gets POS_TOL_LONG times that window (at most 0.9 s); a breath never does unless it is that
-#    long. The worst pair outside its window is dropped and the rest re-checked until none is. A mark left without a
+#    stronger evidence: its window is sized from the pause itself, the tight window plus POS_TOL_LONG_FRAC of the
+#    pause's length, at most POS_TOL_LONG_MAX_S (the 1.6 s held breath after "নাই!" gets 1.2 s; a 0.34 s comma
+#    pause at most 0.77 s); a breath never does unless it is that long. The worst pair outside its window is dropped and the rest re-checked until none is. A mark left without a
 #    pause stays unmatched and is reported; a breath is never stretched into its pause.
 # An unmatched pause is a breath and keeps its place and length.
 POS_PROPOSE_S, POS_PROPOSE_FRAC = 2.5, 0.12
-POS_TOL_CHARS, POS_TOL_MIN_S, POS_TOL_MAX_S, POS_TOL_LONG = 10, 0.3, 0.6, 1.5
+POS_TOL_CHARS, POS_TOL_MIN_S, POS_TOL_MAX_S = 10, 0.3, 0.6
+POS_TOL_LONG_FRAC, POS_TOL_LONG_MAX_S = 0.5, 1.2
 POS_SKIP_PER_S = 2.0
 _SPOKEN = re.compile(r"[\s\"'“”‘’()…]")
 
@@ -229,7 +231,8 @@ def match_pauses(text: str, pauses: list[tuple[float, float]], bounds: tuple[flo
     def window(rate, k=None, j=None):
         w = min(max(POS_TOL_CHARS * rate, POS_TOL_MIN_S), POS_TOL_MAX_S)
         if j is not None and inner[j][1] - inner[j][0] >= TARGETS[marks[k][1]][0] * (1 - JITTER):
-            w *= POS_TOL_LONG   # a pause already as long as its mark's punctuation pause
+            # a pause already as long as its mark's punctuation pause: a window sized from the pause itself
+            w = min(w + POS_TOL_LONG_FRAC * (inner[j][1] - inner[j][0]), POS_TOL_LONG_MAX_S)
         return w
     for _ in range(k_n + 1):   # drop the worst pair outside its local window until every pair is inside
         worst, worst_by = None, 0.0

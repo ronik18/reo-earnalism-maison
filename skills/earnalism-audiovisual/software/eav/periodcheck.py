@@ -9,7 +9,7 @@ from pathlib import Path
 
 LEXICON_PATH = Path(__file__).resolve().parents[2] / "references" / "period-lexicons.json"
 OVERRIDE_PREFIX = "period:"          # picks/gate-overrides.json {"period:<term>": "<reason>"}
-BIBLE_FIELDS = ("period_and_place", "clean_frame")
+BIBLE_FIELDS = ("period_and_place", "clean_frame", "palette_and_light", "light_by_time", "judge_attire")
 NEGATORS = {"no", "not", "without", "never", "none", "nor"}
 _CLAUSE_END = re.compile(r"[.;:,!?\n]")
 
@@ -33,7 +33,8 @@ def period_of(bible: dict, lexicon: dict) -> str:
 
 
 def bible_texts(bible: dict) -> dict:
-    """{where: text} of the bible fields the check reads: period_and_place, clean_frame, character lines."""
+    """{where: text} of the bible fields the check reads: BIBLE_FIELDS (place, clean frame, light, attire) and the
+    character lines."""
     out = {f: bible[f] for f in BIBLE_FIELDS if isinstance(bible.get(f), str)}
     chars = bible.get("characters")
     for name, c in (chars.items() if isinstance(chars, dict) else ()):
@@ -73,7 +74,13 @@ def overrides(root) -> dict:
     path = Path(root) / "picks" / "gate-overrides.json"
     if not path.is_file():
         return {}
-    data = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as e:
+        raise ValueError(f"{path} is not valid JSON ({e}); fix it before any override is read") from None
+    if not isinstance(data, dict):
+        raise ValueError(f"{path} must be a JSON object of \"<key>\": \"<reason>\" entries, not "
+                         f"{type(data).__name__}")
     return {k[len(OVERRIDE_PREFIX):]: v for k, v in data.items()
             if k.startswith(OVERRIDE_PREFIX) and isinstance(v, str) and v.strip()}
 

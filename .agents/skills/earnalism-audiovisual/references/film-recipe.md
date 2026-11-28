@@ -234,7 +234,7 @@ nothing is guessed.
   categories checked); country-limited or age-based PD (PD-US, PD-old, PD-Art …), incomplete category
   lists and Commons "Public domain" labels without the author's release are refused (the 47-region
   policy needs worldwide status). Freesound is not used.
-- **Sounds alone: `job sfx --film N --rates <rates.json> --spec sfx.json`** (`{"sfx": {"<name>": "<search words>"}}`,
+- **Sounds alone: `job sfx [--film N] --rates <rates.json> --spec sfx.json`** (`{"sfx": {"<name>": "<search words>"}}`,
   optional `"scene"`), a CPU-only Colab job with no model: the same fetch and the same licence rule, run
   without Wan, then each kept sound converted to WAV (44.1 kHz mono, at most 120 s). Its notebook sets the
   accelerator to NONE (Runtime > Change runtime type > CPU) and has no GPU or model-access cell; it carries
@@ -243,8 +243,8 @@ nothing is guessed.
   built while that key is missing**. `import` places the files in `sfx/<job>/<name>-<n>.wav` with
   `licences.json` beside them and holds the whole import when any sound lacks a record `cue.licence_ok`
   accepts: CC0, or public domain with the author's own release; a bare Commons "Public domain" label
-  (the motion-pilot4 records) is refused. A sound whose title and description name none of its search
-  words is imported but flagged for review (`sfx_review` in the import event, `needs_review` on its artifact):
+  (the motion-pilot4 records) is refused. A sound whose record's title (and description, where a record has
+  one; the Commons fetch records the title only) names none of its search words is imported but flagged for review (`sfx_review` in the import event, `needs_review` on its artifact):
   a licence says nothing about the content, so listen before it goes into `fx.json`. After the import
   the Next line points at `cue --fx`.
 
@@ -317,9 +317,11 @@ gated at import: periodic near-duplicate frames (stutter) and isolated differenc
 jump) beside it as `<key>.motion.json` (recorded with its sha256) and a contact sheet of every 4th frame. A clear
 fail (`pass` false) blocks `film --shots` unless `picks/gate-overrides.json` records a reason for that take;
 `needs_review` (borderline, nearly static, undecodable) is advisory: `film --shots` prints every such take,
-records it in the film's meta and `qc` lists it in the report. A missing, unreadable or edited `motion.json`
-never passes silently: the take is gated again on demand. Thresholds are uncalibrated (measured values are kept
-for calibration). The standalone `motiongate <clips>` gates any folder without a record.
+records it in the film's meta and `qc` lists it in the report. A borderline outlier frame or isolated jump is noted
+as such ("borderline isolated jump ... under the clear-fail level"), never as motion. A missing, unreadable or edited
+`motion.json`, one with no `motion_gate` record (a job imported before the record), or one whose `sha256` names
+another clip never passes silently: the take is gated again on demand. Thresholds are uncalibrated (measured values
+are kept for calibration). The standalone `motiongate <clips>` gates any folder without a record.
 
 **Face and eye gate (built 28 Nov 2026: `eav/facegate.py`, `facegate` command; owner: "review these minute anomalies
 very cautiously").** Scene 14 v7 shot 11 (take f01s014-9p, about 0:51 of the cut) showed the veiled mother with two
@@ -332,8 +334,12 @@ lone close-up eye, with no dark iris mass), **asymmetry** (the pair's whites or 
 strongly), **eye off the face** (takes only, held over 3 samples), **morph** (a tracked eye's white jumps in size
 between samples, blinks excluded) and **glow** (a small pale cyan light, LED-like, in a warm palette). A frame where
 no face eye is found is judged again light-normalised (stretched for night, re-balanced to the house palette for
-moonlight); `face.json` records which. One eye filling the frame (an extreme close-up, up to 25% of it) is judged on
-its own. `<key>.face.json` keeps every measurement and the thresholds (uncalibrated beyond the evidence below).
+moonlight); `face.json` records which. A light-normalised frame counts as judged only with a measured pupil in an
+eye-like white (no taller than 1.5 times its width: a stretched bed or pillow is not a face). One eye filling the
+frame (an extreme close-up, up to 25% of it) is judged on its own, unless the frame also shows a convincing eye pair
+and the lone white is more than 10 times their size (take 14y's leaf). An eye off the face must be eye-like too
+(take 9r's brass pot handle measured 1.71 tall for its width). `<key>.face.json` keeps every measurement and the
+thresholds (uncalibrated beyond the evidence below).
 A double or missing pupil on a still (held for the whole shot), or held over 3 (missing: 4) sampled frames of a take,
 is a **fail**; everything else is needs_review. Sampling every 2nd frame means a defect shorter than about 6 frames
 (0.25 s) is at most a review, and a one-frame defect on an odd frame is not seen. **Identity and age drift is not
@@ -349,7 +355,9 @@ or a take judged in under half its samples, is a review finding `not_judged`, li
 cut's meta (`face_media`), and `qc` runs the gate on exactly those files (cached by sha256 in `qc/faces/<scene>/`).
 A pick changed after assembly is reported (`faces.stale`, `FACE STALE`) and fails `faces` until `film --shots`
 rebuilds the cut; a recorded file that changed or vanished is `not_run:faces`. A cut assembled before the record
-existed is judged on the current picks, with an advisory saying so. `qc` draws the **face close-up sheet**
+existed is `not_run:faces` (a failure) until `film --shots` rebuilds it: its current picks are still judged and
+listed, but they need not be what the cut shows, so they never pass it. A picked file outside the title root is
+recorded by its absolute path and judged like any other. `qc` draws the **face close-up sheet**
 `qc/<scene>-faces.jpg`: face crops enlarged about 3×, every 4th frame of each take plus every flagged frame,
 flagged frames boxed in red (fail) or orange (review); a take or still with no face found shows whole frames
 instead. `film --shots` draws the same sheet and prints its path and every finding. A fail fails `qc` (`faces`)
@@ -361,7 +369,9 @@ start still `pilot/v6/art/f01s014-9.png` carries the **same** double pupil (FLUX
 flagged, while its touch-up `f01s014-9-onepupil.png` passes; takes 12a, 13s, 13t, 14x and the scene's other picked
 stills raise nothing; the pale cyan LED in the original take 12a and in `anchor-hem.png` is listed as a glow.
 Fix round 1 (28 Nov): a face eye is judged in 71% of the r9 still candidates of both titles (55% before), and in
-every scene 14 shot whose plan names a character (shots 4, 5, 7, 8, 10, 11, 12).
+every scene 14 shot whose plan names a character (shots 4, 5, 7, 8, 10, 11, 12). Hardening (28 Nov): with the
+stricter light-normalised re-judge, 251 of the 384 r9 candidates are judged (271 before; no fail or review changed);
+the other 20 now say not judged instead of counting a bed, a landscape or a pupil-less dark mass as a face.
 
 **How each gate treats "not run", "unclear" and a fail:**
 
@@ -369,7 +379,7 @@ every scene 14 shot whose plan names a character (shots 4, 5, 7, 8, 10, 11, 12).
 |---|---|---|---|---|
 | Still gate (Colab) | needs_review | needs_review: advisory until `gate-calibration.json`, then `--override` | blocks unless `--override-fail` / `gate-overrides.json` | presence of `gate-calibration.json` |
 | Motion gate (import) | gated on demand by `film --shots` | needs_review: printed, recorded, listed by `qc` | blocks unless `gate-overrides.json` | uncalibrated |
-| Face gate (`qc`, `film --shots`) | `not_run:faces` = fail; a stale cut fails | needs_review, and not judged where a character is planned: on the sheet, listed by `qc` | fails `qc` unless `gate-overrides.json` has `faces:<key>` | uncalibrated beyond scene 14 |
+| Face gate (`qc`, `film --shots`) | `not_run:faces` = fail; a stale cut or one predating the face media record fails | needs_review, and not judged where a character is planned: on the sheet, listed by `qc` | fails `qc` unless `gate-overrides.json` has `faces:<key>` | uncalibrated beyond scene 14 |
 | Voicecheck words | `pass: None`, joins, NOT RUN listed by `qc` | provisional ceiling: warning | redo | median of accepted takes |
 | Voicecheck absolute limits | n/a | warning with the measured value | warning until calibrated (`calibrated_limits`), then redo; 3 takes, then the owner | owner-calibrated |
 | Voicecheck relative and signal checks | n/a | n/a | redo; 3 takes, then the owner; `--accept PID=reason` | profile of the book |

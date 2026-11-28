@@ -216,3 +216,43 @@ def test_endorsed_v4_take_keeps_the_held_breath_after_nai(tmp_path):
     nai = min(moved, key=lambda p: abs(p[0] - out["cuts"][1]))
     taha = min(moved, key=lambda p: abs(p[0] - out["cuts"][0]))
     assert nai[1] - nai[0] > 1.1 and taha[1] - taha[0] < 0.45       # never the other way round
+
+
+def test_a_long_pause_window_is_sized_from_the_pause():
+    """Adopt minor: the held breath after "নাই!" kept a 45 ms margin inside a fixed 0.9 s window. A pause already as
+    long as its punctuation pause now gets the tight window plus half its length, at most 1.2 s; a short comma
+    pause gets less than the old 0.9 s."""
+    text = "এক দুই তিন চার পাঁচ ছয় সাত আট নয় দশ এগারো নাই! বারো তেরো চোদ্দ পনেরো ষোলো সতেরো।"
+    pauses, bounds = _placed(text, [1.6])
+    late = [(a + 1.0, b + 1.0) for a, b in pauses]                 # the held breath 1.0 s after its estimate
+    rows = retime.match_pauses(text, late, bounds)
+    assert (rows[0]["pause"], rows[0]["tol_s"]) == (0, retime.POS_TOL_LONG_MAX_S)
+    assert retime.match_pauses(text, [(a + 1.3, b + 1.3) for a, b in pauses], bounds)[0]["pause"] is None
+    import json
+    from pathlib import Path
+    scene = json.loads((Path(__file__).parent / "fixtures" / "scene14.json").read_text(encoding="utf-8"))["scene"]["text"]
+    rows = retime.match_pauses(scene, V4_PAUSES, V4_SPEECH)
+    nai = next(r for r in rows if r["kind"] == "turn")
+    assert nai["tol_s"] == 1.2 and nai["tol_s"] - abs(nai["error_s"]) > 0.4      # was 0.9 - 0.765
+    comma = "এক দুই তিন চার পাঁচ ছয় সাত, আট নয় দশ এগারো বারো তেরো চোদ্দ পনেরো।"
+    short = retime.match_pauses(comma, *_placed(comma, [0.34], rate=0.12))
+    assert short[0]["pause"] == 0 and short[0]["tol_s"] < 0.9
+
+
+def test_every_matched_pause_lies_inside_its_window():
+    """Adopt minor: scene-timing re-checked abs(error_s) > tol_s after match_pauses, a branch that could never run
+    because match_pauses drops every pair outside its window. The invariant is tested here instead."""
+    import json
+    from pathlib import Path
+    scene = json.loads((Path(__file__).parent / "fixtures" / "scene14.json").read_text(encoding="utf-8"))["scene"]["text"]
+    cases = [(scene, V4_PAUSES, V4_SPEECH)]
+    text = "এক দুই তিন চার পাঁচ ছয় সাত, আট নয় দশ এগারো বারো তেরো চোদ্দ পনেরো, ষোলো সতেরো আঠারো উনিশ কুড়ি।"
+    for shift in (0.0, 0.4, 0.8, 1.5):
+        pauses, bounds = _placed(text, [0.5, 0.9], rate=0.1, rates=[0.08, 0.13, 0.09])
+        cases.append((text, [(a + shift, b + shift) for a, b in pauses], bounds))
+    for t, pauses, bounds in cases:
+        for r in retime.match_pauses(t, pauses, bounds):
+            assert r["pause"] is None or abs(r["error_s"]) <= r["tol_s"] + 1e-3, r
+    from eav import cli
+    src = Path(cli.__file__).read_text(encoding="utf-8")
+    assert 'abs(r["error_s"]) > r["tol_s"]' not in src

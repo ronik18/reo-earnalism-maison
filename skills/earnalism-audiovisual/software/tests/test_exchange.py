@@ -325,6 +325,23 @@ class ExchangeCliTests(unittest.TestCase):
         self.assertEqual(self.leftovers(), [])
         self.assertFalse((self.root / "narration" / self.job_id).exists())
 
+    def test_collect_names_the_missing_reservation_and_the_ledger_it_read(self):
+        """clips-f01s014-fix-r1: the reservation was written only into a worktree's copy of the ledger; collect must
+        say which job has no reservation and which ledger file it read, before downloading anything."""
+        self.staged()
+        rec = Record.load(self.root)
+        ledger = (self.root / rec.data["ledger"]).resolve()
+        entries = json.loads(ledger.read_text())
+        ledger.write_text(json.dumps([e for e in entries if e["job_id"] != self.job_id]))
+        code, out, calls = self.collect(self.tar_folder(self.outputs_folder()))
+        self.assertEqual(code, 4, out)
+        self.assertEqual(calls, [])                                         # nothing downloaded
+        self.assertIn(f"job {self.job_id} has no reservation", out)
+        self.assertIn(str(ledger), out)
+        self.assertIn("worktree", out)
+        self.assertFalse((self.root / "narration" / self.job_id).exists())
+        self.assertEqual(self.leftovers(), [])
+
     def test_collect_needs_a_staged_exchange(self):
         code, out, calls = self.collect(self.tar_folder(self.outputs_folder()))
         self.assertEqual(code, 2, out)

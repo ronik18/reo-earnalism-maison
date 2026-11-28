@@ -865,7 +865,7 @@ class FilmClipsTests(unittest.TestCase):
         src = "\n".join(codes)
         self.assertIn("Wan-AI/Wan2.2-TI2V-5B-Diffusers", src)
         self.assertIn("depth-anything/Depth-Anything-V2-Small-hf", src)
-        self.assertIn("MIN_VRAM_GIB = 21", src)
+        self.assertIn(f"MIN_VRAM_GIB = {colab_jobs.L4_MIN_VRAM_GIB}", src)   # one L4 floor (Task 1 minor)
         self.assertIn("quality=10", src)
         self.assertEqual(codes[0], "RUN = False")
         for c in codes[1:]:
@@ -1033,7 +1033,7 @@ class FilmClipsTests(unittest.TestCase):
             (folder / "manifest.json").write_text(json.dumps({"job_id": "film-again", "status": "INCOMPLETE"}))
             exec(config + guard, {})                                   # INCOMPLETE: a resume may run
             (folder / "manifest.json").write_text(json.dumps({"job_id": "film-again", "status": "COMPLETE"}))
-            with self.assertRaisesRegex(RuntimeError, "already finished and uploaded.*exchange-collect.*new job"):
+            with self.assertRaisesRegex(RuntimeError, "already finished: its Drive folder holds a COMPLETE manifest.*exchange-collect.*new job"):
                 exec(config + guard, {})
             (folder / "manifest.json").write_text(json.dumps({"job_id": "other", "status": "COMPLETE"}))
             exec(config + guard, {})
@@ -1801,7 +1801,8 @@ class SfxJobTests(unittest.TestCase):
             self.assertIn("RUN is not True", c)
         # Task 1's re-run guard sits right after the config cell
         self.assertIn("JOB_ID = ", codes[1])
-        self.assertIn("this job already finished and uploaded", codes[2])
+        self.assertIn("this job already finished: its Drive folder holds a COMPLETE manifest", codes[2])
+        self.assertNotIn("uploaded", codes[2].split("RuntimeError(")[1].split(")")[0])
         self.assertTrue(any("def run_sfx_stage" in c for c in codes))
         self.assertTrue(any("def may_start" in c for c in codes))
         with zipfile.ZipFile(r["inputs_zip"]) as z:

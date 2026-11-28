@@ -139,8 +139,10 @@ signed authority file stay for reels). Resume is journalled: `done.json` keeps f
 session is reserved first:** `job film_clips --resume <job_id> --from <the partial download>` reserves the
 remaining items' forecast as a ledger entry linked to the job (`resume_of`), within the title and month caps,
 and writes the resume notebook whose hard stop is that reservation; the job then imports or closes with the
-CU of all its sessions, and the job and its resumes settle together. **Settling never overruns a cap:**
-actual units above the reservation that would take the title past its lifetime cap or the month past 100 CU are
+CU of all its sessions, and the job and its resumes settle together: the actual units are booked session by
+session in reservation order, each entry (and its month) up to what it reserved, the last one the rest, so a
+resume reserved in the next month is booked to that month. **Settling never overruns a cap:**
+actual units above the reservation that would take the title past its lifetime cap or a month past 100 CU are
 refused (exit 3, nothing settled): hold for the owner. A stalled batch that cannot be resumed is `close`d with
 the units Colab shows.
 

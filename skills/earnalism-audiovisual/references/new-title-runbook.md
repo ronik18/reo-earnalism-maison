@@ -17,14 +17,17 @@ Reserve means the job's forecast goes on the ledger when `job` builds it, before
 | 5 | Period check of the world bible | `python3 -m eav.cli lookbook-check --root R` (exit 1 on a period-wrong term; fix the bible first) | a held term needs the owner's reason in `picks/gate-overrides.json` | 0 |
 | 6 | Stills (3 candidates per shot) | `python3 -m eav.cli job stills --root R --rates rates.json --film 1 --spec stills.json` -> Colab -> `python3 -m eav.cli import` -> `python3 -m eav.cli pick` | owner runs Colab (`RUN = True`); a reviewer checks every candidate at full size | **reserved at `job stills`** (A100 jobs carry an L4 fallback and reserve the dearer run) |
 | 7 | Picks into the scene | `python3 -m eav.cli adopt --root R --spec adopt.json --scene <id>` | the owner's picks | 0 |
-| 8 | Wan shots and depth maps | `python3 -m eav.cli job film_clips ...` -> Colab -> `import` (motion gate); a cut-short job: `job film_clips --resume <job_id> --from <download>` | owner runs Colab; re-running a finished job is refused, build a new job | **reserved at `job film_clips`**; a resume reserves its rest |
+| 8 | Wan shots and depth maps | `python3 -m eav.cli job film_clips ...` -> Colab -> `import` (motion gate); a cut-short job: `job film_clips --resume <job_id> --from <download>` | owner runs Colab; re-running a finished job is refused, build a new job | **reserved at `job film_clips`** (A100 jobs carry an L4 fallback and reserve the dearer run; on an L4 one session renders what fits, the rest by `--resume`); a resume reserves its rest |
 | 9 | Sound effects (optional) | `python3 -m eav.cli job sfx ...` (CPU only) | refused until `rates.json` has a sourced `units_per_hour_cpu`, which is pending from the owner | reserved at `job sfx` once the rate exists |
 | 10 | Music and cue | `python3 -m eav.cli job music ...` -> `import` -> `python3 -m eav.cli cue --root R --scene <id> --stems <music job> --pick --tonic D` | owner runs Colab | reserved at `job music` |
 | 11 | Scene film | `python3 -m eav.cli film --root R --shots --scene <id> --logo L --end-card E --title T --author A` | none | 0 |
 | 12 | Checks | `python3 -m eav.cli qc --root R` (includes the `faces` gate and `qc/<scene>-faces.jpg`) | the minute anomaly review in `SKILL.md`; owner review of the first package | 0 |
 | 13 | Audio to Maison | `python3 -m eav.cli bundle-audio --root R --out B`, then `attach_audiovisual_audio stage` | owner approves the clearance evidence; publish only when told and where told | 0 |
 
-Fixing a defect costs a re-run. A fix job is a new job (`-r2`, `-r3`) and settles on its own figure.
+Fixing a defect costs a re-run. A fix job is a new job (`-r2`, `-r3`) and settles on its own figure. `cost-report`
+counts every id carrying `-rN`, `-r1` included, as a re-run (a first attempt that was itself named `-r1` is counted
+too), and attributes to a scene only the jobs whose id names it (`fNNsNNN`); title-level jobs count in the kind
+totals, not in the per-scene median.
 
 ## What it costs: an estimate, from one scene of বিচারক
 

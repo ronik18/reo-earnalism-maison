@@ -52,7 +52,9 @@ python3 -m eav.cli exchange-stage <job_id> --root <title root>
 4. Put `exchange.json` and the notebook in the job's Drive folder. The owner runs it.
    The notebook refuses to start when the URLs would expire before its hard stop.
 5. `python3 -m eav.cli exchange-collect <job_id> --root <title root> --units <CU Colab shows>`
-   downloads `outputs.tar`, extracts it inside the title root (flat regular files only:
+   first checks that the ledger this root pins holds the job's open reservation (if not, it holds with exit 4,
+   naming the job and the ledger file it read, and downloads nothing: a reservation written into another
+   checkout's or a worktree's copy of the ledger is not seen), then downloads `outputs.tar`, extracts it inside the title root (flat regular files only:
    absolute paths, `..`, sub-directories, links, devices and duplicate names are refused)
    and hands the folder to the normal import: every manifest, sha256, `COMPLETE` status
    and job-item check still applies. The temporary folder is removed on success and on

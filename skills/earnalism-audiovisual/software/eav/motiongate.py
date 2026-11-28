@@ -13,8 +13,8 @@ False only for a clear defect; a borderline reading sets needs_review with pass 
 (`film --shots`) never refuses it. A clip that cannot be decoded is needs_review, never a pass without a
 look. The contact sheet tiles every 4th frame into one PNG next to the clip (spec: hands-and-eyes review).
 
-`gate_clip(mp4)` also writes `<key>.motion.json` (verdict, thresholds, measured values) beside the clip so
-the thresholds can be calibrated later. A gated clip is never modified: only new sibling files are written.
+`gate_clip(mp4)` also writes `<key>.motion.json` (verdict, the clip's sha256, thresholds and
+measured values) beside the clip. A gated clip is never modified: only new sibling files are written.
 """
 import json
 import math
@@ -22,6 +22,8 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
+
+from .record import sha256_file
 
 # ALL UNCALIBRATED: first-guess values from the 27 Nov ruling, to be tuned on real Wan takes from the
 # measured values kept in <key>.motion.json. The assembler only refuses a clear fail (pass False).
@@ -163,10 +165,15 @@ def check_clip(mp4, sheet=True, thresholds: dict = None) -> dict:
             res["pass"] = False
             res["notes"].append(f"{'outlier frame' if kind == 'glitch' else 'isolated jump'} at frame {s + 1}: "
                                 f"{peak:.1f} = {peak / base:.1f}x the median (back {back:.2f} vs fwd {fwd:.2f})")
-        else:
+        elif kind == "motion":
             res["needs_review"] = True
             res["notes"].append(f"difference spike at frame {s + 1} looks like motion, not an outlier: "
                                 f"{peak / base:.1f}x the median")
+        else:   # an outlier frame or a step that stays, too small to be a clear defect: never called motion
+            res["needs_review"] = True
+            res["notes"].append(f"borderline {'outlier frame' if kind == 'glitch' else 'isolated jump'} at frame "
+                                f"{s + 1}: {peak:.1f} = {peak / base:.1f}x the median, under the clear-fail level "
+                                f"({t['spike_rel']:g}x and {t['spike_abs']:g})")
     res["measured"]["peak_diff"] = round(float(d.max()), 4)
     if not res["pass"]:
         res["needs_review"] = False  # a clear fail is not advisory
@@ -182,6 +189,7 @@ def gate_clip(mp4, out_dir=None) -> dict:
     if res["contact_sheet"]:
         res["contact_sheet"] = Path(res["contact_sheet"]).name
     res["clip"] = mp4.name
+    res["sha256"] = sha256_file(mp4)   # N3: the verdict names the clip it judged
     res["thresholds"] = dict(THRESHOLDS)
     res["thresholds_calibrated"] = False
     (out_dir / (mp4.stem + ".motion.json")).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n",

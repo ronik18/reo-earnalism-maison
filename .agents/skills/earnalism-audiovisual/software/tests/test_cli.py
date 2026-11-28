@@ -928,6 +928,45 @@ class RoundTwo:
         self.assertEqual((ledger["fc-1"]["units"], ledger["fc-1-resume-1"]["units"]), (1.1, 0))
         self.assertEqual(ledger["fc-1-resume-1"]["state"], "settled")
 
+    def test_film_clips_resume_of_an_a100_job_rearms_its_l4_fallback_stop(self):
+        """Task 1 minor: the CLI's hand-off of the L4 fallback stop to the resume notebook had no test. An A100 job
+        with an L4 fallback is resumed: the resume reserves the larger CU run and its notebook carries the L4 run's
+        stop (one session at most)."""
+        import re
+        from eav import budget
+        self.init_and_plan()
+        rates = self.d / "film-rates.json"
+        rates.write_text(json.dumps(self.FILM_RATES))
+        art = self.d / "art"
+        art.mkdir()
+        Image.new("RGB", (1280, 704), (40, 80, 120)).save(art / "start.png")
+        spec = self.d / "clips.json"
+        spec.write_text(json.dumps({"art_dir": str(art), "min_vram_gib": 30, "items": [
+            {"key": f"pilot-{i}", "image": "start.png", "width": 1280, "height": 704, "seed": i,
+             "prompt": "A lamp flame flickers; static locked-off camera.", "continue_from": None} for i in (1, 2)]}))
+        code, out = run("job", "film_clips", "--root", self.root, "--rates", rates, "--spec", spec, "--job-id", "fc-a")
+        self.assertEqual(code, 0, out)
+        part = self.d / "partial"
+        part.mkdir()
+        (part / "pilot-1.mp4").write_bytes(b"clip-one")
+        (part / "done.json").write_text(json.dumps({"pilot-1": hashlib.sha256(b"clip-one").hexdigest()}))
+        code, out = run("job", "film_clips", "--root", self.root, "--rates", rates, "--resume", "fc-a", "--from", part)
+        self.assertEqual(code, 0, out)
+        cells = json.loads((self.root / "jobs" / "fc-a" / "film_clips.resume-1.ipynb").read_text())["cells"]
+        src = "".join("".join(c["source"]) for c in cells)
+        stop = {k: int(re.search(rf"^{k} = (\d+)$", src, re.M).group(1))
+                for k in ("DEADLINE_SECONDS", "FALLBACK_DEADLINE_SECONDS")}
+        ev = [e for e in Record.load(self.root).data["events"] if e["result"] == "resume_reserved"][-1]["detail"]
+        self.assertEqual(ev["keys"], ["pilot-2"])
+        self.assertGreater(stop["FALLBACK_DEADLINE_SECONDS"], stop["DEADLINE_SECONDS"])   # the L4 runs slower ...
+        self.assertLessEqual(stop["FALLBACK_DEADLINE_SECONDS"], budget.SESSION_S)          # ... in one session
+        ledger = {e["job_id"]: e for e in json.loads(self.ledger.read_text())}
+        res = ledger["fc-a-resume-1"]
+        self.assertEqual((res["resume_of"], res["state"]), ("fc-a", "reserved"))
+        l4_cu = stop["FALLBACK_DEADLINE_SECONDS"] / 3600 * self.FILM_RATES["film_clips"]["units_per_hour_l4"]
+        a100_cu = stop["DEADLINE_SECONDS"] / 3600 * self.FILM_RATES["film_clips"]["units_per_hour_a100"]
+        self.assertAlmostEqual(res["units"], max(l4_cu, a100_cu), delta=0.01)          # the dearer run, reserved
+
     def test_pre_cinematic_film_is_refused_once_a_shot_plan_exists(self):
         """C3: a film with a shot plan is a cinematic film; the legacy assembly would skip qc's film gates."""
         self.film_ready()
@@ -2727,7 +2766,10 @@ class SceneTimingPositionTests(unittest.TestCase):
         self.assertAlmostEqual(rows[1]["end"], pauses[1][0], delta=0.03)
         self.assertEqual(len(breaths), 1)
         self.assertAlmostEqual(breaths[0]["start"], pauses[2][0], delta=0.03)
-        self.assertTrue(all(0.3 <= b["tol_s"] <= 0.9 for b in bounds))      # I1: a tolerance well under a second
+        # I1: a tight tolerance; a pause already as long as its punctuation pause adds half its length (adopt minor),
+        # never past POS_TOL_LONG_MAX_S, and the breath above still keeps its place
+        from eav import retime
+        self.assertTrue(all(0.3 <= b["tol_s"] <= retime.POS_TOL_LONG_MAX_S for b in bounds))
 
     def test_a_comma_without_its_pause_is_reported_not_paired_with_a_breath_1_2_s_later(self):
         """I1: the comma's pause is missing and a breath sits 1.2 s after it, inside the next clause: the boundary is

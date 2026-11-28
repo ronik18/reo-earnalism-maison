@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image
 
 from eav import cli, motiongate
+from eav.record import sha256_file
 
 W, H, N = 160, 90, 49
 
@@ -33,6 +34,13 @@ def write_clip(path: Path, order, shifts=None, kernel=61, contrast=150):
     p.communicate(b"".join(f.tobytes() for f in frames))
     assert p.returncode == 0
     return path
+
+
+def _recorded(root, *sidecars):
+    """A record stand-in whose motion_gate artifacts are these sidecars, as import records them."""
+    return SimpleNamespace(root=root, data={"artifacts": [
+        {"kind": "motion_gate", "path": p.relative_to(root).as_posix(), "sha256": sha256_file(p)}
+        for p in sidecars]})
 
 
 class MotionGateTests(unittest.TestCase):
@@ -113,6 +121,26 @@ class MotionGateTests(unittest.TestCase):
         self.assertTrue(r["diff_spikes"], r)
         self.assertTrue(r["diff_spikes"][0]["clear"])
 
+    def test_a_step_that_stays_is_a_jump_and_fails_when_clear(self):
+        """Minor (Task 15 review): the "jump" kind (an isolated step that stays) had no test of its own."""
+        slow = dict(kernel=121, contrast=20)
+        r = motiongate.check_clip(write_clip(self.d / "j.mp4", range(N), shifts={i: i + 100 for i in range(20, N)},
+                                             **slow), sheet=False)
+        self.assertFalse(r["pass"], r)
+        self.assertEqual([(s["index"], s["kind"], s["clear"]) for s in r["diff_spikes"]], [(19, "jump", True)])
+        self.assertIn("isolated jump at frame 20", r["notes"][0])
+
+    def test_a_borderline_jump_is_never_called_motion(self):
+        """Minor (Task 15 review): a borderline glitch or jump spike was noted as "looks like motion"."""
+        slow = dict(kernel=121, contrast=20)
+        r = motiongate.check_clip(write_clip(self.d / "b.mp4", range(N), shifts={i: i + 30 for i in range(20, N)},
+                                             **slow), sheet=False)
+        self.assertTrue(r["pass"] and r["needs_review"], r)
+        self.assertEqual([(s["kind"], s["clear"]) for s in r["diff_spikes"]], [("jump", False)])
+        self.assertNotIn("looks like motion", " ".join(r["notes"]))
+        self.assertIn("borderline isolated jump at frame 20", r["notes"][0])
+        self.assertIn("under the clear-fail level", r["notes"][0])
+
     def test_contact_sheet_every_4_frames(self):
         mp4 = write_clip(self.d / "c.mp4", range(N))
         r = motiongate.check_clip(mp4)
@@ -137,6 +165,7 @@ class MotionGateTests(unittest.TestCase):
         j = json.loads((self.d / "g.motion.json").read_text())
         self.assertEqual(j["contact_sheet"], "g.contact.png")
         self.assertFalse(j["thresholds_calibrated"])
+        self.assertEqual(j["sha256"], sha256_file(mp4))   # N3: the verdict names the clip it judged
         self.assertIn("median_diff", j["measured"])
         self.assertEqual(j["thresholds"]["spike_rel"], motiongate.THRESHOLDS["spike_rel"])
         self.assertTrue(r["pass"])
@@ -178,8 +207,30 @@ class MotionGateTests(unittest.TestCase):
         mp4 = write_clip(clips / "s1-1a.mp4", range(N))
         (clips / "s1-1a.motion.json").write_text(json.dumps({"pass": True, "needs_review": True, "notes": ["x"]}))
         items = {"s1-1a": {"job_id": "job1", "item": {"key": "s1-1a", "shot": 1}}}
-        got = cli._shot_assets(SimpleNamespace(root=root), "film-01", "s1", {"n": 1, "motion": "wan"}, items, {}, root)
+        got = cli._shot_assets(_recorded(root, clips / "s1-1a.motion.json"), "film-01", "s1",
+                               {"n": 1, "motion": "wan"}, items, {}, root)
         self.assertEqual(got["clips"], [mp4])
+
+    def test_an_unrecorded_or_foreign_motion_json_is_never_trusted(self):
+        """N3: a sidecar with no recorded motion_gate artifact (a job imported before the record) or one naming
+        another clip by its sha256 is gated again, never read as the take's verdict."""
+        root = self.d / "rec"
+        clips = root / "film_clips" / "job1" / "clips"
+        clips.mkdir(parents=True)
+        bad = write_clip(clips / "s1-1a.mp4", [i - (i % 4 == 3) for i in range(N)])   # a real stutter
+        mj = clips / "s1-1a.motion.json"
+        mj.write_text(json.dumps({"pass": True, "needs_review": False, "notes": []}))   # a pre-fix "pass", no hash
+        items = {"s1-1a": {"job_id": "job1", "item": {"key": "s1-1a", "shot": 1}}}
+        shot = {"n": 1, "motion": "wan"}
+        with self.assertRaises(cli.Stop) as cm:                        # unrecorded: gated now, and it fails
+            cli._shot_assets(_recorded(root), "film-01", "s1", shot, items, {}, root)
+        self.assertIn("motion gate", str(cm.exception))
+        mj.write_text(json.dumps({"pass": True, "needs_review": False, "notes": [], "sha256": "0" * 64}))
+        with self.assertRaises(cli.Stop):                              # recorded, but it judged another clip
+            cli._shot_assets(_recorded(root, mj), "film-01", "s1", shot, items, {}, root)
+        mj.write_text(json.dumps({"pass": True, "needs_review": False, "notes": []}))
+        got = cli._shot_assets(_recorded(root, mj), "film-01", "s1", shot, items, {}, root)   # recorded at import
+        self.assertEqual(got["clips"], [bad])
 
     def test_film_lists_needs_review_takes_and_gates_a_missing_verdict_on_demand(self):
         """I12: a borderline take reaches the operator (returned for film --shots and qc); a take whose motion.json
@@ -191,8 +242,8 @@ class MotionGateTests(unittest.TestCase):
         (clips / "s1-1a.motion.json").write_text(json.dumps({"pass": True, "needs_review": True, "notes": ["borderline"]}))
         review = {}
         items = {"s1-1a": {"job_id": "job1", "item": {"key": "s1-1a", "shot": 1}}}
-        cli._shot_assets(SimpleNamespace(root=root), "film-01", "s1", {"n": 1, "motion": "wan"}, items, {}, root,
-                         review=review)
+        cli._shot_assets(_recorded(root, clips / "s1-1a.motion.json"), "film-01", "s1", {"n": 1, "motion": "wan"},
+                         items, {}, root, review=review)
         self.assertEqual(review["s1-1a"]["notes"], "borderline")
         self.assertEqual((review["s1-1a"]["scene"], review["s1-1a"]["shot"]), ("s1", 1))
         bad = write_clip(clips / "s1-2a.mp4", [i - (i % 4 == 3) for i in range(N)])   # a stutter, never gated

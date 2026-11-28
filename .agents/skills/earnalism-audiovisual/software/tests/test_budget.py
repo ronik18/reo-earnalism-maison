@@ -8,7 +8,9 @@ from pathlib import Path
 from eav import cli
 from eav.budget import BudgetExceeded, Ledger, cost_summary, title_cap, fit_reel_job, forecast, forecast_seconds
 
-FIXTURE = Path(__file__).parent / "fixtures" / "ledger-f01s014.json"   # scene 14 entries copied from the live ledger
+# scene 14 entries copied from the live ledger; the forecast_units of the later jobs were added by hand (the live
+# entries written before reserve kept a forecast have none)
+FIXTURE = Path(__file__).parent / "fixtures" / "ledger-f01s014.json"
 
 RATES = {"reel": {"s_per_step": 1.0, "units_per_hour": 10.0}}
 
@@ -174,8 +176,24 @@ def test_settle_refuses_an_overrun_past_the_caps_and_settles_resumes_with_their_
     led.reserve("t", "2026-12", 1.5, "job2-resume-1", resume_of="job2")
     led.settle("job2", 2.4)                          # within job2 + its resume: allowed
     rows = {e["job_id"]: e for e in led._load()}
-    assert (rows["job2"]["units"], rows["job2-resume-1"]["units"], rows["job2-resume-1"]["state"]) == (2.4, 0, "settled")
-    assert led.spent("t", None) == 55.0 + 2.0 + 2.4
+    # each session takes up to its reservation, in order (N2), so the total counts once
+    assert (rows["job2"]["units"], rows["job2-resume-1"]["units"], rows["job2-resume-1"]["state"]) == (1.0, 1.4, "settled")
+    assert abs(led.spent("t", None) - (55.0 + 2.0 + 2.4)) < 1e-9
+
+
+def test_a_resume_reserved_in_a_later_month_is_booked_to_that_month(tmp_path):
+    """N2 (final re-review): settle booked every session's units to the job's first month."""
+    from eav.budget import Ledger
+    led = Ledger(tmp_path / "ledger.json")
+    led.reserve("t", "2026-11", 2.0, "clips-a")
+    led.reserve("t", "2026-12", 1.5, "clips-a-resume-1", resume_of="clips-a")
+    led.settle("clips-a", 3.0)                       # the first session used its 2.0, the resume the rest
+    assert (led.spent(None, "2026-11"), led.spent(None, "2026-12")) == (2.0, 1.0)
+    assert led.spent("t", None) == 3.0
+    led.reserve("t", "2026-11", 1.0, "clips-b")
+    led.reserve("t", "2026-12", 1.0, "clips-b-resume-1", resume_of="clips-b")
+    led.settle("clips-b", 2.5)                       # an overrun goes to the last session, inside the caps
+    assert (led.spent(None, "2026-11"), led.spent(None, "2026-12")) == (3.0, 2.5)
 
 
 class CostSummaryTests(unittest.TestCase):
@@ -214,6 +232,46 @@ class CostSummaryTests(unittest.TestCase):
         self.assertIn("Estimate for 10 scene(s): 10 x 6.65 CU", text)
         self.assertIn("based on 1 scene(s) (f01s014)", text)
         self.assertIn("An estimate, not a forecast", text)
+
+    def cost_report(self, entries, *extra):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = Path(tmp.name) / "report-ledger.json"
+        path.write_text(json.dumps(entries), encoding="utf-8")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = cli.main(["cost-report", "--ledger", str(path), "--title", "t", *extra])
+        return code, out.getvalue()
+
+    def test_cost_report_estimate_is_the_median_of_several_scenes(self):
+        """Task 4 minor: the median was exercised on one scene only."""
+        e = lambda jid, units: {"job_id": jid, "title": "t", "month": "2026-11", "units": units, "state": "settled",
+                                "forecast_units": units}
+        code, text = self.cost_report([e("stills-f01s001", 1.0), e("stills-f01s002", 5.0), e("clips-f01s002", 1.0),
+                                       e("stills-f01s003", 2.0)], "--scenes", "4")
+        self.assertEqual(code, 0, text)
+        self.assertIn("Estimate for 4 scene(s): 4 x 2.00 CU", text)          # median of 1, 6, 2
+        code, text = self.cost_report([e("stills-f01s001", 1.0), e("stills-f01s002", 4.0)], "--scenes", "2")
+        self.assertIn("2 x 2.50 CU", text)                                   # even count: the mean of the middle two
+
+    def test_cost_report_refuses_fewer_than_one_scene(self):
+        """Task 4 minor: --scenes 0 or below was accepted."""
+        for n in ("0", "-3"):
+            code, text = self.cost_report([], "--scenes", n)
+            self.assertEqual(code, 2, text)
+            self.assertIn("at least one scene", text)
+
+    def test_cost_report_shows_n_a_without_a_recorded_forecast(self):
+        """Task 4 minor: the n/a forecast display and the partial no_forecast note were untested."""
+        old = {"job_id": "stills-f01s001", "title": "t", "month": "2026-11", "units": 1.0, "state": "settled"}
+        code, text = self.cost_report([old])
+        row = next(line for line in text.splitlines() if line.startswith("stills"))
+        self.assertEqual(row.split()[3:5], ["n/a", "n/a"])
+        self.assertIn("(1 of 1 without a recorded forecast)", row)
+        code, text = self.cost_report([old, {**old, "job_id": "stills-f01s002", "forecast_units": 0.5}])
+        row = next(line for line in text.splitlines() if line.startswith("stills"))
+        self.assertEqual(row.split()[3:5], ["0.50", "0.50"])                  # the recorded one, its overrun
+        self.assertIn("(1 of 2 without a recorded forecast)", row)
 
     def test_cost_report_stops_on_a_title_with_nothing_settled(self):
         out = io.StringIO()

@@ -42,7 +42,7 @@ try:  # fail closed: without OpenCV the gate cannot run, and the caller records 
 except ImportError:  # pragma: no cover - the container ships opencv-python-headless
     cv2 = None
 
-VERSION = 2
+VERSION = 3
 CODE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()   # a cached verdict is re-measured on any change
 METHOD = ("classical OpenCV (sclera/pupil geometry on flat 2-D art), no model, no download; OpenCV is Apache-2.0 "
           "(references/model-licences.md)")
@@ -95,8 +95,11 @@ THRESHOLDS = {
     "missing_persist": 4,         # clip: a missing pupil at one place in >= this many sampled frames fails
     "missing_min_side": 18,       # missing pupil is judged only on eyes at least this many px on their short side
     "missing_dark_rel": 0.8,      # missing: no dark mass thicker than this x the minimum pupil radius in the eye
-    "open_min_ratio": 0.35,
-    "judged_min_frac": 0.5,       # with a character expected, fewer judged samples than this: not_judged review       # an eye is open when its sclera hull is at least this tall for its width
+    "open_min_ratio": 0.35,       # an eye is open when its sclera hull is at least this tall for its width
+    "eye_max_open": 1.5,          # ... and eye-like when at most this tall for its width: the scene 14 eyes measure
+                                  # 0.54-1.05; take 9r's brass pot handle 1.71 and still 3's bed 3.0 (eye off the
+                                  # face and the light-normalised re-judge need an eye-like white)
+    "judged_min_frac": 0.5,       # with a character expected, fewer judged samples than this: not_judged review
     "pair_min_sep": 1.0,          # two eyes are a pair: centres 1-5 eye widths apart ...
     "pair_max_sep": 5.0,
     "pair_max_dy": 1.2,           # ... at most this many eye heights apart vertically
@@ -241,9 +244,11 @@ def _doubles(M, pupils, t):
     return out
 
 
-def _judged(res, t) -> bool:
-    """A face eye was judged: an eye white on skin with an iris or pupil in it."""
-    return any(e["skin"] >= t["skin_min"] and e["iris"] for e in res["eyes"])
+def _judged(res, t, strict: bool = False) -> bool:
+    """A face eye was judged: an eye white on skin with an iris or pupil in it. `strict` (a light-normalised
+    re-judge, where a stretched bed or pillow can read as skin and white): a measured pupil in an eye-like white."""
+    return any(e["skin"] >= t["skin_min"] and e["iris"]
+               and (not strict or (e["pupils"] and e["open"] <= t["eye_max_open"])) for e in res["eyes"])
 
 
 HOUSE_BALANCE = (1.0, 0.85, 0.65)   # mean R:G:B of the warm house daylight palette (scene 14 stills, rounded)
@@ -274,7 +279,7 @@ def analyse_image(rgb, thresholds: dict = None) -> dict:
         if _judged(res, t):
             break
         alt = _analyse(normalise_light(rgb, rebalance), t, glows=False)
-        if _judged(alt, t):
+        if _judged(alt, t, strict=True):
             keep = [f for f in res["findings"] if f["kind"] == "glow"]
             res = {**alt, "findings": alt["findings"] + keep, "glows": res["glows"],
                    "lighting": "re-balanced and stretched" if rebalance else "stretched"}
@@ -387,7 +392,12 @@ def _analyse(rgb, t, glows=True) -> dict:
                 findings.append({"kind": "asymmetry", "box": _union(a["box"], b["box"]),
                                  "detail": f"pupils differ {pr:.1f}x in radius"})
     paired = {id(e) for ab in pairs for e in ab}
+    # a frame that shows a convincing eye pair is not an extreme close-up: a lone white far larger than those eyes
+    # (take 14y frame 68: a 17771 px leaf against eyes of 420 px) is not judged as a close-up eye
+    pair_area = max((e["sclera_area"] for ab in _strict_pairs(pairs, t) for e in ab), default=None)
     for e in face_eyes:   # a lone close-up eye (extreme close-up) is judged on its own
+        if pair_area is not None and e["sclera_area"] > t["pair_max_area_ratio"] * pair_area:
+            continue
         if (id(e) not in paired and e["sclera_area"] >= t["single_min_frac"] * h * w and e["open"] >= t["open_min_ratio"]
                 and t["closeup_min_aspect"] <= e["box"][2] / e["box"][3] <= t["closeup_max_aspect"]
                 and e["ring_dark"] >= t["strict_ring_dark"] and not e["pupils"]
@@ -398,7 +408,7 @@ def _analyse(rgb, t, glows=True) -> dict:
     faces = [_face_box(a["box"], b["box"]) for a, b in pairs]
     for e in eyes:
         if (faces and e["pupils"] and e["skin"] < t["off_face_skin_max"] and e["ring_dark"] >= t["off_face_ring_dark"]
-                and e["sclera_area"] >= 2 * t["eye_min_area"]
+                and e["sclera_area"] >= 2 * t["eye_min_area"] and e["open"] <= t["eye_max_open"]
                 and not any(_inside(_centre(e["box"]), fb) for fb in faces)):
             findings.append({"kind": "eye_off_face", "box": e["box"],
                              "detail": f"an eye with a pupil outside the face of the eye pair, {e['skin']:.0%} skin "

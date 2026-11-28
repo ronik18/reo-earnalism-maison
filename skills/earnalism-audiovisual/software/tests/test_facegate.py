@@ -139,6 +139,63 @@ class FaceGateStillTests(unittest.TestCase):
         r = facegate.check(self.still("side.png", face(dx=-20)))       # both pupils look hard left
         self.assertNotIn("missing_pupil", [f["kind"] for f in r["findings"]], r["notes"])
 
+    def test_a_bed_or_pillow_is_not_judged_a_face_after_brightening(self):
+        """Minor (facegate re-review): the light-normalised re-judge counted scene 14 still 3 (an empty bed) as a
+        judged face. Re-judged, a frame counts only with a measured pupil in an eye-like white."""
+        im = Image.new("RGB", (640, 360), (30, 20, 12))
+        d = ImageDraw.Draw(im)
+        d.rectangle([150, 120, 520, 330], fill=(60, 38, 22))                   # a warm bed in the dark
+        d.rounded_rectangle([262, 142, 298, 218], 8, fill=(8, 5, 4))           # a pillow's dark edge ...
+        d.rounded_rectangle([270, 150, 290, 210], 6, fill=(85, 83, 79))        # ... a tall pale pillow ...
+        d.rectangle([276, 196, 284, 206], fill=(8, 5, 4))                      # ... and a dark fold in it
+        stretched = facegate._analyse(facegate.normalise_light(np.asarray(im)), facegate.THRESHOLDS, glows=False)
+        self.assertTrue(facegate._judged(stretched, facegate.THRESHOLDS))      # what the old re-judge accepted
+        r = facegate.check(self.still("bed.png", im), expect_face=True)
+        self.assertEqual(r["face_frames"], 0, r["frames"][0]["eyes"])
+        self.assertEqual([f["kind"] for f in r["findings"]], ["not_judged"])
+        night = Image.fromarray((np.asarray(face(), np.float32) * 0.45).astype(np.uint8))
+        self.assertEqual(facegate.check(self.still("night.png", night))["face_frames"], 1)   # a real face still is
+
+    def test_a_tall_pot_handle_is_not_an_eye_off_the_face(self):
+        """Minor (take 9r frames 78-120): the brass pot's handle, a tall white loop with a dark core, read as an
+        eye off the face. An eye is wider than tall (eye_max_open); the handle measured 1.71."""
+        im = face()
+        d = ImageDraw.Draw(im)
+        d.rectangle([520, 200, 640, 360], fill=(70, 60, 50))                  # dark wood, no skin
+        d.ellipse([560, 230, 592, 300], fill=WHITE, outline=OUTLINE, width=3)  # 32 x 70: taller than wide
+        d.ellipse([567, 256, 585, 274], fill=PUPIL)
+        fr = facegate.analyse_image(np.asarray(im))
+        handle = [e for e in fr["eyes"] if e["box"][0] > 540]
+        self.assertTrue(handle and handle[0]["pupils"] and handle[0]["open"] > facegate.THRESHOLDS["eye_max_open"],
+                        handle)
+        self.assertNotIn("eye_off_face", [f["kind"] for f in fr["findings"]])
+        d.rectangle([520, 200, 640, 360], fill=(70, 60, 50))
+        d.ellipse([548, 250, 604, 282], fill=WHITE, outline=OUTLINE, width=3)  # an eye-shaped white there still is
+        d.ellipse([567, 257, 585, 275], fill=PUPIL)
+        self.assertIn("eye_off_face", [f["kind"] for f in facegate.analyse_image(np.asarray(im))["findings"]])
+
+    def test_a_lone_white_far_larger_than_the_pair_is_not_a_close_up_eye(self):
+        """Take 14y frame 68: a 17771 px leaf in her hands beside eyes of 420 px read as a close-up eye with no
+        pupil. A frame with a convincing pair is not an extreme close-up."""
+        im = face(w=1280, h=720, cx=400, cy=200)
+        d = ImageDraw.Draw(im)
+        d.rectangle([700, 380, 1180, 700], fill=SKIN)
+        d.ellipse([800, 450, 1080, 640], fill=WHITE, outline=OUTLINE, width=6)  # big, outlined, no pupil
+        r = facegate.check(self.still("leaf.png", im))
+        self.assertNotIn("missing_pupil", [f["kind"] for f in r["findings"]], r["notes"])
+        alone = Image.new("RGB", (1280, 720), SKIN)
+        ImageDraw.Draw(alone).ellipse([500, 260, 780, 450], fill=WHITE, outline=OUTLINE, width=6)
+        self.assertEqual([f["kind"] for f in facegate.check(self.still("eye.png", alone))["findings"]],
+                         ["missing_pupil"])                                     # with no pair it is still judged
+
+    def test_thresholds_comments_are_not_mangled(self):
+        """Minor: a comment was spliced onto judged_min_frac's line; one comment per threshold line."""
+        src = Path(facegate.__file__).read_text(encoding="utf-8")
+        block = src[src.index("THRESHOLDS = {"):src.index("}", src.index("THRESHOLDS = {"))]
+        for line in block.splitlines():
+            self.assertLessEqual(line.count("#"), 1, line)
+        self.assertRegex(block, r'"open_min_ratio": 0\.35, +# an eye is open')
+
     def test_cyan_glow_is_listed_for_review(self):
         r = facegate.check(self.still("glow.png", face(glow=True)))
         self.assertTrue(r["pass"])
@@ -285,8 +342,9 @@ class FaceGateCliTests(unittest.TestCase):
         self.assertIn("cannot run", out)
 
 
-def _shots_film(test, still_im, override=None, shot_extra=None, face_media=None):
-    """A minimal shots film with one glide shot whose picked still is `still_im`, ready for qc."""
+def _shots_film(test, still_im, override=None, shot_extra=None, face_media=None, legacy=False):
+    """A minimal shots film with one glide shot whose picked still is `still_im`, ready for qc. Its face media are
+    recorded as film --shots records them, unless `face_media` is given or `legacy` (a cut from before the record)."""
     test.init_and_plan()
     fd = test.root / "film" / "film-01"
     for sub in ("shots", "stills", "voice", "audio"):
@@ -301,6 +359,10 @@ def _shots_film(test, still_im, override=None, shot_extra=None, face_media=None)
     if override:
         (test.root / "picks").mkdir(exist_ok=True)
         (test.root / "picks" / "gate-overrides.json").write_text(json.dumps(override))
+    if face_media is None and not legacy:
+        face_media = [{"scene": "s1", "shot": 1, "kind": "still", "key": "s1-1", "path": "film/film-01/stills/s1-1.png",
+                       "sha256": facegate.sha256_file(fd / "stills" / "s1-1.png"),
+                       "expect_face": cli._expects_face(shot_extra or {})}]
     Record.load(test.root).add_artifact("film", video, {"target": "film-01", "mode": "shots", "scenes": ["s1"],
                                                         **({"face_media": face_media} if face_media is not None else {})})
 
@@ -399,6 +461,35 @@ class FaceGateQcTests(unittest.TestCase):
         _run("qc", "--root", self.root)
         report = json.loads((self.root / "qc" / "report.json").read_text())
         self.assertIn("changed since the cut was assembled", report["items"]["film-01"]["not_run"]["faces"])
+
+    def test_a_legacy_cut_is_not_run_until_rebuilt_even_on_clean_picks(self):
+        """Minor (facegate review): a cut assembled before the face media record never passes faces on the current
+        picks, which need not be what the cut shows; it says not_run until film --shots rebuilds it."""
+        _shots_film(self, face(), legacy=True)
+        code, out = _run("qc", "--root", self.root)
+        self.assertEqual(code, 5, out)
+        report = json.loads((self.root / "qc" / "report.json").read_text())
+        item = report["items"]["film-01"]
+        self.assertNotIn("faces", item["checks"])
+        self.assertIn("predates the face media record", item["not_run"]["faces"])
+        self.assertIn("film-01:not_run:faces", report["failed"])
+        self.assertIn("rebuild", item["faces"]["judged"])
+
+    def test_a_pick_outside_the_root_is_judged_not_a_traceback(self):
+        """Minor (facegate review): relative_to raised ValueError for a picked file outside the title root."""
+        outside = self.d / "elsewhere" / "s1-1.png"
+        outside.parent.mkdir()
+        face(right="two").save(outside)
+        self.init_and_plan()
+        rec = Record.load(self.root)
+        self.assertEqual(cli._root_path(rec, outside), outside.resolve().as_posix())
+        self.assertEqual(cli._root_path(rec, self.root / "a" / "b.png"), "a/b.png")
+        res = cli._scene_faces(rec, "film-01", "s1", [{"scene": "s1", "shot": 1, "kind": "still", "key": "s1-1",
+                                                       "path": cli._root_path(rec, outside),
+                                                       "sha256": facegate.sha256_file(outside), "expect_face": False}])
+        self.assertEqual(res["fails"], ["s1-1"])
+        self.assertTrue(Path(res["items"]["s1-1"]["face_json"]).is_relative_to(self.root.resolve()) or
+                        res["items"]["s1-1"]["face_json"].startswith("qc/"))
 
     def test_qc_faces_not_run_when_a_shot_has_no_media(self):
         _shots_film(self, face())

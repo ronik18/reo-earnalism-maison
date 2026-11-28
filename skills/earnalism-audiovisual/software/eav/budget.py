@@ -242,10 +242,13 @@ class Ledger:
         self._save(entries)
 
     def settle(self, job_id: str, actual_units: float) -> None:
-        """Settle a reservation at the actual units. Its open resume reservations (resume_of = job_id) settle at 0
-        with it, so the job's actual units (all its sessions) count once. Refused (BudgetExceeded, nothing saved)
-        when the actual units are more than was reserved and would take the title past its lifetime cap or the
-        month past its cap: the owner holds the job, never a silent overrun (final review I5)."""
+        """Settle a reservation at the actual units. Its open resume reservations (resume_of = job_id) settle with
+        it, so the job's actual units (all its sessions) count once. N2: the actual units are booked session by
+        session in reservation order, each session's entry (and so its month) taking up to what it reserved and the
+        last one any excess, so a resume reserved in a later month is not booked to the job's first month.
+        Refused (BudgetExceeded, nothing saved) when the actual units are more than was reserved and would take the
+        title past its lifetime cap or a month past its cap: the owner holds the job, never a silent overrun (final
+        review I5)."""
         _check_units(actual_units)
         entries = self._load()
         entry = next((e for e in entries if e["job_id"] == job_id), None)
@@ -254,22 +257,28 @@ class Ledger:
         if entry["state"] == "settled":
             raise ValueError(f"job already settled: {job_id!r}")
         linked = [e for e in entries if e.get("resume_of") == job_id and e["state"] == "reserved"]
-        held = entry["units"] + sum(e["units"] for e in linked)
+        chain = [entry, *linked]
+        held = sum(e["units"] for e in chain)
+        share, left = [], actual_units
+        for i, e in enumerate(chain):   # each session up to its reservation, the last one the rest
+            part = left if i == len(chain) - 1 else min(left, e["units"])
+            share.append(part)
+            left -= part
         if actual_units > held + 1e-9:
-            after = [e for e in entries if e is not entry and e not in linked]
+            after = [e for e in entries if all(e is not c for c in chain)]
             edition = entry.get("edition_id")
             title_now = self._sum(after, entry["title"], None, edition) + actual_units
-            month_now = self._sum(after, None, entry["month"]) + actual_units
             cap = title_cap(self.path, entry["title"], self.caps)
             if title_now > cap + 1e-9:
                 raise BudgetExceeded(f"settling {job_id} at {actual_units:g} units would take {entry['title']!r} to "
                                      f"{title_now:.2f} units, past its lifetime cap {cap:g}")
-            if month_now > MONTH_CAP + 1e-9:
-                raise BudgetExceeded(f"settling {job_id} at {actual_units:g} units would take {entry['month']} to "
-                                     f"{month_now:.2f} units, past the month cap {MONTH_CAP:g}")
-        for e in linked:
-            e["units"], e["state"] = 0, "settled"
-        entry["units"], entry["state"] = actual_units, "settled"
+            for month in sorted({e["month"] for e in chain}):
+                month_now = self._sum(after, None, month) + sum(p for e, p in zip(chain, share) if e["month"] == month)
+                if month_now > MONTH_CAP + 1e-9:
+                    raise BudgetExceeded(f"settling {job_id} at {actual_units:g} units would take {month} to "
+                                         f"{month_now:.2f} units, past the month cap {MONTH_CAP:g}")
+        for e, part in zip(chain, share):
+            e["units"], e["state"] = round(part, 6), "settled"
         self._save(entries)
 
 
@@ -290,7 +299,10 @@ def cost_summary(entries: list, title: str) -> dict:
     jobs that recorded one: reserve keeps `forecast_units`, settle leaves it; an older entry has none and is
     counted in `no_forecast`), overrun_cu (settled above forecast, summed), reruns (ids carrying -rN), zero_cost
     (settled at 0: never ran, or retired). A resume reservation (`resume_of`) is not a job: its units add to the
-    kind of the job it resumes and it is counted in `resumes`. Per scene (the fNNsNNN in the id): settled_cu."""
+    kind of the job it resumes and it is counted in `resumes`. Per scene (the fNNsNNN in the id): settled_cu.
+    Re-run convention: every id carrying -rN, -r1 included, counts as one re-run (a fix job such as fix-r1 redoes
+    takes); a first attempt that was itself named -r1 (stills-f01s014-scene-r1) is therefore counted as well, an
+    over-count of at most one per lineage."""
     kinds, scenes = {}, {}
     open_n = 0
     for e in entries:
