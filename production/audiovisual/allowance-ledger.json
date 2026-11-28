@@ -930,14 +930,16 @@
     "title": "didi",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "93565d7b-e24b-4775-a84e-99417f0e403e",
     "root": "didi",
     "reserved_units": 1.8568117222222218,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-28T12:40:29+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.399173,
+    "cu_equivalent": 3.99
   },
   {
     "job_id": "narration-f3c9b58d",
