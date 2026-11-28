@@ -1,3 +1,63 @@
+# বিচারক scene 14 v11 (28 Nov 2026: shot 2 enters on a plain cut, so the two moons never overlap; scene cut rebuilt and checked)
+
+Operator run, `eav` commands only. The code ran from a clean worktree of HEAD `ac8b267` (`claude/great-gates-tpoz8n`,
+scratchpad `wt-v11`) against the working root `R` = `V/root` in the main checkout. `B` = `production/audiovisual/bicharak`,
+`V` = `B/pilot/v5`. Nothing was spent: no GPU, no Colab, no ElevenLabs. The source transcript (`source.json`,
+`12fc3cb0…`), the source media (every still, take and touch-up as in v10), the official logo file (`951d21e8…`, overlaid
+by eav, no pixel edited) and the END (`landscape.mp4`, `443be73b…`) are unchanged (sha256 checked before and after).
+No signed URL or `exchange.json` is in any tracked file.
+
+**Status: BUILT, `qc` passes every gate (faces included) with no override. The 1→2 boundary is now a clean hard cut with
+one moon in every frame.**
+- Outputs: `B/pilot/v11/scene14-v11.mp4` (sha256 `525ee19f…`) and `B/pilot/v11/scene14-v11.burned.mp4` (`b189534d…`),
+  gitignored byte copies of `R/film/film-01/film-01-f01s014{,.burned}.mp4`.
+- Duration: 66.583 s (as v10) = 4 s title card + the 54.59 s scene + 5 s credits + 3 s END. −16.1 LUFS, −3.8 dBTP.
+- Audio of v11 is bit-identical to v10 (decoded-audio md5 equal): narration, music and SFX timing did not move.
+
+## What changed from v10 (owner, 28 Nov: shot 2 enters on a cut so the two moons never overlap)
+
+1. **Flaw:** in v10 the 1→2 dissolve (shot 1 the empty moonlit lane, shot 2 the daughter asleep in her moonlit room)
+   showed both moons for under a second (frames at about 9.1–10.0 s of the cut).
+2. **Fix:** `film/film-01/shots/f01s014.input.json`, shot 2 `transition_in` `dissolve` → `cut`; nothing else in the
+   shot list changed (a one-line diff plus `approval_record.owner_decisions_28_nov_2026_cut12`).
+3. **Plan:** `plan-shots --root R --film 1 --scene f01s014 --bible B/specs/world-bible.json`: exit 0, "12 shots, 54.6 s,
+   3 Wan clip(s); rules R1-R3 pass". Re-approved with `--approve --by Claude --reviewer "<the existing approval text,
+   unchanged>; plus the owner change of 28 Nov 2026 for v11: owner, 28 Nov: shot 2 enters on a cut so the two moons
+   never overlap"`: exit 0.
+
+## Rebuild
+
+- `film --root R --film 1 --shots --scene f01s014 --logo skills/earnalism-video/software/assets/standard-intro/v1/production-lockup.png --end-card skills/earnalism-video/software/assets/standard-intro/v1/landscape.mp4 --title বিচারক --author "রবীন্দ্রনাথ ঠাকুর" --narrator "Subhajit – Grounded Bengali Storyteller" --burn`:
+  exit 0, "66.6 s, 12 shots at 24 fps, −16.1 LUFS, TP −3.8 dBTP". Motion review note only for 12a (shot 4), as before.
+- `qc --root R`: exit 0, result `pass`, `failed` empty. Gates: loudness, true_peak, new_info, holds, black_bars, hitches,
+  flashes, sound_on_picture, captions, margin, peak_silence, digital_zero, **faces: all pass**. Face REVIEW/NOT JUDGED
+  (no face found, look at the sheet): shots 1, 2, 9, as in v10. Advisories: motion review of 12a, word check not run for
+  `f01s014-p01`. No overrides.
+
+## Boundary check (v11 burned vs v10 burned, decoded frame by frame)
+
+- **1→2 (cut at 9.583 s of the film):** all 24 frames from 9.083 s to 10.083 s extracted and tiled (v10 tiled
+  beside it). Frames 9.083–9.542 s are shot 1 only (one moon, upper left); from 9.583 s every frame is shot 2 only (one
+  moon, upper centre-right). No frame is a blend, and no frame has two moons. v10 over the same second shows both moons
+  and the sleeper ghosted over the lane.
+- **Other boundaries vs v10:** every frame from 23 s to the end is bit-identical (framemd5). Boundaries 12.43, 16.38
+  and 20.41 s differ only at encoder noise level (PSNR ≥ 46 dB), 23.63 s onward bit-identical (PSNR inf). Shot 1 itself
+  differs from v10 slightly over its last 3 s (PSNR 29–35 dB, dropping to 22 dB only in the last frames, where v10 was
+  already dissolving): v10 rendered the shot through the dissolve, so its push-in finished later; same move, same still.
+  Shots 3–5 and 12 as v10. Title card, credits fade, logo corner and END unchanged.
+
+## Sound at the cut (honest note)
+
+The hard cut at 9.583 s falls in a quiet gap of the narration (about 9.3–9.75 s the voice is at −33 dB RMS, a breath
+between clauses) and the music runs on unchanged, so the cut does not sound wrong; a cut is the natural reading of the
+change from the lane to the room. What is lost is the soft dissolve into the dream-like "imagined" layer: shot 2 now
+arrives abruptly. Owner judgment, not measured.
+
+**Verdict:** the two-moon flaw is fixed; qc passes; nothing else moved. Listening and the owner's pacing review remain
+with the owner.
+
+---
+
 # বিচারক scene 14 v10 (28 Nov 2026: shot 11 becomes a push-in over take 9r frame 96, teapot painted out; scene cut rebuilt and checked)
 
 Operator run, `eav` commands only. The code ran from a clean worktree of HEAD `6d2e666` (`claude/great-gates-tpoz8n`,
