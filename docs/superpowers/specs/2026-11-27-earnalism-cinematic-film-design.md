@@ -210,7 +210,7 @@ The planner turns each scene's text plus the measured narration timing into a **
 
 - `eav film` builds per-shot clips, cached by hash so one shot can be re-rendered without the rest.
 - It joins them with the planned transitions at 24 fps.
-- It adds captions, the logo lockup and the AI-disclosure card.
+- It adds captions, the author credits and the logo lockup; the AI disclosure is written into the file metadata, not shown on screen (owner, 28 Nov 2026).
 - QC adds:
   - the edit gates (6-s rule, hold hashes, one-frame hitches, black bars);
   - the audio gates (voice-over-music margin, silence at peaks, digital zero, loudness).
@@ -241,7 +241,7 @@ The planner turns each scene's text plus the measured narration timing into a **
 - **R9 Opener, closer, disclosure.**
   - 0.5–1 s of breath before the first word.
   - A title card ("বিচারক — রবীন্দ্রনাথ ঠাকুর").
-  - Closing credits naming the author, the narration voice, and that the images and narration are AI-generated, before the logo lockup.
+  - Closing credits naming the author, before the logo lockup. No AI notice and no narration-voice credit appears in any film or reel (owner, 28 Nov 2026): the disclosure that the illustrations and narration are AI-generated lives off-screen, on the title page's "About this edition" panel, in the player's information panel and in each media file's metadata.
 - **R10 Audio and safety.**
   - Film master at −16 LUFS ±1, true peak ≤ −1.5 dBTP.
   - At most 3 flashes per second.
