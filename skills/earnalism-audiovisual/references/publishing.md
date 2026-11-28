@@ -91,6 +91,6 @@ whole film, which can outlast a web request.
   not authorise social posting, and a finished package does not either.
 - Social posting of a public-domain story adaptation needs no Maison format grant, but it
   does need the owner's destination instruction.
-- Caption: the reel's `caption.txt`. Turn on each platform's AI-content label; the reel
-  already carries "AI-generated visuals" for 3 s. Cover = frame 1. Music: "Original
+- Caption: the reel's `caption.txt` (it ends "AI-generated visuals and narration."). Turn on
+  each platform's AI-content label; nothing is burned into the reel. Cover = frame 1. Music: "Original
   audio", licence recorded in the production record.

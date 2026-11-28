@@ -234,7 +234,7 @@ def assemble(plan, timing, stills_dir, mixed_audio, logo: Path, end_card: Path,
         script.write_text(";".join(graph))
         _ffmpeg([*args, "-filter_complex_script", str(script), "-map", "[v]", "-map", "[a]",
                  "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-                 "-c:a", "aac", "-b:a", "192k", "-t", f"{full:.3f}",
+                 "-c:a", "aac", "-b:a", "192k", "-t", f"{full:.3f}", *disclosure_metadata(),
                  "-movflags", "+faststart", str(out)])
     shutil.rmtree(glow_png.parent, ignore_errors=True)
     return {"duration": full, "narration_end": narr_end, "scenes": len(scenes),
@@ -801,7 +801,7 @@ def assemble_shots(shot_clips: list, lens: list, transitions: list, audio: Path,
         _ffmpeg([*args, "-filter_complex_script", str(script), *maps, "-c:v", "libx264", "-preset", ENCODE_PRESET,
                  "-crf", "16", "-x264-params", FADE_X264, "-pix_fmt", "yuv420p", "-r", str(fps), "-c:a", "aac",
                  "-b:a", "192k",
-                 "-t", f"{full:.4f}", "-movflags", "+faststart", str(out)])
+                 "-t", f"{full:.4f}", *disclosure_metadata(), "-movflags", "+faststart", str(out)])
     shutil.rmtree(work, ignore_errors=True)
     if logo is not None:
         shutil.rmtree(glow_png.parent, ignore_errors=True)
@@ -1071,8 +1071,17 @@ def join_scene_mixes(mixes: list, frames: list, out: Path, fps: int = SHOT_FPS) 
 
 
 # ====================================================================== title and credit cards
-DISCLOSURE_EN = "Illustrations and narration are AI-generated"
-DISCLOSURE_BN = "ছবি ও কণ্ঠ এআই-নির্মিত"
+# R9 (owner, 28 Nov 2026): no AI notice and no narration-voice credit appears on screen in any film or reel; the
+# disclosure lives off-screen, in each media file's metadata (and on Maison's title page and player)
+DISCLOSURE_META = "Illustrations and narration are AI-generated (Earnalism)."
+
+
+def disclosure_metadata() -> list:
+    """ffmpeg output options that write the AI disclosure into a media file's container metadata: `comment` and
+    `description` (mp4: ©cmt and desc; mp3: ID3 COMM and TXXX:description)."""
+    return ["-metadata", f"comment={DISCLOSURE_META}", "-metadata", f"description={DISCLOSURE_META}"]
+
+
 CARD_BG, CARD_INK, CARD_GOLD = (25, 18, 22), (250, 242, 228), (215, 186, 130)   # Maison canvas, ink, gold
 FONT_FILES = {   # role -> self-hosted OFL font of the Maison design (static/maison/fonts)
     "latin_display": "cormorant-garamond-latin-wght-normal.woff2",
@@ -1133,9 +1142,9 @@ def _fit(text, make_fonts, size, max_w):
     return make_fonts(size), size
 
 
-def cards(title: str, author: str, voice: str, out_dir: Path, fonts_dir: Path = None) -> dict:
-    """The title card ("<title> — <author>") and the credits card (author, narration voice and the AI-generation
-    disclosure in English and Bengali) as 1920x1080 PNGs in the Maison fonts, shaped with Pillow's raqm engine
+def cards(title: str, author: str, out_dir: Path, fonts_dir: Path = None) -> dict:
+    """The title card ("<title> — <author>") and the credits card (the author only: no narration-voice credit and no
+    AI notice, R9 as amended 28 Nov 2026; the disclosure is in the file metadata) as 1920x1080 PNGs in the Maison fonts, shaped with Pillow's raqm engine
     (Bengali conjuncts need it: without it the cards are refused). Writes cards.json beside them with the strings,
     the font files and their sha256 and returns it."""
     import hashlib
@@ -1161,9 +1170,8 @@ def cards(title: str, author: str, voice: str, out_dir: Path, fonts_dir: Path = 
             return f
         return build
 
-    display, text = make("latin_display", "bengali_display"), make("latin_text", "bengali_text")
+    display = make("latin_display", "bengali_display")
     title_line = f"{title} — {author}"
-    combined = f"{DISCLOSURE_EN} / {DISCLOSURE_BN}"
 
     def canvas():
         img = Image.new("RGB", (W, H), CARD_BG)
@@ -1178,20 +1186,13 @@ def cards(title: str, author: str, voice: str, out_dir: Path, fonts_dir: Path = 
 
     img, d = canvas()
     fonts, _ = _fit(author, display, 80, W * 0.8)
-    _draw_line(d, author, H * 0.36, fonts, CARD_INK, W)
-    d.line([(W * 0.44, H * 0.42), (W * 0.56, H * 0.42)], fill=CARD_GOLD, width=2)
-    narr = f"Narration — {voice}"
-    fonts, _ = _fit(narr, text, 40, W * 0.8)
-    _draw_line(d, narr, H * 0.55, fonts, CARD_INK, W)
-    fonts, _ = _fit(DISCLOSURE_EN, text, 34, W * 0.8)
-    _draw_line(d, DISCLOSURE_EN, H * 0.74, fonts, CARD_GOLD, W)
-    fonts, _ = _fit(DISCLOSURE_BN, text, 38, W * 0.8)
-    _draw_line(d, DISCLOSURE_BN, H * 0.80, fonts, CARD_GOLD, W)
+    _draw_line(d, author, H * 0.52, fonts, CARD_INK, W)
+    d.line([(W * 0.44, H * 0.58), (W * 0.56, H * 0.58)], fill=CARD_GOLD, width=2)
     credits_png = out_dir / "credits.png"
     img.save(credits_png)
 
-    meta = {"title": title, "author": author, "voice": voice, "title_line": title_line,
-            "disclosure": {"en": DISCLOSURE_EN, "bn": DISCLOSURE_BN, "text": combined},
+    meta = {"title": title, "author": author, "title_line": title_line, "credits_lines": [author],
+            "metadata_disclosure": DISCLOSURE_META,
             "fonts": {role: {"file": str(p), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
                       for role, p in files.items()},
             "cards": {"title": str(title_png), "credits": str(credits_png)}, "size": [W, H],

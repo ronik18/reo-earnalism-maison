@@ -339,6 +339,7 @@ def master_audiobook(narration: Path, cues: dict, out: Path) -> dict:
     BED_RELEASE_S release. Everything runs in 10 s chunks, so memory does not grow with the part's length.
     Returns the measured numbers, where the narration starts in the master (voice_offset_s, to be added to
     every narration timestamp) and the bed stem (<out>.bed.wav)."""
+    from .film import disclosure_metadata   # the AI disclosure, in the MP3's ID3 tags (R9, 28 Nov 2026)
     narration, out, cues = Path(narration), Path(out), dict(cues or {})
     seed = _quiet_seed(narration)
     tone = lambda seconds: _loop_tone(seed, seconds)
@@ -424,7 +425,7 @@ def master_audiobook(narration: Path, cues: dict, out: Path) -> dict:
             mixed = td / "mixed.wav"
             mix_pass(gain_db, mixed, stem)
             _run(["-i", str(mixed), "-ac", "1", "-ar", str(RATE), "-c:a", "libmp3lame",
-                  "-b:a", f"{AUDIOBOOK_KBPS}k", str(out)])
+                  "-b:a", f"{AUDIOBOOK_KBPS}k", *disclosure_metadata(), str(out)])
             res = measure(out)
             if res["true_peak"] > AUDIOBOOK_TP_MAX:
                 gain_db -= res["true_peak"] - AUDIOBOOK_TP_MAX + 0.2

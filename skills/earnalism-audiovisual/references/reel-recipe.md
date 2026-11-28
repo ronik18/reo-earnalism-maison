@@ -181,13 +181,16 @@ the shots are planned from it, so the picture always covers it.
 
 ## On-screen text
 
-Only "AI-generated visuals", small, in the safe area, for the first 3 s (India's 2026 IT
-Rules disclosure). Nothing else is burned in.
+None. Nothing is burned in, the AI disclosure included (owner, 28 Nov 2026): it goes on the
+post, as the platform's AI-content label or in the caption (India's 2026 IT Rules disclosure),
+and into the file metadata (`comment` and `description`: "Illustrations and narration are
+AI-generated (Earnalism)."), never into the picture.
 
 ## Caption (written by `reel N --script`)
 
 Title-case hook plus one emoji, then the spoken script, then about five hashtags that
-always include `#earnalism #learnalism #theearnalism`. No engagement bait.
+always include `#earnalism #learnalism #theearnalism`, then the closing line "AI-generated
+visuals and narration." (added unless the caption already carries it). No engagement bait.
 
 ## Review the reel
 

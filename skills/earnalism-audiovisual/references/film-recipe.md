@@ -93,7 +93,7 @@ command claims it.
 | **R6** Character lock | Every on-screen person has a bible entry and an anchor still; automatic check of eye colour/count, mole, jewellery, sari border | `plan-shots` (bible refs exist); the still gate checks eye count, hands, anachronisms and DINOv2 similarity to the anchor. **Not enforced:** eye colour, mole, jewellery, sari border (reviewer only, at full size) |
 | **R7** Fidelity | No frame contradicts the current or neighbouring scene's text (a "shut carriage" has no open window) | reviewer only: the `fidelity` note, `R7?` flag when absent |
 | **R8** Motifs | Each scene reuses at least one earlier motif, changed (the empty bed, the birdcage, the slats) | reviewer only: `motifs`, `R8?` flag when absent |
-| **R9** Opener, closer, disclosure | 0.5–1 s of breath before the first word; a title card; closing credits naming author, narration voice and "Illustrations and narration are AI-generated / ছবি ও কণ্ঠ এআই-নির্মিত" before the logo lockup | `import-take` joins each scene with a 0.85 s lead-in; `scene-timing` measures and warns outside 0.5–1 s; `film --shots --title --author --narrator` makes the cards |
+| **R9** Opener, closer, disclosure | 0.5–1 s of breath before the first word; a title card; closing credits naming the author only, before the logo lockup. No AI notice and no narration-voice credit appears in any film or reel (owner, 28 Nov 2026): the disclosure lives off-screen (Maison's title page and player, and each media file's metadata) | `import-take` joins each scene with a 0.85 s lead-in; `scene-timing` measures and warns outside 0.5–1 s; `film --shots --title --author` makes the cards (`--narrator` is still accepted, never rendered, and prints a notice); every film mp4 carries `comment` and `description` = "Illustrations and narration are AI-generated (Earnalism)." |
 | **R10** Audio and safety | Master −16 LUFS ±1, true peak ≤ −1.5 dBTP; ≤ 3 flashes a second; luminance jumps over 25% only on a deliberate cut | `film --shots` and `qc` (loudness, true peak, flashes against the planned cuts) |
 | **R11** Paper edit first | Each scene's AV script, shot list and compute budget approved with a stopwatch pass before generation | `plan-shots --approve`; jobs declaring `"scene"`, `cue` and `film --shots` refuse unapproved scenes |
 
@@ -257,7 +257,7 @@ for the exact still it was made from (same image sha256; its job must record Dep
 own notebook name it); a glide still with no matching map still refuses at assembly. Licences and provenance go
 into `jobs/<adopted job>/adoption.json`; the stills get a recorded pick. The same adoption again changes nothing.
 
-## 9. Assembly (`film --film N --shots --logo … --end-card … --title T --author A --narrator V [--burn]`)
+## 9. Assembly (`film --film N --shots --logo … --end-card … --title T --author A [--burn]`)
 
 Every scene needs its **approved** plan (`film/film-NN/shots/<scene>.json`) and its scene mix. Each
 shot renders by `eav.film.render_shot` (glide from its picked still `<scene>-<n>` and the depth map made of
@@ -269,8 +269,9 @@ unless a pick/override records a reason.
 
 `assemble_shots` joins at 24 fps with one xfade per transition (dissolve 0.8 s; a cut or match is a
 one-frame xfade); frame-aligned scene mixes; the title card (with room tone under it, never digital
-zero), the credits card (author, narration voice, AI disclosure, Maison fonts) and the approved END
-last; the logo top-right; captions as WebVTT (`mov_text`) **and** SRT (`--burn` also writes
+zero), the credits card (the author's name only, with its gold rule, in the Maison fonts: no narration-voice
+credit and no AI line) and the approved END last; the AI disclosure goes into the mp4's metadata (`comment` and
+`description`: "Illustrations and narration are AI-generated (Earnalism).", the burned rendition too); the logo top-right; captions as WebVTT (`mov_text`) **and** SRT (`--burn` also writes
 `<film>.burned.mp4`: ivory text with a thin dark outline, a soft dark halo and a subtle translucent band, so
 each line holds at least 4.5:1 against its surround on any picture; at the bottom, or at the top while a shot
 whose plan says `"caption": "top"` is on screen, e.g. a falling object in the lower frame; the text never

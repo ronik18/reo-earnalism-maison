@@ -116,7 +116,7 @@
   python3 -m eav.cli film --root <dir> [--film N] --logo <png> --end-card <png>
                          (--score <wav> --score-route vcsl|ace-step:<job_id> | --cues-job <id>)
          cinematic: film --root <dir> --film N --logo <png> --end-card <png> --shots --title T --author A
-                         --narrator V [--burn] [--fonts <dir>]  (approved shots/<scene>.json + audio/<scene>.mix.wav)
+                         [--burn] [--fonts <dir>]  (approved shots/<scene>.json + audio/<scene>.mix.wav)
                          [--scene ID]  (one scene's own cut, film/film-NN/film-NN-<ID>.mp4, for its review)
   python3 -m eav.cli reel <n> --root <dir> --script <script.json> [--hashtags ...]
   python3 -m eav.cli reel <n> --root <dir> --plan-shots           (after reel narration import)
@@ -723,7 +723,7 @@ def _film_next(rec, root, i, scenes) -> str:
         if step:
             return step
     return (f"{PROG} film --root {root} --film {i} --shots --logo <approved logo lockup> --end-card <approved END> "
-            "--title <title> --author <author> --narrator <narration voice> [--burn], then "
+            "--title <title> --author <author> [--burn], then "
             f"{PROG} qc --root {root}")
 
 
@@ -749,7 +749,7 @@ def _scene_route(rec, root, sid) -> str:
     art = _scene_film(rec, t, sid)
     if art is None:
         return (f"{PROG} film {r} --film {i} --scene {sid} --shots --logo <approved logo lockup> --end-card "
-                "<approved END> --title <title> --author <author> --narrator <narration voice> [--burn], then "
+                "<approved END> --title <title> --author <author> [--burn], then "
                 f"{PROG} qc {r}")
     events = rec.data["events"]
     made = max((k for k, e in enumerate(events) if e["stage"] == "film" and e["result"] == "scene_assembled"
@@ -2435,9 +2435,12 @@ def _film_shots(args, rec, plan, t, scs):
     joined at 24 fps with the scene mixes, a captions track, the title and credit cards, the logo and the END."""
     film_dir = rec.root / "film" / t
     lang = plan["language"]
-    for need in ("title", "author", "narrator"):
+    for need in ("title", "author"):
         if not getattr(args, need):
-            raise Stop(f"--shots needs --{need} (title card, credits and the AI disclosure)", f"Rerun with --{need}")
+            raise Stop(f"--shots needs --{need} (the title card and the credits card)", f"Rerun with --{need}")
+    if getattr(args, "narrator", None):   # R9 (owner, 28 Nov 2026): accepted, never rendered
+        print(f"Note: --narrator {args.narrator!r} is not shown on screen; the narration voice is credited "
+              "off-screen (title page, player and the file metadata).")
     only = getattr(args, "scene", None)   # G6: one scene's own cut, for its review; the whole film is untouched
     if only:
         scs = [sc for sc in scs if sc["scene_id"] == only]
@@ -2504,7 +2507,7 @@ def _film_shots(args, rec, plan, t, scs):
     except ValueError as e:
         raise Stop(f"captions: {e}", "Re-time the narration or split the clause in the planner input")
     fonts = Path(args.fonts) if args.fonts else None
-    card = film.cards(args.title, args.author, args.narrator, film_dir / "cards", fonts)
+    card = film.cards(args.title, args.author, film_dir / "cards", fonts)
     common = dict(logo=Path(args.logo), end_card=Path(args.end_card), title_card=Path(card["cards"]["title"]),
                   credits_card=Path(card["cards"]["credits"]), captions_vtt=vtt, fonts_dir=fonts,
                   caption_top=caption_top)
@@ -2572,13 +2575,13 @@ def cmd_film(args):
     if args.shots:
         return _film_shots(args, rec, plan, t, films[args.film - 1]["scenes"])
     if args.scene:
-        raise Stop("--scene assembles one scene of a cinematic film", "Add --shots (and --title, --author, --narrator)")
+        raise Stop("--scene assembles one scene of a cinematic film", "Add --shots (and --title, --author)")
     planned = sorted(p.name for p in (rec.root / "film" / t / "shots").glob("*.input.json"))
     if planned:   # C3: the cinematic film is assembled shot by shot and gated by qc's film gates
         raise Stop(f"{t} has shot plans ({', '.join(planned[:3])}{' ...' if len(planned) > 3 else ''}): it is a "
                    "cinematic film, and the pre-cinematic assembly would skip its shots and qc's film gates",
                    f"{PROG} film --root {rec.root} --film {args.film} --shots --logo <lockup> --end-card <END> "
-                   "--title <T> --author <A> --narrator <V>")
+                   "--title <T> --author <A>")
     narr = _latest_job(rec, "narration", t)
     stills = _latest_job(rec, "stills", t)
     if not narr or not stills:
@@ -3885,7 +3888,8 @@ def _write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args):
             if audiobook:
                 shutil.copy2(td / mp3.name, mp3)
             else:
-                _ff("-i", master, "-ar", 48000, "-ac", 2, "-c:a", "libmp3lame", "-b:a", "96k", mp3)
+                _ff("-i", master, "-ar", 48000, "-ac", 2, "-c:a", "libmp3lame", "-b:a", "96k",
+                    *film.disclosure_metadata(), mp3)
             dur_ms = round(film._duration(mp3) * 1000)
             segs, sents, unmeasured, mapping = [], [], [], {}
             for p in unit["paragraphs"]:
@@ -5107,7 +5111,8 @@ def _parser():
     s.add_argument("--burn", action="store_true", help="--shots: also write a burned-in captions rendition")
     s.add_argument("--title", help="--shots: the title card's title")
     s.add_argument("--author", help="--shots: the author, for the title and credits cards")
-    s.add_argument("--narrator", help="--shots: the narration voice credited on the credits card")
+    s.add_argument("--narrator", help="--shots: accepted for older calls and never rendered: no narration-voice "
+                   "credit or AI notice appears on screen (R9, 28 Nov 2026); the credits card names the author only")
     s.add_argument("--fonts", help="--shots: Maison fonts folder (default static/maison/fonts)")
     s.add_argument("--scene", help="--shots: assemble this one scene (e.g. f01s014) into film-NN-<scene>.mp4 for its "
                                    "review; the whole film still needs every scene")

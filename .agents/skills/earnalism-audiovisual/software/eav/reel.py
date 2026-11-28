@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from . import mix
+from . import film, mix
 from .text import words
 
 W, H = 1080, 1920
@@ -14,15 +14,15 @@ FPS = 24
 BUDGET = {60: (100, 125), 120: (200, 245)}
 REQUIRED_TAGS = ["#earnalism", "#learnalism", "#theearnalism"]
 MAX_TAGS = 5
-LABEL_SECONDS = 3.0
+# Nothing is burned in (owner, 28 Nov 2026): the AI disclosure goes on the post (the platform's AI label or
+# the caption) and into the file metadata, never into the picture
+CAPTION_DISCLOSURE = "AI-generated visuals and narration."
 AUDIO_TOLERANCE_S = 0.25
 # One pinned Wan l4-balanced-v2 clip: 121 frames at 24 fps (eav.colab_jobs.reel_clip_seconds).
 CLIP_SECONDS = 121 / 24
 FIT_TOLERANCE_S = 3.0  # measured reel narration must land within length +- 3 s
 TAIL_S = 0.5  # picture after the last word (the loop dissolve)
 MIN_LAST_S = 1.5  # a trimmed last shot is never shorter than this (or the full clip)
-_FONTS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-          "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf"]
 _EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]️?")
 
 
@@ -97,27 +97,6 @@ def _probe(path) -> dict:
     return {"duration": float(j["format"]["duration"])}
 
 
-def _label_png(text: str, path: Path):
-    from PIL import Image, ImageDraw, ImageFont
-    font = None
-    for f in _FONTS:
-        try:
-            font = ImageFont.truetype(f, 44)
-            break
-        except OSError:
-            continue
-    font = font or ImageFont.load_default(44)
-    probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    l, t, r, b = probe.textbbox((0, 0), text, font=font)
-    w, h = r - l + 40, b - t + 28
-    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle((0, 0, w - 1, h - 1), 14, fill=(0, 0, 0, 150))
-    d.text((20 - l, 14 - t), text, font=font, fill=(255, 255, 255, 255))
-    img.save(path)
-    return w, h
-
-
 def _ff(*args):
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-v", "error", *args], check=True)
 
@@ -156,9 +135,9 @@ def _master_audio(audio: Path, seconds: float, out: Path):
     _ff("-i", str(pre), "-af", f, "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(out))
 
 
-def assemble(clips: list, audio, out, label_text="AI-generated visuals",
-             loop_dissolve_s=0.5, last_seconds=None) -> dict:
-    """last_seconds trims the last clip to the planned shot (shot_list); it is never stretched."""
+def assemble(clips: list, audio, out, loop_dissolve_s=0.5, last_seconds=None) -> dict:
+    """last_seconds trims the last clip to the planned shot (shot_list); it is never stretched. Nothing is burned
+    into the picture; the AI disclosure is written into the file metadata (film.disclosure_metadata)."""
     clips = [Path(c) for c in clips]
     audio, out = Path(audio), Path(out)
     if not clips:
@@ -194,30 +173,19 @@ def assemble(clips: list, audio, out, label_text="AI-generated visuals",
         args += ["-i", str(c)]
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
-        label_box = None
-        if label_text:
-            png = td / "label.png"
-            lw, lh = _label_png(label_text, png)
-            label_box = {"x": 60, "y": int(H * 0.74), "w": lw, "h": lh}
-            args += ["-loop", "1", "-framerate", str(FPS), "-i", str(png)]
-            parts.append(f"[cat][{n + 1}:v]overlay=x={label_box['x']}:y={label_box['y']}:"
-                         f"enable='lt(t,{LABEL_SECONDS})'[vo]")
-            vmap = "[vo]"
-        else:
-            vmap = "[cat]"
         mastered = td / "master.wav"
         _master_audio(audio, total, mastered)
         _ff(*args, "-i", str(mastered), "-filter_complex", ";".join(parts),
-            "-map", vmap, "-map", f"{n + 2 if label_text else n + 1}:a",
+            "-map", "[cat]", "-map", f"{n + 1}:a",
             "-t", f"{total:.3f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast",
-            "-qp", "20", "-x264-params", "mbtree=0:rc-lookahead=0:scenecut=0", "-g", "48", "-bf", "0", "-force_key_frames", f"{LABEL_SECONDS}",
-            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
-            str(out))
+            "-qp", "20", "-x264-params", "mbtree=0:rc-lookahead=0:scenecut=0", "-g", "48", "-bf", "0",
+            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", *film.disclosure_metadata(),
+            "-movflags", "+faststart", str(out))
     m = mix.measure(out)
     if abs(m["lufs"] + 14) > 1 or m["true_peak"] > -1.0:
         raise ValueError(f"reel audio misses gate: {m}")
     return {"width": W, "height": H, "seconds": total, "lufs": m["lufs"],
-            "true_peak": m["true_peak"], "bytes": out.stat().st_size, "label_box": label_box, "clips": n}
+            "true_peak": m["true_peak"], "bytes": out.stat().st_size, "clips": n}
 
 
 def _title(s: str) -> str:
@@ -234,4 +202,7 @@ def caption(script: dict, hashtags: list) -> str:
         t = "#" + t.strip().lstrip("#").lower()
         if len(t) > 1 and t not in tags and len(tags) < MAX_TAGS:
             tags.append(t)
-    return head + "\n\n" + "\n".join(lines[1:]) + "\n\n" + " ".join(tags)
+    body = head + "\n\n" + "\n".join(lines[1:]) + "\n\n" + " ".join(tags)
+    if CAPTION_DISCLOSURE.lower().rstrip(".") in body.lower():   # the post's disclosure, once
+        return body
+    return body + "\n\n" + CAPTION_DISCLOSURE

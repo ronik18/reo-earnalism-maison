@@ -18,6 +18,16 @@ from eav import cli, mix
 from eav.record import Record
 from eav.text import sentences
 
+DISCLOSURE = "Illustrations and narration are AI-generated (Earnalism)."
+
+
+def _disclosure_tags(path) -> dict:
+    """The comment and description tags of a media file, read back with ffprobe."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format_tags", "-of", "json", str(path)],
+                       check=True, capture_output=True, text=True)
+    tags = {k.lower(): v for k, v in (json.loads(r.stdout).get("format", {}).get("tags") or {}).items()}
+    return {k: tags.get(k) for k in ("comment", "description")}
+
 PARAS = [
     ("a1", "heading", "The Garden"),
     ("a2", "paragraph", "Every afternoon the children played in the garden. It was large and lovely."),
@@ -554,10 +564,13 @@ class RoundTwo:
         bundle = self.d / "bundle"
         code, out = run("bundle-audio", "--profile", "film", "--root", self.root, "--out", bundle, "--dry")
         self.assertEqual(code, 0, out)
-        for mp3 in bundle.glob("*.mp3"):
+        mp3s = list(bundle.glob("*.mp3"))
+        self.assertTrue(mp3s)
+        for mp3 in mp3s:
             m = mix.measure(mp3)
             self.assertAlmostEqual(m["lufs"], -16.0, delta=1.0)
             self.assertLessEqual(m["true_peak"], -1.0)
+            self.assertEqual(_disclosure_tags(mp3), {"comment": DISCLOSURE, "description": DISCLOSURE})
         prov = json.loads((bundle / "timing.json").read_text())["provenance"]
         self.assertTrue(all(u["mastered_with"] == "eav.mix.master" for u in prov["units"].values()))
 
@@ -768,6 +781,16 @@ class RoundTwo:
         self.assertLessEqual(art["meta"]["true_peak"], -1.5)
         self.assertLessEqual(abs(art["meta"]["lufs"] + 16), 1.0)
         self.assertTrue((fdir / "cards" / "cards.json").is_file())
+        cards = json.loads((fdir / "cards" / "cards.json").read_text(encoding="utf-8"))
+        self.assertEqual(cards["credits_lines"], ["An Author"])   # R9 (28 Nov 2026): the author only
+        self.assertNotIn("A Voice", json.dumps(cards))
+        self.assertIn("--narrator 'A Voice' is not shown on screen", out)
+        for path in (mp4, fdir / "film-01.burned.mp4"):
+            tags = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format_tags", "-of", "json",
+                                              str(path)], check=True, capture_output=True, text=True).stdout)
+            tags = {k.lower(): v for k, v in tags["format"]["tags"].items()}
+            self.assertEqual(tags["comment"], "Illustrations and narration are AI-generated (Earnalism).")
+            self.assertEqual(tags["description"], "Illustrations and narration are AI-generated (Earnalism).")
         self.assertGreater(len(list((fdir / "shots-cache").glob("*.mp4"))), 1)
         self.assertTrue(mp4.is_file())
 
@@ -1564,6 +1587,8 @@ class CliTests(RoundTwo, unittest.TestCase):
                                            "-of", "json", str(bundle / "unit-001.mp3")], check=True,
                                           capture_output=True, text=True).stdout)["streams"][0]
         self.assertEqual((probe["channels"], probe["bit_rate"]), (1, "64000"))
+        for n in ("unit-001.mp3", "unit-002.mp3"):   # R9 (28 Nov 2026): the AI disclosure, in the ID3 tags
+            self.assertEqual(_disclosure_tags(bundle / n), {"comment": DISCLOSURE, "description": DISCLOSURE})
         self.assertAlmostEqual(mix.measure(bundle / "unit-001.mp3")["lufs"], -18.0, delta=1.0)
         self.assertLessEqual(mix.measure(bundle / "unit-001.mp3")["true_peak"], -2.0)
         for k in ("title", "author", "closing"):

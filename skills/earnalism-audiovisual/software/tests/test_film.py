@@ -267,6 +267,13 @@ BN_CAP_TIMING = [{"unit_key": "c-001", "start": 0.0, "end": 2.2},
 MARKS = ("M",)
 
 
+def format_tags(path) -> dict:
+    """The container's metadata tags, read back with ffprobe (keys lower-cased)."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format_tags", "-of", "json", str(path)],
+                       check=True, capture_output=True, text=True)
+    return {k.lower(): v for k, v in (json.loads(r.stdout).get("format", {}).get("tags") or {}).items()}
+
+
 def vtt_cues(text):
     """[(start_s, end_s, [lines])] from a WebVTT string."""
     import re
@@ -364,6 +371,8 @@ class ShotFilmTests(unittest.TestCase):
                                    title_card=title, credits_card=credits, title_s=1.0, credits_s=1.0,
                                    captions_vtt=vtt)
         self.assertEqual(info["frames"], 47)
+        self.assertEqual(format_tags(out)["comment"], "Illustrations and narration are AI-generated (Earnalism).")
+        self.assertEqual(format_tags(out)["description"], "Illustrations and narration are AI-generated (Earnalism).")
         self.assertAlmostEqual(info["duration"], 1.0 + 47 / 24 + 1.0 + 3.0, delta=0.05)
         self.assertEqual((probe(out, "v:0", "width"), probe(out, "v:0", "height")), (320, 180))
         self.assertAlmostEqual(float(probe(out, "v:0", "duration")), info["duration"], delta=0.1)
@@ -373,7 +382,7 @@ class ShotFilmTests(unittest.TestCase):
         """I1/F12: the skill's own title and credits cards (the dark Maison canvas) fade evenly in and out, so qc's
         hitch gate passes on them; before, the 8-bit fade (and qc's fast-path scaler) stepped every other frame."""
         from eav import qc
-        card = film.cards("বিচারক", "রবীন্দ্রনাথ ঠাকুর", "Subhajit", self.d / "cards")
+        card = film.cards("বিচারক", "রবীন্দ্রনাথ ঠাকুর", self.d / "cards")
         clips, audio = self._clips(1, 3), self.d / "a.wav"
         m.sine_wav(audio, 3.0)
         out = self.d / "cards.mp4"
@@ -641,17 +650,27 @@ class ShotFilmTests(unittest.TestCase):
             film.pick_wan_clips(items, "s3", 1)
 
     # ---------------------------------------------------------------- cards
-    def test_cards_contain_ai_disclosure_text(self):
-        meta = film.cards("বিচারক", "রবীন্দ্রনাথ ঠাকুর", "Mitali (ElevenLabs)", self.d / "cards")
+    def test_credits_card_names_the_author_only(self):
+        """R9 (owner, 28 Nov 2026): the credits card names the author only: no narration-voice credit and no AI
+        notice on screen; the disclosure is written into the file metadata instead."""
+        meta = film.cards("বিচারক", "রবীন্দ্রনাথ ঠাকুর", self.d / "cards")
         saved = json.loads((self.d / "cards" / "cards.json").read_text(encoding="utf-8"))
         self.assertEqual(saved, meta)
         self.assertEqual(saved["title_line"], "বিচারক — রবীন্দ্রনাথ ঠাকুর")
         self.assertEqual(saved["author"], "রবীন্দ্রনাথ ঠাকুর")
-        self.assertEqual(saved["voice"], "Mitali (ElevenLabs)")
-        self.assertEqual(saved["disclosure"]["en"], "Illustrations and narration are AI-generated")
-        self.assertEqual(saved["disclosure"]["bn"], "ছবি ও কণ্ঠ এআই-নির্মিত")
-        self.assertEqual(saved["disclosure"]["text"],
-                         "Illustrations and narration are AI-generated / ছবি ও কণ্ঠ এআই-নির্মিত")
+        self.assertEqual(saved["credits_lines"], ["রবীন্দ্রনাথ ঠাকুর"])
+        self.assertNotIn("voice", saved)
+        self.assertNotIn("disclosure", saved)
+        self.assertEqual(saved["metadata_disclosure"], "Illustrations and narration are AI-generated (Earnalism).")
+        import numpy as np
+        cr = np.asarray(Image.open(saved["cards"]["credits"]).convert("RGB")).astype(int)
+        ink = np.abs(cr - np.array(film.CARD_BG)).sum(axis=2) > 30
+        rows = np.where(ink.any(axis=1))[0]
+        # one author line and its gold rule, nothing else: no narrator line and no disclosure lines below
+        self.assertTrue(rows.size)
+        self.assertGreater(rows.min(), 1080 * 0.40)
+        self.assertLess(rows.max(), 1080 * 0.60)
+        self.assertFalse(ink[int(1080 * 0.62):].any())
         for role in ("latin_display", "latin_text", "bengali_display", "bengali_text"):
             f = saved["fonts"][role]
             self.assertTrue(Path(f["file"]).is_file())
@@ -667,7 +686,7 @@ class ShotFilmTests(unittest.TestCase):
         """With a shaping engine the conjunct ক্ষ is one glyph: the text is narrower than its parts."""
         from PIL import ImageFont
         self.assertTrue(film._shaping_available())
-        meta = film.cards("ক্ষ", "রবীন্দ্রনাথ ঠাকুর", "v", self.d / "c2")
+        meta = film.cards("ক্ষ", "রবীন্দ্রনাথ ঠাকুর", self.d / "c2")
         font = ImageFont.truetype(meta["fonts"]["bengali_display"]["file"], 100, layout_engine=ImageFont.Layout.RAQM)
         self.assertLess(font.getlength("ক্ষ"), font.getlength("ক") + font.getlength("্") + font.getlength("ষ") - 1)
 
