@@ -95,11 +95,24 @@ class LevelTests(unittest.TestCase):
         self.assertAlmostEqual(nj.level_gain_db(-32.0, -26.0, 0.1), 6.0 - nj.LEVEL_KEEP_DB)
         self.assertAlmostEqual(nj.level_gain_db(-18.0, -26.0, 0.5), -(8.0 - nj.LEVEL_KEEP_DB))
         self.assertEqual(nj.level_gain_db(-50.0, -26.0, 0.01), nj.LEVEL_MAX_DB)
+        self.assertEqual(nj.level_gain_db(0.0, -36.0, 0.9), -nj.LEVEL_MAX_CUT_DB)
+        self.assertAlmostEqual(nj.level_gain_db(-14.0, -34.0, 0.9), -(20.0 - nj.LEVEL_KEEP_DB))
         self.assertEqual(nj.level_gain_db(None, -26.0, 0.1), 0.0)
 
     def test_gain_never_lifts_peak_past_ceiling(self):
         g = nj.level_gain_db(-36.0, -26.0, 0.8)
         self.assertLessEqual(20 * np.log10(0.8) + g, nj.PEAK_CEILING_DB + 1e-6)
+
+
+class SpanTests(unittest.TestCase):
+    def test_spans_follow_segments_and_gaps(self):
+        n = int(R * (1.0 + 0.22 + 2.0))
+        self.assertEqual(nj.segment_spans([1.0, 2.0], [220], n, R), [(0, R), (int(1.22 * R), n)])
+
+    def test_mismatch_or_single_segment_gives_none(self):
+        self.assertIsNone(nj.segment_spans([1.0, 2.0], [220], int(R * 5.0), R))
+        self.assertIsNone(nj.segment_spans([1.0], [], R, R))
+        self.assertIsNone(nj.segment_spans(None, None, R, R))
 
 
 if __name__ == "__main__":

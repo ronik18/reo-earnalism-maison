@@ -158,10 +158,13 @@ def joined_seconds(segment_seconds, gap_ms=SEGMENT_GAP_MS, gaps_ms=None):
 # Line levelling (expressive titles): Parler's takes of one voice wander by up to ~10 dB from line
 # to line, so a quiet line after a loud one sounds like a different room. The mix moves each line's
 # speech level toward the story's median, leaving LEVEL_KEEP_DB of its own difference (a hushed line
-# stays a little hushed), never by more than LEVEL_MAX_DB, and never past PEAK_CEILING_DB.
+# stays a little hushed), lifting by at most LEVEL_MAX_DB (more would lift the take's noise with it)
+# and cutting by at most LEVEL_MAX_CUT_DB (one character voice came out ~20 dB hotter than its
+# narrator), and never past PEAK_CEILING_DB.
 LEVEL_FLOOR_DB = -40.0
 LEVEL_KEEP_DB = 2.0
-LEVEL_MAX_DB = 9.0
+LEVEL_MAX_DB = 12.0
+LEVEL_MAX_CUT_DB = 24.0
 PEAK_CEILING_DB = -1.0
 
 
@@ -179,9 +182,10 @@ def speech_level_db(samples, rate, floor_db=LEVEL_FLOOR_DB, frame_ms=20):
 
 
 def level_gain_db(level_db, target_db, peak, keep_db=LEVEL_KEEP_DB, max_db=LEVEL_MAX_DB,
-                  ceiling_db=PEAK_CEILING_DB):
+                  ceiling_db=PEAK_CEILING_DB, max_cut_db=LEVEL_MAX_CUT_DB):
     """The gain (dB) that brings a line of speech level level_db to within keep_db of target_db,
-    at most max_db either way and never lifting the take's peak above ceiling_db. 0 for no level."""
+    lifting by at most max_db, cutting by at most max_cut_db, never lifting the take's peak above
+    ceiling_db. 0 for no level."""
     import math
     if level_db is None or target_db is None:
         return 0.0
@@ -189,9 +193,31 @@ def level_gain_db(level_db, target_db, peak, keep_db=LEVEL_KEEP_DB, max_db=LEVEL
     if abs(diff) <= keep_db:
         return 0.0
     gain = diff - math.copysign(keep_db, diff)
-    gain = max(-max_db, min(max_db, gain))
+    gain = max(-max_cut_db, min(max_db, gain))
     if gain > 0 and peak > 0:
         gain = min(gain, ceiling_db - 20 * math.log10(peak))
     if gain < 0:
-        return round(max(gain, -max_db), 2)
+        return round(gain, 2)
     return math.floor(max(0.0, gain) * 100) / 100  # rounded down: the ceiling holds
+
+
+SPAN_SLACK_S = 0.25
+
+
+def segment_spans(segment_seconds, gaps_ms, n, rate, slack_s=SPAN_SLACK_S):
+    """[(start, end)] sample spans of each segment inside a joined unit of n samples, from the
+    seconds each segment had as generated and the gaps join_segments put between them; None when
+    there are fewer than two segments or the spans do not add up to the take (within slack_s)."""
+    if not segment_seconds or len(segment_seconds) < 2:
+        return None
+    gaps = list(gaps_ms) if gaps_ms is not None else [SEGMENT_GAP_MS] * (len(segment_seconds) - 1)
+    if len(gaps) < len(segment_seconds) - 1:
+        return None
+    if abs(joined_seconds(segment_seconds, gaps_ms=gaps) - n / rate) > slack_s:
+        return None
+    spans, t = [], 0.0
+    for i, sec in enumerate(segment_seconds):
+        a, b = int(round(t * rate)), int(round((t + sec) * rate))
+        spans.append((min(a, n), min(b, n)))
+        t += sec + (gaps[i] / 1000 if i < len(segment_seconds) - 1 else 0)
+    return spans

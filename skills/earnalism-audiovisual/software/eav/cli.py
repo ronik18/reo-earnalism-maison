@@ -756,7 +756,11 @@ def _measured_track(rec, units, job, out: Path):
         if missing:
             raise Stop(f"narration job {job['job_id']} is expressive but has no pause rule for "
                        f"unit(s) {', '.join(missing[:8])}", "Report as a bug")
-        units = [dict(u, pause_after_ms=rows[u["unit_key"]]["pause_after_ms"]) for u in units]
+        segs = _voices(rec, job)  # recorded segment seconds: each voice segment is levelled alone
+        units = [dict(u, pause_after_ms=rows[u["unit_key"]]["pause_after_ms"],
+                      segment_seconds=(segs.get(u["unit_key"]) or {}).get("segment_seconds"),
+                      segment_gaps_ms=(segs.get(u["unit_key"]) or {}).get("segment_gaps_ms"))
+                 for u in units]
         room = summary["expressive"]["room_tone"]
     tidied = {}
     timing = film.narration_track(units, wav_dir, out, room=room, tidied=tidied)
@@ -800,6 +804,7 @@ def _measured_track(rec, units, job, out: Path):
             "levelling": {"method": "eav.narration_join.level_gain_db",
                           "target_level_db": tidied.get("_target_level_db"),
                           "keep_db": narration_join.LEVEL_KEEP_DB, "max_db": narration_join.LEVEL_MAX_DB,
+                          "max_cut_db": narration_join.LEVEL_MAX_CUT_DB,
                           "peak_ceiling_db": narration_join.PEAK_CEILING_DB},
             "unit_pauses": {u["unit_key"]: {"ms": rows[u["unit_key"]]["pause_after_ms"],
                                             **{k: v for k, v in rows[u["unit_key"]]["pause_rule"].items()

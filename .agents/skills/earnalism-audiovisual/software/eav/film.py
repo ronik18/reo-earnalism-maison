@@ -77,22 +77,30 @@ def _decode_mono(path, n: int):
 def _room_track(units, paths, out: Path, room: dict, tidied=None) -> list:
     """narration_track for an expressive title: every pause is room tone (eav.narration_join.
     room_tone, seeded per gap by eav.expressive.gap_seed) instead of digital silence, each take's
-    silent padding is cut (narration_join.tidy) and each line is levelled toward the story's median
-    speech level (narration_join.level_gain_db). Two passes: measure every take, then stream unit by
+    silent padding is cut (narration_join.tidy) and each line (each voice segment of a joined unit,
+    from its unit's segment_seconds/segment_gaps_ms) is levelled toward the story's median speech
+    level (narration_join.level_gain_db). Two passes: measure every take, then stream unit by
     unit into one mono 16-bit WAV; timing is computed from the takes as written."""
     import numpy as np
     from .expressive import gap_seed
-    from .narration_join import level_gain_db, room_tone, speech_level_db, tidy
+    from .narration_join import level_gain_db, room_tone, segment_spans, speech_level_db, tidy
 
-    def take(u):
+    def raw(u):
         p = paths[u["unit_key"]]
-        return tidy(_decode_mono(p, int(round(_duration(p) * RATE))), RATE)
+        return _decode_mono(p, int(round(_duration(p) * RATE)))
+
+    def parts(u, x):
+        """[(a, b)] sample spans to level on their own: each voice segment of a joined unit whose
+        recorded segment seconds (plus gaps) match the take, else the whole take."""
+        spans = segment_spans(u.get("segment_seconds"), u.get("segment_gaps_ms"), len(x), RATE)
+        return spans or [(0, len(x))]
 
     levels = {}
     for u in units:
-        x, _ = take(u)
-        levels[u["unit_key"]] = (speech_level_db(x, RATE), float(np.abs(x).max()) if len(x) else 0.0)
-    known = [lv for lv, _ in levels.values() if lv is not None]
+        x = raw(u)
+        levels[u["unit_key"]] = [(speech_level_db(x[a:b], RATE), float(np.abs(x[a:b]).max()) if b > a else 0.0)
+                                 for a, b in parts(u, x)]
+    known = [lv for row in levels.values() for lv, _ in row if lv is not None]
     target = float(np.median(known)) if known else None
     w = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "1",
                           "-i", "-", "-ar", str(RATE), "-c:a", "pcm_s16le", str(out)],
@@ -100,11 +108,15 @@ def _room_track(units, paths, out: Path, room: dict, tidied=None) -> list:
     timing, t = [], 0.0
     try:
         for i, u in enumerate(units):
-            x, report = take(u)  # the composed pause replaces the take's own padding
-            level, peak = levels[u["unit_key"]]
-            gain = level_gain_db(level, target, peak)
-            if gain:
-                x = (x * (10 ** (gain / 20))).astype("float32")
+            x = raw(u).copy()
+            gains = []
+            for (a, b), (level, peak) in zip(parts(u, x), levels[u["unit_key"]]):
+                g = level_gain_db(level, target, peak)
+                gains.append(g)
+                if g:
+                    x[a:b] *= 10 ** (g / 20)
+            x, report = tidy(x, RATE)  # the composed pause replaces the take's own padding
+            gain = gains[0] if len(gains) == 1 else gains
             dur = len(x) / RATE
             timing.append({"unit_key": u["unit_key"], "start": round(t, 3), "end": round(t + dur, 3)})
             if tidied is not None:

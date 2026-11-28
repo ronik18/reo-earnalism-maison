@@ -112,9 +112,10 @@ stays `eav.cast/1`. All wording and numbers are data in `references/expressive.j
   to ~1.6 s of near-silence at both ends and sometimes stalls 2-5 s inside a line, which turned the
   table's pauses into 2-4 s of dead air. `film.narration_track` (expressive titles) cuts each end to
   60 ms of the take's own quiet and shortens any quiet run inside a take to 600 ms
-  (`narration_join.tidy`, frames below -50 dBFS), then moves each line's speech level toward the
-  story's median, leaving 2 dB of its own difference, at most 9 dB, peak never above -1 dBFS
-  (`narration_join.level_gain_db`). Both are recorded in `timing.json` `expressive.tidy` and
+  (`narration_join.tidy`, frames below -50 dBFS), then moves each line's speech level (each voice
+  segment of a joined unit on its own, `narration_join.segment_spans`) toward the story's median,
+  leaving 2 dB of its own difference, lifting at most 12 dB and cutting at most 24 dB (Riya came out
+  ~20 dB hotter than Aditi), peak never above -1 dBFS (`narration_join.level_gain_db`). Both are recorded in `timing.json` `expressive.tidy` and
   `expressive.levelling`. Titles without `tone` (বিচারক) are mixed exactly as before.
 - **Overlong check.** Import also lists `suspect_overlong` units (advisory): speech (padding cut)
   slower than 0.55 x the voice's median chars/s, or an unsegmented line with a 1.6 s silence inside
