@@ -18,6 +18,7 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import periodcheck
 from .budget import SESSION_S, BudgetExceeded, cpu_rate, forecast, forecast_seconds, gpu_seconds, run_seconds
 from .voice import audition_units, validate_directions, voice_units
 
@@ -131,8 +132,8 @@ FILM_NEGATIVE = ("photorealistic, 3D render, CGI, text, logo, watermark, extra f
 # of the বিচারক stills he chose. Appended to every stills prompt by the job builder (prompts carry
 # content, period, palette and light only); a prompt asking for another look is refused.
 HOUSE_STYLE = ("Earnalism house style: 2D animated feature-film illustration, clean confident line art, "
-               "soft cel shading with gentle painterly gradients, expressive faces with large luminous "
-               "eyes, consistent character designs, cinematic composition, clean image edges and plain "
+               "soft cel shading with gentle painterly gradients, expressive faces with eyes proportioned "
+               "to age, consistent character designs, cinematic composition, clean image edges and plain "
                "uncluttered corners, hand-drawn cel animation look.")
 # FLUX.1-schnell runs at guidance 0 with no negative prompt: "no bindi" paints a bindi. A stills
 # prompt (house style included) says only what is in the picture.
@@ -1349,6 +1350,25 @@ def _stills_anchor(spec: dict, item: dict, files: dict):
     return "anchors/" + name
 
 
+def _period_check(record, spec: dict) -> dict:
+    """Refuse a stills job whose world bible or prompts hold a period-wrong term (periodcheck) unless
+    picks/gate-overrides.json has "period:<term>": "<reason>". Returns what the manifest records."""
+    lexicon = periodcheck.load_lexicon()
+    bible_path = record.root / "specs" / "world-bible.json"
+    bible = json.loads(bible_path.read_text(encoding="utf-8")) if bible_path.is_file() else {}
+    period = periodcheck.period_of(bible, lexicon)
+    texts = periodcheck.bible_texts(bible)
+    texts.update({f"prompt:{s['key']}": s["prompt"] for s in spec["items"]})
+    findings = periodcheck.check(texts, lexicon, period)
+    open_ = periodcheck.refuse_unless_overridden(findings, record.root)
+    if open_:
+        raise ValueError(f"period check ({period}) found {len(open_)} period-wrong term(s); fix the world bible "
+                         f"or the prompt, or record why one stands as \"period:<term>\": \"<reason>\" in "
+                         f"picks/gate-overrides.json:\n{periodcheck.describe(open_)}")
+    return {"period": period, "sha256": periodcheck.lexicon_sha256(lexicon, period),
+            "overridden": sorted({f["term"] for f in findings} - {f["term"] for f in open_})}
+
+
 def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
     """Validate the spec; return everything needed to write, without touching disk."""
     compute = derive_compute(kind, spec, rates, job_items(kind, spec))
@@ -1414,8 +1434,10 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
                        "prompt": prompt, "seed": seed + c - 1, **size, **extra} for c in range(1, n + 1)]
         if not items:
             raise ValueError("no stills requested")
+        period_check = _period_check(record, spec)
         return {"payload": {"items": items}, "files": files, "repo": STILLS_REPO,
-                "revision": "resolved-at-run-time", "steps": STILLS_STEPS, "compute": compute}
+                "revision": "resolved-at-run-time", "steps": STILLS_STEPS, "compute": compute,
+                "period_check": period_check}
     if kind == "music":
         _check_model(kind, spec, MUSIC_REPO)
         for t in spec["items"]:
@@ -1642,6 +1664,11 @@ def _write_notebook_bundle(kind, plan, job_id, title, job_dir: Path, deadline_s:
         manifest["generation"] = plan["payload"]["generation"]
     if "mask_repo" in plan:
         manifest["mask_model"] = {"repo": plan["mask_repo"], "revision": "resolved-at-run-time"}
+    if "period_check" in plan:
+        manifest["checked_lexicon"] = {"period": plan["period_check"]["period"],
+                                       "sha256": plan["period_check"]["sha256"]}
+        if plan["period_check"]["overridden"]:
+            manifest["checked_lexicon"]["overridden"] = plan["period_check"]["overridden"]
     if "licences" in plan:
         manifest["licences"] = plan["licences"]
     if "diffusers" in plan:

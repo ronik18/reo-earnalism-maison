@@ -778,8 +778,8 @@ class PositivePromptTests(unittest.TestCase):
     def test_house_style_is_the_approved_positive_text(self):
         self.assertEqual(colab_jobs.HOUSE_STYLE, (
             "Earnalism house style: 2D animated feature-film illustration, clean confident line art, "
-            "soft cel shading with gentle painterly gradients, expressive faces with large luminous "
-            "eyes, consistent character designs, cinematic composition, clean image edges and plain "
+            "soft cel shading with gentle painterly gradients, expressive faces with eyes proportioned "
+            "to age, consistent character designs, cinematic composition, clean image edges and plain "
             "uncluttered corners, hand-drawn cel animation look."))
         self.assertEqual(colab_jobs.negative_words(colab_jobs.HOUSE_STYLE), [])
         r = self.stills({"key": "a", "prompt": "a lamp on a sill", "seed": 1})

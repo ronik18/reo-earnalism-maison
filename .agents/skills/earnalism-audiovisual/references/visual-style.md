@@ -8,7 +8,8 @@ needs the owner.
 ## What the look is
 
 - Clean, confident line art; soft cel shading with gentle painterly gradients in the
-  backgrounds; expressive faces with large luminous eyes; cinematic framing.
+  backgrounds; expressive faces with eyes proportioned to age (the earlier "large luminous eyes" made
+  adult characters look childlike; the text stays short because the T5 estimate limit is tight); cinematic framing.
 - One consistent character design per person for the whole film: the world bible's character
   line is repeated word for word, and the same seed family is reused per character.
 - Motion: pre-cinematic films use a slow push-in on every still and a 0.8 s cross-dissolve on
@@ -25,6 +26,14 @@ needs the owner.
 - A prompt using a negative word (`no`, `not`, `without`, `never`, `none`, `nor`, `n't`) is
   refused at job build, house style included (see Prompt wording).
 - The world bible's `lens_and_look` names the house style; it never adds a second style.
+- Look-book period check: `lookbook-check --root <dir> [--bible F]` reads the bible's `period_and_place`,
+  `clean_frame` and character lines (word-boundary match, `references/period-lexicons.json`, the bible's
+  `"period"` field picks the entry, `bengal-1880s` by default) and exits 1 on any period-wrong term, each with
+  a reason and a replacement (green shutters, gas lamps on posts, pitched tile roofs, overhead wires, house
+  numbers, signboards, chimneys). `job stills` runs the same check over the bible and every prompt and refuses
+  on a finding unless `picks/gate-overrides.json` holds `"period:<term>": "<reason>"`; the job's build manifest
+  records `checked_lexicon` (period and sha256). A negated term (`no wires`) is not a period finding: the
+  builder's no-negatives rule refuses it.
 
 ## Prompt wording: positive only
 

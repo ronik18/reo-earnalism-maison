@@ -76,6 +76,11 @@
                          voice default film/film-NN/voice/<scene>.wav, writes film/film-NN/audio/<scene>.mix.wav
                          (stereo, -16 LUFS, <= -1.5 dBTP) and <scene>.mix.json. fx.json: {"ambience": [...], "foley": [...]}
                          entries {"path","at","gain_db","fin","fout","start"?,"dur"?}; gain_db = the clip's RMS dBFS)
+  python3 -m eav.cli lookbook-check --root <dir> [--bible <world-bible.json>]
+                         (period check of the bible's period_and_place, clean_frame and character lines against
+                         references/period-lexicons.json before any stills; prints findings, exit 1 on any;
+                         job stills runs it too, with the prompts, and a reason in picks/gate-overrides.json
+                         {"period:<term>": "<reason>"} lets a term stand)
   python3 -m eav.cli plan-shots --root <dir> --film N --scene ID [--bible <world-bible.json>] [--approve --by <name> --reviewer <name>]
                          (the paper edit, R11: lays film/film-NN/shots/<scene>.input.json out on its measured timing,
                          writes <scene>.json and the two-column <scene>.av.md and prints rules R1-R3 (hard) and
@@ -167,7 +172,7 @@ from datetime import datetime, timezone
 from pathlib import Path, PureWindowsPath
 
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
-from . import adopt, cliptouch, cue, facegate, glide, motiongate, passages, retime, shotplan, touchup, voicecheck
+from . import adopt, cliptouch, cue, facegate, glide, motiongate, passages, periodcheck, retime, shotplan, touchup, voicecheck
 from .record import Record, sha256_file
 from .text import sentences
 from .voice import CONTINUOUS, EXPRESSIVE, _segments, _style, unit_anchors, voice_units
@@ -4146,6 +4151,30 @@ def cmd_motiongate(args):
           "<key>.motion.json and <key>.contact.png; the clips are untouched. Thresholds are uncalibrated.")
 
 
+def cmd_lookbook_check(args):
+    """Period check of the world bible (period_and_place, clean_frame, character lines) before any stills:
+    prints each finding and exits 1 on any; "period:<term>" reasons in picks/gate-overrides.json are shown, not hidden."""
+    rec = _record(args.root)
+    bible = Path(args.bible) if args.bible else rec.root / "specs" / "world-bible.json"
+    if not bible.is_file():
+        raise Stop(f"{bible} does not exist", "Pass --bible <world-bible.json>")
+    data = _json(bible)
+    lexicon = periodcheck.load_lexicon()
+    period = periodcheck.period_of(data, lexicon)
+    findings = periodcheck.check(periodcheck.bible_texts(data), lexicon, period)
+    if findings:
+        print(f"Look-book check ({period}): {len(findings)} period-wrong term(s) in {bible}:")
+        print(periodcheck.describe(findings))
+        held = periodcheck.overrides(rec.root)
+        if any(f["term"] in held for f in findings):
+            print("Recorded reasons stand in picks/gate-overrides.json for: "
+                  + ", ".join(sorted({f["term"] for f in findings} & set(held))))
+        print(f"Next: correct the bible, rerun {PROG} lookbook-check --root {rec.root}")
+        return 1
+    print(f"Look-book check ({period}): no period-wrong terms in {bible}.")
+    return 0
+
+
 def cmd_voicecheck(args):
     takes = [Path(t) for t in args.takes]
     for t in takes:
@@ -4945,7 +4974,7 @@ def cmd_adopt(args):
 
 COMMANDS = {"init": cmd_init, "plan": cmd_plan, "job": cmd_job, "import": cmd_import,
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
-            "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate,
+            "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "lookbook-check": cmd_lookbook_check,
             "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing,
             "exchange-stage": cmd_exchange_stage, "exchange-collect": cmd_exchange_collect,
             "film": cmd_film, "reel": cmd_reel, "qc": cmd_qc, "status": cmd_status,
@@ -5103,6 +5132,8 @@ def _parser():
     s.add_argument("--out", help="folder for the profile and results (default: beside each take)")
     s.add_argument("--transcripts", help="transcripts.json from the Colab words cell (Whisper): turns on the word check")
     s.add_argument("--sources", help="with --transcripts: folder of <take-stem>.txt, the untagged book text of each take")
+    s = add("lookbook-check", help="period check of the world bible before any stills (exit 1 on a finding)")
+    s.add_argument("--bible", help="world bible (default <root>/specs/world-bible.json)")
     s = add("plan-shots", help="the paper edit: shot plan and two-column AV script for one scene (R11)")
     s.add_argument("--film", type=int, required=True)
     s.add_argument("--scene", required=True)
