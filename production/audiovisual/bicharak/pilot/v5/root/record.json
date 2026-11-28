@@ -9467,6 +9467,483 @@
       },
       "path": "film_clips/clips-f01s014-fix-r2/clips/f01s014-9r.motion.json",
       "sha256": "3fc84231d9dbeb651cb008a5d33f234beddcf75449f2c40d961c4ee80a5cbcd5"
+    },
+    {
+      "bytes": 40943614,
+      "kind": "scene_film",
+      "meta": {
+        "body_ceiling_db": -2.0,
+        "body_gain_db": 0.0,
+        "body_gain_fallback": false,
+        "burned": false,
+        "caption_top": [
+          [
+            48.715,
+            52.859
+          ]
+        ],
+        "captions": true,
+        "captions_sha256": "0af16485a1563785b1b423eae75ec48c392c350210952b22f0b02493e9d268f3",
+        "cards_sha256": "de340e9a3eaac79367418d5f51dbf06d637e505a44f7dbd1b8a7fbcc7b69e164",
+        "duration": 66.58333333333334,
+        "face_media": [
+          {
+            "expect_face": false,
+            "key": "f01s014-1",
+            "kind": "still",
+            "path": "touchup/touchup-f01s014-1-nocable-r2/f01s014-1--c1.png",
+            "scene": "f01s014",
+            "sha256": "fd1d5fe919c93d8e2ae445323b59f3348d721fa02bfe0be0a743e7bd33e21f56",
+            "shot": 1
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-2",
+            "kind": "still",
+            "path": "stills/stills-f01s014-scene-r1/f01s014-2--c1.png",
+            "scene": "f01s014",
+            "sha256": "1b790dc1c0aa7a9bf2139c05e9b75c62c92b5a9cb6c8cac2eded49075d1335c9",
+            "shot": 2
+          },
+          {
+            "expect_face": false,
+            "key": "f01s014-3",
+            "kind": "still",
+            "path": "stills/stills-f01s014-scene-r1/f01s014-3--c2.png",
+            "scene": "f01s014",
+            "sha256": "b8f950d6dfb59866c263d827b82c5300f2fbdae2388c571589ae2f562f3b8f91",
+            "shot": 3
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-12a",
+            "kind": "clip",
+            "path": "film_clips/adopt-f01s014-clips-6e17b18a0a/clips/f01s014-12a.mp4",
+            "scene": "f01s014",
+            "sha256": "10b422b2994f0ca4089491297f7f90aaf989a0da6fd5877c26fde9bcb78e093a",
+            "shot": 4
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-5",
+            "kind": "still",
+            "path": "stills/adopt-f01s014-stills-84844ba15d/f01s014-5--c1.png",
+            "scene": "f01s014",
+            "sha256": "2f68eda3fba9530f00c8560aaba388c2bd61d5aecf60bbc97269f16bbe5dee2f",
+            "shot": 5
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-6",
+            "kind": "still",
+            "path": "stills/stills-f01s014-scene-r1/f01s014-6--c1.png",
+            "scene": "f01s014",
+            "sha256": "14ac93ddaaf05986fd7bdb09cb69f8aa192414baaa1279e7fa5ba1e0c60990a1",
+            "shot": 6
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-14y",
+            "kind": "clip",
+            "path": "film_clips/clips-f01s014-fix-r2/clips/f01s014-14y.mp4",
+            "scene": "f01s014",
+            "sha256": "e3910a297231164d48c698ab109ae5605d0cfba83b80bb75e56db3bf2f7fd2b6",
+            "shot": 7
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-8",
+            "kind": "still",
+            "path": "stills/stills-f01s014-scene-r1/f01s014-8--c2.png",
+            "scene": "f01s014",
+            "sha256": "f0d71d6eb47c5c5cd5644d66d8f9185d9fd6b30e668dff7f572d38f95cb4da9b",
+            "shot": 8
+          },
+          {
+            "expect_face": false,
+            "key": "f01s014-9",
+            "kind": "still",
+            "path": "stills/adopt-f01s014-stills-84844ba15d/f01s014-9--c1.png",
+            "scene": "f01s014",
+            "sha256": "6918730aa2bb1e030a666610a8ca7a2bb3607b39cb4c76bd16fae4d67b179cb4",
+            "shot": 9
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-13s",
+            "kind": "clip",
+            "path": "film_clips/clips-f01s014-door-r3/clips/f01s014-13s.mp4",
+            "scene": "f01s014",
+            "sha256": "d32cb44fc93899b0403b9816c745d93f0f93831b8c3a1fdc3b69ea24e189639d",
+            "shot": 10
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-13t",
+            "kind": "clip",
+            "path": "film_clips/clips-f01s014-door-r3/clips/f01s014-13t.mp4",
+            "scene": "f01s014",
+            "sha256": "de6de3bb0b939dd938b1b612d2592d7820ddc7d75d97dcc2f3747bcdc8079a4d",
+            "shot": 10
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-9r",
+            "kind": "clip",
+            "path": "film_clips/clips-f01s014-fix-r2/clips/f01s014-9r.mp4",
+            "scene": "f01s014",
+            "sha256": "dbfb0372d59ea818a5523a219dc2d576d4fc6ec8ac69c81aa0aef9091616c3d1",
+            "shot": 11
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-12",
+            "kind": "still",
+            "path": "stills/stills-f01s014-scene-r1/f01s014-12--c1.png",
+            "scene": "f01s014",
+            "sha256": "7de73c294ab4b50e1b0702996d2e989cfa4516fe64a76708c0c41b49ee9d5147",
+            "shot": 12
+          }
+        ],
+        "fps": 24,
+        "frames": 1310,
+        "lead_s": 4.0,
+        "lufs": -16.1,
+        "mode": "shots",
+        "motion_review": {
+          "f01s014-12a": {
+            "contact_sheet": "film_clips/adopt-f01s014-clips-6e17b18a0a/clips/f01s014-12a.contact.png",
+            "notes": "difference spike at frame 21 looks like motion, not an outlier: 5.1x the median; difference spike at frame 28 looks like motion, not an outlier: 8.2x the median; difference spike at frame 31 looks like motion, not an outlier: 4.1x the median; difference spike at frame 63 looks like motion, not an outlier: 6.9x the median; difference spike at frame 65 looks like motion, not an outlier: 13.7x the median; difference spike at frame 68 looks like motion, not an outlier: 13.2x the median; difference spike at frame 71 looks like motion, not an outlier: 8.6x the median; difference spike at frame 80 looks like motion, not an outlier: 4.3x the median",
+            "scene": "f01s014",
+            "shot": 4
+          }
+        },
+        "overlap_frames": [
+          19,
+          1,
+          19,
+          1,
+          19,
+          1,
+          19,
+          19,
+          1,
+          1,
+          1
+        ],
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bicharak/pilot/v5/root/film/film-01/film-01-f01s014.mp4",
+        "picture_s": 54.583333333333336,
+        "scene": "f01s014",
+        "scenes": [
+          "f01s014"
+        ],
+        "shots": 12,
+        "size": [
+          1920,
+          1080
+        ],
+        "stills": {
+          "gate_overrides": {
+            "f01s014-1": "Owner pick 28 Nov 2026 (stills-f01s014-fix-r3 c2, the empty moonlit lane, replacing the fix-r1 c3 pick), touched up by touchup-f01s014-1-nocable-r2 and picked for shot 1 after viewing it at full size; the still gate is advisory until gate-calibration.json exists. Gate result quoted (c2): pass false, needs_review false (certain fail), anachronisms \"electric cable\", notes \"anachronism: electric cable\"; \"possible anachronism: modern high-rise building, spotlight, utility pole\". Owner: the cable and the distant utility poles were real and are painted out (five sky wires, two poles with their wires), as is a small cyan LED-like glow at the lane end; no high-rise building or spotlight is in the picture, it is a period lane.",
+            "f01s014-5": "owner: no mole; retouched 7-c1 so shots 4 and 5 match (27 Nov)"
+          },
+          "picks": {
+            "f01s014-1": {
+              "candidate": 1,
+              "faces": {
+                "expect_face": false,
+                "face_json": "qc/faces/f01s014/f01s014-1.face.json",
+                "sha256": "fd1d5fe919c93d8e2ae445323b59f3348d721fa02bfe0be0a743e7bd33e21f56",
+                "verdict": "not judged"
+              },
+              "job_id": "touchup-f01s014-1-nocable-r2",
+              "sha256": "fd1d5fe919c93d8e2ae445323b59f3348d721fa02bfe0be0a743e7bd33e21f56"
+            },
+            "f01s014-12": {
+              "candidate": 1,
+              "job_id": "stills-f01s014-scene-r1",
+              "sha256": "7de73c294ab4b50e1b0702996d2e989cfa4516fe64a76708c0c41b49ee9d5147"
+            },
+            "f01s014-2": {
+              "candidate": 1,
+              "job_id": "stills-f01s014-scene-r1",
+              "sha256": "1b790dc1c0aa7a9bf2139c05e9b75c62c92b5a9cb6c8cac2eded49075d1335c9"
+            },
+            "f01s014-3": {
+              "candidate": 2,
+              "job_id": "stills-f01s014-scene-r1",
+              "sha256": "b8f950d6dfb59866c263d827b82c5300f2fbdae2388c571589ae2f562f3b8f91"
+            },
+            "f01s014-5": {
+              "candidate": 1,
+              "job_id": "adopt-f01s014-stills-84844ba15d",
+              "sha256": "2f68eda3fba9530f00c8560aaba388c2bd61d5aecf60bbc97269f16bbe5dee2f"
+            },
+            "f01s014-6": {
+              "candidate": 1,
+              "job_id": "stills-f01s014-scene-r1",
+              "sha256": "14ac93ddaaf05986fd7bdb09cb69f8aa192414baaa1279e7fa5ba1e0c60990a1"
+            },
+            "f01s014-8": {
+              "candidate": 2,
+              "job_id": "stills-f01s014-scene-r1",
+              "sha256": "f0d71d6eb47c5c5cd5644d66d8f9185d9fd6b30e668dff7f572d38f95cb4da9b"
+            },
+            "f01s014-9": {
+              "candidate": 1,
+              "job_id": "adopt-f01s014-stills-84844ba15d",
+              "sha256": "6918730aa2bb1e030a666610a8ca7a2bb3607b39cb4c76bd16fae4d67b179cb4"
+            }
+          }
+        },
+        "target": "film-01",
+        "true_peak": -3.8
+      },
+      "path": "film/film-01/film-01-f01s014.mp4",
+      "sha256": "cbd9d26040e63190f0d84163eeb4ba452a4251b73d8fabbfb3729735d211a823"
+    },
+    {
+      "bytes": 40943614,
+      "kind": "scene_film",
+      "meta": {
+        "body_ceiling_db": -2.0,
+        "body_gain_db": 0.0,
+        "body_gain_fallback": false,
+        "burned": false,
+        "caption_top": [
+          [
+            48.715,
+            52.859
+          ]
+        ],
+        "captions": true,
+        "captions_sha256": "0af16485a1563785b1b423eae75ec48c392c350210952b22f0b02493e9d268f3",
+        "cards_sha256": "de340e9a3eaac79367418d5f51dbf06d637e505a44f7dbd1b8a7fbcc7b69e164",
+        "duration": 66.58333333333334,
+        "face_media": [
+          {
+            "expect_face": false,
+            "key": "f01s014-1",
+            "kind": "still",
+            "path": "touchup/touchup-f01s014-1-nocable-r2/f01s014-1--c1.png",
+            "scene": "f01s014",
+            "sha256": "fd1d5fe919c93d8e2ae445323b59f3348d721fa02bfe0be0a743e7bd33e21f56",
+            "shot": 1
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-2",
+            "kind": "still",
+            "path": "stills/stills-f01s014-scene-r1/f01s014-2--c1.png",
+            "scene": "f01s014",
+            "sha256": "1b790dc1c0aa7a9bf2139c05e9b75c62c92b5a9cb6c8cac2eded49075d1335c9",
+            "shot": 2
+          },
+          {
+            "expect_face": false,
+            "key": "f01s014-3",
+            "kind": "still",
+            "path": "stills/stills-f01s014-scene-r1/f01s014-3--c2.png",
+            "scene": "f01s014",
+            "sha256": "b8f950d6dfb59866c263d827b82c5300f2fbdae2388c571589ae2f562f3b8f91",
+            "shot": 3
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-12a",
+            "kind": "clip",
+            "path": "film_clips/adopt-f01s014-clips-6e17b18a0a/clips/f01s014-12a.mp4",
+            "scene": "f01s014",
+            "sha256": "10b422b2994f0ca4089491297f7f90aaf989a0da6fd5877c26fde9bcb78e093a",
+            "shot": 4
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-5",
+            "kind": "still",
+            "path": "stills/adopt-f01s014-stills-84844ba15d/f01s014-5--c1.png",
+            "scene": "f01s014",
+            "sha256": "2f68eda3fba9530f00c8560aaba388c2bd61d5aecf60bbc97269f16bbe5dee2f",
+            "shot": 5
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-6",
+            "kind": "still",
+            "path": "stills/stills-f01s014-scene-r1/f01s014-6--c1.png",
+            "scene": "f01s014",
+            "sha256": "14ac93ddaaf05986fd7bdb09cb69f8aa192414baaa1279e7fa5ba1e0c60990a1",
+            "shot": 6
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-14y",
+            "kind": "clip",
+            "path": "film_clips/clips-f01s014-fix-r2/clips/f01s014-14y.mp4",
+            "scene": "f01s014",
+            "sha256": "e3910a297231164d48c698ab109ae5605d0cfba83b80bb75e56db3bf2f7fd2b6",
+            "shot": 7
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-8",
+            "kind": "still",
+            "path": "stills/stills-f01s014-scene-r1/f01s014-8--c2.png",
+            "scene": "f01s014",
+            "sha256": "f0d71d6eb47c5c5cd5644d66d8f9185d9fd6b30e668dff7f572d38f95cb4da9b",
+            "shot": 8
+          },
+          {
+            "expect_face": false,
+            "key": "f01s014-9",
+            "kind": "still",
+            "path": "stills/adopt-f01s014-stills-84844ba15d/f01s014-9--c1.png",
+            "scene": "f01s014",
+            "sha256": "6918730aa2bb1e030a666610a8ca7a2bb3607b39cb4c76bd16fae4d67b179cb4",
+            "shot": 9
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-13s",
+            "kind": "clip",
+            "path": "film_clips/clips-f01s014-door-r3/clips/f01s014-13s.mp4",
+            "scene": "f01s014",
+            "sha256": "d32cb44fc93899b0403b9816c745d93f0f93831b8c3a1fdc3b69ea24e189639d",
+            "shot": 10
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-13t",
+            "kind": "clip",
+            "path": "film_clips/clips-f01s014-door-r3/clips/f01s014-13t.mp4",
+            "scene": "f01s014",
+            "sha256": "de6de3bb0b939dd938b1b612d2592d7820ddc7d75d97dcc2f3747bcdc8079a4d",
+            "shot": 10
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-9r",
+            "kind": "clip",
+            "path": "film_clips/clips-f01s014-fix-r2/clips/f01s014-9r.mp4",
+            "scene": "f01s014",
+            "sha256": "dbfb0372d59ea818a5523a219dc2d576d4fc6ec8ac69c81aa0aef9091616c3d1",
+            "shot": 11
+          },
+          {
+            "expect_face": true,
+            "key": "f01s014-12",
+            "kind": "still",
+            "path": "stills/stills-f01s014-scene-r1/f01s014-12--c1.png",
+            "scene": "f01s014",
+            "sha256": "7de73c294ab4b50e1b0702996d2e989cfa4516fe64a76708c0c41b49ee9d5147",
+            "shot": 12
+          }
+        ],
+        "fps": 24,
+        "frames": 1310,
+        "lead_s": 4.0,
+        "lufs": -16.1,
+        "mode": "shots",
+        "motion_review": {
+          "f01s014-12a": {
+            "contact_sheet": "film_clips/adopt-f01s014-clips-6e17b18a0a/clips/f01s014-12a.contact.png",
+            "notes": "difference spike at frame 21 looks like motion, not an outlier: 5.1x the median; difference spike at frame 28 looks like motion, not an outlier: 8.2x the median; difference spike at frame 31 looks like motion, not an outlier: 4.1x the median; difference spike at frame 63 looks like motion, not an outlier: 6.9x the median; difference spike at frame 65 looks like motion, not an outlier: 13.7x the median; difference spike at frame 68 looks like motion, not an outlier: 13.2x the median; difference spike at frame 71 looks like motion, not an outlier: 8.6x the median; difference spike at frame 80 looks like motion, not an outlier: 4.3x the median",
+            "scene": "f01s014",
+            "shot": 4
+          }
+        },
+        "overlap_frames": [
+          19,
+          1,
+          19,
+          1,
+          19,
+          1,
+          19,
+          19,
+          1,
+          1,
+          1
+        ],
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bicharak/pilot/v5/root/film/film-01/film-01-f01s014.mp4",
+        "picture_s": 54.583333333333336,
+        "scene": "f01s014",
+        "scenes": [
+          "f01s014"
+        ],
+        "shots": 12,
+        "size": [
+          1920,
+          1080
+        ],
+        "stills": {
+          "gate_overrides": {
+            "f01s014-1": "Owner pick 28 Nov 2026 (stills-f01s014-fix-r3 c2, the empty moonlit lane, replacing the fix-r1 c3 pick), touched up by touchup-f01s014-1-nocable-r2 and picked for shot 1 after viewing it at full size; the still gate is advisory until gate-calibration.json exists. Gate result quoted (c2): pass false, needs_review false (certain fail), anachronisms \"electric cable\", notes \"anachronism: electric cable\"; \"possible anachronism: modern high-rise building, spotlight, utility pole\". Owner: the cable and the distant utility poles were real and are painted out (five sky wires, two poles with their wires), as is a small cyan LED-like glow at the lane end; no high-rise building or spotlight is in the picture, it is a period lane.",
+            "f01s014-5": "owner: no mole; retouched 7-c1 so shots 4 and 5 match (27 Nov)"
+          },
+          "picks": {
+            "f01s014-1": {
+              "candidate": 1,
+              "faces": {
+                "expect_face": false,
+                "face_json": "qc/faces/f01s014/f01s014-1.face.json",
+                "sha256": "fd1d5fe919c93d8e2ae445323b59f3348d721fa02bfe0be0a743e7bd33e21f56",
+                "verdict": "not judged"
+              },
+              "job_id": "touchup-f01s014-1-nocable-r2",
+              "sha256": "fd1d5fe919c93d8e2ae445323b59f3348d721fa02bfe0be0a743e7bd33e21f56"
+            },
+            "f01s014-12": {
+              "candidate": 1,
+              "job_id": "stills-f01s014-scene-r1",
+              "sha256": "7de73c294ab4b50e1b0702996d2e989cfa4516fe64a76708c0c41b49ee9d5147"
+            },
+            "f01s014-2": {
+              "candidate": 1,
+              "job_id": "stills-f01s014-scene-r1",
+              "sha256": "1b790dc1c0aa7a9bf2139c05e9b75c62c92b5a9cb6c8cac2eded49075d1335c9"
+            },
+            "f01s014-3": {
+              "candidate": 2,
+              "job_id": "stills-f01s014-scene-r1",
+              "sha256": "b8f950d6dfb59866c263d827b82c5300f2fbdae2388c571589ae2f562f3b8f91"
+            },
+            "f01s014-5": {
+              "candidate": 1,
+              "job_id": "adopt-f01s014-stills-84844ba15d",
+              "sha256": "2f68eda3fba9530f00c8560aaba388c2bd61d5aecf60bbc97269f16bbe5dee2f"
+            },
+            "f01s014-6": {
+              "candidate": 1,
+              "job_id": "stills-f01s014-scene-r1",
+              "sha256": "14ac93ddaaf05986fd7bdb09cb69f8aa192414baaa1279e7fa5ba1e0c60990a1"
+            },
+            "f01s014-8": {
+              "candidate": 2,
+              "job_id": "stills-f01s014-scene-r1",
+              "sha256": "f0d71d6eb47c5c5cd5644d66d8f9185d9fd6b30e668dff7f572d38f95cb4da9b"
+            },
+            "f01s014-9": {
+              "candidate": 1,
+              "job_id": "adopt-f01s014-stills-84844ba15d",
+              "sha256": "6918730aa2bb1e030a666610a8ca7a2bb3607b39cb4c76bd16fae4d67b179cb4"
+            }
+          }
+        },
+        "target": "film-01",
+        "true_peak": -3.8
+      },
+      "path": "film/film-01/film-01-f01s014.mp4",
+      "sha256": "cbd9d26040e63190f0d84163eeb4ba452a4251b73d8fabbfb3729735d211a823"
+    },
+    {
+      "bytes": 12476,
+      "kind": "qc_report",
+      "meta": {
+        "failed": []
+      },
+      "path": "qc/report.json",
+      "sha256": "d229ab1e9d1b89ab97fe3aa03665859acf5aabe1e7114e0b77351efe9d923300"
     }
   ],
   "created_at": "2026-11-27T17:58:04.798975+00:00",
@@ -11117,6 +11594,26 @@
       },
       "result": "exchange_collected",
       "stage": "job"
+    },
+    {
+      "at": "2026-11-28T17:44:20.448832+00:00",
+      "detail": {
+        "burned": "/home/user/reo-earnalism-maison/production/audiovisual/bicharak/pilot/v5/root/film/film-01/film-01-f01s014.burned.mp4",
+        "duration": 66.58333333333334,
+        "mode": "shots",
+        "scene": "f01s014",
+        "target": "film-01"
+      },
+      "result": "scene_assembled",
+      "stage": "film"
+    },
+    {
+      "at": "2026-11-28T17:45:24.496900+00:00",
+      "detail": {
+        "failed": []
+      },
+      "result": "pass",
+      "stage": "qc"
     }
   ],
   "ledger": "../allowance-ledger.json",

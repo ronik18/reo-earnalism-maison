@@ -1,3 +1,113 @@
+# বিচারক scene 14 v8 (28 Nov 2026: touched empty lane, paan take 14y and pot re-take 9r bound, scene cut rebuilt and checked)
+
+Operator run, `eav` commands only. The code ran from a clean worktree of HEAD `27545ef` (`claude/great-gates-tpoz8n`,
+scratchpad `wt-v8`) against the working root `R` = `V/root` in the main checkout. `B` = `production/audiovisual/bicharak`,
+`V` = `B/pilot/v5`. Nothing was spent: no GPU, no Colab, no ElevenLabs. The source transcript (`source.json`,
+`12fc3cb0…`), the source media (the clips `14y` `e3910a29…` and `9r` `dbfb0372…` included), the official logo file
+(`951d21e8…`, overlaid by eav, no pixel edited) and the END (`landscape.mp4`, `443be73b…`) are unchanged (sha256 checked
+before and after). No signed URL or `exchange.json` is in any tracked file.
+
+**Status: BUILT, `qc` passes every gate (faces included) with no override, BUT the frame review found real anomalies
+in shot 11 (take 9r) and smaller ones in shot 7 (take 14y). Not ready to send as a fixed cut without the owner's
+decision.**
+- Outputs: `B/pilot/v8/scene14-v8.mp4` (sha256 `cbd9d260…`) and `B/pilot/v8/scene14-v8.burned.mp4` (`22f69696…`),
+  gitignored byte copies of `R/film/film-01/film-01-f01s014{,.burned}.mp4`.
+- Duration: 66.583 s (as v7) = 4 s title card + the 54.59 s scene + 5 s credits + 3 s END. −16.1 LUFS, −3.8 dBTP.
+- Caption text unchanged: the soft track of v8 is byte-identical to v7's (extracted SRT compared).
+- The owner's review (listening and viewing) is still open; the frame notes below are Claude's.
+
+## What changed from v7 (owner, 28 Nov)
+
+1. **Shot 1:** the pick is `touchup-f01s014-1-nocable-r2` c1 (`fd1d5fe9…`: fix-r3 c2 with the wires, poles and cyan
+   glow painted out), picked and its gate reason recorded earlier (`picks/`); depth map from `clips-f01s014-fix-r2`.
+2. **Shot 7:** take `f01s014-14y` (`clips-f01s014-fix-r2`, from the careworn mother still fix-r2 c3; motion gate pass,
+   no notes). **Shot 11:** re-take `f01s014-9r` (same job, from the corrected one-pupil still `f01s014-9-onepupil.png`;
+   motion gate pass, no notes). Both bound with `R/film/film-01/clip-picks.json`
+   `{"f01s014/7": "f01s014-14y", "f01s014/11": "f01s014-9r"}`. 9p (the double pupil) is no longer in the cut.
+3. **Plan:** shot 7's subject now ends "(take f01s014-14y)", shot 11's "(hard cut into silence; take f01s014-9r)";
+   `approval_record.owner_decisions_28_nov_2026_fix` gained the three v8 decisions. `plan-shots --root R --film 1
+   --scene f01s014 --bible B/specs/world-bible.json`: exit 0, "12 shots, 54.6 s, 5 Wan clip(s); rules R1-R3 pass".
+   Re-approved with `--approve --by Claude --reviewer "<the existing approval text, unchanged>; plus the owner fixes of
+   28 Nov 2026 for v8: shot 1 the touched empty lane touchup-f01s014-1-nocable-r2 (…), shot 7 the new paan take
+   f01s014-14y (…), shot 11 the pot-drop re-take f01s014-9r (from the corrected one-pupil still), both bound in
+   clip-picks.json"`: exit 0, new input sha256 `769e496d…`.
+
+Everything else is as in v7: the shot 4 LED touch-up (12a touched), shot 11 captions at the top, the readable burned
+caption style, sounds, music, waivers and overrides.
+
+## Rebuild
+
+- `film --root R --film 1 --shots --scene f01s014 --logo skills/earnalism-video/software/assets/standard-intro/v1/production-lockup.png --end-card skills/earnalism-video/software/assets/standard-intro/v1/landscape.mp4 --title বিচারক --author "রবীন্দ্রনাথ ঠাকুর" --narrator "Subhajit – Grounded Bengali Storyteller" --burn`:
+  exit 0 (4 min CPU), "66.6 s, 12 shots at 24 fps, −16.1 LUFS, TP −3.8 dBTP". The cut's record (`scene_film` meta
+  `face_media`) lists every shot's media path and sha256 (shot 1 the touched still, shot 7 `14y`, shot 11 `9r`).
+  Motion review note only for 12a (shot 4), as before.
+- `qc --root R`: exit 0, **every gate passes** (below).
+- Copied to `B/pilot/v8/`. Frames of the burned cut at every shot boundary, inside shots 1, 7 and 11 (6 fps tile of
+  shot 11), and frames 0–120 of the 14y and 9r clips (scratchpad `v8/`).
+
+## QC (`qc --root R`, `R/qc/report.json`, result `pass`, `failed` empty, `not_run` empty)
+
+| Gate | Result | Measured |
+|---|---|---|
+| loudness | pass | −16.1 LUFS integrated, LRA 4.9 LU |
+| true_peak | pass | −3.8 dBTP |
+| new_info (R1) | pass | no gaps |
+| holds / black_bars / hitches | pass | none |
+| flashes (R10) | pass | max 1/s; one jump at 63.583 s (into the END card), planned |
+| sound_on_picture (R4) | pass | every listed sound placed over its shot |
+| captions (R5) | pass | no problems |
+| margin | pass | voice over music 17.0 dB; voice over everything else 15.7 dB |
+| peak_silence | pass | music bus −200 dB on the peak window |
+| digital_zero | pass | none |
+| **faces** | **pass** | judged "the media recorded in the cut"; no fails, nothing missing or stale |
+
+**Faces section** (sheet `R/qc/f01s014-faces.jpg`): pass: `f01s014-3`, `-5`, `-6`, `-8`, `-12` (stills), `12a`, `13s`,
+`13t` (takes). REVIEW: `f01s014-2` (not judged, still); `14y` "missing pupil", frame 68 (2.83 s); `9r` "morph", frame
+60 (2.50 s) and "eye off face", frames 78–120 (3.25–5.00 s). NOT JUDGED (no face): shots 1, 2, 9. All are REVIEW
+severity, so no `faces:` override was needed and none was written. Controller's eye check, confirmed on the sheet: 14y
+frames 66–70 show two normal eyes (false positive); every flagged 9r crop at 78–120 is the brass pot's handle, and
+frame 60 shows two normal eyes (false positives); her eyes have one pupil each throughout 9r.
+
+Overrides: none new. Advisories: motion review of 12a (G13), word check not run for `f01s014-p01`.
+
+## Frame review (Claude, v8 burned cut; minute-anomaly checklist)
+
+- **Shot 1 (film 4.0–9.6 s):** an empty moonlit lane, lime-plastered houses, arched doors, louvred shutters, wall
+  lanterns, wheel ruts; one moon. **No wires, no poles, no cyan glow** at full size (top-right sky clean; lane end
+  clear). Minor: one faint thin vertical line at the hazy far building's right edge (still x ≈ 862, y ≈ 467–535) and a
+  tiny stub on its roofline (x ≈ 776, y ≈ 445); they read as building edges, not poles. Two low annexes at the left
+  have short sloping tiled eaves. No text or numbers.
+- **Shot 1→2 dissolve (about 9.2–10.0 s):** still shows **two moons** for under a second (lane moon and bedroom moon),
+  as in v6/v7.
+- **Shot 7 (film 27.9–31.3 s), take 14y:** the mother is now **careworn**: forehead lines, eye bags, heavy build, white
+  sari with red border over her head, red blouse, red bindi, a small gold stud earring, gold bangles; reads as about
+  45–55. Eyes are still big and round (cartoon), one pupil each. Anomalies:
+  - **The betel leaf grows:** at the start she holds a few slender leaves; by about 1.7 s it is one huge
+    banana-leaf-sized sheet in her lap. An object that changes size and kind inside the take.
+  - She looks off to the right, not down at her hands.
+  - **Two** brass plates on the mat (the prompt asked for one empty tray).
+  - Against shots 10/11 her face is rounder and heavier, the skin darker and the cheeks rosier, and the earrings are
+    studs where shot 11 has large gold drops. Costume and veil agree. Close but not one identical person.
+- **Shot 11 (film 48.7–52.9 s), take 9r:** **one pupil in each eye throughout** (the 9p double pupil is gone). But
+  the motion is **not natural**:
+  - **The pot changes shape:** a round lota in her hands (48.8–49.9 s), then a teapot with a spout and a handle once
+    she swings it out (from about 50.0 s).
+  - **The pot never falls to the floor:** it ends upright on the bed.
+  - **Her body lurches:** she flings back against the wall, eyes shut and mouth open as if fainting; her sari runs
+    across the bed and **a bare foot appears at the bed's far end** (50.6–51.2 s), too far from her body. Then she
+    jumps back upright with a hand to her lips (about 51.3 s). A small dark fragment floats in the air at the left of
+    one frame (about 49.9 s).
+  - The camera is not locked off: it reframes in to her through the shot.
+  - Top captions stay clear of the pot, and the hand at her lips has fingers attached.
+- **Boundaries:** 6→7 and 10→11 hard cuts and 11→12 are clean; 7→8 dissolve as planned. Shots 2–6, 8–10 and 12, the
+  cards, END and logo are as in v7.
+
+**Verdict:** shot 1 is fixed. Shot 7 is better (careworn) but has a growing leaf. Shot 11 has fixed the eyes, but now
+shows a morphing pot, a pot that lands on the bed, and a body that warps (the foot). These need the owner's decision:
+re-take 9r (and possibly 14y), `clip-touchup`, or accept them.
+
+---
+
 # বিচারক scene 14 v7 (28 Nov 2026: new shot 1 night-lane still and new shot 7 paan take bound, scene cut rebuilt and checked)
 
 Operator run, `eav` commands only. The code ran from a clean worktree of HEAD `3576cd1` (`claude/great-gates-tpoz8n`,
