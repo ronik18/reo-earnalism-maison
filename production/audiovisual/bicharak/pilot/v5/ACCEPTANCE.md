@@ -1,3 +1,102 @@
+# বিচারক scene 14 v9 (28 Nov 2026: shots 7 and 11 become slow flat glides over stills, scene cut rebuilt and checked)
+
+Operator run, `eav` commands only. The code ran from a clean worktree of HEAD `2d8d93d` (`claude/great-gates-tpoz8n`,
+scratchpad `wt-v9`) against the working root `R` = `V/root` in the main checkout. `B` = `production/audiovisual/bicharak`,
+`V` = `B/pilot/v5`. Nothing was spent: no GPU, no Colab, no ElevenLabs, no depth job. The source transcript
+(`source.json`, `12fc3cb0…`), the source media (clips `14y` `e3910a29…` and `9r` `dbfb0372…`, still fix-r2 c3
+`22cb2914…`, `pilot/v6/art/f01s014-9-onepupil.png` `b3c78316…`, stills-pilot7 `f01s014-9--c4` `89d3ee4f…`), the
+official logo file (`951d21e8…`, overlaid by eav, no pixel edited) and the END (`landscape.mp4`, `443be73b…`) are
+unchanged (sha256 checked before and after). No signed URL or `exchange.json` is in any tracked file. No skill code
+changed (no 9r frame was adopted, so the clip-frame adoption route was not needed).
+
+**Status: BUILT, `qc` passes every gate (faces included) with no override. The motion flaws of 14y and 9r are gone.
+Open for the owner: shot 11's still is the corrected PRE-drop still (slight smile, pot still in her hands), because no
+frame of 9r after the drop is clean; it does not read as shock, and the pot crash sounds while the pot is still in
+her hands.**
+- Outputs: `B/pilot/v9/scene14-v9.mp4` (sha256 `c8638bdc…`) and `B/pilot/v9/scene14-v9.burned.mp4` (`7841cfb8…`),
+  gitignored byte copies of `R/film/film-01/film-01-f01s014{,.burned}.mp4`.
+- Duration: 66.583 s (as v8) = 4 s title card + the 54.59 s scene + 5 s credits + 3 s END. −16.1 LUFS, −3.8 dBTP.
+- Caption text unchanged: the soft track of v9 is byte-identical to v8's (extracted SRT compared with `cmp`).
+
+## What changed from v8 (owner, 28 Nov: shots 7 and 11 become glides)
+
+1. **Shot 7:** a slow flat push-in (`zoom` 0.07, ease both, `flat`, no parallax, no depth map) over the already
+   picked still `stills-f01s014-fix-r2` c3 (the careworn mother at the paan mat; pick and gate reason already in
+   `picks/`). `facegate` on it: pass, eyes look normal.
+2. **Shot 11 (the peak):** a slow flat push-in on her face (`zoom` 0.12, `pan_x` 90, `pan_y` 60, ease both, `flat`).
+   Soundtrack unchanged: SFX pot, 0.4 s of silence on the cut (`peak_silence` −200 dB), then the low drone.
+   - **Frame search in take 9r** (frames 60–120 decoded to the scratchpad, tiled, then frames 80, 96 viewed at full
+     size). Frames 78–120 have what was wanted (hand to her lips, eyes wide, one pupil each; `facegate` on frame 96:
+     pass), but **in every post-drop frame (from about 68 to 120) the pot is a teapot with a spout and a looped handle,
+     standing upright on the bed**. That fails "a round lota, not a teapot" and "nothing on the bed that shouldn't be
+     there". Frames 40–67 have the lurch, closed eyes and the detached foot. **No 9r frame is clean.**
+   - So, as instructed, the corrected still `pilot/v6/art/f01s014-9-onepupil.png` is used. `facegate --expect-face
+     --fresh`: **pass**, eyes look normal. It shows her BEFORE the drop with a slight smile, holding the lota.
+   - Adopted as `f01s014-11` through the hand-copy route with a declared derivation (as shot 5):
+     `V/adopt-f01s014-11.json`, `adopt --root R --spec V/adopt-f01s014-11.json --scene f01s014`: exit 0, job
+     `adopt-f01s014-stills-7fe2a5562a` (pick recorded). Declared `from` `stills-pilot7-f01s014` `f01s014-9--c4.png`
+     (verified, `89d3ee4f…`; licence Apache-2.0, FLUX.1-schnell, inherited with the CLI's warning); traced identical to
+     the input image of `clips-f01s014-fix-r2`. The touch-up that made it is `touchup-f01s014-9-onepupil-r2` (title
+     root, output `b3c78316…`, identical to this file); its manifest predates the model-provenance fix, so it was not
+     the declared source.
+   - `picks/gate-overrides.json` `f01s014-11`: the owner reason, quoting c4's gate (certain fail, hands_detached true,
+     eyes 2, "a hand with no body or arm near its wrist"); at full size both hands hold the lota, attached (false
+     positive).
+3. **Clip picks:** `R/film/film-01/clip-picks.json` is now `{}` (14y and 9r removed).
+4. **Plan:** shots 7 and 11 are `glide` (no `wan_res`), subjects name the new stills and the owner reason;
+   `approval_record.owner_decisions_28_nov_2026_glides` records the decision and the failed 9r frame search.
+   `plan-shots --root R --film 1 --scene f01s014 --bible B/specs/world-bible.json`: exit 0, "12 shots, 54.6 s, 3 Wan
+   clip(s); rules R1-R3 pass" (shot 7 is 3.39 s, its 4 s minimum already waived; shot 11 is 4.14 s). Re-approved with
+   `--approve --by Claude --reviewer "<the existing approval text, unchanged>; plus the owner change of 28 Nov 2026
+   for v9: shots 7 and 11 become slow flat camera glides over stills …"`: exit 0, new input sha256 `2c879fc7…`.
+
+## Rebuild
+
+- `film --root R --film 1 --shots --scene f01s014 --logo skills/earnalism-video/software/assets/standard-intro/v1/production-lockup.png --end-card skills/earnalism-video/software/assets/standard-intro/v1/landscape.mp4 --title বিচারক --author "রবীন্দ্রনাথ ঠাকুর" --narrator "Subhajit – Grounded Bengali Storyteller" --burn`:
+  exit 0 (3 min 43 s CPU), "66.6 s, 12 shots at 24 fps, −16.1 LUFS, TP −3.8 dBTP". Motion review note only for 12a
+  (shot 4), as before.
+- `qc --root R`: exit 0, result `pass`, `failed` empty, `not_run` empty.
+
+## QC (`R/qc/report.json`)
+
+| Gate | Result | Measured |
+|---|---|---|
+| loudness / true_peak | pass | −16.1 LUFS, LRA 4.9 LU / −3.8 dBTP |
+| new_info (R1) | pass | no gaps (the slow push-ins of 3.4 s and 4.1 s pass) |
+| holds / black_bars / hitches | pass | none |
+| flashes (R10) | pass | max 1/s; one jump at 63.583 s (into the END), planned |
+| sound_on_picture / captions / margin | pass | none / none / music 17.0 dB, residual 15.7 dB |
+| peak_silence / digital_zero | pass | −200 dB on the peak window / none |
+| **faces** | **pass** | pass: stills `-3`, `-5`, `-6`, **`-7`**, `-8`, **`-11`** (`b3c78316…`), `-12`; takes 12a, 13s, 13t. REVIEW: `-2` (not judged). NOT JUDGED (no face): shots 1, 2, 9 |
+
+Overrides: none new under `faces:`. Advisories: motion review of 12a (G13), word check not run for `f01s014-p01`.
+
+## Frame review (Claude, v9 burned cut; minute-anomaly checklist)
+
+Frames at every shot boundary (±0.1–0.15 s), inside shot 7 (28.0, 29.6, 30.5 full size, 31.1 s) and shot 11 (48.76,
+49.5, 50.8, 51.5 full size, 52.0, 52.8 s), plus the qc face sheet.
+- **Shot 7 (27.9–31.3 s):** the careworn mother on the mat, folding a few slender betel leaves; the leaves stay one
+  size (no growing leaf; it is a still). Eyes: two, one pupil each; hands: five fingers, attached; gold bangles, stud
+  earring, red bindi, white sari with red border over her head. Still there: **two** brass plates (one asked), and
+  she looks off to the right rather than down at her hands. Push-in smooth; no edge exposed.
+- **Shot 11 (48.7–52.9 s):** one pupil in each eye throughout, large gold drop earring, red bindi, veil and border as
+  in shot 10; no detached foot, no floating fragment, no lurch, the pot stays a round lota. The push-in crops her
+  hands and the pot at the bottom edge by the end. **Content gap:** her expression is a slight smile, glancing
+  right, the pot still in her hands; it does not read as shock, and the pot crash on the soundtrack is not matched by
+  a fall in the picture. The top captions (shot 11) sit over the top of her veil and hair, clear of her eyes.
+- **Faces across shots:** shot 7's mother is rounder and darker-skinned with stud earrings; shots 10–12 have a
+  slimmer face with gold drop earrings. Same costume; still not one identical person (as in v8).
+- **Background:** no glows, wires, text or modern objects seen in shots 7 and 11.
+- **Boundaries:** 6→7 and 10→11 hard cuts and 11→12 clean; 7→8 dissolve as planned. 1→2 dissolve still shows two
+  moons for under a second (as v6–v8). Shots 1–6, 8–10 and 12, the cards, END and logo are as in v8.
+
+**Verdict:** shots 7 and 11 no longer have motion flaws. Shot 11 is a calm, clean picture, but the peak's beat (the
+pot falls, she is shocked) now lives only in the sound. For the owner: accept this, or make a post-drop still
+(e.g. an `edit` of 9r frame 80/96 turning the teapot into a lota on the floor, which would cost CU, or a `touchup`
+of that frame), then adopt it as `f01s014-11`.
+
+---
+
 # বিচারক scene 14 v8 (28 Nov 2026: touched empty lane, paan take 14y and pot re-take 9r bound, scene cut rebuilt and checked)
 
 Operator run, `eav` commands only. The code ran from a clean worktree of HEAD `27545ef` (`claude/great-gates-tpoz8n`,

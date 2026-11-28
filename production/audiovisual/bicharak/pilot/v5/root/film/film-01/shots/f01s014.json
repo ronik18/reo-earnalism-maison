@@ -166,14 +166,15 @@
       "end": 27.318,
       "framing": "medium wide",
       "camera": {
-        "move": "none",
-        "zoom": 0.0,
+        "move": "push",
+        "zoom": 0.07,
         "pan_x": 0.0,
-        "ease": "none"
+        "ease": "both",
+        "flat": true
       },
-      "motion": "wan",
-      "wan_res": "1280x704",
-      "subject": "the paan-making place from scene 13: the veiled mother (white sari, red border, head covered) at the daily task; Hem's place on the mat is only empty space beside her (take f01s014-14y)",
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the paan-making place from scene 13: the careworn veiled mother (white sari, red border, head covered) sits on the straw mat folding green betel leaves; Hem's place on the mat is only empty space beside her (still stills-f01s014-fix-r2 c3; a slow flat push-in, owner decision 28 Nov 2026: a slow camera glide over a still instead of a Wan clip (v8's take had visible motion flaws): the betel leaf grew inside take 14y)",
       "bible_refs": [
         "hem_mother"
       ],
@@ -281,14 +282,16 @@
       "end": 48.859,
       "framing": "medium",
       "camera": {
-        "move": "none",
-        "zoom": 0.0,
-        "pan_x": 0.0,
-        "ease": "none"
+        "move": "push",
+        "zoom": 0.12,
+        "pan_x": 90.0,
+        "ease": "both",
+        "pan_y": 60.0,
+        "flat": true
       },
-      "motion": "wan",
-      "wan_res": "1280x704",
-      "subject": "PEAK: the veiled mother at Hem's empty bed; the brass pot drops and she raises one hand to her lips (hard cut into silence; take f01s014-9r)",
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "PEAK: the veiled mother at Hem's empty bed, the brass pot in her hands; a slow flat push-in on her face (hard cut into silence; the pot crash is on the soundtrack; still f01s014-9-onepupil.png, the corrected one-pupil touch-up of stills-pilot7-f01s014 f01s014-9 c4, adopted as f01s014-11; owner decision 28 Nov 2026: a slow camera glide over a still instead of a Wan clip (v8's take had visible motion flaws): take 9r morphed the pot into a teapot, detached a foot and lurched, and no frame of 9r after the drop is clean, because the pot is a teapot on the bed)",
       "bible_refs": [
         "hem_mother"
       ],
@@ -352,14 +355,14 @@
   "speech_end": 52.592,
   "compute": {
     "stills": 12,
-    "wan_shots": 4,
-    "wan_clips": 5,
-    "cu": 3.0
+    "wan_shots": 2,
+    "wan_clips": 3,
+    "cu": 1.8
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-11-28T17:40:33+00:00",
-    "reviewer": "independent reviewer (paper-edit-f01s014-review.md): APPROVE WITH CHANGES, 27 Nov 2026; the reviewer's 10 changes applied and the new cut times re-checked by Claude on the --no-retime voice; plus the owner decisions of 27 Nov 2026 (adopt 12a, 7-c1 without the mole, 14w, 9p; re-take the door beat with real sweeping; stills run for shots 1, 2, 3, 6, 8, 12; eleven_v4); plus the owner change of 27 Nov 2026 after the stills pick: shot 9 transition match -> dissolve (shot 8's picked c2 has horizontal slats; the owner accepted a plain dissolve), the door re-take approved at about 2.0 CU on A100; plus the owner decisions of 27 Nov 2026 at the finish: the 4 s minimum waived for shots 2, 3, 5, 6, 7 and 8; f01s014-5 is the retouched 7-c1 (no mole); shot 3 cot/doorknob and shot 8 horizontal slats accepted for frame review; broom kept on shot 10; plus the owner review of 28 Nov 2026: shot 11's captions at the top (clear of the falling pot), shot 4 the touched 12a (LED-like rectangle removed), stronger caption contrast; plus the owner fixes of 28 Nov 2026: shot 1 the new North Calcutta night-lane still (stills-f01s014-fix-r1 c3), shot 7 the new paan take f01s014-14x (round-faced mother, from stills-f01s014-fix-r1 c2), the world bible describes North Calcutta lanes; plus the owner changes of 28 Nov 2026 after the fix-r2 review: shot 7's new start still is stills-f01s014-fix-r2 c3 (the careworn mother, eyes down, folding leaves); shot 1 becomes an empty moonlit North Calcutta lane with no vehicle, the hooves and wheels SFX kept and fading away on the soundtrack, new still stills-f01s014-fix-r3; plus the owner fixes of 28 Nov 2026 for v8: shot 1 the touched empty lane touchup-f01s014-1-nocable-r2 (wires, poles and cyan glow painted out; depth map from clips-f01s014-fix-r2), shot 7 the new paan take f01s014-14y (careworn mother, from stills-f01s014-fix-r2 c3), shot 11 the pot-drop re-take f01s014-9r (from the corrected one-pupil still), both bound in clip-picks.json",
-    "input_sha256": "769e496d48b1616ee831bc4e0ec06a95eb168b6c0dcf52e726e6c69cc40bbff8"
+    "at": "2026-11-28T18:08:16+00:00",
+    "reviewer": "independent reviewer (paper-edit-f01s014-review.md): APPROVE WITH CHANGES, 27 Nov 2026; the reviewer's 10 changes applied and the new cut times re-checked by Claude on the --no-retime voice; plus the owner decisions of 27 Nov 2026 (adopt 12a, 7-c1 without the mole, 14w, 9p; re-take the door beat with real sweeping; stills run for shots 1, 2, 3, 6, 8, 12; eleven_v4); plus the owner change of 27 Nov 2026 after the stills pick: shot 9 transition match -> dissolve (shot 8's picked c2 has horizontal slats; the owner accepted a plain dissolve), the door re-take approved at about 2.0 CU on A100; plus the owner decisions of 27 Nov 2026 at the finish: the 4 s minimum waived for shots 2, 3, 5, 6, 7 and 8; f01s014-5 is the retouched 7-c1 (no mole); shot 3 cot/doorknob and shot 8 horizontal slats accepted for frame review; broom kept on shot 10; plus the owner review of 28 Nov 2026: shot 11's captions at the top (clear of the falling pot), shot 4 the touched 12a (LED-like rectangle removed), stronger caption contrast; plus the owner fixes of 28 Nov 2026: shot 1 the new North Calcutta night-lane still (stills-f01s014-fix-r1 c3), shot 7 the new paan take f01s014-14x (round-faced mother, from stills-f01s014-fix-r1 c2), the world bible describes North Calcutta lanes; plus the owner changes of 28 Nov 2026 after the fix-r2 review: shot 7's new start still is stills-f01s014-fix-r2 c3 (the careworn mother, eyes down, folding leaves); shot 1 becomes an empty moonlit North Calcutta lane with no vehicle, the hooves and wheels SFX kept and fading away on the soundtrack, new still stills-f01s014-fix-r3; plus the owner fixes of 28 Nov 2026 for v8: shot 1 the touched empty lane touchup-f01s014-1-nocable-r2 (wires, poles and cyan glow painted out; depth map from clips-f01s014-fix-r2), shot 7 the new paan take f01s014-14y (careworn mother, from stills-f01s014-fix-r2 c3), shot 11 the pot-drop re-take f01s014-9r (from the corrected one-pupil still), both bound in clip-picks.json; plus the owner change of 28 Nov 2026 for v9: shots 7 and 11 become slow flat camera glides over stills instead of Wan clips (v8's takes had visible motion flaws: a growing leaf in 14y; a morphing pot, a detached foot and a lurch in 9r): shot 7 a slow push-in over the careworn mother at the paan mat (stills-f01s014-fix-r2 c3), shot 11 (the peak) a slow push-in on the mother beside the empty bed with the pot crash on the soundtrack (SFX pot, 0.4 s silence on the cut, then a low drone), still f01s014-9-onepupil.png adopted as f01s014-11 because no frame of 9r after the drop is clean; 14y and 9r removed from clip-picks.json",
+    "input_sha256": "2c879fc7af82b327a581823f0ddfea1848f5f79767222b8bfdacd25b0297a1c9"
   }
 }

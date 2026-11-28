@@ -55,6 +55,12 @@
    "shot 1: the fix-r3 c2 lane touched up by touchup-f01s014-1-nocable-r2 (wires, poles and the cyan glow painted out), picked; its depth map from clips-f01s014-fix-r2",
    "shot 7: the new paan take f01s014-14y (clips-f01s014-fix-r2, from the careworn mother still stills-f01s014-fix-r2 c3), bound in clip-picks.json",
    "shot 11: the pot-drop re-take f01s014-9r (clips-f01s014-fix-r2, from the corrected one-pupil still f01s014-9-onepupil.png), bound in clip-picks.json; the 9p double pupil is out of the cut"
+  ],
+  "owner_decisions_28_nov_2026_glides": [
+   "shots 7 and 11 become slow flat camera glides (push-ins, no parallax, no depth map, no GPU job) over stills instead of Wan clips; v8's takes had visible motion flaws (14y: a growing betel leaf; 9r: a morphing pot, a detached foot and a lurch)",
+   "shot 7: the still stills-f01s014-fix-r2 c3 (the careworn mother at the paan mat), already picked; a slow push-in",
+   "shot 11 (the peak): a slow push-in on the mother beside the empty bed; the soundtrack keeps the plan: SFX pot, 0.4 s of silence on the cut, then a low drone. The preferred post-drop frame of take 9r (frames 78-120) was checked at full size and is not clean in any frame (the pot is a teapot with spout and handle standing on the bed), so the corrected start still f01s014-9-onepupil.png (touchup-f01s014-9-onepupil-r2 of stills-pilot7-f01s014 f01s014-9 c4; facegate pass) is adopted as f01s014-11",
+   "takes 14y and 9r are removed from clip-picks.json"
   ]
  },
  "timing_source": "clause bounds: eav scene-timing on the --no-retime import (-38 dBFS, 0.3 s; 8 clauses, the 1.6 s pause after 'নাই!' intact); in-clause breaths measured on the same scene wav with eav.retime.detect_pauses: -38 dBFS/0.15 s for 16.26-16.56, 30.98-31.20, 35.03-35.35, 44.36-45.07, 46.46-46.64; -34 dBFS for 12.29-12.46 (0.18 s; 0.12 s at -38); the inhale after 'কুলকন্যারা' 5.37-5.80 s is speech-free at -30 dBFS (fragments at -34). The word gap before 'সমস্ত' (4.40-4.46 s, 0.04-0.06 s at every threshold) is under the 0.15 s breath minimum, so the 1->2 cut is at the inhale after 'কুলকন্যারা'.",
@@ -288,10 +294,9 @@
     7,
     7
    ],
-   "subject": "the paan-making place from scene 13: the veiled mother (white sari, red border, head covered) at the daily task; Hem's place on the mat is only empty space beside her (take f01s014-14y)",
+   "subject": "the paan-making place from scene 13: the careworn veiled mother (white sari, red border, head covered) sits on the straw mat folding green betel leaves; Hem's place on the mat is only empty space beside her (still stills-f01s014-fix-r2 c3; a slow flat push-in, owner decision 28 Nov 2026: a slow camera glide over a still instead of a Wan clip (v8's take had visible motion flaws): the betel leaf grew inside take 14y)",
    "framing": "medium wide",
-   "motion": "wan",
-   "wan_res": "1280x704",
+   "motion": "glide",
    "layer": "imagined",
    "transition_in": "cut",
    "bible_refs": [
@@ -302,6 +307,13 @@
      "breeze"
     ],
     "music": "drone"
+   },
+   "camera": {
+    "move": "push",
+    "zoom": 0.07,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true
    }
   },
   {
@@ -389,10 +401,9 @@
     12,
     13
    ],
-   "subject": "PEAK: the veiled mother at Hem's empty bed; the brass pot drops and she raises one hand to her lips (hard cut into silence; take f01s014-9r)",
+   "subject": "PEAK: the veiled mother at Hem's empty bed, the brass pot in her hands; a slow flat push-in on her face (hard cut into silence; the pot crash is on the soundtrack; still f01s014-9-onepupil.png, the corrected one-pupil touch-up of stills-pilot7-f01s014 f01s014-9 c4, adopted as f01s014-11; owner decision 28 Nov 2026: a slow camera glide over a still instead of a Wan clip (v8's take had visible motion flaws): take 9r morphed the pot into a teapot, detached a foot and lurched, and no frame of 9r after the drop is clean, because the pot is a teapot on the bed)",
    "framing": "medium",
-   "motion": "wan",
-   "wan_res": "1280x704",
+   "motion": "glide",
    "layer": "imagined",
    "transition_in": "cut",
    "bible_refs": [
@@ -408,6 +419,14 @@
      "pot"
     ],
     "music": "silence 0.4 s on the cut, then low drone"
+   },
+   "camera": {
+    "move": "push",
+    "zoom": 0.12,
+    "pan_x": 90.0,
+    "pan_y": 60.0,
+    "ease": "both",
+    "flat": true
    }
   },
   {
