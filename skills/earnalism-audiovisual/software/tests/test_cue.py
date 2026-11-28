@@ -1,3 +1,4 @@
+import unittest
 import wave
 
 import numpy as np
@@ -293,3 +294,17 @@ def test_cue_fx_needs_a_licence_record_for_every_sound(tmp_path):
     rec = {"title": "File:Crows.ogg", "licence": "Public domain", "author": "x", "basis": {"rule": "author-release"}}
     assert cue.licence_ok(rec) == "author-release"
     assert cue.licence_ok({**rec, "basis": {"rule": "pd-us"}}) is None
+
+
+class SfxQueryMatchTests(unittest.TestCase):
+    def test_title_or_description_must_name_a_query_word(self):
+        from eav import cue
+        rec = {"title": "File:Broom sweeping.ogg"}
+        self.assertTrue(cue.sfx_matches_query(rec, "broom sweeping floor"))
+        self.assertTrue(cue.sfx_matches_query({"title": "File:Crows 2.ogg"}, "crow cawing"))      # plural stemmed
+        self.assertFalse(cue.sfx_matches_query({"title": "File:Crowd noise.ogg"}, "crow cawing"))  # whole words
+        self.assertFalse(cue.sfx_matches_query({"title": "File:Toothbrush.ogg"}, "broom sweeping"))
+        self.assertTrue(cue.sfx_matches_query({"title": "File:Morning.ogg", "description": "a broom on tiles"},
+                                              "broom"))
+        self.assertFalse(cue.sfx_matches_query({}, "broom"))
+        self.assertFalse(cue.sfx_matches_query(rec, "the and of"))      # no usable search word: never a match

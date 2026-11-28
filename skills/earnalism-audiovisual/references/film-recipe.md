@@ -234,6 +234,19 @@ nothing is guessed.
   categories checked); country-limited or age-based PD (PD-US, PD-old, PD-Art …), incomplete category
   lists and Commons "Public domain" labels without the author's release are refused (the 47-region
   policy needs worldwide status). Freesound is not used.
+- **Sounds alone: `job sfx --film N --rates <rates.json> --spec sfx.json`** (`{"sfx": {"<name>": "<search words>"}}`,
+  optional `"scene"`), a CPU-only Colab job with no model: the same fetch and the same licence rule, run
+  without Wan, then each kept sound converted to WAV (44.1 kHz mono, at most 120 s). Its notebook sets the
+  accelerator to NONE (Runtime > Change runtime type > CPU) and has no GPU or model-access cell; it carries
+  the same re-run guard as every notebook. It reserves its seconds (480 s fetch, 120 s set-up, 120 s
+  conversion, 1.15 margin) at `units_per_hour_cpu`, a top-level key of `rates.json`; **the job refuses to be
+  built while that key is missing**. `import` places the files in `sfx/<job>/<name>-<n>.wav` with
+  `licences.json` beside them and holds the whole import when any sound lacks a record `cue.licence_ok`
+  accepts: CC0, or public domain with the author's own release; a bare Commons "Public domain" label
+  (the motion-pilot4 records) is refused. A sound whose title and description name none of its search
+  words is imported but flagged for review (`sfx_review` in the import event, `needs_review` on its artifact):
+  a licence says nothing about the content, so listen before it goes into `fx.json`. After the import
+  the Next line points at `cue --fx`.
 
 ### Adoption: media the owner already picked (`adopt --spec adopt.json`, 0 CU)
 

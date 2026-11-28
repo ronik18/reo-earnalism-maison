@@ -442,3 +442,128 @@ class FilmClipsImportTests(unittest.TestCase):
         with self.assertRaises(ImportHeld):
             importer.import_job(self.record, self.job, self.outputs_tar(extra={"notes.txt": b"x"}), self.ledger, 1.0)
         self.assertFalse((self.record.root / "film_clips").exists())
+
+
+class SfxImportTests(unittest.TestCase):
+    """Task 2: sfx outputs land in sfx/<job>/ with licences.json, and only licence records cue --fx accepts."""
+    RATES = {"units_per_hour_cpu": 0.08}
+    CC0 = {"title": "File:Crow cawing.ogg", "page": "https://commons.wikimedia.org/wiki/File:Crow_cawing.ogg",
+           "licence": "CC0", "author": "A. Recorder", "basis": {"rule": "cc0", "categories": []}}
+    RELEASE = {"title": "File:Broom sweeping.ogg", "page": "https://commons.wikimedia.org/wiki/File:Broom_sweeping.ogg",
+               "licence": "Public domain", "author": "B. Sweeper",
+               "basis": {"rule": "author-release", "categories": ["PD-self"]}}
+    # the motion-pilot4 records: only "Public domain", no author release
+    PLAIN_PD = {"title": "File:Broom sweeping.ogg", "page": "https://commons.wikimedia.org/wiki/File:Broom_sweeping.ogg",
+                "licence": "Public domain", "author": "C. Someone"}
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.record = Record.create(self.root / "rec", "garden-book", {"x": 1})
+        self.ledger = Ledger(self.root / "ledger.json")
+        out = self.root / "rec" / "jobs"
+        out.mkdir()
+        self.job = colab_jobs.build_job("sfx", self.record,
+                                        {"sfx": {"broom": "broom sweeping", "crows": "crows cawing"}},
+                                        self.ledger, self.RATES, out, month="2026-11")
+        self.zip_sha = sha(Path(self.job["inputs_zip"]).read_bytes())
+
+    def folder(self, files, records, status="COMPLETE"):
+        d = self.root / "dl"
+        shutil.rmtree(d, ignore_errors=True)
+        d.mkdir()
+        files = {**files, "sfx-licences.json": json.dumps(records).encode()}
+        for n, data in files.items():
+            (d / n).write_bytes(data)
+        manifest = {"schema": "earnalism.audiovisual-outputs.v1", "job_id": self.job["job_id"], "kind": "sfx",
+                    "input_zip_sha256": self.zip_sha, "model": {"source": "commons.wikimedia.org (no model)"},
+                    "status": status, "packages": {}, "outputs": {n: sha(v) for n, v in files.items()}}
+        (d / "manifest.json").write_text(json.dumps(manifest))
+        return d
+
+    def good(self, **over):
+        files = {"sfx-crows-1.wav": b"RIFF-crows", "sfx-broom-1.wav": b"RIFF-broom"}
+        records = {"sfx-crows-1.wav": self.CC0, "sfx-broom-1.wav": self.RELEASE}
+        records.update(over)
+        return self.folder(files, records)
+
+    def test_sfx_outputs_are_placed_in_sfx_job_with_licences(self):
+        arts = importer.import_job(self.record, self.job, self.good(), self.ledger, 0.02)
+        base = self.record.root / "sfx" / self.job["job_id"]
+        self.assertEqual(sorted(p.name for p in base.iterdir()), ["broom-1.wav", "crows-1.wav", "licences.json"])
+        self.assertEqual((base / "crows-1.wav").read_bytes(), b"RIFF-crows")
+        self.assertEqual(sorted(a["path"] for a in arts),
+                         [f"sfx/{self.job['job_id']}/{n}" for n in ("broom-1.wav", "crows-1.wav", "licences.json")])
+        self.assertEqual({a["kind"] for a in arts}, {"sfx"})
+        self.assertEqual(self.ledger._load()[0]["state"], "settled")
+        self.assertEqual(self.record.data["events"][-1]["detail"]["sfx_review"], [])
+
+    def test_sfx_import_refuses_plain_public_domain_without_author_release(self):
+        for bad in (self.PLAIN_PD, {**self.PLAIN_PD, "basis": {"rule": "pd-us"}},
+                    {**self.RELEASE, "licence": "CC BY 4.0"}, {**self.CC0, "licence": "CC BY-SA 4.0"}, "Public domain"):
+            with self.subTest(bad=bad):
+                with self.assertRaises(ImportHeld) as c:
+                    importer.import_job(self.record, self.job, self.good(**{"sfx-broom-1.wav": bad}),
+                                        self.ledger, 0.02)
+                self.assertIn("sfx-broom-1.wav", str(c.exception))
+                self.assertIn("licence", str(c.exception))
+                self.assertFalse((self.record.root / "sfx").exists())
+                self.assertEqual(self.ledger._load()[0]["state"], "reserved")
+                self.assertEqual(self.record.data["artifacts"][1:], [])
+
+    def test_sfx_import_holds_a_sound_without_a_record_and_a_record_without_a_sound(self):
+        files = {"sfx-crows-1.wav": b"a", "sfx-broom-1.wav": b"b"}
+        with self.assertRaises(ImportHeld):
+            importer.import_job(self.record, self.job, self.folder(files, {"sfx-crows-1.wav": self.CC0}),
+                                self.ledger, 0.02)
+        with self.assertRaises(ImportHeld):
+            importer.import_job(self.record, self.job, self.folder(
+                files, {"sfx-crows-1.wav": self.CC0, "sfx-broom-1.wav": self.RELEASE, "sfx-ghost-1.wav": self.CC0}),
+                self.ledger, 0.02)
+        self.assertFalse((self.record.root / "sfx").exists())
+
+    def test_sfx_import_holds_no_sound_a_sound_nobody_asked_for_and_other_files(self):
+        for files, records in (({}, {}), ({"sfx-ghost-1.wav": b"x"}, {"sfx-ghost-1.wav": self.CC0}),
+                               ({"sfx-crows-1.ogg": b"x"}, {"sfx-crows-1.ogg": self.CC0}),
+                               ({"crows.wav": b"x", "sfx-crows-1.wav": b"x"}, {"sfx-crows-1.wav": self.CC0})):
+            with self.subTest(files=sorted(files)):
+                with self.assertRaises(ImportHeld):
+                    importer.import_job(self.record, self.job, self.folder(files, records), self.ledger, 0.02)
+        self.assertFalse((self.record.root / "sfx").exists())
+
+    def test_sfx_import_flags_a_sound_whose_title_and_description_miss_the_query(self):
+        wrong = {**self.CC0, "title": "File:Toothbrush morning.ogg"}
+        importer.import_job(self.record, self.job, self.good(**{"sfx-broom-1.wav": {**self.RELEASE, **wrong}}),
+                            self.ledger, 0.02)
+        ev = self.record.data["events"][-1]["detail"]
+        self.assertEqual(ev["sfx_review"], ["sfx-broom-1.wav"])
+        meta = {a["path"].rsplit("/", 1)[1]: a["meta"] for a in self.record.data["artifacts"] if a["kind"] == "sfx"}
+        self.assertTrue(meta["broom-1.wav"]["needs_review"])
+        self.assertFalse(meta["crows-1.wav"]["needs_review"])
+        # a description that names the sound clears the title
+        self.setUp()
+        ok = {**self.RELEASE, "title": "File:Morning.ogg", "description": "Someone sweeping with a broom"}
+        importer.import_job(self.record, self.job, self.good(**{"sfx-broom-1.wav": ok}), self.ledger, 0.02)
+        self.assertEqual(self.record.data["events"][-1]["detail"]["sfx_review"], [])
+
+    def test_sfx_import_reports_a_name_with_no_sound(self):
+        files, records = {"sfx-crows-1.wav": b"a"}, {"sfx-crows-1.wav": self.CC0}
+        importer.import_job(self.record, self.job, self.folder(files, records), self.ledger, 0.02)
+        self.assertEqual(self.record.data["events"][-1]["detail"]["sfx_missing"], ["broom"])
+
+    def test_sfx_incomplete_run_is_not_imported(self):
+        with self.assertRaises(ImportHeld):
+            importer.import_job(self.record, self.job, self.folder(
+                {"sfx-crows-1.wav": b"a"}, {"sfx-crows-1.wav": self.CC0}, status="INCOMPLETE"), self.ledger, 0.02)
+
+    def test_imported_sfx_licences_satisfy_cue_fx(self):
+        from eav import cue
+        importer.import_job(self.record, self.job, self.good(), self.ledger, 0.02)
+        base = self.record.root / "sfx" / self.job["job_id"]
+        got = {n: cue.sound_licence(base / n) for n in ("crows-1.wav", "broom-1.wav")}
+        self.assertEqual(got["crows-1.wav"]["basis"], "cc0")
+        self.assertEqual(got["broom-1.wav"]["basis"], "author-release")
+        self.assertEqual(got["broom-1.wav"]["record"], str((base / "licences.json").resolve()))
+        for rec in json.loads((base / "licences.json").read_text()).values():
+            self.assertIsNotNone(cue.licence_ok(rec))

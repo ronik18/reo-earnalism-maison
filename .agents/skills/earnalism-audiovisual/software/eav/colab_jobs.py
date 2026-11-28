@@ -162,7 +162,14 @@ GATE_MARKER = "# === gate cell ===\n"
 SFX_BUDGET_S = 480
 SFX_EXTENSIONS = ("ogg", "oga", "opus", "wav", "flac", "mp3")
 _SFX_NAME = re.compile(r"[a-z0-9][a-z0-9-]*")
-KINDS = ("narration", "stills", "music", "retouch", "edit", "reel_clips", "film_clips")
+# sfx job (CPU-only Colab runtime, no model): the same Commons fetch as film_clips' sound stage, run alone, then each kept
+# sound converted to WAV. Seconds ESTIMATED, not measured: Drive mount and input check, then ffmpeg on <= 120 s a sound.
+# The CU rate is the top-level units_per_hour_cpu of rates.json; a job is never forecast without it.
+SFX_SOURCE = "commons.wikimedia.org (no model)"
+SFX_SETUP_S = 120
+SFX_WAV_S = 120
+SFX_WAV_MAX_S = 120
+KINDS = ("narration", "stills", "music", "retouch", "edit", "reel_clips", "film_clips", "sfx")
 JOB_SCHEMA = "earnalism.audiovisual-job.v1"
 EXCHANGE_SCHEMA = "earnalism.colab-exchange.v1"
 _TEMPLATES = Path(__file__).with_name("templates")
@@ -497,6 +504,7 @@ PACKAGES = {"film_clips": ("diffusers", "transformers", "accelerate", "safetenso
                         "huggingface_hub"),
             "edit": ("diffusers", "transformers", "accelerate", "safetensors", "bitsandbytes",
                      "torch", "huggingface_hub"),
+            "sfx": (),
             "music": ("ace-step", "acestep", "torch", "transformers", "diffusers", "huggingface_hub")}
 MANIFEST_RESERVE_S = 60
 
@@ -528,6 +536,9 @@ def gpu_fallback(kind: str, spec: dict) -> str:
 def gpu_plan(kind: str, spec: dict, min_vram: int, compute: dict, rates: dict) -> dict:
     """The GPU the job prefers, its L4 fallback and the settings that fallback uses. Only a job that prefers an
     A100 (min_vram_gib above 24) has a fallback; the forecast reserves the slower of the two runs."""
+    if kind == "sfx":   # a CPU runtime: no GPU, no fallback
+        return {"preferred": "cpu", "fallback": None, "l4_settings": None,
+                "deadline_seconds": int(gpu_seconds(compute, rates, "cpu"))}
     preferred = "a100" if min_vram > FILM_A100_FROM_GIB else "l4"
     fallback = "l4" if preferred == "a100" and gpu_fallback(kind, spec) == "l4" else None
     out = {"preferred": preferred, "fallback": fallback, "l4_settings": None,
@@ -550,6 +561,10 @@ def _template_cells(kind, template: Path) -> list:
     """The job's own cells: a stills template carries its gate cell after the stills, split at the marker
     (the gate's licence allowlist and anchor threshold are baked in from this module)."""
     text = template.read_text(encoding="utf-8")
+    if kind == "sfx":   # the Commons fetch, then every kept sound as a WAV
+        return [text,
+                (_TEMPLATES / "sfx_wav_cell.py.txt").read_text(encoding="utf-8").replace(
+                    "SFX_WAV_MAX_S_HERE", str(SFX_WAV_MAX_S))]
     if kind != "stills" or GATE_MARKER not in text:
         return [text]
     stills, gate = text.split(GATE_MARKER, 1)
@@ -562,6 +577,7 @@ def _template_cells(kind, template: Path) -> list:
 def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, deadline_s,
               min_vram=0, clip_s=None, sfx=False, fallback=None) -> bytes:
     retouch, edit, film = kind == "retouch", kind == "edit", kind == "film_clips"
+    cpu = kind == "sfx"   # a CPU-only runtime: no GPU cell, no model access, no accelerator
     config = (_GUARD +
               f"import pathlib\nJOB_ID = {job_id!r}\nTITLE = {title!r}\nKIND = {kind!r}\n"
               f"INPUT_ZIP_SHA256 = {zip_sha!r}\nMODEL_REPO = {repo!r}\n"
@@ -570,15 +586,21 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
               f"# Hard wall-clock stop on the preferred GPU = its run's seconds inside the reservation (R25); the L4\n"
               f"# fallback has its own below, and the reservation covers whichever costs more CU\n"
               f"DEADLINE_SECONDS = {int(deadline_s)}\nMANIFEST_RESERVE_S = {MANIFEST_RESERVE_S}\n"
-              f"PACKAGES = {PACKAGES[kind]!r}\nEXCHANGE_SCHEMA = {EXCHANGE_SCHEMA!r}\n"
-              f"# The GPU cell stops before any download below this much GPU memory (0: any GPU)\n"
-              f"MIN_VRAM_GIB = {int(min_vram)}\n"
-              f"# L4 fallback (0: none): on a GPU between this and MIN_VRAM_GIB the GPU cell switches to the\n"
-              f"# L4 settings below and their own hard stop, and prints which settings it chose\n"
-              f"A100_CLASS_GIB = {A100_CLASS_GIB}\n"
-              f"FALLBACK_MIN_VRAM_GIB = {int((fallback or {}).get('min_vram_gib', 0))}\n"
-              f"FALLBACK_DEADLINE_SECONDS = {int((fallback or {}).get('deadline_seconds', deadline_s))}\n"
-              f"FALLBACK_CLIP_S = {(fallback or {}).get('clip_s')!r}\n")
+              f"PACKAGES = {PACKAGES[kind]!r}\nEXCHANGE_SCHEMA = {EXCHANGE_SCHEMA!r}\n")
+    if cpu:
+        config = config.replace("# Hard wall-clock stop on the preferred GPU = its run's seconds inside the reservation (R25); the L4\n"
+                                "# fallback has its own below, and the reservation covers whichever costs more CU\n",
+                                "# Hard wall-clock stop = this run's seconds inside the reservation (R25); CPU runtime, no GPU\n")
+        config += "GPU_SETTINGS = 'none (CPU runtime)'\n"
+    else:
+        config += (f"# The GPU cell stops before any download below this much GPU memory (0: any GPU)\n"
+                  f"MIN_VRAM_GIB = {int(min_vram)}\n"
+                  f"# L4 fallback (0: none): on a GPU between this and MIN_VRAM_GIB the GPU cell switches to the\n"
+                  f"# L4 settings below and their own hard stop, and prints which settings it chose\n"
+                  f"A100_CLASS_GIB = {A100_CLASS_GIB}\n"
+                  f"FALLBACK_MIN_VRAM_GIB = {int((fallback or {}).get('min_vram_gib', 0))}\n"
+                  f"FALLBACK_DEADLINE_SECONDS = {int((fallback or {}).get('deadline_seconds', deadline_s))}\n"
+                  f"FALLBACK_CLIP_S = {(fallback or {}).get('clip_s')!r}\n")
     if retouch:
         config += (f"MASK_REPO = {MASK_REPO!r}\nLICENCE_ALLOWLIST = {LICENCE_ALLOWLIST!r}\n"
                    f"LICENCE_REPOS = (MODEL_REPO, MASK_REPO)\n"
@@ -605,6 +627,15 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
              f"{int(deadline_s)} s (the preferred GPU's forecast, inside the reservation) from the clock cell. No item starts after "
              f"it and the runtime is unassigned at it; a stopped run's manifest says INCOMPLETE and "
              f"cannot be imported.\n")
+    if cpu:
+        intro = (f"# Earnalism {kind} job `{job_id}`\n\n**Prepared, not run. CPU runtime only (no GPU).** Input zip "
+                 f"SHA256 `{zip_sha}`. Before running: Runtime -> Change runtime type -> CPU (the standard runtime), "
+                 f"Save. Set `RUN = True` in the first cell, then run all. With the R2 exchange (`exchange.json` in "
+                 f"`{DRIVE_ROOT}/{title}/{job_id}/`) the notebook downloads `inputs.zip` itself and uploads the outputs when it finishes. "
+                 f"Outputs and `manifest.json` (sha256 of every output) land in the Drive folder.\n\nIt searches Wikimedia Commons "
+                 f"for each sound name and keeps only CC0 files or public domain released by the author, each with "
+                 f"its licence record (`sfx-licences.json`), converted to WAV. **Hard stop:** {int(deadline_s)} s "
+                 f"from the clock cell; the runtime is unassigned at it and the manifest says INCOMPLETE.\n")
     if fallback:
         intro += (f"\n**L4 fallback:** this job prefers an A100 (at least {int(min_vram)} GiB). On an L4 "
                   f"(at least {fallback['min_vram_gib']} GiB) the GPU cell runs the L4 settings instead and the hard "
@@ -613,7 +644,8 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
                   f"and is continued with `job film_clips --resume`. A smaller GPU is refused before any "
                   f"download.\n")
     # The generation cell may call setup that sets OUT_DIR; the verify cell sets JOB/OUT_DIR.
-    parts = [("markdown", intro), ("code", "RUN = False"), ("code", config), ("code", _RERUN), ("code", _GPU), ("code", _ACCESS),
+    parts = [("markdown", intro), ("code", "RUN = False"), ("code", config), ("code", _RERUN),
+             *([] if cpu else [("code", _GPU), ("code", _ACCESS)]),
              *([("code", _LICENCE)] if retouch or edit or film else []),
              *([("code", _EDIT_PREFLIGHT)] if edit else []),
              *([("code", _FILM_PREFLIGHT)] if film else []), ("code", _CLOCK),
@@ -625,7 +657,8 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
           "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3"},
                        "language_info": {"name": "python"},
                        "colab": {"name": f"earnalism_{kind}_{job_id}.ipynb",
-                                 "gpuType": "A100" if min_vram > 24 else "L4"}},
+                                 **({} if cpu else {"gpuType": "A100" if min_vram > 24 else "L4"})},
+                       **({"accelerator": "NONE"} if cpu else {})},
           "cells": [_cell(k, t, i) for i, (k, t) in enumerate(parts)]}
     return (json.dumps(nb, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
 
@@ -671,6 +704,8 @@ def pinned_steps(kind: str) -> int:
         return _load_wan_batch().w.PROFILES[REEL_PROFILE]["steps"]
     if kind == "film_clips":
         return FILM_STEPS
+    if kind == "sfx":
+        return 1   # no model: one "step" per sound name
     raise ValueError(f"unknown job kind: {kind!r}")
 
 
@@ -689,6 +724,8 @@ def derive_compute(kind: str, spec: dict, rates: dict, items: int) -> dict:
     """Forecast inputs, derived from the job's real item count, the pinned steps and the measured
     rates (R21). A spec `compute` block can only restate them: any disagreement is refused, so
     it can never lower the forecast."""
+    if kind == "sfx":
+        return _derive_sfx(spec, rates, items)
     rate = rates.get(kind) if isinstance(rates, dict) else None
     needed = ("clip_s", "units_per_hour") if kind == "reel_clips" else (
         "s_per_step", "units_per_hour", "decode_s", "export_s")
@@ -745,6 +782,29 @@ def derive_compute(kind: str, spec: dict, rates: dict, items: int) -> dict:
             raise ValueError(f"spec compute disagrees with the job on {', '.join(bad)}: the forecast is "
                              f"derived from the job ({items} items, {steps} pinned steps, 1 take) and "
                              "the measured rates.json; remove the compute block")
+    return compute
+
+
+def _derive_sfx(spec: dict, rates: dict, items: int) -> dict:
+    """The sound job's forecast inputs. It runs on a CPU runtime, so it needs the CPU rate and nothing else."""
+    cpu = rates.get("units_per_hour_cpu") if isinstance(rates, dict) else None
+    if isinstance(cpu, bool) or not isinstance(cpu, (int, float)) or not math.isfinite(cpu) or cpu < 0:
+        raise ValueError("rates.json has no units_per_hour_cpu (CU per hour of a Colab CPU runtime, from Colab's "
+                         "resource panel or its published rates); a sfx job is never forecast without it")
+    if "min_vram_gib" in spec or "gpu_fallback" in spec:
+        raise ValueError("a sfx job runs on a CPU runtime: min_vram_gib and gpu_fallback do not apply")
+    if not _film_sfx(spec):
+        raise ValueError("a sfx job needs \"sfx\": {\"<name>\": \"<search words>\"}")
+    compute = {"kind": "sfx", "steps": 1, "items": items, "takes": 1, "gpu": "cpu",
+               "sfx_s": SFX_BUDGET_S, "setup_s": SFX_SETUP_S, "wav_s": SFX_WAV_S}
+    declared = spec.get("compute")
+    if declared is not None:
+        if not isinstance(declared, dict):
+            raise ValueError("spec compute must be an object; it is derived from the job, so omit it")
+        bad = sorted(k for k, v in declared.items() if k not in compute or isinstance(v, bool) or v != compute[k])
+        if bad:
+            raise ValueError(f"spec compute disagrees with the job on {', '.join(bad)}: the forecast is derived "
+                             "from the job and rates.json; remove the compute block")
     return compute
 
 
@@ -811,6 +871,8 @@ def job_items(kind: str, spec: dict) -> int:
         return sum(_candidates(s, kind) for s in spec.get("items") or [])
     if kind == "film_clips":   # every clip and every depth-only still is generated work
         return len(spec.get("items") or []) + len(spec.get("depth_stills") or [])
+    if kind == "sfx":          # one search per sound name
+        return len(_film_sfx(spec))
     return len(spec.get("shots" if kind == "reel_clips" else "items") or [])
 
 
@@ -1401,6 +1463,10 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
                 "clip_s": {"hd": rates[kind]["clip_s_hd_a100" if compute["gpu"] == "a100" else "clip_s_hd"],
                            "sd": rates[kind]["clip_s_sd"]},
                 "licences": {"recorded": dict(FILM_LICENCES), "allowlist": list(FILM_LICENCE_ALLOWLIST)}}
+    if kind == "sfx":
+        return {"payload": {"sfx": _film_sfx(spec), **({"scene": spec["scene"]} if spec.get("scene") else {})},
+                "repo": SFX_SOURCE, "revision": "none", "steps": 1, "compute": compute,
+                "licences": {"recorded": {}, "allowlist": ["CC0", "public domain by the author's own release"]}}
     if kind == "edit":
         _check_model(kind, spec, EDIT_REPO)
         items, members = _edit_items(record, spec)

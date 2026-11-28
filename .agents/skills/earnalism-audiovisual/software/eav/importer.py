@@ -13,7 +13,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from . import motiongate
+from . import cue, motiongate
 from .budget import _check_units
 from .colab_jobs import _load_wan_batch
 from .record import sha256_file
@@ -66,7 +66,7 @@ def import_job(record, job: dict, downloaded_dir, ledger, actual_units: float,
     if build.get("job_id", job_id) != job_id:
         raise ImportHeld("build manifest belongs to a different job")
     _preflight_ledger(ledger, job_id, actual_units)
-    if kind not in ("narration", "stills", "music", "retouch", "edit", "reel_clips", "film_clips"):
+    if kind not in ("narration", "stills", "music", "retouch", "edit", "reel_clips", "film_clips", "sfx"):
         raise ImportHeld(f"unknown job kind: {kind!r}")
     dest = record.root / kind / job_id
     if dest.exists():
@@ -136,6 +136,60 @@ def _film_place(name: str) -> tuple:
     raise ImportHeld(f"unexpected film_clips output: {name!r}")
 
 
+_SFX_JOB = re.compile(r"sfx-([a-z0-9][a-z0-9-]*)-([0-9]+)\.wav|sfx-licences\.json")
+
+
+def _sfx_requested(inputs_zip) -> dict:
+    try:
+        with zipfile.ZipFile(inputs_zip) as z:
+            sfx = json.loads(z.read("job.json")).get("sfx")
+    except (OSError, KeyError, ValueError, zipfile.BadZipFile) as e:
+        raise ImportHeld(f"cannot read the built job.json: {e}") from None
+    if not isinstance(sfx, dict) or not sfx:
+        raise ImportHeld("the built job.json asks for no sounds")
+    return sfx
+
+
+def _sfx_check(present: dict, requested: dict) -> dict:
+    """Fail-closed licence gate of an sfx job: every sound has a record that eav.cue.licence_ok accepts (CC0, or
+    public domain by the author's own release), every record has its sound, and every sound is one the job asked for.
+    Returns {"review": [wav names whose title/description miss the query], "missing": [names with no sound]}."""
+    sounds = sorted(n for n in present if n != "sfx-licences.json")
+    for n in present:
+        if not _SFX_JOB.fullmatch(n):
+            raise ImportHeld(f"unexpected sfx output: {n!r} (only sfx-<name>-<n>.wav and sfx-licences.json)")
+    if "sfx-licences.json" not in present:
+        raise ImportHeld("sfx-licences.json is missing: no sound is imported without its licence record")
+    if not sounds:
+        raise ImportHeld("no sound was kept (nothing CC0 or author-released public domain matched); nothing imported")
+    try:
+        records = json.loads(present["sfx-licences.json"].read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise ImportHeld(f"cannot read sfx-licences.json: {e}") from None
+    if not isinstance(records, dict) or set(records) != set(sounds):
+        raise ImportHeld("sfx-licences.json must hold exactly one record per sound: sounds "
+                         f"{sounds}, records {sorted(records) if isinstance(records, dict) else records!r}")
+    review, found = [], set()
+    for n in sounds:
+        name = _SFX_JOB.fullmatch(n).group(1)
+        if name not in requested:
+            raise ImportHeld(f"{n} is a sound nobody asked for (the job's sounds: {', '.join(sorted(requested))})")
+        if cue.licence_ok(records[n]) is None:
+            lic = records[n].get("licence") if isinstance(records[n], dict) else records[n]
+            raise ImportHeld(f"{n} has no CC0 or author-released public-domain licence record (its record says "
+                             f"{lic!r}; \"Public domain\" alone is not enough without the author's release): refused")
+        found.add(name)
+        if not cue.sfx_matches_query(records[n], requested[name]):
+            review.append(n)
+    return {"review": review, "missing": sorted(set(requested) - found)}
+
+
+def _flat_name(kind: str, name: str) -> str:
+    """Where a flat kind's output lands in its folder: an sfx job's sfx-<name>-<n>.wav as <name>-<n>.wav and
+    sfx-licences.json as licences.json (the layout `cue --fx` reads: the licences.json beside the sounds)."""
+    return name[4:] if kind == "sfx" else name
+
+
 def _film_sub(name: str) -> str:
     return _film_place(name)[0]
 
@@ -181,12 +235,17 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
     if not isinstance(model, dict) or not model:
         raise ImportHeld("manifest.json has no MODEL_INFO (model)")
     packages = manifest.get("packages")
-    if not isinstance(packages, dict) or not any(packages.values()):
+    if kind == "sfx":   # no Python package runs in the sound job (the WAV conversion is ffmpeg, in MODEL_INFO)
+        packages = packages if isinstance(packages, dict) else {}
+    elif not isinstance(packages, dict) or not any(packages.values()):
         raise ImportHeld("manifest.json records no resolved package versions (packages)")
     film = kind == "film_clips"
     if film:
         for name in outputs:
             _film_sub(name)
+    sfx_info = None
+    if kind == "sfx":
+        sfx_info = _sfx_check(present, _sfx_requested(job["inputs_zip"]))
     missing = [k for k in _job_keys(job["inputs_zip"], kind)
                if not any(Path(name).stem == k for name in outputs)]
     if film:   # every depth-only still of the job needs its depth map (C1)
@@ -197,12 +256,12 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
     staging = Path(tempfile.mkdtemp(dir=record.root, prefix=".import-"))
     try:
         for name in outputs:
-            sub_name, dest_name = _film_place(name) if film else (None, name)
+            sub_name, dest_name = _film_place(name) if film else (None, _flat_name(kind, name))
             sub = staging / sub_name if film else staging
             sub.mkdir(exist_ok=True)
             shutil.copy2(present[name], sub / dest_name)
         for name, digest in outputs.items():  # re-verify the copies
-            sub_name, dest_name = _film_place(name) if film else (None, name)
+            sub_name, dest_name = _film_place(name) if film else (None, _flat_name(kind, name))
             if sha256_file((staging / sub_name if film else staging) / dest_name) != digest:
                 raise ImportHeld(f"copy sha256 mismatch: {name}")
         if film:  # motion gate: <key>.motion.json and a contact sheet beside each take (a clear fail blocks film)
@@ -217,17 +276,29 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
             "input_zip_sha256": zip_sha}
     def placed(name):
         if not film:
-            return dest / name
+            return dest / _flat_name(kind, name)
         sub, final = _film_place(name)
         return dest / sub / final
 
+    def meta_of(name):
+        if sfx_info is None or name == "sfx-licences.json":
+            return meta
+        rec = sfx_records[name]   # the sound's own licence basis and review flag travel with the file
+        return {**meta, "licence": rec.get("licence"), "licence_basis": cue.licence_ok(rec),
+                "needs_review": name in sfx_info["review"]}
+
+    sfx_records = (json.loads(present["sfx-licences.json"].read_text(encoding="utf-8"))
+                   if sfx_info is not None else {})
     artifacts = [record.add_artifact("retouch_mask" if kind == "retouch" and name.endswith("--mask.png")
-                                     else kind, placed(name), meta)
+                                     else kind, placed(name), meta_of(name))
                  for name in sorted(outputs)]
     if film:   # the motion gate's verdicts are recorded (hashed), so a deleted or edited one is noticed (I12)
         for mj in sorted((dest / "clips").glob("*.motion.json")):
             record.add_artifact("motion_gate", mj, {"job_id": job_id, "job_kind": kind, "clip": mj.name[:-12] + ".mp4"})
-    return artifacts, {"model": model, "packages": packages, "input_zip_sha256": zip_sha}
+    detail = {"model": model, "packages": packages, "input_zip_sha256": zip_sha}
+    if sfx_info is not None:   # sounds whose title/description miss the query are imported but flagged for the owner
+        detail.update(sfx_review=sfx_info["review"], sfx_missing=sfx_info["missing"])
+    return artifacts, detail
 
 
 def _import_reel(record, job, job_id, dest: Path, archive, archive_sha256):

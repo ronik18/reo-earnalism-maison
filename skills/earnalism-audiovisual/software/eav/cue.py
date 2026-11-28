@@ -282,6 +282,22 @@ def licence_ok(record) -> str | None:
     return None
 
 
+_SFX_STOP = {"the", "and", "for", "with", "of", "a", "an", "in", "on", "at", "to", "sound", "audio", "filetype"}
+
+
+def sfx_matches_query(record, query) -> bool:
+    """Whether a sound's licence record names the sound that was asked for: at least one search word (plural
+    stemmed, whole words only: "crow" is not "crowd") appears in the record's title or description. A mismatch is
+    not a licence problem but an obvious wrong-content risk (a tooth-brushing clip filed as a broom), so the
+    importer flags it for review. Same word rule as the Colab sound cell (templates/sfx_cell.py.txt)."""
+    if not isinstance(record, dict):
+        return False
+    words = [w for w in re.findall(r"[a-z0-9]+", str(query).lower()) if len(w) >= 3 and w not in _SFX_STOP]
+    keys = [w[:-1] if w.endswith("s") and len(w) > 3 else w for w in words]
+    text = set(re.findall(r"[a-z0-9]+", f"{record.get('title') or ''} {record.get('description') or ''}".lower()))
+    return any(k in text or k + "s" in text or k + "es" in text for k in keys)
+
+
 def sound_licence(path) -> dict:
     """The licence record of one ambience or foley file: the licences.json beside it (imported film_clips
     sfx/licences.json keys files as sfx-<name>-<n>.<ext>; a synthesis folder keys them by file name). Raises

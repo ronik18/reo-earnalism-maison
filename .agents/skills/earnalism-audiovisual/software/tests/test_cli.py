@@ -2766,3 +2766,68 @@ class SceneTimingPositionTests(unittest.TestCase):
         self.assertAlmostEqual(rows[0]["end"], pauses[0][0], delta=0.03)
         self.assertAlmostEqual(rows[1]["end"], pauses[1][0], delta=0.03)
         self.assertEqual(breaths, [])
+
+
+class SfxJobCliTests(unittest.TestCase):
+    """Task 2: `job sfx` builds a CPU-only sound job; importing it points the next step at `cue --fx`."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.d = Path(tmp.name)
+        self.root = self.d / "titles" / "selfish-giant"
+        self.src = self.d / "selfish-giant.json"
+        self.src.write_text(json.dumps(SOURCE), encoding="utf-8")
+        self.rates = self.d / "rates.json"
+        self.rates.write_text(json.dumps({**RATES, "units_per_hour_cpu": 0.08}), encoding="utf-8")   # test fixture
+        self.spec = self.d / "sfx.json"
+        self.spec.write_text(json.dumps({"sfx": {"crows": "crows cawing"}}), encoding="utf-8")
+        self.assertEqual(run("init", self.src, "--root", self.root)[0], 0)
+        self.assertEqual(run("plan", "--root", self.root)[0], 0)
+
+    def build(self):
+        code, out = run("job", "sfx", "--root", self.root, "--rates", self.rates, "--spec", self.spec,
+                        "--job-id", "sfx-one")
+        self.assertEqual(code, 0, out)
+        return out
+
+    def test_job_sfx_builds_a_cpu_job_and_says_so(self):
+        out = self.build()
+        self.assertIn("Built sfx job sfx-one", out)
+        self.assertIn("CPU", out)
+        nb = json.loads((self.root / "jobs" / "sfx-one" / "sfx.ipynb").read_text())
+        self.assertEqual(nb["metadata"]["accelerator"], "NONE")
+        code, out = run("status", "--root", self.root)
+        self.assertIn("CPU runtime", out)      # the manual route: no exchange, no GPU
+
+    def test_job_sfx_without_a_cpu_rate_stops_and_reserves_nothing(self):
+        self.rates.write_text(json.dumps(RATES), encoding="utf-8")
+        code, out = run("job", "sfx", "--root", self.root, "--rates", self.rates, "--spec", self.spec)
+        self.assertEqual(code, 2, out)
+        self.assertIn("units_per_hour_cpu", out)
+        self.assertFalse((self.root / "jobs").exists() and any((self.root / "jobs").iterdir()))
+        self.assertFalse((self.d / "titles" / "allowance-ledger.json").exists())
+
+    def test_import_of_an_sfx_job_points_at_cue_fx(self):
+        import hashlib
+        self.build()
+        job = self.root / "jobs" / "sfx-one"
+        zsha = hashlib.sha256((job / "inputs.zip").read_bytes()).hexdigest()
+        dl = self.d / "dl"
+        dl.mkdir()
+        rec = {"title": "File:Crow cawing.ogg", "page": "https://commons.wikimedia.org/wiki/File:Crow_cawing.ogg",
+               "licence": "CC0", "author": "A. Recorder", "basis": {"rule": "cc0", "categories": []}}
+        files = {"sfx-crows-1.wav": b"RIFF", "sfx-licences.json": json.dumps({"sfx-crows-1.wav": rec}).encode()}
+        for n, b in files.items():
+            (dl / n).write_bytes(b)
+        (dl / "manifest.json").write_text(json.dumps({
+            "schema": "earnalism.audiovisual-outputs.v1", "job_id": "sfx-one", "kind": "sfx",
+            "input_zip_sha256": zsha, "model": {"source": "commons.wikimedia.org (no model)"}, "status": "COMPLETE",
+            "packages": {}, "outputs": {n: hashlib.sha256(b).hexdigest() for n, b in files.items()}}))
+        code, out = run("import", "sfx-one", "--root", self.root, "--from", dl, "--units", "0.02")
+        self.assertEqual(code, 0, out)
+        self.assertTrue((self.root / "sfx" / "sfx-one" / "crows-1.wav").is_file())
+        nxt = out.rsplit("Next:", 1)[1]
+        self.assertIn("cue", nxt)
+        self.assertIn("--fx", nxt)
+        self.assertIn("sfx/sfx-one", nxt)

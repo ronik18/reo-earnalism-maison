@@ -35,6 +35,8 @@ def gpu_seconds(job: dict, rates: dict, gpu: str = None) -> float:
     """Wall-clock seconds one full run of the job takes on `gpu` (default: the job's preferred GPU). Only
     film_clips differs by GPU: the A100 clip is measured faster than the L4 clip; every other kind is measured
     on an L4 and takes the same seconds on either."""
+    if job["kind"] == "sfx":   # CPU only: the fetch's own budget, its set-up and the WAV conversion, margin included
+        return (job["sfx_s"] + job["setup_s"] + job["wav_s"]) * MARGIN
     rate = rates[job["kind"]]
     if job["kind"] == "reel_clips":
         return max(job["items"] * job["takes"] * rate["clip_s"] * MARGIN, REEL_MIN_SECONDS)
@@ -49,6 +51,8 @@ def gpu_seconds(job: dict, rates: dict, gpu: str = None) -> float:
 def _preferred(job: dict):
     if job["kind"] == "reel_clips":
         return None
+    if job["kind"] == "sfx":
+        return "cpu"
     return job["gpu"] if job["kind"] == "film_clips" else job.get("gpu", "l4")
 
 
@@ -68,8 +72,14 @@ def run_seconds(job: dict, rates: dict, gpu: str = None) -> float:
 def units_per_hour(job: dict, rates: dict, gpu: str = None) -> float:
     """CU per hour on `gpu`. A100 non-film jobs use the measured A100 rate (units_per_hour_a100 of their own
     entry, else film_clips'); a rate that is not measured stops the forecast, it is never defaulted."""
-    rate = rates[job["kind"]]
     gpu = gpu or _preferred(job)
+    if gpu == "cpu":   # the sound job runs on a CPU runtime: the top-level units_per_hour_cpu of rates.json
+        v = rates.get("units_per_hour_cpu") if isinstance(rates, dict) else None
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0:
+            raise ValueError("rates.json has no units_per_hour_cpu (CU per hour of a Colab CPU runtime): a CPU job "
+                             "cannot be forecast")
+        return v
+    rate = rates[job["kind"]]
     if job["kind"] == "film_clips":
         return rate["units_per_hour_" + gpu]
     if gpu == "a100":

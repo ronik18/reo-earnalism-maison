@@ -1770,3 +1770,107 @@ def test_film_chain_needs_a_one_frame_margin_over_its_shot():
     with pytest.raises(ValueError, match="1-frame margin"):
         colab_jobs.check_film_plan(spec, plan(231))                 # 241 frames for 241: no frame to spare
     colab_jobs.check_film_plan(spec, plan(230))                     # 241 frames for 240 + 1
+
+
+# Test fixture only: the real units_per_hour_cpu is added to production/audiovisual/rates.json once sourced.
+CPU_RATES = {**RATES, "units_per_hour_cpu": 0.08}
+
+
+class SfxJobTests(unittest.TestCase):
+    """Task 2: a CPU-only Colab sound-effect job (Wikimedia Commons CC0 / author-released public domain)."""
+    setUp, build, nb, cells = (ColabJobTests.setUp, ColabJobTests.build, ColabJobTests.nb, ColabJobTests.cells)
+    SPEC = {"sfx": {"broom": "broom sweeping", "crows": "crows cawing"}}
+
+    def sfx(self, rates=CPU_RATES, **kw):
+        return self.build("sfx", {**self.SPEC, **kw}, rates)
+
+    def test_sfx_job_has_no_gpu_cell_and_cpu_runtime(self):
+        import ast
+        r = self.sfx(job_id="sfx-one")
+        nb = self.nb(r)
+        self.assertEqual(nb["metadata"]["accelerator"], "NONE")
+        self.assertNotIn("gpuType", nb["metadata"]["colab"])
+        codes = self.cells(r)
+        for c in codes:
+            ast.parse(c)
+        src = "\n".join(codes)
+        for gpu_only in ("nvidia-smi", "MIN_VRAM_GIB", "HF_TOKEN", "A100_CLASS_GIB", "WanImageToVideoPipeline"):
+            self.assertNotIn(gpu_only, src)
+        self.assertEqual(codes[0], "RUN = False")
+        for c in codes[1:]:
+            self.assertIn("RUN is not True", c)
+        # Task 1's re-run guard sits right after the config cell
+        self.assertIn("JOB_ID = ", codes[1])
+        self.assertIn("this job already finished and uploaded", codes[2])
+        self.assertTrue(any("def run_sfx_stage" in c for c in codes))
+        self.assertTrue(any("def may_start" in c for c in codes))
+        with zipfile.ZipFile(r["inputs_zip"]) as z:
+            job = json.loads(z.read("job.json"))
+        self.assertEqual((job["kind"], job["sfx"]), ("sfx", self.SPEC["sfx"]))
+        build = json.loads(Path(r["manifest"]).read_text())
+        self.assertEqual(build["gpu"]["preferred"], "cpu")
+        self.assertIsNone(build["gpu"]["fallback"])
+        self.assertEqual(build["min_vram_gib"], 0)
+
+    def test_sfx_job_forecast_uses_the_cpu_rate(self):
+        seconds = (colab_jobs.SFX_BUDGET_S + colab_jobs.SFX_SETUP_S + colab_jobs.SFX_WAV_S) * 1.15
+        r = self.sfx(job_id="sfx-cpu")
+        self.assertGreater(r["forecast_units"], 0)
+        self.assertAlmostEqual(r["forecast_units"], seconds / 3600 * 0.08, places=9)
+        self.assertIn(f"DEADLINE_SECONDS = {int(seconds)}", "\n".join(self.cells(r)))
+        self.assertAlmostEqual(self.ledger._load()[0]["units"], r["forecast_units"], places=9)
+        free = self.sfx({**RATES, "units_per_hour_cpu": 0}, job_id="sfx-zero")
+        self.assertEqual(free["forecast_units"], 0)
+
+    def test_sfx_job_refuses_to_build_without_a_cpu_rate(self):
+        for rates in (RATES, {**RATES, "units_per_hour_cpu": None}, {**RATES, "units_per_hour_cpu": -1},
+                      {**RATES, "units_per_hour_cpu": True}, {**RATES, "units_per_hour_cpu": "0.08"}):
+            with self.assertRaises(ValueError) as c:
+                self.sfx(rates)
+            self.assertIn("units_per_hour_cpu", str(c.exception))
+        self.assertEqual(self.ledger._load(), [])
+        self.assertEqual(list(self.out.iterdir()), [])
+
+    def test_sfx_job_is_cpu_only_and_needs_sounds(self):
+        for bad in ({"min_vram_gib": 24}, {"gpu_fallback": "l4"}, {"sfx": {}}, {"sfx": {"Crows": "x"}}):
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):
+                    self.sfx(**bad)
+        with self.assertRaises(ValueError):
+            self.build("sfx", {}, CPU_RATES)
+        self.assertEqual(self.ledger._load(), [])
+
+    def test_sfx_job_compute_block_cannot_lower_the_forecast(self):
+        with self.assertRaises(ValueError) as c:
+            self.sfx(compute={"items": 1, "sfx_s": 1})
+        self.assertIn("compute", str(c.exception))
+
+    def test_gpu_job_forecasts_ignore_the_cpu_rate(self):
+        a = self.build("narration", {"scenes": [SCENE], "preset": PRESET, "job_id": "n1"}, RATES)
+        b = self.build("narration", {"scenes": [SCENE], "preset": PRESET, "job_id": "n2"}, CPU_RATES)
+        self.assertEqual(a["forecast_units"], b["forecast_units"])
+
+    def test_sfx_wav_cell_converts_every_kept_sound_and_keeps_its_record(self):
+        import os, shutil, subprocess, tempfile
+        if not shutil.which("ffmpeg"):
+            self.skipTest("ffmpeg not installed")
+        r = self.sfx(job_id="sfx-wav")
+        code = next(c for c in self.cells(r) if "def run_wav_stage" in c)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            for name in ("sfx-crows-1.ogg", "sfx-broom-1.wav"):   # one needs converting, one already is a WAV
+                subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=0.3",
+                                str(out / name)], check=True)
+            (out / "sfx-bad-1.ogg").write_bytes(b"not audio")
+            rec = {"licence": "CC0", "title": "File:x.ogg", "basis": {"rule": "cc0"}}
+            (out / "sfx-licences.json").write_text(json.dumps(
+                {"sfx-crows-1.ogg": rec, "sfx-broom-1.wav": rec, "sfx-bad-1.ogg": rec, "sfx-gone-1.ogg": rec}))
+            ns = {"RUN": True, "OUT_DIR": out}
+            exec(code, ns)
+            self.assertEqual(sorted(p.name for p in out.iterdir()),
+                             ["sfx-broom-1.wav", "sfx-crows-1.wav", "sfx-licences.json"])
+            self.assertEqual(sorted(json.loads((out / "sfx-licences.json").read_text())),
+                             ["sfx-broom-1.wav", "sfx-crows-1.wav"])
+            self.assertEqual((out / "sfx-crows-1.wav").read_bytes()[:4], b"RIFF")
+            self.assertEqual(ns["EXPECTED"], ["sfx-licences.json"])
+            self.assertTrue(ns["MODEL_INFO"])
