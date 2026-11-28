@@ -85,6 +85,28 @@ unmeasured and forecast at the L4 figure), `units_per_hour_l4` 2.4, `units_per_h
 on an L4 int8 (about 0.1 CU per 4-candidate job); ACE-Step about 13 s per 60 s stem; a Colab session
 sets up in 5–8 minutes. Without a measured value for every key the CLI refuses to forecast.
 
+#### L4 fallback (spec `"gpu_fallback": "l4" | "none"`)
+
+A job that prefers an A100 (`min_vram_gib` above 24) normally runs on an L4 when Colab has no A100. The
+default is `"l4"` for `film_clips` and `stills`, and `"none"` for narration, music, retouch and edit; any
+notebook kind may say `"l4"` (not `reel_clips`). The job's GPU cell reads the GPU's memory and chooses by
+it: at or above `min_vram_gib` the preferred settings, from 22 GiB (an L4 reports 22.5) up to that the L4
+settings, below 22 GiB (a T4 has 15) a refusal before any download. The run log prints
+`gpu chosen: <name> (<GiB>) settings: <preferred|fallback>`. The built job's `build-manifest.json` carries
+`"gpu": {"preferred", "fallback", "l4_settings"}`.
+
+- `film_clips`: the L4 settings are the L4 pilots' (Wan2.2-TI2V-5B, 1280×704, 121 frames, the offloaded
+  pipeline the notebook already uses below 60 GiB). Only the pace differs: the fallback run uses
+  `clip_s_hd` (900) and its own hard stop, the preferred A100 run `clip_s_hd_a100` (215).
+- The forecast reserves the larger of the two runs, in seconds (the one-session cap applies to it) and in CU
+  (`units_per_hour_l4` against `units_per_hour_a100`). An A100 job with the L4 fallback therefore reserves
+  about the L4 figure; the reservation is settled at the CU Colab shows. Say `"gpu_fallback": "none"` to
+  reserve the A100 run alone and keep the hard stop.
+- `stills`: the FLUX transformer loads 8-bit below 30 GiB already, at the same rate, so the fallback only
+  lowers the floor.
+- `edit`: the L4 run would load the transformer NF4, which came out grainy (owner, 26 Nov), so edit keeps
+  its hard stop unless the spec says `"l4"`. Narration, music and retouch are measured on an L4 and fit.
+
 Per-film forecast (বিচারক at the new density, about 275 shots, 25–35% animated at 1.3 takes each, so
 about 90–125 clips): **about 25–34 CU on an A100** (about 0.27 CU per HD clip), about 55–75 CU on an
 L4 (about 0.6 CU per HD clip); stills add about 5 CU. This is why A100 is preferred for the film and

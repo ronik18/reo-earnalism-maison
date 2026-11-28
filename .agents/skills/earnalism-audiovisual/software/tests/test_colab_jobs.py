@@ -436,7 +436,7 @@ class ColabJobTests(unittest.TestCase):
         import sys
         import types
         r = self.build(*self.kinds()[1])
-        config, clock, manifest = [c for c in self.cells(r) if "DEADLINE_SECONDS =" in c or "def may_start" in c
+        config, clock, manifest = [c for c in self.cells(r) if "DRIVE_JOB_DIR =" in c or "def may_start" in c
                                    or "manifest.json" in c and "write_text" in c]
         unassigned = []
         colab = types.ModuleType("google.colab")
@@ -473,7 +473,7 @@ class ColabJobTests(unittest.TestCase):
         import sys
         import types
         r = self.build(*self.kinds()[1])
-        config, clock, manifest = [c for c in self.cells(r) if "DEADLINE_SECONDS =" in c or "def may_start" in c
+        config, clock, manifest = [c for c in self.cells(r) if "DRIVE_JOB_DIR =" in c or "def may_start" in c
                                    or "manifest.json" in c and "write_text" in c]
         colab = types.ModuleType("google.colab")
         colab.runtime = types.SimpleNamespace(unassign=lambda: None)
@@ -896,12 +896,108 @@ class FilmClipsTests(unittest.TestCase):
         sd = self.build("film_clips", spec)
         setup = 900 + 120
         self.assertAlmostEqual(sd["forecast_units"], (2 * 435 * 1.15 + setup + self.depth_s(2)) / 3600 * 2.4)
-        big = self.spec(2, min_vram_gib=30, job_id="film-a100")
+        big = self.spec(2, min_vram_gib=30, job_id="film-a100", gpu_fallback="none")
         a100 = self.build("film_clips", big)
         self.assertAlmostEqual(a100["forecast_units"], (2 * 215 * 1.15 + setup + self.depth_s(2)) / 3600 * 4.5)
         nb = self.nb(a100)
         self.assertEqual(nb["metadata"]["colab"]["gpuType"], "A100")
         self.assertIn("MIN_VRAM_GIB = 30", "\n".join(self.cells(a100)))
+
+    # --- L4 fallback ------------------------------------------------------------------------
+    def gpu_run(self, result, mib, name="NVIDIA L4"):
+        """Run the built notebook's own config and GPU cells against a fake nvidia-smi reporting `mib` MiB."""
+        import subprocess
+        cells = self.cells(result)
+        config = next(c for c in cells if "DRIVE_JOB_DIR =" in c)
+        gpu = next(c for c in cells if "nvidia-smi" in c)
+        calls = []
+
+        def run(args, **kw):
+            calls.append(list(args))
+            out = f"GPU 0: {name} (UUID: GPU-x)" if "-L" in args else f"{mib}\n"
+            return type("R", (), {"returncode": 0, "stdout": out})()
+        g, out = {"RUN": True}, io.StringIO()
+        with patch("shutil.which", return_value="/usr/bin/nvidia-smi"), patch.object(subprocess, "run", run), \
+                contextlib.redirect_stdout(out):
+            exec(config, g)
+            exec(gpu, g)
+        return g, out.getvalue(), calls
+
+    def test_a100_film_clips_job_runs_on_l4_with_fallback_settings(self):
+        r = self.build("film_clips", self.spec(2, min_vram_gib=30, job_id="film-fb"))
+        g, printed, _ = self.gpu_run(r, 23034)   # an L4 reports 22.5 GiB
+        self.assertEqual(g["GPU_SETTINGS"], "fallback")
+        self.assertEqual(g["CLIP_S"], {"hd": 900, "sd": 435})            # the L4 pace, not the A100's 215
+        self.assertEqual(g["DEADLINE_SECONDS"], g["FALLBACK_DEADLINE_SECONDS"])
+        self.assertIn("gpu chosen: NVIDIA L4 (22.5 GiB) settings: fallback", printed)
+        with zipfile.ZipFile(r["inputs_zip"]) as z:      # the L4 settings are the pilots': the same model and size
+            job = json.loads(z.read("job.json"))
+        self.assertEqual((job["model"], job["frames"]), ("Wan-AI/Wan2.2-TI2V-5B-Diffusers", 121))
+        self.assertEqual({(i["width"], i["height"]) for i in job["items"]}, {(1280, 704)})
+        gpu = json.loads(Path(r["manifest"]).read_text())["gpu"]
+        self.assertEqual((gpu["preferred"], gpu["fallback"]), ("a100", "l4"))
+        self.assertEqual(gpu["l4_settings"]["min_vram_gib"], 22)
+        self.assertEqual((gpu["l4_settings"]["width"], gpu["l4_settings"]["height"], gpu["l4_settings"]["frames"]),
+                         (1280, 704, 121))
+        self.assertEqual(self.nb(r)["metadata"]["colab"]["gpuType"], "A100")
+        g, printed, _ = self.gpu_run(r, 40960, "NVIDIA A100-SXM4-40GB")   # an A100 keeps the preferred settings
+        self.assertEqual(g["GPU_SETTINGS"], "preferred")
+        self.assertEqual(g["CLIP_S"], {"hd": 215, "sd": 435})
+        self.assertLess(g["DEADLINE_SECONDS"], g["FALLBACK_DEADLINE_SECONDS"])
+        self.assertIn("gpu chosen: NVIDIA A100-SXM4-40GB (40.0 GiB) settings: preferred", printed)
+
+    def test_forecast_reserves_the_slower_of_preferred_and_fallback(self):
+        r = self.build("film_clips", self.spec(2, min_vram_gib=30, job_id="film-fb"))
+        setup = 900 + 120 + self.depth_s(2)
+        l4 = (2 * 900 * 1.15 + setup) / 3600 * 2.4
+        a100 = (2 * 215 * 1.15 + setup) / 3600 * 4.5
+        self.assertGreater(l4, a100)
+        self.assertAlmostEqual(r["forecast_units"], l4)
+        self.assertAlmostEqual(self.ledger.spent("garden-book", "2026-11"), l4)
+        g, _, _ = self.gpu_run(r, 40960)
+        self.assertAlmostEqual(g["DEADLINE_SECONDS"], int(2 * 215 * 1.15 + setup))
+        self.assertAlmostEqual(g["FALLBACK_DEADLINE_SECONDS"], int(2 * 900 * 1.15 + setup))
+        # the slower run also has to fit one Colab session
+        with self.assertRaisesRegex(ValueError, "one Colab session"):
+            self.build("film_clips", self.spec(4, min_vram_gib=30, job_id="film-long"))
+
+    def test_gpu_fallback_none_keeps_the_hard_stop(self):
+        r = self.build("film_clips", self.spec(2, min_vram_gib=30, gpu_fallback="none", job_id="film-hard"))
+        with self.assertRaisesRegex(RuntimeError, "needs at least 30 GiB.*22.5 GiB.*nothing was downloaded"):
+            self.gpu_run(r, 23034)
+        self.assertIsNone(json.loads(Path(r["manifest"]).read_text())["gpu"]["fallback"])
+        with self.assertRaisesRegex(ValueError, "gpu_fallback"):
+            self.build("film_clips", self.spec(2, gpu_fallback="a10", job_id="film-bad"))
+
+    def test_t4_is_still_refused(self):
+        r = self.build("film_clips", self.spec(2, min_vram_gib=30, job_id="film-fb"))
+        with self.assertRaisesRegex(RuntimeError, "14.6 GiB.*nothing was downloaded"):
+            self.gpu_run(r, 15360 - 400, "Tesla T4")
+        plain = self.build("film_clips", self.spec(2, job_id="film-l4"))     # no A100 wanted: floor is the Wan floor
+        with self.assertRaises(RuntimeError):
+            self.gpu_run(plain, 15360, "Tesla T4")
+
+    def test_other_kinds_default_and_override(self):
+        stills = self.build("stills", {"items": [{"key": "a", "prompt": "a lamp", "seed": 1}], "min_vram_gib": 30})
+        self.assertEqual(json.loads(Path(stills["manifest"]).read_text())["gpu"]["fallback"], "l4")
+        g, printed, _ = self.gpu_run(stills, 23034)
+        self.assertIn("settings: fallback", printed)
+        music = self.build("music", {"items": [{"key": "m", "prompt": "soft piano", "seed": 2, "duration_s": 60}],
+                                     "min_vram_gib": 30})
+        self.assertIsNone(json.loads(Path(music["manifest"]).read_text())["gpu"]["fallback"])
+        with self.assertRaises(RuntimeError):
+            self.gpu_run(music, 23034)
+        l4_music = self.build("music", {"items": [{"key": "m", "prompt": "soft piano", "seed": 2, "duration_s": 60}],
+                                        "min_vram_gib": 30, "gpu_fallback": "l4", "job_id": "music-fb"})
+        self.assertIn("settings: fallback", self.gpu_run(l4_music, 23034)[1])
+
+    def test_resume_notebook_rearms_the_fallback_stop_too(self):
+        r = self.build("film_clips", self.spec(2, min_vram_gib=30, job_id="film-fb"))
+        out = Path(r["notebook"]).with_name("film_clips.resume-1.ipynb")
+        colab_jobs.resume_notebook(Path(r["notebook"]), out, 700, "x-resume-1", ["f01s014-01"], 1500)
+        src = "".join("".join(c["source"]) for c in json.loads(out.read_text())["cells"])
+        self.assertIn("DEADLINE_SECONDS = 700\n", src)
+        self.assertIn("FALLBACK_DEADLINE_SECONDS = 1500\n", src)
 
     def test_film_clips_forecast_rides_the_ledger(self):
         r = self.build("film_clips", self.spec(2))

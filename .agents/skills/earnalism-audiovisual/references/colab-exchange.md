@@ -16,7 +16,8 @@ Wan `reel_clips` jobs are **out of scope**: they keep the Wan batch builder's ow
 ## Owner (one step)
 
 1. Open `jobs/<job_id>/<kind>.ipynb` from the job's Drive folder
-   (`MyDrive/earnalism-audiovisual/<title>/<job_id>/`) in Colab (L4).
+   (`MyDrive/earnalism-audiovisual/<title>/<job_id>/`) in Colab (an A100 if the job's `min_vram_gib` asks for one; otherwise, or when Colab has no A100 and the job
+   has an L4 fallback, an L4 with at least 22 GiB, which the GPU cell checks and logs as `gpu chosen: ...`).
 2. Set `RUN = True` in the first cell, then Runtime → Run all.
 3. When it finishes, tell Claude the CU Colab shows. The last cell prints
    `outputs.tar upload: HTTP 200`; any other status raises an error (the outputs stay in

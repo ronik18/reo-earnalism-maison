@@ -1139,6 +1139,7 @@ def _resume_film_clips(args, rec):
         for name in {i["image"] for i in left if i.get("image")} | set(depth):
             (Path(td) / name).write_bytes(z.read(name))
         sub = {"art_dir": td, "items": left, "min_vram_gib": build.get("min_vram_gib", 0),
+               "gpu_fallback": "l4" if (build.get("gpu") or {}).get("fallback") else "none",
                **({"depth_stills": sorted(depth)} if depth else {}),
                **({"sfx": jj["sfx"]} if jj.get("sfx") and not (folder and (folder / "sfx-licences.json").is_file()) else {})}
         try:
@@ -1159,7 +1160,8 @@ def _resume_film_clips(args, rec):
         raise Stop(f"Budget exceeded: the resume needs {units:.2f} CU: {e}. Nothing was reserved.",
                    "Hold the job and ask the owner; never retry past a cap.", code=3)
     nb = colab_jobs.resume_notebook(job["notebook"], job["notebook"].with_name(f"film_clips.resume-{k}.ipynb"),
-                                    secs, resume_id, [i["key"] for i in left] + sorted(depth))
+                                    budget.gpu_seconds(compute, rates), resume_id, [i["key"] for i in left] + sorted(depth),
+                                    budget.gpu_seconds(compute, rates, compute.get("fallback_gpu")))
     rec.event("job", "resume_reserved", {"job_id": args.resume, "resume_id": resume_id, "units": units,
                                          "seconds": int(secs), "keys": [i["key"] for i in left],
                                          "depth_stills": sorted(depth),

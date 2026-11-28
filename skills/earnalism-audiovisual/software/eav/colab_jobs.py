@@ -18,7 +18,7 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .budget import BudgetExceeded, forecast, forecast_seconds
+from .budget import BudgetExceeded, forecast, forecast_seconds, gpu_seconds
 from .voice import audition_units, validate_directions, voice_units
 
 NARRATION_REPO = "ai4bharat/indic-parler-tts"
@@ -103,6 +103,12 @@ FILM_FPS = 24
 FILM_DIFFUSERS = "diffusers==0.37.0"
 FILM_MIN_VRAM_GIB = 21  # an L4 (22 GB) or larger; the GPU cell stops before any download on less
 FILM_A100_FROM_GIB = 24  # a job needing more than this runs on an A100 (rates units_per_hour_a100)
+# Every GPU job that prefers an A100 carries an L4 fallback (spec "gpu_fallback": "l4" | "none"). An L4 reports
+# 22.5 GiB, so the fallback floor is 22 GiB: the same floor as the door-r3 / fix-r1/r2 jobs that ran on an L4
+# (Wan2.2-TI2V-5B, 1280x704, 121 frames). A T4 (15 GiB) is below it and is always refused.
+L4_MIN_VRAM_GIB = 22
+GPU_FALLBACKS = ("l4", "none")
+GPU_FALLBACK_DEFAULT = {"film_clips": "l4", "stills": "l4"}   # every other kind: "none" unless the spec says "l4"
 FILM_RES = {(1280, 704): "hd", (896, 512): "sd"}  # the shot plan's wan_res values
 # One film_clips job fits one Colab session: the notebook's own hard stop is its forecast, at most 70 minutes
 # (spec builder-check "Film animation jobs"). A longer request is split into several jobs (split_film_spec).
@@ -272,6 +278,8 @@ if not _smi or subprocess.run([_smi, "-L"], capture_output=True).returncode != 0
                        "Change runtime type -> A100 GPU (or L4), Save, Connect, and Run all again")
 print(subprocess.run([_smi, "-L"], capture_output=True, text=True).stdout.strip())
 _min_gib = globals().get("MIN_VRAM_GIB", 0)
+_fb_gib = globals().get("FALLBACK_MIN_VRAM_GIB", 0)   # the L4 fallback's floor (0: the job has no fallback)
+GPU_SETTINGS = "preferred"
 if _min_gib:  # the job's spec min_vram_gib: refuse a smaller GPU before any install or download
     _q = subprocess.run([_smi, "--query-gpu=memory.total", "--format=csv,noheader,nounits"],
                         capture_output=True, text=True)
@@ -281,10 +289,21 @@ if _min_gib:  # the job's spec min_vram_gib: refuse a smaller GPU before any ins
         raise RuntimeError("could not read the GPU memory from nvidia-smi (" + repr(_q.stdout)
                            + "); this job needs at least %d GiB" % _min_gib) from None
     print("GPU memory %.1f GiB (this job needs at least %d GiB)" % (_gib, _min_gib))
-    if _gib < _min_gib:
-        raise RuntimeError("This job needs at least %d GiB of GPU memory and this GPU has %.1f GiB: it "
+    if _gib < _min_gib and _fb_gib and _gib >= _fb_gib:
+        # the L4 fallback: the same model and settings at the L4's own measured pace, and its own hard stop
+        GPU_SETTINGS = "fallback"
+        DEADLINE_SECONDS = globals().get("FALLBACK_DEADLINE_SECONDS") or DEADLINE_SECONDS
+        if globals().get("FALLBACK_CLIP_S"):
+            CLIP_S = FALLBACK_CLIP_S
+    elif _gib < _min_gib:
+        _need = ("at least %d GiB of GPU memory (an L4 fallback needs %d GiB)" % (_min_gib, _fb_gib)
+                 if _fb_gib else "at least %d GiB of GPU memory" % _min_gib)
+        raise RuntimeError("This job needs " + _need + " and this GPU has %.1f GiB: it "
                            "needs an A100 or larger: Runtime -> Change runtime type -> A100, Save, "
-                           "Connect, and Run all again (nothing was downloaded)" % (_min_gib, _gib))
+                           "Connect, and Run all again (nothing was downloaded)" % _gib)
+    import re as _re
+    _m = _re.search(r"GPU \\d+: ([^(\\n]+)", subprocess.run([_smi, "-L"], capture_output=True, text=True).stdout)
+    print("gpu chosen: %s (%.1f GiB) settings: %s" % (_m.group(1).strip() if _m else "unknown", _gib, GPU_SETTINGS))
 '''
 
 
@@ -468,6 +487,40 @@ def min_vram_gib(spec: dict) -> int:
     return v
 
 
+def gpu_fallback(kind: str, spec: dict) -> str:
+    """The job's optional top-level gpu_fallback: "l4" runs a job that prefers an A100 on an L4 (22 GiB) with the
+    L4's own settings and pace when no A100 is attached; "none" keeps the hard stop. Default "l4" for film_clips
+    and stills (the model runs unchanged in 22 GiB: Wan 2.2 TI2V-5B offloaded, FLUX int8) and "none" for the rest."""
+    v = spec.get("gpu_fallback", GPU_FALLBACK_DEFAULT.get(kind, "none"))
+    if v not in GPU_FALLBACKS:
+        raise ValueError(f"gpu_fallback must be one of {', '.join(GPU_FALLBACKS)}, not {v!r}")
+    if kind == "reel_clips" and "gpu_fallback" in spec:
+        raise ValueError("gpu_fallback applies to the Colab notebook jobs; reel_clips runs on the Wan "
+                         "worker's own GPU profile")
+    return v
+
+
+def gpu_plan(kind: str, spec: dict, min_vram: int, compute: dict, rates: dict) -> dict:
+    """The GPU the job prefers, its L4 fallback and the settings that fallback uses. Only a job that prefers an
+    A100 (min_vram_gib above 24) has a fallback; the forecast reserves the slower of the two runs."""
+    preferred = "a100" if min_vram > FILM_A100_FROM_GIB else "l4"
+    fallback = "l4" if preferred == "a100" and gpu_fallback(kind, spec) == "l4" else None
+    out = {"preferred": preferred, "fallback": fallback, "l4_settings": None,
+           "deadline_seconds": int(gpu_seconds(compute, rates, preferred))}
+    if fallback:
+        settings = {"min_vram_gib": L4_MIN_VRAM_GIB,
+                    "deadline_seconds": int(gpu_seconds(compute, rates, "l4"))}
+        if kind == "film_clips":    # the pilots' L4 settings: the same model, size and frames as the A100 run
+            settings.update(model=FILM_REPO, width=1280, height=704, frames=FILM_FRAMES,
+                            clip_s={"hd": rates[kind]["clip_s_hd"], "sd": rates[kind]["clip_s_sd"]})
+        elif kind == "stills":
+            settings.update(transformer="int8")
+        elif kind == "edit":
+            settings.update(transformer="nf4")
+        out["l4_settings"] = settings
+    return out
+
+
 def _template_cells(kind, template: Path) -> list:
     """The job's own cells: a stills template carries its gate cell after the stills, split at the marker
     (the gate's licence allowlist and anchor threshold are baked in from this module)."""
@@ -482,7 +535,7 @@ def _template_cells(kind, template: Path) -> list:
 
 
 def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, deadline_s,
-              min_vram=0, clip_s=None, sfx=False) -> bytes:
+              min_vram=0, clip_s=None, sfx=False, fallback=None) -> bytes:
     retouch, edit, film = kind == "retouch", kind == "edit", kind == "film_clips"
     config = (_GUARD +
               f"import pathlib\nJOB_ID = {job_id!r}\nTITLE = {title!r}\nKIND = {kind!r}\n"
@@ -493,7 +546,12 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
               f"DEADLINE_SECONDS = {int(deadline_s)}\nMANIFEST_RESERVE_S = {MANIFEST_RESERVE_S}\n"
               f"PACKAGES = {PACKAGES[kind]!r}\nEXCHANGE_SCHEMA = {EXCHANGE_SCHEMA!r}\n"
               f"# The GPU cell stops before any download below this much GPU memory (0: any GPU)\n"
-              f"MIN_VRAM_GIB = {int(min_vram)}\n")
+              f"MIN_VRAM_GIB = {int(min_vram)}\n"
+              f"# L4 fallback (0: none): on a GPU between this and MIN_VRAM_GIB the GPU cell switches to the\n"
+              f"# L4 settings below and their own hard stop, and prints which settings it chose\n"
+              f"FALLBACK_MIN_VRAM_GIB = {int((fallback or {}).get('min_vram_gib', 0))}\n"
+              f"FALLBACK_DEADLINE_SECONDS = {int((fallback or {}).get('deadline_seconds', deadline_s))}\n"
+              f"FALLBACK_CLIP_S = {(fallback or {}).get('clip_s')!r}\n")
     if retouch:
         config += (f"MASK_REPO = {MASK_REPO!r}\nLICENCE_ALLOWLIST = {LICENCE_ALLOWLIST!r}\n"
                    f"LICENCE_REPOS = (MODEL_REPO, MASK_REPO)\n"
@@ -520,6 +578,11 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
              f"{int(deadline_s)} s (the reserved forecast) from the clock cell. No item starts after "
              f"it and the runtime is unassigned at it; a stopped run's manifest says INCOMPLETE and "
              f"cannot be imported.\n")
+    if fallback:
+        intro += (f"\n**L4 fallback:** this job prefers an A100 (at least {int(min_vram)} GiB). On an L4 "
+                  f"(at least {fallback['min_vram_gib']} GiB) the GPU cell runs the L4 settings instead and the hard "
+                  f"stop becomes {int(fallback['deadline_seconds'])} s; both runs are inside the reservation. "
+                  f"A smaller GPU is refused before any download.\n")
     # The generation cell may call setup that sets OUT_DIR; the verify cell sets JOB/OUT_DIR.
     parts = [("markdown", intro), ("code", "RUN = False"), ("code", config), ("code", _GPU), ("code", _ACCESS),
              *([("code", _LICENCE)] if retouch or edit or film else []),
@@ -632,6 +695,8 @@ def derive_compute(kind: str, spec: dict, rates: dict, items: int) -> dict:
         shapes = [FILM_RES[(c["width"], c["height"])] for c in items_]
         compute.update(hd=shapes.count("hd"), sd=shapes.count("sd"),
                        gpu="a100" if film_min_vram(spec) > FILM_A100_FROM_GIB else "l4")
+        if compute["gpu"] == "a100" and gpu_fallback(kind, spec) == "l4":
+            compute["fallback_gpu"] = "l4"   # the forecast reserves the slower of the two runs
         images = len({i["image"] for i in items_ if i["image"]} | set(film_depth_stills(spec))) + len(items_)
         compute["depth_s"] = (rate.get("depth_setup_s", DEPTH_SETUP_S)    # C1: the depth maps are work too
                               + rate.get("depth_s_per_image", DEPTH_S_PER_IMAGE) * images)
@@ -1166,7 +1231,7 @@ def split_film_spec(spec: dict, rates: dict) -> list:
         ch = [i for c in fam for i in c]
         if secs(part([ch], not out and not cur)) > FILM_SESSION_S:
             raise ValueError(f"the take(s) from {ch[0]['key']!r} ({len(ch)} clip(s)) alone need more than one "
-                             f"Colab session ({FILM_SESSION_S} s): use the A100 (min_vram_gib 30) or 896x512")
+                             f"Colab session ({FILM_SESSION_S} s): use the A100 (min_vram_gib 30, \"gpu_fallback\": \"none\") or 896x512")
         if cur and secs(part(cur + [ch], not out)) > FILM_SESSION_S:
             out.append(part(cur, not out))
             cur = []
@@ -1385,6 +1450,7 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
     min_vram = min_vram_gib(spec)
     if kind == "film_clips":
         min_vram = film_min_vram(spec)
+    gpu_fallback(kind, spec)     # validate the field before anything is reserved
     if kind == "reel_clips" and min_vram:
         raise ValueError("min_vram_gib applies to the Colab notebook jobs; reel_clips runs on the Wan "
                          "worker's own GPU profile")
@@ -1398,7 +1464,8 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
         raise ValueError(f"this film_clips job needs about {forecast_seconds(plan['compute'], rates):.0f} s, over one "
                          f"Colab session ({FILM_SESSION_S} s, the notebook's hard stop): split it "
                          "(split_film_spec; `job film_clips` splits a scene's spec itself)")
-    units = forecast(plan["compute"], rates)
+    units = forecast(plan["compute"], rates)    # the slower of the preferred and the fallback run
+    gpu = None if kind == "reel_clips" else gpu_plan(kind, spec, min_vram, plan["compute"], rates)
 
     edition_id = (record.data.get("source") or {}).get("edition_id")
     root = Path(os.path.relpath(record.root.resolve(), ledger.path.parent.resolve())).as_posix()
@@ -1410,7 +1477,7 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
             result = _write_reel(job, spec, job_dir)
         else:
             result = _write_notebook_bundle(kind, plan, job_id, title, job_dir,
-                                            forecast_seconds(plan["compute"], rates), min_vram)
+                                            gpu["deadline_seconds"], min_vram, gpu)
     except BaseException:
         shutil.rmtree(job_dir, ignore_errors=True)
         try:
@@ -1431,15 +1498,19 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
             "forecast_units": units}
 
 
-def resume_notebook(notebook: Path, out: Path, deadline_s: float, resume_id: str, keys: list) -> Path:
+def resume_notebook(notebook: Path, out: Path, deadline_s: float, resume_id: str, keys: list,
+                    fallback_deadline_s: float = None) -> Path:
     """A copy of a film_clips notebook for a resumed session of the SAME job (same job id, inputs.zip and Drive
-    folder, so done.json skips the finished clips): only its hard stop is re-armed, at `deadline_s`, the seconds the
-    resume ledger entry `resume_id` reserved for the remaining `keys`."""
+    folder, so done.json skips the finished clips): only its hard stops are re-armed, at `deadline_s` (and, for a
+    notebook with an L4 fallback, `fallback_deadline_s`), the seconds the resume ledger entry `resume_id` reserved
+    for the remaining `keys`."""
     nb = json.loads(Path(notebook).read_text(encoding="utf-8"))
     hit = 0
     for cell in nb["cells"]:
         src = "".join(cell["source"]) if isinstance(cell["source"], list) else cell["source"]
         new = re.sub(r"^DEADLINE_SECONDS = \d+$", f"DEADLINE_SECONDS = {int(deadline_s)}", src, flags=re.M)
+        new = re.sub(r"^FALLBACK_DEADLINE_SECONDS = \d+$", "FALLBACK_DEADLINE_SECONDS = "
+                     f"{int(deadline_s if fallback_deadline_s is None else fallback_deadline_s)}", new, flags=re.M)
         if cell["cell_type"] == "markdown" and "**Hard stop:**" in new:
             new = re.sub(r"\*\*Hard stop:\*\* \d+ s", f"**Hard stop:** {int(deadline_s)} s", new)
             new += (f"\n**Resumed session `{resume_id}`:** run this notebook only after the first session stopped; the "
@@ -1453,7 +1524,7 @@ def resume_notebook(notebook: Path, out: Path, deadline_s: float, resume_id: str
 
 
 def _write_notebook_bundle(kind, plan, job_id, title, job_dir: Path, deadline_s: float,
-                           min_vram: int = 0) -> dict:
+                           min_vram: int = 0, gpu: dict = None) -> dict:
     job_json = {"schema": JOB_SCHEMA, "kind": kind, "job_id": job_id, "title": title,
                 "model": plan["repo"], **plan["payload"]}
     archive = _zip_bytes({"job.json": (json.dumps(job_json, indent=2, sort_keys=True)
@@ -1461,7 +1532,7 @@ def _write_notebook_bundle(kind, plan, job_id, title, job_dir: Path, deadline_s:
     zip_sha = hashlib.sha256(archive).hexdigest()
     nb = _notebook(kind, job_id, title, zip_sha, plan["repo"], plan["revision"],
                    plan["steps"], _TEMPLATES / f"{kind}_cell.py.txt", deadline_s, min_vram, plan.get("clip_s"),
-                   sfx=bool(plan["payload"].get("sfx")))
+                   sfx=bool(plan["payload"].get("sfx")), fallback=(gpu or {}).get("l4_settings"))
     manifest = {"schema": "earnalism.audiovisual-build.v1", "job_id": job_id, "kind": kind,
                 "title": title, "inputs_sha256": zip_sha,
                 "notebook_sha256": hashlib.sha256(nb).hexdigest(),
@@ -1469,6 +1540,9 @@ def _write_notebook_bundle(kind, plan, job_id, title, job_dir: Path, deadline_s:
                 "drive_dir": f"{DRIVE_ROOT}/{title}/{job_id}",
                 "deadline_seconds": int(deadline_s), "min_vram_gib": min_vram,
                 "authority_created": False}
+    if gpu:
+        manifest["gpu"] = {"preferred": gpu["preferred"], "fallback": gpu["fallback"],
+                           "l4_settings": gpu["l4_settings"]}
     if "generation" in plan["payload"]:
         manifest["generation"] = plan["payload"]["generation"]
     if "mask_repo" in plan:
