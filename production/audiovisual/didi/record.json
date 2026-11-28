@@ -11346,6 +11346,33 @@
       },
       "path": "narration/narration-953c72e0/f01s035-005.wav",
       "sha256": "afd0af06702e4ed97e1de3bd257dcc053a30b523e28536a85432f1da65bc8b8d"
+    },
+    {
+      "bytes": 32037,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.6829338888888888,
+        "inputs_zip": "jobs/narration-953c72e0-u1/inputs.zip",
+        "job_id": "narration-953c72e0-u1",
+        "job_kind": "narration",
+        "manifest": "jobs/narration-953c72e0-u1/build-manifest.json",
+        "month": "2026-11",
+        "redo": {
+          "source_job_id": "narration-953c72e0",
+          "unit_keys": [
+            "f01s010-001",
+            "f01s018-002",
+            "f01s019-003",
+            "f01s019-006",
+            "f01s020-002",
+            "f01s029-005",
+            "f01s032-003",
+            "f01s034-002"
+          ]
+        }
+      },
+      "path": "jobs/narration-953c72e0-u1/narration.ipynb",
+      "sha256": "cf15995f917e75d66ec8b43ab86a1b8157c4cb55eea46d32888acb00ec648386"
     }
   ],
   "created_at": "2026-11-26T03:54:08.681733+00:00",
@@ -12077,6 +12104,52 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-11-28T18:19:39.666582+00:00",
+      "detail": {
+        "forecast_units": 0.6829338888888888,
+        "job_id": "narration-953c72e0-u1",
+        "kind": "narration",
+        "redo": {
+          "source_job_id": "narration-953c72e0",
+          "unit_keys": [
+            "f01s010-001",
+            "f01s018-002",
+            "f01s019-003",
+            "f01s019-006",
+            "f01s020-002",
+            "f01s029-005",
+            "f01s032-003",
+            "f01s034-002"
+          ]
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-28T18:19:39.678253+00:00",
+      "detail": {
+        "job_id": "narration-953c72e0-u1",
+        "kind": "narration",
+        "redo": {
+          "source_job_id": "narration-953c72e0",
+          "unit_keys": [
+            "f01s010-001",
+            "f01s018-002",
+            "f01s019-003",
+            "f01s019-006",
+            "f01s020-002",
+            "f01s029-005",
+            "f01s032-003",
+            "f01s034-002"
+          ]
+        },
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",

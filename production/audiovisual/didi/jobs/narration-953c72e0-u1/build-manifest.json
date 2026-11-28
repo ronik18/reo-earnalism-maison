@@ -1,0 +1,31 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 1267,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/didi/narration-953c72e0-u1",
+  "generation": {
+    "temperature": 0.91
+  },
+  "inputs_sha256": "f350cf7b02e75a66427fe6d854403783b5f98050c54c62257bc0a98c1359b508",
+  "job_id": "narration-953c72e0-u1",
+  "kind": "narration",
+  "model": {
+    "repo": "ai4bharat/indic-parler-tts",
+    "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+  },
+  "notebook_sha256": "cf15995f917e75d66ec8b43ab86a1b8157c4cb55eea46d32888acb00ec648386",
+  "redo": {
+    "source_job_id": "narration-953c72e0",
+    "unit_keys": [
+      "f01s010-001",
+      "f01s018-002",
+      "f01s019-003",
+      "f01s019-006",
+      "f01s020-002",
+      "f01s029-005",
+      "f01s032-003",
+      "f01s034-002"
+    ]
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "didi"
+}
