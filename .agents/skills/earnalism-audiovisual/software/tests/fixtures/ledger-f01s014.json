@@ -1,0 +1,84 @@
+[
+ {
+  "job_id": "stills-f01s014-scene-r1",
+  "title": "bicharak",
+  "month": "2026-11",
+  "units": 0.4,
+  "state": "settled"
+ },
+ {
+  "job_id": "clips-f01s014-door-r2",
+  "title": "bicharak",
+  "month": "2026-11",
+  "units": 0.0,
+  "state": "settled"
+ },
+ {
+  "job_id": "clips-f01s014-door-r3",
+  "title": "bicharak",
+  "month": "2026-11",
+  "units": 1.6,
+  "state": "settled"
+ },
+ {
+  "job_id": "stills-f01s014-fix-r1",
+  "title": "bicharak",
+  "month": "2026-11",
+  "units": 0.4,
+  "state": "settled"
+ },
+ {
+  "job_id": "clips-f01s014-fix-r1",
+  "title": "bicharak",
+  "month": "2026-11",
+  "units": 0.4,
+  "state": "settled",
+  "forecast_units": 0.4
+ },
+ {
+  "job_id": "stills-f01s014-fix-r2",
+  "title": "bicharak",
+  "month": "2026-11",
+  "units": 0.23,
+  "state": "settled"
+ },
+ {
+  "job_id": "stills-f01s014-fix-r3",
+  "title": "bicharak",
+  "month": "2026-11",
+  "units": 0.19,
+  "state": "settled"
+ },
+ {
+  "job_id": "clips-f01s014-fix-r2",
+  "title": "bicharak",
+  "month": "2026-11",
+  "units": 3.43,
+  "state": "settled",
+  "forecast_units": 2.13
+ },
+ {
+  "job_id": "clips-f01s014-door-r3-resume-1",
+  "title": "bicharak",
+  "month": "2026-11",
+  "units": 0,
+  "state": "settled",
+  "resume_of": "clips-f01s014-door-r3",
+  "forecast_units": 0.9
+ },
+ {
+  "job_id": "clips-f01s014-fix-r3",
+  "title": "bicharak",
+  "month": "2026-11",
+  "units": 1.0,
+  "state": "reserved",
+  "forecast_units": 1.0
+ },
+ {
+  "job_id": "stills-other-f02s003",
+  "title": "other-title",
+  "month": "2026-11",
+  "units": 9,
+  "state": "settled"
+ }
+]

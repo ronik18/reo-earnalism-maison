@@ -204,6 +204,18 @@ class SkillFileTests(unittest.TestCase):
         self.assertIn("earnalism-video", row4)
         self.assertRegex(self._ref("model-licences.md"), r"MediaPipe.{0,80}declared")
 
+    def test_runbook_names_only_real_commands(self):
+        from eav import cli
+        text = (SKILL / "references" / "new-title-runbook.md").read_text(encoding="utf-8")
+        used = set(re.findall(r"python3 -m eav\.cli ([a-z][a-z-]*)", text))
+        self.assertTrue(used)
+        self.assertLessEqual(used, set(cli.COMMANDS), used - set(cli.COMMANDS))
+        for must in ("lookbook-check", "plan-shots", "cost-report", "film", "qc", "adopt", "import"):
+            self.assertIn(must, used, must)
+        self.assertIn("references/new-title-runbook.md", self.text)
+        self.assertRegex(text, r"(?i)estimate")
+        self.assertIn("বিচারক scene 14", text)
+
     def test_minute_anomaly_checklist_and_face_gate_documented(self):
         """Owner request 28 Nov 2026: the operator goes through a minute anomaly checklist before sending any cut,
         on the face close-up sheet the face gate draws."""

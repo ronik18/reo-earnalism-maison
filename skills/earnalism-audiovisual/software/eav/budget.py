@@ -10,6 +10,7 @@ The ledger assumes one writer process at a time.
 import json
 import math
 import os
+import re
 import tempfile
 from pathlib import Path
 
@@ -232,7 +233,7 @@ class Ledger:
         if self._sum(entries, None, month) + units > MONTH_CAP:
             raise BudgetExceeded(f"month cap {MONTH_CAP:g} units exceeded for {month}")
         entry = {"job_id": job_id, "title": title, "month": month, "units": units,
-                 "state": "reserved"}
+                 "state": "reserved", "forecast_units": units}   # settle overwrites units; the forecast stays
         if edition_id is not None:
             entry.update(edition_id=edition_id, root=root)
         if resume_of is not None:
@@ -270,3 +271,57 @@ class Ledger:
             e["units"], e["state"] = 0, "settled"
         entry["units"], entry["state"] = actual_units, "settled"
         self._save(entries)
+
+
+_SCENE = re.compile(r"f\d+s\d+")
+_RERUN = re.compile(r"-r\d+(?:-|$)")
+
+
+def _kind(job_id: str, title: str) -> str:
+    """The job kind a ledger id starts with (stills-, clips-, motion-, narration-, music-, ...), after the
+    title slug when the id begins with it."""
+    parts = job_id.split("-")
+    return parts[1] if parts[0] == title and len(parts) > 1 else parts[0]
+
+
+def cost_summary(entries: list, title: str) -> dict:
+    """What `title` actually spent, from SETTLED reservations only (a reserved entry is not a cost yet and a
+    forecast is never summed as one). Per job kind: jobs, settled_cu, forecast_cu (the reserved units of those
+    jobs that recorded one: reserve keeps `forecast_units`, settle leaves it; an older entry has none and is
+    counted in `no_forecast`), overrun_cu (settled above forecast, summed), reruns (ids carrying -rN), zero_cost
+    (settled at 0: never ran, or retired). A resume reservation (`resume_of`) is not a job: its units add to the
+    kind of the job it resumes and it is counted in `resumes`. Per scene (the fNNsNNN in the id): settled_cu."""
+    kinds, scenes = {}, {}
+    open_n = 0
+    for e in entries:
+        if e.get("title") != title:
+            continue
+        if e["state"] != "settled":
+            open_n += 1
+            continue
+        jid = e["job_id"]
+        k = kinds.setdefault(_kind(e.get("resume_of") or jid, title),
+                             {"jobs": 0, "settled_cu": 0.0, "forecast_cu": 0.0, "overrun_cu": 0.0,
+                              "reruns": 0, "zero_cost": 0, "resumes": 0, "no_forecast": 0})
+        units = float(e["units"])
+        k["settled_cu"] += units
+        if e.get("resume_of"):
+            k["resumes"] += 1
+        else:
+            k["jobs"] += 1
+            k["reruns"] += bool(_RERUN.search(jid))
+            k["zero_cost"] += units == 0
+            if e.get("forecast_units") is None:
+                k["no_forecast"] += 1
+            else:
+                k["forecast_cu"] += float(e["forecast_units"])
+                k["overrun_cu"] += max(0.0, units - float(e["forecast_units"]))
+        m = _SCENE.search(jid)
+        if m:
+            scenes[m.group()] = scenes.get(m.group(), 0.0) + units
+    for k in kinds.values():
+        for f in ("settled_cu", "forecast_cu", "overrun_cu"):
+            k[f] = round(k[f], 4)
+    return {"title": title, "kinds": dict(sorted(kinds.items())), "open_reservations": open_n,
+            "settled_total_cu": round(sum(k["settled_cu"] for k in kinds.values()), 4),
+            "scenes": [{"scene": s, "settled_cu": round(v, 4)} for s, v in sorted(scenes.items())]}

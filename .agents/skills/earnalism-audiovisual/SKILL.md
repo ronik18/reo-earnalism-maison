@@ -31,7 +31,7 @@ Commands: `init`, `plan`, `scene-timing`, `plan-shots`, `job` (kinds incl. `stil
 `music`), `exchange-stage`, `exchange-collect`, `import`, `import-take` (`--accept PID=reason`, `--no-retime` for an
 already-retimed take), `split-passages`, `pick`, `adopt` (already-imported media bound to a scene's approved shots,
 verified by sha256, 0 CU), `supersede` (never ran), `close` (ran, not imported: settles the actual CU), `glide`, `retime`, `voicecheck`,
-`motiongate`, `facegate`, `lookbook-check`, `cue`, `film`, `reel`, `qc`, `status` (`--scene <ID>`: one scene's route; `film --shots --scene`),
+`motiongate`, `facegate`, `lookbook-check`, `cost-report` (`--ledger L --title T [--scenes N]`: settled CU per job kind and scene, and an estimate), `cue`, `film`, `reel`, `qc`, `status` (`--scene <ID>`: one scene's route; `film --shots --scene`),
 `bundle-audio` (`--profile audiobook|film`), `bundle-film`, plus the older `hold`, `touchup`, `clip-touchup`
 (usage in `eav/cli.py`; `--help`). Exit codes: 0 ok, 2 stop, 3 budget exceeded, 4 import held,
 5 QC failure. A non-zero exit is a decision, not a glitch: never re-run it with edited
@@ -94,7 +94,7 @@ prompt (the positive-only rule does not apply) → `<key>--cN.png` at the source
 Recipes: [film](references/film-recipe.md), [house visual style](references/visual-style.md), [reels](references/reel-recipe.md),
 [voice](references/earnalism-voice.md), [free stack](references/free-stack.md),
 [budget](references/compute-budget.md), [record](references/production-record.md),
-[publishing](references/publishing.md), [Colab R2 exchange](references/colab-exchange.md). Pressure scenarios this skill must pass:
+[publishing](references/publishing.md), [Colab R2 exchange](references/colab-exchange.md), [new-title runbook](references/new-title-runbook.md). Pressure scenarios this skill must pass:
 [references/pressure-tests.md](references/pressure-tests.md).
 
 ## Minute anomaly review (before any cut is sent)

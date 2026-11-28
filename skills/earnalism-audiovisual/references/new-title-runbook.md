@@ -1,0 +1,43 @@
+# New-title runbook (one page)
+
+For a new book, in order. Each step names the command, the owner gate, and where compute is reserved.
+`python3 -m eav.cli <command> --help` is the authority on flags; `Next:` after every command is the only next step.
+Reserve means the job's forecast goes on the ledger when `job` builds it, before anything runs; `import` (or
+`exchange-collect --units`) settles it at the CU Colab shows. Caps: the title's lifetime cap in `title-caps.json`
+(60 CU unless the owner sets another number; বিচারক is 100), 100 CU per month across titles.
+
+## Read and Listen (platform import), then Watch
+
+| # | Step | Command | Owner gate | Compute |
+|---|---|---|---|---|
+| 1 | Cleared text from Maison | server: `python manage.py export_audiovisual_source <slug> --out src.json`, then `python3 -m eav.cli init src.json --root R --slug S` | none cleared, no work (`init` refuses) | 0 |
+| 2 | Scenes | `python3 -m eav.cli plan --root R` | none | 0 |
+| 3 | Narration, per scene | `python3 -m eav.cli split-passages --root R --out O film-01`, then `python3 -m eav.cli import-take --root R --scripts S --audio A ...` (ElevenLabs credits, not CU) | owner picks the voice; 3 failed takes of a passage go to the owner | 0 CU |
+| 4 | Scene timing and paper edit | `python3 -m eav.cli scene-timing --root R --film film-01 --scene <id>`, then `python3 -m eav.cli plan-shots --root R --film film-01 --scene <id>` | `plan-shots --approve --by --reviewer`: Claude plus an independent reviewer, before any generation | 0 |
+| 5 | Period check of the world bible | `python3 -m eav.cli lookbook-check --root R` (exit 1 on a period-wrong term; fix the bible first) | a held term needs the owner's reason in `picks/gate-overrides.json` | 0 |
+| 6 | Stills (3 candidates per shot) | `python3 -m eav.cli job stills --root R --rates rates.json --film 1 --spec stills.json` -> Colab -> `python3 -m eav.cli import` -> `python3 -m eav.cli pick` | owner runs Colab (`RUN = True`); a reviewer checks every candidate at full size | **reserved at `job stills`** (A100 jobs carry an L4 fallback and reserve the dearer run) |
+| 7 | Picks into the scene | `python3 -m eav.cli adopt --root R --spec adopt.json --scene <id>` | the owner's picks | 0 |
+| 8 | Wan shots and depth maps | `python3 -m eav.cli job film_clips ...` -> Colab -> `import` (motion gate); a cut-short job: `job film_clips --resume <job_id> --from <download>` | owner runs Colab; re-running a finished job is refused, build a new job | **reserved at `job film_clips`**; a resume reserves its rest |
+| 9 | Sound effects (optional) | `python3 -m eav.cli job sfx ...` (CPU only) | refused until `rates.json` has a sourced `units_per_hour_cpu`, which is pending from the owner | reserved at `job sfx` once the rate exists |
+| 10 | Music and cue | `python3 -m eav.cli job music ...` -> `import` -> `python3 -m eav.cli cue --root R --scene <id> --stems <music job> --pick --tonic D` | owner runs Colab | reserved at `job music` |
+| 11 | Scene film | `python3 -m eav.cli film --root R --shots --scene <id> --logo L --end-card E --title T --author A` | none | 0 |
+| 12 | Checks | `python3 -m eav.cli qc --root R` (includes the `faces` gate and `qc/<scene>-faces.jpg`) | the minute anomaly review in `SKILL.md`; owner review of the first package | 0 |
+| 13 | Audio to Maison | `python3 -m eav.cli bundle-audio --root R --out B`, then `attach_audiovisual_audio stage` | owner approves the clearance evidence; publish only when told and where told | 0 |
+
+Fixing a defect costs a re-run. A fix job is a new job (`-r2`, `-r3`) and settles on its own figure.
+
+## What it costs: an estimate, from one scene of বিচারক
+
+Measure your own figures with `python3 -m eav.cli cost-report --ledger <ledger> --title <slug> [--scenes N]`. It sums
+settled reservations only (a reserved entry, or a forecast, is not a cost) and prints `N x` the median settled cost per
+scene, labelled with how many scenes it rests on.
+
+**These numbers are estimates drawn from বিচারক scene 14 (f01s014), a single scene; they are not a quote for a new
+title.** Settled CU of that scene on the 2026-11 ledger: stills 2.85 (9 jobs, 4 re-runs), final Wan clips 5.43
+(4 jobs, all re-runs, one settled at 0 because it never ran), music 0.39, and 12.05 for six earlier motion pilots
+(`motion-pilot*`) before the clip route settled: 20.72 CU in all. Without the pilots the scene is about 8.7 CU.
+A re-run keeps its settled figure: `clips-f01s014-fix-r2` settled at 3.43 CU against a 2.13 CU forecast (the
+forecast of a later job is kept on the ledger as `forecast_units`; older entries have none, shown `n/a`).
+Two pilot reservations (2.9 CU each) are still open and are not counted. Narration is ElevenLabs credits (within
+the plan, never CU), so it is outside this table. N scenes x 20.72 CU is therefore an upper estimate; plan on the
+caps, and let each job's own forecast decide.

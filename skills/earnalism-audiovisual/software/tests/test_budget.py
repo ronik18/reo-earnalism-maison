@@ -1,9 +1,14 @@
+import contextlib
+import io
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from eav.budget import BudgetExceeded, Ledger, title_cap, fit_reel_job, forecast, forecast_seconds
+from eav import cli
+from eav.budget import BudgetExceeded, Ledger, cost_summary, title_cap, fit_reel_job, forecast, forecast_seconds
+
+FIXTURE = Path(__file__).parent / "fixtures" / "ledger-f01s014.json"   # scene 14 entries copied from the live ledger
 
 RATES = {"reel": {"s_per_step": 1.0, "units_per_hour": 10.0}}
 
@@ -171,3 +176,47 @@ def test_settle_refuses_an_overrun_past_the_caps_and_settles_resumes_with_their_
     rows = {e["job_id"]: e for e in led._load()}
     assert (rows["job2"]["units"], rows["job2-resume-1"]["units"], rows["job2-resume-1"]["state"]) == (2.4, 0, "settled")
     assert led.spent("t", None) == 55.0 + 2.0 + 2.4
+
+
+class CostSummaryTests(unittest.TestCase):
+    def setUp(self):
+        self.entries = json.loads(FIXTURE.read_text(encoding="utf-8"))
+
+    def test_cost_summary_counts_settled_reruns_and_zero_cost_retirements(self):
+        out = cost_summary(self.entries, "bicharak")
+        clips = out["kinds"]["clips"]
+        # door-r2 settled at 0 (never ran), door-r3 resumed once, fix-r1 on forecast, fix-r2 3.43 against 2.13
+        self.assertEqual((clips["jobs"], clips["zero_cost"], clips["resumes"], clips["reruns"]), (4, 1, 1, 4))
+        self.assertAlmostEqual(clips["settled_cu"], 0 + 1.6 + 0.4 + 3.43)
+        self.assertAlmostEqual(clips["forecast_cu"], 0.4 + 2.13)
+        self.assertAlmostEqual(clips["overrun_cu"], 3.43 - 2.13)
+        self.assertEqual(clips["no_forecast"], 2)   # the two entries that predate the recorded forecast
+        # the re-run keeps its settled figure, never its forecast; the open reservation and the other title are out
+        self.assertEqual(out["open_reservations"], 1)
+        self.assertEqual(out["scenes"], [{"scene": "f01s014", "settled_cu": 6.65}])
+        self.assertNotIn("other-title", json.dumps(out))
+        self.assertAlmostEqual(out["settled_total_cu"], 6.65)
+
+    def test_reserve_keeps_its_forecast_through_settle(self):
+        with tempfile.TemporaryDirectory() as t:
+            led = Ledger(Path(t) / "l.json")
+            led.reserve("a", "2026-11", 2.0, "clips-f01s001-r1")
+            led.settle("clips-f01s001-r1", 1.5)
+            e = led._load()[0]
+            self.assertEqual((e["units"], e["forecast_units"]), (1.5, 2.0))
+
+    def test_cost_report_estimate_says_how_many_scenes_it_rests_on(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = cli.main(["cost-report", "--ledger", str(FIXTURE), "--title", "bicharak", "--scenes", "10"])
+        text = out.getvalue()
+        self.assertEqual(code, 0)
+        self.assertIn("Estimate for 10 scene(s): 10 x 6.65 CU", text)
+        self.assertIn("based on 1 scene(s) (f01s014)", text)
+        self.assertIn("An estimate, not a forecast", text)
+
+    def test_cost_report_stops_on_a_title_with_nothing_settled(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = cli.main(["cost-report", "--ledger", str(FIXTURE), "--title", "nobody"])
+        self.assertEqual(code, 2)

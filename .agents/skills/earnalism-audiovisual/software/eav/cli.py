@@ -162,6 +162,7 @@ import json
 import os
 import re
 import shutil
+import statistics
 import subprocess
 import sys
 import tempfile
@@ -4175,6 +4176,39 @@ def cmd_lookbook_check(args):
     return 0
 
 
+def cmd_cost_report(args):
+    """What a title's SETTLED ledger entries cost per job kind and per scene, and an estimate for a new title:
+    N scenes times the median settled cost per scene, labelled with how many scenes it rests on. Read-only."""
+    path = Path(args.ledger)
+    if not path.is_file():
+        raise Stop(f"ledger {path} does not exist", "Pass --ledger <allowance-ledger.json>")
+    summary = budget.cost_summary(json.loads(path.read_text(encoding="utf-8")), args.title)
+    if not summary["kinds"]:
+        raise Stop(f"no settled entries for title {args.title!r} in {path}", "Check --title against the ledger's slug")
+    print(f"Settled cost of {args.title} (reserved, unsettled entries are not counted: {summary['open_reservations']} open)")
+    print(f"{'kind':<12}{'jobs':>5}{'settled CU':>12}{'forecast CU':>13}{'overrun CU':>12}{'reruns':>8}{'zero-cost':>10}")
+    for kind, k in summary["kinds"].items():
+        note = f"  ({k['no_forecast']} of {k['jobs']} without a recorded forecast)" if k["no_forecast"] else ""
+        none = k["no_forecast"] == k["jobs"]   # nothing recorded: n/a, never a 0.00 that reads as "on forecast"
+        fc, ov = ("n/a", "n/a") if none else (f"{k['forecast_cu']:.2f}", f"{k['overrun_cu']:.2f}")
+        print(f"{kind:<12}{k['jobs']:>5}{k['settled_cu']:>12.2f}{fc:>13}{ov:>12}"
+              f"{k['reruns']:>8}{k['zero_cost']:>10}{note}")
+    print(f"{'total':<12}{sum(k['jobs'] for k in summary['kinds'].values()):>5}{summary['settled_total_cu']:>12.2f}")
+    costs = [x["settled_cu"] for x in summary["scenes"]]
+    print("Per scene (settled only, jobs whose id names the scene):")
+    for x in summary["scenes"]:
+        print(f"  {x['scene']}  {x['settled_cu']:.2f} CU")
+    if args.scenes is not None:
+        if not costs:
+            raise Stop("no scene in this ledger has a settled cost, so there is nothing to estimate from",
+                       "Settle one scene's jobs first")
+        med = statistics.median(costs)
+        print(f"Estimate for {args.scenes} scene(s): {args.scenes} x {med:.2f} CU (median settled per scene) = "
+              f"{args.scenes * med:.1f} CU, based on {len(costs)} scene(s) ({', '.join(x['scene'] for x in summary['scenes'])}) "
+              f"of {args.title}. An estimate, not a forecast: each job still forecasts and reserves on its own.")
+    return 0
+
+
 def cmd_voicecheck(args):
     takes = [Path(t) for t in args.takes]
     for t in takes:
@@ -4974,7 +5008,7 @@ def cmd_adopt(args):
 
 COMMANDS = {"init": cmd_init, "plan": cmd_plan, "job": cmd_job, "import": cmd_import,
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
-            "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "lookbook-check": cmd_lookbook_check,
+            "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
             "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing,
             "exchange-stage": cmd_exchange_stage, "exchange-collect": cmd_exchange_collect,
             "film": cmd_film, "reel": cmd_reel, "qc": cmd_qc, "status": cmd_status,
@@ -5132,6 +5166,11 @@ def _parser():
     s.add_argument("--out", help="folder for the profile and results (default: beside each take)")
     s.add_argument("--transcripts", help="transcripts.json from the Colab words cell (Whisper): turns on the word check")
     s.add_argument("--sources", help="with --transcripts: folder of <take-stem>.txt, the untagged book text of each take")
+    s = sub.add_parser("cost-report", help="settled CU per job kind and per scene from the ledger, and an estimate "
+                       "for N scenes (standalone: reads the ledger only)")
+    s.add_argument("--ledger", required=True)
+    s.add_argument("--title", required=True, help="the title slug in the ledger, e.g. bicharak")
+    s.add_argument("--scenes", type=int, help="scenes of the new title: prints N x the median settled cost per scene")
     s = add("lookbook-check", help="period check of the world bible before any stills (exit 1 on a finding)")
     s.add_argument("--bible", help="world bible (default <root>/specs/world-bible.json)")
     s = add("plan-shots", help="the paper edit: shot plan and two-column AV script for one scene (R11)")
