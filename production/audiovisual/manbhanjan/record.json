@@ -11130,6 +11130,27 @@
       },
       "path": "narration/narration-23e7ceb3/f01s030-012.wav",
       "sha256": "6c79897da20e1d1d90734de5ce2a96c9296a31cc1b3bf0dda135ccc95cc8e7e1"
+    },
+    {
+      "bytes": 26505,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.642280111111111,
+        "inputs_zip": "jobs/narration-23e7ceb3-u1/inputs.zip",
+        "job_id": "narration-23e7ceb3-u1",
+        "job_kind": "narration",
+        "manifest": "jobs/narration-23e7ceb3-u1/build-manifest.json",
+        "month": "2026-11",
+        "redo": {
+          "source_job_id": "narration-23e7ceb3",
+          "unit_keys": [
+            "f01s001-004",
+            "f01s025-003"
+          ]
+        }
+      },
+      "path": "jobs/narration-23e7ceb3-u1/narration.ipynb",
+      "sha256": "db97b48e0159096a15e181029aa4fc465318a06ca5bc4c569885a8bc31274348"
     }
   ],
   "created_at": "2026-11-26T03:54:09.127311+00:00",
@@ -11780,6 +11801,40 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-11-28T17:39:46.370281+00:00",
+      "detail": {
+        "forecast_units": 0.642280111111111,
+        "job_id": "narration-23e7ceb3-u1",
+        "kind": "narration",
+        "redo": {
+          "source_job_id": "narration-23e7ceb3",
+          "unit_keys": [
+            "f01s001-004",
+            "f01s025-003"
+          ]
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-28T17:39:46.380196+00:00",
+      "detail": {
+        "job_id": "narration-23e7ceb3-u1",
+        "kind": "narration",
+        "redo": {
+          "source_job_id": "narration-23e7ceb3",
+          "unit_keys": [
+            "f01s001-004",
+            "f01s025-003"
+          ]
+        },
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
