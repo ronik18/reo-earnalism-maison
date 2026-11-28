@@ -1,3 +1,95 @@
+# বিচারক scene 14 v10 (28 Nov 2026: shot 11 becomes a push-in over take 9r frame 96, teapot painted out; scene cut rebuilt and checked)
+
+Operator run, `eav` commands only. The code ran from a clean worktree of HEAD `6d2e666` (`claude/great-gates-tpoz8n`,
+scratchpad `wt-v10`; with the touch-up extension of commit `9ebe15e`) against the working root `R` = `V/root` in the
+main checkout. `B` = `production/audiovisual/bicharak`, `V` = `B/pilot/v5`. Nothing was spent: no GPU, no Colab, no
+ElevenLabs. The source transcript (`source.json`, `12fc3cb0…`), the source media (take `9r` `dbfb0372…`, `14y`
+`e3910a29…`, `pilot/v6/art/f01s014-9-onepupil.png` `b3c78316…`, every still under `R/stills`), the official logo file
+(`951d21e8…`, overlaid by eav, no pixel edited) and the END (`landscape.mp4`, `443be73b…`) are unchanged (sha256 checked
+before and after). No signed URL or `exchange.json` is in any tracked file.
+
+**Status: BUILT, `qc` passes every gate (faces included) with no override. Shot 11 now shows the post-drop beat (hand
+to her mouth, eyes wide, the cot empty); no teapot or pot is on the bed.**
+- Outputs: `B/pilot/v10/scene14-v10.mp4` (sha256 `ccfe093c…`) and `B/pilot/v10/scene14-v10.burned.mp4` (`3206bfd5…`),
+  gitignored byte copies of `R/film/film-01/film-01-f01s014{,.burned}.mp4`.
+- Duration: 66.583 s (as v9) = 4 s title card + the 54.59 s scene + 5 s credits + 3 s END. −16.1 LUFS, −3.8 dBTP.
+- Caption text unchanged: the soft track of v10 is byte-identical to v9's (extracted SRT compared with `cmp`).
+
+## What changed from v9 (owner, 28 Nov: shot 11 over 9r frame 96, teapot painted out)
+
+1. **Frame:** frame 96 (from 0, `ffmpeg -vf select=eq(n\,96)`) of `R/film_clips/clips-f01s014-fix-r2/clips/f01s014-9r.mp4`,
+   decoded losslessly to PNG, 1280×704, sha256 `15147b7123f6…`. Provenance: take 9r, frame 96. `facegate --expect-face`:
+   **pass**, eyes look normal (two eyes, one pupil each; one frame-level "eye off face" on the teapot handle).
+2. **Skill extension (commit `9ebe15e`, separate):** `touchup` took only imported stills/retouch files, so a
+   scene-bound item may now name `{"job", "file": "<take>.mp4", "frame": N}`: a recorded take of that scene,
+   sha256-verified; the frame is decoded with the same ffmpeg select, kept as `jobs/<ID>/<key>.frame-N.png` and
+   recorded (take, its sha256, N, frame sha256) as a derivation of the take, licence inherited only from the take's
+   verified model (here Wan2.2-TI2V-5B, Apache-2.0). Unbound items, out-of-range frames, other scenes' takes,
+   unrecorded/changed takes and unverified models are refused with nothing written. Two tests added; full eav suite
+   passes; `.agents/` mirror byte-identical (`test_mirror_identical` passes).
+3. **Touch-up:** `touchup --root R --film 1 --spec R/specs/touchup-f01s014-11-noteapot.json --job-id
+   touchup-f01s014-11-noteapot`: exit 0, 0 CU. The route's decoded frame is byte-identical in pixels to step 1
+   (`15147b71…`). Ops (box x 786–986, y 556–704): the bright sheet laid back above the shaded front hem (two flat fills
+   on slanted line masks), the hem rebuilt along its slope (three fills), then the teapot body, handle and spout
+   inpainted (Telea) from the white sheet around them; the pot's cast shadow left and right went with the fills.
+   Output `touchup/touchup-f01s014-11-noteapot/f01s014-11--c1.png`, sha256 `b52ff85c…` (a NEW file). **28 161 px
+   changed, 0 px changed outside the mask** (mask 28 825 px). Before/after crops at 4× (x 760–1000, y 540–704): the
+   bed reads as a clean empty white sheet with its soft shaded hem; the bed rail, legs, headboard, wall and the
+   mother are untouched. Minor: the rebuilt hem's lower edge has 1-px stair steps at 4× (invisible at 1×).
+   `facegate --expect-face --fresh` on the touched file: **pass**, two eyes with one pupil each, no finding.
+4. **Pick:** `pick --root R --job touchup-f01s014-11-noteapot` (`{"f01s014-11": 1}`): the touched frame replaces the
+   pre-drop still as shot 11's still (`_scene_picks` → this job). `picks/gate-overrides.json` `f01s014-11`: the
+   owner reason, quoting the source take's gates (motion gate pass; v8 faces REVIEW "eye off face" on the pot handle,
+   false positive) and both facegate passes.
+5. **Plan:** shot 11 stays `glide`, `flat`, the same camera (`zoom` 0.12, `pan_x` 90, `pan_y` 60, ease both), the
+   same sound (SFX pot, 0.4 s silence on the cut, then a low drone) and `caption: top`; its subject names frame 96
+   and the touch-up; `approval_record.owner_decisions_28_nov_2026_noteapot` records the decision. `plan-shots`: exit 0,
+   "12 shots, 54.6 s, 3 Wan clip(s); rules R1-R3 pass". Re-approved with `--approve --by Claude --reviewer "<the
+   existing approval text, unchanged>; plus the owner change of 28 Nov 2026 for v10: shot 11 (the peak) becomes a slow
+   flat push-in over frame 96 of take f01s014-9r …"`: exit 0, new input sha256 `ef12358b…`.
+
+## Rebuild
+
+- `film --root R --film 1 --shots --scene f01s014 --logo skills/earnalism-video/software/assets/standard-intro/v1/production-lockup.png --end-card skills/earnalism-video/software/assets/standard-intro/v1/landscape.mp4 --title বিচারক --author "রবীন্দ্রনাথ ঠাকুর" --narrator "Subhajit – Grounded Bengali Storyteller" --burn`:
+  exit 0 (4 min 31 s), "66.6 s, 12 shots at 24 fps, −16.1 LUFS, TP −3.8 dBTP". The touched pick was accepted only
+  with its gate-overrides reason and was face-gated (pass). Motion review note only for 12a (shot 4), as before.
+- `qc --root R`: exit 0, result `pass`, `failed` empty.
+
+## QC (`R/qc/report.json`)
+
+| Gate | Result |
+|---|---|
+| loudness / true_peak | pass (−16.1 LUFS / −3.8 dBTP) |
+| new_info / holds / black_bars / hitches / flashes | pass |
+| sound_on_picture / captions / margin / peak_silence / digital_zero | pass |
+| **faces** | **pass**: `-11` is the touched frame `b52ff85c…`, verdict pass (judged 1.0). REVIEW `-2` (not judged); NOT JUDGED shots 1, 2, 9 (no face), as in v9 |
+
+Overrides: none new under `faces:`. Advisories: motion review of 12a (G13), word check not run for `f01s014-p01`.
+
+## Frame review (Claude, v10 burned cut; minute-anomaly checklist)
+
+Frames at ±0.15 s of every shot boundary (9.59, 12.43, 16.38, 20.41, 23.63, 27.92, 31.32, 35.09, 39.19, 48.72,
+52.86, 58.59 s) on one tile; shot 11 at 49.8, 50.8, 51.8 s and two full-size frames at 48.9 s and 52.7 s.
+- **Shot 11 (48.72–52.86 s):** her hand to her mouth, eyes wide; **one round pupil in each eye** in both full-size
+  frames; left and right eyes match; gold earring, red bindi, white sari with red border over her head. The hand at
+  her mouth and the hand on her chest have attached fingers. **The bed is empty and clean**: no teapot, no shadow, no
+  smear or seam where it stood (visible at 48.9 s; the push-in crops that area out by the end). No glows, text or
+  wires; the barred window is plain. Top captions sit over the top of her veil, clear of her eyes.
+  - Honest notes: the picture is a Wan frame, slightly softer than the FLUX stills around it. Her right forearm rests
+    out to the side as if on a ledge that is not drawn (it was so in the take). There is no fallen pot anywhere in the
+    frame: the crash is in the sound only. Her face here (older, heavier eye bags, cartoon-round eyes) is not quite the
+    slimmer face of shot 10, same costume; identity is not measured.
+- **Boundaries:** 10→11 and 11→12 hard cuts clean; 1→2 dissolve still shows two moons for under a second (as v6–v9);
+  2→3, 3→4, 4→5, 5→6, 6→7, 7→8, 8→9, 9→10 as in v9; 12→credits fade clean, logo unaltered in the corner.
+- Checklist items checked on shot 11 and the boundary frames: eyes, hands, faces, jewellery/costume, background,
+  objects. Shots 1–10 and 12 are unchanged from v9 (same media sha256 in the cut record) and were not re-reviewed
+  frame by frame beyond the boundaries: `unassessed` here beyond v9's review.
+
+**Verdict:** the peak now reads as shock beside the empty cot, with no teapot; qc passes. For the owner: the pot is
+not seen falling or lying anywhere (sound only), and the mother's face in shot 11 differs a little from shot 10.
+
+---
+
 # বিচারক scene 14 v9 (28 Nov 2026: shots 7 and 11 become slow flat glides over stills, scene cut rebuilt and checked)
 
 Operator run, `eav` commands only. The code ran from a clean worktree of HEAD `2d8d93d` (`claude/great-gates-tpoz8n`,

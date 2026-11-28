@@ -61,6 +61,11 @@
    "shot 7: the still stills-f01s014-fix-r2 c3 (the careworn mother at the paan mat), already picked; a slow push-in",
    "shot 11 (the peak): a slow push-in on the mother beside the empty bed; the soundtrack keeps the plan: SFX pot, 0.4 s of silence on the cut, then a low drone. The preferred post-drop frame of take 9r (frames 78-120) was checked at full size and is not clean in any frame (the pot is a teapot with spout and handle standing on the bed), so the corrected start still f01s014-9-onepupil.png (touchup-f01s014-9-onepupil-r2 of stills-pilot7-f01s014 f01s014-9 c4; facegate pass) is adopted as f01s014-11",
    "takes 14y and 9r are removed from clip-picks.json"
+  ],
+  "owner_decisions_28_nov_2026_noteapot": [
+   "shot 11 (the peak) becomes a slow flat push-in over frame 96 of take f01s014-9r (clips-f01s014-fix-r2, verified; frames from 0, ffmpeg select=eq(n,96)): her hand to her mouth, eyes wide with one pupil each, the cot empty",
+   "the brass teapot standing on the bed and its cast shadow are painted out with the still touch-up route (touchup-f01s014-11-noteapot, OpenCV, 0 CU, 0 px changed outside the mask); the bed frame, the wall and the mother are untouched",
+   "the touched frame replaces the corrected pre-drop still as f01s014-11 (pick of touchup-f01s014-11-noteapot); shot 11 stays a flat glide with the same camera, the same audio (SFX pot, 0.4 s of silence on the cut, then a low drone) and captions at the top"
   ]
  },
  "timing_source": "clause bounds: eav scene-timing on the --no-retime import (-38 dBFS, 0.3 s; 8 clauses, the 1.6 s pause after 'নাই!' intact); in-clause breaths measured on the same scene wav with eav.retime.detect_pauses: -38 dBFS/0.15 s for 16.26-16.56, 30.98-31.20, 35.03-35.35, 44.36-45.07, 46.46-46.64; -34 dBFS for 12.29-12.46 (0.18 s; 0.12 s at -38); the inhale after 'কুলকন্যারা' 5.37-5.80 s is speech-free at -30 dBFS (fragments at -34). The word gap before 'সমস্ত' (4.40-4.46 s, 0.04-0.06 s at every threshold) is under the 0.15 s breath minimum, so the 1->2 cut is at the inhale after 'কুলকন্যারা'.",
@@ -401,7 +406,7 @@
     12,
     13
    ],
-   "subject": "PEAK: the veiled mother at Hem's empty bed, the brass pot in her hands; a slow flat push-in on her face (hard cut into silence; the pot crash is on the soundtrack; still f01s014-9-onepupil.png, the corrected one-pupil touch-up of stills-pilot7-f01s014 f01s014-9 c4, adopted as f01s014-11; owner decision 28 Nov 2026: a slow camera glide over a still instead of a Wan clip (v8's take had visible motion flaws): take 9r morphed the pot into a teapot, detached a foot and lurched, and no frame of 9r after the drop is clean, because the pot is a teapot on the bed)",
+   "subject": "PEAK: the veiled mother beside Hem's empty bed after the pot has fallen, her hand to her mouth, eyes wide; a slow flat push-in on her face (hard cut into silence; the pot crash is on the soundtrack; frame 96 of take f01s014-9r (clips-f01s014-fix-r2) with the brass teapot standing on the bed and its shadow painted out by touchup-f01s014-11-noteapot, picked as f01s014-11; owner decision 28 Nov 2026 (v10): replaces the corrected pre-drop still f01s014-9-onepupil.png, which showed a slight smile with the pot still in her hands)",
    "framing": "medium",
    "motion": "glide",
    "layer": "imagined",
