@@ -25,9 +25,10 @@ needs_review; on a still a double pupil is a fail and a missing pupil needs revi
 character anchors is NOT measured here (no DINOv2 without torch): the face close-up sheet is where a reviewer checks
 it, with moles, marks, jewellery and costume.
 
-`gate(path, out_dir)` writes `<key>.face.json` (per-frame measurements, thresholds marked uncalibrated, findings and
-verdict) and `<key>.faces.png` (face crops enlarged about 3x, flagged frames boxed in red). Sources are never
-modified. Every threshold is UNCALIBRATED beyond the scene 14 evidence recorded in CALIBRATION.
+`gate(path, out_dir)` writes `<key>.face.json` (per-frame measurements, findings, verdict, the thresholds and
+whether they are calibrated: `thresholds_calibrated` and `calibrated_on`, the sha256 of the labels they were
+calibrated on by eav/calibrate.py) and `<key>.faces.png` (face crops enlarged about 3x, flagged frames boxed in
+red). Sources are never modified. Nothing beyond the labelled scene 14 evidence is calibrated.
 """
 import hashlib
 import json
@@ -36,6 +37,8 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
+
+from . import calibrate
 
 try:  # fail closed: without OpenCV the gate cannot run, and the caller records it as not run
     import cv2
@@ -53,7 +56,11 @@ CALIBRATION = ("28 Nov 2026, scene 14 v7: take f01s014-9p (the veiled mother, tw
                "pilot/v6/art/f01s014-9.png has the same double pupil (FLUX drew it, Wan kept it) and fails too; takes "
                "12a, 13s, 13t, 14x and the scene's other picked stills raise nothing; the pale cyan LED of the original "
                "take 12a and of anchor-hem.png is a glow. False-positive sweep over 406 other stills and pilot takes of "
-               "both titles (r9 candidates, pilot clips): see references/film-recipe.md. Uncalibrated beyond that.")
+               "both titles (r9 candidates, pilot clips): see references/film-recipe.md. 28 Nov 2026 (hardening): the "
+               "labelled scene 14 set references/calibration/scene14-labels.json (9p, 9q, start still 9 and Selfish "
+               "Giant f01s002-2--c1 fail; the one-pupil still, 14y frames 66-70 and 9r frames 78-120 pass) is caught "
+               "with no false alarm by these thresholds (eav calibrate, references/calibration/face-thresholds.json). "
+               "Uncalibrated beyond that evidence.")
 
 THRESHOLDS = {
     "step": 2,                    # clip: every 2nd frame
@@ -685,7 +692,7 @@ def check(path, thresholds: dict = None, key: str = None, expect_face: bool = Fa
     return {"key": key or path.stem, "file": path.name, "kind": kind, "sha256": sha256_file(path),
             "fps": round(fps, 3) if fps else None, "sampled": len(frames), "frames": frames, **res,
             "identity": IDENTITY, "method": METHOD, "version": VERSION, "code_sha256": CODE_SHA256,
-            "thresholds": dict(t), "thresholds_calibrated": False, "calibration": CALIBRATION}
+            "thresholds": dict(t), **calibrate.status("face", dict(t)), "calibration": CALIBRATION}
 
 
 # ------------------------------------------------------------------------------------------------ sheet
@@ -870,6 +877,7 @@ def gate(path, out_dir=None, thresholds: dict = None, reuse: bool = True, key: s
             res = None
     if res is None:
         res = check(path, t, key, expect_face)
+    res.update(calibrate.status("face", dict(t)))   # a reused verdict carries today's calibration status
     sheet = out_dir / f"{key}.faces.png"
     if not sheet.is_file() or res.get("sheet") != sheet.name:
         made = write_sheet(path, res, sheet, t)

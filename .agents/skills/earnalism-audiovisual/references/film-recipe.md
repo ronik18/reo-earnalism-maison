@@ -320,8 +320,9 @@ fail (`pass` false) blocks `film --shots` unless `picks/gate-overrides.json` rec
 records it in the film's meta and `qc` lists it in the report. A borderline outlier frame or isolated jump is noted
 as such ("borderline isolated jump ... under the clear-fail level"), never as motion. A missing, unreadable or edited
 `motion.json`, one with no `motion_gate` record (a job imported before the record), or one whose `sha256` names
-another clip never passes silently: the take is gated again on demand. Thresholds are uncalibrated (measured values
-are kept for calibration). The standalone `motiongate <clips>` gates any folder without a record.
+another clip never passes silently: the take is gated again on demand. The thresholds are calibrated on the
+labelled scene 14 takes only (see **Gate calibration** below); `motion.json` records `thresholds_calibrated` and
+`calibrated_on`. The standalone `motiongate <clips>` gates any folder without a record.
 
 **Face and eye gate (built 28 Nov 2026: `eav/facegate.py`, `facegate` command; owner: "review these minute anomalies
 very cautiously").** Scene 14 v7 shot 11 (take f01s014-9p, about 0:51 of the cut) showed the veiled mother with two
@@ -338,8 +339,8 @@ moonlight); `face.json` records which. A light-normalised frame counts as judged
 eye-like white (no taller than 1.5 times its width: a stretched bed or pillow is not a face). One eye filling the
 frame (an extreme close-up, up to 25% of it) is judged on its own, unless the frame also shows a convincing eye pair
 and the lone white is more than 10 times their size (take 14y's leaf). An eye off the face must be eye-like too
-(take 9r's brass pot handle measured 1.71 tall for its width). `<key>.face.json` keeps every measurement and the
-thresholds (uncalibrated beyond the evidence below).
+(take 9r's brass pot handle measured 1.71 tall for its width). `<key>.face.json` keeps every measurement, the
+thresholds, `thresholds_calibrated` and `calibrated_on` (calibrated on the labelled scene 14 set only).
 A double or missing pupil on a still (held for the whole shot), or held over 3 (missing: 4) sampled frames of a take,
 is a **fail**; everything else is needs_review. Sampling every 2nd frame means a defect shorter than about 6 frames
 (0.25 s) is at most a review, and a one-frame defect on an odd frame is not seen. **Identity and age drift is not
@@ -373,13 +374,29 @@ every scene 14 shot whose plan names a character (shots 4, 5, 7, 8, 10, 11, 12).
 stricter light-normalised re-judge, 251 of the 384 r9 candidates are judged (271 before; no fail or review changed);
 the other 20 now say not judged instead of counting a bed, a landscape or a pupil-less dark mass as a face.
 
+**Gate calibration (`eav/calibrate.py`, `calibrate` command).** `references/calibration/scene14-labels.json` lists
+owner- and controller-reviewed media by path, sha256 and true verdict (frames where a review named them): face, 9p,
+9q, the start still `f01s014-9.png` and Selfish Giant `f01s002-2--c1` fail (double pupil), the one-pupil still,
+14y frames 66–70 and 9r frames 78–120 pass; motion, take 3 fails at frame 102 (the figure jerks), 9q fails
+(stutter), 12a, 13s, 13t and 14x pass. `calibrate --gate face|motion --labels F --base <repo root>` counts tp, fp,
+tn and fn (a review counts as a false alarm on a known-good item; only a fail catches a known-bad one);
+`--propose` tries a small grid of the clear-fail thresholds and keeps the fewest false alarms among candidates that
+miss nothing (a candidate that misses a known-bad item is refused, whatever it saves); `--record` writes
+`references/calibration/<gate>-thresholds.json` only when fn is 0 and every labelled file is present unchanged.
+A gate reports `thresholds_calibrated: true` and `calibrated_on: <labels sha256>` only while its thresholds equal
+that record and the labels file is unchanged. Result on 28 Nov: face tp 4, fp 0, tn 3, fn 0; motion tp 2, fp 1
+(12a's performed motion goes to review), tn 3, fn 0; the grids kept the current values (motion `spike_rel` 7 would
+miss take 3). Not labelled, and not certified by either gate: take 9r's morphing pot, detached foot and lurch,
+14y's growing leaf, gaze and earrings (shape, anatomy and continuity, outside both gates), and the two moons of the
+shot 1 to 2 dissolve (a transition, not one clip or still). Nothing beyond the labelled evidence is calibrated.
+
 **How each gate treats "not run", "unclear" and a fail:**
 
 | Gate | Not run | Unclear | Clear fail | Calibration |
 |---|---|---|---|---|
 | Still gate (Colab) | needs_review | needs_review: advisory until `gate-calibration.json`, then `--override` | blocks unless `--override-fail` / `gate-overrides.json` | presence of `gate-calibration.json` |
-| Motion gate (import) | gated on demand by `film --shots` | needs_review: printed, recorded, listed by `qc` | blocks unless `gate-overrides.json` | uncalibrated |
-| Face gate (`qc`, `film --shots`) | `not_run:faces` = fail; a stale cut or one predating the face media record fails | needs_review, and not judged where a character is planned: on the sheet, listed by `qc` | fails `qc` unless `gate-overrides.json` has `faces:<key>` | uncalibrated beyond scene 14 |
+| Motion gate (import) | gated on demand by `film --shots` | needs_review: printed, recorded, listed by `qc` | blocks unless `gate-overrides.json` | calibrated on the labelled scene 14 takes only (`calibrated_on`) |
+| Face gate (`qc`, `film --shots`) | `not_run:faces` = fail; a stale cut or one predating the face media record fails | needs_review, and not judged where a character is planned: on the sheet, listed by `qc` | fails `qc` unless `gate-overrides.json` has `faces:<key>` | calibrated on the labelled scene 14 set only (`calibrated_on`) |
 | Voicecheck words | `pass: None`, joins, NOT RUN listed by `qc` | provisional ceiling: warning | redo | median of accepted takes |
 | Voicecheck absolute limits | n/a | warning with the measured value | warning until calibrated (`calibrated_limits`), then redo; 3 takes, then the owner | owner-calibrated |
 | Voicecheck relative and signal checks | n/a | n/a | redo; 3 takes, then the owner; `--accept PID=reason` | profile of the book |

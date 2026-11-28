@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import numpy as np
 from PIL import Image
 
-from eav import cli, motiongate
+from eav import calibrate, cli, motiongate
 from eav.record import sha256_file
 
 W, H, N = 160, 90, 49
@@ -164,7 +164,9 @@ class MotionGateTests(unittest.TestCase):
         self.assertEqual(mp4.read_bytes(), before)
         j = json.loads((self.d / "g.motion.json").read_text())
         self.assertEqual(j["contact_sheet"], "g.contact.png")
-        self.assertFalse(j["thresholds_calibrated"])
+        cal = calibrate.status("motion", motiongate.THRESHOLDS)   # calibrated only on the labelled scene 14 record
+        self.assertEqual((j["thresholds_calibrated"], j["calibrated_on"]), (cal["thresholds_calibrated"],
+                                                                            cal["calibrated_on"]))
         self.assertEqual(j["sha256"], sha256_file(mp4))   # N3: the verdict names the clip it judged
         self.assertIn("median_diff", j["measured"])
         self.assertEqual(j["thresholds"]["spike_rel"], motiongate.THRESHOLDS["spike_rel"])

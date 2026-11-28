@@ -1,0 +1,66 @@
+{
+ "schema": "earnalism.audiovisual-gate-calibration.v1",
+ "gate": "motion",
+ "calibrated_on": "63c5210a758f5a11dee8285f36f4c297b309299e9b81c080af05366f01d29976",
+ "labels": "references/calibration/scene14-labels.json",
+ "thresholds": {
+  "frame_w": 160,
+  "frame_h": 90,
+  "sheet_every": 4,
+  "sheet_cols": 8,
+  "min_frames": 8,
+  "min_median": 0.1,
+  "dup_rel": 0.2,
+  "min_periodic_runs": 3,
+  "period_tolerance": 1,
+  "spike_rel": 6.0,
+  "spike_abs": 3.0,
+  "review_spike_rel": 4.0,
+  "review_spike_abs": 1.5,
+  "outlier_back_ratio": 0.5,
+  "cluster_frames": 12,
+  "sustained_pairs": 3
+ },
+ "result": {
+  "tp": 2,
+  "fp": 1,
+  "tn": 3,
+  "fn": 0
+ },
+ "false_alarms": [
+  "motion/f01s014-12a"
+ ],
+ "items": [
+  {
+   "id": "motion/f01s014-3@102",
+   "verdict": "fail",
+   "predicted": "fail"
+  },
+  {
+   "id": "motion/f01s014-12a",
+   "verdict": "pass",
+   "predicted": "review"
+  },
+  {
+   "id": "motion/f01s014-9q",
+   "verdict": "fail",
+   "predicted": "fail"
+  },
+  {
+   "id": "motion/f01s014-13s",
+   "verdict": "pass",
+   "predicted": "pass"
+  },
+  {
+   "id": "motion/f01s014-13t",
+   "verdict": "pass",
+   "predicted": "pass"
+  },
+  {
+   "id": "motion/f01s014-14x",
+   "verdict": "pass",
+   "predicted": "pass"
+  }
+ ],
+ "scope": "the labelled evidence only; nothing beyond it is calibrated"
+}

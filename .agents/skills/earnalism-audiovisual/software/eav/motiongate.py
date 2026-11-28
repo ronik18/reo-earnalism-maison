@@ -13,8 +13,8 @@ False only for a clear defect; a borderline reading sets needs_review with pass 
 (`film --shots`) never refuses it. A clip that cannot be decoded is needs_review, never a pass without a
 look. The contact sheet tiles every 4th frame into one PNG next to the clip (spec: hands-and-eyes review).
 
-`gate_clip(mp4)` also writes `<key>.motion.json` (verdict, the clip's sha256, thresholds and
-measured values) beside the clip. A gated clip is never modified: only new sibling files are written.
+`gate_clip(mp4)` also writes `<key>.motion.json` (verdict, the clip's sha256, thresholds, their calibration
+status and measured values) beside the clip. A gated clip is never modified: only new sibling files are written.
 """
 import json
 import math
@@ -23,10 +23,12 @@ from pathlib import Path
 
 import numpy as np
 
+from . import calibrate
 from .record import sha256_file
 
-# ALL UNCALIBRATED: first-guess values from the 27 Nov ruling, to be tuned on real Wan takes from the
-# measured values kept in <key>.motion.json. The assembler only refuses a clear fail (pass False).
+# First-guess values from the 27 Nov ruling, checked on the labelled scene 14 takes by `calibrate` (eav/calibrate.py,
+# references/calibration/): gate_clip records thresholds_calibrated and calibrated_on only while these values equal
+# the calibration record. The assembler only refuses a clear fail (pass False).
 THRESHOLDS = {
     "frame_w": 160,             # decode size (grey); the height is 90, aspect is irrelevant to a difference
     "frame_h": 90,
@@ -191,7 +193,7 @@ def gate_clip(mp4, out_dir=None) -> dict:
     res["clip"] = mp4.name
     res["sha256"] = sha256_file(mp4)   # N3: the verdict names the clip it judged
     res["thresholds"] = dict(THRESHOLDS)
-    res["thresholds_calibrated"] = False
+    res.update(calibrate.status("motion", res["thresholds"]))
     (out_dir / (mp4.stem + ".motion.json")).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n",
                                                        encoding="utf-8")
     return res

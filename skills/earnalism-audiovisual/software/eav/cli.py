@@ -140,6 +140,11 @@
                          (no --root: double/missing pupils, eye asymmetry, eyes off the face (takes only), morphing
                          eyes, LED-like glows; <key>.face.json and the face close-up sheet <key>.faces.png; media
                          untouched; --expect-face: a file with no face judged is a review finding)
+  python3 -m eav.cli calibrate --gate face|motion --labels <labels.json> [--base <repo root>] [--propose] [--record]
+                         (no --root: runs the gate on owner-reviewed labelled media and counts tp/fp/tn/fn; --propose
+                         tries a small grid of clear-fail thresholds and keeps the fewest false alarms among those that
+                         miss no known-bad item; --record writes references/calibration/<gate>-thresholds.json for the
+                         gate's current thresholds only when they miss nothing, with calibrated_on = the labels' sha256)
   python3 -m eav.cli status --root <dir> [--scene ID]   (--scene: that one scene's route, not the film's first scene)
   python3 -m eav.cli bundle-audio --root <dir> --out <bundle dir> [--profile audiobook|film]
                          [--frame-dir <dir of title.wav, author.wav, closing.wav>]
@@ -173,7 +178,7 @@ from datetime import datetime, timezone
 from pathlib import Path, PureWindowsPath
 
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
-from . import adopt, cliptouch, cue, facegate, glide, motiongate, passages, periodcheck, retime, shotplan, touchup, voicecheck
+from . import adopt, calibrate, cliptouch, cue, facegate, glide, motiongate, passages, periodcheck, retime, shotplan, touchup, voicecheck
 from .record import Record, sha256_file
 from .text import sentences
 from .voice import CONTINUOUS, EXPRESSIVE, _segments, _style, unit_anchors, voice_units
@@ -2301,10 +2306,11 @@ def cmd_facegate(args):
     if not media:
         raise Stop("no clips or stills given", "Pass clip or still files, or a folder of them")
     out = Path(args.out) if args.out else None
-    failed = 0
+    failed, cal = 0, None
     for m in media:
         try:
             r = facegate.gate(m, out, reuse=not args.fresh, expect_face=args.expect_face)
+            cal = r.get("calibrated_on")
         except facegate.Unavailable as e:
             failed += 1
             print(f"NOT RUN {m.name}: {e} (counts as a failure)")
@@ -2312,7 +2318,9 @@ def cmd_facegate(args):
         failed += not r["pass"]
         print(facegate.summary_line(r) + (f" Sheet: {r['sheet']}" if r.get("sheet") else ""))
     print(f"{len(media)} file(s) gated, {failed} failed. Written beside each file (or in --out): <key>.face.json and "
-          "<key>.faces.png; the media are untouched. Thresholds are uncalibrated beyond scene 14. Identity and age "
+          "<key>.faces.png; the media are untouched. "
+          + (f"Thresholds calibrated on the labels {cal[:12]} only (references/calibration/). " if cal
+             else "Thresholds are uncalibrated. ") + "Identity and age "
           "are not measured: look at every sheet.")
     if failed:
         raise Stop(f"{failed} file(s) failed the face gate (or could not be gated)",
@@ -4171,14 +4179,52 @@ def cmd_motiongate(args):
     if not clips:
         raise Stop("no .mp4 clips given", "Pass clip files or a folder of clips")
     out = Path(args.out) if args.out else None
-    failed = 0
+    failed, cal = 0, None
     for c in clips:
         r = motiongate.gate_clip(c, out)
+        cal = r.get("calibrated_on")
         verdict = "FAIL" if not r["pass"] else ("REVIEW" if r["needs_review"] else "pass")
         failed += not r["pass"]
         print(f"{verdict:6} {c.name}: " + ("; ".join(r["notes"]) or "smooth"))
     print(f"{len(clips)} clip(s) gated, {failed} failed. Written beside each clip (or in --out): "
-          "<key>.motion.json and <key>.contact.png; the clips are untouched. Thresholds are uncalibrated.")
+          "<key>.motion.json and <key>.contact.png; the clips are untouched. "
+          + (f"Thresholds calibrated on the labels {cal[:12]} only (references/calibration/)." if cal
+             else "Thresholds are uncalibrated."))
+
+
+def cmd_calibrate(args):
+    """Evaluate (and with --propose search, with --record record) a gate's thresholds on labelled evidence."""
+    try:
+        labels, sha = calibrate.load_labels(args.labels)
+        base = Path(args.base) if args.base else Path.cwd()
+        if args.propose:
+            p = calibrate.propose(args.gate, labels, base)
+            res, thresholds = p["result"], p["thresholds"]
+            for r in p["refused"]:
+                print(f"REFUSED {r['changed'] or 'current values'}: misses {', '.join(r['missed'])}")
+            print(f"Proposal ({p['tried']} candidate(s) tried): "
+                  + (", ".join(f"{k} {v}" for k, v in p["changed"].items()) or "keep the current thresholds"))
+        else:
+            res, thresholds = calibrate.evaluate(args.gate, labels, None, base), None
+        for row in res["items"]:
+            got = row.get("predicted") or f"NOT AVAILABLE ({row['unavailable']})"
+            print(f"{row['id']}: labelled {row['verdict']}, gate {got}")
+        print(f"{args.gate} gate on {Path(args.labels).name} ({sha[:12]}): tp {res['tp']}, fp {res['fp']}, "
+              f"tn {res['tn']}, fn {res['fn']}"
+              + (f"; missed {', '.join(res['missed'])}" if res["missed"] else "")
+              + (f"; false alarms {', '.join(res['false_alarms'])}" if res["false_alarms"] else ""))
+        if args.record:
+            if args.propose and p["changed"]:
+                raise calibrate.CalibrationRefused("--record records the gate's current thresholds only: adopt the "
+                                                   "proposal in the gate's THRESHOLDS first, then rerun --record")
+            doc = calibrate.record(args.gate, args.labels, None, base)
+            print(f"Recorded {calibrate.record_path(args.gate)}: calibrated_on {doc['calibrated_on']}.")
+        elif res["fn"] or res["unavailable"]:
+            raise calibrate.CalibrationRefused(f"{len(res['missed'])} known-bad item(s) missed, "
+                                               f"{len(res['unavailable'])} not available")
+    except calibrate.CalibrationRefused as e:
+        raise Stop(f"calibration refused: {e}", "Fix the labels or the thresholds; nothing was recorded", code=5)
+    return 0
 
 
 def cmd_lookbook_check(args):
@@ -5039,7 +5085,7 @@ def cmd_adopt(args):
 
 COMMANDS = {"init": cmd_init, "plan": cmd_plan, "job": cmd_job, "import": cmd_import,
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
-            "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
+            "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "calibrate": cmd_calibrate, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
             "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing,
             "exchange-stage": cmd_exchange_stage, "exchange-collect": cmd_exchange_collect,
             "film": cmd_film, "reel": cmd_reel, "qc": cmd_qc, "status": cmd_status,
@@ -5189,6 +5235,13 @@ def _parser():
     s.add_argument("--fresh", action="store_true", help="re-measure even when a matching face.json exists")
     s.add_argument("--expect-face", action="store_true",
                    help="every file shows a character: one where no face is judged is a review finding, not a pass")
+    s = sub.add_parser("calibrate", help="evaluate, propose or record a gate's thresholds on labelled evidence "
+                       "(standalone: no record; media untouched)")
+    s.add_argument("--gate", required=True, choices=calibrate.GATES)
+    s.add_argument("--labels", required=True, help="references/calibration/scene14-labels.json or another labels file")
+    s.add_argument("--base", help="folder the labels' paths are relative to (default: the current folder)")
+    s.add_argument("--propose", action="store_true", help="search the clear-fail threshold grid")
+    s.add_argument("--record", action="store_true", help="record the current thresholds as calibrated (fn == 0 only)")
     s = sub.add_parser("voicecheck", help="narration redo gate: flag robotic/monotone/flawed takes (standalone: no record)")
     s.add_argument("takes", nargs="+")
     s.add_argument("--expected", required=True, help="expected duration in seconds: one value, or one per take (comma-separated)")

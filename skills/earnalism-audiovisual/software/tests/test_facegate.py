@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from eav import cli, facegate
+from eav import calibrate, cli, facegate
 from eav.record import Record
 
 SKIN, OUTLINE, WHITE, PUPIL, WALL = (176, 112, 70), (40, 22, 14), (246, 242, 234), (16, 10, 8), (236, 220, 178)
@@ -216,7 +216,9 @@ class FaceGateStillTests(unittest.TestCase):
         r = facegate.gate(src, out)
         self.assertEqual(src.read_bytes(), before)
         doc = json.loads((out / "two.face.json").read_text())
-        self.assertFalse(doc["thresholds_calibrated"])
+        cal = calibrate.status("face", facegate.THRESHOLDS)      # calibrated only on the labelled scene 14 record
+        self.assertEqual((doc["thresholds_calibrated"], doc["calibrated_on"]),
+                         (cal["thresholds_calibrated"], cal["calibrated_on"]))
         self.assertEqual(doc["thresholds"]["double_persist"], facegate.THRESHOLDS["double_persist"])
         self.assertEqual(doc["sha256"], facegate.sha256_file(src))
         self.assertIn("not measured", doc["identity"])
