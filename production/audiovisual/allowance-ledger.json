@@ -1004,14 +1004,16 @@
     "title": "megh-o-roudra",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "899f8c17-dd85-4b19-82a0-a03f4d8d40ff",
     "root": "megh-o-roudra",
     "reserved_units": 1.9381192777777771,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-28T12:40:31+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.46909,
+    "cu_equivalent": 4.69
   },
   {
     "job_id": "narration-d0eb4dd7-c2of3",
