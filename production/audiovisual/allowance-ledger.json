@@ -1070,14 +1070,16 @@
     "title": "pratihingsa",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "89d6ff7e-42c5-491c-8c05-0a08bc8827d6",
     "root": "pratihingsa",
     "reserved_units": 1.9381192777777771,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-28T12:40:32+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.4808,
+    "cu_equivalent": 4.81
   },
   {
     "job_id": "narration-6bbdcca8-c2of2",
