@@ -1,3 +1,49 @@
+# বিচারক scene 14 v12 (28 Nov 2026: credits name the author only; no AI notice or narrator credit on screen; the disclosure is in the file metadata)
+
+Operator run, `eav` commands only. The code ran from a clean worktree of commit `5d64365` (scratchpad `wt-v12`) against the
+working root `R` = `V/root` in the main checkout. `B` = `production/audiovisual/bicharak`, `V` = `B/pilot/v5`. Nothing was
+spent: no GPU, no Colab, no ElevenLabs. The source transcript (`source.json`, `12fc3cb0…`), the source media (as in v11),
+the official logo file (`951d21e8…`, overlaid by eav, no pixel edited) and the END (`landscape.mp4`, `443be73b…`) are
+unchanged (sha256 checked before and after). No signed URL or `exchange.json` is in any tracked file.
+
+**Status: BUILT, `qc` passes every gate (faces included) with no override. The credits card names the author only.**
+- Outputs: `B/pilot/v12/scene14-v12.mp4` (sha256 `4e855f17…`) and `B/pilot/v12/scene14-v12.burned.mp4` (`ae616cdb…`),
+  gitignored byte copies of `R/film/film-01/film-01-f01s014{,.burned}.mp4`.
+- Duration: 66.583 s (as v11) = 4 s title card + the 54.59 s scene + 5 s credits + 3 s END. −16.1 LUFS, −3.8 dBTP.
+
+## What changed from v11 (owner, 28 Nov: a natural, human storytelling film; spec R9 amended)
+
+1. **Skill (commit `5d64365`):** `film --shots` makes a credits card with the author's name and its gold rule only: no
+   "Narration — …" line and no "Illustrations and narration are AI-generated / ছবি ও কণ্ঠ এআই-নির্মিত" line. `--narrator`
+   is still accepted, never rendered; the run printed "Note: --narrator 'Subhajit – Grounded Bengali Storyteller' is not
+   shown on screen; the narration voice is credited off-screen".
+2. **Disclosure off-screen:** both mp4s carry container metadata `comment` and `description` = "Illustrations and
+   narration are AI-generated (Earnalism)." (read back with ffprobe on both files).
+
+## Rebuild (full)
+
+- The v11 shot cache was moved aside (to the session scratchpad, not deleted), so every shot re-rendered.
+- `film --root R --film 1 --shots --scene f01s014 --logo skills/earnalism-video/software/assets/standard-intro/v1/production-lockup.png --end-card skills/earnalism-video/software/assets/standard-intro/v1/landscape.mp4 --title বিচারক --author "রবীন্দ্রনাথ ঠাকুর" --narrator "Subhajit – Grounded Bengali Storyteller" --burn`:
+  exit 0 (10 min), "66.6 s, 12 shots at 24 fps, −16.1 LUFS, TP −3.8 dBTP". Motion review note only for 12a (shot 4), as before.
+- `qc --root R`: exit 0, `report.json` result `pass`, `failed` empty. Gates: loudness, true_peak, new_info, holds,
+  black_bars, hitches, flashes, sound_on_picture, captions, margin, peak_silence, digital_zero, **faces: all pass**. Face
+  REVIEW/NOT JUDGED (no face found, look at the sheet): shots 1, 2, 9, as in v11. No overrides.
+
+## Checks
+
+- **Credits frames (58.58–63.58 s), looked at one by one (every 12th frame tiled, plus a full-size frame at 61 s):** only
+  "রবীন্দ্রনাথ ঠাকুর" with the gold rule beneath, centred on the Maison canvas. No narrator line, no AI line, no caption.
+  `cards/cards.json`: `credits_lines` = ["রবীন্দ্রনাথ ঠাকুর"]; `credits.png` `66ed87d9…`.
+- **Metadata (ffprobe `format_tags`), both files:** `comment` and `description` = "Illustrations and narration are
+  AI-generated (Earnalism)."
+- **Against v11 (burned):** decoded audio md5 identical (`6bd98fcd…`); picture of 0–58.5 s PSNR 81 dB average (min 58.7 dB:
+  encoder noise only, the full re-render matches); the END from 63.6 s PSNR ≥ 59 dB. Only the credits card changed.
+
+**Verdict:** the credits now name the author only, nothing on screen mentions AI or the narration voice, and the
+disclosure is in the file metadata; qc passes; nothing else moved. Listening and the owner's review remain with the owner.
+
+---
+
 # বিচারক scene 14 v11 (28 Nov 2026: shot 2 enters on a plain cut, so the two moons never overlap; scene cut rebuilt and checked)
 
 Operator run, `eav` commands only. The code ran from a clean worktree of HEAD `ac8b267` (`claude/great-gates-tpoz8n`,
