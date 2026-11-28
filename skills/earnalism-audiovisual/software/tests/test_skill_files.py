@@ -204,6 +204,16 @@ class SkillFileTests(unittest.TestCase):
         self.assertIn("earnalism-video", row4)
         self.assertRegex(self._ref("model-licences.md"), r"MediaPipe.{0,80}declared")
 
+    def test_references_promise_no_on_screen_ai_credit(self):
+        """R9 (owner, 28 Nov 2026): no AI notice is shown on screen in any film or reel; the disclosure lives in
+        the file metadata and on Maison. Final review Important 2: a licence doc still promised an end-card credit."""
+        for name in sorted(p.name for p in (SKILL / "references").glob("*.md")):
+            text = " ".join(self._ref(name).split())
+            self.assertNotRegex(text, r"(?i)credit[^.]{0,80}AI-generated[^.]{0,80}end card", name)
+            self.assertNotRegex(text, r"(?i)end card[^.]{0,80}AI-generated", name)
+        licences = " ".join(self._ref("model-licences.md").split())
+        self.assertIn("the AI disclosure lives off-screen, written into each media file's metadata", licences)
+
     def test_runbook_names_only_real_commands(self):
         from eav import cli
         text = (SKILL / "references" / "new-title-runbook.md").read_text(encoding="utf-8")

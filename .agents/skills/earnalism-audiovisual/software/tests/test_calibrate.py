@@ -93,6 +93,35 @@ class CalibrateTests(SyntheticLabels, unittest.TestCase):
         self.assertEqual((r["thresholds_calibrated"], r["calibrated_on"]), (True, sha))
         self.assertTrue(json.loads((self.d / "out" / "onepupil.face.json").read_text())["thresholds_calibrated"])
 
+    def test_a_changed_gate_code_is_not_calibrated(self):
+        """Final review Minor 3: the record pins the gate module's source; thresholds and labels alone are not
+        enough once facegate.py or motiongate.py changes."""
+        labels = self.labels(self.face_labels())
+        doc = calibrate.record("face", labels, None, self.d)
+        self.assertEqual(doc["code_sha256"], calibrate.sha256_file(facegate.__file__))
+        self.assertTrue(calibrate.status("face", facegate.THRESHOLDS)["thresholds_calibrated"])
+        real = calibrate.code_sha256
+        try:   # the gate's code changed, its thresholds did not
+            calibrate.code_sha256 = lambda gate: "0" * 64
+            self.assertFalse(calibrate.status("face", facegate.THRESHOLDS)["thresholds_calibrated"])
+            self.assertFalse(facegate.gate(self.d / "onepupil.png", self.d / "out")["thresholds_calibrated"])
+        finally:
+            calibrate.code_sha256 = real
+        path = calibrate.record_path("face")
+        for code in ("f" * 64, None):   # a record naming other code, or none (an older record), is not calibrated
+            rec = {**doc, "code_sha256": code} if code else {k: v for k, v in doc.items() if k != "code_sha256"}
+            path.write_text(json.dumps(rec), encoding="utf-8")
+            self.assertFalse(calibrate.status("face", facegate.THRESHOLDS)["thresholds_calibrated"], code)
+        mp4 = write_clip(self.d / "smooth.mp4", range(N))
+        bad = write_clip(self.d / "stutter.mp4", [i - (i % 4 == 3) for i in range(N)])
+        mdoc = calibrate.record("motion", self.labels([self.item("motion", "motion/smooth", mp4, "pass"),
+                                                       self.item("motion", "motion/stutter", bad, "fail")], "m.json"),
+                                None, self.d)
+        self.assertEqual(mdoc["code_sha256"], calibrate.sha256_file(motiongate.__file__))
+        self.assertTrue(calibrate.status("motion", motiongate.THRESHOLDS)["thresholds_calibrated"])
+        calibrate.record_path("motion").write_text(json.dumps({**mdoc, "code_sha256": "f" * 64}), encoding="utf-8")
+        self.assertFalse(motiongate.gate_clip(mp4, self.d / "g")["thresholds_calibrated"])
+
     def test_frames_scope_a_label_and_a_review_is_a_false_alarm(self):
         mp4 = write_clip(self.d / "jump.mp4", range(N), shifts={20: 100})   # a clear jump at frame 20
         items = [self.item("motion", "motion/jump@20", mp4, "fail", frames=[20, 20]),
@@ -158,6 +187,7 @@ class SceneFourteenCalibrationTests(unittest.TestCase):
             self.assertEqual((res["fn"], res["missed"]), (0, []), gate)
             rec = json.loads(calibrate.record_path(gate).read_text())
             self.assertEqual(rec["calibrated_on"], sha, gate)
+            self.assertEqual(rec["code_sha256"], calibrate.code_sha256(gate), gate)
             self.assertEqual(rec["result"], {k: res[k] for k in ("tp", "fp", "tn", "fn")}, gate)
         self.assertTrue(calibrate.status("face", facegate.THRESHOLDS)["thresholds_calibrated"])
         self.assertTrue(calibrate.status("motion", motiongate.THRESHOLDS)["thresholds_calibrated"])

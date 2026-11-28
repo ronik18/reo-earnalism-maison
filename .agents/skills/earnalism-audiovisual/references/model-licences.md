@@ -38,8 +38,10 @@ for this skill's use, not legal advice.
   developers' guidance on fitness, not as a ban on commercial use of outputs: the licence
   grants output use expressly. The residual risk is low. To remove it entirely, a stricter
   route is to retouch only with Apache-2.0 models.
-- **No attribution is required for outputs.** We still credit "AI-generated illustration" in
-  each film's end card and description, and record the generator and licence per still.
+- **No attribution is required for outputs.** Nothing about AI is shown on screen in any film
+  or reel (R9, owner, 28 Nov 2026): the AI disclosure lives off-screen, written into each media
+  file's metadata and shown on Maison's title page and player. We record the generator and
+  licence per still.
 - **No warranty, including on training data.** Section IV disclaims non-infringement. As for
   every generator here, the pick review rejects any still that resembles a recognisable real
   person, logo or existing artwork.

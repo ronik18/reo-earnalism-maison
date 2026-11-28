@@ -3,6 +3,7 @@
  "gate": "face",
  "calibrated_on": "63c5210a758f5a11dee8285f36f4c297b309299e9b81c080af05366f01d29976",
  "labels": "references/calibration/scene14-labels.json",
+ "code_sha256": "1c3b7124257686f2e8baac7b54964de6f1d9601a1f0d12793e0a8bd9d573e8c2",
  "thresholds": {
   "step": 2,
   "sclera_max_sat": 70,

@@ -383,8 +383,10 @@ tn and fn (a review counts as a false alarm on a known-good item; only a fail ca
 `--propose` tries a small grid of the clear-fail thresholds and keeps the fewest false alarms among candidates that
 miss nothing (a candidate that misses a known-bad item is refused, whatever it saves); `--record` writes
 `references/calibration/<gate>-thresholds.json` only when fn is 0 and every labelled file is present unchanged.
-A gate reports `thresholds_calibrated: true` and `calibrated_on: <labels sha256>` only while its thresholds equal
-that record and the labels file is unchanged. Result on 28 Nov: face tp 4, fp 0, tn 3, fn 0; motion tp 2, fp 1
+The record also pins the gate's code: `code_sha256` is the sha256 of `facegate.py` or `motiongate.py`. A gate
+reports `thresholds_calibrated: true` and `calibrated_on: <labels sha256>` only while its thresholds equal that
+record, the labels file is unchanged and the gate's source still has that sha256; any change to the gate's code
+needs `calibrate --record` again. Result on 28 Nov: face tp 4, fp 0, tn 3, fn 0; motion tp 2, fp 1
 (12a's performed motion goes to review), tn 3, fn 0; the grids kept the current values (motion `spike_rel` 7 would
 miss take 3). Not labelled, and not certified by either gate: take 9r's morphing pot, detached foot and lurch,
 14y's growing leaf, gaze and earrings (shape, anatomy and continuity, outside both gates), and the two moons of the

@@ -16,8 +16,10 @@ only findings on those frames count (a fail must be caught there; a pass must ra
 with the fewest false positives (the current values win a tie). A candidate that misses any known-bad item is
 refused, however few false alarms it has. `record` writes references/calibration/<gate>-thresholds.json only when
 fn == 0 and every labelled file was found with its recorded sha256; it names the labels' sha256 as
-`calibrated_on`. A gate reports `thresholds_calibrated: true` only while its thresholds equal that record and the
-labels file still has that sha256 (`status`). Calibration covers the labelled evidence only, never more.
+`calibrated_on` and the sha256 of the gate module's source (facegate.py or motiongate.py) as `code_sha256`. A gate
+reports `thresholds_calibrated: true` only while its thresholds equal that record, the labels file still has that
+sha256 and the gate's source still has that sha256 (`status`): a change to the gate's code, even one that leaves its
+thresholds alone, needs a new calibration. Calibration covers the labelled evidence only, never more.
 """
 import hashlib
 import itertools
@@ -75,6 +77,11 @@ def _gate_module(gate):
         from . import motiongate
         return motiongate
     raise CalibrationRefused(f"unknown gate {gate!r} (face or motion)")
+
+
+def code_sha256(gate) -> str:
+    """The sha256 of the gate module's source file (facegate.py or motiongate.py): a calibration pins this code."""
+    return sha256_file(_gate_module(gate).__file__)
 
 
 def defaults(gate) -> dict:
@@ -210,7 +217,7 @@ def record(gate: str, labels_path, thresholds: dict = None, base=None, out=None)
     except ValueError:
         rel = labels_path.as_posix()
     doc = {"schema": RECORD_SCHEMA, "gate": gate, "calibrated_on": sha, "labels": rel,
-           "thresholds": json.loads(json.dumps(t)),
+           "code_sha256": code_sha256(gate), "thresholds": json.loads(json.dumps(t)),
            "result": {k: res[k] for k in ("tp", "fp", "tn", "fn")},
            "false_alarms": res["false_alarms"], "items": [{k: r.get(k) for k in ("id", "verdict", "predicted")}
                                                           for r in res["items"]],
@@ -223,7 +230,8 @@ def record(gate: str, labels_path, thresholds: dict = None, base=None, out=None)
 
 def status(gate: str, thresholds: dict, path=None) -> dict:
     """{"thresholds_calibrated", "calibrated_on"} for a gate run with `thresholds`: calibrated only when a record
-    exists, holds fn == 0, its thresholds equal these, and its labels file still has the sha256 it names."""
+    exists, holds fn == 0, its thresholds equal these, its labels file still has the sha256 it names, and the gate
+    module's source still has the code_sha256 it names (a record without one is not calibrated)."""
     path = Path(path) if path else record_path(gate)
     no = {"thresholds_calibrated": False, "calibrated_on": None}
     try:
@@ -233,6 +241,8 @@ def status(gate: str, thresholds: dict, path=None) -> dict:
     if not isinstance(doc, dict) or doc.get("gate") != gate or (doc.get("result") or {}).get("fn") != 0:
         return no
     if doc.get("thresholds") != json.loads(json.dumps(thresholds)):
+        return no
+    if doc.get("code_sha256") != code_sha256(gate):
         return no
     labels = Path(doc.get("labels") or "")
     labels = labels if labels.is_absolute() else SKILL / labels

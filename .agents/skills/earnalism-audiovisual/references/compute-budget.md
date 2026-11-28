@@ -114,7 +114,8 @@ memory and logs `memory not read`). The built job's `build-manifest.json` carrie
   reserved in full and finishes in one session.
 - **Re-run guard.** The first cell after the config mounts Drive and, before any GPU work, install or
   download, stops if the job's Drive folder already holds a COMPLETE `manifest.json` of the same job id ("this
-  job already finished and uploaded; collect it with exchange-collect, or build a new job to re-run"). An
+  job already finished: its Drive folder holds a COMPLETE manifest; collect it (exchange-collect, or import from
+  the Drive folder), or build a new job to re-run (a second run is billed again; nothing was started)"). An
   INCOMPLETE manifest does not stop a run. The guard reads the Drive folder only; the R2 exchange cannot be read
   by the notebook.
 - `stills`: the FLUX transformer loads 8-bit below 30 GiB already, at the same rate, so the fallback only

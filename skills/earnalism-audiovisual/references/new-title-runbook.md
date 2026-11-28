@@ -33,7 +33,9 @@ totals, not in the per-scene median.
 
 Measure your own figures with `python3 -m eav.cli cost-report --ledger <ledger> --title <slug> [--scenes N]`. It sums
 settled reservations only (a reserved entry, or a forecast, is not a cost) and prints `N x` the median settled cost per
-scene, labelled with how many scenes it rests on.
+scene, labelled with how many scenes it rests on. A resumed job is one chain with its resumes: its forecast is the sum of
+the chain's reservations and its overrun the chain's settled total above that; a chain with no recorded forecast shows
+`n/a`.
 
 **These numbers are estimates drawn from বিচারক scene 14 (f01s014), a single scene; they are not a quote for a new
 title.** Settled CU of that scene on the 2026-11 ledger: stills 2.85 (9 jobs, 4 re-runs), final Wan clips 5.43

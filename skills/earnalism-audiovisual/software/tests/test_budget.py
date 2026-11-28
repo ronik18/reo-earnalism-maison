@@ -273,6 +273,37 @@ class CostSummaryTests(unittest.TestCase):
         self.assertEqual(row.split()[3:5], ["0.50", "0.50"])                  # the recorded one, its overrun
         self.assertIn("(1 of 2 without a recorded forecast)", row)
 
+    def test_cost_summary_counts_a_resume_chain_forecast_and_overrun_together(self):
+        """Final review Important 1: settle books the job's entry at most its reservation and the excess on the
+        last resume, so a per-entry overrun hid the chain's. Job 2.8 + resume 2.8 settled at 7.0: forecast 5.6,
+        overrun 1.4."""
+        with tempfile.TemporaryDirectory() as t:
+            led = Ledger(Path(t) / "l.json")
+            led.reserve("t", "2026-11", 2.8, "clips-f01s001")
+            led.reserve("t", "2026-11", 2.8, "clips-f01s001-resume-1", resume_of="clips-f01s001")
+            led.settle("clips-f01s001", 7.0)
+            entries = led._load()
+        clips = cost_summary(entries, "t")["kinds"]["clips"]
+        self.assertEqual((clips["jobs"], clips["resumes"], clips["no_forecast"]), (1, 1, 0))
+        self.assertEqual((clips["settled_cu"], clips["forecast_cu"], clips["overrun_cu"]), (7.0, 5.6, 1.4))
+        code, text = self.cost_report(entries)
+        row = next(line for line in text.splitlines() if line.startswith("clips"))
+        self.assertEqual(row.split()[1:5], ["1", "7.00", "5.60", "1.40"])
+
+    def test_cost_report_shows_n_a_for_a_chain_without_a_recorded_forecast(self):
+        """A chain whose job recorded no forecast is n/a, never 0.00, even when its resume recorded one."""
+        e = lambda jid, units, **kw: {"job_id": jid, "title": "t", "month": "2026-11", "units": units,
+                                      "state": "settled", **kw}
+        for resume in (e("clips-f01s001-resume-1", 2.0, resume_of="clips-f01s001"),
+                       e("clips-f01s001-resume-1", 2.0, resume_of="clips-f01s001", forecast_units=1.0)):
+            entries = [e("clips-f01s001", 1.0), resume]
+            clips = cost_summary(entries, "t")["kinds"]["clips"]
+            self.assertEqual((clips["no_forecast"], clips["forecast_cu"], clips["overrun_cu"]), (1, 0.0, 0.0))
+            code, text = self.cost_report(entries)
+            row = next(line for line in text.splitlines() if line.startswith("clips"))
+            self.assertEqual(row.split()[3:5], ["n/a", "n/a"])
+            self.assertIn("(1 of 1 without a recorded forecast)", row)
+
     def test_cost_report_stops_on_a_title_with_nothing_settled(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):

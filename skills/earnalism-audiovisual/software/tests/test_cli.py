@@ -784,7 +784,9 @@ class RoundTwo:
         cards = json.loads((fdir / "cards" / "cards.json").read_text(encoding="utf-8"))
         self.assertEqual(cards["credits_lines"], ["An Author"])   # R9 (28 Nov 2026): the author only
         self.assertNotIn("A Voice", json.dumps(cards))
-        self.assertIn("--narrator 'A Voice' is not shown on screen", out)
+        self.assertIn("--narrator 'A Voice' is accepted, but no narrator is named on screen; the narration is "
+                      "disclosed as AI-generated in the file metadata and on the edition's information panels", out)
+        self.assertNotIn("credited", out)
         for path in (mp4, fdir / "film-01.burned.mp4"):
             tags = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format_tags", "-of", "json",
                                               str(path)], check=True, capture_output=True, text=True).stdout)

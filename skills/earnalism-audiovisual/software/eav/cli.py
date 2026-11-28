@@ -2508,8 +2508,8 @@ def _film_shots(args, rec, plan, t, scs):
         if not getattr(args, need):
             raise Stop(f"--shots needs --{need} (the title card and the credits card)", f"Rerun with --{need}")
     if getattr(args, "narrator", None):   # R9 (owner, 28 Nov 2026): accepted, never rendered
-        print(f"Note: --narrator {args.narrator!r} is not shown on screen; the narration voice is credited "
-              "off-screen (title page, player and the file metadata).")
+        print(f"Note: --narrator {args.narrator!r} is accepted, but no narrator is named on screen; the "
+              "narration is disclosed as AI-generated in the file metadata and on the edition's information panels.")
     only = getattr(args, "scene", None)   # G6: one scene's own cut, for its review; the whole film is untouched
     if only:
         scs = [sc for sc in scs if sc["scene_id"] == only]

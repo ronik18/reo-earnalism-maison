@@ -298,12 +298,16 @@ def cost_summary(entries: list, title: str) -> dict:
     forecast is never summed as one). Per job kind: jobs, settled_cu, forecast_cu (the reserved units of those
     jobs that recorded one: reserve keeps `forecast_units`, settle leaves it; an older entry has none and is
     counted in `no_forecast`), overrun_cu (settled above forecast, summed), reruns (ids carrying -rN), zero_cost
-    (settled at 0: never ran, or retired). A resume reservation (`resume_of`) is not a job: its units add to the
-    kind of the job it resumes and it is counted in `resumes`. Per scene (the fNNsNNN in the id): settled_cu.
+    (settled at 0: never ran, or retired). A resume reservation (`resume_of`) is not a job: it is counted in
+    `resumes` and belongs to the chain of the job it resumes. Forecast and overrun are taken per chain (the job and
+    its resumes), because settle books the job's entry at most what it reserved and the excess on the last resume:
+    the chain's forecast is the sum of its entries' forecasts and its overrun is the chain's settled total above
+    that, floored at 0. A chain any of whose entries has no recorded forecast counts in `no_forecast` and adds to
+    neither figure. Per scene (the fNNsNNN in the id): settled_cu.
     Re-run convention: every id carrying -rN, -r1 included, counts as one re-run (a fix job such as fix-r1 redoes
     takes); a first attempt that was itself named -r1 (stills-f01s014-scene-r1) is therefore counted as well, an
     over-count of at most one per lineage."""
-    kinds, scenes = {}, {}
+    kinds, scenes, chains = {}, {}, {}
     open_n = 0
     for e in entries:
         if e.get("title") != title:
@@ -312,25 +316,35 @@ def cost_summary(entries: list, title: str) -> dict:
             open_n += 1
             continue
         jid = e["job_id"]
-        k = kinds.setdefault(_kind(e.get("resume_of") or jid, title),
+        root = e.get("resume_of") or jid
+        k = kinds.setdefault(_kind(root, title),
                              {"jobs": 0, "settled_cu": 0.0, "forecast_cu": 0.0, "overrun_cu": 0.0,
                               "reruns": 0, "zero_cost": 0, "resumes": 0, "no_forecast": 0})
         units = float(e["units"])
         k["settled_cu"] += units
+        chain = chains.setdefault(root, {"kind": k, "settled": 0.0, "forecast": 0.0, "known": True, "job": False})
+        chain["settled"] += units
+        if e.get("forecast_units") is None:
+            chain["known"] = False
+        else:
+            chain["forecast"] += float(e["forecast_units"])
         if e.get("resume_of"):
             k["resumes"] += 1
         else:
+            chain["job"] = True
             k["jobs"] += 1
             k["reruns"] += bool(_RERUN.search(jid))
             k["zero_cost"] += units == 0
-            if e.get("forecast_units") is None:
-                k["no_forecast"] += 1
-            else:
-                k["forecast_cu"] += float(e["forecast_units"])
-                k["overrun_cu"] += max(0.0, units - float(e["forecast_units"]))
         m = _SCENE.search(jid)
         if m:
             scenes[m.group()] = scenes.get(m.group(), 0.0) + units
+    for c in chains.values():   # the job and its resumes together: settle may book the excess on a resume
+        k = c["kind"]
+        if not c["known"]:
+            k["no_forecast"] += c["job"]
+            continue
+        k["forecast_cu"] += c["forecast"]
+        k["overrun_cu"] += max(0.0, c["settled"] - c["forecast"])
     for k in kinds.values():
         for f in ("settled_cu", "forecast_cu", "overrun_cu"):
             k[f] = round(k[f], 4)
