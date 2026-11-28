@@ -1,9 +1,10 @@
 # Owner tasks
 
 Things only the owner can do. Claude keeps this list current; tick an item by telling Claude it is done.
-Last updated: 27 Nov 2026.
+Last updated: 28 Nov 2026.
 
 ## Approvals
+- [ ] **Recast review, batch 1** (sent 28 Nov): নিশীথে, আপদ, ঠাকুর্দ্দা in the new four-voice cast (zip with full stories and 3 flagged-line clips). For each story say "Approve" or name a line/time to redo. মানভঞ্জন and অতিথি follow after their 3 plainly cut-off lines are re-voiced (and প্রতিহিংসা's one cut line too); the other stories follow as Modal finishes them.
 - [x] **Monday review page** (27 Nov, 18:54Z): you approved the ক্ষুধিত পাষাণ correction and its cover. It is live (revision 335dd363, published 19:33Z); readers' places and notes moved with it. New titles will appear on https://theearnalism.com/en/staff/review/ as they are packaged.
 - [ ] **Check the new titles while signed in** (optional): open a few of the 13 titles from Explore and try the "Side by side" toggle on ক্ষুধিত পাষাণ. Every title passed the browser check before publishing; anonymous visitors see the free preview and are asked to sign in for the rest.
 - Standing instruction (25 Nov): publish every title that is ready (clearance and cover approved, browser acceptance passed, deployed). Each title you approve on the Monday page follows.
