@@ -4,8 +4,8 @@
   python3 -m eav.cli plan --root <dir>
   python3 -m eav.cli job <narration|stills|music|reel_clips|film_clips> --root <dir> --rates <rates.json>
                          [--film N | --reel N] [--spec <spec.json>] [--clause "..."]
-  python3 -m eav.cli job sfx --root <dir> --rates <rates.json> --film N --spec <sfx.json> [--job-id <id>]
-                         ({"sfx": {"<name>": "<search words>"}}: a CPU-only Colab job, about 0 CU, that fetches CC0 or
+  python3 -m eav.cli job sfx --root <dir> --rates <rates.json> [--film N] --spec <sfx.json> [--job-id <id>]
+                         ({"sfx": {"<name>": "<search words>"}}: a CPU-only Colab job (its forecast CU is the CPU rate times its hard stop) that fetches CC0 or
                          author-released public-domain sounds from Wikimedia Commons into sfx/<job>/ with licences.json;
                          needs units_per_hour_cpu in rates.json; then `cue --fx` uses them; references/film-recipe.md)
   python3 -m eav.cli job retouch --root <dir> --rates <rates.json> --film N --spec <retouch.json>
@@ -617,7 +617,7 @@ def _colab_action(rec, job) -> str:
     drive = _json(job["manifest"]).get("drive_dir", colab_jobs.DRIVE_ROOT)
     r = f"--root {rec.root}"
     if job["kind"] == "sfx":   # CPU runtime, manual Drive route (the R2 exchange is for the GPU kinds)
-        return (f"Run the sfx notebook in Colab on a CPU runtime (no GPU, about 0 CU): copy {job['inputs_zip']} to Drive "
+        return (f"Run the sfx notebook in Colab on a CPU runtime (no GPU): copy {job['inputs_zip']} to Drive "
                 f"{drive}/, open {job['notebook']}, Runtime > Change runtime type > CPU, set RUN = True in the first "
                 f"cell, Run all; download that Drive folder, then: {PROG} import {job['job_id']} --root {rec.root} "
                 f"--from <downloaded folder> --units <CU shown in Colab>. If it ran but cannot be imported: {PROG} "
@@ -775,26 +775,6 @@ def _scene_route(rec, root, sid) -> str:
             f"then). The whole film: {PROG} status {r} (without --scene)")
 
 
-def _fresh_sfx(rec, root) -> str:
-    """The sfx job imported last, if no scene mix uses its sounds yet: point at `cue --fx` (the sounds and the
-    licences.json that vouches for them sit in sfx/<job>/; cue refuses a sound without an accepted record)."""
-    imports = [e["detail"]["job_id"] for e in rec.data["events"] if e["stage"] == "import" and e["result"] == "accepted"]
-    jobs = {j["job_id"]: j for j in _jobs(rec)}
-    if not imports or imports[-1] not in jobs or jobs[imports[-1]]["kind"] != "sfx" or _ended(jobs[imports[-1]]):
-        return ""
-    jid = imports[-1]
-    used = any(f"/sfx/{jid}/licences.json" in p.read_text(encoding="utf-8", errors="replace")
-               for p in (root / "film").glob("*/audio/*.mix.json"))
-    if used:
-        return ""
-    folder = root / "sfx" / jid
-    return (f"Sounds imported into {folder} (licences.json beside them). Mix them into a scene: write fx.json "
-            f'({{"ambience": [{{"path": "{folder}/<name>-1.wav", "at", "gain_db", "fin", "fout"}}], "foley": [...]}}; '
-            f"paths relative to fx.json or absolute), then {PROG} cue --root {root} --film <n> --scene <scene id> --stems <music job id> --fx "
-            f"fx.json; cue refuses any sound whose record is not CC0 or author-released public domain "
-            f"(listen to any flagged for review first)")
-
-
 def next_action(root, scene=None) -> str:
     root = Path(root)
     if not (root / "record.json").is_file():
@@ -811,9 +791,6 @@ def next_action(root, scene=None) -> str:
     pending = [j for j in jobs if not j["imported"] and not _ended(j) and (scene is None or j["scene"] == scene)]
     if pending:
         return _colab_action(rec, pending[0])
-    fresh = _fresh_sfx(rec, root)
-    if fresh:
-        return fresh
     if scene:
         return _scene_route(rec, root, scene)
     r = f"--root {root}"
@@ -1329,6 +1306,16 @@ def cmd_import(args):
                   + ", ".join(detail["sfx_review"]) + ". Listen to each; delete none, simply leave it out of fx.json.")
         if detail.get("sfx_missing"):
             print("No CC0 or author-released sound was found for: " + ", ".join(detail["sfx_missing"]) + ".")
+        folder = rec.root / "sfx" / args.job_id
+        music = sorted({j["job_id"] for j in _jobs(rec) if j["kind"] == "music" and j["imported"] and not _ended(j)})
+        stems = (f"--stems {music[-1]}" if len(music) == 1 else
+                 f"--stems <one of: {', '.join(music)}>" if music else None)
+        print(f"Sounds are in {folder} with licences.json beside them. To use them, list each in fx.json "
+              f'({{"ambience": [{{"path": "{folder}/<name>-1.wav", "at", "gain_db", "fin", "fout"}}], "foley": [...]}}), '
+              + (f"then {PROG} cue --root {rec.root} --film <n> --scene <scene id> {stems} --fx fx.json; "
+                 if stems else f"and once the scene's music job is imported ({PROG} job music), run "
+                               f"{PROG} cue --root {rec.root} --film <n> --scene <scene id> --stems <music job id> --fx fx.json; ")
+              + "cue refuses any sound whose record is not CC0 or author-released public domain.")
 
 
 # ---------------------------------------------------------------- ElevenLabs takes

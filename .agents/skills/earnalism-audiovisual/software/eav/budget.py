@@ -69,16 +69,21 @@ def run_seconds(job: dict, rates: dict, gpu: str = None) -> float:
     return secs
 
 
+def cpu_rate(rates: dict) -> float:
+    """CU per hour of a Colab CPU runtime: the top-level units_per_hour_cpu of rates.json. Never defaulted."""
+    v = rates.get("units_per_hour_cpu") if isinstance(rates, dict) else None
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v < 0:
+        raise ValueError("rates.json has no units_per_hour_cpu (CU per hour of a Colab CPU runtime, from Colab's "
+                         "resource panel or its published rates); a sfx job is never forecast without it")
+    return v
+
+
 def units_per_hour(job: dict, rates: dict, gpu: str = None) -> float:
     """CU per hour on `gpu`. A100 non-film jobs use the measured A100 rate (units_per_hour_a100 of their own
     entry, else film_clips'); a rate that is not measured stops the forecast, it is never defaulted."""
     gpu = gpu or _preferred(job)
-    if gpu == "cpu":   # the sound job runs on a CPU runtime: the top-level units_per_hour_cpu of rates.json
-        v = rates.get("units_per_hour_cpu") if isinstance(rates, dict) else None
-        if isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0:
-            raise ValueError("rates.json has no units_per_hour_cpu (CU per hour of a Colab CPU runtime): a CPU job "
-                             "cannot be forecast")
-        return v
+    if gpu == "cpu":   # the sound job runs on a CPU runtime
+        return cpu_rate(rates)
     rate = rates[job["kind"]]
     if job["kind"] == "film_clips":
         return rate["units_per_hour_" + gpu]

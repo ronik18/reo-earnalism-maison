@@ -181,7 +181,7 @@ def _sfx_check(present: dict, requested: dict) -> dict:
         found.add(name)
         if not cue.sfx_matches_query(records[n], requested[name]):
             review.append(n)
-    return {"review": review, "missing": sorted(set(requested) - found)}
+    return {"review": review, "missing": sorted(set(requested) - found), "records": records}
 
 
 def _flat_name(kind: str, name: str) -> str:
@@ -287,8 +287,7 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
         return {**meta, "licence": rec.get("licence"), "licence_basis": cue.licence_ok(rec),
                 "needs_review": name in sfx_info["review"]}
 
-    sfx_records = (json.loads(present["sfx-licences.json"].read_text(encoding="utf-8"))
-                   if sfx_info is not None else {})
+    sfx_records = sfx_info["records"] if sfx_info is not None else {}
     artifacts = [record.add_artifact("retouch_mask" if kind == "retouch" and name.endswith("--mask.png")
                                      else kind, placed(name), meta_of(name))
                  for name in sorted(outputs)]

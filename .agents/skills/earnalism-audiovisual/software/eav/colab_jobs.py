@@ -18,7 +18,7 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .budget import SESSION_S, BudgetExceeded, forecast, forecast_seconds, gpu_seconds, run_seconds
+from .budget import SESSION_S, BudgetExceeded, cpu_rate, forecast, forecast_seconds, gpu_seconds, run_seconds
 from .voice import audition_units, validate_directions, voice_units
 
 NARRATION_REPO = "ai4bharat/indic-parler-tts"
@@ -583,14 +583,12 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
               f"INPUT_ZIP_SHA256 = {zip_sha!r}\nMODEL_REPO = {repo!r}\n"
               f"MODEL_REVISION = {revision!r}\nSTEPS = {steps!r}\n"
               f"DRIVE_JOB_DIR = {DRIVE_ROOT + '/' + title + '/' + job_id!r}\n"
-              f"# Hard wall-clock stop on the preferred GPU = its run's seconds inside the reservation (R25); the L4\n"
-              f"# fallback has its own below, and the reservation covers whichever costs more CU\n"
+              + ("# Hard wall-clock stop = this run's seconds inside the reservation (R25); CPU runtime, no GPU\n" if cpu else
+                 "# Hard wall-clock stop on the preferred GPU = its run's seconds inside the reservation (R25); the L4\n"
+                 "# fallback has its own below, and the reservation covers whichever costs more CU\n") +
               f"DEADLINE_SECONDS = {int(deadline_s)}\nMANIFEST_RESERVE_S = {MANIFEST_RESERVE_S}\n"
               f"PACKAGES = {PACKAGES[kind]!r}\nEXCHANGE_SCHEMA = {EXCHANGE_SCHEMA!r}\n")
     if cpu:
-        config = config.replace("# Hard wall-clock stop on the preferred GPU = its run's seconds inside the reservation (R25); the L4\n"
-                                "# fallback has its own below, and the reservation covers whichever costs more CU\n",
-                                "# Hard wall-clock stop = this run's seconds inside the reservation (R25); CPU runtime, no GPU\n")
         config += "GPU_SETTINGS = 'none (CPU runtime)'\n"
     else:
         config += (f"# The GPU cell stops before any download below this much GPU memory (0: any GPU)\n"
@@ -630,9 +628,8 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
     if cpu:
         intro = (f"# Earnalism {kind} job `{job_id}`\n\n**Prepared, not run. CPU runtime only (no GPU).** Input zip "
                  f"SHA256 `{zip_sha}`. Before running: Runtime -> Change runtime type -> CPU (the standard runtime), "
-                 f"Save. Set `RUN = True` in the first cell, then run all. With the R2 exchange (`exchange.json` in "
-                 f"`{DRIVE_ROOT}/{title}/{job_id}/`) the notebook downloads `inputs.zip` itself and uploads the outputs when it finishes. "
-                 f"Outputs and `manifest.json` (sha256 of every output) land in the Drive folder.\n\nIt searches Wikimedia Commons "
+                 f"Save. Set `RUN = True` in the first cell, then run all. Copy `inputs.zip` into the Drive folder "
+                 f"`{DRIVE_ROOT}/{title}/{job_id}/` first. Outputs and `manifest.json` (sha256 of every output) land in that folder.\n\nIt searches Wikimedia Commons "
                  f"for each sound name and keeps only CC0 files or public domain released by the author, each with "
                  f"its licence record (`sfx-licences.json`), converted to WAV. **Hard stop:** {int(deadline_s)} s "
                  f"from the clock cell; the runtime is unassigned at it and the manifest says INCOMPLETE.\n")
@@ -787,10 +784,7 @@ def derive_compute(kind: str, spec: dict, rates: dict, items: int) -> dict:
 
 def _derive_sfx(spec: dict, rates: dict, items: int) -> dict:
     """The sound job's forecast inputs. It runs on a CPU runtime, so it needs the CPU rate and nothing else."""
-    cpu = rates.get("units_per_hour_cpu") if isinstance(rates, dict) else None
-    if isinstance(cpu, bool) or not isinstance(cpu, (int, float)) or not math.isfinite(cpu) or cpu < 0:
-        raise ValueError("rates.json has no units_per_hour_cpu (CU per hour of a Colab CPU runtime, from Colab's "
-                         "resource panel or its published rates); a sfx job is never forecast without it")
+    cpu_rate(rates)
     if "min_vram_gib" in spec or "gpu_fallback" in spec:
         raise ValueError("a sfx job runs on a CPU runtime: min_vram_gib and gpu_fallback do not apply")
     if not _film_sfx(spec):

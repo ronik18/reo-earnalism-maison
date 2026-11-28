@@ -2808,7 +2808,7 @@ class SfxJobCliTests(unittest.TestCase):
         self.assertFalse((self.root / "jobs").exists() and any((self.root / "jobs").iterdir()))
         self.assertFalse((self.d / "titles" / "allowance-ledger.json").exists())
 
-    def test_import_of_an_sfx_job_points_at_cue_fx(self):
+    def import_sfx(self):
         import hashlib
         self.build()
         job = self.root / "jobs" / "sfx-one"
@@ -2826,8 +2826,30 @@ class SfxJobCliTests(unittest.TestCase):
             "packages": {}, "outputs": {n: hashlib.sha256(b).hexdigest() for n, b in files.items()}}))
         code, out = run("import", "sfx-one", "--root", self.root, "--from", dl, "--units", "0.02")
         self.assertEqual(code, 0, out)
+        return out
+
+    def test_import_of_an_sfx_job_prints_the_cue_fx_pointer(self):
+        out = self.import_sfx()
         self.assertTrue((self.root / "sfx" / "sfx-one" / "crows-1.wav").is_file())
-        nxt = out.rsplit("Next:", 1)[1]
-        self.assertIn("cue", nxt)
-        self.assertIn("--fx", nxt)
-        self.assertIn("sfx/sfx-one", nxt)
+        msg = out.split("Imported", 1)[1].rsplit("Next:", 1)[0]
+        self.assertIn("sfx/sfx-one", msg)
+        self.assertIn("cue", msg)
+        self.assertIn("--fx", msg)
+        # no music job exists: never name a --stems id
+        self.assertNotIn("--stems sfx", msg)
+        self.assertIn("--stems <music job id>", msg)
+        self.assertIn("job music", msg)
+
+    def test_scene_and_film_routes_are_unaffected_by_an_sfx_import(self):
+        base = self.d / "titles" / "other"
+        self.assertEqual(run("init", self.src, "--root", base)[0], 0)
+        self.assertEqual(run("plan", "--root", base)[0], 0)
+        scene = json.loads((self.root / "plan.json").read_text())["plan"]["films"][0]["scenes"][0]["scene_id"]
+
+        def nxt(root, *extra):
+            out = run("status", "--root", root, *extra)[1]
+            return out.rsplit("Next:", 1)[1].replace(str(root), "ROOT")
+        self.import_sfx()
+        self.assertEqual(nxt(self.root), nxt(base))
+        self.assertEqual(nxt(self.root, "--scene", scene), nxt(base, "--scene", scene))
+        self.assertNotIn("licences.json", nxt(self.root))
