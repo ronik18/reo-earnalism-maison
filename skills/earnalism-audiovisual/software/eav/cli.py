@@ -82,6 +82,14 @@
   python3 -m eav.cli reel <n> --root <dir> --script <script.json> [--hashtags ...]
   python3 -m eav.cli reel <n> --root <dir> --plan-shots           (after reel narration import)
   python3 -m eav.cli reel <n> --root <dir> [--score <wav> --score-route ...] [--accept-qc <unit_key,...>]
+  python3 -m eav.cli score <job_id> --root <dir> [--redo --rates <rates.json>]
+                         (signal-level narration quality score 0-100 of the current takes (redone ones
+                          included), as the mix plays them: quality/<job_id>.json and a quality/scored
+                          event; lines grouped redo/listen. --redo below the gate (80) builds one
+                          job narration --redo-units per chunk (never a unit in a pending redo, at most
+                          3 rounds per unit). film, bundle-audio and preview refuse an expressive title
+                          whose current score is missing, stale or below 80 unless --accept-score <the
+                          exact score> (owner, recorded))
   python3 -m eav.cli qc --root <dir>
   python3 -m eav.cli status --root <dir>
   python3 -m eav.cli bundle-audio --root <dir> --out <bundle dir>
@@ -114,7 +122,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path, PureWindowsPath
 
 from . import (budget, cast, colab_jobs, expressive, film, importer, mix, modal_requests, modal_run, narration_join,
-               preview, qc, reel, scenes, social)
+               preview, qc, quality, reel, scenes, social)
 from .record import Record, sha256_file
 from .text import estimate_seconds, sentences
 from .voice import block_parts, voice_units
@@ -871,6 +879,311 @@ def _truncation_gate(rec, groups, accepted: set, cmd: str) -> list:
     return suspects
 
 
+# ---------------------------------------------------------------- quality score (eav.quality)
+def _quality_job(rec, job_id):
+    """The film narration job (or chunk group) `score` measures; a chunk id names its group."""
+    job = _find(rec, job_id)
+    if job is None:
+        chunk = next((j for j in _jobs(rec) if j["job_id"] == job_id), None)
+        if chunk is not None and chunk["chunk"]:
+            job = _find(rec, chunk["chunk"]["group"])
+    if job is None:
+        raise Stop(f"unknown narration job {job_id}", f"{PROG} status --root {rec.root}")
+    if job["kind"] != "narration" or job.get("redo") or not str(job["target"] or "").startswith("film-"):
+        raise Stop(f"{job_id} is not a film narration job; the quality score measures a title's "
+                   "film narration (a redo job's takes are scored with its source job)",
+                   f"{PROG} status --root {rec.root}")
+    if job["retired"] or not job["imported"]:
+        raise Stop(f"{job['job_id']} is {'retired' if job['retired'] else 'not fully imported'}; "
+                   "only the current, imported narration is scored" + _incomplete(rec, "narration", job["target"]),
+                   next_action(rec.root))
+    return job
+
+
+def _expressive(rec, job) -> bool:
+    """A narration job built with the expressive layer (cast.json with `tone`): the gated kind."""
+    _, summary = _job_units(rec, job)
+    return bool(summary and summary.get("expressive"))
+
+
+def _takes_sha256(rec, job, keys, actual=False) -> dict:
+    """unit_key -> sha256 of the take the mix uses now (redone takes included): as recorded at
+    import (cheap: next/status), or of the files on disk (actual: the gates)."""
+    wav_dir = _one_dir(rec, job)
+    recorded = {a["path"]: a["sha256"] for a in rec.data["artifacts"] if a["kind"] == "narration"}
+    out = {}
+    for k in keys:
+        try:
+            p = film.unit_wav(wav_dir, k)
+        except ValueError:
+            out[k] = None
+            continue
+        out[k] = sha256_file(p) if actual else recorded.get(_rel(rec, p))
+    return out
+
+
+def _takes_digest(takes: dict) -> str:
+    return hashlib.sha256(json.dumps(takes, sort_keys=True).encode()).hexdigest()
+
+
+def _redo_history(rec, job):
+    """(unit_key -> redo rounds made, unit_key -> pending redo job id) of a narration job or group:
+    every imported redo of the unit (unit_replaced or unit_redo_suspect) and every pending redo
+    job (built, not imported, not ended) naming it."""
+    members = set(_chunk_ids(job))
+    rounds, pending = {}, {}
+    for e in rec.data["events"]:
+        d = e["detail"]
+        if e["stage"] == "narration" and e["result"] in ("unit_replaced", "unit_redo_suspect") \
+                and d.get("source_job_id") in members:
+            rounds[d["unit_key"]] = rounds.get(d["unit_key"], 0) + 1
+    for j in _jobs(rec):
+        if j["redo"] and j["redo"]["source_job_id"] in members and not j["imported"] and not _ended(j):
+            for k in j["redo"]["unit_keys"]:
+                rounds[k] = rounds.get(k, 0) + 1
+                pending[k] = j["job_id"]
+    return rounds, pending
+
+
+def _holders(rec, job, keys) -> dict:
+    """unit_key -> the job or chunk whose take it is (what --redo-units names)."""
+    return {k: next((c["job_id"] for c in job["chunks"]
+                     if (rec.root / "narration" / c["job_id"] / f"{k}.wav").is_file()), job["job_id"])
+            for k in keys}
+
+
+def _redo_specs(rec, job, result) -> list:
+    """[(chunk id, [unit keys])]: one --redo-units per chunk holding redo lines."""
+    keys = quality.redo_keys(result)
+    holder = _holders(rec, job, keys)
+    return [(c, [k for k in keys if holder[k] == c]) for c in dict.fromkeys(holder[k] for k in keys)]
+
+
+def _redo_commands(rec, job, result) -> list:
+    return [f"{PROG} job narration --root {rec.root} --rates <rates.json> --redo-units {c}:{','.join(ks)}"
+            for c, ks in _redo_specs(rec, job, result)]
+
+
+def _latest_quality(rec, job_id):
+    """The latest quality/scored event detail of a narration job, or None."""
+    return next((e["detail"] for e in reversed(rec.data["events"]) if e["stage"] == "quality"
+                 and e["result"] == "scored" and e["detail"].get("job_id") == job_id), None)
+
+
+def _quality_state(rec, job, actual=False):
+    """None for a job that is not expressive (never gated); else {event, fresh, score, passed,
+    accepted, result (the scored json with the redo history applied now), digest}."""
+    if not _expressive(rec, job):
+        return None
+    rows, _ = _job_units(rec, job)
+    digest = _takes_digest(_takes_sha256(rec, job, list(rows), actual))
+    d = _latest_quality(rec, job["job_id"])
+    st = {"event": d, "digest": digest, "fresh": bool(d) and d.get("takes_set_sha256") == digest,
+          "score": d.get("score") if d else None, "result": None, "accepted": False}
+    st["passed"] = st["fresh"] and quality.passed(st["score"])
+    if st["fresh"]:
+        try:
+            st["result"] = quality.apply_redo_history(_json(rec.root / d["path"]), *_redo_history(rec, job))
+        except (OSError, ValueError, KeyError):
+            st["fresh"] = st["passed"] = False
+        st["accepted"] = any(e["stage"] == "quality" and e["result"] == "accepted"
+                             and e["detail"].get("job_id") == job["job_id"]
+                             and e["detail"].get("takes_set_sha256") == digest
+                             and e["detail"].get("score") == st["score"] for e in rec.data["events"])
+    return st
+
+
+def _score_job(rec, job) -> dict:
+    """Score the current takes of a film narration job (or group), write quality/<job_id>.json and
+    record quality/scored. Returns the result (with the redo history applied)."""
+    rows, _ = _job_units(rec, job)
+    if not rows:
+        raise Stop(f"the job.json rows of {job['job_id']} cannot be read", "Report as a bug")
+    expressive_ = _expressive(rec, job)
+    wav_dir = _one_dir(rec, job)
+    result = quality.score_narration(list(rows.values()), wav_dir, _voices(rec, job), expressive_)
+    quality.apply_redo_history(result, *_redo_history(rec, job))
+    takes = _takes_sha256(rec, job, list(rows), actual=True)
+    replaced = _replacements(rec, job)
+    result.update(job_id=job["job_id"], chunk_job_ids=_chunk_ids(job), target=job["target"],
+                  takes_sha256=takes, takes_set_sha256=_takes_digest(takes),
+                  replaced_units={k: d["job_id"] for k, d in replaced.items()})
+    path = _write_json(rec.root / "quality" / f"{job['job_id']}.json", result)
+    redo = [f for f in result["flagged"] if f["action"] == "redo"]
+    rec.event("quality", "scored", {
+        "job_id": job["job_id"], "score": result["score"], "categories": result["categories"],
+        "quality_min": quality.QUALITY_MIN, "passed": quality.passed(result["score"]),
+        "expressive": expressive_, "lines": result["lines"], "path": _rel(rec, path),
+        "json_sha256": sha256_file(path), "takes_set_sha256": result["takes_set_sha256"],
+        "redo_lines": len(redo), "listen_lines": len(result["flagged"]) - len(redo)})
+    return result
+
+
+def _score_line(result) -> str:
+    s = result["score"]
+    redo = [f for f in result["flagged"] if f["action"] == "redo"]
+    return (f"quality {s:.1f}/100 over {result['lines']} lines ({result['minutes']:.1f} min, "
+            + ("expressive mix" if result["expressive"] else "raw takes") + "): "
+            + (f"≥{quality.QUALITY_MIN:g} ok" if quality.passed(s) else
+               f"below {quality.QUALITY_MIN:g}: {len(redo)} line(s) to redo, "
+               f"{len(result['flagged']) - len(redo)} to listen to"))
+
+
+def _print_score(rec, job, result):
+    print(f"{_used(job)} {job['target']}: {_score_line(result)}")
+    print("  categories: " + ", ".join(f"{c} {v:g}/{quality.WEIGHTS[c]}" for c, v in result["categories"].items()))
+    for action, what in (("redo", "voice again (a new take fixes it)"),
+                         ("listen", "listen (the mix handles level/clipping/edges; capped redos)")):
+        lines = [f for f in result["flagged"] if f["action"] == action]
+        if not lines:
+            continue
+        print(f"  {action}: {len(lines)} line(s) to {what}:")
+        for f in lines:
+            extra = (f" [redo {f['pending_redo']} pending]" if f.get("pending_redo") else
+                     f" [{f['reason']}]" if f.get("reason") else
+                     f" [redone {f['redo_rounds']}x]" if f.get("redo_rounds") else "")
+            print(f"    {f['unit_key']}" + (f" ({f['voice']})" if f.get("voice") else "")
+                  + f": {f['chars']} chars; " + "; ".join(f"{x['category']}: {x['detail']}" for x in f["flags"])
+                  + extra)
+    print(f"  written: {rec.root / 'quality' / (job['job_id'] + '.json')}")
+
+
+def _quality_next(rec, job, r, film_cmd=None):
+    """next_action's quality step for a film narration job: None when nothing is due. Without
+    film_cmd: a missing/stale score, or a low score with lines to redo; with film_cmd: a low score
+    with only lines to listen to that the owner has not accepted (the film step then names
+    --accept-score)."""
+    try:
+        st = _quality_state(rec, job)
+    except (Stop, ValueError, OSError):
+        return f"{PROG} score {job['job_id']} {r}" if film_cmd is None else None
+    if st is None or st["passed"] or st["accepted"]:
+        return None
+    if film_cmd is None:
+        if not st["fresh"]:
+            return (f"{PROG} score {job['job_id']} {r} (the narration quality score, gate "
+                    f"≥ {quality.QUALITY_MIN:g}, of the current takes; film, bundle-audio and preview "
+                    "refuse an expressive title without it)")
+        cmds = _redo_commands(rec, job, st["result"])
+        if cmds:
+            return (f"Quality {st['score']:.1f}/100 is below {quality.QUALITY_MIN:g}: voice the flagged "
+                    f"lines again: {'; '.join(cmds)} (or {PROG} score {job['job_id']} {r} --rates "
+                    "<rates.json> --redo builds them); run and import them, then score again")
+        return None
+    n = len(st["result"]["flagged"])
+    return (f"Quality {st['score']:.1f}/100 is below {quality.QUALITY_MIN:g} and none of its {n} flagged "
+            f"line(s) is left to voice again (quality/{job['job_id']}.json). The owner listens to them; "
+            f"to go ahead on that listen: {film_cmd} --accept-score {st['score']:.1f}")
+
+
+def _quality_gate(rec, job, args, cmd) -> dict:
+    """Refuse film/bundle-audio/preview of an expressive title whose narration has no current
+    score of at least QUALITY_MIN, unless the owner names the exact current score with
+    --accept-score (recorded). Titles without the expressive layer are never gated (None)."""
+    given = getattr(args, "accept_score", None)
+    st = _quality_state(rec, job, actual=True)
+    if st is None:
+        return None
+    r = f"--root {rec.root}"
+    if not st["fresh"]:
+        raise Stop(f"{cmd}: narration {_used(job)} has "
+                   + ("no quality score" if not st["event"] else
+                      f"a quality score ({st['score']:.1f}) of other takes than the current ones")
+                   + f" (gate ≥ {quality.QUALITY_MIN:g} for an expressive title)",
+                   f"{PROG} score {job['job_id']} {r} --rates <rates.json> --redo")
+    if st["passed"]:
+        if given is not None:
+            raise Stop(f"--accept-score {given}: the current score {st['score']:.1f} already passes "
+                       f"{quality.QUALITY_MIN:g}", "Drop --accept-score and rerun")
+        return {"score": st["score"], "takes_set_sha256": st["digest"], "accepted": False}
+    if given is None or round(float(given), 1) != round(float(st["score"]), 1):
+        redo = _redo_commands(rec, job, st["result"])
+        raise Stop(f"QC failure: {cmd}: narration quality {st['score']:.1f}/100 is below "
+                   f"{quality.QUALITY_MIN:g}" + (f" (--accept-score {given} is not the current score)"
+                                                 if given is not None else "")
+                   + f"; {len(redo)} chunk(s) with lines to redo (quality/{job['job_id']}.json)",
+                   f"{PROG} score {job['job_id']} {r} --rates <rates.json> --redo"
+                   + ("" if redo else f" (nothing left to redo: the owner listens to the flagged lines "
+                      f"and may pass --accept-score {st['score']:.1f})"), code=5)
+    rec.event("quality", "accepted", {"job_id": job["job_id"], "score": st["score"],
+                                      "takes_set_sha256": st["digest"], "command": cmd,
+                                      "by": "owner (--accept-score)"})
+    print(f"{cmd}: quality {st['score']:.1f}/100 below {quality.QUALITY_MIN:g} accepted by the owner "
+          "(--accept-score, recorded).")
+    return {"score": st["score"], "takes_set_sha256": st["digest"], "accepted": True}
+
+
+def cmd_score(args):
+    rec = _record(args.root)
+    job = _quality_job(rec, args.job_id)
+    result = _score_job(rec, job)
+    _print_score(rec, job, result)
+    if not args.redo:
+        return
+    if quality.passed(result["score"]):
+        print(f"--redo: nothing to build, the score passes {quality.QUALITY_MIN:g}.")
+        return
+    specs = _redo_specs(rec, job, result)
+    if not specs:
+        print("--redo: no line is left to voice again (each is pending, capped at "
+              f"{quality.MAX_REDO_ROUNDS} rounds, or a listen line); the owner listens.")
+        return
+    if not args.rates:
+        raise Stop("--redo builds narration jobs: pass --rates <rates.json> (the measured rates)",
+                   f"{PROG} score {job['job_id']} --root {rec.root} --rates <rates.json> --redo")
+    for chunk, keys in specs:
+        _redo_units(rec, argparse.Namespace(
+            kind="narration", replace_chunk=None, spec=None, job_id=None, clause=None, reel=None,
+            redo_units=f"{chunk}:{','.join(keys)}", rates=args.rates, ledger=args.ledger))
+
+
+def _import_quality(rec, job):
+    """After a film narration import (or a redo's): when its whole job is imported and expressive,
+    score it (advisory: the import stands) and print the score line."""
+    try:
+        if job["redo"]:
+            src = next((j for j in _jobs(rec) if j["job_id"] == job["redo"]["source_job_id"]), None)
+            logical = _source_logical(rec, src) if src else None
+        else:
+            logical = _source_logical(rec, job)
+        if logical is None or not logical["imported"] or logical["retired"] \
+                or not str(logical["target"] or "").startswith("film-") or not _expressive(rec, logical):
+            return
+        result = _score_job(rec, logical)
+    except (Stop, OSError, KeyError, ValueError, subprocess.CalledProcessError) as e:
+        print(f"Quality score not run ({e}); {PROG} score <job_id> --root {rec.root} runs it.")
+        return
+    print(f"Score (advisory; the import stands; film, bundle-audio and preview need ≥ "
+          f"{quality.QUALITY_MIN:g}): {_used(logical)} {_score_line(result)}"
+          f" (quality/{logical['job_id']}.json; {PROG} score {logical['job_id']} --root {rec.root} lists the lines)")
+
+
+def _status_quality(rec):
+    for g in _logical(rec):
+        if g["kind"] != "narration" or g.get("redo") or g["retired"] or not g["imported"] \
+                or not str(g["target"] or "").startswith("film-"):
+            continue
+        d = _latest_quality(rec, g["job_id"])
+        try:
+            st = _quality_state(rec, g)
+        except (Stop, ValueError, OSError):
+            st = None
+        if st is None and d is None:
+            continue
+        head = f"  quality {g['job_id']} {g['target']}: "
+        if st is None:  # not expressive: never gated
+            print(head + f"{d['score']:.1f}/100 (not gated: no expressive layer)")
+        elif not st["fresh"]:
+            print(head + ("not scored yet" if d is None else f"{d['score']:.1f}/100 is STALE (the takes "
+                          "changed since)") + f": {PROG} score {g['job_id']} --root {rec.root}")
+        elif st["passed"]:
+            print(head + f"{st['score']:.1f}/100 (≥{quality.QUALITY_MIN:g} ok)")
+        else:
+            n = len(quality.redo_keys(st["result"]))
+            print(head + f"{st['score']:.1f}/100 below {quality.QUALITY_MIN:g}: {n} line(s) to redo"
+                  + (" (accepted by the owner)" if st["accepted"] else ""))
+
+
 def _used(job) -> str:
     """How a consumer names the job it used: the id, plus its chunks for a group."""
     return job["job_id"] + (f" (chunks {', '.join(_chunk_ids(job))})" if "of" in job else "")
@@ -987,9 +1300,13 @@ def next_action(root) -> str:
     plan = _plan(rec)
     for i in range(1, len(plan["plan"]["films"]) + 1):
         t = _film_target(i)
-        if not _latest_job(rec, "narration", t):
+        narr = _latest_job(rec, "narration", t)
+        if not narr:
             return (f"{PROG} job narration {r} --film {i} --rates <rates.json with measured "
                     f"s_per_step, units_per_hour, steps, decode_s, export_s>")
+        q = _quality_next(rec, narr, r)  # expressive titles: score -> redo -> score (gate >= 80)
+        if q:
+            return q
         have, missing = _stills_view(rec, t)
         if _tampered(have):
             return _tampered(have)
@@ -1002,10 +1319,13 @@ def next_action(root) -> str:
             return (f"Write the world bible and one FLUX prompt per keyframe (keys <scene_id>-<k>, "
                     f"references/film-recipe.md) into stills.json, then: {PROG} job stills {r} "
                     f"--film {i} --rates <rates.json> --spec stills.json")
+        film_cmd = (f"{PROG} film {r} --film {i} --logo <approved logo lockup> --end-card <approved END> "
+                    f"--score <score bed from earnalism-audiobook-score> --score-route vcsl")
+        q = _quality_next(rec, narr, r, film_cmd)
+        if q:
+            return q
         if not _current_films(rec, t):
-            return (f"{PROG} film {r} --film {i} --logo <approved logo lockup> --end-card <approved END> "
-                    f"--score <score bed from earnalism-audiobook-score> --score-route vcsl "
-                    f"(or --cues-job <imported ACE-Step music job_id>)")
+            return film_cmd + " (or --cues-job <imported ACE-Step music job_id>)"
     n = 1
     while True:
         script = _reel_script(rec, n)
@@ -2021,10 +2341,12 @@ def cmd_import(args):
           f"{_settled_as(ledger, args.job_id, units)}.")
     if job["redo"]:
         _record_redo(rec, job, review)
+        _import_quality(rec, job)
     elif job["kind"] == "narration" and job["target"] == AUDITION_TARGET:
         _audition_report(rec, job)
     elif job["kind"] == "narration":
         _import_advisory(rec, job)
+        _import_quality(rec, job)
 
 
 def _redo_review(rec, job, folder: Path) -> dict:
@@ -2931,6 +3253,7 @@ def cmd_film(args):
     units = [u for sc in scs for u in voice_units(sc, {"description": ""}, None, lang)]
     accepted = _accept_qc(args, units)
     suspects = _truncation_gate(rec, [(narr, units)], accepted, f"film {t}")
+    quality_ = _quality_gate(rec, narr, args, f"film {t}")
     out = rec.root / "film" / t
     out.mkdir(parents=True, exist_ok=True)
     timing, prov = _measured_track(rec, units, narr, out / "narration.wav")
@@ -2988,6 +3311,7 @@ def cmd_film(args):
                                                     k: v["sha256"] for k, v in
                                                     prov.get("replaced_units", {}).items()},
                                                 "qc_accepted": sorted(accepted),
+                                                **({"quality": quality_} if quality_ else {}),
                                                 **({"cast": prov["cast"]} if "cast" in prov else {}),
                                                 **({"expressive": {k: prov["expressive"][k] for k in
                                                                    ("table_sha256", "tone", "room_tone")}}
@@ -3263,6 +3587,8 @@ def cmd_bundle_audio(args):
             groups.append((job, units))
     args.qc_accepted = _accept_qc(args, all_units)
     args.suspect_truncated = _truncation_gate(rec, groups, args.qc_accepted, "bundle-audio")
+    args.quality = {job["job_id"]: q for job, _ in groups
+                    for q in [_quality_gate(rec, job, args, "bundle-audio")] if q}
     created = not bundle.exists()
     try:
         return _write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args)
@@ -3396,7 +3722,8 @@ def _write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args):
     rec.event("bundle_audio", "drafted", {"bundle": str(bundle), "audio_sha256": audio,
                                           "timing_json_sha256": sha256_file(timing_path),
                                           "suspect_truncated": args.suspect_truncated,
-                                          "qc_accepted": sorted(args.qc_accepted)})
+                                          "qc_accepted": sorted(args.qc_accepted),
+                                          **({"quality": args.quality} if getattr(args, "quality", None) else {})})
     print(f"Wrote Maison audio bundle {bundle} ({len(rows)} chapter MP3s, measured timing.json with "
           f"provenance) and evidence DRAFT {draft}, from narration job(s) {', '.join(ids)}"
           + (f" (chunks {', '.join(run_ids)})" if sorted(run_ids) != ids else "") + ".")
@@ -3435,6 +3762,7 @@ def cmd_preview(args):
                    f"the current ones are {', '.join(f'{k} ({v[:12]})' for k, v in sorted(now.items())) or 'none'}",
                    f"Re-assemble the film and rerun qc, then {PROG} bundle-audio --root {rec.root} "
                    "--out <new bundle dir>, then preview it")
+    quality_ = _quality_gate(rec, current, args, "preview")
     out = Path(args.out)
     if out.exists() and any(out.iterdir()):
         raise Stop(f"{out} is not empty", "Pass a new --out directory")
@@ -3455,6 +3783,8 @@ def cmd_preview(args):
                    code=5)
     record["source_mp3_sha256"] = sha256_file(chapter)
     record["narration_job_id"] = used
+    if quality_:
+        record["quality"] = quality_
     path = _write_json(out / "preview.json", record)
     rec.event("preview", "cut", {"sha256": record["sha256"], "duration_ms": record["duration_ms"],
                                  "narration_job_id": used})
@@ -3513,6 +3843,7 @@ def cmd_status(args):
                 print(f"  group {g['job_id']} {g['kind']} {g['target']}: {done} of {g['of']} chunks "
                       f"imported ({state})")
         _status_redos(rec)
+        _status_quality(rec)
         _status_cast(rec)
         rebases = [e["detail"] for e in rec.data["events"] if e["stage"] == "rebase_source"
                    and e["result"] == "ok"]
@@ -3804,7 +4135,8 @@ COMMANDS = {"init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_sour
             "modal-request": cmd_modal_request, "r2-upload": cmd_r2_upload,
             "modal-fetch": cmd_modal_fetch, "r2-probe": cmd_r2_probe, "modal-replay": cmd_modal_replay,
             "film": cmd_film, "reel": cmd_reel, "qc": cmd_qc, "status": cmd_status,
-            "bundle-audio": cmd_bundle_audio, "preview": cmd_preview, "social": cmd_social}
+            "bundle-audio": cmd_bundle_audio, "preview": cmd_preview, "social": cmd_social,
+            "score": cmd_score}
 
 
 def _parser():
@@ -3921,6 +4253,9 @@ def _parser():
     s.add_argument("--cues-job")
     s.add_argument("--accept-qc", metavar="UNIT_KEY,...",
                    help="suspect_truncated narration units the owner listened to and accepts")
+    s.add_argument("--accept-score", type=float, metavar="SCORE",
+                   help="expressive titles: the exact current narration quality score (below the "
+                        "gate) the owner accepts after listening to its flagged lines")
     s = add("reel")
     s.add_argument("n", type=int)
     s.add_argument("--script")
@@ -3940,9 +4275,20 @@ def _parser():
     s.add_argument("--dry", action="store_true", help="narration only; recorded in the evidence draft")
     s.add_argument("--accept-qc", metavar="UNIT_KEY,...",
                    help="suspect_truncated narration units the owner listened to and accepts")
+    s.add_argument("--accept-score", type=float, metavar="SCORE",
+                   help="expressive titles: the exact current narration quality score (below the "
+                        "gate) the owner accepts after listening to its flagged lines")
     s = add("preview")
     s.add_argument("--bundle", required=True, help="the bundle-audio output holding unit-001.mp3")
     s.add_argument("--out", required=True)
+    s.add_argument("--accept-score", type=float, metavar="SCORE",
+                   help="expressive titles: the exact current narration quality score (below the "
+                        "gate) the owner accepts after listening to its flagged lines")
+    s = add("score")
+    s.add_argument("job_id", help="the film narration job or chunk group id (a chunk id names its group)")
+    s.add_argument("--redo", action="store_true", help="below the gate: build the redo jobs of the "
+                   "flagged lines (one job narration --redo-units per chunk)")
+    s.add_argument("--rates", help="with --redo: the measured rates.json, as job narration takes")
     s = add("social")
     s.add_argument("--site", required=True, help="bare https origin, e.g. https://theearnalism.com")
     s.add_argument("--title", required=True, help="display title exactly as on the edition")

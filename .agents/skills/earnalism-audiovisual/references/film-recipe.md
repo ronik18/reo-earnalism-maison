@@ -118,3 +118,27 @@ What the CLI does, in order:
 `suspect_truncated` narration units (advisory, with the owner's `--accept-qc` list). Then the
 candidate-bound review: opening, every join, the climax and the full ending. The end card
 and description credit AI-generated illustration.
+
+## 7. Film score (gate ≥ 80)
+
+`eav.film_quality.score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav, narration_wav,
+srt, delivery="youtube")` scores an assembled film 0–100 before the owner sees it; the gate is
+`FILM_QUALITY_MIN = 80`. It reads what `film` wrote (`film-NN.mp4`, `timing.json`, `film-NN.srt`,
+`mix.wav` with its `mix.score-ducked.wav` stem, `narration.wav`), the film's scenes and the exact
+stills it used (`stills_map(root, <film artifact>.stills_by_key)`). Six categories, each split
+evenly over its checks; a check loses its points linearly from no failures to its zero point:
+
+| Category (points) | Checks | Fix |
+|---|---|---|
+| sync (20) | each scene cut sits in a narration pause ≥ 120 ms within ±80 ms; each SRT cue within 100 ms of its timing.json unit (zero point: 10% off) | `retime` |
+| mix (20) | speech ≥ 10 dB over the music in voiced frames (per 1 s window; 10%); no level jump > 8 dB between adjacent 3 s windows away from a scene cut (5%); true peak ≤ −1 dBTP; integrated loudness of the film within ±1 LU of the delivery target (−16 LUFS for YouTube and the site, the toolkit's film master) | `remix` |
+| picture (25) | black frames ≥ 0.25 s and frozen video ≥ 2.5 s outside the END card (3 events); stills soft (< 0.35 × the film's median Laplacian variance), enlarged > 1.5× to cover the frame, or losing > 30% to the aspect crop (10% of stills) | `regenerate_still:<key>` / `rerender` |
+| pacing (15) | a still on screen > 14 s or < 2.5 s; a scene with no still change > 20 s (20%) | `regenerate_still:<scene>-<next k>` / `retime` |
+| consistency (10) | adjacent stills of a scene > 3 × the film's median mean-Lab distance apart (and ≥ 6 ΔE): possible drift (30%) | `listen` |
+| delivery (10) | h264 yuv420p at 25 fps and the requested size, AAC 48 kHz; length = narration end + END card ± 0.5 s; moov before mdat (faststart) | `rerender` |
+
+A check whose input is missing (no narration, mix or SRT) earns no points, is listed under
+`unmeasured` and gets a `listen` finding: an unmeasured check is never full points. Fix the
+findings (one still, the mix, the timing), re-assemble and score again. The score is signal-level:
+it cannot see a still that contradicts the text or hear a wrong word, so the owner's review stays
+the approval. The approved বিচারক film-01 scored 86.0 (calibration, 28 Nov 2026).
