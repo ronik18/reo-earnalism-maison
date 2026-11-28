@@ -435,6 +435,8 @@ class ReadListenBrowserTests(StaticLiveServerTestCase):
         skip('Forward 30 seconds', 40.0)
         seek(9.0)
         skip('Back 15 seconds', 0.0)
+        disclosure = page.locator('.player-panel .ai-disclosure')
+        self.assertEqual(disclosure.inner_text(), "The narration in this edition's audio is AI-generated.")
         self.shot(page, 'journey-04-player-1280', full_page=True)
 
         # Sleep timer "End of part": part one ends and playback stops instead of moving to part two.

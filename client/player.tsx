@@ -584,6 +584,7 @@ function Player({ boot }: { boot: Boot }) {
           <p className="eyebrow">{t("audio")}</p>
           <h1 lang={boot.locale}>{boot.title}</h1>
           <p lang={boot.locale}>{chapter.title}</p>
+          <p className="fine ai-disclosure">{t("ai_disclosure_audio")}</p>
         </div>
         <button onClick={() => setMini((v) => !v)} aria-expanded={!mini}>
           {t(mini ? "expand_player" : "minimize_player")}

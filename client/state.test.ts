@@ -1797,3 +1797,16 @@ test("Watch to Read sends the film position and opens the reader at the mapped a
   assert.equal(await runReadSwitch({ ...deps, call: async () => { throw new Error("x"); } }), "failed");
   assert.equal(went.length, 1);
 });
+
+test("AI disclosure line is quiet body text: muted token on the canvas keeps 4.5:1 in both themes, and no overlay style", () => {
+  const css = readFileSync("static/maison/app.css", "utf8");
+  const root = /:root\{[^}]*--canvas:(#[0-9a-f]{6})[^}]*--muted:(#[0-9a-f]{6})/.exec(css)!;
+  const light = /\.theme-light\{[^}]*--canvas:(#[0-9a-f]{6})[^}]*--muted:(#[0-9a-f]{6})/.exec(css)!;
+  assert.ok(contrast(root[2], root[1]) >= 4.5, "dark theme");
+  assert.ok(contrast(light[2], light[1]) >= 4.5, "light theme");
+  assert.ok(!/\.ai-disclosure\s*\{/.test(css), "uses the existing .fine muted body style, no banner or badge rule");
+  for (const f of ["client/player.tsx", "client/video.tsx"]) {
+    const src = readFileSync(f, "utf8");
+    assert.match(src, /className="fine ai-disclosure"/);
+  }
+});

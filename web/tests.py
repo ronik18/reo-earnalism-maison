@@ -611,6 +611,30 @@ class TitleFormatRowTests(TestCase):
         self.assertIn(f"/en/listen/{self.edition}/", row)
         self.assertEqual(row.count("Coming soon"), 1)
 
+    def _disclosure(self, ready):
+        import html as htmllib
+        with mock.patch("web.views.media_formats_ready", return_value=ready):
+            page = htmllib.unescape(self._title())
+        return re.findall(r'<p class="fine ai-disclosure">(.*?)</p>', page)
+
+    def test_title_ai_disclosure_matches_the_formats_that_exist(self):
+        self.assertEqual(self._disclosure((True, False)), ["The narration in this edition's audio is AI-generated."])
+        self.assertEqual(self._disclosure((False, True)), ["The illustrations and narration in this edition's film are AI-generated."])
+        self.assertEqual(self._disclosure((True, True)), ["The illustrations and narration in this edition's audio and film are AI-generated."])
+        self.assertEqual(self._disclosure((False, False)), [])
+
+    def test_player_and_film_disclosure_text_reaches_the_client_and_never_the_media(self):
+        import html as htmllib
+        self.login()
+        for url in (f"/en/listen/{self.edition}/", f"/en/watch/{self.edition}/"):
+            page = htmllib.unescape(self.client.get(url).content.decode())
+            self.assertIn("The narration in this edition's audio is AI-generated.", page)
+            self.assertIn("The illustrations and narration in this edition's film are AI-generated.", page)
+        client_src = "".join(open(f).read() for f in ("client/player.tsx", "client/video.tsx"))
+        self.assertIn('t("ai_disclosure_audio")', client_src)
+        self.assertIn('t("ai_disclosure_film")', client_src)
+        self.assertNotRegex(client_src, r"ai_disclosure[^\n]*(speechSynthesis|SpeechSynthesisUtterance|canvas|<video[^>]*>[^\n]*ai_disclosure)")
+
     def test_read_is_first_action_in_dom_order(self):
         with mock.patch("web.views.media_formats_ready", return_value=(True, True)):
             html = self._title()

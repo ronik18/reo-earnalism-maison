@@ -181,6 +181,7 @@ function Video({boot}: {boot: Boot}) {
   }
   return <section className="video-room" aria-labelledby="video-title">
     <p className="eyebrow">{t("video")}</p><h1 id="video-title" lang={boot.locale}>{boot.title}</h1>
+    {boot.enabled?<p className="fine ai-disclosure">{t("ai_disclosure_film")}</p>:null}
     {source && online ? source.film ? <video ref={video} className="stream-frame" title={chapter?.title || boot.title} controls playsInline preload="metadata" src={source.url}>{source.chapter.captions_url && captionsPath.test(source.chapter.captions_url) ? <track kind="subtitles" default srcLang={boot.locale} src={source.chapter.captions_url} /> : null}</video> : <iframe ref={iframe} title={chapter?.title || boot.title} src={source.url} referrerPolicy="no-referrer" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="stream-frame" /> : <div className="media-unavailable"><h2>{t(!online?"video_offline_title":"video_unavailable_title")}</h2><p>{t(!online?"video_offline_help":"video_unavailable_help")}</p></div>}
     <p role="status" aria-live="polite">{busy?t("loading"):status}</p>
     {boot.enabled && chapter && online ? <button disabled={busy||conflict} onClick={()=>void load(active.current,progress.current?point().position_ms:undefined,playing.current,true)}>{t(source?"retry":"watch")}</button> : null}

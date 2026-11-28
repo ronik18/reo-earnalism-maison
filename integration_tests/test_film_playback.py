@@ -206,6 +206,7 @@ class FilmPlaybackBrowserTests(StaticLiveServerTestCase):
         with patch('library.services.GRANT_SECONDS', EXPIRY_SECONDS):
             page.get_by_role('button', name='Watch').click()
             page.wait_for_selector('video.stream-frame')
+            self.assertEqual(page.locator('.video-room .ai-disclosure').inner_text(), "The illustrations and narration in this edition's film are AI-generated.")
             page.evaluate("() => { const v = document.querySelector('video'); v.muted = true; return v.play(); }")
             first = self.wait(page, "() => { const v = document.querySelector('video'); return v.currentTime > 0.5 && v.currentTime; }",
                               message='film must play')
