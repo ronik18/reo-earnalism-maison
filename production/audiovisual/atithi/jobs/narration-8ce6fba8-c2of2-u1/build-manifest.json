@@ -1,0 +1,28 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 1248,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/atithi/narration-8ce6fba8-c2of2-u1",
+  "generation": {
+    "temperature": 0.91
+  },
+  "inputs_sha256": "7320cfc701e139920e783b93776742e94ffc39a3504e6921890ac3d7ad73fd82",
+  "job_id": "narration-8ce6fba8-c2of2-u1",
+  "kind": "narration",
+  "model": {
+    "repo": "ai4bharat/indic-parler-tts",
+    "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+  },
+  "notebook_sha256": "15a48b2d1dc5e2e331b0a38270de189de2e19ca251bcc62840a05abe578e590f",
+  "redo": {
+    "source_job_id": "narration-8ce6fba8-c2of2",
+    "unit_keys": [
+      "f01s034-002",
+      "f01s034-010",
+      "f01s034-011",
+      "f01s039-002",
+      "f01s041-002"
+    ]
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "atithi"
+}

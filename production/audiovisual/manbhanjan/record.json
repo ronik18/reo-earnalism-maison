@@ -11151,6 +11151,30 @@
       },
       "path": "jobs/narration-23e7ceb3-u1/narration.ipynb",
       "sha256": "db97b48e0159096a15e181029aa4fc465318a06ca5bc4c569885a8bc31274348"
+    },
+    {
+      "bytes": 32055,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.6778521666666666,
+        "inputs_zip": "jobs/narration-23e7ceb3-u2/inputs.zip",
+        "job_id": "narration-23e7ceb3-u2",
+        "job_kind": "narration",
+        "manifest": "jobs/narration-23e7ceb3-u2/build-manifest.json",
+        "month": "2026-11",
+        "redo": {
+          "source_job_id": "narration-23e7ceb3",
+          "unit_keys": [
+            "f01s022-004",
+            "f01s023-001",
+            "f01s023-005",
+            "f01s023-006",
+            "f01s025-004"
+          ]
+        }
+      },
+      "path": "jobs/narration-23e7ceb3-u2/narration.ipynb",
+      "sha256": "4451b480af0bc699e49bf79b670a51526de2c90d6c9461b63a96a0dc457920f2"
     }
   ],
   "created_at": "2026-11-26T03:54:09.127311+00:00",
@@ -11829,6 +11853,46 @@
           "unit_keys": [
             "f01s001-004",
             "f01s025-003"
+          ]
+        },
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-11-28T18:16:50.042134+00:00",
+      "detail": {
+        "forecast_units": 0.6778521666666666,
+        "job_id": "narration-23e7ceb3-u2",
+        "kind": "narration",
+        "redo": {
+          "source_job_id": "narration-23e7ceb3",
+          "unit_keys": [
+            "f01s022-004",
+            "f01s023-001",
+            "f01s023-005",
+            "f01s023-006",
+            "f01s025-004"
+          ]
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-28T18:16:50.056643+00:00",
+      "detail": {
+        "job_id": "narration-23e7ceb3-u2",
+        "kind": "narration",
+        "redo": {
+          "source_job_id": "narration-23e7ceb3",
+          "unit_keys": [
+            "f01s022-004",
+            "f01s023-001",
+            "f01s023-005",
+            "f01s023-006",
+            "f01s025-004"
           ]
         },
         "target": "film-01"

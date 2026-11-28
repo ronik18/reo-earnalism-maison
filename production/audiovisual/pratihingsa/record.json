@@ -13547,6 +13547,34 @@
       },
       "path": "jobs/narration-6bbdcca8-c1of2-u1/narration.ipynb",
       "sha256": "7203427f1bd72a26fb8863a430aac01fd0d2653b325426683e3afe099ff117a5"
+    },
+    {
+      "bytes": 32088,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.7032607777777776,
+        "inputs_zip": "jobs/narration-6bbdcca8-c1of2-u2/inputs.zip",
+        "job_id": "narration-6bbdcca8-c1of2-u2",
+        "job_kind": "narration",
+        "manifest": "jobs/narration-6bbdcca8-c1of2-u2/build-manifest.json",
+        "month": "2026-11",
+        "redo": {
+          "source_job_id": "narration-6bbdcca8-c1of2",
+          "unit_keys": [
+            "f01s002-004",
+            "f01s003-004",
+            "f01s011-003",
+            "f01s014-006",
+            "f01s018-002",
+            "f01s020-003",
+            "f01s029-005",
+            "f01s033-005",
+            "f01s033-006"
+          ]
+        }
+      },
+      "path": "jobs/narration-6bbdcca8-c1of2-u2/narration.ipynb",
+      "sha256": "79076f2fc1bf71de187b99da4ca4d4bb38c933b68f05e5bc30c0d6fd48468027"
     }
   ],
   "created_at": "2026-11-26T03:54:13.232687+00:00",
@@ -14489,6 +14517,54 @@
           "source_job_id": "narration-6bbdcca8-c1of2",
           "unit_keys": [
             "f01s014-007"
+          ]
+        },
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-11-28T18:16:56.947231+00:00",
+      "detail": {
+        "forecast_units": 0.7032607777777776,
+        "job_id": "narration-6bbdcca8-c1of2-u2",
+        "kind": "narration",
+        "redo": {
+          "source_job_id": "narration-6bbdcca8-c1of2",
+          "unit_keys": [
+            "f01s002-004",
+            "f01s003-004",
+            "f01s011-003",
+            "f01s014-006",
+            "f01s018-002",
+            "f01s020-003",
+            "f01s029-005",
+            "f01s033-005",
+            "f01s033-006"
+          ]
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-28T18:16:56.967149+00:00",
+      "detail": {
+        "job_id": "narration-6bbdcca8-c1of2-u2",
+        "kind": "narration",
+        "redo": {
+          "source_job_id": "narration-6bbdcca8-c1of2",
+          "unit_keys": [
+            "f01s002-004",
+            "f01s003-004",
+            "f01s011-003",
+            "f01s014-006",
+            "f01s018-002",
+            "f01s020-003",
+            "f01s029-005",
+            "f01s033-005",
+            "f01s033-006"
           ]
         },
         "target": "film-01"

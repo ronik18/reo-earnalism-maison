@@ -1,0 +1,26 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 1201,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/thakurda/narration-90d5e987-u1",
+  "generation": {
+    "temperature": 0.91
+  },
+  "inputs_sha256": "8310fe30344b5746a3e8def06b591227155962a9b45eed5cb2306e25e0ad36b8",
+  "job_id": "narration-90d5e987-u1",
+  "kind": "narration",
+  "model": {
+    "repo": "ai4bharat/indic-parler-tts",
+    "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+  },
+  "notebook_sha256": "9abd285868f96a0547a28d232821642a77ea1917df36f1be90dd1b42a602f847",
+  "redo": {
+    "source_job_id": "narration-90d5e987",
+    "unit_keys": [
+      "f01s016-006",
+      "f01s027-002",
+      "f01s027-004"
+    ]
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "thakurda"
+}

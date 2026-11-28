@@ -1,0 +1,29 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 1286,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/apad/narration-35c43644-u1",
+  "generation": {
+    "temperature": 0.91
+  },
+  "inputs_sha256": "fa5b88b52439f1eb6d6753b717fe7cb77bfca82a1c2ffdb2840ef5d9e6e3f3c3",
+  "job_id": "narration-35c43644-u1",
+  "kind": "narration",
+  "model": {
+    "repo": "ai4bharat/indic-parler-tts",
+    "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+  },
+  "notebook_sha256": "82367756230763ddc6452cb1c8bd610f10d45dbf0469389f2264e9bf1b675ad2",
+  "redo": {
+    "source_job_id": "narration-35c43644",
+    "unit_keys": [
+      "f01s003-001",
+      "f01s003-002",
+      "f01s003-009",
+      "f01s018-007",
+      "f01s021-004",
+      "f01s027-003"
+    ]
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "apad"
+}
