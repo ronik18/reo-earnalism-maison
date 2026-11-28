@@ -1258,10 +1258,15 @@
     "job_id": "narration-23e7ceb3-u2",
     "title": "manbhanjan",
     "month": "2026-11",
-    "units": 0.6778521666666666,
+    "units": 0.0,
     "state": "reserved",
     "edition_id": "906f2df9-a6bf-4676-a8d5-dafe055a8b7b",
-    "root": "manbhanjan"
+    "root": "manbhanjan",
+    "reserved_units": 0.6778521666666666,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-11-28T20:17:13+00:00",
+    "modal_runs_issued": 1
   },
   {
     "job_id": "narration-8ce6fba8-c2of2-u1",
@@ -1898,6 +1903,14 @@
         "usd": 0.5830275,
         "seconds": 0.0,
         "at": "2026-11-28T20:17:11+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "narration-23e7ceb3-u2#1",
+        "job_id": "narration-23e7ceb3-u2",
+        "usd": 0.5985675,
+        "seconds": 0.0,
+        "at": "2026-11-28T20:17:13+00:00",
         "status": "pending"
       }
     ]
