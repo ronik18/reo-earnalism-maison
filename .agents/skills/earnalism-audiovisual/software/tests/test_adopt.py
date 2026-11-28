@@ -411,6 +411,88 @@ class AdoptTests(unittest.TestCase):
         self.assertIn("unverified source", out)
         self.assertEqual((self.root / "record.json").read_bytes(), before)
 
+    # ------------------------------------------------------------------ a take's frame touched up into a shot still
+    def take_job(self, model=None, name=None):
+        """An imported film_clips job holding one Wan take of the scene (testsrc2, 121 frames, 896x512)."""
+        c = self.d / "take.mp4"
+        clip(c)
+        return self.imported("film_clips", {f"clips/{name or self.sid + '-9r'}.mp4": c.read_bytes()},
+                             {"items": []}, model={"repo": WAN, "depth_repo": DEPTH} if model is None else model)
+
+    def touch_frame(self, job, frame=96, job_id="touchup-frame", scene=True, name=None):
+        spec = self.d / f"{job_id}.json"
+        spec.write_text(json.dumps({**({"scene": self.sid} if scene else {}), "items": [
+            {"key": f"{self.sid}-1", "source": {"job": job, "file": name or f"{self.sid}-9r.mp4", "frame": frame},
+             "ops": [{"op": "fill", "box": [400, 300, 460, 360], "sample": [10, 500]}]}]}), encoding="utf-8")
+        return run("touchup", "--root", self.root, "--film", 1, "--spec", spec, "--job-id", job_id)
+
+    def test_touchup_of_a_take_frame_derives_from_the_verified_take_and_binds_the_shot(self):
+        s, job = self.sid, self.take_job()
+        take = self.root / "film_clips" / job / "clips" / f"{s}-9r.mp4"
+        take_sha = sha(take)
+        code, out = self.touch_frame(job)
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"derived from frame 96 of the take film_clips/{job}/clips/{s}-9r.mp4 (verified", out)
+        self.assertIn(f"inherited from film_clips/{job}/clips/{s}-9r.mp4 (verified)", out)
+        self.assertEqual(sha(take), take_sha)                                  # the source take is never modified
+        # the recorded frame is exactly ffmpeg's frame 96 of the take, decoded losslessly
+        ref = self.d / "f96.png"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(take), "-vf", r"select=eq(n\,96)",
+                        "-vsync", "0", "-frames:v", "1", str(ref)], check=True)
+        frame_png = self.root / "jobs" / "touchup-frame" / f"{s}-1.frame-96.png"
+        self.assertTrue(np.array_equal(np.asarray(Image.open(frame_png)), np.asarray(Image.open(ref))))
+        man = json.loads((self.root / "jobs" / "touchup-frame" / "touchup-manifest.json").read_text())
+        row = man["items"][0]
+        self.assertEqual((row["source"], row["source_sha256"], row["source_frame"], row["source_frame_sha256"],
+                          row["licence"]),
+                         (f"film_clips/{job}/clips/{s}-9r.mp4", take_sha, 96, sha(frame_png),
+                          {"model": WAN, "licence": "Apache-2.0"}))
+        # 0 px changed outside the op's box
+        cand = np.asarray(Image.open(self.root / "touchup" / "touchup-frame" / f"{s}-1--c1.png")).astype(int)
+        src = np.asarray(Image.open(frame_png)).astype(int)
+        changed = np.argwhere((cand != src).any(axis=2))
+        self.assertTrue(len(changed))
+        self.assertTrue(((changed[:, 0] >= 300) & (changed[:, 0] < 360) & (changed[:, 1] >= 400)
+                         & (changed[:, 1] < 460)).all())
+        rec = Record.load(self.root)
+        kinds = {a["kind"]: a for a in rec.data["artifacts"] if a["meta"].get("job_id") == "touchup-frame"}
+        self.assertEqual(kinds["touchup_source_frame"]["sha256"], sha(frame_png))
+        self.assertEqual((kinds["touchup"]["meta"]["source_frame"], kinds["touchup"]["meta"]["model"]),
+                         (96, {"repo": WAN}))
+        choices = self.d / "choices.json"
+        choices.write_text(json.dumps({f"{s}-1": 1}))
+        code, out = run("pick", "--root", self.root, "--job", "touchup-frame", "--choices", choices)
+        self.assertEqual(code, 0, out)
+        picks = cli._scene_picks(Record.load(self.root), "film-01", s)
+        self.assertEqual(picks[f"{s}-1"]["job_id"], "touchup-frame")
+        with self.assertRaises(cli.Stop) as stop:                              # still needs a reason at film --shots
+            self.stills_of_shot_1()()
+        self.assertIn("touch-ups with no still-gate verdict", str(stop.exception))
+
+    def test_touchup_of_a_take_frame_refusals_leave_nothing_behind(self):
+        s, job = self.sid, self.take_job()
+        other = self.take_job(name="f09s001-2a")                               # a take of another scene
+        unlicensed = self.take_job(model={})                                   # no model licence on record
+        before = (self.root / "record.json").read_bytes()
+        for kw, words in (({"scene": False}, "must be bound to a scene"),
+                          ({"frame": 500}, "has no frame 500"),
+                          ({"frame": -1}, "frame number from 0"),
+                          ({"name": f"{s}-9x.mp4"}, "is not a recorded take"),
+                          ({"job": other, "name": "f09s001-2a.mp4"}, "is not a take of the key's scene"),
+                          ({"job": unlicensed}, "unverified source")):
+            args = {"job": job, **kw}
+            code, out = self.touch_frame(args.pop("job"), **args)
+            self.assertEqual(code, 2, (kw, out))
+            self.assertIn(words, out)
+            self.assertEqual((self.root / "record.json").read_bytes(), before)
+            self.assertFalse((self.root / "touchup").exists())
+            self.assertEqual(list(self.root.glob(".touchup-*")), [])
+        take = self.root / "film_clips" / job / "clips" / f"{s}-9r.mp4"
+        take.write_bytes(take.read_bytes() + b"x")                             # changed since import
+        code, out = self.touch_frame(job)
+        self.assertEqual(code, 2, out)
+        self.assertIn("the take changed since import", out)
+
     # ------------------------------------------------------------------ a touch-up pick is gated in the cut
     def picked_face_touchup(self, right):
         """A scene-bound touch-up of a verified face still (a wall corner repainted, the eyes untouched), picked."""

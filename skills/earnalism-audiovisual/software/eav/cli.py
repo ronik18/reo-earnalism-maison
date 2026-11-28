@@ -50,7 +50,8 @@
   python3 -m eav.cli close <job_id> --root <dir> --units <CU Colab shows> --reason "<what happened>"
   python3 -m eav.cli touchup --root <dir> --film N --spec <touchup.json> --job-id <id>
                          (local OpenCV repaint of hand-placed boxes of imported stills: inpaint,
-                         recolor, fill, clone; one <key>--c1 candidate + <key>--mask per item)
+                         recolor, fill, clone; one <key>--c1 candidate + <key>--mask per item; a scene-bound
+                         item may name {"job", "file", "frame": N}: frame N of a recorded take of that scene)
   python3 -m eav.cli clip-touchup --root <dir> --film N --spec <clip-touchup.json> --job-id <id>
                          (local OpenCV repaint of one recorded mask in every frame of imported Wan clips into
                          NEW clips: fill along a direction or inpaint; sha256 of source and output, motion gate;
@@ -2795,11 +2796,16 @@ def cmd_pick(args):
 
 
 def _touchup_items(rec, t, spec) -> list:
-    """Validate a touchup spec against the record: [(key, job, kind, name, path, sha256, ops, licence)]; the
-    licence is the source still's verified model licence (I2: a derivation inherits only from a verified source),
-    else None."""
+    """Validate a touchup spec against the record: [(key, job, kind, name, path, sha256, ops, licence, frame)]; the
+    licence is the source's verified model licence (I2: a derivation inherits only from a verified source), else
+    None. A source with "frame": N is frame N (from 0) of a recorded take (.mp4) of an imported film_clips job, a
+    take of the key's scene; frame is None for a still source."""
     sources = {j["job_id"]: j["kind"] for j in _jobs(rec) if j["kind"] in ("stills", "retouch")
                and j["target"] == t and j["imported"] and not _ended(j)}
+    clip_jobs = {j["job_id"] for j in _jobs(rec) if j["kind"] == "film_clips"
+                 and j["target"] == t and j["imported"] and not _ended(j)}
+    takes = {(a["meta"].get("job_id"), Path(a["path"]).name): a for a in rec.data["artifacts"]
+             if a["kind"] == "film_clips" and a["path"].endswith(".mp4") and a["meta"].get("job_id") in clip_jobs}
     recorded = {a["path"]: a["sha256"] for a in rec.data["artifacts"]
                 if a["kind"] in ("stills", "retouch") and a["meta"].get("job_id") in sources}
     repos = {a["path"]: (a["meta"].get("model") or {}).get("repo") for a in rec.data["artifacts"]
@@ -2825,6 +2831,9 @@ def _touchup_items(rec, t, spec) -> list:
             raise Stop(f"touchup key {key!r} is not a still of {t}", "Fix the spec")
         src = s.get("source") or {}
         job, name = src.get("job"), src.get("file")
+        if "frame" in src:   # a frame of a verified take (the clip-frame adoption route)
+            out.append(_touchup_frame_item(rec, t, key, job, name, src["frame"], s.get("ops"), takes))
+            continue
         if job not in sources:
             raise Stop(f"touchup {key!r}: source job {job!r} is not an imported stills or retouch job "
                        f"of {t}", f"{PROG} status --root {rec.root}")
@@ -2843,8 +2852,38 @@ def _touchup_items(rec, t, spec) -> list:
                        f"{recorded[rel][:12]}; the still changed since import", "Restore the imported file")
         repo = repos.get(rel)
         lic = {"model": repo, "licence": adopt.MODEL_LICENCES[repo]} if repo in adopt.MODEL_LICENCES else None
-        out.append((key, job, kind, name, path, digest, s.get("ops"), lic))
+        out.append((key, job, kind, name, path, digest, s.get("ops"), lic, None))
     return out
+
+
+def _touchup_frame_item(rec, t, key, job, name, frame, ops, takes) -> tuple:
+    """One touchup item whose source is frame `frame` of a recorded take: verified now against its import sha256."""
+    if not isinstance(frame, int) or isinstance(frame, bool) or frame < 0:
+        raise Stop(f"touchup {key!r}: source frame must be a frame number from 0, not {frame!r}", "Fix the spec")
+    art = takes.get((job, name)) if isinstance(name, str) else None
+    if art is None:
+        raise Stop(f"touchup {key!r}: {name!r} is not a recorded take (.mp4) of an imported film_clips job {job!r} "
+                   f"of {t}", f"{PROG} status --root {rec.root}")
+    if Path(name).stem.rpartition("-")[0] != key.rpartition("-")[0]:
+        raise Stop(f"touchup {key!r}: take {name!r} is not a take of the key's scene", "Fix the spec")
+    path = rec.root / art["path"]
+    digest = sha256_file(path) if path.is_file() else None
+    if digest != art["sha256"]:
+        raise Stop(f"touchup {key!r}: {art['path']} sha256 {str(digest)[:12]} differs from the record's "
+                   f"{art['sha256'][:12]}; the take changed since import", "Restore the imported file")
+    repo = (art["meta"].get("model") or {}).get("repo")
+    lic = {"model": repo, "licence": adopt.MODEL_LICENCES[repo]} if repo in adopt.MODEL_LICENCES else None
+    return (key, job, "film_clips", name, path, digest, ops, lic, frame)
+
+
+def _clip_frame(clip: Path, n: int, dest: Path):
+    """Frame n (from 0) of a clip, decoded by ffmpeg (select=eq(n,N)) to a lossless PNG at dest."""
+    try:
+        _ff("-i", clip, "-vf", f"select=eq(n\\,{n})", "-fps_mode", "passthrough", "-frames:v", "1", dest)
+    except subprocess.CalledProcessError:
+        dest.unlink(missing_ok=True)
+    if not dest.is_file():
+        raise Stop(f"{clip.name} has no frame {n}", "Name a frame inside the take (frames count from 0)")
 
 
 def cmd_touchup(args):
@@ -2871,13 +2910,16 @@ def cmd_touchup(args):
         except shotplan.NotApproved as e:
             raise Stop(f"touchup not made: {e}",
                        f"{PROG} plan-shots --root {rec.root} --film {int(t[5:])} --scene {sid} (approve it)")
-        for key, job, kind, name, *_, lic in items:
+        for key, job, kind, name, *_, lic, _frame in items:
             if key.rpartition("-")[0] != sid:   # the rule _scene_picks binds by
                 raise Stop(f"touchup key {key!r} is not a key of scene {sid}", "Fix the spec")
             if lic is None:   # I2: a derivation inherits a licence only from a verified source
                 raise Stop(f"touchup {key!r}: the model licence of {kind}/{job}/{name} is not on record (an unverified "
                            f"source), so its touch-up cannot be bound to scene {sid}",
                            "Touch up a still whose model licence is recorded (an imported stills or retouch job)")
+    elif any(it[-1] is not None for it in items):
+        raise Stop("a touch-up of a take's frame must be bound to a scene (spec \"scene\"): it becomes that shot's still",
+                   "Add \"scene\" to the spec")
     dest, job_dest = rec.root / "touchup" / job_id, rec.root / "jobs" / job_id
     if dest.exists() or job_dest.exists():
         raise Stop(f"{dest} or {job_dest} already exists", "Pass a new --job-id")
@@ -2890,7 +2932,12 @@ def cmd_touchup(args):
         (stage / "out").mkdir()
         (stage / "job").mkdir()
         rows = []
-        for key, job, kind, name, path, digest, ops, lic in items:
+        for key, job, kind, name, path, digest, ops, lic, frame in items:
+            fsrc, source = None, f"{kind}/{job}/{name}"
+            if frame is not None:   # the take's frame, kept beside the job as the touch-up's actual input
+                fsrc = stage / "job" / f"{key}.frame-{frame}.png"
+                _clip_frame(path, frame, fsrc)
+                source, path = path.relative_to(rec.root).as_posix(), fsrc
             with Image.open(path) as im:
                 img = np.asarray(im.convert("RGB"))
             try:
@@ -2900,7 +2947,12 @@ def cmd_touchup(args):
             Image.fromarray(edited, "RGB").save(stage / "out" / f"{key}--c1.png")
             Image.fromarray(mask, "L").save(stage / "out" / f"{key}--mask.png")
             rows.append({"key": key, "source_job": job, "source_kind": kind, "source_file": name,
-                         "source": f"{kind}/{job}/{name}", "source_sha256": digest, "ops": ops,
+                         "source": source, "source_sha256": digest,
+                         **({} if frame is None else {
+                             "source_frame": frame, "source_frame_file": f"jobs/{job_id}/{fsrc.name}",
+                             "source_frame_sha256": sha256_file(fsrc),
+                             "frame_decoder": "ffmpeg select=eq(n,N), lossless PNG"}),
+                         "ops": ops,
                          "licence": lic, "candidate": f"touchup/{job_id}/{key}--c1.png",
                          "candidate_sha256": sha256_file(stage / "out" / f"{key}--c1.png"),
                          "mask": f"touchup/{job_id}/{key}--mask.png",
@@ -2930,8 +2982,11 @@ def cmd_touchup(args):
                                         "engine": "opencv", **({"scene": sid} if sid else {})})
         arts = []
         for r in rows:
-            src = {"key": r["key"], "source": r["source"], "source_sha256": r["source_sha256"]}
-            # model provenance of the verified source still (I2); no "gate": a touch-up has no gate verdict of its own
+            src = {"key": r["key"], "source": r["source"], "source_sha256": r["source_sha256"],
+                   **({k: r[k] for k in ("source_frame", "source_frame_sha256")} if "source_frame" in r else {})}
+            if "source_frame" in r:   # the decoded frame: a derivation of the verified take, kept for review
+                rec.add_artifact("touchup_source_frame", rec.root / r["source_frame_file"], {**meta, **src})
+            # model provenance of the verified source (I2); no "gate": a touch-up has no gate verdict of its own
             prov = {"model": {"repo": r["licence"]["model"]}} if r["licence"] else {}
             arts.append(rec.add_artifact("touchup", rec.root / r["candidate"],
                                          {**meta, **src, **prov, "ops": r["ops"]}))
@@ -2962,6 +3017,10 @@ def cmd_touchup(args):
           f"full size, then {PROG} pick --root {rec.root} --job {job_id} --choices <json>"
           + (f" (bound to scene {sid}: the pick is that shot's still)." if sid else "."))
     for r in rows:
+        if "source_frame" in r:
+            print(f"{r['key']}: derived from frame {r['source_frame']} of the take {r['source']} (verified, sha256 "
+                  f"{r['source_sha256'][:12]}...), decoded to {r['source_frame_file']} (sha256 "
+                  f"{r['source_frame_sha256'][:12]}...).")
         if r["licence"]:
             print(f"WARNING {r['key']}: licence {r['licence']['licence']} ({r['licence']['model']}) inherited from "
                   f"{r['source']} (verified) by this touch-up (OpenCV, no model); it has no still-gate verdict of its "
@@ -4969,9 +5028,10 @@ def _parser():
     s.add_argument("--spec", required=True, help='{"scene", "items": [{"key", "reason", "source": {"job", "file"}, '
                                                  '"mask", "fill", "mode"}]} (eav/cliptouch.py)')
     s.add_argument("--job-id", required=True)
-    s = add("touchup", help="repaint small defects in hand-placed boxes of imported stills (local)")
+    s = add("touchup", help="repaint small defects in hand-placed boxes of imported stills or a take's frame (local)")
     s.add_argument("--film", type=int, required=True)
-    s.add_argument("--spec", required=True, help='{"items": [{"key", "source": {"job", "file"}, "ops"}]}')
+    s.add_argument("--spec", required=True, help='{"scene", "items": [{"key", "source": {"job", "file"[, "frame"]}, '
+                                                 '"ops"}]}')
     s.add_argument("--job-id", required=True)
     s = sub.add_parser("glide", help="layered depth camera glide of one still (standalone: no record)")
     s.add_argument("image")

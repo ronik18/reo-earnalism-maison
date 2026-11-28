@@ -127,6 +127,12 @@ Colab, no randomness. Install with `pip install -r software/requirements-touchup
   touched file itself (`qc/faces/<scene>/<key>.face.json`, recorded with the film's stills); a
   face fail stands only on a `"faces:<key>"` reason, as in `qc`. Its output can also be adopted as
   a hand copy (`adopt`, traced to the touch-up, same licence rule and the same reason).
+- A frame of a take (no clean still exists, but one frame of a verified Wan take is right except a small
+  detail): a scene-bound item may name `"source": {"job": "<film_clips job>", "file": "<take>.mp4", "frame": N}`,
+  a recorded take of that scene, sha256-verified against its import. Frame N counts from 0 and is decoded by
+  ffmpeg (`select=eq(n\,N)`) to a lossless PNG kept as `jobs/<ID>/<key>.frame-N.png`; the record holds the take,
+  its sha256, N and the frame's sha256 (a derivation of the take; licence inherited only from the take's verified
+  model). Then `pick` and `film --shots` as above (a reason in `picks/gate-overrides.json`, face-gated).
 - Not for composition, scale, time of day, wrong characters or anatomy: regenerate those.
   Child characters: only restore the story's described dress and bare skin (model-licences.md).
 
