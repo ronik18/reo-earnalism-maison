@@ -74,22 +74,43 @@ def _decode_mono(path, n: int):
     return np.pad(a, (0, max(0, n - len(a))))[:n]
 
 
-def _room_track(units, paths, out: Path, room: dict) -> list:
+def _room_track(units, paths, out: Path, room: dict, tidied=None) -> list:
     """narration_track for an expressive title: every pause is room tone (eav.narration_join.
-    room_tone, seeded per gap by eav.expressive.gap_seed) instead of digital silence. Streams unit
-    by unit into one mono 16-bit WAV; timing is computed exactly as the silence path does."""
+    room_tone, seeded per gap by eav.expressive.gap_seed) instead of digital silence, each take's
+    silent padding is cut (narration_join.tidy) and each line is levelled toward the story's median
+    speech level (narration_join.level_gain_db). Two passes: measure every take, then stream unit by
+    unit into one mono 16-bit WAV; timing is computed from the takes as written."""
+    import numpy as np
     from .expressive import gap_seed
-    from .narration_join import room_tone
+    from .narration_join import level_gain_db, room_tone, speech_level_db, tidy
+
+    def take(u):
+        p = paths[u["unit_key"]]
+        return tidy(_decode_mono(p, int(round(_duration(p) * RATE))), RATE)
+
+    levels = {}
+    for u in units:
+        x, _ = take(u)
+        levels[u["unit_key"]] = (speech_level_db(x, RATE), float(np.abs(x).max()) if len(x) else 0.0)
+    known = [lv for lv, _ in levels.values() if lv is not None]
+    target = float(np.median(known)) if known else None
     w = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "1",
                           "-i", "-", "-ar", str(RATE), "-c:a", "pcm_s16le", str(out)],
                          stdin=subprocess.PIPE)
     timing, t = [], 0.0
     try:
         for i, u in enumerate(units):
-            dur = _duration(paths[u["unit_key"]])
+            x, report = take(u)  # the composed pause replaces the take's own padding
+            level, peak = levels[u["unit_key"]]
+            gain = level_gain_db(level, target, peak)
+            if gain:
+                x = (x * (10 ** (gain / 20))).astype("float32")
+            dur = len(x) / RATE
             timing.append({"unit_key": u["unit_key"], "start": round(t, 3), "end": round(t + dur, 3)})
+            if tidied is not None:
+                tidied[u["unit_key"]] = dict(report, gain_db=gain)
             pause = 0.0 if i == len(units) - 1 else u.get("pause_after_ms", 0) / 1000
-            w.stdin.write(_decode_mono(paths[u["unit_key"]], int(round(dur * RATE))).tobytes())
+            w.stdin.write(x.tobytes())
             if pause > 0:
                 w.stdin.write(room_tone(int(round(pause * RATE)), RATE, room["dbfs"],
                                         gap_seed(u["unit_key"]), room["fade_ms"],
@@ -99,14 +120,18 @@ def _room_track(units, paths, out: Path, room: dict) -> list:
         w.stdin.close()
         if w.wait() != 0:
             raise RuntimeError("ffmpeg failed writing the narration track")
+    if tidied is not None:
+        tidied["_target_level_db"] = round(target, 2) if target is not None else None
     return timing
 
 
-def narration_track(units: list, wav_dir, out: Path, room=None) -> list:
+def narration_track(units: list, wav_dir, out: Path, room=None, tidied=None) -> list:
     """Concatenate <unit_key>.wav files with each unit's pause; no pause after the last.
     wav_dir is a folder or the list of a chunk group's folders. room: room-tone settings
     {"dbfs", "fade_ms", "smooth_ms"} of an expressive title (eav.expressive): the pauses are then
-    soft room tone instead of digital silence; None (every other title): silence, as always.
+    soft room tone instead of digital silence, and each take's silent padding is cut first
+    (eav.narration_join.tidy; tidied, a dict, receives unit_key -> what was cut); None (every other
+    title): silence and untouched takes, as always.
 
     Returns [{"unit_key", "start", "end"}] measured from the real WAV durations.
     """
@@ -120,7 +145,7 @@ def narration_track(units: list, wav_dir, out: Path, room=None) -> list:
     if not units:
         raise ValueError("no units")
     if room:
-        return _room_track(units, paths, out, room)
+        return _room_track(units, paths, out, room, tidied)
     timing, t = [], 0.0
     parts, args = [], []
     for i, u in enumerate(units):

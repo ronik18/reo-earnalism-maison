@@ -113,7 +113,7 @@ import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path, PureWindowsPath
 
-from . import (budget, cast, colab_jobs, expressive, film, importer, mix, modal_requests, modal_run,
+from . import (budget, cast, colab_jobs, expressive, film, importer, mix, modal_requests, modal_run, narration_join,
                preview, qc, reel, scenes, social)
 from .record import Record, sha256_file
 from .text import estimate_seconds, sentences
@@ -758,7 +758,8 @@ def _measured_track(rec, units, job, out: Path):
                        f"unit(s) {', '.join(missing[:8])}", "Report as a bug")
         units = [dict(u, pause_after_ms=rows[u["unit_key"]]["pause_after_ms"]) for u in units]
         room = summary["expressive"]["room_tone"]
-    timing = film.narration_track(units, wav_dir, out, room=room)
+    tidied = {}
+    timing = film.narration_track(units, wav_dir, out, room=room, tidied=tidied)
     provenance = {"method": "eav.film.narration_track", "measured_with": "ffprobe",
                   "narration_job_id": job["job_id"],
                   "wav_sha256": {u["unit_key"]: sha256_file(film.unit_wav(wav_dir, u["unit_key"]))
@@ -792,6 +793,14 @@ def _measured_track(rec, units, job, out: Path):
             "tone": summary["expressive"]["tone"],
             "room_tone": {**room, "between_units_seed": "eav.expressive.gap_seed(unit_key)",
                           "between_segments_seed": "the unit row's room_tone.seed + gap index"},
+            "tidy": {"method": "eav.narration_join.tidy", "floor_db": narration_join.TIDY_FLOOR_DB,
+                     "keep_ms": narration_join.TIDY_KEEP_MS,
+                     "max_inner_ms": narration_join.TIDY_MAX_INNER_MS,
+                     "units": {k: v for k, v in tidied.items() if not k.startswith("_")}},
+            "levelling": {"method": "eav.narration_join.level_gain_db",
+                          "target_level_db": tidied.get("_target_level_db"),
+                          "keep_db": narration_join.LEVEL_KEEP_DB, "max_db": narration_join.LEVEL_MAX_DB,
+                          "peak_ceiling_db": narration_join.PEAK_CEILING_DB},
             "unit_pauses": {u["unit_key"]: {"ms": rows[u["unit_key"]]["pause_after_ms"],
                                             **{k: v for k, v in rows[u["unit_key"]]["pause_rule"].items()
                                                if k != "ms"},
@@ -2110,6 +2119,18 @@ def _import_advisory(rec, job):
                         "them until --accept-qc names them)")
     else:
         print(f"No suspect_truncated narration unit in {job['job_id']}.")
+    try:
+        long_ = qc.overlong_suspects(qc.overlong_rows(units, rec.root / "narration" / job["job_id"],
+                                                      _voices(rec, job)))
+    except (OSError, KeyError, ValueError, subprocess.CalledProcessError) as e:
+        print(f"Overlong check not run for {job['job_id']} ({e}).")
+        return
+    if long_:  # repeated, babbled or stalled takes: redo them with job narration --redo-units
+        print(f"Import {job['job_id']} (advisory): {len(long_)} narration unit(s) suspect_overlong "
+              "(listen to each; redo with job narration --redo-units):")
+        for r in long_:
+            print(f"  {r['unit_key']}" + (f" [{r['voice']}]" if r.get("voice") else "")
+                  + f": {'; '.join(r['reasons'])}")
 
 
 def _modal_job(rec, job_id) -> dict:
