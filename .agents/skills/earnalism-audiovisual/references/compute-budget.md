@@ -92,16 +92,31 @@ default is `"l4"` for `film_clips`, `stills`, retouch, music and narration, and 
 notebook kind may say `"l4"` (not `reel_clips`). The job's GPU cell reads the GPU's memory and chooses by
 it: at or above `min_vram_gib` the preferred settings, from 22 GiB (an L4 reports 22.5) up to that the L4
 settings, below 22 GiB (a T4 has 15) a refusal before any download. The run log prints
-`gpu chosen: <name> (<GiB>) settings: <preferred|fallback>`. The built job's `build-manifest.json` carries
-`"gpu": {"preferred", "fallback", "l4_settings"}`.
+`gpu chosen: <name> (<GiB>) settings: <preferred|fallback>` (a job with no `min_vram_gib` does not read the
+memory and logs `memory not read`). The built job's `build-manifest.json` carries
+`"gpu": {"preferred", "fallback", "l4_settings"}`, and the run's output `manifest.json` carries
+`"gpu": {"name", "vram_gib", "settings"}`. A GPU of 30 GiB or more (an A100 40 GB) that is under a larger
+`min_vram_gib` runs the fallback settings at the A100's own pace and stop.
 
 - `film_clips`: the L4 settings are the L4 pilots' (Wan2.2-TI2V-5B, 1280×704, 121 frames, the offloaded
   pipeline the notebook already uses below 60 GiB). Only the pace differs: the fallback run uses
   `clip_s_hd` (900) and its own hard stop, the preferred A100 run `clip_s_hd_a100` (215).
-- The forecast reserves the larger of the two runs, in seconds (the one-session cap applies to it) and in CU
-  (`units_per_hour_l4` against `units_per_hour_a100`). An A100 job with the L4 fallback therefore reserves
-  about the L4 figure; the reservation is settled at the CU Colab shows. Say `"gpu_fallback": "none"` to
-  reserve the A100 run alone and keep the hard stop.
+- **The reservation is the larger CU figure of the two runs, for every kind.** The preferred A100 run is priced
+  at the A100 rate and the L4 run at the L4 rate. `film_clips` uses `units_per_hour_a100` and `units_per_hour_l4`;
+  the other kinds are measured on an L4 (`units_per_hour`) and price their A100 run at `film_clips`'
+  `units_per_hour_a100` (a missing A100 rate stops the forecast). The reservation is settled at the CU
+  Colab shows. An A100 job with `"gpu_fallback": "none"` is priced at the A100 run alone.
+- **A100 film jobs are packed for the A100, not for the L4.** The one-session split (below) uses the preferred
+  GPU's seconds, so the per-film A100 estimate below still holds. The L4 run of such a job is reserved as at
+  most one L4 session (4200 s at `units_per_hour_l4`): on an L4 the notebook renders the clips that fit under
+  that hard stop, writes an INCOMPLETE manifest, and the rest goes through `job film_clips --resume`, which
+  reserves it before it runs. A job whose whole L4 run fits one session (2 HD clips and a little more) is
+  reserved in full and finishes in one session.
+- **Re-run guard.** The first cell after the config mounts Drive and, before any GPU work, install or
+  download, stops if the job's Drive folder already holds a COMPLETE `manifest.json` of the same job id ("this
+  job already finished and uploaded; collect it with exchange-collect, or build a new job to re-run"). An
+  INCOMPLETE manifest does not stop a run. The guard reads the Drive folder only; the R2 exchange cannot be read
+  by the notebook.
 - `stills`: the FLUX transformer loads 8-bit below 30 GiB already, at the same rate, so the fallback only
   lowers the floor.
 - `edit`: the L4 run would load the transformer NF4, which came out grainy (owner, 26 Nov), so edit keeps
@@ -115,8 +130,8 @@ actions, and each scene's `plan-shots` output prints a planning estimate (Wan cl
 against the remaining allowance before the batch is built. The job's own forecast (derived from
 `rates.json`, never the planning figure) is what the ledger reserves.
 
-Each `film_clips` job fits one Colab session: its forecast (the notebook's own hard stop) is at most 4200 s
-(70 min); `job film_clips` splits a longer spec into several jobs, a continuation chain never split, each
+Each `film_clips` job fits one Colab session on its preferred GPU: that run's forecast (the notebook's own hard
+stop) is at most 4200 s (70 min); `job film_clips` splits a longer spec into several jobs, a continuation chain never split, each
 reserved within the caps before anything is written. The forecast includes the depth maps (`depth_s`,
 ESTIMATE 90 s + 4 s per image; `rates.json` may restate `depth_setup_s` and `depth_s_per_image`). Once the
 owner approves a scene's paper edit, no per-batch signature is needed (the reel rules of ≤ 5 clips and a

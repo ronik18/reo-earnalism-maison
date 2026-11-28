@@ -957,9 +957,92 @@ class FilmClipsTests(unittest.TestCase):
         g, _, _ = self.gpu_run(r, 40960)
         self.assertAlmostEqual(g["DEADLINE_SECONDS"], int(2 * 215 * 1.15 + setup))
         self.assertAlmostEqual(g["FALLBACK_DEADLINE_SECONDS"], int(2 * 900 * 1.15 + setup))
-        # the slower run also has to fit one Colab session
-        with self.assertRaisesRegex(ValueError, "one Colab session"):
-            self.build("film_clips", self.spec(4, min_vram_gib=30, job_id="film-long"))
+
+    def test_a100_film_job_is_packed_for_the_a100_and_the_l4_run_is_one_session(self):
+        """A 3-HD-clip A100 job is one job (the preferred GPU's session sets the split); its L4 fallback is reserved
+        as one L4 session, and an L4 run stops there with an INCOMPLETE manifest for `--resume`."""
+        import sys, time, types
+        r = self.build("film_clips", self.spec(3, min_vram_gib=30, job_id="film-three"))
+        setup = 900 + 120 + self.depth_s(3)
+        l4_full = 3 * 900 * 1.15 + setup
+        self.assertGreater(l4_full, colab_jobs.FILM_SESSION_S)       # the whole job does not fit an L4 session
+        a100 = (3 * 215 * 1.15 + setup) / 3600 * 4.5
+        l4_session = colab_jobs.FILM_SESSION_S / 3600 * 2.4
+        self.assertAlmostEqual(r["forecast_units"], max(a100, l4_session))
+        self.assertGreater(l4_session, a100)
+        self.assertEqual(len(colab_jobs.split_film_spec(self.spec(3, min_vram_gib=30), RATES)), 1)
+        g, _, _ = self.gpu_run(r, 23034)
+        self.assertEqual(g["DEADLINE_SECONDS"], colab_jobs.FILM_SESSION_S)
+        # the L4 run: the notebook's own clock and manifest cells stop starting clips and say INCOMPLETE
+        cells = self.cells(r)
+        clock = next(c for c in cells if "def may_start" in c)
+        colab = types.ModuleType("google.colab")
+        colab.runtime = types.SimpleNamespace(unassign=lambda: None)
+        google = types.ModuleType("google")
+        google.colab = colab
+        with patch.dict(sys.modules, {"google": google, "google.colab": colab}):
+            exec(clock, g)
+        g["JOB_STARTED"] = time.time() - 3400                 # 800 s left: a 900 s HD clip cannot finish
+        self.assertFalse(g["may_start"](g["CLIP_S"]["hd"]))
+        self.assertTrue(g["INCOMPLETE"])
+        self.assertIn("job film_clips --resume", "".join(self.nb(r)["cells"][0]["source"]))
+        # a whole job within one L4 session (2 clips) is reserved in full and is not cut short
+        two = self.build("film_clips", self.spec(2, min_vram_gib=30, job_id="film-two"))
+        self.assertEqual(self.gpu_run(two, 23034)[0]["DEADLINE_SECONDS"], int(2 * 900 * 1.15 + 900 + 120 + self.depth_s(2)))
+
+    def test_an_a100_40gb_under_a_70gb_minimum_keeps_the_a100_stop(self):
+        r = self.build("film_clips", self.spec(2, min_vram_gib=70, job_id="film-70"))
+        g, printed, _ = self.gpu_run(r, 40960, "NVIDIA A100-SXM4-40GB")
+        self.assertEqual(g["GPU_SETTINGS"], "fallback")
+        self.assertEqual(g["DEADLINE_SECONDS"], int(2 * 215 * 1.15 + 900 + 120 + self.depth_s(2)))
+        self.assertEqual(g["CLIP_S"]["hd"], 215)
+
+    def test_every_kind_reserves_the_dearer_run_in_cu(self):
+        """Non-film kinds are measured on an L4 (1.94 CU/h); a run on an A100 is priced at the A100 rate
+        (film_clips' 4.5) and the reservation is the dearer of the two."""
+        rates = {**RATES, **{k: {**RATES[k], "units_per_hour": 1.94} for k in ("stills", "music", "narration")}}
+        stills = {"items": [{"key": "a", "prompt": "a lamp", "seed": 1}]}
+        l4 = self.build("stills", stills, rates)
+        secs = l4["forecast_units"] / 1.94 * 3600
+        for n, extra in enumerate(({}, {"gpu_fallback": "none"})):
+            a100 = self.build("stills", {**stills, "min_vram_gib": 30, "job_id": f"stills-a{n}", **extra}, rates)
+            self.assertAlmostEqual(a100["forecast_units"], secs / 3600 * 4.5)
+        music = {"items": [{"key": "m", "prompt": "soft piano", "seed": 2, "duration_s": 60}]}
+        m4 = self.build("music", music, rates)
+        m100 = self.build("music", {**music, "min_vram_gib": 30, "job_id": "music-a"}, rates)
+        self.assertAlmostEqual(m100["forecast_units"] / m4["forecast_units"], 4.5 / 1.94)
+        with self.assertRaisesRegex(ValueError, "units_per_hour_a100"):
+            self.build("stills", {**stills, "min_vram_gib": 30, "job_id": "stills-x"},
+                       {k: v for k, v in rates.items() if k != "film_clips"})
+
+    def test_a_rerun_of_a_complete_job_stops_before_any_gpu_work(self):
+        import sys, types
+        r = self.build("film_clips", self.spec(2, job_id="film-again"))
+        cells = self.cells(r)
+        guard = next(c for c in cells if "already finished" in c)
+        self.assertLess(cells.index(guard), min(i for i, c in enumerate(cells) if "nvidia-smi" in c))
+        folder = self.root / "drive-job"
+        folder.mkdir()
+        colab = types.ModuleType("google.colab")
+        colab.drive = types.SimpleNamespace(mount=lambda p: None)
+        google = types.ModuleType("google")
+        google.colab = colab
+        config = "RUN = True\nJOB_ID = 'film-again'\nDRIVE_JOB_DIR = %r\n" % str(folder)
+        with patch.dict(sys.modules, {"google": google, "google.colab": colab}):
+            exec(config + guard, {})                                   # no manifest yet: runs on
+            (folder / "manifest.json").write_text(json.dumps({"job_id": "film-again", "status": "INCOMPLETE"}))
+            exec(config + guard, {})                                   # INCOMPLETE: a resume may run
+            (folder / "manifest.json").write_text(json.dumps({"job_id": "film-again", "status": "COMPLETE"}))
+            with self.assertRaisesRegex(RuntimeError, "already finished and uploaded.*exchange-collect.*new job"):
+                exec(config + guard, {})
+            (folder / "manifest.json").write_text(json.dumps({"job_id": "other", "status": "COMPLETE"}))
+            exec(config + guard, {})
+
+    def test_the_output_manifest_records_the_chosen_gpu_and_settings(self):
+        r = self.build("film_clips", self.spec(2, min_vram_gib=30, job_id="film-rec"))
+        manifest = next(c for c in self.cells(r) if "earnalism.audiovisual-outputs.v1" in c)
+        self.assertIn('"gpu": {"name": globals().get("GPU_NAME")', manifest)
+        self.assertIn('"settings": globals().get("GPU_SETTINGS"', manifest)
 
     def test_gpu_fallback_none_keeps_the_hard_stop(self):
         r = self.build("film_clips", self.spec(2, min_vram_gib=30, gpu_fallback="none", job_id="film-hard"))

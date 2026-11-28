@@ -25,9 +25,16 @@ class BudgetExceeded(Exception):
     pass
 
 
+# One Colab session: a run on the fallback L4 is reserved at most this long. A film job that needs more renders
+# the clips that fit under its hard stop, writes an INCOMPLETE manifest and is finished by `--resume`, which
+# reserves the rest before it runs.
+SESSION_S = 4200
+
+
 def gpu_seconds(job: dict, rates: dict, gpu: str = None) -> float:
-    """Wall-clock seconds one run of the job takes on `gpu` (default: the job's preferred GPU). Only film_clips
-    differs by GPU: the A100 clip is measured faster than the L4 clip; every other kind is measured on an L4."""
+    """Wall-clock seconds one full run of the job takes on `gpu` (default: the job's preferred GPU). Only
+    film_clips differs by GPU: the A100 clip is measured faster than the L4 clip; every other kind is measured
+    on an L4 and takes the same seconds on either."""
     rate = rates[job["kind"]]
     if job["kind"] == "reel_clips":
         return max(job["items"] * job["takes"] * rate["clip_s"] * MARGIN, REEL_MIN_SECONDS)
@@ -39,8 +46,39 @@ def gpu_seconds(job: dict, rates: dict, gpu: str = None) -> float:
              + job["decode_s"] + job["export_s"]) * MARGIN + job.get("gate_s", 0))
 
 
+def _preferred(job: dict):
+    if job["kind"] == "reel_clips":
+        return None
+    return job["gpu"] if job["kind"] == "film_clips" else job.get("gpu", "l4")
+
+
 def _gpus(job: dict) -> list:
-    return [job["gpu"], *([job["fallback_gpu"]] if job.get("fallback_gpu") else [])] if job["kind"] == "film_clips" else [None]
+    return [_preferred(job), *([job["fallback_gpu"]] if job.get("fallback_gpu") else [])]
+
+
+def run_seconds(job: dict, rates: dict, gpu: str = None) -> float:
+    """The seconds reserved for a run on `gpu`: the full run, except a film run on the fallback L4, which is
+    one session at most (the notebook stops at its hard stop and the rest is resumed)."""
+    secs = gpu_seconds(job, rates, gpu)
+    if job["kind"] == "film_clips" and gpu and gpu == job.get("fallback_gpu") and gpu != job["gpu"]:
+        return min(secs, SESSION_S)
+    return secs
+
+
+def units_per_hour(job: dict, rates: dict, gpu: str = None) -> float:
+    """CU per hour on `gpu`. A100 non-film jobs use the measured A100 rate (units_per_hour_a100 of their own
+    entry, else film_clips'); a rate that is not measured stops the forecast, it is never defaulted."""
+    rate = rates[job["kind"]]
+    gpu = gpu or _preferred(job)
+    if job["kind"] == "film_clips":
+        return rate["units_per_hour_" + gpu]
+    if gpu == "a100":
+        v = rate.get("units_per_hour_a100") or (rates.get("film_clips") or {}).get("units_per_hour_a100")
+        if not v:
+            raise ValueError(f"rates.json has no measured units_per_hour_a100 for {job['kind']} (or film_clips): "
+                             "an A100 job cannot be forecast")
+        return v
+    return rate["units_per_hour"]
 
 
 def forecast_seconds(job: dict, rates: dict) -> float:
@@ -48,16 +86,14 @@ def forecast_seconds(job: dict, rates: dict) -> float:
 
     reel_clips is forecast from the measured end-to-end seconds per finished Wan clip
     (rates clip_s: load, denoise, decode and export), never from a step count alone. A job with an L4
-    fallback (job["fallback_gpu"]) reserves the slower of the preferred and the fallback run."""
-    return max(gpu_seconds(job, rates, g) for g in _gpus(job))
+    fallback (job["fallback_gpu"]) reserves the longer of the preferred and the fallback run."""
+    return max(run_seconds(job, rates, g) for g in _gpus(job))
 
 
 def forecast(job: dict, rates: dict) -> float:
-    """Colab units the job reserves: the larger of the preferred and the fallback run."""
-    rate = rates[job["kind"]]
-    return max(gpu_seconds(job, rates, g) / 3600
-               * (rate["units_per_hour_" + g] if job["kind"] == "film_clips" else rate["units_per_hour"])
-               for g in _gpus(job))
+    """Colab units the job reserves: the larger CU figure of the preferred run (at its GPU's rate) and the
+    fallback run (at the L4's rate)."""
+    return max(run_seconds(job, rates, g) / 3600 * units_per_hour(job, rates, g) for g in _gpus(job))
 
 
 def fit_reel_job(job: dict, rates: dict, remaining_units: float):

@@ -28,6 +28,7 @@ from eav.record import Record
 
 RATES = {k: {"s_per_step": 1.0, "units_per_hour": 10.0, "decode_s": 30, "export_s": 20}
          for k in ("narration", "stills", "music", "retouch", "edit")}
+RATES["edit"]["units_per_hour_a100"] = 4.5     # an A100 run (min_vram_gib 30) is priced at the A100 rate
 BASE_JOB = "stills-film-01-r5"
 CAND_JOB = "stills-film-01-r9"
 RETOUCH_JOB = "retouch-film-01-r1"
@@ -590,7 +591,7 @@ class EditCli(CliTests):
             "seed": 5, "candidates": 2, "steps": 40, "true_cfg_scale": 4.0}], "min_vram_gib": 30}))
         rates = self.d / "rates-edit.json"
         rates.write_text(json.dumps({"edit": {"s_per_step": 3.75, "units_per_hour": 1.94,
-                                              "steps": colab_jobs.EDIT_RATE_STEPS,
+                                              "units_per_hour_a100": 4.5, "steps": colab_jobs.EDIT_RATE_STEPS,
                                               "decode_s": 1500, "export_s": 120}}))
         code, out = run("job", "edit", "--root", self.root, "--rates", rates, "--spec", spec,
                         "--film", 1, "--job-id", "edit-film-01-r1")

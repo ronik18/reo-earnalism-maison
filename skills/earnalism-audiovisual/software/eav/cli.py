@@ -1161,7 +1161,7 @@ def _resume_film_clips(args, rec):
                    "Hold the job and ask the owner; never retry past a cap.", code=3)
     nb = colab_jobs.resume_notebook(job["notebook"], job["notebook"].with_name(f"film_clips.resume-{k}.ipynb"),
                                     budget.gpu_seconds(compute, rates), resume_id, [i["key"] for i in left] + sorted(depth),
-                                    budget.gpu_seconds(compute, rates, compute.get("fallback_gpu")))
+                                    budget.run_seconds(compute, rates, compute.get("fallback_gpu")))
     rec.event("job", "resume_reserved", {"job_id": args.resume, "resume_id": resume_id, "units": units,
                                          "seconds": int(secs), "keys": [i["key"] for i in left],
                                          "depth_stills": sorted(depth),
