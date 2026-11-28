@@ -34,6 +34,8 @@ Scope is **build and sandbox proof only**. Free access (`MAISON_FREE_ACCESS=true
 
 ### Open questions for the owner
 
+**Owner answers (28 Nov 2026, binding):** O1 prepaid India Pass now (C3 stands); O2 **show the "Founding member" label and price lock in US/GB too** (this replaces the plain-label assumption below: US/GB offers carry the founding label exactly as India's); O3 approved: set `MAISON_SANDBOX_QUALIFIERS` for the owner's staff account only for the two runs, then remove it.
+
 - **O1** India auto-renewal: is a prepaid month/year acceptable for India's Pass for now (C3), with Razorpay Subscriptions (UPI AutoPay / e-mandate) as a later, separately qualified task?
 - **O2** Founding wording for US/GB: India's line is "Founding member: … your price stays the same for as long as you stay a member". The same price lock is true for US/GB subscriptions by construction (section 3.4). Show the "Founding member" label in US/GB too, or the plain "Earnalism Pass" label with the same price-lock sentence (this design assumes the plain label)?
 - **O3** The qualifier exception (C9): approve setting `MAISON_SANDBOX_QUALIFIERS` on Render for the two sandbox runs, then removing it.
