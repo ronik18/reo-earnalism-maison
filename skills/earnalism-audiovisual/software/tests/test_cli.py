@@ -2897,3 +2897,37 @@ class SfxJobCliTests(unittest.TestCase):
         self.assertEqual(nxt(self.root), nxt(base))
         self.assertEqual(nxt(self.root, "--scene", scene), nxt(base, "--scene", scene))
         self.assertNotIn("licences.json", nxt(self.root))
+
+
+class FetchModelsCliTests(unittest.TestCase):
+    def test_fetch_models_command_uses_models_file(self):
+        """fetch-models downloads what models-identity.txt pins, verified by sha256; no real network in the test."""
+        import socket
+        import urllib.request
+        from eav import identitygate
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            data = b"onnx" * 512
+            sha = hashlib.sha256(data).hexdigest()
+            mf = td / "models-identity.txt"
+            mf.write_text(f"tiny https://example.invalid/tiny.onnx sha256={sha} size={len(data)}  # MIT (x); test\n")
+            urls = []
+
+            def opener(url, *a, **kw):
+                urls.append(url)
+                return io.BytesIO(data)
+            with mock.patch.object(identitygate, "MODELS_FILE", mf), \
+                    mock.patch.object(urllib.request, "urlopen", opener), \
+                    mock.patch.object(socket, "socket", side_effect=AssertionError("network used")):
+                code, out = run("fetch-models", "--dir", td / "models")
+                self.assertEqual(code, 0, out)
+                self.assertEqual(urls, ["https://example.invalid/tiny.onnx"])
+                self.assertEqual((td / "models" / f"tiny-{sha[:12]}.onnx").read_bytes(), data)
+                self.assertIn(f"tiny-{sha[:12]}.onnx", out)
+                bad = lambda url, *a, **kw: io.BytesIO(b"wrong")
+                (td / "models" / f"tiny-{sha[:12]}.onnx").unlink()
+                with mock.patch.object(urllib.request, "urlopen", bad):
+                    code, out = run("fetch-models", "--dir", td / "models")
+                self.assertEqual(code, 2, out)
+                self.assertIn("sha256", out)
+                self.assertEqual(list((td / "models").iterdir()), [])

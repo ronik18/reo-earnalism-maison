@@ -445,3 +445,92 @@ class FilmGateRunTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from unittest import mock
+
+try:
+    from tests import test_identitygate as idt
+    from tests.test_facegate import _shots_film, WALL
+    from tests.test_cli import SOURCE, run as _run
+except ImportError:  # pragma: no cover
+    import test_identitygate as idt
+    from test_facegate import _shots_film, WALL
+    from test_cli import SOURCE, run as _run
+
+
+@unittest.skipIf(idt.cv2 is None, "OpenCV is not importable")
+class IdentityQcTests(unittest.TestCase):
+    def setUp(self):
+        import hashlib
+        import tempfile as _tf
+        from unittest import mock
+        from eav import identitygate
+        tmp = _tf.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.d = Path(tmp.name)
+        self.root = self.d / "titles" / "selfish-giant"
+        self.src = self.d / "selfish-giant.json"
+        self.src.write_text(json.dumps(SOURCE), encoding="utf-8")
+        self.factory = mock.patch.object(identitygate, "BACKEND_FACTORY", lambda: idt.FakeBackend())
+        self.factory.start()
+        self.addCleanup(self.factory.stop)
+        anchor = self.d / "anchor.png"
+        idt.cv2.imwrite(str(anchor), idt.picture({"r": 3}))
+        self.bible = {"characters": {"hem_mother": {"anchor_file": {
+            "path": str(anchor), "sha256": hashlib.sha256(anchor.read_bytes()).hexdigest(), "face_box": list(idt.BOX)}}}}
+
+    def init_and_plan(self):
+        self.assertEqual(_run("init", self.src, "--root", self.root)[0], 0)
+        self.assertEqual(_run("plan", "--root", self.root)[0], 0)
+
+    def film(self, still):
+        _shots_film(self, still, shot_extra={"bible_refs": ["hem_mother"], "framing": "medium"})
+        (self.root / "specs").mkdir(exist_ok=True)
+        (self.root / "specs" / "world-bible.json").write_text(json.dumps(self.bible))
+
+    def qc(self):
+        code, out = _run("qc", "--root", self.root)
+        return code, out, json.loads((self.root / "qc" / "report.json").read_text())
+
+    def test_qc_identity_gate_fails_on_fail_and_not_run(self):
+        from PIL import Image
+        from eav import identitygate
+        rgb = lambda img: Image.fromarray(img[..., ::-1].copy())
+        self.film(rgb(idt.picture({"r": 14, "torso": idt.RED})))
+        code, out, report = self.qc()
+        item = report["items"]["film-01"]
+        self.assertEqual(code, 5, out)
+        self.assertEqual(item["checks"]["identity"], "fail")
+        self.assertIn("film-01:identity", report["failed"])
+        self.assertEqual(item["identity"]["fails"], ["identity:s1-1:hem_mother"])
+        self.assertEqual(item["identity"]["sheets"]["s1"], {"hem_mother": "qc/identity/s1-hem_mother.jpg"})
+        self.assertIn("IDENTITY FAIL s1 shot 1 hem_mother", out)
+
+        def missing():
+            raise identitygate.ModelsMissing("models/yunet-ebafce4e3c11.onnx is missing: run fetch-models")
+        with mock.patch.object(identitygate, "BACKEND_FACTORY", missing):
+            code, out, report = self.qc()
+        self.assertEqual(code, 5, out)
+        self.assertIn("film-01:not_run:identity", report["failed"])
+        self.assertIn("fetch-models", report["items"]["film-01"]["not_run"]["identity"])
+        self.assertNotIn("identity", report["items"]["film-01"]["checks"])
+
+    def test_qc_identity_review_is_advisory_with_the_sheet(self):
+        from PIL import Image
+        self.film(Image.new("RGB", (640, 480), WALL))           # no face: review, never a pass
+        code, out, report = self.qc()
+        item = report["items"]["film-01"]
+        self.assertEqual(item["checks"]["identity"], "pass")
+        lines = [a for a in report["advisory_only"] if "IDENTITY REVIEW" in a]
+        self.assertTrue(lines, report["advisory_only"])
+        self.assertIn("qc/identity/s1-hem_mother.jpg", lines[0])
+        self.assertIn("no face found", lines[0])
+
+    def test_qc_identity_without_anchor_file_is_not_run(self):
+        from PIL import Image
+        self.bible = {"characters": {"hem_mother": {"description": "d"}}}
+        self.film(Image.fromarray(idt.picture({"r": 3})[..., ::-1].copy()))
+        code, out, report = self.qc()
+        self.assertEqual(code, 5, out)
+        self.assertIn("anchor_file", report["items"]["film-01"]["not_run"]["identity"])

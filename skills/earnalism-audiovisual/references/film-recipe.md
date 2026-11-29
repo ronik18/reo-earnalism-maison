@@ -90,7 +90,7 @@ command claims it.
 | **R3** Peak | One marked peak per scene at 70–85% of the way through, a planted preceding shot that motivates it, at least 4 s on screen, a mark in the sound (silence or a synced effect) | `plan-shots` (position, length, plant); `cue` silences the music there and `qc peak_silence` checks it |
 | **R4** Sound matches picture | Every visible sound source is heard; day/night ambience matches; each scene ends with a J- or L-cut into the next | `qc sound_on_picture` (every sfx a shot lists has a placed entry over that shot); the join leaves a 2 s room-tone tail. **Not enforced:** day/night match and the J/L-cut itself (reviewer only) |
 | **R5** Captions | On by default, muxed as a track (burned-in on request); ≤ 2 lines, ≤ 42 characters per line, 1–7 s per cue, ≤ 15 characters per second for Bengali | `film --shots` writes them within the limits; `qc captions` re-checks the written file |
-| **R6** Character lock | Every on-screen person has a bible entry and an anchor still; automatic check of eye colour/count, mole, jewellery, sari border | `plan-shots` (bible refs exist); the still gate checks eye count, hands, anachronisms and DINOv2 similarity to the anchor. **Not enforced:** eye colour, mole, jewellery, sari border (reviewer only, at full size) |
+| **R6** Character lock | Every on-screen person has a bible entry and an anchor still; automatic check of eye colour/count, mole, jewellery, sari border | `plan-shots` (bible refs exist); the still gate checks eye count, hands, anachronisms and DINOv2 similarity to the anchor; the `identity` gate (`qc`, `film --shots`) enforces earring size and torso red against the bible's `anchor_file` and the scene's other shots. **Not enforced:** eye colour, mole, jewellery other than earring size, sari border (reviewer only, at full size; the identity sheet shows ears and torso) |
 | **R7** Fidelity | No frame contradicts the current or neighbouring scene's text (a "shut carriage" has no open window) | reviewer only: the `fidelity` note, `R7?` flag when absent |
 | **R8** Motifs | Each scene reuses at least one earlier motif, changed (the empty bed, the birdcage, the slats) | reviewer only: `motifs`, `R8?` flag when absent |
 | **R9** Opener, closer, disclosure | 0.5–1 s of breath before the first word; a title card; closing credits naming the author only, before the logo lockup. No AI notice and no narration-voice credit appears in any film or reel (owner, 28 Nov 2026): the disclosure lives off-screen (Maison's title page and player, and each media file's metadata) | `import-take` joins each scene with a 0.85 s lead-in; `scene-timing` measures and warns outside 0.5–1 s; `film --shots --title --author` makes the cards (`--narrator` is still accepted, never rendered, and prints a notice); every film mp4 carries `comment` and `description` = "Illustrations and narration are AI-generated (Earnalism)." |
@@ -360,7 +360,27 @@ thresholds, `thresholds_calibrated` and `calibrated_on` (calibrated on the label
 A double or missing pupil on a still (held for the whole shot), or held over 3 (missing: 4) sampled frames of a take,
 is a **fail**; everything else is needs_review. Sampling every 2nd frame means a defect shorter than about 6 frames
 (0.25 s) is at most a review, and a one-frame defect on an odd frame is not seen. **Identity and age drift is not
-measured** (the DINOv2 anchor similarity needs torch, absent here): it is judged on the sheet.
+measured** by the face gate: the identity gate below measures earrings and blouse colour, and identity, age and
+marks are judged on the sheets.
+
+**Character-consistency (identity) gate (built 29 Nov 2026: `eav/identitygate.py`; owner: scene 14 shot 11's mother
+wore a large disc earring and a red blouse against shot 7's small studs and ivory blouse with red trim).** CPU only:
+YuNet (MIT) finds each face and its landmarks, SFace (Apache-2.0) assigns faces to the shot's `bible_refs` and gives
+an advisory cosine. Each world-bible character on screen needs `"anchor_file": {"path": "<repo-relative>", "sha256",
+"face_box": [x, y, w, h]}` (the anchor's face is the detected face with the highest IoU with `face_box`, at least
+0.3). Per shot (a still, or a take at frames 10%, 50% and 90%, the median over frames with a face) it measures, from
+the face box, the largest gold blob beside the ears (`ear_gold`, ÷ w²) and the red fraction of the torso
+(`torso_red`); bindi, torso hue, face ratio and the SFace cosine are printed only. A shot **fails** when `ear_ratio`
+(≥ 4.0, floored at 0.003) or `torso_red_delta` (≥ 0.06) is off against the anchor **and** against more than half of
+the character's other judged shots in the scene (with one other shot, that one too; with none, the anchor alone);
+off against only some is **review**, as is no face or fewer than 2 judged frames of a take. Missing or mismatched
+weights (`eav fetch-models`), a character without `anchor_file`, a changed anchor file or no anchor face make the
+gate `not_run:identity`, a `qc` failure. `film --shots` runs it before rendering and refuses a fail (exit 5);
+`qc` runs it on the media recorded in the cut. A fail stands only on the owner's reason in
+`picks/gate-overrides.json`: `{"identity:<scene>-<shot>:<character>": "<reason>"}`, or tied to the exact media
+`{"identity:<scene>-<shot>:<character>": {"reason": "...", "sha256": "<the shot's media sha256>"}}`. Outputs:
+`qc/identity/<scene>.json` (`earnalism.audiovisual-identity.v1`) and the sheet `qc/identity/<scene>-<character>.jpg`.
+It does not measure moles, eye colour or age.
 
 **Not judged is never a pass.** Where no eye on a face is found (eyes under about 60 px of white, closed eyes,
 backs and profiles, lighting the normalisation cannot recover) the gate says so: `not_judged` in `face.json`. When
@@ -394,17 +414,26 @@ the other 20 now say not judged instead of counting a bed, a landscape or a pupi
 owner- and controller-reviewed media by path, sha256 and true verdict (frames where a review named them): face, 9p,
 9q, the start still `f01s014-9.png` and Selfish Giant `f01s002-2--c1` fail (double pupil), the one-pupil still,
 14y frames 66–70 and 9r frames 78–120 pass; motion, take 3 fails at frame 102 (the figure jerks), 9q fails
-(stutter), 12a, 13s, 13t and 14x pass. `calibrate --gate face|motion --labels F --base <repo root>` counts tp, fp,
-tn and fn (a review counts as a false alarm on a known-good item; only a fail catches a known-bad one);
+(stutter), 12a, 13s, 13t and 14x pass. `calibrate --gate face|motion|identity --labels F --base <repo root>` counts tp, fp,
+tn and fn (a review counts as a false alarm on a known-good item; only a fail catches a known-bad one; the
+identity gate is the exception: its items are shots of a **set** judged together with the anchor, a labelled pass
+predicted review is counted in `reviews`, not as a false alarm, and its record needs fp 0 and pins the weights'
+sha256 as `models`);
 `--propose` tries a small grid of the clear-fail thresholds and keeps the fewest false alarms among candidates that
 miss nothing (a candidate that misses a known-bad item is refused, whatever it saves); `--record` writes
 `references/calibration/<gate>-thresholds.json` only when fn is 0 and every labelled file is present unchanged.
-The record also pins the gate's code: `code_sha256` is the sha256 of `facegate.py` or `motiongate.py`. A gate
+The record also pins the gate's code: `code_sha256` is the sha256 of `facegate.py`, `motiongate.py` or
+`identitygate.py`. A gate
 reports `thresholds_calibrated: true` and `calibrated_on: <labels sha256>` only while its thresholds equal that
 record, the labels file is unchanged and the gate's source still has that sha256; any change to the gate's code
 needs `calibrate --record` again. Result on 28 Nov: face tp 4, fp 0, tn 3, fn 0; motion tp 2, fp 1
 (12a's performed motion goes to review), tn 3, fn 0; the grids kept the current values (motion `spike_rel` 7 would
-miss take 3). Not labelled, and not certified by either gate: take 9r's morphing pot, detached foot and lurch,
+miss take 3). Identity (29 Nov, YuNet and SFace at their pinned sha256; anchor `film-01/stills/f01s013-3.png`, the
+mother's face box `[909, 87, 172, 210]`): set A (shot 7 still, shot 10 take 13s, the owner-rejected shot 11
+`touchup-f01s014-11-noteapot`) and set B (the same with the v14 shot 11 `touchup-f01s014-11-onepot`) give tp 1, fp 0,
+tn 2, fn 0 and 3 reviews (A-7 and A-10 are off only against the rejected shot 11; shot 7 is off against the anchor in
+both sets, whose scene 13 mother wears larger earrings); all 9 grid points miss nothing, so 4.0 and 0.06 are kept.
+Adding the identity items changed the labels file, so the face and motion records were recorded again on it. Not labelled, and not certified by either gate: take 9r's morphing pot, detached foot and lurch,
 14y's growing leaf, gaze and earrings (shape, anatomy and continuity, outside both gates), and the two moons of the
 shot 1 to 2 dissolve (a transition, not one clip or still). Nothing beyond the labelled evidence is calibrated.
 

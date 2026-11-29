@@ -134,3 +134,20 @@ fails closed: a card that cannot be read means the model is not loaded).
 - Platform rules sit on top of this and are handled elsewhere: AI-content labels on social
   posts and the 2026 IT Rules disclosure (reel recipe), and Maison's 47-region publication
   policy.
+
+## YuNet (MIT) and SFace (Apache-2.0): the identity gate
+
+The character-consistency gate (`eav/identitygate.py`, `qc` gate `identity`) runs two OpenCV Model Zoo ONNX files on
+CPU through OpenCV. They are downloaded only by `python3 -m eav.cli fetch-models`, checked against the size and sha256
+pinned in `software/models-identity.txt` (the Git LFS oids at opencv_zoo commit
+`48b10fa505aeb51fbd127fc60a5c660040e823b7`), stored as `<name>-<sha256[:12]>.onnx` in `$EAV_MODEL_DIR` or
+`production/audiovisual/models/` (gitignored) and never committed or redistributed.
+
+| name | URL | sha256 | licence (file) | use |
+|---|---|---|---|---|
+| yunet | `https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet/face_detection_yunet_2026may.onnx` (229738 bytes) | `ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0` | MIT (`models/face_detection_yunet/LICENSE`) | face boxes and five landmarks |
+| sface | `https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_recognition_sface/face_recognition_sface_2021dec.onnx` (38696353 bytes) | `0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79` | Apache-2.0 (`models/face_recognition_sface/LICENSE`) | embedding: assigns faces to characters; its cosine is advisory, never a verdict |
+
+Both licences allow commercial use; their notice obligations attach to redistributing the files, which we do not do.
+SFace's training data carries its own terms: the gate uses it only as an internal measurement of our own stills and
+takes, and nothing it produces appears in published media.

@@ -876,3 +876,140 @@ class FixRoundOneTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+try:
+    from tests.test_cli import RATES, SOURCE, RoundTwo, run as _run
+    from tests import test_identitygate as idt
+except ImportError:  # pragma: no cover
+    from test_cli import RATES, SOURCE, RoundTwo, run as _run
+    import test_identitygate as idt
+
+
+@unittest.skipIf(idt.cv2 is None, "OpenCV is not importable")
+class IdentityFilmTests(unittest.TestCase):
+    """film --shots runs the character-consistency gate before it renders and refuses a fail (exit 5)."""
+    FACE = (280, 60, 80, 100)
+    fake_job, wav, film_ready = RoundTwo.fake_job, RoundTwo.wav, RoundTwo.film_ready   # test_cli's fixtures only
+
+    def setUp(self):
+        import tempfile as _tf
+        from unittest import mock
+        tmp = _tf.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.d = Path(tmp.name)
+        self.root = self.d / "titles" / "selfish-giant"
+        self.src = self.d / "selfish-giant.json"
+        self.src.write_text(json.dumps(SOURCE), encoding="utf-8")
+        self.rates = self.d / "rates.json"
+        self.rates.write_text(json.dumps(RATES), encoding="utf-8")
+        from eav import identitygate
+        p = mock.patch.object(identitygate, "BACKEND_FACTORY", lambda: idt.FakeBackend())
+        p.start()
+        self.addCleanup(p.stop)
+
+    def init_and_plan(self):
+        self.assertEqual(_run("init", self.src, "--root", self.root)[0], 0)
+        self.assertEqual(_run("plan", "--root", self.root)[0], 0)
+
+    def person(self, path, **kw):
+        idt.cv2.imwrite(str(path), idt.picture({"box": self.FACE, **kw}, size=(360, 640)))
+
+    def scene_ready(self):
+        """The first scene: two static medium shots of hem_mother (shot 1 small studs and an ivory blouse like the
+        anchor, shot 2 large discs and a red blouse), its picks, its approved shot plan and its mix."""
+        import re
+        from eav import shotplan
+        from eav.record import Record
+        self.film_ready()
+        plan = json.loads((self.root / "plan.json").read_text())
+        sc = plan["plan"]["films"][0]["scenes"][0]
+        sid = sc["scene_id"]
+        fdir = self.root / "film" / "film-01"
+
+        def shot_stills(rec, job_id, job_dir, out):
+            self.person(out / f"{sid}-1--c1.png", r=3)
+            self.person(out / f"{sid}-2--c1.png", r=14, torso=idt.RED)
+            self.person(out / f"{sid}-2--c2.png", r=15, torso=idt.RED)
+        self.job = self.fake_job("stills", "film-01", shot_stills, scene=sid)
+        self.pick_shot2(sid, 1)
+        clauses = [c.strip() for c in re.split(r"(?<=[.])\s+|\n\n", sc["text"]) if c.strip()]
+        k = len(clauses)
+        spans = [(i * 5.5 / (k - 1) + (0.3 if i else 0.0), (i + 1) * 5.5 / (k - 1)) for i in range(k - 1)] + [(6.2, 11.5)]
+        timing = [{"start": round(a, 3), "end": round(b, 3), "text": t} for (a, b), t in zip(spans, clauses)]
+        shot = lambda b, tr, **kw: {"beats": b, "subject": "the mother", "framing": "medium", "motion": "static",
+                                    "layer": "present", "transition_in": tr, "bible_refs": ["hem_mother"],
+                                    "sound": {"sfx": [], "music": None}, **kw}
+        inp = {"spine": "s", "fidelity": "f", "motifs": ["m"], "timing": timing, "peak": {"shot": 2, "at": 9.0},
+               "shots": [shot([0, k - 2], "cut"), shot([k - 1, k - 1], "dissolve", plants=[1])]}
+        paths = shotplan.paths(fdir, sid)
+        paths["dir"].mkdir(parents=True, exist_ok=True)
+        paths["input"].write_text(json.dumps(inp, ensure_ascii=False), encoding="utf-8")
+        sp = shotplan.plan({**inp, "scene_id": sid, "text": sc["text"]}, timing, {"characters": {"hem_mother": {}}})
+        shotplan.write(fdir, shotplan.approve(sp, "claude", "reviewer", input_sha256=shotplan.input_sha256(paths["input"])))
+        (fdir / "audio").mkdir(exist_ok=True)
+        loud = fdir / "audio" / f"{sid}.mix.wav"
+        self.wav(loud, 11.5)
+        tmpw = loud.with_name("tmp.wav")
+        for _ in range(3):
+            g = -16.0 - mix.measure(loud)["lufs"]
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(loud), "-af", f"volume={g}dB", str(tmpw)],
+                           check=True)
+            tmpw.replace(loud)
+        anchor = self.d / "anchor.png"
+        self.person(anchor, r=3)
+        (self.root / "specs").mkdir(exist_ok=True)
+        (self.root / "specs" / "world-bible.json").write_text(json.dumps({"characters": {"hem_mother": {
+            "description": "d", "anchor_file": {"path": str(anchor), "sha256": hashlib.sha256(anchor.read_bytes()).hexdigest(),
+                                                "face_box": list(self.FACE)}}}}))
+        self.sid, self.fdir, self.Record = sid, fdir, Record
+        return sid
+
+    def pick_shot2(self, sid, c2):
+        choices = self.d / "choices.json"
+        choices.write_text(json.dumps({f"{sid}-1": 1, f"{sid}-2": c2}))
+        code, out = _run("pick", "--root", self.root, "--job", self.job, "--choices", choices)
+        self.assertEqual(code, 0, out)
+
+    def film(self):
+        from unittest import mock
+        from eav import cli, glide
+        args = ("film", "--root", self.root, "--logo", self.d / "logo.png", "--end-card", self.d / "end.png",
+                "--shots", "--scene", self.sid, "--title", "The Garden", "--author", "An Author")
+        with mock.patch.object(cli.film, "ENCODE_PRESET", "ultrafast"), mock.patch.object(cli.film, "FRAME", (640, 360)), \
+                mock.patch.object(glide, "W", 640), mock.patch.object(glide, "H", 360):
+            return _run(*args)
+
+    def cut(self):
+        return self.fdir / f"film-01-{self.sid}.mp4"
+
+    def test_film_shots_refuses_identity_fail_without_override(self):
+        sid = self.scene_ready()
+        code, out = self.film()
+        self.assertEqual(code, 5, out)
+        self.assertIn(f"identity:{sid}-2:hem_mother", out)
+        self.assertIn("picks/gate-overrides.json", out)
+        self.assertIn(f"qc/identity/{sid}-hem_mother.jpg", out)
+        self.assertFalse(self.cut().exists())
+        self.assertFalse([a for a in self.Record.load(self.root).data["artifacts"] if a["kind"] == "scene_film"])
+        doc = json.loads((self.root / "qc" / "identity" / f"{sid}.json").read_text())
+        self.assertEqual([s["verdict"] for s in doc["characters"]["hem_mother"]["shots"]], ["review", "fail"])
+
+    def test_identity_override_with_sha_stands_only_for_that_media(self):
+        sid = self.scene_ready()
+        still = self.root / "stills" / self.job / f"{sid}-2--c1.png"
+        (self.root / "picks").mkdir(exist_ok=True)
+        (self.root / "picks" / "gate-overrides.json").write_text(json.dumps({
+            f"identity:{sid}-2:hem_mother": {"reason": "owner: a festival scene, she changed",
+                                            "sha256": hashlib.sha256(still.read_bytes()).hexdigest()}}))
+        code, out = self.film()
+        self.assertEqual(code, 0, out)
+        self.assertTrue(self.cut().is_file())
+        self.assertIn("IDENTITY FAIL", out)
+        self.assertIn("override: owner: a festival scene, she changed", out)
+        self.pick_shot2(sid, 2)                                       # another still for shot 2: the override does not follow
+        self.cut().unlink()
+        code, out = self.film()
+        self.assertEqual(code, 5, out)
+        self.assertIn(f"identity:{sid}-2:hem_mother", out)
+        self.assertFalse(self.cut().exists())

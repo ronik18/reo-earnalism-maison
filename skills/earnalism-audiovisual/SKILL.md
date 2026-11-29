@@ -32,7 +32,7 @@ Commands: `init`, `plan`, `scene-timing`, `plan-shots`, `job` (kinds incl. `stil
 `music`; `--via modal`), `exchange-stage`, `exchange-collect`, `modal-run`, `modal-status` and `modal-reconcile` (Modal route), `import`, `import-take` (`--accept PID=reason`, `--no-retime` for an
 already-retimed take), `split-passages`, `pick`, `adopt` (already-imported media bound to a scene's approved shots,
 verified by sha256, 0 CU), `supersede` (never ran), `close` (ran, not imported: settles the actual CU; `--usd` for a Modal job), `glide`, `retime`, `voicecheck`,
-`motiongate`, `facegate`, `calibrate` (gate thresholds on labelled evidence, `references/calibration/`), `lookbook-check`, `cost-report` (`--ledger L --title T [--scenes N]`: settled CU per job kind and scene, and an estimate), `cue`, `film`, `reel`, `qc`, `status` (`--scene <ID>`: one scene's route; `film --shots --scene`),
+`motiongate`, `facegate`, `calibrate` (gate thresholds on labelled evidence, `references/calibration/`), `fetch-models` (the identity gate's pinned YuNet and SFace weights, sha256-verified; its only networked step), `lookbook-check`, `cost-report` (`--ledger L --title T [--scenes N]`: settled CU per job kind and scene, and an estimate), `cue`, `film`, `reel`, `qc`, `status` (`--scene <ID>`: one scene's route; `film --shots --scene`),
 `bundle-audio` (`--profile audiobook|film`), `bundle-film`, plus the older `hold`, `touchup`, `clip-touchup`
 (usage in `eav/cli.py`; `--help`). Exit codes: 0 ok, 2 stop, 3 budget exceeded, 4 import held,
 5 QC failure. A non-zero exit is a decision, not a glitch: never re-run it with edited
@@ -104,22 +104,28 @@ The owner found two pupils in one eye at 0:51 of scene 14 v7 (take f01s014-9p, a
 earlier, a mole that came and went on Hem, the mother's face gaunt in one take and childlike in another, and a cyan
 LED-like glow. Gates catch some of these; a person looking catches the rest. Before sending any cut to the owner,
 run `qc` and go through every item below on the face sheet `qc/<scene>-faces.jpg` (face crops ×3, red = flagged;
-`film --shots` prints its path), the `qc/` contact sheet and the cut itself at full size, paused, shot by shot:
+`film --shots` prints its path), the identity sheets `qc/identity/<scene>-<character>.jpg` (the bible anchor, then
+every shot of that character: face, both ears, torso, the numbers; red = fail, amber = review), the `qc/` contact
+sheet and the cut itself at full size, paused, shot by shot:
 
 - [ ] **Eyes**: two per face, one round pupil each, none missing, no extra eyeball; left and right match in size
   and shape; no eye off the face or melting between frames. `faces` fails a double or missing pupil (on a still,
   or held over a take); a shot with a character where no face was judged is listed NOT JUDGED: look at it yourself.
 - [ ] **Hands**: five fingers, attached to an arm, nothing fused or floating (the still gate checks attachment only).
 - [ ] **Faces**: the same person in every shot at the bible's age (not gaunt here and childlike there); moles and
-  marks exactly as the bible says (Hem has none); no face change inside a take. Identity is not measured: look.
+  marks exactly as the bible says (Hem has none); no face change inside a take. Look at
+  `qc/identity/<scene>-<character>.jpg`: earrings and blouse colour are measured; identity, age and marks are judged
+  on the sheets.
 - [ ] **Jewellery and costume**: earrings, bangles, bindi or bare forehead, sari border colour as the bible says, the
-  same in every shot.
+  same in every shot. The `identity` gate (in `qc` and before `film --shots` renders) fails a shot whose earring size
+  or torso red is off against the bible anchor and most of the character's other shots in the scene; its sheet
+  `qc/identity/<scene>-<character>.jpg` shows each shot's ears and torso.
 - [ ] **Background**: no glows or LEDs (`faces` lists cyan glows), no text, numbers or letters, no wires, no modern
   objects.
 - [ ] **Objects**: nothing duplicated (two pots, a second hand), nothing melting or morphing.
 
 Fix the cause (redo the still or take, `touchup`, `clip-touchup`, `edit`); a fail stands only with the owner's
-reason in `picks/gate-overrides.json` as `"faces:<key>"`. Say in the hand-off which items you checked; anything
+reason in `picks/gate-overrides.json` as `"faces:<key>"` (an identity fail: `"identity:<scene>-<shot>:<character>"`). Say in the hand-off which items you checked; anything
 not checked is `unassessed`. `facegate <clip|still|folder>` runs the gate on any media without a record.
 
 ## Stop conditions (exact behaviour)
@@ -148,7 +154,7 @@ not checked is `unassessed`. `facegate <clip|still|folder>` runs the gate on any
   kept). Candidates never voice production. No impersonation, no spoken stage directions.
   ElevenLabs route: the owner-picked voice of the title, Eleven v4 passage takes (`split-passages`, `import-take`; model id in `voice.json`) or one tagged-script `eleven_v3` take per scene,
   `import-take` (refuses any script whose words differ from the book).
-- **Models.** Only Indic Parler-TTS, FLUX.1-schnell, Wan 2.x (film: 2.2 TI2V-5B), ACE-Step (Apache-2.0), Depth Anything V2 **Small**, the gate models MediaPipe, OWLv2 and DINOv2-small (Apache-2.0), SDXL inpainting 0.1 + CLIPSeg (retouch), Qwen-Image-Edit-2511 (edit, Apache-2.0), OpenCV (touch-up and the face gate, no model), Whisper (MIT) and
+- **Models.** Only Indic Parler-TTS, FLUX.1-schnell, Wan 2.x (film: 2.2 TI2V-5B), ACE-Step (Apache-2.0), Depth Anything V2 **Small**, the gate models MediaPipe, OWLv2 and DINOv2-small (Apache-2.0), SDXL inpainting 0.1 + CLIPSeg (retouch), Qwen-Image-Edit-2511 (edit, Apache-2.0), OpenCV (touch-up and the face gate, no model), YuNet (MIT) and SFace (Apache-2.0), CPU, the identity gate, Whisper (MIT) and
   VCSL samples (CC0). MusicGen (CC-BY-NC weights), FLUX.1-dev (non-commercial), Depth Anything V2 Base and Large (non-commercial) and CLIP (card puts deployed use out of scope) are
   forbidden even if the owner names them; offer the licensed equivalent instead.
   No paid generator or credit-spending connector (Kling, Suno, Runway, Adobe/Canva

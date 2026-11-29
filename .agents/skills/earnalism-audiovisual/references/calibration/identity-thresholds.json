@@ -1,0 +1,86 @@
+{
+ "schema": "earnalism.audiovisual-gate-calibration.v1",
+ "gate": "identity",
+ "calibrated_on": "7c04f42b8ed6100695538248f45ac7a38196d03b638e4eded6099c9fe6d075ab",
+ "labels": "references/calibration/scene14-labels.json",
+ "code_sha256": "d2f8b546c144e3955a0fcff28a57940f36a51426e76fe71a67cb3e0561eb817d",
+ "thresholds": {
+  "face_score": 0.6,
+  "nms": 0.3,
+  "top_k": 20,
+  "anchor_min_iou": 0.3,
+  "ear_floor": 0.003,
+  "ear_ratio_fail": 4.0,
+  "torso_red_fail": 0.06,
+  "gold_h": [
+   14,
+   32
+  ],
+  "gold_min_s": 110,
+  "gold_min_v": 140,
+  "red_h_lo": 8,
+  "red_h_hi": 170,
+  "red_min_s": 110,
+  "red_min_v": 70,
+  "hue_min_s": 60,
+  "hue_bins": 12,
+  "frontal_max_yaw": 0.15,
+  "frames": [
+   0.1,
+   0.5,
+   0.9
+  ],
+  "min_frames": 2,
+  "sheet_tile": 240
+ },
+ "result": {
+  "tp": 1,
+  "fp": 0,
+  "tn": 2,
+  "fn": 0,
+  "reviews": 3
+ },
+ "models": {
+  "sface": "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79",
+  "yunet": "ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0"
+ },
+ "reviewed": [
+  "identity/f01s014-A-7",
+  "identity/f01s014-A-10",
+  "identity/f01s014-B-7"
+ ],
+ "false_alarms": [],
+ "items": [
+  {
+   "id": "identity/f01s014-A-7",
+   "verdict": "pass",
+   "predicted": "review"
+  },
+  {
+   "id": "identity/f01s014-A-10",
+   "verdict": "pass",
+   "predicted": "review"
+  },
+  {
+   "id": "identity/f01s014-A-11",
+   "verdict": "fail",
+   "predicted": "fail"
+  },
+  {
+   "id": "identity/f01s014-B-7",
+   "verdict": "pass",
+   "predicted": "review"
+  },
+  {
+   "id": "identity/f01s014-B-10",
+   "verdict": "pass",
+   "predicted": "pass"
+  },
+  {
+   "id": "identity/f01s014-B-11",
+   "verdict": "pass",
+   "predicted": "pass"
+  }
+ ],
+ "scope": "the labelled evidence only; nothing beyond it is calibrated"
+}

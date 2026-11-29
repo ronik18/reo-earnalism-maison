@@ -172,6 +172,105 @@ class CalibrateTests(SyntheticLabels, unittest.TestCase):
         self.assertIn("NOT AVAILABLE", buf.getvalue())
 
 
+class IdentityCalibrateTests(SyntheticLabels, unittest.TestCase):
+    """The identity gate calibrates on sets: each item is one shot of one character in one scene configuration,
+    judged against the anchor and the set's other members (a fake backend; no weights, no network)."""
+
+    def setUp(self):
+        super().setUp()
+        from unittest import mock
+        from eav import identitygate
+        try:
+            from tests import test_identitygate as idt
+        except ImportError:  # pragma: no cover
+            import test_identitygate as idt
+        if idt.cv2 is None:
+            self.skipTest("OpenCV is not importable")
+        self.idt, self.ig = idt, identitygate
+        p = mock.patch.object(identitygate, "BACKEND_FACTORY", lambda: idt.FakeBackend())
+        p.start()
+        self.addCleanup(p.stop)
+
+    def png(self, name, **person):
+        path = self.d / name
+        self.idt.cv2.imwrite(str(path), self.idt.picture(person))
+        return {"path": name, "sha256": calibrate.sha256_file(path)}
+
+    def set_items(self):
+        """Set A: shot 11 (large discs, red blouse) is the labelled fail; 7 and 10 pass. Set B: all pass."""
+        anchor = {**self.png("anchor.png", r=3), "face_box": list(self.idt.BOX)}
+        m7, m10 = {"shot": 7, **self.png("s7.png", r=3)}, {"shot": 10, **self.png("s10.png", r=3)}
+        bad = {"shot": 11, **self.png("s11-bad.png", r=14, torso=self.idt.RED)}
+        good = {"shot": 11, **self.png("s11-good.png", r=4)}
+        items = []
+        for name, members, fail in (("A", [m7, m10, bad], 11), ("B", [m7, m10, good], None)):
+            for m in members:
+                items.append({"id": f"identity/{name}-{m['shot']}", "gate": "identity", "character": "hem_mother",
+                              "set": name, "shot": m["shot"], "anchor": anchor, "members": members,
+                              "verdict": "fail" if m["shot"] == fail else "pass"})
+        return items
+
+    def test_identity_labels_validate_sets(self):
+        items = self.set_items()
+        self.assertEqual(calibrate.load_labels(self.labels(items))[0], items)
+        for drop in ("character", "set", "shot", "anchor", "members"):
+            bad = [{k: v for k, v in items[0].items() if k != drop}]
+            with self.assertRaises(calibrate.CalibrationRefused, msg=drop):
+                calibrate.load_labels(self.labels(bad, f"bad-{drop}.json"))
+        for anchor in ({"path": "a.png", "sha256": "x"}, "anchor.png"):
+            with self.assertRaises(calibrate.CalibrationRefused):
+                calibrate.load_labels(self.labels([{**items[0], "anchor": anchor}], "bad-anchor.json"))
+        with self.assertRaises(calibrate.CalibrationRefused):
+            calibrate.load_labels(self.labels([{**items[0], "members": [{"shot": 7, "path": "s7.png"}]}], "m.json"))
+
+    def test_identity_review_on_labelled_pass_is_not_fp(self):
+        res = calibrate.evaluate("identity", self.set_items(), None, self.d)
+        self.assertEqual({k: res[k] for k in ("tp", "fp", "fn")}, {"tp": 1, "fp": 0, "fn": 0})
+        self.assertEqual(sorted(res["reviewed"]), ["identity/A-10", "identity/A-7"])   # off only against old 11
+        self.assertEqual(res["reviews"], 2)
+        self.assertEqual(res["tn"], 3)
+        one = [i for i in self.set_items() if i["id"] == "identity/A-7"]
+        res = calibrate.evaluate("identity", one, None, self.d)
+        self.assertEqual((res["fp"], res["reviews"]), (0, 1))
+
+    def test_identity_record_pins_models_and_code(self):
+        from unittest import mock
+        doc = calibrate.record("identity", self.labels(self.set_items()), None, self.d)
+        self.assertEqual(doc["models"], {k: v["sha256"] for k, v in self.ig.load_models().items()})
+        self.assertEqual(sorted(doc["models"]), ["sface", "yunet"])
+        self.assertEqual(doc["code_sha256"], calibrate.sha256_file(self.ig.__file__))
+        self.assertEqual(doc["result"], {"tp": 1, "fp": 0, "tn": 3, "fn": 0, "reviews": 2})
+        self.assertTrue(calibrate.status("identity", self.ig.THRESHOLDS)["thresholds_calibrated"])
+        with mock.patch.object(calibrate, "code_sha256", lambda gate: "0" * 64):
+            self.assertFalse(calibrate.status("identity", self.ig.THRESHOLDS)["thresholds_calibrated"])
+        other = self.d / "models-identity.txt"
+        other.write_text(self.ig.MODELS_FILE.read_text().replace("ebafce4e", "ebafce4f"))
+        with mock.patch.object(self.ig, "MODELS_FILE", other):
+            self.assertFalse(calibrate.status("identity", self.ig.THRESHOLDS)["thresholds_calibrated"])
+        self.assertTrue(calibrate.status("identity", self.ig.THRESHOLDS)["thresholds_calibrated"])
+
+    def test_identity_grid_never_accepts_a_miss(self):
+        items = self.set_items()
+        with self.assertRaises(calibrate.CalibrationRefused) as cm:
+            calibrate.propose("identity", items, self.d, grid={"ear_ratio_fail": [99.0], "torso_red_fail": [9.0]})
+        self.assertIn("identity/A-11", str(cm.exception))
+        p = calibrate.propose("identity", items, self.d)
+        self.assertEqual(p["result"]["fn"], 0)
+        self.assertEqual(p["tried"], 9)
+        with self.assertRaises(calibrate.CalibrationRefused):
+            calibrate.record("identity", self.labels(items), {"ear_ratio_fail": 99.0, "torso_red_fail": 9.0}, self.d)
+        self.assertFalse(calibrate.record_path("identity").exists())
+
+    def test_identity_without_weights_is_unavailable(self):
+        def missing():
+            raise self.ig.ModelsMissing("yunet is missing: run fetch-models")
+        from unittest import mock
+        with mock.patch.object(self.ig, "BACKEND_FACTORY", missing):
+            res = calibrate.evaluate("identity", self.set_items(), None, self.d)
+        self.assertEqual(len(res["unavailable"]), 6)
+        self.assertIn("fetch-models", res["items"][0]["unavailable"])
+
+
 @unittest.skipUnless((REPO / "production" / "audiovisual" / "bicharak").is_dir(),
                      "scene 14 evidence is local production media")
 class SceneFourteenCalibrationTests(unittest.TestCase):
@@ -180,7 +279,7 @@ class SceneFourteenCalibrationTests(unittest.TestCase):
 
     def test_both_gates_miss_nothing_on_the_scene_14_labels(self):
         items, sha = calibrate.load_labels(LABELS)
-        for gate in calibrate.GATES:
+        for gate in ("face", "motion"):
             res = calibrate.evaluate(gate, items, None, REPO)
             if res["unavailable"]:
                 self.skipTest(f"local media missing: {res['unavailable']}")
@@ -191,6 +290,22 @@ class SceneFourteenCalibrationTests(unittest.TestCase):
             self.assertEqual(rec["result"], {k: res[k] for k in ("tp", "fp", "tn", "fn")}, gate)
         self.assertTrue(calibrate.status("face", facegate.THRESHOLDS)["thresholds_calibrated"])
         self.assertTrue(calibrate.status("motion", motiongate.THRESHOLDS)["thresholds_calibrated"])
+
+    def test_identity_gate_catches_shot_11_on_the_scene_14_sets(self):
+        """Needs the pinned YuNet and SFace weights (eav fetch-models); skipped, never faked, without them."""
+        from eav import identitygate
+        try:
+            identitygate.BACKEND_FACTORY()
+        except identitygate.ModelsMissing as e:
+            self.skipTest(f"identity weights absent ({e})")
+        items, sha = calibrate.load_labels(LABELS)
+        res = calibrate.evaluate("identity", items, None, REPO)
+        if res["unavailable"]:
+            self.skipTest(f"local media missing: {res['unavailable']}")
+        self.assertEqual((res["tp"], res["fn"], res["fp"]), (1, 0, 0))
+        rec = json.loads(calibrate.record_path("identity").read_text())
+        self.assertEqual((rec["calibrated_on"], rec["code_sha256"]), (sha, calibrate.code_sha256("identity")))
+        self.assertTrue(calibrate.status("identity", identitygate.THRESHOLDS)["thresholds_calibrated"])
 
 
 if __name__ == "__main__":

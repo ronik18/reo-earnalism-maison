@@ -151,7 +151,12 @@
                          (no --root: double/missing pupils, eye asymmetry, eyes off the face (takes only), morphing
                          eyes, LED-like glows; <key>.face.json and the face close-up sheet <key>.faces.png; media
                          untouched; --expect-face: a file with no face judged is a review finding)
-  python3 -m eav.cli calibrate --gate face|motion --labels <labels.json> [--base <repo root>] [--propose] [--record]
+  python3 -m eav.cli fetch-models [--dir <dir>]
+                         (no --root: the only networked step of the identity gate; downloads the YuNet and SFace weights
+                         pinned in software/models-identity.txt over HTTPS, checks size and sha256 and renames each into
+                         place as <name>-<sha256[:12]>.onnx; default dir $EAV_MODEL_DIR, else production/audiovisual/models;
+                         a mismatch deletes the partial file and exits 2)
+  python3 -m eav.cli calibrate --gate face|motion|identity --labels <labels.json> [--base <repo root>] [--propose] [--record]
                          (no --root: runs the gate on owner-reviewed labelled media and counts tp/fp/tn/fn; --propose
                          tries a small grid of clear-fail thresholds and keeps the fewest false alarms among those that
                          miss no known-bad item; --record writes references/calibration/<gate>-thresholds.json for the
@@ -190,7 +195,7 @@ from datetime import datetime, timezone
 from pathlib import Path, PureWindowsPath
 
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, modal_route, qc, reel, scenes, take
-from . import adopt, calibrate, cliptouch, cue, facegate, glide, motiongate, passages, periodcheck, retime, shotplan, touchup, voicecheck
+from . import adopt, calibrate, cliptouch, cue, facegate, glide, identitygate, motiongate, passages, periodcheck, retime, shotplan, touchup, voicecheck
 from .record import Record, sha256_file
 from .text import sentences
 from .voice import CONTINUOUS, EXPRESSIVE, _segments, _style, unit_anchors, voice_units
@@ -2767,6 +2772,121 @@ def _face_lines(sid, res) -> list:
     return lines
 
 
+# ---------------------------------------------------------------- character-consistency gate (owner, 29 Nov 2026)
+IDENTITY_FACES_NOTE = ("earrings and blouse colour are measured by the identity gate (qc item \"identity\", "
+                       "qc/identity/<scene>-<character>.jpg); identity, age and marks are judged on the sheets")
+
+
+def _identity_overrides(rec) -> dict:
+    """{"<scene>-<shot>:<character>": {"reason", "sha256"?}} of picks/gate-overrides.json "identity:" entries. A value
+    is a reason, or {"reason", "sha256"}: the sha256 form (a string, or a list for a shot of several takes) stands only
+    for that exact media; a shot whose media changed does not inherit it."""
+    path = rec.root / "picks" / "gate-overrides.json"
+    if not path.is_file():
+        return {}
+    out = {}
+    for k, v in _json(path).items():
+        if not k.startswith(identitygate.OVERRIDE_PREFIX):
+            continue
+        key = k[len(identitygate.OVERRIDE_PREFIX):]
+        if isinstance(v, str) and v.strip():
+            out[key] = {"reason": v}
+        elif isinstance(v, dict) and str(v.get("reason") or "").strip():
+            out[key] = {"reason": v["reason"], "sha256": v.get("sha256")}
+    return out
+
+
+def _identity_override_for(overrides, key, shas):
+    o = overrides.get(key)
+    if not o:
+        return None
+    want = o.get("sha256")
+    if not want:
+        return o["reason"]
+    want = {want} if isinstance(want, str) else set(want)
+    return o["reason"] if set(shas) == want else None
+
+
+def _bible_anchors(rec) -> tuple:
+    """({character: anchor_file}, error) from <root>/specs/world-bible.json; anchor paths are repo-relative."""
+    bible = rec.root / "specs" / "world-bible.json"
+    if not bible.is_file():
+        return {}, f"no world bible {bible} (each referenced character needs anchor_file)"
+    try:
+        chars = _json(bible).get("characters") or {}
+    except (OSError, ValueError) as e:
+        return {}, f"the world bible {bible} cannot be read: {e}"
+    return {c: v["anchor_file"] for c, v in chars.items() if isinstance(v, dict) and isinstance(v.get("anchor_file"), dict)}, None
+
+
+def _scene_identity(rec, t, sid, media) -> dict:
+    """Run the character-consistency gate over one scene's media (the face media of the cut, or the current picks):
+    each shot's bible_refs from its shot plan, joined with its media. Returns {"judged", "not_run", "fails" [override
+    keys], "overridden" {key: reason}, "flagged" [{shot, character, verdict, reasons, key, override?}], "sheets"
+    {character: root-relative path}, "json"}."""
+    res = {"judged": False, "not_run": None, "fails": [], "overridden": {}, "flagged": [], "sheets": {}, "json": None}
+    plan = rec.root / "film" / t / "shots" / f"{sid}.json"
+    if not plan.is_file():
+        return res
+    refs = {s.get("n"): list(s.get("bible_refs") or []) for s in _json(plan).get("shots") or []}
+    by_shot = {}
+    for m in media:
+        if m.get("scene", sid) == sid:
+            by_shot.setdefault(m["shot"], []).append({k: m[k] for k in ("key", "kind", "path", "sha256")})
+    shots = [{"shot": n, "refs": refs[n], "media": by_shot[n]} for n in sorted(by_shot) if refs.get(n)]
+    if not shots:
+        return res
+    res["judged"] = True
+    anchors, err = _bible_anchors(rec)
+    if err:
+        res["not_run"] = err
+        return res
+    out = rec.root / "qc" / "identity"
+    doc = identitygate.gate(rec.root, sid, shots, anchors, out)
+    if doc.get("not_run"):
+        res["not_run"] = doc["not_run"]
+        return res
+    res["json"] = _root_path(rec, out / f"{sid}.json")
+    res["sheets"] = {c: _root_path(rec, p) for c, p in doc["sheets"].items()}
+    overrides = _identity_overrides(rec)
+    shas = {n: [m["sha256"] for m in ms] for n, ms in by_shot.items()}
+    for c, cd in doc["characters"].items():
+        for s in cd["shots"]:
+            if s["verdict"] == "pass":
+                continue
+            key = f"{sid}-{s['shot']}:{c}"
+            entry = {"shot": s["shot"], "character": c, "verdict": s["verdict"], "reasons": s["reasons"],
+                     "key": identitygate.OVERRIDE_PREFIX + key, "sheet": res["sheets"].get(c)}
+            if s["verdict"] == "fail":
+                reason = _identity_override_for(overrides, key, shas.get(s["shot"], []))
+                if reason:
+                    entry["override"] = reason
+                    res["overridden"][entry["key"]] = reason
+                else:
+                    res["fails"].append(entry["key"])
+            res["flagged"].append(entry)
+    return res
+
+
+def _identity_lines(sid, res) -> list:
+    return [f"IDENTITY {f['verdict'].upper()} {sid} shot {f['shot']} {f['character']}: {'; '.join(f['reasons'])}; "
+            f"sheet {f['sheet']}" + (f" (override: {f['override']})" if f.get("override") else "")
+            for f in res["flagged"]]
+
+
+def cmd_fetch_models(args):
+    """Download the identity gate's pinned weights (the only networked step), sha256-verified."""
+    dest = Path(args.dir) if args.dir else identitygate.model_dir()
+    try:
+        files = identitygate.fetch(dest)
+    except (ValueError, OSError) as e:
+        raise Stop(f"fetch-models: {e}", f"Rerun {PROG} fetch-models; a pinned file that keeps failing its sha256 "
+                   "is not used (the identity gate stays not run)") from None
+    for f in files:
+        print(f"{f}: sha256 verified")
+    return 0
+
+
 def cmd_facegate(args):
     if not facegate.available():
         raise Stop("OpenCV (opencv-python-headless) is not importable: the face gate cannot run, so nothing passed",
@@ -2978,6 +3098,31 @@ def _cinematic_stills(rec, t, scenes, out) -> tuple:
     return merged, {"picks": info, **extra}
 
 
+def _film_identity(rec, t, sids, face_media):
+    """film --shots: the character-consistency gate over the media about to be cut, before anything is rendered.
+    A fail without a recorded "identity:<scene>-<shot>:<character>" reason refuses the film (exit 5); not run is
+    printed and qc fails until it runs."""
+    fails = []
+    for sid in sids:
+        res = _scene_identity(rec, t, sid, [m for m in face_media if m["scene"] == sid])
+        if res["not_run"]:
+            print(f"IDENTITY GATE NOT RUN for scene {sid}: {res['not_run']}; qc fails until it runs")
+            continue
+        for line in _identity_lines(sid, res):
+            print(line)
+        if res["sheets"]:
+            print(f"IDENTITY SHEET {sid}: " + ", ".join(res["sheets"].values())
+                  + " (anchor and every shot: face, ears, torso). Look at it in the minute anomaly review.")
+        fails += [(k, next(f for f in res["flagged"] if f["key"] == k)) for k in res["fails"]]
+    if fails:
+        path = rec.root / "picks" / "gate-overrides.json"
+        raise Stop("character-consistency gate failed: " + " | ".join(
+                       f"{k} ({'; '.join(f['reasons'])}; sheet {f['sheet']})" for k, f in fails),
+                   f"Look at the sheet at full size; regenerate or re-pick the shot, or record why it stands in {path} "
+                   f"as {{\"<key>\": \"<reason>\"}} or {{\"<key>\": {{\"reason\": \"...\", \"sha256\": \"<the shot's media "
+                   f"sha256>\"}}}}, key " + ", ".join(k for k, _ in fails), code=5)
+
+
 def _film_shots(args, rec, plan, t, scs):
     """cinematic film: every scene's approved shot plan, rendered shot by shot (glide, Wan, static; cached),
     joined at 24 fps with the scene mixes, a captions track, the title and credit cards, the logo and the END."""
@@ -3035,6 +3180,7 @@ def _film_shots(args, rec, plan, t, scs):
             assets.append(_shot_assets(rec, t, sid, shot, clip_items, picks, stills_dir, depth_maps, review))
             face_media += _shot_face_media(rec, t, sid, shot, assets[-1], scene_picks)
         mixes.append(scene_mix)
+    _film_identity(rec, t, [sid for sid, _, _ in scenes], face_media)
     durations = [s["end"] - s["start"] for s in shots]
     trans = [film.DISSOLVE_S if s["transition_in"] == "dissolve" else 0.0 for s in shots[1:]]
     lens, overlaps = film.edit_lengths(durations, trans)
@@ -4094,8 +4240,22 @@ def cmd_qc(args):
                                                + ", ".join(words))
             face_items, face_flagged, face_sheets, face_fails, face_missing = {}, [], {}, [], []
             face_stale, face_unjudged, unrecorded = [], [], False
+            id_fails, id_not_run, id_flagged, id_sheets, id_json, id_over = [], [], [], {}, {}, {}
             recorded = a["meta"].get("face_media")   # I3: the media in the cut, recorded at film --shots
             for sid in a["meta"]["scenes"]:
+                ires = _scene_identity(rec, a["meta"]["target"], sid,
+                                       [m for m in recorded if m["scene"] == sid] if recorded is not None
+                                       else _scene_face_media(rec, a["meta"]["target"], sid)[0])
+                if ires["not_run"]:
+                    id_not_run.append(f"{sid}: {ires['not_run']}")
+                id_fails += ires["fails"]
+                id_over.update(ires["overridden"])
+                id_flagged += [{"scene": sid, **f} for f in ires["flagged"]]
+                if ires["sheets"]:
+                    id_sheets[sid] = ires["sheets"]
+                    id_json[sid] = ires["json"]
+                report["advisory_only"] += [f"{target} " + ln for ln in _identity_lines(sid, ires)
+                                            if ln.startswith("IDENTITY REVIEW") or "(override:" in ln]
                 fres = _scene_faces(rec, a["meta"]["target"], sid,
                                     None if recorded is None else [m for m in recorded if m["scene"] == sid])
                 face_items.update(fres["items"])
@@ -4109,7 +4269,7 @@ def cmd_qc(args):
                 report["advisory_only"] += [f"{target} " + ln for ln in _face_lines(sid, fres)
                                             if " REVIEW " in ln or "(override:" in ln]
             item["faces"] = {"sheets": face_sheets, "items": face_items, "flagged": face_flagged,
-                             "not_judged": face_unjudged, "identity": facegate.IDENTITY,
+                             "not_judged": face_unjudged, "identity": IDENTITY_FACES_NOTE,
                              "judged": "the media recorded in the cut" if not unrecorded else
                                        "the current picks (this cut predates the face media record: rebuild it)"}
             if face_unjudged:
@@ -4131,6 +4291,12 @@ def cmd_qc(args):
                 gate_checks["faces"] = not face_fails and not face_stale
             if face_fails:
                 item["faces"]["fails"] = face_fails
+            item["identity"] = {"sheets": id_sheets, "json": id_json, "flagged": id_flagged, "fails": id_fails,
+                                **({"overrides": id_over} if id_over else {})}
+            if id_not_run:   # missing weights, a character without anchor_file, a changed anchor: fails qc
+                not_run["identity"] = "; ".join(id_not_run)
+            else:            # a fail without a recorded reason, or a cut whose picks changed since it was assembled
+                gate_checks["identity"] = not id_fails and not face_stale
             checks.update(gate_checks)
             item["gates"] = detail
             item["not_run"] = not_run          # a gate that cannot run fails the QC, it never passes
@@ -4165,6 +4331,14 @@ def cmd_qc(args):
             print(f"  FACE NOT JUDGED {x}")
         for sid, sheet in (faces.get("sheets") or {}).items():
             print(f"  face sheet {sid}: {sheet or 'no face found'} (minute anomaly review: look at every tile)")
+        ident = item.get("identity") or {}
+        for f in ident.get("flagged") or []:
+            print(f"  IDENTITY {f['verdict'].upper()} {f['scene']} shot {f['shot']} {f['character']}: "
+                  f"{'; '.join(f['reasons'])}" + (f" (override: {f['override']})" if f.get("override") else ""))
+        for sid, sheets in (ident.get("sheets") or {}).items():
+            print(f"  identity sheet {sid}: {', '.join(sheets.values())} (Faces and Jewellery: look at every row)")
+        if (item.get("not_run") or {}).get("identity"):
+            print(f"  IDENTITY NOT RUN: {item['not_run']['identity']}")
     if failed:
         raise Stop("QC failure: " + ", ".join(failed), next_action(rec.root), code=5)
 
@@ -4690,6 +4864,8 @@ def cmd_calibrate(args):
             print(f"{row['id']}: labelled {row['verdict']}, gate {got}")
         print(f"{args.gate} gate on {Path(args.labels).name} ({sha[:12]}): tp {res['tp']}, fp {res['fp']}, "
               f"tn {res['tn']}, fn {res['fn']}"
+              + (f", reviews {res['reviews']} ({', '.join(res['reviewed'])}; a labelled pass predicted review is "
+                 "not a false alarm)" if args.gate == "identity" and res["reviews"] else "")
               + (f"; missed {', '.join(res['missed'])}" if res["missed"] else "")
               + (f"; false alarms {', '.join(res['false_alarms'])}" if res["false_alarms"] else ""))
         if args.record:
@@ -5570,7 +5746,7 @@ def cmd_adopt(args):
 
 COMMANDS = {"init": cmd_init, "plan": cmd_plan, "job": cmd_job, "import": cmd_import,
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
-            "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "calibrate": cmd_calibrate, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
+            "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
             "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing,
             "exchange-stage": cmd_exchange_stage, "exchange-collect": cmd_exchange_collect,
             "modal-run": cmd_modal_run, "modal-status": cmd_modal_status, "modal-reconcile": cmd_modal_reconcile,
@@ -5748,6 +5924,9 @@ def _parser():
     s.add_argument("--base", help="folder the labels' paths are relative to (default: the current folder)")
     s.add_argument("--propose", action="store_true", help="search the clear-fail threshold grid")
     s.add_argument("--record", action="store_true", help="record the current thresholds as calibrated (fn == 0 only)")
+    s = sub.add_parser("fetch-models", help="download the identity gate's pinned YuNet and SFace weights over HTTPS, "
+                       "sha256-verified (standalone: no record; the only networked step of the gate)")
+    s.add_argument("--dir", help="where the weights go (default $EAV_MODEL_DIR, else production/audiovisual/models)")
     s = sub.add_parser("voicecheck", help="narration redo gate: flag robotic/monotone/flawed takes (standalone: no record)")
     s.add_argument("takes", nargs="+")
     s.add_argument("--expected", required=True, help="expected duration in seconds: one value, or one per take (comma-separated)")

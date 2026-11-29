@@ -20,6 +20,14 @@ fn == 0 and every labelled file was found with its recorded sha256; it names the
 reports `thresholds_calibrated: true` only while its thresholds equal that record, the labels file still has that
 sha256 and the gate's source still has that sha256 (`status`): a change to the gate's code, even one that leaves its
 thresholds alone, needs a new calibration. Calibration covers the labelled evidence only, never more.
+
+The identity gate (identitygate.py, 29 Nov 2026) is calibrated on SETS: an identity item names a `character`, a `set`
+(the shots of one character in one scene configuration), its `shot`, the `anchor` {path, sha256, face_box} and the
+set's `members` [{shot, path, sha256, frames?}] (frames: the fractions of a take to sample; default 10/50/90%). The
+item is predicted by judging all its set's members with the anchor and reading that shot's verdict. A labelled pass
+predicted review is counted in `reviews` (listed in "reviewed"), not as a false alarm: review is the designed outcome
+of a measure that is off against the anchor only. Its record also needs fp == 0, and it pins the weights it ran with
+(`models`, the sha256 values models-identity.txt pins); `status` turns false when they change.
 """
 import hashlib
 import itertools
@@ -30,12 +38,13 @@ SKILL = Path(__file__).resolve().parents[2]
 CALIBRATION_DIR = SKILL / "references" / "calibration"
 LABELS_SCHEMA = "earnalism.audiovisual-gate-labels.v1"
 RECORD_SCHEMA = "earnalism.audiovisual-gate-calibration.v1"
-GATES = ("face", "motion")
+GATES = ("face", "motion", "identity")
 
 # The clear-fail thresholds `propose` varies (review thresholds are advisory and stay as they are).
 GRIDS = {
     "motion": {"spike_rel": [5.0, 6.0, 7.0], "spike_abs": [2.5, 3.0, 4.0], "min_periodic_runs": [3, 4]},
     "face": {"double_min_sep": [1.05, 1.15, 1.3], "double_between_sclera": [0.2, 0.3, 0.4]},
+    "identity": {"ear_ratio_fail": [3.0, 4.0, 5.0], "torso_red_fail": [0.05, 0.06, 0.07]},
 }
 
 
@@ -62,11 +71,29 @@ def load_labels(path) -> tuple:
     if not isinstance(items, list) or doc.get("schema") != LABELS_SCHEMA:
         raise CalibrationRefused(f"labels {path} is not a {LABELS_SCHEMA} file with an items list")
     for it in items:
+        if isinstance(it, dict) and it.get("gate") == "identity":
+            if not _identity_item_ok(it):
+                raise CalibrationRefused(f"labels {path}: an identity item needs id, verdict (pass|fail), character, "
+                                         f"set, shot, anchor {{path, sha256, face_box}} and members [{{shot, path, "
+                                         f"sha256, frames?}}]; got {it!r}")
+            continue
         if not isinstance(it, dict) or it.get("gate") not in GATES or it.get("verdict") not in ("pass", "fail") \
                 or not it.get("id") or not it.get("path") or not it.get("sha256"):
-            raise CalibrationRefused(f"labels {path}: every item needs id, gate (face|motion), path, sha256 and "
-                                     f"verdict (pass|fail); got {it!r}")
+            raise CalibrationRefused(f"labels {path}: every item needs id, gate (face|motion|identity), path, sha256 "
+                                     f"and verdict (pass|fail); got {it!r}")
     return items, sha256_file(path)
+
+
+def _identity_item_ok(it) -> bool:
+    a, members = it.get("anchor"), it.get("members")
+    return (bool(it.get("id")) and it.get("verdict") in ("pass", "fail") and bool(it.get("character"))
+            and bool(it.get("set")) and isinstance(it.get("shot"), int)
+            and isinstance(a, dict) and bool(a.get("path")) and bool(a.get("sha256"))
+            and isinstance(a.get("face_box"), list) and len(a["face_box"]) == 4
+            and isinstance(members, list) and bool(members)
+            and all(isinstance(m, dict) and isinstance(m.get("shot"), int) and m.get("path") and m.get("sha256")
+                    for m in members)
+            and any(m["shot"] == it["shot"] for m in members))
 
 
 def _gate_module(gate):
@@ -76,11 +103,15 @@ def _gate_module(gate):
     if gate == "motion":
         from . import motiongate
         return motiongate
-    raise CalibrationRefused(f"unknown gate {gate!r} (face or motion)")
+    if gate == "identity":
+        from . import identitygate
+        return identitygate
+    raise CalibrationRefused(f"unknown gate {gate!r} (face, motion or identity)")
 
 
 def code_sha256(gate) -> str:
-    """The sha256 of the gate module's source file (facegate.py or motiongate.py): a calibration pins this code."""
+    """The sha256 of the gate module's source file (facegate.py, motiongate.py or identitygate.py): a calibration
+    pins this code."""
     return sha256_file(_gate_module(gate).__file__)
 
 
@@ -113,8 +144,40 @@ def _predict(findings, frames) -> str:
     return "fail" if "fail" in hits else "review" if hits else "pass"
 
 
-def run_item(gate, item, thresholds, base) -> dict:
+def _run_identity_item(item, thresholds, base, cache_dir) -> dict:
+    """An identity item: its set's members judged with the anchor; the prediction is that shot's verdict."""
+    from . import identitygate
+    row = {"id": item["id"], "verdict": item["verdict"], "frames": None}
+    for f in [item["anchor"]] + list(item["members"]):
+        p = Path(base) / f["path"]
+        if not p.is_file():
+            return {**row, "unavailable": f"{f['path']} is missing"}
+        if sha256_file(p) != f["sha256"]:
+            return {**row, "unavailable": f"{f['path']} is not the labelled file (sha256 differs)"}
+    try:
+        backend = identitygate.BACKEND_FACTORY()
+    except identitygate.ModelsMissing as e:
+        return {**row, "unavailable": f"the identity gate could not run ({e})"}
+    shots = [{"shot": m["shot"], "refs": [item["character"]],
+              "media": [{"key": f"{item['set']}-{m['shot']}", "path": m["path"], "sha256": m["sha256"],
+                         "kind": "clip" if Path(m["path"]).suffix.lower() in (".mp4", ".mov", ".webm", ".mkv")
+                         else "still", **({"frames": m["frames"]} if m.get("frames") else {})}]}
+             for m in item["members"]]
+    try:
+        doc = identitygate.judge_scene(item["set"], shots, {item["character"]: item["anchor"]}, backend, thresholds,
+                                       base=base, anchor_base=base, cache_dir=cache_dir)
+    except Exception as e:   # the gate could not run on it: the evidence is incomplete, never a pass
+        return {**row, "unavailable": f"set {item['set']}: the identity gate could not run ({e})"}
+    if doc["not_run"]:
+        return {**row, "unavailable": f"set {item['set']}: {doc['not_run']}"}
+    shot = next(s for s in doc["characters"][item["character"]]["shots"] if s["shot"] == item["shot"])
+    return {**row, "predicted": shot["verdict"], "notes": list(shot["reasons"])}
+
+
+def run_item(gate, item, thresholds, base, cache_dir=None) -> dict:
     """One labelled item through the gate: {"id", "verdict", "predicted", "notes"} or {"id", "unavailable"}."""
+    if gate == "identity":
+        return _run_identity_item(item, thresholds, base, cache_dir)
     path = Path(base) / item["path"]
     row = {"id": item["id"], "verdict": item["verdict"], "frames": item.get("frames")}
     if not path.is_file():
@@ -134,16 +197,22 @@ def run_item(gate, item, thresholds, base) -> dict:
     return {**row, "predicted": _predict(findings, item.get("frames")), "notes": list(res.get("notes") or [])}
 
 
-def evaluate(gate: str, labels: list, thresholds: dict = None, base=None) -> dict:
+def evaluate(gate: str, labels: list, thresholds: dict = None, base=None, cache_dir=None) -> dict:
     """Run `gate` with `thresholds` (default: the gate's own) over the labelled items of that gate:
-    {"tp", "fp", "tn", "fn", "missed": [ids], "false_alarms": [ids], "unavailable": [ids], "items": [...]}."""
+    {"tp", "fp", "tn", "fn", "reviews", "missed": [ids], "false_alarms": [ids], "reviewed": [ids],
+    "unavailable": [ids], "items": [...]}. `reviews` counts only identity passes predicted review."""
     t = {**defaults(gate), **(thresholds or {})}
     base = Path(base) if base is not None else Path.cwd()
-    out = {"tp": 0, "fp": 0, "tn": 0, "fn": 0, "missed": [], "false_alarms": [], "unavailable": [], "items": []}
+    out = {"tp": 0, "fp": 0, "tn": 0, "fn": 0, "reviews": 0, "missed": [], "false_alarms": [], "reviewed": [],
+           "unavailable": [], "items": []}
+    if gate == "identity" and cache_dir is None:   # one measurement per media file across the items of a set
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            return evaluate(gate, labels, thresholds, base, td)
     for item in labels:
         if item.get("gate") != gate:
             continue
-        row = run_item(gate, item, t, base)
+        row = run_item(gate, item, t, base, cache_dir)
         out["items"].append(row)
         if "unavailable" in row:
             out["unavailable"].append(item["id"])
@@ -155,6 +224,9 @@ def evaluate(gate: str, labels: list, thresholds: dict = None, base=None) -> dic
                 out["missed"].append(item["id"])
         elif row["predicted"] == "pass":
             out["tn"] += 1
+        elif gate == "identity" and row["predicted"] == "review":
+            out["reviews"] += 1
+            out["reviewed"].append(item["id"])
         else:
             out["fp"] += 1
             out["false_alarms"].append(item["id"])
@@ -170,6 +242,9 @@ def _accept(result, gate) -> None:
     if result["fn"]:
         raise CalibrationRefused(f"{gate} gate misses known-bad item(s) {', '.join(result['missed'])}: thresholds "
                                  "that let a known defect through are never recorded as calibrated")
+    if gate == "identity" and result["fp"]:
+        raise CalibrationRefused(f"identity gate fails known-good item(s) {', '.join(result['false_alarms'])}: "
+                                 "the identity record needs fp == 0")
 
 
 def propose(gate: str, labels: list, base=None, grid: dict = None, current: dict = None) -> dict:
@@ -180,19 +255,21 @@ def propose(gate: str, labels: list, base=None, grid: dict = None, current: dict
     grid = GRIDS[gate] if grid is None else grid
     keys = sorted(grid)
     best, refused, tried = None, [], 0
-    for values in itertools.product(*(grid[k] for k in keys)):
-        cand = {**cur, **dict(zip(keys, values))}
-        changed = {k: cand[k] for k in keys if cand[k] != cur[k]}
-        res = evaluate(gate, labels, cand, base)
-        tried += 1
-        if res["unavailable"]:
-            raise CalibrationRefused(f"labelled evidence not available: {', '.join(res['unavailable'])}")
-        if res["fn"]:
-            refused.append({"changed": changed, "missed": res["missed"]})
-            continue
-        score = (res["fp"], len(changed))   # fewest false alarms, then the smallest change from the current values
-        if best is None or score < best[0]:
-            best = (score, cand, changed, res)
+    import tempfile
+    with tempfile.TemporaryDirectory() as cache:   # the identity gate measures each file once across the grid
+        for values in itertools.product(*(grid[k] for k in keys)):
+            cand = {**cur, **dict(zip(keys, values))}
+            changed = {k: cand[k] for k in keys if cand[k] != cur[k]}
+            res = evaluate(gate, labels, cand, base, cache)
+            tried += 1
+            if res["unavailable"]:
+                raise CalibrationRefused(f"labelled evidence not available: {', '.join(res['unavailable'])}")
+            if res["fn"]:
+                refused.append({"changed": changed, "missed": res["missed"]})
+                continue
+            score = (res["fp"], len(changed))   # fewest false alarms, then the smallest change from the current values
+            if best is None or score < best[0]:
+                best = (score, cand, changed, res)
     if best is None:
         raise CalibrationRefused(f"no candidate on the grid catches every known-bad {gate} item: "
                                  + "; ".join(f"{r['changed'] or 'current'} misses {', '.join(r['missed'])}"
@@ -218,7 +295,8 @@ def record(gate: str, labels_path, thresholds: dict = None, base=None, out=None)
         rel = labels_path.as_posix()
     doc = {"schema": RECORD_SCHEMA, "gate": gate, "calibrated_on": sha, "labels": rel,
            "code_sha256": code_sha256(gate), "thresholds": json.loads(json.dumps(t)),
-           "result": {k: res[k] for k in ("tp", "fp", "tn", "fn")},
+           "result": {k: res[k] for k in ("tp", "fp", "tn", "fn") + (("reviews",) if gate == "identity" else ())},
+           **({"models": _pinned_models(), "reviewed": res["reviewed"]} if gate == "identity" else {}),
            "false_alarms": res["false_alarms"], "items": [{k: r.get(k) for k in ("id", "verdict", "predicted")}
                                                           for r in res["items"]],
            "scope": "the labelled evidence only; nothing beyond it is calibrated"}
@@ -226,6 +304,11 @@ def record(gate: str, labels_path, thresholds: dict = None, base=None, out=None)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return doc
+
+
+def _pinned_models() -> dict:
+    from . import identitygate
+    return identitygate.pinned_models()
 
 
 def status(gate: str, thresholds: dict, path=None) -> dict:
@@ -243,6 +326,8 @@ def status(gate: str, thresholds: dict, path=None) -> dict:
     if doc.get("thresholds") != json.loads(json.dumps(thresholds)):
         return no
     if doc.get("code_sha256") != code_sha256(gate):
+        return no
+    if gate == "identity" and doc.get("models") != _pinned_models():   # the weights it was calibrated with
         return no
     labels = Path(doc.get("labels") or "")
     labels = labels if labels.is_absolute() else SKILL / labels
