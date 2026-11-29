@@ -73,9 +73,13 @@ Search keywords (unverified): rabindranath tagore golpo, ক্ষুধিত �
 “তফাৎ যাও, তফাৎ যাও। সব ঝুঁট্‌ হ্যায়, সব ঝুঁট্‌ হ্যায়!”
 — রবীন্দ্রনাথ ঠাকুর, ক্ষুধিত পাষাণ
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/54f37caa-050b-47c3-95c2-3cbc214d6485/?utm_source=instagram&utm_campaign=kshudhita-pashan&utm_content=threads-quote-03
+#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+```
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+Reply with the link:
+
+```
+বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/54f37caa-050b-47c3-95c2-3cbc214d6485/?utm_source=instagram&utm_campaign=kshudhita-pashan&utm_content=threads-quote-03
 ```
 
 Link: https://theearnalism.com/en/titles/54f37caa-050b-47c3-95c2-3cbc214d6485/?utm_source=instagram&utm_campaign=kshudhita-pashan&utm_content=threads-quote-03
@@ -88,7 +92,7 @@ Search keywords (unverified): rabindranath tagore golpo, ক্ষুধিত �
 “তফাৎ যাও, তফাৎ যাও। সব ঝুঁট্‌ হ্যায়, সব ঝুঁট্‌ হ্যায়!”
 — রবীন্দ্রনাথ ঠাকুর, ক্ষুধিত পাষাণ
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
 ```
 
 Reply with the link:
@@ -104,7 +108,7 @@ Search keywords (unverified): rabindranath tagore golpo, ক্ষুধিত �
 ## 2026-W49-05 — 2026-12-01 facebook (kshudhita-pashan-en)
 
 ```
-The Hungry Stone (AI translation) by Rabindranath Tagore: the full story, read free
+The Hungry Stone (AI translation) by Rabindranath Tagore: the full story
 
 Read free: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=facebook&utm_campaign=kshudhita-pashan-en&utm_content=intro-05
 
@@ -118,11 +122,15 @@ Search keywords (unverified): the hungry stone rabindranath tagore, the hungry s
 ## 2026-W49-06 — 2026-12-01 threads (kshudhita-pashan-en)
 
 ```
-The Hungry Stone (AI translation) by Rabindranath Tagore: the full story, read free
+The Hungry Stone (AI translation) by Rabindranath Tagore: the full story
 
+#earnalism #learnalism #theearnalism #BengaliLiterature
+```
+
+Reply with the link:
+
+```
 Read free: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=instagram&utm_campaign=kshudhita-pashan-en&utm_content=threads-intro-06
-
-#earnalism #learnalism #theearnalism #BengaliLiterature #RabindranathTagore
 ```
 
 Link: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=instagram&utm_campaign=kshudhita-pashan-en&utm_content=threads-intro-06
@@ -132,7 +140,7 @@ Search keywords (unverified): the hungry stone rabindranath tagore, the hungry s
 ## 2026-W49-07 — 2026-12-01 whatsapp (kshudhita-pashan-en)
 
 ```
-The Hungry Stone (AI translation) by Rabindranath Tagore: the full story, read free
+The Hungry Stone (AI translation) by Rabindranath Tagore: the full story
 
 Read free: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=whatsapp&utm_campaign=kshudhita-pashan-en&utm_content=intro-07
 ```
@@ -144,9 +152,9 @@ Search keywords (unverified): the hungry stone rabindranath tagore, the hungry s
 ## 2026-W49-08 — 2026-12-01 x (kshudhita-pashan-en)
 
 ```
-The Hungry Stone (AI translation) by Rabindranath Tagore: the full story, read free
+The Hungry Stone (AI translation) by Rabindranath Tagore: the full story
 
-#earnalism #learnalism #theearnalism #BengaliLiterature #RabindranathTagore
+#earnalism #learnalism #theearnalism #BengaliLiterature
 ```
 
 Reply with the link:
@@ -197,9 +205,13 @@ Search keywords (unverified): rabindranath tagore golpo, বিচারক golp
 “যৌবনের শেষে শুভ্র শরৎকালের ন্যায় একটি গভীর প্রশান্ত প্রগাঢ় সুন্দর বয়স আসে যখন জীবনের ফল ফলিবার এবং শস্য পাকিবার সময়।”
 — রবীন্দ্রনাথ ঠাকুর, বিচারক
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=instagram&utm_campaign=bicharak&utm_content=threads-quote-11
+#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+```
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+Reply with the link:
+
+```
+বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=instagram&utm_campaign=bicharak&utm_content=threads-quote-11
 ```
 
 Link: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=instagram&utm_campaign=bicharak&utm_content=threads-quote-11
@@ -212,7 +224,7 @@ Search keywords (unverified): rabindranath tagore golpo, বিচারক golp
 “যৌবনের শেষে শুভ্র শরৎকালের ন্যায় একটি গভীর প্রশান্ত প্রগাঢ় সুন্দর বয়স আসে যখন জীবনের ফল ফলিবার এবং শস্য পাকিবার সময়।”
 — রবীন্দ্রনাথ ঠাকুর, বিচারক
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
 ```
 
 Reply with the link:
@@ -228,7 +240,7 @@ Search keywords (unverified): rabindranath tagore golpo, বিচারক golp
 ## 2026-W49-13 — 2026-12-03 facebook (kshudhita-pashan)
 
 ```
-রবীন্দ্রনাথ ঠাকুরের «ক্ষুধিত পাষাণ» — সম্পূর্ণ গল্প বিনামূল্যে পড়ুন
+রবীন্দ্রনাথ ঠাকুরের «ক্ষুধিত পাষাণ» — সম্পূর্ণ গল্প
 
 বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/54f37caa-050b-47c3-95c2-3cbc214d6485/?utm_source=facebook&utm_campaign=kshudhita-pashan&utm_content=intro-13
 
@@ -242,11 +254,15 @@ Search keywords (unverified): rabindranath tagore golpo, ক্ষুধিত �
 ## 2026-W49-14 — 2026-12-03 threads (kshudhita-pashan)
 
 ```
-রবীন্দ্রনাথ ঠাকুরের «ক্ষুধিত পাষাণ» — সম্পূর্ণ গল্প বিনামূল্যে পড়ুন
+রবীন্দ্রনাথ ঠাকুরের «ক্ষুধিত পাষাণ» — সম্পূর্ণ গল্প
 
+#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+```
+
+Reply with the link:
+
+```
 বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/54f37caa-050b-47c3-95c2-3cbc214d6485/?utm_source=instagram&utm_campaign=kshudhita-pashan&utm_content=threads-intro-14
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
 Link: https://theearnalism.com/en/titles/54f37caa-050b-47c3-95c2-3cbc214d6485/?utm_source=instagram&utm_campaign=kshudhita-pashan&utm_content=threads-intro-14
@@ -256,7 +272,7 @@ Search keywords (unverified): rabindranath tagore golpo, ক্ষুধিত �
 ## 2026-W49-15 — 2026-12-03 whatsapp (kshudhita-pashan)
 
 ```
-রবীন্দ্রনাথ ঠাকুরের «ক্ষুধিত পাষাণ» — সম্পূর্ণ গল্প বিনামূল্যে পড়ুন
+রবীন্দ্রনাথ ঠাকুরের «ক্ষুধিত পাষাণ» — সম্পূর্ণ গল্প
 
 বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/54f37caa-050b-47c3-95c2-3cbc214d6485/?utm_source=whatsapp&utm_campaign=kshudhita-pashan&utm_content=intro-15
 ```
@@ -268,9 +284,9 @@ Search keywords (unverified): rabindranath tagore golpo, ক্ষুধিত �
 ## 2026-W49-16 — 2026-12-03 x (kshudhita-pashan)
 
 ```
-রবীন্দ্রনাথ ঠাকুরের «ক্ষুধিত পাষাণ» — সম্পূর্ণ গল্প বিনামূল্যে পড়ুন
+রবীন্দ্রনাথ ঠাকুরের «ক্ষুধিত পাষাণ» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
 ```
 
 Reply with the link:
@@ -321,9 +337,13 @@ Search keywords (unverified): the hungry stone rabindranath tagore, the hungry s
 “Such an enchantment came over me that it seemed this untouchable, unreachable, unreal affair was the one truth in the world, and all else a false mirage.”
 — Rabindranath Tagore, The Hungry Stone (AI translation)
 
-Read free: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=instagram&utm_campaign=kshudhita-pashan-en&utm_content=threads-quote-19
+#earnalism #learnalism #theearnalism #BengaliLiterature
+```
 
-#earnalism #learnalism #theearnalism #BengaliLiterature #RabindranathTagore
+Reply with the link:
+
+```
+Read free: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=instagram&utm_campaign=kshudhita-pashan-en&utm_content=threads-quote-19
 ```
 
 Link: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=instagram&utm_campaign=kshudhita-pashan-en&utm_content=threads-quote-19
@@ -333,25 +353,25 @@ Search keywords (unverified): the hungry stone rabindranath tagore, the hungry s
 ## 2026-W49-20 — 2026-12-04 x (kshudhita-pashan-en)
 
 ```
-The Hungry Stone (AI translation) by Rabindranath Tagore: the full story, read free
+The Hungry Stone (AI translation) by Rabindranath Tagore: the full story
 
-#earnalism #learnalism #theearnalism #BengaliLiterature #RabindranathTagore
+#earnalism #learnalism #theearnalism #BengaliLiterature
 ```
 
 Reply with the link:
 
 ```
-Read free: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=x&utm_campaign=kshudhita-pashan-en&utm_content=quote-20
+Read free: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=x&utm_campaign=kshudhita-pashan-en&utm_content=intro-20
 ```
 
-Link: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=x&utm_campaign=kshudhita-pashan-en&utm_content=quote-20
+Link: https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/?utm_source=x&utm_campaign=kshudhita-pashan-en&utm_content=intro-20
 Audience: adult readers
 Search keywords (unverified): the hungry stone rabindranath tagore, the hungry stone read online free, the hungry stone full text, bengali short story in english
 
 ## 2026-W49-21 — 2026-12-05 facebook (bicharak)
 
 ```
-রবীন্দ্রনাথ ঠাকুরের «বিচারক» — সম্পূর্ণ গল্প বিনামূল্যে পড়ুন
+রবীন্দ্রনাথ ঠাকুরের «বিচারক» — সম্পূর্ণ গল্প
 
 বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=facebook&utm_campaign=bicharak&utm_content=intro-21
 
@@ -365,11 +385,15 @@ Search keywords (unverified): rabindranath tagore golpo, বিচারক golp
 ## 2026-W49-22 — 2026-12-05 threads (bicharak)
 
 ```
-রবীন্দ্রনাথ ঠাকুরের «বিচারক» — সম্পূর্ণ গল্প বিনামূল্যে পড়ুন
+রবীন্দ্রনাথ ঠাকুরের «বিচারক» — সম্পূর্ণ গল্প
 
+#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+```
+
+Reply with the link:
+
+```
 বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=instagram&utm_campaign=bicharak&utm_content=threads-intro-22
-
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
 ```
 
 Link: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=instagram&utm_campaign=bicharak&utm_content=threads-intro-22
@@ -379,7 +403,7 @@ Search keywords (unverified): rabindranath tagore golpo, বিচারক golp
 ## 2026-W49-23 — 2026-12-05 whatsapp (bicharak)
 
 ```
-রবীন্দ্রনাথ ঠাকুরের «বিচারক» — সম্পূর্ণ গল্প বিনামূল্যে পড়ুন
+রবীন্দ্রনাথ ঠাকুরের «বিচারক» — সম্পূর্ণ গল্প
 
 বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/?utm_source=whatsapp&utm_campaign=bicharak&utm_content=intro-23
 ```
@@ -391,9 +415,9 @@ Search keywords (unverified): rabindranath tagore golpo, বিচারক golp
 ## 2026-W49-24 — 2026-12-05 x (bicharak)
 
 ```
-রবীন্দ্রনাথ ঠাকুরের «বিচারক» — সম্পূর্ণ গল্প বিনামূল্যে পড়ুন
+রবীন্দ্রনাথ ঠাকুরের «বিচারক» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
 ```
 
 Reply with the link:
@@ -444,9 +468,13 @@ Search keywords (unverified): rabindranath tagore golpo, ক্ষুধিত �
 “স্বপ্নই বল আর সত্যই বল, আড়াই শত বৎসরের অতীত ক্ষেত্র হইতে প্রতিফলিত হইয়া আমার সম্মুখে যে এক অদৃশ্য মরীচিকা অবতীর্ণ হইয়াছিল তাহা চকিতের মধ্যে অন্তর্হিত হইল।”
 — রবীন্দ্রনাথ ঠাকুর, ক্ষুধিত পাষাণ
 
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/54f37caa-050b-47c3-95c2-3cbc214d6485/?utm_source=instagram&utm_campaign=kshudhita-pashan&utm_content=threads-quote-27
+#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
+```
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+Reply with the link:
+
+```
+বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/54f37caa-050b-47c3-95c2-3cbc214d6485/?utm_source=instagram&utm_campaign=kshudhita-pashan&utm_content=threads-quote-27
 ```
 
 Link: https://theearnalism.com/en/titles/54f37caa-050b-47c3-95c2-3cbc214d6485/?utm_source=instagram&utm_campaign=kshudhita-pashan&utm_content=threads-quote-27
@@ -456,17 +484,17 @@ Search keywords (unverified): rabindranath tagore golpo, ক্ষুধিত �
 ## 2026-W49-28 — 2026-12-06 x (kshudhita-pashan)
 
 ```
-রবীন্দ্রনাথ ঠাকুরের «ক্ষুধিত পাষাণ» — সম্পূর্ণ গল্প বিনামূল্যে পড়ুন
+রবীন্দ্রনাথ ঠাকুরের «ক্ষুধিত পাষাণ» — সম্পূর্ণ গল্প
 
-#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ #বাংলাগল্প
+#earnalism #learnalism #theearnalism #রবীন্দ্রনাথ
 ```
 
 Reply with the link:
 
 ```
-বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/54f37caa-050b-47c3-95c2-3cbc214d6485/?utm_source=x&utm_campaign=kshudhita-pashan&utm_content=quote-28
+বিনামূল্যে পড়ুন: https://theearnalism.com/en/titles/54f37caa-050b-47c3-95c2-3cbc214d6485/?utm_source=x&utm_campaign=kshudhita-pashan&utm_content=intro-28
 ```
 
-Link: https://theearnalism.com/en/titles/54f37caa-050b-47c3-95c2-3cbc214d6485/?utm_source=x&utm_campaign=kshudhita-pashan&utm_content=quote-28
+Link: https://theearnalism.com/en/titles/54f37caa-050b-47c3-95c2-3cbc214d6485/?utm_source=x&utm_campaign=kshudhita-pashan&utm_content=intro-28
 Audience: adult readers
 Search keywords (unverified): rabindranath tagore golpo, ক্ষুধিত পাষাণ golpo, ক্ষুধিত পাষাণ রবীন্দ্রনাথ ঠাকুর, bengali short story, bangla golpo online

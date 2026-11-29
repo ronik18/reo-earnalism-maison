@@ -1,7 +1,7 @@
 {
  "schema": "earnalism.social_catalogue.v1",
  "site": "https://theearnalism.com",
- "generated_at": "2026-11-29T06:01:48Z",
+ "generated_at": "2026-11-29T06:13:46Z",
  "titles": [
   {
    "edition_id": "439e8f15-d679-4137-a2c0-9af5e1eccc5f",
@@ -9,7 +9,7 @@
    "title": "আপদ",
    "author": "রবীন্দ্রনাথ ঠাকুর",
    "language": "bn",
-   "packet": "../../../library/intake/apad",
+   "packet": "library/intake/apad",
    "audience": "unrated",
    "ai_translation": false
   },
@@ -19,7 +19,7 @@
    "title": "অতিথি",
    "author": "রবীন্দ্রনাথ ঠাকুর",
    "language": "bn",
-   "packet": "../../../library/intake/atithi",
+   "packet": "library/intake/atithi",
    "audience": "unrated",
    "ai_translation": false
   },
@@ -29,7 +29,7 @@
    "title": "বিচারক",
    "author": "রবীন্দ্রনাথ ঠাকুর",
    "language": "bn",
-   "packet": "../../../library/intake/bicharak",
+   "packet": "library/intake/bicharak",
    "audience": "unrated",
    "ai_translation": false
   },
@@ -39,7 +39,7 @@
    "title": "দিদি",
    "author": "রবীন্দ্রনাথ ঠাকুর",
    "language": "bn",
-   "packet": "../../../library/intake/didi",
+   "packet": "library/intake/didi",
    "audience": "unrated",
    "ai_translation": false
   },
@@ -49,7 +49,7 @@
    "title": "ক্ষুধিত পাষাণ",
    "author": "রবীন্দ্রনাথ ঠাকুর",
    "language": "bn",
-   "packet": "../../../library/intake/kshudhita-pashan",
+   "packet": "library/intake/kshudhita-pashan",
    "audience": "teen-adult",
    "ai_translation": false
   },
@@ -59,7 +59,7 @@
    "title": "The Hungry Stone",
    "author": "রবীন্দ্রনাথ ঠাকুর",
    "language": "en",
-   "packet": "../../../library/intake/kshudhita-pashan-en",
+   "packet": "library/intake/kshudhita-pashan-en",
    "audience": "teen-adult",
    "ai_translation": true
   },
@@ -69,7 +69,7 @@
    "title": "মধ্যবর্ত্তিনী",
    "author": "রবীন্দ্রনাথ ঠাকুর",
    "language": "bn",
-   "packet": "../../../library/intake/madhyabartini",
+   "packet": "library/intake/madhyabartini",
    "audience": "unrated",
    "ai_translation": false
   },
@@ -79,7 +79,7 @@
    "title": "মানভঞ্জন",
    "author": "রবীন্দ্রনাথ ঠাকুর",
    "language": "bn",
-   "packet": "../../../library/intake/manbhanjan",
+   "packet": "library/intake/manbhanjan",
    "audience": "unrated",
    "ai_translation": false
   },
@@ -89,7 +89,7 @@
    "title": "মেঘ ও রৌদ্র",
    "author": "রবীন্দ্রনাথ ঠাকুর",
    "language": "bn",
-   "packet": "../../../library/intake/megh-o-roudra",
+   "packet": "library/intake/megh-o-roudra",
    "audience": "unrated",
    "ai_translation": false
   },
@@ -99,7 +99,7 @@
    "title": "নিশীথে",
    "author": "রবীন্দ্রনাথ ঠাকুর",
    "language": "bn",
-   "packet": "../../../library/intake/nishithe",
+   "packet": "library/intake/nishithe",
    "audience": "unrated",
    "ai_translation": false
   },
@@ -109,7 +109,7 @@
    "title": "প্রতিহিংসা",
    "author": "রবীন্দ্রনাথ ঠাকুর",
    "language": "bn",
-   "packet": "../../../library/intake/pratihingsa",
+   "packet": "library/intake/pratihingsa",
    "audience": "unrated",
    "ai_translation": false
   },
@@ -119,7 +119,7 @@
    "title": "প্রায়শ্চিত্ত",
    "author": "রবীন্দ্রনাথ ঠাকুর",
    "language": "bn",
-   "packet": "../../../library/intake/prayashchitta",
+   "packet": "library/intake/prayashchitta",
    "audience": "unrated",
    "ai_translation": false
   },
@@ -129,7 +129,7 @@
    "title": "সমাপ্তি",
    "author": "রবীন্দ্রনাথ ঠাকুর",
    "language": "bn",
-   "packet": "../../../library/intake/samapti",
+   "packet": "library/intake/samapti",
    "audience": "family",
    "ai_translation": false
   },
@@ -139,7 +139,7 @@
    "title": "শাস্তি",
    "author": "রবীন্দ্রনাথ ঠাকুর",
    "language": "bn",
-   "packet": "../../../library/intake/shasti",
+   "packet": "library/intake/shasti",
    "audience": "unrated",
    "ai_translation": false
   },
@@ -149,7 +149,7 @@
    "title": "ঠাকুর্দ্দা",
    "author": "রবীন্দ্রনাথ ঠাকুর",
    "language": "bn",
-   "packet": "../../../library/intake/thakurda",
+   "packet": "library/intake/thakurda",
    "audience": "unrated",
    "ai_translation": false
   },
@@ -159,7 +159,7 @@
    "title": "The Selfish Giant",
    "author": "Oscar Wilde",
    "language": "en",
-   "packet": "../../../library/intake/selfish-giant-en.json",
+   "packet": "library/intake/selfish-giant-en.json",
    "audience": "unrated",
    "ai_translation": false
   }
