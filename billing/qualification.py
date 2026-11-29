@@ -6,13 +6,20 @@ Used by `qualify_razorpay_sandbox` (Task 7) and `qualify_paddle_sandbox` (Task 8
   else is `failed`, `needs_owner` (an attended action, or a wait that timed out) or `not_observed`.
 - After the first step that is not `passed`, every later step is `not_observed`: nothing downstream is inferred.
 - Evidence never holds secrets or raw emails (`EvidenceUnsafe`, in `step` and again in `write`). Every key and string
-  value, at any depth, is NFKC-normalised and percent-decoded, then refused when it contains `@`, a provider credential
-  prefix (`rzp_test_`, `rzp_live_`, `whsec_`, `pdl_sdbx_`, `pdl_live_`, `pdl_ntfset_`) or a Bearer/Basic auth shape.
-  Keys naming secret|key|token|password|passwd|authorization|credential|cookie|session are refused. Provider object ids
-  (`order_`, `pay_`, `rfnd_`, `txn_` ...) are not credentials and are recorded; the buyer is stored only as `buyer_sha256`.
+  value, at any depth, has zero-width characters (U+200B-U+200D, U+2060, U+FEFF) stripped, HTML entities decoded, and is
+  NFKC-normalised and percent-decoded (repeated, bounded), then refused when it contains `@`, a provider credential prefix
+  (`rzp_test_`, `rzp_live_`, `whsec_`, `pdl_sdbx_`, `pdl_live_`, `pdl_ntfset_`, `sk_live_`, `sk_test_`), a JWT shape
+  (`eyJ….….`) or a Bearer/Basic auth shape. Keys naming secret|key|token|password|passwd|authorization|credential|cookie|
+  session (anywhere) or pwd|passphrase|auth (as a whole word: `auth_code`, `x-auth`, `userAuth`; not `author`) are
+  refused. Provider object ids (`order_`, `pay_`, `rfnd_`, `txn_`, `sub_`, `ctm_`, `adj_` ...) are not credentials and are
+  recorded; the buyer is stored only as `buyer_sha256`.
+- A step that cannot be observed inside an attended window by design (a renewal due a month later) raises
+  `NotObserved`: it is recorded `not_observed` with `required: false`, does not stop later steps and does not change the
+  overall status. Every other step is required.
 - Error facts carry a `DomainError` code or an exception class name, never a message (messages may echo input).
 """
 import hashlib
+import html
 import json
 import os
 import re
@@ -30,7 +37,11 @@ from core.api import DomainError
 STATUSES = ('passed', 'failed', 'needs_owner', 'not_observed')
 SCHEMA_VERSION = 1
 _UNSAFE_KEY = re.compile(r'secret|key|token|password|passwd|authorization|credential|cookie|session', re.IGNORECASE)
-_UNSAFE_TEXT = re.compile(r'@|rzp_(?:test|live)_|whsec_|pdl_(?:sdbx|live|ntfset)_|\b(?:bearer|basic)\s+\S', re.IGNORECASE)
+# Whole-word key names: a word is a run of letters/digits; `_`, `-`, `.` and a camelCase hump separate words.
+_UNSAFE_KEY_WORD = re.compile(r'(?<![a-z0-9])(?:pwd|passphrase|auth)(?![a-z0-9])', re.IGNORECASE)
+_UNSAFE_TEXT = re.compile(r'@|rzp_(?:test|live)_|whsec_|pdl_(?:sdbx|live|ntfset)_|sk_(?:live|test)_|\b(?:bearer|basic)\s+\S'
+                          r'|eyJ[A-Za-z0-9_-]{2,}\.[A-Za-z0-9_-]{2,}\.', re.IGNORECASE)
+_ZERO_WIDTH = re.compile('[\u200b-\u200d\u2060\ufeff]')
 _SHA = re.compile(r'[0-9a-f]{7,40}')
 _sleep = time.sleep  # tests patch billing.qualification._sleep; never the global time.sleep
 _clock = time.monotonic
@@ -57,18 +68,37 @@ class NeedsOwner(StepOutcome):
     status = 'needs_owner'
 
 
+class NotObserved(StepOutcome):
+    """A step that cannot be observed in the attended window by design: recorded `not_observed`, `required: false`."""
+    status = 'not_observed'
+
+
 def sha256_email(email):
     return hashlib.sha256((email or '').strip().casefold().encode()).hexdigest()
 
 
+def _decode_once(text):
+    text = _ZERO_WIDTH.sub('', text)
+    text = html.unescape(text)  # &#64; &#x40; &commat; -> @
+    text = unicodedata.normalize('NFKC', unquote(unicodedata.normalize('NFKC', text)))
+    return _ZERO_WIDTH.sub('', text)
+
+
 def _normalised(text):
-    """NFKC (fullwidth ＠ -> @) and repeated percent-decoding (%40, %2540 -> @), bounded."""
-    for _ in range(5):
-        decoded = unicodedata.normalize('NFKC', unquote(unicodedata.normalize('NFKC', text)))
+    """Zero-width characters stripped, HTML entities decoded, NFKC (fullwidth ＠ -> @) and percent-decoding
+    (%40, %2540 -> @), repeated until stable, bounded at 8 passes."""
+    for _ in range(8):
+        decoded = _decode_once(text)
         if decoded == text:
             break
         text = decoded
     return text
+
+
+def _unsafe_key(key):
+    plain = _normalised(key)
+    words = re.sub(r'(?<=[a-z0-9])(?=[A-Z])', '_', plain)  # camelCase -> camel_Case, so userAuth names the word auth
+    return bool(_UNSAFE_KEY.search(plain) or _UNSAFE_KEY_WORD.search(words))
 
 
 def _unsafe_text(text):
@@ -79,7 +109,7 @@ def _check(value, path='facts'):
     if isinstance(value, dict):
         for key, item in value.items():
             # The key is refused before it joins `path`, so an unsafe key never reaches an error message.
-            if not isinstance(key, str) or _unsafe_text(key) or _UNSAFE_KEY.search(_normalised(key)):
+            if not isinstance(key, str) or _unsafe_text(key) or _unsafe_key(key):
                 raise EvidenceUnsafe(f'{path}: a secret-like or email-like fact name is refused')
             _check(item, f'{path}.{key}')
     elif isinstance(value, (list, tuple)):
@@ -130,6 +160,11 @@ class Evidence:
         self._steps[name] = {'name': name, 'status': status, 'observed_at': timezone.now().isoformat().replace('+00:00', 'Z'),
                              'facts': facts}
 
+    def informational(self, name, /, **facts):
+        """Record `name` as `not_observed` and not required: it never changes the overall status."""
+        self.step(name, 'not_observed', **facts)
+        self._steps[name]['required'] = False
+
     @property
     def steps(self):
         return list(self._steps.values())
@@ -140,8 +175,9 @@ class Evidence:
 
     @property
     def status(self):
-        """`passed` only when there are steps and every one passed; else the first failed/needs_owner/not_observed."""
-        states = [row['status'] for row in self._steps.values()]
+        """`passed` only when there are required steps and every one passed; else the first failed/needs_owner/
+        not_observed. Informational rows (`required: false`) are not counted."""
+        states = [row['status'] for row in self._steps.values() if row.get('required', True)]
         if not states:
             return 'not_observed'
         for state in ('failed', 'needs_owner', 'not_observed'):
@@ -175,8 +211,8 @@ def error_facts(error):
 def run_steps(evidence, steps, report=None):
     """Run `[(name, fn)]` in order. `fn()` returns the facts of a pass, or raises `StepOutcome` (needs_owner/failed).
 
-    Any other exception records `failed` with its code or class name. After the first non-passed step, the rest are
-    `not_observed`. Returns `evidence.status`.
+    Any other exception records `failed` with its code or class name. After the first non-passed required step, the
+    rest are `not_observed`; a `NotObserved` step is informational and does not stop the run. Returns `evidence.status`.
     """
     stopped = False
     for name, fn in steps:
@@ -188,6 +224,11 @@ def run_steps(evidence, steps, report=None):
                 if not isinstance(facts, dict) or not facts:
                     raise StepFailed(error_code='no_observed_facts')
                 evidence.step(name, 'passed', **facts)
+            except NotObserved as outcome:
+                try:
+                    evidence.informational(name, **outcome.facts)
+                except EvidenceUnsafe:
+                    evidence.step(name, 'failed', error_code='evidence_unsafe')
             except StepOutcome as outcome:
                 try:
                     evidence.step(name, outcome.status, **outcome.facts)
@@ -197,7 +238,8 @@ def run_steps(evidence, steps, report=None):
                 evidence.step(name, 'failed', error_code='evidence_unsafe')
             except Exception as error:  # fail closed: record the code, never the message
                 evidence.step(name, 'failed', **error_facts(error))
-            stopped = evidence.status_of(name) != 'passed'
+            row = evidence._steps[name]
+            stopped = row['status'] != 'passed' and row.get('required', True)
         if report:
             report(name, evidence.status_of(name))
     return evidence.status
