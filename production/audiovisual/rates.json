@@ -71,6 +71,8 @@
   },
   "units_per_hour_cpu": 0.07,
   "units_per_hour_cpu_source": "MEASURED by the owner, 29 Nov 2026: Colab's resources panel on a connected CPU-only runtime showed about 0.07 compute units per hour.",
+  "film_max_wan_shots_per_scene": 1,
+  "film_max_wan_shots_per_scene_source": "owner, 29 Nov 2026 (\"Go with C plus B\"): films are mostly slow camera glides over stills with a Wan clip only for a scene's key beat, about US$1-2 a scene; plan-shots refuses a plan with more motion \"wan\" shots (R12) unless the title's orchestrate.json max_wan_shots_per_scene says otherwise or the owner overrides at approval (--allow-wan-over)",
   "modal_month_cap_usd": 42.5,
   "modal_month_cap_usd_source": "owner, 29 Nov 2026: approved US$100; Modal's Starter plan allows a workspace limit of at most US$42.50",
   "modal_title_cap_usd": 6,

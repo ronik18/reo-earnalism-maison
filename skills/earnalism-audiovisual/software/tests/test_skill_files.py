@@ -155,6 +155,17 @@ class SkillFileTests(unittest.TestCase):
                        "reference scene", "scene 14", "J- or L-cut", "1.5 dBTP", "17 dB"):
             self.assertIn(phrase.lower(), text.lower(), phrase)
 
+    def test_cheap_film_limit_is_documented_as_r12(self):
+        """Owner, 29 Nov 2026 ("C plus B"): Wan clips for key beats only. R1-R11 are taken, so the limit is R12."""
+        recipe, runbook = self._ref("film-recipe.md"), self._ref("new-title-runbook.md")
+        for text in (recipe, runbook):
+            for phrase in ("R12", "max_wan_shots_per_scene", "film_max_wan_shots_per_scene", "--allow-wan-over", "--reason"):
+                self.assertIn(phrase, text, phrase)
+        for phrase in ("US$", "glide", "scene 14", "not re-judged", "6 s"):
+            self.assertIn(phrase.lower(), recipe.lower(), phrase)
+        for phrase in ("R12", "--allow-wan-over", "film_max_wan_shots_per_scene"):
+            self.assertIn(phrase, self.text, phrase)
+
     def test_voice_reference_names_v4_and_redo_gate(self):
         text = self._ref("earnalism-voice.md")
         for phrase in ("Eleven v4", "passage", "retime", "voicecheck", "--profile",

@@ -67,8 +67,10 @@ scene; the owner approves the reference scene and each finished film (owner deci
    records that file's sha256 as well. A glide's `camera` may carry `zoom0`, `pan_y`, `near_gain`, `flat`,
    `sweep`, `drain`; the plan passes them through, type-checked.
 3. `python3 -m eav.cli plan-shots --root R --film N --scene <id> [--bible world-bible.json]` writes
-   `<scene>.json` and the AV script, prints rule codes, and exits 1 while a hard rule (R1–R3) fails.
-4. Approve: `plan-shots … --approve --by Claude --reviewer <name>`. The reviewer must be a different
+   `<scene>.json` and the AV script, prints rule codes, and exits 1 while a hard rule (R1–R3, and R12: the Wan limit) fails; it also prints the scene's
+   estimated US$.
+4. Approve: `plan-shots … --approve --by Claude --reviewer <name>` (a plan over the Wan limit also needs the owner's
+   `--allow-wan-over <N> --reason "<why>"`, section 4). The reviewer must be a different
    person; the approval records the **sha256 of the input file**, so editing the input afterwards
    voids it. A job or `cue` built for a scene whose plan is not approved is refused.
 
@@ -80,7 +82,7 @@ perceiver's face, a reaction on emotional verbs. Layers of time (present, memory
 a grade; dissolves only between layers; hard cuts or match cuts inside a layer; the last shot of a
 scene matches the first light of the next.
 
-## 4. The rules, R1–R11 (the owner's 27 Nov re-review): what the code enforces and what it does not
+## 4. The rules, R1–R11 (the owner's 27 Nov re-review) and the R12 cost limit: what the code enforces and what it does not
 
 The middle column is the spec's standard. The right column names only the code that enforces it; anything
 marked **reviewer only (not enforced)** is checked by Claude, the independent reviewer and the owner, and no
@@ -99,6 +101,23 @@ command claims it.
 | **R9** Opener, closer, disclosure | 0.5–1 s of breath before the first word; a title card; closing credits naming the author only, before the logo lockup. No AI notice and no narration-voice credit appears in any film or reel (owner, 28 Nov 2026): the disclosure lives off-screen (Maison's title page and player, and each media file's metadata) | `import-take` joins each scene with a 0.85 s lead-in; `scene-timing` measures and warns outside 0.5–1 s; `film --shots --title --author` makes the cards (`--narrator` is still accepted, never rendered, and prints a notice); every film mp4 carries `comment` and `description` = "Illustrations and narration are AI-generated (Earnalism)." |
 | **R10** Audio and safety | Master −16 LUFS ±1, true peak ≤ −1.5 dBTP; ≤ 3 flashes a second; luminance jumps over 25% only on a deliberate cut | `film --shots` and `qc` (loudness, true peak, flashes against the planned cuts) |
 | **R11** Paper edit first | Each scene's AV script, shot list and compute budget approved with a stopwatch pass before generation | `plan-shots --approve`; jobs declaring `"scene"`, `cue` and `film --shots` refuse unapproved scenes |
+| **R12** Cheap film (owner, 29 Nov 2026, "C plus B") | A film is mostly slow camera glides over stills; Wan clips only for a scene's key beat(s), so a scene costs about US$1–2 | `plan-shots`: more `motion: "wan"` shots than the limit is a refusal that names the shots and the limit. The limit is the title's `orchestrate.json` `max_wan_shots_per_scene`, else `rates.json` `film_max_wan_shots_per_scene`, else 1. Only the owner may allow more, at approval (below). Not applied to a plan that is already approved |
+
+**R12 in practice (C plus B).** Plan a scene as slow glides over stills, with Wan for the one beat the narration
+turns on. Glides give no new information by themselves (R1), so a glide-led plan still cuts to a new shot at least
+every 6 s: a shot that is not Wan may run at most 6 s (R1), and R2's 8 s is only the ceiling for a Wan shot's
+performed action. A Wan shot over 6 s needs one declared action per 6 s. `plan-shots` prints, with the rules, the
+scene's Wan count against its limit and the estimated US$ for the scene: the stills job and the `film_clips` job
+priced alone from `rates.json` (`budget.gpu_seconds` and the `modal_usd_per_hour` table, the forecast functions
+the jobs use), an upper bound because jobs that batch several scenes share the fixed set-up. Without a rates.json
+(`--rates`, or the one `orchestrate.json` names) the limit is 1 and the cost is "not estimated".
+
+The override is the owner's. `plan-shots … --approve --by <name> --reviewer <name> --allow-wan-over <N> --reason
+"<the owner's words>"` approves a plan with up to N Wan shots and records `approved.wan_over {limit, allowed,
+wan_shots, by, reason}` (also printed under the AV script). It needs `--approve`, `--by` and `--reason`, and N
+must be at least the plan's Wan count. Plans approved before R12 (scene 14 of বিচারক has two Wan shots, three
+clips with the continuation) are not re-judged: the limit applies at the next `plan-shots` run, and a
+re-plan of scene 14 would need the override or a lower count.
 
 Layer grades (present, memory and imagined each with its own grade) are **not built**: nothing grades by
 layer and Wan shots are not graded; the reviewer checks the light. The `?`-suffixed codes (`R7?`, `R8?`) are

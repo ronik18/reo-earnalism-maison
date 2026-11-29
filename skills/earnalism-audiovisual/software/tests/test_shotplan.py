@@ -1,4 +1,5 @@
 import copy
+import re
 import zipfile
 import json
 import math
@@ -271,7 +272,9 @@ def test_stills_job_refused_after_input_edit(tmp_path):
 
 
 # ----------------------------------------------------------------------------- CLI
-def _title(tmp_path):
+def _title(tmp_path, wan_limit=2):
+    """A title root with scene 14 (the reference scene: two wan shots, 3 and 9). `wan_limit` is the title's own
+    orchestrate.json max_wan_shots_per_scene (None: no file, so rates.json or the default of 1 applies)."""
     from tests.test_cli import SOURCE, run  # the shared CLI runner and source
     src = tmp_path / "src.json"
     src.write_text(json.dumps(SOURCE), encoding="utf-8")
@@ -285,6 +288,8 @@ def _title(tmp_path):
     inp = root / "film" / "film-01" / "shots"
     inp.mkdir(parents=True)
     (inp / "f01s014.input.json").write_text(json.dumps({**FIX["input"], "timing": FIX["timing"]}), encoding="utf-8")
+    if wan_limit is not None:
+        (root / "orchestrate.json").write_text(json.dumps({"max_wan_shots_per_scene": wan_limit}), encoding="utf-8")
     return root, run
 
 
@@ -464,3 +469,167 @@ def test_approved_plan_pull_back_renders_only_with_enough_zoom0(tmp_path):
         with pytest.raises(ValueError, match="edge band"):
             film.render_shot({**shot, "camera": {**shot["camera"], "zoom0": 1.16}, "seconds": 2.0},
                              {"image": img, "depth": img}, tmp_path / "c")
+
+
+# ----------------------------------------------------------------------------- R12: the cheap-film limit (owner, 29 Nov 2026)
+# R1-R11 are all taken (R4 sound, R5 captions): the Wan limit is R12. Scene 14's input has two wan shots (3 and 9).
+RATES_FILE = Path(__file__).resolve().parents[4] / "production" / "audiovisual" / "rates.json"
+USD_RATES = {
+    "stills": {"s_per_step": 3.0, "units_per_hour": 1.94, "steps": 4, "decode_s": 900, "export_s": 120,
+               "gate_setup_s": 300, "gate_s_per_still": 6},
+    "film_clips": {"clip_s_hd": 900, "clip_s_hd_a100": 215, "clip_s_sd": 435, "units_per_hour_l4": 2.4,
+                   "units_per_hour_a100": 4.5, "decode_s": 900, "export_s": 120},
+    "modal_usd_per_hour": {
+        "L4": {"usd_per_hour": 0.8, "source": "t"}, "A100-40GB": {"usd_per_hour": 2.1, "source": "t"},
+        "A100-80GB": {"usd_per_hour": 2.5, "source": "t"}, "cpu_core": {"usd_per_hour": 0.047, "source": "t"},
+        "memory_gib_hour": {"usd_per_hour": 0.012, "source": "t"},
+        "start_overhead": {"seconds": 600, "source": "t"}}}
+
+
+def _args(root, *extra):
+    return ["plan-shots", "--root", root, "--film", 1, "--scene", "f01s014", *extra]
+
+
+def _config(root, cfg):
+    (root / "orchestrate.json").write_text(json.dumps(cfg), encoding="utf-8")
+
+
+def _rates(tmp_path, **extra):
+    p = tmp_path / "rates.json"
+    p.write_text(json.dumps({**USD_RATES, **extra}), encoding="utf-8")
+    return p
+
+
+def test_the_default_limit_is_one_and_the_owners_decision_is_in_rates_json():
+    assert shotplan.WAN_LIMIT_DEFAULT == 1
+    rates = json.loads(RATES_FILE.read_text(encoding="utf-8"))
+    assert rates["film_max_wan_shots_per_scene"] == 1
+
+
+def test_limit_order_title_config_then_rates_then_default():
+    assert shotplan.wan_limit({}, {}) == (1, "the default")
+    assert shotplan.wan_limit({}, {"film_max_wan_shots_per_scene": 2}) == (2, "rates.json film_max_wan_shots_per_scene")
+    assert shotplan.wan_limit({"max_wan_shots_per_scene": 0}, {"film_max_wan_shots_per_scene": 2}) == \
+        (0, "orchestrate.json max_wan_shots_per_scene")
+    for bad in (-1, 1.5, True, "1", None):
+        with pytest.raises(ValueError, match="max_wan_shots_per_scene"):
+            shotplan.wan_limit({"max_wan_shots_per_scene": bad}, {})
+        with pytest.raises(ValueError, match="film_max_wan_shots_per_scene"):
+            shotplan.wan_limit({}, {"film_max_wan_shots_per_scene": bad})
+
+
+def test_r12_names_the_wan_shots_and_the_limit_and_only_when_a_limit_is_given():
+    p = _plan()
+    assert [c for c, _ in shotplan.check(p) if c == "R12"] == []             # an approved plan is never re-judged
+    assert "R12" not in shotplan.validate(p)
+    got = [m for c, m in shotplan.check(p, wan_limit=1) if c == "R12"]
+    assert len(got) == 1 and "shots 3, 9" in got[0] and "limit of 1" in got[0] and "2 wan shots" in got[0]
+    assert "R12" in shotplan.validate(p, wan_limit=1) and "R12" not in shotplan.validate(p, wan_limit=2)
+    assert not [c for c, _ in shotplan.check(p, wan_limit=2) if c == "R12"]
+
+
+def test_r1_to_r3_are_untouched_by_the_limit():
+    p = _plan()
+    p["peak"] = None
+    codes = [c for c, _ in shotplan.check(p, wan_limit=5)]
+    assert "R3" in codes and "R12" not in codes
+    both = shotplan.validate(p, wan_limit=1)
+    assert both.index("R3") < both.index("R12")                              # rule order
+
+
+def test_approve_refuses_an_over_limit_plan_unless_the_owner_override_is_complete():
+    p = _plan()
+    with pytest.raises(ValueError, match=r"R12.*shots 3, 9.*limit of 1"):
+        shotplan.approve(p, "claude", "rev", wan_limit=1)
+    with pytest.raises(ValueError, match="--reason"):
+        shotplan.approve(p, "claude", "rev", wan_limit=1, allow_wan_over=2)
+    with pytest.raises(ValueError, match="--reason"):
+        shotplan.approve(p, "claude", "rev", wan_limit=1, allow_wan_over=2, reason="  ")
+    with pytest.raises(ValueError, match="R12"):                              # allows 1 more than the limit, plan has 2 over
+        shotplan.approve(p, "claude", "rev", wan_limit=0, allow_wan_over=1, reason="owner")
+    a = shotplan.approve(p, "claude", "rev", at="t", wan_limit=1, allow_wan_over=2, reason="owner: the key beat has two")
+    assert a["approved"]["wan_over"] == {"limit": 1, "allowed": 2, "wan_shots": 2, "by": "claude",
+                                         "reason": "owner: the key beat has two"}
+    assert "owner: the key beat has two" in shotplan.av_markdown(a)
+    ok = shotplan.approve(p, "claude", "rev", at="t", wan_limit=2)           # within the limit: nothing recorded
+    assert "wan_over" not in ok["approved"]
+    unused = shotplan.approve(p, "claude", "rev", at="t", wan_limit=2, allow_wan_over=3, reason="r")
+    assert "wan_over" not in unused["approved"]                              # no override was needed
+
+
+def test_an_already_approved_over_limit_plan_still_passes_require_approved(tmp_path):
+    film, _ = _approved_film(tmp_path)                                       # approved with no limit, two wan shots
+    assert shotplan.require_approved(film, "f01s014")["approved"]
+
+
+def test_plan_shots_cli_refuses_an_over_limit_plan_at_the_default(tmp_path):
+    root, run = _title(tmp_path, wan_limit=None)
+    code, out = run(*_args(root))
+    assert code == 1 and "R12" in out and "shots 3, 9" in out and "limit of 1" in out, out
+    code, out = run(*_args(root, "--approve", "--by", "claude", "--reviewer", "rev"))
+    assert code == 2 and "R12" in out and "--allow-wan-over" in out, out
+    plan = json.loads((root / "film" / "film-01" / "shots" / "f01s014.json").read_text(encoding="utf-8"))
+    assert "approved" not in plan
+
+
+def test_plan_shots_cli_reads_the_title_limit_before_rates(tmp_path):
+    root, run = _title(tmp_path, wan_limit=None)
+    rates = _rates(tmp_path, film_max_wan_shots_per_scene=1)
+    assert run(*_args(root, "--rates", rates))[0] == 1                      # rates.json: 1
+    _config(root, {"max_wan_shots_per_scene": 2})
+    code, out = run(*_args(root, "--rates", rates))                         # the title's own value wins
+    assert code == 0 and "R12:" not in out, out
+    _config(root, {})
+    assert run(*_args(root, "--rates", _rates(tmp_path, film_max_wan_shots_per_scene=2)))[0] == 0
+    _config(root, {"max_wan_shots_per_scene": "two"})
+    code, out = run(*_args(root))
+    assert code == 2 and "max_wan_shots_per_scene" in out, out
+
+
+def test_plan_shots_cli_override_is_recorded_in_the_approval(tmp_path):
+    root, run = _title(tmp_path, wan_limit=None)
+    code, out = run(*_args(root, "--allow-wan-over", 2, "--by", "claude", "--reason", "owner"))
+    assert code == 2 and "--approve" in out, out                             # the override belongs to an approval
+    code, out = run(*_args(root, "--approve", "--by", "claude", "--reviewer", "rev", "--allow-wan-over", 2))
+    assert code == 2 and "--reason" in out, out
+    code, out = run(*_args(root, "--approve", "--by", "claude", "--reviewer", "rev", "--allow-wan-over", 1,
+                           "--reason", "owner"))
+    assert code == 2 and "R12" in out, out                                   # 1 is below the plan's 2 wan shots
+    code, out = run(*_args(root, "--approve", "--by", "claude", "--reviewer", "rev", "--allow-wan-over", 2,
+                           "--reason", "owner, 29 Nov: scene 14 keeps both beats"))
+    assert code == 0, out
+    ap = json.loads((root / "film" / "film-01" / "shots" / "f01s014.json").read_text(encoding="utf-8"))["approved"]
+    assert ap["wan_over"] == {"limit": 1, "allowed": 2, "wan_shots": 2, "by": "claude",
+                              "reason": "owner, 29 Nov: scene 14 keeps both beats"}
+
+
+def test_plan_shots_cli_estimate_shows_us_dollars_per_scene_from_the_modal_rates(tmp_path):
+    from eav import budget, modal_run
+    root, run = _title(tmp_path)
+    _config(root, {"max_wan_shots_per_scene": 2})
+    rates = _rates(tmp_path)
+    code, out = run(*_args(root, "--rates", rates))
+    assert code == 0, out
+    sp = json.loads((root / "film" / "film-01" / "shots" / "f01s014.json").read_text(encoding="utf-8"))
+    r = json.loads(rates.read_text(encoding="utf-8"))
+    stills = colab_jobs.derive_compute("stills", {}, r, len(sp["shots"]))
+    usd = modal_run.usd_estimate(budget.gpu_seconds(stills, r), ["L4"], r)
+    assert f"US${usd:.2f}" not in out                                        # the scene total is more than its stills
+    m = re.search(r"about US\$(\d+\.\d\d) for this scene", out)
+    assert m, out
+    assert float(m.group(1)) > usd
+    # the same plan with one wan shot (shot 9 a glide) and with none costs less, each step
+    one, none = copy.deepcopy(sp), copy.deepcopy(sp)
+    for plan_, ns in ((one, [9]), (none, [3, 9])):
+        for shot in plan_["shots"]:
+            if shot["n"] in ns:
+                shot["motion"], shot["wan_res"] = "glide", None
+    usd2, usd1, usd0 = (cli._scene_usd(x, r) for x in (sp, one, none))
+    assert usd0 < usd1 < usd2 and abs(usd2 - float(m.group(1))) < 0.01
+
+
+def test_plan_shots_cli_without_rates_still_plans_and_says_the_cost_is_not_estimated(tmp_path):
+    root, run = _title(tmp_path)
+    _config(root, {"max_wan_shots_per_scene": 2})
+    code, out = run(*_args(root))
+    assert code == 0 and "US$" not in out and "not estimated" in out, out

@@ -151,7 +151,8 @@
                          references/period-lexicons.json before any stills; prints findings, exit 1 on any;
                          job stills runs it too, with the prompts, and a reason in picks/gate-overrides.json
                          {"period:<term>": "<reason>"} lets a term stand)
-  python3 -m eav.cli plan-shots --root <dir> --film N --scene ID [--bible <world-bible.json>] [--approve --by <name> --reviewer <name>]
+  python3 -m eav.cli plan-shots --root <dir> --film N --scene ID [--bible <world-bible.json>] [--rates <rates.json>]
+                         [--approve --by <name> --reviewer <name> [--allow-wan-over N --reason <text>]]
                          (the paper edit, R11: lays film/film-NN/shots/<scene>.input.json out on its measured timing,
                          writes <scene>.json and the two-column <scene>.av.md and prints rules R1-R3 (hard) and
                          R7?/R8? (soft: "?" = reviewer must look, never a refusal). The input is written by Claude
@@ -165,8 +166,13 @@
                               "wan_res": "1280x704"|"896x512" (wan), "actions": [one per 6 s] (a wan shot over 6 s),
                               "sound": {"sfx": [...], "music"},
                               "plants": [earlier shot n] (the peak shot)}]}
-                         --approve records approved {by, at, reviewer}; the two names must differ and rules R1-R3
-                         must pass. A job spec that declares "scene" is refused until its plan is approved.)
+                         R12 (the cheap-film limit, owner 29 Nov 2026): at most max_wan_shots_per_scene wan shots (the
+                         title's orchestrate.json, else rates.json film_max_wan_shots_per_scene, else 1); the line printed
+                         also gives the scene's estimated US$ (Modal rates of --rates or the rates.json orchestrate.json
+                         names). Approved plans are not re-judged.
+                         --approve records approved {by, at, reviewer}; the two names must differ and rules R1-R3 and
+                         R12 must pass. --allow-wan-over N (the owner's override, needs --approve, --by and --reason)
+                         approves up to N wan shots and records {limit, allowed, wan_shots, by, reason}. A job spec that declares "scene" is refused until its plan is approved.)
   python3 -m eav.cli voicecheck <take...> --expected S[,S...] [--profile profile.json] [--prev-tail <wav>] [--out <dir>]
                          [--transcripts transcripts.json --sources <dir of <take-stem>.txt>]
                          (no --root: the narration redo gate; writes <take-stem>.voicecheck.json beside each take (or into --out)
@@ -8160,6 +8166,58 @@ def cmd_orchestrate(args):
     return 3 if res.get("cap") else 0
 
 
+def _title_config(root) -> dict:
+    """<root>/orchestrate.json as the title's own settings ({} when the file is missing). Read only here, for the Wan
+    limit and the rates.json it names; orchestrate.py owns the file."""
+    p = Path(root) / "orchestrate.json"
+    if not p.is_file():
+        return {}
+    try:
+        cfg = json.loads(p.read_text(encoding="utf-8"))
+    except ValueError as e:
+        raise Stop(f"{p} is not JSON: {e}", "Fix orchestrate.json") from None
+    if not isinstance(cfg, dict):
+        raise Stop(f"{p} must be a JSON object", "Fix orchestrate.json")
+    if cfg.get("rates"):
+        cfg["rates"] = str((p.parent / cfg["rates"]).resolve())
+    return cfg
+
+
+def _plan_rates(args, cfg):
+    """rates.json for plan-shots: --rates, else the one orchestrate.json names, else None (the limit then falls back
+    to its default and the cost is not estimated)."""
+    path = getattr(args, "rates", None) or cfg.get("rates")
+    if not path:
+        return None
+    try:
+        return _json(path)
+    except (OSError, ValueError) as e:
+        raise Stop(f"rates.json {path} cannot be read: {e}", "Pass --rates <rates.json> or fix orchestrate.json") from None
+
+
+def _scene_usd(sp: dict, rates: dict) -> float:
+    """Estimated Modal US$ of one scene, each of its two GPU jobs priced alone with the forecast functions the real jobs
+    use (colab_jobs.derive_compute, budget.gpu_seconds, modal_run.usd_estimate): the stills job (one still per shot)
+    and the film_clips job (its wan shots, plus the depth map of every glide still). Batching scenes into one job
+    shares the fixed set-up, so this is an upper bound. ValueError when rates.json lacks a measured rate."""
+    shots = sp["shots"]
+    wans = [s for s in shots if s["motion"] == "wan"]
+    glides = [s for s in shots if s["motion"] == "glide"]
+    stills = colab_jobs.derive_compute("stills", {}, rates, len(shots))
+    items = [{"key": f"{sp['scene_id']}-{s['n']}".lower(), "image": f"{sp['scene_id']}-{s['n']}.png", "seed": 0,
+              "prompt": "x", "width": int(s["wan_res"].split("x")[0]), "height": int(s["wan_res"].split("x")[1])}
+             for s in wans] or [{"key": "depth", "image": "d.png", "seed": 0, "prompt": "x", "width": 1280, "height": 704}]
+    film = colab_jobs.derive_compute("film_clips", {"items": items}, rates, len(items))
+    if not wans:   # a scene of glides only still runs one depth-only job: its set-up and depth maps, no clip
+        film["hd"] = film["sd"] = 0
+        film["depth_s"] = 0
+    film["depth_s"] += (rates["film_clips"].get("depth_s_per_image", colab_jobs.DEPTH_S_PER_IMAGE) * len(glides)
+                        + (rates["film_clips"].get("depth_setup_s", colab_jobs.DEPTH_SETUP_S) if not wans else 0))
+    names = {"l4": "L4", "a100": "A100-40GB"}
+    return sum(modal_run.usd_estimate(budget.gpu_seconds(job, rates), [names[job.get("gpu", "l4")]], rates)
+               for job in (stills, film))
+
+
 def cmd_plan_shots(args):
     rec = _record(args.root)
     if args.approve and not (args.by and args.reviewer):
@@ -8167,6 +8225,11 @@ def cmd_plan_shots(args):
     if args.approve and args.by.strip().lower() == args.reviewer.strip().lower():
         raise Stop("approval needs an independent reviewer: --by and --reviewer must be different people",
                    "Have the reviewer approve, not the author")
+    if args.allow_wan_over is not None and not args.approve:
+        raise Stop("--allow-wan-over is the owner's override of the Wan limit and is recorded in an approval",
+                   "Add --approve --by <name> --reviewer <name> --reason <why the owner allows it>")
+    if args.allow_wan_over is not None and not (args.reason or "").strip():
+        raise Stop("--allow-wan-over needs --reason (why the owner allows more Wan shots)", "Add --reason \"<owner's words>\"")
     films = _plan(rec)["plan"]["films"]
     if not 1 <= args.film <= len(films):
         raise Stop(f"film {args.film} is not in the plan ({len(films)} films)", f"{PROG} status --root {rec.root}")
@@ -8181,6 +8244,12 @@ def cmd_plan_shots(args):
     bible = Path(args.bible) if args.bible else rec.root / "specs" / "world-bible.json"
     if not bible.is_file():
         raise Stop(f"{bible} does not exist", "Pass --bible <world-bible.json>")
+    cfg = _title_config(rec.root)
+    rates = _plan_rates(args, cfg)
+    try:
+        limit, limit_from = shotplan.wan_limit(cfg, rates)
+    except ValueError as e:
+        raise Stop(str(e), "Set a whole number of Wan shots per scene, 0 or more") from None
     inp = _json(paths["input"])
     timing_sha = None
     if not inp.get("timing"):   # I6: the measured clause timing of scene-timing, its length_s included
@@ -8195,18 +8264,27 @@ def cmd_plan_shots(args):
     if args.approve:
         try:
             sp = shotplan.approve(sp, args.by, args.reviewer, input_sha256=shotplan.input_sha256(paths["input"]),
-                                  timing_sha256=timing_sha)
+                                  timing_sha256=timing_sha, wan_limit=limit, allow_wan_over=args.allow_wan_over,
+                                  reason=args.reason)
         except ValueError as e:
             raise Stop(f"not approved: {e}", f"Fix {paths['input']} and rerun plan-shots without --approve")
     shotplan.write(film_dir, sp)
-    found = shotplan.check(sp)
+    over = (sp.get("approved") or {}).get("wan_over")
+    found = shotplan.check(sp, wan_limit=over["allowed"] if over else limit)
     for code, msg in found:
         print(f"{code}: {msg}")
     hard = [c for c, _ in found if not c.endswith("?")]
+    try:
+        usd = f"about US${_scene_usd(sp, rates):.2f} for this scene (Modal estimate, each job priced alone)" if rates else None
+        usd = usd or "cost not estimated (no rates.json: pass --rates or name it in orchestrate.json)"
+    except ValueError as e:
+        usd = f"cost not estimated ({e})"
     print(f"Wrote {paths['plan']} and {paths['av']}: {len(sp['shots'])} shots, {sp['seconds']:.1f} s, "
-          f"{sp['compute']['wan_clips']} Wan clip(s), about {sp['compute']['cu']} CU (planning estimate)"
-          + (f"; approved by {sp['approved']['by']} with {sp['approved']['reviewer']}." if args.approve else
-             ("; hard rules fail, fix the input." if hard else "; rules R1-R3 pass, ready for approval.")))
+          f"{len(shotplan.wan_shots(sp))} Wan shot(s) (limit {limit}, {limit_from}), "
+          f"{sp['compute']['wan_clips']} Wan clip(s), about {sp['compute']['cu']} CU (planning estimate), {usd}"
+          + (f"; approved by {sp['approved']['by']} with {sp['approved']['reviewer']}"
+             + (f" (Wan limit overridden: {over['reason']})" if over else "") + "." if args.approve else
+             ("; hard rules fail, fix the input." if hard else "; rules R1-R3 and R12 pass, ready for approval.")))
     return 1 if hard else 0
 
 
@@ -9269,6 +9347,11 @@ def _parser():
     s.add_argument("--approve", action="store_true", help="record the approval; needs --by and --reviewer")
     s.add_argument("--by")
     s.add_argument("--reviewer")
+    s.add_argument("--rates", help="rates.json for the Wan limit (film_max_wan_shots_per_scene) and the US$ estimate "
+                                   "(default: the one orchestrate.json names)")
+    s.add_argument("--allow-wan-over", type=int, metavar="N",
+                   help="owner override of R12: approve a plan with up to N Wan shots; needs --approve, --by and --reason")
+    s.add_argument("--reason", help="with --allow-wan-over: why the owner allows it (recorded in the approval)")
     s = add("review", help="record the owner's verdict on one scene film (bound to its sha256); only on the owner's "
                            "stated verdict")
     s.add_argument("--film", type=int, required=True)

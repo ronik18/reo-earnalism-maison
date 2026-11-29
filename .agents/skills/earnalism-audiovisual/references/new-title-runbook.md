@@ -31,11 +31,18 @@ is 1-4 (default 2; `--parallel` overrides it): at most that many of the title's 
 `"modal": true` (or for a title root outside `production/audiovisual/` of the checkout) every compute job goes to the
 Colab batch. Missing film fields make the scene film the operator's step.
 
+The cheap-film limit (R12, owner, 29 Nov 2026): a scene may plan at most `max_wan_shots_per_scene` shots with
+`motion: "wan"`; the title's own `R/orchestrate.json` value wins, else `rates.json` `film_max_wan_shots_per_scene`,
+else 1. Everything else is a slow glide over a still (cut to a new shot at least every 6 s, so R1-R3 hold). `plan-shots`
+refuses a plan over the limit, naming the shots and the limit, and prints the scene's estimated US$ beside the rule
+codes. Only the owner may allow more, at approval: `plan-shots --approve --by <name> --reviewer <name> --allow-wan-over
+<N> --reason "<why>"` (recorded in the approval). Plans approved earlier are not re-judged.
+
 Its inputs are the operator's, by convention; it never writes creative input: `R/specs/<scene>.stills.json`,
 `R/specs/<scene>.film_clips.json` and `R/specs/<scene>.music.json` (each with `"scene"`), and
 `R/specs/<scene>.cue.json` `{"tonic": "D", "fx": "specs/<scene>.fx.json"}` (the fx path relative to R).
 
-What it runs, only these commands: `scene-timing`; `plan-shots` without `--approve` (prints R1-R3); `job <kind> --spec
+What it runs, only these commands: `scene-timing`; `plan-shots` without `--approve` (prints R1-R3, R12 and the scene's estimated US$); `job <kind> --spec
 specs/<scene>.<kind>.json --job-id <slug>-<kind>-<scene>` (film_clips: `<slug>-film-clips-<scene>`; job ids are
 unique across the shared ledger, so the title slug is in them; a first attempt, so a used id is held for the owner,
 never `-rN`; ids already on the ledger are never renamed, and a scene whose kind already has an id of the older
@@ -71,7 +78,7 @@ the owner decides otherwise), because orchestrate then no longer yields that ste
 | 1 | Cleared text from Maison | server: `python manage.py export_audiovisual_source <slug> --out src.json`, then `python3 -m eav.cli init src.json --root R --slug S` | none cleared, no work (`init` refuses) | 0 |
 | 2 | Scenes | `python3 -m eav.cli plan --root R` | none | 0 |
 | 3 | Narration, per scene | `python3 -m eav.cli split-passages --root R --out O film-01`, then `python3 -m eav.cli import-take --root R --scripts S --audio A ...` (ElevenLabs credits, not CU) | owner picks the voice; 3 failed takes of a passage go to the owner | 0 CU |
-| 4 | Scene timing and paper edit | `python3 -m eav.cli scene-timing --root R --film film-01 --scene <id>`, then `python3 -m eav.cli plan-shots --root R --film film-01 --scene <id>` | `plan-shots --approve --by --reviewer`: Claude plus an independent reviewer, before any generation | 0 |
+| 4 | Scene timing and paper edit | `python3 -m eav.cli scene-timing --root R --film film-01 --scene <id>`, then `python3 -m eav.cli plan-shots --root R --film film-01 --scene <id>` | `plan-shots --approve --by --reviewer`: Claude plus an independent reviewer, before any generation; over the Wan limit (R12) only with the owner's `--allow-wan-over N --reason` | 0 |
 | 5 | Period check of the world bible | `python3 -m eav.cli lookbook-check --root R` (exit 1 on a period-wrong term; fix the bible first) | a held term needs the owner's reason in `picks/gate-overrides.json` | 0 |
 | 6 | Stills (3 candidates per shot) | `python3 -m eav.cli job stills --root R --rates rates.json --film 1 --spec stills.json` -> Colab -> `python3 -m eav.cli import` -> `python3 -m eav.cli pick` | owner runs Colab (`RUN = True`); a reviewer checks every candidate at full size | **reserved at `job stills`** (A100 jobs carry an L4 fallback and reserve the dearer run) |
 | 7 | Picks into the scene | `python3 -m eav.cli adopt --root R --spec adopt.json --scene <id>` | the owner's picks | 0 |

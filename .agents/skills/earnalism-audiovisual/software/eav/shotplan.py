@@ -27,7 +27,9 @@ Shots tile the beats in order; a cut
 falls in the middle of the pause between two beats, the first shot starts at 0 and the last ends
 where the narration ends.
 
-Rule codes returned by `validate`: R1, R2, R3 (hard) and R11 (only with for_job=True). R7 and R8 are
+Rule codes returned by `validate`: R1, R2, R3 (hard), R12 (hard, only when `check`/`validate` is given a wan_limit:
+the cheap-film limit on `motion: "wan"` shots per scene; plan-shots always passes it, `require_approved` never does, so
+an approved plan is not re-judged) and R11 (only with for_job=True). R7 and R8 are
 soft: they are returned as "R7?" / "R8?" (a trailing question mark means "the reviewer must look at
 this", never a refusal): R7? when the scene input has no `fidelity` note (the reviewer's statement that
 no frame contradicts this or the neighbouring scenes' text), R8? when it declares no `motifs`.
@@ -47,6 +49,8 @@ CAPTION_POSITIONS = ("bottom", "top")   # film.CAP_POSITIONS: where a shot's bur
 GAP_S = 6.0          # R1/R2: never more than 6 s of narration per shot-or-beat
 SHOT_MAX_S = 8.0     # R2: longest shot without a Wan beat
 SHOT_HARD_S = 12.0   # R2: longest shot at all
+WAN_LIMIT_DEFAULT = 1   # R12 (owner, 29 Nov 2026, "C plus B"): Wan clips for key beats only; the rest glides over stills
+WAN_LIMIT_KEY, WAN_LIMIT_RATES_KEY = "max_wan_shots_per_scene", "film_max_wan_shots_per_scene"
 PEAK_LO, PEAK_HI, PEAK_MIN_S = 0.70, 0.85, 4.0
 # Planning estimate only (spec 2026-11-27 compute: about 0.6 CU per 1280x704 Wan clip on an L4, scaled by
 # pixel count for 896x512). The job's own forecast is still derived from the measured rates.json at build.
@@ -269,8 +273,31 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
     return sp
 
 
-def check(sp: dict, for_job: bool = False) -> list:
-    """[(code, message)] for every violated rule; codes ending in '?' are soft warnings."""
+def wan_shots(sp: dict) -> list:
+    """The shot numbers whose motion is wan, in order."""
+    return [s["n"] for s in sorted(sp.get("shots") or [], key=lambda s: s["n"]) if s.get("motion") == "wan"]
+
+
+def _int_setting(value, name: str, where: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise ValueError(f"{where} {name} must be a whole number of Wan shots, 0 or more, not {value!r}")
+    return value
+
+
+def wan_limit(title_config: dict, rates: dict) -> tuple:
+    """(limit, where it came from): the title's own orchestrate.json max_wan_shots_per_scene, else rates.json
+    film_max_wan_shots_per_scene, else WAN_LIMIT_DEFAULT. A value that is not a whole number >= 0 is a ValueError."""
+    if WAN_LIMIT_KEY in (title_config or {}):
+        return _int_setting(title_config[WAN_LIMIT_KEY], WAN_LIMIT_KEY, "orchestrate.json"), f"orchestrate.json {WAN_LIMIT_KEY}"
+    if WAN_LIMIT_RATES_KEY in (rates or {}):
+        return (_int_setting(rates[WAN_LIMIT_RATES_KEY], WAN_LIMIT_RATES_KEY, "rates.json"),
+                f"rates.json {WAN_LIMIT_RATES_KEY}")
+    return WAN_LIMIT_DEFAULT, "the default"
+
+
+def check(sp: dict, for_job: bool = False, wan_limit: int = None) -> list:
+    """[(code, message)] for every violated rule; codes ending in '?' are soft warnings. `wan_limit` (plan-shots passes
+    it; a job never does, so an approved plan is not re-judged) adds R12: at most that many `motion: "wan"` shots."""
     out, shots = [], sorted(sp.get("shots") or [], key=lambda s: s["start"])
     secs = max([s["end"] for s in shots] + [sp.get("seconds") or 0.0])
     # R1: never more than 6 s with neither a new shot nor a Wan beat
@@ -316,6 +343,12 @@ def check(sp: dict, for_job: bool = False) -> list:
             out.append(("R3", f"peak shot {ps['n']} is {ps['end'] - ps['start']:.1f} s, under {PEAK_MIN_S:g}"))
         if not [p for p in ps.get("plants") or [] if p in by_n and p < ps["n"]]:
             out.append(("R3", f"peak shot {ps['n']} has no planted earlier shot (plants: [shot numbers])"))
+    # R12: the cheap-film limit, the owner's 29 Nov decision: Wan only for a scene's key beat(s), glides for the rest
+    wans = wan_shots(sp)
+    if wan_limit is not None and len(wans) > wan_limit:
+        out.append(("R12", f"{len(wans)} wan shots (shots {', '.join(map(str, wans))}) exceed the film limit of {wan_limit} "
+                           f"per scene; keep Wan for the key beat and make the other shots glide or static "
+                           f"(cut to a new shot at least every {GAP_S:g} s so R1-R3 still hold)"))
     # soft: R7 needs the reviewer's fidelity note, R8 needs a declared motif
     if not (sp.get("fidelity") or "").strip():
         out.append(("R7?", "no fidelity note: the reviewer checks every frame against this and the neighbouring scenes' text"))
@@ -326,10 +359,11 @@ def check(sp: dict, for_job: bool = False) -> list:
     return out
 
 
-def validate(shotplan: dict, for_job: bool = False) -> list:
-    """The violated rule codes, each once, in rule order. 'R7?'/'R8?' are soft warnings; R11 only with for_job=True."""
+def validate(shotplan: dict, for_job: bool = False, wan_limit: int = None) -> list:
+    """The violated rule codes, each once, in rule order. 'R7?'/'R8?' are soft warnings; R11 only with for_job=True;
+    R12 only with a wan_limit."""
     seen = []
-    for code, _ in check(shotplan, for_job):
+    for code, _ in check(shotplan, for_job, wan_limit):
         if code not in seen:
             seen.append(code)
     return sorted(seen, key=lambda c: int(c.strip("R?")))
@@ -346,17 +380,29 @@ def input_sha256(path) -> str:
 
 
 def approve(sp: dict, by: str, reviewer: str, at: str = None, input_sha256: str = None,
-            timing_sha256: str = None) -> dict:
+            timing_sha256: str = None, wan_limit: int = None, allow_wan_over: int = None, reason: str = None) -> dict:
     """A copy of the plan carrying {approved: {by, at, reviewer, input_sha256}}. Refused when the two are the same
-    person (owner decision 3: Claude plus an independent reviewer) or when a hard rule is violated."""
+    person (owner decision 3: Claude plus an independent reviewer) or when a hard rule is violated. With a wan_limit
+    (R12) a plan over it is refused unless the owner's override names the most Wan shots allowed (`allow_wan_over`, at
+    least the plan's count) and a `reason`; both are recorded in the approval as wan_over."""
     if not by.strip() or not reviewer.strip() or by.strip().lower() == reviewer.strip().lower():
         raise ValueError("approval needs two names: --by and an independent --reviewer who is not the same")
-    hard = [f"{c}: {m}" for c, m in check(sp) if not c.endswith("?")]
+    count, over = len(wan_shots(sp)), wan_limit is not None and len(wan_shots(sp)) > wan_limit
+    if over and allow_wan_over is not None and not (reason or "").strip():
+        raise ValueError(f"R12: --allow-wan-over {allow_wan_over} is the owner's override of the film limit of {wan_limit} "
+                         "Wan shots per scene and needs --reason (why the owner allows it)")
+    hard = [f"{c}: {m}" for c, m in check(sp, wan_limit=allow_wan_over if over and allow_wan_over is not None else wan_limit)
+            if not c.endswith("?")]
     if hard:
-        raise ValueError("the plan violates " + "; ".join(hard))
-    return {**sp, "approved": {"by": by.strip(), "at": at or datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                               "reviewer": reviewer.strip(), **({"input_sha256": input_sha256} if input_sha256 else {}),
-                               **({"timing_sha256": timing_sha256} if timing_sha256 else {})}}
+        raise ValueError("the plan violates " + "; ".join(hard)
+                         + ("; only the owner may allow more: --allow-wan-over <N> with --by and --reason" if over else ""))
+    approved = {"by": by.strip(), "at": at or datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "reviewer": reviewer.strip(), **({"input_sha256": input_sha256} if input_sha256 else {}),
+                **({"timing_sha256": timing_sha256} if timing_sha256 else {})}
+    if over:
+        approved["wan_over"] = {"limit": wan_limit, "allowed": allow_wan_over, "wan_shots": count, "by": by.strip(),
+                                "reason": reason.strip()}
+    return {**sp, "approved": approved}
 
 
 def _cell(text: str) -> str:
@@ -389,6 +435,10 @@ def av_markdown(shotplan: dict) -> str:
         lines.append(f"| {s['n']} {s['start']:.2f}-{s['end']:.2f} | {_cell('<br>'.join(audio))} | {_cell('<br>'.join(vis))} |")
     appr = sp.get("approved")
     lines += ["", f"Approved by {appr['by']} with {appr['reviewer']} at {appr['at']}." if appr else "NOT APPROVED."]
+    if appr and appr.get("wan_over"):
+        w = appr["wan_over"]
+        lines.append(f"Owner override of the Wan limit ({w['wan_shots']} wan shots over a limit of {w['limit']}, up to "
+                     f"{w['allowed']} allowed), recorded by {w['by']}: {w['reason']}")
     return "\n".join(lines) + "\n"
 
 
