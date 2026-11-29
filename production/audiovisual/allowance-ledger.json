@@ -1244,14 +1244,16 @@
     "title": "pratihingsa",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "89d6ff7e-42c5-491c-8c05-0a08bc8827d6",
     "root": "pratihingsa",
     "reserved_units": 0.6371983888888889,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-28T19:24:08+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.277366,
+    "cu_equivalent": 2.77
   },
   {
     "job_id": "narration-35c43644-u1",
