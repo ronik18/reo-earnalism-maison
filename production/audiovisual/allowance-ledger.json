@@ -962,14 +962,16 @@
     "title": "madhyabartini",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "f415e7a7-1a83-4f43-ac23-56bd605c5a2e",
     "root": "madhyabartini",
     "reserved_units": 1.9381192777777771,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-28T12:40:30+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.438875,
+    "cu_equivalent": 4.39
   },
   {
     "job_id": "narration-f382d0a6-c2of2",
