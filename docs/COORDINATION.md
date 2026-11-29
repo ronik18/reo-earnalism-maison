@@ -60,3 +60,12 @@ Step 3 has landed on this lane; Modal requests still go only through the integra
 ## Adults only and six regions
 
 Owner confirmed on 29 Nov in the integration session: "Yes, merge it after #85". PR #86 stays open. The integration line merges it into main after #85, or takes its commits into wonderful-bardeen, and sets `MAISON_SERVICE_TERRITORIES` before that deploy.
+
+## Film budget (owner, 29 Nov 2026: "Go with C plus B")
+
+- **C: cheaper films.** Films are mostly slow camera glides over stills, with only a few animated (Wan) clips for key
+  beats. Target cost is about US$1–2 a scene, or about US$20–40 a film.
+- **B: Modal plus free Colab.** Modal is used within its caps: US$42.50 a month shared, and US$6 a title. Everything
+  beyond those caps is finished on Colab's free monthly allowance, through one batched Codex prompt at a time. `eav
+  orchestrate` routes jobs this way.
+- **Owner gates are unchanged.** No title goes over its US$6 Modal cap without the owner's approval.
