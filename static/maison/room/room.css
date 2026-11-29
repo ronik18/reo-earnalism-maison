@@ -314,10 +314,10 @@ body.room.theme-true_black{--surface:#121012;--raised:#1E1A1E;background:#000}
 
 /* paper cards */
 .room-page .book-row,.room-page .content-card,.room-page .notice,.room-page .choice-card,.room-page .auth-panel,.room-page .onboarding-panel,
-.room-page .ornamental-panel,.room-page .status-panel,.room-page .member-home,.room-page .free-pass-card,.room-page .pass-reference,.room-page .empty-state,
+.room-page .ornamental-panel,.room-page .status-panel,.room-page .member-home,.room-page .free-pass-card,.room-page .pass-reference,.room-page .offer-card,.room-page .empty-state,
 .room-page .player-panel,.room-page .media-unavailable{background:var(--paper),var(--surface);border:1px solid rgba(184,145,63,.28);border-radius:8px;box-shadow:var(--card-shadow)}
-.theme-dark .room-page :is(.book-row,.content-card,.notice,.choice-card,.auth-panel,.onboarding-panel,.ornamental-panel,.status-panel,.member-home,.free-pass-card,.pass-reference,.empty-state,.player-panel,.media-unavailable),
-.theme-true_black .room-page :is(.book-row,.content-card,.notice,.choice-card,.auth-panel,.onboarding-panel,.ornamental-panel,.status-panel,.member-home,.free-pass-card,.pass-reference,.empty-state,.player-panel,.media-unavailable){background:var(--surface);box-shadow:none}
+.theme-dark .room-page :is(.book-row,.content-card,.notice,.choice-card,.auth-panel,.onboarding-panel,.ornamental-panel,.status-panel,.member-home,.free-pass-card,.pass-reference,.offer-card,.empty-state,.player-panel,.media-unavailable),
+.theme-true_black .room-page :is(.book-row,.content-card,.notice,.choice-card,.auth-panel,.onboarding-panel,.ornamental-panel,.status-panel,.member-home,.free-pass-card,.pass-reference,.offer-card,.empty-state,.player-panel,.media-unavailable){background:var(--surface);box-shadow:none}
 .room-page .empty-state{padding:32px}
 .room-page .auth-panel,.room-page .onboarding-panel,.room-page .ornamental-panel,.room-page .status-panel{padding:40px;max-width:760px}
 .room-page .auth-panel::after,.room-page .onboarding-panel::after,.room-page .ornamental-panel::after{display:none}
@@ -398,3 +398,6 @@ body.room-focused{background:var(--paper),#1A0E12;--surface:#2A1820;--raised:#35
 .room .room-logo-mini:focus-visible{outline:0}
 .room .room-logo-mini:focus-visible::before{border-radius:3px}
 .room .room-logo-mini:focus-visible::after{outline:3px solid var(--wine);outline-offset:3px;border-radius:3px}
+/* Pass offers (commerce island) and the residence question: the paper card of the neighbouring .pass-reference. */
+.room-page .offer-card{min-width:0;margin:16px 0;padding:22px}.offer-card h2{font-size:24px;margin:0 0 12px}.offer-card .offer-price{font-size:22px;margin:0 0 14px}.offer-card button{margin:0}.residence-form legend h2{margin:0;font-size:clamp(26px,4vw,32px)}
+@media(max-width:480px){.room-page .offer-card{padding:20px}.offer-card button{width:100%}}

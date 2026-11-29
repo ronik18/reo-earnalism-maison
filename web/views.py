@@ -15,6 +15,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
 
 from billing.founding import founding_plans_open, founding_prices
+from core.api import DomainError
 from .i18n import catalogue, text
 
 
@@ -556,17 +557,125 @@ PASS_ANCHORS = [
 
 
 def _rupees(minor):
-    """INR minor units as shown in the founding wording: 9900 -> 99, 12950 -> 129.50."""
+    """Minor units as shown in the Pass wording (INR, USD, GBP): 9900 -> 99, 12950 -> 129.50, 399 -> 3.99."""
     return f"{minor // 100}" if minor % 100 == 0 else f"{minor // 100}.{minor % 100:02d}"
+
+
+def _market_plans(market):
+    """{unit: BillingPlan or None} of the latest offer versions a market sells (India: the founding plans)."""
+    from billing.founding import latest_founding_plans
+    from billing.market_pass import latest_market_plans
+    return latest_founding_plans() if market == "IN" else latest_market_plans(market)
+
+
+def _plans_open_for_qualifier(user, plans):
+    """Free access on: the market's latest plans are switched on test-only offers this member may buy (the one purchase
+    gate, billing.gates.is_sandbox_qualifier: the owner's staff account in test/sandbox mode only)."""
+    from billing.gates import is_sandbox_qualifier
+    from django.utils import timezone
+    now = timezone.now()
+    return all(p is not None and p.merchant_approved_at is not None and p.offer.approved and p.offer.active
+               and (p.offer.expires_at is None or p.offer.expires_at > now) and is_sandbox_qualifier(user, p.offer)
+               for p in plans.values())
+
+
+def _market_price_minor(user, market, plans):
+    """{unit: price_minor} the member would pay. India: `founding.offer_for`, so a returning founding member sees the
+    price-locked version they keep (spec 3.3); US/GB: the latest offers (`market_prices`)."""
+    from billing.founding import offer_for
+    from billing.market_pass import market_prices
+    if market != "IN":
+        return market_prices(market)
+    if getattr(user, "is_authenticated", False):
+        try:
+            offers = {unit: offer_for(user, unit) for unit in plans}
+        except DomainError:
+            return None
+        return {unit: o.price_minor for unit, o in offers.items()} if all(o.currency == "INR" for o in offers.values()) else None
+    return founding_prices()
+
+
+def _listed_qualifier(user):
+    """Free access on: the owner's staff account listed in MAISON_SANDBOX_QUALIFIERS (owner answer O3). It may declare
+    a residence and, once a test-only offer is switched on for a run, see that market's Pass; everyone else keeps the
+    free page. Buying still passes the one purchase gate per offer."""
+    if not getattr(django_settings, "FREE_ACCESS_ENABLED", False) or not getattr(user, "is_authenticated", False):
+        return False
+    if not (user.is_active and user.is_staff and getattr(user, "is_verified", False)):
+        return False
+    email = (getattr(user, "email", "") or "").strip().casefold()
+    return bool(email) and email in getattr(django_settings, "MAISON_SANDBOX_QUALIFIERS", frozenset())
+
+
+def pass_market(request):
+    """The Pass page's market context (spec section 8; Task 9 interfaces).
+
+    market_state: 'free' (free access on: today's free page), 'declare' (no residence yet and the edge country is a
+    paid market), 'edge_mismatch' (residence differs from the trusted edge country: no price), 'no_paid_plan' (no paid
+    plan in that country), 'open' (prices shown: the plans can be bought now) or 'closed'. While free access is on,
+    only a listed sandbox qualifier sees anything but 'free'. A signed-out visitor is shown the paid market of the
+    edge country, as before; buying still needs a declared residence (checkout re-checks it).
+    """
+    from billing.markets import MARKETS
+    from billing.market_pass import market_plans_open
+    user = request.user
+    edge = trusted_territory(request)
+    free = getattr(django_settings, "FREE_ACCESS_ENABLED", False)
+    qualifier = _listed_qualifier(user)
+    paid = [code for code in ("IN", "US", "GB") if code in django_settings.MAISON_PAID_MARKETS
+            and code in django_settings.MAISON_SERVICE_TERRITORIES and code in MARKETS]
+    result = {"market": None, "market_state": "free", "market_prices": None, "qualifier": qualifier, "residence": None,
+              "residence_options": [{"code": code, "key": f"residence_option_{code}"} for code in paid], "subscription_running": False}
+    if free and not qualifier:
+        return result
+    market, state = None, "no_paid_plan"
+    if getattr(user, "is_authenticated", False):
+        from accounts.models import BillingResidence
+        residence = result["residence"] = BillingResidence.objects.filter(user_id=user.pk).first()
+        if residence is None:
+            state = "declare" if edge in paid else "no_paid_plan"
+        elif residence.country != edge:
+            state = "edge_mismatch"
+        elif residence.country in paid:
+            market = residence.country
+    elif edge in paid:
+        market = edge
+    if market is not None:
+        plans = _market_plans(market)
+        if free:
+            state = "open" if _plans_open_for_qualifier(user, plans) else "free"
+        else:
+            state = "open" if (founding_plans_open() if market == "IN" else market_plans_open(market)) else "closed"
+        if state == "open":
+            minor = _market_price_minor(user, market, plans)
+            if minor and set(minor) == {"month", "year"}:
+                result["market_prices"] = {unit: _rupees(value) for unit, value in minor.items()}
+            else:
+                state = "closed"
+        if market != "IN" and getattr(user, "is_authenticated", False):
+            # One Pass subscription at a time (checkout refuses a second): say so instead of offering one.
+            from billing.paddle_lifecycle import RUNNING
+            from billing.subscription_models import Subscription
+            result["subscription_running"] = Subscription.objects.filter(user_id=user.pk, provider="paddle", status__in=RUNNING).exists()
+    result.update(market=market, market_state=state)
+    return result
 
 
 @require_GET
 @domain_view
 def pass_page(request, locale):
     destination = safe_return(request.GET.get("return_to"),locale) if request.GET.get("return_to") else reverse("web:explore",args=[locale])
-    prices = founding_prices() if founding_plans_open() else None
-    founding = {unit: _rupees(minor) for unit, minor in prices.items()} if prices else None
-    return page(request, locale, "web/pass.html", active_nav="pass", free_return_path=destination, founding_open=founding is not None, founding_prices=founding, anchors=PASS_ANCHORS, commerce_bootstrap={"return_path":safe_return(request.GET.get("return_to"),locale)})
+    context = pass_market(request)
+    residence = context.pop("residence")
+    from accounts.residence import current_notice_version
+    bootstrap = {"return_path": safe_return(request.GET.get("return_to"), locale), "market": context["market"],
+                 "market_state": context["market_state"], "free_access": context["market_state"] == "free",
+                 "subscription_running": context["subscription_running"],
+                 "residence_version": residence.version if residence else 0, "notice_version": current_notice_version()}
+    india = context["market"] == "IN" and context["market_state"] == "open"
+    return page(request, locale, "web/pass.html", active_nav="pass", free_return_path=destination, **context,
+                founding_open=india, founding_prices=context["market_prices"] if india else None, anchors=PASS_ANCHORS,
+                commerce_bootstrap=bootstrap)
 
 
 @require_GET
@@ -917,7 +1026,10 @@ def checkout(request,locale,order_id):
     order=Order.objects.filter(pk=order_id,user=request.user).first()
     if not order:
         raise Http404
-    return page(request,locale,"web/checkout.html",active_nav="pass",commerce_bootstrap={"order_id":str(order_id),"return_path":safe_return(order.return_path,locale),"free_access":getattr(django_settings,"FREE_ACCESS_ENABLED",False)})
+    from billing.gates import is_sandbox_qualifier
+    # Free access on: only the sandbox qualifier's own test-only order keeps its payment step (the one purchase gate).
+    free=getattr(django_settings,"FREE_ACCESS_ENABLED",False) and not is_sandbox_qualifier(request.user,order.offer)
+    return page(request,locale,"web/checkout.html",active_nav="pass",free_access=free,commerce_bootstrap={"order_id":str(order_id),"return_path":safe_return(order.return_path,locale),"free_access":free})
 
 
 @require_GET

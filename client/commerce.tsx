@@ -9,6 +9,8 @@ import {
   checkoutReturnPath,
   type Money,
   type Checkout,
+  type PaddleCheckout,
+  type RazorpayCheckout,
 } from "./commerce-state";
 interface Offer {
   offer_id: string;
@@ -18,6 +20,7 @@ interface Offer {
   price: Money | null;
   terms_version: string;
   terms_summary: string;
+  auto_renews?: boolean;
 }
 interface Order {
   order_id: string;
@@ -33,6 +36,14 @@ interface Callback {
   razorpay_payment_id: string;
   razorpay_signature: string;
 }
+interface PaddleEvent {
+  name?: string;
+}
+interface PaddleJS {
+  Environment: { set: (environment: "sandbox") => void };
+  Initialize: (options: { token: string; eventCallback: (event: PaddleEvent) => void }) => void;
+  Checkout: { open: (options: { transactionId: string; settings: Record<string, string> }) => void };
+}
 interface Widget {
   open: () => void;
   on: (event: string, callback: () => void) => void;
@@ -40,37 +51,82 @@ interface Widget {
 declare global {
   interface Window {
     Razorpay?: new (options: Record<string, unknown>) => Widget;
+    Paddle?: PaddleJS;
   }
 }
-let sdk: Promise<void> | undefined;
-function loadSDK() {
-  return (sdk ??= new Promise<void>((resolve, reject) => {
-    if (window.Razorpay) {
+const sdks = new Map<string, Promise<void>>();
+/** Loads one provider script once (Razorpay for India, Paddle.js for US/GB) and only when its order needs it. */
+function loadScript(src: string, ready: () => boolean) {
+  let pending = sdks.get(src);
+  if (pending) return pending;
+  pending = new Promise<void>((resolve, reject) => {
+    if (ready()) {
       resolve();
       return;
     }
     const script = document.createElement("script");
-    script.src = "https://checkout.razorpay.com/v1/checkout.js";
-    const timeout = setTimeout(() => {
+    script.src = src;
+    const fail = () => {
+      clearTimeout(timeout);
       script.remove();
-      sdk = undefined;
+      sdks.delete(src);
       reject(new Error("checkout_unavailable"));
-    }, 15000);
+    };
+    const timeout = setTimeout(fail, 15000);
     script.onload = () => {
       clearTimeout(timeout);
-      resolve();
+      if (ready()) resolve();
+      else fail();
     };
-    script.onerror = () => {
-      clearTimeout(timeout);
-      script.remove();
-      sdk = undefined;
-      reject(new Error("checkout_unavailable"));
-    };
+    script.onerror = fail;
     document.head.append(script);
-  }));
+  });
+  sdks.set(src, pending);
+  return pending;
+}
+const loadSDK = () => loadScript("https://checkout.razorpay.com/v1/checkout.js", () => !!window.Razorpay);
+// Paddle.js v2 (https://developer.paddle.com/paddle-js/include-paddlejs). Initialize runs once per page; the current
+// order's handler is swapped in through `paddleEvents`.
+let paddleEvents: (event: PaddleEvent) => void = () => {};
+let paddleToken = "";
+async function openPaddle(checkout: PaddleCheckout, onEvent: (event: PaddleEvent) => void) {
+  await loadScript("https://cdn.paddle.com/paddle/v2/paddle.js", () => !!window.Paddle);
+  const paddle = window.Paddle!;
+  paddleEvents = onEvent;
+  if (!paddleToken) {
+    if (checkout.environment === "sandbox") paddle.Environment.set("sandbox");
+    paddle.Initialize({ token: checkout.client_token, eventCallback: (event) => paddleEvents(event) });
+    paddleToken = checkout.client_token;
+  } else if (paddleToken !== checkout.client_token) throw new Error("checkout_unavailable");
+  paddle.Checkout.open({ transactionId: checkout.transaction_id, settings: { displayMode: "overlay", locale: "en" } });
+}
+/** Billing residence (spec 3.1): an explicit choice, nothing pre-selected; the server checks it against the edge country. */
+function residenceForm(version: number, notice: string) {
+  const form = document.getElementById("residence-form");
+  const status = document.getElementById("residence-status");
+  if (!(form instanceof HTMLFormElement) || !status || form.dataset.enhanced) return;
+  form.dataset.enhanced = "true";
+  const button = form.querySelector("button[type=submit]");
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const country = new FormData(form).get("country");
+    if (typeof country !== "string" || !/^[A-Z]{2}$/.test(country)) {
+      status.textContent = t("residence_choose");
+      form.querySelector<HTMLInputElement>("input[name=country]")?.focus();
+      return;
+    }
+    if (button instanceof HTMLButtonElement) button.disabled = true;
+    status.textContent = "";
+    void api("/me/billing-residence", { method: "PUT", version, body: { country, notice_version: notice } })
+      .then(() => window.location.reload())
+      .catch((error) => {
+        status.textContent = errorText(error);
+        if (button instanceof HTMLButtonElement) button.disabled = false;
+      });
+  });
 }
 function Commerce() {
-  const bootstrap = readBootstrap<{order_id?: string; return_path?: string; free_access?: boolean}>("commerce-bootstrap");
+  const bootstrap = readBootstrap<{order_id?: string; return_path?: string; free_access?: boolean; market_state?: string; subscription_running?: boolean}>("commerce-bootstrap");
   const checkoutPage = !!bootstrap.order_id;
   const freeAccess = bootstrap.free_access === true;
   const [online, setOnline] = useState(navigator.onLine);
@@ -78,7 +134,11 @@ function Commerce() {
   const [offers, setOffers] = useState<Offer[] | undefined>(),
     [status, setStatus] = useState(""),
     [order, setOrder] = useState<Order>(),
-    [busy, setBusy] = useState(false);
+    [busy, setBusy] = useState(false),
+    [pollEpoch, setPollEpoch] = useState(0);
+  // Offers are listed only where the page shows a market (open, or closed with its notice); never beside the
+  // residence question, a mismatch or a country without a paid plan.
+  const listOffers = (!bootstrap.market_state || ["open", "closed"].includes(bootstrap.market_state)) && bootstrap.subscription_running !== true;
   const pendingOrderKey =
     "maison.checkout.order:" + (document.body.dataset.memberId || "guest");
   const keys = useRef(new Map<string, string>()),
@@ -114,7 +174,7 @@ function Commerce() {
       }
     } catch {}
 
-    if (authenticated && !checkoutPage && !freeAccess) api<{ items: Offer[] }>("/commerce/offers")
+    if (authenticated && !checkoutPage && !freeAccess && listOffers) api<{ items: Offer[] }>("/commerce/offers")
       .then((data) => {
         if (active.current) setOffers(data.items);
       })
@@ -152,7 +212,7 @@ function Commerce() {
       cancelled = true;
       clearInterval(timer);
     };
-  }, [order?.order_id, order?.status, order?.fulfillment_status]);
+  }, [order?.order_id, order?.status, order?.fulfillment_status, pollEpoch]);
   async function create(offer: Offer) {
     if (freeAccess) return;
     setBusy(true);
@@ -195,46 +255,69 @@ function Commerce() {
     if (freeAccess || !online || !order || !validCheckout(order.checkout, order.amount)) return;
     setBusy(true);
     try {
-      await loadSDK();
-      const checkout = order.checkout;
-      const widget = new window.Razorpay!({
-        key: checkout.public_key_id,
-        order_id: checkout.provider_order_id,
-        amount: checkout.amount.amount_minor,
-        currency: checkout.amount.currency,
-        name: checkout.name,
-        description: checkout.description,
-        handler: (callback: Callback) => {
-          void api<Order>(`/commerce/orders/${order.order_id}/verify`, {
-            method: "POST",
-            key: crypto.randomUUID(),
-            body: callback,
-          })
-            .then((result) => {
-              if (active.current) {
-                setOrder(result);
-                setStatus(
-                  accessGranted(result)
-                    ? t("payment_confirmed")
-                    : t(orderStatusKey(result)),
-                );
-              }
-            })
-            .catch((error) => setStatus(errorText(error)))
-            .finally(() => { if (active.current) setBusy(false); });
-        },
-        modal: {
-          ondismiss: () => {
-            if (active.current) {setStatus(t("payment_pending"));setBusy(false);}
-          },
-        },
-      });
-      widget.on("payment.failed", () => {if (active.current) {setStatus(t("payment_not_completed"));setBusy(false);}});
-      widget.open();
+      if (order.checkout.provider === "paddle") await payPaddle(order, order.checkout);
+      else await payRazorpay(order, order.checkout);
     } catch (error) {
       setStatus(errorText(error));
       setBusy(false);
     }
+  }
+  async function payPaddle(current: Order, checkout: PaddleCheckout) {
+    let completed = false;
+    await openPaddle(checkout, (event) => {
+      if (!active.current) return;
+      if (event.name === "checkout.completed" && !completed) {
+        completed = true;
+        setStatus(t("pass_payment_completed"));
+        // Only queues the server's own reading of the transaction (C6); access waits for that verification.
+        void api<Order>(`/commerce/orders/${current.order_id}/verify`, { method: "POST", key: crypto.randomUUID(), body: {} })
+          .then((result) => { if (active.current) setOrder(result); })
+          .catch((error) => { if (active.current) setStatus(errorText(error)); })
+          .finally(() => { if (active.current) { setBusy(false); setPollEpoch((n) => n + 1); } });
+      } else if (event.name === "checkout.closed" && !completed) {
+        setStatus(t("payment_pending"));
+        setBusy(false);
+      } else if (event.name === "checkout.payment.failed" || event.name === "checkout.error") {
+        setStatus(t("payment_not_completed"));
+      }
+    });
+  }
+  async function payRazorpay(current: Order, checkout: RazorpayCheckout) {
+    await loadSDK();
+    const widget = new window.Razorpay!({
+      key: checkout.public_key_id,
+      order_id: checkout.provider_order_id,
+      amount: checkout.amount.amount_minor,
+      currency: checkout.amount.currency,
+      name: checkout.name,
+      description: checkout.description,
+      handler: (callback: Callback) => {
+        void api<Order>(`/commerce/orders/${current.order_id}/verify`, {
+          method: "POST",
+          key: crypto.randomUUID(),
+          body: callback,
+        })
+          .then((result) => {
+            if (active.current) {
+              setOrder(result);
+              setStatus(
+                accessGranted(result)
+                  ? t("payment_confirmed")
+                  : t(orderStatusKey(result)),
+              );
+            }
+          })
+          .catch((error) => setStatus(errorText(error)))
+          .finally(() => { if (active.current) setBusy(false); });
+      },
+      modal: {
+        ondismiss: () => {
+          if (active.current) {setStatus(t("payment_pending"));setBusy(false);}
+        },
+      },
+    });
+    widget.on("payment.failed", () => {if (active.current) {setStatus(t("payment_not_completed"));setBusy(false);}});
+    widget.open();
   }
   return (
     <section aria-busy={busy}>
@@ -242,7 +325,7 @@ function Commerce() {
       {!online ? <p className="notice">{t("purchase_online_only")}</p> : null}
       {!authenticated ? <div className="empty-state"><h2>{t("pass_guest_title")}</h2><p>{t("pass_guest_help")}</p><a className="button" href={`/${locale}/sign-in/?return_to=${encodeURIComponent(`/${locale}/pass/`)}`}>{t("sign_in")}</a></div> : null}
       {checkoutPage && !order && !busy ? <div className="empty-state"><p>{t("order_unavailable")}</p><button onClick={() => window.location.reload()}>{t("retry")}</button><a href={`/${locale}/pass/`}>{t(freeAccess?"back_to_free_access":"choose_another_offer")}</a></div> : null}
-      {freeAccess || !authenticated || checkoutPage ? null : offers === undefined ? (
+      {freeAccess || !authenticated || checkoutPage || !listOffers ? null : offers === undefined ? (
         <p>{t("loading")}</p>
       ) : !offers.length ? (
         <p>{t("no_offer")}</p>
@@ -251,13 +334,15 @@ function Commerce() {
           <article className="offer-card" key={offer.offer_id}>
             <h2>{offer.name}</h2>
             <p>{offer.terms_summary}</p>
-            <p className="fine">{t("fixed_duration_notice")}</p>
+            <p className="fine">{t(offer.auto_renews ? "pass_renews" : "fixed_duration_notice")}</p>
             {offer.price ? (
-              <p>
+              <p className="offer-price">
                 {new Intl.NumberFormat(locale, {
                   style: "currency",
                   currency: offer.price.currency,
-                }).format(offer.price.amount_minor / 100)}
+                  currencyDisplay: "code",
+                  trailingZeroDisplay: "stripIfInteger",
+                } as Intl.NumberFormatOptions).format(offer.price.amount_minor / 100)}
               </p>
             ) : null}
             <button
@@ -306,6 +391,8 @@ function Commerce() {
   );
 }
 export function mount() {
+  const bootstrap = readBootstrap<{residence_version?: number; notice_version?: string}>("commerce-bootstrap");
+  if (typeof bootstrap.notice_version === "string") residenceForm(Number(bootstrap.residence_version) || 0, bootstrap.notice_version);
   mountIsland(document.getElementById("commerce-island"), () => <Commerce />);
 }
 mount();

@@ -8,3 +8,11 @@ export function approvedFinancialPDFURL(grant:FinancialPDFGrant,localPath:string
     return url.protocol==="https:"?url.href:undefined;
   } catch {return undefined;}
 }
+/** Paddle customer portal link (spec 4.6): opened in the same tab only when it is an https Paddle address. */
+export function paddlePortalURL(value:unknown):string|undefined {
+  if(typeof value!=="string"||value.length>2048)return;
+  try {
+    const url=new URL(value);
+    return url.protocol==="https:"&&!url.username&&!url.password&&(url.hostname==="paddle.com"||url.hostname.endsWith(".paddle.com"))?url.href:undefined;
+  } catch {return undefined;}
+}

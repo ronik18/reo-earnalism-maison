@@ -307,6 +307,30 @@ test("Checkout cannot claim access from a callback or mismatched descriptor", ()
   );
 });
 
+test("Paddle overlay checkout is accepted only with the order's own amount and a matching token", () => {
+  const amount = { amount_minor: 399, currency: "USD" };
+  const checkout = {
+    provider: "paddle",
+    environment: "sandbox",
+    client_token: "test_x",
+    transaction_id: "txn_01h04vsc0qhwtsbsxh3422wjs4",
+    amount: { amount_minor: 399, currency: "USD" },
+  } as const;
+  assert.equal(validCheckout(checkout, amount), true);
+  assert.equal(validCheckout({ ...checkout, amount: { amount_minor: 399, currency: "GBP" } }, amount), false);
+  assert.equal(validCheckout({ ...checkout, amount: { amount_minor: 349, currency: "USD" } }, amount), false);
+  const { amount: _omitted, ...withoutAmount } = checkout;
+  assert.equal(validCheckout(withoutAmount as never, amount), false);
+  assert.equal(validCheckout({ ...checkout, client_token: "live_x" }, amount), false);
+  assert.equal(validCheckout({ ...checkout, environment: "production", client_token: "live_x" }, amount), true);
+  assert.equal(validCheckout({ ...checkout, transaction_id: "txn_short" }, amount), false);
+  assert.equal(validCheckout({ ...checkout, provider: "other" } as never, amount), false);
+  const gbp = { amount_minor: 349, currency: "GBP" };
+  assert.equal(validCheckout({ ...checkout, amount: gbp }, gbp), true);
+  const inr = { amount_minor: 9900, currency: "INR" };
+  assert.equal(validCheckout({ ...checkout, amount: inr }, inr), false);
+});
+
 import { trustedIslandModule, sameShellBuild } from "./navigation-state";
 test("Island modules follow the trusted bundle CDN directory and deployment shell", () => {
   const cdn =
@@ -483,4 +507,12 @@ test("Side-by-side mode is opt-in and exposes a table only while it is on", () =
   assert.equal(parallelPreference("on"), true);
   assert.equal(parallelRoles(false), null);
   assert.deepEqual(parallelRoles(true), { table: "table", row: "row", head: "columnheader", cell: "cell" });
+});
+
+import {paddlePortalURL} from "./billing-state.ts";
+test("Manage payment method opens only an https Paddle portal link", () => {
+  assert.equal(paddlePortalURL("https://sandbox-customer-portal.paddle.com/cpl_01abc?token=x"), "https://sandbox-customer-portal.paddle.com/cpl_01abc?token=x");
+  assert.equal(paddlePortalURL("https://customer-portal.paddle.com/cpl_01abc"), "https://customer-portal.paddle.com/cpl_01abc");
+  for (const value of ["http://customer-portal.paddle.com/x", "https://paddle.com.evil.example/x", "javascript:alert(1)", "https://user:pw@customer-portal.paddle.com/", 42, null])
+    assert.equal(paddlePortalURL(value), undefined);
 });
