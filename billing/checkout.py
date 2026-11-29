@@ -6,6 +6,9 @@ from django.utils import timezone
 from core.api import DomainError
 from core.models import OutboxJob
 from core.services import apply_operation,payload_hash
+from .founding import SPECS as FOUNDING_SPECS,offer_for
+from .gates import order_market_holds,purchase_gate
+from .markets import resolve_market
 from .models import Offer,Order
 from .razorpay import RazorpayClient,configuration,provider_id,evidence_hash
 
@@ -14,21 +17,32 @@ def qualified_mode():
     return configuration()
 
 
-def free_purchase_guard():
-    if getattr(settings,'FREE_ACCESS_ENABLED',False):
-        raise DomainError('free_access_enabled','Maison access is free; new purchases are disabled.',409)
+def _founding_unit(offer):
+    return next((unit for unit,spec in FOUNDING_SPECS.items() if spec['code']==offer.code),None)
 
 
 def eligible(user,offer,territory,allow_existing=False):
-    if not allow_existing:free_purchase_guard()
-    mode,_,_=qualified_mode()
-    if territory!='IN' or offer.currency!='INR':raise DomainError('region_unavailable','This merchant offer is not qualified for this region.',403)
+    """Gate, then market (C1: declared residence == edge == offer market), then provider-specific checks."""
+    if not allow_existing:purchase_gate(user,offer)
     if not user.is_active or not user.is_verified:raise DomainError('verification_required','An active verified member is required.',403)
-    if offer.test_only!=(mode=='test') or not offer.active or not offer.approved or offer.kind!='edition_purchase':raise DomainError('offer_unavailable','This offer is not qualified.',409)
+    market=resolve_market(user,territory)
+    if market is None or market.code!=offer.market or (market.provider,market.currency)!=(offer.provider,offer.currency):
+        raise DomainError('region_unavailable','This offer is not available for your country of residence.',403)
+    # Paddle checkout (US/GB) is branched here, before any Razorpay configuration is read (preflight row 21).
+    if offer.provider!='razorpay':raise DomainError('provider_not_enabled','Checkout for this provider is not enabled.',409)
+    mode,_,_=qualified_mode()
+    if offer.test_only!=(mode=='test') or not offer.active or not offer.approved or offer.kind not in ('edition_purchase','one_time_pass'):raise DomainError('offer_unavailable','This offer is not qualified.',409)
     if offer.expires_at and offer.expires_at<=timezone.now():raise DomainError('offer_expired','This offer expired.',409)
+    if offer.kind=='one_time_pass':
+        # Prepaid India Pass (C3): platform scope, no edition; titles are authorized per access as today.
+        if offer.edition_id or offer.track_id or not offer.formats:raise DomainError('offer_unavailable','This offer is not qualified.',409)
+        unit=_founding_unit(offer)
+        if unit and offer_for(user,unit).pk!=offer.pk:
+            raise DomainError('offer_unavailable','Your founding price applies to another offer version.',409)
     if mode=='live':
         from .finance import live_snapshot
         live_snapshot(offer,territory)
+    if offer.kind=='one_time_pass':return
     from library.services import authorize_purchase
     if not offer.edition_id or not offer.edition.live_revision_id:raise DomainError('offer_unavailable','No published edition supports this offer.',409)
     for format in offer.formats:authorize_purchase(user,offer.edition.live_revision,format,territory)
@@ -43,10 +57,10 @@ def offer_data(offer):
 
 
 def create_order(user,data,operation_id,territory):
-    free_purchase_guard()
     from accounts.services import safe_return_path
     from .services import order_data
     offer=Offer.objects.select_related('edition__live_revision').filter(pk=data['offer_id']).first()
+    purchase_gate(user,offer)
     if not offer:raise DomainError('not_found','Offer not found.',404)
     eligible(user,offer,territory)
     if data['offer_version']!=offer.version or data['terms_version']!=offer.terms_version:raise DomainError('reconfirm_required','Offer terms changed.',422)
@@ -60,8 +74,8 @@ def create_order(user,data,operation_id,territory):
             if old.request_sha256!=payload_hash('order.create',payload):raise DomainError('idempotency_key_reused','Order input changed.',409)
             return 202,order_data(old),old.version
         row=Order.objects.create(user=user,offer=offer,operation_id=operation_id,request_sha256=payload_hash('order.create',payload),
-            total_minor=offer.price_minor,currency=offer.currency,provider='razorpay',test_only=(mode=='test'),status='creating',return_path=payload['return_path'],
-            expires_at=timezone.now()+timedelta(minutes=30),offer_snapshot={'edition_id':str(offer.edition_id),'formats':offer.formats,
+            total_minor=offer.price_minor,currency=offer.currency,provider=offer.provider,market=offer.market,test_only=(mode=='test'),status='creating',return_path=payload['return_path'],
+            expires_at=timezone.now()+timedelta(minutes=30),offer_snapshot={'kind':offer.kind,'market':offer.market,'edition_id':str(offer.edition_id) if offer.edition_id else None,'formats':offer.formats,
                 'duration_seconds':offer.duration_seconds,'terms_version':offer.terms_version,'offer_version':offer.version,'test_only':(mode=='test'),
                 'merchant_config':settings.MERCHANT_ENTITY_CONFIG_VERSION,'territory':territory,**({'finance':finance} if finance else {})})
         OutboxJob.objects.create(kind='checkout_reconcile',dedupe_key=f'checkout:{row.id}',actor=user,payload={'order_id':str(row.id)},not_before=timezone.now())
@@ -75,11 +89,13 @@ def process_checkout(job):
         current=OutboxJob.objects.select_for_update().get(pk=job.pk)
         order=Order.objects.select_for_update(of=('self',)).select_related('offer','user','offer__edition__live_revision').get(pk=current.payload['order_id'])
         attempted=current.payload.get('provider_create_attempted',False)
-        if not order.provider_order_id and not attempted:free_purchase_guard()
+        if not order.provider_order_id and not attempted:purchase_gate(order.user,order.offer)
         mode,_,_=qualified_mode()
         if order.test_only!=(mode=='test'):raise DomainError('provider_mode_mismatch','Order belongs to another merchant mode.',409)
         if order.provider_order_id:return {'order_id':str(order.id)}
         eligible(order.user,order.offer,order.offer_snapshot['territory'],allow_existing=attempted)
+        # A pending order does not lock the residence: refuse one changed after the order was created.
+        if not order_market_holds(order):raise DomainError('region_unavailable','Your country of residence changed after this order was created.',403)
         if order.expires_at<=timezone.now():order.status='expired';order.version+=1;order.save();return {'expired':True}
         if not attempted:
             current.payload={**current.payload,'provider_create_attempted':True};current.save(update_fields=['payload'])

@@ -30,6 +30,8 @@ class FreeAccessBoundaryTests(TestCase):
         self.local.enable();self.addCleanup(self.local.disable)
         call_command('seed_local_pilot',stdout=io.StringIO())
         self.user=get_user_model().objects.create_user('original-free-member@example.test','Original-Free-Fixture-47',is_verified=True)
+        from billing.testing import declare_residence
+        declare_residence(self.user,'IN')
         self.staff=get_user_model().objects.create_superuser('original-free-staff@example.test','Original-Free-Fixture-47')
         self.edition=Edition.objects.get(pk='20000000-0000-4000-8000-000000000001')
         self.revision=services.clone_revision(self.edition.live_revision_id)
@@ -134,7 +136,7 @@ class FreeAccessBoundaryTests(TestCase):
     def test_historical_checkout_is_readonly_in_free_mode_without_provider_configuration(self):
         from billing.services import checkout_data,order_data
         offer=Offer.objects.create(code='original-historical-free-boundary',name='Original historical fixture',price_minor=100,currency='INR',duration_seconds=3600,formats=['reader'],terms_version='original',approved=True,active=True,test_only=True,edition=self.edition)
-        order=Order.objects.create(user=self.user,offer=offer,operation_id=uuid.uuid4(),request_sha256='c'*64,total_minor=100,currency='INR',test_only=True,provider='razorpay',provider_order_id='order_OriginalHistory',status='pending',offer_snapshot={'offer_version':offer.version},expires_at=timezone.now()+timedelta(minutes=30))
+        order=Order.objects.create(user=self.user,offer=offer,operation_id=uuid.uuid4(),request_sha256='c'*64,total_minor=100,currency='INR',test_only=True,provider='razorpay',provider_order_id='order_OriginalHistory',status='pending',offer_snapshot={'offer_version':offer.version,'territory':'IN'},expires_at=timezone.now()+timedelta(minutes=30))
         with patch('billing.checkout.qualified_mode') as mode:
             self.assertIsNone(checkout_data(order))
             data=order_data(order)

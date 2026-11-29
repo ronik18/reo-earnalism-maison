@@ -6,6 +6,7 @@ payment. They never call a provider and never claim merchant acceptance.
 """
 import uuid
 from datetime import timedelta
+from django.conf import settings
 from django.utils import timezone
 from .models import Offer, Order, Payment
 from .subscription_models import BillingPlan, Subscription
@@ -35,3 +36,12 @@ def paid_order(user, subscription=None, offer=None):
     Payment.objects.create(order=order, provider='local_test', provider_payment_id='fixture-' + uuid.uuid4().hex, amount_minor=order.total_minor,
                            currency=order.currency, captured_at=now, verification_source='synthetic_test', evidence_sha256='f' * 64)
     return order
+
+
+def declare_residence(user, country='IN'):
+    """A declared billing residence that matches the edge country (C1), as `accounts.residence.declare` stores it.
+
+    Every checkout resolves the market from a declared residence (preflight F16), so checkout fixtures declare one."""
+    from accounts.models import BillingResidence
+    return BillingResidence.objects.create(user=user, country=country, edge_country=country, declared_at=timezone.now(),
+                                           notice_version=settings.PRIVACY_NOTICE_VERSION)

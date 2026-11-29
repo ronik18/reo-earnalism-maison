@@ -24,6 +24,8 @@ class BillingStateMachineTests(TestCase):
         self.override=override_settings(MEDIA_ROOT=self.directory.name,MAISON_LOCAL_FIXTURES=True,LOCAL=True);self.override.enable();self.addCleanup(self.override.disable)
         call_command('seed_local_pilot',stdout=io.StringIO())
         self.user=get_user_model().objects.create_user('payer@example.test','Local-Payment-Test-Strong47',is_verified=True)
+        from .testing import declare_residence
+        declare_residence(self.user,'IN')
         self.staff=get_user_model().objects.create_superuser('approver@example.test','Local-Approver-Test-Strong47')
         self.edition=Edition.objects.select_related('live_revision').get(pk='20000000-0000-4000-8000-000000000001')
         self.offer=Offer.objects.create(code='local-test-only',name='Synthetic local offer, not a live price',currency='INR',price_minor=10000,
@@ -35,9 +37,10 @@ class BillingStateMachineTests(TestCase):
         return Order.objects.get(pk=data['order_id'])
 
     def razorpay_order(self,provider_order_id='order_fixture',status='creating'):
-        """A Razorpay test-mode order as checkout creates it: the provider is fixed at insert (snapshot guard, 0016)."""
+        """A Razorpay test-mode order as checkout creates it: the provider is fixed at insert (snapshot guard, 0016); the
+        snapshot names the edge territory so the residence re-check at payment completion holds (preflight F16)."""
         offer=self.offer
-        snapshot={'edition_id':str(offer.edition_id) if offer.edition_id else None,'formats':offer.formats,'duration_seconds':offer.duration_seconds,'terms_version':offer.terms_version,'offer_version':offer.version,'test_only':True}
+        snapshot={'kind':offer.kind,'market':offer.market,'edition_id':str(offer.edition_id) if offer.edition_id else None,'formats':offer.formats,'duration_seconds':offer.duration_seconds,'terms_version':offer.terms_version,'offer_version':offer.version,'test_only':True,'territory':'IN'}
         return Order.objects.create(user=self.user,offer=offer,operation_id=uuid.uuid4(),request_sha256='0'*64,status=status,currency=offer.currency,total_minor=offer.price_minor,
             offer_snapshot=snapshot,provider='razorpay',provider_order_id=provider_order_id,test_only=True,return_path='/vault/',expires_at=timezone.now()+timedelta(minutes=30))
 

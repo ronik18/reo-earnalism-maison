@@ -12,6 +12,7 @@ from django.utils import timezone
 from core.api import DomainError,public_uuid
 from core.models import OutboxJob
 from core.services import apply_operation,payload_hash,audit
+from .gates import order_market_holds,purchase_gate
 from .models import Offer,Order,Payment,PaymentEvent,Refund,Entitlement,Invoice,PaymentAllocation
 
 
@@ -84,11 +85,12 @@ def order_data(row):
 
 
 def checkout_data(row):
-    # History remains readable; no historical order can advertise a new payment
-    # action while the owner-approved free rollout is enabled.
-    if getattr(settings,'FREE_ACCESS_ENABLED',False):return None
+    # History remains readable; no order advertises a payment action unless the purchase gate (spec 6) allows its
+    # member and offer now, and the member's current residence still resolves to the order's market.
+    try:purchase_gate(row.user,row.offer)
+    except DomainError:return None
     if not row.provider_order_id or row.status not in ['created','pending'] or row.expires_at<=timezone.now():return None
-    if row.provider!='razorpay':return None
+    if row.provider!='razorpay' or not order_market_holds(row):return None
     from .checkout import qualified_mode
     try:mode,key,secret=qualified_mode()
     except DomainError:return None
@@ -173,22 +175,33 @@ def apply_capture(order_id,facts,event_id=None,territory='IN'):
             # A genuine second capture is a distinct financial obligation, never another grant.
             order.fulfillment_status='refund_pending' if not already_paid else order.fulfillment_status
             _review_job(order,payment,'late_capture' if late else 'duplicate_capture')
+        elif facts.verification_source!='synthetic_test' and not order_market_holds(order):
+            # A pending order does not lock the residence (C1): a member who changed it after ordering is never
+            # granted; the money waits for refund review.
+            order.fulfillment_status='review';_review_job(order,payment,'residence_changed')
         else:
+            platform=order.offer_snapshot.get('kind')=='one_time_pass'
             try:
                 live_invoice=None
                 if facts.verification_source=='razorpay_api_live':
                     from .finance import invoice_snapshot
                     live_invoice=invoice_snapshot(order,now)
-                from library.services import authorize_purchase
                 edition_id=order.offer_snapshot.get('edition_id')
-                from library.models import Edition
-                edition=Edition.objects.select_related('live_revision').filter(pk=edition_id).first()
-                if not edition or not edition.live_revision_id or not order.offer_snapshot.get('formats'):raise DomainError('content_unavailable','No published edition for this offer.',409)
-                for format in order.offer_snapshot['formats']:authorize_purchase(order.user,edition.live_revision,format,territory)
+                if not order.offer_snapshot.get('formats'):raise DomainError('content_unavailable','No formats for this offer.',409)
+                if platform:
+                    # Prepaid India Pass (C3): platform scope for the paid term; titles are authorized at access time.
+                    if edition_id:raise DomainError('content_unavailable','A Pass order names no edition.',409)
+                else:
+                    from library.services import authorize_purchase
+                    from library.models import Edition
+                    edition=Edition.objects.select_related('live_revision').filter(pk=edition_id).first()
+                    if not edition or not edition.live_revision_id:raise DomainError('content_unavailable','No published edition for this offer.',409)
+                    for format in order.offer_snapshot['formats']:authorize_purchase(order.user,edition.live_revision,format,territory)
             except DomainError:
                 order.fulfillment_status='refund_pending';_review_job(order,payment,'fulfillment_unavailable')
             else:
-                Entitlement.objects.get_or_create(grant_key=f'order:{order.id}',defaults={'user':order.user,'source':'one_time_order','scope':'edition','order':order,'edition_id':edition_id,'formats':order.offer_snapshot['formats'],
+                Entitlement.objects.get_or_create(grant_key=f'order:{order.id}',defaults={'user':order.user,'source':'one_time_order','scope':'platform' if platform else 'edition','order':order,
+                    'edition_id':None if platform else edition_id,'formats':order.offer_snapshot['formats'],
                     'valid_from':now,'valid_until':now+timedelta(seconds=order.offer_snapshot['duration_seconds'])})
                 order.fulfillment_status='granted'
                 snapshot={'order_id':str(order.id),'amount_minor':order.total_minor,'currency':order.currency,'local_test_document':True,'sandbox':facts.verification_source=='razorpay_api_test'}
