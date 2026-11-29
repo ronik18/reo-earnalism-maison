@@ -1,0 +1,14 @@
+--- a/deployment/maintenance.render.yaml
++++ b/deployment/maintenance.render.yaml
+@@ -60,6 +60,11 @@
+         value: 'true'
+       - key: EMAIL_USE_TLS
+         value: 'false'
++      # The worker re-checks this switch before sending each email-link sign-in
++      # message (accounts/email_delivery.py). Set it to the web service's value,
++      # true or false; an unset worker value silently discards every link.
++      - key: MAISON_EMAIL_LINK
++        sync: false
+       - key: MEDIA_STORAGE_BACKEND
+         value: r2
+       - key: R2_ACCOUNT_ID

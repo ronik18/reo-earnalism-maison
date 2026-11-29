@@ -1,0 +1,7 @@
+{
+  "id": "F302",
+  "title": "In the local and test profiles, an explicitly empty HEALTH_PROBE_SECRET makes the readiness probe's secret check pass with no secret",
+  "outcome": "unresolved",
+  "verification": "The independent check could not be started: this session offered no tool that launches the verifier agent, so no clean agent saw the claim. The claim rests on the stage's own trace from code: config/settings.py:23-26 and :275-277 (empty value accepted outside production) and operations/views.py:23-24 (hmac.compare_digest of an absent header against the empty expected value).",
+  "chain": "F304 -> F302: a container started without MAISON_ENV (F304) runs the local profile on a public address; if HEALTH_PROBE_SECRET is also set empty there, the open readiness probe of F302 is reachable from the internet rather than only locally. Caveat: the local profile's fixed ALLOWED_HOSTS needs a localhost Host header, and both items are unresolved."
+}

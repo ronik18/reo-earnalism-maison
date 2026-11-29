@@ -1,0 +1,130 @@
+{
+  "generated_at": "2026-11-29T00:42:44+00:00",
+  "duration_s": 14720,
+  "scan_id": "45bc523a-f6b0-4ae2-ac7c-7d6ad20a45c5",
+  "mode": "scan.full",
+  "plugin_version": "0.13.1",
+  "scan_prefix": "",
+  "scope": [],
+  "revision": {
+    "versioned": true,
+    "commit": "2a765823a394b57cc52674f8bcd98faecde6cb1f",
+    "branch": "claude/security-analysis-20261128",
+    "dirty": false
+  },
+  "revision_source": "self-reported",
+  "model": null,
+  "effort": "medium",
+  "run_shape": {
+    "requested_effort": "medium",
+    "collapsed": null,
+    "source": "coverage.json",
+    "diff_files": null,
+    "diff_lines": null,
+    "pre_existing": 0,
+    "pre_existing_at": [],
+    "scope_files": null,
+    "empty_diff": false,
+    "empty_scope": false,
+    "researchers_dispatched": 94,
+    "verification_runs": 1,
+    "past_fix_researchers": null,
+    "past_fix_follow_up": "nothing listed",
+    "skipped_components": [
+      {
+        "name": "documentation-and-evidence",
+        "paths": [
+          "docs",
+          "plans",
+          "AGENTS.md",
+          "DESIGN.md",
+          "design-qa.md",
+          "README.md",
+          "book_import_manifest.json"
+        ],
+        "reason": "Prose, design notes, plans and evidence captures; no executable code."
+      },
+      {
+        "name": "audiovisual-media-artifacts",
+        "paths": [
+          "production/audiovisual"
+        ],
+        "reason": "Generated wav, png, zip and notebook production outputs plus request JSON, which the ci-deploy-tooling component reviews as workflow input."
+      },
+      {
+        "name": "agents-skill-mirror",
+        "paths": [
+          ".agents"
+        ],
+        "reason": "Symlinks to skills/ plus an identical copy of skills/earnalism-audiovisual (diff shows no difference), which is reviewed there."
+      },
+      {
+        "name": "lockfiles",
+        "paths": [
+          "package-lock.json",
+          "requirements.lock"
+        ],
+        "reason": "Generated dependency lockfiles."
+      }
+    ],
+    "pruned_buckets": [],
+    "completeness_check_outcome": "checked",
+    "unaccounted_top_level_dirs": [],
+    "inventory_fallback": null,
+    "top_level_dir_count": 54,
+    "target_files": 8538,
+    "component_cap": 48,
+    "research_coverage": {
+      "files": 1097,
+      "read": 402,
+      "not_reached": 461,
+      "unaccounted": 234,
+      "outside_components": 7441,
+      "capped": false
+    }
+  },
+  "findings": {
+    "total": 24,
+    "critical": 0,
+    "high": 0,
+    "medium": 9,
+    "low": 15,
+    "by_confidence": {
+      "critical": {
+        "low": 0,
+        "medium": 0,
+        "high": 0
+      },
+      "high": {
+        "low": 0,
+        "medium": 0,
+        "high": 0
+      },
+      "medium": {
+        "low": 0,
+        "medium": 4,
+        "high": 5
+      },
+      "low": {
+        "low": 3,
+        "medium": 11,
+        "high": 1
+      }
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "candidates": 60,
+    "candidates_deduped": 50,
+    "panel_votes": 109,
+    "panel_reviewed_findings": 24,
+    "panel_quorum_findings": 24,
+    "unreviewed_candidate_sites": 0,
+    "incomplete_panel_candidates": 0,
+    "attested_findings": 0,
+    "reason": null,
+    "reason_kind": null,
+    "researchers_dispatched": 94,
+    "researchers_returned": 94
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "F204",
+  "title": "Django admin sign-in at /admin/login/ checks staff passwords with no attempt limit in the target's code",
+  "outcome": "unresolved",
+  "verification": "No independent check could be started: this stage session has no tool that launches the independent verifier agent. The claim rests on the stage's own recorded trace and on recalled Django and django-allauth behaviour.",
+  "question": "Does the Cloudflare edge rate-limit POST /admin/login/? If yes, online guessing there is bounded by the edge rule; if no, it is unbounded at the application.",
+  "severity": "LOW",
+  "cwe_id": "CWE-307",
+  "file": "accounts/admin_forms.py",
+  "line": 20,
+  "symbol": "PasswordPurposeAdminAuthenticationForm.clean",
+  "snippet": "        result = super().clean()",
+  "impact": "Anyone who can reach the origin through the edge may try staff passwords at /admin/login/ without limit; a correct guess yields a password-only staff session (admin itself still needs the authenticator).",
+  "description": "MemberRateLimitMiddleware counts only contract operations under /auth/ and five /en|bn/ sign-in form aliases (core/rate_limits.py:23, 28-32, 87), so POST /admin/login/ reaches PasswordPurposeAdminAuthenticationForm.clean and authenticate() uncounted, unlike /api/v1/auth/login and /en/sign-in/ which share the 'authentication' buckets. contracts/api-contracts.md:43 asks for sensitive counters in the PostgreSQL buckets. That Django's admin login and allauth's backend add no limit of their own is recalled, not read.",
+  "exploit_scenario": "An attacker scripts POSTs to /admin/login/ with a known staff email, the consent fields and candidate passwords; each attempt runs a full password check and none is counted, so guessing continues until a password matches and Django logs the attacker in as staff. No other flaw is claimed.",
+  "preconditions": [
+    "Request through the edge from a service territory (default IN)",
+    "Knowledge of a staff account's email",
+    "0 changes from the deployed configuration"
+  ],
+  "recommendation": "Count POST /admin/login/ in the same 'authentication' rate buckets (the submitted username, which is the staff email, normalized, plus trusted client IP, and the per-IP hourly limit) before the password check, for example by mapping it in _policy_path and reading the form's username field. Staff signing in normally would see no change. This stage writes no patch."
+}
