@@ -713,7 +713,7 @@ def _modal_action(rec, job) -> str:
                 f"forecast US${d.get('usd_forecast', 0):.2f}: it polls again and imports when Modal reports it "
                 f"finished; it never resubmits), or {PROG} modal-status {jid} {r}. {close} (references/modal-route.md)")
     return (f"{PROG} modal-run {jid} {r} --rates <rates.json> (with EAV_MODAL_URL and EAV_MODAL_KEY set: submits "
-            "inputs.zip and the job's notebook to Modal, polls and imports; refused past the Modal month cap in rates.json). If it should not run: {PROG} supersede {jid} "
+            f"inputs.zip and the job's notebook to Modal, polls and imports; refused past the Modal month cap in rates.json). If it should not run: {PROG} supersede {jid} "
             f'{r} --reason "<why it never ran>" (references/modal-route.md)')
 
 

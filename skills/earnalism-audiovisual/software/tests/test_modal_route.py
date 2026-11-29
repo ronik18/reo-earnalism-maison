@@ -1064,3 +1064,16 @@ class ModalDocsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ModalActionMessage(unittest.TestCase):
+    def test_unsubmitted_next_line_names_the_job_not_a_placeholder(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        from eav import cli
+        rec = SimpleNamespace(root="/r")
+        with mock.patch.object(cli, "_exchange_events", return_value=[]):
+            text = cli._modal_action(rec, {"job_id": "stills-x"})
+        self.assertIn("supersede stills-x", text)
+        self.assertNotIn("{jid}", text)
+        self.assertNotIn("{PROG}", text)
