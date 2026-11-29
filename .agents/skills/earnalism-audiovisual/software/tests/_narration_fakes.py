@@ -1,5 +1,7 @@
-"""Stand-ins for torch, soundfile, parler_tts, transformers and google.colab, shared by the tests that
-execute the narration notebook (test_narration_resume, test_modal_run)."""
+"""Stand-ins for torch, soundfile, parler_tts, transformers, huggingface_hub, google.colab and a GPU
+runtime's nvidia-smi, shared by the tests that execute the narration notebook (test_narration_resume,
+test_modal_run)."""
+import shutil
 import types
 from pathlib import Path
 
@@ -104,6 +106,31 @@ class FakeModel:
         return out
 
 
+class FakeHfApi:
+    """The access cell's Hugging Face check: every repo is reachable (no network)."""
+    def auth_check(self, repo, token=None):
+        return None
+
+
+def fake_gpu_run(args, *a, **kw):
+    """subprocess.run as seen on a GPU runtime: nvidia-smi lists one L4 (and its memory when the
+    job sets a minimum); any other command (pip) succeeds with no output."""
+    args = list(args) if isinstance(args, (list, tuple)) else [args]
+    out = ""
+    if args and str(args[0]).endswith("nvidia-smi"):
+        out = "23034\n" if any("--query-gpu" in str(x) for x in args) else \
+            "GPU 0: NVIDIA L4 (UUID: GPU-00000000-fake)\n"
+    return types.SimpleNamespace(returncode=0, stdout=out, stderr="")
+
+
+_real_which = shutil.which
+
+
+def fake_which(name, *a, **kw):
+    """shutil.which on a GPU runtime: nvidia-smi is there; anything else as on this machine."""
+    return "/usr/bin/nvidia-smi" if name == "nvidia-smi" else _real_which(name, *a, **kw)
+
+
 def fake_modules(bf16=True, colab=True):
     """sys.modules entries for the narration notebook; without colab=True the caller supplies
     google.colab (the modal_run shim does)."""
@@ -117,7 +144,10 @@ def fake_modules(bf16=True, colab=True):
     pt.ParlerTTSForConditionalGeneration = FakeModel
     tr = types.ModuleType("transformers")
     tr.AutoTokenizer = FakeTokenizer
-    mods = {"torch": torch, "soundfile": sf, "parler_tts": pt, "transformers": tr}
+    hub = types.ModuleType("huggingface_hub")
+    hub.HfApi = FakeHfApi
+    mods = {"torch": torch, "soundfile": sf, "parler_tts": pt, "transformers": tr,
+            "huggingface_hub": hub}
     if colab:
         gc = types.ModuleType("google.colab")
         gc.drive = types.SimpleNamespace(mount=lambda p: None)

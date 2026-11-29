@@ -1,6 +1,6 @@
 # Landing 3D carousel — design
 
-Owner decisions, 22 November 2026. Goal chosen by the owner: **sign up free and start one chapter.** Status: proposed, awaiting owner approval.
+Owner decisions, 22 November 2026. Goal chosen by the owner: **sign up free and start one chapter.** Status: APPROVED by the owner, 29 November 2026 (as built and live on the home page since 22 November).
 
 ## Intent
 

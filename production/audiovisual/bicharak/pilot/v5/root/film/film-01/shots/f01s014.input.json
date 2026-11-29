@@ -1,0 +1,480 @@
+{
+ "spine": "Hem, sleepless in a shut carriage, realises that morning will bring shame to her home.",
+ "fidelity": "Reviewed against scenes 13-15: the carriage stays shut (slats, no open window) and is moving away fast ('দ্রুতবেগে') by this paragraph; Calcutta is flat (no hills or towers); night ambience only on night pictures, morning crows/birds on the morning pictures 9-10; Hem is a 14-year-old widow in plain white, shown only in close-up, with no mole (owner decision 27 Nov 2026); the daughters of good families wear coloured, bordered saris, never widow's white; the morning material is Hem's imagined future, bracketed by her face; scene 15's first shot must be Hem's present close-up, closing the bracket of shots 9-12 across the scene boundary; the mother is the same veiled woman throughout (white sari, red border, head covered); neighbours: women in front, men at the gate; period-correct, nothing modern. Owner waiver 27 Nov 2026: the 4 s shot minimum (spec section 8) is waived for shots 2, 3, 5, 6, 7 and 8 (first for 5, 6 and 7; extended to 2 (2.84 s), 3 (3.95 s) and 8 (3.77 s) by the owner on 27 Nov 2026).",
+ "motifs": [
+  "the empty bed (Hem's, now empty; planted in shot 3, paid off at the peak in the same room)",
+  "the birdcage (in the barred window at sunrise, shot 9)",
+  "the slats of light (carriage slats -> window bars, shots 8 -> 9)",
+  "the paan-making place from scene 13, Hem's place empty"
+ ],
+ "approval_record": {
+  "paper_edit_review": ".superpowers/sdd/2026-11-27-earnalism-cinematic-film/paper-edit-f01s014-review.md: independent reviewer, APPROVE WITH CHANGES (structure), 27 Nov 2026; the new cut times re-checked by Claude on the --no-retime voice, as the review allows",
+  "owner_decisions_27_nov_2026": [
+   "adopt the picked media without regeneration: Hem close-up 12a, eye still 7-c1 (mole removed by touch-up), paan 14w, pot 9p; the door beat 13q->13r is re-taken instead",
+   "Eleven v4 model id eleven_v4 (voice.json)",
+   "a scene-bound stills run with depth maps for shots 1, 2, 3, 6, 8 and 12 (about 1.5 CU)",
+   "the door beat (shot 10) is re-taken with the mother actually sweeping (0.5-0.9 CU approved; more goes back to the owner)",
+   "the 4 s minimum is waived for shots 5, 6 and 7",
+   "no mole on Hem: 7-c1 retouched locally (eav touchup), the original kept"
+  ],
+  "owner_decisions_27_nov_2026_after_stills": [
+   "picks of stills-f01s014-scene-r1: f01s014-1 c1, f01s014-2 c1, f01s014-3 c2, f01s014-6 c1, f01s014-8 c2, f01s014-12 c1 (gate results and the owner's reasons in picks/gate-overrides.json and the pick)",
+   "shot 9 transition changed from match to dissolve: shot 8's picked still (c2) has horizontal carriage slats, so shot 9 opens with a plain dissolve, not a match cut; the owner accepted this",
+   "the door beat (shot 10) re-take approved at about 2.0 CU on an A100: 2 clips (13s the mother actually sweeping, 13t its continuation where she turns to the door), with the depth maps of the picked non-flat glide stills in the same run"
+  ],
+  "accepted_flaws_for_frame_review": {
+   "3": "f01s014-3 c2: a Western-style cot with a round doorknob in view (owner accepted, 27 Nov 2026)",
+   "8": "f01s014-8 c2: the carriage slats are horizontal, so shot 9 opens with a plain dissolve, not a match cut (owner accepted, 27 Nov 2026)"
+  },
+  "owner_waivers": {
+   "4s_minimum": [
+    2,
+    3,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "owner_decisions_27_nov_2026_finish": [
+   "the 4 s minimum is waived for shots 2, 3, 5, 6, 7 and 8",
+   "no mole on Hem: f01s014-5 is the retouched 7-c1 (touchup-f01s014-7-nomole); gate override reason 'owner: no mole; retouched 7-c1 so shots 4 and 5 match (27 Nov)'",
+   "accepted flaws for frame review: shot 3's Western cot and round doorknob; shot 8's horizontal slats, with shot 9 opening on a plain dissolve",
+   "keep the broom sound on shot 10, because the mother now really sweeps (door beat 13s->13t)"
+  ],
+  "owner_decisions_28_nov_2026_review": [
+   "shot 11 (the peak): the captions sit at the top of the frame while the shot is on screen, so no caption crosses the falling brass pot (its measured path stays in the lower 22 % of the frame); caption text unchanged",
+   "shot 4: the touched take f01s014-12a (clip-touchup-f01s014-12a-noled: the LED-like cyan rectangle between the slats removed); burned captions with a soft dark halo and band for the pale shots 7, 10 and 11"
+  ],
+  "owner_decisions_28_nov_2026_fix": [
+   "shot 1: the new North Calcutta night-lane still, stills-f01s014-fix-r1 c3 (depth map from clips-f01s014-fix-r1)",
+   "shot 7: the new paan take f01s014-14x (clips-f01s014-fix-r1, from the round-faced mother still stills-f01s014-fix-r1 c2; motion gate pass), bound in clip-picks.json",
+   "the world bible describes North Calcutta lanes",
+   "shot 7: the new start still is stills-f01s014-fix-r2 c3 (the careworn mother, eyes down, folding leaves); a new Wan take replaces 14x in the follow-up clips job; picked and the gate override recorded in picks/",
+   "shot 1 becomes an empty lane: no vehicle, wheel ruts leading away; the hooves and wheels SFX stay on shot 1 and fade away on the soundtrack as if the carriage has just turned out of sight; new still stills-f01s014-fix-r3 (one item, 3 candidates)",
+   "shot 1: the fix-r3 c2 lane touched up by touchup-f01s014-1-nocable-r2 (wires, poles and the cyan glow painted out), picked; its depth map from clips-f01s014-fix-r2",
+   "shot 7: the new paan take f01s014-14y (clips-f01s014-fix-r2, from the careworn mother still stills-f01s014-fix-r2 c3), bound in clip-picks.json",
+   "shot 11: the pot-drop re-take f01s014-9r (clips-f01s014-fix-r2, from the corrected one-pupil still f01s014-9-onepupil.png), bound in clip-picks.json; the 9p double pupil is out of the cut"
+  ],
+  "owner_decisions_28_nov_2026_glides": [
+   "shots 7 and 11 become slow flat camera glides (push-ins, no parallax, no depth map, no GPU job) over stills instead of Wan clips; v8's takes had visible motion flaws (14y: a growing betel leaf; 9r: a morphing pot, a detached foot and a lurch)",
+   "shot 7: the still stills-f01s014-fix-r2 c3 (the careworn mother at the paan mat), already picked; a slow push-in",
+   "shot 11 (the peak): a slow push-in on the mother beside the empty bed; the soundtrack keeps the plan: SFX pot, 0.4 s of silence on the cut, then a low drone. The preferred post-drop frame of take 9r (frames 78-120) was checked at full size and is not clean in any frame (the pot is a teapot with spout and handle standing on the bed), so the corrected start still f01s014-9-onepupil.png (touchup-f01s014-9-onepupil-r2 of stills-pilot7-f01s014 f01s014-9 c4; facegate pass) is adopted as f01s014-11",
+   "takes 14y and 9r are removed from clip-picks.json"
+  ],
+  "owner_decisions_28_nov_2026_cut12": [
+   "shot 2 enters on a plain cut instead of a dissolve, so the moons of shot 1 and shot 2 never overlap (the dissolve showed two moons for under a second); everything else unchanged"
+  ],
+  "owner_decisions_28_nov_2026_noteapot": [
+   "shot 11 (the peak) becomes a slow flat push-in over frame 96 of take f01s014-9r (clips-f01s014-fix-r2, verified; frames from 0, ffmpeg select=eq(n,96)): her hand to her mouth, eyes wide with one pupil each, the cot empty",
+   "the brass teapot standing on the bed and its cast shadow are painted out with the still touch-up route (touchup-f01s014-11-noteapot, OpenCV, 0 CU, 0 px changed outside the mask); the bed frame, the wall and the mother are untouched",
+   "the touched frame replaces the corrected pre-drop still as f01s014-11 (pick of touchup-f01s014-11-noteapot); shot 11 stays a flat glide with the same camera, the same audio (SFX pot, 0.4 s of silence on the cut, then a low drone) and captions at the top"
+  ],
+  "owner_decisions_29_nov_2026_onepot": [
+   "owner, 29 Nov 2026: shot 11's earrings and face did not match shot 7 and no pot was seen though its crash is heard; the owner chose a new still (stills-f01s014-fix-r4, 1.54 CU) and picked c2",
+   "the second, upright pot in c2 is painted out with the still touch-up route (touchup-f01s014-11-onepot: bridge, clone and fill ops, OpenCV, 0 CU); the fallen pot stays",
+   "camera: a slow flat push-in, ease both (zoom and pan revised below after the first render); sound unchanged",
+   "framing check on the first v14 render: the 0.12 push with pan_y 60 pushed the fallen pot out of frame and the top captions sat on her head; so a gentler centred push (zoom 0.06, no pan; the still is seen almost whole at the start) keeps the pot in frame to the end, and captions move to the bottom, clear of her face"
+  ]
+ },
+ "timing_source": "clause bounds: eav scene-timing on the --no-retime import (-38 dBFS, 0.3 s; 8 clauses, the 1.6 s pause after 'নাই!' intact); in-clause breaths measured on the same scene wav with eav.retime.detect_pauses: -38 dBFS/0.15 s for 16.26-16.56, 30.98-31.20, 35.03-35.35, 44.36-45.07, 46.46-46.64; -34 dBFS for 12.29-12.46 (0.18 s; 0.12 s at -38); the inhale after 'কুলকন্যারা' 5.37-5.80 s is speech-free at -30 dBFS (fragments at -34). The word gap before 'সমস্ত' (4.40-4.46 s, 0.04-0.06 s at every threshold) is under the 0.15 s breath minimum, so the 1->2 cut is at the inhale after 'কুলকন্যারা'.",
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 2.337,
+   "text": "মনে হইতে লাগিল,"
+  },
+  {
+   "start": 2.787,
+   "end": 5.372,
+   "text": "পৃথিবীতে ঘরে ঘরে সমস্ত কুলকন্যারা"
+  },
+  {
+   "start": 5.804,
+   "end": 7.93,
+   "text": "এখন গভীর সুষুপ্তিতে নিমগ্ন।"
+  },
+  {
+   "start": 8.93,
+   "end": 12.286,
+   "text": "সেই আপনার ঘরে আপনার শয্যাটির মধ্যে"
+  },
+  {
+   "start": 12.464,
+   "end": 16.26,
+   "text": "নিস্তব্ধ রাত্রের নিশ্চিন্ত নিদ্রা যে কত সুখের তাহা"
+  },
+  {
+   "start": 16.56,
+   "end": 18.827,
+   "text": "ইতিপূর্ব্বে কেন সে বুঝিতে পারে নাই!"
+  },
+  {
+   "start": 20.427,
+   "end": 23.649,
+   "text": "ঘরের মেয়েরা কাল সকালবেলায় ঘরের মধ্যে জাগিয়া উঠিবে,"
+  },
+  {
+   "start": 24.199,
+   "end": 27.021,
+   "text": "নিঃসঙ্কোচে নিত্যকর্ম্মের মধ্যে প্রবৃত্ত হইবে,"
+  },
+  {
+   "start": 27.615,
+   "end": 30.98,
+   "text": "আর গৃহচ্যুতা হেমশশির এই নিদ্রাহীন রাত্রি"
+  },
+  {
+   "start": 31.2,
+   "end": 32.686,
+   "text": "কোন্‌খানে গিয়া প্রভাত হইবে,"
+  },
+  {
+   "start": 33.336,
+   "end": 35.032,
+   "text": "এবং সেই নিরানন্দ প্রভাতে"
+  },
+  {
+   "start": 35.352,
+   "end": 44.364,
+   "text": "তাহাদের সেই গলির ধারের ছোটখাট ঘরকন্নাটির উপর যখন সকালবেলাকার চিরপরিচিত শান্তিময় হাস্যপূর্ণ রৌদ্রটি আসিয়া পতিত হইবে"
+  },
+  {
+   "start": 45.065,
+   "end": 46.46,
+   "text": "তখন সেখানে সহসা"
+  },
+  {
+   "start": 46.64,
+   "end": 48.508,
+   "text": "কি লজ্জা প্রকাশিত হইয়া পড়িবে,"
+  },
+  {
+   "start": 49.209,
+   "end": 52.592,
+   "text": "কি লাঞ্ছনা কি হাহাকার জাগ্রত হইয়া উঠিবে!"
+  }
+ ],
+ "length_s": 54.592,
+ "shots": [
+  {
+   "beats": [
+    0,
+    1
+   ],
+   "subject": "an empty narrow North Calcutta lane at deep night, moonlit, no vehicle, no people, no animals: wheel ruts in the dust lead away between two rows of shut houses (the shut houses carry 'পৃথিবীতে ঘরে ঘরে'); the lane runs to a flat Calcutta horizon under the moon; the hooves and wheels fade away on the soundtrack, as if Hem's carriage has just turned out of sight (new still, stills-f01s014-fix-r3)",
+   "framing": "establishing wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push",
+    "zoom": 0.16,
+    "pan_x": 0.0,
+    "ease": "in"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "night",
+     "wheels",
+     "hooves"
+    ],
+    "music": "drone fades up (the hooves and wheels SFX fade away over the shot)"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "a grown daughter of a good family in a coloured, bordered sari, asleep under a mosquito net beside a brass oil lamp in her moonlit room (new still; the same daughter and room as shot 6)",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "push",
+    "zoom": 0.12,
+    "pan_x": 0.0,
+    "ease": "none"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "night"
+    ],
+    "music": "esraj opening phrase"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "Hem's own bed, empty, at night (PLANT): the same room, low wooden cot, white sheet and tall barred window as the pot-drop take 9p (shot 11), moonlight through the bars across the empty sheet (new still)",
+   "framing": "wide insert",
+   "motion": "glide",
+   "camera": {
+    "move": "push",
+    "zoom": 0.1,
+    "pan_x": 0.0,
+    "ease": "none"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "night"
+    ],
+    "music": "esraj"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "Hem in the shut carriage turns her face into the bar of moonlight between the slats; one slow blink (take f01s014-12a)",
+   "framing": "close-up",
+   "motion": "wan",
+   "wan_res": "1280x704",
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [
+    "hemshashi"
+   ],
+   "sound": {
+    "sfx": [
+     "wheels"
+    ],
+    "music": "esraj settles"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "Hem's eye at the slat, glistening, dark-brown iris (cut-in on her realisation; still 7-c1 with the mole removed by eav touchup, owner decision 27 Nov: no mole on Hem, as in 12a)",
+   "framing": "extreme close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push",
+    "zoom": 0.15,
+    "pan_x": 0.0,
+    "ease": "out",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "hemshashi"
+   ],
+   "sound": {
+    "sfx": [
+     "wheels"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    6
+   ],
+   "subject": "tomorrow's dawn: the same daughter as shot 2, in the same room and the same coloured, bordered sari, wakes and sits up on her bed, pushing back the mosquito net in pale dawn light (new still)",
+   "framing": "medium",
+   "motion": "glide",
+   "camera": {
+    "move": "push",
+    "zoom": 0.1,
+    "pan_x": 0.0,
+    "ease": "none"
+   },
+   "layer": "imagined",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "breeze"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    7
+   ],
+   "subject": "the paan-making place from scene 13: the careworn veiled mother (white sari, red border, head covered) sits on the straw mat folding green betel leaves; Hem's place on the mat is only empty space beside her (still stills-f01s014-fix-r2 c3; a slow flat push-in, owner decision 28 Nov 2026: a slow camera glide over a still instead of a Wan clip (v8's take had visible motion flaws): the betel leaf grew inside take 14y)",
+   "framing": "medium wide",
+   "motion": "glide",
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [
+    "hem_mother"
+   ],
+   "sound": {
+    "sfx": [
+     "breeze"
+    ],
+    "music": "drone"
+   },
+   "camera": {
+    "move": "push",
+    "zoom": 0.07,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true
+   }
+  },
+  {
+   "beats": [
+    8,
+    8
+   ],
+   "subject": "back to Hem in the shut carriage, sleepless: a new profile composition, distinct from 12a, her face striped by vertical bars of moonlight from the shutter slats; the slat bars sit centre-left, where shot 9's window bars sit, for the match (new still)",
+   "framing": "medium close-up, profile",
+   "motion": "glide",
+   "camera": {
+    "move": "push",
+    "zoom": 0.08,
+    "pan_x": 0.0,
+    "ease": "out",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [
+    "hemshashi"
+   ],
+   "sound": {
+    "sfx": [
+     "wheels"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    10
+   ],
+   "subject": "plain dissolve from Hem in the carriage to the barred window (owner change 27 Nov 2026: shot 8's picked still has horizontal slats, so no match cut): the house wall at sunrise, light crawling along the rays, the birdcage in the window (uncropped still stills-pilot2 f01s014-8 c2 with its motion-pilot2 depth map)",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push",
+    "zoom": 0.1,
+    "pan_x": 0.0,
+    "ease": "in",
+    "sweep": "down-left"
+   },
+   "layer": "imagined",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "breeze",
+     "crows"
+    ],
+    "music": "hushed sunrise phrase"
+   }
+  },
+  {
+   "beats": [
+    11,
+    11
+   ],
+   "subject": "the door beat: their little household by the lane in the morning sun; the veiled mother (white sari, red border, head covered) sweeps the courtyard with a few slow strokes of her long broom, pauses, then turns her head toward Hem's shut door (owner decision 27 Nov: re-take from the door still f01s014-13 with real sweeping, a new take and its continuation)",
+   "framing": "medium wide",
+   "motion": "wan",
+   "wan_res": "1280x704",
+   "actions": [
+    "the veiled mother sweeps the sunlit courtyard with a few slow strokes of her long broom, then pauses",
+    "she turns her head toward Hem's shut door"
+   ],
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [
+    "hem_mother"
+   ],
+   "sound": {
+    "sfx": [
+     "breeze",
+     "crows",
+     "broom"
+    ],
+    "music": "sunrise phrase, cut dead at the peak"
+   }
+  },
+  {
+   "beats": [
+    12,
+    13
+   ],
+   "subject": "PEAK: Hem's mother, matched to her look in shot 7 (round face, small gold stud earrings, ivory blouse with red trim), beside Hem's empty cot, her hand to her mouth, eyes wide; the round brass pot lies fallen on its side at her feet; a slow flat push-in (hard cut into silence; the pot crash is on the soundtrack; still c2 of stills-f01s014-fix-r4 with a second, upright pot painted out by touchup-f01s014-11-onepot, picked as f01s014-11; owner decision 29 Nov 2026 (v14): replaces frame 96 of take 9r, whose large disc earring, narrower face and missing pot did not match shot 7)",
+   "framing": "medium",
+   "motion": "glide",
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [
+    "hem_mother"
+   ],
+   "caption": "bottom",
+   "plants": [
+    3,
+    10
+   ],
+   "sound": {
+    "sfx": [
+     "pot"
+    ],
+    "music": "silence 0.4 s on the cut, then low drone"
+   },
+   "camera": {
+    "move": "push",
+    "zoom": 0.06,
+    "pan_x": 0.0,
+    "pan_y": 0.0,
+    "ease": "both",
+    "flat": true
+   }
+  },
+  {
+   "beats": [
+    14,
+    14
+   ],
+   "subject": "neighbours gather in the courtyard of the household: women neighbours and elders in front, round the grieving veiled mother (white sari, red border, head covered); a few men stand back at the gate to the lane; colour drains; carriage wheels carry into scene 15 (new still)",
+   "framing": "high wide, pull-back",
+   "motion": "glide",
+   "camera": {
+    "move": "pull",
+    "zoom": -0.12,
+    "pan_x": 0.0,
+    "ease": "out",
+    "zoom0": 1.17,
+    "drain": true
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [
+    "hem_mother"
+   ],
+   "sound": {
+    "sfx": [
+     "murmur",
+     "wheels"
+    ],
+    "music": "drone and esraj resolve"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 11,
+  "at": 45.065
+ }
+}

@@ -47,6 +47,9 @@ class AnonymousReadingStoresNothingTests(TestCase):
         self.assertContains(preview, "The River Notebook")
         self.assertNotContains(preview, 'id="complete-reading"')
         self.assertEqual(row_counts(), before)
+        # The excluded rate-limit rows hold only an API purpose and a hashed network key; nothing about the reader.
+        from accounts.models import RateLimitBucket
+        self.assertTrue(all(purpose.startswith("api_") for purpose in RateLimitBucket.objects.values_list("purpose", flat=True)))
         self.assertNotIn("sessionid", self.client.cookies)
 
 

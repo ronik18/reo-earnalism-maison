@@ -237,11 +237,72 @@ def title(request, locale, identifier):
         if pair.get('back'):back_cover='/api/v1/staff/draft-covers/'+pair['back']['asset_id']
     download_bootstrap = {"edition_revision_id":edition["edition_revision_id"],"unit_ids":[u["unit_id"] for u in units],"units":[{"unit_id":u["unit_id"],"title":u["title"]} for u in units],"formats":edition["downloadable_formats"],"title":edition["title"],"locale":edition["locale"]} if django_settings.FEATURES.get("offline_text_audio") and edition["published_at"] and request.user.is_authenticated else None
     sample = public_preview_data(request, edition) if django_settings.FEATURES.get("audio") else {}
+    listen_ready, watch_ready = media_formats_ready(edition)
+    reader_ready = bool(units) and "reader" in edition["formats"]  # text exists; access is a separate question
+    reader_url = reverse("web:reader", args=[locale, edition["edition_id"], units[0]["unit_id"]]) if reader_ready else None
+    read_needs_sign_in = reader_ready and not (reader_access or edition["preview_available"]) and not request.user.is_authenticated
+    if read_needs_sign_in:
+        reader_url = reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": reader_url})
+    title_formats = [
+        {"kind": "read", "available": reader_ready, "url": reader_url, "needs_sign_in": read_needs_sign_in},
+        {"kind": "listen", "available": listen_ready, "url": reverse("web:player", args=[locale, edition["edition_id"]]) if listen_ready else None},
+        {"kind": "film", "available": watch_ready, "url": reverse("web:video", args=[locale, edition["edition_id"]]) if watch_ready else None},
+    ]
+    length = {"minutes": read_minutes(total_read_chars(edition["edition_revision_id"])), "parts": len(units)}
     from learning.classroom import is_teacher
     creators = edition_creators(edition["edition_id"])
     # A one-part story whose only unit is named after the book needs no Contents list.
     single_unit_is_book = len(units) == 1 and " ".join(str(units[0].get("title") or "").split()).casefold() == " ".join(str(edition["title"]).split()).casefold()
-    return page(request, locale, "web/title.html", teacher=is_teacher(request.user), edition=edition, creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=django_settings.FEATURES.get("audio") and "audio" in edition["formats"], video_available=django_settings.FEATURES.get("video") and "video" in edition["formats"], audio_sample=sample.get("audio"), allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
+    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=listen_ready, video_available=watch_ready, audio_sample=sample.get("audio"), allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
+
+
+READ_CHARS_PER_MINUTE = 900  # The one Python estimate: title length, preview ending. The reader toolbar's own copy is client/state.ts minutesRemaining.
+
+
+def media_formats_ready(edition):
+    """(listen, watch): the format is switched on and offered; edition["formats"] is already limited to formats backed by a ready asset (library.services.available_formats). One rule for the title page, the player link and the preview ending."""
+    formats = edition.get("formats", [])
+    return bool(django_settings.FEATURES.get("audio")) and "audio" in formats, bool(django_settings.FEATURES.get("video")) and "video" in formats
+
+
+def total_read_chars(revision_id):
+    from django.db.models import Sum
+    from django.db.models.functions import Length
+    from library.models import Paragraph
+    return Paragraph.objects.filter(unit__revision_id=revision_id).aggregate(n=Sum(Length("text")))["n"] or 0
+
+
+def read_minutes(chars):
+    """Whole minutes to read this many characters, rounded up; 0 when there is nothing."""
+    return -(-chars // READ_CHARS_PER_MINUTE) if chars > 0 else 0
+
+
+def remaining_read_minutes(revision_id, shown_chars):
+    """Whole minutes left after the preview, from the stored text; None when there is nothing to estimate."""
+    return read_minutes(total_read_chars(revision_id) - shown_chars) or None
+
+
+def crlf_indexes(paragraphs):
+    """Per anchor, the stored code-point index of each CR that starts a CRLF. Sentence offsets count both characters
+    (library/sentences.py, Python len on the untouched text) while the HTML parser folds CRLF into one LF, so the
+    reader maps offsets past them (client/sentences.ts domOffset). Only paragraphs that hold a CRLF are listed."""
+    found = {}
+    for p in paragraphs:
+        text = p.get("text") or ""
+        if "\r\n" in text:
+            found[str(p["anchor_id"])] = [i for i in range(len(text) - 1) if text[i] == "\r" and text[i + 1] == "\n"]
+    return found
+
+
+def preview_ending(request, locale, edition_id, edition, document, destination):
+    """Fields for the signed-out preview ending: title, minutes left, and the other formats that really exist."""
+    listen, watch = media_formats_ready(edition)
+    fields = {"edition_title": edition.get("title", ""), "formats": {"listen": listen, "watch": watch},
+              "remaining_minutes": remaining_read_minutes(edition["edition_revision_id"], sum(len(p["text"]) for p in document.get("paragraphs", [])))}
+    for flag, name, url_name in ((listen, "listen", "web:player"), (watch, "watch", "web:video")):
+        if flag:
+            fields[name + "_sign_in_url"] = reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": reverse(url_name, args=[locale, edition_id])})
+    return fields
 
 
 @require_GET
@@ -266,11 +327,19 @@ def reader(request, locale, edition_id, unit_id=None):
     except (TypeError, ValueError):
         offset = 0
     bootstrap = {"edition_id": str(edition_id), "edition_revision_id": str(edition["edition_revision_id"]), "unit_id": str(unit_id), "content_locale": edition["locale"], "authenticated": request.user.is_authenticated, "anchor": request.GET.get("anchor", ""), "offset_chars": offset,"member_id":str(request.user.public_id) if request.user.is_authenticated else None,"device_id":str(request.device.id) if getattr(request,"device",None) else None}
+    bootstrap["crlf"] = crlf_indexes(document.get("paragraphs", []))
     units=edition_units(edition_id,territory=trusted_territory(request),user=request.user)
     index=next((i for i,u in enumerate(units) if u["unit_id"]==str(unit_id)),0)
     bootstrap["previous_unit_url"]=reverse("web:reader",args=[locale,edition_id,units[index-1]["unit_id"]]) if index>0 else None
     bootstrap["next_unit_url"]=reverse("web:reader",args=[locale,edition_id,units[index+1]["unit_id"]]) if index+1<len(units) else None
     bootstrap["player_url"]=reverse("web:player",args=[locale,edition_id]) if request.user.is_authenticated and django_settings.FEATURES.get("audio") and "audio" in edition["formats"] else None
+    format_switch = []
+    if request.user.is_authenticated and not document.get("preview"):
+        listen_ready, watch_ready = media_formats_ready(edition)
+        if listen_ready:
+            format_switch.append({"kind": "listen", "url": reverse("web:player", args=[locale, edition_id]) + "?" + urlencode({"unit_id": unit_id})})
+        if watch_ready:
+            format_switch.append({"kind": "watch", "url": reverse("web:video", args=[locale, edition_id]) + "?" + urlencode({"unit_id": unit_id})})
     destination = request.get_full_path()
     if document.get("preview") and document.get("boundary"):
         boundary = document["boundary"]
@@ -283,8 +352,22 @@ def reader(request, locale, edition_id, unit_id=None):
         if not bootstrap["preview_continues"]:
             bootstrap["next_unit_url"]=None
         bootstrap["player_url"]=None
+        bootstrap.update(preview_ending(request, locale, edition_id, edition, document, destination))
+    saved_theme = None
+    if request.user.is_authenticated:
+        try:
+            saved_theme = request.user.preferences.reader_theme
+            if saved_theme == "system":
+                saved_theme = None
+        except ObjectDoesNotExist:
+            pass
+    preview_copy = None
+    if document.get("preview"):
+        from .i18n import text as ui_text
+        before, _, after = ui_text("preview_signin_finish").partition("{title}")
+        preview_copy = {"before": before, "after": after, "minutes": bootstrap.get("remaining_minutes")}
     pair = None if document.get("preview") or not request.user.is_authenticated else parallel_rows(document, parallel_companion(request.user, edition_id, unit_id, territory=trusted_territory(request)))
-    return page(request, locale, "web/reader.html", document=document, edition=edition, creators=edition_creators(edition["edition_id"]), translation=edition_translation(edition["edition_id"]), pair=pair, bootstrap=bootstrap, focused=True, active_nav="explore", return_to=destination)
+    return page(request, locale, "web/reader.html", document=document, preview_copy=preview_copy, preview_bootstrap=bootstrap, format_switch=format_switch, edition=edition, creators=edition_creators(edition["edition_id"]), translation=edition_translation(edition["edition_id"]), pair=pair, bootstrap=bootstrap, focused=True, active_nav="explore", return_to=destination, reader_theme=saved_theme, has_chapters=any(p.get("kind") == "heading" for p in document.get("paragraphs", [])))
 
 
 def parallel_rows(document, companion):
@@ -1015,7 +1098,11 @@ def video(request,locale,edition_id):
             from reader.models import Progress
             try:
                 revision = authorize_revision(request.user, edition["edition_revision_id"], "video", territory=trusted_territory(request))
-                rows = Asset.objects.filter(revision=revision, kind="video", provider="stream", state="ready", unit__isnull=False, duration_ms__gt=0, duration_ms=F("unit__duration_ms")).select_related("unit").annotate(video_ordinal=F("unit__ordinal"))
+                from library.services import video_provider
+                provider = video_provider()
+                rows = Asset.objects.filter(revision=revision, kind="video", provider=provider, state="ready", unit__isnull=False, duration_ms__gt=0).select_related("unit").annotate(video_ordinal=F("unit__ordinal"))
+                if provider == "stream":
+                    rows = rows.filter(duration_ms=F("unit__duration_ms"))
                 selected = None
                 if request.GET.get("asset"):
                     selected = rows.filter(pk=UUID(request.GET["asset"])).first()
@@ -1029,17 +1116,27 @@ def video(request,locale,edition_id):
                 assets = chapter_page["items"]
                 if selected is not None and all(asset.id != selected.id for asset in assets):
                     assets = [selected, *assets]
-                chapters = [{"asset_id":str(asset.id), "unit_id":str(asset.unit_id), "duration_ms":asset.duration_ms, "title":asset.unit.title} for asset in assets]
+                captioned = set(Asset.objects.filter(revision=revision, kind="video_captions", state="ready", unit_id__in=[asset.unit_id for asset in assets]).values_list("unit_id", flat=True))
+                chapters = [{"asset_id":str(asset.id), "unit_id":str(asset.unit_id), "duration_ms":asset.duration_ms, "title":asset.unit.title, "provider":asset.provider,
+                             "sha256":asset.sha256 if asset.provider == "r2" else None,
+                             "captions_url":f"/api/v1/content/video-captions/{asset.id}" if asset.provider == "r2" and asset.unit_id in captioned else None} for asset in assets]
                 next_cursor = chapter_page["next_cursor"]
                 if chapters:
-                    boot.update(enabled=True, chapters=chapters, asset_id=chapters[0]["asset_id"], unit_id=chapters[0]["unit_id"], duration_ms=chapters[0]["duration_ms"], stream_customer_host=customer_host())
+                    boot.update(enabled=True, chapters=chapters, asset_id=chapters[0]["asset_id"], unit_id=chapters[0]["unit_id"], duration_ms=chapters[0]["duration_ms"])
+                    if provider == "stream":
+                        boot["stream_customer_host"] = customer_host()
                     if selected:
                         boot["start_asset_id"] = str(selected.id)
+                        # The reader's Watch switch opens the film at the mapped place: an integer within the film.
+                        raw_start = request.GET.get("position_ms", "")
+                        if raw_start.isascii() and raw_start.isdigit() and len(raw_start) <= 12:
+                            boot["start_ms"] = min(int(raw_start), selected.duration_ms)
             except DomainError as exc:
                 if exc.code not in {"entitlement_required", "access_denied", "email_verification_required"}:
                     raise
     if "reader" in edition["formats"]:
         boot["reader_url"]=reverse("web:reader-start",args=[locale,edition_id])
+        boot["reader_unit_url"]=reverse("web:reader",args=[locale,edition_id,UUID(int=0)]).replace(str(UUID(int=0)),"{unit_id}")
     if django_settings.FEATURES.get("audio") and "audio" in edition["formats"]:
         boot["player_url"]=reverse("web:player",args=[locale,edition_id])
     return page(request,locale,"web/video.html",edition=edition,bootstrap=boot,next_cursor=next_cursor,focused=True,active_nav="series")
@@ -1119,6 +1216,10 @@ def player(request, locale, edition_id, unit_id=None):
     chapters=media_chapters(request.user,edition["edition_revision_id"],territory=trusted_territory(request))
     if not chapters:return error_page(request,locale,"not_available",404)
     bootstrap={"edition_id":str(edition_id),"edition_revision_id":edition["edition_revision_id"],"title":edition["title"],"locale":edition["locale"],"chapters":chapters,"reader_url":reverse("web:reader-start",args=[locale,edition_id])}
+    if edition.get("cover"):bootstrap.update(cover_url=edition["cover"]["url"],cover_width=edition["cover"]["width"],cover_height=edition["cover"]["height"])
+    from library.services import catalog_card
+    creators=catalog_card(edition_id,territory=trusted_territory(request),user=request.user).get("creators") or []
+    if creators:bootstrap["author"]=", ".join(creators)
     selected=next((chapter for chapter in chapters if chapter["asset_id"]==request.GET.get("asset") or chapter["unit_id"]==str(unit_id or request.GET.get("unit_id"))),None)
     if selected:
         try:start=max(0,min(selected["duration_ms"],int(request.GET.get("position_ms","0"))))

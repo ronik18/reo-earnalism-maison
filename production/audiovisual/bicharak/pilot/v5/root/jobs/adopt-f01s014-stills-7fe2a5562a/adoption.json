@@ -1,0 +1,59 @@
+{
+  "binding": {
+    "stills": {
+      "f01s014-11": {
+        "gate": {
+          "level": null,
+          "why": "hand-copied file with no gate result of its own"
+        },
+        "hand_copied": {
+          "declared_from": {
+            "file": "f01s014-9--c4.png",
+            "job_id": "stills-pilot7-f01s014",
+            "relation": "derived by hand, as the operator declares (not byte-identical; not verified)",
+            "sha256": "89d3ee4f8c871a20f01ad9b0bf7787dfd8c26544da3de7f544590bf93a48d7fe"
+          },
+          "file": "../../v6/art/f01s014-9-onepupil.png",
+          "reason": "owner decision 28 Nov 2026: shot 11 is a slow flat push-in on the mother beside the empty bed; no frame of take 9r after the drop is clean (the pot is a teapot on the bed), so the corrected one-pupil start still is used: stills-pilot7-f01s014 f01s014-9 c4 with its extra pupil filled by eav touchup job touchup-f01s014-9-onepupil-r2 (title root, OpenCV, 0 CU; output sha256 b3c78316...6798, identical to this file), original c4 unchanged; facegate pass, two eyes with one pupil each",
+          "sha256": "b3c78316751758ef39d3395005061cb72ed7401ae65f6af9f4ad958290ab6798",
+          "traced": [
+            {
+              "file": "f01s014-9-onepupil.png",
+              "job_id": "clips-f01s014-fix-r2",
+              "relation": "identical to the job's input image"
+            }
+          ]
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "black-forest-labs/FLUX.1-schnell"
+        }
+      }
+    }
+  },
+  "files": {
+    "f01s014-11--c1.png": "b3c78316751758ef39d3395005061cb72ed7401ae65f6af9f4ad958290ab6798"
+  },
+  "job": {
+    "items": [
+      {
+        "base": "f01s014-11",
+        "candidate": 1,
+        "key": "f01s014-11--c1"
+      }
+    ],
+    "scene": "f01s014"
+  },
+  "job_id": "adopt-f01s014-stills-7fe2a5562a",
+  "kind": "stills",
+  "motion_gates": {},
+  "plan_sha256": "34bbd8e4adf0a7eb363a81fe36abce5968f64f776ebbe362890e12c37194423b",
+  "scene": "f01s014",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "../adopt-f01s014-11.json",
+    "sha256": "8267b8d9ac0bdc498ff6a572f8242dd8447643d3c554c3a978c9ba528e2985ca"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}

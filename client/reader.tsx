@@ -1,4 +1,4 @@
-import { PreviewBoundary, FormatSwitch } from "./media-sheets";
+import { PreviewBoundary, PreviewEnding, FormatSwitch, MediaSheet } from "./media-sheets";
 import { QueueRecovery } from "./recovery";
 import { enqueue, queued, discardQueuedProgress } from "./queue";
 import { setIdentity } from "./offline";
@@ -8,8 +8,26 @@ import {
   useState,
   type CSSProperties,
   type FormEvent,
+  type ReactNode,
 } from "react";
 import { mountIsland } from "./lifecycle";
+import { clearFollow, drawFollow } from "./follow-dom";
+import {
+  autoscrollAllowed,
+  currentHighlight,
+  followScrollDelta,
+  isUserScroll,
+  mapFailed,
+  mapFetchPlan,
+  type MapEntry,
+  OWN_SCROLL_MS,
+  PLAYBACK_EVENT,
+  PLAYBACK_REQUEST_EVENT,
+  type FollowMap,
+  type PlaybackDetail,
+  annotationSpan,
+  storedOffset,
+} from "./sentences";
 import { setupParallel } from "./parallel";
 import {
   api,
@@ -24,8 +42,32 @@ import {
   progressConflictDecision,
   meaningfulSelection,
   samePosition,
+  observedPosition,
   pageCount,
   type Position,
+  runListenSwitch,
+  runWatchSwitch,
+  listenFallback,
+  flushPreferenceSave,
+  type ListenSwitchResult,
+  initialReaderTheme,
+  progressFraction,
+  minutesRemaining,
+  headingsFor,
+  toolbarHidden,
+  toolbarPinned,
+  READER_FONT_SIZES,
+  stepFont,
+  alignmentOptions,
+  effectiveAlignment,
+  READER_WIDTHS,
+  widthMeasure,
+  PREFERENCE_SAVE_MS,
+  createDebouncedSaver,
+  createSaveQueue,
+  radioKeyTarget,
+  stepLeading,
+  leadingFloor,
 } from "./state";
 interface Boot {
   edition_id: string;
@@ -46,6 +88,13 @@ interface Boot {
   title_url?: string;
   sign_in_url?: string;
   pass_url?: string;
+  edition_title?: string;
+  remaining_minutes?: number | null;
+  formats?: { listen?: boolean; watch?: boolean };
+  listen_sign_in_url?: string;
+  watch_sign_in_url?: string;
+  /** Per anchor, the stored index of each CR that starts a CRLF (web/views.py crlf_indexes); see sentences.ts domOffset. */
+  crlf?: Record<string, number[]>;
 }
 interface Progress {
   version: number;
@@ -74,15 +123,57 @@ interface Annotation {
   anchor_status: string;
   range: Range;
 }
+function prefersDark(): boolean {
+  try {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  } catch {
+    return false;
+  }
+}
 const defaultPreferences = {
   reader_font_size: 20,
   reader_line_height: 1.65,
   reader_margins: "comfortable",
   reader_alignment: "start",
-  reader_theme: "light",
+  reader_theme: "system",
   reader_typeface: "serif",
   reader_layout: "scroll",
 };
+function RadioGroup({ labelledBy, className, value, options, onSelect }: {
+  labelledBy: string;
+  className: string;
+  value: string;
+  options: Array<{ value: string; className: string; content: ReactNode }>;
+  onSelect: (value: string) => void;
+}) {
+  const refs = useRef<Array<HTMLButtonElement | null>>([]);
+  const checked = Math.max(options.findIndex((o) => o.value === value), 0);
+  return (
+    <div className={className} role="radiogroup" aria-labelledby={labelledBy}>
+      {options.map((o, i) => (
+        <button
+          key={o.value}
+          ref={(el) => { refs.current[i] = el; }}
+          type="button"
+          role="radio"
+          aria-checked={i === checked}
+          tabIndex={i === checked ? 0 : -1}
+          className={o.className}
+          onClick={() => onSelect(o.value)}
+          onKeyDown={(e) => {
+            const to = radioKeyTarget(e.key, i, options.length);
+            if (to === undefined) return;
+            e.preventDefault();
+            onSelect(options[to].value);
+            refs.current[to]?.focus();
+          }}
+        >
+          {o.content}
+        </button>
+      ))}
+    </div>
+  );
+}
 function Reader({ boot }: { boot: Boot }) {
   const fullReader = boot.authenticated && !boot.preview;
   const reading = document.getElementById("reading-text")!;
@@ -145,12 +236,15 @@ function Reader({ boot }: { boot: Boot }) {
   const conflictPosition = useRef<Position | undefined>(undefined);
   const [preferences, setPreferences] = useState<Partial<Preferences>>(() => {
     try {
-      const prefs = {
-        ...defaultPreferences,
-        ...JSON.parse(
-          localStorage.getItem("maison.reader.preferences") || "{}",
-        ),
-      };
+      const stored = JSON.parse(
+        localStorage.getItem("maison.reader.preferences") || "{}",
+      );
+      const prefs = { ...defaultPreferences, ...stored };
+      prefs.reader_theme =
+        document.body.dataset.readerThemeSaved ||
+        (["light", "sepia", "dark", "true_black"].includes(stored.reader_theme)
+          ? stored.reader_theme
+          : "system");
       prefs.reader_line_height = Math.max(
         prefs.reader_line_height,
         boot.content_locale === "bn" ? 1.8 : 1.5,
@@ -162,7 +256,7 @@ function Reader({ boot }: { boot: Boot }) {
   });
   const preferenceVersion = useRef<number | undefined>(undefined);
   const [settingsStatus, setSettingsStatus] = useState("");
-  const settings = useRef<HTMLDialogElement>(null);
+  const [comfortOpen, setComfortOpen] = useState(false);
   const noteDialog = useRef<HTMLDialogElement>(null);
   const selection = useRef<{ range: Range; quote: string } | undefined>(
     undefined,
@@ -174,11 +268,15 @@ function Reader({ boot }: { boot: Boot }) {
   const [pages, setPages] = useState({ current: 1, total: 1 });
   const progressPath = `/me/progress/${boot.edition_id}/reader`;
   const completePath = `/me/completion/${boot.edition_id}/reader`;
+  /** An exact place set by jump() stays as it is until the reader scrolls by hand (see observedPosition). */
+  const heldPosition = useRef(false);
   function jump(p?: Position) {
     if (!p) return;
     const item = paragraphs.current.find((n) => n.anchor === p.anchor_id);
     if (item) {
       position.current = p;
+      heldPosition.current = true;
+      ownScrollUntil.current = Date.now() + OWN_SCROLL_MS; // the scroll event this jump causes is not the reader's
       item.node.scrollIntoView({ block: "start", behavior: "instant" });
     }
   }
@@ -377,15 +475,23 @@ function Reader({ boot }: { boot: Boot }) {
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         const first = visible[0]?.target as HTMLElement | undefined;
         if (first)
-          position.current = {
-            format: "reader",
-            unit_id: boot.unit_id,
-            anchor_id: first.dataset.anchor!,
-            offset_chars: 0,
-          };
+          position.current = observedPosition(
+            position.current,
+            boot.unit_id,
+            first.dataset.anchor!,
+            heldPosition.current,
+          );
       },
       { rootMargin: "-15% 0px -55% 0px" },
     );
+    // A hand scroll releases a place held by jump(): from then on the observer follows the reader again.
+    const release = (event: Event) => {
+      if (isUserScroll(event.type, (event as KeyboardEvent).key, Date.now(), ownScrollUntil.current))
+        heldPosition.current = false;
+    };
+    for (const type of ["wheel", "touchmove", "keydown"])
+      window.addEventListener(type, release, { passive: true });
+    window.addEventListener("scroll", release, { passive: true, capture: true });
     paragraphs.current.forEach((p) => observer.observe(p.node));
     const measure = () =>
       setPages({
@@ -412,13 +518,21 @@ function Reader({ boot }: { boot: Boot }) {
           acceptProgress(saved);
           setCompletion(finished);
           preferenceVersion.current = prefs.version;
-          setPreferences({
+          queue.current!.rebase(readerKeys(prefs));
+          // A setting changed before the load finished stays as the reader set it (it is still to be saved).
+          const unsaved = Object.fromEntries(
+            queue.current!.dirty().map((key) => [key, (latestPreferences.current as Record<string, unknown>)[key]]),
+          );
+          const loaded = {
             ...prefs,
             reader_line_height: Math.max(
               prefs.reader_line_height,
               boot.content_locale === "bn" ? 1.8 : 1.5,
             ),
-          });
+            ...unsaved,
+          } as Partial<Preferences>;
+          latestPreferences.current = loaded;
+          setPreferences(loaded);
           if (!boot.anchor && saved.location?.unit_id === boot.unit_id)
             jump(saved.location);
           hydrated.current = true;
@@ -455,10 +569,13 @@ function Reader({ boot }: { boot: Boot }) {
       reading.addEventListener(event, interaction, { passive: true });
     document.addEventListener("visibilitychange", visibility);
     const trigger = document.getElementById("reader-settings-trigger");
-    const show = () => settings.current?.showModal();
+    const show = () => setComfortOpen(true);
     trigger?.addEventListener("click", show);
     return () => {
       observer.disconnect();
+      for (const type of ["wheel", "touchmove", "keydown"])
+        window.removeEventListener(type, release);
+      window.removeEventListener("scroll", release, { capture: true });
       resize.disconnect();
       clearInterval(timer);
       reading.removeEventListener("scroll", measure);
@@ -480,20 +597,19 @@ function Reader({ boot }: { boot: Boot }) {
     reader.style.setProperty("--reader-leading", String(leading));
     reader.style.setProperty(
       "--reader-measure",
-      (
-        { compact: "55ch", comfortable: "65ch", wide: "72ch" } as Record<
-          string,
-          string
-        >
-      )[preferences.reader_margins || "comfortable"],
+      widthMeasure(preferences.reader_margins),
     );
     reader.style.setProperty(
       "--reader-alignment",
-      preferences.reader_alignment || "start",
+      effectiveAlignment(preferences.reader_alignment, boot.content_locale),
     );
     for (const name of ["light", "paper", "sepia", "dark", "ink", "true_black"])
       reader.classList.remove("reader-" + name);
-    reader.classList.add("reader-" + (preferences.reader_theme || "light"));
+    const theme = initialReaderTheme(preferences.reader_theme, prefersDark());
+    reader.classList.add("reader-" + theme);
+    for (const name of ["light", "sepia", "dark", "true_black"])
+      document.body.classList.remove("reader-theme-" + name);
+    document.body.classList.add("reader-theme-" + theme);
     reader.classList.toggle("sans", preferences.reader_typeface === "sans");
     reader.dataset.layout = preferences.reader_layout || "scroll";
   }, [preferences]);
@@ -512,10 +628,16 @@ function Reader({ boot }: { boot: Boot }) {
         .sort(
           (a, b) => a.range.start_offset_chars - b.range.start_offset_chars,
         );
+      // Annotation ranges are stored-text offsets; the page text lost one character per CRLF (sentences.ts domOffset).
+      const crlf = boot.crlf?.[p.anchor];
       for (const n of records) {
-        const start = n.range.start_offset_chars,
-          end = n.range.end_offset_chars;
-        if (start < cursor || end > chars.length || end <= start) continue;
+        const span = annotationSpan(
+          [n.range.start_offset_chars, n.range.end_offset_chars],
+          crlf,
+          chars.length,
+        );
+        if (!span || span[0] < cursor) continue;
+        const [start, end] = span;
         fragment.append(
           document.createTextNode(chars.slice(cursor, start).join("")),
         );
@@ -531,6 +653,248 @@ function Reader({ boot }: { boot: Boot }) {
       p.node.replaceChildren(fragment);
     });
   }, [notes]);
+  /** Follow-along: the sentence (or paragraph) the persistent player is narrating, drawn without changing the text. */
+  const [follow, setFollow] = useState<{
+    anchor: string;
+    range: [number, number] | null;
+    playing: boolean;
+  }>();
+  const followNow = useRef(follow);
+  /** Maps by the asset actually playing; null once the server said that rendition has none. */
+  const followMaps = useRef<Map<string, MapEntry>>(new Map());
+  const [followUnavailable, setFollowUnavailable] = useState(false);
+  const lastUserScroll = useRef<number | undefined>(undefined);
+  const ownScrollUntil = useRef(0);
+  const noteUserScroll = (type: string, key?: string) => {
+    if (isUserScroll(type, key, Date.now(), ownScrollUntil.current))
+      lastUserScroll.current = Date.now();
+  };
+  const ownScroll = () => {
+    ownScrollUntil.current = Date.now() + OWN_SCROLL_MS;
+  };
+  useEffect(() => {
+    if (!fullReader || !boot.player_url) return;
+    let cancelled = false;
+    const heard = (event: Event) => {
+      const d = (event as CustomEvent<PlaybackDetail | undefined>).detail;
+      if (
+        !d ||
+        d.closed ||
+        d.edition_id !== boot.edition_id ||
+        d.unit_id !== boot.unit_id
+      ) {
+        followNow.current = undefined;
+        setFollow(undefined);
+        setFollowUnavailable(false);
+        return;
+      }
+      const entry = followMaps.current.get(d.asset_id);
+      const plan = mapFetchPlan(entry, Date.now());
+      if (plan === "fetch") {
+        followMaps.current.set(d.asset_id, "loading");
+        api<{ maps: (FollowMap & { asset_id: string })[] }>(
+          `/content/mappings/${boot.edition_revision_id}?unit_id=${boot.unit_id}&asset_id=${d.asset_id}`,
+        )
+          .then((r) => {
+            const mine = r.maps.filter((m) => m.asset_id === d.asset_id);
+            followMaps.current.set(d.asset_id, {
+              maps: mine.length ? mine : null,
+            });
+            if (!cancelled)
+              window.dispatchEvent(new Event(PLAYBACK_REQUEST_EVENT)); // only after a successful load
+          })
+          .catch(() =>
+            followMaps.current.set(d.asset_id, mapFailed(entry, Date.now())),
+          ); // backs off; no replay request
+        return;
+      }
+      if (
+        plan === "wait" ||
+        !entry ||
+        entry === "loading" ||
+        "failures" in entry
+      )
+        return;
+      const known = entry.maps as FollowMap[] | null;
+      setFollowUnavailable(known === null);
+      if (known === null) {
+        followNow.current = undefined;
+        setFollow(undefined);
+        return;
+      }
+      const before = followNow.current;
+      const now = currentHighlight(known, before?.anchor ?? null, d.ms);
+      if (!now.anchorId) return; // before the first segment or in a silent gap: keep what is shown
+      if (
+        before &&
+        before.anchor === now.anchorId &&
+        before.playing === d.playing &&
+        before.range?.[0] === now.range?.[0] &&
+        before.range?.[1] === now.range?.[1]
+      )
+        return;
+      followNow.current = {
+        anchor: now.anchorId,
+        range: now.range,
+        playing: d.playing,
+      };
+      setFollow(followNow.current);
+    };
+    const byHand = (event: Event) =>
+      noteUserScroll(event.type, (event as KeyboardEvent).key);
+    window.addEventListener(PLAYBACK_EVENT, heard);
+    for (const type of ["wheel", "touchmove", "keydown"])
+      window.addEventListener(type, byHand, { passive: true });
+    window.addEventListener("scroll", byHand, { passive: true, capture: true });
+    window.dispatchEvent(new Event(PLAYBACK_REQUEST_EVENT));
+    return () => {
+      cancelled = true;
+      window.removeEventListener(PLAYBACK_EVENT, heard);
+      for (const type of ["wheel", "touchmove", "keydown"])
+        window.removeEventListener(type, byHand);
+      window.removeEventListener("scroll", byHand, { capture: true });
+      clearFollow(reading);
+    };
+  }, []);
+  // Immersive toolbar: hides on a scroll down by hand, returns on scroll up, tap or focus. The reader's own
+  // follow-along autoscroll (ownScroll, then the scroll event it causes) neither hides nor shows it, so it never
+  // fights the audio; only isUserScroll() events count. Focus inside it keeps it shown (keyboard focus only, so a tap does not pin it; CSS :has(:focus-visible) too).
+  const [headings] = useState(() => headingsFor(reading.innerHTML));
+  const [chaptersOpen, setChaptersOpen] = useState(false);
+  useEffect(() => {
+    const bar = document.querySelector<HTMLElement>(".reader-toolbar");
+    const hairline = document.getElementById("reader-progress");
+    const fill = hairline?.firstElementChild as HTMLElement | null;
+    const minutes = document.getElementById("reader-minutes");
+    const chapters = document.getElementById("reader-chapters-trigger");
+    const chars = paragraphs.current.reduce((n, p) => n + p.text.length, 0);
+    let lastTop = window.scrollY;
+    const measureProgress = () => {
+      const paged = reader.dataset.layout === "paginated";
+      const fraction = paged
+        ? progressFraction(
+            reading.scrollLeft,
+            reading.scrollWidth,
+            reading.clientWidth,
+          )
+        : progressFraction(
+            Math.max(0, window.scrollY - reading.offsetTop),
+            reading.offsetHeight,
+            window.innerHeight,
+          );
+      if (fill) fill.style.transform = `scaleX(${fraction})`;
+      const left = minutesRemaining(Math.round(chars * (1 - fraction)));
+      const pct = Math.round(fraction * 100);
+      hairline?.setAttribute("aria-valuenow", String(pct));
+      hairline?.setAttribute(
+        "aria-valuetext",
+        left ? `${pct}%, ${left} ${t("min_left")}` : `${pct}%`,
+      );
+      // The number stays with "min" (no-break space) when a narrow toolbar breaks the label over two lines.
+      if (minutes) minutes.textContent = left ? `${left}\u00a0${t("min_left")}` : "";
+    };
+    const keyboardInside = () => {
+      const f = document.activeElement;
+      return toolbarPinned(
+        !!f && !!bar?.contains(f),
+        !!f && f.matches(":focus-visible"),
+      );
+    };
+    const pinned = keyboardInside;
+    const measureBar = () =>
+      document.documentElement.style.setProperty(
+        "--reader-toolbar-h",
+        `${bar?.offsetHeight ?? 60}px`,
+      );
+    measureBar();
+    const barSize = bar ? new ResizeObserver(measureBar) : undefined;
+    if (bar) barSize?.observe(bar);
+    const place = (hidden: boolean) => bar?.classList.toggle("is-hidden", hidden);
+    const onScroll = () => {
+      measureProgress();
+      const top = window.scrollY;
+      const mine = !isUserScroll("scroll", undefined, Date.now(), ownScrollUntil.current);
+      if (!mine && bar)
+        place(
+          toolbarHidden(bar.classList.contains("is-hidden"), lastTop, top, pinned()),
+        );
+      lastTop = top;
+    };
+    const onTap = () => {
+      if (bar?.classList.contains("is-hidden")) place(false);
+    };
+    const onFocus = () => {
+      if (keyboardInside()) place(false);
+    };
+    const openChapters = () => setChaptersOpen(true);
+    if (chapters) chapters.hidden = headings.length === 0;
+    measureProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measureProgress);
+    reading.addEventListener("scroll", measureProgress, { passive: true });
+    reader.addEventListener("click", onTap);
+    bar?.addEventListener("focusin", onFocus);
+    chapters?.addEventListener("click", openChapters);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measureProgress);
+      reading.removeEventListener("scroll", measureProgress);
+      reader.removeEventListener("click", onTap);
+      bar?.removeEventListener("focusin", onFocus);
+      chapters?.removeEventListener("click", openChapters);
+      barSize?.disconnect();
+    };
+  }, []);
+  function jumpToChapter(id: string) {
+    noteUserScroll("page-button"); // a chapter jump is the reader's own choice: follow-along pauses 5 s
+    setChaptersOpen(false);
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: "instant", block: "start", inline: "start" });
+  }
+  useEffect(() => {
+    if (!follow) return clearFollow(reading);
+    const p = paragraphs.current.find((item) => item.anchor === follow.anchor);
+    if (!p) return;
+    const rect = drawFollow(p.node, follow.range, boot.crlf?.[follow.anchor]);
+    if (
+      !follow.playing ||
+      !rect ||
+      !autoscrollAllowed(Date.now(), lastUserScroll.current)
+    )
+      return;
+    const box = rect();
+    if (preferences.reader_layout === "paginated") {
+      const page = reading.clientWidth + 50;
+      const left =
+        Math.floor(
+          (box.left -
+            reading.getBoundingClientRect().left +
+            reading.scrollLeft) /
+            page,
+        ) * page;
+      if (Math.abs(left - reading.scrollLeft) > 1) {
+        ownScroll();
+        reading.scrollTo({ left, behavior: "instant" });
+      }
+    } else {
+      // The visible band: below the toolbar (while shown) and above the docked persistent player.
+      const bar = document.querySelector<HTMLElement>(".reader-toolbar");
+      const barBottom = bar && !bar.classList.contains("is-hidden") ? bar.getBoundingClientRect().bottom : 0;
+      const top = Math.max(0, barBottom);
+      const dock = document
+        .querySelector<HTMLElement>("#persistent-media [data-persistent-player]")
+        ?.getBoundingClientRect();
+      let bottom = window.innerHeight;
+      if (dock && dock.height > 0 && dock.top > top && dock.top < bottom) bottom = dock.top;
+      if (bottom - top < 120) bottom = window.innerHeight; // an expanded player leaves no band: use the screen
+      const delta = followScrollDelta(box, { top, bottom });
+      if (delta) {
+        ownScroll();
+        window.scrollBy({ top: delta, behavior: "instant" });
+      }
+    }
+  }, [follow, notes, preferences.reader_font_size, preferences.reader_margins, preferences.reader_layout, preferences.reader_typeface, preferences.reader_alignment, preferences.reader_line_height]);
   function selectParagraph(anchor: string) {
     const p =
       paragraphs.current.find((p) => p.anchor === anchor) ||
@@ -542,7 +906,7 @@ function Reader({ boot }: { boot: Boot }) {
         start_anchor_id: p.anchor,
         start_offset_chars: 0,
         end_anchor_id: p.anchor,
-        end_offset_chars: Array.from(p.text).length,
+        end_offset_chars: storedOffset(Array.from(p.text).length, boot.crlf?.[p.anchor]),
         offset_unit: "unicode_code_point",
       },
       quote: p.text,
@@ -565,9 +929,11 @@ function Reader({ boot }: { boot: Boot }) {
       const range = document.createRange();
       range.selectNodeContents(p);
       range.setEnd(node, offset);
+      const anchor = p.dataset.anchor!;
+      // The selection measures the page text; the server slices the stored text, where each CRLF is one longer.
       return {
-        anchor: p.dataset.anchor!,
-        offset: Array.from(range.toString()).length,
+        anchor,
+        offset: storedOffset(Array.from(range.toString()).length, boot.crlf?.[anchor]),
       };
     }
     const start = point(r.startContainer, r.startOffset),
@@ -609,62 +975,153 @@ function Reader({ boot }: { boot: Boot }) {
       setBusy(false);
     }
   }
-  async function saveSettings(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setSettingsStatus("");
-    try {
-      if (fullReader) {
-        const currentVersion =
+  const latestPreferences = useRef(preferences);
+  latestPreferences.current = preferences;
+  type ReaderPrefs = Record<string, unknown>;
+  const readerKeys = (value: Partial<Preferences>): ReaderPrefs =>
+    Object.fromEntries(Object.entries(value).filter(([key]) => key.startsWith("reader_")));
+  const queue = useRef<ReturnType<typeof createSaveQueue<ReaderPrefs>>>(undefined);
+  if (!queue.current)
+    queue.current = createSaveQueue<ReaderPrefs>({
+      initial: readerKeys(preferences),
+      send: async (changes, { value, keepalive }) => {
+        if (!fullReader) {
+          localStorage.setItem("maison.reader.preferences", JSON.stringify(value));
+          return;
+        }
+        const version =
           preferenceVersion.current ??
           (await api<Preferences>("/me/preferences")).version;
         const p = await api<Preferences>("/me/preferences", {
           method: "PATCH",
-          version: currentVersion,
-          body: Object.fromEntries(
-            Object.entries(preferences).filter(([key]) =>
-              key.startsWith("reader_"),
-            ),
-          ),
+          version,
+          body: changes, // only the settings this tab changed: a stale tab must not revert another device
           key: crypto.randomUUID(),
+          keepalive,
         });
-        preferenceVersion.current = p.version;
-        setPreferences(p);
-      } else
-        localStorage.setItem(
-          "maison.reader.preferences",
-          JSON.stringify(preferences),
-        );
-      settings.current?.close();
-    } catch (e) {
-      setSettingsStatus(errorText(e));
+        preferenceVersion.current = p.version; // only the version; the screen keeps the reader's own values
+      },
+      isConflict: (e) => e instanceof ApiError && (e.status === 409 || e.status === 412),
+      refresh: async () => {
+        const latest = await api<Preferences>("/me/preferences");
+        preferenceVersion.current = latest.version;
+        return readerKeys(latest);
+      },
+      onMerge: (theirs) => {
+        // Settings another device saved that this tab did not change: show them instead of the stale ones.
+        const next = { ...latestPreferences.current, ...theirs } as Partial<Preferences>;
+        latestPreferences.current = next;
+        setPreferences(next);
+      },
+      onSaved: () => setSettingsStatus(""),
+      onError: (e) => {
+        preferenceVersion.current = undefined;
+        setSettingsStatus(fullReader ? t("comfort_not_saved") : errorText(e));
+      },
+    });
+  function persistPreferences(next: Partial<Preferences>) {
+    return queue.current!.push(readerKeys(next));
+  }
+  const saver = useRef<ReturnType<typeof createDebouncedSaver<Partial<Preferences>>>>(undefined);
+  if (!saver.current)
+    saver.current = createDebouncedSaver<Partial<Preferences>>(
+      // The latest screen values, not the scheduled snapshot: a conflict merge may have changed other keys since.
+      () => void persistPreferences(latestPreferences.current),
+      PREFERENCE_SAVE_MS,
+    );
+  useEffect(() => {
+    // Leaving the page (pagehide, or hidden on mobile) must not lose a change still waiting out the debounce: send it
+    // now with keepalive (signed out, it goes to localStorage). React unmount does not run on pagehide.
+    const flush = () => {
+      flushPreferenceSave(saver.current!, queue.current!, readerKeys(latestPreferences.current));
+    };
+    const hidden = () => {
+      if (document.visibilityState === "hidden") flush();
+    };
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", hidden);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", hidden);
+      flush();
+      saver.current?.cancel();
+    };
+  }, []);
+  function pref<K extends keyof Preferences>(key: K, value: Preferences[K]) {
+    if (latestPreferences.current[key] === value) return; // a step against an end stop changes nothing
+    const next = { ...latestPreferences.current, [key]: value };
+    latestPreferences.current = next;
+    setPreferences(next);
+    saver.current?.schedule(next);
+  }
+  const hasSwitchSheet = fullReader && !!boot.player_url;
+  /** Returns "link" when the caller should follow the toolbar link itself (no sheet to fall back to). */
+  async function switchToFormat(kind: "audio" | "video", videoUrl = ""): Promise<"none" | "sheet" | "link"> {
+    setBusy(true);
+    try {
+      let failure: unknown;
+      const deps = {
+        call: (path: string, body: Record<string, unknown>) =>
+          api<ListenSwitchResult>(path, { method: "POST", key: crypto.randomUUID(), body }),
+        editionRevisionId: boot.edition_revision_id,
+        position: position.current,
+        save: () => savePosition(),
+        go: (url: string) => window.location.assign(url),
+        onError: (e: unknown) => {
+          failure ??= e;
+        },
+      };
+      const outcome =
+        kind === "audio"
+          ? await runListenSwitch({ ...deps, playerUrl: boot.player_url ?? "" })
+          : await runWatchSwitch({ ...deps, videoUrl });
+      // Watch has no chapter-start sheet: its fallback is always the link's own part-start destination.
+      const next = listenFallback(outcome, kind === "audio" && hasSwitchSheet);
+      if (next === "sheet") {
+        // No exact spot, or the switch call failed: the sheet offers the chapter start instead.
+        setStatus(outcome === "failed" ? errorText(failure) : t("switch_unmapped_audio"));
+        setSwitchOpen(true);
+      }
+      return next;
+    } finally {
+      setBusy(false);
     }
   }
-  function pref<K extends keyof Preferences>(key: K, value: Preferences[K]) {
-    setPreferences((p) => ({ ...p, [key]: value }));
-  }
-  async function switchToListen() {
-    await act(async () => {
-      const result = await api<{
-        outcome: string;
-        to_location?: { format: "audio"; unit_id: string; position_ms: number };
-      }>("/content/switch-position", {
-        method: "POST",
-        key: crypto.randomUUID(),
-        body: {
-          edition_revision_id: boot.edition_revision_id,
-          from_location: position.current,
-          to_format: "audio",
-        },
-      });
-      await savePosition();
-      if (result.outcome === "mapped" && result.to_location?.format === "audio")
-        window.location.assign(
-          boot.player_url +
-            `?unit_id=${result.to_location.unit_id}&position_ms=${result.to_location.position_ms}`,
-        );
-      else setStatus(t("switch_unmapped_audio"));
-    });
-  }
+  const switchToListen = () => switchToFormat("audio");
+  // The toolbar's Listen and Watch links are real links; with scripts on they carry the reader's position first. They
+  // never dead end: a failed or unmapped switch opens the format sheet (Listen, chapter start) or follows the link
+  // (the part start).
+  const toolbarListen = useRef(switchToListen);
+  toolbarListen.current = switchToListen;
+  const toolbarWatch = useRef(switchToFormat);
+  toolbarWatch.current = switchToFormat;
+  useEffect(() => {
+    const bind = (selector: string, run: (link: HTMLAnchorElement) => Promise<"none" | "sheet" | "link">, enabled: boolean) => {
+      const link = document.querySelector<HTMLAnchorElement>(selector);
+      if (!link || !enabled) return undefined; // signed out or nothing to switch to: the plain link is the whole action
+      const onClick = (event: MouseEvent) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        void run(link)
+          .then((next) => {
+            if (next === "link") window.location.assign(link.href);
+          })
+          .catch(() => window.location.assign(link.href));
+      };
+      link.addEventListener("click", onClick);
+      return () => link.removeEventListener("click", onClick);
+    };
+    const offListen = bind('[data-format-switch="audio"], [data-format-switch="listen"]', () => toolbarListen.current(), hasSwitchSheet);
+    const offWatch = bind(
+      '[data-format-switch="watch"]',
+      (link) => toolbarWatch.current("video", new URL(link.href, window.location.href).pathname),
+      !!fullReader,
+    );
+    return () => {
+      offListen?.();
+      offWatch?.();
+    };
+  }, []);
   const paginated = preferences.reader_layout === "paginated";
   return (
     <>
@@ -689,11 +1146,6 @@ function Reader({ boot }: { boot: Boot }) {
             {t("next_chapter")}
           </a>
         ) : null}
-        {fullReader && boot.player_url ? (
-          <button disabled={busy} onClick={() => { setStatus(""); setSwitchOpen(true); }}>
-            {t("switch_to_listen")}
-          </button>
-        ) : null}
       </nav>
       <div
         className="reader-page-controls"
@@ -703,12 +1155,13 @@ function Reader({ boot }: { boot: Boot }) {
         <button
           id="previous-reading-page"
           disabled={pages.current <= 1}
-          onClick={() =>
+          onClick={() => {
+            noteUserScroll("page-button");
             reading.scrollBy({
               left: -(reading.clientWidth + 50),
               behavior: "instant",
-            })
-          }
+            });
+          }}
         >
           {t("back")}
         </button>
@@ -718,12 +1171,13 @@ function Reader({ boot }: { boot: Boot }) {
         <button
           id="next-reading-page"
           disabled={pages.current >= pages.total}
-          onClick={() =>
+          onClick={() => {
+            noteUserScroll("page-button");
             reading.scrollBy({
               left: reading.clientWidth + 50,
               behavior: "instant",
-            })
-          }
+            });
+          }}
         >
           {t("continue")}
         </button>
@@ -796,6 +1250,11 @@ function Reader({ boot }: { boot: Boot }) {
               </span>
             ))}
           </p>
+          {followUnavailable ? (
+            <p className="notice" role="status">
+              {t("follow_unavailable")}
+            </p>
+          ) : null}
           {boot.member_id ? <QueueRecovery member={boot.member_id} /> : null}
           <div id="progress-conflict" className="notice" hidden={!conflict}>
             <p>{t("conflict")}</p>
@@ -888,129 +1347,209 @@ function Reader({ boot }: { boot: Boot }) {
           </section>
         </>
       ) : null}
-      {boot.preview && !boot.preview_continues ? <section className="preview-boundary" aria-label={t("preview_end")}><p>{t("preview_end")}</p><button onClick={() => setBoundaryOpen(true)}>{t("continue_beyond_preview")}</button><PreviewBoundary editionId={boot.edition_id} format="reader" freeAccess={boot.free_access === true} authenticated={boot.authenticated} titleUrl={boot.title_url || `/${document.documentElement.dataset.uiLocale || "en"}/titles/${boot.edition_id}/`} signInUrl={boot.sign_in_url || `/${document.documentElement.dataset.uiLocale || "en"}/sign-in/?return_to=${encodeURIComponent(location.pathname + location.search)}`} passUrl={boot.pass_url || `/${document.documentElement.dataset.uiLocale || "en"}/pass/`} open={boundaryOpen} onClose={() => setBoundaryOpen(false)} onRetry={() => location.reload()} /></section> : null}
-      {fullReader && boot.player_url ? <FormatSwitch open={switchOpen} onClose={() => setSwitchOpen(false)} busy={busy} status={status} onExact={() => void switchToListen()} chapterUrl={boot.player_url + `?unit_id=${boot.unit_id}`} target="audio" /> : null}
-      <dialog
-        ref={settings}
-        id="reading-settings"
-        className="maison-dialog"
-        aria-labelledby="settings-title"
+      {boot.preview && !boot.preview_continues ? (
+        <section className="preview-boundary" aria-label={t("preview_end")}>
+          <p>{t("preview_end")}</p>
+          {!boot.authenticated ? (
+            <PreviewEnding
+              title={boot.edition_title || ""}
+              lang={boot.content_locale}
+              minutes={boot.remaining_minutes}
+              formats={boot.formats}
+              signInUrl={
+                boot.sign_in_url ||
+                `/${document.documentElement.dataset.uiLocale || "en"}/sign-in/?return_to=${encodeURIComponent(location.pathname + location.search)}`
+              }
+              listenUrl={boot.listen_sign_in_url}
+              watchUrl={boot.watch_sign_in_url}
+            />
+          ) : (
+            <button onClick={() => setBoundaryOpen(true)}>
+              {t("continue_beyond_preview")}
+            </button>
+          )}
+          <PreviewBoundary
+            editionId={boot.edition_id}
+            format="reader"
+            freeAccess={boot.free_access === true}
+            authenticated={boot.authenticated}
+            titleUrl={
+              boot.title_url ||
+              `/${document.documentElement.dataset.uiLocale || "en"}/titles/${boot.edition_id}/`
+            }
+            signInUrl={
+              boot.sign_in_url ||
+              `/${document.documentElement.dataset.uiLocale || "en"}/sign-in/?return_to=${encodeURIComponent(location.pathname + location.search)}`
+            }
+            passUrl={
+              boot.pass_url ||
+              `/${document.documentElement.dataset.uiLocale || "en"}/pass/`
+            }
+            open={boundaryOpen}
+            onClose={() => setBoundaryOpen(false)}
+            onRetry={() => location.reload()}
+          />
+        </section>
+      ) : null}
+      <MediaSheet
+        open={chaptersOpen}
+        title={t("chapters")}
+        onClose={() => setChaptersOpen(false)}
       >
-        <div className="dialog-heading">
-          <h2 id="settings-title">{t("reader_settings")}</h2>
-          <button onClick={() => settings.current?.close()}>
-            {t("close")}
-          </button>
-        </div>
-        <form id="reading-settings-form" onSubmit={saveSettings}>
-          <div className="form-grid">
-            <label>
-              {t("text_size")}
-              <select
-                name="reader_font_size"
-                value={preferences.reader_font_size}
-                onChange={(e) =>
-                  pref("reader_font_size", Number(e.target.value))
-                }
+        <ol className="reader-chapter-list" lang={boot.content_locale}>
+          {headings.map((h) => (
+            <li key={h.id}>
+              <button type="button" onClick={() => jumpToChapter(h.id)}>
+                {h.text}
+              </button>
+            </li>
+          ))}
+        </ol>
+      </MediaSheet>
+      {fullReader && boot.player_url ? (
+        <FormatSwitch
+          open={switchOpen}
+          onClose={() => setSwitchOpen(false)}
+          busy={busy}
+          status={status}
+          onExact={() => void switchToListen()}
+          chapterUrl={boot.player_url + `?unit_id=${boot.unit_id}`}
+          target="audio"
+        />
+      ) : null}
+      <MediaSheet
+        open={comfortOpen}
+        title={t("reader_settings")}
+        onClose={() => setComfortOpen(false)}
+        className="media-sheet--bottom"
+      >
+        <div className="comfort" id="reading-settings">
+          <div className="comfort-row" role="group" aria-labelledby="comfort-size">
+            <span id="comfort-size" className="comfort-label">{t("text_size")}</span>
+            <div className="comfort-stepper">
+              <button
+                type="button"
+                className="comfort-step"
+                aria-label={t("smaller_text")}
+                aria-disabled={Number(preferences.reader_font_size) <= READER_FONT_SIZES[0]}
+                onClick={() => pref("reader_font_size", stepFont(Number(preferences.reader_font_size), -1))}
               >
-                {[16, 20, 23, 26, 30].map((v) => (
-                  <option key={v}>{v}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              {t("typeface")}
-              <select
-                name="reader_typeface"
-                value={preferences.reader_typeface}
-                onChange={(e) => pref("reader_typeface", e.target.value)}
+                <span aria-hidden="true">A−</span>
+              </button>
+              <output className="comfort-value" aria-live="polite">{Number(preferences.reader_font_size) || 20}</output>
+              <button
+                type="button"
+                className="comfort-step"
+                aria-label={t("larger_text")}
+                aria-disabled={Number(preferences.reader_font_size) >= READER_FONT_SIZES[READER_FONT_SIZES.length - 1]}
+                onClick={() => pref("reader_font_size", stepFont(Number(preferences.reader_font_size), 1))}
               >
-                <option value="serif">
-                  {boot.content_locale === "bn"
-                    ? "Noto Serif Bengali"
-                    : "Source Serif 4"}
-                </option>
-                <option value="sans">
-                  {boot.content_locale === "bn"
-                    ? "Noto Sans Bengali"
-                    : "DM Sans"}
-                </option>
-              </select>
-            </label>
-            <label>
-              {t("leading")}
-              <input
-                name="reader_line_height"
-                type="number"
-                min={boot.content_locale === "bn" ? 1.8 : 1.5}
-                max="2.4"
-                step="0.05"
-                value={preferences.reader_line_height}
-                onChange={(e) =>
-                  pref("reader_line_height", Number(e.target.value))
-                }
-              />
-            </label>
-            {(
-              [
-                "reader_margins",
-                "reader_alignment",
-                "reader_layout",
-                "reader_theme",
-              ] as const
-            ).map((key, index) => {
-              const values = [
-                ["compact", "comfortable", "wide"],
-                ["start", "justify"],
-                ["scroll", "paginated"],
-                ["light", "sepia", "dark", "true_black"],
-              ][index];
-              return (
-                <label key={key}>
-                  {t(["margins", "alignment", "layout", "theme"][index])}
-                  <select
-                    name={key}
-                    value={preferences[key]}
-                    onChange={(e) => pref(key, e.target.value)}
-                  >
-                    {values.map((v) => (
-                      <option key={v} value={v}>
-                        {(
-                          {
-                            compact: "55ch",
-                            comfortable: "65ch",
-                            wide: "72ch",
-                          } as Record<string, string>
-                        )[v] ||
-                          t(
-                            (
-                              {
-                                start: "align_start",
-                                justify: "align_justify",
-                                light: "paper",
-                                dark: "ink",
-                                true_black: "black",
-                              } as Record<string, string>
-                            )[v] || v,
-                          )}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              );
-            })}
+                <span aria-hidden="true">A+</span>
+              </button>
+            </div>
+          </div>
+          <div className="comfort-row" role="group" aria-labelledby="comfort-leading">
+            <span id="comfort-leading" className="comfort-label">{t("leading")}</span>
+            <div className="comfort-stepper">
+              <button
+                type="button"
+                className="comfort-step"
+                aria-label={t("less_line_spacing")}
+                aria-disabled={Number(preferences.reader_line_height) <= leadingFloor(boot.content_locale)}
+                onClick={() => pref("reader_line_height", stepLeading(Number(preferences.reader_line_height), -1, boot.content_locale))}
+              >
+                <span aria-hidden="true">−</span>
+              </button>
+              <output className="comfort-value">{Math.max(Number(preferences.reader_line_height) || 1.65, leadingFloor(boot.content_locale)).toFixed(2)}</output>
+              <button
+                type="button"
+                className="comfort-step"
+                aria-label={t("more_line_spacing")}
+                aria-disabled={Number(preferences.reader_line_height) >= 2.4}
+                onClick={() => pref("reader_line_height", stepLeading(Number(preferences.reader_line_height), 1, boot.content_locale))}
+              >
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
+          </div>
+          <div className="comfort-row">
+            <span id="comfort-theme" className="comfort-label">{t("theme")}</span>
+            <RadioGroup
+              labelledBy="comfort-theme"
+              className="comfort-swatches"
+              value={preferences.reader_theme || "system"}
+              onSelect={(v) => pref("reader_theme", v)}
+              options={(["system", "light", "sepia", "dark", "true_black"] as const).map((value) => ({
+                value,
+                className: `comfort-swatch comfort-swatch-${value}`,
+                content: (
+                  <>
+                    <span className="comfort-chip" aria-hidden="true">Aa</span>
+                    <span>{t(value === "system" ? "match_device" : value === "true_black" ? "black" : value)}</span>
+                  </>
+                ),
+              }))}
+            />
+          </div>
+          <div className="comfort-row">
+            <span id="comfort-width" className="comfort-label">{t("margins")}</span>
+            <RadioGroup
+              labelledBy="comfort-width"
+              className="comfort-segments"
+              value={preferences.reader_margins || "comfortable"}
+              onSelect={(v) => pref("reader_margins", v)}
+              options={READER_WIDTHS.map((w) => ({ value: w.value, className: "comfort-segment", content: t(w.label) }))}
+            />
+          </div>
+          <div className="comfort-row">
+            <span id="comfort-align" className="comfort-label">{t("alignment")}</span>
+            <RadioGroup
+              labelledBy="comfort-align"
+              className="comfort-segments"
+              value={effectiveAlignment(preferences.reader_alignment, boot.content_locale)}
+              onSelect={(v) => pref("reader_alignment", v)}
+              options={alignmentOptions(boot.content_locale).map((value) => ({
+                value,
+                className: "comfort-segment",
+                content: t(value === "start" ? "align_start" : "align_justify"),
+              }))}
+            />
+          </div>
+          <div className="comfort-row">
+            <span id="comfort-face" className="comfort-label">{t("typeface")}</span>
+            <RadioGroup
+              labelledBy="comfort-face"
+              className="comfort-segments"
+              value={preferences.reader_typeface || "serif"}
+              onSelect={(v) => pref("reader_typeface", v)}
+              options={(["serif", "sans"] as const).map((value) => ({
+                value,
+                className: "comfort-segment",
+                content:
+                  value === "serif"
+                    ? boot.content_locale === "bn" ? "Noto Serif Bengali" : "Source Serif 4"
+                    : boot.content_locale === "bn" ? "Noto Sans Bengali" : "DM Sans",
+              }))}
+            />
+          </div>
+          <div className="comfort-row">
+            <span id="comfort-layout" className="comfort-label">{t("layout")}</span>
+            <RadioGroup
+              labelledBy="comfort-layout"
+              className="comfort-segments"
+              value={preferences.reader_layout || "scroll"}
+              onSelect={(v) => pref("reader_layout", v)}
+              options={(["scroll", "paginated"] as const).map((value) => ({ value, className: "comfort-segment", content: t(value) }))}
+            />
           </div>
           <p className="fine" id="preference-ownership">
             {t(fullReader ? "preferences_account" : "local_settings")}
           </p>
-          <button className="button" type="submit">
-            {t("keep_settings")}
-          </button>
-          <p role="status" id="settings-status">
+          <p role="status" id="settings-status" className="error-notice" hidden={!settingsStatus}>
             {settingsStatus}
           </p>
-        </form>
-      </dialog>
+        </div>
+      </MediaSheet>
       {fullReader ? (
         <dialog
           ref={noteDialog}
@@ -1124,7 +1663,9 @@ function Reader({ boot }: { boot: Boot }) {
   );
 }
 export function mount() {
-  document.querySelector<HTMLElement>("[data-preview-fallback]")?.setAttribute("hidden", "");
+  document
+    .querySelector<HTMLElement>("[data-preview-fallback]")
+    ?.setAttribute("hidden", "");
   setupParallel();
   mountIsland(document.getElementById("reader-controls"), () => (
     <Reader boot={readBootstrap<Boot>("reader-bootstrap")} />

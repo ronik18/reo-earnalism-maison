@@ -1,0 +1,58 @@
+{
+  "schema": "earnalism.audiovisual-archived-ledger-entries.v1",
+  "from": "claude/great-gates-tpoz8n allowance-ledger.json (HEAD before the merge, 29 Nov 2026)",
+  "kept_on_ledger_as": {
+    "narration-film-01-r3": "narration-film-01-r3~archived-colab-20261126",
+    "stills-film-01-r4": "stills-film-01-r4~archived-colab-20261126",
+    "music-film-01-r3": "music-film-01-r3~archived-colab-20261126",
+    "narration-film-01-r4": "narration-film-01-r4~archived-colab-20261126",
+    "music-film-01-r4": "music-film-01-r4~archived-colab-20261126"
+  },
+  "entries": [
+    {
+      "job_id": "narration-film-01-r3",
+      "title": "bicharak",
+      "month": "2026-11",
+      "units": 0.5,
+      "state": "settled",
+      "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+      "root": "bicharak"
+    },
+    {
+      "job_id": "stills-film-01-r4",
+      "title": "bicharak",
+      "month": "2026-11",
+      "units": 0,
+      "state": "settled",
+      "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+      "root": "bicharak"
+    },
+    {
+      "job_id": "music-film-01-r3",
+      "title": "bicharak",
+      "month": "2026-11",
+      "units": 0,
+      "state": "settled",
+      "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+      "root": "bicharak"
+    },
+    {
+      "job_id": "narration-film-01-r4",
+      "title": "bicharak",
+      "month": "2026-11",
+      "units": 1.5,
+      "state": "settled",
+      "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+      "root": "bicharak"
+    },
+    {
+      "job_id": "music-film-01-r4",
+      "title": "bicharak",
+      "month": "2026-11",
+      "units": 0.3,
+      "state": "settled",
+      "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+      "root": "bicharak"
+    }
+  ]
+}

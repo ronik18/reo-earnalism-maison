@@ -390,7 +390,9 @@ class CastTests(unittest.TestCase):
         shutil.copy(r["inputs_zip"], drive / "inputs.zip")
         nb = json.loads(Path(r["notebook"]).read_text())
         cells = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
-        self.assertIn("def join_segments", cells[4])  # embedded verbatim from eav.narration_join
+        clock = next(n for n, c in enumerate(cells) if "def may_start" in c)  # the merged notebook also carries
+        # the re-run guard, GPU and model-access cells before the clock (they need Colab)
+        self.assertIn("def join_segments", cells[clock + 2])  # embedded verbatim from eav.narration_join
         FakeModel.calls, FakeModel.with_lengths = [], True
         g = {}
         with mock.patch.dict(sys.modules, fake_modules()), mock.patch("subprocess.run"), \
@@ -401,10 +403,8 @@ class CastTests(unittest.TestCase):
             exec(cells[1], g)
             g.update(DRIVE_JOB_DIR=str(drive), DEADLINE_SECONDS=1000)
             try:
-                exec(cells[2], g)
-                exec(cells[3], g)
-                exec(cells[4], g)
-                exec(cells[5], g)
+                for c in cells[clock:]:
+                    exec(c, g)
             finally:
                 g["STOP_GUARD"].cancel()
                 g["HEARTBEAT_STOP"].set()

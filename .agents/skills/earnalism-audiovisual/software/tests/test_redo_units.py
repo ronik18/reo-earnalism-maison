@@ -39,6 +39,10 @@ class RedoUnitsTests(unittest.TestCase):
         self.src.write_text(json.dumps(SOURCE), encoding="utf-8")
         self.rates = self.d / "rates.json"
         self.rates.write_text(json.dumps(RATES), encoding="utf-8")
+        # the Modal caps modal-request reads, from the rates.json beside the ledger
+        self.root.parent.mkdir(parents=True, exist_ok=True)
+        (self.root.parent / "rates.json").write_text(json.dumps({"modal_month_cap_usd": 42.5,
+                                                                 "modal_title_cap_usd": 6.0}), encoding="utf-8")
 
     # ---------------------------------------------------------------- helpers
     def cut_source(self):
@@ -193,7 +197,7 @@ class RedoUnitsTests(unittest.TestCase):
         rec.event("qc", "pass", {"failed": []})  # the owner's review of the package (faked)
         # bundle-audio voices the unit with the new take and names the redo job
         bundle = self.d / "bundle"
-        code, out = run("bundle-audio", "--root", self.root, "--out", bundle, "--dry")
+        code, out = run("bundle-audio", "--profile", "film", "--root", self.root, "--out", bundle, "--dry")
         self.assertEqual(code, 0, out)
         units = json.loads((bundle / "timing.json").read_text())["provenance"]["units"]
         chapter = next(u for u in units.values() if key in u["wav_sha256"])
@@ -334,12 +338,14 @@ class RedoUnitsTests(unittest.TestCase):
 
     def test_reel_narration_is_refused(self):
         job_id, key, _ = self.cut_source()
-        rec = Record.load(self.root)
-        # the source must be film narration: a reel narration's redo is refused
-        for e in rec.data["events"]:
+        # the source must be film narration: a reel narration's redo is refused. record.json is edited on disk:
+        # Record._save merges its own appends with the file, so an edit of rec.data alone would be merged back.
+        path = self.root / "record.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for e in data["events"]:
             if e["stage"] == "cli" and e["result"] == "job_target" and e["detail"]["job_id"] == job_id:
                 e["detail"]["target"] = "reel-1"
-        rec._save()
+        path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         code, out = self.redo(f"{job_id}:{key}")
         self.assertNotEqual(code, 0)
         self.assertIn("re-voiced as a whole", out)

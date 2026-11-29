@@ -10,13 +10,39 @@ One title root, one record, one writer. `record.json` (schema
 <root>/source.json          the exact Maison export (edition, revision, content_sha256)
 <root>/plan.json            scene plan + the voice preset used
 <root>/jobs/<job_id>/       inert Colab/Modal bundle: notebook, inputs zip, build-manifest.json
-<root>/narration|stills|music/<job_id>/   verified Colab or Modal outputs
+<root>/narration|stills|music/<job_id>/   verified Colab or Modal outputs (or sliced ElevenLabs takes)
+<root>/jobs/<job_id>/take-manifest.json   import-take: takes/, scripts/ and every sha256
 <root>/reel_clips/<job_id>/ verified Wan clips + import receipt
 <root>/film/film-NN/        narration.wav, timing.json (+provenance), .srt, mix.wav, film-NN.mp4
 <root>/reels/reel-N/        script.json, caption.txt, narration.wav, shots.json (planned from the
                             measured narration by --plan-shots), reel-N.mp4
+<root>/specs/world-bible.json   the title's world bible (plan-shots --bible default)
+<root>/film/film-NN/shots/  <scene>.input.json (planner input, Claude + reviewer), <scene>.json (plan with
+                            approval + input sha256), AV script (two columns)
+<root>/film/film-NN/voice/<scene>.wav   re-timed scene narration (retime); beside each take
+                            <take-stem>.voicecheck.json, plus voicecheck-profile.json
+<root>/film/film-NN/audio/<scene>.mix.wav + .mix.json   per-scene cue and mix (stems, peak, margin, fx,
+                            voice/bed sha256, lineage, feedback applied, keep, steer)
+<root>/film/film-NN/audio/<scene>.bed.<sha12>.wav   the mix's pre-master bed (KEEP spans are copied from it)
+<root>/film/film-NN/audio/feedback/<scene>-<mix sha12>[-N].json   owner cue feedback (`cue --feedback`), immutable
+<root>/film/film-NN/shots-cache/, clip-picks.json   per-shot renders keyed by hash; Wan take picks
+<root>/stills/<job_id>/<key>--cN.png + gate.json    candidates with their gate results; picks/ and
+                            picks/gate-overrides.json (single stills; reasons recorded)
+<root>/film_clips/<job_id>/ Wan clips <key>.mp4, <key>.last.png, depth maps (*.depth.png), sfx files + licences
+<root>/jobs/adopt-<scene>-<kind>-<hash>/adoption.json   an adoption (`adopt`): bindings, sha256, licences,
+                            provenance; its files in stills|film_clips|music/<that id>/ (0 CU, never on the ledger)
+<root>/film/film-NN/film-NN-<scene>.mp4   one scene's own cut (`film --shots --scene`; artifact scene_film)
+<root>/../title-caps.json   per-title lifetime caps, pinned in record.json at init (`title_caps`; else the one
+                            beside the ledger or the nearest above it; default 60 CU, printed by status)
+<root>/gate-calibration.json  from approved stills; makes needs_review blocking at pick
 <root>/qc/                  report.json, contact sheets
 <root>/maison/              audiovisual-clearance-evidence.draft.json
+<root>/orchestrate.json     the coordinator's settings (`orchestrate`): rates, title, author, logo, end_card, burn,
+                            parallel, modal; <root>/specs/<scene>.<stills|film_clips|music|cue>.json its inputs
+<root>/orchestrate/summary-<YYYY-MM-DD>.md   what waits on the owner and the operator, and the caps (<= 30 lines)
+<root>/.orchestrate.lock    one orchestrator per title root (not committed)
+<root>/../codex-prompts/owner-colab-batch-<YYYY-MM-DD>-<HHMMSS>-<slug>-<n>.md   one Colab batch for the owner's Codex
+                            run: that run's jobs only, written once and never rewritten
 <root>/../allowance-ledger.json   shared CU ledger (all titles)
 ```
 
@@ -24,9 +50,17 @@ One title root, one record, one writer. `record.json` (schema
 
 - **Source**: edition id, revision id, content_sha256, export sha256, rights at export.
 - **Voice**: model repo and revision, preset key and the exact description, clause if any.
+  ElevenLabs narration (`import-take`): engine, model (`eleven_v3`), voice name and id,
+  credits used (on the job, never the CU ledger, which records the job at 0 CU), the tagged
+  scripts and source takes with their sha256, the cut of every join and which joins were
+  estimated, voice style `continuous`.
 - **Every generator output**: job id, model and revision (resolved at run time for FLUX and
   ACE-Step), seeds and prompts (inside the inputs zip), output hashes, forecast and actual CU (for a Modal run, the ledger's `modal_spend` rows: usd, seconds, status).
-- **Score**: route (VCSL editorial or ACE-Step cues), licence, cue hashes.
+- **Score**: route (VCSL editorial or ACE-Step cues), licence, cue hashes. Owner cue feedback: the event
+  `cue/feedback_recorded` (scene, candidate and base plan sha256, record path and sha256, KEEP and note counts)
+  per record, and each later `mix.json`'s `lineage`, `feedback`, `keep` and `steer`. KEEPs the owner voided after
+  new narration: `mix.json` `voided_keep` and the event `cue/keeps_voided` (scene, by, reason, old and new voice
+  sha256, spans).
 - **Measured timing**: `timing.json` with `provenance` = {method `eav.film.narration_track`,
   measured_with `ffprobe`, WAV sha256s, narration job id}; for a chunked narration job the
   id is the group id plus `narration_chunk_job_ids` (every chunk, in order).
@@ -38,13 +72,39 @@ One title root, one record, one writer. `record.json` (schema
   retires one. The film artifact's `stills_by_key` names each retouched key's retouch.
 - **Renditions**: film and reel hashes, durations, loudness, true peak, loop score.
 - **Review**: QC report, owner review result, everything not reviewed marked `unassessed`.
-- **Licences**: Apache-2.0 (Parler, FLUX.1-schnell, Wan, ACE-Step), CC0 (VCSL).
+- **Paper edit (R11)**: for every scene, the approved shot plan: approver, independent reviewer, time and
+  the sha256 of the planner input the approval is bound to (an edit afterwards voids it).
+- **Gates**: each candidate's `gate.json` (models and resolved revisions, licences read, scores), every
+  `pick` with its overrides and reasons, and the calibration file once present.
+- **Voice (cinematic)**: model (the Eleven v4 id of `voice.json`, or `eleven_v3`), voice id, tagged scripts and takes (per passage for v4: `film/film-NN/voice/<scene>.passages.json`),
+  credits, `voicecheck` profile and per-take results, which takes were redone and why.
+- **Sound**: per sound file its Commons page, licence and categories checked, or the CC0 dedication of
+  synthesis (`sfx/README.md`).
+- **Licences**: Apache-2.0 (Parler, FLUX.1-schnell, Wan 2.2 TI2V-5B, ACE-Step, CLIPSeg, Depth Anything V2 Small, MediaPipe, OWLv2, DINOv2-small), MIT (Whisper), CC0 (VCSL, CC0 sfx), CreativeML Open RAIL++-M (SDXL inpainting, for retouched stills; `model-licences.md`), ElevenLabs Creator plan commercial licence (narration).
 
-Job endings are events too: `import/accepted`, `job/superseded` (never ran, 0 CU),
-`job/closed` (ran, not imported, actual CU; for a job that ran on Modal its Colab CU and its Modal `usd`) and their pending forms `job/superseding`,
-`job/closing` while one is under way. A rebuilt chunk (`--replace-chunk`) is a new job
-`<chunk id>-r<k>` with its own `job/built` event; the closed chunk stays in the record. Reel planning adds `reel/scripted`,
-`reel/narration_misfit` and `reel/shots_planned`.
+Job endings are events too: `import/accepted`, `job/superseded` (never ran, 0 CU), `job/retired` (`retire`: replaced by
+a newer build, kept on record and never used as current),
+`job/closed` (ran, not imported, actual CU; for a job that ran on Modal its Colab CU and its Modal `usd`) and their
+pending forms `job/superseding`, `job/closing` while one is under way. A rebuilt chunk (`--replace-chunk`) is a new
+job `<chunk id>-r<k>` with its own `job/built` event; the closed chunk stays in the record. Reel planning adds
+`reel/scripted`, `reel/narration_misfit` and `reel/shots_planned`. The R2 exchange
+(`references/colab-exchange.md`) adds `job/exchange_uploaded`, `job/exchange_staged` and
+`job/exchange_collected`: object keys, hashes and expiry only, never a signed URL.
+
+The owner's scene review (`review`) is `review/scene_reviewed` {target, scene, film, film_sha256, mix_sha256,
+verdict accept|changes, by, notes}: bound to the scene film's sha256, so a re-filmed scene waits on a new review; a
+`changes` verdict waits on the operator until cue feedback recorded on that mix (`cue/feedback_recorded`) is re-mixed
+and the scene filmed again. A scene film's artifact carries the `mix_sha256` it was cut from.
+
+`orchestrate --run` journals what it ran: `orchestrate/run_started` {run_id, parallel, config_sha256},
+`orchestrate/step_started` {run_id, scene, state, argv[, rerun_of]}, `orchestrate/step_finished` {run_id, scene,
+state, argv, exit, month}, `orchestrate/colab_queued` {run_id, job_id, day, batch, prompt} (journalled before the batch's
+prompt file is written; the job is in that one file only and never moves to Modal after it; a missing file is written
+again under that name with that batch's jobs only) and `orchestrate/run_finished` {run_id, ran, cap}. A step (its scene
+and argv) whose `step_started` has no `step_finished` is rerun at most once in total, by a later run whose scan still
+yields that step (`rerun_of` names the run it repeats); interrupted again, it becomes an `error` for the owner;
+a `job` build that exited 3 is held for the owner for the rest of that UTC month. Nothing else is stored: every
+scene's state is derived again from the record, the ledger and the files.
 
 ## Correcting a published text
 

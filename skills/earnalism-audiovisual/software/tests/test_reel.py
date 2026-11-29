@@ -1,3 +1,4 @@
+import json
 import math
 import subprocess
 import tempfile
@@ -137,10 +138,20 @@ class ScriptTests(unittest.TestCase):
             self.assertIn(t, tags)
         self.assertEqual(len(tags), len(set(tags)))
         self.assertNotIn("#c", tags)
-        head, body, foot = c.split("\n\n")[0], c.split("\n\n")[1], c.split("\n\n")[-1]
+        head, body, foot = c.split("\n\n")[0], c.split("\n\n")[1], c.split("\n\n")[-2]
         self.assertTrue(head.startswith("Why Rich People Never Rest "))
         self.assertTrue(foot.startswith("#earnalism"))
         self.assertIn("tail", body)
+
+    def test_caption_ends_with_the_ai_disclosure_once(self):
+        """R9 (owner, 28 Nov 2026): the disclosure goes on the post, never burned in: the caption's last line."""
+        c = reel.caption(_script(), [])
+        self.assertEqual(c.split("\n\n")[-1], "AI-generated visuals and narration.")
+        self.assertEqual(c.count("AI-generated visuals and narration"), 1)
+        s = _script()
+        s["lines"].insert(1, "AI-generated visuals and narration.")
+        c = reel.caption(s, [])
+        self.assertEqual(c.count("AI-generated visuals and narration"), 1)   # already there: not added again
 
 
 class AssembleTests(unittest.TestCase):
@@ -156,8 +167,6 @@ class AssembleTests(unittest.TestCase):
         noise_wav(cls.audio, 6)
         cls.out = td / "r.mp4"
         cls.info = reel.assemble(cls.clips, cls.audio, cls.out)
-        cls.nolabel = td / "r2.mp4"
-        reel.assemble(cls.clips, cls.audio, cls.nolabel, label_text="")
 
     @classmethod
     def tearDownClass(cls):
@@ -188,11 +197,25 @@ class AssembleTests(unittest.TestCase):
     def test_result_has_size(self):
         self.assertEqual(self.info["bytes"], self.out.stat().st_size)
 
-    def test_label_only_in_first_3s(self):
-        d1 = np.abs(_frame(self.out, 1) - _frame(self.nolabel, 1)).sum()
-        d4 = np.abs(_frame(self.out, 4) - _frame(self.nolabel, 4)).sum()
-        self.assertGreater(d1, 0)
-        self.assertEqual(d4, 0)
+    def test_nothing_burned_in_and_disclosure_in_metadata(self):
+        """R9 (owner, 28 Nov 2026): no burned-in AI label; the disclosure is the post's AI label or caption and
+        the file's metadata."""
+        self.assertNotIn("label_box", self.info)
+        with self.assertRaises(TypeError):
+            reel.assemble(self.clips, self.audio, Path(self.td.name) / "l.mp4", label_text="AI-generated visuals")
+        # the first 3 s match a reel assembled from the same clips: frame 1 equals frame 1 of the bare concat
+        bare = Path(self.td.name) / "bare.mp4"
+        norm = (f"fps=24,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,"
+                "unsharp=5:5:0.6,setsar=1,format=yuv420p")
+        ff("-i", str(self.clips[0]), "-vf", norm, "-t", "2", "-c:v", "libx264", "-preset", "veryfast", "-qp", "20",
+           "-x264-params", "mbtree=0:rc-lookahead=0:scenecut=0", "-g", "48", "-bf", "0", "-pix_fmt", "yuv420p",
+           str(bare))
+        self.assertLess(np.abs(_frame(self.out, 1) - _frame(bare, 1)).mean(), 2.0)
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format_tags=comment,description", "-of",
+                            "json", str(self.out)], check=True, capture_output=True, text=True).stdout
+        tags = {k.lower(): v for k, v in json.loads(r)["format"]["tags"].items()}
+        self.assertEqual(tags, {"comment": "Illustrations and narration are AI-generated (Earnalism).",
+                                "description": "Illustrations and narration are AI-generated (Earnalism)."})
 
     def test_loop_score_high_after_dissolve(self):
         self.assertGreater(qc.loop_score(self.out), 0.9)

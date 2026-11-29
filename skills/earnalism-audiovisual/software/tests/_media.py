@@ -19,8 +19,10 @@ def speech_gap_wav(path: Path, total: float, start: float, end: float):
     ff("-f", "lavfi", "-i", f"aevalsrc={expr}:s=48000:d={total}", "-ac", "1", str(path))
 
 
-def noise_wav(path: Path, seconds: float):
-    ff("-f", "lavfi", "-i", f"anoisesrc=d={seconds}:c=pink:r=48000:a=0.3", "-ac", "1", str(path))
+def noise_wav(path: Path, seconds: float, colour: str = "pink"):
+    # A fixed seed: anoisesrc otherwise seeds from the clock, and pink noise's level over a short window
+    # varies by about 1 dB from seed to seed (it made level-difference tests flaky).
+    ff("-f", "lavfi", "-i", f"anoisesrc=d={seconds}:c={colour}:r=48000:a=0.3:seed=1", "-ac", "1", str(path))
 
 
 def samples(path: Path) -> np.ndarray:

@@ -1,0 +1,45 @@
+# sfx job, second cell: every kept sound becomes a WAV (44.1 kHz, mono, 16-bit, at most SFX_WAV_MAX_S_HERE seconds), so the
+# mixer reads it without a decoder surprise. CPU only (ffmpeg is on Colab). The licence record of a sound moves to the
+# WAV's name unchanged; a sound that cannot be converted is dropped together with its record. Nothing is fetched here.
+if RUN is not True:
+    raise RuntimeError("RUN is False; set RUN = True in the first cell to run this job")
+import json, pathlib, subprocess, tempfile
+
+SFX_WAV_MAX_S = SFX_WAV_MAX_S_HERE
+
+
+def run_wav_stage():
+    lic_path = OUT_DIR / "sfx-licences.json"
+    records = json.loads(lic_path.read_text()) if lic_path.is_file() else {}
+    converted = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, record in sorted(records.items()):
+            src = OUT_DIR / name
+            wav = name.rsplit(".", 1)[0] + ".wav"
+            if not src.is_file():
+                print("sfx", name, "missing; its record is dropped")
+                continue
+            tmp_wav = pathlib.Path(tmp) / wav
+            done = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(src), "-vn", "-t", str(SFX_WAV_MAX_S),
+                                   "-ac", "1", "-ar", "44100", "-c:a", "pcm_s16le", str(tmp_wav)],
+                                  capture_output=True, text=True)
+            if done.returncode != 0 or not tmp_wav.is_file() or tmp_wav.stat().st_size < 100:
+                print("sfx", name, "could not be converted; dropped:", (done.stderr or "")[:200])
+                src.unlink()
+                continue
+            if wav != name:
+                src.unlink()
+            (OUT_DIR / wav).write_bytes(tmp_wav.read_bytes())
+            converted[wav] = record
+    lic_path.write_text(json.dumps(converted, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
+    print("sfx wav stage done: %d sound(s)" % len(converted))
+
+
+run_wav_stage()
+if not json.loads((OUT_DIR / "sfx-licences.json").read_text()):
+    # sfx-licences.json is always written, so the manifest would call an empty run COMPLETE: it is not
+    INCOMPLETE, INCOMPLETE_REASON = True, "no sounds kept"
+    print("sfx: no sounds kept; the manifest will say INCOMPLETE (nothing is imported; close the job)")
+_ffmpeg = subprocess.run(["ffmpeg", "-version"], capture_output=True, text=True).stdout.splitlines()
+MODEL_INFO = {"source": "commons.wikimedia.org (no model)", "ffmpeg": _ffmpeg[0] if _ffmpeg else None}
+EXPECTED = ["sfx-licences.json"]

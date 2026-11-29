@@ -16,6 +16,7 @@ from eav import colab_jobs, importer
 from eav.budget import Ledger
 from eav.importer import ImportHeld
 from eav.record import Record
+from tests._notebook_cells import pipeline
 from tests._narration_fakes import FakeModel, fake_modules as _fake_modules
 
 RATES = {k: {"s_per_step": 1.0, "units_per_hour": 10.0, "decode_s": 30, "export_s": 20}
@@ -58,7 +59,7 @@ class NarrationResumeTests(unittest.TestCase):
             with patch.dict(sys.modules, modules or _fake_modules()), \
                     patch("subprocess.run"), \
                     patch.object(importlib.metadata, "distribution", self._dist):
-                run, config, clock, verify, gen, man = self.cells
+                run, config, clock, verify, gen, man = pipeline(self.cells)
                 exec(run, g)
                 g["RUN"] = True
                 exec(config, g)
@@ -355,7 +356,7 @@ class NarrationResumeTests(unittest.TestCase):
         g = {}
         try:
             with patch.dict(sys.modules, _fake_modules()), patch("subprocess.run"):
-                run, config, clock, verify = self.cells[:4]
+                run, config, clock, verify = pipeline(self.cells)[:4]
                 exec(run, g)
                 g["RUN"] = True
                 exec(config, g)

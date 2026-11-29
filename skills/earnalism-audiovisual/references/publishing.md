@@ -3,18 +3,35 @@
 Publish only when the owner says so, and only to the destinations the owner names.
 Root/Integration owns provider mutations; this skill prepares and stages.
 
-## Maison: audio yes, video held
+## Maison: audio and full films (R2); social: reels and trailers
 
 - **Audio** (chapter MP3s plus measured timing maps, private R2 intake) is allowed.
-- **Video via Cloudflare Stream is held** until the owner confirms Stream's cost. The film
-  is still produced, reviewed and offered to the social destinations the owner names.
+- **Full films go to Maison from private R2** (owner decision, 24 November 2026; this
+  replaces the earlier Cloudflare Stream route, which stays unprovisioned). The film is a
+  progressive faststart MP4 in the private bucket, served only through a short-lived signed
+  GET after an entitlement check, never cached (`contracts/cache-policy.json`
+  `private_r2_film`). Films built from stills and narration are small (the 21-minute
+  বিচারক film-01 is about 13 MB), so adaptive streaming is not needed.
+- **YouTube and other social destinations get reels, Shorts and trailers**, each pointing to
+  the full film on Maison. Full films are not posted to social platforms.
+- Maison's film delivery path (grant endpoint and player) is not built yet; until it is,
+  films are produced, reviewed and archived but not offered on Maison.
 - Access defaults to `free`, matching the Reader offering.
 
 ### Steps
 
 1. After a passing `qc` of the assembled film (and the owner's review),
-   `python3 -m eav.cli bundle-audio --root <root> --out <bundle dir> --score-dir <dir>
-   --score-route vcsl|ace-step:<music job_id>` writes one 96 kbps MP3 per Maison unit: the narration with its best-fit background
+   `python3 -m eav.cli bundle-audio --root <root> --out <bundle dir> --frame-dir <dir>
+   [--score-dir <dir> --score-route vcsl|ace-step:<music job_id>]` (profile `audiobook`, the default)
+   writes one mono 64 kbps MP3 per Maison unit with its own master (`eav.mix.master_audiobook`: −18 LUFS ±1,
+   ≤ −2 dBTP and LRA 4–8 LU measured on the encoded file; the score bed only at the opening, part changes and
+   closing, 24 LU under the voice). `--frame-dir` holds `title.wav`, `author.wav` and `closing.wav` (the spoken
+   title and author that open part 1, the closing word after which 3 s of room tone end the last part).
+   `timing.json` rows then also carry `chapters` and `sentences` (docs/interface-notes/2026-11-27-audio-bundle-sentences-chapters.md).
+   Staging with `attach_audiovisual_audio` currently needs `--profile film` until the importer change in the interface note lands
+   (the stage command refuses the extra row keys and 64 kbps).
+   `--profile film` keeps the film-level master below (96 kbps stereo, −16 LUFS, no chapters or sentences).
+   The film-level master writes one 96 kbps MP3 per Maison unit: the narration with its best-fit background
    score (`<unit_id>.wav` per chapter from `earnalism-audiobook-score`), ducked under
    speech and mastered to −16 LUFS by `eav.mix.duck_and_master`. It refuses without a
    score, or when a bed is shorter than its chapter. `--dry` (narration only) is allowed
@@ -30,7 +47,7 @@ Root/Integration owns provider mutations; this skill prepares and stages.
 2. **Clearance (per title).** The owner pre-authorised the public-domain pattern of
    `docs/evidence/publication-clearance-20261123.json` for audio and video. The agent
    prepares the draft: territories = the active whitelist, term per territory,
-   text-source licence, cover provenance, generator and music licences, asset hashes.
+   text-source licence, cover provenance, generator and music licences (with SDXL inpainting under CreativeML Open RAIL++-M for any retouched still; see `model-licences.md`), asset hashes.
    **The owner approves it**: the owner (not the agent) sets `owner_approval`
    `{"by": <who>, "at": <ISO time>}` and a non-draft `status`; it is saved under
    `docs/evidence/`. **`stage` enforces this**: it refuses a status starting with
@@ -49,6 +66,21 @@ Root/Integration owns provider mutations; this skill prepares and stages.
    {"audio_playback": true, ...}}`.
 5. `attach_audiovisual_audio publish <slug> --publisher <public_id> --browser-report
    <report.json>` runs full validation and publishes, or changes nothing.
+
+### Film bundle (full film to private R2)
+
+After the film's `qc` passes (and the owner's review):
+`python3 -m eav.cli bundle-film --root <root> --film film-NN --unit-id <Maison unit UUID>
+--out <bundle dir>` writes `film.mp4` (copy), `film.vtt` (the SRT with WebVTT timestamps)
+and `film.json` (schema `earnalism.audiovisual-film-bundle.v1`: unit id, file names, SHA-256
+of each, `duration_ms`, `bytes`). It refuses without a passing film `qc` whose recorded
+SHA-256 matches the current film MP4, when the MP4 is not faststart (moov before mdat),
+when it is not exactly one H.264 video stream plus one AAC audio stream, or when it is over
+1 073 741 824 bytes. The server step `attach_audiovisual_film` (root lane) stages this
+bundle; it publishes nothing by itself, and publication still needs exact-edition clearance
+for the `video` format in every active region. Validate and publish a film only through
+`attach_audiovisual_film publish`, never the staff web publish action: validation hashes the
+whole film, which can outlast a web request.
 
 ### Narration-only (owner-approved, no films or score)
 
@@ -86,6 +118,6 @@ replace path is a future design change for the owner, not something to promise.
   the book's own unit titles, omitted when YouTube would reject them), `<platform>-reel-N.txt`
   per finished reel, and 1080×1080 `quote-N.png` cards. A quote must be the book's exact
   words or the command refuses it. Writing the kit posts nothing.
-- Caption: the reel's `caption.txt`. Turn on each platform's AI-content label; the reel
-  already carries "AI-generated visuals" for 3 s. Cover = frame 1. Music: "Original
+- Caption: the reel's `caption.txt` (it ends "AI-generated visuals and narration."). Turn on
+  each platform's AI-content label; nothing is burned into the reel. Cover = frame 1. Music: "Original
   audio", licence recorded in the production record.

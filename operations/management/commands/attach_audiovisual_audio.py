@@ -13,9 +13,24 @@ Bundle layout (--bundle <dir>), nothing else is accepted:
   <dir>/timing.json   {"units": [{"unit_id": "<live unit id>", "mp3": "<file name in dir>",
                                   "segments": [{"anchor_id": "<live paragraph anchor>",
                                                 "start_offset_chars": 0, "end_offset_chars": <len>,
-                                                "start_ms": <int>, "end_ms": <int>}, ...]}, ...]}
+                                                "start_ms": <int>, "end_ms": <int>}, ...],
+                                  "chapters": [{"title": "<text>", "start_ms": <int>}, ...],      # optional
+                                  "sentences": [{"anchor_id": "<live paragraph anchor>",
+                                                 "sentence_index": <int>, "start_ms": <int>,
+                                                 "end_ms": <int>}, ...]}, ...]}                  # optional
   <dir>/<file>.mp3    one chapter MP3 per listed unit; a single mp3 audio stream at exactly 48 or
-                      96 kbps (ffprobe-measured; the measured duration becomes the unit duration).
+                      96 kbps, or 64 kbps mono (the audiobook rendition) (ffprobe-measured; the measured
+                      duration becomes the unit duration).
+
+chapters/sentences are the audiobook profile's optional per-unit keys (a bundle without them imports exactly as
+before, at paragraph precision). chapters: non-empty, strictly increasing integer start_ms inside the measured
+duration, each with a non-blank title; stored on the unit's TimingMap as `chapters`. sentences: ordered,
+non-overlapping rows whose anchor_id is one of the unit's segment anchors, sentence_index contiguous from 0 per
+anchor, each inside that anchor's segment time span and the measured duration; the sentence count of an anchor
+must equal library.sentences.split_sentences of its live text. Stage then writes, besides the paragraph map, a
+precision "sentence" map (segments carry sentence_index and the sentence's character offsets), where an anchor
+listed in provenance.units[<unit_id>].sentences_unmeasured keeps its paragraph segments. Any invalid chapters or
+sentences row refuses the whole bundle, naming the unit id and the reason, before any write.
 
 unit_id/anchor_id are the ids written by export_audiovisual_source for the current live revision.
 Segments follow library.timing.validated_segments: ordered, non-overlapping in time, ending within
@@ -44,7 +59,11 @@ the whitelist (no audio preview); record publication_clearance for formats reade
 ready asset hash and the evidence document sha256. The clone stays a DRAFT with no browser evidence;
 stage prints its revision_id, content_sha256 and ready-asset hashes. A rerun with the same bundle
 reports the existing staged draft (resuming an unfinished one) and never makes a second clone; once
-published it reports already_live. Replacing audio that a live revision already carries is refused.
+published it reports already_live. Replacing audio that a live revision already carries is refused, as is
+staging onto a live revision that already offers video.
+When attach_audiovisual_film has already staged a draft of the same live revision, stage joins that draft
+(and vice versa), so audio and film publish together; publication_clearance then lists every offered format
+with the evidence document that cleared each (format_evidence) and binds every ready asset hash.
 
 Export the staged draft with `export_audiovisual_source <slug> --revision <revision_id>` to rebuild an
 identical replica and browser-test the reader and the audio player against the same content_sha256.
@@ -76,9 +95,10 @@ evidence; reruns resume it, and once published report already_live. Replacing a 
 
 publish: --browser-report is a repo-relative JSON {"sha256": <staged content_sha256>, "status": "pass",
 "scope": "...", "checks": {"audio_playback": true, ...}}. It must name the staged revision's exact hash,
-pass, and cover audio playback (and, for a staged sample, checks.audio_preview true); it is then recorded
-as the draft's browser evidence, and mark-ready and publish run through transition_revision (full
-validate_revision) in one transaction. Any mismatch or failed check raises CommandError and changes nothing.
+pass, and cover audio playback (and video_playback when a film is staged on the same draft; for a staged sample,
+checks.audio_preview true); it is then recorded as the draft's browser evidence, and mark-ready and publish run
+through transition_revision (full validate_revision) in one transaction. Any mismatch or failed check raises
+CommandError and changes nothing.
 """
 import hashlib
 import json
@@ -88,6 +108,7 @@ from pathlib import Path
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 
 from core.api import DomainError
@@ -96,8 +117,10 @@ from library import storage
 from library.audio_preview import MAX_BYTES as MAX_PREVIEW_BYTES, MAX_DURATION_MS as MAX_PREVIEW_MS
 from library.models import Asset, Paragraph, Revision, Rights, TimingMap
 from library.production_handoff import HandoffError, measure_mp3
-from library.services import (canonical_bytes, clone_revision, digest, prepare_revision_validation, transition_revision,
-                              validate_revision)
+from library.audio_chapters import validate_chapters
+from library.sentences import split_sentences
+from library.services import (FORMATS, canonical_bytes, clone_revision, digest, prepare_revision_validation,
+                              transition_revision, validate_revision)
 from library.timing import validated_segments
 from operations.management.commands.export_audiovisual_source import has_public_domain_evidence, live_revision
 from operations.management.commands.publish_cleared_editions import ROOT, sha256, stable_id, territories
@@ -106,6 +129,11 @@ EVIDENCE_SCHEMA = "earnalism.audiovisual-clearance-evidence.v1"
 STREAM_HELD = ("Stream hosting held: the owner has not approved Stream hosting cost, so only timing.json and chapter "
                "MP3 files are accepted; remove {name!r} from the bundle.")
 MAX_TIMING_BYTES = 4 * 1024 * 1024
+REQUIRED_ROW_KEYS = {"unit_id", "mp3", "segments"}
+OPTIONAL_ROW_KEYS = {"chapters", "sentences"}  # audiobook profile; absent in every film-profile / older bundle
+# Staged media sharing one draft of a live revision: validation_evidence marker -> (asset kind, browser check).
+# attach_audiovisual_audio and attach_audiovisual_film stage into the same draft and publish it together.
+STAGED_MEDIA = {"audiovisual_audio": ("audio_chapter", "audio_playback"), "audiovisual_film": ("video", "video_playback")}
 
 
 def file_sha256(path):
@@ -136,11 +164,15 @@ def read_bundle(folder):
         if not isinstance(rows, list) or not rows:
             raise ValueError
         for row in rows:
-            if (not isinstance(row, dict) or set(row) != {"unit_id", "mp3", "segments"} or not isinstance(row["unit_id"], str)
+            if (not isinstance(row, dict) or not REQUIRED_ROW_KEYS <= set(row) or not isinstance(row["unit_id"], str)
                     or not isinstance(row["mp3"], str) or not isinstance(row["segments"], list)):
                 raise ValueError
+            if set(row) - REQUIRED_ROW_KEYS - OPTIONAL_ROW_KEYS:
+                extra = ", ".join(sorted(set(row) - REQUIRED_ROW_KEYS - OPTIONAL_ROW_KEYS))
+                raise CommandError(f"timing.json unit {row['unit_id']}: unexpected key(s) {extra}; "
+                                   f"allowed: unit_id, mp3, segments, chapters, sentences.")
     except (ValueError, KeyError, TypeError, UnicodeDecodeError):
-        raise CommandError('timing.json must be {"units": [{"unit_id", "mp3", "segments"}]}.') from None
+        raise CommandError('timing.json must be {"units": [{"unit_id", "mp3", "segments"[, "chapters", "sentences"]}]}.') from None
     names = [row["mp3"] for row in rows]
     mp3s = {e.name for e in entries if e.suffix.lower() == ".mp3"}
     if len(set(names)) != len(names) or len({r["unit_id"] for r in rows}) != len(rows) or set(names) != mp3s:
@@ -153,10 +185,79 @@ def read_bundle(folder):
         except HandoffError as exc:
             raise CommandError(f"{name}: {exc}") from None
         files[name] = {"path": path, "sha256": file_sha256(path), "bytes": path.stat().st_size, **measured}
-    bundle_sha = digest(canonical_bytes({"timing_sha256": sha256(raw), "mp3": {n: f["sha256"] for n, f in files.items()}}))
     provenance = timing.get("provenance") if isinstance(timing, dict) else None
-    return {"rows": rows, "files": files, "bundle_sha256": bundle_sha,
-            "provenance": provenance if isinstance(provenance, dict) else {}}
+    provenance = provenance if isinstance(provenance, dict) else {}
+    for row in rows:
+        check_chapters_and_sentences(row, files[row["mp3"]]["duration_ms"], provenance)
+    bundle_sha = digest(canonical_bytes({"timing_sha256": sha256(raw), "mp3": {n: f["sha256"] for n, f in files.items()}}))
+    return {"rows": rows, "files": files, "bundle_sha256": bundle_sha, "provenance": provenance}
+
+
+def _is_int(value):
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def unmeasured_value(provenance, unit):
+    """provenance.units[unit].sentences_unmeasured as written, or None when absent or the provenance is malformed."""
+    units = provenance.get("units") if isinstance(provenance, dict) else None
+    row = units.get(unit) if isinstance(units, dict) else None
+    return row.get("sentences_unmeasured") if isinstance(row, dict) else None
+
+
+def unmeasured_anchors(provenance, unit):
+    value = unmeasured_value(provenance, unit)
+    return {a for a in value if isinstance(a, str)} if isinstance(value, list) else set()
+
+
+def check_chapters_and_sentences(row, duration_ms, provenance):
+    """Refuse the whole bundle on any invalid optional chapters/sentences key (nothing is written yet)."""
+    unit = row["unit_id"]
+
+    def refuse(reason):
+        raise CommandError(f"timing.json unit {unit}: {reason}")
+
+    if "chapters" in row:
+        errors = validate_chapters(row["chapters"], duration_ms)
+        if errors:
+            refuse(errors[0])
+    if "sentences" not in row:
+        return
+    flagged = unmeasured_value(provenance, unit)
+    if flagged is not None and (not isinstance(flagged, list) or not all(isinstance(a, str) for a in flagged)):
+        refuse("provenance sentences_unmeasured must be a list of anchor ids.")
+    listed = set(flagged or [])
+    sentences = row["sentences"]
+    if not isinstance(sentences, list):
+        refuse("sentences must be a list of {anchor_id, sentence_index, start_ms, end_ms}.")
+    spans = {}
+    for segment in row["segments"]:
+        if isinstance(segment, dict) and isinstance(segment.get("anchor_id"), str) and _is_int(segment.get("start_ms")) and _is_int(segment.get("end_ms")):
+            low, high = spans.get(segment["anchor_id"], (segment["start_ms"], segment["end_ms"]))
+            spans[segment["anchor_id"]] = (min(low, segment["start_ms"]), max(high, segment["end_ms"]))
+    seen, previous_end = {}, 0
+    for i, sentence in enumerate(sentences):
+        if (not isinstance(sentence, dict) or set(sentence) != {"anchor_id", "sentence_index", "start_ms", "end_ms"}
+                or not isinstance(sentence["anchor_id"], str) or not all(_is_int(sentence[k]) for k in ("sentence_index", "start_ms", "end_ms"))):
+            refuse(f"sentences[{i}] must be {{anchor_id, sentence_index, start_ms, end_ms}} with integer numbers.")
+        anchor = sentence["anchor_id"]
+        if anchor in listed:
+            refuse(f"sentences[{i}] gives rows for anchor {anchor}, which provenance lists in sentences_unmeasured.")
+        if anchor not in spans:
+            refuse(f"sentences[{i}] anchor {anchor} is not an anchor of this unit's segments.")
+        if sentence["sentence_index"] != seen.get(anchor, 0):
+            refuse(f"sentences[{i}] sentence_index {sentence['sentence_index']} for anchor {anchor} "
+                   f"must be {seen.get(anchor, 0)} (contiguous from 0).")
+        if sentence["start_ms"] < 0 or sentence["end_ms"] <= sentence["start_ms"]:
+            refuse(f"sentences[{i}] needs 0 <= start_ms < end_ms.")
+        if sentence["start_ms"] < previous_end:
+            refuse(f"sentences[{i}] starts at {sentence['start_ms']} ms before the previous sentence ends ({previous_end} ms).")
+        if sentence["end_ms"] > duration_ms:
+            refuse(f"sentences[{i}] ends at {sentence['end_ms']} ms past the measured duration {duration_ms} ms.")
+        low, high = spans[anchor]
+        if sentence["start_ms"] < low or sentence["end_ms"] > high:
+            refuse(f"sentences[{i}] lies outside the segment of anchor {anchor} ({low}-{high} ms).")
+        seen[anchor] = sentence["sentence_index"] + 1
+        previous_end = sentence["end_ms"]
 
 
 def score_mixed(bundle):
@@ -195,6 +296,7 @@ def read_evidence(relative):
 
 
 def check_approved(doc, slug):
+    """Schema, owner approval and whitelist: common to the audio, preview and film records."""
     if not isinstance(doc, dict) or doc.get("schema") != EVIDENCE_SCHEMA or doc.get("edition_slug") != slug:
         raise CommandError(f"Clearance evidence must be {EVIDENCE_SCHEMA} for edition {slug}.")
     status = doc.get("status")
@@ -210,8 +312,18 @@ def check_approved(doc, slug):
     scope = clearance_territory_scope(doc.get("territories"))
     if scope is None or set(scope["active"]) != set(territories()):
         raise CommandError("Clearance evidence territories do not cover the active whitelist.")
+
+
+def check_audio_formats(doc):
     if not isinstance(doc.get("formats"), list) or sorted(doc["formats"]) != ["audio", "reader"]:
         raise CommandError('Clearance evidence formats must be exactly ["reader", "audio"].')
+
+
+def check_evidence_identity(doc, slug, live):
+    """Schema, owner approval, live text hash and whitelist: common to the audio and film records."""
+    check_approved(doc, slug)
+    if doc.get("source_content_sha256") != live.content_sha256:
+        raise CommandError("Clearance evidence names a different live text hash.")
 
 
 def ignored_territories(doc):
@@ -222,9 +334,8 @@ def ignored_territories(doc):
 
 
 def check_evidence(doc, slug, live, bundle):
-    check_approved(doc, slug)
-    if doc.get("source_content_sha256") != live.content_sha256:
-        raise CommandError("Clearance evidence names a different live text hash.")
+    check_evidence_identity(doc, slug, live)
+    check_audio_formats(doc)
     if not isinstance(doc.get("audio_sha256"), list) or sorted(doc["audio_sha256"]) != sorted(f["sha256"] for f in bundle["files"].values()):
         raise CommandError("Clearance evidence audio_sha256 differs from the bundle MP3 hashes.")
     check_record_complete(doc)
@@ -304,6 +415,7 @@ def read_clip(clip, preview_json):
 
 def check_preview_evidence(doc, slug, live, clip):
     check_approved(doc, slug)
+    check_audio_formats(doc)
     spoken = {live.content_sha256, live.validation_evidence.get("audiovisual_audio", {}).get("source_content_sha256")}
     if doc.get("source_content_sha256") not in spoken:
         raise CommandError("Clearance evidence names a different text hash from the one the live narration speaks.")
@@ -316,7 +428,7 @@ def check_preview_evidence(doc, slug, live, clip):
                            "(an owner review note without the clip hash is not an exact approval).")
 
 
-def in_memory_check(revision, unit, segments, measured, sha, evidence):
+def in_memory_check(revision, unit, segments, measured, sha, evidence, precision="paragraph"):
     """Geometry check through validated_segments against revision rows; nothing is saved."""
     unit.duration_ms = measured["duration_ms"]
     probe = Revision(id=revision.id, edition_id=revision.edition_id, content_sha256=revision.content_sha256,
@@ -325,11 +437,42 @@ def in_memory_check(revision, unit, segments, measured, sha, evidence):
                   state="ready", provider="r2", sha256=sha, duration_ms=measured["duration_ms"])
     evidence.setdefault("media_assets", {})[str(asset.id)] = media_value(asset, measured, "probe")
     mapping = TimingMap(revision=probe, asset=asset, text_sha256=revision.content_sha256, asset_sha256=sha,
-                        precision="paragraph", measured=True, segments=segments)
+                        precision=precision, measured=True, segments=segments)
     try:
         validated_segments(mapping)
     except DomainError as exc:
         raise CommandError(f"timing.json unit {unit.ordinal}: {exc.message}") from None
+
+
+def sentence_segments(row, texts, unmeasured):
+    """Segments of the unit's sentence-precision map, keyed by the bundle's anchor ids.
+
+    An anchor with sentence rows (and not listed in sentences_unmeasured) contributes one segment per sentence with
+    its character offsets from library.sentences; any other anchor keeps its paragraph segments. Returns None when no
+    anchor has sentence rows, so no sentence map is written. Refuses a sentence count the live text does not have.
+    """
+    wanted = {}
+    for sentence in row.get("sentences", []):
+        if sentence["anchor_id"] not in unmeasured:
+            wanted.setdefault(sentence["anchor_id"], []).append(sentence)
+    if not wanted:
+        return None
+    segments, done = [], set()
+    for segment in row["segments"]:
+        anchor = segment["anchor_id"]
+        if anchor not in wanted:
+            segments.append(dict(segment))
+        elif anchor not in done:
+            done.add(anchor)
+            spans = split_sentences(texts[anchor])
+            if len(spans) != len(wanted[anchor]):
+                raise CommandError(f"timing.json unit {row['unit_id']}: anchor {anchor} has {len(wanted[anchor])} sentence "
+                                   f"row(s) but its live text splits into {len(spans)} sentence(s).")
+            for sentence, (start, end) in zip(wanted[anchor], spans):
+                segments.append({"anchor_id": anchor, "sentence_index": sentence["sentence_index"],
+                                 "start_ms": sentence["start_ms"], "end_ms": sentence["end_ms"],
+                                 "start_offset_chars": start, "end_offset_chars": end})
+    return segments
 
 
 def media_value(asset, measured, bundle_sha):
@@ -341,12 +484,16 @@ def media_value(asset, measured, bundle_sha):
 
 class Command(BaseCommand):
     help = __doc__.split("\n\n", 1)[0] + " Bundle layout and evidence schema: see this module's docstring."
+    MARKER = "audiovisual_audio"  # a key of STAGED_MEDIA
+    FORMAT = "audio"
+    BUNDLE_HELP = "stage: directory holding timing.json and the chapter MP3s only"
+    REASON = "Owner-cleared narration audio"
 
     def add_arguments(self, parser):
         parser.add_argument("phase", choices=("stage", "stage-preview", "publish"))
         parser.add_argument("edition_slug")
         parser.add_argument("--publisher", required=True, help="public_id of an active verified staff publisher")
-        parser.add_argument("--bundle", help="stage: directory holding timing.json and the chapter MP3s only")
+        parser.add_argument("--bundle", help=self.BUNDLE_HELP)
         parser.add_argument("--clip", help="stage-preview: the owner-approved sample MP3")
         parser.add_argument("--preview-json", help="stage-preview: the sample's preview.json")
         parser.add_argument("--evidence", help="stage, stage-preview: repo-relative clearance JSON under docs/evidence/")
@@ -381,6 +528,7 @@ class Command(BaseCommand):
                 return self.emit({"status": "already_live", "edition_id": str(edition.id), "revision_id": str(live.id),
                                   "bundle_sha256": bundle["bundle_sha256"], "audio_sha256": shas})
             raise CommandError(f"{slug}: the live revision already carries different audio; replacing audio is not supported here.")
+        self.refuse_other_live_media(slug, live)
         if not has_public_domain_evidence(live):
             raise CommandError(f"{slug}: live revision lacks passing public-domain publication clearance; refused.")
         check_evidence(doc, slug, live, bundle)
@@ -396,22 +544,40 @@ class Command(BaseCommand):
             "audio": [{"unit_id": str(a.unit_id), "asset_id": str(a.id), "sha256": a.sha256, "duration_ms": a.duration_ms}
                       for a in draft.assets.filter(kind="audio_chapter").order_by("unit__ordinal")]})
 
+    def refuse_other_live_media(self, slug, live):
+        """Refuse before any mutation when the live revision offers a format this run cannot clear.
+
+        clone_revision copies access_policy and the live audio/film assets but resets validation_evidence, so the
+        clone would offer that medium without its clearance, measurement evidence or timing maps.
+        """
+        other = [f for f in FORMATS if f not in {"reader", self.FORMAT} and live.access_policy.get(f, "deny") != "deny"]
+        if other:
+            raise CommandError(f"{slug}: the live revision already offers {', '.join(other)}; staging {self.FORMAT} onto a "
+                               f"clone of it is unsupported. Stage audio and film together from a reader-only live revision "
+                               f"(attach_audiovisual_audio and attach_audiovisual_film into the same draft).")
+
     def publish_staged(self, actor, edition, live, report_path):
+        kind = STAGED_MEDIA[self.MARKER][0]
         staged = Revision.objects.filter(edition=edition, state__in=["draft", "ready"])
-        chapters = staged.filter(validation_evidence__audiovisual_audio__source_revision_id=str(live.id), assets__kind="audio_chapter")
-        sample = staged.filter(validation_evidence__audiovisual_preview__source_revision_id=str(live.id), assets__kind="preview_audio")
-        draft = (chapters | sample).distinct().order_by("-created_at").first()
+        drafts = staged.filter(assets__kind=kind, **{f"validation_evidence__{self.MARKER}__source_revision_id": str(live.id)})
+        if self.MARKER == "audiovisual_audio":
+            # A staged public sample (stage-preview) is published by the audio command too.
+            drafts = drafts | staged.filter(validation_evidence__audiovisual_preview__source_revision_id=str(live.id),
+                                            assets__kind="preview_audio")
+        draft = drafts.distinct().order_by("-created_at").first()
         if draft is None:
-            if live.validation_evidence.get("audiovisual_audio") and live.assets.filter(kind="audio_chapter").exists():
+            if live.validation_evidence.get(self.MARKER) and live.assets.filter(kind=kind).exists():
                 return self.emit({"status": "already_live", "edition_id": str(edition.id), "revision_id": str(live.id)})
-            raise CommandError(f"{edition.slug}: no staged audio draft of the live revision; run the stage phase first.")
+            raise CommandError(f"{edition.slug}: no staged {self.FORMAT} draft of the live revision; run the stage phase first.")
         report, report_ref = read_report(report_path)
         checks = report.get("checks") if isinstance(report, dict) else None
         if not isinstance(report, dict) or report.get("status") != "pass" or report.get("sha256") != draft.content_sha256:
             raise CommandError("browser report does not pass for the staged revision's exact content_sha256.")
-        if not isinstance(checks, dict) or checks.get("audio_playback") is not True:
-            raise CommandError("browser report does not cover audio playback (checks.audio_playback must be true).")
-        if draft.assets.filter(kind="preview_audio").exists() and checks.get("audio_preview") is not True:
+        # Every medium staged on this draft (audio and/or film) must have been played in the browser.
+        for staged_kind, check in STAGED_MEDIA.values():
+            if draft.assets.filter(kind=staged_kind).exists() and (not isinstance(checks, dict) or checks.get(check) is not True):
+                raise CommandError(f"browser report does not cover {check.replace('_', ' ')} (checks.{check} must be true).")
+        if draft.assets.filter(kind="preview_audio").exists() and (not isinstance(checks, dict) or checks.get("audio_preview") is not True):
             raise CommandError("browser report does not cover the public sample (checks.audio_preview must be true).")
         if not isinstance(report.get("scope"), str) or not report["scope"].strip():
             raise CommandError("browser report must name its release scope.")
@@ -441,6 +607,7 @@ class Command(BaseCommand):
         slug = edition.slug
         clip = read_clip(options["clip"], options["preview_json"])
         doc, _, evidence_ref = read_evidence(options["evidence"])
+        self.ignored_territories = ignored_territories(doc)
         live_clips = list(live.assets.filter(kind="preview_audio"))
         if live_clips:
             if ([a.sha256 for a in live_clips] == [clip["sha256"]]
@@ -576,6 +743,7 @@ class Command(BaseCommand):
                       "channel": "server_job"})
             ready = list(current.assets.filter(state="ready"))
             clearance = {"status": "pass", "sha256": current.content_sha256, "territories": territories(),
+                "ignored_territories": getattr(self, "ignored_territories", {"deferred": [], "out_of_scope_or_unknown": []}),
                 "formats": ["reader", "audio"], "asset_sha256": {str(a.id): a.sha256 for a in ready},
                 "evidence_ref": evidence_ref, "basis": "owner_authorized_public_domain_term_evidence_audio_preview",
                 "source_revision_id": str(live.id), "recorded_by": str(actor.public_id), "recorded_at": now.isoformat()}
@@ -592,33 +760,57 @@ class Command(BaseCommand):
             unit = units.get(row["unit_id"])
             if unit is None:
                 raise CommandError(f"timing.json unit {row['unit_id']} is not a unit of the live revision.")
-            ordinals = {str(p.anchor_id): p.ordinal for p in Paragraph.objects.filter(unit=unit)}
+            paragraphs = list(Paragraph.objects.filter(unit=unit))
+            ordinals = {str(p.anchor_id): p.ordinal for p in paragraphs}
+            texts = {str(p.anchor_id): p.text for p in paragraphs}
             for segment in row["segments"]:
                 if not isinstance(segment, dict) or segment.get("anchor_id") not in ordinals:
                     raise CommandError(f"timing.json unit {unit.ordinal}: segment anchor is not in this live unit.")
             measured = bundle["files"][row["mp3"]]
             in_memory_check(live, unit, row["segments"], measured, measured["sha256"], {})
-            plan.append({"unit_ordinal": unit.ordinal, "file": measured,
-                         "segments": [{**s, "paragraph_ordinal": ordinals[s["anchor_id"]]} for s in row["segments"]]})
+            unmeasured = unmeasured_anchors(bundle["provenance"], row["unit_id"])
+            sentences = sentence_segments(row, texts, unmeasured)
+            if sentences is not None:
+                in_memory_check(live, unit, sentences, measured, measured["sha256"], {}, precision="sentence")
+            plan.append({"unit_ordinal": unit.ordinal, "file": measured, "chapters": row.get("chapters", []),
+                         "segments": [{**s, "paragraph_ordinal": ordinals[s["anchor_id"]]} for s in row["segments"]],
+                         "sentences": None if sentences is None else
+                         [{**s, "paragraph_ordinal": ordinals[s["anchor_id"]]} for s in sentences]})
         return plan
 
     # --- clone (or resume the unfinished clone of this exact bundle) ---------------------------
     def find_or_clone(self, actor, edition, live, bundle):
         marker = {"bundle_sha256": bundle["bundle_sha256"], "source_revision_id": str(live.id),
                   "source_content_sha256": live.content_sha256}
-        draft = (Revision.objects.filter(edition=edition, state__in=["draft", "ready"],
-                 validation_evidence__audiovisual_audio__bundle_sha256=marker["bundle_sha256"],
-                 validation_evidence__audiovisual_audio__source_revision_id=marker["source_revision_id"])
+        drafts = Revision.objects.filter(edition=edition, state__in=["draft", "ready"])
+        draft = (drafts.filter(**{f"validation_evidence__{self.MARKER}__bundle_sha256": marker["bundle_sha256"],
+                                  f"validation_evidence__{self.MARKER}__source_revision_id": marker["source_revision_id"]})
                  .order_by("-created_at").first())
         if draft is not None:
             return draft
+        # Join a draft of the same live revision staged by the other audiovisual command (audio + film together).
+        sibling = Q()
+        for key in STAGED_MEDIA:
+            sibling |= Q(**{f"validation_evidence__{key}__source_revision_id": marker["source_revision_id"]})
+        draft = (drafts.filter(sibling, state="draft")
+                 .exclude(validation_evidence__has_key=self.MARKER).order_by("-created_at").first())
+        if draft is not None:
+            with transaction.atomic():
+                current = Revision.objects.select_for_update().get(pk=draft.pk)
+                if current.state != "draft" or self.MARKER in current.validation_evidence:
+                    raise CommandError("Staged draft changed while joining it; rerun stage.")
+                current.validation_evidence = {**current.validation_evidence, self.MARKER: marker}
+                current.version += 1
+                current.save()
+                audit(actor, "revision.evidence", current, {self.MARKER: marker["bundle_sha256"], "channel": "server_job"})
+            return current
         try:
             clone = clone_revision(live.id)
         except DomainError as exc:
             raise CommandError(f"{exc.code}: {exc.message}") from None
         with transaction.atomic():
             current = Revision.objects.select_for_update().get(pk=clone.pk)
-            current.validation_evidence = {**current.validation_evidence, "audiovisual_audio": marker}
+            current.validation_evidence = {**current.validation_evidence, self.MARKER: marker}
             current.version += 1
             current.save()
             audit(actor, "revision.clone", current, {"source_revision_id": str(live.id),
@@ -672,26 +864,54 @@ class Command(BaseCommand):
                 segments = [{"anchor_id": anchors[(unit.ordinal, s["paragraph_ordinal"])],
                              **{k: s[k] for k in ("start_offset_chars", "end_offset_chars", "start_ms", "end_ms")}}
                             for s in item["segments"]]
-                mapping = TimingMap(revision=current, asset=asset, text_sha256=current.content_sha256, asset_sha256=asset.sha256,
-                                    precision="paragraph", measured=True, segments=segments)
-                try:
-                    validated_segments(mapping)
-                except DomainError as exc:
-                    raise CommandError(f"timing map for unit {unit.ordinal}: {exc.message}") from None
-                mapping.save()
-                audit(actor, "timing_map.create", mapping, {"asset_id": str(asset.id), "asset_sha256": asset.sha256,
-                      "text_sha256": current.content_sha256, "channel": "server_job"})
+                maps = [("paragraph", segments)]
+                if item["sentences"] is not None:
+                    maps.append(("sentence", [{**{k: v for k, v in s.items() if k not in ("anchor_id", "paragraph_ordinal")},
+                                               "anchor_id": anchors[(unit.ordinal, s["paragraph_ordinal"])]}
+                                              for s in item["sentences"]]))
+                for precision, mapped in maps:
+                    mapping = TimingMap(revision=current, asset=asset, text_sha256=current.content_sha256,
+                                        asset_sha256=asset.sha256, precision=precision, measured=True, segments=mapped,
+                                        chapters=item["chapters"])
+                    try:
+                        validated_segments(mapping)
+                    except DomainError as exc:
+                        raise CommandError(f"{precision} timing map for unit {unit.ordinal}: {exc.message}") from None
+                    mapping.save()
+                    audit(actor, "timing_map.create", mapping, {"asset_id": str(asset.id), "asset_sha256": asset.sha256,
+                          "text_sha256": current.content_sha256, "precision": precision, "channel": "server_job"})
             self.approve_rights(actor, live, current, evidence_ref, now)
-            ready = list(current.assets.filter(state="ready"))
-            clearance = {"status": "pass", "sha256": current.content_sha256, "territories": territories(),
-                "ignored_territories": getattr(self, "ignored_territories", {"deferred": [], "out_of_scope_or_unknown": []}),
-                "formats": ["reader", "audio"], "asset_sha256": {str(a.id): a.sha256 for a in ready},
-                "evidence_ref": evidence_ref, "basis": "owner_authorized_public_domain_term_evidence_audio",
-                "source_revision_id": str(live.id), "recorded_by": str(actor.public_id), "recorded_at": now.isoformat()}
-            current.validation_evidence = {**current.validation_evidence, "publication_clearance": clearance}
-            current.version += 1
-            current.save()
-            audit(actor, "revision.evidence", current, {"publication_clearance": evidence_ref, "channel": "server_job"})
+            self.record_clearance(actor, live, current, evidence_ref, now)
+
+    def record_clearance(self, actor, live, current, evidence_ref, now):
+        """publication_clearance for every offered format and every ready asset hash of the draft.
+
+        library.services.publication_clearance_matches demands formats == the offered formats and asset_sha256 ==
+        all ready assets (film captions included). This command's evidence clears reader + its own format; a format
+        staged earlier on this draft by the other audiovisual command keeps the evidence that cleared it.
+        """
+        prior = current.validation_evidence.get("publication_clearance")
+        covered = {}
+        if (isinstance(prior, dict) and prior.get("status") == "pass" and prior.get("sha256") == current.content_sha256
+                and prior.get("source_revision_id") == str(live.id)):
+            by_format = prior.get("format_evidence")
+            covered = dict(by_format) if isinstance(by_format, dict) else {f: prior["evidence_ref"] for f in prior.get("formats", [])}
+        covered.update({"reader": evidence_ref, self.FORMAT: evidence_ref})
+        offered = [f for f in FORMATS if current.access_policy.get(f, "deny") != "deny"]
+        missing = [f for f in offered if not covered.get(f)]
+        if missing:
+            raise CommandError(f"No owner-approved clearance evidence covers offered format(s) {', '.join(missing)}.")
+        ready = list(current.assets.filter(state="ready"))
+        clearance = {"status": "pass", "sha256": current.content_sha256, "territories": territories(),
+            "ignored_territories": getattr(self, "ignored_territories", {"deferred": [], "out_of_scope_or_unknown": []}),
+            "formats": offered, "format_evidence": {f: covered[f] for f in offered},
+            "asset_sha256": {str(a.id): a.sha256 for a in ready},
+            "evidence_ref": evidence_ref, "basis": f"owner_authorized_public_domain_term_evidence_{self.FORMAT}",
+            "source_revision_id": str(live.id), "recorded_by": str(actor.public_id), "recorded_at": now.isoformat()}
+        current.validation_evidence = {**current.validation_evidence, "publication_clearance": clearance}
+        current.version += 1
+        current.save()
+        audit(actor, "revision.evidence", current, {"publication_clearance": evidence_ref, "channel": "server_job"})
 
     def approve_rights(self, actor, live, current, evidence_ref, now):
         cleared = {(r.format, r.action, tuple(r.territories), r.starts_at, r.ends_at)
@@ -705,17 +925,17 @@ class Command(BaseCommand):
             right.version += 1
             right.save()
             audit(actor, "rights.approve", right, {"format": right.format, "action": right.action, "channel": "server_job"})
-        if not current.rights.filter(format="audio", action="read", approved=True, test_only=False).exists():
+        if not current.rights.filter(format=self.FORMAT, action="read", approved=True, test_only=False).exists():
             evidence = json.dumps({"territories": territories(), "evidence_ref": evidence_ref,
                                    "basis": "owner-authorized public-domain term evidence"}, ensure_ascii=False)
-            right = Rights.objects.create(revision=current, format="audio", action="read", territories=territories(),
+            right = Rights.objects.create(revision=current, format=self.FORMAT, action="read", territories=territories(),
                 starts_at=now, ends_at=now + timedelta(days=3650), approved=True, test_only=False, evidence=evidence)
-            audit(actor, "rights.create", right, {"format": "audio", "action": "read", "territories": territories(),
+            audit(actor, "rights.create", right, {"format": self.FORMAT, "action": "read", "territories": territories(),
                   "channel": "server_job"})
 
     # --- mark-ready + publish (same as publish_cleared_editions.publish) -----------------------------------
     def publish(self, actor, revision, report_ref):
-        reason = f"Owner-cleared narration audio; fresh browser acceptance {report_ref}."
+        reason = f"{self.REASON}; fresh browser acceptance {report_ref}."
         steps = []
         for action in ("mark-ready", "publish"):
             revision.refresh_from_db()

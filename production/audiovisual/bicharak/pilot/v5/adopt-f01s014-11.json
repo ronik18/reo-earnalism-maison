@@ -1,0 +1,12 @@
+{
+  "scene": "f01s014",
+  "note": "Owner decision 28 Nov 2026 (v9): shot 11, the peak, becomes a slow flat push-in over a still instead of the Wan take 9r (a morphing pot, a detached foot, a lurch). The preferred post-drop frame of take 9r (clips-f01s014-fix-r2 f01s014-9r.mp4, sha256 dbfb0372..., frames 78-120) was checked at full size: in every frame the pot is a teapot with spout and handle standing on the bed, so no frame is clean. The corrected start still f01s014-9-onepupil.png (eav touchup job touchup-f01s014-9-onepupil-r2 in the title root, one OpenCV fill of the extra pupil, of stills-pilot7-f01s014 f01s014-9 c4) is adopted as a hand copy with its declared derivation, the same route as shot 5.",
+  "sources": {
+    "stills-pilot7-f01s014": {"root": "../.."}
+  },
+  "stills": {
+    "f01s014-11": {"file": "../v6/art/f01s014-9-onepupil.png",
+                   "reason": "owner decision 28 Nov 2026: shot 11 is a slow flat push-in on the mother beside the empty bed; no frame of take 9r after the drop is clean (the pot is a teapot on the bed), so the corrected one-pupil start still is used: stills-pilot7-f01s014 f01s014-9 c4 with its extra pupil filled by eav touchup job touchup-f01s014-9-onepupil-r2 (title root, OpenCV, 0 CU; output sha256 b3c78316...6798, identical to this file), original c4 unchanged; facegate pass, two eyes with one pupil each",
+                   "from": {"job": "stills-pilot7-f01s014", "file": "f01s014-9--c4.png"}}
+  }
+}

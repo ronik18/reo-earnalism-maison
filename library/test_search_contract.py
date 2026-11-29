@@ -38,9 +38,9 @@ class SearchContractTests(TestCase):
         self.assertEqual(connection.vendor, 'postgresql')
 
     def test_reviewed_banglish_aliases_are_locale_and_time_scoped(self):
-        target, _ = self.edition('বিচারক', locale='bn')
+        target, _ = self.edition('ন্যায়বিচার', locale='bn')
         reviewer = get_user_model().objects.create_user('search-reviewer@example.test', 'Long-Search-Passphrase-47')
-        alias = SearchAlias.objects.create(locale='bn', alias_normalized='bicharok', target_normalized='বিচারক',
+        alias = SearchAlias.objects.create(locale='bn', alias_normalized='bicharok', target_normalized='ন্যায়বিচার',
                                           reviewed_by=reviewer, reviewed_at=timezone.now())
         self.assertEqual([e.pk for e in self.results('BICHAROK', 'bn')], [target.pk])
         alias.active=False; alias.save()
@@ -48,6 +48,9 @@ class SearchContractTests(TestCase):
         alias.active=True; alias.reviewed_at=timezone.now()+timedelta(days=1); alias.save()
         self.assertEqual(self.results('bicharok', 'bn'), [])
         self.assertEqual(self.results('bicharok', 'en'), [])
+        alias.active=False; alias.save()
+        romanized, _ = self.edition('বিচারক', locale='bn')
+        self.assertEqual([e.pk for e in self.results('bicharok', 'bn')], [romanized.pk])  # inactive alias does not suppress romanized match
 
     def test_bengali_nfc_and_punctuation_short_input_are_controlled(self):
         target, _ = self.edition('নদীর কথা', locale='bn', description='মীরা নদীতে নৌকা দেখল।')
@@ -90,3 +93,55 @@ class SearchContractTests(TestCase):
             with self.assertRaises(DomainError): self.results(value)
         found=self.results('journey')
         self.assertTrue(found and all(isinstance(row.search_score, float) for row in found))
+
+    def test_bicharak_finds_bicharak_edition(self):
+        from .romanize import romanize_bn
+        self.assertEqual(romanize_bn('বিচারক'), {'bicharak', 'bicharok'})
+        target, _ = self.edition('বিচারক', locale='bn')
+        self.assertEqual([e.pk for e in self.results('bicharak', 'bn')], [target.pk])
+        self.assertEqual([e.pk for e in self.results('Bi-Char ak', 'bn')], [target.pk])
+        self.assertEqual([e.pk for e in self.results('bicharak')], [])  # English locale scope
+
+    def test_bicharok_also_matches(self):
+        target, _ = self.edition('বিচারক', locale='bn')
+        self.assertEqual([e.pk for e in self.results('bicharok', 'bn')], [target.pk])
+        self.assertEqual([e.pk for e in list(search_editions(Edition.objects.all(), 'bicharok'))], [target.pk])
+
+    def test_draft_bengali_title_is_not_found_by_its_latin_form(self):
+        self.edition('বিচারক', locale='bn', live=False)
+        self.assertEqual(self.results('bicharak', 'bn'), [])
+        self.assertEqual(list(search_editions(Edition.objects.all(), 'bicharok')), [])
+
+    def test_romanized_scan_is_uncapped_so_no_published_title_drops_out(self):
+        made = {self.edition('বিচারক', locale='bn')[0].pk for _ in range(12)}
+        self.assertEqual({e.pk for e in self.results('bicharak', 'bn')}, made)
+
+    def test_romanized_match_follows_the_live_pointer_not_a_stale_live_state(self):
+        edition, old = self.edition('বিচারক', locale='bn')
+        new = Revision.objects.create(edition=edition, title='নদী', description='')
+        new.state = 'live'; new.save()  # the old row keeps state live: no one-live-per-edition invariant is assumed
+        edition.live_revision = new; edition.save()
+        refresh_revision_search(new)
+        self.assertEqual(Revision.objects.get(pk=old.pk).state, 'live')
+        self.assertEqual(self.results('bicharak', 'bn'), [])
+
+    def test_reviewed_alias_still_ranks_first(self):
+        romanized, _ = self.edition('বিচারক', locale='bn')
+        aliased, _ = self.edition('ন্যায়বিচার', locale='bn')
+        reviewer = get_user_model().objects.create_user('search-rank@example.test', 'Long-Search-Passphrase-47')
+        SearchAlias.objects.create(locale='bn', alias_normalized='bicharok', target_normalized='ন্যায়বিচার',
+                                  reviewed_by=reviewer, reviewed_at=timezone.now())
+        found = [e.pk for e in self.results('bicharok', 'bn')]
+        self.assertEqual(found[:2], [aliased.pk, romanized.pk])
+
+
+class FilmGrantContractExampleTests(TestCase):
+    def test_r2_film_grant_example_validates_against_media_grant(self):
+        import json
+        from pathlib import Path
+        from django.conf import settings
+        from .validation import validate_schema
+        examples=json.loads((Path(settings.BASE_DIR)/'contracts'/'payload-examples.json').read_text())
+        grant=examples['video_grant_r2']['response']
+        validate_schema(grant,'MediaGrant')
+        self.assertEqual((grant['transport'],grant['content_type'],grant['range_supported']),('r2_s3_presigned','video/mp4',True))

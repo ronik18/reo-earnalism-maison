@@ -135,6 +135,10 @@ class SecurityP1Tests(TestCase):
                 except services.DomainError as error:
                     outcomes.append(error.code)
             self.assertEqual(outcomes, ['invalid_return_path', 'invalid_return_path'])
+            # Owner instruction, 29 Nov 2026: the guardian route refuses before any other check.
+            with self.assertRaises(services.DomainError) as refused:
+                services.register_member('fresh@example.test', PASS, return_path=bad, _guardian_account=True)
+            self.assertEqual(refused.exception.code, 'child_accounts_unavailable')
         self.assertFalse(EmailActionToken.objects.exists())
 
     # F3: one network gets the contract's 3 per hour, whatever email it sends.

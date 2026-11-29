@@ -1,0 +1,94 @@
+{
+ "scene": "f01s014",
+ "note": "Owner 29 Nov 2026: shot 11 uses stills-f01s014-fix-r4 c2 with the second (upright) pot painted out; the fallen brass pot stays.",
+ "items": [
+  {
+   "key": "f01s014-11",
+   "source": {
+    "job": "stills-f01s014-fix-r4",
+    "file": "f01s014-11--c2.png"
+   },
+   "ops": [
+    {
+     "op": "bridge",
+     "box": [
+      886,
+      496,
+      1050,
+      595
+     ],
+     "slope": 0.11,
+     "feather": 1,
+     "note": "upright pot's rim, handles and shoulder: the plain wall and the dark band's top edge bridged across along that edge's slope"
+    },
+    {
+     "op": "bridge",
+     "box": [
+      886,
+      585,
+      1050,
+      625
+     ],
+     "slope": 0.157,
+     "feather": 1,
+     "note": "upright pot's lower body and decorative rings: the dark band and the skirting bridged across along the floor line's slope"
+    },
+    {
+     "op": "bridge",
+     "box": [
+      872,
+      617,
+      923,
+      646
+     ],
+     "slope": 0.157,
+     "feather": 1,
+     "note": "pot body and its cast shadow, left of the fallen pot's handle"
+    },
+    {
+     "op": "bridge",
+     "box": [
+      963,
+      617,
+      1052,
+      650
+     ],
+     "slope": 0.157,
+     "feather": 1,
+     "note": "pot body right of the fallen pot's handle, down to the floor line"
+    },
+    {
+     "op": "clone",
+     "box": [
+      963,
+      646,
+      1056,
+      696
+     ],
+     "from": [
+      120,
+      19
+     ],
+     "feather": 5,
+     "note": "floor and window-light stripes where the upright pot's base and shadow were"
+    },
+    {
+     "op": "fill",
+     "box": [
+      939,
+      632,
+      952,
+      668
+     ],
+     "mask": "ellipse",
+     "sample": [
+      918,
+      638
+     ],
+     "feather": 2,
+     "note": "inside the fallen pot's handle loop: the floor colour just left of the handle (already repaired)"
+    }
+   ]
+  }
+ ]
+}

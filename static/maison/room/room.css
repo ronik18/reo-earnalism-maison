@@ -336,7 +336,8 @@ body.room.theme-true_black{--surface:#121012;--raised:#1E1A1E;background:#000}
 .room-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 6px;border-radius:999px;color:var(--night-ink);text-decoration:none;font-weight:600}
 .room-back:hover{background:rgba(255,255,255,.08)}
 .room-evening-title{flex:1;min-width:0;text-align:center;font:500 1.15rem/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.room-logo-mini{--s:.12;border-radius:6px;background:var(--ivory);padding:0;outline:4px solid var(--ivory)}
+/* The ivory plate is a border, not an outline: a border is part of the link's hit area (44 px tall) and sits outside the crop box, so no extra logo pixels show and the image is untouched. */
+.room-logo-mini{--s:.12;box-sizing:content-box;border-radius:6px;background:var(--ivory);padding:0;border:solid var(--ivory);border-width:6px 4px}
 body.room-focused{background:var(--paper),#1A0E12;--surface:#2A1820;--raised:#352831;--ink:#F6EEDF;--muted:#CDBDB4;--gold:#E6C987;--line:#4A3038}
 .room-focused .room-page{max-width:980px;padding-top:28px}
 .room-focused .room-page a{color:var(--gold)}
@@ -345,6 +346,9 @@ body.room-focused{background:var(--paper),#1A0E12;--surface:#2A1820;--raised:#35
 .room .reader{max-width:780px;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.2),0 30px 60px -30px rgba(0,0,0,.6);background:var(--paper),#F5EDDF}
 .room .reader[data-parallel=on]{max-width:1040px}.room-focused .room-page:has(>.reader[data-parallel=on]){max-width:calc(1040px + 64px)}
 .room .reader.reader-sepia{background:var(--paper),#E3CFAA}.room .reader.reader-ink,.room .reader.reader-dark{background:#21181A}.room .reader.reader-true_black{background:#000}
+/* On the ivory and sepia papers the focused gold outline is unreadable (1.4:1); a secondary action there is dark burgundy (primary stays the gold fill). */
+.room .reader:is(.reader-light,.reader-paper,.reader-sepia) .button.secondary{color:var(--burgundy);border-color:var(--burgundy)}
+.room .reader:is(.reader-light,.reader-paper,.reader-sepia) .button.secondary:hover{background:rgba(74,28,39,.08)}
 .room .reader p{color:inherit}
 .room .reader .notice{background:transparent;box-shadow:none}
 .room-focused .room-page .reader a{color:var(--wine)}
@@ -371,6 +375,73 @@ body.room-focused{background:var(--paper),#1A0E12;--surface:#2A1820;--raised:#35
 .room-page form button:not([type=button]):not([type=reset]):not(.secondary):hover{background:var(--wine)!important}
 .room-focused .room-page form button:not([type=button]):not([type=reset]):not(.secondary){background:var(--gold)!important;border-color:var(--gold-deep)!important;color:var(--burgundy-deep)!important}
 @media(max-width:767px){.room-page .title-art{height:auto;max-height:none;text-align:center}.room-page .title-art img{display:inline-block;width:auto;height:auto;max-height:420px;max-width:100%}}
+.room-page button.icon-button:not(.turn-btn):not(.turn-dot){width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:999px}
+.room-focused .player-panel :focus-visible{outline-color:var(--gold-on-dark)}
+.icon-button svg{width:24px;height:24px}
+
+/* night first: the reader's theme reaches the header; the logo stays unaltered on its ivory plate (.room-logo-mini) */
+:root{--header-ink:var(--ink);--header-line:var(--line)}
+body.reader-theme-light .room-evening{background:var(--ivory);border-bottom-color:var(--header-line);color:var(--header-ink)}
+body.reader-theme-sepia .room-evening{background:var(--parchment-deep);border-bottom-color:var(--gold-deep);color:var(--header-ink)}
+body.reader-theme-dark .room-evening{background:linear-gradient(180deg,#2A1820,#1A0E12);border-bottom-color:#4A3038;color:var(--night-ink)}
+body.reader-theme-true_black .room-evening{background:#000;border-bottom-color:var(--burgundy-deep);color:var(--night-ink)}
+body.reader-theme-light .room-evening .room-back,body.reader-theme-sepia .room-evening .room-back{color:var(--header-ink)}
+body.reader-theme-light .room-evening .room-back:hover,body.reader-theme-sepia .room-evening .room-back:hover{background:rgba(36,22,26,.08)}
+body.reader-theme-light .room-evening :focus-visible,body.reader-theme-sepia .room-evening :focus-visible{outline-color:var(--wine)}
+body.reader-theme-dark .room-evening :focus-visible,body.reader-theme-true_black .room-evening :focus-visible{outline-color:var(--gold-on-dark)}
+
+/* Read: one immersive toolbar (the focused header). Hides on scroll down, returns on scroll up, tap or focus. */
+.reader-progress{--hairline:var(--gold-deep,var(--gold));position:fixed;top:0;left:0;right:0;height:2px;z-index:30;background:transparent;pointer-events:none}
+.reader-progress span{display:block;height:100%;width:100%;background:var(--hairline);transform:scaleX(0);transform-origin:left center}
+.reader-toolbar{transition:transform .25s ease}
+.reader-toolbar.is-hidden{transform:translateY(-100%)}
+.reader-toolbar:has(:focus-visible){transform:none}
+.reading-text h2,.reading-text p{scroll-margin-top:calc(var(--reader-toolbar-h,60px) + 8px)}
+.reader-tools{display:flex;align-items:center;gap:8px;flex:none}
+.reader-minutes{font:500 .875rem/1 var(--ui);white-space:nowrap}
+.reader-format-slot:empty{display:none}
+.format-switch{display:inline-flex;gap:4px;align-items:center}
+.format-switch-item{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid currentColor;color:inherit;font:600 .875rem/1 var(--ui);text-decoration:none}
+.format-switch-item[aria-current]{border-width:2px;text-decoration:underline;text-underline-offset:4px}
+.format-row{display:flex;flex-wrap:wrap;gap:0 12px;list-style:none;margin:16px 0 8px;padding:0}
+.format-row li{display:flex;align-items:center;gap:12px}.format-sep{color:var(--muted)}.format-row-item{min-width:44px;display:inline-flex;align-items:center;gap:8px;min-height:44px;font:600 1rem/1.2 var(--ui);color:var(--ink)}
+a.format-row-item{text-decoration:underline;text-underline-offset:4px}
+.format-row-soon{color:var(--muted)}
+.title-length{margin:0 0 16px}
+.reader-tool{min-height:44px;padding:0 12px;border-radius:999px;background:transparent;color:inherit;border:1px solid currentColor;font:600 .875rem/1 var(--ui);cursor:pointer}
+.reader-tool:hover{background:rgba(255,255,255,.08)}
+body.reader-theme-light .reader-tool:hover,body.reader-theme-sepia .reader-tool:hover{background:rgba(36,22,26,.08)}
+.reader-chapter-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.reader-chapter-list button{width:100%;min-height:44px;text-align:start;justify-content:flex-start}
+@media (max-width:767px){.reader-toolbar .room-wrap{flex-wrap:wrap;row-gap:4px;padding-top:6px;padding-bottom:6px}.reader-toolbar .room-evening-title{min-width:0}.reader-toolbar .room-logo-mini{order:2}.reader-tools{order:3;flex:1 1 100%;flex-wrap:wrap;row-gap:4px;justify-content:flex-end;min-width:0}.reader-tool{padding:0 10px}}
+/* Narrow phones: compact pills (two-word labels break inside their 44 px pills) keep the tools on one row, so two toolbar rows in all; only when they still do not fit (Watch in the switch, or 320 px) the tools wrap to a third row instead of running off screen. */
+@media (max-width:479px){.reader-tools{gap:6px}.format-switch{gap:4px}.reader-minutes{white-space:normal;width:min-content;flex:none;line-height:1.15;text-align:end}.reader-tools .reader-tool,.reader-tools .format-switch-item{padding:0 8px;font-size:.8125rem;line-height:1.1}.reader-tools .reader-tool{width:min-content;white-space:normal}}
+body.reader-theme-light .reader-progress,body.reader-theme-sepia .reader-progress{--hairline:var(--gold-text)}
+body.reader-theme-dark .reader-progress,body.reader-theme-true_black .reader-progress{--hairline:var(--gold-on-dark)}
+@media (prefers-reduced-motion:reduce){.reader-toolbar{transition:none}}
+body.reduced-motion .reader-toolbar{transition:none}
+.media-sheet--bottom::backdrop{background:rgba(9,5,11,.28)}
+.comfort{display:grid;gap:16px}
+.comfort-row{display:grid;gap:8px}
+.comfort-label{font:600 .875rem/1.2 var(--ui);color:var(--muted)}
+.comfort-stepper{display:flex;align-items:center;gap:12px}
+.comfort-step{min-width:64px;min-height:44px;border-radius:4px;font:600 1.125rem/1 var(--ui);background:var(--surface);border:1px solid var(--line);color:var(--ink);cursor:pointer}
+.comfort-step[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.comfort-value{min-width:3ch;text-align:center;font:600 1rem/1 var(--ui);color:var(--ink)}
+.comfort-swatches{display:flex;flex-wrap:wrap;gap:8px}
+.comfort-swatch,.comfort-segment{min-height:44px;min-width:44px;border-radius:4px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 .875rem/1.2 var(--ui);cursor:pointer}
+.comfort-swatch{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px}
+.comfort-chip{display:grid;place-items:center;width:36px;height:36px;border-radius:3px;border:1px solid var(--line);font:600 1rem/1 var(--read,serif)}
+.comfort-swatch-system .comfort-chip,.comfort-swatch-light .comfort-chip{background:#f5eddf;color:#2b1c1b}
+.comfort-swatch-system .comfort-chip{background:linear-gradient(90deg,#f5eddf 50%,#21181a 50%);color:#7d2b40}
+.comfort-swatch-sepia .comfort-chip{background:#e3cfaa;color:#33261f}
+.comfort-swatch-dark .comfort-chip{background:#21181a;color:#f1e7d8}
+.comfort-swatch-true_black .comfort-chip{background:#000;color:#f4ede0}
+.comfort-segments{display:flex;gap:8px;flex-wrap:wrap}
+.comfort-segment{flex:1 1 0;padding:0 12px}
+.comfort [aria-checked=true]{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+.comfort button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:640px){.media-sheet--bottom{margin:auto 0 0;width:100vw;max-width:none;max-height:min(60dvh,520px);border-radius:10px 10px 0 0;border-width:2px 0 0;padding-bottom:max(18px,env(safe-area-inset-bottom))}}
 /* Tap targets: at least 44x44 CSS px of hit area; the invisible ::after grows the target without moving what is seen */
 .room-logo-mini{overflow:visible;position:relative}
 .room-logo-mini img{clip-path:inset(calc(102px*var(--s)) 0 calc(117px*var(--s)) calc(83px*var(--s)))}

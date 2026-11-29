@@ -13,15 +13,19 @@ from django.contrib.auth.models import Permission
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase, override_settings
+from operations.management.commands.attach_audiovisual_audio import Command, read_bundle
 
 from core.models import AuditEvent
-from library.models import Asset, Edition, Revision, TimingMap
+from library.sentences import split_sentences
+from library.models import Asset, Edition, Paragraph, Revision, TimingMap
 from library.services import prepare_revision_validation, revision_hash, validate_revision
 
 EVIDENCE_DIR = Path(settings.BASE_DIR) / "docs" / "evidence"
 
 
-class AudiovisualCommandTests(TestCase):
+class AudiovisualFixture(TestCase):
+    """Shared seed: the real cleared bicharak edition, an audio bundle and synthetic evidence."""
+
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
@@ -121,6 +125,8 @@ class AudiovisualCommandTests(TestCase):
         evidence = self.evidence(source, audio_sha)
         return old, folder, audio_sha, evidence, self.stage(folder, evidence)
 
+
+class AudiovisualCommandTests(AudiovisualFixture):
     # --- export -----------------------------------------------------------------------------------
     def test_export_refuses_without_live_revision(self):
         self.publish_stage("import")
@@ -342,6 +348,637 @@ class AudiovisualCommandTests(TestCase):
         self.assertEqual(Revision.objects.filter(edition=live.edition).count(), 1)
 
 
+class AudiobookBundleTests(AudiovisualFixture):
+    """Audiobook-profile rows: optional per-unit chapters and sentence timing (interface note 2026-11-27)."""
+    DURATION = 30
+
+    def audiobook_bundle(self, source, kbps=96, chapters="default", sentences=True, unmeasured=(), mutate=None):
+        """One unit, mono MP3 at `kbps`; every paragraph gets its sentences evenly spread over its segment."""
+        folder = self.tmp / "bundle"
+        if folder.exists():
+            shutil.rmtree(folder)
+        folder.mkdir()
+        mp3 = folder / "unit-01.mp3"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"sine=frequency=440:duration={self.DURATION}",
+                        "-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", f"{kbps}k", str(mp3)], check=True)
+        unit = source["units"][0]
+        total = self.DURATION * 1000
+        step = total // len(unit["paragraphs"])
+        segments, rows = [], []
+        for i, p in enumerate(unit["paragraphs"]):
+            start, end = i * step, (i + 1) * step
+            segments.append({"anchor_id": p["anchor_id"], "start_offset_chars": 0, "end_offset_chars": len(p["text"]),
+                             "start_ms": start, "end_ms": end})
+            spans = split_sentences(p["text"])
+            if p["anchor_id"] in unmeasured:
+                continue  # like eav: an unmeasured paragraph has no sentence rows
+            part = (end - start) // len(spans)
+            rows += [{"anchor_id": p["anchor_id"], "sentence_index": n, "start_ms": start + n * part,
+                      "end_ms": end if n == len(spans) - 1 else start + (n + 1) * part} for n in range(len(spans))]
+        row = {"unit_id": unit["unit_id"], "mp3": mp3.name, "segments": segments}
+        if chapters == "default":
+            chapters = [{"title": "Unit title", "start_ms": 0}, {"title": "Second", "start_ms": segments[1]["start_ms"]}]
+        if chapters is not None:
+            row["chapters"] = chapters
+        if sentences:
+            row["sentences"] = rows
+        timing = {"units": [row]}
+        if unmeasured:
+            timing["provenance"] = {"profile": "audiobook", "units": {unit["unit_id"]: {"sentences_unmeasured": list(unmeasured)}}}
+        if mutate:
+            mutate(row, timing)
+        (folder / "timing.json").write_text(json.dumps(timing))
+        return folder, hashlib.sha256(mp3.read_bytes()).hexdigest()
+
+    def read_source(self):
+        self.publish_bicharak()
+        return self.export()
+
+    def test_read_bundle_accepts_chapters_and_sentences(self):
+        source = self.read_source()
+        folder, _ = self.audiobook_bundle(source, kbps=64)
+        bundle = read_bundle(folder)
+        row = bundle["rows"][0]
+        self.assertEqual(row["chapters"][0], {"title": "Unit title", "start_ms": 0})
+        self.assertEqual(row["sentences"][0]["sentence_index"], 0)
+        self.assertEqual(bundle["files"]["unit-01.mp3"]["quality_kbps"], 64)
+
+    def assert_refused(self, source, reason, **options):
+        folder, _ = self.audiobook_bundle(source, kbps=64, **options)
+        with self.assertRaises(CommandError) as caught:
+            read_bundle(folder)
+        message = str(caught.exception)
+        self.assertIn(source["units"][0]["unit_id"], message)
+        self.assertIn(reason, message)
+
+    def test_read_bundle_rejects_chapters_not_increasing_or_past_duration(self):
+        source = self.read_source()
+        self.assert_refused(source, "chapters[1]", chapters=[{"title": "A", "start_ms": 100}, {"title": "B", "start_ms": 100}])
+        self.assert_refused(source, "chapters[1]", chapters=[{"title": "A", "start_ms": 0}, {"title": "B", "start_ms": self.DURATION * 1000 + 1000}])
+        self.assert_refused(source, "chapters must not be empty", chapters=[])
+        self.assert_refused(source, "chapters[0]", chapters=[{"title": "", "start_ms": 0}])
+        self.assert_refused(source, "chapters[0]", chapters=[{"title": "A", "start_ms": 0.5}])
+
+    def test_read_bundle_rejects_sentence_index_gap_or_outside_anchor_segment(self):
+        source = self.read_source()
+
+        def gap(row, timing):
+            counts = {}
+            for r in row["sentences"]:
+                counts[r["anchor_id"]] = counts.get(r["anchor_id"], 0) + 1
+            anchor = next(k for k, v in counts.items() if v > 1)
+            [r for r in row["sentences"] if r["anchor_id"] == anchor][1]["sentence_index"] = 5
+        self.assert_refused(source, "sentence_index", mutate=gap)
+
+        def outside(row, timing):
+            row["sentences"][-1]["end_ms"] = self.DURATION * 1000 + 1
+        self.assert_refused(source, "sentences[", mutate=outside)
+
+        def other_anchor(row, timing):
+            row["sentences"][1]["anchor_id"] = "no-such-anchor"
+        self.assert_refused(source, "anchor", mutate=other_anchor)
+
+        def overlap(row, timing):
+            row["sentences"][1]["start_ms"] = row["sentences"][0]["start_ms"]
+            row["sentences"][1]["end_ms"] = row["sentences"][0]["end_ms"]
+        self.assert_refused(source, "sentences[1]", mutate=overlap)
+
+        def short_segment(row, timing):
+            row["segments"][-1]["end_ms"] -= 1
+        self.assert_refused(source, "outside the segment", mutate=short_segment)
+
+    def test_bicharak_has_a_multi_sentence_paragraph(self):
+        source = self.read_source()
+        self.assertTrue(any(len(split_sentences(p["text"])) > 1 for p in source["units"][0]["paragraphs"]))
+
+    def test_read_bundle_refuses_sentence_rows_for_an_unmeasured_anchor(self):
+        source = self.read_source()
+        anchor = source["units"][0]["paragraphs"][0]["anchor_id"]
+        self.assert_refused(source, "sentences_unmeasured",
+                            mutate=lambda row, timing: timing.update(provenance={"units": {row["unit_id"]: {"sentences_unmeasured": [anchor]}}}))
+
+    def test_old_bundle_with_malformed_provenance_imports_as_before(self):
+        live = self.publish_bicharak()
+        source = self.export()
+        unit = source["units"][0]["unit_id"]
+        for bad in ([], None, "text", {"units": []}, {"units": None}, {"units": {unit: []}},
+                    {"units": {unit: {"sentences_unmeasured": None}}}, {"units": {unit: {"sentences_unmeasured": "x"}}}):
+            with self.subTest(provenance=bad):
+                folder, _ = self.bundle(source)
+                timing = json.loads((folder / "timing.json").read_text())
+                timing["provenance"] = bad
+                (folder / "timing.json").write_text(json.dumps(timing))
+                plan = Command().preflight(live, read_bundle(folder))
+                self.assertEqual(len(plan), 1)
+                self.assertIsNone(plan[0]["sentences"])
+
+    def test_read_bundle_refuses_unknown_row_keys(self):
+        source = self.read_source()
+        self.assert_refused(source, "unexpected", mutate=lambda row, timing: row.update(extra=1))
+
+    def test_old_bundle_without_new_keys_imports_unchanged(self):
+        _, _, _, _, staged = self.staged()
+        draft = Revision.objects.get(pk=staged["revision_id"])
+        asset = Asset.objects.get(revision=draft, kind="audio_chapter")
+        maps = list(TimingMap.objects.filter(revision=draft))
+        self.assertEqual(len(maps), 1)
+        self.assertEqual((maps[0].precision, maps[0].chapters, maps[0].asset_id), ("paragraph", [], asset.id))
+        self.assertTrue(all("sentence_index" not in s for s in maps[0].segments))
+
+    def stage_audiobook(self, **options):
+        self.publish_bicharak()
+        source = self.export()
+        folder, audio_sha = self.audiobook_bundle(source, **options)
+        staged = self.stage(folder, self.evidence(source, audio_sha))
+        return source, Revision.objects.get(pk=staged["revision_id"])
+
+    def test_stage_writes_paragraph_map_and_sentence_map_with_chapters(self):
+        source, draft = self.stage_audiobook()
+        asset = Asset.objects.get(revision=draft, kind="audio_chapter")
+        paragraph = TimingMap.objects.get(revision=draft, asset=asset, precision="paragraph")
+        sentence = TimingMap.objects.get(revision=draft, asset=asset, precision="sentence")
+        self.assertEqual(TimingMap.objects.filter(revision=draft).count(), 2)
+        self.assertEqual(paragraph.chapters, sentence.chapters)
+        self.assertEqual([c["title"] for c in sentence.chapters], ["Unit title", "Second"])
+        self.assertTrue(all("sentence_index" not in s for s in paragraph.segments))
+        self.assertTrue(all(set(s) == {"anchor_id", "sentence_index", "start_ms", "end_ms", "start_offset_chars", "end_offset_chars"}
+                            for s in sentence.segments))
+        by_anchor = {}
+        for s in sentence.segments:
+            by_anchor.setdefault(s["anchor_id"], []).append(s)
+        texts = {str(p.anchor_id): p.text for p in Paragraph.objects.filter(unit=asset.unit)}
+        self.assertEqual(set(by_anchor), set(texts))
+        for anchor, rows in by_anchor.items():
+            self.assertEqual([r["sentence_index"] for r in rows], list(range(len(rows))))
+            self.assertEqual([(r["start_offset_chars"], r["end_offset_chars"]) for r in rows], split_sentences(texts[anchor]))
+        checks = {c["code"]: c["status"] for c in validate_revision(draft, prepared=prepare_revision_validation(draft.id))["checks"]}
+        self.assertEqual(checks["timing_map"], "pass")
+
+    def test_sentence_map_skips_unmeasured_anchors(self):
+        self.publish_bicharak()
+        source = self.export()
+        skipped = source["units"][0]["paragraphs"][1]["anchor_id"]
+        folder, audio_sha = self.audiobook_bundle(source, unmeasured=[skipped])
+        staged = self.stage(folder, self.evidence(source, audio_sha))
+        draft = Revision.objects.get(pk=staged["revision_id"])
+        sentence = TimingMap.objects.get(revision=draft, precision="sentence")
+        paragraph = TimingMap.objects.get(revision=draft, precision="paragraph")
+        draft_anchor = {str(p.ordinal): str(p.anchor_id) for p in Paragraph.objects.filter(unit__revision=draft, unit__ordinal=1)}["2"]
+        rows = [s for s in sentence.segments if s["anchor_id"] == draft_anchor]
+        self.assertEqual(len(rows), 1)
+        self.assertNotIn("sentence_index", rows[0])
+        self.assertEqual(rows[0], next(s for s in paragraph.segments if s["anchor_id"] == draft_anchor))
+        self.assertTrue(any("sentence_index" in s for s in sentence.segments))
+
+    def test_stage_imports_a_64_kbps_mono_audiobook_that_serving_accepts(self):
+        from library.services import prepared_audio
+        _, draft = self.stage_audiobook(kbps=64)
+        asset = Asset.objects.get(revision=draft, kind="audio_chapter")
+        self.assertEqual(draft.validation_evidence["media_assets"][str(asset.id)]["quality_kbps"], 64)
+        self.assertEqual(prepared_audio(asset)["quality_kbps"], 64)
+        self.assertEqual(TimingMap.objects.filter(revision=draft).count(), 2)
+
+    def test_export_lists_one_preferred_map_per_asset(self):
+        _, draft = self.stage_audiobook()
+        out = self.tmp / "draft-source.json"
+        call_command("export_audiovisual_source", "bicharak", "--revision", str(draft.id), "--out", str(out), stdout=io.StringIO())
+        maps = json.loads(out.read_text())["timing_maps"]
+        sentence = TimingMap.objects.get(revision=draft, precision="sentence")
+        self.assertEqual([(m["map_id"], m["precision"]) for m in maps], [(str(sentence.id), "sentence")])
+
+    def test_chapters_without_sentences_store_on_the_paragraph_map_only(self):
+        _, draft = self.stage_audiobook(sentences=False)
+        maps = TimingMap.objects.filter(revision=draft)
+        self.assertEqual([(m.precision, [c["title"] for c in m.chapters]) for m in maps], [("paragraph", ["Unit title", "Second"])])
+
+    def test_stage_refuses_sentence_count_that_differs_from_the_text_before_any_mutation(self):
+        live = self.publish_bicharak()
+        source = self.export()
+
+        def drop(row, timing):
+            counts = {}
+            for r in row["sentences"]:
+                counts[r["anchor_id"]] = counts.get(r["anchor_id"], 0) + 1
+            anchor = next(k for k, v in counts.items() if v > 1)
+            last = max(i for i, r in enumerate(row["sentences"]) if r["anchor_id"] == anchor)
+            del row["sentences"][last]
+        folder, audio_sha = self.audiobook_bundle(source, mutate=drop)
+        with self.assertRaises(CommandError):
+            self.stage(folder, self.evidence(source, audio_sha))
+        self.assertEqual(Revision.objects.filter(edition=live.edition).count(), 1)
+
+
+class FilmCommandTests(AudiovisualFixture):
+    """attach_audiovisual_film: a faststart H.264/AAC film plus captions on private R2, same gates as audio."""
+
+    def film_bundle(self, unit_id, *, faststart=True, video_codec="libx264", vtt=b"WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n",
+                    folder_name="film-bundle", timing=None, **override):
+        folder = self.tmp / folder_name
+        if folder.exists():
+            shutil.rmtree(folder)
+        folder.mkdir()
+        mp4 = folder / "film.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=64x64:d=1:r=10",
+                        "-f", "lavfi", "-i", "sine=frequency=440:duration=1", "-c:v", video_codec, "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-shortest", *(["-movflags", "+faststart"] if faststart else []), str(mp4)], check=True)
+        (folder / "film.vtt").write_bytes(vtt)
+        unit = {"unit_id": unit_id, "mp4": "film.mp4", "vtt": "film.vtt",
+                "mp4_sha256": hashlib.sha256(mp4.read_bytes()).hexdigest(),
+                "vtt_sha256": hashlib.sha256(vtt).hexdigest(),
+                "duration_ms": 987654, "bytes": mp4.stat().st_size}  # a wrong duration claim: the command measures
+        if timing is not None:
+            raw = timing if isinstance(timing, bytes) else json.dumps({**timing, "mp4_sha256": unit["mp4_sha256"]}).encode()
+            (folder / "film.timing.json").write_bytes(raw)
+            unit.update({"timing": "film.timing.json", "timing_sha256": hashlib.sha256(raw).hexdigest()})
+        unit.update(override)
+        (folder / "film.json").write_text(json.dumps({"schema": "earnalism.audiovisual-film-bundle.v1", "units": [unit]}))
+        return folder, unit
+
+    REF = "eav film --shots test-film: synthetic scene-timing, title card 10 ms (test fixture, not a measured film)"
+
+    @classmethod
+    def timing_doc(cls, source, **override):
+        """A film timing map for the whole unit inside the 1 s test film: one segment per paragraph, plus a sentence map
+        whose anchors are whole paragraphs (the other accepted shape)."""
+        unit = source["units"][0]
+        step = 900 // len(unit["paragraphs"])
+        segments = [{"anchor_id": p["anchor_id"], "start_offset_chars": 0, "end_offset_chars": len(p["text"]),
+                     "start_ms": 10 + i * step, "end_ms": 10 + (i + 1) * step - 1} for i, p in enumerate(unit["paragraphs"])]
+        doc = {"schema": "earnalism.audiovisual-film-timing.v1", "unit_id": unit["unit_id"], "mp4_sha256": "0" * 64,
+               "text_sha256": source["content_sha256"], "measurement_evidence_ref": cls.REF,
+               "maps": [{"precision": "paragraph", "segments": segments}, {"precision": "sentence", "segments": segments}]}
+        doc.update(override)
+        return doc
+
+    def film_evidence(self, source, video_shas, tag="film", **override):
+        return self.evidence(source, None, tag=tag, **{"formats": ["reader", "video"], "video_sha256": list(video_shas),
+                                                       "audio_sha256": None, **override})
+
+    def film(self, *args):
+        out = io.StringIO()
+        call_command("attach_audiovisual_film", *args, stdout=out)
+        return json.loads(out.getvalue().split("MAISON_OUT ", 1)[1])
+
+    def stage_film(self, folder, evidence):
+        return self.film("stage", "bicharak", "--publisher", str(self.publisher.public_id),
+                         "--bundle", str(folder), "--evidence", evidence)
+
+    def publish_film(self, report):
+        return self.film("publish", "bicharak", "--publisher", str(self.publisher.public_id), "--browser-report", report)
+
+    def staged_film(self):
+        old = self.publish_bicharak()
+        source = self.export()
+        folder, unit = self.film_bundle(source["units"][0]["unit_id"])
+        evidence = self.film_evidence(source, [unit["mp4_sha256"]])
+        return old, source, folder, unit, evidence, self.stage_film(folder, evidence)
+
+    def assert_nothing_staged(self, live):
+        self.assertEqual(Edition.objects.get(slug="bicharak").live_revision_id, live.id)
+        self.assertEqual(Revision.objects.filter(edition=live.edition).count(), 1)
+        self.assertFalse(Asset.objects.filter(kind__in=["video", "video_captions"]).exists())
+
+    # --- stage --------------------------------------------------------------------------------------
+    def test_stage_creates_r2_video_and_captions_on_draft(self):
+        old, source, _, unit, _, staged = self.staged_film()
+        self.assertEqual(staged["status"], "staged")
+        self.assertEqual(Edition.objects.get(slug="bicharak").live_revision_id, old.id)
+        draft = Revision.objects.get(pk=staged["revision_id"])
+        self.assertEqual((draft.state, staged["content_sha256"]), ("draft", draft.content_sha256))
+        self.assertNotIn("browser", draft.validation_evidence)
+        video = Asset.objects.get(revision=draft, kind="video")
+        self.assertEqual((video.provider, video.state, video.content_type, video.sha256, video.bytes, video.unit.ordinal),
+                         ("r2", "ready", "video/mp4", unit["mp4_sha256"], unit["bytes"], 1))
+        self.assertTrue(900 <= video.duration_ms <= 1200, video.duration_ms)  # ffprobe-measured, not the bundle's 987654
+        captions = Asset.objects.get(revision=draft, kind="video_captions")
+        self.assertEqual((captions.provider, captions.state, captions.content_type, captions.sha256, captions.unit_id),
+                         ("r2", "ready", "text/vtt", unit["vtt_sha256"], video.unit_id))
+        self.assertEqual(draft.access_policy["video"], "free")
+        self.assertEqual(staged["asset_sha256"], {str(a.id): a.sha256 for a in draft.assets.filter(state="ready")})
+        clearance = draft.validation_evidence["publication_clearance"]
+        self.assertEqual((clearance["formats"], clearance["asset_sha256"]), (["reader", "video"], staged["asset_sha256"]))
+        self.assertTrue(draft.rights.filter(format="video", action="read", approved=True, test_only=False).exists())
+        proof = draft.validation_evidence["media_assets"][str(video.id)]
+        self.assertEqual((proof["sha256"], proof["duration_ms"], proof["faststart"]), (video.sha256, video.duration_ms, True))
+        checks = {c["code"]: c["status"] for c in validate_revision(draft, prepared=prepare_revision_validation(draft.id))["checks"]}
+        self.assertEqual({k for k, v in checks.items() if v == "fail"}, {"browser"}, checks)
+        self.assertTrue(AuditEvent.objects.filter(actor=self.publisher, action="asset.complete", entity_id=str(video.id),
+                                                  detail__channel="server_job").exists())
+
+    # --- film timing map (docs/interface-notes/2026-11-27-film-timing-map.md) -------------------------
+    def stage_with_timing(self, tag="timing", **override):
+        source = self.export()
+        folder, unit = self.film_bundle(source["units"][0]["unit_id"], timing=self.timing_doc(source, **override))
+        return source, folder, unit, self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]], tag=tag))
+
+    def test_stage_stores_a_valid_film_timing_map(self):
+        old = self.publish_bicharak()
+        source, folder, unit, staged = self.stage_with_timing()
+        draft = Revision.objects.get(pk=staged["revision_id"])
+        video = Asset.objects.get(revision=draft, kind="video")
+        maps = list(TimingMap.objects.filter(revision=draft).order_by("precision"))
+        self.assertEqual([(m.asset_id, m.precision, m.measured, m.text_sha256, m.asset_sha256) for m in maps],
+                         [(video.id, p, True, draft.content_sha256, video.sha256) for p in ("paragraph", "sentence")])
+        draft_anchors = [str(a) for a in Paragraph.objects.filter(unit=video.unit).order_by("ordinal").values_list("anchor_id", flat=True)]
+        self.assertEqual([seg["anchor_id"] for seg in maps[0].segments], draft_anchors)  # re-anchored to the clone
+        self.assertNotEqual(draft_anchors, [p["anchor_id"] for p in source["units"][0]["paragraphs"]])
+        self.assertEqual([(m["precision"], m["asset_id"]) for m in staged["timing_maps"]], [("paragraph", str(video.id)), ("sentence", str(video.id))])
+        self.assertEqual({m["map_id"] for m in staged["timing_maps"]}, {str(m.id) for m in maps})
+        for m in maps:
+            audit = AuditEvent.objects.get(actor=self.publisher, action="timing_map.create", entity_id=str(m.id))
+            self.assertEqual(audit.detail, {"asset_id": str(video.id), "asset_sha256": video.sha256, "precision": m.precision,
+                                            "measurement_evidence_ref": self.REF, "channel": "server_job"})
+        proof = draft.validation_evidence["media_assets"][str(video.id)]
+        self.assertEqual((proof["measurement_evidence_ref"], proof["timing_sha256"], sorted(proof["timing_map_ids"])),
+                         (self.REF, hashlib.sha256((folder / "film.timing.json").read_bytes()).hexdigest(), sorted(str(m.id) for m in maps)))
+        self.assertIn("ffprobe:", proof["measurement_evidence"])
+        checks = {c["code"]: c["status"] for c in validate_revision(draft, prepared=prepare_revision_validation(draft.id))["checks"]}
+        self.assertEqual({k for k, v in checks.items() if v == "fail"}, {"browser"}, checks)
+        again = self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]], tag="timing"))
+        self.assertEqual((again["revision_id"], again["timing_maps"]), (staged["revision_id"], staged["timing_maps"]))
+        self.assertEqual(TimingMap.objects.filter(revision=draft).count(), 2)
+        self.assertEqual(Edition.objects.get(slug="bicharak").live_revision_id, old.id)
+
+    def test_audiovisual_source_export_lists_only_audio_maps(self):
+        self.publish_bicharak()
+        _, _, _, staged = self.stage_with_timing(tag="export")
+        out = self.tmp / "draft-source.json"
+        call_command("export_audiovisual_source", "bicharak", "--revision", staged["revision_id"], "--out", str(out), stdout=io.StringIO())
+        self.assertEqual(json.loads(out.read_text())["timing_maps"], [])
+        self.assertEqual(TimingMap.objects.filter(revision_id=staged["revision_id"], asset__kind="video").count(), 2)
+
+    def test_stage_refuses_an_invalid_film_timing_map_and_writes_nothing(self):
+        from unittest.mock import patch
+        live = self.publish_bicharak()
+        source = self.export()
+        unit_id = source["units"][0]["unit_id"]
+        doc = self.timing_doc(source)
+        late = json.loads(json.dumps(doc))
+        late["maps"][0]["segments"][-1]["end_ms"] = 5000  # past the 1 s film: only the savepoint dry run can see it
+        split = json.loads(json.dumps(doc))
+        split["maps"][0]["segments"][0]["end_offset_chars"] -= 1
+        cases = [("badtext", self.timing_doc(source, text_sha256="f" * 64), "text_sha256"),
+                 ("badunit", self.timing_doc(source, unit_id="not-the-unit"), "unit_id"),
+                 ("noref", self.timing_doc(source, measurement_evidence_ref="  "), "measurement_evidence_ref"),
+                 ("split", split, "whole-paragraph"),
+                 ("late", late, "film map")]
+        for tag, timing, message in cases:
+            folder, unit = self.film_bundle(unit_id, timing=timing)
+            with self.subTest(tag), patch("library.storage.put_private_file") as upload, self.assertRaisesMessage(CommandError, message):
+                self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]], tag=tag))
+            self.assertNotIn("video/mp4", [call.args[2] for call in upload.call_args_list])  # refused before the film uploads
+            self.assertEqual(Edition.objects.get(slug="bicharak").live_revision_id, live.id)
+            self.assertFalse(Asset.objects.filter(kind__in=["video", "video_captions"]).exists())
+            self.assertFalse(TimingMap.objects.exists())
+            self.assertFalse(AuditEvent.objects.filter(action__in=["timing_map.create", "asset.complete"], detail__kind="video").exists())
+            self.assertEqual(Revision.objects.filter(edition=live.edition).count(), 1)  # refused before any clone
+        folder, unit = self.film_bundle(unit_id, timing=doc, timing_sha256="a" * 64)
+        with self.subTest("hash"), self.assertRaisesMessage(CommandError, "timing_sha256"):
+            self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]], tag="hash"))
+        folder, unit = self.film_bundle(unit_id, timing=b"{not json")
+        with self.subTest("notjson"), self.assertRaisesMessage(CommandError, "not JSON"):
+            self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]], tag="notjson"))
+        self.assert_nothing_staged(live)
+        folder, unit = self.film_bundle(unit_id, timing=doc)
+        staged = self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]], tag="retry"))  # a valid map still stages
+        self.assertEqual(len(staged["timing_maps"]), 2)
+
+    def test_refused_map_then_corrected_bundle_reuses_one_clone_and_keeps_staged_audio(self):
+        live = self.publish_bicharak()
+        source = self.export()
+        unit_id = source["units"][0]["unit_id"]
+        folder, audio_sha = self.bundle(source)
+        audio = self.stage(folder, self.evidence(source, audio_sha, formats=["reader", "audio"], tag="audio"))
+        bad = self.timing_doc(source)
+        bad["maps"][0]["segments"][-1]["end_ms"] = 5000
+        folder, unit = self.film_bundle(unit_id, timing=bad)
+        evidence = self.film_evidence(source, [unit["mp4_sha256"]], tag="both", formats=["reader", "audio", "video"])
+        with self.assertRaisesMessage(CommandError, "film map"):
+            self.stage_film(folder, evidence)
+        self.assertEqual(Revision.objects.filter(edition=live.edition).count(), 2)  # live + the staged audio draft only
+        folder, unit = self.film_bundle(unit_id, timing=self.timing_doc(source))
+        staged = self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]], tag="both", formats=["reader", "audio", "video"]))
+        self.assertEqual(staged["revision_id"], audio["revision_id"])
+        self.assertEqual(Revision.objects.filter(edition=live.edition).count(), 2)
+        draft = Revision.objects.get(pk=staged["revision_id"])
+        self.assertEqual(draft.assets.filter(kind="audio_chapter").count(), 1)
+        self.assertEqual(draft.assets.filter(kind="video").count(), 1)
+        self.assertEqual(draft.timing_maps.filter(asset__kind="video").count(), 2)
+
+    def test_stage_warns_when_the_film_has_no_timing_map(self):
+        self.publish_bicharak()
+        source = self.export()
+        folder, unit = self.film_bundle(source["units"][0]["unit_id"])
+        out = io.StringIO()
+        call_command("attach_audiovisual_film", "stage", "bicharak", "--publisher", str(self.publisher.public_id), "--bundle", str(folder),
+                     "--evidence", self.film_evidence(source, [unit["mp4_sha256"]], tag="warn"), stdout=out)
+        self.assertIn("Watch will open at the part start", out.getvalue())
+
+    def test_stage_without_a_timing_map_keeps_today_behaviour(self):
+        _, source, folder, unit, _, staged = self.staged_film()
+        self.assertEqual(staged["timing_maps"], [])
+        self.assertFalse(TimingMap.objects.exists())
+        draft = Revision.objects.get(pk=staged["revision_id"])
+        proof = draft.validation_evidence["media_assets"][str(Asset.objects.get(revision=draft, kind="video").id)]
+        self.assertNotIn("measurement_evidence_ref", proof)
+        self.assertNotIn("timing_map_ids", proof)
+        self.assertEqual(set(json.loads((folder / "film.json").read_text())["units"][0]), {"unit_id", "mp4", "vtt", "mp4_sha256",
+                                                                                              "vtt_sha256", "duration_ms", "bytes"})
+
+    def test_film_upload_budget_scales_with_size(self):
+        from operations.management.commands.attach_audiovisual_film import film_upload_seconds
+        self.assertEqual(film_upload_seconds(1), 300)
+        self.assertEqual(film_upload_seconds(600 * 1024 * 1024), 300)
+        self.assertEqual(film_upload_seconds(600 * 1024 * 1024 + 1), 301)
+        self.assertEqual(film_upload_seconds(1073741824), 512)  # a 1 GiB film at a 2 MiB/s floor
+
+    def test_stage_passes_scaled_upload_budget_and_reports_progress(self):
+        from unittest.mock import patch
+        from library import storage
+        from operations.management.commands.attach_audiovisual_film import film_upload_seconds
+        self.publish_bicharak()
+        source = self.export()
+        folder, unit = self.film_bundle(source["units"][0]["unit_id"])
+        evidence = self.film_evidence(source, [unit["mp4_sha256"]])
+        real = storage.put_private_file
+        with patch("library.storage.put_private_file", side_effect=real) as upload:
+            out = io.StringIO()
+            call_command("attach_audiovisual_film", "stage", "bicharak", "--publisher", str(self.publisher.public_id),
+                         "--bundle", str(folder), "--evidence", evidence, stdout=out)
+        budgets = {call.args[2]: call.kwargs.get("max_seconds") for call in upload.call_args_list}
+        self.assertEqual(budgets["video/mp4"], film_upload_seconds(unit["bytes"]))
+        progress = out.getvalue().split("MAISON_OUT ", 1)[0]
+        self.assertRegex(progress, r"film upload start: unit 1, [0-9.]+ MB, budget \d+ s")
+        self.assertRegex(progress, r"film upload done: unit 1, [0-9.]+ MB in [0-9.]+ s")
+
+    def test_stage_refuses_non_faststart(self):
+        live = self.publish_bicharak()
+        source = self.export()
+        folder, unit = self.film_bundle(source["units"][0]["unit_id"], faststart=False)
+        with self.assertRaisesMessage(CommandError, "faststart"):
+            self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]]))
+        self.assert_nothing_staged(live)
+
+    def test_stage_refuses_hash_mismatch(self):
+        live = self.publish_bicharak()
+        source = self.export()
+        unit_id = source["units"][0]["unit_id"]
+        folder, unit = self.film_bundle(unit_id, mp4_sha256="a" * 64)
+        with self.subTest("bundle mp4"), self.assertRaisesMessage(CommandError, "mp4_sha256"):
+            self.stage_film(folder, self.film_evidence(source, ["a" * 64], tag="mp4"))
+        folder, unit = self.film_bundle(unit_id, vtt_sha256="b" * 64)
+        with self.subTest("bundle vtt"), self.assertRaisesMessage(CommandError, "vtt_sha256"):
+            self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]], tag="vtt"))
+        folder, unit = self.film_bundle(unit_id)
+        with self.subTest("evidence"), self.assertRaisesMessage(CommandError, "video_sha256"):
+            self.stage_film(folder, self.film_evidence(source, ["c" * 64], tag="evidence"))
+        self.assert_nothing_staged(live)
+
+    def test_stage_refuses_evidence_without_video_format(self):
+        live = self.publish_bicharak()
+        source = self.export()
+        folder, unit = self.film_bundle(source["units"][0]["unit_id"])
+        with self.assertRaisesMessage(CommandError, "video"):
+            self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]], formats=["reader", "audio"]))
+        self.assert_nothing_staged(live)
+
+    def test_stage_refuses_bad_media(self):
+        live = self.publish_bicharak()
+        source = self.export()
+        unit_id = source["units"][0]["unit_id"]
+        cases = [("codec", {"video_codec": "mpeg4"}, "H.264"),
+                 ("vtt", {"vtt": b"1\n00:00:00,000 --> 00:00:01,000\nHello\n"}, "WEBVTT"),
+                 ("bytes", {"bytes": 1}, "bytes")]
+        for tag, kwargs, message in cases:
+            folder, unit = self.film_bundle(unit_id, **kwargs)
+            with self.subTest(tag), self.assertRaisesMessage(CommandError, message):
+                self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]], tag=tag))
+        folder, unit = self.film_bundle(unit_id)
+        (folder / "notes.txt").write_text("not part of the bundle")
+        with self.assertRaisesMessage(CommandError, "notes.txt"):
+            self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]], tag="extra"))
+        self.assert_nothing_staged(live)
+
+    def test_stage_rerun_is_idempotent(self):
+        _, _, folder, _, evidence, staged = self.staged_film()
+        revisions, assets, rights = Revision.objects.count(), Asset.objects.count(), self.count_rights()
+        again = self.stage_film(folder, evidence)
+        self.assertEqual((again["status"], again["revision_id"], again["content_sha256"], again["asset_sha256"]),
+                         ("staged", staged["revision_id"], staged["content_sha256"], staged["asset_sha256"]))
+        self.assertEqual((Revision.objects.count(), Asset.objects.count(), self.count_rights()), (revisions, assets, rights))
+
+    @staticmethod
+    def count_rights():
+        from library.models import Rights
+        return Rights.objects.count()
+
+    # --- publish ------------------------------------------------------------------------------------
+    def film_browser(self, sha, checks=None, tag="film"):
+        return self.browser(sha, checks={"video_playback": True} if checks is None else checks, tag=tag)
+
+    def test_publish_refuses_without_browser_report(self):
+        old, _, _, _, _, staged = self.staged_film()
+        cases = [("missing", "docs/evidence/audiovisual-browser-missing-test-only.json", "browser report"),
+                 ("otherhash", self.film_browser(old.content_sha256, tag="otherhash"), "browser report"),
+                 ("failed", self.browser(staged["content_sha256"], status="fail", checks={"video_playback": True}, tag="failed"),
+                  "browser report"),
+                 ("audioonly", self.film_browser(staged["content_sha256"], checks={"audio_playback": True}, tag="audioonly"),
+                  "video playback"),
+                 ("videofalse", self.film_browser(staged["content_sha256"], checks={"video_playback": False}, tag="videofalse"),
+                  "video playback")]
+        for tag, report, message in cases:
+            with self.subTest(tag), self.assertRaisesMessage(CommandError, message):
+                self.publish_film(report)
+        with self.assertRaises(CommandError):
+            self.film("publish", "bicharak", "--publisher", str(self.publisher.public_id))
+        draft = Revision.objects.get(pk=staged["revision_id"])
+        self.assertEqual(draft.state, "draft")
+        self.assertNotIn("browser", draft.validation_evidence)
+        self.assertEqual(Edition.objects.get(slug="bicharak").live_revision_id, old.id)
+
+    def test_publish_with_matching_report_goes_live_with_film(self):
+        old, _, folder, unit, evidence, staged = self.staged_film()
+        result = self.publish_film(self.film_browser(staged["content_sha256"]))
+        live = Edition.objects.get(slug="bicharak").live_revision
+        self.assertEqual((result["status"], str(live.id), live.state), ("published", staged["revision_id"], "live"))
+        self.assertEqual(Revision.objects.get(pk=old.id).state, "retired")
+        self.assertEqual(Asset.objects.get(revision=live, kind="video").sha256, unit["mp4_sha256"])
+        report = validate_revision(live, prepared=prepare_revision_validation(live.id))
+        checks = {c["code"]: c["status"] for c in report["checks"]}
+        self.assertEqual(report["status"], "pass", checks)
+        self.assertEqual((checks["publication_clearance"], checks["media"], checks["publication_regions"]), ("pass", "pass", "pass"))
+        revisions, assets = Revision.objects.count(), Asset.objects.count()
+        self.assertEqual(self.stage_film(folder, evidence)["status"], "already_live")
+        self.assertEqual(self.publish_film(self.film_browser(staged["content_sha256"], tag="again"))["status"], "already_live")
+        self.assertEqual((Revision.objects.count(), Asset.objects.count()), (revisions, assets))
+
+    # --- audio and film share one draft -------------------------------------------------------------
+    def assert_combined(self, draft_id):
+        draft = Revision.objects.get(pk=draft_id)
+        self.assertEqual(Revision.objects.filter(edition=draft.edition, state="draft").count(), 1)
+        self.assertEqual(sorted(draft.assets.filter(kind__in=["audio_chapter", "video", "video_captions"]).values_list("kind", flat=True)),
+                         ["audio_chapter", "video", "video_captions"])
+        self.assertEqual((draft.access_policy["audio"], draft.access_policy["video"]), ("free", "free"))
+        clearance = draft.validation_evidence["publication_clearance"]
+        self.assertEqual(clearance["formats"], ["reader", "audio", "video"])
+        self.assertEqual(clearance["asset_sha256"], {str(a.id): a.sha256 for a in draft.assets.filter(state="ready")})
+        checks = {c["code"]: c["status"] for c in validate_revision(draft, prepared=prepare_revision_validation(draft.id))["checks"]}
+        self.assertEqual({k for k, v in checks.items() if v == "fail"}, {"browser"}, checks)
+        return draft
+
+    def test_audio_then_film_share_one_draft_and_publish_together(self):
+        old, _, _, _, audio = self.staged()
+        source = self.export()
+        folder, unit = self.film_bundle(source["units"][0]["unit_id"])
+        film = self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]]))
+        self.assertEqual(film["revision_id"], audio["revision_id"])
+        draft = self.assert_combined(film["revision_id"])
+        with self.assertRaisesMessage(CommandError, "audio playback"):
+            self.publish_film(self.film_browser(draft.content_sha256, tag="videoonly"))
+        with self.assertRaisesMessage(CommandError, "video playback"):
+            self.publish(self.browser(draft.content_sha256, tag="audioonly"))
+        result = self.publish_film(self.film_browser(draft.content_sha256, checks={"audio_playback": True, "video_playback": True}))
+        live = Edition.objects.get(slug="bicharak").live_revision
+        self.assertEqual((result["status"], str(live.id)), ("published", str(draft.id)))
+        self.assertEqual(validate_revision(live, prepared=prepare_revision_validation(live.id))["status"], "pass")
+        self.assertEqual(Revision.objects.get(pk=old.id).state, "retired")
+
+    def test_film_then_audio_share_one_draft(self):
+        _, source, _, _, _, film = self.staged_film()
+        folder, audio_sha = self.bundle(source)
+        audio = self.stage(folder, self.evidence(source, audio_sha, tag="audio"))
+        self.assertEqual(audio["revision_id"], film["revision_id"])
+        self.assert_combined(audio["revision_id"])
+
+    # --- a live revision already offering the other medium is refused before any mutation ----------
+    def test_film_refused_when_live_revision_offers_audio(self):
+        _, _, _, _, staged = self.staged()
+        self.publish(self.browser(staged["content_sha256"]))
+        live = Edition.objects.get(slug="bicharak").live_revision
+        source = self.export()
+        folder, unit = self.film_bundle(source["units"][0]["unit_id"])
+        revisions, assets = Revision.objects.count(), Asset.objects.count()
+        with self.assertRaisesMessage(CommandError, "already offers audio"):
+            self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]]))
+        self.assertEqual((Revision.objects.count(), Asset.objects.count()), (revisions, assets))
+        self.assertEqual(Edition.objects.get(slug="bicharak").live_revision_id, live.id)
+        self.assertFalse(Asset.objects.filter(kind__in=["video", "video_captions"]).exists())
+        self.assertEqual(list(Path(settings.MEDIA_ROOT).rglob("*.mp4")), [])  # nothing uploaded
+
+    def test_audio_refused_when_live_revision_offers_film(self):
+        _, _, _, _, _, staged = self.staged_film()
+        self.publish_film(self.film_browser(staged["content_sha256"]))
+        live = Edition.objects.get(slug="bicharak").live_revision
+        source = self.export()
+        folder, audio_sha = self.bundle(source)
+        revisions, assets = Revision.objects.count(), Asset.objects.count()
+        with self.assertRaisesMessage(CommandError, "already offers video"):
+            self.stage(folder, self.evidence(source, audio_sha, tag="audio"))
+        self.assertEqual((Revision.objects.count(), Asset.objects.count()), (revisions, assets))
+        self.assertEqual(Edition.objects.get(slug="bicharak").live_revision_id, live.id)
+        self.assertFalse(Asset.objects.filter(kind="audio_chapter").exists())
+
+
 class AudiovisualPreviewCommandTests(TestCase):
     """stage-preview: one owner-approved bounded sample on a clone of the live chapter-audio revision."""
     # The chapter-audio helpers, without re-running that class's tests.
@@ -444,8 +1081,9 @@ class AudiovisualPreviewCommandTests(TestCase):
         evidence = self.evidence(source, audio_sha, tag="big", preview_sha256=sha)
         with patch.object(command, "MAX_PREVIEW_BYTES", 1024), self.assertRaisesMessage(CommandError, "1024 bytes"):
             self.stage_preview(mp3, preview_json, evidence)
-        mp3, preview_json, sha = self.clip(audio_sha, tag="kbps", kbps=64)
-        with self.assertRaisesMessage(CommandError, "EXACT_MEASURED_48_OR_96_KBPS_MP3_REQUIRED"):
+        # 64 kbps mono is the audiobook rendition (measure_mp3 accepts it); any other rate is refused.
+        mp3, preview_json, sha = self.clip(audio_sha, tag="kbps", kbps=128)
+        with self.assertRaisesMessage(CommandError, "EXACT_MEASURED_48_96_OR_64_MONO_KBPS_MP3_REQUIRED"):
             self.stage_preview(mp3, preview_json, self.evidence(source, audio_sha, tag="kbps", preview_sha256=sha))
         mp3, preview_json, sha = self.clip(audio_sha, tag="misstated", duration_ms=1)
         with self.assertRaisesMessage(CommandError, "preview.json differs"):

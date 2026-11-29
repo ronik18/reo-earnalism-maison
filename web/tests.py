@@ -1,5 +1,6 @@
 """Browser-facing integration checks against the isolated PostgreSQL fixture build."""
 import io
+from unittest import mock
 import re
 from types import SimpleNamespace
 import json
@@ -215,6 +216,15 @@ class ExperienceTests(TestCase):
         self.assertContains(response, english)
         self.assertContains(response, "Mark finished")
 
+    def test_header_title_has_book_lang(self):
+        self.login()
+        for edition, unit, lang in (
+            (self.edition, self.unit, "en"),
+            ("20000000-0000-4000-8000-000000000002", "40000000-0000-4000-8000-000000000002", "bn"),
+        ):
+            html = self.client.get(f"/en/read/{edition}/{unit}/").content.decode()
+            self.assertRegex(html, rf'class="room-evening-title" lang="{lang}">')
+            self.assertIn('<html lang="en"', html)
     def test_author_note_renders_as_a_footnote_after_its_paragraph(self):
         self.login()
         from unittest.mock import patch
@@ -336,6 +346,135 @@ class ExperienceTests(TestCase):
         self.assertIn(response.status_code, (200,201), response.content)
         notes = self.client.get("/api/v1/me/annotations?edition_revision_id=" + revision).json()["items"]
         self.assertEqual(notes[0]["note_text"], "A local reader note.")
+
+    def test_reader_header_carries_theme_class(self):
+        from accounts.models import Preferences
+        self.login()
+        url = f"/en/read/{self.edition}/{self.unit}/"
+        Preferences.objects.update_or_create(user=self.user, defaults={"reader_theme": "sepia"})
+        html = self.client.get(url).content.decode()
+        body = re.search(r"<body[^>]*>", html).group(0)
+        self.assertIn("reader-theme-sepia", body)
+        self.assertIn('data-reader-theme-saved="sepia"', body)
+        self.assertIn("room-logo-mini", html.split("<header", 1)[1].split("</header>", 1)[0])
+        self.assertNotIn("reader-theme.js", html)
+        self.assertIsNone(re.search(r"<script(?![^>]*\bsrc=)[^>]*>\s*\S", html.split("<main", 1)[0], re.I))
+
+    def _reader_html(self):
+        self.login()
+        return self.client.get(f"/en/read/{self.edition}/{self.unit}/").content.decode()
+
+    def test_reader_has_single_back_and_title(self):
+        html = self._reader_html()
+        self.assertEqual(len(re.findall(r'class="room-back"', html)), 1)
+        self.assertNotIn("focus-toolbar", html)
+        self.assertEqual(len(re.findall(r'class="room-evening-title"', html)), 1)
+        self.assertNotIn('class="reader-meta"', html)
+        self.assertRegex(html, r'class="room-evening-title" lang="en">')
+        title = html.split('lang="en">', 1)[1].split("</span>", 1)[0] if 'room-evening-title" lang="en">' in html else ""
+        title = html.split('class="room-evening-title" lang="en">', 1)[1].split("</span>", 1)[0]
+        self.assertEqual(html.count(f">{title}<"), 1)
+        self.assertEqual(len(re.findall(r">\s*Back\s*<", html.split("<main", 1)[0])), 1)
+        self.assertIn("maison/logo.png", html)
+        self.assertIn("room-logo-mini", html.split("<header", 1)[1].split("</header>", 1)[0])
+
+    def test_toolbar_hides_on_scroll_down_shows_on_up_or_tap(self):
+        html = self._reader_html()
+        header = html.split("<header", 1)[1].split("</header>", 1)[0]
+        self.assertIn("reader-toolbar", header.split(">", 1)[0])
+        root = Path(settings.BASE_DIR)
+        css = (root / "static/maison/room/room.css").read_text()
+        self.assertRegex(css, r"\.reader-toolbar\.is-hidden[^{]*\{[^}]*transform:translateY\(-100%\)")
+        source = (root / "client/reader.tsx").read_text()
+        for needle in ("toolbarHidden(", "is-hidden", 'addEventListener("click"'):
+            self.assertIn(needle, source)
+        self.assertIn("isUserScroll", source)  # the reader's own autoscroll never hides it
+        self.assertRegex(source, r"ownScrollUntil\.current")
+
+    def test_toolbar_shows_on_focus_within(self):
+        """Keyboard focus pins the toolbar; a tap's leftover focus does not."""
+        root = Path(settings.BASE_DIR)
+        css = (root / "static/maison/room/room.css").read_text()
+        self.assertRegex(css, r"\.reader-toolbar:has\(:focus-visible\)[^{]*\{[^}]*transform:none")
+        self.assertNotIn(":focus-within", css.split("Read: one immersive toolbar", 1)[1])
+        self.assertRegex(css, r"prefers-reduced-motion:\s*reduce\)\s*\{[^@]*\.reader-toolbar\{[^}]*transition:none")
+        self.assertRegex(css, r"body\.reduced-motion \.reader-toolbar[^{]*\{[^}]*transition:none")
+        source = (root / "client/reader.tsx").read_text()
+        self.assertIn(":focus-visible", source)
+        self.assertNotIn(":focus-within", source)
+
+    def test_chapter_jump_clears_the_toolbar_and_mobile_rows_are_controlled(self):
+        css = (Path(settings.BASE_DIR) / "static/maison/room/room.css").read_text()
+        self.assertRegex(css, r"\.reading-text h2[^{]*\{[^}]*scroll-margin-top:calc\(var\(--reader-toolbar-h")
+        mobile = re.search(r"@media \(max-width:767px\)\{(\.reader-toolbar[^@]*)\}\s*(?:@|body|/\*|$)", css)
+        self.assertIsNotNone(mobile)
+        mobile = mobile.group(1)
+        # The tools get a row of their own under Back/title/logo. How many rows they need is measured in the browser
+        # (integration_tests/test_read_listen.py); here only the safety rules are pinned, not one layout recipe:
+        self.assertRegex(mobile, r"\.reader-tools\{[^}]*order:3[^}]*flex:1 1 100%")
+        tools_rules = " ".join(re.findall(r"\.reader-tools\{([^}]*)\}", css))
+        # when the controls do not fit (Watch in the switch, a 320 px screen) they must wrap, never run off screen or clip
+        self.assertNotIn("flex-wrap:nowrap", tools_rules)
+        self.assertNotRegex(tools_rules, r"overflow(-x)?:(hidden|clip)")
+        # and no rule may shrink a toolbar target below the 44 px minimum
+        for rule in re.findall(r"\.(?:reader-tool|format-switch-item)\{([^}]*)\}", css):
+            for value in re.findall(r"(?<![-\w])(?:min-)?height:(\d+)px", rule):
+                self.assertGreaterEqual(int(value), 44, rule)
+        self.assertRegex(mobile, r"\.room-evening-title\{[^}]*min-width:0")
+        self.assertRegex(mobile, r"\.room-logo-mini\{[^}]*order:2")
+
+    def test_hairline_color_is_themed_and_progress_has_valuetext(self):
+        css = (Path(settings.BASE_DIR) / "static/maison/room/room.css").read_text()
+        self.assertRegex(css, r"body\.reader-theme-light \.reader-progress[^{]*\{[^}]*--hairline:var\(--gold-text\)")
+        self.assertRegex(css, r"body\.reader-theme-dark \.reader-progress[^{]*\{[^}]*--hairline:var\(--gold-on-dark\)")
+        self.assertIn("aria-valuetext", self._reader_html())
+
+    def test_chapters_button_is_hidden_server_side_without_headings(self):
+        html = self._reader_html()
+        button = re.search(r'<button[^>]*id="reader-chapters-trigger"[^>]*>', html).group(0)
+        self.assertEqual(" hidden" in button, "<h2 " not in html.split('id="reading-text"', 1)[1].split("</div>", 1)[0])
+
+    def test_progress_hairline_2px_gold_and_minutes_remaining(self):
+        html = self._reader_html()
+        self.assertRegex(html, r'class="reader-progress"[^>]*role="progressbar"')
+        self.assertIn('id="reader-minutes"', html)
+        css = (Path(settings.BASE_DIR) / "static/maison/room/room.css").read_text()
+        rule = re.search(r"\.reader-progress[^{]*\{([^}]*)\}", css).group(1)
+        self.assertIn("height:2px", rule)
+        self.assertIn("var(--gold", rule)
+        self.assertNotRegex(rule, r"#[0-9A-Fa-f]{3,6}\b")
+
+    def test_chapter_drawer_lists_headings_and_jumps(self):
+        html = self._reader_html()
+        self.assertIn('id="reader-chapters-trigger"', html)
+        self.assertIn("Chapters", html)
+        self.assertIn('id="reader-format-slot"', html)  # Task 11's Read/Listen/Watch switch goes here
+        source = (Path(settings.BASE_DIR) / "client/reader.tsx").read_text()
+        for needle in ("headingsFor(", "MediaSheet", 't("chapters")', "scrollIntoView", 'noteUserScroll("page-button")'):
+            self.assertIn(needle, source)
+
+    def test_signed_in_default_follows_the_device_and_a_saved_light_stays_light(self):
+        from accounts.models import Preferences
+        self.login()
+        url = f"/en/read/{self.edition}/{self.unit}/"
+        Preferences.objects.update_or_create(user=self.user, defaults={"reader_theme": "system"})
+        html = self.client.get(url).content.decode()
+        self.assertNotIn("reader-theme-", re.search(r"<body[^>]*>", html).group(0))
+        self.assertRegex(html, r"maison/room/reader-theme\.js\?v=")
+        self.assertEqual(Preferences._meta.get_field("reader_theme").default, "system")
+        Preferences.objects.filter(user=self.user).update(reader_theme="light")
+        html = self.client.get(url).content.decode()
+        self.assertIn("reader-theme-light", re.search(r"<body[^>]*>", html).group(0))
+        self.assertNotIn("reader-theme.js", html)
+        old = self.client.get("/api/v1/me/preferences").json()
+        self.assertEqual(self.api_write("PATCH", "/me/preferences", {"reader_theme": "system"}, old["version"]).status_code, 200)
+
+    def test_anonymous_reader_has_no_server_theme_so_the_device_can_choose(self):
+        html = self.client.get(f"/en/read/{self.edition}/{self.unit}/").content.decode()
+        self.assertNotIn("reader-theme-", re.search(r"<body[^>]*>", html).group(0))
+        script = (Path(settings.BASE_DIR) / "static/maison/room/reader-theme.js").read_text()
+        self.assertIn("prefers-color-scheme: dark", script)
+        self.assertIn("maison.reader.preferences", script)
 
     def test_saved_filter_and_full_reader_preferences_persist(self):
         self.login()
@@ -529,3 +668,156 @@ class SupportAvailabilityAndAdminChangeTests(TestCase):
         self.assertRedirects(response, '/admin/password_change/done/')
         self.user.refresh_from_db()
         self.assertTrue(self.user.check_password('Changed-Frontend-Password-2026'))
+
+
+class TitleFormatRowTests(TestCase):
+    """Task 11: the title page format row, Read first, length, and the reader's format switch."""
+    @classmethod
+    def setUpClass(cls):
+        cls.media = TemporaryDirectory(prefix="maison-web-test-")
+        cls.override = override_settings(MEDIA_ROOT=cls.media.name, MAISON_LOCAL_FIXTURES=True)
+        cls.override.enable()
+        super().setUpClass()
+
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        cls.override.disable()
+        cls.media.cleanup()
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_local_pilot", stdout=io.StringIO())
+        cls.user = get_user_model().objects.create_user("web-fixture@example.test", "A-strong-local-password-47", is_verified=True)
+        cls.edition = "20000000-0000-4000-8000-000000000001"
+        cls.unit = "40000000-0000-4000-8000-000000000001"
+
+    login = ExperienceTests.login
+
+    def _title(self):
+        return self.client.get(f"/en/titles/{self.edition}/").content.decode()
+
+    def test_title_shows_read_listen_film_row_with_coming_soon(self):
+        with override_settings(FEATURES={**settings.FEATURES, "audio": False, "video": False}):
+            html = self._title()
+        row = html.split('class="format-row"', 1)[1].split("</ul>", 1)[0]
+        self.assertRegex(row, r"Read.*Listen.*Film")
+        self.assertEqual(row.count("Coming soon"), 2)
+        self.assertEqual(row.count("<a "), 1)  # only Read links; the missing formats are plain text
+        soon = re.findall(r'<span class="format-row-item format-row-soon">.*?</span></span>', row)
+        self.assertEqual(len(soon), 2)
+        self.assertTrue(all("href" not in item for item in soon))
+
+    def test_title_row_links_formats_that_exist(self):
+        with override_settings(FEATURES={**settings.FEATURES, "audio": True, "video": True}), \
+                mock.patch("web.views.media_formats_ready", return_value=(True, False)):
+            html = self._title()
+        row = html.split('class="format-row"', 1)[1].split("</ul>", 1)[0]
+        self.assertIn(f"/en/listen/{self.edition}/", row)
+        self.assertEqual(row.count("Coming soon"), 1)
+
+    def _disclosure(self, ready):
+        import html as htmllib
+        with mock.patch("web.views.media_formats_ready", return_value=ready):
+            page = htmllib.unescape(self._title())
+        return re.findall(r'<p class="fine ai-disclosure">(.*?)</p>', page)
+
+    def test_title_ai_disclosure_matches_the_formats_that_exist(self):
+        self.assertEqual(self._disclosure((True, False)), ["The narration in this edition's audio is AI-generated."])
+        self.assertEqual(self._disclosure((False, True)), ["The illustrations and narration in this edition's film are AI-generated."])
+        self.assertEqual(self._disclosure((True, True)), ["The illustrations and narration in this edition's audio and film are AI-generated."])
+        self.assertEqual(self._disclosure((False, False)), [])
+
+    def test_player_and_film_disclosure_text_reaches_the_client_and_never_the_media(self):
+        import html as htmllib
+        self.login()
+        for url in (f"/en/listen/{self.edition}/", f"/en/watch/{self.edition}/"):
+            page = htmllib.unescape(self.client.get(url).content.decode())
+            self.assertIn("The narration in this edition's audio is AI-generated.", page)
+            self.assertIn("The illustrations and narration in this edition's film are AI-generated.", page)
+        client_src = "".join(open(f).read() for f in ("client/player.tsx", "client/video.tsx"))
+        self.assertIn('t("ai_disclosure_audio")', client_src)
+        self.assertIn('t("ai_disclosure_film")', client_src)
+        self.assertNotRegex(client_src, r"ai_disclosure[^\n]*(speechSynthesis|SpeechSynthesisUtterance|canvas|<video[^>]*>[^\n]*ai_disclosure)")
+
+    def test_read_is_first_action_in_dom_order(self):
+        with mock.patch("web.views.media_formats_ready", return_value=(True, True)):
+            html = self._title()
+        actions = html.split('<div class="actions">', 1)[1].split("</div>", 1)[0]
+        hrefs = re.findall(r'<a [^>]*href="([^"]+)"', actions)
+        self.assertIn("/read/", hrefs[0])
+        self.assertLess(actions.index("/read/"), actions.index("/listen/"))
+        self.assertLess(actions.index("/listen/"), actions.index("/watch/"))
+
+    def test_title_shows_length_and_parts(self):
+        from library.models import Paragraph
+        from web.views import READ_CHARS_PER_MINUTE
+        html = self._title()
+        chars = sum(len(t) for t in Paragraph.objects.filter(unit__revision__edition_id=self.edition).values_list("text", flat=True))
+        minutes = max(1, -(-chars // READ_CHARS_PER_MINUTE))
+        parts = len(re.findall(r'<li><a href="/en/read/[^"]+" lang=', html)) or len(re.findall(r"<li>", html.split('class="unit-list"', 1)[1].split("</ol>", 1)[0]))
+        self.assertRegex(html, rf'class="fine title-length">{minutes} min · {parts} parts?<')
+
+    def test_reader_player_switch_keeps_position(self):
+        self.login()
+        with mock.patch("web.views.media_formats_ready", return_value=(True, True)):
+            html = self.client.get(f"/en/read/{self.edition}/{self.unit}/").content.decode()
+        switch = html.split('id="reader-format-slot">', 1)[1].split("</nav>", 1)[0]
+        self.assertRegex(switch, r'<a [^>]*href="[^"]*"[^>]*aria-current="page">Read</a>')
+        self.assertEqual(switch.count('aria-current'), 1)
+        self.assertIn('data-format-switch="listen"', switch)
+        self.assertIn('data-format-switch="watch"', switch)
+        # the click behaviour (anchor sent, player opened at the returned position) is tested in client/state.test.ts
+        with mock.patch("web.views.media_formats_ready", return_value=(False, False)):
+            html = self.client.get(f"/en/read/{self.edition}/{self.unit}/").content.decode()
+        self.assertNotIn("format-switch-item", html)  # only formats that exist are offered
+
+    def _read_item(self, html):
+        row = html.split('class="format-row"', 1)[1].split("</ul>", 1)[0]
+        return re.search(r"<li>(?:(?!</li>).)*?Read.*?</li>", row, re.S).group(0)
+
+    def _locked(self):
+        from library import services
+        real = services.edition_detail
+        def locked(*args, **kwargs):
+            return {**real(*args, **kwargs), "preview_available": False}
+        return mock.patch("library.services.edition_detail", locked)
+
+    def test_read_with_access_or_preview_links_to_the_reader(self):
+        item = self._read_item(self._title())  # signed out, fixture has a preview
+        self.assertIn(f'href="/en/read/{self.edition}/{self.unit}/"', item)
+        self.assertNotIn("Coming soon", item)
+
+    def test_read_locked_for_signed_out_goes_to_sign_in_not_coming_soon(self):
+        with self._locked():
+            item = self._read_item(self._title())
+        self.assertNotIn("Coming soon", item)
+        self.assertIn("/en/sign-in/?return_to=", item)
+        self.assertIn("%2Fen%2Fread%2F", item)
+        self.assertIn("Sign in free", item)
+
+    def test_read_is_coming_soon_only_without_ready_text(self):
+        with mock.patch("library.services.edition_units", return_value=[]):
+            item = self._read_item(self._title())
+        self.assertIn("Coming soon", item)
+        self.assertNotIn("href", item)
+
+    def test_format_row_separators_are_visible_but_not_announced(self):
+        row = self._title().split('class="format-row"', 1)[1].split("</ul>", 1)[0]
+        self.assertEqual(row.count('<span class="format-sep" aria-hidden="true">·</span>'), 2)
+        self.assertRegex(re.sub(r"<[^>]+>", " ", row), r"Read.*·.*Listen.*·.*Film")
+
+
+class ReaderCrlfBootstrapTests(SimpleTestCase):
+    """The reader bootstrap tells the client where a CRLF sits, so follow-along offsets (stored-text code points,
+    library/sentences.py) map onto the text the HTML parser leaves, where each CRLF is one LF."""
+    def test_crlf_indexes_lists_only_crlf_paragraphs_by_code_point(self):
+        from library.sentences import split_sentences
+        from .views import crlf_indexes
+        text = 'Morning 🌸 fog.\r\nThe miller opens the gate.\r\n\r\nWater.'
+        found = crlf_indexes([{'anchor_id': 'a', 'text': text}, {'anchor_id': 'b', 'text': 'Lone\rcarriage return.'}, {'anchor_id': 'c', 'text': 'Plain.\n'}])
+        self.assertEqual(list(found), ['a'])
+        self.assertEqual(found['a'], [i for i, c in enumerate(text) if text[i:i + 2] == '\r\n'])
+        self.assertEqual(text[found['a'][0]:found['a'][0] + 2], '\r\n')
+        # The same index space as the sentence offsets the server stores.
+        self.assertEqual(split_sentences(text)[1][0], found['a'][0] + 2)

@@ -35,9 +35,10 @@ def fake_modules():
 def fakes():
     dist = mock.Mock(version="1.0", read_text=lambda name: None)
     with mock.patch.dict(sys.modules, fake_modules()), \
-            mock.patch("subprocess.run") as pip, \
+            mock.patch("subprocess.run", side_effect=_narration_fakes.fake_gpu_run) as pip, \
+            mock.patch("shutil.which", side_effect=_narration_fakes.fake_which), \
             mock.patch("importlib.metadata.distribution", return_value=dist):
-        yield pip
+        yield pip  # the notebook's GPU and access cells run too, against a fake L4
 
 
 class FakeModal:
@@ -50,10 +51,11 @@ class FakeModal:
         self.lead = ""  # listdir paths: "" (relative to the volume root) or "/" (absolute)
         self.events = []
         self.secret_dicts = []
+        self.tokens = []  # the run token each remote call carried (the restart marker's id)
 
-    @staticmethod
-    def default(vroot, cells, job_id, archive):
-        return modal_run.execute_remote(cells, job_id, archive, volume_mount=str(vroot))
+    def default(self, vroot, cells, job_id, archive):
+        return modal_run.execute_remote(cells, job_id, archive, volume_mount=str(vroot),
+                                        run_token=self.tokens[-1] if self.tokens else None)
 
     def module(self):
         fm = self
@@ -92,7 +94,10 @@ class FakeModal:
             def function(self, **kw):
                 fm.function_kwargs = kw
                 def deco(fn):
-                    return types.SimpleNamespace(remote=lambda c, j, a: fm.behavior(fm.vroot, c, j, a))
+                    def remote(c, j, a, token=None):
+                        fm.tokens.append(token)
+                        return fm.behavior(fm.vroot, c, j, a)
+                    return types.SimpleNamespace(remote=remote)
                 return deco
             @contextlib.contextmanager
             def run(self):
@@ -134,7 +139,10 @@ class ModalRunTests(unittest.TestCase):
         code = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
         cells = modal_run.extract_cells(job["notebook"])
         self.assertEqual(cells, code[1:])
-        self.assertEqual(len(cells), 5)
+        # every code cell after RUN = False runs, the guard cells (re-run, GPU, access) included
+        self.assertEqual(len(cells), len(code) - 1)
+        for guard in ("already finished", "nvidia-smi", "auth_check(MODEL_REPO"):
+            self.assertEqual(sum(guard in c for c in cells), 1, guard)
         self.assertNotIn("RUN = False", cells)
 
     def test_extract_cells_refuses_malformed_notebooks(self):
@@ -519,11 +527,47 @@ class ModalRunTests(unittest.TestCase):
                 modal_run.run_modal(job["notebook"], job["inputs_zip"], self.root)
 
 
-def run(*argv):
+def run_raw(*argv):
+    """The CLI exactly as typed, in the caller's environment."""
     out = io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
         code = cli.main([str(a) for a in argv])
     return code, out.getvalue()
+
+
+def _flag_value(argv, name):
+    return argv[argv.index(name) + 1] if name in argv else None
+
+
+def run(*argv):
+    """The CLI as the supported route runs it: modal-run only with --request inside GitHub Actions
+    (GITHUB_ACTIONS=true). A modal-run typed without --request is the owner's request path: the
+    modal-request that writes the pending row and the request file, then the workflow's
+    modal-run --request. --dry-run is checked on the workflow side too."""
+    argv = [str(a) for a in argv]
+    if not argv or argv[0] != "modal-run":
+        return run_raw(*argv)
+    with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+        if "--request" in argv or "--dry-run" in argv:
+            return run_raw(*(argv if "--request" in argv else [*argv, "--request"]))
+        job, root = argv[1], _flag_value(argv, "--root")
+        ask = ["modal-request", job, "--root", root]
+        for flag in ("--colab-units", "--rates"):
+            if flag in argv:
+                ask += [flag, _flag_value(argv, flag)]
+        code, out = run_raw(*ask)
+        if code != 0:
+            return code, out
+        req_path = Path(root).parent / "modal-requests" / f"{job}.json"
+        try:
+            code2, out2 = run_raw(*argv, "--request")
+        finally:  # what the workflow's later steps do: a request never stays open after its run
+            req = json.loads(req_path.read_text())
+            if req["status"] in ("requested", "running"):
+                status = (req.get("run") or {}).get("status")
+                req["status"] = status if status in ("done", "failed", "hard_stopped") else "failed"
+                req_path.write_text(json.dumps(req))
+        return code2, out2  # the request's own output is not part of the run's
 
 
 TOKEN = "hf_FAKE_secret_value_123"
@@ -538,13 +582,22 @@ class ModalRunCliTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.d = Path(tmp.name)
-        self.titles = self.d.joinpath(*getattr(self, "TITLES", ("titles",)))
+        # the workflow runs title roots under production/audiovisual in a checkout; the one test that
+        # needs a root outside it says so (a root there is refused by modal-request)
+        outside = self._testMethodName == "test_modal_request_refuses_a_title_root_outside_production_audiovisual"
+        self.titles = self.d.joinpath(*getattr(self, "TITLES", ("titles",) if outside else ("production", "audiovisual")))
+        if not outside:
+            (self.d / ".git").mkdir(exist_ok=True)
         self.root = self.titles / "selfish-giant"
         src = self.d / "src.json"
         src.write_text(json.dumps(SOURCE))
         rates = self.d / "rates.json"
         rates.write_text(json.dumps({"narration": {**CLI_RATES["narration"], "s_per_step": 100.0}}))
         self.assertEqual(run("init", src, "--root", self.root)[0], 0)
+        # the Modal caps live in the rates.json beside the ledger (production: US$42.50 a month and
+        # US$6 a title); this fixture keeps a 30 USD month so the boundary tests read plainly
+        (self.titles / "rates.json").write_text(json.dumps({"modal_month_cap_usd": 30.0,
+                                                            "modal_title_cap_usd": 6.0}))
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
         self.assertEqual(run("job", "narration", "--root", self.root, "--rates", rates)[0], 0)
         self.job_id = next((self.root / "jobs").iterdir()).name
@@ -566,16 +619,60 @@ class ModalRunCliTests(unittest.TestCase):
         self.assertFalse((self.titles / "modal-requests").exists())
 
     def test_gated_model_without_hf_token_is_refused_before_modal_is_contacted(self):
-        before = self.ledger_bytes()
+        self.assertEqual(run_raw("modal-request", self.job_id, "--root", self.root, "--colab-units", 0)[0], 0)
         env = {k: v for k, v in os.environ.items() if k != "HF_TOKEN"}
+        env["GITHUB_ACTIONS"] = "true"
         fm, patch = self.modal_patch()
         with patch, mock.patch.dict(os.environ, env, clear=True), \
                 mock.patch.object(modal_run, "run_modal", side_effect=AssertionError("contacted")):
-            code, out = run("modal-run", self.job_id, "--root", self.root, "--colab-units", 0)
+            code, out = run_raw("modal-run", self.job_id, "--root", self.root, "--request")
         self.assertEqual(code, 3, out)
         self.assertIn("HF_TOKEN", out)
-        self.assertEqual(self.ledger_bytes(), before)
         self.assertEqual(fm.events, [])
+        req = json.loads((self.titles / "modal-requests" / f"{self.job_id}.json").read_text())
+        self.assertEqual(req["status"], "refused")  # the request is refused and its pending row released
+
+    # ---- the one spend route: modal-run only with --request inside the modal-jobs workflow
+    def _gate_refusal(self, env, *argv):
+        before = self.ledger_bytes()
+        fm, patch = self.modal_patch()
+        with patch, mock.patch.dict(os.environ, env), \
+                mock.patch.object(modal_run, "run_modal", side_effect=AssertionError("contacted")) as rm, \
+                mock.patch.object(cli, "_record", side_effect=AssertionError("went past the gate")):
+            code, out = run_raw("modal-run", self.job_id, "--root", self.root, *argv)
+        self.assertEqual(code, 3, out)
+        self.assertIn("Modal runs only through the modal-jobs workflow: write a request with `eav modal-request` "
+                      "and push it to the integration branch", out)
+        self.assertFalse(rm.called)
+        self.assertEqual(fm.events, [])
+        self.assertEqual(self.ledger_bytes(), before)
+        self.assertFalse((self.titles / "modal-requests").exists())
+
+    def test_modal_run_without_request_refuses_even_inside_actions(self):
+        self._gate_refusal({"GITHUB_ACTIONS": "true"}, "--colab-units", 0)
+        self._gate_refusal({"GITHUB_ACTIONS": "true"}, "--dry-run")
+
+    def test_modal_run_with_request_outside_actions_refuses(self):
+        env = {k: v for k, v in os.environ.items() if k != "GITHUB_ACTIONS"}
+        for value in (None, "", "false", "TRUE", "1"):
+            with self.subTest(GITHUB_ACTIONS=value):
+                with mock.patch.dict(os.environ, env, clear=True):
+                    if value is not None:
+                        os.environ["GITHUB_ACTIONS"] = value
+                    self._gate_refusal({}, "--request", "--colab-units", 0)
+
+    def test_modal_run_with_request_inside_actions_reaches_the_request_handling(self):
+        self.assertEqual(run_raw("modal-request", self.job_id, "--root", self.root, "--colab-units", 0)[0], 0)
+        calls = []
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), \
+                mock.patch.object(modal_run, "run_modal", fake_runner(0.1, calls=calls)):
+            code, out = run_raw("modal-run", self.job_id, "--root", self.root, "--request")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(len(calls), 1)  # the request's run happened
+        # and with no request file the request handling (not the gate) refuses
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+            code, out = run_raw("modal-run", "nope", "--root", self.root, "--request")
+        self.assertNotIn("modal-jobs workflow", out)
 
     def test_dry_run_only_checks_and_prints_the_plan(self):
         before = self.ledger_bytes()
@@ -599,7 +696,7 @@ class ModalRunCliTests(unittest.TestCase):
     def test_run_releases_the_cu_reservation_then_import_settles_in_usd(self):
         before = json.loads(self.ledger_bytes())
         (reserved,) = [e for e in before if e.get("job_id") == self.job_id]
-        ledger = budget.Ledger(self.d / "titles" / "allowance-ledger.json")
+        ledger = budget.Ledger(self.titles / "allowance-ledger.json")
         month = cli._month()
         colab_before = ledger.spent(None, month)
         fm, patched = self.modal_patch()
@@ -618,7 +715,7 @@ class ModalRunCliTests(unittest.TestCase):
         # the Colab month (and title) remaining grew by exactly the released reservation
         self.assertAlmostEqual(ledger.spent(None, month), colab_before - reserved["units"])
         code, out = run("status", "--root", self.root)
-        self.assertIn(f"{colab_before - reserved['units']:.2f} CU this month (all titles)", out)
+        self.assertIn(f"{colab_before - reserved['units']:.2f} CU this month on Colab (all titles)", out)
         self.assertIn("on Modal (0.00 CU of Colab work kept, rest of the reservation released)", out)
         self.assertIn("--units <CU> only for Colab work after the move", out)
         self.assertEqual(json.loads((folder / "manifest.json").read_text())["status"], "COMPLETE")
@@ -676,9 +773,11 @@ class ModalRunCliTests(unittest.TestCase):
         self.assertEqual(code, 2)
 
 
-def fake_runner(usd, status="ok", seconds=100.0, calls=None):
+def fake_runner(usd, status="ok", seconds=100.0, calls=None, run_ids=None):
     """A stand-in for modal_run.run_modal: no Modal client, a canned bill."""
-    def runner(notebook, inputs_zip, download_dir, on_contact=None, expected_sha256=None):
+    def runner(notebook, inputs_zip, download_dir, on_contact=None, expected_sha256=None, run_id=None, **kw):
+        if run_ids is not None:
+            run_ids.append(run_id)
         if calls is not None:
             calls.append(download_dir)
         if on_contact is not None:
@@ -686,7 +785,7 @@ def fake_runner(usd, status="ok", seconds=100.0, calls=None):
         folder = Path(download_dir) / "job"
         folder.mkdir(parents=True, exist_ok=True)
         return {"seconds": seconds, "usd": usd, "folder": folder, "status": status,
-                "error": None if status != "failed" else "RuntimeError: boom"}
+                "error": None if status == "ok" else f"{status}: boom"}
     return runner
 
 
@@ -970,12 +1069,14 @@ class ModalCapTests(unittest.TestCase):
 
     def test_status_shows_the_month_and_title_spend(self):
         code, out = run("status", "--root", self.root)
-        self.assertIn("modal: $0.00 of $30.00 this month; title: $0.00 of $6.00", out)
+        self.assertIn("modal: $0.00 of $30.00 this month (all titles: the latest bill, what settled after it and "
+                      "every open forecast); title: $0.00 of $6.00", out)
         with self.with_worst_case(2.0):
             self.go(fake_runner(1.234))
         self.seed(2.0)  # another title's job: the month only
         code, out = run("status", "--root", self.root)
-        self.assertIn("modal: $3.23 of $30.00 this month; title: $1.23 of $6.00", out)
+        self.assertIn("modal: $3.23 of $30.00 this month (all titles: the latest bill, what settled after it and "
+                      "every open forecast); title: $1.23 of $6.00", out)
 
     def test_title_cap_refusal_at_the_boundary(self):
         """The month has dollars left but the title is at its 6 USD lifetime cap: refused."""

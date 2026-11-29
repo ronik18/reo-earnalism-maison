@@ -256,6 +256,9 @@ STRINGS = {
     "read_edition": ("Open this edition", "এই সংস্করণ খুলুন"),
     "contents": ("Contents", "সূচি"), "chapter": ("Chapter", "অধ্যায়"),
     "description": ("About this edition", "এই সংস্করণ সম্পর্কে"),
+    "ai_disclosure_both": ("The illustrations and narration in this edition's audio and film are AI-generated.", "The illustrations and narration in this edition's audio and film are AI-generated."),
+    "ai_disclosure_audio": ("The narration in this edition's audio is AI-generated.", "The narration in this edition's audio is AI-generated."),
+    "ai_disclosure_film": ("The illustrations and narration in this edition's film are AI-generated.", "The illustrations and narration in this edition's film are AI-generated."),
     "edition_language": ("Edition language", "বইয়ের ভাষা"),
     "interface_language": ("Interface language", "ইন্টারফেসের ভাষা"),
     "edition_independent": ("Changing the interface language keeps this edition and your reading place.", "ইন্টারফেসের ভাষা বদলালেও এই বইয়ের সংস্করণ ও পড়ার জায়গা একই থাকে।"),
@@ -463,6 +466,57 @@ STRINGS.update({
 
 STRINGS.update({'support_not_collected': ('The contact form is unavailable. No message was collected. Please email sales@reoenterprise.org.', 'যোগাযোগের ফর্ম এখন উপলব্ধ নয়। কোনো বার্তা সংগ্রহ করা হয়নি। sales@reoenterprise.org-এ ইমেল করুন।')})
 
+STRINGS.update({
+    'back_15_seconds': ('Back 15 seconds', 'Back 15 seconds'),
+    'forward_30_seconds': ('Forward 30 seconds', 'Forward 30 seconds'),
+})
+STRINGS.update({
+    "end_of_part": ("End of part", "End of part"),
+    "parts": ("Parts", "Parts"),
+    "chapters_in_part": ("Chapters in this part", "Chapters in this part"),
+    "position_saved": ("Saved to your account", "Saved to your account"),
+    "position_device": ("On this device", "On this device"),
+    "position_unavailable": ("Unavailable", "Unavailable"),
+})
+STRINGS.update({
+    "follow_in_text": ("Follow in text", "Follow in text"),
+    "follow_unavailable": ("Text follow isn't available for this audio quality", "Text follow isn't available for this audio quality"),
+    "match_device": ("Match device", "Match device"),
+})
+STRINGS.update({
+    "chapters": ("Chapters", "Chapters"),
+    "min_left": ("min left", "min left"),
+    "reading_progress": ("Reading progress", "Reading progress"),
+})
+STRINGS.update({
+    "smaller_text": ("Smaller text", "Smaller text"),
+    "larger_text": ("Larger text", "Larger text"),
+    "narrow": ("Narrow", "Narrow"),
+    "medium": ("Medium", "Medium"),
+    "wide": ("Wide", "Wide"),
+    "comfort_not_saved": ("Not saved to your account yet. Your change still applies here.", "Not saved to your account yet. Your change still applies here."),
+})
+STRINGS.update({
+    "less_line_spacing": ("Less line spacing", "Less line spacing"),
+    "more_line_spacing": ("More line spacing", "More line spacing"),
+})
+STRINGS.update({
+    "preview_signin_finish": ("Sign in free to finish {title} \u2014 your place is kept", "Sign in free to finish {title} \u2014 your place is kept"),
+    "sign_in_free": ("Sign in free", "Sign in free"),
+    "preview_minutes_left": ("minutes left to read", "minutes left to read"),
+    "preview_minute_left": ("minute left to read", "minute left to read"),
+    "preview_listen_free": ("Sign in free to listen", "Sign in free to listen"),
+    "preview_watch_free": ("Sign in free to watch", "Sign in free to watch"),
+})
+STRINGS.update({
+    "film": ("Film", "Film"),
+    "coming_soon": ("Coming soon", "Coming soon"),
+    "length_minutes": ("min", "min"),
+    "length_part": ("part", "part"),
+    "length_parts": ("parts", "parts"),
+    "format_row": ("Ways to enjoy this title", "Ways to enjoy this title"),
+    "format_switch": ("Switch format", "Switch format"),
+})
 STRINGS.update({
     "certificate": ("Certificate of completion", "সমাপ্তির শংসাপত্র"),
     "certificate_completed": ("completed every lesson of", "সম্পূর্ণ করেছেন সব পাঠ"),

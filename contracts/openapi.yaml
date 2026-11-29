@@ -4573,6 +4573,16 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "asset_id",
+            "in": "query",
+            "required": false,
+            "description": "A listener's quality override: return the map of this ready audio rendition of the revision instead of the rendition chosen by preference. An id that is not one of the revision's ready renditions is ignored (the chosen rendition's map is returned); a malformed id is 422 validation_error.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         ]
       }
@@ -4580,7 +4590,7 @@
     "/content/switch-position": {
       "post": {
         "operationId": "switchPosition",
-        "summary": "Map current Reader/audio position",
+        "summary": "Map current Reader/audio/video position",
         "tags": [
           "Content"
         ],
@@ -4590,7 +4600,7 @@
             "csrfToken": []
           }
         ],
-        "description": "Read-only computation over authorized map. No playback/progress mutation implied. Unmapped/unreleased/feature_disabled returns200 explicitoutcome, null target; caller offers chapter selection. Video switching and word-level read-along are P1.",
+        "description": "Read-only computation over authorized measured maps. No playback/progress mutation implied. Reader<->audio, reader<->video and audio<->video (through the text anchor) are mapped from exact measured maps; a film map is a TimingMap on the film asset with times on the film timeline, bound to the film sha256, and it is never listed by getMappings. Video switching requires the video feature, access to both formats in the request territory and the live revision (a draft film is never served: unreleased). A film position between narrated passages (scene lead-in or tail, credits) maps to the passage narrated last before it; the title card, before the first narrated passage, is unmapped, and so is a film with no map (reason_code choose_chapter_or_start; the caller keeps its part-start link). Unmapped/unreleased/feature_disabled returns 200 with an explicit outcome and null target; caller offers chapter selection. Word-level read-along is P1.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -15133,6 +15143,77 @@
         ]
       }
     },
+    "/content/video-captions/{asset_id}": {
+      "get": {
+        "operationId": "getVideoCaptions",
+        "summary": "Deliver WebVTT captions for an authorized video asset",
+        "tags": [
+          "Content"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "description": "asset_id is the video asset id. Returns the ready WebVTT caption track for that video after the same account, device, Live revision, territory, per-format rights and effective entitlement checks as grantMedia. 404 not_found when the video has no ready captions or does not exist; 403 rights_unavailable/entitlement_required as for media grants; 503 feature_disabled when film delivery is off. Captions are text served by Django, never a byte proxy for the film.",
+        "x-phase": "P0",
+        "x-cache-policy": "private_no_store",
+        "x-rate-limit": {
+          "policy": "media_grant"
+        },
+        "responses": {
+          "200": {
+            "description": "WebVTT caption track",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "private, no-store, max-age=0"
+                }
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "const": "nosniff"
+                }
+              }
+            },
+            "content": {
+              "text/vtt": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        },
+        "parameters": [
+          {
+            "name": "asset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            }
+          }
+        ]
+      }
+    },
     "/commerce/credit-notes": {
       "get": {
         "operationId": "listCreditNotes",
@@ -17714,6 +17795,7 @@
           "reader_theme": {
             "type": "string",
             "enum": [
+              "system",
               "light",
               "sepia",
               "dark",
@@ -17856,6 +17938,7 @@
           "reader_theme": {
             "type": "string",
             "enum": [
+              "system",
               "light",
               "sepia",
               "dark",
@@ -19297,6 +19380,7 @@
             "type": "integer",
             "enum": [
               48,
+              64,
               96
             ]
           },
@@ -19379,6 +19463,7 @@
                 "type": "integer",
                 "enum": [
                   48,
+                  64,
                   96
                 ]
               },
@@ -19406,7 +19491,7 @@
           "quality_kbps",
           "duration_ms"
         ],
-        "description": "URL/token lifetime<=120s for both transports. Player requests renewal online before expiry and resumes at validated position; renew does not extend entitlement. R2 signed S3 URL is direct delivery, not custom-domain CDN. Stream manifest/segment requests must use the refreshed token; feature spike must verify seamless refresh. Local-only development may use local_signed on loopback; production must reject that variant. This does not certify the provider transport."
+        "description": "URL/token lifetime<=120s for both transports. Player requests renewal online before expiry and resumes at validated position; renew does not extend entitlement. R2 signed S3 URL is direct delivery, not custom-domain CDN. Stream manifest/segment requests must use the refreshed token; feature spike must verify seamless refresh. Local-only development may use local_signed on loopback; production must reject that variant. This does not certify the provider transport. For `video` with `provider` r2, `transport` is `r2_s3_presigned`, the URL is a presigned GET of at most 120 s, and `range_supported` is true."
       },
       "TextLocation": {
         "type": "object",
@@ -19509,6 +19594,11 @@
           "end_ms": {
             "type": "integer",
             "minimum": 1
+          },
+          "sentence_index": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Optional. Zero-based sentence position inside the paragraph anchor_id; present only on precision sentence maps, where several segments may share an anchor_id."
           }
         },
         "required": [
@@ -19517,6 +19607,25 @@
           "end_offset_chars",
           "start_ms",
           "end_ms"
+        ]
+      },
+      "AudioChapter": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "A chapter marker inside one audio unit. start_ms counts from the start of that unit's audio. Carried as markers on each player bootstrap chapters item; the bootstrap is server-rendered and is not an OpenAPI response.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start_ms": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "title",
+          "start_ms"
         ]
       },
       "TimingMap": {
@@ -19600,7 +19709,7 @@
           "segments",
           "next_cursor"
         ],
-        "description": "P0 audio/text requires a validated measured map. Word read-along and video switching remain P1; no estimated positions."
+        "description": "Audio maps listed by getMappings require a validated measured map; film maps are never listed here and are served only through switchPosition. Word read-along remains P1; no estimated positions."
       },
       "MappingAvailability": {
         "type": "object",
@@ -25085,6 +25194,7 @@
             "type": "integer",
             "enum": [
               48,
+              64,
               96
             ]
           },

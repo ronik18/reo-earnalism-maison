@@ -1,6 +1,6 @@
 """Verified import of Colab outputs into the production record.
 
-Notebook kinds (narration, stills, music) come back as a Drive folder whose
+Notebook kinds (narration, stills, music, retouch, edit) come back as a Drive folder whose
 manifest.json lists the sha256 of every output. Reel clips come back as the
 wan22 export archive and are verified by that tool's own import_export.
 Any mismatch raises ImportHeld and leaves files, record and ledger unchanged.
@@ -13,6 +13,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+from . import cue, motiongate
 from .budget import _check_units
 from .colab_jobs import _load_wan_batch
 from .record import sha256_file
@@ -53,20 +54,23 @@ def _preflight_ledger(ledger, job_id: str, units) -> None:
         raise ImportHeld(str(e)) from None
     entry = next((e for e in ledger._load() if e["job_id"] == job_id), None)
     if entry is None:
-        raise ImportHeld(f"job not reserved on the ledger: {job_id!r}")
+        raise ImportHeld(f"job not reserved on the ledger: {job_id!r} has no reservation on {ledger.path} (the "
+                         "ledger this root pins; a reservation written into another checkout's copy is not seen)")
     if entry["state"] == "settled":
         raise ImportHeld(f"job already settled: {job_id!r}")
 
 
 def import_job(record, job: dict, downloaded_dir, ledger, actual_units: float,
-               *, archive=None, archive_sha256=None) -> list:
+               *, archive=None, archive_sha256=None, modal=None) -> list:
+    """`modal`: for a job run on Modal, its dollar estimate ({"usd_estimate", "usd_basis", "usage", ...}), settled on the ledger
+    entry beside the CU figure."""
     job_id = job["job_id"]
     build = _read_json(job["manifest"], "build manifest")
     kind = _kind(job, build)
     if build.get("job_id", job_id) != job_id:
         raise ImportHeld("build manifest belongs to a different job")
     _preflight_ledger(ledger, job_id, actual_units)
-    if kind not in ("narration", "stills", "music", "reel_clips"):
+    if kind not in ("narration", "stills", "music", "retouch", "edit", "reel_clips", "film_clips", "sfx"):
         raise ImportHeld(f"unknown job kind: {kind!r}")
     dest = record.root / kind / job_id
     if dest.exists():
@@ -82,11 +86,10 @@ def import_job(record, job: dict, downloaded_dir, ledger, actual_units: float,
         record.event("import", "accepted", {"job_id": job_id, "kind": kind,
                                             "actual_units": actual_units,
                                             "files": [a["path"] for a in artifacts], **detail})
-        ledger.settle(job_id, actual_units)
+        ledger.settle(job_id, actual_units, **({"modal": modal} if modal is not None else {}))
     except BaseException:
-        record.data["artifacts"], record.data["events"] = snapshot
         try:
-            record._save()
+            record.rollback(snapshot)
         finally:
             shutil.rmtree(dest, ignore_errors=True)
             if not parent_existed:
@@ -106,7 +109,93 @@ def _job_keys(inputs_zip, kind) -> list:
     except (OSError, KeyError, ValueError, zipfile.BadZipFile) as e:
         raise ImportHeld(f"cannot read the built job.json: {e}") from None
     rows = data.get("units") if kind == "narration" else data.get("items")
-    return [r["unit_key" if kind == "narration" else "key"] for r in rows or []]
+    keys = [r["unit_key" if kind == "narration" else "key"] for r in rows or []]
+    if kind == "retouch":  # every retouched still also returns its <key>--mask for review
+        keys += list(data.get("masks") or [])
+    return keys
+
+
+def _depth_names(inputs_zip) -> list:
+    try:
+        with zipfile.ZipFile(inputs_zip) as z:
+            return sorted((json.loads(z.read("job.json")).get("depth_stills") or {}))
+    except (OSError, KeyError, ValueError, zipfile.BadZipFile) as e:
+        raise ImportHeld(f"cannot read the built job.json: {e}") from None
+
+
+_SFX = re.compile(r"sfx-([a-z0-9][a-z0-9-]*-[0-9]+\.(?:ogg|oga|opus|wav|flac|mp3)|licences\.json)")
+
+
+def _film_place(name: str) -> tuple:
+    """film_clips layout: (subfolder, file name) of one output. Each clip's files go under clips/, a still's
+    depth map under depth/, and the fetched sounds (flat Drive names sfx-<name>-<n>.<ext> and
+    sfx-licences.json) under sfx/ without the prefix."""
+    if name.endswith((".mp4", ".last.png", ".last-depth.png")):
+        return "clips", name
+    if name.endswith(".depth.png"):
+        return "depth", name
+    m = _SFX.fullmatch(name)
+    if m:
+        return "sfx", m.group(1)
+    raise ImportHeld(f"unexpected film_clips output: {name!r}")
+
+
+_SFX_JOB = re.compile(r"sfx-([a-z0-9][a-z0-9-]*)-([0-9]+)\.wav|sfx-licences\.json")
+
+
+def _sfx_requested(inputs_zip) -> dict:
+    try:
+        with zipfile.ZipFile(inputs_zip) as z:
+            sfx = json.loads(z.read("job.json")).get("sfx")
+    except (OSError, KeyError, ValueError, zipfile.BadZipFile) as e:
+        raise ImportHeld(f"cannot read the built job.json: {e}") from None
+    if not isinstance(sfx, dict) or not sfx:
+        raise ImportHeld("the built job.json asks for no sounds")
+    return sfx
+
+
+def _sfx_check(present: dict, requested: dict) -> dict:
+    """Fail-closed licence gate of an sfx job: every sound has a record that eav.cue.licence_ok accepts (CC0, or
+    public domain by the author's own release), every record has its sound, and every sound is one the job asked for.
+    Returns {"review": [wav names whose title/description miss the query], "missing": [names with no sound]}."""
+    sounds = sorted(n for n in present if n != "sfx-licences.json")
+    for n in present:
+        if not _SFX_JOB.fullmatch(n):
+            raise ImportHeld(f"unexpected sfx output: {n!r} (only sfx-<name>-<n>.wav and sfx-licences.json)")
+    if "sfx-licences.json" not in present:
+        raise ImportHeld("sfx-licences.json is missing: no sound is imported without its licence record")
+    if not sounds:
+        raise ImportHeld("no sound was kept (nothing CC0 or author-released public domain matched); nothing imported")
+    try:
+        records = json.loads(present["sfx-licences.json"].read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise ImportHeld(f"cannot read sfx-licences.json: {e}") from None
+    if not isinstance(records, dict) or set(records) != set(sounds):
+        raise ImportHeld("sfx-licences.json must hold exactly one record per sound: sounds "
+                         f"{sounds}, records {sorted(records) if isinstance(records, dict) else records!r}")
+    review, found = [], set()
+    for n in sounds:
+        name = _SFX_JOB.fullmatch(n).group(1)
+        if name not in requested:
+            raise ImportHeld(f"{n} is a sound nobody asked for (the job's sounds: {', '.join(sorted(requested))})")
+        if cue.licence_ok(records[n]) is None:
+            lic = records[n].get("licence") if isinstance(records[n], dict) else records[n]
+            raise ImportHeld(f"{n} has no CC0 or author-released public-domain licence record (its record says "
+                             f"{lic!r}; \"Public domain\" alone is not enough without the author's release): refused")
+        found.add(name)
+        if not cue.sfx_matches_query(records[n], requested[name]):
+            review.append(n)
+    return {"review": review, "missing": sorted(set(requested) - found), "records": records}
+
+
+def _flat_name(kind: str, name: str) -> str:
+    """Where a flat kind's output lands in its folder: an sfx job's sfx-<name>-<n>.wav as <name>-<n>.wav and
+    sfx-licences.json as licences.json (the layout `cue --fx` reads: the licences.json beside the sounds)."""
+    return name[4:] if kind == "sfx" else name
+
+
+def _film_sub(name: str) -> str:
+    return _film_place(name)[0]
 
 
 def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path):
@@ -126,7 +215,7 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
     if not isinstance(outputs, dict) or not outputs:
         raise ImportHeld("manifest lists no outputs")
     for name, digest in outputs.items():
-        if not _NAME.fullmatch(name) or name in ("manifest.json", "inputs.zip") + BOOKKEEPING \
+        if not _NAME.fullmatch(name) or name in ("manifest.json", "inputs.zip", "exchange.json") + BOOKKEEPING \
                 or not isinstance(digest, str) or not _SHA.fullmatch(digest):
             raise ImportHeld(f"invalid manifest entry: {name!r}")
     present = {}
@@ -137,6 +226,7 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
             present[p.name] = p
     copy_zip = present.pop("inputs.zip", None)
     present.pop("manifest.json")
+    present.pop("exchange.json", None)  # R2 exchange capabilities in a Drive download: never imported
     if copy_zip is not None and sha256_file(copy_zip) != zip_sha:
         raise ImportHeld("inputs.zip in the download differs from the built inputs")
     if set(present) != set(outputs):
@@ -150,20 +240,39 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
     if not isinstance(model, dict) or not model:
         raise ImportHeld("manifest.json has no MODEL_INFO (model)")
     packages = manifest.get("packages")
-    if not isinstance(packages, dict) or not any(packages.values()):
+    if kind == "sfx":   # no Python package runs in the sound job (the WAV conversion is ffmpeg, in MODEL_INFO)
+        packages = packages if isinstance(packages, dict) else {}
+    elif not isinstance(packages, dict) or not any(packages.values()):
         raise ImportHeld("manifest.json records no resolved package versions (packages)")
+    film = kind == "film_clips"
+    if film:
+        for name in outputs:
+            _film_sub(name)
+    sfx_info = None
+    if kind == "sfx":
+        sfx_info = _sfx_check(present, _sfx_requested(job["inputs_zip"]))
     missing = [k for k in _job_keys(job["inputs_zip"], kind)
                if not any(Path(name).stem == k for name in outputs)]
+    if film:   # every depth-only still of the job needs its depth map (C1)
+        missing += [n for n in _depth_names(job["inputs_zip"])
+                    if n.rsplit(".", 1)[0] + ".depth.png" not in outputs]
     if missing:
         raise ImportHeld(f"outputs miss job item(s): {', '.join(missing)}")
     segments = _segment_seconds(job["inputs_zip"], manifest) if kind == "narration" else None
     staging = Path(tempfile.mkdtemp(dir=record.root, prefix=".import-"))
     try:
         for name in outputs:
-            shutil.copy2(present[name], staging / name)
+            sub_name, dest_name = _film_place(name) if film else (None, _flat_name(kind, name))
+            sub = staging / sub_name if film else staging
+            sub.mkdir(exist_ok=True)
+            shutil.copy2(present[name], sub / dest_name)
         for name, digest in outputs.items():  # re-verify the copies
-            if sha256_file(staging / name) != digest:
+            sub_name, dest_name = _film_place(name) if film else (None, _flat_name(kind, name))
+            if sha256_file((staging / sub_name if film else staging) / dest_name) != digest:
                 raise ImportHeld(f"copy sha256 mismatch: {name}")
+        if film:  # motion gate: <key>.motion.json and a contact sheet beside each take (a clear fail blocks film)
+            for clip in sorted((staging / "clips").glob("*.mp4")):
+                motiongate.gate_clip(clip)
         dest.parent.mkdir(parents=True, exist_ok=True)
         staging.rename(dest)
     except BaseException:
@@ -171,8 +280,29 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
         raise
     meta = {"job_id": job_id, "job_kind": kind, "model": model, "packages": packages,
             "input_zip_sha256": zip_sha}
-    artifacts = [record.add_artifact(kind, dest / name, meta) for name in sorted(outputs)]
+    def placed(name):
+        if not film:
+            return dest / _flat_name(kind, name)
+        sub, final = _film_place(name)
+        return dest / sub / final
+
+    def meta_of(name):
+        if sfx_info is None or name == "sfx-licences.json":
+            return meta
+        rec = sfx_records[name]   # the sound's own licence basis and review flag travel with the file
+        return {**meta, "licence": rec.get("licence"), "licence_basis": cue.licence_ok(rec),
+                "needs_review": name in sfx_info["review"]}
+
+    sfx_records = sfx_info["records"] if sfx_info is not None else {}
+    artifacts = [record.add_artifact("retouch_mask" if kind == "retouch" and name.endswith("--mask.png")
+                                     else kind, placed(name), meta_of(name))
+                 for name in sorted(outputs)]
+    if film:   # the motion gate's verdicts are recorded (hashed), so a deleted or edited one is noticed (I12)
+        for mj in sorted((dest / "clips").glob("*.motion.json")):
+            record.add_artifact("motion_gate", mj, {"job_id": job_id, "job_kind": kind, "clip": mj.name[:-12] + ".mp4"})
     detail = {"model": model, "packages": packages, "input_zip_sha256": zip_sha}
+    if sfx_info is not None:   # sounds whose title/description miss the query are imported but flagged for the owner
+        detail.update(sfx_review=sfx_info["review"], sfx_missing=sfx_info["missing"])
     if segments:  # multi-voice units: per-segment seconds for the truncation check (eav.qc)
         detail["segment_seconds"] = segments
     return artifacts, detail

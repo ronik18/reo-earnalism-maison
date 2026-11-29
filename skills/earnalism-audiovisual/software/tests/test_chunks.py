@@ -158,13 +158,14 @@ class ChunkCliTests(unittest.TestCase):
             self.assertEqual(job["chunk"], {"index": i, "of": 3, "group": group})
             self.assertEqual(json.loads((d / "build-manifest.json").read_text())["chunk"], job["chunk"])
             got += [x["key"] for x in job["items"]]
-            secs = budget.forecast_seconds({"kind": "stills", "steps": 4, "items": len(job["items"]),
-                                            "takes": 1, "decode_s": 240, "export_s": 60}, rates)
+            # each chunk's own forecast, with the stills gate's seconds for its own items (colab_jobs.GATE_*)
+            compute = colab_jobs._at_items({"kind": "stills", "steps": 4, "items": len(job["items"]), "takes": 1,
+                                            "decode_s": 240, "export_s": 60, "gate_s": 0}, len(job["items"]), rates)
+            secs = budget.forecast_seconds(compute, rates)
             self.assertLessEqual(secs, 3600)
             self.assertEqual(json.loads((d / "build-manifest.json").read_text())["deadline_seconds"],
                              int(secs))
-            total += budget.forecast({"kind": "stills", "steps": 4, "items": len(job["items"]),
-                                      "takes": 1, "decode_s": 240, "export_s": 60}, rates)
+            total += budget.forecast(compute, rates)
         self.assertEqual(got, keys)  # every item once, in order
         rows = self.ledger_rows()
         self.assertEqual(sorted(r["job_id"] for r in rows), [d.name for d in dirs])
@@ -276,9 +277,9 @@ class ChunkCliTests(unittest.TestCase):
         self.assertEqual(len(ledger), rows + 1)
         entry = next(r for r in ledger if r["job_id"] == new.name)
         self.assertEqual(entry["state"], "reserved")
-        self.assertAlmostEqual(entry["units"], budget.forecast(
-            {"kind": "stills", "steps": 4, "items": 10, "takes": 1, "decode_s": 240, "export_s": 60},
-            {"stills": STILLS}), places=9)
+        self.assertAlmostEqual(entry["units"], budget.forecast(colab_jobs._at_items(
+            {"kind": "stills", "steps": 4, "items": 10, "takes": 1, "decode_s": 240, "export_s": 60, "gate_s": 0},
+            10, {"stills": STILLS}), {"stills": STILLS}), places=9)
         self.assertIn(f"import {ids[0]}", cli.next_action(self.root))  # chunks 1 and 3 kept
         code, out = run("status", "--root", self.root)
         self.assertIn(f"{new.name} stills film-01 chunk 2/3 of {group}: waiting for Colab", out)
@@ -352,7 +353,7 @@ class ChunkCliTests(unittest.TestCase):
                 (self.root / "narration" / r1.name / f"{u['unit_key']}.wav").read_bytes()).hexdigest())
         Record.load(self.root).event("qc", "pass", {"failed": []})
         bundle = self.d / "bundle"
-        code, out = run("bundle-audio", "--root", self.root, "--out", bundle, "--dry")
+        code, out = run("bundle-audio", "--profile", "film", "--root", self.root, "--out", bundle, "--dry")
         self.assertEqual(code, 0, out)
         prov = json.loads((bundle / "timing.json").read_text())["provenance"]
         for unit in prov["units"].values():
@@ -446,7 +447,7 @@ class ChunkCliTests(unittest.TestCase):
         rec = Record.load(self.root)
         rec.event("qc", "pass", {"failed": []})
         bundle = self.d / "bundle"
-        code, out = run("bundle-audio", "--root", self.root, "--out", bundle, "--dry")
+        code, out = run("bundle-audio", "--profile", "film", "--root", self.root, "--out", bundle, "--dry")
         self.assertEqual(code, 0, out)
         prov = json.loads((bundle / "timing.json").read_text())["provenance"]
         self.assertEqual(prov["narration_job_id"], group)
@@ -474,10 +475,11 @@ class ChunkCliTests(unittest.TestCase):
     def test_a_retired_group_is_never_current_and_film_uses_the_newest_complete_job(self):
         """The live case: a narration group (chunk 1 imported, chunk 2 closed) was rebuilt as one
         job and imported; the group kept driving Next ("rebuild only that chunk"). Retired, it is
-        kept on record and never used; film, bundle-audio and preview say which job they used."""
+        kept on record and never used; film, bundle-audio and preview say which job they used. (The group id
+        carries no -rN: a -rN id names a fix and is refused without an earlier job of its base.)"""
         self.set_rates({**NARR, "s_per_step": 3000.0, "units_per_hour": 0.2}, STILLS)
         self.assertEqual(run("job", "narration", "--root", self.root, "--rates", self.rates,
-                             "--job-id", "narration-r3")[0], 0)
+                             "--job-id", "narration-third")[0], 0)
         chunks = self.jobs()
         self.assertGreaterEqual(len(chunks), 2)
         self.import_chunk(chunks[0], "narration")
@@ -486,8 +488,8 @@ class ChunkCliTests(unittest.TestCase):
             self.assertEqual(code, 0, out)
         self.set_rates(NARR, STILLS)
         self.assertEqual(run("job", "narration", "--root", self.root, "--rates", self.rates,
-                             "--job-id", "narration-r4")[0], 0)
-        self.import_chunk(self.root / "jobs" / "narration-r4", "narration")
+                             "--job-id", "narration-fourth")[0], 0)
+        self.import_chunk(self.root / "jobs" / "narration-fourth", "narration")
         spec, _ = self.stills_spec(5)
         self.assertEqual(run("job", "stills", "--root", self.root, "--rates", self.rates,
                              "--spec", spec, "--job-id", "stills-one")[0], 0)
@@ -496,24 +498,24 @@ class ChunkCliTests(unittest.TestCase):
         code, out = run("retire", chunks[0].name, "--root", self.root, "--reason", "rebuilt as r4")
         self.assertEqual(code, 2, out)
         self.assertIn("a group is retired as a whole", out)
-        self.assertIn("retire narration-r3", out)
+        self.assertIn("retire narration-third", out)
         events = len(Record.load(self.root).data["events"])
         ledger = self.ledger.read_bytes()
-        code, out = run("retire", "narration-r3", "--root", self.root, "--reason", "rebuilt as narration-r4")
+        code, out = run("retire", "narration-third", "--root", self.root, "--reason", "rebuilt as narration-fourth")
         self.assertEqual(code, 0, out)
         self.assertEqual(self.ledger.read_bytes(), ledger)  # kept on record: nothing settled again
         ev = Record.load(self.root).data["events"][events]
         self.assertEqual((ev["stage"], ev["result"], ev["detail"]["job_id"], ev["detail"]["jobs"]),
-                         ("job", "retired", "narration-r3", [d.name for d in chunks]))
+                         ("job", "retired", "narration-third", [d.name for d in chunks]))
         nxt = cli.next_action(self.root)
         self.assertNotIn("--replace-chunk", nxt)
         self.assertIn("film", nxt)
         code, out = run("status", "--root", self.root)
-        self.assertIn("group narration-r3 narration film-01", out)
+        self.assertIn("group narration-third narration film-01", out)
         self.assertIn("(retired: kept on record, never used as current)", out)
-        self.assertIn(f"{chunks[0].name} narration film-01 chunk 1/{len(chunks)} of narration-r3: "
+        self.assertIn(f"{chunks[0].name} narration film-01 chunk 1/{len(chunks)} of narration-third: "
                       "retired, never used as current (imported)", out)
-        code, out = run("retire", "narration-r3", "--root", self.root, "--reason", "again")
+        code, out = run("retire", "narration-third", "--root", self.root, "--reason", "again")
         self.assertEqual(code, 2, out)
         self.assertIn("already retired", out)
         code, out = run("job", "narration", "--root", self.root, "--rates", self.rates,
@@ -522,31 +524,31 @@ class ChunkCliTests(unittest.TestCase):
         self.assertIn("is retired", out)
         code, out = run(*self.film_args())
         self.assertEqual(code, 0, out)
-        self.assertIn("from narration job narration-r4 and stills job stills-one", out)
+        self.assertIn("from narration job narration-fourth and stills job stills-one", out)
         timing = json.loads((self.root / "film" / "film-01" / "timing.json").read_text())
-        self.assertEqual(timing["provenance"]["narration_job_id"], "narration-r4")
+        self.assertEqual(timing["provenance"]["narration_job_id"], "narration-fourth")
         Record.load(self.root).event("qc", "pass", {"failed": []})
         bundle = self.d / "bundle"
-        code, out = run("bundle-audio", "--root", self.root, "--out", bundle, "--dry")
+        code, out = run("bundle-audio", "--profile", "film", "--root", self.root, "--out", bundle, "--dry")
         self.assertEqual(code, 0, out)
-        self.assertIn("from narration job(s) narration-r4.", out)
+        self.assertIn("from narration job(s) narration-fourth.", out)
         # a bundle built from the retired group is refused by preview
         stale = self.d / "stale-bundle"
         stale.mkdir()
         (stale / "unit-001.mp3").write_bytes((bundle / "unit-001.mp3").read_bytes())
         prov = json.loads((bundle / "timing.json").read_text())
         for unit in prov["provenance"]["units"].values():
-            unit["narration_job_id"] = "narration-r3"
+            unit["narration_job_id"] = "narration-third"
         (stale / "timing.json").write_text(json.dumps(prov))
         code, out = run("preview", "--root", self.root, "--bundle", stale, "--out", self.d / "pv-stale")
         self.assertEqual(code, 2, out)
-        self.assertIn("built from narration job narration-r3, which is not the current narration "
-                      "(narration-r4", out)
+        self.assertIn("built from narration job narration-third, which is not the current narration "
+                      "(narration-fourth", out)
         self.assertFalse((self.d / "pv-stale").exists())
         code, out = run("preview", "--root", self.root, "--bundle", bundle, "--out", self.d / "pv")
         self.assertIn(code, (0, 5), out)
         if code == 0:
-            self.assertIn("from narration job narration-r4", out)
+            self.assertIn("from narration job narration-fourth", out)
 
     def test_retire_refuses_live_jobs_pending_rows_and_open_requests(self):
         self.assertEqual(run("job", "narration", "--root", self.root, "--rates", self.rates,
