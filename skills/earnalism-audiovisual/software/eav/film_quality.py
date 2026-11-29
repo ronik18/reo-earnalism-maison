@@ -73,12 +73,16 @@ FREEZE_MIN_S = 2.5      # frozen this long (freezedetect d)
 FRAME_ZERO_EVENTS = 3   # black (or freeze) loses all its points at this many events
 MERGE_GAP_S = 0.2       # events this close across analysis chunks are one event
 SOFT_RATIO = 0.35       # a still whose Laplacian variance is below this x the film's median is soft
+DARK_LUMA = 0.18        # a still darker than this (mean luminance 0-1) is a night shot: smooth, not soft;
+                        # it is left out of the soft check (and its median) and a low one is a `listen`
+                        # (orchestrator ruling: f01s019-2 of bicharak was a false positive)
 STILL_MAX_UPSCALE = 1.5  # a still enlarged more than this to cover the film frame is flagged (calibrated: the stills spec is 1344x768, 1.41x for 1080p)
 CROP_MAX_LOSS = 0.30    # a still losing more than this share of its area to the aspect crop
 STILL_ZERO_SHARE = 0.10  # still checks lose all their points at 10% of the stills flagged
-SPAN_MAX_S = 14.0       # a still on screen longer than this needs another keyframe
+SPAN_MAX_S = 20.0       # a still on screen longer than this needs another keyframe (orchestrator ruling:
+                        # the owner approved bicharak with stills of 13.6-19.3 s, median 16.2 s)
 SPAN_MIN_S = 2.5        # a still on screen shorter than this flickers past
-SCENE_STATIC_MAX_S = 20.0  # a scene with no still change for longer than this
+SCENE_STATIC_MAX_S = 26.0  # a scene with no still change for longer than this
 PACING_ZERO_SHARE = 0.20   # pacing checks lose all their points at 20% of stills (or scenes)
 DRIFT_RATIO = 3.0       # adjacent stills of a scene this many x the film's median Lab distance apart
 DRIFT_MIN_DE = 6.0      # and at least this far (mean Lab, delta E 1976): below it no viewer sees drift
@@ -258,8 +262,8 @@ def _lab_mean(img):
 
 
 def _still_stats(path, size):
-    """Size, upscale, crop loss, Laplacian variance at film resolution and mean Lab of one still,
-    framed exactly as film.assemble frames it (cover the film frame, centre crop)."""
+    """Size, upscale, crop loss, Laplacian variance and mean luminance (0-1) at film resolution and
+    mean Lab of one still, framed exactly as film.assemble frames it (cover the film frame, centre crop)."""
     import numpy as np
     from PIL import Image
     W, H = size
@@ -274,7 +278,7 @@ def _still_stats(path, size):
         lap = (a[:-2, 1:-1] + a[2:, 1:-1] + a[1:-1, :-2] + a[1:-1, 2:] - 4 * a[1:-1, 1:-1])
         lab = _lab_mean(im)
     return {"width": w, "height": h, "upscale": s, "crop_loss": 1 - (W * H) / (w * s * h * s),
-            "sharpness": float(lap.var()), "lab": lab}
+            "sharpness": float(lap.var()), "luma": float(a.mean()) / 255.0, "lab": lab}
 
 
 def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, narration_wav=None,
@@ -499,15 +503,22 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
             {"scenes": len(scenes), "flagged": static})
 
         stats = {c[1]: _still_stats(c[2], size) for c in clips}
-        med = statistics.median(s["sharpness"] for s in stats.values())
-        soft = up = crop = 0
+        lit = [s["sharpness"] for s in stats.values() if s["luma"] >= DARK_LUMA]
+        med = statistics.median(lit) if lit else 0.0  # dark night shots are smooth, not soft
+        soft = up = crop = dark = 0
         for sid, key, _, st, _ in clips:
             s = stats[key]
             if med > 0 and s["sharpness"] < SOFT_RATIO * med:
-                soft += 1
-                find("picture", st, f"still {key} is soft (Laplacian variance {s['sharpness']:.0f}, "
-                                    f"{s['sharpness'] / med:.2f} x the film median)",
-                     f"regenerate_still:{key}")
+                if s["luma"] < DARK_LUMA:  # not counted: the owner looks at it
+                    dark += 1
+                    find("picture", st, f"dark still {key} (mean luminance {s['luma']:.2f} < "
+                                        f"{DARK_LUMA}) is smooth ({s['sharpness'] / med:.2f} x the film "
+                                        "median): look whether it is soft or a night shot", "listen")
+                else:
+                    soft += 1
+                    find("picture", st, f"still {key} is soft (Laplacian variance {s['sharpness']:.0f}, "
+                                        f"{s['sharpness'] / med:.2f} x the film median)",
+                         f"regenerate_still:{key}")
             if s["upscale"] > STILL_MAX_UPSCALE:
                 up += 1
                 find("picture", st, f"still {key} ({s['width']}x{s['height']}) is enlarged "
@@ -517,7 +528,8 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
                 find("picture", st, f"still {key} loses {s['crop_loss']:.0%} of its area to the "
                                     f"{W}:{H} crop", f"regenerate_still:{key}")
         n = len(clips)
-        put("picture", "sharpness", _loss(soft / n, STILL_ZERO_SHARE), {"soft": soft, "median": round(med, 1)})
+        put("picture", "sharpness", _loss(soft / n, STILL_ZERO_SHARE),
+            {"soft": soft, "dark_smooth": dark, "median": round(med, 1)})
         put("picture", "resolution", _loss(up / n, STILL_ZERO_SHARE),
             {"upscaled": up, "max_upscale": round(max(s["upscale"] for s in stats.values()), 3)})
         put("picture", "crop", _loss(crop / n, STILL_ZERO_SHARE),

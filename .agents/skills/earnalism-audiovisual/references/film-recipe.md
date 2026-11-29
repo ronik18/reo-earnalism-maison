@@ -132,13 +132,36 @@ evenly over its checks; a check loses its points linearly from no failures to it
 |---|---|---|
 | sync (20) | each scene cut sits in a narration pause ≥ 120 ms within ±80 ms; each SRT cue within 100 ms of its timing.json unit (zero point: 10% off) | `retime` |
 | mix (20) | speech ≥ 10 dB over the music in voiced frames (per 1 s window; 10%); no level jump > 8 dB between adjacent 3 s windows away from a scene cut (5%); true peak ≤ −1 dBTP; integrated loudness of the film within ±1 LU of the delivery target (−16 LUFS for YouTube and the site, the toolkit's film master) | `remix` |
-| picture (25) | black frames ≥ 0.25 s and frozen video ≥ 2.5 s outside the END card (3 events); stills soft (< 0.35 × the film's median Laplacian variance), enlarged > 1.5× to cover the frame, or losing > 30% to the aspect crop (10% of stills) | `regenerate_still:<key>` / `rerender` |
-| pacing (15) | a still on screen > 14 s or < 2.5 s; a scene with no still change > 20 s (20%) | `regenerate_still:<scene>-<next k>` / `retime` |
+| picture (25) | black frames ≥ 0.25 s and frozen video ≥ 2.5 s outside the END card (3 events); stills soft (< 0.35 × the film's median Laplacian variance), enlarged > 1.5× to cover the frame, or losing > 30% to the aspect crop (10% of stills). A dark still (mean luminance < 0.18: a night shot, smooth rather than soft) is left out of the soft check and its median; a smooth one is a `listen` finding | `regenerate_still:<key>` / `rerender` / `listen` |
+| pacing (15) | a still on screen > 20 s or < 2.5 s; a scene with no still change > 26 s (20%). (Orchestrator ruling: the owner approved বিচারক with stills of 13.6–19.3 s, median 16.2 s) | `regenerate_still:<scene>-<next k>` / `retime` |
 | consistency (10) | adjacent stills of a scene > 3 × the film's median mean-Lab distance apart (and ≥ 6 ΔE): possible drift (30%) | `listen` |
 | delivery (10) | h264 yuv420p at 25 fps and the requested size, AAC 48 kHz; length = narration end + END card ± 0.5 s; moov before mdat (faststart) | `rerender` |
 
 A check whose input is missing (no narration, mix or SRT) earns no points, is listed under
-`unmeasured` and gets a `listen` finding: an unmeasured check is never full points. Fix the
-findings (one still, the mix, the timing), re-assemble and score again. The score is signal-level:
-it cannot see a still that contradicts the text or hear a wrong word, so the owner's review stays
-the approval. The approved বিচারক film-01 scored 86.0 (calibration, 28 Nov 2026).
+`unmeasured` and gets a `listen` finding: an unmeasured check is never full points. The score is
+signal-level: it cannot see a still that contradicts the text or hear a wrong word, so the owner's
+review stays the approval.
+
+**CLI.** `film` scores the film it just assembled and prints the score (advisory: the film
+stands). `film-score <film_id> --root <dir>` (`1`, `01` or `film-01`) scores the latest assembled
+cut again: it writes `quality/film-NN.json` (the result plus `film_sha256`), records the event
+`quality/film_scored` (score, categories, mp4 sha256, findings per fix) and prints the score, the
+categories and the findings grouped by fix; `Next:` names the fixes or the next step. Fix the
+findings (a stills job for each `regenerate_still:<key>`, remix, retime, rerender), run `film`
+again and it scores the new cut.
+
+**Gate.** `qc` (which hands the package to the owner's review) and `social` (the YouTube film
+description, the hand-off to posting) refuse while the latest film of any target has no film score
+(exit 2), a score of another cut (the mp4's sha256 differs: exit 2) or a score below 80 (exit 5).
+After the owner has reviewed the findings, `--accept-film-score <score>` (the exact current score,
+repeatable per film) lets that command through and is recorded as `quality/film_accepted`; a value
+that is not a below-gate film's current score is refused. `reel`, `bundle-audio` and `preview`
+ship no film (reels are their own clips; the bundle and preview are audio) and are not gated here.
+
+**বিচারক calibration.** The approved film-01 scored 86.0 at the first thresholds (14 s stills, no
+dark-still rule). Its masked-speech findings at 420–450, 533–570, 841–870 and 960–990 s were a
+mastering bug, not the score: `eav.mix._gain_for` indexed samples in float32, which stops
+advancing past 2²⁴ samples (~350 s at 48 kHz), so each 30 s chunk after that took the duck gain
+of its first sample (fixed: float64 index; `tests/test_mix.py` LongFilmDuckingTests). At the rulings
+above it scores 93.5 (pacing 15/15) and passes the gate; its shipped mix still carries the
+un-ducked spans until the film is re-mixed with the fixed `mix.py`.

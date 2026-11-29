@@ -127,6 +127,35 @@ class FilmQualityTests(unittest.TestCase):
         self.assertIn("regenerate_still:s2-1", self.fixes(res, "picture"), res["findings"])
         self.assertNotIn("regenerate_still:s1-1", self.fixes(res, "picture"))
 
+    def test_dark_smooth_still_is_a_listen_not_a_regenerate(self):
+        night = self.d / "night"
+        night.mkdir(exist_ok=True)
+        shutil.copy(self.stills / "s1-1.png", night / "s1-1.png")
+        rng = np.random.default_rng(3)  # a night shot: dark, large smooth areas
+        dark = np.clip(np.array((18, 20, 34), np.float32) + rng.normal(0, 2, (360, 640, 1)), 0, 255)
+        Image.fromarray(dark.astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)).save(night / "s2-1.png")
+        res = self.score(stills_dir=night)
+        pic = [f for f in res["findings"] if f["category"] == "picture"]
+        self.assertNotIn("regenerate_still:s2-1", [f["fix"] for f in pic], pic)
+        self.assertEqual([f["fix"] for f in pic if "dark still s2-1" in f["detail"]], ["listen"], pic)
+        self.assertEqual(res["checks"]["picture"]["sharpness"]["loss"], 0.0)
+        self.assertEqual(res["checks"]["picture"]["sharpness"]["value"]["dark_smooth"], 1)
+
+    def test_pacing_rulings_20_s_still_26_s_scene(self):
+        def timing(s2_span):  # one still per scene: s1 holds 19.5 s, s2 holds s2_span
+            return {"units": [{"unit_key": "s1-001", "start": 0.0, "end": 19.0},
+                              {"unit_key": "s2-001", "start": 19.5, "end": 19.5 + s2_span}]}
+        self.assertEqual((fq.SPAN_MAX_S, fq.SPAN_MIN_S, fq.SCENE_STATIC_MAX_S), (20.0, 2.5, 26.0))
+        ok = self.score(timing_json=timing(19.9), mix_wav=None, narration_wav=None, srt=None)
+        self.assertEqual([f for f in ok["findings"] if f["category"] == "pacing"], [])
+        self.assertEqual(ok["checks"]["pacing"]["still_span"]["loss"], 0.0)
+        long_ = self.score(timing_json=timing(21.0), mix_wav=None, narration_wav=None, srt=None)
+        self.assertEqual([f["fix"] for f in long_["findings"] if f["category"] == "pacing"],
+                         ["regenerate_still:s2-2"])
+        self.assertEqual(long_["checks"]["pacing"]["scene_change"]["value"]["flagged"], 0)
+        static = self.score(timing_json=timing(27.0), mix_wav=None, narration_wav=None, srt=None)
+        self.assertEqual(static["checks"]["pacing"]["scene_change"]["value"]["flagged"], 1)
+
     def test_stills_map_takes_the_keys_given(self):
         res = self.score(stills_dir={"s1-1": self.stills / "s1-1.png", "s2-1": self.stills / "s2-1.png"})
         self.assertGreaterEqual(res["score"], 95)
