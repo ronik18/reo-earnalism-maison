@@ -1,7 +1,7 @@
 # Modal route (a built job runs and is collected with no Colab step)
 
-Owner approval, 29 November 2026 (`docs/PENDING_VALIDATIONS.md`): Modal serverless GPU, pay per second, at a hard
-cap of **US$100 a month**, set as Modal's own workspace spending limit; Starter plan, no monthly fee. Nothing else is
+Owner approval, 29 November 2026 (`docs/PENDING_VALIDATIONS.md`): Modal serverless GPU, pay per second, approved **US$100**; capped at **US$42.50**, Modal's Starter limit (`modal_month_cap_usd` in rates.json), set as Modal's own
+workspace spending limit; Starter plan, no monthly fee. The cap is read from rates.json on every `job --via modal`, `modal-run`, `modal-status --rates` and `modal-reconcile --rates`; without a valid value (above 0, at most US$100) they refuse and nothing is submitted. Nothing else is
 newly authorized.
 
 Kinds: `narration`, `stills`, `music`, `retouch`, `edit`, `film_clips` (the notebook GPU kinds of the Colab
@@ -76,9 +76,9 @@ bill: (seconds + start overhead) / 3600 x (GPU rate + 4 cores x CPU rate + 48 Gi
   of that check, at `job` and at settle).
 - **Dollar forecast** = the estimate above over the watchdog seconds (the longer hard stop + 900 s) at the dearer GPU of
   the job (preferred or fallback).
-- **US$100 a month.** Before submitting, `modal-run` records the forecast on the job's open ledger entry
+- **US$42.50 a month (`modal_month_cap_usd`).** Before submitting, `modal-run` records the forecast on the job's open ledger entry
   (`"modal": {"month", "usd_forecast", "gpu_function", "watchdog_seconds"}`) under a ledger lock, refused (exit 3,
-  nothing submitted) when the month's recorded Modal spend plus the forecast would exceed US$100. Recorded spend =
+  nothing submitted) when the month's recorded Modal spend plus the forecast would exceed the cap. Recorded spend =
   the owner's latest bill recorded with `modal-reconcile` **plus** the `usd_estimate` of every Modal job settled after
   that bill's `recorded_at` **plus** the `usd_forecast` of every Modal job still open (submitted, not settled),
   whenever it was marked: a job in flight at reconcile time costs more after the snapshot. With no bill, every settled
@@ -117,7 +117,7 @@ python3 -m eav.cli modal-reconcile --root R --usd <US$ from Modal's usage page> 
 
 1. `modal-run` takes the job's lock, then checks, in order: not done (ledger and record), not on the Colab exchange,
    the endpoint and key variables, the open reservation (exit 4 naming the ledger it read), `inputs.zip` and the
-   notebook against the build manifest, the watchdog against the function timeout, then the US$100 cap. It submits
+   notebook against the build manifest, the watchdog against the function timeout, then the month cap (`modal_month_cap_usd`, US$42.50). It submits
    once and records `job/modal_submitted` (GPU function, dollar forecast, month, submit time, call id; never a URL or
    key).
 2. It polls every `--poll-seconds` (30) for `--wait-minutes` (default: the watchdog plus 15 minutes). Still
@@ -139,12 +139,12 @@ python3 -m eav.cli modal-reconcile --root R --usd <US$ from Modal's usage page> 
 6. A `film_clips` job cut short on Modal is closed: the Modal route has no `--resume` (its finished clips are not kept
    in a Drive folder); build a fix job for the clips left, or resume on Colab.
 
-Modal's own US$100 workspace limit is the hard stop on real spend; the estimates and `modal-reconcile` keep this side
+Modal's own US$42.50 workspace limit is the hard stop on real spend; the estimates and `modal-reconcile` keep this side
 from submitting a job the month cannot afford.
 
 ## Owner (one time)
 
-1. **In Modal** (modal.com, Starter plan): set the workspace spending limit to **US$100 a month**. Create two Secrets:
+1. **In Modal** (modal.com, Starter plan): set the workspace spending limit to **US$42.50 a month** (`modal_month_cap_usd`). Create two Secrets:
    `earnalism-av-endpoint` with `EAV_ENDPOINT_KEY` = a long random value you generate, and `earnalism-av-hf` with
    `HF_TOKEN` (a Hugging Face read token; any placeholder value if no job's model is gated). Create an API token (it
    shows a token id and a token secret).

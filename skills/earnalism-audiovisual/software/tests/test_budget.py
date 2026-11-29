@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from eav import cli
+from eav import budget, cli
 from eav.budget import BudgetExceeded, Ledger, cost_summary, title_cap, fit_reel_job, forecast, forecast_seconds
 
 # scene 14 entries copied from the live ledger; the forecast_units of the later jobs were added by hand (the live
@@ -194,6 +194,43 @@ def test_a_resume_reserved_in_a_later_month_is_booked_to_that_month(tmp_path):
     led.reserve("t", "2026-12", 1.0, "clips-b-resume-1", resume_of="clips-b")
     led.settle("clips-b", 2.5)                       # an overrun goes to the last session, inside the caps
     assert (led.spent(None, "2026-11"), led.spent(None, "2026-12")) == (3.0, 2.5)
+
+
+class ModalCapTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.ledger = Ledger(Path(tmp.name) / "ledger.json")
+        for j in "abc":
+            self.ledger.reserve("t", "2026-11", 1.0, j)
+
+    def test_modal_month_cap_reads_rates(self):
+        self.assertEqual(budget.modal_month_cap({"modal_month_cap_usd": 42.5}), 42.5)
+
+    def test_modal_month_cap_missing_refuses(self):
+        with self.assertRaisesRegex(ValueError, "modal_month_cap_usd"):
+            budget.modal_month_cap({})
+
+    def test_modal_month_cap_bad_values_refuse(self):
+        for bad in ("42.5", True, 0, -1, float("nan"), float("inf"), 100.01):
+            with self.assertRaisesRegex(ValueError, "modal_month_cap_usd", msg=repr(bad)):
+                budget.modal_month_cap({"modal_month_cap_usd": bad})
+        self.assertEqual(budget.modal_month_cap({"modal_month_cap_usd": 100.0}), 100.0)
+
+    def test_no_module_level_cap_constant(self):
+        self.assertFalse(hasattr(budget, "MODAL_MONTH_CAP_USD"))
+        self.assertEqual(budget.MODAL_APPROVED_CEILING_USD, 100.0)
+
+    def test_mark_modal_requires_cap(self):
+        with self.assertRaises(TypeError):
+            self.ledger.mark_modal("a", "2026-11", 1.0, {})
+
+    def test_mark_modal_enforces_the_given_cap(self):
+        self.ledger.mark_modal("a", "2026-11", 40.0, {}, cap=42.5)
+        self.ledger.mark_modal("b", "2026-11", 2.50, {}, cap=42.5)   # 42.50 is not above the cap
+        with self.assertRaisesRegex(BudgetExceeded, r"US\$42\.50 exceeded"):
+            self.ledger.mark_modal("c", "2026-11", 0.01, {}, cap=42.5)
+        self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 42.5)
 
 
 class CostSummaryTests(unittest.TestCase):

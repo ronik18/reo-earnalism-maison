@@ -31,6 +31,20 @@ def _files(root: Path) -> dict:
             if p.is_file() and "__pycache__" not in p.parts}
 
 
+class ModalCapDocsTests(unittest.TestCase):
+    def test_docs_name_the_configured_cap(self):
+        for rel in ("SKILL.md", "references/modal-route.md", "references/new-title-runbook.md"):
+            text = " ".join((CANONICAL / rel).read_text(encoding="utf-8").split())
+            self.assertIn("US$42.50", text, rel)
+            self.assertIn("modal_month_cap_usd", text, rel)
+            for old in ("refuses past US$100", "hard cap US$100", "US$100 a month)"):
+                self.assertNotIn(old, text, f"{rel}: {old}")
+
+    def test_no_module_level_cap_constant_in_the_code(self):
+        for p in (CANONICAL / "software" / "eav").glob("*.py"):
+            self.assertNotIn("MODAL_MONTH_CAP_USD", p.read_text(encoding="utf-8"), p.name)
+
+
 class SkillFileTests(unittest.TestCase):
     def setUp(self):
         self.text = (SKILL / "SKILL.md").read_text(encoding="utf-8")

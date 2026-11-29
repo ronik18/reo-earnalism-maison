@@ -19,14 +19,15 @@ from pathlib import Path
 
 TITLE_CAP = 60.0
 MONTH_CAP = 100.0
-# Modal (owner approval 29 Nov 2026, docs/PENDING_VALIDATIONS.md): US$100 per calendar month, also set as Modal's own
-# workspace spending limit. A ledger entry of a job submitted to Modal carries "modal": {month, usd_forecast, ...};
+# Modal (owner approval 29 Nov 2026, docs/PENDING_VALIDATIONS.md): up to US$100 per calendar month; the cap in force
+# is `modal_month_cap_usd` of rates.json (US$42.50, Modal's Starter plan limit), also set as Modal's own workspace
+# spending limit, and never above the approved US$100. A ledger entry of a job submitted to Modal carries "modal": {month, usd_forecast, ...};
 # settling it adds "usd_estimate" (container clock + start overhead + margin, never Modal's bill) beside the CU
 # "units". The owner's real monthly bill, recorded with `modal-reconcile`, lives in <ledger>.modal-bills.json; the cap
 # uses whichever is higher, the bill or the sum of the estimates.
 # Controller ruling, 29 Nov 2026: a Modal job's entry carries "route": "modal"; it counts against the title's
 # lifetime CU cap and cost-report, never against the 100 CU Colab month cap.
-MODAL_MONTH_CAP_USD = 100.0
+MODAL_APPROVED_CEILING_USD = 100.0   # what the owner approved; the configured cap may only be lower
 ROUTE_MODAL = "modal"
 _HELD = {}   # ledger lock depth per lock path in this process (Ledger.locked is re-entrant)
 
@@ -103,6 +104,18 @@ def cpu_rate(rates: dict) -> float:
         raise ValueError("rates.json has no units_per_hour_cpu (CU per hour of a Colab CPU runtime, from Colab's "
                          "resource panel or its published rates); a sfx job is never forecast without it")
     return v
+
+
+def modal_month_cap(rates: dict) -> float:
+    """US$ per calendar month Modal may cost: the top-level modal_month_cap_usd of rates.json, above 0 and at most the
+    approved US$100. Never defaulted: a missing or invalid value refuses."""
+    v = rates.get("modal_month_cap_usd") if isinstance(rates, dict) else None
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) \
+            or v <= 0 or v > MODAL_APPROVED_CEILING_USD:
+        raise ValueError("rates.json has no valid modal_month_cap_usd (the owner's Modal month cap in US$, above 0 and "
+                         "at most the approved US$100; Modal's Starter plan allows US$42.50); nothing is submitted "
+                         "to Modal without it")
+    return float(v)
 
 
 def units_per_hour(job: dict, rates: dict, gpu: str = None) -> float:
@@ -370,8 +383,8 @@ class Ledger:
         bill, every settled estimate plus every open forecast. An unreadable bills file raises."""
         return self._modal_month(self._load(), month)
 
-    def mark_modal(self, job_id: str, month: str, usd_forecast: float, detail: dict,
-                   cap: float = MODAL_MONTH_CAP_USD) -> None:
+    def mark_modal(self, job_id: str, month: str, usd_forecast: float, detail: dict, *,
+                   cap: float) -> None:
         """Before a job is submitted to Modal: record its dollar forecast on its open reservation, refused
         (BudgetExceeded, nothing saved) when the month's recorded Modal spend plus the forecast would pass `cap`.
         Marking a job already marked keeps the first mark (it is never counted twice)."""
@@ -385,7 +398,7 @@ class Ledger:
             if entry.get("modal"):
                 return
             if spent + usd_forecast > cap + 1e-9:
-                raise BudgetExceeded(f"Modal month cap US${cap:g} exceeded for {month}: US${spent:.2f} recorded + "
+                raise BudgetExceeded(f"Modal month cap US${cap:.2f} exceeded for {month}: US${spent:.2f} recorded + "
                                      f"US${usd_forecast:.2f} forecast for {job_id}")
             entry["modal"] = {**detail, "month": month, "usd_forecast": round(usd_forecast, 6), "marked_at": _utcnow()}
             self._save(entries)

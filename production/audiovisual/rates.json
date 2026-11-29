@@ -71,6 +71,8 @@
   },
   "units_per_hour_cpu": 0.07,
   "units_per_hour_cpu_source": "MEASURED by the owner, 29 Nov 2026: Colab's resources panel on a connected CPU-only runtime showed about 0.07 compute units per hour.",
+  "modal_month_cap_usd": 42.5,
+  "modal_month_cap_usd_source": "owner, 29 Nov 2026: approved US$100; Modal's Starter plan allows a workspace limit of at most US$42.50",
   "modal_usd_per_hour": {
     "L4": {"usd_per_hour": 0.80, "source": "modal.com/pricing per third-party summaries Nov 2026; confirm on modal.com"},
     "A100-40GB": {"usd_per_hour": 2.10, "source": "modal.com/pricing per third-party summaries Nov 2026; confirm on modal.com"},

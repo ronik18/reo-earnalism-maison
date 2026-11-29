@@ -11,7 +11,7 @@ animation where the text names an action, Earnalism Voice on Eleven v4, a cue an
 scene, captions) and **one or two Squint-grade story reels** (1080×1920,
 60 s or 120 s). Claude plans, assembles and checks; each GPU job runs in the existing Colab Pro account (the
 owner runs it) or, built with `--via modal`, on Modal through `modal-run` with no Colab step (owner approval
-29 Nov 2026, hard cap US$100 a month; [Modal route](references/modal-route.md)). No other spend.
+29 Nov 2026, approved US$100; capped at US$42.50, Modal's Starter limit (`modal_month_cap_usd` in rates.json); [Modal route](references/modal-route.md)). No other spend.
 
 **Core principle:** this skill *conducts*; it does not replace. Every stage is owned by
 an existing Earnalism skill, every gate is enforced by the `eav` CLI, and the CLI's
@@ -154,9 +154,9 @@ not checked is `unassessed`. `facegate <clip|still|folder>` runs the gate on any
   No paid generator or credit-spending connector (Kling, Suno, Runway, Adobe/Canva
   credits): not for "just one test" either. The one exception is ElevenLabs narration (the owner chose Eleven v4 on 26 Nov; the CLI imports it with the model id of the title's `voice.json`, and `eleven_v3`) within the plan's included credits (owner decision 24 Nov 2026,
   `references/earnalism-voice.md`).
-- **Modal.** The only paid compute (owner approval 29 Nov 2026, US$100 a month, also Modal's workspace limit).
+- **Modal.** The only paid compute (owner approval 29 Nov 2026, approved US$100; capped at US$42.50, Modal's Starter limit (`modal_month_cap_usd` in rates.json); also Modal's workspace limit).
   `job <kind> --via modal` builds and reserves as for Colab (title CU cap yes, Colab month cap no);
-  `modal-run <job> --root R --rates <rates.json>` refuses past US$100 of recorded Modal spend this month (the latest bill
+  `modal-run <job> --root R --rates <rates.json>` refuses past the `modal_month_cap_usd` of rates.json (US$42.50) of recorded Modal spend this month; a rates.json without it refuses (exit 2) before anything is sent (the latest bill
   recorded with `modal-reconcile`, plus jobs settled after it, plus every open forecast; an unreadable bills file
   stops submits), submits the job's own notebook and `inputs.zip` once
   over HTTPS (`Authorization: Bearer`, key injected by the egress proxy; an unconfirmed submit keeps its forecast and is

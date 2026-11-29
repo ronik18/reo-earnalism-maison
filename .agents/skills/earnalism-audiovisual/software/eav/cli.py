@@ -54,12 +54,12 @@
                          (builds as now, CU reserved; the job then runs on Modal, not Colab: references/modal-route.md)
   python3 -m eav.cli modal-run <job_id> --root <dir> --rates <rates.json> [--endpoint <https://...modal.run>]
                          [--poll-seconds 30] [--wait-minutes N]
-                         (one per job at a time; refuses past US$100 of Modal spend this month; submits inputs.zip and the notebook,
+                         (one per job at a time; refuses past modal_month_cap_usd of rates.json (US$42.50) of Modal spend this month; submits inputs.zip and the notebook,
                          polls, downloads outputs.tar and imports it; settles the CU and a US$ estimate;
                          rerun it to keep polling, it never resubmits)
   python3 -m eav.cli modal-status <job_id> --root <dir> [--rates <rates.json>] [--endpoint <url>]
-  python3 -m eav.cli modal-reconcile --root <dir> --usd <US$ Modal's usage page shows> --month YYYY-MM
-                         (records the real bill; the US$100 check uses it + later settled estimates + open forecasts)
+  python3 -m eav.cli modal-reconcile --root <dir> --usd <US$ Modal's usage page shows> --month YYYY-MM [--rates <rates.json>]
+                         (records the real bill; the month-cap check uses it + later settled estimates + open forecasts)
   python3 -m eav.cli supersede <job_id> --root <dir> --reason "<why it never ran>"
   python3 -m eav.cli close <job_id> --root <dir> --units <CU Colab shows> --reason "<what happened>"
                          [--usd <US$ modal-status shows>]   (--usd is required for a job submitted to Modal)
@@ -713,8 +713,7 @@ def _modal_action(rec, job) -> str:
                 f"forecast US${d.get('usd_forecast', 0):.2f}: it polls again and imports when Modal reports it "
                 f"finished; it never resubmits), or {PROG} modal-status {jid} {r}. {close} (references/modal-route.md)")
     return (f"{PROG} modal-run {jid} {r} --rates <rates.json> (with EAV_MODAL_URL and EAV_MODAL_KEY set: submits "
-            "inputs.zip and the job's notebook to Modal, polls and imports; refused past US$"
-            f"{budget.MODAL_MONTH_CAP_USD:g} of Modal spend this month). If it should not run: {PROG} supersede {jid} "
+            "inputs.zip and the job's notebook to Modal, polls and imports; refused past the Modal month cap in rates.json). If it should not run: {PROG} supersede {jid} "
             f'{r} --reason "<why it never ran>" (references/modal-route.md)')
 
 
@@ -1335,6 +1334,12 @@ def cmd_job(args):
     rates = _json(args.rates)
     if modal:
         try:
+            budget.modal_month_cap(rates)
+        except ValueError as e:
+            raise Stop(f"job not built: {e}. Nothing was reserved or written.",
+                       "Set modal_month_cap_usd in rates.json (the owner's Modal month cap, US$42.50 on the Starter "
+                       "plan), then rerun (references/modal-route.md)")
+        try:
             modal_route.usd_rates(rates)
         except modal_route.ModalError as e:
             raise Stop(f"job not built: {e}. Nothing was reserved or written.",
@@ -1419,6 +1424,7 @@ def cmd_job(args):
 
 def _modal_forecast_line(job_id, build, rates, ledger, month) -> str:
     usd = modal_route.usd_forecast(build, rates)
+    cap = budget.modal_month_cap(rates)
     try:
         spent = ledger.modal_spent(month)
     except ValueError as e:   # an unreadable bills file: the job is built, modal-run will refuse until it is fixed
@@ -1426,9 +1432,9 @@ def _modal_forecast_line(job_id, build, rates, ledger, month) -> str:
     gpu = modal_route.gpu_choice(build)
     line = (f"Modal forecast US${usd:.2f} for {job_id} on {gpu['preferred']}"
             + (f" (L4 fallback)" if gpu["fallback"] else "") + f"; US${spent:.2f} of the "
-            f"US${budget.MODAL_MONTH_CAP_USD:g} Modal month cap is recorded for {month}.")
-    if spent + usd > budget.MODAL_MONTH_CAP_USD:
-        line += (f" modal-run will refuse it this month (US${spent + usd:.2f} > US${budget.MODAL_MONTH_CAP_USD:g}): "
+            f"US${cap:.2f} Modal month cap is recorded for {month}.")
+    if spent + usd > cap + 1e-9:
+        line += (f" modal-run will refuse it this month (US${spent + usd:.2f} > US${cap:.2f}): "
                  "hold it for the owner, or supersede it.")
     return line
 
@@ -2177,15 +2183,15 @@ def _modal_poll(base, key, rec, jid) -> dict:
                    f"resubmits), or {PROG} modal-status {jid} --root {rec.root}")
 
 
-def _modal_submit(rec, ledger, job, build, base, key, usd, month) -> None:
+def _modal_submit(rec, ledger, job, build, base, key, usd, month, cap) -> None:
     """Record the job's dollar forecast on its reservation (within the month cap), then submit it once."""
     jid, choice = job["job_id"], modal_route.gpu_choice(build)
     detail = {"gpu_function": choice["function"], "watchdog_seconds": modal_route.watchdog_seconds(build)}
     try:
-        ledger.mark_modal(jid, month, usd, detail)
+        ledger.mark_modal(jid, month, usd, detail, cap=cap)
     except budget.BudgetExceeded as e:
         raise Stop(f"Budget exceeded: {e}. Nothing was submitted to Modal.",
-                   "Hold the job for the owner (the Modal cap is the owner's US$100 a month); never submit past it",
+                   f"Hold the job for the owner (the owner's Modal month cap is US${cap:.2f}); never submit past it",
                    code=3)
     body = modal_route.submission(jid, rec.data["title_slug"], job["kind"], job["inputs_zip"], job["notebook"], build)
     event = {"job_id": jid, **detail, "usd_forecast": round(usd, 4), "month": month,
@@ -2265,7 +2271,7 @@ def _modal_collect(rec, ledger, job, st, base, key, rates) -> None:
     print(f"Collected {job['kind']} job {jid} from Modal (sha256 {tar_sha}) and imported {len(arts)} verified file(s); "
           f"settled {units:.4g} CU and US${usd:.2f}, an {modal_route.USD_BASIS} ({usage['gpu']}, "
           f"{usage['seconds']:.0f} s in the container, {usage.get('cpu_cores', modal_route.CPU_CORES):g} CPU cores). "
-          f"Modal spend recorded for {_month()}: {spent} of US${budget.MODAL_MONTH_CAP_USD:g} (the latest bill "
+          f"Modal spend recorded for {_month()}: {spent} of US${budget.modal_month_cap(rates):.2f} (the latest bill "
           f"recorded with modal-reconcile, the estimates settled after it and every open forecast).")
 
 
@@ -2304,6 +2310,11 @@ def _modal_run_locked(args, rec):
                    '"<what happened>"')
     base, key = _modal_target(args)
     rates = _json(args.rates)
+    try:
+        cap = budget.modal_month_cap(rates)
+    except ValueError as e:
+        raise Stop(f"not submitted: {e}", "Set modal_month_cap_usd in rates.json (US$42.50 on Modal's Starter plan), "
+                   "then rerun")
     _require_reservation(ledger, jid, rec)
     build = _json(job["manifest"])
     if sha256_file(job["inputs_zip"]) != build.get("inputs_sha256") or \
@@ -2321,7 +2332,7 @@ def _modal_run_locked(args, rec):
                    f"--root {rec.root} ...")
     submitted = _exchange_events(rec, jid, "modal_submitted")
     if not submitted:
-        _modal_submit(rec, ledger, job, build, base, key, usd, _month())
+        _modal_submit(rec, ledger, job, build, base, key, usd, _month(), cap)
     elif not submitted[-1]["detail"].get("confirmed", True):   # a lost reply: ask Modal before anything else
         last = submitted[-1]["detail"]
         try:
@@ -2344,7 +2355,7 @@ def _modal_run_locked(args, rec):
                            "it is not resubmitted yet. Nothing was resubmitted.",
                            f"wait until {modal_route.UNCONFIRMED_WAIT_S} s have passed, then rerun {PROG} modal-run "
                            f"{jid} --root {rec.root} --rates <rates.json> --resubmit")
-            _modal_submit(rec, ledger, job, build, base, key, usd, last["month"])
+            _modal_submit(rec, ledger, job, build, base, key, usd, last["month"], cap)
     wait = args.wait_minutes * 60 if args.wait_minutes is not None else watchdog + 900
     until = time.monotonic() + wait
     while True:
@@ -2398,6 +2409,11 @@ def cmd_modal_status(args):
     if st.get("error"):
         line += f"; {st['error']}"
     print(line + ".")
+    try:
+        cap = f"US${budget.modal_month_cap(rates):.2f}" if rates else "(cap: modal_month_cap_usd of rates.json)"
+        print(f"Modal spend recorded for {_month()}: US${_ledger(rec, args).modal_spent(_month()):.2f} of {cap}.")
+    except ValueError as e:
+        print(f"Modal month cap not shown: {e}")
     if st.get("state") in modal_route.TERMINAL and st.get("state") != "finished" and not job["imported"] \
             and not _ended(job):
         print("It ended without outputs to import: " + _modal_close_hint(rec, job, usage, rates or {}))
@@ -2408,12 +2424,17 @@ def cmd_modal_reconcile(args):
     estimates of Modal jobs settled after it plus the forecasts of every open Modal job."""
     rec = _record(args.root)
     ledger = _ledger(rec, args)
+    rates = _json(args.rates) if args.rates else None
+    try:
+        cap = f"US${budget.modal_month_cap(rates):.2f}" if rates else "(cap: modal_month_cap_usd of rates.json)"
+    except ValueError as e:
+        raise Stop(f"nothing was recorded: {e}", "Fix modal_month_cap_usd in rates.json, or rerun without --rates")
     estimates = ledger.modal_spent(args.month)   # raises on an unreadable bills file, before anything is written
     ledger.record_modal_bill(args.month, args.usd, f"modal-reconcile from {rec.data['title_slug']}")
     rec.event("job", "modal_reconciled", {"month": args.month, "usd": round(args.usd, 6)})
     spent = ledger.modal_spent(args.month)
     print(f"Recorded the Modal bill for {args.month}: US${args.usd:.2f} (in {ledger.bills_path}). The cap now counts "
-          f"US${spent:.2f} of US${budget.MODAL_MONTH_CAP_USD:g} for {args.month} (this bill, the "
+          f"US${spent:.2f} of {cap} for {args.month} (this bill, the "
           "estimates of jobs settled after it and every open forecast)" + f"; before it the cap counted US${estimates:.2f}.")
 
 
@@ -5651,6 +5672,7 @@ def _parser():
     s = add("modal-reconcile", help="record the month's real Modal bill (the US$ Modal's usage page shows)")
     s.add_argument("--usd", type=float, required=True, help="the month's Modal bill so far, from Modal's usage page")
     s.add_argument("--month", required=True, help="YYYY-MM")
+    s.add_argument("--rates", help="rates.json, to show the month cap (modal_month_cap_usd)")
     s = add("modal-status", help="what Modal reports for a submitted job (read-only)")
     s.add_argument("job_id")
     s.add_argument("--rates", help="rates.json, to show the usage in US$ and CU")

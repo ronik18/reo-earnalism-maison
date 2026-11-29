@@ -1,7 +1,8 @@
 """Modal route: run a built notebook job on Modal without anyone opening Colab (references/modal-route.md).
 
-Owner approval 29 Nov 2026 (docs/PENDING_VALIDATIONS.md): Modal serverless GPU, pay per second, at a hard cap of
-US$100 per month, also set as Modal's own workspace spending limit.
+Owner approval 29 Nov 2026 (docs/PENDING_VALIDATIONS.md): Modal serverless GPU, pay per second:
+up to US$100 per month approved, capped at the modal_month_cap_usd of rates.json (US$42.50, Modal's Starter
+plan limit), which is also set as Modal's own workspace spending limit.
 
 The Modal Python SDK and CLI talk gRPC, which this environment's egress proxy cannot carry, so this side never
 imports them. eav/modal_app.py is deployed by the manual GitHub workflow .github/workflows/modal-deploy.yml and

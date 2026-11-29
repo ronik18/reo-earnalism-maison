@@ -1,8 +1,8 @@
 """Earnalism audiovisual Modal app: runs a built Colab notebook job on a Modal GPU (references/modal-route.md).
 
 Deployed only by the manual GitHub workflow .github/workflows/modal-deploy.yml (`modal deploy` of this file, with the
-repository secrets MODAL_TOKEN_ID and MODAL_TOKEN_SECRET). Owner approval 29 Nov 2026: US$100 per month, set as
-Modal's own workspace spending limit (docs/PENDING_VALIDATIONS.md).
+repository secrets MODAL_TOKEN_ID and MODAL_TOKEN_SECRET). Owner approval 29 Nov 2026: up to US$100 per month, capped at
+US$42.50 (modal_month_cap_usd of rates.json, Modal's Starter limit) and set as Modal's own workspace spending limit (docs/PENDING_VALIDATIONS.md).
 
 One web endpoint host, https://<workspace>--earnalism-av-api.modal.run:
 

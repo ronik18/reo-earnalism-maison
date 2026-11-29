@@ -30,7 +30,7 @@ MODAL_RATES = {"L4": {"usd_per_hour": 0.80, "source": SOURCE_NOTE},
                "cpu_core": {"usd_per_hour": 0.047, "source": SOURCE_NOTE},
                "memory_gib_hour": {"usd_per_hour": 0.012, "source": "ESTIMATE (conservative) test"},
                "start_overhead": {"seconds": 600, "source": "ESTIMATE (conservative) test"}}
-RATES_M = {**RATES, "modal_usd_per_hour": MODAL_RATES}
+RATES_M = {**RATES, "modal_usd_per_hour": MODAL_RATES, "modal_month_cap_usd": 42.5}
 
 
 def est(secs, gpu=0.80):
@@ -176,28 +176,28 @@ class LedgerModalTests(unittest.TestCase):
         self.ledger.reserve("t", "2026-11", 1.0, "b")
 
     def test_month_spend_counts_settled_dollars_and_open_forecasts(self):
-        self.ledger.mark_modal("a", "2026-11", 30.0, {"gpu": "L4"})
+        self.ledger.mark_modal("a", "2026-11", 30.0, {"gpu": "L4"}, cap=100.0)
         self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 30.0)
         self.ledger.settle("a", 0.5, modal={"usd_estimate": 12.5})
         self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 12.5)
         self.assertEqual(self.ledger.modal_spent("2026-12"), 0.0)
 
     def test_mark_refuses_past_the_month_cap_and_is_idempotent(self):
-        self.ledger.mark_modal("a", "2026-11", 90.0, {})
-        self.ledger.mark_modal("a", "2026-11", 90.0, {})          # the same job again: not counted twice
+        self.ledger.mark_modal("a", "2026-11", 90.0, {}, cap=100.0)
+        self.ledger.mark_modal("a", "2026-11", 90.0, {}, cap=100.0)        # the same job again: not counted twice
         self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 90.0)
         with self.assertRaisesRegex(budget.BudgetExceeded, "US\\$100"):
-            self.ledger.mark_modal("b", "2026-11", 10.01, {})
+            self.ledger.mark_modal("b", "2026-11", 10.01, {}, cap=100.0)
         self.ledger.unmark_modal("a")
         self.assertEqual(self.ledger.modal_spent("2026-11"), 0.0)
 
 
     def test_a_recorded_bill_above_the_estimates_is_what_the_cap_uses(self):
-        self.ledger.mark_modal("a", "2026-11", 30.0, {})
+        self.ledger.mark_modal("a", "2026-11", 30.0, {}, cap=100.0)
         self.ledger.record_modal_bill("2026-11", 80.0, "test")
         self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 110.0)   # a is still open: its forecast counts
         with self.assertRaises(budget.BudgetExceeded):
-            self.ledger.mark_modal("b", "2026-11", 25.0, {})
+            self.ledger.mark_modal("b", "2026-11", 25.0, {}, cap=100.0)
         self.ledger.record_modal_bill("2026-11", 10.0, "test")      # the latest bill, plus a still open
         self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 40.0)
 
@@ -208,12 +208,12 @@ class LedgerModalTests(unittest.TestCase):
         """N1/X1: a bill is a snapshot; open jobs count at their forecast and jobs settled after it at their estimate,
         on top of the bill, never max()ed away."""
         with self.at("2026-11-05T00:00:00+00:00"):
-            self.ledger.mark_modal("a", "2026-11", 40.0, {})
+            self.ledger.mark_modal("a", "2026-11", 40.0, {}, cap=100.0)
         with self.at("2026-11-10T00:00:00+00:00"):
             self.ledger.record_modal_bill("2026-11", 40.0, "test")
         self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 80.0)    # bill + a, still open
         with self.at("2026-11-12T00:00:00+00:00"):
-            self.ledger.mark_modal("b", "2026-11", 15.0, {})
+            self.ledger.mark_modal("b", "2026-11", 15.0, {}, cap=100.0)
         self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 95.0)    # 40 + a and b open, not max()
         with self.at("2026-11-13T00:00:00+00:00"):
             self.ledger.settle("a", 0.1, modal={"usd_estimate": 5.0})       # settled after the bill: its estimate
@@ -225,28 +225,28 @@ class LedgerModalTests(unittest.TestCase):
     def test_a_job_marked_before_the_bill_and_still_open_counts_at_its_forecast(self):
         """X1: the bill is a snapshot of usage so far; a job still running at reconcile time costs more after it."""
         with self.at("2026-11-10T00:00:00+00:00"):
-            self.ledger.mark_modal("a", "2026-11", 30.0, {})                # open, marked before the bill
+            self.ledger.mark_modal("a", "2026-11", 30.0, {}, cap=100.0)              # open, marked before the bill
         with self.at("2026-11-11T00:00:00+00:00"):
             self.ledger.record_modal_bill("2026-11", 50.0, "test")
         self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 80.0)    # bill + the open forecast
         with self.assertRaises(budget.BudgetExceeded):
-            self.ledger.mark_modal("b", "2026-11", 25.0, {})
+            self.ledger.mark_modal("b", "2026-11", 25.0, {}, cap=100.0)
         with self.at("2026-11-12T00:00:00+00:00"):
             self.ledger.settle("a", 0.1, modal={"usd_estimate": 20.0})      # settled after the bill: its estimate
         self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 70.0)    # once, never forecast and estimate
 
     def test_without_a_bill_settled_estimates_and_open_forecasts_count_once_each(self):
-        self.ledger.mark_modal("a", "2026-11", 30.0, {})
-        self.ledger.mark_modal("b", "2026-11", 10.0, {})
+        self.ledger.mark_modal("a", "2026-11", 30.0, {}, cap=100.0)
+        self.ledger.mark_modal("b", "2026-11", 10.0, {}, cap=100.0)
         self.ledger.settle("a", 0.1, modal={"usd_estimate": 12.0})
         self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 22.0)
 
     def test_a_job_already_marked_still_checks_the_bills_file(self):
         """X3: a rerun after a crash between mark and submit never skips the bills check."""
-        self.ledger.mark_modal("a", "2026-11", 1.0, {})
+        self.ledger.mark_modal("a", "2026-11", 1.0, {}, cap=100.0)
         self.ledger.bills_path.write_text("{broken", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "modal-bills"):
-            self.ledger.mark_modal("a", "2026-11", 1.0, {})
+            self.ledger.mark_modal("a", "2026-11", 1.0, {}, cap=100.0)
 
     def test_an_unreadable_bills_file_raises_and_is_never_overwritten(self):
         """N2: a missing file is no bill; a file that exists but cannot be read stops the check."""
@@ -255,7 +255,7 @@ class LedgerModalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "modal-bills"):
             self.ledger.modal_spent("2026-11")
         with self.assertRaisesRegex(ValueError, "modal-bills"):
-            self.ledger.mark_modal("a", "2026-11", 1.0, {})
+            self.ledger.mark_modal("a", "2026-11", 1.0, {}, cap=100.0)
         with self.assertRaisesRegex(ValueError, "modal-bills"):
             self.ledger.record_modal_bill("2026-11", 1.0, "test")
         self.assertEqual(self.ledger.bills_path.read_text(encoding="utf-8"), "{not json")
@@ -273,7 +273,7 @@ class LedgerModalTests(unittest.TestCase):
         with mock.patch.object(budget.Ledger, "locked", spy):
             self.ledger.reserve("t", "2026-11", 1.0, "c")
             self.ledger.settle("c", 0.5)
-            self.ledger.mark_modal("a", "2026-11", 1.0, {})
+            self.ledger.mark_modal("a", "2026-11", 1.0, {}, cap=100.0)
         self.assertEqual(len(taken), 3)
         with self.ledger.locked():                    # re-entrant in one process: no self-deadlock
             self.ledger.reserve("t", "2026-11", 1.0, "d")
@@ -291,7 +291,7 @@ class LedgerModalTests(unittest.TestCase):
             led.reserve("d", "2026-11", 1.0, "d1")
         with self.assertRaisesRegex(budget.BudgetExceeded, "title cap"):
             led.reserve("c", "2026-11", 30.0, "c2", route="modal")      # 70 > 60: the title cap still holds
-        led.mark_modal("c1", "2026-11", 1.0, {})
+        led.mark_modal("c1", "2026-11", 1.0, {}, cap=100.0)
         led.settle("c1", 45.0, modal={"usd_estimate": 1.0})              # over its reservation, not a Colab month
         self.assertEqual(budget.cost_summary(led._load(), "c")["settled_total_cu"], 45.0)
 
@@ -393,7 +393,7 @@ class ModalCliTests(unittest.TestCase):
         self.assertFalse((self.root / "jobs").exists() and any((self.root / "jobs").iterdir()))
 
     def test_job_via_modal_needs_the_modal_rate_table(self):
-        self.rates.write_text(json.dumps(RATES), encoding="utf-8")
+        self.rates.write_text(json.dumps({**RATES, "modal_month_cap_usd": 42.5}), encoding="utf-8")
         code, out = run("job", "narration", "--root", self.root, "--rates", self.rates,
                         "--job-id", self.job_id, "--via", "modal")
         self.assertEqual(code, 2, out)
@@ -444,10 +444,47 @@ class ModalCliTests(unittest.TestCase):
                                                                           "usd_estimate": 99.9}}])
         code, out = self.modal_run()
         self.assertEqual(code, 3, out)
-        self.assertIn("US$100", out)
+        self.assertIn("US$42.50", out)
         self.assertIn("Next:", out)
         self.assertEqual(self.fake.calls, [])
         self.assertNotIn("modal", self.entry())
+
+    def test_modal_run_refuses_without_cap_before_any_request(self):
+        self.build()
+        self.rates.write_text(json.dumps({k: v for k, v in RATES_M.items() if k != "modal_month_cap_usd"}),
+                              encoding="utf-8")
+        before = self.ledger_path().read_bytes()
+        code, out = self.modal_run()
+        self.assertEqual(code, 2, out)
+        self.assertIn("modal_month_cap_usd", out)
+        self.assertEqual(self.fake.calls, [])
+        self.assertEqual(self.ledger_path().read_bytes(), before)
+
+    def test_job_via_modal_refuses_without_cap_before_anything_is_built(self):
+        self.rates.write_text(json.dumps({k: v for k, v in RATES_M.items() if k != "modal_month_cap_usd"}),
+                              encoding="utf-8")
+        code, out = run("job", "narration", "--root", self.root, "--rates", self.rates,
+                        "--job-id", self.job_id, "--via", "modal")
+        self.assertEqual(code, 2, out)
+        self.assertIn("modal_month_cap_usd", out)
+        self.assertFalse(self.job_dir.exists())
+
+    def test_modal_run_refuses_past_42_50(self):
+        self.build()
+        self.edit_ledger(lambda es: es + [{"job_id": "other", "title": "x", "month": "2026-11", "units": 0,
+                                           "state": "reserved", "modal": {"month": modal_route.month_now(),
+                                                                          "usd_forecast": 40.0}}])
+        with mock.patch.object(modal_route, "usd_forecast", lambda b, r: 3.0):
+            code, out = self.modal_run()
+        self.assertEqual(code, 3, out)
+        self.assertIn("US$42.50", out)
+        self.assertEqual(self.fake.of("POST"), [])
+        self.assertNotIn("modal", self.entry())
+
+    def test_repo_rates_cap_is_42_5(self):
+        rates = json.loads((REPO / "production" / "audiovisual" / "rates.json").read_text(encoding="utf-8"))
+        self.assertEqual(rates["modal_month_cap_usd"], 42.5)
+        self.assertIn("Starter", rates["modal_month_cap_usd_source"])
 
     def test_modal_run_refuses_a_finished_job_before_any_request(self):
         self.build()
@@ -1006,7 +1043,7 @@ class DeployWorkflowTests(unittest.TestCase):
 class ModalDocsTests(unittest.TestCase):
     def test_modal_route_reference_says_what_the_code_does(self):
         text = " ".join((SKILL / "references" / "modal-route.md").read_text(encoding="utf-8").split())
-        for phrase in ("--via modal", "modal-run", "modal-status", "US$100", "MODAL_TOKEN_ID",
+        for phrase in ("--via modal", "modal-run", "modal-status", "US$42.50", "MODAL_TOKEN_ID",
                        "MODAL_TOKEN_SECRET", "*.modal.run", "workflow_dispatch", "EAV_MODAL_URL", "EAV_MODAL_KEY",
                        "secure credential form", "modal_usd_per_hour", "A100-40GB", "L4", "close", "--usd",
                        "-r1 means a fix", "HTTP/1.1", "gRPC", "inputs.zip", "outputs.tar", "manifest",
