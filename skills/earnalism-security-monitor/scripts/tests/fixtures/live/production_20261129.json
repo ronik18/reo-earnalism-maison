@@ -1,0 +1,988 @@
+{
+  "_note": "Recorded from production (https://theearnalism.com) on 2026-11-29 by the Task E2 live run (GET only, no credentials), redacted: cookie values, the R2 account id (replaced by 0123\u2026), request ids, NEL/report-to tokens, Cloudflare/Render trace headers and HTML bodies removed. The Render origin was unreachable through the session proxy, so it has no route; the TLS handshake went through a re-terminating proxy, so no certificate is recorded.",
+  "routes": {
+    "GET theearnalism.com /en/": {
+      "status": 200,
+      "headers": [
+        [
+          "content-type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "cache-control",
+          "private, no-store, max-age=0"
+        ],
+        [
+          "cdn-cache-control",
+          "no-store"
+        ],
+        [
+          "cf-cache-status",
+          "DYNAMIC"
+        ],
+        [
+          "content-language",
+          "en"
+        ],
+        [
+          "content-security-policy",
+          "default-src 'self'; img-src 'self' data: https://assets-maison.theearnalism.com; style-src 'self' https://assets-maison.theearnalism.com; script-src 'self' https://assets-maison.theearnalism.com https://embed.cloudflarestream.com; font-src 'self' https://assets-maison.theearnalism.com; connect-src 'self' https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://assets-maison.theearnalism.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; media-src 'self' blob: https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; frame-src https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        ],
+        [
+          "cross-origin-opener-policy",
+          "same-origin"
+        ],
+        [
+          "pragma",
+          "no-cache"
+        ],
+        [
+          "referrer-policy",
+          "strict-origin-when-cross-origin"
+        ],
+        [
+          "server",
+          "cloudflare"
+        ],
+        [
+          "strict-transport-security",
+          "max-age=31536000"
+        ],
+        [
+          "vary",
+          "Accept-Language, Authorization, Cookie"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "x-content-type-options",
+          "nosniff"
+        ],
+        [
+          "x-frame-options",
+          "DENY"
+        ],
+        [
+          "x-render-origin-server",
+          "gunicorn"
+        ]
+      ],
+      "body": "<!-- HTML body not kept (redacted); headers recorded -->"
+    },
+    "GET theearnalism.com /api/v1/catalog/collections": {
+      "status": 200,
+      "headers": [
+        [
+          "content-type",
+          "application/json"
+        ],
+        [
+          "cache-control",
+          "private, no-store"
+        ],
+        [
+          "cdn-cache-control",
+          "no-store"
+        ],
+        [
+          "cf-cache-status",
+          "DYNAMIC"
+        ],
+        [
+          "content-language",
+          "en"
+        ],
+        [
+          "content-security-policy",
+          "default-src 'self'; img-src 'self' data: https://assets-maison.theearnalism.com; style-src 'self' https://assets-maison.theearnalism.com; script-src 'self' https://assets-maison.theearnalism.com https://embed.cloudflarestream.com; font-src 'self' https://assets-maison.theearnalism.com; connect-src 'self' https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://assets-maison.theearnalism.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; media-src 'self' blob: https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; frame-src https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        ],
+        [
+          "cross-origin-opener-policy",
+          "same-origin"
+        ],
+        [
+          "pragma",
+          "no-cache"
+        ],
+        [
+          "referrer-policy",
+          "strict-origin-when-cross-origin"
+        ],
+        [
+          "server",
+          "cloudflare"
+        ],
+        [
+          "strict-transport-security",
+          "max-age=31536000"
+        ],
+        [
+          "vary",
+          "Accept-Language, Authorization, Cookie"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "x-content-type-options",
+          "nosniff"
+        ],
+        [
+          "x-frame-options",
+          "DENY"
+        ],
+        [
+          "x-render-origin-server",
+          "gunicorn"
+        ]
+      ],
+      "body": "{\"items\": [], \"next_cursor\": null, \"has_more\": false}"
+    },
+    "GET theearnalism.com /api/v1/content/manifests/00000000-0000-0000-0000-000000000000": {
+      "status": 401,
+      "headers": [
+        [
+          "content-type",
+          "application/problem+json"
+        ],
+        [
+          "cache-control",
+          "private, no-store"
+        ],
+        [
+          "cdn-cache-control",
+          "no-store"
+        ],
+        [
+          "content-language",
+          "en"
+        ],
+        [
+          "content-security-policy",
+          "default-src 'self'; img-src 'self' data: https://assets-maison.theearnalism.com; style-src 'self' https://assets-maison.theearnalism.com; script-src 'self' https://assets-maison.theearnalism.com https://embed.cloudflarestream.com; font-src 'self' https://assets-maison.theearnalism.com; connect-src 'self' https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://assets-maison.theearnalism.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; media-src 'self' blob: https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; frame-src https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        ],
+        [
+          "cross-origin-opener-policy",
+          "same-origin"
+        ],
+        [
+          "pragma",
+          "no-cache"
+        ],
+        [
+          "referrer-policy",
+          "strict-origin-when-cross-origin"
+        ],
+        [
+          "server",
+          "cloudflare"
+        ],
+        [
+          "strict-transport-security",
+          "max-age=31536000"
+        ],
+        [
+          "vary",
+          "Accept-Language, Authorization, Cookie"
+        ],
+        [
+          "x-content-type-options",
+          "nosniff"
+        ],
+        [
+          "x-frame-options",
+          "DENY"
+        ],
+        [
+          "x-render-origin-server",
+          "gunicorn"
+        ],
+        [
+          "cf-cache-status",
+          "DYNAMIC"
+        ]
+      ],
+      "body": "{\"type\": \"urn:maison:problem:authentication_required\", \"title\": \"Authentication required\", \"status\": 401, \"code\": \"authentication_required\", \"detail\": \"Sign in to continue.\", \"request_id\": \"REDACTED\", \"retryable\": false}"
+    },
+    "GET theearnalism.com /en/sign-in/": {
+      "status": 200,
+      "headers": [
+        [
+          "content-type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "cache-control",
+          "private, no-store, max-age=0"
+        ],
+        [
+          "cdn-cache-control",
+          "no-store"
+        ],
+        [
+          "cf-cache-status",
+          "DYNAMIC"
+        ],
+        [
+          "content-language",
+          "en"
+        ],
+        [
+          "content-security-policy",
+          "default-src 'self'; img-src 'self' data: https://assets-maison.theearnalism.com; style-src 'self' https://assets-maison.theearnalism.com; script-src 'self' https://assets-maison.theearnalism.com https://embed.cloudflarestream.com; font-src 'self' https://assets-maison.theearnalism.com; connect-src 'self' https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://assets-maison.theearnalism.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; media-src 'self' blob: https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; frame-src https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        ],
+        [
+          "cross-origin-opener-policy",
+          "same-origin"
+        ],
+        [
+          "pragma",
+          "no-cache"
+        ],
+        [
+          "referrer-policy",
+          "strict-origin-when-cross-origin"
+        ],
+        [
+          "server",
+          "cloudflare"
+        ],
+        [
+          "set-cookie",
+          "__Host-earnalism_csrf=REDACTED; expires=Sun, 28 Nov 2027 08:13:58 GMT; Max-Age=31449600; Path=/; SameSite=Lax; Secure"
+        ],
+        [
+          "strict-transport-security",
+          "max-age=31536000"
+        ],
+        [
+          "vary",
+          "Accept-Language, Authorization, Cookie"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "x-content-type-options",
+          "nosniff"
+        ],
+        [
+          "x-frame-options",
+          "DENY"
+        ],
+        [
+          "x-render-origin-server",
+          "gunicorn"
+        ]
+      ],
+      "body": "<!-- HTML body not kept (redacted); headers recorded -->"
+    },
+    "GET theearnalism.com /robots.txt": {
+      "status": 200,
+      "headers": [
+        [
+          "content-type",
+          "text/plain; charset=utf-8"
+        ],
+        [
+          "cache-control",
+          "private, no-store"
+        ],
+        [
+          "cdn-cache-control",
+          "no-store"
+        ],
+        [
+          "cf-cache-status",
+          "DYNAMIC"
+        ],
+        [
+          "content-language",
+          "en"
+        ],
+        [
+          "content-security-policy",
+          "default-src 'self'; img-src 'self' data: https://assets-maison.theearnalism.com; style-src 'self' https://assets-maison.theearnalism.com; script-src 'self' https://assets-maison.theearnalism.com https://embed.cloudflarestream.com; font-src 'self' https://assets-maison.theearnalism.com; connect-src 'self' https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://assets-maison.theearnalism.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; media-src 'self' blob: https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; frame-src https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        ],
+        [
+          "cross-origin-opener-policy",
+          "same-origin"
+        ],
+        [
+          "pragma",
+          "no-cache"
+        ],
+        [
+          "referrer-policy",
+          "strict-origin-when-cross-origin"
+        ],
+        [
+          "server",
+          "cloudflare"
+        ],
+        [
+          "strict-transport-security",
+          "max-age=31536000"
+        ],
+        [
+          "vary",
+          "Accept-Language, Authorization, Cookie"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "x-content-type-options",
+          "nosniff"
+        ],
+        [
+          "x-frame-options",
+          "DENY"
+        ],
+        [
+          "x-render-origin-server",
+          "gunicorn"
+        ]
+      ],
+      "body": "User-agent: *\nAllow: /\nAllow: /api/v1/content/covers/\nDisallow: /api/\nDisallow: /admin/\nDisallow: /en/staff/\n\nSitemap: https://theearnalism.com/sitemap.xml\n"
+    },
+    "GET theearnalism.com /sitemap.xml": {
+      "status": 200,
+      "headers": [
+        [
+          "content-type",
+          "application/xml; charset=utf-8"
+        ],
+        [
+          "cache-control",
+          "private, no-store"
+        ],
+        [
+          "cdn-cache-control",
+          "no-store"
+        ],
+        [
+          "cf-cache-status",
+          "DYNAMIC"
+        ],
+        [
+          "content-language",
+          "en"
+        ],
+        [
+          "content-security-policy",
+          "default-src 'self'; img-src 'self' data: https://assets-maison.theearnalism.com; style-src 'self' https://assets-maison.theearnalism.com; script-src 'self' https://assets-maison.theearnalism.com https://embed.cloudflarestream.com; font-src 'self' https://assets-maison.theearnalism.com; connect-src 'self' https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://assets-maison.theearnalism.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; media-src 'self' blob: https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; frame-src https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        ],
+        [
+          "cross-origin-opener-policy",
+          "same-origin"
+        ],
+        [
+          "pragma",
+          "no-cache"
+        ],
+        [
+          "referrer-policy",
+          "strict-origin-when-cross-origin"
+        ],
+        [
+          "server",
+          "cloudflare"
+        ],
+        [
+          "strict-transport-security",
+          "max-age=31536000"
+        ],
+        [
+          "vary",
+          "Accept-Language, Authorization, Cookie"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "x-content-type-options",
+          "nosniff"
+        ],
+        [
+          "x-frame-options",
+          "DENY"
+        ],
+        [
+          "x-render-origin-server",
+          "gunicorn"
+        ]
+      ],
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://theearnalism.com/en/</loc><lastmod>2026-11-28</lastmod></url><url><loc>https://theearnalism.com/en/explore/</loc><lastmod>2026-11-28</lastmod></url><url><loc>https://theearnalism.com/en/learn/</loc></url><url><loc>https://theearnalism.com/en/titles/2be3bc99-f143-4aa4-b080-ade26f7e381a/</loc><lastmod>2026-11-26</lastmod></url><url><loc>https://theearnalism.com/en/titles/439e8f15-d679-4137-a2c0-9af5e1eccc5f/</loc><lastmod>2026-11-26</lastmod></url><url><loc>https://theearnalism.com/en/titles/54f37caa-050b-47c3-95c2-3cbc214d6485/</loc><lastmod>2026-11-27</lastmod></url><url><loc>https://theearnalism.com/en/titles/55a3f5e3-f713-40b2-a873-942cd97bb1b7/</loc><lastmod>2026-11-23</lastmod></url><url><loc>https://theearnalism.com/en/titles/793553c3-b137-481d-9d27-8aa309a9373e/</loc><lastmod>2026-11-26</lastmod></url><url><loc>https://theearnalism.com/en/titles/7c832e44-2019-4415-9213-4170b41123a3/</loc><lastmod>2026-11-26</lastmod></url><url><loc>https://theearnalism.com/en/titles/82a2e6d1-e279-4179-85a0-d9d52361af05/</loc><lastmod>2026-11-26</lastmod></url><url><loc>https://theearnalism.com/en/titles/899f8c17-dd85-4b19-82a0-a03f4d8d40ff/</loc><lastmod>2026-11-26</lastmod></url><url><loc>https://theearnalism.com/en/titles/89d6ff7e-42c5-491c-8c05-0a08bc8827d6/</loc><lastmod>2026-11-26</lastmod></url><url><loc>https://theearnalism.com/en/titles/906f2df9-a6bf-4676-a8d5-dafe055a8b7b/</loc><lastmod>2026-11-26</lastmod></url><url><loc>https://theearnalism.com/en/titles/93565d7b-e24b-4775-a84e-99417f0e403e/</loc><lastmod>2026-11-26</lastmod></url><url><loc>https://theearnalism.com/en/titles/9481e1ad-dc15-4b8a-a81c-8752daebec61/</loc><lastmod>2026-11-28</lastmod></url><url><loc>https://theearnalism.com/en/titles/96b09e3c-11ee-41d0-bcfa-44c8a4549b73/</loc><lastmod>2026-11-26</lastmod></url><url><loc>https://theearnalism.com/en/titles/cf7ae583-f5ff-4f18-9852-27ce39e7f0c6/</loc><lastmod>2026-11-26</lastmod></url><url><loc>https://theearnalism.com/en/titles/e9734480-f2c3-4680-9619-78f6b5850d10/</loc><lastmod>2026-11-26</lastmod></url><url><loc>https://theearnalism.com/en/titles/f415e7a7-1a83-4f43-ac23-56bd605c5a2e/</loc><lastmod>2026-11-26</lastmod></url></urlset>"
+    },
+    "GET theearnalism.com /api/v1/content/mappings/00000000-0000-0000-0000-000000000000": {
+      "status": 401,
+      "headers": [
+        [
+          "content-type",
+          "application/problem+json"
+        ],
+        [
+          "cache-control",
+          "private, no-store"
+        ],
+        [
+          "cdn-cache-control",
+          "no-store"
+        ],
+        [
+          "content-language",
+          "en"
+        ],
+        [
+          "content-security-policy",
+          "default-src 'self'; img-src 'self' data: https://assets-maison.theearnalism.com; style-src 'self' https://assets-maison.theearnalism.com; script-src 'self' https://assets-maison.theearnalism.com https://embed.cloudflarestream.com; font-src 'self' https://assets-maison.theearnalism.com; connect-src 'self' https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://assets-maison.theearnalism.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; media-src 'self' blob: https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; frame-src https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        ],
+        [
+          "cross-origin-opener-policy",
+          "same-origin"
+        ],
+        [
+          "pragma",
+          "no-cache"
+        ],
+        [
+          "referrer-policy",
+          "strict-origin-when-cross-origin"
+        ],
+        [
+          "server",
+          "cloudflare"
+        ],
+        [
+          "strict-transport-security",
+          "max-age=31536000"
+        ],
+        [
+          "vary",
+          "Accept-Language, Authorization, Cookie"
+        ],
+        [
+          "x-content-type-options",
+          "nosniff"
+        ],
+        [
+          "x-frame-options",
+          "DENY"
+        ],
+        [
+          "x-render-origin-server",
+          "gunicorn"
+        ],
+        [
+          "cf-cache-status",
+          "DYNAMIC"
+        ]
+      ],
+      "body": "{\"type\": \"urn:maison:problem:authentication_required\", \"title\": \"Authentication required\", \"status\": 401, \"code\": \"authentication_required\", \"detail\": \"Sign in to continue.\", \"request_id\": \"REDACTED\", \"retryable\": false}"
+    },
+    "GET theearnalism.com /api/v1/media/grants": {
+      "status": 405,
+      "headers": [
+        [
+          "content-type",
+          "application/problem+json"
+        ],
+        [
+          "cache-control",
+          "private, no-store"
+        ],
+        [
+          "cdn-cache-control",
+          "no-store"
+        ],
+        [
+          "content-language",
+          "en"
+        ],
+        [
+          "content-security-policy",
+          "default-src 'self'; img-src 'self' data: https://assets-maison.theearnalism.com; style-src 'self' https://assets-maison.theearnalism.com; script-src 'self' https://assets-maison.theearnalism.com https://embed.cloudflarestream.com; font-src 'self' https://assets-maison.theearnalism.com; connect-src 'self' https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://assets-maison.theearnalism.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; media-src 'self' blob: https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; frame-src https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        ],
+        [
+          "cross-origin-opener-policy",
+          "same-origin"
+        ],
+        [
+          "pragma",
+          "no-cache"
+        ],
+        [
+          "referrer-policy",
+          "strict-origin-when-cross-origin"
+        ],
+        [
+          "server",
+          "cloudflare"
+        ],
+        [
+          "strict-transport-security",
+          "max-age=31536000"
+        ],
+        [
+          "vary",
+          "Accept-Language, Authorization, Cookie"
+        ],
+        [
+          "x-content-type-options",
+          "nosniff"
+        ],
+        [
+          "x-frame-options",
+          "DENY"
+        ],
+        [
+          "x-render-origin-server",
+          "gunicorn"
+        ],
+        [
+          "cf-cache-status",
+          "DYNAMIC"
+        ]
+      ],
+      "body": "{\"type\": \"urn:maison:problem:method_not_allowed\", \"title\": \"Method not allowed\", \"status\": 405, \"code\": \"method_not_allowed\", \"detail\": \"Method not allowed.\", \"request_id\": \"REDACTED\", \"retryable\": false}"
+    },
+    "GET theearnalism.com /api/v1/content/packages/grants": {
+      "status": 405,
+      "headers": [
+        [
+          "content-type",
+          "application/problem+json"
+        ],
+        [
+          "cache-control",
+          "private, no-store"
+        ],
+        [
+          "cdn-cache-control",
+          "no-store"
+        ],
+        [
+          "content-language",
+          "en"
+        ],
+        [
+          "content-security-policy",
+          "default-src 'self'; img-src 'self' data: https://assets-maison.theearnalism.com; style-src 'self' https://assets-maison.theearnalism.com; script-src 'self' https://assets-maison.theearnalism.com https://embed.cloudflarestream.com; font-src 'self' https://assets-maison.theearnalism.com; connect-src 'self' https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://assets-maison.theearnalism.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; media-src 'self' blob: https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; frame-src https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        ],
+        [
+          "cross-origin-opener-policy",
+          "same-origin"
+        ],
+        [
+          "pragma",
+          "no-cache"
+        ],
+        [
+          "referrer-policy",
+          "strict-origin-when-cross-origin"
+        ],
+        [
+          "server",
+          "cloudflare"
+        ],
+        [
+          "strict-transport-security",
+          "max-age=31536000"
+        ],
+        [
+          "vary",
+          "Accept-Language, Authorization, Cookie"
+        ],
+        [
+          "x-content-type-options",
+          "nosniff"
+        ],
+        [
+          "x-frame-options",
+          "DENY"
+        ],
+        [
+          "x-render-origin-server",
+          "gunicorn"
+        ],
+        [
+          "cf-cache-status",
+          "DYNAMIC"
+        ]
+      ],
+      "body": "{\"type\": \"urn:maison:problem:method_not_allowed\", \"title\": \"Method not allowed\", \"status\": 405, \"code\": \"method_not_allowed\", \"detail\": \"Method not allowed.\", \"request_id\": \"REDACTED\", \"retryable\": false}"
+    },
+    "GET theearnalism.com /api/v1/media/play/monitor-probe-invalid-token": {
+      "status": 404,
+      "headers": [
+        [
+          "content-type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "cache-control",
+          "private, no-store, max-age=0"
+        ],
+        [
+          "cdn-cache-control",
+          "no-store"
+        ],
+        [
+          "cf-cache-status",
+          "DYNAMIC"
+        ],
+        [
+          "content-language",
+          "en"
+        ],
+        [
+          "content-security-policy",
+          "default-src 'self'; img-src 'self' data: https://assets-maison.theearnalism.com; style-src 'self' https://assets-maison.theearnalism.com; script-src 'self' https://assets-maison.theearnalism.com https://embed.cloudflarestream.com; font-src 'self' https://assets-maison.theearnalism.com; connect-src 'self' https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://assets-maison.theearnalism.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; media-src 'self' blob: https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; frame-src https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        ],
+        [
+          "cross-origin-opener-policy",
+          "same-origin"
+        ],
+        [
+          "pragma",
+          "no-cache"
+        ],
+        [
+          "referrer-policy",
+          "strict-origin-when-cross-origin"
+        ],
+        [
+          "server",
+          "cloudflare"
+        ],
+        [
+          "strict-transport-security",
+          "max-age=31536000"
+        ],
+        [
+          "vary",
+          "Accept-Language, Authorization, Cookie"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "x-content-type-options",
+          "nosniff"
+        ],
+        [
+          "x-frame-options",
+          "DENY"
+        ],
+        [
+          "x-render-origin-server",
+          "gunicorn"
+        ]
+      ],
+      "body": "<!-- HTML body not kept (redacted); headers recorded -->"
+    },
+    "GET theearnalism.com /api/v1/media/keys/monitor-probe-invalid-token": {
+      "status": 404,
+      "headers": [
+        [
+          "content-type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "cache-control",
+          "private, no-store, max-age=0"
+        ],
+        [
+          "cdn-cache-control",
+          "no-store"
+        ],
+        [
+          "cf-cache-status",
+          "DYNAMIC"
+        ],
+        [
+          "content-language",
+          "en"
+        ],
+        [
+          "content-security-policy",
+          "default-src 'self'; img-src 'self' data: https://assets-maison.theearnalism.com; style-src 'self' https://assets-maison.theearnalism.com; script-src 'self' https://assets-maison.theearnalism.com https://embed.cloudflarestream.com; font-src 'self' https://assets-maison.theearnalism.com; connect-src 'self' https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://assets-maison.theearnalism.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; media-src 'self' blob: https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; frame-src https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        ],
+        [
+          "cross-origin-opener-policy",
+          "same-origin"
+        ],
+        [
+          "pragma",
+          "no-cache"
+        ],
+        [
+          "referrer-policy",
+          "strict-origin-when-cross-origin"
+        ],
+        [
+          "server",
+          "cloudflare"
+        ],
+        [
+          "strict-transport-security",
+          "max-age=31536000"
+        ],
+        [
+          "vary",
+          "Accept-Language, Authorization, Cookie"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "x-content-type-options",
+          "nosniff"
+        ],
+        [
+          "x-frame-options",
+          "DENY"
+        ],
+        [
+          "x-render-origin-server",
+          "gunicorn"
+        ]
+      ],
+      "body": "<!-- HTML body not kept (redacted); headers recorded -->"
+    },
+    "GET theearnalism.com /api/v1/media/segments/monitor-probe-invalid-token/0": {
+      "status": 404,
+      "headers": [
+        [
+          "content-type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "cache-control",
+          "private, no-store, max-age=0"
+        ],
+        [
+          "cdn-cache-control",
+          "no-store"
+        ],
+        [
+          "cf-cache-status",
+          "DYNAMIC"
+        ],
+        [
+          "content-language",
+          "en"
+        ],
+        [
+          "content-security-policy",
+          "default-src 'self'; img-src 'self' data: https://assets-maison.theearnalism.com; style-src 'self' https://assets-maison.theearnalism.com; script-src 'self' https://assets-maison.theearnalism.com https://embed.cloudflarestream.com; font-src 'self' https://assets-maison.theearnalism.com; connect-src 'self' https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://assets-maison.theearnalism.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; media-src 'self' blob: https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; frame-src https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        ],
+        [
+          "cross-origin-opener-policy",
+          "same-origin"
+        ],
+        [
+          "pragma",
+          "no-cache"
+        ],
+        [
+          "referrer-policy",
+          "strict-origin-when-cross-origin"
+        ],
+        [
+          "server",
+          "cloudflare"
+        ],
+        [
+          "strict-transport-security",
+          "max-age=31536000"
+        ],
+        [
+          "vary",
+          "Accept-Language, Authorization, Cookie"
+        ],
+        [
+          "vary",
+          "Accept-Encoding"
+        ],
+        [
+          "x-content-type-options",
+          "nosniff"
+        ],
+        [
+          "x-frame-options",
+          "DENY"
+        ],
+        [
+          "x-render-origin-server",
+          "gunicorn"
+        ]
+      ],
+      "body": "<!-- HTML body not kept (redacted); headers recorded -->"
+    },
+    "GET theearnalism.com /api/v1/content/local-assets/00000000-0000-0000-0000-000000000000": {
+      "status": 401,
+      "headers": [
+        [
+          "content-type",
+          "application/problem+json"
+        ],
+        [
+          "cache-control",
+          "private, no-store"
+        ],
+        [
+          "cdn-cache-control",
+          "no-store"
+        ],
+        [
+          "content-language",
+          "en"
+        ],
+        [
+          "content-security-policy",
+          "default-src 'self'; img-src 'self' data: https://assets-maison.theearnalism.com; style-src 'self' https://assets-maison.theearnalism.com; script-src 'self' https://assets-maison.theearnalism.com https://embed.cloudflarestream.com; font-src 'self' https://assets-maison.theearnalism.com; connect-src 'self' https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://assets-maison.theearnalism.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; media-src 'self' blob: https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; frame-src https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        ],
+        [
+          "cross-origin-opener-policy",
+          "same-origin"
+        ],
+        [
+          "pragma",
+          "no-cache"
+        ],
+        [
+          "referrer-policy",
+          "strict-origin-when-cross-origin"
+        ],
+        [
+          "server",
+          "cloudflare"
+        ],
+        [
+          "strict-transport-security",
+          "max-age=31536000"
+        ],
+        [
+          "vary",
+          "Accept-Language, Authorization, Cookie"
+        ],
+        [
+          "x-content-type-options",
+          "nosniff"
+        ],
+        [
+          "x-frame-options",
+          "DENY"
+        ],
+        [
+          "x-render-origin-server",
+          "gunicorn"
+        ],
+        [
+          "cf-cache-status",
+          "DYNAMIC"
+        ]
+      ],
+      "body": "{\"type\": \"urn:maison:problem:authentication_required\", \"title\": \"Authentication required\", \"status\": 401, \"code\": \"authentication_required\", \"detail\": \"Sign in to continue.\", \"request_id\": \"REDACTED\", \"retryable\": false}"
+    },
+    "GET theearnalism.com /api/v1/me/downloads": {
+      "status": 401,
+      "headers": [
+        [
+          "content-type",
+          "application/problem+json"
+        ],
+        [
+          "cache-control",
+          "private, no-store"
+        ],
+        [
+          "cdn-cache-control",
+          "no-store"
+        ],
+        [
+          "content-language",
+          "en"
+        ],
+        [
+          "content-security-policy",
+          "default-src 'self'; img-src 'self' data: https://assets-maison.theearnalism.com; style-src 'self' https://assets-maison.theearnalism.com; script-src 'self' https://assets-maison.theearnalism.com https://embed.cloudflarestream.com; font-src 'self' https://assets-maison.theearnalism.com; connect-src 'self' https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://assets-maison.theearnalism.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; media-src 'self' blob: https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; frame-src https://customer-b6m8ujn8e5dqvyho.cloudflarestream.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        ],
+        [
+          "cross-origin-opener-policy",
+          "same-origin"
+        ],
+        [
+          "pragma",
+          "no-cache"
+        ],
+        [
+          "referrer-policy",
+          "strict-origin-when-cross-origin"
+        ],
+        [
+          "server",
+          "cloudflare"
+        ],
+        [
+          "strict-transport-security",
+          "max-age=31536000"
+        ],
+        [
+          "vary",
+          "Accept-Language, Authorization, Cookie"
+        ],
+        [
+          "x-content-type-options",
+          "nosniff"
+        ],
+        [
+          "x-frame-options",
+          "DENY"
+        ],
+        [
+          "x-render-origin-server",
+          "gunicorn"
+        ],
+        [
+          "cf-cache-status",
+          "DYNAMIC"
+        ]
+      ],
+      "body": "{\"type\": \"urn:maison:problem:authentication_required\", \"title\": \"Authentication required\", \"status\": 401, \"code\": \"authentication_required\", \"detail\": \"Sign in to continue.\", \"request_id\": \"REDACTED\", \"retryable\": false}"
+    },
+    "GET 0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com /": {
+      "status": 400,
+      "headers": [
+        [
+          "content-type",
+          "application/xml"
+        ],
+        [
+          "content-length",
+          "113"
+        ],
+        [
+          "vary",
+          "Origin"
+        ],
+        [
+          "server",
+          "cloudflare"
+        ]
+      ],
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Error><Code>InvalidArgument</Code><Message>Authorization</Message></Error>"
+    }
+  },
+  "tls": {}
+}

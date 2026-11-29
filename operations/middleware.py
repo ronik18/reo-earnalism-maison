@@ -178,7 +178,7 @@ class OriginMiddleware:
             try:request.trusted_client_ip=str(ipaddress.ip_address(request.headers.get('CF-Connecting-IP','')))
             except ValueError:request.trusted_client_ip=None
         if (getattr(settings,'INDIA_FIRST_LAUNCH_ENABLED',False)
-            and request.path not in {'/api/v1/health/live','/api/v1/health/ready'}
+            and request.path not in {'/api/v1/health/live','/api/v1/health/ready','/api/v1/health/security'}
             and not re.fullmatch(r'/(en|bn)/(privacy|terms|contact)/',request.path)
             and request.territory not in settings.MAISON_SERVICE_TERRITORIES):
             # Availability is based on trusted edge location, never citizenship.

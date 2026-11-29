@@ -13826,6 +13826,146 @@
         }
       }
     },
+    "/health/security": {
+      "get": {
+        "operationId": "securitySummary",
+        "summary": "Read the operator-only security summary for the security monitor",
+        "tags": [
+          "Operations"
+        ],
+        "security": [
+          {
+            "healthProbe": []
+          }
+        ],
+        "description": "Operator/monitor endpoint (spec 2026-11-28 content protection and security monitor, section 7) authorized exactly like readiness: the X-Health-Probe secret, compared in constant time; private,no-store. Returns the app's effective security settings as booleans, modes, classes and counts only: no secret, URL, host, email, user id or key value. A value the app cannot measure is null. Not a readiness signal; exempt from the service-territory gate like readiness.",
+        "x-phase": "P0",
+        "x-cache-policy": "private_no_store",
+        "x-rate-limit": {
+          "policy": "health"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "description": "Opaque correlation UUID; safe to show support."
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "maxLength": 180
+                },
+                "description": "private,no-store unless endpoint explicitly public."
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": "Seconds until applicable window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecuritySummary"
+                },
+                "example": {
+                  "schema_version": 1,
+                  "commit": null,
+                  "static_release_id": null,
+                  "environment": "production",
+                  "debug": false,
+                  "features": {
+                    "audio": false,
+                    "video": false,
+                    "offline_text_audio": false,
+                    "video_download": false
+                  },
+                  "offline_storage": "none",
+                  "offline_licence_max_days": 1,
+                  "free_access": true,
+                  "razorpay": {
+                    "enabled": false,
+                    "mode": "test",
+                    "key_prefix_class": "unset"
+                  },
+                  "paddle": {
+                    "enabled": false,
+                    "environment": "sandbox"
+                  },
+                  "security_event_logging": true,
+                  "staff_mfa_required": true,
+                  "media_storage": "r2",
+                  "content_ledger": false,
+                  "runtime_role_is_owner": false,
+                  "runtime_role": {
+                    "superuser": false,
+                    "create_role": false,
+                    "create_database": false,
+                    "neon_superuser_member": false,
+                    "privileged_role_member": false,
+                    "database_owner": false,
+                    "database_create": false,
+                    "schema_create": false,
+                    "owns_schema": false,
+                    "owns_public_objects": false,
+                    "has_temp": false
+                  },
+                  "pending_migrations": 0,
+                  "staff": {
+                    "active": 2,
+                    "without_confirmed_mfa": 0
+                  },
+                  "last_24h": {
+                    "rate_limited": {
+                      "member_read": 0,
+                      "public_read": 3
+                    },
+                    "rate_limited_basis": "retained_windows",
+                    "content_holds_new": 0,
+                    "content_holds_active": 0,
+                    "webhook_signature_failures": null,
+                    "csp_reports": {},
+                    "security_alerts_pending": 0
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          }
+        }
+      }
+    },
     "/me/completion/{edition_id}/{format}": {
       "get": {
         "operationId": "getCompletion",
@@ -24722,6 +24862,303 @@
             "status": "ok",
             "request_id": "09000000-0000-4000-8000-000000000001"
           }
+        ]
+      },
+      "SecuritySummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Security monitor summary (no personal data, no secret values). See GET /health/security.",
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "commit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "static_release_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "local",
+              "test",
+              "production"
+            ]
+          },
+          "debug": {
+            "type": "boolean"
+          },
+          "features": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "audio",
+              "video",
+              "offline_text_audio",
+              "video_download"
+            ],
+            "properties": {
+              "audio": {
+                "type": "boolean"
+              },
+              "video": {
+                "type": "boolean"
+              },
+              "offline_text_audio": {
+                "type": "boolean"
+              },
+              "video_download": {
+                "type": "boolean"
+              }
+            }
+          },
+          "offline_storage": {
+            "type": "string",
+            "enum": [
+              "none",
+              "plain",
+              "encrypted_account_bound"
+            ],
+            "description": "How offline copies are kept on the device: 'none' while offline is off; 'plain' until Task A6; 'encrypted_account_bound' only once A6 ships."
+          },
+          "offline_licence_max_days": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "free_access": {
+            "type": "boolean"
+          },
+          "razorpay": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "enabled",
+              "mode",
+              "key_prefix_class"
+            ],
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "test",
+                  "live"
+                ]
+              },
+              "key_prefix_class": {
+                "type": "string",
+                "enum": [
+                  "test",
+                  "live",
+                  "unset",
+                  "other"
+                ],
+                "description": "Class of the key id prefix; the key is never returned."
+              }
+            }
+          },
+          "paddle": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "enabled",
+              "environment"
+            ],
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "environment": {
+                "type": "string",
+                "enum": [
+                  "sandbox",
+                  "live"
+                ]
+              }
+            }
+          },
+          "security_event_logging": {
+            "type": "boolean"
+          },
+          "staff_mfa_required": {
+            "type": "boolean"
+          },
+          "media_storage": {
+            "type": "string",
+            "enum": [
+              "local",
+              "r2"
+            ]
+          },
+          "content_ledger": {
+            "type": "boolean"
+          },
+          "runtime_role_is_owner": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "As readiness: owner-level database access by the app role (any OWNER flag); null when unknown."
+          },
+          "runtime_role": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "superuser": {
+                "type": "boolean"
+              },
+              "create_role": {
+                "type": "boolean"
+              },
+              "create_database": {
+                "type": "boolean"
+              },
+              "neon_superuser_member": {
+                "type": "boolean"
+              },
+              "privileged_role_member": {
+                "type": "boolean"
+              },
+              "database_owner": {
+                "type": "boolean"
+              },
+              "database_create": {
+                "type": "boolean"
+              },
+              "schema_create": {
+                "type": "boolean"
+              },
+              "owns_schema": {
+                "type": "boolean"
+              },
+              "owns_public_objects": {
+                "type": "boolean"
+              },
+              "has_temp": {
+                "type": "boolean"
+              }
+            },
+            "description": "The owner-level facts behind runtime_role_is_owner (operations/runtime_role.py); null when unknown."
+          },
+          "pending_migrations": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "staff": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "active",
+              "without_confirmed_mfa"
+            ],
+            "properties": {
+              "active": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "without_confirmed_mfa": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "last_24h": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "rate_limited": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "rate_limited_basis": {
+                "type": "string",
+                "enum": [
+                  "retained_windows"
+                ],
+                "description": "Over-limit windows among rate buckets not yet cleaned up: a lower bound."
+              },
+              "content_holds_new": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "content_holds_active": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "webhook_signature_failures": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "csp_reports": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "security_alerts_pending": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "required": [
+          "schema_version",
+          "commit",
+          "static_release_id",
+          "environment",
+          "debug",
+          "features",
+          "offline_storage",
+          "offline_licence_max_days",
+          "free_access",
+          "razorpay",
+          "paddle",
+          "security_event_logging",
+          "staff_mfa_required",
+          "media_storage",
+          "content_ledger",
+          "runtime_role_is_owner",
+          "runtime_role",
+          "pending_migrations",
+          "staff",
+          "last_24h"
         ]
       },
       "ProgressSyncOperation": {

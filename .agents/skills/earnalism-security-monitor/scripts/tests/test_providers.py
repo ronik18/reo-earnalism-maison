@@ -251,7 +251,7 @@ class NeonTests(unittest.TestCase):
 
     def test_neon_superuser_attributes_fail(self):
         # S30: a console-created role may be a neon_superuser member; that and the role attributes fail.
-        for attr in ("superuser", "createrole", "createdb", "neon_superuser_member"):
+        for attr in providers.RUNTIME_ROLE_FLAGS:
             routes = self.routes()
             body(routes, "theearnalism.com /api/v1/health/security")["runtime_role"] = {attr: True}
             out, _ = run("neon.roles", routes)
@@ -436,10 +436,23 @@ class PaymentTests(unittest.TestCase):
         self.assertEqual(out["status"], "pass", out)
         routes = load("summary")
         body(routes, "theearnalism.com /api/v1/health/security")["razorpay"] = {"enabled": True, "mode": "live",
-                                                                                "key_prefix": "rzp_live_"}
+                                                                                "key_prefix_class": "live"}
         out, _ = run("pay.razorpay", routes)
         self.assertEqual(out["status"], "fail")
         self.assertIn("mode is live", out["summary"])
+
+    def test_razorpay_key_prefix_class(self):
+        # E2: the class of the key id prefix only; a live key while not live-approved fails, unset passes when off.
+        for klass, status in (("test", "pass"), ("unset", "pass"), ("live", "fail"), ("other", "fail")):
+            routes = load("summary")
+            body(routes, "theearnalism.com /api/v1/health/security")["razorpay"]["key_prefix_class"] = klass
+            self.assertEqual(run("pay.razorpay", routes)[0]["status"], status, klass)
+        routes = load("summary")
+        del body(routes, "theearnalism.com /api/v1/health/security")["razorpay"]["key_prefix_class"]
+        self.assertEqual(run("pay.razorpay", routes)[0]["status"], "fail")
+        routes = load("summary")
+        body(routes, "theearnalism.com /api/v1/health/security")["razorpay"].update(enabled=True, key_prefix_class="unset")
+        self.assertEqual(run("pay.razorpay", routes)[0]["status"], "fail")
 
     def test_wrong_probe_secret_is_error_not_pass(self):
         routes = {"theearnalism.com /api/v1/health/security": {"status": 401, "body": {"code": "unauthorized"}}}

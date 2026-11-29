@@ -122,7 +122,7 @@ Publication is Draft → Ready → Live, with retirement/withdrawal explicit. Ea
 
 Direct upload intents validate staff scope, asset type/MIME/size/hash and edition revision. Authorize R2 PUT or managed Stream TUS; never accept arbitrary client object keys. UploadComplete does not declare the asset ready: inspect stored bytes/hash/MIME and provider processing, leaving processing/failed honestly. CreateUploadIntent returns an initial asset version/ETag; GetAssetState supports bounded polling and subsequent If-Match. Rights/source documents remain staff-private.
 
-`/health/live` is minimal process liveness and is the native Render health-check route/origin-secret exception. It does not query the DB or expose versions/configuration. `/health/ready` is an optional operator/synthetic database/migration probe with a separate header secret; do not assume Render native health checks can supply it. No new monitoring service is required. 503 readiness is a signal, not authority to declare a payment failed.
+`/health/live` is minimal process liveness and is the native Render health-check route/origin-secret exception. It does not query the DB or expose versions/configuration. `/health/ready` is an optional operator/synthetic database/migration probe with a separate header secret; do not assume Render native health checks can supply it. No new monitoring service is required. 503 readiness is a signal, not authority to declare a payment failed. `/health/security` is the security monitor's summary behind the same probe-header secret (constant time, `private, no-store`): booleans, modes, classes and counts only, never a secret, URL, email or user id.
 
 ## Privacy and legacy obligations
 
@@ -285,6 +285,7 @@ All paths below have the `/api/v1` prefix. The OpenAPI file contains exact statu
 | reconcileOrder | POST | `/staff/orders/{order_id}/reconcile` | P0 |
 | liveness | GET | `/health/live` | P0 |
 | readiness | GET | `/health/ready` | P0 |
+| securitySummary | GET | `/health/security` | P0 |
 
 
 ## Contract verification and limits

@@ -16,7 +16,7 @@ What the monitor session must reach and the read-only credentials it uses (spec 
 
 ## Rules
 
-- **GET only.** HTTP checks use GET or HEAD with redirects off, an 8 s timeout and a 1 MiB response cap. The single allowed POST is the `ratelimit.respond` sign-in probe to `/api/v1/auth/login` with the reserved monitor identity. Provider clients send GET only to a fixed path allowlist per host; any other request raises before it is sent (stop condition "provider write attempted").
+- **GET only.** HTTP checks use GET or HEAD with redirects off, an 8 s timeout and a 1 MiB response cap. The single allowed POST is the `ratelimit.respond` sign-in probe to `/api/v1/auth/login` with the reserved monitor identity `security-monitor-probe@earnalism.invalid` (no account can hold an `.invalid` address) and a fixed non-password. Provider clients send GET only to a fixed path allowlist per host; any other request raises before it is sent (stop condition "provider write attempted").
 - **Probe region.** The probe's country must be a service territory. If the home page answers 403 `service_region_unavailable`, every live check is `not_run` with `probe_region_unavailable` (stop condition "probe region unavailable"); the monitor does not try another route.
 - **No new paid resources.** Every credential above is free and read-only. A credential that can write, read secrets or read R2 objects is refused: report it to the owner instead of using it.
 - **Environment.** The scheduled session's network allows exactly the hosts above (package registries are allowed by default). Adding a host is Root's environment change with the owner's approval.
