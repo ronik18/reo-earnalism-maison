@@ -1,3 +1,39 @@
+# বিচারক scene 14 v14 (29 Nov 2026: shot 11 is the mother matched to shot 7, with the fallen brass pot in frame)
+
+Operator run, `eav` commands only, from a clean worktree of `56d1075` (scratchpad `wt-v14`) against `R` = `V/root`. Spent: 1.54 CU
+(stills-f01s014-fix-r4 on an L4, settled on the real ledger; balance 399.93 → 398.39). The source transcript, every other still,
+take and touch-up, the logo file (`951d21e8…`, overlaid by eav, no pixel edited) and the END (`443be73b…`) are unchanged. No
+signed URL or `exchange.json` is in any tracked file.
+
+**Status: BUILT, `qc` passes every gate (faces included) with no override.**
+- Outputs: `B/pilot/v14/scene14-v14.mp4` (`34b377cc…`) and `B/pilot/v14/scene14-v14.burned.mp4` (`eb29a6df…`), gitignored byte
+  copies of `R/film/film-01/film-01-f01s014{,.burned}.mp4`. 66.583 s, −16.0 LUFS, −3.8 dBTP; disclosure in `comment`.
+
+## What changed from v13 (owner, 29 Nov: "c2, paint out the second pot, then send v14")
+
+1. **Stills:** `stills-f01s014-fix-r4` (3 candidates; c2 passed its gate: eyes 2, hands not detached, anchor similarity 0.6692,
+   no anachronisms; c1 and c3 failed on detached hands). Owner picked **c2**: small gold stud earrings, ivory blouse with red
+   trim, round face, hand to her mouth beside the empty cot, a brass pot fallen on its side at her feet.
+2. **Touch-up:** `touchup-f01s014-11-onepot` (0 CU, output `d48655b0…`): the second, upright pot painted out with the new
+   deterministic `bridge` op (wall band and floor line carried across along their slopes from the box's side columns, commit
+   `42751ce`), a clone for the floor stripes and a fill inside the fallen pot's handle loop. The fallen pot is untouched.
+   `facegate --expect-face --fresh`: pass. Picked as `f01s014-11`; `picks/gate-overrides.json` holds the owner reason.
+3. **Plan:** shot 11's subject names the new still and touch-up; `approval_record.owner_decisions_29_nov_2026_onepot`
+   records the decision. A first v14 render (0.12 push, pan_y 60, top captions) pushed the pot out of frame and set the
+   captions on her head, so it was not sent; the shot is now a gentler centred push (zoom 0.06, no pan) with **bottom
+   captions**. `plan-shots`: R1–R3 pass; re-approved.
+
+## Checks
+
+- Against v13 (burned): decoded audio md5 identical (`5d496b3e…`); every frame identical except 48.75–52.88 s (shot 11).
+- Shot 11 frames at 49.2, 51.0 and 52.7 s: the fallen pot stays in frame to the end; captions sit below her face.
+- `qc`: result `pass`, `failed` empty. Face NOT JUDGED (no face found): shots 1, 2, 3, 9, as in v13.
+
+**Verdict:** only shot 11 changed; the mother now matches shot 7 and the pot crash has a pot on screen. Listening and the
+owner's review remain with the owner.
+
+---
+
 # বিচারক scene 14 v13 (29 Nov 2026: the neighbours' murmur is a real CC0 crowd recording)
 
 Operator run, `eav` commands only. The code ran from a clean worktree of HEAD `fbdf109` (scratchpad `wt-v13`) against the
