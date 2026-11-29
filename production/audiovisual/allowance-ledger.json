@@ -1247,14 +1247,16 @@
     "title": "apad",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "439e8f15-d679-4137-a2c0-9af5e1eccc5f",
     "root": "apad",
     "reserved_units": 0.6930973333333333,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-28T18:39:58+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.377373,
+    "cu_equivalent": 3.77
   },
   {
     "job_id": "narration-90d5e987-u1",
