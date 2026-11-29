@@ -282,8 +282,18 @@ def check_evidence_identity(doc, slug, live):
     if doc.get("source_content_sha256") != live.content_sha256:
         raise CommandError("Clearance evidence names a different live text hash.")
     # Must cover every active region; it may predate a region's deferral (BR, MY, ID on 29 Nov 2026).
-    if not isinstance(doc.get("territories"), list) or not set(territories()) <= set(doc["territories"]):
+    # Extra codes are ignored (recorded with the clearance), never treated as clearance.
+    from library.services import clearance_territory_scope
+    scope = clearance_territory_scope(doc.get("territories"))
+    if scope is None or set(scope["active"]) != set(territories()):
         raise CommandError("Clearance evidence territories do not cover the active whitelist.")
+
+
+def ignored_territories(doc):
+    """Clearance codes outside the active whitelist: recorded, never treated as clearance."""
+    from library.services import clearance_territory_scope
+    scope = clearance_territory_scope(doc.get("territories")) or {"deferred": [], "out_of_scope_or_unknown": []}
+    return {"deferred": scope["deferred"], "out_of_scope_or_unknown": scope["out_of_scope_or_unknown"]}
 
 
 def check_evidence(doc, slug, live, bundle):
@@ -411,6 +421,7 @@ class Command(BaseCommand):
         slug = edition.slug
         bundle = read_bundle(options["bundle"])
         doc, doc_sha, evidence_ref = read_evidence(options["evidence"])
+        self.ignored_territories = ignored_territories(doc)
         shas = sorted(f["sha256"] for f in bundle["files"].values())
         live_audio = sorted(live.assets.filter(kind="audio_chapter").values_list("sha256", flat=True))
         if live_audio:
@@ -637,6 +648,7 @@ class Command(BaseCommand):
             raise CommandError(f"No owner-approved clearance evidence covers offered format(s) {', '.join(missing)}.")
         ready = list(current.assets.filter(state="ready"))
         clearance = {"status": "pass", "sha256": current.content_sha256, "territories": territories(),
+            "ignored_territories": getattr(self, "ignored_territories", {"deferred": [], "out_of_scope_or_unknown": []}),
             "formats": offered, "format_evidence": {f: covered[f] for f in offered},
             "asset_sha256": {str(a.id): a.sha256 for a in ready},
             "evidence_ref": evidence_ref, "basis": f"owner_authorized_public_domain_term_evidence_{self.FORMAT}",

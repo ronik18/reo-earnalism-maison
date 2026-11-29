@@ -25,7 +25,7 @@ from core.services import audit
 from library import storage
 from library.general_import import finalize_import, start_import
 from library.models import Asset, Edition, Revision, Rights
-from library.services import prepare_revision_validation, transition_revision, validate_revision
+from library.services import clearance_territory_scope, prepare_revision_validation, transition_revision, validate_revision
 
 ROOT = Path(settings.BASE_DIR)
 INTAKE = ROOT / "library" / "intake"
@@ -176,7 +176,9 @@ class Command(BaseCommand):
         doc, doc_sha = clearance_document()
         book = doc["books"][slug]
         # The document must cover every active region; it may predate a region's deferral.
-        if not set(territories()) <= set(doc["territories"]) or doc["formats"] != ["reader"]:
+        # Extra codes are ignored (recorded below), never treated as clearance.
+        scope = clearance_territory_scope(doc.get("territories"))
+        if scope is None or set(scope["active"]) != set(territories()) or doc["formats"] != ["reader"]:
             raise CommandError("Clearance document scope differs from the active whitelist/offered formats.")
         if book.get("maison_revision_content_sha256") not in (None, revision.content_sha256):
             raise CommandError(f"{slug}: clearance document names a different text hash.")
@@ -197,6 +199,7 @@ class Command(BaseCommand):
         clearance = {"status": "pass", "sha256": revision.content_sha256, "territories": territories(), "formats": ["reader"],
             "asset_sha256": {str(a.id): a.sha256 for a in ready},
             "evidence_ref": f"{CLEARANCE_DOC}#sha256={doc_sha}",
+            "ignored_territories": {"deferred": scope["deferred"], "out_of_scope_or_unknown": scope["out_of_scope_or_unknown"]},
             "basis": "owner_authorized_public_domain_term_evidence", "recorded_by": str(actor.public_id),
             "recorded_at": timezone.now().isoformat()}
         with transaction.atomic():

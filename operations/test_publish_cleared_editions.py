@@ -11,7 +11,8 @@ from django.core.management.base import CommandError
 from django.test import TestCase, override_settings
 
 from core.models import AuditEvent
-from library.models import Edition, Rights
+from django.conf import settings
+from library.models import Edition, Revision, Rights
 
 
 class PublishClearedEditionsTests(TestCase):
@@ -50,6 +51,10 @@ class PublishClearedEditionsTests(TestCase):
         self.assertIsNone(Edition.objects.get(slug="bicharak").live_revision_id)
 
         recorded = self.run_stage("evidence", "--browser-report", self.browser_report(imported["sha256"]))
+        clearance = Revision.objects.get(pk=imported["revision_id"]).validation_evidence["publication_clearance"]
+        # The 23 Nov document names nine regions; the deferred three are recorded as ignored, not cleared.
+        self.assertEqual(sorted(clearance["territories"]), sorted(settings.MAISON_PUBLICATION_TERRITORIES))
+        self.assertEqual(clearance["ignored_territories"], {"deferred": ["BR", "ID", "MY"], "out_of_scope_or_unknown": []})
         self.assertTrue(all(v in {"pass", "not_applicable"} for v in recorded["checks"].values()), recorded["checks"])
 
         published = self.run_stage("publish")

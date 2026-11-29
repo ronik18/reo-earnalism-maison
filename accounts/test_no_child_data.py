@@ -201,9 +201,9 @@ from .retention import cleanup_account_retention
 DIRECT = {'jurisdiction': 'IN', 'purpose': 'account_processing', 'notice_version': 'india-parent-v1', 'method': 'india-parent-electronic-v1'}
 
 
-def kept_household(child_email='kept-reader@example.test', **row):
+def kept_household(child_email='kept-reader@example.test', guardian_email='kept-guardian@example.test', **row):
     """A parent/child pair as it may already exist from before 29 Nov 2026."""
-    parent = User.objects.create_user('kept-guardian@example.test', PASS, is_verified=True)
+    parent = User.objects.create_user(guardian_email, PASS, is_verified=True)
     child = User.objects.create_user(child_email, PASS, is_verified=True, guardian_managed=True, display_name='Kept reader')
     authorization = GuardianAuthorization.objects.create(guardian=parent, child=child, **{**DIRECT, 'policy_sha256': '0' * 64, 'status': 'authorized',
         'reviewed_at': timezone.now(), 'evidence_sha256': '1' * 64, 'expires_at': timezone.now().replace(year=9999), 'retain_until': None, **row})
@@ -235,25 +235,64 @@ class ContactFormAdultDeclarationTests(TestCase):
 
 
 class OperatorDeleteAccountCommandTests(TestCase):
-    def run_command(self, *args):
+    """The address is read from a file or stdin, never argv; --apply must name the previewed account."""
+    def write_file(self, value):
+        import os, tempfile
+        handle, path = tempfile.mkstemp(prefix='delete-account-test-')
+        self.addCleanup(os.remove, path)
+        with os.fdopen(handle, 'w') as file:
+            file.write(value + '\n')
+        return path
+
+    def run_command(self, email, *args, stdin=None, requester='kept-guardian@example.test'):
         out = StringIO()
-        call_command('delete_account', *args, stdout=out)
+        if requester is not None and '--apply' in args:
+            args = (*args, '--requester-email-file', self.write_file(requester))
+        if stdin is not None:
+            import sys
+            from unittest.mock import patch
+            with patch.object(sys, 'stdin', StringIO(stdin)):
+                call_command('delete_account', '--email-file', '-', *args, stdout=out)
+            return out.getvalue()
+        call_command('delete_account', '--email-file', self.write_file(email), *args, stdout=out)
         return out.getvalue()
+
+    def preview_id(self, email):
+        import json
+        return json.loads(self.run_command(email, '--reason', 'Parent request case 17'))['account']
 
     def test_preview_changes_nothing(self):
         _, child, row = kept_household()
-        output = self.run_command('--email', child.email, '--reason', 'Parent request case 17')
+        output = self.run_command(child.email, '--reason', 'Parent request case 17')
         self.assertIn('"dry_run": true', output)
+        self.assertIn(str(child.public_id), output)
         child.refresh_from_db(); row.refresh_from_db()
         self.assertTrue(child.is_active); self.assertEqual(row.status, 'authorized')
         self.assertFalse(OutboxJob.objects.filter(kind='privacy_delete').exists())
         self.assertFalse(AuditEvent.objects.filter(action='privacy.operator_deletion').exists())
 
+    def test_email_is_not_accepted_on_the_command_line(self):
+        _, child, _ = kept_household()
+        with self.assertRaises(CommandError):
+            call_command('delete_account', '--email', child.email, '--reason', 'Parent request case 17', stdout=StringIO())
+
+    def test_apply_requires_the_previewed_public_id(self):
+        _, child, _ = kept_household()
+        other = User.objects.create_user('other-kept@example.test', PASS, is_verified=True, guardian_managed=True)
+        for extra, message in (([], 'confirm-id'), (['--confirm-id', str(other.public_id)], 'does not match'),
+                               (['--confirm-id', 'not-a-uuid'], 'does not match')):
+            with self.subTest(extra=extra), self.assertRaisesMessage(CommandError, message):
+                self.run_command(child.email, '--reason', 'Parent request case 17', '--apply', *extra)
+        child.refresh_from_db(); other.refresh_from_db()
+        self.assertTrue(child.is_active); self.assertTrue(other.is_active)
+        self.assertFalse(OutboxJob.objects.filter(kind='privacy_delete').exists())
+
     def test_apply_anonymises_a_kept_child_account_and_its_guardian_rows_with_an_audit_record(self):
         parent, child, row = kept_household()
         Device.objects.create(user=child, token_binding_sha256='2' * 64, expires_at=timezone.now() + timedelta(days=1))
         email = child.email
-        output = self.run_command('--email', ' KEPT-READER@example.test ', '--reason', 'Parent request case 17', '--apply')
+        account = self.preview_id(email)
+        output = self.run_command(' KEPT-READER@example.test ', '--reason', 'Parent request case 17', '--apply', '--confirm-id', account)
         self.assertIn('"status": "anonymised"', output)
         child.refresh_from_db(); row.refresh_from_db()
         self.assertFalse(child.is_active); self.assertNotEqual(child.email, email); self.assertEqual(child.display_name, '')
@@ -273,20 +312,75 @@ class OperatorDeleteAccountCommandTests(TestCase):
         self.assertEqual(cleanup_account_retention(dry_run=False)['eligible']['guardian_authorizations'], 1)
         self.assertFalse(GuardianAuthorization.objects.filter(pk=row.pk).exists())
 
+    def test_apply_requires_a_recorded_guardian_as_requester(self):
+        _, child, _ = kept_household()
+        account = self.preview_id(child.email)
+        User.objects.create_user('someone-else@example.test', PASS, is_verified=True)
+        for requester in (None, 'someone-else@example.test', child.email):
+            with self.subTest(requester=requester), self.assertRaisesMessage(CommandError, 'recorded as this account'):
+                self.run_command(child.email, '--reason', 'Parent request case 24', '--apply', '--confirm-id', account, requester=requester)
+        child.refresh_from_db(); self.assertTrue(child.is_active)
+        self.assertFalse(OutboxJob.objects.filter(kind='privacy_delete').exists())
+        import json
+        preview = json.loads(self.run_command(child.email, '--reason', 'Parent request case 24', '--requester-email-file', self.write_file('kept-guardian@example.test')))
+        self.assertTrue(preview['requester_is_recorded_guardian'])
+
+    def test_email_can_come_from_stdin(self):
+        _, child, _ = kept_household()
+        output = self.run_command(None, '--reason', 'Parent request case 20', stdin=child.email + '\n')
+        self.assertIn(str(child.public_id), output)
+
+    def test_adult_account_without_mailbox_proof_is_refused(self):
+        # Review probe 5: a plain adult account was anonymised on a third-party claim.
+        adult = User.objects.create_user('plain-adult@example.test', PASS, is_verified=True)
+        with self.assertRaisesMessage(CommandError, 'Settings'):
+            self.run_command(adult.email, '--reason', 'Claimed to be a parent', '--apply', '--confirm-id', str(adult.public_id))
+        adult.refresh_from_db()
+        self.assertTrue(adult.is_active); self.assertEqual(adult.email, 'plain-adult@example.test')
+        self.assertFalse(OutboxJob.objects.filter(kind='privacy_delete').exists())
+        self.assertFalse(AuditEvent.objects.filter(action='privacy.operator_deletion').exists())
+
+    def test_retryable_failure_leaves_the_job_for_the_worker(self):
+        from unittest.mock import patch
+        from core.api import DomainError
+        _, child, _ = kept_household()
+        account = self.preview_id(child.email)
+        with patch('accounts.privacy.delete_account', side_effect=DomainError('export_in_progress', 'The current export is finishing; deletion will retry.', 503)):
+            with self.assertRaisesMessage(CommandError, 'retry'):
+                self.run_command(child.email, '--reason', 'Parent request case 21', '--apply', '--confirm-id', account)
+        job = OutboxJob.objects.get(kind='privacy_delete', actor=child)
+        self.assertEqual(job.status, 'pending'); self.assertEqual(job.error_code, 'export_in_progress')
+        with patch('accounts.privacy.delete_account', side_effect=DomainError('privacy_hold', 'Held.', 409)):
+            with self.assertRaisesMessage(CommandError, 'privacy_hold'):
+                self.run_command(child.email, '--reason', 'Parent request case 22', '--apply', '--confirm-id', account)
+        self.assertEqual(OutboxJob.objects.filter(kind='privacy_delete', actor=child, status='blocked').count(), 1)
+
+    def test_job_is_reclaimable_while_the_command_runs(self):
+        from unittest.mock import patch
+        _, child, _ = kept_household()
+        account = self.preview_id(child.email)
+        seen = {}
+        def capture(job):
+            current = OutboxJob.objects.get(pk=job.pk)
+            seen['locked_until'] = current.locked_until
+            return {'status': 'anonymised', 'retained_categories': []}
+        with patch('accounts.privacy.delete_account', side_effect=capture):
+            self.run_command(child.email, '--reason', 'Parent request case 23', '--apply', '--confirm-id', account)
+        self.assertIsNotNone(seen['locked_until'])
+
     def test_target_is_verified(self):
         staff = User.objects.create_superuser('staff-target@example.test', PASS)
-        for args, message in ((['--email', 'nobody@example.test'], 'No active member'),
-                              (['--email', staff.email], 'staff'),
-                              (['--email', 'nobody@example.test', '--reason', ' '], 'reason')):
-            with self.subTest(args=args):
-                reason = [] if '--reason' in args else ['--reason', 'Parent request case 18']
-                with self.assertRaisesMessage(CommandError, message):
-                    self.run_command(*args, *reason, '--apply')
+        for email, reason, message in (('nobody@example.test', 'Parent request case 18', 'No active member'),
+                                       (staff.email, 'Parent request case 18', 'staff'),
+                                       ('nobody@example.test', ' ', 'reason')):
+            with self.subTest(email=email), self.assertRaisesMessage(CommandError, message):
+                self.run_command(email, '--reason', reason, '--apply', '--confirm-id', str(uuid.uuid4()))
         self.assertFalse(OutboxJob.objects.filter(kind='privacy_delete').exists())
         _, child, _ = kept_household()
-        self.run_command('--email', child.email, '--reason', 'Parent request case 19', '--apply')
+        account = self.preview_id(child.email)
+        self.run_command(child.email, '--reason', 'Parent request case 19', '--apply', '--confirm-id', account)
         with self.assertRaisesMessage(CommandError, 'No active member'):
-            self.run_command('--email', child.email, '--reason', 'Parent request case 19', '--apply')
+            self.run_command(child.email, '--reason', 'Parent request case 19', '--apply', '--confirm-id', account)
 
 
 class KeptGuardianRowTests(TestCase):
@@ -418,3 +512,72 @@ class GuardianCsrfRefusalTests(TestCase):
                 self.assertEqual(response.status_code, 410, response.content)
                 self.assertEqual(response.json()['code'], 'child_accounts_unavailable')
         self.assertFalse(GuardianAuthorization.objects.exists())
+
+
+class FixRound2GuardianDeletionTests(TestCase):
+    """Review probe 1: a queued parent deletion must only delete a still guardian-managed, active account."""
+    def queued_delete(self):
+        parent, child, row = kept_household()
+        rights = GuardianAuthorization.objects.create(guardian=parent, child=child, **{**DIRECT, 'purpose': 'privacy_delete', 'policy_sha256': '0' * 64,
+            'status': 'authorized', 'reviewed_at': timezone.now(), 'evidence_sha256': '1' * 64, 'expires_at': timezone.now() + timedelta(days=1)})
+        job = OutboxJob.objects.create(kind='privacy_delete', actor=child, dedupe_key=f'guardian-delete-{uuid.uuid4()}', not_before=timezone.now(),
+            payload={'guardian_authorization_id': str(rights.pk), 'guardian_requester_id': parent.pk})
+        return parent, child, rights, job
+
+    def test_independence_cancels_the_queued_parent_deletion(self):
+        from core.jobs import run_due_jobs
+        _, child, rights, job = self.queued_delete()
+        response = self.client.post('/api/v1/auth/account-capacity', {'email': child.email, 'password': PASS, **PASSWORD, **ADULT}, content_type='application/json')
+        self.assertEqual(response.status_code, 202, response.content)
+        job.refresh_from_db(); self.assertEqual(job.status, 'cancelled')
+        run_due_jobs()
+        child.refresh_from_db()
+        self.assertTrue(child.is_active); self.assertEqual(child.email, 'kept-reader@example.test'); self.assertFalse(child.guardian_managed)
+
+    def test_withdrawn_grant_or_independent_or_inactive_child_is_not_deleted(self):
+        from core.jobs import run_due_jobs
+        for change in ('withdrawn', 'independent', 'inactive'):
+            with self.subTest(change=change):
+                GuardianAuthorization.objects.all().delete(); OutboxJob.objects.all().delete(); User.objects.all().delete()
+                _, child, rights, job = self.queued_delete()
+                if change == 'withdrawn':GuardianAuthorization.objects.filter(pk=rights.pk).update(status='withdrawn', withdrawn_at=timezone.now())
+                if change == 'independent':User.objects.filter(pk=child.pk).update(guardian_managed=False)
+                if change == 'inactive':User.objects.filter(pk=child.pk).update(is_active=False)
+                run_due_jobs()
+                job.refresh_from_db(); child.refresh_from_db()
+                self.assertNotEqual(job.status, 'done')
+                self.assertEqual(child.email, 'kept-reader@example.test')
+
+    def test_retention_does_not_withdraw_a_grant_with_a_queued_job(self):
+        from core.jobs import run_due_jobs
+        _, child, rights, job = self.queued_delete()
+        cleanup_account_retention(dry_run=False)
+        rights.refresh_from_db(); self.assertEqual(rights.status, 'authorized')
+        run_due_jobs()
+        job.refresh_from_db(); self.assertEqual(job.status, 'done', job.error_code)
+
+
+class FixRound2RetentionTests(TestCase):
+    def test_holds_block_the_retire_step(self):
+        for hold in ('row', 'child', 'guardian'):
+            with self.subTest(hold=hold):
+                GuardianAuthorization.objects.all().delete(); AuditEvent.objects.all().delete(); User.objects.all().delete()
+                parent, child, row = kept_household()
+                target = {'row': ('GuardianAuthorization', row.pk), 'child': ('User', child.pk), 'guardian': ('User', parent.pk)}[hold]
+                AuditEvent.objects.create(action='legal.hold', entity_kind=target[0], entity_id=str(target[1]), detail={})
+                before = GuardianAuthorization.objects.filter(pk=row.pk).values('status', 'version', 'retain_until', 'expires_at').get()
+                result = cleanup_account_retention(dry_run=False)
+                self.assertEqual(result['eligible']['guardian_authorizations_retired'], 0)
+                self.assertEqual(GuardianAuthorization.objects.filter(pk=row.pk).values('status', 'version', 'retain_until', 'expires_at').get(), before)
+
+    def test_retire_never_shortens_a_later_deadline(self):
+        # Review probe 4: a 200-day deadline became 6 days.
+        later = timezone.now() + timedelta(days=200)
+        _, _, row = kept_household(retain_until=later)
+        cleanup_account_retention(dry_run=False)
+        row.refresh_from_db()
+        self.assertEqual(row.status, 'withdrawn'); self.assertEqual(row.retain_until, later)
+        _, _, short = kept_household(child_email='kept-short@example.test', guardian_email='second-guardian@example.test', retain_until=timezone.now() + timedelta(days=1))
+        cleanup_account_retention(dry_run=False)
+        short.refresh_from_db()
+        self.assertGreater(short.retain_until, timezone.now() + timedelta(days=6))

@@ -52,6 +52,10 @@ class ChildDataCopyTests(TestCase):
         self.assertIn("18 or older", children[0][2])
         self.assertIn("do not knowingly collect", children[0][2])
         self.assertIn("parent or legal guardian can write to sales@reoenterprise.org", children[0][2])
+        self.assertIn("never delete an account only because someone names its email address", children[0][2])
+        self.assertIn("Request account deletion", children[0][2])
+        self.assertIn("email address recorded for that parent or guardian", children[0][2])
+        self.assertIn("শুধু একটি ইমেল ঠিকানা জানালেই", children[0][3])
         self.assertIn("১৮", children[0][3])
         self.assertIn("sales@reoenterprise.org", children[0][3])
         accounts = [row for row in TERMS if row[0] == "Accounts and permitted use"][0]
@@ -62,6 +66,6 @@ class ChildDataCopyTests(TestCase):
                 privacy = self.client.get("/en/privacy/").content.decode()
                 terms = self.client.get("/en/terms/").content.decode()
                 self.assertIn("do not knowingly collect personal information from children", privacy)
-                self.assertIn("ask sales@reoenterprise.org to delete it", terms)
+                self.assertIn("ask sales@reoenterprise.org to delete it, verified as the privacy notice describes", terms)
                 self.assertNotIn("Parents and younger readers", privacy)
                 self.assertNotIn("readers of any age can create an account", terms)

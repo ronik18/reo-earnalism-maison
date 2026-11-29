@@ -245,6 +245,7 @@ class Command(audio.Command):
         slug = edition.slug
         bundle = read_film_bundle(options["bundle"])
         doc, _, evidence_ref = audio.read_evidence(options["evidence"])
+        self.ignored_territories = audio.ignored_territories(doc)
         shas = sorted(u["mp4"]["sha256"] for u in bundle["units"])
         live_video = sorted(live.assets.filter(kind="video").values_list("sha256", flat=True))
         if live_video:

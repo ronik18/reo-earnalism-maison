@@ -437,9 +437,13 @@ def _job_authority(job):
         # Fix round 1, 29 Nov 2026: a parent's deletion request that was already
         # queued must still remove the child's data, although guardian rights
         # are retired. Only the job's exact recorded binding is checked here.
+        # Fix round 2: only a still guardian-managed, active child is ever deleted, and
+        # only under a grant that has not been withdrawn, rejected or expired.
+        child=User.objects.select_for_update().filter(pk=job.actor_id).first()
         row=GuardianAuthorization.objects.select_for_update().get(pk=row.pk)
         if (row.child_id is None or row.child_id!=job.actor_id or row.guardian_id!=job.payload.get('guardian_requester_id')
-            or row.purpose!='privacy_delete'):
+            or row.purpose!='privacy_delete' or row.status!='authorized' or row.expires_at<=timezone.now()
+            or child is None or not child.is_active or not child.guardian_managed):
             raise DomainError('guardian_authority_unavailable','The job does not match its recorded authority.',403)
         return row
     ids=sorted({v for v in (row.child_id,row.guardian_id,row.reviewer_id) if v is not None})
