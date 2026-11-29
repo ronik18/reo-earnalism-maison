@@ -1,12 +1,126 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 475180,
+      "path": "f01s031-004.wav",
+      "sha256": "77b2f123a2a494536707685b168b8755bdb8cc64e3589cb5bb267fff8a8d84c4"
+    },
+    {
+      "bytes": 239660,
+      "path": "f01s031-005.wav",
+      "sha256": "d807cc50d53f1ea5981b8a3fd3a8c8316502e277fb33d9bc3b4a7a48a8dc177b"
+    },
+    {
+      "bytes": 403448,
+      "path": "f01s033-003.wav",
+      "sha256": "f4d9eda4b602d6e2396566182c13b7cf6147a964eb4a844a9ed28d1830d3828a"
+    },
+    {
+      "bytes": 246828,
+      "path": "f01s034-001.wav",
+      "sha256": "ebde4e198bb8aace051fbf18929893a8339020018cc518534f63c07a1064a04b"
+    },
+    {
+      "bytes": 418860,
+      "path": "f01s037-005.wav",
+      "sha256": "e81a9f5d34f2097d4eac35b6e0f076f517f7a85cc0d9ef0a676f8bc65564c027"
+    },
+    {
+      "bytes": 217132,
+      "path": "f01s037-007.wav",
+      "sha256": "be64fef58f8b48ba1616d215f7ecb60608f1fb6b425f1552569423148483bb23"
+    },
+    {
+      "bytes": 406520,
+      "path": "f01s038-006.wav",
+      "sha256": "84af2c6ffb30b0f9c0c5129bae4f91cf3067361093f1511eb5e9cea7f3c13324"
+    },
+    {
+      "bytes": 418808,
+      "path": "f01s038-008.wav",
+      "sha256": "8c8b099a23b056ff1284986a67c98201b0d633fb26342e301a64a1fc4682fce3"
+    },
+    {
+      "bytes": 417784,
+      "path": "f01s041-003.wav",
+      "sha256": "f03aed78a6465ab50f7c99b0f40269b6a5d1da30a4595943c8b7dc588121ff7d"
+    },
+    {
+      "bytes": 577528,
+      "path": "f01s041-004.wav",
+      "sha256": "d774d489098e443cca9c84bf13195ed5072ebf923b13af7633ad005e73599d65"
+    },
+    {
+      "bytes": 299052,
+      "path": "f01s043-004.wav",
+      "sha256": "65d5314202339045a906675e7ac58a7aece75292865d2715aeed346938a7e839"
+    },
+    {
+      "bytes": 850988,
+      "path": "f01s047-007.wav",
+      "sha256": "6ccee27b9a6557af7256e037de0f8ffe08934e1049a7f9fad9b853571529082d"
+    },
+    {
+      "bytes": 458796,
+      "path": "f01s052-001.wav",
+      "sha256": "b0157bd645d65e9fca3a64e5bdc03185d2f4408cac55407669a16b4c4655d00f"
+    },
+    {
+      "bytes": 1515564,
+      "path": "f01s053-003.wav",
+      "sha256": "dbf99062dc4e10d74b07cd01c584bdf19cf868d5144b8c785587dea29d30f603"
+    },
+    {
+      "bytes": 1222648,
+      "path": "f01s057-003.wav",
+      "sha256": "247bdc643499240ced7b95ba96433ef1af79a20c7eeed235d6697224651cc17f"
+    },
+    {
+      "bytes": 1120248,
+      "path": "f01s058-004.wav",
+      "sha256": "4d9201b8e22bb127939dffeef1723a12802cfd310666a7ac95d3384ca77bfe9f"
+    },
+    {
+      "bytes": 29952,
+      "path": "inputs.zip",
+      "sha256": "4b2fd27f044131593f7332b4437ecdc070d638832b1e52008575d853244d8205"
+    },
+    {
+      "bytes": 2609,
+      "path": "manifest.json",
+      "sha256": "8b030fd80bccc4578ff31a0852e3dd6515d5ceea983d891156a8d12572865b39"
+    },
+    {
+      "bytes": 3713,
+      "path": "progress.jsonl",
+      "sha256": "5e3f04d9936a7da802199233fe2feb57e09167dee73fa144b6d2418f976924c3"
+    },
+    {
+      "bytes": 1294,
+      "path": "sessions.jsonl",
+      "sha256": "341662e4e47001d3374917f78236a165616c2f2eed99934f9b636564df28df6a"
+    }
+  ],
+  "finished_at": "2026-11-29T10:39:10+00:00",
   "gpu": "L4",
   "job_id": "narration-4d5c214c-c2of2-u1",
+  "modal_contacted_at": "2026-11-29T10:34:41+00:00",
   "pending_run_id": "narration-4d5c214c-c2of2-u1#1",
   "r2_prefix": "gpu-jobs/samapti/narration-4d5c214c-c2of2-u1/run-1/",
   "requested_at": "2026-11-29T09:41:22+00:00",
+  "run": {
+    "error": null,
+    "run_id": "narration-4d5c214c-c2of2-u1#1",
+    "seconds": 229.853272642,
+    "status": "ok",
+    "usd": 0.063784283158155
+  },
   "schema": "earnalism.modal-request.v1",
-  "status": "requested",
+  "seconds": 229.853272642,
+  "status": "done",
   "title_root": "production/audiovisual/samapti",
+  "usd": 0.063784283158155,
   "worst_case_usd": 0.635197
 }

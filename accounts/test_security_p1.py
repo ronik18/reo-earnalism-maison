@@ -18,6 +18,7 @@ CHOICE = {'password_purpose_consent': True, 'password_purpose_version': PASSWORD
 def _no_network(*args, **kwargs):
     raise AssertionError('tests must not reach the network')
 
+ADULT = {'account_capacity': 'adult', 'account_notice_version': 'india-account-v1', 'account_terms_consent': True}
 
 @override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend', SUPPORT_EMAIL='support@example.test')
 @patch('socket.getaddrinfo', _no_network)
@@ -128,7 +129,8 @@ class SecurityP1Tests(TestCase):
             outcomes = []
             for email in (self.user.email, 'fresh@example.test'):
                 try:
-                    services.register_member(email, PASS, return_path=bad, account_capacity='adult', account_notice_version='india-account-v1', account_terms_consent=True)
+                    # The parent route is retired (owner instruction, 29 Nov 2026); every account carries the 18+ declaration.
+                    services.register_member(email, PASS, return_path=bad, **ADULT)
                     outcomes.append('accepted')
                 except services.DomainError as error:
                     outcomes.append(error.code)

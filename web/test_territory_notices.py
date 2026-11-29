@@ -29,11 +29,11 @@ class TerritoryNoticeConfigTests(TestCase):
 
     def test_shipped_notice_versions(self):
         versions = {code: row['version'] for code, row in self.shipped().items()}
-        # IN and US carry the adults-only wording (owner instruction, 29 Nov 2026); BR, MY and ID are deferred.
-        self.assertEqual(set(versions), {'IN', 'US', 'GB', 'SG', 'PH', 'TH'})
-        self.assertEqual({c: versions[c] for c in ('IN', 'US')}, {c: f'{c}-notice-2026-11-29-v3' for c in ('IN', 'US')})
+        # 29 Nov 2026: IN and US rows changed for adult-only accounts (v3); GB keeps its Paddle v2 row.
+        self.assertEqual({c: versions[c] for c in ('US', 'IN')}, {c: f'{c}-notice-2026-11-29-v3' for c in ('US', 'IN')})
         self.assertEqual(versions['GB'], 'GB-notice-2026-11-28-v2')
         self.assertTrue(all(versions[c] == f'{c}-notice-2026-11-28-v1' for c in ('SG', 'PH', 'TH')))
+        self.assertEqual(set(versions), {'IN', 'US', 'GB', 'SG', 'PH', 'TH'})
 
     def test_us_and_gb_privacy_names_paddle_as_merchant_of_record(self):
         rows = self.shipped()
@@ -44,7 +44,7 @@ class TerritoryNoticeConfigTests(TestCase):
                 self.assertIn(phrase, body, code)
             for overstated in ('your name', 'billing address', 'independent controller'):
                 self.assertNotIn(overstated, body, code)
-        self.assertNotIn('Paddle', ' '.join(s['body'] for c in ('IN', 'SG') for s in rows[c]['sections']))
+        self.assertNotIn('Paddle', ' '.join(s['body'] for c in ('IN', 'SG', 'PH', 'TH') for s in rows[c]['sections']))
 
     def test_in_privacy_names_razorpay_for_purchases(self):
         body = ' '.join(s['body'] for s in self.shipped()['IN']['sections'])
@@ -56,7 +56,7 @@ class TerritoryNoticeConfigTests(TestCase):
         from accounts.models import Consent
         from accounts.services import register_member
         register_member('notice-v2@example.test', 'Notice-Version-Strong-47', account_capacity='adult', account_notice_version='india-account-v1', account_terms_consent=True)
-        self.assertEqual(Consent.objects.get(user__email='notice-v2@example.test').necessary_notice_version, 'earnalism-privacy-2026-11-29-adult-v2')
+        self.assertEqual(Consent.objects.get(user__email='notice-v2@example.test').necessary_notice_version, 'earnalism-privacy-2026-11-29-adult-v1')
 
     def test_shipped_notices_cover_all_launch_territories(self):
         import json

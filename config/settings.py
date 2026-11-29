@@ -256,7 +256,7 @@ if not LOCAL and (urlparse(PUBLIC_BASE_URL).scheme != 'https' or not urlparse(PU
     raise ImproperlyConfigured('A canonical HTTPS PUBLIC_BASE_URL is required')
 DEFAULT_FROM_EMAIL = os.getenv('EMAIL_FROM_ADDRESS', 'maison@localhost.test' if LOCAL else '')
 SUPPORT_EMAIL = os.getenv('SUPPORT_EMAIL', '')
-PRIVACY_NOTICE_VERSION = 'earnalism-privacy-2026-11-29-adult-v2'
+PRIVACY_NOTICE_VERSION = 'earnalism-privacy-2026-11-29-adult-v1'
 # Owner instruction 29 Nov 2026: "Do not collect any child's data anywhere."
 # Guardian/parent child accounts are switched off in every territory; the
 # accounts.guardian routes refuse regardless of this flag. Existing rows are kept.

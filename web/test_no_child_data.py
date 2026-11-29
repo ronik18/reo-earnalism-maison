@@ -7,8 +7,14 @@ from django.core.management import call_command
 from django.test import TestCase, override_settings
 
 
+# Release #85 public-read rate limits keep an expiring counter keyed by an HMAC of the client network
+# (accounts.services.check_rate): abuse control, not reader or child data, so it is left out of the count.
+ABUSE_CONTROL = {"accounts.RateLimitBucket"}
+
+
 def row_counts():
-    return {model._meta.label: model._default_manager.count() for model in apps.get_models() if model._meta.managed and not model._meta.proxy}
+    return {model._meta.label: model._default_manager.count() for model in apps.get_models()
+            if model._meta.managed and not model._meta.proxy and model._meta.label not in ABUSE_CONTROL}
 
 
 class AnonymousReadingStoresNothingTests(TestCase):
@@ -40,12 +46,10 @@ class AnonymousReadingStoresNothingTests(TestCase):
         preview = self.client.get(f"/en/read/{self.edition}/{self.unit}/")
         self.assertContains(preview, "The River Notebook")
         self.assertNotContains(preview, 'id="complete-reading"')
-        after = row_counts()
-        # Release PR #85 security: anonymous reads count against a public, IP-network rate budget. Those rows hold only
-        # a hashed network key and expire; nothing else, and nothing about the reader, is stored.
+        self.assertEqual(row_counts(), before)
+        # The excluded rate-limit rows hold only an API purpose and a hashed network key; nothing about the reader.
         from accounts.models import RateLimitBucket
-        self.assertEqual({k: (before[k], after[k]) for k in after if after[k] != before[k] and k != 'accounts.RateLimitBucket'}, {})
-        self.assertTrue(all(purpose.startswith('api_') for purpose in RateLimitBucket.objects.values_list('purpose', flat=True)))
+        self.assertTrue(all(purpose.startswith("api_") for purpose in RateLimitBucket.objects.values_list("purpose", flat=True)))
         self.assertNotIn("sessionid", self.client.cookies)
 
 
