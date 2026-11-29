@@ -24,14 +24,26 @@ def cmd_catalogue(args) -> int:
     return 2 if doc["unmatched"] and not args.allow_unmatched else 0
 
 
+def load_quotes(path) -> dict:
+    doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(doc, dict) or doc.get("schema") != "earnalism.social_quotes.v1" \
+            or not isinstance(doc.get("quotes"), dict):
+        raise ValueError(f"{path} is not an earnalism.social_quotes.v1 file")
+    for slug, qs in doc["quotes"].items():
+        if not isinstance(qs, list) or not all(isinstance(q, str) for q in qs):
+            raise ValueError(f"{path}: quotes for {slug} must be a list of strings")
+    return doc["quotes"]
+
+
 def cmd_week(args) -> int:
     cat = json.loads(Path(args.catalogue).read_text(encoding="utf-8"))
     ledger_path = Path(args.ledger) if args.ledger else None
     ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path and ledger_path.is_file() else {}
     titles = [s for s in args.titles.split(",") if s] if args.titles else None
     try:
+        quotes = load_quotes(args.quotes) if args.quotes else None
         new = week.build(cat, args.week, ledger, args.out, per_week=args.per_week, titles=titles,
-                         render_cards=not args.no_cards)
+                         render_cards=not args.no_cards, quotes=quotes)
     except ValueError as e:
         print(f"refused: {e}", file=sys.stderr)
         return 2
@@ -90,6 +102,7 @@ def parser() -> argparse.ArgumentParser:
     w.add_argument("--out", required=True)
     w.add_argument("--ledger")
     w.add_argument("--titles")
+    w.add_argument("--quotes", help="curated exact quotes JSON (earnalism.social_quotes.v1)")
     w.add_argument("--per-week", type=int, default=3)
     w.add_argument("--no-cards", action="store_true")
     w.add_argument("--commit-ledger", action="store_true")

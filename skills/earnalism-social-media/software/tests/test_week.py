@@ -92,6 +92,38 @@ class WeekTests(unittest.TestCase):
         self.assertTrue(banned)
         self.assertFalse(any(p["quote"] == banned[0] for p in doc["posts"]))
 
+    CURATED = "The birds sat on the trees and sang so sweetly that the children used to stop their games in order to listen to them."
+
+    def test_curated_quotes_override_and_fallback(self):
+        doc, _, _ = run(quotes={"the-selfish-giant-en": [self.CURATED]})
+        giant = [p["quote"] for p in doc["posts"] if p["slug"] == "the-selfish-giant-en" and p["quote"]]
+        self.assertTrue(giant)
+        self.assertEqual(set(giant), {self.CURATED})
+        other = [p["quote"] for p in doc["posts"] if p["slug"] != "the-selfish-giant-en" and p["quote"]]
+        self.assertTrue(other)  # titles absent from the file keep auto-picked quotes
+
+    def test_curated_quote_not_in_book_is_refused_naming_slug(self):
+        with self.assertRaises(ValueError) as cm:
+            run(quotes={"bicharak": ["This sentence is not in the book at all, not one word of it."]})
+        self.assertIn("bicharak", str(cm.exception))
+
+    def test_cli_quotes_file(self):
+        from esm import cli
+        d = Path(tempfile.mkdtemp())
+        cat = d / "cat.json"
+        cat.write_text(json.dumps(build_catalogue()), encoding="utf-8")
+        q = d / "q.json"
+        q.write_text(json.dumps({"schema": "earnalism.social_quotes.v1",
+                                 "quotes": {"the-selfish-giant-en": [self.CURATED]}}), encoding="utf-8")
+        base = ["week", "--catalogue", str(cat), "--week", "2026-W49", "--no-cards"]
+        self.assertEqual(cli.main(base + ["--out", str(d / "o"), "--quotes", str(q)]), 0)
+        self.assertIn(self.CURATED, (d / "o" / "posts.json").read_text(encoding="utf-8"))
+        q.write_text(json.dumps({"schema": "earnalism.social_quotes.v1",
+                                 "quotes": {"bicharak": ["Not in the book, nothing like it, not at all."]}}), encoding="utf-8")
+        self.assertEqual(cli.main(base + ["--out", str(d / "o2"), "--quotes", str(q)]), 2)
+        q.write_text("{}", encoding="utf-8")
+        self.assertEqual(cli.main(base + ["--out", str(d / "o3"), "--quotes", str(q)]), 2)
+
     def test_x_has_no_url_in_copy_and_link_in_reply(self):
         doc, _, _ = run()
         for p in (p for p in doc["posts"] if p["platform"] == "x"):

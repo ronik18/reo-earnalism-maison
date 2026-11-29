@@ -94,7 +94,8 @@ def _choose(catalogue_doc, ledger, per_week, titles):
     return order[:per_week]
 
 
-def build(catalogue, week, ledger, out_dir, *, per_week=3, site=None, render_cards=True, titles=None) -> dict:
+def build(catalogue, week, ledger, out_dir, *, per_week=3, site=None, render_cards=True, titles=None,
+          quotes=None) -> dict:
     days = week_days(week)
     ledger = _copy.deepcopy(ledger) if ledger else {}
     ledger.setdefault("featured", {})
@@ -104,7 +105,17 @@ def build(catalogue, week, ledger, out_dir, *, per_week=3, site=None, render_car
     site = site or catalogue["site"]
     campaign_url(site, "0" * 8 + "-0000-0000-0000-" + "0" * 12, "check", "x", "check")  # validates site early
     out = Path(out_dir)
-    quotes = {t["slug"]: quote_candidates(packets.load_units(t["packet"]), adult=t["audience"] in ADULT) for t in chosen}
+    curated = quotes or {}
+    quotes = {}
+    for t in chosen:
+        units = packets.load_units(t["packet"])
+        if curated.get(t["slug"]):
+            try:  # curated exact-word quotes replace the auto-picked ones, in the given order
+                quotes[t["slug"]] = [verify_quote(q, units) for q in curated[t["slug"]]]
+            except ValueError as e:
+                raise ValueError(f"curated quote for {t['slug']} is not the book's exact words: {e}") from e
+        else:
+            quotes[t["slug"]] = quote_candidates(units, adult=t["audience"] in ADULT)
 
     slots = sorted((d, PLATFORMS.index(p), p) for p in PLATFORMS for d in DAYS[p])
     posts, cards = [], {}
