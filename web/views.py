@@ -447,7 +447,7 @@ def password_reset_confirm(request, locale, token):
         try:
             from accounts.password_consent import validate_password_purpose_consent
             consent = validate_password_purpose_consent({"password_purpose_consent": request.POST.get("password_purpose_consent") == "on", "password_purpose_version": request.POST.get("password_purpose_version")})
-            confirm_password_reset(token, request.POST.get("password", ""), password_consent=consent)
+            confirm_password_reset(token, request.POST.get("password", ""), password_consent=consent, request=request)
         except DomainError as exc:
             return page(request, locale, "web/auth.html", status=exc.status, auth_mode="reset-confirm", error_key="token_expired" if exc.code == "action_token_invalid" else "invalid_input")
         return page(request, locale, "web/auth.html", auth_mode="sign-in", notice_key="password_changed")

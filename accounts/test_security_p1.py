@@ -263,6 +263,19 @@ class KnownClientAfterPasswordChangeTests(TestCase):
         self.assertIn(services.KNOWN_CLIENT_COOKIE, response.cookies)
         self.assert_only_completing_browser_is_known(completing, other, self.NEW)
 
+    def test_browser_completing_the_reset_page_stays_known(self):
+        other = self.signed_in_elsewhere()
+        self.guess_from_many_ips(self.user.email, services.ACCOUNT_FAILURE_LIMIT)
+        completing = self.client_for('192.0.2.92')
+        action = services._create_action(self.user, 'password_reset')
+        response = completing.post(f'/en/password-reset/{services._token_value(action)}/',
+                                   {'password': self.NEW, 'password_purpose_consent': 'on',
+                                    'password_purpose_version': CHOICE['password_purpose_version'],
+                                    'csrfmiddlewaretoken': completing.csrf})
+        self.assertEqual(response.status_code, 200, response.content[:300])
+        self.assertIn(services.KNOWN_CLIENT_COOKIE, response.cookies)
+        self.assert_only_completing_browser_is_known(completing, other, self.NEW)
+
     def test_browser_completing_an_api_password_change_stays_known(self):
         other = self.signed_in_elsewhere()
         completing = self.client_for('192.0.2.92')
