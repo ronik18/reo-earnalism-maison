@@ -28,7 +28,12 @@ The preview changes nothing. It prints:
 Then follow one of these routes:
 
 - **A. `guardian_managed: true`.** A parent or guardian created the account through the former parent route, before 29 Nov 2026, and the parent or guardian is on record.
-  - Delete only if `requester_is_recorded_guardian` is `true`. That means the request came from the email address recorded for that parent or guardian.
+  - Delete only if `requester_is_recorded_guardian` is `true`. That proves only that the address you typed is a recorded guardian's address. It does not prove the message came from that mailbox.
+  - So before `--apply`, check that the message really came from that mailbox:
+    - the visible `From` address matches the recorded address exactly;
+    - in the full headers, the receiving server's `Authentication-Results` shows `dmarc=pass`, or SPF and DKIM pass, aligned to the sender's domain;
+    - `Reply-To` does not point elsewhere.
+  - If the headers do not pass, or anything looks forwarded or spoofed, write a new message, not a reply, to the recorded address. Ask the guardian to confirm the request from that mailbox, then use the confirming message instead. Record the header check in the private case register.
   - If it is `false`, reply to the requester asking them to write from the address they used for the parent route. Delete nothing.
 - **B. `guardian_managed: false`.** The account was created with its own 18-or-older declaration, so only proof from its own mailbox can authorize deletion. The command refuses these accounts.
   - Reply that the parent or guardian should sign in to the account and choose Settings, then **Request account deletion**. If they cannot sign in, they can use "Forgot password" to have a reset link sent to the account's own email address.
@@ -76,4 +81,4 @@ If the command process dies, its job lease expires after 5 minutes and the maint
 - Note that backup copies expire through the backup cycle in the privacy notice, and that business-mailbox copies of the request remain operator-managed.
 - Record the outcome and the job ID in the private case register.
 
-Parent or guardian deletion requests that were already queued in the app before 29 Nov 2026 still complete through the maintenance worker, but only while the account is still guardian-managed and active and the deletion grant is still current. If the reader has since declared "I'm 18 now", their queued guardian jobs are cancelled and the account is not deleted. Any other guardian route returns `410 child_accounts_unavailable`.
+Parent or guardian deletion requests that were already queued in the app before 29 Nov 2026 still complete through the maintenance worker, but only while the account is still guardian-managed and active and the deletion grant is still current. If the reader has since declared "I'm 18 now", their queued guardian jobs and any queued `delete_account` job are cancelled. A `delete_account` job that is retried later also refuses (`operator_deletion_unavailable`) unless the account is still guardian-managed and active. The account is not deleted. Any other guardian route returns `410 child_accounts_unavailable`.
