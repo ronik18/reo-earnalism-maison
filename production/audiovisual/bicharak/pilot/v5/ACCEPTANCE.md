@@ -1,3 +1,47 @@
+# বিচারক scene 14 v13 (29 Nov 2026: the neighbours' murmur is a real CC0 crowd recording)
+
+Operator run, `eav` commands only. The code ran from a clean worktree of HEAD `fbdf109` (scratchpad `wt-v13`) against the
+working root `R` = `V/root`. `B` = `production/audiovisual/bicharak`, `V` = `B/pilot/v5`. Spent: 0 CU (sfx-f01s014 and
+sfx-f01s014-r1 both settled at 0 on a CPU runtime; no GPU, no ElevenLabs). The source transcript, the stills, takes and
+touch-ups, the official logo file (`951d21e8…`, overlaid by eav, no pixel edited) and the END (`443be73b…`) are unchanged.
+No signed URL or `exchange.json` is in any tracked file.
+
+**Status: BUILT, `qc` passes every gate with no override.**
+- Outputs: `B/pilot/v13/scene14-v13.mp4` (sha256 `b61c2816…`) and `B/pilot/v13/scene14-v13.burned.mp4` (`b353639c…`),
+  gitignored byte copies of `R/film/film-01/film-01-f01s014{,.burned}.mp4`. 66.583 s, −16.0 LUFS, −3.8 dBTP; both files
+  carry the off-screen disclosure in `comment`/`description`.
+
+## What changed from v12 (owner, 29 Nov: "go with your suggestions")
+
+- Sound job `sfx-f01s014-r1` (fixed Commons search) imported 8 CC0 recordings into `R/sfx/sfx-f01s014-r1/` with their
+  licence records. `breeze-1.wav` (over the Drive connector's 10 MB limit) was rebuilt here from the Commons original with
+  the notebook's ffmpeg 6.1.1 command; its sha256 matched the manifest (`e7832cdf…`) before import.
+- Owner-approved choices: **murmur** (shot 12) = `murmur-1.wav` ("360703 eguobyte large-crowd-medium-distance-stereo",
+  CC0, eguobyte), placed at gain −27 dB (it measures 9.4 LU quieter than the old synthesis, which sat at −36 dB).
+  **Kept as our CC0 synthesis:** crows (recording 1 is 1.7 s; recording 2 is a music track), hooves (galloping herd;
+  a Pixabay-sourced upload), breeze (recording 1 is a howling gale; recording 2 is a spoken sentence), and night,
+  wheels, broom and pot.
+- Placement file: `V/sfx/fx-f01s014-v13.json` (v12's `fx-f01s014.json` with the murmur entry changed).
+
+## Rebuild
+
+- `cue --root R --film 1 --scene f01s014 --stems adopt-f01s014-music-f5b90329a1 --fx V/sfx/fx-f01s014-v13.json`: exit 0,
+  −15.9 LUFS, −3.8 dBTP, voice over music 17.0 dB; cue accepted the murmur's record as CC0.
+- `film … --shots --scene f01s014 --burn` (same arguments as v12): exit 0. `qc --root R`: result `pass`, `failed` empty.
+  Face NOT JUDGED (no face found): shots 1, 2, 3, 9 (shot 3, the empty bed, is newly not judged under the calibrated
+  face gate; there is no face in it).
+
+## Checks
+
+- Picture against v12 (burned): PSNR infinite, i.e. every frame identical.
+- Scene mix against v12, 0–48 s: the same audio apart from an overall 0.08 dB level shift from loudness normalisation
+  (residual 82 dB below the signal). 48.6–54.5 s: the murmur changed, as intended.
+
+**Verdict:** only the neighbours' murmur changed; picture, voice, music and every other sound are as in v12. Listening is the
+owner's.
+
+---
+
 # বিচারক scene 14 v12 (28 Nov 2026: credits name the author only; no AI notice or narrator credit on screen; the disclosure is in the file metadata)
 
 Operator run, `eav` commands only. The code ran from a clean worktree of commit `5d64365` (scratchpad `wt-v12`) against the
