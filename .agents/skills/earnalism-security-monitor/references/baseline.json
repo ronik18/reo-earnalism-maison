@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "note": "Expected values for the Earnalism security monitor. Changed only through a reviewed PR by Root; the monitor never edits this file. Spec: docs/superpowers/specs/2026-11-28-content-protection-and-security-monitor-design.md section 9; preflight rulings S4 and S7.",
+  "hosts": {
+    "site": "theearnalism.com",
+    "assets": "assets-maison.theearnalism.com",
+    "origin": "reo-earnalism-maison-qa.onrender.com",
+    "private_r2_endpoint_pattern": "^[0-9a-f]{32}\\.r2\\.cloudflarestorage\\.com$",
+    "summary_path": "/api/v1/health/security",
+    "summary_probe_header": "X-Health-Probe",
+    "signin_probe_path": "/api/v1/auth/login",
+    "region_unavailable_code": "service_region_unavailable",
+    "origin_forbidden_code": "origin_forbidden"
+  },
+  "headers": {
+    "hsts_min_seconds": 31536000,
+    "x_content_type_options": "nosniff",
+    "referrer_policy": "strict-origin-when-cross-origin",
+    "x_frame_options": "DENY",
+    "permissions_policy": "camera=(), microphone=(), geolocation=(), usb=(), payment=(self)",
+    "permissions_policy_payment_hosts_when_enabled": true,
+    "cross_origin_resource_policy_private": "same-origin",
+    "cross_origin_resource_policy_public_covers": "cross-origin",
+    "private_cache_control_contains": ["private", "no-store"]
+  },
+  "csp": {
+    "forbidden_sources": ["'unsafe-inline'", "'unsafe-eval'"],
+    "placeholders": {
+      "$ASSETS": "https://assets-maison.theearnalism.com",
+      "$PRIVATE_R2": "the private R2 S3 endpoint matching hosts.private_r2_endpoint_pattern"
+    },
+    "directives": {
+      "default-src": ["'self'"],
+      "img-src": ["'self'", "data:", "$ASSETS"],
+      "style-src": ["'self'", "$ASSETS"],
+      "script-src": ["'self'", "$ASSETS"],
+      "font-src": ["'self'", "$ASSETS"],
+      "connect-src": ["'self'", "$PRIVATE_R2", "$ASSETS"],
+      "media-src": ["'self'", "blob:", "$PRIVATE_R2"],
+      "frame-src": ["'none'"],
+      "base-uri": ["'self'"],
+      "frame-ancestors": ["'none'"],
+      "form-action": ["'self'"]
+    },
+    "report_uri": "/api/v1/security/csp-reports",
+    "when_enabled": {
+      "razorpay": {
+        "summary_flag": "razorpay.enabled",
+        "script-src": ["https://checkout.razorpay.com"],
+        "connect-src": ["https://api.razorpay.com"],
+        "frame-src": ["https://api.razorpay.com", "https://checkout.razorpay.com"]
+      },
+      "paddle_sandbox": {
+        "summary_flag": "paddle.enabled and paddle.environment == sandbox",
+        "script-src": ["https://cdn.paddle.com"],
+        "connect-src": ["https://sandbox-api.paddle.com"],
+        "frame-src": ["https://sandbox-buy.paddle.com"]
+      },
+      "paddle_live": {
+        "summary_flag": "paddle.enabled and paddle.environment == live",
+        "script-src": ["https://cdn.paddle.com"],
+        "connect-src": ["https://api.paddle.com"],
+        "frame-src": ["https://buy.paddle.com"]
+      },
+      "video": {
+        "summary_flag": "features.video",
+        "script-src": ["https://embed.cloudflarestream.com"],
+        "connect-src": ["https://customer-<id>.cloudflarestream.com"],
+        "media-src": ["https://customer-<id>.cloudflarestream.com"],
+        "frame-src": ["https://customer-<id>.cloudflarestream.com"],
+        "stream_host_pattern": "^customer-[a-z0-9]+\\.cloudflarestream\\.com$"
+      }
+    }
+  },
+  "cookies": {
+    "names": ["__Host-earnalism_session", "__Host-earnalism_csrf", "__Host-earnalism_device"],
+    "secure": true,
+    "httponly": ["__Host-earnalism_session", "__Host-earnalism_device"],
+    "samesite": "Lax",
+    "domain_attribute": false,
+    "path": "/"
+  },
+  "robots_disallow": ["/api/", "/admin/", "/en/staff/", "/bn/staff/", "/*/read/", "/*/listen/", "/*/watch/", "/*/vault/"],
+  "robots_allow": ["/api/v1/content/covers/"],
+  "sitemap_forbidden_substrings": ["/read/", "/listen/", "/watch/", "/staff/", "/vault/", "/admin/", "/api/"],
+  "summary_expected": {
+    "schema_version": 1,
+    "environment": "production",
+    "debug": false,
+    "features": {"video_download": false},
+    "offline_text_audio_requires": {
+      "note": "Owner answer 28 Nov 2026 (preflight S4): offline reading is kept, encrypted in-app only, account-bound, 30-day expiry. offline_text_audio true passes only when the summary carries this marker from Task A6; true without it fails.",
+      "offline_storage": "encrypted_account_bound",
+      "offline_licence_max_days": 30
+    },
+    "free_access": true,
+    "razorpay": {"enabled": false, "mode": "test"},
+    "paddle": {"enabled": false, "environment": "sandbox"},
+    "security_event_logging": true,
+    "staff_mfa_required": true,
+    "media_storage": "r2",
+    "runtime_role_is_owner": false,
+    "pending_migrations": 0,
+    "staff": {"without_confirmed_mfa": 0}
+  },
+  "neon_roles": {
+    "allowed": ["neondb_owner", "maison_app", "maison_backup"],
+    "owner": "neondb_owner",
+    "runtime": "maison_app",
+    "backup_read_only": "maison_backup",
+    "pooler_required": true,
+    "plan": "launch",
+    "not_available_on_plan": ["ip_allow", "protected_branches"]
+  },
+  "render": {
+    "auto_deploy": false,
+    "commit_must_equal": "origin/main or the stated deploy commit",
+    "suspended_services_allowed": 0,
+    "env_values_requested": false
+  },
+  "cloudflare": {
+    "ssl_mode": "strict",
+    "min_tls_version": "1.2",
+    "origin_header_transform_rule_present": true,
+    "origin_header_value_read": false,
+    "cache_rules": "recorded by Task E3 from the first reviewed read; until then cf.zone reports cache rules as unrecorded"
+  },
+  "payments": {
+    "razorpay": {"mode": "test", "key_prefix_while_not_live_approved": "rzp_test_"},
+    "paddle": {
+      "environment": "sandbox",
+      "notification_url": "https://theearnalism.com/api/v1/webhooks/paddle",
+      "notification_active": true,
+      "expected_events": "recorded by Task E3 from the payments plan's subscribed event list"
+    }
+  },
+  "django_deploy_accepted_warnings": [],
+  "thresholds": {
+    "tls_min_days_left": 14,
+    "tls_min_version": "TLSv1.2",
+    "presigned_dead_after_seconds": 35,
+    "reader_window_max_blocks": 60,
+    "reader_window_max_chars": 15000,
+    "signin_probe_attempts": 6,
+    "r2_class_b_free_monthly": 10000000,
+    "r2_class_b_warn_fraction": 0.7,
+    "activity": {
+      "content_holds_new": 0,
+      "content_holds_active": 0,
+      "webhook_signature_failures": 0,
+      "csp_reports_total": 0,
+      "security_alerts_pending": 0
+    },
+    "score_weights": {"critical": 25, "high": 10, "medium": 4, "low": 1},
+    "urgent_severities": ["critical", "high"],
+    "alert_max_lines": 12
+  }
+}

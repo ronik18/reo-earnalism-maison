@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Earnalism security monitor: command-line entry point.
+
+Read-only. Never deploys, never changes provider settings, GET-only provider calls. Every check in
+references/checks.md is registered here; a check without its credential, host or tool, or one whose
+implementation has not landed yet, reports ``not_run`` and never ``pass``.
+
+Exit codes: 0 no critical/high failure, 1 at least one critical/high failure, 2 monitor error.
+Standard library only.
+"""
+import argparse
+import datetime as _dt
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import uuid
+from pathlib import Path
+
+SKILL = Path(__file__).resolve().parents[1]
+BASELINE = SKILL / "references" / "baseline.json"
+STATUSES = ("pass", "fail", "not_run", "error")
+SEVERITIES = ("critical", "high", "medium", "low")
+WEIGHTS = {"critical": 25, "high": 10, "medium": 4, "low": 1}
+URGENT = ("critical", "high")
+TRIGGERS = ("daily", "after_deploy", "manual")
+
+
+class MonitorError(Exception):
+    """Bad input or a refused operation: exit 2."""
+
+
+class Check:
+    __slots__ = ("id", "area", "severity", "hosts", "credentials", "tools", "network", "task", "run")
+
+    def __init__(self, id, area, severity, hosts, credentials=(), tools=(), network=True, task="", run=None):
+        assert severity in SEVERITIES, severity
+        self.id, self.area, self.severity = id, area, severity
+        self.hosts, self.credentials, self.tools = tuple(hosts), tuple(credentials), tuple(tools)
+        self.network, self.task, self.run = network, task, run
+
+
+SITE, ASSETS, ORIGIN = "theearnalism.com", "assets-maison.theearnalism.com", "reo-earnalism-maison-qa.onrender.com"
+PROBE = ("MONITOR_PROBE_SECRET",)
+MEMBER = ("MONITOR_MEMBER_EMAIL", "MONITOR_MEMBER_PASSWORD")
+
+# Order follows references/checks.md. ``run`` stays None until the implementing task (E2/E3/E4) lands.
+REGISTRY = (
+    Check("tls.cert", "live", "high", (SITE, ASSETS), task="E2"),
+    Check("headers.core", "live", "high", (SITE,), task="E2"),
+    Check("headers.csp", "live", "high", (SITE,), task="E2"),
+    Check("cookies", "live", "high", (SITE,), task="E2"),
+    Check("robots.sitemap", "live", "medium", (SITE,), task="E2"),
+    Check("access.anonymous", "live", "critical", (SITE,), task="E2"),
+    Check("access.origin_bypass", "live", "critical", (ORIGIN,), task="E2"),
+    Check("access.private_bucket", "live", "critical", ("<account>.r2.cloudflarestorage.com",), task="E2"),
+    Check("grant.expiry", "live", "high", (SITE,), MEMBER, task="E2"),
+    Check("ratelimit.respond", "live", "medium", (SITE,), task="E2"),
+    Check("summary.flags", "app", "high", (SITE,), PROBE, task="E2"),
+    Check("summary.activity", "app", "medium", (SITE,), PROBE, task="E2"),
+    Check("render.deploy", "render", "high", ("api.render.com",), ("MONITOR_RENDER_API_KEY",), task="E3"),
+    Check("neon.roles", "neon", "high", ("console.neon.tech",), ("MONITOR_NEON_API_KEY",), task="E3"),
+    Check("neon.endpoints", "neon", "medium", ("console.neon.tech",), ("MONITOR_NEON_API_KEY",), task="E3"),
+    Check("cf.zone", "cloudflare", "high", ("api.cloudflare.com",), ("MONITOR_CLOUDFLARE_TOKEN",), task="E3"),
+    Check("cost.r2_ops", "cost", "medium", ("api.cloudflare.com",), ("MONITOR_CLOUDFLARE_TOKEN",), task="E3"),
+    Check("pay.razorpay", "payments", "high", (SITE,), PROBE, task="E3"),
+    Check("pay.paddle", "payments", "high", ("api.paddle.com", "sandbox-api.paddle.com"),
+          ("MONITOR_PADDLE_API_KEY",), task="E3"),
+    Check("gh.ci", "github", "medium", ("api.github.com",), tools=("gh",), task="E3"),
+    Check("gh.alerts", "github", "high", ("api.github.com",), tools=("gh",), task="E3"),
+    Check("gh.branch", "github", "low", ("api.github.com",), tools=("gh",), task="E3"),
+    Check("repo.secrets", "repo", "critical", (), network=False, task="E4"),
+    Check("deps.python", "repo", "high", ("pypi.org", "api.osv.dev"), tools=("pip-audit",), task="E4"),
+    Check("deps.node", "repo", "high", ("registry.npmjs.org",), tools=("npm",), task="E4"),
+    Check("django.deploy", "repo", "medium", (), network=False, task="E4"),
+    Check("repo.sw", "repo", "high", (), network=False, task="E2"),
+)
+BY_ID = {check.id: check for check in REGISTRY}
+
+
+def result(check, status, summary, evidence=None, credential=None):
+    assert status in STATUSES, status
+    return {"id": check.id, "area": check.area, "severity": check.severity, "status": status,
+            "summary": summary, "evidence": evidence or {},
+            "needs": {"host": ", ".join(check.hosts) or None,
+                      "credential": credential if credential is not None else (", ".join(check.credentials) or None)}}
+
+
+def run_check(check, ctx):
+    """Run one check. Missing prerequisites give not_run; values of credentials are never read here."""
+    if ctx["offline"] and check.network:
+        return result(check, "not_run", "offline run: network check skipped", {"reason": "offline"})
+    missing = [name for name in check.credentials if not os.environ.get(name)]
+    if missing:
+        hosts = ", ".join(check.hosts) or "local"
+        return result(check, "not_run", f"credential missing: {', '.join(missing)} for {hosts}",
+                      {"reason": "credential_missing", "missing": missing}, ", ".join(missing))
+    absent = [tool for tool in check.tools if shutil.which(tool) is None]
+    if absent:
+        return result(check, "not_run", f"tool missing: {', '.join(absent)}",
+                      {"reason": "tool_missing", "missing": absent})
+    if check.run is None:
+        return result(check, "not_run", f"not implemented yet (Task {check.task})",
+                      {"reason": "not_implemented", "task": check.task})
+    try:
+        out = check.run(check, ctx)
+    except MonitorError:
+        raise
+    except Exception as exc:  # A crashing check is an error result, never a pass.
+        return result(check, "error", f"check raised {type(exc).__name__}", {"reason": "exception"})
+    if out.get("status") not in STATUSES:
+        return result(check, "error", "check returned an invalid status", {"reason": "invalid_status"})
+    return out
+
+
+def score(results):
+    lost = sum(WEIGHTS[r["severity"]] for r in results if r["status"] == "fail")
+    return max(0, 100 - lost)
+
+
+def exit_code(results):
+    return 1 if any(r["status"] == "fail" and r["severity"] in URGENT for r in results) else 0
+
+
+def counts(results):
+    return {status: sum(1 for r in results if r["status"] == status) for status in STATUSES}
+
+
+def alerts(results):
+    order = {sev: i for i, sev in enumerate(SEVERITIES)}
+    failed = sorted((r for r in results if r["status"] == "fail"), key=lambda r: order[r["severity"]])
+    return [{"severity": r["severity"], "text": f"{r['id']}: {r['summary']}",
+             "action": "see references/alerts.md", "urgent": r["severity"] in URGENT} for r in failed]
+
+
+def _git_head():
+    try:
+        out = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10,
+                             cwd=str(SKILL))
+    except (OSError, subprocess.SubprocessError):
+        return None
+    sha = out.stdout.strip()
+    return sha if out.returncode == 0 and re.fullmatch(r"[0-9a-f]{40}", sha) else None
+
+
+def _previous_score(out_dir, exclude):
+    if out_dir is None:
+        return None
+    for path in sorted(out_dir.glob("security-monitor-*.json"), reverse=True):
+        if path.name == exclude:
+            continue
+        try:
+            value = json.loads(path.read_text(encoding="utf-8")).get("score")
+        except (OSError, ValueError, AttributeError):
+            continue
+        if isinstance(value, int):
+            return value
+    return None
+
+
+def report_name(day, trigger, deploy_id):
+    suffix = f"-after-deploy-{deploy_id}" if trigger == "after_deploy" else ""
+    return f"security-monitor-{day}{suffix}.json"
+
+
+def alert_text(report, report_path=None):
+    day = _dt.date.fromisoformat(report["started_at"][:10])
+    label = {"daily": "daily", "manual": "manual"}.get(report["trigger"], f"after deploy {report['deploy_id']}")
+    was = f" (was {report['previous_score']})" if report["previous_score"] is not None else ""
+    lines = [f"Earnalism security — {day.day} {day.strftime('%b %Y')} {label} — score {report['score']}{was}"]
+    if report["alerts"]:
+        lines.append("Needs you:")
+        lines += [f"{i}. [{a['severity']}] {a['text']}" for i, a in enumerate(report["alerts"], 1)]
+    else:
+        lines.append(f"No action needed — score {report['score']}")
+    unchecked = [c["id"] for c in report["checks"] if c["status"] in ("not_run", "error")]
+    if unchecked:
+        lines.append(f"Not checked: {len(unchecked)} ({', '.join(unchecked)})")
+    if report_path:
+        lines.append(f"Report: {report_path}")
+    return "\n".join(lines[:11] + ([lines[-1]] if len(lines) > 11 else []))
+
+
+def parse(argv):
+    p = argparse.ArgumentParser(prog="monitor.py", description="Earnalism security monitor (read-only).")
+    p.add_argument("--trigger", choices=TRIGGERS)
+    p.add_argument("--deploy-id")
+    p.add_argument("--commit")
+    p.add_argument("--only", help="comma-separated check ids")
+    p.add_argument("--offline", action="store_true", help="no network; network checks are not_run")
+    p.add_argument("--out", help="directory for the JSON report")
+    p.add_argument("--list", action="store_true", help="print registered check ids and exit")
+    return p.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse(argv)
+    if args.list:
+        for check in REGISTRY:
+            print(f"{check.id} {check.area} {check.severity}")
+        return 0
+    if not args.trigger:
+        raise MonitorError("--trigger is required")
+    if args.commit is not None and not re.fullmatch(r"[0-9a-f]{40}", args.commit):
+        raise MonitorError("--commit must be a full 40-character lowercase SHA")
+    if args.deploy_id is not None and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", args.deploy_id):
+        raise MonitorError("--deploy-id must match [A-Za-z0-9_-]{1,64}")
+    if args.trigger == "after_deploy" and not (args.deploy_id and args.commit):
+        raise MonitorError("--trigger after_deploy needs --deploy-id and --commit")
+    selected = list(REGISTRY)
+    if args.only:
+        wanted = [item.strip() for item in args.only.split(",") if item.strip()]
+        unknown = [item for item in wanted if item not in BY_ID]
+        if unknown or not wanted:
+            raise MonitorError(f"unknown check id: {', '.join(unknown) or '(none given)'}")
+        selected = [check for check in REGISTRY if check.id in wanted]
+    baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
+    started = _dt.datetime.now(_dt.timezone.utc)
+    ctx = {"offline": args.offline, "baseline": baseline, "trigger": args.trigger,
+           "deploy_id": args.deploy_id, "commit": args.commit}
+    results = [run_check(check, ctx) for check in selected]
+    finished = _dt.datetime.now(_dt.timezone.utc)
+    out_dir = Path(args.out) if args.out else None
+    name = report_name(started.date().isoformat(), args.trigger, args.deploy_id)
+    report = {"schema_version": 1, "run_id": str(uuid.uuid4()), "trigger": args.trigger,
+              "started_at": started.strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "finished_at": finished.strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "commit": args.commit or _git_head(), "live_commit": None, "deploy_id": args.deploy_id,
+              "score": score(results), "previous_score": _previous_score(out_dir, name),
+              "counts": counts(results), "checks": results, "alerts": alerts(results), "autofix": None}
+    if out_dir is None:
+        print(json.dumps(report, indent=2, sort_keys=False))
+    else:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        path = out_dir / name
+        path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print(alert_text(report, path.as_posix()))
+    return exit_code(results)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except MonitorError as exc:
+        print(f"monitor error: {exc}", file=sys.stderr)
+        sys.exit(2)
+    except SystemExit:
+        raise
+    except Exception as exc:  # Any crash is a monitor error, never a clean run.
+        print(f"monitor error: {type(exc).__name__}: {exc}", file=sys.stderr)
+        sys.exit(2)
