@@ -138,3 +138,84 @@ class PublicClientContextTests(TestCase):
         request.user=AnonymousUser();request.session={};request.trusted_client_ip='2001:db8::5'
         self.assertEqual(self.middleware(request)['RateLimit-Limit'],'30')
         self.assertEqual(self.called,1)
+
+
+class ClientNetworkIdentityTests(TestCase):
+    """Fix round 1: one IPv6 /64 is one client for every policy; IPv4 is unchanged."""
+    def setUp(self):
+        self.factory=RequestFactory()
+        self.middleware=MemberRateLimitMiddleware(lambda request:JsonResponse({'ok':True}))
+        clock=patch('accounts.services.time.time',return_value=1795000010.25);clock.start();self.addCleanup(clock.stop)
+
+    def search(self,trusted):
+        request=self.factory.get('/api/v1/search',REMOTE_ADDR='127.0.0.1')
+        request.user=AnonymousUser();request.session={};request.trusted_client_ip=trusted;request.request_id=str(uuid.uuid4())
+        return self.middleware(request)
+
+    def test_identity_normalisation(self):
+        from ipaddress import ip_address
+        from core.rate_limits import client_network
+        self.assertEqual(client_network(ip_address('2001:db8:1:2:aaaa::1')),'2001:db8:1:2::/64')
+        self.assertEqual(client_network(ip_address('2001:db8:1:2:ffff:ffff:ffff:ffff')),'2001:db8:1:2::/64')
+        self.assertEqual(client_network(ip_address('203.0.113.7')),'203.0.113.7')
+        self.assertEqual(client_network(ip_address('::ffff:203.0.113.7')),'203.0.113.7')
+
+    @override_settings(LOCAL=False)
+    def test_addresses_in_one_64_share_a_bucket(self):
+        for n in range(30):self.assertEqual(self.search('2001:db8:5:6::'+format(n+1,'x')).status_code,200)
+        self.assertEqual(self.search('2001:db8:5:6:dead:beef:0:1').status_code,429)
+        self.assertEqual(RateLimitBucket.objects.filter(purpose='api_search').count(),1)
+        # A different /64 is a different client.
+        self.assertEqual(self.search('2001:db8:5:7::1').status_code,200)
+        self.assertEqual(RateLimitBucket.objects.filter(purpose='api_search').count(),2)
+
+    @override_settings(LOCAL=False)
+    def test_ipv4_unchanged_and_mapped_ipv6_is_the_ipv4_client(self):
+        for n in range(30):self.assertEqual(self.search('203.0.113.7').status_code,200)
+        self.assertEqual(self.search('::ffff:203.0.113.7').status_code,429)
+        self.assertEqual(self.search('203.0.113.8').status_code,200)
+        self.assertEqual(RateLimitBucket.objects.filter(purpose='api_search').count(),2)
+
+    @override_settings(LOCAL=False)
+    def test_malformed_ip_fails_closed(self):
+        for trusted in [None,'','not-an-ip','2001:db8::/64','203.0.113.1, 203.0.113.2']:
+            response=self.search(trusted)
+            self.assertEqual(response.status_code,503,trusted)
+            self.assertEqual(json.loads(response.content)['code'],'client_context_unavailable')
+        self.assertFalse(RateLimitBucket.objects.exists())
+
+
+class ExpiredBucketCleanupTests(TestCase):
+    def make_expired(self,count,purpose='api_public_read'):
+        from datetime import timedelta
+        from django.utils import timezone
+        past=timezone.now()-timedelta(minutes=5)
+        RateLimitBucket.objects.bulk_create([RateLimitBucket(key_hash=format(n,'064x'),purpose=purpose,window=1,count=1,expires_at=past) for n in range(count)])
+
+    def test_cleanup_loops_until_no_expired_bucket_remains(self):
+        from django.utils import timezone
+        from datetime import timedelta
+        from core.rate_limits import cleanup_expired_rate_buckets
+        self.make_expired(25)
+        live=RateLimitBucket.objects.create(key_hash='f'*64,purpose='api_search',window=2,count=1,expires_at=timezone.now()+timedelta(minutes=1))
+        self.assertEqual(cleanup_expired_rate_buckets(batch=10),{'deleted':25,'time_budget_exhausted':False})
+        self.assertEqual(list(RateLimitBucket.objects.all()),[live])
+
+    def test_cleanup_stops_at_its_time_budget(self):
+        from core.rate_limits import cleanup_expired_rate_buckets
+        self.make_expired(25)
+        ticks=iter([0,6,12,18])
+        self.assertEqual(cleanup_expired_rate_buckets(batch=10,max_seconds=5,clock=lambda:next(ticks)),{'deleted':10,'time_budget_exhausted':True})
+        self.assertEqual(RateLimitBucket.objects.count(),15)
+
+    def test_run_maintenance_clears_more_than_one_batch(self):
+        import io
+        from unittest.mock import patch as mock_patch
+        from django.core.management import call_command
+        self.make_expired(2500)
+        with mock_patch('core.jobs.run_due_jobs',return_value={'processed':0}):
+            call_command('run_maintenance',stdout=io.StringIO())
+        self.assertFalse(RateLimitBucket.objects.exists())
+        from core.models import OutboxJob
+        receipt=OutboxJob.objects.get(dedupe_key='scheduled-run:maintenance:v1').payload['latest']
+        self.assertEqual(receipt['counts']['rate_counters'],{'deleted':2500,'time_budget_exhausted':False})

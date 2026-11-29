@@ -79,8 +79,36 @@ def _client_ip(request):
     # headers and the proxy peer address are never a substitute for that attestation.
     value=getattr(request,'trusted_client_ip',None)
     if value is None and settings.LOCAL:value=request.META.get('REMOTE_ADDR')
-    try:return str(ipaddress.ip_address(value))
+    try:address=ipaddress.ip_address(value)
     except (ValueError,TypeError):return None
+    return client_network(address)
+
+
+def client_network(address):
+    """Rate identity for one client network: an IPv4 address, or the IPv6 /64 it sits in.
+
+    One IPv6 subscriber is normally given a whole /64, so per-address keys could be
+    rotated through millions of free addresses. IPv4-mapped IPv6 is the IPv4 client.
+    """
+    if address.version==6 and address.ipv4_mapped is not None:address=address.ipv4_mapped
+    if address.version==4:return str(address)
+    return str(ipaddress.ip_network(str(address)+'/64',strict=False))
+
+
+RATE_CLEANUP_BATCH=1000
+RATE_CLEANUP_SECONDS=5
+
+
+def cleanup_expired_rate_buckets(batch=RATE_CLEANUP_BATCH,max_seconds=RATE_CLEANUP_SECONDS,clock=None):
+    """Delete expired rate windows in bounded batches until none remain or the time budget is spent."""
+    import time
+    from accounts.services import cleanup_rate_buckets
+    clock=clock or time.monotonic
+    started=clock();deleted=0
+    while True:
+        count=cleanup_rate_buckets(limit=batch).get('deleted',0);deleted+=count
+        if count<batch:return {'deleted':deleted,'time_budget_exhausted':False}
+        if clock()-started>=max_seconds:return {'deleted':deleted,'time_budget_exhausted':True}
 
 
 def _public_auth_limit(request,name,policy):
