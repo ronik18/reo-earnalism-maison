@@ -1,6 +1,5 @@
 {
   "colab_units": 0.0,
-<<<<<<< HEAD
   "error": null,
   "files": [
     {
@@ -933,15 +932,5 @@
   "status": "done",
   "title_root": "production/audiovisual/thakurda",
   "usd": 0.25074679935951,
-=======
-  "gpu": "L4",
-  "job_id": "narration-90d5e987",
-  "pending_run_id": "narration-90d5e987#1",
-  "r2_prefix": "gpu-jobs/thakurda/narration-90d5e987/run-1/",
-  "requested_at": "2026-11-28T12:40:28+00:00",
-  "schema": "earnalism.modal-request.v1",
-  "status": "requested",
-  "title_root": "production/audiovisual/thakurda",
->>>>>>> c7bb45908602b76cb3d60f89348e1b7f8db410f9
   "worst_case_usd": 1.075035
 }

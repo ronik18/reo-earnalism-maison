@@ -1,6 +1,5 @@
 {
   "colab_units": 0.0,
-<<<<<<< HEAD
   "error": null,
   "files": [
     {
@@ -398,15 +397,5 @@
   "status": "done",
   "title_root": "production/audiovisual/nishithe",
   "usd": 0.21407709037740752,
-=======
-  "gpu": "L4",
-  "job_id": "narration-0df5c98d-c2of2",
-  "pending_run_id": "narration-0df5c98d-c2of2#1",
-  "r2_prefix": "gpu-jobs/nishithe/narration-0df5c98d-c2of2/run-1/",
-  "requested_at": "2026-11-28T12:40:31+00:00",
-  "schema": "earnalism.modal-request.v1",
-  "status": "requested",
-  "title_root": "production/audiovisual/nishithe",
->>>>>>> c7bb45908602b76cb3d60f89348e1b7f8db410f9
   "worst_case_usd": 0.77922
 }

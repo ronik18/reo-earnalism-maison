@@ -1,6 +1,5 @@
 {
   "colab_units": 0.0,
-<<<<<<< HEAD
   "error": null,
   "files": [
     {
@@ -998,15 +997,5 @@
   "status": "done",
   "title_root": "production/audiovisual/apad",
   "usd": 0.6275836103436674,
-=======
-  "gpu": "L4",
-  "job_id": "narration-35c43644",
-  "pending_run_id": "narration-35c43644#1",
-  "r2_prefix": "gpu-jobs/apad/narration-35c43644/run-1/",
-  "requested_at": "2026-11-28T12:40:29+00:00",
-  "schema": "earnalism.modal-request.v1",
-  "status": "requested",
-  "title_root": "production/audiovisual/apad",
->>>>>>> c7bb45908602b76cb3d60f89348e1b7f8db410f9
   "worst_case_usd": 1.143023
 }
