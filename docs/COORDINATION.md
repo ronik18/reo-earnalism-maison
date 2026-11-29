@@ -8,7 +8,7 @@ shared file, a provider job or a release, and updates its own row when its lane 
 
 - **Integration line: `claude/wonderful-bardeen-s9k90x`.** It contains `main`, plus the payments, security, Read/Listen
   narration and Phases 5–9 work. Only this line opens pull requests into `main`.
-- **`claude/great-gates-tpoz8n` (audiovisual and skill lane)** merges the integration line into itself. It then lands its
+- **`claude/great-gates-tpoz8n` (audiovisual and skill lane)** merges the integration line into itself after PR #85 lands, then checks every production JSON file is valid. It then lands its
   work through a pull request into the integration line, not directly into `main`.
   - Its own record of work: the hardening, Modal guards, bridge touch-up, scene 14 v5–v14, the autonomy upgrade, and
     the adults-only and six-region change.
@@ -29,7 +29,7 @@ shared file, a provider job or a release, and updates its own row when its lane 
 ## Spending: one route per provider
 
 - **Modal.** The only Modal route is the integration line's `modal-jobs.yml` workflow; Modal requests are committed only
-  on the integration line. The owner's Modal workspace limit is **US$42.50 a month**, shared by all sessions. The
+  on the integration line. Modal spend is capped at the **lower** figure until the owner confirms one figure in both sessions: **US$30 a month and US$6 a title**. That is the integration line's earlier owner instruction. This lane's owner approval (29 Nov) is US$100, limited by Modal Starter's US$42.50 maximum. The
   audiovisual lane's separate Modal HTTPS route (`modal_app.py`, `modal-deploy.yml`) is **retired, never deployed**. Its
   guards (the month cap, run-once claims, the re-run guard and dollar settlement) move into `modal_run.py` in one
   reviewed change.
@@ -46,6 +46,7 @@ shared file, a provider job or a release, and updates its own row when its lane 
 2. Merge `origin/claude/wonderful-bardeen-s9k90x` into `claude/great-gates-tpoz8n`, keeping both sides' features, with
    full skill and app suites.
 3. Port the Modal guards into `modal_run.py`, then retire the duplicate route.
+3b. Set `modal_month_cap_usd` to 30 and add the US$6 per-title Modal cap in that same change.
 4. Build autonomy Tasks 2 (cue feedback) and 3 (orchestrate).
 5. Open a pull request into the integration line.
 
