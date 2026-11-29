@@ -40,13 +40,15 @@ def clean_figure(raw):
     """Return (png bytes, {width, height, sha256, bytes, derivation}); the same input always gives the same bytes."""
     try:
         image = Image.open(io.BytesIO(raw))
+        if image.width * image.height > Image.MAX_IMAGE_PIXELS:
+            raise FigureError('FIGURE_TOO_LARGE', f'{image.width}x{image.height}')
         image.load()
+    except FigureError:
+        raise
     except Image.DecompressionBombError as exc:
         raise FigureError('FIGURE_TOO_LARGE', str(exc)) from exc
     except Exception as exc:
         raise FigureError('FIGURE_UNREADABLE', str(exc)) from exc
-    if image.width * image.height > Image.MAX_IMAGE_PIXELS:
-        raise FigureError('FIGURE_TOO_LARGE', f'{image.width}x{image.height}')
     if image.mode in ('RGBA', 'LA', 'P'):
         rgba = image.convert('RGBA')
         flat = Image.new('RGBA', rgba.size, (255, 255, 255, 255))
@@ -64,8 +66,9 @@ def clean_figure(raw):
     if longest > MAX_SIDE:
         scale = MAX_SIDE / longest
         gray = gray.resize((max(round(gray.width * scale), 1), max(round(gray.height * scale), 1)), Image.LANCZOS)
+    gray.info = {}  # no ICC profile, text or other metadata survives
     out = io.BytesIO()
-    gray.save(out, 'PNG', optimize=True)
+    gray.save(out, 'PNG', optimize=True, icc_profile=None)
     data = out.getvalue()
     return data, {'width': gray.width, 'height': gray.height, 'sha256': sha256(data), 'bytes': len(data),
                   'derivation': DERIVATION}
@@ -95,8 +98,11 @@ def prepare_figures(originals_json):
             'path': f'figures/p{page:03d}.png', 'sha256': derived['sha256'], 'bytes': derived['bytes'],
             'width': derived['width'], 'height': derived['height'], 'content_type': 'image/png',
             'derivation': derived['derivation'],
-            'provenance': {k: original[k] for k in ('file', 'file_page', 'source_url', 'commons_url', 'revision', 'licence', 'sha1_matches_original',
-                                                      'sha256', 'bytes', 'width', 'height', 'sha1')},
+            'provenance': {
+                **{k: original[k] for k in ('file', 'file_page', 'source_url', 'commons_url', 'revision', 'licence',
+                                            'sha1_matches_original', 'sha1')},
+                'original_sha256': original['sha256'], 'original_bytes': original['bytes'],
+                'original_width': original['width'], 'original_height': original['height']},
         }
     return result
 
