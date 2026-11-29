@@ -24710,7 +24710,7 @@
               "boolean",
               "null"
             ],
-            "description": "Readiness only: whether the app's database role can change the schema or administer the cluster (owner, superuser, CREATEROLE, CREATEDB, neon_superuser membership, CREATE on public or the database). Reported, never a readiness failure; null when the check could not run."
+            "description": "Readiness only: whether the app's database role, or any role it is a member of, can change the schema or administer the cluster (superuser, CREATEROLE, CREATEDB, neon_superuser or privileged predefined roles; owner of the database, a schema or public objects; CREATE on the database or any schema; TEMPORARY on the database). Reported, never a readiness failure; null when the check could not run."
           }
         },
         "required": [

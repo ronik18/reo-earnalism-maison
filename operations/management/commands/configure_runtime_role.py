@@ -7,7 +7,7 @@ which may add neon_superuser). This command never creates roles or handles passw
 """
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
-from django.db import connection, transaction
+from django.db import DatabaseError, connection, transaction
 
 from operations import runtime_role
 
@@ -47,10 +47,14 @@ class Command(BaseCommand):
             return
         if not exists:
             raise CommandError(f'Role {role} does not exist. Create it by SQL as {owner} first (password in Neon/Render only).')
-        with transaction.atomic():
-            with connection.cursor() as cursor:
-                for statement in statements:
-                    cursor.execute(statement)
+        try:
+            with transaction.atomic():
+                with connection.cursor() as cursor:
+                    for statement in statements:
+                        cursor.execute(statement)
+        except DatabaseError as exc:
+            raise CommandError(f'Nothing was changed: {exc}'.strip() + f' Likely cause: {role} was not created by {owner} '
+                               f'(ALTER ROLE needs ADMIN on it); recreate it by SQL as {owner}.') from exc
         report = runtime_role.runtime_role_report(connection, role)
         if report['is_owner']:
             flags = ', '.join(flag for flag in runtime_role.OWNER_FLAGS if report[flag])
@@ -64,4 +68,4 @@ class Command(BaseCommand):
                               'it has no table grants there. Revoke CONNECT from PUBLIC on those databases if they hold data.')
         self.stdout.write(self.style.SUCCESS(
             f'{role}: data grants on {database}.public applied; default privileges follow tables created by {owner}; '
-            f'timeouts 5s/2s/10s set; runtime_role_is_owner=false.'))
+            f'TEMPORARY revoked from PUBLIC and {role}; timeouts 5s/2s/10s set; runtime_role_is_owner=false.'))

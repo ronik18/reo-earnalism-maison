@@ -56,7 +56,7 @@ class RuntimeRoleTests(TestCase):
                 raise SkipTest(f'Test user {cls.owner} lacks CREATEROLE; runtime-role tests need it (CI user maison is superuser).')
             for role in (cls.app_role, cls.bare_role):
                 _drop_role(cursor, role)  # a crashed earlier run of the same test database
-                cursor.execute(f"CREATE ROLE {runtime_role.quote_ident(role)} LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD '{cls.password}'")
+                cursor.execute(f"CREATE ROLE {runtime_role.quote_ident(role)} LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT PASSWORD '{cls.password}'")
             for statement in runtime_role.grant_statements(cls.app_role, database=cls.database, owner=cls.owner):
                 cursor.execute(statement)
         super().setUpClass()
@@ -92,6 +92,8 @@ class RuntimeRoleTests(TestCase):
             'GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO "maison_app"',
             'ALTER DEFAULT PRIVILEGES FOR ROLE "neondb_owner" IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO "maison_app"',
             'ALTER DEFAULT PRIVILEGES FOR ROLE "neondb_owner" IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO "maison_app"',
+            'REVOKE TEMPORARY ON DATABASE "maison" FROM PUBLIC',
+            'REVOKE TEMPORARY ON DATABASE "maison" FROM "maison_app"',
         ])
         self.assertFalse(any('PASSWORD' in s.upper() for s in statements))
 
@@ -124,6 +126,8 @@ class RuntimeRoleTests(TestCase):
             'ALTER TABLE django_migrations RENAME TO a5_forbidden',
             'CREATE VIEW public.a5_forbidden AS SELECT 1',
             'CREATE SEQUENCE public.a5_forbidden',
+            'CREATE TEMP TABLE a5_forbidden (id int)',
+            'CREATE TEMP TABLE maison_payment (LIKE public.maison_payment)',
         ]
         for statement in attempts:
             with self.subTest(statement=statement), self.as_app() as conn, conn.cursor() as cursor:
@@ -160,24 +164,94 @@ class RuntimeRoleTests(TestCase):
         self.assertFalse(any(report[flag] for flag in runtime_role.OWNER_FLAGS))
 
     def test_owner_like_attributes_are_detected(self):
+        q = lambda suffix: runtime_role.quote_ident(_role_name(suffix))
         fake_neon = _role_name('neon_su')
-        with connection.cursor() as cursor:  # rolled back with the test transaction
-            for suffix, attributes in [('su', 'SUPERUSER'), ('cr', 'CREATEROLE'), ('cd', 'CREATEDB'), ('ns', ''), ('own', ''), ('sch', ''), ('dbc', '')]:
-                cursor.execute(f'CREATE ROLE {runtime_role.quote_ident(_role_name(suffix))} NOLOGIN {attributes}')
-            cursor.execute(f'CREATE ROLE {runtime_role.quote_ident(fake_neon)} NOLOGIN')
-            cursor.execute(f'GRANT {runtime_role.quote_ident(fake_neon)} TO {runtime_role.quote_ident(_role_name("ns"))}')
-            cursor.execute(f'ALTER TABLE django_content_type OWNER TO {runtime_role.quote_ident(_role_name("own"))}')
-            cursor.execute(f'GRANT CREATE ON SCHEMA public TO {runtime_role.quote_ident(_role_name("sch"))}')
-            cursor.execute(f'GRANT CREATE ON DATABASE {runtime_role.quote_ident(self.database)} TO {runtime_role.quote_ident(_role_name("dbc"))}')
+        direct = {'su': 'SUPERUSER', 'cr': 'CREATEROLE', 'cd': 'CREATEDB'}
         expected = {'su': 'superuser', 'cr': 'create_role', 'cd': 'create_database', 'ns': 'neon_superuser_member',
-                    'own': 'owns_public_objects', 'sch': 'schema_create', 'dbc': 'database_create'}
+                    'own': 'owns_public_objects', 'fn': 'owns_public_objects', 'sch': 'schema_create',
+                    'osch': 'owns_schema', 'dbc': 'database_create', 'tmp': 'has_temp',
+                    # transitive: NOINHERIT members (SET ROLE is enough), and a two-level chain
+                    'msu': 'superuser', 'mcr': 'create_role', 'mcd': 'create_database', 'chain': 'superuser'}
+        expected.update({f'p{i}': 'privileged_role_member' for i in range(len(runtime_role.PRIVILEGED_PREDEFINED_ROLES))})
+        with connection.cursor() as cursor:  # rolled back with the test transaction
+            for suffix in [*expected, 'mid']:
+                cursor.execute(f'CREATE ROLE {q(suffix)} NOLOGIN NOINHERIT {direct.get(suffix, "")}')
+            cursor.execute(f'CREATE ROLE {runtime_role.quote_ident(fake_neon)} NOLOGIN')
+            cursor.execute(f'GRANT {runtime_role.quote_ident(fake_neon)} TO {q("ns")}')
+            for member, target in [('msu', 'su'), ('mcr', 'cr'), ('mcd', 'cd'), ('mid', 'su'), ('chain', 'mid')]:
+                cursor.execute(f'GRANT {q(target)} TO {q(member)}')
+            for i, predefined in enumerate(runtime_role.PRIVILEGED_PREDEFINED_ROLES):
+                cursor.execute(f'GRANT {predefined} TO {q(f"p{i}")}')
+            cursor.execute(f'ALTER TABLE django_content_type OWNER TO {q("own")}')
+            cursor.execute(f'CREATE FUNCTION public.a5_probe_fn() RETURNS int LANGUAGE sql AS $$ SELECT 1 $$')
+            cursor.execute(f'ALTER FUNCTION public.a5_probe_fn() OWNER TO {q("fn")}')
+            cursor.execute(f'GRANT CREATE ON SCHEMA public TO {q("sch")}')
+            cursor.execute(f'CREATE SCHEMA a5_probe_schema AUTHORIZATION {q("osch")}')
+            cursor.execute(f'GRANT CREATE ON DATABASE {runtime_role.quote_ident(self.database)} TO {q("dbc")}')
+            cursor.execute(f'GRANT TEMPORARY ON DATABASE {runtime_role.quote_ident(self.database)} TO {q("tmp")}')
         with patch.object(runtime_role, 'NEON_SUPERUSER', fake_neon):
             for suffix, flag in expected.items():
-                with self.subTest(flag=flag):
+                with self.subTest(role=suffix, flag=flag):
                     report = runtime_role.runtime_role_report(connection, _role_name(suffix))
                     self.assertTrue(report[flag], report)
                     self.assertTrue(report['is_owner'])
             self.assertFalse(runtime_role.runtime_role_report(connection, self.app_role)['is_owner'])
+
+    def test_unknown_value_fails_closed(self):
+        class Cursor:
+            def __enter__(self): return self
+            def __exit__(self, *exc): return False
+            def execute(self, *args): pass
+            def fetchone(self): return ('maison_app', *([False] * (len(runtime_role.OWNER_FLAGS) - 1)), None)
+        class Conn:
+            def cursor(self): return Cursor()
+        with self.assertRaises(ValueError):
+            runtime_role.runtime_role_is_owner(Conn())
+
+    # Guard functions (search_path pinned) -----------------------------------
+    def test_guard_functions_pin_search_path(self):
+        with connection.cursor() as cursor:
+            cursor.execute("""SELECT p.proname, p.proconfig FROM pg_proc p JOIN pg_language l ON l.oid = p.prolang
+                JOIN pg_namespace n ON n.oid = p.pronamespace WHERE l.lanname = 'plpgsql' AND n.nspname = 'public'""")
+            rows = cursor.fetchall()
+        self.assertGreaterEqual(len(rows), 21)
+        for name, config in rows:
+            with self.subTest(function=name):
+                self.assertIn('search_path=pg_catalog, public, pg_temp', config or [])
+
+    def shadow_live_revision(self, cursor, edition, revision):
+        """As the runtime role (TEMP granted here only), make a temp maison_edition_revision claim the draft is live."""
+        cursor.execute(f'GRANT TEMPORARY ON DATABASE {runtime_role.quote_ident(self.database)} TO {runtime_role.quote_ident(self.app_role)}')
+        cursor.execute(f'SET LOCAL ROLE {runtime_role.quote_ident(self.app_role)}')
+        cursor.execute('CREATE TEMP TABLE maison_edition_revision (LIKE public.maison_edition_revision)')
+        cursor.execute('INSERT INTO pg_temp.maison_edition_revision SELECT * FROM public.maison_edition_revision WHERE id = %s', [revision.pk])
+        cursor.execute("UPDATE pg_temp.maison_edition_revision SET state = 'live'")
+        cursor.execute('UPDATE maison_edition SET live_revision_id = %s WHERE id = %s', [revision.pk, edition.pk])
+
+    def test_temp_table_cannot_change_a_guard_outcome(self):
+        import uuid
+        from django.db import IntegrityError, transaction
+        from library.models import Edition, Revision, Work
+        key = uuid.uuid4().hex
+        work = Work.objects.create(slug='a5-' + key, title='A5 probe')
+        edition = Edition.objects.create(work=work, slug='a5-' + key, locale='en')
+        revision = Revision.objects.create(edition=edition, title='A5 draft')  # draft: may not become live
+        with self.assertRaises(IntegrityError), transaction.atomic(), connection.cursor() as cursor:
+            self.shadow_live_revision(cursor, edition, revision)
+        with connection.cursor() as cursor:
+            cursor.execute('RESET ROLE')
+            cursor.execute("SELECT current_user, live_revision_id FROM maison_edition WHERE id = %s", [edition.pk])
+            self.assertEqual(cursor.fetchone(), (self.owner, None))
+        # Control: without the pinned search_path the same shadow does change the outcome.
+        with transaction.atomic():
+            with connection.cursor() as cursor:
+                cursor.execute('ALTER FUNCTION public.maison_edition_live_guard() RESET search_path')
+                self.shadow_live_revision(cursor, edition, revision)
+                cursor.execute('SELECT live_revision_id FROM public.maison_edition WHERE id = %s', [edition.pk])
+                self.assertEqual(cursor.fetchone()[0], revision.pk)
+            transaction.set_rollback(True)
+        with connection.cursor() as cursor:
+            cursor.execute('RESET ROLE')
 
     # Command ---------------------------------------------------------------
     def privilege_snapshot(self, role):
