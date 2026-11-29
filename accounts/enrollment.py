@@ -1,7 +1,9 @@
-"""India's direct electronic account declarations, without an identity vendor.
+"""Adult account declarations, without an identity vendor, in every territory.
 
-These records establish what the account holder declared and permitted, not an
-independent proof of age, identity or legal parenthood.
+Owner instruction, 29 Nov 2026: "Do not collect any child's data anywhere."
+Every new account needs a self-declared 18+ capacity. These records establish
+what the account holder declared, not an independent proof of age or identity.
+The retired India parent method's constants remain only to recognise kept rows.
 """
 from django.conf import settings
 from core.api import DomainError
@@ -15,23 +17,25 @@ PARENT_FIELDS={'parent_declared_adult','guardian_permission','account_notice_ver
 
 
 def enabled():
+    """The India-first launch flag; it no longer gates any adult account route."""
     return getattr(settings,'INDIA_FIRST_LAUNCH_ENABLED',False) is True
 
 
 def account_mode(territory):
-    """'open' asks no age question; anything unconfigured fails closed to 'adult_only'."""
-    return getattr(settings,'MAISON_ACCOUNT_MODES',{}).get(territory,'adult_only')
+    """Every territory is 'adult_only' (owner instruction, 29 Nov 2026); unknown fails closed."""
+    return 'adult_only'
 
 
 def adult_declaration(data,territory=None):
-    """Account notice consent everywhere; an 18+ declaration only in adult_only territories."""
-    if not enabled():return None
+    """Account notice consent and an 18+ declaration before any account is created.
+
+    Owner instruction, 29 Nov 2026: "Do not collect any child's data anywhere."
+    This applies in every territory and environment; no 'open' mode remains.
+    """
     if data.get('account_notice_version')!=ACCOUNT_NOTICE_VERSION or data.get('account_terms_consent') is not True:
         raise DomainError('account_permission_required','Agree to the service terms and account notice to continue.',422)
-    if account_mode(territory)=='open':
-        return {'account_capacity':'not_asked','account_notice_version':ACCOUNT_NOTICE_VERSION,'account_terms_consent':True}
     if data.get('account_capacity')!='adult':
-        raise DomainError('adult_declaration_required','Confirm that you are 18 or older to create an account here.',422)
+        raise DomainError('adult_declaration_required','Confirm that you are 18 or older to create an account. Earnalism accounts are for adults only.',422)
     return {'account_capacity':'adult','account_notice_version':ACCOUNT_NOTICE_VERSION,'account_terms_consent':True}
 
 
@@ -41,12 +45,9 @@ def record_adult(user,declaration,purpose):
 
 
 def parent_declaration(data):
-    if (not enabled() or data.get('parent_declared_adult') is not True
-        or data.get('guardian_permission') is not True
-        or data.get('account_notice_version')!=ACCOUNT_NOTICE_VERSION
-        or data.get('account_terms_consent') is not True):
-        raise DomainError('guardian_permission_required','Confirm that you are18 or older, are this reader’s parent or legal guardian, and permit the stated account purposes.',422)
-    return {'parent_declared_adult':True,'guardian_permission':True,'account_notice_version':ACCOUNT_NOTICE_VERSION,'account_terms_consent':True}
+    """Retired 29 Nov 2026: no parent/guardian route creates a child account anywhere."""
+    from .guardian import enabled as guardian_enabled
+    guardian_enabled()
 
 
 def become_independent_with_password(request,email,password,*,password_consent=None,account_capacity=None,account_notice_version=None,account_terms_consent=None):
@@ -64,7 +65,6 @@ def become_independent_with_password(request,email,password,*,password_consent=N
     from .models import User,GuardianAuthorization,EmailActionToken
     from datetime import timedelta
     from .password_consent import record_password_purpose_consent
-    if not enabled():raise DomainError('not_found','Not found.',404)
     declaration=adult_declaration({'account_capacity':account_capacity,'account_notice_version':account_notice_version,'account_terms_consent':account_terms_consent})
     # Same account-wide guess guard as sign-in (security finding F1/F2): no
     # email-only lockout bucket, and every failure counts toward one cap.
@@ -90,6 +90,11 @@ def become_independent_with_password(request,email,password,*,password_consent=N
             user.guardian_managed=False;user.version+=1;user.save(update_fields=['guardian_managed','version'])
             _revoke_child_sessions(user.pk)
             EmailActionToken.objects.filter(user=user,consumed_at=None).update(consumed_at=timezone.now())
+            # A former parent's queued request can no longer act on this adult's account.
+            from core.models import OutboxJob
+            from django.db.models import Q
+            OutboxJob.objects.filter(Q(payload__has_key='guardian_authorization_id')|Q(payload__operator_request=True),actor=user,kind__startswith='privacy_',status__in=['pending','blocked','claimed']).update(
+                status='cancelled',result={'status':'cancelled_independent_capacity'},lease_owner='',locked_until=None)
             audit(user,'account.independent_capacity',user,{'notice_version':declaration['account_notice_version'],'assurance':'self_declaration'})
         record_password_purpose_consent(user,'reauthentication',password_consent)
         record_adult(user,declaration,'independent_capacity')

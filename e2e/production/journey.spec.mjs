@@ -4,7 +4,8 @@
 // cover revalidation (ETag/304), Reader chapter open and chapter turn, progress
 // reaching Vault "Continue", save/unsave, and a learning track.
 //
-// Production serves the launch countries (IN, US, GB, BR, SG, MY, ID, PH, TH):
+// Production serves the launch countries (IN, US, GB, SG, PH, TH; BR, MY and ID were
+// deferred by the owner on 29 Nov 2026):
 // elsewhere the edge returns 403 `service_region_unavailable`. From any other
 // country only the liveness check runs; every other test is skipped with that
 // reason, never reported as passed.

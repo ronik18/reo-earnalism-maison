@@ -1,12 +1,96 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 268332,
+      "path": "f01s003-004.wav",
+      "sha256": "202c6252bdaa9ad7214dae0aec13454405b73f7a9e146c23dad524b4065fb37b"
+    },
+    {
+      "bytes": 818116,
+      "path": "f01s007-001.wav",
+      "sha256": "c3d313f5c132110816c6c2f8cc52e6f59f00881bf05aa90553bd5c6830c6ec56"
+    },
+    {
+      "bytes": 487416,
+      "path": "f01s011-002.wav",
+      "sha256": "0583ca0f4dc01909e9eb572fa4d59e8bb17b619cd0466cb644ff4339f2d6bd2f"
+    },
+    {
+      "bytes": 259116,
+      "path": "f01s011-003.wav",
+      "sha256": "e845d6f3e6e909250f52ff17f9ea11a518148e781095b3b17ecd2b41ff9a1252"
+    },
+    {
+      "bytes": 770040,
+      "path": "f01s011-005.wav",
+      "sha256": "ab833cab29af3ec1ca185a2fb88e6cf2c294fb52dc397e58fda40e191e70ce04"
+    },
+    {
+      "bytes": 610296,
+      "path": "f01s013-005.wav",
+      "sha256": "cb1618843cd8e0d7780df687c816a6c899f1fc0f9cdf7436becd9844634d9d04"
+    },
+    {
+      "bytes": 336940,
+      "path": "f01s013-006.wav",
+      "sha256": "2a111819df5edf16cd757fc88c2d5fc9c41978213f8f0d8705a0a880c162f600"
+    },
+    {
+      "bytes": 593912,
+      "path": "f01s014-002.wav",
+      "sha256": "1b25461020f6a5ef7684f7b185736651b7f13fd619d0db39ce9979e493a48292"
+    },
+    {
+      "bytes": 271404,
+      "path": "f01s018-006.wav",
+      "sha256": "a0e50fd48b46268b163ef3ef511f12c6566c46b7d330ce999bff18fefadba588"
+    },
+    {
+      "bytes": 1029164,
+      "path": "f01s021-003.wav",
+      "sha256": "30b9006becbe43cbb68813410b739e76a9e5b6609f5417ada8995476eb4c7c68"
+    },
+    {
+      "bytes": 23154,
+      "path": "inputs.zip",
+      "sha256": "7d31c29015024eee92db84b5c3143876d349bbad2ef88b8286e755714a18ea9a"
+    },
+    {
+      "bytes": 2056,
+      "path": "manifest.json",
+      "sha256": "e53475a3ab2e9382ad0cc14afd0e4f8beb5085e798e947dd5e70a75178ff7af6"
+    },
+    {
+      "bytes": 2392,
+      "path": "progress.jsonl",
+      "sha256": "516301bda319177535a62f98c588be6910f814f38734a64ed2a1fb652b4b373e"
+    },
+    {
+      "bytes": 894,
+      "path": "sessions.jsonl",
+      "sha256": "b98dccdda123f066acd9e7ba21f3ac06fe264b34208caa6e5efc839c5b8a0f32"
+    }
+  ],
+  "finished_at": "2026-11-29T10:57:48+00:00",
   "gpu": "L4",
   "job_id": "narration-f382d0a6-c1of2-u1",
+  "modal_contacted_at": "2026-11-29T10:41:12+00:00",
   "pending_run_id": "narration-f382d0a6-c1of2-u1#1",
   "r2_prefix": "gpu-jobs/madhyabartini/narration-f382d0a6-c1of2-u1/run-1/",
   "requested_at": "2026-11-29T09:41:07+00:00",
+  "run": {
+    "error": null,
+    "run_id": "narration-f382d0a6-c1of2-u1#1",
+    "seconds": 969.9494478240001,
+    "status": "ok",
+    "usd": 0.26916097177116005
+  },
   "schema": "earnalism.modal-request.v1",
-  "status": "requested",
+  "seconds": 969.9494478240001,
+  "status": "done",
   "title_root": "production/audiovisual/madhyabartini",
+  "usd": 0.26916097177116005,
   "worst_case_usd": 0.616883
 }

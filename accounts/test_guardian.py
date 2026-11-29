@@ -8,11 +8,14 @@ from core.api import DomainError
 from core.models import OperationReceipt
 from .models import User,GuardianAuthorization,Device
 from . import guardian
+import unittest
+RETIRED = 'Retired 29 Nov 2026: owner instruction "Do not collect any child\'s data anywhere." The guardian/parent child-account route refuses everywhere; see accounts/test_no_child_data.py.'
 
 POLICY={'IN:privacy_access:notice-v1:synthetic-manual-v1':{'enabled':True,'max_lifetime_seconds':3600}}
 PASS='Original-Guardian-Fixture-47'
 
 
+@unittest.skip(RETIRED)
 @override_settings(LOCAL=True,GUARDIAN_AUTHORIZATION_ENABLED=True,GUARDIAN_AUTHORIZATION_POLICIES=POLICY,STAFF_MFA_REQUIRED=True)
 class GuardianFoundationTests(TestCase):
     def setUp(self):

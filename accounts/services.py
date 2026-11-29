@@ -87,6 +87,11 @@ def _token_value(action):
 
 
 def _create_action(user,purpose,return_path='/',locale='en'):
+    if getattr(user,'guardian_managed',False):
+        from .guardian import account_available
+        # A kept child account gets no sign-in, reset or verification mail
+        # (owner instruction, 29 Nov 2026). Callers still answer generically.
+        if not account_available(user):return None
     now=timezone.now()
     EmailActionToken.objects.filter(user=user,purpose=purpose,consumed_at__isnull=True).update(consumed_at=now)
     action=EmailActionToken(id=uuid.uuid4(),user=user,email_normalized=user.email,purpose=purpose,
@@ -99,7 +104,11 @@ def _create_action(user,purpose,return_path='/',locale='en'):
 
 def register_member(email,password,display_name='',locale='en',return_path='/',*,password_consent=None,_return_created_user=False,account_capacity=None,account_notice_version=None,account_terms_consent=None,_guardian_account=False,territory=None):
     from .enrollment import adult_declaration,record_adult
-    declaration=None if _guardian_account else adult_declaration({'account_capacity':account_capacity,'account_notice_version':account_notice_version,'account_terms_consent':account_terms_consent},territory)
+    if _guardian_account:
+        # Owner instruction, 29 Nov 2026: no account is created for a child.
+        from .guardian import enabled as guardian_enabled
+        guardian_enabled()
+    declaration=adult_declaration({'account_capacity':account_capacity,'account_notice_version':account_notice_version,'account_terms_consent':account_terms_consent},territory)
     email=_email(email);_password(password);safe_return_path(return_path);check_rate('registration',email,3,3600)
     if locale not in ('en','bn') or not isinstance(display_name,str) or len(display_name)>100:
         raise DomainError('validation_error','Invalid profile fields.',422)

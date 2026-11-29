@@ -29,10 +29,11 @@ MAISON_LOCAL_FIXTURES = LOCAL
 INDIA_FIRST_LAUNCH_ENABLED = not LOCAL
 from .territories import parse_service_territories, validate_account_modes, validate_territory_notices
 MAISON_SERVICE_TERRITORIES = parse_service_territories(os.getenv('MAISON_SERVICE_TERRITORIES', ''), MAISON_PUBLICATION_TERRITORIES)
-# 'open': no age question; 'adult_only': self-declared 18+. Owner-approved 22 Nov 2026
-# (docs/superpowers/specs/2026-11-22-territory-accounts-design.md).
-MAISON_ACCOUNT_MODES = validate_account_modes({'IN':'open','US':'adult_only','GB':'adult_only','BR':'adult_only','SG':'adult_only',
-    'MY':'adult_only','ID':'adult_only','PH':'adult_only','TH':'adult_only'}, MAISON_SERVICE_TERRITORIES)
+# Every territory is 'adult_only': self-declared 18+. Owner instruction 29 Nov 2026:
+# "Do not collect any child's data anywhere." (supersedes the 22 Nov India 'open' mode).
+# Owner decision 29 Nov 2026: BR, MY and ID are deferred (contracts/publication-policy.json).
+MAISON_ACCOUNT_MODES = validate_account_modes({'IN':'adult_only','US':'adult_only','GB':'adult_only','SG':'adult_only',
+    'PH':'adult_only','TH':'adult_only'}, MAISON_SERVICE_TERRITORIES)
 TERRITORY_NOTICES = validate_territory_notices(json.loads((BASE_DIR / 'contracts/territory-notices.json').read_text()), MAISON_SERVICE_TERRITORIES)
 STAFF_MFA_REQUIRED = not LOCAL
 DEBUG = LOCAL
@@ -255,19 +256,12 @@ if not LOCAL and (urlparse(PUBLIC_BASE_URL).scheme != 'https' or not urlparse(PU
     raise ImproperlyConfigured('A canonical HTTPS PUBLIC_BASE_URL is required')
 DEFAULT_FROM_EMAIL = os.getenv('EMAIL_FROM_ADDRESS', 'maison@localhost.test' if LOCAL else '')
 SUPPORT_EMAIL = os.getenv('SUPPORT_EMAIL', '')
-PRIVACY_NOTICE_VERSION = 'earnalism-privacy-2026-11-28-v2'
-# Owner-authorized India-first direct electronic permission. This records the
-# authenticated adult/parent's declarations, not independently verified identity.
-# Other countries and automated guardian disclosure rights remain unactivated.
-GUARDIAN_AUTHORIZATION_ENABLED = INDIA_FIRST_LAUNCH_ENABLED
-GUARDIAN_AUTHORIZATION_POLICIES = ({
-    'IN:account_processing:india-parent-v1:india-parent-electronic-v1': {
-        'enabled': True, 'public_enabled': True, 'lifetime': 'until_withdrawn',
-        'max_lifetime_seconds': 604800, 'record_retention_seconds': 604800,
-        'legal_review_ref': 'india-first-launch-20261121/india-method-assessment',
-        'collection_route_ref': 'india-first-direct-parent-v1',
-    },
-} if INDIA_FIRST_LAUNCH_ENABLED else {})
+PRIVACY_NOTICE_VERSION = 'earnalism-privacy-2026-11-29-adult-v1'
+# Owner instruction 29 Nov 2026: "Do not collect any child's data anywhere."
+# Guardian/parent child accounts are switched off in every territory; the
+# accounts.guardian routes refuse regardless of this flag. Existing rows are kept.
+GUARDIAN_AUTHORIZATION_ENABLED = False
+GUARDIAN_AUTHORIZATION_POLICIES = {}
 EARNALISM_PUBLIC_GRIEVANCE_OFFICER_NAME = os.getenv('EARNALISM_PUBLIC_GRIEVANCE_OFFICER_NAME', '').strip()
 if not LOCAL and (not EMAIL_BACKEND or not DEFAULT_FROM_EMAIL):
     raise ImproperlyConfigured('Production email configuration is required')

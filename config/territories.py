@@ -18,14 +18,15 @@ def parse_service_territories(raw, whitelist):
     return tuple(codes)
 
 
-ACCOUNT_MODES = ('open', 'adult_only')
+# Owner instruction 29 Nov 2026: accounts are for adults only in every territory.
+ACCOUNT_MODES = ('adult_only',)
 
 
 def validate_account_modes(modes, service_territories):
     """Every active territory needs an explicit account mode."""
     for code in service_territories:
         if modes.get(code) not in ACCOUNT_MODES:
-            raise ImproperlyConfigured(f'Service territory {code} needs an account mode: open or adult_only')
+            raise ImproperlyConfigured(f'Service territory {code} needs an account mode: adult_only')
     return dict(modes)
 
 
