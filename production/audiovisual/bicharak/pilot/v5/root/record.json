@@ -12276,6 +12276,174 @@
       },
       "path": "jobs/sfx-f01s014-r1/sfx.ipynb",
       "sha256": "d6088e8497150e7f7e3f6cb3373113af68e1feadba33d050da281033f66edb3f"
+    },
+    {
+      "bytes": 10584078,
+      "kind": "sfx",
+      "meta": {
+        "input_zip_sha256": "594b671d29d7048902eaeb1777fccd0e247150b9293ad844b782b8e113d951eb",
+        "job_id": "sfx-f01s014-r1",
+        "job_kind": "sfx",
+        "licence": "CC0",
+        "licence_basis": "cc0",
+        "model": {
+          "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+          "source": "commons.wikimedia.org (no model)"
+        },
+        "needs_review": false,
+        "packages": {}
+      },
+      "path": "sfx/sfx-f01s014-r1/breeze-1.wav",
+      "sha256": "e7832cdf9868d4384b56007d6b58fe6061e3d2fa880d84fba3fa13f8fe2a387a"
+    },
+    {
+      "bytes": 254094,
+      "kind": "sfx",
+      "meta": {
+        "input_zip_sha256": "594b671d29d7048902eaeb1777fccd0e247150b9293ad844b782b8e113d951eb",
+        "job_id": "sfx-f01s014-r1",
+        "job_kind": "sfx",
+        "licence": "CC0",
+        "licence_basis": "cc0",
+        "model": {
+          "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+          "source": "commons.wikimedia.org (no model)"
+        },
+        "needs_review": false,
+        "packages": {}
+      },
+      "path": "sfx/sfx-f01s014-r1/breeze-2.wav",
+      "sha256": "b566b577b15fd3437297dc770fbe43f6a336294626b3c10935f6c038f9711fad"
+    },
+    {
+      "bytes": 147902,
+      "kind": "sfx",
+      "meta": {
+        "input_zip_sha256": "594b671d29d7048902eaeb1777fccd0e247150b9293ad844b782b8e113d951eb",
+        "job_id": "sfx-f01s014-r1",
+        "job_kind": "sfx",
+        "licence": "CC0",
+        "licence_basis": "cc0",
+        "model": {
+          "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+          "source": "commons.wikimedia.org (no model)"
+        },
+        "needs_review": false,
+        "packages": {}
+      },
+      "path": "sfx/sfx-f01s014-r1/crows-1.wav",
+      "sha256": "98394efd315c97090d1cbd5316727f9cba25bdecd8e4559c6f511216b926eccc"
+    },
+    {
+      "bytes": 1376002,
+      "kind": "sfx",
+      "meta": {
+        "input_zip_sha256": "594b671d29d7048902eaeb1777fccd0e247150b9293ad844b782b8e113d951eb",
+        "job_id": "sfx-f01s014-r1",
+        "job_kind": "sfx",
+        "licence": "CC0",
+        "licence_basis": "cc0",
+        "model": {
+          "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+          "source": "commons.wikimedia.org (no model)"
+        },
+        "needs_review": false,
+        "packages": {}
+      },
+      "path": "sfx/sfx-f01s014-r1/crows-2.wav",
+      "sha256": "6cb2f2046b3495c8fb47776a9643f9a425ed8a9dcf5a435c8aeecf47f7914966"
+    },
+    {
+      "bytes": 2218486,
+      "kind": "sfx",
+      "meta": {
+        "input_zip_sha256": "594b671d29d7048902eaeb1777fccd0e247150b9293ad844b782b8e113d951eb",
+        "job_id": "sfx-f01s014-r1",
+        "job_kind": "sfx",
+        "licence": "CC0",
+        "licence_basis": "cc0",
+        "model": {
+          "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+          "source": "commons.wikimedia.org (no model)"
+        },
+        "needs_review": false,
+        "packages": {}
+      },
+      "path": "sfx/sfx-f01s014-r1/hooves-1.wav",
+      "sha256": "a84bab434cb512a509835ea9ff30fc54cd43adfab9e832cedbc53164b5ceb541"
+    },
+    {
+      "bytes": 175684,
+      "kind": "sfx",
+      "meta": {
+        "input_zip_sha256": "594b671d29d7048902eaeb1777fccd0e247150b9293ad844b782b8e113d951eb",
+        "job_id": "sfx-f01s014-r1",
+        "job_kind": "sfx",
+        "licence": "CC0",
+        "licence_basis": "cc0",
+        "model": {
+          "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+          "source": "commons.wikimedia.org (no model)"
+        },
+        "needs_review": false,
+        "packages": {}
+      },
+      "path": "sfx/sfx-f01s014-r1/hooves-2.wav",
+      "sha256": "8abd86a33dc2f5a2e5f0b8074f78f864484bfe94b91204f36464a4f539ca9eab"
+    },
+    {
+      "bytes": 2262,
+      "kind": "sfx",
+      "meta": {
+        "input_zip_sha256": "594b671d29d7048902eaeb1777fccd0e247150b9293ad844b782b8e113d951eb",
+        "job_id": "sfx-f01s014-r1",
+        "job_kind": "sfx",
+        "model": {
+          "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+          "source": "commons.wikimedia.org (no model)"
+        },
+        "packages": {}
+      },
+      "path": "sfx/sfx-f01s014-r1/licences.json",
+      "sha256": "f211dc6add9d1bf2865792cdceceff94a939f9fcc6ed7cd8ec270dbdfc678dc2"
+    },
+    {
+      "bytes": 5043798,
+      "kind": "sfx",
+      "meta": {
+        "input_zip_sha256": "594b671d29d7048902eaeb1777fccd0e247150b9293ad844b782b8e113d951eb",
+        "job_id": "sfx-f01s014-r1",
+        "job_kind": "sfx",
+        "licence": "CC0",
+        "licence_basis": "cc0",
+        "model": {
+          "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+          "source": "commons.wikimedia.org (no model)"
+        },
+        "needs_review": false,
+        "packages": {}
+      },
+      "path": "sfx/sfx-f01s014-r1/murmur-1.wav",
+      "sha256": "2ee52e145c0b1ea63c6753fa1dd7a752963e661f9f278014638c404abb89ac6d"
+    },
+    {
+      "bytes": 4887856,
+      "kind": "sfx",
+      "meta": {
+        "input_zip_sha256": "594b671d29d7048902eaeb1777fccd0e247150b9293ad844b782b8e113d951eb",
+        "job_id": "sfx-f01s014-r1",
+        "job_kind": "sfx",
+        "licence": "CC0",
+        "licence_basis": "cc0",
+        "model": {
+          "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+          "source": "commons.wikimedia.org (no model)"
+        },
+        "needs_review": false,
+        "packages": {}
+      },
+      "path": "sfx/sfx-f01s014-r1/murmur-2.wav",
+      "sha256": "ab91fc061b162a4f7f9d660ae888f7c43ebe73cfbca0e1884934b4c8115d1def"
     }
   ],
   "created_at": "2026-11-27T17:58:04.798975+00:00",
@@ -14169,6 +14337,35 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-11-29T04:19:13.483120+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "sfx/sfx-f01s014-r1/breeze-1.wav",
+          "sfx/sfx-f01s014-r1/breeze-2.wav",
+          "sfx/sfx-f01s014-r1/crows-1.wav",
+          "sfx/sfx-f01s014-r1/crows-2.wav",
+          "sfx/sfx-f01s014-r1/hooves-1.wav",
+          "sfx/sfx-f01s014-r1/hooves-2.wav",
+          "sfx/sfx-f01s014-r1/licences.json",
+          "sfx/sfx-f01s014-r1/murmur-1.wav",
+          "sfx/sfx-f01s014-r1/murmur-2.wav"
+        ],
+        "input_zip_sha256": "594b671d29d7048902eaeb1777fccd0e247150b9293ad844b782b8e113d951eb",
+        "job_id": "sfx-f01s014-r1",
+        "kind": "sfx",
+        "model": {
+          "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+          "source": "commons.wikimedia.org (no model)"
+        },
+        "packages": {},
+        "sfx_missing": [],
+        "sfx_review": []
+      },
+      "result": "accepted",
+      "stage": "import"
     }
   ],
   "ledger": "../allowance-ledger.json",
