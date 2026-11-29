@@ -14,7 +14,10 @@ Everything labelled a deterrent below is a deterrent: a technical user who contr
 
 ## 1. Decision log
 
-### Owner decisions (28 Nov 2026, binding)
+#
+**Owner answers (28 Nov 2026, binding):** offline reading **kept, encrypted in-app only** (expires after 30 days, tied to the account; this replaces the "off" default for O1); leak-tracing records and marks kept **180 days**, switched on in production only once the privacy/terms wording is live (O2); **least-privilege `maison_app` Neon role: go ahead** (tested on a Neon branch first, Render switched with the old value kept for rollback); alerts by **push and email** (email for urgent items) (O7). O3, O4, O5, O8 keep the spec's defaults until asked.
+
+## Owner decisions (28 Nov 2026, binding)
 
 | # | Decision |
 |---|---|
