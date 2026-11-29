@@ -16,6 +16,10 @@ from pathlib import Path
 
 TITLE_CAP = 60.0
 MONTH_CAP = 100.0
+# Modal (owner approval 29 Nov 2026, docs/PENDING_VALIDATIONS.md): US$100 per calendar month, also set as Modal's own
+# workspace spending limit. A ledger entry of a job submitted to Modal carries "modal": {month, usd_forecast, ...};
+# settling it adds "usd" (Modal's reported usage in dollars) beside the entry's CU "units".
+MODAL_MONTH_CAP_USD = 100.0
 MARGIN = 1.15
 MIN_ITEMS = 1
 # The wan22 batch contract allocates at least 600 s per job, so a reel batch reserves at least that.
@@ -241,7 +245,45 @@ class Ledger:
         entries.append(entry)
         self._save(entries)
 
-    def settle(self, job_id: str, actual_units: float) -> None:
+    @staticmethod
+    def _modal_usd(e) -> float:
+        m = e.get("modal") or {}
+        return float(m["usd"] if "usd" in m else m.get("usd_forecast", 0.0))
+
+    def modal_spent(self, month: str) -> float:
+        """Modal dollars recorded for `month`: settled jobs at their reported usage, submitted and not yet settled
+        jobs at their dollar forecast (counted as spent until settled, like a CU reservation)."""
+        return float(sum(self._modal_usd(e) for e in self._load()
+                         if (e.get("modal") or {}).get("month") == month))
+
+    def mark_modal(self, job_id: str, month: str, usd_forecast: float, detail: dict,
+                   cap: float = MODAL_MONTH_CAP_USD) -> None:
+        """Before a job is submitted to Modal: record its dollar forecast on its open reservation, refused
+        (BudgetExceeded, nothing saved) when the month's recorded Modal spend plus the forecast would pass `cap`.
+        Marking a job already marked keeps the first mark (it is never counted twice)."""
+        _check_units(usd_forecast)
+        entries = self._load()
+        entry = next((e for e in entries if e["job_id"] == job_id), None)
+        if entry is None or entry["state"] != "reserved":
+            raise ValueError(f"job {job_id!r} has no open reservation on {self.path}")
+        if entry.get("modal"):
+            return
+        spent = float(sum(self._modal_usd(e) for e in entries if (e.get("modal") or {}).get("month") == month))
+        if spent + usd_forecast > cap + 1e-9:
+            raise BudgetExceeded(f"Modal month cap US${cap:g} exceeded for {month}: US${spent:.2f} recorded + "
+                                 f"US${usd_forecast:.2f} forecast for {job_id}")
+        entry["modal"] = {**detail, "month": month, "usd_forecast": round(usd_forecast, 6)}
+        self._save(entries)
+
+    def unmark_modal(self, job_id: str) -> None:
+        """A submit Modal refused (nothing ran): its dollar forecast no longer counts."""
+        entries = self._load()
+        entry = next((e for e in entries if e["job_id"] == job_id), None)
+        if entry is not None and entry["state"] == "reserved" and "usd" not in (entry.get("modal") or {}):
+            entry.pop("modal", None)
+            self._save(entries)
+
+    def settle(self, job_id: str, actual_units: float, modal: dict = None) -> None:
         """Settle a reservation at the actual units. Its open resume reservations (resume_of = job_id) settle with
         it, so the job's actual units (all its sessions) count once. N2: the actual units are booked session by
         session in reservation order, each session's entry (and so its month) taking up to what it reserved and the
@@ -277,6 +319,13 @@ class Ledger:
                 if month_now > MONTH_CAP + 1e-9:
                     raise BudgetExceeded(f"settling {job_id} at {actual_units:g} units would take {month} to "
                                          f"{month_now:.2f} units, past the month cap {MONTH_CAP:g}")
+        if modal is not None:   # a Modal job: its reported usage in dollars beside the CU figure
+            if not entry.get("modal"):
+                raise ValueError(f"job {job_id!r} was never submitted to Modal; it has no Modal spend to settle")
+            _check_units(modal.get("usd"))
+            entry["modal"] = {**entry["modal"], **modal, "usd": round(modal["usd"], 6)}
+        elif entry.get("modal"):
+            raise ValueError(f"job {job_id!r} was submitted to Modal: settle it with its Modal usage in dollars")
         for e, part in zip(chain, share):
             e["units"], e["state"] = round(part, 6), "settled"
         self._save(entries)

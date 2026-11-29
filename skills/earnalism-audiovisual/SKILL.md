@@ -9,8 +9,9 @@ One instruction ("Make the audiovisual of বিচারক") becomes one revie
 a full-length **cinematic audiobook film** (beat-locked shots, a camera that always moves, real
 animation where the text names an action, Earnalism Voice on Eleven v4, a cue and ambience for every
 scene, captions) and **one or two Squint-grade story reels** (1080×1920,
-60 s or 120 s). Zero extra spend: Claude plans, assembles and checks; the owner runs
-each GPU job in the existing Colab Pro account.
+60 s or 120 s). Claude plans, assembles and checks; each GPU job runs in the existing Colab Pro account (the
+owner runs it) or, built with `--via modal`, on Modal through `modal-run` with no Colab step (owner approval
+29 Nov 2026, hard cap US$100 a month; [Modal route](references/modal-route.md)). No other spend.
 
 **Core principle:** this skill *conducts*; it does not replace. Every stage is owned by
 an existing Earnalism skill, every gate is enforced by the `eav` CLI, and the CLI's
@@ -28,9 +29,9 @@ python3 -m eav.cli status --root <title root>      # prints the next owner actio
 ```
 
 Commands: `init`, `plan`, `scene-timing`, `plan-shots`, `job` (kinds incl. `stills`, `film_clips` with `--resume`,
-`music`), `exchange-stage`, `exchange-collect`, `import`, `import-take` (`--accept PID=reason`, `--no-retime` for an
+`music`; `--via modal`), `exchange-stage`, `exchange-collect`, `modal-run` and `modal-status` (Modal route), `import`, `import-take` (`--accept PID=reason`, `--no-retime` for an
 already-retimed take), `split-passages`, `pick`, `adopt` (already-imported media bound to a scene's approved shots,
-verified by sha256, 0 CU), `supersede` (never ran), `close` (ran, not imported: settles the actual CU), `glide`, `retime`, `voicecheck`,
+verified by sha256, 0 CU), `supersede` (never ran), `close` (ran, not imported: settles the actual CU; `--usd` for a Modal job), `glide`, `retime`, `voicecheck`,
 `motiongate`, `facegate`, `calibrate` (gate thresholds on labelled evidence, `references/calibration/`), `lookbook-check`, `cost-report` (`--ledger L --title T [--scenes N]`: settled CU per job kind and scene, and an estimate), `cue`, `film`, `reel`, `qc`, `status` (`--scene <ID>`: one scene's route; `film --shots --scene`),
 `bundle-audio` (`--profile audiobook|film`), `bundle-film`, plus the older `hold`, `touchup`, `clip-touchup`
 (usage in `eav/cli.py`; `--help`). Exit codes: 0 ok, 2 stop, 3 budget exceeded, 4 import held,
@@ -94,7 +95,7 @@ prompt (the positive-only rule does not apply) → `<key>--cN.png` at the source
 Recipes: [film](references/film-recipe.md), [house visual style](references/visual-style.md), [reels](references/reel-recipe.md),
 [voice](references/earnalism-voice.md), [free stack](references/free-stack.md),
 [budget](references/compute-budget.md), [record](references/production-record.md),
-[publishing](references/publishing.md), [Colab R2 exchange](references/colab-exchange.md), [new-title runbook](references/new-title-runbook.md). Pressure scenarios this skill must pass:
+[publishing](references/publishing.md), [Colab R2 exchange](references/colab-exchange.md), [Modal route](references/modal-route.md), [new-title runbook](references/new-title-runbook.md). Pressure scenarios this skill must pass:
 [references/pressure-tests.md](references/pressure-tests.md).
 
 ## Minute anomaly review (before any cut is sent)
@@ -153,7 +154,12 @@ not checked is `unassessed`. `facegate <clip|still|folder>` runs the gate on any
   No paid generator or credit-spending connector (Kling, Suno, Runway, Adobe/Canva
   credits): not for "just one test" either. The one exception is ElevenLabs narration (the owner chose Eleven v4 on 26 Nov; the CLI imports it with the model id of the title's `voice.json`, and `eleven_v3`) within the plan's included credits (owner decision 24 Nov 2026,
   `references/earnalism-voice.md`).
-- **Colab.** The owner runs every job. Narration, stills, retouch, edit, music and film_clips notebooks are inert
+- **Modal.** The only paid compute (owner approval 29 Nov 2026, US$100 a month, also Modal's workspace limit).
+  `job <kind> --via modal` builds and reserves as for Colab; `modal-run <job> --root R --rates <rates.json>` refuses
+  past US$100 of recorded Modal spend this month, submits the job's own notebook and `inputs.zip` once over HTTPS
+  (`Authorization: Bearer`, key injected by the egress proxy), polls, imports `outputs.tar` through the importer and
+  settles the CU with Modal's usage in US$ beside it; a held run is `close`d with `--units` and `--usd`.
+- **Colab.** The owner runs every Colab job. Narration, stills, retouch, edit, music and film_clips notebooks are inert
   until `RUN = True` and stop at their forecast seconds (hard stop). Their default route
   is the R2 exchange (`exchange-stage` → Maison `presign_colab_exchange` → owner: RUN = True,
   Run all → `exchange-collect`); signed URLs live only in the gitignored `exchange.json`. Reel clips use the

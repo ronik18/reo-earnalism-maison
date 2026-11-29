@@ -50,8 +50,17 @@
                          (checks the signed URLs, writes jobs/<job_id>/exchange.json)
   python3 -m eav.cli exchange-collect <job_id> --root <dir> --units <CU Colab shows>
                          [--account <id> --bucket <name>]   (downloads outputs.tar, then import)
+  python3 -m eav.cli job <narration|stills|music|retouch|edit|film_clips> ... --via modal
+                         (builds as now, CU reserved; the job then runs on Modal, not Colab: references/modal-route.md)
+  python3 -m eav.cli modal-run <job_id> --root <dir> --rates <rates.json> [--endpoint <https://...modal.run>]
+                         [--poll-seconds 30] [--wait-minutes N]
+                         (refuses past US$100 of Modal spend this month; submits inputs.zip and the job's notebook,
+                         polls, downloads outputs.tar and imports it; settles the CU and Modal's usage in US$;
+                         rerun it to keep polling, it never resubmits)
+  python3 -m eav.cli modal-status <job_id> --root <dir> [--rates <rates.json>] [--endpoint <url>]
   python3 -m eav.cli supersede <job_id> --root <dir> --reason "<why it never ran>"
   python3 -m eav.cli close <job_id> --root <dir> --units <CU Colab shows> --reason "<what happened>"
+                         [--usd <US$ modal-status shows>]   (--usd is required for a job submitted to Modal)
   python3 -m eav.cli touchup --root <dir> --film N --spec <touchup.json> --job-id <id>
                          (local OpenCV repaint of hand-placed boxes of imported stills: inpaint,
                          recolor, fill, clone; one <key>--c1 candidate + <key>--mask per item; a scene-bound
@@ -171,13 +180,14 @@ import statistics
 import subprocess
 import sys
 import tempfile
+import time
 import uuid
 import zipfile
 import zlib
 from datetime import datetime, timezone
 from pathlib import Path, PureWindowsPath
 
-from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
+from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, modal_route, qc, reel, scenes, take
 from . import adopt, calibrate, cliptouch, cue, facegate, glide, motiongate, passages, periodcheck, retime, shotplan, touchup, voicecheck
 from .record import Record, sha256_file
 from .text import sentences
@@ -273,7 +283,8 @@ def _already_done(rec, ledger, job_id):
     entry = next((e for e in ledger._load() if e["job_id"] == job_id), None)
     if entry is not None and entry["state"] == "settled":
         found.append(f"the ledger {ledger.path} holds a settled entry for it ({entry['units']:g} CU settled)")
-    how = [word for word, stage, result in (("imported", "import", "accepted"), ("collected", "job", "exchange_collected"))
+    how = [word for word, stage, result in (("imported", "import", "accepted"), ("collected", "job", "exchange_collected"),
+                                            ("collected from Modal", "job", "modal_collected"))
            if any(e["stage"] == stage and e["result"] == result and e["detail"].get("job_id") == job_id
                   for e in rec.data["events"])]
     if how:
@@ -418,6 +429,7 @@ def _jobs(rec) -> list:
                     "style": details.get(jid, {}).get("voice_style"),
                     "voice": details.get(jid, {}).get("voice"),
                     "scene": details.get(jid, {}).get("scene"),   # the scene a cinematic job is bound to
+                    "via": details.get(jid, {}).get("via", "colab"),   # colab (default) or modal (job --via modal)
                     "notebook": rec.root / a["path"] if colab else None,
                     "inputs_zip": rec.root / m["inputs_zip"] if colab else None,
                     "manifest": rec.root / m["manifest"], "forecast_units": m["forecast_units"],
@@ -686,9 +698,27 @@ def _exchange_events(rec, job_id, result) -> list:
             and e["detail"].get("job_id") == job_id]
 
 
+def _modal_action(rec, job) -> str:
+    jid, r = job["job_id"], f"--root {rec.root}"
+    close = (f"If it ran but cannot be imported: {PROG} close {jid} {r} --units <CU modal-status shows> --usd <US$ "
+             'modal-status shows> --reason "<what happened>"')
+    submitted = _exchange_events(rec, jid, "modal_submitted")
+    if submitted:
+        d = submitted[-1]["detail"]
+        return (f"{PROG} modal-run {jid} {r} --rates <rates.json> (Modal job submitted on {d.get('gpu_function')}, "
+                f"forecast US${d.get('usd_forecast', 0):.2f}: it polls again and imports when Modal reports it "
+                f"finished; it never resubmits), or {PROG} modal-status {jid} {r}. {close} (references/modal-route.md)")
+    return (f"{PROG} modal-run {jid} {r} --rates <rates.json> (with EAV_MODAL_URL and EAV_MODAL_KEY set: submits "
+            "inputs.zip and the job's notebook to Modal, polls and imports; refused past US$"
+            f"{budget.MODAL_MONTH_CAP_USD:g} of Modal spend this month). If it should not run: {PROG} supersede {jid} "
+            f'{r} --reason "<why it never ran>" (references/modal-route.md)')
+
+
 def _colab_action(rec, job) -> str:
     if job["kind"] == "reel_clips":
         return _wan_action(rec, job)
+    if job.get("via") == "modal" or _exchange_events(rec, job["job_id"], "modal_submitted"):
+        return _modal_action(rec, job)
     resumed = _exchange_events(rec, job["job_id"], "resume_reserved")
     if resumed:
         last = resumed[-1]["detail"]
@@ -1269,6 +1299,16 @@ def _resume_film_clips(args, rec):
 def cmd_job(args):
     rec = _record(args.root)
     kind = args.kind
+    modal = args.via == "modal"
+    if modal and args.resume:
+        raise Stop("a film_clips resume session is a Colab session (its Drive folder's done.json skips the finished "
+                   "clips); the Modal route has no resume. Nothing was built or reserved.",
+                   f"Resume on Colab without --via modal, or close the Modal job with its usage and build a fix job "
+                   f"for the clips left: {PROG} status --root {rec.root}")
+    if modal and kind not in modal_route.KINDS:
+        raise Stop(f"{kind} jobs have no Modal route (Modal runs {', '.join(modal_route.KINDS)}); nothing was built "
+                   "or reserved", f"Build it without --via modal: {PROG} job {kind} --root {rec.root} --rates "
+                   "<rates.json> ... (references/modal-route.md)")
     if args.resume:
         return _resume_film_clips(args, rec)
     if kind == "reel_clips" and not args.reel:
@@ -1289,6 +1329,13 @@ def cmd_job(args):
             print(f"{u['unit_key']}\t{u['text']}")
         return
     rates = _json(args.rates)
+    if modal:
+        try:
+            modal_route.usd_rates(rates)
+        except modal_route.ModalError as e:
+            raise Stop(f"job not built: {e}. Nothing was reserved or written.",
+                       "Add the modal_usd_per_hour table (L4, A100-40GB, A100-80GB, cpu_core: usd_per_hour and source) "
+                       "to rates.json, then rerun (references/modal-route.md)")
     specs = [spec]
     try:  # R21: items and steps come from the job itself, rates from the last measured run
         if kind == "film_clips":   # I5: one job per Colab session (70 min), split where needed
@@ -1334,6 +1381,8 @@ def cmd_job(args):
             raise Stop(f"job not built: {e}" + (f" (built before it: {', '.join(built)})" if built else ""),
                        "Fix the spec and rerun")
         detail = {"job_id": result["job_id"], "target": target, "kind": kind}
+        if modal:
+            detail["via"] = "modal"
         if spec.get("style"):
             detail["voice_style"] = spec["style"]
         if kind == "narration" and args.voice:
@@ -1345,6 +1394,8 @@ def cmd_job(args):
         if len(specs) > 1:
             print(f"Built {kind} job {result['job_id']} ({len(built)} of {len(specs)}: one Colab session each): "
                   f"forecast {result['forecast_units']:.2f} CU reserved.")
+        if modal:
+            print(_modal_forecast_line(result["job_id"], _json(result["manifest"]), rates, ledger, month))
     if len(specs) > 1:
         print(f"Split into {len(specs)} {kind} jobs of at most {colab_jobs.FILM_SESSION_S} s each: {', '.join(built)}; "
               f"{units:.2f} CU reserved in all ({remaining - units:.2f} CU left under the title and month caps). "
@@ -1357,7 +1408,20 @@ def cmd_job(args):
               "listens and selects a preset (references/earnalism-voice.md).")
     print(f"Built {kind} job {result['job_id']} for {target}: forecast {result['forecast_units']:.2f} CU "
           f"reserved ({remaining - result['forecast_units']:.2f} CU left under the title and month caps). "
-          + ("CPU runtime only (no GPU). " if kind == "sfx" else "") + "Inert until the owner enables it in Colab.")
+          + ("CPU runtime only (no GPU). " if kind == "sfx" else "")
+          + ("It runs on Modal with modal-run (no Colab step)." if modal else "Inert until the owner enables it in Colab."))
+
+
+def _modal_forecast_line(job_id, build, rates, ledger, month) -> str:
+    usd, spent = modal_route.usd_forecast(build, rates), ledger.modal_spent(month)
+    gpu = modal_route.gpu_choice(build)
+    line = (f"Modal forecast US${usd:.2f} for {job_id} on {gpu['preferred']}"
+            + (f" (L4 fallback)" if gpu["fallback"] else "") + f"; US${spent:.2f} of the "
+            f"US${budget.MODAL_MONTH_CAP_USD:g} Modal month cap is recorded for {month}.")
+    if spent + usd > budget.MODAL_MONTH_CAP_USD:
+        line += (f" modal-run will refuse it this month (US${spent + usd:.2f} > US${budget.MODAL_MONTH_CAP_USD:g}): "
+                 "hold it for the owner, or supersede it.")
+    return line
 
 
 def cmd_import(args):
@@ -1961,6 +2025,10 @@ def _r2_target(args):
 def cmd_exchange_stage(args):
     """Upload inputs.zip and print the presign requests, or (--signed) write exchange.json."""
     rec = _record(args.root)
+    if _exchange_events(rec, args.job_id, "modal_submitted"):
+        raise Stop(f"job {args.job_id} was submitted to Modal; staging it for Colab too could run it twice. Nothing "
+                   "was uploaded or staged.", f"{PROG} modal-run {args.job_id} --root {rec.root} --rates <rates.json> "
+                   f"(polls and imports), or {PROG} modal-status {args.job_id} --root {rec.root}")
     known = next((j for j in _jobs(rec) if j["job_id"] == args.job_id), None)
     if known is None or not (_ended(known) or known["unfinished"]):   # superseded/closed keep their own refusal
         _refuse_done(rec, _ledger(rec, args), args.job_id, known["kind"] if known else "<kind>")   # before any upload
@@ -2049,6 +2117,239 @@ def cmd_exchange_collect(args):
           f"{job['kind']} job {job['job_id']}; settled {args.units:g} CU.")
 
 
+# ---------------------------------------------------------------- Modal route (references/modal-route.md)
+def _modal_target(args) -> tuple:
+    url = args.endpoint or os.environ.get(modal_route.URL_ENV, "")
+    if not url:
+        raise Stop(f"{modal_route.URL_ENV} is not set: the Modal endpoint is unknown",
+                   f"Export {modal_route.URL_ENV}=https://<workspace>--earnalism-av-api.modal.run (the URL the "
+                   "modal-deploy workflow printed) or pass --endpoint, then rerun")
+    try:
+        base = modal_route.endpoint(url)
+    except modal_route.ModalError as e:
+        raise Stop(str(e), f"Fix {modal_route.URL_ENV} (or --endpoint) and rerun")
+    key = os.environ.get(modal_route.KEY_ENV, "")
+    if not key:
+        raise Stop(f"{modal_route.KEY_ENV} is not set",
+                   f"Export {modal_route.KEY_ENV}=placeholder (the egress proxy injects the real endpoint key for the "
+                   "endpoint host once it is saved through Claude's secure credential form); never put the key in a "
+                   "file, the record or a commit")
+    return base, key
+
+
+def _modal_job(rec, job_id):
+    job = next((j for j in _jobs(rec) if j["job_id"] == job_id), None)
+    if job is None:
+        raise Stop(f"unknown job {job_id}", f"{PROG} status --root {rec.root}")
+    if job["kind"] not in modal_route.KINDS:
+        raise Stop(f"{job['kind']} jobs have no Modal route (Modal runs {', '.join(modal_route.KINDS)})",
+                   f"{PROG} status --root {rec.root}")
+    return job
+
+
+def _modal_close_hint(rec, job, usage, rates) -> str:
+    jid = job["job_id"]
+    try:
+        cu = f"{round(modal_route.units_of(usage, job['kind'], rates), 4):g}"
+        usd = f"{round(modal_route.usd_of(usage, rates), 4):g}"
+    except modal_route.ModalError:
+        cu, usd = "<CU of the run's hours>", "<US$ the Modal usage page shows>"
+    return (f"{PROG} close {jid} --root {rec.root} --units {cu} --usd {usd} --reason \"<what happened>\"; never "
+            f"resubmit it (a re-run is a new job the owner approves, with a new fix id: --job-id "
+            f"{budget.next_fix_id(jid)})")
+
+
+def _modal_poll(base, key, rec, jid) -> dict:
+    try:
+        return modal_route.status(base, key, jid)
+    except modal_route.ModalError as e:
+        raise Stop(f"Modal status not read: {e}. Nothing was imported; the reservation stays open.",
+                   f"Rerun {PROG} modal-run {jid} --root {rec.root} --rates <rates.json> (it polls again and never "
+                   f"resubmits), or {PROG} modal-status {jid} --root {rec.root}")
+
+
+def _modal_submit(rec, ledger, job, build, base, key, usd, month) -> None:
+    """Record the job's dollar forecast on its reservation (within the month cap), then submit it once."""
+    jid, choice = job["job_id"], modal_route.gpu_choice(build)
+    detail = {"gpu_function": choice["function"], "watchdog_seconds": modal_route.watchdog_seconds(build)}
+    try:
+        ledger.mark_modal(jid, month, usd, detail)
+    except budget.BudgetExceeded as e:
+        raise Stop(f"Budget exceeded: {e}. Nothing was submitted to Modal.",
+                   "Hold the job for the owner (the Modal cap is the owner's US$100 a month); never submit past it",
+                   code=3)
+    body = modal_route.submission(jid, rec.data["title_slug"], job["kind"], job["inputs_zip"], job["notebook"], build)
+    event = {"job_id": jid, **detail, "usd_forecast": round(usd, 4), "month": month}
+    try:
+        reply = modal_route.submit(base, key, jid, body)
+        print(f"Submitted {job['kind']} job {jid} to Modal on {choice['function']} (forecast US${usd:.2f}).")
+    except modal_route.ModalHTTPError as e:
+        if e.status == 409:
+            reply = {}
+            print(f"Modal already has job {jid} (submitted before): it is not submitted again; polling it.")
+        elif e.status is None:
+            rec.event("job", "modal_submitted", {**event, "confirmed": False})
+            raise Stop(f"{e}. The submit may or may not have reached Modal; its US${usd:.2f} forecast stays recorded.",
+                       f"{PROG} modal-run {jid} --root {rec.root} --rates <rates.json> (it asks Modal first and "
+                       f"resubmits only if Modal has no such job), or {PROG} modal-status {jid} --root {rec.root}")
+        else:
+            ledger.unmark_modal(jid)
+            raise Stop(f"Modal refused the submit: {e}. Nothing ran; its dollar forecast was released.",
+                       f"Check {modal_route.URL_ENV}, the endpoint key saved for its host and the deployed app "
+                       f"(references/modal-route.md), then rerun {PROG} modal-run {jid} --root {rec.root} --rates "
+                       "<rates.json>")
+    rec.event("job", "modal_submitted", {**event, "confirmed": True, "call_id": reply.get("call_id")})
+
+
+def _modal_collect(rec, ledger, job, st, base, key, rates) -> None:
+    jid = job["job_id"]
+    usage = st.get("usage")
+    try:
+        usd, units = modal_route.usd_of(usage, rates), modal_route.units_of(usage, job["kind"], rates)
+    except modal_route.ModalError as e:
+        raise Stop(f"Import held: {e}. Nothing was imported; the reservation stays open.",
+                   f"Read the run's usage on the Modal usage page, then {_modal_close_hint(rec, job, None, rates)}",
+                   code=4)
+    hold = f"If it ran INCOMPLETE or its outputs are wrong: {_modal_close_hint(rec, job, usage, rates)}"
+    work = Path(tempfile.mkdtemp(dir=rec.root, prefix=".modal-"))
+    try:
+        tar_path = work / exchange.OUTPUTS
+        try:
+            modal_route.fetch_outputs(base, key, jid, tar_path)
+            tar_sha = sha256_file(tar_path)
+            if tar_sha != st.get("outputs_sha256"):
+                raise exchange.ExchangeError(f"outputs.tar sha256 {tar_sha} differs from the {st.get('outputs_sha256')} "
+                                             "Modal reported")
+            names = exchange.safe_extract(tar_path, work / "outputs")
+        except (modal_route.ModalError, exchange.ExchangeError) as e:
+            raise Stop(f"Import held: {e}. Nothing was imported; the reservation stays open.",
+                       f"Rerun {PROG} modal-run {jid} --root {rec.root} --rates <rates.json> to download it again; "
+                       + hold, code=4)
+        modal = {"usd": usd, "usage": usage, "settled_by": "modal-run"}
+        try:
+            arts = importer.import_job(rec, {k: job[k] for k in ("job_id", "kind", "notebook", "inputs_zip",
+                                                                 "manifest")},
+                                       work / "outputs", ledger, units, modal=modal)
+        except budget.BudgetExceeded as e:
+            raise Stop(f"Import held: {e}. Nothing was imported; the reservation stays open.",
+                       "Hold for the owner: the run used more CU than its reservation and the caps allow; never "
+                       "settle past a cap", code=3)
+        except importer.ImportHeld as e:
+            raise Stop(f"Import held: {e}. Nothing was imported; the reservation stays open.", hold, code=4)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    rec.event("job", "modal_collected", {"job_id": jid, "outputs_tar_sha256": tar_sha, "members": sorted(names),
+                                         "usage": usage, "usd": round(usd, 6), "units": round(units, 6)})
+    spent = ledger.modal_spent(_month())
+    print(f"Collected {job['kind']} job {jid} from Modal (sha256 {tar_sha}) and imported {len(arts)} verified file(s); "
+          f"settled {units:.4g} CU and US${usd:.2f} ({usage['gpu']}, {usage['seconds']:.0f} s, "
+          f"{usage.get('cpu_cores', modal_route.CPU_CORES):g} CPU cores). Modal spend recorded for {_month()}: "
+          f"US${spent:.2f} of US${budget.MODAL_MONTH_CAP_USD:g}.")
+
+
+def cmd_modal_run(args):
+    """Submit a built job to Modal (once), poll it, download outputs.tar and import it (references/modal-route.md)."""
+    rec = _record(args.root)
+    ledger = _ledger(rec, args)
+    known = next((j for j in _jobs(rec) if j["job_id"] == args.job_id), None)
+    if known is None or not (_ended(known) or known["unfinished"]):
+        _refuse_done(rec, ledger, args.job_id, known["kind"] if known else "<kind>")   # before any request
+    job = _modal_job(rec, args.job_id)
+    jid = job["job_id"]
+    if job["imported"] or _ended(job) or job["unfinished"]:
+        raise Stop(f"job {jid} is imported, superseded or closed (or that is under way); Modal never runs it",
+                   f"{PROG} status --root {rec.root}")
+    if _exchange_events(rec, jid, "exchange_uploaded") or _exchange_events(rec, jid, "exchange_staged"):
+        raise Stop(f"job {jid} is on the Colab exchange route (its inputs.zip was uploaded for Colab); running it on "
+                   "Modal too could run it twice. Nothing was submitted.",
+                   f"Collect it from Colab: {PROG} exchange-collect {jid} --root {rec.root} --units <CU Colab shows>; "
+                   f"or, if it ran but cannot be imported, {PROG} close {jid} --root {rec.root} --units <CU> --reason "
+                   '"<what happened>"')
+    base, key = _modal_target(args)
+    rates = _json(args.rates)
+    _require_reservation(ledger, jid, rec)
+    build = _json(job["manifest"])
+    if sha256_file(job["inputs_zip"]) != build.get("inputs_sha256") or \
+            sha256_file(job["notebook"]) != build.get("notebook_sha256"):
+        raise Stop(f"{job['inputs_zip'].name} or {job['notebook'].name} of {jid} differs from its build manifest; "
+                   "nothing was submitted", "Report this; never rebuild to get past it")
+    try:
+        usd = modal_route.usd_forecast(build, rates)
+        watchdog = modal_route.watchdog_seconds(build)
+    except modal_route.ModalError as e:
+        raise Stop(f"not submitted: {e}", "Fix rates.json (modal_usd_per_hour) or the job, then rerun")
+    if watchdog > modal_route.FUNCTION_TIMEOUT_S - 60:
+        raise Stop(f"job {jid} may run {watchdog} s, past the Modal function timeout ({modal_route.FUNCTION_TIMEOUT_S}"
+                   " s); nothing was submitted", f"Split the job, or run it on Colab: {PROG} exchange-stage {jid} "
+                   f"--root {rec.root} ...")
+    submitted = _exchange_events(rec, jid, "modal_submitted")
+    if not submitted:
+        _modal_submit(rec, ledger, job, build, base, key, usd, _month())
+    elif not submitted[-1]["detail"].get("confirmed", True):   # a lost reply: ask Modal before anything else
+        try:
+            modal_route.status(base, key, jid)
+            rec.event("job", "modal_submitted", {**submitted[-1]["detail"], "confirmed": True})
+        except modal_route.ModalHTTPError as e:
+            if e.status != 404:
+                raise Stop(f"Modal status not read: {e}. Nothing was resubmitted.",
+                           f"Rerun {PROG} modal-run {jid} --root {rec.root} --rates <rates.json> later, or "
+                           f"{PROG} modal-status {jid} --root {rec.root}")
+            _modal_submit(rec, ledger, job, build, base, key, usd, submitted[-1]["detail"]["month"])
+    wait = args.wait_minutes * 60 if args.wait_minutes is not None else watchdog + 900
+    until = time.monotonic() + wait
+    while True:
+        st = _modal_poll(base, key, rec, jid)
+        if st.get("state") in modal_route.TERMINAL:
+            break
+        if time.monotonic() >= until:
+            usage = st.get("usage") or {}
+            print(f"Modal job {jid} is still {st.get('state')}"
+                  + (f" on {usage['gpu']} ({usage.get('seconds', 0):.0f} s so far)" if usage.get("gpu") else "")
+                  + ". Nothing was imported yet; rerun modal-run to keep polling (it never resubmits).")
+            return
+        modal_route._sleep(args.poll_seconds)
+    if st["state"] != "finished":
+        raise Stop(f"Import held: Modal job {jid} ended {st['state']}"
+                   + (f" ({st['error']})" if st.get("error") else "")
+                   + ". Nothing was imported; the reservation and its dollar forecast stay open.",
+                   _modal_close_hint(rec, job, st.get("usage"), rates), code=4)
+    _modal_collect(rec, ledger, job, st, base, key, rates)
+
+
+def cmd_modal_status(args):
+    """What Modal reports for a submitted job: state, GPU, usage in seconds, dollars and CU (read-only)."""
+    rec = _record(args.root)
+    job = _modal_job(rec, args.job_id)
+    jid = job["job_id"]
+    if not _exchange_events(rec, jid, "modal_submitted"):
+        raise Stop(f"job {jid} has not been submitted to Modal",
+                   f"{PROG} modal-run {jid} --root {rec.root} --rates <rates.json>")
+    base, key = _modal_target(args)
+    try:
+        st = modal_route.status(base, key, jid)
+    except modal_route.ModalError as e:
+        raise Stop(f"Modal status not read: {e}", f"Rerun {PROG} modal-status {jid} --root {rec.root}")
+    usage = st.get("usage") or {}
+    line = f"Modal job {jid}: {st.get('state')}"
+    if usage.get("gpu"):
+        line += f" on {usage['gpu']}, {usage.get('seconds', 0):.0f} s"
+    rates = _json(args.rates) if args.rates else None
+    if rates and usage.get("gpu"):
+        try:
+            line += (f" (US${modal_route.usd_of(usage, rates):.2f}, "
+                     f"{modal_route.units_of(usage, job['kind'], rates):.4g} CU at the {job['kind']} rate)")
+        except modal_route.ModalError as e:
+            line += f" ({e})"
+    if st.get("manifest_status"):
+        line += f"; manifest {st['manifest_status']}"
+    if st.get("error"):
+        line += f"; {st['error']}"
+    print(line + ".")
+    if st.get("state") in modal_route.TERMINAL and st.get("state") != "finished" and not job["imported"] \
+            and not _ended(job):
+        print("It ended without outputs to import: " + _modal_close_hint(rec, job, usage, rates or {}))
+
+
 _ENDINGS = {"supersede": ("superseding", "superseded"), "close": ("closing", "closed")}
 
 
@@ -2077,9 +2378,24 @@ def _end_job(args, how):
                    f"--root {rec.root}")
     if not args.reason.strip():
         raise Stop("a reason is required", f"Pass --reason \"<{'why it never ran' if how == 'supersede' else 'what happened'}>\"")
+    if how == "supersede" and _exchange_events(rec, args.job_id, "modal_submitted"):
+        raise Stop(f"job {args.job_id} was submitted to Modal and may have run; it is never superseded (supersede is "
+                   "for jobs that never ran)", f"{PROG} modal-status {args.job_id} --root {rec.root}, then {PROG} "
+                   f"close {args.job_id} --root {rec.root} --units <CU it shows> --usd <US$ it shows> --reason "
+                   '"<what happened>"')
     units = 0 if how == "supersede" else budget._check_units(args.units)
     ledger = _ledger(rec, args)
     entry = next((e for e in ledger._load() if e["job_id"] == args.job_id), None)
+    usd = getattr(args, "usd", None)
+    on_modal = bool(entry and entry.get("modal")) or bool(_exchange_events(rec, args.job_id, "modal_submitted"))
+    if how == "close" and on_modal and usd is None and not pending:
+        raise Stop(f"job {args.job_id} was submitted to Modal: closing it records its Modal spend too",
+                   f"{PROG} modal-status {args.job_id} --root {rec.root}, then rerun close with --usd <the US$ it shows>")
+    if usd is not None and not on_modal:
+        raise Stop(f"--usd records Modal spend, and job {args.job_id} was never submitted to Modal",
+                   "Drop --usd and rerun")
+    if usd is not None:
+        budget._check_units(usd)
     if pending:
         recorded = pending[-1]["detail"]["units"]
         if recorded != units:
@@ -2091,12 +2407,16 @@ def _end_job(args, how):
             raise Stop(f"job {args.job_id} has no open reservation on the ledger "
                        f"({'missing' if entry is None else entry['state']}); nothing to settle",
                        f"{PROG} status --root {rec.root}")
-        rec.event("job", pending_result, {"job_id": args.job_id, "units": units, "reason": args.reason})
+        rec.event("job", pending_result, {"job_id": args.job_id, "units": units, "reason": args.reason,
+                                          **({"usd": usd} if usd is not None else {})})
     if entry is None:
         raise Stop(f"job {args.job_id} is missing from the ledger", f"{PROG} status --root {rec.root}")
+    if pending and pending[-1]["detail"].get("usd") is not None:
+        usd = pending[-1]["detail"]["usd"]
     if entry["state"] == "reserved":
         try:
-            ledger.settle(args.job_id, units)
+            ledger.settle(args.job_id, units, **({"modal": {"usd": usd, "settled_by": "close"}}
+                                                 if entry.get("modal") else {}))
         except budget.BudgetExceeded as e:
             raise Stop(f"not settled: {e}. The reservation stays open and the {how} is unfinished",
                        "Hold for the owner: never settle past a cap", code=3)
@@ -2110,9 +2430,10 @@ def _end_job(args, how):
               "released (settled at 0). Do not run its notebook.")
     else:
         rec.event("job", final, {"job_id": args.job_id, "units": units, "ran": True,
-                                 "imported": False, "reason": reason})
+                                 "imported": False, "reason": reason, **({"usd": usd} if usd is not None else {})})
         print(f"Closed {job['kind']} job {args.job_id}: it ran but is not imported; settled at the "
-              f"actual {units:g} CU (reserved {entry['units']:.2f} CU). Its outputs are not on record.")
+              f"actual {units:g} CU (reserved {entry['units']:.2f} CU)"
+              + (f" and US${usd:.2f} of Modal spend" if usd is not None else "") + ". Its outputs are not on record.")
 
 
 def cmd_supersede(args):
@@ -5163,6 +5484,7 @@ COMMANDS = {"init": cmd_init, "plan": cmd_plan, "job": cmd_job, "import": cmd_im
             "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "calibrate": cmd_calibrate, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
             "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing,
             "exchange-stage": cmd_exchange_stage, "exchange-collect": cmd_exchange_collect,
+            "modal-run": cmd_modal_run, "modal-status": cmd_modal_status,
             "film": cmd_film, "reel": cmd_reel, "qc": cmd_qc, "status": cmd_status,
             "bundle-audio": cmd_bundle_audio,
             "bundle-film": cmd_bundle_film, "adopt": cmd_adopt}
@@ -5203,6 +5525,8 @@ def _parser():
                    help="film_clips: reserve and write a resume session for a job its hard stop cut short")
     s.add_argument("--from", dest="source",
                    help="with --resume: the partial download (done.json and the finished clips) to skip")
+    s.add_argument("--via", choices=("colab", "modal"), default="colab",
+                   help="modal: the job runs on Modal with modal-run (no Colab step; references/modal-route.md)")
     s = add("import-take", help="file an ElevenLabs narration job from one take per scene")
     s.add_argument("target", help="film-NN or reel-N")
     s.add_argument("--scripts", required=True, help="folder of <scene_id>.txt tagged scripts")
@@ -5247,6 +5571,17 @@ def _parser():
     s.add_argument("--units", type=float, required=True, help="the CU Colab shows the run used")
     s.add_argument("--account", help="Cloudflare account id (else $EAV_R2_ACCOUNT)")
     s.add_argument("--bucket", help="private R2 bucket (else $EAV_R2_BUCKET)")
+    s = add("modal-run", help="submit a built job to Modal once, poll it, download outputs.tar and import it")
+    s.add_argument("job_id")
+    s.add_argument("--rates", required=True, help="rates.json with modal_usd_per_hour")
+    s.add_argument("--endpoint", help=f"https://<workspace>--earnalism-av-api.modal.run (else ${modal_route.URL_ENV})")
+    s.add_argument("--poll-seconds", type=float, default=30.0)
+    s.add_argument("--wait-minutes", type=float, help="stop polling after this long (default: the job's watchdog "
+                                                      "plus 15 minutes); rerun modal-run to keep polling")
+    s = add("modal-status", help="what Modal reports for a submitted job (read-only)")
+    s.add_argument("job_id")
+    s.add_argument("--rates", help="rates.json, to show the usage in US$ and CU")
+    s.add_argument("--endpoint", help=f"the Modal endpoint (else ${modal_route.URL_ENV})")
     s = add("supersede")
     s.add_argument("job_id")
     s.add_argument("--reason", required=True)
@@ -5254,6 +5589,7 @@ def _parser():
     s.add_argument("job_id")
     s.add_argument("--units", type=float, required=True, help="the CU Colab shows the run used")
     s.add_argument("--reason", required=True)
+    s.add_argument("--usd", type=float, help="a job submitted to Modal: the US$ modal-status shows it used")
     s = add("pick", help="choose one candidate per redone still after review")
     s.add_argument("--job", required=True,
                    help="the imported stills, retouch, touchup or edit job with <key>--cN candidates")

@@ -6,6 +6,15 @@ Reserve means the job's forecast goes on the ledger when `job` builds it, before
 `exchange-collect --units`) settles it at the CU Colab shows. Caps: the title's lifetime cap in `title-caps.json`
 (60 CU unless the owner sets another number; বিচারক is 100), 100 CU per month across titles.
 
+**Modal instead of Colab** (any `stills`, `film_clips`, `music`, `narration`, `retouch` or `edit` step below; owner
+approval 29 Nov 2026, US$100 a month): build with `job <kind> ... --via modal` (same CU reservation; prints the dollar
+forecast), then `python3 -m eav.cli modal-run <job_id> --root R --rates rates.json` with `EAV_MODAL_URL` and
+`EAV_MODAL_KEY` set. It refuses when the month's recorded Modal spend plus the job's dollar forecast would exceed
+US$100, submits once, polls, imports, and settles the CU at the run's hours with Modal's usage in US$ beside it. A
+held run: `close <job_id> --units <CU> --usd <US$>` as the message prints. `modal-status <job_id> --root R` reads the
+state. The owner's one-time set-up (Modal limit and Secret, two GitHub secrets, the deploy workflow, the endpoint key
+in Claude's secure credential form) is in `references/modal-route.md`.
+
 ## Read and Listen (platform import), then Watch
 
 | # | Step | Command | Owner gate | Compute |

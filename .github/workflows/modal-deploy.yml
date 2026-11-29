@@ -1,0 +1,36 @@
+name: Deploy the Earnalism audiovisual Modal app
+# Manual only. Deploys skills/earnalism-audiovisual/software/eav/modal_app.py to the owner's Modal workspace
+# (owner approval 29 Nov 2026: US$100 a month, set as Modal's own workspace spending limit;
+# docs/PENDING_VALIDATIONS.md). The GPU functions and the web endpoint scale to zero; whatever Modal bills (runs,
+# and any image build it charges for) counts against that limit. See
+# skills/earnalism-audiovisual/references/modal-route.md for the owner's one-time steps.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: modal-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the Modal client
+        run: pip install 'modal>=1.0,<2'
+      - name: Deploy
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          test -n "$MODAL_TOKEN_ID" && test -n "$MODAL_TOKEN_SECRET" || {
+            echo "Add the repository secrets MODAL_TOKEN_ID and MODAL_TOKEN_SECRET first"; exit 1; }
+          modal deploy skills/earnalism-audiovisual/software/eav/modal_app.py
+      - name: Endpoint host
+        run: |
+          echo "The endpoint is https://<your Modal workspace>--earnalism-av-api.modal.run (printed by the deploy above)."
+          echo "Save its endpoint key for that host through Claude's secure credential form; never paste it here."

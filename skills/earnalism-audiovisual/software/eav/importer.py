@@ -60,7 +60,9 @@ def _preflight_ledger(ledger, job_id: str, units) -> None:
 
 
 def import_job(record, job: dict, downloaded_dir, ledger, actual_units: float,
-               *, archive=None, archive_sha256=None) -> list:
+               *, archive=None, archive_sha256=None, modal=None) -> list:
+    """`modal`: for a job run on Modal, its reported usage in dollars ({"usd", "usage", ...}), settled on the ledger
+    entry beside the CU figure."""
     job_id = job["job_id"]
     build = _read_json(job["manifest"], "build manifest")
     kind = _kind(job, build)
@@ -83,7 +85,7 @@ def import_job(record, job: dict, downloaded_dir, ledger, actual_units: float,
         record.event("import", "accepted", {"job_id": job_id, "kind": kind,
                                             "actual_units": actual_units,
                                             "files": [a["path"] for a in artifacts], **detail})
-        ledger.settle(job_id, actual_units)
+        ledger.settle(job_id, actual_units, **({"modal": modal} if modal is not None else {}))
     except BaseException:
         try:
             record.rollback(snapshot)
