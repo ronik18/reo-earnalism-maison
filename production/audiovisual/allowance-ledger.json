@@ -1275,14 +1275,16 @@
     "title": "manbhanjan",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "906f2df9-a6bf-4676-a8d5-dafe055a8b7b",
     "root": "manbhanjan",
     "reserved_units": 0.6778521666666666,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-28T20:17:13+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.598568,
+    "cu_equivalent": 5.99
   },
   {
     "job_id": "narration-8ce6fba8-c2of2-u1",
