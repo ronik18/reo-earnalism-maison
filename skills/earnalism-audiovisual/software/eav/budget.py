@@ -347,22 +347,27 @@ class Ledger:
             os.replace(tmp, self.bills_path)
 
     def _modal_month(self, entries, month) -> float:
+        """bill + estimates of jobs settled after the bill + forecasts of every job still open (X1); with no bill,
+        every settled estimate + every open forecast. Each entry counts once: open at its forecast, settled at its
+        estimate."""
         mine = [e for e in entries if (e.get("modal") or {}).get("month") == month]
         bill = self.modal_bill(month)
-        if bill is None:
-            return float(sum(self._modal_usd(e) for e in mine))
-        cut = _when(bill["recorded_at"])
-
-        def after(e):   # marked or settled after the bill; an entry with no readable time counts (conservative)
-            times = [t for t in (_when(e["modal"].get("marked_at")), _when(e["modal"].get("settled_at"))) if t]
-            return not times or any(t > cut for t in times)
-        return float(bill["usd"]) + float(sum(self._modal_usd(e) for e in mine if after(e)))
+        cut = _when(bill["recorded_at"]) if bill is not None else None
+        total = float(bill["usd"]) if bill is not None else 0.0
+        for e in mine:
+            m = e["modal"]
+            if e["state"] != "settled" or "usd_estimate" not in m:   # open: in flight, whatever the bill covers
+                total += float(m.get("usd_forecast", 0.0))
+                continue
+            settled = _when(m.get("settled_at"))
+            if cut is None or settled is None or settled > cut:     # a missing time counts (conservative)
+                total += float(m["usd_estimate"])
+        return total
 
     def modal_spent(self, month: str) -> float:
-        """Modal dollars recorded for `month` (N1): with a bill recorded by modal-reconcile, the latest bill plus the
-        estimates of Modal jobs marked or settled after its recorded_at; with none, the sum of the month's estimates
-        (settled jobs at their usd_estimate, submitted and unsettled jobs at their dollar forecast). An unreadable
-        bills file raises."""
+        """Modal dollars recorded for `month`: the latest bill recorded by modal-reconcile, plus the usd_estimate of
+        every Modal job settled after its recorded_at, plus the usd_forecast of every Modal job still open; with no
+        bill, every settled estimate plus every open forecast. An unreadable bills file raises."""
         return self._modal_month(self._load(), month)
 
     def mark_modal(self, job_id: str, month: str, usd_forecast: float, detail: dict,
@@ -376,9 +381,9 @@ class Ledger:
             entry = next((e for e in entries if e["job_id"] == job_id), None)
             if entry is None or entry["state"] != "reserved":
                 raise ValueError(f"job {job_id!r} has no open reservation on {self.path}")
+            spent = self._modal_month(entries, month)   # X3: the bills check runs for a job already marked too
             if entry.get("modal"):
                 return
-            spent = self._modal_month(entries, month)
             if spent + usd_forecast > cap + 1e-9:
                 raise BudgetExceeded(f"Modal month cap US${cap:g} exceeded for {month}: US${spent:.2f} recorded + "
                                      f"US${usd_forecast:.2f} forecast for {job_id}")

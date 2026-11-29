@@ -79,9 +79,10 @@ bill: (seconds + start overhead) / 3600 x (GPU rate + 4 cores x CPU rate + 48 Gi
 - **US$100 a month.** Before submitting, `modal-run` records the forecast on the job's open ledger entry
   (`"modal": {"month", "usd_forecast", "gpu_function", "watchdog_seconds"}`) under a ledger lock, refused (exit 3,
   nothing submitted) when the month's recorded Modal spend plus the forecast would exceed US$100. Recorded spend =
-  the owner's latest bill recorded with `modal-reconcile` **plus** the estimates of Modal jobs marked or settled after
-  that bill's `recorded_at` (each entry records `marked_at` and `settled_at`); with no bill, the sum of the month's
-  estimates (settled jobs at their `usd_estimate`, submitted and unsettled jobs at their forecast). A missing bills
+  the owner's latest bill recorded with `modal-reconcile` **plus** the `usd_estimate` of every Modal job settled after
+  that bill's `recorded_at` **plus** the `usd_forecast` of every Modal job still open (submitted, not settled),
+  whenever it was marked: a job in flight at reconcile time costs more after the snapshot. With no bill, every settled
+  estimate plus every open forecast. Each job counts once (open at its forecast, settled at its estimate). A missing bills
   file means no bill; a bills file that exists but cannot be read or has the wrong shape stops every submit and every
   `modal-reconcile` (it is never overwritten) until it is repaired.
 - **Fail closed on the submit.** Only HTTP 400, 401 or 413, or the app's own 503 `{"nothing_ran": true}` (Modal

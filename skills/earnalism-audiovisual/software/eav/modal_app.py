@@ -182,7 +182,9 @@ def handle_submit(auth, job_id, body, jobs_dir: Path, key, claims, spawn) -> tup
         claims.release(job_id)
         return 503, {"error": f"spawn failed, nothing ran: {e}", "nothing_ran": True}
     except Exception as e:   # R1: it may have been accepted (e.g. a reset after the request was sent)
-        _write_state(d, {**state, "spawn_unconfirmed": True, "spawn_error": type(e).__name__})
+        # X2: a marker file of its own; state.json belongs to the runner, which may already have started
+        (d / "spawn.json").write_text(json.dumps({"spawn_unconfirmed": True, "spawn_error": type(e).__name__}) + "\n",
+                                      encoding="utf-8")
         return 500, {"job_id": job_id, "error": f"spawn unconfirmed: {type(e).__name__}; the claim is kept",
                      "unconfirmed": True}
     # call.json is written only here: the runner owns state.json, so the two never overwrite each other
@@ -203,6 +205,10 @@ def handle_status(auth, job_id, jobs_dir: Path, key, claims, call_state) -> tupl
     try:
         state.setdefault("call_id", json.loads((d / "call.json").read_text(encoding="utf-8"))["call_id"])
     except (OSError, ValueError, KeyError):
+        pass
+    try:
+        state.update(json.loads((d / "spawn.json").read_text(encoding="utf-8")))
+    except (OSError, ValueError, TypeError):
         pass
     if state.get("state") not in TERMINAL and state.get("call_id") and call_state is not None:
         found = call_state(state["call_id"])   # a container that died without writing its state (OOM, crash)
@@ -465,7 +471,10 @@ if modal is not None:
         key = os.environ.get(KEY_ENV, "")
 
         def spawn(fn, job_id):
-            jobs_volume.commit()
+            try:   # X4: a failed commit comes before any spawn, so nothing can have started
+                jobs_volume.commit()
+            except Exception as e:
+                raise SpawnRejected(f"volume commit failed: {type(e).__name__}") from None
             try:
                 return RUNNERS[fn].spawn(job_id).object_id
             except (modal.exception.InvalidError, modal.exception.NotFoundError) as e:   # refused before acceptance

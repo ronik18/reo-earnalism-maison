@@ -157,7 +157,8 @@ not checked is `unassessed`. `facegate <clip|still|folder>` runs the gate on any
 - **Modal.** The only paid compute (owner approval 29 Nov 2026, US$100 a month, also Modal's workspace limit).
   `job <kind> --via modal` builds and reserves as for Colab (title CU cap yes, Colab month cap no);
   `modal-run <job> --root R --rates <rates.json>` refuses past US$100 of recorded Modal spend this month (the latest bill
-  recorded with `modal-reconcile` plus the estimates after it; an unreadable bills file stops submits), submits the job's own notebook and `inputs.zip` once
+  recorded with `modal-reconcile`, plus jobs settled after it, plus every open forecast; an unreadable bills file
+  stops submits), submits the job's own notebook and `inputs.zip` once
   over HTTPS (`Authorization: Bearer`, key injected by the egress proxy; an unconfirmed submit keeps its forecast and is
   never resubmitted on its own), polls, imports `outputs.tar` through the importer and settles the CU with a US$
   estimate (container clock + overhead + margin) beside it; a held run is `close`d with `--units` and `--usd`.

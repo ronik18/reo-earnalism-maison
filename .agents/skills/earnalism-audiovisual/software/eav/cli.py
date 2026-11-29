@@ -59,7 +59,7 @@
                          rerun it to keep polling, it never resubmits)
   python3 -m eav.cli modal-status <job_id> --root <dir> [--rates <rates.json>] [--endpoint <url>]
   python3 -m eav.cli modal-reconcile --root <dir> --usd <US$ Modal's usage page shows> --month YYYY-MM
-                         (records the real bill; the US$100 check uses it plus the estimates of later jobs)
+                         (records the real bill; the US$100 check uses it + later settled estimates + open forecasts)
   python3 -m eav.cli supersede <job_id> --root <dir> --reason "<why it never ran>"
   python3 -m eav.cli close <job_id> --root <dir> --units <CU Colab shows> --reason "<what happened>"
                          [--usd <US$ modal-status shows>]   (--usd is required for a job submitted to Modal)
@@ -2258,12 +2258,15 @@ def _modal_collect(rec, ledger, job, st, base, key, rates) -> None:
     rec.event("job", "modal_collected", {"job_id": jid, "outputs_tar_sha256": tar_sha, "members": sorted(names),
                                          "usage": usage, "usd_estimate": round(usd, 6), "usd_basis": modal_route.USD_BASIS,
                                          "units": round(units, 6)})
-    spent = ledger.modal_spent(_month())
+    try:   # X5: the import is settled; an unreadable bills file only changes this message
+        spent = f"US${ledger.modal_spent(_month()):.2f}"
+    except ValueError as e:
+        spent = f"unknown ({e})"
     print(f"Collected {job['kind']} job {jid} from Modal (sha256 {tar_sha}) and imported {len(arts)} verified file(s); "
           f"settled {units:.4g} CU and US${usd:.2f}, an {modal_route.USD_BASIS} ({usage['gpu']}, "
           f"{usage['seconds']:.0f} s in the container, {usage.get('cpu_cores', modal_route.CPU_CORES):g} CPU cores). "
-          f"Modal spend recorded for {_month()}: US${spent:.2f} of US${budget.MODAL_MONTH_CAP_USD:g} (the latest bill "
-          f"recorded with modal-reconcile plus the estimates after it).")
+          f"Modal spend recorded for {_month()}: {spent} of US${budget.MODAL_MONTH_CAP_USD:g} (the latest bill "
+          f"recorded with modal-reconcile, the estimates settled after it and every open forecast).")
 
 
 def cmd_modal_run(args):
@@ -2402,7 +2405,7 @@ def cmd_modal_status(args):
 
 def cmd_modal_reconcile(args):
     """Record the real Modal bill of a month (the US$ Modal's usage page shows); the cap then uses it plus the
-    estimates of Modal jobs marked or settled after it."""
+    estimates of Modal jobs settled after it plus the forecasts of every open Modal job."""
     rec = _record(args.root)
     ledger = _ledger(rec, args)
     estimates = ledger.modal_spent(args.month)   # raises on an unreadable bills file, before anything is written
@@ -2410,8 +2413,8 @@ def cmd_modal_reconcile(args):
     rec.event("job", "modal_reconciled", {"month": args.month, "usd": round(args.usd, 6)})
     spent = ledger.modal_spent(args.month)
     print(f"Recorded the Modal bill for {args.month}: US${args.usd:.2f} (in {ledger.bills_path}). The cap now counts "
-          f"US${spent:.2f} of US${budget.MODAL_MONTH_CAP_USD:g} for {args.month} (this bill plus the "
-          "estimates of jobs marked or settled after it)" + f"; before it the cap counted US${estimates:.2f}.")
+          f"US${spent:.2f} of US${budget.MODAL_MONTH_CAP_USD:g} for {args.month} (this bill, the "
+          "estimates of jobs settled after it and every open forecast)" + f"; before it the cap counted US${estimates:.2f}.")
 
 
 _ENDINGS = {"supersede": ("superseding", "superseded"), "close": ("closing", "closed")}
