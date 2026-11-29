@@ -17,17 +17,12 @@ class PasswordPurposeAdminAuthenticationForm(AdminAuthenticationForm):
             evidence = validate_password_purpose_consent(self.cleaned_data)
         except DomainError as error:
             raise forms.ValidationError(error.message, code=error.code)
-        email = self._spend_sign_in_budget()
-        try:
-            result = super().clean()
-        except forms.ValidationError:
-            if email:
-                from .services import record_password_failure
-                record_password_failure(email)
-            raise
-        if email:
-            from .services import remember_known_client
-            remember_known_client(self.request, email)
+        reserved = self._spend_sign_in_budget()
+        result = super().clean()
+        if reserved:
+            from .services import release_password_attempt, remember_known_client
+            release_password_attempt(*reserved)
+            remember_known_client(self.request, self.get_user())
         self.request._maison_admin_password_consent = evidence
         return result
 
@@ -40,7 +35,7 @@ class PasswordPurposeAdminAuthenticationForm(AdminAuthenticationForm):
             return None
         from core.rate_limits import _client_ip, _operations
         from .models import normalize_email_address
-        from .services import check_rate, guard_password_attempt
+        from .services import check_rate, reserve_password_attempt
         email = normalize_email_address(username)
         try:
             ip = _client_ip(self.request)
@@ -49,10 +44,10 @@ class PasswordPurposeAdminAuthenticationForm(AdminAuthenticationForm):
             check_rate('public_authentication_ip', ip, 30, 3600)
             policy = next((p for _, _, name, p in _operations() if name == 'authentication'), {'requests': 5, 'window_seconds': 900})
             check_rate('public_authentication_identity', email + ':ip:' + ip, policy['requests'], policy['window_seconds'])
-            guard_password_attempt(self.request, email)
+            stamp = reserve_password_attempt(self.request, email)
         except DomainError as error:
             raise forms.ValidationError(error.message, code=error.code)
-        return email
+        return email, stamp
 
 
 class PasswordPurposeAdminPasswordChangeForm(AdminPasswordChangeForm):

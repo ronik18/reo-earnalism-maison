@@ -169,7 +169,7 @@ def confirm_magic_signin(request,token):
         ensure_email_address(user,verified=True)
         action.consumed_at=timezone.now();action.save(update_fields=['consumed_at'])
         login(request,user,backend='django.contrib.auth.backends.ModelBackend')
-        clear_password_failures(user.email);remember_known_client(request,user.email)
+        clear_password_failures(user.email);remember_known_client(request,User.objects.get(pk=user.pk))
         audit(user,'account.magic_signin',user)
     return action.return_path
 
@@ -258,54 +258,68 @@ INVALID_CREDENTIALS_DETAIL=("We couldn't sign you in. Check your email and passw
 def _known_client_signer():return signing.Signer(key=_key(),salt='maison.known-client.v1')
 
 
-def known_client_value(email):return _known_client_signer().sign(_digest('known-client:'+email))
+def _known_client_digest(email,epoch):return _digest(f'known-client:{email}:{epoch}')
+
+
+def known_client_value(email,epoch):return _known_client_signer().sign(_known_client_digest(email,epoch))
 
 
 def _is_known_client(request,email):
+    """A browser that signed in to this account since its last password reset or
+    session revocation (session_epoch is part of the signed value)."""
     value=getattr(request,'COOKIES',{}).get(KNOWN_CLIENT_COOKIE,'') if request is not None else ''
-    try:return hmac.compare_digest(_known_client_signer().unsign(value),_digest('known-client:'+email))
+    if not value:return False
+    try:signed=_known_client_signer().unsign(value)
     except (signing.BadSignature,TypeError,ValueError):return False
+    epoch=User.objects.filter(email=email).values_list('session_epoch',flat=True).first()
+    return epoch is not None and hmac.compare_digest(signed,_known_client_digest(email,epoch))
 
 
-def _failure_count(email):
-    stamp=int(time.time())//ACCOUNT_FAILURE_WINDOW
-    row=RateLimitBucket.objects.filter(key_hash=_digest(email),purpose='login_failures',window=stamp).first()
-    return row.count if row else 0
+def reserve_password_attempt(request,email):
+    """Atomically count this attempt against the account before the password is
+    checked, so parallel requests cannot pass the cap together. Unrecognised
+    clients past the cap are refused with the same 429 for every account state.
+    A successful sign-in gives the slot back (release_password_attempt), so the
+    counter holds failures only."""
+    stamp=int(time.time())//ACCOUNT_FAILURE_WINDOW;now=timezone.now()
+    with transaction.atomic():
+        row,_=RateLimitBucket.objects.get_or_create(key_hash=_digest(email),purpose='login_failures',window=stamp,
+            defaults={'expires_at':now+timedelta(seconds=ACCOUNT_FAILURE_WINDOW*2)})
+        RateLimitBucket.objects.filter(pk=row.pk).update(count=F('count')+1)
+        row.refresh_from_db()
+        if row.count>ACCOUNT_FAILURE_LIMIT and not _is_known_client(request,email):
+            RateLimitBucket.objects.filter(pk=row.pk).update(count=F('count')-1)
+            error=DomainError('rate_limited','Please wait before trying again.',429)
+            error.rate_limit={'limit':ACCOUNT_FAILURE_LIMIT,'remaining':0,'reset':max(1,int((stamp+1)*ACCOUNT_FAILURE_WINDOW-time.time()+0.999))}
+            raise error
+    return stamp
 
 
-def guard_password_attempt(request,email):
-    """Refuse a password check from an unrecognised client once the account has
-    too many recent failures. Raises the same 429 for every account state."""
-    if _failure_count(email)>=ACCOUNT_FAILURE_LIMIT and not _is_known_client(request,email):
-        stamp=int(time.time())//ACCOUNT_FAILURE_WINDOW
-        error=DomainError('rate_limited','Please wait before trying again.',429)
-        error.rate_limit={'limit':ACCOUNT_FAILURE_LIMIT,'remaining':0,'reset':max(1,int((stamp+1)*ACCOUNT_FAILURE_WINDOW-time.time()+0.999))}
-        raise error
-
-
-def record_password_failure(email):check_rate('login_failures',email,10**9,ACCOUNT_FAILURE_WINDOW)
+def release_password_attempt(email,stamp):
+    RateLimitBucket.objects.filter(key_hash=_digest(email),purpose='login_failures',window=stamp,count__gt=0).update(count=F('count')-1)
 
 
 def clear_password_failures(email):RateLimitBucket.objects.filter(key_hash=_digest(email),purpose='login_failures').delete()
 
 
-def remember_known_client(request,email):
-    if request is not None:request._maison_known_client=known_client_value(email)
+def remember_known_client(request,user):
+    if request is not None:request._maison_known_client=known_client_value(user.email,user.session_epoch)
 
 
 def login_member(request,email,password,*,password_consent=None):
-    email=_email(email);guard_password_attempt(request,email)
+    email=_email(email);stamp=reserve_password_attempt(request,email)
     user=authenticate(request,email=email,password=password)
     # One answer for every failed sign-in, including valid credentials on an
     # unverified account (owner decision, LOGIN-RESPONSE-DECISION.md): a
-    # distinct answer would reveal whether an email has an account.
+    # distinct answer would reveal whether an email has an account. Both
+    # failures keep their reserved slot, so the counter is no oracle either.
     if user is None or not user.is_verified:
-        record_password_failure(email)
         raise DomainError('invalid_credentials',INVALID_CREDENTIALS_DETAIL,403)
+    release_password_attempt(email,stamp)
     with transaction.atomic():
         login(request,user)
         record_password_purpose_consent(user,'sign_in',password_consent)
-    remember_known_client(request,email)
+    remember_known_client(request,User.objects.get(pk=user.pk))
     return user
 
 

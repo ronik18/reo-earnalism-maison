@@ -160,3 +160,60 @@ class SecurityP1Tests(TestCase):
             run_due_jobs(limit=1)
         self.assertEqual(order, ['email_action'])
         self.assertTrue(OutboxJob.objects.filter(kind='email_action', dedupe_key=f'email-action:{action.id}').exists())
+
+
+@patch('socket.getaddrinfo', _no_network)
+@patch.object(socket.socket, 'connect', _no_network)
+class SecurityP1ReviewFollowUpTests(TestCase):
+    """Follow-ups from the independent review of the P1 fix."""
+    def setUp(self):
+        self.user = User.objects.create_user('second@example.test', PASS, is_verified=True)
+
+    def request(self, cookies=None):
+        from django.test import RequestFactory
+        item = RequestFactory().post('/api/v1/auth/login', REMOTE_ADDR='198.51.100.200')
+        item.COOKIES.update(cookies or {})
+        return item
+
+    def fill_cap(self, email):
+        for _ in range(services.ACCOUNT_FAILURE_LIMIT):
+            services.reserve_password_attempt(self.request(), email)
+
+    def test_account_capacity_route_shares_the_account_cap(self):
+        from .enrollment import become_independent_with_password
+        self.fill_cap(self.user.email)
+        with patch('django.contrib.auth.authenticate') as checked, patch('accounts.enrollment.enabled', return_value=True), \
+                patch('accounts.enrollment.adult_declaration', return_value={}):
+            with self.assertRaises(services.DomainError) as raised:
+                become_independent_with_password(self.request(), self.user.email, PASS)
+            self.assertEqual(raised.exception.code, 'rate_limited')
+            checked.assert_not_called()
+        self.assertFalse(RateLimitBucket.objects.filter(purpose='independent_account').exists())
+
+    def test_known_client_cookie_stops_working_after_a_password_reset(self):
+        cookie = {services.KNOWN_CLIENT_COOKIE: services.known_client_value(self.user.email, self.user.session_epoch)}
+        self.fill_cap(self.user.email)
+        services.reserve_password_attempt(self.request(cookie), self.user.email)  # exempt while the epoch matches
+        User.objects.filter(pk=self.user.pk).update(session_epoch=self.user.session_epoch + 1)
+        with self.assertRaises(services.DomainError) as raised:
+            services.reserve_password_attempt(self.request(cookie), self.user.email)
+        self.assertEqual(raised.exception.code, 'rate_limited')
+
+    def test_cookie_for_one_account_does_not_exempt_another(self):
+        other = User.objects.create_user('third@example.test', PASS, is_verified=True)
+        cookie = {services.KNOWN_CLIENT_COOKIE: services.known_client_value(other.email, other.session_epoch)}
+        self.fill_cap(self.user.email)
+        with self.assertRaises(services.DomainError):
+            services.reserve_password_attempt(self.request(cookie), self.user.email)
+
+    def test_reservation_happens_before_the_password_check(self):
+        # The slot is taken atomically before authenticate(), so parallel
+        # requests cannot all read a count under the cap and pass together.
+        seen = []
+        def fake_authenticate(request, **kwargs):
+            seen.append(RateLimitBucket.objects.get(purpose='login_failures').count)
+            return None
+        with patch('accounts.services.authenticate', side_effect=fake_authenticate):
+            with self.assertRaises(services.DomainError):
+                services.login_member(self.request(), self.user.email, 'Wrong-Password-47')
+        self.assertEqual(seen, [1])

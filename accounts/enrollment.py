@@ -66,9 +66,12 @@ def become_independent_with_password(request,email,password,*,password_consent=N
     from .password_consent import record_password_purpose_consent
     if not enabled():raise DomainError('not_found','Not found.',404)
     declaration=adult_declaration({'account_capacity':account_capacity,'account_notice_version':account_notice_version,'account_terms_consent':account_terms_consent})
-    email=services._email(email);services.check_rate('independent_account',email,5,900)
+    # Same account-wide guess guard as sign-in (security finding F1/F2): no
+    # email-only lockout bucket, and every failure counts toward one cap.
+    email=services._email(email);stamp=services.reserve_password_attempt(request,email)
     user=authenticate(request,email=email,password=password)
     if user is None or not user.is_verified:raise DomainError('invalid_credentials','Your account identity could not be confirmed.',403)
+    services.release_password_attempt(email,stamp)
     with transaction.atomic():
         # Renewal locks the existing household before its grant. Acquire those
         # same User rows first: deferred grant FK checks can otherwise request a
