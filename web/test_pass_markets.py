@@ -25,7 +25,7 @@ PRICE_IDS = {'pass-us-month': 'pri_01fixtureusmonth0000000000', 'pass-us-year': 
 MARKETS = dict(PADDLE_ENABLED=True, PADDLE_ENV='sandbox', PADDLE_API_KEY='pdl_sdbx_apikey_fixture', PADDLE_CLIENT_TOKEN='test_fixturetoken',
                PADDLE_WEBHOOK_SECRETS=('pdl_ntfset_fixture_current',), PADDLE_PRICE_IDS=PRICE_IDS, PADDLE_LIVE_APPROVED=False,
                FREE_ACCESS_ENABLED=False, MAISON_SANDBOX_QUALIFIERS=frozenset(),
-               MAISON_SERVICE_TERRITORIES=('IN', 'US', 'GB', 'BR', 'SG', 'MY', 'ID', 'PH', 'TH'), MAISON_PAID_MARKETS=('IN', 'US', 'GB'))
+               MAISON_SERVICE_TERRITORIES=('IN', 'US', 'GB', 'SG', 'PH', 'TH'), MAISON_PAID_MARKETS=('IN', 'US', 'GB'))
 NEW_KEYS = ('residence_question', 'residence_option_IN', 'residence_option_US', 'residence_option_GB', 'residence_edge_rule',
             'residence_mismatch', 'no_paid_plan_here', 'pass_in_prepaid', 'pass_us_price', 'pass_gb_price', 'pass_renews',
             'paddle_seller', 'price_lock', 'manage_payment_method', 'founding_member', 'rate_limited', 'pass_in_once',
@@ -116,9 +116,9 @@ class PassMarketTests(TestCase):
         for word in ('USD', 'GBP', 'Sold by Paddle.com', 'residence-form', 'commerce-island'):
             self.assertNotIn(word, html)
 
-    def test_brazil_member_sees_no_paid_plan(self):
+    def test_member_outside_paid_markets_sees_no_paid_plan(self):
         self.open_market('US')
-        for country in ('BR', 'SG', 'MY', 'ID', 'PH', 'TH'):
+        for country in ('SG', 'PH', 'TH'):
             for user in (self.member(country), self.member()):  # declared, or not yet declared
                 html = self.main(user, territory=country)
                 self.assertIn('There is no paid plan in your country yet.', html, country)

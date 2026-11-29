@@ -18,7 +18,7 @@ from .models import Offer, Refund
 from .subscription_models import BillingPlan, Subscription
 from .testing import fixture_subscription, paid_order
 
-TERRITORIES = ('IN', 'US', 'GB', 'BR', 'SG', 'MY', 'ID', 'PH', 'TH')
+TERRITORIES = ('IN', 'US', 'GB', 'SG', 'PH', 'TH')
 PRICE_IDS = {code: 'pri_' + letter * 26 for code, letter in
              (('pass-us-month', 'a'), ('pass-us-year', 'b'), ('pass-gb-month', 'c'), ('pass-gb-year', 'd'))}
 LIVE_PRICE_IDS = {code: 'pri_' + letter * 26 for code, letter in
@@ -57,7 +57,7 @@ class MarketResolutionTests(TestCase):
         self.assertIsNone(resolve_market(member('traveller@example.test', 'US'), 'GB'))
 
     def test_other_active_regions_have_no_market(self):
-        for code in ('BR', 'SG', 'MY', 'ID', 'PH', 'TH'):
+        for code in ('SG', 'PH', 'TH'):
             self.assertIsNone(resolve_market(member(f'{code.lower()}@example.test', code), code), code)
 
     def test_paid_markets_setting_can_switch_a_market_off(self):

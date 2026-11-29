@@ -33,7 +33,7 @@ Files to touch: `accounts/`, `core/`, `operations/`, `templates/`
 Verified when: one title has a private YouTube film, two private Shorts and a quote-card set staged with UTM links, all from one `eav` run, awaiting owner publication authority.
 Files to touch: `skills/earnalism-audiovisual/`, `operations/social_delivery/`, `operations/production_bundle.py`, `library/`
 
-#### Step 2.1: Title rights pipeline for 9 regions (Size: S), Media/commerce + Root
+#### Step 2.1: Title rights pipeline for the 6 active regions (9 when planned; BR, MY, ID deferred 29 Nov 2026) (Size: S), Media/commerce + Root
 - Acceptance criteria: a shortlist of 12 public-domain Bengali titles (published before 1931, author died 1955 or earlier) with a per-edition, per-region evidence record in the existing `Rights` model; new English translations marked as Earnalism-owned works.
 - Verification command: `.venv/bin/python manage.py test library --noinput`
 - Files likely touched: `library/intake/`, `docs/BOOK_PUBLICATION_POLICY.md` (references only)

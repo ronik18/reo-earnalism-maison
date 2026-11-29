@@ -18,7 +18,7 @@ Comments and DMs on every platform, the support email, LinkedIn messages, and th
 | school: teacher, school, class, students | **hot** | the free classroom pilot; asks for the school name and class size |
 | csr: CSR, NGO, foundation, programme | **hot** | the one-page programme summary and a call; asks for their geography |
 | sponsor | **hot** | labelled sponsored tracks; the owner approves every sponsor; asks for the brand and audience |
-| licensing: rights, Storytel, Kuku, Pocket FM, distribution | **hot** | the catalogue of editor-revised translations for the 9 regions; asks for territory and format |
+| licensing: rights, Storytel, Kuku, Pocket FM, distribution | **hot** | the catalogue of editor-revised translations for the 6 active regions (IN, US, GB, SG, PH, TH); asks for territory and format |
 | press | qualified | a short written Q&A |
 | reader: how do I, can't log in, audio | qualified | the exact page that answers it |
 | out of scope | unclear | an honest reply, and a referral if possible |
