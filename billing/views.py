@@ -114,8 +114,15 @@ def paddle_webhook(request):
 def verify_payment(request,order_id):
     from .checkout import qualified_mode,reconcile_payment
     from .services import verify_checkout_signature
-    mode,key,secret=qualified_mode();data=validated_body(request,'PaymentVerificationInput')
     row=Order.objects.filter(pk=order_id,user=request.user).select_related('offer').first()
+    if row is not None and row.provider=='paddle':
+        # Spec 4.3 step 5, C6, preflight F23: an empty body; only queue the GET-only reconciliation. The worker reads the
+        # transaction from Paddle and grants; this request never calls Paddle.
+        from .paddle_checkout import queue_verification
+        if request.body:validated_body(request,'PaddleVerificationInput')
+        queue_verification(request.user,row)
+        return api_response(order_data(row),version=row.version)
+    mode,key,secret=qualified_mode();data=validated_body(request,'PaymentVerificationInput')
     if not row:raise DomainError('not_found','Order not found.',404)
     verify_checkout_signature(row.provider_order_id,data['razorpay_payment_id'],data['razorpay_order_id'],data['razorpay_signature'],secret)
     body=reconcile_payment(row,data['razorpay_payment_id'])

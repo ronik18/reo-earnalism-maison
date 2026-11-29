@@ -9458,7 +9458,7 @@
             "csrfToken": []
           }
         ],
-        "description": "HMAC SHA256(stored_provider_order_id+\"|\"+payment_id,key_secret), constanttime compare; fetchpayment/order, validate merchant/environment,memberassociation,amount,currency and capturedstate. Persist payment+paidorder+oneentitlement in oneDBtransaction. Authorized/pending returns200 pending; do not callcapturedsuccess early. Duplicates/no-order events cannotdoublegrant.",
+        "description": "HMAC SHA256(stored_provider_order_id+\"|\"+payment_id,key_secret), constanttime compare; fetchpayment/order, validate merchant/environment,memberassociation,amount,currency and capturedstate. Persist payment+paidorder+oneentitlement in oneDBtransaction. Authorized/pending returns200 pending; do not callcapturedsuccess early. Duplicates/no-order events cannotdoublegrant. Paddle orders (US/GB, Paddle amendment 28 Nov 2026): the body is empty or {} (PaddleVerificationInput); the call only queues the GET-only order_payment_reconcile job and returns the order unchanged. A worker reads the transaction from Paddle's API and grants; the browser request never calls Paddle (C6, preflight F23).",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -9563,11 +9563,18 @@
           }
         ],
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PaymentVerificationInput"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/PaymentVerificationInput"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PaddleVerificationInput"
+                  }
+                ]
               }
             }
           }
@@ -22445,7 +22452,8 @@
             "enum": [
               "one_time_pass",
               "edition_purchase",
-              "track_purchase"
+              "track_purchase",
+              "pass_subscription"
             ]
           },
           "availability": {
@@ -22535,7 +22543,8 @@
             ]
           },
           "auto_renews": {
-            "const": false
+            "type": "boolean",
+            "description": "True only for a pass_subscription (US/GB Paddle Pass), which renews until cancelled; every other offer is false."
           }
         },
         "required": [
@@ -22760,6 +22769,9 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/ProviderCheckout"
+              },
+              {
+                "$ref": "#/components/schemas/PaddleCheckout"
               },
               {
                 "type": "null"
@@ -23175,6 +23187,17 @@
             "format": "uuid",
             "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
           },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "razorpay",
+              "paddle"
+            ]
+          },
+          "manage_available": {
+            "type": "boolean",
+            "description": "True when the provider customer portal (payment method, Paddle invoices) can be opened for this agreement."
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -23198,7 +23221,10 @@
               "paused",
               "cancelled",
               "completed",
-              "expired"
+              "expired",
+              "trialing",
+              "past_due",
+              "canceled"
             ]
           },
           "cancel_at_period_end": {
@@ -23282,6 +23308,8 @@
         "required": [
           "subscription_id",
           "plan_id",
+          "provider",
+          "manage_available",
           "status",
           "provider_status",
           "cancel_at_period_end",
@@ -27512,6 +27540,49 @@
           "country",
           "notice_version"
         ]
+      },
+      "PaddleVerificationInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "description": "Paddle checkout-completed notice: no payment fields. Starts reconciliation only; never grants."
+      },
+      "PaddleCheckout": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "const": "paddle"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sandbox",
+              "production"
+            ]
+          },
+          "client_token": {
+            "type": "string",
+            "maxLength": 128,
+            "pattern": "^(test|live)_[A-Za-z0-9_]+$"
+          },
+          "transaction_id": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^txn_[a-z0-9]{26}$"
+          },
+          "amount": {
+            "$ref": "#/components/schemas/Money"
+          }
+        },
+        "required": [
+          "provider",
+          "environment",
+          "client_token",
+          "transaction_id",
+          "amount"
+        ],
+        "description": "Paddle overlay checkout for a server-created transaction (spec 4.3, C5): public client-side token only, never the API key. Paddle.js opens transaction_id; the browser never chooses a price. amount is the order amount (US before tax; Paddle shows the computed tax)."
       }
     },
     "parameters": {

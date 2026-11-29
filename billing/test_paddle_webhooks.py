@@ -207,8 +207,10 @@ class WebhookIntakeTests(TestCase):
             self.assertEqual(self.send(fixture_bytes('event-transaction-completed.json')).status_code, 503)
         self.assertFalse(PaymentEvent.objects.exists())
 
-    def test_paddle_job_waits_for_its_handler_and_razorpay_payload_without_provider_is_razorpay(self):
-        receive_event(json.loads(fixture_bytes('event-transaction-completed.json')), 'a' * 64)
+    def test_paddle_adjustment_job_waits_for_its_handler_and_razorpay_payload_without_provider_is_razorpay(self):
+        # Transactions and subscriptions are reconciled since Task 5 (billing.test_paddle_lifecycle); adjustments (refunds,
+        # chargebacks) still wait, blocked, for the refund reconciliation handler.
+        receive_event(json.loads(fixture_bytes('event-adjustment-updated.json')), 'a' * 64)
         job = OutboxJob.objects.get(kind='payment_event_reconcile')
         with self.assertRaises(DomainError) as error:
             process_payment_event(job)

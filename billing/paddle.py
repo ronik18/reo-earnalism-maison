@@ -135,7 +135,9 @@ class PaddleClient:
         })
 
     def get_transaction(self, transaction_id) -> dict:
-        return self._object('GET', '/transactions/' + provider_id(transaction_id, 'txn'))
+        # `include=address` returns the transaction's address entity (its `country_code`), which the completion check
+        # compares with the order's market (spec 3.2, C1). https://developer.paddle.com/api-reference/transactions/get-transaction.md
+        return self._object('GET', '/transactions/' + provider_id(transaction_id, 'txn') + '?include=address')
 
     def get_subscription(self, subscription_id) -> dict:
         return self._object('GET', '/subscriptions/' + provider_id(subscription_id, 'sub'))

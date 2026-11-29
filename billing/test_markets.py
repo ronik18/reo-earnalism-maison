@@ -243,6 +243,19 @@ class FoundingOfferVersionTests(TestCase):
         Offer.objects.filter(pk=v1.pk).update(active=False)
         self.assertEqual(founding.offer_for(founder, 'month').pk, v2.pk)
 
+    def test_draft_newer_version_does_not_block_newcomers(self):
+        """Task 4 carry: offer_for returns the newest APPROVED version; a newer draft never displaces it."""
+        staff = member('staff-draft@example.test', is_staff=True)
+        v1 = founding.ensure_founding_plans(staff)['month'].offer
+        Offer.objects.filter(code__startswith='founding-pass-').update(approved=True, active=True)
+        draft = Offer.objects.create(code='founding-pass-month', version=2, name=v1.name, kind='one_time_pass', formats=['audio', 'reader'],
+                                     price_minor=12900, currency='INR', duration_seconds=2592000, terms_version='founding-pass-v1',
+                                     approved=False, active=False)
+        newcomer = member('draft-newcomer@example.test')
+        self.assertEqual(founding.offer_for(newcomer, 'month').pk, v1.pk)
+        Offer.objects.filter(pk=draft.pk).update(approved=True, active=True)
+        self.assertEqual(founding.offer_for(newcomer, 'month').pk, draft.pk)
+
     def test_unknown_unit_and_missing_offer(self):
         user = member('nobody@example.test')
         with self.assertRaises(DomainError) as error:

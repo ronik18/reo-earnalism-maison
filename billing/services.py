@@ -90,7 +90,10 @@ def checkout_data(row):
     try:purchase_gate(row.user,row.offer)
     except DomainError:return None
     if not row.provider_order_id or row.status not in ['created','pending'] or row.expires_at<=timezone.now():return None
-    if row.provider!='razorpay' or not order_market_holds(row):return None
+    if row.provider not in ('razorpay','paddle') or row.kind!='checkout' or not order_market_holds(row):return None
+    if row.provider=='paddle':
+        from .paddle_checkout import checkout_data as paddle_checkout
+        return paddle_checkout(row)
     from .checkout import qualified_mode
     try:mode,key,secret=qualified_mode()
     except DomainError:return None

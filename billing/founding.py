@@ -101,7 +101,8 @@ def offer_for(user, unit: str) -> Offer:
 
     A returning founding member keeps the offer version of their first paid founding order (either unit, refunded
     orders excluded) while that version of `unit`'s code is still approved, active and unexpired; everyone else gets
-    the latest version.
+    the newest APPROVED version, so a newer draft (approved=False) never blocks newcomers; only when no version is
+    approved yet is the newest draft returned (checkout then refuses it as not approved).
     """
     if unit not in SPECS:
         raise DomainError('validation_error', 'Choose a monthly or yearly Pass.', 422)
@@ -113,7 +114,8 @@ def offer_for(user, unit: str) -> Offer:
         locked = Offer.objects.filter(code=code, version=first.offer.version, approved=True, active=True).first()
         if locked is not None and (locked.expires_at is None or locked.expires_at > now):
             return locked
-    latest = Offer.objects.filter(code=code).order_by('-version').first()
+    versions = Offer.objects.filter(code=code).order_by('-version')
+    latest = versions.filter(approved=True).first() or versions.first()
     if latest is None:
         raise DomainError('FOUNDING_PLAN_MISSING', f'No {code} offer exists yet.', 409)
     return latest

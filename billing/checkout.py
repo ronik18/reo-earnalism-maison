@@ -29,6 +29,7 @@ def eligible(user,offer,territory,allow_existing=False):
     if market is None or market.code!=offer.market or (market.provider,market.currency)!=(offer.provider,offer.currency):
         raise DomainError('region_unavailable','This offer is not available for your country of residence.',403)
     # Paddle checkout (US/GB) is branched here, before any Razorpay configuration is read (preflight row 21).
+    if offer.provider=='paddle':return _eligible_paddle(user,offer)
     if offer.provider!='razorpay':raise DomainError('provider_not_enabled','Checkout for this provider is not enabled.',409)
     mode,_,_=qualified_mode()
     if offer.test_only!=(mode=='test') or not offer.active or not offer.approved or offer.kind not in ('edition_purchase','one_time_pass'):raise DomainError('offer_unavailable','This offer is not qualified.',409)
@@ -48,12 +49,37 @@ def eligible(user,offer,territory,allow_existing=False):
     for format in offer.formats:authorize_purchase(user,offer.edition.live_revision,format,territory)
 
 
+def _eligible_paddle(user,offer):
+    """US/GB Pass subscription (spec 4.3 step 2): Paddle configured, the offer qualified for this environment, a Paddle
+    plan, and no agreement of the member's that is still running (one Pass subscription at a time)."""
+    from .paddle import configuration
+    from .subscription_models import Subscription
+    env,_,_=configuration()
+    if offer.test_only!=(env=='sandbox') or not offer.active or not offer.approved or offer.kind!='pass_subscription' or offer.edition_id or offer.track_id or not offer.formats:
+        raise DomainError('offer_unavailable','This offer is not qualified.',409)
+    if offer.expires_at and offer.expires_at<=timezone.now():raise DomainError('offer_expired','This offer expired.',409)
+    plan=getattr(offer,'billingplan',None)
+    if plan is None or plan.provider!='paddle' or not plan.provider_plan_id:raise DomainError('offer_unavailable','This offer has no Paddle plan.',409)
+    if Subscription.objects.filter(user=user,provider='paddle',status__in=['active','past_due','paused']).exists():
+        raise DomainError('subscription_exists','Your Pass subscription is already running.',409)
+
+
+def _order_mode(offer):
+    """(test_only, live Razorpay finance snapshot needed) for a new order of `offer`."""
+    if offer.provider=='paddle':
+        from .paddle import configuration
+        env,_,_=configuration()
+        return env=='sandbox',False
+    mode,_,_=qualified_mode()
+    return mode=='test',mode=='live'
+
+
 def offer_data(offer):
     return {'offer_id':str(offer.id),'version':offer.version,'name':offer.name,'kind':offer.kind,'availability':'available',
         'price':{'amount_minor':offer.price_minor,'currency':offer.currency},'access_duration_seconds':offer.duration_seconds,
         'edition_id':str(offer.edition_id) if offer.edition_id else None,'track_id':str(offer.track_id) if offer.track_id else None,
         'formats':offer.formats,'terms_version':offer.terms_version,'terms_summary':offer.terms_summary,
-        'expires_at':offer.expires_at.isoformat().replace('+00:00','Z') if offer.expires_at else None,'auto_renews':False}
+        'expires_at':offer.expires_at.isoformat().replace('+00:00','Z') if offer.expires_at else None,'auto_renews':offer.kind=='pass_subscription'}
 
 
 def create_order(user,data,operation_id,territory):
@@ -64,9 +90,9 @@ def create_order(user,data,operation_id,territory):
     if not offer:raise DomainError('not_found','Offer not found.',404)
     eligible(user,offer,territory)
     if data['offer_version']!=offer.version or data['terms_version']!=offer.terms_version:raise DomainError('reconfirm_required','Offer terms changed.',422)
-    mode,_,_=qualified_mode()
+    test_only,live=_order_mode(offer)
     from .finance import live_snapshot
-    finance=live_snapshot(offer,territory) if mode=='live' else None
+    finance=live_snapshot(offer,territory) if live else None
     payload={**data,'return_path':safe_return_path(data['return_path'])}
     def mutate():
         old=Order.objects.filter(user=user,operation_id=operation_id).first()
@@ -74,9 +100,9 @@ def create_order(user,data,operation_id,territory):
             if old.request_sha256!=payload_hash('order.create',payload):raise DomainError('idempotency_key_reused','Order input changed.',409)
             return 202,order_data(old),old.version
         row=Order.objects.create(user=user,offer=offer,operation_id=operation_id,request_sha256=payload_hash('order.create',payload),
-            total_minor=offer.price_minor,currency=offer.currency,provider=offer.provider,market=offer.market,test_only=(mode=='test'),status='creating',return_path=payload['return_path'],
+            total_minor=offer.price_minor,currency=offer.currency,provider=offer.provider,market=offer.market,test_only=test_only,status='creating',return_path=payload['return_path'],
             expires_at=timezone.now()+timedelta(minutes=30),offer_snapshot={'kind':offer.kind,'market':offer.market,'edition_id':str(offer.edition_id) if offer.edition_id else None,'formats':offer.formats,
-                'duration_seconds':offer.duration_seconds,'terms_version':offer.terms_version,'offer_version':offer.version,'test_only':(mode=='test'),
+                'duration_seconds':offer.duration_seconds,'terms_version':offer.terms_version,'offer_version':offer.version,'test_only':test_only,
                 'merchant_config':settings.MERCHANT_ENTITY_CONFIG_VERSION,'territory':territory,**({'finance':finance} if finance else {})})
         OutboxJob.objects.create(kind='checkout_reconcile',dedupe_key=f'checkout:{row.id}',actor=user,payload={'order_id':str(row.id)},not_before=timezone.now())
         return 202,order_data(row),row.version
@@ -85,6 +111,9 @@ def create_order(user,data,operation_id,territory):
 
 def process_checkout(job):
     # Mark attempt BEFORE network I/O. An unknown result is reconciled, never blindly retried.
+    if Order.objects.filter(pk=job.payload['order_id'],provider='paddle').exists():
+        from .paddle_checkout import prepare_transaction
+        return prepare_transaction(job)
     with transaction.atomic():
         current=OutboxJob.objects.select_for_update().get(pk=job.pk)
         order=Order.objects.select_for_update(of=('self',)).select_related('offer','user','offer__edition__live_revision').get(pk=current.payload['order_id'])
@@ -127,9 +156,13 @@ def reconcile_payment(order,payment_id,event_id=None,event_hash=None):
 
 def process_payment_event(job):
     from .models import PaymentEvent
-    # A payload without `provider` is a Razorpay receipt (preflight F22). Paddle receipts wait, blocked, for the Paddle
-    # reconciliation handler (Task 5); nothing is applied from a webhook body.
-    if job.payload.get('provider','razorpay')!='razorpay':
+    # A payload without `provider` is a Razorpay receipt (preflight F22). A Paddle receipt re-reads its resource from
+    # Paddle's API (spec 4.4, C6); nothing is applied from a webhook body.
+    provider=job.payload.get('provider','razorpay')
+    if provider=='paddle':
+        from .paddle_lifecycle import process_event
+        return process_event(job)
+    if provider!='razorpay':
         raise DomainError('handler_not_enabled','This provider event requires its qualified reconciliation handler.',409)
     event=PaymentEvent.objects.get(pk=job.payload['event_id'],provider='razorpay')
     if event.body_sha256!=job.payload.get('body_sha256'):
@@ -163,6 +196,10 @@ def request_order_reconciliation(actor,order_id,key,reason):
 
 
 def process_order_reconcile(job):
+    paddle_order=Order.objects.filter(pk=job.payload['order_id'],provider='paddle').select_related('offer').first()
+    if paddle_order:
+        from .paddle_lifecycle import reconcile_order
+        return reconcile_order(paddle_order)
     mode,_,_=qualified_mode()
     row=Order.objects.filter(pk=job.payload['order_id'],provider='razorpay',test_only=(mode=='test')).select_related('offer').first()
     if not row:raise DomainError('order_reconciliation_unavailable','Only orders matching the configured merchant mode can be reconciled.',409)

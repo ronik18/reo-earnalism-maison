@@ -11,8 +11,18 @@ from .subscription_models import Subscription,Mandate
 
 def iso(value):return value.isoformat().replace('+00:00','Z') if value else None
 
+def manage_available(row):
+    """True when Paddle's customer portal (payment method, Paddle invoices; spec 4.6) can be offered for this agreement:
+    a Paddle subscription bound to its customer, not ended, with Paddle configured for the agreement's environment."""
+    if row.provider!='paddle' or not row.provider_customer_id or not row.provider_subscription_id or row.status in ['cancelled','completed','expired']:return False
+    try:
+        from .paddle import configuration
+        env,_,_=configuration()
+    except DomainError:return False
+    return row.plan.offer.test_only==(env=='sandbox')
+
 def subscription_data(row):
-    return {'subscription_id':str(row.id),'plan_id':str(row.plan_id),'status':row.status,'provider_status':row.provider_status,'cancel_at_period_end':row.cancel_at_period_end,'current_period_start':iso(row.current_period_start),'current_period_end':iso(row.current_period_end),'paid_through':iso(row.paid_through),'next_charge_at':iso(row.next_charge_at),'mandate_id':str(row.mandate_id) if row.mandate_id else None,'version':row.version,'checkout':None}
+    return {'subscription_id':str(row.id),'plan_id':str(row.plan_id),'provider':row.provider,'manage_available':manage_available(row),'status':row.status,'provider_status':row.provider_status,'cancel_at_period_end':row.cancel_at_period_end,'current_period_start':iso(row.current_period_start),'current_period_end':iso(row.current_period_end),'paid_through':iso(row.paid_through),'next_charge_at':iso(row.next_charge_at),'mandate_id':str(row.mandate_id) if row.mandate_id else None,'version':row.version,'checkout':None}
 
 def mandate_data(row):
     return {'mandate_id':str(row.id),'subscription_id':str(row.subscription.id),'status':row.status,'revocation_pending':row.revocation_pending,'method':row.method,'created_at':iso(row.created_at),'revoked_at':iso(row.revoked_at),'version':row.version}
