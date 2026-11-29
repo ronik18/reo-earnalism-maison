@@ -18,20 +18,22 @@ test-results/
 
 # Colab R2 exchange: signed URLs are capabilities, never committed
 production/**/exchange.json
-# Imported Colab media lives in R2 (exports/audiovisual-archive/); only its hash manifest is committed
-production/audiovisual/*/narration/*/
-production/audiovisual/*/stills/*/
+# বিচারক's imported narration, stills and music are archived in R2 (exports/audiovisual-archive/); only their
+# hash manifests are committed. Other titles commit narration, stills and music job folders (as the integration
+# line does), so a fresh checkout can rebuild their approved bundles.
+production/audiovisual/bicharak/narration/*/
+production/audiovisual/bicharak/stills/*/
+production/audiovisual/bicharak/music/*/
+production/audiovisual/bicharak/takes/audio/
 production/audiovisual/*/retouch/*/
 production/audiovisual/*/edit/*/
 production/audiovisual/*/touchup/*/
-production/audiovisual/*/music/*/
 production/audiovisual/*/film_clips/*/
 production/audiovisual/*/pilot/*/
 production/audiovisual/*/film/*/*.wav
 production/audiovisual/*/film/*/audio/*.wav
 production/audiovisual/*/film/*/*.mp4
 production/audiovisual/*/film/*/stills/
-production/audiovisual/*/takes/audio/
 production/audiovisual/*/.record.lock
 production/audiovisual/*/.orchestrate.lock
 production/audiovisual/codex-prompts/*.lock
