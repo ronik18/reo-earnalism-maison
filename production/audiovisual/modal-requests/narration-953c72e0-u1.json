@@ -1,12 +1,14 @@
 {
   "colab_units": 0.0,
+  "error": "the workflow stopped before Modal was contacted (install=success start=failure probe=skipped modal=skipped); invalid request: cannot locate the ledger: Expecting ',' delimiter: line 5706 column 1 (char 193085) (the ledger was not touched: settle any pending row with modal-settle)",
+  "finished_at": "2026-11-29T09:29:09+00:00",
   "gpu": "L4",
   "job_id": "narration-953c72e0-u1",
   "pending_run_id": "narration-953c72e0-u1#1",
   "r2_prefix": "gpu-jobs/didi/narration-953c72e0-u1/run-1/",
   "requested_at": "2026-11-29T06:15:24+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "requested",
+  "status": "refused",
   "title_root": "production/audiovisual/didi",
   "worst_case_usd": 0.601343
 }
