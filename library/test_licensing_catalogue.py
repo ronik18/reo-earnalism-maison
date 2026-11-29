@@ -55,11 +55,12 @@ class LicensingCatalogueTests(TestCase):
         Edition.objects.filter(pk=self.en.pk).update(live_revision=None)
         self.assertEqual(self.export('--replace'), [])
 
-    def test_territories_column_is_the_nine(self):
+    def test_territories_column_is_the_six(self):
         self.translate('ai_edited', 'Rina Das')
         row = self.export()[0]
         self.assertEqual(row['territories'].split(' '), list(settings.MAISON_PUBLICATION_TERRITORIES))
-        self.assertEqual(len(row['territories'].split(' ')), 9)
+        # Owner decision 29 Nov 2026: BR, MY and ID deferred; six active regions.
+        self.assertEqual(len(row['territories'].split(' ')), 6)
 
     def test_audio_duration_and_cover(self):
         self.translate('ai_edited', 'Rina Das')

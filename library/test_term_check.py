@@ -37,7 +37,8 @@ class TermScreenTests(SimpleTestCase):
     def test_disputed_or_late_death_year_holds_and_missing_years_are_unknown(self):
         held = screen({'slug': 'thakurmar-jhuli', 'author_died': 1957, 'first_published': 1907}, 2026)
         self.assertEqual(held['verdict'], 'hold')
-        self.assertEqual(held['blocked_in'], ['BR', 'GB', 'ID', 'SG'])
+        # Six active regions (BR, MY and ID deferred 29 Nov 2026).
+        self.assertEqual(held['blocked_in'], ['GB', 'SG'])
         self.assertFalse(held['is_clearance'])
         unknown = screen({'first_published': 1900}, 2026)
         self.assertEqual(unknown['verdict'], 'hold')

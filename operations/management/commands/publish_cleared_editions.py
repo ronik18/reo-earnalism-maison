@@ -68,7 +68,10 @@ def monday_approval(root, folder, clearance_path, clearance_file, record, editio
 
     Returns the two ReviewItems (clearance, cover) or None. Both are bound to the files' current sha256, so a later
     change to either file voids the approval; standing permission never counts (approved_for ignores it)."""
-    if (record.get("status") != "DRAFT_PENDING_OWNER_APPROVAL" or set(record.get("territories") or ()) != set(territories())
+    # The record must cover every active region; it may predate a region's deferral (BR, MY, ID on 29 Nov 2026).
+    # Extra codes are ignored, never treated as clearance.
+    scope = clearance_territory_scope(record.get("territories"))
+    if (record.get("status") != "DRAFT_PENDING_OWNER_APPROVAL" or scope is None or set(scope["active"]) != set(territories())
             or record.get("formats") != ["reader"]):
         return None
     try:
