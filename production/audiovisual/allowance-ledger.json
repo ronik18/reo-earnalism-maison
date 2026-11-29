@@ -1533,10 +1533,15 @@
     "job_id": "narration-6bbdcca8-c1of2-u3",
     "title": "pratihingsa",
     "month": "2026-11",
-    "units": 0.6371983888888889,
+    "units": 0.0,
     "state": "reserved",
     "edition_id": "89d6ff7e-42c5-491c-8c05-0a08bc8827d6",
-    "root": "pratihingsa"
+    "root": "pratihingsa",
+    "reserved_units": 0.6371983888888889,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-11-29T20:13:01+00:00",
+    "modal_runs_issued": 1
   },
   {
     "job_id": "narration-7e6b3c2c-c2of2-u1",
@@ -2276,6 +2281,14 @@
         "usd": 0.577755,
         "seconds": 0.0,
         "at": "2026-11-29T20:12:59+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "narration-6bbdcca8-c1of2-u3#1",
+        "job_id": "narration-6bbdcca8-c1of2-u3",
+        "usd": 0.577755,
+        "seconds": 0.0,
+        "at": "2026-11-29T20:13:01+00:00",
         "status": "pending"
       }
     ]
