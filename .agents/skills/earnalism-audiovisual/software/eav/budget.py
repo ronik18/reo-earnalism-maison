@@ -286,9 +286,10 @@ _SCENE = re.compile(r"f\d+s\d+")
 _FIX = re.compile(r"-r(\d+)(?=-|$)")
 
 # Job naming (owner, 29 Nov 2026): a first attempt carries no -rN suffix; -r1 is the first fix of a job, -r2 the
-# second, and so on. A fix id is base-rN, where base is the id before its first -rN segment (anything after it, such
-# as -house, is kept). Historical ids stay as they are: a -rN id whose base never existed before it (such as
-# stills-f01s014-scene-r1) was a first attempt, and cost_summary counts it as a legacy first attempt, not a fix.
+# second, and so on. A fix id is base-rN[tail]: base is the id before its first -rN segment and the tail anything after
+# it (such as -house); the fix x-r1-house follows the first attempt x-house (or the bare base x). Historical ids stay
+# as they are: a -rN id with no earlier job (such as stills-f01s014-scene-r1) was a first attempt, and cost_summary
+# counts it as a legacy first attempt, not a fix.
 FIRST_ATTEMPT_RULE = "-r1 means a fix: the first attempt has no suffix"
 
 
@@ -298,17 +299,39 @@ def fix_lineage(job_id: str):
     return (job_id[:m.start()], int(m.group(1))) if m else None
 
 
+def _fix_tail(job_id: str) -> str:
+    """What follows the first -rN segment ("-house" in x-r1-house), "" when nothing does."""
+    m = _FIX.search(job_id)
+    return job_id[m.end():] if m else ""
+
+
+def first_attempts(job_id: str) -> list:
+    """The ids that count as the first attempt of the -rN id job_id: the id without its -rN segment (tail kept) and,
+    when there is a tail, the bare base."""
+    base, _ = fix_lineage(job_id)
+    first = first_attempt_id(job_id)
+    return [first] if first == base else [first, base]
+
+
 def earlier_attempt(job_id: str, ids) -> str:
-    """The id among `ids` that makes the -rN id `job_id` a fix: an earlier job of its base (the base itself, or one
-    session base-K of a split film job) or the same base at -r(N-1). None when job_id carries no -rN or no such
-    id is among `ids`."""
+    """The id among `ids` that makes the -rN id `job_id` a fix, or None (job_id carries no -rN, or none is there):
+    - one of its first attempts (first_attempts: x-house or x for x-r1-house), or one session x-K of such a first
+      attempt split into sessions, counted only when its sessions x-1 and x-2 are both there (a split always leaves
+      both), so an unrelated stills-film-01 is no session of stills-film;
+    - the same base at -r(N-1), with the same tail or none (x-r1-house or x-r1 for x-r2-house, never x-r1-judge)."""
     lineage = fix_lineage(job_id)
     if lineage is None:
         return None
     base, n = lineage
-    session = re.compile(re.escape(base) + r"(?:-\d+)?")
+    tail = _fix_tail(job_id)
+    ids = [i for i in ids if i != job_id]
+    have = set(ids)
+    firsts = first_attempts(job_id)
+    split = [re.compile(re.escape(f) + r"-[1-9]\d*") for f in firsts if f"{f}-1" in have and f"{f}-2" in have]
     for other in ids:
-        if other != job_id and (session.fullmatch(other) or fix_lineage(other) == (base, n - 1)):
+        if other in firsts or any(p.fullmatch(other) for p in split):
+            return other
+        if fix_lineage(other) == (base, n - 1) and _fix_tail(other) in (tail, ""):
             return other
     return None
 

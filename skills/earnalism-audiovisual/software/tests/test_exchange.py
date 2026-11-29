@@ -321,6 +321,40 @@ class ExchangeCliTests(unittest.TestCase):
         code, out = run("job", "narration", "--root", self.root, "--rates", self.rates, "--job-id", "narration-z-r2")
         self.assertEqual(code, 0, out)
 
+    def test_a_tailed_fix_is_built_after_its_tailed_first_attempt(self):
+        """Fix round 1, I1: the refusal names the tailed first attempt, and once it exists the fix is built."""
+        code, out = run("job", "narration", "--root", self.root, "--rates", self.rates, "--job-id", "narration-q-r1-house")
+        self.assertEqual(code, 2, out)
+        self.assertIn("--job-id narration-q-house", out)
+        code, out = run("job", "narration", "--root", self.root, "--rates", self.rates, "--job-id", "narration-q-house")
+        self.assertEqual(code, 0, out)
+        code, out = run("job", "narration", "--root", self.root, "--rates", self.rates, "--job-id", "narration-q-r1-house")
+        self.assertEqual(code, 0, out)
+
+    def test_a_superseded_id_is_used_not_done(self):
+        """Fix round 1, M5: a superseded job settles at 0; reusing its id said "already done (0 CU settled)"."""
+        self.assertEqual(run("supersede", self.job_id, "--root", self.root, "--reason", "never ran")[0], 0)
+        shutil.rmtree(self.job_dir, ignore_errors=True)
+        code, out = run("job", "narration", "--root", self.root, "--rates", self.rates, "--job-id", self.job_id)
+        self.assertEqual(code, 2, out)
+        self.assertIn(f"job id {self.job_id} is already used", out)
+        self.assertIn("record.json shows it superseded", out)
+        self.assertNotIn("already done", out)
+        self.assertIn(f"--job-id {self.job_id}-r1", out)
+
+    def test_a_refused_split_session_names_the_fix_of_the_spec_id(self):
+        """Fix round 1, M1: the operator passed x (split by the build into x-1, x-2); the hint said x-1-r1."""
+        from types import SimpleNamespace
+        from eav import cli
+        rec = Record.load(self.root)
+        ledger = cli._ledger(rec, SimpleNamespace(ledger=None))
+        self.edit_ledger(lambda es: es + [{"job_id": "clips-y-1", "title": "selfish-giant", "month": "2026-11",
+                                           "units": 1.0, "state": "settled"}])
+        with self.assertRaises(cli.Stop) as ctx:
+            cli._refuse_done(rec, ledger, "clips-y-1", "film_clips", fix_of="clips-y")
+        self.assertIn("job clips-y-1 is already done", str(ctx.exception))
+        self.assertIn("--job-id clips-y-r1 ", ctx.exception.next_action)
+
     # ------------------------------------------------------------ collect
     def outputs_folder(self, status="COMPLETE"):
         folder = self.d / "colab-out"

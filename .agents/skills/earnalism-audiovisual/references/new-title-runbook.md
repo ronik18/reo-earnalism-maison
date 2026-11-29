@@ -25,13 +25,15 @@ Reserve means the job's forecast goes on the ledger when `job` builds it, before
 | 13 | Audio to Maison | `python3 -m eav.cli bundle-audio --root R --out B`, then `attach_audiovisual_audio stage` | owner approves the clearance evidence; publish only when told and where told | 0 |
 
 Fixing a defect costs a re-run. Job naming (owner, 29 Nov 2026): a first attempt carries no `-rN` suffix; `-r1`
-is the first fix, `-r2` the second, and so on. A fix job is a new job and settles on its own figure. `job <kind>`
-refuses a new `-rN` id unless an earlier job of its base (the id without `-rN`, or with `-r(N-1)`) is on the ledger or
-in `record.json` ("-r1 means a fix: the first attempt has no suffix"), and `job <kind>` and `exchange-stage` refuse a
-job id our own records show finished (a settled ledger entry, or `record.json` showing it imported or collected),
-naming what they found and the next fix id. `cost-report` counts a `-rN` job as a fix; a historical `-rN` id whose base
-never existed before it on the ledger (`stills-f01s014-scene-r1`) is listed as a legacy first attempt, not a fix.
-Historical ids are never renamed. `cost-report` attributes to a scene only the jobs whose id names it (`fNNsNNN`);
+is the first fix, `-r2` the second, and so on (a tail stays: `x-r1-house` fixes `x-house`). A fix job is a new job
+and settles on its own figure. `job <kind>` refuses a new `-rN` id unless an earlier job of its lineage (the id
+without `-rN`, or with `-r(N-1)`) is on the ledger or in `record.json` ("-r1 means a fix: the first attempt has no
+suffix"). `job <kind>` (with `--resume` too) and `exchange-stage` refuse a job id our own records show finished (a
+settled ledger entry, or `record.json` showing it imported or collected), naming what they found and the next fix
+id; at `job`, a superseded or closed job's id is refused as already used. `cost-report` counts a `-rN` job as a fix;
+a historical `-rN` id with no earlier job before it on the ledger (`stills-f01s014-scene-r1`) is listed as a legacy
+first attempt, not a fix. Historical ids are never renamed. `cost-report` attributes to a scene only the jobs whose
+id names it (`fNNsNNN`);
 title-level jobs count in the kind totals, not in the per-scene median.
 
 ## What it costs: an estimate, from one scene of বিচারক

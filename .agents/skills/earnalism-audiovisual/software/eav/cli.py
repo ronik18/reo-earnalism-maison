@@ -281,15 +281,29 @@ def _already_done(rec, ledger, job_id):
     return "; ".join(found) or None
 
 
-def _refuse_done(rec, ledger, job_id, kind) -> None:
-    """Stop `job <kind>` and `exchange-stage` before anything is reserved, written or uploaded for a finished job."""
+def _refuse_done(rec, ledger, job_id, kind, fix_of=None) -> None:
+    """Stop `job <kind>` and `exchange-stage` before anything is reserved, written or uploaded for a finished job, or
+    for an id already used by a superseded or closed job. `fix_of`: the id the operator passed when job_id is one
+    session of it (a split film job), so the hint names that id's next fix."""
     what = _already_done(rec, ledger, job_id)
-    if what:
-        raise Stop(f"Refused: job {job_id} is already done: {what}. A finished job is never built or staged again (a "
-                   "second run is billed again); nothing was built, reserved, uploaded or staged.",
-                   f"Ask the owner before any re-run, and give it a new fix id: {PROG} job {kind} --root {rec.root} ... "
-                   f"--job-id {budget.next_fix_id(job_id)} (a first attempt has no suffix; -r1 is the first fix, -r2 "
-                   "the second)")
+    if not what:
+        return
+    nxt = budget.next_fix_id(fix_of or job_id)
+    hint = (f"{PROG} job {kind} --root {rec.root} ... --job-id {nxt} (a first attempt has no suffix; -r1 is the "
+            "first fix, -r2 the second)")
+    known = next((j for j in _jobs(rec) if j["job_id"] == job_id), None)
+    ended = known and (_ended(known) or known["unfinished"])
+    entry = next((e for e in ledger._load() if e["job_id"] == job_id), None)
+    unused = entry is not None and entry["state"] == "settled" and not entry["units"] and "record.json shows" not in what
+    if ended or unused:   # superseded, closed or a failed build: the id is spent even if nothing (useful) ran
+        how = (("superseded" if known["superseded"] else "closed") if known and _ended(known) else
+               "superseding or closing" if ended else "")
+        state = f"; {rec.root / 'record.json'} shows it {how}" if how else ""
+        raise Stop(f"Refused: job id {job_id} is already used: {what}{state}. A job id is never reused; nothing was "
+                   "built, reserved, uploaded or staged.", f"Give the new job a new fix id: {hint}")
+    raise Stop(f"Refused: job {job_id} is already done: {what}. A finished job is never built or staged again (a "
+               "second run is billed again); nothing was built, reserved, uploaded or staged.",
+               f"Ask the owner before any re-run, and give it a new fix id: {hint}")
 
 
 def _require_fix_base(rec, ledger, job_id) -> None:
@@ -302,7 +316,8 @@ def _require_fix_base(rec, ledger, job_id) -> None:
     ids = [e["job_id"] for e in ledger._load() if e.get("title") == title] + [j["job_id"] for j in _jobs(rec)]
     if budget.earlier_attempt(job_id, ids) is None:
         base, n = lineage
-        looked = base + (f" or {base}-r{n - 1}" if n > 1 else "")
+        looked = " or ".join(budget.first_attempts(job_id)
+                             + ([f"{base}-r{n - 1}{budget._fix_tail(job_id)}"] if n > 1 else []))
         raise Stop(f"Refused: {job_id} names fix -r{n}, but no earlier job {looked} is on the ledger {ledger.path} "
                    f"or in {rec.root / 'record.json'}. {budget.FIRST_ATTEMPT_RULE}. Nothing was built or reserved.",
                    f"Build the first attempt as --job-id {budget.first_attempt_id(job_id)}; name a fix -rN only "
@@ -1290,7 +1305,7 @@ def cmd_job(args):
     ledger, month = _ledger(rec, args), _month()
     for jid in [spec.get("job_id")] + [sp.get("job_id") for sp in specs]:   # before anything is reserved
         if jid:
-            _refuse_done(rec, ledger, jid, kind)
+            _refuse_done(rec, ledger, jid, kind, fix_of=spec.get("job_id"))
     if spec.get("job_id"):
         _require_fix_base(rec, ledger, spec["job_id"])
     units = sum(budget.forecast(c, rates) for c in computes)

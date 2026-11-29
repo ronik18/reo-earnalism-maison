@@ -236,6 +236,26 @@ class CostSummaryTests(unittest.TestCase):
         self.assertEqual(row.split()[5:7], ["1", "1"])                        # fixes, legacy first attempts
         self.assertIn("stills-f01s002-r1: legacy -r1 first attempt (no earlier job of its base), not a fix", text)
 
+    def test_a_tailed_fix_follows_its_tailed_first_attempt(self):
+        """Fix round 1, I1: x-r1-house was refused after its first attempt x-house existed, and the refusal said to
+        build x-house. The tail is part of the lineage in first_attempt_id and earlier_attempt alike."""
+        from eav.budget import earlier_attempt, first_attempt_id
+        self.assertEqual(first_attempt_id("x-r1-house"), "x-house")
+        self.assertEqual(earlier_attempt("x-r1-house", ["x-house"]), "x-house")
+        self.assertEqual(earlier_attempt("x-r2-house", ["x-r1-house"]), "x-r1-house")
+        self.assertIsNone(earlier_attempt("x-r2-house", ["x-r1-judge"]))      # another lineage's fix
+        self.assertEqual(earlier_attempt("x-r8-house", ["x"]), "x")           # the bare base still counts
+        self.assertIsNone(earlier_attempt("x-r1-house", ["y-house"]))
+
+    def test_only_a_real_split_counts_as_an_earlier_session(self):
+        """Fix round 1, M4: base-K matched unrelated ids (stills-film-01 for stills-film-r1, a-7 for a-r1). A split
+        job always leaves base-1 and base-2, so only those make the sessions an earlier job."""
+        from eav.budget import earlier_attempt
+        self.assertIsNone(earlier_attempt("stills-film-r1", ["stills-film-01"]))
+        self.assertIsNone(earlier_attempt("a-r1", ["a-7"]))
+        self.assertEqual(earlier_attempt("clips-x-r1", ["clips-x-1", "clips-x-2"]), "clips-x-1")
+        self.assertEqual(earlier_attempt("clips-x-r1-house", ["clips-x-house-2", "clips-x-house-1"]), "clips-x-house-2")
+
     def test_reserve_keeps_its_forecast_through_settle(self):
         with tempfile.TemporaryDirectory() as t:
             led = Ledger(Path(t) / "l.json")

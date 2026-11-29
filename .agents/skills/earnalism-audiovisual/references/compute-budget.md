@@ -120,18 +120,24 @@ memory and logs `memory not read`). The built job's `build-manifest.json` carrie
   the notebook a GET URL for `inputs.zip` and a PUT URL for `outputs.tar` and nothing that can read the outputs, so
   a cleared Drive folder is not caught there.
 - **Our own records are checked before a job is built or staged** (owner, 29 Nov 2026: `clips-f01s014-fix-r2`
-  ran twice after its Drive folder was cleared and settled at 3.43 CU against a 2.13 CU forecast). `job <kind>` and
-  `exchange-stage` refuse a job id when the ledger the root pins holds a settled entry for it, or the root's
+  ran twice after its Drive folder was cleared and settled at 3.43 CU against a 2.13 CU forecast). `job <kind>`,
+  `job film_clips --resume <job_id>` and `exchange-stage` refuse a job id when the ledger the root pins holds a settled entry for it, or the root's
   `record.json` shows it imported or collected: "Refused: job <id> is already done: the ledger <path> holds a
   settled entry for it (<units> CU settled)" and/or "<root>/record.json shows it imported and collected", then "A
   finished job is never built or staged again (a second run is billed again); nothing was built, reserved,
-  uploaded or staged." The next step names a new fix id (`--job-id <base>-r<N+1>`) and asks the owner first. A
-  reserved, unsettled entry does not block: `job` reserves before anything is written and `exchange-stage` comes
-  after it. A superseded or closed job keeps its own refusal at `exchange-stage`.
-- **Job naming.** A first attempt carries no `-rN`; `-r1` is the first fix, `-r2` the second. `job <kind>` refuses a
-  new `-rN` id with no earlier job of its base (the id without `-rN`, or with `-r(N-1)`) on the ledger or in
-  `record.json`: "Refused: <id> names fix -rN, but no earlier job <base> or <base>-r(N-1) is on the ledger <path> or
-  in <root>/record.json. -r1 means a fix: the first attempt has no suffix. Nothing was built or reserved."
+  uploaded or staged." The next step names a new fix id (`--job-id <base>-r<N+1>`; for a film job split into
+  sessions, the next fix of the id you passed) and asks the owner first. A reserved, unsettled entry does not block:
+  `job` reserves before anything is written and `exchange-stage` comes after it. A superseded or closed job keeps
+  its own refusal at `exchange-stage`; at `job` its id, or the id of a build that failed and settled at 0, is
+  refused as used: "Refused: job id <id> is already used: ...; <root>/record.json shows it superseded" (or closed),
+  then "A job id is never reused; nothing was built, reserved, uploaded or staged." and a new fix id.
+- **Job naming.** A first attempt carries no `-rN`; `-r1` is the first fix, `-r2` the second. A tail after `-rN`
+  stays with the lineage: `x-r1-house` is the first fix of `x-house` (or of the bare base `x`). `job <kind>` refuses a
+  new `-rN` id with no earlier job on the ledger or in `record.json`: the id without `-rN` (tail kept), the bare base,
+  the sessions `-1` and `-2` of either when it was split, or the id at `-r(N-1)` with the same tail or none. The
+  message: "Refused: <id> names fix -rN, but no earlier job <first attempt> or <base> or <base>-r(N-1)<tail> is on
+  the ledger <path> or in <root>/record.json. -r1 means a fix: the first attempt has no suffix. Nothing was built or
+  reserved."
   Historical ids keep their names; `cost-report` lists a historical `-rN` id whose base never existed before it on
   the ledger as a legacy first attempt, not a fix.
 - `stills`: the FLUX transformer loads 8-bit below 30 GiB already, at the same rate, so the fallback only
