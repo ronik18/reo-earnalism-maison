@@ -2,7 +2,6 @@
 import datetime
 import hashlib
 import json
-import os
 import tempfile
 from io import StringIO
 from pathlib import Path
@@ -105,6 +104,46 @@ class WikisourceRulesTests(SimpleTestCase):
         with self.assertRaises(IntakeError) as caught:
             build_packet('x', TITLE, PAGES, **kw)
         self.assertEqual(caught.exception.code, 'CREATORS_REQUIRED')
+
+    def test_language_comes_from_the_site(self):
+        from .intake.wikisource import site_language
+        self.assertEqual(site_language('https://en.wikisource.org/w/index.php?title=X&oldid=1'),
+                         ('en', 'English Wikisource'))
+        self.assertEqual(site_language(KW['source_ref']), ('bn', 'Bengali Wikisource'))
+        for other in ('https://example.org/w/index.php?title=X&oldid=1', 'not a url'):
+            with self.subTest(other=other), self.assertRaises(IntakeError) as caught:
+                site_language(other)
+            self.assertEqual(caught.exception.code, 'SITE_UNSUPPORTED')
+
+    def test_bengali_packet_language_and_attribution(self):
+        packet = build_packet('test-book', TITLE, PAGES, **KW)
+        self.assertEqual(packet['source']['language'], 'bn')
+        self.assertEqual(packet['manifest']['edition']['language'], 'bn')
+        self.assertEqual(packet['clearance']['books']['test-book']['text_source_licence']['attribution'],
+                         f'{TITLE} by রবীন্দ্রনাথ ঠাকুর; Bengali Wikisource transcription and its contributors.')
+
+    def test_english_packet_language_and_attribution(self):
+        # No book profile: the title page uses a title form today's rules already drop ({{কেন্দ্র|{{x-larger|…}}}}).
+        title = 'The Fox and the Grapes'
+        pages = [{'page': '1', 'revision': 11, 'quality': 4, 'timestamp': '2020-01-01T00:00:00Z',
+                  'wikitext': '<noinclude><pagequality level="4" user="x" /></noinclude>'
+                              '{{কেন্দ্র|{{x-larger|' + title + '}}}}\n\n'
+                              'A Fox one day spied a beautiful bunch of ripe grapes.'}]
+        kw = dict(KW, source_ref='https://en.wikisource.org/w/index.php?title=T&oldid=2',
+                  description='A fable.', creators=['George Fyler Townsend (translator)'],
+                  first_published=1867, author_died=1906)
+        packet = build_packet('test-fable', title, pages, **kw)
+        self.assertEqual(packet['source']['language'], 'en')
+        self.assertEqual(packet['manifest']['edition']['language'], 'en')
+        self.assertEqual(packet['source']['units'][0]['paragraphs'],
+                         [{'kind': 'paragraph', 'text': 'A Fox one day spied a beautiful bunch of ripe grapes.'}])
+        attribution = packet['clearance']['books']['test-fable']['text_source_licence']['attribution']
+        self.assertIn('English Wikisource transcription', attribution)
+        self.assertEqual(attribution, f'{title} by George Fyler Townsend (translator); '
+                                      'English Wikisource transcription and its contributors.')
+        validate_manifest(packet['manifest'])
+        # An explicit language wins over the site's.
+        self.assertEqual(build_packet('test-fable', title, pages, language='bn', **kw)['source']['language'], 'bn')
 
 
 def _one(wikitext, title=TITLE):
@@ -363,10 +402,25 @@ class WikisourceCommandTests(TestCase):
             with self.assertRaisesRegex(CommandError, 'PAGE_NOT_VALIDATED'):
                 self._run(directory, self._api(bad))
 
+    def test_unsupported_site_fails_the_command(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'api.json'
+            path.write_text(json.dumps(self._api(PAGES), ensure_ascii=False), encoding='utf-8')
+            with self.assertRaisesRegex(CommandError, 'SITE_UNSUPPORTED'):
+                call_command('intake_wikisource', 'test-book', '--api-json', str(path), '--title', TITLE,
+                             '--source-ref', 'https://example.org/w/index.php?title=T&oldid=1',
+                             '--source-edition', KW['source_edition'], '--house', 'golpo', '--description', 'বিবরণ',
+                             '--first-published', '1895', '--author-died', '1941', '--creator', 'রবীন্দ্রনাথ ঠাকুর',
+                             '--root', directory, stdout=StringIO())
+
+    def test_dry_run_reports_the_site_language(self):
+        with tempfile.TemporaryDirectory() as directory:
+            self.assertIn('language bn', self._run(directory, self._api(PAGES)))
+
     def test_kshudhita_pashan_source_is_reproduced_byte_for_byte(self):
-        saved = Path(os.environ.get('KSHUDHITA_API_JSON', ROOT / '.superpowers/sdd/2026-11-25-earnalism-revenue-phases-5-9/kshudhita-pashan-api-pages.json'))
+        saved = ROOT / 'operations/fixtures/wikisource/kshudhita-pashan-api-pages.json'  # committed (Task 0)
         if not saved.is_file():
-            self.skipTest('saved MediaWiki response not present in this checkout')
+            self.skipTest('pinned MediaWiki response not present in this checkout')
         committed = ROOT / 'library/intake/kshudhita-pashan'
         expected = json.loads((committed / 'manifest.json').read_text(encoding='utf-8'))
         with tempfile.TemporaryDirectory() as directory, override_settings(BASE_DIR=Path(directory)):

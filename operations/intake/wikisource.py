@@ -9,6 +9,7 @@ import datetime
 import hashlib
 import json
 import re
+from urllib.parse import urlsplit
 
 from library.term_check import screen
 from operations.book_source import MANIFEST_SCHEMA, SOURCE_SCHEMA, read_source_bytes, validate_manifest
@@ -17,6 +18,8 @@ BREAK = '\x00'
 NOINCLUDE = re.compile(r'<noinclude>.*?</noinclude>', re.S)
 MARKUP = re.compile(r'\{\{|\}\}|\[\[|\]\]|\{\||\|\}|</?[A-Za-z!][^>]*>|\'\'|&[A-Za-z#0-9]+;')
 CLEARANCE_SCHEMA = 'earnalism.publication-clearance-evidence.v1'
+# Wikisource site host: (language of the transcription, its name in the licence attribution).
+SITES = {'bn.wikisource.org': ('bn', 'Bengali Wikisource'), 'en.wikisource.org': ('en', 'English Wikisource')}
 LICENCE_NOTE = ('Wikisource transcription layer reused under CC BY-SA 4.0 with attribution; '
                 'ShareAlike applies to the delivered transcription only.')
 
@@ -173,21 +176,35 @@ def pages_to_paragraphs(pages, *, title, keep_hyphen_after=frozenset()):
     return paragraphs
 
 
+def site_language(source_ref):
+    """Return (language, site label) for a Wikisource source_ref; any other host is refused."""
+    try:
+        host = (urlsplit(source_ref).hostname or '').lower()
+    except (TypeError, ValueError, AttributeError):
+        host = ''
+    if host not in SITES:
+        raise IntakeError('SITE_UNSUPPORTED', host or repr(source_ref))
+    return SITES[host]
+
+
 def source_bytes(source):
     return (json.dumps(source, ensure_ascii=False, indent=1) + '\n').encode('utf-8')
 
 
 def build_packet(slug, title, pages, *, source_ref, source_edition, house, description,
-                 first_published, author_died, creators=None, today=None, keep_hyphen_after=frozenset()):
+                 first_published, author_died, creators=None, today=None, keep_hyphen_after=frozenset(), language=None):
     """Return {"source", "manifest", "clearance"}.
 
     `creators` is needed by the manifest and is required at runtime; `today` is injectable for tests.
+    `language` defaults to the Wikisource site of `source_ref` (site_language); the licence names that site.
     """
     if not creators:
         raise IntakeError('CREATORS_REQUIRED')
+    site, site_label = site_language(source_ref)
+    language = language or site
     today = today or datetime.date.today()
     paragraphs = pages_to_paragraphs(pages, title=title, keep_hyphen_after=frozenset(keep_hyphen_after))
-    source = {'schema': SOURCE_SCHEMA, 'language': 'bn', 'units': [{
+    source = {'schema': SOURCE_SCHEMA, 'language': language, 'units': [{
         'key': 'chapter-001', 'title': title, 'kind': 'chapter',
         'paragraphs': paragraphs}]}
     raw = source_bytes(source)
@@ -199,7 +216,7 @@ def build_packet(slug, title, pages, *, source_ref, source_edition, house, descr
         'schema': MANIFEST_SCHEMA,
         'project_id': f'{slug}-wikisource-{today:%Y%m%d}',
         'work': {'slug': slug, 'title': title, 'creators': list(creators), 'house': house},
-        'edition': {'slug': slug, 'language': 'bn', 'title': title, 'description': description},
+        'edition': {'slug': slug, 'language': language, 'title': title, 'description': description},
         'source': {'sha256': sha, 'bytes': len(raw), 'content_type': 'application/json', 'format': SOURCE_SCHEMA},
         'provenance': {
             'source_ref': source_ref,
@@ -240,7 +257,7 @@ def build_packet(slug, title, pages, *, source_ref, source_edition, house, descr
             'text_source_licence': {
                 'license': 'CC-BY-SA-4.0',
                 'license_url': 'https://creativecommons.org/licenses/by-sa/4.0/',
-                'attribution': f'{title} by {creators[0]}; Bengali Wikisource transcription and its contributors.',
+                'attribution': f'{title} by {creators[0]}; {site_label} transcription and its contributors.',
                 'contributors_url': re.sub(r'&oldid=\d+', '&action=history', source_ref),
                 'scope': 'Applies to the source-derived transcription and formatting only, not covers, Earnalism branding or software.'},
             'scan_pages': scan_pages,
