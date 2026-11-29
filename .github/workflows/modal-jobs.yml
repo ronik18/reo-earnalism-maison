@@ -1,4 +1,5 @@
-# Runs queued eav Modal GPU jobs (narration, stills, music) on a GitHub-hosted runner, which can
+# Runs queued eav Modal GPU jobs (narration, stills, music, film_clips, retouch, edit; the last three
+# on the GPU their build manifest prefers, at most 3 hours each) on a GitHub-hosted runner, which can
 # reach Modal; the Claude session cannot. A request is written by `eav modal-request` (it checks the
 # Modal dollar caps and records the worst-case pending row on the ledger first) and pushed by root.
 # Per request (one matrix job each, one at a time, each with its own 300-minute timeout): check the

@@ -9,7 +9,7 @@ reads the nearest one above its ledger, never a silent 60, and `status` prints w
 (`bicharak`) is 100 CU**; every other title stays at 60 until the owner sets another number there.
 Never change a cap yourself: it is the owner's number. These CU caps apply to **Colab work**; Modal is limited
 in dollars (see [Modal runs](#modal-runs-eav-modal-run) and [modal-route.md](modal-route.md); an entry an older
-HTTPS-route build left with `"route": "modal"` keeps its CU against the title cap, outside the month cap). Every GPU batch is
+HTTPS-route build (that route is deleted) left with `"route": "modal"` keeps its CU against the title cap, outside the month cap). Every GPU batch is
 forecast before it is built; the forecast is reserved on the ledger; the actual units are settled on import.
 
 ## Forecast
@@ -346,7 +346,9 @@ dollar stop: **the owner keeps the Modal workspace spend limit at US$42.50 a mon
 limit is the hard backstop; without it, hold every Modal request.
 
 - Before contacting Modal, `modal-run` forecasts the worst case the function timeout allows,
-  `(DEADLINE_SECONDS + 900) x USD_PER_S[GPU_FOR_KIND[kind]] x MODAL_OVERHEAD_FACTOR`, and refuses (exit 3, naming spent, forecast and
+  `(DEADLINE_SECONDS + 900) x USD_PER_S[GPU_FOR_KIND[kind]] x MODAL_OVERHEAD_FACTOR` (film_clips, retouch and
+  edit: `modal_run.usd_forecast` of the build manifest, the longer hard stop + 900 s at the dearer GPU plus 4 cores
+  and 48 GiB, x 1.25, from `modal_usd_per_hour`), and refuses (exit 3, naming spent, forecast and
   remaining) if the month's spend plus that exceeds the month cap (US$42.50), or the title's lifetime Modal spend
   (every month, pending rows included) plus that exceeds the title cap (US$6.00). Hold and ask the owner; never run
   past either. A run that may still be going in the next UTC month (start + timeout + 1800 s of
@@ -392,7 +394,9 @@ limit is the hard backstop; without it, hold every Modal request.
   Modal) and
   `modal: $X.XX of $42.50 this month (all titles: the latest bill, what settled after it and every open
   forecast); title: $Y.YY of $6.00 (UTC month YYYY-MM; ...)`.
-- Only narration, stills and music run on Modal; `reel_clips` stays on Colab with the owner-signed
+- Narration, stills, music, film_clips, retouch and edit run on Modal (the last three on the GPU their
+  build manifest prefers, A100 first with its L4 fallback, refused past the 3-hour function timeout:
+  [modal-route.md](modal-route.md)); `reel_clips` stays on Colab with the owner-signed
   Wan authority file. The owner's listening review of the first narration package is still required
   before narrations are spent at scale.
 - Hold on exit 3 from `modal-run` (cap), on a run that failed or hard-stopped (settle the pending

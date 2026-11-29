@@ -6,7 +6,7 @@ Reserve means the job's forecast goes on the ledger when `job` builds it, before
 `exchange-collect --units`) settles it at the CU Colab shows. Caps: the title's lifetime cap in `title-caps.json`
 (60 CU unless the owner sets another number; বিচারক is 100), 100 CU per month across titles.
 
-**Modal instead of Colab** (any `stills`, `music` or `narration` step below; owner approval 29 Nov 2026, approved
+**Modal instead of Colab** (any `stills`, `music`, `narration`, `film_clips`, `retouch` or `edit` step below; owner approval 29 Nov 2026, approved
 US$100; capped at US$42.50 a month shared by all titles, Modal's Starter limit (`modal_month_cap_usd` in rates.json),
 and US$6 per title (`modal_title_cap_usd`)): build as for Colab, then `python3 -m eav.cli modal-request <job_id> --root R
 --colab-units <CU, 0 if none>`; root commits the request with the ledger and pushes the integration branch; the
@@ -14,8 +14,8 @@ and US$6 per title (`modal_title_cap_usd`)): build as for Colab, then `python3 -
 recorded with `modal-reconcile --usd <US$> --month YYYY-MM`, plus every estimate settled after it, plus every open
 forecast) or the title's lifetime Modal spend plus the job's worst case would pass a cap; a rates.json without either
 cap, or an unreadable bills file, refuses too. Settle each run from the bill with `modal-settle`. `film_clips`,
-`retouch` and `edit` stay on Colab: the HTTPS route that could run them on Modal (`--via modal`, `modal-https-run`) is
-retired by the owner and is never deployed or run. Details: `references/modal-route.md`.
+`retouch` and `edit` run on the GPU their build manifest prefers (an A100 first, its L4 fallback) and are refused
+past 3 hours; a job staged for the Colab exchange is never requested on Modal. Details: `references/modal-route.md`.
 
 ## Read and Listen (platform import), then Watch
 

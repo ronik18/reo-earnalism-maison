@@ -11,7 +11,7 @@ animation where the text names an action, Earnalism Voice on Eleven v4, a cue an
 scene, captions) and **one or two Squint-grade story reels** (1080×1920,
 60 s or 120 s). Claude plans, assembles and checks; each GPU job runs in the existing Colab Pro account (the
 owner runs it), or on Modal through the one Modal route, `modal-request` and the `modal-jobs` workflow (narration,
-stills and music; US$42.50 a month shared by all titles (`modal_month_cap_usd` in rates.json) and US$6 per title
+stills, music, film_clips, retouch and edit; US$42.50 a month shared by all titles (`modal_month_cap_usd` in rates.json) and US$6 per title
 (`modal_title_cap_usd`); [Modal route](references/modal-route.md); reel clips run only in Colab). No other spend.
 
 **Core principle:** this skill *conducts*; it does not replace. Every stage is owned by
@@ -36,7 +36,7 @@ verified by sha256, 0 CU), `supersede` (never ran), `close` (ran, not imported: 
 `motiongate`, `facegate`, `calibrate` (gate thresholds on labelled evidence, `references/calibration/`), `fetch-models` (the identity gate's pinned YuNet and SFace weights, sha256-verified; its only networked step), `lookbook-check`, `cost-report` (`--ledger L --title T [--scenes N]`: settled CU per job kind and scene, and an estimate), `cue`, `film`, `reel`, `qc`, `status` (`--scene <ID>`: one scene's route; `film --shots --scene`),
 `bundle-audio` (`--profile audiobook|film`), `bundle-film`, plus the older `hold`, `touchup`, `clip-touchup`
 Also: `rebase-source` (a corrected revision of the same edition), `job` (`--replace-chunk`, `--redo-units`), `audition`, `modal-run`, `modal-request`, `modal-fetch`, `modal-settle`, `modal-replay`, `r2-probe`, `r2-upload` (the workflow Modal route), `supersede` (a chunk only with `--group`), `retire` (a job or chunk group a newer build replaced: kept on record, never used as current), `retouch` / `retouch-undo` (small local defects, $0), `film` (scores itself), `film-score` (film quality score, gate ≥ 80), `score` (narration quality score, gate ≥ 80), `preview` (public ≤120 s preview clip of chapter 1),
-`social` (posting kit; see [publishing](references/publishing.md)). The workflow route above is the only Modal route; the HTTPS route (`--via modal`, `modal-https-run`, `modal-status`) is retired by the owner and must not be deployed or run (its code is held pending an owner decision: [Modal route](references/modal-route.md)).
+`social` (posting kit; see [publishing](references/publishing.md)). The workflow route above is the only Modal route (the HTTPS route was retired and deleted: [Modal route](references/modal-route.md)).
 (usage in `eav/cli.py`; `--help`). Exit codes: 0 ok, 2 stop, 3 budget exceeded, 4 import held,
 5 QC failure. A non-zero exit is a decision, not a glitch: never re-run it with edited
 inputs to get past it.
@@ -172,7 +172,8 @@ superseded, imported film narration marked stale; stills and music kept), then `
   credits): not for "just one test" either. The one exception is ElevenLabs narration (the owner chose Eleven v4 on 26 Nov; the CLI imports it with the model id of the title's `voice.json`, and `eleven_v3`) within the plan's included credits (owner decision 24 Nov 2026,
   `references/earnalism-voice.md`). Otherwise the only money Claude may spend is Modal GPU time, inside the caps below.
 - **Modal (`modal-request` / `modal-run`, the only route).** Paid compute (owner approval 29 Nov 2026, approved
-  US$100; capped at US$42.50, Modal's Starter limit): narration, stills and music on the same built notebook. `modal-run <job_id> --root <dir> --colab-units <CU>` only where Modal is reachable (`--dry-run`
+  US$100; capped at US$42.50, Modal's Starter limit): narration, stills, music, and film_clips, retouch and edit on the
+  GPU their build manifest prefers (A100 first, its L4 fallback; refused past 3 hours), on the same built notebook. `modal-run <job_id> --root <dir> --colab-units <CU>` only where Modal is reachable (`--dry-run`
   first); from this session, which cannot reach Modal, always `modal-request` (same checks; writes
   `production/audiovisual/modal-requests/<job_id>.json`; root commits and pushes it) → the `modal-jobs` GitHub Actions
   workflow re-checks the caps, runs `modal-run --request` and uploads to the private R2 bucket → `modal-fetch <job_id>

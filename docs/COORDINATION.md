@@ -30,7 +30,7 @@ shared file, a provider job or a release, and updates its own row when its lane 
 
 - **Modal.** The only Modal route is the integration line's `modal-jobs.yml` workflow; Modal requests are committed only
   on the integration line. Owner, 29 Nov 2026 (recorded in docs/OWNER_TASKS.md on the integration line): Modal is capped at **US$42.50 a month, shared by all sessions**, and **US$6 a title**. The
-  audiovisual lane's separate Modal HTTPS route (`modal_app.py`, `modal-deploy.yml`) is **retired, never deployed**. Its
+  audiovisual lane's separate Modal HTTPS route (`modal_app.py`, `modal-deploy.yml`) is **retired, never deployed, and deleted**. Its
   guards (the month cap, run-once claims, the re-run guard and dollar settlement) move into `modal_run.py` in one
   reviewed change.
 - **Colab.** Only the audiovisual lane books Colab film/stills/clip jobs, and each one is booked before it runs.
@@ -48,9 +48,9 @@ shared file, a provider job or a release, and updates its own row when its lane 
 3. **Done (29 Nov 2026):** the Modal guards are ported into the workflow route (`modal_run.py` / `modal_requests.py`,
    `budget.py`, `cli.py`, `modal-jobs.yml`): the shared month cap and the per-title cap from rates.json, fail-closed
    spend (bill + settled after it + open forecasts), run-once, the re-run guard and the -r1 rule, the ledger lock.
-   The HTTPS route is **retired** (never deploy or run it). Its code (`modal_app.py`, `modal_route.py`,
-   `modal-https-run`, `modal-status`, `--via modal`, `modal-deploy.yml`) is held, not yet deleted: it alone can run
-   `film_clips`, `retouch` and `edit` on Modal; deleting it waits for the owner's decision on that capability.
+   The HTTPS route is **retired and deleted** (29 Nov, round 2): its only unique capability, `film_clips`, `retouch`
+   and `edit` on Modal (A100 first, L4 fallback, the same time limits), was ported into `modal_run.py` first.
+   Interface changes for the integration line: `references/modal-route.md`, last section.
 3b. **Done:** `modal_month_cap_usd` stays 42.5 and `modal_title_cap_usd` = 6 is in rates.json (one source for both).
 4. Build autonomy Tasks 2 (cue feedback) and 3 (orchestrate).
 5. Open a pull request into the integration line.
