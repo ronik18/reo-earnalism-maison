@@ -18,6 +18,7 @@ from core.api import DomainError
 from core.models import OutboxJob
 from library.validation import validate_schema
 from . import checkout, market_pass
+from .paddle import PaddleClient as RealPaddleClient  # the real request builder, imported before any patch
 from .models import BillingCustomer, Entitlement, Order, Payment
 from .services import checkout_data, order_data
 from .subscription_models import BillingPlan
@@ -170,14 +171,23 @@ class PaddleCheckoutTests(PaddleFixtures, TestCase):
         order = self.create()
         self.assertEqual((order.provider, order.market, order.currency, order.total_minor, order.test_only), ('paddle', 'US', 'USD', 399, True))
         txn_id = new_txn_id()
-        paddle = self.run_checkout(order, txn_id=txn_id)
+        sent = []
+
+        def body_sent(paddle):
+            # Run the real request builder against a recorder, so the asserted body is what Paddle would receive.
+            def create(sent_order, customer_id, price_id):
+                class Recorder:
+                    def _object(self, method, path, payload=None):
+                        sent.append((method, path, payload))
+                        return created_txn(sent_order, customer_id, price_id, txn_id)
+                return RealPaddleClient.create_transaction(Recorder(), sent_order, customer_id, price_id)
+            paddle.create_transaction.side_effect = create
+        paddle = self.run_checkout(order, client=body_sent)
         self.assertEqual((order.provider_order_id, order.status), (txn_id, 'created'))
         paddle.create_transaction.assert_called_once()
-        sent_order, customer_id, price_id = paddle.create_transaction.call_args.args
-        self.assertEqual((sent_order.pk, customer_id, price_id), (order.pk, CTM, PRICE_IDS['pass-us-month']))
-        # The client builds custom_data from these exact fields (billing.test_paddle_client); the echoed record must match.
-        self.assertEqual({'maison_order_id': str(sent_order.id), 'maison_user': str(sent_order.user.public_id)},
-                         {'maison_order_id': str(order.id), 'maison_user': str(self.user.public_id)})
+        self.assertEqual(sent, [('POST', '/transactions', {
+            'items': [{'price_id': PRICE_IDS['pass-us-month'], 'quantity': 1}], 'customer_id': CTM, 'collection_mode': 'automatic',
+            'custom_data': {'maison_order_id': str(order.id), 'maison_user': str(self.user.public_id)}})])
         data = checkout_data(order)
         self.assertEqual(data, {'provider': 'paddle', 'environment': 'sandbox', 'client_token': 'test_fixturetoken', 'transaction_id': txn_id,
                                 'amount': {'amount_minor': 399, 'currency': 'USD'}})

@@ -37,6 +37,8 @@ from .subscription_models import Subscription
 # Subscription.status <- Paddle subscription `status`; provider_status keeps Paddle's own value.
 STATUS_MAP = {'active': 'active', 'trialing': 'pending', 'past_due': 'past_due', 'paused': 'paused', 'canceled': 'cancelled'}
 RENEWAL_ORIGINS = ('subscription_recurring',)
+# Statuses of a running Paddle subscription: at most one per member (constraint maison_subscription_paddle_running_once).
+RUNNING = ('active', 'past_due', 'paused')
 FIRST_PAYMENT_ORIGINS = ('web', 'api')
 _AMOUNT = re.compile(r'[0-9]{1,15}')
 _RENEWAL_NAMESPACE = uuid.UUID('6f1c1f5e-7a52-4c39-9a1e-3f4a8d2b9c10')
@@ -154,6 +156,9 @@ def apply_transaction(txn: dict, *, event_id: 'str | None', event_hash: 'str | N
     now = timezone.now()
     with transaction.atomic():
         order = Order.objects.select_for_update(of=('self',)).select_related('offer', 'offer__billingplan', 'user').get(pk=order_id)
+        # Member lock (after the order lock): two of a member's orders completing at once see each other's Subscription.
+        from django.contrib.auth import get_user_model
+        get_user_model().objects.select_for_update().filter(pk=order.user_id).first()
         if order.test_only != (mode == 'sandbox'):
             raise DomainError('provider_mode_mismatch', 'Payment and order merchant modes differ.', 409)
         event = _event(event_id, event_hash)
@@ -195,8 +200,14 @@ def apply_transaction(txn: dict, *, event_id: 'str | None', event_hash: 'str | N
             order.fulfillment_status = 'review'; _review_job(order, payment, 'residence_changed')
         else:
             sub = Subscription.objects.select_for_update().filter(provider='paddle', provider_subscription_id=sub_id).first()
+            running = Subscription.objects.select_for_update().filter(user=order.user, provider='paddle', status__in=RUNNING).exclude(
+                provider_subscription_id=sub_id).exists()
             if sub and (sub.user_id != order.user_id or sub.plan_id != plan.pk):
                 order.fulfillment_status = 'review'; _review_job(order, payment, 'subscription_identity')
+            elif running:
+                # One running Pass subscription per member (owner/root ruling): a second one is never created or granted;
+                # staff refund it and cancel it in Paddle through the refund review.
+                order.fulfillment_status = 'review'; _review_job(order, payment, 'subscription_exists')
             else:
                 if sub is None:
                     sub = Subscription.objects.create(user=order.user, plan=plan, provider='paddle', provider_subscription_id=sub_id,

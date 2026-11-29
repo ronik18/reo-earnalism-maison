@@ -19,6 +19,7 @@ from library.validation import validate_schema
 from .models import Entitlement, Invoice, Order, Payment, PaymentEvent
 from .paddle_lifecycle import apply_subscription, apply_transaction
 from .paddle_webhooks import receive_event
+from .services import checkout_data
 from .subscription_models import Subscription
 from .subscriptions import subscription_data
 from .test_paddle_checkout import CTM, PADDLE_SANDBOX, PaddleFixtures, completed_txn, fixture, member, new_txn_id
@@ -245,6 +246,36 @@ class PaddleLifecycleTests(PaddleFixtures, TestCase):
             adapter.assert_not_called()
             self.assertEqual(error.exception.code, 'provider_mode_mismatch')
         self.assertFalse(Payment.objects.exists())
+
+    def test_two_open_orders_paid_give_one_subscription(self):
+        """Fix round 1: both orders pass the checkout check before either is paid; the second completion goes to review."""
+        first = self.bought()
+        second = self.bought()  # e.g. an abandoned overlay, then a new order in another tab
+        self.assertIsNotNone(checkout_data(second))
+        self.assertEqual(self.pay(first, completed_txn(first))['fulfillment_status'], 'granted')
+        self.assertIsNone(checkout_data(second))  # No second payment button while a subscription runs.
+        other_sub = 'sub_01fixtureussecond000000000'
+        self.assertEqual(self.pay(second, completed_txn(second, subscription_id=other_sub))['fulfillment_status'], 'review')
+        self.assertEqual(Subscription.objects.filter(user=self.user).count(), 1)
+        self.assertEqual(Entitlement.objects.filter(user=self.user).count(), 1)
+        self.assertEqual(Payment.objects.filter(order__user=self.user).count(), 2)
+        second.refresh_from_db()
+        self.assertIsNone(second.subscription_id)
+        reviews = OutboxJob.objects.filter(kind='refund_reconcile', payload__reason='subscription_exists')
+        self.assertEqual([job.payload['order_id'] for job in reviews], [str(second.id)])
+
+    def test_database_allows_one_running_paddle_subscription(self):
+        from django.db import IntegrityError, transaction
+        self.paid()
+        plan = self.us['year'].billingplan
+        fields = dict(user=self.user, plan=plan, provider='paddle', provider_customer_id=CTM, market='US')
+        for status in ('active', 'past_due', 'paused'):
+            with self.subTest(status=status), self.assertRaises(IntegrityError), transaction.atomic():
+                now = timezone.now()
+                Subscription.objects.create(**fields, provider_subscription_id='sub_' + uuid.uuid4().hex[:26], status=status,
+                                            provider_status=status, current_period_start=now, current_period_end=now + timedelta(days=30))
+        Subscription.objects.create(**fields, provider_subscription_id='sub_' + uuid.uuid4().hex[:26], status='cancelled', provider_status='canceled')
+        self.assertEqual(Subscription.objects.filter(user=self.user).count(), 2)
 
     def test_running_subscription_refuses_a_second_checkout(self):
         self.paid()

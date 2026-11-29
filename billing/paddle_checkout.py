@@ -148,6 +148,10 @@ def checkout_data(row):
         return None
     if row.test_only != (env == 'sandbox'):
         return None
+    from .paddle_lifecycle import RUNNING
+    from .subscription_models import Subscription
+    if Subscription.objects.filter(user_id=row.user_id, provider='paddle', status__in=RUNNING).exists():
+        return None  # A running Pass subscription: no second payment button.
     return {'provider': 'paddle', 'environment': 'sandbox' if env == 'sandbox' else 'production', 'client_token': client_token,
             'transaction_id': row.provider_order_id, 'amount': {'amount_minor': row.total_minor, 'currency': row.currency}}
 

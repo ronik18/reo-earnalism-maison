@@ -60,7 +60,8 @@ def _eligible_paddle(user,offer):
     if offer.expires_at and offer.expires_at<=timezone.now():raise DomainError('offer_expired','This offer expired.',409)
     plan=getattr(offer,'billingplan',None)
     if plan is None or plan.provider!='paddle' or not plan.provider_plan_id:raise DomainError('offer_unavailable','This offer has no Paddle plan.',409)
-    if Subscription.objects.filter(user=user,provider='paddle',status__in=['active','past_due','paused']).exists():
+    from .paddle_lifecycle import RUNNING
+    if Subscription.objects.filter(user=user,provider='paddle',status__in=RUNNING).exists():
         raise DomainError('subscription_exists','Your Pass subscription is already running.',409)
 
 
