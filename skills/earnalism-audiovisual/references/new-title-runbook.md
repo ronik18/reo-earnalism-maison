@@ -35,8 +35,10 @@ The cheap-film limit (R12, owner, 29 Nov 2026): a scene may plan at most `max_wa
 `motion: "wan"`; the title's own `R/orchestrate.json` value wins, else `rates.json` `film_max_wan_shots_per_scene`,
 else 1. Everything else is a slow glide over a still (cut to a new shot at least every 6 s, so R1-R3 hold). `plan-shots`
 refuses a plan over the limit, naming the shots and the limit, and prints the scene's estimated US$ beside the rule
-codes. Only the owner may allow more, at approval: `plan-shots --approve --by <name> --reviewer <name> --allow-wan-over
-<N> --reason "<why>"` (recorded in the approval). Plans approved earlier are not re-judged.
+codes (the cost line says "estimate, each job priced alone; batching lowers it", every clip of a Wan chain counted).
+Only the owner may allow more, at approval, and `orchestrate` can never pass the flag: `plan-shots --approve --by <name> --reviewer <name> --allow-wan-over
+<N> --reason "<why>"` (N equals the plan's Wan count; refused if the plan is within the limit; recorded in the
+approval). Plans approved earlier are not re-judged. The limit counts shots, not clips.
 
 Its inputs are the operator's, by convention; it never writes creative input: `R/specs/<scene>.stills.json`,
 `R/specs/<scene>.film_clips.json` and `R/specs/<scene>.music.json` (each with `"scene"`), and

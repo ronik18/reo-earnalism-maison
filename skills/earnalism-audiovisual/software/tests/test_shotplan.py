@@ -553,8 +553,10 @@ def test_approve_refuses_an_over_limit_plan_unless_the_owner_override_is_complet
     assert "owner: the key beat has two" in shotplan.av_markdown(a)
     ok = shotplan.approve(p, "claude", "rev", at="t", wan_limit=2)           # within the limit: nothing recorded
     assert "wan_over" not in ok["approved"]
-    unused = shotplan.approve(p, "claude", "rev", at="t", wan_limit=2, allow_wan_over=3, reason="r")
-    assert "wan_over" not in unused["approved"]                              # no override was needed
+    with pytest.raises(ValueError, match="within the limit"):                # no override is needed: refused, not ignored
+        shotplan.approve(p, "claude", "rev", at="t", wan_limit=2, allow_wan_over=2, reason="r")
+    with pytest.raises(ValueError, match="equal"):                           # the ceiling is the plan's own count
+        shotplan.approve(p, "claude", "rev", at="t", wan_limit=1, allow_wan_over=99, reason="r")
 
 
 def test_an_already_approved_over_limit_plan_still_passes_require_approved(tmp_path):
@@ -615,7 +617,7 @@ def test_plan_shots_cli_estimate_shows_us_dollars_per_scene_from_the_modal_rates
     stills = colab_jobs.derive_compute("stills", {}, r, len(sp["shots"]))
     usd = modal_run.usd_estimate(budget.gpu_seconds(stills, r), ["L4"], r)
     assert f"US${usd:.2f}" not in out                                        # the scene total is more than its stills
-    m = re.search(r"about US\$(\d+\.\d\d) for this scene", out)
+    m = re.search(r"cost per scene: US\$(\d+\.\d\d) ", out)
     assert m, out
     assert float(m.group(1)) > usd
     # the same plan with one wan shot (shot 9 a glide) and with none costs less, each step
@@ -633,3 +635,101 @@ def test_plan_shots_cli_without_rates_still_plans_and_says_the_cost_is_not_estim
     _config(root, {"max_wan_shots_per_scene": 2})
     code, out = run(*_args(root))
     assert code == 0 and "US$" not in out and "not estimated" in out, out
+
+
+# ----------------------------------------------------------------------------- fix round 1
+def _long_chain_plan():
+    """Scene 14 with shot 9 stretched so its Wan chain is longer (more continuation clips)."""
+    sp = _plan()
+    base = shotplan.wan_clips_needed(sp)
+    longer = copy.deepcopy(sp)
+    for s in longer["shots"]:
+        if s["n"] == 9:
+            s["end"] += 4.5
+            s["actions"] = s["actions"] + ["a third action", "a fourth action"]
+    return sp, longer, base, shotplan.wan_clips_needed(longer)
+
+
+def test_estimate_prices_every_clip_of_a_chain():
+    r = USD_RATES
+    sp, longer, before, after = _long_chain_plan()
+    assert sum(after.values()) > sum(before.values())
+    assert sum(before.values()) == sp["compute"]["wan_clips"] == 4
+    assert cli._scene_usd(longer, r) > cli._scene_usd(sp, r)
+
+
+def test_estimate_line_is_labelled_plainly(tmp_path):
+    root, run = _title(tmp_path)
+    code, out = run(*_args(root, "--rates", _rates(tmp_path)))
+    assert code == 0 and re.search(
+        r"estimated Modal cost per scene: US\$\d+\.\d\d \(estimate, each job priced alone; batching lowers it\)", out), out
+    assert "upper bound" not in out
+
+
+def test_a_missing_rates_file_is_a_clear_refusal(tmp_path):
+    root, run = _title(tmp_path)
+    code, out = run(*_args(root, "--rates", tmp_path / "nope.json"))
+    assert code == 2 and "nope.json" in out and "cannot be read" in out, out
+    _config(root, {"rates": "gone/rates.json", "max_wan_shots_per_scene": 2})   # relative to orchestrate.json
+    code, out = run(*_args(root))
+    assert code == 2 and "gone" in out and "rates.json" in out, out
+
+
+def test_override_is_refused_when_the_plan_is_within_the_limit_or_the_ceiling_is_higher(tmp_path):
+    root, run = _title(tmp_path, wan_limit=2)
+    code, out = run(*_args(root, "--approve", "--by", "claude", "--reviewer", "rev", "--allow-wan-over", 2,
+                           "--reason", "owner"))
+    assert code == 2 and "within the limit" in out, out
+    (tmp_path / "b").mkdir()
+    root, run = _title(tmp_path / "b", wan_limit=None)
+    code, out = run(*_args(root, "--approve", "--by", "claude", "--reviewer", "rev", "--allow-wan-over", 3,
+                           "--reason", "owner"))
+    assert code == 2 and "equal" in out, out
+
+
+def test_a_stale_override_is_dropped_when_the_input_changes_and_the_plan_is_replanned(tmp_path):
+    root, run = _title(tmp_path, wan_limit=None)
+    ok = _args(root, "--approve", "--by", "claude", "--reviewer", "rev", "--allow-wan-over", 2, "--reason", "owner")
+    assert run(*ok)[0] == 0
+    film = root / "film" / "film-01"
+    shotplan.require_approved(film, "f01s014")
+    inp = film / "shots" / "f01s014.input.json"
+    d = json.loads(inp.read_text(encoding="utf-8"))
+    d["spine"] += " Changed."
+    inp.write_text(json.dumps(d), encoding="utf-8")
+    with pytest.raises(shotplan.NotApproved, match="changed since approval"):
+        shotplan.require_approved(film, "f01s014")
+    code, out = run(*_args(root))                                            # re-plan: over the limit again, and no approval
+    assert code == 1 and "R12" in out
+    plan = json.loads((film / "shots" / "f01s014.json").read_text(encoding="utf-8"))
+    assert "approved" not in plan
+    code, out = run(*_args(root, "--approve", "--by", "claude", "--reviewer", "rev"))
+    assert code == 2 and "R12" in out                                        # the old override does not carry over
+
+
+def test_approval_binds_the_wan_shots_it_approved(tmp_path):
+    root, run = _title(tmp_path, wan_limit=2)
+    assert run(*_args(root, "--approve", "--by", "claude", "--reviewer", "rev"))[0] == 0
+    film = root / "film" / "film-01"
+    f = shotplan.paths(film, "f01s014")["plan"]
+    sp = json.loads(f.read_text(encoding="utf-8"))
+    assert sp["approved"]["wan_shots"] == [3, 9]
+    shotplan.require_approved(film, "f01s014")
+    for s in sp["shots"]:                                                    # a hand edit: shot 1 becomes a Wan shot
+        if s["n"] == 1:
+            s["motion"], s["wan_res"] = "wan", "1280x704"
+    f.write_text(json.dumps(sp), encoding="utf-8")
+    with pytest.raises(shotplan.NotApproved, match=r"Wan shots \[1, 3, 9\].*covers \[3, 9\]"):
+        shotplan.require_approved(film, "f01s014")
+    sp["shots"][0]["motion"], sp["shots"][0]["wan_res"] = "glide", None
+    for s in sp["shots"]:                                                    # or a Wan shot turned into a glide
+        if s["n"] == 3:
+            s["motion"], s["wan_res"] = "glide", None
+    f.write_text(json.dumps(sp), encoding="utf-8")
+    with pytest.raises(shotplan.NotApproved, match="Wan shots"):
+        shotplan.require_approved(film, "f01s014")
+
+
+def test_a_plan_approved_before_r12_still_passes_unchanged(tmp_path):
+    film, _ = _approved_film(tmp_path)                                       # no wan_shots record: scene 14 as approved
+    assert "wan_shots" not in shotplan.require_approved(film, "f01s014")["approved"]

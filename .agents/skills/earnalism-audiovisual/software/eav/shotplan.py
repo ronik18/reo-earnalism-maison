@@ -388,9 +388,17 @@ def approve(sp: dict, by: str, reviewer: str, at: str = None, input_sha256: str 
     if not by.strip() or not reviewer.strip() or by.strip().lower() == reviewer.strip().lower():
         raise ValueError("approval needs two names: --by and an independent --reviewer who is not the same")
     count, over = len(wan_shots(sp)), wan_limit is not None and len(wan_shots(sp)) > wan_limit
-    if over and allow_wan_over is not None and not (reason or "").strip():
-        raise ValueError(f"R12: --allow-wan-over {allow_wan_over} is the owner's override of the film limit of {wan_limit} "
-                         "Wan shots per scene and needs --reason (why the owner allows it)")
+    if allow_wan_over is not None:
+        if not over:
+            raise ValueError(f"--allow-wan-over {allow_wan_over}: the plan has {count} wan shot(s), within the limit"
+                             f"{'' if wan_limit is None else f' of {wan_limit}'}; no override is needed, so none is recorded. "
+                             "Run without --allow-wan-over")
+        if not (reason or "").strip():
+            raise ValueError(f"R12: --allow-wan-over {allow_wan_over} is the owner's override of the film limit of {wan_limit} "
+                             "Wan shots per scene and needs --reason (why the owner allows it)")
+        if allow_wan_over > count:
+            raise ValueError(f"--allow-wan-over {allow_wan_over} must equal the plan's {count} wan shots (the recorded "
+                             "ceiling is exactly what the owner allowed)")
     hard = [f"{c}: {m}" for c, m in check(sp, wan_limit=allow_wan_over if over and allow_wan_over is not None else wan_limit)
             if not c.endswith("?")]
     if hard:
@@ -399,6 +407,8 @@ def approve(sp: dict, by: str, reviewer: str, at: str = None, input_sha256: str 
     approved = {"by": by.strip(), "at": at or datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "reviewer": reviewer.strip(), **({"input_sha256": input_sha256} if input_sha256 else {}),
                 **({"timing_sha256": timing_sha256} if timing_sha256 else {})}
+    if wan_limit is not None:   # R12 binds the Wan shots approved: a stored plan with others is refused (require_approved)
+        approved["wan_shots"] = wan_shots(sp)
     if over:
         approved["wan_over"] = {"limit": wan_limit, "allowed": allow_wan_over, "wan_shots": count, "by": by.strip(),
                                 "reason": reason.strip()}
@@ -474,6 +484,10 @@ def require_approved(film_dir, scene_id: str) -> dict:
     tf = Path(film_dir) / "shots" / f"{scene_id}.timing.json"
     if tsha and (not tf.is_file() or input_sha256(tf) != tsha):
         raise NotApproved(f"the measured timing of scene {scene_id} ({tf.name}) changed since approval; re-approve: {hint}")
+    rec = sp["approved"].get("wan_shots")   # an approval after R12 names its Wan shots; older ones (scene 14) have none
+    if rec is not None and wan_shots(sp) != rec:
+        raise NotApproved(f"the stored shot plan of scene {scene_id} has Wan shots {wan_shots(sp)} but the approval covers "
+                          f"{rec}; it was edited after approval (R12); re-approve: {hint}")
     hard = [f"{c}: {m}" for c, m in check(sp) if not c.endswith("?")]
     if hard:
         raise NotApproved(f"the approved shot plan of scene {scene_id} now violates " + "; ".join(hard) + f"; re-approve: {hint}")

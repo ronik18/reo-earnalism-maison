@@ -107,17 +107,23 @@ command claims it.
 turns on. Glides give no new information by themselves (R1), so a glide-led plan still cuts to a new shot at least
 every 6 s: a shot that is not Wan may run at most 6 s (R1), and R2's 8 s is only the ceiling for a Wan shot's
 performed action. A Wan shot over 6 s needs one declared action per 6 s. `plan-shots` prints, with the rules, the
-scene's Wan count against its limit and the estimated US$ for the scene: the stills job and the `film_clips` job
-priced alone from `rates.json` (`budget.gpu_seconds` and the `modal_usd_per_hour` table, the forecast functions
-the jobs use), an upper bound because jobs that batch several scenes share the fixed set-up. Without a rates.json
+scene's Wan count against its limit and "estimated Modal cost per scene: US$X (estimate, each job priced alone;
+batching lowers it)": the stills job and the `film_clips` job priced alone from `rates.json` (`budget.gpu_seconds` and
+the `modal_usd_per_hour` table, the forecast functions the jobs use), with every clip of every Wan shot counted,
+continuations included; jobs that batch several scenes share the fixed set-up, so batching lowers it. Without a rates.json
 (`--rates`, or the one `orchestrate.json` names) the limit is 1 and the cost is "not estimated".
 
-The override is the owner's. `plan-shots … --approve --by <name> --reviewer <name> --allow-wan-over <N> --reason
-"<the owner's words>"` approves a plan with up to N Wan shots and records `approved.wan_over {limit, allowed,
-wan_shots, by, reason}` (also printed under the AV script). It needs `--approve`, `--by` and `--reason`, and N
-must be at least the plan's Wan count. Plans approved before R12 (scene 14 of বিচারক has two Wan shots, three
-clips with the continuation) are not re-judged: the limit applies at the next `plan-shots` run, and a
-re-plan of scene 14 would need the override or a lower count.
+R12 limits Wan *shots*, not clips: a long Wan shot is a chain of clips and costs more, which is why the estimate
+counts every clip. The override is the owner's alone: only the owner gives it, the coordinator (`orchestrate`) can never
+pass `--allow-wan-over`, and `--by` is free text as everywhere in this CLI. `plan-shots … --approve --by <name> --reviewer <name> --allow-wan-over <N> --reason
+"<the owner's words>"` approves a plan with exactly N Wan shots and records `approved.wan_over {limit, allowed,
+wan_shots, by, reason}` (also printed under the AV script). It needs `--approve`, `--by` and `--reason`, and it is
+refused when the plan is within the limit or when N differs from the plan's Wan count (the recorded ceiling is exactly
+what was allowed). An approval also records its `wan_shots` (the shot numbers); a job refuses a stored plan whose Wan
+shots differ from them. Plans approved before R12 (scene 14 of বিচারক has two Wan shots and four clips with the
+continuations) have no such record and are not re-judged: the limit applies at the next `plan-shots` run. Note that
+any `plan-shots` run, refused or not, rewrites `<scene>.json` and so drops an existing approval (a plan, once
+approved, is re-run only to be changed); a re-plan of scene 14 needs the override or a lower count.
 
 Layer grades (present, memory and imagined each with its own grade) are **not built**: nothing grades by
 layer and Wan shots are not graded; the reviewer checks the light. The `?`-suffixed codes (`R7?`, `R8?`) are

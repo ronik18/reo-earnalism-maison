@@ -377,6 +377,7 @@ def test_run_never_calls_a_gate_command(title):
 def test_runner_refuses_non_allowlisted_command():
     started = []
     for argv in (["pick", "--root", "x"], ["review", "--root", "x"], ["plan-shots", "--root", "x", "--approve"],
+                 ["plan-shots", "--root", "x", "--allow-wan-over", "2"], ["plan-shots", "--root", "x", "--allow-wan-over=2"],
                  ["cue", "--root", "x", "--void-keeps"], ["modal-run", "j", "--root", "x"],
                  ["modal-request", "j", "--root", "x", "--abandon"], ["qc", "--root", "x", "--accept-film-score", "1"],
                  ["bundle-audio", "--root", "x"], ["import", "j", "--root", "x"]):

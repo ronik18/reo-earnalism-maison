@@ -29,7 +29,7 @@ cd skills/earnalism-audiovisual/software
 python3 -m eav.cli status --root <title root>      # prints the next owner action
 ```
 
-Commands: `init`, `plan`, `scene-timing`, `plan-shots` (`--approve --by --reviewer`; `--rates`; R12 caps `motion: "wan"` shots per scene at the title's `max_wan_shots_per_scene`, else `rates.json` `film_max_wan_shots_per_scene`, default 1, and prints the scene's US$ estimate; the owner alone overrides with `--allow-wan-over N --reason`), `job` (kinds incl. `stills`, `film_clips` with `--resume`,
+Commands: `init`, `plan`, `scene-timing`, `plan-shots` (`--approve --by --reviewer`; `--rates`; R12 caps `motion: "wan"` shots per scene at the title's `max_wan_shots_per_scene`, else `rates.json` `film_max_wan_shots_per_scene`, default 1, and prints the scene's US$ estimate; only the owner overrides, with `--allow-wan-over N --reason` (N = the plan's Wan count; never by `orchestrate`)), `job` (kinds incl. `stills`, `film_clips` with `--resume`,
 `music`), `exchange-stage`, `exchange-collect`, `modal-reconcile` (the owner's monthly Modal bill on the shared ledger), `import`, `import-take` (`--accept PID=reason`, `--no-retime` for an
 already-retimed take), `split-passages`, `pick`, `adopt` (already-imported media bound to a scene's approved shots,
 verified by sha256, 0 CU), `supersede` (never ran), `close` (ran, not imported: settles the actual CU; a Modal job's Modal rows are settled in USD by `modal-settle`), `glide`, `retime`, `voicecheck`,

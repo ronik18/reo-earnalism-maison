@@ -41,7 +41,8 @@ ALLOWED = ("scene-timing", "plan-shots", "job", "modal-request", "cue", "film", 
 # Flags no orchestrated command may carry: owner and reviewer decisions, overrides, owner-gated cue and Modal steps,
 # and the fix-id routes (a fix id needs the owner).
 REFUSED_FLAGS = ("--approve", "--by", "--reviewer", "--void-keeps", "--feedback", "--abandon", "--reason",
-                 "--discard-finished", "--replace-chunk", "--redo-units", "--resume", "--dry")
+                 "--discard-finished", "--replace-chunk", "--redo-units", "--resume", "--dry",
+                 "--allow-wan-over")   # the owner's override of the R12 Wan limit, never the coordinator's
 REFUSED_PREFIXES = ("--accept", "--override")
 LOCK_NAME = ".orchestrate.lock"
 CONFIG_NAME = "orchestrate.json"

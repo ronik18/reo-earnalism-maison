@@ -172,7 +172,8 @@
                          names). Approved plans are not re-judged.
                          --approve records approved {by, at, reviewer}; the two names must differ and rules R1-R3 and
                          R12 must pass. --allow-wan-over N (the owner's override, needs --approve, --by and --reason)
-                         approves up to N wan shots and records {limit, allowed, wan_shots, by, reason}. A job spec that declares "scene" is refused until its plan is approved.)
+                         approves a plan whose wan shots number exactly N (refused if it is within the limit) and records
+                         {limit, allowed, wan_shots, by, reason}; only the owner gives it, orchestrate refuses it. A job spec that declares "scene" is refused until its plan is approved.)
   python3 -m eav.cli voicecheck <take...> --expected S[,S...] [--profile profile.json] [--prev-tail <wav>] [--out <dir>]
                          [--transcripts transcripts.json --sources <dir of <take-stem>.txt>]
                          (no --root: the narration redo gate; writes <take-stem>.voicecheck.json beside each take (or into --out)
@@ -8198,15 +8199,23 @@ def _plan_rates(args, cfg):
 def _scene_usd(sp: dict, rates: dict) -> float:
     """Estimated Modal US$ of one scene, each of its two GPU jobs priced alone with the forecast functions the real jobs
     use (colab_jobs.derive_compute, budget.gpu_seconds, modal_run.usd_estimate): the stills job (one still per shot)
-    and the film_clips job (its wan shots, plus the depth map of every glide still). Batching scenes into one job
-    shares the fixed set-up, so this is an upper bound. ValueError when rates.json lacks a measured rate."""
+    and the film_clips job (every clip of every wan shot, continuations included, as shotplan.wan_clips_needed counts
+    them, plus the depth map of every glide still). Jobs that batch several scenes share the fixed set-up, so batching
+    lowers it. ValueError when rates.json lacks a measured rate."""
     shots = sp["shots"]
     wans = [s for s in shots if s["motion"] == "wan"]
     glides = [s for s in shots if s["motion"] == "glide"]
+    clips = shotplan.wan_clips_needed(sp)
     stills = colab_jobs.derive_compute("stills", {}, rates, len(shots))
-    items = [{"key": f"{sp['scene_id']}-{s['n']}".lower(), "image": f"{sp['scene_id']}-{s['n']}.png", "seed": 0,
-              "prompt": "x", "width": int(s["wan_res"].split("x")[0]), "height": int(s["wan_res"].split("x")[1])}
-             for s in wans] or [{"key": "depth", "image": "d.png", "seed": 0, "prompt": "x", "width": 1280, "height": 704}]
+    items = []
+    for s in wans:
+        w, h = (int(x) for x in s["wan_res"].split("x"))
+        key = f"{sp['scene_id']}-{s['n']}".lower()
+        for k in range(clips[s["n"]]):   # the take, then one continuation per further clip of the chain
+            items.append({"key": key if k == 0 else f"{key}-c{k}", "image": f"{key}.png" if k == 0 else None,
+                          "continue_from": None if k == 0 else (key if k == 1 else f"{key}-c{k - 1}"),
+                          "seed": 0, "prompt": "x", "width": w, "height": h})
+    items = items or [{"key": "depth", "image": "d.png", "seed": 0, "prompt": "x", "width": 1280, "height": 704}]
     film = colab_jobs.derive_compute("film_clips", {"items": items}, rates, len(items))
     if not wans:   # a scene of glides only still runs one depth-only job: its set-up and depth maps, no clip
         film["hd"] = film["sd"] = 0
@@ -8275,7 +8284,8 @@ def cmd_plan_shots(args):
         print(f"{code}: {msg}")
     hard = [c for c, _ in found if not c.endswith("?")]
     try:
-        usd = f"about US${_scene_usd(sp, rates):.2f} for this scene (Modal estimate, each job priced alone)" if rates else None
+        usd = (f"estimated Modal cost per scene: US${_scene_usd(sp, rates):.2f} "
+               "(estimate, each job priced alone; batching lowers it)") if rates else None
         usd = usd or "cost not estimated (no rates.json: pass --rates or name it in orchestrate.json)"
     except ValueError as e:
         usd = f"cost not estimated ({e})"
@@ -9350,7 +9360,7 @@ def _parser():
     s.add_argument("--rates", help="rates.json for the Wan limit (film_max_wan_shots_per_scene) and the US$ estimate "
                                    "(default: the one orchestrate.json names)")
     s.add_argument("--allow-wan-over", type=int, metavar="N",
-                   help="owner override of R12: approve a plan with up to N Wan shots; needs --approve, --by and --reason")
+                   help="owner override of R12: approve a plan with exactly N Wan shots (its count); needs --approve, --by and --reason")
     s.add_argument("--reason", help="with --allow-wan-over: why the owner allows it (recorded in the approval)")
     s = add("review", help="record the owner's verdict on one scene film (bound to its sha256); only on the owner's "
                            "stated verdict")

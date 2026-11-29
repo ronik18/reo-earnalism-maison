@@ -161,7 +161,8 @@ class SkillFileTests(unittest.TestCase):
         for text in (recipe, runbook):
             for phrase in ("R12", "max_wan_shots_per_scene", "film_max_wan_shots_per_scene", "--allow-wan-over", "--reason"):
                 self.assertIn(phrase, text, phrase)
-        for phrase in ("US$", "glide", "scene 14", "not re-judged", "6 s"):
+        for phrase in ("US$", "glide", "scene 14", "not re-judged", "6 s", "batching lowers it", "only the owner",
+                       "four clips", "not clips"):
             self.assertIn(phrase.lower(), recipe.lower(), phrase)
         for phrase in ("R12", "--allow-wan-over", "film_max_wan_shots_per_scene"):
             self.assertIn(phrase, self.text, phrase)
