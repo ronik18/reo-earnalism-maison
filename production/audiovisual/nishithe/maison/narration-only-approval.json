@@ -1,0 +1,22 @@
+{
+  "schema": "earnalism.narration-only-approval.v1",
+  "edition_slug": "nishithe",
+  "jobs": [
+    {
+      "job_id": "narration-0df5c98d",
+      "takes_set_sha256": "6d75103a46b7b866a643bf9c7e7385dfb1a9dbba21bc0e1bd9273a4cf47f17ae",
+      "score": 87.1
+    }
+  ],
+  "narration_approval": {
+    "quote": "Approve all",
+    "recorded_in": "docs/OWNER_TASKS.md"
+  },
+  "release_decision": {
+    "quote": "Go with second",
+    "option": "bundle-audio has a narration-only mode, without the background music, so Listen could go out sooner; that changes the order the toolkit enforces",
+    "recorded_in": "docs/OWNER_TASKS.md"
+  },
+  "by": "owner (Earnalism)",
+  "at": "2026-11-29"
+}

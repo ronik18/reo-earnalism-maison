@@ -1,0 +1,22 @@
+{
+  "schema": "earnalism.narration-only-approval.v1",
+  "edition_slug": "megh-o-roudra",
+  "jobs": [
+    {
+      "job_id": "narration-d0eb4dd7",
+      "takes_set_sha256": "8a6325fcf7b4c5ff27b3a5fb14757c404639ac5e797d9e103b8bb9b49cbba351",
+      "score": 94.1
+    }
+  ],
+  "narration_approval": {
+    "quote": "Approve all",
+    "recorded_in": "docs/OWNER_TASKS.md"
+  },
+  "release_decision": {
+    "quote": "Go with second",
+    "option": "bundle-audio has a narration-only mode, without the background music, so Listen could go out sooner; that changes the order the toolkit enforces",
+    "recorded_in": "docs/OWNER_TASKS.md"
+  },
+  "by": "owner (Earnalism)",
+  "at": "2026-11-29"
+}
