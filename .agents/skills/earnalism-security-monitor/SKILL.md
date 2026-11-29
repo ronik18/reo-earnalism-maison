@@ -28,7 +28,7 @@ Not for: the full attack-surface analysis or a vulnerability scan (that runs sep
 | `references/hosts-and-credentials.md` | Hosts the session must reach and the read-only credentials, by environment variable |
 | `references/after-deploy.md` | The after-deploy run and how its score enters the release record |
 | `scripts/monitor.py` | The command-line entry point |
-| `scripts/esm/` | Package for check modules; holds only `__init__.py` today (E2 adds `http.py`/`live.py`, E3 `providers.py`, E4 `repo.py`/`secrets.py`) |
+| `scripts/esm/` | Check modules: `providers.py` (E3: the GET-only allowlisted provider client and the Render, Neon, Cloudflare, payment and GitHub checks); E2 adds `http.py`/`live.py`, E4 `repo.py`/`secrets.py` |
 | `scripts/tests/` | Standard-library tests; all network replaced by recorded fixtures |
 
 ## Run

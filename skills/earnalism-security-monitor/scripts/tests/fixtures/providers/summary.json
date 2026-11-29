@@ -1,0 +1,37 @@
+{
+  "_note": "Synthetic fixture in the provider's response shape; ids are fake except the public service/project ids. Shape: spec section 7.",
+  "theearnalism.com /api/v1/health/security": {
+    "status": 200,
+    "body": {
+      "schema_version": 1,
+      "commit": "1111111111111111111111111111111111111111",
+      "environment": "production",
+      "debug": false,
+      "features": {
+        "audio": false,
+        "video": false,
+        "offline_text_audio": false,
+        "video_download": false
+      },
+      "free_access": true,
+      "razorpay": {
+        "enabled": false,
+        "mode": "test"
+      },
+      "paddle": {
+        "enabled": false,
+        "environment": "sandbox"
+      },
+      "security_event_logging": true,
+      "staff_mfa_required": true,
+      "media_storage": "r2",
+      "content_ledger": false,
+      "runtime_role_is_owner": false,
+      "pending_migrations": 0,
+      "staff": {
+        "active": 2,
+        "without_confirmed_mfa": 0
+      }
+    }
+  }
+}

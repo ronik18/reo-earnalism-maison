@@ -104,6 +104,7 @@
     "staff": {"without_confirmed_mfa": 0}
   },
   "neon_roles": {
+    "project_id": "quiet-cloud-63128335",
     "allowed": ["neondb_owner", "maison_app", "maison_backup"],
     "owner": "neondb_owner",
     "runtime": "maison_app",
@@ -113,6 +114,7 @@
     "not_available_on_plan": ["ip_allow", "protected_branches"]
   },
   "render": {
+    "service_id": "srv-dbunbd8jo6nc73akbng0",
     "auto_deploy": false,
     "commit_must_equal": "origin/main or the stated deploy commit",
     "suspended_services_allowed": 0,
@@ -122,6 +124,7 @@
     "ssl_mode": "strict",
     "min_tls_version": "1.2",
     "origin_header_transform_rule_present": true,
+    "origin_header_name": "x-maison-origin",
     "origin_header_value_read": false,
     "cache_rules": "recorded by Task E3 from the first reviewed read; until then cf.zone reports cache rules as unrecorded"
   },
@@ -131,8 +134,19 @@
       "environment": "sandbox",
       "notification_url": "https://theearnalism.com/api/v1/webhooks/paddle",
       "notification_active": true,
-      "expected_events": "recorded by Task E3 from the payments plan's subscribed event list"
+      "expected_events": ["adjustment.created", "adjustment.updated", "subscription.activated",
+                          "subscription.canceled", "subscription.created", "subscription.past_due",
+                          "subscription.paused", "subscription.resumed", "subscription.updated",
+                          "transaction.completed", "transaction.paid", "transaction.payment_failed"],
+      "expected_events_source": "billing/paddle_webhooks.py HANDLED_TYPES (payments plan Task 3)"
     }
+  },
+  "github": {
+    "repo": "ronik18/reo-earnalism-maison",
+    "branch": "main",
+    "ci_workflow_file": "checks.yml",
+    "ci_workflow_name": "Local-first application checks",
+    "required_check": "postgres-acceptance"
   },
   "django_deploy_accepted_warnings": [],
   "thresholds": {
