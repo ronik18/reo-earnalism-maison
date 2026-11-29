@@ -193,6 +193,9 @@ class AudiobookMasterTests(unittest.TestCase):
         self.assertEqual(float(np.abs(x[int(20 * 48000):int(28 * 48000)]).max()), 0.0)  # none mid-chapter
 
     def test_bed_ducks_6_db_under_speech(self):
+        # white noise: its level is flat over short windows, so the difference measures the ducking alone
+        # (pink noise's own window-to-window level varies by about 1 dB, the size of the tolerance)
+        m.noise_wav(self.bed, 12, colour="white")
         info, _ = self.master_part()
         x = self.stem(info)
         open_bed = m.rms_db(x[int(0.7 * 48000):int(1.3 * 48000)])    # before the voice enters (1.5 s)
