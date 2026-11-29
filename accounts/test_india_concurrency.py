@@ -7,8 +7,11 @@ from django.db import connections,connection
 from django.test import TransactionTestCase,Client,override_settings
 from . import guardian,enrollment,test_india_enrollment as fixtures
 from .models import GuardianAuthorization
+import unittest
+RETIRED = 'Retired 29 Nov 2026: owner instruction "Do not collect any child\'s data anywhere." The guardian/parent child-account route refuses everywhere; see accounts/test_no_child_data.py.'
 
 
+@unittest.skip(RETIRED)
 @override_settings(LOCAL=True,INDIA_FIRST_LAUNCH_ENABLED=True,GUARDIAN_AUTHORIZATION_ENABLED=True,GUARDIAN_AUTHORIZATION_POLICIES=fixtures.POLICIES)
 class IndiaAuthorityConcurrencyTests(TransactionTestCase):
     setUp=fixtures.IndiaEnrollmentTests.setUp

@@ -344,7 +344,10 @@ def _contact_network_limit(request):
 def contact(request):
     if not settings.LOCAL and not getattr(settings,'SUPPORT_EMAIL',''):
         raise DomainError('support_not_configured','The support form is unavailable. Contact sales@reoenterprise.org directly; no message was collected.',503)
-    d=json_body(request,{'email','locale','category','message','order_id'},['email','locale','category','message'])
+    d=json_body(request,{'email','locale','category','message','order_id','adult_confirmed'},['email','locale','category','message'])
+    # Owner instruction, 29 Nov 2026: nothing is stored unless the sender confirms they are 18 or older.
+    if d.pop('adult_confirmed',None) is not True:
+        raise DomainError('adult_declaration_required','Confirm that you are 18 or older to send this form. If you are under 18, ask a parent or legal guardian to contact us.',422)
     services._email(d['email']);services.check_rate('contact',d['email'],5,3600)
     if d['locale'] not in ['en','bn'] or d['category'] not in ['account','billing','content','accessibility','privacy','other'] or not isinstance(d['message'],str) or not 10<=len(d['message'])<=5000:raise DomainError('validation_error','Invalid support message.',422)
     _contact_network_limit(request)

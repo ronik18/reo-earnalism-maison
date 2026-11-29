@@ -84,18 +84,10 @@ class IndiaFirstScreensTests(TestCase):
         self.assertIs(args['account_terms_consent'],True)
         self.assertEqual(args['locale'],'en')
 
-    def test_parent_explanation_precedes_account_details_without_vendor_or_upload(self):
-        response=self.client.get('/en/guardian/')
-        self.assertEqual(response.status_code,200)
-        self.assertContains(response,'Begin with a parent or guardian')
-        self.assertContains(response,'We do not ask for a date of birth')
-        self.assertContains(response,'before entering the younger reader')
-        self.assertContains(response,'href="/en/sign-in/?return_to=%2Fen%2Fguardian%2F"')
-        self.assertNotContains(response,'Guardian permissions are not available yet')
-        self.assertNotContains(response,'KWS')
-        self.assertNotContains(response,'Epic')
-        self.assertNotContains(response,'type="file"')
-        self.assertFalse(Controls(response.content.decode()).controls)
+    def test_guardian_page_is_retired_even_when_the_flag_is_set(self):
+        # Owner instruction, 29 Nov 2026: no parent/guardian child-account route anywhere.
+        self.assertEqual(self.client.get('/en/guardian/').status_code,404)
+        self.assertNotContains(self.client.get('/en/sign-up/'),'/en/guardian/')
 
     def test_independent_route_uses_current_password_and_exact_adult_permission(self):
         response=self.client.get('/en/independent-account/')
@@ -115,7 +107,7 @@ class IndiaFirstScreensTests(TestCase):
     def test_india_legal_copy_is_public_free_scope_without_worldwide_or_custody_claim(self):
         for path in ['/en/privacy/','/en/terms/','/en/contact/']:
             response=self.client.get(path);self.assertEqual(response.status_code,200)
-            self.assertContains(response,'Free access · Updated 28 November 2026')
+            self.assertContains(response,'Free access · Updated 29 November 2026')
             self.assertContains(response,'drafts remain private')
             self.assertNotContains(response,'Current accounts belong to authorized adult staff/testers')
             self.assertNotContains(response,'ronik18@gmail.com')

@@ -54,7 +54,7 @@ class FirstBookJourneyTests(TestCase):
         self.assertEqual(preview.status_code,200)
         self.assertIn(paragraph.text,preview.content.decode())
         self.assertNotIn(unit.paragraphs.order_by('ordinal').last().text,preview.content.decode())
-        self.assertStatus(self.send('/api/v1/auth/register',{'email':'journey@example.test','password':'Journey-Original-Passphrase-47','password_purpose_consent':True,'password_purpose_version':'password-account-v1','display_name':'Local journey','locale':'bn','return_path':f'/bn/read/{EN}/{unit.id}/'}),202)
+        self.assertStatus(self.send('/api/v1/auth/register',{'email':'journey@example.test','password':'Journey-Original-Passphrase-47','password_purpose_consent':True,'password_purpose_version':'password-account-v1','account_capacity':'adult','account_notice_version':'india-account-v1','account_terms_consent':True,'display_name':'Local journey','locale':'bn','return_path':f'/bn/read/{EN}/{unit.id}/'}),202)
         call_command('run_maintenance',stdout=io.StringIO())
         messages=list((Path(self.directory.name)/'mail').glob('*'))
         self.assertEqual(len(messages),1,'Verification must reach the configured local outbox')

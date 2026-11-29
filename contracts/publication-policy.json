@@ -5,10 +5,7 @@
     "IN",
     "US",
     "GB",
-    "BR",
     "SG",
-    "MY",
-    "ID",
     "PH",
     "TH"
   ],
@@ -40,6 +37,7 @@
     "BD",
     "BH",
     "BN",
+    "BR",
     "BT",
     "CA",
     "CY",
@@ -48,6 +46,7 @@
     "FR",
     "GE",
     "HK",
+    "ID",
     "IL",
     "IQ",
     "JO",
@@ -61,6 +60,7 @@
     "MM",
     "MO",
     "MV",
+    "MY",
     "NL",
     "NP",
     "NZ",
@@ -74,5 +74,9 @@
     "UZ",
     "YE"
   ],
-  "owner_amendment_2026_11_22": "Owner explicitly limited active publication to the nine launch territories; the other 38 previously whitelisted regions are deferred (not cleared, not out of scope) and need their own owner decision to return."
+  "owner_amendment_2026_11_22": "Owner explicitly limited active publication to the nine launch territories; the other 38 previously whitelisted regions are deferred (not cleared, not out of scope) and need their own owner decision to return.",
+  "owner_amendment_2026_11_29": {
+    "decision_as_relayed": "Unblocking Brazil, Malaysia and Indonesia must not involve extra cost, complexity or outside communication. Being adult-only does not clear their blockers: Brazil needs a legal representative, Indonesia needs a PSE registration, and Malaysia has the religious-publication question. So the owner chose to drop BR, MY and ID for now.",
+    "effect": "Active publication and service whitelist is the six territories IN, US, GB, SG, PH, TH. BR, MY and ID are deferred (not cleared, not out of scope) and need their own owner decision to return; visitors there get the existing region-unavailable response."
+  }
 }

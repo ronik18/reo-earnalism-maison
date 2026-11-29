@@ -31,7 +31,8 @@ COVER = f"library/intake/{SLUG}/cover_provenance.json"
 EN_CLEARANCE = "docs/evidence/publication-clearance-kshudhita-pashan-en-draft.json"
 EN_COVER = "library/intake/kshudhita-pashan-en/cover_provenance.json"
 # Queries of one ordinary (no anchor map) Reader publish through transition_revision with prepared validation.
-ORDINARY_PUBLISH_QUERIES = 69
+# 63 with six active regions (was 69 with nine; BR, MY and ID deferred 29 Nov 2026): the publish checks each region.
+ORDINARY_PUBLISH_QUERIES = 63
 # Queries of a reader position save and a note create on the live revision (hot path), unchanged by round 6.
 READER_SET_PROGRESS_QUERIES = 14
 READER_CREATE_ANNOTATION_QUERIES = 13
@@ -86,7 +87,8 @@ class CorrectedPacketTests(SimpleTestCase):
         self.assertIs(draft["approval"]["approved"], False)
         self.assertIsNone(draft["approval"]["approved_by"])
         self.assertNotIn("cover_attached", draft["approval"])
-        self.assertEqual(set(draft["territories"]), set(settings.MAISON_PUBLICATION_TERRITORIES))
+        # The draft may predate the 29 Nov 2026 deferral of BR, MY and ID; it must cover every active region.
+        self.assertLessEqual(set(settings.MAISON_PUBLICATION_TERRITORIES), set(draft["territories"]))
         self.assertEqual((draft["formats"], draft["actions"], draft["downloads"]), (["reader"], ["read", "preview"], False))
         book = draft["books"][SLUG]
         self.assertEqual((book["source_sha256"], book["source_bytes"]), (sha, len(self.corrected)))
