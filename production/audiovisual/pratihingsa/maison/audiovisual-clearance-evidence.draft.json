@@ -1,0 +1,72 @@
+{
+  "audio_sha256": [
+    "f7a0baeab053240349bdf46645fc2b36b945f0937cb455ac1063cf94094a629a"
+  ],
+  "cover_provenance": null,
+  "dry_narration": true,
+  "edition_id": "89d6ff7e-42c5-491c-8c05-0a08bc8827d6",
+  "edition_slug": "pratihingsa",
+  "formats": [
+    "reader",
+    "audio"
+  ],
+  "generators": [
+    {
+      "job_ids": [
+        "narration-6bbdcca8-c1of2",
+        "narration-6bbdcca8-c2of2",
+        "narration-6bbdcca8-c1of2-u1",
+        "narration-6bbdcca8-c1of2-u2",
+        "narration-6bbdcca8-c1of2-u2",
+        "narration-6bbdcca8-c1of2-u2",
+        "narration-6bbdcca8-c1of2-u2",
+        "narration-6bbdcca8-c1of2-u2",
+        "narration-6bbdcca8-c1of2-u2",
+        "narration-6bbdcca8-c1of2-u2",
+        "narration-6bbdcca8-c1of2-u2",
+        "narration-6bbdcca8-c1of2-u2"
+      ],
+      "licence": "Apache-2.0",
+      "model": "ai4bharat/indic-parler-tts",
+      "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca",
+      "voice": "bn_arnav::story"
+    }
+  ],
+  "music": null,
+  "narration_only_release": {
+    "approval_file": "maison/narration-only-approval.json",
+    "approval_sha256": "6ec6ceeb316771bbe979b2f06d717fd535c8783c1a386f63b8e02b8214ded02d",
+    "decision": "Go with second",
+    "films_required": false,
+    "jobs": [
+      {
+        "job_id": "narration-6bbdcca8",
+        "score": 83.3,
+        "takes_set_sha256": "f0d20816f747602cea4a61eb35fed1bbfa02934c297c526c456018566bfba9cd"
+      }
+    ],
+    "score_bed": null
+  },
+  "owner_approval": null,
+  "owner_approval_required": {
+    "at": "<ISO 8601 time>",
+    "by": "<who approved>"
+  },
+  "owner_must_complete": [
+    "territories",
+    "term_per_territory",
+    "text_source_licence",
+    "cover_provenance",
+    "status",
+    "owner_approval"
+  ],
+  "schema": "earnalism.audiovisual-clearance-evidence.v1",
+  "source_content_sha256": "e7c0f578453084a06b6f8be50130dcf83b25a049d7cc94c537e10dbde4738079",
+  "source_revision_id": "af7bf8f4-80cc-4e65-92b1-0ee27bed40c2",
+  "status": "DRAFT_NOT_APPROVED: complete territories, term per territory, text-source licence and cover provenance, then obtain the owner's approval; this CLI never marks clearance",
+  "term_per_territory": {},
+  "territories": [],
+  "territories_note": "must equal the active whitelist (contracts/publication-policy.json / MAISON_PUBLICATION_TERRITORIES)",
+  "text_source_licence": null,
+  "timing_json_sha256": "e55a733a35c606a66a069f14552474654e29ff76cd963e26c502d609b7330416"
+}

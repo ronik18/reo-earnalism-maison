@@ -14952,6 +14952,31 @@
       },
       "path": "narration/narration-6bbdcca8-c1of2-u2/f01s033-006.wav",
       "sha256": "794b3a6b2d6bb563948b8a414b9fb7ec4ec8cb0c636afc768a4e8024c2226ec6"
+    },
+    {
+      "bytes": 1980,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "f7a0baeab053240349bdf46645fc2b36b945f0937cb455ac1063cf94094a629a"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/pratihingsa/maison/bundle"
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "242a2b4c3da5fc52fee6e5b023bc5493fae093546d153da65ee930ec89b93aaf"
+    },
+    {
+      "bytes": 2446,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "f7a0baeab053240349bdf46645fc2b36b945f0937cb455ac1063cf94094a629a"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/pratihingsa/maison/bundle",
+        "narration_only": true
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "9b5f0567b52f0c62df095bd97311367445b455e0732ad7d24177f6d4b4327a34"
     }
   ],
   "created_at": "2026-11-26T03:54:13.232687+00:00",
@@ -16356,6 +16381,49 @@
       },
       "result": "scored",
       "stage": "quality"
+    },
+    {
+      "at": "2026-11-29T20:10:26.075517+00:00",
+      "detail": {
+        "audio_sha256": [
+          "f7a0baeab053240349bdf46645fc2b36b945f0937cb455ac1063cf94094a629a"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/pratihingsa/maison/bundle",
+        "qc_accepted": [],
+        "quality": {
+          "narration-6bbdcca8": {
+            "accepted": false,
+            "score": 83.3,
+            "takes_set_sha256": "f0d20816f747602cea4a61eb35fed1bbfa02934c297c526c456018566bfba9cd"
+          }
+        },
+        "suspect_truncated": [],
+        "timing_json_sha256": "e55a733a35c606a66a069f14552474654e29ff76cd963e26c502d609b7330416"
+      },
+      "result": "drafted",
+      "stage": "bundle_audio"
+    },
+    {
+      "at": "2026-11-29T20:10:26.113512+00:00",
+      "detail": {
+        "approval_sha256": "6ec6ceeb316771bbe979b2f06d717fd535c8783c1a386f63b8e02b8214ded02d",
+        "audio_sha256": [
+          "f7a0baeab053240349bdf46645fc2b36b945f0937cb455ac1063cf94094a629a"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/pratihingsa/maison/bundle",
+        "jobs": [
+          {
+            "job_id": "narration-6bbdcca8",
+            "score": 83.3,
+            "takes_set_sha256": "f0d20816f747602cea4a61eb35fed1bbfa02934c297c526c456018566bfba9cd"
+          }
+        ],
+        "qc_accepted": [],
+        "suspect_truncated": [],
+        "timing_json_sha256": "e55a733a35c606a66a069f14552474654e29ff76cd963e26c502d609b7330416"
+      },
+      "result": "narration_only",
+      "stage": "bundle_audio"
     }
   ],
   "ledger": "../allowance-ledger.json",
