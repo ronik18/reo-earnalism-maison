@@ -73,15 +73,21 @@ def load_units(packet) -> list:
 
 
 def _audiences(path) -> dict:
-    if not path or not Path(path).is_file():
-        return {}
+    if not path:
+        return {}  # no audience data given: every title is "unrated"
+    if not Path(path).is_file():
+        raise FileNotFoundError(f"candidates file not found: {path}")
     return {c["slug"]: c.get("audience") for c in _json(path).get("candidates", []) if c.get("slug")}
 
 
 def title_urls(site: str, sitemap_xml: str) -> list:
     origin = urlsplit(site)
     ids = []
-    for el in ElementTree.fromstring(sitemap_xml).iter():
+    try:
+        root = ElementTree.fromstring(sitemap_xml)
+    except ElementTree.ParseError as e:
+        raise ValueError(f"sitemap is not valid XML: {e}") from e
+    for el in root.iter():
         if el.tag.rsplit("}", 1)[-1] != "loc" or not el.text:
             continue
         u = urlsplit(el.text.strip())
@@ -132,11 +138,21 @@ def make_fetch(site: str):
     """GET only URLs on the site's own origin."""
     origin = urlsplit(site)
 
-    def fetch(url: str) -> str:
+    def check(url: str):
         u = urlsplit(url)
         if (u.scheme, u.netloc) != (origin.scheme, origin.netloc):
             raise ValueError(f"refusing to fetch off-origin URL {url}")
+
+    class SameOrigin(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            check(newurl)  # a redirect must stay on the site's origin
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+    opener = urllib.request.build_opener(SameOrigin)
+
+    def fetch(url: str) -> str:
+        check(url)
         req = urllib.request.Request(url, headers={"User-Agent": "earnalism-social-kit/1"})
-        with urllib.request.urlopen(req, timeout=20) as r:
+        with opener.open(req, timeout=20) as r:
             return r.read().decode("utf-8")
     return fetch

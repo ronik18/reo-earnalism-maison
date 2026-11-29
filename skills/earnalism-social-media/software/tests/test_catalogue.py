@@ -64,6 +64,72 @@ class CatalogueTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             catalogue.make_fetch(SITE)("https://evil.example.com/x")
 
+    def test_family_and_children_audience_come_from_candidates(self):
+        import json, tempfile
+        cand = Path(tempfile.mkdtemp()) / "c.json"
+        cand.write_text(json.dumps({"candidates": [{"slug": "bicharak", "audience": "family"},
+                                                   {"slug": "the-selfish-giant-en", "audience": "children-family"}]}))
+        by = {t["slug"]: t for t in catalogue.build(SITE, FX / "intake", fetch, cand)["titles"]}
+        self.assertEqual(by["bicharak"]["audience"], "family")
+        self.assertEqual(by["the-selfish-giant-en"]["audience"], "children-family")
+
+    def test_missing_explicit_candidates_path_raises_but_none_is_unrated(self):
+        with self.assertRaises(FileNotFoundError):
+            catalogue.build(SITE, FX / "intake", fetch, FX / "nope.json")
+        doc = catalogue.build(SITE, FX / "intake", fetch, None)
+        self.assertTrue(all(t["audience"] == "unrated" for t in doc["titles"]))
+
+    def test_malformed_sitemap_is_a_value_error(self):
+        with self.assertRaises(ValueError):
+            catalogue.build(SITE, FX / "intake", lambda u: "<urlset", None)
+
+    def test_cli_default_candidates_and_exit_codes(self):
+        import io, json, shutil, tempfile
+        from contextlib import redirect_stdout, redirect_stderr
+        from unittest import mock
+        from esm import cli
+        intake = Path(tempfile.mkdtemp()) / "intake"
+        shutil.copytree(FX / "intake", intake)
+        shutil.copy(FX / "candidates.json", intake / "candidates-20261124.json")
+        out = Path(tempfile.mkdtemp()) / "c.json"
+        with mock.patch.object(catalogue, "make_fetch", lambda site: fetch), redirect_stdout(io.StringIO()), \
+                redirect_stderr(io.StringIO()):
+            code = cli.main(["catalogue", "--intake", str(intake), "--out", str(out), "--allow-unmatched"])
+            self.assertEqual(code, 0)
+            by = {t["slug"]: t for t in json.loads(out.read_text())["titles"]}
+            self.assertEqual(by["kshudhita-pashan-en"]["audience"], "teen-adult")
+            self.assertEqual(cli.main(["catalogue", "--intake", str(intake), "--out", str(out),
+                                       "--candidates", str(intake / "missing.json")]), 2)
+            self.assertEqual(cli.main(["catalogue", "--intake", str(intake), "--out", str(out)]), 2)  # unmatched
+
+    def test_redirect_off_origin_is_refused(self):
+        import threading
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+
+        class H(BaseHTTPRequestHandler):
+            def do_GET(self):
+                if self.path == "/ok":
+                    self.send_response(200)
+                    self.end_headers()
+                    self.wfile.write(b"fine")
+                else:  # same server, different host name = different origin
+                    self.send_response(302)
+                    self.send_header("Location", f"http://localhost:{self.server.server_port}/ok")
+                    self.end_headers()
+
+            def log_message(self, *a):
+                pass
+        srv = HTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            f = catalogue.make_fetch(f"http://127.0.0.1:{srv.server_port}")
+            self.assertEqual(f(f"http://127.0.0.1:{srv.server_port}/ok"), "fine")
+            with self.assertRaises(ValueError):
+                f(f"http://127.0.0.1:{srv.server_port}/go")
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()

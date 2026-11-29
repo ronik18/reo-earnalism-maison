@@ -6,10 +6,17 @@ from pathlib import Path
 
 from . import catalogue, week
 
+DEFAULT_CANDIDATES = "candidates-20261124.json"
+
 
 def cmd_catalogue(args) -> int:
     fetch = catalogue.make_fetch(args.site)
-    doc = catalogue.build(args.site, args.intake, fetch, args.candidates)
+    candidates = args.candidates
+    if candidates is None:
+        default = Path(args.intake) / DEFAULT_CANDIDATES
+        candidates = str(default) if default.is_file() else None
+    print(f"audience from: {candidates or 'nothing (every title unrated)'}")
+    doc = catalogue.build(args.site, args.intake, fetch, candidates)
     Path(args.out).write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(doc['titles'])} titles matched, {len(doc['unmatched'])} unmatched -> {args.out}")
     for u in doc["unmatched"]:
@@ -43,7 +50,7 @@ def parser() -> argparse.ArgumentParser:
     c = sub.add_parser("catalogue")
     c.add_argument("--site", default="https://theearnalism.com")
     c.add_argument("--intake", required=True)
-    c.add_argument("--candidates")
+    c.add_argument("--candidates", help=f"audience ratings; default <intake>/{DEFAULT_CANDIDATES} if present")
     c.add_argument("--out", default="catalogue.json")
     c.add_argument("--allow-unmatched", action="store_true")
     c.set_defaults(fn=cmd_catalogue)
@@ -64,7 +71,7 @@ def main(argv=None) -> int:
     args = parser().parse_args(argv)
     try:
         return args.fn(args)
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError) as e:  # includes bad XML and non-UTF-8 pages (raised as ValueError)
         print(f"refused: {e}", file=sys.stderr)
         return 2
 

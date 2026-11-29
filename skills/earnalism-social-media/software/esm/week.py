@@ -1,4 +1,8 @@
-"""Weekly batch of draft posts: rotation, exact quotes, tagged links, quote cards, plan.md."""
+"""Weekly batch of draft posts: rotation, exact quotes, tagged links, quote cards, plan.md.
+
+Threads note: eav.social.SOURCES has no "threads" (adding one is a Backend-lane change), so Threads
+links carry utm_source=instagram and are told apart by utm_content "threads-<kind>-<nn>".
+"""
 import copy as _copy
 import json
 import re
@@ -8,7 +12,7 @@ from pathlib import Path
 
 from eav.social import campaign_url, quote_card, verify_quote
 
-from . import FONTS, catalogue, copy
+from . import FONTS, catalogue as packets, copy
 
 SCHEMA = "earnalism.social_week.v1"
 WEEK = re.compile(r"^(\d{4})-W(\d{2})$")
@@ -78,7 +82,7 @@ def quote_candidates(units: list, limit: int = 3, adult: bool = False) -> list:
     return chosen
 
 
-def _choose(catalogue_doc, week, ledger, per_week, titles):
+def _choose(catalogue_doc, ledger, per_week, titles):
     by_slug = {t["slug"]: t for t in catalogue_doc["titles"]}
     if titles:
         missing = [s for s in titles if s not in by_slug]
@@ -94,12 +98,13 @@ def build(catalogue, week, ledger, out_dir, *, per_week=3, site=None, render_car
     days = week_days(week)
     ledger = _copy.deepcopy(ledger) if ledger else {}
     ledger.setdefault("featured", {})
-    chosen = _choose(catalogue, week, ledger, per_week, titles)
+    chosen = _choose(catalogue, ledger, per_week, titles)
     if not chosen:
         raise ValueError("the catalogue has no titles to feature")
     site = site or catalogue["site"]
+    campaign_url(site, "0" * 8 + "-0000-0000-0000-" + "0" * 12, "check", "x", "check")  # validates site early
     out = Path(out_dir)
-    quotes = {t["slug"]: quote_candidates(catalogue_load(t), adult=t["audience"] in ADULT) for t in chosen}
+    quotes = {t["slug"]: quote_candidates(packets.load_units(t["packet"]), adult=t["audience"] in ADULT) for t in chosen}
 
     slots = sorted((d, PLATFORMS.index(p), p) for p in PLATFORMS for d in DAYS[p])
     posts, cards = [], {}
@@ -109,7 +114,6 @@ def build(catalogue, week, ledger, out_dir, *, per_week=3, site=None, render_car
         qi = (d // len(chosen)) % len(qs) if qs else None
         kind = "quote" if qs and (platform == "instagram" or d % 2 == 0) else "intro"
         tags = copy.hashtags(t)
-        link = text = reply = None
         quote = qs[qi] if kind == "quote" else None
         pid = f"{week}-{n:02d}"
         content = f"{'threads-' if platform == 'threads' else ''}{kind}-{n:02d}"
@@ -139,10 +143,6 @@ def build(catalogue, week, ledger, out_dir, *, per_week=3, site=None, render_car
     for t in chosen:
         ledger["featured"][t["slug"]] = week
     return ledger
-
-
-def catalogue_load(t: dict) -> list:
-    return catalogue.load_units(t["packet"])
 
 
 def plan_md(doc: dict, chosen: list) -> str:
