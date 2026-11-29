@@ -14,6 +14,7 @@ class RefundConfirmationMaintenanceTests(TestCase):
     setUp=fixtures.RefundWorkerTests.setUp
     order=fixtures.RefundWorkerTests.order
     facts=fixtures.RefundWorkerTests.facts
+    razorpay_order=fixtures.RefundWorkerTests.razorpay_order
     approved=fixtures.RefundWorkerTests.approved
     response=fixtures.RefundWorkerTests.response
     def maintain(self):call_command('run_maintenance',batch_size=1,max_seconds=20,stdout=io.StringIO())

@@ -8,7 +8,7 @@ Reserve means the job's forecast goes on the ledger when `job` builds it, before
 
 **Modal instead of Colab** (any `stills`, `film_clips`, `music`, `narration`, `retouch` or `edit` step below; owner
 approval 29 Nov 2026, approved US$100; capped at US$42.50, Modal's Starter limit (`modal_month_cap_usd` in rates.json)): build with `job <kind> ... --via modal` (same CU reservation; prints the dollar
-forecast), then `python3 -m eav.cli modal-run <job_id> --root R --rates rates.json` with `EAV_MODAL_URL` and
+forecast), then `python3 -m eav.cli modal-https-run <job_id> --root R --rates rates.json` with `EAV_MODAL_URL` and
 `EAV_MODAL_KEY` set. It refuses when the month's recorded Modal spend plus the job's dollar forecast would exceed
 the cap in rates.json, US$42.50 (`modal_month_cap_usd`; a rates.json without it refuses) (the latest bill recorded with `modal-reconcile --usd <US$> --month YYYY-MM` plus the estimates of jobs settled after it and every open job's forecast), submits
 once, polls, imports, and settles the CU at the run's hours with a US$ estimate (container clock + overhead + 1.25

@@ -1,0 +1,22 @@
+{
+  "id": "F202",
+  "title": "Server-rendered learning pages serve member-protected lesson text and interview model answers and rubrics to signed-out visitors when free access is off",
+  "outcome": "unresolved",
+  "verification": "No independent check could be started: this stage session has no tool that launches the independent verifier agent. The claim rests on the stage's own recorded trace only.",
+  "question": "With MAISON_FREE_ACCESS off, are free learning tracks' lesson text and interview model answers and rubrics meant to be public to signed-out visitors? If yes, this is intended and the screen contract (S16-S18) and the API's sign-in requirement are stricter than intended. If no, the server-rendered question, lesson and track routes need the member guard.",
+  "severity": "LOW",
+  "cwe_id": "CWE-862",
+  "file": "web/views.py",
+  "line": 938,
+  "symbol": "question",
+  "snippet": "    question = interview_question(request.user, track_id, question_id)",
+  "impact": "A signed-out visitor reads, for every free-access track, the interview model answers and rubrics and the body text of lessons that need no unit and no earlier lesson; nothing beyond that content is gained.",
+  "description": "The question, lesson and track page views (web/views.py:933-939, 764-771, 581-589) carry no member_required, and the learning services gate free tracks only while free access is on (learning/services.py:15-19), while the API views for the same data require a verified member (learning/views.py:14, 19, 35; core/api.py:100-103) and contracts/screen-contract-matrix.csv S16-S18 list lesson text, model answers and rubrics as member-protected. Django dispatch and template rendering are recalled, not read.",
+  "exploit_scenario": "A visitor with no account requests /en/interview/sde/<track_id>/questions/<question_id>/ for a free SDE track and the page shows the model answer and rubric; /en/lessons/<lesson_id>/ shows the lesson text. No flaw beyond this disclosure is claimed.",
+  "preconditions": [
+    "MAISON_FREE_ACCESS unset or false (the settings default; 0 changes from the program default)",
+    "A published learning track with access 'free'",
+    "No login"
+  ],
+  "recommendation": "Add the member (and verified-email) guard to the server-rendered question and lesson routes and to the question list on the track page, or withhold model_answer, rubric and lesson body from signed-out users in the learning services. Signed-out visitors would then see the track outline only, as the API already does. This stage writes no patch."
+}

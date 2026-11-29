@@ -152,6 +152,8 @@ class MaisonSocialAccountAdapter(DefaultSocialAccountAdapter):
             if sociallogin.is_existing and sociallogin.user.pk!=request.user.pk:
                 raise ImmediateHttpResponse(oauth_problem(DomainError('identity_already_linked','This Google identity cannot be linked.',409),request))
             return
+        # An existing account for this email is told to sign in and link Google first, in every
+        # launch mode; it is never auto-linked and never sent to account creation.
         if not sociallogin.is_existing and (User.objects.filter(email=email).exists() or EmailAddress.objects.filter(email__iexact=email).exists()):
             raise ImmediateHttpResponse(oauth_problem(DomainError('identity_link_required','Sign in to your existing account, then explicitly link Google in Settings.',409),request))
         from .enrollment import adult_declaration

@@ -1,0 +1,32 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 1305,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/pratihingsa/narration-6bbdcca8-c1of2-u2",
+  "generation": {
+    "temperature": 0.91
+  },
+  "inputs_sha256": "a130a001890f87358ac95878fc078fe7db7ec133d5ffb786661673c9277b9366",
+  "job_id": "narration-6bbdcca8-c1of2-u2",
+  "kind": "narration",
+  "model": {
+    "repo": "ai4bharat/indic-parler-tts",
+    "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+  },
+  "notebook_sha256": "79076f2fc1bf71de187b99da4ca4d4bb38c933b68f05e5bc30c0d6fd48468027",
+  "redo": {
+    "source_job_id": "narration-6bbdcca8-c1of2",
+    "unit_keys": [
+      "f01s002-004",
+      "f01s003-004",
+      "f01s011-003",
+      "f01s014-006",
+      "f01s018-002",
+      "f01s020-003",
+      "f01s029-005",
+      "f01s033-005",
+      "f01s033-006"
+    ]
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "pratihingsa"
+}

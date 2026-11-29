@@ -121,7 +121,7 @@ class ColabJobTests(unittest.TestCase):
 
     def test_default_narration_job_json_has_no_style_fields(self):
         job = self.job_json(self.narration())
-        self.assertEqual(sorted(job), ["generation", "job_id", "kind", "model", "schema", "title", "units"])
+        self.assertEqual(sorted(job), ["batch", "generation", "job_id", "kind", "model", "schema", "title", "units"])
 
     def test_expressive_narration_groups_directs_and_records_the_style(self):
         style = {"group": True, "pauses": True, "direct": True}
@@ -500,6 +500,44 @@ class ColabJobTests(unittest.TestCase):
         self.assertTrue(Path(r["inputs_zip"]).is_file())
         self.assertTrue(Path(r["notebook"]).is_file())
 
+    # --- M1: deferred minors ----------------------------------------------------------------
+    def test_a_failed_record_write_after_the_bundle_leaves_no_orphan(self):
+        """A3 M2: the bundle is written but recording its artifact fails: the folder is removed,
+        the reservation settled at 0 and the record keeps no artifact."""
+        before = list(self.record.data["artifacts"])
+        with patch.object(Record, "_save", side_effect=OSError("record disk full")):
+            with self.assertRaises(OSError):
+                self.narration(job_id="job-rec")
+        self.assertEqual(self.record.data["artifacts"], before)
+        self.assertEqual(json.loads(self.record.path.read_text())["artifacts"], before)
+        self.assertFalse((self.out / "job-rec").exists())
+        entry = [e for e in json.loads(self.ledger.path.read_text()) if e["job_id"] == "job-rec"][0]
+        self.assertEqual((entry["state"], entry["units"]), ("settled", 0))
+
+    def test_reel_art_dir_may_list_the_chunk_folders_of_chunked_stills(self):
+        """A3 M1: a batch whose keyframes sit in two stills chunk folders is built from both, each
+        image from the one folder that holds it; an image in none or in two is refused."""
+        c1, c2 = self.root / "stills-c1of2", self.root / "stills-c2of2"
+        c1.mkdir()
+        c2.mkdir()
+        (c1 / "shot-01.png").write_bytes(b"first-chunk")
+        (c2 / "shot-02.png").write_bytes(b"second-chunk")
+        spec = {"art_dir": [str(c1), str(c2)], "prior_attempt_evidence": {"scope": "test only"},
+                "shots": [{"id": f"shot-{i:02d}", "image": f"shot-{i:02d}.png", "seed": i,
+                           "prompt": "Notice the bird, lean gently and smile softly."}
+                          for i in (1, 2)]}
+        r = self.build("reel_clips", spec)
+        with zipfile.ZipFile(r["inputs_zip"]) as z:
+            self.assertEqual(z.read("inputs/shot-01.png"), b"first-chunk")
+            self.assertEqual(z.read("inputs/shot-02.png"), b"second-chunk")
+        (c1 / "shot-02.png").write_bytes(b"duplicate")
+        with self.assertRaisesRegex(ValueError, "in 2 of the art_dir folders"):
+            self.build("reel_clips", {**spec, "shots": spec["shots"][1:]})
+        with self.assertRaisesRegex(ValueError, "in 0 of the art_dir folders"):
+            self.build("reel_clips", {**spec, "shots": [{**spec["shots"][0], "image": "none.png"}]})
+        with self.assertRaisesRegex(ValueError, "folder or a list of folders"):
+            self.build("reel_clips", {**spec, "art_dir": []})
+
 
 class _Response:
     def __init__(self, status, body=b""):
@@ -535,15 +573,32 @@ class ExchangeNotebookTests(unittest.TestCase):
         r = self.build(kind, dict(self.kinds())[kind])
         cells = self.cells(r)
         config = next(c for c in cells if "DRIVE_JOB_DIR =" in c)
-        verify = next(c for c in cells if "INPUT_ZIP_SHA256:" in c or "!= INPUT_ZIP_SHA256" in c)
+        verify = next(c for c in cells if 'INPUT_ZIP = OUT_DIR / "inputs.zip"' in c)
         manifest = next(c for c in cells if "manifest.json" in c and "write_text" in c)
         drive_dir = self.root / "drive" / r["job_id"]
         drive_dir.mkdir(parents=True)
         g = {"RUN": True}
         exec(config, g)
         g["DRIVE_JOB_DIR"] = str(drive_dir)
-        g["JOB_STARTED"] = __import__("time").time()
+        self._clock(cells, g)
         return r, verify, manifest, drive_dir, g
+
+    @staticmethod
+    def _clock(cells, g):
+        """Run the notebook's clock cell (main's resumable sessions: attach_session, note_session, _rows) with a
+        stopped heartbeat and a stub runtime, as the notebook runs it before the verify cell."""
+        import sys
+        import threading
+        import types
+        clock = next(c for c in cells if "def may_start" in c)
+        colab = types.ModuleType("google.colab")
+        colab.runtime = types.SimpleNamespace(unassign=lambda: None)
+        stop = threading.Event()
+        stop.set()
+        g["HEARTBEAT_STOP"] = stop
+        with patch.dict(sys.modules, {"google": types.ModuleType("google"), "google.colab": colab}):
+            exec(clock, g)
+        g["STOP_GUARD"].cancel()
 
     def exchange(self, drive_dir, r, hours=6, url="https://acc.r2.cloudflarestorage.com/b/in?sig"):
         raw = Path(r["inputs_zip"]).read_bytes()
@@ -1750,6 +1805,9 @@ class SfxCellTests(unittest.TestCase):
                 patch.object(subprocess, "run", return_value=fake):
             g = {"RUN": True, "OUT_DIR": out, "INCOMPLETE": False, "JOB_STARTED": 0.0, "DEADLINE_SECONDS": 100,
                  "JOB_ID": "sfx-x", "TITLE": "t", "KIND": "sfx", "INPUT_ZIP_SHA256": "0", "PACKAGES": []}
+            del g["JOB_STARTED"]
+            ExchangeNotebookTests._clock(cells, g)
+            g["JOB_STARTED"] = 0.0
             exec(wav, g)
             exec(manifest, g)
         return json.loads((out / "manifest.json").read_text()), g

@@ -41,6 +41,7 @@ from django.test import SimpleTestCase, override_settings
 from django.utils import timezone
 
 from billing.models import Entitlement
+from billing.testing import paid_order
 from library import storage
 from library.models import Asset, Edition, Revision, Rights, Unit, Work
 from reader.models import Progress
@@ -138,7 +139,7 @@ class FilmPlaybackBrowserTests(StaticLiveServerTestCase):
         self.edition.live_revision = self.revision
         self.edition.save()
         Entitlement.objects.create(grant_key='synthetic-film-browser-' + key, user=self.user, edition=self.edition,
-                                   formats=['video'], source='one_time_order', scope='edition',
+                                   formats=['video'], source='one_time_order', scope='edition', order=paid_order(self.user),
                                    valid_from=now - timedelta(seconds=1), valid_until=now + timedelta(hours=1))
 
     def store(self, kind, suffix, raw, content_type, **fields):

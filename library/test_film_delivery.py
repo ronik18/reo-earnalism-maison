@@ -11,6 +11,7 @@ from django.utils import timezone
 
 from accounts.models import Device
 from billing.models import Entitlement
+from billing.testing import paid_order
 from core.api import DomainError
 from . import services as svc
 from .models import Asset, Edition, Revision, Rights, Unit, Work
@@ -65,7 +66,7 @@ class FilmDeliveryTests(TestCase):
     def entitle(self):
         now = timezone.now()
         Entitlement.objects.create(grant_key='synthetic-film-' + uuid.uuid4().hex, user=self.user, edition=self.edition,
-                                   formats=['video'], source='one_time_order', scope='edition',
+                                   formats=['video'], source='one_time_order', scope='edition', order=paid_order(self.user),
                                    valid_from=now - timedelta(seconds=1), valid_until=now + timedelta(hours=1))
 
     def request(self, asset, **extra):

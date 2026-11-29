@@ -41,8 +41,23 @@ class ModalCapDocsTests(unittest.TestCase):
                 self.assertNotIn(old, text, f"{rel}: {old}")
 
     def test_no_module_level_cap_constant_in_the_code(self):
+        """The HTTPS route's month cap is modal_month_cap_usd of rates.json, never a code default: no code
+        that reads it names a module-level cap. MODAL_MONTH_CAP_USD is the workflow route's own $30 cap
+        (`modal-run`, budget.check_modal_month and the status line), merged from main on 29 Nov 2026."""
+        import ast
+        self.assertNotIn("MODAL_MONTH_CAP_USD",
+                         (CANONICAL / "software" / "eav" / "modal_route.py").read_text(encoding="utf-8"))
+        users = {}
         for p in (CANONICAL / "software" / "eav").glob("*.py"):
-            self.assertNotIn("MODAL_MONTH_CAP_USD", p.read_text(encoding="utf-8"), p.name)
+            src = p.read_text(encoding="utf-8")
+            for node in ast.walk(ast.parse(src)):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    body = ast.get_source_segment(src, node) or ""
+                    if "modal_month_cap" in body.replace("MODAL_MONTH_CAP_USD", ""):
+                        self.assertNotIn("MODAL_MONTH_CAP_USD", body, f"{p.name}:{node.name}")
+                    elif "MODAL_MONTH_CAP_USD" in body:
+                        users.setdefault(p.name, set()).add(node.name)
+        self.assertEqual(users, {"budget.py": {"check_modal_month"}, "cli.py": {"cmd_status"}})
 
 
 class SkillFileTests(unittest.TestCase):
@@ -100,6 +115,18 @@ class SkillFileTests(unittest.TestCase):
         self.assertIn("exchange", self.text.lower())
         ignored = (REPO / ".gitignore").read_text(encoding="utf-8").splitlines()
         self.assertIn("production/**/exchange.json", ignored)
+
+    def test_english_voice_tables_mirrored(self):
+        # spec 2026-11-29 section 7: the English voices and expressive table, beside the Bengali ones
+        for name in ("voices.json", "voices-en.json", "expressive.json", "expressive-en.json"):
+            canon = CANONICAL / "references" / name
+            self.assertTrue(canon.is_file(), name)
+            self.assertEqual(canon.read_bytes(), (MIRROR / "references" / name).read_bytes(), name)
+        voice = (SKILL / "references" / "earnalism-voice.md").read_text(encoding="utf-8")
+        for phrase in ("references/voices-en.json", "references/expressive-en.json",
+                       "Thoma, Raghav, Kabir", "Mary, Tisha, Priya"):
+            self.assertIn(phrase, voice, phrase)
+        self.assertIn("references/voices-en.json", self.text)
 
     def test_pipeline_doc_points_to_entry_point(self):
         doc = (REPO / "docs" / "EARNALISM_AUDIOVISUAL_PIPELINE.md").read_text(encoding="utf-8")
@@ -194,8 +221,9 @@ class SkillFileTests(unittest.TestCase):
         self.assertIn("reviewer only (not enforced)", recipe)
         for gap in ("4 s minimum", "day/night match", "eye colour, mole, jewellery, sari border", "Layer grades"):
             self.assertIn(gap, recipe, gap)
-        self.assertNotIn("10 ms", recipe)
-        self.assertNotIn("10 ms", self._ref("earnalism-voice.md"))
+        # the passage crossfades are 40 ms, never the old 10 ms (main's room-tone beds keep their own 10 ms fades)
+        self.assertNotRegex(recipe, r"10 ms (equal-power )?crossfade")
+        self.assertNotRegex(self._ref("earnalism-voice.md"), r"10 ms (equal-power )?crossfade")
         self.assertIn("film_clips notebooks are inert", self.text)
         self.assertNotIn("Task 14", self._ref("free-stack.md"))
         self.assertRegex(self._ref("free-stack.md"), r"Whisper.*words_cell\.py\.txt.*--transcripts")

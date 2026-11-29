@@ -1,0 +1,16 @@
+{
+  "scan_id": "c9efabde-4010-4914-a049-bea8484c5487",
+  "started_at": "2026-11-28T19:06:26+00:00",
+  "revision": {
+    "versioned": true,
+    "commit": "2a765823a394b57cc52674f8bcd98faecde6cb1f",
+    "branch": "claude/security-analysis-20261128",
+    "dirty": false
+  },
+  "git_status": "",
+  "stages": [
+    "stage1-default-attack-surface-reduction",
+    "stage2-early-reachability-audit",
+    "stage3-config-interaction-audit"
+  ]
+}

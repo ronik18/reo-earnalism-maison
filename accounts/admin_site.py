@@ -29,7 +29,9 @@ class BoundPasswordChangeView(PasswordChangeView):
             user.devices.exclude(pk=current).filter(revoked_at=None).update(revoked_at=now,version=F('version')+1)
             from reader.models import DownloadLicense
             DownloadLicense.objects.filter(user=user,revoked_at=None).exclude(device_id=current).update(revoked_at=now)
-            return response
+        from .services import remember_known_client
+        remember_known_client(self.request,user)  # new epoch, this browser only (PR 84 I1)
+        return response
 
 
 class PasswordPurposeAdminSite(AdminSite):

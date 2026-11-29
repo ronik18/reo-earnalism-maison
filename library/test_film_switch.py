@@ -23,6 +23,7 @@ from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 
 from billing.models import Entitlement
+from billing.testing import paid_order
 from core.api import DomainError
 from . import services as svc
 from .film_timing import FilmTimingError, anchor_map_by_ordinal, film_timing_maps, read_film_timing
@@ -234,7 +235,7 @@ class FilmSwitchTests(TestCase):
         self.assertEqual(denied.exception.code, 'entitlement_required')
         now = timezone.now()
         Entitlement.objects.create(grant_key='film-switch-' + uuid.uuid4().hex, user=self.user, edition=self.edition,
-                                   formats=['video'], source='one_time_order', scope='edition',
+                                   formats=['video'], source='one_time_order', scope='edition', order=paid_order(self.user),
                                    valid_from=now - timedelta(seconds=1), valid_until=now + timedelta(hours=1))
         self.assertEqual(self.switch(self.reader(1), 'video')['outcome'], 'mapped')
 

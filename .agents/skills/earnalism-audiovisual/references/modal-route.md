@@ -1,7 +1,7 @@
 # Modal route (a built job runs and is collected with no Colab step)
 
 Owner approval, 29 November 2026 (`docs/PENDING_VALIDATIONS.md`): Modal serverless GPU, pay per second, approved **US$100**; capped at **US$42.50**, Modal's Starter limit (`modal_month_cap_usd` in rates.json), set as Modal's own
-workspace spending limit; Starter plan, no monthly fee. The cap is read from rates.json on every `job --via modal`, `modal-run`, `modal-status --rates` and `modal-reconcile --rates`; without a valid value (above 0, at most US$100) they refuse and nothing is submitted. Nothing else is
+workspace spending limit; Starter plan, no monthly fee. The cap is read from rates.json on every `job --via modal`, `modal-https-run`, `modal-status --rates` and `modal-reconcile --rates`; without a valid value (above 0, at most US$100) they refuse and nothing is submitted. Nothing else is
 newly authorized.
 
 Kinds: `narration`, `stills`, `music`, `retouch`, `edit`, `film_clips` (the notebook GPU kinds of the Colab
@@ -64,7 +64,7 @@ The job's own notebook is the code that runs, cell for cell, in one namespace, a
 each with the source "modal.com/pricing per third-party summaries Nov 2026; confirm on modal.com"; and two labelled
 conservative ESTIMATES: `memory_gib_hour` 0.012 (US$ per GiB-hour) and `start_overhead` 600 seconds (container start
 and image load, billed before the function's own clock). A missing or unsourced row stops `job --via modal` and
-`modal-run`; it is never defaulted.
+`modal-https-run`; it is never defaulted.
 
 Every Modal dollar figure this skill records is an **estimate (container clock + overhead + margin)**, never Modal's
 bill: (seconds + start overhead) / 3600 x (GPU rate + 4 cores x CPU rate + 48 GiB x memory rate) x **1.25**.
@@ -76,7 +76,7 @@ bill: (seconds + start overhead) / 3600 x (GPU rate + 4 cores x CPU rate + 48 Gi
   of that check, at `job` and at settle).
 - **Dollar forecast** = the estimate above over the watchdog seconds (the longer hard stop + 900 s) at the dearer GPU of
   the job (preferred or fallback).
-- **US$42.50 a month (`modal_month_cap_usd`).** Before submitting, `modal-run` records the forecast on the job's open ledger entry
+- **US$42.50 a month (`modal_month_cap_usd`).** Before submitting, `modal-https-run` records the forecast on the job's open ledger entry
   (`"modal": {"month", "usd_forecast", "gpu_function", "watchdog_seconds"}`) under a ledger lock, refused (exit 3,
   nothing submitted) when the month's recorded Modal spend plus the forecast would exceed the cap. Recorded spend =
   the owner's latest bill recorded with `modal-reconcile` **plus** the `usd_estimate` of every Modal job settled after
@@ -97,10 +97,10 @@ bill: (seconds + start overhead) / 3600 x (GPU rate + 4 cores x CPU rate + 48 Gi
 - **Reconcile.** `modal-reconcile --root R --usd <US$ Modal's usage page shows> --month YYYY-MM` records the real bill
   in `<ledger>.modal-bills.json` with its `recorded_at` (the latest figure counts; each one is kept in its history). Run it at least weekly
   and before any large job.
-- **Re-run guard.** `modal-run` refuses a job the ledger holds settled or `record.json` shows imported or collected
-  (`collected from Modal` included), before any request, naming the next fix id; only one `modal-run` per job at a
+- **Re-run guard.** `modal-https-run` refuses a job the ledger holds settled or `record.json` shows imported or collected
+  (`collected from Modal` included), before any request, naming the next fix id; only one `modal-https-run` per job at a
   time (an exclusive lock on `jobs/<job_id>/.modal-run.lock`); the endpoint's atomic claim refuses a second submit
-  (409); `exchange-stage` refuses a job submitted to Modal, and `modal-run` refuses a job whose inputs were uploaded
+  (409); `exchange-stage` refuses a job submitted to Modal, and `modal-https-run` refuses a job whose inputs were uploaded
   for the Colab exchange. "-r1 means a fix: the first attempt has no suffix" is checked at `job`, as on Colab.
 
 ## Operator (Claude) steps
@@ -110,19 +110,19 @@ cd skills/earnalism-audiovisual/software
 export EAV_MODAL_URL=https://<workspace>--earnalism-av-api.modal.run   # printed by the deploy workflow
 export EAV_MODAL_KEY=placeholder                                      # the egress proxy injects the real key
 python3 -m eav.cli job <kind> --root R --rates ../../../production/audiovisual/rates.json ... --via modal
-python3 -m eav.cli modal-run <job_id> --root R --rates ../../../production/audiovisual/rates.json
+python3 -m eav.cli modal-https-run <job_id> --root R --rates ../../../production/audiovisual/rates.json
 python3 -m eav.cli modal-status <job_id> --root R [--rates <rates.json>]
 python3 -m eav.cli modal-reconcile --root R --usd <US$ from Modal's usage page> --month YYYY-MM
 ```
 
-1. `modal-run` takes the job's lock, then checks, in order: not done (ledger and record), not on the Colab exchange,
+1. `modal-https-run` takes the job's lock, then checks, in order: not done (ledger and record), not on the Colab exchange,
    the endpoint and key variables, the open reservation (exit 4 naming the ledger it read), `inputs.zip` and the
    notebook against the build manifest, the watchdog against the function timeout, then the month cap (`modal_month_cap_usd`, US$42.50). It submits
    once and records `job/modal_submitted` (GPU function, dollar forecast, month, submit time, call id; never a URL or
    key).
 2. It polls every `--poll-seconds` (30) for `--wait-minutes` (default: the watchdog plus 15 minutes). Still
-   running then: it says so and exits 0; rerun `modal-run` to keep polling. It never resubmits on its own.
-3. After a lost reply (`confirmed: false`) the next `modal-run` asks Modal first. Any status, `claimed` included,
+   running then: it says so and exits 0; rerun `modal-https-run` to keep polling. It never resubmits on its own.
+3. After a lost reply (`confirmed: false`) the next `modal-https-run` asks Modal first. Any status, `claimed` included,
    confirms the submit and polling continues. A 404 stops: nothing is resubmitted. Resubmitting needs the operator's
    `--resubmit` **and** at least 15 minutes since the lost submit **and** a 404 again; the endpoint's claim still
    refuses a duplicate.
@@ -160,5 +160,5 @@ from submitting a job the month cannot afford.
    host (`*.modal.run`; the form saves it for the exact host).
 5. **Each week**, tell Claude the month-to-date figure on Modal's usage page, for `modal-reconcile`.
 
-After that, each job is `job ... --via modal` then `modal-run`: no Colab, no click. Nothing here deploys, creates a
+After that, each job is `job ... --via modal` then `modal-https-run`: no Colab, no click. Nothing here deploys, creates a
 Modal resource or spends from this environment; only the owner's workflow run deploys.

@@ -1,0 +1,7 @@
+{
+  "id": "F301",
+  "title": "Email-link sign-in enabled on the web service is silently discarded by a maintenance worker configured from the shipped blueprint",
+  "outcome": "unresolved",
+  "verification": "The independent check could not be started: this session offered no tool that launches the verifier agent, so no clean agent saw the claim. The claim rests on the stage's own trace from code: accounts/services.py:150-156 and :95-96 (web accepts and queues), accounts/email_delivery.py:49 (worker discards when its own MAISON_EMAIL_LINK is false), core/jobs.py:84 (job marked done), and deployment/maintenance.render.yaml:24-84, which sets no MAISON_EMAIL_LINK.",
+  "question": "Will the maintenance cron be created from deployment/maintenance.render.yaml as shipped, or will it share the web service's environment (for example through an environment group)? If it shares it, this split does not arise. If it is created from the blueprint, turning MAISON_EMAIL_LINK on for the web service alone leaves email-link sign-in silently broken."
+}

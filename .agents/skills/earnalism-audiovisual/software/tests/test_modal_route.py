@@ -369,7 +369,7 @@ class ModalCliTests(unittest.TestCase):
                 "outputs_sha256": hashlib.sha256(self.fake.tar).hexdigest(), "outputs_bytes": len(self.fake.tar)}
 
     def modal_run(self, *extra):
-        return run("modal-run", self.job_id, "--root", self.root, "--rates", self.rates,
+        return run("modal-https-run", self.job_id, "--root", self.root, "--rates", self.rates,
                    "--poll-seconds", 0, *extra)
 
     # -------------------------------------------------------- build
@@ -378,7 +378,7 @@ class ModalCliTests(unittest.TestCase):
         self.assertTrue((self.job_dir / "narration.ipynb").is_file())
         self.assertEqual(self.entry()["state"], "reserved")           # CU reserved at build, as on Colab
         self.assertIn("Modal forecast US$", out)
-        self.assertIn(f"Next: python3 -m eav.cli modal-run {self.job_id} --root {self.root}", out)
+        self.assertIn(f"Next: python3 -m eav.cli modal-https-run {self.job_id} --root {self.root}", out)
         rec = Record.load(self.root)
         target = [e for e in rec.data["events"] if e["result"] == "job_target"][-1]
         self.assertEqual(target["detail"]["via"], "modal")
@@ -516,7 +516,7 @@ class ModalCliTests(unittest.TestCase):
         code, out = self.modal_run("--wait-minutes", 0)
         self.assertEqual(code, 0, out)
         self.assertIn("still running", out)
-        self.assertIn(f"modal-run {self.job_id}", out)
+        self.assertIn(f"modal-https-run {self.job_id}", out)
         self.assertEqual(self.entry()["state"], "reserved")
         self.assertIn("usd_forecast", self.entry()["modal"])
         self.fake.states = [self.finished()]
@@ -646,7 +646,7 @@ class ModalCliTests(unittest.TestCase):
             fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
             code, out = self.modal_run()
         self.assertEqual(code, 2, out)
-        self.assertIn("another modal-run", out)
+        self.assertIn("another modal-https-run", out)
         self.assertEqual(self.fake.calls, [])
         self.assertNotIn("modal", self.entry())
 
@@ -760,7 +760,7 @@ class ModalCliTests(unittest.TestCase):
         self.build()
         code, out = run("status", "--root", self.root)
         self.assertEqual(code, 0, out)
-        self.assertIn(f"modal-run {self.job_id}", out)
+        self.assertIn(f"modal-https-run {self.job_id}", out)
 
 
 # ---------------------------------------------------------------- the Modal app's own logic (no Modal SDK)
@@ -1043,7 +1043,7 @@ class DeployWorkflowTests(unittest.TestCase):
 class ModalDocsTests(unittest.TestCase):
     def test_modal_route_reference_says_what_the_code_does(self):
         text = " ".join((SKILL / "references" / "modal-route.md").read_text(encoding="utf-8").split())
-        for phrase in ("--via modal", "modal-run", "modal-status", "US$42.50", "MODAL_TOKEN_ID",
+        for phrase in ("--via modal", "modal-https-run", "modal-status", "US$42.50", "MODAL_TOKEN_ID",
                        "MODAL_TOKEN_SECRET", "*.modal.run", "workflow_dispatch", "EAV_MODAL_URL", "EAV_MODAL_KEY",
                        "secure credential form", "modal_usd_per_hour", "A100-40GB", "L4", "close", "--usd",
                        "-r1 means a fix", "HTTP/1.1", "gRPC", "inputs.zip", "outputs.tar", "manifest",
@@ -1056,9 +1056,9 @@ class ModalDocsTests(unittest.TestCase):
         self.assertNotIn("Modal's usage in US$", skill)
         self.assertIn("modal-reconcile", skill)
         self.assertIn("references/modal-route.md", skill)
-        self.assertIn("modal-run", skill)
+        self.assertIn("modal-https-run", skill)
         runbook = (SKILL / "references" / "new-title-runbook.md").read_text(encoding="utf-8")
-        self.assertIn("modal-run", runbook)
+        self.assertIn("modal-https-run", runbook)
         self.assertIn("--via modal", runbook)
 
 

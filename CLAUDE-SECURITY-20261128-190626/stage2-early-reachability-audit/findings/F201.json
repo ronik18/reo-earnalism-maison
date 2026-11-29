@@ -1,0 +1,24 @@
+{
+  "id": "F201",
+  "title": "Monday review page approves publication-gating review items for a staff session that has not passed the staff authenticator (MFA) check",
+  "outcome": "unresolved",
+  "verification": "No independent check could be started: this stage session has no tool that launches the independent verifier agent. The claim rests on the stage's own recorded trace only.",
+  "question": "Is the Monday review page (/en/staff/review/ and its cover route) meant to require the staff authenticator like /admin/ and /api/v1/staff/? If yes, this is a missing state guard and the page needs the MFA check. If the exemption is deliberate, the page is intended-early and contracts/api-contracts.md:25 should record the exemption.",
+  "chain": "F204 widens who can reach F201: /admin/login/ has no attempt limit in the target's code, so the password-only staff session F201 needs is open to anyone who guesses a staff password online, not only to holders of it. Caveat: the Cloudflare edge may throttle that path (open question).",
+  "severity": "MEDIUM",
+  "cwe_id": "CWE-308",
+  "file": "web/views.py",
+  "line": 686,
+  "symbol": "staff_review",
+  "snippet": "            count = review.decide(user, ids, request.POST.get(\"decision\", \"\")) if ids else 0",
+  "impact": "A holder of a staff password with the operations.decide_review permission can list pending review items, view queued cover files, and approve or reject clearance, cover, edition and post items without the second factor; an approval is what publish_cleared_editions accepts as the owner's publication approval.",
+  "description": "StaffMFAMiddleware treats only /api/v1/staff/ and /admin/ as privileged (accounts/middleware.py:50), and staff_review (web/views.py:672), _require_reviewer (web/views.py:593) and operations.review.decide (operations/review.py:196) check staff, verified email and permission but never staff_mfa_verified, unlike can_review_draft (library/services.py:129), provider_identity (billing/subscriptions.py:166) and guardian review (accounts/guardian.py:77, 147). The written contract requires privileged MFA for staff operations and publication transitions (contracts/api-contracts.md:25, contracts/LLD.md:55). Django's dispatch and CSRF handling and django_otp's session key are recalled, not read.",
+  "exploit_scenario": "An attacker who has a staff member's password signs in at /en/sign-in/ (or /admin/login/), skips the authenticator, opens /en/staff/review/ to read the pending queue, then POSTs item ids with decision=approved; operations.review.decide marks them approved with the staff account as decider, and a later publish_cleared_editions run treats those packets as owner-approved.",
+  "preconditions": [
+    "MAISON_ENV=production (the deployed profile; STAFF_MFA_REQUIRED is true there)",
+    "A staff account with the operations.decide_review permission, signed in with its password only",
+    "Request through the edge from a service territory (default IN)",
+    "0 changes from the deployed configuration"
+  ],
+  "recommendation": "Add the staff MFA state guard to this route: include the staff-review paths in StaffMFAMiddleware's privileged prefixes, or require staff_mfa_verified (when STAFF_MFA_REQUIRED) in _require_reviewer, staff_review and operations.review.decide. Staff would then verify their authenticator before using the Monday page, as they already must for /admin/. This stage writes no patch."
+}

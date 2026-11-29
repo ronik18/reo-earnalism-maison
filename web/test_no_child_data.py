@@ -40,7 +40,12 @@ class AnonymousReadingStoresNothingTests(TestCase):
         preview = self.client.get(f"/en/read/{self.edition}/{self.unit}/")
         self.assertContains(preview, "The River Notebook")
         self.assertNotContains(preview, 'id="complete-reading"')
-        self.assertEqual(row_counts(), before)
+        after = row_counts()
+        # Release PR #85 security: anonymous reads count against a public, IP-network rate budget. Those rows hold only
+        # a hashed network key and expire; nothing else, and nothing about the reader, is stored.
+        from accounts.models import RateLimitBucket
+        self.assertEqual({k: (before[k], after[k]) for k in after if after[k] != before[k] and k != 'accounts.RateLimitBucket'}, {})
+        self.assertTrue(all(purpose.startswith('api_') for purpose in RateLimitBucket.objects.values_list('purpose', flat=True)))
         self.assertNotIn("sessionid", self.client.cookies)
 
 

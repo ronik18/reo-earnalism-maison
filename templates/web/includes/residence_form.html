@@ -1,0 +1,9 @@
+{% load maison %}{# Billing residence (spec 3.1, C1): one radio per paid market, none selected; the edge-country rule is stated. #}<form id="residence-form" class="residence-form" novalidate>
+<fieldset><legend><h2 id="residence-title">{% ui 'residence_question' %}</h2></legend>
+<p>{% ui 'residence_edge_rule' %}</p>
+<div class="choice-grid">{% for option in residence_options %}<label class="choice-card"><input type="radio" name="country" value="{{ option.code }}" required>{% ui option.key %}</label>{% endfor %}</div>
+<p class="fine">{% ui 'residence_notice' %} <a class="text-link" href="{% url 'web:privacy' ui_locale %}">{% ui 'privacy' %}</a></p>
+</fieldset>
+<p id="residence-status" role="status" aria-live="polite"></p>
+<div class="actions"><button type="submit" class="button">{% ui 'residence_save' %}</button></div>
+</form>

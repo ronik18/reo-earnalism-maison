@@ -1,0 +1,7 @@
+{
+  "id": "F103",
+  "title": "The Django admin login at /admin/login/ checks passwords with no attempt limit, unlike every other password route",
+  "outcome": "unresolved",
+  "verification": "No independent check could be started: this stage agent's session offers no tool that launches the claude-security:attack-surface-verifier agent. The stage's own trace is in F103.md; the parts that rest on knowledge of Django and allauth, and the unknown edge configuration, are named there.",
+  "question": "Does the Cloudflare edge apply a rate-limit rule to /admin/login/? If yes, the gap is covered outside the code and only needs recording. If no, staff passwords can be guessed without limit and the admin login should use the same sign-in buckets as /en/sign-in/."
+}

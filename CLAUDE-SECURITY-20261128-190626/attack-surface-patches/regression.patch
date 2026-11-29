@@ -1,0 +1,368 @@
+--- /dev/null
++++ b/attack-surface-regression/README.md
+@@ -0,0 +1,53 @@
++# Default-install regression suite
++
++This folder holds one Django test module, `test_default_functionality.py`. It checks the basic functionality of a default Maison install, so that you can confirm that the attack surface reduction gates change nothing that a default install uses.
++
++Nobody has run this suite yet. It was written by reading the code. Treat every gate as unverified until you have run the suite twice, as described below, and it passed both times.
++
++## What it covers
++
++- Front end, for a visitor: home, Explore, search, both title pages (by id and by slug), the bounded reader preview, Series, Learn, Pass, privacy, terms, contact, sign-in, sign-up, password reset, the offline shell, the 404 status page and its link to the offline shell.
++- Redirects: `/` to `/en/`, `/bn/...` to `/en/...`, a legacy static page (`/privacy`), and the 410 answer for an unknown legacy book slug.
++- Feeds and SEO files: `robots.txt`, `sitemap.xml`, `/podcast/en.xml` and `/favicon.ico`.
++- Public JSON API: session, home, catalog, search, collections, edition detail and units, learning tracks, liveness, readiness (with its probe secret) and the contact form.
++- Accounts: registration, delivery of the verification mail, email verification, sign-in through the JSON API, profile and preference edits, sign-out, a password reset (request and confirm), and the server-rendered sign-in, Vault, Settings and sign-out.
++- Member content: the full reader text for a member, the reader manifest and package grant, a reading-progress write, an annotation, a saved item, a personal list with an edition added, and the Vault summary.
++- Learning: a track, a lesson, the interview list and an interview question, for a signed-in member.
++- Staff: sign-in through the Django admin login form, the admin index and the Monday review page.
++- Providers that a default install leaves unconfigured keep refusing: email sign-in links, Google sign-in, phone challenges, recurring plans and the Razorpay webhook.
++- The offline worker: a default page does not ask the browser to register it, and with `offline_text_audio` enabled the page asks for it and `/maison-sw.js` is served.
++
++On purpose, the suite never checks what `/maison-sw.js` answers while `offline_text_audio` is off: that answer is exactly what gate F101 changes.
++
++## What it does not cover
++
++It runs in the project's `test` profile (`MAISON_ENV=test`), which is a local profile. The behaviour that only production mode switches on is not exercised: the edge origin header check, the service-territory gate, the India-first enrolment and guardian flows, and the staff MFA requirement. Gate F101 does not touch any of them. Audio, video, offline downloads, payments and Google sign-in are off in a default install, so they are not exercised either, beyond checking that they stay refused.
++
++## How to run it
++
++Use the same environment in which `manage.py test` already works for this project: Python with `requirements.lock` installed in `.venv`, the isolated PostgreSQL database that the project's README describes, and the built front end.
++
++1. Build the front end once, because the offline-worker check reads `static/maison/dist/manifest.json`:
++
++   ```sh
++   npm ci
++   npm run build
++   ```
++
++2. Run the suite on the ungated checkout, with no `MAISON_<FEATURE>` variables set, from the root of the checkout:
++
++   ```sh
++   MAISON_ENV=test .venv/bin/python manage.py test attack-surface-regression --noinput --verbosity 2
++   ```
++
++   If your Django test runner does not discover a folder given as a path, run it as `MAISON_ENV=test .venv/bin/python manage.py test --top-level-directory attack-surface-regression attack-surface-regression --noinput --verbosity 2`.
++
++3. Apply every gate patch from `stage1-default-attack-surface-reduction/gates/` whose name does not start with `waiting-`, `unresolved-` or `refuted-`, for example:
++
++   ```sh
++   git apply CLAUDE-SECURITY-<timestamp>/stage1-default-attack-surface-reduction/gates/<gate>.patch
++   ```
++
++4. Run the same command again. It must pass unchanged. Then run the project's own suite (`MAISON_ENV=test .venv/bin/python manage.py test --noinput`), which the gate patch also updates.
++
++A failure in step 2 means the environment is not a default install, or that the suite is wrong; it is not evidence about any gate. A failure only in step 4 means a gate changed default behaviour: do not adopt that gate.
+--- /dev/null
++++ b/attack-surface-regression/test_default_functionality.py
+@@ -0,0 +1,309 @@
++"""Default-install regression suite for the attack surface reduction gates.
++
++Run it on the ungated checkout first, then again with every gate patch applied.
++It is meant to pass unchanged both times; see README.md in this folder.
++Nothing here asserts a gated route's answer in the default configuration,
++because that answer is what a gate changes on purpose.
++"""
++import io
++import json
++import uuid
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from unittest.mock import patch
++
++from django.conf import settings
++from django.contrib.auth import get_user_model
++from django.core import mail
++from django.core.management import call_command
++from django.test import Client, TestCase, override_settings
++from django.utils import timezone
++
++EN = '20000000-0000-4000-8000-000000000001'
++BN = '20000000-0000-4000-8000-000000000002'
++EN_UNIT = '40000000-0000-4000-8000-000000000001'
++BN_UNIT = '40000000-0000-4000-8000-000000000002'
++TRACK = '80000000-0000-4000-8000-000000000001'
++LESSON = '81000000-0000-4000-8000-000000000001'
++QUESTION = '83000000-0000-4000-8000-000000000001'
++PASSWORD = 'Regression-Default-Passphrase-47'
++CONSENT = {'password_purpose_consent': True, 'password_purpose_version': 'password-account-v1'}
++FORM_CONSENT = {'password_purpose_consent': 'on', 'password_purpose_version': 'password-account-v1'}
++OFF_BY_DEFAULT = ('audio', 'video', 'offline_text_audio', 'email_link', 'google_oauth', 'phone_otp',
++                  'recurring_billing', 'international_checkout')
++
++
++class Api:
++    """A CSRF-enforcing JSON client, like the browser islands."""
++
++    def __init__(self):
++        self.client = Client(enforce_csrf_checks=True)
++        self.refresh()
++
++    def refresh(self):
++        self.csrf = self.client.get('/api/v1/session').json()['csrf_token']
++
++    def get(self, path, **headers):
++        return self.client.get(path, **headers)
++
++    def send(self, method, path, data=None, key=None, etag=None):
++        headers = {'HTTP_X_CSRFTOKEN': self.csrf}
++        if etag is not None:
++            headers['HTTP_IF_MATCH'] = etag
++        if key is not None:
++            headers['HTTP_IDEMPOTENCY_KEY'] = str(key)
++        body = json.dumps(data if data is not None else {})
++        return getattr(self.client, method)(path, data=body, content_type='application/json', **headers)
++
++    def sign_in(self, email, password=PASSWORD):
++        response = self.send('post', '/api/v1/auth/login', {'email': email, 'password': password, **CONSENT})
++        if response.status_code == 200:
++            self.csrf = response.json()['csrf_token']
++        return response
++
++
++class DefaultInstallBase(TestCase):
++    def setUp(self):
++        self.directory = TemporaryDirectory(prefix='maison-regression-')
++        self.addCleanup(self.directory.cleanup)
++        overrides = override_settings(MEDIA_ROOT=Path(self.directory.name) / 'media', LOCAL=True, MAISON_LOCAL_FIXTURES=True,
++                                      EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend')
++        overrides.enable()
++        self.addCleanup(overrides.disable)
++        call_command('seed_local_pilot', stdout=io.StringIO())
++
++    def member(self, email='regression-member@example.test'):
++        return get_user_model().objects.create_user(email, PASSWORD, is_verified=True)
++
++
++class DefaultConfigurationTests(DefaultInstallBase):
++    def test_optional_features_are_at_their_shipped_defaults(self):
++        # This suite describes the default install; run it without MAISON_<FEATURE> overrides.
++        for name in OFF_BY_DEFAULT:
++            self.assertIs(settings.FEATURES[name], False, name)
++        self.assertIs(settings.FEATURES['reader'], True)
++        self.assertIs(settings.FEATURES['email_password'], True)
++
++
++class PublicFrontEndTests(DefaultInstallBase):
++    def test_public_pages_render(self):
++        paths = ['/en/', '/en/explore/', '/en/search/', '/en/search/?q=river', f'/en/titles/{EN}/', '/en/titles/river-notebook-en/',
++                 f'/en/titles/{BN}/', f'/en/read/{BN}/{BN_UNIT}/', '/en/series/', '/en/learn/', '/en/pass/', '/en/privacy/',
++                 '/en/terms/', '/en/contact/', '/en/sign-in/', '/en/sign-up/', '/en/password-reset/', '/en/offline/']
++        for path in paths:
++            with self.subTest(path=path):
++                self.assertEqual(self.client.get(path).status_code, 200)
++
++    def test_home_and_title_show_the_seeded_edition(self):
++        self.assertContains(self.client.get('/en/'), 'The River Notebook')
++        self.assertContains(self.client.get('/en/titles/river-notebook-en/'), EN_UNIT)
++
++    def test_visitor_reader_is_a_bounded_preview(self):
++        from library.models import Paragraph
++        rows = list(Paragraph.objects.filter(unit_id=EN_UNIT).order_by('ordinal'))
++        response = self.client.get(f'/en/read/{EN}/{EN_UNIT}/')
++        self.assertEqual(response.status_code, 200)
++        html = response.content.decode()
++        self.assertIn(rows[0].text, html)
++        self.assertNotIn(rows[-1].text, html)
++
++    def test_root_language_and_legacy_redirects(self):
++        response = self.client.get('/')
++        self.assertEqual((response.status_code, response['Location']), (302, '/en/'))
++        response = self.client.get('/bn/explore/')
++        self.assertEqual((response.status_code, response['Location']), (302, '/en/explore/'))
++        response = self.client.get('/privacy')
++        self.assertEqual((response.status_code, response['Location']), (301, '/en/privacy/'))
++        self.assertEqual(self.client.get('/book/no-such-legacy-title').status_code, 410)
++
++    def test_status_pages_still_link_the_offline_shell(self):
++        response = self.client.get('/en/404/')
++        self.assertEqual(response.status_code, 404)
++        self.assertContains(response, 'href="/en/offline/"', status_code=404)
++
++    def test_robots_sitemap_podcast_feed_and_favicon(self):
++        robots = self.client.get('/robots.txt')
++        self.assertEqual(robots.status_code, 200)
++        self.assertIn('Sitemap: ', robots.content.decode())
++        sitemap = self.client.get('/sitemap.xml')
++        self.assertEqual(sitemap.status_code, 200)
++        self.assertTrue(sitemap['Content-Type'].startswith('application/xml'))
++        self.assertIn(f'/en/titles/{EN}/', sitemap.content.decode())
++        feed = self.client.get('/podcast/en.xml')
++        self.assertEqual(feed.status_code, 200)
++        self.assertEqual(feed['Content-Type'], 'application/rss+xml; charset=utf-8')
++        self.assertEqual(self.client.get('/favicon.ico').status_code, 302)
++
++
++class PublicApiTests(DefaultInstallBase):
++    def test_catalog_search_learning_and_liveness_reads(self):
++        for path in ['/api/v1/session', '/api/v1/home', '/api/v1/catalog', '/api/v1/search?q=river', '/api/v1/catalog/collections',
++                     f'/api/v1/catalog/editions/{EN}', f'/api/v1/catalog/editions/{EN}/units', '/api/v1/learning/tracks',
++                     '/api/v1/health/live']:
++            with self.subTest(path=path):
++                self.assertEqual(self.client.get(path).status_code, 200)
++        catalog = self.client.get('/api/v1/catalog').json()
++        self.assertIn(EN, [item['edition_id'] for item in catalog['items']])
++
++    def test_readiness_probe_with_its_secret(self):
++        response = self.client.get('/api/v1/health/ready', HTTP_X_HEALTH_PROBE=settings.HEALTH_PROBE_SECRET)
++        self.assertEqual(response.status_code, 200, response.content)
++
++    def test_contact_message_is_accepted(self):
++        api = Api()
++        response = api.send('post', '/api/v1/contact', {'email': 'regression-visitor@example.test', 'locale': 'en',
++                                                        'category': 'other', 'message': 'A regression contact message.'})
++        self.assertEqual(response.status_code, 202, response.content)
++
++
++class AccountTests(DefaultInstallBase):
++    def test_register_verify_sign_in_edit_profile_and_sign_out(self):
++        from accounts import services
++        from accounts.models import EmailActionToken
++        from core.jobs import run_due_jobs
++        api = Api()
++        email = 'regression-new@example.test'
++        response = api.send('post', '/api/v1/auth/register', {'email': email, 'password': PASSWORD, 'display_name': 'Regression member', **CONSENT})
++        self.assertEqual(response.status_code, 202, response.content)
++        user = get_user_model().objects.get(email=email)
++        self.assertFalse(user.is_verified)
++        self.assertEqual(api.sign_in(email).status_code, 403)
++        run_due_jobs()
++        self.assertEqual(len(mail.outbox), 1)
++        action = EmailActionToken.objects.get(user=user, purpose='verify_email', consumed_at=None)
++        verified = api.send('post', '/api/v1/auth/email-verifications/confirm', {'token': services._token_value(action)})
++        self.assertEqual(verified.status_code, 200, verified.content)
++        api.csrf = verified.json()['csrf_token']
++        signed_in = api.sign_in(email)
++        self.assertEqual(signed_in.status_code, 200, signed_in.content)
++        self.assertTrue(signed_in.json()['authenticated'])
++        profile = api.get('/api/v1/me/profile')
++        self.assertEqual(profile.status_code, 200)
++        changed = api.send('patch', '/api/v1/me/profile', {'display_name': 'Regression reader'}, etag=profile['ETag'])
++        self.assertEqual(changed.status_code, 200, changed.content)
++        self.assertEqual(changed.json()['display_name'], 'Regression reader')
++        preferences = api.get('/api/v1/me/preferences')
++        self.assertEqual(preferences.status_code, 200)
++        changed = api.send('patch', '/api/v1/me/preferences', {'reader_typeface': 'sans'}, etag=preferences['ETag'])
++        self.assertEqual(changed.status_code, 200, changed.content)
++        self.assertEqual(api.get('/api/v1/me/preferences').json()['reader_typeface'], 'sans')
++        self.assertEqual(api.send('delete', '/api/v1/session').status_code, 204)
++        self.assertFalse(api.get('/api/v1/session').json()['authenticated'])
++
++    def test_password_reset_request_and_confirm(self):
++        from accounts import services
++        from accounts.models import EmailActionToken
++        user = self.member('regression-reset@example.test')
++        api = Api()
++        response = api.send('post', '/api/v1/auth/password-resets/request', {'email': user.email})
++        self.assertEqual(response.status_code, 202, response.content)
++        action = EmailActionToken.objects.get(user=user, purpose='password_reset', consumed_at=None)
++        changed = 'Regression-Changed-Passphrase-53'
++        confirmed = api.send('post', '/api/v1/auth/password-resets/confirm',
++                             {'token': services._token_value(action), 'new_password': changed, **CONSENT})
++        self.assertEqual(confirmed.status_code, 204, confirmed.content)
++        self.assertEqual(api.sign_in(user.email, changed).status_code, 200)
++
++    def test_server_rendered_sign_in_vault_settings_and_sign_out(self):
++        user = self.member()
++        self.client.get('/en/sign-in/')
++        response = self.client.post('/en/sign-in/', {'email': user.email, 'password': PASSWORD, 'return_to': '/en/vault/', **FORM_CONSENT})
++        self.assertEqual((response.status_code, response['Location']), (302, '/en/vault/'))
++        self.assertEqual(self.client.get('/en/vault/').status_code, 200)
++        self.assertEqual(self.client.get('/en/settings/').status_code, 200)
++        self.assertEqual(self.client.post('/en/sign-out/').status_code, 302)
++        response = self.client.get('/en/vault/')
++        self.assertEqual(response.status_code, 302)
++        self.assertTrue(response['Location'].startswith('/en/sign-in/'))
++
++
++class MemberContentTests(DefaultInstallBase):
++    def test_read_progress_annotate_save_list_and_vault(self):
++        from library import services as library_services
++        from library.models import Edition
++        user = self.member()
++        api = Api()
++        self.assertEqual(api.sign_in(user.email).status_code, 200)
++        edition = Edition.objects.select_related('live_revision').get(pk=EN)
++        revision = str(edition.live_revision_id)
++        unit = edition.live_revision.units.first()
++        paragraph = unit.paragraphs.order_by('ordinal').first()
++        last = unit.paragraphs.order_by('ordinal').last()
++        with patch.object(library_services, 'PREVIEW_MIN_WORDS', 60):
++            reader = api.get(f'/en/read/{EN}/{unit.id}/')
++        self.assertEqual(reader.status_code, 200)
++        self.assertIn(last.text, reader.content.decode())
++        session = api.get('/api/v1/session').json()
++        self.assertEqual(api.get(f'/api/v1/content/manifests/{revision}').status_code, 200)
++        grant = api.send('post', '/api/v1/content/packages/grants', {'edition_revision_id': revision, 'unit_ids': [str(unit.id)],
++                                                                     'device_id': session['device_id'], 'purpose': 'online'})
++        self.assertEqual(grant.status_code, 200, grant.content)
++        progress_path = f'/api/v1/me/progress/{EN}/reader'
++        self.assertEqual(api.get(progress_path).json()['version'], 0)
++        operation = str(uuid.uuid4())
++        body = {'operation_id': operation, 'edition_revision_id': revision,
++                'location': {'format': 'reader', 'unit_id': str(unit.id), 'anchor_id': str(paragraph.anchor_id), 'offset_chars': 0},
++                'occurred_at': timezone.now().isoformat().replace('+00:00', 'Z')}
++        saved = api.send('put', progress_path, body, key=operation, etag='"v0"')
++        self.assertEqual(saved.status_code, 200, saved.content)
++        self.assertEqual(saved.json()['version'], 1)
++        note_id = str(uuid.uuid4())
++        annotation = {'annotation_id': note_id, 'edition_revision_id': revision, 'kind': 'note',
++                      'range': {'unit_id': str(unit.id), 'start_anchor_id': str(paragraph.anchor_id), 'start_offset_chars': 0,
++                                'end_anchor_id': str(paragraph.anchor_id), 'end_offset_chars': len(paragraph.text), 'offset_unit': 'unicode_code_point'},
++                      'color': 'gold', 'note_text': 'Regression note'}
++        self.assertEqual(api.send('post', '/api/v1/me/annotations', annotation, key=note_id).status_code, 201)
++        self.assertEqual(api.send('put', f'/api/v1/me/saved-items/{EN}', key=uuid.uuid4()).status_code, 200)
++        created = api.send('post', '/api/v1/me/lists', {'name': 'Regression shelf'}, key=uuid.uuid4())
++        self.assertEqual(created.status_code, 201, created.content)
++        listed = api.send('put', f'/api/v1/me/lists/{created.json()["list_id"]}/items/{EN}', key=uuid.uuid4(), etag=created['ETag'])
++        self.assertEqual(listed.status_code, 200, listed.content)
++        self.assertEqual(listed.json()['edition_ids'], [EN])
++        vault = api.get('/api/v1/me/vault')
++        self.assertEqual(vault.status_code, 200)
++        self.assertEqual(vault.json()['saved_count'], 1)
++
++    def test_learning_pages_for_a_member(self):
++        user = self.member()
++        self.client.get('/en/sign-in/')
++        self.client.post('/en/sign-in/', {'email': user.email, 'password': PASSWORD, 'return_to': '/en/learn/', **FORM_CONSENT})
++        for path in [f'/en/tracks/{TRACK}/', f'/en/lessons/{LESSON}/', '/en/interview/sde/',
++                     f'/en/interview/sde/{TRACK}/questions/{QUESTION}/']:
++            with self.subTest(path=path):
++                self.assertEqual(self.client.get(path).status_code, 200)
++
++
++class StaffTests(DefaultInstallBase):
++    def test_staff_admin_sign_in_admin_index_and_review_page(self):
++        staff = get_user_model().objects.create_superuser('regression-staff@example.test', PASSWORD)
++        self.client.get('/admin/login/')
++        response = self.client.post('/admin/login/', {'username': staff.email, 'password': PASSWORD, 'next': '/admin/', **FORM_CONSENT})
++        self.assertEqual(response.status_code, 302)
++        self.assertEqual(self.client.get('/admin/').status_code, 200)
++        self.assertEqual(self.client.get('/en/staff/review/').status_code, 200)
++
++
++class DisabledProviderTests(DefaultInstallBase):
++    def test_unconfigured_providers_keep_refusing(self):
++        api = Api()
++        self.assertEqual(api.send('post', '/api/v1/auth/email-links/request', {'email': 'nobody@example.test'}).status_code, 409)
++        self.assertEqual(api.get('/api/v1/auth/google', HTTP_ACCEPT='application/json').status_code, 409)
++        self.assertEqual(api.send('post', '/api/v1/auth/phone-challenges').status_code, 409)
++        self.assertEqual(api.get('/api/v1/commerce/plans').status_code, 409)
++        self.assertEqual(self.client.get('/en/email-sign-in/').status_code, 409)
++        self.assertEqual(self.client.post('/api/v1/webhooks/razorpay', data='{}', content_type='application/json').status_code, 503)
++
++
++class OfflineOptInTests(DefaultInstallBase):
++    def test_default_pages_do_not_register_the_offline_worker(self):
++        self.assertContains(self.client.get('/en/'), 'data-offline-enabled="false"')
++
++    def test_offline_worker_is_served_when_offline_is_enabled(self):
++        manifest = Path(settings.BASE_DIR) / 'static/maison/dist/manifest.json'
++        self.assertTrue(manifest.exists(), 'Build the front end first: npm ci && npm run build')
++        with override_settings(FEATURES={**settings.FEATURES, 'offline_text_audio': True}):
++            self.assertContains(self.client.get('/en/'), 'data-offline-enabled="true"')
++            response = self.client.get('/maison-sw.js')
++        self.assertEqual(response.status_code, 200)
++        self.assertTrue(response['Content-Type'].startswith('text/javascript'))
++        self.assertIn('/en/offline/', response.content.decode())

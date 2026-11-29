@@ -1,0 +1,26 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 1201,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/madhyabartini/narration-f382d0a6-c2of2-u1",
+  "generation": {
+    "temperature": 0.91
+  },
+  "inputs_sha256": "f5ec43d3659abfc6d3f684387ceaff571a0e1d3b397013982ab0eb5ba628637a",
+  "job_id": "narration-f382d0a6-c2of2-u1",
+  "kind": "narration",
+  "model": {
+    "repo": "ai4bharat/indic-parler-tts",
+    "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+  },
+  "notebook_sha256": "210e39ecac3e39d40f61df6d1bb75b8494cecbd635ac30f079659c66ae0b529f",
+  "redo": {
+    "source_job_id": "narration-f382d0a6-c2of2",
+    "unit_keys": [
+      "f01s038-004",
+      "f01s040-004",
+      "f01s041-001"
+    ]
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "madhyabartini"
+}

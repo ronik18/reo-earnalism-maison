@@ -4,6 +4,7 @@ from django.conf import settings
 from django.db import models
 from django.db.models import Q,F
 from django.core.exceptions import ValidationError
+from .markets import PADDLE_SUB_ID,PADDLE_CUSTOMER_ID
 
 class BillingPlan(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
@@ -56,6 +57,8 @@ class Subscription(models.Model):
     mandate=models.OneToOneField(Mandate,null=True,blank=True,on_delete=models.PROTECT,related_name='subscription')
     provider=models.CharField(max_length=16,default='razorpay')
     provider_subscription_id=models.CharField(max_length=128,null=True,blank=True)
+    provider_customer_id=models.CharField(max_length=128,blank=True,default='')
+    market=models.CharField(max_length=2,default='IN')
     provider_status=models.CharField(max_length=16,default='created')
     status=models.CharField(max_length=16,default='pending')
     cancel_at_period_end=models.BooleanField(default=False)
@@ -64,12 +67,17 @@ class Subscription(models.Model):
     current_period_end=models.DateTimeField(null=True,blank=True)
     paid_through=models.DateTimeField(null=True,blank=True)
     next_charge_at=models.DateTimeField(null=True,blank=True)
+    # A chargeback on one of its payments (root ruling, Task 6 fix round 1): the agreement is cancelled immediately in
+    # Paddle and no later renewal is ever granted for it.
+    disputed_at=models.DateTimeField(null=True,blank=True)
     version=models.PositiveBigIntegerField(default=1)
     created_at=models.DateTimeField(auto_now_add=True)
     class Meta:
         db_table='maison_subscription'
         indexes=[models.Index(fields=['user','-created_at','-id'],name='maison_sub_keyset_idx')]
-        constraints=[models.UniqueConstraint(fields=['provider','provider_subscription_id'],name='maison_subscription_provider_uq'),models.CheckConstraint(condition=Q(status__in=['pending','active','past_due','paused','cancelled','completed','expired']),name='maison_subscription_state'),models.CheckConstraint(condition=Q(provider_status__in=['created','authenticated','active','pending','halted','paused','cancelled','completed','expired']),name='maison_subscription_provider_state'),models.CheckConstraint(condition=Q(current_period_start__isnull=True,current_period_end__isnull=True)|Q(current_period_start__isnull=False,current_period_end__isnull=False,current_period_end__gt=F('current_period_start')),name='maison_subscription_period'),models.CheckConstraint(condition=Q(cancel_at_period_end=False)|Q(cancellation_requested_at__isnull=False),name='maison_subscription_cancel_time'),models.CheckConstraint(condition=~Q(status='active')|Q(mandate__isnull=False,current_period_end__isnull=False),name='maison_subscription_active_period'),models.CheckConstraint(condition=Q(version__gt=0),name='maison_subscription_version')]
+        constraints=[models.UniqueConstraint(fields=['provider','provider_subscription_id'],name='maison_subscription_provider_uq'),models.CheckConstraint(condition=Q(status__in=['pending','active','past_due','paused','cancelled','completed','expired']),name='maison_subscription_state'),models.CheckConstraint(condition=Q(provider_status__in=['created','authenticated','active','pending','halted','paused','cancelled','completed','expired','trialing','past_due','canceled']),name='maison_subscription_provider_state'),models.CheckConstraint(condition=Q(current_period_start__isnull=True,current_period_end__isnull=True)|Q(current_period_start__isnull=False,current_period_end__isnull=False,current_period_end__gt=F('current_period_start')),name='maison_subscription_period'),models.CheckConstraint(condition=Q(cancel_at_period_end=False)|Q(cancellation_requested_at__isnull=False),name='maison_subscription_cancel_time'),models.CheckConstraint(condition=~Q(status='active')|(Q(current_period_end__isnull=False)&(Q(provider='razorpay',mandate__isnull=False)|Q(provider='paddle',provider_subscription_id__regex=PADDLE_SUB_ID,provider_customer_id__regex=PADDLE_CUSTOMER_ID))),name='maison_subscription_active_period'),models.CheckConstraint(condition=Q(version__gt=0),name='maison_subscription_version'),
+                     # One running Paddle Pass subscription per member (Task 5 fix round 1); ended ones are history.
+                     models.UniqueConstraint(fields=['user'],condition=Q(provider='paddle',status__in=['active','past_due','paused']),name='maison_subscription_paddle_running_once')]
     def clean(self):
         if self.mandate_id and self.mandate.user_id!=self.user_id:
             raise ValidationError('Mandate and subscription must have the same owner.')

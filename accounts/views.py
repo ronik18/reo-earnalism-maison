@@ -88,7 +88,7 @@ def consume_action(request,purpose):
         services.confirm_magic_signin(request,d['token']);return api_response(services.session_data(request))
     if purpose=='password-resets':
         consent=validate_password_purpose_consent(d)
-        services.confirm_password_reset(token=d['token'],new_password=d['new_password'],password_consent=consent)
+        services.confirm_password_reset(token=d['token'],new_password=d['new_password'],password_consent=consent,request=request)
         return api_response({},204)
     services.confirm_email_verification(d['token'],request=request);return api_response(services.session_data(request))
 
@@ -148,6 +148,18 @@ def consents(request):
     return api_response(serialize(c),version=c.version)
 
 
+@json_endpoint(('GET','PUT'))
+def billing_residence(request):
+    """Declared billing residence (spec 3.1). The edge country is the trusted request.territory, never a body field."""
+    from .residence import declare,residence_data
+    if request.method=='GET':
+        data=residence_data(request.user);return api_response(data,version=data['version'])
+    from library.validation import body as validated_body
+    d=validated_body(request,'BillingResidenceInput');base=expected_version(request)
+    declare(request.user,d['country'],getattr(request,'territory','ZZ'),d['notice_version'],expected_version=base)
+    data=residence_data(request.user);return api_response(data,version=data['version'])
+
+
 @json_endpoint(('POST',))
 def reauthenticate(request):
     data=json_body(request,{'password'}|PASSWORD_PURPOSE_FIELDS,['password'])
@@ -180,6 +192,7 @@ def change_password(request):
         # Django rotated the current session key; keep its bound device relationship.
         Device.objects.filter(pk=request.session.get('device_id')).update(session_id=request.session.session_key)
         record_password_purpose_consent(user,'password_change',consent)
+    services.remember_known_client(request,user)  # new epoch, this browser only (PR 84 I1)
     return api_response({},204)
 
 
@@ -317,6 +330,16 @@ def privacy_file(request,privacy_request_id):
     response=FileResponse(path.open('rb'),as_attachment=True,filename='earnalism-personal-data.json',content_type='application/json');response['Cache-Control']='private, no-store';return response
 
 
+def _contact_network_limit(request):
+    """The contract's IP-scoped contact policy (3 per hour), keyed on the attested
+    client network: an IPv4 address, or an IPv6 /64 so rotating addresses inside
+    one allocation shares one budget (security finding F3)."""
+    from core.rate_limits import _client_ip
+    network=_client_ip(request)  # already the IPv4 address or IPv6 /64 (core.rate_limits.client_network)
+    if network is None:raise DomainError('client_context_unavailable','A validated client network identity is required. Please retry.',503)
+    services.check_rate('contact_network',network,3,3600)
+
+
 @json_endpoint(('POST',),auth=False)
 def contact(request):
     if not settings.LOCAL and not getattr(settings,'SUPPORT_EMAIL',''):
@@ -327,6 +350,7 @@ def contact(request):
         raise DomainError('adult_declaration_required','Confirm that you are 18 or older to send this form. If you are under 18, ask a parent or legal guardian to contact us.',422)
     services._email(d['email']);services.check_rate('contact',d['email'],5,3600)
     if d['locale'] not in ['en','bn'] or d['category'] not in ['account','billing','content','accessibility','privacy','other'] or not isinstance(d['message'],str) or not 10<=len(d['message'])<=5000:raise DomainError('validation_error','Invalid support message.',422)
+    _contact_network_limit(request)
     OutboxJob.objects.create(kind='contact_support',dedupe_key=f'contact:{__import__("uuid").uuid4()}',actor=request.user if request.user.is_authenticated else None,payload=d,not_before=timezone.now())
     return api_response(acknowledgement(request),202)
 

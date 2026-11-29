@@ -64,7 +64,9 @@ The local queue is at most 500 operations/2MiB, matching runtime settings. Coale
 
 ## Content, mapping and download authorization
 
-Public previews are physically separate bounded objects. They do not contain hidden full text or use a player stop time to pretend full private audio is a bounded public preview. Public metadata never returns internal rights/source evidence or storage bucket keys.
+Audio and video public previews are physically separate bounded objects. They do not contain hidden full text or use a player stop time to pretend full private audio is a bounded public preview. The Reader text preview is not a stored excerpt: since the owner decision of 26 November 2026 it is the deterministic server-side cut described below, and it never contains text beyond that cut.
+
+Owner decision, 26 November 2026 (Reader text preview): the Reader preview is a deterministic server-side cut, not a separately stored excerpt. `GET /content/previews/{revision}` and the anonymous Reader page serve exactly the first paragraphs of the cleared edition text, about 25% of the whitespace-separated words of the story's paragraph and verse blocks (headings and notes count nothing; at least 400, at most 1,500), counted across all units, ending after the whole paragraph that reaches that target and never including the protected end, which is the edition's last paragraph or verse block (across all units) with its notes; a story of 400 words or fewer previews only its first paragraph, and none if that paragraph is the whole story. Notes travel with their paragraph and do not count. Words are counted the same way for Bengali and English. The `PreviewPackage` ceilings still apply: at most 10 units and 100 blocks per unit, cut at a whole paragraph. `Revision.preview` is only the on/off signal that a Reader preview is offered; its stored entries are not served. The preview is offered only while the revision is live and the `reader`/`preview` right is current in the request territory, and `full_content_included` stays false. The cut is bounded by the server on every response; the paid remainder is never sent to an anonymous or unentitled reader. The preview API response is shared-cacheable only while the Reader preview is cleared in every active publication territory; otherwise it is `private, no-store` (see cdn-cache-design §5). Constants: `library/services.py` `PREVIEW_FRACTION`, `PREVIEW_MIN_WORDS`, `PREVIEW_MAX_WORDS`. Public metadata never returns internal rights/source evidence or storage bucket keys.
 
 `ReaderManifest` is a private authorized metadata projection, with `schema_version=1`, immutable `edition_revision_id`, `content_sha256`, `anchor_revision`, paginated units/chunk hashes and `next_cursor`. Bound each response to 64KiB; large units may continue across cursor pages. Reader chunks target at most 64KiB compressed/256KiB raw. `POST /content/packages/grants` accepts at most10 unit IDs and optional100 chunk IDs; a larger implicit chunk set returns `422 chunk_selection_required`. It returns up to100 authorized chunk URLs with exact hashes/bytes. No arbitrary client object key or URL is signed. For Reader chunk assets, chunk_id is the same UUID as maison_asset.id (and asset_id when both are present), not a separate chunk table.
 
@@ -100,6 +102,8 @@ Reserve the local order/idempotency association first, commit, then make the pro
 
 One-time verification computes `HMAC_SHA256(stored_provider_order_id + "|" + payment_id, key_secret)` with a constant-time compare, checking that callback order ID equals the stored value. Then verify provider merchant/environment, ownership, exact amount/currency and capture status. Valid signature alone does not grant access. A captured payment transition locks the order and writes unique payment, paid state, entitlement and receipt/outbox in one transaction. Delayed callbacks or duplicate webhook/verify races converge on the same rows. [Razorpay checkout verification](https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps).
 
+Paddle (US/GB, Paddle amendment 28 Nov 2026): the worker creates the transaction (`custom_data` = Maison order id and member public id) after re-checking the Paddle price, and `Order.checkout` is `PaddleCheckout` `{provider:'paddle', environment, client_token, transaction_id, amount}`. `POST /commerce/orders/{id}/verify` takes an empty body (`PaddleVerificationInput`) and only queues the GET-only `order_payment_reconcile` job; access appears after a worker reads the completed transaction from Paddle's API. An unknown transaction-create outcome is never retried: the order lapses at `expires_at` and a late completion goes to review or refund. `Subscription` adds `provider` and `manage_available`; `Offer.auto_renews` is true only for `pass_subscription`.
+
 Member refund requests are policy-review intents, not immediate promises or client-selected amounts. Staff approval requires fresh authentication, permission, reason and CAS; lock captured payment and enforce amount not exceeding captured less pending/processed refunds. States are requested → approved → submitted → pending → processed or failed; a requested item may be rejected. Do not mark a pending provider response processed. An ambiguous provider request is reconciled before a retry. Full processed refund revokes the grants sourced by that purchase; partial refund preserves existing access by default, with any adjustment an explicit separately audited owner policy action, never an inferred duration conversion. Already-issued offline capability limits still apply.
 
 ### Recurring contracts: designed, initially disabled
@@ -111,6 +115,8 @@ An immutable BillingPlan snapshots approved amount/currency/interval/count/provi
 Recurring callback HMAC input is **different**: `payment_id + "|" + stored_provider_subscription_id`. Verify merchant ownership, plan and corresponding paid invoice/payment. Raw provider events use the same invariant checks and locked transition service. Duplicate/late activation cannot undo cancellation; a paid captured invoice may settle legitimate earlier obligations without re-enabling future collection. [Razorpay recurring verification](https://razorpay.com/docs/payments/subscriptions/integration-guide).
 
 `POST /commerce/subscriptions/{id}/cancel` records cancellation intent with CAS and idempotency, sets cancel_at_period_end, and schedules provider `cancel_at_cycle_end=1`. Preserve paid-through access and show provider pending state during an outage; never silently drop the saved cancellation. `DELETE /commerce/mandates/{id}` requires fresh authentication and records revocation_pending until provider confirmation, which becomes cancelled. It stops future collection without erasing already-earned access. Existing cancellation/revocation endpoints work even when new recurring checkout is disabled. Pause/upgrade/proration are not initial API actions; provider paused state can still be represented honestly.
+
+Paddle (US/GB, spec 4.6): cancel queues `subscription.cancel` with `provider='paddle'`; the worker reads the subscription, POSTs `cancel` (`effective_from: next_billing_period`) at most once per decision, and Paddle's `subscription_locked_renewal` refusal inside the 30-minute renewal window leaves the job pending with `confirmation_not_before` 30 minutes later (F26). `POST /commerce/subscriptions/{id}/portal` (fresh session) returns `PortalSession` `{url, expires:'session'}`, `private, no-store`, never stored; `portal_unavailable` (409) for other agreements. Paddle refunds are full only (`refund_amount_must_be_full`, 422); the adjustment is created once and the refund is `processed` only when Paddle reports it `approved` (`pending_approval`→`pending`, `rejected`→`failed`). Chargeback adjustments revoke the order's entitlement and send it to review.
 
 Invoice headers point to immutable numbered revisions, approved issuer/tax fields and payment allocations. Paid invoices are not edited in place; corrections/refunds use linked financial revisions/credit notes under staff policy. Private PDF grants expire<=120s. No client-provided invoice total, tax entity or arbitrary URL is accepted.
 
@@ -128,7 +134,7 @@ Publication is Draft → Ready → Live, with retirement/withdrawal explicit. Ea
 
 Direct upload intents validate staff scope, asset type/MIME/size/hash and edition revision. Authorize R2 PUT or managed Stream TUS; never accept arbitrary client object keys. UploadComplete does not declare the asset ready: inspect stored bytes/hash/MIME and provider processing, leaving processing/failed honestly. CreateUploadIntent returns an initial asset version/ETag; GetAssetState supports bounded polling and subsequent If-Match. Rights/source documents remain staff-private.
 
-`/health/live` is minimal process liveness and is the native Render health-check route/origin-secret exception. It does not query the DB or expose versions/configuration. `/health/ready` is an optional operator/synthetic database/migration probe with a separate header secret; do not assume Render native health checks can supply it. No new monitoring service is required. 503 readiness is a signal, not authority to declare a payment failed.
+`/health/live` is minimal process liveness and is the native Render health-check route/origin-secret exception. It does not query the DB or expose versions/configuration. `/health/ready` is an optional operator/synthetic database/migration probe with a separate header secret; do not assume Render native health checks can supply it. No new monitoring service is required. 503 readiness is a signal, not authority to declare a payment failed. `/health/security` is the security monitor's summary behind the same probe-header secret (constant time, `private, no-store`): booleans, modes, classes and counts only, never a secret, URL, email or user id.
 
 ## Privacy and legacy obligations
 
@@ -265,10 +271,12 @@ All paths below have the `/api/v1` prefix. The OpenAPI file contains exact statu
 | getSubscription | GET | `/commerce/subscriptions/{subscription_id}` | P0 |
 | verifySubscription | POST | `/commerce/subscriptions/{subscription_id}/verify` | P0; RECURRING_PASS_ENABLED_AND_MERCHANT_APPROVED |
 | cancelSubscription | POST | `/commerce/subscriptions/{subscription_id}/cancel` | P0 |
+| createSubscriptionPortalSession | POST | `/commerce/subscriptions/{subscription_id}/portal` | P0; Paddle only |
 | revokeMandate | DELETE | `/commerce/mandates/{mandate_id}` | P0 |
 | getInvoice | GET | `/commerce/invoices/{invoice_id}` | P0 |
 | downloadInvoice | POST | `/commerce/invoices/{invoice_id}/download` | P0 |
 | receiveRazorpayWebhook | POST | `/webhooks/razorpay` | P0 |
+| receivePaddleWebhook | POST | `/webhooks/paddle` | Paddle amendment 28 Nov 2026 (US/GB, sandbox); PADDLE_ENABLED |
 | contactSupport | POST | `/contact` | P0 |
 | listPrivacyRequests | GET | `/me/privacy/requests` | P0 |
 | createPrivacyRequest | POST | `/me/privacy/requests` | P0 |
@@ -289,6 +297,7 @@ All paths below have the `/api/v1` prefix. The OpenAPI file contains exact statu
 | reconcileOrder | POST | `/staff/orders/{order_id}/reconcile` | P0 |
 | liveness | GET | `/health/live` | P0 |
 | readiness | GET | `/health/ready` | P0 |
+| securitySummary | GET | `/health/security` | P0 |
 
 
 ## Contract verification and limits

@@ -11,8 +11,22 @@
       },
       "contact_sheet": "film-01-contact.jpg",
       "lufs": -16.0,
-      "sha256": "869ffc90bbe47c114e0b608e797b2f575893e38ef4025ce5d35864214fd6b84d",
-      "true_peak": -1.4
+      "qc_accepted": [
+        "f01s007-007"
+      ],
+      "sha256": "5b578745d06acc98305ae1a4c3fcf89de0cb8bb8fbd7d04e0329150c976d210d",
+      "suspect_truncated": [
+        {
+          "chars": 133,
+          "chars_per_s": 18.78,
+          "reasons": [
+            "18.8 chars/s > 1.6 x job median 11.2"
+          ],
+          "seconds": 7.082,
+          "unit_key": "f01s007-007"
+        }
+      ],
+      "true_peak": -1.3
     }
   },
   "listening": "unassessed until the owner reviews the package",

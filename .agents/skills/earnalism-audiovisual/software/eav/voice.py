@@ -21,6 +21,10 @@ Continuous-take style (owner 2026-11-24, ElevenLabs narration; eav.take, `import
             sentence unit already carries its natural pause. The units are the default sentence
             units (never grouped); no pause is added inside a scene or between reel lines, and
             only TAKE_SCENE_PAUSE_MS after a film scene's last unit. Excludes the other modes.
+
+Parler length limit (main, Bengali casting): outside the continuous-take style every sentence longer than
+MAX_UNIT_CHARS is split at clause punctuation (split_unit) into parts that pause CLAUSE_PAUSE_MS; the
+storyteller grouping only ever groups whole sentences, never the parts of a split one.
 """
 from .text import estimate_seconds, sentences, words
 
@@ -29,6 +33,90 @@ PARAGRAPH_PAUSE_MS = 800
 HEADING_PAUSE_MS = 1200
 REEL_LINE_PAUSE_MS = 400  # Squint pacing between reel lines (block kind "line")
 MAX_CLAUSE_WORDS = 12
+CLAUSE_PAUSE_MS = 150  # after a part of a sentence split to fit MAX_UNIT_CHARS
+# Indic Parler-TTS stops at a hard ~30 s per generate(); at the measured ~11 characters/second
+# 200 characters is about 18 s, well under the cap (applies to every language).
+MAX_UNIT_CHARS = 200
+CLAUSE_MARKS = ";:,—–।॥"
+_CLOSERS = "\"'”’)]»"
+_RUN = CLAUSE_MARKS + _CLOSERS  # a clause split falls after the whole punctuation run, e.g. ";—"
+
+
+def _has_word(s: str) -> bool:
+    return any(c.isalnum() for c in s)
+
+
+def _clause_points(text: str) -> list:
+    """(end of left part, start of right part) after each clause-punctuation run, whether or not
+    a space follows it (",আর", "গেল;—এখানে"); never between digits (1,000 or 10:30)."""
+    points, i = [], 0
+    while i < len(text):
+        if text[i] not in CLAUSE_MARKS:
+            i += 1
+            continue
+        j = i
+        while j < len(text) and text[j] in _RUN:
+            j += 1
+        k = j
+        while k < len(text) and text[k].isspace():
+            k += 1
+        digits = k == j and i > 0 and j < len(text) and text[i - 1].isdigit() and text[j].isdigit()
+        if not digits and _has_word(text[:j]) and _has_word(text[k:]):
+            points.append((j, k))
+        i = j
+    return points
+
+
+def _space_points(text: str) -> list:
+    """(end of left part, start of right part) at each whitespace run between words."""
+    points, i = [], 0
+    while i < len(text):
+        if not text[i].isspace():
+            i += 1
+            continue
+        k = i
+        while k < len(text) and text[k].isspace():
+            k += 1
+        if _has_word(text[:i]) and _has_word(text[k:]):
+            points.append((i, k))
+        i = k
+    return points
+
+
+def split_unit(text: str, limit: int = MAX_UNIT_CHARS) -> list:
+    """Split a sentence into [(part, separator after it)] with every part at most `limit` characters.
+
+    Clause punctuation only, while the text has any: the point closest to the middle that leaves
+    both pieces within the limit, else the one closest to the middle, recursing on each piece.
+    Whitespace (closest to the middle, likewise) only for a piece with no clause mark at all;
+    never inside a word. Parts keep their exact characters: "".join(part + separator) is `text`
+    byte for byte (the separator is "" after punctuation with no space, and for the last part).
+    """
+    if len(text) <= limit:
+        return [(text, "")] if text else []
+    points = _clause_points(text) or _space_points(text)
+    if not points:
+        raise ValueError(f"a {len(text)}-character run has no space or clause mark to split at; it "
+                         f"cannot fit the {limit}-character voice-unit limit: {text[:40]!r}...")
+    middle = len(text) / 2
+    fits = [p for p in points if p[0] <= limit and len(text) - p[1] <= limit]
+    j, k = min(fits or points, key=lambda p: abs(p[0] - middle))
+    left, right = split_unit(text[:j], limit), split_unit(text[k:], limit)
+    return left[:-1] + [(left[-1][0], text[j:k])] + right
+
+
+def block_parts(text: str, language: str = "en") -> list:
+    """[(unit text, ends its sentence, joiner)] for one block, in order; "".join(text + joiner)
+    is the block's whitespace-normalised text (sentences are joined by one space)."""
+    out = []
+    sents = sentences(text, language)
+    for n, s in enumerate(sents):
+        parts = split_unit(s)
+        for k, (p, sep) in enumerate(parts):
+            last = k == len(parts) - 1
+            out.append((p, last, (" " if n < len(sents) - 1 else "") if last else sep))
+    return out
+
 
 # Storyteller style
 STYLE_KEYS = ("group", "pauses", "direct", "continuous")
@@ -87,15 +175,20 @@ def _fits(texts: list, language: str) -> bool:
             and estimate_seconds(joined, language, GROUP_WPM) <= MAX_GROUP_SECONDS)
 
 
-def _groups(sents: list, language: str, group: bool) -> list:
+def _groups(parts: list, language: str, group: bool) -> list:
+    """[(texts, sentence_end)] from parts [(text, sentence_end)]: with `group`, consecutive whole sentences
+    (never the parts of a split one) become one unit while they fit."""
     if not group:
-        return [[s] for s in sents]
-    out = []
-    for s in sents:
-        if out and not _turn_break(out[-1][-1], s) and _fits(out[-1] + [s], language):
-            out[-1].append(s)
+        return [([p], end) for p, end in parts]
+    out, whole = [], []
+    for i, (p, end) in enumerate(parts):
+        whole_here = end and (i == 0 or parts[i - 1][1])
+        if (out and whole_here and whole[-1] and not _turn_break(out[-1][0][-1], p)
+                and _fits(out[-1][0] + [p], language)):
+            out[-1][0].append(p)
         else:
-            out.append([s])
+            out.append(([p], end))
+            whole.append(whole_here)
     return out
 
 
@@ -105,40 +198,51 @@ def _ending(text: str) -> str:
 
 def _segments(scene: dict, language: str, style: dict) -> list:
     """[(block, text, pause_after_ms)] for every unit of the scene, in order."""
+    return [s[:3] for s in _segments_full(scene, language, style)]
+
+
+def _segments_full(scene: dict, language: str, style: dict) -> list:
+    """[(block, text, pause_after_ms, boundary)] for every unit of the scene, in order; boundary is what ends
+    the unit: "clause", "sentence", "heading", "line" or "paragraph" (see unit_boundaries)."""
     blocks = scene.get("blocks")
     if not blocks:
         blocks = [{"kind": "paragraph", "text": t} for t in scene["text"].split("\n\n")]
     segs = []
     for block in blocks:
         kind = block.get("kind")
-        sents = sentences(block["text"], language)
-        groups = _groups(sents, language, style.get("group") and kind == "paragraph")
-        for i, g in enumerate(groups):
+        if style.get("continuous"):   # an imported take: whole sentences, never split
+            parts = [(s, True) for s in sentences(block["text"], language)]
+        else:
+            parts = [(p, end) for p, end, _ in block_parts(block["text"], language)]
+        groups = _groups(parts, language, style.get("group") and kind == "paragraph")
+        for i, (g, sentence_end) in enumerate(groups):
             text = " ".join(g)
             last = i == len(groups) - 1
-            if not last:
-                pause = SENTENCE_PAUSE_MS
+            if not sentence_end:
+                pause, boundary = CLAUSE_PAUSE_MS, "clause"
+            elif not last:
+                pause, boundary = SENTENCE_PAUSE_MS, "sentence"
             elif kind == "heading":
-                pause = HEADING_PAUSE_MS
+                pause, boundary = HEADING_PAUSE_MS, "heading"
             elif kind == "line":
-                pause = REEL_LINE_PAUSE_MS
+                pause, boundary = REEL_LINE_PAUSE_MS, "line"
             else:
-                pause = PARAGRAPH_PAUSE_MS
-            if style.get("pauses") and kind == "paragraph":
+                pause, boundary = PARAGRAPH_PAUSE_MS, "paragraph"
+            if style.get("pauses") and kind == "paragraph" and sentence_end:
                 end = _ending(text)
                 if end.endswith(("?", "!")):
                     pause = max(pause, QUESTION_PAUSE_MS)
                 if end.endswith(("...", "…", "—", "–", "-")):
                     pause = max(pause, SUSPENSE_PAUSE_MS)
-                if not last and _turn_break(g[-1], groups[i + 1][0]):
+                if not last and _turn_break(g[-1], groups[i + 1][0][0]):
                     pause = max(pause, DIALOGUE_TURN_PAUSE_MS)
-            segs.append((block, text, pause))
+            segs.append((block, text, pause, boundary))
     if style.get("continuous"):  # the take holds its own pauses; only a film scene end is added
         return [(block, text, TAKE_SCENE_PAUSE_MS if i == len(segs) - 1 and block.get("kind") != "line"
-                 else 0) for i, (block, text, _) in enumerate(segs)]
+                 else 0, b) for i, (block, text, _, b) in enumerate(segs)]
     if style.get("pauses") and segs and segs[-1][0].get("kind") == "paragraph":
-        block, text, pause = segs[-1]
-        segs[-1] = (block, text, max(pause, SCENE_PAUSE_MS))
+        block, text, pause, b = segs[-1]
+        segs[-1] = (block, text, max(pause, SCENE_PAUSE_MS), b)
     return segs
 
 
@@ -250,3 +354,11 @@ def audition_units(passages: dict, variants: list, language: str, directions=Non
                                  directions if direct and directions else None):
                 units.append(dict(u, unit_key=f"{name}__{u['unit_key']}"))
     return units
+
+
+def unit_boundaries(scene: dict, language: str = "en", style=None) -> list:
+    """What ends each voice unit of the scene, in voice_units order (the same rules that choose
+    its pause_after_ms): "clause" (a part of a split sentence), "sentence" (a sentence inside its
+    block), "heading", "line" (a reel line) or "paragraph" (the end of any other block). The
+    expressive layer (eav.expressive) reads it; voice_units itself is unchanged."""
+    return [s[3] for s in _segments_full(scene, language, _style(style))]

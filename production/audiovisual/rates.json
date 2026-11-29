@@ -1,15 +1,15 @@
 {
   "narration": {
-    "s_per_step": 30.0,
+    "s_per_step": 8.2,
     "units_per_hour": 1.94,
     "steps": 1,
     "decode_s": 900,
     "export_s": 120,
-    "source": "ESTIMATE — replace with measured values after the first run",
-    "basis": "Indic Parler-TTS on L4 has no measured run in this repo. One step = one voice unit (one sentence); 30 s per unit is a conservative allowance for long Bengali sentences. decode_s covers pip install, model download and load. units_per_hour 1.94 is the L4 rate observed in skills/earnalism-video/software/WAN22_COLAB.md (v17: 'one L4 at 1.94CU/hour')."
+    "source": "MEASURED — Modal L4, GitHub run 45825344446 (বিচারক narration chunk narration-film-01-r3-c1of2-r1), 26 Nov 2026",
+    "basis": "54 voice units (batch 8, bf16, default attention) took 437.7 s of notebook time including model load: 8.1 s per unit, rounded up to 8.2. Units are now <= 200 characters (shorter than in that run), so this is conservative. decode_s 900 kept: the first Modal run spent ~915 s on image build, pip and model download before the clock; later runs reuse the cached weights. units_per_hour 1.94 is the Colab L4 rate (Colab CU accounting only; Modal is capped in dollars)."
   },
   "stills": {
-    "s_per_step": 10.0,
+    "s_per_step": 3.0,
     "units_per_hour": 1.94,
     "steps": 4,
     "decode_s": 900,
@@ -17,8 +17,8 @@
     "gate_setup_s": 300,
     "gate_s_per_still": 6,
     "gate_source": "ESTIMATE — the stills gate (pip install mediapipe, two MediaPipe files, OWLv2 + DINOv2 downloads and load: 300 s; face, hand, OWLv2 and DINOv2 per still: 6 s). Replace with measured values from the first gated run; forecast gate_s = gate_setup_s + gate_s_per_still x stills, added after the margin.",
-    "source": "ESTIMATE — replace with measured values after the first run",
-    "basis": "FLUX.1-schnell, 4 steps, guidance 0, enable_model_cpu_offload on L4: no measured run in this repo. 10 s/step (40 s per image incl. offload swaps) is a conservative allowance. decode_s covers pip install, the ~33 GB weight download and load. units_per_hour 1.94 as for narration."
+    "source": "MEASURED — Modal L40S, run of stills-film-01-r4-c1of2 (বিচারক film stills chunk 1), 27 Nov 2026",
+    "basis": "39 stills (FLUX.1-schnell, 4 steps, guidance 0, 1344x768, enable_model_cpu_offload) took 519.9 s of notebook time including model load: 11.9 s per still including offload swaps, about 3.0 s per step at 4 steps. decode_s 900 and export_s 120 kept (the first run also paid image build, pip and weight download; later runs reuse the cached weights), so the forecast stays conservative. units_per_hour 1.94 is the Colab L4 rate (Colab CU accounting only; Modal is capped in dollars)."
   },
   "music": {
     "s_per_step": 3.0,

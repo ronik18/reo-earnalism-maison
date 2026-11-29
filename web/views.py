@@ -1,3 +1,4 @@
+import hashlib
 import re
 from functools import wraps
 import json
@@ -13,6 +14,8 @@ from django.shortcuts import render
 from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
 
+from billing.founding import founding_plans_open, founding_prices
+from core.api import DomainError
 from .i18n import catalogue, text
 
 
@@ -61,6 +64,9 @@ def context(request, locale, **extra):
         "content_languages": [{"code":"en","label":"English"},{"code":"bn","label":"Bengali"}],
         "return_to": safe_return(request.POST.get("return_to", request.GET.get("return_to", request.get_full_path())), locale),
         "next_page_url":None,
+        # A visitor who arrived on a tagged campaign link returns to that page after signing up,
+        # which also carries the first-party attribution tags (docs/CAMPAIGN_LINKS.md).
+        "signup_return_to": safe_return(request.get_full_path(), locale) if request.method == "GET" and request.GET.get("utm_source") else reverse("web:explore", args=["en"]),
         "safe_request_id":str(getattr(request,"request_id","")), "retry_url":safe_return(request.get_full_path(),locale) if request.method=="GET" else "",
         "free_access":getattr(django_settings,"FREE_ACCESS_ENABLED",False),
         "free_access_available":getattr(django_settings,"FREE_ACCESS_ENABLED",False) and trusted_territory(request) in django_settings.MAISON_PUBLICATION_TERRITORIES,
@@ -73,7 +79,10 @@ def page(request, locale, template, status=200, **extra):
     if next_cursor:
         query=request.GET.copy();query['cursor']=next_cursor
         extra['next_page_url']=request.path+'?'+query.urlencode()
-    response = render(request, template, context(request, locale, **extra), status=status)
+    values = context(request, locale, **extra)
+    from .seo import page_meta
+    values["meta"] = page_meta(request, values, template)
+    response = render(request, template, values, status=status)
     # Local first implementation. Shared caching is qualified separately by Lane D.
     response["Cache-Control"] = "private, no-store, max-age=0"
     response["Referrer-Policy"] = "strict-origin-when-cross-origin"
@@ -95,6 +104,11 @@ def domain_view(fn):
                 raise Http404
             return fn(request, locale="en", **kwargs)
         except DomainError as exc:
+            if (getattr(exc, "status", 400) == 401 and request.method in ("GET", "HEAD")
+                    and not request.user.is_authenticated):
+                # A page that needs an account sends a signed-out reader to sign in and back.
+                return HttpResponseRedirect(reverse("web:sign-in", args=["en"]) + "?" + urlencode(
+                    {"return_to": safe_return(request.get_full_path(), "en")}))
             return error_page(request, locale, getattr(exc, "code", "error"), getattr(exc, "status", 400))
         except (ObjectDoesNotExist, ValueError):
             return error_page(request, locale, "not_found", 404)
@@ -183,13 +197,21 @@ def search(request, locale):
     shelf_request.GET.pop("cursor", None)
     shelf_request.GET.pop("limit", None)
     shelves = catalog_payload(shelf_request, content_locale, collection_index)["items"]
-    return page(request, locale, "web/search.html", collections=shelves, cards=data["items"], next_cursor=data["next_cursor"], selected=selected, content_locale=content_locale, content_languages=content_languages(request), active_nav="explore")
+    return page(request, locale, "web/search.html", collections=shelves, cards=data["items"], next_cursor=data["next_cursor"], selected=selected, content_locale=content_locale, content_languages=content_languages(request), active_nav="explore",
+                # The unfiltered Explore hub links to every title, so search engines may index it; filtered and search results stay out.
+                allow_index=not django_settings.LOCAL and request.path.endswith("/explore/") and not request.GET)
+
+
+def edition_creators(edition_id):
+    # Same source as the catalog cards' creators (Work.creators); edition_detail keeps its closed API shape.
+    from library.models import Edition
+    return Edition.objects.filter(pk=edition_id).values_list("work__creators", flat=True).first() or []
 
 
 @require_GET
 @domain_view
 def title(request, locale, identifier):
-    from library.services import edition_detail, edition_units, get_edition_by_slug, catalog_cards
+    from library.services import edition_detail, edition_translation, edition_units, get_edition_by_slug, catalog_cards
     try:
         edition_id = UUID(identifier)
     except ValueError:
@@ -227,7 +249,11 @@ def title(request, locale, identifier):
         {"kind": "film", "available": watch_ready, "url": reverse("web:video", args=[locale, edition["edition_id"]]) if watch_ready else None},
     ]
     length = {"minutes": read_minutes(total_read_chars(edition["edition_revision_id"])), "parts": len(units)}
-    return page(request, locale, "web/title.html", formats=title_formats, length=length, edition=edition, units=units, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=listen_ready, video_available=watch_ready, audio_sample=sample.get("audio"), allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
+    from learning.classroom import is_teacher
+    creators = edition_creators(edition["edition_id"])
+    # A one-part story whose only unit is named after the book needs no Contents list.
+    single_unit_is_book = len(units) == 1 and " ".join(str(units[0].get("title") or "").split()).casefold() == " ".join(str(edition["title"]).split()).casefold()
+    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=listen_ready, video_available=watch_ready, audio_sample=sample.get("audio"), allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
 
 
 READ_CHARS_PER_MINUTE = 900  # The one Python estimate: title length, preview ending. The reader toolbar's own copy is client/state.ts minutesRemaining.
@@ -282,7 +308,7 @@ def preview_ending(request, locale, edition_id, edition, document, destination):
 @require_GET
 @domain_view
 def reader(request, locale, edition_id, unit_id=None):
-    from library.services import get_reader_document, get_preview_document, edition_units
+    from library.services import get_reader_document, get_preview_document, edition_units, edition_translation, parallel_companion
     if unit_id is None:
         units = edition_units(edition_id, territory=trusted_territory(request), user=request.user)
         if not units:
@@ -317,10 +343,14 @@ def reader(request, locale, edition_id, unit_id=None):
     destination = request.get_full_path()
     if document.get("preview") and document.get("boundary"):
         boundary = document["boundary"]
-        destination = reverse("web:reader", args=[locale, edition_id, unit_id]) + "?" + urlencode({"anchor":boundary["end_anchor_id"],"offset":boundary["end_offset_chars"]})
+        # The boundary may sit in a later unit when the preview spans units; return to that unit.
+        destination = reverse("web:reader", args=[locale, edition_id, document.get("boundary_unit_id") or unit_id]) + "?" + urlencode({"anchor":boundary["end_anchor_id"],"offset":boundary["end_offset_chars"]})
     bootstrap.update(free_access=getattr(django_settings,"FREE_ACCESS_ENABLED",False),preview=bool(document.get("preview")),title_url=reverse("web:title",args=[locale,edition_id]),sign_in_url=reverse("web:sign-in",args=[locale])+"?"+urlencode({"return_to":destination}),pass_url=reverse("web:pass",args=[locale])+"?"+urlencode({"return_to":destination}))
     if document.get("preview"):
-        bootstrap["next_unit_url"]=None
+        # The preview may run on into the next unit (it counts the whole story); otherwise it ends here.
+        bootstrap["preview_continues"]=bool(document.get("preview_continues"))
+        if not bootstrap["preview_continues"]:
+            bootstrap["next_unit_url"]=None
         bootstrap["player_url"]=None
         bootstrap.update(preview_ending(request, locale, edition_id, edition, document, destination))
     saved_theme = None
@@ -336,7 +366,24 @@ def reader(request, locale, edition_id, unit_id=None):
         from .i18n import text as ui_text
         before, _, after = ui_text("preview_signin_finish").partition("{title}")
         preview_copy = {"before": before, "after": after, "minutes": bootstrap.get("remaining_minutes")}
-    return page(request, locale, "web/reader.html", document=document, preview_copy=preview_copy, preview_bootstrap=bootstrap, format_switch=format_switch, edition=edition, bootstrap=bootstrap, focused=True, active_nav="explore", return_to=destination, reader_theme=saved_theme, has_chapters=any(p.get("kind") == "heading" for p in document.get("paragraphs", [])))
+    pair = None if document.get("preview") or not request.user.is_authenticated else parallel_rows(document, parallel_companion(request.user, edition_id, unit_id, territory=trusted_territory(request)))
+    return page(request, locale, "web/reader.html", document=document, preview_copy=preview_copy, preview_bootstrap=bootstrap, format_switch=format_switch, edition=edition, creators=edition_creators(edition["edition_id"]), translation=edition_translation(edition["edition_id"]), pair=pair, bootstrap=bootstrap, focused=True, active_nav="explore", return_to=destination, reader_theme=saved_theme, has_chapters=any(p.get("kind") == "heading" for p in document.get("paragraphs", [])))
+
+
+def parallel_rows(document, companion):
+    """Step 3.2 side-by-side rows, original language first; None unless the shown text aligns exactly with the companion."""
+    if not companion or [p["kind"] for p in document["paragraphs"]] != [p["kind"] for p in companion["paragraphs"]]:
+        return None
+    current = document["edition"]["locale"]
+    other = companion["edition"]["locale"]
+    rows = []
+    for mine, theirs in zip(document["paragraphs"], companion["paragraphs"]):
+        cells = [{"paragraph": mine, "locale": current, "companion": False}, {"paragraph": theirs, "locale": other, "companion": True}]
+        rows.append(cells if companion["current_is_original"] else cells[::-1])
+    columns = [{"locale": current, "original": True}, {"locale": other, "original": False}]
+    if not companion["current_is_original"]:
+        columns = [{"locale": other, "original": True}, {"locale": current, "original": False}]
+    return {"rows": rows, "columns": columns, "translation": companion["translation"]}
 
 
 class EmailForm(forms.Form):
@@ -475,7 +522,7 @@ def password_reset_confirm(request, locale, token):
         try:
             from accounts.password_consent import validate_password_purpose_consent
             consent = validate_password_purpose_consent({"password_purpose_consent": request.POST.get("password_purpose_consent") == "on", "password_purpose_version": request.POST.get("password_purpose_version")})
-            confirm_password_reset(token, request.POST.get("password", ""), password_consent=consent)
+            confirm_password_reset(token, request.POST.get("password", ""), password_consent=consent, request=request)
         except DomainError as exc:
             return page(request, locale, "web/auth.html", status=exc.status, auth_mode="reset-confirm", error_key="token_expired" if exc.code == "action_token_invalid" else "invalid_input")
         return page(request, locale, "web/auth.html", auth_mode="sign-in", notice_key="password_changed")
@@ -577,11 +624,168 @@ def settings(request, locale):
     })
 
 
+PASS_ANCHORS = [
+    {"name": "Storytel", "price": "INR 149/month", "source_url": "https://www.storytel.com/in"},
+    {"name": "Kuku FM", "price": "INR 899/year", "source_url": "https://inc42.com/buzz/after-2-5-mn-paid-subscribers-kuku-fm-25-mn-fuel-expansion/"},
+    {"name": "SpeakX", "price": "about INR 300/month", "source_url": "https://www.magzter.com/de/stories/newspaper/Mint-Ahmedabad/STARTUPS-HELP-SMALLTOWN-INDIA-BREAK-BIGCITY-ENGLISH-BARRIER"},
+]
+
+
+def _rupees(minor):
+    """Minor units as shown in the Pass wording (INR, USD, GBP): 9900 -> 99, 12950 -> 129.50, 399 -> 3.99."""
+    return f"{minor // 100}" if minor % 100 == 0 else f"{minor // 100}.{minor % 100:02d}"
+
+
+def _market_plans(market):
+    """{unit: BillingPlan or None} of the latest offer versions a market sells (India: the founding plans)."""
+    from billing.founding import latest_founding_plans
+    from billing.market_pass import latest_market_plans
+    return latest_founding_plans() if market == "IN" else latest_market_plans(market)
+
+
+def _plans_open_for_qualifier(user, plans):
+    """Free access on: the market's latest plans are switched on test-only offers this member may buy (the one purchase
+    gate, billing.gates.is_sandbox_qualifier: the owner's staff account in test/sandbox mode only)."""
+    from billing.gates import is_sandbox_qualifier
+    from django.utils import timezone
+    now = timezone.now()
+    return all(p is not None and p.merchant_approved_at is not None and p.offer.approved and p.offer.active
+               and (p.offer.expires_at is None or p.offer.expires_at > now) and is_sandbox_qualifier(user, p.offer)
+               for p in plans.values())
+
+
+def _market_price_minor(user, market, plans):
+    """{unit: price_minor} the member would pay. India: `founding.offer_for`, so a returning founding member sees the
+    price-locked version they keep (spec 3.3); US/GB: the latest offers (`market_prices`)."""
+    from billing.founding import offer_for
+    from billing.market_pass import market_prices
+    if market != "IN":
+        return market_prices(market)
+    if getattr(user, "is_authenticated", False):
+        try:
+            offers = {unit: offer_for(user, unit) for unit in plans}
+        except DomainError:
+            return None
+        return {unit: o.price_minor for unit, o in offers.items()} if all(o.currency == "INR" for o in offers.values()) else None
+    return founding_prices()
+
+
+def _listed_qualifier(user):
+    """Free access on: the owner's staff account listed in MAISON_SANDBOX_QUALIFIERS (owner answer O3). It may declare
+    a residence and, once a test-only offer is switched on for a run, see that market's Pass; everyone else keeps the
+    free page. Buying still passes the one purchase gate per offer."""
+    if not getattr(django_settings, "FREE_ACCESS_ENABLED", False) or not getattr(user, "is_authenticated", False):
+        return False
+    if not (user.is_active and user.is_staff and getattr(user, "is_verified", False)):
+        return False
+    email = (getattr(user, "email", "") or "").strip().casefold()
+    return bool(email) and email in getattr(django_settings, "MAISON_SANDBOX_QUALIFIERS", frozenset())
+
+
+def pass_market(request):
+    """The Pass page's market context (spec section 8; Task 9 interfaces).
+
+    market_state: 'free' (free access on: today's free page), 'declare' (no residence yet and the edge country is a
+    paid market), 'edge_mismatch' (residence differs from the trusted edge country: no price), 'no_paid_plan' (no paid
+    plan in that country), 'open' (prices shown: the plans can be bought now) or 'closed'. While free access is on,
+    only a listed sandbox qualifier sees anything but 'free'. A signed-out visitor is shown the paid market of the
+    edge country, as before; buying still needs a declared residence (checkout re-checks it).
+    """
+    from billing.markets import MARKETS
+    from billing.market_pass import market_plans_open
+    user = request.user
+    edge = trusted_territory(request)
+    free = getattr(django_settings, "FREE_ACCESS_ENABLED", False)
+    qualifier = _listed_qualifier(user)
+    paid = [code for code in ("IN", "US", "GB") if code in django_settings.MAISON_PAID_MARKETS
+            and code in django_settings.MAISON_SERVICE_TERRITORIES and code in MARKETS]
+    result = {"market": None, "market_state": "free", "market_prices": None, "qualifier": qualifier, "residence": None,
+              "residence_options": [{"code": code, "key": f"residence_option_{code}"} for code in paid], "subscription_running": False}
+    if free and not qualifier:
+        return result
+    market, state = None, "no_paid_plan"
+    if getattr(user, "is_authenticated", False):
+        from accounts.models import BillingResidence
+        residence = result["residence"] = BillingResidence.objects.filter(user_id=user.pk).first()
+        if residence is None:
+            state = "declare" if edge in paid else "no_paid_plan"
+        elif residence.country != edge:
+            state = "edge_mismatch"
+        elif residence.country in paid:
+            market = residence.country
+    elif edge in paid:
+        market = edge
+    if market is not None:
+        plans = _market_plans(market)
+        if free:
+            state = "open" if _plans_open_for_qualifier(user, plans) else "free"
+        else:
+            state = "open" if (founding_plans_open() if market == "IN" else market_plans_open(market)) else "closed"
+        if state == "open":
+            minor = _market_price_minor(user, market, plans)
+            if minor and set(minor) == {"month", "year"}:
+                result["market_prices"] = {unit: _rupees(value) for unit, value in minor.items()}
+            else:
+                state = "closed"
+        if market != "IN" and getattr(user, "is_authenticated", False):
+            # One Pass subscription at a time (checkout refuses a second): say so instead of offering one.
+            from billing.paddle_lifecycle import RUNNING
+            from billing.subscription_models import Subscription
+            result["subscription_running"] = Subscription.objects.filter(user_id=user.pk, provider="paddle", status__in=RUNNING).exists()
+    result.update(market=market, market_state=state)
+    return result
+
+
+def _offer_card_terms():
+    """{currency: lines} each purchasable Pass card carries, server-rendered from the offer's market (Task 9 fix): the
+    market's tax line, the price lock (owner answer O2) and, for Paddle, the seller line. The island shows a Paddle card
+    as buyable only when its currency has these lines."""
+    from billing.markets import MARKETS
+    tax = {"IN": "pass_in_once", "US": "pass_us_tax", "GB": "pass_gb_tax"}
+    terms = {}
+    for code, (provider, currency) in MARKETS.items():
+        lines = {"tax": text(tax[code]), "lock": text("price_lock")}
+        if provider == "paddle":
+            lines["seller"] = text("paddle_seller")
+        terms[currency] = lines
+    return terms
+
+
+def _purchasable_offer_exists(request):
+    """True when the offers list (`/commerce/offers`: the same `eligible` check) would show this member any offer."""
+    if not getattr(request.user, "is_authenticated", False):
+        return False
+    from billing.checkout import eligible
+    from billing.models import Offer
+    for row in Offer.objects.filter(active=True, approved=True).select_related("edition__live_revision")[:100]:
+        try:
+            eligible(request.user, row, trusted_territory(request))
+        except DomainError:
+            continue
+        return True
+    return False
+
+
 @require_GET
 @domain_view
 def pass_page(request, locale):
     destination = safe_return(request.GET.get("return_to"),locale) if request.GET.get("return_to") else reverse("web:explore",args=[locale])
-    return page(request, locale, "web/pass.html", active_nav="pass", free_return_path=destination, commerce_bootstrap={"return_path":safe_return(request.GET.get("return_to"),locale)})
+    context = pass_market(request)
+    residence = context.pop("residence")
+    from accounts.residence import current_notice_version
+    bootstrap = {"return_path": safe_return(request.GET.get("return_to"), locale), "market": context["market"],
+                 "market_state": context["market_state"], "free_access": context["market_state"] == "free",
+                 "subscription_running": context["subscription_running"],
+                 "residence_version": residence.version if residence else 0, "notice_version": current_notice_version()}
+    # Closed market: offers are listed only when one can actually be bought (each card then carries its market's
+    # lines); otherwise the page says the Pass is not on sale here.
+    context["pass_closed"] = context["market_state"] == "closed" and not _purchasable_offer_exists(request)
+    bootstrap.update(offer_terms=_offer_card_terms(), list_offers=context["market_state"] == "open"
+                     or (context["market_state"] == "closed" and not context["pass_closed"]))
+    india = context["market"] == "IN" and context["market_state"] == "open"
+    return page(request, locale, "web/pass.html", active_nav="pass", free_return_path=destination, **context,
+                founding_open=india, founding_prices=context["market_prices"] if india else None, anchors=PASS_ANCHORS,
+                commerce_bootstrap=bootstrap)
 
 
 @require_GET
@@ -590,7 +794,7 @@ def learn(request, locale):
     request.user.request_territory = trusted_territory(request)
     from learning.services import tracks_page
     result=tracks_page(request,request.user,request.GET.get("content_locale") or None)
-    return page(request, locale, "web/learn.html", tracks=result["items"], next_cursor=result["next_cursor"], active_nav="learn")
+    return page(request, locale, "web/learn.html", tracks=result["items"], next_cursor=result["next_cursor"], active_nav="learn", allow_index=not django_settings.LOCAL and not request.GET)
 
 
 @require_GET
@@ -600,7 +804,180 @@ def track(request, locale, track_id):
     from learning.services import track_detail, interview_questions_page
     data = track_detail(request.user, track_id)
     result = interview_questions_page(request,request.user,track_id) if data.get("kind") == "sde_interview" and data.get("access") != "locked" else {"items":[],"next_cursor":None}
-    return page(request, locale, "web/track.html", track=data, questions=result["items"], next_cursor=result["next_cursor"], active_nav="learn")
+    from learning.classroom import is_teacher
+    return page(request, locale, "web/track.html", track=data, questions=result["items"], next_cursor=result["next_cursor"], active_nav="learn", teacher=is_teacher(request.user))
+
+
+def _require_reviewer(user):
+    if not (user.is_authenticated and user.is_active and user.is_staff and user.is_verified and user.has_perm("operations.decide_review")):
+        raise Http404
+
+
+def _read_review_json(ref):
+    """Parsed JSON of a queued review file (bounded), or None when missing, unreadable or too large."""
+    from operations import review
+    path = review._resolve(ref) if isinstance(ref, str) else None
+    try:
+        if path is None or not path.is_file() or path.stat().st_size > 2_000_000:
+            return None
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _review_detail(item, locale):
+    """What the owner needs to see to decide one item; read at view time from the bound file or bundle."""
+    from operations import review
+    summary = item.summary or {}
+    if item.kind == "post":
+        manifest = _read_review_json(summary.get("bundle_manifest"))
+        social = next((d for d in (manifest or {}).get("social") or [] if isinstance(d, dict)
+                       and f"{d.get('platform')}:{d.get('account_id')}" == summary.get("destination_key")), {})
+        video = next((a for a in (manifest or {}).get("assets") or [] if isinstance(a, dict)
+                      and a.get("id") == social.get("video_asset_id")), {})
+        return {"bundle": summary.get("bundle_manifest"), "asset_root": summary.get("asset_root"),
+                "video": video.get("path"), "caption_title": social.get("title"),
+                "caption": (social.get("description") or "")[:280], "unreadable": manifest is None}
+    detail = {"changed": review._file_sha256(item.ref) != item.sha256}
+    if item.kind == "clearance":
+        record = _read_review_json(item.ref)
+        detail.update(unreadable=record is None, status=(record or {}).get("status"),
+                      territories=(record or {}).get("territories") or [], formats=(record or {}).get("formats") or [])
+    elif item.kind == "cover":
+        detail.update({side: reverse("web:staff-review-cover", args=[locale, item.pk, side]) for side in ("front", "back")})
+    elif item.kind == "edition":
+        record = _read_review_json(item.ref) or {}
+        detail.update(method=record.get("method"), model=record.get("model"), translated_from=record.get("translated_from"),
+                      language=(record.get("edition") or {}).get("language"))
+    return detail
+
+
+@require_GET
+@domain_view
+def staff_review_cover(request, locale, item_id, side):
+    """Staff-only view of a queued cover pair, served only while it is exactly the bytes cover_provenance.json names."""
+    _require_reviewer(request.user)
+    from django.http import HttpResponse
+    from operations import review
+    from operations.models import ReviewItem
+    item = ReviewItem.objects.filter(pk=item_id, kind="cover").first()
+    if item is None or side not in ("front", "back") or review._file_sha256(item.ref) != item.sha256:
+        raise Http404
+    provenance = _read_review_json(item.ref) or {}
+    expected = (((provenance.get("sides") or {}).get(side) or {}).get("delivery") or {}).get("sha256")
+    path = review._resolve(item.ref).parent / f"{side}.jpg"
+    try:
+        raw = path.read_bytes() if path.is_file() and path.stat().st_size <= 10_000_000 else None
+    except OSError:
+        raw = None
+    if raw is None or not expected or hashlib.sha256(raw).hexdigest() != expected:
+        raise Http404
+    response = HttpResponse(raw, content_type="image/jpeg")
+    response["Cache-Control"] = "private, no-store"
+    response["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
+@require_http_methods(["GET", "POST"])
+@domain_view
+def staff_review(request, locale):
+    """Monday review page. Signed-out visitors go to sign-in and come back; a signed-in account without the review
+    permission gets a 403 that says so. POST decides the ticked items, then redirects (PRG)."""
+    user = request.user
+    if not user.is_authenticated:
+        return HttpResponseRedirect(reverse("web:sign-in", args=[locale]) + "?" + urlencode(
+            {"return_to": safe_return(reverse("web:staff-review", args=[locale]), locale)}))
+    if not (user.is_active and user.is_staff and user.is_verified and user.has_perm("operations.decide_review")):
+        return page(request, locale, "web/staff_review.html", status=403, review_denied=True, groups=[])
+    from core.api import DomainError
+    from operations import review
+    from operations.models import ReviewItem
+    error, changed_refs, status = None, [], 200
+    if request.method == "POST":
+        ids = []
+        for raw in request.POST.getlist("item"):
+            try:
+                ids.append(UUID(raw))
+            except ValueError:
+                pass
+        try:
+            count = review.decide(user, ids, request.POST.get("decision", "")) if ids else 0
+            return HttpResponseRedirect(reverse("web:staff-review", args=[locale]) + "?" + urlencode({"decided": count}))
+        except DomainError as exc:
+            error = {"REVIEW_ITEM_CHANGED": "review_changed"}.get(exc.code, "error")
+            changed_refs = (exc.details or {}).get("refs", [])
+            status = exc.status
+    notice = None
+    if request.method == "GET" and "decided" in request.GET:
+        decided = request.GET["decided"]
+        notice = {"count": int(decided)} if decided.isdigit() and int(decided) > 0 else {"count": 0}
+    selected = request.GET.get("select", "")
+    groups = [{"kind": kind, "selected": selected == kind,
+               "items": [{"item": item, "detail": _review_detail(item, locale)}
+                         for item in ReviewItem.objects.filter(status="pending", kind=kind).order_by("created_at")]}
+              for kind, _ in ReviewItem.KINDS]
+    return page(request, locale, "web/staff_review.html", status=status, groups=[g for g in groups if g["items"]],
+                review_error=error, changed_refs=changed_refs, review_notice=notice)
+
+
+@require_GET
+@member_required
+@domain_view
+def classroom(request, locale, edition_id, unit_id):
+    from learning.classroom import open_classroom
+    from library.services import edition_units
+    document = open_classroom(request.user, edition_id, unit_id, trusted_territory(request))
+    units = edition_units(edition_id, territory=trusted_territory(request), user=request.user)
+    index = next((i for i, u in enumerate(units) if u["unit_id"] == str(unit_id)), 0)
+    step = lambda i: reverse("web:classroom", args=[locale, edition_id, units[i]["unit_id"]]) if 0 <= i < len(units) else None
+    return page(request, locale, "web/classroom.html", document=document, edition=document["edition"],
+                previous_unit_url=step(index - 1), next_unit_url=step(index + 1), focused=True, active_nav="explore")
+
+
+@require_GET
+@member_required
+@domain_view
+def worksheet(request, locale, track_id):
+    from django.http import HttpResponse
+    from learning.classroom import require_teacher
+    from learning.worksheet import render
+    require_teacher(request.user)
+    answers = request.GET.get("answers") == "1"
+    response = HttpResponse(render(track_id, answers=answers), content_type="application/pdf")
+    response["Content-Disposition"] = f'attachment; filename="earnalism-{"answer-key" if answers else "worksheet"}-{track_id}.pdf"'
+    response["Cache-Control"] = "private, no-store"
+    return response
+
+
+@require_POST
+@member_required
+@domain_view
+def certificate_issue(request, locale, track_id):
+    request.user.request_territory = trusted_territory(request)
+    from learning.services import issue_certificate
+    cert = issue_certificate(request.user, track_id, request.POST.get("display_name", ""))
+    return HttpResponseRedirect(reverse("web:certificate", args=[locale, cert.id]))
+
+
+@require_GET
+@domain_view
+def certificate(request, locale, certificate_id):
+    from learning.services import certificate_public
+    data = certificate_public(certificate_id)
+    owner = data.pop("owner_id")
+    own = request.user.is_authenticated and owner == request.user.pk
+    return page(request, locale, "web/certificate.html", certificate=data, own_certificate=own,
+                share_url=django_settings.PUBLIC_BASE_URL.rstrip("/") + request.path, active_nav="learn")
+
+
+@require_POST
+@member_required
+@domain_view
+def certificate_withdraw(request, locale, certificate_id):
+    from learning.services import withdraw_certificate
+    withdraw_certificate(request.user, certificate_id)
+    return HttpResponseRedirect(reverse("web:learn", args=[locale]))
 
 
 @require_GET
@@ -773,7 +1150,10 @@ def checkout(request,locale,order_id):
     order=Order.objects.filter(pk=order_id,user=request.user).first()
     if not order:
         raise Http404
-    return page(request,locale,"web/checkout.html",active_nav="pass",commerce_bootstrap={"order_id":str(order_id),"return_path":safe_return(order.return_path,locale),"free_access":getattr(django_settings,"FREE_ACCESS_ENABLED",False)})
+    from billing.gates import is_sandbox_qualifier
+    # Free access on: only the sandbox qualifier's own test-only order keeps its payment step (the one purchase gate).
+    free=getattr(django_settings,"FREE_ACCESS_ENABLED",False) and not is_sandbox_qualifier(request.user,order.offer)
+    return page(request,locale,"web/checkout.html",active_nav="pass",free_access=free,commerce_bootstrap={"order_id":str(order_id),"return_path":safe_return(order.return_path,locale),"free_access":free})
 
 
 @require_GET

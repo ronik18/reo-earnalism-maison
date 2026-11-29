@@ -1,0 +1,4348 @@
+{
+  "schema": "earnalism.audiovisual-archived-record-entries.v1",
+  "title_slug": "bicharak",
+  "from": "claude/great-gates-tpoz8n record.json (HEAD before the merge of origin/main, 29 Nov 2026)",
+  "job_ids": [
+    "music-film-01-r2",
+    "music-film-01-r3",
+    "music-film-01-r4",
+    "narration-film-01-r2",
+    "narration-film-01-r3",
+    "narration-film-01-r4",
+    "stills-film-01-r3",
+    "stills-film-01-r4"
+  ],
+  "events": [
+    {
+      "at": "2026-11-23T17:42:01.373133+00:00",
+      "detail": {
+        "job_id": "narration-film-01-r2",
+        "reason": "superseded before any run: R2 exchange template",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T17:42:01.375263+00:00",
+      "detail": {
+        "job_id": "narration-film-01-r2",
+        "reason": "superseded before any run: R2 exchange template"
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T17:42:01.560217+00:00",
+      "detail": {
+        "forecast_units": 2.6400166666666665,
+        "job_id": "narration-film-01-r3",
+        "kind": "narration"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T17:42:01.561695+00:00",
+      "detail": {
+        "job_id": "narration-film-01-r3",
+        "kind": "narration",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-11-23T17:42:01.698110+00:00",
+      "detail": {
+        "job_id": "stills-film-01-r3",
+        "reason": "superseded before any run: R2 exchange template; rebuilt as stills-film-01-r4 from the same spec",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T17:42:01.700613+00:00",
+      "detail": {
+        "job_id": "stills-film-01-r3",
+        "reason": "superseded before any run: R2 exchange template; rebuilt as stills-film-01-r4 from the same spec"
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T17:42:01.843654+00:00",
+      "detail": {
+        "forecast_units": 2.540861111111111,
+        "job_id": "stills-film-01-r4",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T17:42:01.844821+00:00",
+      "detail": {
+        "job_id": "stills-film-01-r4",
+        "kind": "stills",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-11-23T17:42:01.989708+00:00",
+      "detail": {
+        "job_id": "music-film-01-r2",
+        "reason": "superseded before any run: R2 exchange template; rebuilt as music-film-01-r3 from the same spec",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T17:42:01.991873+00:00",
+      "detail": {
+        "job_id": "music-film-01-r2",
+        "reason": "superseded before any run: R2 exchange template; rebuilt as music-film-01-r3 from the same spec"
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T17:42:02.133710+00:00",
+      "detail": {
+        "forecast_units": 1.0411333333333332,
+        "job_id": "music-film-01-r3",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T17:42:02.134644+00:00",
+      "detail": {
+        "job_id": "music-film-01-r3",
+        "kind": "music",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-11-23T17:46:05.107987+00:00",
+      "detail": {
+        "bytes": 122447,
+        "job_id": "narration-film-01-r3",
+        "key": "exports/colab-exchange/bicharak/narration-film-01-r3/inputs.zip",
+        "sha256": "16068174fa99dba5495bb39fde1f2cab90ed9a6df346af040facb5e0051cb981"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T17:47:17.883158+00:00",
+      "detail": {
+        "expires_at": "2026-11-23T23:46:37.580723+00:00",
+        "inputs_key": "exports/colab-exchange/bicharak/narration-film-01-r3/inputs.zip",
+        "inputs_sha256": "16068174fa99dba5495bb39fde1f2cab90ed9a6df346af040facb5e0051cb981",
+        "job_id": "narration-film-01-r3",
+        "outputs_key": "exports/colab-exchange/bicharak/narration-film-01-r3/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T18:16:32.864341+00:00",
+      "detail": {
+        "forecast_units": 2.6400166666666665,
+        "job_id": "narration-film-01-r4",
+        "kind": "narration"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T18:16:32.865412+00:00",
+      "detail": {
+        "job_id": "narration-film-01-r4",
+        "kind": "narration",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-11-23T18:16:41.393696+00:00",
+      "detail": {
+        "bytes": 122447,
+        "job_id": "narration-film-01-r4",
+        "key": "exports/colab-exchange/bicharak/narration-film-01-r4/inputs.zip",
+        "sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T18:17:30.282506+00:00",
+      "detail": {
+        "expires_at": "2026-11-24T00:16:53.937758+00:00",
+        "inputs_key": "exports/colab-exchange/bicharak/narration-film-01-r4/inputs.zip",
+        "inputs_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "outputs_key": "exports/colab-exchange/bicharak/narration-film-01-r4/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T20:22:34.732059+00:00",
+      "detail": {
+        "actual_units": 1.5,
+        "files": [
+          "narration/narration-film-01-r4/f01s001-001.wav",
+          "narration/narration-film-01-r4/f01s001-002.wav",
+          "narration/narration-film-01-r4/f01s001-003.wav",
+          "narration/narration-film-01-r4/f01s001-004.wav",
+          "narration/narration-film-01-r4/f01s001-005.wav",
+          "narration/narration-film-01-r4/f01s001-006.wav",
+          "narration/narration-film-01-r4/f01s002-001.wav",
+          "narration/narration-film-01-r4/f01s002-002.wav",
+          "narration/narration-film-01-r4/f01s003-001.wav",
+          "narration/narration-film-01-r4/f01s003-002.wav",
+          "narration/narration-film-01-r4/f01s003-003.wav",
+          "narration/narration-film-01-r4/f01s003-004.wav",
+          "narration/narration-film-01-r4/f01s004-001.wav",
+          "narration/narration-film-01-r4/f01s004-002.wav",
+          "narration/narration-film-01-r4/f01s004-003.wav",
+          "narration/narration-film-01-r4/f01s004-004.wav",
+          "narration/narration-film-01-r4/f01s004-005.wav",
+          "narration/narration-film-01-r4/f01s004-006.wav",
+          "narration/narration-film-01-r4/f01s005-001.wav",
+          "narration/narration-film-01-r4/f01s005-002.wav",
+          "narration/narration-film-01-r4/f01s005-003.wav",
+          "narration/narration-film-01-r4/f01s005-004.wav",
+          "narration/narration-film-01-r4/f01s005-005.wav",
+          "narration/narration-film-01-r4/f01s005-006.wav",
+          "narration/narration-film-01-r4/f01s005-007.wav",
+          "narration/narration-film-01-r4/f01s005-008.wav",
+          "narration/narration-film-01-r4/f01s005-009.wav",
+          "narration/narration-film-01-r4/f01s005-010.wav",
+          "narration/narration-film-01-r4/f01s005-011.wav",
+          "narration/narration-film-01-r4/f01s006-001.wav",
+          "narration/narration-film-01-r4/f01s006-002.wav",
+          "narration/narration-film-01-r4/f01s006-003.wav",
+          "narration/narration-film-01-r4/f01s006-004.wav",
+          "narration/narration-film-01-r4/f01s006-005.wav",
+          "narration/narration-film-01-r4/f01s007-001.wav",
+          "narration/narration-film-01-r4/f01s007-002.wav",
+          "narration/narration-film-01-r4/f01s007-003.wav",
+          "narration/narration-film-01-r4/f01s007-004.wav",
+          "narration/narration-film-01-r4/f01s007-005.wav",
+          "narration/narration-film-01-r4/f01s007-006.wav",
+          "narration/narration-film-01-r4/f01s007-007.wav",
+          "narration/narration-film-01-r4/f01s007-008.wav",
+          "narration/narration-film-01-r4/f01s007-009.wav",
+          "narration/narration-film-01-r4/f01s008-001.wav",
+          "narration/narration-film-01-r4/f01s008-002.wav",
+          "narration/narration-film-01-r4/f01s008-003.wav",
+          "narration/narration-film-01-r4/f01s008-004.wav",
+          "narration/narration-film-01-r4/f01s008-005.wav",
+          "narration/narration-film-01-r4/f01s009-001.wav",
+          "narration/narration-film-01-r4/f01s009-002.wav",
+          "narration/narration-film-01-r4/f01s009-003.wav",
+          "narration/narration-film-01-r4/f01s009-004.wav",
+          "narration/narration-film-01-r4/f01s009-005.wav",
+          "narration/narration-film-01-r4/f01s009-006.wav",
+          "narration/narration-film-01-r4/f01s009-007.wav",
+          "narration/narration-film-01-r4/f01s010-001.wav",
+          "narration/narration-film-01-r4/f01s010-002.wav",
+          "narration/narration-film-01-r4/f01s010-003.wav",
+          "narration/narration-film-01-r4/f01s010-004.wav",
+          "narration/narration-film-01-r4/f01s010-005.wav",
+          "narration/narration-film-01-r4/f01s010-006.wav",
+          "narration/narration-film-01-r4/f01s011-001.wav",
+          "narration/narration-film-01-r4/f01s011-002.wav",
+          "narration/narration-film-01-r4/f01s011-003.wav",
+          "narration/narration-film-01-r4/f01s012-001.wav",
+          "narration/narration-film-01-r4/f01s012-002.wav",
+          "narration/narration-film-01-r4/f01s012-003.wav",
+          "narration/narration-film-01-r4/f01s012-004.wav",
+          "narration/narration-film-01-r4/f01s013-001.wav",
+          "narration/narration-film-01-r4/f01s013-002.wav",
+          "narration/narration-film-01-r4/f01s013-003.wav",
+          "narration/narration-film-01-r4/f01s013-004.wav",
+          "narration/narration-film-01-r4/f01s014-001.wav",
+          "narration/narration-film-01-r4/f01s014-002.wav",
+          "narration/narration-film-01-r4/f01s014-003.wav",
+          "narration/narration-film-01-r4/f01s015-001.wav",
+          "narration/narration-film-01-r4/f01s015-002.wav",
+          "narration/narration-film-01-r4/f01s015-003.wav",
+          "narration/narration-film-01-r4/f01s016-001.wav",
+          "narration/narration-film-01-r4/f01s016-002.wav",
+          "narration/narration-film-01-r4/f01s016-003.wav",
+          "narration/narration-film-01-r4/f01s016-004.wav",
+          "narration/narration-film-01-r4/f01s016-005.wav",
+          "narration/narration-film-01-r4/f01s016-006.wav",
+          "narration/narration-film-01-r4/f01s016-007.wav",
+          "narration/narration-film-01-r4/f01s016-008.wav",
+          "narration/narration-film-01-r4/f01s017-001.wav",
+          "narration/narration-film-01-r4/f01s017-002.wav",
+          "narration/narration-film-01-r4/f01s017-003.wav",
+          "narration/narration-film-01-r4/f01s017-004.wav",
+          "narration/narration-film-01-r4/f01s017-005.wav",
+          "narration/narration-film-01-r4/f01s017-006.wav",
+          "narration/narration-film-01-r4/f01s017-007.wav",
+          "narration/narration-film-01-r4/f01s017-008.wav",
+          "narration/narration-film-01-r4/f01s018-001.wav",
+          "narration/narration-film-01-r4/f01s018-002.wav",
+          "narration/narration-film-01-r4/f01s018-003.wav",
+          "narration/narration-film-01-r4/f01s018-004.wav",
+          "narration/narration-film-01-r4/f01s018-005.wav",
+          "narration/narration-film-01-r4/f01s018-006.wav",
+          "narration/narration-film-01-r4/f01s018-007.wav",
+          "narration/narration-film-01-r4/f01s019-001.wav",
+          "narration/narration-film-01-r4/f01s019-002.wav",
+          "narration/narration-film-01-r4/f01s019-003.wav",
+          "narration/narration-film-01-r4/f01s019-004.wav",
+          "narration/narration-film-01-r4/f01s019-005.wav",
+          "narration/narration-film-01-r4/f01s019-006.wav",
+          "narration/narration-film-01-r4/f01s019-007.wav",
+          "narration/narration-film-01-r4/narration.ipynb"
+        ],
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-11-23T20:22:34.753156+00:00",
+      "detail": {
+        "job_id": "narration-film-01-r4",
+        "members": [
+          "f01s001-001.wav",
+          "f01s001-002.wav",
+          "f01s001-003.wav",
+          "f01s001-004.wav",
+          "f01s001-005.wav",
+          "f01s001-006.wav",
+          "f01s002-001.wav",
+          "f01s002-002.wav",
+          "f01s003-001.wav",
+          "f01s003-002.wav",
+          "f01s003-003.wav",
+          "f01s003-004.wav",
+          "f01s004-001.wav",
+          "f01s004-002.wav",
+          "f01s004-003.wav",
+          "f01s004-004.wav",
+          "f01s004-005.wav",
+          "f01s004-006.wav",
+          "f01s005-001.wav",
+          "f01s005-002.wav",
+          "f01s005-003.wav",
+          "f01s005-004.wav",
+          "f01s005-005.wav",
+          "f01s005-006.wav",
+          "f01s005-007.wav",
+          "f01s005-008.wav",
+          "f01s005-009.wav",
+          "f01s005-010.wav",
+          "f01s005-011.wav",
+          "f01s006-001.wav",
+          "f01s006-002.wav",
+          "f01s006-003.wav",
+          "f01s006-004.wav",
+          "f01s006-005.wav",
+          "f01s007-001.wav",
+          "f01s007-002.wav",
+          "f01s007-003.wav",
+          "f01s007-004.wav",
+          "f01s007-005.wav",
+          "f01s007-006.wav",
+          "f01s007-007.wav",
+          "f01s007-008.wav",
+          "f01s007-009.wav",
+          "f01s008-001.wav",
+          "f01s008-002.wav",
+          "f01s008-003.wav",
+          "f01s008-004.wav",
+          "f01s008-005.wav",
+          "f01s009-001.wav",
+          "f01s009-002.wav",
+          "f01s009-003.wav",
+          "f01s009-004.wav",
+          "f01s009-005.wav",
+          "f01s009-006.wav",
+          "f01s009-007.wav",
+          "f01s010-001.wav",
+          "f01s010-002.wav",
+          "f01s010-003.wav",
+          "f01s010-004.wav",
+          "f01s010-005.wav",
+          "f01s010-006.wav",
+          "f01s011-001.wav",
+          "f01s011-002.wav",
+          "f01s011-003.wav",
+          "f01s012-001.wav",
+          "f01s012-002.wav",
+          "f01s012-003.wav",
+          "f01s012-004.wav",
+          "f01s013-001.wav",
+          "f01s013-002.wav",
+          "f01s013-003.wav",
+          "f01s013-004.wav",
+          "f01s014-001.wav",
+          "f01s014-002.wav",
+          "f01s014-003.wav",
+          "f01s015-001.wav",
+          "f01s015-002.wav",
+          "f01s015-003.wav",
+          "f01s016-001.wav",
+          "f01s016-002.wav",
+          "f01s016-003.wav",
+          "f01s016-004.wav",
+          "f01s016-005.wav",
+          "f01s016-006.wav",
+          "f01s016-007.wav",
+          "f01s016-008.wav",
+          "f01s017-001.wav",
+          "f01s017-002.wav",
+          "f01s017-003.wav",
+          "f01s017-004.wav",
+          "f01s017-005.wav",
+          "f01s017-006.wav",
+          "f01s017-007.wav",
+          "f01s017-008.wav",
+          "f01s018-001.wav",
+          "f01s018-002.wav",
+          "f01s018-003.wav",
+          "f01s018-004.wav",
+          "f01s018-005.wav",
+          "f01s018-006.wav",
+          "f01s018-007.wav",
+          "f01s019-001.wav",
+          "f01s019-002.wav",
+          "f01s019-003.wav",
+          "f01s019-004.wav",
+          "f01s019-005.wav",
+          "f01s019-006.wav",
+          "f01s019-007.wav",
+          "manifest.json",
+          "narration.ipynb"
+        ],
+        "outputs_key": "exports/colab-exchange/bicharak/narration-film-01-r4/outputs.tar",
+        "outputs_tar_sha256": "695b26fd7b51fbc473fcf70957242e09013cccb6f7e6cabdb71879f0b6b26532"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T20:22:34.959369+00:00",
+      "detail": {
+        "job_id": "narration-film-01-r3",
+        "reason": "ESTIMATE (Colab Pro shows only the balance): two attempts on one L4 runtime failed before any output (protobuf 4.25.9 lacked runtime_version); ~15 min at 1.94 CU/h, rounded up. Superseded by narration-film-01-r4.",
+        "units": 0.5
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T20:22:34.971814+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "narration-film-01-r3",
+        "ran": true,
+        "reason": "ESTIMATE (Colab Pro shows only the balance): two attempts on one L4 runtime failed before any output (protobuf 4.25.9 lacked runtime_version); ~15 min at 1.94 CU/h, rounded up. Superseded by narration-film-01-r4.",
+        "units": 0.5
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T20:27:28.303442+00:00",
+      "detail": {
+        "job_id": "stills-film-01-r4",
+        "reason": "superseded before any run: model access preflight and Python 3.13 install fixes",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T20:27:28.311000+00:00",
+      "detail": {
+        "job_id": "stills-film-01-r4",
+        "reason": "superseded before any run: model access preflight and Python 3.13 install fixes"
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T20:27:28.502298+00:00",
+      "detail": {
+        "job_id": "music-film-01-r3",
+        "reason": "superseded before any run: model access preflight and Python 3.13 install fixes",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T20:27:28.507728+00:00",
+      "detail": {
+        "job_id": "music-film-01-r3",
+        "reason": "superseded before any run: model access preflight and Python 3.13 install fixes"
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T20:27:28.849810+00:00",
+      "detail": {
+        "forecast_units": 1.0411333333333332,
+        "job_id": "music-film-01-r4",
+        "kind": "music"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T20:27:28.855360+00:00",
+      "detail": {
+        "job_id": "music-film-01-r4",
+        "kind": "music",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-11-23T20:27:40.593871+00:00",
+      "detail": {
+        "bytes": 1837,
+        "job_id": "music-film-01-r4",
+        "key": "exports/colab-exchange/bicharak/music-film-01-r4/inputs.zip",
+        "sha256": "0c1bddeead19a44f83356126631ca2b541b53f708a001d463d267b6b8c079e0d"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-23T20:28:26.453327+00:00",
+      "detail": {
+        "expires_at": "2026-11-24T02:27:54+00:00",
+        "inputs_key": "exports/colab-exchange/bicharak/music-film-01-r4/inputs.zip",
+        "inputs_sha256": "0c1bddeead19a44f83356126631ca2b541b53f708a001d463d267b6b8c079e0d",
+        "job_id": "music-film-01-r4",
+        "outputs_key": "exports/colab-exchange/bicharak/music-film-01-r4/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-24T02:47:32.278303+00:00",
+      "detail": {
+        "actual_units": 0.3,
+        "files": [
+          "music/music-film-01-r4/cue-1-kshiroda-night.wav",
+          "music/music-film-01-r4/cue-1-kshiroda-night_input_params.json",
+          "music/music-film-01-r4/cue-2-window-and-judge.wav",
+          "music/music-film-01-r4/cue-2-window-and-judge_input_params.json",
+          "music/music-film-01-r4/cue-3-dream-and-carriage.wav",
+          "music/music-film-01-r4/cue-3-dream-and-carriage_input_params.json",
+          "music/music-film-01-r4/cue-4-prison-and-ring.wav",
+          "music/music-film-01-r4/cue-4-prison-and-ring_input_params.json",
+          "music/music-film-01-r4/music.ipynb"
+        ],
+        "input_zip_sha256": "0c1bddeead19a44f83356126631ca2b541b53f708a001d463d267b6b8c079e0d",
+        "job_id": "music-film-01-r4",
+        "kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.50.0"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-11-24T02:47:32.298664+00:00",
+      "detail": {
+        "job_id": "music-film-01-r4",
+        "members": [
+          "cue-1-kshiroda-night.wav",
+          "cue-1-kshiroda-night_input_params.json",
+          "cue-2-window-and-judge.wav",
+          "cue-2-window-and-judge_input_params.json",
+          "cue-3-dream-and-carriage.wav",
+          "cue-3-dream-and-carriage_input_params.json",
+          "cue-4-prison-and-ring.wav",
+          "cue-4-prison-and-ring_input_params.json",
+          "manifest.json",
+          "music.ipynb"
+        ],
+        "outputs_key": "exports/colab-exchange/bicharak/music-film-01-r4/outputs.tar",
+        "outputs_tar_sha256": "23ad285dac6be5cdce5085537a50b1e69ebbf9000703d1782b343f468092052b"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-24T03:04:29.099457+00:00",
+      "detail": {
+        "duration": 1115.916313,
+        "target": "film-01"
+      },
+      "result": "assembled",
+      "stage": "film"
+    },
+    {
+      "at": "2026-11-24T03:07:47.202944+00:00",
+      "detail": {
+        "failed": [
+          "film-01:true_peak"
+        ]
+      },
+      "result": "fail",
+      "stage": "qc"
+    },
+    {
+      "at": "2026-11-24T03:30:24.826707+00:00",
+      "detail": {
+        "duration": 1115.916313,
+        "target": "film-01"
+      },
+      "result": "assembled",
+      "stage": "film"
+    },
+    {
+      "at": "2026-11-24T03:31:47.862891+00:00",
+      "detail": {
+        "failed": []
+      },
+      "result": "pass",
+      "stage": "qc"
+    },
+    {
+      "at": "2026-11-24T04:00:39.309702+00:00",
+      "detail": {
+        "shots": "planned from the measured narration",
+        "target": "reel-1"
+      },
+      "result": "scripted",
+      "stage": "reel"
+    },
+    {
+      "at": "2026-11-24T18:42:06.170167+00:00",
+      "detail": {
+        "duration": 1303.960583,
+        "target": "film-01"
+      },
+      "result": "assembled",
+      "stage": "film"
+    },
+    {
+      "at": "2026-11-24T18:44:10.417844+00:00",
+      "detail": {
+        "failed": [
+          "film-01:loudness"
+        ]
+      },
+      "result": "fail",
+      "stage": "qc"
+    },
+    {
+      "at": "2026-11-24T19:15:02.815812+00:00",
+      "detail": {
+        "duration": 1303.960583,
+        "target": "film-01"
+      },
+      "result": "assembled",
+      "stage": "film"
+    },
+    {
+      "at": "2026-11-24T19:17:06.971173+00:00",
+      "detail": {
+        "failed": []
+      },
+      "result": "pass",
+      "stage": "qc"
+    },
+    {
+      "at": "2026-11-25T08:28:28.017326+00:00",
+      "detail": {
+        "duration": 1303.960583,
+        "target": "film-01"
+      },
+      "result": "assembled",
+      "stage": "film"
+    },
+    {
+      "at": "2026-11-25T08:30:20.860931+00:00",
+      "detail": {
+        "failed": []
+      },
+      "result": "pass",
+      "stage": "qc"
+    },
+    {
+      "at": "2026-11-26T10:47:27.958185+00:00",
+      "detail": {
+        "decision": "approved as is, held shots on neighbouring stills (owner, 26 Nov 2026)",
+        "film_sha256": "869ffc90bbe47c114e0b608e797b2f575893e38ef4025ce5d35864214fd6b84d",
+        "target": "film-01"
+      },
+      "result": "approved",
+      "stage": "owner_review"
+    },
+    {
+      "at": "2026-11-26T10:47:28.864997+00:00",
+      "detail": {
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/bicharak/film/film-01/bundle",
+        "mp4_sha256": "869ffc90bbe47c114e0b608e797b2f575893e38ef4025ce5d35864214fd6b84d",
+        "target": "film-01"
+      },
+      "result": "bundled",
+      "stage": "bundle_film"
+    }
+  ],
+  "artifacts": [
+    {
+      "bytes": 12721,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 2.6400166666666665,
+        "inputs_zip": "jobs/narration-film-01-r3/inputs.zip",
+        "job_id": "narration-film-01-r3",
+        "job_kind": "narration",
+        "manifest": "jobs/narration-film-01-r3/build-manifest.json",
+        "month": "2026-11"
+      },
+      "path": "jobs/narration-film-01-r3/narration.ipynb",
+      "sha256": "3e76157f554ba6e31b2b3017a601a0fd0f88f5bc4a0689ac2be1c6f17d668183"
+    },
+    {
+      "bytes": 11860,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 2.540861111111111,
+        "inputs_zip": "jobs/stills-film-01-r4/inputs.zip",
+        "job_id": "stills-film-01-r4",
+        "job_kind": "stills",
+        "manifest": "jobs/stills-film-01-r4/build-manifest.json",
+        "month": "2026-11"
+      },
+      "path": "jobs/stills-film-01-r4/stills.ipynb",
+      "sha256": "af0d2d826e524e000254d7a7a78fff842065c679721178cd30ed9d4179721955"
+    },
+    {
+      "bytes": 12311,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.0411333333333332,
+        "inputs_zip": "jobs/music-film-01-r3/inputs.zip",
+        "job_id": "music-film-01-r3",
+        "job_kind": "music",
+        "manifest": "jobs/music-film-01-r3/build-manifest.json",
+        "month": "2026-11"
+      },
+      "path": "jobs/music-film-01-r3/music.ipynb",
+      "sha256": "1e977935e446ef38bbdfec8822f39370089dca9d6f5901ea49115c8a44b9da70"
+    },
+    {
+      "bytes": 13544,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 2.6400166666666665,
+        "inputs_zip": "jobs/narration-film-01-r4/inputs.zip",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "manifest": "jobs/narration-film-01-r4/build-manifest.json",
+        "month": "2026-11"
+      },
+      "path": "jobs/narration-film-01-r4/narration.ipynb",
+      "sha256": "1633f08ecbfef07775c7a3b625fc5df633a21cf4e49e6bc357ef51be4277506e"
+    },
+    {
+      "bytes": 160812,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s001-001.wav",
+      "sha256": "7143f7e76849eed9ab9440588b638a89a2307701969c90de58020d4d3a1a6d2c"
+    },
+    {
+      "bytes": 1639468,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s001-002.wav",
+      "sha256": "5aaf1b1e0a5895cb0ed2ad91424b61bea55dfbb519f41bc413dd9d9dca3add00"
+    },
+    {
+      "bytes": 927788,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s001-003.wav",
+      "sha256": "c31f1cf4d016e882eb43dbe0ff238216970849100ded766a88e97469903f8492"
+    },
+    {
+      "bytes": 386092,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s001-004.wav",
+      "sha256": "c2bfff29a5057f414d612f6a528bbb3c673e4e695ccdbbd6a3e05c632fced806"
+    },
+    {
+      "bytes": 2663468,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s001-005.wav",
+      "sha256": "8c2e888100fa4d7777d5e7c0165be4cd82d77d8bce2ebd79ec612bebe2a5c8ab"
+    },
+    {
+      "bytes": 1634348,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s001-006.wav",
+      "sha256": "f63952ceaf77be7d53bc918cab36237cb0dbb255fd01a36ca296364bede73b67"
+    },
+    {
+      "bytes": 2663468,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s002-001.wav",
+      "sha256": "932c4aac8cfff6e05a13bcc82dca7caf4075520c0d9c73a09846ba5e020a339d"
+    },
+    {
+      "bytes": 2059308,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s002-002.wav",
+      "sha256": "6d8f7e8f62954460836bc53e702a5d85a5373c676b710b9dfa7a04e804e2bb49"
+    },
+    {
+      "bytes": 2663468,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s003-001.wav",
+      "sha256": "35e7d1c395923e8694eb0b9642fa9684d0fb8e869f2163aacd3555647ce3a7ff"
+    },
+    {
+      "bytes": 488492,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s003-002.wav",
+      "sha256": "d0d4bed611d0db90992afc4b54712c986f4656405f4b3f17245d847b356a3ee5"
+    },
+    {
+      "bytes": 574508,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s003-003.wav",
+      "sha256": "ec3b49d45a65a553c3eee23a97c992add33a8a9521a4a673e409a85494b9a1bc"
+    },
+    {
+      "bytes": 985132,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s003-004.wav",
+      "sha256": "696a0832200bc8743f33ba2568be3664fd8fc107f4424f994b6b18d8dc315438"
+    },
+    {
+      "bytes": 435244,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s004-001.wav",
+      "sha256": "ac7ec44a40d5f3cd547ea32255b51f4bb391b7200b3d02b8443d8b9ddda13da0"
+    },
+    {
+      "bytes": 629804,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s004-002.wav",
+      "sha256": "1b29932f5fa3f4716615d6f0f7b4dd6d520512a97beed5348837956f7f6a719e"
+    },
+    {
+      "bytes": 811052,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s004-003.wav",
+      "sha256": "dd3e6542b1d223d9e8e2d4dd5de255a88708e199278ce9f392ca2fdd188cadfc"
+    },
+    {
+      "bytes": 557100,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s004-004.wav",
+      "sha256": "404d39be109e42644fda372c018f95720aa5d849fed444490ef4fd664bd86277"
+    },
+    {
+      "bytes": 292908,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s004-005.wav",
+      "sha256": "3388909bf7cf2273b6515e7dc99f2f914754241eb6523929842461847bbeea2f"
+    },
+    {
+      "bytes": 321580,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s004-006.wav",
+      "sha256": "4893d4f7ce5c0e3e66fb084e7c7708948f63ba0a3c2f95fca619d4f3b44d2753"
+    },
+    {
+      "bytes": 290860,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s005-001.wav",
+      "sha256": "1c1fdbcf5d6e2d3cfc112e86c9f329e87fd7507ff5e4aa0f7a2bc798414be1fc"
+    },
+    {
+      "bytes": 375852,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s005-002.wav",
+      "sha256": "164a8c6582ac7017c60f64105e63a506931832ffd4b58f7504f22b9748f62cd3"
+    },
+    {
+      "bytes": 138284,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s005-003.wav",
+      "sha256": "10fafae4129fb94cd1204e920eb1e7f1e98a4ceedfd0ae4de187d077ee5703fd"
+    },
+    {
+      "bytes": 192556,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s005-004.wav",
+      "sha256": "a1240e68cf899043a5f5c86c5e09a5b68565d6ce48e6e57de9e240484a48ecc1"
+    },
+    {
+      "bytes": 170028,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s005-005.wav",
+      "sha256": "92ff142953687a4df94eaea70a97108c8a0729e35b706d26a587c52ef3c5f31a"
+    },
+    {
+      "bytes": 326700,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s005-006.wav",
+      "sha256": "3b7da01929343b6161f058e0fe88c8577cd8d1279f89934b319bece252b82af1"
+    },
+    {
+      "bytes": 825388,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s005-007.wav",
+      "sha256": "be8ce87746272526f23c7746665cc7c5b6197d097908914f924951c12069e622"
+    },
+    {
+      "bytes": 456748,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s005-008.wav",
+      "sha256": "3bc3d520d6824a35dbfef5942febaf2916dca013cbe7892f0e761cf8422209e0"
+    },
+    {
+      "bytes": 183340,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s005-009.wav",
+      "sha256": "af3c26426c55d4e02045d31ea927f4997a13df59ee792183ec23ade08ce0012b"
+    },
+    {
+      "bytes": 683052,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s005-010.wav",
+      "sha256": "4e0cd5b993ec62ea0c19db35c37c267742895fc8c57fbebeece2dcdfeb6424d4"
+    },
+    {
+      "bytes": 983084,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s005-011.wav",
+      "sha256": "4df4cebf388c44fc483e87602998d13dff85c32451712c2b673fb886137df990"
+    },
+    {
+      "bytes": 249900,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s006-001.wav",
+      "sha256": "9232f9b4497be0709de36c5ab4d78f9a77d4d921866abe932f5717234b42894f"
+    },
+    {
+      "bytes": 556076,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s006-002.wav",
+      "sha256": "10a352b61fe4602796f4d1fc4c1cc936cedc0e926c7370b89192cd51d7fb0dab"
+    },
+    {
+      "bytes": 845868,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s006-003.wav",
+      "sha256": "380095284291a73de900c6217e99ba2728ed249ba5279bec595b7bc4b908a732"
+    },
+    {
+      "bytes": 1750060,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s006-004.wav",
+      "sha256": "4b5a7501c48b4f957151ce75d346ff2b80ff5423afca2044e218982a7f7370ce"
+    },
+    {
+      "bytes": 931884,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s006-005.wav",
+      "sha256": "93eb60a5435ecdeb0f70f25cfe30fa0455530c06b1e16df56d68dce19cffe175"
+    },
+    {
+      "bytes": 274476,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s007-001.wav",
+      "sha256": "16ed7a9b4d93f5161dce9b05247d5166ffd80a0a8ad9fe692a31648ba5edf29e"
+    },
+    {
+      "bytes": 323628,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s007-002.wav",
+      "sha256": "9dd7c6e4f30127fa60f4f589614a270566362b9489b4c631229830bf34ad0e83"
+    },
+    {
+      "bytes": 183340,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s007-003.wav",
+      "sha256": "320f187ab0abbd8b480da998605582f60c1f64e7bb56c12d88adec7aef61d9db"
+    },
+    {
+      "bytes": 196652,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s007-004.wav",
+      "sha256": "bf896a94351d8d7ec0960b0522d8e3de6ed82858f0534c395b6ed862ff8e2ef9"
+    },
+    {
+      "bytes": 696364,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s007-005.wav",
+      "sha256": "1c6ba5ac29df3a697b86f0c1bb75fc7a341a64c754c17ccd3128cd7ba73895fd"
+    },
+    {
+      "bytes": 1299500,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s007-006.wav",
+      "sha256": "e2d5a817e4f09ea09261418191d8f13ad64a7643f5dfecef02604248326d078c"
+    },
+    {
+      "bytes": 1057836,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s007-007.wav",
+      "sha256": "c7449027e00dd56b3cd010a479fd913df890fc8c17ebb524bef3391fdceb4bd1"
+    },
+    {
+      "bytes": 1899564,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s007-008.wav",
+      "sha256": "102c0177eea6ce35abf3590ac23a87e56d8f404a4703619f6c2d9a2a94feab1b"
+    },
+    {
+      "bytes": 2309164,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s007-009.wav",
+      "sha256": "c505fbbdf35f0381bd267e74fa1f97981468c80383dceabf1dfcced594f15b1a"
+    },
+    {
+      "bytes": 406572,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s008-001.wav",
+      "sha256": "9fa5557505a8456fc1bded242c52632c02cacdb591e1339b932e65137868485f"
+    },
+    {
+      "bytes": 1003564,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s008-002.wav",
+      "sha256": "877d5a3e1e63754232671ba92e31e6d0a5c861207b5ea58b6260925f1d520bdd"
+    },
+    {
+      "bytes": 440364,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s008-003.wav",
+      "sha256": "d0e24a7742767e070cc776280e39a29f5fdaa9d2a6a1d517c86492056ce34a2b"
+    },
+    {
+      "bytes": 481324,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s008-004.wav",
+      "sha256": "6ba33b25df72bcb7c467f6e51a565fc7c1c0ac88337d8917c2f242c7a54fb022"
+    },
+    {
+      "bytes": 1908780,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s008-005.wav",
+      "sha256": "f3bea53a85c49ac6549591291ec7be046bb520e362fc761a33128d73733b3b51"
+    },
+    {
+      "bytes": 729132,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s009-001.wav",
+      "sha256": "45e1dc106d3d15bb7af6860386046a3a03f1adeff3a11a95177b73ab84daa574"
+    },
+    {
+      "bytes": 516140,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s009-002.wav",
+      "sha256": "6f80ef05ad9b15b5ed640ffd07a2064f2cad249699afb42818e761d7c528aeb3"
+    },
+    {
+      "bytes": 632876,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s009-003.wav",
+      "sha256": "a4f1b759e06a9ab8e0e6eeb7631cdb5f9a4c17f8d9da5695305aaa7c2896e5ab"
+    },
+    {
+      "bytes": 1029164,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s009-004.wav",
+      "sha256": "fdeea5f0b02deabd17bed48aebff158471908601fb00aadbae20dc0c31de184c"
+    },
+    {
+      "bytes": 909356,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s009-005.wav",
+      "sha256": "f91ffa46c242f2405087cd2c3547a1d0ea9c0ea52661f81479470c416e353252"
+    },
+    {
+      "bytes": 774188,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s009-006.wav",
+      "sha256": "156604f3fe61cb08d9ab2cc28d2dc2c58641719ec8830dc5e1ded349c9d4c9cc"
+    },
+    {
+      "bytes": 812076,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s009-007.wav",
+      "sha256": "fc68ad56b29d12995419ce5bffa18ce6120cc7f5fc7a639e1f7e0b85014f0225"
+    },
+    {
+      "bytes": 628780,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s010-001.wav",
+      "sha256": "64aa9572982d0e69aa2e3c4c3dd3db0646db07fceeebd31b08e24fe3a128b44c"
+    },
+    {
+      "bytes": 77868,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s010-002.wav",
+      "sha256": "8a6b2bbbd630eae1dc20ea2a298295263c5121d28caea7df1c5828d2d33c337f"
+    },
+    {
+      "bytes": 1370156,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s010-003.wav",
+      "sha256": "8ed48717cf62a8cc01559a94c32b4a90828f0d19ebb080bacc37c265bac3a95f"
+    },
+    {
+      "bytes": 2663468,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s010-004.wav",
+      "sha256": "c7303fabd4ada065095e2e8fa133e8766e3b26972e479e98c5a9ff38aab10234"
+    },
+    {
+      "bytes": 1222700,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s010-005.wav",
+      "sha256": "9899043c183f9d392c2d45c0bd451f8a689ae640255b03298b468fa790db3ba4"
+    },
+    {
+      "bytes": 962604,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s010-006.wav",
+      "sha256": "8fa2223dcc3f04d600944c6cf43fac04b462e6b9a286fb143d2549d15444b5f2"
+    },
+    {
+      "bytes": 1344556,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s011-001.wav",
+      "sha256": "975b9c58694cc1166d8a3dd03726fb7aff6b5002335d2608e84d38596d7516e5"
+    },
+    {
+      "bytes": 1092652,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s011-002.wav",
+      "sha256": "2c91bb9f5c15c3103a81422163cfc9a219cb1b36daed4e661cac2c1860568bb3"
+    },
+    {
+      "bytes": 2663468,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s011-003.wav",
+      "sha256": "9e4d99d48f384073fe887ee0526b0ee7afb574b714c501f88f9de5595fff03df"
+    },
+    {
+      "bytes": 911404,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s012-001.wav",
+      "sha256": "3828e83929a1de64e8f6d2ea61556953509a95367ce1aa40312389a31b6b824b"
+    },
+    {
+      "bytes": 1052716,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s012-002.wav",
+      "sha256": "5fd8eb7fd629de8c1eeaa28273f556dd851f7e3b61e37ed0bea8b59aface233b"
+    },
+    {
+      "bytes": 837676,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s012-003.wav",
+      "sha256": "13bc3b567f38fd35008d8931f3ecbdfbaa1004d0753409002c70bc812894a3d9"
+    },
+    {
+      "bytes": 498732,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s012-004.wav",
+      "sha256": "49c3b6534faa388dbc3b6c234aa1fbe0a043a4fe15fa7ca0c3f4bf48b3f84573"
+    },
+    {
+      "bytes": 2663468,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s013-001.wav",
+      "sha256": "e8626e886dc0768d84094c07020bb82d8278f200243b509957aacc19df67f1d8"
+    },
+    {
+      "bytes": 740396,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s013-002.wav",
+      "sha256": "cf2ad739f14a49b55b2eb6baf4a5f78c876340d222d6402623ced090338dd927"
+    },
+    {
+      "bytes": 541740,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s013-003.wav",
+      "sha256": "0415fff15decce2d2dff5e4b8b2ee7b689e7e66ff941039342edff6751d9669d"
+    },
+    {
+      "bytes": 1968172,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s013-004.wav",
+      "sha256": "ca7c524742ee9e472bb9557e08cbfed5f1b2e6bdcce7a667f990236087e158f1"
+    },
+    {
+      "bytes": 587820,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s014-001.wav",
+      "sha256": "8afa54cadf4685b2d8f716092f696069728253a196656bc00c4f109f1ce8c5ea"
+    },
+    {
+      "bytes": 805932,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s014-002.wav",
+      "sha256": "576611e9099a6ba962468cc50ebc0bdc68467c4804ccc135a02d52e95f2235ae"
+    },
+    {
+      "bytes": 2663468,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s014-003.wav",
+      "sha256": "c2a236be8b9f1547fc29d035d21b2f353bee41aee85accfb503c0fb24ce68845"
+    },
+    {
+      "bytes": 1246252,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s015-001.wav",
+      "sha256": "3ded3eb818c541bec38832b991f92538fc3077c7bb36064c1873d56f12c06104"
+    },
+    {
+      "bytes": 1133612,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s015-002.wav",
+      "sha256": "9d098e711a10b85384186a4cfaafd0287d2f7569676dafd3e7281ad7e17b4dbc"
+    },
+    {
+      "bytes": 1168428,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s015-003.wav",
+      "sha256": "fcab7189ee1593605d985149c5d42a14401ee114aa0b818f1eda1b37fea0de1b"
+    },
+    {
+      "bytes": 133164,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s016-001.wav",
+      "sha256": "3c373922567521391caf6e6e4c9b154aaab67175a7099d117f2015935905cce9"
+    },
+    {
+      "bytes": 434220,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s016-002.wav",
+      "sha256": "a05e83dbfbfe4f15c701efec218d7de87179b42543568207731325ec2f16f43b"
+    },
+    {
+      "bytes": 466988,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s016-003.wav",
+      "sha256": "a8d9eeea2b22425bb36a5599ea43f6ffd9f6a2b99758ec2c4f4774d89c505a51"
+    },
+    {
+      "bytes": 440364,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s016-004.wav",
+      "sha256": "a45ec02aea579ee6104b3709882c89e0027fad3231af9c895ed1dc948208c6ff"
+    },
+    {
+      "bytes": 525356,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s016-005.wav",
+      "sha256": "da3ee24e2753aec44368de4fa7af78b7cd78eb3c0003cc425fb59b8b2ffca1f8"
+    },
+    {
+      "bytes": 733228,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s016-006.wav",
+      "sha256": "eb0340ca82957d7c92585280016c7a55c5cb08b8d73a04caae6aaedf7749046f"
+    },
+    {
+      "bytes": 1038380,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s016-007.wav",
+      "sha256": "22ccfcb48a3b757e892eedfc03f4d99788f4e27326f385099f7fbba02e1b2bda"
+    },
+    {
+      "bytes": 960556,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s016-008.wav",
+      "sha256": "ed74f5f2b3072778cadc050768b5d804688b7dd3a4c558952fb7ed8f2053a272"
+    },
+    {
+      "bytes": 845868,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s017-001.wav",
+      "sha256": "39ccae3baec45d0fec3d5ea96334eecad1c0226d3313af486ce06583286dcd07"
+    },
+    {
+      "bytes": 737324,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s017-002.wav",
+      "sha256": "842319f2df18479f3bdc6e39f244d83fc10bf02ba4704c945749f4b73f408016"
+    },
+    {
+      "bytes": 239660,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s017-003.wav",
+      "sha256": "20b99dacc1a631b3730d8fd44a3dbbf08da61fe17ec8c9ba4726dad631260db1"
+    },
+    {
+      "bytes": 394284,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s017-004.wav",
+      "sha256": "9d4255f9ee941d92ea3ad8cc7248a8a4f153b94d60d9f1b3dc7370e6dae67919"
+    },
+    {
+      "bytes": 458796,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s017-005.wav",
+      "sha256": "a055a4bcc0bf997263e3083c15c1420d5f1e824725edf7006afc86adb1451827"
+    },
+    {
+      "bytes": 476204,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s017-006.wav",
+      "sha256": "fa052f854672e8c4b9ab394d9e5920dfde221b138f031637af8cdc0319432380"
+    },
+    {
+      "bytes": 331820,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s017-007.wav",
+      "sha256": "bf345d7623eea312ef578a0092e10023fceaba5d832a2440ac37609dca5d593a"
+    },
+    {
+      "bytes": 390188,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s017-008.wav",
+      "sha256": "d0e6ed6ce7579b54352fcd698e389871f69ec9b064f5e5c2dd053f8d9f8b4c17"
+    },
+    {
+      "bytes": 678956,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s018-001.wav",
+      "sha256": "94fcce7196cdff92b7982d2060fcd9fe0ab5579f5dfabdc5aa76b191e07eccc6"
+    },
+    {
+      "bytes": 962604,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s018-002.wav",
+      "sha256": "a076ac95782079a3288901080e2c367968ac30e2281f1475270dfc2455824717"
+    },
+    {
+      "bytes": 256044,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s018-003.wav",
+      "sha256": "5bbc660efe33d52962767676540695f6d949c8deafb3b4cd522ce8f02979e847"
+    },
+    {
+      "bytes": 867372,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s018-004.wav",
+      "sha256": "7f02ab61b71356e5fc1b08fa5edd5d8846d39b424e197fb485c53d396d442d78"
+    },
+    {
+      "bytes": 217132,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s018-005.wav",
+      "sha256": "4611c29632ee4ca8febdc84d018c3f7b3e0d601fc92a86f11eae689ab60894c0"
+    },
+    {
+      "bytes": 579628,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s018-006.wav",
+      "sha256": "e2180a1be26352b23ae11e4750df9fd7ec43ea721afca25fae910f9237bd0ce8"
+    },
+    {
+      "bytes": 199724,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s018-007.wav",
+      "sha256": "0107a9514dd847b7d974aea9739461313c168720d6f33841a024ca067622f8ae"
+    },
+    {
+      "bytes": 324652,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s019-001.wav",
+      "sha256": "934deaf52c5373d8928a346417f8381df45c050c5cadf74decfb5d2adad5b608"
+    },
+    {
+      "bytes": 194604,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s019-002.wav",
+      "sha256": "b60c0c7d6f53449659430a6a271c688e6eef597f67bcf0aa6b227c3f99bae0b1"
+    },
+    {
+      "bytes": 414764,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s019-003.wav",
+      "sha256": "831fda94a07f82ed5d8f0980e010832b0f1871005bf2027169e619d4ed618082"
+    },
+    {
+      "bytes": 1133612,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s019-004.wav",
+      "sha256": "36d89a765ef1f72e9a854749c46bf553efbc31577f8a1c84975380e1f411c9af"
+    },
+    {
+      "bytes": 528428,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s019-005.wav",
+      "sha256": "f6e912c2007755d122d8e9da5b1fa47492154af57519ab49e71f4ad81ae28e88"
+    },
+    {
+      "bytes": 864300,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s019-006.wav",
+      "sha256": "7f2a0fe4f665395d878cd8c4db64ed8e1d0e008be9f6f8f8545f7274e2f87495"
+    },
+    {
+      "bytes": 1495084,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/f01s019-007.wav",
+      "sha256": "53a0e3367f9a72358f06f605b6f112dce273745853ccbcf2c41267982f28256f"
+    },
+    {
+      "bytes": 13219,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "0d2822939b59cdd0937b000d34e619a5ec64cf866db455e19d77ee757716a185",
+        "job_id": "narration-film-01-r4",
+        "job_kind": "narration",
+        "model": {
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "protobuf": "6.33.6",
+          "soundfile": "0.14.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-film-01-r4/narration.ipynb",
+      "sha256": "0adb4717b1d7b8d9569c8890176fb3a95876e5c0779c7d829c95c0dac130670e"
+    },
+    {
+      "bytes": 14973,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.0411333333333332,
+        "inputs_zip": "jobs/music-film-01-r4/inputs.zip",
+        "job_id": "music-film-01-r4",
+        "job_kind": "music",
+        "manifest": "jobs/music-film-01-r4/build-manifest.json",
+        "month": "2026-11"
+      },
+      "path": "jobs/music-film-01-r4/music.ipynb",
+      "sha256": "2562eb18ad34d046e652537819a56a52d179fd3af6e31d0b82499780d6a7760f"
+    },
+    {
+      "bytes": 46062522,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "0c1bddeead19a44f83356126631ca2b541b53f708a001d463d267b6b8c079e0d",
+        "job_id": "music-film-01-r4",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-film-01-r4/cue-1-kshiroda-night.wav",
+      "sha256": "168d3d271b6b4872b9727227c7e8cba60392f7dba6db9b5617216e9eb25f201e"
+    },
+    {
+      "bytes": 1490,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "0c1bddeead19a44f83356126631ca2b541b53f708a001d463d267b6b8c079e0d",
+        "job_id": "music-film-01-r4",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-film-01-r4/cue-1-kshiroda-night_input_params.json",
+      "sha256": "9ee093100015d9b87bac1960569a1790d53b6d0cf02dde1585b58581d546a53e"
+    },
+    {
+      "bytes": 46062522,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "0c1bddeead19a44f83356126631ca2b541b53f708a001d463d267b6b8c079e0d",
+        "job_id": "music-film-01-r4",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-film-01-r4/cue-2-window-and-judge.wav",
+      "sha256": "832b8c47bc9e98f6dcaf816ab379c24b4b97114dcc22fe02bdfa14f95d03f99b"
+    },
+    {
+      "bytes": 1508,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "0c1bddeead19a44f83356126631ca2b541b53f708a001d463d267b6b8c079e0d",
+        "job_id": "music-film-01-r4",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-film-01-r4/cue-2-window-and-judge_input_params.json",
+      "sha256": "325f5352a20579c6a4373c7db6d5d680121d8b74c7f914255f539b1d4a599c97"
+    },
+    {
+      "bytes": 46062522,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "0c1bddeead19a44f83356126631ca2b541b53f708a001d463d267b6b8c079e0d",
+        "job_id": "music-film-01-r4",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-film-01-r4/cue-3-dream-and-carriage.wav",
+      "sha256": "c41fcd765b569fa308dfb6023ba6d0773bb9f84b02a3787f5fbfb5d258bcf207"
+    },
+    {
+      "bytes": 1497,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "0c1bddeead19a44f83356126631ca2b541b53f708a001d463d267b6b8c079e0d",
+        "job_id": "music-film-01-r4",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-film-01-r4/cue-3-dream-and-carriage_input_params.json",
+      "sha256": "4db15444b0e46a41adc3bd757bba55e101f6bfeb60aa9a61c99028e10849ccd7"
+    },
+    {
+      "bytes": 46062522,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "0c1bddeead19a44f83356126631ca2b541b53f708a001d463d267b6b8c079e0d",
+        "job_id": "music-film-01-r4",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-film-01-r4/cue-4-prison-and-ring.wav",
+      "sha256": "8afff9cb2960a6ea71e5b38ea10ad3ecd3022114b375aaedabcae85e64475b48"
+    },
+    {
+      "bytes": 1506,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "0c1bddeead19a44f83356126631ca2b541b53f708a001d463d267b6b8c079e0d",
+        "job_id": "music-film-01-r4",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-film-01-r4/cue-4-prison-and-ring_input_params.json",
+      "sha256": "608bddbed9eb281790301987c0ae357d4e6ffdc8b362babad3e1b01159ed9561"
+    },
+    {
+      "bytes": 143137,
+      "kind": "music",
+      "meta": {
+        "input_zip_sha256": "0c1bddeead19a44f83356126631ca2b541b53f708a001d463d267b6b8c079e0d",
+        "job_id": "music-film-01-r4",
+        "job_kind": "music",
+        "model": {
+          "repo": "ACE-Step/ACE-Step-v1-3.5B",
+          "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+          "weight_sha256": {
+            "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+            "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+            "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+            "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+          }
+        },
+        "packages": {
+          "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+          "acestep": null,
+          "diffusers": "0.39.0",
+          "huggingface_hub": "0.36.2",
+          "torch": "2.14.1+cu130",
+          "transformers": "4.50.0"
+        }
+      },
+      "path": "music/music-film-01-r4/music.ipynb",
+      "sha256": "f749360ad31a08f93856414787910f83f8c53067eb021aa05901c12d8dbc14f7"
+    },
+    {
+      "bytes": 19707,
+      "kind": "timing",
+      "meta": {
+        "target": "film-01"
+      },
+      "path": "film/film-01/timing.json",
+      "sha256": "e5d559dfde5d076a3e822939ae383b031ecc7303e22490459651003e88aa9cec"
+    },
+    {
+      "bytes": 40291,
+      "kind": "subtitles",
+      "meta": {
+        "target": "film-01"
+      },
+      "path": "film/film-01/film-01.srt",
+      "sha256": "885607876eb98cb3e0910cd15452f67d9187b1c1f1b2843d65a662010e4b9bc3"
+    },
+    {
+      "bytes": 213680010,
+      "kind": "mix",
+      "meta": {
+        "target": "film-01"
+      },
+      "path": "film/film-01/mix.wav",
+      "sha256": "e1f91e33f1178a5a7155790fe4a4bd124b5da4655c1d99da08022e777636e470"
+    },
+    {
+      "bytes": 161304496,
+      "kind": "film",
+      "meta": {
+        "clips": 77,
+        "duration": 1115.916313,
+        "lufs": -15.9,
+        "narration_end": 1112.915,
+        "narration_job_id": "narration-film-01-r4",
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bicharak/film/film-01/film-01.mp4",
+        "scenes": 19,
+        "score": {
+          "cues_sha256": {
+            "cue-1-kshiroda-night.wav": "168d3d271b6b4872b9727227c7e8cba60392f7dba6db9b5617216e9eb25f201e",
+            "cue-2-window-and-judge.wav": "832b8c47bc9e98f6dcaf816ab379c24b4b97114dcc22fe02bdfa14f95d03f99b",
+            "cue-3-dream-and-carriage.wav": "c41fcd765b569fa308dfb6023ba6d0773bb9f84b02a3787f5fbfb5d258bcf207",
+            "cue-4-prison-and-ring.wav": "8afff9cb2960a6ea71e5b38ea10ad3ecd3022114b375aaedabcae85e64475b48"
+          },
+          "route": "ace-step:music-film-01-r4",
+          "sha256": "a7a583b9882e21d5939a16df7c25b4a75d3bf31dffc25bbf39f360337db09493"
+        },
+        "size": [
+          1920,
+          1080
+        ],
+        "target": "film-01",
+        "true_peak": -1.5
+      },
+      "path": "film/film-01/film-01.mp4",
+      "sha256": "506f356ef0ebbf93c35b4ca17e928e3351f24d28776fc1206907750c61d5376a"
+    },
+    {
+      "bytes": 495,
+      "kind": "qc_report",
+      "meta": {
+        "failed": [
+          "film-01:true_peak"
+        ]
+      },
+      "path": "qc/report.json",
+      "sha256": "86fb4c90e5a61b3e11c674862b114c67c0cfb670dd594ed73b3da8160e37036b"
+    },
+    {
+      "bytes": 19707,
+      "kind": "timing",
+      "meta": {
+        "target": "film-01"
+      },
+      "path": "film/film-01/timing.json",
+      "sha256": "e5d559dfde5d076a3e822939ae383b031ecc7303e22490459651003e88aa9cec"
+    },
+    {
+      "bytes": 40291,
+      "kind": "subtitles",
+      "meta": {
+        "target": "film-01"
+      },
+      "path": "film/film-01/film-01.srt",
+      "sha256": "885607876eb98cb3e0910cd15452f67d9187b1c1f1b2843d65a662010e4b9bc3"
+    },
+    {
+      "bytes": 213680010,
+      "kind": "mix",
+      "meta": {
+        "target": "film-01"
+      },
+      "path": "film/film-01/mix.wav",
+      "sha256": "e1f91e33f1178a5a7155790fe4a4bd124b5da4655c1d99da08022e777636e470"
+    },
+    {
+      "bytes": 162548171,
+      "kind": "film",
+      "meta": {
+        "body_gain_db": -0.3,
+        "clips": 77,
+        "duration": 1115.916313,
+        "lufs": -15.9,
+        "narration_end": 1112.915,
+        "narration_job_id": "narration-film-01-r4",
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bicharak/film/film-01/film-01.mp4",
+        "scenes": 19,
+        "score": {
+          "cues_sha256": {
+            "cue-1-kshiroda-night.wav": "168d3d271b6b4872b9727227c7e8cba60392f7dba6db9b5617216e9eb25f201e",
+            "cue-2-window-and-judge.wav": "832b8c47bc9e98f6dcaf816ab379c24b4b97114dcc22fe02bdfa14f95d03f99b",
+            "cue-3-dream-and-carriage.wav": "c41fcd765b569fa308dfb6023ba6d0773bb9f84b02a3787f5fbfb5d258bcf207",
+            "cue-4-prison-and-ring.wav": "8afff9cb2960a6ea71e5b38ea10ad3ecd3022114b375aaedabcae85e64475b48"
+          },
+          "route": "ace-step:music-film-01-r4",
+          "sha256": "a7a583b9882e21d5939a16df7c25b4a75d3bf31dffc25bbf39f360337db09493"
+        },
+        "size": [
+          1920,
+          1080
+        ],
+        "target": "film-01",
+        "true_peak": -1.5
+      },
+      "path": "film/film-01/film-01.mp4",
+      "sha256": "8192e12ee182ad4ff6f5e1fcda341525e2e96e225d602ff75894c9b5ff92c70b"
+    },
+    {
+      "bytes": 495,
+      "kind": "qc_report",
+      "meta": {
+        "failed": []
+      },
+      "path": "qc/report.json",
+      "sha256": "da447258e5d527119dc3513416ab8ec129c2780cbe2120def54803f315085ce6"
+    },
+    {
+      "bytes": 2039,
+      "kind": "reel_script",
+      "meta": {
+        "target": "reel-1"
+      },
+      "path": "reels/reel-1/script.json",
+      "sha256": "927f7109dab4eae4edca14cd6228d7a2eec3c79da43ec3c4ee0a90277c6e3c18"
+    },
+    {
+      "bytes": 1733,
+      "kind": "caption",
+      "meta": {
+        "target": "reel-1"
+      },
+      "path": "reels/reel-1/caption.txt",
+      "sha256": "d5de63814aa1a7fa5a852f347bcea82d668a0fa4caa7cd76ac8a4b51d030c9f9"
+    },
+    {
+      "bytes": 19631,
+      "kind": "timing",
+      "meta": {
+        "target": "film-01"
+      },
+      "path": "film/film-01/timing.json",
+      "sha256": "c11a2800bc06f8c4de8d043ebde3241e6479b021dff3765e2236322f10f87b21"
+    },
+    {
+      "bytes": 40291,
+      "kind": "subtitles",
+      "meta": {
+        "target": "film-01"
+      },
+      "path": "film/film-01/film-01.srt",
+      "sha256": "0847afb36f055f21f80a9e1f1e3f5d68e7ff51b2e63933dc79cb999e882e352d"
+    },
+    {
+      "bytes": 249784510,
+      "kind": "mix",
+      "meta": {
+        "target": "film-01"
+      },
+      "path": "film/film-01/mix.wav",
+      "sha256": "e94bd3b346381b0509cf7008248d13046de32e419e6ddcdab0cb002bdce874c4"
+    },
+    {
+      "bytes": 202672596,
+      "kind": "film",
+      "meta": {
+        "body_gain_db": -1.2,
+        "clips": 77,
+        "duration": 1303.960583,
+        "lufs": -16.0,
+        "narration_end": 1300.96,
+        "narration_job_id": "narration-elevenlabs-0bca7520",
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bicharak/film/film-01/film-01.mp4",
+        "scenes": 19,
+        "score": {
+          "cues_sha256": {
+            "cue-1-kshiroda-night.wav": "168d3d271b6b4872b9727227c7e8cba60392f7dba6db9b5617216e9eb25f201e",
+            "cue-2-window-and-judge.wav": "832b8c47bc9e98f6dcaf816ab379c24b4b97114dcc22fe02bdfa14f95d03f99b",
+            "cue-3-dream-and-carriage.wav": "c41fcd765b569fa308dfb6023ba6d0773bb9f84b02a3787f5fbfb5d258bcf207",
+            "cue-4-prison-and-ring.wav": "8afff9cb2960a6ea71e5b38ea10ad3ecd3022114b375aaedabcae85e64475b48"
+          },
+          "route": "ace-step:music-film-01-r4",
+          "sha256": "b7f204ae72f8e9bbb746cb37746ed1fe25e82d3d921f705e12e713c2827eeef0"
+        },
+        "size": [
+          1920,
+          1080
+        ],
+        "stills": {
+          "base": "stills-film-01-r5",
+          "patches": [
+            "stills-film-01-r8-house"
+          ]
+        },
+        "target": "film-01",
+        "true_peak": -1.5
+      },
+      "path": "film/film-01/film-01.mp4",
+      "sha256": "e601f746dfb5f516f989cc01aa28848bd9ab88cf90c69e0c30151c73b3899a6b"
+    },
+    {
+      "bytes": 495,
+      "kind": "qc_report",
+      "meta": {
+        "failed": [
+          "film-01:loudness"
+        ]
+      },
+      "path": "qc/report.json",
+      "sha256": "7cf934200d6c6be1770cca32105dd62564e362b96d407dd3733b4089f68c2e76"
+    },
+    {
+      "bytes": 19631,
+      "kind": "timing",
+      "meta": {
+        "target": "film-01"
+      },
+      "path": "film/film-01/timing.json",
+      "sha256": "c11a2800bc06f8c4de8d043ebde3241e6479b021dff3765e2236322f10f87b21"
+    },
+    {
+      "bytes": 40291,
+      "kind": "subtitles",
+      "meta": {
+        "target": "film-01"
+      },
+      "path": "film/film-01/film-01.srt",
+      "sha256": "0847afb36f055f21f80a9e1f1e3f5d68e7ff51b2e63933dc79cb999e882e352d"
+    },
+    {
+      "bytes": 249784510,
+      "kind": "mix",
+      "meta": {
+        "target": "film-01"
+      },
+      "path": "film/film-01/mix.wav",
+      "sha256": "e94bd3b346381b0509cf7008248d13046de32e419e6ddcdab0cb002bdce874c4"
+    },
+    {
+      "bytes": 202676864,
+      "kind": "film",
+      "meta": {
+        "body_ceiling_db": -1.5,
+        "body_gain_db": 0.0,
+        "body_gain_fallback": false,
+        "clips": 77,
+        "duration": 1303.960583,
+        "lufs": -16.0,
+        "narration_end": 1300.96,
+        "narration_job_id": "narration-elevenlabs-0bca7520",
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bicharak/film/film-01/film-01.mp4",
+        "scenes": 19,
+        "score": {
+          "cues_sha256": {
+            "cue-1-kshiroda-night.wav": "168d3d271b6b4872b9727227c7e8cba60392f7dba6db9b5617216e9eb25f201e",
+            "cue-2-window-and-judge.wav": "832b8c47bc9e98f6dcaf816ab379c24b4b97114dcc22fe02bdfa14f95d03f99b",
+            "cue-3-dream-and-carriage.wav": "c41fcd765b569fa308dfb6023ba6d0773bb9f84b02a3787f5fbfb5d258bcf207",
+            "cue-4-prison-and-ring.wav": "8afff9cb2960a6ea71e5b38ea10ad3ecd3022114b375aaedabcae85e64475b48"
+          },
+          "route": "ace-step:music-film-01-r4",
+          "sha256": "b7f204ae72f8e9bbb746cb37746ed1fe25e82d3d921f705e12e713c2827eeef0"
+        },
+        "size": [
+          1920,
+          1080
+        ],
+        "stills": {
+          "base": "stills-film-01-r5",
+          "patches": [
+            "stills-film-01-r8-house"
+          ]
+        },
+        "target": "film-01",
+        "true_peak": -1.5
+      },
+      "path": "film/film-01/film-01.mp4",
+      "sha256": "24931861866f5aa75cdbcbcb7ebd5e7504832cf440bdda6f68f0537407952aa9"
+    },
+    {
+      "bytes": 495,
+      "kind": "qc_report",
+      "meta": {
+        "failed": []
+      },
+      "path": "qc/report.json",
+      "sha256": "05124b5716c631dfa9510075007fe514440dae0f35f0a989f88c68349ab232a0"
+    },
+    {
+      "bytes": 205967288,
+      "kind": "film",
+      "meta": {
+        "body_ceiling_db": -1.5,
+        "body_gain_db": 0.0,
+        "body_gain_fallback": false,
+        "clips": 77,
+        "duration": 1303.960583,
+        "lufs": -16.0,
+        "narration_end": 1300.96,
+        "narration_job_id": "narration-elevenlabs-0bca7520",
+        "path": "/home/user/reo-earnalism-maison/production/audiovisual/bicharak/film/film-01/film-01.mp4",
+        "scenes": 19,
+        "score": {
+          "cues_sha256": {
+            "cue-1-kshiroda-night.wav": "168d3d271b6b4872b9727227c7e8cba60392f7dba6db9b5617216e9eb25f201e",
+            "cue-2-window-and-judge.wav": "832b8c47bc9e98f6dcaf816ab379c24b4b97114dcc22fe02bdfa14f95d03f99b",
+            "cue-3-dream-and-carriage.wav": "c41fcd765b569fa308dfb6023ba6d0773bb9f84b02a3787f5fbfb5d258bcf207",
+            "cue-4-prison-and-ring.wav": "8afff9cb2960a6ea71e5b38ea10ad3ecd3022114b375aaedabcae85e64475b48"
+          },
+          "route": "ace-step:music-film-01-r4",
+          "sha256": "b7f204ae72f8e9bbb746cb37746ed1fe25e82d3d921f705e12e713c2827eeef0"
+        },
+        "size": [
+          1920,
+          1080
+        ],
+        "stills": {
+          "base": "stills-film-01-r5",
+          "held": [
+            "f01s003-6",
+            "f01s005-2",
+            "f01s008-3",
+            "f01s010-5",
+            "f01s011-2",
+            "f01s012-2",
+            "f01s012-3",
+            "f01s013-4",
+            "f01s013-5",
+            "f01s015-1",
+            "f01s015-2",
+            "f01s015-3",
+            "f01s016-3",
+            "f01s018-2",
+            "f01s019-2"
+          ],
+          "patches": [
+            "stills-film-01-r8-house",
+            "stills-film-01-r9",
+            "retouch-film-01-r9",
+            "stills-film-01-r10",
+            "touchup-film-01"
+          ],
+          "substitutes": {
+            "f01s003-6": {
+              "cross_scene": false,
+              "use": "f01s003-5"
+            },
+            "f01s005-2": {
+              "cross_scene": false,
+              "use": "f01s005-1"
+            },
+            "f01s008-3": {
+              "cross_scene": false,
+              "use": "f01s008-2"
+            },
+            "f01s010-5": {
+              "cross_scene": false,
+              "use": "f01s010-4"
+            },
+            "f01s011-2": {
+              "cross_scene": false,
+              "use": "f01s011-1"
+            },
+            "f01s012-2": {
+              "cross_scene": false,
+              "use": "f01s012-1"
+            },
+            "f01s012-3": {
+              "cross_scene": false,
+              "use": "f01s012-1"
+            },
+            "f01s013-4": {
+              "cross_scene": false,
+              "use": "f01s013-3"
+            },
+            "f01s013-5": {
+              "cross_scene": false,
+              "use": "f01s013-3"
+            },
+            "f01s015-1": {
+              "cross_scene": true,
+              "use": "f01s014-3"
+            },
+            "f01s015-2": {
+              "cross_scene": true,
+              "use": "f01s014-3"
+            },
+            "f01s015-3": {
+              "cross_scene": true,
+              "use": "f01s014-3"
+            },
+            "f01s016-3": {
+              "cross_scene": false,
+              "use": "f01s016-2"
+            },
+            "f01s018-2": {
+              "cross_scene": false,
+              "use": "f01s018-1"
+            },
+            "f01s019-2": {
+              "cross_scene": false,
+              "use": "f01s019-1"
+            }
+          }
+        },
+        "target": "film-01",
+        "true_peak": -1.5
+      },
+      "path": "film/film-01/film-01.mp4",
+      "sha256": "869ffc90bbe47c114e0b608e797b2f575893e38ef4025ce5d35864214fd6b84d"
+    },
+    {
+      "bytes": 495,
+      "kind": "qc_report",
+      "meta": {
+        "failed": []
+      },
+      "path": "qc/report.json",
+      "sha256": "b968d25cae3d80f73273140d0d2ef3b2a35ed3b132561d294c7a55b8b3f7d2f8"
+    }
+  ]
+}

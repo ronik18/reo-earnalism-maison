@@ -1,0 +1,27 @@
+{
+  "schema": "eav.voices/1",
+  "model": "ai4bharat/indic-parler-tts",
+  "language": "en",
+  "status": "placeholder",
+  "note": "Aesop's fables (spec 2026-11-29 section 7): Claude picks 2 male + 2 female English speakers of Indic Parler-TTS from the English audition (eav.cli audition in an English root; owner decision 28 Nov 2026: Claude picks, the owner hears the result). Until then male and female are null and `job narration` refuses every English title that has specs/cast.json. The model card states no genders for these speakers: they are assumed (risk R4) and confirmed by listening. To record the choice: set status to \"chosen\", chosen_by, chosen_at and audition_job_id, male / female to [primary, secondary], each {\"speaker\": <name from speakers>, \"description\": description_template with that name}, and measured_wpm to the median words per minute of the chosen voices' audition takes. English titles without a cast file never read this file.",
+  "speakers": {
+    "male": [
+      "Thoma",
+      "Raghav",
+      "Kabir"
+    ],
+    "female": [
+      "Mary",
+      "Tisha",
+      "Priya"
+    ]
+  },
+  "description_template": "{speaker} speaks with a natural Indian English accent in a warm, mellow voice, with a moderate pitch and slightly expressive intonation, in a relaxed, even manner, at a moderate pace, with calm, gently expressive storytelling. The recording is of very high quality, with very clear audio and the speaker's voice sounding very close up, with no background noise.",
+  "description_template_source": "earnalism-audiobook-go-live/references/final-voice-roster.json en_tisha::story description with the speaker name substituted (it names no pronoun)",
+  "chosen_by": null,
+  "chosen_at": null,
+  "audition_job_id": null,
+  "measured_wpm": null,
+  "male": null,
+  "female": null
+}

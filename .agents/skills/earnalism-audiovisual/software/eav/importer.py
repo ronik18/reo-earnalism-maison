@@ -19,6 +19,7 @@ from .colab_jobs import _load_wan_batch
 from .record import sha256_file
 
 OUTPUTS_SCHEMA = "earnalism.audiovisual-outputs.v1"
+BOOKKEEPING = ("progress.jsonl", "sessions.jsonl")
 _NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 _SHA = re.compile(r"[0-9a-f]{64}")
 
@@ -214,14 +215,15 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
     if not isinstance(outputs, dict) or not outputs:
         raise ImportHeld("manifest lists no outputs")
     for name, digest in outputs.items():
-        if not _NAME.fullmatch(name) or name in ("manifest.json", "inputs.zip", "exchange.json") \
+        if not _NAME.fullmatch(name) or name in ("manifest.json", "inputs.zip", "exchange.json") + BOOKKEEPING \
                 or not isinstance(digest, str) or not _SHA.fullmatch(digest):
             raise ImportHeld(f"invalid manifest entry: {name!r}")
     present = {}
     for p in folder.iterdir():
         if p.is_symlink() or not p.is_file():
             raise ImportHeld(f"unexpected non-file entry: {p.name}")
-        present[p.name] = p
+        if p.name not in BOOKKEEPING:  # resume records, never outputs
+            present[p.name] = p
     copy_zip = present.pop("inputs.zip", None)
     present.pop("manifest.json")
     present.pop("exchange.json", None)  # R2 exchange capabilities in a Drive download: never imported
@@ -256,6 +258,7 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
                     if n.rsplit(".", 1)[0] + ".depth.png" not in outputs]
     if missing:
         raise ImportHeld(f"outputs miss job item(s): {', '.join(missing)}")
+    segments = _segment_seconds(job["inputs_zip"], manifest) if kind == "narration" else None
     staging = Path(tempfile.mkdtemp(dir=record.root, prefix=".import-"))
     try:
         for name in outputs:
@@ -300,7 +303,41 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
     detail = {"model": model, "packages": packages, "input_zip_sha256": zip_sha}
     if sfx_info is not None:   # sounds whose title/description miss the query are imported but flagged for the owner
         detail.update(sfx_review=sfx_info["review"], sfx_missing=sfx_info["missing"])
+    if segments:  # multi-voice units: per-segment seconds for the truncation check (eav.qc)
+        detail["segment_seconds"] = segments
     return artifacts, detail
+
+
+def segment_seconds_of(units: list, manifest: dict):
+    """The manifest's segment_seconds checked against the job's units: unit_key -> [seconds], one
+    per segment of every multi-voice unit; None when the runner reported none (the truncation check
+    then measures those units whole). Raises ValueError for a malformed or partial report."""
+    given = manifest.get("segment_seconds")
+    segmented = {u["unit_key"]: len(u["segments"]) for u in units if u.get("segments")}
+    if given is None:
+        return None
+    if not isinstance(given, dict):
+        raise ValueError("manifest.json segment_seconds is not an object")
+    if set(given) != set(segmented):
+        raise ValueError("manifest.json segment_seconds does not cover exactly the job's multi-voice "
+                         f"units (missing {sorted(set(segmented) - set(given))}, extra "
+                         f"{sorted(set(given) - set(segmented))})")
+    for k, v in given.items():
+        if not isinstance(v, list) or len(v) != segmented[k] or not all(
+                isinstance(x, (int, float)) and not isinstance(x, bool) and x >= 0 for x in v):
+            raise ValueError(f"manifest.json segment_seconds of {k} is not one number >= 0 per segment")
+    return {k: [float(x) for x in v] for k, v in given.items()}
+
+
+def _segment_seconds(inputs_zip, manifest):
+    try:
+        with zipfile.ZipFile(inputs_zip) as z:
+            units = json.loads(z.read("job.json")).get("units") or []
+        return segment_seconds_of(units, manifest)
+    except ValueError as e:
+        raise ImportHeld(str(e)) from None
+    except (OSError, KeyError, zipfile.BadZipFile) as e:
+        raise ImportHeld(f"cannot read the built job.json: {e}") from None
 
 
 def _import_reel(record, job, job_id, dest: Path, archive, archive_sha256):

@@ -369,7 +369,7 @@
             "csrfToken": []
           }
         ],
-        "description": "Rotate session and CSRF. Generic credential error; known unverified valid credentials receive403 email_verification_required. Never log password; no bearer JWT.",
+        "description": "Rotate session and CSRF. Generic credential error for every failed sign-in, including valid credentials on an unverified account (owner decision 2026-11-29: no distinct unverified answer). Never log password; no bearer JWT.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -2484,6 +2484,223 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ConsentsInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/billing-residence": {
+      "get": {
+        "operationId": "getBillingResidence",
+        "summary": "Read own billing residence",
+        "tags": [
+          "Accounts"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "description": "Declared country of residence for billing (spec 3.1). No residence returns200 with null country and version0 (ETag \"v0\"). current_notice_version is the notice the declaration must quote. Never derived from IP alone.",
+        "x-phase": "P0",
+        "x-cache-policy": "private_no_store",
+        "x-rate-limit": {
+          "policy": "member_read"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "description": "Opaque correlation UUID; safe to show support."
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "maxLength": 180
+                },
+                "description": "private,no-store unless endpoint explicitly public."
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": "Seconds until applicable window resets."
+              },
+              "ETag": {
+                "schema": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "example": "\"v3\"",
+                "description": "Strong current version; repeat as If-Match on mutation."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingResidence"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        }
+      },
+      "put": {
+        "operationId": "declareBillingResidence",
+        "summary": "Declare own billing residence",
+        "tags": [
+          "Accounts"
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "description": "Explicit statement of the country the member lives in. Accepted only when country equals the trusted edge country (request.territory, never a body field; else422 residence_edge_mismatch) and lies in the service territories (else422 residence_unavailable). notice_version must equal current_notice_version (else422 residence_notice_stale). Refused409 residence_locked while a paid order, active or past-due subscription or pending refund exists (database trigger maison_residence_lock_guard). First declaration sends If-Match \"v0\". Audited account.billing_residence_declared.",
+        "x-phase": "P0",
+        "x-cache-policy": "private_no_store",
+        "x-rate-limit": {
+          "policy": "member_write"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "description": "Opaque correlation UUID; safe to show support."
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "maxLength": 180
+                },
+                "description": "private,no-store unless endpoint explicitly public."
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": "Seconds until applicable window resets."
+              },
+              "ETag": {
+                "schema": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "example": "\"v3\"",
+                "description": "Strong current version; repeat as If-Match on mutation."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingResidence"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "412": {
+            "$ref": "#/components/responses/412"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "422": {
+            "$ref": "#/components/responses/422"
+          },
+          "428": {
+            "$ref": "#/components/responses/428"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BillingResidenceInput"
               }
             }
           }
@@ -9251,7 +9468,7 @@
             "csrfToken": []
           }
         ],
-        "description": "HMAC SHA256(stored_provider_order_id+\"|\"+payment_id,key_secret), constanttime compare; fetchpayment/order, validate merchant/environment,memberassociation,amount,currency and capturedstate. Persist payment+paidorder+oneentitlement in oneDBtransaction. Authorized/pending returns200 pending; do not callcapturedsuccess early. Duplicates/no-order events cannotdoublegrant.",
+        "description": "HMAC SHA256(stored_provider_order_id+\"|\"+payment_id,key_secret), constanttime compare; fetchpayment/order, validate merchant/environment,memberassociation,amount,currency and capturedstate. Persist payment+paidorder+oneentitlement in oneDBtransaction. Authorized/pending returns200 pending; do not callcapturedsuccess early. Duplicates/no-order events cannotdoublegrant. Paddle orders (US/GB, Paddle amendment 28 Nov 2026): the body is empty or {} (PaddleVerificationInput); the call only queues the GET-only order_payment_reconcile job and returns the order unchanged. A worker reads the transaction from Paddle's API and grants; the browser request never calls Paddle (C6, preflight F23).",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -9356,11 +9573,18 @@
           }
         ],
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PaymentVerificationInput"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/PaymentVerificationInput"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PaddleVerificationInput"
+                  }
+                ]
               }
             }
           }
@@ -10537,6 +10761,125 @@
         }
       }
     },
+    "/commerce/subscriptions/{subscription_id}/portal": {
+      "post": {
+        "operationId": "createSubscriptionPortalSession",
+        "summary": "Open the Paddle customer portal",
+        "tags": [
+          "Commerce"
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "description": "Paddle subscriptions only (spec 4.6): a short-lived Paddle customer portal link for updating the payment method and viewing Paddle invoices. Fresh session (5 minutes) required; reauthentication_required otherwise. The link is temporary, returned once with Cache-Control private,no-store and never stored. portal_unavailable (409) for a non-Paddle, ended or unconfigured agreement; another member's subscription is not_found.",
+        "x-phase": "P0",
+        "x-cache-policy": "private_no_store",
+        "x-rate-limit": {
+          "policy": "member_write"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "description": "Opaque correlation UUID; safe to show support."
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "maxLength": 180
+                },
+                "description": "private,no-store unless endpoint explicitly public."
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": "Seconds until applicable window resets."
+              },
+              "ETag": {
+                "schema": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "example": "\"v3\"",
+                "description": "Strong current version; repeat as If-Match on mutation."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalSession"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "422": {
+            "$ref": "#/components/responses/422"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            }
+          }
+        ]
+      }
+    },
     "/commerce/mandates/{mandate_id}": {
       "delete": {
         "operationId": "revokeMandate",
@@ -10979,6 +11322,110 @@
             }
           }
         ]
+      }
+    },
+    "/webhooks/paddle": {
+      "post": {
+        "operationId": "receivePaddleWebhook",
+        "summary": "Persist verified Paddle provider event (US/GB, merchant of record)",
+        "tags": [
+          "Webhooks"
+        ],
+        "security": [
+          {
+            "paddleSignature": []
+          }
+        ],
+        "description": "CSRF-exempt, no session. Owner-approved Paddle amendment 28Nov2026 (US/GB only, sandbox until a later owner instruction); disabled (503 provider_not_enabled) unless PADDLE_ENABLED with complete configuration. Verify Paddle-Signature ts=<unix>;h1=<hex> (several h1 during secret rotation, any match accepted): HMAC SHA256 with each of at most two webhook secrets over the exact bytes \"{ts}:\"+raw body, constant-time compare, before JSON parse; |now-ts|>300s is 400 webhook_timestamp_out_of_range. Dedupe on body event_id with a SHA256 of the canonical parsed body without notification_id (a Paddle replay is a new notification for the same event_id): same content is 200 duplicate:true with no new receipt or job; different content is 409 event_payload_mismatch. The raw-body SHA256 is kept on the job for audit. Stores ids and body hash only (no raw payload), then one payment_event_reconcile job {provider:'paddle', event_id (receipt id), provider_event_id, body_sha256, event_type, resource_id (data.id: txn_/sub_/adj_)}. Handled types: transaction.completed/paid/payment_failed, subscription.created/activated/updated/past_due/canceled/paused/resumed, adjustment.created/updated; other signed types are recorded event_not_supported without effect. Ack alone is not purchase success: the worker re-reads the record from the Paddle API before any grant.",
+        "x-phase": "P0",
+        "x-cache-policy": "private_no_store",
+        "x-rate-limit": {
+          "policy": "provider_webhook",
+          "max_body_bytes": 1048576,
+          "note": "Do not apply login/IP challenge rules; durable intake,signature verification and boundedqueue. Overload503 for provider retry."
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "description": "Opaque correlation UUID; safe to show support."
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "maxLength": 180
+                },
+                "description": "private,no-store unless endpoint explicitly public."
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": "Seconds until applicable window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "422": {
+            "$ref": "#/components/responses/422"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaddleWebhook"
+              }
+            }
+          }
+        }
       }
     },
     "/contact": {
@@ -13314,7 +13761,7 @@
             "healthProbe": []
           }
         ],
-        "description": "Operator/synthetic endpoint using a separate probe-header secret; not assumed supported by Render native health checks. Query DB with short timeout and migration compatibility.200 healthy/503 unavailable, no migrations/env values returned. Native Render health checks use minimal public /health/live. No new probe infrastructure required.",
+        "description": "Operator/synthetic endpoint using a separate probe-header secret; not assumed supported by Render native health checks. Query DB with short timeout and migration compatibility.200 healthy/503 unavailable, no migrations/env values returned; reports runtime_role_is_owner (boolean or null) without failing readiness. Native Render health checks use minimal public /health/live. No new probe infrastructure required.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -13385,6 +13832,146 @@
           },
           "503": {
             "$ref": "#/components/responses/503"
+          }
+        }
+      }
+    },
+    "/health/security": {
+      "get": {
+        "operationId": "securitySummary",
+        "summary": "Read the operator-only security summary for the security monitor",
+        "tags": [
+          "Operations"
+        ],
+        "security": [
+          {
+            "healthProbe": []
+          }
+        ],
+        "description": "Operator/monitor endpoint (spec 2026-11-28 content protection and security monitor, section 7) authorized exactly like readiness: the X-Health-Probe secret, compared in constant time; private,no-store. Returns the app's effective security settings as booleans, modes, classes and counts only: no secret, URL, host, email, user id or key value. A value the app cannot measure is null. Not a readiness signal; exempt from the service-territory gate like readiness.",
+        "x-phase": "P0",
+        "x-cache-policy": "private_no_store",
+        "x-rate-limit": {
+          "policy": "health"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "description": "Opaque correlation UUID; safe to show support."
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "maxLength": 180
+                },
+                "description": "private,no-store unless endpoint explicitly public."
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": "Seconds until applicable window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecuritySummary"
+                },
+                "example": {
+                  "schema_version": 1,
+                  "commit": null,
+                  "static_release_id": null,
+                  "environment": "production",
+                  "debug": false,
+                  "features": {
+                    "audio": false,
+                    "video": false,
+                    "offline_text_audio": false,
+                    "video_download": false
+                  },
+                  "offline_storage": "none",
+                  "offline_licence_max_days": 1,
+                  "free_access": true,
+                  "razorpay": {
+                    "enabled": false,
+                    "mode": "test",
+                    "key_prefix_class": "unset"
+                  },
+                  "paddle": {
+                    "enabled": false,
+                    "environment": "sandbox"
+                  },
+                  "security_event_logging": true,
+                  "staff_mfa_required": true,
+                  "media_storage": "r2",
+                  "content_ledger": false,
+                  "runtime_role_is_owner": false,
+                  "runtime_role": {
+                    "superuser": false,
+                    "create_role": false,
+                    "create_database": false,
+                    "neon_superuser_member": false,
+                    "privileged_role_member": false,
+                    "database_owner": false,
+                    "database_create": false,
+                    "schema_create": false,
+                    "owns_schema": false,
+                    "owns_public_objects": false,
+                    "has_temp": false
+                  },
+                  "pending_migrations": 0,
+                  "staff": {
+                    "active": 2,
+                    "without_confirmed_mfa": 0
+                  },
+                  "last_24h": {
+                    "rate_limited": {
+                      "member_read": 0,
+                      "public_read": 3
+                    },
+                    "rate_limited_basis": "retained_windows",
+                    "content_holds_new": 0,
+                    "content_holds_active": 0,
+                    "webhook_signature_failures": null,
+                    "csp_reports": {},
+                    "security_alerts_pending": 0
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
           }
         }
       }
@@ -18283,7 +18870,8 @@
             "enum": [
               "paragraph",
               "heading",
-              "verse"
+              "verse",
+              "note"
             ]
           },
           "ordinal": {
@@ -21267,7 +21855,8 @@
             "enum": [
               "one_time_pass",
               "edition_purchase",
-              "track_purchase"
+              "track_purchase",
+              "pass_subscription"
             ]
           },
           "availability": {
@@ -21357,7 +21946,8 @@
             ]
           },
           "auto_renews": {
-            "const": false
+            "type": "boolean",
+            "description": "True only for a pass_subscription (US/GB Paddle Pass), which renews until cancelled; every other offer is false."
           }
         },
         "required": [
@@ -21582,6 +22172,9 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/ProviderCheckout"
+              },
+              {
+                "$ref": "#/components/schemas/PaddleCheckout"
               },
               {
                 "type": "null"
@@ -21997,6 +22590,17 @@
             "format": "uuid",
             "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
           },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "razorpay",
+              "paddle"
+            ]
+          },
+          "manage_available": {
+            "type": "boolean",
+            "description": "True when the provider customer portal (payment method, Paddle invoices) can be opened for this agreement."
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -22020,7 +22624,10 @@
               "paused",
               "cancelled",
               "completed",
-              "expired"
+              "expired",
+              "trialing",
+              "past_due",
+              "canceled"
             ]
           },
           "cancel_at_period_end": {
@@ -22104,6 +22711,8 @@
         "required": [
           "subscription_id",
           "plan_id",
+          "provider",
+          "manage_available",
           "status",
           "provider_status",
           "cancel_at_period_end",
@@ -23323,6 +23932,39 @@
         ],
         "description": "External schema intentionally extensible: payload.payment/refund/order/subscription/invoice.entity are provider snapshots, never trusted without raw HMAC + merchant/environment checks and reconciliation. Unknown signed events persist/ack without granting."
       },
+      "PaddleWebhook": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "pattern": "^evt_[a-z0-9]{26}$"
+          },
+          "event_type": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "notification_id": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Per-delivery id; a replay carries a new one for the same event_id, so it is excluded from the duplicate check."
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "event_id",
+          "event_type",
+          "data"
+        ],
+        "description": "External schema intentionally extensible: data is a Paddle snapshot (transaction, subscription or adjustment), never trusted without the raw-body signature and an API re-read. Envelope {event_id, event_type, occurred_at, notification_id, data} and event names confirmed at https://developer.paddle.com/webhooks/about/how-webhooks-work.md; id shape at https://developer.paddle.com/api-reference/about/paddle-ids.md."
+      },
       "WebhookReceipt": {
         "type": "object",
         "additionalProperties": false,
@@ -23354,6 +23996,13 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "runtime_role_is_owner": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Readiness only: whether the app's database role, or any role it is a member of, can change the schema or administer the cluster (superuser, CREATEROLE, CREATEDB, neon_superuser or privileged predefined roles; owner of the database, a schema or public objects; CREATE on the database or any schema; TEMPORARY on the database). Reported, never a readiness failure; null when the check could not run."
           }
         },
         "required": [
@@ -23365,6 +24014,303 @@
             "status": "ok",
             "request_id": "09000000-0000-4000-8000-000000000001"
           }
+        ]
+      },
+      "SecuritySummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Security monitor summary (no personal data, no secret values). See GET /health/security.",
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "commit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "static_release_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "local",
+              "test",
+              "production"
+            ]
+          },
+          "debug": {
+            "type": "boolean"
+          },
+          "features": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "audio",
+              "video",
+              "offline_text_audio",
+              "video_download"
+            ],
+            "properties": {
+              "audio": {
+                "type": "boolean"
+              },
+              "video": {
+                "type": "boolean"
+              },
+              "offline_text_audio": {
+                "type": "boolean"
+              },
+              "video_download": {
+                "type": "boolean"
+              }
+            }
+          },
+          "offline_storage": {
+            "type": "string",
+            "enum": [
+              "none",
+              "plain",
+              "encrypted_account_bound"
+            ],
+            "description": "How offline copies are kept on the device: 'none' while offline is off; 'plain' until Task A6; 'encrypted_account_bound' only once A6 ships."
+          },
+          "offline_licence_max_days": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "free_access": {
+            "type": "boolean"
+          },
+          "razorpay": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "enabled",
+              "mode",
+              "key_prefix_class"
+            ],
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "test",
+                  "live"
+                ]
+              },
+              "key_prefix_class": {
+                "type": "string",
+                "enum": [
+                  "test",
+                  "live",
+                  "unset",
+                  "other"
+                ],
+                "description": "Class of the key id prefix; the key is never returned."
+              }
+            }
+          },
+          "paddle": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "enabled",
+              "environment"
+            ],
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "environment": {
+                "type": "string",
+                "enum": [
+                  "sandbox",
+                  "live"
+                ]
+              }
+            }
+          },
+          "security_event_logging": {
+            "type": "boolean"
+          },
+          "staff_mfa_required": {
+            "type": "boolean"
+          },
+          "media_storage": {
+            "type": "string",
+            "enum": [
+              "local",
+              "r2"
+            ]
+          },
+          "content_ledger": {
+            "type": "boolean"
+          },
+          "runtime_role_is_owner": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "As readiness: owner-level database access by the app role (any OWNER flag); null when unknown."
+          },
+          "runtime_role": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "superuser": {
+                "type": "boolean"
+              },
+              "create_role": {
+                "type": "boolean"
+              },
+              "create_database": {
+                "type": "boolean"
+              },
+              "neon_superuser_member": {
+                "type": "boolean"
+              },
+              "privileged_role_member": {
+                "type": "boolean"
+              },
+              "database_owner": {
+                "type": "boolean"
+              },
+              "database_create": {
+                "type": "boolean"
+              },
+              "schema_create": {
+                "type": "boolean"
+              },
+              "owns_schema": {
+                "type": "boolean"
+              },
+              "owns_public_objects": {
+                "type": "boolean"
+              },
+              "has_temp": {
+                "type": "boolean"
+              }
+            },
+            "description": "The owner-level facts behind runtime_role_is_owner (operations/runtime_role.py); null when unknown."
+          },
+          "pending_migrations": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "staff": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "active",
+              "without_confirmed_mfa"
+            ],
+            "properties": {
+              "active": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "without_confirmed_mfa": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "last_24h": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "rate_limited": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "rate_limited_basis": {
+                "type": "string",
+                "enum": [
+                  "retained_windows"
+                ],
+                "description": "Over-limit windows among rate buckets not yet cleaned up: a lower bound."
+              },
+              "content_holds_new": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "content_holds_active": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "webhook_signature_failures": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "csp_reports": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "security_alerts_pending": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "required": [
+          "schema_version",
+          "commit",
+          "static_release_id",
+          "environment",
+          "debug",
+          "features",
+          "offline_storage",
+          "offline_licence_max_days",
+          "free_access",
+          "razorpay",
+          "paddle",
+          "security_event_logging",
+          "staff_mfa_required",
+          "media_storage",
+          "content_ledger",
+          "runtime_role_is_owner",
+          "runtime_role",
+          "pending_migrations",
+          "staff",
+          "last_24h"
         ]
       },
       "ProgressSyncOperation": {
@@ -25752,7 +26698,8 @@
             "enum": [
               "paragraph",
               "heading",
-              "verse"
+              "verse",
+              "note"
             ]
           },
           "text": {
@@ -26229,6 +27176,150 @@
           "password_purpose_version"
         ],
         "description": "India direct claim requires final exact subject confirmation and renewed permission before parsing child account fields; one-time parent-bound capability remains required."
+      },
+      "BillingResidence": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "country": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$",
+                "minLength": 2,
+                "maxLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "declared_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notice_version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "current_notice_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "country",
+          "declared_at",
+          "notice_version",
+          "current_notice_version",
+          "version"
+        ]
+      },
+      "BillingResidenceInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "minLength": 2,
+            "maxLength": 2
+          },
+          "notice_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "country",
+          "notice_version"
+        ]
+      },
+      "PaddleVerificationInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "description": "Paddle checkout-completed notice: no payment fields. Starts reconciliation only; never grants."
+      },
+      "PaddleCheckout": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "const": "paddle"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sandbox",
+              "production"
+            ]
+          },
+          "client_token": {
+            "type": "string",
+            "maxLength": 128,
+            "pattern": "^(test|live)_[A-Za-z0-9_]+$"
+          },
+          "transaction_id": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^txn_[a-z0-9]{26}$"
+          },
+          "amount": {
+            "$ref": "#/components/schemas/Money"
+          }
+        },
+        "required": [
+          "provider",
+          "environment",
+          "client_token",
+          "transaction_id",
+          "amount"
+        ],
+        "description": "Paddle overlay checkout for a server-created transaction (spec 4.3, C5): public client-side token only, never the API key. Paddle.js opens transaction_id; the browser never chooses a price. amount is the order amount (US before tax; Paddle shows the computed tax)."
+      },
+      "PortalSession": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048,
+            "pattern": "^https://"
+          },
+          "expires": {
+            "const": "session",
+            "description": "Valid for the Paddle portal session only; never cache or store the link."
+          }
+        },
+        "required": [
+          "url",
+          "expires"
+        ],
+        "description": "Paddle customer portal link (spec 4.6), from create-customer-portal-session; temporary."
       }
     },
     "parameters": {
@@ -26998,6 +28089,12 @@
         "in": "header",
         "name": "X-Razorpay-Signature",
         "description": "HMACSHA256 exactrawbytes withwebhooksecret; independentofsession+CSRF. Also validateeventID,merchant,test/live environment. Onlywebhook CSRFexempt."
+      },
+      "paddleSignature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Paddle-Signature",
+        "description": "ts=<unix>;h1=<hex>[;h1=<hex>] HMACSHA256 over \"{ts}:\"+exact raw bytes with the notification destination secret (current or previous); 300s tolerance; independent of session+CSRF. Only for /webhooks/paddle."
       },
       "healthProbe": {
         "type": "apiKey",

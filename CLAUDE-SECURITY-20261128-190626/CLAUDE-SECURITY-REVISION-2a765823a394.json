@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-11-28T20:36:15+00:00",
+  "scan_id": "c9efabde-4010-4914-a049-bea8484c5487",
+  "mode": "scan.attack-surface",
+  "plugin_version": "0.13.1",
+  "scan_prefix": "",
+  "scope": [],
+  "revision": {
+    "versioned": true,
+    "commit": "2a765823a394b57cc52674f8bcd98faecde6cb1f",
+    "branch": "claude/security-analysis-20261128",
+    "dirty": false
+  },
+  "revision_source": "self-reported",
+  "model": null,
+  "stages": [
+    "stage1-default-attack-surface-reduction",
+    "stage2-early-reachability-audit",
+    "stage3-config-interaction-audit"
+  ],
+  "findings": {
+    "total": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "verification": {
+    "status": "unverified",
+    "records": 11,
+    "confirmed": 0,
+    "observed": 0,
+    "unresolved": 10,
+    "left_out": 0,
+    "unproven": 1,
+    "refuted": 0,
+    "stages_on_own_word": [],
+    "reason": "the independent check did not settle 10 findings",
+    "reason_kind": "findings-unresolved"
+  }
+}

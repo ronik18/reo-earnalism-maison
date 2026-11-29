@@ -26,10 +26,25 @@ class Edition(models.Model):
     live_revision = models.ForeignKey('Revision', null=True, blank=True, on_delete=models.PROTECT, related_name='+')
     version = models.PositiveIntegerField(default=1)
     created_at = models.DateTimeField(auto_now_add=True)
+    translated_from = models.ForeignKey('self', null=True, blank=True, on_delete=models.PROTECT, related_name='translations')
+    translation_method = models.CharField(max_length=16, blank=True, choices=[('', ''), ('ai', 'ai'), ('ai_edited', 'ai_edited')])
+    translation_credit = models.CharField(max_length=160, blank=True)
+    translation_model = models.CharField(max_length=80, blank=True)
     class Meta:
         db_table = 'maison_edition'
+        constraints = [
+            models.CheckConstraint(
+                condition=(Q(translated_from__isnull=True, translation_method='')
+                           | Q(translated_from__isnull=False, translation_method__in=['ai', 'ai_edited'])),
+                name='maison_edition_translation_method'),
+            models.CheckConstraint(
+                condition=~Q(translation_method='ai_edited') | ~Q(translation_credit=''),
+                name='maison_edition_edited_credit'),
+        ]
 
     def clean(self):
+        if self.translated_from_id and self.translated_from.locale == self.locale:
+            raise ValidationError('A translation must be in a different language from its source.')
         if self.live_revision_id and self.live_revision.edition_id != self.id:
             raise ValidationError('Live revision must belong to this edition.')
 
@@ -45,7 +60,8 @@ class Revision(models.Model):
     anchor_revision = models.PositiveIntegerField(default=1)
     access_policy = models.JSONField(default=dict, blank=True, help_text='Explicit reader/audio/video: deny, free or paid. Missing means deny.')
     download_policy = models.JSONField(default=dict, blank=True, help_text='Explicit per-format booleans; missing means false.')
-    preview = models.JSONField(default=list, blank=True, help_text='Separate bounded public paragraphs, never a full-package URL.')
+    preview = models.JSONField(default=list, blank=True, help_text='Non-empty means a Reader preview is offered (owner decision 26 Nov 2026). The served preview is cut by '
+                                'library.services.preview_cut, about 25% of the story (400-1,500 words); these entries are not served.')
     validation_evidence = models.JSONField(default=dict, blank=True)
     published_at = models.DateTimeField(null=True, blank=True)
     scheduled_for = models.DateTimeField(null=True, blank=True)
@@ -115,7 +131,7 @@ class Paragraph(RevisionContent):
     anchor_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     unit = models.ForeignKey(Unit, on_delete=models.PROTECT, related_name='paragraphs')
     ordinal = models.PositiveIntegerField()
-    kind = models.CharField(max_length=12, default='paragraph', choices=[('paragraph','paragraph'),('heading','heading'),('verse','verse')])
+    kind = models.CharField(max_length=12, default='paragraph', choices=[('paragraph','paragraph'),('heading','heading'),('verse','verse'),('note','note')])
     text = models.TextField()
     class Meta:
         db_table = 'maison_paragraph_anchor'

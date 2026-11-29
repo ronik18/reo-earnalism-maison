@@ -38,3 +38,9 @@ production/audiovisual/models/
 production/**/bundle/film.mp4
 # Pilot spikes (throwaway media)
 production/**/pilot/
+.claude/worktrees/
+.review-test-*/
+
+# Film renders and intermediate audio are large; they live in private R2, not git
+production/audiovisual/*/film/**/*.wav
+production/audiovisual/*/film/**/*.mp4

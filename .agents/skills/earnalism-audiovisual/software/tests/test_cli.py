@@ -14,7 +14,7 @@ from unittest import mock
 
 from PIL import Image
 
-from eav import cli, mix
+from eav import cli, mix, voice
 from eav.record import Record
 from eav.text import sentences
 
@@ -46,6 +46,11 @@ SOURCE = {
 }
 RATES = {"narration": {"s_per_step": 2.0, "units_per_hour": 5.0, "steps": 1,
                        "decode_s": 10, "export_s": 10}}
+
+
+def speech_seconds(text: str) -> float:
+    """A fake unit WAV's length at an even 20 characters/second, so none is suspect_truncated."""
+    return round(len(text) / 20, 2)
 
 
 def run(*argv):
@@ -101,7 +106,7 @@ class RoundTwo:
         def narr(rec, job_id, job_dir, out):
             for sc in scenes:
                 for u in voice_units(sc, {"description": ""}, None, "en"):
-                    self.wav(out / f"{u['unit_key']}.wav", 0.8)
+                    self.wav(out / f"{u['unit_key']}.wav", speech_seconds(u["text"]))
 
         def stills(rec, job_id, job_dir, out):
             for i, sc in enumerate(scenes):
@@ -220,8 +225,9 @@ class RoundTwo:
         for bad in (-1, "nan"):
             code, out = run("close", job_id2, "--root", self.root, "--units", bad, "--reason", "x")
             self.assertNotEqual(code, 0, bad)
-        with self.assertRaises(SystemExit):
-            run("close", job_id2, "--root", self.root, "--reason", "no units")
+        code, out = run("close", job_id2, "--root", self.root, "--reason", "no units")  # Colab job
+        self.assertNotEqual(code, 0)
+        self.assertIn("--units is required", out)
 
     def build_second_narration(self):
         code, out = run("job", "narration", "--root", self.root, "--rates", self.rates, "--job-id", "narr-two")
@@ -495,6 +501,47 @@ class RoundTwo:
         self.assertEqual(reel_art["meta"]["clips"], 12)
         self.assertAlmostEqual(reel_art["meta"]["seconds"], sum(x["seconds"] for x in shots), delta=0.05)
         self.assertGreaterEqual(reel_art["meta"]["seconds"], 60.05)
+
+    def test_reel_assembly_refuses_suspect_truncated_narration_until_accepted(self):
+        """V1 M-4: reel narration is Parler too; the reel assembly is gated like film."""
+        shots, stills = self.planned_reel()
+        ids = [x["id"] for x in shots]
+        narr_id = [j["job_id"] for j in cli._jobs(Record.load(self.root)) if j["kind"] == "narration"][-1]
+        for i in range(0, len(ids), 5):
+            self.clip_batch(ids[i:i + 5])
+        from eav import film
+        from eav.voice import voice_units
+        units = voice_units(cli._reel_scene(REEL, 1), {"description": ""}, None, "en")
+        key = next(u["unit_key"] for u in units if u["text"].startswith("The children played"))
+        self.wav(film.unit_wav(self.root / "narration" / narr_id, key), 0.5)  # ~116 chars/s: cut off
+        bed = self.d / "bed.wav"
+        self.noise(bed, 70)
+        base = ("reel", 1, "--root", self.root, "--score", bed, "--score-route", "vcsl")
+        code, out = run(*base)
+        self.assertEqual(code, 5, out)
+        self.assertIn(f"suspect_truncated narration unit(s) {key}", out)
+        self.assertFalse((self.root / "reels" / "reel-1" / "reel-1.mp4").exists())
+        code, out = run(*base, "--accept-qc", key)
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"narration job {narr_id}", out)
+        art = [a for a in Record.load(self.root).data["artifacts"] if a["kind"] == "reel"][-1]
+        self.assertEqual(art["meta"]["qc_accepted"], [key])
+        self.assertEqual([x["unit_key"] for x in art["meta"]["suspect_truncated"]], [key])
+
+    def test_accept_qc_names_only_units_that_are_suspect_now(self):
+        """V1 M-2: an acceptance covers what the owner heard, never a later regeneration."""
+        self.film_ready()
+        plan = json.loads((self.root / "plan.json").read_text())
+        from eav.voice import voice_units
+        key = next(u["unit_key"] for sc in plan["plan"]["films"][0]["scenes"]
+                   for u in voice_units(sc, {"description": ""}, None, "en"))
+        bed = self.d / "bed.wav"
+        self.noise(bed, 30)
+        code, out = run("film", "--root", self.root, "--logo", self.d / "logo.png", "--end-card",
+                        self.d / "end.png", "--score", bed, "--score-route", "vcsl", "--accept-qc", key)
+        self.assertEqual(code, 2, out)
+        self.assertIn(f"not suspect_truncated now: {key}", out)
+        self.assertFalse((self.root / "film" / "film-01" / "film-01.mp4").exists())
 
     # --- R27: assembly and clips are bound to the narration the shots were planned from -------
     def test_new_reel_narration_after_shots_planned_is_refused(self):
@@ -1395,6 +1442,35 @@ class RoundTwo:
         art = [a for a in Record.load(self.root).data["artifacts"] if a["kind"] == "film"][-1]
         self.assertEqual(art["meta"]["stills"], {"base": base, "patches": [job]})
 
+    def test_film_refuses_suspect_truncated_until_owner_accepts_and_qc_lists_it(self):
+        self.film_ready()
+        plan = json.loads((self.root / "plan.json").read_text())
+        from eav.voice import voice_units
+        units = [u for sc in plan["plan"]["films"][0]["scenes"]
+                 for u in voice_units(sc, {"description": ""}, None, "en")]
+        key = next(u["unit_key"] for u in units if u["text"].startswith("Every afternoon"))
+        self.wav(next(self.root.glob(f"narration/*/{key}.wav")), 0.5)  # 100 chars/s: cut off
+        bed = self.d / "bed.wav"
+        self.noise(bed, 30)
+        base = ("film", "--root", self.root, "--logo", self.d / "logo.png",
+                "--end-card", self.d / "end.png", "--score", bed, "--score-route", "vcsl")
+        code, out = run(*base)
+        self.assertEqual(code, 5, out)
+        self.assertIn(f"suspect_truncated narration unit(s) {key}", out)
+        self.assertFalse((self.root / "film" / "film-01" / "film-01.mp4").exists())
+        code, out = run(*base, "--accept-qc", key)
+        self.assertEqual(code, 0, out)
+        film_art = [a for a in Record.load(self.root).data["artifacts"] if a["kind"] == "film"][-1]
+        self.assertEqual(film_art["meta"]["qc_accepted"], [key])
+        self.assertEqual([s["unit_key"] for s in film_art["meta"]["suspect_truncated"]], [key])
+        code, out = run("qc", "--root", self.root)
+        self.assertIn(key, out)
+        item = json.loads((self.root / "qc" / "report.json").read_text())["items"]["film-01"]
+        self.assertEqual([s["unit_key"] for s in item["suspect_truncated"]], [key])
+        self.assertEqual(item["qc_accepted"], [key])
+        self.assertNotIn("suspect_truncated", item["checks"])  # advisory, never a qc failure
+
+
 class CliTests(RoundTwo, unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -1495,8 +1571,9 @@ class CliTests(RoundTwo, unittest.TestCase):
         self.assertIn(f"python3 -m eav.cli import {job_id} --root", out)
         self.assertIn("--units", out)
 
-    def fake_colab_outputs(self, job_id, job_dir):
-        """What the owner downloads from Drive: one WAV per unit plus manifest.json."""
+    def fake_colab_outputs(self, job_id, job_dir, seconds=None):
+        """What the owner downloads from Drive: one WAV per unit plus manifest.json.
+        seconds: unit -> WAV length or None, to override a unit (e.g. one cut off)."""
         folder = self.d / "download" / job_id
         folder.mkdir(parents=True)
         with zipfile.ZipFile(job_dir / "inputs.zip") as z:
@@ -1504,8 +1581,9 @@ class CliTests(RoundTwo, unittest.TestCase):
         outputs = {}
         for i, u in enumerate(units):
             wav = folder / f"{u['unit_key']}.wav"
+            d = (seconds and seconds(u)) or speech_seconds(u["text"])
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
-                            f"sine=f={200 + 20 * i}:d={0.6 + 0.1 * i}:r=24000", "-ac", "1",
+                            f"sine=f={200 + 20 * i}:d={d}:r=24000", "-ac", "1",
                             str(wav)], check=True)
             outputs[wav.name] = hashlib.sha256(wav.read_bytes()).hexdigest()
         zip_sha = hashlib.sha256((job_dir / "inputs.zip").read_bytes()).hexdigest()
@@ -1527,16 +1605,17 @@ class CliTests(RoundTwo, unittest.TestCase):
         code, out = run("status", "--root", self.root)
         self.assertIn(f"import {job_id}", out)
 
-    def imported(self):
+    def imported(self, seconds=None):
         job_id, job_dir = self.build_narration()
-        folder, units = self.fake_colab_outputs(job_id, job_dir)
+        folder, units = self.fake_colab_outputs(job_id, job_dir, seconds)
         code, out = run("import", job_id, "--root", self.root, "--from", folder, "--units", 1.5)
         self.assertEqual(code, 0, out)
+        self.import_out = out
         return job_id, folder, units
 
-    def reviewed(self):
+    def reviewed(self, seconds=None):
         """Narration imported, film 1 assembled (faked) and a passing qc after it (R26)."""
-        got = self.imported()
+        got = self.imported(seconds)
         rec = Record.load(self.root)
         (self.root / "film" / "film-01").mkdir(parents=True, exist_ok=True)
         (self.root / "film" / "film-01" / "film-01.mp4").write_bytes(b"x")
@@ -1544,6 +1623,45 @@ class CliTests(RoundTwo, unittest.TestCase):
         rec.event("film", "assembled", {"target": "film-01"})
         rec.event("qc", "pass", {"failed": []})
         return got
+
+    @staticmethod
+    def cut_off(u):
+        """The 50-character sentence came back in 0.5 s: 100 chars/s, 5 x the 20 chars/s median."""
+        return 0.5 if u["text"].startswith("Every afternoon") else None
+
+    def test_import_lists_suspect_truncated_units_but_still_imports(self):
+        job_id, _, units = self.imported(self.cut_off)
+        key = next(u["unit_key"] for u in units if self.cut_off(u))
+        self.assertIn("suspect_truncated", self.import_out)
+        self.assertIn(key, self.import_out)
+        self.assertEqual(self.import_out.count("chars/s ("), 1)  # only that unit
+        rec = Record.load(self.root)
+        self.assertTrue(any(e["stage"] == "import" and e["result"] == "accepted"
+                            and e["detail"]["job_id"] == job_id for e in rec.data["events"]))
+
+    def test_import_of_clean_narration_reports_no_suspect(self):
+        job_id, _, _ = self.imported()
+        self.assertIn(f"No suspect_truncated narration unit in {job_id}", self.import_out)
+
+    def test_bundle_audio_refuses_suspect_truncated_until_owner_accepts(self):
+        _, _, units = self.reviewed(self.cut_off)
+        key = next(u["unit_key"] for u in units if self.cut_off(u))
+        code, out = run("bundle-audio", "--profile", "film", "--root", self.root, "--out", self.d / "b", "--dry")
+        self.assertEqual(code, 5, out)
+        self.assertIn("suspect_truncated", out)
+        self.assertIn(f"--accept-qc {key}", out)
+        self.assertFalse((self.d / "b").exists())
+        code, out = run("bundle-audio", "--profile", "film", "--root", self.root, "--out", self.d / "b", "--dry",
+                        "--accept-qc", "f99s999-001")
+        self.assertNotEqual(code, 0)
+        self.assertIn("not narration units", out)
+        self.assertFalse((self.d / "b").exists())
+        code, out = run("bundle-audio", "--profile", "film", "--root", self.root, "--out", self.d / "b", "--dry",
+                        "--accept-qc", key)
+        self.assertEqual(code, 0, out)
+        ev = [e for e in Record.load(self.root).data["events"] if e["stage"] == "bundle_audio"][-1]
+        self.assertEqual(ev["detail"]["qc_accepted"], [key])
+        self.assertEqual([s["unit_key"] for s in ev["detail"]["suspect_truncated"]], [key])
 
     def test_bundle_audio_needs_a_passing_qc_of_the_film(self):
         self.imported()
@@ -1616,10 +1734,12 @@ class CliTests(RoundTwo, unittest.TestCase):
             for s, nxt in zip(got, got[1:]):
                 self.assertLess(s["start_ms"], s["end_ms"])
                 self.assertLessEqual(s["end_ms"], nxt["start_ms"])
-        # a2 = two sentences (0.7 s and 0.8 s) with a measured 400 ms pause between them
+        # a2 = two sentences with a measured 400 ms pause between them; each fixture WAV lasts
+        # speech_seconds(its text), so the first sentence's span is that length
         a2 = by_anchor["a2"]
+        first = voice.sentences(next(t for a, _, t in PARAS if a == "a2"), "en")[0]
         self.assertAlmostEqual((a2[1]["start_ms"] - a2[0]["end_ms"]) / 1000, 0.4, delta=0.06)
-        self.assertAlmostEqual((a2[0]["end_ms"] - a2[0]["start_ms"]) / 1000, 0.7, delta=0.06)
+        self.assertAlmostEqual((a2[0]["end_ms"] - a2[0]["start_ms"]) / 1000, speech_seconds(first), delta=0.06)
         prov = timing["provenance"]
         self.assertEqual(prov["profile"], "audiobook")
         self.assertEqual(prov["units"]["u-1"]["mastered_with"], "eav.mix.master_audiobook")
@@ -1869,7 +1989,9 @@ class CliTests(RoundTwo, unittest.TestCase):
                         "-c:a", "aac", str(mp4)], check=True)
         blk = {"key": "f01s001-1", "job_id": "adopt-x", "licence": None, "blocker": "licence unverified"}
         Record.load(self.root).add_artifact("film", mp4, {"target": "film-01", "stills": {"release_blockers": [blk]}})
-        code, out = run("qc", "--root", self.root)
+        # this film has no film score; main's film-score gate (tests/test_film_score_cli.py) is not under test here
+        with mock.patch.object(cli, "_film_score_gate", return_value={}):
+            code, out = run("qc", "--root", self.root)
         self.assertEqual(code, 5, out)
         report = json.loads((self.root / "qc" / "report.json").read_text())
         self.assertIn("film-01:licences", report["failed"])
@@ -1885,6 +2007,17 @@ class CliTests(RoundTwo, unittest.TestCase):
         ev = json.loads((self.root / "maison" / "audiovisual-clearance-evidence.draft.json").read_text())
         self.assertIs(ev["dry_narration"], True)
         self.assertIsNone(ev["music"])
+
+    def test_preview_needs_a_bundle_and_refuses_a_chapter_without_a_pause(self):
+        self.reviewed()
+        code, out = run("preview", "--root", self.root, "--bundle", self.d / "none", "--out", self.d / "pv")
+        self.assertEqual(code, 2, out)
+        self.assertFalse((self.d / "pv").exists())
+        bundle = self.d / "bundle"
+        self.assertEqual(run("bundle-audio", "--profile", "film", "--root", self.root, "--out", bundle, "--dry")[0], 0)
+        code, out = run("preview", "--root", self.root, "--bundle", bundle, "--out", self.d / "pv")
+        self.assertEqual(code, 5, out)  # the fixture chapter is too short to hold a >= 10 s cut
+        self.assertFalse((self.d / "pv").exists())
 
     def test_bundle_audio_before_narration_import_stops_and_writes_nothing(self):
         self.build_narration()
@@ -1933,10 +2066,11 @@ class CliTests(RoundTwo, unittest.TestCase):
         self.assertEqual([s["anchor_id"] for s in segs], ["a1", "a2", "a3"])
         for s in segs:
             self.assertEqual(s["end_offset_chars"], len(texts[s["anchor_id"]]))
-        # a2 = two sentences of 0.7 s and 0.8 s with a 400 ms pause: measured, not estimated
+        # a2 = two sentences (2.5 s and 1.2 s WAVs) with a 400 ms pause: measured, not estimated
         a2 = segs[1]
+        first, second = sentences(PARAS[1][2])
         self.assertAlmostEqual((a2["end_ms"] - a2["start_ms"]) / 1000,
-                               0.7 + 0.4 + 0.8, delta=0.05)
+                               speech_seconds(first) + 0.4 + speech_seconds(second), delta=0.05)
         prov = timing["provenance"]
         self.assertEqual(prov["method"], "eav.film.narration_track")
         self.assertEqual(prov["measured_with"], "ffprobe")
@@ -2316,6 +2450,137 @@ class ImportTakeCliTests(unittest.TestCase):
         code, out = self.import_take("reel-1")
         self.assertNotEqual(code, 0)
         self.assertIn("planned", out)
+
+
+EN_PARAS = [
+    ("e1", "heading", "The Lion and the Mouse"),
+    ("e2", "paragraph", "A Lion lay asleep in the forest, his great head resting on his paws, while "
+                        "the birds sang softly in the branches above him."),
+    ("e3", "paragraph", 'The Lion roared, "Who dares to wake me from my sleep?"'),
+    ("e4", "paragraph", 'The little Mouse cried, "Please let me go, and one day I will repay you."'),
+]
+EN_SOURCE = {
+    "language": "en", "edition_id": "e-aesop", "revision_id": "r-aesop-1",
+    "content_sha256": "a" * 64, "rights": {"reader": ["preview", "read"]},
+    "public_domain_evidence": True, "state": "live", "assets": [], "timing_maps": [],
+    "units": [{"unit_id": "u-1", "title": "The Lion and the Mouse",
+               "paragraphs": [{"anchor_id": a, "kind": k, "text": t} for a, k, t in EN_PARAS]}],
+}
+EN_TONE = {"pace": "moderate", "expressivity": "slightly expressive",
+           "atmosphere": "gentle forest fable", "rationale": "a short moral tale"}
+
+
+class EnglishAuditionTests(unittest.TestCase):
+    """English Indic Parler voices (spec 2026-11-29 section 7): `eav audition` runs in an English
+    root with references/voices-en.json; any other language is refused."""
+    TITLE = "aesop-test"
+
+    def setUp(self):
+        from eav import cast
+        self.cast = cast
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.d = Path(tmp.name)
+        self.root = self.d / "titles" / self.TITLE
+        src = self.d / "src.json"
+        src.write_text(json.dumps(EN_SOURCE), encoding="utf-8")
+        self.rates = self.d / "rates.json"
+        self.rates.write_text(json.dumps(RATES), encoding="utf-8")
+        self.assertEqual(run("init", src, "--root", self.root, "--slug", self.TITLE)[0], 0)
+        self.assertEqual(run("plan", "--root", self.root)[0], 0)
+        self.units = cli._plan_units(json.loads((self.root / "plan.json").read_text()))
+        doc = {"schema": "eav.cast/1", "title": self.TITLE,
+               "source_revision": EN_SOURCE["revision_id"],
+               "source_sha256": EN_SOURCE["content_sha256"],
+               "narrator": {"gender": "female", "rationale": "a gentle storyteller"},
+               "characters": {"Lion (1)": {"gender": "male", "note": "he"},
+                              "Mouse (1)": {"gender": "female", "note": "assumed"}},
+               "tone": dict(EN_TONE), "units": {}, "notes": ""}
+        for u in self.units:
+            t = u["text"]
+            if '"' in t:
+                i = t.index('"')
+                who = "Lion (1)" if "Lion" in t[:i] else "Mouse (1)"
+                doc["units"][u["unit_key"]] = [
+                    {"text": t[:i], "role": "narrator"},
+                    {"text": t[i:], "role": "character", "speaker": who,
+                     "emotion": "anger" if who == "Lion (1)" else "fear"}]
+        self.assertEqual(len(doc["units"]), 2)
+        (self.root / "specs").mkdir(exist_ok=True)
+        (self.root / "specs" / "cast.json").write_text(json.dumps(doc), encoding="utf-8")
+        self.doc = doc
+
+    def job_json(self, job_id):
+        with zipfile.ZipFile(self.root / "jobs" / job_id / "inputs.zip") as z:
+            return json.loads(z.read("job.json"))
+
+    def test_audition_runs_in_an_english_root(self):
+        voices = json.loads(self.cast.VOICES_EN.read_text(encoding="utf-8"))
+        self.assertEqual(voices["status"], "placeholder")  # the audition needs no choice yet
+        bengali = self.cast.VOICES.read_bytes()
+        code, out = run("audition", "--root", self.root, "--rates", self.rates)
+        self.assertEqual(code, 0, out)
+        job_id = next((self.root / "jobs").iterdir()).name
+        self.assertTrue(job_id.startswith("audition-"), job_id)
+        self.assertIn(f"Built audition job {job_id}: 18 takes", out)
+        self.assertIn("Thoma, Raghav, Kabir, Mary, Tisha, Priya x 3 passages", out)
+        job = self.job_json(job_id)
+        self.assertEqual(len(job["units"]), 6 * 3)
+        passages = job["audition"]["passages"]
+        self.assertEqual([p["passage"] for p in passages], ["narration", "male-line", "female-line"])
+        self.assertTrue(passages[0]["text"].startswith("A Lion lay asleep"))
+        self.assertEqual(passages[1]["text"], '"Who dares to wake me from my sleep?"')
+        self.assertTrue(passages[2]["text"].startswith('"Please let me go'))
+        self.assertEqual(job["audition"]["speakers"], {"male": ["Thoma", "Raghav", "Kabir"],
+                                                       "female": ["Mary", "Tisha", "Priya"]})
+        for u in job["units"]:
+            self.assertEqual(u["description"], voices["description_template"].format(
+                speaker=u["voice"]))
+            self.assertIn("natural Indian English accent", u["description"])
+            self.assertNotIn("Bengali", u["description"])
+            self.assertTrue(u["unit_key"].startswith(u["voice"].lower() + "-"))
+        self.assertEqual({u["voice"] for u in job["units"]},
+                         {"Thoma", "Raghav", "Kabir", "Mary", "Tisha", "Priya"})
+        self.assertEqual(self.cast.VOICES.read_bytes(), bengali)
+        # the cast file carries tone, so the English title is expressive (score gate >= 80);
+        # its narration waits for the voice choice in voices-en.json
+        code, out = run("job", "narration", "--root", self.root, "--rates", self.rates)
+        self.assertEqual(code, 2, out)
+        self.assertIn("voices not chosen yet", out)
+        self.assertIn("voices-en.json", out)
+
+    def test_english_cast_job_uses_the_english_voices_and_table(self):
+        from eav import expressive
+        from tests.test_cast import english_chosen
+        chosen = self.d / "voices-en.json"
+        chosen.write_text(json.dumps(english_chosen()), encoding="utf-8")
+        with mock.patch.object(self.cast, "VOICES_EN", chosen):
+            code, out = run("job", "narration", "--root", self.root, "--rates", self.rates,
+                            "--job-id", "narration-en1")
+        self.assertEqual(code, 0, out)
+        self.assertIn("narrator Mary (female, primary)", out)
+        self.assertIn("expressive-en.json", out)
+        job = self.job_json("narration-en1")
+        self.assertEqual(job["cast"]["characters"], {"Lion (1)": "Thoma", "Mouse (1)": "Tisha"})
+        self.assertEqual(job["cast"]["expressive"]["table_sha256"],
+                         expressive.table_sha256(language="en"))
+        for u in job["units"]:
+            for d in [u["description"]] + [s["description"] for s in u.get("segments", [])]:
+                self.assertIn("natural Indian English accent", d)
+                self.assertNotIn("Bengali", d)
+            self.assertIn("pause_rule", u)
+
+    def test_audition_refuses_other_languages(self):
+        real = cli._plan
+        with mock.patch.object(cli, "_plan", lambda rec: {**real(rec), "language": "hi"}):
+            code, out = run("audition", "--root", self.root, "--rates", self.rates)
+        self.assertEqual(code, 2, out)
+        self.assertIn("not 'hi'", out)
+        self.assertFalse((self.root / "jobs").exists() and any((self.root / "jobs").iterdir()))
+        with self.assertRaises(cli.Stop):
+            with mock.patch.object(cli, "_plan", lambda rec: {**real(rec), "language": "hi"}):
+                cli.cmd_audition(mock.Mock(root=self.root, source=None, style_audition=False,
+                                           rates=self.rates, job_id=None))
 
 
 class SentenceSanity(unittest.TestCase):

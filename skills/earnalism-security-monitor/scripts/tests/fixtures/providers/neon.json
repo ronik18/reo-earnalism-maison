@@ -1,0 +1,80 @@
+{
+  "_note": "Synthetic fixture in the provider's response shape; ids are fake except the public service/project ids.",
+  "console.neon.tech /api/v2/projects/quiet-cloud-63128335": {
+    "status": 200,
+    "body": {
+      "project": {
+        "id": "quiet-cloud-63128335",
+        "pg_version": 18,
+        "settings": {
+          "allowed_ips": {
+            "ips": [],
+            "protected_branches_only": false
+          }
+        }
+      }
+    }
+  },
+  "console.neon.tech /api/v2/projects/quiet-cloud-63128335/branches": {
+    "status": 200,
+    "body": {
+      "branches": [
+        {
+          "id": "br-fake-main-000001",
+          "name": "main",
+          "default": true,
+          "protected": false
+        }
+      ]
+    }
+  },
+  "console.neon.tech /api/v2/projects/quiet-cloud-63128335/endpoints": {
+    "status": 200,
+    "body": {
+      "endpoints": [
+        {
+          "id": "ep-fake-000001",
+          "branch_id": "br-fake-main-000001",
+          "type": "read_write",
+          "pooler_enabled": false,
+          "pooler_mode": "transaction",
+          "current_state": "idle"
+        }
+      ]
+    }
+  },
+  "console.neon.tech /api/v2/projects/quiet-cloud-63128335/branches/br-fake-main-000001/roles": {
+    "status": 200,
+    "body": {
+      "roles": [
+        {
+          "branch_id": "br-fake-main-000001",
+          "name": "neondb_owner",
+          "protected": false
+        },
+        {
+          "branch_id": "br-fake-main-000001",
+          "name": "maison_app",
+          "protected": false
+        },
+        {
+          "branch_id": "br-fake-main-000001",
+          "name": "maison_backup",
+          "protected": false
+        }
+      ]
+    }
+  },
+  "console.neon.tech /api/v2/projects/quiet-cloud-63128335/branches/br-fake-main-000001/databases": {
+    "status": 200,
+    "body": {
+      "databases": [
+        {
+          "id": 1,
+          "name": "neondb",
+          "owner_name": "neondb_owner"
+        }
+      ]
+    }
+  }
+}

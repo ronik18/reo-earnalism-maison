@@ -1,0 +1,11 @@
+{
+  "error": {
+    "code": "subscription_locked_renewal",
+    "detail": "Synthetic fixture: changes are not allowed within 30 minutes of the next billing date.",
+    "documentation_url": "https://developer.paddle.com/errors/subscriptions/subscription_locked_renewal",
+    "type": "request_error"
+  },
+  "meta": {
+    "request_id": "req_01fixturelockedrenewal0000"
+  }
+}

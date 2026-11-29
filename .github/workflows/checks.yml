@@ -5,7 +5,7 @@ permissions:
 jobs:
   postgres-acceptance:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     services:
       postgres:
         image: postgres:18@sha256:2ea8630df176ad090ec92136dee850397c5af8781e4bcf2e4162593691c61bbc
@@ -42,6 +42,7 @@ jobs:
       - run: python -m unittest discover -s skills/earnalism-audiobook-go-live/scripts -p 'test_plan_voice.py'
       - run: pip install numpy==2.5.3 && python -m unittest discover -s skills/earnalism-audiovisual/software/tests -t skills/earnalism-audiovisual/software
       - run: pip install playwright==1.63.0 && python -m playwright install --with-deps chromium
+      - run: python -m unittest discover -s skills/earnalism-security-monitor/scripts/tests -t skills/earnalism-security-monitor/scripts
       - run: python manage.py makemigrations --check --dry-run
       - run: python manage.py migrate --noinput
       - run: python manage.py test --noinput --verbosity 2

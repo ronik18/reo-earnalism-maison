@@ -1,0 +1,28 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 1257,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/manbhanjan/narration-23e7ceb3-u2",
+  "generation": {
+    "temperature": 0.91
+  },
+  "inputs_sha256": "b747b016cf78eccaad64ec8f9045fff44aaf89d5c587366b982651aa77dd2e4a",
+  "job_id": "narration-23e7ceb3-u2",
+  "kind": "narration",
+  "model": {
+    "repo": "ai4bharat/indic-parler-tts",
+    "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+  },
+  "notebook_sha256": "4451b480af0bc699e49bf79b670a51526de2c90d6c9461b63a96a0dc457920f2",
+  "redo": {
+    "source_job_id": "narration-23e7ceb3",
+    "unit_keys": [
+      "f01s022-004",
+      "f01s023-001",
+      "f01s023-005",
+      "f01s023-006",
+      "f01s025-004"
+    ]
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "manbhanjan"
+}

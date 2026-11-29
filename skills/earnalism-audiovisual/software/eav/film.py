@@ -50,26 +50,135 @@ def _ffmpeg(args):
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-v", "error", *args], check=True)
 
 
-def narration_track(units: list, wav_dir: Path, out: Path) -> list:
+def _dirs(dirs) -> list:
+    """One folder, or the folders of a chunk group in chunk order."""
+    return [Path(d) for d in dirs] if isinstance(dirs, (list, tuple)) else [Path(dirs)]
+
+
+class Takes:
+    """A narration job's folders (one, or a chunk group's) plus the units whose redone take
+    (job narration --redo-units, accepted at import) replaces the job's own: unit_key -> WAV."""
+
+    def __init__(self, dirs, replaced: dict):
+        self.dirs = _dirs(dirs)
+        self.replaced = {k: Path(p) for k, p in replaced.items()}
+
+
+def unit_wav(wav_dir, key: str) -> Path:
+    """<key>.wav in the one folder (of a chunk group) that holds it; never in two. With Takes, a
+    replaced unit's redone take instead."""
+    if isinstance(wav_dir, Takes):
+        if key in wav_dir.replaced:
+            if not wav_dir.replaced[key].is_file():
+                raise ValueError(f"missing redone narration WAV for unit {key!r}: "
+                                 f"{wav_dir.replaced[key]}")
+            return wav_dir.replaced[key]
+        wav_dir = wav_dir.dirs
+    found = [d / f"{key}.wav" for d in _dirs(wav_dir) if (d / f"{key}.wav").is_file()]
+    if not found:
+        raise ValueError(f"missing narration WAV for unit {key!r}")
+    if len(found) > 1:
+        raise ValueError(f"narration WAV for unit {key!r} is in more than one chunk")
+    return found[0]
+
+
+def _decode_mono(path, n: int):
+    """The WAV as RATE mono float32 samples, padded or trimmed to exactly n samples."""
+    import numpy as np
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1",
+                        "-ar", str(RATE), "-"], check=True, capture_output=True)
+    a = np.frombuffer(r.stdout, dtype=np.float32)
+    return np.pad(a, (0, max(0, n - len(a))))[:n]
+
+
+def _room_track(units, paths, out: Path, room: dict, tidied=None) -> list:
+    """narration_track for an expressive title: every pause is room tone (eav.narration_join.
+    room_tone, seeded per gap by eav.expressive.gap_seed) instead of digital silence, each take's
+    silent padding is cut (narration_join.tidy) and each line (each voice segment of a joined unit,
+    from its unit's segment_seconds/segment_gaps_ms) is levelled toward the story's median speech
+    level (narration_join.level_gain_db). Two passes: measure every take, then stream unit by
+    unit into one mono 16-bit WAV; timing is computed from the takes as written."""
+    import numpy as np
+    from .expressive import gap_seed
+    from .narration_join import level_gain_db, room_tone, segment_spans, speech_level_db, tidy
+
+    def raw(u):
+        p = paths[u["unit_key"]]
+        return _decode_mono(p, int(round(_duration(p) * RATE)))
+
+    def parts(u, x):
+        """[(a, b)] sample spans to level on their own: each voice segment of a joined unit whose
+        recorded segment seconds (plus gaps) match the take, else the whole take."""
+        spans = segment_spans(u.get("segment_seconds"), u.get("segment_gaps_ms"), len(x), RATE)
+        return spans or [(0, len(x))]
+
+    levels = {}
+    for u in units:
+        x = raw(u)
+        levels[u["unit_key"]] = [(speech_level_db(x[a:b], RATE), float(np.abs(x[a:b]).max()) if b > a else 0.0)
+                                 for a, b in parts(u, x)]
+    known = [lv for row in levels.values() for lv, _ in row if lv is not None]
+    target = float(np.median(known)) if known else None
+    w = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "1",
+                          "-i", "-", "-ar", str(RATE), "-c:a", "pcm_s16le", str(out)],
+                         stdin=subprocess.PIPE)
+    timing, t = [], 0.0
+    try:
+        for i, u in enumerate(units):
+            x = raw(u).copy()
+            gains = []
+            for (a, b), (level, peak) in zip(parts(u, x), levels[u["unit_key"]]):
+                g = level_gain_db(level, target, peak)
+                gains.append(g)
+                if g:
+                    x[a:b] *= 10 ** (g / 20)
+            x, report = tidy(x, RATE)  # the composed pause replaces the take's own padding
+            gain = gains[0] if len(gains) == 1 else gains
+            dur = len(x) / RATE
+            timing.append({"unit_key": u["unit_key"], "start": round(t, 3), "end": round(t + dur, 3)})
+            if tidied is not None:
+                tidied[u["unit_key"]] = dict(report, gain_db=gain)
+            pause = 0.0 if i == len(units) - 1 else u.get("pause_after_ms", 0) / 1000
+            w.stdin.write(x.tobytes())
+            if pause > 0:
+                w.stdin.write(room_tone(int(round(pause * RATE)), RATE, room["dbfs"],
+                                        gap_seed(u["unit_key"]), room["fade_ms"],
+                                        room["smooth_ms"]).tobytes())
+            t += dur + pause
+    finally:
+        w.stdin.close()
+        if w.wait() != 0:
+            raise RuntimeError("ffmpeg failed writing the narration track")
+    if tidied is not None:
+        tidied["_target_level_db"] = round(target, 2) if target is not None else None
+    return timing
+
+
+def narration_track(units: list, wav_dir, out: Path, room=None, tidied=None) -> list:
     """Concatenate <unit_key>.wav files with each unit's pause; no pause after the last.
+    wav_dir is a folder or the list of a chunk group's folders. room: room-tone settings
+    {"dbfs", "fade_ms", "smooth_ms"} of an expressive title (eav.expressive): the pauses are then
+    soft room tone instead of digital silence, and each take's silent padding is cut first
+    (eav.narration_join.tidy; tidied, a dict, receives unit_key -> what was cut); None (every other
+    title): silence and untouched takes, as always.
 
     Returns [{"unit_key", "start", "end"}] measured from the real WAV durations.
     """
-    wav_dir = Path(wav_dir)
-    seen = set()
+    seen, paths = set(), {}
     for u in units:
         k = u["unit_key"]
         if k in seen:
             raise ValueError(f"duplicate unit_key {k!r}")
         seen.add(k)
-        if not (wav_dir / f"{k}.wav").is_file():
-            raise ValueError(f"missing narration WAV for unit {k!r}")
+        paths[k] = unit_wav(wav_dir, k)
     if not units:
         raise ValueError("no units")
+    if room:
+        return _room_track(units, paths, out, room, tidied)
     timing, t = [], 0.0
     parts, args = [], []
     for i, u in enumerate(units):
-        path = wav_dir / f"{u['unit_key']}.wav"
+        path = paths[u["unit_key"]]
         dur = _duration(path)
         timing.append({"unit_key": u["unit_key"], "start": round(t, 3), "end": round(t + dur, 3)})
         pause = 0.0 if i == len(units) - 1 else u.get("pause_after_ms", 0) / 1000
@@ -135,11 +244,20 @@ def _check_timing(scenes: list, timing: list, language: str, style=None):
                          f"unexpected {sorted(extra)}")
 
 
-def _stills(stills_dir: Path, scene_id: str) -> list:
-    found = sorted(p for p in Path(stills_dir).iterdir()
-                   if p.suffix.lower() in STILL_EXTS
-                   and (p.stem == scene_id or p.stem.startswith(scene_id + "-")
-                        or p.stem.startswith(scene_id + "_")))
+def _stills(stills_dir, scene_id: str) -> list:
+    """The scene's stills in name order, from one folder, across a chunk group's folders, or from a
+    map key -> file (the per-key rule: each key's still from the newest imported job holding it)."""
+    mine = lambda stem: stem == scene_id or stem.startswith(scene_id + "-") or stem.startswith(scene_id + "_")
+    if isinstance(stills_dir, dict):
+        # ordered by key: a retouched still's file is <key>-<n>.png
+        found = [Path(p) for k, p in sorted(stills_dir.items()) if mine(k)]
+        if not found:
+            raise ValueError(f"no still for scene {scene_id!r} in the stills map")
+        return found
+    found = sorted((p for d in _dirs(stills_dir) for p in d.iterdir()
+                    if p.suffix.lower() in STILL_EXTS and mine(p.stem)), key=lambda p: p.name)
+    if len({p.name for p in found}) != len(found):
+        raise ValueError(f"a still of scene {scene_id!r} is in more than one chunk")
     if not found:
         raise ValueError(f"no still for scene {scene_id!r} in {stills_dir}")
     return found
@@ -221,7 +339,8 @@ def assemble(plan, timing, stills_dir, mixed_audio, logo: Path, end_card: Path,
                  f":format=auto:shortest=1[lit]")
     graph.append(f"[lit][lg]overlay=x=W-w-{mg}:y={mg}:format=auto,fps={FPS},"
                  f"trim=0:{total:.3f},setpts=PTS-STARTPTS[main]")
-    graph.append(f"[{base + 1}:v]scale={W}:{H}:force_original_aspect_ratio=decrease,"
+    graph.append(f"[{base + 1}:v]trim=0:{END_CARD_S:.3f},setpts=PTS-STARTPTS,"
+                 f"scale={W}:{H}:force_original_aspect_ratio=decrease,"
                  f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps={FPS},format=yuv420p,setsar=1[end]")
     graph.append("[main]format=yuv420p[mainf]")
     graph.append("[mainf][end]concat=n=2:v=1:a=0[v]")

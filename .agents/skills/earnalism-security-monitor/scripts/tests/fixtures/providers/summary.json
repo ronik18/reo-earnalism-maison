@@ -1,0 +1,67 @@
+{
+  "_note": "Synthetic fixture in the app's response shape (operations/security_summary.py, spec section 7 as built in Task E2); commit and counts are fake.",
+  "theearnalism.com /api/v1/health/security": {
+    "status": 200,
+    "body": {
+      "schema_version": 1,
+      "commit": "1111111111111111111111111111111111111111",
+      "static_release_id": "2222222222222222222222222222222222222222222222222222222222222222",
+      "environment": "production",
+      "debug": false,
+      "features": {
+        "audio": false,
+        "video": false,
+        "offline_text_audio": false,
+        "video_download": false
+      },
+      "offline_storage": "none",
+      "offline_licence_max_days": 1,
+      "free_access": true,
+      "razorpay": {
+        "enabled": false,
+        "mode": "test",
+        "key_prefix_class": "unset"
+      },
+      "paddle": {
+        "enabled": false,
+        "environment": "sandbox"
+      },
+      "security_event_logging": true,
+      "staff_mfa_required": true,
+      "media_storage": "r2",
+      "content_ledger": false,
+      "runtime_role_is_owner": false,
+      "runtime_role": {
+        "superuser": false,
+        "create_role": false,
+        "create_database": false,
+        "neon_superuser_member": false,
+        "privileged_role_member": false,
+        "database_owner": false,
+        "database_create": false,
+        "schema_create": false,
+        "owns_schema": false,
+        "owns_public_objects": false,
+        "has_temp": false
+      },
+      "pending_migrations": 0,
+      "staff": {
+        "active": 2,
+        "without_confirmed_mfa": 0
+      },
+      "last_24h": {
+        "rate_limited": {
+          "member_read": 0,
+          "public_read": 3,
+          "authentication": 0
+        },
+        "rate_limited_basis": "retained_windows",
+        "content_holds_new": 0,
+        "content_holds_active": 0,
+        "webhook_signature_failures": null,
+        "csp_reports": {},
+        "security_alerts_pending": 0
+      }
+    }
+  }
+}

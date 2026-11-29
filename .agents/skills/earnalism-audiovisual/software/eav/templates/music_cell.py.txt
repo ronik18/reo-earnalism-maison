@@ -7,13 +7,14 @@ import hashlib, subprocess, sys
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps",
                 "git+https://github.com/ace-step/ACE-Step.git@1bee4c9f5b43e30995f8d4d33b3919197ce1bd68"],
                check=True)
+# torchcodec: recent torchaudio saves audio through it (ACE-Step's save fails without it).
 subprocess.run([sys.executable, "-m", "pip", "install", "-q",
                 "datasets==3.4.1", "diffusers>=0.33.0", "gradio", "librosa==0.11.0", "loguru==0.7.3",
                 "matplotlib==3.10.1", "numpy", "pypinyin==0.53.0", "pytorch_lightning==2.5.1",
                 "soundfile==0.13.1", "torch", "torchaudio", "torchvision", "tqdm", "transformers==4.50.0",
                 "py3langid==0.3.0", "hangul-romanize==0.1.0", "num2words==0.5.14", "spacy>=3.8.5,<3.9",
                 "accelerate==1.6.0", "cutlet", "fugashi[unidic-lite]", "click", "peft", "tensorboard",
-                "tensorboardX", "huggingface_hub>=0.30,<1.0"], check=True)
+                "tensorboardX", "huggingface_hub>=0.30,<1.0", "torchcodec"], check=True)
 # The access check already imported Colab's newer huggingface_hub; drop it from memory so the
 # version just installed (the one transformers 4.50 needs) is the only one imported from here on.
 for _m in [m for m in sys.modules if m.startswith(("huggingface_hub", "hf_xet"))]:
@@ -42,13 +43,38 @@ from acestep.pipeline_ace_step import ACEStepPipeline
 
 pipe = ACEStepPipeline(checkpoint_dir=weights_dir, dtype="bfloat16")
 EXPECTED = [t["key"] + ".wav" for t in JOB["items"]]
-last = 0.0  # seconds the previous cue took; the next starts only if it fits (R25)
-for t in JOB["items"]:
+DONE = resume_done(EXPECTED)  # finished in an earlier session: file present and sha256 logged
+todo = [t for t in JOB["items"] if t["key"] + ".wav" not in DONE]
+print(len(DONE), "cues already done;", len(todo), "to generate")
+
+
+def _place_cue(target, returned):
+    # ACE-Step writes to save_path, but some versions add a suffix or write into a folder: move
+    # the WAV it reports (or the only new WAV for this key) to the expected name before it is
+    # recorded, so a cue that was paid for is never lost to a file-name mismatch.
+    if target.is_file():
+        return
+    found = [pathlib.Path(p) for p in (returned if isinstance(returned, (list, tuple)) else [returned])
+             if isinstance(p, (str, pathlib.Path)) and str(p).lower().endswith(".wav")]
+    found = [p for p in found if p.is_file()] or sorted(
+        p for p in OUT_DIR.glob(target.stem + "*.wav") if p.is_file() and p.name not in EXPECTED)
+    if len(found) != 1:
+        raise RuntimeError("ACE-Step wrote no single WAV for " + target.name + ": " + repr(found))
+    found[0].replace(target)
+
+
+# seconds the previous cue took (from progress.jsonl in a resumed session); the next starts only
+# if it fits (R25)
+last = last_item_seconds()
+for t in todo:
     if not may_start(last):
         break
     started = time.time()
-    pipe(prompt=t["prompt"], lyrics=t.get("lyrics", "[instrumental]"),
-         audio_duration=t["duration_s"], infer_step=60, guidance_scale=15.0,
-         manual_seeds=[t["seed"]], save_path=str(OUT_DIR / (t["key"] + ".wav")))
+    target = OUT_DIR / (t["key"] + ".wav")
+    returned = pipe(prompt=t["prompt"], lyrics=t.get("lyrics", "[instrumental]"),
+                    audio_duration=t["duration_s"], infer_step=60, guidance_scale=15.0,
+                    manual_seeds=[t["seed"]], save_path=str(target))
+    _place_cue(target, returned)
     last = time.time() - started
+    record_item(t["key"], t["key"] + ".wav", item_s=last)
     print("wrote", t["key"], "in %.1f s" % last)

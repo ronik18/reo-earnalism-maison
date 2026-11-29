@@ -1,0 +1,8 @@
+{
+  "id": "F101",
+  "title": "The offline service worker script /maison-sw.js is served to unauthenticated visitors while the offline feature is off by default",
+  "outcome": "unresolved",
+  "verification": "No independent check could be started: this stage agent's session offers no tool that launches the claude-security:attack-surface-verifier agent, so neither the reachability claim nor the gate's zero-behaviour-change claim was re-derived by a fresh reader. The stage's own trace is in F101.md.",
+  "gate": "unresolved",
+  "question": "Was MAISON_OFFLINE_TEXT_AUDIO ever enabled in a deployment? If no, the gate changes nothing that any browser uses. If yes, browsers that registered the worker back then would get 404 on their worker update checks after the gate, and would keep their old worker until the feature is enabled again."
+}

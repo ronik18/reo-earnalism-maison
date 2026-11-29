@@ -1,0 +1,20 @@
+{
+  "advisory_only": [
+    "contact sheets need a human/visual check",
+    "ASR comparison not run here"
+  ],
+  "items": {
+    "film-01": {
+      "checks": {
+        "loudness": "pass",
+        "true_peak": "pass"
+      },
+      "contact_sheet": "film-01-contact.jpg",
+      "lufs": -16.0,
+      "sha256": "869ffc90bbe47c114e0b608e797b2f575893e38ef4025ce5d35864214fd6b84d",
+      "true_peak": -1.4
+    }
+  },
+  "listening": "unassessed until the owner reviews the package",
+  "result": "pass"
+}
