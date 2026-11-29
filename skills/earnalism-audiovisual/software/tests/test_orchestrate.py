@@ -752,26 +752,29 @@ def test_journal_events(title):
     assert started[0]["argv"][0] == "scene-timing"
 
 
-def test_colab_batch_prompt_one_file_per_day(tmp_path):
+def test_colab_batch_prompt_one_file_per_batch(tmp_path):
+    """N1: each run that queues jobs writes its own new prompt file (named by its batch id, holding that batch's
+    jobs only); a later run never rewrites it."""
     a, b = Title(tmp_path, "garden-a"), Title(tmp_path, "garden-b")
     ja, jb = _pending_title(a, 1), _pending_title(b, 1)
     exchange = a.root / "jobs" / ja[0] / "exchange.json"
     exchange.write_text(json.dumps({"put": "https://r2.example/x?X-Amz-Signature=abc&Signature=def"}))
     for t in (a, b):
         orchestrate.run(t.root, t.config(), 2, runner=FakeRunner(), now=lambda: NOW)
-    prompt = a.av / "codex-prompts" / f"owner-colab-batch-{DAY}.md"
-    text = prompt.read_text()
+    (qa,), (qb,) = _queued(a), _queued(b)
+    assert qa[2] != qb[2] and qa[2].parent == a.av / "codex-prompts"
+    assert re.fullmatch(r"owner-colab-batch-2026-11-29-100000-garden-a-\d+\.md", qa[2].name)
+    text = qa[2].read_text()
     heads = lambda t: [ln for ln in t.splitlines() if ln.startswith("## ")]
-    assert heads(text) == ["## garden-a", "## garden-b"]
-    assert ja[0] in text and jb[0] in text and "RUN = True" in text
+    assert heads(text) == ["## garden-a"] and jb[0] not in text
+    assert ja[0] in text and qa[1] in text and "RUN = True" in text
     assert "X-Amz-" not in text and "Signature=" not in text and "exchange.json\" contents" not in text
     assert "r2.example" not in text
     assert set(re.findall(r"https://[^/\s)`]+", text)) <= {"https://colab.research.google.com"}
     assert "A100" in text or "L4" in text
-    b_section = text.split("\n## garden-b\n")[1]
-    orchestrate.run(a.root, a.config(), 2, runner=FakeRunner(), now=lambda: NOW)   # a rerun replaces only a's
-    again = prompt.read_text()
-    assert heads(again) == ["## garden-a", "## garden-b"] and again.split("\n## garden-b\n")[1] == b_section
+    before = {p.name: p.read_bytes() for p in (a.av / "codex-prompts").glob("*.md")}
+    orchestrate.run(a.root, a.config(), 2, runner=FakeRunner(), now=lambda: NOW)   # nothing new to queue
+    assert {p.name: p.read_bytes() for p in (a.av / "codex-prompts").glob("*.md")} == before
     ev = [e for e in a.rec().data["events"] if e["result"] == "colab_queued"]
     assert [e["detail"]["job_id"] for e in ev] == ja       # queued once; a Colab job never moves to Modal after
     with mock.patch.object(orchestrate, "choose_route", return_value=("modal", "test")):
@@ -822,23 +825,62 @@ def test_modal_needs_a_workflow_title_root(title, tmp_path):
 
 
 def test_a_colab_job_is_in_one_batch_prompt_only_across_days(title):
-    """C1: two days of runs: the job is in the first day's prompt only; the second day's summary points at it."""
+    """C1: two days of runs: the job is in the first batch's prompt only; the second day's summary points at it."""
     jobs = _pending_title(title, 1)
     orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: NOW)
-    day1 = title.av / "codex-prompts" / f"owner-colab-batch-{DAY}.md"
-    assert jobs[0] in day1.read_text()
+    ((jid, batch, first),) = _queued(title)
+    assert jobs[0] in first.read_text()
     later = datetime(2026, 11, 30, 9, 0, tzinfo=timezone.utc)
     res = orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: later)
-    day2 = title.av / "codex-prompts" / "owner-colab-batch-2026-11-30.md"
-    assert not day2.is_file() or jobs[0] not in day2.read_text()
-    assert jobs[0] in day1.read_text()                              # yesterday's prompt keeps it
+    assert [p for p in (title.av / "codex-prompts").glob("*.md")] == [first]   # no second prompt
     summary = Path(res["summary"]).read_text()
-    assert f"waiting for the Codex run in production/audiovisual/codex-prompts/owner-colab-batch-{DAY}.md" in summary
+    assert f"waiting for the Codex run in {first.relative_to(title.d).as_posix()}" in summary
     step = next(s for s in res["steps"] if s.job_id == jobs[0])
     assert "waiting for the Codex run in" in step.text
     ev = [e["detail"] for e in title.rec().data["events"] if e["result"] == "colab_queued"]
     assert [(d["job_id"], d["day"]) for d in ev] == [(jobs[0], DAY)]
-    assert ev[0]["prompt"] == f"production/audiovisual/codex-prompts/owner-colab-batch-{DAY}.md"
+
+
+def test_a_second_run_the_same_day_writes_a_new_prompt_and_leaves_the_first(title):
+    """N1: run 1 queues job A; run 2 the same day queues job B: B lands in a new file, A's file stays byte-identical
+    and never names B (so A is never handed over twice)."""
+    a = _pending_title(title, 1)[0]
+    orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: NOW)
+    ((_, _, first),) = _queued(title)
+    snapshot = first.read_bytes()
+    s2 = title.sids[1]
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(s2)
+    b = title.stills(s2, imported=False)
+    later = datetime(2026, 11, 29, 15, 0, tzinfo=timezone.utc)
+    orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: later)
+    q = _queued(title)
+    assert [x[0] for x in q] == [a, b] and q[0][2] == first and q[1][2] != first
+    assert first.read_bytes() == snapshot
+    second = q[1][2].read_text()
+    assert b in second and a not in second
+
+
+def test_a_missing_prompt_is_rewritten_under_its_batch_on_a_later_day(title):
+    """N2: a crash between colab_queued and the prompt write, repaired on a later day: the file comes back under
+    the recorded name with the recorded batch's jobs only; an existing file is left alone."""
+    a = _pending_title(title, 1)[0]
+    with mock.patch.object(orchestrate, "write_colab_prompt", side_effect=OSError("disk full")):
+        with pytest.raises(OSError):
+            orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: NOW)
+    ((_, batch, path),) = _queued(title)
+    assert not path.exists()
+    s2 = title.sids[1]
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(s2)
+    b = title.stills(s2, imported=False)
+    later = datetime(2026, 12, 1, 9, 0, tzinfo=timezone.utc)
+    orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: later)
+    text = path.read_text()
+    assert a in text and b not in text and batch in text
+    snapshot = path.read_bytes()
+    orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: later)
+    assert path.read_bytes() == snapshot
 
 
 def test_colab_queued_is_journalled_before_the_prompt(title):
@@ -852,7 +894,7 @@ def test_colab_queued_is_journalled_before_the_prompt(title):
     with mock.patch.object(orchestrate, "choose_route", return_value=("modal", "test")):
         orchestrate.run(title.root, title.config(modal=True), 2, runner=runner, now=lambda: NOW)
     assert not [a for a in runner.calls if a[0] == "modal-request"]
-    assert jobs[0] in (title.av / "codex-prompts" / f"owner-colab-batch-{DAY}.md").read_text()
+    assert jobs[0] in _queued(title)[0][2].read_text()
 
 
 def test_summary_says_what_to_copy_to_drive(title):
@@ -863,7 +905,7 @@ def test_summary_says_what_to_copy_to_drive(title):
     op = text.split("## Waiting on the operator")[1].split("## Caps")[0]
     assert f"jobs/{jobs[0]}/stills.ipynb" in op and f"jobs/{jobs[0]}/inputs.zip" in op
     assert f"earnalism-audiovisual/{title.slug}/{jobs[0]}/" in op
-    prompt = (title.av / "codex-prompts" / f"owner-colab-batch-{DAY}.md").read_text()
+    prompt = _queued(title)[0][2].read_text()
     assert "stop and report" in prompt
 
 
@@ -896,3 +938,32 @@ def test_cap_hold_in_a_later_run_still_exits_3(title):
     orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(codes={"job": 3}), now=lambda: NOW)
     res = orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: NOW)
     assert res["cap"] is True
+
+
+def _queued(title):
+    """[(job_id, batch, the prompt file)] from the title's colab_queued events."""
+    return [(e["detail"]["job_id"], e["detail"]["batch"], title.d / e["detail"]["prompt"])
+            for e in title.rec().data["events"] if e["result"] == "colab_queued"]
+
+
+def test_a_closed_legacy_id_holds_the_scene_for_the_owner(title):
+    """N3: a legacy bare id (stills-f01s001) closed by the owner holds the scene: the owner names the fix id; no
+    fresh <slug> build skips that decision. A legacy -rN id holds it too."""
+    sid = title.sids[0]
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(sid)
+    (title.root / "specs").mkdir(exist_ok=True)
+    (title.root / "specs" / f"{sid}.stills.json").write_text("{}")
+    legacy = title.job("stills", sid, job_id=f"stills-{sid}")
+    assert run("close", legacy, "--root", title.root, "--units", 0.2, "--reason", "lost download")[0] == 0
+    step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
+    assert (step.state, step.waiting_on, step.argv) == ("held", "owner", None)
+    assert f"stills-{sid}" in step.text
+    runner = FakeRunner()
+    orchestrate.run(title.root, title.config(), 2, runner=runner, now=lambda: NOW)
+    assert not [a for a in runner.calls if a[0] == "job"]
+    assert orchestrate._legacy_ids_used(title.rec(), budget.Ledger(title.ledger), title.slug, "stills", sid)
+    assert not orchestrate._legacy_ids_used(title.rec(), budget.Ledger(title.ledger), title.slug, "music", sid)
+    other = title.sids[1]
+    title.job("music", other, job_id=f"music-{other}-r2")      # a legacy fix id, ledger and record
+    assert orchestrate._legacy_ids_used(title.rec(), budget.Ledger(title.ledger), title.slug, "music", other)

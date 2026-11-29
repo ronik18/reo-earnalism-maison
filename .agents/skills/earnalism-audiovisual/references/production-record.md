@@ -41,7 +41,8 @@ One title root, one record, one writer. `record.json` (schema
                             parallel, modal; <root>/specs/<scene>.<stills|film_clips|music|cue>.json its inputs
 <root>/orchestrate/summary-<YYYY-MM-DD>.md   what waits on the owner and the operator, and the caps (<= 30 lines)
 <root>/.orchestrate.lock    one orchestrator per title root (not committed)
-<root>/../codex-prompts/owner-colab-batch-<YYYY-MM-DD>.md   the owner's Colab batch, one `## <slug>` section a title
+<root>/../codex-prompts/owner-colab-batch-<YYYY-MM-DD>-<HHMMSS>-<slug>-<n>.md   one Colab batch for the owner's Codex
+                            run: that run's jobs only, written once and never rewritten
 <root>/../allowance-ledger.json   shared CU ledger (all titles)
 ```
 
@@ -97,8 +98,9 @@ and the scene filmed again. A scene film's artifact carries the `mix_sha256` it 
 
 `orchestrate --run` journals what it ran: `orchestrate/run_started` {run_id, parallel, config_sha256},
 `orchestrate/step_started` {run_id, scene, state, argv[, rerun_of]}, `orchestrate/step_finished` {run_id, scene,
-state, argv, exit, month}, `orchestrate/colab_queued` {run_id, job_id, day, prompt} (journalled before the prompt is
-written; the job is in that one Colab batch prompt only and never moves to Modal after it) and `orchestrate/run_finished` {run_id, ran, cap}. A step (its scene
+state, argv, exit, month}, `orchestrate/colab_queued` {run_id, job_id, day, batch, prompt} (journalled before the batch's
+prompt file is written; the job is in that one file only and never moves to Modal after it; a missing file is written
+again under that name with that batch's jobs only) and `orchestrate/run_finished` {run_id, ran, cap}. A step (its scene
 and argv) whose `step_started` has no `step_finished` is rerun at most once in total, by a later run whose scan still
 yields that step (`rerun_of` names the run it repeats); interrupted again, it becomes an `error` for the owner;
 a `job` build that exited 3 is held for the owner for the rest of that UTC month. Nothing else is stored: every

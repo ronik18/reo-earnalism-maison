@@ -14,15 +14,19 @@ Resumable: the record events orchestrate/run_started, step_started, step_finishe
 what ran. A step (its scene and argv) whose step_started has no step_finished (a crash) is rerun at most once in
 total, and only when the next run's scan still yields that exact step (caps, cap holds, the parallel limit and the
 owner's gates apply as to any step); a step interrupted twice becomes an `error` for the owner. A Colab job is put
-in exactly one dated batch prompt (journalled `colab_queued` first, then the prompt is written from the journal).
+in exactly one batch prompt: each run that queues jobs writes a new file named by its batch id, holding that batch's
+jobs only, journalled `colab_queued` {batch, prompt} first; a file once written is never rewritten, and a missing one
+is written again under its recorded name with its recorded batch's jobs only.
 One orchestrator per title root (<root>/.orchestrate.lock, flock); titles share the pinned ledger through its lock.
 """
 import fcntl
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
 import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -266,7 +270,20 @@ def _id_used(rec, ledger, job_id) -> bool:
         ids |= {e["job_id"] for e in ledger._load()}
     except (OSError, ValueError):
         pass
-    return job_id in ids or any(i and i.startswith(job_id + "-c") for i in ids)
+    return job_id in ids or any(i and i.startswith((job_id + "-c", job_id + "-r")) for i in ids)
+
+
+def _legacy_ids_used(rec, ledger, slug, kind, sid) -> list:
+    """Ids of the same kind and scene without the slug (the form before <slug>-<kind>-<scene>): the bare
+    <kind>-<scene>, its -rN fixes and chunks, in any state (closed and superseded too), in the record or on the
+    ledger. A title that has one needs the owner to name the next fix id."""
+    base = f"{kind.replace('_', '-')}-{sid}"
+    ids = {j["job_id"] for j in cli._jobs(rec)} | {(j["chunk"] or {}).get("group") for j in cli._jobs(rec)}
+    try:
+        ids |= {budget.original_id(e["job_id"]) for e in ledger._load() if e.get("title") in (None, slug)}
+    except (OSError, ValueError):
+        pass
+    return sorted(i for i in ids if i and (i == base or i.startswith((base + "-r", base + "-c"))))
 
 
 def _repo(root) -> Path:
@@ -431,6 +448,11 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held) -> li
         if not spec.is_file():
             return [Step(sid, state, OPERATOR, f"Write specs/{sid}.{kind}.json (the operator's creative input). {text}",
                          None, None)]
+        legacy = _legacy_ids_used(rec, ledger, rec.data["title_slug"], kind, sid)
+        if legacy:
+            return [Step(sid, "held", OWNER, f"{', '.join(legacy)} already built this scene's {kind} (an id from before "
+                         "<slug>-<kind>-<scene>): the owner names the fix id; orchestrate builds no fresh first "
+                         "attempt", None, jid)]
         if _id_used(rec, ledger, jid):
             return [Step(sid, "held", OWNER, f"{jid} is already used (in this record or on the shared ledger, which "
                          "may be another title's): a fix id needs the owner (the orchestrator never names an -rN "
@@ -497,7 +519,7 @@ def scan(root, config, now=None) -> list:
 
 
 # ------------------------------------------------------------------------------------------------ outputs
-PROMPT_HEAD = """# Codex prompt: owner Colab batch, {day} (jobs the orchestrator could not send to Modal)
+PROMPT_HEAD = """# Codex prompt: owner Colab batch {batch} (jobs the orchestrator could not send to Modal)
 
 You are operating the owner's signed-in browser for the Earnalism (reo-earnalism-maison) project. Run the jobs below in
 order. Each job is independent: if one fails, report it and go on to the next.
@@ -535,33 +557,42 @@ def _job_section(j: dict) -> str:
 """
 
 
-def write_colab_prompt(ledger_dir, slug, jobs, day) -> Path:
-    """<ledger dir>/codex-prompts/owner-colab-batch-<day>.md: one file per day for every title; this title rewrites
-    only its own `## <slug>` section (removed when it has no job), under an flock on <file>.lock. `jobs`: dicts with
-    job_id, kind, notebook (file name), drive_dir, gpu {preferred, fallback} and deadline_seconds. Nothing else
-    from a job folder is read, so no signed URL or exchange.json content can reach the prompt."""
-    path = Path(ledger_dir) / "codex-prompts" / f"owner-colab-batch-{day}.md"
+def batch_path(ledger_dir, batch) -> Path:
+    return Path(ledger_dir) / "codex-prompts" / f"owner-colab-batch-{batch}.md"
+
+
+def new_batch(ledger_dir, slug, when, taken=()) -> str:
+    """A batch id no file and no recorded batch holds: <YYYY-MM-DD>-<HHMMSS>-<slug>-<n> (the slug keeps titles,
+    which run their own orchestrators at once, apart; n counts up within the second)."""
+    n = 1
+    while True:
+        batch = f"{when.strftime('%Y-%m-%d-%H%M%S')}-{slug}-{n}"
+        if batch not in taken and not batch_path(ledger_dir, batch).exists():
+            return batch
+        n += 1
+
+
+def write_colab_prompt(path, slug, batch, jobs) -> Path:
+    """Write one batch's prompt, `path`, holding only `jobs` (dicts with job_id, kind, notebook (file name),
+    drive_dir, gpu {preferred, fallback} and deadline_seconds) under `## <slug>`. Never rewrites: an existing file is
+    left as it is (os.link of a finished temporary file, so a crash leaves no half file). Nothing else from a job
+    folder is read, so no signed URL or exchange.json content can reach the prompt."""
+    path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(str(path) + ".lock", "a") as lf:
-        fcntl.flock(lf, fcntl.LOCK_EX)
+    if path.exists():
+        return path
+    body = (PROMPT_HEAD.format(batch=batch).rstrip("\n") + f"\n\n## {slug}\n\n"
+            + "\n".join(_job_section(j) for j in jobs).rstrip("\n") + "\n")
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".prompt-", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(body)
         try:
-            text = path.read_text(encoding="utf-8") if path.is_file() else PROMPT_HEAD.format(day=day)
-            head, _, rest = text.partition("\n## ")
-            sections = re.split(r"\n(?=## )", "## " + rest) if rest else []
-            sections = [s.rstrip("\n") for s in sections if s.strip()]
-            mine = (f"## {slug}\n\n" + "\n".join(_job_section(j) for j in jobs)).rstrip("\n") if jobs else None
-            names = [s.split("\n", 1)[0][3:].strip() for s in sections]
-            if slug in names:
-                k = names.index(slug)
-                sections = sections[:k] + ([mine] if mine else []) + sections[k + 1:]
-            elif mine:
-                sections.append(mine)
-            body = head.rstrip("\n") + "\n" + "".join("\n" + s + "\n" for s in sections)
-            tmp = path.with_name(path.name + ".tmp")
-            tmp.write_text(body, encoding="utf-8")
-            tmp.replace(path)
-        finally:
-            fcntl.flock(lf, fcntl.LOCK_UN)
+            os.link(tmp, path)
+        except FileExistsError:
+            pass
+    finally:
+        os.unlink(tmp)
     return path
 
 
@@ -691,10 +722,7 @@ def status(root, config, now=utcnow) -> dict:
     steps = scan(root, config, now=t)
     rec = Record.load(root)
     caps = caps_lines(rec, config, t.strftime("%Y-%m"))
-    prompt = Path(_ledger(rec).path.parent) / "codex-prompts" / f"owner-colab-batch-{t.strftime('%Y-%m-%d')}.md"
-    queued = _colab_queued(rec)
-    listed = prompt.is_file() and any(s.job_id in queued for s in steps if s.route == "colab")
-    summary = write_summary(root, steps, caps, t.strftime("%Y-%m-%d"), prompt if listed else None,
+    summary = write_summary(root, steps, caps, t.strftime("%Y-%m-%d"), None,
                             [p for p, req in _open_requests(root) if req["status"] == "requested"])
     return {"steps": steps, "caps": caps, "summary": summary}
 
@@ -800,20 +828,33 @@ def run(root, config, parallel, runner=subprocess_runner, now=utcnow) -> dict:
                 s.waiting_on, s.text = OPERATOR, f"{s.argv[0]} exited {code}: {last}"
         cap |= any(s.state == "cap" for s in steps)   # a hold shown this run is a cap too (exit 3)
         rec = Record.load(root)
-        ledger_dir = _ledger(rec).path.parent
-        prompt_file = ledger_dir / "codex-prompts" / f"owner-colab-batch-{day}.md"
-        sent = _rel(_repo(root), prompt_file)
+        ledger_dir, slug = _ledger(rec).path.parent, rec.data["title_slug"]
         queued = _colab_queued(rec)
-        for s in steps:   # journal first (I3): a crash before the prompt is written leaves the job Colab-only
-            if s.route == "colab" and s.job_id and s.job_id not in queued:
-                journal.event("colab_queued", {"job_id": s.job_id, "day": day, "prompt": sent})
+        colab_steps = [s for s in steps if s.route == "colab" and s.job_id]
+        # N2: a recorded batch whose file is missing (a crash after its colab_queued) is written again under its own
+        # name, with that batch's jobs only (those still waiting); an existing file is never touched
+        batches = {}
+        for s in colab_steps:
+            d = queued.get(s.job_id)
+            if d:
+                batches.setdefault((d.get("batch") or Path(d["prompt"]).stem.replace("owner-colab-batch-", ""),
+                                    d["prompt"]), []).append(s)
+        for (batch, rel), mine in batches.items():
+            path = _repo(root) / rel
+            if not path.exists():
+                write_colab_prompt(path, slug, batch, _colab_jobs(rec, mine))
+        new = [s for s in colab_steps if s.job_id not in queued]
+        prompt = None
+        if new:   # N1: this run's own new batch file; journal first (I3), then the file
+            batch = new_batch(ledger_dir, slug, t0, {d.get("batch") for d in queued.values()})
+            prompt = batch_path(ledger_dir, batch)
+            sent = _rel(_repo(root), prompt)
+            for s in new:
+                journal.event("colab_queued", {"job_id": s.job_id, "day": day, "batch": batch, "prompt": sent})
                 s.sent_in, s.paths = sent, [sent]
                 s.text = f"{s.job_id}: waiting for the Codex run in {sent} ({s.why})"
-        queued = _colab_queued(Record.load(root))
-        today = [s for s in steps if s.route == "colab" and (queued.get(s.job_id) or {}).get("day") == day]
-        colab = _colab_jobs(rec, today)   # only the jobs first queued today: a job is in one prompt only (C1)
-        prompt = write_colab_prompt(ledger_dir, rec.data["title_slug"], colab, day) \
-            if colab or prompt_file.is_file() else None
+            write_colab_prompt(prompt, slug, batch, _colab_jobs(rec, new))
+        colab = new
         requests = [p for p, req in _open_requests(root) if req["status"] == "requested"]
         summary = write_summary(root, steps, caps_lines(rec, config, month), day, prompt if colab else None, requests)
         journal.event("run_finished", {"ran": len(ran), "cap": cap})

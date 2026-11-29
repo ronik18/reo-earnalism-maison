@@ -38,7 +38,9 @@ Its inputs are the operator's, by convention; it never writes creative input: `R
 What it runs, only these commands: `scene-timing`; `plan-shots` without `--approve` (prints R1-R3); `job <kind> --spec
 specs/<scene>.<kind>.json --job-id <slug>-<kind>-<scene>` (film_clips: `<slug>-film-clips-<scene>`; job ids are
 unique across the shared ledger, so the title slug is in them; a first attempt, so a used id is held for the owner,
-never `-rN`; ids already on the ledger are never renamed); `modal-request <job> --colab-units 0` when choosing the route finds Modal
+never `-rN`; ids already on the ledger are never renamed, and a scene whose kind already has an id of the older
+form `<kind>-<scene>` or `<kind>-<scene>-rN`, in any state, closed and superseded included, is held for the owner to
+name the fix id); `modal-request <job> --colab-units 0` when choosing the route finds Modal
 configured and the month's and the title's Modal spend plus the job's worst case within both caps; `cue --pick
 --tonic`, then `cue --fx` (the recorded feedback applies); `film --shots --scene`; `qc`. Anything else is refused
 before a process starts.
@@ -47,16 +49,20 @@ Where it stops: the reviewer's plan approval; the owner's still picks (contact s
 review of each scene film (`review`, only on the owner's stated verdict); a `changes` verdict until cue feedback is
 recorded (then it re-mixes and films the scene again); a cap (a `job` that exited 3 is held for the rest of that UTC
 month); a used job id; KEEP spans of an earlier narration (the owner decides; it never passes `--void-keeps`); jobs for
-Colab, batched into `production/audiovisual/codex-prompts/owner-colab-batch-<YYYY-MM-DD>.md` (one file a day, one
-`## <slug>` section a title; no signed URL, never `exchange.json`). A job is put in exactly one prompt, the one of
-the day it was first queued: later summaries say "waiting for the Codex run in <prompt file>" and never put it in
+Colab, batched into a new prompt file per run that queues any,
+`production/audiovisual/codex-prompts/owner-colab-batch-<YYYY-MM-DD>-<HHMMSS>-<slug>-<n>.md` (named by its batch id,
+holding that batch's jobs only; no signed URL, never `exchange.json`; once written, never rewritten; a file a crash
+left unwritten is written again later under its recorded name with its recorded jobs only). A job is put in exactly
+one prompt, its batch's: later summaries say "waiting for the Codex run in <prompt file>" and never put it in
 another prompt; the operator copies the notebook and `inputs.zip` the summary names to the Drive folder first. Only
 the owner's `close` or `supersede` frees the scene, and its next build then needs a fix id from the owner; Modal request files, which it never commits or
 pushes: the summary lists them, "commit and push these on the integration line to run them"; imports (operator, with
 the CU shown); once every scene is accepted, `bundle-audio` (operator) and rights clearance (owner). It never stages
 or publishes. A step a crash interrupted is rerun at most once, and only if the next scan still yields that exact step
 (its caps, holds, parallel limit and owner gates apply); interrupted twice, it is an `error` for the owner, and an
-interrupted `film` is never rerun once the owner has reviewed the scene (`references/production-record.md`).
+interrupted `film` is never rerun once the owner has reviewed the scene (`references/production-record.md`). That
+`error` has no command to clear it: it goes once the scene's state moves on (the operator runs the step by hand, or
+the owner decides otherwise), because orchestrate then no longer yields that step.
 
 ## Read and Listen (platform import), then Watch
 
