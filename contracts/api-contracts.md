@@ -259,6 +259,7 @@ All paths below have the `/api/v1` prefix. The OpenAPI file contains exact statu
 | getInvoice | GET | `/commerce/invoices/{invoice_id}` | P0 |
 | downloadInvoice | POST | `/commerce/invoices/{invoice_id}/download` | P0 |
 | receiveRazorpayWebhook | POST | `/webhooks/razorpay` | P0 |
+| receivePaddleWebhook | POST | `/webhooks/paddle` | Paddle amendment 28 Nov 2026 (US/GB, sandbox); PADDLE_ENABLED |
 | contactSupport | POST | `/contact` | P0 |
 | listPrivacyRequests | GET | `/me/privacy/requests` | P0 |
 | createPrivacyRequest | POST | `/me/privacy/requests` | P0 |

@@ -96,6 +96,20 @@ def webhook(request):
     return api_response(receive_event(data,event_id,hashlib.sha256(raw).hexdigest()))
 
 
+@csrf_exempt
+@json_endpoint(('POST',),auth=False)
+def paddle_webhook(request):
+    """Spec 4.4: configuration, then the raw-body signature, then JSON. Acknowledgement is never purchase success."""
+    import hashlib,json,time
+    from .paddle import configuration
+    from .paddle_webhooks import verify_signature,receive_event
+    configuration();raw=request.body
+    verify_signature(raw,request.headers.get('Paddle-Signature'),tuple(getattr(settings,'PADDLE_WEBHOOK_SECRETS',())),int(time.time()))
+    try:data=json.loads(raw)
+    except (ValueError,UnicodeDecodeError):raise DomainError('invalid_webhook','Invalid event JSON.',400)
+    return api_response(receive_event(data,hashlib.sha256(raw).hexdigest()))
+
+
 @json_endpoint(('POST',))
 def verify_payment(request,order_id):
     from .checkout import qualified_mode,reconcile_payment

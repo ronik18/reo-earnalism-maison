@@ -11188,6 +11188,110 @@
         ]
       }
     },
+    "/webhooks/paddle": {
+      "post": {
+        "operationId": "receivePaddleWebhook",
+        "summary": "Persist verified Paddle provider event (US/GB, merchant of record)",
+        "tags": [
+          "Webhooks"
+        ],
+        "security": [
+          {
+            "paddleSignature": []
+          }
+        ],
+        "description": "CSRF-exempt, no session. Owner-approved Paddle amendment 28Nov2026 (US/GB only, sandbox until a later owner instruction); disabled (503 provider_not_enabled) unless PADDLE_ENABLED with complete configuration. Verify Paddle-Signature ts=<unix>;h1=<hex> (several h1 during secret rotation, any match accepted): HMAC SHA256 with each of at most two webhook secrets over the exact bytes \"{ts}:\"+raw body, constant-time compare, before JSON parse; |now-ts|>300s is 400 webhook_timestamp_out_of_range. Dedupe on body event_id with the body SHA256; a reused event_id with different content is 409 event_payload_mismatch. Stores ids and body hash only (no raw payload), then one payment_event_reconcile job {provider:'paddle', event_id (receipt id), provider_event_id, body_sha256, event_type, resource_id (data.id: txn_/sub_/adj_)}. Handled types: transaction.completed/paid/payment_failed, subscription.created/activated/updated/past_due/canceled/paused/resumed, adjustment.created/updated; other signed types are recorded event_not_supported without effect. Ack alone is not purchase success: the worker re-reads the record from the Paddle API before any grant.",
+        "x-phase": "P0",
+        "x-cache-policy": "private_no_store",
+        "x-rate-limit": {
+          "policy": "provider_webhook",
+          "max_body_bytes": 1048576,
+          "note": "Do not apply login/IP challenge rules; durable intake,signature verification and boundedqueue. Overload503 for provider retry."
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "description": "Opaque correlation UUID; safe to show support."
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "maxLength": 180
+                },
+                "description": "private,no-store unless endpoint explicitly public."
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": "Seconds until applicable window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "422": {
+            "$ref": "#/components/responses/422"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaddleWebhook"
+              }
+            }
+          }
+        }
+      }
+    },
     "/contact": {
       "post": {
         "operationId": "contactSupport",
@@ -24389,6 +24493,38 @@
         ],
         "description": "External schema intentionally extensible: payload.payment/refund/order/subscription/invoice.entity are provider snapshots, never trusted without raw HMAC + merchant/environment checks and reconciliation. Unknown signed events persist/ack without granting."
       },
+      "PaddleWebhook": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "pattern": "^evt_[A-Za-z0-9]{1,124}$"
+          },
+          "event_type": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "notification_id": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "event_id",
+          "event_type",
+          "data"
+        ],
+        "description": "External schema intentionally extensible: data is a Paddle snapshot (transaction, subscription or adjustment), never trusted without the raw-body signature and an API re-read. Event names and body shape are search-confirmed, not yet checked against developer.paddle.com (spec 12); Task 8 sandbox run confirms."
+      },
       "WebhookReceipt": {
         "type": "object",
         "additionalProperties": false,
@@ -28144,6 +28280,12 @@
         "in": "header",
         "name": "X-Razorpay-Signature",
         "description": "HMACSHA256 exactrawbytes withwebhooksecret; independentofsession+CSRF. Also validateeventID,merchant,test/live environment. Onlywebhook CSRFexempt."
+      },
+      "paddleSignature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Paddle-Signature",
+        "description": "ts=<unix>;h1=<hex>[;h1=<hex>] HMACSHA256 over \"{ts}:\"+exact raw bytes with the notification destination secret (current or previous); 300s tolerance; independent of session+CSRF. Only for /webhooks/paddle."
       },
       "healthProbe": {
         "type": "apiKey",

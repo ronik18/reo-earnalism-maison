@@ -1,0 +1,40 @@
+{
+  "data": [
+    {
+      "action": "refund",
+      "created_at": "2026-12-12T00:00:00Z",
+      "currency_code": "USD",
+      "customer_id": "ctm_01fixturemember00000000000",
+      "id": "adj_01fixtureusrefund000000000",
+      "payout_totals": {
+        "currency_code": "USD",
+        "earnings": "344",
+        "fee": "55",
+        "subtotal": "399",
+        "tax": "33",
+        "total": "432"
+      },
+      "reason": "Maison refund 00000000-0000-4000-8000-00000000f003",
+      "status": "approved",
+      "subscription_id": "sub_01fixtureusmonth0000000000",
+      "totals": {
+        "currency_code": "USD",
+        "earnings": "344",
+        "fee": "55",
+        "subtotal": "399",
+        "tax": "33",
+        "total": "432"
+      },
+      "transaction_id": "txn_01fixtureusfirst0000000000",
+      "type": "full",
+      "updated_at": "2026-12-12T01:00:00Z"
+    }
+  ],
+  "meta": {
+    "pagination": {
+      "has_more": false,
+      "per_page": 50
+    },
+    "request_id": "fixture"
+  }
+}

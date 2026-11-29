@@ -432,14 +432,24 @@ def _paid_markets(raw):
             codes.append(code)
     return tuple(codes)
 MAISON_PAID_MARKETS = _paid_markets(os.getenv('MAISON_PAID_MARKETS', 'IN,US,GB'))
-# Paddle stubs for the US/GB Pass plans (billing.market_pass); full Paddle configuration and its startup rules: Task 3.
+# Paddle (spec 4.1, 7): merchant of record for US/GB only, sandbox until a later owner instruction. Disabled by default;
+# config.payments refuses startup for a typo in PADDLE_ENV, live without approval, or an enabled but incomplete setup.
+from billing.markets import PADDLE_PASS_CODES as _PADDLE_PASS_CODES
+from .payments import validate_paddle, validate_qualifiers
+PADDLE_ENABLED = bool_setting('PADDLE_ENABLED', False)
 PADDLE_ENV = os.getenv('PADDLE_ENV', 'sandbox')
+PADDLE_API_KEY = os.getenv('PADDLE_API_KEY', '')
+PADDLE_CLIENT_TOKEN = os.getenv('PADDLE_CLIENT_TOKEN', '')
+PADDLE_WEBHOOK_SECRETS = tuple(v for v in [os.getenv('PADDLE_WEBHOOK_SECRET', ''), os.getenv('PADDLE_PREVIOUS_WEBHOOK_SECRET', '')] if v)
+PADDLE_LIVE_APPROVED = bool_setting('PADDLE_LIVE_APPROVED', False)
 try:
     PADDLE_PRICE_IDS = json.loads(os.getenv('PADDLE_PRICE_IDS', '{}'))
 except (TypeError, ValueError) as exc:
     raise ImproperlyConfigured('PADDLE_PRICE_IDS must be a JSON object of offer code to Paddle price id') from exc
-if not isinstance(PADDLE_PRICE_IDS, dict) or any(not isinstance(k, str) or not isinstance(v, str) for k, v in PADDLE_PRICE_IDS.items()):
-    raise ImproperlyConfigured('PADDLE_PRICE_IDS must be a JSON object of offer code to Paddle price id')
+validate_paddle(PADDLE_ENABLED, PADDLE_ENV, PADDLE_API_KEY, PADDLE_CLIENT_TOKEN, PADDLE_WEBHOOK_SECRETS, PADDLE_PRICE_IDS,
+                PADDLE_LIVE_APPROVED, [code for market in MAISON_PAID_MARKETS for code in _PADDLE_PASS_CODES.get(market, ())])
+# Staff qualifier accounts for the sandbox runs only (spec 6, C9; owner answer O3): casefolded emails, refused in live mode.
+MAISON_SANDBOX_QUALIFIERS = validate_qualifiers(os.getenv('MAISON_SANDBOX_QUALIFIERS', ''), PADDLE_ENV, RAZORPAY_MODE)
 if RAZORPAY_ENABLED:
     if not RAZORPAY_KEY_ID.startswith('rzp_'+RAZORPAY_MODE+'_') or not RAZORPAY_KEY_SECRET or not RAZORPAY_WEBHOOK_SECRETS or not MERCHANT_ENTITY_CONFIG_VERSION:
         raise ImproperlyConfigured('Enabled Razorpay requires matching keys, webhook secret and merchant configuration')

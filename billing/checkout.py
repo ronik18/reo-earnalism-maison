@@ -111,6 +111,10 @@ def reconcile_payment(order,payment_id,event_id=None,event_hash=None):
 
 def process_payment_event(job):
     from .models import PaymentEvent
+    # A payload without `provider` is a Razorpay receipt (preflight F22). Paddle receipts wait, blocked, for the Paddle
+    # reconciliation handler (Task 5); nothing is applied from a webhook body.
+    if job.payload.get('provider','razorpay')!='razorpay':
+        raise DomainError('handler_not_enabled','This provider event requires its qualified reconciliation handler.',409)
     event=PaymentEvent.objects.get(pk=job.payload['event_id'],provider='razorpay')
     if event.body_sha256!=job.payload.get('body_sha256'):
         raise DomainError('event_payload_mismatch','Event receipt identity changed.',409)

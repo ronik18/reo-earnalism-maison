@@ -16,6 +16,10 @@ PADDLE_SUB_ID = r'^sub_[a-z0-9]{26}$'
 PADDLE_CUSTOMER_ID = r'^ctm_[a-z0-9]{26}$'
 PADDLE_PRICE_ID = r'^pri_[a-z0-9]{26}$'
 
+# Offer codes each Paddle market sells (billing.market_pass.SPECS; a test keeps the two equal). Settings import this
+# Django-free table to require a configured price id for every code of an enabled market (spec 4.1).
+PADDLE_PASS_CODES: dict[str, tuple[str, ...]] = {'US': ('pass-us-month', 'pass-us-year'), 'GB': ('pass-gb-month', 'pass-gb-year')}
+
 
 class Market(NamedTuple):
     code: str
