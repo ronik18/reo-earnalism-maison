@@ -2,6 +2,9 @@
 
 29 November 2026. Branch `claude/great-gates-tpoz8n`. **Status: HOLD.** This is a bounded desk assessment, not a legal opinion, regulator permit or owner sign-off. No database, live site, provider, rights row, book state, policy or contract changed. Nothing was published, bought or sent.
 
+> **Update, 29 November 2026:** the owner dropped BR, MY and ID for now; they are deferred in `contracts/publication-policy.json`. As relayed: "Unblocking Brazil, Malaysia and Indonesia must not involve extra cost, complexity or outside communication. Being adult-only does not clear their blockers: Brazil needs a legal representative, Indonesia needs a PSE registration, and Malaysia has the religious-publication question. So the owner chose to drop BR, MY and ID for now." The active regions are now **IN, US, GB, SG, PH, TH**. The BR, MY and ID findings below are kept as history and are closed by scope. See `title-binding-candidate-9.json` → `regions_dropped_2026_11_29`.
+
+
 ## Scope
 
 | Item | Value |

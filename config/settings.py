@@ -31,8 +31,9 @@ from .territories import parse_service_territories, validate_account_modes, vali
 MAISON_SERVICE_TERRITORIES = parse_service_territories(os.getenv('MAISON_SERVICE_TERRITORIES', ''), MAISON_PUBLICATION_TERRITORIES)
 # Every territory is 'adult_only': self-declared 18+. Owner instruction 29 Nov 2026:
 # "Do not collect any child's data anywhere." (supersedes the 22 Nov India 'open' mode).
-MAISON_ACCOUNT_MODES = validate_account_modes({'IN':'adult_only','US':'adult_only','GB':'adult_only','BR':'adult_only','SG':'adult_only',
-    'MY':'adult_only','ID':'adult_only','PH':'adult_only','TH':'adult_only'}, MAISON_SERVICE_TERRITORIES)
+# Owner decision 29 Nov 2026: BR, MY and ID are deferred (contracts/publication-policy.json).
+MAISON_ACCOUNT_MODES = validate_account_modes({'IN':'adult_only','US':'adult_only','GB':'adult_only','SG':'adult_only',
+    'PH':'adult_only','TH':'adult_only'}, MAISON_SERVICE_TERRITORIES)
 TERRITORY_NOTICES = validate_territory_notices(json.loads((BASE_DIR / 'contracts/territory-notices.json').read_text()), MAISON_SERVICE_TERRITORIES)
 STAFF_MFA_REQUIRED = not LOCAL
 DEBUG = LOCAL

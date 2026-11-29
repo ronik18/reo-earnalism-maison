@@ -2,6 +2,9 @@
 
 29 November 2026. Follows [title-clearance-9.md](title-clearance-9.md). This is a preparation pack, not a legal opinion. Nothing was filed, registered, paid or sent.
 
+> **Update, 29 November 2026:** the owner dropped BR, MY and ID for now; they are deferred in `contracts/publication-policy.json`. As relayed: "Unblocking Brazil, Malaysia and Indonesia must not involve extra cost, complexity or outside communication. Being adult-only does not clear their blockers: Brazil needs a legal representative, Indonesia needs a PSE registration, and Malaysia has the religious-publication question. So the owner chose to drop BR, MY and ID for now." The active regions are now **IN, US, GB, SG, PH, TH**. The BR, MY and ID findings below are kept as history and are closed by scope. See `title-binding-candidate-9.json` → `regions_dropped_2026_11_29`.
+
+
 ## Owner decision (29 Nov 2026, quoted exactly)
 
 > "Brazil, Malaysia and Indonesia => Make ourselves eligible to be available and be available. Do not collect any child's data anywhere."

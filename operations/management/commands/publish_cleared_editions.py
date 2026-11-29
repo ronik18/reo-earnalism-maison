@@ -175,7 +175,8 @@ class Command(BaseCommand):
             raise CommandError(f"{slug}: a draft revision is required.")
         doc, doc_sha = clearance_document()
         book = doc["books"][slug]
-        if set(doc["territories"]) != set(territories()) or doc["formats"] != ["reader"]:
+        # The document must cover every active region; it may predate a region's deferral.
+        if not set(territories()) <= set(doc["territories"]) or doc["formats"] != ["reader"]:
             raise CommandError("Clearance document scope differs from the active whitelist/offered formats.")
         if book.get("maison_revision_content_sha256") not in (None, revision.content_sha256):
             raise CommandError(f"{slug}: clearance document names a different text hash.")

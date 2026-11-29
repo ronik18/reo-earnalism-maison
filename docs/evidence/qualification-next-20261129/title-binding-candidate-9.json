@@ -1,5 +1,5 @@
 {
-  "status": "HOLD_OWNER_ONLY_ELIGIBILITY_STEPS",
+  "status": "HOLD_OWNER_SIGNOFF",
   "assessed_on": "2026-11-29",
   "supersedes_scope_of": "docs/evidence/qualification-next-20261121/title-binding-candidate.json (47-territory candidate; file unchanged)",
   "assessment": "docs/evidence/qualification-next-20261129/title-clearance-9.md",
@@ -12,10 +12,7 @@
     "IN",
     "US",
     "GB",
-    "BR",
     "SG",
-    "MY",
-    "ID",
     "PH",
     "TH"
   ],
@@ -49,14 +46,10 @@
   "publication_clearance_pass": false,
   "publication_clearance_signatory": "owner only",
   "closed_by_scope": [
-    "SA cross-border Reader distribution question: SA is deferred (not in the 9-region whitelist); not cleared, not answered, inquiry never sent"
+    "SA cross-border Reader distribution question: SA is deferred (not in the 9-region whitelist); not cleared, not answered, inquiry never sent",
+    "BR, MY and ID owner-only eligibility steps: regions deferred by the owner on 29 Nov 2026; not cleared, not answered, nothing filed, paid or sent: BR (owner only): appoint and pay a Brazil legal representative under Lei 15.211/2025 art.40, or obtain counsel confirmation that art.38 proportionality exempts this provider; MY (owner only): written acceptance of the religious-publication posture, or a Malaysian counsel note on MY-1/MY-2; ID (owner only): register as PSE Lingkup Privat (portal account, signed submission, TDPSE) under Permenkominfo 5/2020 as amended; ID (owner only): submit the PP 17/2025 (PP Tunas) risk self-assessment"
   ],
-  "remaining": [
-    "BR (owner only): appoint and pay a Brazil legal representative under Lei 15.211/2025 art.40, or obtain counsel confirmation that art.38 proportionality exempts this provider",
-    "MY (owner only): written acceptance of the religious-publication posture, or a Malaysian counsel note on MY-1/MY-2",
-    "ID (owner only): register as PSE Lingkup Privat (portal account, signed submission, TDPSE) under Permenkominfo 5/2020 as amended",
-    "ID (owner only): submit the PP 17/2025 (PP Tunas) risk self-assessment"
-  ],
+  "remaining": [],
   "conditions_if_cleared": {
     "IN": [
       "Oscar Wilde credited, text unaltered (s.57)",
@@ -110,5 +103,16 @@
     "quote": "Brazil, Malaysia and Indonesia => Make ourselves eligible to be available and be available. Do not collect any child's data anywhere.",
     "effect_as_relayed": "The Selfish Giant stays available in all 9 regions; accounts 18+ everywhere including India and the India guardian child-account flow is switched off (separate change, not verified in this lane); anonymous read/preview collects no personal data.",
     "note": "Owner availability decision, not a legal clearance; region verdicts below remain as assessed."
-  }
+  },
+  "regions_dropped_2026_11_29": {
+    "regions": [
+      "BR",
+      "MY",
+      "ID"
+    ],
+    "decision_as_relayed": "Unblocking Brazil, Malaysia and Indonesia must not involve extra cost, complexity or outside communication. Being adult-only does not clear their blockers: Brazil needs a legal representative, Indonesia needs a PSE registration, and Malaysia has the religious-publication question. So the owner chose to drop BR, MY and ID for now.",
+    "effect": "BR, MY and ID are deferred in contracts/publication-policy.json (not cleared, not out of scope). This candidate now covers the six active regions; their region_verdicts and conditions below are kept as the historical assessment. The owner availability decision of 29 Nov 2026 (all 9 regions) is superseded for BR, MY and ID.",
+    "file_name_note": "The file keeps its -9 name so existing links still work; it now lists 6 regions."
+  },
+  "status_note_2026_11_29": "The BR/MY/ID eligibility steps are closed by scope. publication_clearance_pass is still false; the six-region clearance still needs the owner signatory."
 }

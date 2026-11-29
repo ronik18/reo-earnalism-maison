@@ -281,8 +281,9 @@ def check_evidence_identity(doc, slug, live):
         raise CommandError('Clearance evidence needs owner_approval {"by": <who>, "at": <when>} from the owner.')
     if doc.get("source_content_sha256") != live.content_sha256:
         raise CommandError("Clearance evidence names a different live text hash.")
-    if not isinstance(doc.get("territories"), list) or sorted(doc["territories"]) != sorted(territories()):
-        raise CommandError("Clearance evidence territories differ from the active whitelist.")
+    # Must cover every active region; it may predate a region's deferral (BR, MY, ID on 29 Nov 2026).
+    if not isinstance(doc.get("territories"), list) or not set(territories()) <= set(doc["territories"]):
+        raise CommandError("Clearance evidence territories do not cover the active whitelist.")
 
 
 def check_evidence(doc, slug, live, bundle):
