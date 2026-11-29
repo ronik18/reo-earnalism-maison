@@ -1,0 +1,178 @@
+"""Week: rotation, exact quotes, tagged links, cadence, labels, cards, determinism."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+from urllib.parse import parse_qs, urlsplit
+
+from PIL import Image
+
+from esm import catalogue, week
+try:
+    from test_catalogue import build as build_catalogue  # discover -s tests
+except ImportError:
+    from tests.test_catalogue import build as build_catalogue
+
+FX = Path(__file__).parent / "fixtures"
+SOURCE = {"facebook": "facebook", "instagram": "instagram", "threads": "instagram", "whatsapp": "whatsapp", "x": "x"}
+
+
+def run(ledger=None, week_id="2026-W49", **kw):
+    out = Path(tempfile.mkdtemp())
+    kw.setdefault("render_cards", False)
+    kw.setdefault("per_week", 3)
+    cat = kw.pop("cat", None) or build_catalogue()
+    led = week.build(cat, week_id, ledger or {}, out, **kw)
+    return json.loads((out / "posts.json").read_text(encoding="utf-8")), led, out
+
+
+class WeekTests(unittest.TestCase):
+    def test_cadence_and_days(self):
+        doc, _, out = run()
+        counts = {}
+        for p in doc["posts"]:
+            counts[p["platform"]] = counts.get(p["platform"], 0) + 1
+            self.assertEqual(p["status"], "draft")
+        self.assertEqual(counts, {"facebook": 7, "instagram": 4, "x": 7, "threads": 7, "whatsapp": 3})
+        self.assertEqual(sorted({p["day"] for p in doc["posts"]})[0], "2026-11-30")  # Monday of 2026-W49
+        self.assertEqual(sorted({p["day"] for p in doc["posts"]})[-1], "2026-12-06")
+        self.assertTrue(doc["posts"][0]["id"].startswith("2026-W49-"))
+        plan = (out / "plan.md").read_text(encoding="utf-8")
+        self.assertIn("Drafts only — nothing is posted until the owner approves", plan)
+
+    def test_rotation_prefers_never_featured(self):
+        ledger = {"featured": {"bicharak": "2026-W48", "the-selfish-giant-en": "2026-W47"}}
+        doc, led, _ = run(ledger, per_week=1)
+        self.assertEqual(doc["titles"], ["kshudhita-pashan-en"])
+        self.assertEqual(led["featured"]["kshudhita-pashan-en"], "2026-W49")
+        self.assertEqual(ledger["featured"].get("kshudhita-pashan-en"), None)  # input untouched
+        doc, _, _ = run({"featured": {"bicharak": "2026-W48", "kshudhita-pashan-en": "2026-W49"}}, per_week=1)
+        self.assertEqual(doc["titles"], ["the-selfish-giant-en"])
+
+    def test_explicit_titles_override(self):
+        doc, _, _ = run(titles=["the-selfish-giant-en"])
+        self.assertEqual(doc["titles"], ["the-selfish-giant-en"])
+        with self.assertRaises(ValueError):
+            run(titles=["nope"])
+
+    def test_links_carry_platform_source_and_slug_campaign(self):
+        doc, _, _ = run()
+        for p in doc["posts"]:
+            q = parse_qs(urlsplit(p["link"]).query)
+            self.assertEqual(q["utm_source"], [SOURCE[p["platform"]]])
+            self.assertEqual(q["utm_campaign"], [p["slug"]])
+            self.assertEqual(urlsplit(p["link"]).netloc, "theearnalism.com")
+            if p["platform"] == "threads":
+                self.assertTrue(q["utm_content"][0].startswith("threads-"))
+
+    def test_every_quote_is_the_books_exact_words(self):
+        doc, _, _ = run()
+        cat = {t["slug"]: t for t in build_catalogue()["titles"]}
+        quotes = [p for p in doc["posts"] if p["quote"]]
+        self.assertTrue(quotes)
+        for p in quotes:
+            text = " ".join(" ".join(q["text"].split()) for u in catalogue.load_units(cat[p["slug"]]["packet"])
+                            for q in u["paragraphs"])
+            self.assertIn(p["quote"], text)
+            self.assertIn(p["quote"], p["copy"])
+
+    def test_unverifiable_quote_is_not_used(self):
+        real = week.verify_quote
+        banned = []
+
+        def tampered(quote, units):
+            if not banned:
+                banned.append(quote)
+            if quote == banned[0]:
+                raise ValueError("not the book's words")
+            return real(quote, units)
+        with mock.patch.object(week, "verify_quote", tampered):
+            doc, _, _ = run()
+        self.assertTrue(banned)
+        self.assertFalse(any(p["quote"] == banned[0] for p in doc["posts"]))
+
+    def test_x_has_no_url_in_copy_and_link_in_reply(self):
+        doc, _, _ = run()
+        for p in (p for p in doc["posts"] if p["platform"] == "x"):
+            self.assertNotIn("http", p["copy"])
+            self.assertEqual(p["reply"].count("https://"), 1)
+            self.assertIn(p["link"], p["reply"])
+            self.assertLessEqual(len(p["copy"]), 280)
+        for p in (p for p in doc["posts"] if p["platform"] != "x"):
+            self.assertIsNone(p["reply"])
+
+    def test_instagram_says_link_in_bio_and_keeps_link(self):
+        doc, _, _ = run()
+        for p in (p for p in doc["posts"] if p["platform"] == "instagram"):
+            self.assertTrue("link in bio" in p["copy"] or "লিংক বায়োতে" in p["copy"])
+            self.assertNotIn("http", p["copy"])
+            self.assertTrue(p["link"].startswith("https://"))
+            self.assertEqual(p["kind"], "quote")
+
+    def test_hashtags_are_brand_trio_plus_at_most_two_topic_tags(self):
+        doc, _, _ = run()
+        for p in doc["posts"]:
+            tags = p["hashtags"]
+            self.assertEqual(tags[:3], ["#earnalism", "#learnalism", "#theearnalism"])
+            self.assertLessEqual(len(tags), 5)
+            self.assertGreaterEqual(len(tags), 4)
+            if p["platform"] != "whatsapp":
+                self.assertTrue(p["copy"].rstrip().endswith(" ".join(tags)))
+            for filler in ("#viral", "#fyp"):
+                self.assertNotIn(filler, tags)
+
+    def test_adult_titles_have_note_and_no_child_angle(self):
+        doc, _, _ = run()
+        adult = [p for p in doc["posts"]]  # every fixture title is teen-adult or unrated
+        for p in adult:
+            self.assertEqual(p["audience_note"], "adult readers")
+            for word in ("children", "শিশু", "classroom", "Children", "Classroom"):
+                self.assertNotIn(word, p["copy"] + (p["reply"] or ""))
+
+    def test_ai_translation_label_on_every_post(self):
+        doc, _, _ = run()
+        posts = [p for p in doc["posts"] if p["slug"] == "kshudhita-pashan-en"]
+        self.assertTrue(posts)
+        for p in posts:
+            self.assertIn("AI translation", p["copy"])
+        for p in doc["posts"]:
+            if p["slug"] != "kshudhita-pashan-en":
+                self.assertNotIn("AI translation", p["copy"])
+
+    def test_bengali_title_gets_bengali_copy_and_keywords_unverified(self):
+        doc, _, _ = run(titles=["bicharak"])
+        fb = next(p for p in doc["posts"] if p["platform"] == "facebook" and p["kind"] == "intro")
+        self.assertIn("রবীন্দ্রনাথ ঠাকুরের «বিচারক» — সম্পূর্ণ গল্প বিনামূল্যে পড়ুন", fb["copy"])
+        for p in doc["posts"]:
+            self.assertTrue(3 <= len(p["keywords"]) <= 5)
+            self.assertTrue(all(k["verified"] is False for k in p["keywords"]))
+            self.assertNotIn("audiobook", json.dumps(p["keywords"]))
+
+    def test_deterministic(self):
+        a, _, _ = run()
+        b, _, _ = run()
+        self.assertEqual(a, b)
+
+    def test_real_card_renders_1080(self):
+        doc, _, out = run(titles=["the-selfish-giant-en"], render_cards=True)
+        cards = [p["card"] for p in doc["posts"] if p["card"]]
+        self.assertTrue(cards)
+        for c in set(cards):
+            with Image.open(out / c) as im:
+                self.assertEqual(im.size, (1080, 1080))
+
+    def test_bengali_card_renders(self):
+        doc, _, out = run(titles=["bicharak"], render_cards=True)
+        c = next(p["card"] for p in doc["posts"] if p["card"])
+        with Image.open(out / c) as im:
+                self.assertEqual(im.size, (1080, 1080))
+
+    def test_bad_week_refused(self):
+        for bad in ("2026-49", "2026-W54", "x"):
+            with self.assertRaises(ValueError):
+                run(week_id=bad)
+
+
+if __name__ == "__main__":
+    unittest.main()
