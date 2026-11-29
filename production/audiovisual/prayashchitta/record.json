@@ -14766,6 +14766,31 @@
       },
       "path": "narration/narration-0ef4dd52-c2of2-u1/f01s041-003.wav",
       "sha256": "18df6315ab7c3b46b5388d6ede757713c25bca4a460252a2195b320df8e33c6e"
+    },
+    {
+      "bytes": 2099,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "9a293b44ab2b5fa6a3e5ca77fdc42e30d26b660f08aefb0448710d715bad15a5"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/prayashchitta/maison/bundle"
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "aadd00d1fb063712ea284acfe65c631d610b7f06e4e1d2d1943a31a7e0d6958c"
+    },
+    {
+      "bytes": 2565,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "9a293b44ab2b5fa6a3e5ca77fdc42e30d26b660f08aefb0448710d715bad15a5"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/prayashchitta/maison/bundle",
+        "narration_only": true
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "7610bf2dbce9a003564500c82b50aeb5f096f6561d9bdb05927ad26f4efe8570"
     }
   ],
   "created_at": "2026-11-26T03:54:11.757546+00:00",
@@ -16177,6 +16202,49 @@
       },
       "result": "scored",
       "stage": "quality"
+    },
+    {
+      "at": "2026-11-29T19:53:07.380836+00:00",
+      "detail": {
+        "audio_sha256": [
+          "9a293b44ab2b5fa6a3e5ca77fdc42e30d26b660f08aefb0448710d715bad15a5"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/prayashchitta/maison/bundle",
+        "qc_accepted": [],
+        "quality": {
+          "narration-0ef4dd52": {
+            "accepted": false,
+            "score": 92.9,
+            "takes_set_sha256": "af1f7b6213a8730fb05432628d7a2b1d0f75b56dbd2013107c0ee6adb04d3b2a"
+          }
+        },
+        "suspect_truncated": [],
+        "timing_json_sha256": "0e4bb34d5e0fd6820c397312750a71024236cfb50094415f1a2af0acb2a79346"
+      },
+      "result": "drafted",
+      "stage": "bundle_audio"
+    },
+    {
+      "at": "2026-11-29T19:53:07.438163+00:00",
+      "detail": {
+        "approval_sha256": "83fcc38264b9fa03bf4ab58ca581087515408ae246ee82e2a927805f0b8948d9",
+        "audio_sha256": [
+          "9a293b44ab2b5fa6a3e5ca77fdc42e30d26b660f08aefb0448710d715bad15a5"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/prayashchitta/maison/bundle",
+        "jobs": [
+          {
+            "job_id": "narration-0ef4dd52",
+            "score": 92.9,
+            "takes_set_sha256": "af1f7b6213a8730fb05432628d7a2b1d0f75b56dbd2013107c0ee6adb04d3b2a"
+          }
+        ],
+        "qc_accepted": [],
+        "suspect_truncated": [],
+        "timing_json_sha256": "0e4bb34d5e0fd6820c397312750a71024236cfb50094415f1a2af0acb2a79346"
+      },
+      "result": "narration_only",
+      "stage": "bundle_audio"
     }
   ],
   "ledger": "../allowance-ledger.json",
