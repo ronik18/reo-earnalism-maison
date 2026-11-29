@@ -1506,14 +1506,16 @@
     "title": "kshudhita-pashan",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "54f37caa-050b-47c3-95c2-3cbc214d6485",
     "root": "kshudhita-pashan",
     "reserved_units": 0.642280111111111,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-29T20:12:56+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.112034,
+    "cu_equivalent": 1.12
   },
   {
     "job_id": "narration-0df5c98d-c2of2-u2",
