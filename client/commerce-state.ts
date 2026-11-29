@@ -78,3 +78,26 @@ export function checkoutReturnPath(value: string | undefined, locale="en"):strin
   const path=validReturnPath(value,locale);
   return /^\/(en|bn)\/(checkout|sign-in|sign-up|sign-out|password-reset)(\/|\?|$)/.test(path) || path==="/en/" ? "/en/vault/" : path;
 }
+
+/** The lines a Pass card must carry, server-rendered per currency (its market): tax, price lock, seller (Paddle). */
+export interface CardTerms {
+  tax: string;
+  lock: string;
+  seller?: string;
+}
+const PASS_KINDS = ["one_time_pass", "pass_subscription"];
+/**
+ * What one offer card shows and whether it may offer checkout. A Pass card is buyable only with its market's lines,
+ * and an auto-renewing card only with the merchant-of-record (seller) line too; anything else fails closed.
+ */
+export function offerCard(
+  offer: { kind?: string; auto_renews?: boolean; price: Money | null },
+  terms: Record<string, CardTerms> | undefined,
+): { lines: string[]; buyable: boolean } {
+  const pass = PASS_KINDS.includes(offer.kind || "") || offer.auto_renews === true;
+  if (!pass) return { lines: [], buyable: true };
+  const market = offer.price ? terms?.[offer.price.currency] : undefined;
+  if (!market || !market.tax || !market.lock) return { lines: [], buyable: false };
+  if (offer.auto_renews && !market.seller) return { lines: [], buyable: false };
+  return { lines: [market.tax, market.lock, ...(market.seller ? [market.seller] : [])], buyable: true };
+}

@@ -661,6 +661,36 @@ def pass_market(request):
     return result
 
 
+def _offer_card_terms():
+    """{currency: lines} each purchasable Pass card carries, server-rendered from the offer's market (Task 9 fix): the
+    market's tax line, the price lock (owner answer O2) and, for Paddle, the seller line. The island shows a Paddle card
+    as buyable only when its currency has these lines."""
+    from billing.markets import MARKETS
+    tax = {"IN": "pass_in_once", "US": "pass_us_tax", "GB": "pass_gb_tax"}
+    terms = {}
+    for code, (provider, currency) in MARKETS.items():
+        lines = {"tax": text(tax[code]), "lock": text("price_lock")}
+        if provider == "paddle":
+            lines["seller"] = text("paddle_seller")
+        terms[currency] = lines
+    return terms
+
+
+def _purchasable_offer_exists(request):
+    """True when the offers list (`/commerce/offers`: the same `eligible` check) would show this member any offer."""
+    if not getattr(request.user, "is_authenticated", False):
+        return False
+    from billing.checkout import eligible
+    from billing.models import Offer
+    for row in Offer.objects.filter(active=True, approved=True).select_related("edition__live_revision")[:100]:
+        try:
+            eligible(request.user, row, trusted_territory(request))
+        except DomainError:
+            continue
+        return True
+    return False
+
+
 @require_GET
 @domain_view
 def pass_page(request, locale):
@@ -672,6 +702,11 @@ def pass_page(request, locale):
                  "market_state": context["market_state"], "free_access": context["market_state"] == "free",
                  "subscription_running": context["subscription_running"],
                  "residence_version": residence.version if residence else 0, "notice_version": current_notice_version()}
+    # Closed market: offers are listed only when one can actually be bought (each card then carries its market's
+    # lines); otherwise the page says the Pass is not on sale here.
+    context["pass_closed"] = context["market_state"] == "closed" and not _purchasable_offer_exists(request)
+    bootstrap.update(offer_terms=_offer_card_terms(), list_offers=context["market_state"] == "open"
+                     or (context["market_state"] == "closed" and not context["pass_closed"]))
     india = context["market"] == "IN" and context["market_state"] == "open"
     return page(request, locale, "web/pass.html", active_nav="pass", free_return_path=destination, **context,
                 founding_open=india, founding_prices=context["market_prices"] if india else None, anchors=PASS_ANCHORS,
