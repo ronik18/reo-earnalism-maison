@@ -1547,10 +1547,15 @@
     "job_id": "narration-7e6b3c2c-c2of2-u1",
     "title": "shasti",
     "month": "2026-11",
-    "units": 0.6371983888888889,
+    "units": 0.0,
     "state": "reserved",
     "edition_id": "7c832e44-2019-4415-9213-4170b41123a3",
-    "root": "shasti"
+    "root": "shasti",
+    "reserved_units": 0.6371983888888889,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-11-29T20:13:03+00:00",
+    "modal_runs_issued": 1
   },
   {
     "job_id": "narration-7e6b3c2c-c1of2-u1",
@@ -2289,6 +2294,14 @@
         "usd": 0.577755,
         "seconds": 0.0,
         "at": "2026-11-29T20:13:01+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "narration-7e6b3c2c-c2of2-u1#1",
+        "job_id": "narration-7e6b3c2c-c2of2-u1",
+        "usd": 0.577755,
+        "seconds": 0.0,
+        "at": "2026-11-29T20:13:03+00:00",
         "status": "pending"
       }
     ]
