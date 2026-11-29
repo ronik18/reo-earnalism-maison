@@ -1,6 +1,6 @@
 # First-party funnel analytics — design
 
-Owner decision, 29 November 2026, option (b): "Our own counting, no outside service. Events are stored as counts in Maison's own database, with no cookies, no personal data and $0 cost." This closes ruling 6 of `docs/superpowers/plans/2026-11-27-read-listen-experience.md`. Status: proposed. Three items in §11 need the owner's approval before they are built.
+Owner decision, 29 November 2026, option (b): "Our own counting, no outside service. Events are stored as counts in Maison's own database, with no cookies, no personal data and $0 cost." This closes ruling 6 of `docs/superpowers/plans/2026-11-27-read-listen-experience.md`. Status: APPROVED by the owner, 29 November 2026 ("go with your recommendations on all four"): (1) the counting endpoint is exempt from CSRF and accepts only same-origin requests, never reading the session or a cookie; (2) option A: signed-in members are counted in the totals and the privacy sentence is reworded with the new "Visit counting" paragraph; (3) GB stays paused (`MAISON_FUNNEL_PAUSED_TERRITORIES` defaults to GB) until counsel confirms the statistical-purposes exception and the owner approves the GB notice; (4) each carousel card gets its own link with an opaque `from=c1`–`c4` tag. Accounts are 18+ everywhere from 29 November (owner: no child data anywhere), so no child is counted as a member.
 
 ## 1. Goal and funnel
 
