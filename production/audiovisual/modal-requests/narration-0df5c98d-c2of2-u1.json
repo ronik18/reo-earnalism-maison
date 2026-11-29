@@ -1,12 +1,61 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 622636,
+      "path": "f01s033-004.wav",
+      "sha256": "477280a66aa200e20db3b6b81603499e40d553a06d860046dccfd739e981c618"
+    },
+    {
+      "bytes": 931832,
+      "path": "f01s037-001.wav",
+      "sha256": "1af356988013438667b8b8eb9772ff2661c26da5011e77d9cbe1899f0562eda0"
+    },
+    {
+      "bytes": 674808,
+      "path": "f01s040-012.wav",
+      "sha256": "6a90a5515da832f1bbe1a88fed531c18c31181e1ca1d92cd992d47c919b03069"
+    },
+    {
+      "bytes": 9650,
+      "path": "inputs.zip",
+      "sha256": "4ddfe1dbf585c0cb5cf72922f59763357e986cd64607e9766a6198c51860026b"
+    },
+    {
+      "bytes": 1202,
+      "path": "manifest.json",
+      "sha256": "c63a155df46a77b765d4b12464355c389e597517768bd72d8772e24f25947dcf"
+    },
+    {
+      "bytes": 740,
+      "path": "progress.jsonl",
+      "sha256": "2b897e8a52e2d95a4205175782a9487eb330c5e8a22555dbfb96c30e50142a33"
+    },
+    {
+      "bytes": 375,
+      "path": "sessions.jsonl",
+      "sha256": "3722684f36abfe02fd62662138ce80622201c2a544de8ec1d6ea659c148f1ead"
+    }
+  ],
+  "finished_at": "2026-11-29T08:36:53+00:00",
   "gpu": "L4",
   "job_id": "narration-0df5c98d-c2of2-u1",
+  "modal_contacted_at": "2026-11-29T08:34:21+00:00",
   "pending_run_id": "narration-0df5c98d-c2of2-u1#1",
   "r2_prefix": "gpu-jobs/nishithe/narration-0df5c98d-c2of2-u1/run-1/",
   "requested_at": "2026-11-29T04:16:25+00:00",
+  "run": {
+    "error": null,
+    "run_id": "narration-0df5c98d-c2of2-u1#1",
+    "seconds": 138.55000528,
+    "status": "ok",
+    "usd": 0.038447626465199995
+  },
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 138.55000528,
+  "status": "done",
   "title_root": "production/audiovisual/nishithe",
+  "usd": 0.038447626465199995,
   "worst_case_usd": 0.5883
 }
