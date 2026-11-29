@@ -39,9 +39,9 @@ class Title:
     """A title root inside a fake checkout (production/audiovisual/<slug>, a .git beside), walked stage by stage
     with the record events and files each real command leaves (no Colab, no Modal)."""
 
-    def __init__(self, d: Path, slug="the-garden", rates=None, slug_ids=False):
+    def __init__(self, d: Path, slug="the-garden", rates=None):
         self.d = Path(d)
-        (self.d / ".git").mkdir(exist_ok=True)
+        (self.d / ".git").mkdir(parents=True, exist_ok=True)
         self.av = self.d / "production" / "audiovisual"
         self.av.mkdir(parents=True, exist_ok=True)
         self.slug = slug
@@ -60,7 +60,6 @@ class Title:
         self.scenes = {sc["scene_id"]: sc for sc in plan["plan"]["films"][0]["scenes"]}
         self.sids = list(self.scenes)
         self.n = 0
-        self.slug_ids = slug_ids    # job ids are unique across the shared ledger: a second title's fakes need others
 
     def rec(self):
         return Record.load(self.root)
@@ -122,7 +121,7 @@ class Title:
         """A built job as the record sees it (and its open reservation on the ledger); imported if asked."""
         rec = self.rec()
         self.n += 1
-        job_id = job_id or f"{kind.replace('_', '-')}-{self.slug + '-' if self.slug_ids else ''}{sid}"
+        job_id = job_id or f"{self.slug}-{kind.replace('_', '-')}-{sid}"   # orchestrate's own id form (I1)
         jdir = self.root / "jobs" / job_id
         jdir.mkdir(parents=True)
         with zipfile.ZipFile(jdir / "inputs.zip", "w") as z:
@@ -408,7 +407,7 @@ def test_build_step_needs_the_operator_spec(title):
     spec.write_text("{}")
     step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
     assert step.argv == ["job", "stills", "--root", str(title.root), "--film", "1", "--rates", str(title.rates.resolve()),
-                         "--spec", str(spec), "--job-id", f"stills-{sid}"]
+                         "--spec", str(spec), "--job-id", f"the-garden-stills-{sid}"]
 
 
 def test_used_job_id_is_held_never_rN(title):
@@ -544,22 +543,28 @@ def test_job_exit_3_becomes_cap_state(title):
 def test_two_titles_share_ledger_under_cap(tmp_path):
     """Two titles on one ledger, run in two threads through the real CLI (modal-request writes the request and the
     pending row under the ledger lock). The caps allow one job's worst case only: exactly one is requested."""
+    spec = lambda sid: json.dumps({"scene": sid, "items": [
+        {"key": f"{sid}-1", "prompt": "a quiet room with a lamp", "seed": 1, "candidates": 2}]})
+    probe = Title(tmp_path / "probe", "probe")      # the same build elsewhere: its worst case sets the caps
+    psid = probe.sids[0]
+    (probe.root / "specs").mkdir()
+    (probe.root / "specs" / "p.json").write_text(spec(psid))
+    for f in (probe.voice, probe.timing, probe.paper_edit, probe.approve):
+        f(psid)
+    assert run("job", "stills", "--root", probe.root, "--film", 1, "--rates", probe.rates, "--spec",
+               probe.root / "specs" / "p.json", "--job-id", "probe-stills")[0] == 0
+    pjob = cli._jobs(probe.rec())[0]
+    worst = cli.modal_run.plan(pjob["notebook"], pjob["inputs_zip"])["worst_usd"]
     a = Title(tmp_path, "garden-a")
     b = Title(tmp_path, "garden-b")
-    for t in (a, b):
+    rates = {**RATES, "modal_month_cap_usd": round(worst * 1.5, 4), "modal_title_cap_usd": round(worst * 1.2, 4)}
+    a.rates.write_text(json.dumps(rates))
+    for t in (a, b):   # orchestrate builds each title's job itself, with its own <slug>-<kind>-<scene> id (I1)
         sid = t.sids[0]
         for f in (t.voice, t.timing, t.paper_edit, t.approve):
             f(sid)
         (t.root / "specs").mkdir(exist_ok=True)
-        (t.root / "specs" / f"{sid}.stills.json").write_text(json.dumps({"scene": sid, "items": [
-            {"key": f"{sid}-1", "prompt": "a quiet room with a lamp", "seed": 1, "candidates": 2}]}))
-        code, out = run("job", "stills", "--root", t.root, "--film", 1, "--rates", t.rates, "--spec",
-                        t.root / "specs" / f"{sid}.stills.json", "--job-id", f"stills-{t.slug}-{sid}")
-        assert code == 0, out
-    job = cli._jobs(a.rec())[0]
-    worst = cli.modal_run.plan(job["notebook"], job["inputs_zip"])["worst_usd"]
-    rates = {**RATES, "modal_month_cap_usd": round(worst * 1.5, 4), "modal_title_cap_usd": round(worst * 1.2, 4)}
-    a.rates.write_text(json.dumps(rates))
+        (t.root / "specs" / f"{sid}.stills.json").write_text(spec(sid))
     results = {}
 
     def go(t):
@@ -573,21 +578,24 @@ def test_two_titles_share_ledger_under_cap(tmp_path):
     rows = [r for rec in led if "modal_spend" in rec for r in rec["rows"]]
     assert len(rows) == 1 and rows[0]["status"] == "pending"
     assert sum(r["usd"] for r in rows) <= rates["modal_month_cap_usd"]
+    job = next(j for t in (a, b) for j in cli._jobs(t.rec()) if j["job_id"] == rows[0]["job_id"])
     assert rows[0]["usd"] == pytest.approx(orchestrate.forecast_usd(job, rates))   # the route's forecast is the
     # worst case modal-request reserves (modal_run.plan of the built job)
     requested = sorted(p.stem for p in modal_requests.requests_dir(a.root).glob("*.json"))
     assert len(requested) == 1
-    loser = b if rows[0]["job_id"] == f"stills-{a.slug}-{a.sids[0]}" else a
+    built = sorted(j["job_id"] for t in (a, b) for j in cli._jobs(t.rec()))
+    assert built == ["garden-a-stills-f01s001", "garden-b-stills-f01s001"]   # no collision across titles
+    loser = b if rows[0]["job_id"] == f"{a.slug}-stills-{a.sids[0]}" else a
     summary = (loser.root / "orchestrate" / f"summary-{DAY}.md").read_text()
     owner = summary.split("## Caps")[0]
-    assert f"cap {loser.sids[0]} stills-{loser.slug}-{loser.sids[0]}" in owner, summary
+    assert f"cap {loser.sids[0]} {loser.slug}-stills-{loser.sids[0]}" in owner, summary
 
 
 # ------------------------------------------------------------------------------- parallel, locks, journal, outputs
 def test_parallel_limit(title):
     jobs = _pending_title(title)    # five pending jobs: one per scene, and three more of scene 1
     for k in range(3):
-        jobs.append(title.job("stills", title.sids[0], job_id=f"stills-{title.sids[0]}-x{k}"))
+        jobs.append(title.job("stills", title.sids[0], job_id=f"{title.slug}-stills-{title.sids[0]}-x{k}"))
     live, peak = [0], [0]
     lock = threading.Lock()
 
@@ -613,7 +621,7 @@ def test_parallel_limit(title):
 def test_parallel_limit_counts_open_requests(title):
     """At most N Modal jobs in flight: a request already open counts against N."""
     jobs = _pending_title(title)
-    jobs.append(title.job("stills", title.sids[0], job_id=f"stills-{title.sids[0]}-x1"))
+    jobs.append(title.job("stills", title.sids[0], job_id=f"{title.slug}-stills-{title.sids[0]}-x1"))
 
     def effect(argv):   # what modal-request leaves: an open request file
         if argv[0] == "modal-request":
@@ -642,16 +650,89 @@ def test_interrupted_step_is_rerun_once_with_same_argv(title):
             str(title.rates.resolve())]
     title.rec().event("orchestrate", "step_started", {"run_id": "dead", "scene": title.sids[0], "state": "stills_run",
                                                       "argv": argv})
+    runner = FakeRunner(effect=_writes_request(title))
+    with mock.patch.object(orchestrate, "choose_route", return_value=("modal", "test")):
+        orchestrate.run(title.root, title.config(modal=True), 2, runner=runner, now=lambda: NOW)
+    assert runner.calls == [argv]
+    started = [e["detail"] for e in title.rec().data["events"] if e["result"] == "step_started"]
+    assert started[-1]["rerun_of"] == "dead"
+    runner2 = FakeRunner()
+    with mock.patch.object(orchestrate, "choose_route", return_value=("modal", "test")):
+        orchestrate.run(title.root, title.config(modal=True), 2, runner=runner2, now=lambda: NOW)
+    assert runner2.calls == []                       # the request is open now: nothing to rerun
+
+
+def _writes_request(title):
+    def effect(argv):   # what modal-request leaves: an open request file
+        if argv[0] == "modal-request":
+            modal_requests.write_request(modal_requests.request_path(title.root, argv[1]), {
+                "schema": modal_requests.SCHEMA, "job_id": argv[1], "status": "requested",
+                "title_root": f"production/audiovisual/{title.slug}"})
+    return effect
+
+
+def _crash(title, argv, run_id, scene=None, state="x"):
+    title.rec().event("orchestrate", "step_started", {"run_id": run_id, "scene": scene or title.sids[0],
+                                                      "state": state, "argv": argv,
+                                                      **({"rerun_of": "dead"} if run_id != "dead" else {})})
+
+
+def test_interrupted_rerun_that_crashes_again_is_an_error_for_the_owner(title):
+    """I2: rerun at most once in total, keyed on the step (scene + argv): a crashed rerun is never run a third time."""
+    jobs = _pending_title(title, 1)
+    argv = ["modal-request", jobs[0], "--root", str(title.root), "--colab-units", "0", "--rates",
+            str(title.rates.resolve())]
+    _crash(title, argv, "dead", state="stills_run")
+    _crash(title, argv, "rerun-1", state="stills_run")     # its rerun was interrupted too
     runner = FakeRunner()
-    with mock.patch.object(orchestrate, "choose_route", return_value=("colab", "test")):
-        orchestrate.run(title.root, title.config(), 2, runner=runner, now=lambda: NOW)
-    assert runner.calls[0] == argv
-    assert runner.calls.count(argv) == 1
-    assert not [a for a in runner.calls if a[0] == "job"]
-    runner2 = FakeRunner()                          # rerun once only: the next run does not rerun it again
-    with mock.patch.object(orchestrate, "choose_route", return_value=("colab", "test")):
-        orchestrate.run(title.root, title.config(), 2, runner=runner2, now=lambda: NOW)
-    assert argv not in runner2.calls
+    with mock.patch.object(orchestrate, "choose_route", return_value=("modal", "test")):
+        res = orchestrate.run(title.root, title.config(modal=True), 2, runner=runner, now=lambda: NOW)
+    assert runner.calls == []
+    st = next(s for s in res["waiting"] if s["scene"] == title.sids[0])
+    assert (st["state"], st["waiting_on"]) == ("error", "owner") and "interrupted twice" in st["text"]
+
+
+def test_interrupted_step_is_revalidated_against_the_current_scan(title):
+    """I2: a crashed step is rerun only when the scan still yields it: a cap hold, an owner gate or a changed state
+    drops it."""
+    sid = title.sids[0]
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(sid)
+    (title.root / "specs").mkdir(exist_ok=True)
+    (title.root / "specs" / f"{sid}.stills.json").write_text("{}")
+    job = ["job", "stills", "--root", str(title.root), "--film", "1", "--rates", str(title.rates.resolve()),
+           "--spec", str(title.root / "specs" / f"{sid}.stills.json"), "--job-id", f"the-garden-stills-{sid}"]
+    title.rec().event("orchestrate", "step_finished", {"run_id": "old", "scene": sid, "state": "stills_build",
+                                                       "argv": job, "exit": 3, "month": MONTH})   # a cap hold
+    _crash(title, job, "dead", state="stills_build")
+    runner = FakeRunner()
+    orchestrate.run(title.root, title.config(), 2, runner=runner, now=lambda: NOW)
+    assert job not in runner.calls
+    # a film over a scene the owner reviewed is never rerun
+    s2 = title.sids[1]
+    title.to_owner_review(s2)
+    assert run("review", "--root", title.root, "--film", 1, "--scene", s2, "--verdict", "accept", "--by", "owner",
+               "--notes", "fine")[0] == 0
+    cfg = title.config()
+    film = ["film", "--root", str(title.root), "--film", "1", "--scene", s2, "--shots", "--logo", cfg["logo"],
+            "--end-card", cfg["end_card"], "--title", "The Garden", "--author", "An Author"]
+    _crash(title, film, "dead2", scene=s2, state="scene_film")
+    runner = FakeRunner()
+    orchestrate.run(title.root, cfg, 2, runner=runner, now=lambda: NOW)
+    assert not [a for a in runner.calls if a[0] == "film"]
+
+
+def test_rerun_respects_the_parallel_limit(title):
+    """I2: interrupted modal-requests go through the same slot accounting as any other."""
+    jobs = _pending_title(title)
+    jobs.append(title.job("stills", title.sids[0], job_id=f"{title.slug}-stills-{title.sids[0]}-x1"))
+    for j in jobs:
+        _crash(title, ["modal-request", j, "--root", str(title.root), "--colab-units", "0", "--rates",
+                       str(title.rates.resolve())], "dead-" + j, state="stills_run")
+    runner = FakeRunner(effect=_writes_request(title))
+    with mock.patch.object(orchestrate, "choose_route", return_value=("modal", "test")):
+        orchestrate.run(title.root, title.config(modal=True), 2, runner=runner, now=lambda: NOW)
+    assert len(runner.calls) == 2
 
 
 def test_journal_events(title):
@@ -672,7 +753,7 @@ def test_journal_events(title):
 
 
 def test_colab_batch_prompt_one_file_per_day(tmp_path):
-    a, b = Title(tmp_path, "garden-a", slug_ids=True), Title(tmp_path, "garden-b", slug_ids=True)
+    a, b = Title(tmp_path, "garden-a"), Title(tmp_path, "garden-b")
     ja, jb = _pending_title(a, 1), _pending_title(b, 1)
     exchange = a.root / "jobs" / ja[0] / "exchange.json"
     exchange.write_text(json.dumps({"put": "https://r2.example/x?X-Amz-Signature=abc&Signature=def"}))
@@ -680,16 +761,17 @@ def test_colab_batch_prompt_one_file_per_day(tmp_path):
         orchestrate.run(t.root, t.config(), 2, runner=FakeRunner(), now=lambda: NOW)
     prompt = a.av / "codex-prompts" / f"owner-colab-batch-{DAY}.md"
     text = prompt.read_text()
-    assert text.count("## garden-a") == 1 and text.count("## garden-b") == 1
+    heads = lambda t: [ln for ln in t.splitlines() if ln.startswith("## ")]
+    assert heads(text) == ["## garden-a", "## garden-b"]
     assert ja[0] in text and jb[0] in text and "RUN = True" in text
     assert "X-Amz-" not in text and "Signature=" not in text and "exchange.json\" contents" not in text
     assert "r2.example" not in text
     assert set(re.findall(r"https://[^/\s)`]+", text)) <= {"https://colab.research.google.com"}
     assert "A100" in text or "L4" in text
-    b_section = text.split("## garden-b")[1]
+    b_section = text.split("\n## garden-b\n")[1]
     orchestrate.run(a.root, a.config(), 2, runner=FakeRunner(), now=lambda: NOW)   # a rerun replaces only a's
     again = prompt.read_text()
-    assert again.count("## garden-a") == 1 and again.split("## garden-b")[1] == b_section
+    assert heads(again) == ["## garden-a", "## garden-b"] and again.split("\n## garden-b\n")[1] == b_section
     ev = [e for e in a.rec().data["events"] if e["result"] == "colab_queued"]
     assert [e["detail"]["job_id"] for e in ev] == ja       # queued once; a Colab job never moves to Modal after
     with mock.patch.object(orchestrate, "choose_route", return_value=("modal", "test")):
@@ -737,3 +819,80 @@ def test_modal_needs_a_workflow_title_root(title, tmp_path):
         steps = orchestrate.scan(title.root, title.config(modal=True), now=NOW)
     step = next(s for s in steps if s.scene == title.sids[0])
     assert (step.route, step.why) == ("colab", orchestrate.NOT_CONFIGURED)
+
+
+def test_a_colab_job_is_in_one_batch_prompt_only_across_days(title):
+    """C1: two days of runs: the job is in the first day's prompt only; the second day's summary points at it."""
+    jobs = _pending_title(title, 1)
+    orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: NOW)
+    day1 = title.av / "codex-prompts" / f"owner-colab-batch-{DAY}.md"
+    assert jobs[0] in day1.read_text()
+    later = datetime(2026, 11, 30, 9, 0, tzinfo=timezone.utc)
+    res = orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: later)
+    day2 = title.av / "codex-prompts" / "owner-colab-batch-2026-11-30.md"
+    assert not day2.is_file() or jobs[0] not in day2.read_text()
+    assert jobs[0] in day1.read_text()                              # yesterday's prompt keeps it
+    summary = Path(res["summary"]).read_text()
+    assert f"waiting for the Codex run in production/audiovisual/codex-prompts/owner-colab-batch-{DAY}.md" in summary
+    step = next(s for s in res["steps"] if s.job_id == jobs[0])
+    assert "waiting for the Codex run in" in step.text
+    ev = [e["detail"] for e in title.rec().data["events"] if e["result"] == "colab_queued"]
+    assert [(d["job_id"], d["day"]) for d in ev] == [(jobs[0], DAY)]
+    assert ev[0]["prompt"] == f"production/audiovisual/codex-prompts/owner-colab-batch-{DAY}.md"
+
+
+def test_colab_queued_is_journalled_before_the_prompt(title):
+    """I3: a crash between the journal and the prompt leaves the job Colab-only; the next run writes the prompt."""
+    jobs = _pending_title(title, 1)
+    with mock.patch.object(orchestrate, "write_colab_prompt", side_effect=OSError("disk full")):
+        with pytest.raises(OSError):
+            orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: NOW)
+    assert [e["detail"]["job_id"] for e in title.rec().data["events"] if e["result"] == "colab_queued"] == jobs
+    runner = FakeRunner()
+    with mock.patch.object(orchestrate, "choose_route", return_value=("modal", "test")):
+        orchestrate.run(title.root, title.config(modal=True), 2, runner=runner, now=lambda: NOW)
+    assert not [a for a in runner.calls if a[0] == "modal-request"]
+    assert jobs[0] in (title.av / "codex-prompts" / f"owner-colab-batch-{DAY}.md").read_text()
+
+
+def test_summary_says_what_to_copy_to_drive(title):
+    """I4: the operator line names the notebook, the inputs.zip and the Drive folder of each queued job."""
+    jobs = _pending_title(title, 1)
+    res = orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: NOW)
+    text = Path(res["summary"]).read_text()
+    op = text.split("## Waiting on the operator")[1].split("## Caps")[0]
+    assert f"jobs/{jobs[0]}/stills.ipynb" in op and f"jobs/{jobs[0]}/inputs.zip" in op
+    assert f"earnalism-audiovisual/{title.slug}/{jobs[0]}/" in op
+    prompt = (title.av / "codex-prompts" / f"owner-colab-batch-{DAY}.md").read_text()
+    assert "stop and report" in prompt
+
+
+def test_slug_ids_keep_the_fix_rule_and_the_rerun_guard(title):
+    """I1: <slug>-<kind>-<scene> is a first attempt ("-r1 means a fix"), and the re-run guard refuses it once used."""
+    jid = orchestrate._job_id(title.slug, "film_clips", "f01s001")
+    assert jid == "the-garden-film-clips-f01s001" and modal_requests.valid_job_id(jid)
+    assert budget.fix_lineage(jid) is None
+    cli._require_fix_base(title.rec(), budget.Ledger(title.ledger), jid)    # no earlier attempt is needed
+    with pytest.raises(cli.Stop):
+        cli._require_fix_base(title.rec(), budget.Ledger(title.ledger), jid + "-r1")   # a fix needs its base
+    sid = title.sids[0]
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(sid)
+    (title.root / "specs").mkdir(exist_ok=True)
+    (title.root / "specs" / f"{sid}.stills.json").write_text("{}")
+    job = title.stills(sid, imported=False)
+    title.imported(job)
+    with pytest.raises(cli.Stop):
+        cli._refuse_done(title.rec(), budget.Ledger(title.ledger), job, "stills")
+
+
+def test_cap_hold_in_a_later_run_still_exits_3(title):
+    """Minor: a run that only shows a held cap still reports cap (exit 3)."""
+    sid = title.sids[0]
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(sid)
+    (title.root / "specs").mkdir(exist_ok=True)
+    (title.root / "specs" / f"{sid}.stills.json").write_text("{}")
+    orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(codes={"job": 3}), now=lambda: NOW)
+    res = orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: NOW)
+    assert res["cap"] is True

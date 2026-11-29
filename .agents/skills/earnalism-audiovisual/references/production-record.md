@@ -97,9 +97,10 @@ and the scene filmed again. A scene film's artifact carries the `mix_sha256` it 
 
 `orchestrate --run` journals what it ran: `orchestrate/run_started` {run_id, parallel, config_sha256},
 `orchestrate/step_started` {run_id, scene, state, argv[, rerun_of]}, `orchestrate/step_finished` {run_id, scene,
-state, argv, exit, month}, `orchestrate/colab_queued` {run_id, job_id, day, prompt} (the job is in the owner's Colab
-batch prompt and never moves to Modal after it) and `orchestrate/run_finished` {run_id, ran, cap}. A `step_started`
-without its `step_finished` is rerun once, with the same argv, by the next run (`rerun_of` names the run it repeats);
+state, argv, exit, month}, `orchestrate/colab_queued` {run_id, job_id, day, prompt} (journalled before the prompt is
+written; the job is in that one Colab batch prompt only and never moves to Modal after it) and `orchestrate/run_finished` {run_id, ran, cap}. A step (its scene
+and argv) whose `step_started` has no `step_finished` is rerun at most once in total, by a later run whose scan still
+yields that step (`rerun_of` names the run it repeats); interrupted again, it becomes an `error` for the owner;
 a `job` build that exited 3 is held for the owner for the rest of that UTC month. Nothing else is stored: every
 scene's state is derived again from the record, the ledger and the files.
 

@@ -11,7 +11,10 @@ cannot go to Modal (not configured, a kind Modal does not run, a cap, an unreada
 Codex prompt for the owner's Colab batch, shared by every title. A job once queued for Colab never moves to Modal.
 
 Resumable: the record events orchestrate/run_started, step_started, step_finished and run_finished are a journal of
-what ran; a step_started without its step_finished (a crash) is rerun once with the same argv on the next run.
+what ran. A step (its scene and argv) whose step_started has no step_finished (a crash) is rerun at most once in
+total, and only when the next run's scan still yields that exact step (caps, cap holds, the parallel limit and the
+owner's gates apply as to any step); a step interrupted twice becomes an `error` for the owner. A Colab job is put
+in exactly one dated batch prompt (journalled `colab_queued` first, then the prompt is written from the journal).
 One orchestrator per title root (<root>/.orchestrate.lock, flock); titles share the pinned ledger through its lock.
 """
 import fcntl
@@ -67,6 +70,7 @@ class Step:
     route: str | None = None        # "modal" or "colab" for a built job waiting on compute
     why: str = ""                   # the route's reason
     paths: list = field(default_factory=list)   # what the owner looks at (contact sheets, the scene film)
+    sent_in: str | None = None      # a Colab job: the one batch prompt that carries it (repo-relative)
 
 
 # ------------------------------------------------------------------------------------------------ the runner
@@ -186,21 +190,26 @@ def _journal(rec) -> list:
     return [e for e in rec.data["events"] if e["stage"] == "orchestrate"]
 
 
-def _interrupted(rec) -> list:
-    """[(detail)] of each step_started that has no step_finished in its run and was never rerun."""
-    ev = _journal(rec)
-    finished = {(e["detail"].get("run_id"), json.dumps(e["detail"].get("argv"))) for e in ev
-                if e["result"] == "step_finished"}
-    rerun = {(e["detail"].get("rerun_of"), json.dumps(e["detail"].get("argv"))) for e in ev
-             if e["result"] == "step_started" and e["detail"].get("rerun_of")}
-    out, seen = [], set()
+def _step_key(scene, argv) -> str:
+    """A step's identity: its scene and its exact argv."""
+    return json.dumps([scene, [str(a) for a in argv or []]])
+
+
+def _open_steps(rec, exclude_run=None) -> dict:
+    """{step key: [step_started details]} of the starts with no step_finished in their run that came after the last
+    step_finished of the same step (any run): a step interrupted once has one, interrupted again (its rerun too)
+    two or more."""
+    ev = [e for e in _journal(rec) if e["detail"].get("run_id") != exclude_run]
+    finished = {(e["detail"].get("run_id"), _step_key(e["detail"].get("scene"), e["detail"].get("argv")))
+                for e in ev if e["result"] == "step_finished"}
+    out = {}
     for e in ev:
-        if e["result"] != "step_started":
-            continue
-        key = (e["detail"].get("run_id"), json.dumps(e["detail"].get("argv")))
-        if key not in finished and key not in rerun and key not in seen:
-            seen.add(key)
-            out.append(e["detail"])
+        d = e["detail"]
+        key = _step_key(d.get("scene"), d.get("argv"))
+        if e["result"] == "step_finished":
+            out.pop(key, None)      # finished: anything open before it is settled
+        elif e["result"] == "step_started" and (d.get("run_id"), key) not in finished:
+            out.setdefault(key, []).append({**d, "at": e.get("at")})
     return out
 
 
@@ -211,8 +220,13 @@ def _held_caps(rec, month) -> set:
             and (e["detail"].get("argv") or [None])[0] == "job" and e["detail"].get("month") == month}
 
 
-def _colab_queued(rec) -> set:
-    return {e["detail"]["job_id"] for e in _journal(rec) if e["result"] == "colab_queued"}
+def _colab_queued(rec) -> dict:
+    """{job_id: the colab_queued detail (day, prompt)}: the one batch prompt each Colab job was put in."""
+    out = {}
+    for e in _journal(rec):
+        if e["result"] == "colab_queued":
+            out.setdefault(e["detail"]["job_id"], e["detail"])
+    return out
 
 
 class _Journal:
@@ -240,9 +254,10 @@ class _Journal:
 
 
 # ------------------------------------------------------------------------------------------------ scan
-def _job_id(kind, sid) -> str:
-    """The first attempt's bare id: <kind>-<scene> (film_clips -> film-clips-, as job ids allow no underscore)."""
-    return f"{kind.replace('_', '-')}-{sid}"
+def _job_id(slug, kind, sid) -> str:
+    """The first attempt's id, <slug>-<kind>-<scene> (controller ruling: job ids are unique across the shared ledger,
+    and every title's scenes start at f01s001); film_clips -> film-clips, as job ids allow no underscore."""
+    return f"{slug}-{kind.replace('_', '-')}-{sid}"
 
 
 def _id_used(rec, ledger, job_id) -> bool:
@@ -342,6 +357,20 @@ def _workflow_root(root) -> bool:
     return bool(modal_requests.TITLE_ROOT_RE.fullmatch(rel))
 
 
+def _drive_folder(manifest) -> str:
+    return str((manifest or {}).get("drive_dir") or "").replace("/content/drive/MyDrive/", "")
+
+
+def _drive_copy(root, job) -> str:
+    """What the operator copies to Drive before the Codex run: the notebook, its inputs.zip, and the folder."""
+    try:
+        m = cli._json(job["manifest"])
+    except (OSError, ValueError):
+        m = {}
+    return (f"copy {_rel(root, job['notebook'])} and {_rel(root, job['inputs_zip'])} to Drive "
+            f"{_drive_folder(m)}/ before the Codex run")
+
+
 def _run_steps(rec, root, config, i, t, sid, state, text, ledger, rates, month) -> list:
     kind = RUN[state]
     env = {**config, "modal": config.get("modal") is True and _workflow_root(root)}
@@ -365,9 +394,11 @@ def _run_steps(rec, root, config, i, t, sid, state, text, ledger, rates, month) 
                 or ledger.is_modal_job(jid):
             out.append(Step(sid, state, OPERATOR, cli._colab_action(rec, j), None, jid))
         elif jid in queued:
-            out.append(Step(sid, state, OWNER, f"{jid} is in the owner's Colab batch prompt; then the operator imports "
-                            f"it with the CU Colab showed ({cli.PROG} import {jid} --root {root} --from <folder> "
-                            "--units <CU>)", None, jid, "colab"))
+            sent = queued[jid].get("prompt") or "the batch prompt"
+            out.append(Step(sid, state, OWNER, f"{jid}: waiting for the Codex run in {sent} (never put in another "
+                            f"prompt). {_drive_copy(root, j)}; afterwards the operator imports it with the CU Colab "
+                            f"showed ({cli.PROG} import {jid} --root {root} --from <folder> --units <CU>)", None, jid,
+                            "colab", paths=[sent], sent_in=sent))
         else:
             route, why = choose_route(kind, {**j, "title": rec.data["title_slug"],
                                                          "edition_id": rec.data["source"].get("edition_id")},
@@ -396,7 +427,7 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held) -> li
     if state in BUILD:
         kind = BUILD[state]
         spec = Path(root) / "specs" / f"{sid}.{kind}.json"
-        jid = _job_id(kind, sid)
+        jid = _job_id(rec.data["title_slug"], kind, sid)
         if not spec.is_file():
             return [Step(sid, state, OPERATOR, f"Write specs/{sid}.{kind}.json (the operator's creative input). {text}",
                          None, None)]
@@ -486,16 +517,19 @@ def _job_section(j: dict) -> str:
     gpu = (j.get("gpu") or {})
     runtime = ("**A100 GPU** if it is offered, otherwise **L4 GPU**" if gpu.get("preferred") == "a100"
                and gpu.get("fallback") == "l4" else "**A100 GPU**" if gpu.get("preferred") == "a100" else "**L4 GPU**")
-    folder = str(j.get("drive_dir") or "").replace("/content/drive/MyDrive/", "")
+    folder = _drive_folder(j)
+    stop = (f"the notebook stops itself after {int(j['deadline_seconds'])} s" if j.get("deadline_seconds")
+            else "the notebook stops itself at its own hard stop")
     return f"""### {j['job_id']} ({j['kind']})
 
-1. Open https://colab.research.google.com and open `{j['notebook']}` from Drive folder `{folder}/` (the operator put the
-   notebook and its `inputs.zip` there). Do not touch `exchange.json` if that folder has one.
+1. Open https://colab.research.google.com and open `{j['notebook']}` from Drive folder `{folder}/` (the operator
+   copies the notebook and its `inputs.zip` there first; if the folder lacks either, stop and report). Do not touch
+   `exchange.json` if that folder has one.
 2. Go to Runtime → Change runtime type. Pick {runtime}. Save.
 3. Note the compute-units balance (Runtime → View resources).
 4. In the first cell, change `RUN = False` to `RUN = True`. Change nothing else.
 5. Run all once, and allow the Drive mount for the owner's account if asked.
-6. Wait for the last cell (the notebook stops itself after {j.get('deadline_seconds', '?')} s). If a cell stops on
+6. Wait for the last cell ({stop}). If a cell stops on
    purpose, copy its message exactly. If a cell errors, copy the last 30 lines of its output.
 7. Go to Runtime → Disconnect and delete runtime. Note the balance again.
 """
@@ -599,10 +633,15 @@ def write_summary(root, steps, caps, day, colab_prompt=None, requests=()) -> Pat
 
     owner_lines = [item(s) for s in owner if s.route != "colab"]
     colab = [s for s in owner if s.route == "colab"]
-    if colab:
-        owner_lines.append((f"- Colab batch prompt {colab_prompt}: " if colab_prompt else
-                            "- Colab batch (the next orchestrate --run writes its prompt): ")
-                           + ", ".join(s.job_id for s in colab))
+    by_prompt = {}
+    for s in colab:
+        by_prompt.setdefault(s.sent_in, []).append(s.job_id)
+    for sent, ids in by_prompt.items():
+        owner_lines.append((f"- waiting for the Codex run in {sent}: " if sent else
+                            "- Colab batch (the next orchestrate --run puts these in its prompt): ") + ", ".join(ids))
+    jobs = {j["job_id"]: j for j in cli._jobs(rec)}
+    copy_lines = [f"- {s.scene} {s.job_id}: {_drive_copy(root, jobs[s.job_id])} in {s.sent_in}"
+                  for s in colab if s.sent_in and s.job_id in jobs]
     if requests:
         owner_lines.append("- Modal request files written; commit and push these on the integration line to run "
                            "them: " + ", ".join(_rel(_repo(root), p) for p in requests))
@@ -611,7 +650,8 @@ def write_summary(root, steps, caps, day, colab_prompt=None, requests=()) -> Pat
     head = [f"# {rec.data['title_slug']}: orchestrate summary {day}", ""]
     tail = ["", "## Caps"] + [f"- {c}" for c in caps]
     budget_left = SUMMARY_MAX_LINES - len(head) - len(tail) - 6
-    sections = [("## Waiting on the owner", owner_lines + hold_lines), ("## Waiting on the operator", op_lines)]
+    sections = [("## Waiting on the owner", owner_lines + hold_lines), ("## Waiting on the operator",
+                                                                         copy_lines + op_lines)]
     body = []
     for title, lines in sections:
         keep = lines if len(lines) <= max(budget_left // 2, 1) else \
@@ -683,24 +723,34 @@ def run(root, config, parallel, runner=subprocess_runner, now=utcnow) -> dict:
         month, day = t0.strftime("%Y-%m"), t0.strftime("%Y-%m-%d")
         journal = _Journal(root, uuid.uuid4().hex[:12], month)
         journal.event("run_started", {"parallel": parallel, "config_sha256": config.get("_sha256")})
-        ran, done, notes, cap = [], set(), {}, False
-        for d in _interrupted(Record.load(root)):   # a crash left this step open: rerun it once, same argv
-            try:
-                check_argv(d["argv"])
-            except ValueError:
-                continue
-            code, out = journal.step(d.get("scene"), d.get("state"), d["argv"], runner, rerun_of=d.get("run_id"))
-            ran.append(d["argv"])
-            done.add(json.dumps(d["argv"]))
-            cap |= code == 3
+        ran, done, notes, cap, errors, rerun_of = [], set(), {}, False, {}, {}
         for _ in range(MAX_ROUNDS):
             steps = scan(root, config, now=t0)
+            rec = Record.load(root)
+            opened = _open_steps(rec, exclude_run=journal.run_id)
             todo, seen = [], set()
             for s in steps:
                 key = json.dumps(s.argv) if s.argv else None
-                if key and key not in done and key not in seen:
-                    seen.add(key)
-                    todo.append(s)
+                if not key or key in done or key in seen:
+                    continue
+                starts = opened.get(_step_key(s.scene, s.argv), [])
+                why = None
+                if len(starts) >= 2:   # its rerun was interrupted too: never a third time
+                    why = (f"{s.argv[0]} was interrupted twice (runs {', '.join(d.get('run_id') for d in starts)}); "
+                           "the owner decides; orchestrate does not run it again")
+                elif starts and s.argv[0] == "film" and any(
+                        e["stage"] == "review" and e["detail"].get("scene") == s.scene
+                        and str(e.get("at", "")) > str(starts[-1].get("at") or "") for e in rec.data["events"]):
+                    why = ("film was interrupted and the owner has reviewed the scene since; the owner decides; "
+                           "orchestrate does not film it again")
+                if why:
+                    errors[key] = why
+                    done.add(key)
+                    continue
+                if starts:   # interrupted once, and still the scene's step now: rerun once, same argv
+                    rerun_of[key] = starts[-1].get("run_id")
+                seen.add(key)
+                todo.append(s)
             modal = [s for s in todo if s.argv[0] == "modal-request"]
             local = [s for s in todo if s.argv[0] != "modal-request"]
             slots = max(parallel - len(_open_requests(root)), 0)
@@ -711,7 +761,8 @@ def run(root, config, parallel, runner=subprocess_runner, now=utcnow) -> dict:
                 break
             if batch:
                 with ThreadPoolExecutor(max_workers=parallel) as pool:
-                    results = list(pool.map(lambda s: journal.step(s.scene, s.state, s.argv, runner), batch))
+                    results = list(pool.map(lambda s: journal.step(s.scene, s.state, s.argv, runner,
+                                                                   rerun_of=rerun_of.get(json.dumps(s.argv))), batch))
                 for s, (code, out) in zip(batch, results):
                     done.add(json.dumps(s.argv))
                     ran.append(s.argv)
@@ -722,14 +773,17 @@ def run(root, config, parallel, runner=subprocess_runner, now=utcnow) -> dict:
                     continue   # rescan: a filed request changes the in-flight count
             if local:
                 s = local[0]
-                code, out = journal.step(s.scene, s.state, s.argv, runner)
+                code, out = journal.step(s.scene, s.state, s.argv, runner, rerun_of=rerun_of.get(json.dumps(s.argv)))
                 done.add(json.dumps(s.argv))
                 ran.append(s.argv)
                 cap |= code == 3
                 if code:
                     notes[json.dumps(s.argv)] = (code, out)
         steps = scan(root, config, now=t0)
-        for s in steps:   # what this run learned: a cap, a failed step, a step that waits for a slot
+        for s in steps:   # what this run learned: a cap, a failed step, a step that waits for a slot, an error
+            if s.argv and json.dumps(s.argv) in errors:
+                s.state, s.waiting_on, s.text = "error", OWNER, errors[json.dumps(s.argv)]
+                continue
             if not s.argv or json.dumps(s.argv) not in notes:
                 continue
             code, out = notes[json.dumps(s.argv)]
@@ -744,18 +798,22 @@ def run(root, config, parallel, runner=subprocess_runner, now=utcnow) -> dict:
                 s.waiting_on, s.text = COMPUTE, out
             else:
                 s.waiting_on, s.text = OPERATOR, f"{s.argv[0]} exited {code}: {last}"
+        cap |= any(s.state == "cap" for s in steps)   # a hold shown this run is a cap too (exit 3)
         rec = Record.load(root)
-        colab = _colab_jobs(rec, steps)
         ledger_dir = _ledger(rec).path.parent
         prompt_file = ledger_dir / "codex-prompts" / f"owner-colab-batch-{day}.md"
-        prompt = write_colab_prompt(ledger_dir, rec.data["title_slug"], colab, day) if colab or prompt_file.is_file() \
-            else None
+        sent = _rel(_repo(root), prompt_file)
         queued = _colab_queued(rec)
-        for j in colab:
-            if j["job_id"] not in queued:
-                journal.event("colab_queued", {"job_id": j["job_id"], "day": day,
-                                               "prompt": _rel(_repo(root), prompt)
-                                               if prompt else None})
+        for s in steps:   # journal first (I3): a crash before the prompt is written leaves the job Colab-only
+            if s.route == "colab" and s.job_id and s.job_id not in queued:
+                journal.event("colab_queued", {"job_id": s.job_id, "day": day, "prompt": sent})
+                s.sent_in, s.paths = sent, [sent]
+                s.text = f"{s.job_id}: waiting for the Codex run in {sent} ({s.why})"
+        queued = _colab_queued(Record.load(root))
+        today = [s for s in steps if s.route == "colab" and (queued.get(s.job_id) or {}).get("day") == day]
+        colab = _colab_jobs(rec, today)   # only the jobs first queued today: a job is in one prompt only (C1)
+        prompt = write_colab_prompt(ledger_dir, rec.data["title_slug"], colab, day) \
+            if colab or prompt_file.is_file() else None
         requests = [p for p, req in _open_requests(root) if req["status"] == "requested"]
         summary = write_summary(root, steps, caps_lines(rec, config, month), day, prompt if colab else None, requests)
         journal.event("run_finished", {"ran": len(ran), "cap": cap})
