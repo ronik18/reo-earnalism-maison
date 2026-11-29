@@ -2120,28 +2120,12 @@
         "status": "ok"
       },
       {
-        "run_id": "narration-953c72e0-u1#1",
-        "job_id": "narration-953c72e0-u1",
-        "usd": 0.6013425,
-        "seconds": 0.0,
-        "at": "2026-11-29T06:15:24+00:00",
-        "status": "pending"
-      },
-      {
         "run_id": "narration-7e6b3c2c-c1of2#1",
         "job_id": "narration-7e6b3c2c-c1of2",
         "usd": 0.344212872682665,
         "seconds": 1240.4067484060001,
         "at": "2026-11-29T06:48:13+00:00",
         "status": "ok"
-      },
-      {
-        "run_id": "narration-953c72e0-u1#2",
-        "job_id": "narration-953c72e0-u1",
-        "usd": 0.6013425,
-        "seconds": 0.0,
-        "at": "2026-11-29T09:36:01+00:00",
-        "status": "pending"
       },
       {
         "run_id": "narration-f382d0a6-c1of2-u1#1",
@@ -2190,6 +2174,22 @@
         "seconds": 0.0,
         "at": "2026-11-29T09:41:22+00:00",
         "status": "pending"
+      },
+      {
+        "run_id": "narration-953c72e0-u1#1",
+        "job_id": "narration-953c72e0-u1",
+        "usd": 0.6013425,
+        "seconds": 0.0,
+        "at": "2026-11-29T06:15:24+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "narration-953c72e0-u1#2",
+        "job_id": "narration-953c72e0-u1",
+        "usd": 0.3984221739420075,
+        "seconds": 1435.7555817730001,
+        "at": "2026-11-29T09:36:01+00:00",
+        "status": "ok"
       }
     ]
   }
