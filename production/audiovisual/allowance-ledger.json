@@ -1200,14 +1200,16 @@
     "title": "shasti",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "7c832e44-2019-4415-9213-4170b41123a3",
     "root": "shasti",
     "reserved_units": 0.7845683333333333,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-28T13:34:08+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.195981,
+    "cu_equivalent": 1.96
   },
   {
     "job_id": "narration-23e7ceb3-u1",
