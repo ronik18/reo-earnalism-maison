@@ -1,12 +1,51 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 456696,
+      "path": "f01s027-007.wav",
+      "sha256": "053d9bc4ccd3ef0c802b1daa496ee8eae957943b037ce2d2ab2006635377b462"
+    },
+    {
+      "bytes": 4114,
+      "path": "inputs.zip",
+      "sha256": "47bd9205306992747477b612eef63f0ef0aa890e45d0752f8875fb4deba530cf"
+    },
+    {
+      "bytes": 926,
+      "path": "manifest.json",
+      "sha256": "d9cdc1dfdb33e52182db7083dfe3d4ebd24c7a0124afbd2c89b884475b32f26d"
+    },
+    {
+      "bytes": 248,
+      "path": "progress.jsonl",
+      "sha256": "481132213aed87e6db6fc8747013420b2d9abeecd1dd134b28da37f8bbde5515"
+    },
+    {
+      "bytes": 386,
+      "path": "sessions.jsonl",
+      "sha256": "aa5e567bb4dedac688e850a66b9ac3b4310d10c3276f7c053f30f499be7f525f"
+    }
+  ],
+  "finished_at": "2026-11-29T07:49:15+00:00",
   "gpu": "L4",
   "job_id": "narration-8ce6fba8-c1of2-u2",
+  "modal_contacted_at": "2026-11-29T07:38:41+00:00",
   "pending_run_id": "narration-8ce6fba8-c1of2-u2#1",
   "r2_prefix": "gpu-jobs/atithi/narration-8ce6fba8-c1of2-u2/run-1/",
   "requested_at": "2026-11-29T03:16:03+00:00",
+  "run": {
+    "error": null,
+    "run_id": "narration-8ce6fba8-c1of2-u2#1",
+    "seconds": 623.148551663,
+    "status": "ok",
+    "usd": 0.1729237230864825
+  },
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 623.148551663,
+  "status": "done",
   "title_root": "production/audiovisual/atithi",
+  "usd": 0.1729237230864825,
   "worst_case_usd": 0.580253
 }
