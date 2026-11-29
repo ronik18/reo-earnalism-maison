@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import catalogue, week
+from . import catalogue, leads, scorecard, week
 
 DEFAULT_CANDIDATES = "candidates-20261124.json"
 
@@ -44,6 +44,33 @@ def cmd_week(args) -> int:
     return 0
 
 
+def cmd_leads(args) -> int:
+    try:
+        res = leads.run(args.infile, args.out)
+    except ValueError as e:
+        print(f"refused: {e}", file=sys.stderr)
+        return 2
+    print(f"{res['count']} inquiries triaged -> {res['digest']} (nothing sent)")
+    return 0
+
+
+def cmd_scorecard(args) -> int:
+    try:
+        funnel = json.loads(Path(args.funnel).read_text(encoding="utf-8"))
+        native = Path(args.native).read_text(encoding="utf-8") if args.native else None
+        previous = json.loads(Path(args.previous).read_text(encoding="utf-8")) if args.previous else None
+        posted = [s for s in args.posted_sources.split(",") if s.strip()] if args.posted_sources else None
+        card = scorecard.build(funnel, native, previous, posted_sources=posted)
+    except json.JSONDecodeError as e:
+        print(f"refused: not JSON ({e.msg})", file=sys.stderr)
+        return 2
+    Path(args.out).write_text(scorecard.render(card), encoding="utf-8")
+    json_out = Path(args.out).with_suffix(".json")  # feed to a later run's --previous
+    json_out.write_text(json.dumps(card, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"scorecard written to {args.out} and {json_out}")
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="esm")
     sub = p.add_subparsers(dest="command", required=True)
@@ -64,6 +91,17 @@ def parser() -> argparse.ArgumentParser:
     w.add_argument("--no-cards", action="store_true")
     w.add_argument("--commit-ledger", action="store_true")
     w.set_defaults(fn=cmd_week)
+    l = sub.add_parser("leads")
+    l.add_argument("--in", dest="infile", required=True, help="JSON-lines inbox")
+    l.add_argument("--out", default=str(leads.repo_root() / ".local" / "leads"))
+    l.set_defaults(fn=cmd_leads)
+    sc = sub.add_parser("scorecard")
+    sc.add_argument("--funnel", required=True, help="funnel_report --json --by-campaign output")
+    sc.add_argument("--native", help="CSV platform,metric,value read by the owner")
+    sc.add_argument("--previous", help="previous scorecard as JSON (optional)")
+    sc.add_argument("--posted-sources", help="comma-separated platforms the owner posted on")
+    sc.add_argument("--out", required=True)
+    sc.set_defaults(fn=cmd_scorecard)
     return p
 
 

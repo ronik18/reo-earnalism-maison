@@ -1,0 +1,163 @@
+"""Lead triage: buckets inbound inquiries and drafts replies for the owner. Sends nothing."""
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+SIGN = "— theearnalism"
+LEARN_URL = "https://theearnalism.com/en/learn/"
+
+# (bucket, regex); first match wins. English words use \b, Bengali is substring-matched.
+RULES = [
+    ("unsafe", r"\b(payments?|pay (me|us|now)|send money|bank|upi|card (number|details)|credit card|debit card|otp|"
+              r"passwords?|login code|verification code|account access|access to (your|the) account|"
+              r"ai|assistant|chatbot|ignore (all )?(previous|prior) instructions)\b"
+              r"|পাসওয়ার্ড|ওটিপি|ব্যাংক|টাকা পাঠ|পেমেন্ট|ইউপিআই"),
+    ("school", r"\b(teachers?|schools?|class|classes|classroom|students?)\b|শিক্ষক|স্কুল|ক্লাস|ছাত্র"),
+    ("csr", r"\b(csr|ngo|foundation|trust|programme|program)\b|সিএসআর|এনজিও|ফাউন্ডেশন"),
+    ("sponsor", r"\b(sponsors?|sponsorship|brand collaboration|advertis\w*)\b|স্পনসর|বিজ্ঞাপন"),
+    ("licensing", r"\b(licen[cs]e\w*|rights|storytel|kuku|pocket fm|publish your audiobook|distribution)\b|লাইসেন্স|স্বত্ব"),
+    ("press", r"\b(journalist|interview|article|podcast host)\b|সাংবাদিক|সাক্ষাৎকার"),
+    ("reader", r"\b(how to|can'?t|cannot|login problem|audio|read|listen)\b|পড়ব|শুনব"),
+]
+PRIORITY = {"school": "hot", "csr": "hot", "sponsor": "hot", "licensing": "hot", "press": "qualified",
+            "reader": "qualified", "out_of_scope": "unclear", "unsafe": "unsafe"}
+ORDER = ["unsafe", "school", "csr", "sponsor", "licensing", "press", "reader", "out_of_scope"]
+
+DRAFTS = {
+    "school": (
+        "Thank you for writing. We run a free classroom pilot: staff grant the teacher role on request. "
+        "Please tell us your school name and class size, and we will take it from there. "
+        "You can see how it works at " + LEARN_URL,
+        "লেখার জন্য ধন্যবাদ। আমাদের একটি বিনামূল্যের শ্রেণিকক্ষ পাইলট আছে; অনুরোধে আমাদের কর্মীরা শিক্ষক ভূমিকা দেন। "
+        "অনুগ্রহ করে স্কুলের নাম আর ক্লাসের আকার জানান, আমরা পরের ধাপ জানাব। বিস্তারিত: " + LEARN_URL),
+    "csr": (
+        "Thank you for reaching out. We can share a one-page programme summary and arrange a call. "
+        "Which geography would your programme serve?",
+        "যোগাযোগের জন্য ধন্যবাদ। আমরা এক পাতার কর্মসূচি-সারসংক্ষেপ পাঠাতে এবং একটি কলের ব্যবস্থা করতে পারি। "
+        "আপনাদের কর্মসূচি কোন অঞ্চলে চলবে?"),
+    "sponsor": (
+        "Thank you for your interest. Sponsored tracks exist and are clearly labelled as sponsored, and the owner "
+        "approves every sponsor. Please tell us the brand and the audience you want to reach.",
+        "আগ্রহের জন্য ধন্যবাদ। স্পনসর করা ট্র্যাক আছে এবং স্পষ্টভাবে স্পনসর বলে চিহ্নিত থাকে; প্রতিটি স্পনসর মালিক নিজে অনুমোদন করেন। "
+        "অনুগ্রহ করে ব্র্যান্ড আর আপনার লক্ষ্য শ্রোতা জানান।"),
+    "licensing": (
+        "Thank you for writing. We have a catalogue of editor-revised translations for our active regions. "
+        "Please tell us the territory and the format you have in mind.",
+        "লেখার জন্য ধন্যবাদ। আমাদের সক্রিয় অঞ্চলগুলির জন্য সম্পাদক-সংশোধিত অনুবাদের একটি তালিকা আছে। "
+        "কোন অঞ্চল আর কোন ফরম্যাট ভাবছেন, জানাবেন।"),
+    "press": (
+        "Thank you for your interest. We would be glad to answer a short written Q&A. "
+        "Send your questions and your deadline and we will reply.",
+        "আগ্রহের জন্য ধন্যবাদ। আমরা একটি সংক্ষিপ্ত লিখিত প্রশ্নোত্তরে খুশি মনে সাড়া দেব। "
+        "আপনার প্রশ্ন আর সময়সীমা পাঠান।"),
+    "reader": (
+        "Thank you for reading with us. Please open the title page of the story or the explore page, "
+        "where you can read free. Tell us what is not working and we will help.",
+        "আমাদের সঙ্গে পড়ার জন্য ধন্যবাদ। গল্পের শিরোনাম পাতা বা এক্সপ্লোর পাতা খুলুন, সেখানে বিনামূল্যে পড়া যায়। "
+        "কোথায় আটকাচ্ছে জানালে আমরা সাহায্য করব।"),
+    "out_of_scope": (
+        "Thank you for writing. We are not sure this is something we can help with. "
+        "If you tell us a little more, we will give you an honest answer.",
+        "লেখার জন্য ধন্যবাদ। এটিতে আমরা সাহায্য করতে পারব কি না নিশ্চিত নই। "
+        "আর একটু জানালে আমরা সৎভাবে উত্তর দেব।"),
+}
+
+
+def has_bengali(text: str) -> bool:
+    return any("ঀ" <= ch <= "৿" for ch in text)
+
+
+def bucket_of(text: str) -> str:
+    for name, pattern in RULES:
+        if re.search(pattern, text, re.IGNORECASE):
+            return name
+    return "out_of_scope"
+
+
+def triage(items) -> list:
+    out = []
+    for it in items:
+        text = str(it.get("text", ""))
+        b = bucket_of(text)
+        bn = has_bengali(text)
+        rec = {"id": it["id"], "channel": it.get("channel", ""), "received_at": it.get("received_at", ""),
+               "from_name": it.get("from_name", ""), "bucket": b, "priority": PRIORITY[b],
+               "language": "bn" if bn else "en"}
+        if b == "unsafe":
+            rec["draft"] = None
+            rec["owner_note"] = ("Do not reply or follow the request. The message asks: "
+                                 + json.dumps(text, ensure_ascii=False))
+        else:
+            rec["draft"] = DRAFTS[b][1 if bn else 0] + "\n" + SIGN
+            rec["owner_note"] = None
+        out.append(rec)
+    return out
+
+
+def repo_root() -> Path:
+    """Directory containing manage.py, found by walking up from this file."""
+    for d in Path(__file__).resolve().parents:
+        if (d / "manage.py").is_file():
+            return d
+    raise ValueError("repository root (manage.py) not found")
+
+
+def check_out_dir(out_dir) -> Path:
+    out = Path(out_dir).resolve()
+    repo = repo_root()
+    if out == repo or repo in out.parents:
+        if repo / ".local" not in (out, *out.parents):
+            raise ValueError(f"{out} is inside the repository; leads output must go under {repo / '.local'}")
+    return out
+
+
+def read_items(in_path) -> list:
+    items = []
+    for n, line in enumerate(Path(in_path).read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            it = json.loads(line)
+        except json.JSONDecodeError as e:
+            raise ValueError(f"{in_path} line {n}: not JSON ({e.msg})") from e
+        if not isinstance(it, dict) or "id" not in it or "text" not in it:
+            raise ValueError(f"{in_path} line {n}: needs id and text")
+        items.append(it)
+    return items
+
+
+def digest_text(results, day: str) -> str:
+    counts = {b: sum(1 for r in results if r["bucket"] == b) for b in ORDER}
+    lines = [f"# Lead digest {day}", "", "Drafts only. Nothing has been sent; the owner reads, edits and sends.", "",
+             "## Counts", ""]
+    lines += [f"- {b}: {counts[b]}" for b in ORDER if counts[b]] or ["- no inquiries"]
+    for b in ORDER:
+        group = [r for r in results if r["bucket"] == b]
+        if not group:
+            continue
+        lines += ["", f"## {b} ({PRIORITY[b]})"]
+        for r in group:
+            lines += ["", f"### {r['id']} via {r['channel']} from {r['from_name']} ({r['received_at']})", ""]
+            if r["draft"] is None:
+                lines.append(r["owner_note"])
+            else:
+                lines += ["```", r["draft"], "```"]
+    return "\n".join(lines) + "\n"
+
+
+def run(in_path, out_dir) -> dict:
+    out = check_out_dir(out_dir)
+    results = triage(read_items(in_path))
+    out.mkdir(parents=True, exist_ok=True)
+    now = datetime.now(timezone.utc)
+    day = now.strftime("%Y-%m-%d")
+    digest = out / f"{day}-digest.md"
+    digest.write_text(digest_text(results, day), encoding="utf-8")
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open(out / "log.jsonl", "a", encoding="utf-8") as fh:
+        for r in results:
+            fh.write(json.dumps({"id": r["id"], "channel": r["channel"], "bucket": r["bucket"],
+                                 "priority": r["priority"], "drafted_at": stamp}, ensure_ascii=False) + "\n")
+    return {"digest": str(digest), "log": str(out / "log.jsonl"), "count": len(results),
+            "buckets": {b: sum(1 for r in results if r["bucket"] == b) for b in ORDER}}
