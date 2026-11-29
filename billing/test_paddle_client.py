@@ -235,7 +235,7 @@ class PaddleClientTests(SimpleTestCase):
 class PaddleFixtureInventoryTests(SimpleTestCase):
     """Synthetic fixtures (preflight F30): fictional ids in the provisional id shape; sandbox captures go elsewhere."""
     INVENTORY = {
-        'api-adjustment-us-refund-approved.json', 'api-portal-session.json', 'api-price-gb-month.json', 'api-price-us-month.json',
+        'api-adjustment-us-refund-approved.json', 'api-error-subscription-locked-renewal.json', 'api-portal-session.json', 'api-price-gb-month.json', 'api-price-us-month.json',
         'api-subscription-us-active.json', 'api-subscription-us-cancel-scheduled.json', 'api-transaction-us-completed.json',
         'event-adjustment-updated.json', 'event-subscription-canceled.json', 'event-transaction-completed.json',
         'event-unsupported-customer-updated.json',

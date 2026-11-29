@@ -104,6 +104,8 @@ Recurring callback HMAC input is **different**: `payment_id + "|" + stored_provi
 
 `POST /commerce/subscriptions/{id}/cancel` records cancellation intent with CAS and idempotency, sets cancel_at_period_end, and schedules provider `cancel_at_cycle_end=1`. Preserve paid-through access and show provider pending state during an outage; never silently drop the saved cancellation. `DELETE /commerce/mandates/{id}` requires fresh authentication and records revocation_pending until provider confirmation, which becomes cancelled. It stops future collection without erasing already-earned access. Existing cancellation/revocation endpoints work even when new recurring checkout is disabled. Pause/upgrade/proration are not initial API actions; provider paused state can still be represented honestly.
 
+Paddle (US/GB, spec 4.6): cancel queues `subscription.cancel` with `provider='paddle'`; the worker reads the subscription, POSTs `cancel` (`effective_from: next_billing_period`) at most once per decision, and Paddle's `subscription_locked_renewal` refusal inside the 30-minute renewal window leaves the job pending with `confirmation_not_before` 30 minutes later (F26). `POST /commerce/subscriptions/{id}/portal` (fresh session) returns `PortalSession` `{url, expires:'session'}`, `private, no-store`, never stored; `portal_unavailable` (409) for other agreements. Paddle refunds are full only (`refund_amount_must_be_full`, 422); the adjustment is created once and the refund is `processed` only when Paddle reports it `approved` (`pending_approval`→`pending`, `rejected`→`failed`). Chargeback adjustments revoke the order's entitlement and send it to review.
+
 Invoice headers point to immutable numbered revisions, approved issuer/tax fields and payment allocations. Paid invoices are not edited in place; corrections/refunds use linked financial revisions/credit notes under staff policy. Private PDF grants expire<=120s. No client-provided invoice total, tax entity or arbitrary URL is accepted.
 
 ### Webhook transaction boundary
@@ -257,6 +259,7 @@ All paths below have the `/api/v1` prefix. The OpenAPI file contains exact statu
 | getSubscription | GET | `/commerce/subscriptions/{subscription_id}` | P0 |
 | verifySubscription | POST | `/commerce/subscriptions/{subscription_id}/verify` | P0; RECURRING_PASS_ENABLED_AND_MERCHANT_APPROVED |
 | cancelSubscription | POST | `/commerce/subscriptions/{subscription_id}/cancel` | P0 |
+| createSubscriptionPortalSession | POST | `/commerce/subscriptions/{subscription_id}/portal` | P0; Paddle only |
 | revokeMandate | DELETE | `/commerce/mandates/{mandate_id}` | P0 |
 | getInvoice | GET | `/commerce/invoices/{invoice_id}` | P0 |
 | downloadInvoice | POST | `/commerce/invoices/{invoice_id}/download` | P0 |

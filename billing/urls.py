@@ -11,6 +11,7 @@ urlpatterns += [
  path('staff/orders/<uuid:order_id>/reconcile',views.reconcile),
  path('commerce/subscriptions/<uuid:subscription_id>',subscriptions.subscription),
  path('commerce/subscriptions/<uuid:subscription_id>/cancel',subscriptions.cancel),
+ path('commerce/subscriptions/<uuid:subscription_id>/portal',subscriptions.portal),
  path('commerce/subscriptions/<uuid:subscription_id>/verify',subscriptions.verify),
  path('commerce/mandates/<uuid:mandate_id>',subscriptions.revoke),
  path('commerce/invoices/<uuid:invoice_id>',invoices.get_invoice),

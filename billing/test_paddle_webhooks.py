@@ -207,18 +207,22 @@ class WebhookIntakeTests(TestCase):
             self.assertEqual(self.send(fixture_bytes('event-transaction-completed.json')).status_code, 503)
         self.assertFalse(PaymentEvent.objects.exists())
 
-    def test_paddle_adjustment_job_waits_for_its_handler_and_razorpay_payload_without_provider_is_razorpay(self):
-        # Transactions and subscriptions are reconciled since Task 5 (billing.test_paddle_lifecycle); adjustments (refunds,
-        # chargebacks) still wait, blocked, for the refund reconciliation handler.
+    def test_paddle_adjustment_job_reads_the_api_and_razorpay_payload_without_provider_is_razorpay(self):
+        # Since Task 6 adjustments (refunds, chargebacks) are reconciled from the adjustment Paddle's API returns
+        # (billing.test_paddle_cancel_refund). One naming a transaction Maison never recorded blocks for staff review.
         receive_event(json.loads(fixture_bytes('event-adjustment-updated.json')), 'a' * 64)
         job = OutboxJob.objects.get(kind='payment_event_reconcile')
-        with self.assertRaises(DomainError) as error:
-            process_payment_event(job)
-        self.assertEqual(error.exception.code, 'handler_not_enabled')
+        adjustment = json.loads(fixture_bytes('api-adjustment-us-refund-approved.json'))['data'][0]
         from core.jobs import run_due_jobs
-        run_due_jobs(limit=1)
+        with patch('billing.paddle.PaddleClient') as adapter:
+            adapter.return_value.get_adjustment.return_value = adjustment
+            with self.assertRaises(DomainError) as error:
+                process_payment_event(job)
+            self.assertEqual(error.exception.code, 'awaiting_resolution')
+            run_due_jobs(limit=1)
+            adapter.return_value.get_adjustment.assert_called_with(adjustment['id'])
         job.refresh_from_db()
-        self.assertEqual((job.status, job.error_code), ('blocked', 'handler_not_enabled'))
+        self.assertEqual((job.status, job.error_code), ('blocked', 'awaiting_resolution'))
         legacy = OutboxJob(kind='payment_event_reconcile', payload={'event_id': '00000000-0000-4000-8000-000000000000', 'body_sha256': 'b' * 64})
         with self.assertRaises(PaymentEvent.DoesNotExist):
             process_payment_event(legacy)  # Read as a Razorpay receipt, not refused as another provider.

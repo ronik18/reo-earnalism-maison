@@ -225,7 +225,12 @@ def request_refund(user,order_id,operation_id,reason='other',description=''):
     def mutate():
         order=Order.objects.select_for_update().filter(pk=order_id,user=user).first()
         if not order:raise DomainError('not_found','Order not found.',404)
-        payment=order.payments.select_for_update().filter(status__in=['captured','partially_refunded']).order_by('captured_at').first()
+        payments=order.payments.select_for_update().filter(status__in=['captured','partially_refunded']).order_by('captured_at')
+        if order.provider=='paddle':
+            # C12: Paddle refunds are full refunds only, so a Paddle payment with any live or processed refund has
+            # nothing left to propose; the next captured payment of the order (if any) is the candidate.
+            payments=payments.exclude(refunds__status__in=['approved','submitted','pending','processed'])
+        payment=payments.first()
         if not payment:raise DomainError('refund_unavailable','No captured payment is available.',409)
         old=Refund.objects.filter(operation_id=operation_id).first()
         if old:
@@ -254,6 +259,9 @@ def approve_refund(actor,refund_id,amount_minor,base_version,operation_id,reason
         if row.status!='requested':raise DomainError('invalid_refund_state','This request has already been reviewed.',409)
         reserved=payment.refunds.filter(status__in=['approved','submitted','pending','processed']).exclude(pk=row.pk).aggregate(n=Sum('amount_minor'))['n'] or 0
         if type(amount_minor)!=int or amount_minor<=0 or amount_minor>row.proposed_amount_minor or reserved+amount_minor>payment.amount_minor:raise DomainError('refund_exceeds_available','Refund exceeds captured funds.',422)
+        if payment.provider=='paddle' and (amount_minor!=payment.amount_minor or reserved):
+            # C12: one full Paddle adjustment per payment; partial amounts stay in the Paddle dashboard (review).
+            raise DomainError('refund_amount_must_be_full','A Paddle refund must equal the captured amount.',422)
         row.status='approved';row.amount_minor=amount_minor;row.approved_by=actor;row.approved_at=timezone.now();row.version+=1;row.save()
         OutboxJob.objects.get_or_create(dedupe_key=f'refund-submit:{row.id}',defaults={'kind':'refund_reconcile','actor':row.payment.order.user,'payload':{'refund_id':str(row.id)},'not_before':timezone.now()})
         audit(actor,'refund.approved',row,{'amount_minor':amount_minor,'reason':reason});return 200,refund_data(row),row.version

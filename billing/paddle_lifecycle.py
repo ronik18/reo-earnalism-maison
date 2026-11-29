@@ -76,7 +76,8 @@ def _facts(txn):
     payout = details.get('payout_totals') if isinstance(details.get('payout_totals'), dict) else {}
     facts = {'subtotal': _amount(totals.get('subtotal')), 'tax': _amount(totals.get('tax')), 'total': _amount(totals.get('total')),
              'fee': _amount(totals.get('fee')), 'earnings': _amount(totals.get('earnings')), 'currency': totals.get('currency_code'),
-             'payout_currency': payout.get('currency_code'), 'payout_earnings': _amount(payout.get('earnings'))}
+             'payout_currency': payout.get('currency_code'), 'payout_earnings': _amount(payout.get('earnings')),
+             'credit': _amount(totals.get('credit')), 'grand_total': _amount(totals.get('grand_total')), 'balance': _amount(totals.get('balance'))}
     if not isinstance(facts['currency'], str) or not re.fullmatch(r'[A-Z]{3}', facts['currency']) or facts['total'] <= 0 \
             or not isinstance(facts['payout_currency'], str) or not re.fullmatch(r'[A-Z]{3}', facts['payout_currency']):
         raise DomainError('provider_response_invalid', 'Paddle transaction totals are invalid.', 503)
@@ -85,6 +86,15 @@ def _facts(txn):
         # blocks for review instead of writing unbalanced revenue.
         raise DomainError('awaiting_resolution', 'Paddle tax, fee and earnings do not add up to the total.', 409)
     return facts
+
+
+def _paid_in_money(facts):
+    """Task 5 review minor 7: `total` is after tax and discount but before credits; `credit` is the credit applied
+    (a customer credit balance or an adjustment), `grand_total` what is owed after credits and `balance` what is still
+    due after payments (developer.paddle.com transaction totals, `grand_total` changelog
+    https://developer.paddle.com/changelog/2023/transaction-totals-grand-total). A Pass period is granted only when the
+    whole price was paid in money: no credit, `grand_total == total` and nothing left due. Anything else is review."""
+    return facts['credit'] == 0 and facts['grand_total'] == facts['total'] and facts['balance'] == 0
 
 
 def _country(txn):
@@ -168,25 +178,33 @@ def apply_transaction(txn: dict, *, event_id: 'str | None', event_hash: 'str | N
                 raise DomainError('payment_identity_mismatch', 'Payment identity cannot be reassigned.', 409)
             _link(event, existing)
             return _result(order, existing, applied=True, duplicate=True)
+        sub_id = txn.get('subscription_id')
+        if order.provider_order_id and order.provider_order_id != txn_id:
+            # Task 5 review minor 4: another transaction whose custom_data names this order. Record its money for review
+            # without touching the order, so the member's own transaction stays grantable.
+            payment = _record_payment(order, txn, txn_id, facts, mode, now)
+            _link(event, payment)
+            _review_job(order, payment, 'foreign_transaction')
+            _orphan(order, payment, sub_id, txn, mode)
+            audit(order.user, 'payment.foreign_transaction_recorded', order, {'source': _source(mode)})
+            return _result(order, payment, applied=True, foreign=True)
         customer = BillingCustomer.objects.filter(user=order.user, provider='paddle', mode=mode).first()
         plan = order.offer.billingplan
         start, end = _period(txn, 'billing_period')
-        sub_id = txn.get('subscription_id')
         reasons = []
         if order.provider_order_id != txn_id: reasons.append('transaction')
         if facts['currency'] != order.currency: reasons.append('currency')
         if not _amount_holds(order.market, facts, order.total_minor): reasons.append('amount')
+        if not _paid_in_money(facts): reasons.append('credit')
         if _price_ids(txn) != [plan.provider_plan_id]: reasons.append('price')
         if not customer or txn.get('customer_id') != customer.provider_customer_id: reasons.append('customer')
         if custom.get('maison_user') != str(order.user.public_id): reasons.append('member')
         if _country(txn) != order.market: reasons.append('country')
         if not isinstance(sub_id, str) or not re.fullmatch(r'sub_[a-z0-9]{26}', sub_id) or not start: reasons.append('subscription')
         late = order.status in ('expired', 'cancelled', 'failed') or (order.provider_order_id is None and order.expires_at <= now)
-        payment = Payment.objects.create(order=order, provider='paddle', provider_payment_id=txn_id, amount_minor=facts['total'],
-            currency=facts['currency'], tax_minor=facts['tax'], fee_minor=facts['fee'], earnings_minor=facts['earnings'],
-            payout_currency=facts['payout_currency'], payout_earnings_minor=facts['payout_earnings'], billing_country=_country(txn),
-            verification_source=_source(mode), evidence_sha256=_evidence(txn), captured_at=now)
+        payment = _record_payment(order, txn, txn_id, facts, mode, now)
         _link(event, payment)
+        granted = False
         already_paid = order.status == 'paid'
         order.status = 'paid'; order.paid_at = order.paid_at or now; order.version += 1
         if late and (order.provider_order_id is None or not reasons or reasons == ['transaction']):
@@ -223,9 +241,60 @@ def apply_transaction(txn: dict, *, event_id: 'str | None', event_hash: 'str | N
                     'user': order.user, 'source': 'subscription_invoice', 'scope': 'platform', 'order': order,
                     'formats': order.offer_snapshot.get('formats') or order.offer.formats, 'valid_from': start, 'valid_until': end})
                 _wake_subscription_events(sub_id)
+                granted = True
+        if not granted:
+            _orphan(order, payment, sub_id, txn, mode)
         order.save()
         audit(order.user, 'payment.capture_applied', order, {'source': _source(mode), 'fulfillment': order.fulfillment_status})
         return _result(order, payment, applied=True)
+
+
+def _record_payment(order, txn, txn_id, facts, mode, now):
+    return Payment.objects.create(order=order, provider='paddle', provider_payment_id=txn_id, amount_minor=facts['total'],
+        currency=facts['currency'], tax_minor=facts['tax'], fee_minor=facts['fee'], earnings_minor=facts['earnings'],
+        payout_currency=facts['payout_currency'], payout_earnings_minor=facts['payout_earnings'], billing_country=_country(txn),
+        verification_source=_source(mode), evidence_sha256=_evidence(txn), captured_at=now)
+
+
+def _orphan(order, payment, sub_id, txn, mode):
+    """Task 5 review minor 5: a reviewed payment that started a Paddle subscription Maison never bound would renew
+    silently. Queue its period-end cancellation (GET first, one POST); the charges stay in refund review."""
+    customer = txn.get('customer_id')
+    if not (isinstance(sub_id, str) and re.fullmatch(r'sub_[a-z0-9]{26}', sub_id)
+            and isinstance(customer, str) and re.fullmatch(r'ctm_[a-z0-9]{26}', customer)):
+        return None
+    if Subscription.objects.filter(provider='paddle', provider_subscription_id=sub_id).exists():
+        return None
+    from .subscription_worker import queue_orphan_cancel
+    return queue_orphan_cancel(order, payment, sub_id, customer, mode)
+
+
+def _apply_orphan_renewal(txn, txn_id, sub_id, facts, mode, event_id, event_hash):
+    """A renewal of a Paddle subscription whose first payment went to review (no Maison Subscription): record the charge
+    on the reviewed order for refund review, never a grant, and make sure its cancellation is queued."""
+    origin = OutboxJob.objects.filter(kind='subscription_reconcile', payload__orphan=True, payload__provider_resource_id=sub_id).order_by('created_at').first()
+    if origin is None:
+        return None
+    now = timezone.now()
+    with transaction.atomic():
+        order = Order.objects.select_for_update(of=('self',)).select_related('user').get(pk=origin.payload['order_id'])
+        if order.test_only != (mode == 'sandbox'):
+            raise DomainError('provider_mode_mismatch', 'Payment and order merchant modes differ.', 409)
+        if txn.get('customer_id') != origin.payload.get('provider_customer_id'):
+            raise DomainError('awaiting_resolution', 'A renewal of an unbound subscription names another customer; staff review is required.', 409)
+        event = _event(event_id, event_hash)
+        existing = Payment.objects.select_for_update().filter(provider='paddle', provider_payment_id=txn_id).first()
+        if existing:
+            if existing.order_id != order.id or existing.amount_minor != facts['total'] or existing.currency != facts['currency']:
+                raise DomainError('payment_identity_mismatch', 'Payment identity cannot be reassigned.', 409)
+            _link(event, existing)
+            return _result(order, existing, applied=True, duplicate=True)
+        payment = _record_payment(order, txn, txn_id, facts, mode, now)
+        _link(event, payment)
+        _review_job(order, payment, 'unbound_subscription_renewal')
+        _orphan(order, payment, sub_id, txn, mode)
+        audit(order.user, 'payment.unbound_renewal_recorded', order, {'source': _source(mode)})
+        return _result(order, payment, applied=True, unbound=True)
 
 
 def _renewal_order(sub, txn_id, offer):
@@ -256,6 +325,9 @@ def _apply_renewal(txn, txn_id, facts, mode, event_id, event_hash):
         raise DomainError('awaiting_resolution', 'A renewal names no subscription.', 409)
     found = Subscription.objects.select_related('plan__offer', 'user').filter(provider='paddle', provider_subscription_id=sub_id).first()
     if not found:
+        unbound = _apply_orphan_renewal(txn, txn_id, sub_id, facts, mode, event_id, event_hash)
+        if unbound is not None:
+            return unbound
         raise DomainError('awaiting_resolution', 'A renewal arrived for an unknown subscription; staff review is required.', 409)
     offer = found.plan.offer
     if offer.test_only != (mode == 'sandbox'):
@@ -278,17 +350,15 @@ def _apply_renewal(txn, txn_id, facts, mode, event_id, event_hash):
         reasons = []
         if facts['currency'] != order.currency: reasons.append('currency')
         if not _amount_holds(order.market, facts, order.total_minor): reasons.append('amount')
+        if not _paid_in_money(facts): reasons.append('credit')
         if _price_ids(txn) != [sub.plan.provider_plan_id]: reasons.append('price')
         if txn.get('customer_id') != sub.provider_customer_id: reasons.append('customer')
         if custom.get('maison_user') not in (None, str(sub.user.public_id)): reasons.append('member')
         country = _country(txn)
-        if country and country != sub.market: reasons.append('country')
+        if country != sub.market: reasons.append('country')  # a missing address fails closed, as on the first payment
         if not start: reasons.append('period')
         if sub.status in ('cancelled', 'completed', 'expired'): reasons.append('subscription_state')
-        payment = Payment.objects.create(order=order, provider='paddle', provider_payment_id=txn_id, amount_minor=facts['total'],
-            currency=facts['currency'], tax_minor=facts['tax'], fee_minor=facts['fee'], earnings_minor=facts['earnings'],
-            payout_currency=facts['payout_currency'], payout_earnings_minor=facts['payout_earnings'], billing_country=country,
-            verification_source=_source(mode), evidence_sha256=_evidence(txn), captured_at=now)
+        payment = _record_payment(order, txn, txn_id, facts, mode, now)
         _link(event, payment)
         order.status = 'paid'; order.paid_at = order.paid_at or now; order.version += 1
         valid_from = max(sub.paid_through, start) if sub.paid_through and start else start
@@ -365,9 +435,10 @@ def process_event(job) -> dict:
     event_type = job.payload.get('event_type', '')
     resource = job.payload.get('resource_id')
     if event_type.startswith('adjustment.'):
-        # Refunds and chargebacks are reconciled by the refund worker (Task 6).
-        raise DomainError('handler_not_enabled', 'Paddle adjustments require the refund reconciliation handler.', 409)
-    if event_type.startswith('transaction.'):
+        # Refunds and chargebacks (spec 4.6): the adjustment re-read from Paddle's API, applied by the refund handler.
+        from .refunds import apply_adjustment
+        result = apply_adjustment(paddle.PaddleClient().get_adjustment(resource))
+    elif event_type.startswith('transaction.'):
         result = apply_transaction(paddle.PaddleClient().get_transaction(resource), event_id=event.provider_event_id, event_hash=event.body_sha256)
         if event_type == 'transaction.completed' and not result.get('applied'):
             # The API record lags the event: retry on the job schedule (GET only), never apply the webhook body.

@@ -10751,6 +10751,125 @@
         }
       }
     },
+    "/commerce/subscriptions/{subscription_id}/portal": {
+      "post": {
+        "operationId": "createSubscriptionPortalSession",
+        "summary": "Open the Paddle customer portal",
+        "tags": [
+          "Commerce"
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "description": "Paddle subscriptions only (spec 4.6): a short-lived Paddle customer portal link for updating the payment method and viewing Paddle invoices. Fresh session (5 minutes) required; reauthentication_required otherwise. The link is temporary, returned once with Cache-Control private,no-store and never stored. portal_unavailable (409) for a non-Paddle, ended or unconfigured agreement; another member's subscription is not_found.",
+        "x-phase": "P0",
+        "x-cache-policy": "private_no_store",
+        "x-rate-limit": {
+          "policy": "member_write"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "description": "Opaque correlation UUID; safe to show support."
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "maxLength": 180
+                },
+                "description": "private,no-store unless endpoint explicitly public."
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": "Seconds until applicable window resets."
+              },
+              "ETag": {
+                "schema": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "example": "\"v3\"",
+                "description": "Strong current version; repeat as If-Match on mutation."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalSession"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "422": {
+            "$ref": "#/components/responses/422"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            }
+          }
+        ]
+      }
+    },
     "/commerce/mandates/{mandate_id}": {
       "delete": {
         "operationId": "revokeMandate",
@@ -27583,6 +27702,27 @@
           "amount"
         ],
         "description": "Paddle overlay checkout for a server-created transaction (spec 4.3, C5): public client-side token only, never the API key. Paddle.js opens transaction_id; the browser never chooses a price. amount is the order amount (US before tax; Paddle shows the computed tax)."
+      },
+      "PortalSession": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048,
+            "pattern": "^https://"
+          },
+          "expires": {
+            "const": "session",
+            "description": "Valid for the Paddle portal session only; never cache or store the link."
+          }
+        },
+        "required": [
+          "url",
+          "expires"
+        ],
+        "description": "Paddle customer portal link (spec 4.6), from create-customer-portal-session; temporary."
       }
     },
     "parameters": {
