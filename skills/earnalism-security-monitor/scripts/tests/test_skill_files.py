@@ -125,10 +125,10 @@ class SkillFileTests(unittest.TestCase):
 
 class MonitorStubTests(unittest.TestCase):
     def test_offline_run_reports_every_check_not_run_never_pass(self):
-        # Local repository checks (E4: repo.secrets, django.deploy) still run offline; every network
+        # Local repository checks (E4: repo.secrets, django.deploy; E2: repo.sw) still run offline; every network
         # check is not_run, and the run stays incomplete, never healthy.
         local = {c.id for c in _monitor_module().REGISTRY if not c.network and c.run is not None}
-        self.assertTrue({"repo.secrets", "django.deploy"} <= local)
+        self.assertTrue({"repo.secrets", "django.deploy", "repo.sw"} <= local)
         with tempfile.TemporaryDirectory() as out:
             run = _monitor("--trigger", "manual", "--offline", "--out", out)
             reports = list(Path(out).glob("security-monitor-*.json"))
@@ -152,7 +152,9 @@ class MonitorStubTests(unittest.TestCase):
         self.assertEqual(report["counts"]["not_run"], len(SPEC_CHECKS) - len(local))
         self.assertEqual(report["status"], "incomplete")
         self.assertEqual(report["coverage"], round(measured / len(SPEC_CHECKS), 4))
-        self.assertEqual(report["coverage_by_severity"]["high"]["measured"], 0)
+        # Only the local checks are measured offline (E2's repo.sw is the one high-severity local check).
+        local_high = sum(1 for c in report["checks"] if c["id"] in local and c["severity"] == "high")
+        self.assertEqual(report["coverage_by_severity"]["high"]["measured"], local_high)
         self.assertNotIn("No action needed", run.stdout)
         self.assertIn(f"Incomplete: {measured} of {len(SPEC_CHECKS)} checks ran", run.stdout)
         self.assertIn("Not checked", run.stdout)

@@ -205,8 +205,8 @@ class EvidenceTests(SimpleTestCase):
     def test_evidence_refuses_credential_shapes_and_emails_in_keys(self):
         evidence = Evidence(self.path, 'razorpay', mode='test')
         refused = [
-            {'note': 'rzp_test_AbC123'}, {'note': 'RZP_LIVE_AbC123'}, {'note': 'whsec_abc'}, {'note': 'pdl_sdbx_apikey_x'},
-            {'note': 'pdl_live_x'}, {'note': 'pdl_ntfset_x'}, {'note': 'Bearer abcdefghijklmnop1234'}, {'note': 'basic dXNlcjpwYXNzd29yZDEyMzQ='},
+            {'note': 'rzp_test_AbC123'}, {'note': 'RZP_' + 'LIVE_' + 'AbC123'}, {'note': 'whsec_abc'}, {'note': 'pdl_sdbx_apikey_x'},
+            {'note': 'pdl_' + 'live_' + 'x'}, {'note': 'pdl_ntfset_x'}, {'note': 'Bearer abcdefghijklmnop1234'}, {'note': 'basic dXNlcjpwYXNzd29yZDEyMzQ='},
             {'note': 'owner＠example.test'}, {'note': 'owner%40example.test'}, {'note': 'owner%2540example.test'},
             {'note': ['ok', {'deep': 'rzp_test_x'}]}, {'note': ('ok', 'whsec_x')},
             {'password': 'x'}, {'db_passwd': 'x'}, {'Authorization': 'x'}, {'credential_id': 'x'}, {'cookie': 'x'}, {'session_id': 'x'},

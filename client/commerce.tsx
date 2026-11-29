@@ -7,6 +7,8 @@ import {
   accessGranted,
   orderStatusKey,
   checkoutReturnPath,
+  offerCard,
+  type CardTerms,
   type Money,
   type Checkout,
   type PaddleCheckout,
@@ -21,6 +23,7 @@ interface Offer {
   terms_version: string;
   terms_summary: string;
   auto_renews?: boolean;
+  kind?: string;
 }
 interface Order {
   order_id: string;
@@ -98,6 +101,7 @@ async function openPaddle(checkout: PaddleCheckout, onEvent: (event: PaddleEvent
     paddle.Initialize({ token: checkout.client_token, eventCallback: (event) => paddleEvents(event) });
     paddleToken = checkout.client_token;
   } else if (paddleToken !== checkout.client_token) throw new Error("checkout_unavailable");
+  // The Maison interface is English-only (owner decision), so the overlay opens in English on every page.
   paddle.Checkout.open({ transactionId: checkout.transaction_id, settings: { displayMode: "overlay", locale: "en" } });
 }
 /** Billing residence (spec 3.1): an explicit choice, nothing pre-selected; the server checks it against the edge country. */
@@ -126,7 +130,7 @@ function residenceForm(version: number, notice: string) {
   });
 }
 function Commerce() {
-  const bootstrap = readBootstrap<{order_id?: string; return_path?: string; free_access?: boolean; market_state?: string; subscription_running?: boolean}>("commerce-bootstrap");
+  const bootstrap = readBootstrap<{order_id?: string; return_path?: string; free_access?: boolean; market_state?: string; subscription_running?: boolean; list_offers?: boolean; offer_terms?: Record<string, CardTerms>}>("commerce-bootstrap");
   const checkoutPage = !!bootstrap.order_id;
   const freeAccess = bootstrap.free_access === true;
   const [online, setOnline] = useState(navigator.onLine);
@@ -138,7 +142,9 @@ function Commerce() {
     [pollEpoch, setPollEpoch] = useState(0);
   // Offers are listed only where the page shows a market (open, or closed with its notice); never beside the
   // residence question, a mismatch or a country without a paid plan.
-  const listOffers = (!bootstrap.market_state || ["open", "closed"].includes(bootstrap.market_state)) && bootstrap.subscription_running !== true;
+  // The server decides: an open market, or a closed one where an offer can still be bought (every card then carries
+  // its market's lines). Never beside the residence question, a mismatch or a country without a paid plan.
+  const listOffers = (bootstrap.list_offers ?? !bootstrap.market_state) && bootstrap.subscription_running !== true;
   const pendingOrderKey =
     "maison.checkout.order:" + (document.body.dataset.memberId || "guest");
   const keys = useRef(new Map<string, string>()),
@@ -279,6 +285,7 @@ function Commerce() {
         setBusy(false);
       } else if (event.name === "checkout.payment.failed" || event.name === "checkout.error") {
         setStatus(t("payment_not_completed"));
+        if (event.name === "checkout.error") setBusy(false);
       }
     });
   }
@@ -330,11 +337,12 @@ function Commerce() {
       ) : !offers.length ? (
         <p>{t("no_offer")}</p>
       ) : (
-        offers.map((offer) => (
+        offers.map((offer) => {
+          const card = offerCard(offer, bootstrap.offer_terms);
+          return (
           <article className="offer-card" key={offer.offer_id}>
             <h2>{offer.name}</h2>
             <p>{offer.terms_summary}</p>
-            <p className="fine">{t(offer.auto_renews ? "pass_renews" : "fixed_duration_notice")}</p>
             {offer.price ? (
               <p className="offer-price">
                 {new Intl.NumberFormat(locale, {
@@ -345,19 +353,24 @@ function Commerce() {
                 } as Intl.NumberFormatOptions).format(offer.price.amount_minor / 100)}
               </p>
             ) : null}
+            {card.lines.length ? <p className="fine">{card.lines[0]} {card.lines[1]}</p> : null}
+            <p className="fine">{t(offer.auto_renews ? "pass_renews" : "fixed_duration_notice")}</p>
+            {card.lines[2] ? <p className="fine">{card.lines[2]}</p> : null}
             <button
               disabled={
                 busy || !online ||
                 !!order ||
                 offer.availability !== "available" ||
-                !offer.price
+                !offer.price ||
+                !card.buyable
               }
               onClick={() => void create(offer)}
             >
               {t("continue_checkout")}
             </button>
           </article>
-        ))
+          );
+        })
       )}
       {order ? (
         <section>

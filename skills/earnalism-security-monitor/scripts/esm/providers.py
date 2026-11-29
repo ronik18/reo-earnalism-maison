@@ -327,6 +327,12 @@ def _neon_default_branch(ctx, pid):
     return default, branches
 
 
+# The summary's runtime_role object carries operations/runtime_role.py OWNER_FLAGS (E2); any true one is owner-level.
+RUNTIME_ROLE_FLAGS = ("superuser", "create_role", "create_database", "neon_superuser_member", "privileged_role_member",
+                      "database_owner", "database_create", "schema_create", "owns_schema", "owns_public_objects",
+                      "has_temp")
+
+
 @_guarded
 def neon_roles(check, ctx):
     rules = ctx["baseline"]["neon_roles"]
@@ -352,7 +358,7 @@ def neon_roles(check, ctx):
         problems.append(f"app reports runtime_role_is_owner={summary.get('runtime_role_is_owner')!r}")
     # S30: superuser, create-role, create-database or neon_superuser membership is owner-equivalent.
     attrs = summary.get("runtime_role") if isinstance(summary.get("runtime_role"), dict) else {}
-    for key in ("superuser", "createrole", "createdb", "neon_superuser_member"):
+    for key in RUNTIME_ROLE_FLAGS:
         if attrs.get(key):
             problems.append(f"runtime role has {key}")
     if any(owner == backup for owner in owners.values()):
@@ -361,8 +367,7 @@ def neon_roles(check, ctx):
         problems.append(f"app reports backup role {backup} is not read-only")
     evidence = {"project_id": pid, "branch_id": bid, "roles": sorted(r for r in roles if r),
                 "database_owners": owners, "runtime_role_is_owner": summary.get("runtime_role_is_owner"),
-                "runtime_role_attributes": {k: attrs.get(k) for k in ("superuser", "createrole", "createdb",
-                                                                      "neon_superuser_member") if k in attrs},
+                "runtime_role_attributes": {k: attrs.get(k) for k in RUNTIME_ROLE_FLAGS if k in attrs},
                 "backup_role_read_only": summary.get("backup_role_read_only", "not_reported")}
     return _verdict(check, problems, "roles as baseline; runtime role not owner", evidence)
 
@@ -523,15 +528,19 @@ def cost_r2_ops(check, ctx):
 def pay_razorpay(check, ctx):
     expected = ctx["baseline"]["payments"]["razorpay"]
     razorpay = _summary(ctx).get("razorpay") or {}
-    mode, prefix = razorpay.get("mode"), razorpay.get("key_prefix")
+    # E2: the summary reports the key id's prefix class (test|live|unset|other), never the key.
+    mode, klass = razorpay.get("mode"), razorpay.get("key_prefix_class")
     problems = []
     if mode != expected["mode"]:
         problems.append(f"Razorpay mode is {mode}, expected {expected['mode']}")
-    want = expected["key_prefix_while_not_live_approved"]
-    if prefix is not None and expected["mode"] == "test" and prefix != want:
-        problems.append(f"Razorpay key prefix is {prefix}, expected {want} while not live-approved")
-    evidence = {"enabled": razorpay.get("enabled"), "mode": mode,
-                "key_prefix": prefix if prefix is not None else "not_reported"}
+    want = expected["key_prefix_while_not_live_approved"]  # "rzp_test_"
+    if klass is None:
+        problems.append("app summary does not report razorpay.key_prefix_class")
+    elif expected["mode"] == "test" and klass in ("live", "other"):
+        problems.append(f"Razorpay key prefix class is {klass}, expected {want} (or unset) while not live-approved")
+    elif razorpay.get("enabled") and klass == "unset":
+        problems.append("Razorpay is enabled without a key id")
+    evidence = {"enabled": razorpay.get("enabled"), "mode": mode, "key_prefix_class": klass}
     return _verdict(check, problems, f"Razorpay in {mode} mode", evidence)
 
 

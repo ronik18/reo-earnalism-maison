@@ -5,7 +5,7 @@
     "dropout": 15.0,
     "edges": 5.0,
     "level": 15.0,
-    "pacing": 8.5,
+    "pacing": 11.7,
     "truncation": 30.0
   },
   "chunk_job_ids": [
@@ -26,36 +26,6 @@
       "rate": 17.8,
       "redo_rounds": 0,
       "unit_key": "f01s032-003",
-      "voice": "Arnav"
-    },
-    {
-      "action": "redo",
-      "chars": 87,
-      "flags": [
-        {
-          "category": "pacing",
-          "detail": "dragging or extra sound: 5.5 chars/s vs 13.2"
-        }
-      ],
-      "pending_redo": "narration-8ce6fba8-c2of2-u1",
-      "rate": 5.5,
-      "redo_rounds": 1,
-      "unit_key": "f01s034-010",
-      "voice": "Arnav"
-    },
-    {
-      "action": "redo",
-      "chars": 53,
-      "flags": [
-        {
-          "category": "pacing",
-          "detail": "dragging or extra sound: 5.7 chars/s vs 13.2"
-        }
-      ],
-      "pending_redo": "narration-8ce6fba8-c2of2-u1",
-      "rate": 5.7,
-      "redo_rounds": 1,
-      "unit_key": "f01s034-011",
       "voice": "Arnav"
     },
     {
@@ -88,30 +58,14 @@
     },
     {
       "action": "redo",
-      "chars": 25,
-      "flags": [
-        {
-          "category": "pacing",
-          "detail": "dragging or extra sound: 4.2 chars/s vs 13.2"
-        }
-      ],
-      "pending_redo": "narration-8ce6fba8-c2of2-u1",
-      "rate": 4.2,
-      "redo_rounds": 1,
-      "unit_key": "f01s039-002",
-      "voice": "Arnav"
-    },
-    {
-      "action": "redo",
       "chars": 26,
       "flags": [
         {
           "category": "pacing",
-          "detail": "dragging or extra sound: 5.8 chars/s vs 13.2"
+          "detail": "rushed: 17.3 chars/s vs 13.2"
         }
       ],
-      "pending_redo": "narration-8ce6fba8-c2of2-u1",
-      "rate": 5.8,
+      "rate": 17.3,
       "redo_rounds": 1,
       "unit_key": "f01s041-002",
       "voice": "Arnav"
@@ -123,20 +77,24 @@
     "dropout": 0,
     "edges": 0,
     "level": 0,
-    "pacing": 6,
+    "pacing": 3,
     "truncation": 0
   },
   "job_id": "narration-8ce6fba8",
   "lines": 344,
-  "minutes": 43.85,
+  "minutes": 43.5,
   "quality_min": 80.0,
   "replaced_units": {
     "f01s004-005": "narration-8ce6fba8-c1of2-u1",
-    "f01s027-007": "narration-8ce6fba8-c1of2-u2"
+    "f01s027-007": "narration-8ce6fba8-c1of2-u2",
+    "f01s034-010": "narration-8ce6fba8-c2of2-u1",
+    "f01s034-011": "narration-8ce6fba8-c2of2-u1",
+    "f01s039-002": "narration-8ce6fba8-c2of2-u1",
+    "f01s041-002": "narration-8ce6fba8-c2of2-u1"
   },
   "schema": "eav.quality/1",
-  "score": 92.8,
-  "takes_set_sha256": "5e3738873d966d59d4cb043c33114e9499613d83c021cacb94795865da8bd052",
+  "score": 96.0,
+  "takes_set_sha256": "4293d7ec0832984e14af52084755de7b81780a39afc5bfa92af1a1ec6f2ddec1",
   "takes_sha256": {
     "f01s001-001": "b81d7c0d9c480cfefe55011b724572986edf572172a1a44d25179984b11722c1",
     "f01s001-002": "4eb680a0041383e199c40b0c18a153b6bcff6fa8ccca2aa14126a0733d7ec41b",
@@ -399,8 +357,8 @@
     "f01s034-007": "42091bdb0727a755af0cd1ab8bfda6e608a8a7a22bd85f067aab8a0e05da6cf1",
     "f01s034-008": "e91102318059f8b8b01e19da021b2058456f3c572d1c3622619ccd2390927da1",
     "f01s034-009": "ef4284e2ced71456b920aad0debeccaa137ec5acf7a0cb758bf61dea2d78f350",
-    "f01s034-010": "13dcdd89c47342f9a0ca5c8f04261fa79f3b11864b017ab52be23a0f84a28107",
-    "f01s034-011": "ed3bd88dfda3c4746ed19f31cd04a0754a840e0bf5186a3da0896ee04dbda9ca",
+    "f01s034-010": "f25bad4c84e677d91a0022d63e48c9afd5742e27b38ca80375382de5549ec35d",
+    "f01s034-011": "70310a130e06ee30ba0017ab1918a8072063348718b18d55c1fb6a6e04ca9fa3",
     "f01s034-012": "d358cde42d800f2e39370d62e4372369f3a135304a55d924434546989b78ee88",
     "f01s034-013": "f3146ff7db1ed849206d2cafae7759f6bb69ec3d87277d40b2563004d8cd851c",
     "f01s035-001": "9f34bac67cbb4966442864fd47ce51af1001ce14b0537a4ff19c7286776a8819",
@@ -428,7 +386,7 @@
     "f01s038-005": "b889f97a78d6bcf20fe7207b3043b5e93210813586c19bd762b5c73125320fb5",
     "f01s038-006": "2827baea85b8d3950ed9caa8ab15482aaee30151b7927fd9c94198e64ea90d70",
     "f01s039-001": "c9f3f11810d0d0456519b134e5c69a6c75bfcb6eb521cff60a99f770192bbcc0",
-    "f01s039-002": "e5aec89853f1cb80a5d43368561a42f8f78a470ddd7fa1873a280b982bfc6b04",
+    "f01s039-002": "0a84f2f651a0721adb4e2df314a701a521a686fe2ba19876c00454d0885f34e0",
     "f01s039-003": "b2681d2fe77a27696676f4d44c4e8fe9e7134819c996ffcb99b14d49a164a25b",
     "f01s039-004": "64b30b4fa2a657e23826f71a563f5efcfbe9f458794e5a009f4e075d433f7ab8",
     "f01s039-005": "43e8dae08f6dae78735bd6822ecbb138fa1f2229676b0f57492d557bf8aa7c22",
@@ -444,7 +402,7 @@
     "f01s040-005": "49a317410e155d21e5661ba3287b9843118598eb5f0a9907a17e4da8b3d3a9c6",
     "f01s040-006": "b427cc2c49b0e2450aeba438b7c8faf649fff9a0597be2a9be3b21e47cd60e1a",
     "f01s041-001": "b44419a97179a35783d4cd7248276e8926da51a74ef5f3e26e418ae7c1d66e93",
-    "f01s041-002": "5cedd199a16b66858dcf753961039b73bbe39ac629ed843e9611ef917a3c83f4",
+    "f01s041-002": "a78cd0be328c5379b55976955bf8a11dfffc7a677be4b937158f215b4fcf85ce",
     "f01s041-003": "8de43e5c8cf029e5d81955e56cfb1ac9441d84c3982f091751de739f4b7513d1",
     "f01s041-004": "651a1e4a1a64d0338f7286a2c7431691afbaccf95ddd6694398544157a26b493",
     "f01s041-005": "b37be92d4d172793484918a53deba92ede29189c9c02981a6a6e9b2a80eae2f1",
@@ -486,11 +444,11 @@
   "target": "film-01",
   "voice_medians": {
     "Aditi": {
-      "level": -27.47,
+      "level": -27.48,
       "rate": 17.46
     },
     "Arjun": {
-      "level": -27.47,
+      "level": -27.48,
       "rate": 18.22
     },
     "Arnav": {

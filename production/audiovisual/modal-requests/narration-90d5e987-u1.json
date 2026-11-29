@@ -1,12 +1,61 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 910380,
+      "path": "f01s016-006.wav",
+      "sha256": "5a10a390373129985b6f52eb5e58f4502e4fd1d7e293703b725bfd7fb498c1dc"
+    },
+    {
+      "bytes": 297004,
+      "path": "f01s027-002.wav",
+      "sha256": "8e054447083b3ce7c70fdb4aa3e822d541169b4a42c1aebef554870605d38fce"
+    },
+    {
+      "bytes": 688172,
+      "path": "f01s027-004.wav",
+      "sha256": "dbac6c5c7fa64e1a18b033aa9f6391937adc2725da89f8ccdbea02c253f44e52"
+    },
+    {
+      "bytes": 5731,
+      "path": "inputs.zip",
+      "sha256": "8310fe30344b5746a3e8def06b591227155962a9b45eed5cb2306e25e0ad36b8"
+    },
+    {
+      "bytes": 1024,
+      "path": "manifest.json",
+      "sha256": "cf6824fafcd242d3a62a487db722f66cba472f1f242cbe30a816ed893a758724"
+    },
+    {
+      "bytes": 657,
+      "path": "progress.jsonl",
+      "sha256": "48bc42d2ad7266ae8585d889f25f47d8e2a99997c0a78bacbe138309216c0332"
+    },
+    {
+      "bytes": 544,
+      "path": "sessions.jsonl",
+      "sha256": "e030ea02d20b2d9ac1614034e49736c9722da89007aff59e7eb63f1e8927c3dc"
+    }
+  ],
+  "finished_at": "2026-11-29T08:17:24+00:00",
   "gpu": "L4",
   "job_id": "narration-90d5e987-u1",
+  "modal_contacted_at": "2026-11-29T08:14:47+00:00",
   "pending_run_id": "narration-90d5e987-u1#1",
   "r2_prefix": "gpu-jobs/thakurda/narration-90d5e987-u1/run-1/",
   "requested_at": "2026-11-28T20:17:11+00:00",
+  "run": {
+    "error": null,
+    "run_id": "narration-90d5e987-u1#1",
+    "seconds": 144.34587412200003,
+    "status": "ok",
+    "usd": 0.04005598006885501
+  },
   "schema": "earnalism.modal-request.v1",
-  "status": "requested",
+  "seconds": 144.34587412200003,
+  "status": "done",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 0.04005598006885501,
   "worst_case_usd": 0.583028
 }

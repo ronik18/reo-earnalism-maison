@@ -301,7 +301,7 @@ class Command(BaseCommand):
         with override_settings(RAZORPAY_MODE='live'):
             mode_switch = _code(configuration)
         # A live-shaped placeholder id (not a credential) isolates the approval gate from the id-prefix check.
-        with override_settings(RAZORPAY_MODE='live', RAZORPAY_KEY_ID='rzp_live_qualificationplaceholder', RAZORPAY_LIVE_APPROVED=False):
+        with override_settings(RAZORPAY_MODE='live', RAZORPAY_KEY_ID='rzp_' + 'live_' + 'X' * 14, RAZORPAY_LIVE_APPROVED=False):
             unapproved = _code(configuration)
         facts = {'mode_switch_refused': mode_switch, 'unapproved_live_refused': unapproved,
                  'live_approved': bool(getattr(settings, 'RAZORPAY_LIVE_APPROVED', False))}

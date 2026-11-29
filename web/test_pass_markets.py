@@ -4,6 +4,7 @@ States: free access (unchanged free page), no residence (the question, nothing p
 the edge country (the rule, no price), a country without a paid plan, and the IN/US/GB offers with their own wording.
 US and GB carry the "Founding member" label and price lock exactly as India's (O2). Prices come from the offers.
 """
+import json
 import re
 from types import SimpleNamespace
 
@@ -27,7 +28,8 @@ MARKETS = dict(PADDLE_ENABLED=True, PADDLE_ENV='sandbox', PADDLE_API_KEY='pdl_sd
                MAISON_SERVICE_TERRITORIES=('IN', 'US', 'GB', 'BR', 'SG', 'MY', 'ID', 'PH', 'TH'), MAISON_PAID_MARKETS=('IN', 'US', 'GB'))
 NEW_KEYS = ('residence_question', 'residence_option_IN', 'residence_option_US', 'residence_option_GB', 'residence_edge_rule',
             'residence_mismatch', 'no_paid_plan_here', 'pass_in_prepaid', 'pass_us_price', 'pass_gb_price', 'pass_renews',
-            'paddle_seller', 'price_lock', 'manage_payment_method', 'founding_member', 'rate_limited')
+            'paddle_seller', 'price_lock', 'manage_payment_method', 'founding_member', 'rate_limited', 'pass_in_once',
+            'pass_us_tax', 'pass_gb_tax', 'pass_closed')
 LOCK = 'Your price stays the same for as long as you stay a member.'
 US_PRICE = 'USD 3.99/month or USD 39/year, plus applicable sales tax calculated at checkout.'
 GB_PRICE = 'GBP 3.49/month or GBP 34/year, VAT included.'
@@ -130,7 +132,7 @@ class PassMarketTests(TestCase):
         html = self.main(self.member('US'))
         self.assertIn('Founding member: ' + US_PRICE + ' ' + LOCK, html)
         self.assertIn('USD 3.99/month or USD 39/year, plus applicable sales tax', html)
-        self.assertIn('Renews automatically until you cancel', html)
+        self.assertNotIn('Renews automatically', html)  # once, on each card (the island), not also on the page
         self.assertIn('Sold by Paddle.com, our reseller and merchant of record.', html)
         self.assertIn('href="/en/settings/"', html)
         self.assertIn('commerce-island', html)
@@ -142,7 +144,7 @@ class PassMarketTests(TestCase):
         html = self.main(self.member('GB'), territory='GB')
         self.assertIn('Founding member: ' + GB_PRICE + ' ' + LOCK, html)
         self.assertIn('GBP 3.49/month or GBP 34/year, VAT included', html)
-        self.assertIn('Renews automatically until you cancel', html)
+        self.assertNotIn('Renews automatically', html)
         self.assertIn('Sold by Paddle.com', html)
         self.assertNotIn('sales tax', html)
         self.assertNotIn('USD', html)
@@ -156,11 +158,40 @@ class PassMarketTests(TestCase):
         self.assertNotIn('Paddle', html)
         self.assertNotIn('Manage or cancel', html)  # nothing renews: no cancel wording
 
-    def test_closed_market_shows_no_price(self):
-        html = self.main(self.member('US'))
+    def bootstrap(self, user, territory='US'):
+        html = self.render(user, territory)
+        return json.loads(html.split('<script id="commerce-bootstrap" type="application/json">', 1)[1].split('</script>', 1)[0])
+
+    def test_closed_market_with_nothing_purchasable_shows_pass_closed(self):
+        user = self.member('US')
+        html = self.main(user)
         self.assertNotIn('USD', html)
         self.assertNotIn('Founding member', html)
-        self.assertIn('commerce-island', html)
+        self.assertIn('The Pass is not on sale in your country right now.', html)
+        self.assertFalse(self.bootstrap(user)['list_offers'])
+
+    def test_closed_market_with_purchasable_test_offer_carries_tax_and_seller_lines(self):
+        # Sandbox, free access off: checkout accepts the test-only offer, but the production price copy stays closed.
+        self.open_market('US', test_only=True)
+        user = self.member('US')
+        html = self.main(user)
+        self.assertNotIn('The Pass is not on sale', html)
+        self.assertNotIn('USD 3.99/month', html)
+        boot = self.bootstrap(user)
+        self.assertEqual(boot['market_state'], 'closed')
+        self.assertTrue(boot['list_offers'])
+        self.assertEqual(boot['offer_terms']['USD'], {'tax': 'Plus applicable sales tax, calculated at checkout.', 'lock': LOCK,
+                                                      'seller': 'Sold by Paddle.com, our reseller and merchant of record.'})
+        self.assertEqual(boot['offer_terms']['GBP']['tax'], 'VAT included.')
+        self.assertNotIn('seller', boot['offer_terms']['INR'])
+        from billing.checkout import eligible
+        eligible(user, Offer.objects.get(code='pass-us-month'), 'US')  # the card the island lists can be bought
+
+    def test_open_market_lists_offers_with_their_lines(self):
+        self.open_market('GB')
+        boot = self.bootstrap(self.member('GB'), territory='GB')
+        self.assertTrue(boot['list_offers'])
+        self.assertEqual(boot['offer_terms']['GBP']['seller'], 'Sold by Paddle.com, our reseller and merchant of record.')
 
     def test_test_only_offer_is_not_shown_in_production_pages(self):
         self.open_market('US', test_only=True)

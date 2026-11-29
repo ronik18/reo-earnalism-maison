@@ -1280,14 +1280,16 @@
     "title": "thakurda",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda",
     "reserved_units": 0.6473618333333332,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-28T20:17:11+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.040056,
+    "cu_equivalent": 0.4
   },
   {
     "job_id": "narration-23e7ceb3-u2",
@@ -1310,14 +1312,16 @@
     "title": "atithi",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "cf7ae583-f5ff-4f18-9852-27ce39e7f0c6",
     "root": "atithi",
     "reserved_units": 0.6727704444444442,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-29T03:15:55+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.34511,
+    "cu_equivalent": 3.45
   },
   {
     "job_id": "narration-8ce6fba8-c1of2-u2",
@@ -1969,10 +1973,10 @@
       {
         "run_id": "narration-90d5e987-u1#1",
         "job_id": "narration-90d5e987-u1",
-        "usd": 0.5830275,
-        "seconds": 0.0,
+        "usd": 0.04005598006885501,
+        "seconds": 144.34587412200003,
         "at": "2026-11-28T20:17:11+00:00",
-        "status": "pending"
+        "status": "ok"
       },
       {
         "run_id": "narration-23e7ceb3-u2#1",
