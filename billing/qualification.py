@@ -5,8 +5,11 @@ Used by `qualify_razorpay_sandbox` (Task 7) and `qualify_paddle_sandbox` (Task 8
 - A step is `passed` only with facts the command observed (database rows read after the provider acted); anything
   else is `failed`, `needs_owner` (an attended action, or a wait that timed out) or `not_observed`.
 - After the first step that is not `passed`, every later step is `not_observed`: nothing downstream is inferred.
-- Evidence never holds secrets or raw emails: a fact key naming `secret`, `key` or `token`, or any value containing
-  `@`, raises `EvidenceUnsafe` (in `step` and again in `write`). The buyer is stored only as `buyer_sha256`.
+- Evidence never holds secrets or raw emails (`EvidenceUnsafe`, in `step` and again in `write`). Every key and string
+  value, at any depth, is NFKC-normalised and percent-decoded, then refused when it contains `@`, a provider credential
+  prefix (`rzp_test_`, `rzp_live_`, `whsec_`, `pdl_sdbx_`, `pdl_live_`, `pdl_ntfset_`) or a Bearer/Basic auth shape.
+  Keys naming secret|key|token|password|passwd|authorization|credential|cookie|session are refused. Provider object ids
+  (`order_`, `pay_`, `rfnd_`, `txn_` ...) are not credentials and are recorded; the buyer is stored only as `buyer_sha256`.
 - Error facts carry a `DomainError` code or an exception class name, never a message (messages may echo input).
 """
 import hashlib
@@ -15,7 +18,9 @@ import os
 import re
 import subprocess
 import time
+import unicodedata
 from pathlib import Path
+from urllib.parse import unquote
 
 from django.conf import settings
 from django.utils import timezone
@@ -24,7 +29,8 @@ from core.api import DomainError
 
 STATUSES = ('passed', 'failed', 'needs_owner', 'not_observed')
 SCHEMA_VERSION = 1
-_UNSAFE_KEY = re.compile(r'secret|key|token', re.IGNORECASE)
+_UNSAFE_KEY = re.compile(r'secret|key|token|password|passwd|authorization|credential|cookie|session', re.IGNORECASE)
+_UNSAFE_TEXT = re.compile(r'@|rzp_(?:test|live)_|whsec_|pdl_(?:sdbx|live|ntfset)_|\b(?:bearer|basic)\s+\S', re.IGNORECASE)
 _SHA = re.compile(r'[0-9a-f]{7,40}')
 _sleep = time.sleep  # tests patch billing.qualification._sleep; never the global time.sleep
 _clock = time.monotonic
@@ -55,18 +61,33 @@ def sha256_email(email):
     return hashlib.sha256((email or '').strip().casefold().encode()).hexdigest()
 
 
+def _normalised(text):
+    """NFKC (fullwidth ＠ -> @) and repeated percent-decoding (%40, %2540 -> @), bounded."""
+    for _ in range(5):
+        decoded = unicodedata.normalize('NFKC', unquote(unicodedata.normalize('NFKC', text)))
+        if decoded == text:
+            break
+        text = decoded
+    return text
+
+
+def _unsafe_text(text):
+    return bool(_UNSAFE_TEXT.search(text) or _UNSAFE_TEXT.search(_normalised(text)))
+
+
 def _check(value, path='facts'):
     if isinstance(value, dict):
         for key, item in value.items():
-            if not isinstance(key, str) or _UNSAFE_KEY.search(key):
-                raise EvidenceUnsafe(f'{path}: a secret-like fact name is refused')
+            # The key is refused before it joins `path`, so an unsafe key never reaches an error message.
+            if not isinstance(key, str) or _unsafe_text(key) or _UNSAFE_KEY.search(_normalised(key)):
+                raise EvidenceUnsafe(f'{path}: a secret-like or email-like fact name is refused')
             _check(item, f'{path}.{key}')
     elif isinstance(value, (list, tuple)):
         for item in value:
             _check(item, path)
     elif isinstance(value, str):
-        if '@' in value:
-            raise EvidenceUnsafe(f'{path}: an email-like value is refused')
+        if _unsafe_text(value):
+            raise EvidenceUnsafe(f'{path}: an email-like or credential-shaped value is refused')
     elif value is not None and not isinstance(value, (bool, int, float)):
         raise EvidenceUnsafe(f'{path}: only JSON scalars, lists and objects are recorded')
 

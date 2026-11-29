@@ -188,6 +188,27 @@ class EvidenceTests(SimpleTestCase):
         with self.assertRaises(ValueError):
             evidence.step('preflight', 'probably_passed')
 
+    def test_evidence_refuses_credential_shapes_and_emails_in_keys(self):
+        evidence = Evidence(self.path, 'razorpay', mode='test')
+        refused = [
+            {'note': 'rzp_test_AbC123'}, {'note': 'RZP_LIVE_AbC123'}, {'note': 'whsec_abc'}, {'note': 'pdl_sdbx_apikey_x'},
+            {'note': 'pdl_live_x'}, {'note': 'pdl_ntfset_x'}, {'note': 'Bearer x'}, {'note': 'basic dXNlcjpwYXNz'},
+            {'note': 'owner＠example.test'}, {'note': 'owner%40example.test'}, {'note': 'owner%2540example.test'},
+            {'note': ['ok', {'deep': 'rzp_test_x'}]}, {'note': ('ok', 'whsec_x')},
+            {'password': 'x'}, {'db_passwd': 'x'}, {'Authorization': 'x'}, {'credential_id': 'x'}, {'cookie': 'x'}, {'session_id': 'x'},
+            {'owner@example.test': 1}, {'nested': {'owner＠example.test': 1}}, {'rows': [{'owner%40example.test': 1}]},
+            {'rows': [{'rzp_test_x': 1}]},
+        ]
+        for facts in refused:
+            with self.subTest(facts=facts), self.assertRaises(EvidenceUnsafe) as error:
+                evidence.step('preflight', 'passed', **facts)
+            self.assertNotIn('example.test', str(error.exception))
+        self.assertEqual(evidence.steps, [])
+        # Provider object ids the evidence records are not credentials.
+        evidence.step('order_created', 'passed', provider_order_id='order_Abc123', provider_payment_id='pay_Abc123',
+                      provider_refund_id='rfnd_Abc123', checkout_path='/en/checkout/0f0e/', status='created')
+        self.assertEqual(evidence.status, 'passed')
+
     def test_write_hashes_buyer_and_reports_overall_status(self):
         evidence = Evidence(self.path, 'paddle', mode='sandbox', buyer='Owner@Example.test')
 
