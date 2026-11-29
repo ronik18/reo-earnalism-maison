@@ -258,20 +258,28 @@ def _cleanup_account_retention(limit=100, max_seconds=5, dry_run=True, cursors=N
     from .models import GuardianAuthorization
     # Owner instruction, 29 Nov 2026: guardian authority is retired everywhere.
     # Kept rows that are still open (pending/authorized, unexpired or without a
-    # retention deadline) are withdrawn and given the standard 7-day proof window,
-    # so the deadline-based cleanup below removes them; holds still block removal.
+    # retention deadline) are withdrawn and given a proof window, so the
+    # deadline-based cleanup below removes them. Rule: retain_until becomes
+    # max(existing deadline, now + 7 days); an existing later deadline is never
+    # shortened. Held rows (row, guardian or child hold) are left untouched, and so
+    # is a grant whose queued job is still pending, so that job can complete.
     open_rows = GuardianAuthorization.objects.filter(Q(status__in=['pending', 'authorized']) | Q(expires_at__gt=now) | Q(retain_until__isnull=True))
     for pk in ids(open_rows, 'guardian_retire'):
         if not remaining(): break
         with transaction.atomic():
             row = GuardianAuthorization.objects.select_for_update(skip_locked=True).filter(pk=pk).first()
             if not row or not (row.status in ('pending', 'authorized') or row.expires_at > now or row.retain_until is None): continue
+            if _held(row.guardian_id) or (row.child_id and _held(row.child_id)): continue
+            if AuditEvent.objects.filter(action__in=['legal.hold', 'retention.hold'], entity_kind='GuardianAuthorization', entity_id=str(row.pk)).exists(): continue
+            if OutboxJob.objects.filter(payload__guardian_authorization_id=str(row.pk)).exclude(status__in=['done', 'cancelled', 'dead']).exists(): continue
             counts['guardian_authorizations_retired'] += 1
             if dry_run: continue
             if row.status in ('pending', 'authorized'):
                 row.status = 'withdrawn'; row.withdrawn_at = now
             row.claim_sha256 = ''; row.claim_expires_at = None
-            row.expires_at = min(row.expires_at, now); row.retain_until = now + timedelta(days=7); row.version += 1
+            row.expires_at = min(row.expires_at, now)
+            row.retain_until = max(row.retain_until, now + timedelta(days=7)) if row.retain_until else now + timedelta(days=7)
+            row.version += 1
             row.save(update_fields=['status', 'withdrawn_at', 'claim_sha256', 'claim_expires_at', 'expires_at', 'retain_until', 'version'])
             if row.child_id and User.objects.filter(pk=row.child_id, guardian_managed=True).exists():
                 _revoke_child_sessions(row.child_id)
@@ -290,8 +298,9 @@ def _cleanup_account_retention(limit=100, max_seconds=5, dry_run=True, cursors=N
             counts['guardian_accounts_suspended']+=1
             if not dry_run:_revoke_child_sessions(child.pk)
 
-    # Only rows carrying an explicit reviewed retention deadline are eligible.
-    # Legacy foundation rows with no deadline require review, never blind erasure.
+    # Only rows carrying an explicit retention deadline are eligible. Since the
+    # owner instruction of 29 Nov 2026 the retire step above gives every open kept
+    # row a deadline; held rows keep none and are never erased.
     for pk in ids(GuardianAuthorization.objects.filter(retain_until__lte=now,expires_at__lte=now), 'guardian_authorizations'):
         if not remaining(): break
         with transaction.atomic():

@@ -158,6 +158,14 @@ class ClearedDraftJourneyTests(TestCase):
         self.assertEqual(checks()['publication_clearance'],'pass')
         r.validation_evidence['publication_clearance']['territories']=[c for c in settings.MAISON_PUBLICATION_TERRITORIES if c!='PH'];r.save()
         self.assertEqual(checks()['publication_clearance'],'fail')
+        # Out-of-scope extras (CN, AE) are ignored, never clearance: they neither help nor hurt.
+        r.validation_evidence['publication_clearance']['territories']=[*settings.MAISON_PUBLICATION_TERRITORIES,'CN','AE'];r.save()
+        self.assertEqual(checks()['publication_clearance'],'pass')
+        r.validation_evidence['publication_clearance']['territories']=[c for c in settings.MAISON_PUBLICATION_TERRITORIES if c!='PH']+['CN','AE','BR'];r.save()
+        self.assertEqual(checks()['publication_clearance'],'fail')
+        for malformed in ('BRA','in','',None,7):
+            r.validation_evidence['publication_clearance']['territories']=[*settings.MAISON_PUBLICATION_TERRITORIES,malformed];r.save()
+            with self.subTest(malformed=malformed):self.assertEqual(checks()['publication_clearance'],'fail')
         r.validation_evidence['publication_clearance']['territories']=list(settings.MAISON_PUBLICATION_TERRITORIES)
         r.save();r.refresh_from_db();self.assertEqual(r.state,'draft');self.assertIsNone(r.edition.live_revision_id)
 

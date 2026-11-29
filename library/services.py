@@ -898,6 +898,22 @@ def prepare_revision_validation(revision):
     return {'revision_id':str(revision.id),'version':before,'sha256':revision.content_sha256,'assets':identity,'integrity':integrity,'coverage':coverage}
 
 
+def clearance_territory_scope(codes,regions=None):
+    """Split recorded clearance territories into active, deferred and other codes.
+
+    Only active regions count as clearance. Extra deferred, out-of-scope or unknown
+    codes (for example a clearance recorded before BR, MY and ID were deferred on
+    29 Nov 2026) are ignored and reported, never treated as clearance. Returns None
+    when the list is malformed (not unique two-letter upper-case codes).
+    """
+    if (not isinstance(codes,list) or any(not isinstance(c,str) or not re.fullmatch('[A-Z]{2}',c) for c in codes)
+        or len(set(codes))!=len(codes)):return None
+    active=set(regions if regions is not None else settings.MAISON_PUBLICATION_TERRITORIES)
+    deferred=set(getattr(settings,'PUBLICATION_POLICY',{}).get('deferred',[]))
+    extra=set(codes)-active
+    return {'active':sorted(active&set(codes)),'deferred':sorted(extra&deferred),'out_of_scope_or_unknown':sorted(extra-deferred)}
+
+
 def publication_clearance_matches(revision,ready_assets,formats=None,regions=None):
     """Exact private clearance facts; no provider I/O and no inferred legal claim."""
     formats=formats if formats is not None else [fmt for fmt in FORMATS if revision.access_policy.get(fmt,'deny')!='deny']
@@ -905,10 +921,9 @@ def publication_clearance_matches(revision,ready_assets,formats=None,regions=Non
     clearance=revision.validation_evidence.get('publication_clearance',{})
     return (isinstance(clearance,dict) and clearance.get('status')=='pass'
         and clearance.get('sha256')==revision.content_sha256
-        # Every active region must be covered. A clearance recorded before regions were
-        # deferred (owner decision 29 Nov 2026: BR, MY, ID) still covers the remaining ones.
-        and isinstance(clearance.get('territories'),list) and set(regions)<=set(clearance['territories'])
-        and len(clearance['territories'])==len(set(clearance['territories']))
+        # Every active region must be covered; extra codes are ignored, never clearance.
+        and (scope:=clearance_territory_scope(clearance.get('territories'),regions)) is not None
+        and set(scope['active'])==set(regions)
         and isinstance(clearance.get('formats'),list) and set(clearance['formats'])==set(formats)
         and clearance.get('asset_sha256')=={str(asset.id):asset.sha256 for asset in ready_assets}
         and isinstance(clearance.get('evidence_ref'),str) and bool(clearance['evidence_ref'].strip()))

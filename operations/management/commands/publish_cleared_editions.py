@@ -28,7 +28,7 @@ from library import storage
 from operations.review import approved_for
 from library.general_import import DENIED, NO_DOWNLOADS, finalize_import, start_import
 from library.models import Asset, Edition, Paragraph, Revision, Rights, Unit
-from library.services import (canonical_bytes, digest, paragraph_dto, prepare_reader_package, prepare_revision_validation,
+from library.services import (canonical_bytes, clearance_territory_scope, digest, paragraph_dto, prepare_reader_package, prepare_revision_validation,
                               transition_revision, validate_revision)
 from core.models import AuditEvent
 from operations.book_source import SourceError, read_source_bytes, reader_batches, reader_derivative, validate_manifest
@@ -624,7 +624,9 @@ class Command(BaseCommand):
         doc, doc_sha = clearance_document(packet)
         book = doc["books"][packet.get("book_key", slug)]
         # The document must cover every active region; it may predate a region's deferral.
-        if not set(territories()) <= set(doc["territories"]) or doc["formats"] != ["reader"]:
+        # Extra codes are ignored (recorded below), never treated as clearance.
+        scope = clearance_territory_scope(doc.get("territories"))
+        if scope is None or set(scope["active"]) != set(territories()) or doc["formats"] != ["reader"]:
             raise CommandError("Clearance document scope differs from the active whitelist/offered formats.")
         if book.get("maison_revision_content_sha256") not in (None, revision.content_sha256):
             raise CommandError(f"{slug}: clearance document names a different text hash.")
@@ -646,6 +648,7 @@ class Command(BaseCommand):
             "asset_sha256": {str(a.id): a.sha256 for a in ready},
             "evidence_ref": evidence_ref_for(packet) if packet.get("review_items") else f"{packet['clearance_path']}#sha256={doc_sha}",
             "basis": "draft_record_approved_on_monday_page" if packet.get("review_items") else "owner_authorized_public_domain_term_evidence", "recorded_by": str(actor.public_id),
+            "ignored_territories": {"deferred": scope["deferred"], "out_of_scope_or_unknown": scope["out_of_scope_or_unknown"]},
             "recorded_at": timezone.now().isoformat()}
         with transaction.atomic():
             current = Revision.objects.select_for_update().get(pk=revision.pk)
