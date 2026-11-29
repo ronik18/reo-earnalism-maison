@@ -53,6 +53,8 @@ except ImportError:  # pragma: no cover
     cv2 = None
 
 VERSION = 1
+# What a media read or a model call can raise here: a reason (review) or not_run, never a traceback out of the gate
+GATE_ERRORS = (ValueError, OSError) + ((cv2.error,) if cv2 is not None else ())
 SCHEMA = "earnalism.audiovisual-identity.v1"
 CODE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 MODELS_FILE = Path(__file__).resolve().parents[1] / "models-identity.txt"
@@ -401,12 +403,14 @@ def _measure_key(media_sha, models, t, frames=None) -> str:
                           .encode()).hexdigest()
 
 
-def _faces_of(path, kind, sha, backend, t, cache_dir, reuse, frames=None):
+def _faces_of(path, kind, sha, backend, t, cache_dir, reuse, frames=None, used=None):
     """{"frames": [index or None], "faces": {str(index): [{"box", "landmarks", "score", "measures"}]}} of one media
     file, every detected face measured; cached by media sha256 + code + models + measuring thresholds."""
     models = dict(getattr(backend, "models", None) or {})
     key = _measure_key(sha, models, t, frames)
     cpath = Path(cache_dir) / f"{sha[:16]}-{key[:16]}.json" if cache_dir else None
+    if cpath is not None and used is not None:
+        used.add(cpath.name)
     if cpath and reuse and cpath.is_file():
         try:
             doc = json.loads(cpath.read_text(encoding="utf-8"))
@@ -471,7 +475,7 @@ def _verdict(own, anchor_m, others, t):
 
 
 def judge_scene(scene: str, shots: list, anchors: dict, backend, thresholds: dict = None, base=None,
-                anchor_base=None, cache_dir=None, reuse=True) -> dict:
+                anchor_base=None, cache_dir=None, reuse=True, used=None) -> dict:
     """The earnalism.audiovisual-identity.v1 document of one scene. `shots`: [{"shot", "refs": [character], "media":
     [{"key", "kind", "path", "sha256", "frames"?}]}]; `anchors`: {character: {"path", "sha256", "face_box"}}. Media
     paths resolve against `base`, anchor paths against `anchor_base` (default `base`). `not_run` names why the gate
@@ -497,8 +501,8 @@ def judge_scene(scene: str, shots: list, anchors: dict, backend, thresholds: dic
             doc["not_run"] = f"the anchor_file of {c} ({a['path']}) is not the recorded file (sha256 differs)"
             return doc
         try:
-            fx = _faces_of(p, "still", a["sha256"], backend, t, cache_dir, reuse)
-        except ValueError as e:
+            fx = _faces_of(p, "still", a["sha256"], backend, t, cache_dir, reuse, used=used)
+        except GATE_ERRORS as e:
             doc["not_run"] = f"the anchor of {c} cannot be read: {e}"
             return doc
         faces = fx["faces"]["None"]
@@ -527,8 +531,8 @@ def judge_scene(scene: str, shots: list, anchors: dict, backend, thresholds: dic
                     reasons[c].append(f"{m.get('key')}: media {'changed' if p.is_file() else 'missing'}")
                 continue
             try:
-                fx = _faces_of(p, m.get("kind"), m["sha256"], backend, t, cache_dir, reuse, m.get("frames"))
-            except ValueError as e:
+                fx = _faces_of(p, m.get("kind"), m["sha256"], backend, t, cache_dir, reuse, m.get("frames"), used)
+            except GATE_ERRORS as e:
                 for c in refs:
                     reasons[c].append(f"{m.get('key')}: {e}")
                 continue
@@ -546,13 +550,15 @@ def judge_scene(scene: str, shots: list, anchors: dict, backend, thresholds: dic
                     used_f.add(fi)
                     got[refs[ri]].append({"frame": idx, "media": m.get("key"), "box": faces[fi]["box"],
                                           "landmarks": faces[fi]["landmarks"], "measures": faces[fi]["measures"]})
-            for c in refs:
-                if m.get("kind") == "clip" and 0 < len(got[c]) < t["min_frames"]:
+            for c in refs:   # every medium on screen is measured, or the shot says which one was not
+                if not got[c]:
+                    reasons[c].append(f"no face found in {m.get('key')}")
+                elif m.get("kind") == "clip" and len(got[c]) < t["min_frames"]:
                     reasons[c].append(f"fewer than {t['min_frames']} judged frames")
-                elif got[c]:
+                else:
                     by_ref[c] += got[c]
-        for c in refs:
-            if not by_ref[c] and not reasons[c]:
+        for c in refs:   # the shot as a whole: "no face found" when none of its media showed the character
+            if not by_ref[c] and all(r.startswith("no face found in ") for r in reasons[c]):
                 reasons[c].append("no face found")
             per[c].append((s["shot"], by_ref[c], media_rows, reasons[c]))
     for c in chars:
@@ -663,9 +669,14 @@ def gate(rec_root, scene, shots, anchors, out_dir, backend=None, reuse=True, thr
             backend = BACKEND_FACTORY()
         except ModelsMissing as e:
             return {"schema": SCHEMA, "scene": scene, "not_run": str(e), "characters": {}, "sheets": {}}
+    cache, used = out_dir / "cache" / scene, set()
     doc = judge_scene(scene, shots, anchors, backend, t, base=rec_root,
-                      anchor_base=REPO if anchor_base is None else anchor_base, cache_dir=out_dir / "cache",
-                      reuse=reuse)
+                      anchor_base=REPO if anchor_base is None else anchor_base, cache_dir=cache, reuse=reuse,
+                      used=used)
+    if not doc["not_run"] and cache.is_dir():   # the scene's cache holds only what this run measured or reused
+        for f in cache.glob("*.json"):
+            if f.name not in used:
+                f.unlink()
     (out_dir / f"{scene}.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     sheets = {}
     if not doc["not_run"]:

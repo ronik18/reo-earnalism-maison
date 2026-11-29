@@ -373,7 +373,9 @@ the face box, the largest gold blob beside the ears (`ear_gold`, ÷ w²) and the
 (`torso_red`); bindi, torso hue, face ratio and the SFace cosine are printed only. A shot **fails** when `ear_ratio`
 (≥ 4.0, floored at 0.003) or `torso_red_delta` (≥ 0.06) is off against the anchor **and** against more than half of
 the character's other judged shots in the scene (with one other shot, that one too; with none, the anchor alone);
-off against only some is **review**, as is no face or fewer than 2 judged frames of a take. Missing or mismatched
+off against only some is **review**, as is a shot any of whose media (a still, or any take of a chain) shows
+no face, or a take with fewer than 2 judged frames; an unreadable file or a decoder or model error is a review reason
+(on the anchor: not run), never a pass. `qc/identity/cache/<scene>/` keeps only the measurements of the last run. Missing or mismatched
 weights (`eav fetch-models`), a character without `anchor_file`, a changed anchor file or no anchor face make the
 gate `not_run:identity`, a `qc` failure. `film --shots` runs it before rendering and refuses a fail (exit 5);
 `qc` runs it on the media recorded in the cut. A fail stands only on the owner's reason in

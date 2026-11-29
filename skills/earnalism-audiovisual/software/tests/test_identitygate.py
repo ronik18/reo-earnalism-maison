@@ -278,6 +278,54 @@ class VerdictTests(Base):
         self.assertIn("fewer than 2 judged frames", s["reasons"])
         self.assertEqual(s["media"][0]["frames"], [2, 12, 21])
 
+    def take(self, name, face_frames):
+        frames = self.d / f"frames-{name}"
+        frames.mkdir()
+        for i in range(24):
+            img = picture({}) if i in face_frames else np.full((480, 640, 3), 120, np.uint8)
+            cv2.imwrite(str(frames / f"{i:03d}.png"), img)
+        mp4 = self.d / f"{name}.mp4"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", "24", "-i", str(frames / "%03d.png"),
+                        "-c:v", "libx264", "-qp", "0", "-pix_fmt", "yuv444p", str(mp4)], check=True)
+        return {"key": name, "kind": "clip", "path": str(mp4), "sha256": hashlib.sha256(mp4.read_bytes()).hexdigest()}
+
+    def test_two_take_shot_with_a_faceless_take_is_review_not_pass(self):
+        """Fix round 1: a chain of two takes, both on screen; the second has no face. The first alone never passes
+        the shot."""
+        a, b = self.take("a", range(24)), self.take("b", ())
+        doc = self.judge([self.shot(1, a, b)], {"mother": self.anchor()})
+        s = self.verdicts(doc)[1]
+        self.assertEqual(s["verdict"], "review")
+        self.assertIn("no face found in b", s["reasons"])
+        self.assertEqual(s["measures"]["ear_gold"], doc["characters"]["mother"]["anchor"]["measures"]["ear_gold"])
+        doc = self.judge([self.shot(1, a, self.still("st"))], {"mother": self.anchor()})
+        self.assertEqual(self.verdicts(doc)[1]["verdict"], "pass")        # both media measured: a pass stands
+        doc = self.judge([self.shot(1, self.still("st"), self.take("c", ()))], {"mother": self.anchor()})
+        self.assertEqual(self.verdicts(doc)[1]["verdict"], "review")
+
+    def test_backend_or_decoder_errors_are_not_run_or_review_never_a_crash(self):
+        class Broken(FakeBackend):
+            def __init__(self, fail_on):
+                super().__init__()
+                self.fail_on = fail_on
+
+            def detect(self, img):
+                faces = super().detect(img)
+                if self.calls >= self.fail_on:
+                    raise cv2.error("dnn: broken")
+                return faces
+        doc = self.judge([self.shot(1, self.still("x"))], {"mother": self.anchor()}, Broken(1))
+        self.assertRegex(doc["not_run"], "anchor")
+        doc = self.judge([self.shot(1, self.still("x"))], {"mother": self.anchor()}, Broken(2))
+        s = self.verdicts(doc)[1]
+        self.assertEqual(s["verdict"], "review")
+        self.assertTrue(any("broken" in r for r in s["reasons"]), s["reasons"])
+        from unittest import mock
+        d, anchor = self.take("d", range(24)), self.anchor()
+        with mock.patch.object(subprocess, "run", side_effect=FileNotFoundError("ffprobe")):   # ffmpeg absent
+            doc = self.judge([self.shot(1, d)], {"mother": anchor})
+        self.assertEqual(self.verdicts(doc)[1]["verdict"], "review")
+
     def test_anchor_face_box_selects_the_named_face(self):
         two = picture({"box": (60, 100, 120, 140), "r": 3, "skin": SKIN2}, {"box": (420, 100, 80, 100), "r": 14})
         a = {**write(self.d / "two.png", two), "face_box": [420, 100, 80, 100]}
@@ -360,6 +408,14 @@ class GateTests(Base):
         self.assertEqual(b2.calls, 0)
         self.assertEqual((out / "s1.json").read_bytes(), first)
         self.assertEqual(r1["characters"], r2["characters"])
+        cached = sorted(p.name for p in (out / "cache" / "s1").iterdir())
+        self.assertEqual(len(cached), 2)    # by sha256: the anchor, 7 and 10 are one picture; 11 is the other
+        stale = out / "cache" / "s1" / "0000000000000000-0000000000000000.json"
+        stale.write_text("{}")
+        ig.gate(self.d, "s1", shots[:2], anchors, out, backend=FakeBackend())
+        self.assertEqual(sorted(p.name for p in (out / "cache" / "s1").iterdir()),
+                         [n for n in cached if n.startswith(anchors["mother"]["sha256"][:16])])   # 11's and the stale go
+        ig.gate(self.d, "s1", shots, anchors, out, backend=FakeBackend())
         b3 = FakeBackend()
         ig.gate(self.d, "s1", shots, anchors, out, backend=b3, reuse=False)
         self.assertGreater(b3.calls, 0)

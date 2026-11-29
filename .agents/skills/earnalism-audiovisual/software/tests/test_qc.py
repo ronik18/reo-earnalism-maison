@@ -443,9 +443,6 @@ class FilmGateRunTests(unittest.TestCase):
         self.assertFalse(checks["sound_on_picture"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 from unittest import mock
 
@@ -534,3 +531,7 @@ class IdentityQcTests(unittest.TestCase):
         code, out, report = self.qc()
         self.assertEqual(code, 5, out)
         self.assertIn("anchor_file", report["items"]["film-01"]["not_run"]["identity"])
+
+
+if __name__ == "__main__":
+    unittest.main()

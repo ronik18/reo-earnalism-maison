@@ -874,9 +874,6 @@ class FixRoundOneTests(unittest.TestCase):
             prev = e
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 try:
     from tests.test_cli import RATES, SOURCE, RoundTwo, run as _run
@@ -1013,3 +1010,22 @@ class IdentityFilmTests(unittest.TestCase):
         self.assertEqual(code, 5, out)
         self.assertIn(f"identity:{sid}-2:hem_mother", out)
         self.assertFalse(self.cut().exists())
+
+    def test_film_shots_renders_when_the_gate_is_not_run_and_says_qc_fails(self):
+        """The spec's film refusal is for a fail; not run (here: no weights) is printed, and qc fails until it runs."""
+        from unittest import mock
+        from eav import identitygate
+        self.scene_ready()
+
+        def missing():
+            raise identitygate.ModelsMissing("yunet is missing: run fetch-models")
+        with mock.patch.object(identitygate, "BACKEND_FACTORY", missing):
+            code, out = self.film()
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"IDENTITY GATE NOT RUN for scene {self.sid}", out)
+        self.assertIn("qc fails until it runs", out)
+        self.assertTrue(self.cut().is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()

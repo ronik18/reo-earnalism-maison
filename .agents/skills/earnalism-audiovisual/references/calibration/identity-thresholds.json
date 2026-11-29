@@ -3,7 +3,7 @@
  "gate": "identity",
  "calibrated_on": "7c04f42b8ed6100695538248f45ac7a38196d03b638e4eded6099c9fe6d075ab",
  "labels": "references/calibration/scene14-labels.json",
- "code_sha256": "d2f8b546c144e3955a0fcff28a57940f36a51426e76fe71a67cb3e0561eb817d",
+ "code_sha256": "00c774d141ea8b800951be717e9d1bb87d62c19fd51c20a50b4f42bbe6fd9a99",
  "thresholds": {
   "face_score": 0.6,
   "nms": 0.3,
