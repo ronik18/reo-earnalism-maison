@@ -1362,10 +1362,15 @@
     "job_id": "narration-953c72e0-u1",
     "title": "didi",
     "month": "2026-11",
-    "units": 0.6829338888888888,
+    "units": 0.0,
     "state": "reserved",
     "edition_id": "93565d7b-e24b-4775-a84e-99417f0e403e",
-    "root": "didi"
+    "root": "didi",
+    "reserved_units": 0.6829338888888888,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-11-29T06:15:24+00:00",
+    "modal_runs_issued": 1
   },
   {
     "modal_spend": "2026-11",
@@ -1997,6 +2002,14 @@
         "usd": 0.6118875,
         "seconds": 0.0,
         "at": "2026-11-29T04:37:55+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "narration-953c72e0-u1#1",
+        "job_id": "narration-953c72e0-u1",
+        "usd": 0.6013425,
+        "seconds": 0.0,
+        "at": "2026-11-29T06:15:24+00:00",
         "status": "pending"
       }
     ]
