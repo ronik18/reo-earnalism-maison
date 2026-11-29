@@ -88,7 +88,7 @@ def consume_action(request,purpose):
         services.confirm_magic_signin(request,d['token']);return api_response(services.session_data(request))
     if purpose=='password-resets':
         consent=validate_password_purpose_consent(d)
-        services.confirm_password_reset(token=d['token'],new_password=d['new_password'],password_consent=consent)
+        services.confirm_password_reset(token=d['token'],new_password=d['new_password'],password_consent=consent,request=request)
         return api_response({},204)
     services.confirm_email_verification(d['token'],request=request);return api_response(services.session_data(request))
 
@@ -192,6 +192,7 @@ def change_password(request):
         # Django rotated the current session key; keep its bound device relationship.
         Device.objects.filter(pk=request.session.get('device_id')).update(session_id=request.session.session_key)
         record_password_purpose_consent(user,'password_change',consent)
+    services.remember_known_client(request,user)  # new epoch, this browser only (PR 84 I1)
     return api_response({},204)
 
 

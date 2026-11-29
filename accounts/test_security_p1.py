@@ -217,3 +217,78 @@ class SecurityP1ReviewFollowUpTests(TestCase):
             with self.assertRaises(services.DomainError):
                 services.login_member(self.request(), self.user.email, 'Wrong-Password-47')
         self.assertEqual(seen, [1])
+
+
+@override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend', STAFF_MFA_REQUIRED=False)
+@patch('socket.getaddrinfo', _no_network)
+@patch.object(socket.socket, 'connect', _no_network)
+class KnownClientAfterPasswordChangeTests(TestCase):
+    """PR 84 review I1: the browser that completes a password reset or change
+    keeps its known-client exemption under the new epoch; every other browser's
+    cookie stays invalid."""
+    NEW = 'Brand-New-Password-58'
+
+    def setUp(self):
+        self.user = User.objects.create_user('locked@example.test', PASS, is_verified=True)
+
+    client_for = SecurityP1Tests.client_for
+    login = SecurityP1Tests.login
+    guess_from_many_ips = SecurityP1Tests.guess_from_many_ips
+    admin_post = SecurityP1Tests.admin_post
+
+    def signed_in_elsewhere(self, ip='192.0.2.90'):
+        other = self.client_for(ip)
+        self.assertEqual(self.login(other, self.user.email, PASS).status_code, 200)
+        other.post('/api/v1/auth/logout', content_type='application/json', HTTP_X_CSRFTOKEN=other.csrf)
+        other.csrf = other.get('/api/v1/session').json()['csrf_token']
+        return other
+
+    def assert_only_completing_browser_is_known(self, completing, other, password):
+        self.guess_from_many_ips(self.user.email, services.ACCOUNT_FAILURE_LIMIT)
+        with patch('accounts.services.authenticate') as checked:
+            self.assertEqual(self.login(other, self.user.email, password).status_code, 429)
+            self.assertEqual(self.login(self.client_for('203.0.113.77'), self.user.email, password).status_code, 429)
+            checked.assert_not_called()
+        self.assertEqual(self.login(completing, self.user.email, password).status_code, 200)
+
+    def test_browser_completing_a_password_reset_stays_known(self):
+        other = self.signed_in_elsewhere()
+        self.guess_from_many_ips(self.user.email, services.ACCOUNT_FAILURE_LIMIT)
+        completing = self.client_for('192.0.2.91')
+        action = services._create_action(self.user, 'password_reset')
+        response = completing.post('/api/v1/auth/password-resets/confirm',
+                                   {'token': services._token_value(action), 'new_password': self.NEW, **CHOICE},
+                                   content_type='application/json', HTTP_X_CSRFTOKEN=completing.csrf)
+        self.assertEqual(response.status_code, 204, response.content)
+        self.assertIn(services.KNOWN_CLIENT_COOKIE, response.cookies)
+        self.assert_only_completing_browser_is_known(completing, other, self.NEW)
+
+    def test_browser_completing_an_api_password_change_stays_known(self):
+        other = self.signed_in_elsewhere()
+        completing = self.client_for('192.0.2.92')
+        self.assertEqual(self.login(completing, self.user.email, PASS).status_code, 200)
+        response = completing.post('/api/v1/me/password', {'current_password': PASS, 'new_password': self.NEW, **CHOICE},
+                                   content_type='application/json', HTTP_X_CSRFTOKEN=completing.csrf)
+        self.assertEqual(response.status_code, 204, response.content)
+        self.assertIn(services.KNOWN_CLIENT_COOKIE, response.cookies)
+        completing.post('/api/v1/auth/logout', content_type='application/json', HTTP_X_CSRFTOKEN=completing.csrf)
+        completing.csrf = completing.get('/api/v1/session').json()['csrf_token']
+        self.assert_only_completing_browser_is_known(completing, other, self.NEW)
+
+    def test_browser_completing_an_admin_password_change_stays_known(self):
+        User.objects.filter(pk=self.user.pk).update(is_staff=True, is_superuser=True)
+        other = Client(enforce_csrf_checks=True, REMOTE_ADDR='192.0.2.93')
+        self.assertEqual(self.admin_post(other, self.user.email, PASS).status_code, 302)
+        other.post('/admin/logout/', HTTP_X_CSRFTOKEN=other.cookies[settings.CSRF_COOKIE_NAME].value)
+        completing = Client(enforce_csrf_checks=True, REMOTE_ADDR='192.0.2.94')
+        self.assertEqual(self.admin_post(completing, self.user.email, PASS).status_code, 302)
+        completing.get('/admin/password_change/')
+        token = completing.cookies[settings.CSRF_COOKIE_NAME].value
+        response = completing.post('/admin/password_change/', {'old_password': PASS, 'new_password1': self.NEW,
+                                   'new_password2': self.NEW, **CHOICE}, HTTP_X_CSRFTOKEN=token)
+        self.assertEqual(response.status_code, 302, response.content)
+        self.assertIn(services.KNOWN_CLIENT_COOKIE, response.cookies)
+        completing.post('/admin/logout/', HTTP_X_CSRFTOKEN=completing.cookies[settings.CSRF_COOKIE_NAME].value)
+        self.guess_from_many_ips(self.user.email, services.ACCOUNT_FAILURE_LIMIT)
+        self.assertContains(self.admin_post(other, self.user.email, self.NEW), 'Please wait before trying again.')
+        self.assertEqual(self.admin_post(completing, self.user.email, self.NEW).status_code, 302)

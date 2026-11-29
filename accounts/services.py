@@ -205,7 +205,7 @@ def confirm_email_verification(token,request=None):
     return user
 
 
-def confirm_password_reset(token,new_password,*,password_consent=None):
+def confirm_password_reset(token,new_password,*,password_consent=None,request=None):
     _password(new_password)
     with transaction.atomic():
         action=consume_action(token,'password_reset');user=User.objects.select_for_update().get(pk=action.user_id)
@@ -217,6 +217,9 @@ def confirm_password_reset(token,new_password,*,password_consent=None):
         DownloadLicense.objects.filter(user=user,revoked_at=None).update(revoked_at=now)
         clear_password_failures(user.email);audit(user,'account.password_reset',user)
         record_password_purpose_consent(user,'password_reset',password_consent)
+    # The epoch bump above invalidates every known-client cookie; only the browser
+    # that proved the mailbox and chose the new password gets one back (PR 84 I1).
+    remember_known_client(request,user)
 
 
 @transaction.atomic
