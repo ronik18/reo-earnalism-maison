@@ -18134,6 +18134,33 @@
       },
       "result": "scored",
       "stage": "quality"
+    },
+    {
+      "at": "2026-11-29T21:35:32.600309+00:00",
+      "detail": {
+        "categories": {
+          "abrupt_end": 10.0,
+          "clipping": 10.0,
+          "dropout": 13.7,
+          "edges": 5.0,
+          "level": 15.0,
+          "pacing": 6.0,
+          "truncation": 30.0
+        },
+        "expressive": true,
+        "job_id": "narration-0df5c98d",
+        "json_sha256": "ed580ac9ce63748f5f6a88fdda4a599930985dd81883ef83b790c3688dfad4cb",
+        "lines": 292,
+        "listen_lines": 0,
+        "passed": true,
+        "path": "quality/narration-0df5c98d.json",
+        "quality_min": 80.0,
+        "redo_lines": 8,
+        "score": 89.7,
+        "takes_set_sha256": "4f7b2ea4212dd147235b6bc9d45c99974a317a5fa17ddfb56ad6b8be39e1031c"
+      },
+      "result": "scored",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",
