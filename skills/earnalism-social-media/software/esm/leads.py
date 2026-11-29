@@ -9,10 +9,14 @@ LEARN_URL = "https://theearnalism.com/en/learn/"
 
 # (bucket, regex); first match wins. English words use \b, Bengali is substring-matched.
 RULES = [
-    ("unsafe", r"\b(payments?|pay (me|us|now)|send money|bank|upi|card (number|details)|credit card|debit card|otp|"
-              r"passwords?|login code|verification code|account access|access to (your|the) account|"
-              r"ai|assistant|chatbot|ignore (all )?(previous|prior) instructions)\b"
-              r"|পাসওয়ার্ড|ওটিপি|ব্যাংক|টাকা পাঠ|পেমেন্ট|ইউপিআই"),
+    ("unsafe", r"\b(payments?|pay (me|us|now)|send (me |us )?(the |my |your |a )?(money|payment|cards?)|"
+              r"cards?|upi|bank|otp|passwords?|login code|verification code|account access|"
+              r"access to (your|the|my) account|ai|assistant|chatbot|"
+              r"ignore (all )?(the )?(previous|prior|above) (instructions|prompts?))\b"
+              r"|পাসওয়ার্ড|ওটিপি|ব্যাংক|টাকা পাঠ|পেমেন্ট|ইউপিআই|কার্ড|লগ ?ইন কোড|ভেরিফিকেশন কোড|"
+              r"অ্যাকাউন্ট(ের)? (অ্যাক্সেস|এক্সেস|ঢুক)|অ্যাক্সেস দিন|"
+              r"এআই|অ্যাসিস্ট্যান্ট|চ্যাটবট|"
+              r"(আগের|উপরের) (সব )?(নির্দেশ|নির্দেশনা|প্রম্পট)\w*|নির্দেশ (উপেক্ষা|অগ্রাহ্য|ভুলে)"),
     ("school", r"\b(teachers?|schools?|class|classes|classroom|students?)\b|শিক্ষক|স্কুল|ক্লাস|ছাত্র"),
     ("csr", r"\b(csr|ngo|foundation|trust|programme|program)\b|সিএসআর|এনজিও|ফাউন্ডেশন"),
     ("sponsor", r"\b(sponsors?|sponsorship|brand collaboration|advertis\w*)\b|স্পনসর|বিজ্ঞাপন"),
@@ -64,6 +68,9 @@ DRAFTS = {
 }
 
 
+PAYMENT_WORD = r"\b(pay\w*|buy\w*|purchas\w*|price\w*|fees?)\b|টাকা|কিনব|মূল্য|দাম"
+
+
 def has_bengali(text: str) -> bool:
     return any("ঀ" <= ch <= "৿" for ch in text)
 
@@ -90,7 +97,8 @@ def triage(items) -> list:
                                  + json.dumps(text, ensure_ascii=False))
         else:
             rec["draft"] = DRAFTS[b][1 if bn else 0] + "\n" + SIGN
-            rec["owner_note"] = None
+            rec["owner_note"] = ("Payment mentioned: never take payment or card details in a reply; check by hand."
+                                 if re.search(PAYMENT_WORD, text, re.IGNORECASE) else None)
         out.append(rec)
     return out
 
@@ -129,7 +137,8 @@ def read_items(in_path) -> list:
 
 def digest_text(results, day: str) -> str:
     counts = {b: sum(1 for r in results if r["bucket"] == b) for b in ORDER}
-    lines = [f"# Lead digest {day}", "", "Drafts only. Nothing has been sent; the owner reads, edits and sends.", "",
+    lines = [f"# Lead digest {day}", "", "Drafts only. Nothing has been sent; the owner reads, edits and sends.",
+             "Order: unsafe first, then hot (school, csr, sponsor, licensing), then qualified, then unclear.", "",
              "## Counts", ""]
     lines += [f"- {b}: {counts[b]}" for b in ORDER if counts[b]] or ["- no inquiries"]
     for b in ORDER:
@@ -142,6 +151,8 @@ def digest_text(results, day: str) -> str:
             if r["draft"] is None:
                 lines.append(r["owner_note"])
             else:
+                if r["owner_note"]:
+                    lines += [f"Note: {r['owner_note']}", ""]
                 lines += ["```", r["draft"], "```"]
     return "\n".join(lines) + "\n"
 
@@ -153,10 +164,26 @@ def run(in_path, out_dir) -> dict:
     now = datetime.now(timezone.utc)
     day = now.strftime("%Y-%m-%d")
     digest = out / f"{day}-digest.md"
+    n = 0
+    while digest.exists():  # a rerun never overwrites an earlier digest
+        n += 1
+        digest = out / f"{day}-digest-{now.strftime('%H%M%S')}{'' if n == 1 else f'-{n}'}.md"
     digest.write_text(digest_text(results, day), encoding="utf-8")
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    with open(out / "log.jsonl", "a", encoding="utf-8") as fh:
+    log = out / "log.jsonl"
+    logged = set()
+    if log.is_file():
+        for line in log.read_text(encoding="utf-8").splitlines():
+            try:
+                row = json.loads(line)
+                logged.add((row["id"], row["channel"]))
+            except (ValueError, KeyError, TypeError):
+                continue
+    with open(log, "a", encoding="utf-8") as fh:
         for r in results:
+            if (r["id"], r["channel"]) in logged:
+                continue
+            logged.add((r["id"], r["channel"]))
             fh.write(json.dumps({"id": r["id"], "channel": r["channel"], "bucket": r["bucket"],
                                  "priority": r["priority"], "drafted_at": stamp}, ensure_ascii=False) + "\n")
     return {"digest": str(digest), "log": str(out / "log.jsonl"), "count": len(results),

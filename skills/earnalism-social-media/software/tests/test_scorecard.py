@@ -89,6 +89,49 @@ class ScorecardTests(unittest.TestCase):
         self.assertIn(">= 0", text)
         self.assertIn("min_cell", text)
 
+    def test_real_funnel_report_shape(self):
+        real = {"since": "2026-11-02T00:00:00+00:00", "until": "2026-11-30T09:15:42.123456+00:00", "min_cell": 5,
+                "rows": [{"week": "2026-11-02", "source": "direct", "campaign": "", "signed_up": 7, "verified": 5,
+                          "started_reading": None, "completed_story": None, "pass_started": None},
+                         {"week": "2026-11-09", "source": "facebook", "campaign": "bicharak", "signed_up": None,
+                          "verified": None, "started_reading": None, "completed_story": None, "pass_started": None}]}
+        c = scorecard.build(real, posted_sources=["facebook"])
+        self.assertEqual(c["by_source"]["direct"]["signed_up"]["display"], "7")
+        self.assertEqual(c["hidden_signup_sources"], ["facebook"])
+        self.assertEqual(c["decisions"], [])
+        text = scorecard.render(c)
+        self.assertIn("Signups hidden (<5) for: facebook", text)
+        self.assertIn("source direct: signed_up->verified", text)
+
+    def test_non_integer_rows_refused(self):
+        for bad in ("5", 2.5, True, -1):
+            with self.assertRaises(ValueError):
+                scorecard.build(funnel([row("w", "x", signed_up=bad)]))
+
+    def test_malformed_previous_refused(self):
+        for prev in ({}, {"by_source": {"x": 1}}, []):
+            with self.assertRaises(ValueError):
+                scorecard.build(funnel([]), previous=prev)
+
+    def test_native_pipe_escaped(self):
+        c = scorecard.build(funnel([]), native_csv="platform,metric,value\nx,a|b,1\n")
+        self.assertIn("a\\|b", scorecard.render(c))
+
+    def test_conversion_for_campaign(self):
+        c = scorecard.build(funnel([row("w", "x", "camp", signed_up=10, verified=5)]))
+        self.assertIn("campaign camp: signed_up->verified 50%", scorecard.render(c))
+
+    def test_cli_out_must_be_md_and_bad_previous(self):
+        d = Path(tempfile.mkdtemp())
+        (d / "f.json").write_text(json.dumps(funnel([])), encoding="utf-8")
+        self.assertEqual(cli.main(["scorecard", "--funnel", str(d / "f.json"), "--out", str(d / "s.json")]), 2)
+        self.assertEqual(cli.main(["scorecard", "--funnel", str(d / "f.json"), "--out", str(d / "s")]), 2)
+        (d / "p.json").write_text("{}", encoding="utf-8")
+        self.assertEqual(cli.main(["scorecard", "--funnel", str(d / "f.json"), "--previous", str(d / "p.json"),
+                                   "--out", str(d / "s.md")]), 2)
+        self.assertEqual(cli.main(["scorecard", "--funnel", str(d / "f.json"), "--out", str(d / "s.md")]), 0)
+        self.assertTrue((d / "s.json").is_file())
+
     def test_cli(self):
         d = Path(tempfile.mkdtemp())
         (d / "f.json").write_text(json.dumps(funnel([row("w1", "x", signed_up=6)])), encoding="utf-8")

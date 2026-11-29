@@ -46,7 +46,7 @@ def cmd_week(args) -> int:
 
 def cmd_leads(args) -> int:
     try:
-        res = leads.run(args.infile, args.out)
+        res = leads.run(args.infile, args.out or leads.repo_root() / ".local" / "leads")
     except ValueError as e:
         print(f"refused: {e}", file=sys.stderr)
         return 2
@@ -55,6 +55,9 @@ def cmd_leads(args) -> int:
 
 
 def cmd_scorecard(args) -> int:
+    if Path(args.out).suffix != ".md":
+        print("refused: --out must be a .md file (the JSON sidecar is written beside it)", file=sys.stderr)
+        return 2
     try:
         funnel = json.loads(Path(args.funnel).read_text(encoding="utf-8"))
         native = Path(args.native).read_text(encoding="utf-8") if args.native else None
@@ -93,7 +96,7 @@ def parser() -> argparse.ArgumentParser:
     w.set_defaults(fn=cmd_week)
     l = sub.add_parser("leads")
     l.add_argument("--in", dest="infile", required=True, help="JSON-lines inbox")
-    l.add_argument("--out", default=str(leads.repo_root() / ".local" / "leads"))
+    l.add_argument("--out", default=None, help="default <repo>/.local/leads")
     l.set_defaults(fn=cmd_leads)
     sc = sub.add_parser("scorecard")
     sc.add_argument("--funnel", required=True, help="funnel_report --json --by-campaign output")

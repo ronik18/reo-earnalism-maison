@@ -51,8 +51,19 @@ def build(funnel_json, native_csv=None, previous=None, posted_sources=None) -> d
     try:
         since, until, rows = funnel_json["since"], funnel_json["until"], funnel_json["rows"]
         weeks_span = (_when(until) - _when(since)).days / 7
+        if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
+            raise TypeError("rows must be a list of objects")
     except (KeyError, TypeError) as e:
-        raise ValueError(f"not a funnel_report --json document: missing {e}") from e
+        raise ValueError(f"not a funnel_report --json document: {e!r}") from e
+    for r in rows:
+        for st in STAGES:
+            v = r.get(st)
+            if v is not None and (isinstance(v, bool) or not isinstance(v, int) or v < 0):
+                raise ValueError(f"row {r.get('week')}/{r.get('source')}: {st} must be a whole number or null, got {v!r}")
+    if previous is not None and not (isinstance(previous, dict) and isinstance(previous.get("by_source"), dict)
+                                     and all(isinstance(t, dict) and isinstance(t.get("signed_up"), dict)
+                                             for t in previous["by_source"].values())):
+        raise ValueError("--previous is not a scorecard JSON written by this tool")
     by_source = _group(rows, "source")
     by_campaign = _group([r for r in rows if r.get("campaign")], "campaign")
     decisions = []
@@ -69,6 +80,8 @@ def build(funnel_json, native_csv=None, previous=None, posted_sources=None) -> d
     card = {"schema": "earnalism.social_scorecard.v1", "since": since, "until": until,
             "min_cell": funnel_json.get("min_cell"), "total": _totals(rows), "by_source": by_source,
             "by_campaign": by_campaign, "decisions": decisions,
+            "hidden_signup_sources": sorted(k for k, t in by_source.items()
+                                            if not t["signed_up"]["complete"] and t["signed_up"]["known"] == 0),
             "native": parse_native(native_csv) if native_csv else []}
     if previous:
         change = {}
@@ -88,6 +101,10 @@ def _table(title, groups):
     return lines
 
 
+def _esc(v):
+    return str(v).replace("|", "\\|")
+
+
 def render(card) -> str:
     lines = ["# Weekly scorecard", "", f"Window {card['since']} to {card['until']}. "
              f"Counts below min_cell ({card['min_cell']}) are hidden, so a sum shown as `>= n` is a lower bound.",
@@ -95,7 +112,9 @@ def render(card) -> str:
     lines += _table("Totals by source", card["by_source"]) + _table("Totals by campaign", card["by_campaign"])
     lines += ["", "## Stage conversion (only where both counts are exact)", ""]
     shown = False
-    for name, t in {**{f"source {k}": v for k, v in card["by_source"].items()}}.items():
+    named = {"total": card["total"], **{f"source {k}": v for k, v in card["by_source"].items()},
+             **{f"campaign {k}": v for k, v in card["by_campaign"].items()}}
+    for name, t in named.items():
         for k, v in t["conversion"].items():
             lines.append(f"- {name}: {k} {v}")
             shown = True
@@ -104,9 +123,12 @@ def render(card) -> str:
     lines += ["", "## Decisions", ""]
     lines += [f"- {d['action']}: {d.get('campaign') or d.get('source')} ({d['why']})" for d in card["decisions"]] \
         or ["- none"]
+    if card["hidden_signup_sources"]:
+        lines += ["", "Signups hidden (<5) for: " + ", ".join(card["hidden_signup_sources"])
+                  + ". They are not flagged for review because a hidden count may be above zero."]
     if card["native"]:
         lines += ["", "## Native analytics (as read by the owner)", "", "| platform | metric | value |", "|---|---|---|"]
-        lines += [f"| {n['platform']} | {n['metric']} | {n['value']} |" for n in card["native"]]
+        lines += [f"| {_esc(n['platform'])} | {_esc(n['metric'])} | {_esc(n['value'])} |" for n in card["native"]]
     if card.get("previous"):
         lines += ["", "## Against previous scorecard", ""]
         lines += [f"- {s}: signups {c:+d}" for s, c in card["previous"]["signed_up_change"].items()] or ["- no comparable sources"]
