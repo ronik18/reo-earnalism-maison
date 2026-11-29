@@ -1463,10 +1463,15 @@
     "job_id": "narration-4d5c214c-c1of2-u1",
     "title": "samapti",
     "month": "2026-11",
-    "units": 0.7286693888888888,
+    "units": 0.0,
     "state": "reserved",
     "edition_id": "2be3bc99-f143-4aa4-b080-ade26f7e381a",
-    "root": "samapti"
+    "root": "samapti",
+    "reserved_units": 0.7286693888888888,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-11-29T09:41:19+00:00",
+    "modal_runs_issued": 1
   },
   {
     "job_id": "narration-4d5c214c-c2of2-u1",
@@ -2163,6 +2168,14 @@
         "usd": 0.5802525000000001,
         "seconds": 0.0,
         "at": "2026-11-29T09:41:16+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "narration-4d5c214c-c1of2-u1#1",
+        "job_id": "narration-4d5c214c-c1of2-u1",
+        "usd": 0.62493,
+        "seconds": 0.0,
+        "at": "2026-11-29T09:41:19+00:00",
         "status": "pending"
       }
     ]
