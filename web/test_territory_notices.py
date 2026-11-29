@@ -36,9 +36,11 @@ class TerritoryNoticeConfigTests(TestCase):
         rows = self.shipped()
         for code in ('US', 'GB'):
             body = ' '.join(s['body'] for s in rows[code]['sections'])
-            for phrase in ('Paddle.com Market Limited', 'merchant of record', 'name, email address, billing address or country and payment details',
-                           'independent controller', 'paddle.com/legal/privacy', 'order and transaction references'):
+            for phrase in ('Paddle.com Market Limited', 'merchant of record', 'your email address, country (and postal code where required) and payment details',
+                           'Paddle’s privacy notice at paddle.com/legal/privacy explains how Paddle uses this information', 'order and transaction references'):
                 self.assertIn(phrase, body, code)
+            for overstated in ('your name', 'billing address', 'independent controller'):
+                self.assertNotIn(overstated, body, code)
         self.assertNotIn('Paddle', ' '.join(s['body'] for c in ('IN', 'BR', 'SG') for s in rows[c]['sections']))
 
     def test_in_privacy_names_razorpay_for_purchases(self):
@@ -74,14 +76,33 @@ class TerritoryNoticePageTests(TestCase):
         self.assertContains(response, 'Only for Pass purchases: Paddle.com sells the Pass as merchant of record in the United States and the United Kingdom, and Razorpay processes Pass payments in India')
 
     def test_paid_plan_terms_only_when_free_access_is_off(self):
-        with override_settings(FREE_ACCESS_ENABLED=True):
-            self.assertNotContains(self.client.get('/en/terms/'), 'Paid plans')
+        free_lines = ('not part of this free service', 'free-service terms', 'do not commit you to a future paid offer', 'Free access · Updated',
+                      'provides free account and reading services', 'New paid purchases are disabled during free access',
+                      'বিনামূল্যে প্রবেশাধিকার চলাকালীন নতুন অর্থপ্রদত্ত কেনাকাটা বন্ধ')
+        for locale in ('en', 'bn'):
+            with self.subTest(locale=locale), override_settings(FREE_ACCESS_ENABLED=True):
+                response = self.client.get(f'/{locale}/terms/', follow=True)
+                self.assertNotContains(response, 'Paid plans')
+                self.assertNotContains(response, 'renews automatically')
+                self.assertContains(response, 'not part of this free service')
+                self.assertContains(response, 'Free access · Updated 28 November 2026')
+            with self.subTest(locale=locale), override_settings(FREE_ACCESS_ENABLED=False):
+                response = self.client.get(f'/{locale}/terms/', follow=True)
+                self.assertContains(response, 'Paid plans')
+                self.assertContains(response, 'renews automatically at the price shown when you bought it until you cancel')
+                self.assertContains(response, 'Paddle’s buyer terms')
+                self.assertContains(response, 'it does not renew automatically')
+                self.assertContains(response, 'Updated 28 November 2026')
+                for line in free_lines:
+                    self.assertNotContains(response, line)
+
+    @override_settings(INDIA_FIRST_LAUNCH_ENABLED=False)
+    def test_base_terms_drop_free_access_lines_in_paid_mode(self):
         with override_settings(FREE_ACCESS_ENABLED=False):
             response = self.client.get('/en/terms/')
             self.assertContains(response, 'Paid plans')
-            self.assertContains(response, 'renews automatically at the price shown when you bought it until you cancel')
-            self.assertContains(response, 'Paddle’s buyer terms')
-            self.assertContains(response, 'it does not renew automatically')
+            self.assertNotContains(response, 'New paid purchases are disabled during free access')
+            self.assertNotContains(response, 'any future commercial offer')
 
     def test_terms_name_the_active_countries(self):
         response = self.client.get('/en/terms/')

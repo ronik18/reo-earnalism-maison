@@ -125,8 +125,20 @@ class RevenueTests(TestCase):
         january=month_report(date(2027,1,1))['by_currency']['USD']
         self.assertEqual((january['by_source']['pass'],january['set_aside_due_minor']),(-344,0))
 
+    def test_estimated_refund_shares_are_flagged_in_the_report(self):
+        payment=self.paddle_payment();Payment.objects.filter(pk=payment.pk).update(status='refunded')
+        self.processed_refund(payment,share_estimated=True)
+        usd=month_report(MONTH)['by_currency']['USD']
+        self.assertEqual((usd['by_source']['pass'],usd['estimated_refund_shares'],usd['estimated_refund_shares_minor']),(0,1,344))
+        out=io.StringIO();call_command('revenue_report','--month','2026-12',stdout=out)
+        self.assertIn('ESTIMATED refund earnings: 1 refund(s), 344 USD',out.getvalue())
+        self.assertEqual(month_report(MONTH)['by_currency']['INR']['estimated_refund_shares'],0)
+
     def test_refund_earnings_share_is_enforced_by_the_database(self):
         payment=self.paddle_payment()
+        # An estimate needs a share, and never exceeds the payment's own payout earnings.
+        with self.assertRaises(IntegrityError),transaction.atomic(): self.processed_refund(payment,payout_currency=None,payout_earnings_minor=None,share_estimated=True)
+        with self.assertRaises(IntegrityError),transaction.atomic(): self.processed_refund(payment,payout_earnings_minor=345,share_estimated=True)
         for kw in (dict(payout_currency=None,payout_earnings_minor=None),dict(payout_currency='GBP'),dict(payout_earnings_minor=None)):
             with self.assertRaises(IntegrityError),transaction.atomic(): self.processed_refund(payment,**kw)
         with self.assertRaises(IntegrityError),transaction.atomic(): self.processed_refund(payment,status='approved',processed_at=None)  # share only once processed

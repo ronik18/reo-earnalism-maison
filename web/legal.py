@@ -36,6 +36,15 @@ PAID_PLANS=('Paid plans', 'অর্থপ্রদত্ত পরিকল্�
  'যুক্তরাষ্ট্র ও যুক্তরাজ্যে Paddle.com মার্চেন্ট অফ রেকর্ড হিসেবে পাস বিক্রি করে, এবং ফেরতসহ কেনাকাটায় Paddle-এর ক্রেতার শর্ত (paddle.com/legal/checkout-buyer-terms) প্রযোজ্য। সেখানে পাস মাসিক বা বার্ষিক সদস্যতা, যা বাতিল না করা পর্যন্ত কেনার সময় দেখানো দামে স্বয়ংক্রিয়ভাবে নবায়ন হয়। প্রযোজ্য হলে যুক্তরাষ্ট্রের বিক্রয় কর চেকআউটে যোগ হয়; যুক্তরাজ্যের দামে ভ্যাট ধরা আছে। অ্যাকাউন্ট থেকে প্রথমে বাতিল পর্যালোচনা, তারপর বাতিলের অনুরোধ নিশ্চিত করে বাতিল করা যায়; ইতিমধ্যে পরিশোধিত সময়ের শেষ পর্যন্ত প্রবেশাধিকার থাকে এবং আর কোনো অর্থ নেওয়া হয় না। ভারতে রিও এন্টারপ্রাইজ Razorpay-এর মাধ্যমে পরিশোধিত অগ্রিম মাসিক বা বার্ষিক পাস বিক্রি করে; এটি স্বয়ংক্রিয়ভাবে নবায়ন হয় না। ভারতে ফেরতের জন্য অ্যাকাউন্ট থেকে অনুরোধ করুন বা sales@reoenterprise.org-এ লিখুন; প্রতিটি অনুরোধ পর্যালোচনা করা হয়। এই শর্ত আপনার আইনগত অধিকারকে প্রভাবিত করে না।')
 
 
+# Paid mode wording for the base terms (en, bn): no "disabled during free access" or "future commercial offer" lines.
+PAID_SCOPE={
+ 'Current availability': ('This is the Earnalism service. Draft titles are restricted to authorized review. A visible format, preview or prototype does not establish a purchase, subscription, offline licence or public release. Audio/video and offline access are offered only where enabled for an eligible released edition. Paid plans, where offered, are described under Paid plans.',
+  'এটি আর্নালিজমের পরিষেবা। খসড়া বই কেবল অনুমোদিত পর্যালোচনার জন্য। কোনো ফরম্যাট, নমুনা বা প্রোটোটাইপ দেখা মানেই কেনা, সদস্যতা, অফলাইন লাইসেন্স বা প্রকাশ নয়। যোগ্য প্রকাশিত সংস্করণে চালু থাকলেই অডিও/ভিডিও ও অফলাইন সুবিধা পাওয়া যায়। যেখানে অর্থপ্রদত্ত পরিকল্পনা দেওয়া হয়, তা "অর্থপ্রদত্ত পরিকল্পনা" অংশে বর্ণিত।'),
+ 'Questions and final terms': ('Contact sales@reoenterprise.org for support, privacy and rights concerns. These terms do not waive statutory rights.',
+  'সহায়তা, গোপনীয়তা ও অধিকারসংক্রান্ত বিষয়ে sales@reoenterprise.org-এ লিখুন। এই শর্ত আইনগত অধিকার বাতিল করে না।'),
+}
+
+
 def _join(names):
     return names[0] if len(names)==1 else ', '.join(names[:-1])+' and '+names[-1]
 
@@ -49,8 +58,10 @@ def active_countries(adult_only=None):
 
 def _notice(request, locale, kind, sections):
     if locale not in ("en","bn"):raise Http404
-    if kind=='terms' and not getattr(settings,'FREE_ACCESS_ENABLED',False):
-        sections=[*sections,PAID_PLANS]
+    free=bool(getattr(settings,'FREE_ACCESS_ENABLED',False))
+    if kind=='terms' and not free:
+        # Paid mode: free-service sentences never sit beside the paid-plan terms (Task 10 fix round 1).
+        sections=[(r[0],r[1],*PAID_SCOPE.get(r[0],(r[2],r[3]))) for r in sections]+[PAID_PLANS]
     if kind=='terms' and getattr(settings,'FREE_ACCESS_ENABLED',False):
         sections=[('Free access', 'বিনামূল্যে প্রবেশাধিকার', 'Eligible released content is free in approved territories. No payment details or automatic subscription are required. Struck-through INR values on the Pass page are planned reference prices, not previous selling prices or discounts. Any future paid plan requires a separate explicit choice. Existing provider agreements, financial history and cancellation controls are retained; free access alone does not cancel an existing agreement.', 'অনুমোদিত অঞ্চলে প্রকাশিত ও উপলব্ধ বিষয়বস্তুতে বিনামূল্যে প্রবেশাধিকার রয়েছে। পেমেন্টের তথ্য বা স্বয়ংক্রিয় সাবস্ক্রিপশন লাগবে না। পাস পাতায় কাটা ভারতীয় রুপির মূল্যগুলি প্রস্তাবিত নির্দেশক মূল্য, আগের বিক্রয়মূল্য বা ছাড় নয়। ভবিষ্যতে অর্থপ্রদত্ত পরিকল্পনার জন্য পৃথক স্পষ্ট সম্মতি লাগবে। বিদ্যমান পেমেন্ট-প্রদানকারীর চুক্তি, আর্থিক ইতিহাস ও বাতিলের নিয়ন্ত্রণ থাকবে; বিনামূল্যে প্রবেশাধিকার কোনো বিদ্যমান চুক্তি নিজে থেকে বাতিল করে না।'),*sections]
     if getattr(settings, 'INDIA_FIRST_LAUNCH_ENABLED', False):
@@ -58,10 +69,11 @@ def _notice(request, locale, kind, sections):
             countries=_join(active_countries());open_names=active_countries(adult_only=False);adult_names=active_countries(adult_only=True)
             ages=(f"In {_join(open_names)}, readers of any age can create an account after accepting these terms and the account privacy notice; a parent or legal guardian can help a younger reader. " if open_names else '')+(f"In {_join(adult_names)}, accounts are for people aged 18 or older. " if adult_names else '')
             replacements = {
-                'Availability': f'Earnalism provides free account and reading services in {countries}. Only content and formats that are actually released and made available to you can be used. Draft books remain private; creating an account does not publish a book, grant redistribution rights or promise that a particular title is available. New paid purchases and automatic subscriptions are not part of this free service.',
+                'Availability': (f'Earnalism provides free account and reading services in {countries}. Only content and formats that are actually released and made available to you can be used. Draft books remain private; creating an account does not publish a book, grant redistribution rights or promise that a particular title is available. New paid purchases and automatic subscriptions are not part of this free service.' if free else
+                    f'Earnalism provides account and reading services in {countries}. Only content and formats that are actually released and made available to you can be used. Draft books remain private; creating an account does not publish a book, grant redistribution rights or promise that a particular title is available. Paid plans, where offered, are described under Paid plans.'),
                 'Accounts and permitted use': 'Earnalism is for readers of any age. '+ages+'Give accurate information, keep credentials private and use the account only as authorized.',
                 'Content and regional access': f'Account and reading services are currently available in {countries}. The library includes books in every available language; you choose which language and which book to explore with the optional book-language filter. Each edition is released only where its rights are cleared.',
-                'Questions and final terms': 'For help, correction, withdrawal, account disputes, content-rights concerns or a grievance, write to sales@reoenterprise.org. Ronik Basak is the designated Chief of Operations / Grievance Officer. Grievances are handled expeditiously and within one month of receipt. These free-service terms do not waive statutory rights or commit you to a future paid offer.',
+                'Questions and final terms': 'For help, correction, withdrawal, account disputes, content-rights concerns or a grievance, write to sales@reoenterprise.org. Ronik Basak is the designated Chief of Operations / Grievance Officer. Grievances are handled expeditiously and within one month of receipt. '+('These free-service terms do not waive statutory rights or commit you to a future paid offer.' if free else 'These terms do not waive statutory rights.'),
             }
             # Preserve the already reviewed financial/history boundary and update
             # only the account/service scope for the approved India-first launch.
@@ -75,8 +87,8 @@ def _notice(request, locale, kind, sections):
             ]
             if getattr(settings,'GUARDIAN_AUTHORIZATION_ENABLED',False) and 'IN' in settings.MAISON_SERVICE_TERRITORIES:
                 sections.append(('Parents and younger readers in India', '', 'In India a parent or legal guardian who is 18 or older can also create and manage an account for a younger reader from the guardian page. They sign in to their own verified account, read the parent explanation and give specific electronic permission for that reader’s sign-in, security and requested reading features. This declaration is recorded permission, not an independently verified identity, age or custody check, and no date of birth, identity document or payment card is requested. Parents can withdraw permission from the guardian page; withdrawal ends the managed reader’s sessions but does not instantly erase retained records or copies already downloaded. Export or deletion of someone else’s data needs the specific current authority for that request, and parent status alone does not expose private reading notes. A reader who is now 18 or older can use the “I’m 18 now” route to keep the same account under their own permission, which ends previous guardian permissions and sessions.', ''))
-        legal_draft = 'Free access · Updated 28 November 2026'
-        legal_review = f'Earnalism provides free account and reading services in {_join(active_countries())}, with one library across book languages. These notices explain the information used for those services and your rights in each country. Only eligible released content is available; drafts remain private.'
+        legal_draft = 'Free access · Updated 28 November 2026' if free else 'Updated 28 November 2026'
+        legal_review = f'Earnalism provides {"free " if free else ""}account and reading services in {_join(active_countries())}, with one library across book languages. These notices explain the information used for those services and your rights in each country. Only eligible released content is available; drafts remain private.'
     else:
         legal_draft = COPY['draft'][0]
         legal_review = COPY['review'][0]

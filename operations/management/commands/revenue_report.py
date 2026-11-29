@@ -35,6 +35,8 @@ class Command(BaseCommand):
             for s,v in b['by_source'].items():
                 label=('pass (Paddle earnings: net of tax and Paddle fee, less refunded earnings)' if paddle else 'pass (invoiced prepaid orders; refunds not deducted)') if s=='pass' else s
                 w(f"{label:<12}{v:>14}")
+            if b['estimated_refund_shares']:
+                w(f"ESTIMATED refund earnings: {b['estimated_refund_shares']} refund(s), {b['estimated_refund_shares_minor']} {cur} (Paddle gave no payout totals; staff review)")
             w(f"{'total':<12}{b['total_minor']:>14}")
             w(f"{'set-aside (on Paddle earnings)' if paddle else 'set-aside (on invoiced figures)':<12}{b['set_aside_due_minor']:>14}")
         w(f"spends: {len(r['spends'])}")

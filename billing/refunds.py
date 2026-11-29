@@ -106,14 +106,23 @@ def _adjustment_holds(adj,payment,row):
 
 def _refund_payout(adj,payment):
     """Maison's earnings share of an approved refund adjustment, from its `payout_totals` (spec 9), in the payment's
-    payout currency. A missing, malformed or foreign-currency share is never guessed: the refund waits for review."""
+    payout currency: (currency, earnings, estimated). Paddle documents `payout_totals` as nullable, so a missing,
+    malformed or foreign-currency share never blocks the refund: the share falls back to the payment's own payout
+    earnings in its payout currency, flagged as estimated for staff review (fix round 1, review I1)."""
     from .paddle_lifecycle import _amount
     payout=adj.get('payout_totals') if isinstance(adj.get('payout_totals'),dict) else {}
     try:earnings=_amount(payout.get('earnings'))
     except DomainError:earnings=None
-    if earnings is None or payout.get('currency_code')!=payment.payout_currency:
-        raise DomainError('awaiting_resolution','Refund adjustment payout totals are missing or in another payout currency.',409)
-    return payout['currency_code'],earnings
+    if earnings is not None and payout.get('currency_code')==payment.payout_currency:
+        return payment.payout_currency,earnings,False
+    return payment.payout_currency,payment.payout_earnings_minor,True
+
+
+def _share_review(order,payment,row,identity):
+    """A blocked staff review (no refund_id: the worker never acts on it) for an estimated refund earnings share."""
+    OutboxJob.objects.get_or_create(dedupe_key=f'refund-share-review:{row.id}',defaults={'kind':'refund_review','actor':order.user,
+        'payload':{'order_id':str(order.id),'payment_id':str(payment.id),'adjustment_id':identity,'reviewed_refund_id':str(row.id),
+                   'reason':'refund_share_estimated'},'not_before':timezone.now()})
 
 
 def paddle_refund(job,refund_id):
@@ -190,8 +199,9 @@ def apply_refund_adjustment(refund_id,adj):
             row.provider_refund_id=identity;row.status=state;row.version+=1
             if state=='processed':
                 row.processed_at=timezone.now()
-                row.payout_currency,row.payout_earnings_minor=_refund_payout(adj,payment)
+                row.payout_currency,row.payout_earnings_minor,row.share_estimated=_refund_payout(adj,payment)
             row.save()
+            if state=='processed' and row.share_estimated:_share_review(order,payment,row,identity)
         cancel=False
         if state=='processed':
             payment.status='refunded';payment.version+=1;payment.save()

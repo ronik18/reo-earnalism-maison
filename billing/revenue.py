@@ -2,7 +2,7 @@
 import re
 from datetime import date,timedelta
 from django.conf import settings
-from django.db.models import Sum
+from django.db.models import Count,Sum
 from django.utils import timezone
 from .models import Invoice,Payment,Refund,RevenueEntry,ReinvestmentEntry
 from .revenue_models import SOURCES
@@ -16,7 +16,8 @@ def _month_bounds(month):
 
 
 def _currency_block(currency,paddle):
-    return {'by_source':{s:0 for s in SOURCES},'pass_basis':'paddle_earnings' if paddle else 'invoiced','total_minor':0,'set_aside_due_minor':0}
+    return {'by_source':{s:0 for s in SOURCES},'pass_basis':'paddle_earnings' if paddle else 'invoiced','total_minor':0,'set_aside_due_minor':0,
+            'estimated_refund_shares':0,'estimated_refund_shares_minor':0}
 
 
 def month_report(month):
@@ -49,6 +50,9 @@ def month_report(month):
         payment__order__test_only=False,payout_earnings_minor__isnull=False,processed_at__date__gte=start,processed_at__date__lt=end)
     for row in refunds.values('payout_currency').annotate(total=Sum('payout_earnings_minor')):
         b=block(row['payout_currency'],True);b['pass_basis']='paddle_earnings';b['by_source']['pass']-=row['total']
+    # Shares Paddle did not report (payout_totals null or unusable) are the payment's own earnings: flagged for review.
+    for row in refunds.filter(share_estimated=True).values('payout_currency').annotate(n=Count('id'),total=Sum('payout_earnings_minor')):
+        b=block(row['payout_currency'],True);b['estimated_refund_shares']=row['n'];b['estimated_refund_shares_minor']=row['total']
     for row in RevenueEntry.objects.filter(month=start).values('source','currency').annotate(total=Sum('amount_minor')):
         block(row['currency'])['by_source'][row['source']]+=row['total']
     for b in blocks.values():

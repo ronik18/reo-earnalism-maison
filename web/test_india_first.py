@@ -111,6 +111,7 @@ class IndiaFirstScreensTests(TestCase):
         self.assertEqual(update.call_args.kwargs['email'],'same-reader@example.test')
         self.assertIs(update.call_args.kwargs['account_terms_consent'],True)
 
+    @override_settings(FREE_ACCESS_ENABLED=True)  # the free-scope copy; paid mode: web.test_territory_notices
     def test_india_legal_copy_is_public_free_scope_without_worldwide_or_custody_claim(self):
         for path in ['/en/privacy/','/en/terms/','/en/contact/']:
             response=self.client.get(path);self.assertEqual(response.status_code,200)

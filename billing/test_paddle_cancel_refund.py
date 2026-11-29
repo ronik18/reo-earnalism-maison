@@ -84,8 +84,8 @@ class PaddleCancelRefundTests(PaddleFixtures, TestCase):
     def cancel_job(self, sub):
         return OutboxJob.objects.get(dedupe_key=f'subscription.cancel:{sub.pk}')
 
-    def approved_refund(self, order, payment):
-        _, body = request_refund(self.user, order.pk, uuid.uuid4(), 'other', 'Please refund')
+    def approved_refund(self, order, payment, user=None):
+        _, body = request_refund(user or self.user, order.pk, uuid.uuid4(), 'other', 'Please refund')
         refund = Refund.objects.get(pk=body['refund_id'])
         self.assertEqual(refund.proposed_amount_minor, payment.amount_minor)
         approve_refund(self.staff, refund.pk, payment.amount_minor, refund.version, uuid.uuid4())
@@ -306,7 +306,8 @@ class PaddleCancelRefundTests(PaddleFixtures, TestCase):
         self.assertEqual(refund.status, 'processed')
         self.assertIsNotNone(refund.processed_at)
         # Task 10: Maison's earnings share of the refund, from the adjustment's payout_totals, for the revenue record.
-        self.assertEqual((refund.payout_currency, refund.payout_earnings_minor), ('USD', 344))
+        self.assertEqual((refund.payout_currency, refund.payout_earnings_minor, refund.share_estimated), ('USD', 344, False))
+        self.assertFalse(OutboxJob.objects.filter(dedupe_key=f'refund-share-review:{refund.pk}').exists())
         self.assertEqual((payment.status, order.fulfillment_status), ('refunded', 'refunded'))
         self.assertIsNotNone(Entitlement.objects.get(order=order).revoked_at)
         self.assertTrue(sub.cancel_at_period_end)
@@ -316,18 +317,27 @@ class PaddleCancelRefundTests(PaddleFixtures, TestCase):
             request_refund(self.user, order.pk, uuid.uuid4(), 'other', 'Again')
         self.assertEqual(error.exception.code, 'refund_unavailable')
 
-    def test_approved_refund_without_payout_totals_waits_for_review(self):
+    def test_approved_refund_without_usable_payout_totals_still_revokes_and_flags_estimate(self):
+        """Fix round 1 (review I1): Paddle documents payout_totals as nullable. An approved refund always revokes; an
+        unusable share falls back to the payment's own payout earnings, flagged as estimated, with a staff review."""
         from .refunds import apply_refund_adjustment
-        order, _, payment = self.paid()
-        refund = self.approved_refund(order, payment)
-        for changes in ({'payout_totals': None}, {'payout_totals': {'currency_code': 'GBP', 'earnings': '344'}},
-                        {'payout_totals': {'currency_code': 'USD', 'earnings': '-344'}}):
-            with self.assertRaises(DomainError) as error:
-                apply_refund_adjustment(refund.pk, adjustment(payment, 'approved', refund=refund, **changes))
-            self.assertEqual(error.exception.code, 'awaiting_resolution')
-        refund.refresh_from_db(); payment.refresh_from_db()
-        self.assertEqual((refund.status, refund.payout_earnings_minor, payment.status), ('approved', None, 'captured'))
-        self.assertIsNone(Entitlement.objects.get(order=order).revoked_at)
+        cases = {'null': {'payout_totals': None}, 'other_currency': {'payout_totals': {'currency_code': 'GBP', 'earnings': '344'}},
+                 'malformed': {'payout_totals': {'currency_code': 'USD', 'earnings': '-344'}}}
+        for name, changes in cases.items():
+            with self.subTest(name):
+                user = member(f'share-{name}@example.test', 'US')
+                order, sub, payment = self.paid(user, sub_id='sub_' + uuid.uuid4().hex[:26])
+                refund = self.approved_refund(order, payment, user)
+                record = adjustment(payment, 'approved', refund=refund, **changes)
+                self.assertEqual(apply_refund_adjustment(refund.pk, record)['status'], 'processed')
+                refund.refresh_from_db(); payment.refresh_from_db(); order.refresh_from_db()
+                self.assertEqual((refund.status, refund.payout_currency, refund.payout_earnings_minor, refund.share_estimated),
+                                 ('processed', payment.payout_currency, payment.payout_earnings_minor, True))
+                self.assertEqual((payment.status, order.fulfillment_status), ('refunded', 'refunded'))
+                self.assertIsNotNone(Entitlement.objects.get(order=order).revoked_at)
+                review = OutboxJob.objects.get(dedupe_key=f'refund-share-review:{refund.pk}')
+                self.assertEqual((review.kind, review.payload['reason'], review.payload['adjustment_id']), ('refund_review', 'refund_share_estimated', record['id']))
+                self.assertNotIn('refund_id', review.payload)  # a review for staff: the worker never re-runs the refund
 
     def test_refund_after_unknown_create_reconciles_by_get(self):
         order, _, payment = self.paid()

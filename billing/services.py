@@ -302,7 +302,10 @@ def apply_synthetic_refund(refund_id,provider_refund_id):
             if row.provider_refund_id!=provider_refund_id:raise DomainError('refund_identity_mismatch','Refund identity changed.',409)
             return refund_data(row)
         if row.status not in ['approved','submitted','pending']:raise DomainError('invalid_refund_state','Refund has not been approved.',409)
-        row.status='processed';row.provider_refund_id=provider_refund_id;row.processed_at=timezone.now();row.version+=1;row.save()
+        row.status='processed';row.provider_refund_id=provider_refund_id;row.processed_at=timezone.now();row.version+=1
+        if payment.provider=='paddle':  # local fixture: no Paddle payout_totals, so the share is the estimate (Task 10)
+            row.payout_currency,row.payout_earnings_minor,row.share_estimated=payment.payout_currency,payment.payout_earnings_minor,True
+        row.save()
         total=payment.refunds.filter(status='processed').aggregate(n=Sum('amount_minor'))['n'] or 0
         payment.status='refunded' if total==payment.amount_minor else 'partially_refunded';payment.version+=1;payment.save()
         if total==payment.amount_minor:
