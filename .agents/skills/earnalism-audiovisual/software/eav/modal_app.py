@@ -81,6 +81,10 @@ def _iso(t: float) -> str:
     return datetime.fromtimestamp(t, timezone.utc).isoformat()
 
 
+class SpawnRejected(Exception):
+    """Modal refused the spawn before accepting the call (an invalid or unknown function): nothing started."""
+
+
 def authorized(header, expected) -> bool:
     """Authorization: Bearer <key>, compared in constant time with the Secret's key; an unset key never passes."""
     if not expected or not isinstance(header, str) or not header.startswith("Bearer "):
@@ -173,10 +177,14 @@ def handle_submit(auth, job_id, body, jobs_dir: Path, key, claims, spawn) -> tup
         shutil.rmtree(tmp, ignore_errors=True)
     try:
         call_id = spawn(doc["gpu_function"], job_id)
-    except Exception as e:   # nothing started: the id may be submitted again
+    except SpawnRejected as e:   # Modal definitely refused the call before accepting it: nothing started
         shutil.rmtree(d, ignore_errors=True)
         claims.release(job_id)
-        return 503, {"error": f"spawn failed, nothing ran: {type(e).__name__}", "nothing_ran": True}
+        return 503, {"error": f"spawn failed, nothing ran: {e}", "nothing_ran": True}
+    except Exception as e:   # R1: it may have been accepted (e.g. a reset after the request was sent)
+        _write_state(d, {**state, "spawn_unconfirmed": True, "spawn_error": type(e).__name__})
+        return 500, {"job_id": job_id, "error": f"spawn unconfirmed: {type(e).__name__}; the claim is kept",
+                     "unconfirmed": True}
     # call.json is written only here: the runner owns state.json, so the two never overwrite each other
     (d / "call.json").write_text(json.dumps({"call_id": call_id}) + "\n", encoding="utf-8")
     return 202, {**state, "call_id": call_id}
@@ -458,7 +466,10 @@ if modal is not None:
 
         def spawn(fn, job_id):
             jobs_volume.commit()
-            return RUNNERS[fn].spawn(job_id).object_id
+            try:
+                return RUNNERS[fn].spawn(job_id).object_id
+            except (modal.exception.InvalidError, modal.exception.NotFoundError) as e:   # refused before acceptance
+                raise SpawnRejected(type(e).__name__) from None
 
         def call_state(call_id):
             try:

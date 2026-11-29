@@ -198,8 +198,58 @@ class LedgerModalTests(unittest.TestCase):
         self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 80.0)
         with self.assertRaises(budget.BudgetExceeded):
             self.ledger.mark_modal("b", "2026-11", 25.0, {})
-        self.ledger.record_modal_bill("2026-11", 10.0, "test")      # the estimates are higher: they count
-        self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 30.0)
+        self.ledger.record_modal_bill("2026-11", 10.0, "test")      # the latest bill covers the jobs before it
+        self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 10.0)
+
+    def at(self, when):
+        return mock.patch.object(budget, "_utcnow", lambda: when)
+
+    def test_the_cap_is_the_bill_plus_estimates_marked_or_settled_after_it(self):
+        """N1: a bill is a snapshot; jobs marked or settled after it are added on top, never max()ed away."""
+        with self.at("2026-11-05T00:00:00+00:00"):
+            self.ledger.mark_modal("a", "2026-11", 40.0, {})
+        with self.at("2026-11-10T00:00:00+00:00"):
+            self.ledger.record_modal_bill("2026-11", 60.0, "test")
+        self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 60.0)    # a is inside the bill
+        with self.at("2026-11-12T00:00:00+00:00"):
+            self.ledger.mark_modal("b", "2026-11", 25.0, {})
+        self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 85.0)    # 60 + b, not max(65, 60)
+        with self.at("2026-11-13T00:00:00+00:00"):
+            self.ledger.settle("a", 0.1, modal={"usd_estimate": 5.0})       # settled after the bill: counted again
+        self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 90.0)
+        with self.at("2026-11-14T00:00:00+00:00"):
+            self.ledger.record_modal_bill("2026-11", 70.0, "test")          # the latest bill covers them all
+        self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 70.0)
+
+    def test_an_unreadable_bills_file_raises_and_is_never_overwritten(self):
+        """N2: a missing file is no bill; a file that exists but cannot be read stops the check."""
+        self.assertIsNone(self.ledger.modal_bill("2026-11"))
+        self.ledger.bills_path.write_text("{not json", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "modal-bills"):
+            self.ledger.modal_spent("2026-11")
+        with self.assertRaisesRegex(ValueError, "modal-bills"):
+            self.ledger.mark_modal("a", "2026-11", 1.0, {})
+        with self.assertRaisesRegex(ValueError, "modal-bills"):
+            self.ledger.record_modal_bill("2026-11", 1.0, "test")
+        self.assertEqual(self.ledger.bills_path.read_text(encoding="utf-8"), "{not json")
+        self.ledger.bills_path.write_text('{"months": []}', encoding="utf-8")   # parses, but not the shape
+        with self.assertRaisesRegex(ValueError, "modal-bills"):
+            self.ledger.modal_spent("2026-11")
+
+    def test_reserve_and_settle_take_the_same_ledger_lock_as_the_marks(self):
+        taken = []
+        real = budget.Ledger.locked
+
+        def spy(led):
+            taken.append(1)
+            return real(led)
+        with mock.patch.object(budget.Ledger, "locked", spy):
+            self.ledger.reserve("t", "2026-11", 1.0, "c")
+            self.ledger.settle("c", 0.5)
+            self.ledger.mark_modal("a", "2026-11", 1.0, {})
+        self.assertEqual(len(taken), 3)
+        with self.ledger.locked():                    # re-entrant in one process: no self-deadlock
+            self.ledger.reserve("t", "2026-11", 1.0, "d")
 
     def test_modal_route_entries_are_outside_the_colab_month_cap_but_inside_the_title_cap(self):
         """Controller ruling: Modal jobs count against the title CU cap, the US$ cap and cost-report, not the 100 CU
@@ -455,6 +505,33 @@ class ModalCliTests(unittest.TestCase):
         self.assertEqual(code, 2, out)
         self.assert_unconfirmed(out)
         self.assertIn("unconfirmed", out)
+
+    def test_a_2xx_reply_that_is_not_json_is_an_unconfirmed_submit(self):
+        self.build()
+        real = self.fake.__call__
+
+        def html(req, timeout=None):
+            if req.get_method() == "POST":
+                real(req, timeout)
+                return Resp(200, b"<html>gateway</html>", "text/html")
+            return real(req, timeout)
+        mock.patch.object(modal_route, "_urlopen", html).start()
+        code, out = self.modal_run()
+        self.assertEqual(code, 2, out)
+        self.assert_unconfirmed(out)
+
+    def test_an_unreadable_bills_file_stops_submits(self):
+        self.build()
+        led = budget.Ledger(self.ledger_path())
+        led.bills_path.write_text("garbage", encoding="utf-8")
+        code, out = self.modal_run()
+        self.assertEqual(code, 2, out)
+        self.assertIn("modal-bills", out)
+        self.assertEqual(self.fake.calls, [])
+        self.assertNotIn("modal", self.entry())
+        code, out = run("modal-reconcile", "--root", self.root, "--usd", 5, "--month", modal_route.month_now())
+        self.assertEqual(code, 2, out)
+        self.assertEqual(led.bills_path.read_text(encoding="utf-8"), "garbage")
 
     def test_a_read_timeout_after_the_submit_is_a_lost_reply(self):
         self.build()
@@ -716,14 +793,27 @@ class ModalAppTests(unittest.TestCase):
         code, body = modal_app.handle_status("Bearer k", "j-1", self.jobs, "k", self.claims, None)
         self.assertEqual((code, body["state"]), (200, "claimed"))       # claimed, not 404: never resubmit
 
-    def test_a_failed_spawn_says_nothing_ran_and_frees_the_id(self):
+    def test_a_spawn_modal_definitely_rejected_says_nothing_ran_and_frees_the_id(self):
         def boom(fn, jid):
-            raise RuntimeError("no capacity")
+            raise modal_app.SpawnRejected("InvalidError")
         code, body = modal_app.handle_submit("Bearer k", "j-1", self.submission(), self.jobs, "k", self.claims, boom)
         self.assertEqual(code, 503)
         self.assertTrue(body["nothing_ran"])
         self.assertFalse((self.jobs / "j-1").exists())
         self.assertIsNone(self.claims.get("j-1"))
+
+    def test_any_other_spawn_error_is_unconfirmed_and_keeps_the_claim(self):
+        """R1: an exception after Modal may have accepted the call is not proof that nothing ran."""
+        def boom(fn, jid):
+            raise ConnectionError("reset after send")
+        code, body = modal_app.handle_submit("Bearer k", "j-1", self.submission(), self.jobs, "k", self.claims, boom)
+        self.assertEqual(code, 500)
+        self.assertTrue(body["unconfirmed"])
+        self.assertNotIn("nothing_ran", body)
+        self.assertTrue((self.jobs / "j-1" / "state.json").is_file())
+        self.assertIsNotNone(self.claims.get("j-1"))
+        self.assertTrue(json.loads((self.jobs / "j-1" / "state.json").read_text())["spawn_unconfirmed"])
+        self.assertFalse(modal_route.nothing_ran(modal_route.ModalHTTPError(500, "x", body)))
 
     def test_submit_refuses_bad_auth_and_bad_submissions_before_storing(self):
         never = lambda fn, jid: self.fail("spawned")

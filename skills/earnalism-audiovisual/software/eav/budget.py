@@ -28,6 +28,20 @@ MONTH_CAP = 100.0
 # lifetime CU cap and cost-report, never against the 100 CU Colab month cap.
 MODAL_MONTH_CAP_USD = 100.0
 ROUTE_MODAL = "modal"
+_HELD = {}   # ledger lock depth per lock path in this process (Ledger.locked is re-entrant)
+
+
+def _utcnow() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _when(value):
+    """An ISO time as a comparable UTC datetime; None for a missing or unreadable one."""
+    try:
+        when = datetime.fromisoformat(str(value))
+    except (TypeError, ValueError):
+        return None
+    return when if when.tzinfo else when.replace(tzinfo=timezone.utc)
 MARGIN = 1.15
 MIN_ITEMS = 1
 # The wan22 batch contract allocates at least 600 s per job, so a reel batch reserves at least that.
@@ -224,13 +238,24 @@ class Ledger:
 
     @contextlib.contextmanager
     def locked(self):
-        """An exclusive lock on the ledger for a read-modify-write (released when the process ends)."""
+        """An exclusive lock on the ledger for a read-modify-write: reserve, settle, the Modal marks and the bills all
+        take it (released when the process ends; re-entrant within one process)."""
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with open(str(self.path) + ".lock", "a") as f:
-            fcntl.flock(f, fcntl.LOCK_EX)
+        lock = str(self.path.resolve()) + ".lock"
+        if _HELD.get(lock):
+            _HELD[lock] += 1
             try:
                 yield
             finally:
+                _HELD[lock] -= 1
+            return
+        with open(lock, "a") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            _HELD[lock] = 1
+            try:
+                yield
+            finally:
+                _HELD.pop(lock, None)
                 fcntl.flock(f, fcntl.LOCK_UN)
 
     def roots(self, edition_id) -> set:
@@ -244,6 +269,10 @@ class Ledger:
         session's reservation to its job: settling that job settles the link too (see settle). route "modal": the
         job runs on Modal, so the Colab month cap does not apply to it (the title cap does)."""
         _check_units(units)
+        with self.locked():
+            self._reserve(title, month, units, job_id, edition_id, root, resume_of, route)
+
+    def _reserve(self, title, month, units, job_id, edition_id, root, resume_of, route) -> None:
         entries = self._load()
         if any(e["job_id"] == job_id for e in entries):
             raise ValueError(f"duplicate job_id: {job_id!r}")
@@ -278,14 +307,29 @@ class Ledger:
     def bills_path(self) -> Path:
         return self.path.with_name(self.path.stem + ".modal-bills.json")
 
-    def modal_bill(self, month: str):
-        """The owner's real Modal bill recorded for `month` (modal-reconcile), or None."""
+    def _bills(self) -> dict:
+        """The bills file: {} when it does not exist; an existing file that cannot be read or has the wrong shape
+        raises (N2: the cap never runs without a bill the owner recorded)."""
+        if not self.bills_path.exists():
+            return {}
         try:
             bills = json.loads(self.bills_path.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            return None
-        row = (bills.get("months") or {}).get(month) if isinstance(bills, dict) else None
-        return float(row["usd"]) if row else None
+            months = bills.get("months", {})
+            if not isinstance(months, dict) or not isinstance(bills.get("history", []), list):
+                raise ValueError("wrong shape")
+            for m, row in months.items():
+                _check_units(row["usd"])
+                if _when(row["recorded_at"]) is None:
+                    raise ValueError(f"{m} has no readable recorded_at")
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+            raise ValueError(f"the Modal bills file {self.bills_path} cannot be read ({e}); nothing is submitted or "
+                             "recorded until it is repaired from its history or the owner's figures") from None
+        return bills
+
+    def modal_bill(self, month: str):
+        """The owner's latest Modal bill recorded for `month` (modal-reconcile) as {"usd", "recorded_at", ...}, or
+        None when none is recorded."""
+        return self._bills().get("months", {}).get(month)
 
     def record_modal_bill(self, month: str, usd: float, note: str) -> None:
         """Record the US$ Modal's usage page shows for `month` (the latest figure replaces the last one; each is kept
@@ -294,12 +338,8 @@ class Ledger:
         if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", month or ""):
             raise ValueError(f"--month must be YYYY-MM, not {month!r}")
         with self.locked():
-            try:
-                bills = json.loads(self.bills_path.read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                bills = {}
-            row = {"usd": round(float(usd), 6), "recorded_at": datetime.now(timezone.utc).isoformat(),
-                   "note": note}
+            bills = self._bills()   # raises on an unreadable file: it is never overwritten
+            row = {"usd": round(float(usd), 6), "recorded_at": _utcnow(), "note": note}
             bills.setdefault("months", {})[month] = row
             bills.setdefault("history", []).append({"month": month, **row})
             tmp = self.bills_path.with_name(self.bills_path.name + ".tmp")
@@ -307,13 +347,22 @@ class Ledger:
             os.replace(tmp, self.bills_path)
 
     def _modal_month(self, entries, month) -> float:
-        estimates = float(sum(self._modal_usd(e) for e in entries if (e.get("modal") or {}).get("month") == month))
+        mine = [e for e in entries if (e.get("modal") or {}).get("month") == month]
         bill = self.modal_bill(month)
-        return max(estimates, bill) if bill is not None else estimates
+        if bill is None:
+            return float(sum(self._modal_usd(e) for e in mine))
+        cut = _when(bill["recorded_at"])
+
+        def after(e):   # marked or settled after the bill; an entry with no readable time counts (conservative)
+            times = [t for t in (_when(e["modal"].get("marked_at")), _when(e["modal"].get("settled_at"))) if t]
+            return not times or any(t > cut for t in times)
+        return float(bill["usd"]) + float(sum(self._modal_usd(e) for e in mine if after(e)))
 
     def modal_spent(self, month: str) -> float:
-        """Modal dollars recorded for `month`: the higher of the owner's recorded bill and the sum of the estimates
-        (settled jobs at their usd_estimate, submitted and unsettled jobs at their dollar forecast)."""
+        """Modal dollars recorded for `month` (N1): with a bill recorded by modal-reconcile, the latest bill plus the
+        estimates of Modal jobs marked or settled after its recorded_at; with none, the sum of the month's estimates
+        (settled jobs at their usd_estimate, submitted and unsettled jobs at their dollar forecast). An unreadable
+        bills file raises."""
         return self._modal_month(self._load(), month)
 
     def mark_modal(self, job_id: str, month: str, usd_forecast: float, detail: dict,
@@ -333,7 +382,7 @@ class Ledger:
             if spent + usd_forecast > cap + 1e-9:
                 raise BudgetExceeded(f"Modal month cap US${cap:g} exceeded for {month}: US${spent:.2f} recorded + "
                                      f"US${usd_forecast:.2f} forecast for {job_id}")
-            entry["modal"] = {**detail, "month": month, "usd_forecast": round(usd_forecast, 6)}
+            entry["modal"] = {**detail, "month": month, "usd_forecast": round(usd_forecast, 6), "marked_at": _utcnow()}
             self._save(entries)
 
     def unmark_modal(self, job_id: str) -> None:
@@ -355,6 +404,10 @@ class Ledger:
         title past its lifetime cap or a month past its cap: the owner holds the job, never a silent overrun (final
         review I5)."""
         _check_units(actual_units)
+        with self.locked():
+            self._settle(job_id, actual_units, modal)
+
+    def _settle(self, job_id, actual_units, modal) -> None:
         entries = self._load()
         entry = next((e for e in entries if e["job_id"] == job_id), None)
         if entry is None:
@@ -387,7 +440,8 @@ class Ledger:
             if not entry.get("modal"):
                 raise ValueError(f"job {job_id!r} was never submitted to Modal; it has no Modal spend to settle")
             _check_units(modal.get("usd_estimate"))
-            entry["modal"] = {**entry["modal"], **modal, "usd_estimate": round(modal["usd_estimate"], 6)}
+            entry["modal"] = {**entry["modal"], **modal, "usd_estimate": round(modal["usd_estimate"], 6),
+                              "settled_at": _utcnow()}
         elif entry.get("modal"):
             raise ValueError(f"job {job_id!r} was submitted to Modal: settle it with its estimated dollars")
         for e, part in zip(chain, share):

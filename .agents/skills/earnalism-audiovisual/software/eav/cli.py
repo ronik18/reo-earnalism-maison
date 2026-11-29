@@ -59,7 +59,7 @@
                          rerun it to keep polling, it never resubmits)
   python3 -m eav.cli modal-status <job_id> --root <dir> [--rates <rates.json>] [--endpoint <url>]
   python3 -m eav.cli modal-reconcile --root <dir> --usd <US$ Modal's usage page shows> --month YYYY-MM
-                         (records the real bill; the US$100 check uses the higher of it and the estimates)
+                         (records the real bill; the US$100 check uses it plus the estimates of later jobs)
   python3 -m eav.cli supersede <job_id> --root <dir> --reason "<why it never ran>"
   python3 -m eav.cli close <job_id> --root <dir> --units <CU Colab shows> --reason "<what happened>"
                          [--usd <US$ modal-status shows>]   (--usd is required for a job submitted to Modal)
@@ -1418,7 +1418,11 @@ def cmd_job(args):
 
 
 def _modal_forecast_line(job_id, build, rates, ledger, month) -> str:
-    usd, spent = modal_route.usd_forecast(build, rates), ledger.modal_spent(month)
+    usd = modal_route.usd_forecast(build, rates)
+    try:
+        spent = ledger.modal_spent(month)
+    except ValueError as e:   # an unreadable bills file: the job is built, modal-run will refuse until it is fixed
+        return f"Modal forecast US${usd:.2f} for {job_id}. {e}"
     gpu = modal_route.gpu_choice(build)
     line = (f"Modal forecast US${usd:.2f} for {job_id} on {gpu['preferred']}"
             + (f" (L4 fallback)" if gpu["fallback"] else "") + f"; US${spent:.2f} of the "
@@ -2205,6 +2209,12 @@ def _modal_submit(rec, ledger, job, build, base, key, usd, month) -> None:
                        f"Check {modal_route.URL_ENV}, the endpoint key saved for its host and the deployed app "
                        f"(references/modal-route.md), then rerun {PROG} modal-run {jid} --root {rec.root} --rates "
                        "<rates.json>")
+    except modal_route.ModalError as e:   # a 2xx that is not the app's JSON: it may have been accepted
+        rec.event("job", "modal_submitted", {**event, "confirmed": False})
+        raise Stop(f"{e} (HTTP 2xx). Submit unconfirmed: it may have reached Modal and started, so its US${usd:.2f} "
+                   "forecast and the CU reservation stay recorded.",
+                   f"{PROG} modal-status {jid} --root {rec.root}, then {PROG} modal-run {jid} --root {rec.root} "
+                   "--rates <rates.json> (it asks Modal first and never resubmits on its own)")
     rec.event("job", "modal_submitted", {**event, "confirmed": True, "call_id": reply.get("call_id")})
 
 
@@ -2252,8 +2262,8 @@ def _modal_collect(rec, ledger, job, st, base, key, rates) -> None:
     print(f"Collected {job['kind']} job {jid} from Modal (sha256 {tar_sha}) and imported {len(arts)} verified file(s); "
           f"settled {units:.4g} CU and US${usd:.2f}, an {modal_route.USD_BASIS} ({usage['gpu']}, "
           f"{usage['seconds']:.0f} s in the container, {usage.get('cpu_cores', modal_route.CPU_CORES):g} CPU cores). "
-          f"Modal spend recorded for {_month()}: US${spent:.2f} of US${budget.MODAL_MONTH_CAP_USD:g} (the higher of the "
-          f"estimates and the bill recorded with modal-reconcile).")
+          f"Modal spend recorded for {_month()}: US${spent:.2f} of US${budget.MODAL_MONTH_CAP_USD:g} (the latest bill "
+          f"recorded with modal-reconcile plus the estimates after it).")
 
 
 def cmd_modal_run(args):
@@ -2391,17 +2401,17 @@ def cmd_modal_status(args):
 
 
 def cmd_modal_reconcile(args):
-    """Record the real Modal bill of a month (the US$ Modal's usage page shows); the cap then uses the higher of it and
-    the sum of the estimates."""
+    """Record the real Modal bill of a month (the US$ Modal's usage page shows); the cap then uses it plus the
+    estimates of Modal jobs marked or settled after it."""
     rec = _record(args.root)
     ledger = _ledger(rec, args)
-    estimates = ledger.modal_spent(args.month) if ledger.modal_bill(args.month) is None else None
+    estimates = ledger.modal_spent(args.month)   # raises on an unreadable bills file, before anything is written
     ledger.record_modal_bill(args.month, args.usd, f"modal-reconcile from {rec.data['title_slug']}")
     rec.event("job", "modal_reconciled", {"month": args.month, "usd": round(args.usd, 6)})
     spent = ledger.modal_spent(args.month)
     print(f"Recorded the Modal bill for {args.month}: US${args.usd:.2f} (in {ledger.bills_path}). The cap now counts "
-          f"US${spent:.2f} of US${budget.MODAL_MONTH_CAP_USD:g} for {args.month} (the higher of the bill and the "
-          "estimates)" + (f"; the estimates were US${estimates:.2f}" if estimates is not None else "") + ".")
+          f"US${spent:.2f} of US${budget.MODAL_MONTH_CAP_USD:g} for {args.month} (this bill plus the "
+          "estimates of jobs marked or settled after it)" + f"; before it the cap counted US${estimates:.2f}.")
 
 
 _ENDINGS = {"supersede": ("superseding", "superseded"), "close": ("closing", "closed")}

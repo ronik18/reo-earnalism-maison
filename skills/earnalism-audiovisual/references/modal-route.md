@@ -79,17 +79,22 @@ bill: (seconds + start overhead) / 3600 x (GPU rate + 4 cores x CPU rate + 48 Gi
 - **US$100 a month.** Before submitting, `modal-run` records the forecast on the job's open ledger entry
   (`"modal": {"month", "usd_forecast", "gpu_function", "watchdog_seconds"}`) under a ledger lock, refused (exit 3,
   nothing submitted) when the month's recorded Modal spend plus the forecast would exceed US$100. Recorded spend =
-  the higher of the owner's bill recorded with `modal-reconcile` and the sum of the estimates (settled jobs at their
-  `usd_estimate`, submitted and unsettled jobs at their forecast).
-- **Fail closed on the submit.** Only HTTP 400, 401 or 413, or the app's own 503 `{"nothing_ran": true}` (spawn
-  failed), release the forecast. Every other reply (any other 5xx, a timeout, a reset, a reply cut off mid-read) is a
+  the owner's latest bill recorded with `modal-reconcile` **plus** the estimates of Modal jobs marked or settled after
+  that bill's `recorded_at` (each entry records `marked_at` and `settled_at`); with no bill, the sum of the month's
+  estimates (settled jobs at their `usd_estimate`, submitted and unsettled jobs at their forecast). A missing bills
+  file means no bill; a bills file that exists but cannot be read or has the wrong shape stops every submit and every
+  `modal-reconcile` (it is never overwritten) until it is repaired.
+- **Fail closed on the submit.** Only HTTP 400, 401 or 413, or the app's own 503 `{"nothing_ran": true}` (Modal
+  definitely refused the spawn: an invalid or unknown function), release the forecast. Any other spawn error is
+  answered 500 `{"unconfirmed": true}` with the claim and the job folder kept. Every other reply (any other 5xx, a
+  2xx that is not the app's JSON, a timeout, a reset, a reply cut off mid-read) is a
   lost reply: the forecast and the CU reservation stay, `job/modal_submitted` is recorded with `confirmed: false`,
   and the operator runs `modal-status`.
 - **Settle.** On import the ledger entry settles its CU `units` at the run's hours at the job kind's CU rate for that
   GPU class and records `"usd_estimate"`, `"usd_basis": "estimate (container clock + overhead + margin)"` and
   `"usage"` beside it.
 - **Reconcile.** `modal-reconcile --root R --usd <US$ Modal's usage page shows> --month YYYY-MM` records the real bill
-  in `<ledger>.modal-bills.json` (the latest figure counts; each one is kept in its history). Run it at least weekly
+  in `<ledger>.modal-bills.json` with its `recorded_at` (the latest figure counts; each one is kept in its history). Run it at least weekly
   and before any large job.
 - **Re-run guard.** `modal-run` refuses a job the ledger holds settled or `record.json` shows imported or collected
   (`collected from Modal` included), before any request, naming the next fix id; only one `modal-run` per job at a
