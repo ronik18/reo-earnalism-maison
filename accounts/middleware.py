@@ -1,4 +1,5 @@
 import hmac
+import re
 from django.conf import settings
 from django.contrib.auth import logout
 from django.utils import timezone
@@ -36,6 +37,9 @@ class DeviceSessionMiddleware:
         return response
 
 
+STAFF_PAGE=re.compile(r'^/(en|bn)/staff/')
+
+
 class StaffMFAMiddleware:
     """Protect privileged entrypoints without overwriting the email-verification field."""
     def __init__(self,get_response):self.get_response=get_response
@@ -47,10 +51,10 @@ class StaffMFAMiddleware:
                 from .mfa import verified_device
                 request.user.staff_mfa_verified=bool(verified_device(request))
             else:request.user.staff_mfa_verified=False
-        privileged=request.path.startswith('/api/v1/staff/') or request.path.startswith('/admin/')
+        privileged=request.path.startswith('/api/v1/staff/') or request.path.startswith('/admin/') or bool(STAFF_PAGE.match(request.path))
         if (required and privileged and request.path not in ['/admin/login/','/admin/logout/']
             and staff and not request.user.staff_mfa_verified):
-            if request.path.startswith('/admin/'):
+            if request.path.startswith('/admin/') or STAFF_PAGE.match(request.path):
                 from django.shortcuts import redirect
                 return redirect('/en/settings/?mfa=required')
             from core.api import problem,DomainError
