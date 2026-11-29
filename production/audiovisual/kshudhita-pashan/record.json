@@ -18638,6 +18638,52 @@
       },
       "path": "narration/narration-f3c9b58d/f01s036-013.wav",
       "sha256": "37e8220189e750b4cbb8cab785953bba92254afe414f5f8c6d51dc40e4e8f4c2"
+    },
+    {
+      "bytes": 1553,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "d87b2c9dd2752238405a439953b8b2f931a1349f1c33cb1f8ed9909e09e71447"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/kshudhita-pashan/maison/bundle"
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "7a9f07fdded94b31789fa461f7382f1827c351254e79b8029722bb431186cfa9"
+    },
+    {
+      "bytes": 2019,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "d87b2c9dd2752238405a439953b8b2f931a1349f1c33cb1f8ed9909e09e71447"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/kshudhita-pashan/maison/bundle",
+        "narration_only": true
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "cab975ea093d2f1fd3df1abbd0d1769f41f55ea2973f437d3082e6db1cd23735"
+    },
+    {
+      "bytes": 33541,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.642280111111111,
+        "inputs_zip": "jobs/narration-f3c9b58d-u1/inputs.zip",
+        "job_id": "narration-f3c9b58d-u1",
+        "job_kind": "narration",
+        "manifest": "jobs/narration-f3c9b58d-u1/build-manifest.json",
+        "month": "2026-11",
+        "redo": {
+          "source_job_id": "narration-f3c9b58d",
+          "unit_keys": [
+            "f01s008-003",
+            "f01s024-001"
+          ]
+        }
+      },
+      "path": "jobs/narration-f3c9b58d-u1/narration.ipynb",
+      "sha256": "1676d78f4fe1e29496db7a09c7e0c81e545c9bdfe44b8f56ca3c22c7693850bb"
     }
   ],
   "created_at": "2026-11-25T11:16:00.930973+00:00",
@@ -21685,6 +21731,83 @@
       },
       "result": "scored",
       "stage": "quality"
+    },
+    {
+      "at": "2026-11-29T20:05:16.988807+00:00",
+      "detail": {
+        "audio_sha256": [
+          "d87b2c9dd2752238405a439953b8b2f931a1349f1c33cb1f8ed9909e09e71447"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/kshudhita-pashan/maison/bundle",
+        "qc_accepted": [],
+        "quality": {
+          "narration-f3c9b58d": {
+            "accepted": false,
+            "score": 83.5,
+            "takes_set_sha256": "c413d6a6eb516876f173b048bcae2da060c7e3fb975a58a88d125047a2e12136"
+          }
+        },
+        "suspect_truncated": [],
+        "timing_json_sha256": "9fd3a26d7c338a4e30784540b20695ff20e27e36f2a0548eda5219cb0bc6407e"
+      },
+      "result": "drafted",
+      "stage": "bundle_audio"
+    },
+    {
+      "at": "2026-11-29T20:05:17.036126+00:00",
+      "detail": {
+        "approval_sha256": "138cc0bb1891ac43a12b7f0acc3a340e0f138538bd71057bda6cc476db0ea680",
+        "audio_sha256": [
+          "d87b2c9dd2752238405a439953b8b2f931a1349f1c33cb1f8ed9909e09e71447"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/kshudhita-pashan/maison/bundle",
+        "jobs": [
+          {
+            "job_id": "narration-f3c9b58d",
+            "score": 83.5,
+            "takes_set_sha256": "c413d6a6eb516876f173b048bcae2da060c7e3fb975a58a88d125047a2e12136"
+          }
+        ],
+        "qc_accepted": [],
+        "suspect_truncated": [],
+        "timing_json_sha256": "9fd3a26d7c338a4e30784540b20695ff20e27e36f2a0548eda5219cb0bc6407e"
+      },
+      "result": "narration_only",
+      "stage": "bundle_audio"
+    },
+    {
+      "at": "2026-11-29T20:12:42.629278+00:00",
+      "detail": {
+        "forecast_units": 0.642280111111111,
+        "job_id": "narration-f3c9b58d-u1",
+        "kind": "narration",
+        "redo": {
+          "source_job_id": "narration-f3c9b58d",
+          "unit_keys": [
+            "f01s008-003",
+            "f01s024-001"
+          ]
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-29T20:12:42.661291+00:00",
+      "detail": {
+        "job_id": "narration-f3c9b58d-u1",
+        "kind": "narration",
+        "redo": {
+          "source_job_id": "narration-f3c9b58d",
+          "unit_keys": [
+            "f01s008-003",
+            "f01s024-001"
+          ]
+        },
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",

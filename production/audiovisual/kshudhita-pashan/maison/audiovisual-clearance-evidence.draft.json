@@ -1,0 +1,61 @@
+{
+  "audio_sha256": [
+    "d87b2c9dd2752238405a439953b8b2f931a1349f1c33cb1f8ed9909e09e71447"
+  ],
+  "cover_provenance": null,
+  "dry_narration": true,
+  "edition_id": "54f37caa-050b-47c3-95c2-3cbc214d6485",
+  "edition_slug": "kshudhita-pashan",
+  "formats": [
+    "reader",
+    "audio"
+  ],
+  "generators": [
+    {
+      "job_ids": [
+        "narration-f3c9b58d"
+      ],
+      "licence": "Apache-2.0",
+      "model": "ai4bharat/indic-parler-tts",
+      "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca",
+      "voice": "bn_arnav::story"
+    }
+  ],
+  "music": null,
+  "narration_only_release": {
+    "approval_file": "maison/narration-only-approval.json",
+    "approval_sha256": "138cc0bb1891ac43a12b7f0acc3a340e0f138538bd71057bda6cc476db0ea680",
+    "decision": "Go with second",
+    "films_required": false,
+    "jobs": [
+      {
+        "job_id": "narration-f3c9b58d",
+        "score": 83.5,
+        "takes_set_sha256": "c413d6a6eb516876f173b048bcae2da060c7e3fb975a58a88d125047a2e12136"
+      }
+    ],
+    "score_bed": null
+  },
+  "owner_approval": null,
+  "owner_approval_required": {
+    "at": "<ISO 8601 time>",
+    "by": "<who approved>"
+  },
+  "owner_must_complete": [
+    "territories",
+    "term_per_territory",
+    "text_source_licence",
+    "cover_provenance",
+    "status",
+    "owner_approval"
+  ],
+  "schema": "earnalism.audiovisual-clearance-evidence.v1",
+  "source_content_sha256": "7514f67a84623d233ac24c58a41a237f91ff160e8aa0d37c96cbcaa94464ce86",
+  "source_revision_id": "335dd363-de06-427c-bd43-b57373553eee",
+  "status": "DRAFT_NOT_APPROVED: complete territories, term per territory, text-source licence and cover provenance, then obtain the owner's approval; this CLI never marks clearance",
+  "term_per_territory": {},
+  "territories": [],
+  "territories_note": "must equal the active whitelist (contracts/publication-policy.json / MAISON_PUBLICATION_TERRITORIES)",
+  "text_source_licence": null,
+  "timing_json_sha256": "9fd3a26d7c338a4e30784540b20695ff20e27e36f2a0548eda5219cb0bc6407e"
+}

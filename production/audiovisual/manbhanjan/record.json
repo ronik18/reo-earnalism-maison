@@ -11364,6 +11364,31 @@
       },
       "path": "narration/narration-23e7ceb3-u2/f01s025-004.wav",
       "sha256": "4bd63dd3b9cf675c190d9436bb7fccd89ff9184fdfc9dfebad73d32bbe9a648e"
+    },
+    {
+      "bytes": 1778,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "c8f8a39e5a876423fa796817b7d541160c8312ed4c19a6f1396e42b6302d3acf"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/manbhanjan/maison/bundle"
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "ce11a98e2eba28f5b06020bd1de41e6bfb48dcc0a8857026e281ffb625e3cdfb"
+    },
+    {
+      "bytes": 2244,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "c8f8a39e5a876423fa796817b7d541160c8312ed4c19a6f1396e42b6302d3acf"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/manbhanjan/maison/bundle",
+        "narration_only": true
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "9bbcfed7ca98e6b927e9d83d39f94ebda5c02d27ba59a3b1555e809997822568"
     }
   ],
   "created_at": "2026-11-26T03:54:09.127311+00:00",
@@ -12337,6 +12362,49 @@
       },
       "result": "scored",
       "stage": "quality"
+    },
+    {
+      "at": "2026-11-29T20:00:08.323060+00:00",
+      "detail": {
+        "audio_sha256": [
+          "c8f8a39e5a876423fa796817b7d541160c8312ed4c19a6f1396e42b6302d3acf"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/manbhanjan/maison/bundle",
+        "qc_accepted": [],
+        "quality": {
+          "narration-23e7ceb3": {
+            "accepted": false,
+            "score": 92.6,
+            "takes_set_sha256": "43779369d29290ce5cfba710d692a3d7bca9f4136260c88d49c3bfae2de9a16e"
+          }
+        },
+        "suspect_truncated": [],
+        "timing_json_sha256": "065f3842688359fa35cbdb9a0f67431c5fc3521df37fc86ebef8f318a750afe4"
+      },
+      "result": "drafted",
+      "stage": "bundle_audio"
+    },
+    {
+      "at": "2026-11-29T20:00:08.350240+00:00",
+      "detail": {
+        "approval_sha256": "71bbfaa650266e502690c4def0a081ee0cc3652faf9801a93bc5c01d3ede3fa0",
+        "audio_sha256": [
+          "c8f8a39e5a876423fa796817b7d541160c8312ed4c19a6f1396e42b6302d3acf"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/manbhanjan/maison/bundle",
+        "jobs": [
+          {
+            "job_id": "narration-23e7ceb3",
+            "score": 92.6,
+            "takes_set_sha256": "43779369d29290ce5cfba710d692a3d7bca9f4136260c88d49c3bfae2de9a16e"
+          }
+        ],
+        "qc_accepted": [],
+        "suspect_truncated": [],
+        "timing_json_sha256": "065f3842688359fa35cbdb9a0f67431c5fc3521df37fc86ebef8f318a750afe4"
+      },
+      "result": "narration_only",
+      "stage": "bundle_audio"
     }
   ],
   "ledger": "../allowance-ledger.json",
