@@ -1,0 +1,39 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 1389,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/samapti/narration-4d5c214c-c2of2-u1",
+  "generation": {
+    "temperature": 0.91
+  },
+  "inputs_sha256": "4b2fd27f044131593f7332b4437ecdc070d638832b1e52008575d853244d8205",
+  "job_id": "narration-4d5c214c-c2of2-u1",
+  "kind": "narration",
+  "model": {
+    "repo": "ai4bharat/indic-parler-tts",
+    "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+  },
+  "notebook_sha256": "3e3df3ba09ab875c059f01965f30073333d1225a998ee53a16b4e338d4c14ff0",
+  "redo": {
+    "source_job_id": "narration-4d5c214c-c2of2",
+    "unit_keys": [
+      "f01s031-004",
+      "f01s031-005",
+      "f01s033-003",
+      "f01s034-001",
+      "f01s037-005",
+      "f01s037-007",
+      "f01s038-006",
+      "f01s038-008",
+      "f01s041-003",
+      "f01s041-004",
+      "f01s043-004",
+      "f01s047-007",
+      "f01s052-001",
+      "f01s053-003",
+      "f01s057-003",
+      "f01s058-004"
+    ]
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "samapti"
+}

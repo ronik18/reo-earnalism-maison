@@ -24652,6 +24652,75 @@
       },
       "path": "narration/narration-4d5c214c-c2of2/f01s058-009.wav",
       "sha256": "efaf60b4c601314fdfefbbcb53160452c80b80c494b73bc9191447bfa92f8c77"
+    },
+    {
+      "bytes": 33544,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.7286693888888888,
+        "inputs_zip": "jobs/narration-4d5c214c-c1of2-u1/inputs.zip",
+        "job_id": "narration-4d5c214c-c1of2-u1",
+        "job_kind": "narration",
+        "manifest": "jobs/narration-4d5c214c-c1of2-u1/build-manifest.json",
+        "month": "2026-11",
+        "redo": {
+          "source_job_id": "narration-4d5c214c-c1of2",
+          "unit_keys": [
+            "f01s002-001",
+            "f01s005-001",
+            "f01s005-002",
+            "f01s006-007",
+            "f01s010-001",
+            "f01s011-003",
+            "f01s015-010",
+            "f01s018-004",
+            "f01s019-002",
+            "f01s022-004",
+            "f01s023-003",
+            "f01s024-006",
+            "f01s024-009",
+            "f01s024-010",
+            "f01s024-011"
+          ]
+        }
+      },
+      "path": "jobs/narration-4d5c214c-c1of2-u1/narration.ipynb",
+      "sha256": "628f3699c1aa952dc18417e00f41cfbd801487f3f47f0107de237c42f48325c6"
+    },
+    {
+      "bytes": 33544,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.7489962777777778,
+        "inputs_zip": "jobs/narration-4d5c214c-c2of2-u1/inputs.zip",
+        "job_id": "narration-4d5c214c-c2of2-u1",
+        "job_kind": "narration",
+        "manifest": "jobs/narration-4d5c214c-c2of2-u1/build-manifest.json",
+        "month": "2026-11",
+        "redo": {
+          "source_job_id": "narration-4d5c214c-c2of2",
+          "unit_keys": [
+            "f01s031-004",
+            "f01s031-005",
+            "f01s033-003",
+            "f01s034-001",
+            "f01s037-005",
+            "f01s037-007",
+            "f01s038-006",
+            "f01s038-008",
+            "f01s041-003",
+            "f01s041-004",
+            "f01s043-004",
+            "f01s047-007",
+            "f01s052-001",
+            "f01s053-003",
+            "f01s057-003",
+            "f01s058-004"
+          ]
+        }
+      },
+      "path": "jobs/narration-4d5c214c-c2of2-u1/narration.ipynb",
+      "sha256": "3e3df3ba09ab875c059f01965f30073333d1225a998ee53a16b4e338d4c14ff0"
     }
   ],
   "created_at": "2026-11-26T03:54:10.892127+00:00",
@@ -26521,6 +26590,155 @@
       },
       "result": "scored",
       "stage": "quality"
+    },
+    {
+      "at": "2026-11-29T09:40:45.712212+00:00",
+      "detail": {
+        "categories": {
+          "abrupt_end": 10.0,
+          "clipping": 10.0,
+          "dropout": 14.2,
+          "edges": 4.7,
+          "level": 15.0,
+          "pacing": 0.0,
+          "truncation": 23.2
+        },
+        "expressive": true,
+        "job_id": "narration-4d5c214c",
+        "json_sha256": "adbb619cc890e8e2030f71acec516c451e34491501713cded2b0389f34661506",
+        "lines": 443,
+        "listen_lines": 0,
+        "passed": false,
+        "path": "quality/narration-4d5c214c.json",
+        "quality_min": 80.0,
+        "redo_lines": 31,
+        "score": 77.1,
+        "takes_set_sha256": "6c26d3031bf9ac69b35972cde002dfd7d30288eea995d92bd93a7f33280833f8"
+      },
+      "result": "scored",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-11-29T09:40:45.774714+00:00",
+      "detail": {
+        "forecast_units": 0.7286693888888888,
+        "job_id": "narration-4d5c214c-c1of2-u1",
+        "kind": "narration",
+        "redo": {
+          "source_job_id": "narration-4d5c214c-c1of2",
+          "unit_keys": [
+            "f01s002-001",
+            "f01s005-001",
+            "f01s005-002",
+            "f01s006-007",
+            "f01s010-001",
+            "f01s011-003",
+            "f01s015-010",
+            "f01s018-004",
+            "f01s019-002",
+            "f01s022-004",
+            "f01s023-003",
+            "f01s024-006",
+            "f01s024-009",
+            "f01s024-010",
+            "f01s024-011"
+          ]
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-29T09:40:45.799055+00:00",
+      "detail": {
+        "job_id": "narration-4d5c214c-c1of2-u1",
+        "kind": "narration",
+        "redo": {
+          "source_job_id": "narration-4d5c214c-c1of2",
+          "unit_keys": [
+            "f01s002-001",
+            "f01s005-001",
+            "f01s005-002",
+            "f01s006-007",
+            "f01s010-001",
+            "f01s011-003",
+            "f01s015-010",
+            "f01s018-004",
+            "f01s019-002",
+            "f01s022-004",
+            "f01s023-003",
+            "f01s024-006",
+            "f01s024-009",
+            "f01s024-010",
+            "f01s024-011"
+          ]
+        },
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-11-29T09:40:45.855838+00:00",
+      "detail": {
+        "forecast_units": 0.7489962777777778,
+        "job_id": "narration-4d5c214c-c2of2-u1",
+        "kind": "narration",
+        "redo": {
+          "source_job_id": "narration-4d5c214c-c2of2",
+          "unit_keys": [
+            "f01s031-004",
+            "f01s031-005",
+            "f01s033-003",
+            "f01s034-001",
+            "f01s037-005",
+            "f01s037-007",
+            "f01s038-006",
+            "f01s038-008",
+            "f01s041-003",
+            "f01s041-004",
+            "f01s043-004",
+            "f01s047-007",
+            "f01s052-001",
+            "f01s053-003",
+            "f01s057-003",
+            "f01s058-004"
+          ]
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-29T09:40:45.882026+00:00",
+      "detail": {
+        "job_id": "narration-4d5c214c-c2of2-u1",
+        "kind": "narration",
+        "redo": {
+          "source_job_id": "narration-4d5c214c-c2of2",
+          "unit_keys": [
+            "f01s031-004",
+            "f01s031-005",
+            "f01s033-003",
+            "f01s034-001",
+            "f01s037-005",
+            "f01s037-007",
+            "f01s038-006",
+            "f01s038-008",
+            "f01s041-003",
+            "f01s041-004",
+            "f01s043-004",
+            "f01s047-007",
+            "f01s052-001",
+            "f01s053-003",
+            "f01s057-003",
+            "f01s058-004"
+          ]
+        },
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
