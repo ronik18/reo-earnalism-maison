@@ -92,6 +92,28 @@ class TouchupOps(unittest.TestCase):
         self.assertLess(int(mask[5, 15]), 255)  # feathered at the box edge
         self.assertEqual(int(mask[13, 60]), 255)
 
+    def test_bridge_runs_a_sloped_edge_straight_through_the_box(self):
+        # light wall over a dark band whose top edge falls 1 px per 4 px (slope 0.25)
+        img = np.full((80, 120, 3), 220, np.uint8)
+        for x in range(120):
+            img[int(20 + 0.25 * x):, x] = (60, 50, 40)
+        hidden = img.copy()
+        img[25:55, 40:80] = (250, 200, 0)  # an object over the edge
+        out, mask = touchup.apply(img, [{"op": "bridge", "box": [40, 25, 80, 55], "slope": 0.25, "feather": 0}])
+        diff = np.abs(out.astype(int) - hidden.astype(int)).max(axis=2)
+        # away from the one anti-aliased edge row per column, the band and wall come back exactly
+        self.assertLessEqual(float((diff[25:55, 40:80] > 30).mean()), 0.05)
+        self.assertEqual(int(np.median(diff[25:55, 40:80])), 0)
+        self.assertEqual(int((out[25:55, 40:80] == (250, 200, 0)).all(axis=2).sum()), 0)
+        self.assertTrue((out[:25] == img[:25]).all() and (out[:, :40] == img[:, :40]).all())
+
+    def test_bridge_needs_a_column_on_each_side_and_a_sane_slope(self):
+        for op in ({"op": "bridge", "box": [0, 10, 20, 30], "slope": 0},
+                   {"op": "bridge", "box": [10, 10, 120, 30], "slope": 0},
+                   {"op": "bridge", "box": [10, 10, 20, 30], "slope": 2}):
+            with self.assertRaises(ValueError):
+                touchup.validate_ops([op], (120, 80))
+
     def test_clone_copies_a_nearby_patch(self):
         img = canvas()
         img[10:20, 10:20] = (0, 0, 255)

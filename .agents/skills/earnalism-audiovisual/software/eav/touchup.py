@@ -9,6 +9,9 @@ imported still with OpenCV (Apache-2.0), on the CPU, with no model and no random
   {"op": "recolor", "box": [...], "from": {"hue": [h0, h1], "sat_min": s}, "to": "#F4F1EA"}
   {"op": "fill", "box": [...], "sample": [x, y]}
   {"op": "clone", "box": [...], "from": [dx, dy]}
+  {"op": "bridge", "box": [...], "slope": s}   (repaint the box by blending the column just left of
+      it into the column just right of it along lines of the given slope (dy/dx, -1..1), so a sloped
+      wall edge, skirting or floor line runs straight through where an object was)
 
 Boxes are source pixel coordinates, x1/y1 exclusive. Every op may narrow its box with
 "mask": "box" (default) | "ellipse" (inscribed) | "color" ("target": "#RRGGBB", "tol": RGB
@@ -25,14 +28,14 @@ try:
 except ImportError:  # pragma: no cover - reported by apply()
     cv2 = None
 
-OPS = ("inpaint", "recolor", "fill", "clone")
+OPS = ("inpaint", "recolor", "fill", "clone", "bridge")
 MASKS = ("box", "ellipse", "color", "line")
 RADIUS = (3, 15)
 FEATHER = (0, 20)
 DEFAULT_FEATHER = 3
 MAX_OPS = 40
 _OP_KEYS = {"inpaint": {"radius", "method"}, "recolor": {"from", "to", "lightness"},
-            "fill": {"sample"}, "clone": {"from"}}
+            "fill": {"sample"}, "clone": {"from"}, "bridge": {"slope"}}
 _COMMON = {"op", "box", "mask", "target", "tol", "grow", "feather", "line", "width", "note"}
 
 
@@ -131,6 +134,12 @@ def validate_ops(ops, size) -> list:
             if not (isinstance(s, list) and len(s) == 2 and all(_int(v) for v in s)
                     and 0 <= s[0] < w and 0 <= s[1] < h):
                 raise ValueError(f"{where}: fill sample must be [x, y] inside the image")
+        elif kind == "bridge":
+            sl = op.get("slope", 0)
+            if not _num(sl) or not -1 <= sl <= 1:
+                raise ValueError(f"{where}: bridge slope must be a number -1 to 1 (dy per dx)")
+            if not (x0 >= 1 and x1 < w):
+                raise ValueError(f"{where}: a bridge box needs a column of pixels on each side (x0 >= 1, x1 < {w})")
         elif kind == "clone":
             d = op.get("from")
             if not (isinstance(d, list) and len(d) == 2 and all(_int(v) for v in d)) or d == [0, 0]:
@@ -228,11 +237,39 @@ def _edited(img, op, hard):
         patch = img[max(0, y - 1):min(h, y + 2), max(0, x - 1):min(w, x + 2)].reshape(-1, 3)
         colour = np.median(patch, axis=0).round().astype(np.uint8)
         return np.broadcast_to(colour, img.shape).copy(), hard
+    if kind == "bridge":
+        return _bridge(img, op), hard
     dx, dy = op["from"]
     x0, y0, x1, y1 = op["box"]
     out = img.copy()
     out[y0:y1, x0:x1] = img[y0 + dy:y1 + dy, x0 + dx:x1 + dx]
     return out, hard
+
+
+def _bridge(img, op) -> np.ndarray:
+    """The box repainted from its two side columns (x0 - 1 and x1), blended left to right along
+    lines of slope dy/dx; samples between rows are linearly interpolated and clamped to the image."""
+    h, w = img.shape[:2]
+    x0, y0, x1, y1 = op["box"]
+    s = float(op.get("slope", 0))
+    xl, xr = x0 - 1, x1
+    out = img.copy()
+    f = img.astype(np.float32)
+    ys = np.arange(y0, y1, dtype=np.float32)
+
+    def column(x, yq):
+        yq = np.clip(yq, 0, h - 1)
+        lo = np.floor(yq).astype(int)
+        hi = np.minimum(lo + 1, h - 1)
+        t = (yq - lo)[:, None]
+        return f[lo, x] * (1 - t) + f[hi, x] * t
+
+    for x in range(x0, x1):
+        t = (x - xl) / float(xr - xl)
+        left = column(xl, ys - s * (x - xl))
+        right = column(xr, ys + s * (xr - x))
+        out[y0:y1, x] = np.clip(np.rint(left * (1 - t) + right * t), 0, 255).astype(np.uint8)
+    return out
 
 
 def apply(img: np.ndarray, ops: list):
