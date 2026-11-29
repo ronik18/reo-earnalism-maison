@@ -557,6 +557,17 @@ class SfxImportTests(unittest.TestCase):
             importer.import_job(self.record, self.job, self.folder(
                 {"sfx-crows-1.wav": b"a"}, {"sfx-crows-1.wav": self.CC0}, status="INCOMPLETE"), self.ledger, 0.02)
 
+    def test_sfx_run_that_kept_no_sound_is_incomplete_and_not_imported(self):
+        """The notebook writes an INCOMPLETE manifest (reason "no sounds kept") over an empty sfx-licences.json."""
+        folder = self.folder({}, {}, status="INCOMPLETE")
+        m = json.loads((folder / "manifest.json").read_text())
+        m["reason"] = "no sounds kept"
+        (folder / "manifest.json").write_text(json.dumps(m))
+        with self.assertRaisesRegex(ImportHeld, "INCOMPLETE"):
+            importer.import_job(self.record, self.job, folder, self.ledger, 0.02)
+        self.assertFalse((self.record.root / "sfx" / self.job["job_id"]).exists())
+        self.assertNotEqual(self.ledger._load()[0]["state"], "settled")   # the reservation stays open for `close`
+
     def test_imported_sfx_licences_satisfy_cue_fx(self):
         from eav import cue
         importer.import_job(self.record, self.job, self.good(), self.ledger, 0.02)

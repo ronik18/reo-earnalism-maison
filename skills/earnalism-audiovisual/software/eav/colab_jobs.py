@@ -464,6 +464,7 @@ complete = not INCOMPLETE and all(name in outputs for name in EXPECTED)
 manifest = {"schema": "earnalism.audiovisual-outputs.v1", "job_id": JOB_ID, "title": TITLE,
             "kind": KIND, "input_zip_sha256": INPUT_ZIP_SHA256, "model": MODEL_INFO,
             "status": "COMPLETE" if complete else "INCOMPLETE",
+            **({"reason": INCOMPLETE_REASON} if not complete and globals().get("INCOMPLETE_REASON") else {}),
             "deadline_seconds": DEADLINE_SECONDS,
             "gpu": {"name": globals().get("GPU_NAME"), "vram_gib": globals().get("GPU_GIB"),
                     "settings": globals().get("GPU_SETTINGS", "preferred")},

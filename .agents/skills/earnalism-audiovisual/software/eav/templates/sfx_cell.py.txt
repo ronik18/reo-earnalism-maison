@@ -2,17 +2,25 @@
 # Wikimedia Commons, keyless API. Keeps only files whose own licence (extmetadata LicenseShortName) is
 # CC0, or public domain by the author's own release (PD-self category, no country-limited or age-based
 # category: Commons reports PD-USGov and PD-old files as "Public domain" too), and whose file title contains
-# a search word. Writes flat Drive files
+# a search word of the alternative searched ("a|b" is two alternatives, tried in turn until SFX_PER_NAME files
+# are kept). Per alternative two searches run, `<alt> filetype:audio hastemplate:"Cc-zero"` then `... "PD-self"`
+# (srlimit 50, merged in order, duplicates dropped, the first 50 titles go to imageinfo): the template only
+# narrows the result, the per-file licence check below still decides. Lingua Libre and language-prefixed
+# pronunciation recordings are never kept. Writes flat Drive files
 # sfx-<name>-<n>.<ext> and sfx-licences.json (title, page, licence, author, basis); the importer places them
 # under film_clips/<job_id>/sfx/. This stage never fails the job: it has its own 8-minute budget and
 # every error is caught, so the Wan clips and the manifest below always run.
 if RUN is not True:
     raise RuntimeError("RUN is False; set RUN = True in the first cell to run this job")
-import json, re, time, urllib.parse, urllib.request
+import json, re, time, urllib.error, urllib.parse, urllib.request
 
 SFX_BUDGET_S = 480      # the stage's own wall-clock budget; the job forecast reserves the same seconds
 SFX_PER_NAME = 2        # files kept per sound name
 SFX_MAX_BYTES = 40_000_000
+SFX_SEARCH_LIMIT = 50   # srlimit per search pass, and the titles sent on to imageinfo
+SFX_TEMPLATES = ("Cc-zero", "PD-self")   # one search pass each; they only narrow, sfx_basis decides
+SFX_RATE_SLEEP_S = 20   # a 429 from the API waits this long ...
+SFX_RATE_RETRIES = 2    # ... and is retried at most this often
 
 
 # --- sfx helper begin (plain functions; the tests exec this block alone) ---
@@ -106,6 +114,26 @@ def sfx_ext(url):
     return ext if ext in _SFX_EXT else None
 
 
+# Lingua Libre ("LL-Q1860 (eng)-Speaker-word.wav"), language-prefixed pronunciations ("Nl-wind in.ogg",
+# "Br-Alegria.ogg") and "(pgu)-tonga.wav": spoken words, never a sound effect.
+_SFX_SPOKEN = (re.compile(r"^File:LL-Q\d+"), re.compile(r"^File:[A-Z][a-z]{1,2}-"), re.compile(r"^File:\([a-z]{3}\)-"))
+
+
+def sfx_spoken_word(title):
+    """True for a Lingua Libre or language-prefixed pronunciation recording."""
+    return any(rx.match(str(title)) for rx in _SFX_SPOKEN)
+
+
+def sfx_alternatives(query):
+    """The query split on "|" into search alternatives (blank ones dropped)."""
+    return [a.strip() for a in str(query).split("|") if a.strip()]
+
+
+def sfx_batches(titles, size=SFX_SEARCH_LIMIT):
+    """The titles in chunks of at most 50 (the most the API accepts in one imageinfo call)."""
+    return [titles[i:i + size] for i in range(0, len(titles), size)]
+
+
 def sfx_filename(name, n, ext):
     """sfx-<name>-<n>.<ext>, only letters, digits, dot, hyphen, underscore; None if it cannot be made so."""
     if not ext:
@@ -127,18 +155,29 @@ def sfx_relevant(title, query):
 
 
 def sfx_api(params):
-    """One Commons API call: 3 tries with short sleeps; None on any failure or an error response."""
+    """One Commons API call: 3 tries with short sleeps; a 429 waits SFX_RATE_SLEEP_S and is retried (at most
+    SFX_RATE_RETRIES times) on top of the 3 tries. None on any failure, an error response or a rate limit that
+    did not lift: never an empty result."""
     params = dict(params, format="json", maxlag="5")
     url = _SFX_API + urllib.parse.urlencode(params)
-    for i in range(3):
+    i, limited = 0, 0
+    while i < 3:
         try:
             data = _sfx_open(url)
             if isinstance(data, dict) and "error" not in data:
                 return data
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                if limited >= SFX_RATE_RETRIES:
+                    return None
+                limited += 1
+                _sfx_sleep(SFX_RATE_SLEEP_S)
+                continue
         except Exception:
             pass
-        if i < 2:
-            _sfx_sleep(2 * (i + 1))
+        i += 1
+        if i < 3:
+            _sfx_sleep(2 * i)
     return None
 
 
@@ -164,11 +203,14 @@ def sfx_page_categories(title, budget_ok=lambda: True):
     return [c.get("title", "") for c in pages[0].get("categories") or []], incomplete
 
 
-def sfx_pick(pages, query, name, limit=SFX_PER_NAME, fetch_categories=None):
+def sfx_pick(pages, query, name, limit=SFX_PER_NAME, fetch_categories=None, start=0):
     """Metadata filter: [{file, url, title, page, licence, author}] for the pages that are CC0/PD, relevant,
-    a sound by URL path, and not too large; at most `limit`, named sfx-<name>-<n>.<ext>."""
+    not a spoken-word recording, a sound by URL path, and not too large; at most `limit`, named
+    sfx-<name>-<start+n>.<ext>."""
     kept = []
     for p in pages:
+        if sfx_spoken_word(p.get("title", "")):
+            continue
         info = (p.get("imageinfo") or [{}])[0]
         meta = info.get("extmetadata") or {}
         licence = (meta.get("LicenseShortName") or {}).get("value", "")
@@ -188,7 +230,7 @@ def sfx_pick(pages, query, name, limit=SFX_PER_NAME, fetch_categories=None):
             continue
         if (info.get("size") or 0) > SFX_MAX_BYTES:
             continue
-        fn = sfx_filename(name, len(kept) + 1, sfx_ext(url))
+        fn = sfx_filename(name, start + len(kept) + 1, sfx_ext(url))
         if not fn:
             continue
         kept.append({"file": fn, "url": url, "title": title,
@@ -201,36 +243,64 @@ def sfx_pick(pages, query, name, limit=SFX_PER_NAME, fetch_categories=None):
 # --- sfx helper end ---
 
 
+def sfx_search_titles(alt):
+    """(titles, failed): the Cc-zero then the PD-self search for one alternative, merged in order without
+    duplicates, cut to the first 50. failed is True when a search could not be answered (not "no results")."""
+    titles, failed = [], False
+    for i, template in enumerate(SFX_TEMPLATES):
+        if i:
+            _sfx_sleep(1)
+        found = sfx_api({"action": "query", "list": "search", "srnamespace": 6, "srlimit": SFX_SEARCH_LIMIT,
+                         "srsearch": '%s filetype:audio hastemplate:"%s"' % (alt, template)})
+        if found is None:
+            failed = True
+            continue
+        for x in ((found.get("query") or {}).get("search") or []):
+            if x.get("title") and x["title"] not in titles:
+                titles.append(x["title"])
+    return titles[:SFX_SEARCH_LIMIT], failed
+
+
 def run_sfx_stage():
     """Fetch every wanted sound; never raises. sfx-licences.json is written last (empty if nothing kept)."""
     licences, started = {}, time.time()
     try:
         for name, query in sorted((JOB.get("sfx") or {}).items()):
             try:
-                if time.time() - started > SFX_BUDGET_S:
-                    print("sfx", name, "skipped (8-minute sound budget used)")
-                    continue
-                found = sfx_api({"action": "query", "list": "search", "srnamespace": 6, "srlimit": 15,
-                                 "srsearch": str(query) + " filetype:audio"})
-                titles = [x["title"] for x in ((found or {}).get("query") or {}).get("search") or []][:15]
-                if not titles:
-                    print("sfx", name, "no results")
-                    continue
-                info = sfx_api({"action": "query", "prop": "imageinfo", "titles": "|".join(titles),
-                                "iiprop": "url|size|extmetadata|mime"})
-                kept = 0
-                for item in sfx_pick(sfx_search_pages(info), query, name, fetch_categories=lambda t: sfx_page_categories(
-                        t, lambda: time.time() - started <= SFX_BUDGET_S)):
-                    if time.time() - started > SFX_BUDGET_S:
+                kept, used, have = 0, 0, set()
+                for alt in sfx_alternatives(query):
+                    if kept >= SFX_PER_NAME:
                         break
-                    try:
-                        (OUT_DIR / item["file"]).write_bytes(_sfx_fetch(item["url"]))
-                    except Exception as e:
-                        print("sfx download failed", item["title"], type(e).__name__)
+                    if time.time() - started > SFX_BUDGET_S:
+                        print("sfx", name, "skipped (8-minute sound budget used)")
+                        break
+                    titles, failed = sfx_search_titles(alt)
+                    if not titles:
+                        print("sfx", name, repr(alt), "search failed (rate limit or API error)" if failed else "no results")
                         continue
-                    licences[item["file"]] = {k: item[k] for k in ("title", "page", "licence", "author", "basis")}
-                    kept += 1
-                    _sfx_sleep(1)
+                    pages = []
+                    for batch in sfx_batches(titles):
+                        pages += sfx_search_pages(sfx_api({"action": "query", "prop": "imageinfo", "titles": "|".join(batch),
+                                                           "iiprop": "url|size|extmetadata|mime"}))
+                    rank = {t: i for i, t in enumerate(titles)}
+                    pages = sorted((p for p in pages if p.get("title") not in have),
+                                   key=lambda p: rank.get(p.get("title"), len(rank)))   # the API answers by page id
+                    picked = sfx_pick(pages, alt, name, limit=SFX_PER_NAME - kept, start=used,
+                                      fetch_categories=lambda t: sfx_page_categories(
+                                          t, lambda: time.time() - started <= SFX_BUDGET_S))
+                    used += len(picked)
+                    for item in picked:
+                        if time.time() - started > SFX_BUDGET_S:
+                            break
+                        have.add(item["title"])
+                        try:
+                            (OUT_DIR / item["file"]).write_bytes(_sfx_fetch(item["url"]))
+                        except Exception as e:
+                            print("sfx download failed", item["title"], type(e).__name__)
+                            continue
+                        licences[item["file"]] = {k: item[k] for k in ("title", "page", "licence", "author", "basis")}
+                        kept += 1
+                        _sfx_sleep(1)
                 print("sfx", name, "kept", kept)
             except Exception as e:  # one sound failing never stops the rest
                 print("sfx", name, "failed:", type(e).__name__, str(e)[:200])

@@ -36,6 +36,10 @@ def run_wav_stage():
 
 
 run_wav_stage()
+if not json.loads((OUT_DIR / "sfx-licences.json").read_text()):
+    # sfx-licences.json is always written, so the manifest would call an empty run COMPLETE: it is not
+    INCOMPLETE, INCOMPLETE_REASON = True, "no sounds kept"
+    print("sfx: no sounds kept; the manifest will say INCOMPLETE (nothing is imported; close the job)")
 _ffmpeg = subprocess.run(["ffmpeg", "-version"], capture_output=True, text=True).stdout.splitlines()
 MODEL_INFO = {"source": "commons.wikimedia.org (no model)", "ffmpeg": _ffmpeg[0] if _ffmpeg else None}
 EXPECTED = ["sfx-licences.json"]

@@ -5,6 +5,7 @@ import json
 import tarfile
 import tempfile
 import unittest
+import urllib.parse
 import zipfile
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -1516,6 +1517,168 @@ class SfxCellTests(unittest.TestCase):
         self.assertTrue(rel("File:Crows at dawn.ogg", "crows cawing morning"))
         self.assertTrue(rel("File:Broom sweeping floor.wav", "broom sweeping"))
         self.assertFalse(rel("File:Anything.ogg", "of the"))
+
+    def test_spoken_word_filter_flags_lingua_libre_and_language_prefixed_files(self):
+        spoken = self.ns()["sfx_spoken_word"]
+        for t in ("File:LL-Q1860 (eng)-Speaker-word.wav", "File:LL-Q150 (fra)-Nom-vent.wav",
+                  "File:Nl-wind in.ogg", "File:Br-Alegria.ogg", "File:De-Wind.ogg", "File:(pgu)-tonga.wav"):
+            self.assertTrue(spoken(t), t)
+        for t in ("File:Crow in Antefasy.wav", "File:Six Horses Galloping By.ogg", "File:Horse sound effect.wav",
+                  "File:Howling wind.ogg", "File:360703 eguobyte large-crowd-medium-distance-stereo.wav",
+                  "File:211146 unfa another-crowd.flac"):
+            self.assertFalse(spoken(t), t)
+
+    def test_pick_skips_spoken_word_files(self):
+        pick = self.ns()["sfx_pick"]
+        pages = [self.meta("File:LL-Q1860 (eng)-Speaker-wind.wav", "CC0"), self.meta("File:Nl-wind in.ogg", "CC0"),
+                 self.meta("File:Howling wind.ogg", "CC0")]
+        self.assertEqual([g["title"] for g in pick(pages, "wind", "wind")], ["File:Howling wind.ogg"])
+
+    def test_pick_numbers_files_from_start(self):
+        pick = self.ns()["sfx_pick"]
+        got = pick([self.meta("File:Wind a.ogg", "CC0")], "wind", "wind", start=1)
+        self.assertEqual([g["file"] for g in got], ["sfx-wind-2.ogg"])
+
+    def fake_commons(self, searches, rate_limit=0):
+        """A fake Commons: searches maps (alternative text, template) -> titles; imageinfo answers CC0 pages."""
+        calls = {"search": [], "info": []}
+
+        def opener(url):
+            q = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+            if q.get("list") == ["search"]:
+                calls["search"].append({k: v[0] for k, v in q.items()})
+                s = q["srsearch"][0]
+                alt = s.split(" filetype:audio")[0]
+                tpl = "Cc-zero" if 'hastemplate:"Cc-zero"' in s else "PD-self"
+                return {"query": {"search": [{"title": t} for t in searches.get((alt, tpl), [])]}}
+            if "prop=categories" in url:
+                return {"query": {"pages": {"7": {"title": "x", "categories": [{"title": "Category:PD-self"}]}}}}
+            titles = q["titles"][0].split("|")
+            calls["info"].append(titles)
+            return {"query": {"pages": {str(i): self.meta(t, "CC0") for i, t in enumerate(reversed(titles))}}}
+        return opener, calls
+
+    def run_stage(self, sfx, opener, sleeps=None):
+        out = self.root / "out"
+        out.mkdir(exist_ok=True)
+        ns = self.ns(OUT_DIR=out, JOB={"sfx": sfx}, _sfx_open=opener, _sfx_fetch=lambda url: b"x",
+                     _sfx_sleep=(sleeps.append if sleeps is not None else (lambda s: None)))
+        ns["run_sfx_stage"]()
+        return out
+
+    def test_two_template_passes_are_merged_in_order_without_duplicates(self):
+        cc0 = ["File:Crow a.ogg", "File:Crow b.ogg"] + ["File:Crow c%d.ogg" % i for i in range(38)]
+        pd = ["File:Crow b.ogg", "File:Crow z%d.ogg" % 0] + ["File:Crow y%d.ogg" % i for i in range(38)]
+        opener, calls = self.fake_commons({("crow", "Cc-zero"): cc0, ("crow", "PD-self"): pd})
+        self.run_stage({"crow": "crow"}, opener)
+        self.assertEqual(len(calls["search"]), 2)
+        self.assertEqual([c["srsearch"] for c in calls["search"]],
+                         ['crow filetype:audio hastemplate:"Cc-zero"', 'crow filetype:audio hastemplate:"PD-self"'])
+        self.assertTrue(all(c["srlimit"] == "50" and c["srnamespace"] == "6" for c in calls["search"]))
+        merged = list(dict.fromkeys(cc0 + pd))[:50]
+        self.assertEqual(len(calls["info"]), 1)                       # at most 50 titles per imageinfo call
+        self.assertEqual(calls["info"][0], merged)
+        self.assertEqual(len(set(calls["info"][0])), len(calls["info"][0]))
+
+    def test_imageinfo_is_batched_at_50_titles(self):
+        ns = self.ns()
+        self.assertEqual([len(b) for b in ns["sfx_batches"](["t%d" % i for i in range(120)])], [50, 50, 20])
+
+    def test_pages_are_picked_in_search_order_and_spoken_word_titles_are_skipped(self):
+        opener, calls = self.fake_commons({("wind", "Cc-zero"): ["File:Nl-wind in.ogg", "File:Howling wind.ogg",
+                                                                 "File:Wind two.ogg", "File:Wind three.ogg"]})
+        out = self.run_stage({"wind": "wind"}, opener)
+        lic = json.loads((out / "sfx-licences.json").read_text())
+        self.assertEqual({v["title"] for v in lic.values()}, {"File:Howling wind.ogg", "File:Wind two.ogg"})
+        self.assertEqual(sorted(lic), ["sfx-wind-1.ogg", "sfx-wind-2.ogg"])
+
+    def test_pipe_alternatives_are_searched_in_turn_until_enough_files_are_kept(self):
+        opener, calls = self.fake_commons({("crow cawing", "Cc-zero"): ["File:Raven call.ogg"],
+                                           ("raven", "Cc-zero"): ["File:Raven call.ogg", "File:Raven two.ogg"],
+                                           ("owl", "Cc-zero"): ["File:Owl.ogg"]})
+        out = self.run_stage({"birds": "crow cawing | raven|owl"}, opener)
+        searched = [c["srsearch"].split(" filetype:audio")[0] for c in calls["search"]]
+        # "Raven call" does not match the first alternative's words, so nothing is kept from it; the second one
+        # keeps two files and the third is never searched
+        self.assertEqual(searched, ["crow cawing", "crow cawing", "raven", "raven"])
+        lic = json.loads((out / "sfx-licences.json").read_text())
+        self.assertEqual({v["title"] for v in lic.values()}, {"File:Raven call.ogg", "File:Raven two.ogg"})
+        self.assertEqual(sorted(lic), ["sfx-birds-1.ogg", "sfx-birds-2.ogg"])
+
+    def test_alternatives_split_and_skip_empty_words(self):
+        alts = self.ns()["sfx_alternatives"]
+        self.assertEqual(alts("crow | raven||  owl "), ["crow", "raven", "owl"])
+        self.assertEqual(alts("horse hooves walking"), ["horse hooves walking"])
+
+    def test_a_429_is_retried_after_a_long_sleep_not_counted_as_no_results(self):
+        import urllib.error
+        sleeps, n = [], []
+
+        def opener(url):
+            n.append(1)
+            if len(n) <= 2:
+                raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, None)
+            return {"query": {"search": []}}
+        ns = self.ns(_sfx_open=opener, _sfx_sleep=sleeps.append)
+        self.assertEqual(ns["sfx_api"]({"action": "query"}), {"query": {"search": []}})
+        self.assertEqual(sleeps, [20, 20])
+        n.clear()
+        sleeps.clear()
+
+        def limited(url):
+            n.append(1)
+            raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, None)
+        ns["_sfx_open"] = limited
+        self.assertIsNone(ns["sfx_api"]({"action": "query"}))     # failure, not an empty result
+        self.assertEqual(len(n), 3)                              # the call and at most 2 retries
+        self.assertEqual(sleeps, [20, 20])
+
+    def test_a_failed_search_is_reported_as_failed_not_as_no_results(self):
+        import urllib.error
+        printed = []
+
+        def limited(url):
+            raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, None)
+        ns = self.ns(OUT_DIR=self.root, JOB={"sfx": {"crow": "crow"}}, _sfx_open=limited, _sfx_sleep=lambda s: None,
+                     print=lambda *a, **k: printed.append(" ".join(str(x) for x in a)))
+        ns["run_sfx_stage"]()
+        text = "\n".join(printed)
+        self.assertIn("search failed", text)
+        self.assertNotIn("no results", text)
+
+    def wav_manifest(self, records):
+        """Run the sfx notebook's own wav cell and manifest cell over a Drive folder holding `records`."""
+        import subprocess
+        import sys
+        import types
+        r = self.build("sfx", {"sfx": {"crows": "crows cawing"}}, CPU_RATES)
+        cells = self.cells(r)
+        wav = next(c for c in cells if "def run_wav_stage" in c)
+        manifest = next(c for c in cells if "manifest.json" in c and "write_text" in c and "def run_wav_stage" not in c)
+        out = self.root / "drive-sfx"
+        out.mkdir()
+        (out / "sfx-licences.json").write_text(json.dumps(records))
+        colab = types.ModuleType("google.colab")
+        colab.runtime = types.SimpleNamespace(unassign=lambda: None)
+        fake = types.SimpleNamespace(stdout="ffmpeg version x\n", returncode=0, stderr="")
+        with patch.dict(sys.modules, {"google": types.ModuleType("google"), "google.colab": colab}), \
+                patch.object(subprocess, "run", return_value=fake):
+            g = {"RUN": True, "OUT_DIR": out, "INCOMPLETE": False, "JOB_STARTED": 0.0, "DEADLINE_SECONDS": 100,
+                 "JOB_ID": "sfx-x", "TITLE": "t", "KIND": "sfx", "INPUT_ZIP_SHA256": "0", "PACKAGES": []}
+            exec(wav, g)
+            exec(manifest, g)
+        return json.loads((out / "manifest.json").read_text()), g
+
+    def test_an_empty_sfx_run_writes_an_incomplete_manifest_with_the_reason(self):
+        data, g = self.wav_manifest({})
+        self.assertEqual(data["status"], "INCOMPLETE")
+        self.assertEqual(data["reason"], "no sounds kept")
+        self.assertEqual(list(data["outputs"]), ["sfx-licences.json"])
+
+    def test_a_run_whose_every_record_is_dropped_is_incomplete_too(self):
+        rec = {"licence": "CC0", "title": "File:x.ogg", "basis": {"rule": "cc0"}}
+        data, _ = self.wav_manifest({"sfx-crows-1.ogg": rec})      # the sound file itself is missing: dropped
+        self.assertEqual((data["status"], data["reason"]), ("INCOMPLETE", "no sounds kept"))
 
     def meta(self, title, lic, url="https://upload.wikimedia.org/x/Crow.ogg?utm_a=b", size=1000, code=None,
              cats=None):

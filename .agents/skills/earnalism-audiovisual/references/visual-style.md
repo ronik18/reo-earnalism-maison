@@ -261,12 +261,14 @@ The builder refuses a stills prompt whose house-style-first text is over 180 on 
 ## Sound fetch (film_clips)
 
 A film_clips spec with `"sfx": {"crows": "crows cawing morning", ...}` adds a cell before the Wan clips that
-searches Wikimedia Commons (no key), keeps up to two files per name whose title holds a search word as a whole
-word and whose rights are clear: CC0, or public domain by the author's own release (a PD-self / "Public domain
+searches Wikimedia Commons (no key; `|` in the search words separates alternatives, tried in turn; each is searched
+twice, with `hastemplate:"Cc-zero"` and with `hastemplate:"PD-self"`, 50 results each, merged in order; Lingua Libre
+and language-prefixed pronunciation files are skipped; details in film-recipe.md, Score and sound), keeps up to two
+files per name whose title holds a word of the alternative searched as a whole word and whose rights are clear: CC0, or public domain by the author's own release (a PD-self / "Public domain
 due to author's release" / "Self-published work" category, read with one `prop=categories` query per candidate title, hidden
 categories included; a list cut by `continue.clcontinue` is refused as "categories incomplete"). Commons reports PD-USGov and PD-old files as "Public domain" too, so a file with any
 country-limited or age-based category (PD-US*, PD-USGov*, PD-old*, PD-Art*, *-exempt, "Works of the United
 States government") or no clear basis is refused. The basis is recorded per file in `sfx-licences.json`
 (title, page, licence, author, basis). Writes `sfx-<name>-<n>.<ext>` and `sfx-licences.json`.
-Eight minutes at most, reserved in the forecast; it never fails the job.
+Eight minutes at most, reserved in the forecast; it never fails the job. A `job sfx` run that keeps no sound is INCOMPLETE ("no sounds kept") and is not imported.
 Import places them under `film_clips/<job_id>/sfx/`.

@@ -229,12 +229,26 @@ nothing is guessed.
   synthesis `{"<file>": {"title", "licence": "CC0-1.0", "author", "basis": {"rule": "cc0-synthesis"}}}`):
   `cue --fx` refuses a file without one (CC0 or author-released public domain only) and copies it into
   `mix.json`. The sfx stage runs
-  first with an 8-minute budget, never fails the job, keeps a file only if a query keyword is a whole
-  word in its title and its licence is CC0 or public domain **by the author's own release** (Commons
+  first with an 8-minute budget, never fails the job, keeps a file only if a word of the alternative
+  searched is a whole word in its title and its licence is CC0 or public domain **by the author's own release** (Commons
   categories checked); country-limited or age-based PD (PD-US, PD-old, PD-Art …), incomplete category
   lists and Commons "Public domain" labels without the author's release are refused (the 47-region
   policy needs worldwide status). Freesound is not used.
-- **Sounds alone: `job sfx [--film N] --rates <rates.json> --spec sfx.json`** (`{"sfx": {"<name>": "<search words>"}}`,
+  **How the Commons search runs.** A query is split on `|` into alternatives (`"crow cawing|raven"`), tried in
+  turn until two files are kept for that sound. For each alternative two searches run, `<alt> filetype:audio
+  hastemplate:"Cc-zero"` and `<alt> filetype:audio hastemplate:"PD-self"` (namespace File, `srlimit` 50): CirrusSearch
+  ANDs every word, so keep an alternative to one or two words (`horse hooves walking` finds nothing; use
+  `horse|hooves`). The two result lists are merged in order, duplicates dropped, and the first 50 titles go to the
+  `imageinfo` query (at most 50 titles per call). The template only narrows the search; every file still passes
+  the per-file licence check above. Unfiltered results are mostly CC BY-SA (xeno-canto birds), which is why the
+  template filter is used. Lingua Libre and language-prefixed pronunciation recordings (`LL-Q1860 (eng)-…`,
+  `Nl-wind in.ogg`, `(pgu)-tonga.wav`) are never kept. A 429 from the API waits 20 s and is retried twice; it
+  is reported as a failed search, not as "no results". Polite pacing stays (1 s between the two searches and after each download).
+  A run that keeps **no** sound writes an **INCOMPLETE** manifest (reason `no sounds kept`; `sfx-licences.json`
+  alone is not an output worth importing): `import` and `exchange-collect` hold it, the reservation stays
+  open, and the job is closed with `close --units <CU shown in Colab> --reason ...`; widen the `|` alternatives
+  and build a new job instead of re-running it.
+- **Sounds alone: `job sfx [--film N] --rates <rates.json> --spec sfx.json`** (`{"sfx": {"<name>": "<search words>"}}`, `|` separates alternatives,
   optional `"scene"`), a CPU-only Colab job with no model: the same fetch and the same licence rule, run
   without Wan, then each kept sound converted to WAV (44.1 kHz mono, at most 120 s). Its notebook sets the
   accelerator to NONE (Runtime > Change runtime type > CPU) and has no GPU or model-access cell; it carries
