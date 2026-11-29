@@ -58,6 +58,16 @@ class SkillFileTests(unittest.TestCase):
                        "stream", "public-domain"):
             self.assertIn(phrase, low, phrase)
 
+    def test_narration_only_is_documented(self):
+        for phrase in ("--narration-only", "narration-only-approval.json",
+                       "the owner approved the exact take set", "score gate still applies",
+                       "`Next:` line", "attach_audiovisual_audio stage"):
+            self.assertIn(phrase, self.text, phrase)
+        pub = (SKILL / "references" / "publishing.md").read_text(encoding="utf-8")
+        for phrase in ("--narration-only", "narration_only_release", "dry_narration",
+                       "future design change"):
+            self.assertIn(phrase, pub, phrase)
+
     def test_reel_recipe_documents_clips_spec(self):
         text = (SKILL / "references" / "reel-recipe.md").read_text(encoding="utf-8")
         self.assertIn("## Clips spec", text)

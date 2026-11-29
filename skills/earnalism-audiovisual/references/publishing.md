@@ -50,6 +50,24 @@ Root/Integration owns provider mutations; this skill prepares and stages.
 5. `attach_audiovisual_audio publish <slug> --publisher <public_id> --browser-report
    <report.json>` runs full validation and publishes, or changes nothing.
 
+### Narration-only (owner-approved, no films or score)
+
+On an owner instruction that names it (29 Nov 2026), `python3 -m eav.cli bundle-audio
+--root <root> --out <bundle dir> --narration-only` bundles narration alone. It refuses
+`--score-dir`, `--score-route` and `--accept-score`, and needs a fresh passing narration
+score (at least 80) on the current takes. It also needs `<root>/maison/narration-only-approval.json`
+(schema `earnalism.narration-only-approval.v1`, `edition_slug`, one entry per current job with
+its full `takes_set_sha256` and score, and `narration_approval` / `release_decision` blocks with
+the owner's quote and a `recorded_in` file such as `docs/OWNER_TASKS.md` holding a line with
+the job id and the digest's first 12 characters). Any re-take voids it. The truncation gate
+and `--accept-qc` apply as before. The evidence draft gets `dry_narration: true` and a
+`narration_only_release` block, and the event is `bundle_audio` / `narration_only`.
+
+The CLI's `Next:` line still points to the film pipeline afterwards. The next Maison step is
+the per-title audio clearance record (step 2), then `attach_audiovisual_audio stage` (step 3).
+Once live, this audio cannot today be replaced by a later score-mixed bundle; a reviewed
+replace path is a future design change for the owner, not something to promise.
+
 ## Social
 
 - Private staging first through the official adapters:
