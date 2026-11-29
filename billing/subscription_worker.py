@@ -213,15 +213,16 @@ LOCKED_RENEWAL='subscription_locked_renewal'
 LOCKED_WINDOW=timedelta(minutes=30)
 
 
-def _paddle_facts(record,identity,customer):
+def _paddle_facts(record,identity,customer,immediate=False):
     from .paddle_lifecycle import STATUS_MAP
     if not isinstance(record,dict) or record.get('id')!=identity or record.get('customer_id')!=customer or record.get('status') not in STATUS_MAP:
         reject('Paddle subscription identity or status does not match the owned agreement.')
     change=record.get('scheduled_change') if isinstance(record.get('scheduled_change'),dict) else {}
-    return record['status'],record['status']=='canceled' or change.get('action')=='cancel'
+    # An immediate cancel is done only once Paddle reports `canceled`; a scheduled change does not stop a renewal now.
+    return record['status'],record['status']=='canceled' or (not immediate and change.get('action')=='cancel')
 
 
-def _paddle_submit(job,client,identity,customer,attempted):
+def _paddle_submit(job,client,identity,customer,attempted,immediate=False):
     """One cancel POST per decision: attempt marker first; a locked-renewal refusal clears it for the next window.
     Returns (provider_status, accepted) or None when Paddle refused inside the renewal window."""
     if attempted:
@@ -232,7 +233,7 @@ def _paddle_submit(job,client,identity,customer,attempted):
         if current.payload.get('provider_cancel_attempted'):reject('Cancellation submission already attempted.')
         current.payload={**current.payload,'provider_cancel_attempted':True};current.save(update_fields=['payload'])
     try:
-        record=client.cancel_subscription(identity)
+        record=client.cancel_subscription(identity,effective_from='immediately') if immediate else client.cancel_subscription(identity)
     except DomainError as error:
         if getattr(error,'provider_error_code',None)!=LOCKED_RENEWAL:raise
         with transaction.atomic():
@@ -240,8 +241,8 @@ def _paddle_submit(job,client,identity,customer,attempted):
             current.payload={**current.payload,'provider_cancel_attempted':False,'provider_cancel_locked_at':timezone.now().isoformat()}
             current.save(update_fields=['payload'])
         return None
-    status,accepted=_paddle_facts(record,identity,customer)
-    if not accepted:reject('Paddle accepted the request but shows no scheduled cancellation; staff review is required.')
+    status,accepted=_paddle_facts(record,identity,customer,immediate)
+    if not accepted:reject('Paddle accepted the request but shows no cancellation; staff review is required.')
     return status,accepted
 
 
@@ -260,7 +261,8 @@ def paddle_cancel(job):
         raise DomainError('provider_not_qualified','Queued agreement mode does not match the configured Paddle environment.',409)
     with transaction.atomic():
         sub=Subscription.objects.select_for_update().select_related('plan__offer').get(pk=job.payload['resource_id'])
-        if sub.user_id!=job.actor_id or not sub.cancel_at_period_end:
+        immediate=job.payload.get('effective_from')=='immediately'
+        if sub.user_id!=job.actor_id or not sub.cancel_at_period_end or (immediate and not sub.disputed_at):
             reject('Cancellation intent does not match the owned agreement.')
         if sub.provider!='paddle' or not sub.provider_subscription_id or not sub.provider_customer_id or sub.plan.offer.test_only!=(mode=='sandbox'):
             raise DomainError('provider_not_qualified','Agreement is not bound to the configured Paddle environment.',409)
@@ -270,10 +272,10 @@ def paddle_cancel(job):
         current=OutboxJob.objects.select_for_update().get(pk=job.pk)
         accepted=bool(current.payload.get('provider_cancel_accepted'));attempted=bool(current.payload.get('provider_cancel_attempted'))
     client=paddle.PaddleClient()
-    status,scheduled=_paddle_facts(client.get_subscription(identity),identity,customer)
-    accepted=accepted or scheduled
+    status,scheduled=_paddle_facts(client.get_subscription(identity),identity,customer,immediate)
+    accepted=(accepted and not immediate) or scheduled
     if not accepted:
-        submitted=_paddle_submit(job,client,identity,customer,attempted)
+        submitted=_paddle_submit(job,client,identity,customer,attempted,immediate)
         if submitted is None:
             return _locked_result({'subscription_id':str(sub.pk),'status':sub.status,'provider_status':status})
         status,accepted=submitted

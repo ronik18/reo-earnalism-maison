@@ -134,15 +134,27 @@ def paddle_refund(job,refund_id):
     return apply_refund_adjustment(refund_id,adj)
 
 
-def _period_end_cancel(order):
-    """A processed full refund of a subscription's latest period requests period-end cancellation (spec 4.6)."""
+def _own_payment(order,payment):
+    """The order's own transaction, not a foreign or unbound charge recorded on the order for review (Task 5 minors 4, 5)."""
+    return bool(order.provider_order_id) and order.provider_order_id==payment.provider_payment_id
+
+
+def _payment_grants(order,payment):
+    """Revocation is per payment (Task 6 fix round 1): only the entitlement this Paddle transaction granted."""
+    return Entitlement.objects.filter(order=order,grant_key=f'paddle-txn:{payment.provider_payment_id}')
+
+
+def _period_end_cancel(order,payment):
+    """A processed full refund of the payment that granted a subscription's latest period requests period-end
+    cancellation (spec 4.6). A stray payment, or an earlier period's, never touches the member's agreement."""
     from .subscription_models import Subscription
     from .subscriptions import queue_intent
-    if not order.subscription_id:return False
+    if not order.subscription_id or not _own_payment(order,payment):return False
+    ends=[e.valid_until for e in _payment_grants(order,payment) if e.valid_until]
+    if not ends:return False
     sub=Subscription.objects.select_for_update().get(pk=order.subscription_id)
     if sub.status in ['cancelled','completed','expired']:return False
-    ends=[e.valid_until for e in Entitlement.objects.filter(order=order) if e.valid_until]
-    if sub.paid_through and ends and max(ends)<sub.paid_through:return False  # an earlier period: later ones are paid
+    if sub.paid_through and max(ends)<sub.paid_through:return False  # an earlier period: later ones are paid
     if not sub.cancel_at_period_end:
         sub.cancel_at_period_end=True;sub.cancellation_requested_at=timezone.now();sub.version+=1
         sub.save(update_fields=['cancel_at_period_end','cancellation_requested_at','version'])
@@ -169,13 +181,26 @@ def apply_refund_adjustment(refund_id,adj):
         cancel=False
         if state=='processed':
             payment.status='refunded';payment.version+=1;payment.save()
-            Entitlement.objects.filter(order=order,revoked_at=None).update(revoked_at=timezone.now())
-            order.fulfillment_status='refunded';order.version+=1;order.save()
-            cancel=_period_end_cancel(order)
+            _payment_grants(order,payment).filter(revoked_at=None).update(revoked_at=timezone.now())
+            if _own_payment(order,payment):
+                order.fulfillment_status='refunded';order.version+=1;order.save()
+            cancel=_period_end_cancel(order,payment)
     result={'refund_id':str(row.id),'status':state,'applied':True}
     if state=='processed':result['period_end_cancel_requested']=cancel
     if state=='pending':result.update(awaiting_provider_confirmation=True,confirmation_poll_seconds=900)
     return result
+
+
+def _dispute(subscription_id):
+    from .subscription_models import Subscription
+    from .subscriptions import queue_dispute_cancel
+    sub=Subscription.objects.select_for_update().get(pk=subscription_id)
+    now=timezone.now()
+    if sub.disputed_at is None or not sub.cancel_at_period_end:
+        sub.disputed_at=sub.disputed_at or now
+        if not sub.cancel_at_period_end:sub.cancel_at_period_end=True;sub.cancellation_requested_at=now
+        sub.version+=1;sub.save(update_fields=['disputed_at','cancel_at_period_end','cancellation_requested_at','version'])
+    if sub.status not in ['cancelled','completed','expired']:queue_dispute_cancel(sub)
 
 
 def _adjustment_review(order,payment,identity,reason):
@@ -212,13 +237,18 @@ def apply_adjustment(adj):
                     status='pending',error_code='',attempts=0,not_before=timezone.now())
                 return {'adjustment_id':identity,'refund_id':str(waiting.id),'applied':True}
             # A refund made in the Paddle dashboard (C12, e.g. partial): no automatic effect; staff review.
-            order.fulfillment_status='review';order.version+=1;order.save()
+            if _own_payment(order,payment):
+                order.fulfillment_status='review';order.version+=1;order.save()
             _adjustment_review(order,payment,identity,'provider_adjustment:refund')
             return {'adjustment_id':identity,'action':'refund','applied':True}
         if action=='chargeback' and adj.get('status')!='rejected':
-            # Spec 4.6: a chargeback revokes immediately and marks the order for review.
-            Entitlement.objects.filter(order=order,revoked_at=None).update(revoked_at=timezone.now())
-            order.fulfillment_status='review';order.version+=1;order.save()
+            # Spec 4.6: a chargeback revokes that payment's grant at once and marks the order for review. Root ruling
+            # (Task 6 fix round 1): when the payment belongs to the member's subscription, the subscription is marked
+            # disputed (no later renewal is granted) and cancelled in Paddle immediately.
+            _payment_grants(order,payment).filter(revoked_at=None).update(revoked_at=timezone.now())
+            if _own_payment(order,payment):
+                order.fulfillment_status='review';order.version+=1;order.save()
+                if order.subscription_id:_dispute(order.subscription_id)
             _adjustment_review(order,payment,identity,'chargeback')
             audit_reason='chargeback'
         else:

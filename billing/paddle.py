@@ -142,13 +142,16 @@ class PaddleClient:
     def get_subscription(self, subscription_id) -> dict:
         return self._object('GET', '/subscriptions/' + provider_id(subscription_id, 'sub'))
 
-    def cancel_subscription(self, subscription_id) -> dict:
+    def cancel_subscription(self, subscription_id, effective_from='next_billing_period') -> dict:
         # Period-end cancellation (D9, C4): Paddle records a scheduled_change
         # (https://developer.paddle.com/api-reference/subscriptions/cancel-subscription.md). Within 30 minutes of the next
         # billing date Paddle refuses with error code `subscription_locked_renewal`, carried as `provider_error_code`
         # (https://developer.paddle.com/errors/subscriptions/subscription_locked_renewal.md).
+        # `immediately` (status becomes `canceled` at once) is used only after a chargeback (root ruling, Task 6 fix).
+        if effective_from not in ('next_billing_period', 'immediately'):
+            raise DomainError('invalid_provider_request', 'Invalid provider operation.', 422)
         return self._object('POST', '/subscriptions/' + provider_id(subscription_id, 'sub') + '/cancel',
-                            {'effective_from': 'next_billing_period'})
+                            {'effective_from': effective_from})
 
     def create_portal_session(self, customer_id, subscription_ids=()) -> dict:
         # 201 with `urls.general.overview` and `urls.subscriptions[]` (`view_subscription`, cancel, payment method);

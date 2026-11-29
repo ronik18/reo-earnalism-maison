@@ -222,6 +222,8 @@ def apply_transaction(txn: dict, *, event_id: 'str | None', event_hash: 'str | N
                 provider_subscription_id=sub_id).exists()
             if sub and (sub.user_id != order.user_id or sub.plan_id != plan.pk):
                 order.fulfillment_status = 'review'; _review_job(order, payment, 'subscription_identity')
+            elif sub and sub.disputed_at:
+                order.fulfillment_status = 'review'; _review_job(order, payment, 'subscription_disputed')
             elif running:
                 # One running Pass subscription per member (owner/root ruling): a second one is never created or granted;
                 # staff refund it and cancel it in Paddle through the refund review.
@@ -358,6 +360,7 @@ def _apply_renewal(txn, txn_id, facts, mode, event_id, event_hash):
         if country != sub.market: reasons.append('country')  # a missing address fails closed, as on the first payment
         if not start: reasons.append('period')
         if sub.status in ('cancelled', 'completed', 'expired'): reasons.append('subscription_state')
+        if sub.disputed_at: reasons.append('disputed')  # root ruling: no renewal is granted after a chargeback
         payment = _record_payment(order, txn, txn_id, facts, mode, now)
         _link(event, payment)
         order.status = 'paid'; order.paid_at = order.paid_at or now; order.version += 1

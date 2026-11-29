@@ -54,6 +54,15 @@ def queue_intent(user,row,action):
         job.status='pending';job.error_code='';job.not_before=timezone.now();job.save(update_fields=['status','error_code','not_before'])
     return job
 
+def queue_dispute_cancel(row):
+    """Immediate Paddle cancellation after a chargeback (root ruling, Task 6 fix round 1); GET first, one POST."""
+    ready=manage_available(row)
+    job,_=OutboxJob.objects.get_or_create(dedupe_key=f'subscription.cancel:dispute:{row.pk}',defaults={'kind':'subscription_reconcile','actor':row.user,
+        'payload':{'action':'subscription.cancel','resource_id':str(row.pk),'provider':'paddle','provider_mode':getattr(settings,'PADDLE_ENV','sandbox'),
+                   'provider_resource_id':row.provider_subscription_id,'effective_from':'immediately'},
+        'not_before':timezone.now(),'status':'pending' if ready else 'blocked','error_code':'' if ready else 'provider_not_qualified'})
+    return job
+
 def cancel_existing(user,subscription_id,data,base,key):
     if data.get('at_period_end') is not True:
         raise DomainError('validation_error','Cancellation must preserve the paid period.',422)

@@ -67,6 +67,9 @@ class Subscription(models.Model):
     current_period_end=models.DateTimeField(null=True,blank=True)
     paid_through=models.DateTimeField(null=True,blank=True)
     next_charge_at=models.DateTimeField(null=True,blank=True)
+    # A chargeback on one of its payments (root ruling, Task 6 fix round 1): the agreement is cancelled immediately in
+    # Paddle and no later renewal is ever granted for it.
+    disputed_at=models.DateTimeField(null=True,blank=True)
     version=models.PositiveBigIntegerField(default=1)
     created_at=models.DateTimeField(auto_now_add=True)
     class Meta:

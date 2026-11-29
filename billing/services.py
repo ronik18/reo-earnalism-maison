@@ -230,6 +230,10 @@ def request_refund(user,order_id,operation_id,reason='other',description=''):
             # C12: Paddle refunds are full refunds only, so a Paddle payment with any live or processed refund has
             # nothing left to propose; the next captured payment of the order (if any) is the candidate.
             payments=payments.exclude(refunds__status__in=['approved','submitted','pending','processed'])
+            if order.provider_order_id:
+                # Only the order's own transaction: a foreign or unbound charge recorded on this order for review is
+                # never the default of a member's refund request (Task 6 fix round 1); staff resolve those.
+                payments=payments.filter(provider_payment_id=order.provider_order_id)
         payment=payments.first()
         if not payment:raise DomainError('refund_unavailable','No captured payment is available.',409)
         old=Refund.objects.filter(operation_id=operation_id).first()

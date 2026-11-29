@@ -222,8 +222,16 @@ class PaddleCancelRefundTests(PaddleFixtures, TestCase):
         self.assertEqual(response['Cache-Control'], 'private, no-store')
         from library.validation import validate_schema
         validate_schema(json.loads(response.content), 'PortalSession')
-        # Never stored: no model or job holds the link.
-        self.assertFalse(OutboxJob.objects.filter(payload__icontains='customer-portal').exists())
+        # Never stored or logged: no audit event, receipt, job or webhook receipt holds the link (fix round 1).
+        from core.models import AuditEvent, OperationReceipt
+        url = portal['urls']['general']['overview']
+        for model in (AuditEvent, OperationReceipt, OutboxJob, PaymentEvent, Subscription):
+            with self.subTest(model=model.__name__):
+                self.assertNotIn('customer-portal', json.dumps(list(model.objects.values()), default=str))
+        with self.assertNoLogs(level='DEBUG'), patch('billing.paddle.PaddleClient') as adapter:
+            adapter.return_value.create_portal_session.return_value = portal
+            self.assertEqual(json.loads(svc.portal(self.request(), sub.pk).content)['url'], url)
+        self.assertNotIn('customer-portal', json.dumps(list(AuditEvent.objects.values()), default=str))
         # Paddle answering for another customer, or with a non-HTTPS link, is refused.
         for bad in ({**portal, 'customer_id': 'ctm_01fixtureothercustomer0000'}, {**portal, 'urls': {'general': {'overview': 'http://x.example/'}}}):
             with patch('billing.paddle.PaddleClient') as adapter:
@@ -366,20 +374,144 @@ class PaddleCancelRefundTests(PaddleFixtures, TestCase):
 
     # --- Chargebacks and dashboard adjustments ---
 
+    def chargeback(self, payment):
+        record = adjustment(payment, 'approved', action='chargeback')
+        adjustment_event(record['id'], 'adjustment.created')
+        return record
+
     def test_chargeback_adjustment_revokes_and_reviews(self):
-        order, _, payment = self.paid()
-        chargeback = adjustment(payment, 'approved', action='chargeback')
-        adjustment_event(chargeback['id'], 'adjustment.created')
+        order, sub, payment = self.paid()
+        chargeback = self.chargeback(payment)
+        canceled = sub_record(sub, 'canceled', scheduled_change=None, canceled_at=timezone.now().isoformat())
         with patch('billing.paddle.PaddleClient') as adapter:
             adapter.return_value.get_adjustment.return_value = chargeback
+            adapter.return_value.get_subscription.return_value = sub_record(sub)
+            adapter.return_value.cancel_subscription.return_value = canceled
             run_due_jobs(limit=5)
             adapter.return_value.get_adjustment.assert_called_once_with(chargeback['id'])
+            # Root ruling (fix round 1): the disputed subscription is cancelled in Paddle immediately, once.
+            adapter.return_value.cancel_subscription.assert_called_once_with(SUB, effective_from='immediately')
         order.refresh_from_db()
         self.assertEqual(order.fulfillment_status, 'review')
         self.assertIsNotNone(Entitlement.objects.get(order=order).revoked_at)
         review = OutboxJob.objects.get(dedupe_key=f"paddle-adjustment:{chargeback['id']}")
         self.assertEqual((review.kind, review.payload['reason'], review.payload['payment_id']), ('refund_reconcile', 'chargeback', str(payment.pk)))
         self.assertEqual(PaymentEvent.objects.get(event_type='adjustment.created').status, 'applied')
+        sub.refresh_from_db()
+        self.assertIsNotNone(sub.disputed_at)
+        self.assertTrue(sub.cancel_at_period_end)
+        self.assertEqual((sub.status, sub.provider_status), ('cancelled', 'canceled'))
+        dispute = OutboxJob.objects.get(dedupe_key=f'subscription.cancel:dispute:{sub.pk}')
+        self.assertEqual((dispute.status, dispute.payload['effective_from'], dispute.result['provider_status']), ('done', 'immediately', 'canceled'))
+
+    def test_renewal_after_chargeback_grants_nothing(self):
+        order, sub, payment = self.paid()
+        chargeback = self.chargeback(payment)
+        with patch('billing.paddle.PaddleClient') as adapter:
+            adapter.return_value.get_adjustment.return_value = chargeback
+            adapter.return_value.get_subscription.return_value = sub_record(sub)
+            adapter.return_value.cancel_subscription.side_effect = locked_renewal()  # Paddle refuses: F26 retry later
+            run_due_jobs(limit=5)
+        sub.refresh_from_db()
+        self.assertEqual((sub.status, bool(sub.disputed_at)), ('active', True))
+        dispute = OutboxJob.objects.get(dedupe_key=f'subscription.cancel:dispute:{sub.pk}')
+        self.assertEqual(dispute.status, 'pending')
+        self.assertGreaterEqual(dispute.not_before, timezone.now() + timedelta(minutes=29))
+        self.assertFalse(dispute.payload['provider_cancel_attempted'])
+        # The renewal Paddle still charged (webhook): recorded for refund review, never granted.
+        renewal_id = new_txn_id()
+        receive_event({'event_id': event_id(), 'event_type': 'transaction.completed', 'occurred_at': timezone.now().isoformat(),
+                       'notification_id': 'ntf_01fixture', 'data': {'id': renewal_id}}, 'd' * 64)
+        with patch('billing.paddle.PaddleClient') as adapter:
+            adapter.return_value.get_transaction.return_value = completed_txn(order, id=renewal_id, origin='subscription_recurring', start=sub.paid_through)
+            run_due_jobs(limit=5)
+        cycle = Order.objects.get(kind='renewal')
+        self.assertEqual((cycle.status, cycle.fulfillment_status), ('paid', 'review'))
+        self.assertIn('disputed', OutboxJob.objects.get(kind='refund_reconcile', payload__order_id=str(cycle.id)).payload['reason'])
+        self.assertFalse(Entitlement.objects.filter(order=cycle).exists())
+        self.assertFalse(Entitlement.objects.filter(user=self.user, revoked_at=None).exists())
+        # The retry after the locked window cancels immediately.
+        due_now(pk=dispute.pk)
+        with patch('billing.paddle.PaddleClient') as adapter:
+            adapter.return_value.get_subscription.return_value = sub_record(sub)
+            adapter.return_value.cancel_subscription.return_value = sub_record(sub, 'canceled', scheduled_change=None)
+            run_due_jobs(limit=5)
+            adapter.return_value.cancel_subscription.assert_called_once_with(SUB, effective_from='immediately')
+        sub.refresh_from_db()
+        self.assertEqual(sub.status, 'cancelled')
+        # The dispute mark is permanent in the database.
+        from django.db import IntegrityError, transaction
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Subscription.objects.filter(pk=sub.pk).update(disputed_at=None)
+
+    def test_cancel_effective_from_is_bounded(self):
+        from .test_paddle_checkout import RealPaddleClient
+        with patch.object(RealPaddleClient, '_object', return_value={}) as sent:
+            client = RealPaddleClient()
+            client.cancel_subscription(SUB)
+            client.cancel_subscription(SUB, effective_from='immediately')
+            self.assertEqual([call.args[2] for call in sent.call_args_list],
+                             [{'effective_from': 'next_billing_period'}, {'effective_from': 'immediately'}])
+            with self.assertRaises(DomainError) as error:
+                client.cancel_subscription(SUB, effective_from='tomorrow')
+            self.assertEqual(error.exception.code, 'invalid_provider_request')
+            self.assertEqual(sent.call_count, 2)
+
+    def foreign_on_member_order(self):
+        order, sub, own = self.paid()
+        foreign_id = new_txn_id()
+        self.pay(order, completed_txn(order, id=foreign_id, subscription_id='sub_01fixtureforeign0000000000'))
+        return order, sub, own, Payment.objects.get(provider_payment_id=foreign_id)
+
+    def test_refunding_a_stray_foreign_payment_leaves_member_access(self):
+        order, sub, own, foreign = self.foreign_on_member_order()
+        # The member's refund request defaults to the order's own payment, never the stray one.
+        _, body = request_refund(self.user, order.pk, uuid.uuid4(), 'other', 'Refund mine')
+        self.assertEqual(Refund.objects.get(pk=body['refund_id']).payment_id, own.pk)
+        Refund.objects.filter(pk=body['refund_id']).update(status='rejected')
+        # Staff refund the stray payment: only its own (absent) grant is touched.
+        stray = Refund.objects.create(payment=foreign, operation_id=uuid.uuid4(), proposed_amount_minor=foreign.amount_minor, amount_minor=foreign.amount_minor,
+                                      currency=foreign.currency, reason='foreign_transaction', status='approved', approved_by=self.staff, approved_at=timezone.now())
+        from .refunds import apply_refund_adjustment
+        result = apply_refund_adjustment(stray.pk, adjustment(foreign, 'approved', refund=stray))
+        self.assertEqual((result['status'], result['period_end_cancel_requested']), ('processed', False))
+        foreign.refresh_from_db(); own.refresh_from_db(); order.refresh_from_db(); sub.refresh_from_db()
+        self.assertEqual((foreign.status, own.status, order.fulfillment_status), ('refunded', 'captured', 'granted'))
+        self.assertIsNone(Entitlement.objects.get(order=order).revoked_at)
+        self.assertFalse(sub.cancel_at_period_end)
+        self.assertFalse(OutboxJob.objects.filter(dedupe_key__startswith=f'subscription.cancel:{sub.pk}').exists())
+        # A chargeback by the foreign payer does not touch the member either.
+        record = self.chargeback(foreign)
+        with patch('billing.paddle.PaddleClient') as adapter:
+            adapter.return_value.get_adjustment.return_value = record
+            run_due_jobs(limit=5)
+            adapter.return_value.cancel_subscription.assert_not_called()
+        sub.refresh_from_db(); order.refresh_from_db()
+        self.assertEqual((sub.disputed_at, sub.cancel_at_period_end, order.fulfillment_status), (None, False, 'granted'))
+        self.assertIsNone(Entitlement.objects.get(order=order).revoked_at)
+        self.assertTrue(OutboxJob.objects.filter(dedupe_key=f"paddle-adjustment:{record['id']}", payload__reason='chargeback').exists())
+
+    def test_refunding_the_latest_period_revokes_only_that_grant(self):
+        order, sub, first = self.paid()
+        renewal_id = new_txn_id()
+        apply_transaction(completed_txn(order, id=renewal_id, origin='subscription_recurring', start=sub.paid_through), event_id=None, event_hash=None)
+        cycle = Order.objects.get(kind='renewal')
+        renewal = Payment.objects.get(order=cycle)
+        # An earlier period's refund revokes that grant only and keeps the agreement running.
+        refund = self.approved_refund(order, first)
+        from .refunds import apply_refund_adjustment
+        self.assertFalse(apply_refund_adjustment(refund.pk, adjustment(first, 'approved', refund=refund))['period_end_cancel_requested'])
+        self.assertIsNotNone(Entitlement.objects.get(grant_key=f'paddle-txn:{first.provider_payment_id}').revoked_at)
+        self.assertIsNone(Entitlement.objects.get(grant_key=f'paddle-txn:{renewal_id}').revoked_at)
+        sub.refresh_from_db()
+        self.assertFalse(sub.cancel_at_period_end)
+        # The latest period's refund revokes its grant and requests period-end cancellation.
+        latest = self.approved_refund(cycle, renewal)
+        self.assertTrue(apply_refund_adjustment(latest.pk, adjustment(renewal, 'approved', refund=latest))['period_end_cancel_requested'])
+        self.assertIsNotNone(Entitlement.objects.get(grant_key=f'paddle-txn:{renewal_id}').revoked_at)
+        sub.refresh_from_db()
+        self.assertTrue(sub.cancel_at_period_end)
+        self.assertEqual(self.cancel_job(sub).payload.get('effective_from'), None)  # period end, not immediate
 
     def test_dashboard_refund_and_chargeback_warning_go_to_review_without_revoking(self):
         order, _, payment = self.paid()
@@ -474,8 +606,8 @@ class PaddleCancelRefundTests(PaddleFixtures, TestCase):
         stays payable and the member's own transaction is still granted."""
         order = self.bought()
         foreign_id = new_txn_id()
-        result = self.pay(order, completed_txn(order, id=foreign_id, subscription_id='sub_01fixtureforeign0000000000'))
-        self.assertTrue(result.get('foreign') or result['status'] != 'paid')
+        result = apply_transaction(completed_txn(order, id=foreign_id, subscription_id='sub_01fixtureforeign0000000000'), event_id=None, event_hash=None)
+        self.assertIs(result['foreign'], True)
         order.refresh_from_db()
         self.assertEqual((order.status, order.fulfillment_status, order.paid_at), ('created', 'pending', None))
         foreign = Payment.objects.get(provider_payment_id=foreign_id)
