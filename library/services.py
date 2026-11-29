@@ -905,8 +905,10 @@ def publication_clearance_matches(revision,ready_assets,formats=None,regions=Non
     clearance=revision.validation_evidence.get('publication_clearance',{})
     return (isinstance(clearance,dict) and clearance.get('status')=='pass'
         and clearance.get('sha256')==revision.content_sha256
-        and isinstance(clearance.get('territories'),list) and set(clearance['territories'])==set(regions)
-        and len(clearance['territories'])==len(regions)
+        # Every active region must be covered. A clearance recorded before regions were
+        # deferred (owner decision 29 Nov 2026: BR, MY, ID) still covers the remaining ones.
+        and isinstance(clearance.get('territories'),list) and set(regions)<=set(clearance['territories'])
+        and len(clearance['territories'])==len(set(clearance['territories']))
         and isinstance(clearance.get('formats'),list) and set(clearance['formats'])==set(formats)
         and clearance.get('asset_sha256')=={str(asset.id):asset.sha256 for asset in ready_assets}
         and isinstance(clearance.get('evidence_ref'),str) and bool(clearance['evidence_ref'].strip()))

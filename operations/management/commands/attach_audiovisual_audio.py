@@ -204,8 +204,9 @@ def check_approved(doc, slug):
     if (not isinstance(approval, dict) or not isinstance(approval.get("by"), str) or not approval["by"].strip()
             or not isinstance(approval.get("at"), str) or not approval["at"].strip()):
         raise CommandError('Clearance evidence needs owner_approval {"by": <who>, "at": <when>} from the owner.')
-    if not isinstance(doc.get("territories"), list) or sorted(doc["territories"]) != sorted(territories()):
-        raise CommandError("Clearance evidence territories differ from the active whitelist.")
+    # Must cover every active region; it may predate a region's deferral (BR, MY, ID on 29 Nov 2026).
+    if not isinstance(doc.get("territories"), list) or not set(territories()) <= set(doc["territories"]):
+        raise CommandError("Clearance evidence territories do not cover the active whitelist.")
     if not isinstance(doc.get("formats"), list) or sorted(doc["formats"]) != ["audio", "reader"]:
         raise CommandError('Clearance evidence formats must be exactly ["reader", "audio"].')
 
