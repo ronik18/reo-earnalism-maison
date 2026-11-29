@@ -1,12 +1,51 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 102444,
+      "path": "f01s040-013.wav",
+      "sha256": "dbbf0e60c3387f54dc4f3531c96d0b8f8a82e32e47f6f3274ab7c2c2907ced31"
+    },
+    {
+      "bytes": 3355,
+      "path": "inputs.zip",
+      "sha256": "386ba1b944c80689ceb40a363964421b750bcaed2992f647bb7d6a3cdfa36840"
+    },
+    {
+      "bytes": 914,
+      "path": "manifest.json",
+      "sha256": "29f8a7120f6ed1030892534e4fd3b475a7c874f4054b3845fa13e192646402c9"
+    },
+    {
+      "bytes": 241,
+      "path": "progress.jsonl",
+      "sha256": "ed699df7286b15bdff929025e0ffa6a47dd2a54b943f2ccb9a9ac221bbeb79b3"
+    },
+    {
+      "bytes": 342,
+      "path": "sessions.jsonl",
+      "sha256": "22fe9657140e5da700c5fd7b5381d8b4a0daffef83580a2f177961d649375279"
+    }
+  ],
+  "finished_at": "2026-11-29T20:40:47+00:00",
   "gpu": "L4",
   "job_id": "narration-0df5c98d-c2of2-u2",
+  "modal_contacted_at": "2026-11-29T20:18:18+00:00",
   "pending_run_id": "narration-0df5c98d-c2of2-u2#1",
   "r2_prefix": "gpu-jobs/nishithe/narration-0df5c98d-c2of2-u2/run-1/",
   "requested_at": "2026-11-29T20:12:59+00:00",
+  "run": {
+    "error": null,
+    "run_id": "narration-0df5c98d-c2of2-u2#1",
+    "seconds": 1339.8538660039999,
+    "status": "ok",
+    "usd": 0.37180944781611
+  },
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 1339.8538660039999,
+  "status": "done",
   "title_root": "production/audiovisual/nishithe",
+  "usd": 0.37180944781611,
   "worst_case_usd": 0.577755
 }

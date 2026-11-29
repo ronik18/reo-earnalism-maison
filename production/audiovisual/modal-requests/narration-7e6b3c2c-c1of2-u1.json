@@ -1,12 +1,56 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 632876,
+      "path": "f01s010-006.wav",
+      "sha256": "b8e32e6a737bce520b02c363b6edb96b9098ffd05891bacd9b5112399398d31a"
+    },
+    {
+      "bytes": 283692,
+      "path": "f01s025-008.wav",
+      "sha256": "7a0ff48fa3cc57693337fbc844aa2f18093d7123040076bee90597ef184aca89"
+    },
+    {
+      "bytes": 4720,
+      "path": "inputs.zip",
+      "sha256": "b0b923e12bc88af9c2495b7cf4aaa187b0d674dca39889c4f62f732612d17fe5"
+    },
+    {
+      "bytes": 1004,
+      "path": "manifest.json",
+      "sha256": "7f8cfd4b7a04ef435f378e2b7eeacff9212515641bcf457b5750e2b90443c7e7"
+    },
+    {
+      "bytes": 461,
+      "path": "progress.jsonl",
+      "sha256": "57585cb5eaba0b00669688fd31079b8ec3ff1640e58c5341014ec9698f477b47"
+    },
+    {
+      "bytes": 435,
+      "path": "sessions.jsonl",
+      "sha256": "7fe672f679f707019edd66608bef3035c1848e512cf3c1fb7b992a21d9567c5d"
+    }
+  ],
+  "finished_at": "2026-11-29T21:26:20+00:00",
   "gpu": "L4",
   "job_id": "narration-7e6b3c2c-c1of2-u1",
+  "modal_contacted_at": "2026-11-29T21:24:12+00:00",
   "pending_run_id": "narration-7e6b3c2c-c1of2-u1#1",
   "r2_prefix": "gpu-jobs/shasti/narration-7e6b3c2c-c1of2-u1/run-1/",
   "requested_at": "2026-11-29T20:13:05+00:00",
+  "run": {
+    "error": null,
+    "run_id": "narration-7e6b3c2c-c1of2-u1#1",
+    "seconds": 115.72603687399999,
+    "status": "ok",
+    "usd": 0.032113975232534994
+  },
   "schema": "earnalism.modal-request.v1",
-  "status": "requested",
+  "seconds": 115.72603687399999,
+  "status": "done",
   "title_root": "production/audiovisual/shasti",
+  "usd": 0.032113975232534994,
   "worst_case_usd": 0.580253
 }

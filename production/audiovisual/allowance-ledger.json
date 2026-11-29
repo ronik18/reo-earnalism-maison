@@ -2734,42 +2734,42 @@
       {
         "run_id": "narration-f3c9b58d-u1#1",
         "job_id": "narration-f3c9b58d-u1",
-        "usd": 0.5802525000000001,
-        "seconds": 0.0,
+        "usd": 0.11203445962599,
+        "seconds": 403.727782436,
         "at": "2026-11-29T20:12:56+00:00",
-        "status": "pending"
+        "status": "ok"
       },
       {
         "run_id": "narration-0df5c98d-c2of2-u2#1",
         "job_id": "narration-0df5c98d-c2of2-u2",
-        "usd": 0.577755,
-        "seconds": 0.0,
+        "usd": 0.37180944781611,
+        "seconds": 1339.8538660039999,
         "at": "2026-11-29T20:12:59+00:00",
-        "status": "pending"
+        "status": "ok"
       },
       {
         "run_id": "narration-6bbdcca8-c1of2-u3#1",
         "job_id": "narration-6bbdcca8-c1of2-u3",
-        "usd": 0.577755,
-        "seconds": 0.0,
+        "usd": 0.4227179458813651,
+        "seconds": 1523.307913086,
         "at": "2026-11-29T20:13:01+00:00",
-        "status": "pending"
+        "status": "ok"
       },
       {
         "run_id": "narration-7e6b3c2c-c2of2-u1#1",
         "job_id": "narration-7e6b3c2c-c2of2-u1",
-        "usd": 0.577755,
-        "seconds": 0.0,
+        "usd": 0.03983471770076251,
+        "seconds": 143.54853225500003,
         "at": "2026-11-29T20:13:03+00:00",
-        "status": "pending"
+        "status": "ok"
       },
       {
         "run_id": "narration-7e6b3c2c-c1of2-u1#1",
         "job_id": "narration-7e6b3c2c-c1of2-u1",
-        "usd": 0.5802525000000001,
-        "seconds": 0.0,
+        "usd": 0.032113975232534994,
+        "seconds": 115.72603687399999,
         "at": "2026-11-29T20:13:05+00:00",
-        "status": "pending"
+        "status": "ok"
       }
     ]
   },
@@ -2778,69 +2778,79 @@
     "title": "kshudhita-pashan",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "54f37caa-050b-47c3-95c2-3cbc214d6485",
     "root": "kshudhita-pashan",
     "reserved_units": 0.642280111111111,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-29T20:12:56+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.112034,
+    "cu_equivalent": 1.12
   },
   {
     "job_id": "narration-0df5c98d-c2of2-u2",
     "title": "nishithe",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "e9734480-f2c3-4680-9619-78f6b5850d10",
     "root": "nishithe",
     "reserved_units": 0.6371983888888889,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-29T20:12:59+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.371809,
+    "cu_equivalent": 3.72
   },
   {
     "job_id": "narration-6bbdcca8-c1of2-u3",
     "title": "pratihingsa",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "89d6ff7e-42c5-491c-8c05-0a08bc8827d6",
     "root": "pratihingsa",
     "reserved_units": 0.6371983888888889,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-29T20:13:01+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.422718,
+    "cu_equivalent": 4.23
   },
   {
     "job_id": "narration-7e6b3c2c-c2of2-u1",
     "title": "shasti",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "7c832e44-2019-4415-9213-4170b41123a3",
     "root": "shasti",
     "reserved_units": 0.6371983888888889,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-29T20:13:03+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.039835,
+    "cu_equivalent": 0.4
   },
   {
     "job_id": "narration-7e6b3c2c-c1of2-u1",
     "title": "shasti",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "7c832e44-2019-4415-9213-4170b41123a3",
     "root": "shasti",
     "reserved_units": 0.642280111111111,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-29T20:13:05+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.032114,
+    "cu_equivalent": 0.32
   }
 ]
