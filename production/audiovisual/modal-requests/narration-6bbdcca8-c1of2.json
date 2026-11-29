@@ -1,5 +1,6 @@
 {
   "colab_units": 0.0,
+<<<<<<< HEAD
   "error": null,
   "files": [
     {
@@ -1182,5 +1183,15 @@
   "status": "done",
   "title_root": "production/audiovisual/pratihingsa",
   "usd": 0.480800141712975,
+=======
+  "gpu": "L4",
+  "job_id": "narration-6bbdcca8-c1of2",
+  "pending_run_id": "narration-6bbdcca8-c1of2#1",
+  "r2_prefix": "gpu-jobs/pratihingsa/narration-6bbdcca8-c1of2/run-1/",
+  "requested_at": "2026-11-28T12:40:32+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "status": "requested",
+  "title_root": "production/audiovisual/pratihingsa",
+>>>>>>> c7bb45908602b76cb3d60f89348e1b7f8db410f9
   "worst_case_usd": 1.24764
 }

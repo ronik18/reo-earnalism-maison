@@ -7236,6 +7236,7 @@
       },
       "path": "jobs/narration-0ef4dd52-c2of2/narration.ipynb",
       "sha256": "d85a4a4ab37e6a3e841fc83aa9ce24b2e7cbbabb4c8c9cebd75225dbc5191c81"
+<<<<<<< HEAD
     },
     {
       "bytes": 188460,
@@ -14364,6 +14365,8 @@
       },
       "path": "narration/narration-0ef4dd52-c2of2/f01s041-010.wav",
       "sha256": "947af53e06cb41ccfc20265b0b6e28c9e0db236779c83ed980fc3e4465f2b306"
+=======
+>>>>>>> c7bb45908602b76cb3d60f89348e1b7f8db410f9
     }
   ],
   "created_at": "2026-11-26T03:54:11.757546+00:00",
@@ -14867,6 +14870,7 @@
       },
       "result": "job_target",
       "stage": "cli"
+<<<<<<< HEAD
     },
     {
       "at": "2026-11-29T04:07:15.462742+00:00",
@@ -15329,6 +15333,8 @@
       },
       "result": "scored",
       "stage": "quality"
+=======
+>>>>>>> c7bb45908602b76cb3d60f89348e1b7f8db410f9
     }
   ],
   "ledger": "../allowance-ledger.json",

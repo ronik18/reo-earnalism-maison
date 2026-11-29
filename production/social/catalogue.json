@@ -1,0 +1,168 @@
+{
+ "schema": "earnalism.social_catalogue.v1",
+ "site": "https://theearnalism.com",
+ "generated_at": "2026-11-29T06:13:46Z",
+ "titles": [
+  {
+   "edition_id": "439e8f15-d679-4137-a2c0-9af5e1eccc5f",
+   "slug": "apad",
+   "title": "আপদ",
+   "author": "রবীন্দ্রনাথ ঠাকুর",
+   "language": "bn",
+   "packet": "library/intake/apad",
+   "audience": "unrated",
+   "ai_translation": false
+  },
+  {
+   "edition_id": "cf7ae583-f5ff-4f18-9852-27ce39e7f0c6",
+   "slug": "atithi",
+   "title": "অতিথি",
+   "author": "রবীন্দ্রনাথ ঠাকুর",
+   "language": "bn",
+   "packet": "library/intake/atithi",
+   "audience": "unrated",
+   "ai_translation": false
+  },
+  {
+   "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+   "slug": "bicharak",
+   "title": "বিচারক",
+   "author": "রবীন্দ্রনাথ ঠাকুর",
+   "language": "bn",
+   "packet": "library/intake/bicharak",
+   "audience": "unrated",
+   "ai_translation": false
+  },
+  {
+   "edition_id": "93565d7b-e24b-4775-a84e-99417f0e403e",
+   "slug": "didi",
+   "title": "দিদি",
+   "author": "রবীন্দ্রনাথ ঠাকুর",
+   "language": "bn",
+   "packet": "library/intake/didi",
+   "audience": "unrated",
+   "ai_translation": false
+  },
+  {
+   "edition_id": "54f37caa-050b-47c3-95c2-3cbc214d6485",
+   "slug": "kshudhita-pashan",
+   "title": "ক্ষুধিত পাষাণ",
+   "author": "রবীন্দ্রনাথ ঠাকুর",
+   "language": "bn",
+   "packet": "library/intake/kshudhita-pashan",
+   "audience": "teen-adult",
+   "ai_translation": false
+  },
+  {
+   "edition_id": "793553c3-b137-481d-9d27-8aa309a9373e",
+   "slug": "kshudhita-pashan-en",
+   "title": "The Hungry Stone",
+   "author": "রবীন্দ্রনাথ ঠাকুর",
+   "language": "en",
+   "packet": "library/intake/kshudhita-pashan-en",
+   "audience": "teen-adult",
+   "ai_translation": true
+  },
+  {
+   "edition_id": "f415e7a7-1a83-4f43-ac23-56bd605c5a2e",
+   "slug": "madhyabartini",
+   "title": "মধ্যবর্ত্তিনী",
+   "author": "রবীন্দ্রনাথ ঠাকুর",
+   "language": "bn",
+   "packet": "library/intake/madhyabartini",
+   "audience": "unrated",
+   "ai_translation": false
+  },
+  {
+   "edition_id": "906f2df9-a6bf-4676-a8d5-dafe055a8b7b",
+   "slug": "manbhanjan",
+   "title": "মানভঞ্জন",
+   "author": "রবীন্দ্রনাথ ঠাকুর",
+   "language": "bn",
+   "packet": "library/intake/manbhanjan",
+   "audience": "unrated",
+   "ai_translation": false
+  },
+  {
+   "edition_id": "899f8c17-dd85-4b19-82a0-a03f4d8d40ff",
+   "slug": "megh-o-roudra",
+   "title": "মেঘ ও রৌদ্র",
+   "author": "রবীন্দ্রনাথ ঠাকুর",
+   "language": "bn",
+   "packet": "library/intake/megh-o-roudra",
+   "audience": "unrated",
+   "ai_translation": false
+  },
+  {
+   "edition_id": "e9734480-f2c3-4680-9619-78f6b5850d10",
+   "slug": "nishithe",
+   "title": "নিশীথে",
+   "author": "রবীন্দ্রনাথ ঠাকুর",
+   "language": "bn",
+   "packet": "library/intake/nishithe",
+   "audience": "unrated",
+   "ai_translation": false
+  },
+  {
+   "edition_id": "89d6ff7e-42c5-491c-8c05-0a08bc8827d6",
+   "slug": "pratihingsa",
+   "title": "প্রতিহিংসা",
+   "author": "রবীন্দ্রনাথ ঠাকুর",
+   "language": "bn",
+   "packet": "library/intake/pratihingsa",
+   "audience": "unrated",
+   "ai_translation": false
+  },
+  {
+   "edition_id": "82a2e6d1-e279-4179-85a0-d9d52361af05",
+   "slug": "prayashchitta",
+   "title": "প্রায়শ্চিত্ত",
+   "author": "রবীন্দ্রনাথ ঠাকুর",
+   "language": "bn",
+   "packet": "library/intake/prayashchitta",
+   "audience": "unrated",
+   "ai_translation": false
+  },
+  {
+   "edition_id": "2be3bc99-f143-4aa4-b080-ade26f7e381a",
+   "slug": "samapti",
+   "title": "সমাপ্তি",
+   "author": "রবীন্দ্রনাথ ঠাকুর",
+   "language": "bn",
+   "packet": "library/intake/samapti",
+   "audience": "family",
+   "ai_translation": false
+  },
+  {
+   "edition_id": "7c832e44-2019-4415-9213-4170b41123a3",
+   "slug": "shasti",
+   "title": "শাস্তি",
+   "author": "রবীন্দ্রনাথ ঠাকুর",
+   "language": "bn",
+   "packet": "library/intake/shasti",
+   "audience": "unrated",
+   "ai_translation": false
+  },
+  {
+   "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+   "slug": "thakurda",
+   "title": "ঠাকুর্দ্দা",
+   "author": "রবীন্দ্রনাথ ঠাকুর",
+   "language": "bn",
+   "packet": "library/intake/thakurda",
+   "audience": "unrated",
+   "ai_translation": false
+  },
+  {
+   "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+   "slug": "the-selfish-giant-en",
+   "title": "The Selfish Giant",
+   "author": "Oscar Wilde",
+   "language": "en",
+   "packet": "library/intake/selfish-giant-en.json",
+   "audience": "unrated",
+   "ai_translation": false
+  }
+ ],
+ "unmatched": []
+}

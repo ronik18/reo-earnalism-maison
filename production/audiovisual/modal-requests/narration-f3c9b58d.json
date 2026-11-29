@@ -1,5 +1,6 @@
 {
   "colab_units": 0.0,
+<<<<<<< HEAD
   "error": null,
   "files": [
     {
@@ -1252,5 +1253,15 @@
   "status": "done",
   "title_root": "production/audiovisual/kshudhita-pashan",
   "usd": 0.345927616027305,
+=======
+  "gpu": "L4",
+  "job_id": "narration-f3c9b58d",
+  "pending_run_id": "narration-f3c9b58d#1",
+  "r2_prefix": "gpu-jobs/kshudhita-pashan/narration-f3c9b58d/run-1/",
+  "requested_at": "2026-11-28T12:40:29+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "status": "requested",
+  "title_root": "production/audiovisual/kshudhita-pashan",
+>>>>>>> c7bb45908602b76cb3d60f89348e1b7f8db410f9
   "worst_case_usd": 1.242368
 }
