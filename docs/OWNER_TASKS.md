@@ -14,6 +14,8 @@ Last updated: 28 Nov 2026.
 - Covers already in your Cloudinary for later titles (no action needed): কাবুলিওয়ালা, পোস্টমাস্টার, ছুটি.
 - [ ] **কাবুলিওয়ালা early scan:** 27 Nov 23:50 IST: Codex's automated browser on an Indian network (ipinfo IN) timed out after 10 s, which is its own limit; the site was not shown to be down. Open https://icvtesting.nvli.in/rarebooks/galapagaucacha-1ma-khanada yourself in an ordinary browser tab and give it a minute. If that address is dead, search https://nvli.in for "কাবুলিওয়ালা" or "গল্পগুচ্ছ ১ম খণ্ড". If page images or a PDF open, save them to Drive at Earnalism/scans/kabuliwala-nvli.
 
+- [ ] **HSTS strength (decide when convenient):** the site sends HSTS without `includeSubDomains` and `preload` (Django warnings W005, W021). Turning on includeSubDomains forces HTTPS on every theearnalism.com subdomain; preload adds the domain to browsers' built-in HTTPS list, which is slow to undo. Claude recommends includeSubDomains now and preload later, once every subdomain is confirmed HTTPS-only. Until you decide, the security monitor records both as accepted.
+
 ## Held stories
 - [ ] **Five held stories (সুভা, স্ত্রীর পত্র, হৈমন্তী, একরাত্রি, খাতা; also পোস্টমাস্টার, কাবুলিওয়ালা, ছুটি re-checked):** 27 Nov: keep them held and keep the eligibility rule. Next: validate the সুভা 1894 scan (pp. 61–72), and transcribe the 1914 সবুজ পত্র pages separately; whether a magazine issue counts as an eligible printing is still your decision.
 
