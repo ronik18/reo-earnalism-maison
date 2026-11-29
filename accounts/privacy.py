@@ -179,6 +179,11 @@ def delete_account(job):
         if not user:return {'status':'already_removed','retained_categories':[]}
         from .retention import _held,_row_held
         current=OutboxJob.objects.select_for_update().get(pk=job.pk)
+        # Fix round 3: an operator-requested deletion (delete_account command) acts only on a
+        # still guardian-managed, active account. The user row is locked above. A retry after
+        # this job already anonymised the account (export cleanup) is still allowed.
+        if current.payload.get('operator_request') and not (user.guardian_managed and user.is_active) and 'delete_export_keys' not in current.payload:
+            raise DomainError('operator_deletion_unavailable','The account is no longer guardian-managed and active; it can be deleted only from its own Settings.',409)
         # Existing recorded holds apply equally to explicit deletion and routine
         # retention. Never erase held support/export material by deleting its actor.
         if _held(user.pk) or _row_held(current):

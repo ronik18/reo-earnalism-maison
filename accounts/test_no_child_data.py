@@ -581,3 +581,78 @@ class FixRound2RetentionTests(TestCase):
         cleanup_account_retention(dry_run=False)
         short.refresh_from_db()
         self.assertGreater(short.retain_until, timezone.now() + timedelta(days=6))
+
+
+class FixRound3Tests(TestCase):
+    """Review of 8b81e0c, I1: the operator command's queued job must not delete a reader who declared 18+."""
+    def operator_job(self, child):
+        return OutboxJob.objects.create(kind='privacy_delete', actor=child, dedupe_key=f'privacy:{child.public_id}:operator:{uuid.uuid4()}',
+            not_before=timezone.now(), payload={'session_epoch': child.session_epoch, 'operator_request': True})
+
+    def test_probe_pending_operator_job_does_not_delete_an_independent_reader(self):
+        from core.jobs import run_due_jobs
+        _, child, _ = kept_household()
+        job = self.operator_job(child)
+        User.objects.filter(pk=child.pk).update(guardian_managed=False)  # as independence does
+        run_due_jobs()
+        child.refresh_from_db(); job.refresh_from_db()
+        self.assertTrue(child.is_active); self.assertEqual(child.email, 'kept-reader@example.test')
+        self.assertNotEqual(job.status, 'done')
+        self.assertEqual(job.error_code, 'operator_deletion_unavailable')
+        self.assertEqual(job.status, 'blocked')
+
+    def test_probe_independence_cancels_pending_operator_deletion(self):
+        from core.jobs import run_due_jobs
+        _, child, _ = kept_household()
+        job = self.operator_job(child)
+        response = self.client.post('/api/v1/auth/account-capacity', {'email': child.email, 'password': PASS, **PASSWORD, **ADULT}, content_type='application/json')
+        self.assertEqual(response.status_code, 202, response.content)
+        job.refresh_from_db(); self.assertEqual(job.status, 'cancelled')
+        run_due_jobs()
+        child.refresh_from_db(); self.assertTrue(child.is_active)
+
+    def test_operator_job_still_deletes_a_managed_active_account_and_retries_cleanup(self):
+        from core.jobs import run_due_jobs
+        from .privacy import delete_account
+        _, child, _ = kept_household()
+        job = self.operator_job(child)
+        run_due_jobs()
+        job.refresh_from_db(); child.refresh_from_db()
+        self.assertEqual(job.status, 'done', job.error_code); self.assertFalse(child.is_active)
+        # A retry after anonymisation (storage cleanup) is not refused by the check.
+        self.assertEqual(delete_account(job)['status'], 'anonymised')
+
+    def test_member_own_deletion_is_unaffected(self):
+        from .privacy import delete_account
+        adult = User.objects.create_user('own-delete@example.test', PASS, is_verified=True)
+        job = OutboxJob.objects.create(kind='privacy_delete', actor=adult, dedupe_key='own-delete', not_before=timezone.now(), payload={})
+        self.assertEqual(delete_account(job)['status'], 'anonymised')
+
+    def test_blocked_job_does_not_keep_a_grant_open_forever(self):
+        parent, child, row = kept_household()
+        rights = GuardianAuthorization.objects.create(guardian=parent, child=child, **{**DIRECT, 'purpose': 'privacy_delete', 'policy_sha256': '0' * 64,
+            'status': 'authorized', 'reviewed_at': timezone.now(), 'evidence_sha256': '1' * 64, 'expires_at': timezone.now() + timedelta(days=1)})
+        authority = OutboxJob.objects.create(kind='privacy_delete', actor=child, dedupe_key='blocked-authority', not_before=timezone.now(), status='blocked',
+            error_code='guardian_authority_unavailable', payload={'guardian_authorization_id': str(rights.pk), 'guardian_requester_id': parent.pk})
+        held = OutboxJob.objects.create(kind='privacy_delete', actor=child, dedupe_key='blocked-hold', not_before=timezone.now(), status='blocked',
+            error_code='privacy_hold', payload={'guardian_authorization_id': str(rights.pk), 'guardian_requester_id': parent.pk})
+        cleanup_account_retention(dry_run=False)
+        rights.refresh_from_db(); self.assertEqual(rights.status, 'authorized')  # before its deadline: left for the job
+        GuardianAuthorization.objects.filter(pk=rights.pk).update(expires_at=timezone.now() - timedelta(seconds=1))
+        cleanup_account_retention(dry_run=False)
+        rights.refresh_from_db(); authority.refresh_from_db(); held.refresh_from_db()
+        self.assertEqual(rights.status, 'withdrawn'); self.assertIsNotNone(rights.retain_until)
+        self.assertEqual(authority.status, 'cancelled'); self.assertEqual(held.status, 'blocked')
+        event = AuditEvent.objects.get(action='guardian.retired', entity_id=str(rights.pk))
+        self.assertEqual(event.detail['blocked_jobs'], sorted([str(authority.pk), str(held.pk)]))
+        self.assertEqual(event.detail['cancelled_jobs'], [str(authority.pk)])
+        self.assertIn('deadline', event.detail['note'])
+
+    def test_pending_job_still_keeps_its_grant_open_after_the_deadline(self):
+        parent, child, row = kept_household()
+        rights = GuardianAuthorization.objects.create(guardian=parent, child=child, **{**DIRECT, 'purpose': 'privacy_delete', 'policy_sha256': '0' * 64,
+            'status': 'authorized', 'reviewed_at': timezone.now(), 'evidence_sha256': '1' * 64, 'expires_at': timezone.now() - timedelta(days=1)})
+        OutboxJob.objects.create(kind='privacy_delete', actor=child, dedupe_key='pending-linked', not_before=timezone.now() + timedelta(days=1),
+            payload={'guardian_authorization_id': str(rights.pk), 'guardian_requester_id': parent.pk})
+        cleanup_account_retention(dry_run=False)
+        rights.refresh_from_db(); self.assertEqual(rights.status, 'authorized')

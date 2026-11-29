@@ -262,7 +262,11 @@ def _cleanup_account_retention(limit=100, max_seconds=5, dry_run=True, cursors=N
     # deadline-based cleanup below removes them. Rule: retain_until becomes
     # max(existing deadline, now + 7 days); an existing later deadline is never
     # shortened. Held rows (row, guardian or child hold) are left untouched, and so
-    # is a grant whose queued job is still pending, so that job can complete.
+    # is a grant whose queued job is still pending, so that job can complete. A grant
+    # whose linked jobs are only blocked is retired once its own deadline (expires_at)
+    # passes, so a blocked job cannot keep it open forever; blocked jobs that failed for
+    # lack of guardian authority can never succeed and are cancelled, while blocked jobs
+    # for holds or obligations stay blocked. The audit record lists both.
     open_rows = GuardianAuthorization.objects.filter(Q(status__in=['pending', 'authorized']) | Q(expires_at__gt=now) | Q(retain_until__isnull=True))
     for pk in ids(open_rows, 'guardian_retire'):
         if not remaining(): break
@@ -271,9 +275,15 @@ def _cleanup_account_retention(limit=100, max_seconds=5, dry_run=True, cursors=N
             if not row or not (row.status in ('pending', 'authorized') or row.expires_at > now or row.retain_until is None): continue
             if _held(row.guardian_id) or (row.child_id and _held(row.child_id)): continue
             if AuditEvent.objects.filter(action__in=['legal.hold', 'retention.hold'], entity_kind='GuardianAuthorization', entity_id=str(row.pk)).exists(): continue
-            if OutboxJob.objects.filter(payload__guardian_authorization_id=str(row.pk)).exclude(status__in=['done', 'cancelled', 'dead']).exists(): continue
+            open_jobs = OutboxJob.objects.filter(payload__guardian_authorization_id=str(row.pk)).exclude(status__in=['done', 'cancelled', 'dead'])
+            if open_jobs.exclude(status='blocked').exists(): continue
+            blocked = sorted(str(pk) for pk in open_jobs.values_list('pk', flat=True))
+            if blocked and row.expires_at > now: continue
             counts['guardian_authorizations_retired'] += 1
             if dry_run: continue
+            authority_codes = ['guardian_authority_unavailable', 'child_accounts_unavailable', 'operator_deletion_unavailable']
+            cancelled = sorted(str(pk) for pk in open_jobs.filter(error_code__in=authority_codes).values_list('pk', flat=True))
+            OutboxJob.objects.filter(pk__in=cancelled).update(status='cancelled', result={'status': 'cancelled_guardian_retired'}, lease_owner='', locked_until=None)
             if row.status in ('pending', 'authorized'):
                 row.status = 'withdrawn'; row.withdrawn_at = now
             row.claim_sha256 = ''; row.claim_expires_at = None
@@ -283,7 +293,11 @@ def _cleanup_account_retention(limit=100, max_seconds=5, dry_run=True, cursors=N
             row.save(update_fields=['status', 'withdrawn_at', 'claim_sha256', 'claim_expires_at', 'expires_at', 'retain_until', 'version'])
             if row.child_id and User.objects.filter(pk=row.child_id, guardian_managed=True).exists():
                 _revoke_child_sessions(row.child_id)
-            audit(None, 'guardian.retired', row, {'reason': 'owner_instruction_2026_11_29'})
+            detail = {'reason': 'owner_instruction_2026_11_29'}
+            if blocked:
+                detail.update(blocked_jobs=blocked, cancelled_jobs=cancelled,
+                              note='Retired after its deadline although linked jobs were blocked; authority-failure jobs were cancelled, hold or obligation jobs stay blocked.')
+            audit(None, 'guardian.retired', row, detail)
 
     # Expired account authority stops active managed-device/offline processing
     # without waiting for its separately configured evidence-retention deadline.

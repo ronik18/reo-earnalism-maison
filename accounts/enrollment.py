@@ -89,7 +89,8 @@ def become_independent_with_password(request,email,password,*,password_consent=N
             EmailActionToken.objects.filter(user=user,consumed_at=None).update(consumed_at=timezone.now())
             # A former parent's queued request can no longer act on this adult's account.
             from core.models import OutboxJob
-            OutboxJob.objects.filter(actor=user,payload__has_key='guardian_authorization_id',status__in=['pending','blocked','claimed']).update(
+            from django.db.models import Q
+            OutboxJob.objects.filter(Q(payload__has_key='guardian_authorization_id')|Q(payload__operator_request=True),actor=user,kind__startswith='privacy_',status__in=['pending','blocked','claimed']).update(
                 status='cancelled',result={'status':'cancelled_independent_capacity'},lease_owner='',locked_until=None)
             audit(user,'account.independent_capacity',user,{'notice_version':declaration['account_notice_version'],'assurance':'self_declaration'})
         record_password_purpose_consent(user,'reauthentication',password_consent)
