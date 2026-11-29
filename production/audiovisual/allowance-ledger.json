@@ -1436,14 +1436,16 @@
     "title": "prayashchitta",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "82a2e6d1-e279-4179-85a0-d9d52361af05",
     "root": "prayashchitta",
     "reserved_units": 0.6880156111111111,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-29T09:41:13+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.045849,
+    "cu_equivalent": 0.46
   },
   {
     "job_id": "narration-0ef4dd52-c2of2-u1",
