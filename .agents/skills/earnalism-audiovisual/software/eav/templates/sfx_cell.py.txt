@@ -43,9 +43,28 @@ def _sfx_open(url):
         return json.load(r)
 
 
-def _sfx_fetch(url):
+def _sfx_get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers=_SFX_UA), timeout=120) as r:
-        data = r.read(SFX_MAX_BYTES + 1)
+        return r.read(SFX_MAX_BYTES + 1)
+
+
+_SFX_DEADLINE = [None]   # the stage's end (epoch seconds), set by run_sfx_stage; a 429 wait never crosses it
+
+
+def _sfx_fetch(url):
+    """The file's bytes. A 429 waits SFX_RATE_SLEEP_S and is retried at most SFX_RATE_RETRIES times, and only
+    while the wait still fits inside the stage budget; the last error is raised."""
+    retries = 0
+    while True:
+        try:
+            data = _sfx_get(url)
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or retries >= SFX_RATE_RETRIES or (
+                    _SFX_DEADLINE[0] is not None and time.time() + SFX_RATE_SLEEP_S > _SFX_DEADLINE[0]):
+                raise
+            retries += 1
+            _sfx_sleep(SFX_RATE_SLEEP_S)
     if len(data) > SFX_MAX_BYTES:
         raise ValueError("file larger than %d bytes" % SFX_MAX_BYTES)
     return data
@@ -264,6 +283,7 @@ def sfx_search_titles(alt):
 def run_sfx_stage():
     """Fetch every wanted sound; never raises. sfx-licences.json is written last (empty if nothing kept)."""
     licences, started = {}, time.time()
+    _SFX_DEADLINE[0] = started + SFX_BUDGET_S
     try:
         for name, query in sorted((JOB.get("sfx") or {}).items()):
             try:
@@ -300,7 +320,8 @@ def run_sfx_stage():
                             try:
                                 (OUT_DIR / item["file"]).write_bytes(_sfx_fetch(item["url"]))
                             except Exception as e:
-                                print("sfx download failed", item["title"], type(e).__name__)
+                                print("sfx download failed", item["title"], type(e).__name__,
+                                      getattr(e, "code", "") or "")
                                 continue
                             licences[item["file"]] = {k: item[k] for k in ("title", "page", "licence", "author", "basis")}
                             kept += 1

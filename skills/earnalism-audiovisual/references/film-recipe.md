@@ -244,7 +244,8 @@ nothing is guessed.
   the per-file licence check above. Unfiltered results are mostly CC BY-SA (xeno-canto birds), which is why the
   template filter is used. Lingua Libre and language-prefixed pronunciation recordings (`LL-Q1860 (eng)-…`,
   `Nl-wind in.ogg`, `(pgu)-tonga.wav`) are never kept. A 429 from the API waits 20 s and is retried twice; it
-  is reported as a failed search, not as "no results". Polite pacing stays (1 s between the two searches and after each download).
+  is reported as a failed search, not as "no results". A 429 on a file download (upload.wikimedia.org) gets the
+  same wait and two retries, only while the wait fits in the 8-minute budget; a download that still fails prints its HTTP status (`HTTPError 429`). Polite pacing stays (1 s between the two searches and after each download).
   A run that keeps **no** sound writes an **INCOMPLETE** manifest (reason `no sounds kept`; `sfx-licences.json`
   alone is not an output worth importing): `import` and `exchange-collect` hold it, the reservation stays
   open, and the job is closed with `close --units <CU shown in Colab> --reason ...`; widen the `|` alternatives

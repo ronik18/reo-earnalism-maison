@@ -4,6 +4,7 @@ import io
 import json
 import tarfile
 import tempfile
+import time
 import unittest
 import urllib.parse
 import zipfile
@@ -1602,6 +1603,55 @@ class SfxCellTests(unittest.TestCase):
         lic = json.loads((out / "sfx-licences.json").read_text())
         self.assertEqual([v["title"] for v in lic.values()], ["File:Crow ok.ogg"])
         self.assertEqual(sorted(p.name for p in out.iterdir()), ["sfx-crow-1.ogg", "sfx-licences.json"])
+
+    def test_a_429_on_the_download_is_retried_and_the_file_is_kept(self):
+        import urllib.error
+        opener, calls = self.fake_commons({("crow", "Cc-zero"): ["File:Crow a.ogg"]})
+        sleeps, gets = [], []
+
+        def get(url):
+            gets.append(url)
+            if len(gets) == 1:
+                raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, None)
+            return b"OggS"
+        out = self.root / "out"
+        out.mkdir()
+        ns = self.ns(OUT_DIR=out, JOB={"sfx": {"crow": "crow"}}, _sfx_open=opener, _sfx_get=get,
+                     _sfx_sleep=sleeps.append)
+        ns["run_sfx_stage"]()
+        self.assertEqual(len(gets), 2)
+        self.assertIn(20, sleeps)
+        self.assertEqual((out / "sfx-crow-1.ogg").read_bytes(), b"OggS")
+
+    def test_a_download_429_gives_up_after_two_retries_and_names_the_status(self):
+        import urllib.error
+        opener, calls = self.fake_commons({("crow", "Cc-zero"): ["File:Crow a.ogg"]})
+        sleeps, gets, printed = [], [], []
+
+        def get(url):
+            gets.append(url)
+            raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, None)
+        out = self.root / "out"
+        out.mkdir()
+        ns = self.ns(OUT_DIR=out, JOB={"sfx": {"crow": "crow"}}, _sfx_open=opener, _sfx_get=get,
+                     _sfx_sleep=sleeps.append, print=lambda *a, **k: printed.append(" ".join(str(x) for x in a)))
+        ns["run_sfx_stage"]()
+        self.assertEqual(len(gets), 3)
+        self.assertEqual(sleeps.count(20), 2)
+        self.assertIn("HTTPError 429", "\n".join(printed))
+        self.assertEqual([p.name for p in out.iterdir()], ["sfx-licences.json"])
+
+    def test_the_download_does_not_wait_past_the_stage_budget(self):
+        import urllib.error
+        sleeps = []
+
+        def get(url):
+            raise urllib.error.HTTPError(url, 429, "x", {}, None)
+        ns = self.ns(_sfx_get=get, _sfx_sleep=sleeps.append)
+        ns["_SFX_DEADLINE"][0] = time.time() + 5                    # less than one 20 s wait left
+        with self.assertRaises(urllib.error.HTTPError):
+            ns["_sfx_fetch"]("https://u/x.ogg")
+        self.assertEqual(sleeps, [])
 
     def test_a_failed_imageinfo_call_is_reported_as_failed_not_as_kept_zero(self):
         printed = []
