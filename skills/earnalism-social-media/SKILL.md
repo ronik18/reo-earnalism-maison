@@ -58,7 +58,7 @@ python3 -m esm.cli scorecard --funnel <funnel.json> [--native native.csv] [--pre
 Options:
 - `--quotes`: curated exact-word quotes (`earnalism.social_quotes.v1`, slug to a list of sentences). Each is re-checked against the book and refused if it is not the book's own words.
 - `--commit-ledger`: records the featured titles in `--ledger` **when the batch is built**.
-- `--replace`: lets `week` rebuild a batch directory that has `posts.json`. Without it `week` refuses. It refuses always if the directory has `approval.json`.
+- `--replace`: lets `week` rebuild a batch directory that has `posts.json`. Without it `week` refuses. It refuses always if the directory has `approval.json`. The ledger already records the batch's titles as featured, so a `--replace` rebuild must repeat the same `--titles`; without them rotation picks different titles.
 - `--previous`: the last scorecard's JSON sidecar, for the week-on-week signup change.
 - `--posted-sources`: the platforms the owner posted on, so a channel with no signups after 3 weeks shows as "review the channel". `threads` counts as `instagram`, because Threads signups arrive as `utm_source=instagram`; other names must be real sources.
 
