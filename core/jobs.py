@@ -63,7 +63,7 @@ def run_due_jobs(limit=25,max_seconds=45):
             current.locked_until=None;current.lease_owner=''
             if error:
                 current.error_code=error
-                if error in ['awaiting_resolution','privacy_hold','provider_not_enabled','handler_not_enabled','scheduled_publication_invalid','scheduled_publication_held','refund_review_required','provider_not_qualified','provider_token_identity_missing']:current.status='blocked'
+                if error in ['awaiting_resolution','privacy_hold','operator_deletion_unavailable','provider_not_enabled','handler_not_enabled','scheduled_publication_invalid','scheduled_publication_held','refund_review_required','provider_not_qualified','provider_token_identity_missing']:current.status='blocked'
                 elif current.attempts>=7:current.status='dead'
                 else:
                     current.status='pending';current.not_before=timezone.now()+retry_delay(current.attempts)

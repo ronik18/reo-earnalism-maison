@@ -9,7 +9,7 @@ from core.models import AuditEvent
 from . import residence, views
 from .models import BillingResidence, User
 
-TERRITORIES = ('IN', 'US', 'GB', 'BR', 'SG', 'MY', 'ID', 'PH', 'TH')
+TERRITORIES = ('IN', 'US', 'GB', 'SG', 'PH', 'TH')
 
 
 @override_settings(MAISON_SERVICE_TERRITORIES=TERRITORIES)

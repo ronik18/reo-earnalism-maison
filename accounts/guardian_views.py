@@ -1,7 +1,19 @@
 """Policy-gated India account permission and separately authorized rights."""
 from core.api import json_endpoint,json_body,api_response,operation_key,DomainError
 from . import guardian
+from django.views.decorators.csrf import csrf_exempt
 from .views import require_fresh
+
+
+@csrf_exempt
+@json_endpoint(('GET','POST','PUT','PATCH','DELETE'),auth=False)
+def unavailable(request,**kwargs):
+    """Owner instruction, 29 Nov 2026: every guardian route refuses for every caller.
+
+    CSRF-exempt because it only refuses: it reads no session state, parses no
+    body and changes nothing, so every caller gets the same clear 410.
+    """
+    guardian.enabled()
 
 
 @json_endpoint(('GET',))

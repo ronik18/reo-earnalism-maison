@@ -143,7 +143,7 @@ class ClearedDraftJourneyTests(TestCase):
             'evidence_ref':'synthetic-test-only/legal-review'}};r.save()
         self.assertEqual(checks()['publication_clearance'],'pass')
         right=r.rights.get(action='read');original=right.territories
-        right.territories=[c for c in original if c!='BR'];right.save()
+        right.territories=[c for c in original if c!='SG'];right.save()
         current=checks();self.assertEqual(current['rights'],'pass');self.assertEqual(current['publication_regions'],'fail')
         right.territories=original;right.save()
         for field,value in [('territories',['IN']),('formats',['reader','audio']),('sha256','0'*64),('asset_sha256',{}),('evidence_ref','')]:
@@ -152,7 +152,22 @@ class ClearedDraftJourneyTests(TestCase):
             with self.subTest(field=field):self.assertEqual(checks()['publication_clearance'],'fail')
             r.validation_evidence['publication_clearance'][field]=original_value
         r.save();self.assertEqual(checks()['publication_clearance'],'pass')
-        r.refresh_from_db();self.assertEqual(r.state,'draft');self.assertIsNone(r.edition.live_revision_id)
+        # Owner decision 29 Nov 2026 deferred BR, MY and ID: clearance recorded for the
+        # earlier nine regions still covers every active region; a narrower one does not.
+        r.validation_evidence['publication_clearance']['territories']=[*settings.MAISON_PUBLICATION_TERRITORIES,'BR','MY','ID'];r.save()
+        self.assertEqual(checks()['publication_clearance'],'pass')
+        r.validation_evidence['publication_clearance']['territories']=[c for c in settings.MAISON_PUBLICATION_TERRITORIES if c!='PH'];r.save()
+        self.assertEqual(checks()['publication_clearance'],'fail')
+        # Out-of-scope extras (CN, AE) are ignored, never clearance: they neither help nor hurt.
+        r.validation_evidence['publication_clearance']['territories']=[*settings.MAISON_PUBLICATION_TERRITORIES,'CN','AE'];r.save()
+        self.assertEqual(checks()['publication_clearance'],'pass')
+        r.validation_evidence['publication_clearance']['territories']=[c for c in settings.MAISON_PUBLICATION_TERRITORIES if c!='PH']+['CN','AE','BR'];r.save()
+        self.assertEqual(checks()['publication_clearance'],'fail')
+        for malformed in ('BRA','in','',None,7):
+            r.validation_evidence['publication_clearance']['territories']=[*settings.MAISON_PUBLICATION_TERRITORIES,malformed];r.save()
+            with self.subTest(malformed=malformed):self.assertEqual(checks()['publication_clearance'],'fail')
+        r.validation_evidence['publication_clearance']['territories']=list(settings.MAISON_PUBLICATION_TERRITORIES)
+        r.save();r.refresh_from_db();self.assertEqual(r.state,'draft');self.assertIsNone(r.edition.live_revision_id)
 
     def test_nonwhitelisted_countries_denied_even_with_accidental_explicit_grant(self):
         self.test_draft_intake_review_integrity_replay_and_member_denial()

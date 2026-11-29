@@ -2,7 +2,7 @@
 
 STRINGS = {
     'account_permission_required': ('Please accept the current service terms and account notice to create your account.', 'অ্যাকাউন্ট তৈরি করতে বর্তমান পরিষেবার শর্ত ও অ্যাকাউন্ট বিজ্ঞপ্তি মেনে নিন।'),
-    'adult_declaration_required': ('Please confirm that you are 18 or older to create an account here.', 'এখানে অ্যাকাউন্ট তৈরি করতে নিশ্চিত করুন যে আপনার বয়স ১৮ বা তার বেশি।'),
+    'adult_declaration_required': ('Please confirm that you are 18 or older to create an account. Earnalism accounts are for adults only.', 'অ্যাকাউন্ট তৈরি করতে নিশ্চিত করুন যে আপনার বয়স ১৮ বা তার বেশি। আর্নালিজমের অ্যাকাউন্ট কেবল প্রাপ্তবয়স্কদের জন্য।'),
     'independent_account_updated': ('If the verified account and password matched, the account can now continue under your own permission, with previous guardian permissions and sessions ended. Sign in again to continue.', 'If the verified account and password matched, the account can now continue under your own permission, with previous guardian permissions and sessions ended. Sign in again to continue.'),
     'independent_account_unavailable': ('We could not update the account. Check your existing verified account details and your own adult permission. Contact sales@reoenterprise.org if you need help.', 'We could not update the account. Check your existing verified account details and your own adult permission. Contact sales@reoenterprise.org if you need help.'),
     'account_registration_required': ('No new account was created. Start from Create an account to choose your account or parent route.', 'No new account was created. Start from Create an account to choose your account or parent route.'),
@@ -103,6 +103,7 @@ STRINGS = {
     'support_help': ('Tell us what happened. Include the support reference above if shown. Leave out passwords and payment card details.', 'কী হয়েছে জানান। উপরে সহায়তার পরিচিতি থাকলে লিখুন। পাসওয়ার্ড বা পেমেন্ট কার্ডের তথ্য দেবেন না।'),
     'support_category': ('Topic', 'বিষয়'),
     'support_message': ('Your message', 'আপনার বার্তা'),
+    'support_adult': ('I am 18 or older. If you are under 18, ask a parent or legal guardian to contact us instead.', 'আমার বয়স ১৮ বা তার বেশি। আপনার বয়স ১৮-র কম হলে মা-বাবা বা আইনগত অভিভাবককে আমাদের সঙ্গে যোগাযোগ করতে বলুন।'),
     'support_account': ('Account', 'অ্যাকাউন্ট'),
     'support_billing': ('Billing', 'বিল'),
     'support_content': ('Content', 'বিষয়বস্তু'),
@@ -449,7 +450,7 @@ STRINGS.update({
  'support_not_configured': ('The contact form is unavailable. Please email sales@reoenterprise.org.', 'যোগাযোগের ফর্ম এখন উপলব্ধ নয়। sales@reoenterprise.org-এ ইমেল করুন।'),
 })
 
-STRINGS.update({'account_notice_help': ('Read how we use your account details before creating an account. Optional marketing is a separate choice.', 'অ্যাকাউন্ট খোলার আগে আপনার তথ্য কীভাবে ব্যবহার হয় পড়ুন। ঐচ্ছিক বিপণনের পছন্দ আলাদা।')})
+STRINGS.update({'account_notice_help': ('Accounts are for adults aged 18 or older, and we do not knowingly collect children’s data. If a child has signed up anyway, a parent or legal guardian can ask sales@reoenterprise.org to delete the account; the privacy notice explains how we verify the request. Read how we use your account details before creating an account. Optional marketing is a separate choice.', 'অ্যাকাউন্ট কেবল ১৮ বছর বা তার বেশি বয়সী প্রাপ্তবয়স্কদের জন্য, এবং আমরা জেনেশুনে শিশুদের তথ্য সংগ্রহ করি না। কোনো শিশু তবুও অ্যাকাউন্ট খুলে থাকলে মা-বাবা বা আইনগত অভিভাবক sales@reoenterprise.org-এ সেটি মুছে দিতে বলতে পারেন; অনুরোধ কীভাবে যাচাই হয়, তা গোপনীয়তার বিজ্ঞপ্তিতে লেখা আছে। অ্যাকাউন্ট খোলার আগে আপনার তথ্য কীভাবে ব্যবহার হয় পড়ুন। ঐচ্ছিক বিপণনের পছন্দ আলাদা।')})
 
 STRINGS['privacy_cancel_help'] = ('Withdrawing this request does not release a legal hold, resolve financial obligations or undo completed actions.', 'অনুরোধ প্রত্যাহারে আইনি সংরক্ষণ বা আর্থিক দায় মেটে না এবং সম্পূর্ণ কাজ ফেরানো যায় না।')
 

@@ -204,10 +204,21 @@ def check_approved(doc, slug):
     if (not isinstance(approval, dict) or not isinstance(approval.get("by"), str) or not approval["by"].strip()
             or not isinstance(approval.get("at"), str) or not approval["at"].strip()):
         raise CommandError('Clearance evidence needs owner_approval {"by": <who>, "at": <when>} from the owner.')
-    if not isinstance(doc.get("territories"), list) or sorted(doc["territories"]) != sorted(territories()):
-        raise CommandError("Clearance evidence territories differ from the active whitelist.")
+    # Must cover every active region; it may predate a region's deferral (BR, MY, ID on 29 Nov 2026).
+    # Extra codes are ignored (recorded with the clearance), never treated as clearance.
+    from library.services import clearance_territory_scope
+    scope = clearance_territory_scope(doc.get("territories"))
+    if scope is None or set(scope["active"]) != set(territories()):
+        raise CommandError("Clearance evidence territories do not cover the active whitelist.")
     if not isinstance(doc.get("formats"), list) or sorted(doc["formats"]) != ["audio", "reader"]:
         raise CommandError('Clearance evidence formats must be exactly ["reader", "audio"].')
+
+
+def ignored_territories(doc):
+    """Clearance codes outside the active whitelist: recorded, never treated as clearance."""
+    from library.services import clearance_territory_scope
+    scope = clearance_territory_scope(doc.get("territories")) or {"deferred": [], "out_of_scope_or_unknown": []}
+    return {"deferred": scope["deferred"], "out_of_scope_or_unknown": scope["out_of_scope_or_unknown"]}
 
 
 def check_evidence(doc, slug, live, bundle):
@@ -362,6 +373,7 @@ class Command(BaseCommand):
         slug = edition.slug
         bundle = read_bundle(options["bundle"])
         doc, doc_sha, evidence_ref = read_evidence(options["evidence"])
+        self.ignored_territories = ignored_territories(doc)
         shas = sorted(f["sha256"] for f in bundle["files"].values())
         live_audio = sorted(live.assets.filter(kind="audio_chapter").values_list("sha256", flat=True))
         if live_audio:
@@ -672,6 +684,7 @@ class Command(BaseCommand):
             self.approve_rights(actor, live, current, evidence_ref, now)
             ready = list(current.assets.filter(state="ready"))
             clearance = {"status": "pass", "sha256": current.content_sha256, "territories": territories(),
+                "ignored_territories": getattr(self, "ignored_territories", {"deferred": [], "out_of_scope_or_unknown": []}),
                 "formats": ["reader", "audio"], "asset_sha256": {str(a.id): a.sha256 for a in ready},
                 "evidence_ref": evidence_ref, "basis": "owner_authorized_public_domain_term_evidence_audio",
                 "source_revision_id": str(live.id), "recorded_by": str(actor.public_id), "recorded_at": now.isoformat()}

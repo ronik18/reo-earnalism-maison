@@ -48,8 +48,7 @@ def _direct_evidence(row):
 
 
 def _policy(jurisdiction,purpose,notice,method):
-    if not getattr(settings,'GUARDIAN_AUTHORIZATION_ENABLED',False):
-        raise DomainError('feature_disabled','Guardian authority is not enabled.',409)
+    enabled()
     if (not isinstance(jurisdiction,str) or jurisdiction not in settings.MAISON_PUBLICATION_TERRITORIES or not isinstance(purpose,str) or purpose not in PURPOSES
         or any(not isinstance(v,str) or not re.fullmatch(r'[a-zA-Z0-9._-]{1,64}',v) for v in (notice,method))):
         raise DomainError('guardian_policy_unavailable','No qualified operational policy matches this request.',409)
@@ -150,6 +149,7 @@ def _review_eligible(request):
 
 @transaction.atomic
 def review(request,authorization_id,*,evidence_sha256,approve,expected_version,operation_id):
+    enabled()
     _review_eligible(request)
     row=_row(authorization_id)
     if _direct_method(row.jurisdiction,row.method):raise DomainError('guardian_permission_required','This method records the guardian’s direct electronic permission, not staff verification.',409)
@@ -170,6 +170,7 @@ def review(request,authorization_id,*,evidence_sha256,approve,expected_version,o
 
 @transaction.atomic
 def withdraw(request,authorization_id,*,expected_version,operation_id):
+    enabled()
     row=_own_locked(request,authorization_id);actor=request.user
     def mutate():
         if row.version!=expected_version:raise DomainError('version_conflict','Authorization changed.',412)
@@ -187,6 +188,7 @@ def withdraw(request,authorization_id,*,expected_version,operation_id):
 
 @transaction.atomic
 def require_authority(request,authorization_id,*,child_id,jurisdiction,purpose,notice_version):
+    enabled()
     row=_row(authorization_id);actor=_locks(request,row.child_id,row.guardian_id)
     row=GuardianAuthorization.objects.select_for_update().get(pk=row.pk);_current(row)
     if (actor.pk!=row.guardian_id or row.child_id!=child_id or row.jurisdiction!=jurisdiction
@@ -200,9 +202,16 @@ def require_authority(request,authorization_id,*,child_id,jurisdiction,purpose,n
     return _data(row)
 
 
+CHILD_ACCOUNTS_UNAVAILABLE=('child_accounts_unavailable','Earnalism accounts are for adults 18 or older. Parent or guardian accounts for children are not available, and we do not collect children’s data.',410)
+
+
 def enabled():
-    if not getattr(settings,'GUARDIAN_AUTHORIZATION_ENABLED',False):
-        raise DomainError('not_found','Not found.',404)
+    """Owner instruction, 29 Nov 2026: "Do not collect any child's data anywhere."
+
+    Every guardian/parent child-account route refuses in every territory,
+    whatever the settings say. Existing rows are kept for cleanup and rights.
+    """
+    raise DomainError(*CHILD_ACCOUNTS_UNAVAILABLE)
 
 
 def _public_policy(jurisdiction,purpose,notice,method):
@@ -424,6 +433,19 @@ def request_privacy(request,authorization_id,*,kind,confirm,operation_id):
 
 def _job_authority(job):
     row=_row(job.payload['guardian_authorization_id'])
+    if job.kind=='privacy_delete':
+        # Fix round 1, 29 Nov 2026: a parent's deletion request that was already
+        # queued must still remove the child's data, although guardian rights
+        # are retired. Only the job's exact recorded binding is checked here.
+        # Fix round 2: only a still guardian-managed, active child is ever deleted, and
+        # only under a grant that has not been withdrawn, rejected or expired.
+        child=User.objects.select_for_update().filter(pk=job.actor_id).first()
+        row=GuardianAuthorization.objects.select_for_update().get(pk=row.pk)
+        if (row.child_id is None or row.child_id!=job.actor_id or row.guardian_id!=job.payload.get('guardian_requester_id')
+            or row.purpose!='privacy_delete' or row.status!='authorized' or row.expires_at<=timezone.now()
+            or child is None or not child.is_active or not child.guardian_managed):
+            raise DomainError('guardian_authority_unavailable','The job does not match its recorded authority.',403)
+        return row
     ids=sorted({v for v in (row.child_id,row.guardian_id,row.reviewer_id) if v is not None})
     users=list(User.objects.select_for_update().filter(pk__in=ids).order_by('pk'))
     row=GuardianAuthorization.objects.select_for_update().get(pk=row.pk)

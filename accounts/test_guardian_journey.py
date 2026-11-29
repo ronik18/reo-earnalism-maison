@@ -8,12 +8,15 @@ from core.models import OutboxJob,OperationReceipt,AuditEvent
 from .models import User,GuardianAuthorization
 from . import services
 from .retention import cleanup_account_retention
+import unittest
+RETIRED = 'Retired 29 Nov 2026: owner instruction "Do not collect any child\'s data anywhere." The guardian/parent child-account route refuses everywhere; see accounts/test_no_child_data.py.'
 
 PASS='Original-Guardian-Journey-47'
 BASE={'enabled':True,'public_enabled':True,'max_lifetime_seconds':3600,'record_retention_seconds':3600,'legal_review_ref':'synthetic-only-no-legal-clearance','collection_route_ref':'local-test-only'}
 POLICIES={f'IN:{purpose}:notice-v1:synthetic-manual-v1':dict(BASE,**extra) for purpose,extra in [('account_processing',{}),('privacy_access',{'allowed_export_sections':['profile']}),('privacy_delete',{'allow_delete':True})]}
 
 
+@unittest.skip(RETIRED)
 @override_settings(LOCAL=True,GUARDIAN_AUTHORIZATION_ENABLED=True,GUARDIAN_AUTHORIZATION_POLICIES=POLICIES,STAFF_MFA_REQUIRED=True)
 class GuardianJourneyTests(TestCase):
     def setUp(self):
@@ -176,6 +179,7 @@ from threading import Barrier
 from django.db import close_old_connections,connections
 
 
+@unittest.skip(RETIRED)
 @override_settings(LOCAL=True,GUARDIAN_AUTHORIZATION_ENABLED=True,GUARDIAN_AUTHORIZATION_POLICIES=POLICIES,STAFF_MFA_REQUIRED=True)
 class GuardianClaimConcurrencyTests(TransactionTestCase):
     setUp=GuardianJourneyTests.setUp

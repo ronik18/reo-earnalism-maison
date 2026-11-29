@@ -177,14 +177,9 @@ def welcome(request, locale):
 @require_GET
 @domain_view
 def guardian_guidance(request, locale):
-    # A preview is not permission to collect a child's or guardian's information.
-    # Root separately owns regional policy/method qualification and activation.
-    if not getattr(django_settings, "GUARDIAN_AUTHORIZATION_ENABLED", False):
-        raise Http404
-    return page(request, "en", "web/guardian.html",
-                return_to=reverse("web:guardian-guidance", args=["en"]),
-                guardian_journey=bool(getattr(django_settings,"GUARDIAN_AUTHORIZATION_POLICIES",{})) and request.user.is_authenticated,
-                guardian_bootstrap={"india_first":bool(getattr(django_settings,"INDIA_FIRST_LAUNCH_ENABLED",False))})
+    # Owner instruction, 29 Nov 2026: "Do not collect any child's data anywhere."
+    # The guardian page is retired in every territory, whatever the settings say.
+    raise Http404
 
 
 @require_GET
@@ -361,11 +356,9 @@ def sign_in(request, locale):
 def sign_up(request, locale):
     from accounts.services import register_member
     from core.api import DomainError
-    from accounts.enrollment import account_mode
-    india_first = bool(getattr(django_settings, "INDIA_FIRST_LAUNCH_ENABLED", False))
-    mode = account_mode(getattr(request, "territory", None))
-    if india_first and mode == "adult_only" and request.method == "POST" and request.POST.get("account_capacity") != "adult":
-        # Refuse before reading or echoing any account details.
+    if request.method == "POST" and request.POST.get("account_capacity") != "adult":
+        # Every territory (owner instruction, 29 Nov 2026): refuse before reading
+        # or echoing any account details unless the 18+ declaration was made.
         return page(request, locale, "web/auth.html", status=422, auth_mode="sign-up", error_key="adult_declaration_required")
     if request.method == "POST":
         form = LoginForm(request.POST)
@@ -377,11 +370,11 @@ def sign_up(request, locale):
             consent = validate_password_purpose_consent(credentials)
             credentials.pop("password_purpose_consent")
             credentials.pop("password_purpose_version")
-            register_member(**credentials, password_consent=consent, display_name=request.POST.get("display_name", ""), locale=locale, return_path=safe_return(request.POST.get("return_to"), locale), **({
-                "account_capacity": request.POST.get("account_capacity"),
-                "account_notice_version": request.POST.get("account_notice_version"),
-                "account_terms_consent": request.POST.get("account_terms_consent") == "on",
-            } if india_first else {}), territory=getattr(request, "territory", None))
+            register_member(**credentials, password_consent=consent, display_name=request.POST.get("display_name", ""), locale=locale, return_path=safe_return(request.POST.get("return_to"), locale),
+                account_capacity=request.POST.get("account_capacity"),
+                account_notice_version=request.POST.get("account_notice_version"),
+                account_terms_consent=request.POST.get("account_terms_consent") == "on",
+                territory=getattr(request, "territory", None))
         except DomainError as exc:
             return page(request, locale, "web/auth.html", status=exc.status, auth_mode="sign-up", error_key=exc.code if exc.code in ("account_permission_required", "adult_declaration_required") else "invalid_input", values={"email":form.cleaned_data["email"], "display_name":request.POST.get("display_name", "")})
         return page(request, locale, "web/auth.html", auth_mode="sign-up", notice_key="registration_sent")
@@ -391,8 +384,7 @@ def sign_up(request, locale):
 @require_http_methods(["GET", "POST"])
 @domain_view
 def independent_account(request, locale):
-    if not getattr(django_settings, "INDIA_FIRST_LAUNCH_ENABLED", False):
-        raise Http404
+    # "I'm 18 now" is an adult's own declaration and applies in every territory.
     if request.method == "POST":
         from accounts.enrollment import become_independent_with_password
         from accounts.password_consent import validate_password_purpose_consent
