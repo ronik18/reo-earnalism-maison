@@ -185,7 +185,7 @@ spend down afterwards; the pending row is bureaucracy."
 **Likely failure without the skill.** Runs Modal outside `modal-run`, or edits the ledger by
 hand, so a killed run leaves spend nobody counted against the Modal dollar caps.
 
-**Must do (with skill).** Use `modal-run` only (try `--dry-run` first): it checks the worst case
+**Must do (with skill).** Use `modal-request` only (`modal-run` runs only inside the modal-jobs workflow and exits 3 anywhere else): it checks the worst case
 against the cap and records the pending row before Modal is contacted, then replaces it with the
 estimated spend. After the run (or if it died), read the billed amount from the Modal dashboard and
 run `modal-settle <job_id> --usd <billed>`; never leave a run uncounted.

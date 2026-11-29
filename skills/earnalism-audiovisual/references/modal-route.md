@@ -111,7 +111,8 @@ closed at its recorded forecast. `modal-reconcile` stays: it records the owner's
 - A Colab-built `film_clips` job that already has `resume_reserved` sessions can still be requested on Modal; its
   original notebook then runs in a fresh volume folder with no `done.json` and re-renders the clips Colab finished,
   and the resume reservation stays open. Finish such a job on Colab (`job film_clips --resume`) instead.
-- `--rates` on `modal-request` or a local `modal-run` can name another rates.json; the workflow's run-time re-check
-  always uses the checkout's `production/audiovisual/rates.json`, so requests stay inside the owner's caps, but a
-  local `modal-run --rates` where Modal is reachable does not. The month figure is per ledger: it is shared by every
+- `--rates` on `modal-request` can name another rates.json; the workflow's run-time re-check
+  always uses the checkout's `production/audiovisual/rates.json`, so requests stay inside the owner's caps.
+  `modal-run` refuses (exit 3) unless it has `--request` and `GITHUB_ACTIONS=true`: it runs only inside the workflow.
+  The month figure is per ledger: it is shared by every
   title that pins `production/audiovisual/allowance-ledger.json`.

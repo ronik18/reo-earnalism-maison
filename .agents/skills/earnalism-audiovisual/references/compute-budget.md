@@ -310,6 +310,10 @@ observation, not the account aggregate.
 
 ## Modal runs (`eav modal-run`)
 
+`modal-run` refuses (exit 3, nothing read, contacted or recorded) unless it has `--request` and the environment
+variable `GITHUB_ACTIONS` is `true`: Modal runs only through the modal-jobs workflow, from a request written with
+`eav modal-request` and pushed to the integration branch.
+
 Modal is capped in dollars only (owner decisions of 26 and 29 November 2026), both figures read from
 `production/audiovisual/rates.json` (or `--rates`) and never defaulted: **US$42.50 per UTC calendar month**
 (`modal_month_cap_usd`), shared by every Modal job of every title and session, and **US$6.00 per title over the
@@ -373,7 +377,7 @@ limit is the hard backstop; without it, hold every Modal request.
   (`modal volume rm earnalism-eav-jobs <path> -r`, where Modal is reachable) when no run of them is
   planned. A notebook cell never prints the environment (it holds `HF_TOKEN`); errors are written
   with the token masked.
-- A job is reserved in CU at build time (it may run on either runner). `modal-run` requires
+- A job is reserved in CU at build time (it may run on either runner). `modal-request` requires
   `--colab-units <CU>` (>= 0): the CU Colab already showed for this job, 0 if it never ran there.
   When it moves to Modal (after the caps pass, before Modal is contacted) the ledger entry records
   `runner: "modal"`, `moved_to_modal_at`, `reserved_units` (the forecast) and `colab_units`; its
@@ -424,7 +428,7 @@ Modal function as an in-memory secret (never written, printed or recorded). A ga
    `colab_units`, `pending_run_id`, `worst_case_usd`, `r2_prefix` =
    `gpu-jobs/<slug>/<job_id>/run-<n>/`, one prefix per run). The job id must match
    `^[a-z0-9][a-z0-9.-]*$` and the title root must be under `production/audiovisual/`. It refuses while a request
-   for the job is `requested` or `running`, and a local `modal-run` of that job is refused too. It
+   for the job is `requested` or `running`, and `modal-run` refuses everywhere outside the workflow. It
    never commits: root commits the request with the ledger and pushes to
    `claude/wonderful-bardeen-s9k90x`.
 2. **Workflow** (`.github/workflows/modal-jobs.yml`, triggered only by a pushed

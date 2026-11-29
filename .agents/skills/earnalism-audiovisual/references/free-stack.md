@@ -2,7 +2,7 @@
 
 Zero additional spend beyond Modal's caps of US$42.50 per UTC month, shared by all titles, and US$6 per title
 (owner decisions of 26 and 29 November 2026; `modal_month_cap_usd` and `modal_title_cap_usd` in rates.json). Heavy jobs run in the owner's existing Colab Pro account, started by the owner, or
-(narration, stills, music only) on Modal via `eav modal-run`, executing the same built notebook
+(narration, stills, music only) on Modal via the `modal-jobs` workflow (`eav modal-request`, then `modal-run --request` inside Actions), executing the same built notebook
 with the same pinned models, voices and licences; Wan reel clips run only in Colab. Everything
 else runs in Claude's container (CPU, ffmpeg).
 

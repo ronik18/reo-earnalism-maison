@@ -133,7 +133,7 @@ def _workflow_layout(case):
     with the production rates.json (both caps and the Modal rate table) beside the ledger."""
     titles = case.d / "production" / "audiovisual"
     case.root, case.ledger = titles / "selfish-giant", titles / "allowance-ledger.json"
-    (case.d / ".git").mkdir()
+    (case.d / ".git").mkdir(exist_ok=True)
     titles.mkdir(parents=True)
     (titles / "rates.json").write_text(json.dumps(PROD_RATES), encoding="utf-8")
 

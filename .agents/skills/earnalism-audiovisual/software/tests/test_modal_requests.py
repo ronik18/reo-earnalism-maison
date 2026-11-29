@@ -18,7 +18,7 @@ from pathlib import Path
 from unittest import mock
 
 from eav import budget, cli, modal_requests, modal_run
-from tests.test_modal_run import ModalRunCliTests, fake_runner, fakes, run
+from tests.test_modal_run import ModalRunCliTests, fake_runner, fakes, run, run_raw
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / "AGENTS.md").is_file())
 WORKFLOW = REPO / ".github" / "workflows" / "modal-jobs.yml"
@@ -82,7 +82,7 @@ class ModalRequestTests(unittest.TestCase):
 
     def setUp(self):
         ModalRunCliTests.setUp(self)
-        (self.d / ".git").mkdir()  # the title root sits in a checkout: production/audiovisual/selfish-giant
+        (self.d / ".git").mkdir(exist_ok=True)  # the title root sits in a checkout: production/audiovisual/selfish-giant
         self.ledger = budget.Ledger(self.titles / "allowance-ledger.json")
         p = mock.patch.object(cli, "_MONTH", self.MONTH)
         p.start()
@@ -195,10 +195,12 @@ class ModalRequestTests(unittest.TestCase):
     def test_local_modal_run_refused_while_a_request_is_open(self):
         self.assertEqual(self.request()[0], 0)
         calls = []
+        before = self.ledger_bytes()
         with mock.patch.object(modal_run, "run_modal", fake_runner(0.1, calls=calls)):
-            code, out = run("modal-run", self.job_id, "--root", self.root, "--colab-units", 0)
-        self.assertEqual((code, calls), (2, []), out)
-        self.assertIn("open Modal request", out)
+            code, out = run_raw("modal-run", self.job_id, "--root", self.root, "--colab-units", 0)
+        self.assertEqual((code, calls), (3, []), out)  # a modal-run without --request is never a spend route
+        self.assertIn("Modal runs only through the modal-jobs workflow", out)
+        self.assertEqual(self.ledger_bytes(), before)
         self.assertEqual(len(self.rows()), 1)
 
     # ------------------------------------------------------------ modal-run --request
@@ -932,10 +934,11 @@ class ModalRequestTests(unittest.TestCase):
         """H1 Minor 3: the open request is the reason, not a missing HF_TOKEN."""
         self.assertEqual(self.request()[0], 0)
         env = {k: v for k, v in os.environ.items() if k != "HF_TOKEN"}
+        env["GITHUB_ACTIONS"] = "true"  # even inside Actions, a run without --request is refused first
         with mock.patch.dict(os.environ, env, clear=True):
-            code, out = run("modal-run", self.job_id, "--root", self.root, "--colab-units", 0)
-        self.assertEqual(code, 2, out)
-        self.assertIn("has an open Modal request", out)
+            code, out = run_raw("modal-run", self.job_id, "--root", self.root, "--colab-units", 0)
+        self.assertEqual(code, 3, out)
+        self.assertIn("Modal runs only through the modal-jobs workflow", out)
         self.assertNotIn("HF_TOKEN", out)
 
     def test_a_request_file_that_cannot_be_written_leaves_no_pending_row(self):
@@ -1237,10 +1240,8 @@ class ModalRequestTests(unittest.TestCase):
         no longer hides it, so a third run is never paid for."""
         self.run_and_upload(fake_runner(0.3, "failed"))
         self.assertEqual(self.req()["status"], "failed")
-        with mock.patch.object(modal_run, "run_modal", fake_runner(0.2)):
-            code, out = run("modal-run", self.job_id, "--root", self.root, "--colab-units", 0,
-                            "--download", self.d / "local")
-        self.assertEqual(code, 0, out)
+        # a local run #2 that finished ok (a row written before modal-run became workflow-only)
+        self.ledger.record_modal_spend(self.MONTH, self.job_id, 0.2, 5.0, "ok", "t", local=True)
         rows = self.ledger.modal_rows(job_id=self.job_id)
         self.assertEqual([(r["status"], bool(r.get("local"))) for r in rows],
                          [("failed", False), ("ok", True)])
@@ -1250,8 +1251,8 @@ class ModalRequestTests(unittest.TestCase):
         self.assertIn("already finished on Modal", out)
         self.assertIn(f"import {self.job_id} --root {self.root} --from <the downloaded folder>", out)
         with mock.patch.object(modal_run, "run_modal", side_effect=AssertionError("contacted")):
-            code, out = run("modal-run", self.job_id, "--root", self.root, "--colab-units", 0)
-        self.assertEqual(code, 2, out)
+            code, out = run_raw("modal-run", self.job_id, "--root", self.root, "--colab-units", 0)
+        self.assertEqual(code, 3, out)
         self.assertEqual((self.req_path.read_bytes(), self.ledger_bytes()), before)
 
 

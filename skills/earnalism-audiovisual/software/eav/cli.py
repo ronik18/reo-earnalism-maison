@@ -90,7 +90,9 @@
                           stays current; a second retouch of the key starts from the first)
   python3 -m eav.cli retouch-undo <key> --root <dir> (--target ... | --film N | --reel N) --reason "<why>"
                          (retires the key's newest current retouch; kept on record)
-  python3 -m eav.cli modal-run <job_id> --root <dir> --colab-units <CU, 0 if none> [--download <dir>] [--dry-run]
+  python3 -m eav.cli modal-run <job_id> --root <dir> --request [--download <dir>] [--dry-run]
+                         (ONLY inside the modal-jobs workflow: needs --request and GITHUB_ACTIONS=true, else exit 3; write a
+                          request with modal-request. Below: what the workflow's run does)
                          (runs the built notebook headlessly on a Modal GPU (L4, or L40S for stills); --dry-run only checks and prints the plan;
                           leaves the job folder `import` expects; refuses (exit 3) past the US$42.50 UTC-month (shared) or the
                           US$6 lifetime title Modal cap of rates.json; keeps --colab-units (the CU Colab already showed for the job)
@@ -1795,9 +1797,8 @@ def _colab_action(rec, job) -> str:
                 f"Colab work after the move). If it failed or stopped short, request it again to "
                 f"resume from the Modal volume: {PROG} modal-request {jid} --root {rec.root} "
                 f"--colab-units <CU Colab showed for this job in total> (commit and push the "
-                f"request; `modal-run` itself only works where Modal is reachable, as in the "
-                f"workflow); if a run died with a pending row: {PROG} modal-settle {jid} --root "
-                f"{rec.root} --usd <billed>. If it can never be imported: {PROG} close {jid} --root "
+                f"request; `modal-run` itself runs only inside the modal-jobs workflow); "
+                f"if a run died with a pending row: {PROG} modal-settle {jid} --root {rec.root} --usd <billed>. If it can never be imported: {PROG} close {jid} --root "
                 f"{rec.root} --reason \"<what happened>\" (--units only for Colab work after the move)")
     resumed = _exchange_events(rec, job["job_id"], "resume_reserved")
     if resumed:
@@ -4485,7 +4486,13 @@ def cmd_modal_run(args):
     to the ledger's modal_spend rows (caps from rates.json: modal_month_cap_usd per UTC month, shared, and modal_title_cap_usd per title, lifetime).
     The job's CU reservation is released when it moves to Modal; it settles in USD at import/close.
     --request (the modal-jobs workflow): reuse the request's pending row and --colab-units instead
-    of writing a second row, and record the run's result in the request file."""
+    of writing a second row, and record the run's result in the request file.
+    The owner's one spend route is the modal-jobs workflow (the shared monthly cap is enforced there):
+    without --request inside GitHub Actions this refuses first, before the record, the ledger or Modal."""
+    if not args.request or os.environ.get("GITHUB_ACTIONS") != "true":
+        raise Stop("Modal runs only through the modal-jobs workflow: write a request with `eav modal-request` "
+                   "and push it to the integration branch. Nothing was run, contacted or recorded.",
+                   f"{PROG} modal-request {args.job_id} --root {args.root} --colab-units <CU>", code=3)
     rec = _record(args.root)
     job = _modal_job(rec, args.job_id, _ledger(rec, args))
     if args.dry_run:  # checks and the exact remote plan only; nothing is executed or contacted
