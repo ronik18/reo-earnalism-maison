@@ -59,3 +59,26 @@
   - the remaining protection-plan tasks;
   - the least-privilege runtime role switch, an attended step.
 - **HSTS:** `includeSubDomains` now and preload later. This is the owner decision item in `docs/OWNER_TASKS.md`.
+
+## Second release, 29 Nov 2026: adults-only accounts and six active regions (#87)
+
+- **Owner instruction:** "Yes, merge it after #85" (29 Nov 2026). This merges ronik18/reo-earnalism-maison#86 on top of #85, with the conflicts resolved in `c0f849b` and the nine-region leftovers removed in `e45654a`.
+- **Merge:** ronik18/reo-earnalism-maison#87, merge commit `c3d0fd7` on `main`. CI passed on `677ec28`, the last commit that changes code; later commits are documents only.
+- **Review:** an independent review APPROVED the merge with no code defects (`accounts web billing` 839 OK; territory, publication and licensing 33 OK). The implementer ran the full suite: 1825 tests, only the two PG17/18-only checks failing locally.
+- **Production read-only checks before deploy (Neon):**
+  - 5 accounts, 0 guardian-managed, 0 billing residences;
+  - 0 active BR/MY/ID download licences, cache references or queued purges;
+  - every live title's approved rights cover all six regions.
+- **Restore point:** `2026-11-29T16:19:19Z`, WAL LSN `0/7C56D60`, 92 migrations. No migrations in this release.
+- **Render settings:** `MAISON_SERVICE_TERRITORIES` changed from `IN,US,GB,BR,SG,MY,ID,PH,TH` to `IN,US,GB,SG,PH,TH`, set before the deploy. The new code refuses to start with BR, MY or ID.
+- **Static release:** `3304046e5ce1236ffd5990e0962da0afc5b70009eff407943a28665d70fba3ae`, 228 files, clean build. It differs from `06c589bf…` in `dist/support-MYGGJK2R.js` and `dist/manifest.json`. Uploaded 228 × 200 and verified 228/228.
+- **Deploy:** `dep-dc6514p7lnhs73e1h7fg`, commit `c3d0fd7`, live at 16:31:37Z.
+- **Rollback:**
+  1. Set `MAISON_SERVICE_TERRITORIES` back to the nine-region value and `STATIC_RELEASE_ID` back to `06c589bf3a8d49e59dc6185e82183678da3ae95fc7dc4e633c21f92f803752c2`.
+  2. Redeploy `d897f9d`. The old code accepts both territory values.
+- **Live checks:**
+  - **HTTP:** `/en/`, Explore, Terms, Privacy, Sign-up, Contact and `/api/v1/health/live` return 200, and every page loads only the new static release.
+  - **Browser (desktop 1440×900, phone 390×844):** Sign-up and Terms carry the 18+ wording, with no overflow and no console errors.
+  - **Privacy:** says accounts are for adults aged 18 or older in every country served.
+  - **Contact:** shows the email address only, because the support form is not configured in production. The adult notice belongs to the form and appears only with it.
+- **Not certified here:** the deferred-region 403 from a real BR, MY or ID connection. A request with a hand-set country header can't fake Cloudflare's country, so it proves nothing. The behaviour is covered by the reviewed tests.

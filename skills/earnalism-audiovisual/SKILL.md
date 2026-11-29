@@ -34,7 +34,7 @@ Commands: `init`, `plan`, `scene-timing`, `plan-shots` (`--approve --by --review
 already-retimed take), `split-passages`, `pick`, `adopt` (already-imported media bound to a scene's approved shots,
 verified by sha256, 0 CU), `supersede` (never ran), `close` (ran, not imported: settles the actual CU; a Modal job's Modal rows are settled in USD by `modal-settle`), `glide`, `retime`, `voicecheck`,
 `motiongate`, `facegate`, `calibrate` (gate thresholds on labelled evidence, `references/calibration/`), `fetch-models` (the identity gate's pinned YuNet and SFace weights, sha256-verified; its only networked step), `lookbook-check`, `cost-report` (`--ledger L --title T [--scenes N]`: settled CU per job kind and scene, and an estimate), `cue`, `film`, `reel`, `qc`, `status` (`--scene <ID>`: one scene's route; `film --shots --scene`),
-`bundle-audio` (`--profile audiobook|film`), `bundle-film`, plus the older `hold`, `touchup`, `clip-touchup`
+`bundle-audio` (`--profile audiobook|film`; `--narration-only`: the owner-approved Listen path without films, qc or score; see Narration-only release), `bundle-film`, plus the older `hold`, `touchup`, `clip-touchup`
 Coordinator: `orchestrate` (`--root R`: each scene's state, who it waits on, and the caps; `--run [--parallel N]`: advances every scene until it waits on someone; [runbook](references/new-title-runbook.md), Autonomous run) and `review` (`--film N --scene S --verdict accept|changes --by <owner> --notes "..."`: the owner's verdict on a scene film, bound to its sha256; run only on the owner's stated verdict, as `pick` is).
 Also: `rebase-source` (a corrected revision of the same edition), `job` (`--replace-chunk`, `--redo-units`), `audition`, `modal-run`, `modal-request`, `modal-fetch`, `modal-settle`, `modal-replay`, `r2-probe`, `r2-upload` (the workflow Modal route), `supersede` (a chunk only with `--group`), `retire` (a job or chunk group a newer build replaced: kept on record, never used as current), `retouch` / `retouch-undo` (small local defects, $0), `film` (scores itself), `film-score` (film quality score, gate ≥ 80), `score` (narration quality score, gate ≥ 80), `preview` (public ≤120 s preview clip of chapter 1),
 `social` (posting kit; see [publishing](references/publishing.md)). The workflow route above is the only Modal route (the HTTPS route was retired and deleted: [Modal route](references/modal-route.md)).
@@ -65,7 +65,7 @@ The table below lists the stages by who owns them.
 | 4 (pre-cinematic) | World bible, anchor stills, film keyframes (FLUX.1-schnell) | `job stills --spec` → Colab or `modal-run` → `import` (per key the newest imported still is used: a small new job replaces only its keys); small defects only: `retouch <key> --film N --region x,y,w,h[:rect] --reason "..."` ($0, local, recorded) | `earnalism-video`, `earnalism-covers` (cover/thumbnail) |
 | 5 (pre-cinematic) | Score: VCSL editorial route by default, ACE-Step cues for colour | score bed or `job music` → Colab or `modal-run` → `import` | `earnalism-audiobook-score` |
 | 6 (pre-cinematic) | Film assembly (measured timing, ducked mix, motion, logo, END), then the film score until ≥ 80 | `film` (prints its film score, advisory) → fix the findings (`regenerate_still:<key>` stills job, remix, retime, rerender) → `film` again; `film-score <film_id>` rescores | `earnalism-video` |
-| 9 | Publish, only when told and only where told | `bundle-audio` → Maison `attach_audiovisual_audio stage|publish`; social private staging | `earnalism-book-audiovisual`, `earnalism-book-production` |
+| 9 | Publish, only when told and only where told | `bundle-audio` (or `bundle-audio --narration-only` on a named owner instruction) → Maison `attach_audiovisual_audio stage|publish`; social private staging | `earnalism-book-audiovisual`, `earnalism-book-production` |
 
 Redone stills ([visual style](references/visual-style.md), Candidates): positive-only prompts (the builder refuses
 `no`, `not`, `without`, …) with `"candidates": 3` per item → `<key>--c1..c3.png` → `import` → a reviewer checks every
@@ -142,7 +142,7 @@ superseded, imported film narration marked stale; stills and music kept), then `
 |---|---|---|
 | **No cleared source** (no export, missing text/hash, title not imported) | Stop. Say which edition is missing what. Route to `earnalism-book-production`. | Fetch or type the text yourself, pick another edition, "start with the reels". |
 | **Non-public-domain title** (`public_domain_evidence` false) | `init` refuses. Hold the title; it is out of scope. | Draft clearance for it, or produce social reels of it anyway. |
-| **Audio format not cleared on Maison** (only Reader read/preview) | Keep producing: film, reels and review need no Maison grant. `bundle-audio` drafts the per-title evidence; the owner completes and approves it; only then `stage`. | Write `publication_clearance` or rights rows by hand, call the draft "cleared", or publish audio before stage + fresh browser report. |
+| **Audio format not cleared on Maison** (only Reader read/preview) | Keep producing: film, reels and review need no Maison grant. `bundle-audio` drafts the per-title evidence; the owner completes and approves it; only then `stage`. After a `--narration-only` bundle the CLI's `Next:` line still points to the film pipeline: ignore it; the next Maison step is the per-title audio clearance record, then `attach_audiovisual_audio stage`. | Write `publication_clearance` or rights rows by hand, call the draft "cleared", or publish audio before stage + fresh browser report. |
 | **Budget exceeded** (exit 3: forecast, or actual units settled at import or close, over the title's lifetime cap (keyed by edition; 60 CU by default, set per title in `title-caps.json` beside the ledger, 100 for বিচারক) or 100 CU per calendar month of Colab work; for `modal-request` / `modal-run`, a worst case over the shared US$42.50 UTC-month or the US$6.00 per-title (lifetime) Modal cap of rates.json, or caps or a bills file that cannot be read) | Stop. Hold for the owner with the forecast, the remaining allowance and the CLI's fit (for `reel_clips`: how many of the batch's shots still fit). Nothing was reserved or run. | Write or edit a spec `compute` block (it is derived and refused if it differs), lower steps/resolution of a prepared job, split a job to slip under the cap (the CLI's own per-session split reserves every part), shrink measured rates, edit, reset or swap the ledger pinned at `init`, init a second root for the edition, use another Colab account, raise or work around a Modal cap (month or title), or spend other money. |
 | **Job already done** (exit 2: `job <kind>` (also `--resume`) or `exchange-stage` names a job our own records show finished: a settled entry for that job id on the pinned ledger, or `record.json` showing it imported or collected; or a new `-rN` id with no earlier job of its base) | Stop. Collect or import what that job produced. A re-run needs the owner first and a new fix id: a first attempt carries no suffix, `-r1` is the first fix, `-r2` the second ("-r1 means a fix: the first attempt has no suffix"). A reserved, unsettled entry does not block staging the job it reserved. Historical ids keep their names. | Clear the Drive folder, edit the ledger or the record, reuse a finished id, or start a first attempt at `-r1`. |
 | **Import held** (exit 4: missing, extra or mismatched file, or an `INCOMPLETE` manifest) | Re-download the complete output of that exact job and re-run `import`. A job that is `INCOMPLETE` but only stopped short (hard stop, disconnect) is resumed within its reserved time: a `film_clips` job with `job film_clips --resume <job_id> --from <partial download>` (reserves the rest first; import with the CU of all its sessions); narration, stills and music by re-running it (Colab, or on Modal: from this session `modal-request <job_id> --root <dir> --colab-units <CU Colab already showed, 0 if none>` again, which resumes from the Modal volume; `modal-run` itself only where Modal is reachable). A switch of runner is never free: Colab CU already used stay on the CU caps (`modal-run --colab-units`) and Colab work after the move is settled with `--units`. A job that ran but can never be imported (crash, lost download): `close <job_id> --reason "..."` (Colab: `--units <CU Colab shows>`; a job that ran on Modal settles its Modal rows in USD plus its Colab CU: `--units` only for Colab work after the move), then hold for the owner; for a chunk, rebuild only that chunk with `job --replace-chunk <closed chunk id>`. | Rebuild/rerun the whole GPU job or group, copy files in by hand, edit `manifest.json`, or `supersede` a job that ran (supersede is for never-run jobs only; the CLI refuses a job, or a group, with a Modal run). |
@@ -153,10 +153,20 @@ superseded, imported film narration marked stale; stills and music kept), then `
 | **Narration quality below 80** (expressive titles: `film`, `bundle-audio`, `preview` exit 5 on a current `score` below 80, exit 2 on a missing or stale one) | Run the loop yourself, without waiting to be asked: `score <job_id> --root <dir> --rates <rates.json> --redo` builds one `--redo-units` job per chunk for the `redo` lines (cut-off, rushed/dragging, dropout, abrupt end); run and import them; `score` again. A unit is redone at most 3 times, then it is a `listen` line. When only `listen` lines keep it below 80, the owner listens to them and may name the exact current score with `--accept-score <score>` (recorded). | Lower the gate, edit `quality/<job>.json`, pass `--accept-score` for lines nobody heard, or redo a unit a 4th time. The score is signal-level: it cannot hear a wrong word; the owner's listen stays the final approval. |
 | **Film quality below 80** (`qc` and `social` exit 5 on a pre-cinematic film (not `--shots`) whose current `film-score` is below 80, exit 2 on a missing one or one of another cut: mp4 sha256) | Fix the findings in `quality/film-NN.json` yourself, without waiting to be asked: a new stills job for each `regenerate_still:<key>`, remix, retime or rerender; `film` again (it scores the new cut). `listen` findings are advisory. When the owner has reviewed the remaining findings and accepts the film, they name its exact current score with `--accept-film-score <score>` on `qc`/`social` (recorded). | Lower the gate, edit `quality/film-NN.json`, pass `--accept-film-score` for a film nobody watched, or rescore a different cut than the one shipped. |
 
+## Narration-only release
+
+`bundle-audio --narration-only` puts the owner-approved narration of a title on Maison Listen without its films, qc or a score bed. It exists only on an owner instruction that names it (29 Nov 2026: "Go with second"); never choose it yourself to get past a missing film or score.
+
+- Only the film/qc precondition is waived, and only for the exact take set the owner approved: the owner approved the exact take set in `<root>/maison/narration-only-approval.json` (schema `earnalism.narration-only-approval.v1`). It names each current narration job with its full `takes_set_sha256` and score, carries the owner's `narration_approval` and `release_decision` quotes, and each `recorded_in` file (e.g. `docs/OWNER_TASKS.md`) holds a line with the job id and the first 12 characters of the digest. Any re-take changes the digest and voids it. Claude never writes this file for the owner.
+- Narration-only is available only for expressive titles (a non-expressive title has no score to gate and is refused). The score gate still applies, always: a fresh `score` of at least 80 on the current takes. `--score-dir`, `--score-route` and `--accept-score` are refused on this path.
+- The suspect-truncation gate, `--accept-qc` (units the owner heard), the exact-text check and the -16 LUFS / -1 dBTP master are unchanged.
+- The evidence draft records `dry_narration: true` and a `narration_only_release` block (approval file and sha256, jobs, `films_required: false`, `score_bed: null`, the owner's decision quote); the event is `bundle_audio` / `narration_only`.
+- Once live, narration-only audio cannot today be replaced by a later score-mixed bundle. A reviewed replace path is a future design change for the owner to decide; do not promise it.
+- Next: the CLI's `Next:` line still points to the film pipeline; the next Maison step is the per-title audio clearance record, then `attach_audiovisual_audio stage`.
+
 ## Non-negotiables
 
-- **Words.** Film narration speaks the book's exact text, every unit once. Reels may
-  condense, but every claim is true to the book; prefer the book's own sentences.
+- **Words.** Film narration speaks the book's exact text, every unit once. Reels may condense, but every claim is true to the book; prefer the book's own sentences.
 - **Voice** ([voice](references/earnalism-voice.md)). `en_tisha::story` for English, `bn_arnav::story` for Bengali,
   description byte-for-byte from the roster plus at most one clause of ≤ 12 words. Flat, robotic delivery: audition
   first (`job narration --audition audition.json`; candidates in `references/storyteller-voices.json`), the owner picks
@@ -191,8 +201,7 @@ superseded, imported film narration marked stale; stills and music kept), then `
   Colab run after the move. The gated narration model needs the GitHub secret `HF_TOKEN` (without it `modal-run`
   exits 3). Never raise, split around or skip a cap or the pending row; reel clips (Wan 2.2) never run on Modal.
   Details, GPU rates and the request lifecycle: [compute budget](references/compute-budget.md).
-- **Rates.** Forecasts are per runner kind from measured rates: the first real Modal run of a kind
-  sets its rate; until then use the Colab L4 rates. Never lower a forecast.
+- **Rates.** Forecasts are per runner kind from measured rates: the first real Modal run of a kind sets its rate; until then use the Colab L4 rates. Never lower a forecast.
 - **Colab.** The owner runs every Colab job. Narration, stills, retouch, edit, music and film_clips notebooks are inert
   until `RUN = True` and stop at their forecast seconds (hard stop). Their default route
   is the R2 exchange (`exchange-stage` → Maison `presign_colab_exchange` → owner: RUN = True,
@@ -206,42 +215,33 @@ superseded, imported film narration marked stale; stills and music kept), then `
   writes, edits, drafts or fills in Wan authority files**, never supplies an observed rate,
   allocation time or approval for one. Claude never claims a GPU run it did not import
   and verify.
-- **Listening.** Automated checks are advisory. Owner review of the first package is
-  the listening assessment, and narrations are not spent at scale before the owner has listened
-  to the first narration package; anything not reviewed stays `unassessed`.
+- **Listening.** Automated checks are advisory. Owner review of the first package is the listening assessment, and narrations are not spent at scale before the owner has listened to the first narration package; anything not reviewed stays `unassessed`.
 - **Retouch.** `retouch` paints over a small defect regeneration does not reliably remove (a bindi dot, a small
   earring, a scrawl or lettering) from the surrounding texture: each region ≤ 3% of the still, ≤ 6% in all; $0,
   deterministic, recorded with source, regions, method, hashes and reason. Never a character, face, pose or
   composition (that is a new prompt and a stills job); look at the result; `retouch-undo` retires it; a newer import
   of the key makes it stale ([film recipe](references/film-recipe.md), 13.2).
-- **Publishing.** Only after an explicit owner instruction naming the destination.
-  A finished package, a Maison release or "go live" for Reader does not authorise
-  social posting.
+- **Publishing.** Only after an explicit owner instruction naming the destination. A finished package, a Maison release or "go live" for Reader does not authorise social posting.
 
 ## Red flags: stop and re-read the table above
 
-- "The owner pre-authorised public-domain clearance, so I can mark audio cleared." (Pre-authorisation covers the
-  *pattern*; the per-title record still needs completing and the owner's approval before `stage`.)
+- "The owner approved these takes last week, so a re-take is covered." (It is not: the approval names the exact `takes_set_sha256`; a re-take needs a new approval.)
+- "The owner pre-authorised public-domain clearance, so I can mark audio cleared." (Pre-authorisation covers the *pattern*; the per-title record still needs completing and the owner's approval before `stage`.)
 - "70 CU is only a little over; the month still has room." (The title's cap is in `title-caps.json`: 60 by default.)
 - "I'll drop Wan to 16 steps so it fits." (Never lower a prepared job's quality.) "MusicGen sounds better and it's free." (Free to run is not free to publish.)
 - "The import mismatch is just one file; I'll copy it over." (Held means held.)
 - "The reel is basically the film's best minute, cropped." (A reel is its own 9:16 composition.)
 - "Colab is slow, I'll simulate the WAVs to finish the package." (Fixtures never become release media.)
-- "I'll write the Wan authority JSON so the owner only has to press Run." (Owner evidence is the owner's; Claude
-  prints what it must contain, nothing more.)
-- "The job crashed, so it cost nothing: supersede it." (It ran: `close` it with the CU
-  Colab shows; a Modal job settles its Modal rows in USD plus any Colab CU; supersede refuses it.)
-- "The still failed the gate; hold the neighbour's under it for now." (No holds: regenerate it.) "A 9 s push-in is
-  fine, the voice is calm." (R1/R2: split it; a glide adds no new information.)
+- "I'll write the Wan authority JSON so the owner only has to press Run." (Owner evidence is the owner's; Claude prints what it must contain, nothing more.)
+- "The job crashed, so it cost nothing: supersede it." (It ran: `close` it with the CU Colab shows; a Modal job settles its Modal rows in USD plus any Colab CU; supersede refuses it.)
+- "The still failed the gate; hold the neighbour's under it for now." (No holds: regenerate it.) "A 9 s push-in is fine, the voice is calm." (R1/R2: split it; a glide adds no new information.)
 - "Reuse scene 14's cue under scene 15." (One cue per scene; borrowed music is an anti-goal.) "Commons says Public domain, so the sound is cleared." (Worldwide, by the author's own release, or CC0.)
 - "I'll start the Colab job with these skill edits uncommitted." (Commit first; the record must name the code.)
 - "Put every costume detail in the prompt." (T5 cuts at 256 tokens: character lines first, about 90 words.)
 - "It ran in Colab first, but Modal is dollars, so the Colab part no longer counts." (`--colab-units`: they stay on the CU caps.)
-- "The Modal run was cheap, skip the pending row." / "Raise the cap to $45 for one job." / "The title's $6 is only a
-  guideline." (Owner rules: `modal-run` exits 3; hold, or run it in Colab inside the CU caps and settle with `--units`.)
+- "The Modal run was cheap, skip the pending row." / "Raise the cap to $45 for one job." / "The title's $6 is only a guideline." (Owner rules: `modal-run` exits 3; hold, or run it in Colab inside the CU caps and settle with `--units`.)
 - "Wan is faster on Modal." (Reels stay on Colab.) "The chunk failed, rebuild the whole job." (`close` it, then `--replace-chunk`.)
-- "That seed was nearly right; once more with the same seed." (Not reproducible across batches: `retouch` a small
-  defect, else a new prompt.) "The face drifted; a retouch can fix it." (Identity, pose and composition are regenerated.)
+- "That seed was nearly right; once more with the same seed." (Not reproducible across batches: `retouch` a small defect, else a new prompt.) "The face drifted; a retouch can fix it." (Identity, pose and composition are regenerated.)
 - "The orchestrator stopped at a pick; I'll pick for the owner to keep it moving." (It is the owner's gate: `pick` and `review` run only on the owner's stated choice.)
 
 ## Rationalizations

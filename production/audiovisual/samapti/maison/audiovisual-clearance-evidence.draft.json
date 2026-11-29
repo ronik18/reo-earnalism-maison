@@ -1,0 +1,92 @@
+{
+  "audio_sha256": [
+    "94db772d9675b75375d39d382a7f0998f6e4fe4b2d6ca96a93209d8090b98349"
+  ],
+  "cover_provenance": null,
+  "dry_narration": true,
+  "edition_id": "2be3bc99-f143-4aa4-b080-ade26f7e381a",
+  "edition_slug": "samapti",
+  "formats": [
+    "reader",
+    "audio"
+  ],
+  "generators": [
+    {
+      "job_ids": [
+        "narration-4d5c214c-c1of2",
+        "narration-4d5c214c-c2of2",
+        "narration-4d5c214c-c1of2-u1",
+        "narration-4d5c214c-c1of2-u1",
+        "narration-4d5c214c-c1of2-u1",
+        "narration-4d5c214c-c1of2-u1",
+        "narration-4d5c214c-c1of2-u1",
+        "narration-4d5c214c-c1of2-u1",
+        "narration-4d5c214c-c1of2-u1",
+        "narration-4d5c214c-c1of2-u1",
+        "narration-4d5c214c-c1of2-u1",
+        "narration-4d5c214c-c1of2-u1",
+        "narration-4d5c214c-c1of2-u1",
+        "narration-4d5c214c-c1of2-u1",
+        "narration-4d5c214c-c1of2-u1",
+        "narration-4d5c214c-c1of2-u1",
+        "narration-4d5c214c-c2of2-u1",
+        "narration-4d5c214c-c2of2-u1",
+        "narration-4d5c214c-c2of2-u1",
+        "narration-4d5c214c-c2of2-u1",
+        "narration-4d5c214c-c2of2-u1",
+        "narration-4d5c214c-c2of2-u1",
+        "narration-4d5c214c-c2of2-u1",
+        "narration-4d5c214c-c2of2-u1",
+        "narration-4d5c214c-c2of2-u1",
+        "narration-4d5c214c-c2of2-u1",
+        "narration-4d5c214c-c2of2-u1",
+        "narration-4d5c214c-c2of2-u1",
+        "narration-4d5c214c-c2of2-u1",
+        "narration-4d5c214c-c2of2-u1",
+        "narration-4d5c214c-c2of2-u1",
+        "narration-4d5c214c-c2of2-u1"
+      ],
+      "licence": "Apache-2.0",
+      "model": "ai4bharat/indic-parler-tts",
+      "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca",
+      "voice": "bn_arnav::story"
+    }
+  ],
+  "music": null,
+  "narration_only_release": {
+    "approval_file": "maison/narration-only-approval.json",
+    "approval_sha256": "115bd94474a99cc0753ce75c1503bd0c0260c42332bd2aabab06d3ea2459b959",
+    "decision": "Go with second",
+    "films_required": false,
+    "jobs": [
+      {
+        "job_id": "narration-4d5c214c",
+        "score": 93.2,
+        "takes_set_sha256": "5d79848f87395cb57c6be20e0b174049d5eebbb34558397ec1ad8ed975c0524d"
+      }
+    ],
+    "score_bed": null
+  },
+  "owner_approval": null,
+  "owner_approval_required": {
+    "at": "<ISO 8601 time>",
+    "by": "<who approved>"
+  },
+  "owner_must_complete": [
+    "territories",
+    "term_per_territory",
+    "text_source_licence",
+    "cover_provenance",
+    "status",
+    "owner_approval"
+  ],
+  "schema": "earnalism.audiovisual-clearance-evidence.v1",
+  "source_content_sha256": "56ae47a79cdaa005540dea9b48f4c346cb85286183b9be2e2db139a29050ccd1",
+  "source_revision_id": "4fc616f0-bcb1-4fbb-b05d-904b33df49de",
+  "status": "DRAFT_NOT_APPROVED: complete territories, term per territory, text-source licence and cover provenance, then obtain the owner's approval; this CLI never marks clearance",
+  "term_per_territory": {},
+  "territories": [],
+  "territories_note": "must equal the active whitelist (contracts/publication-policy.json / MAISON_PUBLICATION_TERRITORIES)",
+  "text_source_licence": null,
+  "timing_json_sha256": "72a9b54335007be1d86422d1947d463303c8e93a8756c0d0a60bd3475b213519"
+}

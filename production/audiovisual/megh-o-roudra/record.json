@@ -27505,6 +27505,31 @@
       },
       "path": "narration/narration-d0eb4dd7-c3of3/f01s072-008.wav",
       "sha256": "a059efae483ffd506bc70778983708800f98a8770b4d8e24e024b14d231ec962"
+    },
+    {
+      "bytes": 1628,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "0c242d3973baf011c1ea3965b6e2b7f6f3fba7551a2af26554803ca18dd9d36a"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/megh-o-roudra/maison/bundle"
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "1794756fe63998d77d3ce0d5e272aea0fefcdce071e94535b7e390e7ccaf5271"
+    },
+    {
+      "bytes": 2094,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "0c242d3973baf011c1ea3965b6e2b7f6f3fba7551a2af26554803ca18dd9d36a"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/megh-o-roudra/maison/bundle",
+        "narration_only": true
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "55f1d52a4ef5394952beae345df42b18ad292c700ef2dfb83b31e4db44b738e1"
     }
   ],
   "created_at": "2026-11-26T03:54:11.329120+00:00",
@@ -29120,6 +29145,49 @@
       },
       "result": "scored",
       "stage": "quality"
+    },
+    {
+      "at": "2026-11-29T19:41:20.676382+00:00",
+      "detail": {
+        "audio_sha256": [
+          "0c242d3973baf011c1ea3965b6e2b7f6f3fba7551a2af26554803ca18dd9d36a"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/megh-o-roudra/maison/bundle",
+        "qc_accepted": [],
+        "quality": {
+          "narration-d0eb4dd7": {
+            "accepted": false,
+            "score": 94.1,
+            "takes_set_sha256": "8a6325fcf7b4c5ff27b3a5fb14757c404639ac5e797d9e103b8bb9b49cbba351"
+          }
+        },
+        "suspect_truncated": [],
+        "timing_json_sha256": "83794c68de35e7ffb0f44286d9a872b477e2ce6653804b0a66c5b7e77559d046"
+      },
+      "result": "drafted",
+      "stage": "bundle_audio"
+    },
+    {
+      "at": "2026-11-29T19:41:20.764833+00:00",
+      "detail": {
+        "approval_sha256": "e4fd491856d311909c7f3c909cf4fb2593f226b333685b336d75ab1388135e3d",
+        "audio_sha256": [
+          "0c242d3973baf011c1ea3965b6e2b7f6f3fba7551a2af26554803ca18dd9d36a"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/megh-o-roudra/maison/bundle",
+        "jobs": [
+          {
+            "job_id": "narration-d0eb4dd7",
+            "score": 94.1,
+            "takes_set_sha256": "8a6325fcf7b4c5ff27b3a5fb14757c404639ac5e797d9e103b8bb9b49cbba351"
+          }
+        ],
+        "qc_accepted": [],
+        "suspect_truncated": [],
+        "timing_json_sha256": "83794c68de35e7ffb0f44286d9a872b477e2ce6653804b0a66c5b7e77559d046"
+      },
+      "result": "narration_only",
+      "stage": "bundle_audio"
     }
   ],
   "ledger": "../allowance-ledger.json",

@@ -9775,6 +9775,31 @@
       },
       "path": "narration/narration-90d5e987-u1/f01s027-004.wav",
       "sha256": "dbac6c5c7fa64e1a18b033aa9f6391937adc2725da89f8ccdbea02c253f44e52"
+    },
+    {
+      "bytes": 1644,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "031b727281a14ca77008d7b86c668d6f19f78084642bdf3b42daab96027f2e58"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/maison/bundle"
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "2c5d48c0c3a16b089043c604bd109bbc395de6d27f2d40812c2ac3e6bf193d79"
+    },
+    {
+      "bytes": 2110,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "031b727281a14ca77008d7b86c668d6f19f78084642bdf3b42daab96027f2e58"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/maison/bundle",
+        "narration_only": true
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "6162a4a36dd59b767a4b0ded8477b28364b43e299ae3b8888a8342610b656cdf"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -10520,6 +10545,49 @@
       },
       "result": "scored",
       "stage": "quality"
+    },
+    {
+      "at": "2026-11-29T19:28:14.965736+00:00",
+      "detail": {
+        "audio_sha256": [
+          "031b727281a14ca77008d7b86c668d6f19f78084642bdf3b42daab96027f2e58"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/maison/bundle",
+        "qc_accepted": [],
+        "quality": {
+          "narration-90d5e987": {
+            "accepted": false,
+            "score": 97.9,
+            "takes_set_sha256": "9a4960843607933425eb1ce307ff1602f70e89ae42e76bf075bad3e60116db4a"
+          }
+        },
+        "suspect_truncated": [],
+        "timing_json_sha256": "9553d0df3794cacc3d49cc604a9dea58d3660199c88c7dc137d29600e1811fc5"
+      },
+      "result": "drafted",
+      "stage": "bundle_audio"
+    },
+    {
+      "at": "2026-11-29T19:28:14.988994+00:00",
+      "detail": {
+        "approval_sha256": "c731b205cb482a50b9f11addd3c98301c8f719ad1fa32fe67af7041b9d6f6979",
+        "audio_sha256": [
+          "031b727281a14ca77008d7b86c668d6f19f78084642bdf3b42daab96027f2e58"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/maison/bundle",
+        "jobs": [
+          {
+            "job_id": "narration-90d5e987",
+            "score": 97.9,
+            "takes_set_sha256": "9a4960843607933425eb1ce307ff1602f70e89ae42e76bf075bad3e60116db4a"
+          }
+        ],
+        "qc_accepted": [],
+        "suspect_truncated": [],
+        "timing_json_sha256": "9553d0df3794cacc3d49cc604a9dea58d3660199c88c7dc137d29600e1811fc5"
+      },
+      "result": "narration_only",
+      "stage": "bundle_audio"
     }
   ],
   "ledger": "../allowance-ledger.json",
