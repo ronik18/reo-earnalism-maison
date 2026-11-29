@@ -47,9 +47,9 @@ class FakeTransport:
         return providers.Response(hit["status"], copy.deepcopy(hit["body"]))
 
 
-def run(check_id, routes, env=None, **ctx_extra):
-    fake = FakeTransport(routes)
-    ctx = {"offline": False, "baseline": copy.deepcopy(BASELINE), "trigger": "manual", "deploy_id": None,
+def run(check_id, routes, env=None, baseline=None, transport=None, **ctx_extra):
+    fake = transport or FakeTransport(routes)
+    ctx = {"offline": False, "baseline": baseline or copy.deepcopy(BASELINE), "trigger": "manual", "deploy_id": None,
            "commit": None, "client": providers.ProviderClient(http=fake, gh=fake), **ctx_extra}
     with mock.patch.dict(os.environ, env if env is not None else ENV, clear=True), \
             mock.patch("shutil.which", return_value="/usr/bin/gh"):
@@ -90,6 +90,9 @@ class ProviderClientTests(unittest.TestCase):
             ("api.cloudflare.com", "/client/v4/accounts/abc/r2/buckets"),
             ("api.github.com", f"{REPO}/actions/secrets"),
             ("api.github.com", f"{REPO}/dependabot/alerts?state=open"),
+            ("api.github.com", f"{REPO}/branches/.."),  # fix round 1: no "." or ".." segment
+            ("api.github.com", f"{REPO}/branches/./protection"),
+            ("api.github.com", "/repos/../reo-earnalism-maison/branches/main"),
             ("example.com", "/"),
             ("theearnalism.com", "/api/v1/auth/login"),
         )
@@ -121,7 +124,7 @@ class CredentialTests(unittest.TestCase):
         cases = {"render.deploy": ["MONITOR_RENDER_API_KEY"], "neon.roles": ["MONITOR_NEON_API_KEY",
                  "MONITOR_PROBE_SECRET"], "neon.endpoints": ["MONITOR_NEON_API_KEY"],
                  "cf.zone": ["MONITOR_CLOUDFLARE_TOKEN"], "cost.r2_ops": ["MONITOR_CLOUDFLARE_TOKEN"],
-                 "pay.razorpay": ["MONITOR_PROBE_SECRET"], "pay.paddle": ["MONITOR_PADDLE_API_KEY"]}
+                 "pay.razorpay": ["MONITOR_PROBE_SECRET"], "pay.paddle": ["MONITOR_PROBE_SECRET"]}
         for check_id, names in cases.items():
             out, fake = run(check_id, {}, env={})
             self.assertEqual(out["status"], "not_run", check_id)
@@ -179,6 +182,45 @@ class RenderTests(unittest.TestCase):
         body(routes, "api.render.com /v1/services")[1]["service"]["suspended"] = "suspended"
         out, _ = run("render.deploy", routes)
         self.assertIn("suspended services: srv-fakelegacy000000000", out["summary"])
+
+    def test_render_listing_follows_cursor(self):
+        # Fix round 1: a suspended service on page 2 of the workspace listing is found.
+        routes = load("render")
+
+        class Paged(FakeTransport):
+            def __call__(self, host, path, query, headers):
+                if path != "/v1/services":
+                    return super().__call__(host, path, query, headers)
+                self.calls.append((host, path, query, headers))
+                if "cursor" not in query:
+                    page = [{"service": {"id": f"srv-fake{i:04d}", "suspended": "not_suspended"}, "cursor": f"c{i}"}
+                            for i in range(100)]
+                else:
+                    page = [{"service": {"id": "srv-fakepage2", "suspended": "suspended"}, "cursor": "c100"}]
+                return providers.Response(200, page)
+
+        paged = Paged(routes)
+        out, _ = run("render.deploy", routes, transport=paged)
+        self.assertEqual(out["status"], "fail")
+        self.assertIn("suspended services: srv-fakepage2", out["summary"])
+        self.assertEqual(out["evidence"]["services_listed"], 101)
+        listing = [c[2] for c in paged.calls if c[1] == "/v1/services"]
+        self.assertEqual(listing, [{"limit": 100}, {"limit": 100, "cursor": "c99"}])
+
+    def test_render_listing_is_bounded(self):
+        routes = load("render")
+
+        class Endless(FakeTransport):
+            def __call__(self, host, path, query, headers):
+                if path != "/v1/services":
+                    return super().__call__(host, path, query, headers)
+                self.calls.append((host, path, query, headers))
+                return providers.Response(200, [{"service": {"id": "srv-x"}, "cursor": "again"}] * 100)
+
+        endless = Endless(routes)
+        out, _ = run("render.deploy", routes, transport=endless)
+        self.assertEqual(out["status"], "error")
+        self.assertEqual(sum(1 for c in endless.calls if c[1] == "/v1/services"), 10)
 
     def test_render_latest_deploy_not_live_fails(self):
         routes = load("render")
@@ -283,36 +325,111 @@ class CloudflareTests(unittest.TestCase):
         graphql = [c for c in fake.calls if c[1] == "/client/v4/graphql"][0]
         self.assertEqual(json.loads(graphql[2]["variables"])["start"], "2026-11-01T00:00:00Z")
 
+    def test_r2_ops_unexpected_shapes_are_error(self):
+        # Fix round 1: null data, no account, or no operations field must never read as 0 usage.
+        key = "api.cloudflare.com /client/v4/graphql"
+        shapes = {"null data": {"errors": None, "data": None},
+                  "no account": {"errors": None, "data": {"viewer": {"accounts": []}}},
+                  "no groups field": {"errors": None, "data": {"viewer": {"accounts": [{}]}}}}
+        for name, shape in shapes.items():
+            routes = load("cloudflare")
+            routes[key] = {"status": 200, "body": shape}
+            out, _ = run("cost.r2_ops", routes)
+            self.assertEqual(out["status"], "error", name)
+
+    def test_cloudflare_missing_success_field_is_error(self):
+        routes = load("cloudflare")
+        zone = "0123456789abcdef0123456789abcdef"
+        del body(routes, f"api.cloudflare.com /client/v4/zones/{zone}/settings/ssl")["success"]
+        self.assertEqual(run("cf.zone", routes)[0]["status"], "error")
+
     def test_r2_ops_under_threshold_passes(self):
         out, _ = run("cost.r2_ops", load("cloudflare"))
         self.assertEqual(out["status"], "pass", out)
         self.assertEqual(out["evidence"]["fraction"], 0.15)
 
 
+def paddle_on():
+    base = copy.deepcopy(BASELINE)
+    base["summary_expected"]["paddle"]["enabled"] = True
+    return base
+
+
+def paddle_routes(enabled):
+    routes = load("paddle", "summary")
+    body(routes, "theearnalism.com /api/v1/health/security")["paddle"]["enabled"] = enabled
+    return routes
+
+
+class PaddleStateTests(unittest.TestCase):
+    """Root ruling (E3 fix round 1): while the baseline says Paddle is off, pay.paddle measures the app state."""
+
+    def test_paddle_disabled_as_expected_passes_without_paddle_key(self):
+        env = {"MONITOR_PROBE_SECRET": "probe_fake"}
+        out, fake = run("pay.paddle", load("summary"), env=env)
+        self.assertEqual(out["status"], "pass", out)
+        self.assertEqual(out["summary"], "Paddle disabled as expected")
+        self.assertEqual([c[0] for c in fake.calls], ["theearnalism.com"])
+
+    def test_paddle_enabled_while_baseline_off_fails(self):
+        out, fake = run("pay.paddle", paddle_routes(True))
+        self.assertEqual(out["status"], "fail")
+        self.assertEqual(out["severity"], "high")
+        self.assertIn("enabled in the app while the baseline says it is off", out["summary"])
+        self.assertNotIn("sandbox-api.paddle.com", [c[0] for c in fake.calls])
+
+    def test_paddle_missing_from_summary_fails(self):
+        routes = load("summary")
+        del body(routes, "theearnalism.com /api/v1/health/security")["paddle"]
+        self.assertEqual(run("pay.paddle", routes)[0]["status"], "fail")
+
+    def test_paddle_missing_probe_secret_is_not_run(self):
+        out, fake = run("pay.paddle", load("summary"), env={"MONITOR_PADDLE_API_KEY": "pdl_sdbx_apikey_fake"})
+        self.assertEqual(out["status"], "not_run")
+        self.assertEqual(out["evidence"]["missing"], ["MONITOR_PROBE_SECRET"])
+        self.assertEqual(fake.calls, [])
+
+    def test_paddle_on_without_api_key_is_not_run(self):
+        out, fake = run("pay.paddle", paddle_routes(True), env={"MONITOR_PROBE_SECRET": "probe_fake"},
+                        baseline=paddle_on())
+        self.assertEqual(out["status"], "not_run")
+        self.assertEqual(out["evidence"]["missing"], ["MONITOR_PADDLE_API_KEY"])
+        self.assertIn("api.paddle.com", out["summary"])
+        self.assertEqual([c[0] for c in fake.calls], ["theearnalism.com"])
+
+    def test_paddle_on_but_app_disabled_fails(self):
+        out, _ = run("pay.paddle", paddle_routes(False), baseline=paddle_on())
+        self.assertEqual(out["status"], "fail")
+        self.assertIn("disabled in the app while the baseline says it is on", out["summary"])
+
+
 class PaymentTests(unittest.TestCase):
     def test_paddle_pass_never_keeps_endpoint_secret(self):
-        out, fake = run("pay.paddle", load("paddle"))
+        out, fake = run("pay.paddle", paddle_routes(True), baseline=paddle_on())
         self.assertEqual(out["status"], "pass", out)
-        self.assertEqual(fake.calls[0][0], "sandbox-api.paddle.com")
+        self.assertEqual([c[0] for c in fake.calls], ["theearnalism.com", "sandbox-api.paddle.com"])
         self.assertNotIn("FIXTURE-PLACEHOLDER", json.dumps(out))
 
     def test_paddle_webhook_destination_mismatch_fails(self):
-        routes = load("paddle")
+        routes = paddle_routes(True)
         body(routes, "sandbox-api.paddle.com /notification-settings")["data"][0]["destination"] = \
             "https://attacker.example/hook"
-        out, _ = run("pay.paddle", routes)
+        out, _ = run("pay.paddle", routes, baseline=paddle_on())
         self.assertEqual(out["status"], "fail")
         self.assertIn("0 active notification destinations", out["summary"])
         self.assertIn("other active notification destinations: https://attacker.example/hook", out["summary"])
 
     def test_paddle_unexpected_event_and_live_key_fail(self):
-        routes = load("paddle")
+        routes = paddle_routes(True)
         body(routes, "sandbox-api.paddle.com /notification-settings")["data"][0]["subscribed_events"].append(
             {"name": "customer.created"})
-        self.assertIn("unexpected events: customer.created", run("pay.paddle", routes)[0]["summary"])
-        out, fake = run("pay.paddle", load("paddle"), env={**ENV, "MONITOR_PADDLE_API_KEY": "pdl_live_apikey_fake"})
+        self.assertIn("unexpected events: customer.created",
+                      run("pay.paddle", routes, baseline=paddle_on())[0]["summary"])
+        out, fake = run("pay.paddle", paddle_routes(True), baseline=paddle_on(),
+                        env={**ENV, "MONITOR_PADDLE_API_KEY": "pdl_live_apikey_fake"})
         self.assertEqual(out["status"], "fail")
-        self.assertEqual(fake.calls, [])
+        self.assertNotIn("sandbox-api.paddle.com", [c[0] for c in fake.calls])
+        self.assertNotIn("api.paddle.com", [c[0] for c in fake.calls])
 
     def test_razorpay_mode_from_summary(self):
         out, _ = run("pay.razorpay", load("summary"))

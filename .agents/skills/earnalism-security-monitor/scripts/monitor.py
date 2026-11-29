@@ -72,8 +72,9 @@ REGISTRY = (
     Check("cf.zone", "cloudflare", "high", ("api.cloudflare.com",), ("MONITOR_CLOUDFLARE_TOKEN",), task="E3"),
     Check("cost.r2_ops", "cost", "medium", ("api.cloudflare.com",), ("MONITOR_CLOUDFLARE_TOKEN",), task="E3"),
     Check("pay.razorpay", "payments", "high", (SITE,), PROBE, task="E3"),
-    Check("pay.paddle", "payments", "high", ("api.paddle.com", "sandbox-api.paddle.com"),
-          ("MONITOR_PADDLE_API_KEY",), task="E3"),
+    # pay.paddle reads paddle.enabled from the app summary; MONITOR_PADDLE_API_KEY is needed only when the
+    # baseline turns Paddle on (Root ruling, E3 fix round 1), and its absence is then not_run.
+    Check("pay.paddle", "payments", "high", (SITE, "api.paddle.com", "sandbox-api.paddle.com"), PROBE, task="E3"),
     Check("gh.ci", "github", "medium", ("api.github.com",), tools=("gh",), task="E3"),
     Check("gh.alerts", "github", "high", ("api.github.com",), tools=("gh",), task="E3"),
     Check("gh.branch", "github", "low", ("api.github.com",), tools=("gh",), task="E3"),

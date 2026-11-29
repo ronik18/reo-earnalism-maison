@@ -23,7 +23,7 @@ TIMEOUT = 8
 MAX_BYTES = 1 << 20
 USER_AGENT = "earnalism-security-monitor/1 (read-only)"
 
-_ID = r"[A-Za-z0-9_.-]+"
+_ID = r"[A-Za-z0-9_-][A-Za-z0-9_.-]*"  # no "." or ".." segment
 _REPO = rf"/repos/{_ID}/{_ID}"
 # Fixed path allowlist per host (re.fullmatch on the path; the query string is separate).
 ALLOWED = {
@@ -231,6 +231,26 @@ def _auto_deploy_on(service):
     return service.get("autoDeploy") != "no"
 
 
+RENDER_PAGE, RENDER_MAX_PAGES = 100, 10
+
+
+def _render_services(client, host, auth):
+    """Every service in the workspace, following the cursor (bounded; more pages is an error, not a pass)."""
+    listed, cursor = [], None
+    for _ in range(RENDER_MAX_PAGES):
+        query = {"limit": RENDER_PAGE, **({"cursor": cursor} if cursor else {})}
+        page = _ok(client.get(host, "/v1/services", query, auth), "Render services")
+        if not isinstance(page, list):
+            raise _Error("Render services listing is not a list")
+        listed += page
+        if len(page) < RENDER_PAGE:
+            return listed
+        cursor = page[-1].get("cursor")
+        if not cursor:
+            raise _Error("Render services page is full but carries no cursor")
+    raise _Error(f"Render services listing exceeds {RENDER_MAX_PAGES} pages of {RENDER_PAGE}")
+
+
 def _expected_commit(ctx, base):
     if ctx.get("commit"):
         return ctx["commit"], "stated deploy commit"
@@ -258,7 +278,7 @@ def render_deploy(check, ctx):
     sid, auth, host = expected["service_id"], _bearer("MONITOR_RENDER_API_KEY"), "api.render.com"
     service = _ok(client.get(host, f"/v1/services/{sid}", headers=auth), "Render service")
     deploys = _ok(client.get(host, f"/v1/services/{sid}/deploys", {"limit": 1}, auth), "Render deploys")
-    listed = _ok(client.get(host, "/v1/services", {"limit": 100}, auth), "Render services")
+    listed = _render_services(client, host, auth)
     latest = (deploys[0].get("deploy", deploys[0]) if deploys else {})
     commit = (latest.get("commit") or {}).get("id")
     want, source = _expected_commit(ctx, base)
@@ -396,7 +416,7 @@ def _cf(ctx, path, what, query=None, missing_ok=False):
     if missing_ok and resp.status == 404:
         return None
     body = _ok(resp, what)
-    if not body.get("success", True):
+    if not isinstance(body, dict) or body.get("success") is not True:
         raise _Error(f"{what}: Cloudflare reported failure",
                      codes=[e.get("code") for e in body.get("errors") or []])
     return body.get("result")
@@ -474,8 +494,15 @@ def cost_r2_ops(check, ctx):
     body = _ok(resp, "Cloudflare analytics")
     if body.get("errors"):
         raise _Error("Cloudflare analytics returned errors", count=len(body["errors"]))
-    accounts = ((body.get("data") or {}).get("viewer") or {}).get("accounts") or []
-    groups = accounts[0].get("r2OperationsAdaptiveGroups") or [] if accounts else []
+    # Fail closed: a null data block, no matching account or no operations field is an error, never 0 usage.
+    data = body.get("data")
+    viewer = data.get("viewer") if isinstance(data, dict) else None
+    accounts = viewer.get("accounts") if isinstance(viewer, dict) else None
+    if not isinstance(accounts, list) or not accounts or not isinstance(accounts[0], dict):
+        raise _Error("Cloudflare analytics returned no account data for the zone's account")
+    groups = accounts[0].get("r2OperationsAdaptiveGroups")
+    if not isinstance(groups, list):
+        raise _Error("Cloudflare analytics returned no r2OperationsAdaptiveGroups")
     used = sum(int((g.get("sum") or {}).get("requests") or 0) for g in groups)
     free, warn = limits["r2_class_b_free_monthly"], limits["r2_class_b_warn_fraction"]
     fraction = round(used / free, 4)
@@ -510,8 +537,31 @@ def pay_razorpay(check, ctx):
 
 @_guarded
 def pay_paddle(check, ctx):
+    """Root ruling (E3 fix 1): while the baseline says Paddle is off, measure "disabled as expected" from
+    the app summary; only a baseline that turns Paddle on brings in the Paddle API key and its checks."""
     expected = ctx["baseline"]["payments"]["paddle"]
+    want = ctx["baseline"]["summary_expected"]["paddle"]
     env = expected["environment"]
+    app = _summary(ctx).get("paddle")
+    if not isinstance(app, dict) or not isinstance(app.get("enabled"), bool):
+        return _result(check, "fail", "app summary does not report paddle.enabled", {"summary_paddle": app})
+    state = {"summary_enabled": app["enabled"], "summary_environment": app.get("environment"),
+             "baseline_enabled": want["enabled"], "expected_environment": env}
+    problems = []
+    if app.get("environment") != env:
+        problems.append(f"app Paddle environment is {app.get('environment')}, expected {env}")
+    if not want["enabled"]:
+        if app["enabled"]:
+            problems.insert(0, "Paddle is enabled in the app while the baseline says it is off")
+        return _verdict(check, problems, "Paddle disabled as expected", state)
+    if not app["enabled"]:
+        problems.insert(0, "Paddle is disabled in the app while the baseline says it is on")
+    if not os.environ.get("MONITOR_PADDLE_API_KEY"):
+        if problems:
+            return _result(check, "fail", "; ".join(problems), {**state, "problems": problems})
+        return _result(check, "not_run", "credential missing: MONITOR_PADDLE_API_KEY for api.paddle.com, "
+                       "sandbox-api.paddle.com", {**state, "reason": "credential_missing",
+                                                  "missing": ["MONITOR_PADDLE_API_KEY"]})
     key = os.environ["MONITOR_PADDLE_API_KEY"]
     key_env = "live" if key.startswith("pdl_live_") else "sandbox" if key.startswith("pdl_sdbx_") else None
     if key_env is not None and key_env != env:
@@ -530,7 +580,6 @@ def pay_paddle(check, ctx):
     url, wanted = expected["notification_url"], sorted(expected["expected_events"])
     ours = [s for s in settings if s["destination"] == url and s["active"] is expected["notification_active"]]
     others = [s["destination"] for s in settings if s["active"] and s["destination"] != url]
-    problems = []
     if len(ours) != 1:
         problems.append(f"{len(ours)} active notification destinations at {url}, expected 1")
     if others:
@@ -541,7 +590,8 @@ def pay_paddle(check, ctx):
             problems.append(f"unexpected events: {', '.join(extra)}")
         if missing:
             problems.append(f"missing events: {', '.join(missing)}")
-    evidence = {"environment": env, "key_environment": key_env or "unprefixed", "notification_settings": settings}
+    evidence = {**state, "environment": env, "key_environment": key_env or "unprefixed",
+                "notification_settings": settings}
     return _verdict(check, problems, f"Paddle {env}: one active destination with the expected events", evidence)
 
 
