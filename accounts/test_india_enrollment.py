@@ -12,6 +12,8 @@ from . import guardian,services
 from .test_guardian_journey import GuardianJourneyTests,PASS
 from .test_google import GoogleOIDCAcceptanceTests,CALLBACK
 from .retention import cleanup_account_retention
+import unittest
+RETIRED = 'Retired 29 Nov 2026: owner instruction "Do not collect any child\'s data anywhere." The guardian/parent child-account route refuses everywhere; see accounts/test_no_child_data.py.'
 
 ADULT={'account_capacity':'adult','account_notice_version':'india-account-v1','account_terms_consent':True}
 PARENT={'parent_declared_adult':True,'guardian_permission':True,'account_notice_version':'india-account-v1','account_terms_consent':True}
@@ -20,6 +22,7 @@ POLICY={'enabled':True,'public_enabled':True,'lifetime':'until_withdrawn','recor
 POLICIES={'IN:account_processing:india-parent-v1:india-parent-electronic-v1':POLICY}
 
 
+@unittest.skip(RETIRED)
 @override_settings(LOCAL=True,INDIA_FIRST_LAUNCH_ENABLED=True,GUARDIAN_AUTHORIZATION_ENABLED=True,GUARDIAN_AUTHORIZATION_POLICIES=POLICIES,MAISON_ACCOUNT_MODES={"IN":"adult_only"})
 class IndiaEnrollmentTests(TestCase):
     setUp=GuardianJourneyTests.setUp

@@ -43,7 +43,7 @@ class AccountAcceptanceTests(TestCase):
         response=self.post('/api/v1/auth/login',{'email':' MEMBER@EXAMPLE.TEST ','password':PASS,'password_purpose_consent':True,'password_purpose_version':'password-account-v1'})
         self.assertEqual(response.status_code,200,response.content)
     def test_unverified_registration_queues_and_delivers_real_local_mail(self):
-        response=self.post('/api/v1/auth/register',{'email':'new@example.test','password':PASS,'display_name':'Local member','password_purpose_consent':True,'password_purpose_version':'password-account-v1'})
+        response=self.post('/api/v1/auth/register',{'email':'new@example.test','password':PASS,'display_name':'Local member','password_purpose_consent':True,'password_purpose_version':'password-account-v1','account_capacity':'adult','account_notice_version':'india-account-v1','account_terms_consent':True})
         self.assertEqual(response.status_code,202);validate_schema(response.json(),'Acknowledgement')
         user=User.objects.get(email='new@example.test');self.assertFalse(user.is_verified)
         self.assertEqual(self.post('/api/v1/auth/login',{'email':user.email,'password':PASS,'password_purpose_consent':True,'password_purpose_version':'password-account-v1'}).status_code,403)

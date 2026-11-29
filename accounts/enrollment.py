@@ -19,19 +19,20 @@ def enabled():
 
 
 def account_mode(territory):
-    """'open' asks no age question; anything unconfigured fails closed to 'adult_only'."""
-    return getattr(settings,'MAISON_ACCOUNT_MODES',{}).get(territory,'adult_only')
+    """Every territory is 'adult_only' (owner instruction, 29 Nov 2026); unknown fails closed."""
+    return 'adult_only'
 
 
 def adult_declaration(data,territory=None):
-    """Account notice consent everywhere; an 18+ declaration only in adult_only territories."""
-    if not enabled():return None
+    """Account notice consent and an 18+ declaration before any account is created.
+
+    Owner instruction, 29 Nov 2026: "Do not collect any child's data anywhere."
+    This applies in every territory and environment; no 'open' mode remains.
+    """
     if data.get('account_notice_version')!=ACCOUNT_NOTICE_VERSION or data.get('account_terms_consent') is not True:
         raise DomainError('account_permission_required','Agree to the service terms and account notice to continue.',422)
-    if account_mode(territory)=='open':
-        return {'account_capacity':'not_asked','account_notice_version':ACCOUNT_NOTICE_VERSION,'account_terms_consent':True}
     if data.get('account_capacity')!='adult':
-        raise DomainError('adult_declaration_required','Confirm that you are 18 or older to create an account here.',422)
+        raise DomainError('adult_declaration_required','Confirm that you are 18 or older to create an account. Earnalism accounts are for adults only.',422)
     return {'account_capacity':'adult','account_notice_version':ACCOUNT_NOTICE_VERSION,'account_terms_consent':True}
 
 
@@ -41,12 +42,9 @@ def record_adult(user,declaration,purpose):
 
 
 def parent_declaration(data):
-    if (not enabled() or data.get('parent_declared_adult') is not True
-        or data.get('guardian_permission') is not True
-        or data.get('account_notice_version')!=ACCOUNT_NOTICE_VERSION
-        or data.get('account_terms_consent') is not True):
-        raise DomainError('guardian_permission_required','Confirm that you are18 or older, are this reader’s parent or legal guardian, and permit the stated account purposes.',422)
-    return {'parent_declared_adult':True,'guardian_permission':True,'account_notice_version':ACCOUNT_NOTICE_VERSION,'account_terms_consent':True}
+    """Retired 29 Nov 2026: no parent/guardian route creates a child account anywhere."""
+    from .guardian import enabled as guardian_enabled
+    guardian_enabled()
 
 
 def become_independent_with_password(request,email,password,*,password_consent=None,account_capacity=None,account_notice_version=None,account_terms_consent=None):

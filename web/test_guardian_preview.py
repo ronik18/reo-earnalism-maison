@@ -20,24 +20,10 @@ class GuardianPreviewTests(SimpleTestCase):
             self.assertEqual(self.client.get(path, follow=True).status_code, 404)
 
     @override_settings(GUARDIAN_AUTHORIZATION_ENABLED=True)
-    def test_enabled_preview_is_english_information_only_with_existing_rights_destinations(self):
+    def test_preview_stays_retired_even_when_the_flag_is_set(self):
+        # Owner instruction, 29 Nov 2026: "Do not collect any child's data anywhere."
         for path in ('/en/guardian/', '/bn/guardian/'):
-            response = self.client.get(path, follow=True)
-            self.assertEqual(response.status_code, 200)
-            self.assertEqual(response['Content-Language'], 'en')
-            self.assertIn('no-store', response['Cache-Control'])
-            self.assertContains(response, 'Guardian permissions are not available yet.')
-            self.assertContains(response, 'No guardian request or permission is recorded here.')
-            self.assertContains(response, 'still under review')
-            self.assertContains(response, 'href="/en/privacy/"')
-            self.assertContains(response, 'href="/en/settings/"')
-            self.assertContains(response, 'href="/en/contact/"')
-            self.assertContains(response, 'Do not send a child')
-            self.assertContains(response, 'A contact message is not verified guardian permission.')
-            parser = InputElements()
-            parser.feed(response.content.decode())
-            self.assertEqual(parser.inputs, [])
-            self.assertNotContains(response, 'guardian-bootstrap')
+            self.assertEqual(self.client.get(path, follow=True).status_code, 404)
 
     @override_settings(GUARDIAN_AUTHORIZATION_ENABLED=True)
     def test_preview_rejects_submission_and_unknown_locale(self):

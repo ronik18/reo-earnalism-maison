@@ -44,7 +44,7 @@ class LegalNoticeTests(SimpleTestCase):
 
     def test_current_retention_and_provider_facts_replace_obsolete_pending_claims(self):
         response=legal.privacy(self.request('/en/privacy/'),'en')
-        for fact in ['20 November 2026','7 days after expiry or use','35-day window','90 days after an operator records actual resolution','latest 12 calendar-month snapshots','separate 7-day buffer','eligible after 180 days','Cloudflare','signed Stream video','Google sign-in','Singapore','Recorded legal/retention holds']:
+        for fact in ['29 November 2026','7 days after expiry or use','35-day window','90 days after an operator records actual resolution','latest 12 calendar-month snapshots','separate 7-day buffer','eligible after 180 days','Cloudflare','signed Stream video','Google sign-in','Singapore','Recorded legal/retention holds']:
             self.assertContains(response,fact)
         for obsolete in ['awaiting confirmation','retention schedule and applicable request periods','Provider processing and applicable transfer arrangements must be finalized']:
             self.assertNotContains(response,obsolete)
@@ -54,7 +54,7 @@ class LegalNoticeTests(SimpleTestCase):
 
     def test_legacy_locale_uses_current_english_notice(self):
         response=legal.privacy(self.request('/bn/privacy/'),'bn')
-        for fact in ['20 November 2026','35-day window','90 days','30 days','12 calendar-month snapshots','Google','Stream','Singapore','Recorded legal/retention holds','internationally']:
+        for fact in ['29 November 2026','35-day window','90 days','30 days','12 calendar-month snapshots','Google','Stream','Singapore','Recorded legal/retention holds','internationally']:
             self.assertContains(response,fact)
         self.assertContains(response,'lang="en" data-ui-locale="en"')
         self.assertNotContains(response,'awaiting confirmation')
@@ -64,19 +64,20 @@ class LegalNoticeTests(SimpleTestCase):
         response=legal.terms(self.request('/en/terms/'),'en')
         self.assertContains(response,'No payment details or automatic subscription are required')
         self.assertContains(response,'Any future paid plan requires a separate explicit choice')
-        self.assertContains(response,'readers of any age')
+        self.assertContains(response,'Readers of any age can read and preview available books without an account')
         self.assertContains(response,'New paid purchases are disabled during free access')
         self.assertNotContains(response,'Payments, audio/video and offline access remain unavailable')
 
 
     def test_current_operator_tester_and_agreement_facts_do_not_claim_future_clearance(self):
         response=legal.privacy(self.request('/en/privacy/'),'en')
-        for fact in ['registered Indian proprietorship','authorized adult staff/testers','no real customers or known child accounts','not a new age restriction','Cloud Data Processing Addendum accepted','Google sign-in is a separate identity service','IP-derived territory','approved 47 territories remain separate']:
+        for fact in ['registered Indian proprietorship','authorized adult staff/testers','there are no real customers','Accounts are for adults aged 18 or older in every territory, and we do not knowingly collect children’s data','Cloud Data Processing Addendum accepted','Google sign-in is a separate identity service','IP-derived territory','approved 47 territories remain separate']:
             self.assertContains(response,fact)
         self.assertNotContains(response,'Account-specific acceptance and regional safeguards are being verified')
         terms=legal.terms(self.request('/en/terms/'),'en')
-        self.assertContains(terms,'readers of any age')
-        self.assertContains(terms,'do not establish a consent exemption or change the reading-age policy')
+        self.assertContains(terms,'Readers of any age can read and preview available books without an account')
+        self.assertContains(terms,'Accounts are for adults aged 18 or older')
+        self.assertNotContains(terms,'do not establish a consent exemption')
 
     def test_contact_channel_truthfully_tracks_disabled_and_enabled_form(self):
         with override_settings(SUPPORT_EMAIL=''):
