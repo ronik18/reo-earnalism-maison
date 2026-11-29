@@ -1,0 +1,16 @@
+{
+ "scene": "f01s014",
+ "note": "Owner review of v13, 29 Nov 2026 (fix r4). Shot 11 (peak): frame 96 of take 9r shows the mother with a large gold disc earring, a narrower face, brown eyes, a diamond bindi and a solid red blouse, unlike her look in shot 7 (stills-f01s014-fix-r2 c3: small gold earrings, round full face, round red bindi, ivory blouse with red trim); and no pot is seen although the pot crash is heard. Owner chose a new still: the same mother as shot 7, standing beside Hem's empty cot in shock, hand to her mouth, with the round brass pot fallen on its side on the floor. The stills route is text-to-image only, so the match is by description plus the anchor gate. Positive-only wording; seeds new (fix-r2 used 18207).",
+ "art_dir": "/home/user/reo-earnalism-maison/production/audiovisual/bicharak/pilot/v6/art",
+ "items": [
+  {
+   "key": "f01s014-11",
+   "anchor": "anchor-mother.png",
+   "prompt": "Hemshashi's mother, a careworn 45-year-old Bengali woman, round full face, faint forehead lines, normal-sized dark eyes wide in shock, hand over her mouth, heavy-set, round red bindi, small gold stud earrings, ivory-white sari with a thin red border over her head, ivory blouse with red trim. Morning sun: she stands beside an empty low wooden cot with a white sheet under a barred window; a round brass pot lies on its side on the floor at her feet. Bengal, 1880s. Ivory, faded vermilion, pale gold.",
+   "seed": 18301,
+   "width": 1344,
+   "height": 768,
+   "candidates": 3
+  }
+ ]
+}

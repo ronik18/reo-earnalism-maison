@@ -12965,6 +12965,20 @@
       },
       "path": "qc/report.json",
       "sha256": "265c2302f7072603e3a98af36e1f956c022c763deafb7c6d28a735e04fa01835"
+    },
+    {
+      "bytes": 50336,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.87785,
+        "inputs_zip": "jobs/stills-f01s014-fix-r4/inputs.zip",
+        "job_id": "stills-f01s014-fix-r4",
+        "job_kind": "stills",
+        "manifest": "jobs/stills-f01s014-fix-r4/build-manifest.json",
+        "month": "2026-11"
+      },
+      "path": "jobs/stills-f01s014-fix-r4/stills.ipynb",
+      "sha256": "adba22bd1eac1c22380c49586c131ef4843817e290e2e886188f23c709a018b8"
     }
   ],
   "created_at": "2026-11-27T17:58:04.798975+00:00",
@@ -14907,6 +14921,38 @@
       },
       "result": "pass",
       "stage": "qc"
+    },
+    {
+      "at": "2026-11-29T04:38:13.425591+00:00",
+      "detail": {
+        "forecast_units": 0.87785,
+        "job_id": "stills-f01s014-fix-r4",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-29T04:38:13.442713+00:00",
+      "detail": {
+        "job_id": "stills-f01s014-fix-r4",
+        "kind": "stills",
+        "scene": "f01s014",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-11-29T04:38:26.816689+00:00",
+      "detail": {
+        "bytes": 1237260,
+        "job_id": "stills-f01s014-fix-r4",
+        "key": "exports/colab-exchange/bicharak/stills-f01s014-fix-r4/inputs.zip",
+        "sha256": "f240098f364ca1ca4a89e7ed015f6d7335cc1943de2320247ad1e1e87ca9a6fd"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",
