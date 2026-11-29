@@ -200,11 +200,14 @@ class CostSummaryTests(unittest.TestCase):
     def setUp(self):
         self.entries = json.loads(FIXTURE.read_text(encoding="utf-8"))
 
-    def test_cost_summary_counts_settled_reruns_and_zero_cost_retirements(self):
+    def test_cost_summary_counts_settled_fixes_and_zero_cost_retirements(self):
         out = cost_summary(self.entries, "bicharak")
         clips = out["kinds"]["clips"]
-        # door-r2 settled at 0 (never ran), door-r3 resumed once, fix-r1 on forecast, fix-r2 3.43 against 2.13
-        self.assertEqual((clips["jobs"], clips["zero_cost"], clips["resumes"], clips["reruns"]), (4, 1, 1, 4))
+        # door-r2 settled at 0 (never ran), door-r3 resumed once, fix-r1 on forecast, fix-r2 3.43 against 2.13.
+        # Owner 29 Nov: -rN is a fix only when an earlier job of its base exists; door-r2 and fix-r1 have none.
+        self.assertEqual((clips["jobs"], clips["zero_cost"], clips["resumes"], clips["fixes"],
+                          clips["legacy_first"]), (4, 1, 1, 2, 2))
+        self.assertNotIn("reruns", clips)
         self.assertAlmostEqual(clips["settled_cu"], 0 + 1.6 + 0.4 + 3.43)
         self.assertAlmostEqual(clips["forecast_cu"], 0.4 + 2.13)
         self.assertAlmostEqual(clips["overrun_cu"], 3.43 - 2.13)
@@ -214,6 +217,24 @@ class CostSummaryTests(unittest.TestCase):
         self.assertEqual(out["scenes"], [{"scene": "f01s014", "settled_cu": 6.65}])
         self.assertNotIn("other-title", json.dumps(out))
         self.assertAlmostEqual(out["settled_total_cu"], 6.65)
+
+    def test_cost_summary_marks_a_legacy_rn_first_attempt_not_a_fix(self):
+        """Owner 29 Nov: -r1 means a fix. A historical -rN id whose base never existed in the ledger before it
+        (stills-f01s014-scene-r1) is a legacy first attempt; -rN after an earlier job of its base is a fix."""
+        stills = cost_summary(self.entries, "bicharak")["kinds"]["stills"]
+        # scene-r1 and fix-r1 are first attempts (no earlier stills-f01s014-scene / -fix); fix-r2, fix-r3 are fixes
+        self.assertEqual((stills["jobs"], stills["fixes"], stills["legacy_first"]), (4, 2, 2))
+        self.assertEqual(stills["legacy_first_ids"], ["stills-f01s014-fix-r1", "stills-f01s014-scene-r1"])
+        e = lambda jid: {"job_id": jid, "title": "t", "month": "2026-11", "units": 1.0, "state": "settled",
+                         "forecast_units": 1.0}
+        k = cost_summary([e("stills-f01s001"), e("stills-f01s001-r1"), e("stills-f01s002-r1")], "t")["kinds"]["stills"]
+        self.assertEqual((k["jobs"], k["fixes"], k["legacy_first"], k["legacy_first_ids"]),
+                         (3, 1, 1, ["stills-f01s002-r1"]))
+        code, text = self.cost_report([e("stills-f01s001"), e("stills-f01s001-r1"), e("stills-f01s002-r1")])
+        self.assertEqual(code, 0, text)
+        row = next(line for line in text.splitlines() if line.startswith("stills"))
+        self.assertEqual(row.split()[5:7], ["1", "1"])                        # fixes, legacy first attempts
+        self.assertIn("stills-f01s002-r1: legacy -r1 first attempt (no earlier job of its base), not a fix", text)
 
     def test_reserve_keeps_its_forecast_through_settle(self):
         with tempfile.TemporaryDirectory() as t:

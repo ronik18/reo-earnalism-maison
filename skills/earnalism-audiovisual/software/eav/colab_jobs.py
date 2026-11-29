@@ -282,7 +282,9 @@ print("inputs verified for", JOB_ID)
 # token in the Colab secret HF_TOKEN; the token is exported so every later download uses it.
 # Re-run guard (fix-r2 settled 3.43 CU against 2.13 after the notebook ran twice): before any GPU work, install or
 # download, a Drive job folder that already holds a COMPLETE manifest of this job id stops the run. (The R2
-# exchange offers only a PUT for the outputs, so the Drive folder is the record this notebook can read.)
+# exchange offers only a PUT for the outputs, so the Drive folder is the record this notebook can read. Our own
+# records, the ledger and record.json, are checked by `job <kind>` and `exchange-stage` before a job is built or
+# staged: cli._refuse_done.)
 _RERUN = _GUARD + '''import json, pathlib
 from google.colab import drive
 drive.mount("/content/drive")

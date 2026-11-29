@@ -116,8 +116,24 @@ memory and logs `memory not read`). The built job's `build-manifest.json` carrie
   download, stops if the job's Drive folder already holds a COMPLETE `manifest.json` of the same job id ("this
   job already finished: its Drive folder holds a COMPLETE manifest; collect it (exchange-collect, or import from
   the Drive folder), or build a new job to re-run (a second run is billed again; nothing was started)"). An
-  INCOMPLETE manifest does not stop a run. The guard reads the Drive folder only; the R2 exchange cannot be read
-  by the notebook.
+  INCOMPLETE manifest does not stop a run. The notebook guard reads the Drive folder only: the R2 exchange gives
+  the notebook a GET URL for `inputs.zip` and a PUT URL for `outputs.tar` and nothing that can read the outputs, so
+  a cleared Drive folder is not caught there.
+- **Our own records are checked before a job is built or staged** (owner, 29 Nov 2026: `clips-f01s014-fix-r2`
+  ran twice after its Drive folder was cleared and settled at 3.43 CU against a 2.13 CU forecast). `job <kind>` and
+  `exchange-stage` refuse a job id when the ledger the root pins holds a settled entry for it, or the root's
+  `record.json` shows it imported or collected: "Refused: job <id> is already done: the ledger <path> holds a
+  settled entry for it (<units> CU settled)" and/or "<root>/record.json shows it imported and collected", then "A
+  finished job is never built or staged again (a second run is billed again); nothing was built, reserved,
+  uploaded or staged." The next step names a new fix id (`--job-id <base>-r<N+1>`) and asks the owner first. A
+  reserved, unsettled entry does not block: `job` reserves before anything is written and `exchange-stage` comes
+  after it. A superseded or closed job keeps its own refusal at `exchange-stage`.
+- **Job naming.** A first attempt carries no `-rN`; `-r1` is the first fix, `-r2` the second. `job <kind>` refuses a
+  new `-rN` id with no earlier job of its base (the id without `-rN`, or with `-r(N-1)`) on the ledger or in
+  `record.json`: "Refused: <id> names fix -rN, but no earlier job <base> or <base>-r(N-1) is on the ledger <path> or
+  in <root>/record.json. -r1 means a fix: the first attempt has no suffix. Nothing was built or reserved."
+  Historical ids keep their names; `cost-report` lists a historical `-rN` id whose base never existed before it on
+  the ledger as a legacy first attempt, not a fix.
 - `stills`: the FLUX transformer loads 8-bit below 30 GiB already, at the same rate, so the fallback only
   lowers the floor.
 - `edit`: the L4 run would load the transformer NF4, which came out grainy (owner, 26 Nov), so edit keeps

@@ -237,6 +237,90 @@ class ExchangeCliTests(unittest.TestCase):
                             "--account", ACCOUNT, "--bucket", BUCKET)
         self.assertEqual(code, 2, out)
 
+    # ------------------------------------------------------------ already-done guard (owner, 29 Nov 2026)
+    def ledger_path(self):
+        return (self.root / Record.load(self.root).data["ledger"]).resolve()
+
+    def edit_ledger(self, change):
+        path = self.ledger_path()
+        path.write_text(json.dumps(change(json.loads(path.read_text()))), encoding="utf-8")
+
+    def test_stage_refused_when_the_ledger_holds_a_settled_entry(self):
+        """clips-f01s014-fix-r2 ran twice after its Drive folder was cleared: our own ledger already held the job
+        settled. Staging it again is refused before any upload, naming the ledger entry and a new fix id."""
+        self.edit_ledger(lambda es: [{**e, "state": "settled", "units": 0.7} if e["job_id"] == self.job_id else e
+                                     for e in es])
+        code, out = self.upload()
+        self.assertEqual(code, 2, out)
+        self.assertEqual(self.uploads, [])
+        self.assertIn(f"job {self.job_id} is already done", out)
+        self.assertIn(f"the ledger {self.ledger_path()} holds a settled entry for it (0.7 CU settled)", out)
+        self.assertIn("new fix id", out)
+        self.assertIn(f"--job-id {self.job_id}-r1", out)
+        self.assertNotIn("exchange_uploaded", (self.root / "record.json").read_text())
+
+    def test_job_refused_when_the_ledger_holds_a_settled_entry(self):
+        """The ledger is shared by every root: a job settled from another checkout is never built here again."""
+        self.edit_ledger(lambda es: es + [{"job_id": "narration-x2", "title": "selfish-giant", "month": "2026-11",
+                                           "units": 1.1, "state": "settled", "forecast_units": 1.0}])
+        code, out = run("job", "narration", "--root", self.root, "--rates", self.rates, "--job-id", "narration-x2")
+        self.assertEqual(code, 2, out)
+        self.assertIn("job narration-x2 is already done", out)
+        self.assertIn("holds a settled entry for it (1.1 CU settled)", out)
+        self.assertIn("new fix id", out)
+        self.assertIn("--job-id narration-x2-r1", out)
+        self.assertFalse((self.root / "jobs" / "narration-x2").exists())
+        self.assertEqual(sum(e["job_id"] == "narration-x2" for e in json.loads(self.ledger_path().read_text())), 1)
+
+    def test_stage_and_job_refused_when_the_record_shows_the_job_collected(self):
+        """The root's record.json is the other record of a finished job: imported or collected, it is done even
+        when the ledger entry is not on the ledger this root pins."""
+        self.staged()
+        self.assertEqual(self.collect(self.tar_folder(self.outputs_folder()))[0], 0)
+        self.edit_ledger(lambda es: [e for e in es if e["job_id"] != self.job_id])
+        record = str(self.root / "record.json")
+        self.uploads.clear()
+        code, out = self.upload()
+        self.assertEqual(code, 2, out)
+        self.assertEqual(self.uploads, [])
+        self.assertIn(f"job {self.job_id} is already done: {record} shows it imported and collected", out)
+        self.assertIn("new fix id", out)
+        shutil.rmtree(self.job_dir)
+        code, out = run("job", "narration", "--root", self.root, "--rates", self.rates, "--job-id", self.job_id)
+        self.assertEqual(code, 2, out)
+        self.assertIn(f"job {self.job_id} is already done: {record} shows it imported and collected", out)
+        self.assertFalse(self.job_dir.exists())
+        self.assertFalse(any(e["job_id"] == self.job_id for e in json.loads(self.ledger_path().read_text())))
+
+    def test_a_reserved_only_entry_does_not_block_staging(self):
+        """`job` reserves first and exchange-stage comes after: an open reservation is not a finished job."""
+        entry = next(e for e in json.loads(self.ledger_path().read_text()) if e["job_id"] == self.job_id)
+        self.assertEqual(entry["state"], "reserved")
+        code, out = self.upload()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(len(self.uploads), 1)
+        self.assertEqual(self.sign(self.good())[0], 0)
+
+    def test_an_rn_id_without_an_earlier_job_of_its_base_is_refused(self):
+        """Owner 29 Nov: a first attempt carries no -rN; -r1 is the first fix, -r2 the second."""
+        code, out = run("job", "narration", "--root", self.root, "--rates", self.rates, "--job-id", "narration-y-r1")
+        self.assertEqual(code, 2, out)
+        self.assertIn("-r1 means a fix: the first attempt has no suffix", out)
+        self.assertIn("--job-id narration-y", out)
+        self.assertFalse((self.root / "jobs" / "narration-y-r1").exists())
+        self.assertFalse(any(e["job_id"] == "narration-y-r1" for e in json.loads(self.ledger_path().read_text())))
+        code, out = run("job", "narration", "--root", self.root, "--rates", self.rates, "--job-id", "narration-z-r2")
+        self.assertEqual(code, 2, out)                      # neither narration-z nor narration-z-r1 exists
+        self.assertIn("-r1 means a fix: the first attempt has no suffix", out)
+        # a fix of an existing job (narration-x1 is in the ledger and the record) is built
+        code, out = run("job", "narration", "--root", self.root, "--rates", self.rates, "--job-id", "narration-x1-r1")
+        self.assertEqual(code, 0, out)
+        # a historical -r1 first attempt (left as it is) still lets its -r2 fix be built
+        self.edit_ledger(lambda es: es + [{"job_id": "narration-z-r1", "title": "selfish-giant", "month": "2026-11",
+                                           "units": 0.2, "state": "settled"}])
+        code, out = run("job", "narration", "--root", self.root, "--rates", self.rates, "--job-id", "narration-z-r2")
+        self.assertEqual(code, 0, out)
+
     # ------------------------------------------------------------ collect
     def outputs_folder(self, status="COMPLETE"):
         folder = self.d / "colab-out"

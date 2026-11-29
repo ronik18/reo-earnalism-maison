@@ -364,13 +364,13 @@ class RetouchCli(CliTests):
                                                  "steps": colab_jobs.RETOUCH_STEPS,
                                                  "decode_s": 60, "export_s": 30}}))
         code, out = run("job", "retouch", "--root", self.root, "--rates", rates, "--spec", spec,
-                        "--film", 1, "--job-id", "retouch-film-01-r1")
+                        "--film", 1, "--job-id", "retouch-film-01")
         self.assertEqual(code, 0, out)
-        self.assertIn("Built retouch job retouch-film-01-r1 for film-01", out)
-        self.assertIn("exchange-stage retouch-film-01-r1", out)
+        self.assertIn("Built retouch job retouch-film-01 for film-01", out)
+        self.assertIn("exchange-stage retouch-film-01", out)
         entry = json.loads(self.ledger.read_text())[-1]
-        self.assertEqual((entry["job_id"], entry["state"]), ("retouch-film-01-r1", "reserved"))
-        self.assertTrue((self.root / "jobs" / "retouch-film-01-r1" / "retouch.ipynb").is_file())
+        self.assertEqual((entry["job_id"], entry["state"]), ("retouch-film-01", "reserved"))
+        self.assertTrue((self.root / "jobs" / "retouch-film-01" / "retouch.ipynb").is_file())
 
     def test_pick_and_film_patch_the_picked_retouch_over_the_base_and_never_the_mask(self):
         scenes, first, base, job = self.retouch_ready()

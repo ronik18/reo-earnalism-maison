@@ -264,6 +264,51 @@ def _require_reservation(ledger, job_id, rec) -> None:
                    f"past it. {PROG} status --root {rec.root}", code=4)
 
 
+def _already_done(rec, ledger, job_id):
+    """What our own records say about a finished job_id, or None: a SETTLED entry for it on the pinned ledger, or
+    record.json showing it imported or collected (owner, 29 Nov 2026: clips-f01s014-fix-r2 ran twice after its Drive
+    folder was cleared and settled at 3.43 CU against a 2.13 forecast). A reserved, unsettled entry is not a finished
+    job: `job` reserves first and `exchange-stage` comes after."""
+    found = []
+    entry = next((e for e in ledger._load() if e["job_id"] == job_id), None)
+    if entry is not None and entry["state"] == "settled":
+        found.append(f"the ledger {ledger.path} holds a settled entry for it ({entry['units']:g} CU settled)")
+    how = [word for word, stage, result in (("imported", "import", "accepted"), ("collected", "job", "exchange_collected"))
+           if any(e["stage"] == stage and e["result"] == result and e["detail"].get("job_id") == job_id
+                  for e in rec.data["events"])]
+    if how:
+        found.append(f"{rec.root / 'record.json'} shows it {' and '.join(how)}")
+    return "; ".join(found) or None
+
+
+def _refuse_done(rec, ledger, job_id, kind) -> None:
+    """Stop `job <kind>` and `exchange-stage` before anything is reserved, written or uploaded for a finished job."""
+    what = _already_done(rec, ledger, job_id)
+    if what:
+        raise Stop(f"Refused: job {job_id} is already done: {what}. A finished job is never built or staged again (a "
+                   "second run is billed again); nothing was built, reserved, uploaded or staged.",
+                   f"Ask the owner before any re-run, and give it a new fix id: {PROG} job {kind} --root {rec.root} ... "
+                   f"--job-id {budget.next_fix_id(job_id)} (a first attempt has no suffix; -r1 is the first fix, -r2 "
+                   "the second)")
+
+
+def _require_fix_base(rec, ledger, job_id) -> None:
+    """Owner, 29 Nov 2026: -r1 means a fix. A new -rN id needs an earlier job of its base (the id without -rN, or
+    with -r(N-1)) on the ledger or in record.json; historical ids are left as they are."""
+    lineage = budget.fix_lineage(job_id)
+    if lineage is None:
+        return
+    title = rec.data["title_slug"]
+    ids = [e["job_id"] for e in ledger._load() if e.get("title") == title] + [j["job_id"] for j in _jobs(rec)]
+    if budget.earlier_attempt(job_id, ids) is None:
+        base, n = lineage
+        looked = base + (f" or {base}-r{n - 1}" if n > 1 else "")
+        raise Stop(f"Refused: {job_id} names fix -r{n}, but no earlier job {looked} is on the ledger {ledger.path} "
+                   f"or in {rec.root / 'record.json'}. {budget.FIRST_ATTEMPT_RULE}. Nothing was built or reserved.",
+                   f"Build the first attempt as --job-id {budget.first_attempt_id(job_id)}; name a fix -rN only "
+                   "after its earlier job exists")
+
+
 def _cap_note(ledger, title) -> str:
     """The title's lifetime cap and the file it comes from (G11: never a silent default)."""
     src = budget.caps_path(ledger.path, ledger.caps)
@@ -1148,6 +1193,7 @@ def _resume_film_clips(args, rec):
     job = next((j for j in _jobs(rec) if j["job_id"] == args.resume), None)
     if job is None or job["kind"] != "film_clips":
         raise Stop(f"{args.resume} is not a film_clips job of this title", f"{PROG} status --root {rec.root}")
+    _refuse_done(rec, _ledger(rec, args), args.resume, "film_clips")
     if job["imported"] or _ended(job) or job["unfinished"]:
         raise Stop(f"film_clips job {args.resume} is imported, superseded or closed: nothing to resume",
                    f"{PROG} status --root {rec.root}")
@@ -1242,6 +1288,11 @@ def cmd_job(args):
                    "(references/compute-budget.md) and never a compute block that differs from the job")
     compute = computes[0]
     ledger, month = _ledger(rec, args), _month()
+    for jid in [spec.get("job_id")] + [sp.get("job_id") for sp in specs]:   # before anything is reserved
+        if jid:
+            _refuse_done(rec, ledger, jid, kind)
+    if spec.get("job_id"):
+        _require_fix_base(rec, ledger, spec["job_id"])
     units = sum(budget.forecast(c, rates) for c in computes)
     remaining = _remaining(ledger, rec, month)
     if units > remaining:
@@ -1895,6 +1946,9 @@ def _r2_target(args):
 def cmd_exchange_stage(args):
     """Upload inputs.zip and print the presign requests, or (--signed) write exchange.json."""
     rec = _record(args.root)
+    known = next((j for j in _jobs(rec) if j["job_id"] == args.job_id), None)
+    if known is None or not (_ended(known) or known["unfinished"]):   # superseded/closed keep their own refusal
+        _refuse_done(rec, _ledger(rec, args), args.job_id, known["kind"] if known else "<kind>")   # before any upload
     job = _exchange_job(rec, args.job_id)
     title, job_id = rec.data["title_slug"], job["job_id"]
     zip_path = job["inputs_zip"]
@@ -4264,14 +4318,20 @@ def cmd_cost_report(args):
     if not summary["kinds"]:
         raise Stop(f"no settled entries for title {args.title!r} in {path}", "Check --title against the ledger's slug")
     print(f"Settled cost of {args.title} (reserved, unsettled entries are not counted: {summary['open_reservations']} open)")
-    print(f"{'kind':<12}{'jobs':>5}{'settled CU':>12}{'forecast CU':>13}{'overrun CU':>12}{'reruns':>8}{'zero-cost':>10}")
+    print(f"{'kind':<12}{'jobs':>5}{'settled CU':>12}{'forecast CU':>13}{'overrun CU':>12}{'fixes':>7}"
+          f"{'legacy 1st':>11}{'zero-cost':>10}")
     for kind, k in summary["kinds"].items():
         note = f"  ({k['no_forecast']} of {k['jobs']} without a recorded forecast)" if k["no_forecast"] else ""
         none = k["no_forecast"] == k["jobs"]   # nothing recorded: n/a, never a 0.00 that reads as "on forecast"
         fc, ov = ("n/a", "n/a") if none else (f"{k['forecast_cu']:.2f}", f"{k['overrun_cu']:.2f}")
         print(f"{kind:<12}{k['jobs']:>5}{k['settled_cu']:>12.2f}{fc:>13}{ov:>12}"
-              f"{k['reruns']:>8}{k['zero_cost']:>10}{note}")
+              f"{k['fixes']:>7}{k['legacy_first']:>11}{k['zero_cost']:>10}{note}")
     print(f"{'total':<12}{sum(k['jobs'] for k in summary['kinds'].values()):>5}{summary['settled_total_cu']:>12.2f}")
+    legacy = sorted(j for k in summary["kinds"].values() for j in k["legacy_first_ids"])
+    if legacy:   # owner 29 Nov 2026: -r1 means a fix; historical ids keep their names
+        print("Counted as first attempts, not fixes (historical -rN ids with no earlier job of their base):")
+        for j in legacy:
+            print(f"  {j}: legacy -r{budget.fix_lineage(j)[1]} first attempt (no earlier job of its base), not a fix")
     costs = [x["settled_cu"] for x in summary["scenes"]]
     print("Per scene (settled only, jobs whose id names the scene):")
     for x in summary["scenes"]:

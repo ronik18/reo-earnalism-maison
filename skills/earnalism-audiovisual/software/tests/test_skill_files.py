@@ -226,6 +226,24 @@ class SkillFileTests(unittest.TestCase):
         self.assertRegex(text, r"(?i)estimate")
         self.assertIn("বিচারক scene 14", text)
 
+    def test_docs_quote_the_done_guard_and_the_naming_rule_as_the_code_says_them(self):
+        """Owner, 29 Nov 2026: the already-done guard and "-r1 means a fix" are worded in the docs as in the code."""
+        from eav import budget, cli
+        import inspect
+        code = inspect.getsource(cli._refuse_done) + inspect.getsource(cli._require_fix_base)
+        done = ("A finished job is never built or staged again (a second run is billed again); nothing was built, "
+                "reserved, uploaded or staged.")
+        self.assertIn(done.split(" (a second")[0], code)
+        budget_md = " ".join((SKILL / "references" / "compute-budget.md").read_text(encoding="utf-8").split())
+        self.assertIn(done, budget_md)
+        self.assertIn("holds a settled entry for it (<units> CU settled)", budget_md)
+        self.assertIn("record.json shows it imported and collected", budget_md)
+        for name in ("SKILL.md", "references/new-title-runbook.md", "references/compute-budget.md"):
+            text = " ".join((SKILL / name).read_text(encoding="utf-8").split())
+            self.assertIn(budget.FIRST_ATTEMPT_RULE, text, name)
+        self.assertNotIn("counts every id carrying", (SKILL / "references" / "new-title-runbook.md").read_text())
+        self.assertNotIn("Re-run convention: every id carrying -rN", inspect.getsource(budget))
+
     def test_minute_anomaly_checklist_and_face_gate_documented(self):
         """Owner request 28 Nov 2026: the operator goes through a minute anomaly checklist before sending any cut,
         on the face close-up sheet the face gate draws."""

@@ -594,17 +594,17 @@ class EditCli(CliTests):
                                               "units_per_hour_a100": 4.5, "steps": colab_jobs.EDIT_RATE_STEPS,
                                               "decode_s": 1500, "export_s": 120}}))
         code, out = run("job", "edit", "--root", self.root, "--rates", rates, "--spec", spec,
-                        "--film", 1, "--job-id", "edit-film-01-r1")
+                        "--film", 1, "--job-id", "edit-film-01")
         self.assertEqual(code, 0, out)
-        self.assertIn("Built edit job edit-film-01-r1 for film-01", out)
-        self.assertIn("exchange-stage edit-film-01-r1", out)
+        self.assertIn("Built edit job edit-film-01 for film-01", out)
+        self.assertIn("exchange-stage edit-film-01", out)
         entry = json.loads(self.ledger.read_text())[-1]
-        self.assertEqual((entry["job_id"], entry["state"]), ("edit-film-01-r1", "reserved"))
-        self.assertTrue((self.root / "jobs" / "edit-film-01-r1" / "edit.ipynb").is_file())
-        build = json.loads((self.root / "jobs" / "edit-film-01-r1" / "build-manifest.json").read_text())
+        self.assertEqual((entry["job_id"], entry["state"]), ("edit-film-01", "reserved"))
+        self.assertTrue((self.root / "jobs" / "edit-film-01" / "edit.ipynb").is_file())
+        build = json.loads((self.root / "jobs" / "edit-film-01" / "build-manifest.json").read_text())
         self.assertEqual(build["min_vram_gib"], 30)
         code, out = run("job", "edit", "--root", self.root, "--rates", rates, "--spec", spec,
-                        "--reel", 1, "--job-id", "edit-film-01-r2")
+                        "--reel", 1, "--job-id", "edit-film-01-b")
         self.assertNotEqual(code, 0, out)
         self.assertIn("--film", out)
 

@@ -283,7 +283,48 @@ class Ledger:
 
 
 _SCENE = re.compile(r"f\d+s\d+")
-_RERUN = re.compile(r"-r\d+(?:-|$)")
+_FIX = re.compile(r"-r(\d+)(?=-|$)")
+
+# Job naming (owner, 29 Nov 2026): a first attempt carries no -rN suffix; -r1 is the first fix of a job, -r2 the
+# second, and so on. A fix id is base-rN, where base is the id before its first -rN segment (anything after it, such
+# as -house, is kept). Historical ids stay as they are: a -rN id whose base never existed before it (such as
+# stills-f01s014-scene-r1) was a first attempt, and cost_summary counts it as a legacy first attempt, not a fix.
+FIRST_ATTEMPT_RULE = "-r1 means a fix: the first attempt has no suffix"
+
+
+def fix_lineage(job_id: str):
+    """(base, N) for an id carrying -rN (its first -rN segment), else None (a first attempt's id)."""
+    m = _FIX.search(job_id)
+    return (job_id[:m.start()], int(m.group(1))) if m else None
+
+
+def earlier_attempt(job_id: str, ids) -> str:
+    """The id among `ids` that makes the -rN id `job_id` a fix: an earlier job of its base (the base itself, or one
+    session base-K of a split film job) or the same base at -r(N-1). None when job_id carries no -rN or no such
+    id is among `ids`."""
+    lineage = fix_lineage(job_id)
+    if lineage is None:
+        return None
+    base, n = lineage
+    session = re.compile(re.escape(base) + r"(?:-\d+)?")
+    for other in ids:
+        if other != job_id and (session.fullmatch(other) or fix_lineage(other) == (base, n - 1)):
+            return other
+    return None
+
+
+def first_attempt_id(job_id: str) -> str:
+    """job_id without its -rN segment: the id its first attempt carries."""
+    return _FIX.sub("", job_id, count=1)
+
+
+def next_fix_id(job_id: str) -> str:
+    """The id of the next fix of job_id: base-r1 after a first attempt, base-r(N+1) after the -rN fix."""
+    lineage = fix_lineage(job_id)
+    if lineage is None:
+        return f"{job_id}-r1"
+    m = _FIX.search(job_id)
+    return f"{job_id[:m.start()]}-r{lineage[1] + 1}{job_id[m.end():]}"
 
 
 def _kind(job_id: str, title: str) -> str:
@@ -297,21 +338,24 @@ def cost_summary(entries: list, title: str) -> dict:
     """What `title` actually spent, from SETTLED reservations only (a reserved entry is not a cost yet and a
     forecast is never summed as one). Per job kind: jobs, settled_cu, forecast_cu (the reserved units of those
     jobs that recorded one: reserve keeps `forecast_units`, settle leaves it; an older entry has none and is
-    counted in `no_forecast`), overrun_cu (settled above forecast, summed), reruns (ids carrying -rN), zero_cost
-    (settled at 0: never ran, or retired). A resume reservation (`resume_of`) is not a job: it is counted in
+    counted in `no_forecast`), overrun_cu (settled above forecast, summed), fixes (-rN jobs with an earlier job of
+    their base before them in the ledger: see earlier_attempt), legacy_first and legacy_first_ids (historical -rN
+    jobs whose base never existed before them: first attempts, not fixes), zero_cost (settled at 0: never ran, or
+    retired). A resume reservation (`resume_of`) is not a job: it is counted in
     `resumes` and belongs to the chain of the job it resumes. Forecast and overrun are taken per chain (the job and
     its resumes), because settle books the job's entry at most what it reserved and the excess on the last resume:
     the chain's forecast is the sum of its entries' forecasts and its overrun is the chain's settled total above
     that, floored at 0. A chain any of whose entries has no recorded forecast counts in `no_forecast` and adds to
     neither figure. Per scene (the fNNsNNN in the id): settled_cu.
-    Re-run convention: every id carrying -rN, -r1 included, counts as one re-run (a fix job such as fix-r1 redoes
-    takes); a first attempt that was itself named -r1 (stills-f01s014-scene-r1) is therefore counted as well, an
-    over-count of at most one per lineage."""
+    Naming convention (owner, 29 Nov 2026): a first attempt carries no -rN; -r1 is the first fix, -r2 the second.
+    A -rN job counts as a fix when an earlier entry of the title (any state) is its base or the same base at
+    -r(N-1); a historical -rN id with none (stills-f01s014-scene-r1) is a legacy first attempt, never a fix."""
     kinds, scenes, chains = {}, {}, {}
-    open_n = 0
+    open_n, seen = 0, []
     for e in entries:
         if e.get("title") != title:
             continue
+        before, seen = seen, seen + [e["job_id"]]
         if e["state"] != "settled":
             open_n += 1
             continue
@@ -319,7 +363,8 @@ def cost_summary(entries: list, title: str) -> dict:
         root = e.get("resume_of") or jid
         k = kinds.setdefault(_kind(root, title),
                              {"jobs": 0, "settled_cu": 0.0, "forecast_cu": 0.0, "overrun_cu": 0.0,
-                              "reruns": 0, "zero_cost": 0, "resumes": 0, "no_forecast": 0})
+                              "fixes": 0, "legacy_first": 0, "legacy_first_ids": [], "zero_cost": 0,
+                              "resumes": 0, "no_forecast": 0})
         units = float(e["units"])
         k["settled_cu"] += units
         chain = chains.setdefault(root, {"kind": k, "settled": 0.0, "forecast": 0.0, "known": True, "job": False})
@@ -333,7 +378,12 @@ def cost_summary(entries: list, title: str) -> dict:
         else:
             chain["job"] = True
             k["jobs"] += 1
-            k["reruns"] += bool(_RERUN.search(jid))
+            if fix_lineage(jid) is not None:
+                if earlier_attempt(jid, before):
+                    k["fixes"] += 1
+                else:
+                    k["legacy_first"] += 1
+                    k["legacy_first_ids"].append(jid)
             k["zero_cost"] += units == 0
         m = _SCENE.search(jid)
         if m:
@@ -348,6 +398,7 @@ def cost_summary(entries: list, title: str) -> dict:
     for k in kinds.values():
         for f in ("settled_cu", "forecast_cu", "overrun_cu"):
             k[f] = round(k[f], 4)
+        k["legacy_first_ids"].sort()
     return {"title": title, "kinds": dict(sorted(kinds.items())), "open_reservations": open_n,
             "settled_total_cu": round(sum(k["settled_cu"] for k in kinds.values()), 4),
             "scenes": [{"scene": s, "settled_cu": round(v, 4)} for s, v in sorted(scenes.items())]}
