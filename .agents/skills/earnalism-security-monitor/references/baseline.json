@@ -148,7 +148,10 @@
     "ci_workflow_name": "Local-first application checks",
     "required_check": "postgres-acceptance"
   },
-  "django_deploy_accepted_warnings": [],
+  "django_deploy_accepted_warnings": [
+    {"id": "security.W005", "reason": "includeSubDomains and preload are an owner decision (preload is a long-lived commitment for every subdomain); tracked in docs/OWNER_TASKS.md"},
+    {"id": "security.W021", "reason": "includeSubDomains and preload are an owner decision (preload is a long-lived commitment for every subdomain); tracked in docs/OWNER_TASKS.md"}
+  ],
   "thresholds": {
     "tls_min_days_left": 14,
     "tls_min_version": "TLSv1.2",

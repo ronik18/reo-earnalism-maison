@@ -254,6 +254,16 @@ def synthetic_env(home):
     }
 
 
+def accepted_warnings(baseline):
+    """Accepted ids from the baseline: entries are {"id", "reason"} objects (a bare id string is also read)."""
+    ids = set()
+    for entry in baseline.get("django_deploy_accepted_warnings") or []:
+        ident = entry.get("id") if isinstance(entry, dict) else entry
+        if isinstance(ident, str) and ident:
+            ids.add(ident)
+    return ids
+
+
 def django_deploy(check, ctx):
     root = _root(ctx)
     if not (root / "manage.py").is_file():
@@ -262,7 +272,7 @@ def django_deploy(check, ctx):
     if python is None:
         return _result(check, "not_run", "tool missing: Django (no interpreter with Django installed)",
                        {"reason": "tool_missing", "missing": ["django"]})
-    accepted = set(ctx["baseline"].get("django_deploy_accepted_warnings") or [])
+    accepted = accepted_warnings(ctx["baseline"])
     with tempfile.TemporaryDirectory(prefix="esm-deploy-") as home:
         try:
             out = subprocess.run([python, "manage.py", "check", "--deploy"], cwd=str(root), capture_output=True,

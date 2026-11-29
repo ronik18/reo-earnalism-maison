@@ -44,18 +44,21 @@ RZP_TEST_ID = re.compile(r"\brzp_test_[A-Za-z0-9]{14,}")
 RZP_SECRET = re.compile(r"(?i)secret[\"']?\s*[:=]\s*[\"']?[A-Za-z0-9]{24}(?![A-Za-z0-9])")
 RZP_WINDOW = 5
 # A PostgreSQL URL carrying a literal password (scheme, user, password, host). Loopback, service-container and reserved
-# example hosts, and templated passwords (${VAR}, <placeholder>, %(x)s, ***), are local or not values.
+# example hosts, templated passwords (${VAR}, <placeholder>, %(x)s, ***) and explicit placeholders
+# (fake-... or placeholder-..., lowercase) are local or not values.
 PG_URL = re.compile(r"postgres(?:ql)?(?:\+[a-z0-9]+)?://([^\s:/@'\"`<>]+):([^\s@'\"`<>/]+)@([^\s/'\"`<>:?,;)]+)")
 PG_LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "[::1]", "0.0.0.0", "postgres", "db"}
 PG_RESERVED_SUFFIXES = (".invalid", ".example", ".test", ".localhost", "example.com", "example.org")
 PG_TEMPLATE = re.compile(r"^(?:\$\{?[A-Za-z_][A-Za-z0-9_]*\}?|<[^>]*>|\{[^}]*\}|%\([^)]*\)s|\*+|\.\.\.|…)$")
+# Root ruling (E4 fix round 1): an explicit placeholder password such as "fake-test-password".
+PG_PLACEHOLDER = re.compile(r"^(?:fake|placeholder)-[a-z0-9-]+$")
 PATTERN_NAMES = tuple(PATTERNS) + ("razorpay_test_key_with_secret", "postgres_url_with_password")
 
 
 def _pg_hit(line):
     for m in PG_URL.finditer(line):
         password, host = m.group(2), m.group(3).lower()
-        if PG_TEMPLATE.match(password) or "$" in password or "{" in password:
+        if PG_TEMPLATE.match(password) or PG_PLACEHOLDER.match(password) or "$" in password or "{" in password:
             continue
         if host in PG_LOCAL_HOSTS or host.endswith(PG_RESERVED_SUFFIXES):
             continue

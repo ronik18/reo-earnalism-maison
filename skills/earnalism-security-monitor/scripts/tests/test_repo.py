@@ -245,6 +245,9 @@ class DjangoDeployTests(unittest.TestCase):
         self.assertEqual(out["evidence"]["unaccepted"], ["security.W005", "security.W021"])
         out, _ = self.run_deploy(completed("", DEPLOY_OUTPUT), accepted=("security.W005", "security.W021"))
         self.assertEqual(out["status"], "pass")
+        reasoned = [{"id": "security.W005", "reason": "r"}, {"id": "security.W021", "reason": "r"}]
+        out, _ = self.run_deploy(completed("", DEPLOY_OUTPUT), accepted=reasoned)
+        self.assertEqual(out["status"], "pass")
         self.assertEqual(out["evidence"]["accepted"], ["security.W005", "security.W021"])
 
     def test_settings_refusal_is_error_and_check_error_fails(self):
@@ -256,6 +259,14 @@ class DjangoDeployTests(unittest.TestCase):
         out, _ = self.run_deploy(failed, accepted=("security.E100",))
         self.assertEqual(out["status"], "fail")
         self.assertEqual(out["evidence"]["errors"], ["security.E100"])
+
+    def test_baseline_accepted_warnings_carry_reasons(self):
+        entries = BASELINE["django_deploy_accepted_warnings"]
+        self.assertEqual(repo.accepted_warnings(BASELINE), {"security.W005", "security.W021"})
+        for entry in entries:
+            self.assertRegex(entry["id"], r"^[a-z_.]+\.[WI]\d{3}$")
+            self.assertIn("owner decision", entry["reason"])
+            self.assertIn("docs/OWNER_TASKS.md", entry["reason"])
 
     def test_django_absent_is_not_run(self):
         with mock.patch.object(repo, "django_python", return_value=None):
