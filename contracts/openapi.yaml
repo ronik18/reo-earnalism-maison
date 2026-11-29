@@ -13751,7 +13751,7 @@
             "healthProbe": []
           }
         ],
-        "description": "Operator/synthetic endpoint using a separate probe-header secret; not assumed supported by Render native health checks. Query DB with short timeout and migration compatibility.200 healthy/503 unavailable, no migrations/env values returned. Native Render health checks use minimal public /health/live. No new probe infrastructure required.",
+        "description": "Operator/synthetic endpoint using a separate probe-header secret; not assumed supported by Render native health checks. Query DB with short timeout and migration compatibility.200 healthy/503 unavailable, no migrations/env values returned; reports runtime_role_is_owner (boolean or null) without failing readiness. Native Render health checks use minimal public /health/live. No new probe infrastructure required.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -24704,6 +24704,13 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "runtime_role_is_owner": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Readiness only: whether the app's database role can change the schema or administer the cluster (owner, superuser, CREATEROLE, CREATEDB, neon_superuser membership, CREATE on public or the database). Reported, never a readiness failure; null when the check could not run."
           }
         },
         "required": [
