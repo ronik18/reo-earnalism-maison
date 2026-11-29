@@ -21,7 +21,7 @@ import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from esm import providers  # noqa: E402
+from esm import providers, repo  # noqa: E402
 
 SKILL = Path(__file__).resolve().parents[1]
 BASELINE = SKILL / "references" / "baseline.json"
@@ -51,7 +51,8 @@ PROBE = ("MONITOR_PROBE_SECRET",)
 MEMBER = ("MONITOR_MEMBER_EMAIL", "MONITOR_MEMBER_PASSWORD")
 
 # Order follows references/checks.md. ``run`` stays None until the implementing task (E2/E3/E4) lands;
-# E3's provider checks are attached from esm.providers.RUNNERS below.
+# E3's provider checks are attached from esm.providers.RUNNERS and E4's repository checks from
+# esm.repo.RUNNERS below.
 REGISTRY = (
     Check("tls.cert", "live", "high", (SITE, ASSETS), task="E2"),
     Check("headers.core", "live", "high", (SITE,), task="E2"),
@@ -86,7 +87,7 @@ REGISTRY = (
 )
 BY_ID = {check.id: check for check in REGISTRY}
 for _check in REGISTRY:
-    _check.run = providers.RUNNERS.get(_check.id, _check.run)
+    _check.run = providers.RUNNERS.get(_check.id) or repo.RUNNERS.get(_check.id) or _check.run
 
 
 def result(check, status, summary, evidence=None, credential=None):
@@ -98,6 +99,18 @@ def result(check, status, summary, evidence=None, credential=None):
 
 
 def run_check(check, ctx):
+    """Run one check; an offline or tool-missing not_run gains the check's extra evidence (deps.*)."""
+    out = _run_check(check, ctx)
+    extra = repo.NOT_RUN_EVIDENCE.get(check.id)
+    if extra and out["status"] == "not_run" and out["evidence"].get("reason") in ("offline", "tool_missing"):
+        try:
+            out["evidence"].update(extra(check, ctx))
+        except Exception:  # Evidence is best effort; the status stays not_run either way.
+            out["evidence"]["lock_changes_since_baseline"] = None
+    return out
+
+
+def _run_check(check, ctx):
     """Run one check. Missing prerequisites give not_run; values of credentials are never read here."""
     if ctx["offline"] and check.network:
         return result(check, "not_run", "offline run: network check skipped", {"reason": "offline"})

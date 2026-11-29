@@ -1,0 +1,9 @@
+# Shapes the scanner must NOT report (no secret value present). Synthetic, Task E4.
+RAZORPAY_KEY_ID=rzp_test_FAKE0000FAKE00
+PADDLE_API_KEY=pdl_sdbx_apikey_fake
+RENDER_API_KEY=rnd_fake
+DATABASE_URL=postgres://maison:maison@127.0.0.1:5432/maison
+DATABASE_URL=postgres://maison:${DATABASE_PASSWORD}@db.example.com/maison
+DATABASE_URL=postgres://maison:<password>@ep-x.neon.tech/maison
+-----BEGIN PUBLIC KEY-----
+CLOUDFLARE_API_TOKEN=

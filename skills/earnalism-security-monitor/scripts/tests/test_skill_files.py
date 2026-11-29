@@ -125,35 +125,43 @@ class SkillFileTests(unittest.TestCase):
 
 class MonitorStubTests(unittest.TestCase):
     def test_offline_run_reports_every_check_not_run_never_pass(self):
+        # Local repository checks (E4: repo.secrets, django.deploy) still run offline; every network
+        # check is not_run, and the run stays incomplete, never healthy.
+        local = {c.id for c in _monitor_module().REGISTRY if not c.network and c.run is not None}
+        self.assertTrue({"repo.secrets", "django.deploy"} <= local)
         with tempfile.TemporaryDirectory() as out:
             run = _monitor("--trigger", "manual", "--offline", "--out", out)
-            # Root ruling (E1 fix round 1): a run that measured nothing is incomplete, never healthy.
-            self.assertEqual(run.returncode, 2, run.stderr)
-            self.assertIn("incomplete", run.stderr)
             reports = list(Path(out).glob("security-monitor-*.json"))
             self.assertEqual(len(reports), 1)
             report = json.loads(reports[0].read_text(encoding="utf-8"))
+        failed = any(c["status"] == "fail" for c in report["checks"])
+        # Root ruling (E1 fix round 1): exit 1 on any measured failure, else 2 for an incomplete run.
+        self.assertEqual(run.returncode, 1 if failed else 2, run.stderr)
+        if not failed:
+            self.assertIn("incomplete", run.stderr)
         self.assertEqual(report["schema_version"], 1)
         self.assertEqual(report["trigger"], "manual")
         self.assertEqual({c["id"] for c in report["checks"]}, SPEC_CHECKS)
         for check in report["checks"]:
-            self.assertEqual(check["status"], "not_run", check["id"])
             self.assertEqual(set(check), {"id", "area", "severity", "status", "summary", "evidence", "needs"})
-        self.assertEqual(report["counts"]["pass"], 0)
-        self.assertEqual(report["counts"]["not_run"], len(SPEC_CHECKS))
+            if check["id"] in local:
+                self.assertIn(check["status"], ("pass", "fail", "error"), check["id"])
+            else:
+                self.assertEqual(check["status"], "not_run", check["id"])
+        measured = sum(1 for c in report["checks"] if c["status"] in ("pass", "fail"))
+        self.assertEqual(report["counts"]["not_run"], len(SPEC_CHECKS) - len(local))
         self.assertEqual(report["status"], "incomplete")
-        self.assertEqual(report["coverage"], 0.0)
-        self.assertIsNone(report["score"])
-        self.assertEqual(report["coverage_by_severity"]["critical"]["measured"], 0)
+        self.assertEqual(report["coverage"], round(measured / len(SPEC_CHECKS), 4))
+        self.assertEqual(report["coverage_by_severity"]["high"]["measured"], 0)
         self.assertNotIn("No action needed", run.stdout)
-        self.assertIn(f"Incomplete: 0 of {len(SPEC_CHECKS)} checks ran (coverage 0%)", run.stdout)
+        self.assertIn(f"Incomplete: {measured} of {len(SPEC_CHECKS)} checks ran", run.stdout)
         self.assertIn("Not checked", run.stdout)
         self.assertLessEqual(len(run.stdout.strip().splitlines()), 12)
 
     def test_after_deploy_report_name_and_ids(self):
         with tempfile.TemporaryDirectory() as out:
             run = _monitor("--trigger", "after_deploy", "--deploy-id", "dep-abc123",
-                           "--commit", "0" * 40, "--only", "repo.secrets,headers.csp", "--offline",
+                           "--commit", "0" * 40, "--only", "deps.node,headers.csp", "--offline",
                            "--out", out)
             self.assertEqual(run.returncode, 2, run.stderr)
             reports = list(Path(out).glob("security-monitor-*-after-deploy-dep-abc123.json"))
@@ -161,7 +169,7 @@ class MonitorStubTests(unittest.TestCase):
             report = json.loads(reports[0].read_text(encoding="utf-8"))
         self.assertEqual(report["deploy_id"], "dep-abc123")
         self.assertEqual(report["commit"], "0" * 40)
-        self.assertEqual([c["id"] for c in report["checks"]], ["headers.csp", "repo.secrets"])
+        self.assertEqual([c["id"] for c in report["checks"]], ["headers.csp", "deps.node"])
 
     def test_unknown_check_id_is_monitor_error(self):
         run = _monitor("--trigger", "manual", "--only", "no.such.check", "--offline")
