@@ -174,11 +174,16 @@ class Refund(models.Model):
     approved_at=models.DateTimeField(null=True)
     processed_at=models.DateTimeField(null=True)
     provider_refund_id=models.CharField(max_length=128,null=True,unique=True)
+    # Maison's earnings share of a processed Paddle refund, from the approved adjustment's `payout_totals` (spec 9):
+    # the revenue record deducts it in the payout currency. Razorpay refunds leave both empty (maison_refund_payout_guard).
+    payout_currency=models.CharField(max_length=3,null=True)
+    payout_earnings_minor=models.PositiveBigIntegerField(null=True)
     version=models.PositiveBigIntegerField(default=1)
     class Meta:
         db_table='maison_refund'
         permissions=[('approve_refund','Can approve one bounded refund proposal')]
-        constraints=[models.CheckConstraint(condition=Q(amount_minor__isnull=True)|Q(amount_minor__gt=0,amount_minor__lte=F('proposed_amount_minor')),name='maison_refund_proposal_bound')]
+        constraints=[models.CheckConstraint(condition=Q(amount_minor__isnull=True)|Q(amount_minor__gt=0,amount_minor__lte=F('proposed_amount_minor')),name='maison_refund_proposal_bound'),
+                     models.CheckConstraint(condition=Q(payout_currency__isnull=True,payout_earnings_minor__isnull=True)|Q(payout_currency__regex=r'^[A-Z]{3}$',payout_earnings_minor__isnull=False),name='maison_refund_payout_pair')]
     def save(self,*args,**kwargs):
         old=type(self).objects.filter(pk=self.pk).first()
         if old:

@@ -114,7 +114,7 @@ class IndiaFirstScreensTests(TestCase):
     def test_india_legal_copy_is_public_free_scope_without_worldwide_or_custody_claim(self):
         for path in ['/en/privacy/','/en/terms/','/en/contact/']:
             response=self.client.get(path);self.assertEqual(response.status_code,200)
-            self.assertContains(response,'Free access · Updated 22 November 2026')
+            self.assertContains(response,'Free access · Updated 28 November 2026')
             self.assertContains(response,'drafts remain private')
             self.assertNotContains(response,'Current accounts belong to authorized adult staff/testers')
             self.assertNotContains(response,'ronik18@gmail.com')

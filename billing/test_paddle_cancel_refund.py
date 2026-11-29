@@ -305,6 +305,8 @@ class PaddleCancelRefundTests(PaddleFixtures, TestCase):
         sub.refresh_from_db()
         self.assertEqual(refund.status, 'processed')
         self.assertIsNotNone(refund.processed_at)
+        # Task 10: Maison's earnings share of the refund, from the adjustment's payout_totals, for the revenue record.
+        self.assertEqual((refund.payout_currency, refund.payout_earnings_minor), ('USD', 344))
         self.assertEqual((payment.status, order.fulfillment_status), ('refunded', 'refunded'))
         self.assertIsNotNone(Entitlement.objects.get(order=order).revoked_at)
         self.assertTrue(sub.cancel_at_period_end)
@@ -313,6 +315,19 @@ class PaddleCancelRefundTests(PaddleFixtures, TestCase):
         with self.assertRaises(DomainError) as error:
             request_refund(self.user, order.pk, uuid.uuid4(), 'other', 'Again')
         self.assertEqual(error.exception.code, 'refund_unavailable')
+
+    def test_approved_refund_without_payout_totals_waits_for_review(self):
+        from .refunds import apply_refund_adjustment
+        order, _, payment = self.paid()
+        refund = self.approved_refund(order, payment)
+        for changes in ({'payout_totals': None}, {'payout_totals': {'currency_code': 'GBP', 'earnings': '344'}},
+                        {'payout_totals': {'currency_code': 'USD', 'earnings': '-344'}}):
+            with self.assertRaises(DomainError) as error:
+                apply_refund_adjustment(refund.pk, adjustment(payment, 'approved', refund=refund, **changes))
+            self.assertEqual(error.exception.code, 'awaiting_resolution')
+        refund.refresh_from_db(); payment.refresh_from_db()
+        self.assertEqual((refund.status, refund.payout_earnings_minor, payment.status), ('approved', None, 'captured'))
+        self.assertIsNone(Entitlement.objects.get(order=order).revoked_at)
 
     def test_refund_after_unknown_create_reconciles_by_get(self):
         order, _, payment = self.paid()

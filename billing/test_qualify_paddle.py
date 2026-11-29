@@ -118,6 +118,8 @@ class FakePaddle:
         record.update(id=new_id('adj'), transaction_id=txn_id, status='pending_approval', reason=f'Maison refund {refund.id}',
                       subscription_id=SUB, customer_id=customer_for(self.test.owner))
         record['totals'].update(total=str(refund.payment.amount_minor), currency_code=refund.payment.currency)
+        # Task 10: the refunded earnings share is read from payout_totals in the payment's payout currency.
+        record['payout_totals'].update(currency_code=refund.payment.payout_currency, earnings=str(refund.payment.payout_earnings_minor))
         self.adjustment = record
         return copy.deepcopy(record)
 

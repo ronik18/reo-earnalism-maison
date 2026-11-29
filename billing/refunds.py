@@ -104,6 +104,18 @@ def _adjustment_holds(adj,payment,row):
             and row.amount_minor==payment.amount_minor and adj.get('reason')==_maison_reason(row))
 
 
+def _refund_payout(adj,payment):
+    """Maison's earnings share of an approved refund adjustment, from its `payout_totals` (spec 9), in the payment's
+    payout currency. A missing, malformed or foreign-currency share is never guessed: the refund waits for review."""
+    from .paddle_lifecycle import _amount
+    payout=adj.get('payout_totals') if isinstance(adj.get('payout_totals'),dict) else {}
+    try:earnings=_amount(payout.get('earnings'))
+    except DomainError:earnings=None
+    if earnings is None or payout.get('currency_code')!=payment.payout_currency:
+        raise DomainError('awaiting_resolution','Refund adjustment payout totals are missing or in another payout currency.',409)
+    return payout['currency_code'],earnings
+
+
 def paddle_refund(job,refund_id):
     from . import paddle
     from .gates import provider_mode
@@ -176,7 +188,9 @@ def apply_refund_adjustment(refund_id,adj):
             raise DomainError('awaiting_resolution','Refund state changed during reconciliation.',409)
         if (row.provider_refund_id,row.status)!=(identity,state):
             row.provider_refund_id=identity;row.status=state;row.version+=1
-            if state=='processed':row.processed_at=timezone.now()
+            if state=='processed':
+                row.processed_at=timezone.now()
+                row.payout_currency,row.payout_earnings_minor=_refund_payout(adj,payment)
             row.save()
         cancel=False
         if state=='processed':

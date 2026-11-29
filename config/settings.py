@@ -255,7 +255,7 @@ if not LOCAL and (urlparse(PUBLIC_BASE_URL).scheme != 'https' or not urlparse(PU
     raise ImproperlyConfigured('A canonical HTTPS PUBLIC_BASE_URL is required')
 DEFAULT_FROM_EMAIL = os.getenv('EMAIL_FROM_ADDRESS', 'maison@localhost.test' if LOCAL else '')
 SUPPORT_EMAIL = os.getenv('SUPPORT_EMAIL', '')
-PRIVACY_NOTICE_VERSION = 'earnalism-privacy-2026-11-21-india-v1'
+PRIVACY_NOTICE_VERSION = 'earnalism-privacy-2026-11-28-v2'
 # Owner-authorized India-first direct electronic permission. This records the
 # authenticated adult/parent's declarations, not independently verified identity.
 # Other countries and automated guardian disclosure rights remain unactivated.
