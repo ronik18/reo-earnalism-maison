@@ -63,6 +63,29 @@ def queue_dispute_cancel(row):
         'not_before':timezone.now(),'status':'pending' if ready else 'blocked','error_code':'' if ready else 'provider_not_qualified'})
     return job
 
+def queue_test_cancel(row):
+    """Owner answer (b), 29 Nov 2026: at the end of an attended qualification run the TEST-ONLY Paddle sandbox
+    subscription is cancelled immediately, so the US and GB runs can follow on the same day. Real subscriptions keep
+    period-end cancel (D9): anything that is not a test-only Paddle subscription in sandbox mode is refused here.
+    GET first, one POST (`effective_from=immediately`), done only once Paddle reports `canceled`."""
+    from django.db import transaction
+    from .gates import provider_mode
+    try:mode=provider_mode('paddle')
+    except DomainError:mode=None
+    if row.provider!='paddle' or row.plan.offer.test_only is not True or mode!='sandbox' or not manage_available(row):
+        raise DomainError('immediate_cancel_refused','Only a running test-only Paddle sandbox subscription is cancelled immediately.',409)
+    with transaction.atomic():
+        locked=Subscription.objects.select_for_update().get(pk=row.pk)
+        if not locked.cancel_at_period_end:
+            locked.cancel_at_period_end=True;locked.cancellation_requested_at=timezone.now();locked.version+=1
+            locked.save(update_fields=['cancel_at_period_end','cancellation_requested_at','version'])
+        job,created=OutboxJob.objects.get_or_create(dedupe_key=f'subscription.cancel:qualification:{locked.pk}',defaults={'kind':'subscription_reconcile','actor':locked.user,
+            'payload':{'action':'subscription.cancel','resource_id':str(locked.pk),'provider':'paddle','provider_mode':mode,
+                       'provider_resource_id':locked.provider_subscription_id,'effective_from':'immediately','reason':'qualification'},
+            'not_before':timezone.now(),'status':'pending','error_code':''})
+        if created:audit(locked.user,'subscription.qualification_cancel_requested',locked,{'effective_from':'immediately'})
+    return job
+
 def cancel_existing(user,subscription_id,data,base,key):
     if data.get('at_period_end') is not True:
         raise DomainError('validation_error','Cancellation must preserve the paid period.',422)

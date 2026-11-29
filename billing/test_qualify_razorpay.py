@@ -19,7 +19,7 @@ from django.test import SimpleTestCase, TestCase, override_settings
 
 from core.jobs import run_due_jobs
 from . import tests as fixtures
-from .models import Entitlement, Order, Payment, PaymentEvent, Refund
+from .models import Entitlement, Offer, Order, Payment, PaymentEvent, Refund
 from .qualification import Evidence, EvidenceUnsafe, NeedsOwner, run_steps
 from .test_purchase_gate import QUALIFIER, RAZORPAY_TEST, open_founding_offers
 from .testing import declare_residence
@@ -96,16 +96,19 @@ class QualifyRazorpaySandboxTests(TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(steps['preflight']['status'], 'failed')
         self.assertIn('webhook_signing_configured', steps['preflight']['facts']['failed_checks'])
-        self.assertEqual({row['status'] for name, row in steps.items() if name != 'preflight'}, {'not_observed'})
+        self.assertEqual({row['status'] for name, row in steps.items() if name not in ('preflight', 'test_offer_activated', 'test_offer_deactivated')},
+                         {'not_observed'})
+        self.assertEqual((steps['test_offer_activated']['status'], steps['test_offer_deactivated']['status']), ('passed', 'passed'))
         self.assertEqual(evidence['status'], 'failed')
         self.assertFalse(Order.objects.exists())
         self.checkout_client.assert_not_called()
+        self.assertFalse(Offer.objects.filter(active=True, code='founding-pass-month').exists())
 
     def test_full_run_with_mocked_provider_writes_all_steps_passed(self):
         code, evidence, steps, out = self.run_command()
         self.assertEqual(code, 0, out)
-        self.assertEqual(list(steps), ['preflight', 'order_created', 'buyer_paid', 'webhook_received', 'entitlement_platform',
-                                       'sandbox_invoice', 'refund_processed', 'entitlement_revoked', 'live_refused'])
+        self.assertEqual(list(steps), ['test_offer_activated', 'preflight', 'order_created', 'buyer_paid', 'webhook_received', 'entitlement_platform',
+                                       'sandbox_invoice', 'refund_processed', 'entitlement_revoked', 'live_refused', 'test_offer_deactivated'])
         self.assertEqual({row['status'] for row in steps.values()}, {'passed'})
         self.assertEqual((evidence['status'], evidence['provider'], evidence['mode']), ('passed', 'razorpay', 'test'))
         self.assertEqual(evidence['buyer_sha256'], hashlib.sha256(QUALIFIER.encode()).hexdigest())
@@ -121,6 +124,13 @@ class QualifyRazorpaySandboxTests(TestCase):
         self.assertEqual(steps['refund_processed']['facts']['provider_refund_id'], 'rfnd_qualfixture')
         self.assertEqual(steps['live_refused']['facts']['mode_switch_refused'], 'provider_not_enabled')
         self.assertEqual(steps['live_refused']['facts']['unapproved_live_refused'], 'provider_not_enabled')
+        # Owner answer (a): the test-only offer was switched on and off with an audit row each.
+        from core.models import AuditEvent
+        opened, closed = steps['test_offer_activated']['facts'], steps['test_offer_deactivated']['facts']
+        self.assertEqual(AuditEvent.objects.get(pk=opened['audit_id']).action, 'billing.qualification_offer_opened')
+        self.assertEqual(AuditEvent.objects.get(pk=closed['audit_id']).action, 'billing.qualification_offer_closed')
+        self.assertEqual(closed['opened_audit_id'], opened['audit_id'])
+        self.assertFalse(Offer.objects.get(pk=opened['offer_id']).active)
         # The rows behind the evidence: captured, then refunded and revoked.
         self.assertEqual(Payment.objects.get().status, 'refunded')
         self.assertEqual(Refund.objects.get().status, 'processed')
@@ -135,6 +145,7 @@ class QualifyRazorpaySandboxTests(TestCase):
         self.assertEqual(steps['order_created']['status'], 'passed')
         self.assertEqual(steps['buyer_paid']['status'], 'needs_owner')
         self.assertEqual(steps['buyer_paid']['facts']['waited_seconds'], 1)
+        self.assertEqual(steps['test_offer_deactivated']['status'], 'passed')
         for name in ('webhook_received', 'entitlement_platform', 'sandbox_invoice', 'refund_processed', 'entitlement_revoked', 'live_refused'):
             self.assertEqual(steps[name]['status'], 'not_observed')
             self.assertEqual(steps[name]['facts'], {})
@@ -147,15 +158,18 @@ class QualifyRazorpaySandboxTests(TestCase):
         declare_residence(other, 'IN')
         code, _, steps, _ = self.run_command(buyer='other-staff@example.test')
         self.assertEqual(code, 1)
-        self.assertEqual(steps['preflight']['status'], 'failed')
-        self.assertIn('buyer_listed_as_qualifier', steps['preflight']['facts']['failed_checks'])
+        # Owner answer (a): only the single qualifier may switch the test-only offer on; nothing else runs.
+        self.assertEqual((steps['test_offer_activated']['status'], steps['test_offer_activated']['facts']['error_code']),
+                         ('failed', 'qualification_actor_refused'))
+        self.assertEqual(steps['preflight']['status'], 'not_observed')
+        self.assertNotIn('test_offer_deactivated', steps)
         self.assertFalse(Order.objects.exists())
         # F32: the qualifier is the owner's staff account only; a second listed account fails preflight too.
         self.path.unlink()
         with override_settings(MAISON_SANDBOX_QUALIFIERS=frozenset({QUALIFIER, 'other-staff@example.test'})):
             code, _, steps, _ = self.run_command()
         self.assertEqual(code, 1)
-        self.assertEqual(steps['preflight']['facts']['failed_checks'], ['only_buyer_listed'])
+        self.assertEqual(steps['test_offer_activated']['facts']['error_code'], 'qualification_actor_refused')
         self.assertFalse(Order.objects.exists())
 
     def test_existing_evidence_is_never_overwritten(self):
@@ -192,7 +206,7 @@ class EvidenceTests(SimpleTestCase):
         evidence = Evidence(self.path, 'razorpay', mode='test')
         refused = [
             {'note': 'rzp_test_AbC123'}, {'note': 'RZP_LIVE_AbC123'}, {'note': 'whsec_abc'}, {'note': 'pdl_sdbx_apikey_x'},
-            {'note': 'pdl_live_x'}, {'note': 'pdl_ntfset_x'}, {'note': 'Bearer x'}, {'note': 'basic dXNlcjpwYXNz'},
+            {'note': 'pdl_live_x'}, {'note': 'pdl_ntfset_x'}, {'note': 'Bearer abcdefghijklmnop1234'}, {'note': 'basic dXNlcjpwYXNzd29yZDEyMzQ='},
             {'note': 'owner＠example.test'}, {'note': 'owner%40example.test'}, {'note': 'owner%2540example.test'},
             {'note': ['ok', {'deep': 'rzp_test_x'}]}, {'note': ('ok', 'whsec_x')},
             {'password': 'x'}, {'db_passwd': 'x'}, {'Authorization': 'x'}, {'credential_id': 'x'}, {'cookie': 'x'}, {'session_id': 'x'},

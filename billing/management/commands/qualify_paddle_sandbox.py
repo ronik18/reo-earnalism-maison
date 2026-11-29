@@ -10,6 +10,13 @@ passes only on rows the worker wrote after reading Paddle's API, plus a fresh re
 wait that times out is `needs_owner`. Exit codes: 0 all required steps passed, 1 a step failed, 2 a step needs the
 owner. The evidence JSON is also printed to stdout (a Render one-off job has no durable disk).
 
+Owner answers 29 Nov 2026: (a) the run first switches on the audited test-only offer for the bought unit
+(`billing.qualification_offer.open_test_offer`, step `test_offer_activated`, audit row id in the evidence) and switches
+it off in a `finally` (`test_offer_deactivated`), also on failure, timeout or interruption; (b) after the refund the
+test-only subscription is cancelled immediately (`subscription_cancelled`, Paddle GET shows `canceled`), and the
+`finally` does the same when the run stopped earlier with a subscription bound, so US and GB can run the same day. Real
+subscriptions keep period-end cancel; `cancel_scheduled` still observes the period-end cancel first.
+
 Paddle is called through the module (`paddle.PaddleClient()`, F21); every call here is a GET except what the real
 services do (transaction create, cancel, refund), each behind its own attempt marker.
 
@@ -47,8 +54,8 @@ from core.api import DomainError
 
 EXIT = {'passed': 0, 'failed': 1, 'needs_owner': 2, 'not_observed': 1}
 MARKET_CURRENCY = {'US': 'USD', 'GB': 'GBP'}
-STEPS = ('preflight', 'order_created', 'buyer_paid', 'webhook_verified', 'tax_recorded', 'subscription_active',
-         'entitlement_to_period_end', 'portal_link', 'cancel_scheduled', 'refund_processed', 'entitlement_revoked', 'renewal',
+STEPS = ('test_offer_activated', 'preflight', 'order_created', 'buyer_paid', 'webhook_verified', 'tax_recorded', 'subscription_active',
+         'entitlement_to_period_end', 'portal_link', 'cancel_scheduled', 'refund_processed', 'entitlement_revoked', 'subscription_cancelled', 'renewal',
          'live_refused')
 _AMOUNT = re.compile(r'[0-9]{1,15}')
 
@@ -139,14 +146,80 @@ class Command(BaseCommand):
             mode = 'unknown'
         self.evidence = Evidence(path, 'paddle', mode=mode, buyer=self.buyer_email)
         steps = [(name, getattr(self, 'step_' + name)) for name in STEPS]
-        status = qualification.run_steps(self.evidence, steps, report=lambda name, state: self.stdout.write(f'{name}: {state}'))
-        data = self.evidence.write()
-        self.stdout.write(json.dumps(data, indent=2, sort_keys=True))
+        try:
+            qualification.run_steps(self.evidence, steps, report=self._report)
+        finally:
+            # Owner answers (a), (b): also on failure, timeout or interruption, cancel the test-only subscription at once
+            # and switch the test-only offer off again; the evidence is written after both.
+            self._cleanup()
+            data = self.evidence.write()
+            self.stdout.write(json.dumps(data, indent=2, sort_keys=True))
+        status = self.evidence.status
         if status != 'passed':
             raise CommandError(f'Paddle sandbox qualification ({self.market}) is {status}; see the evidence steps.', returncode=EXIT[status])
         self.stdout.write(self.style.SUCCESS(f'Paddle sandbox qualification ({self.market}) passed (sandbox only; no live merchant claim).'))
 
     # Helpers -------------------------------------------------------------------------------------------------------
+    def _report(self, name, state):
+        self.stdout.write(f'{name}: {state}')
+
+    def _record(self, name, fn):
+        """Run one cleanup step outside `run_steps` (it ran, or must run, even after an earlier stop)."""
+        try:
+            facts = fn()
+            self.evidence.step(name, 'passed', **facts)
+        except qualification.StepOutcome as outcome:
+            try:
+                self.evidence.step(name, outcome.status, **outcome.facts)
+            except qualification.EvidenceUnsafe:
+                self.evidence.step(name, 'failed', error_code='evidence_unsafe')
+        except Exception as error:  # noqa: BLE001 - fail closed, code only
+            self.evidence.step(name, 'failed', **qualification.error_facts(error))
+        self._report(name, self.evidence.status_of(name))
+
+    def _cleanup(self):
+        sub = self._run_subscription()
+        if sub is not None and self.evidence.status_of('subscription_cancelled') != 'passed':
+            self._record('subscription_cancelled', lambda: self._cancel_immediately(sub, min(self.wait, 600)))
+        if self.state.get('opened'):
+            from billing.qualification_offer import close_test_offer
+            self._record('test_offer_deactivated', lambda: close_test_offer(self.state['actor'], self.state['opened']))
+
+    def _run_subscription(self):
+        """This run's test-only Paddle subscription that is still running, if one was bound."""
+        from billing.paddle_lifecycle import RUNNING
+        from billing.subscription_models import Subscription
+        order = self.state.get('order')
+        if order is None:
+            return None
+        order.refresh_from_db()
+        if not order.subscription_id:
+            return None
+        return Subscription.objects.select_related('plan__offer').filter(
+            pk=order.subscription_id, provider='paddle', plan__offer__test_only=True, status__in=RUNNING).first()
+
+    def _cancel_immediately(self, sub, seconds):
+        from billing import subscriptions
+        job = subscriptions.queue_test_cancel(sub)
+        key = job.dedupe_key
+
+        def cancelled():
+            self._job_failure(key)
+            sub.refresh_from_db()
+            return sub if sub.status == 'cancelled' else None
+        done = wait_for(cancelled, seconds=seconds, interval=self.poll, tick=qualification.run_worker)
+        if done is None:
+            raise NeedsOwner(waited_seconds=seconds, observed='Paddle immediate cancel not confirmed yet', **self._last_error(key))
+        record = self._client().get_subscription(sub.provider_subscription_id)
+        job.refresh_from_db()
+        facts = {'subscription_id': str(sub.id), 'provider_subscription_id': sub.provider_subscription_id, 'test_only': True,
+                 'effective_from': 'immediately', 'paddle_status': record.get('status'), 'local_status': sub.status,
+                 'canceled_at': record.get('canceled_at') if isinstance(record.get('canceled_at'), str) else None,
+                 'cancel_job_status': job.status}
+        if record.get('status') != 'canceled':
+            raise StepFailed(error_code='immediate_cancel_not_confirmed', **facts)
+        return facts
+
     def _wait(self, check):
         return wait_for(check, seconds=self.wait, interval=self.poll, tick=qualification.run_worker)
 
@@ -211,6 +284,16 @@ class Command(BaseCommand):
         return response.status_code, data if isinstance(data, dict) else {}
 
     # Steps ---------------------------------------------------------------------------------------------------------
+    def step_test_offer_activated(self):
+        """Owner answer (a): switch on the test-only offer for this run only, audited, as the owner's staff account."""
+        from billing import market_pass
+        from billing.qualification_offer import open_test_offer
+        actor = self._user(self.buyer_email)
+        plan = market_pass.latest_market_plans(self.market).get(self.unit)
+        opened = open_test_offer(actor, plan.offer if plan else None)
+        self.state.update(actor=actor, opened=opened)
+        return opened
+
     def step_preflight(self):
         from billing import checkout, market_pass, paddle
         from billing.gates import is_sandbox_qualifier, provider_mode
@@ -244,13 +327,16 @@ class Command(BaseCommand):
         offers_ok = {}
         for unit, plan in plans.items():
             offer = plan.offer if plan else None
-            offers_ok[unit] = bool(plan and plan.merchant_approved_at and offer.test_only and offer.approved and offer.active
-                                   and offer.kind == 'pass_subscription' and plan.provider == 'paddle'
+            offers_ok[unit] = bool(plan and offer.test_only and offer.kind == 'pass_subscription' and plan.provider == 'paddle'
                                    and (offer.market, offer.provider, offer.currency) == (self.market, 'paddle', currency)
                                    and plan.provider_plan_id == price_ids.get(offer.code))
-            checks[f'test_offer_active_{unit}'] = offers_ok[unit]
+            checks[f'test_offer_qualifiable_{unit}'] = offers_ok[unit]
+        bought = plans.get(self.unit)
+        checks['test_offer_active'] = bool(offers_ok.get(self.unit) and bought.merchant_approved_at and bought.offer.approved
+                                           and bought.offer.active and str(bought.offer.pk) == self.state.get('opened', {}).get('offer_id'))
         price_codes, client = {}, None
-        if configuration is None:
+        # Review fix 3: no Paddle client and no GET unless this is the sandbox environment with live not approved.
+        if configuration is None and checks['paddle_sandbox_env'] and checks['live_not_approved']:
             client = self._client()
         for unit, plan in plans.items():
             price_codes[unit] = (_code(lambda plan=plan: verify_price(client, plan, plan.offer))
@@ -268,7 +354,7 @@ class Command(BaseCommand):
             codes_seen = {name: code for name, code in (('configuration', configuration), ('eligible', eligible),
                                                         *((f'verify_price_{u}', c) for u, c in price_codes.items())) if code}
             raise StepFailed(checks=checks, failed_checks=failed, error_codes=codes_seen)
-        self.state.update(buyer=buyer, approver=approver, offer=offer, plan=plans[self.unit], client=client)
+        self.state.update(buyer=buyer, approver=approver, offer=offer, plan=plans[self.unit])
         return {'checks': checks, 'market': self.market, 'unit': self.unit, 'offer_code': offer.code, 'offer_version': offer.version,
                 'price_minor': offer.price_minor, 'currency': offer.currency,
                 'price_ids': {unit: plan.provider_plan_id for unit, plan in plans.items()},
@@ -439,6 +525,7 @@ class Command(BaseCommand):
         if status != 200 or not parts or parts.scheme != 'https' or not parts.hostname:
             raise StepFailed(http_status=status, error_code=data.get('code') or 'portal_unavailable')
         return {'http_status': status, 'url_scheme': parts.scheme, 'portal_host': parts.hostname, 'url_stored': False,
+                'reauth_stamped_by_command': True,
                 'cache_control': response.get('Cache-Control'), 'expires': data.get('expires')}
 
     def step_cancel_scheduled(self):
@@ -470,7 +557,7 @@ class Command(BaseCommand):
         facts = {'review_http_status': review_status, 'confirm_http_status': confirm_status, 'scheduled_change_action': change.get('action'),
                  'scheduled_change_effective_at': change.get('effective_at') if isinstance(change.get('effective_at'), str) else None,
                  'paddle_status': record.get('status'), 'cancel_at_period_end': sub.cancel_at_period_end, 'local_status': sub.status,
-                 'paid_period_kept': entitlement.revoked_at is None, 'cancel_job_status': job.status}
+                 'paid_period_kept': entitlement.revoked_at is None, 'cancel_job_status': job.status, 'reauth_stamped_by_command': True}
         if change.get('action') != 'cancel' or record.get('status') != 'active' or not sub.cancel_at_period_end or entitlement.revoked_at:
             raise StepFailed(error_code='cancel_not_scheduled', **facts)
         return facts
@@ -524,13 +611,22 @@ class Command(BaseCommand):
         return {'entitlement_id': str(entitlement.id), 'revoked_at': _iso(entitlement.revoked_at), 'active_entitlements': active,
                 'fulfillment_status': order.fulfillment_status, 'payment_status': payment.status}
 
+    def step_subscription_cancelled(self):
+        """Owner answer (b): the test-only subscription is cancelled immediately at the end of the run (real
+        subscriptions keep period-end cancel), confirmed by a Paddle GET showing `canceled`."""
+        sub = self._run_subscription()
+        if sub is None:
+            raise StepFailed(error_code='no_running_test_subscription')
+        return self._cancel_immediately(sub, self.wait)
+
     def step_renewal(self):
         """Never observed in an attended window: the first renewal falls due a billing period later, and this run has
-        already scheduled the cancellation. Covered by the mocked renewal tests (billing.test_paddle_lifecycle)."""
+        already cancelled the test subscription. Covered by the mocked renewal tests (billing.test_paddle_lifecycle)."""
         sub = self.state.get('subscription')
         if sub is not None:
             sub.refresh_from_db()
         raise NotObserved(reason='renewal_not_due_in_attended_window', cancel_at_period_end=bool(sub and sub.cancel_at_period_end),
+                          subscription_status=sub.status if sub else None,
                           covered_by='billing.test_paddle_lifecycle.PaddleLifecycleTests.test_renewal_creates_cycle_order_and_extends')
 
     def step_live_refused(self):

@@ -6,6 +6,8 @@
 Runs on the deployed service in Razorpay test mode while free access stays on. The buyer is the owner's staff account,
 the only entry of MAISON_SANDBOX_QUALIFIERS (preflight F32). The command creates the order through the real checkout
 service and runs the real outbox worker; the buyer pays with a Razorpay test method at the printed checkout path.
+The run first switches on the audited test-only founding offer (`test_offer_activated`, owner answer (a) of
+29 Nov 2026) and switches it off in a finally (`test_offer_deactivated`), also on failure or timeout.
 Every step passes only on rows the worker wrote after reading Razorpay's API; a wait that times out is `needs_owner`.
 Exit codes: 0 all passed, 1 a step failed, 2 a step needs the owner. The evidence JSON is also printed to stdout
 (a Render one-off job has no durable disk).
@@ -25,7 +27,7 @@ from core.api import DomainError
 
 EXIT = {'passed': 0, 'failed': 1, 'needs_owner': 2, 'not_observed': 1}
 TERRITORY = 'IN'
-STEPS = ('preflight', 'order_created', 'buyer_paid', 'webhook_received', 'entitlement_platform', 'sandbox_invoice',
+STEPS = ('test_offer_activated', 'preflight', 'order_created', 'buyer_paid', 'webhook_received', 'entitlement_platform', 'sandbox_invoice',
          'refund_processed', 'entitlement_revoked', 'live_refused')
 
 
@@ -74,9 +76,18 @@ class Command(BaseCommand):
             mode = 'unknown'
         self.evidence = Evidence(path, 'razorpay', mode=mode, buyer=self.buyer_email)
         steps = [(name, getattr(self, 'step_' + name)) for name in STEPS]
-        status = qualification.run_steps(self.evidence, steps, report=lambda name, state: self.stdout.write(f'{name}: {state}'))
-        data = self.evidence.write()
-        self.stdout.write(json.dumps(data, indent=2, sort_keys=True))
+        report = lambda name, state: self.stdout.write(f'{name}: {state}')  # noqa: E731
+        try:
+            qualification.run_steps(self.evidence, steps, report=report)
+        finally:
+            # Owner answer (a), 29 Nov 2026: the test-only offer is switched off again whatever happened; evidence after.
+            if self.state.get('opened'):
+                from billing.qualification_offer import close_test_offer
+                qualification.run_steps(self.evidence, [('test_offer_deactivated',
+                                                         lambda: close_test_offer(self.state['actor'], self.state['opened']))], report=report)
+            data = self.evidence.write()
+            self.stdout.write(json.dumps(data, indent=2, sort_keys=True))
+        status = self.evidence.status
         if status != 'passed':
             raise CommandError(f'Razorpay test-mode qualification is {status}; see the evidence steps.', returncode=EXIT[status])
         self.stdout.write(self.style.SUCCESS('Razorpay test-mode qualification passed (test mode only; no live merchant claim).'))
@@ -102,6 +113,17 @@ class Command(BaseCommand):
         return get_user_model().objects.filter(email__iexact=email).first()
 
     # Steps ---------------------------------------------------------------------------------------------------------
+    def step_test_offer_activated(self):
+        """Owner answer (a), 29 Nov 2026: switch on the latest test-only founding offer of the unit for this run only,
+        audited, as the owner's staff account (the single sandbox qualifier); switched off again in `handle`'s finally."""
+        from billing import founding
+        from billing.qualification_offer import open_test_offer
+        actor = self._staff(self.buyer_email)
+        plan = founding.latest_founding_plans().get(self.unit)
+        opened = open_test_offer(actor, plan.offer if plan else None)
+        self.state.update(actor=actor, opened=opened)
+        return opened
+
     def step_preflight(self):
         from billing import checkout, founding, razorpay
         from billing.gates import is_sandbox_qualifier, provider_mode

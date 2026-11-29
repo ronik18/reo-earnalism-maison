@@ -262,7 +262,10 @@ def paddle_cancel(job):
     with transaction.atomic():
         sub=Subscription.objects.select_for_update().select_related('plan__offer').get(pk=job.payload['resource_id'])
         immediate=job.payload.get('effective_from')=='immediately'
-        if sub.user_id!=job.actor_id or not sub.cancel_at_period_end or (immediate and not sub.disputed_at):
+        # Immediate cancel only after a chargeback, or for a test-only sandbox subscription at the end of a qualification
+        # run (owner answer (b), 29 Nov 2026); every other cancel is period-end.
+        qualification=job.payload.get('reason')=='qualification' and sub.plan.offer.test_only is True and mode=='sandbox'
+        if sub.user_id!=job.actor_id or not sub.cancel_at_period_end or (immediate and not (sub.disputed_at or qualification)):
             reject('Cancellation intent does not match the owned agreement.')
         if sub.provider!='paddle' or not sub.provider_subscription_id or not sub.provider_customer_id or sub.plan.offer.test_only!=(mode=='sandbox'):
             raise DomainError('provider_not_qualified','Agreement is not bound to the configured Paddle environment.',409)

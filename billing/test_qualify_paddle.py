@@ -15,6 +15,7 @@ import json
 import tempfile
 import time
 import uuid
+from datetime import timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -24,6 +25,7 @@ from django.core.management.base import CommandError
 from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
 from django.utils import timezone
 
+from core.api import DomainError
 from core.jobs import run_due_jobs
 from core.models import OutboxJob
 from .models import Entitlement, Order, Payment, PaymentEvent, Refund
@@ -37,8 +39,10 @@ SECRET = PADDLE_SANDBOX['PADDLE_WEBHOOK_SECRETS'][0]
 SETTINGS = dict(PADDLE_SANDBOX, FREE_ACCESS_ENABLED=True, MAISON_SANDBOX_QUALIFIERS=frozenset({QUALIFIER}))
 TXN = 'txn_01qualifysandbox000000000a'
 SUB = 'sub_01qualifysandbox000000000a'
-STEPS = ['preflight', 'order_created', 'buyer_paid', 'webhook_verified', 'tax_recorded', 'subscription_active',
-         'entitlement_to_period_end', 'portal_link', 'cancel_scheduled', 'refund_processed', 'entitlement_revoked', 'renewal', 'live_refused']
+STEPS = ['test_offer_activated', 'preflight', 'order_created', 'buyer_paid', 'webhook_verified', 'tax_recorded', 'subscription_active',
+         'entitlement_to_period_end', 'portal_link', 'cancel_scheduled', 'refund_processed', 'entitlement_revoked', 'subscription_cancelled',
+         'renewal', 'live_refused', 'test_offer_deactivated']
+RUN_STEPS = STEPS[:-1]  # test_offer_deactivated is the finally's step
 
 
 def new_id(prefix):
@@ -53,6 +57,8 @@ class FakePaddle:
         self.paid = False
         self.txn = None
         self.cancelled = False
+        self.canceled_now = False
+        self.portal_answer = None
         self.adjustment = None
         self.calls = []
 
@@ -89,17 +95,22 @@ class FakePaddle:
         record.update(id=sub_id, customer_id=customer_for(self.test.owner), current_billing_period=period, next_billed_at=period['ends_at'])
         if self.cancelled:
             record['scheduled_change'] = {'action': 'cancel', 'effective_at': period['ends_at'], 'resume_at': None}
+        if self.canceled_now:
+            record.update(status='canceled', scheduled_change=None, canceled_at=timezone.now().isoformat(), next_billed_at=None)
         return record
 
     def cancel_subscription(self, sub_id, effective_from='next_billing_period'):
-        self.calls.append('cancel_subscription')
-        assert effective_from == 'next_billing_period'
-        self.cancelled = True
+        self.calls.append('cancel_subscription:' + effective_from)
+        assert effective_from in ('next_billing_period', 'immediately')
+        if effective_from == 'immediately':
+            self.canceled_now = True
+        else:
+            self.cancelled = True
         return self.get_subscription(sub_id)
 
     def create_portal_session(self, customer_id, subscription_ids=()):
         self.calls.append('create_portal_session')
-        return {**fixture('api-portal-session.json'), 'customer_id': customer_id}
+        return self.portal_answer or {**fixture('api-portal-session.json'), 'customer_id': customer_id}
 
     def create_refund(self, txn_id, refund):
         self.calls.append('create_refund')
@@ -128,6 +139,12 @@ class QualifyPaddleSandboxTests(TestCase):
         declare_residence(self.owner, self.market)
         open_market(self.owner, 'US')
         open_market(self.owner, 'GB')
+        # As in production before a run (concern 1 of the first report): nothing approved, active or merchant-approved;
+        # the run's audited test_offer_activated step switches the bought unit on (owner answer (a)).
+        from .models import Offer
+        from .subscription_models import BillingPlan
+        Offer.objects.update(approved=False, active=False)
+        BillingPlan.objects.update(merchant_approved_at=None)
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.path = Path(self.tmp.name) / f'paddle-sandbox-{self.market}-test.json'
@@ -137,7 +154,7 @@ class QualifyPaddleSandboxTests(TestCase):
         for target, kwargs in (('billing.qualification._sleep', {}), ('billing.qualification._clock', {'side_effect': itertools.count(0, 5)}),
                                ('billing.provider_http.request_json', {'side_effect': AssertionError('no network in tests')})):
             patch(target, **kwargs).start()
-        patch('billing.paddle.PaddleClient', return_value=self.fake).start()
+        self.client_class = patch('billing.paddle.PaddleClient', return_value=self.fake).start()
         self.addCleanup(patch.stopall)
 
     def deliver(self, event_type, resource_id):
@@ -189,6 +206,18 @@ class QualifyPaddleSandboxTests(TestCase):
         self.assertEqual(code, 0, out)
         self.assertEqual(list(steps), STEPS)
         self.assertEqual({name: row['status'] for name, row in steps.items() if name != 'renewal'}, {name: 'passed' for name in STEPS if name != 'renewal'})
+        # Owner answers (a) and (b): audited switch-on/off of the bought unit's test-only offer; immediate cancel of the
+        # test-only subscription confirmed by a Paddle GET.
+        from core.models import AuditEvent
+        from .models import Offer
+        opened, closed = steps['test_offer_activated']['facts'], steps['test_offer_deactivated']['facts']
+        self.assertEqual(AuditEvent.objects.get(pk=opened['audit_id']).action, 'billing.qualification_offer_opened')
+        self.assertEqual(AuditEvent.objects.get(pk=closed['audit_id']).action, 'billing.qualification_offer_closed')
+        self.assertEqual((opened['previous_active'], opened['merchant_approval_set'], closed['offer_active']), (False, True, False))
+        self.assertFalse(Offer.objects.filter(active=True).exists())
+        cancelled = steps['subscription_cancelled']['facts']
+        self.assertEqual((cancelled['paddle_status'], cancelled['local_status'], cancelled['effective_from']), ('canceled', 'cancelled', 'immediately'))
+        self.assertTrue(steps['portal_link']['facts']['reauth_stamped_by_command'])
         # F36: the renewal is never observed in the attended window, and that alone does not fail the run.
         self.assertEqual((steps['renewal']['status'], steps['renewal']['required']), ('not_observed', False))
         self.assertEqual(steps['renewal']['facts']['reason'], 'renewal_not_due_in_attended_window')
@@ -226,8 +255,9 @@ class QualifyPaddleSandboxTests(TestCase):
         self.assertEqual(Payment.objects.get().status, 'refunded')
         self.assertEqual(Refund.objects.get().status, 'processed')
         self.assertIsNotNone(Entitlement.objects.get(order=order).revoked_at)
-        self.assertTrue(Subscription.objects.get().cancel_at_period_end)
-        for call in ('create_transaction', 'cancel_subscription', 'create_refund', 'create_portal_session'):
+        self.assertEqual((Subscription.objects.get().status, Subscription.objects.get().cancel_at_period_end), ('cancelled', True))
+        for call in ('create_transaction', 'cancel_subscription:next_billing_period', 'cancel_subscription:immediately', 'create_refund',
+                     'create_portal_session'):
             self.assertEqual(self.fake.calls.count(call), 1, call)
         self.assert_safe(self.path.read_text())
         self.assert_safe(out)
@@ -236,13 +266,43 @@ class QualifyPaddleSandboxTests(TestCase):
     def test_preflight_refuses_live_env(self):
         code, evidence, steps, _ = self.run_command()
         self.assertEqual(code, 1)
-        self.assertEqual((steps['preflight']['status'], evidence['mode'], evidence['status']), ('failed', 'live', 'failed'))
-        failed = steps['preflight']['facts']['failed_checks']
-        for check in ('paddle_sandbox_env', 'configuration_complete', 'purchase_gate_admits_buyer'):
-            self.assertIn(check, failed)
-        self.assertEqual({row['status'] for name, row in steps.items() if name != 'preflight'}, {'not_observed'})
+        # Live mode refuses switching the test-only offer on; nothing else runs.
+        self.assertEqual((steps['test_offer_activated']['status'], steps['test_offer_activated']['facts']['error_code']),
+                         ('failed', 'provider_not_test_mode'))
+        self.assertEqual((evidence['mode'], evidence['status']), ('live', 'failed'))
+        self.assertEqual({row['status'] for name, row in steps.items() if name != 'test_offer_activated'}, {'not_observed'})
         self.assertFalse(Order.objects.exists())
         self.assertEqual(self.fake.calls, [])
+        # The preflight itself, reached directly, also fails closed with no Paddle client call.
+        steps_seen = self.preflight_alone()
+        for check in ('paddle_sandbox_env', 'configuration_complete', 'purchase_gate_admits_buyer'):
+            self.assertIn(check, steps_seen['failed_checks'])
+        self.assertEqual(self.fake.calls, [])
+
+    @override_settings(PADDLE_ENV='live', PADDLE_LIVE_APPROVED=True, PADDLE_API_KEY='pdl_live_apikey_fixture', PADDLE_CLIENT_TOKEN='live_fixturetoken')
+    def test_live_approved_preflight_makes_no_paddle_call(self):
+        # Review fix 3: a complete, approved live configuration still never builds a client or GETs a price.
+        from . import paddle
+        paddle.configuration()  # the live configuration itself is complete
+        code, _, steps, _ = self.run_command()
+        self.assertEqual((code, steps['test_offer_activated']['facts']['error_code']), (1, 'provider_not_test_mode'))
+        facts = self.preflight_alone()
+        self.assertIn('paddle_sandbox_env', facts['failed_checks'])
+        self.assertIn('live_not_approved', facts['failed_checks'])
+        self.assertNotIn('configuration_complete', facts['failed_checks'])
+        self.assertEqual(facts['error_codes'].get('verify_price_month'), 'not_checked')
+        self.assertEqual(self.fake.calls, [])
+        self.assertEqual(self.client_class.call_count, 0)
+
+    def preflight_alone(self):
+        from .management.commands.qualify_paddle_sandbox import Command
+        from .qualification import StepFailed
+        command = Command(stdout=io.StringIO())
+        command.market, command.unit, command.buyer_email, command.approver_email = self.market, 'month', QUALIFIER, QUALIFIER
+        command.state = {}
+        with self.assertRaises(StepFailed) as failed:
+            command.step_preflight()
+        return failed.exception.facts
 
     def test_identity_failure_is_recorded_failed(self):
         # F9: earnings off by one on the fetched record: the worker stores no Payment and holds the job; the run fails.
@@ -256,8 +316,9 @@ class QualifyPaddleSandboxTests(TestCase):
         self.assertEqual(tax['status'], 'failed')
         self.assertEqual((tax['facts']['error_code'], tax['facts']['identity_holds'], tax['facts']['payment_rows']), ('totals_identity_failed', False, 0))
         self.assertEqual((tax['facts']['tax_minor'], tax['facts']['fee_minor'], tax['facts']['earnings_minor'], tax['facts']['total_minor']), (33, 55, 343, 432))
-        for name in STEPS[STEPS.index('tax_recorded') + 1:]:
+        for name in RUN_STEPS[RUN_STEPS.index('tax_recorded') + 1:]:
             self.assertEqual(steps[name]['status'], 'not_observed', name)
+        self.assertEqual(steps['test_offer_deactivated']['status'], 'passed')
         self.assertEqual(evidence['status'], 'failed')
         self.assertFalse(Payment.objects.exists())
         self.assertFalse(Entitlement.objects.exists())
@@ -281,8 +342,9 @@ class QualifyPaddleSandboxTests(TestCase):
         self.assertEqual(code, 2)
         self.assertEqual(steps['order_created']['status'], 'passed')
         self.assertEqual((steps['buyer_paid']['status'], steps['buyer_paid']['facts']['waited_seconds']), ('needs_owner', 1))
-        for name in STEPS[STEPS.index('buyer_paid') + 1:]:
+        for name in RUN_STEPS[RUN_STEPS.index('buyer_paid') + 1:]:
             self.assertEqual((steps[name]['status'], steps[name]['facts']), ('not_observed', {}), name)
+        self.assertEqual(steps['test_offer_deactivated']['status'], 'passed')
         self.assertEqual(evidence['status'], 'needs_owner')
         self.assertFalse(Payment.objects.exists())
 
@@ -290,8 +352,27 @@ class QualifyPaddleSandboxTests(TestCase):
         with override_settings(MAISON_SANDBOX_QUALIFIERS=frozenset({QUALIFIER, 'other-staff@example.test'})):
             code, _, steps, _ = self.run_command()
         self.assertEqual(code, 1)
-        self.assertEqual(steps['preflight']['facts']['failed_checks'], ['only_buyer_listed'])
+        self.assertEqual(steps['test_offer_activated']['facts']['error_code'], 'qualification_actor_refused')
+        self.assertEqual(steps['preflight']['status'], 'not_observed')
         self.assertFalse(Order.objects.exists())
+
+    def test_mid_run_failure_still_cancels_and_deactivates(self):
+        # Paddle answers the portal for another customer: portal_link fails after the subscription is bound. The finally
+        # still cancels the test-only subscription immediately and switches the offer off; the run exits 1.
+        self.fake.portal_answer = {**fixture('api-portal-session.json'), 'customer_id': 'ctm_01fixtureothercustomer0000'}
+        code, evidence, steps, _ = self.run_command()
+        self.assertEqual(code, 1)
+        self.assertEqual((steps['portal_link']['status'], evidence['status']), ('failed', 'failed'))
+        for name in ('cancel_scheduled', 'refund_processed', 'entitlement_revoked', 'renewal', 'live_refused'):
+            self.assertEqual(steps[name]['status'], 'not_observed', name)
+        self.assertEqual(steps['subscription_cancelled']['status'], 'passed')
+        self.assertEqual(steps['subscription_cancelled']['facts']['paddle_status'], 'canceled')
+        self.assertEqual(steps['test_offer_deactivated']['status'], 'passed')
+        self.assertEqual(Subscription.objects.get().status, 'cancelled')
+        self.assertIn('cancel_subscription:immediately', self.fake.calls)
+        self.assertNotIn('cancel_subscription:next_billing_period', self.fake.calls)
+        from .models import Offer
+        self.assertFalse(Offer.objects.filter(active=True).exists())
 
     def test_preflight_requires_matching_residence_and_verified_prices(self):
         # A US buyer qualifying the GB market fails on residence; a Paddle price that differs fails verify_price.
@@ -336,6 +417,111 @@ class QualifyPaddleSandboxGBTests(QualifyPaddleSandboxTests):
     test_buyer_must_be_the_only_qualifier = None
     test_preflight_requires_matching_residence_and_verified_prices = None
     test_existing_evidence_is_never_overwritten = None
+    test_live_approved_preflight_makes_no_paddle_call = None
+    test_mid_run_failure_still_cancels_and_deactivates = None
+
+
+@override_settings(**SETTINGS)
+class QualificationActionsTests(TestCase):
+    """Owner answers (a) and (b) as services: test-only only, sandbox/test mode only, the owner's account only."""
+
+    def setUp(self):
+        from .models import Offer
+        self.owner = get_user_model().objects.create_superuser(QUALIFIER, 'Local-Qualifier-Test-Strong47')
+        self.owner.is_verified = True; self.owner.save()
+        declare_residence(self.owner, 'US')
+        self.offers = open_market(self.owner, 'US')
+        Offer.objects.update(approved=False, active=False)
+        self.offer = Offer.objects.get(pk=self.offers['month'].pk)
+
+    def open(self, offer=None, actor=None):
+        from .qualification_offer import open_test_offer
+        return open_test_offer(actor or self.owner, offer or self.offer)
+
+    def test_open_and_close_are_audited_and_restore(self):
+        from core.models import AuditEvent
+        from .qualification_offer import close_test_offer
+        opened = self.open()
+        self.offer.refresh_from_db()
+        self.assertEqual((self.offer.approved, self.offer.active), (True, True))
+        event = AuditEvent.objects.get(pk=opened['audit_id'])
+        self.assertEqual((event.action, event.actor_id, event.entity_id), ('billing.qualification_offer_opened', self.owner.pk, str(self.offer.pk)))
+        self.assertEqual((event.detail['previous']['approved'], event.detail['previous']['active']), (False, False))
+        closed = close_test_offer(self.owner, opened)
+        self.offer.refresh_from_db()
+        self.assertEqual((self.offer.approved, self.offer.active, closed['opened_audit_id']), (False, False, opened['audit_id']))
+        self.assertEqual(AuditEvent.objects.get(pk=closed['audit_id']).action, 'billing.qualification_offer_closed')
+
+    def test_non_test_only_offer_is_never_activated(self):
+        from .models import Offer
+        from .qualification_offer import close_test_offer
+        Offer.objects.filter(pk=self.offer.pk).update(test_only=False)
+        self.offer.refresh_from_db()
+        with self.assertRaises(DomainError) as error:
+            self.open()
+        self.assertEqual(error.exception.code, 'offer_not_test_only')
+        with self.assertRaises(DomainError):
+            close_test_offer(self.owner, {'offer_id': str(self.offer.pk), 'previous_approved': True})
+        self.offer.refresh_from_db()
+        self.assertEqual((self.offer.approved, self.offer.active), (False, False))
+
+    def test_open_refuses_live_mode_free_access_off_and_other_accounts(self):
+        cases = [({'PADDLE_ENV': 'live'}, None, 'provider_not_test_mode'), ({'FREE_ACCESS_ENABLED': False}, None, 'free_access_required'),
+                 ({'MAISON_SANDBOX_QUALIFIERS': frozenset({QUALIFIER, 'second@example.test'})}, None, 'qualification_actor_refused')]
+        other = get_user_model().objects.create_user('staff-two@example.test', 'Local-Staff-Two-Strong47', is_staff=True, is_verified=True)
+        cases.append(({}, other, 'qualification_actor_refused'))
+        for overrides, actor, code in cases:
+            with self.subTest(code=code, overrides=overrides), self.settings(**overrides), self.assertRaises(DomainError) as error:
+                self.open(actor=actor)
+            self.assertEqual(error.exception.code, code)
+        self.offer.refresh_from_db()
+        self.assertFalse(self.offer.active)
+
+    def subscription(self, test_only=True):
+        from .models import Offer
+        self.open()
+        if not test_only:
+            Offer.objects.filter(pk=self.offer.pk).update(test_only=False)
+        plan = self.offer.billingplan
+        now = timezone.now()
+        row = Subscription.objects.create(user=self.owner, plan=plan, provider='paddle', provider_subscription_id=SUB,
+                                          provider_customer_id=customer_for(self.owner), market='US', provider_status='active', status='active',
+                                          current_period_start=now, current_period_end=now + timedelta(days=30))
+        return Subscription.objects.select_related('plan__offer').get(pk=row.pk)  # the offer as stored, not a cached copy
+
+    def test_immediate_cancel_only_for_test_only_sandbox_subscriptions(self):
+        from . import subscriptions
+        real = self.subscription(test_only=False)
+        with patch('billing.paddle.PaddleClient') as adapter:
+            with self.assertRaises(DomainError) as error:
+                subscriptions.queue_test_cancel(real)
+            adapter.assert_not_called()
+        self.assertEqual(error.exception.code, 'immediate_cancel_refused')
+        real.refresh_from_db()
+        self.assertFalse(real.cancel_at_period_end)
+        self.assertFalse(OutboxJob.objects.filter(dedupe_key__startswith='subscription.cancel:qualification:').exists())
+
+    def test_worker_refuses_qualification_immediate_cancel_of_a_real_subscription(self):
+        # Even a hand-made job with reason=qualification never cancels a non-test-only agreement immediately.
+        from .subscription_worker import paddle_cancel
+        real = self.subscription(test_only=False)
+        Subscription.objects.filter(pk=real.pk).update(cancel_at_period_end=True, cancellation_requested_at=timezone.now())
+        job = OutboxJob.objects.create(dedupe_key='hand-made', kind='subscription_reconcile', actor=self.owner, not_before=timezone.now(),
+                                       payload={'action': 'subscription.cancel', 'resource_id': str(real.pk), 'provider': 'paddle',
+                                                'provider_mode': 'sandbox', 'provider_resource_id': SUB, 'effective_from': 'immediately',
+                                                'reason': 'qualification'})
+        with patch('billing.paddle.PaddleClient') as adapter, self.assertRaises(DomainError) as error:
+            paddle_cancel(job)
+        self.assertEqual(error.exception.code, 'awaiting_resolution')
+        adapter.return_value.cancel_subscription.assert_not_called()
+
+    def test_immediate_cancel_refused_in_live_mode(self):
+        from . import subscriptions
+        sub = self.subscription()
+        with self.settings(PADDLE_ENV='live'), self.assertRaises(DomainError) as error:
+            subscriptions.queue_test_cancel(sub)
+        self.assertEqual(error.exception.code, 'immediate_cancel_refused')
+        self.assertFalse(OutboxJob.objects.filter(dedupe_key__startswith='subscription.cancel:qualification:').exists())
 
 
 class EvidenceHardeningTests(SimpleTestCase):
@@ -358,10 +544,36 @@ class EvidenceHardeningTests(SimpleTestCase):
                      {'note': 'wh⁠sec_x'}, {'note': '﻿sk_live_x'}, {'se​cret': 'x'}, {'api⁠_key': 'x'},
                      {'p​wd': 'x'}, {'note': 'owner%E2%80%8B%40example.test'})
 
+    def test_format_characters_and_variation_selectors_are_stripped(self):
+        # Review fix 2: every Unicode Cf character and the variation selectors, in values and in keys.
+        self.refused({'note': 'pdl_\u00adsdbx_x'}, {'note': 'rzp_\u200etest_x'}, {'note': 'rzp_\u200ftest_x'},
+                     {'note': 'wh\u202asec_x'}, {'note': 'wh\u202esec_x'}, {'note': 'sk_\u2066live_x'}, {'note': 'sk_\u2069test_x'},
+                     {'note': 'owner\u2061@example.test'}, {'note': 'whsec\ufe0f_x'}, {'note': 'pdl_\U000e0100sdbx_x'},
+                     {'note': 'rzp_\u034ftest_x'}, {'note': 'pdl_\U000e0001live_x'},
+                     {'to\u00adken': 'x'}, {'Sess\u00adion': 'x'}, {'se\u200ecret': 'x'}, {'api_\ufe0fkey': 'x'}, {'p\U000e01efwd': 'x'},
+                     {'au\u202cth': 'x'}, {'note': 'owner%C2%AD%40example.test'})
+
+    def test_normalisation_that_never_settles_is_refused(self):
+        # Review fix 1: text still changing after the decode bound fails closed instead of passing half-decoded.
+        from .qualification import DECODE_PASSES
+        self.refused({'note': 'a' + '%25' * (DECODE_PASSES + 1) + '40b'}, {'a' + '%25' * (DECODE_PASSES + 1) + '40b': 1},
+                     {'note': 'a' + '&amp;' * 3 + '%25' * DECODE_PASSES + '40b'})
+        # Within the bound the text decodes fully and is checked normally.
+        self.refused({'note': 'a' + '%25' * (DECODE_PASSES - 2) + '40b'})
+        self.evidence.step('preflight', 'passed', note='100%25 done')
+        self.assertEqual(self.evidence.status, 'passed')
+
+    def test_bearer_and_basic_need_a_credential_shaped_token(self):
+        # Review minor: ordinary words after "basic" or "bearer" are not credentials.
+        self.evidence.step('preflight', 'passed', note='basic plan', other='Bearer of the cost', tier='Basic monthly Pass')
+        self.assertEqual(self.evidence.status, 'passed')
+        self.evidence = Evidence(Path(self.tmp.name) / 'e2.json', 'paddle')
+        self.refused({'note': 'Bearer abcdefghijklmnop'}, {'note': 'basic dXNlcjpwYXNzd29yZA=='}, {'note': 'bearer 0123456789abcdef0123'})
+
     def test_html_entities_are_decoded_before_checks(self):
         self.refused({'note': 'owner&#64;example.test'}, {'note': 'owner&#x40;example.test'}, {'note': 'owner&commat;example.test'},
                      {'note': 'owner&amp;#64;example.test'}, {'note': 'rzp&#95;test&#95;x'}, {'owner&#64;example.test': 1},
-                     {'note': '&lt;Bearer abc&gt;'}, {'to&#107;en': 'x'})
+                     {'note': '&lt;Bearer abcdefghijklmnop1234&gt;'}, {'to&#107;en': 'x'})
 
     def test_pwd_passphrase_auth_keys_are_refused_as_whole_words(self):
         self.refused({'pwd': 'x'}, {'PWD': 'x'}, {'db_pwd': 'x'}, {'passphrase': 'x'}, {'Passphrase_hint': 'x'}, {'auth': 'x'},

@@ -6,13 +6,14 @@ Used by `qualify_razorpay_sandbox` (Task 7) and `qualify_paddle_sandbox` (Task 8
   else is `failed`, `needs_owner` (an attended action, or a wait that timed out) or `not_observed`.
 - After the first step that is not `passed`, every later step is `not_observed`: nothing downstream is inferred.
 - Evidence never holds secrets or raw emails (`EvidenceUnsafe`, in `step` and again in `write`). Every key and string
-  value, at any depth, has zero-width characters (U+200B-U+200D, U+2060, U+FEFF) stripped, HTML entities decoded, and is
-  NFKC-normalised and percent-decoded (repeated, bounded), then refused when it contains `@`, a provider credential prefix
-  (`rzp_test_`, `rzp_live_`, `whsec_`, `pdl_sdbx_`, `pdl_live_`, `pdl_ntfset_`, `sk_live_`, `sk_test_`), a JWT shape
-  (`eyJ….….`) or a Bearer/Basic auth shape. Keys naming secret|key|token|password|passwd|authorization|credential|cookie|
-  session (anywhere) or pwd|passphrase|auth (as a whole word: `auth_code`, `x-auth`, `userAuth`; not `author`) are
-  refused. Provider object ids (`order_`, `pay_`, `rfnd_`, `txn_`, `sub_`, `ctm_`, `adj_` ...) are not credentials and are
-  recorded; the buyer is stored only as `buyer_sha256`.
+  value, at any depth, has every Unicode format character (Cf) and variation selector stripped, HTML entities decoded,
+  and is NFKC-normalised and percent-decoded, repeated until stable (text still changing after the bound is refused).
+  It is then refused when it contains `@`, a provider credential prefix (`rzp_test_`, `rzp_live_`, `whsec_`,
+  `pdl_sdbx_`, `pdl_live_`, `pdl_ntfset_`, `sk_live_`, `sk_test_`), a JWT shape (`eyJ….….`) or a Bearer/Basic auth
+  shape (the word followed by a credential-shaped token of 16+ characters). Keys naming secret|key|token|password|
+  passwd|authorization|credential|cookie|session (anywhere) or pwd|passphrase|auth (as a whole word: `auth_code`,
+  `x-auth`, `userAuth`; not `author`) are refused. Provider object ids (`order_`, `pay_`, `rfnd_`, `txn_`, `sub_`,
+  `ctm_`, `adj_` ...) are not credentials and are recorded; the buyer is stored only as `buyer_sha256`.
 - A step that cannot be observed inside an attended window by design (a renewal due a month later) raises
   `NotObserved`: it is recorded `not_observed` with `required: false`, does not stop later steps and does not change the
   overall status. Every other step is required.
@@ -39,9 +40,14 @@ SCHEMA_VERSION = 1
 _UNSAFE_KEY = re.compile(r'secret|key|token|password|passwd|authorization|credential|cookie|session', re.IGNORECASE)
 # Whole-word key names: a word is a run of letters/digits; `_`, `-`, `.` and a camelCase hump separate words.
 _UNSAFE_KEY_WORD = re.compile(r'(?<![a-z0-9])(?:pwd|passphrase|auth)(?![a-z0-9])', re.IGNORECASE)
-_UNSAFE_TEXT = re.compile(r'@|rzp_(?:test|live)_|whsec_|pdl_(?:sdbx|live|ntfset)_|sk_(?:live|test)_|\b(?:bearer|basic)\s+\S'
+_UNSAFE_TEXT = re.compile(r'@|rzp_(?:test|live)_|whsec_|pdl_(?:sdbx|live|ntfset)_|sk_(?:live|test)_'
+                          r'|\b(?:bearer|basic)\s+[A-Za-z0-9+/=_.~-]{16,}'
                           r'|eyJ[A-Za-z0-9_-]{2,}\.[A-Za-z0-9_-]{2,}\.', re.IGNORECASE)
-_ZERO_WIDTH = re.compile('[\u200b-\u200d\u2060\ufeff]')
+# Invisible marks stripped before checks: every Unicode format character (category Cf: soft hyphen, zero-width
+# characters, LRM/RLM, bidi controls, invisible operators, BOM, tag characters ...) plus variation selectors and other
+# default-ignorable combining marks (U+034F, U+180B-U+180D, U+FE00-U+FE0F, U+E0100-U+E01EF).
+_IGNORABLE_MARKS = re.compile('[\u034f\u180b-\u180d\ufe00-\ufe0f\U000e0100-\U000e01ef]')
+DECODE_PASSES = 8
 _SHA = re.compile(r'[0-9a-f]{7,40}')
 _sleep = time.sleep  # tests patch billing.qualification._sleep; never the global time.sleep
 _clock = time.monotonic
@@ -77,22 +83,27 @@ def sha256_email(email):
     return hashlib.sha256((email or '').strip().casefold().encode()).hexdigest()
 
 
+def _strip_invisible(text):
+    return ''.join(char for char in _IGNORABLE_MARKS.sub('', text) if unicodedata.category(char) != 'Cf')
+
+
 def _decode_once(text):
-    text = _ZERO_WIDTH.sub('', text)
+    text = _strip_invisible(text)
     text = html.unescape(text)  # &#64; &#x40; &commat; -> @
     text = unicodedata.normalize('NFKC', unquote(unicodedata.normalize('NFKC', text)))
-    return _ZERO_WIDTH.sub('', text)
+    return _strip_invisible(text)
 
 
 def _normalised(text):
-    """Zero-width characters stripped, HTML entities decoded, NFKC (fullwidth ＠ -> @) and percent-decoding
-    (%40, %2540 -> @), repeated until stable, bounded at 8 passes."""
-    for _ in range(8):
+    """Invisible marks stripped, HTML entities decoded, NFKC (fullwidth ＠ -> @) and percent-decoding (%40, %2540 -> @),
+    repeated until stable. Text still changing after DECODE_PASSES passes is refused (fail closed), never accepted
+    half-decoded."""
+    for _ in range(DECODE_PASSES):
         decoded = _decode_once(text)
         if decoded == text:
-            break
+            return text
         text = decoded
-    return text
+    raise EvidenceUnsafe('a fact encoded more deeply than the decode bound is refused')
 
 
 def _unsafe_key(key):
