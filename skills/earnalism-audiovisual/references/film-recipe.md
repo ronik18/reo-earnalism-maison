@@ -238,8 +238,9 @@ nothing is guessed.
   turn until two files are kept for that sound. For each alternative two searches run, `<alt> filetype:audio
   hastemplate:"Cc-zero"` and `<alt> filetype:audio hastemplate:"PD-self"` (namespace File, `srlimit` 50): CirrusSearch
   ANDs every word, so keep an alternative to one or two words (`horse hooves walking` finds nothing; use
-  `horse|hooves`). The two result lists are merged in order, duplicates dropped, and the first 50 titles go to the
-  `imageinfo` query (at most 50 titles per call). The template only narrows the search; every file still passes
+  `horse|hooves`). The two result lists are merged in order, duplicates dropped, and every merged title goes to the
+  `imageinfo` query in batches of at most 50 titles, best matches first, until two files are kept (or the budget is used); a
+  failed `imageinfo` call is reported as "imageinfo failed", not "kept 0". The template only narrows the search; every file still passes
   the per-file licence check above. Unfiltered results are mostly CC BY-SA (xeno-canto birds), which is why the
   template filter is used. Lingua Libre and language-prefixed pronunciation recordings (`LL-Q1860 (eng)-…`,
   `Nl-wind in.ogg`, `(pgu)-tonga.wav`) are never kept. A 429 from the API waits 20 s and is retried twice; it

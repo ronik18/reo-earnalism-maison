@@ -1539,7 +1539,7 @@ class SfxCellTests(unittest.TestCase):
         got = pick([self.meta("File:Wind a.ogg", "CC0")], "wind", "wind", start=1)
         self.assertEqual([g["file"] for g in got], ["sfx-wind-2.ogg"])
 
-    def fake_commons(self, searches, rate_limit=0):
+    def fake_commons(self, searches, licences=None, info_error=False):
         """A fake Commons: searches maps (alternative text, template) -> titles; imageinfo answers CC0 pages."""
         calls = {"search": [], "info": []}
 
@@ -1555,7 +1555,10 @@ class SfxCellTests(unittest.TestCase):
                 return {"query": {"pages": {"7": {"title": "x", "categories": [{"title": "Category:PD-self"}]}}}}
             titles = q["titles"][0].split("|")
             calls["info"].append(titles)
-            return {"query": {"pages": {str(i): self.meta(t, "CC0") for i, t in enumerate(reversed(titles))}}}
+            if info_error:
+                return {"error": {"code": "maxlag"}}
+            return {"query": {"pages": {str(i): self.meta(t, (licences or {}).get(t, "CC0"))
+                                        for i, t in enumerate(reversed(titles))}}}
         return opener, calls
 
     def run_stage(self, sfx, opener, sleeps=None):
@@ -1575,10 +1578,42 @@ class SfxCellTests(unittest.TestCase):
         self.assertEqual([c["srsearch"] for c in calls["search"]],
                          ['crow filetype:audio hastemplate:"Cc-zero"', 'crow filetype:audio hastemplate:"PD-self"'])
         self.assertTrue(all(c["srlimit"] == "50" and c["srnamespace"] == "6" for c in calls["search"]))
-        merged = list(dict.fromkeys(cc0 + pd))[:50]
-        self.assertEqual(len(calls["info"]), 1)                       # at most 50 titles per imageinfo call
-        self.assertEqual(calls["info"][0], merged)
+        merged = list(dict.fromkeys(cc0 + pd))
+        self.assertEqual(len(merged), 79)
+        self.assertEqual(len(calls["info"]), 1)                       # two files kept from the first batch: stop
+        self.assertEqual(calls["info"][0], merged[:50])               # at most 50 titles per imageinfo call
         self.assertEqual(len(set(calls["info"][0])), len(calls["info"][0]))
+
+    def test_pd_self_hits_are_not_starved_by_a_full_cc_zero_list(self):
+        cc0 = ["File:Zzz %d.ogg" % i for i in range(50)]                  # irrelevant to "crow": nothing kept
+        pd = ["File:Zzz 0.ogg"] + ["File:Crow pd%d.ogg" % i for i in range(20)]
+        opener, calls = self.fake_commons({("crow", "Cc-zero"): cc0, ("crow", "PD-self"): pd})
+        out = self.run_stage({"crow": "crow"}, opener)
+        self.assertEqual([len(b) for b in calls["info"]], [50, 20])     # a second batch is requested
+        self.assertEqual(calls["info"][1], pd[1:])
+        lic = json.loads((out / "sfx-licences.json").read_text())
+        self.assertEqual({v["title"] for v in lic.values()}, {"File:Crow pd0.ogg", "File:Crow pd1.ogg"})
+
+    def test_a_cc_by_sa_file_from_a_template_search_is_still_refused(self):
+        opener, calls = self.fake_commons({("crow", "Cc-zero"): ["File:Crow sa.ogg", "File:Crow ok.ogg"],
+                                           ("crow", "PD-self"): ["File:Crow sa2.ogg"]},
+                                          licences={"File:Crow sa.ogg": "CC BY-SA 4.0", "File:Crow sa2.ogg": "CC BY-SA 3.0"})
+        out = self.run_stage({"crow": "crow"}, opener)
+        lic = json.loads((out / "sfx-licences.json").read_text())
+        self.assertEqual([v["title"] for v in lic.values()], ["File:Crow ok.ogg"])
+        self.assertEqual(sorted(p.name for p in out.iterdir()), ["sfx-crow-1.ogg", "sfx-licences.json"])
+
+    def test_a_failed_imageinfo_call_is_reported_as_failed_not_as_kept_zero(self):
+        printed = []
+        opener, calls = self.fake_commons({("crow", "Cc-zero"): ["File:Crow a.ogg"]}, info_error=True)
+        out = self.root / "out"
+        out.mkdir()
+        ns = self.ns(OUT_DIR=out, JOB={"sfx": {"crow": "crow"}}, _sfx_open=opener, _sfx_fetch=lambda u: b"x",
+                     _sfx_sleep=lambda s: None, print=lambda *a, **k: printed.append(" ".join(str(x) for x in a)))
+        ns["run_sfx_stage"]()
+        text = "\n".join(printed)
+        self.assertIn("imageinfo failed", text)
+        self.assertNotIn("kept 0", text)
 
     def test_imageinfo_is_batched_at_50_titles(self):
         ns = self.ns()

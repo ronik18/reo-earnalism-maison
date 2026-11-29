@@ -4,7 +4,7 @@
 # category: Commons reports PD-USGov and PD-old files as "Public domain" too), and whose file title contains
 # a search word of the alternative searched ("a|b" is two alternatives, tried in turn until SFX_PER_NAME files
 # are kept). Per alternative two searches run, `<alt> filetype:audio hastemplate:"Cc-zero"` then `... "PD-self"`
-# (srlimit 50, merged in order, duplicates dropped, the first 50 titles go to imageinfo): the template only
+# (srlimit 50, merged in order, duplicates dropped, every merged title goes to imageinfo in batches of at most 50): the template only
 # narrows the result, the per-file licence check below still decides. Lingua Libre and language-prefixed
 # pronunciation recordings are never kept. Writes flat Drive files
 # sfx-<name>-<n>.<ext> and sfx-licences.json (title, page, licence, author, basis); the importer places them
@@ -245,7 +245,7 @@ def sfx_pick(pages, query, name, limit=SFX_PER_NAME, fetch_categories=None, star
 
 def sfx_search_titles(alt):
     """(titles, failed): the Cc-zero then the PD-self search for one alternative, merged in order without
-    duplicates, cut to the first 50. failed is True when a search could not be answered (not "no results")."""
+    duplicates (up to 100). failed is True when a search could not be answered (not "no results")."""
     titles, failed = [], False
     for i, template in enumerate(SFX_TEMPLATES):
         if i:
@@ -258,7 +258,7 @@ def sfx_search_titles(alt):
         for x in ((found.get("query") or {}).get("search") or []):
             if x.get("title") and x["title"] not in titles:
                 titles.append(x["title"])
-    return titles[:SFX_SEARCH_LIMIT], failed
+    return titles, failed
 
 
 def run_sfx_stage():
@@ -267,7 +267,7 @@ def run_sfx_stage():
     try:
         for name, query in sorted((JOB.get("sfx") or {}).items()):
             try:
-                kept, used, have = 0, 0, set()
+                kept, used, have, info_failed = 0, 0, set(), False
                 for alt in sfx_alternatives(query):
                     if kept >= SFX_PER_NAME:
                         break
@@ -278,30 +278,37 @@ def run_sfx_stage():
                     if not titles:
                         print("sfx", name, repr(alt), "search failed (rate limit or API error)" if failed else "no results")
                         continue
-                    pages = []
-                    for batch in sfx_batches(titles):
-                        pages += sfx_search_pages(sfx_api({"action": "query", "prop": "imageinfo", "titles": "|".join(batch),
-                                                           "iiprop": "url|size|extmetadata|mime"}))
                     rank = {t: i for i, t in enumerate(titles)}
-                    pages = sorted((p for p in pages if p.get("title") not in have),
-                                   key=lambda p: rank.get(p.get("title"), len(rank)))   # the API answers by page id
-                    picked = sfx_pick(pages, alt, name, limit=SFX_PER_NAME - kept, start=used,
-                                      fetch_categories=lambda t: sfx_page_categories(
-                                          t, lambda: time.time() - started <= SFX_BUDGET_S))
-                    used += len(picked)
-                    for item in picked:
-                        if time.time() - started > SFX_BUDGET_S:
+                    for batch in sfx_batches(titles):   # at most 50 titles per imageinfo call
+                        if kept >= SFX_PER_NAME or time.time() - started > SFX_BUDGET_S:
                             break
-                        have.add(item["title"])
-                        try:
-                            (OUT_DIR / item["file"]).write_bytes(_sfx_fetch(item["url"]))
-                        except Exception as e:
-                            print("sfx download failed", item["title"], type(e).__name__)
+                        info = sfx_api({"action": "query", "prop": "imageinfo", "titles": "|".join(batch),
+                                        "iiprop": "url|size|extmetadata|mime"})
+                        if info is None:
+                            info_failed = True
                             continue
-                        licences[item["file"]] = {k: item[k] for k in ("title", "page", "licence", "author", "basis")}
-                        kept += 1
-                        _sfx_sleep(1)
-                print("sfx", name, "kept", kept)
+                        pages = sorted((p for p in sfx_search_pages(info) if p.get("title") not in have),
+                                       key=lambda p: rank.get(p.get("title"), len(rank)))   # the API answers by page id
+                        picked = sfx_pick(pages, alt, name, limit=SFX_PER_NAME - kept, start=used,
+                                          fetch_categories=lambda t: sfx_page_categories(
+                                              t, lambda: time.time() - started <= SFX_BUDGET_S))
+                        used += len(picked)
+                        for item in picked:
+                            if time.time() - started > SFX_BUDGET_S:
+                                break
+                            have.add(item["title"])
+                            try:
+                                (OUT_DIR / item["file"]).write_bytes(_sfx_fetch(item["url"]))
+                            except Exception as e:
+                                print("sfx download failed", item["title"], type(e).__name__)
+                                continue
+                            licences[item["file"]] = {k: item[k] for k in ("title", "page", "licence", "author", "basis")}
+                            kept += 1
+                            _sfx_sleep(1)
+                if info_failed and not kept:
+                    print("sfx", name, "imageinfo failed (rate limit or API error)")
+                else:
+                    print("sfx", name, "kept", kept)
             except Exception as e:  # one sound failing never stops the rest
                 print("sfx", name, "failed:", type(e).__name__, str(e)[:200])
     except Exception as e:
