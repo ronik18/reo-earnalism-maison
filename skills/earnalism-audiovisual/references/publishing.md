@@ -54,8 +54,9 @@ Root/Integration owns provider mutations; this skill prepares and stages.
 
 On an owner instruction that names it (29 Nov 2026), `python3 -m eav.cli bundle-audio
 --root <root> --out <bundle dir> --narration-only` bundles narration alone. It refuses
-`--score-dir`, `--score-route` and `--accept-score`, and needs a fresh passing narration
-score (at least 80) on the current takes. It also needs `<root>/maison/narration-only-approval.json`
+`--score-dir`, `--score-route` and `--accept-score`. It is available only for expressive
+titles (a non-expressive title is refused) and the score gate always applies: a fresh passing
+narration score (at least 80) on the current takes. It also needs `<root>/maison/narration-only-approval.json`
 (schema `earnalism.narration-only-approval.v1`, `edition_slug`, one entry per current job with
 its full `takes_set_sha256` and score, and `narration_approval` / `release_decision` blocks with
 the owner's quote and a `recorded_in` file such as `docs/OWNER_TASKS.md` holding a line with
