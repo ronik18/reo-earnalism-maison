@@ -17,6 +17,41 @@ cap, or an unreadable bills file, refuses too. Settle each run from the bill wit
 `retouch` and `edit` run on the GPU their build manifest prefers (an A100 first, its L4 fallback) and are refused
 past 3 hours; a job staged for the Colab exchange is never requested on Modal. Details: `references/modal-route.md`.
 
+## Autonomous run (`orchestrate`)
+
+`python3 -m eav.cli orchestrate --root R` prints one line per scene (its state, who it waits on, the next action) and
+the caps, and writes `R/orchestrate/summary-<YYYY-MM-DD>.md` (UTC day, at most 30 lines); it runs nothing.
+`orchestrate --root R --run [--parallel N]` advances every scene until each waits on someone, then writes the same
+summary. Exit 0; 3 when a cap stopped a build or a Modal request; 2 when another orchestrate holds the root
+(`R/.orchestrate.lock`).
+
+Settings, `R/orchestrate.json` (paths relative to it): `{"rates": "../rates.json", "title": "...", "author": "...",
+"logo": "<approved lockup>", "end_card": "<approved END>", "burn": false, "parallel": 2, "modal": true}`. `parallel`
+is 1-4 (default 2; `--parallel` overrides it): at most that many of the title's Modal requests open at once. Without
+`"modal": true` (or for a title root outside `production/audiovisual/` of the checkout) every compute job goes to the
+Colab batch. Missing film fields make the scene film the operator's step.
+
+Its inputs are the operator's, by convention; it never writes creative input: `R/specs/<scene>.stills.json`,
+`R/specs/<scene>.film_clips.json` and `R/specs/<scene>.music.json` (each with `"scene"`), and
+`R/specs/<scene>.cue.json` `{"tonic": "D", "fx": "specs/<scene>.fx.json"}` (the fx path relative to R).
+
+What it runs, only these commands: `scene-timing`; `plan-shots` without `--approve` (prints R1-R3); `job <kind> --spec
+specs/<scene>.<kind>.json --job-id <kind>-<scene>` (film_clips: `film-clips-<scene>`; a first attempt, so a used id
+is held for the owner, never `-rN`); `modal-request <job> --colab-units 0` when choosing the route finds Modal
+configured and the month's and the title's Modal spend plus the job's worst case within both caps; `cue --pick
+--tonic`, then `cue --fx` (the recorded feedback applies); `film --shots --scene`; `qc`. Anything else is refused
+before a process starts.
+
+Where it stops: the reviewer's plan approval; the owner's still picks (contact sheets `stills/<job>/`); the owner's
+review of each scene film (`review`, only on the owner's stated verdict); a `changes` verdict until cue feedback is
+recorded (then it re-mixes and films the scene again); a cap (a `job` that exited 3 is held for the rest of that UTC
+month); a used job id; KEEP spans of an earlier narration (the owner decides; it never passes `--void-keeps`); jobs for
+Colab, batched into `production/audiovisual/codex-prompts/owner-colab-batch-<YYYY-MM-DD>.md` (one file a day, one
+`## <slug>` section a title; no signed URL, never `exchange.json`); Modal request files, which it never commits or
+pushes: the summary lists them, "commit and push these on the integration line to run them"; imports (operator, with
+the CU shown); once every scene is accepted, `bundle-audio` (operator) and rights clearance (owner). It never stages
+or publishes. A step a crash interrupted is rerun once with the same argv (`references/production-record.md`).
+
 ## Read and Listen (platform import), then Watch
 
 | # | Step | Command | Owner gate | Compute |

@@ -33,6 +33,8 @@ production/audiovisual/*/film/*/*.mp4
 production/audiovisual/*/film/*/stills/
 production/audiovisual/*/takes/audio/
 production/audiovisual/*/.record.lock
+production/audiovisual/*/.orchestrate.lock
+production/audiovisual/codex-prompts/*.lock
 # Identity gate weights (eav fetch-models, sha256-verified): never committed
 production/audiovisual/models/
 # Film bundles: the MP4 copy stays local (film.json and film.vtt are tracked)

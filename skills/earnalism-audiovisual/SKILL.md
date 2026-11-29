@@ -35,6 +35,7 @@ already-retimed take), `split-passages`, `pick`, `adopt` (already-imported media
 verified by sha256, 0 CU), `supersede` (never ran), `close` (ran, not imported: settles the actual CU; a Modal job's Modal rows are settled in USD by `modal-settle`), `glide`, `retime`, `voicecheck`,
 `motiongate`, `facegate`, `calibrate` (gate thresholds on labelled evidence, `references/calibration/`), `fetch-models` (the identity gate's pinned YuNet and SFace weights, sha256-verified; its only networked step), `lookbook-check`, `cost-report` (`--ledger L --title T [--scenes N]`: settled CU per job kind and scene, and an estimate), `cue`, `film`, `reel`, `qc`, `status` (`--scene <ID>`: one scene's route; `film --shots --scene`),
 `bundle-audio` (`--profile audiobook|film`), `bundle-film`, plus the older `hold`, `touchup`, `clip-touchup`
+Coordinator: `orchestrate` (`--root R`: each scene's state, who it waits on, and the caps; `--run [--parallel N]`: advances every scene until it waits on someone; [runbook](references/new-title-runbook.md), Autonomous run) and `review` (`--film N --scene S --verdict accept|changes --by <owner> --notes "..."`: the owner's verdict on a scene film, bound to its sha256; run only on the owner's stated verdict, as `pick` is).
 Also: `rebase-source` (a corrected revision of the same edition), `job` (`--replace-chunk`, `--redo-units`), `audition`, `modal-run`, `modal-request`, `modal-fetch`, `modal-settle`, `modal-replay`, `r2-probe`, `r2-upload` (the workflow Modal route), `supersede` (a chunk only with `--group`), `retire` (a job or chunk group a newer build replaced: kept on record, never used as current), `retouch` / `retouch-undo` (small local defects, $0), `film` (scores itself), `film-score` (film quality score, gate ≥ 80), `score` (narration quality score, gate ≥ 80), `preview` (public ≤120 s preview clip of chapter 1),
 `social` (posting kit; see [publishing](references/publishing.md)). The workflow route above is the only Modal route (the HTTPS route was retired and deleted: [Modal route](references/modal-route.md)).
 (usage in `eav/cli.py`; `--help`). Exit codes: 0 ok, 2 stop, 3 budget exceeded, 4 import held,
@@ -43,7 +44,7 @@ inputs to get past it.
 
 ## Stage order and who owns each stage
 
-**Cinematic film flow (the standard, [film recipe](references/film-recipe.md)), per scene as `Next:` walks it:** voice (v4 passages, retime, voicecheck, inside `import-take`) → scene-timing → plan-shots (approved) → stills+gates → pick → film_clips (Wan shots, glide depth maps) → music → cue → then film --shots → qc → owner review.
+**Cinematic film flow (the standard, [film recipe](references/film-recipe.md)), per scene as `Next:` walks it:** voice (v4 passages, retime, voicecheck, inside `import-take`) → scene-timing → plan-shots (approved) → stills+gates → pick → film_clips (Wan shots, glide depth maps) → music → cue → then film --shots → qc → owner review (`review`). `orchestrate --run` walks this order for every scene and stops at each gate that is not its own: the reviewer's plan approval, the owner's picks, scene reviews, cap holds, fix ids, Colab runs, the push of Modal request files and rights clearance.
 Each scene's paper edit is approved (Claude plus an independent reviewer) before any generation. Media the owner
 already picked is adopted, not regenerated (`adopt`, [film recipe](references/film-recipe.md), Adoption). A film with a
 shot plan is never assembled without `--shots`; the `eleven_v3` one-take route is for reels and older films.
@@ -241,6 +242,7 @@ superseded, imported film narration marked stale; stills and music kept), then `
 - "Wan is faster on Modal." (Reels stay on Colab.) "The chunk failed, rebuild the whole job." (`close` it, then `--replace-chunk`.)
 - "That seed was nearly right; once more with the same seed." (Not reproducible across batches: `retouch` a small
   defect, else a new prompt.) "The face drifted; a retouch can fix it." (Identity, pose and composition are regenerated.)
+- "The orchestrator stopped at a pick; I'll pick for the owner to keep it moving." (It is the owner's gate: `pick` and `review` run only on the owner's stated choice.)
 
 ## Rationalizations
 

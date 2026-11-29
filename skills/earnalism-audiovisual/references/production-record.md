@@ -37,6 +37,11 @@ One title root, one record, one writer. `record.json` (schema
 <root>/gate-calibration.json  from approved stills; makes needs_review blocking at pick
 <root>/qc/                  report.json, contact sheets
 <root>/maison/              audiovisual-clearance-evidence.draft.json
+<root>/orchestrate.json     the coordinator's settings (`orchestrate`): rates, title, author, logo, end_card, burn,
+                            parallel, modal; <root>/specs/<scene>.<stills|film_clips|music|cue>.json its inputs
+<root>/orchestrate/summary-<YYYY-MM-DD>.md   what waits on the owner and the operator, and the caps (<= 30 lines)
+<root>/.orchestrate.lock    one orchestrator per title root (not committed)
+<root>/../codex-prompts/owner-colab-batch-<YYYY-MM-DD>.md   the owner's Colab batch, one `## <slug>` section a title
 <root>/../allowance-ledger.json   shared CU ledger (all titles)
 ```
 
@@ -84,6 +89,19 @@ job `<chunk id>-r<k>` with its own `job/built` event; the closed chunk stays in 
 `reel/scripted`, `reel/narration_misfit` and `reel/shots_planned`. The R2 exchange
 (`references/colab-exchange.md`) adds `job/exchange_uploaded`, `job/exchange_staged` and
 `job/exchange_collected`: object keys, hashes and expiry only, never a signed URL.
+
+The owner's scene review (`review`) is `review/scene_reviewed` {target, scene, film, film_sha256, mix_sha256,
+verdict accept|changes, by, notes}: bound to the scene film's sha256, so a re-filmed scene waits on a new review; a
+`changes` verdict waits on the operator until cue feedback recorded on that mix (`cue/feedback_recorded`) is re-mixed
+and the scene filmed again. A scene film's artifact carries the `mix_sha256` it was cut from.
+
+`orchestrate --run` journals what it ran: `orchestrate/run_started` {run_id, parallel, config_sha256},
+`orchestrate/step_started` {run_id, scene, state, argv[, rerun_of]}, `orchestrate/step_finished` {run_id, scene,
+state, argv, exit, month}, `orchestrate/colab_queued` {run_id, job_id, day, prompt} (the job is in the owner's Colab
+batch prompt and never moves to Modal after it) and `orchestrate/run_finished` {run_id, ran, cap}. A `step_started`
+without its `step_finished` is rerun once, with the same argv, by the next run (`rerun_of` names the run it repeats);
+a `job` build that exited 3 is held for the owner for the rest of that UTC month. Nothing else is stored: every
+scene's state is derived again from the record, the ledger and the files.
 
 ## Correcting a published text
 

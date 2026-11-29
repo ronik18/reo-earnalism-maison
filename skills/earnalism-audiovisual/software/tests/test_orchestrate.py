@@ -1,0 +1,739 @@
+"""eav orchestrate: the title coordinator (scene states, owner gates, routing within every cap, journal, outputs).
+
+No test here uses the network or spends anything: the runner is faked, or it runs the real CLI's local commands
+(modal-request only writes a request file and the ledger's pending row)."""
+import fcntl
+import json
+import re
+import subprocess
+import threading
+import time
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest import mock
+
+import pytest
+
+from eav import budget, cli, modal_requests, orchestrate, shotplan
+from eav.record import Record, sha256_file
+
+from tests.test_cli import SOURCE, run
+
+NOW = datetime(2026, 11, 29, 10, 0, tzinfo=timezone.utc)
+DAY, MONTH = "2026-11-29", "2026-11"
+GATE_WORDS = ("pick", "review", "--approve", "--accept", "--override-fail", "close", "supersede", "bundle-audio",
+              "exchange-stage", "import", "--void-keeps", "modal-run")
+RATES = {"stills": {"s_per_step": 3.0, "units_per_hour": 1.94, "steps": 4, "decode_s": 60, "export_s": 30},
+         "music": {"s_per_step": 3.0, "units_per_hour": 1.94, "steps": 4, "decode_s": 60, "export_s": 30},
+         "modal_month_cap_usd": 42.5, "modal_title_cap_usd": 6}
+
+
+def _wav(path, seconds=11.5, freq=300):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"sine=f={freq}:d={seconds}:r=24000",
+                    "-ac", "1", str(path)], check=True)
+
+
+class Title:
+    """A title root inside a fake checkout (production/audiovisual/<slug>, a .git beside), walked stage by stage
+    with the record events and files each real command leaves (no Colab, no Modal)."""
+
+    def __init__(self, d: Path, slug="the-garden", rates=None, slug_ids=False):
+        self.d = Path(d)
+        (self.d / ".git").mkdir(exist_ok=True)
+        self.av = self.d / "production" / "audiovisual"
+        self.av.mkdir(parents=True, exist_ok=True)
+        self.slug = slug
+        self.root = self.av / slug
+        self.ledger = self.av / "allowance-ledger.json"
+        self.rates = self.av / "rates.json"
+        if not self.rates.is_file() or rates is not None:
+            self.rates.write_text(json.dumps(rates or RATES), encoding="utf-8")
+        src = self.d / f"{slug}.json"
+        src.write_text(json.dumps({**SOURCE, "edition_id": f"e-{slug}"}), encoding="utf-8")
+        assert run("init", src, "--root", self.root, "--ledger", self.ledger, "--slug", slug)[0] == 0
+        assert run("plan", "--root", self.root)[0] == 0
+        (self.root / "voice.json").write_text(json.dumps({"model_id": "eleven_v4"}), encoding="utf-8")
+        self.fdir = self.root / "film" / "film-01"
+        plan = json.loads((self.root / "plan.json").read_text())
+        self.scenes = {sc["scene_id"]: sc for sc in plan["plan"]["films"][0]["scenes"]}
+        self.sids = list(self.scenes)
+        self.n = 0
+        self.slug_ids = slug_ids    # job ids are unique across the shared ledger: a second title's fakes need others
+
+    def rec(self):
+        return Record.load(self.root)
+
+    def state(self, sid):
+        return cli.scene_state(self.rec(), self.root, 1, sid)
+
+    def config(self, **kw):
+        logo, end = self.d / "logo.png", self.d / "end.png"
+        logo.write_bytes(b"png")
+        end.write_bytes(b"png")
+        cfg = {"rates": "../rates.json", "title": "The Garden", "author": "An Author", "logo": str(logo),
+               "end_card": str(end), "burn": False, "parallel": 2, **kw}
+        (self.root / "orchestrate.json").write_text(json.dumps(cfg), encoding="utf-8")
+        return orchestrate.load_config(self.root)
+
+    # --- stages ---------------------------------------------------------------------------------------------
+    def voice(self, sid):
+        _wav(self.fdir / "voice" / f"{sid}.wav")
+
+    def timing(self, sid):
+        p = cli._timing_path(self.fdir, sid)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"timing": self._clauses(sid), "length_s": 11.5}), encoding="utf-8")
+
+    def _clauses(self, sid):
+        text = self.scenes[sid]["text"]
+        clauses = [c.strip() for c in re.split(r"(?<=[.])\s+|\n\n", text) if c.strip()]
+        k = len(clauses)
+        spans = [(i * 5.5 / (k - 1) + (0.3 if i else 0.0), (i + 1) * 5.5 / (k - 1)) for i in range(k - 1)]
+        spans += [(6.2, 11.5)]
+        return [{"start": round(a, 3), "end": round(b, 3), "text": t} for (a, b), t in zip(spans, clauses)]
+
+    def paper_edit(self, sid, wan=True):
+        timing = self._clauses(sid)
+        k = len(timing)
+
+        def shot(b, tr, **kw):
+            return {"beats": b, "subject": "a room", "framing": "wide", "motion": "static", "layer": "present",
+                    "transition_in": tr, "bible_refs": [], "sound": {"sfx": [], "music": None}, **kw}
+        inp = {"spine": "s", "fidelity": "f", "motifs": ["m"], "timing": timing, "peak": {"shot": 2, "at": 9.0},
+               "shots": [shot([0, k - 2], "cut"), shot([k - 1, k - 1], "dissolve", plants=[1])]}
+        if wan:
+            inp["shots"][1].update(motion="wan", wan_res="1280x704")
+        paths = shotplan.paths(self.fdir, sid)
+        paths["dir"].mkdir(parents=True, exist_ok=True)
+        paths["input"].write_text(json.dumps(inp), encoding="utf-8")
+        self._inp = inp
+
+    def approve(self, sid):
+        paths = shotplan.paths(self.fdir, sid)
+        inp = json.loads(paths["input"].read_text())
+        sp = shotplan.plan({**inp, "scene_id": sid, "text": self.scenes[sid]["text"]}, inp["timing"],
+                           {"characters": {}})
+        shotplan.write(self.fdir, shotplan.approve(sp, "claude", "reviewer",
+                                                   input_sha256=shotplan.input_sha256(paths["input"])))
+
+    def job(self, kind, sid, job_id=None, imported=False, items=None, files=None):
+        """A built job as the record sees it (and its open reservation on the ledger); imported if asked."""
+        rec = self.rec()
+        self.n += 1
+        job_id = job_id or f"{kind.replace('_', '-')}-{self.slug + '-' if self.slug_ids else ''}{sid}"
+        jdir = self.root / "jobs" / job_id
+        jdir.mkdir(parents=True)
+        with zipfile.ZipFile(jdir / "inputs.zip", "w") as z:
+            z.writestr("job.json", json.dumps({"kind": kind, "job_id": job_id, "items": items or []}))
+        (jdir / "build-manifest.json").write_text(json.dumps({
+            "job_id": job_id, "kind": kind, "inputs_sha256": sha256_file(jdir / "inputs.zip"),
+            "drive_dir": f"/content/drive/MyDrive/earnalism-audiovisual/{self.slug}/{job_id}",
+            "deadline_seconds": 1200, "gpu": {"preferred": "a100" if kind == "film_clips" else "l4",
+                                              "fallback": "l4" if kind == "film_clips" else None}}))
+        (jdir / f"{kind}.ipynb").write_text("{}")
+        rec.add_artifact("colab_job", jdir / f"{kind}.ipynb", {
+            "job_id": job_id, "job_kind": kind, "forecast_units": 0.5, "month": MONTH,
+            "inputs_zip": f"jobs/{job_id}/inputs.zip", "manifest": f"jobs/{job_id}/build-manifest.json"})
+        rec.event("cli", "job_target", {"job_id": job_id, "target": "film-01", "kind": kind, "scene": sid})
+        budget.Ledger(self.ledger).reserve(self.slug, MONTH, 0.5, job_id, edition_id=f"e-{self.slug}")
+        out = self.root / kind / job_id
+        out.mkdir(parents=True)
+        if files:
+            files(out)
+        if imported:
+            self.imported(job_id)
+        return job_id
+
+    def imported(self, job_id):
+        self.rec().event("import", "accepted", {"job_id": job_id})
+
+    def stills(self, sid, imported=True):
+        def files(out):
+            for c in (1, 2):
+                (out / f"{sid}-1--c{c}.png").write_bytes(b"still%d" % c)
+        return self.job("stills", sid, imported=imported, files=files)
+
+    def pick(self, sid, job_id):
+        choices = self.d / f"choices-{sid}.json"
+        choices.write_text(json.dumps({f"{sid}-1": 2}))
+        code, out = run("pick", "--root", self.root, "--job", job_id, "--choices", choices)
+        assert code == 0, out
+
+    def clips(self, sid):
+        return self.job("film_clips", sid, imported=True, items=[{"key": f"{sid}-2a", "shot": 2}])
+
+    def music(self, sid, imported=True):
+        return self.job("music", sid, imported=imported)
+
+    def mix(self, sid, keep=None):
+        audio = self.fdir / "audio"
+        _wav(audio / f"{sid}.mix.wav", freq=440 + self.n)
+        self.n += 1
+        (audio / f"{sid}.mix.json").write_text(json.dumps({"scene": sid, "stems_job": f"music-{sid}",
+                                                           "keep": keep or []}))
+
+    def scene_film(self, sid, payload=b"film"):
+        out = self.fdir / f"film-01-{sid}.mp4"
+        out.write_bytes(payload + str(time.time()).encode())
+        rec = self.rec()
+        rec.add_artifact("scene_film", out, {"target": "film-01", "scene": sid, "mode": "shots", "scenes": [sid]})
+        rec.event("film", "scene_assembled", {"target": "film-01", "scene": sid, "duration": 11.5, "mode": "shots"})
+        return out
+
+    def qc(self, failed=()):
+        self.rec().event("qc", "fail" if failed else "pass", {"failed": list(failed)})
+
+    def to_owner_review(self, sid):
+        self.voice(sid)
+        self.timing(sid)
+        self.paper_edit(sid)
+        self.approve(sid)
+        self.pick(sid, self.stills(sid))
+        self.clips(sid)
+        self.music(sid)
+        self.mix(sid)
+        film = self.scene_film(sid)
+        self.qc()
+        return film
+
+
+@pytest.fixture
+def title(tmp_path):
+    return Title(tmp_path)
+
+
+class FakeRunner:
+    """Records every argv; returns the code `codes` gives for its command (default 0)."""
+
+    def __init__(self, codes=None, effect=None):
+        self.calls, self.codes, self.effect = [], codes or {}, effect
+        self.lock = threading.Lock()
+
+    def __call__(self, argv):
+        with self.lock:
+            self.calls.append(list(argv))
+        if self.effect:
+            self.effect(argv)
+        return self.codes.get(argv[0], 0), ""
+
+
+# ------------------------------------------------------------------------------------------------- states
+def test_states_follow_the_flow_and_scene_next_text_is_unchanged(title):
+    sid = title.sids[0]
+    seen = []
+
+    def check(expected):
+        state, text = title.state(sid)
+        assert state == expected, (state, text)
+        nxt = cli._scene_next(title.rec(), title.root, 1, sid)
+        assert nxt == (text if state in cli.PRE_MIX_STATES else "")
+        seen.append(state)
+
+    check("voice")
+    title.voice(sid)
+    check("timing")
+    title.timing(sid)
+    check("paper_edit")
+    title.paper_edit(sid)
+    check("plan_review")
+    title.approve(sid)
+    check("stills_build")
+    job = title.stills(sid, imported=False)
+    check("stills_run")
+    title.imported(job)
+    check("stills_pick")
+    title.pick(sid, job)
+    check("clips_build")
+    clips = title.job("film_clips", sid, items=[{"key": f"{sid}-2a", "shot": 2}])
+    check("clips_run")
+    title.imported(clips)
+    check("music_build")
+    music = title.music(sid, imported=False)
+    check("music_run")
+    title.imported(music)
+    check("cue")
+    title.mix(sid)
+    check("scene_film")
+    title.scene_film(sid)
+    check("qc")
+    title.qc()
+    check("owner_review")
+    code, out = run("review", "--root", title.root, "--film", 1, "--scene", sid, "--verdict", "accept",
+                    "--by", "owner", "--notes", "good")
+    assert code == 0, out
+    check("accepted")
+    assert seen[0] == "voice" and seen[-1] == "accepted"
+
+
+def test_qc_failure_of_the_scene_is_qc_fix(title):
+    sid = title.sids[0]
+    title.to_owner_review(sid)
+    title.qc(failed=[f"film-01/{sid}:identity"])
+    state, text = title.state(sid)
+    assert state == "qc_fix" and "identity" in text
+    title.qc()
+    assert title.state(sid)[0] == "owner_review"
+
+
+def test_review_binds_film_sha(title):
+    sid = title.sids[0]
+    film = title.to_owner_review(sid)
+    code, out = run("review", "--root", title.root, "--film", 1, "--scene", sid, "--verdict", "accept",
+                    "--by", "owner", "--notes", "ok")
+    assert code == 0, out
+    ev = [e for e in title.rec().data["events"] if e["stage"] == "review"][-1]
+    assert ev["result"] == "scene_reviewed"
+    assert ev["detail"]["film_sha256"] == sha256_file(film)
+    assert ev["detail"]["verdict"] == "accept" and ev["detail"]["by"] == "owner"
+    assert title.state(sid)[0] == "accepted"
+    title.scene_film(sid, payload=b"refilmed")       # re-filmed: the earlier verdict is of another cut
+    assert title.state(sid)[0] == "qc"
+    title.qc()
+    assert title.state(sid)[0] == "owner_review"
+
+
+def test_review_refuses_without_by_or_changes_without_notes(title):
+    sid = title.sids[0]
+    title.to_owner_review(sid)
+    code, out = run("review", "--root", title.root, "--film", 1, "--scene", sid, "--verdict", "changes",
+                    "--by", "owner", "--notes", " ")
+    assert code == 2 and "notes" in out
+    code, out = run("review", "--root", title.root, "--film", 1, "--scene", sid, "--verdict", "accept",
+                    "--by", " ", "--notes", "x")
+    assert code == 2
+    assert not [e for e in title.rec().data["events"] if e["stage"] == "review"]
+
+
+def test_changes_verdict_routes_to_operator_then_cue_remix_then_refilm(title):
+    sid = title.sids[0]
+    title.to_owner_review(sid)
+    code, out = run("review", "--root", title.root, "--film", 1, "--scene", sid, "--verdict", "changes",
+                    "--by", "owner", "--notes", "the music is too loud at the door")
+    assert code == 0, out
+    state, text = title.state(sid)
+    assert state == "owner_changes" and "the music is too loud at the door" in text
+    mix_sha = sha256_file(title.fdir / "audio" / f"{sid}.mix.wav")
+    title.rec().event("cue", "feedback_recorded", {"scene": sid, "candidate_sha256": mix_sha})
+    assert title.state(sid)[0] == "cue"
+    title.mix(sid)                                   # the re-mix applied the feedback
+    assert title.state(sid)[0] == "scene_film"
+    title.scene_film(sid, payload=b"second cut")
+    assert title.state(sid)[0] == "qc"
+
+
+def test_scene_route_reads_the_review(title):
+    sid = title.sids[0]
+    title.to_owner_review(sid)
+    assert f"review --root {title.root} --film 1 --scene {sid}" in cli._scene_route(title.rec(), title.root, sid)
+    run("review", "--root", title.root, "--film", 1, "--scene", sid, "--verdict", "accept", "--by", "owner",
+        "--notes", "fine")
+    assert f"Scene {sid} accepted by owner" in cli._scene_route(title.rec(), title.root, sid)
+
+
+def test_title_rights_gate(title):
+    for sid in title.sids:
+        title.to_owner_review(sid)
+        assert run("review", "--root", title.root, "--film", 1, "--scene", sid, "--verdict", "accept", "--by",
+                   "owner", "--notes", "fine")[0] == 0
+    cfg = title.config()
+    steps = orchestrate.scan(title.root, cfg, now=NOW)
+    top = [s for s in steps if s.scene is None]
+    assert [(s.state, s.waiting_on) for s in top] == [("bundle", "operator")]
+    assert top[0].argv is None
+    draft = title.root / "maison" / cli.EVIDENCE_DRAFT
+    draft.parent.mkdir(parents=True)
+    draft.write_text("{}")
+    title.rec().add_artifact("evidence_draft", draft, {})
+    top = [s for s in orchestrate.scan(title.root, cfg, now=NOW) if s.scene is None]
+    assert [(s.state, s.waiting_on) for s in top] == [("rights_clearance", "owner")]
+
+
+# ------------------------------------------------------------------------------------------- gates, allowlist
+def _owner_states_title(title):
+    """Scene 1 at stills_pick, scene 2 at owner_review; plus a plan_review state is covered elsewhere."""
+    s1, s2 = title.sids
+    title.voice(s1)
+    title.timing(s1)
+    title.paper_edit(s1)
+    title.approve(s1)
+    title.stills(s1)
+    title.to_owner_review(s2)
+    return s1, s2
+
+
+def test_run_never_calls_a_gate_command(title):
+    s1, s2 = _owner_states_title(title)
+    cfg = title.config()
+    runner = FakeRunner()
+    res = orchestrate.run(title.root, cfg, 2, runner=runner, now=lambda: NOW)
+    states = {s["scene"]: s["state"] for s in res["waiting"]}
+    assert states[s1] == "stills_pick" and states[s2] == "owner_review"
+    for argv in runner.calls:
+        assert argv[0] in orchestrate.ALLOWED
+        assert not set(argv) & set(GATE_WORDS), argv
+
+
+def test_runner_refuses_non_allowlisted_command():
+    started = []
+    for argv in (["pick", "--root", "x"], ["review", "--root", "x"], ["plan-shots", "--root", "x", "--approve"],
+                 ["cue", "--root", "x", "--void-keeps"], ["modal-run", "j", "--root", "x"],
+                 ["modal-request", "j", "--root", "x", "--abandon"], ["qc", "--root", "x", "--accept-film-score", "1"],
+                 ["bundle-audio", "--root", "x"], ["import", "j", "--root", "x"]):
+        with pytest.raises(ValueError):
+            orchestrate._call(argv, lambda a: started.append(a) or (0, ""))
+    assert started == []
+
+
+def test_plan_shots_without_approve_only(title):
+    sid = title.sids[0]
+    title.voice(sid)
+    title.timing(sid)
+    title.paper_edit(sid)
+    step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
+    assert step.state == "plan_review" and step.waiting_on == "reviewer"
+    assert step.argv[0] == "plan-shots" and "--approve" not in step.argv
+
+
+def test_build_step_needs_the_operator_spec(title):
+    sid = title.sids[0]
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(sid)
+    step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
+    assert (step.state, step.waiting_on, step.argv) == ("stills_build", "operator", None)
+    assert f"specs/{sid}.stills.json" in step.text
+    spec = title.root / "specs" / f"{sid}.stills.json"
+    spec.parent.mkdir(parents=True, exist_ok=True)
+    spec.write_text("{}")
+    step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
+    assert step.argv == ["job", "stills", "--root", str(title.root), "--film", "1", "--rates", str(title.rates.resolve()),
+                         "--spec", str(spec), "--job-id", f"stills-{sid}"]
+
+
+def test_used_job_id_is_held_never_rN(title):
+    sid = title.sids[0]
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(sid)
+    spec = title.root / "specs" / f"{sid}.stills.json"
+    spec.parent.mkdir(parents=True, exist_ok=True)
+    spec.write_text("{}")
+    job = title.stills(sid, imported=False)
+    run("supersede", job, "--root", title.root, "--reason", "wrong prompts")
+    step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
+    assert (step.state, step.waiting_on, step.argv) == ("held", "owner", None)
+    assert "a fix id needs the owner" in step.text
+    runner = FakeRunner()
+    orchestrate.run(title.root, title.config(), 2, runner=runner, now=lambda: NOW)
+    assert not any(re.search(r"-r\d", a) for argv in runner.calls for a in argv)
+    assert not any(argv[0] == "job" for argv in runner.calls)
+
+
+def test_cue_steps_pick_then_mix_and_stop_at_void_keeps(title):
+    sid = title.sids[0]
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(sid)
+    title.pick(sid, title.stills(sid))
+    title.clips(sid)
+    music = title.music(sid)
+    cfg = title.config()
+    step = next(s for s in orchestrate.scan(title.root, cfg, now=NOW) if s.scene == sid)
+    assert (step.state, step.waiting_on, step.argv) == ("cue", "operator", None)
+    (title.root / "specs").mkdir(exist_ok=True)
+    (title.root / "specs" / f"{sid}.cue.json").write_text(json.dumps({"tonic": "D", "fx": f"specs/{sid}.fx.json"}))
+    step = next(s for s in orchestrate.scan(title.root, cfg, now=NOW) if s.scene == sid)
+    assert step.argv[:8] == ["cue", "--root", str(title.root), "--film", "1", "--scene", sid, "--stems"]
+    assert step.argv[8:] == [music, "--pick", "--tonic", "D"]
+    (title.root / "music" / music / "cue-pick.json").write_text(json.dumps({"drone": "d", "solo": "s", "phrase": "p"}))
+    step = next(s for s in orchestrate.scan(title.root, cfg, now=NOW) if s.scene == sid)
+    assert step.argv[8:] == [music, "--fx", str(title.root / "specs" / f"{sid}.fx.json")]
+    # an earlier mix carries a KEEP of another narration: the owner decides; --void-keeps is never passed
+    title.mix(sid, keep=[{"start_ms": 0, "end_ms": 1000, "bed_sha256": "b" * 64, "voice_sha256": "a" * 64}])
+    (title.fdir / "audio" / f"{sid}.mix.wav").unlink()
+    step = next(s for s in orchestrate.scan(title.root, cfg, now=NOW) if s.scene == sid)
+    assert (step.state, step.waiting_on, step.argv) == ("keeps_decision", "owner", None)
+    assert "owner" in step.text
+
+
+# ---------------------------------------------------------------------------------------------- routing, caps
+def _ledger_with_spend(tmp_path, usd):
+    """A ledger whose month already holds `usd` of another title's Modal spend."""
+    Path(tmp_path).mkdir(parents=True, exist_ok=True)
+    led = budget.Ledger(tmp_path / "ledger.json")
+    if usd:
+        led.record_modal_spend(MONTH, "other-title-job", usd, 100.0, "ok", "2026-11-28T00:00:00+00:00")
+    return led
+
+
+def test_route_modal_when_configured_and_under_cap(tmp_path):
+    led = _ledger_with_spend(tmp_path, 10.0)
+    compute = {"worst_usd": 5.0, "title": "t", "edition_id": "e"}
+    route, why = orchestrate.choose_route("stills", compute, RATES, led, {"modal": True}, MONTH)
+    assert route == "modal", why
+
+
+def test_route_colab_when_unconfigured_or_over_cap(tmp_path):
+    compute = {"worst_usd": 3.0, "title": "t", "edition_id": "e"}
+    led = _ledger_with_spend(tmp_path, 0)
+    assert orchestrate.choose_route("stills", compute, RATES, led, {}, MONTH) == \
+        ("colab", orchestrate.NOT_CONFIGURED)
+    led = _ledger_with_spend(tmp_path / "a", 40.0)
+    route, why = orchestrate.choose_route("stills", compute, RATES, led, {"modal": True}, MONTH)
+    assert route == "colab" and "Modal month cap US$42.50" in why
+    rates = {k: v for k, v in RATES.items() if k != "modal_month_cap_usd"}
+    route, why = orchestrate.choose_route("stills", compute, rates, _ledger_with_spend(tmp_path, 0),
+                                          {"modal": True}, MONTH)
+    assert route == "colab" and "modal_month_cap_usd" in why
+    led = _ledger_with_spend(tmp_path / "b", 0)
+    led.bills_path.write_text("not json")
+    route, why = orchestrate.choose_route("stills", compute, RATES, led, {"modal": True}, MONTH)
+    assert route == "colab" and "bills" in why
+    route, why = orchestrate.choose_route("sfx", compute, RATES, _ledger_with_spend(tmp_path, 0), {"modal": True},
+                                          MONTH)
+    assert route == "colab" and "sfx" in why
+    over = {"worst_usd": 6.5, "title": "t", "edition_id": "e"}     # past the US$6 title cap
+    route, why = orchestrate.choose_route("stills", over, RATES, _ledger_with_spend(tmp_path, 0), {"modal": True},
+                                          MONTH)
+    assert route == "colab" and "Modal title cap US$6.00" in why
+
+
+def _pending_title(title, n_scenes=None):
+    """Every scene with a built, unimported stills job."""
+    jobs = []
+    for sid in title.sids[:n_scenes]:
+        for f in (title.voice, title.timing, title.paper_edit, title.approve):
+            f(sid)
+        jobs.append(title.stills(sid, imported=False))
+    return jobs
+
+
+def test_modal_route_files_a_request_and_never_pushes(title):
+    jobs = _pending_title(title)
+    runner = FakeRunner()
+    with mock.patch.object(orchestrate, "choose_route", return_value=("modal", "test")):
+        res = orchestrate.run(title.root, title.config(modal=True), 2, runner=runner, now=lambda: NOW)
+    assert sorted(a[1] for a in runner.calls if a[0] == "modal-request") == sorted(jobs)
+    for argv in runner.calls:
+        assert argv[argv.index("--colab-units") + 1] == "0"
+        assert not {"git", "push", "commit"} & set(argv)
+    assert res["cap"] is False
+
+
+def test_job_exit_3_becomes_cap_state(title):
+    sid = title.sids[0]
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(sid)
+    (title.root / "specs").mkdir(exist_ok=True)
+    (title.root / "specs" / f"{sid}.stills.json").write_text("{}")
+    runner = FakeRunner(codes={"job": 3})
+    res = orchestrate.run(title.root, title.config(), 2, runner=runner, now=lambda: NOW)
+    assert res["cap"] is True
+    st = next(s for s in res["waiting"] if s["scene"] == sid)
+    assert (st["state"], st["waiting_on"]) == ("cap", "owner")
+    assert sum(1 for a in runner.calls if a[0] == "job") == 1
+    # the next run the same month holds it too: never retried past a cap
+    runner2 = FakeRunner(codes={"job": 3})
+    orchestrate.run(title.root, title.config(), 2, runner=runner2, now=lambda: NOW)
+    assert not [a for a in runner2.calls if a[0] == "job"]
+    with mock.patch.object(orchestrate, "run", return_value={"ran": [], "waiting": [], "cap": True,
+                                                              "summary": None, "colab_prompt": None}):
+        code, out = run("orchestrate", "--root", title.root, "--run")
+    assert code == 3, out
+
+
+def test_two_titles_share_ledger_under_cap(tmp_path):
+    """Two titles on one ledger, run in two threads through the real CLI (modal-request writes the request and the
+    pending row under the ledger lock). The caps allow one job's worst case only: exactly one is requested."""
+    a = Title(tmp_path, "garden-a")
+    b = Title(tmp_path, "garden-b")
+    for t in (a, b):
+        sid = t.sids[0]
+        for f in (t.voice, t.timing, t.paper_edit, t.approve):
+            f(sid)
+        (t.root / "specs").mkdir(exist_ok=True)
+        (t.root / "specs" / f"{sid}.stills.json").write_text(json.dumps({"scene": sid, "items": [
+            {"key": f"{sid}-1", "prompt": "a quiet room with a lamp", "seed": 1, "candidates": 2}]}))
+        code, out = run("job", "stills", "--root", t.root, "--film", 1, "--rates", t.rates, "--spec",
+                        t.root / "specs" / f"{sid}.stills.json", "--job-id", f"stills-{t.slug}-{sid}")
+        assert code == 0, out
+    job = cli._jobs(a.rec())[0]
+    worst = cli.modal_run.plan(job["notebook"], job["inputs_zip"])["worst_usd"]
+    rates = {**RATES, "modal_month_cap_usd": round(worst * 1.5, 4), "modal_title_cap_usd": round(worst * 1.2, 4)}
+    a.rates.write_text(json.dumps(rates))
+    results = {}
+
+    def go(t):
+        results[t.slug] = orchestrate.run(t.root, t.config(modal=True), 2, now=lambda: NOW)
+    threads = [threading.Thread(target=go, args=(t,)) for t in (a, b)]
+    for th in threads:
+        th.start()
+    for th in threads:
+        th.join()
+    led = json.loads(a.ledger.read_text())             # valid JSON
+    rows = [r for rec in led if "modal_spend" in rec for r in rec["rows"]]
+    assert len(rows) == 1 and rows[0]["status"] == "pending"
+    assert sum(r["usd"] for r in rows) <= rates["modal_month_cap_usd"]
+    assert rows[0]["usd"] == pytest.approx(orchestrate.forecast_usd(job, rates))   # the route's forecast is the
+    # worst case modal-request reserves (modal_run.plan of the built job)
+    requested = sorted(p.stem for p in modal_requests.requests_dir(a.root).glob("*.json"))
+    assert len(requested) == 1
+    loser = b if rows[0]["job_id"] == f"stills-{a.slug}-{a.sids[0]}" else a
+    summary = (loser.root / "orchestrate" / f"summary-{DAY}.md").read_text()
+    owner = summary.split("## Caps")[0]
+    assert f"cap {loser.sids[0]} stills-{loser.slug}-{loser.sids[0]}" in owner, summary
+
+
+# ------------------------------------------------------------------------------- parallel, locks, journal, outputs
+def test_parallel_limit(title):
+    jobs = _pending_title(title)    # five pending jobs: one per scene, and three more of scene 1
+    for k in range(3):
+        jobs.append(title.job("stills", title.sids[0], job_id=f"stills-{title.sids[0]}-x{k}"))
+    live, peak = [0], [0]
+    lock = threading.Lock()
+
+    def effect(argv):
+        if argv[0] != "modal-request":
+            return
+        with lock:
+            live[0] += 1
+            peak[0] = max(peak[0], live[0])
+        time.sleep(0.2)
+        with lock:
+            live[0] -= 1
+    runner = FakeRunner(effect=effect)
+    with mock.patch.object(orchestrate, "choose_route", return_value=("modal", "test")):
+        orchestrate.run(title.root, title.config(modal=True), 2, runner=runner, now=lambda: NOW)
+    assert peak[0] == 2
+    assert sum(1 for a in runner.calls if a[0] == "modal-request") == 5
+    for bad in ("0", "5"):
+        code, out = run("orchestrate", "--root", title.root, "--parallel", bad)
+        assert code == 2, out
+
+
+def test_parallel_limit_counts_open_requests(title):
+    """At most N Modal jobs in flight: a request already open counts against N."""
+    jobs = _pending_title(title)
+    jobs.append(title.job("stills", title.sids[0], job_id=f"stills-{title.sids[0]}-x1"))
+
+    def effect(argv):   # what modal-request leaves: an open request file
+        if argv[0] == "modal-request":
+            modal_requests.write_request(modal_requests.request_path(title.root, argv[1]), {
+                "schema": modal_requests.SCHEMA, "job_id": argv[1], "status": "requested",
+                "title_root": f"production/audiovisual/{title.slug}"})
+    runner = FakeRunner(effect=effect)
+    with mock.patch.object(orchestrate, "choose_route", return_value=("modal", "test")):
+        res = orchestrate.run(title.root, title.config(modal=True), 2, runner=runner, now=lambda: NOW)
+    assert sum(1 for a in runner.calls if a[0] == "modal-request") == 2
+    summary = Path(res["summary"]).read_text()
+    assert "commit and push these on the integration line to run them" in summary
+
+
+def test_second_orchestrator_on_same_root_refused(title):
+    with open(title.root / orchestrate.LOCK_NAME, "a") as f:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        code, out = run("orchestrate", "--root", title.root, "--run")
+    assert code == 2, out
+    assert "another orchestrate holds" in out
+
+
+def test_interrupted_step_is_rerun_once_with_same_argv(title):
+    jobs = _pending_title(title, 1)
+    argv = ["modal-request", jobs[0], "--root", str(title.root), "--colab-units", "0", "--rates",
+            str(title.rates.resolve())]
+    title.rec().event("orchestrate", "step_started", {"run_id": "dead", "scene": title.sids[0], "state": "stills_run",
+                                                      "argv": argv})
+    runner = FakeRunner()
+    with mock.patch.object(orchestrate, "choose_route", return_value=("colab", "test")):
+        orchestrate.run(title.root, title.config(), 2, runner=runner, now=lambda: NOW)
+    assert runner.calls[0] == argv
+    assert runner.calls.count(argv) == 1
+    assert not [a for a in runner.calls if a[0] == "job"]
+    runner2 = FakeRunner()                          # rerun once only: the next run does not rerun it again
+    with mock.patch.object(orchestrate, "choose_route", return_value=("colab", "test")):
+        orchestrate.run(title.root, title.config(), 2, runner=runner2, now=lambda: NOW)
+    assert argv not in runner2.calls
+
+
+def test_journal_events(title):
+    sid = title.sids[0]
+    title.voice(sid)
+    runner = FakeRunner(codes={"scene-timing": 2})
+    orchestrate.run(title.root, title.config(), 2, runner=runner, now=lambda: NOW)
+    ev = [e for e in title.rec().data["events"] if e["stage"] == "orchestrate"]
+    assert ev[0]["result"] == "run_started" and ev[-1]["result"] == "run_finished"
+    run_id = ev[0]["detail"]["run_id"]
+    assert ev[0]["detail"]["parallel"] == 2 and len(ev[0]["detail"]["config_sha256"]) == 64
+    started = [e["detail"] for e in ev if e["result"] == "step_started"]
+    finished = [e["detail"] for e in ev if e["result"] == "step_finished"]
+    assert [d["argv"] for d in started] == [d["argv"] for d in finished] == runner.calls
+    assert all(d["run_id"] == run_id for d in started + finished)
+    assert finished[0]["exit"] == 2
+    assert started[0]["argv"][0] == "scene-timing"
+
+
+def test_colab_batch_prompt_one_file_per_day(tmp_path):
+    a, b = Title(tmp_path, "garden-a", slug_ids=True), Title(tmp_path, "garden-b", slug_ids=True)
+    ja, jb = _pending_title(a, 1), _pending_title(b, 1)
+    exchange = a.root / "jobs" / ja[0] / "exchange.json"
+    exchange.write_text(json.dumps({"put": "https://r2.example/x?X-Amz-Signature=abc&Signature=def"}))
+    for t in (a, b):
+        orchestrate.run(t.root, t.config(), 2, runner=FakeRunner(), now=lambda: NOW)
+    prompt = a.av / "codex-prompts" / f"owner-colab-batch-{DAY}.md"
+    text = prompt.read_text()
+    assert text.count("## garden-a") == 1 and text.count("## garden-b") == 1
+    assert ja[0] in text and jb[0] in text and "RUN = True" in text
+    assert "X-Amz-" not in text and "Signature=" not in text and "exchange.json\" contents" not in text
+    assert "r2.example" not in text
+    assert set(re.findall(r"https://[^/\s)`]+", text)) <= {"https://colab.research.google.com"}
+    assert "A100" in text or "L4" in text
+    b_section = text.split("## garden-b")[1]
+    orchestrate.run(a.root, a.config(), 2, runner=FakeRunner(), now=lambda: NOW)   # a rerun replaces only a's
+    again = prompt.read_text()
+    assert again.count("## garden-a") == 1 and again.split("## garden-b")[1] == b_section
+    ev = [e for e in a.rec().data["events"] if e["result"] == "colab_queued"]
+    assert [e["detail"]["job_id"] for e in ev] == ja       # queued once; a Colab job never moves to Modal after
+    with mock.patch.object(orchestrate, "choose_route", return_value=("modal", "test")):
+        runner = FakeRunner()
+        orchestrate.run(a.root, a.config(modal=True), 2, runner=runner, now=lambda: NOW)
+    assert not [x for x in runner.calls if x[0] == "modal-request"]
+
+
+def test_daily_summary_lists_owner_waits_and_caps(title):
+    s1, s2 = _owner_states_title(title)
+    runner = FakeRunner()
+    res = orchestrate.run(title.root, title.config(), 2, runner=runner, now=lambda: NOW)
+    path = title.root / "orchestrate" / f"summary-{DAY}.md"
+    assert Path(res["summary"]) == path
+    text = path.read_text()
+    assert len(text.splitlines()) <= 30
+    assert "Waiting on the owner" in text
+    job = cli._jobs(title.rec())[0]["job_id"]
+    assert f"stills/{job}" in text
+    assert f"film/film-01/film-01-{s2}.mp4" in text
+    assert re.search(r"Colab CU this month: [\d.]+ of 100", text)
+    assert re.search(r"title CU: [\d.]+ of 60", text)
+    assert re.search(r"Modal US\$: [\d.]+ of 42\.50", text)
+
+
+def test_status_mode_runs_nothing(title):
+    s1, s2 = _owner_states_title(title)
+    title.config()
+    with mock.patch.object(orchestrate, "subprocess_runner", side_effect=AssertionError("ran")) as r:
+        code, out = run("orchestrate", "--root", title.root)
+    assert code == 0, out
+    assert r.call_count == 0
+    lines = [ln for ln in out.splitlines() if ln.startswith(("f01s", "title"))]
+    assert [ln.split()[0] for ln in lines[:2]] == [s1, s2]
+    assert list((title.root / "orchestrate").glob("summary-*.md"))
+    assert not [e for e in title.rec().data["events"] if e["stage"] == "orchestrate"]
+
+
+def test_modal_needs_a_workflow_title_root(title, tmp_path):
+    """"modal": true alone is not enough: the workflow accepts only production/audiovisual/<slug> of the checkout."""
+    assert orchestrate._workflow_root(title.root)
+    assert not orchestrate._workflow_root(tmp_path / "elsewhere")
+    _pending_title(title, 1)
+    with mock.patch.object(orchestrate, "_workflow_root", return_value=False):
+        steps = orchestrate.scan(title.root, title.config(modal=True), now=NOW)
+    step = next(s for s in steps if s.scene == title.sids[0])
+    assert (step.route, step.why) == ("colab", orchestrate.NOT_CONFIGURED)

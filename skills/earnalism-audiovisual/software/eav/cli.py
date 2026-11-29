@@ -1838,19 +1838,41 @@ def _colab_action(rec, job) -> str:
             '--reason "<what happened>"' + resume)
 
 
+# Scene states (cli.scene_state; eav orchestrate acts on them). Up to the mix: PRE_MIX_STATES, whose texts are
+# _scene_next's; after it: film --shots --scene, qc, the owner's review (`review`), accepted.
+PRE_MIX_STATES = ("voice", "timing", "paper_edit", "plan_review", "stills_build", "stills_run", "stills_pick",
+                  "clips_build", "clips_run", "music_build", "music_run", "cue")
+POST_MIX_STATES = ("scene_film", "qc", "qc_fix", "owner_review", "owner_changes", "accepted")
+
+
 def _scene_next(rec, root, i, sid) -> str:
     """The cinematic flow's next step for one scene (C3), or "" when its mix is made: v4 passages (voicecheck runs
     in import-take) -> scene-timing -> plan-shots and approval -> stills job, pick -> film_clips (Wan shots plus
     the glide stills' depth maps) -> the scene's own music job -> cue."""
+    state, text = scene_state(rec, root, i, sid)
+    return text if state in PRE_MIX_STATES else ""
+
+
+def _pending_scene_jobs(rec, t, sid, kind) -> list:
+    """Built jobs of one scene and kind that are neither imported nor ended (they wait on compute)."""
+    return [j for j in _jobs(rec) if j["kind"] == kind and j["target"] == t and j["scene"] == sid
+            and not j["imported"] and not _ended(j) and not j["adopted"]]
+
+
+def scene_state(rec, root, i, sid) -> tuple:
+    """(state, text) of one scene of film i: the state names of PRE_MIX_STATES and POST_MIX_STATES. Up to the mix
+    the text is _scene_next's (a built job that is not imported yet makes the state <kind>_run, its text unchanged);
+    after it, the scene film, its qc and the owner's recorded review (`review`, bound to the film's sha256)."""
+    root = Path(root)
     r, t = f"--root {root}", _film_target(i)
     film_dir = root / "film" / t
     voice = film_dir / "voice" / f"{sid}.wav"
     if not voice.is_file():
         if not (root / VOICE_SETTINGS).is_file():
-            return (f"Eleven v4 narration (references/earnalism-voice.md): write {root / VOICE_SETTINGS} "
+            return "voice", (f"Eleven v4 narration (references/earnalism-voice.md): write {root / VOICE_SETTINGS} "
                     '{"model_id": "<the owner-chosen Eleven v4 model id>"}; then split-passages, tag, one take per '
                     f"passage and import-take {t} (each passage voicechecked)")
-        return (f"Scene {sid} voice (Eleven v4 passages, references/earnalism-voice.md): {PROG} split-passages {t} {r} "
+        return "voice", (f"Scene {sid} voice (Eleven v4 passages, references/earnalism-voice.md): {PROG} split-passages {t} {r} "
                 f"--out <dir>; tag each passage; generate one take per passage; then {PROG} import-take {t} {r} "
                 f"--scene {sid} --scripts <dir> --audio <dir> --engine elevenlabs --model <model_id of "
                 f"{VOICE_SETTINGS}> --voice-id <id> --voice-name \"<name>\" --credits <credits used> (each passage is "
@@ -1858,26 +1880,28 @@ def _scene_next(rec, root, i, sid) -> str:
                 f"{MAX_PASSAGE_ATTEMPTS} takes each)")
     paths = shotplan.paths(film_dir, sid)
     if not paths["input"].is_file() and not _timing_path(film_dir, sid).is_file():
-        return f"{PROG} scene-timing {r} --film {i} --scene {sid} (the measured clause timing for the paper edit)"
+        return "timing", f"{PROG} scene-timing {r} --film {i} --scene {sid} (the measured clause timing for the paper edit)"
     try:
         sp = shotplan.require_approved(film_dir, sid)
     except shotplan.NotApproved:
         if not paths["input"].is_file():
-            return (f"Write the paper edit of scene {sid} into {paths['input']} (Claude with an independent reviewer; "
+            return "paper_edit", (f"Write the paper edit of scene {sid} into {paths['input']} (Claude with an independent reviewer; "
                     f"{PROG} --help, plan-shots; references/film-recipe.md), then {PROG} plan-shots {r} --film {i} "
                     f"--scene {sid}")
-        return (f"{PROG} plan-shots {r} --film {i} --scene {sid}; once rules R1-R3 pass: the same with --approve "
+        return "plan_review", (f"{PROG} plan-shots {r} --film {i} --scene {sid}; once rules R1-R3 pass: the same with --approve "
                 "--by <name> --reviewer <independent reviewer>")
     picks = _scene_picks(rec, t, sid)
     stills = [s for s in _still_shots(sp) if f"{sid}-{s['n']}" not in picks]
     if stills:
         jobs = [j for j in _jobs(rec) if j["kind"] == "stills" and j["target"] == t and j["scene"] == sid
                 and j["imported"] and not _ended(j) and not j["adopted"]]
+        state = "stills_run" if _pending_scene_jobs(rec, t, sid, "stills") else "stills_pick" if jobs \
+            else "stills_build"
         if jobs:
-            return (f"Review the candidates of {jobs[-1]['job_id']} (contact sheets; the gate's verdicts), then "
+            return state, (f"Review the candidates of {jobs[-1]['job_id']} (contact sheets; the gate's verdicts), then "
                     f"{PROG} pick {r} --job {jobs[-1]['job_id']} --choices <{{\"{sid}-<n>\": N}} json> for "
                     + ", ".join(f"{sid}-{s['n']}" for s in stills))
-        return (f"Write stills.json for scene {sid} (\"scene\": \"{sid}\"; one item per glide/static shot, key "
+        return state, (f"Write stills.json for scene {sid} (\"scene\": \"{sid}\"; one item per glide/static shot, key "
                 f"{sid}-<n>, \"candidates\": 3; references/film-recipe.md) for "
                 + ", ".join(f"{sid}-{s['n']}" for s in stills) + f", then {PROG} job stills {r} --film {i} "
                 f"--rates <rates.json> --spec stills.json (media the owner already picked: {PROG} adopt {r} --spec "
@@ -1892,7 +1916,8 @@ def _scene_next(rec, root, i, sid) -> str:
         depth_keys = ", ".join(f"{sid}-{s['n']}" for s in no_depth)
         what = ([f"Wan shot(s) {wan_n} (each take chained to cover its shot)"] if no_clip else []) + (
             [f"the depth maps of glide still(s) {depth_keys}"] if no_depth else [])
-        return (f"Write clips.json for scene {sid} (\"scene\": \"{sid}\", art_dir, items {{key {sid}-<n>..., shot, "
+        state = "clips_run" if _pending_scene_jobs(rec, t, sid, "film_clips") else "clips_build"
+        return state, (f"Write clips.json for scene {sid} (\"scene\": \"{sid}\", art_dir, items {{key {sid}-<n>..., shot, "
                 "image, width, height, seed, prompt, continue_from}}; references/film-recipe.md) for "
                 + " and ".join(what) + f", then {PROG} job film_clips {r} --film {i} --rates <rates.json> --spec "
                 "clips.json (depth stills are filled in from the picks; split per 70-minute session; takes and depth "
@@ -1901,14 +1926,14 @@ def _scene_next(rec, root, i, sid) -> str:
         music = [j for j in _jobs(rec) if j["kind"] == "music" and j["target"] == t and j["scene"] == sid
                  and j["imported"] and not _ended(j)]
         if not music:
-            return (f"Write music.json for scene {sid} (\"scene\": \"{sid}\", stems with \"role\" drone, solo or phrase, "
+            return "music_run" if _pending_scene_jobs(rec, t, sid, "music") else "music_build", (f"Write music.json for scene {sid} (\"scene\": \"{sid}\", stems with \"role\" drone, solo or phrase, "
                     f"three seeds each; references/film-recipe.md), then {PROG} job music {r} --film {i} --rates "
                     f"<rates.json> --spec music.json (stems already made for this scene: {PROG} adopt {r} --spec "
                     "adopt.json, 0 CU)")
         m = music[-1]["job_id"]
-        return (f"{PROG} cue {r} --film {i} --scene {sid} --stems {m} --pick --tonic <note>, then {PROG} cue {r} "
+        return "cue", (f"{PROG} cue {r} --film {i} --scene {sid} --stems {m} --pick --tonic <note>, then {PROG} cue {r} "
                 f"--film {i} --scene {sid} --stems {m} --fx <fx.json, every sound with its licence record>")
-    return ""
+    return _scene_after_mix(rec, root, i, sid)
 
 
 def _film_next(rec, root, i, scenes) -> str:
@@ -1932,6 +1957,60 @@ def _scene_film(rec, t, sid):
     return found[-1] if found else None
 
 
+def _scene_reviews(rec, t, sid) -> list:
+    """The owner's recorded verdicts on the films of one scene (`review`), oldest first."""
+    return [e["detail"] for e in rec.data["events"] if e["stage"] == "review" and e["result"] == "scene_reviewed"
+            and e["detail"].get("target") == t and e["detail"].get("scene") == sid]
+
+
+def _scene_after_mix(rec, root, i, sid) -> tuple:
+    """(state, text) once the scene's mix is made: the scene film (made again after a re-mix), its qc, the owner's
+    review of that exact film (its sha256; `review`) and the change loop (cue feedback -> re-mix -> re-film)."""
+    t, r = _film_target(i), f"--root {root}"
+    film_cmd = (f"{PROG} film {r} --film {i} --scene {sid} --shots --logo <approved logo lockup> --end-card "
+                "<approved END> --title <title> --author <author> [--burn], then "
+                f"{PROG} qc {r}")
+    art = _scene_film(rec, t, sid)
+    if art is None:
+        return "scene_film", film_cmd
+    mix_wav = Path(root) / "film" / t / "audio" / f"{sid}.mix.wav"
+    mix_sha = sha256_file(mix_wav) if mix_wav.is_file() else None
+    mine = [v for v in _scene_reviews(rec, t, sid) if v.get("film_sha256") == art["sha256"]]
+    verdict = mine[-1] if mine else None
+    cut_mix = art["meta"].get("mix_sha256") or (verdict or {}).get("mix_sha256")
+    if mix_sha and cut_mix and cut_mix != mix_sha:
+        return "scene_film", film_cmd   # the mix changed after this cut (a re-mix): the scene is filmed again
+    events = rec.data["events"]
+    made = max((k for k, e in enumerate(events) if e["stage"] == "film" and e["result"] == "scene_assembled"
+                and e["detail"].get("scene") == sid and e["detail"].get("target") == t), default=-1)
+    qcs = [(k, e) for k, e in enumerate(events) if e["stage"] == "qc" and k > made]
+    if not qcs:
+        return "qc", f"{PROG} qc {r}"
+    failing = [f for f in qcs[-1][1]["detail"].get("failed") or [] if f.startswith(f"{t}/{sid}:")]
+    if failing:
+        return "qc_fix", (f"Fix only the failing items of scene {sid} ({', '.join(failing)}; qc/report.json), "
+                          f"re-assemble it ({PROG} film {r} --film {i} --scene {sid} --shots ...), then {PROG} qc {r}")
+    if verdict is None:
+        return "owner_review", (
+            f"Owner reviews scene {sid} ({art['path']}: picture, motion, sound; listening stays unassessed until "
+            f"then). The whole film: {PROG} status {r} (without --scene). On the owner's stated verdict only: "
+            f"{PROG} review {r} --film {i} --scene {sid} --verdict accept|changes --by <owner> --notes \"<notes>\"")
+    if verdict["verdict"] == "accept":
+        return "accepted", (f"Scene {sid} accepted by {verdict['by']} ({art['path']}). The whole film: "
+                            f"{PROG} status {r} (without --scene)")
+    remix = [e for e in events if e["stage"] == "cue" and e["result"] == "feedback_recorded"
+             and e["detail"].get("scene") == sid and e["detail"].get("candidate_sha256") == mix_sha]
+    if remix:
+        mj = mix_wav.with_suffix(".json")
+        stems = (_json(mj).get("stems_job") if mj.is_file() else None) or "<music job>"
+        return "cue", (f"{PROG} cue {r} --film {i} --scene {sid} --stems {stems} (the re-mix applies the owner's "
+                       "recorded feedback), then the scene is filmed again")
+    return "owner_changes", (
+        f"Owner asked for changes to scene {sid} ({art['path']}): {verdict['notes']}. Record the sound notes on the "
+        f"mix ({PROG} cue {r} --film {i} --scene {sid} --feedback <feedback.json>) and fix the shots the notes name; "
+        f"the re-mix and the re-film follow, then {PROG} qc {r}")
+
+
 def _scene_route(rec, root, sid) -> str:
     """G6: the next step of one scene, for an operator working on that scene alone (a reference scene): its
     cinematic flow, then `film --shots --scene`, qc and the owner's review. The whole film is untouched by it."""
@@ -1941,27 +2020,7 @@ def _scene_route(rec, root, sid) -> str:
             break
     else:
         return f"Scene {sid} is not in the plan; {PROG} status --root {root} (the whole film)"
-    step = _scene_next(rec, root, i, sid)
-    if step:
-        return step
-    t, r = _film_target(i), f"--root {root}"
-    art = _scene_film(rec, t, sid)
-    if art is None:
-        return (f"{PROG} film {r} --film {i} --scene {sid} --shots --logo <approved logo lockup> --end-card "
-                "<approved END> --title <title> --author <author> [--burn], then "
-                f"{PROG} qc {r}")
-    events = rec.data["events"]
-    made = max((k for k, e in enumerate(events) if e["stage"] == "film" and e["result"] == "scene_assembled"
-                and e["detail"].get("scene") == sid and e["detail"].get("target") == t), default=-1)
-    qcs = [(k, e) for k, e in enumerate(events) if e["stage"] == "qc" and k > made]
-    if not qcs:
-        return f"{PROG} qc {r}"
-    mine = [f for f in qcs[-1][1]["detail"].get("failed") or [] if f.startswith(f"{t}/{sid}:")]
-    if mine:
-        return (f"Fix only the failing items of scene {sid} ({', '.join(mine)}; qc/report.json), re-assemble it "
-                f"({PROG} film {r} --film {i} --scene {sid} --shots ...), then {PROG} qc {r}")
-    return (f"Owner reviews scene {sid} ({art['path']}: picture, motion, sound; listening stays unassessed until "
-            f"then). The whole film: {PROG} status {r} (without --scene)")
+    return scene_state(rec, root, i, sid)[1]
 
 
 def _cinematic(rec, root, t) -> bool:
@@ -5731,7 +5790,9 @@ def _film_shots(args, rec, plan, t, scs):
         rec.add_artifact("scene_mix", mixed, scene_meta)
         rec.add_artifact("scene_captions", vtt, scene_meta)
         rec.add_artifact("scene_subtitles", srt, scene_meta)
-        rec.add_artifact("scene_film", out, {**meta, "scene": only})
+        scene_wav = film_dir / "audio" / f"{only}.mix.wav"   # the mix this cut was made from (a re-mix re-films)
+        rec.add_artifact("scene_film", out, {**meta, "scene": only,
+                                             **({"mix_sha256": sha256_file(scene_wav)} if scene_wav.is_file() else {})})
         rec.event("film", "scene_assembled", {"target": t, "scene": only, "duration": info["duration"], "mode": "shots",
                                               **({"burned": str(burned)} if burned else {})})
     else:
@@ -8035,6 +8096,70 @@ def cmd_cue(args):
     return 0
 
 
+def cmd_review(args):
+    """D7: record the owner's verdict on one scene film, bound to the film's sha256 (and the mix it was cut from).
+    Run only on the owner's stated verdict, as `pick` is; a re-filmed scene needs a new review."""
+    rec = _record(args.root)
+    films = _plan(rec)["plan"]["films"]
+    if not 1 <= args.film <= len(films) or not any(sc["scene_id"] == args.scene for sc in films[args.film - 1]["scenes"]):
+        raise Stop(f"scene {args.scene} is not in film {args.film}", f"{PROG} status --root {rec.root}")
+    by, notes = (args.by or "").strip(), (args.notes or "").strip()
+    if not by:
+        raise Stop("review needs --by (the owner, whose verdict this is)", "Rerun with --by <owner>")
+    if args.verdict == "changes" and not notes:
+        raise Stop("--verdict changes needs --notes (what the owner asked to change)", "Rerun with --notes \"...\"")
+    t = _film_target(args.film)
+    art = _scene_film(rec, t, args.scene)
+    if art is None:
+        raise Stop(f"scene {args.scene} has no scene film to review",
+                   f"{PROG} film --root {rec.root} --film {args.film} --scene {args.scene} --shots ...")
+    path = rec.root / art["path"]
+    if not path.is_file() or sha256_file(path) != art["sha256"]:
+        raise Stop(f"{art['path']} changed since it was assembled (or is missing); nothing was recorded",
+                   f"Re-assemble it: {PROG} film --root {rec.root} --film {args.film} --scene {args.scene} --shots ...")
+    mix_wav = rec.root / "film" / t / "audio" / f"{args.scene}.mix.wav"
+    rec.event("review", "scene_reviewed", {"target": t, "scene": args.scene, "film": art["path"],
+                                           "film_sha256": art["sha256"],
+                                           "mix_sha256": sha256_file(mix_wav) if mix_wav.is_file() else None,
+                                           "verdict": args.verdict, "by": by, "notes": notes})
+    print(f"Recorded {by}'s verdict on scene {args.scene} ({art['path']}, {art['sha256'][:12]}): {args.verdict}"
+          + (f"; notes: {notes}" if notes else "") + ".")
+    return 0
+
+
+def cmd_orchestrate(args):
+    """The title coordinator (eav/orchestrate.py): status (default) or --run. Exit 3 when a cap stopped a build or a
+    Modal request, 2 when another orchestrate holds the root."""
+    from . import orchestrate
+    _record(args.root)
+    try:
+        config = orchestrate.load_config(args.root, args.config)
+        parallel = orchestrate.check_parallel(args.parallel if args.parallel is not None
+                                              else config.get("parallel", orchestrate.PARALLEL_DEFAULT))
+    except ValueError as e:
+        raise Stop(str(e), f"Fix {args.config or Path(args.root) / orchestrate.CONFIG_NAME} or --parallel (1-4)")
+    if not args.run:
+        res = orchestrate.status(args.root, config)
+        steps, caps = res["steps"], res["caps"]
+    else:
+        try:
+            res = orchestrate.run(args.root, config, parallel)
+        except orchestrate.Busy as e:
+            raise Stop(str(e), "Wait for it to finish; one orchestrate per title root")
+        rec = _record(args.root)
+        steps = res.get("steps") or []
+        caps = orchestrate.caps_lines(rec, config, _month())
+        print(f"Ran {len(res['ran'])} step(s).")
+    for line in orchestrate.status_lines(steps):
+        print(line)
+    for line in caps:
+        print(line)
+    print(f"Summary: {res['summary']}")
+    if res.get("colab_prompt"):
+        print(f"Colab batch prompt for the owner: {res['colab_prompt']}")
+    return 3 if res.get("cap") else 0
+
+
 def cmd_plan_shots(args):
     rec = _record(args.root)
     if args.approve and not (args.by and args.reviewer):
@@ -8907,7 +9032,8 @@ COMMANDS = {"init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_sour
             "film": cmd_film, "reel": cmd_reel, "qc": cmd_qc, "status": cmd_status,
             "bundle-audio": cmd_bundle_audio,
             "bundle-film": cmd_bundle_film, "adopt": cmd_adopt, "preview": cmd_preview, "social": cmd_social,
-            "score": cmd_score, "film-score": cmd_film_score}
+            "score": cmd_score, "film-score": cmd_film_score, "review": cmd_review,
+            "orchestrate": cmd_orchestrate}
 
 
 def _parser():
@@ -9143,6 +9269,18 @@ def _parser():
     s.add_argument("--approve", action="store_true", help="record the approval; needs --by and --reviewer")
     s.add_argument("--by")
     s.add_argument("--reviewer")
+    s = add("review", help="record the owner's verdict on one scene film (bound to its sha256); only on the owner's "
+                           "stated verdict")
+    s.add_argument("--film", type=int, required=True)
+    s.add_argument("--scene", required=True)
+    s.add_argument("--verdict", required=True, choices=("accept", "changes"))
+    s.add_argument("--by", required=True, help="the owner, whose verdict this is")
+    s.add_argument("--notes", default="", help="what the owner said (required with --verdict changes)")
+    s = add("orchestrate", help="the title coordinator: every scene's state, waiting on whom; with --run it advances "
+                                "each scene until it waits on someone (eav/orchestrate.py)")
+    s.add_argument("--run", action="store_true", help="advance the scenes (without it: status only, nothing runs)")
+    s.add_argument("--parallel", type=int, help="Modal jobs in flight at once, 1-4 (default orchestrate.json, else 2)")
+    s.add_argument("--config", help="orchestrate.json (default <root>/orchestrate.json)")
     s = add("scene-timing", help="measured clause timing of a scene's voice for plan-shots (R9 lead-in, R4 tail)")
     s.add_argument("--film", type=int, required=True)
     s.add_argument("--scene", required=True)
@@ -9292,7 +9430,7 @@ def main(argv=None) -> int:
     return 0
 
 
-SCENE_ROUTE = ("status", "film", "adopt", "import-take", "scene-timing", "plan-shots", "cue")   # G6: --scene scopes Next:
+SCENE_ROUTE = ("status", "film", "adopt", "import-take", "scene-timing", "plan-shots", "cue", "review")   # G6: --scene scopes Next:
 
 
 def _route_scene(args):
