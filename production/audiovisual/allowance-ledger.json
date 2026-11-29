@@ -1152,14 +1152,16 @@
     "title": "samapti",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "2be3bc99-f143-4aa4-b080-ade26f7e381a",
     "root": "samapti",
     "reserved_units": 1.9381192777777771,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-28T17:04:05+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.371443,
+    "cu_equivalent": 3.71
   },
   {
     "job_id": "narration-4d5c214c-c2of2",
