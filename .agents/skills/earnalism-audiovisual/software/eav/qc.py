@@ -143,3 +143,57 @@ def loop_score(video) -> float:
     if not m:
         raise RuntimeError("could not parse ssim output")
     return min(1.0, max(0.0, float(m.group(1))))
+
+
+# Overlong takes: Parler sometimes repeats a phrase, babbles, or stalls in long silences inside a
+# line. truncation_suspects (too fast) cannot see it, and the file's padding hides it from a
+# whole-file rate, so this measures speech only (eav.narration_join.tidy, the cut the mix makes).
+OVERLONG_RATIO = 0.55   # speech chars/s below this multiple of the voice's median
+OVERLONG_GAP_MS = 1600  # or a quiet run this long inside a line (a pause no table asked for)
+MIN_OVERLONG_CHARS = 25
+
+
+def overlong_rows(units, wav_dir, voices=None) -> list:
+    """[{"unit_key", "voice", "chars", "speech_s", "longest_inner_ms", "segmented"}] per unit, from
+    the take as the mix plays it (padding cut, inner quiet runs measured before shortening)."""
+    from .film import RATE, _decode_mono, unit_wav
+    from .narration_join import tidy
+    rows = []
+    for u in units:
+        k = u["unit_key"]
+        p = unit_wav(wav_dir, k)
+        take, rep = tidy(_decode_mono(p, int(round(_duration(p) * RATE))), RATE)
+        info = (voices or {}).get(k) or {}
+        cut = sum(q - kept for _, q, kept in rep["inner"])
+        rows.append({"unit_key": k, "voice": info.get("voice"), "chars": len(u["text"]),
+                     "speech_s": round(len(take) / RATE - 0.12, 3),
+                     "longest_inner_ms": max([q for _, q, _ in rep["inner"]], default=0),
+                     "segmented": bool(info.get("segments")), "inner_cut_ms": cut})
+    return rows
+
+
+def overlong_suspects(rows) -> list:
+    """rows from overlong_rows; the suspect_overlong ones with reasons. A segmented unit's inner
+    quiet run may be its segment gap, so only an unsegmented line is judged by its gaps."""
+    by_voice = {}
+    for r in rows:
+        if r["speech_s"] > 0 and r["chars"] >= MIN_RATIO_CHARS:
+            by_voice.setdefault(r.get("voice"), []).append(r["chars"] / r["speech_s"])
+    every = [x for xs in by_voice.values() for x in xs]
+    overall = statistics.median(every) if every else 0.0
+    medians = {v: statistics.median(x) if len(x) >= MIN_VOICE_ROWS else overall for v, x in by_voice.items()}
+    out = []
+    for r in rows:
+        if r["chars"] < MIN_OVERLONG_CHARS or r["speech_s"] <= 0:
+            continue
+        median = medians.get(r.get("voice"), overall)
+        cps = r["chars"] / r["speech_s"]
+        reasons = []
+        if median and cps < OVERLONG_RATIO * median:
+            reasons.append(f"{cps:.1f} chars/s of speech < {OVERLONG_RATIO} x median {median:.1f}")
+        if not r["segmented"] and r["longest_inner_ms"] >= OVERLONG_GAP_MS:
+            reasons.append(f"{r['longest_inner_ms']} ms silence inside the line")
+        if reasons:
+            out.append({"unit_key": r["unit_key"], "voice": r.get("voice"), "chars": r["chars"],
+                        "speech_s": r["speech_s"], "chars_per_s": round(cps, 2), "reasons": reasons})
+    return out

@@ -41,7 +41,7 @@ class DatabaseConfigurationTests(SimpleTestCase):
         from pathlib import Path
         env = dict(os.environ)
         env.update(MAISON_ENV='local', MAISON_ENV_FILE='', MAISON_DATABASE_ROLE='pooled',
-                   DATABASE_URL='postgresql://review:unused@ep-test-pooler.region.neon.tech/maison?sslmode=disable',
+                   DATABASE_URL='postgresql://review:fake-test-password@ep-test-pooler.region.neon.tech/maison?sslmode=disable',
                    DATABASE_DIRECT_URL='', DATABASE_URL_UNPOOLED='')
         env.update(updates)
         return subprocess.run([sys.executable, '-c',
@@ -60,13 +60,13 @@ class DatabaseConfigurationTests(SimpleTestCase):
                 self.assertIn('Merchant finance policy must be a JSON object', result.stderr)
 
     def test_neon_pool_omits_startup_options_and_direct_export_verifies_tls(self):
-        result = self.settings_process(DATABASE_URL_UNPOOLED='postgresql://review:unused@ep-test.region.neon.tech/maison?sslmode=disable')
+        result = self.settings_process(DATABASE_URL_UNPOOLED='postgresql://review:fake-test-password@ep-test.region.neon.tech/maison?sslmode=disable')
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.splitlines(), ['verify-full', 'False', 'verify-full', 'maintenance'])
 
     def test_direct_export_cannot_target_another_database_or_endpoint(self):
-        for url in ['postgresql://review:unused@ep-other.region.neon.tech/maison',
-                    'postgresql://review:unused@ep-test.region.neon.tech/another']:
+        for url in ['postgresql://review:fake-test-password@ep-other.region.neon.tech/maison',
+                    'postgresql://review:fake-test-password@ep-test.region.neon.tech/another']:
             with self.subTest(url=url):
                 result = self.settings_process(DATABASE_URL_UNPOOLED=url)
                 self.assertNotEqual(result.returncode, 0)
@@ -89,7 +89,7 @@ class DatabaseConfigurationTests(SimpleTestCase):
 
     def production_email_process(self, **updates):
         profile = dict(MAISON_ENV='production', DJANGO_SECRET_KEY='x'*64,
-            DATABASE_URL_UNPOOLED='postgresql://review:unused@ep-test.region.neon.tech/maison',
+            DATABASE_URL_UNPOOLED='postgresql://review:fake-test-password@ep-test.region.neon.tech/maison',
             ALLOWED_HOSTS='maison.example', CSRF_TRUSTED_ORIGINS='https://maison.example',
             PUBLIC_BASE_URL='https://maison.example', ORIGIN_SHARED_SECRET='o'*64, HEALTH_PROBE_SECRET='h'*64,
             EMAIL_BACKEND='django.core.mail.backends.smtp.EmailBackend', EMAIL_HOST='smtp.example.test',

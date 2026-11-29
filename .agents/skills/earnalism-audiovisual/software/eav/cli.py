@@ -82,7 +82,21 @@
   python3 -m eav.cli reel <n> --root <dir> --script <script.json> [--hashtags ...]
   python3 -m eav.cli reel <n> --root <dir> --plan-shots           (after reel narration import)
   python3 -m eav.cli reel <n> --root <dir> [--score <wav> --score-route ...] [--accept-qc <unit_key,...>]
-  python3 -m eav.cli qc --root <dir>
+  python3 -m eav.cli score <job_id> --root <dir> [--redo --rates <rates.json>]
+                         (signal-level narration quality score 0-100 of the current takes (redone ones
+                          included), as the mix plays them: quality/<job_id>.json and a quality/scored
+                          event; lines grouped redo/listen. --redo below the gate (80) builds one
+                          job narration --redo-units per chunk (never a unit in a pending redo, at most
+                          3 rounds per unit). film, bundle-audio and preview refuse an expressive title
+                          whose current score is missing, stale or below 80 unless --accept-score <the
+                          exact score> (owner, recorded))
+  python3 -m eav.cli film-score <film_id> --root <dir>
+                         (film quality score 0-100 of the assembled film (film runs it too, advisory):
+                          quality/film-NN.json and a quality/film_scored event; findings grouped by fix
+                          (regenerate_still:<key>, retime, remix, rerender, listen). qc and social refuse
+                          a film whose latest score is missing, stale (mp4 sha256) or below 80 unless
+                          --accept-film-score <the exact score> (owner, recorded))
+  python3 -m eav.cli qc --root <dir> [--accept-film-score <score>]
   python3 -m eav.cli status --root <dir>
   python3 -m eav.cli bundle-audio --root <dir> --out <bundle dir>
                          (--score-dir <dir> --score-route vcsl|ace-step:<job_id> | --dry)
@@ -113,8 +127,8 @@ import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path, PureWindowsPath
 
-from . import (budget, cast, colab_jobs, expressive, film, importer, mix, modal_requests, modal_run,
-               preview, qc, reel, scenes, social)
+from . import (budget, cast, colab_jobs, expressive, film, film_quality, importer, mix, modal_requests, modal_run,
+               narration_join, preview, qc, quality, reel, scenes, social)
 from .record import Record, sha256_file
 from .text import estimate_seconds, sentences
 from .voice import block_parts, voice_units
@@ -756,9 +770,14 @@ def _measured_track(rec, units, job, out: Path):
         if missing:
             raise Stop(f"narration job {job['job_id']} is expressive but has no pause rule for "
                        f"unit(s) {', '.join(missing[:8])}", "Report as a bug")
-        units = [dict(u, pause_after_ms=rows[u["unit_key"]]["pause_after_ms"]) for u in units]
+        segs = _voices(rec, job)  # recorded segment seconds: each voice segment is levelled alone
+        units = [dict(u, pause_after_ms=rows[u["unit_key"]]["pause_after_ms"],
+                      segment_seconds=(segs.get(u["unit_key"]) or {}).get("segment_seconds"),
+                      segment_gaps_ms=(segs.get(u["unit_key"]) or {}).get("segment_gaps_ms"))
+                 for u in units]
         room = summary["expressive"]["room_tone"]
-    timing = film.narration_track(units, wav_dir, out, room=room)
+    tidied = {}
+    timing = film.narration_track(units, wav_dir, out, room=room, tidied=tidied)
     provenance = {"method": "eav.film.narration_track", "measured_with": "ffprobe",
                   "narration_job_id": job["job_id"],
                   "wav_sha256": {u["unit_key"]: sha256_file(film.unit_wav(wav_dir, u["unit_key"]))
@@ -792,6 +811,15 @@ def _measured_track(rec, units, job, out: Path):
             "tone": summary["expressive"]["tone"],
             "room_tone": {**room, "between_units_seed": "eav.expressive.gap_seed(unit_key)",
                           "between_segments_seed": "the unit row's room_tone.seed + gap index"},
+            "tidy": {"method": "eav.narration_join.tidy", "floor_db": narration_join.TIDY_FLOOR_DB,
+                     "keep_ms": narration_join.TIDY_KEEP_MS,
+                     "max_inner_ms": narration_join.TIDY_MAX_INNER_MS,
+                     "units": {k: v for k, v in tidied.items() if not k.startswith("_")}},
+            "levelling": {"method": "eav.narration_join.level_gain_db",
+                          "target_level_db": tidied.get("_target_level_db"),
+                          "keep_db": narration_join.LEVEL_KEEP_DB, "max_db": narration_join.LEVEL_MAX_DB,
+                          "max_cut_db": narration_join.LEVEL_MAX_CUT_DB,
+                          "peak_ceiling_db": narration_join.PEAK_CEILING_DB},
             "unit_pauses": {u["unit_key"]: {"ms": rows[u["unit_key"]]["pause_after_ms"],
                                             **{k: v for k, v in rows[u["unit_key"]]["pause_rule"].items()
                                                if k != "ms"},
@@ -855,6 +883,499 @@ def _truncation_gate(rec, groups, accepted: set, cmd: str) -> list:
                    "Listen to each. If it is complete, rerun with --accept-qc "
                    f"{','.join(open_)} (the owner's listening decision); otherwise {redo}", code=5)
     return suspects
+
+
+# ---------------------------------------------------------------- quality score (eav.quality)
+def _quality_job(rec, job_id):
+    """The film narration job (or chunk group) `score` measures; a chunk id names its group."""
+    job = _find(rec, job_id)
+    if job is None:
+        chunk = next((j for j in _jobs(rec) if j["job_id"] == job_id), None)
+        if chunk is not None and chunk["chunk"]:
+            job = _find(rec, chunk["chunk"]["group"])
+    if job is None:
+        raise Stop(f"unknown narration job {job_id}", f"{PROG} status --root {rec.root}")
+    if job["kind"] != "narration" or job.get("redo") or not str(job["target"] or "").startswith("film-"):
+        raise Stop(f"{job_id} is not a film narration job; the quality score measures a title's "
+                   "film narration (a redo job's takes are scored with its source job)",
+                   f"{PROG} status --root {rec.root}")
+    if job["retired"] or not job["imported"]:
+        raise Stop(f"{job['job_id']} is {'retired' if job['retired'] else 'not fully imported'}; "
+                   "only the current, imported narration is scored" + _incomplete(rec, "narration", job["target"]),
+                   next_action(rec.root))
+    return job
+
+
+def _expressive(rec, job) -> bool:
+    """A narration job built with the expressive layer (cast.json with `tone`): the gated kind."""
+    _, summary = _job_units(rec, job)
+    return bool(summary and summary.get("expressive"))
+
+
+def _takes_sha256(rec, job, keys, actual=False) -> dict:
+    """unit_key -> sha256 of the take the mix uses now (redone takes included): as recorded at
+    import (cheap: next/status), or of the files on disk (actual: the gates)."""
+    wav_dir = _one_dir(rec, job)
+    recorded = {a["path"]: a["sha256"] for a in rec.data["artifacts"] if a["kind"] == "narration"}
+    out = {}
+    for k in keys:
+        try:
+            p = film.unit_wav(wav_dir, k)
+        except ValueError:
+            out[k] = None
+            continue
+        out[k] = sha256_file(p) if actual else recorded.get(_rel(rec, p))
+    return out
+
+
+def _takes_digest(takes: dict) -> str:
+    return hashlib.sha256(json.dumps(takes, sort_keys=True).encode()).hexdigest()
+
+
+def _redo_history(rec, job):
+    """(unit_key -> redo rounds made, unit_key -> pending redo job id) of a narration job or group:
+    every imported redo of the unit (unit_replaced or unit_redo_suspect) and every pending redo
+    job (built, not imported, not ended) naming it."""
+    members = set(_chunk_ids(job))
+    rounds, pending = {}, {}
+    for e in rec.data["events"]:
+        d = e["detail"]
+        if e["stage"] == "narration" and e["result"] in ("unit_replaced", "unit_redo_suspect") \
+                and d.get("source_job_id") in members:
+            rounds[d["unit_key"]] = rounds.get(d["unit_key"], 0) + 1
+    for j in _jobs(rec):
+        if j["redo"] and j["redo"]["source_job_id"] in members and not j["imported"] and not _ended(j):
+            for k in j["redo"]["unit_keys"]:
+                rounds[k] = rounds.get(k, 0) + 1
+                pending[k] = j["job_id"]
+    return rounds, pending
+
+
+def _holders(rec, job, keys) -> dict:
+    """unit_key -> the job or chunk whose take it is (what --redo-units names)."""
+    return {k: next((c["job_id"] for c in job["chunks"]
+                     if (rec.root / "narration" / c["job_id"] / f"{k}.wav").is_file()), job["job_id"])
+            for k in keys}
+
+
+def _redo_specs(rec, job, result) -> list:
+    """[(chunk id, [unit keys])]: one --redo-units per chunk holding redo lines."""
+    keys = quality.redo_keys(result)
+    holder = _holders(rec, job, keys)
+    return [(c, [k for k in keys if holder[k] == c]) for c in dict.fromkeys(holder[k] for k in keys)]
+
+
+def _redo_commands(rec, job, result) -> list:
+    return [f"{PROG} job narration --root {rec.root} --rates <rates.json> --redo-units {c}:{','.join(ks)}"
+            for c, ks in _redo_specs(rec, job, result)]
+
+
+def _latest_quality(rec, job_id):
+    """The latest quality/scored event detail of a narration job, or None."""
+    return next((e["detail"] for e in reversed(rec.data["events"]) if e["stage"] == "quality"
+                 and e["result"] == "scored" and e["detail"].get("job_id") == job_id), None)
+
+
+def _quality_state(rec, job, actual=False):
+    """None for a job that is not expressive (never gated); else {event, fresh, score, passed,
+    accepted, result (the scored json with the redo history applied now), digest}."""
+    if not _expressive(rec, job):
+        return None
+    rows, _ = _job_units(rec, job)
+    digest = _takes_digest(_takes_sha256(rec, job, list(rows), actual))
+    d = _latest_quality(rec, job["job_id"])
+    st = {"event": d, "digest": digest, "fresh": bool(d) and d.get("takes_set_sha256") == digest,
+          "score": d.get("score") if d else None, "result": None, "accepted": False}
+    st["passed"] = st["fresh"] and quality.passed(st["score"])
+    if st["fresh"]:
+        try:
+            st["result"] = quality.apply_redo_history(_json(rec.root / d["path"]), *_redo_history(rec, job))
+        except (OSError, ValueError, KeyError):
+            st["fresh"] = st["passed"] = False
+        st["accepted"] = any(e["stage"] == "quality" and e["result"] == "accepted"
+                             and e["detail"].get("job_id") == job["job_id"]
+                             and e["detail"].get("takes_set_sha256") == digest
+                             and e["detail"].get("score") == st["score"] for e in rec.data["events"])
+    return st
+
+
+def _score_job(rec, job) -> dict:
+    """Score the current takes of a film narration job (or group), write quality/<job_id>.json and
+    record quality/scored. Returns the result (with the redo history applied)."""
+    rows, _ = _job_units(rec, job)
+    if not rows:
+        raise Stop(f"the job.json rows of {job['job_id']} cannot be read", "Report as a bug")
+    expressive_ = _expressive(rec, job)
+    wav_dir = _one_dir(rec, job)
+    result = quality.score_narration(list(rows.values()), wav_dir, _voices(rec, job), expressive_)
+    quality.apply_redo_history(result, *_redo_history(rec, job))
+    takes = _takes_sha256(rec, job, list(rows), actual=True)
+    replaced = _replacements(rec, job)
+    result.update(job_id=job["job_id"], chunk_job_ids=_chunk_ids(job), target=job["target"],
+                  takes_sha256=takes, takes_set_sha256=_takes_digest(takes),
+                  replaced_units={k: d["job_id"] for k, d in replaced.items()})
+    path = _write_json(rec.root / "quality" / f"{job['job_id']}.json", result)
+    redo = [f for f in result["flagged"] if f["action"] == "redo"]
+    rec.event("quality", "scored", {
+        "job_id": job["job_id"], "score": result["score"], "categories": result["categories"],
+        "quality_min": quality.QUALITY_MIN, "passed": quality.passed(result["score"]),
+        "expressive": expressive_, "lines": result["lines"], "path": _rel(rec, path),
+        "json_sha256": sha256_file(path), "takes_set_sha256": result["takes_set_sha256"],
+        "redo_lines": len(redo), "listen_lines": len(result["flagged"]) - len(redo)})
+    return result
+
+
+def _score_line(result) -> str:
+    s = result["score"]
+    redo = [f for f in result["flagged"] if f["action"] == "redo"]
+    return (f"quality {s:.1f}/100 over {result['lines']} lines ({result['minutes']:.1f} min, "
+            + ("expressive mix" if result["expressive"] else "raw takes") + "): "
+            + (f"≥{quality.QUALITY_MIN:g} ok" if quality.passed(s) else
+               f"below {quality.QUALITY_MIN:g}: {len(redo)} line(s) to redo, "
+               f"{len(result['flagged']) - len(redo)} to listen to"))
+
+
+def _print_score(rec, job, result):
+    print(f"{_used(job)} {job['target']}: {_score_line(result)}")
+    print("  categories: " + ", ".join(f"{c} {v:g}/{quality.WEIGHTS[c]}" for c, v in result["categories"].items()))
+    for action, what in (("redo", "voice again (a new take fixes it)"),
+                         ("listen", "listen (the mix handles level/clipping/edges; capped redos)")):
+        lines = [f for f in result["flagged"] if f["action"] == action]
+        if not lines:
+            continue
+        print(f"  {action}: {len(lines)} line(s) to {what}:")
+        for f in lines:
+            extra = (f" [redo {f['pending_redo']} pending]" if f.get("pending_redo") else
+                     f" [{f['reason']}]" if f.get("reason") else
+                     f" [redone {f['redo_rounds']}x]" if f.get("redo_rounds") else "")
+            print(f"    {f['unit_key']}" + (f" ({f['voice']})" if f.get("voice") else "")
+                  + f": {f['chars']} chars; " + "; ".join(f"{x['category']}: {x['detail']}" for x in f["flags"])
+                  + extra)
+    print(f"  written: {rec.root / 'quality' / (job['job_id'] + '.json')}")
+
+
+def _quality_next(rec, job, r, film_cmd=None):
+    """next_action's quality step for a film narration job: None when nothing is due. Without
+    film_cmd: a missing/stale score, or a low score with lines to redo; with film_cmd: a low score
+    with only lines to listen to that the owner has not accepted (the film step then names
+    --accept-score)."""
+    try:
+        st = _quality_state(rec, job)
+    except (Stop, ValueError, OSError):
+        return f"{PROG} score {job['job_id']} {r}" if film_cmd is None else None
+    if st is None or st["passed"] or st["accepted"]:
+        return None
+    if film_cmd is None:
+        if not st["fresh"]:
+            return (f"{PROG} score {job['job_id']} {r} (the narration quality score, gate "
+                    f"≥ {quality.QUALITY_MIN:g}, of the current takes; film, bundle-audio and preview "
+                    "refuse an expressive title without it)")
+        cmds = _redo_commands(rec, job, st["result"])
+        if cmds:
+            return (f"Quality {st['score']:.1f}/100 is below {quality.QUALITY_MIN:g}: voice the flagged "
+                    f"lines again: {'; '.join(cmds)} (or {PROG} score {job['job_id']} {r} --rates "
+                    "<rates.json> --redo builds them); run and import them, then score again")
+        return None
+    n = len(st["result"]["flagged"])
+    return (f"Quality {st['score']:.1f}/100 is below {quality.QUALITY_MIN:g} and none of its {n} flagged "
+            f"line(s) is left to voice again (quality/{job['job_id']}.json). The owner listens to them; "
+            f"to go ahead on that listen: {film_cmd} --accept-score {st['score']:.1f}")
+
+
+def _quality_gate(rec, job, args, cmd) -> dict:
+    """Refuse film/bundle-audio/preview of an expressive title whose narration has no current
+    score of at least QUALITY_MIN, unless the owner names the exact current score with
+    --accept-score (recorded). Titles without the expressive layer are never gated (None)."""
+    given = getattr(args, "accept_score", None)
+    st = _quality_state(rec, job, actual=True)
+    if st is None:
+        return None
+    r = f"--root {rec.root}"
+    if not st["fresh"]:
+        raise Stop(f"{cmd}: narration {_used(job)} has "
+                   + ("no quality score" if not st["event"] else
+                      f"a quality score ({st['score']:.1f}) of other takes than the current ones")
+                   + f" (gate ≥ {quality.QUALITY_MIN:g} for an expressive title)",
+                   f"{PROG} score {job['job_id']} {r} --rates <rates.json> --redo")
+    if st["passed"]:
+        if given is not None:
+            raise Stop(f"--accept-score {given}: the current score {st['score']:.1f} already passes "
+                       f"{quality.QUALITY_MIN:g}", "Drop --accept-score and rerun")
+        return {"score": st["score"], "takes_set_sha256": st["digest"], "accepted": False}
+    if given is None or round(float(given), 1) != round(float(st["score"]), 1):
+        redo = _redo_commands(rec, job, st["result"])
+        raise Stop(f"QC failure: {cmd}: narration quality {st['score']:.1f}/100 is below "
+                   f"{quality.QUALITY_MIN:g}" + (f" (--accept-score {given} is not the current score)"
+                                                 if given is not None else "")
+                   + f"; {len(redo)} chunk(s) with lines to redo (quality/{job['job_id']}.json)",
+                   f"{PROG} score {job['job_id']} {r} --rates <rates.json> --redo"
+                   + ("" if redo else f" (nothing left to redo: the owner listens to the flagged lines "
+                      f"and may pass --accept-score {st['score']:.1f})"), code=5)
+    rec.event("quality", "accepted", {"job_id": job["job_id"], "score": st["score"],
+                                      "takes_set_sha256": st["digest"], "command": cmd,
+                                      "by": "owner (--accept-score)"})
+    print(f"{cmd}: quality {st['score']:.1f}/100 below {quality.QUALITY_MIN:g} accepted by the owner "
+          "(--accept-score, recorded).")
+    return {"score": st["score"], "takes_set_sha256": st["digest"], "accepted": True}
+
+
+def cmd_score(args):
+    rec = _record(args.root)
+    job = _quality_job(rec, args.job_id)
+    result = _score_job(rec, job)
+    _print_score(rec, job, result)
+    if not args.redo:
+        return
+    if quality.passed(result["score"]):
+        print(f"--redo: nothing to build, the score passes {quality.QUALITY_MIN:g}.")
+        return
+    specs = _redo_specs(rec, job, result)
+    if not specs:
+        print("--redo: no line is left to voice again (each is pending, capped at "
+              f"{quality.MAX_REDO_ROUNDS} rounds, or a listen line); the owner listens.")
+        return
+    if not args.rates:
+        raise Stop("--redo builds narration jobs: pass --rates <rates.json> (the measured rates)",
+                   f"{PROG} score {job['job_id']} --root {rec.root} --rates <rates.json> --redo")
+    for chunk, keys in specs:
+        _redo_units(rec, argparse.Namespace(
+            kind="narration", replace_chunk=None, spec=None, job_id=None, clause=None, reel=None,
+            redo_units=f"{chunk}:{','.join(keys)}", rates=args.rates, ledger=args.ledger))
+
+
+# ---------------------------------------------------------------- film score (eav.film_quality)
+FILM_FIX_TEXT = {"regenerate_still": "regenerate the still (a stills job with that key and a new prompt)",
+                 "retime": "retime (narration pauses / subtitle cues; rerun film)",
+                 "remix": "remix (rebalance the score bed; rerun film)",
+                 "rerender": "rerender (rerun film)",
+                 "listen": "the owner looks or listens (advisory)"}
+
+
+def _film_id(value) -> str:
+    """film-NN from a film id: 1, 01 or film-01."""
+    m_ = re.fullmatch(r"(?:film-)?0*(\d{1,3})", str(value).strip())
+    if not m_ or int(m_.group(1)) < 1:
+        raise Stop(f"{value!r} is not a film id (1, 01 or film-01)", f"{PROG} film-score film-01 --root <dir>")
+    return _film_target(int(m_.group(1)))
+
+
+def _latest_film_art(rec, t):
+    arts = _artifacts(rec, "film", target=t)
+    return arts[-1] if arts else None
+
+
+def _latest_film_score(rec, t):
+    """The latest quality/film_scored event detail of a film target, or None."""
+    return next((e["detail"] for e in reversed(rec.data["events"]) if e["stage"] == "quality"
+                 and e["result"] == "film_scored" and e["detail"].get("target") == t), None)
+
+
+def _film_score_state(rec, art, actual=False) -> dict:
+    """{event, sha256, fresh, score, passed, accepted} of a film artifact's latest film score: fresh
+    when it scored this mp4 (the file's own sha256 with actual, else the recorded one)."""
+    t = art["meta"]["target"]
+    sha = sha256_file(rec.root / art["path"]) if actual else art["sha256"]
+    d = _latest_film_score(rec, t)
+    fresh = bool(d) and d.get("film_sha256") == sha
+    score = d.get("score") if d else None
+    return {"event": d, "sha256": sha, "fresh": fresh, "score": score,
+            "passed": fresh and film_quality.passed(score),
+            "accepted": fresh and any(e["stage"] == "quality" and e["result"] == "film_accepted"
+                                      and e["detail"].get("target") == t
+                                      and e["detail"].get("film_sha256") == sha
+                                      and e["detail"].get("score") == score for e in rec.data["events"])}
+
+
+def _score_film_art(rec, art) -> dict:
+    """Score an assembled film (its mp4, timing, subtitles, mix and the exact stills it used), write
+    quality/<film-NN>.json and record quality/film_scored. Returns the result."""
+    t = art["meta"]["target"]
+    films = _plan(rec)["plan"]["films"]
+    n = int(t.split("-", 1)[1])
+    if not 1 <= n <= len(films):
+        raise Stop(f"{t} is not in the plan", f"{PROG} status --root {rec.root}")
+    mp4 = rec.root / art["path"]
+    folder = mp4.parent
+    if not mp4.is_file() or not (folder / "timing.json").is_file():
+        raise Stop(f"{t}: {art['path']} or its timing.json is missing", f"{PROG} status --root {rec.root}")
+    sha = sha256_file(mp4)
+    opt = lambda p: p if p.is_file() else None  # noqa: E731 (a missing one is unmeasured, never full points)
+    result = film_quality.score_film(
+        mp4, folder / "timing.json", films[n - 1]["scenes"],
+        film_quality.stills_map(rec.root, art["meta"]["stills_by_key"]),
+        mix_wav=opt(folder / "mix.wav"), narration_wav=opt(folder / "narration.wav"),
+        srt=opt(folder / f"{t}.srt"), size=tuple(art["meta"].get("size") or (1920, 1080)))
+    result.update(target=t, film_path=art["path"], film_sha256=sha)
+    path = _write_json(rec.root / "quality" / f"{t}.json", result)
+    fixes = {}
+    for f in result["findings"]:
+        k = f["fix"].split(":", 1)[0]
+        fixes[k] = fixes.get(k, 0) + 1
+    rec.event("quality", "film_scored", {
+        "target": t, "score": result["score"], "categories": result["categories"],
+        "film_quality_min": film_quality.FILM_QUALITY_MIN, "passed": film_quality.passed(result["score"]),
+        "film_sha256": sha, "path": _rel(rec, path), "json_sha256": sha256_file(path),
+        "findings_by_fix": fixes, "unmeasured": len(result["unmeasured"])})
+    return result
+
+
+def _film_fix_summary(result) -> str:
+    """'regenerate stills a, b; 2 remix; ...' of a film score's non-advisory findings."""
+    keys, counts = [], {}
+    for f in result["findings"]:
+        kind, _, key = f["fix"].partition(":")
+        if kind == "regenerate_still" and key and key not in keys:
+            keys.append(key)
+        elif kind not in ("regenerate_still", "listen"):
+            counts[kind] = counts.get(kind, 0) + 1
+    parts = ([f"regenerate still(s) {', '.join(keys)} (a stills job with those keys)"] if keys else [])
+    parts += [f"{v} {k} finding(s)" for k, v in counts.items()]
+    return "; ".join(parts) or "only advisory (listen) findings"
+
+
+def _print_film_score(rec, result):
+    s, t = result["score"], result["target"]
+    print(f"{t} film quality {s:.1f}/100 ("
+          + (f"≥{film_quality.FILM_QUALITY_MIN:g} ok" if film_quality.passed(s)
+             else f"below {film_quality.FILM_QUALITY_MIN:g}") + f"; {result['elapsed_s']:.0f} s)")
+    print("  categories: " + ", ".join(f"{c} {v:g}/{film_quality.WEIGHTS[c]}"
+                                       for c, v in result["categories"].items()))
+    groups = {}
+    for f in result["findings"]:
+        groups.setdefault(f["fix"].split(":", 1)[0], []).append(f)
+    for kind in ("regenerate_still", "retime", "remix", "rerender", "listen"):
+        found = groups.get(kind)
+        if not found:
+            continue
+        print(f"  {kind}: {len(found)} finding(s): {FILM_FIX_TEXT[kind]}:")
+        for f in found:
+            at = f"{f['at_s']:.1f} s " if f["at_s"] is not None else ""
+            key = f" [{f['fix'].split(':', 1)[1]}]" if ":" in f["fix"] else ""
+            print(f"    {at}{f['category']}: {f['detail']}{key}")
+    print(f"  written: {rec.root / 'quality' / (t + '.json')}")
+
+
+def _film_score_next(rec, t, r, low_only=False):
+    """next_action's film-score step for an assembled film: None when nothing is due. low_only:
+    only a current score below the gate that the owner has not accepted (its fixes)."""
+    art = _latest_film_art(rec, t)
+    if art is None:
+        return None
+    st = _film_score_state(rec, art)
+    if not st["fresh"]:
+        if low_only:
+            return None
+        return (f"{PROG} film-score {t} {r} (the film quality score, gate ≥ "
+                f"{film_quality.FILM_QUALITY_MIN:g}, of {art['path']}; qc and social refuse a film without it)")
+    if st["passed"] or st["accepted"]:
+        return None
+    try:
+        fixes = _film_fix_summary(_json(rec.root / st["event"]["path"]))
+    except (OSError, ValueError, KeyError):
+        fixes = "see the findings"
+    return (f"Film quality {st['score']:.1f}/100 of {t} is below {film_quality.FILM_QUALITY_MIN:g} "
+            f"(quality/{t}.json): {fixes}; then rerun film (it scores the new cut). Only after the "
+            f"owner's review of the findings: {PROG} qc {r} --accept-film-score {st['score']:.1f}")
+
+
+def _film_score_gate(rec, args, cmd) -> dict:
+    """Refuse qc/social while the latest film of a target has no film score of its current mp4
+    (sha256) of at least FILM_QUALITY_MIN, unless the owner names that exact score with
+    --accept-film-score (recorded as quality/film_accepted). Returns target -> {score,
+    film_sha256, accepted}."""
+    given = [round(float(g), 1) for g in (getattr(args, "accept_film_score", None) or [])]
+    r = f"--root {rec.root}"
+    latest = {}
+    for a in rec.data["artifacts"]:
+        if a["kind"] == "film":
+            latest[a["meta"]["target"]] = a
+    out, accept, used = {}, [], set()
+    for t, art in sorted(latest.items()):
+        st = _film_score_state(rec, art, actual=True)
+        if not st["fresh"]:
+            raise Stop(f"{cmd}: {t} has " + ("no film quality score" if not st["event"] else
+                                             f"a film quality score ({st['score']:.1f}) of another cut "
+                                             f"than {art['path']} now (sha256 differs)")
+                       + f" (gate ≥ {film_quality.FILM_QUALITY_MIN:g})", f"{PROG} film-score {t} {r}")
+        if st["passed"]:
+            out[t] = {"score": st["score"], "film_sha256": st["sha256"], "accepted": False}
+            continue
+        if round(float(st["score"]), 1) not in given:
+            raise Stop(f"QC failure: {cmd}: {t} film quality {st['score']:.1f}/100 is below "
+                       f"{film_quality.FILM_QUALITY_MIN:g}"
+                       + (f" (--accept-film-score {', '.join(f'{g:g}' for g in given)} is not its current "
+                          "score)" if given else "") + f" (quality/{t}.json)",
+                       _film_score_next(rec, t, r) or f"{PROG} film-score {t} {r}", code=5)
+        used.add(round(float(st["score"]), 1))
+        accept.append((t, st))
+    unused = [g for g in given if g not in used]
+    if unused:
+        raise Stop(f"--accept-film-score {', '.join(f'{g:g}' for g in unused)}: no film below the gate "
+                   "has that current score", "Drop it (or name the exact current score) and rerun")
+    for t, st in accept:
+        rec.event("quality", "film_accepted", {"target": t, "score": st["score"],
+                                               "film_sha256": st["sha256"], "command": cmd,
+                                               "by": "owner (--accept-film-score)"})
+        print(f"{cmd}: {t} film quality {st['score']:.1f}/100 below {film_quality.FILM_QUALITY_MIN:g} "
+              "accepted by the owner (--accept-film-score, recorded).")
+        out[t] = {"score": st["score"], "film_sha256": st["sha256"], "accepted": True}
+    return out
+
+
+def cmd_film_score(args):
+    rec = _record(args.root)
+    t = _film_id(args.film_id)
+    art = _latest_film_art(rec, t)
+    if art is None:
+        raise Stop(f"{t} is not assembled yet", next_action(rec.root))
+    _print_film_score(rec, _score_film_art(rec, art))
+
+
+def _import_quality(rec, job):
+    """After a film narration import (or a redo's): when its whole job is imported and expressive,
+    score it (advisory: the import stands) and print the score line."""
+    try:
+        if job["redo"]:
+            src = next((j for j in _jobs(rec) if j["job_id"] == job["redo"]["source_job_id"]), None)
+            logical = _source_logical(rec, src) if src else None
+        else:
+            logical = _source_logical(rec, job)
+        if logical is None or not logical["imported"] or logical["retired"] \
+                or not str(logical["target"] or "").startswith("film-") or not _expressive(rec, logical):
+            return
+        result = _score_job(rec, logical)
+    except (Stop, OSError, KeyError, ValueError, subprocess.CalledProcessError) as e:
+        print(f"Quality score not run ({e}); {PROG} score <job_id> --root {rec.root} runs it.")
+        return
+    print(f"Score (advisory; the import stands; film, bundle-audio and preview need ≥ "
+          f"{quality.QUALITY_MIN:g}): {_used(logical)} {_score_line(result)}"
+          f" (quality/{logical['job_id']}.json; {PROG} score {logical['job_id']} --root {rec.root} lists the lines)")
+
+
+def _status_quality(rec):
+    for g in _logical(rec):
+        if g["kind"] != "narration" or g.get("redo") or g["retired"] or not g["imported"] \
+                or not str(g["target"] or "").startswith("film-"):
+            continue
+        d = _latest_quality(rec, g["job_id"])
+        try:
+            st = _quality_state(rec, g)
+        except (Stop, ValueError, OSError):
+            st = None
+        if st is None and d is None:
+            continue
+        head = f"  quality {g['job_id']} {g['target']}: "
+        if st is None:  # not expressive: never gated
+            print(head + f"{d['score']:.1f}/100 (not gated: no expressive layer)")
+        elif not st["fresh"]:
+            print(head + ("not scored yet" if d is None else f"{d['score']:.1f}/100 is STALE (the takes "
+                          "changed since)") + f": {PROG} score {g['job_id']} --root {rec.root}")
+        elif st["passed"]:
+            print(head + f"{st['score']:.1f}/100 (≥{quality.QUALITY_MIN:g} ok)")
+        else:
+            n = len(quality.redo_keys(st["result"]))
+            print(head + f"{st['score']:.1f}/100 below {quality.QUALITY_MIN:g}: {n} line(s) to redo"
+                  + (" (accepted by the owner)" if st["accepted"] else ""))
 
 
 def _used(job) -> str:
@@ -973,9 +1494,13 @@ def next_action(root) -> str:
     plan = _plan(rec)
     for i in range(1, len(plan["plan"]["films"]) + 1):
         t = _film_target(i)
-        if not _latest_job(rec, "narration", t):
+        narr = _latest_job(rec, "narration", t)
+        if not narr:
             return (f"{PROG} job narration {r} --film {i} --rates <rates.json with measured "
                     f"s_per_step, units_per_hour, steps, decode_s, export_s>")
+        q = _quality_next(rec, narr, r)  # expressive titles: score -> redo -> score (gate >= 80)
+        if q:
+            return q
         have, missing = _stills_view(rec, t)
         if _tampered(have):
             return _tampered(have)
@@ -988,10 +1513,16 @@ def next_action(root) -> str:
             return (f"Write the world bible and one FLUX prompt per keyframe (keys <scene_id>-<k>, "
                     f"references/film-recipe.md) into stills.json, then: {PROG} job stills {r} "
                     f"--film {i} --rates <rates.json> --spec stills.json")
+        film_cmd = (f"{PROG} film {r} --film {i} --logo <approved logo lockup> --end-card <approved END> "
+                    f"--score <score bed from earnalism-audiobook-score> --score-route vcsl")
+        q = _quality_next(rec, narr, r, film_cmd)
+        if q:
+            return q
         if not _current_films(rec, t):
-            return (f"{PROG} film {r} --film {i} --logo <approved logo lockup> --end-card <approved END> "
-                    f"--score <score bed from earnalism-audiobook-score> --score-route vcsl "
-                    f"(or --cues-job <imported ACE-Step music job_id>)")
+            return film_cmd + " (or --cues-job <imported ACE-Step music job_id>)"
+        q = _film_score_next(rec, t, r, low_only=True)  # a scored film below 80: its fixes first
+        if q:
+            return q
     n = 1
     while True:
         script = _reel_script(rec, n)
@@ -1056,6 +1587,10 @@ def next_action(root) -> str:
     last_media = max((i for i, e in enumerate(rec.data["events"])
                       if e["stage"] in ("film", "reel") and e["result"] == "assembled"), default=-1)
     qcs = [(i, e) for i, e in enumerate(rec.data["events"]) if e["stage"] == "qc"]
+    for i in range(1, len(plan["plan"]["films"]) + 1):  # qc and social refuse an unscored film
+        q = _film_score_next(rec, _film_target(i), r)
+        if q:
+            return q
     if not qcs or qcs[-1][0] < last_media:
         return f"{PROG} qc {r}"
     if qcs[-1][1]["result"] != "pass":
@@ -1463,17 +1998,21 @@ def _cast_spec(rec, plan):
     if not cast.cast_path(rec.root).is_file():
         return None
     data, path = _current_cast(rec, plan)
+    lang = plan["language"]
     try:
-        return cast.job_cast(data, cast.load_voices(), sha256_file(path))
+        voices_file = cast.voices_path(lang)
+        return cast.job_cast(data, cast.load_voices(language=lang), sha256_file(path),
+                             language=lang)
     except cast.VoicesNotChosen:
         raise Stop(f"{rec.data['title_slug']} has a cast ({path}) but {cast.NOT_CHOSEN} "
-                   f"({cast.VOICES} holds the placeholder). Nothing was reserved or written.",
+                   f"({voices_file} holds the placeholder). Nothing was reserved or written.",
                    f"{PROG} audition --root {rec.root} --rates <rates.json>; after its import the owner "
-                   f"listens and records 2 male + 2 female voices ([primary, secondary]) in {cast.VOICES}; "
+                   f"listens and records 2 male + 2 female voices ([primary, secondary]) in {voices_file}; "
                    "then rerun this job") from None
     except (KeyError, ValueError) as e:
-        raise Stop(f"the owner's voice choice in {cast.VOICES} is not usable: {e}",
-                   f"Correct {cast.VOICES} (two different speakers per gender, each with its "
+        where = cast.voices_path(lang) if lang in cast.LANGUAGES else "the voices file"
+        raise Stop(f"the owner's voice choice in {where} is not usable: {e}",
+                   f"Correct {where} (two different speakers per gender, each with its "
                    "description), then rerun") from None
 
 
@@ -1683,18 +2222,25 @@ def _audition_cast(rec, given):
 
 
 def cmd_audition(args):
-    """Each of the six Bengali Parler speakers reads the same three short passages of a real story
+    """Each of the six Parler speakers of the root's language (cast.SPEAKERS: Bengali, or English
+    from references/voices-en.json) reads the same three short passages of a real story
     (narration, a male line, a female line) as one narration job under target `audition`."""
     rec = _record(args.root)
     plan = _plan(rec)
-    if plan["language"] != "bn":
-        raise Stop("the audition is for the Bengali multi-voice cast", "Run it in a Bengali title root")
+    lang = plan["language"]
+    if lang not in cast.LANGUAGES:
+        raise Stop(f"the audition is for a multi-voice cast in {', '.join(cast.LANGUAGES)}, not "
+                   f"{lang!r}", "Run it in a Bengali or English title root")
     data, path, src, units = _audition_cast(rec, args.source)
+    if _plan(src)["language"] != lang:
+        raise Stop(f"--from {src.data['title_slug']} is in {_plan(src)['language']}, this root in "
+                   f"{lang}", "Pass --from a title of the same language")
+    voices_file = cast.voices_path(lang)
     style = bool(getattr(args, "style_audition", False))
     try:
-        voices = cast.load_voices()
+        voices = cast.load_voices(language=lang)
         if style:  # the expressive layer in the owner's chosen voices, on the story's own lines
-            passages, rows = cast.style_audition(data, units, voices)
+            passages, rows = cast.style_audition(data, units, voices, language=lang)
             speakers = {g: [n for n in voices["speakers"][g] if n in {p["voice"] for p in passages}]
                         for g in cast.GENDERS}
         else:
@@ -1704,7 +2250,7 @@ def cmd_audition(args):
     except cast.VoicesNotChosen:
         raise Stop(f"the style audition plays the chosen voices, but {cast.NOT_CHOSEN}",
                    f"{PROG} audition --root {rec.root} --rates <rates.json> first; the owner records "
-                   f"the voices in {cast.VOICES}") from None
+                   f"the voices in {voices_file}") from None
     except (KeyError, ValueError) as e:
         raise Stop(f"audition not built: {e}", "Choose another --from title"
                    + (" with an expressive cast (tone, narration_moods, character emotions)"
@@ -1722,7 +2268,7 @@ def cmd_audition(args):
             "audition": {"from": src.data["title_slug"], "cast_sha256": sha256_file(path),
                          "source_revision": src.data["source"]["revision_id"],
                          "passages": passages, "speakers": speakers,
-                         **({"style": True, "expressive_sha256": expressive.table_sha256()}
+                         **({"style": True, "expressive_sha256": expressive.table_sha256(language=lang)}
                             if style else {})}}
     rates = _json(args.rates)
     try:
@@ -1769,6 +2315,8 @@ def cmd_audition(args):
 
 def _audition_report(rec, job):
     """After an audition import: the listening set per speaker and each speaker's rates."""
+    lang = _plan(rec)["language"]
+    voices_file, table_file = cast.voices_path(lang), expressive.table_path(lang)
     with zipfile.ZipFile(job["inputs_zip"]) as z:
         data = json.loads(z.read("job.json"))
     folder = rec.root / "narration" / job["job_id"]
@@ -1802,10 +2350,10 @@ def _audition_report(rec, job):
         "job_id": job["job_id"], "from": data["audition"]["from"],
         "passages": data["audition"]["passages"], "speakers": data["audition"]["speakers"],
         "stats": stats, "choose": (
-            f"listen to the expressive layer ({expressive.TABLE}); approve it or adjust the phrase, "
+            f"listen to the expressive layer ({table_file}); approve it or adjust the phrase, "
             "pause and room-tone table before the full narration run"
             if data["audition"].get("style") else
-            f"2 male + 2 female, [primary, secondary], in {cast.VOICES}")})
+            f"2 male + 2 female, [primary, secondary], in {voices_file}")})
     rec.event("audition", "imported", {"job_id": job["job_id"], "folder": _rel(rec, out),
                                        "stats": stats})
     print(f"Audition listening set: {out} (one folder per speaker, one WAV per passage).")
@@ -1820,10 +2368,10 @@ def _audition_report(rec, job):
                    if st["suspect"] else "; no truncation suspect"))
     if data["audition"].get("style"):
         print(f"The owner listens to the expressive layer and approves it (or the table "
-              f"{expressive.TABLE} is adjusted) before the full run; no title's narration changed.")
+              f"{table_file} is adjusted) before the full run; no title's narration changed.")
     else:
         print(f"The owner listens and records 2 male + 2 female voices ([primary, secondary]) in "
-              f"{cast.VOICES}; no title's narration changed.")
+              f"{voices_file}; no title's narration changed.")
 
 
 def cmd_job(args):
@@ -1895,7 +2443,8 @@ def cmd_job(args):
               f"in segments ({items} Parler generations).")
         if c.get("expressive"):
             ex = c["expressive"]
-            print(f"Expressive layer ({expressive.TABLE}): tone {ex['tone']['pace']}/"
+            print(f"Expressive layer ({expressive.table_path(_plan(rec)['language'])}): tone "
+                  f"{ex['tone']['pace']}/"
                   f"{ex['tone']['expressivity']}/'{ex['tone']['atmosphere']}', "
                   f"{len(ex['narration_moods'])} narration mood(s); composed descriptions, "
                   "punctuation-aware pauses and room tone are recorded per unit in job.json.")
@@ -2007,10 +2556,12 @@ def cmd_import(args):
           f"{_settled_as(ledger, args.job_id, units)}.")
     if job["redo"]:
         _record_redo(rec, job, review)
+        _import_quality(rec, job)
     elif job["kind"] == "narration" and job["target"] == AUDITION_TARGET:
         _audition_report(rec, job)
     elif job["kind"] == "narration":
         _import_advisory(rec, job)
+        _import_quality(rec, job)
 
 
 def _redo_review(rec, job, folder: Path) -> dict:
@@ -2110,6 +2661,18 @@ def _import_advisory(rec, job):
                         "them until --accept-qc names them)")
     else:
         print(f"No suspect_truncated narration unit in {job['job_id']}.")
+    try:
+        long_ = qc.overlong_suspects(qc.overlong_rows(units, rec.root / "narration" / job["job_id"],
+                                                      _voices(rec, job)))
+    except (OSError, KeyError, ValueError, subprocess.CalledProcessError) as e:
+        print(f"Overlong check not run for {job['job_id']} ({e}).")
+        return
+    if long_:  # repeated, babbled or stalled takes: redo them with job narration --redo-units
+        print(f"Import {job['job_id']} (advisory): {len(long_)} narration unit(s) suspect_overlong "
+              "(listen to each; redo with job narration --redo-units):")
+        for r in long_:
+            print(f"  {r['unit_key']}" + (f" [{r['voice']}]" if r.get("voice") else "")
+                  + f": {'; '.join(r['reasons'])}")
 
 
 def _modal_job(rec, job_id) -> dict:
@@ -2905,6 +3468,7 @@ def cmd_film(args):
     units = [u for sc in scs for u in voice_units(sc, {"description": ""}, None, lang)]
     accepted = _accept_qc(args, units)
     suspects = _truncation_gate(rec, [(narr, units)], accepted, f"film {t}")
+    quality_ = _quality_gate(rec, narr, args, f"film {t}")
     out = rec.root / "film" / t
     out.mkdir(parents=True, exist_ok=True)
     timing, prov = _measured_track(rec, units, narr, out / "narration.wav")
@@ -2945,7 +3509,7 @@ def cmd_film(args):
     for kind, p in (("timing", out / "timing.json"), ("subtitles", out / f"{t}.srt"),
                     ("mix", out / "mix.wav")):
         rec.add_artifact(kind, p, {"target": t})
-    rec.add_artifact("film", out / f"{t}.mp4", {"target": t, "lufs": m["lufs"],
+    art = rec.add_artifact("film", out / f"{t}.mp4", {"target": t, "lufs": m["lufs"],
                                                 "true_peak": m["true_peak"], "score": score_info,
                                                 "narration_job_id": narr["job_id"],
                                                 "stills_job_ids": list(sources),
@@ -2962,6 +3526,7 @@ def cmd_film(args):
                                                     k: v["sha256"] for k, v in
                                                     prov.get("replaced_units", {}).items()},
                                                 "qc_accepted": sorted(accepted),
+                                                **({"quality": quality_} if quality_ else {}),
                                                 **({"cast": prov["cast"]} if "cast" in prov else {}),
                                                 **({"expressive": {k: prov["expressive"][k] for k in
                                                                    ("table_sha256", "tone", "room_tone")}}
@@ -2978,6 +3543,10 @@ def cmd_film(args):
           + "".join(f"; retouched: {k} ({v['retouch']['path']})" for k, v in have.items()
                     if "retouch" in v)
           + ". Maison video stays held (Stream cost not approved).")
+    try:  # advisory here: the film stands; qc and social refuse it below the gate
+        _print_film_score(rec, _score_film_art(rec, art))
+    except (ValueError, RuntimeError, OSError, subprocess.CalledProcessError) as e:
+        print(f"Film score not computed ({type(e).__name__}: {e}); run {PROG} film-score {t} --root {rec.root}")
 
 
 def _line_ends(script, units, timing) -> list:
@@ -3142,6 +3711,7 @@ def cmd_qc(args):
             latest[a["meta"]["target"]] = a
     if not latest:
         raise Stop("nothing assembled yet", next_action(rec.root))
+    film_scores = _film_score_gate(rec, args, "qc")  # every film: a current film score >= 80 (or accepted)
     out = rec.root / "qc"
     out.mkdir(exist_ok=True)
     report = {"advisory_only": ["contact sheets need a human/visual check",
@@ -3155,6 +3725,8 @@ def cmd_qc(args):
         lufs = REEL_LUFS if a["kind"] == "reel" else FILM_LUFS
         checks = {"loudness": abs(m["lufs"] - lufs) <= LUFS_TOL, "true_peak": m["true_peak"] <= TP_MAX}
         item = {"sha256": sha256_file(video), **m, "contact_sheet": sheet.name}
+        if target in film_scores:
+            item["film_score"] = film_scores[target]
         if a["kind"] == "reel":
             item["loop_ssim"] = qc.loop_score(video)
             checks["loop_close"] = item["loop_ssim"] >= LOOP_MIN
@@ -3237,6 +3809,8 @@ def cmd_bundle_audio(args):
             groups.append((job, units))
     args.qc_accepted = _accept_qc(args, all_units)
     args.suspect_truncated = _truncation_gate(rec, groups, args.qc_accepted, "bundle-audio")
+    args.quality = {job["job_id"]: q for job, _ in groups
+                    for q in [_quality_gate(rec, job, args, "bundle-audio")] if q}
     created = not bundle.exists()
     try:
         return _write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args)
@@ -3370,7 +3944,8 @@ def _write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args):
     rec.event("bundle_audio", "drafted", {"bundle": str(bundle), "audio_sha256": audio,
                                           "timing_json_sha256": sha256_file(timing_path),
                                           "suspect_truncated": args.suspect_truncated,
-                                          "qc_accepted": sorted(args.qc_accepted)})
+                                          "qc_accepted": sorted(args.qc_accepted),
+                                          **({"quality": args.quality} if getattr(args, "quality", None) else {})})
     print(f"Wrote Maison audio bundle {bundle} ({len(rows)} chapter MP3s, measured timing.json with "
           f"provenance) and evidence DRAFT {draft}, from narration job(s) {', '.join(ids)}"
           + (f" (chunks {', '.join(run_ids)})" if sorted(run_ids) != ids else "") + ".")
@@ -3409,6 +3984,7 @@ def cmd_preview(args):
                    f"the current ones are {', '.join(f'{k} ({v[:12]})' for k, v in sorted(now.items())) or 'none'}",
                    f"Re-assemble the film and rerun qc, then {PROG} bundle-audio --root {rec.root} "
                    "--out <new bundle dir>, then preview it")
+    quality_ = _quality_gate(rec, current, args, "preview")
     out = Path(args.out)
     if out.exists() and any(out.iterdir()):
         raise Stop(f"{out} is not empty", "Pass a new --out directory")
@@ -3429,6 +4005,8 @@ def cmd_preview(args):
                    code=5)
     record["source_mp3_sha256"] = sha256_file(chapter)
     record["narration_job_id"] = used
+    if quality_:
+        record["quality"] = quality_
     path = _write_json(out / "preview.json", record)
     rec.event("preview", "cut", {"sha256": record["sha256"], "duration_ms": record["duration_ms"],
                                  "narration_job_id": used})
@@ -3487,6 +4065,7 @@ def cmd_status(args):
                 print(f"  group {g['job_id']} {g['kind']} {g['target']}: {done} of {g['of']} chunks "
                       f"imported ({state})")
         _status_redos(rec)
+        _status_quality(rec)
         _status_cast(rec)
         rebases = [e["detail"] for e in rec.data["events"] if e["stage"] == "rebase_source"
                    and e["result"] == "ok"]
@@ -3551,8 +4130,9 @@ def _status_cast(rec):
     except Stop as e:
         print(f"  cast file {path}: STALE or invalid, refused by job narration ({str(e)[:240]})")
         return
+    lang = _plan(rec)["language"]
     try:
-        c = cast.job_cast(data, cast.load_voices(), sha256_file(path))
+        c = cast.job_cast(data, cast.load_voices(language=lang), sha256_file(path), language=lang)
     except (KeyError, ValueError) as e:  # VoicesNotChosen is a ValueError
         print(f"  cast file {path}: narrator {data['narrator']['gender']}, "
               f"{len(data['characters'])} character(s), {len(data['units'])} segmented unit(s); "
@@ -3606,6 +4186,7 @@ def cmd_social(args):
     """Write the posting kit: tagged links, film descriptions, reel posts and quote cards."""
     rec = _record(args.root)
     plan = _plan(rec)
+    _film_score_gate(rec, args, "social")  # a film description ships the film: its score passes (or accepted)
     src = _json(rec.root / "source.json")  # the cleared export init copied in (units and text)
     lang, campaign = plan["language"], rec.data["title_slug"]
     url = lambda source, content: social.campaign_url(args.site, src["edition_id"], campaign, source, content)
@@ -3778,7 +4359,8 @@ COMMANDS = {"init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_sour
             "modal-request": cmd_modal_request, "r2-upload": cmd_r2_upload,
             "modal-fetch": cmd_modal_fetch, "r2-probe": cmd_r2_probe, "modal-replay": cmd_modal_replay,
             "film": cmd_film, "reel": cmd_reel, "qc": cmd_qc, "status": cmd_status,
-            "bundle-audio": cmd_bundle_audio, "preview": cmd_preview, "social": cmd_social}
+            "bundle-audio": cmd_bundle_audio, "preview": cmd_preview, "social": cmd_social,
+            "score": cmd_score, "film-score": cmd_film_score}
 
 
 def _parser():
@@ -3895,6 +4477,9 @@ def _parser():
     s.add_argument("--cues-job")
     s.add_argument("--accept-qc", metavar="UNIT_KEY,...",
                    help="suspect_truncated narration units the owner listened to and accepts")
+    s.add_argument("--accept-score", type=float, metavar="SCORE",
+                   help="expressive titles: the exact current narration quality score (below the "
+                        "gate) the owner accepts after listening to its flagged lines")
     s = add("reel")
     s.add_argument("n", type=int)
     s.add_argument("--script")
@@ -3905,7 +4490,10 @@ def _parser():
     s.add_argument("--hashtags", nargs="*")
     s.add_argument("--accept-qc", metavar="UNIT_KEY,...",
                    help="assembly: suspect_truncated reel narration units the owner listened to and accepts")
-    add("qc")
+    accept_film = dict(type=float, action="append", metavar="SCORE",
+                       help="the exact current film quality score (below the gate, 80) of a film the "
+                            "owner reviewed and accepts; repeat per film; recorded")
+    add("qc").add_argument("--accept-film-score", **accept_film)
     add("status")
     s = add("bundle-audio")
     s.add_argument("--out", required=True)
@@ -3914,10 +4502,24 @@ def _parser():
     s.add_argument("--dry", action="store_true", help="narration only; recorded in the evidence draft")
     s.add_argument("--accept-qc", metavar="UNIT_KEY,...",
                    help="suspect_truncated narration units the owner listened to and accepts")
+    s.add_argument("--accept-score", type=float, metavar="SCORE",
+                   help="expressive titles: the exact current narration quality score (below the "
+                        "gate) the owner accepts after listening to its flagged lines")
     s = add("preview")
     s.add_argument("--bundle", required=True, help="the bundle-audio output holding unit-001.mp3")
     s.add_argument("--out", required=True)
+    s.add_argument("--accept-score", type=float, metavar="SCORE",
+                   help="expressive titles: the exact current narration quality score (below the "
+                        "gate) the owner accepts after listening to its flagged lines")
+    s = add("score")
+    s.add_argument("job_id", help="the film narration job or chunk group id (a chunk id names its group)")
+    s.add_argument("--redo", action="store_true", help="below the gate: build the redo jobs of the "
+                   "flagged lines (one job narration --redo-units per chunk)")
+    s.add_argument("--rates", help="with --redo: the measured rates.json, as job narration takes")
+    s = add("film-score")
+    s.add_argument("film_id", help="the assembled film: 1, 01 or film-01")
     s = add("social")
+    s.add_argument("--accept-film-score", **accept_film)
     s.add_argument("--site", required=True, help="bare https origin, e.g. https://theearnalism.com")
     s.add_argument("--title", required=True, help="display title exactly as on the edition")
     s.add_argument("--author", required=True)

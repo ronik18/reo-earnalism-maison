@@ -251,7 +251,7 @@ class ExperienceTests(TestCase):
 
     def test_legacy_login_error_uses_english_and_preserves_email(self):
         response = self.client.post("/bn/sign-in/", {"email":self.user.email,"password":"wrong","return_to":"/bn/vault/","password_purpose_consent":"on","password_purpose_version":"password-account-v1"}, follow=True)
-        self.assertContains(response, "The email or password could not be verified.", status_code=403)
+        self.assertContains(response, "sign you in. Check your email and password.", status_code=403)
         self.assertContains(response, self.user.email, status_code=403)
         self.assertNotContains(response, 'value="wrong"', status_code=403)
 

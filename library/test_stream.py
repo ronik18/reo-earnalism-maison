@@ -181,6 +181,7 @@ class StreamAdapterTests(SimpleTestCase):
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from billing.models import Entitlement
+from billing.testing import paid_order
 from .models import Asset,Edition,Revision,Rights,Unit,Work
 
 
@@ -214,7 +215,7 @@ class StreamAuthorityIntegrationTests(TestCase):
             denied=issue();self.assertEqual(denied.status_code,403,denied.content)
             self.assertEqual(denied.json()['code'],'entitlement_required')
             expiry=timezone.now()+timedelta(seconds=20)
-            entitlement=Entitlement.objects.create(grant_key='synthetic-stream-authority',user=user,edition=edition,formats=['video'],
+            entitlement=Entitlement.objects.create(grant_key='synthetic-stream-authority',user=user,edition=edition,formats=['video'],order=paid_order(user),
                                                     source='one_time_order',scope='edition',valid_from=now-timedelta(seconds=1),valid_until=expiry)
             result=issue();self.assertEqual(result.status_code,200,result.content)
             grant=result.json();validate_schema(grant,'MediaGrant')

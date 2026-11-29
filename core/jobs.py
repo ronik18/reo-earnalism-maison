@@ -3,7 +3,7 @@ import time
 import uuid
 from datetime import timedelta
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Case,IntegerField,Q,Value,When
 from django.utils import timezone
 from .models import OutboxJob
 from .api import DomainError
@@ -18,11 +18,13 @@ def retry_delay(attempts):
 
 
 def run_due_jobs(limit=25,max_seconds=45):
+    # Support-form mail is bulk work: due security email and payment jobs always run
+    # first, so a contact flood cannot delay them (security finding F3).
     started=time.monotonic();done=0;owner=str(uuid.uuid4())
     while done<limit and time.monotonic()-started<max_seconds:
         with transaction.atomic():
             now=timezone.now()
-            job=OutboxJob.objects.select_for_update(skip_locked=True).filter(not_before__lte=now).filter(Q(status='pending')|Q(status='claimed',locked_until__lte=now)).order_by('not_before','created_at').first()
+            job=OutboxJob.objects.select_for_update(skip_locked=True).filter(not_before__lte=now).filter(Q(status='pending')|Q(status='claimed',locked_until__lte=now)).annotate(bulk=Case(When(kind='contact_support',then=Value(1)),default=Value(0),output_field=IntegerField())).order_by('bulk','not_before','created_at').first()
             if not job:break
             if job.attempts>=7:job.status='dead';job.save(update_fields=['status']);continue
             job.status='claimed';job.lease_owner=owner;job.locked_until=now+timedelta(seconds=120);job.attempts+=1;job.save()

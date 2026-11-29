@@ -1,0 +1,31 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 1295,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/nishithe/narration-0df5c98d-c1of2-u1",
+  "generation": {
+    "temperature": 0.91
+  },
+  "inputs_sha256": "8700ca0d3e94525e6e7bb76b22f232ae110fde57198961d308d003bf22e5556b",
+  "job_id": "narration-0df5c98d-c1of2-u1",
+  "kind": "narration",
+  "model": {
+    "repo": "ai4bharat/indic-parler-tts",
+    "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+  },
+  "notebook_sha256": "7d715b9b301870fcda3eb3e8966a41c0e08c292a9c4a77715e1f54e3b70c9b26",
+  "redo": {
+    "source_job_id": "narration-0df5c98d-c1of2",
+    "unit_keys": [
+      "f01s002-001",
+      "f01s002-003",
+      "f01s006-004",
+      "f01s011-005",
+      "f01s018-003",
+      "f01s025-007",
+      "f01s028-001",
+      "f01s031-003"
+    ]
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "nishithe"
+}

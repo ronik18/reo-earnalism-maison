@@ -1,0 +1,25 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 1191,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/prayashchitta/narration-0ef4dd52-c2of2-u1",
+  "generation": {
+    "temperature": 0.91
+  },
+  "inputs_sha256": "0d0677b7a1f3a9f86a0959d8dd67fc4d0302fa59605ea7f819905a076e8733cb",
+  "job_id": "narration-0ef4dd52-c2of2-u1",
+  "kind": "narration",
+  "model": {
+    "repo": "ai4bharat/indic-parler-tts",
+    "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+  },
+  "notebook_sha256": "ed85b3745a95f7367b97d9e436465018a1d0dd38d609ac0d9d8483740da38a15",
+  "redo": {
+    "source_job_id": "narration-0ef4dd52-c2of2",
+    "unit_keys": [
+      "f01s039-007",
+      "f01s041-003"
+    ]
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "prayashchitta"
+}

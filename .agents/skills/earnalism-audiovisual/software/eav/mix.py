@@ -103,11 +103,15 @@ def _frame_gain_db(speech: Path, duck_db: float) -> np.ndarray:
 
 
 def _gain_for(start: int, n: int, frame_db: np.ndarray) -> np.ndarray:
-    """Linear float32 gain for samples [start, start+n), interpolated from frame gains."""
+    """Linear float32 gain for samples [start, start+n), interpolated from frame gains.
+
+    The sample index and frame centres are float64: float32 holds integers exactly only up to
+    2**24 (~350 s at 48 kHz), past which np.arange(start, ..., dtype=float32) stops advancing and
+    a whole 30 s chunk took the gain of its first sample (the un-ducked spans of bicharak film-01)."""
     if not len(frame_db):
         return np.ones(n, dtype=np.float32)
-    centers = np.arange(len(frame_db), dtype=np.float32) * FRAME + FRAME / 2
-    idx = np.arange(start, start + n, dtype=np.float32)
+    centers = np.arange(len(frame_db), dtype=np.float64) * FRAME + FRAME / 2
+    idx = np.arange(start, start + n, dtype=np.float64)
     db = np.interp(idx, centers, frame_db).astype(np.float32)
     return (10 ** (db / 20)).astype(np.float32)
 

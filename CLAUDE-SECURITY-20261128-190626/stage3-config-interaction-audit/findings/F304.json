@@ -1,0 +1,7 @@
+{
+  "id": "F304",
+  "title": "With MAISON_ENV unset, as the shipped container image leaves it, settings silently select the local profile, turning off staff MFA, the edge-secret check and the territory gate and turning on DEBUG",
+  "outcome": "unresolved",
+  "verification": "The independent check could not be started: this session offered no tool that launches the verifier agent, so no clean agent saw the claim. The claim rests on the stage's own reading of config/settings.py:1, :23-29, :37-38, Dockerfile:12-29 and a search of README.md and docs/ for a description of the profile's reach, which found none.",
+  "question": "Does the production web service set MAISON_ENV=production explicitly in its own environment? The image built from the Dockerfile does not, and only the maintenance blueprint does. If it does, nothing is exposed. If it does not, the deployed site runs the local profile without staff MFA, edge-secret check or territory gate, and with DEBUG on."
+}

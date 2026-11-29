@@ -98,6 +98,8 @@ def _write_export(user,file,deadline,allowed_sections=None):
     arrays['certificates']=Certificate.objects.filter(user=user).values('id','track_id','display_name','lessons_completed','issued_at')
     from .models import SignupAttribution
     arrays['signup_attribution']=SignupAttribution.objects.filter(user=user).values('source','campaign','content','landing_path','created_at')
+    from .models import BillingResidence
+    arrays['billing_residence']=BillingResidence.objects.filter(user=user).values('country','edge_country','declared_at','notice_version','version')
     from .models import GuardianAuthorization
     arrays['guardian_authorizations_given']=GuardianAuthorization.objects.filter(guardian=user).values('id','prospective_subject_id','jurisdiction','purpose','notice_version','method','status','created_at','reviewed_at','expires_at','withdrawn_at','claimed_at')
     arrays['guardian_authorizations_received']=GuardianAuthorization.objects.filter(child=user).values('id','jurisdiction','purpose','notice_version','method','status','created_at','reviewed_at','expires_at','withdrawn_at','claimed_at')
@@ -230,6 +232,9 @@ def delete_account(job):
             SocialAccount.objects.filter(user=user).delete();EmailAddress.objects.filter(user=user).delete()
         from .models import SignupAttribution
         SignupAttribution.objects.filter(user=user).delete()
+        # The account is already inactive here, so maison_residence_lock_guard allows the removal; orders keep their market.
+        from .models import BillingResidence
+        BillingResidence.objects.filter(user=user).delete()
         Preferences.objects.filter(user=user).delete();Consent.objects.filter(user=user).delete();EmailActionToken.objects.filter(user=user).delete();MFARecoveryCode.objects.filter(user=user).delete()
         from django.apps import apps
         if apps.is_installed('django_otp.plugins.otp_totp'):

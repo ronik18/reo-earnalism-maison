@@ -1,0 +1,133 @@
+{
+  "_note": "Synthetic fixture in the provider's response shape; ids are fake except the public service/project ids. The transform rule value is a placeholder; the check never keeps it.",
+  "api.cloudflare.com /client/v4/zones": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "errors": [],
+      "result": [
+        {
+          "id": "0123456789abcdef0123456789abcdef",
+          "name": "theearnalism.com",
+          "account": {
+            "id": "fedcba9876543210fedcba9876543210"
+          }
+        }
+      ]
+    }
+  },
+  "api.cloudflare.com /client/v4/zones/0123456789abcdef0123456789abcdef/settings/ssl": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "result": {
+        "id": "ssl",
+        "value": "strict"
+      }
+    }
+  },
+  "api.cloudflare.com /client/v4/zones/0123456789abcdef0123456789abcdef/settings/min_tls_version": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "result": {
+        "id": "min_tls_version",
+        "value": "1.2"
+      }
+    }
+  },
+  "api.cloudflare.com /client/v4/zones/0123456789abcdef0123456789abcdef/rulesets/phases/http_request_late_transform/entrypoint": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "result": {
+        "rules": [
+          {
+            "id": "rule-fake-1",
+            "action": "rewrite",
+            "enabled": true,
+            "expression": "http.host eq \"theearnalism.com\"",
+            "action_parameters": {
+              "headers": {
+                "x-maison-origin": {
+                  "operation": "set",
+                  "value": "FIXTURE-PLACEHOLDER-NOT-A-SECRET"
+                },
+                "x-maison-country": {
+                  "operation": "set",
+                  "expression": "ip.src.country"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "api.cloudflare.com /client/v4/zones/0123456789abcdef0123456789abcdef/rulesets/phases/http_request_cache_settings/entrypoint": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "result": {
+        "rules": [
+          {
+            "id": "c1",
+            "description": "bypass app",
+            "enabled": true,
+            "action_parameters": {
+              "cache": false
+            }
+          },
+          {
+            "id": "c2",
+            "description": "admit en home",
+            "enabled": true,
+            "action_parameters": {
+              "cache": true
+            }
+          },
+          {
+            "id": "c3",
+            "description": "admit bn home",
+            "enabled": true,
+            "action_parameters": {
+              "cache": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "api.cloudflare.com /client/v4/graphql": {
+    "status": 200,
+    "body": {
+      "errors": null,
+      "data": {
+        "viewer": {
+          "accounts": [
+            {
+              "r2OperationsAdaptiveGroups": [
+                {
+                  "sum": {
+                    "requests": 1200000
+                  },
+                  "dimensions": {
+                    "actionType": "GetObject"
+                  }
+                },
+                {
+                  "sum": {
+                    "requests": 300000
+                  },
+                  "dimensions": {
+                    "actionType": "HeadObject"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

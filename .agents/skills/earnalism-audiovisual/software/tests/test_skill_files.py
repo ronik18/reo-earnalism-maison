@@ -76,6 +76,18 @@ class SkillFileTests(unittest.TestCase):
         for rel, path in canon.items():
             self.assertEqual(path.read_bytes(), mirror[rel].read_bytes(), rel)
 
+    def test_english_voice_tables_mirrored(self):
+        # spec 2026-11-29 section 7: the English voices and expressive table, beside the Bengali ones
+        for name in ("voices.json", "voices-en.json", "expressive.json", "expressive-en.json"):
+            canon = CANONICAL / "references" / name
+            self.assertTrue(canon.is_file(), name)
+            self.assertEqual(canon.read_bytes(), (MIRROR / "references" / name).read_bytes(), name)
+        voice = (SKILL / "references" / "earnalism-voice.md").read_text(encoding="utf-8")
+        for phrase in ("references/voices-en.json", "references/expressive-en.json",
+                       "Thoma, Raghav, Kabir", "Mary, Tisha, Priya"):
+            self.assertIn(phrase, voice, phrase)
+        self.assertIn("references/voices-en.json", self.text)
+
     def test_pipeline_doc_points_to_entry_point(self):
         doc = (REPO / "docs" / "EARNALISM_AUDIOVISUAL_PIPELINE.md").read_text(encoding="utf-8")
         self.assertIn("`earnalism-audiovisual`", doc)

@@ -1,0 +1,71 @@
+{
+  "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 323628,
+      "path": "f01s034-002.wav",
+      "sha256": "20725ecc9e129a9fbe37d4034f1b8271cae11fd1a23e29fb0c64bd0da49bb413"
+    },
+    {
+      "bytes": 649208,
+      "path": "f01s034-010.wav",
+      "sha256": "f25bad4c84e677d91a0022d63e48c9afd5742e27b38ca80375382de5549ec35d"
+    },
+    {
+      "bytes": 564216,
+      "path": "f01s034-011.wav",
+      "sha256": "70310a130e06ee30ba0017ab1918a8072063348718b18d55c1fb6a6e04ca9fa3"
+    },
+    {
+      "bytes": 311288,
+      "path": "f01s039-002.wav",
+      "sha256": "0a84f2f651a0721adb4e2df314a701a521a686fe2ba19876c00454d0885f34e0"
+    },
+    {
+      "bytes": 224300,
+      "path": "f01s041-002.wav",
+      "sha256": "a78cd0be328c5379b55976955bf8a11dfffc7a677be4b937158f215b4fcf85ce"
+    },
+    {
+      "bytes": 12363,
+      "path": "inputs.zip",
+      "sha256": "7320cfc701e139920e783b93776742e94ffc39a3504e6921890ac3d7ad73fd82"
+    },
+    {
+      "bytes": 1434,
+      "path": "manifest.json",
+      "sha256": "73c80c463d04cd29e7fc77d7b2d9f9d78d97a6ea5a3776179106055ec828a9b7"
+    },
+    {
+      "bytes": 1206,
+      "path": "progress.jsonl",
+      "sha256": "d8dfdbc5d3111d63aeea02add74b2e778f01f20b823e58add5069ac6281074a3"
+    },
+    {
+      "bytes": 582,
+      "path": "sessions.jsonl",
+      "sha256": "bf9c84b0c7bc44aab4facc5a1dc93b87ddc4221fc8cd1f40fabb2c9c2dfa631b"
+    }
+  ],
+  "finished_at": "2026-11-29T08:12:27+00:00",
+  "gpu": "L4",
+  "job_id": "narration-8ce6fba8-c2of2-u1",
+  "modal_contacted_at": "2026-11-29T07:51:26+00:00",
+  "pending_run_id": "narration-8ce6fba8-c2of2-u1#1",
+  "r2_prefix": "gpu-jobs/atithi/narration-8ce6fba8-c2of2-u1/run-1/",
+  "requested_at": "2026-11-29T03:15:55+00:00",
+  "run": {
+    "error": null,
+    "run_id": "narration-8ce6fba8-c2of2-u1#1",
+    "seconds": 1243.639601003,
+    "status": "ok",
+    "usd": 0.3451099892783325
+  },
+  "schema": "earnalism.modal-request.v1",
+  "seconds": 1243.639601003,
+  "status": "done",
+  "title_root": "production/audiovisual/atithi",
+  "usd": 0.3451099892783325,
+  "worst_case_usd": 0.59607
+}

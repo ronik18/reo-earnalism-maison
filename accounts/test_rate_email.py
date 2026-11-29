@@ -61,7 +61,8 @@ class MemberRateTests(TestCase):
             self.assertEqual(boundary(request('2001:db8:0:0:0:0:0:1')).status_code,200)
             denied=boundary(request('2001:db8::1',peer='192.0.2.99',forwarded='198.51.100.99'))
             self.assertEqual(denied.status_code,429)
-            self.assertEqual(boundary(request('2001:db8::2')).status_code,200)
+            # Identity is the client /64 (core.rate_limits.client_network); another /64 is another client.
+            self.assertEqual(boundary(request('2001:db8:0:1::2')).status_code,200)
         self.assertEqual(RateLimitBucket.objects.count(),2)
 
     @override_settings(LOCAL=False)

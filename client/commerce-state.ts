@@ -3,28 +3,52 @@ export interface Money {
   amount_minor: number;
   currency: string;
 }
-export interface Checkout {
-  provider: string;
+export interface RazorpayCheckout {
+  provider: "razorpay";
   public_key_id: string;
   provider_order_id: string;
   amount: Money;
   name: string;
   description: string;
 }
-export function validCheckout(
-  checkout: Checkout | null,
-  amount: Money,
-): checkout is Checkout {
+/** Paddle overlay checkout (US/GB): what Paddle.js needs to open the transaction the server created. */
+export interface PaddleCheckout {
+  provider: "paddle";
+  environment: "sandbox" | "production";
+  client_token: string;
+  transaction_id: string;
+  amount: Money;
+}
+export type Checkout = RazorpayCheckout | PaddleCheckout;
+// Paddle client-side tokens: test_ (sandbox) and live_ (production); transaction ids txn_ + 26 lowercase characters.
+const PADDLE_TOKEN = { sandbox: /^test_[A-Za-z0-9]+$/, production: /^live_[A-Za-z0-9]+$/ } as const;
+function sameAmount(checkout: { amount?: Money }, amount: Money): boolean {
   return (
-    !!checkout &&
-    checkout.provider === "razorpay" &&
-    /^rzp_(test|live)_[A-Za-z0-9]+$/.test(checkout.public_key_id) &&
-    /^order_[A-Za-z0-9]+$/.test(checkout.provider_order_id) &&
+    !!checkout.amount &&
     Number.isSafeInteger(amount.amount_minor) &&
     amount.amount_minor > 0 &&
     checkout.amount.amount_minor === amount.amount_minor &&
     checkout.amount.currency === amount.currency
   );
+}
+export function validCheckout(
+  checkout: Checkout | null | undefined,
+  amount: Money,
+): checkout is Checkout {
+  if (!checkout || !sameAmount(checkout, amount)) return false;
+  if (checkout.provider === "razorpay")
+    return (
+      /^rzp_(test|live)_[A-Za-z0-9]+$/.test(checkout.public_key_id) &&
+      /^order_[A-Za-z0-9]+$/.test(checkout.provider_order_id)
+    );
+  if (checkout.provider === "paddle")
+    return (
+      (checkout.environment === "sandbox" || checkout.environment === "production") &&
+      PADDLE_TOKEN[checkout.environment].test(checkout.client_token) &&
+      /^txn_[a-z0-9]{26}$/.test(checkout.transaction_id) &&
+      ["USD", "GBP"].includes(checkout.amount.currency)
+    );
+  return false;
 }
 export function accessGranted(order: {
   status: string;
@@ -53,4 +77,27 @@ export function checkoutReturnPath(value: string | undefined, locale="en"):strin
   if (!value) return "/en/vault/";
   const path=validReturnPath(value,locale);
   return /^\/(en|bn)\/(checkout|sign-in|sign-up|sign-out|password-reset)(\/|\?|$)/.test(path) || path==="/en/" ? "/en/vault/" : path;
+}
+
+/** The lines a Pass card must carry, server-rendered per currency (its market): tax, price lock, seller (Paddle). */
+export interface CardTerms {
+  tax: string;
+  lock: string;
+  seller?: string;
+}
+const PASS_KINDS = ["one_time_pass", "pass_subscription"];
+/**
+ * What one offer card shows and whether it may offer checkout. A Pass card is buyable only with its market's lines,
+ * and an auto-renewing card only with the merchant-of-record (seller) line too; anything else fails closed.
+ */
+export function offerCard(
+  offer: { kind?: string; auto_renews?: boolean; price: Money | null },
+  terms: Record<string, CardTerms> | undefined,
+): { lines: string[]; buyable: boolean } {
+  const pass = PASS_KINDS.includes(offer.kind || "") || offer.auto_renews === true;
+  if (!pass) return { lines: [], buyable: true };
+  const market = offer.price ? terms?.[offer.price.currency] : undefined;
+  if (!market || !market.tax || !market.lock) return { lines: [], buyable: false };
+  if (offer.auto_renews && !market.seller) return { lines: [], buyable: false };
+  return { lines: [market.tax, market.lock, ...(market.seller ? [market.seller] : [])], buyable: true };
 }

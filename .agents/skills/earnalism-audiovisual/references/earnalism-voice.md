@@ -69,6 +69,21 @@ single-voice exactly as above: its `job.json` is byte-for-byte what it was, and
   dialogue of 20-160 characters. It never narrates a title. After import the takes are copied to
   `audition/<job_id>/<Speaker>/<passage>.wav` with `listening-set.json`, and per-speaker
   seconds, rates and truncation suspects are printed. The owner listens and records the choice.
+- **English voices (Aesop's fables, spec 2026-11-29 §7).** An English root with `specs/cast.json`
+  reads `references/voices-en.json` instead (`eav.cast.voices_path(language)`; the plan language
+  picks the file, `cast.LANGUAGES = ("bn", "en")`); Bengali roots read `references/voices.json`
+  exactly as before, and their tables, job rows and job ids are unchanged. Its speakers are the
+  model's English ones: male Thoma, Raghav, Kabir; female Mary, Tisha, Priya (the model card states
+  no genders: assumed, risk R4, confirmed by listening). `description_template` is the
+  `en_tisha::story` wording with the speaker's name substituted. It starts as `status:
+  "placeholder"` with `measured_wpm: null`; Claude picks the English cast from the English
+  audition (owner decision 28 Nov 2026: Claude picks; the owner hears the result) and records
+  `chosen_by`, `audition_job_id`, `male` / `female` as [primary, secondary] and `measured_wpm`
+  (the median words per minute of the chosen voices' takes, for `plan --wpm`). A Bengali speaker
+  in the English file, or an English one in the Bengali file, is refused. `eav audition` runs in
+  any root whose language is `bn` or `en` (any other is refused), with that language's six
+  speakers, and `--from` must name a title of the same language. English cast files carry
+  `tone`, so the expressive layer and the quality score gate (≥ 80) apply to them.
 
 ## Expressive layer (owner request, 28 Nov 2026)
 
@@ -77,7 +92,11 @@ expressive texture, emotion-aware and intelligently themed as per the content." 
 a title whose `specs/cast.json` carries the optional `tone`; a cast without it, and every title
 without a cast (e.g. বিচারক), is narrated exactly as above (job.json byte for byte). The schema
 stays `eav.cast/1`. All wording and numbers are data in `references/expressive.json`
-(`eav.expressive`), reviewable and deterministic.
+(`eav.expressive`), reviewable and deterministic. English titles use `references/expressive-en.json`
+(`eav.expressive.load(language="en")`): the same quality clause, tone values, moods, emotions,
+pauses, segment gaps and room tone, with the templates "with a natural Indian English accent" in
+place of "in fluent, natural standard Bengali" (English punctuation is the same set: `?!`, a
+trailing `...` `…` `—` `–`, closers including `"`).
 
 - **cast.json fields.** `tone: {pace: slow|moderate, expressivity: "slightly expressive" |
   "expressive", atmosphere: 2-6 English words, rationale}`; `narration_moods: {unit_key: happy |
@@ -108,6 +127,20 @@ stays `eav.cast/1`. All wording and numbers are data in `references/expressive.j
   runner, between units in `film.narration_track` (film and bundle-audio chapters). Loudness and
   true-peak gates (`eav.mix`) and preview cut points (`voice_unit_pauses_ms`, measured timing) are
   unchanged; silencedetect still finds the pauses (room tone is far below -35 dB).
+- **Tidy and levelling (mix only; takes on disk are never changed).** Parler pads each take with up
+  to ~1.6 s of near-silence at both ends and sometimes stalls 2-5 s inside a line, which turned the
+  table's pauses into 2-4 s of dead air. `film.narration_track` (expressive titles) cuts each end to
+  60 ms of the take's own quiet and shortens any quiet run inside a take to 600 ms
+  (`narration_join.tidy`, frames below -50 dBFS), then moves each line's speech level (each voice
+  segment of a joined unit on its own, `narration_join.segment_spans`) toward the story's median,
+  leaving 2 dB of its own difference, lifting at most 12 dB and cutting at most 24 dB (Riya came out
+  ~20 dB hotter than Aditi), peak never above -1 dBFS (`narration_join.level_gain_db`). Both are recorded in `timing.json` `expressive.tidy` and
+  `expressive.levelling`. Titles without `tone` (বিচারক) are mixed exactly as before.
+- **Overlong check.** Import also lists `suspect_overlong` units (advisory): speech (padding cut)
+  slower than 0.55 x the voice's median chars/s, or an unsegmented line with a 1.6 s silence inside
+  it (`qc.overlong_suspects`): repeated, babbled or stalled takes. Redo them with `--redo-units`.
+- **Quality score.** Every expressive narration is scored and looped to ≥ 80 before it is used:
+  see "Quality score (gate ≥ 80)" below.
 - **Provenance.** `job.json` `cast.expressive` (table sha256, tone, mood count, room-tone settings);
   film and bundle `timing.json` `expressive` (tone, room tone, per-unit pause rule and segment gaps)
   and `unit_voices` with each segment's description and mood/emotion.
@@ -192,3 +225,39 @@ source job stays the current narration, the old take stays on disk, and films or
 before are no longer current); a take still suspect is recorded (`narration/unit_redo_suspect`)
 and the unit keeps its take and its flag. `status` lists both. `retire <redo job>` reverts the
 unit to the take used before it.
+
+## Quality score (gate ≥ 80)
+
+Owner goal (28 Nov 2026): at least 80.0/100 for every title before it goes live, reached
+proactively. `eav score <job_id> --root <dir>` (`eav.quality`) scores the current takes of a film
+narration job or chunk group (redone takes included, exactly as film and bundle-audio use them),
+each line measured as its mix plays it: for an expressive title after the tidy and levelling above,
+otherwise raw. Seven categories, 100 points: truncation 30 (no speech, at the ~30 s cut-off, or speech
+faster than 1.6 x the voice's median chars/s), pacing 15 (rushed > 1.3 x, dragging or an extra sound
+< 0.6 x), level 15 (6 dB off the voice's typical level, or an 8 dB jump from the previous line),
+clipping 10, dropout 15 (a silence over 1.6 s inside the line), abrupt end 10 (the take's last frame
+above -28 dB) and edges 5 (over 0.8 s lead or 1.5 s trail). Each category loses its weight linearly as
+the share of its flagged lines goes from 0 to 4 % (1 % costs a quarter). Medians are per voice, from
+single-voice lines of at least 40 characters; the rate tests judge lines of at least 25.
+
+- **Output.** `quality/<job_id>.json` (`eav.quality/1`: score, categories, lines, minutes, voice
+  medians, flagged lines with their reasons and the sha256 of every take scored) and a record event
+  `quality/scored` (score, categories, json sha256, the takes' set sha256). It prints the lines
+  grouped by action: `redo` (truncation, pacing, dropout, abrupt end: a new take fixes them) and
+  `listen` (level, clipping, edges: the mix handles them).
+- **The loop.** `import` scores an expressive job as soon as its whole group is imported (and again
+  after each redo import; advisory, the import stands). Below 80 the `Next:` line names one
+  `job narration --redo-units <chunk>:<keys>` per chunk; `score <job_id> --redo --rates <rates.json>`
+  builds them itself. Run and import them (Colab, or `modal-request <id> --colab-units 0`), then
+  `score` again, until ≥ 80. A unit already in a pending redo job (built, not imported or ended) is
+  never built again; a unit gets at most 3 redo rounds (imported redos plus pending ones), then it
+  is a `listen` line ("redone 3 times").
+- **The gate.** `film`, `bundle-audio` and `preview` refuse an expressive title whose latest score
+  of the job is missing, stale (scored against other takes: the set of take sha256 differs) or below
+  80; the Stop names `score <job_id> --redo`. Owner override: `--accept-score <score>` naming the
+  exact current score (recorded as `quality/accepted`, and in the film artifact, bundle event and
+  preview record), only after listening to the flagged lines. Titles without `tone` (বিচারক) are
+  never gated and behave exactly as before. `status` shows each job's latest score.
+- **What it is not.** The score is signal-level: it cannot hear a mispronounced, wrong or repeated
+  word, the wrong emotion or a voice mix-up. It finds lines worth redoing; the owner's listen of the
+  first package stays the final approval, and every other dimension stays `unassessed`.

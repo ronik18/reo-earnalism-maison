@@ -1,0 +1,62 @@
+{
+  "data": {
+    "address": {
+      "country_code": "US",
+      "id": "add_01fixtureusaddress00000000"
+    },
+    "address_id": "add_01fixtureusaddress00000000",
+    "billed_at": "2026-12-01T00:01:00Z",
+    "billing_period": {
+      "ends_at": "2027-01-01T00:00:00Z",
+      "starts_at": "2026-12-01T00:00:00Z"
+    },
+    "business_id": null,
+    "collection_mode": "automatic",
+    "created_at": "2026-12-01T00:00:00Z",
+    "currency_code": "USD",
+    "custom_data": {
+      "maison_order_id": "00000000-0000-4000-8000-00000000f001",
+      "maison_user": "00000000-0000-4000-8000-00000000f002"
+    },
+    "customer_id": "ctm_01fixturemember00000000000",
+    "details": {
+      "payout_totals": {
+        "currency_code": "USD",
+        "earnings": "344",
+        "fee": "55",
+        "subtotal": "399",
+        "tax": "33",
+        "total": "432"
+      },
+      "totals": {
+        "balance": "0",
+        "credit": "0",
+        "currency_code": "USD",
+        "discount": "0",
+        "earnings": "344",
+        "fee": "55",
+        "grand_total": "432",
+        "subtotal": "399",
+        "tax": "33",
+        "total": "432"
+      }
+    },
+    "id": "txn_01fixtureusfirst0000000000",
+    "items": [
+      {
+        "price": {
+          "id": "pri_01fixtureusmonth0000000000",
+          "product_id": "pro_01fixturepass0000000000000"
+        },
+        "quantity": 1
+      }
+    ],
+    "origin": "web",
+    "status": "completed",
+    "subscription_id": "sub_01fixtureusmonth0000000000",
+    "updated_at": "2026-12-01T00:01:00Z"
+  },
+  "meta": {
+    "request_id": "fixture"
+  }
+}

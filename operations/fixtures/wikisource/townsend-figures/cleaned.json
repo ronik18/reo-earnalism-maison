@@ -1,0 +1,356 @@
+{
+ "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+ "figures": {
+  "031": {
+   "bytes": 544398,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 994,
+   "sha256": "fd74449e96f716e5887afb5d2847dd3f590213b11b6a9e97c74556290c4e7ece",
+   "width": 1200
+  },
+  "033": {
+   "bytes": 465416,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 1200,
+   "sha256": "3333626472d98af569f42c45edf3ba0828c664f7d7858b13d70b4a79fe513070",
+   "width": 1099
+  },
+  "035": {
+   "bytes": 494348,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 983,
+   "sha256": "d4cb1563e190a1ff94a5ad36de935f578d270013f957a16dcfd2103bd733c669",
+   "width": 1200
+  },
+  "037": {
+   "bytes": 501677,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 1082,
+   "sha256": "4051b1c717cebd64c01c15168c4a5e64f3a0adc1f88c331ce31fd713ddd8ff7c",
+   "width": 1200
+  },
+  "039": {
+   "bytes": 587513,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 1008,
+   "sha256": "a276463870f530c73224d521ea18bce9e017e94ce2af3044d80fedfbd102e849",
+   "width": 1200
+  },
+  "041": {
+   "bytes": 605321,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 1016,
+   "sha256": "e40dccb30e972a6051726600941d25866d0c077826372e1e1ab27ba10f3ee44c",
+   "width": 1200
+  },
+  "047": {
+   "bytes": 715206,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 1004,
+   "sha256": "a2d18c965e989d9b20a5754991cf66d009c19b745de8e2627f3dac5003214fae",
+   "width": 1200
+  },
+  "053": {
+   "bytes": 342947,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 902,
+   "sha256": "b69c29814df18fe1763224509b722fe5bd7e9df6edec1e9ea08fadf56fc60ffb",
+   "width": 1200
+  },
+  "055": {
+   "bytes": 533297,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 1057,
+   "sha256": "5da4538dde072b5526a632905be016e386a851f4a91d01c2f27862d6c8ce9ebc",
+   "width": 1200
+  },
+  "059": {
+   "bytes": 141811,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 509,
+   "sha256": "7227478262305ff94d724820074212c4593cd269b0a9d6c5a175c233087a3d37",
+   "width": 632
+  },
+  "061": {
+   "bytes": 118001,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 488,
+   "sha256": "2017432f2a023d703beeb9e9c912a824e3289b4a4432cdc2f866ec1b5884567a",
+   "width": 612
+  },
+  "063": {
+   "bytes": 89009,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 420,
+   "sha256": "42a45aa394b41494894c368bca3225f53aaf0eb2a5043794dac9be39fc003489",
+   "width": 592
+  },
+  "065": {
+   "bytes": 151131,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 567,
+   "sha256": "6ae89d58342de82b38eb70cfa15454087d22aec6bc07d44dfbf37a572bc543ad",
+   "width": 600
+  },
+  "069": {
+   "bytes": 147927,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 512,
+   "sha256": "8c67d22cf1bfa7efa03679d1c53c61bdb0d36aad92511150bb62e95fb975055e",
+   "width": 597
+  },
+  "074": {
+   "bytes": 63099,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 439,
+   "sha256": "009232bfdb68f1119b7b7f0dd33fc12f2b10b0dbcea59428f5acc49564750c80",
+   "width": 642
+  },
+  "078": {
+   "bytes": 155736,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 509,
+   "sha256": "14969c0b6841f5445795f51b88c7cf1e0ef704bec486772141d985d69cdaaed4",
+   "width": 616
+  },
+  "081": {
+   "bytes": 111960,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 477,
+   "sha256": "8531e22cc26c0197502ae09dc553e42838fe5050f8dd467366665dd59f7b2014",
+   "width": 585
+  },
+  "083": {
+   "bytes": 141714,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 477,
+   "sha256": "552a6aef417d5f4c86b8f33f14a9753be9a8b1e68f8c5945fe7e9009793c2206",
+   "width": 598
+  },
+  "087": {
+   "bytes": 153193,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 532,
+   "sha256": "8239f9b5c05b936e09665e3b73ae86b4000a7221ecab01bc0ce7455d9743eebc",
+   "width": 615
+  },
+  "089": {
+   "bytes": 141667,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 555,
+   "sha256": "4f16950db11926fac122c26b5eb5c40a3968d28d04d85ee4b2a79405336fddf9",
+   "width": 592
+  },
+  "093": {
+   "bytes": 125036,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 514,
+   "sha256": "2572524cac843a9e82418bb81d56b27824bf6276087763b2752c20abf21c9d92",
+   "width": 602
+  },
+  "095": {
+   "bytes": 140260,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 498,
+   "sha256": "40e656c967e0a4c81142790611ed598d5899295709704fdb1c83f659d05d2e29",
+   "width": 624
+  },
+  "097": {
+   "bytes": 137020,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 557,
+   "sha256": "c531eadf7c86431dba81776e1e7a20d2cad856a7f8f097f65b348aebfa39ba2d",
+   "width": 602
+  },
+  "101": {
+   "bytes": 84325,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 324,
+   "sha256": "0775d4c449132e485decec1d749424e3024f70009f8be97cb6380b1abb9d90a9",
+   "width": 602
+  },
+  "103": {
+   "bytes": 73443,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 623,
+   "sha256": "8e168d074b30916b49992083a286bbc1d1f82ae33580c9a5d559647900a21202",
+   "width": 483
+  },
+  "107": {
+   "bytes": 120671,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 481,
+   "sha256": "cf2aed81dd1733c3c4414c5bee1b03ada502550f494a5b1037bea6ee93438c57",
+   "width": 598
+  },
+  "109": {
+   "bytes": 64496,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 252,
+   "sha256": "af7a40b7c2c1987a1ca213a8d12bbe545cd26ddf06c94724febf5e6b3dc57a67",
+   "width": 611
+  },
+  "111": {
+   "bytes": 201297,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 524,
+   "sha256": "3eef7fe85bcec0b06e0bc7a11be0416515509ae73c2ccdf0718521415f6c3216",
+   "width": 619
+  },
+  "113": {
+   "bytes": 110879,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 500,
+   "sha256": "34296f08e65b8c23ac89ce6e7706fb79dfc5d152d1b4f4da249b2dc8d76020d5",
+   "width": 602
+  },
+  "119": {
+   "bytes": 167288,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 506,
+   "sha256": "121cf3563e3f42c46eec87768d47064b15d6d08e37eb87220a1d26bbd29fc953",
+   "width": 589
+  },
+  "123": {
+   "bytes": 86586,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 456,
+   "sha256": "0fde6f301f88b2146da6466a81f3f9f868461f8adb9275360a1b233644c0e832",
+   "width": 586
+  },
+  "125": {
+   "bytes": 109129,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 480,
+   "sha256": "d836cfc0c8bae1fae58641402631c119388deb01742355fab0b1397e69f0792b",
+   "width": 571
+  },
+  "127": {
+   "bytes": 110791,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 417,
+   "sha256": "7d3094ac1be00f8bbe00339c69b1798b54a6d965de0adb437e3483c2b4204bed",
+   "width": 594
+  },
+  "129": {
+   "bytes": 87859,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 515,
+   "sha256": "cb74450c202c0d0b9b7782f134147ec77fe58a92b0c8e0beecf91d23a791480f",
+   "width": 441
+  },
+  "133": {
+   "bytes": 133634,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 517,
+   "sha256": "119aa5a21d038b95153a584257b8ef7356389566163b44fca103370def31ce79",
+   "width": 599
+  },
+  "135": {
+   "bytes": 66219,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 336,
+   "sha256": "943e358a1ff6992ac08fd5de00970ecdd8c7ead3f6b95f308b1b2f6947a7a3f8",
+   "width": 597
+  },
+  "137": {
+   "bytes": 67769,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 343,
+   "sha256": "20ba4fde06761e727cbf2f214f0e76667518654e221e5a8516b83dbdd12598f1",
+   "width": 606
+  },
+  "139": {
+   "bytes": 155088,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 515,
+   "sha256": "59ae00edb474ffa8e9c63945b534d6c2af629e6579c621fc7255d0617a1e0fb4",
+   "width": 578
+  },
+  "141": {
+   "bytes": 67418,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 413,
+   "sha256": "cef4850b460900327bd1bc65d6a954aec12725f3870db16f7b57a495f9213410",
+   "width": 594
+  },
+  "143": {
+   "bytes": 83680,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 413,
+   "sha256": "66ab1f916c99549cc281bef9669738e076b708be1171729ea25015fd37a5ddd9",
+   "width": 576
+  },
+  "145": {
+   "bytes": 136879,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 483,
+   "sha256": "c41bec205cc29a5d2bb9474c119d30a43619c17b79bae87ae0b5262c7a9fe930",
+   "width": 598
+  },
+  "147": {
+   "bytes": 114692,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 388,
+   "sha256": "f621201595e4ff61fedef71708e691a20b13b6786793a42c9ebd747420bc5cba",
+   "width": 593
+  },
+  "151": {
+   "bytes": 141076,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 519,
+   "sha256": "a0bd62d19a20e13cc469e45bb6064142895de60aafe9409fc5b8ee69ee9b78c1",
+   "width": 598
+  },
+  "153": {
+   "bytes": 169285,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 513,
+   "sha256": "b13e9a4568c60478fba6485bafe0c382be2099344e023972ba8d090b001f67ed",
+   "width": 625
+  },
+  "159": {
+   "bytes": 92327,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 422,
+   "sha256": "857e492d3179487297b2b9e823971f4fd1ad70c43a7b71c6b7a53b9b81c1f11c",
+   "width": 586
+  },
+  "161": {
+   "bytes": 93802,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 524,
+   "sha256": "adfe1e77f98b5da77a770168a41eecea7395e35b84796dba66233b06e145426a",
+   "width": 398
+  },
+  "163": {
+   "bytes": 117588,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 538,
+   "sha256": "657108ebfc585b18422fb1aaa9458ce2fd9f31d8c2aeb082218ce79037b75218",
+   "width": 589
+  },
+  "167": {
+   "bytes": 131038,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 482,
+   "sha256": "29f88bcc1e27bc481bbd4944582722b8283dd3b296e5f9dece9f249940251249",
+   "width": 643
+  },
+  "171": {
+   "bytes": 148794,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 518,
+   "sha256": "cea7b0c5f1785d7566f7201702d18a2b5f0c4a3b1bba3e43cf9d853af87422f4",
+   "width": 626
+  },
+  "176": {
+   "bytes": 76568,
+   "derivation": "Pillow: ImageOps.grayscale; ImageOps.autocontrast(cutoff=0.5); ImageFilter.MedianFilter(3); trim to the bounding box of pixels darker than 245 plus a 2% margin; long side scaled down to at most 1200 px with LANCZOS (never enlarged); PNG optimize=True, no metadata",
+   "height": 320,
+   "sha256": "1b9c4a54d371e86aaf61c7e1bf42dfc41db6ef50a337579e5e145ad3dbf27e00",
+   "width": 641
+  }
+ },
+ "schema": "maison.townsend-figures.cleaned.v1"
+}

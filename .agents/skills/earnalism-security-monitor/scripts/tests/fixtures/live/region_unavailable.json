@@ -1,0 +1,20 @@
+{
+  "_note": "Synthetic fixture: the India-first gate's HTML page (templates/web/region_unavailable.html, body class launch-unavailable) as served to a probe outside the service territories.",
+  "routes": {
+    "GET theearnalism.com /en/": {
+      "status": 403,
+      "headers": [
+        [
+          "content-type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "cache-control",
+          "private, no-store"
+        ]
+      ],
+      "body": "<!doctype html><html lang=\"en\"><body class=\"room maison theme-light launch-unavailable\"><h1>A new chapter is on its way.</h1></body></html>"
+    }
+  },
+  "tls": {}
+}

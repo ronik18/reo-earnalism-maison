@@ -1,0 +1,23 @@
+{
+  "id": "F203",
+  "title": "Staff MFA step-up is recorded in the existing session without rotating the session key, CSRF token or device binding",
+  "outcome": "unresolved",
+  "verification": "No independent check could be started: this stage session has no tool that launches the independent verifier agent. The claim rests on the stage's own recorded trace and on recalled django-otp behaviour.",
+  "question": "Is the staff MFA step-up a 'privilege change' in the sense of contracts/database-model.md:13 ('Session cookies rotate on login and privilege change')? If yes, the session should rotate when the authenticator is verified. If the sentence covers only role grants, this is not a defect.",
+  "severity": "LOW",
+  "cwe_id": "CWE-384",
+  "file": "accounts/mfa.py",
+  "line": 102,
+  "symbol": "verify",
+  "snippet": "        if valid:django_otp.login(request,device)",
+  "impact": "Someone who already holds a staff member's session and device cookies from before the authenticator step keeps them, and with them the MFA-verified privileges, after the staff member verifies; nothing is gained without those cookies.",
+  "description": "accounts/mfa.py verify, confirm and recover (lines 102, 88, 118) mark the session MFA-verified through django_otp.login and return, with no cycle_key, rotate_token or new device binding, while password login and email verification do rotate (accounts/services.py:200, 222-240). The contract asks for rotation on login and privilege change (contracts/database-model.md:13). That django_otp.login writes only the session key otp_device_id and does not rotate is recalled, not read.",
+  "exploit_scenario": "An attacker who captured a staff member's __Host session and device cookies after password sign-in but before the authenticator step waits until the staff member verifies TOTP in that browser session, then replays the same cookies against /admin/ or /api/v1/staff/ and is treated as MFA-verified. No other flaw is claimed.",
+  "preconditions": [
+    "MAISON_ENV=production (staff MFA required)",
+    "The attacker holds the staff session cookie and device-binding cookie issued before the MFA step",
+    "The staff member completes the authenticator step in that same session",
+    "0 changes from the deployed configuration"
+  ],
+  "recommendation": "After a successful MFA verify, confirm or recovery, rotate the session key and CSRF token and update the bound Device row's session_id, as email verification already does at accounts/services.py:200-203. Staff would keep their signed-in session; only its identifier changes. This stage writes no patch."
+}

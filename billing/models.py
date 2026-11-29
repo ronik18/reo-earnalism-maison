@@ -4,12 +4,19 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q,F
+from .markets import PADDLE_TXN_ID,PADDLE_CUSTOMER_ID
+
+# One provider and currency per market (billing.markets.MARKETS); offers and paid orders must match a row.
+MARKET_PAIRS=Q(market='IN',currency='INR',provider='razorpay')|Q(market='US',currency='USD',provider='paddle')|Q(market='GB',currency='GBP',provider='paddle')
+PROVIDER_VERIFIERS=Q(verification_source='synthetic_test')|Q(provider='razorpay',verification_source__in=['razorpay_api_test','razorpay_api_live'])|Q(provider='paddle',verification_source__in=['paddle_api_sandbox','paddle_api_live'])
 
 class Offer(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     code=models.CharField(max_length=64)
     name=models.CharField(max_length=160)
-    kind=models.CharField(max_length=24,default='edition_purchase',choices=[(x,x) for x in ['one_time_pass','edition_purchase','track_purchase']])
+    kind=models.CharField(max_length=24,default='edition_purchase',choices=[(x,x) for x in ['one_time_pass','edition_purchase','track_purchase','pass_subscription']])
+    market=models.CharField(max_length=2,default='IN')
+    provider=models.CharField(max_length=16,default='razorpay')
     edition=models.ForeignKey('library.Edition',null=True,blank=True,on_delete=models.PROTECT)
     track=models.ForeignKey('learning.Track',null=True,blank=True,on_delete=models.PROTECT)
     formats=models.JSONField(default=list)
@@ -26,10 +33,12 @@ class Offer(models.Model):
     class Meta:
         db_table='maison_offer'
         constraints=[models.UniqueConstraint(fields=['code','version'],name='maison_offer_version_uq'),
-                     models.CheckConstraint(condition=Q(price_minor__gt=0,duration_seconds__gt=0),name='maison_offer_positive')]
+                     models.CheckConstraint(condition=Q(price_minor__gt=0,duration_seconds__gt=0),name='maison_offer_positive'),
+                     models.CheckConstraint(condition=MARKET_PAIRS,name='maison_offer_market_provider'),
+                     models.CheckConstraint(condition=(~Q(kind='pass_subscription')|Q(provider='paddle'))&(~Q(provider='paddle')|Q(kind='pass_subscription')),name='maison_offer_kind_provider')]
     def save(self,*args,**kwargs):
         old=type(self).objects.filter(pk=self.pk).first()
-        frozen=('code','version','currency','price_minor','duration_seconds','edition_id','track_id','formats','terms_version','kind')
+        frozen=('code','version','currency','price_minor','duration_seconds','edition_id','track_id','formats','terms_version','kind','market','provider')
         if old and Order.objects.filter(offer=self).exists() and any(getattr(old,k)!=getattr(self,k) for k in frozen):
             raise ValidationError('Ordered offer terms are immutable; create a new offer version.')
         super().save(*args,**kwargs)
@@ -45,6 +54,9 @@ class Order(models.Model):
     request_sha256=models.CharField(max_length=64)
     provider_order_id=models.CharField(max_length=128,null=True,unique=True)
     provider=models.CharField(max_length=20,default='unconfigured')
+    market=models.CharField(max_length=2,default='IN')
+    kind=models.CharField(max_length=12,default='checkout',choices=[('checkout','checkout'),('renewal','renewal')])
+    subscription=models.ForeignKey('billing.Subscription',null=True,blank=True,on_delete=models.PROTECT,related_name='cycle_orders')
     test_only=models.BooleanField(default=True)
     status=models.CharField(max_length=12,default='creating',choices=[(x,x) for x in ['creating','created','pending','paid','failed','cancelled','expired']])
     fulfillment_status=models.CharField(max_length=16,default='pending',choices=[(x,x) for x in ['pending','granted','refund_pending','refunded','review']])
@@ -59,7 +71,12 @@ class Order(models.Model):
         indexes=[models.Index(fields=['user','-created_at','-id'],name='maison_order_keyset_idx')]
         constraints=[models.UniqueConstraint(fields=['user','operation_id'],name='maison_order_operation_uq'),
                      models.CheckConstraint(condition=Q(total_minor__gt=0),name='maison_order_positive'),
-                     models.CheckConstraint(condition=Q(status__in=['creating','created','pending','paid','failed','expired','cancelled']),name='maison_order_state')]
+                     models.CheckConstraint(condition=Q(status__in=['creating','created','pending','paid','failed','expired','cancelled']),name='maison_order_state'),
+                     models.CheckConstraint(condition=Q(provider__in=['unconfigured','razorpay','paddle']),name='maison_order_provider'),
+                     models.CheckConstraint(condition=Q(provider='unconfigured')|MARKET_PAIRS,name='maison_order_market_currency'),
+                     models.CheckConstraint(condition=~Q(provider='paddle')|Q(provider_order_id__isnull=True)|Q(provider_order_id__regex=PADDLE_TXN_ID),name='maison_order_paddle_txn'),
+                     models.CheckConstraint(condition=Q(kind__in=['checkout','renewal']),name='maison_order_kind'),
+                     models.CheckConstraint(condition=~Q(kind='renewal')|Q(subscription__isnull=False),name='maison_order_renewal_subscription')]
 
 class Payment(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
@@ -72,11 +89,24 @@ class Payment(models.Model):
     captured_at=models.DateTimeField()
     verification_source=models.CharField(max_length=24)
     evidence_sha256=models.CharField(max_length=64)
+    # Merchant-of-record facts (Paddle): tax, Paddle fee and Maison's earnings, in the charge currency and the payout one.
+    tax_minor=models.PositiveBigIntegerField(null=True)
+    fee_minor=models.PositiveBigIntegerField(null=True)
+    earnings_minor=models.PositiveBigIntegerField(null=True)
+    payout_currency=models.CharField(max_length=3,null=True)
+    payout_earnings_minor=models.PositiveBigIntegerField(null=True)
+    billing_country=models.CharField(max_length=2,blank=True,default='')
     version=models.PositiveBigIntegerField(default=1)
     class Meta:
         db_table='maison_payment'
         constraints=[models.UniqueConstraint(fields=['provider','provider_payment_id'],name='maison_provider_payment_uq'),
-                     models.CheckConstraint(condition=Q(amount_minor__gt=0),name='maison_payment_positive')]
+                     models.CheckConstraint(condition=Q(amount_minor__gt=0),name='maison_payment_positive'),
+                     # The identity tax+fee+earnings=amount is confirmed against the first sandbox transaction (spec 9).
+                     models.CheckConstraint(condition=~Q(provider='paddle')|Q(tax_minor__isnull=False,fee_minor__isnull=False,earnings_minor__isnull=False,
+                         payout_currency__isnull=False,payout_earnings_minor__isnull=False,amount_minor=F('tax_minor')+F('fee_minor')+F('earnings_minor')),name='maison_payment_paddle_amounts'),
+                     models.CheckConstraint(condition=Q(provider='paddle')|Q(tax_minor__isnull=True,fee_minor__isnull=True,earnings_minor__isnull=True,
+                         payout_currency__isnull=True,payout_earnings_minor__isnull=True),name='maison_payment_razorpay_no_tax'),
+                     models.CheckConstraint(condition=PROVIDER_VERIFIERS,name='maison_payment_verification_source')]
 
 class PaymentEvent(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
@@ -85,6 +115,7 @@ class PaymentEvent(models.Model):
     body_sha256=models.CharField(max_length=64)
     payment=models.ForeignKey(Payment,null=True,on_delete=models.PROTECT)
     status=models.CharField(max_length=12,default='received')
+    event_type=models.CharField(max_length=64,blank=True,default='')
     created_at=models.DateTimeField(auto_now_add=True)
     class Meta:
         db_table='maison_payment_event'
@@ -114,6 +145,20 @@ class Entitlement(models.Model):
                      models.CheckConstraint(condition=Q(scope='platform',edition__isnull=True,track__isnull=True)|Q(scope='edition',edition__isnull=False,track__isnull=True)|Q(scope='track',edition__isnull=True,track__isnull=False),name='maison_entitlement_scope')]
         indexes=[models.Index(fields=['user','revoked_at','valid_until'],name='maison_entitlement_access_idx')]
 
+class BillingCustomer(models.Model):
+    """A provider's customer record for one member, per provider mode (billing.gates.provider_mode values)."""
+    id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
+    user=models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT,related_name='billing_customers')
+    provider=models.CharField(max_length=16)
+    mode=models.CharField(max_length=8)
+    provider_customer_id=models.CharField(max_length=128,unique=True)
+    created_at=models.DateTimeField(auto_now_add=True)
+    class Meta:
+        db_table='maison_billing_customer'
+        constraints=[models.UniqueConstraint(fields=['user','provider','mode'],name='maison_billing_customer_mode_uq'),
+                     models.CheckConstraint(condition=Q(provider='razorpay',mode__in=['test','live'])|Q(provider='paddle',mode__in=['sandbox','live']),name='maison_billing_customer_mode'),
+                     models.CheckConstraint(condition=~Q(provider='paddle')|Q(provider_customer_id__regex=PADDLE_CUSTOMER_ID),name='maison_billing_customer_paddle_id')]
+
 class Refund(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     payment=models.ForeignKey(Payment,on_delete=models.PROTECT,related_name='refunds')
@@ -129,11 +174,19 @@ class Refund(models.Model):
     approved_at=models.DateTimeField(null=True)
     processed_at=models.DateTimeField(null=True)
     provider_refund_id=models.CharField(max_length=128,null=True,unique=True)
+    # Maison's earnings share of a processed Paddle refund, from the approved adjustment's `payout_totals` (spec 9):
+    # the revenue record deducts it in the payout currency. Razorpay refunds leave both empty (maison_refund_payout_guard).
+    payout_currency=models.CharField(max_length=3,null=True)
+    payout_earnings_minor=models.PositiveBigIntegerField(null=True)
+    # True when Paddle approved the refund without usable payout_totals: the share is then the payment's own payout
+    # earnings (an estimate, never above them), a staff review job is queued and the revenue report flags it.
+    share_estimated=models.BooleanField(default=False)
     version=models.PositiveBigIntegerField(default=1)
     class Meta:
         db_table='maison_refund'
         permissions=[('approve_refund','Can approve one bounded refund proposal')]
-        constraints=[models.CheckConstraint(condition=Q(amount_minor__isnull=True)|Q(amount_minor__gt=0,amount_minor__lte=F('proposed_amount_minor')),name='maison_refund_proposal_bound')]
+        constraints=[models.CheckConstraint(condition=Q(amount_minor__isnull=True)|Q(amount_minor__gt=0,amount_minor__lte=F('proposed_amount_minor')),name='maison_refund_proposal_bound'),
+                     models.CheckConstraint(condition=Q(payout_currency__isnull=True,payout_earnings_minor__isnull=True,share_estimated=False)|Q(payout_currency__regex=r'^[A-Z]{3}$',payout_earnings_minor__isnull=False),name='maison_refund_payout_pair')]
     def save(self,*args,**kwargs):
         old=type(self).objects.filter(pk=self.pk).first()
         if old:

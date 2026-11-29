@@ -103,6 +103,14 @@ def content_security_policy():
         scripts.append('https://checkout.razorpay.com')
         connect.append('https://api.razorpay.com')
         frames=['https://api.razorpay.com','https://checkout.razorpay.com']
+    if getattr(settings,'PADDLE_ENABLED',False):
+        # Spec 7: Paddle.js, its overlay frame and the API host of the configured environment only. cdn.paddle.com is
+        # documented (https://developer.paddle.com/paddle-js/about/include-paddlejs.md); the frame and connect hosts are
+        # unverified (Paddle publishes no CSP list) and are confirmed from the sandbox run's CSP reports, never guessed.
+        live=getattr(settings,'PADDLE_ENV','sandbox')=='live'
+        scripts.append('https://cdn.paddle.com')
+        connect.append('https://api.paddle.com' if live else 'https://sandbox-api.paddle.com')
+        frames=[host for host in frames if host!="'none'"]+['https://buy.paddle.com' if live else 'https://sandbox-buy.paddle.com']
     stream_host=getattr(settings,'STREAM_CUSTOMER_HOST','')
     if (getattr(settings,'FEATURES',{}).get('video')
             and re.fullmatch(r'customer-[a-z0-9]+\.cloudflarestream\.com',stream_host)):
@@ -170,7 +178,7 @@ class OriginMiddleware:
             try:request.trusted_client_ip=str(ipaddress.ip_address(request.headers.get('CF-Connecting-IP','')))
             except ValueError:request.trusted_client_ip=None
         if (getattr(settings,'INDIA_FIRST_LAUNCH_ENABLED',False)
-            and request.path not in {'/api/v1/health/live','/api/v1/health/ready'}
+            and request.path not in {'/api/v1/health/live','/api/v1/health/ready','/api/v1/health/security'}
             and not re.fullmatch(r'/(en|bn)/(privacy|terms|contact)/',request.path)
             and request.territory not in settings.MAISON_SERVICE_TERRITORIES):
             # Availability is based on trusted edge location, never citizenship.

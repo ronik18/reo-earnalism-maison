@@ -1,0 +1,8 @@
+{
+  "id": "F102",
+  "title": "The Monday review page lets a staff password alone approve or reject review items, without the staff MFA that production requires",
+  "outcome": "unresolved",
+  "verification": "No independent check could be started: this stage agent's session offers no tool that launches the claude-security:attack-surface-verifier agent. The stage's own trace is in F102.md.",
+  "question": "Is /en/staff/review/ meant to require the staff authenticator, like /admin/ and /api/v1/staff/? If yes, it is a gap to close (check staff_mfa_verified in the view and in operations.review.decide). If it was meant to need only the password, that is an owner decision worth recording, since an approval there unlocks publication.",
+  "chain": "F103 widens who can reach F102: /admin/login/ allows unlimited staff password guesses, and a correct guess yields the password-only staff session that /en/staff/review/ accepts without the authenticator. Caveat: online guessing of long validated passwords is demanding; any leaked staff password works too."
+}

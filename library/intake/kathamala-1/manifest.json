@@ -1,0 +1,33 @@
+{
+ "schema": "earnalism.book_import_manifest.v1",
+ "project_id": "kathamala-1-wikisource-20261129",
+ "work": {
+  "slug": "kathamala-1",
+  "title": "কথামালা, প্রথম খণ্ড",
+  "creators": [
+   "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+  ],
+  "house": "golpo"
+ },
+ "edition": {
+  "slug": "kathamala-1",
+  "language": "bn",
+  "title": "কথামালা, প্রথম খণ্ড",
+  "description": "Ishwar Chandra Vidyasagar's Bengali retelling of Aesop's fables, first published in 1856 and here taken from the twenty-fifth edition of 1877: the first volume gathers the 22 fables whose scan pages are all validated on Bengali Wikisource, nos. 1–16 and 40–45 of the 1877 contents, each under its printed heading and its contents number; the other 46 fables, nos. 17–39 and 46–68, are held until their pages are validated."
+ },
+ "source": {
+  "sha256": "95c253d99d62a7e0207566dec6f38e922c939c65d76e9914ea4c632ae517746b",
+  "bytes": 61406,
+  "content_type": "application/json",
+  "format": "earnalism.book_source.v1"
+ },
+ "provenance": {
+  "source_ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A7%8D%E0%A6%98%E0%A6%A3%E0%A7%8D%E0%A6%9F%3A%E0%A6%95%E0%A6%A5%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE_-_%E0%A6%88%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0_%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%97%E0%A6%B0_%28%E0%A7%A7%E0%A7%AE%E0%A7%AD%E0%A7%AD%29.pdf&oldid=1900460",
+  "source_edition": "কথামালা, ঈশ্বরচন্দ্র বিদ্যাসাগর; পঞ্চবিংশ সংস্করণ, সংস্কৃত যন্ত্র, কলিকাতা, সংবৎ ১৯৩৩ (1877); British Library scan on Bengali Wikisource, level-4 pages only",
+  "rights_note": "ঈশ্বরচন্দ্র বিদ্যাসাগর died 1891; first published 1856. Term screen verdict for 2026: screen_pass. Wikisource transcription layer reused under CC BY-SA 4.0 with attribution; ShareAlike applies to the delivered transcription only. Draft: owner approval of the clearance record and a cover with owner-held provenance are still required.",
+  "rights_evidence_refs": [
+   "reo-earnalism-maison:docs/evidence/publication-clearance-kathamala-1-draft.json",
+   "reo-earnalism-maison:library/intake/kathamala-1/held_units.json"
+  ]
+ }
+}

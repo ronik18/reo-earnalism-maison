@@ -16,7 +16,7 @@ from unittest import mock
 
 import numpy as np
 
-from eav import cast, cli, colab_jobs, importer, narration_join, qc
+from eav import cast, cli, colab_jobs, expressive, importer, narration_join, qc
 from eav.budget import Ledger
 from eav.record import Record
 from eav.voice import voice_units
@@ -161,13 +161,68 @@ class CastTests(unittest.TestCase):
             self.assertEqual(v["description"], real["description_template"].format(speaker=v["speaker"]))
         roster = json.loads(ROSTER.read_text())["profiles"]["bn_arnav"]["presets"]["story"]
         self.assertEqual(real["description_template"].format(speaker="Arnav"), roster["description"])
-        self.assertEqual(real["speakers"], {"male": list(cast.SPEAKERS["male"]),
-                                            "female": list(cast.SPEAKERS["female"])})
+        self.assertEqual(real["speakers"], {"male": list(cast.SPEAKERS["bn"]["male"]),
+                                            "female": list(cast.SPEAKERS["bn"]["female"])})
         pending = {**real, "status": "audition_pending", "male": None, "female": None,
                    "chosen_by": None, "chosen_at": None, "audition_job_id": None}
         with self.assertRaises(cast.VoicesNotChosen):
             cast.chosen(pending)
         self.assertIsNotNone(v)
+
+    def test_bengali_tables_and_job_identity_unchanged(self):
+        """English voices (spec 2026-11-29 section 7) leave every Bengali table, job_cast and job
+        identity byte for byte as committed before them (values pinned from the code before)."""
+        def h(b):
+            return hashlib.sha256(b).hexdigest()
+        refs = Path(cast.__file__).resolve().parents[2] / "references"
+        self.assertEqual(h((refs / "voices.json").read_bytes()),
+                         "e5cc8787f33199fe3fcae1302ddd322d18fefc94f19721c70c61b51ab2ecb475")
+        self.assertEqual(h((refs / "expressive.json").read_bytes()),
+                         "d6ad38bcd674cb4b94790f35bcf7a6acf0ed956352de81629ff361a90af8bb35")
+        self.assertEqual(cast.voices_path("bn"), cast.VOICES)
+        self.assertEqual(expressive.table_path("bn"), refs / "expressive.json")
+        self.assertEqual(expressive.table_sha256(), expressive.table_sha256(language="bn"))
+        units = self.init_and_plan()
+        plain = self.cast_doc(units)
+        tone = json.loads(json.dumps(plain))
+        for segs in tone["units"].values():
+            for s in segs:
+                if s["role"] == "character":
+                    s["emotion"] = "command" if s["speaker"] == "রাম" else "happy"
+        tone["tone"] = {"pace": "slow", "expressivity": "slightly expressive",
+                        "atmosphere": "hushed and tender", "rationale": "a quiet domestic story"}
+        last = [u["unit_key"] for u in units if u["unit_key"] not in tone["units"]][-1]
+        tone["narration_moods"] = {last: "sad"}
+        real = cast.load_voices(refs / "voices.json")
+        golden = {"plain": ("3d3f55e3031e03b4eaf4a5d00079ea77087a6315e93717f61d7e884796202f92",
+                            "1523df5acdf2f0c99e6962318769d7eb6742ef8d726dbaf8db559196e3351cd8"),
+                  "tone": ("ca80eea2da85fe6626964efc4bd1db3eb45f6cc5196a5f10dfc70c8a9c964c20",
+                           "96a1d0fa14e416385db267465015bf5a1e1634bc50251d69ecfd5fab1d972789")}
+        for name, doc in (("plain", plain), ("tone", tone)):
+            for jc in (cast.job_cast(doc, real, "0" * 64),
+                       cast.job_cast(doc, real, "0" * 64, language="bn")):
+                self.assertEqual(h(json.dumps(jc, sort_keys=True, ensure_ascii=False).encode()),
+                                 golden[name][0], name)
+        self.voices.write_text(json.dumps(real))
+        for name, doc in (("plain", plain), ("tone", tone)):
+            self.write_cast(doc)
+            code, out = self.job("--job-id", f"narration-golden-{name}")
+            self.assertEqual(code, 0, out)
+            raw = zipfile.ZipFile(self.root / "jobs" / f"narration-golden-{name}" / "inputs.zip"
+                                  ).read("job.json")
+            self.assertEqual(h(raw), golden[name][1], name)
+        code, out = run("audition", "--root", self.root, "--rates", self.rates, "--from", TITLE)
+        self.assertEqual(code, 0, out)
+        self.assertIn("Built audition job audition-d8ba7b26:", out)
+        self.assertEqual(h(zipfile.ZipFile(self.root / "jobs" / "audition-d8ba7b26" / "inputs.zip")
+                           .read("job.json")),
+                         "22166ab41066d803b3bc13ab72282fb94c8e611610cb064512e9f49780a0b401")
+        code, out = run("audition", "--root", self.root, "--rates", self.rates, "--style-audition")
+        self.assertEqual(code, 0, out)
+        self.assertIn("Built audition job style-audition-8ade1dfe:", out)
+        self.assertEqual(h(zipfile.ZipFile(self.root / "jobs" / "style-audition-8ade1dfe" /
+                                           "inputs.zip").read("job.json")),
+                         "b7af06eb2b206a0b36efdf7e459fe179230c131db19120f0c368ec3399585641")
 
     def test_choice_rules(self):
         for bad in (chosen_voices(male=("Arnav", "Arnav")), chosen_voices(male=("Arnav", "Riya"))):
@@ -516,7 +571,8 @@ class CastTests(unittest.TestCase):
         self.assertIn("তুমি তো", passages[2]["text"])
         self.assertNotIn("“", passages[0]["text"])
         speakers = {u["voice"] for u in job["units"]}
-        self.assertEqual(speakers, set(cast.SPEAKERS["male"] + cast.SPEAKERS["female"]))
+        self.assertEqual(speakers, set(cast.SPEAKERS["bn"]["male"]
+                                       + cast.SPEAKERS["bn"]["female"]))
         for u in job["units"]:
             self.assertTrue(u["description"].startswith(u["voice"] + " speaks"))
             self.assertTrue(u["unit_key"].startswith(u["voice"].lower() + "-"))
@@ -554,7 +610,7 @@ class CastTests(unittest.TestCase):
         self.assertIn("Tapan (male)", out)
         self.assertIn("SUSPECT_TRUNCATED: female-line", out)
         listen = self.root / "audition" / job_id
-        for name in cast.SPEAKERS["male"] + cast.SPEAKERS["female"]:
+        for name in cast.SPEAKERS["bn"]["male"] + cast.SPEAKERS["bn"]["female"]:
             self.assertEqual(sorted(p.name for p in (listen / name).iterdir()),
                              sorted(f"{p}.wav" for p in cast.AUDITION_PASSAGES))
         info = json.loads((listen / "listening-set.json").read_text())
@@ -582,6 +638,62 @@ class CastTests(unittest.TestCase):
         self.assertIn("narrator Arnav (male, primary); characters রাম Arjun, সীতা Riya; "
                       "2 segmented unit(s) of", out)
         self.assertNotIn("(next film narration)", out)
+
+
+def english_chosen(male=("Thoma", "Raghav"), female=("Mary", "Tisha"), speakers=None) -> dict:
+    v = cast.load_voices(language="en")
+    t = v["description_template"]
+    return {**v, "status": "chosen", "chosen_by": "Claude", "chosen_at": "2026-11-29",
+            "audition_job_id": "audition-test", **({"speakers": speakers} if speakers else {}),
+            "male": [{"speaker": n, "description": t.format(speaker=n)} for n in male],
+            "female": [{"speaker": n, "description": t.format(speaker=n)} for n in female]}
+
+
+class EnglishVoicesTests(unittest.TestCase):
+    """references/voices-en.json (spec 2026-11-29 section 7): the English Indic Parler speakers."""
+
+    def test_english_voices_load_and_validate(self):
+        self.assertEqual(cast.LANGUAGES, ("bn", "en"))
+        self.assertEqual(cast.voices_path("en"), cast.VOICES_EN)
+        self.assertEqual(cast.VOICES_EN.name, "voices-en.json")
+        self.assertEqual(cast.SPEAKERS["en"], {"male": ("Thoma", "Raghav", "Kabir"),
+                                               "female": ("Mary", "Tisha", "Priya")})
+        real = cast.load_voices(language="en")
+        bn = json.loads(cast.VOICES.read_text(encoding="utf-8"))
+        self.assertEqual(set(real), set(bn) | {"measured_wpm"})
+        self.assertEqual((real["language"], real["status"], real["measured_wpm"]),
+                         ("en", "placeholder", None))
+        self.assertEqual((real["schema"], real["model"]), (bn["schema"], bn["model"]))
+        self.assertEqual(real["speakers"], {g: list(cast.SPEAKERS["en"][g]) for g in cast.GENDERS})
+        roster = json.loads(ROSTER.read_text())["profiles"]["en_tisha"]["presets"]["story"]
+        self.assertEqual(real["description_template"].format(speaker="Tisha"), roster["description"])
+        with self.assertRaises(cast.VoicesNotChosen):
+            cast.chosen(real)
+        # a chosen fixture resolves: [primary, secondary] per gender
+        pairs = cast.chosen(english_chosen())
+        self.assertEqual([v["speaker"] for v in pairs["male"]], ["Thoma", "Raghav"])
+        self.assertEqual([v["speaker"] for v in pairs["female"]], ["Mary", "Tisha"])
+        who = cast.resolve({"narrator": {"gender": "female"}, "characters": {
+            "Lion (1)": {"gender": "male"}, "Mouse (1)": {"gender": "female"}}}, english_chosen())
+        self.assertEqual((who["narrator"]["speaker"], who["characters"]["Lion (1)"]["speaker"],
+                          who["characters"]["Mouse (1)"]["speaker"]), ("Mary", "Thoma", "Tisha"))
+        # a Bengali speaker in the English file is refused, as a choice and in the speaker list
+        with self.assertRaises(ValueError):
+            cast.chosen(english_chosen(male=("Arjun", "Raghav")))
+        with tempfile.TemporaryDirectory() as d:
+            bad = Path(d) / "voices-en.json"
+            bad.write_text(json.dumps(english_chosen(speakers={
+                "male": ["Arjun", "Raghav", "Kabir"], "female": ["Mary", "Tisha", "Priya"]})))
+            with self.assertRaises(ValueError):
+                cast.load_voices(bad, language="en")
+            with self.assertRaises(ValueError):  # the Bengali file is not an English one
+                cast.load_voices(cast.VOICES, language="en")
+            with self.assertRaises(ValueError):
+                cast.load_voices(cast.VOICES_EN)  # the default is Bengali, as before
+        with self.assertRaises(ValueError):
+            cast.voices_path("hi")
+        with self.assertRaises(ValueError):
+            cast.load_voices(language="hi")
 
 
 if __name__ == "__main__":

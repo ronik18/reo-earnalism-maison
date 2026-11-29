@@ -1,14 +1,13 @@
 """Razorpay server adapter. No SDK retry of ambiguous financial mutations."""
 import base64
 import hashlib
-import http.client
+import http.client  # noqa: F401 - tests patch billing.razorpay.http.client.HTTPSConnection (the shared module object)
 import json
 import re
-import ssl
-import time
 from urllib.parse import urlencode
 from django.conf import settings
 from core.api import DomainError
+from . import provider_http
 
 
 def enabled():return bool(getattr(settings,'RAZORPAY_ENABLED',False))
@@ -33,35 +32,9 @@ def provider_id(value,prefix):
 class RazorpayClient:
     def __init__(self):self.mode,self.key_id,self.secret=configuration()
     def request(self,method,path,payload=None):
-        if method not in {'GET','POST','PUT','DELETE'} or not path.startswith('/') or '\n' in path or '\r' in path:
-            raise DomainError('invalid_provider_request','Invalid provider operation.',422)
-        raw=json.dumps(payload,separators=(',',':')).encode() if payload is not None else None
+        if not isinstance(path,str) or not path.startswith('/'):raise DomainError('invalid_provider_request','Invalid provider operation.',422)
         headers={'Authorization':'Basic '+base64.b64encode((self.key_id+':'+self.secret).encode()).decode(),'Accept':'application/json','Content-Type':'application/json'}
-        deadline=time.monotonic()+8;connection=http.client.HTTPSConnection('api.razorpay.com',timeout=3,context=ssl.create_default_context())
-        try:
-            connection.request(method,'/v1'+path,body=raw,headers=headers)
-            if connection.sock:connection.sock.settimeout(max(.1,deadline-time.monotonic()))
-            response=connection.getresponse();parts=[];size=0
-            while True:
-                remaining=deadline-time.monotonic()
-                if remaining<=0:raise TimeoutError()
-                if connection.sock:connection.sock.settimeout(remaining)
-                block=response.read(65536)
-                if not block:break
-                size+=len(block)
-                if size>1048576:raise ValueError('provider response too large')
-                parts.append(block)
-            if not 200<=response.status<300:
-                error=DomainError('provider_request_failed','Merchant request was not accepted; reconcile before retrying mutations.',503 if response.status>=500 or response.status==429 else 422)
-                error.provider_http_status=response.status
-                raise error
-            data=json.loads(b''.join(parts))
-            if not isinstance(data,dict):raise ValueError('not an object')
-            return data
-        except DomainError:raise
-        except (OSError,TimeoutError,http.client.HTTPException,ValueError) as exc:
-            raise DomainError('provider_outcome_unknown','Merchant outcome is unknown; reconciliation is pending.',503) from exc
-        finally:connection.close()
+        return provider_http.request_json('api.razorpay.com',method,'/v1'+path,payload,headers)
     def create_order(self,order):
         return self.request('POST','/orders',{'amount':order.total_minor,'currency':order.currency,'receipt':str(order.id),
             'partial_payment':False,'notes':{'maison_order_id':str(order.id),'merchant_config':order.offer_snapshot['merchant_config']}})

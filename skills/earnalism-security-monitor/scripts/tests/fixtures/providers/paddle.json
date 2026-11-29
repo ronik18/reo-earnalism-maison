@@ -1,0 +1,62 @@
+{
+  "_note": "Synthetic fixture in the provider's response shape; ids are fake except the public service/project ids. endpoint_secret_key is a placeholder; the check never keeps it.",
+  "sandbox-api.paddle.com /notification-settings": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "id": "ntfset_fake000000000000000000001",
+          "description": "Maison",
+          "type": "url",
+          "destination": "https://theearnalism.com/api/v1/webhooks/paddle",
+          "active": true,
+          "api_version": 1,
+          "include_sensitive_fields": false,
+          "traffic_source": "all",
+          "endpoint_secret_key": "FIXTURE-PLACEHOLDER-NOT-A-SECRET",
+          "subscribed_events": [
+            {
+              "name": "adjustment.created"
+            },
+            {
+              "name": "adjustment.updated"
+            },
+            {
+              "name": "subscription.activated"
+            },
+            {
+              "name": "subscription.canceled"
+            },
+            {
+              "name": "subscription.created"
+            },
+            {
+              "name": "subscription.past_due"
+            },
+            {
+              "name": "subscription.paused"
+            },
+            {
+              "name": "subscription.resumed"
+            },
+            {
+              "name": "subscription.updated"
+            },
+            {
+              "name": "transaction.completed"
+            },
+            {
+              "name": "transaction.paid"
+            },
+            {
+              "name": "transaction.payment_failed"
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "request_id": "fake"
+      }
+    }
+  }
+}

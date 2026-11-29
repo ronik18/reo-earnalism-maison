@@ -45,7 +45,7 @@ class InstitutionInvoiceTests(TestCase):
         invoice=self.issue()
         offer=Offer.objects.create(code='inst-alloc',name='Original test-only offer',currency='INR',price_minor=invoice.amount_minor,duration_seconds=86400,formats=['reader'],terms_version='synthetic',test_only=True)
         order=Order.objects.create(user=self.plain,offer=offer,total_minor=invoice.amount_minor,currency='INR',offer_snapshot={},operation_id=uuid.uuid4(),request_sha256='0'*64,expires_at=timezone.now()+timedelta(hours=1))
-        payment=Payment.objects.create(order=order,provider='local_test',provider_payment_id='inst-alloc-payment',amount_minor=invoice.amount_minor,currency='INR',status='captured',captured_at=timezone.now(),verification_source='local_test',evidence_sha256='2'*64)
+        payment=Payment.objects.create(order=order,provider='local_test',provider_payment_id='inst-alloc-payment',amount_minor=invoice.amount_minor,currency='INR',status='captured',captured_at=timezone.now(),verification_source='synthetic_test',evidence_sha256='2'*64)
         with self.assertRaises(IntegrityError),transaction.atomic():
             PaymentAllocation.objects.create(payment=payment,invoice=invoice,amount_minor=100)
         self.assertFalse(PaymentAllocation.objects.exists())

@@ -37,7 +37,7 @@ def _digest(value):return hmac.new(_key().encode(),value.encode(),hashlib.sha256
 def safe_return_path(path):
     from urllib.parse import unquote
     value=unquote(str(path or '/'))
-    if not value.startswith('/') or value.startswith('//') or '\\' in value or any(ord(x)<32 for x in value) or len(value)>1024:
+    if not value.startswith('/') or value.startswith('//') or '\\' in value or any(ord(x)<32 or 0xD800<=ord(x)<=0xDFFF for x in value) or len(value)>1024:
         raise DomainError('invalid_return_path','Use a local content destination.',422)
     if value.startswith('/api/') or value.startswith('/auth/'):
         raise DomainError('invalid_return_path','Choose a content destination.',422)
@@ -100,7 +100,7 @@ def _create_action(user,purpose,return_path='/',locale='en'):
 def register_member(email,password,display_name='',locale='en',return_path='/',*,password_consent=None,_return_created_user=False,account_capacity=None,account_notice_version=None,account_terms_consent=None,_guardian_account=False,territory=None):
     from .enrollment import adult_declaration,record_adult
     declaration=None if _guardian_account else adult_declaration({'account_capacity':account_capacity,'account_notice_version':account_notice_version,'account_terms_consent':account_terms_consent},territory)
-    email=_email(email);_password(password);check_rate('registration',email,3,3600)
+    email=_email(email);_password(password);safe_return_path(return_path);check_rate('registration',email,3,3600)
     if locale not in ('en','bn') or not isinstance(display_name,str) or len(display_name)>100:
         raise DomainError('validation_error','Invalid profile fields.',422)
     with transaction.atomic():
@@ -131,7 +131,7 @@ def register_member(email,password,display_name='',locale='en',return_path='/',*
 
 def request_email_verification(email,return_path='/',locale='en'):
     if locale not in ('en','bn'):raise DomainError('validation_error','Invalid locale.',422)
-    email=_email(email);check_rate('verify_email',email,3,900)
+    email=_email(email);safe_return_path(return_path);check_rate('verify_email',email,3,900)
     with transaction.atomic():
         user=User.objects.select_for_update().filter(email=email,is_active=True,is_verified=False).first()
         if user:_create_action(user,'verify_email',return_path,locale)
@@ -140,7 +140,7 @@ def request_email_verification(email,return_path='/',locale='en'):
 
 def request_password_reset(email,return_path='/',locale='en'):
     if locale not in ('en','bn'):raise DomainError('validation_error','Invalid locale.',422)
-    email=_email(email);check_rate('password_reset',email,3,900)
+    email=_email(email);safe_return_path(return_path);check_rate('password_reset',email,3,900)
     with transaction.atomic():
         user=User.objects.select_for_update().filter(email=email,is_active=True).first()
         if user:_create_action(user,'password_reset',return_path,locale)
@@ -150,7 +150,7 @@ def request_password_reset(email,return_path='/',locale='en'):
 def request_magic_signin(email,return_path='/',locale='en'):
     if not getattr(settings,'FEATURES',{}).get('email_link',False):raise DomainError('feature_disabled','Email sign-in is not enabled.',409)
     if locale not in ('en','bn'):raise DomainError('validation_error','Invalid locale.',422)
-    email=_email(email);return_path=safe_return_path(return_path);check_rate('magic_signin',email,3,900)
+    email=_email(email);return_path=safe_return_path(return_path);safe_return_path(return_path);check_rate('magic_signin',email,3,900)
     with transaction.atomic():
         user=User.objects.select_for_update().filter(email=email,is_active=True).first()
         if user:_create_action(user,'magic_signin',return_path,locale)
@@ -169,6 +169,7 @@ def confirm_magic_signin(request,token):
         ensure_email_address(user,verified=True)
         action.consumed_at=timezone.now();action.save(update_fields=['consumed_at'])
         login(request,user,backend='django.contrib.auth.backends.ModelBackend')
+        clear_password_failures(user.email);remember_known_client(request,User.objects.get(pk=user.pk))
         audit(user,'account.magic_signin',user)
     return action.return_path
 
@@ -194,7 +195,7 @@ def confirm_email_verification(token,request=None):
         confirm_direct_account_verification(user)
         from .email_identity import ensure_email_address
         ensure_email_address(user,verified=True)
-        action.consumed_at=timezone.now();action.save(update_fields=['consumed_at']);audit(user,'account.email_verified',user)
+        action.consumed_at=timezone.now();action.save(update_fields=['consumed_at']);clear_password_failures(user.email);audit(user,'account.email_verified',user)
         if request is not None:
             device=getattr(request,'device',None)
             request.session.cycle_key();rotate_token(request)
@@ -204,7 +205,7 @@ def confirm_email_verification(token,request=None):
     return user
 
 
-def confirm_password_reset(token,new_password,*,password_consent=None):
+def confirm_password_reset(token,new_password,*,password_consent=None,request=None):
     _password(new_password)
     with transaction.atomic():
         action=consume_action(token,'password_reset');user=User.objects.select_for_update().get(pk=action.user_id)
@@ -214,8 +215,11 @@ def confirm_password_reset(token,new_password,*,password_consent=None):
         EmailActionToken.objects.filter(user=user,consumed_at__isnull=True).update(consumed_at=now)
         from reader.models import DownloadLicense
         DownloadLicense.objects.filter(user=user,revoked_at=None).update(revoked_at=now)
-        audit(user,'account.password_reset',user)
+        clear_password_failures(user.email);audit(user,'account.password_reset',user)
         record_password_purpose_consent(user,'password_reset',password_consent)
+    # The epoch bump above invalidates every known-client cookie; only the browser
+    # that proved the mailbox and chose the new password gets one back (PR 84 I1).
+    remember_known_client(request,user)
 
 
 @transaction.atomic
@@ -240,14 +244,85 @@ def bind_device(request,user):
     return device
 
 
+# Account-wide password-guess protection (owner decision 29 Nov 2026, security
+# findings F1/F2). Only failed attempts count. Past the threshold, password checks
+# from clients that have never signed in to this account are refused; a client
+# holding this account's signed known-client cookie is never locked out, and a
+# completed mailbox proof (reset, verification, email link) clears the counter.
+# Per email+IP and per IP limits still apply to every client (core/rate_limits.py).
+KNOWN_CLIENT_COOKIE='maison_known_client'
+KNOWN_CLIENT_MAX_AGE=31536000
+ACCOUNT_FAILURE_LIMIT=10
+ACCOUNT_FAILURE_WINDOW=900
+INVALID_CREDENTIALS_DETAIL=("We couldn't sign you in. Check your email and password. If you've just created your account, "
+    "open the verification link we emailed you, or request a new verification link.")
+
+
+def _known_client_signer():return signing.Signer(key=_key(),salt='maison.known-client.v1')
+
+
+def _known_client_digest(email,epoch):return _digest(f'known-client:{email}:{epoch}')
+
+
+def known_client_value(email,epoch):return _known_client_signer().sign(_known_client_digest(email,epoch))
+
+
+def _is_known_client(request,email):
+    """A browser that signed in to this account since its last password reset or
+    session revocation (session_epoch is part of the signed value)."""
+    value=getattr(request,'COOKIES',{}).get(KNOWN_CLIENT_COOKIE,'') if request is not None else ''
+    if not value:return False
+    try:signed=_known_client_signer().unsign(value)
+    except (signing.BadSignature,TypeError,ValueError):return False
+    epoch=User.objects.filter(email=email).values_list('session_epoch',flat=True).first()
+    return epoch is not None and hmac.compare_digest(signed,_known_client_digest(email,epoch))
+
+
+def reserve_password_attempt(request,email):
+    """Atomically count this attempt against the account before the password is
+    checked, so parallel requests cannot pass the cap together. Unrecognised
+    clients past the cap are refused with the same 429 for every account state.
+    A successful sign-in gives the slot back (release_password_attempt), so the
+    counter holds failures only."""
+    stamp=int(time.time())//ACCOUNT_FAILURE_WINDOW;now=timezone.now()
+    with transaction.atomic():
+        row,_=RateLimitBucket.objects.get_or_create(key_hash=_digest(email),purpose='login_failures',window=stamp,
+            defaults={'expires_at':now+timedelta(seconds=ACCOUNT_FAILURE_WINDOW*2)})
+        RateLimitBucket.objects.filter(pk=row.pk).update(count=F('count')+1)
+        row.refresh_from_db()
+        if row.count>ACCOUNT_FAILURE_LIMIT and not _is_known_client(request,email):
+            RateLimitBucket.objects.filter(pk=row.pk).update(count=F('count')-1)
+            error=DomainError('rate_limited','Please wait before trying again.',429)
+            error.rate_limit={'limit':ACCOUNT_FAILURE_LIMIT,'remaining':0,'reset':max(1,int((stamp+1)*ACCOUNT_FAILURE_WINDOW-time.time()+0.999))}
+            raise error
+    return stamp
+
+
+def release_password_attempt(email,stamp):
+    RateLimitBucket.objects.filter(key_hash=_digest(email),purpose='login_failures',window=stamp,count__gt=0).update(count=F('count')-1)
+
+
+def clear_password_failures(email):RateLimitBucket.objects.filter(key_hash=_digest(email),purpose='login_failures').delete()
+
+
+def remember_known_client(request,user):
+    if request is not None:request._maison_known_client=known_client_value(user.email,user.session_epoch)
+
+
 def login_member(request,email,password,*,password_consent=None):
-    email=_email(email);check_rate('login',email,5,900)
+    email=_email(email);stamp=reserve_password_attempt(request,email)
     user=authenticate(request,email=email,password=password)
-    if user is None:raise DomainError('invalid_credentials','Email or password is incorrect.',403)
-    if not user.is_verified:raise DomainError('email_verification_required','Verify your email before signing in.',403)
+    # One answer for every failed sign-in, including valid credentials on an
+    # unverified account (owner decision, LOGIN-RESPONSE-DECISION.md): a
+    # distinct answer would reveal whether an email has an account. Both
+    # failures keep their reserved slot, so the counter is no oracle either.
+    if user is None or not user.is_verified:
+        raise DomainError('invalid_credentials',INVALID_CREDENTIALS_DETAIL,403)
+    release_password_attempt(email,stamp)
     with transaction.atomic():
         login(request,user)
         record_password_purpose_consent(user,'sign_in',password_consent)
+    remember_known_client(request,User.objects.get(pk=user.pk))
     return user
 
 

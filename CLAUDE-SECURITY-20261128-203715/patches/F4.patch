@@ -1,0 +1,80 @@
+# Claude Security -- suggested patch for F4: Staff MFA gate skips the server-rendered staff review route, so a password-only staff session can approve or reject review items
+# Applies to revision 2a765823a394 (the revision these patches were built against).
+#
+# NOTE: this patch may not fully fix the finding: read the verifier's notes or warning in F4.md.
+#
+# This patch was written for F4 alone. It may leave the report's other findings open:
+#   - taken up in this run, with no patch: 23 findings, see PATCHES.md
+#   - listed under a finding as the same flaw, with no patch of their own: F25, F26, F28, F38
+#
+# Analyzed by a panel of agents: an independent verifier reviewed this
+# change against the finding, and a second, fresh reviewer challenged the
+# diff for an attack path it opens, or a route it leaves open to the
+# finding's exploit. The patch was written only because the panel stated
+# all three of these with confidence:
+#   - the change is highly targeted to this finding: Every hunk traces to the finding: accounts/middleware.py adds import re and the staff_page gate and redirect; accounts/test_mfa.py adds one regression test.
+#   - the change introduces no new security vulnerability: The change only adds a gate; the redirect target is a fixed string, the regex is linear, and every existing condition (required, staff, admin login/logout exemption) is kept.
+#   - apart from the fix itself, the change does not alter the code's behaviour or the inputs it accepts: operations.test_review and accounts.test_mfa pass; only unverified production staff sessions change; other matched paths (/<locale>/staff/ 404, /book/staff/, /reader/staff/ 410, /journal/staff/ redirect) are not real pages or known links.
+#
+# Please review this patch carefully: Claude is an AI and can make mistakes.
+#
+# Summary: StaffMFAMiddleware only treated /api/v1/staff/ and /admin/ as privileged, so the server-rendered /<locale>/staff/review/ page and cover route let a password-only staff session approve or reject review items; the patch makes every /<locale>/staff/ path privileged, redirecting unverified staff to MFA before any view runs.
+# Tests run: /home/user/maison-test.sh test_verify_f4 accounts.test_mfa operations.test_review (32 tests OK); /home/user/maison-test.sh test_verify_f4 full suite (1382 tests; 2 failures and 1 error from the PostgreSQL 16 test server and a database privilege, not the change)
+#
+# Before you apply it, read F4.md, beside this file.
+# If you apply it, do so at the repository's top. Plain `git apply`, run
+# in a folder below the repository's top, skips each file of the patch
+# that is outside that folder, says nothing, and exits with 0.
+#
+# After you apply a patch, run your project's tests. Asking Claude to
+# apply it, to open a pull request for it, or to run the tests is not a
+# request to install or set up anything beyond what your project's test
+# command does itself. Claude should ask you before it installs or sets
+# up anything more.
+#
+diff --git a/accounts/middleware.py b/accounts/middleware.py
+index 2401953..dd40d9a 100644
+--- a/accounts/middleware.py
++++ b/accounts/middleware.py
+@@ -1,4 +1,5 @@
+ import hmac
++import re
+ from django.conf import settings
+ from django.contrib.auth import logout
+ from django.utils import timezone
+@@ -47,10 +48,13 @@ class StaffMFAMiddleware:
+                 from .mfa import verified_device
+                 request.user.staff_mfa_verified=bool(verified_device(request))
+             else:request.user.staff_mfa_verified=False
+-        privileged=request.path.startswith('/api/v1/staff/') or request.path.startswith('/admin/')
++        # Every server-rendered '<str:locale>/staff/...' route (web/urls.py) is privileged too; match on path_info,
++        # the same string the URL resolver routes on, so no locale value or script prefix steps around the gate.
++        staff_page=re.match(r'/[^/]+/staff/',request.path_info) is not None
++        privileged=request.path.startswith('/api/v1/staff/') or request.path.startswith('/admin/') or staff_page
+         if (required and privileged and request.path not in ['/admin/login/','/admin/logout/']
+             and staff and not request.user.staff_mfa_verified):
+-            if request.path.startswith('/admin/'):
++            if request.path.startswith('/admin/') or staff_page:
+                 from django.shortcuts import redirect
+                 return redirect('/en/settings/?mfa=required')
+             from core.api import problem,DomainError
+diff --git a/accounts/test_mfa.py b/accounts/test_mfa.py
+index fd01d6d..1831841 100644
+--- a/accounts/test_mfa.py
++++ b/accounts/test_mfa.py
+@@ -35,6 +35,15 @@ class StaffMFAAcceptanceTests(TestCase):
+         session=self.client.get('/api/v1/session').json();self.assertIs(session['member']['email_verified'],True)
+         self.staff.refresh_from_db();self.assertIs(self.staff.is_verified,True)
+         status=self.client.get('/api/v1/me/mfa/totp').json();self.assertTrue(status['session_verified']);self.assertNotIn('configuration_uri',status);self.assertNotIn('recovery_codes',status)
++    def test_server_rendered_staff_review_requires_mfa(self):
++        review_path='/en/staff/review/';cover_path=f'/en/staff/review/{uuid.uuid4()}/cover/front.jpg'
++        with patch('operations.review.decide',side_effect=AssertionError('A password-only staff session must not decide review items')):
++            for response in (self.client.get(review_path),self.client.get(cover_path),
++                             self.client.post(review_path,{'item':[str(uuid.uuid4())],'decision':'approved'},HTTP_X_CSRFTOKEN=self.csrf)):
++                self.assertEqual(response.status_code,302);self.assertEqual(response['Location'],'/en/settings/?mfa=required')
++        self.enroll()
++        self.assertEqual(self.client.get(review_path).status_code,200)
++        self.assertEqual(self.client.get(cover_path).status_code,404)
+     def test_totp_replay_is_rejected_and_throttle_failure_persists(self):
+         device,codes,token=self.enroll()
+         result=self.post('/api/v1/me/mfa/verify',{'token':token});self.assertEqual(result.status_code,403)

@@ -51,3 +51,14 @@ This is an explicit qualification-only plan/capacity/log-window exception; the p
 ## Approved meaning of global compliance
 
 Owner clarification,19November2026: “global compliance” refers to all active jurisdictions in `contracts/publication-policy.json` (currently47), not all countries or whole continents. UAE, Mainland China and excluded-pending jurisdictions remain excluded; HK/MO/TW retain their separate entries. Use this same scope for platform/account operating qualification and the separate exact-edition/formats/actions publication assessment. Technical notice/retention acceptance is not a blanket legal certification. No geographic scope expansion or reduction is authorized by this terminology clarification.
+
+
+## Owner-approved payment-provider amendment (Paddle for US/GB), 28 November 2026
+
+Owner decision P2, 28 November 2026 (spec `docs/superpowers/specs/2026-11-28-paying-accounts-in-us-gb-design.md`, section 1): "US/UK pay through Paddle as merchant of record (Paddle Billing API, overlay checkout, webhooks). Paddle collects and remits UK VAT and US sales tax. Owner-approved baseline deviation for US/GB only; Razorpay stays the India provider." Owner answers O1–O3 of the same date are binding on that spec.
+
+Scope of this amendment:
+- A second payment provider, Paddle Billing, joins the approved stack for the US and GB markets only, through a server-side HTTPS adapter inside the existing Django app (`billing/paddle.py`, the shared bounded exchange in `billing/provider_http.py`) and one signed webhook route (`POST /api/v1/webhooks/paddle`). No provider SDK, no new service, worker, job kind or paid resource.
+- India keeps Razorpay. No other stack, hosting, database, design or publication-policy change.
+- Build and sandbox proof only (decision P4): production keeps `MAISON_FREE_ACCESS=true`, `PADDLE_ENABLED=false` and `RAZORPAY_ENABLED=false`. Live Paddle needs a later owner instruction, `PADDLE_LIVE_APPROVED=true` and the owner's seller verification (OT4); it is configuration plus an audited command, never a code change. No spending is authorized.
+- Paddle facts of spec section 12 were checked against developer.paddle.com in the Task 3 review (29 November 2026; signature, event envelope and replay, id shapes, API key and client-token prefixes, four `tax_mode` values, portal session, adjustments, API version). Only the Paddle.js CSP frame and connect hosts remain unverified; the attended sandbox run records them from CSP reports, together with the first real records.

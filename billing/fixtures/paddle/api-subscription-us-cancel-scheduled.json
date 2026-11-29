@@ -1,0 +1,43 @@
+{
+  "data": {
+    "address_id": "add_01fixtureusaddress00000000",
+    "billing_cycle": {
+      "frequency": 1,
+      "interval": "month"
+    },
+    "canceled_at": null,
+    "collection_mode": "automatic",
+    "created_at": "2026-12-01T00:01:00Z",
+    "currency_code": "USD",
+    "current_billing_period": {
+      "ends_at": "2027-01-01T00:00:00Z",
+      "starts_at": "2026-12-01T00:00:00Z"
+    },
+    "custom_data": {
+      "maison_order_id": "00000000-0000-4000-8000-00000000f001",
+      "maison_user": "00000000-0000-4000-8000-00000000f002"
+    },
+    "customer_id": "ctm_01fixturemember00000000000",
+    "id": "sub_01fixtureusmonth0000000000",
+    "items": [
+      {
+        "price": {
+          "id": "pri_01fixtureusmonth0000000000"
+        },
+        "quantity": 1,
+        "status": "active"
+      }
+    ],
+    "next_billed_at": "2027-01-01T00:00:00Z",
+    "scheduled_change": {
+      "action": "cancel",
+      "effective_at": "2027-01-01T00:00:00Z",
+      "resume_at": null
+    },
+    "status": "active",
+    "updated_at": "2026-12-10T00:00:00Z"
+  },
+  "meta": {
+    "request_id": "fixture"
+  }
+}
