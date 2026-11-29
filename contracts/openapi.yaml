@@ -369,7 +369,7 @@
             "csrfToken": []
           }
         ],
-        "description": "Rotate session and CSRF. Generic credential error; known unverified valid credentials receive403 email_verification_required. Never log password; no bearer JWT.",
+        "description": "Rotate session and CSRF. Generic credential error for every failed sign-in, including valid credentials on an unverified account (owner decision 2026-11-29: no distinct unverified answer). Never log password; no bearer JWT.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {

@@ -1,4 +1,5 @@
 import hmac
+import re
 from django.conf import settings
 from django.contrib.auth import logout
 from django.utils import timezone
@@ -33,6 +34,11 @@ class DeviceSessionMiddleware:
         if hasattr(request,'_maison_device_cookie'):
             response.set_cookie(cookie_name,request._maison_device_cookie,secure=settings.SESSION_COOKIE_SECURE,httponly=True,samesite='Lax',path='/',max_age=28800 if request.user.is_staff else 1209600)
         if getattr(request,'_maison_clear_device_cookie',False):response.delete_cookie(cookie_name,path='/',samesite='Lax')
+        if hasattr(request,'_maison_known_client'):
+            # Lets this browser keep signing in to its own account while strangers'
+            # failed guesses have throttled that account (accounts.services).
+            from .services import KNOWN_CLIENT_COOKIE,KNOWN_CLIENT_MAX_AGE
+            response.set_cookie(KNOWN_CLIENT_COOKIE,request._maison_known_client,secure=settings.SESSION_COOKIE_SECURE,httponly=True,samesite='Lax',path='/',max_age=KNOWN_CLIENT_MAX_AGE)
         return response
 
 
@@ -47,10 +53,13 @@ class StaffMFAMiddleware:
                 from .mfa import verified_device
                 request.user.staff_mfa_verified=bool(verified_device(request))
             else:request.user.staff_mfa_verified=False
-        privileged=request.path.startswith('/api/v1/staff/') or request.path.startswith('/admin/')
+        # Every server-rendered '<str:locale>/staff/...' route (web/urls.py) is privileged too; match on path_info,
+        # the same string the URL resolver routes on, so no locale value or script prefix steps around the gate.
+        staff_page=re.match(r'/[^/]+/staff/',request.path_info) is not None
+        privileged=request.path.startswith('/api/v1/staff/') or request.path.startswith('/admin/') or staff_page
         if (required and privileged and request.path not in ['/admin/login/','/admin/logout/']
             and staff and not request.user.staff_mfa_verified):
-            if request.path.startswith('/admin/'):
+            if request.path.startswith('/admin/') or staff_page:
                 from django.shortcuts import redirect
                 return redirect('/en/settings/?mfa=required')
             from core.api import problem,DomainError
