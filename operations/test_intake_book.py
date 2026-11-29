@@ -3,6 +3,7 @@
 29 and 57; the last test reads the committed fixture operations/fixtures/wikisource/kathamala-1877-api-pages.json.
 """
 import datetime
+import hashlib
 import json
 import tempfile
 from io import StringIO
@@ -24,6 +25,8 @@ FIXTURE = ROOT / 'operations/fixtures/wikisource/kathamala-1877-api-pages.json'
 DIGITS = str.maketrans('0123456789', '০১২৩৪৫৬৭৮৯')
 SOURCE_REF = ('https://bn.wikisource.org/w/index.php?title=নির্ঘণ্ট:কথামালা_-_ঈশ্বরচন্দ্র_বিদ্যাসাগর_(১৮৭৭).pdf'
               '&oldid=1900460')
+# The committed Volume 1 packet (library/intake/kathamala-1/source.json, Task 8): --select 1-68 --hold-ineligible.
+KATHAMALA_1_SHA256 = '95c253d99d62a7e0207566dec6f38e922c939c65d76e9914ea4c632ae517746b'
 ORNAMENT = '{{C|→♦← }}'
 ENDING = '\n{{dhr}}\n{{rule|3em}}\n{{dhr|3em}}\n<section end="A" />\n'
 
@@ -325,6 +328,12 @@ class KathamalaProfileTests(SimpleTestCase):
         self.assertEqual(whole['clearance']['books']['kathamala-1']['units'][-1],
                          {'key': 'fable-045', 'number': 45, 'title': '৪৫. পীড়িত সিংহ', 'scan_pages': ['৬১', '৬২', '৬৩']})
         self.assertEqual(len(whole['held']['units']), 46)
+        made = source_bytes(whole['source'])
+        self.assertEqual(hashlib.sha256(made).hexdigest(), KATHAMALA_1_SHA256)
+        self.assertEqual(made, (ROOT / 'library/intake/kathamala-1/source.json').read_bytes())
+        held_file = json.loads((ROOT / 'library/intake/kathamala-1/held_units.json').read_text(encoding='utf-8'))
+        self.assertEqual({key: held_file[key] for key in ('schema', 'slug', 'rule', 'units')},
+                         {key: whole['held'][key] for key in ('schema', 'slug', 'rule', 'units')})
         volume_1 = list(range(1, 17)) + list(range(40, 46))
         units, held = pages_to_units(pages, book, select=set(volume_1), hold_ineligible=False)
         self.assertEqual(([u['key'] for u in units], held), ([f'fable-{n:03d}' for n in volume_1], []))
