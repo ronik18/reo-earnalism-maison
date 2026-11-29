@@ -27,8 +27,15 @@ SOURCE_NOTE = "modal.com/pricing per third-party summaries Nov 2026; confirm on 
 MODAL_RATES = {"L4": {"usd_per_hour": 0.80, "source": SOURCE_NOTE},
                "A100-40GB": {"usd_per_hour": 2.10, "source": SOURCE_NOTE},
                "A100-80GB": {"usd_per_hour": 2.50, "source": SOURCE_NOTE},
-               "cpu_core": {"usd_per_hour": 0.047, "source": SOURCE_NOTE}}
+               "cpu_core": {"usd_per_hour": 0.047, "source": SOURCE_NOTE},
+               "memory_gib_hour": {"usd_per_hour": 0.012, "source": "ESTIMATE (conservative) test"},
+               "start_overhead": {"seconds": 600, "source": "ESTIMATE (conservative) test"}}
 RATES_M = {**RATES, "modal_usd_per_hour": MODAL_RATES}
+
+
+def est(secs, gpu=0.80):
+    """The recorded Modal estimate: (container clock + start overhead) x (GPU + 4 cores + 48 GiB) x 1.25."""
+    return (secs + 600) / 3600 * (gpu + 4 * 0.047 + 48 * 0.012) * 1.25
 URL = "https://example-ws--earnalism-av-api.modal.run"
 
 
@@ -55,7 +62,7 @@ class FakeModal:
 
     def __init__(self):
         self.calls, self.submit_code, self.states, self.tar = [], 202, [], b""
-        self.down = False
+        self.down, self.submit_error, self.read_fails = False, {"error": "refused"}, False
 
     def __call__(self, req, timeout=None):
         headers = {k.lower(): v for k, v in req.header_items()}
@@ -67,11 +74,16 @@ class FakeModal:
         if req.get_method() == "POST" and re.fullmatch(r"/jobs/[a-z0-9-]+", path):
             if self.submit_code >= 400:
                 raise urllib.error.HTTPError(req.full_url, self.submit_code, "refused", {},
-                                             io.BytesIO(b'{"error": "refused"}'))
-            return Resp(self.submit_code, json.dumps({"job_id": path.rsplit("/", 1)[1], "state": "queued",
+                                             io.BytesIO(json.dumps(self.submit_error).encode()))
+            resp = Resp(self.submit_code, json.dumps({"job_id": path.rsplit("/", 1)[1], "state": "queued",
                                                       "call_id": "fc-123"}).encode())
+            if self.read_fails:
+                resp.read = lambda n=-1: (_ for _ in ()).throw(TimeoutError("The read operation timed out"))
+            return resp
         if req.get_method() == "GET" and re.fullmatch(r"/jobs/[a-z0-9-]+", path):
             state = self.states.pop(0) if len(self.states) > 1 else self.states[0]
+            if "__http__" in state:
+                raise urllib.error.HTTPError(req.full_url, state["__http__"], "x", {}, io.BytesIO(b"{}"))
             return Resp(200, json.dumps(state).encode())
         if req.get_method() == "GET" and path.endswith("/outputs"):
             return Resp(200, self.tar, "application/x-tar")
@@ -86,12 +98,20 @@ class ModalRatesAndForecastTests(unittest.TestCase):
     def test_production_rates_carry_the_modal_table(self):
         rates = json.loads((REPO / "production" / "audiovisual" / "rates.json").read_text(encoding="utf-8"))
         table = rates["modal_usd_per_hour"]
-        self.assertEqual({k: v["usd_per_hour"] for k, v in table.items()},
+        self.assertEqual({k: v["usd_per_hour"] for k, v in table.items() if k in ("L4", "A100-40GB", "A100-80GB",
+                                                                                     "cpu_core")},
                          {"L4": 0.80, "A100-40GB": 2.10, "A100-80GB": 2.50, "cpu_core": 0.047})
-        for v in table.values():
-            self.assertEqual(v["source"], SOURCE_NOTE)
-        self.assertEqual(modal_route.usd_rates(rates), {"L4": 0.80, "A100-40GB": 2.10, "A100-80GB": 2.50,
-                                                         "cpu_core": 0.047})
+        for k in ("L4", "A100-40GB", "A100-80GB", "cpu_core"):
+            self.assertEqual(table[k]["source"], SOURCE_NOTE)
+        for k in ("memory_gib_hour", "start_overhead"):   # I3: labelled conservative estimates
+            self.assertIn("ESTIMATE", table[k]["source"])
+            self.assertIn("conservative", table[k]["source"])
+        got = modal_route.usd_rates(rates)
+        self.assertEqual({k: got[k] for k in ("L4", "A100-40GB", "A100-80GB", "cpu_core")},
+                         {"L4": 0.80, "A100-40GB": 2.10, "A100-80GB": 2.50, "cpu_core": 0.047})
+        self.assertGreater(got["memory_gib_hour"], 0)
+        self.assertGreaterEqual(got["start_overhead_s"], 300)
+        self.assertGreaterEqual(modal_route.MARGIN, 1.25)
 
     def test_missing_or_bad_modal_rates_are_refused(self):
         with self.assertRaisesRegex(modal_route.ModalError, "modal_usd_per_hour"):
@@ -117,13 +137,13 @@ class ModalRatesAndForecastTests(unittest.TestCase):
         build = {"deadline_seconds": 1800, "min_vram_gib": 30,
                  "gpu": {"preferred": "a100", "fallback": "l4", "l4_settings": {"deadline_seconds": 3600}}}
         self.assertEqual(modal_route.watchdog_seconds(build), 3600 + modal_route.SETUP_S)
-        hours = (3600 + modal_route.SETUP_S) / 3600
         self.assertAlmostEqual(modal_route.usd_forecast(build, RATES_M),
-                               hours * (2.10 + modal_route.CPU_CORES * 0.047), places=6)
+                               est(3600 + modal_route.SETUP_S, gpu=2.10), places=6)
 
     def test_usage_converts_to_dollars_and_cu(self):
         usage = {"gpu": "L4", "seconds": 1800.0, "cpu_cores": 4}
-        self.assertAlmostEqual(modal_route.usd_of(usage, RATES_M), 0.5 * (0.80 + 4 * 0.047), places=6)
+        self.assertAlmostEqual(modal_route.usd_of(usage, RATES_M), est(1800), places=6)
+        self.assertIn("estimate", modal_route.USD_BASIS)
         self.assertAlmostEqual(modal_route.units_of(usage, "narration", RATES_M), 0.5 * 5.0, places=6)
         with self.assertRaisesRegex(modal_route.ModalError, "H100"):
             modal_route.usd_of({"gpu": "H100", "seconds": 1, "cpu_cores": 4}, RATES_M)
@@ -158,7 +178,7 @@ class LedgerModalTests(unittest.TestCase):
     def test_month_spend_counts_settled_dollars_and_open_forecasts(self):
         self.ledger.mark_modal("a", "2026-11", 30.0, {"gpu": "L4"})
         self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 30.0)
-        self.ledger.settle("a", 0.5, modal={"usd": 12.5})
+        self.ledger.settle("a", 0.5, modal={"usd_estimate": 12.5})
         self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 12.5)
         self.assertEqual(self.ledger.modal_spent("2026-12"), 0.0)
 
@@ -170,6 +190,33 @@ class LedgerModalTests(unittest.TestCase):
             self.ledger.mark_modal("b", "2026-11", 10.01, {})
         self.ledger.unmark_modal("a")
         self.assertEqual(self.ledger.modal_spent("2026-11"), 0.0)
+
+
+    def test_a_recorded_bill_above_the_estimates_is_what_the_cap_uses(self):
+        self.ledger.mark_modal("a", "2026-11", 30.0, {})
+        self.ledger.record_modal_bill("2026-11", 80.0, "test")
+        self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 80.0)
+        with self.assertRaises(budget.BudgetExceeded):
+            self.ledger.mark_modal("b", "2026-11", 25.0, {})
+        self.ledger.record_modal_bill("2026-11", 10.0, "test")      # the estimates are higher: they count
+        self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 30.0)
+
+    def test_modal_route_entries_are_outside_the_colab_month_cap_but_inside_the_title_cap(self):
+        """Controller ruling: Modal jobs count against the title CU cap, the US$ cap and cost-report, not the 100 CU
+        Colab month cap."""
+        led = budget.Ledger(self.ledger.path.with_name("l2.json"))
+        led.reserve("a", "2026-11", 50.0, "a1")
+        led.reserve("b", "2026-11", 50.0, "b1")
+        led.reserve("c", "2026-11", 40.0, "c1", route="modal")          # the Colab month is full; Modal is not in it
+        self.assertEqual(next(e for e in led._load() if e["job_id"] == "c1")["route"], "modal")
+        self.assertAlmostEqual(led.spent(None, "2026-11", colab_only=True), 100.0)
+        with self.assertRaisesRegex(budget.BudgetExceeded, "month cap"):
+            led.reserve("d", "2026-11", 1.0, "d1")
+        with self.assertRaisesRegex(budget.BudgetExceeded, "title cap"):
+            led.reserve("c", "2026-11", 30.0, "c2", route="modal")      # 70 > 60: the title cap still holds
+        led.mark_modal("c1", "2026-11", 1.0, {})
+        led.settle("c1", 45.0, modal={"usd_estimate": 1.0})              # over its reservation, not a Colab month
+        self.assertEqual(budget.cost_summary(led._load(), "c")["settled_total_cu"], 45.0)
 
 
 # ---------------------------------------------------------------- CLI
@@ -299,14 +346,17 @@ class ModalCliTests(unittest.TestCase):
         entry = self.entry()
         self.assertEqual(entry["state"], "settled")
         self.assertAlmostEqual(entry["units"], 0.5 * 5.0, places=4)              # CU at the L4 rate
-        self.assertAlmostEqual(entry["modal"]["usd"], 0.5 * (0.80 + 4 * 0.047), places=4)
+        self.assertAlmostEqual(entry["modal"]["usd_estimate"], est(1800), places=4)
+        self.assertEqual(entry["modal"]["usd_basis"], modal_route.USD_BASIS)
+        self.assertEqual(entry["route"], "modal")
         self.assertEqual(entry["modal"]["usage"]["gpu"], "L4")
         self.assertTrue(list((self.root / "narration" / self.job_id).glob("*.wav")))
         rec = Record.load(self.root)
         results = [e["result"] for e in rec.data["events"]]
         self.assertIn("modal_submitted", results)
         self.assertEqual(results[-1], "modal_collected")
-        self.assertIn("US$0.49", out)
+        self.assertIn(f"US${est(1800):.2f}", out)
+        self.assertIn("estimate", out)
         self.assertIn("Next:", out)
         self.assertEqual([p.name for p in self.root.iterdir() if p.name.startswith(".modal")], [])
 
@@ -314,7 +364,7 @@ class ModalCliTests(unittest.TestCase):
         self.build()
         self.edit_ledger(lambda es: es + [{"job_id": "other", "title": "x", "month": "2026-11", "units": 0,
                                            "state": "settled", "modal": {"month": modal_route.month_now(),
-                                                                          "usd": 99.9}}])
+                                                                          "usd_estimate": 99.9}}])
         code, out = self.modal_run()
         self.assertEqual(code, 3, out)
         self.assertIn("US$100", out)
@@ -378,14 +428,106 @@ class ModalCliTests(unittest.TestCase):
         self.assertIn("HTTP 401", out)
         self.assertNotIn("modal", self.entry())
         self.assertNotIn("modal_submitted", (self.root / "record.json").read_text())
+        for status in (400, 413):
+            self.fake.submit_code = status
+            self.assertEqual(self.modal_run()[0], 2)
+            self.assertNotIn("modal", self.entry())
+
+    def test_explicit_spawn_failed_nothing_ran_releases_the_mark(self):
+        self.build()
+        self.fake.submit_code, self.fake.submit_error = 503, {"error": "spawn failed", "nothing_ran": True}
+        code, out = self.modal_run()
+        self.assertEqual(code, 2, out)
+        self.assertNotIn("modal", self.entry())
+
+    def assert_unconfirmed(self, out):
+        self.assertIn("usd_forecast", self.entry()["modal"])
+        self.assertIn(f"modal-status {self.job_id}", out)
+        rec = Record.load(self.root)
+        [ev] = [e for e in rec.data["events"] if e["result"] == "modal_submitted"]
+        self.assertFalse(ev["detail"]["confirmed"])
+
+    def test_5xx_and_a_plain_503_are_lost_replies_that_keep_the_mark(self):
+        """I2: a gateway 5xx can arrive after the GPU function was spawned: the forecast keeps counting."""
+        self.build()
+        self.fake.submit_code = 502
+        code, out = self.modal_run()
+        self.assertEqual(code, 2, out)
+        self.assert_unconfirmed(out)
+        self.assertIn("unconfirmed", out)
+
+    def test_a_read_timeout_after_the_submit_is_a_lost_reply(self):
+        self.build()
+        self.fake.read_fails = True
+        code, out = self.modal_run()
+        self.assertEqual(code, 2, out)
+        self.assert_unconfirmed(out)
+
+    def test_unconfirmed_then_claimed_is_treated_as_submitted_and_never_resubmitted(self):
+        self.build()
+        self.fake.down = True
+        self.assertEqual(self.modal_run()[0], 2)
+        self.fake.down = False
+        self.fake.states = [{"job_id": self.job_id, "state": "claimed"}, self.finished()]
+        code, out = self.modal_run()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.fake.of("POST"), [self.fake.calls[0]])        # only the first, lost, POST
+        self.assertEqual(self.entry()["state"], "settled")
+
+    def test_unconfirmed_then_404_never_resubmits_blindly(self):
+        self.build()
+        self.fake.down = True
+        self.assertEqual(self.modal_run()[0], 2)
+        self.fake.down = False
+        self.fake.states = [{"__http__": 404}]
+        code, out = self.modal_run()
+        self.assertEqual(code, 2, out)
+        self.assertIn("no record", out)
+        self.assertIn("--resubmit", out)
+        self.assertEqual(len(self.fake.of("POST")), 1)
+        code, out = self.modal_run("--resubmit")                  # too soon after the lost submit: still refused
+        self.assertEqual(code, 2, out)
+        self.assertIn("wait", out)
+        self.assertEqual(len(self.fake.of("POST")), 1)
+        later = modal_route._now() + modal_route.UNCONFIRMED_WAIT_S + 1
+        self.fake.states = [{"__http__": 404}, {"job_id": self.job_id, "state": "running"}]
+        with mock.patch.object(modal_route, "_now", lambda: later):
+            code, out = self.modal_run("--resubmit", "--wait-minutes", 0)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(len(self.fake.of("POST")), 2)
+        self.assertEqual(self.entry()["modal"]["usd_forecast"], round(self.entry()["modal"]["usd_forecast"], 6))
+
+    def test_two_modal_runs_never_overlap_on_one_job(self):
+        import fcntl
+        self.build()
+        lock = self.job_dir / ".modal-run.lock"
+        with open(lock, "a") as held:
+            fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            code, out = self.modal_run()
+        self.assertEqual(code, 2, out)
+        self.assertIn("another modal-run", out)
+        self.assertEqual(self.fake.calls, [])
+        self.assertNotIn("modal", self.entry())
+
+    def test_modal_reconcile_records_the_bill_and_the_cap_uses_it(self):
+        self.build()
+        month = modal_route.month_now()
+        code, out = run("modal-reconcile", "--root", self.root, "--usd", 99.9, "--month", month)
+        self.assertEqual(code, 0, out)
+        self.assertIn("US$99.90", out)
+        self.assertIn("Next:", out)
+        code, out = self.modal_run()
+        self.assertEqual(code, 3, out)
+        self.assertEqual(self.fake.calls, [])
+        code, out = run("modal-reconcile", "--root", self.root, "--usd", 1, "--month", "2026-13")
+        self.assertEqual(code, 2, out)
 
     def test_lost_connection_keeps_the_mark_and_points_to_status(self):
         self.build()
         self.fake.down = True
         code, out = self.modal_run()
         self.assertEqual(code, 2, out)
-        self.assertIn("usd_forecast", self.entry()["modal"])
-        self.assertIn(f"modal-status {self.job_id}", out)
+        self.assert_unconfirmed(out)
 
     def test_hard_stop_is_held_and_names_close_with_units_and_dollars(self):
         self.build()
@@ -395,15 +537,15 @@ class ModalCliTests(unittest.TestCase):
         self.assertEqual(code, 4, out)
         self.assertIn(f"close {self.job_id}", out)
         self.assertIn("--units 5", out)
-        self.assertIn("--usd 0.988", out)
+        self.assertIn(f"--usd {round(est(3600), 4):g}", out)
         self.assertEqual(self.fake.of("GET", "/outputs"), [])
         code, out = run("close", self.job_id, "--root", self.root, "--units", 5, "--reason", "hard stop")
         self.assertEqual(code, 2, out)
         self.assertIn("--usd", out)
-        code, out = run("close", self.job_id, "--root", self.root, "--units", 5, "--usd", 0.988,
+        code, out = run("close", self.job_id, "--root", self.root, "--units", 5, "--usd", round(est(3600), 4),
                         "--reason", "hard stop")
         self.assertEqual(code, 0, out)
-        self.assertAlmostEqual(self.entry()["modal"]["usd"], 0.988)
+        self.assertAlmostEqual(self.entry()["modal"]["usd_estimate"], round(est(3600), 4))
         self.assertEqual(self.entry()["state"], "settled")
 
     def test_tampered_outputs_are_held_and_the_reservation_stays_open(self):
@@ -457,7 +599,7 @@ class ModalCliTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("running", out)
         self.assertIn("L4", out)
-        self.assertIn("US$0.25", out)
+        self.assertIn(f"US${est(900):.2f}", out)
         self.assertIn("Next:", out)
         self.assertEqual(self.fake.of("POST")[0]["url"], f"{URL}/jobs/{self.job_id}")
 
@@ -487,6 +629,25 @@ def _nb(cells):
                       for c in cells]}
 
 
+class Claims:
+    """modal.Dict put(skip_if_exists=True) as the app uses it: one atomic claim per key."""
+
+    def __init__(self):
+        self.d = {}
+
+    def claim(self, key, value):
+        if key in self.d:
+            return False
+        self.d[key] = value
+        return True
+
+    def get(self, key):
+        return self.d.get(key)
+
+    def release(self, key):
+        self.d.pop(key, None)
+
+
 class ModalAppTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -494,6 +655,7 @@ class ModalAppTests(unittest.TestCase):
         self.d = Path(tmp.name)
         self.jobs = self.d / "jobs"
         self.jobs.mkdir()
+        self.claims = Claims()
 
     def test_client_and_app_agree_on_constants(self):
         self.assertEqual(modal_app.CPU_CORES, modal_route.CPU_CORES)
@@ -531,36 +693,57 @@ class ModalAppTests(unittest.TestCase):
 
     def test_submit_stores_the_job_spawns_the_chosen_gpu_and_refuses_a_second_time(self):
         spawned = []
-        code, body = modal_app.handle_submit("Bearer k", "j-1", self.submission(), self.jobs, "k",
+        code, body = modal_app.handle_submit("Bearer k", "j-1", self.submission(), self.jobs, "k", self.claims,
                                              lambda fn, jid: spawned.append((fn, jid)) or "fc-1")
         self.assertEqual(code, 202, body)
         self.assertEqual(spawned, [("L4", "j-1")])
         self.assertEqual(json.loads((self.jobs / "j-1" / "state.json").read_text())["state"], "queued")
         self.assertEqual(json.loads((self.jobs / "j-1" / "call.json").read_text()), {"call_id": "fc-1"})
-        code, body = modal_app.handle_submit("Bearer k", "j-1", self.submission(), self.jobs, "k",
+        code, body = modal_app.handle_submit("Bearer k", "j-1", self.submission(), self.jobs, "k", self.claims,
                                              lambda fn, jid: spawned.append((fn, jid)) or "fc-2")
         self.assertEqual(code, 409, body)
         self.assertEqual(len(spawned), 1)
 
+    def test_the_claim_is_atomic_even_before_the_job_folder_exists(self):
+        """I1: two API containers each see no job folder on their own Volume view; only one wins the Dict claim."""
+        self.claims.claim("j-1", {"by": "the other container"})
+        spawned = []
+        code, body = modal_app.handle_submit("Bearer k", "j-1", self.submission(), self.jobs, "k", self.claims,
+                                             lambda fn, jid: spawned.append(fn) or "fc-9")
+        self.assertEqual(code, 409, body)
+        self.assertEqual(spawned, [])
+        self.assertFalse((self.jobs / "j-1").exists())
+        code, body = modal_app.handle_status("Bearer k", "j-1", self.jobs, "k", self.claims, None)
+        self.assertEqual((code, body["state"]), (200, "claimed"))       # claimed, not 404: never resubmit
+
+    def test_a_failed_spawn_says_nothing_ran_and_frees_the_id(self):
+        def boom(fn, jid):
+            raise RuntimeError("no capacity")
+        code, body = modal_app.handle_submit("Bearer k", "j-1", self.submission(), self.jobs, "k", self.claims, boom)
+        self.assertEqual(code, 503)
+        self.assertTrue(body["nothing_ran"])
+        self.assertFalse((self.jobs / "j-1").exists())
+        self.assertIsNone(self.claims.get("j-1"))
+
     def test_submit_refuses_bad_auth_and_bad_submissions_before_storing(self):
         never = lambda fn, jid: self.fail("spawned")
-        self.assertEqual(modal_app.handle_submit("Bearer x", "j-1", self.submission(), self.jobs, "k", never)[0],
+        self.assertEqual(modal_app.handle_submit("Bearer x", "j-1", self.submission(), self.jobs, "k", self.claims, never)[0],
                          401)
         for over, path in (({"gpu_function": "H100"}, "j-1"), ({"inputs_sha256": "0" * 64}, "j-1"),
                            ({"watchdog_seconds": modal_app.FUNCTION_TIMEOUT_S}, "j-1"),
                            ({"kind": "reel_clips"}, "j-1"), ({}, "j-2")):
-            code, body = modal_app.handle_submit("Bearer k", path, self.submission(**over), self.jobs, "k", never)
+            code, body = modal_app.handle_submit("Bearer k", path, self.submission(**over), self.jobs, "k", self.claims, never)
             self.assertEqual(code, 400, (over, body))
         self.assertEqual(list(self.jobs.iterdir()), [])
 
     def test_status_and_outputs(self):
-        self.assertEqual(modal_app.handle_status("Bearer k", "nope", self.jobs, "k", None)[0], 404)
+        self.assertEqual(modal_app.handle_status("Bearer k", "nope", self.jobs, "k", self.claims, None)[0], 404)
         d = self.jobs / "j-1"
         d.mkdir()
         (d / "state.json").write_text(json.dumps({"job_id": "j-1", "state": "running"}))
         (d / "call.json").write_text(json.dumps({"call_id": "fc-1"}))
         seen = []
-        code, body = modal_app.handle_status("Bearer k", "j-1", self.jobs, "k",
+        code, body = modal_app.handle_status("Bearer k", "j-1", self.jobs, "k", self.claims,
                                              lambda cid: seen.append(cid) or "error: OOM")
         self.assertEqual((code, body["state"], seen), (200, "failed", ["fc-1"]))
         self.assertIn("OOM", body["error"])
@@ -581,6 +764,8 @@ class ModalAppTests(unittest.TestCase):
                 'assert (OUT / "inputs.zip").read_bytes() == b"zip"\n'
                 '(OUT / "a.wav").write_bytes(b"RIFF")\n'
                 'try:\n    userdata.get("NOPE_TOKEN")\nexcept Exception as e:\n    MISSING = type(e).__name__\n'
+                'import os\nos.environ["PATH_TOKEN"] = "x"\n'
+                'try:\n    userdata.get("PATH_TOKEN")\nexcept Exception as e:\n    ONLY_HF = type(e).__name__\n'
                 '(OUT / "manifest.json").write_text(json.dumps({"status": "COMPLETE", "outputs": '
                 '{"a.wav": hashlib.sha256(b"RIFF").hexdigest()}}))\n')
         nb = self.d / "job.ipynb"
@@ -589,6 +774,7 @@ class ModalAppTests(unittest.TestCase):
         out, g = modal_app.run_notebook(nb, inputs, on_unassign=lambda: None, drive_root=self.d / "drive")
         self.assertEqual(out, self.d / "drive" / "MyDrive" / "earnalism-audiovisual" / "t" / "j-1")
         self.assertEqual(g["MISSING"], "SecretNotFoundError")
+        self.assertEqual(g["ONLY_HF"], "SecretNotFoundError")          # M1: the shim serves HF_TOKEN only
         sha, size, names, status = modal_app.outputs_tar(out, self.d / "outputs.tar")
         self.assertEqual((names, status), (["manifest.json", "a.wav"], "COMPLETE"))
         self.assertEqual(sha, hashlib.sha256((self.d / "outputs.tar").read_bytes()).hexdigest())
@@ -631,7 +817,7 @@ class ModalAppTests(unittest.TestCase):
 
     def test_run_job_runs_once_records_usage_and_never_reruns_after_a_restart(self):
         spawned = []
-        code, _ = modal_app.handle_submit("Bearer k", "j-1", self.submission(), self.jobs, "k",
+        code, _ = modal_app.handle_submit("Bearer k", "j-1", self.submission(), self.jobs, "k", self.claims,
                                           lambda fn, jid: spawned.append(fn) or "fc-1")
         self.assertEqual(code, 202)
         nb = self.jobs / "j-1" / "job.ipynb"
@@ -641,8 +827,11 @@ class ModalAppTests(unittest.TestCase):
                      '{"status": "COMPLETE", "outputs": {"a.wav": hashlib.sha256(b"RIFF").hexdigest()}}))\n')
         nb.write_text(json.dumps(_nb(cells)))
         stops = []
-        modal_app.run_job("j-1", self.jobs, stop=stops.append, smi=lambda: ("NVIDIA L4", 22.5),
-                          drive_root=self.d / "drive")
+        kw = dict(stop=stops.append, smi=lambda: ("NVIDIA L4", 22.5), drive_root=self.d / "drive",
+                  claims=self.claims)
+        with mock.patch.dict(os.environ, {"EAV_ENDPOINT_KEY": "must-not-reach-cells"}):
+            modal_app.run_job("j-1", self.jobs, call_id="fc-1", **kw)
+            self.assertNotIn("EAV_ENDPOINT_KEY", os.environ)            # M1: never visible to the notebook
         state = json.loads((self.jobs / "j-1" / "state.json").read_text())
         self.assertEqual(state["state"], "finished", state)
         self.assertEqual((state["usage"]["gpu"], state["usage"]["cpu_cores"]), ("L4", modal_app.CPU_CORES))
@@ -650,12 +839,11 @@ class ModalAppTests(unittest.TestCase):
         self.assertEqual(state["outputs_sha256"],
                          hashlib.sha256((self.jobs / "j-1" / "outputs.tar").read_bytes()).hexdigest())
         self.assertEqual(stops, [])
-        modal_app.run_job("j-1", self.jobs, stop=stops.append, smi=lambda: ("NVIDIA L4", 22.5),
-                          drive_root=self.d / "drive")        # a second input for a finished job does nothing
-        self.assertEqual(json.loads((self.jobs / "j-1" / "state.json").read_text())["state"], "finished")
+        (self.jobs / "j-1" / "state.json").write_text(json.dumps({**state, "state": "queued"}))
+        modal_app.run_job("j-1", self.jobs, call_id="fc-2", **kw)   # a second call (duplicate spawn): no run, no write
+        self.assertEqual(json.loads((self.jobs / "j-1" / "state.json").read_text())["state"], "queued")
         (self.jobs / "j-1" / "state.json").write_text(json.dumps({**state, "state": "running"}))
-        modal_app.run_job("j-1", self.jobs, stop=stops.append, smi=lambda: ("NVIDIA L4", 22.5),
-                          drive_root=self.d / "drive")        # a restart after the job started
+        modal_app.run_job("j-1", self.jobs, call_id="fc-1", **kw)   # the same call restarted after it started
         self.assertEqual(json.loads((self.jobs / "j-1" / "state.json").read_text())["state"], "restarted")
 
     def test_gpu_name_maps_to_the_rate_table(self):
@@ -675,13 +863,24 @@ class DeployWorkflowTests(unittest.TestCase):
         self.assertIn("${{ secrets.MODAL_TOKEN_ID }}", text)
         self.assertIn("${{ secrets.MODAL_TOKEN_SECRET }}", text)
         self.assertIn("modal deploy skills/earnalism-audiovisual/software/eav/modal_app.py", text)
+        self.assertIn("refs/heads/main", text)                         # M4: only these two branches deploy
+        self.assertIn("refs/heads/claude/great-gates-tpoz8n", text)
+        self.assertRegex(text, r"pip install 'modal==\d+\.\d+\.\d+'")
         self.assertNotRegex(text, r"(?i)\b(ak|as)-[A-Za-z0-9]{10,}")     # no token literal
 
     def test_app_file_declares_gpu_fallback_secret_and_web_endpoint(self):
         text = (SKILL / "software" / "eav" / "modal_app.py").read_text(encoding="utf-8")
-        for phrase in ('["A100-40GB", "L4"]', "modal.Secret.from_name(SECRET_NAME)", "@modal.asgi_app(",
-                       "retries=0", "timeout=FUNCTION_TIMEOUT_S"):
+        for phrase in ('["A100-40GB", "L4"]', "modal.Secret.from_name(ENDPOINT_SECRET)",
+                       "modal.Secret.from_name(HF_SECRET)", "@modal.asgi_app(", "retries=0",
+                       "timeout=FUNCTION_TIMEOUT_S", "skip_if_exists=True", "memory=MEMORY_GIB * 1024"):
             self.assertIn(phrase, text, phrase)
+        gpu = text.split("def _gpu_function", 1)[1].split("@_gpu_function", 1)[0]
+        self.assertIn("secrets=[hf_secret]", gpu)                       # M1: no endpoint key in GPU containers
+        self.assertNotIn("endpoint_secret", gpu)
+        sub = text.split('@web.post("/jobs/{job_id}")', 1)[1].split("@web.get", 1)[0]
+        self.assertLess(sub.index("authorized("), sub.index("request.body()"))   # M2: auth before the body
+        self.assertIn("asyncio.to_thread", sub)                                    # M3: no blocking in the loop
+        self.assertEqual(modal_app.MEMORY_GIB, modal_route.MEMORY_GIB)
 
 
 class ModalDocsTests(unittest.TestCase):
@@ -690,9 +889,15 @@ class ModalDocsTests(unittest.TestCase):
         for phrase in ("--via modal", "modal-run", "modal-status", "US$100", "MODAL_TOKEN_ID",
                        "MODAL_TOKEN_SECRET", "*.modal.run", "workflow_dispatch", "EAV_MODAL_URL", "EAV_MODAL_KEY",
                        "secure credential form", "modal_usd_per_hour", "A100-40GB", "L4", "close", "--usd",
-                       "-r1 means a fix", "HTTP/1.1", "gRPC", "inputs.zip", "outputs.tar", "manifest"):
+                       "-r1 means a fix", "HTTP/1.1", "gRPC", "inputs.zip", "outputs.tar", "manifest",
+                       "modal-reconcile", "estimate (container clock + overhead + margin)", "1.25",
+                       "earnalism-av-endpoint", "earnalism-av-hf", "--resubmit", "claimed"):
             self.assertIn(phrase, text, phrase)
+        self.assertNotIn("Every guard cell runs unchanged: the re-run check", text)   # M5
+        self.assertNotIn("Modal's usage in US$", text)
         skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn("Modal's usage in US$", skill)
+        self.assertIn("modal-reconcile", skill)
         self.assertIn("references/modal-route.md", skill)
         self.assertIn("modal-run", skill)
         runbook = (SKILL / "references" / "new-title-runbook.md").read_text(encoding="utf-8")

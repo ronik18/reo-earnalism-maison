@@ -75,6 +75,8 @@
     "L4": {"usd_per_hour": 0.80, "source": "modal.com/pricing per third-party summaries Nov 2026; confirm on modal.com"},
     "A100-40GB": {"usd_per_hour": 2.10, "source": "modal.com/pricing per third-party summaries Nov 2026; confirm on modal.com"},
     "A100-80GB": {"usd_per_hour": 2.50, "source": "modal.com/pricing per third-party summaries Nov 2026; confirm on modal.com"},
-    "cpu_core": {"usd_per_hour": 0.047, "source": "modal.com/pricing per third-party summaries Nov 2026; confirm on modal.com"}
+    "cpu_core": {"usd_per_hour": 0.047, "source": "modal.com/pricing per third-party summaries Nov 2026; confirm on modal.com"},
+    "memory_gib_hour": {"usd_per_hour": 0.012, "source": "ESTIMATE (conservative), fix round 1, 29 Nov 2026: about 1.5x the ~US$0.008 per GiB-hour third-party summaries give for Modal memory; each GPU function requests 48 GiB; confirm on modal.com and replace with the measured bill"},
+    "start_overhead": {"seconds": 600, "source": "ESTIMATE (conservative), fix round 1, 29 Nov 2026: container start and image load (torch and CUDA wheels) billed before the function's own clock; unmeasured; replace with the gap modal-reconcile shows"}
   }
 }

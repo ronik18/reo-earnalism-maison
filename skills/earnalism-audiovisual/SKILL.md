@@ -29,7 +29,7 @@ python3 -m eav.cli status --root <title root>      # prints the next owner actio
 ```
 
 Commands: `init`, `plan`, `scene-timing`, `plan-shots`, `job` (kinds incl. `stills`, `film_clips` with `--resume`,
-`music`; `--via modal`), `exchange-stage`, `exchange-collect`, `modal-run` and `modal-status` (Modal route), `import`, `import-take` (`--accept PID=reason`, `--no-retime` for an
+`music`; `--via modal`), `exchange-stage`, `exchange-collect`, `modal-run`, `modal-status` and `modal-reconcile` (Modal route), `import`, `import-take` (`--accept PID=reason`, `--no-retime` for an
 already-retimed take), `split-passages`, `pick`, `adopt` (already-imported media bound to a scene's approved shots,
 verified by sha256, 0 CU), `supersede` (never ran), `close` (ran, not imported: settles the actual CU; `--usd` for a Modal job), `glide`, `retime`, `voicecheck`,
 `motiongate`, `facegate`, `calibrate` (gate thresholds on labelled evidence, `references/calibration/`), `lookbook-check`, `cost-report` (`--ledger L --title T [--scenes N]`: settled CU per job kind and scene, and an estimate), `cue`, `film`, `reel`, `qc`, `status` (`--scene <ID>`: one scene's route; `film --shots --scene`),
@@ -155,10 +155,12 @@ not checked is `unassessed`. `facegate <clip|still|folder>` runs the gate on any
   credits): not for "just one test" either. The one exception is ElevenLabs narration (the owner chose Eleven v4 on 26 Nov; the CLI imports it with the model id of the title's `voice.json`, and `eleven_v3`) within the plan's included credits (owner decision 24 Nov 2026,
   `references/earnalism-voice.md`).
 - **Modal.** The only paid compute (owner approval 29 Nov 2026, US$100 a month, also Modal's workspace limit).
-  `job <kind> --via modal` builds and reserves as for Colab; `modal-run <job> --root R --rates <rates.json>` refuses
-  past US$100 of recorded Modal spend this month, submits the job's own notebook and `inputs.zip` once over HTTPS
-  (`Authorization: Bearer`, key injected by the egress proxy), polls, imports `outputs.tar` through the importer and
-  settles the CU with Modal's usage in US$ beside it; a held run is `close`d with `--units` and `--usd`.
+  `job <kind> --via modal` builds and reserves as for Colab (title CU cap yes, Colab month cap no);
+  `modal-run <job> --root R --rates <rates.json>` refuses past US$100 of recorded Modal spend this month (the higher of
+  the bill recorded with `modal-reconcile` and the estimates), submits the job's own notebook and `inputs.zip` once
+  over HTTPS (`Authorization: Bearer`, key injected by the egress proxy; an unconfirmed submit keeps its forecast and is
+  never resubmitted on its own), polls, imports `outputs.tar` through the importer and settles the CU with a US$
+  estimate (container clock + overhead + margin) beside it; a held run is `close`d with `--units` and `--usd`.
 - **Colab.** The owner runs every Colab job. Narration, stills, retouch, edit, music and film_clips notebooks are inert
   until `RUN = True` and stop at their forecast seconds (hard stop). Their default route
   is the R2 exchange (`exchange-stage` → Maison `presign_colab_exchange` → owner: RUN = True,

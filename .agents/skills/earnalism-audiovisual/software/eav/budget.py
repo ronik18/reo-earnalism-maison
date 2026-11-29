@@ -7,19 +7,27 @@ month across titles. Reservations count as spent until
 settled with the actual units.
 The ledger assumes one writer process at a time.
 """
+import contextlib
+import fcntl
 import json
 import math
 import os
 import re
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 TITLE_CAP = 60.0
 MONTH_CAP = 100.0
 # Modal (owner approval 29 Nov 2026, docs/PENDING_VALIDATIONS.md): US$100 per calendar month, also set as Modal's own
 # workspace spending limit. A ledger entry of a job submitted to Modal carries "modal": {month, usd_forecast, ...};
-# settling it adds "usd" (Modal's reported usage in dollars) beside the entry's CU "units".
+# settling it adds "usd_estimate" (container clock + start overhead + margin, never Modal's bill) beside the CU
+# "units". The owner's real monthly bill, recorded with `modal-reconcile`, lives in <ledger>.modal-bills.json; the cap
+# uses whichever is higher, the bill or the sum of the estimates.
+# Controller ruling, 29 Nov 2026: a Modal job's entry carries "route": "modal"; it counts against the title's
+# lifetime CU cap and cost-report, never against the 100 CU Colab month cap.
 MODAL_MONTH_CAP_USD = 100.0
+ROUTE_MODAL = "modal"
 MARGIN = 1.15
 MIN_ITEMS = 1
 # The wan22 batch contract allocates at least 600 s per job, so a reel batch reserves at least that.
@@ -203,14 +211,27 @@ class Ledger:
         return title is not None and e["title"] == title
 
     @classmethod
-    def _sum(cls, entries, title, month, edition_id=None) -> float:
-        """Units for one title (None = all titles) in one month (None = all months)."""
+    def _sum(cls, entries, title, month, edition_id=None, colab_only=False) -> float:
+        """Units for one title (None = all titles) in one month (None = all months); colab_only leaves out the
+        Modal route's entries (the Colab month cap)."""
         return float(sum(e["units"] for e in entries
                          if (month is None or e["month"] == month)
+                         and not (colab_only and e.get("route") == ROUTE_MODAL)
                          and cls._mine(e, title, edition_id)))
 
-    def spent(self, title, month, edition_id=None) -> float:
-        return self._sum(self._load(), title, month, edition_id)
+    def spent(self, title, month, edition_id=None, colab_only=False) -> float:
+        return self._sum(self._load(), title, month, edition_id, colab_only)
+
+    @contextlib.contextmanager
+    def locked(self):
+        """An exclusive lock on the ledger for a read-modify-write (released when the process ends)."""
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with open(str(self.path) + ".lock", "a") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(f, fcntl.LOCK_UN)
 
     def roots(self, edition_id) -> set:
         """Title roots (relative to the ledger's folder) that reserved for this edition."""
@@ -218,9 +239,10 @@ class Ledger:
                 if e.get("edition_id") == edition_id and e.get("root") is not None}
 
     def reserve(self, title, month: str, units: float, job_id: str, edition_id=None,
-                root=None, resume_of=None) -> None:
+                root=None, resume_of=None, route=None) -> None:
         """Reserve `units` for job_id within the title (lifetime) and month caps. `resume_of` links a resumed
-        session's reservation to its job: settling that job settles the link too (see settle)."""
+        session's reservation to its job: settling that job settles the link too (see settle). route "modal": the
+        job runs on Modal, so the Colab month cap does not apply to it (the title cap does)."""
         _check_units(units)
         entries = self._load()
         if any(e["job_id"] == job_id for e in entries):
@@ -234,10 +256,12 @@ class Ledger:
         cap = title_cap(self.path, title, self.caps)
         if self._sum(entries, title, None, edition_id) + units > cap:  # lifetime, all months
             raise BudgetExceeded(f"title cap {cap:g} units exceeded for {title!r}")
-        if self._sum(entries, None, month) + units > MONTH_CAP:
+        if route != ROUTE_MODAL and self._sum(entries, None, month, colab_only=True) + units > MONTH_CAP:
             raise BudgetExceeded(f"month cap {MONTH_CAP:g} units exceeded for {month}")
         entry = {"job_id": job_id, "title": title, "month": month, "units": units,
                  "state": "reserved", "forecast_units": units}   # settle overwrites units; the forecast stays
+        if route == ROUTE_MODAL:
+            entry["route"] = ROUTE_MODAL
         if edition_id is not None:
             entry.update(edition_id=edition_id, root=root)
         if resume_of is not None:
@@ -248,13 +272,49 @@ class Ledger:
     @staticmethod
     def _modal_usd(e) -> float:
         m = e.get("modal") or {}
-        return float(m["usd"] if "usd" in m else m.get("usd_forecast", 0.0))
+        return float(m["usd_estimate"] if "usd_estimate" in m else m.get("usd_forecast", 0.0))
+
+    @property
+    def bills_path(self) -> Path:
+        return self.path.with_name(self.path.stem + ".modal-bills.json")
+
+    def modal_bill(self, month: str):
+        """The owner's real Modal bill recorded for `month` (modal-reconcile), or None."""
+        try:
+            bills = json.loads(self.bills_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+        row = (bills.get("months") or {}).get(month) if isinstance(bills, dict) else None
+        return float(row["usd"]) if row else None
+
+    def record_modal_bill(self, month: str, usd: float, note: str) -> None:
+        """Record the US$ Modal's usage page shows for `month` (the latest figure replaces the last one; each is kept
+        in the history)."""
+        _check_units(usd)
+        if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", month or ""):
+            raise ValueError(f"--month must be YYYY-MM, not {month!r}")
+        with self.locked():
+            try:
+                bills = json.loads(self.bills_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                bills = {}
+            row = {"usd": round(float(usd), 6), "recorded_at": datetime.now(timezone.utc).isoformat(),
+                   "note": note}
+            bills.setdefault("months", {})[month] = row
+            bills.setdefault("history", []).append({"month": month, **row})
+            tmp = self.bills_path.with_name(self.bills_path.name + ".tmp")
+            tmp.write_text(json.dumps(bills, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            os.replace(tmp, self.bills_path)
+
+    def _modal_month(self, entries, month) -> float:
+        estimates = float(sum(self._modal_usd(e) for e in entries if (e.get("modal") or {}).get("month") == month))
+        bill = self.modal_bill(month)
+        return max(estimates, bill) if bill is not None else estimates
 
     def modal_spent(self, month: str) -> float:
-        """Modal dollars recorded for `month`: settled jobs at their reported usage, submitted and not yet settled
-        jobs at their dollar forecast (counted as spent until settled, like a CU reservation)."""
-        return float(sum(self._modal_usd(e) for e in self._load()
-                         if (e.get("modal") or {}).get("month") == month))
+        """Modal dollars recorded for `month`: the higher of the owner's recorded bill and the sum of the estimates
+        (settled jobs at their usd_estimate, submitted and unsettled jobs at their dollar forecast)."""
+        return self._modal_month(self._load(), month)
 
     def mark_modal(self, job_id: str, month: str, usd_forecast: float, detail: dict,
                    cap: float = MODAL_MONTH_CAP_USD) -> None:
@@ -262,26 +322,29 @@ class Ledger:
         (BudgetExceeded, nothing saved) when the month's recorded Modal spend plus the forecast would pass `cap`.
         Marking a job already marked keeps the first mark (it is never counted twice)."""
         _check_units(usd_forecast)
-        entries = self._load()
-        entry = next((e for e in entries if e["job_id"] == job_id), None)
-        if entry is None or entry["state"] != "reserved":
-            raise ValueError(f"job {job_id!r} has no open reservation on {self.path}")
-        if entry.get("modal"):
-            return
-        spent = float(sum(self._modal_usd(e) for e in entries if (e.get("modal") or {}).get("month") == month))
-        if spent + usd_forecast > cap + 1e-9:
-            raise BudgetExceeded(f"Modal month cap US${cap:g} exceeded for {month}: US${spent:.2f} recorded + "
-                                 f"US${usd_forecast:.2f} forecast for {job_id}")
-        entry["modal"] = {**detail, "month": month, "usd_forecast": round(usd_forecast, 6)}
-        self._save(entries)
+        with self.locked():
+            entries = self._load()
+            entry = next((e for e in entries if e["job_id"] == job_id), None)
+            if entry is None or entry["state"] != "reserved":
+                raise ValueError(f"job {job_id!r} has no open reservation on {self.path}")
+            if entry.get("modal"):
+                return
+            spent = self._modal_month(entries, month)
+            if spent + usd_forecast > cap + 1e-9:
+                raise BudgetExceeded(f"Modal month cap US${cap:g} exceeded for {month}: US${spent:.2f} recorded + "
+                                     f"US${usd_forecast:.2f} forecast for {job_id}")
+            entry["modal"] = {**detail, "month": month, "usd_forecast": round(usd_forecast, 6)}
+            self._save(entries)
 
     def unmark_modal(self, job_id: str) -> None:
         """A submit Modal refused (nothing ran): its dollar forecast no longer counts."""
-        entries = self._load()
-        entry = next((e for e in entries if e["job_id"] == job_id), None)
-        if entry is not None and entry["state"] == "reserved" and "usd" not in (entry.get("modal") or {}):
-            entry.pop("modal", None)
-            self._save(entries)
+        with self.locked():
+            entries = self._load()
+            entry = next((e for e in entries if e["job_id"] == job_id), None)
+            if entry is not None and entry["state"] == "reserved" and \
+                    "usd_estimate" not in (entry.get("modal") or {}):
+                entry.pop("modal", None)
+                self._save(entries)
 
     def settle(self, job_id: str, actual_units: float, modal: dict = None) -> None:
         """Settle a reservation at the actual units. Its open resume reservations (resume_of = job_id) settle with
@@ -314,18 +377,19 @@ class Ledger:
             if title_now > cap + 1e-9:
                 raise BudgetExceeded(f"settling {job_id} at {actual_units:g} units would take {entry['title']!r} to "
                                      f"{title_now:.2f} units, past its lifetime cap {cap:g}")
-            for month in sorted({e["month"] for e in chain}):
-                month_now = self._sum(after, None, month) + sum(p for e, p in zip(chain, share) if e["month"] == month)
+            for month in sorted({e["month"] for e in chain} if entry.get("route") != ROUTE_MODAL else ()):
+                month_now = (self._sum(after, None, month, colab_only=True)
+                             + sum(p for e, p in zip(chain, share) if e["month"] == month))
                 if month_now > MONTH_CAP + 1e-9:
                     raise BudgetExceeded(f"settling {job_id} at {actual_units:g} units would take {month} to "
                                          f"{month_now:.2f} units, past the month cap {MONTH_CAP:g}")
-        if modal is not None:   # a Modal job: its reported usage in dollars beside the CU figure
+        if modal is not None:   # a Modal job: its estimated dollars beside the CU figure
             if not entry.get("modal"):
                 raise ValueError(f"job {job_id!r} was never submitted to Modal; it has no Modal spend to settle")
-            _check_units(modal.get("usd"))
-            entry["modal"] = {**entry["modal"], **modal, "usd": round(modal["usd"], 6)}
+            _check_units(modal.get("usd_estimate"))
+            entry["modal"] = {**entry["modal"], **modal, "usd_estimate": round(modal["usd_estimate"], 6)}
         elif entry.get("modal"):
-            raise ValueError(f"job {job_id!r} was submitted to Modal: settle it with its Modal usage in dollars")
+            raise ValueError(f"job {job_id!r} was submitted to Modal: settle it with its estimated dollars")
         for e, part in zip(chain, share):
             e["units"], e["state"] = round(part, 6), "settled"
         self._save(entries)

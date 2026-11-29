@@ -1539,7 +1539,7 @@ def _reel_job(spec: dict, job_id: str, seconds: float, rate: dict) -> dict:
 
 
 def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
-              month: str = None) -> dict:
+              month: str = None, route: str = None) -> dict:
     """Build an inert bundle under out/<job_id>/.
 
     The forecast is reserved on the ledger before anything is written. If the
@@ -1588,7 +1588,7 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
     root = Path(os.path.relpath(record.root.resolve(), ledger.path.parent.resolve())).as_posix()
     # BudgetExceeded: nothing written; the title cap is keyed by edition_id (R26)
     ledger.reserve(title, month, units, job_id, edition_id=edition_id,
-                   root=root if edition_id else None)
+                   root=root if edition_id else None, route=route)   # route "modal": outside the Colab month cap
     try:
         if kind == "reel_clips":
             result = _write_reel(job, spec, job_dir)

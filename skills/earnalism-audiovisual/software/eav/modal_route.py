@@ -43,6 +43,9 @@ CPU_KEY = "cpu_core"
 GPU_FUNCTIONS = ("L4", "A100-40GB", "A100-40GB+L4", "A100-80GB", "A100-80GB+L4")
 A100_80_ABOVE_GIB = 40   # a job asking for more GPU memory than an A100 40 GB has gets an A100 80 GB
 CPU_CORES = 4            # each GPU function requests this many cores (modal_app.CPU_CORES); billed per core-hour
+MEMORY_GIB = 48          # each GPU function requests this much memory (modal_app.MEMORY_GIB); billed per GiB-hour
+MARGIN = 1.25            # on the forecast and on every settled estimate (fix round 1, I3)
+USD_BASIS = "estimate (container clock + overhead + margin)"   # what a settled Modal figure is; never Modal's bill
 # Container start, image load and the cells before the notebook's clock (GPU check, model access, licence and
 # pinned-package preflights) are outside DEADLINE_SECONDS; the Modal watchdog allows this much on top.
 SETUP_S = 900
@@ -50,8 +53,15 @@ FUNCTION_TIMEOUT_S = 3 * 3600   # Modal's own timeout on every GPU function; a l
 MAX_SUBMIT_BYTES = 1 << 30
 MAX_OUTPUT_BYTES = exchange.MAX_OUTPUT_BYTES
 TERMINAL = ("finished", "failed", "hard_stop", "watchdog", "restarted")
+# A submit whose reply was lost is resubmitted only on the operator's --resubmit, only after Modal answers 404 for the
+# job id (no claim, no folder), and only this long after the lost submit (longer than one request timeout).
+UNCONFIRMED_WAIT_S = 900
+# Only these replies prove nothing started, so only they release the dollar forecast (fix round 1, I2); a 503 does
+# too when the app's own body says {"nothing_ran": true} (its spawn failed). Anything else is a lost reply.
+RELEASE_STATUSES = (400, 401, 413)
 _urlopen = urllib.request.urlopen   # tests replace this
 _sleep = time.sleep
+_now = time.time
 
 
 class ModalError(ValueError):
@@ -59,9 +69,14 @@ class ModalError(ValueError):
 
 
 class ModalHTTPError(ModalError):
-    def __init__(self, status, message):
+    def __init__(self, status, message, body=None):
         super().__init__(message)
-        self.status = status
+        self.status, self.body = status, body if isinstance(body, dict) else {}
+
+
+def nothing_ran(e: ModalHTTPError) -> bool:
+    """True only for a reply that proves the submit started nothing (I2: fail closed)."""
+    return e.status in RELEASE_STATUSES or (e.status == 503 and e.body.get("nothing_ran") is True)
 
 
 def month_now() -> str:
@@ -69,14 +84,26 @@ def month_now() -> str:
 
 
 # ---------------------------------------------------------------- rates, GPU and forecast
+MEMORY_KEY, OVERHEAD_KEY = "memory_gib_hour", "start_overhead"
+
+
 def usd_rates(rates: dict) -> dict:
-    """{L4, A100-40GB, A100-80GB, cpu_core: US$ per hour} from rates.json "modal_usd_per_hour"; never defaulted."""
+    """{L4, A100-40GB, A100-80GB, cpu_core, memory_gib_hour: US$ per hour, start_overhead_s: seconds} from rates.json
+    "modal_usd_per_hour"; every row needs its source and is never defaulted."""
     table = rates.get(RATES_KEY) if isinstance(rates, dict) else None
     if not isinstance(table, dict):
-        raise ModalError(f"rates.json has no {RATES_KEY} table (US$ per hour of L4, A100-40GB, A100-80GB and a "
-                         "CPU core, each with its source); a Modal job is never forecast without it")
+        raise ModalError(f"rates.json has no {RATES_KEY} table (US$ per hour of L4, A100-40GB, A100-80GB, a CPU "
+                         "core and a GiB of memory, and the start overhead in seconds, each with its source); a Modal "
+                         "job is never forecast without it")
     out = {}
-    for name in (*GPU_NAMES, CPU_KEY):
+    row = table.get(OVERHEAD_KEY)
+    v = row.get("seconds") if isinstance(row, dict) else None
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v < 0 \
+            or not str(row.get("source") or "").strip():
+        raise ModalError(f"rates.json {RATES_KEY}.{OVERHEAD_KEY} needs seconds (container start and image load) "
+                         "and a source")
+    out["start_overhead_s"] = float(v)
+    for name in (*GPU_NAMES, CPU_KEY, MEMORY_KEY):
         row = table.get(name)
         v = row.get("usd_per_hour") if isinstance(row, dict) else None
         if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0 \
@@ -107,11 +134,17 @@ def watchdog_seconds(build: dict) -> int:
     return int(max(int(build["deadline_seconds"]), int(l4)) + SETUP_S)
 
 
+def _usd(seconds, gpu_rate, cores, memory_gib, table) -> float:
+    hours = (seconds + table["start_overhead_s"]) / 3600
+    return hours * (gpu_rate + cores * table[CPU_KEY] + memory_gib * table[MEMORY_KEY]) * MARGIN
+
+
 def usd_forecast(build: dict, rates: dict) -> float:
-    """Dollars the job may cost: the watchdog's seconds at the dearer of its GPUs, plus CPU_CORES cores."""
+    """Dollars the job may cost: (the watchdog's seconds + the start overhead) at the dearer of its GPUs, CPU_CORES
+    cores and MEMORY_GIB of memory, times MARGIN."""
     table, choice = usd_rates(rates), gpu_choice(build)
     gpu = max(table[g] for g in (choice["preferred"], choice["fallback"]) if g)
-    return watchdog_seconds(build) / 3600 * (gpu + CPU_CORES * table[CPU_KEY])
+    return _usd(watchdog_seconds(build), gpu, CPU_CORES, MEMORY_GIB, table)
 
 
 def _usage(usage: dict) -> tuple:
@@ -125,12 +158,17 @@ def _usage(usage: dict) -> tuple:
 
 
 def usd_of(usage: dict, rates: dict) -> float:
-    """Modal's reported usage (GPU, seconds, CPU cores) in dollars at rates.json modal_usd_per_hour."""
+    """The app's usage report (GPU, in-container seconds, CPU cores, memory) as a dollar ESTIMATE (USD_BASIS):
+    (seconds + start overhead) at rates.json modal_usd_per_hour, times MARGIN. It is not Modal's bill; the bill is
+    recorded monthly with modal-reconcile."""
     gpu, secs, cores = _usage(usage)
     table = usd_rates(rates)
     if gpu not in GPU_NAMES:
         raise ModalError(f"Modal reported GPU {gpu!r}, which has no rate in {RATES_KEY}; nothing was settled")
-    return secs / 3600 * (table[gpu] + cores * table[CPU_KEY])
+    mem = usage.get("memory_gib", MEMORY_GIB)
+    if isinstance(mem, bool) or not isinstance(mem, (int, float)) or not math.isfinite(mem) or mem < 0:
+        raise ModalError(f"Modal reported an unreadable usage memory_gib: {mem!r}")
+    return _usd(secs, table[gpu], cores, max(float(mem), MEMORY_GIB), table)
 
 
 def units_of(usage: dict, kind: str, rates: dict) -> float:
@@ -163,13 +201,21 @@ def request(method, url, key, data=None, content_type=None, dest=None, max_bytes
         r = _urlopen(req, timeout=600)
     except urllib.error.HTTPError as e:
         try:
-            detail = json.loads(e.read(65536) or b"{}").get("error", "")
-        except (ValueError, AttributeError):
-            detail = ""
+            body = json.loads(e.read(65536) or b"{}")
+        except (ValueError, AttributeError, OSError):
+            body = {}
+        detail = body.get("error", "") if isinstance(body, dict) else ""
         raise ModalHTTPError(e.code, f"Modal {method} {urlsplit(url).path} failed: HTTP {e.code}"
-                                     + (f" ({detail})" if detail else "")) from None
+                                     + (f" ({detail})" if detail else ""), body) from None
     except (urllib.error.URLError, OSError) as e:
         raise ModalHTTPError(None, f"Modal {method} {urlsplit(url).path} got no answer: {e}") from None
+    try:
+        return _read(r, method, url, dest, max_bytes)
+    except (OSError, TimeoutError) as e:   # a reset or read timeout mid-reply: the reply is lost, not refused
+        raise ModalHTTPError(None, f"Modal {method} {urlsplit(url).path} reply was cut off: {e}") from None
+
+
+def _read(r, method, url, dest, max_bytes):
     with r:
         if not 200 <= r.status < 300:
             raise ModalHTTPError(r.status, f"Modal {method} {urlsplit(url).path} failed: HTTP {r.status}")

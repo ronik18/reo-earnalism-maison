@@ -12,7 +12,8 @@ One web endpoint host, https://<workspace>--earnalism-av-api.modal.run:
   GET  /jobs/<job_id>/outputs   outputs.tar (manifest.json + outputs, flat), once finished
 
 Each request must carry Authorization: Bearer <key>; the key is the EAV_ENDPOINT_KEY value of the Modal Secret
-"earnalism-av" (the owner creates it; HF_TOKEN in the same Secret serves gated models, as Colab's HF_TOKEN secret does).
+"earnalism-av-endpoint", mounted on the web endpoint only. The GPU functions mount only "earnalism-av-hf" (HF_TOKEN, for
+gated models, as Colab's HF_TOKEN secret does), and the userdata shim serves HF_TOKEN and nothing else.
 
 The job's own notebook cells are the code that runs, unchanged: the first cell's RUN = False becomes RUN = True (the
 owner's Colab step), the google.colab calls they make are served by a small local shim (drive.mount: the Drive job
@@ -20,9 +21,11 @@ folder is a local folder; userdata.get: the Secret's environment; runtime.unassi
 container), and the manifest cell writes manifest.json as on Colab. With no exchange.json the notebook uploads
 nothing; this app tars manifest.json and the outputs into the job's folder on the "earnalism-av-jobs" Volume.
 
-Guards here: a job id is accepted once (a second submit is 409, never a second run); a container that restarts after
-its job started never runs it again ("restarted"); a watchdog ends the container at the submitted watchdog seconds
-(the longer notebook hard stop plus set-up); GPU functions have retries=0 and FUNCTION_TIMEOUT_S.
+Guards here: a job id is accepted once, by an atomic modal.Dict claim (put with skip_if_exists) taken before anything
+is stored or spawned, so two API containers can never both spawn it (a second submit is 409); the GPU function takes a
+second atomic claim (<job_id>:run, holding its call id) before it runs anything, so a duplicate call never runs and only
+a restart of the same call records "restarted"; a watchdog ends the container at the submitted watchdog seconds (the
+longer notebook hard stop plus set-up); GPU functions have retries=0, max_inputs=1 and FUNCTION_TIMEOUT_S.
 
 The pure functions (auth, submission, status, outputs, the notebook runner) need no Modal SDK and are unit-tested;
 the Modal declarations at the end exist only where `modal` is importable.
@@ -45,14 +48,17 @@ from pathlib import Path
 
 APP_NAME = "earnalism-av"
 API_LABEL = "earnalism-av-api"
-SECRET_NAME = "earnalism-av"
+ENDPOINT_SECRET = "earnalism-av-endpoint"   # EAV_ENDPOINT_KEY: mounted on the web endpoint only
+HF_SECRET = "earnalism-av-hf"               # HF_TOKEN only: mounted on the GPU functions (M1)
 VOLUME_NAME = "earnalism-av-jobs"
+CLAIMS_NAME = "earnalism-av-claims"         # modal.Dict: one atomic claim per job id, and one per run (I1)
 KEY_ENV = "EAV_ENDPOINT_KEY"
 SUBMIT_SCHEMA = "earnalism.modal-submit.v1"
 KINDS = ("narration", "stills", "music", "retouch", "edit", "film_clips")   # eav.exchange.KINDS
 GPU_FUNCTIONS = {"L4": "L4", "A100-40GB": "A100-40GB", "A100-40GB+L4": ["A100-40GB", "L4"],
                  "A100-80GB": "A100-80GB", "A100-80GB+L4": ["A100-80GB", "L4"]}
 CPU_CORES = 4
+MEMORY_GIB = 48   # requested per GPU function and billed per GiB-hour (modal_route.MEMORY_GIB)
 FUNCTION_TIMEOUT_S = 3 * 3600
 HEARTBEAT_S = 60
 MAX_SUBMIT_BYTES = 1 << 30
@@ -140,19 +146,21 @@ def read_submission(job_id: str, body: bytes) -> tuple:
     return doc, files
 
 
-def handle_submit(auth, job_id, body, jobs_dir: Path, key, spawn) -> tuple:
-    """(HTTP status, JSON body). spawn(gpu_function, job_id) starts the GPU function and returns its call id."""
+def handle_submit(auth, job_id, body, jobs_dir: Path, key, claims, spawn) -> tuple:
+    """(HTTP status, JSON body). claims.claim(key, value) is an atomic put-if-absent (modal.Dict skip_if_exists);
+    spawn(gpu_function, job_id) starts the GPU function and returns its call id."""
     if not authorized(auth, key):
         return 401, {"error": "unauthorized"}
     if not _SLUG.fullmatch(job_id or ""):
         return 400, {"error": "bad job id"}
-    d = Path(jobs_dir) / job_id
-    if d.exists():   # a job id runs once: a second submit never starts a second run
-        return 409, {"job_id": job_id, "error": "this job id was already submitted", **_read_state(d)}
     try:
         doc, files = read_submission(job_id, body)
     except ValueError as e:
         return 400, {"error": str(e)}
+    d = Path(jobs_dir) / job_id
+    if d.exists() or not claims.claim(job_id, {"submitted_at": _iso(time.time())}):
+        # a job id runs once: the claim is atomic across API containers, a second submit never starts a second run
+        return 409, {"job_id": job_id, "error": "this job id was already submitted", **_read_state(d)}
     tmp = Path(tempfile.mkdtemp(dir=jobs_dir, prefix=".submit-"))
     try:
         for name, data in files.items():
@@ -167,18 +175,22 @@ def handle_submit(auth, job_id, body, jobs_dir: Path, key, spawn) -> tuple:
         call_id = spawn(doc["gpu_function"], job_id)
     except Exception as e:   # nothing started: the id may be submitted again
         shutil.rmtree(d, ignore_errors=True)
-        return 503, {"error": f"the GPU function could not be started: {type(e).__name__}"}
+        claims.release(job_id)
+        return 503, {"error": f"spawn failed, nothing ran: {type(e).__name__}", "nothing_ran": True}
     # call.json is written only here: the runner owns state.json, so the two never overwrite each other
     (d / "call.json").write_text(json.dumps({"call_id": call_id}) + "\n", encoding="utf-8")
     return 202, {**state, "call_id": call_id}
 
 
-def handle_status(auth, job_id, jobs_dir: Path, key, call_state) -> tuple:
+def handle_status(auth, job_id, jobs_dir: Path, key, claims, call_state) -> tuple:
     if not authorized(auth, key):
         return 401, {"error": "unauthorized"}
-    d = Path(jobs_dir) / (job_id if _SLUG.fullmatch(job_id or "") else "-")
+    ok = _SLUG.fullmatch(job_id or "")
+    d = Path(jobs_dir) / (job_id if ok else "-")
     state = _read_state(d)
     if not state:
+        if ok and claims is not None and claims.get(job_id) is not None:   # claimed, being stored: it is submitted
+            return 200, {"job_id": job_id, "state": "claimed"}
         return 404, {"job_id": job_id, "error": "no such job"}
     try:
         state.setdefault("call_id", json.loads((d / "call.json").read_text(encoding="utf-8"))["call_id"])
@@ -187,7 +199,7 @@ def handle_status(auth, job_id, jobs_dir: Path, key, call_state) -> tuple:
     if state.get("state") not in TERMINAL and state.get("call_id") and call_state is not None:
         found = call_state(state["call_id"])   # a container that died without writing its state (OOM, crash)
         if str(found).startswith("error"):
-            state = {**state, "state": "failed", "error": str(found)}
+            state = {**state, "state": "failed", "error": str(found), "failed_by": "function call status"}
     return 200, {**state, "job_id": job_id}
 
 
@@ -209,8 +221,10 @@ _SHIM = {
     "drive.py": ('def mount(path, *args, **kwargs):\n'
                  '    print("drive.mount: on Modal the Drive job folder is a local folder;", path)\n'),
     "userdata.py": ('import os\n\n\nclass SecretNotFoundError(Exception):\n    pass\n\n\n'
-                    'def get(name):\n    value = os.environ.get(name)\n    if not value:\n'
-                    '        raise SecretNotFoundError(name + " is not in the Modal Secret")\n    return value\n'),
+                    'def get(name):\n    value = os.environ.get(name) if name == "HF_TOKEN" else None\n'
+                    '    if not value:\n'
+                    '        raise SecretNotFoundError(name + " is not served on Modal (HF_TOKEN only)")\n'
+                    '    return value\n'),
     "runtime.py": ('import os\n\n_HOOK = None\n\n\ndef unassign():\n'
                    '    """The notebook hard stop: end the run (on Colab this unassigns the runtime)."""\n'
                    '    if _HOOK is not None:\n        return _HOOK()\n    os._exit(1)\n'),
@@ -295,24 +309,32 @@ def _smi() -> tuple:
 
 
 def run_job(job_id: str, jobs_dir: Path = JOBS, volume=None, stop=os._exit, smi=_smi,
-            drive_root: Path = DRIVE) -> None:
-    """The GPU function's body: run the job once, record its usage and state, tar its outputs."""
+            drive_root: Path = DRIVE, claims=None, call_id=None) -> None:
+    """The GPU function's body: run the job once, record its usage and state, tar its outputs. `claims` is the
+    atomic claim store and `call_id` this function call's id: only the call that wins <job_id>:run runs the job."""
+    os.environ.pop(KEY_ENV, None)   # M1: never visible to the notebook's cells or their packages
     reload = volume.reload if volume is not None else (lambda: None)
     commit = volume.commit if volume is not None else (lambda: None)
     reload()
     d = Path(jobs_dir) / job_id
     state = _read_state(d)
-    if state.get("state") != "queued":   # a restarted container never runs its job a second time
-        if state.get("state") == "running":
+    if state.get("state") not in ("queued", "running"):
+        return
+    if claims is None or not claims.claim(job_id + ":run", call_id):
+        # A duplicate call never runs and never writes. The same call seen again is a restart of a run that started
+        # (its container ended): it is recorded and never run twice.
+        if claims is not None and claims.get(job_id + ":run") == call_id and state.get("state") == "running":
             _write_state(d, {**state, "state": "restarted",
                              "error": "the container restarted after the job started; it is never run twice"})
             commit()
         return
+    if state.get("state") != "queued":
+        return
     submit = json.loads((d / "submit.json").read_text(encoding="utf-8"))
     t0 = time.time()
     name, gib = smi()
-    usage = {"gpu": gpu_name(name, gib), "gpu_reported": name, "cpu_cores": CPU_CORES, "seconds": 0.0,
-             "started_at": _iso(t0), "measured": MEASURED}
+    usage = {"gpu": gpu_name(name, gib), "gpu_reported": name, "cpu_cores": CPU_CORES, "memory_gib": MEMORY_GIB,
+             "seconds": 0.0, "started_at": _iso(t0), "measured": MEASURED}
     lock, done = threading.Lock(), threading.Event()
 
     def save(st, **kw):
@@ -364,42 +386,68 @@ except ImportError:   # this side never has the SDK: its gRPC cannot pass the eg
     modal = None
 
 if modal is not None:
+    import asyncio
+
     app = modal.App(APP_NAME)
     jobs_volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
-    secret = modal.Secret.from_name(SECRET_NAME)
+    claims_dict = modal.Dict.from_name(CLAIMS_NAME, create_if_missing=True)
+    endpoint_secret = modal.Secret.from_name(ENDPOINT_SECRET)
+    hf_secret = modal.Secret.from_name(HF_SECRET)
     gpu_image = (modal.Image.debian_slim(python_version="3.12").apt_install("ffmpeg", "git")
                  .pip_install(*GPU_IMAGE_PACKAGES))
     api_image = modal.Image.debian_slim(python_version="3.12").pip_install("fastapi[standard]")
 
+    class _Claims:
+        """Atomic put-if-absent on the modal.Dict (I1)."""
+
+        def claim(self, key, value):
+            return bool(claims_dict.put(key, value, skip_if_exists=True))
+
+        def get(self, key):
+            return claims_dict.get(key)
+
+        def release(self, key):
+            try:
+                claims_dict.pop(key)
+            except KeyError:
+                pass
+
+    CLAIMS = _Claims()
+
     def _gpu_function(gpu):
-        # one job per container (max_inputs=1): a fresh disk each time, and no timer of one job reaches another
-        return app.function(image=gpu_image, gpu=gpu, cpu=CPU_CORES, timeout=FUNCTION_TIMEOUT_S, retries=0,
-                            max_inputs=1, volumes={str(JOBS): jobs_volume}, secrets=[secret])
+        # one job per container (max_inputs=1): a fresh disk each time, and no timer of one job reaches another;
+        # only the HF_TOKEN Secret (M1), never the endpoint key
+        return app.function(image=gpu_image, gpu=gpu, cpu=CPU_CORES, memory=MEMORY_GIB * 1024,
+                            timeout=FUNCTION_TIMEOUT_S, retries=0, max_inputs=1,
+                            volumes={str(JOBS): jobs_volume}, secrets=[hf_secret])
+
+    def _run(job_id):
+        run_job(job_id, JOBS, jobs_volume, claims=CLAIMS, call_id=modal.current_function_call_id())
 
     @_gpu_function("L4")
     def run_l4(job_id: str):
-        run_job(job_id, JOBS, jobs_volume)
+        _run(job_id)
 
     @_gpu_function("A100-40GB")
     def run_a100_40(job_id: str):
-        run_job(job_id, JOBS, jobs_volume)
+        _run(job_id)
 
     @_gpu_function(["A100-40GB", "L4"])
     def run_a100_40_or_l4(job_id: str):
-        run_job(job_id, JOBS, jobs_volume)
+        _run(job_id)
 
     @_gpu_function("A100-80GB")
     def run_a100_80(job_id: str):
-        run_job(job_id, JOBS, jobs_volume)
+        _run(job_id)
 
     @_gpu_function(["A100-80GB", "L4"])
     def run_a100_80_or_l4(job_id: str):
-        run_job(job_id, JOBS, jobs_volume)
+        _run(job_id)
 
     RUNNERS = {"L4": run_l4, "A100-40GB": run_a100_40, "A100-40GB+L4": run_a100_40_or_l4,
                "A100-80GB": run_a100_80, "A100-80GB+L4": run_a100_80_or_l4}
 
-    @app.function(image=api_image, volumes={str(JOBS): jobs_volume}, secrets=[secret], timeout=900)
+    @app.function(image=api_image, volumes={str(JOBS): jobs_volume}, secrets=[endpoint_secret], timeout=900)
     @modal.asgi_app(label=API_LABEL)
     def api():
         from fastapi import FastAPI, Request
@@ -421,18 +469,31 @@ if modal is not None:
                     return "running"
                 return f"error: {type(e).__name__}: {e}"[:500]
 
+        def submit_sync(auth, job_id, body):
+            jobs_volume.reload()
+            out = handle_submit(auth, job_id, body, JOBS, key, CLAIMS, spawn)
+            jobs_volume.commit()
+            return out
+
         @web.post("/jobs/{job_id}")
         async def submit(job_id: str, request: Request):
-            jobs_volume.reload()
-            code, doc = handle_submit(request.headers.get("authorization"), job_id, await request.body(), JOBS,
-                                      key, spawn)
-            jobs_volume.commit()
+            auth = request.headers.get("authorization")
+            if not authorized(auth, key):   # M2: refused before the body is read
+                return JSONResponse({"error": "unauthorized"}, status_code=401)
+            try:
+                size = int(request.headers.get("content-length") or 0)
+            except ValueError:
+                size = MAX_SUBMIT_BYTES + 1
+            if size > MAX_SUBMIT_BYTES:
+                return JSONResponse({"error": "the submission is too large"}, status_code=413)
+            body = await request.body()
+            code, doc = await asyncio.to_thread(submit_sync, auth, job_id, body)   # M3: blocking calls off the loop
             return JSONResponse(doc, status_code=code)
 
         @web.get("/jobs/{job_id}")
         def status(job_id: str, request: Request):
             jobs_volume.reload()
-            code, doc = handle_status(request.headers.get("authorization"), job_id, JOBS, key, call_state)
+            code, doc = handle_status(request.headers.get("authorization"), job_id, JOBS, key, CLAIMS, call_state)
             return JSONResponse(doc, status_code=code)
 
         @web.get("/jobs/{job_id}/outputs")
