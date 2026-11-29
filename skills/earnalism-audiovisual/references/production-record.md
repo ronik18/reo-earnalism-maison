@@ -21,7 +21,10 @@ One title root, one record, one writer. `record.json` (schema
                             approval + input sha256), AV script (two columns)
 <root>/film/film-NN/voice/<scene>.wav   re-timed scene narration (retime); beside each take
                             <take-stem>.voicecheck.json, plus voicecheck-profile.json
-<root>/film/film-NN/audio/<scene>.mix.wav + .mix.json   per-scene cue and mix (stems, peak, margin, fx)
+<root>/film/film-NN/audio/<scene>.mix.wav + .mix.json   per-scene cue and mix (stems, peak, margin, fx,
+                            voice/bed sha256, lineage, feedback applied, keep, steer)
+<root>/film/film-NN/audio/<scene>.bed.<sha12>.wav   the mix's pre-master bed (KEEP spans are copied from it)
+<root>/film/film-NN/audio/feedback/<scene>-<mix sha12>[-N].json   owner cue feedback (`cue --feedback`), immutable
 <root>/film/film-NN/shots-cache/, clip-picks.json   per-shot renders keyed by hash; Wan take picks
 <root>/stills/<job_id>/<key>--cN.png + gate.json    candidates with their gate results; picks/ and
                             picks/gate-overrides.json (single stills; reasons recorded)
@@ -47,7 +50,9 @@ One title root, one record, one writer. `record.json` (schema
   estimated, voice style `continuous`.
 - **Every generator output**: job id, model and revision (resolved at run time for FLUX and
   ACE-Step), seeds and prompts (inside the inputs zip), output hashes, forecast and actual CU (for a Modal run, the ledger's `modal_spend` rows: usd, seconds, status).
-- **Score**: route (VCSL editorial or ACE-Step cues), licence, cue hashes.
+- **Score**: route (VCSL editorial or ACE-Step cues), licence, cue hashes. Owner cue feedback: the event
+  `cue/feedback_recorded` (scene, candidate and base plan sha256, record path and sha256, KEEP and note counts)
+  per record, and each later `mix.json`'s `lineage`, `feedback`, `keep` and `steer`.
 - **Measured timing**: `timing.json` with `provenance` = {method `eav.film.narration_track`,
   measured_with `ffprobe`, WAV sha256s, narration job id}; for a chunked narration job the
   id is the group id plus `narration_chunk_job_ids` (every chunk, in order).

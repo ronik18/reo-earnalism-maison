@@ -225,6 +225,45 @@ nothing is guessed.
   16–18 dB), stereo throughout, −16 LUFS, ≤ −1.5 dBTP. No fade on the scene's end: the film's last
   scene fades in assembly. **Never borrow another scene's cue or slice a stem to fill a gap**: a scene
   without its own cue is not mixed.
+- **Feedback and KEEP.** Every mix also writes its pre-master bed (the ducked music bus plus the ducked
+  ambience and foley, float32 stereo 48 kHz) as `audio/<scene>.bed.<sha12>.wav`, and its `mix.json` records
+  `seconds`, `bed`, `bed_sha256`, `voice_sha256`, `lineage` (the reviewed mixes it descends from), `feedback`
+  (the sha256 of each record applied), `keep`, `steer` and `listening: "unassessed"`. The owner's notes on a
+  mix are recorded with `cue --film N --scene <id> --feedback F.json`, which validates them, writes
+  `audio/feedback/<scene>-<mix sha12>.json` (never overwritten: a second record on the same mix is `-2`), logs
+  `cue/feedback_recorded` and writes no mix. The schema reuses the audiobook-score vocabulary:
+
+  ```json
+  {"schema": "earnalism.audiovisual-cue-feedback.v1", "scene": "f01s014",
+   "candidate_sha256": "<sha256 of audio/f01s014.mix.wav as reviewed>",
+   "base_plan_sha256": "<sha256 of its f01s014.mix.json>",
+   "reviewer": "owner", "method": "listening", "reviewed_at": "2026-11-29T10:00:00Z",
+   "feedback": "Actual timestamped feedback and the intended fix/preserve scope",
+   "keep":  [{"start_ms": 2000, "end_ms": 9500, "note": "the opening drone"}],
+   "notes": [{"start_ms": 41000, "end_ms": 47000, "target": "solo", "ask": "replace_stem", "text": "too bright"}]}
+  ```
+
+  It is refused (exit 2, nothing written) unless `candidate_sha256` is the current mix and
+  `base_plan_sha256` its `mix.json`; spans are whole ms inside the scene with start < end; KEEP spans overlap
+  no other KEEP, no note and no KEEP the mix already carries; `replace_stem` names a stem role and
+  `no_music` the target `music`. A target `voice` or `narration` is refused: score feedback never changes
+  narration (narration goes through `import-take`). The next `cue` of the scene applies every record whose
+  candidate is in its lineage, deterministically, from the oldest:
+
+  | ask | target | effect |
+  |---|---|---|
+  | `replace_stem` | drone/solo/phrase | the reviewed stem key is excluded from `cue --pick`; `cue` refuses a saved pick that still names it. A family left empty stops with "build a fix music job (owner approves the -rN id)". |
+  | `quieter` / `louder` | a stem | that stem's `STEM_DB` offset moves −2 / +2 dB, kept within ±6 dB |
+  | `quieter` / `louder` | `music` | the margin target moves +1 / −1 dB, kept within 16–18 dB |
+  | `no_music` | `music` | the music bus is exact zeros over the span, with 300 ms fades outside it |
+  | `other`, or any ask on ambience/foley | — | not applied: `cue` prints it as an `Operator:` line (edit `fx.json`) |
+
+  A KEEP span is copied sample for sample from the reviewed bed into every later bed (the bed is built, then
+  each kept span replaces it; the joins are 50 ms raised-cosine crossfades just outside the span). The master
+  is still one linear gain, and the margin (16–18 dB), the peak silence and the true peak are measured on the
+  spliced result; a mix that fails a gate is not written. `cue` refuses a KEEP when the voice sha256 or the
+  scene length differs from the kept mix's ("narration changed: earlier KEEP spans are void; review the new
+  mix"). `cue` only reads the voice file. Listening stays `unassessed` until the owner reviews.
 - **Ambience and foley in every scene** (`--fx`: `{ambience: [...], foley: [...]}` timed to the
   picture). Sources: CC0 or worldwide-public-domain recordings fetched in Colab by the `film_clips`
   sfx stage, or original synthesis dedicated to CC0 recorded in `sfx/README.md`. **Every fx file needs its

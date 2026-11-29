@@ -15,7 +15,7 @@ from unittest import mock
 from PIL import Image
 
 from eav import cli, mix, voice
-from eav.record import Record
+from eav.record import Record, sha256_file
 from eav.text import sentences
 
 DISCLOSURE = "Illustrations and narration are AI-generated (Earnalism)."
@@ -3196,3 +3196,31 @@ class FetchModelsCliTests(unittest.TestCase):
                 self.assertEqual(code, 2, out)
                 self.assertIn("sha256", out)
                 self.assertEqual(list((td / "models").iterdir()), [])
+
+
+def test_cue_feedback_command_records_immutably(tmp_path):
+    """Task 2: `cue --feedback F` records the owner's notes bound to the reviewed mix, immutably (a second record on
+    the same candidate is -2), logs cue/feedback_recorded, prints unapplied notes for the operator and writes no mix."""
+    from tests.test_cue import _cli_fb, _fb_title, _note
+    root, run, audio = _fb_title(tmp_path)
+    mix_sha = sha256_file(audio / "f01s014.mix.wav")
+    before = {p.name: sha256_file(p) for p in audio.iterdir() if p.is_file()}
+    base = ("cue", "--root", root, "--film", 1, "--scene", "f01s014", "--feedback")
+    code, out = run(*base, _cli_fb(audio, notes=[_note("foley", "louder", 6000, 7000, "the door"),
+                                                 _note("music", "other", 8000, 9000, "warmer")]))
+    assert code == 0, out
+    assert "Operator: " in out and "the door" in out and "warmer" in out
+    first = audio / "feedback" / f"f01s014-{mix_sha[:12]}.json"
+    assert first.is_file()
+    kept = first.read_bytes()
+    code, out = run(*base, _cli_fb(audio, name="fb2.json", feedback="second listen", notes=[]))
+    assert code == 0, out
+    second = audio / "feedback" / f"f01s014-{mix_sha[:12]}-2.json"
+    assert second.is_file() and first.read_bytes() == kept
+    events = [e for e in Record.load(root).data["events"] if (e["stage"], e["result"]) == ("cue", "feedback_recorded")]
+    assert [e["detail"]["sha256"] for e in events] == [sha256_file(first), sha256_file(second)]
+    assert all(e["detail"]["candidate_sha256"] == mix_sha for e in events)
+    code, out = run(*base, _cli_fb(audio, name="fb3.json", notes=[_note("voice", "quieter")]))
+    assert code == 2 and "never changes narration" in out
+    assert sorted(p.name for p in (audio / "feedback").iterdir()) == sorted([first.name, second.name])
+    assert {p.name: sha256_file(p) for p in audio.iterdir() if p.is_file()} == before    # no mix written

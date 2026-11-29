@@ -20,11 +20,19 @@ Levels: the stems are high-passed at 90 Hz (two cascaded 2-pole ffmpeg stages) a
 so the in-speech margin is 17 dB whatever the voice level, and scene_mix raises unless it is 16-18 dB, the written
 master is one linear gain (so the margin holds) and the true peak is <= -1.5 dBTP. The voice must match `total`
 within 50 ms. No fade is applied to voice or ambience (the film's last scene fades, in assembly). Ducking: 80 ms attack, 400 ms hold, 800 ms release. The ambience bus ducks half-depth.
+
+Score feedback (`validate_feedback`, `steer_from`): the owner's notes, bound to the reviewed mix's sha256, steer
+the next mix (`Steer`: stem offsets, margin target, music silences, excluded stem keys) and KEEP spans copy the
+reviewed pre-master bed (`audio/<scene>.bed.<sha12>.wav`) sample for sample (`splice_keep`). The voice is never
+written, and a KEEP is refused once the voice changed.
 """
+import hashlib
 import json
 import re
+import shutil
 import subprocess
 import tempfile
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -42,6 +50,8 @@ TRUE_PEAK_MAX = -1.5
 MAX_VOICE_DRIFT_S = 0.05
 HIGHPASS = "highpass=f=90:poles=2,highpass=f=90:poles=2"
 _PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
+NO_MUSIC_FADE_S = 0.3
+KEEP_XFADE = 2400            # 50 ms raised-cosine joins, placed just outside each KEEP span
 
 
 def read(path, start=0.0, dur=None, ch=2, af=None):
@@ -121,10 +131,14 @@ def duck_env(voice_mono, depth_db=DUCK_DB):
     return np.repeat(g, hop)
 
 
-def music_bus(stems: dict, cuts: list, peak_at: float, total: float) -> np.ndarray:
-    """The music-only bus, (n, 2) float32, from decoded and normalised stems {"drone", "solo", "phrase"}."""
+def music_bus(stems: dict, cuts: list, peak_at: float, total: float, gain_db: dict = None,
+              silences=()) -> np.ndarray:
+    """The music-only bus, (n, 2) float32, from decoded and normalised stems {"drone", "solo", "phrase"}.
+    `gain_db` ({role: dB}) offsets a stem's level (score feedback); `silences` [(start_s, end_s)] are exact zeros
+    with NO_MUSIC_FADE_S sin^2 fades just outside them."""
     n = int(round(total * SR))
     bus = np.zeros((n, 2), np.float32)
+    stems = {r: x * db(gain_db[r]) if (gain_db or {}).get(r) else x for r, x in stems.items()}
     drone, solo, phrase = stems["drone"], stems["solo"], stems["phrase"]
     cuts = sorted(float(c) for c in cuts) or [0.0]
     peak_at = float(peak_at)
@@ -144,6 +158,15 @@ def music_bus(stems: dict, cuts: list, peak_at: float, total: float) -> np.ndarr
         place(bus, _seg(drone, 10.0, total - resume), resume, db(-3), fin=1.6, fout=2.5)
         place(bus, _seg(solo, 30.0, total - resume), resume, db(-2), fin=1.2, fout=2.4)
     bus[int(round(peak_at * SR)):int(round(resume * SR))] = 0.0   # slices clip at the scene end
+    f = int(round(NO_MUSIC_FADE_S * SR))
+    ramp = (np.sin(np.linspace(0, np.pi / 2, f)) ** 2)[:, None]
+    for a, b in silences:
+        a, b = max(0, int(round(a * SR))), min(n, int(round(b * SR)))
+        lo = max(0, a - f)
+        bus[lo:a] *= ramp[::-1][f - (a - lo):]
+        hi = min(n, b + f)
+        bus[b:hi] *= ramp[:hi - b]
+        bus[a:b] = 0.0
     return bus
 
 
@@ -156,18 +179,82 @@ def _fx_bus(items: list, n: int) -> np.ndarray:
     return bus
 
 
+def sha256_file(path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def write_bed(x: np.ndarray, path: Path) -> str:
+    """Write a (n, 2) bed as a float32 stereo 48 kHz WAV (bit-exact header); returns its sha256."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-",
+                    "-c:a", "pcm_f32le", "-bitexact", str(path)],
+                   input=np.ascontiguousarray(x, np.float32).tobytes(), check=True)
+    return sha256_file(path)
+
+
+def scene_name(out: Path) -> str:
+    name = Path(out).name
+    return name[:-len(".mix.wav")] if name.endswith(".mix.wav") else Path(out).stem
+
+
+def bed_path(out: Path, sha: str) -> Path:
+    """Where a scene's pre-master bed with this sha256 lives: audio/<scene>.bed.<sha12>.wav beside the mix."""
+    return Path(out).parent / f"{scene_name(out)}.bed.{sha[:12]}.wav"
+
+
+def splice_keep(new_bed: np.ndarray, kept: list, xfade: int = KEEP_XFADE) -> np.ndarray:
+    """Copy each KEEP span [a, b) of a kept bed into `new_bed` sample for sample, in order. `kept` is
+    [(a, b, kept_bed)] in samples, each kept_bed the whole earlier bed. The joins are `xfade`-sample raised-cosine
+    crossfades placed just outside the span (new -> kept before a, kept -> new after b), so the span is exact."""
+    y = np.array(new_bed, copy=True)
+    n = len(y)
+    w = (0.5 - 0.5 * np.cos(np.pi * (np.arange(xfade) + 0.5) / xfade))[:, None]   # 0 -> 1, raised cosine
+    for a, b, k in kept:
+        if not 0 <= a < b <= n or len(k) < b:
+            raise ValueError(f"KEEP span {a}-{b} samples is outside the scene ({n} samples)")
+        lo, hi = max(0, a - xfade), min(n, b + xfade)
+        y[lo:a] = y[lo:a] * (1 - w[xfade - (a - lo):]) + k[lo:a] * w[xfade - (a - lo):]
+        y[b:hi] = k[b:hi] * w[::-1][:hi - b] + y[b:hi] * (1 - w[::-1][:hi - b])
+        y[a:b] = k[a:b]
+    return y
+
+
+NARRATION_CHANGED = "narration changed: earlier KEEP spans are void; review the new mix"
+
+
 def scene_mix(voice: Path, cuts: list, peak_at: float, stems: dict, ambience: list, foley: list,
-              out: Path, total: float) -> dict:
-    """Mix one scene. `stems` maps drone/solo/phrase to audio files. Returns the measured
-    {"voice_over_music_db", "lufs", "true_peak"} (loudness measured on the written `out`)."""
+              out: Path, total: float, steer: "Steer | None" = None) -> dict:
+    """Mix one scene. `stems` maps drone/solo/phrase to audio files; `steer` (score feedback, default none) offsets
+    stem levels, moves the margin target, silences spans and splices KEEP spans of earlier beds. Writes `out` and
+    its pre-master bed (audio/<scene>.bed.<sha12>.wav) only when every gate passes. Returns the measured
+    {"voice_over_music_db", "lufs", "true_peak", "music_bus_peak_rms_db"} (loudness measured on the written `out`)
+    plus "bed", "bed_sha256" and "voice_sha256". The voice file is only read."""
+    steer = steer or Steer()
     n = int(round(total * SR))
+    voice_sha = sha256_file(voice)
+    kept = []
+    for k in steer.keep:   # refuse before anything is mixed or written
+        if k.get("voice_sha256") != voice_sha:
+            raise ValueError(NARRATION_CHANGED)
+        bp = bed_path(out, k["bed_sha256"])
+        if not bp.is_file() or sha256_file(bp) != k["bed_sha256"]:
+            raise ValueError(f"the kept bed {bp.name} is missing or not the recorded sha256 {k['bed_sha256'][:12]}")
+        kb = read(bp).astype(np.float64)
+        if len(kb) != n:
+            raise ValueError(NARRATION_CHANGED + f" (the kept bed is {len(kb)} samples, this scene {n})")
+        kept.append((int(k["start_ms"]) * SR // 1000, int(k["end_ms"]) * SR // 1000, kb))
     v = read(voice, ch=1)[:, 0]
     if abs(len(v) - n) > MAX_VOICE_DRIFT_S * SR:
         raise ValueError(f"voice {voice} is {len(v) / SR:.3f} s but the plan says {total:.3f} s "
                          f"(more than {MAX_VOICE_DRIFT_S * 1000:.0f} ms apart); use the re-timed narration of this plan")
     v = np.pad(v[:n], (0, max(0, n - len(v))))
     dec = {r: rms_norm(read(stems[r], af=HIGHPASS), STEM_DB[r]) for r in ("drone", "solo", "phrase")}
-    music = music_bus(dec, cuts, peak_at, total)
+    music = music_bus(dec, cuts, peak_at, total, steer.stem_gain_db, steer.silences)
     g = duck_env(v)
     g = np.pad(g, (0, n - len(g)), constant_values=1.0)[:n, None]
     _, act = _active(v, SR // 100)
@@ -176,36 +263,182 @@ def scene_mix(voice: Path, cuts: list, peak_at: float, stems: dict, ambience: li
     if not sp.any():
         raise ValueError(f"voice {voice} has no speech to measure the music margin against")
     vrms = np.sqrt(np.mean(v[sp] ** 2) + 1e-18)
-    # keep the stems' relative levels; scale the whole bus so the ducked music sits MARGIN_DB under the speech
-    music = music * db(20 * np.log10(vrms / (np.sqrt(np.mean((music * g)[sp] ** 2)) + 1e-9)) - MARGIN_DB)
+    # keep the stems' relative levels; scale the whole bus so the ducked music sits margin_db under the speech
+    music = music * db(20 * np.log10(vrms / (np.sqrt(np.mean((music * g)[sp] ** 2)) + 1e-9)) - steer.margin_db)
     ducked = music * g
+    amb = _fx_bus(list(ambience) + list(foley), n)
+    room = amb * (0.5 + 0.5 * g)
+    bed = ducked + room                                   # the pre-master bed: what a KEEP preserves
+    if kept:
+        spliced = splice_keep(bed, kept, KEEP_XFADE)
+        changed = np.any(spliced != bed, axis=1)
+        ducked = np.array(ducked, copy=True)
+        ducked[changed] = (spliced - room)[changed]       # the gates measure the music actually in the result
+        bed = spliced
+        mixed = v[:, None] + bed
+    else:
+        mixed = v[:, None] + ducked + room   # no whole-mix fade: the film's last scene fades (Task 8)
     pk = slice(min(int(round(peak_at * SR)), n), min(int(round((peak_at + SILENCE_S) * SR)), n))
     # spec 7 "silence at peaks": RMS of the music-only bus over the peak window (-200 when empty or silent)
     peak_rms_db = 20 * np.log10(float(np.sqrt(np.mean(ducked[pk] ** 2))) + 1e-10) if pk.stop > pk.start else -200.0
     vm = 20 * np.log10(vrms / (np.sqrt(np.mean(ducked[sp] ** 2)) + 1e-9))
-    amb = _fx_bus(list(ambience) + list(foley), n)
-    mixed = v[:, None] + ducked + amb * (0.5 + 0.5 * g)   # no whole-mix fade: the film's last scene fades (Task 8)
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
-        pre = Path(td) / "pre.wav"
+        pre, tmp_out, tmp_bed = Path(td) / "pre.wav", Path(td) / ("out" + out.suffix), Path(td) / "bed.wav"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", str(pre)],
                        input=mixed.astype(np.float32).tobytes(), check=True)
-        res = mix._loudnorm_gated(pre, out, -16.0)
+        res = mix._loudnorm_gated(pre, tmp_out, -16.0)
         # the master must be one gain on the bus (linear loudnorm), which keeps the margin; verify on the written file
-        a, w = read(pre).ravel(), read(out).ravel()
+        a, w = read(pre).ravel(), read(tmp_out).ravel()
         m = min(len(a), len(w))
         a, w = a[:m], w[:m]
         gain = float(np.dot(a, w) / (np.dot(a, a) + 1e-18))
         resid = float(np.linalg.norm(w - gain * a) / (np.linalg.norm(w) + 1e-18))
-    if resid > 0.02:
-        raise ValueError(f"scene master is not a single linear gain (residual {resid:.3f}); the music margin is unverified")
-    if res["true_peak"] > TRUE_PEAK_MAX:
-        raise ValueError(f"scene true peak {res['true_peak']:.1f} dBTP is above {TRUE_PEAK_MAX} dBTP")
-    if not MARGIN_RANGE[0] <= vm <= MARGIN_RANGE[1]:
-        raise ValueError(f"voice over music is {vm:.1f} dB, outside {MARGIN_RANGE[0]}-{MARGIN_RANGE[1]} dB")
+        if resid > 0.02:
+            raise ValueError(f"scene master is not a single linear gain (residual {resid:.3f}); the music margin is unverified")
+        if res["true_peak"] > TRUE_PEAK_MAX:
+            raise ValueError(f"scene true peak {res['true_peak']:.1f} dBTP is above {TRUE_PEAK_MAX} dBTP")
+        if not MARGIN_RANGE[0] <= vm <= MARGIN_RANGE[1]:
+            raise ValueError(f"voice over music is {vm:.1f} dB, outside {MARGIN_RANGE[0]}-{MARGIN_RANGE[1]} dB")
+        bed_sha = write_bed(bed, tmp_bed)
+        bed_out = bed_path(out, bed_sha)
+        shutil.move(str(tmp_bed), str(bed_out))
+        shutil.move(str(tmp_out), str(out))
     return {"voice_over_music_db": round(float(vm), 1), "lufs": res["lufs"], "true_peak": res["true_peak"],
-            "music_bus_peak_rms_db": round(float(peak_rms_db), 1)}
+            "music_bus_peak_rms_db": round(float(peak_rms_db), 1), "bed": str(bed_out), "bed_sha256": bed_sha,
+            "voice_sha256": voice_sha}
+
+
+# ------------------------------------------------------------------ score feedback (bound to the reviewed mix)
+FEEDBACK_SCHEMA = "earnalism.audiovisual-cue-feedback.v1"
+TARGETS = ("drone", "solo", "phrase", "music", "ambience", "foley")
+ASKS = ("quieter", "louder", "replace_stem", "no_music", "other")
+STEM_STEP_DB, STEM_LIMIT_DB, MARGIN_STEP_DB = 2.0, 6.0, 1.0
+NARRATION_REFUSED = "score feedback never changes narration; narration goes through import-take"
+
+
+@dataclass
+class Steer:
+    """What the recorded feedback of a mix's lineage asks of the next mix (defaults: today's mix exactly)."""
+    stem_gain_db: dict = field(default_factory=dict)      # {role: dB offset on STEM_DB}, within +-STEM_LIMIT_DB
+    margin_db: float = MARGIN_DB                          # within MARGIN_RANGE
+    silences: list = field(default_factory=list)          # [(start_s, end_s)] music zeroed
+    keep: list = field(default_factory=list)              # [{start_ms, end_ms, bed_sha256, voice_sha256}]
+    exclude: list = field(default_factory=list)           # stem keys cue --pick never picks again
+
+    def as_json(self) -> dict:
+        return {"stem_gain_db": dict(self.stem_gain_db), "margin_db": self.margin_db,
+                "exclude": list(self.exclude), "silences": [list(s) for s in self.silences]}
+
+
+def _span(item, what, total_ms):
+    a, b = item.get("start_ms"), item.get("end_ms")
+    if not all(isinstance(x, int) and not isinstance(x, bool) for x in (a, b)):
+        raise ValueError(f"{what} start_ms/end_ms must be whole ms (got {a!r}, {b!r})")
+    if a < 0 or b > total_ms:
+        raise ValueError(f"{what} {a}-{b} ms is outside the scene (0-{total_ms} ms)")
+    if not a < b:
+        raise ValueError(f"{what} start_ms {a} is not before end_ms {b}")
+    return a, b
+
+
+def validate_feedback(doc: dict, mix_json: dict, mix_sha: str, plan_sha: str, total_s: float) -> dict:
+    """Check one owner feedback document against the mix it reviews; returns the record to write (the document
+    plus the reviewed mix's stems, bed and voice sha256, which the next cue needs). Raises ValueError."""
+    if not isinstance(doc, dict):
+        raise ValueError("feedback must be a JSON object")
+    if doc.get("schema") != FEEDBACK_SCHEMA:
+        raise ValueError(f"feedback schema must be {FEEDBACK_SCHEMA!r} (got {doc.get('schema')!r})")
+    for k, typ in (("candidate_sha256", str), ("base_plan_sha256", str), ("feedback", str), ("keep", list),
+                   ("notes", list)):
+        if not isinstance(doc.get(k), typ) or (typ is str and not doc[k].strip()):
+            raise ValueError(f"feedback document needs {k!r} ({typ.__name__}" + (", not empty)" if typ is str else ")"))
+    if doc.get("scene") is not None and doc["scene"] != mix_json.get("scene"):
+        raise ValueError(f"feedback is for scene {doc['scene']}, the mix is scene {mix_json.get('scene')}")
+    if doc["candidate_sha256"] != mix_sha:
+        raise ValueError(f"candidate_sha256 {doc['candidate_sha256'][:12]} is not the current mix ({mix_sha[:12]}); "
+                         "review the current mix and record its sha256")
+    if doc["base_plan_sha256"] != plan_sha:
+        raise ValueError(f"base_plan_sha256 {doc['base_plan_sha256'][:12]} is not the current mix.json ({plan_sha[:12]})")
+    total_ms = int(round(total_s * 1000))
+    spans = []
+    for i, k in enumerate(doc["keep"]):
+        if not isinstance(k, dict):
+            raise ValueError(f"keep[{i}] must be an object")
+        spans.append(("keep", i, *_span(k, f"keep[{i}]", total_ms)))
+    for i, nt in enumerate(doc["notes"]):
+        if not isinstance(nt, dict):
+            raise ValueError(f"notes[{i}] must be an object")
+        target, ask = nt.get("target"), nt.get("ask")
+        if str(target).lower() in ("voice", "narration"):
+            raise ValueError(NARRATION_REFUSED)
+        if target not in TARGETS:
+            raise ValueError(f"notes[{i}] target {target!r} is not one of {', '.join(TARGETS)}")
+        if ask not in ASKS:
+            raise ValueError(f"notes[{i}] ask {ask!r} is not one of {', '.join(ASKS)}")
+        if ask == "replace_stem" and target not in ROLES:
+            raise ValueError(f"notes[{i}] replace_stem needs a stem role ({', '.join(ROLES)}), not {target!r}")
+        if ask == "no_music" and target != "music":
+            raise ValueError(f"notes[{i}] no_music applies to the target 'music', not {target!r}")
+        if not isinstance(nt.get("text"), str):
+            raise ValueError(f"notes[{i}] needs its 'text'")
+        spans.append(("note", i, *_span(nt, f"notes[{i}]", total_ms)))
+    for k in mix_json.get("keep") or []:   # a KEEP the mix already carries takes no notes either
+        spans.append(("earlier keep", f"{k['start_ms']}-{k['end_ms']}", k["start_ms"], k["end_ms"]))
+    for x in range(len(spans)):
+        for y in range(x + 1, len(spans)):
+            p, q = spans[x], spans[y]
+            kinds = {p[0], q[0]}
+            if kinds in ({"keep"}, {"keep", "note"}, {"earlier keep", "note"}) and p[2] < q[3] and q[2] < p[3]:
+                raise ValueError(f"{p[0]} {p[1]} ({p[2]}-{p[3]} ms) and {q[0]} {q[1]} ({q[2]}-{q[3]} ms) overlap; "
+                                 "a KEEP span takes no notes")
+    if doc["keep"] and not (mix_json.get("bed_sha256") and mix_json.get("voice_sha256")):
+        raise ValueError("the reviewed mix has no recorded bed (it predates KEEP); re-run cue, then review that mix")
+    return {**doc, "reviewed_stems": dict(mix_json.get("stems") or {}),
+            "reviewed_bed_sha256": mix_json.get("bed_sha256"), "reviewed_voice_sha256": mix_json.get("voice_sha256")}
+
+
+def steer_from(feedbacks: list, lineage_keeps: list) -> Steer:
+    """Accumulate validated feedback records (oldest first) into the next mix's Steer, deterministically:
+    replace_stem excludes the reviewed stem key; quieter/louder move a stem's level by -/+2 dB (within +-6) or the
+    music margin target by +/-1 dB (within 16-18); no_music silences the span; other and ambience/foley notes are
+    not applied (see unapplied_notes). KEEP spans: `lineage_keeps` first, then each record's, duplicates once."""
+    s = Steer(keep=[dict(k) for k in lineage_keeps])
+    seen = {(k["start_ms"], k["end_ms"], k["bed_sha256"]) for k in s.keep}
+    for fb in feedbacks:
+        for nt in fb.get("notes") or []:
+            target, ask = nt["target"], nt["ask"]
+            if target in ("ambience", "foley") or ask == "other":
+                continue
+            if ask == "replace_stem":
+                key = (fb.get("reviewed_stems") or {}).get(target)
+                if not key:
+                    raise ValueError(f"feedback on {fb.get('candidate_sha256', '')[:12]} has no reviewed {target} stem")
+                if key not in s.exclude:
+                    s.exclude.append(key)
+            elif ask == "no_music":
+                s.silences.append((nt["start_ms"] / 1000, nt["end_ms"] / 1000))
+            elif target in ROLES:
+                step = -STEM_STEP_DB if ask == "quieter" else STEM_STEP_DB
+                s.stem_gain_db[target] = max(-STEM_LIMIT_DB, min(STEM_LIMIT_DB, s.stem_gain_db.get(target, 0.0) + step))
+            else:   # music: quieter music is a larger voice-over-music margin
+                step = MARGIN_STEP_DB if ask == "quieter" else -MARGIN_STEP_DB
+                s.margin_db = max(MARGIN_RANGE[0], min(MARGIN_RANGE[1], s.margin_db + step))
+        for k in fb.get("keep") or []:
+            entry = {"start_ms": k["start_ms"], "end_ms": k["end_ms"], "bed_sha256": fb["reviewed_bed_sha256"],
+                     "voice_sha256": fb["reviewed_voice_sha256"]}
+            if (entry["start_ms"], entry["end_ms"], entry["bed_sha256"]) not in seen:
+                seen.add((entry["start_ms"], entry["end_ms"], entry["bed_sha256"]))
+                s.keep.append(entry)
+    return s
+
+
+def unapplied_notes(feedbacks: list) -> list:
+    """The notes no code applies (ask other, or any ask on ambience/foley), as operator lines."""
+    return [f"{nt['target']} {nt['ask']} {nt['start_ms'] / 1000:.1f}-{nt['end_ms'] / 1000:.1f} s: {nt['text']}"
+            for fb in feedbacks for nt in fb.get("notes") or []
+            if nt["target"] in ("ambience", "foley") or nt["ask"] == "other"]
 
 
 # ------------------------------------------------------------------ stem picking
@@ -317,7 +550,7 @@ def sound_licence(path) -> dict:
             **{k: rec[k] for k in ("title", "page", "author") if rec.get(k)}}
 
 
-def pick_stems(stems_dir: Path, tonic: str, roles: dict = None) -> dict:
+def pick_stems(stems_dir: Path, tonic: str, roles: dict = None, exclude=()) -> dict:
     """Choose {"drone", "solo", "phrase"} keys from <stems_dir>/<key>.wav|.flac|.mp3, never reusing a key.
     With `roles` ({key: drone|solo|phrase}) each role picks only among its own family (F7: an esraj is never the
     drone, and a tanpura's cycle is only weighed against other drones); a role with no stem of its family raises.
@@ -328,6 +561,7 @@ def pick_stems(stems_dir: Path, tonic: str, roles: dict = None) -> dict:
       drone  = 2t - o - p       a sustained, unpulsed bed on the tonic
       solo   = 1.5t - 0.5o - p - l   a melodic line on the tonic that stays out of the low end
       phrase = t - p - l        a phrase that carries the tonic without pulse or mud
+    `exclude` lists stem keys score feedback replaced (replace_stem): they are measured but never picked.
     """
     pc = _tonic_pc(tonic)
     keys = sorted({p.stem for p in Path(stems_dir).iterdir()
@@ -342,7 +576,10 @@ def pick_stems(stems_dir: Path, tonic: str, roles: dict = None) -> dict:
              "phrase": lambda k: t[k] - p[k] - l[k]}
     free, pick = list(keys), {}
     for role, fn in score.items():
-        pool = [k for k in free if roles is None or roles.get(k) == role]
+        pool = [k for k in free if (roles is None or roles.get(k) == role) and k not in exclude]
+        if not pool and any(roles is None or roles.get(k) == role for k in free):
+            raise ValueError(f"every {role} stem in {stems_dir} was replaced by score feedback "
+                             f"({', '.join(sorted(exclude))}): build a fix music job (owner approves the -rN id)")
         if not pool:
             raise ValueError(f"no {role} stem in {stems_dir}: label each stem drone, solo or phrase (the music spec "
                              "item's \"role\", or the word in its key)")

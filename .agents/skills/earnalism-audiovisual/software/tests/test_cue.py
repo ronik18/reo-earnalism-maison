@@ -308,3 +308,282 @@ class SfxQueryMatchTests(unittest.TestCase):
                                               "broom"))
         self.assertFalse(cue.sfx_matches_query({}, "broom"))
         self.assertFalse(cue.sfx_matches_query(rec, "the and of"))      # no usable search word: never a match
+
+
+# ----------------------------------------------------------------------------- score feedback (Task 2)
+SHA_MIX, SHA_PLAN = "a" * 64, "b" * 64
+ROLES2 = {"drone": "drone", "kick": "solo", "pluck": "solo", "chord": "phrase"}   # two solos: one can be replaced
+
+
+def _mixdoc(**over):
+    return {"scene": "f01s014", "stems": {"drone": "drone", "solo": "pluck", "phrase": "chord"},
+            "bed_sha256": "c" * 64, "voice_sha256": "d" * 64, "keep": [], **over}
+
+
+def _fb(**over):
+    doc = {"schema": cue.FEEDBACK_SCHEMA, "scene": "f01s014", "candidate_sha256": SHA_MIX,
+           "base_plan_sha256": SHA_PLAN, "reviewer": "owner", "method": "listening",
+           "reviewed_at": "2026-11-29T10:00:00Z", "feedback": "keep the opening; the solo at 6 s is too bright",
+           "keep": [{"start_ms": 2000, "end_ms": 5000, "note": "the opening drone"}],
+           "notes": [{"start_ms": 6000, "end_ms": 9000, "target": "solo", "ask": "replace_stem", "text": "too bright"}]}
+    doc.update(over)
+    return doc
+
+
+def _note(target, ask, start_ms=6000, end_ms=9000, text="x"):
+    return {"start_ms": start_ms, "end_ms": end_ms, "target": target, "ask": ask, "text": text}
+
+
+def _valid(doc, mixdoc=None):
+    return cue.validate_feedback(doc, mixdoc or _mixdoc(), SHA_MIX, SHA_PLAN, TOTAL)
+
+
+def test_feedback_schema_reuses_audiobook_score_fields():
+    v = _valid(_fb())
+    assert {"schema", "candidate_sha256", "base_plan_sha256", "feedback", "keep", "notes"} <= set(v)
+    assert {"start_ms", "end_ms"} <= set(v["keep"][0])
+    assert {"start_ms", "end_ms", "target", "ask", "text"} <= set(v["notes"][0])
+    assert v["reviewed_stems"] == _mixdoc()["stems"] and v["reviewed_bed_sha256"] == "c" * 64
+    doc = _fb()
+    del doc["feedback"]
+    with pytest.raises(ValueError, match="feedback"):
+        _valid(doc)
+    with pytest.raises(ValueError, match="schema"):
+        _valid(_fb(schema="earnalism.audiobook_score.edit.v1"))
+
+
+def test_feedback_bound_to_current_mix():
+    with pytest.raises(ValueError, match="not the current mix"):
+        _valid(_fb(candidate_sha256="e" * 64))
+    with pytest.raises(ValueError, match="mix.json"):
+        _valid(_fb(base_plan_sha256="e" * 64))
+
+
+def test_narration_target_refused():
+    for target in ("voice", "narration"):
+        with pytest.raises(ValueError, match="never changes narration"):
+            _valid(_fb(notes=[_note(target, "quieter")]))
+
+
+def test_keep_overlapping_note_refused():
+    with pytest.raises(ValueError, match="overlap"):
+        _valid(_fb(notes=[_note("solo", "quieter", 4000, 6000)]))
+    with pytest.raises(ValueError, match="overlap"):
+        _valid(_fb(keep=[{"start_ms": 0, "end_ms": 3000}, {"start_ms": 2500, "end_ms": 4000}], notes=[]))
+    earlier = _mixdoc(keep=[{"start_ms": 6500, "end_ms": 7000, "bed_sha256": "f" * 64}])   # a KEEP carried by the mix
+    with pytest.raises(ValueError, match="overlap"):
+        _valid(_fb(keep=[]), earlier)
+    _valid(_fb(keep=[{"start_ms": 2000, "end_ms": 6000}], notes=[_note("solo", "quieter", 6000, 7000)]))  # touching
+    _valid(_fb(keep=[{"start_ms": 6000, "end_ms": 8000}], notes=[]), earlier)   # a KEEP over a KEEP: both stay exact
+
+
+def test_span_outside_scene_refused():
+    with pytest.raises(ValueError, match="outside the scene"):
+        _valid(_fb(notes=[_note("music", "quieter", 11000, 12001)]))
+    with pytest.raises(ValueError, match="outside the scene"):
+        _valid(_fb(keep=[{"start_ms": -1, "end_ms": 100}]))
+    with pytest.raises(ValueError, match="start"):
+        _valid(_fb(notes=[_note("music", "quieter", 7000, 7000)]))
+    with pytest.raises(ValueError, match="whole ms"):
+        _valid(_fb(notes=[_note("music", "quieter", 6000.5, 7000)]))
+
+
+def test_replace_stem_note_excludes_key_from_next_pick(tmp_path):
+    d = _stems(tmp_path / "stems")
+    pick = cue.pick_stems(d, "D", ROLES2)
+    fb = _valid(_fb(keep=[], notes=[_note("solo", "replace_stem")]), _mixdoc(stems=pick))
+    steer = cue.steer_from([fb], [])
+    assert steer.exclude == [pick["solo"]]
+    again = cue.pick_stems(d, "D", ROLES2, exclude=steer.exclude)
+    assert again["solo"] != pick["solo"] and ROLES2[again["solo"]] == "solo"
+    assert again["drone"] == pick["drone"] and again["phrase"] == pick["phrase"]
+    with pytest.raises(ValueError, match="fix music job"):
+        cue.pick_stems(d, "D", ROLES2, exclude=["kick", "pluck"])
+    with pytest.raises(ValueError, match="stem role"):
+        _valid(_fb(keep=[], notes=[_note("music", "replace_stem")]))
+
+
+def test_quieter_note_lowers_stem_2db_bounded_6(tmp_path):
+    one = _valid(_fb(keep=[], notes=[_note("solo", "quieter")]))
+    assert cue.steer_from([one], []).stem_gain_db == {"solo": -2.0}
+    four = _valid(_fb(keep=[], notes=[_note("solo", "quieter", 1000 * i, 1000 * i + 500) for i in range(4)]))
+    assert cue.steer_from([four], []).stem_gain_db == {"solo": -6.0}
+    up = _valid(_fb(keep=[], notes=[_note("drone", "louder")]))
+    assert cue.steer_from([one, up], []).stem_gain_db == {"solo": -2.0, "drone": 2.0}
+    stems = _stems(tmp_path / "stems")                                # the offsets are applied in the music bus
+    dec = {r: cue.rms_norm(cue.read(stems / f"{n}.wav", af=cue.HIGHPASS), -20)
+           for r, n in (("drone", "drone"), ("solo", "pluck"), ("phrase", "chord"))}
+    bus = cue.music_bus(dec, [0.0, 2.5, 5.0, 6.0], 7.0, TOTAL)
+    low = cue.music_bus(dec, [0.0, 2.5, 5.0, 6.0], 7.0, TOTAL, gain_db={"drone": -6.0, "solo": -6.0, "phrase": -6.0})
+    assert np.allclose(low, bus * cue.db(-6.0), atol=1e-6)
+
+
+def test_music_quieter_moves_margin_within_16_18():
+    three = _valid(_fb(keep=[], notes=[_note("music", "quieter", 1000 * i, 1000 * i + 500) for i in range(3)]))
+    assert cue.steer_from([three], []).margin_db == 18.0
+    one_up = _valid(_fb(keep=[], notes=[_note("music", "louder")]))
+    assert cue.steer_from([one_up], []).margin_db == 16.0
+    assert cue.steer_from([one_up, one_up], []).margin_db == 16.0
+    assert cue.steer_from([], []).margin_db == cue.MARGIN_DB
+
+
+def test_no_music_note_zeroes_span_with_fades(tmp_path):
+    fb = _valid(_fb(keep=[], notes=[_note("music", "no_music", 3000, 5000)]))
+    steer = cue.steer_from([fb], [])
+    assert steer.silences == [(3.0, 5.0)]
+    r, out = _mix_steered(tmp_path, steer)
+    bed = cue.read(r["bed"])
+    span = bed[int(3.0 * SR):int(5.0 * SR)]
+    assert 20 * np.log10(float(np.sqrt(np.mean(span ** 2))) + 1e-10) == -200.0      # exact zeros
+    assert rms_db(bed[int(2.4 * SR) - 4800:int(2.6 * SR)]) > -60                     # 400 ms outside: music
+    assert rms_db(bed[int(5.4 * SR):int(5.6 * SR)]) > -60
+    assert 16.0 <= r["voice_over_music_db"] <= 18.0
+
+
+def _mix_steered(tmp_path, steer, total=TOTAL, out_name="f01s014.mix.wav", amb=()):
+    stems = _stems(tmp_path / "stems") if not (tmp_path / "stems").is_dir() else tmp_path / "stems"
+    voice = tmp_path / "v.wav"
+    if not voice.is_file():
+        _voice(voice, total)
+    out = tmp_path / "audio" / out_name
+    r = cue.scene_mix(voice, [0.0, 2.5, 5.0, 6.0], 7.0, {k: stems / f"{n}.wav" for k, n in
+                      (("drone", "drone"), ("solo", "pluck"), ("phrase", "chord"))}, list(amb), [], out, total, steer)
+    return r, out
+
+
+def test_default_steer_reproduces_todays_mix(tmp_path):
+    r0, out0 = _mix(tmp_path)
+    r1, out1 = _mix_steered(tmp_path, None)
+    assert samples(out0).tobytes() == samples(out1).tobytes()
+    assert {k: r0[k] for k in r0 if k != "bed"} == {k: r1[k] for k in r0 if k != "bed"}
+    assert r1["bed"].endswith(".wav") and len(r1["bed_sha256"]) == 64 and r1["bed_sha256"][:12] in r1["bed"]
+    from eav.record import sha256_file
+    assert r1["voice_sha256"] == sha256_file(tmp_path / "v.wav") and sha256_file(r1["bed"]) == r1["bed_sha256"]
+
+
+def test_splice_keep_copies_span_exactly_with_outside_crossfades():
+    new = np.ones((20000, 2))
+    kept = np.full((20000, 2), 3.0)
+    y = cue.splice_keep(new, [(8000, 12000, kept)], 2400)
+    assert np.array_equal(y[8000:12000], kept[8000:12000])
+    assert np.array_equal(y[:5600], new[:5600]) and np.array_equal(y[14400:], new[14400:])
+    assert 1.0 < y[6800, 0] < 3.0 and 1.0 < y[13200, 0] < 3.0          # the joins sit outside the span
+    assert np.all(np.diff(y[5600:8000, 0]) >= 0) and np.all(np.diff(y[12000:14400, 0]) <= 0)
+
+
+def test_gates_still_enforced_after_splice(tmp_path):
+    r1, _ = _mix_steered(tmp_path, cue.Steer(margin_db=16.2))
+    assert abs(r1["voice_over_music_db"] - 16.2) <= 0.2
+    keep = {"start_ms": 1000, "end_ms": 11000, "bed_sha256": r1["bed_sha256"], "voice_sha256": r1["voice_sha256"]}
+    r2, _ = _mix_steered(tmp_path, cue.Steer(margin_db=18.0, keep=[keep]))
+    assert 16.0 <= r2["voice_over_music_db"] <= 18.0, r2
+    loud = cue.read(r1["bed"]) * cue.db(6.0)                          # a kept bed 6 dB too loud: the gate refuses
+    sha = cue.write_bed(loud, tmp_path / "audio" / "scratch.wav")
+    hot = tmp_path / "audio" / f"f01s014.bed.{sha[:12]}.wav"
+    (tmp_path / "audio" / "scratch.wav").rename(hot)
+    before = (tmp_path / "audio" / "f01s014.mix.wav").read_bytes()
+    with pytest.raises(ValueError, match="voice over music"):
+        _mix_steered(tmp_path, cue.Steer(margin_db=18.0, keep=[{**keep, "bed_sha256": sha}]))
+    assert (tmp_path / "audio" / "f01s014.mix.wav").read_bytes() == before     # a refused mix is never written
+
+
+# ----------------------------------------------------------------------------- feedback through the CLI
+def _fb_title(tmp_path):
+    """A title with an approved plan, a two-solo music job, a pick and mix 1 of f01s014."""
+    from tests.test_shotplan import _title
+    root, run = _title(tmp_path)
+    _music_job(root, "m1", "f01s014", ROLES2)
+    _approved(root, run)
+    base = ("cue", "--root", root, "--film", 1, "--scene", "f01s014", "--stems", "m1")
+    assert run(*base, "--pick", "--tonic", "D")[0] == 0
+    code, out = run(*base)
+    assert code == 0, out
+    return root, run, root / "film" / "film-01" / "audio"
+
+
+def _cli_fb(audio, name="fb.json", **over):
+    import json
+    from eav.record import sha256_file
+    doc = _fb(candidate_sha256=sha256_file(audio / "f01s014.mix.wav"),
+              base_plan_sha256=sha256_file(audio / "f01s014.mix.json"), **over)
+    p = audio.parent.parent.parent.parent / name
+    p.write_text(json.dumps(doc), encoding="utf-8")
+    return p
+
+
+def _mixjson(audio):
+    import json
+    return json.loads((audio / "f01s014.mix.json").read_text(encoding="utf-8"))
+
+
+def test_keep_span_bed_is_sample_identical_after_remix(tmp_path):
+    from eav.record import sha256_file
+    root, run, audio = _fb_title(tmp_path)
+    m1, mix1 = _mixjson(audio), sha256_file(audio / "f01s014.mix.wav")
+    bed1 = cue.read(audio / m1["bed"])
+    fb = _cli_fb(audio, keep=[{"start_ms": 2000, "end_ms": 5000, "note": "the opening"}],
+                 notes=[_note("solo", "replace_stem", 6000, 9000)])
+    base = ("cue", "--root", root, "--film", 1, "--scene", "f01s014")
+    code, out = run(*base, "--feedback", fb)
+    assert code == 0, out
+    code, out = run(*base, "--stems", "m1")
+    assert code == 2 and "replaced" in out and m1["stems"]["solo"] in out     # the saved pick names the old solo
+    assert run(*base, "--stems", "m1", "--pick", "--tonic", "D")[0] == 0
+    code, out = run(*base, "--stems", "m1")
+    assert code == 0, out
+    m2 = _mixjson(audio)
+    assert m2["stems"]["solo"] != m1["stems"]["solo"]
+    bed2 = cue.read(audio / m2["bed"])
+    assert np.array_equal(bed2[96000:240000], bed1[96000:240000])
+    assert not np.array_equal(bed2[300000:600000], bed1[300000:600000])
+    assert m2["keep"][0]["bed_sha256"] == m1["bed_sha256"] == sha256_file(audio / m1["bed"])
+    assert (m2["keep"][0]["start_ms"], m2["keep"][0]["end_ms"]) == (2000, 5000)
+    assert m2["lineage"] == [mix1] and m2["steer"]["exclude"] == [m1["stems"]["solo"]]
+    assert m2["feedback"] == [sha256_file(p) for p in (audio / "feedback").glob("*.json")]
+    assert m2["listening"] == "unassessed"
+
+
+def test_keep_carries_through_a_second_remix(tmp_path):
+    from eav.record import sha256_file
+    root, run, audio = _fb_title(tmp_path)
+    m1 = _mixjson(audio)
+    bed1 = cue.read(audio / m1["bed"])
+    base = ("cue", "--root", root, "--film", 1, "--scene", "f01s014")
+    assert run(*base, "--feedback", _cli_fb(audio, notes=[_note("music", "quieter", 6000, 9000)]))[0] == 0
+    code, out = run(*base, "--stems", "m1")
+    assert code == 0, out
+    mix2 = sha256_file(audio / "f01s014.mix.wav")
+    code, out = run(*base, "--stems", "m1")
+    assert code == 0, out
+    m3 = _mixjson(audio)
+    bed3 = cue.read(audio / m3["bed"])
+    assert np.array_equal(bed3[96000:240000], bed1[96000:240000])
+    assert m3["keep"] == [{"start_ms": 2000, "end_ms": 5000, "bed_sha256": m1["bed_sha256"],
+                           "voice_sha256": m1["voice_sha256"]}]
+    assert m3["lineage"][-1] == mix2 and len(m3["lineage"]) == 2 and m3["steer"]["margin_db"] == 18.0
+
+
+def test_keep_refused_when_voice_changed(tmp_path):
+    from eav.record import sha256_file
+    root, run, audio = _fb_title(tmp_path)
+    base = ("cue", "--root", root, "--film", 1, "--scene", "f01s014")
+    assert run(*base, "--feedback", _cli_fb(audio, notes=[]))[0] == 0
+    voice = root / "film" / "film-01" / "voice" / "f01s014.wav"
+    _voice(voice, cue.read(voice).shape[0] / SR, amp=0.31)            # a new take: same length, other bytes
+    before = {p.name: sha256_file(p) for p in audio.iterdir() if p.is_file()}
+    code, out = run(*base, "--stems", "m1")
+    assert code == 2 and "narration changed" in out
+    assert {p.name: sha256_file(p) for p in audio.iterdir() if p.is_file()} == before   # no mix, no bed written
+
+
+def test_cue_never_writes_voice(tmp_path):
+    from eav.record import sha256_file
+    root, run, audio = _fb_title(tmp_path)
+    voice = root / "film" / "film-01" / "voice" / "f01s014.wav"
+    want, stat = sha256_file(voice), voice.stat().st_mtime_ns
+    base = ("cue", "--root", root, "--film", 1, "--scene", "f01s014")
+    assert run(*base, "--feedback", _cli_fb(audio, notes=[_note("solo", "quieter", 6000, 9000)]))[0] == 0
+    code, out = run(*base, "--stems", "m1")
+    assert code == 0, out
+    assert sha256_file(voice) == want and voice.stat().st_mtime_ns == stat
+    assert _mixjson(audio)["voice_sha256"] == want and _mixjson(audio)["steer"]["stem_gain_db"] == {"solo": -2.0}

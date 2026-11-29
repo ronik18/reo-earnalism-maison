@@ -7832,11 +7832,74 @@ def _music_roles(job, stems_dir) -> dict:
     return {k: cue.stem_role(k, declared.get(k)) for k in keys}
 
 
+def _cue_feedbacks(audio: Path, scene: str, lineage: list) -> list:
+    """The recorded feedback of a scene whose candidate is in this lineage, oldest first: [(path, sha256, doc)]."""
+    found = []
+    for p in (audio / "feedback").glob(f"{scene}-*.json"):
+        m = re.fullmatch(re.escape(scene) + r"-([0-9a-f]{12})(?:-(\d+))?\.json", p.name)
+        if not m:
+            continue
+        doc = _json(p)
+        if doc.get("schema") == cue.FEEDBACK_SCHEMA and doc.get("candidate_sha256") in lineage:
+            found.append(((lineage.index(doc["candidate_sha256"]), int(m.group(2) or 1)), p, doc))
+    return [(p, sha256_file(p), doc) for _, p, doc in sorted(found, key=lambda f: f[0])]
+
+
+def _cue_record_feedback(rec, args, film_dir: Path) -> int:
+    """cue --feedback F.json: record the owner's notes on the current mix, bound to its sha256. Writes no mix."""
+    audio = film_dir / "audio"
+    wav = audio / f"{args.scene}.mix.wav"
+    mj = wav.with_suffix(".json")
+    if not wav.is_file() or not mj.is_file():
+        raise Stop(f"scene {args.scene} has no mix to review ({wav})",
+                   f"{PROG} cue --root {rec.root} --film {args.film} --scene {args.scene} --stems <music job>")
+    fp = Path(args.feedback)
+    if not fp.is_file():
+        raise Stop(f"{fp} does not exist", "Fix --feedback and rerun")
+    mix_json, mix_sha = _json(mj), sha256_file(wav)
+    total = mix_json.get("seconds")
+    if total is None:   # a mix written before mix.json recorded its length: the approved plan's
+        try:
+            total = shotplan.require_approved(film_dir, args.scene)["seconds"]
+        except shotplan.NotApproved as e:
+            raise Stop(str(e), f"{PROG} plan-shots --root {rec.root} --film {args.film} --scene {args.scene}")
+    try:
+        record = cue.validate_feedback(_json(fp), mix_json, mix_sha, sha256_file(mj), total)
+    except ValueError as e:
+        raise Stop(f"feedback not recorded: {e}", f"Fix {fp} (schema {cue.FEEDBACK_SCHEMA}) and rerun")
+    (audio / "feedback").mkdir(parents=True, exist_ok=True)
+    n = 1
+    while True:   # immutable: a record is never overwritten; a second one on the same candidate is -2
+        out = audio / "feedback" / f"{args.scene}-{mix_sha[:12]}{'' if n == 1 else f'-{n}'}.json"
+        try:
+            with open(out, "x", encoding="utf-8") as f:
+                f.write(json.dumps(record, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
+            break
+        except FileExistsError:
+            n += 1
+    sha = sha256_file(out)
+    rec.event("cue", "feedback_recorded", {"scene": args.scene, "candidate_sha256": mix_sha,
+                                           "base_plan_sha256": record["base_plan_sha256"],
+                                           "record": out.resolve().relative_to(rec.root.resolve()).as_posix(),
+                                           "sha256": sha, "keep": len(record["keep"]), "notes": len(record["notes"])})
+    print(f"Recorded {out}: {len(record['keep'])} KEEP span(s), {len(record['notes'])} note(s) on mix {mix_sha[:12]}.")
+    for line in cue.unapplied_notes([record]):
+        print(f"Operator: {line} (not applied by cue; edit the scene's fx.json or the cue by hand)")
+    print(f"Next: {PROG} cue --root {rec.root} --film {args.film} --scene {args.scene} --stems {mix_json.get('stems_job')}"
+          " (the re-mix applies the recorded feedback; after a replace_stem run cue --pick first)")
+    return 0
+
+
 def cmd_cue(args):
     rec = _record(args.root)
     t = _film_target(args.film)
     if not args.scene:
         raise Stop("cue needs --scene (a cue belongs to one scene)", "Rerun with --scene <ID>")
+    if args.feedback:
+        return _cue_record_feedback(rec, args, rec.root / "film" / t)
+    if not args.stems:
+        raise Stop("cue needs --stems <imported music job> (or --feedback F.json to record review notes)",
+                   "Rerun with --stems")
     job = next((j for j in _jobs(rec) if j["job_id"] == args.stems and j["kind"] == "music"
                 and j["imported"] and not _ended(j)), None)
     stems_dir = rec.root / "music" / args.stems
@@ -7854,12 +7917,26 @@ def cmd_cue(args):
             raise Stop(f"scene {doc.get('scene')} already mixes stems of {args.stems}; a scene never borrows another "
                        "scene's cue", f"Build scene {args.scene}'s own music job")
     roles_of = _music_roles(job, stems_dir)
+    audio = film_dir / "audio"
+    mix_wav = audio / f"{args.scene}.mix.wav"
+    prev = _json(mix_wav.with_suffix(".json")) if mix_wav.with_suffix(".json").is_file() else {}
+    # the lineage: every reviewed candidate this mix descends from; their recorded feedback applies, accumulated
+    lineage = list(prev.get("lineage") or []) + ([sha256_file(mix_wav)] if prev and mix_wav.is_file() else [])
+    feedbacks = _cue_feedbacks(audio, args.scene, lineage)
+    try:
+        steer = cue.steer_from([d for _, _, d in feedbacks], prev.get("keep") or [])
+    except ValueError as e:
+        raise Stop(str(e), f"Check {audio / 'feedback'}")
+    for line in cue.unapplied_notes([d for _, _, d in feedbacks]):
+        print(f"Operator: {line} (not applied by cue; edit the scene's fx.json or the cue by hand)")
     if args.pick:
         if not args.tonic:
             raise Stop("--pick needs --tonic (e.g. D)", "Rerun with --tonic")
         try:
-            pick = cue.pick_stems(stems_dir, args.tonic, roles_of)
+            pick = cue.pick_stems(stems_dir, args.tonic, roles_of, exclude=steer.exclude)
         except ValueError as e:
+            if "fix music job" in str(e):
+                raise Stop(str(e), f"Build a fix music job for scene {args.scene} (the owner approves its -rN id)")
             raise Stop(str(e), "Label the music job's stems (spec item \"role\": drone|solo|phrase) and rebuild it")
         saved = cue.write_pick(stems_dir, args.tonic, pick)
         print(f"Picked {json.dumps(pick)} for tonic {args.tonic}, each within its family; saved {saved}. "
@@ -7877,6 +7954,11 @@ def cmd_cue(args):
         if not saved.is_file():
             raise Stop("cue needs --drone, --solo and --phrase (or a saved pick)", f"{PROG} cue --pick --tonic <note> first")
         roles = {r: roles[r] or _json(saved)[r] for r in roles}
+    replaced = [f"{k} (the {r})" for r, k in roles.items() if k in steer.exclude]
+    if replaced:
+        raise Stop("stem(s) " + ", ".join(replaced) + " were replaced by score feedback (replace_stem)",
+                   f"{PROG} cue --root {rec.root} --film {args.film} --scene {args.scene} --stems {args.stems} "
+                   "--pick --tonic <note> (it picks among the stems left)")
     wrong = [f"{k} as the {r} ({roles_of.get(k) or 'unlabelled'})" for r, k in roles.items() if roles_of.get(k) != r]
     if wrong:
         raise Stop("stem roles do not match their families: " + ", ".join(wrong),
@@ -7902,14 +7984,22 @@ def cmd_cue(args):
         stems = {r: cue.stem_path(stems_dir, k) for r, k in roles.items()}
     except ValueError as e:
         raise Stop(str(e), "Fix the stem keys and rerun")
-    out = film_dir / "audio" / f"{args.scene}.mix.wav"
-    res = cue.scene_mix(voice, [s["start"] for s in sp["shots"]], sp["peak"]["at"], stems,
-                        items["ambience"], items["foley"], out, sp["seconds"])
+    out = mix_wav
+    try:
+        res = cue.scene_mix(voice, [s["start"] for s in sp["shots"]], sp["peak"]["at"], stems,
+                            items["ambience"], items["foley"], out, sp["seconds"], steer)
+    except ValueError as e:
+        if str(e).startswith("narration changed"):
+            raise Stop(str(e), "Restore the reviewed narration take, or ask the owner: a KEEP recorded on the earlier "
+                               "narration cannot carry over to new narration")
+        raise Stop(str(e), "Fix the cue input it names and rerun; no mix was written")
     _write_json(out.with_suffix(".json"), {"scene": args.scene, "stems_job": args.stems, "stems": roles,
                                       "peak_at": sp["peak"]["at"], "voice": str(voice.resolve()),
                                       "fx": {k: [{**e, "path": str(Path(e["path"]).resolve()),
                                                   "licence": licences[e["path"]]} for e in v] for k, v in items.items()},
-                                      **res})
+                                      **res, "bed": Path(res["bed"]).name, "seconds": sp["seconds"],
+                                      "lineage": lineage, "feedback": [sha for _, sha, _ in feedbacks],
+                                      "keep": steer.keep, "steer": steer.as_json(), "listening": "unassessed"})
     print(f"Mixed {out}: {res['lufs']:.1f} LUFS, {res['true_peak']:.1f} dBTP, voice over music {res['voice_over_music_db']:.1f} dB.")
     return 0
 
@@ -9031,7 +9121,7 @@ def _parser():
     s = add("cue", help="per-scene music cue and film mix from ACE-Step stems (peak silence, smooth ducking)")
     s.add_argument("--film", type=int, default=1)
     s.add_argument("--scene")
-    s.add_argument("--stems", required=True, help="imported music job id (music/<job>/<key>.wav)")
+    s.add_argument("--stems", help="imported music job id (music/<job>/<key>.wav); needed except with --feedback")
     s.add_argument("--pick", action="store_true", help="measure the stems and save the choice (needs --tonic)")
     s.add_argument("--tonic", help="e.g. D, F#, Bb (with --pick)")
     s.add_argument("--drone")
@@ -9039,6 +9129,9 @@ def _parser():
     s.add_argument("--phrase")
     s.add_argument("--voice", help="the scene's re-timed narration wav (default film/film-NN/voice/<scene>.wav)")
     s.add_argument("--fx", help="json {ambience: [...], foley: [...]}")
+    s.add_argument("--feedback", help="record the owner's review of the current mix (schema "
+                   "earnalism.audiovisual-cue-feedback.v1, bound to the mix's sha256); writes no mix. The next cue "
+                   "applies it: KEEP spans kept sample-exact, notes steer the pick and the mix, never the narration")
     s = add("retire")
     s.add_argument("job_id", help="a plain job id or a chunk group id")
     s.add_argument("--reason", required=True, help="what replaced it")
