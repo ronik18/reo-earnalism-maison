@@ -5,8 +5,9 @@ characters and their genders, and for every voice unit with speech the unit's te
 narrator / character segments that join back to the unit text exactly. Titles without it are
 narrated by the single plan voice exactly as before.
 
-Voices come from references/voices.json: two male and two female Indic Parler-TTS speakers the
-owner picks from the audition, [primary, secondary] per gender. Per story the narrator takes its
+Voices come from references/voices.json (Bengali) or references/voices-en.json (English, spec
+2026-11-29 §7; the root's plan language picks the file): two male and two female Indic Parler-TTS
+speakers picked from that language's audition, [primary, secondary] per gender. Per story the narrator takes its
 gender's primary (or `narrator_voice: "secondary"` in cast.json, so stories can alternate). A
 character never shares the narrator's voice: a character of the narrator's gender takes the other
 voice of that gender; a character of the opposite gender takes that gender's primary.
@@ -24,15 +25,27 @@ from . import expressive
 SCHEMA = "eav.cast/1"
 VOICES_SCHEMA = "eav.voices/1"
 VOICES = Path(__file__).resolve().parents[2] / "references" / "voices.json"
+VOICES_EN = Path(__file__).resolve().parents[2] / "references" / "voices-en.json"
+LANGUAGES = ("bn", "en")
 GENDERS = ("male", "female")
 SLOTS = ("primary", "secondary")
-# Indic Parler-TTS Bengali named speakers (ai4bharat/indic-parler-tts model card).
-SPEAKERS = {"male": ("Arjun", "Tapan", "Arnav"), "female": ("Aditi", "Rashmi", "Riya")}
+# Indic Parler-TTS named speakers per language (ai4bharat/indic-parler-tts model card). The card
+# states no English genders: Thoma, Raghav, Kabir / Mary, Tisha, Priya are assumed (spec risk R4)
+# and confirmed by listening to the audition.
+SPEAKERS = {"bn": {"male": ("Arjun", "Tapan", "Arnav"), "female": ("Aditi", "Rashmi", "Riya")},
+            "en": {"male": ("Thoma", "Raghav", "Kabir"), "female": ("Mary", "Tisha", "Priya")}}
 NOT_CHOSEN = "voices not chosen yet — run the audition"
 
 
 class VoicesNotChosen(ValueError):
     """references/voices.json still holds the placeholder (the owner has not picked)."""
+
+
+def voices_path(language: str = "bn") -> Path:
+    """The voices file of a language: bn references/voices.json (unchanged), en voices-en.json."""
+    if language not in LANGUAGES:
+        raise ValueError(f"no multi-voice cast for language {language!r} (only {', '.join(LANGUAGES)})")
+    return VOICES if language == "bn" else VOICES_EN
 
 
 def cast_path(root) -> Path:
@@ -121,11 +134,21 @@ def validate(cast: dict, title: str, revision: str, sha256: str, units: list) ->
     return errors
 
 
-def load_voices(path=None) -> dict:
-    path = path or VOICES
+def load_voices(path=None, language: str = "bn") -> dict:
+    """The voices file of `language` (default Bengali, as before); its language and speaker list
+    must be that language's (an Arjun in the English file is refused)."""
+    path = path or voices_path(language)
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if data.get("schema") != VOICES_SCHEMA:
         raise ValueError(f"{path}: schema must be {VOICES_SCHEMA}")
+    if language not in LANGUAGES:
+        raise ValueError(f"no multi-voice cast for language {language!r}")
+    if data.get("language") != language:
+        raise ValueError(f"{path}: language is {data.get('language')!r}, expected {language!r}")
+    want = {g: list(SPEAKERS[language][g]) for g in GENDERS}
+    if data.get("speakers") != want:
+        raise ValueError(f"{path}: speakers must be the {language} Indic Parler-TTS speakers "
+                         + "; ".join(f"{g} {', '.join(want[g])}" for g in GENDERS))
     return data
 
 
@@ -173,19 +196,21 @@ def resolve(cast: dict, voices: dict) -> dict:
     return {"narrator": narrator, "characters": characters}
 
 
-def job_cast(cast: dict, voices: dict, cast_sha256: str, table=None) -> dict:
+def job_cast(cast: dict, voices: dict, cast_sha256: str, table=None, language: str = "bn") -> dict:
     """What job narration carries (spec["cast"]): the resolved voices and the segments of every
     cast unit with each segment's voice and description. With `tone` (the expressive layer) every
     description is composed by eav.expressive from the table (references/expressive.json): a
     narrator segment from its unit's narration mood (calm by default), a character segment from
     its emotion; spec["cast"]["expressive"] then carries the tone, the moods, the narrator's
-    description per mood and the table the pauses and room tone come from."""
+    description per mood and the table the pauses and room tone come from. `language` picks the
+    table (bn expressive.json, en expressive-en.json); Bengali callers are unchanged."""
     who = resolve(cast, voices)
     tone = cast.get("tone")
     if tone is not None:
         # the reviewed file (its sha256 recorded), or a table given directly (its JSON digest)
-        digest = expressive.table_sha256() if table is None else _table_digest(table)
-        table = table or expressive.load()
+        digest = (expressive.table_sha256(language=language) if table is None
+                  else _table_digest(table))
+        table = table or expressive.load(language=language)
         moods = dict(cast.get("narration_moods") or {})
     segments = {}
     for key, segs in cast["units"].items():
@@ -302,7 +327,7 @@ def audition_passages(cast: dict, units: list) -> list:
 
 
 def audition_units(voices: dict, passages: list) -> list:
-    """Every Bengali speaker reads every passage: unit <speaker>-<passage> (e.g. arjun-male-line),
+    """Every speaker of the voices file reads every passage: unit <speaker>-<passage> (e.g. arjun-male-line),
     each with the template description of that speaker."""
     rows = []
     for g in GENDERS:
@@ -322,7 +347,7 @@ def pieces(units: list) -> int:
 STYLE_MOODS = ("sad", "fear")  # the narration mood the style audition prefers to show
 
 
-def style_audition(cast: dict, units: list, voices: dict, table=None) -> tuple:
+def style_audition(cast: dict, units: list, voices: dict, table=None, language: str = "bn") -> tuple:
     """(passages, rows) of the expressive-layer audition (`audition --style-audition`): four of the
     story's own lines in its chosen voices with their composed descriptions: a calm narration
     line, a narration line with a mood (sad or fear preferred), and two character lines with
@@ -330,7 +355,7 @@ def style_audition(cast: dict, units: list, voices: dict, table=None) -> tuple:
     if "tone" not in cast:
         raise ValueError("the cast has no tone: the style audition is for an expressive cast "
                          "(tone, narration_moods, character emotions)")
-    jc = job_cast(cast, voices, "", table)
+    jc = job_cast(cast, voices, "", table, language)
     ex = jc["expressive"]
     moods = ex["narration_moods"]
 

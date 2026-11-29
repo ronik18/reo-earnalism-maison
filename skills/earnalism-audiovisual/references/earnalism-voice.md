@@ -69,6 +69,21 @@ single-voice exactly as above: its `job.json` is byte-for-byte what it was, and
   dialogue of 20-160 characters. It never narrates a title. After import the takes are copied to
   `audition/<job_id>/<Speaker>/<passage>.wav` with `listening-set.json`, and per-speaker
   seconds, rates and truncation suspects are printed. The owner listens and records the choice.
+- **English voices (Aesop's fables, spec 2026-11-29 §7).** An English root with `specs/cast.json`
+  reads `references/voices-en.json` instead (`eav.cast.voices_path(language)`; the plan language
+  picks the file, `cast.LANGUAGES = ("bn", "en")`); Bengali roots read `references/voices.json`
+  exactly as before, and their tables, job rows and job ids are unchanged. Its speakers are the
+  model's English ones: male Thoma, Raghav, Kabir; female Mary, Tisha, Priya (the model card states
+  no genders: assumed, risk R4, confirmed by listening). `description_template` is the
+  `en_tisha::story` wording with the speaker's name substituted. It starts as `status:
+  "placeholder"` with `measured_wpm: null`; Claude picks the English cast from the English
+  audition (owner decision 28 Nov 2026: Claude picks; the owner hears the result) and records
+  `chosen_by`, `audition_job_id`, `male` / `female` as [primary, secondary] and `measured_wpm`
+  (the median words per minute of the chosen voices' takes, for `plan --wpm`). A Bengali speaker
+  in the English file, or an English one in the Bengali file, is refused. `eav audition` runs in
+  any root whose language is `bn` or `en` (any other is refused), with that language's six
+  speakers, and `--from` must name a title of the same language. English cast files carry
+  `tone`, so the expressive layer and the quality score gate (≥ 80) apply to them.
 
 ## Expressive layer (owner request, 28 Nov 2026)
 
@@ -77,7 +92,11 @@ expressive texture, emotion-aware and intelligently themed as per the content." 
 a title whose `specs/cast.json` carries the optional `tone`; a cast without it, and every title
 without a cast (e.g. বিচারক), is narrated exactly as above (job.json byte for byte). The schema
 stays `eav.cast/1`. All wording and numbers are data in `references/expressive.json`
-(`eav.expressive`), reviewable and deterministic.
+(`eav.expressive`), reviewable and deterministic. English titles use `references/expressive-en.json`
+(`eav.expressive.load(language="en")`): the same quality clause, tone values, moods, emotions,
+pauses, segment gaps and room tone, with the templates "with a natural Indian English accent" in
+place of "in fluent, natural standard Bengali" (English punctuation is the same set: `?!`, a
+trailing `...` `…` `—` `–`, closers including `"`).
 
 - **cast.json fields.** `tone: {pace: slow|moderate, expressivity: "slightly expressive" |
   "expressive", atmosphere: 2-6 English words, rationale}`; `narration_moods: {unit_key: happy |

@@ -37,7 +37,7 @@ def rms_dbfs(a) -> float:
 
 class DescriptionTests(unittest.TestCase):
     def test_every_role_and_emotion_keeps_the_quality_clause_and_the_speaker(self):
-        speakers = list(cast.SPEAKERS["male"]) + list(cast.SPEAKERS["female"])
+        speakers = list(cast.SPEAKERS["bn"]["male"]) + list(cast.SPEAKERS["bn"]["female"])
         combos = [("narrator", m) for m in (None, expressive.CALM) + expressive.NARRATION_MOODS]
         combos += [("character", e) for e in (None,) + expressive.SPEECH_EMOTIONS]
         seen = {}
@@ -81,6 +81,69 @@ class DescriptionTests(unittest.TestCase):
         self.assertEqual(mirror.read_bytes(), expressive.TABLE.read_bytes())
         with self.assertRaises(ValueError):
             expressive.describe(TABLE, "Arnav", TONE, "crowd")
+
+    def test_english_descriptions_compose(self):
+        """references/expressive-en.json (spec 2026-11-29 section 7): the English templates, every
+        other value the Bengali table's; Mary's narrator and character lines are Indian English."""
+        en = expressive.load(language="en")
+        self.assertEqual(expressive.table_path("en"), expressive.TABLE_EN)
+        self.assertEqual(expressive.TABLE_EN.name, "expressive-en.json")
+        self.assertEqual(expressive.table_sha256(language="en"),
+                         hashlib.sha256(expressive.TABLE_EN.read_bytes()).hexdigest())
+        self.assertEqual((en["schema"], en["language"]), (expressive.SCHEMA, "en"))
+        self.assertEqual(en["narrator_template"],
+                         "{speaker} narrates a {atmosphere} story with a natural Indian English "
+                         "accent, in a warm, clear voice with a moderate pitch and {expressivity} "
+                         "intonation, {mood}, at a {pace} pace. {quality}")
+        self.assertEqual(en["character_template"],
+                         "{speaker} speaks with a natural Indian English accent in a {emotion} "
+                         "conversational tone, with a moderate pitch and {expressivity} intonation, "
+                         "at a {pace} pace. {quality}")
+        templates = ("language", "narrator_template", "character_template")
+        self.assertEqual(set(en), set(TABLE))
+        self.assertEqual({k: v for k, v in en.items() if k not in templates},
+                         {k: v for k, v in TABLE.items() if k not in templates})
+        approved = cast.load_voices(language="en")["description_template"]
+        self.assertIn(en["quality_clause"], approved)
+        for p in ("?", "!", "...", "\u2026", "\u2014", "\u2013", '"'):
+            self.assertTrue(p in en["pauses"]["question_exclaim_marks"]
+                            or p in en["pauses"]["trailing_marks"] or p in en["pauses"]["closers"], p)
+        mirror = Path(__file__).resolve().parents[4] / ".agents" / "skills" / \
+            "earnalism-audiovisual" / "references" / "expressive-en.json"
+        self.assertEqual(mirror.read_bytes(), expressive.TABLE_EN.read_bytes())
+        with self.assertRaises(ValueError):  # each file is its own language
+            expressive.load(expressive.TABLE, language="en")
+        with self.assertRaises(ValueError):
+            expressive.load(expressive.TABLE_EN)
+        with self.assertRaises(ValueError):
+            expressive.table_path("hi")
+        combos = [("narrator", m) for m in (None, expressive.CALM) + expressive.NARRATION_MOODS]
+        combos += [("character", e) for e in (None,) + expressive.SPEECH_EMOTIONS]
+        for tone in (TONE, {**TONE, "pace": "moderate", "expressivity": "expressive"}):
+            for role, emo in combos:
+                d = expressive.describe(en, "Mary", tone, role, emo)
+                self.assertTrue(d.startswith("Mary "), d)
+                self.assertIn("natural Indian English accent", d)
+                self.assertNotIn("Bengali", d)
+                self.assertTrue(d.endswith(en["quality_clause"]))
+        # through job_cast with the English voices: every composed description is Indian English
+        from tests.test_cast import english_chosen
+        doc = {"narrator": {"gender": "female"}, "tone": dict(TONE),
+               "characters": {"Lion (1)": {"gender": "male"}, "Mouse (1)": {"gender": "female"}},
+               "narration_moods": {"s01-001": "fear"},
+               "units": {"s01-002": [{"text": "The Mouse said, ", "role": "narrator"},
+                                     {"text": '"Let me go."', "role": "character",
+                                      "speaker": "Mouse (1)", "emotion": "fear"}]}}
+        jc = cast.job_cast(doc, english_chosen(), "0" * 64, language="en")
+        self.assertEqual(jc["expressive"]["table_sha256"], expressive.table_sha256(language="en"))
+        self.assertEqual(jc["narrator"]["speaker"], "Mary")
+        self.assertEqual(jc["characters"]["Mouse (1)"]["speaker"], "Tisha")
+        texts = list(jc["expressive"]["narrator_descriptions"].values()) + [
+            s["description"] for s in jc["segments"]["s01-002"]]
+        self.assertTrue(any(t.startswith("Mary narrates") for t in texts))
+        for t in texts:
+            self.assertIn("natural Indian English accent", t)
+            self.assertNotIn("Bengali", t)
 
     def test_tone_errors(self):
         self.assertEqual(expressive.tone_errors(TONE), [])

@@ -1122,6 +1122,137 @@ class CliTests(RoundTwo, unittest.TestCase):
             for u in SOURCE["units"]))
 
 
+EN_PARAS = [
+    ("e1", "heading", "The Lion and the Mouse"),
+    ("e2", "paragraph", "A Lion lay asleep in the forest, his great head resting on his paws, while "
+                        "the birds sang softly in the branches above him."),
+    ("e3", "paragraph", 'The Lion roared, "Who dares to wake me from my sleep?"'),
+    ("e4", "paragraph", 'The little Mouse cried, "Please let me go, and one day I will repay you."'),
+]
+EN_SOURCE = {
+    "language": "en", "edition_id": "e-aesop", "revision_id": "r-aesop-1",
+    "content_sha256": "a" * 64, "rights": {"reader": ["preview", "read"]},
+    "public_domain_evidence": True, "state": "live", "assets": [], "timing_maps": [],
+    "units": [{"unit_id": "u-1", "title": "The Lion and the Mouse",
+               "paragraphs": [{"anchor_id": a, "kind": k, "text": t} for a, k, t in EN_PARAS]}],
+}
+EN_TONE = {"pace": "moderate", "expressivity": "slightly expressive",
+           "atmosphere": "gentle forest fable", "rationale": "a short moral tale"}
+
+
+class EnglishAuditionTests(unittest.TestCase):
+    """English Indic Parler voices (spec 2026-11-29 section 7): `eav audition` runs in an English
+    root with references/voices-en.json; any other language is refused."""
+    TITLE = "aesop-test"
+
+    def setUp(self):
+        from eav import cast
+        self.cast = cast
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.d = Path(tmp.name)
+        self.root = self.d / "titles" / self.TITLE
+        src = self.d / "src.json"
+        src.write_text(json.dumps(EN_SOURCE), encoding="utf-8")
+        self.rates = self.d / "rates.json"
+        self.rates.write_text(json.dumps(RATES), encoding="utf-8")
+        self.assertEqual(run("init", src, "--root", self.root, "--slug", self.TITLE)[0], 0)
+        self.assertEqual(run("plan", "--root", self.root)[0], 0)
+        self.units = cli._plan_units(json.loads((self.root / "plan.json").read_text()))
+        doc = {"schema": "eav.cast/1", "title": self.TITLE,
+               "source_revision": EN_SOURCE["revision_id"],
+               "source_sha256": EN_SOURCE["content_sha256"],
+               "narrator": {"gender": "female", "rationale": "a gentle storyteller"},
+               "characters": {"Lion (1)": {"gender": "male", "note": "he"},
+                              "Mouse (1)": {"gender": "female", "note": "assumed"}},
+               "tone": dict(EN_TONE), "units": {}, "notes": ""}
+        for u in self.units:
+            t = u["text"]
+            if '"' in t:
+                i = t.index('"')
+                who = "Lion (1)" if "Lion" in t[:i] else "Mouse (1)"
+                doc["units"][u["unit_key"]] = [
+                    {"text": t[:i], "role": "narrator"},
+                    {"text": t[i:], "role": "character", "speaker": who,
+                     "emotion": "anger" if who == "Lion (1)" else "fear"}]
+        self.assertEqual(len(doc["units"]), 2)
+        (self.root / "specs").mkdir(exist_ok=True)
+        (self.root / "specs" / "cast.json").write_text(json.dumps(doc), encoding="utf-8")
+        self.doc = doc
+
+    def job_json(self, job_id):
+        with zipfile.ZipFile(self.root / "jobs" / job_id / "inputs.zip") as z:
+            return json.loads(z.read("job.json"))
+
+    def test_audition_runs_in_an_english_root(self):
+        voices = json.loads(self.cast.VOICES_EN.read_text(encoding="utf-8"))
+        self.assertEqual(voices["status"], "placeholder")  # the audition needs no choice yet
+        bengali = self.cast.VOICES.read_bytes()
+        code, out = run("audition", "--root", self.root, "--rates", self.rates)
+        self.assertEqual(code, 0, out)
+        job_id = next((self.root / "jobs").iterdir()).name
+        self.assertTrue(job_id.startswith("audition-"), job_id)
+        self.assertIn(f"Built audition job {job_id}: 18 takes", out)
+        self.assertIn("Thoma, Raghav, Kabir, Mary, Tisha, Priya x 3 passages", out)
+        job = self.job_json(job_id)
+        self.assertEqual(len(job["units"]), 6 * 3)
+        passages = job["audition"]["passages"]
+        self.assertEqual([p["passage"] for p in passages], ["narration", "male-line", "female-line"])
+        self.assertTrue(passages[0]["text"].startswith("A Lion lay asleep"))
+        self.assertEqual(passages[1]["text"], '"Who dares to wake me from my sleep?"')
+        self.assertTrue(passages[2]["text"].startswith('"Please let me go'))
+        self.assertEqual(job["audition"]["speakers"], {"male": ["Thoma", "Raghav", "Kabir"],
+                                                       "female": ["Mary", "Tisha", "Priya"]})
+        for u in job["units"]:
+            self.assertEqual(u["description"], voices["description_template"].format(
+                speaker=u["voice"]))
+            self.assertIn("natural Indian English accent", u["description"])
+            self.assertNotIn("Bengali", u["description"])
+            self.assertTrue(u["unit_key"].startswith(u["voice"].lower() + "-"))
+        self.assertEqual({u["voice"] for u in job["units"]},
+                         {"Thoma", "Raghav", "Kabir", "Mary", "Tisha", "Priya"})
+        self.assertEqual(self.cast.VOICES.read_bytes(), bengali)
+        # the cast file carries tone, so the English title is expressive (score gate >= 80);
+        # its narration waits for the voice choice in voices-en.json
+        code, out = run("job", "narration", "--root", self.root, "--rates", self.rates)
+        self.assertEqual(code, 2, out)
+        self.assertIn("voices not chosen yet", out)
+        self.assertIn("voices-en.json", out)
+
+    def test_english_cast_job_uses_the_english_voices_and_table(self):
+        from eav import expressive
+        from tests.test_cast import english_chosen
+        chosen = self.d / "voices-en.json"
+        chosen.write_text(json.dumps(english_chosen()), encoding="utf-8")
+        with mock.patch.object(self.cast, "VOICES_EN", chosen):
+            code, out = run("job", "narration", "--root", self.root, "--rates", self.rates,
+                            "--job-id", "narration-en1")
+        self.assertEqual(code, 0, out)
+        self.assertIn("narrator Mary (female, primary)", out)
+        self.assertIn("expressive-en.json", out)
+        job = self.job_json("narration-en1")
+        self.assertEqual(job["cast"]["characters"], {"Lion (1)": "Thoma", "Mouse (1)": "Tisha"})
+        self.assertEqual(job["cast"]["expressive"]["table_sha256"],
+                         expressive.table_sha256(language="en"))
+        for u in job["units"]:
+            for d in [u["description"]] + [s["description"] for s in u.get("segments", [])]:
+                self.assertIn("natural Indian English accent", d)
+                self.assertNotIn("Bengali", d)
+            self.assertIn("pause_rule", u)
+
+    def test_audition_refuses_other_languages(self):
+        real = cli._plan
+        with mock.patch.object(cli, "_plan", lambda rec: {**real(rec), "language": "hi"}):
+            code, out = run("audition", "--root", self.root, "--rates", self.rates)
+        self.assertEqual(code, 2, out)
+        self.assertIn("not 'hi'", out)
+        self.assertFalse((self.root / "jobs").exists() and any((self.root / "jobs").iterdir()))
+        with self.assertRaises(cli.Stop):
+            with mock.patch.object(cli, "_plan", lambda rec: {**real(rec), "language": "hi"}):
+                cli.cmd_audition(mock.Mock(root=self.root, source=None, style_audition=False,
+                                           rates=self.rates, job_id=None))
+
+
 class SentenceSanity(unittest.TestCase):
     def test_fixture_a2_has_two_sentences(self):
         self.assertEqual(len(sentences(PARAS[1][2])), 2)

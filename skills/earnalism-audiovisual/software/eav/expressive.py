@@ -4,7 +4,8 @@ punctuation- and structure-aware pauses, and room tone instead of digital silenc
 It applies only to a title whose specs/cast.json carries `tone` (eav.cast/1 optional fields:
 `tone`, `narration_moods`, and `emotion` on character segments). Every other title, with or without
 a cast file, is narrated exactly as before. All wording, pause lengths and room-tone settings are
-data in references/expressive.json; this module only composes them, deterministically.
+data in references/expressive.json (Bengali) or references/expressive-en.json (English, spec
+2026-11-29 §7: same values, English templates); this module only composes them, deterministically.
 """
 import hashlib
 import json
@@ -13,6 +14,8 @@ from pathlib import Path
 
 SCHEMA = "eav.expressive/1"
 TABLE = Path(__file__).resolve().parents[2] / "references" / "expressive.json"
+TABLE_EN = Path(__file__).resolve().parents[2] / "references" / "expressive-en.json"
+LANGUAGES = ("bn", "en")
 PACES = ("slow", "moderate")
 EXPRESSIVITIES = ("slightly expressive", "expressive")
 # Indic Parler-TTS Bengali emotion prompts (model card), plus "conversation" as the speech default.
@@ -24,11 +27,20 @@ MAX_MOOD_SHARE = 0.4  # narration_moods marks clear departures only
 TONE_KEYS = ("pace", "expressivity", "atmosphere", "rationale")
 
 
-def load(path=None) -> dict:
-    path = Path(path or TABLE)
+def table_path(language: str = "bn") -> Path:
+    """The table of a language: bn references/expressive.json (unchanged), en expressive-en.json."""
+    if language not in LANGUAGES:
+        raise ValueError(f"no expressive table for language {language!r} (only {', '.join(LANGUAGES)})")
+    return TABLE if language == "bn" else TABLE_EN
+
+
+def load(path=None, language: str = "bn") -> dict:
+    path = Path(path or table_path(language))
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("schema") != SCHEMA:
         raise ValueError(f"{path}: schema must be {SCHEMA}")
+    if data.get("language") != language:
+        raise ValueError(f"{path}: language is {data.get('language')!r}, expected {language!r}")
     missing = [m for m in (CALM,) + NARRATION_MOODS if m not in data["narration_moods"]]
     missing += [e for e in SPEECH_EMOTIONS if e not in data["speech_emotions"]]
     if missing:
@@ -36,8 +48,8 @@ def load(path=None) -> dict:
     return data
 
 
-def table_sha256(path=None) -> str:
-    return hashlib.sha256(Path(path or TABLE).read_bytes()).hexdigest()
+def table_sha256(path=None, language: str = "bn") -> str:
+    return hashlib.sha256(Path(path or table_path(language)).read_bytes()).hexdigest()
 
 
 def tone_errors(tone) -> list:

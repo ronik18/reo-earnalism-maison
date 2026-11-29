@@ -1998,17 +1998,21 @@ def _cast_spec(rec, plan):
     if not cast.cast_path(rec.root).is_file():
         return None
     data, path = _current_cast(rec, plan)
+    lang = plan["language"]
     try:
-        return cast.job_cast(data, cast.load_voices(), sha256_file(path))
+        voices_file = cast.voices_path(lang)
+        return cast.job_cast(data, cast.load_voices(language=lang), sha256_file(path),
+                             language=lang)
     except cast.VoicesNotChosen:
         raise Stop(f"{rec.data['title_slug']} has a cast ({path}) but {cast.NOT_CHOSEN} "
-                   f"({cast.VOICES} holds the placeholder). Nothing was reserved or written.",
+                   f"({voices_file} holds the placeholder). Nothing was reserved or written.",
                    f"{PROG} audition --root {rec.root} --rates <rates.json>; after its import the owner "
-                   f"listens and records 2 male + 2 female voices ([primary, secondary]) in {cast.VOICES}; "
+                   f"listens and records 2 male + 2 female voices ([primary, secondary]) in {voices_file}; "
                    "then rerun this job") from None
     except (KeyError, ValueError) as e:
-        raise Stop(f"the owner's voice choice in {cast.VOICES} is not usable: {e}",
-                   f"Correct {cast.VOICES} (two different speakers per gender, each with its "
+        where = cast.voices_path(lang) if lang in cast.LANGUAGES else "the voices file"
+        raise Stop(f"the owner's voice choice in {where} is not usable: {e}",
+                   f"Correct {where} (two different speakers per gender, each with its "
                    "description), then rerun") from None
 
 
@@ -2218,18 +2222,25 @@ def _audition_cast(rec, given):
 
 
 def cmd_audition(args):
-    """Each of the six Bengali Parler speakers reads the same three short passages of a real story
+    """Each of the six Parler speakers of the root's language (cast.SPEAKERS: Bengali, or English
+    from references/voices-en.json) reads the same three short passages of a real story
     (narration, a male line, a female line) as one narration job under target `audition`."""
     rec = _record(args.root)
     plan = _plan(rec)
-    if plan["language"] != "bn":
-        raise Stop("the audition is for the Bengali multi-voice cast", "Run it in a Bengali title root")
+    lang = plan["language"]
+    if lang not in cast.LANGUAGES:
+        raise Stop(f"the audition is for a multi-voice cast in {', '.join(cast.LANGUAGES)}, not "
+                   f"{lang!r}", "Run it in a Bengali or English title root")
     data, path, src, units = _audition_cast(rec, args.source)
+    if _plan(src)["language"] != lang:
+        raise Stop(f"--from {src.data['title_slug']} is in {_plan(src)['language']}, this root in "
+                   f"{lang}", "Pass --from a title of the same language")
+    voices_file = cast.voices_path(lang)
     style = bool(getattr(args, "style_audition", False))
     try:
-        voices = cast.load_voices()
+        voices = cast.load_voices(language=lang)
         if style:  # the expressive layer in the owner's chosen voices, on the story's own lines
-            passages, rows = cast.style_audition(data, units, voices)
+            passages, rows = cast.style_audition(data, units, voices, language=lang)
             speakers = {g: [n for n in voices["speakers"][g] if n in {p["voice"] for p in passages}]
                         for g in cast.GENDERS}
         else:
@@ -2239,7 +2250,7 @@ def cmd_audition(args):
     except cast.VoicesNotChosen:
         raise Stop(f"the style audition plays the chosen voices, but {cast.NOT_CHOSEN}",
                    f"{PROG} audition --root {rec.root} --rates <rates.json> first; the owner records "
-                   f"the voices in {cast.VOICES}") from None
+                   f"the voices in {voices_file}") from None
     except (KeyError, ValueError) as e:
         raise Stop(f"audition not built: {e}", "Choose another --from title"
                    + (" with an expressive cast (tone, narration_moods, character emotions)"
@@ -2257,7 +2268,7 @@ def cmd_audition(args):
             "audition": {"from": src.data["title_slug"], "cast_sha256": sha256_file(path),
                          "source_revision": src.data["source"]["revision_id"],
                          "passages": passages, "speakers": speakers,
-                         **({"style": True, "expressive_sha256": expressive.table_sha256()}
+                         **({"style": True, "expressive_sha256": expressive.table_sha256(language=lang)}
                             if style else {})}}
     rates = _json(args.rates)
     try:
@@ -2304,6 +2315,8 @@ def cmd_audition(args):
 
 def _audition_report(rec, job):
     """After an audition import: the listening set per speaker and each speaker's rates."""
+    lang = _plan(rec)["language"]
+    voices_file, table_file = cast.voices_path(lang), expressive.table_path(lang)
     with zipfile.ZipFile(job["inputs_zip"]) as z:
         data = json.loads(z.read("job.json"))
     folder = rec.root / "narration" / job["job_id"]
@@ -2337,10 +2350,10 @@ def _audition_report(rec, job):
         "job_id": job["job_id"], "from": data["audition"]["from"],
         "passages": data["audition"]["passages"], "speakers": data["audition"]["speakers"],
         "stats": stats, "choose": (
-            f"listen to the expressive layer ({expressive.TABLE}); approve it or adjust the phrase, "
+            f"listen to the expressive layer ({table_file}); approve it or adjust the phrase, "
             "pause and room-tone table before the full narration run"
             if data["audition"].get("style") else
-            f"2 male + 2 female, [primary, secondary], in {cast.VOICES}")})
+            f"2 male + 2 female, [primary, secondary], in {voices_file}")})
     rec.event("audition", "imported", {"job_id": job["job_id"], "folder": _rel(rec, out),
                                        "stats": stats})
     print(f"Audition listening set: {out} (one folder per speaker, one WAV per passage).")
@@ -2355,10 +2368,10 @@ def _audition_report(rec, job):
                    if st["suspect"] else "; no truncation suspect"))
     if data["audition"].get("style"):
         print(f"The owner listens to the expressive layer and approves it (or the table "
-              f"{expressive.TABLE} is adjusted) before the full run; no title's narration changed.")
+              f"{table_file} is adjusted) before the full run; no title's narration changed.")
     else:
         print(f"The owner listens and records 2 male + 2 female voices ([primary, secondary]) in "
-              f"{cast.VOICES}; no title's narration changed.")
+              f"{voices_file}; no title's narration changed.")
 
 
 def cmd_job(args):
@@ -2430,7 +2443,8 @@ def cmd_job(args):
               f"in segments ({items} Parler generations).")
         if c.get("expressive"):
             ex = c["expressive"]
-            print(f"Expressive layer ({expressive.TABLE}): tone {ex['tone']['pace']}/"
+            print(f"Expressive layer ({expressive.table_path(_plan(rec)['language'])}): tone "
+                  f"{ex['tone']['pace']}/"
                   f"{ex['tone']['expressivity']}/'{ex['tone']['atmosphere']}', "
                   f"{len(ex['narration_moods'])} narration mood(s); composed descriptions, "
                   "punctuation-aware pauses and room tone are recorded per unit in job.json.")
@@ -4116,8 +4130,9 @@ def _status_cast(rec):
     except Stop as e:
         print(f"  cast file {path}: STALE or invalid, refused by job narration ({str(e)[:240]})")
         return
+    lang = _plan(rec)["language"]
     try:
-        c = cast.job_cast(data, cast.load_voices(), sha256_file(path))
+        c = cast.job_cast(data, cast.load_voices(language=lang), sha256_file(path), language=lang)
     except (KeyError, ValueError) as e:  # VoicesNotChosen is a ValueError
         print(f"  cast file {path}: narrator {data['narrator']['gender']}, "
               f"{len(data['characters'])} character(s), {len(data['units'])} segmented unit(s); "
