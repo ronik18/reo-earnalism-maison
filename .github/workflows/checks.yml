@@ -40,7 +40,9 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       - run: python manage.py check
       - run: python -m unittest discover -s skills/earnalism-audiobook-go-live/scripts -p 'test_plan_voice.py'
-      - run: pip install numpy==2.5.3 && python -m unittest discover -s skills/earnalism-audiovisual/software/tests -t skills/earnalism-audiovisual/software
+      - run: pip install -r skills/earnalism-audiovisual/software/requirements-test.txt
+      - run: python -m pytest -q -p no:cacheprovider tests
+        working-directory: skills/earnalism-audiovisual/software
       - run: pip install playwright==1.63.0 && python -m playwright install --with-deps chromium
       - run: python -m unittest discover -s skills/earnalism-security-monitor/scripts/tests -t skills/earnalism-security-monitor/scripts
       - run: python manage.py makemigrations --check --dry-run
