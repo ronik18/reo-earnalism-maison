@@ -1,9 +1,11 @@
 import copy
+import hashlib
 import re
 import zipfile
 import json
 import math
 from pathlib import Path
+from unittest import mock
 
 import pytest
 
@@ -204,7 +206,8 @@ def test_approve_needs_two_distinct_people_and_a_valid_plan():
     with pytest.raises(ValueError, match="R3"):
         shotplan.approve(bad, "claude", "reviewer")
     a = shotplan.approve(p, "claude", "reviewer", at="2026-11-27T10:00:00+00:00")
-    assert a["approved"] == {"by": "claude", "at": "2026-11-27T10:00:00+00:00", "reviewer": "reviewer"}
+    assert a["approved"] == {"by": "claude", "at": "2026-11-27T10:00:00+00:00", "reviewer": "reviewer",
+                             "plan_sha256": shotplan.plan_sha256(p)}
     assert "approved" not in p  # the input plan is not mutated
 
 
@@ -273,8 +276,9 @@ def test_stills_job_refused_after_input_edit(tmp_path):
 
 # ----------------------------------------------------------------------------- CLI
 def _title(tmp_path, wan_limit=2):
-    """A title root with scene 14 (the reference scene: two wan shots, 3 and 9). `wan_limit` is the title's own
-    orchestrate.json max_wan_shots_per_scene (None: no file, so rates.json or the default of 1 applies)."""
+    """A title root with scene 14 (the reference scene: two wan shots, 3 and 9). `wan_limit` is the rates.json
+    film_max_wan_shots_per_scene the title's orchestrate.json names (the owner-set limit; a title's own
+    max_wan_shots_per_scene may only lower it, I-C). None: no orchestrate.json, so the default of 1 applies."""
     from tests.test_cli import SOURCE, run  # the shared CLI runner and source
     src = tmp_path / "src.json"
     src.write_text(json.dumps(SOURCE), encoding="utf-8")
@@ -289,7 +293,9 @@ def _title(tmp_path, wan_limit=2):
     inp.mkdir(parents=True)
     (inp / "f01s014.input.json").write_text(json.dumps({**FIX["input"], "timing": FIX["timing"]}), encoding="utf-8")
     if wan_limit is not None:
-        (root / "orchestrate.json").write_text(json.dumps({"max_wan_shots_per_scene": wan_limit}), encoding="utf-8")
+        (root / "title-rates.json").write_text(json.dumps({**USD_RATES, "film_max_wan_shots_per_scene": wan_limit}),
+                                               encoding="utf-8")
+        (root / "orchestrate.json").write_text(json.dumps({"rates": "title-rates.json"}), encoding="utf-8")
     return root, run
 
 
@@ -496,7 +502,7 @@ def _config(root, cfg):
 
 def _rates(tmp_path, **extra):
     p = tmp_path / "rates.json"
-    p.write_text(json.dumps({**USD_RATES, **extra}), encoding="utf-8")
+    p.write_text(json.dumps({**USD_RATES, "film_max_wan_shots_per_scene": 2, **extra}), encoding="utf-8")
     return p
 
 
@@ -506,11 +512,21 @@ def test_the_default_limit_is_one_and_the_owners_decision_is_in_rates_json():
     assert rates["film_max_wan_shots_per_scene"] == 1
 
 
-def test_limit_order_title_config_then_rates_then_default():
+def test_limit_is_rates_then_default_and_the_title_may_only_lower_it():
+    """I-C: the limit is min(orchestrate.json, rates.json or 1 when rates is absent); a title value above it is
+    refused and points at the owner's override."""
     assert shotplan.wan_limit({}, {}) == (1, "the default")
     assert shotplan.wan_limit({}, {"film_max_wan_shots_per_scene": 2}) == (2, "rates.json film_max_wan_shots_per_scene")
     assert shotplan.wan_limit({"max_wan_shots_per_scene": 0}, {"film_max_wan_shots_per_scene": 2}) == \
         (0, "orchestrate.json max_wan_shots_per_scene")
+    assert shotplan.wan_limit({"max_wan_shots_per_scene": 1}, {"film_max_wan_shots_per_scene": 2}) == \
+        (1, "orchestrate.json max_wan_shots_per_scene")
+    assert shotplan.wan_limit({"max_wan_shots_per_scene": 2}, {"film_max_wan_shots_per_scene": 2})[0] == 2
+    assert shotplan.wan_limit({"max_wan_shots_per_scene": 0}, {}) == (0, "orchestrate.json max_wan_shots_per_scene")
+    for title, rates in (({"max_wan_shots_per_scene": 2}, {}), ({"max_wan_shots_per_scene": 4},
+                                                                 {"film_max_wan_shots_per_scene": 1})):
+        with pytest.raises(ValueError, match=r"may only lower.*--allow-wan-over"):
+            shotplan.wan_limit(title, rates)
     for bad in (-1, 1.5, True, "1", None):
         with pytest.raises(ValueError, match="max_wan_shots_per_scene"):
             shotplan.wan_limit({"max_wan_shots_per_scene": bad}, {})
@@ -574,13 +590,17 @@ def test_plan_shots_cli_refuses_an_over_limit_plan_at_the_default(tmp_path):
     assert "approved" not in plan
 
 
-def test_plan_shots_cli_reads_the_title_limit_before_rates(tmp_path):
+def test_plan_shots_cli_title_limit_only_lowers_the_rates_limit(tmp_path):
     root, run = _title(tmp_path, wan_limit=None)
     rates = _rates(tmp_path, film_max_wan_shots_per_scene=1)
     assert run(*_args(root, "--rates", rates))[0] == 1                      # rates.json: 1
     _config(root, {"max_wan_shots_per_scene": 2})
-    code, out = run(*_args(root, "--rates", rates))                         # the title's own value wins
-    assert code == 0 and "R12:" not in out, out
+    code, out = run(*_args(root, "--rates", rates))                         # I-C: a title value cannot raise it
+    assert code == 2 and "may only lower" in out and "--allow-wan-over" in out, out
+    assert not (root / "film" / "film-01" / "shots" / "f01s014.json").read_text(encoding="utf-8").count('"approved"')
+    _config(root, {"max_wan_shots_per_scene": 1})
+    code, out = run(*_args(root, "--rates", _rates(tmp_path, film_max_wan_shots_per_scene=2)))
+    assert code == 1 and "limit of 1" in out and "orchestrate.json max_wan_shots_per_scene" in out, out   # lower: used
     _config(root, {})
     assert run(*_args(root, "--rates", _rates(tmp_path, film_max_wan_shots_per_scene=2)))[0] == 0
     _config(root, {"max_wan_shots_per_scene": "two"})
@@ -608,13 +628,12 @@ def test_plan_shots_cli_override_is_recorded_in_the_approval(tmp_path):
 def test_plan_shots_cli_estimate_shows_us_dollars_per_scene_from_the_modal_rates(tmp_path):
     from eav import budget, modal_run
     root, run = _title(tmp_path)
-    _config(root, {"max_wan_shots_per_scene": 2})
     rates = _rates(tmp_path)
     code, out = run(*_args(root, "--rates", rates))
     assert code == 0, out
     sp = json.loads((root / "film" / "film-01" / "shots" / "f01s014.json").read_text(encoding="utf-8"))
     r = json.loads(rates.read_text(encoding="utf-8"))
-    stills = colab_jobs.derive_compute("stills", {}, r, len(sp["shots"]))
+    stills = colab_jobs.derive_compute("stills", {}, r, 3 * len(sp["shots"]))
     usd = modal_run.usd_estimate(budget.gpu_seconds(stills, r), ["L4"], r)
     assert f"US${usd:.2f}" not in out                                        # the scene total is more than its stills
     m = re.search(r"cost per scene: US\$(\d+\.\d\d) ", out)
@@ -632,9 +651,10 @@ def test_plan_shots_cli_estimate_shows_us_dollars_per_scene_from_the_modal_rates
 
 def test_plan_shots_cli_without_rates_still_plans_and_says_the_cost_is_not_estimated(tmp_path):
     root, run = _title(tmp_path)
-    _config(root, {"max_wan_shots_per_scene": 2})
+    _config(root, {})                                                        # no rates: the limit is 1, so R12 fails
     code, out = run(*_args(root))
-    assert code == 0 and "US$" not in out and "not estimated" in out, out
+    assert code == 1 and "US$" not in out and "not estimated" in out, out
+    assert (root / "film" / "film-01" / "shots" / "f01s014.json").is_file()
 
 
 # ----------------------------------------------------------------------------- fix round 1
@@ -670,7 +690,7 @@ def test_a_missing_rates_file_is_a_clear_refusal(tmp_path):
     root, run = _title(tmp_path)
     code, out = run(*_args(root, "--rates", tmp_path / "nope.json"))
     assert code == 2 and "nope.json" in out and "cannot be read" in out, out
-    _config(root, {"rates": "gone/rates.json", "max_wan_shots_per_scene": 2})   # relative to orchestrate.json
+    _config(root, {"rates": "gone/rates.json"})                              # relative to orchestrate.json
     code, out = run(*_args(root))
     assert code == 2 and "gone" in out and "rates.json" in out, out
 
@@ -733,3 +753,46 @@ def test_approval_binds_the_wan_shots_it_approved(tmp_path):
 def test_a_plan_approved_before_r12_still_passes_unchanged(tmp_path):
     film, _ = _approved_film(tmp_path)                                       # no wan_shots record: scene 14 as approved
     assert "wan_shots" not in shotplan.require_approved(film, "f01s014")["approved"]
+
+
+# ----------------------------------------------------------------------------- final fix wave
+def test_estimate_prices_three_stills_candidates_per_shot():
+    """Minor 1: the real stills job renders 3 candidates per shot (the runbook), so the estimate prices 3 per shot."""
+    sp = _plan()
+    seen = []
+    real = colab_jobs.derive_compute
+
+    def spy(kind, spec, rates, items):
+        seen.append((kind, items))
+        return real(kind, spec, rates, items)
+    with mock.patch.object(colab_jobs, "derive_compute", spy):
+        cli._scene_usd(sp, USD_RATES)
+    assert ("stills", 3 * len(sp["shots"])) in seen
+    assert cli.STILLS_CANDIDATES_PER_SHOT == 3
+
+
+def test_approval_records_the_plan_hash_and_require_approved_refuses_a_mismatch(tmp_path):
+    """Minor 2: the approval records the sha256 of the canonical JSON of the shots; a longer Wan shot under the same
+    shot numbers no longer passes require_approved."""
+    film, _ = _approved_film(tmp_path)
+    f = shotplan.paths(film, "f01s014")["plan"]
+    sp = json.loads(f.read_text(encoding="utf-8"))
+    assert sp["approved"]["plan_sha256"] == shotplan.plan_sha256(sp) == hashlib.sha256(
+        json.dumps(sp["shots"], sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
+    shotplan.require_approved(film, "f01s014")
+    for s in sp["shots"]:
+        if s["n"] == 9:
+            s["actions"] = s["actions"] + ["one more action"]                 # same Wan shot numbers, edited shot
+    f.write_text(json.dumps(sp), encoding="utf-8")
+    with pytest.raises(shotplan.NotApproved, match="shot list of scene f01s014 changed since approval"):
+        shotplan.require_approved(film, "f01s014")
+
+
+def test_an_approval_without_a_plan_hash_passes_unchanged(tmp_path):
+    """Minor 2: approvals from before the hash (scene 14's) carry none and pass as before."""
+    film, _ = _approved_film(tmp_path)
+    f = shotplan.paths(film, "f01s014")["plan"]
+    sp = json.loads(f.read_text(encoding="utf-8"))
+    del sp["approved"]["plan_sha256"]
+    f.write_text(json.dumps(sp), encoding="utf-8")
+    assert "plan_sha256" not in shotplan.require_approved(film, "f01s014")["approved"]

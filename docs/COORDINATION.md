@@ -34,6 +34,10 @@ shared file, a provider job or a release, and updates its own row when its lane 
   guards (the month cap, run-once claims, the re-run guard and dollar settlement) move into `modal_run.py` in one
   reviewed change.
 - **Colab.** Only the audiovisual lane books Colab film/stills/clip jobs, and each one is booked before it runs.
+  Colab bookings through orchestrate happen in one checkout at a time (ruling, 29 Nov 2026; the ledger lock holds
+  within one checkout only). Pull the ledger (git pull of the branch holding
+  `production/audiovisual/allowance-ledger.json`) before `orchestrate --run`, and commit and push the ledger right
+  after; `orchestrate --run` prints this reminder whenever it reserved Colab CU.
 - **ElevenLabs.** Only the integration line, for narration. The audiovisual lane asks before generating any voice.
 - **Ledger.** `production/audiovisual/allowance-ledger.json` exists on both lines. On merge, keep the **union of
   entries**, never one side's file. A job id appears once; when both sides hold the same id, keep the settled state.

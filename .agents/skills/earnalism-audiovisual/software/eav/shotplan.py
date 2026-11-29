@@ -285,14 +285,23 @@ def _int_setting(value, name: str, where: str) -> int:
 
 
 def wan_limit(title_config: dict, rates: dict) -> tuple:
-    """(limit, where it came from): the title's own orchestrate.json max_wan_shots_per_scene, else rates.json
-    film_max_wan_shots_per_scene, else WAN_LIMIT_DEFAULT. A value that is not a whole number >= 0 is a ValueError."""
-    if WAN_LIMIT_KEY in (title_config or {}):
-        return _int_setting(title_config[WAN_LIMIT_KEY], WAN_LIMIT_KEY, "orchestrate.json"), f"orchestrate.json {WAN_LIMIT_KEY}"
+    """(limit, where it came from): min(the title's own orchestrate.json max_wan_shots_per_scene, rates.json
+    film_max_wan_shots_per_scene or WAN_LIMIT_DEFAULT when rates.json lacks it). rates.json is the owner-set value; the
+    title's file (the operator's) may only lower it (I-C ruling, 29 Nov 2026): a higher title value is a ValueError
+    that points at the owner's override. A value that is not a whole number >= 0 is a ValueError."""
     if WAN_LIMIT_RATES_KEY in (rates or {}):
-        return (_int_setting(rates[WAN_LIMIT_RATES_KEY], WAN_LIMIT_RATES_KEY, "rates.json"),
+        base = (_int_setting(rates[WAN_LIMIT_RATES_KEY], WAN_LIMIT_RATES_KEY, "rates.json"),
                 f"rates.json {WAN_LIMIT_RATES_KEY}")
-    return WAN_LIMIT_DEFAULT, "the default"
+    else:
+        base = WAN_LIMIT_DEFAULT, "the default"
+    if WAN_LIMIT_KEY not in (title_config or {}):
+        return base
+    own = _int_setting(title_config[WAN_LIMIT_KEY], WAN_LIMIT_KEY, "orchestrate.json")
+    if own > base[0]:
+        raise ValueError(f"orchestrate.json {WAN_LIMIT_KEY} {own} may only lower the Wan limit of {base[0]} ({base[1]}), "
+                         f"never raise it; only the owner allows more Wan shots, per scene at approval: plan-shots "
+                         f"--approve --by <name> --reviewer <name> --allow-wan-over <N> --reason \"<owner's words>\"")
+    return (own, f"orchestrate.json {WAN_LIMIT_KEY}") if own < base[0] else base
 
 
 def check(sp: dict, for_job: bool = False, wan_limit: int = None) -> list:
@@ -375,6 +384,12 @@ def _approved(sp: dict) -> bool:
             and a["by"].strip().lower() != a["reviewer"].strip().lower())
 
 
+def plan_sha256(sp: dict) -> str:
+    """sha256 of the canonical JSON of the plan's shot list (sorted keys, no spaces): what an approval binds."""
+    return hashlib.sha256(json.dumps(sp.get("shots") or [], sort_keys=True, separators=(",", ":"),
+                                     ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
 def input_sha256(path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -405,7 +420,8 @@ def approve(sp: dict, by: str, reviewer: str, at: str = None, input_sha256: str 
         raise ValueError("the plan violates " + "; ".join(hard)
                          + ("; only the owner may allow more: --allow-wan-over <N> with --by and --reason" if over else ""))
     approved = {"by": by.strip(), "at": at or datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                "reviewer": reviewer.strip(), **({"input_sha256": input_sha256} if input_sha256 else {}),
+                "reviewer": reviewer.strip(), "plan_sha256": plan_sha256(sp),
+                **({"input_sha256": input_sha256} if input_sha256 else {}),
                 **({"timing_sha256": timing_sha256} if timing_sha256 else {})}
     if wan_limit is not None:   # R12 binds the Wan shots approved: a stored plan with others is refused (require_approved)
         approved["wan_shots"] = wan_shots(sp)
@@ -491,4 +507,7 @@ def require_approved(film_dir, scene_id: str) -> dict:
     hard = [f"{c}: {m}" for c, m in check(sp) if not c.endswith("?")]
     if hard:
         raise NotApproved(f"the approved shot plan of scene {scene_id} now violates " + "; ".join(hard) + f"; re-approve: {hint}")
+    psha = sp["approved"].get("plan_sha256")   # approvals before the hash (scene 14's) carry none and pass as before
+    if psha is not None and plan_sha256(sp) != psha:
+        raise NotApproved(f"the shot list of scene {scene_id} changed since approval (plan_sha256); re-approve: {hint}")
     return sp

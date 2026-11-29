@@ -15,9 +15,14 @@ what ran. A step (its scene and argv) whose step_started has no step_finished (a
 total, and only when the next run's scan still yields that exact step (caps, cap holds, the parallel limit and the
 owner's gates apply as to any step); a step interrupted twice becomes an `error` for the owner. A Colab job is put
 in exactly one batch prompt: each run that queues jobs writes a new file named by its batch id, holding that batch's
-jobs only, journalled `colab_queued` {batch, prompt} first; a file once written is never rewritten, and a missing one
-is written again under its recorded name with its recorded batch's jobs only.
-One orchestrator per title root (<root>/.orchestrate.lock, flock); titles share the pinned ledger through its lock.
+jobs only, journalled `colab_queued` {batch, prompt} first and `colab_prompt_written` {batch, prompt} once the file
+exists; a file once written is never rewritten, and a missing one is written again under its recorded name with its
+recorded batch's jobs only, but only while its batch has no `colab_prompt_written` (a used prompt the owner deleted
+or moved stays gone). Only jobs whose `job` build orchestrate journalled are routed; a job built by hand is the
+operator's (held), never filed for Modal nor put in a prompt.
+One orchestrator per title root (<root>/.orchestrate.lock, flock). Titles share the pinned ledger through its lock,
+which holds within one checkout only: Colab bookings through orchestrate happen in one checkout at a time (pull the
+ledger before `--run`, commit and push it right after; the run prints LEDGER_REMINDER whenever it reserved Colab CU).
 """
 import fcntl
 import hashlib
@@ -44,6 +49,9 @@ REFUSED_FLAGS = ("--approve", "--by", "--reviewer", "--void-keeps", "--feedback"
                  "--discard-finished", "--replace-chunk", "--redo-units", "--resume", "--dry",
                  "--allow-wan-over")   # the owner's override of the R12 Wan limit, never the coordinator's
 REFUSED_PREFIXES = ("--accept", "--override")
+LEDGER_REMINDER = ("This run reserved Colab CU on the ledger: Colab bookings through orchestrate happen in one checkout "
+                   "at a time; commit and push production/audiovisual/allowance-ledger.json now (and git pull its "
+                   "branch before the next orchestrate --run)")
 LOCK_NAME = ".orchestrate.lock"
 CONFIG_NAME = "orchestrate.json"
 PARALLEL_MIN, PARALLEL_MAX, PARALLEL_DEFAULT = 1, 4, 2
@@ -90,7 +98,9 @@ def check_argv(argv) -> None:
     argv = [str(a) for a in argv]
     if not argv or argv[0] not in ALLOWED:
         raise ValueError(f"orchestrate never runs {argv[:1]}: it runs only {', '.join(ALLOWED)}")
-    bad = [a for a in argv[1:] if a.split("=")[0] in REFUSED_FLAGS or a.startswith(REFUSED_PREFIXES)]
+    bad = [a for a in argv[1:] if a.split("=")[0] in REFUSED_FLAGS or a.startswith(REFUSED_PREFIXES) or (
+        len(a.split("=")[0]) > 3 and a.startswith("--")    # argparse takes a unique prefix of a flag as the flag
+        and any(f.startswith(a.split("=")[0]) for f in REFUSED_FLAGS + REFUSED_PREFIXES))]
     if bad:
         raise ValueError(f"orchestrate never passes {', '.join(bad)} (an owner, reviewer or fix-id decision)")
 
@@ -231,6 +241,23 @@ def _colab_queued(rec) -> dict:
     for e in _journal(rec):
         if e["result"] == "colab_queued":
             out.setdefault(e["detail"]["job_id"], e["detail"])
+    return out
+
+
+def _prompts_written(rec) -> set:
+    """The batch ids whose prompt file orchestrate journalled as written (never written again, even when gone)."""
+    return {e["detail"].get("batch") for e in _journal(rec) if e["result"] == "colab_prompt_written"}
+
+
+def _built_here(rec) -> set:
+    """Job ids (and chunk groups) of the `job` builds orchestrate itself ran and journalled: step_finished, exit 0,
+    with --job-id <id>. Only these are routed (I-A)."""
+    out = set()
+    for e in _journal(rec):
+        d = e["detail"]
+        argv = [str(a) for a in d.get("argv") or []]
+        if e["result"] == "step_finished" and d.get("exit") == 0 and argv[:1] == ["job"] and "--job-id" in argv[:-1]:
+            out.add(argv[argv.index("--job-id") + 1])
     return out
 
 
@@ -389,14 +416,25 @@ def _drive_copy(root, job) -> str:
             f"{_drive_folder(m)}/ before the Codex run")
 
 
+def handed_over(sent) -> str:
+    """The waiting line of a queued Colab job (I-D): it never invites a second hand-over of the same prompt."""
+    return (f"Colab batch {sent} handed over; import its results when the Codex run reports back. Do not hand it "
+            "over again.")
+
+
 def _run_steps(rec, root, config, i, t, sid, state, text, ledger, rates, month) -> list:
     kind = RUN[state]
     env = {**config, "modal": config.get("modal") is True and _workflow_root(root)}
     jobs = cli._pending_scene_jobs(rec, t, sid, kind)
-    queued = _colab_queued(rec)
+    queued, mine = _colab_queued(rec), _built_here(rec)
     out = []
     for j in jobs:
         jid = j["job_id"]
+        if jid not in mine and (j.get("chunk") or {}).get("group") not in mine:   # I-A: built by hand
+            out.append(Step(sid, "held", OPERATOR, f"held: job {jid} was built outside orchestrate; import, close or "
+                            "supersede it yourself (orchestrate never files it for Modal nor puts it in a Colab "
+                            "prompt)", None, jid))
+            continue
         req_path = modal_requests.request_path(root, jid)
         req = modal_requests.read_request(req_path) if req_path.is_file() else None
         if req is not None and req["status"] in modal_requests.OPEN:
@@ -407,16 +445,16 @@ def _run_steps(rec, root, config, i, t, sid, state, text, ledger, rates, month) 
             how = cli._colab_action(rec, j)
             wait = OWNER if req["status"] == modal_requests.REFUSED else OPERATOR
             out.append(Step(sid, "cap" if wait == OWNER else state, wait,
-                            f"Modal request {jid} ended {req['status']}: {how}", None, jid, "modal"))
+                            f"Modal request {jid} ended {req['status']}"
+                            + (f" ({req['error']})" if req.get("error") else "") + f": {how}", None, jid, "modal"))
         elif cli._exchange_events(rec, jid, "exchange_uploaded") or cli._exchange_events(rec, jid, "exchange_staged") \
                 or ledger.is_modal_job(jid):
             out.append(Step(sid, state, OPERATOR, cli._colab_action(rec, j), None, jid))
         elif jid in queued:
             sent = queued[jid].get("prompt") or "the batch prompt"
-            out.append(Step(sid, state, OWNER, f"{jid}: waiting for the Codex run in {sent} (never put in another "
-                            f"prompt). {_drive_copy(root, j)}; afterwards the operator imports it with the CU Colab "
-                            f"showed ({cli.PROG} import {jid} --root {root} --from <folder> --units <CU>)", None, jid,
-                            "colab", paths=[sent], sent_in=sent))
+            out.append(Step(sid, state, OWNER, f"{jid}: {handed_over(sent)} {_drive_copy(root, j)}; the operator "
+                            f"imports it with the CU Colab showed ({cli.PROG} import {jid} --root {root} --from "
+                            "<folder> --units <CU>)", None, jid, "colab", paths=[sent], sent_in=sent))
         else:
             route, why = choose_route(kind, {**j, "title": rec.data["title_slug"],
                                                          "edition_id": rec.data["source"].get("edition_id")},
@@ -669,10 +707,11 @@ def write_summary(root, steps, caps, day, colab_prompt=None, requests=()) -> Pat
     for s in colab:
         by_prompt.setdefault(s.sent_in, []).append(s.job_id)
     for sent, ids in by_prompt.items():
-        owner_lines.append((f"- waiting for the Codex run in {sent}: " if sent else
+        owner_lines.append((f"- {handed_over(sent)} Jobs: " if sent else
                             "- Colab batch (the next orchestrate --run puts these in its prompt): ") + ", ".join(ids))
     jobs = {j["job_id"]: j for j in cli._jobs(rec)}
-    copy_lines = [f"- {s.scene} {s.job_id}: {_drive_copy(root, jobs[s.job_id])} in {s.sent_in}"
+    copy_lines = [f"- {s.scene} {s.job_id}: {_drive_copy(root, jobs[s.job_id])} in {s.sent_in}; commit {s.sent_in} "
+                  "with record.json"
                   for s in colab if s.sent_in and s.job_id in jobs]
     if requests:
         owner_lines.append("- Modal request files written; commit and push these on the integration line to run "
@@ -753,6 +792,7 @@ def run(root, config, parallel, runner=subprocess_runner, now=utcnow) -> dict:
         journal = _Journal(root, uuid.uuid4().hex[:12], month)
         journal.event("run_started", {"parallel": parallel, "config_sha256": config.get("_sha256")})
         ran, done, notes, cap, errors, rerun_of = [], set(), {}, False, {}, {}
+        reserved = False   # a `job` build that exited 0 reserved Colab CU on the ledger (I-B: push it)
         for _ in range(MAX_ROUNDS):
             steps = scan(root, config, now=t0)
             rec = Record.load(root)
@@ -806,6 +846,7 @@ def run(root, config, parallel, runner=subprocess_runner, now=utcnow) -> dict:
                 done.add(json.dumps(s.argv))
                 ran.append(s.argv)
                 cap |= code == 3
+                reserved |= s.argv[0] == "job" and code == 0
                 if code:
                     notes[json.dumps(s.argv)] = (code, out)
         steps = scan(root, config, now=t0)
@@ -840,10 +881,14 @@ def run(root, config, parallel, runner=subprocess_runner, now=utcnow) -> dict:
             if d:
                 batches.setdefault((d.get("batch") or Path(d["prompt"]).stem.replace("owner-colab-batch-", ""),
                                     d["prompt"]), []).append(s)
-        for (batch, rel), mine in batches.items():
+        written = _prompts_written(rec)
+        for (batch, rel), mine in batches.items():   # I-D: only a batch never journalled as written is repaired
+            if batch in written:
+                continue
             path = _repo(root) / rel
             if not path.exists():
                 write_colab_prompt(path, slug, batch, _colab_jobs(rec, mine))
+            journal.event("colab_prompt_written", {"batch": batch, "prompt": rel})
         new = [s for s in colab_steps if s.job_id not in queued]
         prompt = None
         if new:   # N1: this run's own new batch file; journal first (I3), then the file
@@ -853,15 +898,16 @@ def run(root, config, parallel, runner=subprocess_runner, now=utcnow) -> dict:
             for s in new:
                 journal.event("colab_queued", {"job_id": s.job_id, "day": day, "batch": batch, "prompt": sent})
                 s.sent_in, s.paths = sent, [sent]
-                s.text = f"{s.job_id}: waiting for the Codex run in {sent} ({s.why})"
+                s.text = f"{s.job_id}: {handed_over(sent)} ({s.why})"
             write_colab_prompt(prompt, slug, batch, _colab_jobs(rec, new))
+            journal.event("colab_prompt_written", {"batch": batch, "prompt": sent})
         colab = new
         requests = [p for p, req in _open_requests(root) if req["status"] == "requested"]
         summary = write_summary(root, steps, caps_lines(rec, config, month), day, prompt if colab else None, requests)
         journal.event("run_finished", {"ran": len(ran), "cap": cap})
         return {"ran": ran, "waiting": [asdict(s) for s in steps if s.state != "accepted"],
                 "cap": cap, "summary": str(summary), "colab_prompt": str(prompt) if colab else None,
-                "steps": steps}
+                "steps": steps, "colab_reserved": reserved}
     finally:
         fcntl.flock(lock, fcntl.LOCK_UN)
         lock.close()

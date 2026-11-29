@@ -8164,6 +8164,8 @@ def cmd_orchestrate(args):
     print(f"Summary: {res['summary']}")
     if res.get("colab_prompt"):
         print(f"Colab batch prompt for the owner: {res['colab_prompt']}")
+    if res.get("colab_reserved"):
+        print(orchestrate.LEDGER_REMINDER)
     return 3 if res.get("cap") else 0
 
 
@@ -8196,9 +8198,12 @@ def _plan_rates(args, cfg):
         raise Stop(f"rates.json {path} cannot be read: {e}", "Pass --rates <rates.json> or fix orchestrate.json") from None
 
 
+STILLS_CANDIDATES_PER_SHOT = 3   # the runbook's stills job: 3 candidates per shot (the owner picks one)
+
+
 def _scene_usd(sp: dict, rates: dict) -> float:
     """Estimated Modal US$ of one scene, each of its two GPU jobs priced alone with the forecast functions the real jobs
-    use (colab_jobs.derive_compute, budget.gpu_seconds, modal_run.usd_estimate): the stills job (one still per shot)
+    use (colab_jobs.derive_compute, budget.gpu_seconds, modal_run.usd_estimate): the stills job (3 candidates per shot)
     and the film_clips job (every clip of every wan shot, continuations included, as shotplan.wan_clips_needed counts
     them, plus the depth map of every glide still). Jobs that batch several scenes share the fixed set-up, so batching
     lowers it. ValueError when rates.json lacks a measured rate."""
@@ -8206,7 +8211,7 @@ def _scene_usd(sp: dict, rates: dict) -> float:
     wans = [s for s in shots if s["motion"] == "wan"]
     glides = [s for s in shots if s["motion"] == "glide"]
     clips = shotplan.wan_clips_needed(sp)
-    stills = colab_jobs.derive_compute("stills", {}, rates, len(shots))
+    stills = colab_jobs.derive_compute("stills", {}, rates, STILLS_CANDIDATES_PER_SHOT * len(shots))
     items = []
     for s in wans:
         w, h = (int(x) for x in s["wan_res"].split("x"))
@@ -8258,7 +8263,8 @@ def cmd_plan_shots(args):
     try:
         limit, limit_from = shotplan.wan_limit(cfg, rates)
     except ValueError as e:
-        raise Stop(str(e), "Set a whole number of Wan shots per scene, 0 or more") from None
+        raise Stop(str(e), "Set a whole number of Wan shots per scene, 0 or more, no higher than rates.json's; only "
+                   "the owner allows more (--allow-wan-over)") from None
     inp = _json(paths["input"])
     timing_sha = None
     if not inp.get("timing"):   # I6: the measured clause timing of scene-timing, its length_s included

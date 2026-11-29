@@ -325,3 +325,41 @@ class SkillFileTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FinalFixWaveDocsTests(unittest.TestCase):
+    """The final fix wave of the autonomy upgrade (29 Nov 2026): I-B, I-C, I-D and the held film row."""
+
+    def _flat(self, path):
+        return " ".join(path.read_text(encoding="utf-8").split())
+
+    def test_one_checkout_rule_is_in_the_runbook_and_coordination(self):
+        runbook = self._flat(CANONICAL / "references" / "new-title-runbook.md")
+        coord = self._flat(REPO / "docs" / "COORDINATION.md")
+        spending = coord.split("## Spending")[1].split("## ")[0]
+        for text in (runbook, spending):
+            for phrase in ("Colab bookings through orchestrate happen in one checkout at a time",
+                           "git pull", "production/audiovisual/allowance-ledger.json", "before `orchestrate --run`",
+                           "commit and push the ledger right after"):
+                self.assertIn(phrase, text, phrase)
+
+    def test_runbook_title_limit_only_lowers_and_used_prompts_stay(self):
+        runbook = self._flat(CANONICAL / "references" / "new-title-runbook.md")
+        recipe = self._flat(CANONICAL / "references" / "film-recipe.md")
+        for text in (runbook, recipe):
+            self.assertIn("may only lower", text)
+            self.assertNotIn("value wins", text)
+        self.assertIn("A used prompt stays in codex-prompts/ until its jobs are imported or closed", runbook)
+        self.assertIn("Do not hand it over again", runbook)
+        self.assertNotIn("waiting for the Codex run in", runbook)
+        self.assertIn("built outside orchestrate", runbook)
+
+    def test_skill_md_held_film_row_states_the_29_november_facts(self):
+        text = self._flat(CANONICAL / "SKILL.md")
+        self.assertNotIn("Maison film path not built yet", text)
+        row = next(ln for ln in (CANONICAL / "SKILL.md").read_text(encoding="utf-8").splitlines()
+                   if "attach_audiovisual_film" in ln)
+        for phrase in ("no film player", "private-R2 film grant", "attach_audiovisual_film", "VIDEO_PROVIDER",
+                       "film-score", "qc", "private review copy", "stage nothing on Maison", "video clearance",
+                       "Yes, on Watch", "Cloudflare Stream", "full film", "public", "unsigned or long-lived R2 URL"):
+            self.assertIn(phrase, row, phrase)

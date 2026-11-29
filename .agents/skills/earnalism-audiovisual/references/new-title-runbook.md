@@ -25,6 +25,12 @@ the caps, and writes `R/orchestrate/summary-<YYYY-MM-DD>.md` (UTC day, at most 3
 summary. Exit 0; 3 when a cap stopped a build or a Modal request; 2 when another orchestrate holds the root
 (`R/.orchestrate.lock`).
 
+One checkout at a time (ruling, 29 Nov 2026): the ledger lock holds within one checkout only, so Colab bookings
+through orchestrate happen in one checkout at a time. Pull the ledger (git pull of the branch holding
+`production/audiovisual/allowance-ledger.json`) before `orchestrate --run`, and commit and push the ledger right after.
+`orchestrate --run` prints this reminder whenever it reserved Colab CU. (The Modal caps are re-checked by the
+workflow against the merged ledger.)
+
 Settings, `R/orchestrate.json` (paths relative to it): `{"rates": "../rates.json", "title": "...", "author": "...",
 "logo": "<approved lockup>", "end_card": "<approved END>", "burn": false, "parallel": 2, "modal": true}`. `parallel`
 is 1-4 (default 2; `--parallel` overrides it): at most that many of the title's Modal requests open at once. Without
@@ -32,8 +38,9 @@ is 1-4 (default 2; `--parallel` overrides it): at most that many of the title's 
 Colab batch. Missing film fields make the scene film the operator's step.
 
 The cheap-film limit (R12, owner, 29 Nov 2026): a scene may plan at most `max_wan_shots_per_scene` shots with
-`motion: "wan"`; the title's own `R/orchestrate.json` value wins, else `rates.json` `film_max_wan_shots_per_scene`,
-else 1. Everything else is a slow glide over a still (cut to a new shot at least every 6 s, so R1-R3 hold). `plan-shots`
+`motion: "wan"`: `rates.json` `film_max_wan_shots_per_scene` (the owner-set value), else 1. The title's own
+`R/orchestrate.json` `max_wan_shots_per_scene` may only lower it (the limit is the smaller of the two); a higher
+value is refused, pointing at the owner's override. Everything else is a slow glide over a still (cut to a new shot at least every 6 s, so R1-R3 hold). `plan-shots`
 refuses a plan over the limit, naming the shots and the limit, and prints the scene's estimated US$ beside the rule
 codes (the cost line says "estimate, each job priced alone; batching lowers it", every clip of a Wan chain counted).
 Only the owner may allow more, at approval, and `orchestrate` can never pass the flag: `plan-shots --approve --by <name> --reviewer <name> --allow-wan-over
@@ -62,8 +69,14 @@ Colab, batched into a new prompt file per run that queues any,
 `production/audiovisual/codex-prompts/owner-colab-batch-<YYYY-MM-DD>-<HHMMSS>-<slug>-<n>.md` (named by its batch id,
 holding that batch's jobs only; no signed URL, never `exchange.json`; once written, never rewritten; a file a crash
 left unwritten is written again later under its recorded name with its recorded jobs only). A job is put in exactly
-one prompt, its batch's: later summaries say "waiting for the Codex run in <prompt file>" and never put it in
-another prompt; the operator copies the notebook and `inputs.zip` the summary names to the Drive folder first. Only
+one prompt, its batch's: later summaries say "Colab batch <prompt file> handed over; import its results when the Codex
+run reports back. Do not hand it over again." and never put it in another prompt; the operator copies the notebook and
+`inputs.zip` the summary names to the Drive folder first, and commits the prompt with `record.json` (Codex reads it
+only once pushed). A used prompt stays in codex-prompts/ until its jobs are imported or closed: once orchestrate has
+journalled a prompt as written (`colab_prompt_written`), it never writes it again, even when the file is gone. Only
+jobs whose `job` build orchestrate journalled are routed: a job built by hand (a fix id the owner named) is "held:
+job X was built outside orchestrate; import, close or supersede it yourself", never filed for Modal nor put in a
+prompt. Only
 the owner's `close` or `supersede` frees the scene, and its next build then needs a fix id from the owner; Modal request files, which it never commits or
 pushes: the summary lists them, "commit and push these on the integration line to run them"; imports (operator, with
 the CU shown); once every scene is accepted, `bundle-audio` (operator) and rights clearance (owner). It never stages

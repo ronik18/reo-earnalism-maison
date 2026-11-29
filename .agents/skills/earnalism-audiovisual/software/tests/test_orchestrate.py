@@ -117,8 +117,10 @@ class Title:
         shotplan.write(self.fdir, shotplan.approve(sp, "claude", "reviewer",
                                                    input_sha256=shotplan.input_sha256(paths["input"])))
 
-    def job(self, kind, sid, job_id=None, imported=False, items=None, files=None):
-        """A built job as the record sees it (and its open reservation on the ledger); imported if asked."""
+    def job(self, kind, sid, job_id=None, imported=False, items=None, files=None, orchestrated=True):
+        """A built job as the record sees it (and its open reservation on the ledger); imported if asked. By default
+        built by orchestrate (its journal holds the `job ... --job-id <id>` step, exit 0); orchestrated=False is a job
+        the operator built by hand (I-A: never routed)."""
         rec = self.rec()
         self.n += 1
         job_id = job_id or f"{self.slug}-{kind.replace('_', '-')}-{sid}"   # orchestrate's own id form (I1)
@@ -137,6 +139,10 @@ class Title:
             "inputs_zip": f"jobs/{job_id}/inputs.zip", "manifest": f"jobs/{job_id}/build-manifest.json"})
         rec.event("cli", "job_target", {"job_id": job_id, "target": "film-01", "kind": kind, "scene": sid})
         budget.Ledger(self.ledger).reserve(self.slug, MONTH, 0.5, job_id, edition_id=f"e-{self.slug}")
+        if orchestrated:
+            rec.event("orchestrate", "step_finished", {
+                "run_id": "builder", "scene": sid, "state": f"{kind}_build", "exit": 0, "month": MONTH,
+                "argv": ["job", kind, "--root", str(self.root), "--film", "1", "--job-id", job_id]})
         out = self.root / kind / job_id
         out.mkdir(parents=True)
         if files:
@@ -811,7 +817,8 @@ def test_status_mode_runs_nothing(title):
     lines = [ln for ln in out.splitlines() if ln.startswith(("f01s", "title"))]
     assert [ln.split()[0] for ln in lines[:2]] == [s1, s2]
     assert list((title.root / "orchestrate").glob("summary-*.md"))
-    assert not [e for e in title.rec().data["events"] if e["stage"] == "orchestrate"]
+    assert not [e for e in title.rec().data["events"] if e["stage"] == "orchestrate"
+                and e["detail"].get("run_id") != "builder"]   # only the fixture's own build journal
 
 
 def test_modal_needs_a_workflow_title_root(title, tmp_path):
@@ -835,9 +842,9 @@ def test_a_colab_job_is_in_one_batch_prompt_only_across_days(title):
     res = orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: later)
     assert [p for p in (title.av / "codex-prompts").glob("*.md")] == [first]   # no second prompt
     summary = Path(res["summary"]).read_text()
-    assert f"waiting for the Codex run in {first.relative_to(title.d).as_posix()}" in summary
+    assert f"Colab batch {first.relative_to(title.d).as_posix()} handed over" in summary
     step = next(s for s in res["steps"] if s.job_id == jobs[0])
-    assert "waiting for the Codex run in" in step.text
+    assert "Do not hand it over again" in step.text
     ev = [e["detail"] for e in title.rec().data["events"] if e["result"] == "colab_queued"]
     assert [(d["job_id"], d["day"]) for d in ev] == [(jobs[0], DAY)]
 
@@ -968,3 +975,137 @@ def test_a_closed_legacy_id_holds_the_scene_for_the_owner(title):
     other = title.sids[1]
     title.job("music", other, job_id=f"music-{other}-r2")      # a legacy fix id, ledger and record
     assert orchestrate._legacy_ids_used(title.rec(), budget.Ledger(title.ledger), title.slug, "music", other)
+
+
+# ------------------------------------------------------------------------------------------------ final fix wave
+def test_a_hand_built_fix_job_is_never_routed(title):
+    """I-A: only a job whose `job` build orchestrate journalled is routed. A hand-built -rN job of the scene (it may
+    already be in a manual Colab batch) is the operator's: no modal-request, no Colab prompt."""
+    sid = title.sids[0]
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(sid)
+    fix = title.job("stills", sid, job_id=f"{title.slug}-stills-{sid}-r1", orchestrated=False)
+    with mock.patch.object(orchestrate, "choose_route", return_value=("modal", "test")):
+        steps = [s for s in orchestrate.scan(title.root, title.config(modal=True), now=NOW) if s.scene == sid]
+        assert [(s.state, s.waiting_on, s.argv, s.route) for s in steps] == [("held", "operator", None, None)]
+        assert steps[0].job_id == fix
+        assert f"held: job {fix} was built outside orchestrate; import, close or supersede it yourself" in steps[0].text
+        runner = FakeRunner()
+        res = orchestrate.run(title.root, title.config(modal=True), 2, runner=runner, now=lambda: NOW)
+    assert not [a for a in runner.calls if a[0] == "modal-request"]
+    assert not [e for e in title.rec().data["events"] if e["result"] == "colab_queued"]
+    assert res["colab_prompt"] is None and not (title.av / "codex-prompts").exists()
+    op = Path(res["summary"]).read_text().split("## Waiting on the operator")[1]
+    assert fix in op and "built outside orchestrate" in op
+
+
+def test_an_orchestrated_build_beside_a_hand_built_job_is_still_routed(title):
+    """I-A: the hand-built job is held; the job orchestrate built in the same scene is routed as before."""
+    sid = title.sids[0]
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(sid)
+    own = title.stills(sid, imported=False)
+    hand = title.job("stills", sid, job_id=f"{title.slug}-stills-{sid}-x1", orchestrated=False)
+    with mock.patch.object(orchestrate, "choose_route", return_value=("modal", "test")):
+        runner = FakeRunner()
+        orchestrate.run(title.root, title.config(modal=True), 2, runner=runner, now=lambda: NOW)
+    assert [a[1] for a in runner.calls if a[0] == "modal-request"] == [own]
+    assert hand not in json.dumps(runner.calls)
+
+
+def test_run_reminds_to_push_the_ledger_after_reserving_colab_cu(title):
+    """I-B: Colab bookings through orchestrate happen in one checkout at a time; a run that reserved Colab CU (a
+    `job` build that exited 0) says so in one line."""
+    sid = title.sids[0]
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(sid)
+    (title.root / "specs").mkdir(exist_ok=True)
+    (title.root / "specs" / f"{sid}.stills.json").write_text("{}")
+    res = orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(codes={"job": 3}), now=lambda: NOW)
+    assert res["colab_reserved"] is False                                    # a cap stopped it: nothing reserved
+    s2 = title.sids[1]
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(s2)
+    (title.root / "specs" / f"{s2}.stills.json").write_text("{}")
+    res = orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: NOW)
+    assert res["colab_reserved"] is True
+    for reserved in (True, False):
+        with mock.patch.object(orchestrate, "run", return_value={"ran": [], "waiting": [], "cap": False,
+                                                                  "summary": "s.md", "colab_prompt": None,
+                                                                  "colab_reserved": reserved}):
+            code, out = run("orchestrate", "--root", title.root, "--run")
+        assert code == 0, out
+        assert (orchestrate.LEDGER_REMINDER in out) is reserved, out
+    assert "commit and push" in orchestrate.LEDGER_REMINDER and "git pull" in orchestrate.LEDGER_REMINDER
+    assert "one checkout at a time" in orchestrate.LEDGER_REMINDER
+
+
+def test_a_used_prompt_that_was_deleted_is_not_written_again(title):
+    """I-D: colab_prompt_written is journalled once the batch file exists; a later run never rewrites that file,
+    even when the owner deleted or moved it after the Codex run. The waiting line invites no second hand-over."""
+    jobs = _pending_title(title, 1)
+    orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: NOW)
+    ((_, batch, path),) = _queued(title)
+    written = [e["detail"] for e in title.rec().data["events"] if e["result"] == "colab_prompt_written"]
+    assert [(d["batch"], d["prompt"]) for d in written] == [(batch, path.relative_to(title.d).as_posix())]
+    path.unlink()
+    later = datetime(2026, 11, 30, 9, 0, tzinfo=timezone.utc)
+    res = orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: later)
+    assert not path.exists() and not list((title.av / "codex-prompts").glob("*.md"))
+    rel = path.relative_to(title.d).as_posix()
+    want = f"Colab batch {rel} handed over; import its results when the Codex run reports back. Do not hand it over again."
+    step = next(s for s in res["steps"] if s.job_id == jobs[0])
+    assert want in step.text and "waiting for the Codex run" not in step.text
+    summary = Path(res["summary"]).read_text()
+    assert want in summary and "waiting for the Codex run" not in summary
+
+
+def test_a_crash_between_the_prompt_and_its_event_still_repairs(title):
+    """I-D: the file was written but colab_prompt_written was not journalled: the next run leaves the file as it is
+    and journals the event."""
+    _pending_title(title, 1)
+    real = orchestrate._Journal.event
+
+    def crash(self, result, detail):
+        if result == "colab_prompt_written":
+            raise OSError("killed")
+        return real(self, result, detail)
+    with mock.patch.object(orchestrate._Journal, "event", crash):
+        with pytest.raises(OSError):
+            orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: NOW)
+    ((_, batch, path),) = _queued(title)
+    snapshot = path.read_bytes()
+    assert not [e for e in title.rec().data["events"] if e["result"] == "colab_prompt_written"]
+    orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: NOW)
+    assert path.read_bytes() == snapshot
+    written = [e["detail"]["batch"] for e in title.rec().data["events"] if e["result"] == "colab_prompt_written"]
+    assert written == [batch]
+
+
+def test_abbreviated_refused_flags_are_refused():
+    """Minor 3: argparse accepts a unique prefix of a flag, so a prefix of a refused flag is refused too."""
+    for bad in ("--allow-wan", "--appro", "--void-k", "--feedb", "--acc", "--overr", "--allow-wan=2"):
+        with pytest.raises(ValueError):
+            orchestrate.check_argv(["plan-shots", "--root", "r", bad])
+    orchestrate.check_argv(["cue", "--root", "r", "--film", "1", "--scene", "s", "--stems", "m", "--fx", "f",
+                            "--pick", "--tonic", "D"])
+    orchestrate.check_argv(["job", "stills", "--root", "r", "--rates", "x", "--spec", "s", "--job-id", "j"])
+
+
+def test_a_refused_modal_request_shows_its_error(title):
+    """Minor 6: a request the workflow refused shows why."""
+    jobs = _pending_title(title, 1)
+    modal_requests.write_request(modal_requests.request_path(title.root, jobs[0]), {
+        "schema": modal_requests.SCHEMA, "job_id": jobs[0], "status": modal_requests.REFUSED,
+        "error": "probe failed: pip install timed out", "title_root": f"production/audiovisual/{title.slug}"})
+    step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.job_id == jobs[0])
+    assert step.state == "cap" and "probe failed: pip install timed out" in step.text
+
+
+def test_summary_says_to_commit_the_prompt_with_the_record(title):
+    """Minor 7: Codex reads a prompt only once it is pushed."""
+    _pending_title(title, 1)
+    res = orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: NOW)
+    ((_, _, path),) = _queued(title)
+    op = Path(res["summary"]).read_text().split("## Waiting on the operator")[1].split("## Caps")[0]
+    assert f"commit {path.relative_to(title.d).as_posix()} with record.json" in op
