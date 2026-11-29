@@ -316,7 +316,7 @@ ROLES2 = {"drone": "drone", "kick": "solo", "pluck": "solo", "chord": "phrase"} 
 
 
 def _mixdoc(**over):
-    return {"scene": "f01s014", "stems": {"drone": "drone", "solo": "pluck", "phrase": "chord"},
+    return {"scene": "f01s014", "stems_job": "m1", "stems": {"drone": "drone", "solo": "pluck", "phrase": "chord"},
             "bed_sha256": "c" * 64, "voice_sha256": "d" * 64, "keep": [], **over}
 
 
@@ -334,8 +334,8 @@ def _note(target, ask, start_ms=6000, end_ms=9000, text="x"):
     return {"start_ms": start_ms, "end_ms": end_ms, "target": target, "ask": ask, "text": text}
 
 
-def _valid(doc, mixdoc=None):
-    return cue.validate_feedback(doc, mixdoc or _mixdoc(), SHA_MIX, SHA_PLAN, TOTAL)
+def _valid(doc, mixdoc=None, pending=()):
+    return cue.validate_feedback(doc, mixdoc or _mixdoc(), SHA_MIX, SHA_PLAN, TOTAL, pending=pending)
 
 
 def test_feedback_schema_reuses_audiobook_score_fields():
@@ -373,8 +373,38 @@ def test_keep_overlapping_note_refused():
     earlier = _mixdoc(keep=[{"start_ms": 6500, "end_ms": 7000, "bed_sha256": "f" * 64}])   # a KEEP carried by the mix
     with pytest.raises(ValueError, match="overlap"):
         _valid(_fb(keep=[]), earlier)
-    _valid(_fb(keep=[{"start_ms": 2000, "end_ms": 6000}], notes=[_note("solo", "quieter", 6000, 7000)]))  # touching
+    # fix I2: a KEEP's 50 ms joins lie outside it, so a note must stay 50 ms clear of it (else old audio leaks in)
+    for start in (6000, 6049):
+        with pytest.raises(ValueError, match="overlap"):
+            _valid(_fb(keep=[{"start_ms": 2000, "end_ms": 6000}], notes=[_note("music", "no_music", start, 7000)]))
+    with pytest.raises(ValueError, match="overlap"):
+        _valid(_fb(keep=[], notes=[_note("music", "no_music", 7020, 8000)]), earlier)
+    _valid(_fb(keep=[{"start_ms": 2000, "end_ms": 6000}], notes=[_note("music", "no_music", 6050, 7000)]))
     _valid(_fb(keep=[{"start_ms": 6000, "end_ms": 8000}], notes=[]), earlier)   # a KEEP over a KEEP: both stay exact
+
+
+def test_keep_and_note_of_two_records_on_one_mix_refused():
+    """Fix I3: a second record on the same mix may not put a note on the first record's KEEP, or the reverse."""
+    first = _valid(_fb(keep=[{"start_ms": 2000, "end_ms": 5000}], notes=[]))
+    pending = [("f01s014-aaaaaaaaaaaa.json", first)]
+    with pytest.raises(ValueError, match="f01s014-aaaaaaaaaaaa.json"):
+        _valid(_fb(keep=[], notes=[_note("music", "no_music", 3000, 4000)]), pending=pending)
+    noted = _valid(_fb(keep=[], notes=[_note("music", "no_music", 3000, 4000)]))
+    with pytest.raises(ValueError, match="f01s014-aaaaaaaaaaaa.json.*overlap|overlap.*f01s014-aaaaaaaaaaaa.json"):
+        _valid(_fb(keep=[{"start_ms": 2000, "end_ms": 5000}], notes=[]), pending=[("f01s014-aaaaaaaaaaaa.json", noted)])
+    _valid(_fb(keep=[], notes=[_note("music", "no_music", 6000, 7000)]), pending=pending)
+
+
+def test_load_feedback_and_optional_media_sha(tmp_path):
+    import json
+    p = tmp_path / "f01s014-aaaaaaaaaaaa.json"
+    p.write_text(json.dumps(_valid(_fb(reviewed_media_sha256="9" * 64))), encoding="utf-8")
+    assert cue.load_feedback(p)["reviewed_media_sha256"] == "9" * 64
+    p.write_text(json.dumps({"schema": "other"}), encoding="utf-8")
+    with pytest.raises(ValueError, match="schema"):
+        cue.load_feedback(p)
+    with pytest.raises(ValueError, match="reviewed_media_sha256"):
+        _valid(_fb(reviewed_media_sha256="not a sha"))
 
 
 def test_span_outside_scene_refused():
@@ -393,7 +423,9 @@ def test_replace_stem_note_excludes_key_from_next_pick(tmp_path):
     pick = cue.pick_stems(d, "D", ROLES2)
     fb = _valid(_fb(keep=[], notes=[_note("solo", "replace_stem")]), _mixdoc(stems=pick))
     steer = cue.steer_from([fb], [])
-    assert steer.exclude == [pick["solo"]]
+    assert steer.exclude == [pick["solo"]] and fb["reviewed_stems_job"] == "m1"
+    assert cue.steer_from([fb], [], stems_job="m1").exclude == [pick["solo"]]
+    assert cue.steer_from([fb], [], stems_job="m1-r1").exclude == []    # fix I4: a fix job may reuse the key
     again = cue.pick_stems(d, "D", ROLES2, exclude=steer.exclude)
     assert again["solo"] != pick["solo"] and ROLES2[again["solo"]] == "solo"
     assert again["drone"] == pick["drone"] and again["phrase"] == pick["phrase"]
@@ -438,6 +470,17 @@ def test_no_music_note_zeroes_span_with_fades(tmp_path):
     assert rms_db(bed[int(2.4 * SR) - 4800:int(2.6 * SR)]) > -60                     # 400 ms outside: music
     assert rms_db(bed[int(5.4 * SR):int(5.6 * SR)]) > -60
     assert 16.0 <= r["voice_over_music_db"] <= 18.0
+
+
+def test_no_music_next_to_a_keep_is_exact_zeros(tmp_path):
+    """Fix I2: a no_music span 50 ms clear of a KEEP (the closest validation allows) stays exact zeros after the
+    splice: the KEEP's join ends where the silence starts."""
+    r1, _ = _mix_steered(tmp_path, None)
+    keep = {"start_ms": 2000, "end_ms": 5000, "bed_sha256": r1["bed_sha256"], "voice_sha256": r1["voice_sha256"]}
+    r2, _ = _mix_steered(tmp_path, cue.Steer(keep=[keep], silences=[(5.05, 6.5)], stem_gain_db={"solo": -2.0}))
+    bed1, bed2 = cue.read(r1["bed"]), cue.read(r2["bed"])
+    assert np.array_equal(bed2[int(2.0 * SR):int(5.0 * SR)], bed1[int(2.0 * SR):int(5.0 * SR)])
+    assert not bed2[int(5.05 * SR):int(6.5 * SR)].any()                             # exact zeros
 
 
 def _mix_steered(tmp_path, steer, total=TOTAL, out_name="f01s014.mix.wav", amb=()):
@@ -561,6 +604,43 @@ def test_keep_carries_through_a_second_remix(tmp_path):
     assert m3["keep"] == [{"start_ms": 2000, "end_ms": 5000, "bed_sha256": m1["bed_sha256"],
                            "voice_sha256": m1["voice_sha256"]}]
     assert m3["lineage"][-1] == mix2 and len(m3["lineage"]) == 2 and m3["steer"]["margin_db"] == 18.0
+
+
+def test_void_keeps_after_narration_change_is_owner_gated(tmp_path):
+    """Fix I1: after new narration, `cue --void-keeps --by <name> --reason <text>` voids the KEEPs of the old
+    narration (recorded as voided_keep and cue/keeps_voided); they are never applied again and the feedback record
+    stays. Without the flag the refusal stands, and with nothing to void the flag is refused."""
+    import json
+    from eav.record import Record, sha256_file
+    root, run, audio = _fb_title(tmp_path)
+    base = ("cue", "--root", root, "--film", 1, "--scene", "f01s014", "--stems", "m1")
+    code, out = run(*base, "--void-keeps", "--by", "owner", "--reason", "nothing yet")
+    assert code == 2 and "nothing to void" in out
+    fbp = _cli_fb(audio, notes=[_note("solo", "quieter", 6000, 9000)])
+    assert run("cue", "--root", root, "--film", 1, "--scene", "f01s014", "--feedback", fbp)[0] == 0
+    record = next((audio / "feedback").glob("*.json"))
+    kept_bytes = record.read_bytes()
+    m1 = _mixjson(audio)
+    voice = root / "film" / "film-01" / "voice" / "f01s014.wav"
+    _voice(voice, cue.read(voice).shape[0] / SR, amp=0.31)
+    new_voice = sha256_file(voice)
+    code, out = run(*base)
+    assert code == 2 and "narration changed" in out and "--void-keeps" in out
+    code, out = run(*base, "--void-keeps")
+    assert code == 2 and "--by" in out
+    code, out = run(*base, "--void-keeps", "--by", "owner", "--reason", "new take of passage 3")
+    assert code == 0, out
+    m2 = _mixjson(audio)
+    assert m2["keep"] == [] and m2["voice_sha256"] == new_voice and m2["steer"]["stem_gain_db"] == {"solo": -2.0}
+    assert m2["voided_keep"] == [{"start_ms": 2000, "end_ms": 5000, "bed_sha256": m1["bed_sha256"],
+                                  "voice_sha256": m1["voice_sha256"], "voided_for_voice_sha256": new_voice,
+                                  "by": "owner", "reason": "new take of passage 3", "at": m2["voided_keep"][0]["at"]}]
+    ev = [e for e in Record.load(root).data["events"] if (e["stage"], e["result"]) == ("cue", "keeps_voided")]
+    assert len(ev) == 1 and ev[0]["detail"]["by"] == "owner" and ev[0]["detail"]["voice_sha256"] == new_voice
+    code, out = run(*base)                                            # voided once: never applied again
+    assert code == 0, out
+    assert _mixjson(audio)["keep"] == [] and len(_mixjson(audio)["voided_keep"]) == 1
+    assert record.read_bytes() == kept_bytes                          # the owner's record is never rewritten
 
 
 def test_keep_refused_when_voice_changed(tmp_path):

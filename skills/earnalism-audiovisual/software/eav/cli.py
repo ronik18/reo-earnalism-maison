@@ -7839,8 +7839,11 @@ def _cue_feedbacks(audio: Path, scene: str, lineage: list) -> list:
         m = re.fullmatch(re.escape(scene) + r"-([0-9a-f]{12})(?:-(\d+))?\.json", p.name)
         if not m:
             continue
-        doc = _json(p)
-        if doc.get("schema") == cue.FEEDBACK_SCHEMA and doc.get("candidate_sha256") in lineage:
+        try:
+            doc = cue.load_feedback(p)
+        except ValueError:
+            continue
+        if doc.get("candidate_sha256") in lineage:
             found.append(((lineage.index(doc["candidate_sha256"]), int(m.group(2) or 1)), p, doc))
     return [(p, sha256_file(p), doc) for _, p, doc in sorted(found, key=lambda f: f[0])]
 
@@ -7864,7 +7867,8 @@ def _cue_record_feedback(rec, args, film_dir: Path) -> int:
         except shotplan.NotApproved as e:
             raise Stop(str(e), f"{PROG} plan-shots --root {rec.root} --film {args.film} --scene {args.scene}")
     try:
-        record = cue.validate_feedback(_json(fp), mix_json, mix_sha, sha256_file(mj), total)
+        same_mix = [(p.name, d) for p, _, d in _cue_feedbacks(audio, args.scene, [mix_sha])]   # earlier records on it
+        record = cue.validate_feedback(_json(fp), mix_json, mix_sha, sha256_file(mj), total, pending=same_mix)
     except ValueError as e:
         raise Stop(f"feedback not recorded: {e}", f"Fix {fp} (schema {cue.FEEDBACK_SCHEMA}) and rerun")
     (audio / "feedback").mkdir(parents=True, exist_ok=True)
@@ -7921,10 +7925,17 @@ def cmd_cue(args):
     mix_wav = audio / f"{args.scene}.mix.wav"
     prev = _json(mix_wav.with_suffix(".json")) if mix_wav.with_suffix(".json").is_file() else {}
     # the lineage: every reviewed candidate this mix descends from; their recorded feedback applies, accumulated
-    lineage = list(prev.get("lineage") or []) + ([sha256_file(mix_wav)] if prev and mix_wav.is_file() else [])
+    lineage = list(prev.get("lineage") or [])
+    if prev and mix_wav.is_file() and (not lineage or lineage[-1] != sha256_file(mix_wav)):   # no repeats
+        lineage.append(sha256_file(mix_wav))
     feedbacks = _cue_feedbacks(audio, args.scene, lineage)
+    voided = list(prev.get("voided_keep") or [])
+    if args.void_keeps and not (args.by and args.by.strip() and args.reason and args.reason.strip()):
+        raise Stop("--void-keeps needs --by <name> and --reason <text> (the owner's decision)",
+                   "Rerun with the owner's name and reason, only on the owner's word")
     try:
-        steer = cue.steer_from([d for _, _, d in feedbacks], prev.get("keep") or [])
+        steer = cue.steer_from([d for _, _, d in feedbacks], prev.get("keep") or [], stems_job=args.stems,
+                               voided=voided)
     except ValueError as e:
         raise Stop(str(e), f"Check {audio / 'feedback'}")
     for line in cue.unapplied_notes([d for _, _, d in feedbacks]):
@@ -7985,13 +7996,25 @@ def cmd_cue(args):
     except ValueError as e:
         raise Stop(str(e), "Fix the stem keys and rerun")
     out = mix_wav
+    new_void = []
+    if args.void_keeps:   # owner only: KEEPs of an earlier narration are void; the records stay as written
+        voice_sha = sha256_file(voice)
+        new_void = [k for k in steer.keep if k.get("voice_sha256") != voice_sha]
+        if not new_void:
+            raise Stop("nothing to void: every KEEP this mix carries is of the current narration",
+                       "Rerun cue without --void-keeps")
+        at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        new_void = [{**k, "voided_for_voice_sha256": voice_sha, "by": args.by.strip(), "reason": args.reason.strip(),
+                     "at": at} for k in new_void]
+        steer.keep = [k for k in steer.keep if k.get("voice_sha256") == voice_sha]
     try:
         res = cue.scene_mix(voice, [s["start"] for s in sp["shots"]], sp["peak"]["at"], stems,
                             items["ambience"], items["foley"], out, sp["seconds"], steer)
     except ValueError as e:
         if str(e).startswith("narration changed"):
-            raise Stop(str(e), "Restore the reviewed narration take, or ask the owner: a KEEP recorded on the earlier "
-                               "narration cannot carry over to new narration")
+            raise Stop(str(e), "Restore the reviewed narration take, or, only on the owner's word, void the earlier "
+                               f"KEEPs: {PROG} cue --root {rec.root} --film {args.film} --scene {args.scene} --stems "
+                               f"{args.stems} --void-keeps --by <owner> --reason <why>")
         raise Stop(str(e), "Fix the cue input it names and rerun; no mix was written")
     _write_json(out.with_suffix(".json"), {"scene": args.scene, "stems_job": args.stems, "stems": roles,
                                       "peak_at": sp["peak"]["at"], "voice": str(voice.resolve()),
@@ -7999,7 +8022,15 @@ def cmd_cue(args):
                                                   "licence": licences[e["path"]]} for e in v] for k, v in items.items()},
                                       **res, "bed": Path(res["bed"]).name, "seconds": sp["seconds"],
                                       "lineage": lineage, "feedback": [sha for _, sha, _ in feedbacks],
-                                      "keep": steer.keep, "steer": steer.as_json(), "listening": "unassessed"})
+                                      "keep": steer.keep, "voided_keep": voided + new_void, "steer": steer.as_json(),
+                                      "listening": "unassessed"})
+    if new_void:
+        rec.event("cue", "keeps_voided", {"scene": args.scene, "by": new_void[0]["by"], "reason": new_void[0]["reason"],
+                                          "voice_sha256": new_void[0]["voided_for_voice_sha256"],
+                                          "old_voice_sha256": sorted({k["voice_sha256"] for k in new_void}),
+                                          "spans": [[k["start_ms"], k["end_ms"], k["bed_sha256"]] for k in new_void]})
+        print(f"Voided {len(new_void)} KEEP span(s) of the earlier narration (by {new_void[0]['by']}); "
+              "the feedback records stay as written. Listening is unassessed: review the new mix.")
     print(f"Mixed {out}: {res['lufs']:.1f} LUFS, {res['true_peak']:.1f} dBTP, voice over music {res['voice_over_music_db']:.1f} dB.")
     return 0
 
@@ -9129,6 +9160,11 @@ def _parser():
     s.add_argument("--phrase")
     s.add_argument("--voice", help="the scene's re-timed narration wav (default film/film-NN/voice/<scene>.wav)")
     s.add_argument("--fx", help="json {ambience: [...], foley: [...]}")
+    s.add_argument("--void-keeps", action="store_true",
+                   help="owner only, after new narration: void the KEEP spans of the earlier narration (needs --by and "
+                   "--reason; recorded in mix.json voided_keep and the event cue/keeps_voided; never applied again)")
+    s.add_argument("--by", help="with --void-keeps: who decided (the owner)")
+    s.add_argument("--reason", help="with --void-keeps: why")
     s.add_argument("--feedback", help="record the owner's review of the current mix (schema "
                    "earnalism.audiovisual-cue-feedback.v1, bound to the mix's sha256); writes no mix. The next cue "
                    "applies it: KEEP spans kept sample-exact, notes steer the pick and the mix, never the narration")

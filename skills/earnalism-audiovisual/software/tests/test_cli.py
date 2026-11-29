@@ -3220,6 +3220,8 @@ def test_cue_feedback_command_records_immutably(tmp_path):
     events = [e for e in Record.load(root).data["events"] if (e["stage"], e["result"]) == ("cue", "feedback_recorded")]
     assert [e["detail"]["sha256"] for e in events] == [sha256_file(first), sha256_file(second)]
     assert all(e["detail"]["candidate_sha256"] == mix_sha for e in events)
+    code, out = run(*base, _cli_fb(audio, name="fb4.json", keep=[], notes=[_note("music", "no_music", 3000, 4000)]))
+    assert code == 2 and first.name in out and "overlap" in out     # fix I3: the first record's KEEP holds
     code, out = run(*base, _cli_fb(audio, name="fb3.json", notes=[_note("voice", "quieter")]))
     assert code == 2 and "never changes narration" in out
     assert sorted(p.name for p in (audio / "feedback").iterdir()) == sorted([first.name, second.name])

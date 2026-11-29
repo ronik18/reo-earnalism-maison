@@ -52,7 +52,9 @@ One title root, one record, one writer. `record.json` (schema
   ACE-Step), seeds and prompts (inside the inputs zip), output hashes, forecast and actual CU (for a Modal run, the ledger's `modal_spend` rows: usd, seconds, status).
 - **Score**: route (VCSL editorial or ACE-Step cues), licence, cue hashes. Owner cue feedback: the event
   `cue/feedback_recorded` (scene, candidate and base plan sha256, record path and sha256, KEEP and note counts)
-  per record, and each later `mix.json`'s `lineage`, `feedback`, `keep` and `steer`.
+  per record, and each later `mix.json`'s `lineage`, `feedback`, `keep` and `steer`. KEEPs the owner voided after
+  new narration: `mix.json` `voided_keep` and the event `cue/keeps_voided` (scene, by, reason, old and new voice
+  sha256, spans).
 - **Measured timing**: `timing.json` with `provenance` = {method `eav.film.narration_track`,
   measured_with `ffprobe`, WAV sha256s, narration job id}; for a chunked narration job the
   id is the group id plus `narration_chunk_job_ids` (every chunk, in order).

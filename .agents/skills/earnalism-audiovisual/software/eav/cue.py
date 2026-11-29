@@ -343,9 +343,24 @@ def _span(item, what, total_ms):
     return a, b
 
 
-def validate_feedback(doc: dict, mix_json: dict, mix_sha: str, plan_sha: str, total_s: float) -> dict:
+def load_feedback(path) -> dict:
+    """One recorded feedback file (audio/feedback/<scene>-<sha12>[-N].json); raises ValueError unless it is one."""
+    try:
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        raise ValueError(f"{Path(path).name} is not a readable feedback record") from None
+    if not isinstance(doc, dict) or doc.get("schema") != FEEDBACK_SCHEMA:
+        raise ValueError(f"{Path(path).name} is not a feedback record (schema must be {FEEDBACK_SCHEMA!r})")
+    return doc
+
+
+def validate_feedback(doc: dict, mix_json: dict, mix_sha: str, plan_sha: str, total_s: float,
+                      pending=()) -> dict:
     """Check one owner feedback document against the mix it reviews; returns the record to write (the document
-    plus the reviewed mix's stems, bed and voice sha256, which the next cue needs). Raises ValueError."""
+    plus the reviewed mix's stems job, stems, bed and voice sha256, which the next cue needs). `pending` is
+    [(name, record)] of the records already made on this same mix: their KEEPs and notes are as fixed as this
+    document's own. A note must stay KEEP_XFADE (50 ms) clear of every KEEP, whose joins lie just outside it.
+    Raises ValueError."""
     if not isinstance(doc, dict):
         raise ValueError("feedback must be a JSON object")
     if doc.get("schema") != FEEDBACK_SCHEMA:
@@ -356,6 +371,9 @@ def validate_feedback(doc: dict, mix_json: dict, mix_sha: str, plan_sha: str, to
             raise ValueError(f"feedback document needs {k!r} ({typ.__name__}" + (", not empty)" if typ is str else ")"))
     if doc.get("scene") is not None and doc["scene"] != mix_json.get("scene"):
         raise ValueError(f"feedback is for scene {doc['scene']}, the mix is scene {mix_json.get('scene')}")
+    media = doc.get("reviewed_media_sha256")
+    if media is not None and not (isinstance(media, str) and re.fullmatch(r"[0-9a-f]{64}", media)):
+        raise ValueError("reviewed_media_sha256 (optional: the scene film the owner watched) must be a sha256")
     if doc["candidate_sha256"] != mix_sha:
         raise ValueError(f"candidate_sha256 {doc['candidate_sha256'][:12]} is not the current mix ({mix_sha[:12]}); "
                          "review the current mix and record its sha256")
@@ -384,28 +402,43 @@ def validate_feedback(doc: dict, mix_json: dict, mix_sha: str, plan_sha: str, to
         if not isinstance(nt.get("text"), str):
             raise ValueError(f"notes[{i}] needs its 'text'")
         spans.append(("note", i, *_span(nt, f"notes[{i}]", total_ms)))
-    for k in mix_json.get("keep") or []:   # a KEEP the mix already carries takes no notes either
-        spans.append(("earlier keep", f"{k['start_ms']}-{k['end_ms']}", k["start_ms"], k["end_ms"]))
-    for x in range(len(spans)):
-        for y in range(x + 1, len(spans)):
-            p, q = spans[x], spans[y]
-            kinds = {p[0], q[0]}
-            if kinds in ({"keep"}, {"keep", "note"}, {"earlier keep", "note"}) and p[2] < q[3] and q[2] < p[3]:
-                raise ValueError(f"{p[0]} {p[1]} ({p[2]}-{p[3]} ms) and {q[0]} {q[1]} ({q[2]}-{q[3]} ms) overlap; "
-                                 "a KEEP span takes no notes")
+    mine = [(f"this record's {kind}[{i}]", kind, a, b) for kind, i, a, b in spans]
+    fixed = [(f"the mix's KEEP {k['start_ms']}-{k['end_ms']}", "keep", k["start_ms"], k["end_ms"])
+             for k in mix_json.get("keep") or []]   # a KEEP the mix already carries takes no notes either
+    for name, rec in pending:                        # nor one another record on this mix made
+        fixed += [(f"keep[{i}] of {name}", "keep", k["start_ms"], k["end_ms"]) for i, k in enumerate(rec.get("keep") or [])]
+        fixed += [(f"notes[{i}] of {name}", "note", n["start_ms"], n["end_ms"]) for i, n in enumerate(rec.get("notes") or [])]
+    pad = KEEP_XFADE * 1000 // SR                    # the 50 ms joins outside each KEEP
+    pairs = [(mine[x], mine[y]) for x in range(len(mine)) for y in range(x + 1, len(mine))]
+    pairs += [(m, f) for m in mine for f in fixed]
+    for p, q in pairs:
+        kinds = {p[1], q[1]}
+        if kinds == {"note"}:
+            continue
+        if kinds == {"keep"} and q in fixed:
+            continue                                 # a new KEEP over an earlier one: both stay exact
+        grow = pad if kinds == {"keep", "note"} else 0
+        if p[2] < q[3] + grow and q[2] < p[3] + grow:
+            raise ValueError(f"{p[0]} ({p[2]}-{p[3]} ms) and {q[0]} ({q[2]}-{q[3]} ms) overlap"
+                             + (f" or lie within {pad} ms (a KEEP's joins)" if grow else "")
+                             + "; a KEEP span takes no notes")
     if doc["keep"] and not (mix_json.get("bed_sha256") and mix_json.get("voice_sha256")):
         raise ValueError("the reviewed mix has no recorded bed (it predates KEEP); re-run cue, then review that mix")
-    return {**doc, "reviewed_stems": dict(mix_json.get("stems") or {}),
+    return {**doc, "reviewed_stems_job": mix_json.get("stems_job"), "reviewed_stems": dict(mix_json.get("stems") or {}),
             "reviewed_bed_sha256": mix_json.get("bed_sha256"), "reviewed_voice_sha256": mix_json.get("voice_sha256")}
 
 
-def steer_from(feedbacks: list, lineage_keeps: list) -> Steer:
+def steer_from(feedbacks: list, lineage_keeps: list, stems_job: str = None, voided=()) -> Steer:
     """Accumulate validated feedback records (oldest first) into the next mix's Steer, deterministically:
     replace_stem excludes the reviewed stem key; quieter/louder move a stem's level by -/+2 dB (within +-6) or the
     music margin target by +/-1 dB (within 16-18); no_music silences the span; other and ambience/foley notes are
-    not applied (see unapplied_notes). KEEP spans: `lineage_keeps` first, then each record's, duplicates once."""
-    s = Steer(keep=[dict(k) for k in lineage_keeps])
-    seen = {(k["start_ms"], k["end_ms"], k["bed_sha256"]) for k in s.keep}
+    not applied (see unapplied_notes). KEEP spans: `lineage_keeps` first, then each record's, duplicates once;
+    a KEEP in `voided` (the owner's cue --void-keeps) is never applied again. With `stems_job`, a replace_stem
+    excludes its key only on the stems job that was reviewed (a -rN fix job may reuse the key names). A stem
+    offset belongs to its role, so a replacement stem keeps the role's offset."""
+    gone = {(k["start_ms"], k["end_ms"], k["bed_sha256"]) for k in voided}
+    s = Steer(keep=[dict(k) for k in lineage_keeps if (k["start_ms"], k["end_ms"], k["bed_sha256"]) not in gone])
+    seen = {(k["start_ms"], k["end_ms"], k["bed_sha256"]) for k in s.keep} | gone
     for fb in feedbacks:
         for nt in fb.get("notes") or []:
             target, ask = nt["target"], nt["ask"]
@@ -415,7 +448,8 @@ def steer_from(feedbacks: list, lineage_keeps: list) -> Steer:
                 key = (fb.get("reviewed_stems") or {}).get(target)
                 if not key:
                     raise ValueError(f"feedback on {fb.get('candidate_sha256', '')[:12]} has no reviewed {target} stem")
-                if key not in s.exclude:
+                job = fb.get("reviewed_stems_job")
+                if key not in s.exclude and (stems_job is None or job is None or job == stems_job):
                     s.exclude.append(key)
             elif ask == "no_music":
                 s.silences.append((nt["start_ms"] / 1000, nt["end_ms"] / 1000))

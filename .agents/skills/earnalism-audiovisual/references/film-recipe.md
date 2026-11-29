@@ -237,6 +237,7 @@ nothing is guessed.
   {"schema": "earnalism.audiovisual-cue-feedback.v1", "scene": "f01s014",
    "candidate_sha256": "<sha256 of audio/f01s014.mix.wav as reviewed>",
    "base_plan_sha256": "<sha256 of its f01s014.mix.json>",
+   "reviewed_media_sha256": "<optional: sha256 of the scene film the owner watched>",
    "reviewer": "owner", "method": "listening", "reviewed_at": "2026-11-29T10:00:00Z",
    "feedback": "Actual timestamped feedback and the intended fix/preserve scope",
    "keep":  [{"start_ms": 2000, "end_ms": 9500, "note": "the opening drone"}],
@@ -245,15 +246,18 @@ nothing is guessed.
 
   It is refused (exit 2, nothing written) unless `candidate_sha256` is the current mix and
   `base_plan_sha256` its `mix.json`; spans are whole ms inside the scene with start < end; KEEP spans overlap
-  no other KEEP, no note and no KEEP the mix already carries; `replace_stem` names a stem role and
-  `no_music` the target `music`. A target `voice` or `narration` is refused: score feedback never changes
+  no other KEEP of the record, and every note stays at least 50 ms clear of every KEEP (its joins), whether the
+  KEEP is in this record, in an earlier record on the same mix, or already carried by the mix (a second record
+  on the same mix may not note a span the first kept, or keep a span the first noted; the refusal names that
+  record); `replace_stem` names a stem role and `no_music` the target `music`; `reviewed_media_sha256`, when
+  given, is a sha256. A target `voice` or `narration` is refused: score feedback never changes
   narration (narration goes through `import-take`). The next `cue` of the scene applies every record whose
   candidate is in its lineage, deterministically, from the oldest:
 
   | ask | target | effect |
   |---|---|---|
-  | `replace_stem` | drone/solo/phrase | the reviewed stem key is excluded from `cue --pick`; `cue` refuses a saved pick that still names it. A family left empty stops with "build a fix music job (owner approves the -rN id)". |
-  | `quieter` / `louder` | a stem | that stem's `STEM_DB` offset moves −2 / +2 dB, kept within ±6 dB |
+  | `replace_stem` | drone/solo/phrase | the reviewed stem key is excluded from `cue --pick` on the reviewed stems job only (a `-rN` fix job may reuse the key name); `cue` refuses a saved pick that still names it. A family left empty stops with "build a fix music job (owner approves the -rN id)". |
+  | `quieter` / `louder` | a stem | that role's `STEM_DB` offset moves −2 / +2 dB, kept within ±6 dB (a replacement stem in the role keeps the offset) |
   | `quieter` / `louder` | `music` | the margin target moves +1 / −1 dB, kept within 16–18 dB |
   | `no_music` | `music` | the music bus is exact zeros over the span, with 300 ms fades outside it |
   | `other`, or any ask on ambience/foley | — | not applied: `cue` prints it as an `Operator:` line (edit `fx.json`) |
@@ -263,7 +267,12 @@ nothing is guessed.
   is still one linear gain, and the margin (16–18 dB), the peak silence and the true peak are measured on the
   spliced result; a mix that fails a gate is not written. `cue` refuses a KEEP when the voice sha256 or the
   scene length differs from the kept mix's ("narration changed: earlier KEEP spans are void; review the new
-  mix"). `cue` only reads the voice file. Listening stays `unassessed` until the owner reviews.
+  mix"). Only on the owner's word, `cue --stems <job> --void-keeps --by <name> --reason <text>` voids the
+  KEEPs of the earlier narration: it is refused when every carried KEEP is of the current narration ("nothing to
+  void"); the voided spans go to `mix.json` `voided_keep` (with `voided_for_voice_sha256`, `by`, `reason`, `at`),
+  are carried forward and never applied again, the event `cue/keeps_voided` is logged, and the feedback records
+  stay as written. The other steering (exclusions, offsets, margin, silences) still applies. `cue` only reads
+  the voice file. Listening stays `unassessed` until the owner reviews.
 - **Ambience and foley in every scene** (`--fx`: `{ambience: [...], foley: [...]}` timed to the
   picture). Sources: CC0 or worldwide-public-domain recordings fetched in Colab by the `film_clips`
   sfx stage, or original synthesis dedicated to CC0 recorded in `sfx/README.md`. **Every fx file needs its
