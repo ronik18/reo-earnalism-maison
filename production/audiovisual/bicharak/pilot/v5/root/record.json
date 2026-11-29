@@ -14953,6 +14953,18 @@
       },
       "result": "exchange_uploaded",
       "stage": "job"
+    },
+    {
+      "at": "2026-11-29T04:40:14.425053+00:00",
+      "detail": {
+        "expires_at": "2026-11-30T04:39:36.352475+00:00",
+        "inputs_key": "exports/colab-exchange/bicharak/stills-f01s014-fix-r4/inputs.zip",
+        "inputs_sha256": "f240098f364ca1ca4a89e7ed015f6d7335cc1943de2320247ad1e1e87ca9a6fd",
+        "job_id": "stills-f01s014-fix-r4",
+        "outputs_key": "exports/colab-exchange/bicharak/stills-f01s014-fix-r4/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",
