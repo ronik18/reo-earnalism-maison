@@ -1568,14 +1568,16 @@
     "title": "shasti",
     "month": "2026-11",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "edition_id": "7c832e44-2019-4415-9213-4170b41123a3",
     "root": "shasti",
     "reserved_units": 0.642280111111111,
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-11-29T20:13:05+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 0.032114,
+    "cu_equivalent": 0.32
   },
   {
     "modal_spend": "2026-11",
