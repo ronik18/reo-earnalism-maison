@@ -12248,6 +12248,20 @@
       },
       "path": "qc/report.json",
       "sha256": "de088c3fe3363fd5c8f892c99546849cb5cf4cb979ff74b6fb627cc3bcfff558"
+    },
+    {
+      "bytes": 29866,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.0161,
+        "inputs_zip": "jobs/sfx-f01s014/inputs.zip",
+        "job_id": "sfx-f01s014",
+        "job_kind": "sfx",
+        "manifest": "jobs/sfx-f01s014/build-manifest.json",
+        "month": "2026-11"
+      },
+      "path": "jobs/sfx-f01s014/sfx.ipynb",
+      "sha256": "4dc37378d49a01ccdcb9159f88887ae44c7d1e2ba323475f1cecbdb224e3f56c"
     }
   ],
   "created_at": "2026-11-27T17:58:04.798975+00:00",
@@ -14079,6 +14093,26 @@
       },
       "result": "pass",
       "stage": "qc"
+    },
+    {
+      "at": "2026-11-29T03:15:03.830939+00:00",
+      "detail": {
+        "forecast_units": 0.0161,
+        "job_id": "sfx-f01s014",
+        "kind": "sfx"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-29T03:15:03.853885+00:00",
+      "detail": {
+        "job_id": "sfx-f01s014",
+        "kind": "sfx",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
