@@ -25,4 +25,4 @@ class GoogleAdultDeclarationMessageTests(TestCase):
         import re
         alert = re.search(r'role="alert">([^<]*)<', response.content.decode())
         self.assertIsNotNone(alert)
-        self.assertEqual(alert[1], 'Please confirm that you are 18 or older to create an account here.')
+        self.assertEqual(alert[1], 'Please confirm that you are 18 or older to create an account. Earnalism accounts are for adults only.')

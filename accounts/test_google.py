@@ -42,7 +42,9 @@ class GoogleOIDCAcceptanceTests(TestCase):
         self.override.enable();self.addCleanup(self.override.disable);cache.clear();self.client=Client()
     def start(self,client=None,intent='sign_in',return_path='/en/vault/'):
         client=client or self.client
-        result=client.get('/api/v1/auth/google',{'intent':intent,'return_path':return_path},HTTP_HOST='localhost')
+        # New Google accounts need the 18+ declaration everywhere (owner instruction, 29 Nov 2026).
+        adult={'create_account':'true','account_capacity':'adult','account_notice_version':'india-account-v1','account_terms_consent':'true'} if intent=='sign_in' else {}
+        result=client.get('/api/v1/auth/google',{'intent':intent,'return_path':return_path,**adult},HTTP_HOST='localhost')
         self.assertEqual(result.status_code,302,result.content);self.assertEqual(result['Referrer-Policy'],'no-referrer')
         params=parse_qs(urlsplit(result['Location']).query)
         self.assertEqual(params['redirect_uri'],[CALLBACK]);self.assertEqual(params['code_challenge_method'],['S256'])

@@ -40,11 +40,12 @@ class TerritoryNoticePageTests(TestCase):
 
 @override_settings(INDIA_FIRST_LAUNCH_ENABLED=True, GUARDIAN_AUTHORIZATION_ENABLED=True, MAISON_SERVICE_TERRITORIES=('IN',), TERRITORY_NOTICES=ROWS)
 class GuardianDisclosureTests(TestCase):
-    def test_privacy_describes_the_live_parent_route(self):
+    def test_privacy_never_describes_a_parent_route(self):
+        # Owner instruction, 29 Nov 2026: the parent route is retired even if the flag is set.
         response = self.client.get('/en/privacy/')
-        self.assertContains(response, 'Parents and younger readers in India')
-        self.assertContains(response, 'specific current authority')
-        self.assertContains(response, 'I’m 18 now')
+        self.assertNotContains(response, 'Parents and younger readers in India')
+        self.assertContains(response, 'do not knowingly collect personal information from children')
+        self.assertContains(response, 'a parent or legal guardian can write to sales@reoenterprise.org')
 
     @override_settings(GUARDIAN_AUTHORIZATION_ENABLED=False)
     def test_parent_route_disclosure_only_when_route_is_live(self):

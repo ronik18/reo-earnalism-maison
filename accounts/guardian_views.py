@@ -4,6 +4,12 @@ from . import guardian
 from .views import require_fresh
 
 
+@json_endpoint(('GET','POST','PUT','PATCH','DELETE'),auth=False)
+def unavailable(request,**kwargs):
+    """Owner instruction, 29 Nov 2026: every guardian route refuses for every caller."""
+    guardian.enabled()
+
+
 @json_endpoint(('GET',))
 def policies(request):
     return api_response({'items':guardian.policies()})

@@ -505,7 +505,7 @@ class PasswordPurposePresentationTests(TestCase):
         from unittest.mock import patch
         for path, service in (('/en/sign-in/', 'login_member'), ('/en/sign-up/', 'register_member')):
             with patch('accounts.services.' + service) as action:
-                response = self.client.post(path, {'email':'tester@example.test','password':'secret-purpose-password'})
+                response = self.client.post(path, {'email':'tester@example.test','password':'secret-purpose-password','account_capacity':'adult'})
                 self.assertEqual(response.status_code, 400)
                 action.assert_not_called()
 

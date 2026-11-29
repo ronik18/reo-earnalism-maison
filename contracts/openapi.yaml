@@ -254,7 +254,7 @@
             "csrfToken": []
           }
         ],
-        "description": "Generic202 for existing/new address to prevent enumeration. New account remains unverified; outbox sends single-use verification. No password hash or session ID returned.",
+        "description": "Generic202 for existing/new address to prevent enumeration. New account remains unverified; outbox sends single-use verification. No password hash or session ID returned. Accounts are for adults 18 or older: a request without the adult declaration is refused with 422 adult_declaration_required before any account is created.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -1143,7 +1143,7 @@
           "Accounts"
         ],
         "security": [],
-        "description": "India-first default signs in existing linked identities only. Explicit create_account=true requires the current adult declaration before OAuth redirect; opaque state binds that permission. Google identity is not proof of parenthood. Younger accounts are parent-created and may explicitly link Google later.",
+        "description": "The default signs in existing linked identities only. Explicit create_account=true requires the current adult declaration before OAuth redirect; opaque state binds that permission. Google identity is not proof of parenthood. Accounts are for adults 18 or older in every territory; there are no parent-created child accounts.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -15484,7 +15484,7 @@
             "sessionCookie": []
           }
         ],
-        "description": "Only the owner-approved India direct account-processing method is activated in the India-first service. Other jurisdiction/method and automated guardian disclosure rights remain unavailable. Verified current session required. Empty items means no available route; never ask for child identity to select a route.",
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Empty items means no available route; never ask for child identity to select a route.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -15572,7 +15572,8 @@
           }
         },
         "parameters": [],
-        "x-feature": "guardian_authorization"
+        "x-feature": "guardian_authorization",
+        "deprecated": true
       }
     },
     "/me/guardian/authorizations": {
@@ -15587,7 +15588,7 @@
             "sessionCookie": []
           }
         ],
-        "description": "Only the owner-approved India direct account-processing method is activated in the India-first service. Other jurisdiction/method and automated guardian disclosure rights remain unavailable. Verified current session required. Signed actor-bound keyset pagination; no other household data.",
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Signed actor-bound keyset pagination; no other household data.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -15682,7 +15683,8 @@
             "$ref": "#/components/parameters/Cursor"
           }
         ],
-        "x-feature": "guardian_authorization"
+        "x-feature": "guardian_authorization",
+        "deprecated": true
       },
       "post": {
         "operationId": "requestGuardianAuthorization",
@@ -15696,7 +15698,7 @@
             "csrfToken": []
           }
         ],
-        "description": "Only the owner-approved India direct account-processing method is activated in the India-first service. Other jurisdiction/method and automated guardian disclosure rights remain unavailable. Verified current session required. Fresh reconfirmation required. New account purpose creates an opaque slot only; rights/renewal requests must bind to an owned source authorization and receive independent review. No guardian claim is established by submitting this request.",
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation required. New account purpose creates an opaque slot only; rights/renewal requests must bind to an owned source authorization and receive independent review. No guardian claim is established by submitting this request.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -15798,7 +15800,8 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true
       }
     },
     "/me/guardian/authorizations/{authorization_id}": {
@@ -15813,7 +15816,7 @@
             "sessionCookie": []
           }
         ],
-        "description": "Only the owner-approved India direct account-processing method is activated in the India-first service. Other jurisdiction/method and automated guardian disclosure rights remain unavailable. Verified current session required. ",
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. ",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -15911,7 +15914,8 @@
             }
           }
         ],
-        "x-feature": "guardian_authorization"
+        "x-feature": "guardian_authorization",
+        "deprecated": true
       }
     },
     "/me/guardian/authorizations/{authorization_id}/withdraw": {
@@ -15927,7 +15931,7 @@
             "csrfToken": []
           }
         ],
-        "description": "Only the owner-approved India direct account-processing method is activated in the India-first service. Other jurisdiction/method and automated guardian disclosure rights remain unavailable. Verified current session required. Fresh reconfirmation. Clear outstanding claim capability; current authority is checked before rights processing. Existing signed URLs are bounded bearer grants, not instantly recallable.",
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation. Clear outstanding claim capability; current authority is checked before rights processing. Existing signed URLs are bounded bearer grants, not instantly recallable.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -16038,7 +16042,8 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true
       }
     },
     "/staff/guardian/authorizations/{authorization_id}/review": {
@@ -16054,7 +16059,7 @@
             "csrfToken": []
           }
         ],
-        "description": "Only the owner-approved India direct account-processing method is activated in the India-first service. Other jurisdiction/method and automated guardian disclosure rights remain unavailable. Verified current session required. Independent active staff with current MFA and accounts.review_guardian_authorization permission; exact method/purpose/notice/policy evidence digest is an audit binding, not verification by itself.",
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Independent active staff with current MFA and accounts.review_guardian_authorization permission; exact method/purpose/notice/policy evidence digest is an audit binding, not verification by itself.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -16165,7 +16170,8 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true
       }
     },
     "/me/guardian/authorizations/{authorization_id}/claim-capability": {
@@ -16181,7 +16187,7 @@
             "csrfToken": []
           }
         ],
-        "description": "Only the owner-approved India direct account-processing method is activated in the India-first service. Other jurisdiction/method and automated guardian disclosure rights remain unavailable. Verified current session required. Fresh reconfirmation and currently authorized account-processing grant. Raw capability only in this no-store response, never URL/receipt/log/storage. Maximum five minutes; rotation invalidates older capability.",
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation and currently authorized account-processing grant. Raw capability only in this no-store response, never URL/receipt/log/storage. Maximum five minutes; rotation invalidates older capability.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -16279,7 +16285,8 @@
             }
           }
         ],
-        "x-feature": "guardian_authorization"
+        "x-feature": "guardian_authorization",
+        "deprecated": true
       }
     },
     "/me/guardian/authorizations/{authorization_id}/claim": {
@@ -16295,7 +16302,7 @@
             "csrfToken": []
           }
         ],
-        "description": "Only the owner-approved India direct account-processing method is activated in the India-first service. Other jurisdiction/method and automated guardian disclosure rights remain unavailable. Verified current session required. Fresh reconfirmation. Header capability is validated before application JSON parsing/persistence, not before transport receipt. Atomically consumes capability and creates a NEW account without impersonating the child or linking an existing email. Child details must not be entered until current capability is issued.",
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation. Header capability is validated before application JSON parsing/persistence, not before transport receipt. Atomically consumes capability and creates a NEW account without impersonating the child or linking an existing email. Child details must not be entered until current capability is issued.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -16413,7 +16420,8 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true
       }
     },
     "/me/guardian/authorizations/{authorization_id}/privacy-requests": {
@@ -16429,7 +16437,7 @@
             "csrfToken": []
           }
         ],
-        "description": "Only the owner-approved India direct account-processing method is activated in the India-first service. Other jurisdiction/method and automated guardian disclosure rights remain unavailable. Verified current session required. Fresh reconfirmation. Exact independent privacy_access/privacy_delete authority and qualified export-section/delete scope required; not automatic full household access. Worker and delivery revalidate authority; existing holds/obligations remain.",
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation. Exact independent privacy_access/privacy_delete authority and qualified export-section/delete scope required; not automatic full household access. Worker and delivery revalidate authority; existing holds/obligations remain.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -16540,7 +16548,8 @@
               }
             }
           }
-        }
+        },
+        "deprecated": true
       }
     },
     "/me/guardian/authorizations/{authorization_id}/privacy-requests/{privacy_request_id}": {
@@ -16555,7 +16564,7 @@
             "sessionCookie": []
           }
         ],
-        "description": "Only the owner-approved India direct account-processing method is activated in the India-first service. Other jurisdiction/method and automated guardian disclosure rights remain unavailable. Verified current session required. ",
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. ",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -16662,7 +16671,8 @@
             }
           }
         ],
-        "x-feature": "guardian_authorization"
+        "x-feature": "guardian_authorization",
+        "deprecated": true
       }
     },
     "/me/guardian/authorizations/{authorization_id}/privacy-requests/{privacy_request_id}/download": {
@@ -16678,7 +16688,7 @@
             "csrfToken": []
           }
         ],
-        "description": "Only the owner-approved India direct account-processing method is activated in the India-first service. Other jurisdiction/method and automated guardian disclosure rights remain unavailable. Verified current session required. Fresh reconfirmation; matching completed, unexpired scoped export and current authority. Signed URL <=120seconds and artifact expiry; no instant bearer-URL recall promise.",
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation; matching completed, unexpired scoped export and current authority. Signed URL <=120seconds and artifact expiry; no instant bearer-URL recall promise.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -16785,14 +16795,15 @@
             }
           }
         ],
-        "x-feature": "guardian_authorization"
+        "x-feature": "guardian_authorization",
+        "deprecated": true
       }
     },
     "/me/guardian/authorizations/{authorization_id}/privacy-requests/{privacy_request_id}/file": {
       "get": {
         "operationId": "localGuardianPrivacyFile",
         "summary": "Local development scoped export adapter",
-        "description": "LOCAL only. Current authority, fresh reconfirmation and unexpired delivery grant. Production rejects this adapter.",
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: LOCAL only. Current authority, fresh reconfirmation and unexpired delivery grant. Production rejects this adapter.",
         "tags": [
           "Guardian"
         ],
@@ -16844,7 +16855,8 @@
           "410": {
             "$ref": "#/components/responses/410"
           }
-        }
+        },
+        "deprecated": true
       }
     },
     "/staff/editions/{edition_id}/production-handoffs": {
@@ -17797,7 +17809,7 @@
             "enum": [
               "adult"
             ],
-            "description": "Self-declared independent adult capacity for India-first new enrollment; not independently verified age."
+            "description": "Self-declared adult (18 or older) capacity, required for every new account in every territory; not independently verified age."
           },
           "account_notice_version": {
             "type": "string",
@@ -17818,7 +17830,10 @@
           "password",
           "display_name",
           "password_purpose_consent",
-          "password_purpose_version"
+          "password_purpose_version",
+          "account_capacity",
+          "account_notice_version",
+          "account_terms_consent"
         ],
         "examples": [
           {
@@ -17833,7 +17848,7 @@
             "account_terms_consent": true
           }
         ],
-        "description": "India-first new enrollment requires adult account_capacity, current account_notice_version and affirmative account_terms_consent before credentials are processed. Younger readers use parent-led enrollment."
+        "description": "Every new account, in every territory, requires adult account_capacity, current account_notice_version and affirmative account_terms_consent before credentials are processed (owner instruction, 29 Nov 2026). Missing adult capacity returns 422 adult_declaration_required; there is no parent-led or child enrollment."
       },
       "LoginInput": {
         "type": "object",

@@ -11,6 +11,7 @@ from .password_consent import PASSWORD_PURPOSE_VERSION
 PASS = 'Explicit-Password-Choice-47'
 CHOICE = {'password_purpose_consent': True, 'password_purpose_version': PASSWORD_PURPOSE_VERSION}
 ACTION = 'password.purpose_consented'
+ADULT = {'account_capacity': 'adult', 'account_notice_version': 'india-account-v1', 'account_terms_consent': True}
 
 
 @override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend')
@@ -75,7 +76,7 @@ class PasswordPurposeAcceptanceTests(TestCase):
         self.assertFalse(User.objects.filter(email='new-choice@example.test').exists())
 
     def test_registration_receipt_is_only_for_new_successful_account_not_duplicate(self):
-        body = {'email': 'new-choice@example.test', 'password': PASS, 'display_name': '', **CHOICE}
+        body = {'email': 'new-choice@example.test', 'password': PASS, 'display_name': '', **CHOICE, **ADULT}
         before = timezone.now()
         result = self.post('/api/v1/auth/register', body)
         self.assertEqual(result.status_code, 202, result.content)
@@ -87,7 +88,7 @@ class PasswordPurposeAcceptanceTests(TestCase):
     def test_failed_login_and_invalid_registration_do_not_assert_consent_receipt(self):
         result = self.post('/api/v1/auth/login', {'email': self.user.email, 'password': 'Wrong-Password-47', **CHOICE})
         self.assertEqual(result.status_code, 403)
-        result = self.post('/api/v1/auth/register', {'email': 'weak@example.test', 'password': 'weak', 'display_name': '', **CHOICE})
+        result = self.post('/api/v1/auth/register', {'email': 'weak@example.test', 'password': 'weak', 'display_name': '', **CHOICE, **ADULT})
         self.assertEqual(result.status_code, 422)
         self.assertFalse(AuditEvent.objects.filter(action=ACTION).exists())
 
@@ -120,7 +121,7 @@ class PasswordPurposeAcceptanceTests(TestCase):
         self.assert_receipt(self.user, 'password_change', before)
 
     def test_internal_service_calls_without_collected_choice_do_not_backfill_receipts(self):
-        services.register_member('internal-choice@example.test', PASS)
+        services.register_member('internal-choice@example.test', PASS, **ADULT)
         services.request_password_reset(self.user.email)
         action = EmailActionToken.objects.get(user=self.user, purpose='password_reset', consumed_at=None)
         services.confirm_password_reset(services._token_value(action), 'Internal-Explicit-Password-53')
