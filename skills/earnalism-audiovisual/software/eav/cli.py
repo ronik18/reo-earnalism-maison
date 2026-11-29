@@ -3768,6 +3768,9 @@ def _qc_passed(rec) -> bool:
 
 
 def cmd_bundle_audio(args):
+    if getattr(args, "narration_only", False):  # owner decision 29 Nov 2026; logic in eav/narration_bundle.py
+        from eav import narration_bundle
+        return narration_bundle.cmd(args)
     rec = _record(args.root)
     plan, src = _plan(rec), _json(rec.root / "source.json")
     lang = plan["language"]
@@ -4505,6 +4508,7 @@ def _parser():
     s.add_argument("--accept-score", type=float, metavar="SCORE",
                    help="expressive titles: the exact current narration quality score (below the "
                         "gate) the owner accepts after listening to its flagged lines")
+    s.add_argument("--narration-only", action="store_true", help="owner-approved narration only (no films, qc or score bed): needs maison/narration-only-approval.json naming the current takes; see eav/narration_bundle.py")
     s = add("preview")
     s.add_argument("--bundle", required=True, help="the bundle-audio output holding unit-001.mp3")
     s.add_argument("--out", required=True)
