@@ -1,0 +1,25 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 1191,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/kshudhita-pashan/narration-f3c9b58d-u1",
+  "generation": {
+    "temperature": 0.91
+  },
+  "inputs_sha256": "20ea6065bc03f8ea2b783ac7185af9b470252b3ec381e102ecb967af2258e405",
+  "job_id": "narration-f3c9b58d-u1",
+  "kind": "narration",
+  "model": {
+    "repo": "ai4bharat/indic-parler-tts",
+    "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+  },
+  "notebook_sha256": "1676d78f4fe1e29496db7a09c7e0c81e545c9bdfe44b8f56ca3c22c7693850bb",
+  "redo": {
+    "source_job_id": "narration-f3c9b58d",
+    "unit_keys": [
+      "f01s008-003",
+      "f01s024-001"
+    ]
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "kshudhita-pashan"
+}

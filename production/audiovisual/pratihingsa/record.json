@@ -14977,6 +14977,26 @@
       },
       "path": "maison/audiovisual-clearance-evidence.draft.json",
       "sha256": "9b5f0567b52f0c62df095bd97311367445b455e0732ad7d24177f6d4b4327a34"
+    },
+    {
+      "bytes": 33556,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.6371983888888889,
+        "inputs_zip": "jobs/narration-6bbdcca8-c1of2-u3/inputs.zip",
+        "job_id": "narration-6bbdcca8-c1of2-u3",
+        "job_kind": "narration",
+        "manifest": "jobs/narration-6bbdcca8-c1of2-u3/build-manifest.json",
+        "month": "2026-11",
+        "redo": {
+          "source_job_id": "narration-6bbdcca8-c1of2",
+          "unit_keys": [
+            "f01s004-005"
+          ]
+        }
+      },
+      "path": "jobs/narration-6bbdcca8-c1of2-u3/narration.ipynb",
+      "sha256": "e22b7e7fc6ce3a69d3dbbb4318643278dac4fa1d7811649ae2003e617ccc509c"
     }
   ],
   "created_at": "2026-11-26T03:54:13.232687+00:00",
@@ -16424,6 +16444,38 @@
       },
       "result": "narration_only",
       "stage": "bundle_audio"
+    },
+    {
+      "at": "2026-11-29T20:12:43.539483+00:00",
+      "detail": {
+        "forecast_units": 0.6371983888888889,
+        "job_id": "narration-6bbdcca8-c1of2-u3",
+        "kind": "narration",
+        "redo": {
+          "source_job_id": "narration-6bbdcca8-c1of2",
+          "unit_keys": [
+            "f01s004-005"
+          ]
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-29T20:12:43.568106+00:00",
+      "detail": {
+        "job_id": "narration-6bbdcca8-c1of2-u3",
+        "kind": "narration",
+        "redo": {
+          "source_job_id": "narration-6bbdcca8-c1of2",
+          "unit_keys": [
+            "f01s004-005"
+          ]
+        },
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
