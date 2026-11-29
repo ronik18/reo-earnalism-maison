@@ -1,12 +1,71 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 510968,
+      "path": "f01s022-004.wav",
+      "sha256": "e694ca082de94fce010d20184781d080114d25eab91b5fc4631cbee2567a8df8"
+    },
+    {
+      "bytes": 522232,
+      "path": "f01s023-001.wav",
+      "sha256": "e02fe47d0c11c942167d203be6dae1897560984c8f8e134a7f3f00147de6ac32"
+    },
+    {
+      "bytes": 306168,
+      "path": "f01s023-005.wav",
+      "sha256": "bdef20c0da9dc0e47c4408a0c058084837e0042f6e9861bc7caf6bec1eb69ede"
+    },
+    {
+      "bytes": 369656,
+      "path": "f01s023-006.wav",
+      "sha256": "c8740437fcbfe8397db7b63a93b120b0c31238a31bb5908ce51cfdc7242cc8db"
+    },
+    {
+      "bytes": 1044524,
+      "path": "f01s025-004.wav",
+      "sha256": "4bd63dd3b9cf675c190d9436bb7fccd89ff9184fdfc9dfebad73d32bbe9a648e"
+    },
+    {
+      "bytes": 12851,
+      "path": "inputs.zip",
+      "sha256": "b747b016cf78eccaad64ec8f9045fff44aaf89d5c587366b982651aa77dd2e4a"
+    },
+    {
+      "bytes": 1447,
+      "path": "manifest.json",
+      "sha256": "ebc3c6b007a369869154fe4a77b24cbe5d6adce8ebc1f11ac9a36b706d2df85b"
+    },
+    {
+      "bytes": 1215,
+      "path": "progress.jsonl",
+      "sha256": "e86315e928fecc81bb5e53fcac66f1da2a6a6cd788a2e205419d0c6d37044cc3"
+    },
+    {
+      "bytes": 640,
+      "path": "sessions.jsonl",
+      "sha256": "b989e30f9f1cd94e28a6d28060ba4e7af72cefda79fc104ccf40fceafa4bae2b"
+    }
+  ],
+  "finished_at": "2026-11-29T05:15:23+00:00",
   "gpu": "L4",
   "job_id": "narration-23e7ceb3-u2",
+  "modal_contacted_at": "2026-11-29T04:38:47+00:00",
   "pending_run_id": "narration-23e7ceb3-u2#1",
   "r2_prefix": "gpu-jobs/manbhanjan/narration-23e7ceb3-u2/run-1/",
   "requested_at": "2026-11-28T20:17:13+00:00",
+  "run": {
+    "error": null,
+    "run_id": "narration-23e7ceb3-u2#1",
+    "seconds": 2175.857197531,
+    "status": "ok",
+    "usd": 0.5985675
+  },
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 2175.857197531,
+  "status": "done",
   "title_root": "production/audiovisual/manbhanjan",
+  "usd": 0.5985675,
   "worst_case_usd": 0.598568
 }
