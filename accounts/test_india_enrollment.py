@@ -22,7 +22,6 @@ POLICY={'enabled':True,'public_enabled':True,'lifetime':'until_withdrawn','recor
 POLICIES={'IN:account_processing:india-parent-v1:india-parent-electronic-v1':POLICY}
 
 
-@unittest.skip(RETIRED)
 @override_settings(LOCAL=True,INDIA_FIRST_LAUNCH_ENABLED=True,GUARDIAN_AUTHORIZATION_ENABLED=True,GUARDIAN_AUTHORIZATION_POLICIES=POLICIES,MAISON_ACCOUNT_MODES={"IN":"adult_only"})
 class IndiaEnrollmentTests(TestCase):
     setUp=GuardianJourneyTests.setUp
@@ -40,6 +39,7 @@ class IndiaEnrollmentTests(TestCase):
         r=self.post(f'/me/guardian/authorizations/{aid}/claim',d,HTTP_X_GUARDIAN_CLAIM=token);self.assertEqual(r.status_code,202,r.content)
         child=User.objects.get(email=d['email']);return aid,child,token,d
 
+    @unittest.skip(RETIRED)
     def test_parent_permission_must_come_from_the_same_country(self):
         with patch('accounts.guardian._request_territory',return_value='BR'):
             r=self.request_permission()
@@ -60,6 +60,7 @@ class IndiaEnrollmentTests(TestCase):
         event=AuditEvent.objects.get(actor=user,action='account.capacity_declared');self.assertEqual(event.detail['assurance'],'self_declaration')
         self.assertEqual(event.detail['purpose'],'registration')
 
+    @unittest.skip(RETIRED)
     def test_parent_permission_is_direct_not_fake_staff_review_and_no_child_data(self):
         for field in PARENT:
             d={field:False} if field!='account_notice_version' else {field:'old'}
@@ -73,6 +74,7 @@ class IndiaEnrollmentTests(TestCase):
         self.assertFalse(User.objects.filter(guardian_managed=True).exists())
         self.assertFalse(OutboxJob.objects.filter(actor=self.guardian).exists())
 
+    @unittest.skip(RETIRED)
     def test_missing_or_tampered_actual_permission_proof_cannot_authorize(self):
         r=self.request_permission();row=GuardianAuthorization.objects.get(pk=r.json()['authorization_id'])
         AuditEvent.objects.filter(action='guardian.electronic_permission',entity_id=str(row.pk)).delete()
@@ -80,6 +82,7 @@ class IndiaEnrollmentTests(TestCase):
         self.assertEqual(e.exception.code,'guardian_authority_unavailable')
         self.assertEqual(self.post(f'/me/guardian/authorizations/{row.pk}/claim-capability',{}).status_code,403)
 
+    @unittest.skip(RETIRED)
     def test_claim_requires_current_permission_exact_subject_and_one_time_capability(self):
         r=self.request_permission();aid=r.json()['authorization_id'];subject=r.json()['prospective_subject_id']
         token=self.post(f'/me/guardian/authorizations/{aid}/claim-capability',{}).json()['capability']
@@ -96,6 +99,7 @@ class IndiaEnrollmentTests(TestCase):
         self.assertEqual(self.post(f'/me/guardian/authorizations/{aid}/claim',d,HTTP_X_GUARDIAN_CLAIM=token).status_code,403)
         with self.assertRaises(DomainError):services.login_member(self.parent.get('/api/v1/session').wsgi_request,email=child.email,password=PASS)
 
+    @unittest.skip(RETIRED)
     def test_actual_mailbox_verification_then_withdrawal_revokes_managed_device(self):
         aid,child,_,_=self.child();action=EmailActionToken.objects.get(user=child,purpose='verify_email')
         services.confirm_email_verification(services._token_value(action));child.refresh_from_db();self.assertTrue(child.is_verified)
@@ -106,6 +110,7 @@ class IndiaEnrollmentTests(TestCase):
         row.refresh_from_db();self.assertLessEqual(row.expires_at,timezone.now());self.assertIsNotNone(row.retain_until)
         self.assertFalse(cc.get('/api/v1/session').json()['authenticated']);self.assertFalse(Device.objects.filter(user=child,revoked_at=None).exists())
 
+    @unittest.skip(RETIRED)
     def test_permission_does_not_autoauthorize_parent_export_or_delete(self):
         aid,child,_,_=self.child();child.is_verified=True;child.save(update_fields=['is_verified'])
         for purpose in ['privacy_access','privacy_delete']:
@@ -114,6 +119,7 @@ class IndiaEnrollmentTests(TestCase):
         r=self.post(f'/me/guardian/authorizations/{aid}/privacy-requests',{'kind':'export','confirm':True})
         self.assertEqual(r.status_code,403,r.content);self.assertFalse(OutboxJob.objects.filter(kind='privacy_export').exists())
 
+    @unittest.skip(RETIRED)
     def test_independent_capacity_preserves_same_account_and_ends_old_guardian_power(self):
         aid,child,_,_=self.child();child.is_verified=True;child.save(update_fields=['is_verified']);cc=self.client_for(child)
         pk=child.pk;row=GuardianAuthorization.objects.get(pk=aid)
@@ -128,6 +134,7 @@ class IndiaEnrollmentTests(TestCase):
         self.assertEqual(self.parent.get(f'/api/v1/me/guardian/authorizations/{aid}').json()['status'],'withdrawn')
         self.assertTrue(AuditEvent.objects.filter(actor=child,action='account.independent_capacity').exists())
 
+    @unittest.skip(RETIRED)
     def test_independence_wrong_unknown_credentials_are_uniform_and_child_unchanged(self):
         _,child,_,_=self.child();child.is_verified=True;child.save(update_fields=['is_verified'])
         responses=[]
@@ -136,6 +143,7 @@ class IndiaEnrollmentTests(TestCase):
             self.assertEqual(r.status_code,403);responses.append(r.json()['code'])
         self.assertEqual(responses,['invalid_credentials','invalid_credentials']);child.refresh_from_db();self.assertTrue(child.guardian_managed)
 
+    @unittest.skip(RETIRED)
     def test_historical_guardian_withdrawal_cannot_revoke_independent_reader_sessions(self):
         aid,child,_,_=self.child()
         action=EmailActionToken.objects.get(user=child,purpose='verify_email');services.confirm_email_verification(services._token_value(action))
@@ -153,6 +161,7 @@ class IndiaEnrollmentTests(TestCase):
         stale=self.post(f'/me/guardian/authorizations/{aid}/withdraw',{'expected_version':version-1})
         self.assertEqual(stale.status_code,412);self.assertTrue(reader.get('/api/v1/session').json()['authenticated'])
 
+    @unittest.skip(RETIRED)
     def test_former_parent_privacy_delete_does_not_revoke_independent_reader(self):
         from .privacy import delete_account
         _,child,_,_=self.child();child.is_verified=True;child.save(update_fields=['is_verified'])
@@ -180,12 +189,14 @@ class IndiaEnrollmentTests(TestCase):
             self.assertEqual(r.status_code,429,r.content);self.assertIn('RateLimit-Limit',r)
         self.assertFalse(User.objects.filter(email__startswith='unknown-capacity-').exists())
 
+    @unittest.skip(RETIRED)
     def test_unclaimed_permissions_expire_and_cleanup_without_parent_or_child_erasure(self):
         r=self.request_permission();row=GuardianAuthorization.objects.get(pk=r.json()['authorization_id'])
         GuardianAuthorization.objects.filter(pk=row.pk).update(expires_at=timezone.now()-timedelta(days=8),retain_until=timezone.now()-timedelta(days=1))
         self.assertEqual(cleanup_account_retention(dry_run=False)['eligible']['guardian_authorizations'],1)
         self.assertTrue(User.objects.filter(pk=self.guardian.pk,is_active=True).exists());self.assertFalse(User.objects.filter(guardian_managed=True).exists())
 
+    @unittest.skip(RETIRED)
     def test_active_permission_proof_survives_security_audit_cleanup_and_tampering_fails(self):
         aid,child,_,_=self.child()
         action=EmailActionToken.objects.get(user=child,purpose='verify_email');services.confirm_email_verification(services._token_value(action))
@@ -198,6 +209,7 @@ class IndiaEnrollmentTests(TestCase):
         AuditEvent.objects.filter(pk=event.pk).update(detail=detail)
         with self.assertRaises(DomainError):guardian._current(row)
 
+    @unittest.skip(RETIRED)
     def test_expired_or_unbound_permission_is_not_revived_by_actual_email_verification(self):
         aid,child,_,_=self.child();row=GuardianAuthorization.objects.get(pk=aid)
         expired=timezone.now()-timedelta(minutes=1)
@@ -212,6 +224,7 @@ class IndiaEnrollmentTests(TestCase):
         AuditEvent.objects.filter(action='guardian.subject_bound',entity_id=str(fresh.pk)).delete()
         with self.assertRaises(DomainError):guardian._current(fresh)
 
+    @unittest.skip(RETIRED)
     def test_parent_renews_only_exact_owned_unverified_relation_without_duplicate_child(self):
         aid,child,_,_=self.child()
         original=EmailActionToken.objects.get(user=child,purpose='verify_email')
@@ -225,6 +238,7 @@ class IndiaEnrollmentTests(TestCase):
         action=EmailActionToken.objects.get(user=child,purpose='verify_email',consumed_at=None);services.confirm_email_verification(services._token_value(action))
         row.refresh_from_db();self.assertEqual(row.expires_at.year,9999)
 
+    @unittest.skip(RETIRED)
     def test_expired_unverified_claim_scaffolding_is_removed_after_permission_retention(self):
         from .models import Preferences,Consent
         aid,child,_,_=self.child();old=timezone.now()-timedelta(days=30)
@@ -244,6 +258,7 @@ class IndiaEnrollmentTests(TestCase):
         self.assertFalse(User.objects.filter(pk=child.pk).exists());self.assertTrue(User.objects.filter(pk=self.guardian.pk).exists())
         self.assertTrue(all(event.detail=={'retention_cleaned':True} for event in AuditEvent.objects.filter(entity_kind='GuardianAuthorization',entity_id=aid,action__in=['guardian.electronic_permission','guardian.subject_bound'])))
 
+    @unittest.skip(RETIRED)
     def test_own_privacy_delete_ends_indefinite_permission_then_hold_aware_proof_cleanup(self):
         from .privacy import delete_account
         aid,child,_,_=self.child()

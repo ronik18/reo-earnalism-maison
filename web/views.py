@@ -392,9 +392,7 @@ def sign_in(request, locale):
 def sign_up(request, locale):
     from accounts.services import register_member
     from core.api import DomainError
-    from accounts.enrollment import account_mode
-    mode = account_mode(getattr(request, "territory", None))
-    if mode == "adult_only" and request.method == "POST" and request.POST.get("account_capacity") != "adult":
+    if request.method == "POST" and request.POST.get("account_capacity") != "adult":
         # Every territory (owner instruction, 29 Nov 2026): refuse before reading
         # or echoing any account details unless the 18+ declaration was made.
         return page(request, locale, "web/auth.html", status=422, auth_mode="sign-up", error_key="adult_declaration_required")
@@ -422,8 +420,7 @@ def sign_up(request, locale):
 @require_http_methods(["GET", "POST"])
 @domain_view
 def independent_account(request, locale):
-    if not getattr(django_settings, "INDIA_FIRST_LAUNCH_ENABLED", False):
-        raise Http404
+    # "I'm 18 now" is an adult's own declaration and applies in every territory.
     if request.method == "POST":
         from accounts.enrollment import become_independent_with_password
         from accounts.password_consent import validate_password_purpose_consent

@@ -103,6 +103,7 @@ STRINGS = {
     'support_help': ('Tell us what happened. Include the support reference above if shown. Leave out passwords and payment card details.', 'কী হয়েছে জানান। উপরে সহায়তার পরিচিতি থাকলে লিখুন। পাসওয়ার্ড বা পেমেন্ট কার্ডের তথ্য দেবেন না।'),
     'support_category': ('Topic', 'বিষয়'),
     'support_message': ('Your message', 'আপনার বার্তা'),
+    'support_adult': ('I am 18 or older. If you are under 18, ask a parent or legal guardian to contact us instead.', 'আমার বয়স ১৮ বা তার বেশি। আপনার বয়স ১৮-র কম হলে মা-বাবা বা আইনগত অভিভাবককে আমাদের সঙ্গে যোগাযোগ করতে বলুন।'),
     'support_account': ('Account', 'অ্যাকাউন্ট'),
     'support_billing': ('Billing', 'বিল'),
     'support_content': ('Content', 'বিষয়বস্তু'),

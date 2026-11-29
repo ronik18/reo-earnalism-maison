@@ -16,7 +16,7 @@ _ALLOWED_COUNTS = {
     'cache_references', 'retention', 'dry_run', 'eligible', 'time_budget_exhausted',
     'busy', 'action_tokens', 'mail_payloads', 'sessions', 'devices', 'receipts',
     'abandoned_signups', 'audit_outcomes', 'support_payloads', 'guardian_authorizations',
-    'guardian_accounts_suspended',
+    'guardian_accounts_suspended', 'guardian_authorizations_retired',
 }
 
 
