@@ -28,21 +28,28 @@ from esm import repo, secrets  # noqa: E402
 BASELINE = json.loads((SCRIPTS.parent / "references" / "baseline.json").read_text(encoding="utf-8"))
 REPO = repo.REPO_ROOT
 REAL_RUN = subprocess.run
-# Pattern name -> fixture line (1-based) in fake_secrets.txt.
-EXPECTED = {"razorpay_live_key": 3, "razorpay_test_key_with_secret": 4, "paddle_api_key": 6, "age_secret_key": 7,
-            "private_key_block": 8, "postgres_url_with_password": 11, "cloudflare_api_token": 12,
-            "cloudflare_r2_secret": 13, "render_api_key": 14, "neon_api_key": 15, "github_token": 16}
+FIXTURE_LINES = (FIXTURES / "fake_secrets.txt").read_text(encoding="utf-8").splitlines()
+ANNOTATION = re.compile(r"\s+# expect: ([a-z0-9_]+)$")
+# (fixture line, pattern name) for every line of fake_secrets.txt annotated "# expect: <pattern>".
+EXPECTED = {(number, m.group(1)) for number, line in enumerate(FIXTURE_LINES, 1)
+            for m in [ANNOTATION.search(line)] if m}
 
 
 def fixture_values():
     """The fake secret strings, read from the fixture (so no secret shape lives in this source file)."""
-    lines = (FIXTURES / "fake_secrets.txt").read_text(encoding="utf-8").splitlines()
     values = []
-    for line in lines:
-        if line.startswith("#") or "=" not in line:
+    for line in FIXTURE_LINES:
+        line = ANNOTATION.sub("", line)
+        if line.startswith("#"):
             continue
-        values.append(line.split("=", 1)[1])
-    values.append(next(line for line in lines if line.startswith("AGE-")))
+        if line.startswith("AGE-"):
+            values.append(line)
+        elif "://" in line:
+            values.append(line.split("://", 1)[1].split("@", 1)[0].split(":", 1)[1])  # the URL password
+        elif "Bearer " in line:
+            values.append(line.split("Bearer ", 1)[1])
+        elif "=" in line:
+            values.append(line.split("=", 1)[1])
     return [v for v in values if len(v) >= 12]
 
 
@@ -85,8 +92,8 @@ class SecretScannerTests(unittest.TestCase):
         tmp = git_repo({"config/leak.txt": text, f"{secrets.FIXTURE_PREFIXES[0]}fake_secrets.txt": text})
         self.addCleanup(shutil.rmtree, tmp)
         found = {(f.line, f.pattern) for f in secrets.scan_text("x", text.decode())}
-        self.assertEqual(found, {(line, name) for name, line in EXPECTED.items()})
-        self.assertEqual(set(EXPECTED), set(secrets.PATTERN_NAMES))
+        self.assertEqual(found, EXPECTED)
+        self.assertEqual({name for _, name in EXPECTED}, set(secrets.PATTERN_NAMES))
         out, err = io.StringIO(), io.StringIO()
         with mock.patch.object(repo, "REPO_ROOT", Path(tmp)), contextlib.redirect_stdout(out), \
                 contextlib.redirect_stderr(err):
@@ -96,14 +103,30 @@ class SecretScannerTests(unittest.TestCase):
         self.assertEqual(result["status"], "fail")
         listed = {(f["file"], f["line"], f["pattern"]) for f in result["evidence"]["findings"]}
         # Only the copy outside the fixture directory is reported; the allow list covers the fixture copy.
-        self.assertEqual(listed, {("config/leak.txt", line, name) for name, line in EXPECTED.items()})
+        self.assertEqual(listed, {("config/leak.txt", line, name) for line, name in EXPECTED})
         self.assertEqual(result["evidence"]["stats"]["allowed"], len(EXPECTED))
-        self.assertIn("config/leak.txt:3 (razorpay_live_key)", result["summary"])
+        first = min(EXPECTED)
+        self.assertIn(f"config/leak.txt:{first[0]} ({first[1]})", result["summary"])
         emitted = out.getvalue() + err.getvalue() + json.dumps(result)
         for number, value in enumerate(fixture_values(), 1):
             self.assertFalse(value in emitted, f"fixture value #{number} was echoed")
             for part in re.findall(r"[A-Za-z0-9]{12,}", value):
                 self.assertFalse(part in emitted, f"part of fixture value #{number} was echoed")
+
+    def test_symbol_password_and_lookalike_domain_are_reported(self):
+        # E4 fix round 2: a "$" or "{" inside a literal password, and db.notexample.com, are findings.
+        cases = [n for n, line in enumerate(FIXTURE_LINES, 1)
+                 if "neon.tech" in line and ("$" in line or "{" in line) or "notexample" in line]
+        self.assertEqual(len(cases), 3)
+        for number in cases:
+            self.assertIn((number, "postgres_url_with_password"), EXPECTED)
+            hits = secrets.scan_text("x", FIXTURE_LINES[number - 1])
+            self.assertEqual([f.pattern for f in hits], ["postgres_url_with_password"], f"fixture line {number}")
+
+    def test_prefixed_provider_names_are_reported(self):
+        for name in ("BACKUP_R2_SECRET", "MAISON_R2_SECRET", "CLOUDFLARE_R2_SECRET_ACCESS_KEY", "MONITOR_CLOUDFLARE_TOKEN"):
+            number = next(n for n, line in enumerate(FIXTURE_LINES, 1) if line.startswith(name + "="))
+            self.assertTrue(secrets.scan_text("x", FIXTURE_LINES[number - 1]), f"{name} (fixture line {number}) missed")
 
     def test_clean_shapes_are_not_reported(self):
         self.assertEqual(secrets.scan_text("clean.txt", (FIXTURES / "clean.txt").read_text(encoding="utf-8")), [])
@@ -193,6 +216,15 @@ class DependencyAuditTests(unittest.TestCase):
         self.assertEqual(out["evidence"]["severe"], [{"package": "left-pad", "severity": "high", "range": "<1.3.1"}])
         self.assertEqual(calls[0][0], ["npm", "audit", "--omit=dev", "--json"])
         self.assertFalse(any(k.startswith("MONITOR_") for k in calls[0][1]["env"]))
+
+    def test_audit_tools_get_a_minimal_environment(self):
+        inherited = {"MONITOR_PROBE_SECRET": "inherited-sentinel", "DATABASE_URL": "inherited-sentinel",
+                     "PADDLE_API_KEY": "inherited-sentinel", "HTTPS_PROXY": "http://proxy.invalid:3128",
+                     "PATH": "/usr/bin:/bin", "HOME": "/home/monitor"}
+        with mock.patch.dict(os.environ, inherited, clear=True):
+            env = repo._child_env()
+        self.assertEqual(env, {"HTTPS_PROXY": "http://proxy.invalid:3128", "PATH": "/usr/bin:/bin",
+                               "HOME": "/home/monitor"})
 
     def test_npm_audit_moderate_passes_and_unreachable_is_not_run(self):
         report = {"vulnerabilities": {}, "metadata": {"vulnerabilities": {"moderate": 2, "high": 0, "critical": 0}}}

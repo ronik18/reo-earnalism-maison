@@ -41,9 +41,16 @@ def _root(ctx):
     return Path(ctx.get("repo_root") or REPO_ROOT)
 
 
+# E4 fix round 2: the audit tools get PATH, HOME and the proxy settings only (plus the CA bundle path the
+# proxy's TLS needs; a path, never a secret). Nothing else is inherited: no app or monitor credential.
+CHILD_ENV_NAMES = ("PATH", "HOME", "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "ALL_PROXY",
+                   "http_proxy", "https_proxy", "no_proxy", "all_proxy",
+                   "SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE", "NODE_EXTRA_CA_CERTS")
+
+
 def _child_env():
-    """Inherited environment for the audit tools, minus every monitor credential."""
-    return {k: v for k, v in os.environ.items() if not k.startswith("MONITOR_")}
+    """Minimal environment for the audit tools: PATH, HOME, proxy and CA-bundle variables only."""
+    return {k: os.environ[k] for k in CHILD_ENV_NAMES if k in os.environ}
 
 
 def _network_failure(text):

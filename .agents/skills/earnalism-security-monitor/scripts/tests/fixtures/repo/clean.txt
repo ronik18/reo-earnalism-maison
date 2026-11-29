@@ -8,3 +8,6 @@ DATABASE_URL=postgres://maison:<password>@ep-x.neon.tech/maison
 -----BEGIN PUBLIC KEY-----
 CLOUDFLARE_API_TOKEN=
 DATABASE_URL=postgresql://review:fake-test-password@ep-test.region.neon.tech/maison
+DATABASE_URL=postgresql://maison_app:6RytOSjUHRxH2uqj@db.example.org/maison
+DATABASE_URL=postgresql://maison_app:K4WYrTYhbsQ8WwOF@ci.invalid/maison
+AWS_ACCESS_KEY_ID=akia_not_a_key

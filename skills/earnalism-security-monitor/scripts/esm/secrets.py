@@ -25,30 +25,38 @@ ALLOW_FILE = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "repo"
 
 Finding = namedtuple("Finding", "path line pattern")  # never the value
 
-# Pattern name -> compiled regex. Shapes follow spec section 9.2 (repo.secrets), plus GitHub tokens.
+# Pattern name -> compiled regex. Shapes follow spec section 9.2 (repo.secrets), plus GitHub tokens and
+# the E4 fix round 2 additions below.
 PATTERNS = {
     "razorpay_live_key": re.compile(r"\brzp_live_[A-Za-z0-9]{14,}"),
     "paddle_api_key": re.compile(r"\bpdl_[a-z]{3,8}_[A-Za-z0-9_]{24,}"),
     "age_secret_key": re.compile(r"\bAGE-SECRET-KEY-1[0-9A-Z]{58}"),
     "private_key_block": re.compile(r"-----BEGIN (?:(?:RSA|EC|DSA|OPENSSH|ENCRYPTED|PGP) )?PRIVATE KEY(?: BLOCK)?-----"),
     "cloudflare_api_token": re.compile(
-        r"(?i)\b(?:cloudflare|cf)[a-z0-9_]*(?:token|api_key|apikey)[\"']?\s*[:=]\s*[\"']?[A-Za-z0-9_-]{40}(?![A-Za-z0-9_-])"),
+        r"(?i)(?<![A-Za-z0-9])(?:cloudflare|cf)[a-z0-9_]*(?:token|api_key|apikey)[\"']?\s*[:=]\s*[\"']?[A-Za-z0-9_-]{40}(?![A-Za-z0-9_-])"),
     "cloudflare_r2_secret": re.compile(
-        r"(?i)\b(?:r2|aws)[a-z0-9_]*secret[a-z0-9_]*[\"']?\s*[:=]\s*[\"']?[0-9a-f]{64}(?![0-9a-f])"),
+        r"(?i)(?<![A-Za-z0-9])(?:r2|aws)[a-z0-9_]*secret[a-z0-9_]*[\"']?\s*[:=]\s*[\"']?[0-9a-f]{64}(?![0-9a-f])"),
     "render_api_key": re.compile(r"\brnd_[A-Za-z0-9]{28,}"),
     "neon_api_key": re.compile(r"(?i)\bnapi_[a-z0-9]{40,}"),
     "github_token": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,})"),
+    # E4 fix round 2: a Razorpay key secret named on its own line (live or test), an AWS access key id
+    # and a JWT-shaped bearer token (three base64url segments, the first two JSON objects).
+    "razorpay_key_secret": re.compile(
+        r"(?i)(?<![A-Za-z0-9])razorpay[a-z0-9_]*secret[a-z0-9_]*[\"']?\s*[:=]\s*[\"']?[A-Za-z0-9]{24}(?![A-Za-z0-9])"),
+    "aws_access_key_id": re.compile(r"(?<![A-Z0-9])(?:AKIA|ASIA)[0-9A-Z]{16}(?![0-9A-Z])"),
+    "jwt_token": re.compile(r"(?<![A-Za-z0-9_-])eyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{16,}"),
 }
 # Razorpay test keys are public-ish on their own; a test key id with a key secret near it is a finding.
 RZP_TEST_ID = re.compile(r"\brzp_test_[A-Za-z0-9]{14,}")
 RZP_SECRET = re.compile(r"(?i)secret[\"']?\s*[:=]\s*[\"']?[A-Za-z0-9]{24}(?![A-Za-z0-9])")
 RZP_WINDOW = 5
-# A PostgreSQL URL carrying a literal password (scheme, user, password, host). Loopback, service-container and reserved
-# example hosts, templated passwords (${VAR}, <placeholder>, %(x)s, ***) and explicit placeholders
-# (fake-... or placeholder-..., lowercase) are local or not values.
+# A PostgreSQL URL carrying a literal password (scheme, user, password, host). Not reported: a loopback or
+# service-container host (PG_LOCAL_HOSTS); a reserved domain, matched exactly or as a dot-suffix
+# (PG_RESERVED_DOMAINS); a password that is wholly a template (PG_TEMPLATE) or an explicit placeholder
+# (PG_PLACEHOLDER). A "$" or "{" inside an otherwise literal password is still reported.
 PG_URL = re.compile(r"postgres(?:ql)?(?:\+[a-z0-9]+)?://([^\s:/@'\"`<>]+):([^\s@'\"`<>/]+)@([^\s/'\"`<>:?,;)]+)")
 PG_LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "[::1]", "0.0.0.0", "postgres", "db"}
-PG_RESERVED_SUFFIXES = (".invalid", ".example", ".test", ".localhost", "example.com", "example.org")
+PG_RESERVED_DOMAINS = ("invalid", "example", "test", "localhost", "example.com", "example.org")
 PG_TEMPLATE = re.compile(r"^(?:\$\{?[A-Za-z_][A-Za-z0-9_]*\}?|<[^>]*>|\{[^}]*\}|%\([^)]*\)s|\*+|\.\.\.|…)$")
 # Root ruling (E4 fix round 1): an explicit placeholder password such as "fake-test-password".
 PG_PLACEHOLDER = re.compile(r"^(?:fake|placeholder)-[a-z0-9-]+$")
@@ -58,9 +66,9 @@ PATTERN_NAMES = tuple(PATTERNS) + ("razorpay_test_key_with_secret", "postgres_ur
 def _pg_hit(line):
     for m in PG_URL.finditer(line):
         password, host = m.group(2), m.group(3).lower()
-        if PG_TEMPLATE.match(password) or PG_PLACEHOLDER.match(password) or "$" in password or "{" in password:
+        if PG_TEMPLATE.match(password) or PG_PLACEHOLDER.match(password):
             continue
-        if host in PG_LOCAL_HOSTS or host.endswith(PG_RESERVED_SUFFIXES):
+        if host in PG_LOCAL_HOSTS or any(host == d or host.endswith("." + d) for d in PG_RESERVED_DOMAINS):
             continue
         return True
     return False
