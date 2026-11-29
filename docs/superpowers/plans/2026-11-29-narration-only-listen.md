@@ -347,3 +347,14 @@ The owner approves, per title on the Monday page: offering this exact narration-
 - /home/user/reo-earnalism-maison/operations/management/commands/attach_audiovisual_audio.py (`check_approved`, `check_evidence`, `check_record_complete`, `stage`, `publish_staged`)
 - /home/user/reo-earnalism-maison/operations/management/commands/queue_intake_packets.py and /home/user/reo-earnalism-maison/operations/review.py (`approved_for`, `queue`)
 - /home/user/reo-earnalism-maison/docs/evidence/audiovisual-clearance-bicharak-20261128.json and /home/user/reo-earnalism-maison/docs/evidence/publication-browser-20261128-bicharak-audio.json (templates for record and report)
+
+## Owner answers to the open questions (29 Nov 2026)
+
+- **O1:** "Monday page". Task 6 stands.
+- **O2:** "Add replace later". Ship narration-only now. A reviewed replace path (swap a live narration-only bundle for a score-mixed one, with its own clearance and browser acceptance) is a later design change for the owner's approval. It is not part of this plan.
+- **Rulings (Claude, changeable):**
+  - **O3:** no samples now.
+  - **O4:** plain chapter master (`profile="film"`).
+  - **O5:** a suspect unit comes to the owner to hear before its title is bundled; no `--accept-qc` without that.
+  - **O6:** commit the bundles, following the বিচারক precedent.
+  - **O7:** handed to the audiovisual lane.

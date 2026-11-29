@@ -229,3 +229,12 @@ Steps are mechanical unless marked creative. Each step follows the CLI's `Next:`
 - /home/user/reo-earnalism-maison/production/audiovisual/allowance-ledger.json
 - /home/user/reo-earnalism-maison/production/audiovisual/rates.json
 - /home/user/reo-earnalism-maison/production/audiovisual/kshudhita-pashan/specs/world-bible.json (the model for the other titles' bibles; also origin/claude/great-gates-tpoz8n:production/audiovisual/bicharak/specs/world-bible.json for the `anchor_file` form)
+
+## Owner answers to the open questions (29 Nov 2026)
+
+1. **Long titles:** "Allow up to US$7". The Modal lifetime cap is US$7 for অতিথি, সমাপ্তি and মেঘ ও রৌদ্র; US$6 for every other title.
+3. **Watch:** "Yes, on Watch". After the owner approves a film, it gets its own `video` clearance for owner approval, and is then staged and published on the title's Watch.
+- **Rulings (Claude, changeable):**
+  - **2. Score route:** ACE-Step where the title stays within its cap, otherwise VCSL.
+  - **4. English voices:** from `voices-en.json`, picked by Claude; the owner hears the result.
+  - **5. November window:** Phase 2 starts as soon as the audiovisual PR lands.
