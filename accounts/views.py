@@ -148,6 +148,18 @@ def consents(request):
     return api_response(serialize(c),version=c.version)
 
 
+@json_endpoint(('GET','PUT'))
+def billing_residence(request):
+    """Declared billing residence (spec 3.1). The edge country is the trusted request.territory, never a body field."""
+    from .residence import declare,residence_data
+    if request.method=='GET':
+        data=residence_data(request.user);return api_response(data,version=data['version'])
+    from library.validation import body as validated_body
+    d=validated_body(request,'BillingResidenceInput');base=expected_version(request)
+    declare(request.user,d['country'],getattr(request,'territory','ZZ'),d['notice_version'],expected_version=base)
+    data=residence_data(request.user);return api_response(data,version=data['version'])
+
+
 @json_endpoint(('POST',))
 def reauthenticate(request):
     data=json_body(request,{'password'}|PASSWORD_PURPOSE_FIELDS,['password'])

@@ -416,6 +416,30 @@ if not isinstance(MERCHANT_FINANCE_POLICY, dict):
     raise ImproperlyConfigured('Merchant finance policy must be a JSON object')
 if RAZORPAY_MODE not in {'test','live'}:
     raise ImproperlyConfigured('Razorpay mode must be test/live')
+
+# Paid markets (spec 3.2, preflight F11): a code outside the fixed IN/US/GB market table refuses startup. A listed
+# market is still resolved only for a declared residence inside MAISON_SERVICE_TERRITORIES (billing.markets.resolve_market).
+from billing.markets import MARKETS as _MARKET_TABLE
+def _paid_markets(raw):
+    codes = []
+    for part in raw.split(','):
+        code = part.strip().upper()
+        if not code:
+            continue
+        if code not in _MARKET_TABLE:
+            raise ImproperlyConfigured(f'MAISON_PAID_MARKETS lists {code!r}, which has no paid market (IN, US, GB)')
+        if code not in codes:
+            codes.append(code)
+    return tuple(codes)
+MAISON_PAID_MARKETS = _paid_markets(os.getenv('MAISON_PAID_MARKETS', 'IN,US,GB'))
+# Paddle stubs for the US/GB Pass plans (billing.market_pass); full Paddle configuration and its startup rules: Task 3.
+PADDLE_ENV = os.getenv('PADDLE_ENV', 'sandbox')
+try:
+    PADDLE_PRICE_IDS = json.loads(os.getenv('PADDLE_PRICE_IDS', '{}'))
+except (TypeError, ValueError) as exc:
+    raise ImproperlyConfigured('PADDLE_PRICE_IDS must be a JSON object of offer code to Paddle price id') from exc
+if not isinstance(PADDLE_PRICE_IDS, dict) or any(not isinstance(k, str) or not isinstance(v, str) for k, v in PADDLE_PRICE_IDS.items()):
+    raise ImproperlyConfigured('PADDLE_PRICE_IDS must be a JSON object of offer code to Paddle price id')
 if RAZORPAY_ENABLED:
     if not RAZORPAY_KEY_ID.startswith('rzp_'+RAZORPAY_MODE+'_') or not RAZORPAY_KEY_SECRET or not RAZORPAY_WEBHOOK_SECRETS or not MERCHANT_ENTITY_CONFIG_VERSION:
         raise ImproperlyConfigured('Enabled Razorpay requires matching keys, webhook secret and merchant configuration')
