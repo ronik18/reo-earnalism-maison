@@ -68,5 +68,7 @@
     "export_s": 120,
     "source": "MEASURED 26–27 Nov pilots",
     "basis": "Wan 2.2 TI2V-5B, 121 frames at 24 fps, 24 steps, guidance 5: clip_s_hd is the end-to-end seconds per finished 1280x704 clip on L4 (215 on A100), clip_s_sd per 896x512 clip on L4 (the A100 standard-size clip is unmeasured and forecast at the L4 figure, which is conservative). The forecast is (HD clips x clip_s_hd + SD clips x clip_s_sd) x 1.15 margin + decode_s + export_s; the units rate follows the GPU (min_vram_gib above 24 means A100). decode_s and export_s are ESTIMATES borrowed from stills (pip install, ~33 GB weight download and load; final tar upload), not measured."
-  }
+  },
+  "units_per_hour_cpu": 0.07,
+  "units_per_hour_cpu_source": "MEASURED by the owner, 29 Nov 2026: Colab's resources panel on a connected CPU-only runtime showed about 0.07 compute units per hour."
 }
