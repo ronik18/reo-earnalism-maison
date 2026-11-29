@@ -14113,6 +14113,28 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-11-29T03:24:53.231418+00:00",
+      "detail": {
+        "job_id": "sfx-f01s014",
+        "reason": "ran once on CPU; 0 sounds kept: Commons search returned no CC0 or author-released matches for the eight queries (owner/Codex report 29 Nov)",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-11-29T03:24:53.250108+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "sfx-f01s014",
+        "ran": true,
+        "reason": "ran once on CPU; 0 sounds kept: Commons search returned no CC0 or author-released matches for the eight queries (owner/Codex report 29 Nov)",
+        "units": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",
