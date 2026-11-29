@@ -298,7 +298,7 @@ BOOK_SPEC_SCHEMA = 'earnalism.wikisource-book-spec.v1'
 HELD_SCHEMA = 'earnalism.intake-held-units.v1'
 SPECS = Path(__file__).resolve().parent / 'specs'
 SPEC_KEYS = {'schema', 'book', 'site', 'index', 'page_title_prefix', 'story_pages', 'profile', 'units'}
-SPEC_OPTIONAL = {'title_overrides', 'figures'}
+SPEC_OPTIONAL = {'title_overrides', 'figures', 'transcription_notes'}
 BENGALI_DIGITS = str.maketrans('০১২৩৪৫৬৭৮৯', '0123456789')
 HELD_RULE = ('A unit is included only when every scan page it occupies is validated (proofread level 4). A held '
              'unit is listed here with its pages and levels; its text is not converted and is not in the packet, '
@@ -348,6 +348,14 @@ def validate_book_spec(spec, name=None):
         if (not isinstance(override, dict) or set(override) != {'title', 'reason'}
                 or not all(isinstance(override[k], str) and override[k].strip() for k in ('title', 'reason'))):
             _spec_error(f'title_overrides {number}')
+    # transcription_notes: {"<number>": "<note>"}: a suspected transcription error left unchanged (C5) and proposed to
+    # the owner as a scan-verified source_correction; it reaches the review notes of the volume holding the unit.
+    candidates = spec.get('transcription_notes', {})
+    if not isinstance(candidates, dict):
+        _spec_error('transcription_notes')
+    for number, note in candidates.items():
+        if not (_page_key(number) and int(number) <= len(units)) or not isinstance(note, str) or not note.strip():
+            _spec_error(f'transcription_notes {number!r}')
     if 'figures' in spec:
         _validate_figures_spec(spec['figures'])
     return spec
@@ -764,6 +772,11 @@ def build_book_packet(slug, book, pages, *, select, hold_ineligible, title, sour
     for number in sorted(overrides, key=int):
         if int(number) in {unit['number'] for unit in units} or int(number) in {h['number'] for h in held}:
             notes.append(f'Title override {number} (C6): {overrides[number]["title"]!r}; {overrides[number]["reason"]}')
+    candidates = spec.get('transcription_notes', {})
+    for number in sorted(candidates, key=int):
+        if int(number) in {unit['number'] for unit in units} or int(number) in {h['number'] for h in held}:
+            notes.append(f'Transcription candidate {number} (C5, text unchanged; proposed source_correction for the '
+                         f'owner): {candidates[number]}')
     if held:
         record['held_units_ref'] = held_ref
         notes.append(f'Held (not converted): {len(held)} selected unit(s) with a page below level 4: '

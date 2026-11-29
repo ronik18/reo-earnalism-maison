@@ -365,6 +365,58 @@ class TownsendProfileTests(SimpleTestCase):
                               file_page_overrides=override)
         self.assertEqual(units[0]['paragraphs'][1]['kind'], 'figure')
 
+    def test_file_page_override_must_record_the_exact_file_page(self):
+        p59 = figure(52, 'Townsend') + "\n\n\n{{center|''THE FROGS ASKING FOR A KING.''}}\n\nThe Frogs.\n{{nop}}"
+        with self.assertRaises(IntakeError) as caught:
+            self.units([page(59, p59)], ['The Frogs asking for a King'], figures={53: IMAGE},
+                       entries={53: 'Frogs asking for a King'},
+                       file_page_overrides={'53': {'file_page': 51, 'reason': 'Wrong recorded page.'}})
+        self.assertEqual(caught.exception.code, 'FIGURE_PAGE_MISMATCH')
+
+    def test_unused_file_page_override_is_refused(self):
+        p59 = figure(53) + "\n\n\n{{center|''THE FROGS ASKING FOR A KING.''}}\n\nThe Frogs.\n{{nop}}"
+        with self.assertRaises(IntakeError) as caught:
+            self.units([page(59, p59)], ['The Frogs asking for a King'], figures={53: IMAGE},
+                       entries={53: 'Frogs asking for a King'},
+                       file_page_overrides={'53': {'file_page': 52, 'reason': 'Not needed: the name is right.'}})
+        self.assertEqual(caught.exception.code, 'BOOK_SPEC_INVALID')
+        self.assertIn('file_page_overrides not used', str(caught.exception))
+
+    def test_recorded_list_wording_must_equal_the_entry_exactly(self):
+        p39 = figure(33) + "\n\n{{center|''THE WOLF AND THE CRANE.''}}\n\nA Wolf.\n{{nop}}"
+        with self.assertRaises(IntakeError) as caught:
+            self.units([page(39, p39)], ['The Wolf and the Crane'], figures={33: IMAGE},
+                       entries={33: 'Wolf and a Crane'},
+                       list_mismatches={'33': {'list_title': 'Wolf and Crane', 'reason': 'Another wording.'}})
+        self.assertEqual(caught.exception.code, 'FIGURE_LIST_MISMATCH')
+        self.assertIn("'Wolf and a Crane'", str(caught.exception))
+
+    def test_two_figures_before_one_heading_are_unplaced(self):
+        p39 = (figure(33) + '\n\n' + figure(33, 'Townsend')
+               + "\n\n{{center|''THE WOLF AND THE CRANE.''}}\n\nA Wolf.\n{{nop}}")
+        with self.assertRaises(IntakeError) as caught:
+            self.units([page(39, p39)], ['The Wolf and the Crane'], figures={33: IMAGE},
+                       entries={33: 'Wolf and the Crane'})
+        self.assertEqual(caught.exception.code, 'FIGURE_UNPLACED')
+        self.assertIn('two figures before one heading', str(caught.exception))
+
+    def test_transcription_candidates_reach_the_volume_review_notes(self):
+        text, titles = filler(2)
+        book = spec(titles, 40, 40)
+        book['transcription_notes'] = {'2': 'Scan 40 reads X; propose Y.'}
+        pages = [list_page({}), page(40, text + '{{nop}}')]
+        packet = build_book_packet('aesop-test', book, pages, select={1, 2}, hold_ineligible=False, **metadata())
+        notes = packet['clearance']['books']['aesop-test']['review_notes']
+        self.assertIn('Transcription candidate 2 (C5, text unchanged; proposed source_correction for the owner): '
+                      'Scan 40 reads X; propose Y.', notes)
+        other = build_book_packet('aesop-test', book, pages, select={1}, hold_ineligible=False, **metadata())
+        self.assertFalse(any(n.startswith('Transcription candidate')
+                             for n in other['clearance']['books']['aesop-test']['review_notes']))
+        for bad in ({'3': 'x'}, {'2': ' '}, {'02': 'x'}, ['2']):
+            with self.subTest(bad=bad), self.assertRaises(IntakeError) as caught:
+                validate_book_spec(dict(book, transcription_notes=bad))
+            self.assertEqual(caught.exception.code, 'BOOK_SPEC_INVALID')
+
     def test_list_of_illustrations_from_the_committed_scans_35_and_36(self):
         pages = {p['page']: p for p in api_pages(json.loads(FIXTURE.read_text(encoding='utf-8')))}
         entries = list_of_illustrations([pages['35'], pages['36']])
@@ -420,6 +472,10 @@ class TownsendRealVolumeTests(SimpleTestCase):
         self.assertEqual((book['figures']['list_pages'], book['figures']['page_offset']), ([35, 36], 6))
         self.assertEqual(set(book['figures']['file_page_overrides']), {'53'})
         self.assertEqual(set(book['figures']['list_mismatches']), {'93'})
+        self.assertEqual(sorted(book['transcription_notes'], key=int), ['79', '238', '273'])
+        self.assertIn('OP', book['transcription_notes']['273'])
+        self.assertIn('Game- cocks', book['transcription_notes']['238'])
+        self.assertIn('the handsomest The Monkey', book['transcription_notes']['79'])
 
     def test_fifty_figures_under_both_file_names(self):
         found = self.figure_pages()
