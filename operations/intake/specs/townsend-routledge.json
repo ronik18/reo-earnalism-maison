@@ -1,0 +1,1311 @@
+{
+ "schema": "earnalism.wikisource-book-spec.v1",
+ "book": "townsend-routledge",
+ "site": "en.wikisource.org",
+ "index": "Index:Three hundred Aesop's fables (Townshend).djvu",
+ "page_title_prefix": "Page:Three hundred Aesop's fables (Townshend).djvu/",
+ "story_pages": [
+  37,
+  194
+ ],
+ "profile": "townsend-routledge",
+ "units": [
+  {
+   "number": 1,
+   "title": "The Lion and the Mouse"
+  },
+  {
+   "number": 2,
+   "title": "The Wolf and the Lamb"
+  },
+  {
+   "number": 3,
+   "title": "The Ass and the Grasshopper"
+  },
+  {
+   "number": 4,
+   "title": "The Wolf and the Crane"
+  },
+  {
+   "number": 5,
+   "title": "The Father and his Sons"
+  },
+  {
+   "number": 6,
+   "title": "The Bat and the Weasels"
+  },
+  {
+   "number": 7,
+   "title": "The Cock and the Jewel"
+  },
+  {
+   "number": 8,
+   "title": "The Swallow and the Crow"
+  },
+  {
+   "number": 9,
+   "title": "The Kingdom of the Lion"
+  },
+  {
+   "number": 10,
+   "title": "The Traveller and his Dog"
+  },
+  {
+   "number": 11,
+   "title": "The Ants and the Grasshopper"
+  },
+  {
+   "number": 12,
+   "title": "The Hare and the Tortoise"
+  },
+  {
+   "number": 13,
+   "title": "The Charcoal-burner and the Fuller"
+  },
+  {
+   "number": 14,
+   "title": "The Boy hunting Locusts"
+  },
+  {
+   "number": 15,
+   "title": "The Fisherman Piping"
+  },
+  {
+   "number": 16,
+   "title": "The Dog and the Shadow"
+  },
+  {
+   "number": 17,
+   "title": "Hercules and the Waggoner"
+  },
+  {
+   "number": 18,
+   "title": "The Mole and his Mother"
+  },
+  {
+   "number": 19,
+   "title": "The Herdsman and the lost Bull"
+  },
+  {
+   "number": 20,
+   "title": "The Fawn and his Mother"
+  },
+  {
+   "number": 21,
+   "title": "The Ass, the Fox, and the Lion"
+  },
+  {
+   "number": 22,
+   "title": "The Flies and the Honey Pot"
+  },
+  {
+   "number": 23,
+   "title": "The Lioness"
+  },
+  {
+   "number": 24,
+   "title": "The Farmer and the Snake"
+  },
+  {
+   "number": 25,
+   "title": "The Man and the Lion"
+  },
+  {
+   "number": 26,
+   "title": "The Pomegranate, Apple-tree, and Bramble"
+  },
+  {
+   "number": 27,
+   "title": "The Farmer and the Stork"
+  },
+  {
+   "number": 28,
+   "title": "The Mountain in Labour"
+  },
+  {
+   "number": 29,
+   "title": "The Bear and the Fox"
+  },
+  {
+   "number": 30,
+   "title": "The Tortoise and the Eagle"
+  },
+  {
+   "number": 31,
+   "title": "The Fox and the Goat"
+  },
+  {
+   "number": 32,
+   "title": "The Raven and the Swan"
+  },
+  {
+   "number": 33,
+   "title": "The Thirsty Pigeon"
+  },
+  {
+   "number": 34,
+   "title": "The Dog in the Manger"
+  },
+  {
+   "number": 35,
+   "title": "The Oxen and the Axle-trees"
+  },
+  {
+   "number": 36,
+   "title": "The Farmer and the Cranes"
+  },
+  {
+   "number": 37,
+   "title": "The Sick Lion"
+  },
+  {
+   "number": 38,
+   "title": "The Bear and the Two Travellers"
+  },
+  {
+   "number": 39,
+   "title": "The Fox who had lost his Tail"
+  },
+  {
+   "number": 40,
+   "title": "The Cat and the Cock"
+  },
+  {
+   "number": 41,
+   "title": "The Wolf in Sheep's Clothing"
+  },
+  {
+   "number": 42,
+   "title": "The Goat and the Goatherd"
+  },
+  {
+   "number": 43,
+   "title": "The Boasting Traveller"
+  },
+  {
+   "number": 44,
+   "title": "The Lion in Love"
+  },
+  {
+   "number": 45,
+   "title": "The Miser"
+  },
+  {
+   "number": 46,
+   "title": "The Porker, the Sheep, and the Goat"
+  },
+  {
+   "number": 47,
+   "title": "The Boy and the Filberts"
+  },
+  {
+   "number": 48,
+   "title": "The Frogs asking for a King"
+  },
+  {
+   "number": 49,
+   "title": "The Labourer and the Snake"
+  },
+  {
+   "number": 50,
+   "title": "The Lion, the Mouse, and the Fox"
+  },
+  {
+   "number": 51,
+   "title": "The Horse and Groom"
+  },
+  {
+   "number": 52,
+   "title": "The Ass and the Mule"
+  },
+  {
+   "number": 53,
+   "title": "The Ass and the Lap-dog"
+  },
+  {
+   "number": 54,
+   "title": "The Oxen and the Butchers"
+  },
+  {
+   "number": 55,
+   "title": "The Shepherd's Boy and the Wolf"
+  },
+  {
+   "number": 56,
+   "title": "The Boys and the Frogs"
+  },
+  {
+   "number": 57,
+   "title": "The Salt Merchant and his Ass"
+  },
+  {
+   "number": 58,
+   "title": "The Mischievous Dog"
+  },
+  {
+   "number": 59,
+   "title": "The Goatherd and the Wild Goats"
+  },
+  {
+   "number": 60,
+   "title": "The Man and his Two Sweethearts"
+  },
+  {
+   "number": 61,
+   "title": "The Sick Stag"
+  },
+  {
+   "number": 62,
+   "title": "The Boy and the Nettles"
+  },
+  {
+   "number": 63,
+   "title": "The Astronomer"
+  },
+  {
+   "number": 64,
+   "title": "The Wolves and the Sheep"
+  },
+  {
+   "number": 65,
+   "title": "The Cat and the Birds"
+  },
+  {
+   "number": 66,
+   "title": "The Vain Jackdaw"
+  },
+  {
+   "number": 67,
+   "title": "The Kid and the Wolf"
+  },
+  {
+   "number": 68,
+   "title": "The Old Woman and the Physician"
+  },
+  {
+   "number": 69,
+   "title": "The Ox and the Frog"
+  },
+  {
+   "number": 70,
+   "title": "The Farmer and his Sons"
+  },
+  {
+   "number": 71,
+   "title": "The Heifer and the Ox"
+  },
+  {
+   "number": 72,
+   "title": "The Fighting Cocks and the Eagle"
+  },
+  {
+   "number": 73,
+   "title": "The Charger and the Miller"
+  },
+  {
+   "number": 74,
+   "title": "The Fox and the Monkey"
+  },
+  {
+   "number": 75,
+   "title": "The Horse and his Rider"
+  },
+  {
+   "number": 76,
+   "title": "The Belly and the Members"
+  },
+  {
+   "number": 77,
+   "title": "The Widow and her Little Maidens"
+  },
+  {
+   "number": 78,
+   "title": "The Vine and the Goat"
+  },
+  {
+   "number": 79,
+   "title": "Jupiter and the Monkey"
+  },
+  {
+   "number": 80,
+   "title": "The Hawk, the Kite, and the Pigeons"
+  },
+  {
+   "number": 81,
+   "title": "The Dolphins, the Whales, and the Sprat"
+  },
+  {
+   "number": 82,
+   "title": "The Swallow, the Serpent, and the Court of Justice"
+  },
+  {
+   "number": 83,
+   "title": "The Two Pots"
+  },
+  {
+   "number": 84,
+   "title": "The Shepherd and the Wolf"
+  },
+  {
+   "number": 85,
+   "title": "The Crab and its Mother"
+  },
+  {
+   "number": 86,
+   "title": "The Father and his Two Daughters"
+  },
+  {
+   "number": 87,
+   "title": "The Thief and his Mother"
+  },
+  {
+   "number": 88,
+   "title": "The Old Man and Death"
+  },
+  {
+   "number": 89,
+   "title": "The Fir Tree and the Bramble"
+  },
+  {
+   "number": 90,
+   "title": "The Æthiop"
+  },
+  {
+   "number": 91,
+   "title": "The Mouse, the Frog, and the Hawk"
+  },
+  {
+   "number": 92,
+   "title": "The Fisherman and his Nets"
+  },
+  {
+   "number": 93,
+   "title": "The Wolf and the Sheep"
+  },
+  {
+   "number": 94,
+   "title": "The Old Woman and the Wine-jar"
+  },
+  {
+   "number": 95,
+   "title": "The Man bitten by a Dog"
+  },
+  {
+   "number": 96,
+   "title": "The Huntsman and the Fisherman"
+  },
+  {
+   "number": 97,
+   "title": "The Fox and the Crow"
+  },
+  {
+   "number": 98,
+   "title": "The Widow and the Sheep"
+  },
+  {
+   "number": 99,
+   "title": "The Playful Ass"
+  },
+  {
+   "number": 100,
+   "title": "The Stag in the Ox-stall"
+  },
+  {
+   "number": 101,
+   "title": "The Two Dogs"
+  },
+  {
+   "number": 102,
+   "title": "The Wild Ass and the Lion"
+  },
+  {
+   "number": 103,
+   "title": "The Lion and the Dolphin"
+  },
+  {
+   "number": 104,
+   "title": "The Eagle and the Arrow"
+  },
+  {
+   "number": 105,
+   "title": "The Sick Kite"
+  },
+  {
+   "number": 106,
+   "title": "The Lion and the Boar"
+  },
+  {
+   "number": 107,
+   "title": "The Mice in Council"
+  },
+  {
+   "number": 108,
+   "title": "The One-eyed Doe"
+  },
+  {
+   "number": 109,
+   "title": "The Mice and the Weasels"
+  },
+  {
+   "number": 110,
+   "title": "The Shepherd and the Sea"
+  },
+  {
+   "number": 111,
+   "title": "The Ass, the Cock, and the Lion"
+  },
+  {
+   "number": 112,
+   "title": "The Rivers and the Sea"
+  },
+  {
+   "number": 113,
+   "title": "The Wild Boar and the Fox"
+  },
+  {
+   "number": 114,
+   "title": "The Milkwoman and her Pail"
+  },
+  {
+   "number": 115,
+   "title": "The Bee and Jupiter"
+  },
+  {
+   "number": 116,
+   "title": "The Wolf and the House-dog"
+  },
+  {
+   "number": 117,
+   "title": "The Three Tradesmen"
+  },
+  {
+   "number": 118,
+   "title": "The Ass carrying the Image"
+  },
+  {
+   "number": 119,
+   "title": "The Master and his Dogs"
+  },
+  {
+   "number": 120,
+   "title": "The Old Hound"
+  },
+  {
+   "number": 121,
+   "title": "The Two Travellers and the Axe"
+  },
+  {
+   "number": 122,
+   "title": "The Old Lion"
+  },
+  {
+   "number": 123,
+   "title": "The Wolf and the Shepherds"
+  },
+  {
+   "number": 124,
+   "title": "The Seaside Travellers"
+  },
+  {
+   "number": 125,
+   "title": "The Ass and his Shadow"
+  },
+  {
+   "number": 126,
+   "title": "The Ass and his Masters"
+  },
+  {
+   "number": 127,
+   "title": "Mercury and the Sculptor"
+  },
+  {
+   "number": 128,
+   "title": "The Fox and the Wood-cutter"
+  },
+  {
+   "number": 129,
+   "title": "The Oak and the Reeds"
+  },
+  {
+   "number": 130,
+   "title": "The Lion in a Farmyard"
+  },
+  {
+   "number": 131,
+   "title": "The Wolf and the Lion"
+  },
+  {
+   "number": 132,
+   "title": "The Birdcatcher, the Partridge, and the Cock"
+  },
+  {
+   "number": 133,
+   "title": "The Ant and the Dove"
+  },
+  {
+   "number": 134,
+   "title": "The Hares and the Frogs"
+  },
+  {
+   "number": 135,
+   "title": "The Monkey and the Fishermen"
+  },
+  {
+   "number": 136,
+   "title": "The Swan and the Goose"
+  },
+  {
+   "number": 137,
+   "title": "The Doe and the Lion"
+  },
+  {
+   "number": 138,
+   "title": "The Fisherman and the Little Fish"
+  },
+  {
+   "number": 139,
+   "title": "The Hunter and the Woodman"
+  },
+  {
+   "number": 140,
+   "title": "The Swollen Fox"
+  },
+  {
+   "number": 141,
+   "title": "The Two Frogs"
+  },
+  {
+   "number": 142,
+   "title": "The Lamp"
+  },
+  {
+   "number": 143,
+   "title": "The Camel and the Arab"
+  },
+  {
+   "number": 144,
+   "title": "The Miller, his Son, and their Ass"
+  },
+  {
+   "number": 145,
+   "title": "The Cat and the Mice"
+  },
+  {
+   "number": 146,
+   "title": "The Mouse and the Bull"
+  },
+  {
+   "number": 147,
+   "title": "The Dog and the Cook"
+  },
+  {
+   "number": 148,
+   "title": "The Thieves and the Cock"
+  },
+  {
+   "number": 149,
+   "title": "The Dancing Monkeys"
+  },
+  {
+   "number": 150,
+   "title": "The Farmer and the Fox"
+  },
+  {
+   "number": 151,
+   "title": "The Traveller and Fortune"
+  },
+  {
+   "number": 152,
+   "title": "The Sea-gull and the Kite"
+  },
+  {
+   "number": 153,
+   "title": "The Lion, the Bear, and the Fox"
+  },
+  {
+   "number": 154,
+   "title": "The Philosopher, the Ants, and Mercury"
+  },
+  {
+   "number": 155,
+   "title": "The Peasant and the Eagle"
+  },
+  {
+   "number": 156,
+   "title": "The Fox and the Leopard"
+  },
+  {
+   "number": 157,
+   "title": "The Lion and the Hare"
+  },
+  {
+   "number": 158,
+   "title": "The Image of Mercury and the Carpenter"
+  },
+  {
+   "number": 159,
+   "title": "The Lion, the Fox, and the Ass"
+  },
+  {
+   "number": 160,
+   "title": "The Bull and the Goat"
+  },
+  {
+   "number": 161,
+   "title": "The Bald Knight"
+  },
+  {
+   "number": 162,
+   "title": "The Oaks and Jupiter"
+  },
+  {
+   "number": 163,
+   "title": "The Monkeys and their Mother"
+  },
+  {
+   "number": 164,
+   "title": "The Hare and the Hound"
+  },
+  {
+   "number": 165,
+   "title": "The Shepherd and the Dog"
+  },
+  {
+   "number": 166,
+   "title": "The Oak and the Wood-cutters"
+  },
+  {
+   "number": 167,
+   "title": "The Wasp and the Snake"
+  },
+  {
+   "number": 168,
+   "title": "The Peacock and the Crane"
+  },
+  {
+   "number": 169,
+   "title": "The Hen and the Golden Eggs"
+  },
+  {
+   "number": 170,
+   "title": "The Ass and the Frogs"
+  },
+  {
+   "number": 171,
+   "title": "The Crow and the Raven"
+  },
+  {
+   "number": 172,
+   "title": "The Trees and the Axe"
+  },
+  {
+   "number": 173,
+   "title": "The Wolves and the Sheep-dogs"
+  },
+  {
+   "number": 174,
+   "title": "The Bull, the Lioness, and the Wild-Boar Hunter"
+  },
+  {
+   "number": 175,
+   "title": "The Bowman and Lion"
+  },
+  {
+   "number": 176,
+   "title": "The Camel"
+  },
+  {
+   "number": 177,
+   "title": "The Crab and the Fox"
+  },
+  {
+   "number": 178,
+   "title": "The Ass and the Old Shepherd"
+  },
+  {
+   "number": 179,
+   "title": "The Fox and the Hedgehog"
+  },
+  {
+   "number": 180,
+   "title": "The Woman and her Hen"
+  },
+  {
+   "number": 181,
+   "title": "The Kites and the Swans"
+  },
+  {
+   "number": 182,
+   "title": "The Dog and the Hare"
+  },
+  {
+   "number": 183,
+   "title": "The Hares and the Foxes"
+  },
+  {
+   "number": 184,
+   "title": "The Bull and the Calf"
+  },
+  {
+   "number": 185,
+   "title": "The Stag, the Wolf, and the Sheep"
+  },
+  {
+   "number": 186,
+   "title": "The Eagle, the Cat, and the Wild Sow"
+  },
+  {
+   "number": 187,
+   "title": "The Wolf and the Fox"
+  },
+  {
+   "number": 188,
+   "title": "The Mule"
+  },
+  {
+   "number": 189,
+   "title": "The Prophet"
+  },
+  {
+   "number": 190,
+   "title": "The Two Frogs"
+  },
+  {
+   "number": 191,
+   "title": "The Serpent and the Eagle"
+  },
+  {
+   "number": 192,
+   "title": "The Crow and the Pitcher"
+  },
+  {
+   "number": 193,
+   "title": "The Thief and the Innkeeper"
+  },
+  {
+   "number": 194,
+   "title": "The Hart and the Vine"
+  },
+  {
+   "number": 195,
+   "title": "The Gnat and the Lion"
+  },
+  {
+   "number": 196,
+   "title": "The Fox and the Grapes"
+  },
+  {
+   "number": 197,
+   "title": "The Walnut-tree"
+  },
+  {
+   "number": 198,
+   "title": "The Kid and the Wolf"
+  },
+  {
+   "number": 199,
+   "title": "The Monkey and the Dolphin"
+  },
+  {
+   "number": 200,
+   "title": "The Horse and the Stag"
+  },
+  {
+   "number": 201,
+   "title": "The Jackdaw and the Doves"
+  },
+  {
+   "number": 202,
+   "title": "The Fox and the Monkey"
+  },
+  {
+   "number": 203,
+   "title": "The Man and his Wife"
+  },
+  {
+   "number": 204,
+   "title": "The Man, the Horse, the Ox, and the Dog"
+  },
+  {
+   "number": 205,
+   "title": "The Thief and the House-Dog"
+  },
+  {
+   "number": 206,
+   "title": "The Apes and the Two Travellers"
+  },
+  {
+   "number": 207,
+   "title": "The Fox and the Lion"
+  },
+  {
+   "number": 208,
+   "title": "The Weasel and the the Mice"
+  },
+  {
+   "number": 209,
+   "title": "The Boy Bathing"
+  },
+  {
+   "number": 210,
+   "title": "The Peacock and Juno"
+  },
+  {
+   "number": 211,
+   "title": "The Wolf and the Shepherd"
+  },
+  {
+   "number": 212,
+   "title": "The Hares and the Lions"
+  },
+  {
+   "number": 213,
+   "title": "The Seller of Images"
+  },
+  {
+   "number": 214,
+   "title": "The Hawk and the Nightingale"
+  },
+  {
+   "number": 215,
+   "title": "The Lark and her Young Ones"
+  },
+  {
+   "number": 216,
+   "title": "The Dog, the Cock, and the Fox"
+  },
+  {
+   "number": 217,
+   "title": "The Geese and the Cranes"
+  },
+  {
+   "number": 218,
+   "title": "The Ass and the Wolf"
+  },
+  {
+   "number": 219,
+   "title": "The Goat and the Ass"
+  },
+  {
+   "number": 220,
+   "title": "The Lion and the Bull"
+  },
+  {
+   "number": 221,
+   "title": "The Fox and the Mask"
+  },
+  {
+   "number": 222,
+   "title": "The Grasshopper and the Owl"
+  },
+  {
+   "number": 223,
+   "title": "The Fowler and the Viper"
+  },
+  {
+   "number": 224,
+   "title": "The Horse and the Ass"
+  },
+  {
+   "number": 225,
+   "title": "The Lion and the Three Bulls"
+  },
+  {
+   "number": 226,
+   "title": "The Wolf and the Goat"
+  },
+  {
+   "number": 227,
+   "title": "The Fly and the Draught-mule"
+  },
+  {
+   "number": 228,
+   "title": "The Fishermen"
+  },
+  {
+   "number": 229,
+   "title": "The Town Mouse and the Country Mouse"
+  },
+  {
+   "number": 230,
+   "title": "The Wolf, the Fox, and the Ape"
+  },
+  {
+   "number": 231,
+   "title": "The Wasps, the Partridges, and the Farmer"
+  },
+  {
+   "number": 232,
+   "title": "The Brother and the Sister"
+  },
+  {
+   "number": 233,
+   "title": "The Dogs and the Fox"
+  },
+  {
+   "number": 234,
+   "title": "The Blind Man and the Whelp"
+  },
+  {
+   "number": 235,
+   "title": "The Cobbler turned Doctor"
+  },
+  {
+   "number": 236,
+   "title": "The Wolf and the Horse"
+  },
+  {
+   "number": 237,
+   "title": "The Two Men who were Enemies"
+  },
+  {
+   "number": 238,
+   "title": "The Game-cocks and the Partridge"
+  },
+  {
+   "number": 239,
+   "title": "The Fox and the Lion"
+  },
+  {
+   "number": 240,
+   "title": "The Quack Frog"
+  },
+  {
+   "number": 241,
+   "title": "The Lion, the Wolf, and the Fox"
+  },
+  {
+   "number": 242,
+   "title": "The Dog's House"
+  },
+  {
+   "number": 243,
+   "title": "The North Wind and the Sun"
+  },
+  {
+   "number": 244,
+   "title": "The Crow and Mercury"
+  },
+  {
+   "number": 245,
+   "title": "The Fox and the Crane"
+  },
+  {
+   "number": 246,
+   "title": "The Wolf and the Lion"
+  },
+  {
+   "number": 247,
+   "title": "The Birds, the Beasts, and the Bat"
+  },
+  {
+   "number": 248,
+   "title": "The Spendthrift and the Swallow"
+  },
+  {
+   "number": 249,
+   "title": "The Trumpeter taken Prisoner"
+  },
+  {
+   "number": 250,
+   "title": "The Owl and the Birds"
+  },
+  {
+   "number": 251,
+   "title": "The Goods and the Ills"
+  },
+  {
+   "number": 252,
+   "title": "The Ass in the Lion's Skin"
+  },
+  {
+   "number": 253,
+   "title": "The Sparrow and the Hare"
+  },
+  {
+   "number": 254,
+   "title": "The Flea and the Ox"
+  },
+  {
+   "number": 255,
+   "title": "The Ass and his Purchaser"
+  },
+  {
+   "number": 256,
+   "title": "The Dove and the Crow"
+  },
+  {
+   "number": 257,
+   "title": "The Man and the Satyr"
+  },
+  {
+   "number": 258,
+   "title": "Jupiter, Neptune, Minerva, and Momus"
+  },
+  {
+   "number": 259,
+   "title": "The Eagle and the Jackdaw"
+  },
+  {
+   "number": 260,
+   "title": "The Eagle and the Fox"
+  },
+  {
+   "number": 261,
+   "title": "The Two Bags"
+  },
+  {
+   "number": 262,
+   "title": "The Bitch and her Whelps"
+  },
+  {
+   "number": 263,
+   "title": "The Stag at the Pool"
+  },
+  {
+   "number": 264,
+   "title": "The Lark burying its Father"
+  },
+  {
+   "number": 265,
+   "title": "The Gnat and the Bull"
+  },
+  {
+   "number": 266,
+   "title": "The Monkey and the Camel"
+  },
+  {
+   "number": 267,
+   "title": "The Dogs and the Hides"
+  },
+  {
+   "number": 268,
+   "title": "The Jackdaw and the Fox"
+  },
+  {
+   "number": 269,
+   "title": "Mercury and the Workmen"
+  },
+  {
+   "number": 270,
+   "title": "The Peasant and the Apple-tree"
+  },
+  {
+   "number": 271,
+   "title": "The Two Soldiers and the Robber"
+  },
+  {
+   "number": 272,
+   "title": "The Shepherd and the Sheep"
+  },
+  {
+   "number": 273,
+   "title": "The Trees under the protection of the Gods"
+  },
+  {
+   "number": 274,
+   "title": "The Flea and the Wrestler"
+  },
+  {
+   "number": 275,
+   "title": "The Lion and the Fox"
+  },
+  {
+   "number": 276,
+   "title": "Truth and the Traveller"
+  },
+  {
+   "number": 277,
+   "title": "The Manslayer"
+  },
+  {
+   "number": 278,
+   "title": "The Lion and the Eagle"
+  },
+  {
+   "number": 279,
+   "title": "The Ass and the Driver"
+  },
+  {
+   "number": 280,
+   "title": "The Thrush and the Fowler"
+  },
+  {
+   "number": 281,
+   "title": "The Mother and the Wolf"
+  },
+  {
+   "number": 282,
+   "title": "The Hen and the Swallow"
+  },
+  {
+   "number": 283,
+   "title": "The Rose and the Amaranth"
+  },
+  {
+   "number": 284,
+   "title": "The Travellers and the Plane-tree"
+  },
+  {
+   "number": 285,
+   "title": "The Ass and the Horse"
+  },
+  {
+   "number": 286,
+   "title": "The Crow and the Sheep"
+  },
+  {
+   "number": 287,
+   "title": "The Fox and the Bramble"
+  },
+  {
+   "number": 288,
+   "title": "The Ass and the Charger"
+  },
+  {
+   "number": 289,
+   "title": "The Lion, Jupiter, and the Elephant"
+  },
+  {
+   "number": 290,
+   "title": "The Dog and the Oyster"
+  },
+  {
+   "number": 291,
+   "title": "The Mules and the Robbers"
+  },
+  {
+   "number": 292,
+   "title": "The Lamb and the Wolf"
+  },
+  {
+   "number": 293,
+   "title": "The Partridge and the Fowler"
+  },
+  {
+   "number": 294,
+   "title": "The Flea and the Man"
+  },
+  {
+   "number": 295,
+   "title": "The Rich Man and the Tanner"
+  },
+  {
+   "number": 296,
+   "title": "The Viper and the File"
+  },
+  {
+   "number": 297,
+   "title": "The Lion and the Shepherd"
+  },
+  {
+   "number": 298,
+   "title": "The Camel and Jupiter"
+  },
+  {
+   "number": 299,
+   "title": "The Panther and the Shepherds"
+  },
+  {
+   "number": 300,
+   "title": "The Eagle and the Kite"
+  },
+  {
+   "number": 301,
+   "title": "The Eagle and his Captor"
+  },
+  {
+   "number": 302,
+   "title": "The King's Son and the Painted Lion"
+  },
+  {
+   "number": 303,
+   "title": "The Cat and Venus"
+  },
+  {
+   "number": 304,
+   "title": "The Eagle and the Beetle"
+  },
+  {
+   "number": 305,
+   "title": "The She-goats and their Beards"
+  },
+  {
+   "number": 306,
+   "title": "The Bald Man and the Fly"
+  },
+  {
+   "number": 307,
+   "title": "The Shipwrecked Man and the Sea"
+  },
+  {
+   "number": 308,
+   "title": "The Buffoon and the Countryman"
+  },
+  {
+   "number": 309,
+   "title": "The Crow and the Serpent"
+  },
+  {
+   "number": 310,
+   "title": "The Hunter and the Horseman"
+  },
+  {
+   "number": 311,
+   "title": "The Olive-tree and the Fig-tree"
+  },
+  {
+   "number": 312,
+   "title": "The Frogs' complaint against the Sun"
+  },
+  {
+   "number": 313,
+   "title": "The Brazier and his Dog"
+  }
+ ],
+ "title_overrides": {
+  "26": {
+   "title": "The Pomegranate, Apple tree, and Bramble",
+   "reason": "Printed heading (scan 49) reads THE POMEGRANATE, APPLE TREE, AND BRAMBLE; the Wikisource contents read Apple-tree. The printed heading wins (C5, ruling F4); letter case follows the contents."
+  },
+  "55": {
+   "title": "The Shepherd's Boy and Wolf",
+   "reason": "Printed heading (scan 63) reads THE SHEPHERD'S BOY AND WOLF; the Wikisource contents add 'the' before Wolf. The printed heading wins (C5, ruling F4)."
+  },
+  "171": {
+   "title": "The Crow and Raven",
+   "reason": "Printed heading (scan 121) reads THE CROW AND RAVEN; the Wikisource contents add 'the' before Raven. The printed heading wins (C5, ruling F4)."
+  },
+  "208": {
+   "title": "The Weasel and the Mice",
+   "reason": "Printed heading (scan 141) reads THE WEASEL AND THE MICE.; the Wikisource contents double 'the' (C5)."
+  },
+  "273": {
+   "title": "The Trees under the protection op the Gods",
+   "reason": "The level-4 transcription of the printed heading (scan 176) reads THE TREES UNDER THE PROTECTION OP THE GODS; the Wikisource contents read 'of'. The transcribed heading is kept exactly (C5, ruling F4). OP is probably a transcription error for OF: read scan 176 before approval; if the scan reads OF, the transcription is corrected (scan-verified, on the Monday page) and this override changes to 'of' with it."
+  },
+  "279": {
+   "title": "The Ass and his Driver",
+   "reason": "Printed heading (scan 179) reads THE ASS AND HIS DRIVER; the Wikisource contents read 'the Driver'. The printed heading wins (C5, ruling F4); letter case follows the contents."
+  }
+ },
+ "figures": {
+  "list_pages": [
+   35,
+   36
+  ],
+  "page_offset": 6,
+  "file_page_overrides": {
+   "53": {
+    "file_page": 52,
+    "reason": "Scan 59 is printed page 53 (the running heads of scan 58 and 60 read 52 and 54, and the List of Illustrations gives The Frogs asking for a King, page 53); its Wikimedia crop is named Page 52."
+   }
+  },
+  "list_mismatches": {
+   "93": {
+    "list_title": "Fox and the Woodcutter",
+    "reason": "The List of Illustrations (scan 35) prints Woodcutter for the figure on page 93; the fable's heading (scan 99) prints WOOD-CUTTER. Both are printed; the figure is the one for fable 128."
+   }
+  }
+ }
+}

@@ -3,7 +3,7 @@
   manage.py intake_wikisource <slug> --api-json pages.json --title ... --source-ref ...
       --source-edition ... --house golpo --description ... --first-published 1895 --author-died 1941
       --creator "..." [--keep-hyphen-after <page label>]... [--write]
-  manage.py intake_wikisource <slug> --book <name> --select 1-16,40-44 [--hold-ineligible] --api-json ... (same
+  manage.py intake_wikisource <slug> --book <name> --select 1-68 --hold-ineligible --api-json ... (same
       metadata options) [--write]
 
 With --book the pages are split into one unit per printed heading under the book spec
@@ -83,7 +83,7 @@ class Command(BaseCommand):
         parser.add_argument('--creator', action='append', required=True)
         parser.add_argument('--keep-hyphen-after', action='append', default=[], metavar='PAGE')
         parser.add_argument('--book', help='Book spec name (operations/intake/specs/<name>.json): one unit per heading.')
-        parser.add_argument('--select', help='With --book: contents numbers to include, e.g. 1-16,40-44.')
+        parser.add_argument('--select', help='With --book: contents numbers to include, e.g. 1-68 or 1-105.')
         parser.add_argument('--hold-ineligible', action='store_true',
                             help='With --book: record selected units with a page below level 4 as held.')
         parser.add_argument('--write', action='store_true')

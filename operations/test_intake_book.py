@@ -305,10 +305,9 @@ class KathamalaProfileTests(SimpleTestCase):
         """The committed 1877 fixture under the spec rule (4.2).
 
         Fable 45 (পীড়িত সিংহ) runs over scan 61-63, all level 4; scan 64 (level 3) opens with fable 46's heading,
-        so by rule 4.2(3) scan 64 is not one of fable 45's pages and fable 45 is eligible. That differs from the
-        count of 21 in spec 3.1 / owner decision A2, which listed fable 45 as held (scout ranges overlapped the
-        next fable's first page; the same overlap listed fable 39 as partly level 4). The owner's Volume 1 (1-16 and
-        40-44) is the selection checked second.
+        so by rule 4.2(3) scan 64 is not one of fable 45's pages and fable 45 is eligible. The owner-approved
+        Volume 1 (29 Nov, spec 3.1) is these 22 fables, 1-16 and 40-45; it is checked second as an explicit
+        selection that needs no holding.
         """
         pages = api_pages(json.loads(FIXTURE.read_text(encoding='utf-8')))
         book = load_book_spec('kathamala-1877')
@@ -326,15 +325,15 @@ class KathamalaProfileTests(SimpleTestCase):
         self.assertEqual(whole['clearance']['books']['kathamala-1']['units'][-1],
                          {'key': 'fable-045', 'number': 45, 'title': '৪৫. পীড়িত সিংহ', 'scan_pages': ['৬১', '৬২', '৬৩']})
         self.assertEqual(len(whole['held']['units']), 46)
-        owner_volume = list(range(1, 17)) + list(range(40, 45))
-        units, held = pages_to_units(pages, book, select=set(owner_volume), hold_ineligible=False)
-        self.assertEqual(([u['key'] for u in units], held), ([f'fable-{n:03d}' for n in owner_volume], []))
+        volume_1 = list(range(1, 17)) + list(range(40, 46))
+        units, held = pages_to_units(pages, book, select=set(volume_1), hold_ineligible=False)
+        self.assertEqual(([u['key'] for u in units], held), ([f'fable-{n:03d}' for n in volume_1], []))
         self.assertEqual(units[11]['paragraphs'][-1],
                          {'kind': 'verse', 'text': 'অহঙ্কার করিলেই পড়িতে হয়।\nনাহঙ্কারাৎ পরো রিপুঃ।'})
         self.assertEqual(units[14]['title'], '১৫. কাক ও জলের কলসী')
-        packet = build_book_packet('kathamala-1', book, pages, select=set(owner_volume), hold_ineligible=False,
+        packet = build_book_packet('kathamala-1', book, pages, select=set(volume_1), hold_ineligible=False,
                                    **self.metadata())
-        self.assertEqual(len(packet['clearance']['books']['kathamala-1']['units']), 21)
+        self.assertEqual(len(packet['clearance']['books']['kathamala-1']['units']), 22)
         read_source_bytes(source_bytes(packet['source']))
 
 

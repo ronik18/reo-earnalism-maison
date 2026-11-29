@@ -348,7 +348,46 @@ def validate_book_spec(spec, name=None):
         if (not isinstance(override, dict) or set(override) != {'title', 'reason'}
                 or not all(isinstance(override[k], str) and override[k].strip() for k in ('title', 'reason'))):
             _spec_error(f'title_overrides {number}')
+    if 'figures' in spec:
+        _validate_figures_spec(spec['figures'])
     return spec
+
+
+def _page_key(key):
+    return isinstance(key, str) and key.isdigit() and str(int(key)) == key and int(key) >= 1
+
+
+def _validate_figures_spec(figures):
+    """figures: {list_pages: [scan, ...], page_offset: scan - printed, file_page_overrides?, list_mismatches?}.
+
+    file_page_overrides: {"<printed page>": {"file_page": n, "reason"}} for a figure whose file name gives another
+    page; list_mismatches: {"<printed page>": {"list_title", "reason"}} for a List of Illustrations entry that names
+    its fable in other words than the heading. Both accept only the exact recorded value.
+    """
+    if not isinstance(figures, dict) or not {'list_pages', 'page_offset'} <= set(figures) or set(figures) - {
+            'list_pages', 'page_offset', 'file_page_overrides', 'list_mismatches'}:
+        _spec_error('figures keys')
+    pages = figures['list_pages']
+    if (not isinstance(pages, list) or not pages or not all(type(p) is int and p >= 1 for p in pages)
+            or pages != sorted(set(pages))):
+        _spec_error('figures.list_pages')
+    if type(figures['page_offset']) is not int or figures['page_offset'] < 0:
+        _spec_error('figures.page_offset')
+    for name, fields, kinds in (('file_page_overrides', {'file_page', 'reason'}, {'file_page': int}),
+                                ('list_mismatches', {'list_title', 'reason'}, {})):
+        entries = figures.get(name, {})
+        if not isinstance(entries, dict):
+            _spec_error(f'figures.{name}')
+        for key, entry in entries.items():
+            if not _page_key(key) or not isinstance(entry, dict) or set(entry) != fields:
+                _spec_error(f'figures.{name} {key!r}')
+            for field in fields:
+                kind = kinds.get(field, str)
+                value = entry[field]
+                if kind is int and (type(value) is not int or value < 1):
+                    _spec_error(f'figures.{name} {key} {field}')
+                if kind is str and (not isinstance(value, str) or not value.strip()):
+                    _spec_error(f'figures.{name} {key} {field}')
 
 
 def load_book_spec(name):
@@ -373,8 +412,51 @@ def _scan_number(label):
 
 
 def _title_key(title):
-    """Compare a printed heading with a contents title ignoring letter case, spacing and a final full stop (C6)."""
-    return ' '.join(title.split()).rstrip('.।').strip().casefold()
+    """A title ignoring letter case, italics, spacing and a final full stop (C6); Æ is left as it is."""
+    return ' '.join(title.replace("''", '').split()).rstrip('.।').strip().casefold()
+
+
+def title_matches(printed, expected):
+    """True when a printed heading equals a contents title ignoring case, italics, spacing and the final full stop."""
+    return _title_key(printed) == _title_key(expected)
+
+
+def _list_title_matches(entry, title):
+    """A List of Illustrations entry omits the leading "The" (it is set once, at the head of the column)."""
+    entry, title = _title_key(entry), _title_key(title)
+    return entry == title or (title.startswith('the ') and entry == title[4:])
+
+
+LIST_ROW_SKIP = re.compile(r'\{\||\|[-}]')
+
+
+def list_of_illustrations(pages):
+    """Map printed page to title from the List of Illustrations tables (Townsend scan 35-36, ruling F6).
+
+    Each row is `| <The or blank> || <title> || <page>`; the title cell may carry a style attribute before a single
+    `|`. The header row ({{sc|Page}}) is skipped. Anything else in a row fails with ILLUSTRATION_LIST_INVALID. The
+    book's figures must name exactly the listed pages (_figure_titles), so a list that parses to nothing fails there.
+    """
+    entries = {}
+    for page in pages:
+        text = NOINCLUDE.sub('', page['wikitext'])
+        for line in text.split('\n'):
+            line = line.strip()
+            if not line.startswith('|') or LIST_ROW_SKIP.match(line):
+                continue
+            cells = line[1:].split('||')
+            if len(cells) < 2:
+                raise IntakeError('ILLUSTRATION_LIST_INVALID', f'scan {page["page"]}: {line!r}')
+            number = cells[-1].strip()
+            if number == '{{sc|Page}}':
+                continue
+            title = cells[-2].rsplit('|', 1)[-1].strip()
+            if not number.isdigit() or not title or MARKUP.search(title):
+                raise IntakeError('ILLUSTRATION_LIST_INVALID', f'scan {page["page"]}: {line!r}')
+            if int(number) in entries:
+                raise IntakeError('ILLUSTRATION_LIST_INVALID', f'page {number} listed twice')
+            entries[int(number)] = ' '.join(title.split())
+    return entries
 
 
 def _number(n, language):
@@ -408,13 +490,114 @@ def pages_to_units(pages, spec, *, select, hold_ineligible, figures=None):
     """Split a profiled book into ([unit], [held]) (spec 4.2).
 
     Each unit is {"key": "fable-NNN", "title": "<n>. <title>", "kind": "chapter", "paragraphs"}; each held entry is
-    {"number", "title", "scan_pages", "levels"}.
+    {"number", "title", "scan_pages", "levels"}. For a profile with figures, `figures` maps a printed page to the
+    image dict of the figure printed there (Task 7); a selected unit whose figure has no entry fails the build with
+    FIGURES_REQUIRED, naming the missing pages (also on the error as `missing_figures`).
     """
     units, held = _book_units(pages, spec, select=select, hold_ineligible=hold_ineligible, figures=figures)
     return [{key: unit[key] for key in UNIT_KEYS} for unit in units], held
 
 
 UNIT_KEYS = ('key', 'title', 'kind', 'paragraphs')
+
+
+def _place_figures(texts, story, spec, profile):
+    """Remove each figure line from the page texts and return {(page index, heading ordinal on that page): printed page}.
+
+    A figure belongs to the next heading on the same page (FIGURE_UNPLACED otherwise). Its printed page is the scan
+    page less figures.page_offset, and the page in its file name must equal it unless figures.file_page_overrides
+    records exactly that file page (FIGURE_PAGE_MISMATCH otherwise).
+    """
+    figures_spec = spec.get('figures')
+    if figures_spec is None:
+        _spec_error(f'profile {spec["profile"]} needs figures')
+    overrides = figures_spec.get('file_page_overrides', {})
+    used, placed = set(), {}
+    for index, text in enumerate(texts):
+        label = story[index]['page']
+        printed = _scan_number(label) - figures_spec['page_offset']
+        starts = [match.start() for match in profile.heading.finditer(text)]
+        for match in profile.figure.finditer(text):
+            following = [k for k, start in enumerate(starts) if start >= match.end()]
+            if not following:
+                raise IntakeError('FIGURE_UNPLACED', f'scan {label}: no heading follows the figure on this page')
+            if (index, following[0]) in placed:
+                raise IntakeError('FIGURE_UNPLACED', f'scan {label}: two figures before one heading')
+            file_page = int(match.group('page'))
+            if file_page != printed:
+                override = overrides.get(str(printed))
+                if not override or override['file_page'] != file_page:
+                    raise IntakeError('FIGURE_PAGE_MISMATCH', f'scan {label} is printed page {printed}; the figure '
+                                      f'file names page {file_page}')
+                used.add(str(printed))
+            placed[(index, following[0])] = printed
+        texts[index] = profile.figure.sub(lambda m: m.group('pre'), text)
+    if set(overrides) - used:
+        _spec_error(f'figures.file_page_overrides not used: {sorted(set(overrides) - used, key=int)}')
+    return placed
+
+
+def _illustration_list(pages, spec):
+    by_number = {}
+    for page in pages:
+        by_number.setdefault(_scan_number(page['page']), page)
+    wanted = spec['figures']['list_pages']
+    missing = [n for n in wanted if n not in by_number]
+    if missing:
+        raise IntakeError('PAGES_INCOMPLETE', f'missing List of Illustrations scan pages {missing}')
+    for n in wanted:
+        if by_number[n].get('quality') != 4:
+            raise IntakeError('PAGE_NOT_VALIDATED', str(by_number[n]['page']))
+    return list_of_illustrations([by_number[n] for n in wanted])
+
+
+def _figure_titles(found, placed, titles, entries, spec):
+    """{position: (printed page, alt-text title)} after checking every figure against the List of Illustrations.
+
+    The list and the figures must name the same pages, and each entry must name its figure's fable (allowing the
+    omitted leading "The"), unless figures.list_mismatches records exactly that entry. The alt-text title is the
+    list's printed title: the entry, with the column's "The" when the entry does not start with it (spec 5.1).
+    """
+    mismatches = spec['figures'].get('list_mismatches', {})
+    pages = sorted(placed.values())
+    if sorted(entries) != pages:
+        raise IntakeError('FIGURE_LIST_MISMATCH', f'figures on pages without a list entry '
+                          f'{sorted(set(pages) - set(entries))}; list entries without a figure '
+                          f'{sorted(set(entries) - set(pages))}')
+    ordinals, result, used = {}, {}, set()
+    for position, (index, _match) in enumerate(found):
+        k = ordinals[index] = ordinals.get(index, -1) + 1
+        if (index, k) not in placed:
+            continue
+        page = placed[(index, k)]
+        entry, title = entries[page], titles[position]
+        if not _list_title_matches(entry, title):
+            recorded = mismatches.get(str(page))
+            if not recorded or recorded['list_title'] != entry:
+                raise IntakeError('FIGURE_LIST_MISMATCH', f'{position + 1}. {title!r}: the figure on printed page '
+                                  f'{page} is listed as {entry!r}')
+            used.add(str(page))
+        result[position] = (page, entry if entry.casefold().startswith('the ') else 'The ' + entry)
+    if set(mismatches) - used:
+        _spec_error(f'figures.list_mismatches not used: {sorted(set(mismatches) - used, key=int)}')
+    return result
+
+
+def _figures_by_page(figures, placed):
+    if figures is None:
+        return None
+    if not isinstance(figures, dict):
+        raise IntakeError('FIGURES_INVALID', 'not an object')
+    result = {}
+    for key, image in figures.items():
+        page = key if type(key) is int else (int(key) if _page_key(key) else None)
+        if page is None or page in result or not isinstance(image, dict):
+            raise IntakeError('FIGURES_INVALID', repr(key))
+        result[page] = image
+    unknown = sorted(set(result) - set(placed.values()))
+    if unknown:
+        raise IntakeError('FIGURES_INVALID', f'no figure is printed on page(s) {unknown}')
+    return result
 
 
 def _book_units(pages, spec, *, select, hold_ineligible, figures=None):
@@ -444,6 +627,7 @@ def _book_units(pages, spec, *, select, hold_ineligible, figures=None):
         if profile.header is not None:
             text = profile.header.sub(lambda m: m.groupdict().get('keep') or '', text)
         texts.append(text)
+    placed = _place_figures(texts, story, spec, profile) if profile.figure is not None else {}
     found = [(index, match) for index, text in enumerate(texts) for match in profile.heading.finditer(text)]
     titles = [overrides.get(str(unit['number']), {}).get('title', unit['title']) for unit in expected]
     for position, (index, match) in enumerate(found):
@@ -451,7 +635,7 @@ def _book_units(pages, spec, *, select, hold_ineligible, figures=None):
         printed = ' '.join(match.group('t').split())
         if position >= len(titles):
             raise IntakeError('UNIT_ORDER_MISMATCH', f'page {label}: expected no further heading, found {printed!r}')
-        if _title_key(printed) == _title_key(titles[position]):
+        if title_matches(printed, titles[position]):
             continue
         keys = [_title_key(t) for t in titles]
         if _title_key(printed) in keys or len(found) != len(titles):
@@ -462,6 +646,10 @@ def _book_units(pages, spec, *, select, hold_ineligible, figures=None):
     if len(found) < len(titles):
         raise IntakeError('UNIT_ORDER_MISMATCH', f'page {story[-1]["page"]}: expected {len(found) + 1}. '
                           f'{titles[len(found)]!r}, found no further heading')
+    figure_at = (_figure_titles(found, placed, titles, _illustration_list(pages, spec), spec)
+                 if profile.figure is not None else {})
+    images = _figures_by_page(figures, placed)
+    missing_figures = []
     first_index, first_match = found[0]
     lead = ''.join(texts[:first_index]) + texts[first_index][:first_match.start()]
     if profile.rewrite(lead).strip():
@@ -490,10 +678,12 @@ def _book_units(pages, spec, *, select, hold_ineligible, figures=None):
                                   f'levels {entry["levels"]}')
             held.append(entry)
             continue
-        fragments = []
+        fragments, italics = [], 0
         for i in span:
             start = match.end() if i == index else 0
             stop = end_cut if (i == end_index and end_cut is not None) else len(texts[i])
+            if profile.italics is not None:
+                italics += len(profile.italics.findall(texts[i][start:stop]))
             fragments.append(dict(story[i], wikitext=profile.rewrite(texts[i][start:stop])))
         last_story = end_index == len(story) - 1
 
@@ -505,9 +695,23 @@ def _book_units(pages, spec, *, select, hold_ineligible, figures=None):
             return _rules(text, None, False, last_story and k == count - 1)
 
         body = _join(fragments, page_text, frozenset())
+        figure = []
+        if position in figure_at:
+            figure_page, figure_title = figure_at[position]
+            if images is None or figure_page not in images:
+                missing_figures.append(figure_page)
+            else:
+                figure = [{'kind': 'figure', 'text': f'Harrison Weir engraving for "{figure_title}"',
+                           'image': images[figure_page]}]
         units.append({'key': f'fable-{number:03d}', 'title': f'{_number(number, language)}. {titles[position]}',
-                      'kind': 'chapter', 'paragraphs': [{'kind': 'heading', 'text': titles[position]}, *body],
-                      'number': number, 'scan_pages': unit_pages})
+                      'kind': 'chapter',
+                      'paragraphs': [{'kind': 'heading', 'text': titles[position]}, *figure, *body],
+                      'number': number, 'scan_pages': unit_pages, 'italics': italics,
+                      'figure_page': figure_at[position][0] if position in figure_at else None})
+    if missing_figures:
+        error = IntakeError('FIGURES_REQUIRED', f'no image for the figure(s) on printed page(s) {missing_figures}')
+        error.missing_figures = missing_figures
+        raise error
     if not units:
         raise IntakeError('NO_UNITS_SELECTED', f'{len(held)} selected unit(s) held')
     return units, held
@@ -542,6 +746,8 @@ def build_book_packet(slug, book, pages, *, select, hold_ineligible, title, sour
     record = clearance['books'][slug]
     record['units'] = [{'key': unit['key'], 'number': unit['number'], 'title': unit['title'],
                         'scan_pages': [page['page'] for page in unit['scan_pages']]} for unit in units]
+    from .profiles import PROFILES
+    profile = PROFILES[spec['profile']]
     overrides = spec.get('title_overrides', {})
     notes = ['Generated draft; read the text against the scan before approval.',
              f'Units: {len(units)} of {len(spec["units"])} contents entries (book {spec["book"]}, profile '
@@ -550,7 +756,11 @@ def build_book_packet(slug, book, pages, *, select, hold_ineligible, title, sour
              'Text policy (C5): the level-4 transcription is reproduced exactly; a transcription error changes only '
              'through a scan-verified source_correction approved on the Monday page; an error in the printed book '
              'is kept.',
-             'Not included (C8): front matter, the title pages and the contents.']
+             'Not included (C8): front matter, the title pages and the contents.', *profile.review_notes]
+    if profile.italics is not None:
+        counted = [f'{unit["number"]} ({unit["italics"]})' for unit in units if unit['italics']]
+        notes.append('Body italics (C7): the emphasis is dropped and its words kept; '
+                     + ('occurrences by fable: ' + ', '.join(counted) + '.' if counted else 'none in this volume.'))
     for number in sorted(overrides, key=int):
         if int(number) in {unit['number'] for unit in units} or int(number) in {h['number'] for h in held}:
             notes.append(f'Title override {number} (C6): {overrides[number]["title"]!r}; {overrides[number]["reason"]}')
