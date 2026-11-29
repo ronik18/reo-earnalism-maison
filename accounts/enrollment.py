@@ -1,7 +1,9 @@
-"""India's direct electronic account declarations, without an identity vendor.
+"""Adult account declarations, without an identity vendor, in every territory.
 
-These records establish what the account holder declared and permitted, not an
-independent proof of age, identity or legal parenthood.
+Owner instruction, 29 Nov 2026: "Do not collect any child's data anywhere."
+Every new account needs a self-declared 18+ capacity. These records establish
+what the account holder declared, not an independent proof of age or identity.
+The retired India parent method's constants remain only to recognise kept rows.
 """
 from django.conf import settings
 from core.api import DomainError
@@ -15,6 +17,7 @@ PARENT_FIELDS={'parent_declared_adult','guardian_permission','account_notice_ver
 
 
 def enabled():
+    """The India-first launch flag; it no longer gates any adult account route."""
     return getattr(settings,'INDIA_FIRST_LAUNCH_ENABLED',False) is True
 
 
@@ -62,7 +65,6 @@ def become_independent_with_password(request,email,password,*,password_consent=N
     from .models import User,GuardianAuthorization,EmailActionToken
     from datetime import timedelta
     from .password_consent import record_password_purpose_consent
-    if not enabled():raise DomainError('not_found','Not found.',404)
     declaration=adult_declaration({'account_capacity':account_capacity,'account_notice_version':account_notice_version,'account_terms_consent':account_terms_consent})
     email=services._email(email);services.check_rate('independent_account',email,5,900)
     user=authenticate(request,email=email,password=password)

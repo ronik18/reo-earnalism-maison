@@ -11,6 +11,7 @@ from django.db.models import Q
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 from core.models import AuditEvent, OperationReceipt, OutboxJob
+from core.services import audit
 from .models import User, Preferences, Consent, Device, EmailActionToken
 
 
@@ -188,7 +189,7 @@ def _cleanup_account_retention(limit=100, max_seconds=5, dry_run=True, cursors=N
         raise ValueError('require a positive time budget<=30 and boolean dry_run')
     now = timezone.now(); cutoff = now - timedelta(days=7)
     deadline = time.monotonic() + max_seconds
-    counts = dict(guardian_accounts_suspended=0, guardian_authorizations=0, action_tokens=0, mail_payloads=0, sessions=0, devices=0, receipts=0, abandoned_signups=0, audit_outcomes=0, support_payloads=0)
+    counts = dict(guardian_authorizations_retired=0, guardian_accounts_suspended=0, guardian_authorizations=0, action_tokens=0, mail_payloads=0, sessions=0, devices=0, receipts=0, abandoned_signups=0, audit_outcomes=0, support_payloads=0)
     report = {'dry_run': dry_run, 'eligible': counts, 'time_budget_exhausted': False}
 
     cursors = cursors if cursors is not None else {}
@@ -253,9 +254,31 @@ def _cleanup_account_retention(limit=100, max_seconds=5, dry_run=True, cursors=N
                 job.payload = {'retention_cleaned': True}; job.result = {'status': 'retention_cleaned'}
                 job.error_code = ''; job.save(update_fields=['payload', 'result', 'error_code'])
 
+    from .guardian import account_available,_revoke_child_sessions
+    from .models import GuardianAuthorization
+    # Owner instruction, 29 Nov 2026: guardian authority is retired everywhere.
+    # Kept rows that are still open (pending/authorized, unexpired or without a
+    # retention deadline) are withdrawn and given the standard 7-day proof window,
+    # so the deadline-based cleanup below removes them; holds still block removal.
+    open_rows = GuardianAuthorization.objects.filter(Q(status__in=['pending', 'authorized']) | Q(expires_at__gt=now) | Q(retain_until__isnull=True))
+    for pk in ids(open_rows, 'guardian_retire'):
+        if not remaining(): break
+        with transaction.atomic():
+            row = GuardianAuthorization.objects.select_for_update(skip_locked=True).filter(pk=pk).first()
+            if not row or not (row.status in ('pending', 'authorized') or row.expires_at > now or row.retain_until is None): continue
+            counts['guardian_authorizations_retired'] += 1
+            if dry_run: continue
+            if row.status in ('pending', 'authorized'):
+                row.status = 'withdrawn'; row.withdrawn_at = now
+            row.claim_sha256 = ''; row.claim_expires_at = None
+            row.expires_at = min(row.expires_at, now); row.retain_until = now + timedelta(days=7); row.version += 1
+            row.save(update_fields=['status', 'withdrawn_at', 'claim_sha256', 'claim_expires_at', 'expires_at', 'retain_until', 'version'])
+            if row.child_id and User.objects.filter(pk=row.child_id, guardian_managed=True).exists():
+                _revoke_child_sessions(row.child_id)
+            audit(None, 'guardian.retired', row, {'reason': 'owner_instruction_2026_11_29'})
+
     # Expired account authority stops active managed-device/offline processing
     # without waiting for its separately configured evidence-retention deadline.
-    from .guardian import account_available,_revoke_child_sessions
     expired_managed=User.objects.filter(guardian_managed=True,is_active=True,guardian_authorizations_received__purpose='account_processing',guardian_authorizations_received__expires_at__lte=now).distinct()
     for pk in ids(expired_managed,'guardian_expiry'):
         if not remaining(): break
@@ -269,7 +292,6 @@ def _cleanup_account_retention(limit=100, max_seconds=5, dry_run=True, cursors=N
 
     # Only rows carrying an explicit reviewed retention deadline are eligible.
     # Legacy foundation rows with no deadline require review, never blind erasure.
-    from .models import GuardianAuthorization
     for pk in ids(GuardianAuthorization.objects.filter(retain_until__lte=now,expires_at__lte=now), 'guardian_authorizations'):
         if not remaining(): break
         with transaction.atomic():

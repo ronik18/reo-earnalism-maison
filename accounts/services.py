@@ -87,6 +87,11 @@ def _token_value(action):
 
 
 def _create_action(user,purpose,return_path='/',locale='en'):
+    if getattr(user,'guardian_managed',False):
+        from .guardian import account_available
+        # A kept child account gets no sign-in, reset or verification mail
+        # (owner instruction, 29 Nov 2026). Callers still answer generically.
+        if not account_available(user):return None
     now=timezone.now()
     EmailActionToken.objects.filter(user=user,purpose=purpose,consumed_at__isnull=True).update(consumed_at=now)
     action=EmailActionToken(id=uuid.uuid4(),user=user,email_normalized=user.email,purpose=purpose,

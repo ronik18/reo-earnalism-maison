@@ -185,3 +185,236 @@ class GuardianRouteRefusedTests(TestCase):
         self.assertFalse(guardian.account_available(child))
         self.assertTrue(GuardianAuthorization.objects.filter(pk=row.pk).exists())
         self.assertTrue(User.objects.filter(pk=child.pk).exists())
+
+
+# ---- Fix round 1 (review of ecdc5d2) -------------------------------------
+from datetime import timedelta
+from io import StringIO
+from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.test import Client
+from django.utils import timezone
+from core.models import OutboxJob
+from .models import Device, EmailActionToken, RateLimitBucket
+from .retention import cleanup_account_retention
+
+DIRECT = {'jurisdiction': 'IN', 'purpose': 'account_processing', 'notice_version': 'india-parent-v1', 'method': 'india-parent-electronic-v1'}
+
+
+def kept_household(child_email='kept-reader@example.test', **row):
+    """A parent/child pair as it may already exist from before 29 Nov 2026."""
+    parent = User.objects.create_user('kept-guardian@example.test', PASS, is_verified=True)
+    child = User.objects.create_user(child_email, PASS, is_verified=True, guardian_managed=True, display_name='Kept reader')
+    authorization = GuardianAuthorization.objects.create(guardian=parent, child=child, **{**DIRECT, 'policy_sha256': '0' * 64, 'status': 'authorized',
+        'reviewed_at': timezone.now(), 'evidence_sha256': '1' * 64, 'expires_at': timezone.now().replace(year=9999), 'retain_until': None, **row})
+    return parent, child, authorization
+
+
+class ContactFormAdultDeclarationTests(TestCase):
+    BODY = {'email': 'contact-writer@example.test', 'locale': 'en', 'category': 'account', 'message': 'Please help with my account.'}
+
+    def test_contact_without_adult_declaration_is_refused_before_anything_is_stored(self):
+        for extra in ({}, {'adult_confirmed': False}, {'adult_confirmed': 'true'}):
+            with self.subTest(extra=extra):
+                response = self.client.post('/api/v1/contact', {**self.BODY, **extra}, content_type='application/json')
+                self.assertEqual(response.status_code, 422, response.content)
+                self.assertEqual(response.json()['code'], 'adult_declaration_required')
+        self.assertFalse(OutboxJob.objects.filter(kind='contact_support').exists())
+        self.assertFalse(RateLimitBucket.objects.filter(purpose='contact').exists())
+
+    def test_contact_with_adult_declaration_is_accepted(self):
+        response = self.client.post('/api/v1/contact', {**self.BODY, 'adult_confirmed': True}, content_type='application/json')
+        self.assertEqual(response.status_code, 202, response.content)
+        self.assertEqual(OutboxJob.objects.filter(kind='contact_support').count(), 1)
+
+    def test_contact_page_says_the_form_is_for_adults(self):
+        with self.settings(SUPPORT_EMAIL='support@example.test'):
+            page = self.client.get('/en/contact/').content.decode()
+        self.assertIn('The contact form is for adults 18 or older', page)
+        self.assertIn('a parent or legal guardian', page)
+
+
+class OperatorDeleteAccountCommandTests(TestCase):
+    def run_command(self, *args):
+        out = StringIO()
+        call_command('delete_account', *args, stdout=out)
+        return out.getvalue()
+
+    def test_preview_changes_nothing(self):
+        _, child, row = kept_household()
+        output = self.run_command('--email', child.email, '--reason', 'Parent request case 17')
+        self.assertIn('"dry_run": true', output)
+        child.refresh_from_db(); row.refresh_from_db()
+        self.assertTrue(child.is_active); self.assertEqual(row.status, 'authorized')
+        self.assertFalse(OutboxJob.objects.filter(kind='privacy_delete').exists())
+        self.assertFalse(AuditEvent.objects.filter(action='privacy.operator_deletion').exists())
+
+    def test_apply_anonymises_a_kept_child_account_and_its_guardian_rows_with_an_audit_record(self):
+        parent, child, row = kept_household()
+        Device.objects.create(user=child, token_binding_sha256='2' * 64, expires_at=timezone.now() + timedelta(days=1))
+        email = child.email
+        output = self.run_command('--email', ' KEPT-READER@example.test ', '--reason', 'Parent request case 17', '--apply')
+        self.assertIn('"status": "anonymised"', output)
+        child.refresh_from_db(); row.refresh_from_db()
+        self.assertFalse(child.is_active); self.assertNotEqual(child.email, email); self.assertEqual(child.display_name, '')
+        self.assertFalse(child.has_usable_password())
+        self.assertFalse(Device.objects.filter(user=child, revoked_at=None).exists())
+        self.assertEqual(row.status, 'withdrawn'); self.assertLessEqual(row.expires_at, timezone.now()); self.assertIsNotNone(row.retain_until)
+        job = OutboxJob.objects.get(kind='privacy_delete', actor=child)
+        self.assertEqual(job.status, 'done'); self.assertEqual(job.result['status'], 'anonymised')
+        event = AuditEvent.objects.get(action='privacy.operator_deletion')
+        self.assertEqual(event.detail['reason'], 'Parent request case 17')
+        self.assertEqual(event.entity_id, str(job.pk))
+        self.assertNotIn(email, str(event.detail))
+        self.assertTrue(AuditEvent.objects.filter(action='privacy.account_anonymised', actor=child).exists())
+        parent.refresh_from_db(); self.assertTrue(parent.is_active)
+        # The withdrawn rows are then removed by routine retention once their proof window ends.
+        GuardianAuthorization.objects.filter(pk=row.pk).update(retain_until=timezone.now() - timedelta(seconds=1))
+        self.assertEqual(cleanup_account_retention(dry_run=False)['eligible']['guardian_authorizations'], 1)
+        self.assertFalse(GuardianAuthorization.objects.filter(pk=row.pk).exists())
+
+    def test_target_is_verified(self):
+        staff = User.objects.create_superuser('staff-target@example.test', PASS)
+        for args, message in ((['--email', 'nobody@example.test'], 'No active member'),
+                              (['--email', staff.email], 'staff'),
+                              (['--email', 'nobody@example.test', '--reason', ' '], 'reason')):
+            with self.subTest(args=args):
+                reason = [] if '--reason' in args else ['--reason', 'Parent request case 18']
+                with self.assertRaisesMessage(CommandError, message):
+                    self.run_command(*args, *reason, '--apply')
+        self.assertFalse(OutboxJob.objects.filter(kind='privacy_delete').exists())
+        _, child, _ = kept_household()
+        self.run_command('--email', child.email, '--reason', 'Parent request case 19', '--apply')
+        with self.assertRaisesMessage(CommandError, 'No active member'):
+            self.run_command('--email', child.email, '--reason', 'Parent request case 19', '--apply')
+
+
+class KeptGuardianRowTests(TestCase):
+    def test_already_queued_guardian_deletion_completes(self):
+        from core.jobs import run_due_jobs
+        parent, child, row = kept_household()
+        rights = GuardianAuthorization.objects.create(guardian=parent, child=child, **{**DIRECT, 'purpose': 'privacy_delete', 'policy_sha256': '0' * 64,
+            'status': 'authorized', 'reviewed_at': timezone.now(), 'evidence_sha256': '1' * 64, 'expires_at': timezone.now() + timedelta(days=1)})
+        job = OutboxJob.objects.create(kind='privacy_delete', actor=child, dedupe_key='guardian-delete-queued', not_before=timezone.now(),
+            payload={'guardian_authorization_id': str(rights.pk), 'guardian_requester_id': parent.pk})
+        run_due_jobs()
+        job.refresh_from_db(); child.refresh_from_db()
+        self.assertEqual(job.status, 'done', job.error_code); self.assertEqual(job.result['status'], 'anonymised')
+        self.assertFalse(child.is_active)
+
+    def test_queued_guardian_deletion_for_someone_else_is_not_run(self):
+        from core.jobs import run_due_jobs
+        parent, child, row = kept_household()
+        other = User.objects.create_user('unrelated@example.test', PASS, is_verified=True)
+        job = OutboxJob.objects.create(kind='privacy_delete', actor=other, dedupe_key='guardian-delete-mismatch', not_before=timezone.now(),
+            payload={'guardian_authorization_id': str(row.pk), 'guardian_requester_id': parent.pk})
+        run_due_jobs()
+        job.refresh_from_db(); other.refresh_from_db()
+        self.assertNotEqual(job.status, 'done'); self.assertTrue(other.is_active)
+
+    def test_queued_guardian_export_still_refuses(self):
+        from core.jobs import run_due_jobs
+        parent, child, row = kept_household()
+        job = OutboxJob.objects.create(kind='privacy_export', actor=child, dedupe_key='guardian-export-queued', not_before=timezone.now(),
+            payload={'guardian_authorization_id': str(row.pk), 'guardian_requester_id': parent.pk})
+        run_due_jobs()
+        job.refresh_from_db()
+        self.assertNotEqual(job.status, 'done'); self.assertEqual(job.error_code, 'child_accounts_unavailable')
+
+    def test_retention_retires_kept_rows_then_removes_them_after_the_proof_window(self):
+        _, child, row = kept_household()
+        Device.objects.create(user=child, token_binding_sha256='3' * 64, expires_at=timezone.now() + timedelta(days=1))
+        preview = cleanup_account_retention()
+        self.assertEqual(preview['eligible']['guardian_authorizations_retired'], 1)
+        row.refresh_from_db(); self.assertEqual(row.status, 'authorized')
+        result = cleanup_account_retention(dry_run=False)
+        self.assertEqual(result['eligible']['guardian_authorizations_retired'], 1)
+        row.refresh_from_db()
+        self.assertEqual(row.status, 'withdrawn'); self.assertLessEqual(row.expires_at, timezone.now())
+        self.assertGreater(row.retain_until, timezone.now())
+        self.assertFalse(Device.objects.filter(user=child, revoked_at=None).exists())
+        self.assertEqual(cleanup_account_retention(dry_run=False)['eligible']['guardian_authorizations_retired'], 0)
+        self.assertTrue(GuardianAuthorization.objects.filter(pk=row.pk).exists())
+        GuardianAuthorization.objects.filter(pk=row.pk).update(retain_until=timezone.now() - timedelta(seconds=1))
+        self.assertEqual(cleanup_account_retention(dry_run=False)['eligible']['guardian_authorizations'], 1)
+        self.assertFalse(GuardianAuthorization.objects.filter(pk=row.pk).exists())
+        self.assertTrue(User.objects.filter(pk=child.pk).exists())
+
+    def test_retention_keeps_held_rows(self):
+        _, child, row = kept_household()
+        AuditEvent.objects.create(action='legal.hold', entity_kind='GuardianAuthorization', entity_id=str(row.pk), detail={})
+        GuardianAuthorization.objects.filter(pk=row.pk).update(status='withdrawn', expires_at=timezone.now() - timedelta(days=9), retain_until=timezone.now() - timedelta(days=1))
+        cleanup_account_retention(dry_run=False)
+        self.assertTrue(GuardianAuthorization.objects.filter(pk=row.pk).exists())
+
+    def test_own_privacy_deletion_of_a_parent_withdraws_its_rows(self):
+        from .privacy import delete_account
+        parent, child, row = kept_household()
+        job = OutboxJob.objects.create(kind='privacy_delete', actor=parent, dedupe_key='parent-own-delete', not_before=timezone.now(), payload={})
+        self.assertEqual(delete_account(job)['status'], 'anonymised')
+        row.refresh_from_db(); child.refresh_from_db()
+        self.assertEqual(row.status, 'withdrawn'); self.assertIsNotNone(row.retain_until)
+        self.assertTrue(child.is_active)
+
+    def test_kept_child_gets_no_sign_in_reset_or_verification_mail(self):
+        _, child, _ = kept_household()
+        with self.settings(FEATURES={**settings.FEATURES, 'email_link': True}):
+            services.request_magic_signin(child.email)
+        services.request_password_reset(child.email)
+        User.objects.filter(pk=child.pk).update(is_verified=False)
+        services.request_email_verification(child.email)
+        self.assertFalse(EmailActionToken.objects.filter(user=child).exists())
+        self.assertFalse(OutboxJob.objects.filter(kind='email_action', actor=child).exists())
+        # An ordinary adult account still gets its reset mail.
+        adult = User.objects.create_user('adult-reset@example.test', PASS, is_verified=True)
+        services.request_password_reset(adult.email)
+        self.assertTrue(EmailActionToken.objects.filter(user=adult, purpose='password_reset').exists())
+
+
+@override_settings(INDIA_FIRST_LAUNCH_ENABLED=False)
+class IndependentAccountTests(TestCase):
+    """The "I'm 18 now" route is an adult's own declaration and works in every territory."""
+    def post(self, email, password, **extra):
+        return self.client.post('/api/v1/auth/account-capacity', {'email': email, 'password': password, **PASSWORD, **ADULT, **extra}, content_type='application/json')
+
+    def test_independence_keeps_the_same_account_and_ends_guardian_power(self):
+        parent, child, row = kept_household()
+        self.assertFalse(guardian.account_available(child))
+        response = self.post(child.email, PASS)
+        self.assertEqual(response.status_code, 202, response.content)
+        child.refresh_from_db(); row.refresh_from_db()
+        self.assertFalse(child.guardian_managed); self.assertTrue(child.is_active)
+        self.assertEqual(row.status, 'withdrawn'); self.assertIsNotNone(row.retain_until)
+        self.assertTrue(guardian.account_available(child))
+        self.assertTrue(AuditEvent.objects.filter(actor=child, action='account.independent_capacity').exists())
+        self.assertTrue(AuditEvent.objects.filter(actor=child, action='account.capacity_declared', detail__account_capacity='adult').exists())
+        login = Client().post('/api/v1/auth/login', {'email': child.email, 'password': PASS, **PASSWORD}, content_type='application/json')
+        self.assertEqual(login.status_code, 200, login.content)
+
+    def test_independence_needs_the_adult_declaration(self):
+        _, child, _ = kept_household()
+        response = self.post(child.email, PASS, account_capacity='minor')
+        self.assertEqual(response.status_code, 422)
+        child.refresh_from_db(); self.assertTrue(child.guardian_managed)
+
+    def test_wrong_or_unknown_credentials_are_uniform_and_change_nothing(self):
+        _, child, row = kept_household()
+        codes = [self.post(email, 'Wrong-Independent-Passphrase-1').json()['code'] for email in (child.email, 'unknown-reader@example.test')]
+        self.assertEqual(codes, ['invalid_credentials', 'invalid_credentials'])
+        child.refresh_from_db(); row.refresh_from_db()
+        self.assertTrue(child.guardian_managed); self.assertEqual(row.status, 'authorized')
+
+    def test_web_route_is_available_outside_india_first(self):
+        self.assertEqual(self.client.get('/en/independent-account/').status_code, 200)
+        self.assertContains(self.client.get('/en/sign-in/'), '/en/independent-account/')
+
+
+class GuardianCsrfRefusalTests(TestCase):
+    def test_anonymous_post_with_csrf_enforced_gets_410_not_403(self):
+        client = Client(enforce_csrf_checks=True)
+        for path in ('/api/v1/me/guardian/authorizations', f'/api/v1/me/guardian/authorizations/{uuid.uuid4()}/claim'):
+            with self.subTest(path=path):
+                response = client.post(path, {}, content_type='application/json')
+                self.assertEqual(response.status_code, 410, response.content)
+                self.assertEqual(response.json()['code'], 'child_accounts_unavailable')
+        self.assertFalse(GuardianAuthorization.objects.exists())

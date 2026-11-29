@@ -10983,7 +10983,7 @@
             "csrfToken": []
           }
         ],
-        "description": "CSRFprotected even forguests. Persistoutbox request then genericack; botabusechecks mustremainaccessible. Optionalauthenticated orderassociation checked separately; neverreturnprivateorderdata toanemailfield.",
+        "description": "CSRFprotected even forguests. Persistoutbox request then genericack; botabusechecks mustremainaccessible. Optionalauthenticated orderassociation checked separately; neverreturnprivateorderdata toanemailfield. Requires adult_confirmed=true; otherwise 422 adult_declaration_required and nothing is stored.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -15398,96 +15398,16 @@
         "tags": [
           "Guardian"
         ],
-        "security": [
-          {
-            "sessionCookie": []
-          }
-        ],
-        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Empty items means no available route; never ask for child identity to select a route.",
+        "security": [],
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not and with or without a session or CSRF token, in every territory receives 410 child_accounts_unavailable; the request body is not read; no guardian record, child account or receipt is created. Historical description: Verified current session required. Empty items means no available route; never ask for child identity to select a route.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
           "policy": "member_read"
         },
         "responses": {
-          "400": {
-            "$ref": "#/components/responses/400"
-          },
-          "401": {
-            "$ref": "#/components/responses/401"
-          },
-          "403": {
-            "$ref": "#/components/responses/403"
-          },
-          "404": {
-            "$ref": "#/components/responses/404"
-          },
-          "429": {
-            "$ref": "#/components/responses/429"
-          },
-          "503": {
-            "$ref": "#/components/responses/503"
-          },
-          "200": {
-            "description": "Success",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid",
-                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-                },
-                "description": "Opaque correlation UUID; safe to show support."
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string",
-                  "maxLength": 180
-                },
-                "description": "private,no-store unless endpoint explicitly public."
-              },
-              "RateLimit-Limit": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 1
-                }
-              },
-              "RateLimit-Remaining": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                }
-              },
-              "RateLimit-Reset": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "description": "Seconds until applicable window resets."
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GuardianPolicyPage"
-                }
-              }
-            }
-          },
-          "409": {
-            "$ref": "#/components/responses/409"
-          },
           "410": {
             "$ref": "#/components/responses/410"
-          },
-          "412": {
-            "$ref": "#/components/responses/412"
-          },
-          "413": {
-            "$ref": "#/components/responses/413"
-          },
-          "422": {
-            "$ref": "#/components/responses/422"
           }
         },
         "parameters": [],
@@ -15502,96 +15422,16 @@
         "tags": [
           "Guardian"
         ],
-        "security": [
-          {
-            "sessionCookie": []
-          }
-        ],
-        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Signed actor-bound keyset pagination; no other household data.",
+        "security": [],
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not and with or without a session or CSRF token, in every territory receives 410 child_accounts_unavailable; the request body is not read; no guardian record, child account or receipt is created. Historical description: Verified current session required. Signed actor-bound keyset pagination; no other household data.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
           "policy": "member_read"
         },
         "responses": {
-          "400": {
-            "$ref": "#/components/responses/400"
-          },
-          "401": {
-            "$ref": "#/components/responses/401"
-          },
-          "403": {
-            "$ref": "#/components/responses/403"
-          },
-          "404": {
-            "$ref": "#/components/responses/404"
-          },
-          "429": {
-            "$ref": "#/components/responses/429"
-          },
-          "503": {
-            "$ref": "#/components/responses/503"
-          },
-          "200": {
-            "description": "Success",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid",
-                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-                },
-                "description": "Opaque correlation UUID; safe to show support."
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string",
-                  "maxLength": 180
-                },
-                "description": "private,no-store unless endpoint explicitly public."
-              },
-              "RateLimit-Limit": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 1
-                }
-              },
-              "RateLimit-Remaining": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                }
-              },
-              "RateLimit-Reset": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "description": "Seconds until applicable window resets."
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GuardianAuthorizationPage"
-                }
-              }
-            }
-          },
-          "409": {
-            "$ref": "#/components/responses/409"
-          },
           "410": {
             "$ref": "#/components/responses/410"
-          },
-          "412": {
-            "$ref": "#/components/responses/412"
-          },
-          "413": {
-            "$ref": "#/components/responses/413"
-          },
-          "422": {
-            "$ref": "#/components/responses/422"
           }
         },
         "parameters": [
@@ -15611,115 +15451,20 @@
         "tags": [
           "Guardian"
         ],
-        "security": [
-          {
-            "sessionCookie": [],
-            "csrfToken": []
-          }
-        ],
-        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation required. New account purpose creates an opaque slot only; rights/renewal requests must bind to an owned source authorization and receive independent review. No guardian claim is established by submitting this request.",
+        "security": [],
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not and with or without a session or CSRF token, in every territory receives 410 child_accounts_unavailable; the request body is not read; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation required. New account purpose creates an opaque slot only; rights/renewal requests must bind to an owned source authorization and receive independent review. No guardian claim is established by submitting this request.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
           "policy": "member_write"
         },
         "responses": {
-          "400": {
-            "$ref": "#/components/responses/400"
-          },
-          "401": {
-            "$ref": "#/components/responses/401"
-          },
-          "403": {
-            "$ref": "#/components/responses/403"
-          },
-          "404": {
-            "$ref": "#/components/responses/404"
-          },
-          "429": {
-            "$ref": "#/components/responses/429"
-          },
-          "503": {
-            "$ref": "#/components/responses/503"
-          },
-          "201": {
-            "description": "Success",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid",
-                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-                },
-                "description": "Opaque correlation UUID; safe to show support."
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string",
-                  "maxLength": 180
-                },
-                "description": "private,no-store unless endpoint explicitly public."
-              },
-              "RateLimit-Limit": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 1
-                }
-              },
-              "RateLimit-Remaining": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                }
-              },
-              "RateLimit-Reset": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "description": "Seconds until applicable window resets."
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GuardianAuthorization"
-                }
-              }
-            }
-          },
-          "409": {
-            "$ref": "#/components/responses/409"
-          },
           "410": {
             "$ref": "#/components/responses/410"
-          },
-          "412": {
-            "$ref": "#/components/responses/412"
-          },
-          "413": {
-            "$ref": "#/components/responses/413"
-          },
-          "422": {
-            "$ref": "#/components/responses/422"
           }
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/IdempotencyKey"
-          }
-        ],
+        "parameters": [],
         "x-feature": "guardian_authorization",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GuardianRequestInput"
-              }
-            }
-          }
-        },
         "deprecated": true
       }
     },
@@ -15730,96 +15475,16 @@
         "tags": [
           "Guardian"
         ],
-        "security": [
-          {
-            "sessionCookie": []
-          }
-        ],
-        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. ",
+        "security": [],
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not and with or without a session or CSRF token, in every territory receives 410 child_accounts_unavailable; the request body is not read; no guardian record, child account or receipt is created. Historical description: Verified current session required. ",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
           "policy": "member_read"
         },
         "responses": {
-          "400": {
-            "$ref": "#/components/responses/400"
-          },
-          "401": {
-            "$ref": "#/components/responses/401"
-          },
-          "403": {
-            "$ref": "#/components/responses/403"
-          },
-          "404": {
-            "$ref": "#/components/responses/404"
-          },
-          "429": {
-            "$ref": "#/components/responses/429"
-          },
-          "503": {
-            "$ref": "#/components/responses/503"
-          },
-          "200": {
-            "description": "Success",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid",
-                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-                },
-                "description": "Opaque correlation UUID; safe to show support."
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string",
-                  "maxLength": 180
-                },
-                "description": "private,no-store unless endpoint explicitly public."
-              },
-              "RateLimit-Limit": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 1
-                }
-              },
-              "RateLimit-Remaining": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                }
-              },
-              "RateLimit-Reset": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "description": "Seconds until applicable window resets."
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GuardianAuthorization"
-                }
-              }
-            }
-          },
-          "409": {
-            "$ref": "#/components/responses/409"
-          },
           "410": {
             "$ref": "#/components/responses/410"
-          },
-          "412": {
-            "$ref": "#/components/responses/412"
-          },
-          "413": {
-            "$ref": "#/components/responses/413"
-          },
-          "422": {
-            "$ref": "#/components/responses/422"
           }
         },
         "parameters": [
@@ -15844,97 +15509,16 @@
         "tags": [
           "Guardian"
         ],
-        "security": [
-          {
-            "sessionCookie": [],
-            "csrfToken": []
-          }
-        ],
-        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation. Clear outstanding claim capability; current authority is checked before rights processing. Existing signed URLs are bounded bearer grants, not instantly recallable.",
+        "security": [],
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not and with or without a session or CSRF token, in every territory receives 410 child_accounts_unavailable; the request body is not read; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation. Clear outstanding claim capability; current authority is checked before rights processing. Existing signed URLs are bounded bearer grants, not instantly recallable.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
           "policy": "member_write"
         },
         "responses": {
-          "400": {
-            "$ref": "#/components/responses/400"
-          },
-          "401": {
-            "$ref": "#/components/responses/401"
-          },
-          "403": {
-            "$ref": "#/components/responses/403"
-          },
-          "404": {
-            "$ref": "#/components/responses/404"
-          },
-          "429": {
-            "$ref": "#/components/responses/429"
-          },
-          "503": {
-            "$ref": "#/components/responses/503"
-          },
-          "200": {
-            "description": "Success",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid",
-                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-                },
-                "description": "Opaque correlation UUID; safe to show support."
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string",
-                  "maxLength": 180
-                },
-                "description": "private,no-store unless endpoint explicitly public."
-              },
-              "RateLimit-Limit": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 1
-                }
-              },
-              "RateLimit-Remaining": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                }
-              },
-              "RateLimit-Reset": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "description": "Seconds until applicable window resets."
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GuardianAuthorization"
-                }
-              }
-            }
-          },
-          "409": {
-            "$ref": "#/components/responses/409"
-          },
           "410": {
             "$ref": "#/components/responses/410"
-          },
-          "412": {
-            "$ref": "#/components/responses/412"
-          },
-          "413": {
-            "$ref": "#/components/responses/413"
-          },
-          "422": {
-            "$ref": "#/components/responses/422"
           }
         },
         "parameters": [
@@ -15946,22 +15530,9 @@
               "type": "string",
               "format": "uuid"
             }
-          },
-          {
-            "$ref": "#/components/parameters/IdempotencyKey"
           }
         ],
         "x-feature": "guardian_authorization",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GuardianVersionInput"
-              }
-            }
-          }
-        },
         "deprecated": true
       }
     },
@@ -15972,97 +15543,16 @@
         "tags": [
           "Guardian"
         ],
-        "security": [
-          {
-            "sessionCookie": [],
-            "csrfToken": []
-          }
-        ],
-        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Independent active staff with current MFA and accounts.review_guardian_authorization permission; exact method/purpose/notice/policy evidence digest is an audit binding, not verification by itself.",
+        "security": [],
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not and with or without a session or CSRF token, in every territory receives 410 child_accounts_unavailable; the request body is not read; no guardian record, child account or receipt is created. Historical description: Verified current session required. Independent active staff with current MFA and accounts.review_guardian_authorization permission; exact method/purpose/notice/policy evidence digest is an audit binding, not verification by itself.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
           "policy": "member_write"
         },
         "responses": {
-          "400": {
-            "$ref": "#/components/responses/400"
-          },
-          "401": {
-            "$ref": "#/components/responses/401"
-          },
-          "403": {
-            "$ref": "#/components/responses/403"
-          },
-          "404": {
-            "$ref": "#/components/responses/404"
-          },
-          "429": {
-            "$ref": "#/components/responses/429"
-          },
-          "503": {
-            "$ref": "#/components/responses/503"
-          },
-          "200": {
-            "description": "Success",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid",
-                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-                },
-                "description": "Opaque correlation UUID; safe to show support."
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string",
-                  "maxLength": 180
-                },
-                "description": "private,no-store unless endpoint explicitly public."
-              },
-              "RateLimit-Limit": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 1
-                }
-              },
-              "RateLimit-Remaining": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                }
-              },
-              "RateLimit-Reset": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "description": "Seconds until applicable window resets."
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GuardianAuthorization"
-                }
-              }
-            }
-          },
-          "409": {
-            "$ref": "#/components/responses/409"
-          },
           "410": {
             "$ref": "#/components/responses/410"
-          },
-          "412": {
-            "$ref": "#/components/responses/412"
-          },
-          "413": {
-            "$ref": "#/components/responses/413"
-          },
-          "422": {
-            "$ref": "#/components/responses/422"
           }
         },
         "parameters": [
@@ -16074,22 +15564,9 @@
               "type": "string",
               "format": "uuid"
             }
-          },
-          {
-            "$ref": "#/components/parameters/IdempotencyKey"
           }
         ],
         "x-feature": "guardian_authorization",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GuardianReviewInput"
-              }
-            }
-          }
-        },
         "deprecated": true
       }
     },
@@ -16100,97 +15577,16 @@
         "tags": [
           "Guardian"
         ],
-        "security": [
-          {
-            "sessionCookie": [],
-            "csrfToken": []
-          }
-        ],
-        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation and currently authorized account-processing grant. Raw capability only in this no-store response, never URL/receipt/log/storage. Maximum five minutes; rotation invalidates older capability.",
+        "security": [],
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not and with or without a session or CSRF token, in every territory receives 410 child_accounts_unavailable; the request body is not read; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation and currently authorized account-processing grant. Raw capability only in this no-store response, never URL/receipt/log/storage. Maximum five minutes; rotation invalidates older capability.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
           "policy": "member_write"
         },
         "responses": {
-          "400": {
-            "$ref": "#/components/responses/400"
-          },
-          "401": {
-            "$ref": "#/components/responses/401"
-          },
-          "403": {
-            "$ref": "#/components/responses/403"
-          },
-          "404": {
-            "$ref": "#/components/responses/404"
-          },
-          "429": {
-            "$ref": "#/components/responses/429"
-          },
-          "503": {
-            "$ref": "#/components/responses/503"
-          },
-          "200": {
-            "description": "Success",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid",
-                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-                },
-                "description": "Opaque correlation UUID; safe to show support."
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string",
-                  "maxLength": 180
-                },
-                "description": "private,no-store unless endpoint explicitly public."
-              },
-              "RateLimit-Limit": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 1
-                }
-              },
-              "RateLimit-Remaining": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                }
-              },
-              "RateLimit-Reset": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "description": "Seconds until applicable window resets."
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GuardianClaimCapability"
-                }
-              }
-            }
-          },
-          "409": {
-            "$ref": "#/components/responses/409"
-          },
           "410": {
             "$ref": "#/components/responses/410"
-          },
-          "412": {
-            "$ref": "#/components/responses/412"
-          },
-          "413": {
-            "$ref": "#/components/responses/413"
-          },
-          "422": {
-            "$ref": "#/components/responses/422"
           }
         },
         "parameters": [
@@ -16215,97 +15611,16 @@
         "tags": [
           "Guardian"
         ],
-        "security": [
-          {
-            "sessionCookie": [],
-            "csrfToken": []
-          }
-        ],
-        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation. Header capability is validated before application JSON parsing/persistence, not before transport receipt. Atomically consumes capability and creates a NEW account without impersonating the child or linking an existing email. Child details must not be entered until current capability is issued.",
+        "security": [],
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not and with or without a session or CSRF token, in every territory receives 410 child_accounts_unavailable; the request body is not read; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation. Header capability is validated before application JSON parsing/persistence, not before transport receipt. Atomically consumes capability and creates a NEW account without impersonating the child or linking an existing email. Child details must not be entered until current capability is issued.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
           "policy": "member_write"
         },
         "responses": {
-          "400": {
-            "$ref": "#/components/responses/400"
-          },
-          "401": {
-            "$ref": "#/components/responses/401"
-          },
-          "403": {
-            "$ref": "#/components/responses/403"
-          },
-          "404": {
-            "$ref": "#/components/responses/404"
-          },
-          "429": {
-            "$ref": "#/components/responses/429"
-          },
-          "503": {
-            "$ref": "#/components/responses/503"
-          },
-          "202": {
-            "description": "Success",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid",
-                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-                },
-                "description": "Opaque correlation UUID; safe to show support."
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string",
-                  "maxLength": 180
-                },
-                "description": "private,no-store unless endpoint explicitly public."
-              },
-              "RateLimit-Limit": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 1
-                }
-              },
-              "RateLimit-Remaining": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                }
-              },
-              "RateLimit-Reset": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "description": "Seconds until applicable window resets."
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GuardianClaimResult"
-                }
-              }
-            }
-          },
-          "409": {
-            "$ref": "#/components/responses/409"
-          },
           "410": {
             "$ref": "#/components/responses/410"
-          },
-          "412": {
-            "$ref": "#/components/responses/412"
-          },
-          "413": {
-            "$ref": "#/components/responses/413"
-          },
-          "422": {
-            "$ref": "#/components/responses/422"
           }
         },
         "parameters": [
@@ -16317,29 +15632,9 @@
               "type": "string",
               "format": "uuid"
             }
-          },
-          {
-            "name": "X-Guardian-Claim",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "minLength": 32,
-              "maxLength": 128
-            }
           }
         ],
         "x-feature": "guardian_authorization",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GuardianClaimInput"
-              }
-            }
-          }
-        },
         "deprecated": true
       }
     },
@@ -16350,97 +15645,16 @@
         "tags": [
           "Guardian"
         ],
-        "security": [
-          {
-            "sessionCookie": [],
-            "csrfToken": []
-          }
-        ],
-        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation. Exact independent privacy_access/privacy_delete authority and qualified export-section/delete scope required; not automatic full household access. Worker and delivery revalidate authority; existing holds/obligations remain.",
+        "security": [],
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not and with or without a session or CSRF token, in every territory receives 410 child_accounts_unavailable; the request body is not read; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation. Exact independent privacy_access/privacy_delete authority and qualified export-section/delete scope required; not automatic full household access. Worker and delivery revalidate authority; existing holds/obligations remain.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
           "policy": "member_write"
         },
         "responses": {
-          "400": {
-            "$ref": "#/components/responses/400"
-          },
-          "401": {
-            "$ref": "#/components/responses/401"
-          },
-          "403": {
-            "$ref": "#/components/responses/403"
-          },
-          "404": {
-            "$ref": "#/components/responses/404"
-          },
-          "429": {
-            "$ref": "#/components/responses/429"
-          },
-          "503": {
-            "$ref": "#/components/responses/503"
-          },
-          "202": {
-            "description": "Success",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid",
-                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-                },
-                "description": "Opaque correlation UUID; safe to show support."
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string",
-                  "maxLength": 180
-                },
-                "description": "private,no-store unless endpoint explicitly public."
-              },
-              "RateLimit-Limit": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 1
-                }
-              },
-              "RateLimit-Remaining": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                }
-              },
-              "RateLimit-Reset": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "description": "Seconds until applicable window resets."
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PrivacyRequest"
-                }
-              }
-            }
-          },
-          "409": {
-            "$ref": "#/components/responses/409"
-          },
           "410": {
             "$ref": "#/components/responses/410"
-          },
-          "412": {
-            "$ref": "#/components/responses/412"
-          },
-          "413": {
-            "$ref": "#/components/responses/413"
-          },
-          "422": {
-            "$ref": "#/components/responses/422"
           }
         },
         "parameters": [
@@ -16452,22 +15666,9 @@
               "type": "string",
               "format": "uuid"
             }
-          },
-          {
-            "$ref": "#/components/parameters/IdempotencyKey"
           }
         ],
         "x-feature": "guardian_authorization",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PrivacyRequestInput"
-              }
-            }
-          }
-        },
         "deprecated": true
       }
     },
@@ -16478,96 +15679,16 @@
         "tags": [
           "Guardian"
         ],
-        "security": [
-          {
-            "sessionCookie": []
-          }
-        ],
-        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. ",
+        "security": [],
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not and with or without a session or CSRF token, in every territory receives 410 child_accounts_unavailable; the request body is not read; no guardian record, child account or receipt is created. Historical description: Verified current session required. ",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
           "policy": "member_read"
         },
         "responses": {
-          "400": {
-            "$ref": "#/components/responses/400"
-          },
-          "401": {
-            "$ref": "#/components/responses/401"
-          },
-          "403": {
-            "$ref": "#/components/responses/403"
-          },
-          "404": {
-            "$ref": "#/components/responses/404"
-          },
-          "429": {
-            "$ref": "#/components/responses/429"
-          },
-          "503": {
-            "$ref": "#/components/responses/503"
-          },
-          "200": {
-            "description": "Success",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid",
-                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-                },
-                "description": "Opaque correlation UUID; safe to show support."
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string",
-                  "maxLength": 180
-                },
-                "description": "private,no-store unless endpoint explicitly public."
-              },
-              "RateLimit-Limit": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 1
-                }
-              },
-              "RateLimit-Remaining": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                }
-              },
-              "RateLimit-Reset": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "description": "Seconds until applicable window resets."
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PrivacyRequest"
-                }
-              }
-            }
-          },
-          "409": {
-            "$ref": "#/components/responses/409"
-          },
           "410": {
             "$ref": "#/components/responses/410"
-          },
-          "412": {
-            "$ref": "#/components/responses/412"
-          },
-          "413": {
-            "$ref": "#/components/responses/413"
-          },
-          "422": {
-            "$ref": "#/components/responses/422"
           }
         },
         "parameters": [
@@ -16601,97 +15722,16 @@
         "tags": [
           "Guardian"
         ],
-        "security": [
-          {
-            "sessionCookie": [],
-            "csrfToken": []
-          }
-        ],
-        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation; matching completed, unexpired scoped export and current authority. Signed URL <=120seconds and artifact expiry; no instant bearer-URL recall promise.",
+        "security": [],
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not and with or without a session or CSRF token, in every territory receives 410 child_accounts_unavailable; the request body is not read; no guardian record, child account or receipt is created. Historical description: Verified current session required. Fresh reconfirmation; matching completed, unexpired scoped export and current authority. Signed URL <=120seconds and artifact expiry; no instant bearer-URL recall promise.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
           "policy": "member_write"
         },
         "responses": {
-          "400": {
-            "$ref": "#/components/responses/400"
-          },
-          "401": {
-            "$ref": "#/components/responses/401"
-          },
-          "403": {
-            "$ref": "#/components/responses/403"
-          },
-          "404": {
-            "$ref": "#/components/responses/404"
-          },
-          "429": {
-            "$ref": "#/components/responses/429"
-          },
-          "503": {
-            "$ref": "#/components/responses/503"
-          },
-          "200": {
-            "description": "Success",
-            "headers": {
-              "X-Request-ID": {
-                "schema": {
-                  "type": "string",
-                  "format": "uuid",
-                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-                },
-                "description": "Opaque correlation UUID; safe to show support."
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string",
-                  "maxLength": 180
-                },
-                "description": "private,no-store unless endpoint explicitly public."
-              },
-              "RateLimit-Limit": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 1
-                }
-              },
-              "RateLimit-Remaining": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                }
-              },
-              "RateLimit-Reset": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "description": "Seconds until applicable window resets."
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PrivateFileGrant"
-                }
-              }
-            }
-          },
-          "409": {
-            "$ref": "#/components/responses/409"
-          },
           "410": {
             "$ref": "#/components/responses/410"
-          },
-          "412": {
-            "$ref": "#/components/responses/412"
-          },
-          "413": {
-            "$ref": "#/components/responses/413"
-          },
-          "422": {
-            "$ref": "#/components/responses/422"
           }
         },
         "parameters": [
@@ -16722,15 +15762,11 @@
       "get": {
         "operationId": "localGuardianPrivacyFile",
         "summary": "Local development scoped export adapter",
-        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not, in every territory receives 410 child_accounts_unavailable; no guardian record, child account or receipt is created. Historical description: LOCAL only. Current authority, fresh reconfirmation and unexpired delivery grant. Production rejects this adapter.",
+        "description": "Retired by owner instruction, 29 Nov 2026 (\"Do not collect any child's data anywhere.\"): every method and caller, signed in or not and with or without a session or CSRF token, in every territory receives 410 child_accounts_unavailable; the request body is not read; no guardian record, child account or receipt is created. Historical description: LOCAL only. Current authority, fresh reconfirmation and unexpired delivery grant. Production rejects this adapter.",
         "tags": [
           "Guardian"
         ],
-        "security": [
-          {
-            "sessionCookie": []
-          }
-        ],
+        "security": [],
         "x-phase": "P0",
         "x-feature": "guardian_authorization",
         "x-cache-policy": "private_no_store",
@@ -16755,22 +15791,6 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "Owned scoped JSON attachment",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          },
-          "403": {
-            "$ref": "#/components/responses/403"
-          },
-          "404": {
-            "$ref": "#/components/responses/404"
-          },
           "410": {
             "$ref": "#/components/responses/410"
           }
@@ -17248,7 +16268,7 @@
             "csrfToken": []
           }
         ],
-        "description": "India-only declaration route, not independently verified age. Current verified password, explicit password-purpose choice and adult declaration required. Revokes superseded guardian grants and sessions before requiring new sign-in. No new account or automatic private-data disclosure.",
+        "description": "\"I'm 18 now\" declaration route in every territory, not independently verified age. Current verified password, explicit password-purpose choice and adult declaration required. Revokes superseded guardian grants and sessions before requiring new sign-in. No new account or automatic private-data disclosure.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -23420,15 +22440,23 @@
                 "type": "null"
               }
             ]
+          },
+          "adult_confirmed": {
+            "type": "boolean",
+            "enum": [
+              true
+            ],
+            "description": "Self-declared: the sender is 18 or older. Without it the request is refused with 422 adult_declaration_required before the email address or message is processed or stored."
           }
         },
         "required": [
           "email",
           "locale",
           "category",
-          "message"
+          "message",
+          "adult_confirmed"
         ],
-        "description": "Optional order ID does not authorize disclosing an order; no attachment or card data accepted."
+        "description": "Optional order ID does not authorize disclosing an order; no attachment or card data accepted. The form is for adults 18 or older (owner instruction, 29 Nov 2026); a parent or legal guardian contacts us for a child."
       },
       "PrivacyRequestInput": {
         "type": "object",
