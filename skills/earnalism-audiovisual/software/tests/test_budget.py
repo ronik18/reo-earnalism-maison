@@ -269,7 +269,10 @@ class ModalSpendTests(unittest.TestCase):
         saved = json.loads(self.ledger.path.read_text())
         self.ledger._write(base)  # the fresh head still has a's pending row ...
         self.ledger.record_modal_spend("2026-11", "b", 1.5, 0.0, "pending", "t")  # ... and b's new row
-        self.ledger.record_modal_spend("2026-12", "a", 0.7, 0.0, "pending", "t")  # stray a row
+        stray = self.ledger._raw()   # a stray a row (written directly: a second pending row is refused)
+        self.ledger._put_row(stray, "2026-12", {"run_id": "a#9", "job_id": "a", "usd": 0.7, "seconds": 0.0,
+                                                "at": "t", "status": "pending"})
+        self.ledger._write(stray)
         self.ledger.replay_job("a", saved)
         self.assertEqual(self.ledger.modal_rows(job_id="a"), [])
         self.assertEqual([(r["job_id"], r["usd"]) for r in self.ledger.modal_rows()], [("b", 1.5)])

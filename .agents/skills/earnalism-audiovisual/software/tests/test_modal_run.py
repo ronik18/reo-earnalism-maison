@@ -51,10 +51,11 @@ class FakeModal:
         self.lead = ""  # listdir paths: "" (relative to the volume root) or "/" (absolute)
         self.events = []
         self.secret_dicts = []
+        self.tokens = []  # the run token each remote call carried (the restart marker's id)
 
-    @staticmethod
-    def default(vroot, cells, job_id, archive):
-        return modal_run.execute_remote(cells, job_id, archive, volume_mount=str(vroot))
+    def default(self, vroot, cells, job_id, archive):
+        return modal_run.execute_remote(cells, job_id, archive, volume_mount=str(vroot),
+                                        run_token=self.tokens[-1] if self.tokens else None)
 
     def module(self):
         fm = self
@@ -93,7 +94,10 @@ class FakeModal:
             def function(self, **kw):
                 fm.function_kwargs = kw
                 def deco(fn):
-                    return types.SimpleNamespace(remote=lambda c, j, a: fm.behavior(fm.vroot, c, j, a))
+                    def remote(c, j, a, token=None):
+                        fm.tokens.append(token)
+                        return fm.behavior(fm.vroot, c, j, a)
+                    return types.SimpleNamespace(remote=remote)
                 return deco
             @contextlib.contextmanager
             def run(self):

@@ -14,8 +14,10 @@ route) on the GPU their build manifest prefers: an A100 (A100-40GB, or A100-80GB
 fallback where the build has one, else an L4 (`gpu_choice`), with 4 CPU cores and 48 GiB of memory. Their time
 limit is the longer of the notebook's own hard stops (preferred and L4) + 900 s (`watchdog_seconds`); a job past
 the 3-hour `FUNCTION_TIMEOUT_S` is refused (split it or run it on Colab), and a notebook whose hard stops differ from
-its build manifest is refused. That limit plus image build and queue fits inside the workflow's 300-minute job
-timeout. Their dollar worst case is the HTTPS route's formula, (time limit + start overhead) x (the dearer GPU + 4
+its build manifest is refused. That limit plus image build and queue normally fits inside the workflow's 300-minute
+job timeout; the A100 queue and the first build of the larger image are not bounded, and if the job times out first
+the request stays `running` with `modal_contacted_at` (no abandon), its pending row at the worst case, until it is
+settled from the bill. Their dollar worst case is the HTTPS route's formula, (time limit + start overhead) x (the dearer GPU + 4
 cores + 48 GiB) x 1.25 from `modal_usd_per_hour` of rates.json (`usd_forecast`); a finished run is estimated the same
 way at the dearer GPU (`usd_estimate`) until `modal-settle` records the bill. `reel_clips` keep the Wan batch route
 and `sfx` is a CPU Colab job.
@@ -26,7 +28,8 @@ The session cannot reach Modal (its proxy carries no gRPC), so a run is a reques
 
 1. **Request** (session): `eav modal-request <job_id> --root R --colab-units <CU, 0 if none>` runs every check below,
    moves the job to Modal (its Colab CU stay on the CU caps, the rest of its CU reservation is released) and appends a
-   `pending` row at the worst case, (DEADLINE_SECONDS + 900) x the GPU's per-second rate x 1.25, all under the ledger
+   `pending` row at the worst case (narration, stills, music: (DEADLINE_SECONDS + 900) x the GPU's per-second rate x
+   1.25; film_clips, retouch, edit: `usd_forecast` of the build manifest), all under the ledger
    lock; then it writes `production/audiovisual/modal-requests/<job_id>.json`. Root commits it with the ledger and
    pushes the integration branch.
 2. **Workflow**: lists only `requested` requests; per request, one at a time: check, mark `running` (with
@@ -48,7 +51,8 @@ The session cannot reach Modal (its proxy carries no gRPC), so a run is a reques
 | **Run-time re-check**: the request's own row excluded, the current month, the next month too when the run may spill into it; a cap passed, missing caps or an unreadable bills file refuse the request before Modal is contacted | `cli._requested_run`, `_check_spill` |
 | **Ledger lock** around every reserve, settle and mark: reserve, settle, move to Modal and its undo, every row write (record, finish, move, release, bill, replay), the bills file, and the request's whole check-and-reserve | `budget._locked`, `Ledger.locked`; `cli._reserve_modal`, `_requested_run` |
 | **Run once**: a `done` request is fetched and imported, never run again; a `requested` or `running` request is never requested again; the workflow lists only `requested`, marks `running` before the probe, runs one workflow at a time across all branches (`concurrency: modal-jobs`), one request at a time (`max-parallel: 1`), and only on the integration branch (`if: github.ref == ...`); the notebook folder's `COMPLETE` manifest stops a re-run on the volume | `cli._modal_job`, `cmd_modal_request`, `modal_requests.check`, `modal-jobs.yml`, `modal_run.run_cells` |
-| **A lost status never resubmits blindly**: `modal-request --abandon` refuses a request with `modal_contacted_at`, and any request marked running less than `ABANDON_AFTER_S` (the job's 300-minute timeout + 30 minutes) ago; an abandoned request's `pending` row is kept at its worst case until the owner settles it from the bill (`modal-settle --run`, 0 if nothing was billed) | `cli._abandon_request`, `modal_requests.ABANDON_AFTER_S` |
+| **A lost status never resubmits blindly**: `modal-request --abandon` refuses a request with `modal_contacted_at`, and any request marked running less than `ABANDON_AFTER_S` (the job's 300-minute timeout + 30 minutes) ago; an abandoned request's `pending` row is kept at its worst case, and no new request of the job is accepted (no second pending row is ever written for a job) until the owner settles that row from the bill (`modal-settle --run`, 0 if nothing was billed) | `cli._abandon_request`, `modal_requests.ABANDON_AFTER_S`, `budget.Ledger.record_modal_spend` |
+| **A Modal restart never runs a job twice**: before the first cell the run writes a marker holding its run token (`RUN_MARKER_DIR/<job_id>.json` on the job volume, committed at once; beside the job folder, so the manifest and import never see it); Modal starting the same input again finds it, runs no cell, and the run ends `restarted` (its request `failed`). Its estimate is recorded unclipped (above the worst case if the wall clock says so), so the caps never undercount it. Every function sets `retries=0` | `modal_run.execute_remote`, `run_modal`, `budget.finish_modal_spend` |
 | **Re-run guard**: a job id settled on the ledger, or imported or collected in that title's record.json, is refused before anything is written, naming the next fix id | `cli._modal_job` → `_refuse_done` / `_already_done` |
 | **One runner at a time**: a job staged or uploaded for the Colab exchange is never requested on Modal, and `exchange-stage` refuses a job with a request file, a move to Modal or a Modal run; `supersede` refuses a job with an open request | `cli._modal_job`, `cmd_exchange_stage`, `_end_job` |
 | **Built bundle unchanged**: `inputs.zip` (and, for film_clips/retouch/edit, the notebook) must match the build manifest | `cli._modal_job`, `modal_run.plan` |
@@ -66,8 +70,9 @@ it alone could do (`film_clips`, `retouch` and `edit` on an A100 with an L4 fall
 forecasts, its time limits) now lives in `modal_run.py` (`BUILD_GPU_KINDS`, `gpu_choice`, `gpu_list`,
 `watchdog_seconds`, `usd_rates`, `usd_forecast`, `usd_estimate`, `FUNCTION_TIMEOUT_S`, `SETUP_S`, `CPU_CORES`,
 `MEMORY_GIB`, `GPU_IMAGE_PACKAGES`, moved unchanged); its guards are in the table above. Deleted: `eav/modal_app.py`
-(the web endpoint, its bearer check and the Modal Dict run-once claims, replaced by the request status, the workflow's
-concurrency and the notebook's COMPLETE guard), `eav/modal_route.py` (its HTTP client), `job --via modal` (a job is
+(the web endpoint, its bearer check and the Modal Dict run-once claims: the claim per job id is replaced by the request
+status, the workflow's concurrency and the notebook's COMPLETE guard; the claim per run, which recorded a restarted
+container as `restarted` and never ran it twice, by the run marker and `retries=0` above), `eav/modal_route.py` (its HTTP client), `job --via modal` (a job is
 built for Colab and moved to Modal by `modal-request`), `modal-https-run`, `modal-status` (the request file and `eav
 status` show the state), `close --usd` (a Modal run settles from its rows) and `.github/workflows/modal-deploy.yml`.
 A ledger entry an HTTPS submit could have left (`"modal"` on the entry) is still read, counted in both caps and
@@ -89,6 +94,24 @@ closed at its recorded forecast. `modal-reconcile` stays: it records the owner's
 - **New request field `running_at`**: the mark-running step writes the UTC time with `status: running`; `--abandon`
   waits on it (older requests fall back to `requested_at`). Ledger rows also gain `settled_at`, which the bill rule
   reads (a row without it always counts).
+- **A job with an unsettled pending row cannot be requested** (an abandoned request, or a local run that died): the
+  request is refused, naming `modal-settle <job_id> --usd <billed, 0 if none> --run <run_id>`.
+- **New run status `restarted`** (ledger rows and `request.run.status`; the request itself ends `failed`), and the
+  run marker `.eav-runs/<job_id>.json` on the `earnalism-eav-jobs` volume.
+- **Narration, stills and music jobs staged or uploaded for the Colab exchange** are no longer requestable on Modal
+  (the ported one-runner guard), a change from main for those kinds.
 - **New request kinds**: `film_clips`, `retouch` and `edit` requests carry `"gpu"` as the Modal function name
   (`A100-40GB+L4`, `A100-80GB`, `L4`, ...) and the larger worst case; `modal-run --request` passes the job's build
   manifest and rates.json to `modal_run.run_modal`.
+
+## Known limits
+
+- `usd_estimate` prices a film_clips, retouch or edit run at the dearer GPU of its list (the client cannot see which
+  one Modal gave): a run that landed on the L4 reads high until `modal-settle` records the bill.
+- A Colab-built `film_clips` job that already has `resume_reserved` sessions can still be requested on Modal; its
+  original notebook then runs in a fresh volume folder with no `done.json` and re-renders the clips Colab finished,
+  and the resume reservation stays open. Finish such a job on Colab (`job film_clips --resume`) instead.
+- `--rates` on `modal-request` or a local `modal-run` can name another rates.json; the workflow's run-time re-check
+  always uses the checkout's `production/audiovisual/rates.json`, so requests stay inside the owner's caps, but a
+  local `modal-run --rates` where Modal is reachable does not. The month figure is per ledger: it is shared by every
+  title that pins `production/audiovisual/allowance-ledger.json`.

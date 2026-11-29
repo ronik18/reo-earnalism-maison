@@ -735,7 +735,12 @@ class ModalRequestTests(unittest.TestCase):
         self.assertEqual(self.rows(), pending)            # still pending, still counted
         self.assertEqual(self.entry()["runner"], "modal")  # the job stays moved to Modal
         code, out = self.request()
-        self.assertEqual(code, 0, out)  # a new request may follow, with a fresh run_id
+        self.assertEqual(code, 2, out)  # fix round 3, I2: not while the abandoned row is unsettled
+        self.assertIn("modal-settle", out)
+        self.assertEqual(run("modal-settle", self.job_id, "--root", self.root, "--usd", 0,
+                             "--run", f"{self.job_id}#1")[0], 0)
+        code, out = self.request()
+        self.assertEqual(code, 0, out)  # then a new request may follow, with a fresh run_id
         self.assertEqual(self.req()["pending_run_id"], f"{self.job_id}#2")
 
     # ------------------------------------------------------------ F1: per-run R2 prefix (B5 M4, M1)

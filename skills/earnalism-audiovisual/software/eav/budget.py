@@ -50,7 +50,8 @@ MONTH_CAP = 100.0
 MODAL_APPROVED_CEILING_USD = 100.0   # what the owner approved; the configured cap may only be lower
 ROUTE_MODAL = "modal"
 USD_PER_CU = 0.10  # information only (cu_equivalent); Modal spend never counts against CU caps
-MODAL_STATUSES = ("ok", "failed", "hard_stopped", "pending", "settled")
+# "restarted": Modal started the run's container again and the run marker stopped it (modal_run.RUN_MARKER)
+MODAL_STATUSES = ("ok", "failed", "hard_stopped", "restarted", "pending", "settled")
 # An archived, superseded record kept on the ledger under its original id plus this suffix (owner decision of
 # 29 Nov 2026 on the bicharak film-01 Colab line): its spend is counted; it is never a job again.
 ARCHIVED_SEP = "~archived-"
@@ -655,6 +656,13 @@ class Ledger:
         _check_units(seconds)
         everything = self._raw()
         rows = [r for rec in everything if "modal_spend" in rec for r in rec["rows"]]
+        open_rows = [r["run_id"] for r in rows if r.get("job_id") == job_id and r.get("status") == "pending"]
+        if status == "pending" and open_rows:   # fix round 3, I2: never resubmit over an unsettled run
+            raise ValueError(
+                f"job {job_id!r} still has the pending Modal row {', '.join(open_rows)} (an abandoned request or an "
+                "interrupted run that may have reached Modal); nothing was requested. Check the Modal dashboard and "
+                f"record what it billed first: eav modal-settle {job_id} --root <title root> --usd <billed, 0 if none> "
+                f"--run {open_rows[0]}")
         entry = next((e for e in everything if "modal_spend" not in e and e.get("job_id") == job_id),
                      None)
         issued = max([self.run_number(r.get("run_id")) for r in rows if r.get("job_id") == job_id]
@@ -697,7 +705,8 @@ class Ledger:
                 if row.get("run_id") == run_id:
                     worst = row["usd"] if row.get("status") == "pending" else None
                     recorded = usd
-                    if worst is not None and usd > worst:
+                    # a restarted run (I1) may have run past its timeout once already: never clipped
+                    if worst is not None and usd > worst and status != "restarted":
                         recorded = worst
                         row["wall_estimate_usd"] = usd
                     row.update(usd=recorded, seconds=seconds, status=status, settled_at=_utcnow())

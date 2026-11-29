@@ -20,6 +20,7 @@ import tempfile
 import threading
 import time
 import types
+import uuid
 from pathlib import Path, PurePosixPath
 
 # One Modal GPU per job kind: narration and music fit an L4 (24 GB, ~22 GB usable); stills need an
@@ -278,6 +279,14 @@ class _Shim:
                 sys.modules[name] = old
 
 
+# Fix round 3, I1 (ported from the deleted HTTPS route's in-container run claim): before the first cell the run
+# writes a marker, holding its run token (the request's pending_run_id, else a fresh token per run_modal call), on the
+# job volume and commits it. Modal starting the same input again (a container restart) finds its own token and runs
+# no cell: the run is recorded "restarted", never run twice. The marker sits beside the job folder, at
+# RUN_MARKER_DIR/<job_id>.json, never inside it: the notebook's manifest lists every file of its folder, and the
+# importer refuses an unlisted one.
+RUN_MARKER_DIR = ".eav-runs"
+
 INTERRUPT_WAIT_S = 5.0  # how long the executor waits for a stop's interrupt to reach it
 
 
@@ -419,19 +428,36 @@ def plan(notebook, inputs_zip, build=None, rates=None) -> dict:
 
 
 def execute_remote(cells: list, job_id: str, archive: bytes, volume_mount: str = VOLUME_MOUNT,
-                   commit=None) -> dict:
+                   commit=None, run_token=None) -> dict:
     """Runs inside the Modal container: write inputs.zip into the volume folder, run the cells.
     commit (the volume's commit, looked up inside the container) runs at the hard stop, before the
-    main thread is interrupted, and again at the end, whatever happened."""
+    main thread is interrupted, and again at the end, whatever happened. With run_token, the run
+    marker (RUN_MARKER_DIR/<job_id>.json) is written and committed before the first cell; a marker that already holds
+    this token means Modal restarted this run: nothing runs and {"restarted": True} comes back."""
     folder = Path(volume_mount) / job_id
     folder.mkdir(parents=True, exist_ok=True)
+    if run_token is not None:
+        marker = Path(volume_mount) / RUN_MARKER_DIR / f"{job_id}.json"
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            seen = json.loads(marker.read_text(encoding="utf-8")).get("run")
+        except (OSError, ValueError, AttributeError):
+            seen = None
+        if seen == run_token:
+            return {"hard_stopped": False, "restarted": True}
+        marker.write_text(json.dumps({"run": run_token, "started_at": time.time()}) + "\n", encoding="utf-8")
+        if commit is not None:
+            commit()
     (folder / "inputs.zip").write_bytes(archive)
     try:
         g = run_cells(cells, folder, on_stop=commit)
     finally:
         if commit is not None:
             commit()
-    return {"hard_stopped": g["HARD_STOPPED"]}
+    out = {"hard_stopped": g["HARD_STOPPED"]}
+    if run_token is not None:
+        out["restarted"] = False
+    return out
 
 
 def _commit_volume():
@@ -477,7 +503,7 @@ def _download(volume, job_id, dest: Path) -> None:
 
 
 def run_modal(notebook, inputs_zip, download_dir, on_contact=None,
-              expected_sha256=None, build=None, rates=None) -> dict:
+              expected_sha256=None, build=None, rates=None, run_id=None) -> dict:
     """Run the notebook on a Modal GPU, then download the job folder to download_dir/<job_id>/.
 
     Returns {"seconds": wall seconds measured locally around the remote call (cold start
@@ -496,7 +522,10 @@ def run_modal(notebook, inputs_zip, download_dir, on_contact=None,
     The download replaces download_dir/<job_id>/ with exactly what the volume holds.
     A BUILD_GPU_KINDS job (build and rates given) asks for plan()'s GPU list (A100 first, its L4 fallback), its time
     limit, CPU_CORES cores and MEMORY_GIB of memory on an image with GPU_IMAGE_PACKAGES; its estimate is
-    usd_estimate(seconds, those GPUs, rates)."""
+    usd_estimate(seconds, those GPUs, rates).
+    run_id (the request's pending_run_id) is the run marker's token; without it each call gets a fresh one. A run
+    Modal restarted runs no cell and returns status "restarted" (retries=0 is set explicitly, so a failed input is
+    never retried either)."""
     p = plan(notebook, inputs_zip, build, rates)
     cells, config, archive = _prepare(notebook, inputs_zip, expected_sha256)
     job_id = config["JOB_ID"]
@@ -518,13 +547,14 @@ def run_modal(notebook, inputs_zip, download_dir, on_contact=None,
              .add_local_python_source("eav"))
     volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
     sized = {"cpu": CPU_CORES, "memory": MEMORY_GIB * 1024} if built else {}
+    run_token = run_id or uuid.uuid4().hex
 
     @app.function(image=image, gpu=gpu, volumes={VOLUME_MOUNT: volume},
                   timeout=p["timeout_seconds"], serialized=True,
-                  secrets=secrets, **sized)
-    def remote(cells_, job_id_, archive_):
+                  secrets=secrets, retries=0, **sized)
+    def remote(cells_, job_id_, archive_, token_):
         from eav.modal_run import _commit_volume, execute_remote
-        return execute_remote(cells_, job_id_, archive_, commit=_commit_volume)
+        return execute_remote(cells_, job_id_, archive_, commit=_commit_volume, run_token=token_)
 
     if on_contact is not None:
         on_contact()
@@ -532,12 +562,15 @@ def run_modal(notebook, inputs_zip, download_dir, on_contact=None,
     started = time.monotonic()
     try:
         with app.run():
-            outcome = remote.remote(cells, job_id, archive) or {}
+            outcome = remote.remote(cells, job_id, archive, run_token) or {}
     except Exception as e:  # remote failure or timeout: the seconds were still billed
         status, error = "failed", f"{type(e).__name__}: {e}"
     seconds = time.monotonic() - started
     if status == "ok" and outcome.get("hard_stopped"):
         status = "hard_stopped"
+    if status == "ok" and outcome.get("restarted"):
+        status, error = "restarted", ("Modal restarted the run's container after it started; the run marker stopped "
+                                      "it, so it was never run twice (the first attempt's files stay on the volume)")
     dest = Path(download_dir) / job_id
     try:
         _download(volume, job_id, dest)

@@ -322,8 +322,8 @@ every open forecast (a `pending` row at its worst case, whatever the bill covers
 plus every open forecast. A bills file that cannot be read refuses every request and run. Every reserve, settle and
 row write takes the ledger lock.
 The CU caps (the 100 CU month cap and the title cap) count only Colab work on this route. The ledger keeps one append-only `modal_spend` record per month with rows
-`{run_id, job_id, usd, seconds, at, status}` (status `pending`, `ok`, `failed`, `hard_stopped` or
-`settled`; a row reconciled from the bill also has `billed: true` and `estimated_usd`); older
+`{run_id, job_id, usd, seconds, at, status}` (status `pending`, `ok`, `failed`, `hard_stopped`, `restarted` (Modal
+restarted the container and the run marker stopped it: never run twice; recorded unclipped) or `settled`; a row reconciled from the bill also has `billed: true` and `estimated_usd`); older
 ledgers without it load as empty. A `run_id` is `<job_id>#<n>` and is never reused: n is one more
 than the highest n ever issued for the job, including rows released since (the job's ledger entry
 keeps `modal_runs_issued`).
@@ -491,8 +491,9 @@ lists a `running` request again, and `eav modal-request <job_id> --root <dir> --
 the lost run is over). Because a runner lost after it reached Modal could not push
 `modal_contacted_at`, the abandoned request's pending row is never released: it keeps counting at
 its worst case until `modal-settle <job_id> --usd <billed, 0 if the Modal dashboard (app
-`earnalism-eav`) shows no run> --run <its run_id>` settles it, and the job stays moved to Modal. A
-new request of the job may follow (a new run id). A request refused by the workflow before Modal
+`earnalism-eav`) shows no run> --run <its run_id>` settles it, and the job stays moved to Modal. Until
+then no new request of the job is accepted (the ledger never writes a second pending row for a job);
+after it, a new request may follow (a new run id). A request refused by the workflow before Modal
 was contacted releases its row; if that run shows up billed after all, `modal-settle <job_id>
 --usd <billed> --run <its run_id>` writes the released row again, billed, into the month it
 counted in when released (else its request's `requested_at` month), never the month of the

@@ -53,6 +53,7 @@ class SharedCapTests(unittest.TestCase):
         self.ledger.reserve("t", "2026-11", 1, "a")
         self.ledger.reserve("t", "2026-11", 1, "b")
         self.ledger.reserve("u", "2026-11", 1, "c")
+        self.ledger.reserve("u", "2026-11", 1, "d")
         before = self.ledger.record_modal_spend("2026-11", "a", 2.0, 0.0, "pending", "x")
         self.ledger.finish_modal_spend(before, 1.5, 10.0, "ok")          # settled before the bill
         legacy = self.ledger.record_modal_spend("2026-11", "c", 0.7, 0.0, "pending", "x")
@@ -66,13 +67,13 @@ class SharedCapTests(unittest.TestCase):
         self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 2.2)   # no bill: every estimate
         self.ledger.record_modal_bill("2026-11", 10.0, "owner")
         open_ = self.ledger.record_modal_spend("2026-11", "b", 3.0, 0.0, "pending", "y")   # open: forecast
-        after = self.ledger.record_modal_spend("2026-11", "b", 1.0, 0.0, "pending", "z")
+        after = self.ledger.record_modal_spend("2026-11", "d", 1.0, 0.0, "pending", "z")
         self.ledger.finish_modal_spend(after, 0.4, 10.0, "failed")       # settled after the bill
         # 10 bill + 3 open + 0.4 settled after + 0.7 with no settled time (counted: conservative)
         self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 14.1)
         self.assertAlmostEqual(self.ledger.modal_spent("2026-11", exclude_run_id=open_), 11.1)
         self.assertEqual(self.ledger.modal_spent("2026-12"), 0.0)
-        self.ledger.bill_modal_run("b", 0.5, run_id=after)               # the actual replaces the estimate
+        self.ledger.bill_modal_run("d", 0.5, run_id=after)               # the actual replaces the estimate
         self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 14.2)
         with self.assertRaises(budget.BudgetExceeded) as cm:            # 14.2 + 15.9 > 30
             self.ledger.check_modal_month("2026-11", 15.9, cap=CAPS["month"])
@@ -320,9 +321,18 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertEqual(self.rows(), worst)               # still pending at its worst case
         self.assertIn("modal-settle", out)
         self.assertTrue(self.ledger.is_modal_job(self.job_id))
-        self.assertEqual(self.request()[0], 0)             # a new request, a new run id; both count
+        before = self.ledger_bytes()
+        code, out = self.request()                         # no new request while that row is unsettled
+        self.assertEqual(code, 2, out)
+        self.assertIn(f"{self.job_id}#1", out)
+        self.assertIn("modal-settle", out)
+        self.assertEqual(self.ledger_bytes(), before)
+        self.assertEqual(self.req()["status"], "refused")  # the abandoned request file is untouched
+        code, out = run("modal-settle", self.job_id, "--root", self.root, "--usd", 0, "--run", f"{self.job_id}#1")
+        self.assertEqual(code, 0, out)                     # the owner found no run of it on the dashboard
+        self.assertEqual(self.request()[0], 0)             # then a new request, a new run id
         self.assertEqual(self.req()["pending_run_id"], f"{self.job_id}#2")
-        self.assertAlmostEqual(self.ledger.modal_spent(self.MONTH), 2 * worst[0][1])
+        self.assertAlmostEqual(self.ledger.modal_spent(self.MONTH), worst[0][1])
 
     def test_the_workflow_runs_one_request_at_a_time_from_one_branch(self):
         text = WORKFLOW.read_text(encoding="utf-8")
