@@ -333,13 +333,9 @@ def _contact_network_limit(request):
     """The contract's IP-scoped contact policy (3 per hour), keyed on the attested
     client network: an IPv4 address, or an IPv6 /64 so rotating addresses inside
     one allocation shares one budget (security finding F3)."""
-    import ipaddress
     from core.rate_limits import _client_ip
-    ip=_client_ip(request)
-    if ip is None:raise DomainError('client_context_unavailable','A validated client network identity is required. Please retry.',503)
-    address=ipaddress.ip_address(ip)
-    if address.version==6 and address.ipv4_mapped:address=address.ipv4_mapped
-    network=str(address) if address.version==4 else str(ipaddress.ip_network(f'{address}/64',strict=False))
+    network=_client_ip(request)  # already the IPv4 address or IPv6 /64 (core.rate_limits.client_network)
+    if network is None:raise DomainError('client_context_unavailable','A validated client network identity is required. Please retry.',503)
     services.check_rate('contact_network',network,3,3600)
 
 
