@@ -11175,6 +11175,60 @@
       },
       "path": "jobs/narration-23e7ceb3-u2/narration.ipynb",
       "sha256": "4451b480af0bc699e49bf79b670a51526de2c90d6c9461b63a96a0dc457920f2"
+    },
+    {
+      "bytes": 629804,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "341f3b60555e64de7a6c655101e0f5eb8f322f0d185b9129aa7f974ee2ffc54f",
+        "job_id": "narration-23e7ceb3-u1",
+        "job_kind": "narration",
+        "model": {
+          "attention": "default",
+          "batch": 8,
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-23e7ceb3-u1/f01s001-004.wav",
+      "sha256": "90624f8bcc14e6e82702691d3849781511faf66b536312a7b4eb84173b3c5930"
+    },
+    {
+      "bytes": 1057836,
+      "kind": "narration",
+      "meta": {
+        "input_zip_sha256": "341f3b60555e64de7a6c655101e0f5eb8f322f0d185b9129aa7f974ee2ffc54f",
+        "job_id": "narration-23e7ceb3-u1",
+        "job_kind": "narration",
+        "model": {
+          "attention": "default",
+          "batch": 8,
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.46.1"
+        }
+      },
+      "path": "narration/narration-23e7ceb3-u1/f01s025-003.wav",
+      "sha256": "d594ba650d1dec732f0f2ce163c30edd59a880bacab4e794b66d71158d23461d"
     }
   ],
   "created_at": "2026-11-26T03:54:09.127311+00:00",
@@ -11899,6 +11953,96 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-11-29T04:37:31.339761+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "narration/narration-23e7ceb3-u1/f01s001-004.wav",
+          "narration/narration-23e7ceb3-u1/f01s025-003.wav"
+        ],
+        "input_zip_sha256": "341f3b60555e64de7a6c655101e0f5eb8f322f0d185b9129aa7f974ee2ffc54f",
+        "job_id": "narration-23e7ceb3-u1",
+        "kind": "narration",
+        "model": {
+          "attention": "default",
+          "batch": 8,
+          "generation": {
+            "do_sample": true,
+            "temperature": 0.91
+          },
+          "repo": "ai4bharat/indic-parler-tts",
+          "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+        },
+        "packages": {
+          "parler_tts": "0.2.2 @ d108732cd57788ec86bc857d99a6cabd66663d68",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.46.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-11-29T04:37:31.358577+00:00",
+      "detail": {
+        "job_id": "narration-23e7ceb3-u1",
+        "original_path": "narration/narration-23e7ceb3/f01s001-004.wav",
+        "original_sha256": "931879c19632bb1b27db454732278a36a33f1889e8ffe10ae1a291649a9c6f43",
+        "path": "narration/narration-23e7ceb3-u1/f01s001-004.wav",
+        "previous_path": "narration/narration-23e7ceb3/f01s001-004.wav",
+        "seconds": 7.14,
+        "sha256": "90624f8bcc14e6e82702691d3849781511faf66b536312a7b4eb84173b3c5930",
+        "source_job_id": "narration-23e7ceb3",
+        "unit_key": "f01s001-004"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-11-29T04:37:31.373222+00:00",
+      "detail": {
+        "job_id": "narration-23e7ceb3-u1",
+        "original_path": "narration/narration-23e7ceb3/f01s025-003.wav",
+        "original_sha256": "33785d475771cc7a0724da78bf8293b79f0b99ff66eaf34feb68332ac5c354b9",
+        "path": "narration/narration-23e7ceb3-u1/f01s025-003.wav",
+        "previous_path": "narration/narration-23e7ceb3/f01s025-003.wav",
+        "seconds": 11.993,
+        "sha256": "d594ba650d1dec732f0f2ce163c30edd59a880bacab4e794b66d71158d23461d",
+        "source_job_id": "narration-23e7ceb3",
+        "unit_key": "f01s025-003"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-11-29T04:37:49.615775+00:00",
+      "detail": {
+        "categories": {
+          "abrupt_end": 10.0,
+          "clipping": 10.0,
+          "dropout": 15.0,
+          "edges": 5.0,
+          "level": 11.3,
+          "pacing": 4.0,
+          "truncation": 30.0
+        },
+        "expressive": true,
+        "job_id": "narration-23e7ceb3",
+        "json_sha256": "e8462eeeb9c432138c34b06cc4c30b85fddca0eae5d1dfcf776d3c56b4cfb8d6",
+        "lines": 205,
+        "listen_lines": 2,
+        "passed": true,
+        "path": "quality/narration-23e7ceb3.json",
+        "quality_min": 80.0,
+        "redo_lines": 6,
+        "score": 85.3,
+        "takes_set_sha256": "a6360260f2f39f82efc47913102c553ba12061e2475ab441bd7cec1a8da224c2"
+      },
+      "result": "scored",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",
