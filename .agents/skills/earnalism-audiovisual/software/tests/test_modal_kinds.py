@@ -165,7 +165,7 @@ class _KindFlow:
         seen = {}
 
         def runner(notebook, inputs_zip, download_dir, on_contact=None, expected_sha256=None, build=None,
-                   rates=None):
+                   rates=None, run_id=None):
             seen.update(build=build, rates=rates)
             on_contact()
             folder = Path(download_dir) / job_id

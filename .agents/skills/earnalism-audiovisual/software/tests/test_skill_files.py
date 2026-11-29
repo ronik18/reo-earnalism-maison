@@ -31,6 +31,23 @@ def _files(root: Path) -> dict:
             if p.is_file() and "__pycache__" not in p.parts}
 
 
+class DeletedModalCommandDocsTests(unittest.TestCase):
+    """The HTTPS Modal route was deleted (review M1): SKILL.md names none of its commands or options."""
+
+    def test_skill_md_names_no_deleted_modal_command(self):
+        text = (CANONICAL / "SKILL.md").read_text(encoding="utf-8")
+        for gone in ("modal-https-run", "modal-status", "job --via", "--via modal"):
+            self.assertNotIn(gone, text)
+        for line in text.splitlines():
+            if "`close`" in line:
+                self.assertNotIn("--usd` for", line)   # close has no --usd; modal-settle does
+
+    def test_close_really_has_no_usd_option(self):
+        from eav import cli
+        with self.assertRaises(SystemExit):
+            cli._parser().parse_args(["close", "j", "--root", "r", "--reason", "x", "--usd", "1"])
+
+
 class ModalCapDocsTests(unittest.TestCase):
     def test_docs_name_the_configured_cap(self):
         for rel in ("SKILL.md", "references/modal-route.md", "references/new-title-runbook.md"):

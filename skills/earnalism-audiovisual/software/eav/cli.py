@@ -4463,7 +4463,7 @@ def cmd_modal_run(args):
         extra = ({"build": _json(job["manifest"]), "rates": _modal_rates(args, ledger)}
                  if job["kind"] in modal_run.BUILD_GPU_KINDS else {})
         result = modal_run.run_modal(job["notebook"], job["inputs_zip"], download, on_contact=contact,
-                                     expected_sha256=job["built_sha256"], **extra)
+                                     expected_sha256=job["built_sha256"], run_id=run_id, **extra)
     except BaseException as e:
         if not contacted:  # failed before Modal was contacted: nothing was spent
             _not_started(args, rec, ledger, run_id, req_path, f"{type(e).__name__}: {e}")
@@ -4499,8 +4499,8 @@ def cmd_modal_run(args):
                       "usd": round(result["usd"], 4), "dry_run": False, "status": status,
                       "hard_stopped": status == "hard_stopped", "error": result["error"],
                       "folder": str(folder), "next": nxt}, sort_keys=True))
-    if status == "failed":
-        raise Stop(f"remote run failed: {result['error']}", nxt)
+    if status in ("failed", "restarted"):
+        raise Stop(f"remote run {status}: {result['error']}", nxt)
 
 
 def cmd_modal_request(args):

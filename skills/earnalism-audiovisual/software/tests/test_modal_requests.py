@@ -224,6 +224,45 @@ class ModalRequestTests(unittest.TestCase):
         self.assertEqual(self.rows(), [("failed", 0.22)])
         self.assertEqual(self.req()["run"]["status"], "failed")
 
+    def test_run_request_passes_its_pending_run_id_to_run_modal(self):
+        self.assertEqual(self.request()[0], 0)
+        self.set_status("running")
+        run_ids = []
+        with mock.patch.object(modal_run, "run_modal", fake_runner(0.1, run_ids=run_ids)):
+            code, out = run("modal-run", self.job_id, "--root", self.root, "--request")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(run_ids, [self.req()["pending_run_id"]])
+
+    def test_a_second_run_of_the_same_request_is_restarted_and_runs_no_cell(self):
+        self.assertEqual(self.request()[0], 0)
+        self.set_status("running")
+        pending = self.req()["pending_run_id"]
+        vol = self.d / "vol"
+        marker = vol / modal_run.RUN_MARKER_DIR / f"{self.job_id}.json"
+        marker.parent.mkdir(parents=True)   # the first run of this request already wrote its marker
+        marker.write_text(json.dumps({"run": pending, "started_at": 1.0}) + "\n")
+        cells = ["JOB_ID = 'j'\n", "import pathlib\n"
+                 f"pathlib.Path({str(vol / 'ran.txt')!r}).write_text('ran')\n"]
+        fm, patch = self.modal_patch(lambda v, c, j, a: modal_run.execute_remote(
+            cells, self.job_id, a, volume_mount=str(v), run_token=fm.tokens[-1]))
+        with patch:
+            code, out = run("modal-run", self.job_id, "--root", self.root, "--request")
+        self.assertEqual(fm.tokens, [pending], out)
+        self.assertFalse((vol / "ran.txt").exists())   # no cell ran
+        self.assertEqual(self.req()["run"]["status"], "restarted")
+        self.assertEqual(self.req()["run"]["run_id"], pending)
+        self.assertEqual(code, 2, out)   # a restarted run exits non-zero, as a failed one does
+        self.assertIn("restarted", out)
+
+    def test_modal_run_exits_non_zero_when_the_run_ends_restarted(self):
+        self.assertEqual(self.request()[0], 0)
+        self.set_status("running")
+        with mock.patch.object(modal_run, "run_modal", fake_runner(0.2, "restarted")):
+            code, out = run("modal-run", self.job_id, "--root", self.root, "--request")
+        self.assertEqual(code, 2, out)
+        self.assertEqual(self.rows(), [("restarted", 0.2)])
+        self.assertEqual(self.req()["run"]["status"], "restarted")
+
     def test_run_request_refusals(self):
         code, out = run("modal-run", self.job_id, "--root", self.root, "--request")
         self.assertEqual(code, 2, out)
@@ -570,7 +609,7 @@ class ModalRequestTests(unittest.TestCase):
         self.set_status("running")
         seen = []
 
-        def runner(notebook, inputs_zip, download_dir, on_contact=None, expected_sha256=None):
+        def runner(notebook, inputs_zip, download_dir, on_contact=None, expected_sha256=None, run_id=None):
             self.assertNotIn("modal_contacted_at", self.req())
             on_contact()
             seen.append(self.req()["modal_contacted_at"])

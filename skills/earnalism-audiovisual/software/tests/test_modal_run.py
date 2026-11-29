@@ -688,9 +688,11 @@ class ModalRunCliTests(unittest.TestCase):
         self.assertEqual(code, 2)
 
 
-def fake_runner(usd, status="ok", seconds=100.0, calls=None):
+def fake_runner(usd, status="ok", seconds=100.0, calls=None, run_ids=None):
     """A stand-in for modal_run.run_modal: no Modal client, a canned bill."""
-    def runner(notebook, inputs_zip, download_dir, on_contact=None, expected_sha256=None):
+    def runner(notebook, inputs_zip, download_dir, on_contact=None, expected_sha256=None, run_id=None, **kw):
+        if run_ids is not None:
+            run_ids.append(run_id)
         if calls is not None:
             calls.append(download_dir)
         if on_contact is not None:
@@ -698,7 +700,7 @@ def fake_runner(usd, status="ok", seconds=100.0, calls=None):
         folder = Path(download_dir) / "job"
         folder.mkdir(parents=True, exist_ok=True)
         return {"seconds": seconds, "usd": usd, "folder": folder, "status": status,
-                "error": None if status != "failed" else "RuntimeError: boom"}
+                "error": None if status == "ok" else f"{status}: boom"}
     return runner
 
 
