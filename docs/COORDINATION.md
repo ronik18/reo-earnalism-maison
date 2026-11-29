@@ -29,7 +29,7 @@ shared file, a provider job or a release, and updates its own row when its lane 
 ## Spending: one route per provider
 
 - **Modal.** The only Modal route is the integration line's `modal-jobs.yml` workflow; Modal requests are committed only
-  on the integration line. Modal spend is capped at the **lower** figure until the owner confirms one figure in both sessions: **US$30 a month and US$6 a title**. That is the integration line's earlier owner instruction. This lane's owner approval (29 Nov) is US$100, limited by Modal Starter's US$42.50 maximum. The
+  on the integration line. Owner, 29 Nov 2026 (recorded in docs/OWNER_TASKS.md on the integration line): Modal is capped at **US$42.50 a month, shared by all sessions**, and **US$6 a title**. The
   audiovisual lane's separate Modal HTTPS route (`modal_app.py`, `modal-deploy.yml`) is **retired, never deployed**. Its
   guards (the month cap, run-once claims, the re-run guard and dollar settlement) move into `modal_run.py` in one
   reviewed change.
@@ -46,8 +46,12 @@ shared file, a provider job or a release, and updates its own row when its lane 
 2. Merge `origin/claude/wonderful-bardeen-s9k90x` into `claude/great-gates-tpoz8n`, keeping both sides' features, with
    full skill and app suites.
 3. Port the Modal guards into `modal_run.py`, then retire the duplicate route.
-3b. Set `modal_month_cap_usd` to 30 and add the US$6 per-title Modal cap in that same change.
+3b. Keep `modal_month_cap_usd` at 42.5 and add the US$6 per-title Modal cap in that same change.
 4. Build autonomy Tasks 2 (cue feedback) and 3 (orchestrate).
 5. Open a pull request into the integration line.
 
 No new Colab, Modal or ElevenLabs runs are started from this lane until step 3 lands.
+
+## Adults only and six regions
+
+Owner confirmed on 29 Nov in the integration session: "Yes, merge it after #85". PR #86 stays open. The integration line merges it into main after #85, or takes its commits into wonderful-bardeen, and sets `MAISON_SERVICE_TERRITORIES` before that deploy.
