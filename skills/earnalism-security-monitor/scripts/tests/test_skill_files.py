@@ -120,13 +120,16 @@ class SkillFileTests(unittest.TestCase):
         self.assertEqual(sorted(canon), sorted(mirror))
         for rel, path in canon.items():
             self.assertEqual(path.read_bytes(), mirror[rel].read_bytes(), rel)
+            self.assertEqual(path.stat().st_mode & 0o777, mirror[rel].stat().st_mode & 0o777, rel)
 
 
 class MonitorStubTests(unittest.TestCase):
     def test_offline_run_reports_every_check_not_run_never_pass(self):
         with tempfile.TemporaryDirectory() as out:
             run = _monitor("--trigger", "manual", "--offline", "--out", out)
-            self.assertEqual(run.returncode, 0, run.stderr)
+            # Root ruling (E1 fix round 1): a run that measured nothing is incomplete, never healthy.
+            self.assertEqual(run.returncode, 2, run.stderr)
+            self.assertIn("incomplete", run.stderr)
             reports = list(Path(out).glob("security-monitor-*.json"))
             self.assertEqual(len(reports), 1)
             report = json.loads(reports[0].read_text(encoding="utf-8"))
@@ -138,14 +141,21 @@ class MonitorStubTests(unittest.TestCase):
             self.assertEqual(set(check), {"id", "area", "severity", "status", "summary", "evidence", "needs"})
         self.assertEqual(report["counts"]["pass"], 0)
         self.assertEqual(report["counts"]["not_run"], len(SPEC_CHECKS))
-        self.assertEqual(report["score"], 100)
+        self.assertEqual(report["status"], "incomplete")
+        self.assertEqual(report["coverage"], 0.0)
+        self.assertIsNone(report["score"])
+        self.assertEqual(report["coverage_by_severity"]["critical"]["measured"], 0)
+        self.assertNotIn("No action needed", run.stdout)
+        self.assertIn(f"Incomplete: 0 of {len(SPEC_CHECKS)} checks ran (coverage 0%)", run.stdout)
+        self.assertIn("Not checked", run.stdout)
+        self.assertLessEqual(len(run.stdout.strip().splitlines()), 12)
 
     def test_after_deploy_report_name_and_ids(self):
         with tempfile.TemporaryDirectory() as out:
             run = _monitor("--trigger", "after_deploy", "--deploy-id", "dep-abc123",
                            "--commit", "0" * 40, "--only", "repo.secrets,headers.csp", "--offline",
                            "--out", out)
-            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertEqual(run.returncode, 2, run.stderr)
             reports = list(Path(out).glob("security-monitor-*-after-deploy-dep-abc123.json"))
             self.assertEqual(len(reports), 1)
             report = json.loads(reports[0].read_text(encoding="utf-8"))
@@ -156,26 +166,99 @@ class MonitorStubTests(unittest.TestCase):
     def test_unknown_check_id_is_monitor_error(self):
         run = _monitor("--trigger", "manual", "--only", "no.such.check", "--offline")
         self.assertEqual(run.returncode, 2)
+        self.assertIn("monitor error", run.stderr)
 
-    def test_score_and_exit_code_rules(self):
-        sys.path.insert(0, str(SKILL / "scripts"))
-        try:
-            import monitor
-        finally:
-            sys.path.remove(str(SKILL / "scripts"))
 
-        def result(sev, status):
-            return {"id": "x", "area": "live", "severity": sev, "status": status, "summary": "",
-                    "evidence": {}, "needs": {}}
-        self.assertEqual(monitor.score([result("critical", "fail"), result("high", "fail"),
-                                        result("medium", "fail"), result("low", "fail"),
-                                        result("critical", "not_run")]), 60)
-        self.assertEqual(monitor.score([result("critical", "fail")] * 5), 0)
-        self.assertEqual(monitor.exit_code([result("medium", "fail"), result("high", "not_run")]), 0)
-        self.assertEqual(monitor.exit_code([result("high", "fail")]), 1)
-        self.assertEqual(monitor.exit_code([result("critical", "fail"), result("low", "pass")]), 1)
-        # An errored check is not a pass and not a confirmed failure: listed, alerted, exit unchanged.
-        self.assertEqual(monitor.exit_code([result("critical", "error")]), 0)
+def _monitor_module():
+    sys.path.insert(0, str(SKILL / "scripts"))
+    try:
+        import monitor
+    finally:
+        sys.path.remove(str(SKILL / "scripts"))
+    return monitor
+
+
+def _r(sev, status, id="x"):
+    return {"id": id, "area": "live", "severity": sev, "status": status, "summary": "s",
+            "evidence": {}, "needs": {}}
+
+
+class ScoreAndExitTests(unittest.TestCase):
+    def setUp(self):
+        self.m = _monitor_module()
+
+    def _report(self, results):
+        m = self.m
+        return {"started_at": "2026-11-29T00:00:00Z", "trigger": "daily", "deploy_id": None,
+                "score": m.score(results), "previous_score": None, "status": m.run_status(results),
+                "coverage": m.coverage(results), "checks": results, "alerts": m.alerts(results)}
+
+    def test_score_counts_measured_checks_only(self):
+        m = self.m
+        # pass critical (25) + fail high (10): 25/35 of the measured weight; not_run and error excluded.
+        self.assertEqual(m.score([_r("critical", "pass"), _r("high", "fail"),
+                                  _r("critical", "not_run"), _r("high", "error")]), 71)
+        self.assertEqual(m.score([_r("critical", "fail")] * 5), 0)
+        self.assertEqual(m.score([_r("low", "pass")]), 100)
+        self.assertIsNone(m.score([_r("critical", "not_run"), _r("low", "error")]))
+
+    def test_all_not_run_is_incomplete_exit_2_without_healthy_wording(self):
+        m = self.m
+        results = [_r(sev, "not_run", f"c{i}") for i, sev in enumerate(SEVERITIES_ALL)]
+        self.assertEqual(m.run_status(results), "incomplete")
+        self.assertEqual(m.coverage(results), 0.0)
+        self.assertEqual(m.exit_code(results), 2)
+        text = m.alert_text(self._report(results))
+        self.assertNotIn("No action needed", text)
+        self.assertIn("Incomplete: 0 of 4 checks ran (coverage 0%)", text)
+        self.assertIn("urgent c0, c1; c2, c3", text)
+
+    def test_critical_error_is_exit_2(self):
+        m = self.m
+        results = [_r("critical", "error", "a")] + [_r("low", "pass", f"p{i}") for i in range(9)]
+        self.assertEqual(m.coverage(results), 0.9)
+        self.assertEqual(m.run_status(results), "incomplete")
+        self.assertEqual(m.exit_code(results), 2)
+        self.assertNotIn("No action needed", m.alert_text(self._report(results)))
+
+    def test_high_not_run_is_exit_2_even_with_high_coverage(self):
+        m = self.m
+        results = [_r("high", "not_run", "a")] + [_r("medium", "pass", f"p{i}") for i in range(9)]
+        self.assertEqual(m.exit_code(results), 2)
+
+    def test_low_coverage_is_exit_2(self):
+        m = self.m
+        results = [_r("low", "pass", "a")] + [_r("low", "not_run", f"n{i}") for i in range(2)]
+        self.assertEqual(m.run_status(results), "incomplete")
+        self.assertEqual(m.exit_code(results), 2)
+
+    def test_measured_failure_with_not_run_is_exit_1(self):
+        m = self.m
+        self.assertEqual(m.exit_code([_r("medium", "fail"), _r("critical", "not_run")]), 1)
+        self.assertEqual(m.exit_code([_r("low", "fail")] + [_r("low", "not_run")] * 5), 1)
+        self.assertEqual(m.exit_code([_r("high", "fail"), _r("low", "pass")]), 1)
+
+    def test_complete_clean_run_is_exit_0_coverage_1(self):
+        m = self.m
+        results = [_r(sev, "pass", f"c{i}") for i, sev in enumerate(SEVERITIES_ALL)]
+        self.assertEqual(m.coverage(results), 1.0)
+        self.assertEqual(m.run_status(results), "complete")
+        self.assertEqual(m.exit_code(results), 0)
+        self.assertEqual(m.score(results), 100)
+        self.assertEqual(m.coverage_by_severity(results)["critical"],
+                         {"measured": 1, "total": 1, "coverage": 1.0})
+        self.assertIn("No action needed — score 100", m.alert_text(self._report(results)))
+
+    def test_alert_capped_at_twelve_lines_keeping_report_path(self):
+        m = self.m
+        results = [_r("low", "fail", f"f{i}") for i in range(20)]
+        text = m.alert_text(self._report(results), "docs/evidence/x.json").splitlines()
+        self.assertLessEqual(len(text), 12)
+        self.assertEqual(text[-1], "Report: docs/evidence/x.json")
+        self.assertIn("more lines in the report", text[-2])
+
+
+SEVERITIES_ALL = ("critical", "high", "medium", "low")
 
 
 if __name__ == "__main__":

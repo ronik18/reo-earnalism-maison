@@ -5,7 +5,8 @@ Read-only. Never deploys, never changes provider settings, GET-only provider cal
 references/checks.md is registered here; a check without its credential, host or tool, or one whose
 implementation has not landed yet, reports ``not_run`` and never ``pass``.
 
-Exit codes: 0 no critical/high failure, 1 at least one critical/high failure, 2 monitor error.
+Exit codes: 1 any measured check failed (takes precedence); 2 incomplete run (coverage below 50% or a
+critical/high check not_run or error) or monitor error; 0 only for a complete run with no failures.
 Standard library only.
 """
 import argparse
@@ -115,13 +116,49 @@ def run_check(check, ctx):
     return out
 
 
+MEASURED = ("pass", "fail")
+MIN_COVERAGE = 0.5
+
+
 def score(results):
-    lost = sum(WEIGHTS[r["severity"]] for r in results if r["status"] == "fail")
-    return max(0, 100 - lost)
+    """Weighted pass share over measured checks only (not_run and error are excluded); None if none measured."""
+    measured = [r for r in results if r["status"] in MEASURED]
+    possible = sum(WEIGHTS[r["severity"]] for r in measured)
+    if not possible:
+        return None
+    passed = sum(WEIGHTS[r["severity"]] for r in measured if r["status"] == "pass")
+    return round(100 * passed / possible)
+
+
+def coverage(results):
+    total = len(results)
+    return round(sum(1 for r in results if r["status"] in MEASURED) / total, 4) if total else 0.0
+
+
+def coverage_by_severity(results):
+    out = {}
+    for sev in SEVERITIES:
+        group = [r for r in results if r["severity"] == sev]
+        measured = sum(1 for r in group if r["status"] in MEASURED)
+        out[sev] = {"measured": measured, "total": len(group),
+                    "coverage": round(measured / len(group), 4) if group else None}
+    return out
+
+
+def run_status(results):
+    """complete only when at least half the checks ran and every critical/high check was measured."""
+    if coverage(results) < MIN_COVERAGE:
+        return "incomplete"
+    if any(r["severity"] in URGENT and r["status"] not in MEASURED for r in results):
+        return "incomplete"
+    return "complete"
 
 
 def exit_code(results):
-    return 1 if any(r["status"] == "fail" and r["severity"] in URGENT for r in results) else 0
+    """1 any measured failure (takes precedence); 2 incomplete run; 0 complete run with no failures."""
+    if any(r["status"] == "fail" for r in results):
+        return 1
+    return 2 if run_status(results) == "incomplete" else 0
 
 
 def counts(results):
@@ -145,19 +182,22 @@ def _git_head():
     return sha if out.returncode == 0 and re.fullmatch(r"[0-9a-f]{40}", sha) else None
 
 
-def _previous_score(out_dir, exclude):
+def _previous_score(out_dir, exclude, started_at):
+    """Score of the most recent earlier report (by its started_at), whatever its file name sorts as."""
     if out_dir is None:
         return None
-    for path in sorted(out_dir.glob("security-monitor-*.json"), reverse=True):
+    best = None
+    for path in out_dir.glob("security-monitor-*.json"):
         if path.name == exclude:
             continue
         try:
-            value = json.loads(path.read_text(encoding="utf-8")).get("score")
+            data = json.loads(path.read_text(encoding="utf-8"))
+            when, value = data.get("started_at"), data.get("score")
         except (OSError, ValueError, AttributeError):
             continue
-        if isinstance(value, int):
-            return value
-    return None
+        if isinstance(when, str) and when < started_at and isinstance(value, int) and (best is None or when > best[0]):
+            best = (when, value)
+    return best[1] if best else None
 
 
 def report_name(day, trigger, deploy_id):
@@ -165,22 +205,37 @@ def report_name(day, trigger, deploy_id):
     return f"security-monitor-{day}{suffix}.json"
 
 
-def alert_text(report, report_path=None):
+def alert_text(report, report_path=None, max_lines=12):
     day = _dt.date.fromisoformat(report["started_at"][:10])
     label = {"daily": "daily", "manual": "manual"}.get(report["trigger"], f"after deploy {report['deploy_id']}")
+    shown = "n/a (nothing measured)" if report["score"] is None else str(report["score"])
     was = f" (was {report['previous_score']})" if report["previous_score"] is not None else ""
-    lines = [f"Earnalism security — {day.day} {day.strftime('%b %Y')} {label} — score {report['score']}{was}"]
+    head = [f"Earnalism security — {day.day} {day.strftime('%b %Y')} {label} — score {shown}{was}"]
+    body = []
     if report["alerts"]:
-        lines.append("Needs you:")
-        lines += [f"{i}. [{a['severity']}] {a['text']}" for i, a in enumerate(report["alerts"], 1)]
-    else:
-        lines.append(f"No action needed — score {report['score']}")
-    unchecked = [c["id"] for c in report["checks"] if c["status"] in ("not_run", "error")]
-    if unchecked:
-        lines.append(f"Not checked: {len(unchecked)} ({', '.join(unchecked)})")
-    if report_path:
-        lines.append(f"Report: {report_path}")
-    return "\n".join(lines[:11] + ([lines[-1]] if len(lines) > 11 else []))
+        body.append("Needs you:")
+        body += [f"{i}. [{a['severity']}] {a['text']}" for i, a in enumerate(report["alerts"], 1)]
+    checks = report["checks"]
+    unchecked = [c for c in checks if c["status"] not in MEASURED]
+    if report["status"] == "incomplete":
+        ran = len(checks) - len(unchecked)
+        body.append(f"Incomplete: {ran} of {len(checks)} checks ran (coverage {round(report['coverage'] * 100)}%)")
+    elif not report["alerts"]:
+        body.append(f"No action needed — score {shown}")
+    groups = {}
+    for c in unchecked:
+        groups.setdefault(f"{c['status']}: {c['summary']}", []).append(c)
+    for reason, items in groups.items():
+        urgent = [c["id"] for c in items if c["severity"] in URGENT]
+        other = [c["id"] for c in items if c["severity"] not in URGENT]
+        ids = "; ".join(([f"urgent {', '.join(urgent)}"] if urgent else []) + ([", ".join(other)] if other else []))
+        body.append(f"Not checked ({reason}): {ids}")
+    tail = [f"Report: {report_path}"] if report_path else []
+    room = max_lines - len(head) - len(tail)
+    if len(body) > room:
+        keep = body[:room - 1]
+        body = keep + [f"… {len(body) - len(keep)} more lines in the report"]
+    return "\n".join(head + body + tail)
 
 
 def parse(argv):
@@ -228,8 +283,11 @@ def main(argv=None):
               "started_at": started.strftime("%Y-%m-%dT%H:%M:%SZ"),
               "finished_at": finished.strftime("%Y-%m-%dT%H:%M:%SZ"),
               "commit": args.commit or _git_head(), "live_commit": None, "deploy_id": args.deploy_id,
-              "score": score(results), "previous_score": _previous_score(out_dir, name),
+              "status": run_status(results), "coverage": coverage(results),
+              "coverage_by_severity": coverage_by_severity(results),
+              "score": score(results), "previous_score": None,
               "counts": counts(results), "checks": results, "alerts": alerts(results), "autofix": None}
+    report["previous_score"] = _previous_score(out_dir, name, report["started_at"])
     if out_dir is None:
         print(json.dumps(report, indent=2, sort_keys=False))
     else:
@@ -237,7 +295,11 @@ def main(argv=None):
         path = out_dir / name
         path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         print(alert_text(report, path.as_posix()))
-    return exit_code(results)
+    code = exit_code(results)
+    if code == 2:
+        print(f"monitor incomplete: {counts(results)['pass'] + counts(results)['fail']} of {len(results)} checks ran "
+              f"(coverage {round(report['coverage'] * 100)}%); not a healthy result", file=sys.stderr)
+    return code
 
 
 if __name__ == "__main__":

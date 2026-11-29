@@ -27,7 +27,9 @@ Sections, in this order, each omitted when empty:
 4. **Not checked:** every `not_run` and `error` check id with its reason (credential variable and host, `probe_region_unavailable`, tool absent, offline). A run with unchecked items never says the platform is secure.
 5. **Report:** the report path.
 
-When nothing needs the owner: `No action needed — score <n>`, then the "Not checked" line if any, then the report path.
+An **incomplete** run (report `status: incomplete`: coverage below 50%, or any critical or high check `not_run`/`error`) never says "No action needed". It says `Incomplete: <n> of <m> checks ran (coverage <x>%)` after any "Needs you" items, then the "Not checked" lines grouped by reason, urgent (critical/high) ids first. An incomplete run is itself urgent and goes by push and email.
+
+Only a **complete** run with no failures says `No action needed — score <n>`, then any "Not checked" lines, then the report path. When the alert would exceed 12 lines, the last body line becomes `… N more lines in the report` and the report path is kept.
 
 ## Wording rules
 

@@ -28,7 +28,7 @@ Not for: the full attack-surface analysis or a vulnerability scan (that runs sep
 | `references/hosts-and-credentials.md` | Hosts the session must reach and the read-only credentials, by environment variable |
 | `references/after-deploy.md` | The after-deploy run and how its score enters the release record |
 | `scripts/monitor.py` | The command-line entry point |
-| `scripts/esm/` | Check modules (live, providers, repo, secrets, report) |
+| `scripts/esm/` | Package for check modules; holds only `__init__.py` today (E2 adds `http.py`/`live.py`, E3 `providers.py`, E4 `repo.py`/`secrets.py`) |
 | `scripts/tests/` | Standard-library tests; all network replaced by recorded fixtures |
 
 ## Run
@@ -44,9 +44,9 @@ python3 skills/earnalism-security-monitor/scripts/monitor.py --trigger manual --
 
 Options: `--trigger {daily,after_deploy,manual}` (required unless `--list`), `--deploy-id ID`, `--commit SHA`, `--only ID[,ID]`, `--offline` (no network: network checks are `not_run`), `--out DIR`.
 
-Exit codes: `0` no critical or high failure; `1` at least one critical or high failure; `2` monitor error (bad arguments, unknown check id, crash). `not_run` and `error` results never change a `0` into a pass claim: they are listed in the report and the alert.
+Exit codes (Root ruling, E1 fix round 1: a run that measured little must never read as healthy): `1` any measured check failed (takes precedence); `2` incomplete run (coverage below 50%, or any critical or high check `not_run` or `error`; stderr says `monitor incomplete`) or monitor error (bad arguments, unknown check id, crash; stderr says `monitor error`); `0` only for a complete run with no failures.
 
-The report is `docs/evidence/security-monitor-<YYYY-MM-DD>[-after-deploy-<deploy id>].json` (schema in spec §9.4). Score = 100 − Σ failed (critical 25, high 10, medium 4, low 1), floor 0; `not_run` does not score but is listed.
+The report is `docs/evidence/security-monitor-<YYYY-MM-DD>[-after-deploy-<deploy id>].json` (schema in spec §9.4). Score is computed over measured checks only: 100 × passed weight ÷ measured weight (critical 25, high 10, medium 4, low 1), rounded; `not_run` and `error` are excluded from the denominator and listed; `null` when nothing was measured. The report adds `coverage` (measured ÷ total), `coverage_by_severity` and `status` (`complete` | `incomplete`; incomplete = coverage below 0.5 or any critical/high check not measured).
 
 ## Steps
 
@@ -57,7 +57,7 @@ The report is `docs/evidence/security-monitor-<YYYY-MM-DD>[-after-deploy-<deploy
    - allowed fix: make it on branch `security-monitor/<UTC date>`, run the stated tests, push the branch, open a **draft** PR; never merge;
    - anything else: it goes to the owner under "Needs you" with the exact next action.
 5. Commit the report on the same branch, exact paths only (`git add docs/evidence/security-monitor-<date>.json`); no `git add .`, no force push, no history rewrite.
-6. End with the alert text from `references/alerts.md` (at most 12 lines). If nothing needs the owner, say "No action needed" and the score, plus the "Not checked" line when any check was `not_run`.
+6. End with the alert text from `references/alerts.md` (at most 12 lines). Say "No action needed" and the score only for a complete run with no failures. An incomplete run says "Incomplete: N of M checks ran (coverage X%)" and lists what was not checked and why; never "No action needed".
 
 ## Read-only rules
 

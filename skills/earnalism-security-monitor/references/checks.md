@@ -4,7 +4,7 @@ Every check the monitor runs. The id in the first column is registered in `scrip
 
 Each result is `{"id","area","severity","status","summary","evidence","needs"}` with `status` one of `pass`, `fail`, `not_run`, `error`. `needs` names the host and the credential environment variable (never its value). A missing credential, an unreachable host, an absent optional tool or `--offline` gives `not_run`, never `pass`.
 
-Severity sets the score (critical 25, high 10, medium 4, low 1) and the alert channel (`alerts.md`: critical and high are urgent). Task column: the plan task that implements the check; until then `monitor.py` reports it `not_run` ("not implemented yet").
+Severity sets the score over measured checks (critical 25, high 10, medium 4, low 1; `not_run`/`error` excluded and lowering coverage), whether a check that did not run makes the run incomplete (critical and high do) and the alert channel (`alerts.md`: critical and high are urgent). Task column: the plan task that implements the check; until then `monitor.py` reports it `not_run` ("not implemented yet").
 
 ## Live site (no credential unless stated)
 
