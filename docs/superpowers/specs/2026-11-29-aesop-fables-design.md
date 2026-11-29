@@ -67,9 +67,9 @@ Four new titles: **কথামালা, প্রথম খণ্ড** (21 fab
 
 `নির্ঘণ্ট:কথামালা - ঈশ্বরচন্দ্র বিদ্যাসাগর (১৮৭৭).pdf` (Progress V, British Library scan, 91 pages). The title page reads "পঞ্চবিংশ সংস্করণ … সংস্কৃত যন্ত্র … সংবৎ ১৯৩৩", and the colophon reads "PRINTED BY PI′TA′MBARA VANDYOPA′DHYA′YA, AT THE SANSKRIT PRESS … 1877". There are 68 fables in its contents (scan pages ৫–৭). Level 4: scan pages 1–29 and 57–63. Level 3: 30–56 and 64–91.
 
-**Volume 1 (`kathamala-1`)**: nos. 1–16 (scan 8–29) and 40–44 (scan 57–61), that is 21 units, about 19,100 characters or 3,125 words. Fable 12 ends with a verse moral (`{{Block center|<poem>{{smaller|…}}</poem>}}`, scan 25).
+**Volume 1 (`kathamala-1`)**: nos. 1–16 (scan 8–29) and 40–45 (scan 57–63), that is 22 units (owner-approved 29 Nov; fable 45 is scans 61–63, all level 4), about 19,100 characters or 3,125 words. Fable 12 ends with a verse moral (`{{Block center|<poem>{{smaller|…}}</poem>}}`, scan 25).
 
-**Held (47)**: nos. 17–39 and 45–68. Three of them (17, 39, 45) sit partly on level-4 pages, but each has at least one level-3 page. `library/intake/kathamala-1/held_units.json` records each one's number, title, scan pages and levels, and so does the clearance draft. A later Volume 2 is built from the same spec once its pages reach level 4.
+**Held (46)**: nos. 17–39 and 46–68. Fable 17 sits partly on level-4 pages but has a level-3 page. `library/intake/kathamala-1/held_units.json` records each one's number, title, scan pages and levels; the clearance draft references it and lists the held numbers (§4.4). A later Volume 2 is built from the same spec once its pages reach level 4.
 
 ### 3.2 Townsend (Routledge printing)
 
