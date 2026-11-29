@@ -1,0 +1,7 @@
+{
+  "id": "F303",
+  "title": "Razorpay test mode on the production profile grants real entitlements for test-mode payments to any verified member in India",
+  "outcome": "unproven",
+  "verification": "Kept out of the findings and not sent to the independent check, because it may be a deliberate qualification hatch and the stage file says to ask before reporting such a combination. The joint effect itself is traced from code: config/settings.py:403-423 accepts RAZORPAY_ENABLED=true with RAZORPAY_MODE=test in production; billing/checkout.py:27 sells test_only offers in test mode (billing/models.py:23 defaults test_only to true); billing/services.py:132-146 and :191-193 grant an entitlement for razorpay_api_test facts. The one point that rests on provider knowledge is that test-mode payments move no money.",
+  "question": "Is Razorpay test mode on the production deployment meant to let every verified member in India buy approved test-only offers with Razorpay test payment methods and receive the same entitlement as a real purchase? If yes, the combination is known and nothing follows. If no, it is a configuration-interaction finding, and the fix is to refuse test-mode checkout in production except for named qualifiers, or to refuse RAZORPAY_MODE=test with MAISON_ENV=production at load."
+}

@@ -1,0 +1,50 @@
+--- a/web/views.py
++++ b/web/views.py
+@@ -1003,6 +1003,10 @@
+ 
+ @require_GET
+ def service_worker(request):
++    # Only the offline feature registers this worker (client/shell.ts reads
++    # data-offline-enabled). Keep it unreachable unless that feature is enabled.
++    if not django_settings.FEATURES.get("offline_text_audio", False):
++        raise Http404
+     import hashlib,json
+     from pathlib import Path
+     from django.http import HttpResponse
+--- a/web/tests.py
++++ b/web/tests.py
+@@ -412,7 +412,7 @@
+                 path=public/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b"public build fixture")
+             (public/"dist/manifest.json").write_text(json.dumps({"__assets":["maison/dist/reader-test.js"]}))
+             base="https://assets.example.test/static/"+"a"*64+"/"
+-            with override_settings(BASE_DIR=root,STATIC_URL=base,STATIC_RELEASE_ID="a"*64):
++            with override_settings(BASE_DIR=root,STATIC_URL=base,STATIC_RELEASE_ID="a"*64,FEATURES={**settings.FEATURES,"offline_text_audio":True}):
+                 request=RequestFactory().get("/maison-sw.js")
+                 first=service_worker(request).content.decode()
+                 self.assertIn(base+"maison/dist/reader-test.js",first)
+@@ -424,6 +424,14 @@
+                 second=service_worker(request).content.decode()
+                 self.assertNotEqual(re.search(r'maison-shell-([a-f0-9]+)',first).group(1),re.search(r'maison-shell-([a-f0-9]+)',second).group(1))
+ 
++    def test_worker_is_unavailable_unless_offline_is_enabled(self):
++        from django.http import Http404
++        from django.test import RequestFactory
++        from .views import service_worker
++        with override_settings(FEATURES={**settings.FEATURES,"offline_text_audio":False}):
++            with self.assertRaises(Http404):
++                service_worker(RequestFactory().get("/maison-sw.js"))
++
+ 
+ @override_settings(DEBUG=False,ROOT_URLCONF='web.error_test_urls')
+ class ActualErrorHandlerTests(SimpleTestCase):
+--- a/web/test_unified_language.py
++++ b/web/test_unified_language.py
+@@ -25,5 +25,7 @@
+    r=self.client.get('/bn/'+route+'/',follow=True);self.assertEqual(r.status_code,200);self.assertEqual(r['Content-Language'],'en');self.assertContains(r,'data-ui-locale="en"');self.assertNotContains(r,'aria-label="Interface language"')
+ 
+  def test_service_worker_precaches_only_the_shared_english_shell(self):
+-  response=self.client.get('/maison-sw.js');self.assertEqual(response.status_code,200)
++  from django.conf import settings
++  with override_settings(FEATURES={**settings.FEATURES,'offline_text_audio':True}):
++   response=self.client.get('/maison-sw.js');self.assertEqual(response.status_code,200)
+   source=response.content.decode();self.assertIn('/en/offline/',source);self.assertNotIn('/bn/offline/',source)

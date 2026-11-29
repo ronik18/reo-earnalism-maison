@@ -35,6 +35,15 @@ class StaffMFAAcceptanceTests(TestCase):
         session=self.client.get('/api/v1/session').json();self.assertIs(session['member']['email_verified'],True)
         self.staff.refresh_from_db();self.assertIs(self.staff.is_verified,True)
         status=self.client.get('/api/v1/me/mfa/totp').json();self.assertTrue(status['session_verified']);self.assertNotIn('configuration_uri',status);self.assertNotIn('recovery_codes',status)
+    def test_server_rendered_staff_review_requires_mfa(self):
+        review_path='/en/staff/review/';cover_path=f'/en/staff/review/{uuid.uuid4()}/cover/front.jpg'
+        with patch('operations.review.decide',side_effect=AssertionError('A password-only staff session must not decide review items')):
+            for response in (self.client.get(review_path),self.client.get(cover_path),
+                             self.client.post(review_path,{'item':[str(uuid.uuid4())],'decision':'approved'},HTTP_X_CSRFTOKEN=self.csrf)):
+                self.assertEqual(response.status_code,302);self.assertEqual(response['Location'],'/en/settings/?mfa=required')
+        self.enroll()
+        self.assertEqual(self.client.get(review_path).status_code,200)
+        self.assertEqual(self.client.get(cover_path).status_code,404)
     def test_totp_replay_is_rejected_and_throttle_failure_persists(self):
         device,codes,token=self.enroll()
         result=self.post('/api/v1/me/mfa/verify',{'token':token});self.assertEqual(result.status_code,403)

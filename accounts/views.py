@@ -329,6 +329,16 @@ def privacy_file(request,privacy_request_id):
     response=FileResponse(path.open('rb'),as_attachment=True,filename='earnalism-personal-data.json',content_type='application/json');response['Cache-Control']='private, no-store';return response
 
 
+def _contact_network_limit(request):
+    """The contract's IP-scoped contact policy (3 per hour), keyed on the attested
+    client network: an IPv4 address, or an IPv6 /64 so rotating addresses inside
+    one allocation shares one budget (security finding F3)."""
+    from core.rate_limits import _client_ip
+    network=_client_ip(request)  # already the IPv4 address or IPv6 /64 (core.rate_limits.client_network)
+    if network is None:raise DomainError('client_context_unavailable','A validated client network identity is required. Please retry.',503)
+    services.check_rate('contact_network',network,3,3600)
+
+
 @json_endpoint(('POST',),auth=False)
 def contact(request):
     if not settings.LOCAL and not getattr(settings,'SUPPORT_EMAIL',''):
@@ -336,6 +346,7 @@ def contact(request):
     d=json_body(request,{'email','locale','category','message','order_id'},['email','locale','category','message'])
     services._email(d['email']);services.check_rate('contact',d['email'],5,3600)
     if d['locale'] not in ['en','bn'] or d['category'] not in ['account','billing','content','accessibility','privacy','other'] or not isinstance(d['message'],str) or not 10<=len(d['message'])<=5000:raise DomainError('validation_error','Invalid support message.',422)
+    _contact_network_limit(request)
     OutboxJob.objects.create(kind='contact_support',dedupe_key=f'contact:{__import__("uuid").uuid4()}',actor=request.user if request.user.is_authenticated else None,payload=d,not_before=timezone.now())
     return api_response(acknowledgement(request),202)
 
