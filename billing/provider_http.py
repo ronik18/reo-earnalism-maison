@@ -6,6 +6,7 @@ test patches `http.client.HTTPSConnection` (or the same object through an adapte
 """
 import http.client
 import json
+import re
 import ssl
 import time
 
@@ -14,13 +15,28 @@ from core.api import DomainError
 DEADLINE_SECONDS = 8
 CONNECT_TIMEOUT_SECONDS = 3
 MAX_RESPONSE_BYTES = 1048576
+_ERROR_CODE = re.compile(r'[A-Za-z0-9_.-]{1,64}')
+
+
+def _provider_error_code(raw: bytes):
+    """The provider's own enumerated `error.code` (Paddle: `{"error": {"code": ...}}`, Razorpay the same shape), or None.
+
+    Only a short identifier-shaped string is kept; no detail text or other body content leaves this function.
+    """
+    try:
+        error = json.loads(raw).get('error')
+    except (ValueError, AttributeError):
+        return None
+    code = error.get('code') if isinstance(error, dict) else None
+    return code if isinstance(code, str) and _ERROR_CODE.fullmatch(code) else None
 
 
 def request_json(host, method, path, payload=None, headers=None):
     """POST/GET/... `path` on `host` and return the decoded JSON object.
 
-    Non-2xx: `provider_request_failed` (503 for 5xx/429, else 422) carrying `provider_http_status`; the body is never
-    exposed. Transport error, timeout, oversize or non-object JSON: `provider_outcome_unknown` (503), because a
+    Non-2xx: `provider_request_failed` (503 for 5xx/429, else 422) carrying `provider_http_status` and
+    `provider_error_code` (the provider's enumerated code or None, e.g. Paddle `subscription_locked_renewal`); the body
+    is never exposed. Transport error, timeout, oversize or non-object JSON: `provider_outcome_unknown` (503), because a
     mutation may or may not have happened and must be reconciled before any retry.
     """
     if method not in {'GET', 'POST', 'PUT', 'PATCH', 'DELETE'} or not path.startswith('/') or '\n' in path or '\r' in path:
@@ -52,6 +68,7 @@ def request_json(host, method, path, payload=None, headers=None):
             error = DomainError('provider_request_failed', 'Merchant request was not accepted; reconcile before retrying mutations.',
                                 503 if response.status >= 500 or response.status == 429 else 422)
             error.provider_http_status = response.status
+            error.provider_error_code = _provider_error_code(b''.join(parts))
             raise error
         data = json.loads(b''.join(parts))
         if not isinstance(data, dict):

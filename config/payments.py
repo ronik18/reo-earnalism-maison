@@ -8,10 +8,14 @@ import re
 from django.core.exceptions import ImproperlyConfigured
 
 PADDLE_ENVIRONMENTS = ('sandbox', 'live')
-# Paddle.js client-side token prefix per environment (spec 4.1; search-confirmed, not checked against
-# developer.paddle.com from this session, spec 12).
+# Paddle.js client-side token prefix per environment: https://developer.paddle.com/paddle-js/about/client-side-tokens.md
 CLIENT_TOKEN_PREFIX = {'sandbox': 'test_', 'live': 'live_'}
-# Provisional Paddle price id shape, kept equal to billing.markets.PADDLE_PRICE_ID (preflight F7).
+# Paddle API key environment prefix (`pdl_sdbx_apikey_…` / `pdl_live_apikey_…`):
+# https://developer.paddle.com/api-reference/about/authentication.md . Legacy unprefixed keys (before 6 May 2025) are
+# refused: a key must name the environment it is used in.
+API_KEY_PREFIX = {'sandbox': 'pdl_sdbx_', 'live': 'pdl_live_'}
+# Paddle price id shape (https://developer.paddle.com/api-reference/about/paddle-ids.md), kept equal to
+# billing.markets.PADDLE_PRICE_ID; Task 8.6 records it on the first sandbox records (preflight F7).
 PRICE_ID = r'^pri_[a-z0-9]{26}$'
 _EMAIL = re.compile(r'^[^@\s,]+@[^@\s,]+\.[^@\s,]+$')
 
@@ -20,7 +24,7 @@ def validate_paddle(enabled, env, api_key, client_token, secrets, price_ids, liv
     """Refuse an unusable or unsafe Paddle configuration.
 
     Always: `env` is exactly `sandbox` or `live` (a typo must not make plans live), `price_ids` is a str->str mapping,
-    `live` requires `live_approved`. When enabled: API key, a client token whose prefix matches `env`, one or two
+    `live` requires `live_approved`. When enabled: an API key and a client token whose prefixes match `env`, one or two
     webhook secrets, and a well-formed price id for every code in `required_codes`.
     """
     if env not in PADDLE_ENVIRONMENTS:
@@ -31,8 +35,8 @@ def validate_paddle(enabled, env, api_key, client_token, secrets, price_ids, liv
         raise ImproperlyConfigured('PADDLE_ENV=live requires PADDLE_LIVE_APPROVED=true (explicit owner approval)')
     if not enabled:
         return
-    if not isinstance(api_key, str) or not api_key.strip():
-        raise ImproperlyConfigured('Enabled Paddle requires PADDLE_API_KEY')
+    if not isinstance(api_key, str) or not api_key.startswith(API_KEY_PREFIX[env]) or len(api_key) <= len(API_KEY_PREFIX[env]):
+        raise ImproperlyConfigured(f'Enabled Paddle requires a {API_KEY_PREFIX[env]}… PADDLE_API_KEY for PADDLE_ENV={env}')
     if not isinstance(client_token, str) or not client_token.startswith(CLIENT_TOKEN_PREFIX[env]) or len(client_token) <= len(CLIENT_TOKEN_PREFIX[env]):
         raise ImproperlyConfigured(f'PADDLE_CLIENT_TOKEN must be a {CLIENT_TOKEN_PREFIX[env]}… token for PADDLE_ENV={env}')
     secrets = tuple(secrets or ())

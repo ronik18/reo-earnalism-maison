@@ -11200,7 +11200,7 @@
             "paddleSignature": []
           }
         ],
-        "description": "CSRF-exempt, no session. Owner-approved Paddle amendment 28Nov2026 (US/GB only, sandbox until a later owner instruction); disabled (503 provider_not_enabled) unless PADDLE_ENABLED with complete configuration. Verify Paddle-Signature ts=<unix>;h1=<hex> (several h1 during secret rotation, any match accepted): HMAC SHA256 with each of at most two webhook secrets over the exact bytes \"{ts}:\"+raw body, constant-time compare, before JSON parse; |now-ts|>300s is 400 webhook_timestamp_out_of_range. Dedupe on body event_id with the body SHA256; a reused event_id with different content is 409 event_payload_mismatch. Stores ids and body hash only (no raw payload), then one payment_event_reconcile job {provider:'paddle', event_id (receipt id), provider_event_id, body_sha256, event_type, resource_id (data.id: txn_/sub_/adj_)}. Handled types: transaction.completed/paid/payment_failed, subscription.created/activated/updated/past_due/canceled/paused/resumed, adjustment.created/updated; other signed types are recorded event_not_supported without effect. Ack alone is not purchase success: the worker re-reads the record from the Paddle API before any grant.",
+        "description": "CSRF-exempt, no session. Owner-approved Paddle amendment 28Nov2026 (US/GB only, sandbox until a later owner instruction); disabled (503 provider_not_enabled) unless PADDLE_ENABLED with complete configuration. Verify Paddle-Signature ts=<unix>;h1=<hex> (several h1 during secret rotation, any match accepted): HMAC SHA256 with each of at most two webhook secrets over the exact bytes \"{ts}:\"+raw body, constant-time compare, before JSON parse; |now-ts|>300s is 400 webhook_timestamp_out_of_range. Dedupe on body event_id with a SHA256 of the canonical parsed body without notification_id (a Paddle replay is a new notification for the same event_id): same content is 200 duplicate:true with no new receipt or job; different content is 409 event_payload_mismatch. The raw-body SHA256 is kept on the job for audit. Stores ids and body hash only (no raw payload), then one payment_event_reconcile job {provider:'paddle', event_id (receipt id), provider_event_id, body_sha256, event_type, resource_id (data.id: txn_/sub_/adj_)}. Handled types: transaction.completed/paid/payment_failed, subscription.created/activated/updated/past_due/canceled/paused/resumed, adjustment.created/updated; other signed types are recorded event_not_supported without effect. Ack alone is not purchase success: the worker re-reads the record from the Paddle API before any grant.",
         "x-phase": "P0",
         "x-cache-policy": "private_no_store",
         "x-rate-limit": {
@@ -24499,7 +24499,7 @@
         "properties": {
           "event_id": {
             "type": "string",
-            "pattern": "^evt_[A-Za-z0-9]{1,124}$"
+            "pattern": "^evt_[a-z0-9]{26}$"
           },
           "event_type": {
             "type": "string",
@@ -24511,7 +24511,8 @@
           },
           "notification_id": {
             "type": "string",
-            "maxLength": 128
+            "maxLength": 128,
+            "description": "Per-delivery id; a replay carries a new one for the same event_id, so it is excluded from the duplicate check."
           },
           "data": {
             "type": "object",
@@ -24523,7 +24524,7 @@
           "event_type",
           "data"
         ],
-        "description": "External schema intentionally extensible: data is a Paddle snapshot (transaction, subscription or adjustment), never trusted without the raw-body signature and an API re-read. Event names and body shape are search-confirmed, not yet checked against developer.paddle.com (spec 12); Task 8 sandbox run confirms."
+        "description": "External schema intentionally extensible: data is a Paddle snapshot (transaction, subscription or adjustment), never trusted without the raw-body signature and an API re-read. Envelope {event_id, event_type, occurred_at, notification_id, data} and event names confirmed at https://developer.paddle.com/webhooks/about/how-webhooks-work.md; id shape at https://developer.paddle.com/api-reference/about/paddle-ids.md."
       },
       "WebhookReceipt": {
         "type": "object",

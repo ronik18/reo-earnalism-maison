@@ -104,8 +104,9 @@ def content_security_policy():
         connect.append('https://api.razorpay.com')
         frames=['https://api.razorpay.com','https://checkout.razorpay.com']
     if getattr(settings,'PADDLE_ENABLED',False):
-        # Spec 7: Paddle.js, its overlay frame and the API host of the configured environment only. Further hosts
-        # come from the sandbox run's CSP reports, never guessed.
+        # Spec 7: Paddle.js, its overlay frame and the API host of the configured environment only. cdn.paddle.com is
+        # documented (https://developer.paddle.com/paddle-js/about/include-paddlejs.md); the frame and connect hosts are
+        # unverified (Paddle publishes no CSP list) and are confirmed from the sandbox run's CSP reports, never guessed.
         live=getattr(settings,'PADDLE_ENV','sandbox')=='live'
         scripts.append('https://cdn.paddle.com')
         connect.append('https://api.paddle.com' if live else 'https://sandbox-api.paddle.com')

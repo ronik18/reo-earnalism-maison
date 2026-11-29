@@ -16,7 +16,7 @@ PRICES = {code: 'pri_' + (code.replace('-', '') + '0' * 26)[:26] for code in COD
 
 
 def good(**changes):
-    values = dict(enabled=True, env='sandbox', api_key='fixture-api-key', client_token='test_fixturetoken',
+    values = dict(enabled=True, env='sandbox', api_key='pdl_sdbx_apikey_fixture', client_token='test_fixturetoken',
                   secrets=('fixture-webhook-secret',), price_ids=dict(PRICES), live_approved=False, required_codes=CODES)
     values.update(changes)
     return values
@@ -41,7 +41,15 @@ class PaddleStartupTests(SimpleTestCase):
             validate_paddle(**good(env='live', live_approved=True, client_token='test_x'))
         with self.assertRaises(ImproperlyConfigured):
             validate_paddle(**good(client_token='test_'))
-        validate_paddle(**good(env='live', live_approved=True, client_token='live_x'))
+        validate_paddle(**good(env='live', live_approved=True, client_token='live_x', api_key='pdl_live_apikey_fixture'))
+
+    def test_api_key_prefix_must_match_env(self):
+        # https://developer.paddle.com/api-reference/about/authentication.md: pdl_sdbx_apikey_… / pdl_live_apikey_…
+        for env, key in [('sandbox', 'pdl_live_apikey_fixture'), ('sandbox', 'legacy-unprefixed-key'), ('sandbox', 'pdl_sdbx_'),
+                         ('live', 'pdl_sdbx_apikey_fixture')]:
+            with self.subTest(env=env, key=key), self.assertRaises(ImproperlyConfigured):
+                validate_paddle(**good(env=env, live_approved=True, client_token=('live_x' if env == 'live' else 'test_x'), api_key=key))
+        validate_paddle(**good(enabled=False, api_key='anything'))
 
     def test_live_requires_live_approved(self):
         with self.assertRaises(ImproperlyConfigured):

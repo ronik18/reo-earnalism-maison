@@ -15,7 +15,7 @@ from .paddle import API_HOSTS, PaddleClient, configuration, provider_id
 FIXTURES = Path(__file__).resolve().parent / 'fixtures' / 'paddle'
 SUB = 'sub_01h04vsc0qhwtsbsxh3422wjs4'
 TXN = 'txn_01fixtureusfirst0000000000'
-SANDBOX = dict(PADDLE_ENABLED=True, PADDLE_ENV='sandbox', PADDLE_API_KEY='fixture-paddle-key', PADDLE_CLIENT_TOKEN='test_fixturetoken',
+SANDBOX = dict(PADDLE_ENABLED=True, PADDLE_ENV='sandbox', PADDLE_API_KEY='pdl_sdbx_apikey_fixture', PADDLE_CLIENT_TOKEN='test_fixturetoken',
                PADDLE_LIVE_APPROVED=False)
 
 
@@ -62,16 +62,18 @@ class PaddleClientTests(SimpleTestCase):
         self.assertEqual(transport.factory.call_args.args[0], 'sandbox-api.paddle.com')
         method, path, body, headers = transport.sent
         self.assertEqual((method, path, body), ('GET', '/subscriptions/' + SUB, None))
-        self.assertEqual(headers['Authorization'], 'Bearer fixture-paddle-key')
+        self.assertEqual(headers['Authorization'], 'Bearer pdl_sdbx_apikey_fixture')
         self.assertEqual(headers['Paddle-Version'], '1')
-        with self.settings(PADDLE_ENV='live', PADDLE_CLIENT_TOKEN='live_fixturetoken', PADDLE_LIVE_APPROVED=True), Transport() as transport:
+        with self.settings(PADDLE_ENV='live', PADDLE_API_KEY='pdl_live_apikey_fixture', PADDLE_CLIENT_TOKEN='live_fixturetoken',
+                           PADDLE_LIVE_APPROVED=True), Transport() as transport:
             PaddleClient().get_subscription(SUB)
         self.assertEqual(transport.factory.call_args.args[0], API_HOSTS['live'])
 
     def test_configuration_fails_closed(self):
-        self.assertEqual(configuration(), ('sandbox', 'fixture-paddle-key', 'test_fixturetoken'))
+        self.assertEqual(configuration(), ('sandbox', 'pdl_sdbx_apikey_fixture', 'test_fixturetoken'))
         for changes in [dict(PADDLE_ENABLED=False), dict(PADDLE_API_KEY=''), dict(PADDLE_CLIENT_TOKEN='live_fixturetoken'),
-                        dict(PADDLE_ENV='Sandbox'), dict(PADDLE_ENV='live', PADDLE_CLIENT_TOKEN='live_fixturetoken')]:
+                        dict(PADDLE_ENV='Sandbox'), dict(PADDLE_ENV='live', PADDLE_API_KEY='pdl_live_apikey_fixture', PADDLE_CLIENT_TOKEN='live_fixturetoken'),
+                        dict(PADDLE_API_KEY='pdl_live_apikey_fixture'), dict(PADDLE_API_KEY='legacy-unprefixed-key')]:
             with self.subTest(changes=changes), self.settings(**changes), self.assertRaises(DomainError) as error:
                 configuration()
             self.assertEqual((error.exception.code, error.exception.status), ('provider_not_enabled', 503))
@@ -85,6 +87,23 @@ class PaddleClientTests(SimpleTestCase):
             self.assertEqual(error.exception.status, public)
             self.assertEqual(error.exception.provider_http_status, status)
             self.assertNotIn('private-provider-body', str(error.exception))
+            self.assertIsNone(error.exception.provider_error_code)
+
+    def test_failed_request_carries_paddle_error_code(self):
+        locked = {'error': {'type': 'request_error', 'code': 'subscription_locked_renewal',
+                            'detail': 'Unable to update subscription within 30 minutes of renewal'}}
+        with Transport(status=400, body=locked), self.assertRaises(DomainError) as error:
+            PaddleClient().cancel_subscription(SUB)
+        self.assertEqual((error.exception.code, error.exception.provider_http_status, error.exception.provider_error_code),
+                         ('provider_request_failed', 400, 'subscription_locked_renewal'))
+        self.assertNotIn('30 minutes', str(error.exception))
+        for body in [{'error': {'code': 'x' * 65}}, {'error': {'code': 'has space'}}, {'error': 'flat'}]:
+            with self.subTest(body=body), Transport(status=400, body=body), self.assertRaises(DomainError) as error:
+                PaddleClient().cancel_subscription(SUB)
+            self.assertIsNone(error.exception.provider_error_code)
+        with Transport(status=500, blocks=[b'<html>', b'']), self.assertRaises(DomainError) as error:
+            PaddleClient().cancel_subscription(SUB)
+        self.assertIsNone(error.exception.provider_error_code)
 
     def test_timeout_is_outcome_unknown(self):
         for failure in [socket.timeout('fixture'), TimeoutError(), ConnectionResetError()]:
@@ -148,29 +167,58 @@ class PaddleClientTests(SimpleTestCase):
             'custom_data': {'maison_order_id': str(order.id), 'maison_user': str(order.user.public_id)}}))
         with Transport(body=fixture('api-price-us-month.json')) as transport:
             self.assertEqual(PaddleClient().get_price(price)['tax_mode'], 'external')
+        self.assertEqual(paddle.TAX_MODES, ('account_setting', 'external', 'internal', 'location'))
+        self.assertEqual(paddle.REQUIRED_TAX_MODE, {'US': 'external', 'GB': 'internal'})
+        self.assertEqual(fixture('api-price-gb-month.json')['data']['tax_mode'], 'internal')
         self.assertEqual(transport.sent[1], '/prices/' + price)
         with Transport(body={'data': []}) as transport:
             self.assertEqual(PaddleClient().list_customers('member+pass@example.test'), [])
-        self.assertEqual(transport.sent[1], '/customers?email=member%2Bpass%40example.test')
+        self.assertEqual(transport.sent[1], '/customers?email=member%2Bpass%40example.test&per_page=50')
+        with Transport() as transport, self.assertRaises(DomainError):
+            PaddleClient().list_customers('"a,b"@example.test')
+        transport.connection.request.assert_not_called()
         with Transport(body={'data': {'id': customer}}) as transport:
             PaddleClient().create_customer('member@example.test')
         self.assertEqual(transport.sent[:3], ('POST', '/customers', {'email': 'member@example.test'}))
         with Transport(body=fixture('api-portal-session.json')) as transport:
             session = PaddleClient().create_portal_session(customer, ['sub_01fixtureusmonth0000000000'])
         self.assertIn('overview', session['urls']['general'])
+        self.assertIn('view_subscription', session['urls']['subscriptions'][0])
         self.assertEqual(transport.sent[:3], ('POST', f'/customers/{customer}/portal-sessions', {'subscription_ids': ['sub_01fixtureusmonth0000000000']}))
         adjustment = 'adj_01fixtureusrefund000000000'
         with Transport(body=fixture('api-adjustment-us-refund-approved.json')) as transport:
             self.assertEqual(PaddleClient().get_adjustment(adjustment)['status'], 'approved')
-        self.assertEqual(transport.sent[1], '/adjustments?id=' + adjustment)
+        self.assertEqual(transport.sent[1], f'/adjustments?id={adjustment}&per_page=50')
         with Transport(body={'data': []}), self.assertRaises(DomainError):
             PaddleClient().get_adjustment(adjustment)
         with Transport(body=fixture('api-adjustment-us-refund-approved.json')) as transport:
             self.assertEqual(len(PaddleClient().list_adjustments(TXN)), 1)
-        self.assertEqual(transport.sent[1], '/adjustments?transaction_id=' + TXN)
+        self.assertEqual(transport.sent[1], f'/adjustments?transaction_id={TXN}&per_page=50')
         with Transport(body={'data': [1]}), self.assertRaises(DomainError) as error:
             PaddleClient().list_adjustments(TXN)
         self.assertEqual(error.exception.code, 'provider_response_invalid')
+
+    def test_list_adjustments_follows_pagination(self):
+        first, second = (fixture('api-adjustment-us-refund-approved.json')['data'][0] for _ in range(2))
+        second = {**second, 'id': 'adj_01fixtureusrefund000000002'}
+        pages = [
+            {'data': [first], 'meta': {'pagination': {'per_page': 50, 'has_more': True,
+                                                      'next': f'https://sandbox-api.paddle.com/adjustments?transaction_id={TXN}&after={first["id"]}&per_page=50'}}},
+            {'data': [second], 'meta': {'pagination': {'per_page': 50, 'has_more': False, 'next': None}}},
+        ]
+        with patch('billing.provider_http.request_json', side_effect=pages) as exchange:
+            rows = PaddleClient().list_adjustments(TXN)
+        self.assertEqual([row['id'] for row in rows], [first['id'], second['id']])
+        self.assertEqual([c.args[2] for c in exchange.call_args_list],
+                         [f'/adjustments?transaction_id={TXN}&per_page=50', f'/adjustments?transaction_id={TXN}&after={first["id"]}&per_page=50'])
+        foreign = {'data': [first], 'meta': {'pagination': {'has_more': True, 'next': 'https://evil.example/adjustments'}}}
+        with patch('billing.provider_http.request_json', return_value=foreign), self.assertRaises(DomainError) as error:
+            PaddleClient().list_adjustments(TXN)
+        self.assertEqual(error.exception.code, 'provider_response_invalid')
+        endless = {'data': [first], 'meta': {'pagination': {'has_more': True, 'next': 'https://sandbox-api.paddle.com/adjustments?after=x'}}}
+        with patch('billing.provider_http.request_json', return_value=endless) as exchange, self.assertRaises(DomainError) as error:
+            PaddleClient().list_adjustments(TXN)
+        self.assertEqual((error.exception.code, exchange.call_count), ('provider_search_incomplete', paddle.MAX_PAGES))
 
     def test_razorpay_uses_the_same_bounded_exchange(self):
         from .razorpay import RazorpayClient

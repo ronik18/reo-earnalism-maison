@@ -1,11 +1,21 @@
-"""Signed Paddle webhook receipts (spec 4.4): verify the raw body, store ids and the body hash, queue reconciliation.
+"""Signed Paddle webhook receipts (spec 4.4): verify the raw body, store ids and body hashes, queue reconciliation.
 
 No raw payload is retained and nothing is granted here: the `payment_event_reconcile` job re-reads the transaction,
-subscription or adjustment from Paddle's API before any effect (C6). Replays inside the 300-second window are
-harmless: the receipt is deduplicated on Paddle's `event_id` and a reused id with a different body is refused.
+subscription or adjustment from Paddle's API before any effect (C6).
+
+Delivery is at least once, and a replay (dashboard, API or simulator) is a new notification with a new
+`notification_id` for the same `event_id` (https://developer.paddle.com/webhooks/about/how-webhooks-work.md,
+https://developer.paddle.com/api-reference/notifications/replay-notification.md). So the receipt is deduplicated on
+`event_id` plus a content hash of the parsed body without `notification_id`: a replay is `duplicate: true`, while the
+same `event_id` with different content is refused 409 (tampering). The raw-body hash of each delivery is kept on its
+job for audit.
+
+Signature (https://developer.paddle.com/webhooks/about/signature-verification.md): `Paddle-Signature: ts=…;h1=…`,
+HMAC-SHA256 with the destination secret over `ts + ":" + raw body`, hex. Paddle's SDKs allow 5 s; 300 s is our choice.
 """
 import hashlib
 import hmac
+import json
 import re
 
 from django.db import transaction
@@ -28,7 +38,7 @@ HANDLED_TYPES = {
     'subscription.resumed': 'sub',
     'adjustment.created': 'adj', 'adjustment.updated': 'adj',
 }
-_EVENT_ID = re.compile(r'evt_[A-Za-z0-9]{1,124}')
+_EVENT_ID = re.compile(r'evt_[a-z0-9]{26}')  # https://developer.paddle.com/api-reference/about/paddle-ids.md
 _TS = re.compile(r'[0-9]{1,12}')
 _H1 = re.compile(r'[0-9a-f]{64}')
 
@@ -63,12 +73,21 @@ def verify_signature(raw: bytes, header: 'str | None', secrets: tuple, now: int)
         raise DomainError('webhook_timestamp_out_of_range', 'Webhook timestamp is outside the accepted window.', 400)
 
 
+def content_sha256(data: dict) -> str:
+    """SHA-256 of the canonical JSON of the verified body without `notification_id` (the per-delivery id)."""
+    content = {key: value for key, value in data.items() if key != 'notification_id'}
+    return hashlib.sha256(json.dumps(content, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
+
+
 @transaction.atomic
 def receive_event(data: dict, body_sha256: str) -> dict:
     """Store one receipt per Paddle `event_id` and one `payment_event_reconcile` job for it.
 
-    Job payload (preflight F22): `provider='paddle'`, `event_id` = the PaymentEvent pk (the dedupe key, as for
-    Razorpay), `provider_event_id`, `body_sha256`, `event_type`, `resource_id` (`data.id`, prefix-checked by type).
+    `body_sha256` is the raw-body hash of this delivery. `PaymentEvent.body_sha256` holds the content hash (see
+    `content_sha256`), the event's identity. Job payload (preflight F22): `provider='paddle'`, `event_id` = the
+    PaymentEvent pk (the dedupe key, as for Razorpay), `provider_event_id`, `body_sha256` (content hash, equal to the
+    receipt's), `raw_body_sha256` (first delivery's raw body, audit), `event_type`, `resource_id` (`data.id`,
+    prefix-checked by type).
     """
     if not isinstance(data, dict):
         raise DomainError('invalid_webhook', 'An event object is required.', 400)
@@ -77,13 +96,16 @@ def receive_event(data: dict, body_sha256: str) -> dict:
         raise DomainError('invalid_webhook', 'A bounded event ID is required.', 400)
     event_type = data.get('event_type')
     event_type = event_type if isinstance(event_type, str) and 0 < len(event_type) <= 64 else 'unknown'
+    content = content_sha256(data)
     event, created = PaymentEvent.objects.get_or_create(provider='paddle', provider_event_id=event_id, defaults={
-        'body_sha256': body_sha256, 'status': 'received', 'event_type': event_type})
+        'body_sha256': content, 'status': 'received', 'event_type': event_type})
     event = PaymentEvent.objects.select_for_update().get(pk=event.pk)
-    if event.body_sha256 != body_sha256:
+    if event.body_sha256 != content:
         raise DomainError('event_payload_mismatch', 'An event ID was reused with different content.', 409)
-    payload = {'provider': 'paddle', 'event_id': str(event.id), 'provider_event_id': event_id, 'body_sha256': body_sha256,
-               'event_type': event_type, 'resource_id': ''}
+    if not created:
+        return {'received': True, 'duplicate': True}
+    payload = {'provider': 'paddle', 'event_id': str(event.id), 'provider_event_id': event_id, 'body_sha256': content,
+               'raw_body_sha256': body_sha256, 'event_type': event_type, 'resource_id': ''}
     error = 'event_not_supported'
     prefix = HANDLED_TYPES.get(event_type)
     if prefix:
@@ -96,4 +118,4 @@ def receive_event(data: dict, body_sha256: str) -> dict:
     OutboxJob.objects.get_or_create(dedupe_key=f'payment-event:{event.id}', defaults={
         'kind': 'payment_event_reconcile', 'payload': payload, 'status': 'blocked' if error else 'pending',
         'error_code': error, 'not_before': timezone.now()})
-    return {'received': True, 'duplicate': not created}
+    return {'received': True, 'duplicate': False}

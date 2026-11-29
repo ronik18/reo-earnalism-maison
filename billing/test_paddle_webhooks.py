@@ -17,7 +17,7 @@ from .paddle_webhooks import receive_event, verify_signature
 FIXTURES = Path(__file__).resolve().parent / 'fixtures' / 'paddle'
 SECRET = 'pdl_ntfset_fixture_current'
 PREVIOUS = 'pdl_ntfset_fixture_previous'
-SANDBOX = dict(PADDLE_ENABLED=True, PADDLE_ENV='sandbox', PADDLE_API_KEY='fixture-paddle-key', PADDLE_CLIENT_TOKEN='test_fixturetoken',
+SANDBOX = dict(PADDLE_ENABLED=True, PADDLE_ENV='sandbox', PADDLE_API_KEY='pdl_sdbx_apikey_fixture', PADDLE_CLIENT_TOKEN='test_fixturetoken',
                PADDLE_WEBHOOK_SECRETS=(SECRET, PREVIOUS))
 
 
@@ -96,12 +96,14 @@ class WebhookIntakeTests(TestCase):
         event = PaymentEvent.objects.get()
         self.assertEqual((event.provider, event.provider_event_id, event.event_type, event.status),
                          ('paddle', 'evt_01fixturetxncompleted00000', 'transaction.completed', 'received'))
-        self.assertEqual(event.body_sha256, hashlib.sha256(raw).hexdigest())
+        from .paddle_webhooks import content_sha256
+        self.assertEqual(event.body_sha256, content_sha256(json.loads(raw)))
         job = OutboxJob.objects.get(kind='payment_event_reconcile')
         self.assertEqual(job.status, 'pending')
         self.assertEqual(job.dedupe_key, f'payment-event:{event.id}')
         self.assertEqual(job.payload, {'provider': 'paddle', 'event_id': str(event.id), 'provider_event_id': event.provider_event_id,
-                                       'body_sha256': event.body_sha256, 'event_type': 'transaction.completed',
+                                       'body_sha256': event.body_sha256, 'raw_body_sha256': hashlib.sha256(raw).hexdigest(),
+                                       'event_type': 'transaction.completed',
                                        'resource_id': 'txn_01fixtureusfirst0000000000'})
         # Only ids and the body hash are kept: no customer, address or money fact from the body.
         self.assertNotIn('ctm_', json.dumps(job.payload))
@@ -115,16 +117,34 @@ class WebhookIntakeTests(TestCase):
                 self.assertEqual(self.send(fixture_bytes(name)).status_code, 200)
                 self.assertEqual(OutboxJob.objects.get(payload__resource_id=resource).status, 'pending')
 
-    def test_reused_event_id_with_new_body_is_409(self):
+    def test_reused_event_id_with_changed_payload_is_409(self):
         raw = fixture_bytes('event-transaction-completed.json')
         self.assertEqual(self.send(raw).status_code, 200)
-        changed = raw.replace(b'"occurred_at":"2026-12-01T00:01:01Z"', b'"occurred_at":"2026-12-01T00:01:02Z"')
-        self.assertNotEqual(changed, raw)
-        response = self.send(changed)
-        self.assertEqual(response.status_code, 409)
-        self.assertEqual(response.json()['code'], 'event_payload_mismatch')
+        for old, new in [(b'"occurred_at":"2026-12-01T00:01:01Z"', b'"occurred_at":"2026-12-01T00:01:02Z"'), (b'"432"', b'"431"'),
+                         (b'"event_type":"transaction.completed"', b'"event_type":"transaction.paid"')]:
+            with self.subTest(change=new):
+                changed = raw.replace(old, new)
+                self.assertNotEqual(changed, raw)
+                response = self.send(changed)
+                self.assertEqual((response.status_code, response.json()['code']), (409, 'event_payload_mismatch'))
         self.assertEqual(PaymentEvent.objects.count(), 1)
         self.assertEqual(OutboxJob.objects.count(), 1)
+
+    def test_paddle_replay_with_new_notification_id_is_duplicate(self):
+        # A replay is a new notification (new notification_id) for the same event_id:
+        # https://developer.paddle.com/api-reference/notifications/replay-notification.md
+        raw = fixture_bytes('event-transaction-completed.json')
+        self.assertEqual(self.send(raw).json(), {'received': True, 'duplicate': False})
+        body = json.loads(raw)
+        body['notification_id'] = 'ntf_01fixturereplay00000000000'
+        replay = json.dumps(body, indent=1).encode()  # different bytes and key layout, same content
+        self.assertNotEqual(hashlib.sha256(replay).hexdigest(), hashlib.sha256(raw).hexdigest())
+        response = self.send(replay)
+        self.assertEqual((response.status_code, response.json()), (200, {'received': True, 'duplicate': True}))
+        event = PaymentEvent.objects.get()
+        job = OutboxJob.objects.get(kind='payment_event_reconcile')
+        self.assertEqual(job.payload['body_sha256'], event.body_sha256)
+        self.assertEqual(job.payload['raw_body_sha256'], hashlib.sha256(raw).hexdigest())
 
     def test_duplicate_event_is_single_job(self):
         raw = fixture_bytes('event-transaction-completed.json')
@@ -147,14 +167,15 @@ class WebhookIntakeTests(TestCase):
 
     def test_handled_event_with_malformed_resource_is_incomplete(self):
         body = json.loads(fixture_bytes('event-transaction-completed.json'))
-        body['event_id'] = 'evt_01fixtureincomplete000000'
+        body['event_id'] = 'evt_01fixtureincomplete0000000'
         body['data']['id'] = 'TXN_UPPER'
         self.assertEqual(self.send(json.dumps(body).encode()).status_code, 200)
         job = OutboxJob.objects.get(kind='payment_event_reconcile')
         self.assertEqual((job.status, job.error_code), ('blocked', 'event_incomplete'))
 
     def test_bad_event_id_or_non_object_is_400(self):
-        for body in [b'[]', b'{"event_type":"transaction.completed"}', b'{"event_id":"evt_has space","data":{}}']:
+        for body in [b'[]', b'{"event_type":"transaction.completed"}', b'{"event_id":"evt_has space","data":{}}',
+                     b'{"event_id":"evt_01FIXTUREUPPER000000000000","data":{}}', b'{"event_id":"evt_short","data":{}}']:
             with self.subTest(body=body):
                 response = self.send(body)
                 self.assertEqual((response.status_code, response.json()['code']), (400, 'invalid_webhook'))

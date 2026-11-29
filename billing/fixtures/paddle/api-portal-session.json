@@ -11,7 +11,8 @@
         {
           "cancel_subscription": "https://customer-portal.paddle.example/cancel",
           "id": "sub_01fixtureusmonth0000000000",
-          "update_subscription_payment_method": "https://customer-portal.paddle.example/payment"
+          "update_subscription_payment_method": "https://customer-portal.paddle.example/payment",
+          "view_subscription": "https://customer-portal.paddle.example/subscription"
         }
       ]
     }
