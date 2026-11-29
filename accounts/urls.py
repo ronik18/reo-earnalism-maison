@@ -8,6 +8,7 @@ urlpatterns=[
  path('auth/google',views.google_start,name='google_login'),path('auth/google/callback',views.google_callback,name='google_callback'),
  path('auth/phone-challenges',views.provider_disabled),path('auth/phone-challenges/<uuid:challenge_id>/verify',views.provider_disabled),
  path('me/profile',views.profile),path('me/preferences',views.preferences),path('me/consents',views.consents),
+ path('me/billing-residence',views.billing_residence),
  path('me/password',views.change_password),path('me/reauthenticate',views.reauthenticate),
  path('me/devices',views.devices),path('me/devices/<uuid:device_id>',views.revoke_device),
  path('me/privacy/requests',views.privacy_requests),path('me/privacy/requests/<uuid:privacy_request_id>',views.privacy_request),

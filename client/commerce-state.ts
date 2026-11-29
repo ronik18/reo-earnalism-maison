@@ -3,28 +3,52 @@ export interface Money {
   amount_minor: number;
   currency: string;
 }
-export interface Checkout {
-  provider: string;
+export interface RazorpayCheckout {
+  provider: "razorpay";
   public_key_id: string;
   provider_order_id: string;
   amount: Money;
   name: string;
   description: string;
 }
-export function validCheckout(
-  checkout: Checkout | null,
-  amount: Money,
-): checkout is Checkout {
+/** Paddle overlay checkout (US/GB): what Paddle.js needs to open the transaction the server created. */
+export interface PaddleCheckout {
+  provider: "paddle";
+  environment: "sandbox" | "production";
+  client_token: string;
+  transaction_id: string;
+  amount: Money;
+}
+export type Checkout = RazorpayCheckout | PaddleCheckout;
+// Paddle client-side tokens: test_ (sandbox) and live_ (production); transaction ids txn_ + 26 lowercase characters.
+const PADDLE_TOKEN = { sandbox: /^test_[A-Za-z0-9]+$/, production: /^live_[A-Za-z0-9]+$/ } as const;
+function sameAmount(checkout: { amount?: Money }, amount: Money): boolean {
   return (
-    !!checkout &&
-    checkout.provider === "razorpay" &&
-    /^rzp_(test|live)_[A-Za-z0-9]+$/.test(checkout.public_key_id) &&
-    /^order_[A-Za-z0-9]+$/.test(checkout.provider_order_id) &&
+    !!checkout.amount &&
     Number.isSafeInteger(amount.amount_minor) &&
     amount.amount_minor > 0 &&
     checkout.amount.amount_minor === amount.amount_minor &&
     checkout.amount.currency === amount.currency
   );
+}
+export function validCheckout(
+  checkout: Checkout | null | undefined,
+  amount: Money,
+): checkout is Checkout {
+  if (!checkout || !sameAmount(checkout, amount)) return false;
+  if (checkout.provider === "razorpay")
+    return (
+      /^rzp_(test|live)_[A-Za-z0-9]+$/.test(checkout.public_key_id) &&
+      /^order_[A-Za-z0-9]+$/.test(checkout.provider_order_id)
+    );
+  if (checkout.provider === "paddle")
+    return (
+      (checkout.environment === "sandbox" || checkout.environment === "production") &&
+      PADDLE_TOKEN[checkout.environment].test(checkout.client_token) &&
+      /^txn_[a-z0-9]{26}$/.test(checkout.transaction_id) &&
+      ["USD", "GBP"].includes(checkout.amount.currency)
+    );
+  return false;
 }
 export function accessGranted(order: {
   status: string;

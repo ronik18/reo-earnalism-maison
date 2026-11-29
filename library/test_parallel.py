@@ -10,6 +10,7 @@ from django.test import TestCase, override_settings
 from django.utils import timezone
 
 from billing.models import Entitlement
+from billing.testing import paid_order
 from library.models import Edition, Paragraph, Revision, Rights, Unit, Work
 from library.services import parallel_companion, prepare_reader_package
 
@@ -124,7 +125,8 @@ class ParallelCompanionTests(TestCase):
 
     def pass_entitlement(self, formats=('reader', 'audio'), scope='platform', edition=None, source='subscription_invoice'):
         now = timezone.now()
-        return Entitlement.objects.create(grant_key=f'pass:{uuid.uuid4()}', user=self.member, source=source, scope=scope,
+        order = paid_order(self.member, subscription=True) if source == 'subscription_invoice' else paid_order(self.member) if source == 'one_time_order' else None
+        return Entitlement.objects.create(grant_key=f'pass:{uuid.uuid4()}', user=self.member, source=source, scope=scope, order=order,
                                           edition=edition, formats=list(formats), valid_from=now - timedelta(minutes=1),
                                           valid_until=now + timedelta(days=30))
 

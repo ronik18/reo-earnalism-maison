@@ -1,0 +1,25 @@
+{
+  "data": {
+    "billing_cycle": {
+      "frequency": 1,
+      "interval": "month"
+    },
+    "description": "Earnalism Pass (fixture)",
+    "id": "pri_01fixturegbmonth0000000000",
+    "product_id": "pro_01fixturepass0000000000000",
+    "quantity": {
+      "maximum": 1,
+      "minimum": 1
+    },
+    "status": "active",
+    "tax_mode": "internal",
+    "trial_period": null,
+    "unit_price": {
+      "amount": "349",
+      "currency_code": "GBP"
+    }
+  },
+  "meta": {
+    "request_id": "fixture"
+  }
+}

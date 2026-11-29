@@ -14,6 +14,7 @@ def process_subscription_job(job):
     if job.payload.get('action')=='mandate.revoke':return revoke_token(job)
     if job.payload.get('action')!='subscription.cancel':
         raise DomainError('provider_not_qualified','Unsupported existing-agreement operation.',409)
+    if job.payload.get('provider')=='paddle':return paddle_cancel(job)
     mode,_,_=qualified_mode()
     if job.payload.get('provider_mode') not in ['test','live'] or job.payload['provider_mode']!=mode:
         raise DomainError('provider_not_qualified','Queued agreement mode does not match the configured merchant mode.',409)
@@ -201,3 +202,139 @@ def process_token_cancelled_event(event,payload):
         if locked.status!='applied':
             finish_revocation(row);locked.status='applied';locked.save(update_fields=['status'])
     return {'received':True,'mandate_id':str(row.pk),'revoked':True}
+
+
+# Paddle period-end cancellation (spec 4.6, D9, C4; preflight F26).
+# Paddle refuses subscription changes within 30 minutes of the next billing date with `subscription_locked_renewal`
+# (https://developer.paddle.com/errors/subscriptions/subscription_locked_renewal.md). That refusal is definitive (nothing
+# changed in Paddle), so the attempt marker is cleared and the same job is due again 30 minutes later through the
+# existing `confirmation_not_before` hook of `core/jobs.py` (F26); the member's intent stays recorded.
+LOCKED_RENEWAL='subscription_locked_renewal'
+LOCKED_WINDOW=timedelta(minutes=30)
+
+
+def _paddle_facts(record,identity,customer,immediate=False):
+    from .paddle_lifecycle import STATUS_MAP
+    if not isinstance(record,dict) or record.get('id')!=identity or record.get('customer_id')!=customer or record.get('status') not in STATUS_MAP:
+        reject('Paddle subscription identity or status does not match the owned agreement.')
+    change=record.get('scheduled_change') if isinstance(record.get('scheduled_change'),dict) else {}
+    # An immediate cancel is done only once Paddle reports `canceled`; a scheduled change does not stop a renewal now.
+    return record['status'],record['status']=='canceled' or (not immediate and change.get('action')=='cancel')
+
+
+def _paddle_submit(job,client,identity,customer,attempted,immediate=False):
+    """One cancel POST per decision: attempt marker first; a locked-renewal refusal clears it for the next window.
+    Returns (provider_status, accepted) or None when Paddle refused inside the renewal window."""
+    if attempted:
+        # Paddle still shows no scheduled cancellation and the earlier POST's outcome is unknown: never repeat it.
+        reject('Cancellation submission outcome remains unknown; no repeated POST is allowed.')
+    with transaction.atomic():
+        current=OutboxJob.objects.select_for_update().get(pk=job.pk)
+        if current.payload.get('provider_cancel_attempted'):reject('Cancellation submission already attempted.')
+        current.payload={**current.payload,'provider_cancel_attempted':True};current.save(update_fields=['payload'])
+    try:
+        record=client.cancel_subscription(identity,effective_from='immediately') if immediate else client.cancel_subscription(identity)
+    except DomainError as error:
+        if getattr(error,'provider_error_code',None)!=LOCKED_RENEWAL:raise
+        with transaction.atomic():
+            current=OutboxJob.objects.select_for_update().get(pk=job.pk)
+            current.payload={**current.payload,'provider_cancel_attempted':False,'provider_cancel_locked_at':timezone.now().isoformat()}
+            current.save(update_fields=['payload'])
+        return None
+    status,accepted=_paddle_facts(record,identity,customer,immediate)
+    if not accepted:reject('Paddle accepted the request but shows no cancellation; staff review is required.')
+    return status,accepted
+
+
+def _locked_result(result):
+    return {**result,'cycle_end_request_accepted':False,'awaiting_provider_confirmation':True,'confirmation_poll_seconds':1800,
+            'confirmation_not_before':(timezone.now()+LOCKED_WINDOW).isoformat()}
+
+
+def paddle_cancel(job):
+    from . import paddle
+    from .gates import provider_mode
+    from .paddle_lifecycle import STATUS_MAP
+    if job.payload.get('orphan') is True:return paddle_orphan_cancel(job)
+    mode=provider_mode('paddle')
+    if job.payload.get('provider_mode')!=mode:
+        raise DomainError('provider_not_qualified','Queued agreement mode does not match the configured Paddle environment.',409)
+    with transaction.atomic():
+        sub=Subscription.objects.select_for_update().select_related('plan__offer').get(pk=job.payload['resource_id'])
+        immediate=job.payload.get('effective_from')=='immediately'
+        # Immediate cancel only after a chargeback, or for a test-only sandbox subscription at the end of a qualification
+        # run (owner answer (b), 29 Nov 2026); every other cancel is period-end.
+        qualification=job.payload.get('reason')=='qualification' and sub.plan.offer.test_only is True and mode=='sandbox'
+        if sub.user_id!=job.actor_id or not sub.cancel_at_period_end or (immediate and not (sub.disputed_at or qualification)):
+            reject('Cancellation intent does not match the owned agreement.')
+        if sub.provider!='paddle' or not sub.provider_subscription_id or not sub.provider_customer_id or sub.plan.offer.test_only!=(mode=='sandbox'):
+            raise DomainError('provider_not_qualified','Agreement is not bound to the configured Paddle environment.',409)
+        if job.payload.get('provider_resource_id')!=sub.provider_subscription_id:
+            raise DomainError('provider_not_qualified','Queued provider agreement identity is missing or changed.',409)
+        identity=paddle.provider_id(sub.provider_subscription_id,'sub');customer=sub.provider_customer_id
+        current=OutboxJob.objects.select_for_update().get(pk=job.pk)
+        accepted=bool(current.payload.get('provider_cancel_accepted'));attempted=bool(current.payload.get('provider_cancel_attempted'))
+    client=paddle.PaddleClient()
+    status,scheduled=_paddle_facts(client.get_subscription(identity),identity,customer,immediate)
+    accepted=(accepted and not immediate) or scheduled
+    if not accepted:
+        submitted=_paddle_submit(job,client,identity,customer,attempted,immediate)
+        if submitted is None:
+            return _locked_result({'subscription_id':str(sub.pk),'status':sub.status,'provider_status':status})
+        status,accepted=submitted
+    with transaction.atomic():
+        row=Subscription.objects.select_for_update().get(pk=sub.pk)
+        if row.provider_subscription_id!=identity or row.user_id!=job.actor_id:
+            reject('Subscription ownership or provider identity changed.')
+        # Status only: earned periods, paid_through and entitlements are never changed here (never shortened).
+        before=(row.provider_status,row.status,row.next_charge_at)
+        row.provider_status=status;row.status=STATUS_MAP[status]
+        if status=='canceled':row.next_charge_at=None
+        if (row.provider_status,row.status,row.next_charge_at)!=before:
+            row.version+=1;row.save(update_fields=['provider_status','status','next_charge_at','version'])
+        current=OutboxJob.objects.select_for_update().get(pk=job.pk)
+        current.payload={**current.payload,'provider_cancel_accepted':True};current.save(update_fields=['payload'])
+    result={'subscription_id':str(row.pk),'status':row.status,'cycle_end_request_accepted':accepted,'provider_status':status}
+    if status!='canceled':
+        # Accepted and scheduled: confirm the end once the paid period is over (GET only).
+        result.update(awaiting_provider_confirmation=True,confirmation_poll_seconds=900)
+        if row.current_period_end and row.current_period_end>timezone.now():
+            result['confirmation_not_before']=(row.current_period_end+timedelta(seconds=60)).isoformat()
+    return result
+
+
+def queue_orphan_cancel(order,payment,subscription_id,customer_id,mode):
+    """A Paddle subscription whose payment went to review has no Maison Subscription (Task 5 review, minor 5): stop its
+    renewals at the end of the current period (the only cancel mode the approved design uses, spec 4.1). Its charges go
+    to refund review; the refund itself stays a staff decision."""
+    job,_=OutboxJob.objects.get_or_create(dedupe_key=f'paddle.orphan_cancel:{subscription_id}:{payment.id}',defaults={
+        'kind':'subscription_reconcile','actor':order.user,'not_before':timezone.now(),'payload':{
+            'action':'subscription.cancel','provider':'paddle','orphan':True,'provider_mode':mode,'order_id':str(order.id),
+            'payment_id':str(payment.id),'provider_resource_id':subscription_id,'provider_customer_id':customer_id}})
+    return job
+
+
+def paddle_orphan_cancel(job):
+    from . import paddle
+    from .gates import provider_mode
+    from .models import Order
+    mode=provider_mode('paddle')
+    if job.payload.get('provider_mode')!=mode:
+        raise DomainError('provider_not_qualified','Queued agreement mode does not match the configured Paddle environment.',409)
+    with transaction.atomic():
+        order=Order.objects.select_for_update().get(pk=job.payload['order_id'])
+        if order.user_id!=job.actor_id or order.provider!='paddle' or order.test_only!=(mode=='sandbox'):
+            reject('Orphan cancellation does not match its reviewed order.')
+        identity=paddle.provider_id(job.payload.get('provider_resource_id'),'sub')
+        customer=paddle.provider_id(job.payload.get('provider_customer_id'),'ctm')
+        if Subscription.objects.filter(provider='paddle',provider_subscription_id=identity).exists():
+            # Bound since (e.g. staff resolution): the member's own cancel flow owns it now.
+            return {'provider_subscription_id':identity,'orphan':False}
+        current=OutboxJob.objects.select_for_update().get(pk=job.pk);attempted=bool(current.payload.get('provider_cancel_attempted'))
+    client=paddle.PaddleClient()
+    status,scheduled=_paddle_facts(client.get_subscription(identity),identity,customer)
+    if not scheduled:
+        submitted=_paddle_submit(job,client,identity,customer,attempted)
+        if submitted is None:return _locked_result({'provider_subscription_id':identity,'provider_status':status})
+        status,scheduled=submitted
+    return {'provider_subscription_id':identity,'provider_status':status,'cycle_end_request_accepted':True,'orphan':True}

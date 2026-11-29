@@ -11,8 +11,18 @@ from .subscription_models import Subscription,Mandate
 
 def iso(value):return value.isoformat().replace('+00:00','Z') if value else None
 
+def manage_available(row):
+    """True when Paddle's customer portal (payment method, Paddle invoices; spec 4.6) can be offered for this agreement:
+    a Paddle subscription bound to its customer, not ended, with Paddle configured for the agreement's environment."""
+    if row.provider!='paddle' or not row.provider_customer_id or not row.provider_subscription_id or row.status in ['cancelled','completed','expired']:return False
+    try:
+        from .paddle import configuration
+        env,_,_=configuration()
+    except DomainError:return False
+    return row.plan.offer.test_only==(env=='sandbox')
+
 def subscription_data(row):
-    return {'subscription_id':str(row.id),'plan_id':str(row.plan_id),'status':row.status,'provider_status':row.provider_status,'cancel_at_period_end':row.cancel_at_period_end,'current_period_start':iso(row.current_period_start),'current_period_end':iso(row.current_period_end),'paid_through':iso(row.paid_through),'next_charge_at':iso(row.next_charge_at),'mandate_id':str(row.mandate_id) if row.mandate_id else None,'version':row.version,'checkout':None}
+    return {'subscription_id':str(row.id),'plan_id':str(row.plan_id),'provider':row.provider,'manage_available':manage_available(row),'status':row.status,'provider_status':row.provider_status,'cancel_at_period_end':row.cancel_at_period_end,'current_period_start':iso(row.current_period_start),'current_period_end':iso(row.current_period_end),'paid_through':iso(row.paid_through),'next_charge_at':iso(row.next_charge_at),'mandate_id':str(row.mandate_id) if row.mandate_id else None,'version':row.version,'checkout':None}
 
 def mandate_data(row):
     return {'mandate_id':str(row.id),'subscription_id':str(row.subscription.id),'status':row.status,'revocation_pending':row.revocation_pending,'method':row.method,'created_at':iso(row.created_at),'revoked_at':iso(row.revoked_at),'version':row.version}
@@ -34,9 +44,46 @@ def queue_intent(user,row,action):
             if action=='mandate.revoke' and row.provider=='razorpay' and row.identity_verified_at and row.provider_mode==mode and row.provider_customer_id and row.provider_token_id:
                 status='pending';error=''
         except DomainError:pass
-    job,created=OutboxJob.objects.get_or_create(dedupe_key=f'{action}:{row.pk}',defaults={'kind':'subscription_reconcile','actor':user,'payload':{'action':action,'resource_id':str(row.pk),'provider_mode':getattr(settings,'RAZORPAY_MODE','test'),'provider':row.provider,'provider_resource_id':row.provider_subscription_id if action=='subscription.cancel' else row.provider_mandate_id},'not_before':timezone.now(),'status':status,'error_code':error})
+    provider_mode=getattr(settings,'RAZORPAY_MODE','test')
+    if action=='subscription.cancel' and row.provider=='paddle':
+        # Paddle period-end cancel (spec 4.6, D9): due only when Paddle is configured for the agreement's environment.
+        provider_mode=getattr(settings,'PADDLE_ENV','sandbox')
+        status='pending' if manage_available(row) else 'blocked';error='' if status=='pending' else 'provider_not_qualified'
+    job,created=OutboxJob.objects.get_or_create(dedupe_key=f'{action}:{row.pk}',defaults={'kind':'subscription_reconcile','actor':user,'payload':{'action':action,'resource_id':str(row.pk),'provider_mode':provider_mode,'provider':row.provider,'provider_resource_id':row.provider_subscription_id if action=='subscription.cancel' else row.provider_mandate_id},'not_before':timezone.now(),'status':status,'error_code':error})
     if not created and action=='mandate.revoke' and status=='pending' and job.status=='blocked' and job.error_code=='provider_token_identity_missing' and not job.payload.get('provider_revoke_attempted'):
         job.status='pending';job.error_code='';job.not_before=timezone.now();job.save(update_fields=['status','error_code','not_before'])
+    return job
+
+def queue_dispute_cancel(row):
+    """Immediate Paddle cancellation after a chargeback (root ruling, Task 6 fix round 1); GET first, one POST."""
+    ready=manage_available(row)
+    job,_=OutboxJob.objects.get_or_create(dedupe_key=f'subscription.cancel:dispute:{row.pk}',defaults={'kind':'subscription_reconcile','actor':row.user,
+        'payload':{'action':'subscription.cancel','resource_id':str(row.pk),'provider':'paddle','provider_mode':getattr(settings,'PADDLE_ENV','sandbox'),
+                   'provider_resource_id':row.provider_subscription_id,'effective_from':'immediately'},
+        'not_before':timezone.now(),'status':'pending' if ready else 'blocked','error_code':'' if ready else 'provider_not_qualified'})
+    return job
+
+def queue_test_cancel(row):
+    """Owner answer (b), 29 Nov 2026: at the end of an attended qualification run the TEST-ONLY Paddle sandbox
+    subscription is cancelled immediately, so the US and GB runs can follow on the same day. Real subscriptions keep
+    period-end cancel (D9): anything that is not a test-only Paddle subscription in sandbox mode is refused here.
+    GET first, one POST (`effective_from=immediately`), done only once Paddle reports `canceled`."""
+    from django.db import transaction
+    from .gates import provider_mode
+    try:mode=provider_mode('paddle')
+    except DomainError:mode=None
+    if row.provider!='paddle' or row.plan.offer.test_only is not True or mode!='sandbox' or not manage_available(row):
+        raise DomainError('immediate_cancel_refused','Only a running test-only Paddle sandbox subscription is cancelled immediately.',409)
+    with transaction.atomic():
+        locked=Subscription.objects.select_for_update().get(pk=row.pk)
+        if not locked.cancel_at_period_end:
+            locked.cancel_at_period_end=True;locked.cancellation_requested_at=timezone.now();locked.version+=1
+            locked.save(update_fields=['cancel_at_period_end','cancellation_requested_at','version'])
+        job,created=OutboxJob.objects.get_or_create(dedupe_key=f'subscription.cancel:qualification:{locked.pk}',defaults={'kind':'subscription_reconcile','actor':locked.user,
+            'payload':{'action':'subscription.cancel','resource_id':str(locked.pk),'provider':'paddle','provider_mode':mode,
+                       'provider_resource_id':locked.provider_subscription_id,'effective_from':'immediately','reason':'qualification'},
+            'not_before':timezone.now(),'status':'pending','error_code':''})
+        if created:audit(locked.user,'subscription.qualification_cancel_requested',locked,{'effective_from':'immediately'})
     return job
 
 def cancel_existing(user,subscription_id,data,base,key):
@@ -96,6 +143,23 @@ def cancel(request,subscription_id):
     require_fresh(request)
     status,result=cancel_existing(request.user,subscription_id,body(request,'CancelSubscriptionInput'),expected_version(request),operation_key(request))
     return api_response(result,status,version=result['version'])
+
+@json_endpoint(('POST',))
+def portal(request,subscription_id):
+    """Paddle customer portal link (spec 4.6): payment method and Paddle invoices. Fresh session; the link is temporary,
+    returned once with `Cache-Control: private, no-store` (api_response) and never stored or logged."""
+    require_fresh(request)
+    if request.body:json_body(request,set())
+    row=own_subscription(request.user,subscription_id)
+    if not manage_available(row):raise DomainError('portal_unavailable','A Paddle customer portal is not available for this subscription.',409)
+    from . import paddle
+    session=paddle.PaddleClient().create_portal_session(row.provider_customer_id,[row.provider_subscription_id])
+    urls=session.get('urls') if isinstance(session.get('urls'),dict) else {}
+    general=urls.get('general') if isinstance(urls.get('general'),dict) else {}
+    url=general.get('overview')
+    if session.get('customer_id')!=row.provider_customer_id or not isinstance(url,str) or not url.startswith('https://') or len(url)>2048 or any(c in url for c in '\r\n '):
+        raise DomainError('provider_response_invalid','Paddle portal session is invalid.',503)
+    return api_response({'url':url,'expires':'session'})
 
 @json_endpoint(('GET',))
 def mandates(request):

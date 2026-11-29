@@ -42,6 +42,12 @@ class DeviceSessionMiddleware:
         return response
 
 
+# Every server-rendered '<str:locale>/staff/...' route (web/urls.py) is privileged; the
+# locale segment accepts any value, so match any first segment on path_info, the string
+# the URL resolver routes on (security finding F4).
+STAFF_PAGE=re.compile(r'^/[^/]+/staff/')
+
+
 class StaffMFAMiddleware:
     """Protect privileged entrypoints without overwriting the email-verification field."""
     def __init__(self,get_response):self.get_response=get_response
@@ -53,13 +59,10 @@ class StaffMFAMiddleware:
                 from .mfa import verified_device
                 request.user.staff_mfa_verified=bool(verified_device(request))
             else:request.user.staff_mfa_verified=False
-        # Every server-rendered '<str:locale>/staff/...' route (web/urls.py) is privileged too; match on path_info,
-        # the same string the URL resolver routes on, so no locale value or script prefix steps around the gate.
-        staff_page=re.match(r'/[^/]+/staff/',request.path_info) is not None
-        privileged=request.path.startswith('/api/v1/staff/') or request.path.startswith('/admin/') or staff_page
+        privileged=request.path.startswith('/api/v1/staff/') or request.path.startswith('/admin/') or bool(STAFF_PAGE.match(request.path_info))
         if (required and privileged and request.path not in ['/admin/login/','/admin/logout/']
             and staff and not request.user.staff_mfa_verified):
-            if request.path.startswith('/admin/') or staff_page:
+            if request.path.startswith('/admin/') or STAFF_PAGE.match(request.path_info):
                 from django.shortcuts import redirect
                 return redirect('/en/settings/?mfa=required')
             from core.api import problem,DomainError

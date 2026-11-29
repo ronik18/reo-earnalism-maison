@@ -120,6 +120,8 @@ stays `eav.cast/1`. All wording and numbers are data in `references/expressive.j
 - **Overlong check.** Import also lists `suspect_overlong` units (advisory): speech (padding cut)
   slower than 0.55 x the voice's median chars/s, or an unsegmented line with a 1.6 s silence inside
   it (`qc.overlong_suspects`): repeated, babbled or stalled takes. Redo them with `--redo-units`.
+- **Quality score.** Every expressive narration is scored and looped to ≥ 80 before it is used:
+  see "Quality score (gate ≥ 80)" below.
 - **Provenance.** `job.json` `cast.expressive` (table sha256, tone, mood count, room-tone settings);
   film and bundle `timing.json` `expressive` (tone, room tone, per-unit pause rule and segment gaps)
   and `unit_voices` with each segment's description and mood/emotion.
@@ -204,3 +206,39 @@ source job stays the current narration, the old take stays on disk, and films or
 before are no longer current); a take still suspect is recorded (`narration/unit_redo_suspect`)
 and the unit keeps its take and its flag. `status` lists both. `retire <redo job>` reverts the
 unit to the take used before it.
+
+## Quality score (gate ≥ 80)
+
+Owner goal (28 Nov 2026): at least 80.0/100 for every title before it goes live, reached
+proactively. `eav score <job_id> --root <dir>` (`eav.quality`) scores the current takes of a film
+narration job or chunk group (redone takes included, exactly as film and bundle-audio use them),
+each line measured as its mix plays it: for an expressive title after the tidy and levelling above,
+otherwise raw. Seven categories, 100 points: truncation 30 (no speech, at the ~30 s cut-off, or speech
+faster than 1.6 x the voice's median chars/s), pacing 15 (rushed > 1.3 x, dragging or an extra sound
+< 0.6 x), level 15 (6 dB off the voice's typical level, or an 8 dB jump from the previous line),
+clipping 10, dropout 15 (a silence over 1.6 s inside the line), abrupt end 10 (the take's last frame
+above -28 dB) and edges 5 (over 0.8 s lead or 1.5 s trail). Each category loses its weight linearly as
+the share of its flagged lines goes from 0 to 4 % (1 % costs a quarter). Medians are per voice, from
+single-voice lines of at least 40 characters; the rate tests judge lines of at least 25.
+
+- **Output.** `quality/<job_id>.json` (`eav.quality/1`: score, categories, lines, minutes, voice
+  medians, flagged lines with their reasons and the sha256 of every take scored) and a record event
+  `quality/scored` (score, categories, json sha256, the takes' set sha256). It prints the lines
+  grouped by action: `redo` (truncation, pacing, dropout, abrupt end: a new take fixes them) and
+  `listen` (level, clipping, edges: the mix handles them).
+- **The loop.** `import` scores an expressive job as soon as its whole group is imported (and again
+  after each redo import; advisory, the import stands). Below 80 the `Next:` line names one
+  `job narration --redo-units <chunk>:<keys>` per chunk; `score <job_id> --redo --rates <rates.json>`
+  builds them itself. Run and import them (Colab, or `modal-request <id> --colab-units 0`), then
+  `score` again, until ≥ 80. A unit already in a pending redo job (built, not imported or ended) is
+  never built again; a unit gets at most 3 redo rounds (imported redos plus pending ones), then it
+  is a `listen` line ("redone 3 times").
+- **The gate.** `film`, `bundle-audio` and `preview` refuse an expressive title whose latest score
+  of the job is missing, stale (scored against other takes: the set of take sha256 differs) or below
+  80; the Stop names `score <job_id> --redo`. Owner override: `--accept-score <score>` naming the
+  exact current score (recorded as `quality/accepted`, and in the film artifact, bundle event and
+  preview record), only after listening to the flagged lines. Titles without `tone` (বিচারক) are
+  never gated and behave exactly as before. `status` shows each job's latest score.
+- **What it is not.** The score is signal-level: it cannot hear a mispronounced, wrong or repeated
+  word, the wrong emotion or a voice mix-up. It finds lines worth redoing; the owner's listen of the
+  first package stays the final approval, and every other dimension stays `unassessed`.

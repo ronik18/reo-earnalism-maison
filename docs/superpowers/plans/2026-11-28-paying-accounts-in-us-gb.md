@@ -23,6 +23,7 @@
 - Revenue and the 30% reinvestment set-aside (`MAISON_REINVEST_SHARE_PERCENT`) are per currency, never converted.
 - Webhook verification: Paddle `Paddle-Signature: ts=…;h1=…`, HMAC-SHA256 over `"{ts}:{raw_body}"`, any matching `h1`, tolerance `300` seconds, before JSON parsing; dedupe on `event_id`.
 - No real network in tests: every provider call is patched (`patch('billing.paddle.PaddleClient')`, `patch('billing.checkout.RazorpayClient')`).
+- Patching convention (preflight F21): Paddle code calls the client **through its module** (`from . import paddle` … `paddle.PaddleClient()`, never `from .paddle import PaddleClient`), so the single patch target for every Paddle test is `billing.paddle.PaddleClient`. Adapter-level tests patch the transport `http.client.HTTPSConnection` (shared by both adapters through `billing/provider_http.py`). Razorpay keeps its existing target `billing.checkout.RazorpayClient`.
 - No mutation is retried blindly: persist an attempt marker before each provider POST; an unknown outcome becomes `awaiting_resolution` and a GET-only reconciliation.
 - Copy rules: no countdowns, no pre-ticked boxes, no retention offers; D9 cancel = "Review cancellation" then "Confirm cancellation request" (password only when the session is not fresh); every string in `web/i18n.py` in English and Bengali.
 - Secrets only via the secure credential form or Render environment, never chat, repository or evidence files.

@@ -16,6 +16,7 @@ from django.utils import timezone
 from django.utils.html import escape
 
 from billing.models import Entitlement
+from billing.testing import paid_order
 from library import services
 from library.models import Edition, Paragraph
 
@@ -122,7 +123,7 @@ class ParallelReaderTests(TestCase):
         self.translate()
         self.assertNotIn('parallel-toggle', self.read())
         now = timezone.now()
-        Entitlement.objects.create(grant_key=f'pass:{uuid.uuid4()}', user=self.member, source='subscription_invoice', scope='platform',
+        Entitlement.objects.create(grant_key=f'pass:{uuid.uuid4()}', user=self.member, source='subscription_invoice', scope='platform', order=paid_order(self.member, subscription=True),
                                    formats=['reader', 'audio'], valid_from=now - timedelta(minutes=1), valid_until=now + timedelta(days=30))
         self.assertIn('id="parallel-toggle"', self.read())
 

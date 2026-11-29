@@ -90,6 +90,8 @@ Reserve the local order/idempotency association first, commit, then make the pro
 
 One-time verification computes `HMAC_SHA256(stored_provider_order_id + "|" + payment_id, key_secret)` with a constant-time compare, checking that callback order ID equals the stored value. Then verify provider merchant/environment, ownership, exact amount/currency and capture status. Valid signature alone does not grant access. A captured payment transition locks the order and writes unique payment, paid state, entitlement and receipt/outbox in one transaction. Delayed callbacks or duplicate webhook/verify races converge on the same rows. [Razorpay checkout verification](https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps).
 
+Paddle (US/GB, Paddle amendment 28 Nov 2026): the worker creates the transaction (`custom_data` = Maison order id and member public id) after re-checking the Paddle price, and `Order.checkout` is `PaddleCheckout` `{provider:'paddle', environment, client_token, transaction_id, amount}`. `POST /commerce/orders/{id}/verify` takes an empty body (`PaddleVerificationInput`) and only queues the GET-only `order_payment_reconcile` job; access appears after a worker reads the completed transaction from Paddle's API. An unknown transaction-create outcome is never retried: the order lapses at `expires_at` and a late completion goes to review or refund. `Subscription` adds `provider` and `manage_available`; `Offer.auto_renews` is true only for `pass_subscription`.
+
 Member refund requests are policy-review intents, not immediate promises or client-selected amounts. Staff approval requires fresh authentication, permission, reason and CAS; lock captured payment and enforce amount not exceeding captured less pending/processed refunds. States are requested → approved → submitted → pending → processed or failed; a requested item may be rejected. Do not mark a pending provider response processed. An ambiguous provider request is reconciled before a retry. Full processed refund revokes the grants sourced by that purchase; partial refund preserves existing access by default, with any adjustment an explicit separately audited owner policy action, never an inferred duration conversion. Already-issued offline capability limits still apply.
 
 ### Recurring contracts: designed, initially disabled
@@ -101,6 +103,8 @@ An immutable BillingPlan snapshots approved amount/currency/interval/count/provi
 Recurring callback HMAC input is **different**: `payment_id + "|" + stored_provider_subscription_id`. Verify merchant ownership, plan and corresponding paid invoice/payment. Raw provider events use the same invariant checks and locked transition service. Duplicate/late activation cannot undo cancellation; a paid captured invoice may settle legitimate earlier obligations without re-enabling future collection. [Razorpay recurring verification](https://razorpay.com/docs/payments/subscriptions/integration-guide).
 
 `POST /commerce/subscriptions/{id}/cancel` records cancellation intent with CAS and idempotency, sets cancel_at_period_end, and schedules provider `cancel_at_cycle_end=1`. Preserve paid-through access and show provider pending state during an outage; never silently drop the saved cancellation. `DELETE /commerce/mandates/{id}` requires fresh authentication and records revocation_pending until provider confirmation, which becomes cancelled. It stops future collection without erasing already-earned access. Existing cancellation/revocation endpoints work even when new recurring checkout is disabled. Pause/upgrade/proration are not initial API actions; provider paused state can still be represented honestly.
+
+Paddle (US/GB, spec 4.6): cancel queues `subscription.cancel` with `provider='paddle'`; the worker reads the subscription, POSTs `cancel` (`effective_from: next_billing_period`) at most once per decision, and Paddle's `subscription_locked_renewal` refusal inside the 30-minute renewal window leaves the job pending with `confirmation_not_before` 30 minutes later (F26). `POST /commerce/subscriptions/{id}/portal` (fresh session) returns `PortalSession` `{url, expires:'session'}`, `private, no-store`, never stored; `portal_unavailable` (409) for other agreements. Paddle refunds are full only (`refund_amount_must_be_full`, 422); the adjustment is created once and the refund is `processed` only when Paddle reports it `approved` (`pending_approval`→`pending`, `rejected`→`failed`). Chargeback adjustments revoke the order's entitlement and send it to review.
 
 Invoice headers point to immutable numbered revisions, approved issuer/tax fields and payment allocations. Paid invoices are not edited in place; corrections/refunds use linked financial revisions/credit notes under staff policy. Private PDF grants expire<=120s. No client-provided invoice total, tax entity or arbitrary URL is accepted.
 
@@ -255,10 +259,12 @@ All paths below have the `/api/v1` prefix. The OpenAPI file contains exact statu
 | getSubscription | GET | `/commerce/subscriptions/{subscription_id}` | P0 |
 | verifySubscription | POST | `/commerce/subscriptions/{subscription_id}/verify` | P0; RECURRING_PASS_ENABLED_AND_MERCHANT_APPROVED |
 | cancelSubscription | POST | `/commerce/subscriptions/{subscription_id}/cancel` | P0 |
+| createSubscriptionPortalSession | POST | `/commerce/subscriptions/{subscription_id}/portal` | P0; Paddle only |
 | revokeMandate | DELETE | `/commerce/mandates/{mandate_id}` | P0 |
 | getInvoice | GET | `/commerce/invoices/{invoice_id}` | P0 |
 | downloadInvoice | POST | `/commerce/invoices/{invoice_id}/download` | P0 |
 | receiveRazorpayWebhook | POST | `/webhooks/razorpay` | P0 |
+| receivePaddleWebhook | POST | `/webhooks/paddle` | Paddle amendment 28 Nov 2026 (US/GB, sandbox); PADDLE_ENABLED |
 | contactSupport | POST | `/contact` | P0 |
 | listPrivacyRequests | GET | `/me/privacy/requests` | P0 |
 | createPrivacyRequest | POST | `/me/privacy/requests` | P0 |

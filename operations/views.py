@@ -4,6 +4,7 @@ from django.db import connection
 from django.db.migrations.executor import MigrationExecutor
 from django.http import JsonResponse
 from django.views.decorators.http import require_GET
+from operations.runtime_role import runtime_role_is_owner
 
 def problem(request, code, status=403):
     return JsonResponse({'type': 'about:blank', 'title': code.replace('_', ' ').capitalize(),
@@ -31,4 +32,9 @@ def ready(request):
             return problem(request, 'schema_not_ready', 503)
     except Exception:
         return problem(request, 'dependency_unavailable', 503)
-    return JsonResponse({'status': 'ok', 'request_id': request.request_id})
+    # Reported for the monitor, never a readiness failure (S31); null when unknown.
+    try:
+        owner = runtime_role_is_owner(connection)
+    except Exception:
+        owner = None
+    return JsonResponse({'status': 'ok', 'request_id': request.request_id, 'runtime_role_is_owner': owner})

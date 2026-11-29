@@ -416,6 +416,40 @@ if not isinstance(MERCHANT_FINANCE_POLICY, dict):
     raise ImproperlyConfigured('Merchant finance policy must be a JSON object')
 if RAZORPAY_MODE not in {'test','live'}:
     raise ImproperlyConfigured('Razorpay mode must be test/live')
+
+# Paid markets (spec 3.2, preflight F11): a code outside the fixed IN/US/GB market table refuses startup. A listed
+# market is still resolved only for a declared residence inside MAISON_SERVICE_TERRITORIES (billing.markets.resolve_market).
+from billing.markets import MARKETS as _MARKET_TABLE
+def _paid_markets(raw):
+    codes = []
+    for part in raw.split(','):
+        code = part.strip().upper()
+        if not code:
+            continue
+        if code not in _MARKET_TABLE:
+            raise ImproperlyConfigured(f'MAISON_PAID_MARKETS lists {code!r}, which has no paid market (IN, US, GB)')
+        if code not in codes:
+            codes.append(code)
+    return tuple(codes)
+MAISON_PAID_MARKETS = _paid_markets(os.getenv('MAISON_PAID_MARKETS', 'IN,US,GB'))
+# Paddle (spec 4.1, 7): merchant of record for US/GB only, sandbox until a later owner instruction. Disabled by default;
+# config.payments refuses startup for a typo in PADDLE_ENV, live without approval, or an enabled but incomplete setup.
+from billing.markets import PADDLE_PASS_CODES as _PADDLE_PASS_CODES
+from .payments import validate_paddle, validate_qualifiers
+PADDLE_ENABLED = bool_setting('PADDLE_ENABLED', False)
+PADDLE_ENV = os.getenv('PADDLE_ENV', 'sandbox')
+PADDLE_API_KEY = os.getenv('PADDLE_API_KEY', '')
+PADDLE_CLIENT_TOKEN = os.getenv('PADDLE_CLIENT_TOKEN', '')
+PADDLE_WEBHOOK_SECRETS = tuple(v for v in [os.getenv('PADDLE_WEBHOOK_SECRET', ''), os.getenv('PADDLE_PREVIOUS_WEBHOOK_SECRET', '')] if v)
+PADDLE_LIVE_APPROVED = bool_setting('PADDLE_LIVE_APPROVED', False)
+try:
+    PADDLE_PRICE_IDS = json.loads(os.getenv('PADDLE_PRICE_IDS', '{}'))
+except (TypeError, ValueError) as exc:
+    raise ImproperlyConfigured('PADDLE_PRICE_IDS must be a JSON object of offer code to Paddle price id') from exc
+validate_paddle(PADDLE_ENABLED, PADDLE_ENV, PADDLE_API_KEY, PADDLE_CLIENT_TOKEN, PADDLE_WEBHOOK_SECRETS, PADDLE_PRICE_IDS,
+                PADDLE_LIVE_APPROVED, [code for market in MAISON_PAID_MARKETS for code in _PADDLE_PASS_CODES.get(market, ())])
+# Staff qualifier accounts for the sandbox runs only (spec 6, C9; owner answer O3): casefolded emails, refused in live mode.
+MAISON_SANDBOX_QUALIFIERS = validate_qualifiers(os.getenv('MAISON_SANDBOX_QUALIFIERS', ''), PADDLE_ENV, RAZORPAY_MODE)
 if RAZORPAY_ENABLED:
     if not RAZORPAY_KEY_ID.startswith('rzp_'+RAZORPAY_MODE+'_') or not RAZORPAY_KEY_SECRET or not RAZORPAY_WEBHOOK_SECRETS or not MERCHANT_ENTITY_CONFIG_VERSION:
         raise ImproperlyConfigured('Enabled Razorpay requires matching keys, webhook secret and merchant configuration')

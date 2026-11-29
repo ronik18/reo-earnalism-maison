@@ -12,6 +12,7 @@ from django.test import TestCase, override_settings
 from django.utils import timezone
 
 from billing.models import Entitlement
+from billing.testing import paid_order
 from core.api import DomainError
 from reader.test_journey import make_book
 from library.models import Rights
@@ -25,7 +26,7 @@ class PassSplitTests(TestCase):
 
     def pass_entitlement(self, days=30):
         now = timezone.now()
-        return Entitlement.objects.create(grant_key=f'pass:{uuid.uuid4()}', user=self.member, source='subscription_invoice',
+        return Entitlement.objects.create(grant_key=f'pass:{uuid.uuid4()}', user=self.member, source='subscription_invoice', order=paid_order(self.member, subscription=True),
                                           scope='platform', formats=['reader', 'audio'], valid_from=now - timedelta(minutes=1),
                                           valid_until=now + timedelta(days=days))
 

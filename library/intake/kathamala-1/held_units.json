@@ -1,0 +1,512 @@
+{
+ "schema": "earnalism.intake-held-units.v1",
+ "slug": "kathamala-1",
+ "rule": "A unit is included only when every scan page it occupies is validated (proofread level 4). A held unit is listed here with its pages and levels; its text is not converted and is not in the packet, its hash or its clearance.",
+ "source_ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A7%8D%E0%A6%98%E0%A6%A3%E0%A7%8D%E0%A6%9F%3A%E0%A6%95%E0%A6%A5%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE_-_%E0%A6%88%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0_%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%97%E0%A6%B0_%28%E0%A7%A7%E0%A7%AE%E0%A7%AD%E0%A7%AD%29.pdf&oldid=1900460",
+ "units": [
+  {
+   "number": 17,
+   "title": "উদর ও অন্য অন্য অবয়ব",
+   "scan_pages": [
+    "২৯",
+    "৩০",
+    "৩১"
+   ],
+   "levels": [
+    3,
+    4
+   ]
+  },
+  {
+   "number": 18,
+   "title": "দুই পথিক ও ভালুক",
+   "scan_pages": [
+    "৩১",
+    "৩২"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 19,
+   "title": "সিংহ, গর্দ্দভ ও শৃগালের শিকার",
+   "scan_pages": [
+    "৩২",
+    "৩৩"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 20,
+   "title": "খরগস ও শিকারী কুকুর",
+   "scan_pages": [
+    "৩৩",
+    "৩৪"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 21,
+   "title": "কৃষক ও কৃষকের পুত্রগণ",
+   "scan_pages": [
+    "৩৪"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 22,
+   "title": "নেকড়ে বাঘ ও মেষের পাল",
+   "scan_pages": [
+    "৩৫",
+    "৩৬"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 23,
+   "title": "লাঙ্গূলহীন শৃগাল",
+   "scan_pages": [
+    "৩৬",
+    "৩৭"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 24,
+   "title": "শশকগণ ও ভেকগণ",
+   "scan_pages": [
+    "৩৮"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 25,
+   "title": "কৃষক ও সারস",
+   "scan_pages": [
+    "৩৯",
+    "৪০"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 26,
+   "title": "গৃহস্থ ও তাহার পুত্রগণ",
+   "scan_pages": [
+    "৪০",
+    "৪১"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 27,
+   "title": "অশ্ব ও অশ্বারোহী",
+   "scan_pages": [
+    "৪১",
+    "৪২"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 28,
+   "title": "নেকড়ে বাঘ ও মেষ",
+   "scan_pages": [
+    "৪২",
+    "৪৩"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 29,
+   "title": "সিংহ ও অন্য অন্য জন্তুর শিকার",
+   "scan_pages": [
+    "৪৩",
+    "৪৪"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 30,
+   "title": "কুকুর ও অশ্বগণ",
+   "scan_pages": [
+    "৪৪"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 31,
+   "title": "বৃষ ও মশক",
+   "scan_pages": [
+    "৪৫"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 32,
+   "title": "মৃণ্ময় ও কাংস্যময় পাত্র",
+   "scan_pages": [
+    "৪৫",
+    "৪৬"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 33,
+   "title": "রোগী ও চিকিৎসক",
+   "scan_pages": [
+    "৪৬",
+    "৪৭"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 34,
+   "title": "ইঁদুরের পরামর্শ",
+   "scan_pages": [
+    "৪৭",
+    "৪৮"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 35,
+   "title": "সিংহ ও মহিষ",
+   "scan_pages": [
+    "৪৮",
+    "৪৯"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 36,
+   "title": "চোর ও কুকুর",
+   "scan_pages": [
+    "৪৯",
+    "৫০"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 37,
+   "title": "সারস ও তাহার শিশু সন্তান",
+   "scan_pages": [
+    "৫০",
+    "৫১",
+    "৫২",
+    "৫৩",
+    "৫৪"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 38,
+   "title": "পথিক ও কুঠার",
+   "scan_pages": [
+    "৫৪",
+    "৫৫"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 39,
+   "title": "ঈগল ও দাঁড়কাক",
+   "scan_pages": [
+    "৫৫",
+    "৫৬"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 46,
+   "title": "সিংহ ও তিন বৃষ",
+   "scan_pages": [
+    "৬৪"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 47,
+   "title": "শৃগাল ও সারস",
+   "scan_pages": [
+    "৬৫",
+    "৬৬"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 48,
+   "title": "সিংহচর্ম্মাবৃত গর্দ্দভ",
+   "scan_pages": [
+    "৬৬",
+    "৬৭"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 49,
+   "title": "টাক ও পরচুলা",
+   "scan_pages": [
+    "৬৭",
+    "৬৮"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 50,
+   "title": "ঘোটকের ছায়া",
+   "scan_pages": [
+    "৬৮",
+    "৬৯"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 51,
+   "title": "অশ্ব ও গর্দ্দভ",
+   "scan_pages": [
+    "৬৯",
+    "৭০"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 52,
+   "title": "লবণবাহী বলদ",
+   "scan_pages": [
+    "৭১",
+    "৭২"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 53,
+   "title": "হরিণ",
+   "scan_pages": [
+    "৭৩"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 54,
+   "title": "জ্যোতির্বেত্তা",
+   "scan_pages": [
+    "৭৪"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 55,
+   "title": "বালকগণ ও ভেকসমূহ",
+   "scan_pages": [
+    "৭৫"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 56,
+   "title": "বাঘ ও ছাগল",
+   "scan_pages": [
+    "৭৫",
+    "৭৬"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 57,
+   "title": "গর্দ্দভ, কুক্ক‌ুট ও সিংহ",
+   "scan_pages": [
+    "৭৬",
+    "৭৭"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 58,
+   "title": "সিংহ ও নেকড়ে বাঘ",
+   "scan_pages": [
+    "৭৭",
+    "৭৮"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 59,
+   "title": "বৃদ্ধ সিংহ",
+   "scan_pages": [
+    "৭৮",
+    "৭৯"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 60,
+   "title": "মেষপালক ও নেকড়ে বাঘ",
+   "scan_pages": [
+    "৮০"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 61,
+   "title": "পিপীলিকা ও পারাবত",
+   "scan_pages": [
+    "৮০",
+    "৮১"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 62,
+   "title": "কাক ও শৃগাল",
+   "scan_pages": [
+    "৮২",
+    "৮৩"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 63,
+   "title": "সিংহ ও কৃষক",
+   "scan_pages": [
+    "৮৩",
+    "৮৪"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 64,
+   "title": "জলমগ্ন বালক",
+   "scan_pages": [
+    "৮৪",
+    "৮৫"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 65,
+   "title": "শিকারী ও কাঠুরিয়া",
+   "scan_pages": [
+    "৮৫",
+    "৮৬"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 66,
+   "title": "বানর ও মৎস্যজীবী",
+   "scan_pages": [
+    "৮৬",
+    "৮৭"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 67,
+   "title": "অশ্ব ও গর্দ্দভ",
+   "scan_pages": [
+    "৮৭",
+    "৮৮"
+   ],
+   "levels": [
+    3
+   ]
+  },
+  {
+   "number": 68,
+   "title": "অশ্ব ও বৃদ্ধ কৃষক",
+   "scan_pages": [
+    "৮৮",
+    "৮৯",
+    "৯০",
+    "৯১"
+   ],
+   "levels": [
+    3
+   ]
+  }
+ ]
+}

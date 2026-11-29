@@ -1,10 +1,11 @@
 """Founding-member Pass plans: created inactive, activated only once the start condition and merchant approval hold."""
 from django.db import transaction
+from django.utils import timezone
 
 from core.api import DomainError
 from core.services import audit
 from library.models import Edition
-from .models import Offer
+from .models import Offer, Order
 from .subscription_models import BillingPlan
 
 MIN_AUDIO_TITLES = 8
@@ -93,3 +94,28 @@ def founding_prices():
     if any(p is None or p.offer.currency != 'INR' for p in plans.values()):
         return None
     return {unit: plan.offer.price_minor for unit, plan in plans.items()}
+
+
+def offer_for(user, unit: str) -> Offer:
+    """The founding offer a member buys for `unit` (spec 3.3 price lock).
+
+    A returning founding member keeps the offer version of their first paid founding order (either unit, refunded
+    orders excluded) while that version of `unit`'s code is still approved, active and unexpired; everyone else gets
+    the newest APPROVED version, so a newer draft (approved=False) never blocks newcomers; only when no version is
+    approved yet is the newest draft returned (checkout then refuses it as not approved).
+    """
+    if unit not in SPECS:
+        raise DomainError('validation_error', 'Choose a monthly or yearly Pass.', 422)
+    code = SPECS[unit]['code']
+    first = (Order.objects.filter(user=user, offer__code__in=[s['code'] for s in SPECS.values()], status='paid')
+             .exclude(fulfillment_status='refunded').select_related('offer').order_by('paid_at', 'created_at', 'id').first())
+    if first is not None:
+        now = timezone.now()
+        locked = Offer.objects.filter(code=code, version=first.offer.version, approved=True, active=True).first()
+        if locked is not None and (locked.expires_at is None or locked.expires_at > now):
+            return locked
+    versions = Offer.objects.filter(code=code).order_by('-version')
+    latest = versions.filter(approved=True).first() or versions.first()
+    if latest is None:
+        raise DomainError('FOUNDING_PLAN_MISSING', f'No {code} offer exists yet.', 409)
+    return latest

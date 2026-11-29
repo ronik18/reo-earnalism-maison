@@ -1,0 +1,65 @@
+{
+  "_note": "Synthetic fixture in the provider's response shape; ids are fake except the public service/project ids.",
+  "api.render.com /v1/services/srv-dbunbd8jo6nc73akbng0": {
+    "status": 200,
+    "body": {
+      "id": "srv-dbunbd8jo6nc73akbng0",
+      "name": "reo-earnalism-maison-qa",
+      "type": "web_service",
+      "autoDeploy": "no",
+      "branch": "main",
+      "suspended": "not_suspended",
+      "serviceDetails": {
+        "url": "https://reo-earnalism-maison-qa.onrender.com"
+      }
+    }
+  },
+  "api.render.com /v1/services/srv-dbunbd8jo6nc73akbng0/deploys": {
+    "status": 200,
+    "body": [
+      {
+        "deploy": {
+          "id": "dep-fake0000000000000001",
+          "status": "live",
+          "trigger": "manual",
+          "commit": {
+            "id": "1111111111111111111111111111111111111111",
+            "message": "fixture"
+          },
+          "finishedAt": "2026-11-28T10:00:00Z"
+        },
+        "cursor": "c1"
+      }
+    ]
+  },
+  "api.render.com /v1/services": {
+    "status": 200,
+    "body": [
+      {
+        "service": {
+          "id": "srv-dbunbd8jo6nc73akbng0",
+          "name": "reo-earnalism-maison-qa",
+          "suspended": "not_suspended"
+        },
+        "cursor": "c1"
+      },
+      {
+        "service": {
+          "id": "srv-fakelegacy000000000",
+          "name": "legacy",
+          "suspended": "not_suspended"
+        },
+        "cursor": "c2"
+      }
+    ]
+  },
+  "api.github.com /repos/ronik18/reo-earnalism-maison/branches/main": {
+    "status": 200,
+    "body": {
+      "name": "main",
+      "commit": {
+        "sha": "1111111111111111111111111111111111111111"
+      }
+    }
+  }
+}

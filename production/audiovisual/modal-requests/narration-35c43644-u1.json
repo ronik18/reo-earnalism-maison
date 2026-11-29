@@ -1,12 +1,76 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 924664,
+      "path": "f01s003-001.wav",
+      "sha256": "c89af446081d2af48ac1d860b6b36cb7997a7a38477848f61f03eafeb9b01c95"
+    },
+    {
+      "bytes": 993272,
+      "path": "f01s003-002.wav",
+      "sha256": "66088a412e2f926e1b2eae27861a859ae83a7a39c66e158bcb9b5fb4b62b037e"
+    },
+    {
+      "bytes": 929836,
+      "path": "f01s003-009.wav",
+      "sha256": "fbc5e7170a43dbb32ff6ec63b554a54fcb326d6cf766efa445f0c1e160ad20c2"
+    },
+    {
+      "bytes": 1358892,
+      "path": "f01s018-007.wav",
+      "sha256": "d0ec0ea5e1792002858054f1990abfd9cc6974046c9b28162179fe891bfe1864"
+    },
+    {
+      "bytes": 864540,
+      "path": "f01s021-004.wav",
+      "sha256": "2b2d9be783851af92a9bb6335ac65b40f5b8ee33741c4d1ed5fb3c1c2ca305d6"
+    },
+    {
+      "bytes": 444408,
+      "path": "f01s027-003.wav",
+      "sha256": "1457e5813ffe8d35c23f9aa43f85790a2d57db8e566ca7fc329a70196bfbc0bc"
+    },
+    {
+      "bytes": 15881,
+      "path": "inputs.zip",
+      "sha256": "fa5b88b52439f1eb6d6753b717fe7cb77bfca82a1c2ffdb2840ef5d9e6e3f3c3"
+    },
+    {
+      "bytes": 1557,
+      "path": "manifest.json",
+      "sha256": "89619d554fe63a95af917dbe78a1105f18b70a08a436ff039ec9563754a49fb9"
+    },
+    {
+      "bytes": 1445,
+      "path": "progress.jsonl",
+      "sha256": "91377c933c264e913bd79389e6c4eeb02cba9120376458df5cca21d3d218555f"
+    },
+    {
+      "bytes": 744,
+      "path": "sessions.jsonl",
+      "sha256": "fc017b08b522b8c50242d774d5fe1f1b25ee33f09a30b7897b87bd35a22ab5f1"
+    }
+  ],
+  "finished_at": "2026-11-29T05:41:13+00:00",
   "gpu": "L4",
   "job_id": "narration-35c43644-u1",
+  "modal_contacted_at": "2026-11-29T05:18:12+00:00",
   "pending_run_id": "narration-35c43644-u1#1",
   "r2_prefix": "gpu-jobs/apad/narration-35c43644-u1/run-1/",
   "requested_at": "2026-11-28T18:39:58+00:00",
+  "run": {
+    "error": null,
+    "run_id": "narration-35c43644-u1#1",
+    "seconds": 1359.904273367,
+    "status": "ok",
+    "usd": 0.3773734358593425
+  },
   "schema": "earnalism.modal-request.v1",
-  "status": "requested",
+  "seconds": 1359.904273367,
+  "status": "done",
   "title_root": "production/audiovisual/apad",
+  "usd": 0.3773734358593425,
   "worst_case_usd": 0.606615
 }

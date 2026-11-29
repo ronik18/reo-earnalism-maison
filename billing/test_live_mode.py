@@ -57,6 +57,6 @@ class LiveModeTests(TestCase):
         self.assertFalse(Order.objects.exists())
     def test_legacy_live_capture_without_finance_retains_money_for_review(self):
         self.offer.test_only=False;self.offer.save()
-        order=Order.objects.create(user=self.user,offer=self.offer,total_minor=self.offer.price_minor,currency='INR',offer_snapshot={'edition_id':str(self.edition.id),'formats':['reader'],'duration_seconds':86400},operation_id=uuid.uuid4(),request_sha256='f'*64,provider='razorpay',provider_order_id='order_livefixture',test_only=False,status='created',expires_at=timezone.now()+timedelta(minutes=5))
+        order=Order.objects.create(user=self.user,offer=self.offer,total_minor=self.offer.price_minor,currency='INR',offer_snapshot={'edition_id':str(self.edition.id),'formats':['reader'],'duration_seconds':86400,'territory':'IN'},operation_id=uuid.uuid4(),request_sha256='f'*64,provider='razorpay',provider_order_id='order_livefixture',test_only=False,status='created',expires_at=timezone.now()+timedelta(minutes=5))
         self.assertEqual(self.capture(order)['fulfillment_status'],'refund_pending')
         self.assertTrue(order.payments.exists());self.assertFalse(Invoice.objects.filter(order=order).exists());self.assertFalse(order.entitlements.exists())
