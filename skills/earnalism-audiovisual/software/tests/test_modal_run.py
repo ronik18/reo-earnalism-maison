@@ -549,6 +549,10 @@ class ModalRunCliTests(unittest.TestCase):
         rates = self.d / "rates.json"
         rates.write_text(json.dumps({"narration": {**CLI_RATES["narration"], "s_per_step": 100.0}}))
         self.assertEqual(run("init", src, "--root", self.root)[0], 0)
+        # the Modal caps live in the rates.json beside the ledger (production: US$42.50 a month and
+        # US$6 a title); this fixture keeps a 30 USD month so the boundary tests read plainly
+        (self.titles / "rates.json").write_text(json.dumps({"modal_month_cap_usd": 30.0,
+                                                            "modal_title_cap_usd": 6.0}))
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
         self.assertEqual(run("job", "narration", "--root", self.root, "--rates", rates)[0], 0)
         self.job_id = next((self.root / "jobs").iterdir()).name
@@ -974,12 +978,14 @@ class ModalCapTests(unittest.TestCase):
 
     def test_status_shows_the_month_and_title_spend(self):
         code, out = run("status", "--root", self.root)
-        self.assertIn("modal: $0.00 of $30.00 this month; title: $0.00 of $6.00", out)
+        self.assertIn("modal: $0.00 of $30.00 this month (all titles: the latest bill, what settled after it and "
+                      "every open forecast); title: $0.00 of $6.00", out)
         with self.with_worst_case(2.0):
             self.go(fake_runner(1.234))
         self.seed(2.0)  # another title's job: the month only
         code, out = run("status", "--root", self.root)
-        self.assertIn("modal: $3.23 of $30.00 this month; title: $1.23 of $6.00", out)
+        self.assertIn("modal: $3.23 of $30.00 this month (all titles: the latest bill, what settled after it and "
+                      "every open forecast); title: $1.23 of $6.00", out)
 
     def test_title_cap_refusal_at_the_boundary(self):
         """The month has dollars left but the title is at its 6 USD lifetime cap: refused."""

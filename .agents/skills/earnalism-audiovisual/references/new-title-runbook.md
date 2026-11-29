@@ -6,15 +6,16 @@ Reserve means the job's forecast goes on the ledger when `job` builds it, before
 `exchange-collect --units`) settles it at the CU Colab shows. Caps: the title's lifetime cap in `title-caps.json`
 (60 CU unless the owner sets another number; বিচারক is 100), 100 CU per month across titles.
 
-**Modal instead of Colab** (any `stills`, `film_clips`, `music`, `narration`, `retouch` or `edit` step below; owner
-approval 29 Nov 2026, approved US$100; capped at US$42.50, Modal's Starter limit (`modal_month_cap_usd` in rates.json)): build with `job <kind> ... --via modal` (same CU reservation; prints the dollar
-forecast), then `python3 -m eav.cli modal-https-run <job_id> --root R --rates rates.json` with `EAV_MODAL_URL` and
-`EAV_MODAL_KEY` set. It refuses when the month's recorded Modal spend plus the job's dollar forecast would exceed
-the cap in rates.json, US$42.50 (`modal_month_cap_usd`; a rates.json without it refuses) (the latest bill recorded with `modal-reconcile --usd <US$> --month YYYY-MM` plus the estimates of jobs settled after it and every open job's forecast), submits
-once, polls, imports, and settles the CU at the run's hours with a US$ estimate (container clock + overhead + 1.25
-margin) beside it. Modal jobs count against the title's CU cap, not the 100 CU Colab month cap. A held run: `close
-<job_id> --units <CU> --usd <US$>` as the message prints. `modal-status <job_id> --root R` reads the state. The owner's one-time set-up (Modal limit and two Secrets, two GitHub secrets, the deploy workflow, the endpoint key
-in Claude's secure credential form) is in `references/modal-route.md`.
+**Modal instead of Colab** (any `stills`, `music` or `narration` step below; owner approval 29 Nov 2026, approved
+US$100; capped at US$42.50 a month shared by all titles, Modal's Starter limit (`modal_month_cap_usd` in rates.json),
+and US$6 per title (`modal_title_cap_usd`)): build as for Colab, then `python3 -m eav.cli modal-request <job_id> --root R
+--colab-units <CU, 0 if none>`; root commits the request with the ledger and pushes the integration branch; the
+`modal-jobs` workflow runs it; then `modal-fetch` and `import`. It refuses when the month's Modal spend (the latest bill
+recorded with `modal-reconcile --usd <US$> --month YYYY-MM`, plus every estimate settled after it, plus every open
+forecast) or the title's lifetime Modal spend plus the job's worst case would pass a cap; a rates.json without either
+cap, or an unreadable bills file, refuses too. Settle each run from the bill with `modal-settle`. `film_clips`,
+`retouch` and `edit` stay on Colab: the HTTPS route that could run them on Modal (`--via modal`, `modal-https-run`) is
+retired by the owner and is never deployed or run. Details: `references/modal-route.md`.
 
 ## Read and Listen (platform import), then Watch
 

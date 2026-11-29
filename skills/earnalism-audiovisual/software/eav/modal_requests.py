@@ -69,6 +69,9 @@ TITLE_ROOT_RE = re.compile(r"^production/audiovisual/[a-z0-9][a-z0-9-]*$")
 PER_PAGE = 1000
 RUN_TO_REQUEST = {"ok": "done", "failed": "failed", "hard_stopped": "hard_stopped"}
 TIMEOUT_S = 120
+# `eav modal-request --abandon` waits this long after a request was marked running (running_at):
+# the workflow's 300-minute job timeout plus 30 minutes, so a lost run is certainly over first.
+ABANDON_AFTER_S = (300 + 30) * 60
 MAX_PAGES = 1000
 
 

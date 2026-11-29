@@ -100,8 +100,8 @@
                          (retires the key's newest current retouch; kept on record)
   python3 -m eav.cli modal-run <job_id> --root <dir> --colab-units <CU, 0 if none> [--download <dir>] [--dry-run]
                          (runs the built notebook headlessly on a Modal GPU (L4, or L40S for stills); --dry-run only checks and prints the plan;
-                          leaves the job folder `import` expects; refuses (exit 3) past the 30 USD UTC-month or the
-                          6 USD lifetime title Modal cap; keeps --colab-units (the CU Colab already showed for the job)
+                          leaves the job folder `import` expects; refuses (exit 3) past the US$42.50 UTC-month (shared) or the
+                          US$6 lifetime title Modal cap of rates.json; keeps --colab-units (the CU Colab already showed for the job)
                           on the Colab caps and releases the rest of its CU reservation (Modal is capped in USD only);
                           appends the actual spend to the ledger; then import/close take --units only for Colab work
                           after the move)
@@ -263,8 +263,10 @@ The allowance ledger is shared by every title and pinned in record.json at init 
 else $EAV_LEDGER, else <root>/../allowance-ledger.json); later commands refuse any other path.
 The 60 CU title cap is lifetime (title-caps.json pinned at init, or beside/above the ledger, sets a title's own cap);
 the 100 CU cap is per calendar month; both are Colab-only.
-Modal, workflow route (modal-run, modal-request): 30 USD per UTC month and 6 USD per title (lifetime), in dollars only.
-Modal, HTTPS route (modal-https-run): modal_month_cap_usd of rates.json (US$42.50) per calendar month.
+Modal (the one route: modal-request, the modal-jobs workflow, modal-run): modal_month_cap_usd of rates.json
+(US$42.50) per UTC month shared by every title, and modal_title_cap_usd (US$6) per title over its whole life, in
+dollars only; both are read from --rates or the rates.json beside the ledger and never defaulted. The HTTPS route
+(--via modal, modal-https-run, modal-status) is retired by the owner: never deploy or run it.
 """
 import argparse
 import hashlib
@@ -4155,12 +4157,18 @@ def _modal_poll(base, key, rec, jid) -> dict:
                    f"resubmits), or {PROG} modal-status {jid} --root {rec.root}")
 
 
-def _modal_submit(rec, ledger, job, build, base, key, usd, month, cap) -> None:
-    """Record the job's dollar forecast on its reservation (within the month cap), then submit it once."""
+def _modal_submit(rec, ledger, job, build, base, key, usd, month, cap, title_cap=None) -> None:
+    """Record the job's dollar forecast on its reservation (within the shared month cap and the title cap), then submit
+    it once."""
     jid, choice = job["job_id"], modal_route.gpu_choice(build)
     detail = {"gpu_function": choice["function"], "watchdog_seconds": modal_route.watchdog_seconds(build)}
     try:
-        ledger.mark_modal(jid, month, usd, detail, cap=cap)
+        with ledger.locked():
+            entry = next((e for e in ledger._load() if e["job_id"] == jid), None)
+            if title_cap is not None and not (entry or {}).get("modal"):   # a job already marked is not counted twice
+                ledger.check_modal_title(rec.data["title_slug"], usd, rec.data["source"].get("edition_id"),
+                                         cap=title_cap)
+            ledger.mark_modal(jid, month, usd, detail, cap=cap)
     except budget.BudgetExceeded as e:
         raise Stop(f"Budget exceeded: {e}. Nothing was submitted to Modal.",
                    f"Hold the job for the owner (the owner's Modal month cap is US${cap:.2f}); never submit past it",
@@ -4284,9 +4292,10 @@ def _modal_run_locked(args, rec):
     rates = _json(args.rates)
     try:
         cap = budget.modal_month_cap(rates)
+        title_cap = budget.modal_title_cap(rates)
     except ValueError as e:
-        raise Stop(f"not submitted: {e}", "Set modal_month_cap_usd in rates.json (US$42.50 on Modal's Starter plan), "
-                   "then rerun")
+        raise Stop(f"not submitted: {e}", "Set modal_month_cap_usd (US$42.50 on Modal's Starter plan) and "
+                   "modal_title_cap_usd (US$6) in rates.json, then rerun")
     _require_reservation(ledger, jid, rec)
     build = _json(job["manifest"])
     if sha256_file(job["inputs_zip"]) != build.get("inputs_sha256") or \
@@ -4304,7 +4313,7 @@ def _modal_run_locked(args, rec):
                    f"--root {rec.root} ...")
     submitted = _exchange_events(rec, jid, "modal_submitted")
     if not submitted:
-        _modal_submit(rec, ledger, job, build, base, key, usd, _month(), cap)
+        _modal_submit(rec, ledger, job, build, base, key, usd, _month(), cap, title_cap)
     elif not submitted[-1]["detail"].get("confirmed", True):   # a lost reply: ask Modal before anything else
         last = submitted[-1]["detail"]
         try:
@@ -4327,7 +4336,7 @@ def _modal_run_locked(args, rec):
                            "it is not resubmitted yet. Nothing was resubmitted.",
                            f"wait until {modal_route.UNCONFIRMED_WAIT_S} s have passed, then rerun {PROG} modal-https-run "
                            f"{jid} --root {rec.root} --rates <rates.json> --resubmit")
-            _modal_submit(rec, ledger, job, build, base, key, usd, last["month"], cap)
+            _modal_submit(rec, ledger, job, build, base, key, usd, last["month"], cap, title_cap)
     wait = args.wait_minutes * 60 if args.wait_minutes is not None else watchdog + 900
     until = time.monotonic() + wait
     while True:
@@ -4395,12 +4404,15 @@ def cmd_modal_reconcile(args):
     """Record the real Modal bill of a month (the US$ Modal's usage page shows); the cap then uses it plus the
     estimates of Modal jobs settled after it plus the forecasts of every open Modal job."""
     rec = _record(args.root)
-    ledger = _ledger(rec, args)
+    ledger = _ledger(rec, args)   # the pinned, shared ledger: its bills file is <ledger>.modal-bills.json
     rates = _json(args.rates) if args.rates else None
     try:
-        cap = f"US${budget.modal_month_cap(rates):.2f}" if rates else "(cap: modal_month_cap_usd of rates.json)"
+        cap = f"US${budget.modal_month_cap(rates):.2f}" if rates else \
+            f"US${_modal_caps(args, ledger)['month']:.2f}"
     except ValueError as e:
-        raise Stop(f"nothing was recorded: {e}", "Fix modal_month_cap_usd in rates.json, or rerun without --rates")
+        if rates:
+            raise Stop(f"nothing was recorded: {e}", "Fix modal_month_cap_usd in rates.json, or rerun without --rates")
+        cap = "(cap: modal_month_cap_usd of rates.json)"
     estimates = ledger.modal_spent(args.month)   # raises on an unreadable bills file, before anything is written
     ledger.record_modal_bill(args.month, args.usd, f"modal-reconcile from {rec.data['title_slug']}")
     rec.event("job", "modal_reconciled", {"month": args.month, "usd": round(args.usd, 6)})
@@ -4531,15 +4543,20 @@ def _import_advisory(rec, job):
                   + f": {'; '.join(r['reasons'])}")
 
 
-def _modal_job(rec, job_id) -> dict:
+def _modal_job(rec, job_id, ledger) -> dict:
     """The checks before Modal is ever contacted (modal-run, modal-request): the job exists, is
-    neither imported nor ended, is runnable there and its inputs.zip matches the build manifest."""
+    neither imported nor ended, is runnable there and its inputs.zip matches the build manifest.
+    The re-run guard ported from the HTTPS route: a job id already settled on the pinned ledger, or
+    imported or collected in record.json, is refused (_refuse_done), and a -rN id needs its earlier
+    job (_require_fix_base: -r1 means a fix)."""
     job = next((j for j in _jobs(rec) if j["job_id"] == job_id), None)
     if job is None:
         raise Stop(f"unknown job {job_id}", f"{PROG} status --root {rec.root}")
     if job["imported"] or _ended(job) or job["unfinished"]:
         raise Stop(f"job {job_id} is imported, superseded, closed or retired (or that is under way); "
                    "it is never run again", f"{PROG} status --root {rec.root}")
+    _refuse_done(rec, ledger, job_id, job["kind"])
+    _require_fix_base(rec, ledger, job_id)
     if job["kind"] not in modal_run.RUNNABLE_KINDS:
         raise Stop(f"{job['kind']} jobs cannot run with modal-run", "Use the Wan worker for reel_clips")
     built = _json(job["manifest"]).get("inputs_sha256")
@@ -4553,9 +4570,7 @@ def _modal_job(rec, job_id) -> dict:
     # request file at all) is judged by its rows, whatever a later request file says.
     path = modal_requests.request_path(rec.root, job_id)
     req = modal_requests.read_request(path) if path.is_file() else None
-    pinned = rec.data.get("ledger")
-    rows = budget.Ledger((rec.root / pinned).resolve()).modal_rows(job_id=job_id) \
-        if pinned and not Path(pinned).is_absolute() else []
+    rows = ledger.modal_rows(job_id=job_id)
     local_ok = any(r["status"] == "ok" and (req is None or r.get("local")) for r in rows)
     finished = local_ok or (req is not None and req["status"] == "done")
     if finished:
@@ -4598,6 +4613,21 @@ def _move_to_modal(rec, ledger, job_id, colab_units, now):
         raise Stop(f"{e}; Modal was not contacted", f"{PROG} status --root {rec.root}")
 
 
+def _modal_caps(args, ledger) -> dict:
+    """The shared Modal caps, {"month", "title"}, from rates.json: --rates, else the rates.json beside the pinned
+    ledger (production/audiovisual/rates.json; in the workflow, the checkout's copy). Never defaulted: a missing
+    file or a missing or invalid modal_month_cap_usd / modal_title_cap_usd raises ValueError."""
+    path = Path(getattr(args, "rates", None) or ledger.path.parent / "rates.json")
+    try:
+        rates = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise ValueError(f"the Modal caps are read from {path}, which cannot be read ({e})") from None
+    try:
+        return budget.modal_caps(rates)
+    except ValueError as e:
+        raise ValueError(f"{path}: {e}") from None
+
+
 def _reserve_modal(args, rec, job, colab_units, local=False):
     """Both Modal dollar caps against the worst case (deadline + timeout margin at the kind's GPU rate x
     MODAL_OVERHEAD_FACTOR, pending rows counted), the move to Modal, then the provisional worst-case pending row. The row
@@ -4607,21 +4637,30 @@ def _reserve_modal(args, rec, job, colab_units, local=False):
     ledger, month = _ledger(rec, args), _month()
     plan = modal_run.plan(job["notebook"], job["inputs_zip"])
     worst = modal_run.modal_cost(plan["timeout_seconds"], plan["gpu"])  # deadline + margin, x overhead factor
-    try:
-        ledger.check_modal(month, rec.data["title_slug"], worst, rec.data["source"].get("edition_id"))
-        _check_spill(ledger, job, worst)
-    except budget.BudgetExceeded as e:
-        raise Stop(f"Budget exceeded: {e}. Modal was not contacted.",
-                   "Hold the job and ask the owner; never run past the Modal cap.", code=3)
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    _move_to_modal(rec, ledger, args.job_id, colab_units, now)
-    run_id = ledger.record_modal_spend(month, args.job_id, worst, 0.0, "pending", now, local=local)
+    with ledger.locked():   # the cap check and the pending row it allows are one step
+        try:
+            caps = _modal_caps(args, ledger)
+            ledger.check_modal(month, rec.data["title_slug"], worst, rec.data["source"].get("edition_id"),
+                               caps=caps)
+            _check_spill(ledger, job, worst, caps)
+        except budget.BudgetExceeded as e:
+            raise Stop(f"Budget exceeded: {e}. Modal was not contacted.",
+                       "Hold the job and ask the owner; never run past the Modal cap.", code=3)
+        except ValueError as e:   # no caps in rates.json, or an unreadable bills file: fail closed
+            raise Stop(f"Modal spend cannot be checked: {e}. Nothing was requested; Modal was not contacted.",
+                       "Repair rates.json (modal_month_cap_usd, modal_title_cap_usd) or the bills file from its "
+                       "history or the owner's figures, then rerun", code=3)
+        now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        _move_to_modal(rec, ledger, args.job_id, colab_units, now)
+        run_id = ledger.record_modal_spend(month, args.job_id, worst, 0.0, "pending", now, local=local)
     return ledger, run_id, worst
 
 
 def _requested_run(args, rec, req_path, job):
     """modal-run --request: the request's --colab-units and pending row (the caps were checked and
-    the row written by modal-request; it keeps counting until the run replaces it)."""
+    the row written by modal-request; it keeps counting until the run replaces it). The caps are
+    checked again here; a cap that would be passed, or caps or a bills file that cannot be read,
+    refuses the request before Modal is contacted."""
     if not req_path.is_file():
         raise Stop(f"no request file {req_path}", f"{PROG} modal-request {args.job_id} --root "
                    f"{rec.root} --colab-units <CU, 0 if none>")
@@ -4634,29 +4673,33 @@ def _requested_run(args, rec, req_path, job):
         raise Stop(f"--colab-units {args.colab_units:g} differs from the request's {colab_units:g}",
                    "Drop --colab-units; the request carries it")
     ledger, run_id = _ledger(rec, args), req["pending_run_id"]
-    row = next((r for r in ledger.modal_rows(job_id=args.job_id)
-                if r["run_id"] == run_id and r["status"] == "pending"), None)
-    if row is None:
-        raise Stop(f"the request's row {run_id} is not pending on the ledger; Modal was not "
-                   "contacted", f"Make a new request: {PROG} modal-request {args.job_id} --root "
-                   f"{rec.root} --colab-units {colab_units:g}")
-    # The request may run in a later UTC month (or after other spend): both caps are checked again
-    # now, for the current month, with this row's worst case moved there.
-    month = _month()
-    try:
-        ledger.check_modal(month, rec.data["title_slug"], row["usd"],
-                           rec.data["source"].get("edition_id"), exclude_run_id=run_id)
-        _check_spill(ledger, job, row["usd"], exclude_run_id=run_id)
-    except budget.BudgetExceeded as e:
-        _refuse_request(ledger, req_path, f"Budget exceeded at run time: {e}")
-        raise Stop(f"Budget exceeded: {e}. The request is refused, its pending row released and the "
-                   f"job's CU reservation restored{_restored(ledger, args.job_id)}; Modal was not "
-                   "contacted.", "Hold the job and ask the owner; never run past the Modal cap.",
-                   code=3)
-    if not any(r["run_id"] == run_id for r in ledger.modal_rows(month=month)):
-        ledger.move_modal_row(run_id, month)
-    _move_to_modal(rec, ledger, args.job_id, colab_units,
-                   datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    with ledger.locked():   # the re-check, the row's move and the move to Modal are one step
+        row = next((r for r in ledger.modal_rows(job_id=args.job_id)
+                    if r["run_id"] == run_id and r["status"] == "pending"), None)
+        if row is None:
+            raise Stop(f"the request's row {run_id} is not pending on the ledger; Modal was not "
+                       "contacted", f"Make a new request: {PROG} modal-request {args.job_id} --root "
+                       f"{rec.root} --colab-units {colab_units:g}")
+        # The request may run in a later UTC month (or after other spend): both caps are checked again
+        # now, for the current month, with this row's worst case moved there, from the checkout's rates.json.
+        month = _month()
+        try:
+            caps = _modal_caps(args, ledger)
+            ledger.check_modal(month, rec.data["title_slug"], row["usd"],
+                               rec.data["source"].get("edition_id"), exclude_run_id=run_id, caps=caps)
+            _check_spill(ledger, job, row["usd"], caps, exclude_run_id=run_id)
+        except (budget.BudgetExceeded, ValueError) as e:
+            what = "Budget exceeded" if isinstance(e, budget.BudgetExceeded) else "Modal spend cannot be checked"
+            _refuse_request(ledger, req_path, f"{what} at run time: {e}")
+            raise Stop(f"{what}: {e}. The request is refused, its pending row released and the "
+                       f"job's CU reservation restored{_restored(ledger, args.job_id)}; Modal was not "
+                       "contacted.", "Hold the job and ask the owner; never run past the Modal cap."
+                       if isinstance(e, budget.BudgetExceeded) else "Repair rates.json or the bills file, then "
+                       "make a new request", code=3)
+        if not any(r["run_id"] == run_id for r in ledger.modal_rows(month=month)):
+            ledger.move_modal_row(run_id, month)
+        _move_to_modal(rec, ledger, args.job_id, colab_units,
+                       datetime.now(timezone.utc).isoformat(timespec="seconds"))
     return ledger, run_id, colab_units
 
 
@@ -4693,23 +4736,23 @@ def _not_started(args, rec, ledger, run_id, req_path, why):
               f"modal-settle {args.job_id} --root {rec.root} --usd 0 --run {run_id}")
 
 
-def _check_spill(ledger, job, worst, exclude_run_id=None):
+def _check_spill(ledger, job, worst, caps, exclude_run_id=None):
     """A run that may still be going in the next UTC month (start + timeout + startup allowance)
     is checked against that month's cap too: if it ends there its row moves there."""
     plan = modal_run.plan(job["notebook"], job["inputs_zip"])
     later = _month_after(plan["timeout_seconds"] + modal_run.STARTUP_ALLOWANCE_S)
     if later != _month():
-        ledger.check_modal_month(later, worst, exclude_run_id)
+        ledger.check_modal_month(later, worst, exclude_run_id, cap=caps["month"])
 
 
 def cmd_modal_run(args):
     """Run a built narration/stills/music notebook headlessly on Modal; the actual spend is appended
-    to the ledger's modal_spend rows (hard caps 30 USD per UTC month and 6 USD per title, lifetime).
+    to the ledger's modal_spend rows (caps from rates.json: modal_month_cap_usd per UTC month, shared, and modal_title_cap_usd per title, lifetime).
     The job's CU reservation is released when it moves to Modal; it settles in USD at import/close.
     --request (the modal-jobs workflow): reuse the request's pending row and --colab-units instead
     of writing a second row, and record the run's result in the request file."""
     rec = _record(args.root)
-    job = _modal_job(rec, args.job_id)
+    job = _modal_job(rec, args.job_id, _ledger(rec, args))
     if args.dry_run:  # checks and the exact remote plan only; nothing is executed or contacted
         plan = modal_run.plan(job["notebook"], job["inputs_zip"])
         print(json.dumps({**plan, "dry_run": True, "forecast_usd": round(plan["forecast_usd"], 4),
@@ -4803,7 +4846,7 @@ def cmd_modal_request(args):
     if not modal_requests.valid_job_id(args.job_id):
         raise Stop(f"job id {args.job_id!r} does not match {modal_requests.JOB_ID_RE.pattern}; the "
                    "workflow refuses such a request", f"{PROG} status --root {rec.root}")
-    job = _modal_job(rec, args.job_id)
+    job = _modal_job(rec, args.job_id, _ledger(rec, args))
     path = modal_requests.request_path(rec.root, args.job_id)
     if path.is_file():
         old = modal_requests.read_request(path)
@@ -4847,10 +4890,17 @@ def cmd_modal_request(args):
 
 
 def _abandon_request(args):
-    """modal-request --abandon: a `running` request whose run is known not to have reached Modal
-    (the runner died before the Modal step, or was cancelled) is refused: its pending row released,
-    the job's CU reservation restored. Refused when modal_contacted_at is set (Modal may have
-    billed: wait for the result, or reconcile with modal-settle)."""
+    """modal-request --abandon: a `running` request whose result never came back (the runner was
+    lost) is refused, so the job can be requested again. A lost status never resubmits blindly:
+    - refused while modal_contacted_at is set (Modal was reached: wait for the result, or reconcile
+      with modal-settle);
+    - refused until modal_requests.ABANDON_AFTER_S (the workflow's 300-minute job timeout plus 30
+      minutes) have passed since the request was marked running (running_at; requested_at on a
+      request from before running_at was recorded), so the lost run is certainly over;
+    - its pending row is never released: the runner may have reached Modal without pushing
+      modal_contacted_at, so the row keeps counting at its worst-case forecast until the owner
+      settles it from the Modal bill (modal-settle --run, 0 when nothing was billed). The job stays
+      moved to Modal (its CU reservation stays released)."""
     rec = _record(args.root)
     if args.colab_units is not None:
         raise Stop("--colab-units does not go with --abandon", "Drop --colab-units")
@@ -4872,29 +4922,37 @@ def _abandon_request(args):
                    "been billed and is never abandoned",
                    f"Wait for the workflow's result, or reconcile from the Modal bill: {PROG} "
                    f"modal-settle {args.job_id} --root {rec.root} --usd <billed>")
+    since = budget._when(req.get("running_at") or req.get("requested_at"))
+    age = (datetime.now(timezone.utc) - since).total_seconds() if since else None
+    if age is None or age < modal_requests.ABANDON_AFTER_S:
+        wait = modal_requests.ABANDON_AFTER_S // 60
+        raise Stop(f"request {args.job_id} was marked running "
+                   + (f"{age / 60:.0f} minutes ago" if age is not None else "at an unknown time")
+                   + f"; its run may still be running (the workflow job may run 300 minutes). Nothing was "
+                   "changed and nothing is resubmitted.",
+                   f"Check the modal-jobs run in GitHub Actions; abandon only {wait} minutes after it was marked "
+                   "running, when the run is certainly over")
     ledger = _ledger(rec, args)
     run_id = req.get("pending_run_id")
     pending = [r["run_id"] for r in ledger.pending_modal_runs(args.job_id)]
-    restored_before = ledger.is_modal_job(args.job_id)
-    _refuse_request(ledger, path, f"abandoned: {args.reason.strip()}")
-    earlier = [r for r in ledger.modal_rows(job_id=args.job_id) if r["run_id"] != run_id]
-    released = (f"its pending row {run_id} was released" if run_id in pending
-                else f"its row {run_id} was no longer pending and was left as it is")
-    restored = (f"the job's CU reservation was restored{_restored(ledger, args.job_id)}"
-                if restored_before and not ledger.is_modal_job(args.job_id) else
-                "the job stays moved to Modal (it has earlier Modal runs), so its CU reservation "
-                "stays released")
+    req.update(status=modal_requests.REFUSED, finished_at=modal_requests.now(),
+               error=f"abandoned: {args.reason.strip()}; the pending row {run_id} stays counted until "
+               "it is settled from the Modal bill")
+    modal_requests.write_request(path, req)
+    kept = (f"its pending row {run_id} stays counted at its worst case ({next(r['usd'] for r in ledger.modal_rows(job_id=args.job_id) if r['run_id'] == run_id):.4f} USD)"
+            if run_id in pending else f"its row {run_id} was no longer pending and was left as it is")
     print(f"Request {args.job_id} abandoned (refused): this request's run recorded no Modal contact "
-          f"(no modal_contacted_at on the branch); {released}; {restored}.")
+          f"(no modal_contacted_at on the branch), but a lost runner may have reached Modal without "
+          f"pushing it, so {kept}; the job stays moved to Modal.")
+    earlier = [r for r in ledger.modal_rows(job_id=args.job_id) if r["run_id"] != run_id]
     if earlier:
         print("Earlier Modal rows of this job are kept as they are: " + ", ".join(
             f"{r['run_id']} {r['status']}{' billed' if r.get('billed') else ''} {r['usd']:.4f} USD"
             for r in earlier) + ".")
-    print("A runner lost after it reached Modal could not push modal_contacted_at: check the Modal "
-          f"dashboard (app {modal_run.APP_NAME}) for a run of this request; if one was billed, record "
-          f"it (the released row is written again, billed): {PROG} modal-settle {args.job_id} --root "
-          f"{rec.root} --usd <billed> --run {run_id}")
-    print(f"Then: commit {path} with the ledger {ledger.path} and push")
+    print(f"Check the Modal dashboard (app {modal_run.APP_NAME}) for a run of this request, then record what "
+          f"it billed (0 if none): {PROG} modal-settle {args.job_id} --root {rec.root} --usd <billed> "
+          f"--run {run_id}")
+    print(f"Then: commit {path} with the ledger {ledger.path} and push; a new request may follow")
 
 
 def _req_prefix(rec, req) -> str:
@@ -7698,10 +7756,16 @@ def cmd_status(args):
               f"{_title_spent(ledger, rec):.2f} CU spent/reserved for this title (lifetime cap "
               f"{_cap_note(ledger, title)}), {ledger.spent(None, month, colab_only=True):.2f} CU this month on Colab (all titles), "
               f"{_remaining(ledger, rec, month):.2f} CU remaining ({month}).")
-        print(f"modal: ${ledger.modal_month_usd(month):.2f} of ${budget.MODAL_MONTH_CAP_USD:.2f} "
-              f"this month; title: ${ledger.modal_title_usd(title, s.get('edition_id')):.2f} of "
-              f"${budget.MODAL_TITLE_CAP_USD:.2f} (UTC month {month}; the CU above are Colab work "
-              "only, including Colab work on jobs that later moved to Modal)")
+        try:
+            caps = _modal_caps(args, ledger)
+            month_usd = f"${ledger.modal_spent(month):.2f}"
+            print(f"modal: {month_usd} of ${caps['month']:.2f} this month (all titles: the latest bill, what "
+                  f"settled after it and every open forecast); title: "
+                  f"${ledger.modal_title_usd(title, s.get('edition_id')):.2f} of ${caps['title']:.2f} "
+                  f"(UTC month {month}; the CU above are Colab work only, including Colab work on jobs that "
+                  "later moved to Modal)")
+        except ValueError as e:   # status still reports; every Modal request is refused until this is fixed
+            print(f"modal: spend not shown ({e}); every Modal request is refused until it is fixed")
         for j in _jobs(rec):
             closed = next((e["detail"] for e in rec.data["events"] if e["result"] == "closed"
                            and e["detail"].get("job_id") == j["job_id"]), None)
@@ -9189,6 +9253,7 @@ def _parser():
                    "for this job (0 if it never ran there); they stay on the Colab caps")
     s.add_argument("--request", action="store_true", help="the modal-jobs workflow: run the job's "
                    "request file, reusing its pending row and --colab-units")
+    s.add_argument("--rates", help="rates.json with the Modal caps (default: the rates.json beside the ledger)")
     s = add("modal-request")
     s.add_argument("job_id")
     s.add_argument("--colab-units", type=float, help="required: as on modal-run, the CU Colab already "
@@ -9196,6 +9261,7 @@ def _parser():
     s.add_argument("--abandon", action="store_true", help="refuse a running request that never "
                    "reached Modal (no modal_contacted_at): release its row, restore the reservation")
     s.add_argument("--reason", help="with --abandon: why the run never reached Modal")
+    s.add_argument("--rates", help="rates.json with the Modal caps (default: the rates.json beside the ledger)")
     s = add("r2-upload")
     s.add_argument("job_id")
     s.add_argument("--from", dest="source", required=True, help="the downloaded job folder")

@@ -6,8 +6,12 @@ import unittest
 from pathlib import Path
 
 from eav import budget, cli
-from eav.budget import (MODAL_MONTH_CAP_USD, MODAL_TITLE_CAP_USD, USD_PER_CU, BudgetExceeded, Ledger,
+from eav.budget import (USD_PER_CU, BudgetExceeded, Ledger,
                         cost_summary, title_cap, fit_reel_job, forecast, forecast_seconds)
+
+# the Modal caps come from rates.json (modal_caps); these tests pass the figures explicitly
+MODAL_MONTH_CAP_USD, MODAL_TITLE_CAP_USD = 30.0, 6.0
+CAPS = {"month": MODAL_MONTH_CAP_USD, "title": MODAL_TITLE_CAP_USD}
 
 # scene 14 entries copied from the live ledger; the forecast_units of the later jobs were added by hand (the live
 # entries written before reserve kept a forecast have none)
@@ -169,7 +173,7 @@ class ModalSpendTests(unittest.TestCase):
                                           "units": 3.0, "state": "reserved"}]))
         self.assertEqual(self.ledger.modal_month_usd("2026-11"), 0.0)
         self.assertEqual(self.ledger.spent(None, "2026-11"), 3.0)
-        self.ledger.check_modal_month("2026-11", MODAL_MONTH_CAP_USD)  # exactly the cap is fine
+        self.ledger.check_modal_month("2026-11", MODAL_MONTH_CAP_USD, cap=MODAL_MONTH_CAP_USD)  # exactly the cap is fine
 
     def test_rows_append_per_month_and_do_not_disturb_reservations(self):
         self.ledger.reserve("t", "2026-11", 5, "j1")
@@ -231,30 +235,30 @@ class ModalSpendTests(unittest.TestCase):
         self.ledger.record_modal_spend("2026-11", "k1", 20.0, 1.0, "ok", "c")  # another title
         self.assertEqual(self.ledger.modal_title_usd("t"), 5.50)
         with self.assertRaises(BudgetExceeded) as cm:
-            self.ledger.check_modal("2026-11", "t", 0.60)
+            self.ledger.check_modal("2026-11", "t", 0.60, caps=CAPS)
         for word in ("title cap", "5.50", "0.60", "0.50"):
             self.assertIn(word, str(cm.exception))
-        self.ledger.check_modal("2026-11", "t", 0.50)  # exactly the cap is fine
-        self.ledger.check_modal("2026-11", "other", 0.60)
+        self.ledger.check_modal("2026-11", "t", 0.50, caps=CAPS)  # exactly the cap is fine
+        self.ledger.check_modal("2026-11", "other", 0.60, caps=CAPS)
         with self.assertRaises(BudgetExceeded) as cm:  # month: 22.50 + 8 > 30 though title room
-            self.ledger.check_modal("2026-11", "fresh", 8.0)
+            self.ledger.check_modal("2026-11", "fresh", 8.0, caps=CAPS)
         self.assertIn("month cap", str(cm.exception))
 
     def test_title_cap_keyed_by_edition(self):
         self.ledger.reserve("slug-a", "2026-11", 1, "j1", edition_id="ed-1", root="a")
         self.ledger.record_modal_spend("2026-11", "j1", 5.30, 1.0, "ok", "a")
-        self.ledger.check_modal("2026-11", "slug-b", 0.60, edition_id="ed-1")  # 5.90 allowed
+        self.ledger.check_modal("2026-11", "slug-b", 0.60, edition_id="ed-1", caps=CAPS)  # 5.90 allowed
         self.ledger.record_modal_spend("2026-11", "j1", 0.20, 1.0, "ok", "b")
         with self.assertRaises(BudgetExceeded):
-            self.ledger.check_modal("2026-11", "slug-b", 0.60, edition_id="ed-1")
-        self.ledger.check_modal("2026-11", "slug-a", 0.60, edition_id="ed-2")
+            self.ledger.check_modal("2026-11", "slug-b", 0.60, edition_id="ed-1", caps=CAPS)
+        self.ledger.check_modal("2026-11", "slug-a", 0.60, edition_id="ed-2", caps=CAPS)
 
     def test_check_modal_month_boundary(self):
         self.ledger.record_modal_spend("2026-11", "j", 29.50, 1.0, "ok", "a")
         with self.assertRaises(BudgetExceeded) as cm:
-            self.ledger.check_modal_month("2026-11", 0.60)
+            self.ledger.check_modal_month("2026-11", 0.60, cap=MODAL_MONTH_CAP_USD)
         self.assertIn("29.50", str(cm.exception))
-        self.ledger.check_modal_month("2026-11", 0.50)
+        self.ledger.check_modal_month("2026-11", 0.50, cap=MODAL_MONTH_CAP_USD)
 
     def test_replay_job_makes_the_jobs_rows_exactly_the_saved_ones(self):
         self.ledger.reserve("t", "2026-11", 1.0, "a")
@@ -547,12 +551,11 @@ class ModalCapTests(unittest.TestCase):
         self.assertEqual(budget.modal_month_cap({"modal_month_cap_usd": 100.0}), 100.0)
 
     def test_no_module_level_cap_constant(self):
-        # Merge of 29 Nov 2026: MODAL_MONTH_CAP_USD is the workflow route's (modal_run.py) $30 cap; the HTTPS
-        # route's cap is never defaulted from it or any other constant.
-        from unittest import mock
-        with mock.patch.object(budget, "MODAL_MONTH_CAP_USD", 42.5):
-            with self.assertRaisesRegex(ValueError, "modal_month_cap_usd"):
-                budget.modal_month_cap({})
+        # 29 Nov 2026: one route, one cap source: the workflow route's $30 constant is gone; every Modal cap is read
+        # from rates.json and never defaulted.
+        self.assertFalse(hasattr(budget, "MODAL_MONTH_CAP_USD"))
+        with self.assertRaisesRegex(ValueError, "modal_month_cap_usd"):
+            budget.modal_month_cap({})
         self.assertEqual(budget.MODAL_APPROVED_CEILING_USD, 100.0)
 
     def test_mark_modal_requires_cap(self):

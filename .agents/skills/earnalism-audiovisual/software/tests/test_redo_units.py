@@ -39,6 +39,10 @@ class RedoUnitsTests(unittest.TestCase):
         self.src.write_text(json.dumps(SOURCE), encoding="utf-8")
         self.rates = self.d / "rates.json"
         self.rates.write_text(json.dumps(RATES), encoding="utf-8")
+        # the Modal caps modal-request reads, from the rates.json beside the ledger
+        self.root.parent.mkdir(parents=True, exist_ok=True)
+        (self.root.parent / "rates.json").write_text(json.dumps({"modal_month_cap_usd": 42.5,
+                                                                 "modal_title_cap_usd": 6.0}), encoding="utf-8")
 
     # ---------------------------------------------------------------- helpers
     def cut_source(self):

@@ -41,23 +41,12 @@ class ModalCapDocsTests(unittest.TestCase):
                 self.assertNotIn(old, text, f"{rel}: {old}")
 
     def test_no_module_level_cap_constant_in_the_code(self):
-        """The HTTPS route's month cap is modal_month_cap_usd of rates.json, never a code default: no code
-        that reads it names a module-level cap. MODAL_MONTH_CAP_USD is the workflow route's own $30 cap
-        (`modal-run`, budget.check_modal_month and the status line), merged from main on 29 Nov 2026."""
-        import ast
-        self.assertNotIn("MODAL_MONTH_CAP_USD",
-                         (CANONICAL / "software" / "eav" / "modal_route.py").read_text(encoding="utf-8"))
-        users = {}
+        """One cap source (owner decision of 29 Nov 2026): every Modal cap is read from rates.json
+        (modal_month_cap_usd, modal_title_cap_usd); no code names a module-level dollar cap."""
         for p in (CANONICAL / "software" / "eav").glob("*.py"):
             src = p.read_text(encoding="utf-8")
-            for node in ast.walk(ast.parse(src)):
-                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                    body = ast.get_source_segment(src, node) or ""
-                    if "modal_month_cap" in body.replace("MODAL_MONTH_CAP_USD", ""):
-                        self.assertNotIn("MODAL_MONTH_CAP_USD", body, f"{p.name}:{node.name}")
-                    elif "MODAL_MONTH_CAP_USD" in body:
-                        users.setdefault(p.name, set()).add(node.name)
-        self.assertEqual(users, {"budget.py": {"check_modal_month"}, "cli.py": {"cmd_status"}})
+            for name in ("MODAL_MONTH_CAP_USD", "MODAL_TITLE_CAP_USD"):
+                self.assertNotIn(name, src, p.name)
 
 
 class SkillFileTests(unittest.TestCase):

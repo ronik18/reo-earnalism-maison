@@ -45,12 +45,17 @@ shared file, a provider job or a release, and updates its own row when its lane 
 1. Finish autonomy Task 1 (identity gate) and commit it.
 2. Merge `origin/claude/wonderful-bardeen-s9k90x` into `claude/great-gates-tpoz8n`, keeping both sides' features, with
    full skill and app suites.
-3. Port the Modal guards into `modal_run.py`, then retire the duplicate route.
-3b. Keep `modal_month_cap_usd` at 42.5 and add the US$6 per-title Modal cap in that same change.
+3. **Done (29 Nov 2026):** the Modal guards are ported into the workflow route (`modal_run.py` / `modal_requests.py`,
+   `budget.py`, `cli.py`, `modal-jobs.yml`): the shared month cap and the per-title cap from rates.json, fail-closed
+   spend (bill + settled after it + open forecasts), run-once, the re-run guard and the -r1 rule, the ledger lock.
+   The HTTPS route is **retired** (never deploy or run it). Its code (`modal_app.py`, `modal_route.py`,
+   `modal-https-run`, `modal-status`, `--via modal`, `modal-deploy.yml`) is held, not yet deleted: it alone can run
+   `film_clips`, `retouch` and `edit` on Modal; deleting it waits for the owner's decision on that capability.
+3b. **Done:** `modal_month_cap_usd` stays 42.5 and `modal_title_cap_usd` = 6 is in rates.json (one source for both).
 4. Build autonomy Tasks 2 (cue feedback) and 3 (orchestrate).
 5. Open a pull request into the integration line.
 
-No new Colab, Modal or ElevenLabs runs are started from this lane until step 3 lands.
+Step 3 has landed on this lane; Modal requests still go only through the integration line's workflow.
 
 ## Adults only and six regions
 

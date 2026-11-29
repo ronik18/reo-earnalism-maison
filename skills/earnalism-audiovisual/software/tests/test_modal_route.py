@@ -30,7 +30,7 @@ MODAL_RATES = {"L4": {"usd_per_hour": 0.80, "source": SOURCE_NOTE},
                "cpu_core": {"usd_per_hour": 0.047, "source": SOURCE_NOTE},
                "memory_gib_hour": {"usd_per_hour": 0.012, "source": "ESTIMATE (conservative) test"},
                "start_overhead": {"seconds": 600, "source": "ESTIMATE (conservative) test"}}
-RATES_M = {**RATES, "modal_usd_per_hour": MODAL_RATES, "modal_month_cap_usd": 42.5}
+RATES_M = {**RATES, "modal_usd_per_hour": MODAL_RATES, "modal_month_cap_usd": 42.5, "modal_title_cap_usd": 6.0}
 
 
 def est(secs, gpu=0.80):

@@ -8,8 +8,8 @@ or `--title-caps <file>`); a root whose ledger has none beside it (a scratch or 
 reads the nearest one above its ledger, never a silent 60, and `status` prints which file the cap comes from. Owner decision 27 Nov 2026: **বিচারক
 (`bicharak`) is 100 CU**; every other title stays at 60 until the owner sets another number there.
 Never change a cap yourself: it is the owner's number. These CU caps apply to **Colab work**; Modal is limited
-in dollars (see [Modal runs](#modal-runs-eav-modal-run); a job built `--via modal` for the HTTPS route keeps its
-CU entry against the title cap, outside the month cap: [modal-route.md](modal-route.md)). Every GPU batch is
+in dollars (see [Modal runs](#modal-runs-eav-modal-run) and [modal-route.md](modal-route.md); an entry an older
+HTTPS-route build left with `"route": "modal"` keeps its CU against the title cap, outside the month cap). Every GPU batch is
 forecast before it is built; the forecast is reserved on the ledger; the actual units are settled on import.
 
 ## Forecast
@@ -299,7 +299,7 @@ dollars abandoned.
 Never: lower steps, resolution or frames of a prepared job; write a `compute` block;
 split a job to slip under a cap; shrink a measured rate; edit, delete or reset the ledger; run on another account;
 buy units; retry a failed job past its forecast; point a title at a fresh ledger. For Modal also
-never: run past or raise the $30 month or $6 title cap, skip or delete the pending row, run `reel_clips` on Modal,
+never: run past or raise the US$42.50 month or US$6 title cap, skip or delete the pending row, run `reel_clips` on Modal,
 or rebuild a whole group when one closed chunk needs `--replace-chunk`.
 
 ## Actuals
@@ -310,9 +310,17 @@ observation, not the account aggregate.
 
 ## Modal runs (`eav modal-run`)
 
-Modal is capped in dollars only, owner decision of 26 November 2026: **$30.00 per UTC calendar
-month** across titles and **$6.00 per title over the title's whole life** (`MODAL_TITLE_CAP_USD`,
-the dollar value of the 60 CU title cap at $0.10/CU; keyed like the CU title cap, by `edition_id`).
+Modal is capped in dollars only (owner decisions of 26 and 29 November 2026), both figures read from
+`production/audiovisual/rates.json` (or `--rates`) and never defaulted: **US$42.50 per UTC calendar month**
+(`modal_month_cap_usd`), shared by every Modal job of every title and session, and **US$6.00 per title over the
+title's whole life** (`modal_title_cap_usd`, the dollar value of the 60 CU title cap at $0.10/CU; keyed like the CU
+title cap, by `edition_id`). A missing or invalid figure (not a number, ≤ 0, a month cap over the approved US$100, a
+title cap over the month cap) refuses every request and run. The month's spend is fail closed (`Ledger.modal_spent`):
+the owner's latest bill for the month (`eav modal-reconcile`, kept in `<ledger>.modal-bills.json`), plus every
+estimate or billed amount that settled after that bill (rows carry `settled_at`; a row without it always counts), plus
+every open forecast (a `pending` row at its worst case, whatever the bill covers); with no bill, every settled figure
+plus every open forecast. A bills file that cannot be read refuses every request and run. Every reserve, settle and
+row write takes the ledger lock.
 The CU caps (the 100 CU month cap and the title cap) count only Colab work on this route. The ledger keeps one append-only `modal_spend` record per month with rows
 `{run_id, job_id, usd, seconds, at, status}` (status `pending`, `ok`, `failed`, `hard_stopped` or
 `settled`; a row reconciled from the bill also has `billed: true` and `estimated_usd`); older
@@ -334,14 +342,13 @@ bound and Modal does not bill as GPU time); a larger wall-clock figure is kept o
 pending row(s), else its one finished row still holding an estimate, or the row `--run` names
 (pending or finished). The row keeps its first estimate as `estimated_usd` and records
 `billed: true`; the caps always read the rows. Because the ledger is an estimate, it is not a hard
-dollar stop: **the owner sets the Modal workspace spend limit to $30 a month or less when adding the
-payment method, before any request is made or re-made.** That limit is the hard backstop; until it
-is set, hold every Modal request.
+dollar stop: **the owner keeps the Modal workspace spend limit at US$42.50 a month or less.** That
+limit is the hard backstop; without it, hold every Modal request.
 
 - Before contacting Modal, `modal-run` forecasts the worst case the function timeout allows,
   `(DEADLINE_SECONDS + 900) x USD_PER_S[GPU_FOR_KIND[kind]] x MODAL_OVERHEAD_FACTOR`, and refuses (exit 3, naming spent, forecast and
-  remaining) if the month's spend plus that exceeds $30.00, or the title's lifetime Modal spend
-  (every month, pending rows included) plus that exceeds $6.00. Hold and ask the owner; never run
+  remaining) if the month's spend plus that exceeds the month cap (US$42.50), or the title's lifetime Modal spend
+  (every month, pending rows included) plus that exceeds the title cap (US$6.00). Hold and ask the owner; never run
   past either. A run that may still be going in the next UTC month (start + timeout + 1800 s of
   image build and queue) is checked against that month's cap too, and if it ends there its row
   moves there (a run is never invisible to the month it spent in).
@@ -383,7 +390,8 @@ is set, hold every Modal request.
   Colab-only jobs still need `--units`.
 - `status` prints the Colab CU per title and month (including Colab work on jobs that moved to
   Modal) and
-  `modal: $X.XX of $30.00 this month; title: $Y.YY of $6.00 (UTC month YYYY-MM; ...)`.
+  `modal: $X.XX of $42.50 this month (all titles: the latest bill, what settled after it and every open
+  forecast); title: $Y.YY of $6.00 (UTC month YYYY-MM; ...)`.
 - Only narration, stills and music run on Modal; `reel_clips` stays on Colab with the owner-signed
   Wan authority file. The owner's listening review of the first narration package is still required
   before narrations are spent at scale.
@@ -455,8 +463,11 @@ Modal function as an in-memory secret (never written, printed or recorded). A ga
      run's commit is pushed to `modal-results/<job_id>` (`-run-<GitHub run id>` appended if that
      branch exists).
 
-   The hard backstop is the Modal workspace spend limit, set by the owner to $30 a month or less
-   when the payment method is added, before any request is made or re-made.
+   The workflow runs only on the integration branch (a run started from any other branch does
+   nothing), one workflow run at a time across all branches (concurrency group `modal-jobs`) and one
+   request at a time; it lists only `requested` requests and marks each `running` (with
+   `running_at`) before the probe, so a request is never run twice. The hard backstop is the Modal
+   workspace spend limit, kept by the owner at US$42.50 a month or less.
 3. **Fetch** (in the session, after pulling the branch): `eav modal-fetch <job_id> --root <title
    root> [--into <dir>]` lists and downloads every object under the request's prefix through
    api.cloudflare.com (the session proxy supplies the credential), refuses a missing, extra or
@@ -469,14 +480,18 @@ Modal function as an in-memory secret (never written, printed or recorded). A ga
    portion settles from the Modal rows.
 
 A request left `running` (the runner died or hit its timeout and the refusal step could not
-push) keeps its pending worst-case row. If the request has no `modal_contacted_at` on the branch,
-first check the Modal dashboard (app `earnalism-eav`) for a run of it: a runner lost after it
-reached Modal could not push that field. If there is none: `eav modal-request <job_id> --root <dir>
---abandon --reason "..."` refuses it, releases the row and restores the reservation (unless the job
-has earlier Modal runs, which stay on record), and says exactly which rows it released and kept (it
-refuses when `modal_contacted_at` is set). If a run of it shows up billed later, `modal-settle
-<job_id> --usd <billed> --run <its run_id>` writes the released row again, billed, into the month
-it counted in when released (else its request's `requested_at` month), never the month of the
+push) keeps its pending worst-case row. A lost status never resubmits blindly: the workflow never
+lists a `running` request again, and `eav modal-request <job_id> --root <dir> --abandon --reason
+"..."` refuses it only when it has no `modal_contacted_at` and was marked running (`running_at`;
+`requested_at` on an older request) at least 330 minutes ago (the job's 300-minute timeout plus 30:
+the lost run is over). Because a runner lost after it reached Modal could not push
+`modal_contacted_at`, the abandoned request's pending row is never released: it keeps counting at
+its worst case until `modal-settle <job_id> --usd <billed, 0 if the Modal dashboard (app
+`earnalism-eav`) shows no run> --run <its run_id>` settles it, and the job stays moved to Modal. A
+new request of the job may follow (a new run id). A request refused by the workflow before Modal
+was contacted releases its row; if that run shows up billed after all, `modal-settle <job_id>
+--usd <billed> --run <its run_id>` writes the released row again, billed, into the month it
+counted in when released (else its request's `requested_at` month), never the month of the
 settle; a settled job's `usd` follows its billed rows. Otherwise read
 the billed amount from the Modal dashboard, `modal-settle` it, and hold for the owner before a new
 request. A request refused after its reservation was restored, when another job reserved the

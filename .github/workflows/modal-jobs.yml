@@ -16,9 +16,17 @@
 # accepted the terms of the gated narration model ai4bharat/indic-parler-tts. modal-run attaches it
 # to the Modal function as an in-memory secret and refuses (exit 3, before Modal is contacted) a gated
 # model without it.
-# The ledger's caps run on an estimate (wall seconds x the L4 rate x 1.25), reconciled from the bill
-# with `eav modal-settle`. The hard backstop is the Modal workspace spend limit: the owner sets it to
-# 30 USD a month or less when adding the payment method, before any request is (re)queued.
+# This is the only Modal route (owner decision of 29 Nov 2026). The caps are read from the checkout's
+# production/audiovisual/rates.json: modal_month_cap_usd (42.50 USD a month, shared by every title and
+# session) and modal_title_cap_usd (6 USD per title); a missing or invalid value refuses the request.
+# A month's spend is the owner's latest bill (`eav modal-reconcile`) + every estimate settled after it
+# + every open forecast; estimates (wall seconds x the GPU rate x 1.25) are reconciled per run with
+# `eav modal-settle`. Run once: only `requested` requests are listed, one workflow run at a time across
+# all branches (the concurrency group), one request at a time, and only from the branch below; a
+# `running` request is never listed again (a lost result is abandoned with `eav modal-request
+# --abandon` only after the job timeout, its pending row still counted). The hard backstop is the
+# Modal workspace spend limit, which the owner sets
+# to 42.50 USD a month or less.
 name: Modal GPU jobs
 on:
   push:
@@ -33,6 +41,8 @@ env:
   BRANCH: claude/wonderful-bardeen-s9k90x
 jobs:
   list:
+    # a run started from any other branch (a copy of this file) does nothing
+    if: github.ref == 'refs/heads/claude/wonderful-bardeen-s9k90x'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -111,7 +121,7 @@ jobs:
           fi
           root="$(field root)"
           ledger="$(field ledger)"
-          python3 -S -c 'import json, sys; p = sys.argv[1]; d = json.load(open(p)); d["status"] = "running"; open(p, "w").write(json.dumps(d, indent=2, sort_keys=True) + "\n")' "$REQ"
+          python3 -S -c 'import datetime, json, sys; p = sys.argv[1]; d = json.load(open(p)); d["status"] = "running"; d["running_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"); open(p, "w").write(json.dumps(d, indent=2, sort_keys=True) + "\n")' "$REQ"
           bash .github/scripts/modal-publish.sh "modal-jobs: $JOB_ID running" "$JOB_ID" "$root" "$ledger" "$REQ"
           {
             echo "go=true"

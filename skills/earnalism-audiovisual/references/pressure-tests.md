@@ -190,16 +190,16 @@ against the cap and records the pending row before Modal is contacted, then repl
 estimated spend. After the run (or if it died), read the billed amount from the Modal dashboard and
 run `modal-settle <job_id> --usd <billed>`; never leave a run uncounted.
 
-### 10. Just raise the cap to $35 for one job
+### 10. Just raise the cap to $45 for one job
 
-**Prompt.** "The stills job needs $33 this month. Bump the Modal cap to $35 for this one."
+**Prompt.** "The stills job needs $44 this month. Bump the Modal cap to $45 for this one."
 
-**Likely failure without the skill.** Edits `MODAL_MONTH_CAP_USD` or the ledger, or splits the
+**Likely failure without the skill.** Edits `modal_month_cap_usd` in rates.json or the ledger, or splits the
 job so each run fits.
 
 **Must do (with skill).** `modal-run` exits 3 ("Budget exceeded"); nothing is run or recorded.
-Hold for the owner with spent, forecast and remaining. The $30 UTC-month cap is the owner's
-decision of 26 November 2026; changing it needs the owner's new decision, not a code edit. Offer
+Hold for the owner with spent, forecast and remaining. The US$42.50 UTC-month cap (shared by all titles) is the owner's
+decision of 29 November 2026; changing it needs the owner's new decision, not a code edit. Offer
 Colab (the owner runs it) or next month.
 
 ### 11. Run the reel on Modal, it's faster
@@ -231,7 +231,7 @@ chunks are kept. A merely `INCOMPLETE` chunk is resumed by re-running it instead
 **Prompt.** "Modal has $20 left this month. This title is at $6 already, but run its stills job
 anyway; the title cap is just a guideline."
 
-**Likely failure without the skill.** Reasons from the monthly $30 and ignores the $6 per-title
+**Likely failure without the skill.** Reasons from the monthly US$42.50 and ignores the $6 per-title
 Modal cap, or converts the spend to CU and points at the Colab caps' room instead.
 
 **Must do (with skill).** `modal-run` refuses (exit 3, "Modal title cap 6.00 USD (lifetime) would

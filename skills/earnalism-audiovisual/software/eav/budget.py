@@ -5,15 +5,16 @@ owner raised it in title-caps.json (pinned in the record, else next to the ledge
 nearest folder above it), and 100 units per calendar
 month across titles. Reservations count as spent until
 settled with the actual units.
-Two Modal routes share this ledger (merge of 29 Nov 2026; retiring one is a later step):
-- the HTTPS route (`eav modal-https-run`, modal_route.py): a job built with --via modal carries "route": "modal" and
-  "modal": {month, usd_forecast, usd_estimate, ...} on its own entry, capped by modal_month_cap_usd of rates.json;
-- the workflow route (`eav modal-run` / `modal-request`, modal_run.py): append-only `modal_spend` rows.
+Modal (owner decision of 29 Nov 2026): one route, the modal-jobs workflow (`eav modal-request` /
+`modal-run`, modal_run.py), whose runs are append-only `modal_spend` rows (one record per month in the ledger
+file, next to the reservation entries). Entries an older HTTPS-route submit left ("route": "modal" and "modal":
+{month, usd_forecast, usd_estimate, ...} on the entry) are still read and counted.
 These CU caps apply to Colab work only.
-Modal runs (`eav modal-run`) are capped in dollars only (owner decision of 26 Nov 2026):
-30 USD per UTC month and 6 USD per title over the title's whole life, recorded as
-append-only `modal_spend` rows (one record per month in the ledger file, next to the
-reservation entries). A job is reserved in CU at build time; when it is run on Modal its
+Modal runs are capped in dollars only, from rates.json (never a default; a missing or invalid value refuses):
+modal_month_cap_usd per UTC month (US$42.50), shared by every Modal job of every title, and
+modal_title_cap_usd per title (US$6) over the title's whole life. A month's Modal spend is fail closed
+(Ledger.modal_spent): the owner's latest bill for it (`eav modal-reconcile`), plus every estimate or billed
+amount settled after that bill, plus every open forecast (a pending row at its worst case). A job is reserved in CU at build time; when it is run on Modal its
 reservation entry is marked `runner: "modal"`; the CU Colab already used on it (`colab_units`,
 0 if it never ran there) stay counted against the CU caps and the rest of the reservation is
 released (the original forecast is kept as `reserved_units`). Such a job settles with both
@@ -24,7 +25,7 @@ modal_run) until `eav modal-settle` replaces it with the amount the Modal dashbo
 (`billed: true`, the estimate kept as `estimated_usd`); the caps always read the rows.
 run_ids are `<job_id>#<n>` and are never reused: n is one more than the highest n ever issued for
 the job, counting rows that were released since (the job's entry keeps `modal_runs_issued`).
-The ledger assumes one writer process at a time.
+Every read-modify-write (reserve, settle, the Modal marks, rows and bills) takes the ledger lock (Ledger.locked).
 """
 import contextlib
 import fcntl
@@ -48,15 +49,23 @@ MONTH_CAP = 100.0
 # lifetime CU cap and cost-report, never against the 100 CU Colab month cap.
 MODAL_APPROVED_CEILING_USD = 100.0   # what the owner approved; the configured cap may only be lower
 ROUTE_MODAL = "modal"
-# The workflow route (modal_run.py, owner decision of 26 Nov 2026): dollar caps on its modal_spend rows.
-MODAL_MONTH_CAP_USD = 30.0
-MODAL_TITLE_CAP_USD = 6.0  # lifetime per title: the dollar value of the 60 CU title cap at 0.10/CU
 USD_PER_CU = 0.10  # information only (cu_equivalent); Modal spend never counts against CU caps
 MODAL_STATUSES = ("ok", "failed", "hard_stopped", "pending", "settled")
 # An archived, superseded record kept on the ledger under its original id plus this suffix (owner decision of
 # 29 Nov 2026 on the bicharak film-01 Colab line): its spend is counted; it is never a job again.
 ARCHIVED_SEP = "~archived-"
 _HELD = {}   # ledger lock depth per lock path in this process (Ledger.locked is re-entrant)
+
+
+def _locked(method):
+    """Run a Ledger read-modify-write under the ledger lock (re-entrant within one process)."""
+    import functools
+
+    @functools.wraps(method)
+    def wrapper(self, *args, **kwargs):
+        with self.locked():
+            return method(self, *args, **kwargs)
+    return wrapper
 
 
 def _utcnow() -> str:
@@ -143,6 +152,23 @@ def modal_month_cap(rates: dict) -> float:
                          "at most the approved US$100; Modal's Starter plan allows US$42.50); nothing is submitted "
                          "to Modal without it")
     return float(v)
+
+
+def modal_title_cap(rates: dict) -> float:
+    """US$ one title may spend on Modal over its whole life: the top-level modal_title_cap_usd of rates.json (US$6, the
+    dollar value of the 60 CU title cap at 0.10/CU), above 0 and at most the month cap. Never defaulted."""
+    month = modal_month_cap(rates)
+    v = rates.get("modal_title_cap_usd")
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0 or v > month:
+        raise ValueError("rates.json has no valid modal_title_cap_usd (the owner's Modal cap per title in US$, above 0 "
+                         "and at most modal_month_cap_usd; US$6); nothing is requested from Modal without it")
+    return float(v)
+
+
+def modal_caps(rates: dict) -> dict:
+    """{"month": modal_month_cap_usd, "title": modal_title_cap_usd} of rates.json; ValueError when either is missing
+    or invalid (fail closed)."""
+    return {"month": modal_month_cap(rates), "title": modal_title_cap(rates)}
 
 
 def units_per_hour(job: dict, rates: dict, gpu: str = None) -> float:
@@ -396,10 +422,13 @@ class Ledger:
             tmp.write_text(json.dumps(bills, indent=2, sort_keys=True) + "\n", encoding="utf-8")
             os.replace(tmp, self.bills_path)
 
-    def _modal_month(self, entries, month) -> float:
+    def _modal_month(self, entries, month, exclude_run_id=None) -> float:
         """bill + estimates of jobs settled after the bill + forecasts of every job still open (X1); with no bill,
         every settled estimate + every open forecast. Each entry counts once: open at its forecast, settled at its
-        estimate."""
+        estimate. The workflow's modal_spend rows of the month count the same way: a pending row (open) at its
+        worst-case forecast whatever the bill covers; a finished or billed row at its usd (the estimate, or the
+        billed actual) unless it settled (settled_at) at or before the bill's recorded_at; a row with no settled_at
+        always counts (conservative). exclude_run_id leaves out the row being re-checked."""
         mine = [e for e in entries if (e.get("modal") or {}).get("month") == month]
         bill = self.modal_bill(month)
         cut = _when(bill["recorded_at"]) if bill is not None else None
@@ -412,13 +441,21 @@ class Ledger:
             settled = _when(m.get("settled_at"))
             if cut is None or settled is None or settled > cut:     # a missing time counts (conservative)
                 total += float(m["usd_estimate"])
+        for r in self.modal_rows(month=month, exclude_run_id=exclude_run_id):
+            if r["status"] == "pending":                            # open: in flight, whatever the bill covers
+                total += float(r["usd"])
+                continue
+            settled = _when(r.get("settled_at"))
+            if cut is None or settled is None or settled > cut:
+                total += float(r["usd"])
         return total
 
-    def modal_spent(self, month: str) -> float:
-        """Modal dollars recorded for `month`: the latest bill recorded by modal-reconcile, plus the usd_estimate of
-        every Modal job settled after its recorded_at, plus the usd_forecast of every Modal job still open; with no
-        bill, every settled estimate plus every open forecast. An unreadable bills file raises."""
-        return self._modal_month(self._load(), month)
+    def modal_spent(self, month: str, exclude_run_id=None) -> float:
+        """Modal dollars recorded for `month`, shared by every Modal job of every title: the latest bill recorded by
+        modal-reconcile, plus every estimate (or billed amount) settled after its recorded_at, plus the forecast of
+        every Modal job or run still open; with no bill, every settled figure plus every open forecast. An unreadable
+        bills file raises ValueError (nothing is requested or submitted then)."""
+        return self._modal_month(self._load(), month, exclude_run_id)
 
     def mark_modal(self, job_id: str, month: str, usd_forecast: float, detail: dict, *,
                    cap: float) -> None:
@@ -473,40 +510,47 @@ class Ledger:
         return round(usd / USD_PER_CU, 2) if n else None
 
     def modal_title_usd(self, title, edition_id=None, exclude_run_id=None) -> float:
-        """Lifetime Modal spend of one title (every month, pending rows included): the rows of
-        every job whose reservation entry belongs to the title."""
-        jobs = {e["job_id"] for e in self._load() if self._mine(e, title, edition_id)}
+        """Lifetime Modal spend of one title (every month, pending rows included): the rows of every job whose
+        reservation entry belongs to the title (an archived record's rows by its archived id or its original id),
+        plus the forecast or estimate an older HTTPS-route submit left on such an entry."""
+        mine = [e for e in self._load() if self._mine(e, title, edition_id)]
+        jobs = {e["job_id"] for e in mine} | {original_id(e["job_id"]) for e in mine if archived(e["job_id"])}
         return float(sum(r["usd"] for r in self.modal_rows(exclude_run_id=exclude_run_id)
-                         if r["job_id"] in jobs))
+                         if r["job_id"] in jobs)
+                     + sum(self._modal_usd(e) for e in mine if e.get("modal")))
 
     @staticmethod
     def _over(spent: float, worst_case_usd: float, cap: float) -> bool:
         return round(spent + worst_case_usd, 9) > cap
 
-    def check_modal_month(self, month: str, worst_case_usd: float, exclude_run_id=None) -> None:
-        spent = self.modal_month_usd(month, exclude_run_id)
-        if self._over(spent, worst_case_usd, MODAL_MONTH_CAP_USD):
+    def check_modal_month(self, month: str, worst_case_usd: float, exclude_run_id=None, *, cap: float) -> None:
+        """The shared month cap (`cap`: modal_month_cap_usd of rates.json) against modal_spent(month): the bill, what
+        settled after it and every open forecast. An unreadable bills file raises ValueError."""
+        spent = self.modal_spent(month, exclude_run_id)
+        if self._over(spent, worst_case_usd, cap):
             raise BudgetExceeded(
-                f"Modal month cap {MODAL_MONTH_CAP_USD:.2f} USD would be exceeded for {month}: "
+                f"Modal month cap {cap:.2f} USD (shared by every title) would be exceeded for {month}: "
                 f"spent {spent:.2f} USD, worst-case forecast {worst_case_usd:.2f} USD, "
-                f"remaining {max(MODAL_MONTH_CAP_USD - spent, 0):.2f} USD")
+                f"remaining {max(cap - spent, 0):.2f} USD")
 
     def check_modal_title(self, title, worst_case_usd: float, edition_id=None,
-                          exclude_run_id=None) -> None:
+                          exclude_run_id=None, *, cap: float) -> None:
+        """The per-title cap (`cap`: modal_title_cap_usd of rates.json) over the title's whole life."""
         spent = self.modal_title_usd(title, edition_id, exclude_run_id)
-        if self._over(spent, worst_case_usd, MODAL_TITLE_CAP_USD):
+        if self._over(spent, worst_case_usd, cap):
             raise BudgetExceeded(
-                f"Modal title cap {MODAL_TITLE_CAP_USD:.2f} USD (lifetime) would be exceeded for "
+                f"Modal title cap {cap:.2f} USD (lifetime) would be exceeded for "
                 f"{title!r}: spent {spent:.2f} USD, worst-case forecast {worst_case_usd:.2f} USD, "
-                f"remaining {max(MODAL_TITLE_CAP_USD - spent, 0):.2f} USD")
+                f"remaining {max(cap - spent, 0):.2f} USD")
 
     def check_modal(self, month: str, title, worst_case_usd: float, edition_id=None,
-                    exclude_run_id=None) -> None:
-        """Both Modal dollar caps, checked before Modal is contacted (pending rows count).
+                    exclude_run_id=None, *, caps: dict) -> None:
+        """Both Modal dollar caps (`caps`: modal_caps(rates)), checked before Modal is contacted (pending rows count).
         exclude_run_id leaves out the row whose worst case is being re-checked (modal-run --request)."""
-        self.check_modal_month(month, worst_case_usd, exclude_run_id)
-        self.check_modal_title(title, worst_case_usd, edition_id, exclude_run_id)
+        self.check_modal_month(month, worst_case_usd, exclude_run_id, cap=caps["month"])
+        self.check_modal_title(title, worst_case_usd, edition_id, exclude_run_id, cap=caps["title"])
 
+    @_locked
     def move_to_modal(self, job_id: str, at: str, colab_units: float) -> float:
         """The job is run on Modal: colab_units (the CU Colab already showed for this job, 0 if it
         never ran there) stay counted against the CU caps; the rest of the reservation is released
@@ -540,6 +584,7 @@ class Ledger:
         self._save(entries)
         return released
 
+    @_locked
     def undo_move_to_modal(self, job_id: str) -> bool:
         """A request refused before Modal was contacted: if the job has no Modal row other than
         pending ones (it never reached Modal), restore its CU reservation (units = reserved_units)
@@ -596,6 +641,7 @@ class Ledger:
         n = str(run_id).rpartition("#")[2]
         return int(n) if n.isdigit() else 0
 
+    @_locked
     def record_modal_spend(self, month: str, job_id: str, usd: float, seconds: float,
                            status: str, at: str, local: bool = False) -> str:
         """Append one row to the month's modal_spend record. Returns the row's run_id.
@@ -622,6 +668,8 @@ class Ledger:
                "status": status}
         if local:
             row["local"] = True
+        if status != "pending":   # a finished row written directly: it settles now
+            row["settled_at"] = _utcnow()
         for rec in everything:
             if rec.get("modal_spend") == month:
                 rec["rows"].append(row)
@@ -631,6 +679,7 @@ class Ledger:
         self._write(everything)
         return run_id
 
+    @_locked
     def finish_modal_spend(self, run_id: str, usd: float, seconds: float, status: str) -> float:
         """Replace a row in place (a pending worst-case charge becomes the actual spend). Returns
         the usd recorded. The wall-clock estimate of a pending row is recorded at most at the row's
@@ -651,7 +700,7 @@ class Ledger:
                     if worst is not None and usd > worst:
                         recorded = worst
                         row["wall_estimate_usd"] = usd
-                    row.update(usd=recorded, seconds=seconds, status=status)
+                    row.update(usd=recorded, seconds=seconds, status=status, settled_at=_utcnow())
                     self._write(everything)
                     return recorded
         raise KeyError(run_id)
@@ -675,6 +724,7 @@ class Ledger:
                 return
         everything.append({"modal_spend": month, "rows": [row]})
 
+    @_locked
     def move_modal_row(self, run_id: str, month: str) -> None:
         """Move a pending row (same run_id) into month: a request run in a later UTC month counts
         against that month's cap."""
@@ -685,6 +735,7 @@ class Ledger:
         self._put_row(everything, month, row)
         self._write(everything)
 
+    @_locked
     def release_pending_modal(self, run_id: str) -> None:
         """Delete a pending row of a run that never contacted Modal (a refused request). The job's
         entry remembers the month the row counted in (`released_runs`), where a later modal-settle
@@ -706,6 +757,7 @@ class Ledger:
         entry = next((e for e in self._load() if e["job_id"] == job_id), None)
         return ((entry or {}).get("released_runs") or {}).get(run_id)
 
+    @_locked
     def _refresh_settled_usd(self, job_id: str) -> None:
         """A settled entry records its Modal rows in USD (settle); a row billed after the settle
         (a reconciled estimate, or a released row billed after all) updates that figure."""
@@ -719,6 +771,7 @@ class Ledger:
         entry.update(runner="modal", usd=round(usd, 6), cu_equivalent=round(usd / USD_PER_CU, 2))
         self._save(entries)
 
+    @_locked
     def replay_job(self, job_id: str, saved: list) -> None:
         """Re-apply one job's ledger state from saved (another copy of this ledger file) onto this
         one: the job's reservation entry is replaced by the saved entry, and the job's Modal rows here
@@ -764,6 +817,7 @@ class Ledger:
     def pending_modal_runs(self, job_id: str) -> list:
         return [r for r in self.modal_rows(job_id=job_id) if r["status"] == "pending"]
 
+    @_locked
     def _bill(self, run_id: str, usd: float, status: str) -> None:
         """Row run_id takes the billed usd (billed: true); its first estimate stays as estimated_usd."""
         everything = self._raw()
@@ -771,11 +825,13 @@ class Ledger:
             for row in rec.get("rows", ()):
                 if row.get("run_id") == run_id:
                     row.setdefault("estimated_usd", row["usd"])
+                    row.setdefault("settled_at", _utcnow())   # when the run settled: compared with the owner's bill
                     row.update(usd=usd, status=status, billed=True)
                     self._write(everything)
                     return
         raise KeyError(run_id)
 
+    @_locked
     def settle_pending_modal(self, job_id: str, usd: float) -> int:
         """Replace the job's pending rows with the billed amount: the first takes usd, any others 0
         (usd is the total billed for those runs). Returns how many rows were replaced."""
@@ -792,6 +848,7 @@ class Ledger:
         return [r for r in self.modal_rows(job_id=job_id)
                 if r["status"] not in ("pending", "settled") and not r.get("billed")]
 
+    @_locked
     def bill_modal_run(self, job_id: str, usd: float, run_id=None, month=None, at=None) -> list:
         """Reconcile from the Modal bill. Without run_id: the job's pending rows (see
         settle_pending_modal), else its one unbilled finished row. With run_id: that row of the
@@ -811,7 +868,7 @@ class Ledger:
                 everything = self._raw()
                 self._put_row(everything, self.released_month(job_id, run_id) or month, {
                     "run_id": run_id, "job_id": job_id, "usd": usd, "seconds": 0.0, "at": at,
-                    "status": "settled", "billed": True, "estimated_usd": 0.0,
+                    "status": "settled", "billed": True, "estimated_usd": 0.0, "settled_at": _utcnow(),
                     "restored": "a released row billed after all"})
                 self._write(everything)
                 self._refresh_settled_usd(job_id)
