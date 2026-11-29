@@ -65,6 +65,35 @@ BEGIN
 END $$;
 """
 
+# Payment guard (0004) gains the Paddle merchant-of-record facts: tax, fee, earnings, payout currency and payout earnings
+# (the US/GB revenue figure) and the billing country are frozen after insert like every other captured money column.
+PAYMENT_GUARD = r"""
+CREATE OR REPLACE FUNCTION maison_payment_identity_guard() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF TG_OP='DELETE' THEN RAISE EXCEPTION 'payment financial history cannot be deleted' USING ERRCODE='23514'; END IF;
+  IF (NEW.order_id,NEW.provider,NEW.provider_payment_id,NEW.amount_minor,NEW.currency,NEW.captured_at,NEW.verification_source,NEW.evidence_sha256,
+      NEW.tax_minor,NEW.fee_minor,NEW.earnings_minor,NEW.payout_currency,NEW.payout_earnings_minor,NEW.billing_country)
+     IS DISTINCT FROM (OLD.order_id,OLD.provider,OLD.provider_payment_id,OLD.amount_minor,OLD.currency,OLD.captured_at,OLD.verification_source,OLD.evidence_sha256,
+      OLD.tax_minor,OLD.fee_minor,OLD.earnings_minor,OLD.payout_currency,OLD.payout_earnings_minor,OLD.billing_country) THEN
+    RAISE EXCEPTION 'captured payment identity is immutable' USING ERRCODE='23514';
+  END IF;
+  IF NEW.version<=OLD.version THEN NEW.version:=OLD.version+1; END IF;
+  RETURN NEW;
+END $$;
+"""
+PAYMENT_GUARD_REVERSE = r"""
+CREATE OR REPLACE FUNCTION maison_payment_identity_guard() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF TG_OP='DELETE' THEN RAISE EXCEPTION 'payment financial history cannot be deleted' USING ERRCODE='23514'; END IF;
+  IF (NEW.order_id,NEW.provider,NEW.provider_payment_id,NEW.amount_minor,NEW.currency,NEW.captured_at,NEW.verification_source,NEW.evidence_sha256)
+     IS DISTINCT FROM (OLD.order_id,OLD.provider,OLD.provider_payment_id,OLD.amount_minor,OLD.currency,OLD.captured_at,OLD.verification_source,OLD.evidence_sha256) THEN
+    RAISE EXCEPTION 'captured payment identity is immutable' USING ERRCODE='23514';
+  END IF;
+  IF NEW.version<=OLD.version THEN NEW.version:=OLD.version+1; END IF;
+  RETURN NEW;
+END $$;
+"""
+
 # No paid entitlement without a verified provider record (spec 3.4). Checked on INSERT and on any UPDATE that grants or
 # extends access (identity change, earlier start, later end, reactivation, clearing or postponing revocation).
 # Revocation and shortening are always allowed, so refund and chargeback paths can revoke after the payment is
@@ -508,5 +537,6 @@ class Migration(migrations.Migration):
             ),
         ),
         migrations.RunSQL(GUARDS, GUARDS_REVERSE),
+        migrations.RunSQL(PAYMENT_GUARD, PAYMENT_GUARD_REVERSE),
         migrations.RunSQL(ENTITLEMENT_GUARD, ENTITLEMENT_GUARD_REVERSE),
     ]

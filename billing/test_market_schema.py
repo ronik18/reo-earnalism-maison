@@ -118,6 +118,25 @@ class MarketSchemaTests(TestCase):
         self.refused(lambda: self.payment(self.order(), tax_minor=1))
         self.refused(lambda: self.payment(self.order(), payout_currency='INR'))
 
+    def test_paddle_money_facts_are_frozen_after_insert(self):
+        payment = self.paddle_payment(self.order(self.us_offer(), provider_order_id=TXN))
+        # Each change, alone or with its counterpart, keeps the row valid under the CHECK constraints,
+        # so the refusal comes from the payment guard trigger.
+        for change in (dict(tax_minor=55, fee_minor=33), dict(fee_minor=56, earnings_minor=343), dict(earnings_minor=345, tax_minor=32),
+                       dict(payout_currency='GBP'), dict(payout_earnings_minor=999), dict(billing_country='GB')):
+            with self.subTest(change=change), self.assertRaisesRegex(IntegrityError, 'captured payment identity is immutable'), transaction.atomic():
+                Payment.objects.filter(pk=payment.pk).update(**change)
+        Payment.objects.filter(pk=payment.pk).update(status='partially_refunded')
+        payment.refresh_from_db()
+        self.assertEqual((payment.status, payment.version, payment.tax_minor, payment.fee_minor, payment.earnings_minor,
+                          payment.payout_currency, payment.payout_earnings_minor, payment.billing_country),
+                         ('partially_refunded', 2, 33, 55, 344, 'USD', 344, 'US'))
+        razorpay = self.payment(self.order())
+        self.refused(lambda: Payment.objects.filter(pk=razorpay.pk).update(billing_country='IN'))
+        Payment.objects.filter(pk=razorpay.pk).update(status='refunded')
+        razorpay.refresh_from_db()
+        self.assertEqual((razorpay.status, razorpay.version), ('refunded', 2))
+
     def test_verification_source_matches_provider(self):
         order = self.order(self.us_offer(), provider_order_id=TXN)
         self.refused(lambda: self.paddle_payment(order, verification_source='razorpay_api_test'))
