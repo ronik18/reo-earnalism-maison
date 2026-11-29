@@ -265,7 +265,7 @@ The planner turns each scene's text plus the measured narration timing into a **
   - Music only for the intro, outro and part changes. Any bed sits at least 24 LU under the voice with a 6 dB duck and 1.5 s release, never pumping in pauses.
   - Opens with the title and author; ends with 3 s of tail, "সমাপ্ত" and room tone.
 - **Chapters and sync:** পরিচ্ছেদ chapter markers in the bundle; sentence-level timing maps (not paragraph-only) so the reader and player can follow along.
-- **Player (frontend lane, `client/player.tsx`; proposed, needs owner approval as a design-behaviour change):**
+- **Player (frontend lane, `client/player.tsx`; a design-behaviour change, approved by the owner on 27 Nov 2026, see "Owner decisions, 27 Nov 2026" item 2):**
   - on-screen −15 s and +30 s buttons, at least 44 px;
   - playback speed remembered between sessions;
   - full Media Session: artwork, author, part, lock-screen position and previous/next part;
@@ -277,7 +277,7 @@ The planner turns each scene's text plus the measured narration timing into a **
 
 ### 10. Read: the reader (from the 27 Nov Read re-review; frontend and backend lanes)
 
-The typography is excellent and stays: Noto Serif Bengali 20 px, line-height 1.8, correct conjuncts and old spellings. The following changes are proposed and need owner approval as design-behaviour changes to the approved reading-room design (`2026-11-22-reading-room-all-screens-design.md`):
+The typography is excellent and stays: Noto Serif Bengali 20 px, line-height 1.8, correct conjuncts and old spellings. The following design-behaviour changes to the approved reading-room design (`2026-11-22-reading-room-all-screens-design.md`) were approved by the owner on 27 Nov 2026 (see "Owner decisions, 27 Nov 2026" item 2):
 
 1. **Night first.** The reader theme defaults to the system's dark setting. The theme reaches the header, and the logo dims in dark themes.
 2. **Immersive chrome with progress.**
