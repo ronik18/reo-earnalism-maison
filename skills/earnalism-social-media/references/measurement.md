@@ -7,7 +7,7 @@
 | Signups → verified → started reading → completed → Pass, by source and campaign | `python manage.py funnel_report --weeks 4 --by-campaign --json` (cells under 5 print as `<5`) | Claude, in an attended server run |
 | Revenue by source | `revenue_report` (Phase 6 record) | Claude |
 | Reach, views, watch time, followers, saves, shares | YouTube Studio, Meta Business Suite, X analytics, read manually | the owner, pasted as `platform,metric,value` CSV |
-| Lead speed | `.local/leads/log.jsonl` (private) | Claude |
+| Lead speed | the top of each `esm leads` digest, from `.local/leads/log.jsonl` (private) | Claude |
 | Review decisions | `review_report --week <YYYY-Www>` | Claude |
 
 `esm scorecard` combines them. It never fills a gap with an estimate. A missing number is "unknown", and a suppressed cell stays `<5`.

@@ -1,6 +1,6 @@
 # Social SEO: be found by people already looking
 
-Every platform is a search engine. A searchable post keeps getting found for months, while a feed post dies in about 48 hours. **Keywords are the lever; hashtags are only a category signal.** The brand trio is fixed, plus at most two topic tags (HASHTAG_STRATEGY.md).
+Every platform is a search engine. A searchable post keeps getting found for months, while a feed post dies in about 48 hours. **Keywords are the lever; hashtags are only a category signal.** The brand trio is fixed, plus topic tags per platform: at most 1 on X and Threads, at most 2 on Instagram and Facebook (HASHTAG_STRATEGY.md).
 
 ## Honest status of the data
 
@@ -24,7 +24,7 @@ Write the post in **one** language. Put the romanized and English phrases in the
 ## Per platform: what gets indexed
 
 - **YouTube:** the title leads with the searchable phrase, then the hook. Example: `বিচারক — রবীন্দ্রনাথ ঠাকুরের গল্প | Bicharak by Rabindranath Tagore (Bengali audiobook)`. A 200–300 word description (eav social writes the chapters), captions/SRT, and chapters from the book's own unit titles.
-- **Facebook:** the first line of the post holds the title and author, in Bengali. The Page name stays `theearnalism`, and the Page's About text carries "Bengali & English books" (SOCIAL_BRAND bio).
+- **Facebook:** the post leads with the exact quote, and the title and author, in Bengali, follow on the next line. The Page name stays `theearnalism`, and the Page's About text carries "Bengali & English books" (SOCIAL_BRAND bio).
 - **Instagram:** the caption's first 125 characters, alt text on every card (`esm` writes it), and the name field. Captioned Reels later.
 - **X and Threads:** the title and author in the post text. Search there is weak, so this is only a minor surface.
 - **Cross-cutting:**

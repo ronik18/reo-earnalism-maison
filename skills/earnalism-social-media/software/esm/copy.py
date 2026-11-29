@@ -1,6 +1,7 @@
 """Copy templates. Nothing here states a count, price, review, result or urgency."""
 import re
 
+SUPPORTED = ("bn", "en")
 BRAND_TAGS = ["#earnalism", "#learnalism", "#theearnalism"]
 AUTHOR_EN = {"রবীন্দ্রনাথ ঠাকুর": "Rabindranath Tagore"}
 AI_LABEL = "AI translation"
@@ -22,8 +23,12 @@ def label(t: dict) -> str:
     return f"{t['title']} ({AI_LABEL})" if t.get("ai_translation") else t["title"]
 
 
-def hashtags(t: dict) -> list:
-    """Brand trio plus at most two precise topic tags; five in all, no filler tags."""
+TOPIC_TAGS = {"x": 1, "threads": 1, "facebook": 2, "instagram": 2, "whatsapp": 2}  # HASHTAG_STRATEGY.md
+
+
+def hashtags(t: dict, platform: str = "instagram") -> list:
+    """Brand trio plus topic tags: at most 1 on X and Threads, at most 2 on Facebook and Instagram.
+    WhatsApp copy carries no tags; its field keeps the Instagram set."""
     lang, author = t["language"], display_author(t["author"], t["language"])
     if lang == "bn":
         first = t["author"].split()[0] if t["author"].strip() else ""
@@ -33,7 +38,7 @@ def hashtags(t: dict) -> list:
         topic = ["#BengaliLiterature" if t.get("ai_translation") else "#ClassicStories", f"#{name}" if name else ""]
         if not t.get("ai_translation"):
             topic.reverse()
-    return BRAND_TAGS + [x for x in topic if x][:2]
+    return BRAND_TAGS + [x for x in topic if x][:TOPIC_TAGS[platform]]
 
 
 def keywords(t: dict) -> list:
@@ -57,8 +62,8 @@ def frame(t: dict) -> str:
     """Neutral factual one-liner for posts without a quote."""
     lang = t["language"]
     if lang == "bn":
-        return f"{_possessive_bn(t['author'])} «{label(t)}» — সম্পূর্ণ গল্প {CTA['bn']}"
-    return f"{label(t)} by {display_author(t['author'], lang)}: the full story, {CTA['en'].lower()}"
+        return f"{_possessive_bn(t['author'])} «{label(t)}» — সম্পূর্ণ গল্প"
+    return f"{label(t)} by {display_author(t['author'], lang)}: the full story"
 
 
 def attribution(t: dict) -> str:
@@ -75,10 +80,10 @@ def render(platform: str, kind: str, t: dict, quote, link: str, tags: list) -> t
     lang, cta = t["language"], CTA[t["language"]]
     body = f"“{quote}”\n{attribution(t)}" if kind == "quote" else frame(t)
     tagline = " ".join(tags)
-    if platform == "x":
+    if platform in ("x", "threads"):
         return f"{body}\n\n{tagline}", f"{cta}: {link}"
     if platform == "instagram":
         return f"{body}\n\n{cta} — {BIO[lang]}\n\n{tagline}", None
     if platform == "whatsapp":
         return f"{body}\n\n{cta}: {link}", None
-    return f"{body}\n\n{cta}: {link}\n\n{tagline}", None  # facebook, threads
+    return f"{body}\n\n{cta}: {link}\n\n{tagline}", None  # facebook

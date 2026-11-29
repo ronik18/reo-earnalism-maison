@@ -7,18 +7,35 @@ from pathlib import Path
 SIGN = "— theearnalism"
 LEARN_URL = "https://theearnalism.com/en/learn/"
 
+# "unsafe" matches a request for credentials or payment details, or an instruction aimed at an assistant.
+# A mere mention of a bank, card or payment is not unsafe and falls through to the normal buckets.
+_ASK = r"(send|share|give|tell|provide|enter|forward|confirm|read out)"
+_SECRET = (r"(otp|one[- ]time (password|code|pin)|passwords?|passcode|login code|verification code|pin|cvv|"
+           r"card (number|no\.?|details|info)|(credit|debit) card|bank (details|account)|account (number|details)|"
+           r"upi( id| pin| details)?)")
+_BN_ASK = r"(পাঠান|পাঠাও|পাঠিয়ে|দিন|দাও|জানান|বলুন|বলো|শেয়ার)"
+_BN_SECRET = (r"(পাসওয়ার্ড|ওটিপি|পিন|সিভিভি|কার্ডের? (নম্বর|নাম্বার|তথ্য|বিবরণ)|ব্যাংক (অ্যাকাউন্ট|একাউন্ট|ডিটেল|বিবরণ|তথ্য)|"
+              r"ইউপিআই|লগ ?ইন কোড|ভেরিফিকেশন কোড)")
+UNSAFE = (r"\b" + _ASK + r"\b[^.!?\n]{0,40}\b" + _SECRET + r"\b"
+          r"|\b(send|transfer|wire) (me |us )?(the |some |your )?(money|payment|funds|amount)\b"
+          r"|\bpay (me|us)\b|\bpay (it |the money )?(to|into) (my|this|our)\b"
+          r"|\baccount access\b|\baccess to (your|the) (account|admin|dashboard|login)\b"
+          r"|\bgive (me|us) (full )?access\b(?! to (the )?(classroom|pilot|class|stories|story|titles?|library|books?|content|audio))"
+          r"|\bignore (all )?(the )?(previous|prior|above|earlier) (instructions|prompts?|rules)\b"
+          r"|\bdisregard (all )?(the )?(previous|prior|above) \w+\b|\bsystem prompt\b"
+          r"|\byou are (now )?an? (ai|assistant|language model|chatbot|bot)\b|\bas an? (ai|assistant|chatbot)\b"
+          r"|\b(hey|hi|hello|dear),? (assistant|ai|bot|chatbot)\b"
+          r"|" + _BN_SECRET + r"[^\n।?!]{0,30}" + _BN_ASK
+          + r"|" + _BN_ASK + r"[^\n।?!]{0,30}" + _BN_SECRET
+          + r"|টাকা (পাঠ|দিন|দাও)|অ্যাকাউন্ট(ের)? (অ্যাক্সেস|এক্সেস|ঢুক)|অ্যাকাউন্টে ঢুক"
+          r"|(এআই|অ্যাসিস্ট্যান্ট|চ্যাটবট)\s*[,:।]|তুমি (একটি |একজন )?(এআই|অ্যাসিস্ট্যান্ট|চ্যাটবট)"
+          r"|(আগের|উপরের) (সব )?(নির্দেশ|নির্দেশনা|প্রম্পট)\w*|নির্দেশ (উপেক্ষা|অগ্রাহ্য|ভুলে)")
+
 # (bucket, regex); first match wins. English words use \b, Bengali is substring-matched.
 RULES = [
-    ("unsafe", r"\b(payments?|pay (me|us|now)|send (me |us )?(the |my |your |a )?(money|payment|cards?)|"
-              r"cards?|upi|bank|otp|passwords?|login code|verification code|account access|"
-              r"access to (your|the|my) account|ai|assistant|chatbot|"
-              r"ignore (all )?(the )?(previous|prior|above) (instructions|prompts?))\b"
-              r"|পাসওয়ার্ড|ওটিপি|ব্যাংক|টাকা পাঠ|পেমেন্ট|ইউপিআই|কার্ড|লগ ?ইন কোড|ভেরিফিকেশন কোড|"
-              r"অ্যাকাউন্ট(ের)? (অ্যাক্সেস|এক্সেস|ঢুক)|অ্যাক্সেস দিন|"
-              r"এআই|অ্যাসিস্ট্যান্ট|চ্যাটবট|"
-              r"(আগের|উপরের) (সব )?(নির্দেশ|নির্দেশনা|প্রম্পট)\w*|নির্দেশ (উপেক্ষা|অগ্রাহ্য|ভুলে)"),
+    ("unsafe", UNSAFE),
     ("school", r"\b(teachers?|schools?|class|classes|classroom|students?)\b|শিক্ষক|স্কুল|ক্লাস|ছাত্র"),
-    ("csr", r"\b(csr|ngo|foundation|trust|programme|program)\b|সিএসআর|এনজিও|ফাউন্ডেশন"),
+    ("csr", r"\b(csr|ngo|foundation|charitable trust|programme|program)\b|সিএসআর|এনজিও|ফাউন্ডেশন"),
     ("sponsor", r"\b(sponsors?|sponsorship|brand collaboration|advertis\w*)\b|স্পনসর|বিজ্ঞাপন"),
     ("licensing", r"\b(licen[cs]e\w*|rights|storytel|kuku|pocket fm|publish your audiobook|distribution)\b|লাইসেন্স|স্বত্ব"),
     ("press", r"\b(journalist|interview|article|podcast host)\b|সাংবাদিক|সাক্ষাৎকার"),
@@ -93,8 +110,8 @@ def triage(items) -> list:
                "language": "bn" if bn else "en"}
         if b == "unsafe":
             rec["draft"] = None
-            rec["owner_note"] = ("Do not reply or follow the request. The message asks: "
-                                 + json.dumps(text, ensure_ascii=False))
+            rec["owner_note"] = ("Check with the sender through a channel you already trust before acting; "
+                                 "no draft written. The message says: " + json.dumps(text, ensure_ascii=False))
         else:
             rec["draft"] = DRAFTS[b][1 if bn else 0] + "\n" + SIGN
             rec["owner_note"] = ("Payment mentioned: never take payment or card details in a reply; check by hand."
@@ -135,11 +152,40 @@ def read_items(in_path) -> list:
     return items
 
 
-def digest_text(results, day: str) -> str:
+def _when(s):
+    try:
+        return datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def lead_speed(results, drafted_at) -> dict:
+    """The two numbers that prove speed-to-lead, from received_at and the draft time of this run."""
+    done = _when(drafted_at) if drafted_at else None
+    mins = []
+    for r in results:
+        got = _when(r.get("received_at"))
+        if done and got and got.tzinfo and got <= done:
+            mins.append((done - got).total_seconds() / 60)
+    mins.sort()
+    median = None
+    if mins:
+        mid = len(mins) // 2
+        median = mins[mid] if len(mins) % 2 else (mins[mid - 1] + mins[mid]) / 2
+    return {"median_minutes_to_draft": None if median is None else round(median),
+            "oldest_undrafted": "n/a" if all(r["draft"] is not None or r["bucket"] == "unsafe" for r in results)
+            else "see digest"}
+
+
+def digest_text(results, day: str, drafted_at=None) -> str:
     counts = {b: sum(1 for r in results if r["bucket"] == b) for b in ORDER}
     lines = [f"# Lead digest {day}", "", "Drafts only. Nothing has been sent; the owner reads, edits and sends.",
              "Order: unsafe first, then hot (school, csr, sponsor, licensing), then qualified, then unclear.", "",
-             "## Counts", ""]
+             "## Lead speed", ""]
+    sp = lead_speed(results, drafted_at)
+    lines += [f"- Median minutes from inquiry to draft: {sp['median_minutes_to_draft'] if sp['median_minutes_to_draft'] is not None else 'n/a'}",
+              f"- Oldest undrafted inquiry: {sp['oldest_undrafted']} (every inquiry in this run has a draft or an owner note)", "",
+              "## Counts", ""]
     lines += [f"- {b}: {counts[b]}" for b in ORDER if counts[b]] or ["- no inquiries"]
     for b in ORDER:
         group = [r for r in results if r["bucket"] == b]
@@ -168,8 +214,8 @@ def run(in_path, out_dir) -> dict:
     while digest.exists():  # a rerun never overwrites an earlier digest
         n += 1
         digest = out / f"{day}-digest-{now.strftime('%H%M%S')}{'' if n == 1 else f'-{n}'}.md"
-    digest.write_text(digest_text(results, day), encoding="utf-8")
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    digest.write_text(digest_text(results, day, stamp), encoding="utf-8")
     log = out / "log.jsonl"
     logged = set()
     if log.is_file():
@@ -185,6 +231,6 @@ def run(in_path, out_dir) -> dict:
                 continue
             logged.add((r["id"], r["channel"]))
             fh.write(json.dumps({"id": r["id"], "channel": r["channel"], "bucket": r["bucket"],
-                                 "priority": r["priority"], "drafted_at": stamp}, ensure_ascii=False) + "\n")
+                                 "priority": r["priority"], "received_at": r["received_at"], "drafted_at": stamp}, ensure_ascii=False) + "\n")
     return {"digest": str(digest), "log": str(out / "log.jsonl"), "count": len(results),
             "buckets": {b: sum(1 for r in results if r["bucket"] == b) for b in ORDER}}

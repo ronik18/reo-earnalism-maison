@@ -43,6 +43,6 @@ Comments and DMs on every platform, the support email, LinkedIn messages, and th
 ## The two numbers that prove it works
 
 1. The median time from inquiry to a draft that is ready.
-2. How long the oldest unsent draft has waited.
+2. How long the oldest undrafted inquiry has waited.
 
-Report both in the weekly scorecard.
+`esm leads` prints both at the top of each digest. It computes them from each inquiry's `received_at` and the time of the run (the private log keeps `received_at` and `drafted_at`, no names or text). When every inquiry in the run is drafted, the second reads n/a. Carry them into the weekly review.

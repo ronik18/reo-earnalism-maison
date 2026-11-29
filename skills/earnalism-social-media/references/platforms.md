@@ -1,6 +1,6 @@
 # Platform playbooks
 
-Account identity, bio and icon come from `SOCIAL_BRAND.md`, and hashtags from `HASHTAG_STRATEGY.md`: the trio `#earnalism #learnalism #theearnalism` plus at most 2 topic tags, and at most 5 tags in total. Every link is a tagged link from `posts.json`.
+Account identity, bio and icon come from `SOCIAL_BRAND.md`, and hashtags from `HASHTAG_STRATEGY.md`: the trio `#earnalism #learnalism #theearnalism` plus topic tags: **X and Threads: at most 1 topic tag (4 in all); Instagram and Facebook: at most 2 (5 in all)**. WhatsApp copy needs none. `esm` applies these per platform. Every link is a tagged link from `posts.json`.
 
 ## YouTube (primary when films exist)
 
@@ -18,7 +18,7 @@ Account identity, bio and icon come from `SOCIAL_BRAND.md`, and hashtags from `H
 
 ## Instagram (secondary)
 
-- 4 quote cards a week. The caption's first line is the title and author. Write "the full story is free — link in bio".
+- 4 quote cards a week. The caption leads with the exact quote and the title and author follow on the next line. Write "the full story is free — link in bio".
 - The **bio link** goes to the title page of the week's featured title, tagged `utm_source=instagram&utm_content=bio`. Change it when the featured title changes. Do not use a link-in-bio service.
 - Alt text on every card comes from `esm`. Reels come later, from `eav reel`, with Original audio and the AI-visuals label.
 
@@ -33,7 +33,7 @@ From x-growth, scaled down because the Bengali-literature audience on X is small
 - 1 post a day. The post is the quote with no link; the **link goes in the first reply** (`reply` in `posts.json`). X throttles external links in the post itself.
 - **First hour:** post when the audience is online (India evening, about 19:00–22:00 IST), and answer replies within an hour. A reply chain is worth far more than a like.
 - **Replies as reach:** 3 thoughtful replies a day to larger Bengali literature, Tagore and education accounts, with real comments about the book and never a link drop. The split is about 60% into larger niche accounts, 30% peers and 10% our own threads.
-- Threads: the same quote in the same rhythm, one post a day.
+- Threads: the same quote in the same rhythm, one post a day, with the link in the first reply as on X. Threads signups arrive as `utm_source=instagram`; `utm_content` starts with `threads-`.
 - Never use bait ("RT if…"), pods, or copy-paste replies.
 
 ## LinkedIn company page (Phase 8)
@@ -45,6 +45,6 @@ From x-growth, scaled down because the Bengali-literature audience on X is small
 ## Before posting, per platform
 
 1. The copy matches `posts.json` exactly, the quote is untouched and the link is the tagged one.
-2. The brand trio is present and there are no more than 5 tags.
+2. The brand trio is present and the topic tags are within the platform limit (X and Threads 1; Instagram and Facebook 2).
 3. The AI label is on if the visual is AI.
 4. After posting, reload the public post and check that the saved text and link are correct. A filled form is not proof that it posted.

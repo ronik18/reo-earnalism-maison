@@ -44,7 +44,7 @@ def read_packets(intake_dir) -> list:
             slug = ed.get("slug") or entry.name
             found.append({"slug": slug, "work_slug": work.get("slug") or slug, "title": ed["title"],
                           "author": (work.get("creators") or [""])[0], "language": ed.get("language") or "",
-                          "packet": str(entry), "ai_translation": bool(tr) and _ai(method, True, slug)})
+                          "packet": repo_path(entry), "ai_translation": bool(tr) and _ai(method, True, slug)})
         elif entry.suffix == ".json" and entry.is_file():
             d = _json(entry)
             if not isinstance(d, dict):
@@ -58,13 +58,25 @@ def read_packets(intake_dir) -> list:
             found.append({"slug": slug, "work_slug": slug, "title": ed["title"],
                           "author": d.get("author") or ed.get("author") or "",
                           "language": ed.get("language") or d.get("locale") or "",
-                          "packet": str(entry), "ai_translation": bool(tr) and _ai(method, True, slug)})
+                          "packet": repo_path(entry), "ai_translation": bool(tr) and _ai(method, True, slug)})
     return found
 
 
+def repo_path(path) -> str:
+    """A packet path as stored in the catalogue: relative to the repository root when inside it."""
+    from . import REPO
+    p = Path(path).resolve()
+    try:
+        return p.relative_to(REPO).as_posix()
+    except ValueError:
+        return str(p)
+
+
 def load_units(packet) -> list:
-    """Units in source.json shape; a single-file packet's paragraph strings become one unit."""
-    p = Path(packet)
+    """Units in source.json shape; a single-file packet's paragraph strings become one unit.
+    A relative packet path is resolved against the repository root (the directory with manage.py)."""
+    from . import REPO
+    p = REPO / packet  # an absolute path stays absolute
     if p.is_dir():
         return _json(p / "source.json")["units"]
     d = _json(p)

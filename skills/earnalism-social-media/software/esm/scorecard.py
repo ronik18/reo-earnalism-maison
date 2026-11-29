@@ -3,6 +3,8 @@ import csv
 import io
 from datetime import datetime
 
+# Threads signups arrive as utm_source=instagram (eav.social.SOURCES has no "threads").
+POSTED_ALIAS = {"threads": "instagram"}
 STAGES = ["signed_up", "verified", "started_reading", "completed_story", "pass_started"]
 
 
@@ -47,6 +49,20 @@ def parse_native(text):
     return out
 
 
+def _posted(names) -> set:
+    from eav.social import SOURCES
+    out = set()
+    for n in names or []:
+        n = n.strip().lower()
+        if not n:
+            continue
+        n = POSTED_ALIAS.get(n, n)
+        if n not in SOURCES:
+            raise ValueError(f"unknown posted source {n!r}; use one of {', '.join(SOURCES)} (threads counts as instagram)")
+        out.add(n)
+    return out
+
+
 def build(funnel_json, native_csv=None, previous=None, posted_sources=None) -> dict:
     try:
         since, until, rows = funnel_json["since"], funnel_json["until"], funnel_json["rows"]
@@ -72,7 +88,7 @@ def build(funnel_json, native_csv=None, previous=None, posted_sources=None) -> d
             decisions.append({"action": "repeat", "campaign": name,
                               "why": f"{t['verified']['display']} verified signups this window"})
     if weeks_span >= 3:
-        for s in sorted({p.strip().lower() for p in (posted_sources or []) if p.strip()}):
+        for s in sorted(_posted(posted_sources)):
             t = by_source.get(s)
             if t is None or (t["signed_up"]["known"] == 0 and t["signed_up"]["complete"]):
                 decisions.append({"action": "review the channel", "source": s,

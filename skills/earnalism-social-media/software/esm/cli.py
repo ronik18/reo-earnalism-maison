@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import catalogue, leads, scorecard, week
+from . import approval, catalogue, leads, scorecard, week
 
 DEFAULT_CANDIDATES = "candidates-20261124.json"
 
@@ -43,7 +43,7 @@ def cmd_week(args) -> int:
     try:
         quotes = load_quotes(args.quotes) if args.quotes else None
         new = week.build(cat, args.week, ledger, args.out, per_week=args.per_week, titles=titles,
-                         render_cards=not args.no_cards, quotes=quotes)
+                         render_cards=not args.no_cards, quotes=quotes, replace=args.replace)
     except ValueError as e:
         print(f"refused: {e}", file=sys.stderr)
         return 2
@@ -53,6 +53,28 @@ def cmd_week(args) -> int:
             print("refused: --commit-ledger needs --ledger", file=sys.stderr)
             return 2
         ledger_path.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return 0
+
+
+def cmd_approve(args) -> int:
+    try:
+        doc = approval.approve(args.batch, args.by, args.note)
+    except ValueError as e:
+        print(f"refused: {e}", file=sys.stderr)
+        return 2
+    print(f"approval recorded in {Path(args.batch) / 'approval.json'} for posts.json sha256 {doc['posts_sha256']}")
+    return 0
+
+
+def cmd_check_approval(args) -> int:
+    try:
+        why = approval.check(args.batch)
+    except ValueError as e:
+        why = str(e)
+    if why:
+        print(f"not approved: {why}", file=sys.stderr)
+        return 2
+    print("approved: approval.json matches posts.json")
     return 0
 
 
@@ -105,8 +127,18 @@ def parser() -> argparse.ArgumentParser:
     w.add_argument("--quotes", help="curated exact quotes JSON (earnalism.social_quotes.v1)")
     w.add_argument("--per-week", type=int, default=3)
     w.add_argument("--no-cards", action="store_true")
-    w.add_argument("--commit-ledger", action="store_true")
+    w.add_argument("--commit-ledger", action="store_true",
+                   help="record the featured titles in --ledger when the batch is built")
+    w.add_argument("--replace", action="store_true", help="rebuild a batch that has posts.json but no approval.json")
     w.set_defaults(fn=cmd_week)
+    ap = sub.add_parser("approve")
+    ap.add_argument("--batch", required=True, help="batch directory holding posts.json")
+    ap.add_argument("--by", required=True)
+    ap.add_argument("--note", required=True, help="the owner's exact words approving the batch")
+    ap.set_defaults(fn=cmd_approve)
+    ca = sub.add_parser("check-approval")
+    ca.add_argument("--batch", required=True)
+    ca.set_defaults(fn=cmd_check_approval)
     l = sub.add_parser("leads")
     l.add_argument("--in", dest="infile", required=True, help="JSON-lines inbox")
     l.add_argument("--out", default=None, help="default <repo>/.local/leads")
@@ -125,7 +157,7 @@ def main(argv=None) -> int:
     args = parser().parse_args(argv)
     try:
         return args.fn(args)
-    except (OSError, ValueError) as e:  # includes bad XML and non-UTF-8 pages (raised as ValueError)
+    except (OSError, ValueError, RuntimeError) as e:  # bad XML, non-UTF-8 pages, Pillow without libraqm
         print(f"refused: {e}", file=sys.stderr)
         return 2
 

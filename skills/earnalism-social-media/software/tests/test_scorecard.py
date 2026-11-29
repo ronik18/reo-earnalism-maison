@@ -59,7 +59,9 @@ class ScorecardTests(unittest.TestCase):
         f = funnel([row("w1", "facebook", signed_up=6)])
         c = scorecard.build(f, posted_sources=["facebook", "x", "Threads"])
         review = sorted(d["source"] for d in c["decisions"] if d["action"] == "review the channel")
-        self.assertEqual(review, ["threads", "x"])
+        self.assertEqual(review, ["instagram", "x"])  # threads counts as instagram
+        with self.assertRaises(ValueError):
+            scorecard.build(f, posted_sources=["tiktok"])
 
     def test_no_review_when_window_short_or_null_signups(self):
         short = funnel([], since="2026-11-16T00:00:00+00:00", until="2026-11-30T00:00:00+00:00")

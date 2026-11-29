@@ -95,13 +95,21 @@ def _choose(catalogue_doc, ledger, per_week, titles):
 
 
 def build(catalogue, week, ledger, out_dir, *, per_week=3, site=None, render_cards=True, titles=None,
-          quotes=None) -> dict:
+          quotes=None, replace=False) -> dict:
     days = week_days(week)
+    existing = Path(out_dir)
+    if (existing / "approval.json").exists():
+        raise ValueError(f"{existing} holds an approval.json: an approved batch is never rewritten")
+    if (existing / "posts.json").exists() and not replace:
+        raise ValueError(f"{existing} already has posts.json; pass --replace to rebuild an unapproved batch")
     ledger = _copy.deepcopy(ledger) if ledger else {}
     ledger.setdefault("featured", {})
     chosen = _choose(catalogue, ledger, per_week, titles)
     if not chosen:
         raise ValueError("the catalogue has no titles to feature")
+    for t in chosen:
+        if t["language"] not in copy.SUPPORTED:
+            raise ValueError(f"{t['slug']}: unsupported language {t['language']!r}; the kit writes bn and en only")
     site = site or catalogue["site"]
     campaign_url(site, "0" * 8 + "-0000-0000-0000-" + "0" * 12, "check", "x", "check")  # validates site early
     out = Path(out_dir)
@@ -124,15 +132,18 @@ def build(catalogue, week, ledger, out_dir, *, per_week=3, site=None, render_car
         qs = quotes[t["slug"]]
         qi = (d // len(chosen)) % len(qs) if qs else None
         kind = "quote" if qs and (platform == "instagram" or d % 2 == 0) else "intro"
-        tags = copy.hashtags(t)
-        quote = qs[qi] if kind == "quote" else None
+        tags = copy.hashtags(t, platform)
         pid = f"{week}-{n:02d}"
-        content = f"{'threads-' if platform == 'threads' else ''}{kind}-{n:02d}"
-        link = campaign_url(site, t["edition_id"], t["slug"], SOURCE[platform], content)
-        text, reply = copy.render(platform, kind, t, quote, link, tags)
+
+        def make(kind):
+            quote = qs[qi] if kind == "quote" else None
+            content = f"{'threads-' if platform == 'threads' else ''}{kind}-{n:02d}"
+            link = campaign_url(site, t["edition_id"], t["slug"], SOURCE[platform], content)
+            return quote, link, *copy.render(platform, kind, t, quote, link, tags)
+        quote, link, text, reply = make(kind)
         if platform == "x" and kind == "quote" and (len(quote) > X_QUOTE_MAX or len(text) > copy.X_LIMIT):
-            kind, quote = "intro", None
-            text, reply = copy.render(platform, kind, t, None, link, tags)
+            kind = "intro"
+            quote, link, text, reply = make(kind)  # the link's utm_content follows the kind actually used
         card = None
         if kind == "quote" and platform in CARD_PLATFORMS:
             card = f"cards/{t['slug']}-{qi + 1}.png"
@@ -145,7 +156,7 @@ def build(catalogue, week, ledger, out_dir, *, per_week=3, site=None, render_car
     out.mkdir(parents=True, exist_ok=True)
     if render_cards:
         for rel, (t, quote) in sorted(cards.items()):
-            lang = t["language"] if t["language"] in FONTS else "en"
+            lang = t["language"]
             quote_card(quote, attribution=copy.attribution(t), footer="theearnalism.com", font_path=FONTS[lang],
                        footer_font_path=FONTS["en"], out=out / rel, marks=(lang == "en"))
     doc = {"schema": SCHEMA, "week": week, "titles": [t["slug"] for t in chosen], "posts": posts}

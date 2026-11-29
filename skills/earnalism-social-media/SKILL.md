@@ -46,23 +46,34 @@ These documents win over this skill.
 cd skills/earnalism-social-media/software
 python3 -m esm.cli catalogue --site https://theearnalism.com --intake ../../../library/intake --out ../../../production/social/catalogue.json
 python3 -m esm.cli week --catalogue ../../../production/social/catalogue.json --week 2026-W49 \
-  --ledger ../../../production/social/ledger.json --out ../../../production/social/2026-W49 [--commit-ledger]
+  --ledger ../../../production/social/ledger.json --out ../../../production/social/2026-W49 \
+  [--titles a,b,c] [--quotes ../../../production/social/quotes.json] [--commit-ledger] [--replace]
+python3 -m esm.cli approve --batch ../../../production/social/2026-W49 --by <name> --note "<owner's exact words>"
+python3 -m esm.cli check-approval --batch ../../../production/social/2026-W49
 python3 -m esm.cli leads --in <inbox.jsonl> --out ../../../.local/leads
-python3 -m esm.cli scorecard --funnel <funnel.json> [--native native.csv] --out <scorecard.md>
+python3 -m esm.cli scorecard --funnel <funnel.json> [--native native.csv] [--previous last.json] \
+  [--posted-sources facebook,instagram,threads,x,whatsapp] --out <scorecard.md>
 ```
 
-Exit codes: 0 means ok and 2 means refused. A refusal is a decision, so never re-run with edited inputs to get past it. Run the tests with `python3 -m unittest discover -s tests -v`.
+Options:
+- `--quotes`: curated exact-word quotes (`earnalism.social_quotes.v1`, slug to a list of sentences). Each is re-checked against the book and refused if it is not the book's own words.
+- `--commit-ledger`: records the featured titles in `--ledger` **when the batch is built**.
+- `--replace`: lets `week` rebuild a batch directory that has `posts.json`. Without it `week` refuses. It refuses always if the directory has `approval.json`.
+- `--previous`: the last scorecard's JSON sidecar, for the week-on-week signup change.
+- `--posted-sources`: the platforms the owner posted on, so a channel with no signups after 3 weeks shows as "review the channel". `threads` counts as `instagram`, because Threads signups arrive as `utm_source=instagram`; other names must be real sources.
+
+Exit codes: 0 means ok and 2 means refused (this includes an unsupported language and a Pillow without libraqm). A refusal is a decision, so never re-run with edited inputs to get past it. Run the tests with `python3 -m unittest discover -s tests -v`.
 
 ## The weekly loop
 
 | Step | Do | Skill or command that owns it |
 |---|---|---|
-| 1 Measure (Monday) | On the server: `python manage.py funnel_report --weeks 4 --by-campaign --json > funnel.json`. Then `esm scorecard`. Add the numbers the owner reads from native analytics (YouTube Studio, Meta Business Suite, X) as a CSV. Never estimate them. | [measurement](references/measurement.md) |
+| 1 Measure (Monday) | On the server: `python manage.py funnel_report --weeks 4 --by-campaign --json > funnel.json`. Then `esm scorecard` with `--previous` (last week's JSON) and `--posted-sources` (where the owner posted). Add the numbers the owner reads from native analytics (YouTube Studio, Meta Business Suite, X) as a CSV. Never estimate them. | [measurement](references/measurement.md) |
 | 2 Refresh catalogue | `esm catalogue`. It exits 2 if a live title has no packet; fix the packet, don't guess. | — |
 | 3 Plan the batch | `esm week`, featuring 3 titles a week by rotation. Override with `--titles` when the scorecard says "repeat", or when a film or launch needs the slot. | [strategy](references/strategy.md), [social SEO](references/social-seo.md) |
-| 4 Polish | Read `plan.md`. Edit hooks for the platform, but keep quotes untouched. Check that each post makes sense on its own. Add a film or Short only if `earnalism-audiovisual` produced one. | [platforms](references/platforms.md), [honesty](references/honesty.md) |
-| 5 Owner approval | Give the owner the batch (`plan.md` and the cards) in one message. Their reply approving that week's batch is the authority for those posts only. | Monday page for YouTube items |
-| 6 Post | The owner schedules in Meta Business Suite (Facebook and Instagram, free), the X native scheduler, Threads, and the WhatsApp Channel. For YouTube: `python manage.py post_approved --provider youtube --execute`, attended, private, then the owner makes it public in Studio. Commit the ledger (`--commit-ledger`) once posted. | [platforms](references/platforms.md) |
+| 4 Polish | Read `plan.md`. Edit hooks for the platform, but keep quotes untouched. Check that each post makes sense on its own. Curated quotes (`--quotes`) bypass the adult-audience auto-filter, so choose them with the audience in mind. Add a film or Short only if `earnalism-audiovisual` produced one. | [platforms](references/platforms.md), [honesty](references/honesty.md) |
+| 5 Owner approval | Give the owner the batch (`plan.md` and the cards) in one message. When they approve it, record their own words with `esm approve --batch <dir> --by <name> --note "<their exact words>"`. That writes `approval.json` with the sha256 of `posts.json`. The record is evidence; it does not replace the Monday page. Post only if `esm check-approval --batch <dir>` exits 0 (the sha matches). If `posts.json` changes after approval, ask again. **Planned follow-up:** Monday-page `post` review items for text posts, because `ReviewItem` post items currently require a video bundle. YouTube items stay on the Monday page. | Monday page for YouTube items |
+| 6 Post | The owner schedules in Meta Business Suite (Facebook and Instagram, free), the X native scheduler, Threads, and the WhatsApp Channel. For YouTube: `python manage.py post_approved --provider youtube --execute`, attended, private, then the owner makes it public in Studio. The ledger is recorded when the batch is built (`--commit-ledger`), so do **not** rerun `week` after posting. A rerun would overwrite the approved batch, and `week` refuses to. If a built batch is abandoned, revert its ledger entries by hand. | [platforms](references/platforms.md) |
 | 7 Engage and capture leads (daily, 10 min) | Reply to comments in the first hour after a post. Paste inquiries into JSON lines and run `esm leads`. Hot leads (school, CSR, sponsor, licensing) go to the owner the same day. | [speed-to-lead](references/speed-to-lead.md) |
 | 8 Campaigns | First film, founding Pass (D2: about 8–10 titles with full audio), the first store listing, the podcast. Each runs tease → launch → sustain. | [campaigns](references/campaigns.md) |
 

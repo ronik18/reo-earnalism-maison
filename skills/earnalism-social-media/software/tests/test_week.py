@@ -124,14 +124,14 @@ class WeekTests(unittest.TestCase):
         q.write_text("{}", encoding="utf-8")
         self.assertEqual(cli.main(base + ["--out", str(d / "o3"), "--quotes", str(q)]), 2)
 
-    def test_x_has_no_url_in_copy_and_link_in_reply(self):
+    def test_x_and_threads_have_no_url_in_copy_and_link_in_reply(self):
         doc, _, _ = run()
-        for p in (p for p in doc["posts"] if p["platform"] == "x"):
+        for p in (p for p in doc["posts"] if p["platform"] in ("x", "threads")):
             self.assertNotIn("http", p["copy"])
             self.assertEqual(p["reply"].count("https://"), 1)
             self.assertIn(p["link"], p["reply"])
             self.assertLessEqual(len(p["copy"]), 280)
-        for p in (p for p in doc["posts"] if p["platform"] != "x"):
+        for p in (p for p in doc["posts"] if p["platform"] not in ("x", "threads")):
             self.assertIsNone(p["reply"])
 
     def test_instagram_says_link_in_bio_and_keeps_link(self):
@@ -142,12 +142,13 @@ class WeekTests(unittest.TestCase):
             self.assertTrue(p["link"].startswith("https://"))
             self.assertEqual(p["kind"], "quote")
 
-    def test_hashtags_are_brand_trio_plus_at_most_two_topic_tags(self):
+    def test_hashtags_per_platform(self):
         doc, _, _ = run()
         for p in doc["posts"]:
             tags = p["hashtags"]
             self.assertEqual(tags[:3], ["#earnalism", "#learnalism", "#theearnalism"])
-            self.assertLessEqual(len(tags), 5)
+            top = 1 if p["platform"] in ("x", "threads") else 2
+            self.assertLessEqual(len(tags) - 3, top)
             self.assertGreaterEqual(len(tags), 4)
             if p["platform"] != "whatsapp":
                 self.assertTrue(p["copy"].rstrip().endswith(" ".join(tags)))
@@ -175,11 +176,65 @@ class WeekTests(unittest.TestCase):
     def test_bengali_title_gets_bengali_copy_and_keywords_unverified(self):
         doc, _, _ = run(titles=["bicharak"])
         fb = next(p for p in doc["posts"] if p["platform"] == "facebook" and p["kind"] == "intro")
-        self.assertIn("রবীন্দ্রনাথ ঠাকুরের «বিচারক» — সম্পূর্ণ গল্প বিনামূল্যে পড়ুন", fb["copy"])
+        self.assertIn("রবীন্দ্রনাথ ঠাকুরের «বিচারক» — সম্পূর্ণ গল্প\n\nবিনামূল্যে পড়ুন: http", fb["copy"])
+        self.assertEqual(fb["copy"].count("বিনামূল্যে পড়ুন"), 1)
         for p in doc["posts"]:
             self.assertTrue(3 <= len(p["keywords"]) <= 5)
             self.assertTrue(all(k["verified"] is False for k in p["keywords"]))
             self.assertNotIn("audiobook", json.dumps(p["keywords"]))
+
+    def test_utm_content_matches_kind_used(self):
+        doc, _, _ = run(quotes={"the-selfish-giant-en": ["The birds sat on the trees and sang so sweetly that the "
+                                                         "children used to stop their games in order to listen to them."]})
+        for p in doc["posts"]:
+            q = parse_qs(urlsplit(p["link"]).query)["utm_content"][0]
+            pre = "threads-" if p["platform"] == "threads" else ""
+            self.assertEqual(q, f"{pre}{p['kind']}-{p['id'][-2:]}")
+
+    def test_x_fallback_to_intro_retags_link(self):
+        with mock.patch.object(week, "X_QUOTE_MAX", 1):
+            doc, _, _ = run()
+        xs = [p for p in doc["posts"] if p["platform"] == "x"]
+        self.assertTrue(all(p["kind"] == "intro" and "utm_content=intro-" in p["link"] for p in xs))
+
+    def test_existing_batch_not_overwritten_without_replace_and_never_if_approved(self):
+        from esm import approval
+        out = Path(tempfile.mkdtemp())
+        cat = build_catalogue()
+        week.build(cat, "2026-W49", {}, out, render_cards=False)
+        with self.assertRaises(ValueError):
+            week.build(cat, "2026-W49", {}, out, render_cards=False)
+        week.build(cat, "2026-W49", {}, out, render_cards=False, replace=True)
+        approval.approve(out, "Owner", "yes, post it")
+        with self.assertRaises(ValueError):
+            week.build(cat, "2026-W49", {}, out, render_cards=False, replace=True)
+
+    def test_unsupported_language_refused(self):
+        cat = build_catalogue()
+        cat["titles"][0]["language"] = "hi"
+        with self.assertRaises(ValueError) as cm:
+            run(cat=cat, titles=[cat["titles"][0]["slug"]])
+        self.assertIn("unsupported language", str(cm.exception))
+
+    def test_missing_libraqm_exits_2(self):
+        from esm import cli
+        d = Path(tempfile.mkdtemp())
+        (d / "cat.json").write_text(json.dumps(build_catalogue()), encoding="utf-8")
+        with mock.patch.object(week, "quote_card", side_effect=RuntimeError("libraqm missing")):
+            self.assertEqual(cli.main(["week", "--catalogue", str(d / "cat.json"), "--week", "2026-W49",
+                                       "--out", str(d / "o")]), 2)
+
+    def test_catalogue_packets_are_repo_relative_and_cwd_independent(self):
+        import os
+        cat = build_catalogue()
+        for t in cat["titles"]:
+            self.assertFalse(Path(t["packet"]).is_absolute(), t["packet"])
+        old = os.getcwd()
+        os.chdir(tempfile.mkdtemp())
+        try:
+            self.assertTrue(catalogue.load_units(cat["titles"][0]["packet"]))
+        finally:
+            os.chdir(old)
 
     def test_deterministic(self):
         a, _, _ = run()
