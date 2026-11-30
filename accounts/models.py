@@ -60,7 +60,7 @@ class Preferences(models.Model):
     audio_quality_kbps=models.PositiveSmallIntegerField(default=96)
     reduced_motion=models.BooleanField(default=False)
     low_data_mode=models.BooleanField(default=False)
-    play_mode=models.CharField(max_length=8,default='',blank=True)
+    play_mode=models.CharField(max_length=8,default='',db_default='',blank=True)
     daily_goal_minutes=models.PositiveSmallIntegerField(default=15)
     interests=models.JSONField(default=list)
     goal=models.CharField(max_length=16,default='relax')

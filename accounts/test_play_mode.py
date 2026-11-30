@@ -60,3 +60,18 @@ class PlayModePreferenceTests(TestCase):
             with transaction.atomic():
                 Preferences.objects.filter(pk=pref.pk).update(play_mode='x')
         pref.refresh_from_db();self.assertEqual(pref.play_mode,'')
+
+    def test_insert_without_column_gets_database_default(self):
+        # Old code (accounts 0009) still serves while Render runs migrate pre-deploy:
+        # its INSERT names every column except play_mode, so the column needs a DB default.
+        other=User.objects.create_user('old-code@example.test',PASS,is_verified=True)
+        template=Preferences(user=other)
+        fields=[f for f in Preferences._meta.concrete_fields if f.name not in ('id','play_mode')]
+        columns=', '.join(connection.ops.quote_name(f.column) for f in fields)
+        values=[f.get_db_prep_save(f.pre_save(template,True),connection) for f in fields]
+        with connection.cursor() as cursor:
+            cursor.execute(f'INSERT INTO maison_preferences ({columns}) VALUES ({", ".join(["%s"]*len(fields))}) RETURNING id',values)
+            row_id=cursor.fetchone()[0]
+            cursor.execute('SELECT play_mode FROM maison_preferences WHERE id=%s',[row_id])
+            self.assertEqual(cursor.fetchone()[0],'')
+        self.assertEqual(Preferences.objects.get(user=other).play_mode,'')
