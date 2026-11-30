@@ -514,3 +514,74 @@ class SceneVoiceTests(unittest.TestCase):
         code, out = self.scene_voice("--rates", self.rates)
         self.assertEqual(code, 0, out)
         self.assertIn("Film estimate: not available", out)   # the fixture's rates.json measures no stills
+
+
+class TruncationGateTests(unittest.TestCase):
+    """PR #91 review I1: scene-voice holds the takes to Listen's two truncation gates (the score's `truncation` lines
+    and qc.narration_suspects), honouring only the owner's --accept-qc, as bundle-audio --narration-only does."""
+    setUp = test_quality.GateTests.setUp
+    init_and_plan = test_quality.GateTests.init_and_plan
+    cast_doc = test_quality.GateTests.cast_doc
+    write_cast = test_quality.GateTests.write_cast
+    job_json = test_quality.GateTests.job_json
+    build = test_quality.GateTests.build
+    fake_outputs = test_quality.GateTests.fake_outputs
+    imported = test_quality.GateTests.imported
+    scored = test_narration_bundle.NarrationOnlyTests.scored
+    approve = test_narration_bundle.NarrationOnlyTests.approve
+
+    def flagged(self):
+        """Scored at 90 (passing) with the first unit flagged truncation (a silent or rushed line)."""
+        keys, _ = self.imported(score_on_import=False)
+        with mock.patch.object(quality, "score_narration",
+                               side_effect=lambda *a, **k: test_quality.low_result(keys, score=90.0,
+                                                                                   action_keys=keys[:1])):
+            code, out = run("score", "narration-x1", "--root", self.root)
+        self.assertEqual(code, 0, out)
+        self.approve()
+        return keys
+
+    def gate(self, accept=None):
+        return cli._approved_take_set(Record.load(self.root), "narration-x1", 1, accept_qc=accept)
+
+    def test_score_truncation_line_is_refused_unless_the_owner_accepted_it(self):
+        keys = self.flagged()
+        with self.assertRaises(cli.Stop) as e:
+            self.gate()
+        self.assertEqual(e.exception.code, 5)
+        self.assertIn(keys[0], str(e.exception))
+        self.assertIn("--accept-qc", e.exception.next_action)
+        self.assertEqual(self.gate(accept={keys[0]})["digest"], self.scored()["takes_set_sha256"])
+        # the CLI: refused, then the owner's --accept-qc is recorded on the build event
+        code, out = run("scene-voice", "narration-x1", "--root", self.root, "--film", 1)
+        self.assertEqual(code, 5, out)
+        self.assertFalse((self.root / "film" / "film-01" / "voice").exists())
+        code, out = run("scene-voice", "narration-x1", "--root", self.root, "--film", 1, "--accept-qc", keys[0])
+        self.assertEqual(code, 0, out)
+        ev = [e["detail"] for e in Record.load(self.root).data["events"] if e["stage"] == "scene_voice"][-1]
+        self.assertEqual(ev["qc_accepted"], [keys[0]])
+        self.assertEqual(self.gate()["job"]["job_id"], "narration-x1")   # recorded: orchestrate's argv passes
+
+    def test_an_acceptance_recorded_by_bundle_audio_counts_for_the_same_takes(self):
+        keys = self.flagged()
+        digest = self.scored()["takes_set_sha256"]
+        rec = Record.load(self.root)
+        rec.event("bundle_audio", "narration_only", {"jobs": [{"job_id": "narration-x1", "takes_set_sha256": "0" * 64}],
+                                                     "qc_accepted": [keys[0]]})
+        with self.assertRaises(cli.Stop):   # recorded for other takes: never counts
+            self.gate()
+        rec.event("bundle_audio", "narration_only", {"jobs": [{"job_id": "narration-x1", "takes_set_sha256": digest}],
+                                                     "qc_accepted": [keys[0]]})
+        self.assertEqual(self.gate()["digest"], digest)
+
+    def test_suspect_truncated_unit_is_refused_unless_accepted(self):
+        self.imported()
+        self.approve()
+        key = self.job_json("narration-x1")["units"][0]["unit_key"]
+        suspect = [{"unit_key": key, "chars": 50, "seconds": 29.5, "chars_per_s": 1.7, "reasons": ["≥ 29.0 s"]}]
+        with mock.patch.object(cli.qc, "narration_suspects", return_value=suspect):
+            with self.assertRaises(cli.Stop) as e:
+                self.gate()
+            self.assertEqual(e.exception.code, 5)
+            self.assertIn("suspect_truncated", str(e.exception))
+            self.assertEqual(self.gate(accept={key})["job"]["job_id"], "narration-x1")

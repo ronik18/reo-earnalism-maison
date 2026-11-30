@@ -1388,7 +1388,23 @@ def _owner_approval(root, job_id: str, digest: str) -> dict:
             "ok": ok, "exists": exists, "approved": approved}
 
 
-def _approved_take_set(rec, job_id: str, film: int) -> dict:
+def _recorded_qc_accepted(rec, job_id: str, digest: str, keys: set) -> set:
+    """The units of job_id the owner accepted after listening (--accept-qc) for exactly these takes, as bundle-audio
+    --narration-only or scene-voice recorded them; an acceptance of other takes never counts."""
+    out = set()
+    for e in rec.data["events"]:
+        d = e["detail"]
+        same = ((e["stage"], e["result"]) == ("bundle_audio", "narration_only")
+                and any(isinstance(j, dict) and j.get("job_id") == job_id and j.get("takes_set_sha256") == digest
+                        for j in d.get("jobs") or [])) or \
+            ((e["stage"], e["result"]) == ("scene_voice", "built") and d.get("job_id") == job_id
+             and d.get("takes_set_sha256") == digest)
+        if same:
+            out |= {k for k in d.get("qc_accepted") or [] if k in keys}
+    return out
+
+
+def _approved_take_set(rec, job_id: str, film: int, accept_qc=None) -> dict:
     """The owner-approved Parler take set a film's scene voices are cut from (scene-voice, owner decision C,
     30 Nov 2026): {job, digest, score, quality_path}. Refuses (exit 2, or 5 for a score below the gate) unless
     job_id is the film's current narration, expressive, freshly scored at QUALITY_MIN or more on the actual takes
@@ -1441,7 +1457,27 @@ def _approved_take_set(rec, job_id: str, film: int) -> dict:
                    f"The owner approves the exact current takes first: {narration_bundle.APPROVAL_REL} naming "
                    f"{job_id} with takes_set_sha256 {digest}, and a line in {OWNER_RECORD} naming it with "
                    f"takes {digest[:12]}; never written for the owner")
-    return {"job": job, "digest": digest, "score": st["score"], "quality_path": qpath}
+    # Listen's two truncation gates (PR #91 review I1), the bundle's own functions: a line the score flags
+    # `truncation` and a qc.narration_suspects unit pass only when the owner accepted them after listening
+    # (--accept-qc now, or recorded for exactly these takes by bundle-audio --narration-only or scene-voice)
+    plan = _plan(rec)
+    style = job.get("style")
+    units = [u for sc in plan["plan"]["films"][film - 1]["scenes"]
+             for u in voice_units(sc, {"description": ""}, None, plan["language"],
+                                  *([style] if style is not None else []))]
+    keys = {u["unit_key"] for u in units}
+    explicit = {k for k in (accept_qc or ()) if k}
+    unknown = sorted(explicit - keys)
+    if unknown:
+        raise Stop(f"{cmd}: --accept-qc names unit(s) that are not narration units of {target}: {', '.join(unknown)}",
+                   "Pass the unit_key values exactly as the refusal lists them")
+    accepted = explicit | _recorded_qc_accepted(rec, job_id, digest, keys)
+    groups = [(job, units)]
+    flagged = narration_bundle._score_truncated([st["result"]])
+    seen = narration_bundle._score_truncation_gate(sys.modules[__name__], rec, groups, flagged, accepted, cmd)
+    _truncation_gate(rec, groups, seen, f"{PROG} {cmd}")
+    return {"job": job, "digest": digest, "score": st["score"], "quality_path": qpath,
+            "qc_accepted": sorted(accepted)}
 
 
 def _score_job(rec, job) -> dict:
@@ -8857,7 +8893,8 @@ def cmd_scene_voice(args):
     if not 1 <= args.film <= len(films):
         raise Stop(f"film {args.film} is not in the plan ({len(films)} films)", f"{PROG} status --root {rec.root}")
     t = _film_target(args.film)
-    ok = _approved_take_set(rec, args.job, args.film)
+    ok = _approved_take_set(rec, args.job, args.film,
+                            [k.strip() for k in (getattr(args, "accept_qc", None) or "").split(",") if k.strip()])
     job, digest = ok["job"], ok["digest"]
     film_dir = rec.root / "film" / t
     with tempfile.TemporaryDirectory() as td:
@@ -8880,7 +8917,7 @@ def cmd_scene_voice(args):
         rec.add_artifact("scene_voice", film_dir / "voice" / f"{sid}.wav", dict(meta, scene=sid))
         rec.add_artifact("scene_timing", _timing_path(film_dir, sid), dict(meta, scene=sid))
     rec.event("scene_voice", "built", {**meta, "score": ok["score"], "scenes": [sc["scene_id"] for sc in scs],
-                                       "track_sha256": prov["track_sha256"]})
+                                       "track_sha256": prov["track_sha256"], "qc_accepted": ok["qc_accepted"]})
     print(f"Built {line}: film/{t}/voice/<scene>.wav, <scene>.scene-voice.json and the scene timing.")
     print(f"Next: {next_action(rec.root)}")
     return 0
@@ -10038,6 +10075,8 @@ def _parser():
     s.add_argument("job", help="the film's current narration job (redo takes are applied through it)")
     s.add_argument("--film", type=int, required=True)
     s.add_argument("--rates", help="the measured rates.json: also print the film estimate (film-estimate)")
+    s.add_argument("--accept-qc", help="unit keys the owner heard and accepted (a line the score flags truncation, "
+                   "or a suspect_truncated unit); recorded for these takes")
     s = add("film-estimate", help="the film's batched GPU figure (R1-minimum plan) against the title's Modal cap, "
                                   "the rest in Colab CU; read-only unless the owner's --record")
     s.add_argument("--film", type=int, required=True)
