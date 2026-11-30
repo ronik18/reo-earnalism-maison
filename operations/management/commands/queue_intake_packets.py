@@ -6,6 +6,9 @@ packet it queues, idempotently and bound to each file's current sha256 (operatio
 the clearance draft (kind 'clearance') unless the record is already owner-approved in the file, cover_provenance.json
 (kind 'cover'), and for a translation manifest.json and translation.json (kind 'edition') unless that edition is
 already live (its labels were applied at import; an edition item gates nothing, so it would be informational only).
+It also queues each audio clearance record docs/evidence/audiovisual-clearance-<slug>-*.json whose status is exactly
+DRAFT_PENDING_OWNER_APPROVAL with owner_approval null (kind 'clearance', summary {edition_slug, title}); its approval
+on the Monday page, bound to the file hash, is what attach_audiovisual_audio stage reads (monday_audio_approval, D8).
 Never writes files.
 """
 import json
@@ -46,11 +49,47 @@ class Command(BaseCommand):
             if wanted and folder.name not in wanted:
                 continue
             self._packet(root, folder, o['dry_run'])
+        self._audio_records(root, wanted, o['dry_run'])
 
     @staticmethod
     def _edition_live(edition_slug):
         from library.models import Edition
         return Edition.objects.filter(slug=edition_slug, live_revision__isnull=False).exists()
+
+    @staticmethod
+    def _audio_title(root, slug, doc):
+        """The Monday-page line: '<title>: Listen, narration only (no background score), <mm:ss>, score <s>, takes <prefix12>'."""
+        manifest = _json(root / 'library' / 'intake' / slug / 'manifest.json') or {}
+        title = (manifest.get('edition') or {}).get('title') or slug
+        timing = _json(root / 'production' / 'audiovisual' / slug / 'maison' / 'bundle' / 'timing.json') or {}
+        units = [u for u in ((timing.get('provenance') or {}).get('units') or {}).values() if isinstance(u, dict)]
+        durations = [u.get('mp3_duration_ms') for u in units]
+        # The duration is stated only when the committed bundle is exactly the record's audio.
+        if (units and all(isinstance(d, int) and not isinstance(d, bool) for d in durations)
+                and sorted(u.get('mp3_sha256') or '' for u in units) == sorted(doc.get('audio_sha256') or [])):
+            seconds = round(sum(durations) / 1000)
+            length = f'{seconds // 60}:{seconds % 60:02d}'
+        else:
+            length = 'duration not on file'
+        jobs = [j for j in ((doc.get('narration_only_release') or {}).get('jobs') or []) if isinstance(j, dict)]
+        score = '/'.join(str(j.get('score')) for j in jobs) or '?'
+        takes = '/'.join(str(j.get('takes_set_sha256') or '')[:12] for j in jobs) or '?'
+        return f'{title}: Listen, narration only (no background score), {length}, score {score}, takes {takes}'
+
+    def _audio_records(self, root, wanted, dry_run):
+        from operations.management.commands.attach_audiovisual_audio import EVIDENCE_SCHEMA, MONDAY_PENDING
+        for path in sorted((root / 'docs' / 'evidence').glob('audiovisual-clearance-*.json')):
+            doc = _json(path) or {}
+            slug = doc.get('edition_slug')
+            if not isinstance(slug, str) or not slug or not path.name.startswith(f'audiovisual-clearance-{slug}-'):
+                continue
+            if wanted and slug not in wanted:
+                continue
+            if (doc.get('schema') != EVIDENCE_SCHEMA or doc.get('status') != MONDAY_PENDING
+                    or doc.get('owner_approval') is not None):
+                self.stdout.write(f'{slug}: audio clearance {path.name} skipped (not pending owner approval)')
+                continue
+            self._queue(slug, [('clearance', path)], {'edition_slug': slug, 'title': self._audio_title(root, slug, doc)}, dry_run)
 
     def _packet(self, root, folder, dry_run):
         slug = folder.name
@@ -86,6 +125,9 @@ class Command(BaseCommand):
                 self.stdout.write(f'{slug}: edition files skipped (informational: the edition is already live)')
             else:
                 entries += [('edition', folder / 'manifest.json'), ('edition', folder / 'translation.json')]
+        self._queue(slug, entries, summary, dry_run)
+
+    def _queue(self, slug, entries, summary, dry_run):
         for kind, path in entries:
             try:
                 ref = review.review_ref(path)

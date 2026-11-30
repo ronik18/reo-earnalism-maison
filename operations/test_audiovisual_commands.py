@@ -348,6 +348,114 @@ class AudiovisualCommandTests(AudiovisualFixture):
         self.assertEqual(Revision.objects.filter(edition=live.edition).count(), 1)
 
 
+class MondayAudioApprovalTests(AudiovisualFixture):
+    """D8 for audio records (owner decision 29 Nov 2026): a pending record is approved only on the Monday page, by a
+    non-standing owner decision bound to the record file's exact sha256. Claude never writes owner_approval."""
+
+    PENDING = {"status": "DRAFT_PENDING_OWNER_APPROVAL", "owner_approval": None, "dry_narration": True, "music": None}
+
+    def setUp(self):
+        super().setUp()
+        self.owner = get_user_model().objects.create_user("owner@example.test", "Test-Only-Passphrase-48", is_verified=True)
+
+    def pending(self, tag="pending", **override):
+        self.live = self.publish_bicharak()
+        source = self.export()
+        folder, audio_sha = self.bundle(source)
+        self.with_score(folder, None)
+        return folder, self.evidence(source, audio_sha, tag=tag, **{**self.PENDING, **override})
+
+    def with_score(self, folder, score_sha):
+        timing = json.loads((folder / "timing.json").read_text())
+        timing["provenance"] = {"method": "eav.film.narration_track", "units": {timing["units"][0]["unit_id"]: {
+            "mastered_with": "eav.mix.duck_and_master" if score_sha else "eav.mix.master", "score_sha256": score_sha}}}
+        (folder / "timing.json").write_text(json.dumps(timing))
+
+    def approve(self, ref, sha=None, slug="bicharak", **extra):
+        from django.utils import timezone
+        from operations.models import ReviewItem
+        sha = sha or hashlib.sha256((Path(settings.BASE_DIR) / ref).read_bytes()).hexdigest()
+        fields = {"status": "approved", "decided_by": self.owner, "decided_at": timezone.now(), **extra}
+        return ReviewItem.objects.create(kind="clearance", ref=ref, sha256=sha, summary={"edition_slug": slug, "title": "t"}, **fields)
+
+    def assert_nothing_staged(self):
+        self.assertEqual(Edition.objects.get(slug="bicharak").live_revision_id, self.live.id)
+        self.assertEqual(Revision.objects.filter(edition=self.live.edition).count(), 1)
+
+    def test_stage_accepts_monday_approved_pending_audio_record(self):
+        folder, evidence = self.pending()
+        before = (Path(settings.BASE_DIR) / evidence).read_bytes()
+        self.approve(evidence)
+        staged = self.stage(folder, evidence)
+        self.assertEqual(staged["status"], "staged")
+        draft = Revision.objects.get(pk=staged["revision_id"])
+        self.assertEqual((draft.state, draft.access_policy["audio"]), ("draft", "free"))
+        self.assertEqual((Path(settings.BASE_DIR) / evidence).read_bytes(), before)  # the file is never changed
+        self.assertIsNone(json.loads(before)["owner_approval"])
+
+    def test_stage_refuses_pending_audio_record_without_review_item(self):
+        folder, evidence = self.pending()
+        with self.assertRaisesMessage(CommandError, "MONDAY_APPROVAL_MISSING"):
+            self.stage(folder, evidence)
+        # A pending, rejected or other-edition item is no approval either.
+        from operations.models import ReviewItem
+        for extra, slug in (({"status": "pending", "decided_by": None, "decided_at": None}, "bicharak"),
+                            ({"status": "rejected"}, "bicharak"), ({}, "another-book")):
+            ReviewItem.objects.all().delete()
+            self.approve(evidence, slug=slug, **extra)
+            with self.subTest(extra=extra, slug=slug), self.assertRaisesMessage(CommandError, "MONDAY_APPROVAL_MISSING"):
+                self.stage(folder, evidence)
+        self.assert_nothing_staged()
+
+    def test_stage_refuses_record_changed_after_approval(self):
+        folder, evidence = self.pending()
+        self.approve(evidence)
+        path = Path(settings.BASE_DIR) / evidence
+        doc = json.loads(path.read_text())
+        doc["basis"] = "edited after the owner approved it"
+        path.write_text(json.dumps(doc))
+        with self.assertRaisesMessage(CommandError, "MONDAY_APPROVAL_MISSING"):
+            self.stage(folder, evidence)
+        self.assert_nothing_staged()
+
+    def test_stage_ignores_standing_approval(self):
+        """Standing permission never approves a clearance: the database forbids it, and an auto-decided item
+        (no deciding owner) does not count."""
+        from django.db import IntegrityError, transaction
+        folder, evidence = self.pending()
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            self.approve(evidence, standing=True, decided_by=None)
+        self.approve(evidence, decided_by=None)
+        with self.assertRaisesMessage(CommandError, "MONDAY_APPROVAL_MISSING"):
+            self.stage(folder, evidence)
+        self.assert_nothing_staged()
+
+    def test_stage_evidence_ref_names_review_item(self):
+        folder, evidence = self.pending()
+        item = self.approve(evidence)
+        staged = self.stage(folder, evidence)
+        sha = hashlib.sha256((Path(settings.BASE_DIR) / evidence).read_bytes()).hexdigest()
+        expected = f"{evidence}#sha256={sha};review_item={item.id};decided_by={self.owner.public_id}"
+        self.assertEqual(staged["evidence_ref"], expected)
+        draft = Revision.objects.get(pk=staged["revision_id"])
+        self.assertIn(expected, json.dumps(draft.validation_evidence))
+
+    def test_dry_narration_record_with_score_mixed_still_refused(self):
+        folder, evidence = self.pending(tag="mixed")
+        self.with_score(folder, "b" * 64)
+        self.approve(evidence)
+        with self.assertRaisesMessage(CommandError, "dry_narration"):
+            self.stage(folder, evidence)
+        self.assert_nothing_staged()
+
+    def test_other_draft_statuses_are_still_refused(self):
+        folder, evidence = self.pending(tag="draft", status="DRAFT_NOT_APPROVED: complete it")
+        self.approve(evidence)
+        with self.assertRaisesMessage(CommandError, "still a draft"):
+            self.stage(folder, evidence)
+        self.assert_nothing_staged()
+
+
 class AudiobookBundleTests(AudiovisualFixture):
     """Audiobook-profile rows: optional per-unit chapters and sentence timing (interface note 2026-11-27)."""
     DURATION = 30
