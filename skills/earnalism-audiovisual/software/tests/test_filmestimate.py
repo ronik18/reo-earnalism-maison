@@ -116,8 +116,7 @@ def test_cli_film_estimate_is_read_only(parler_title):
     before = _sha(record)
     code, out = run("film-estimate", "--root", t.root, "--film", 1, "--rates", t.prod_rates)   # in memory: no timing
     assert code == 0, out
-    assert "estimate (R1-minimum plan, 1 candidate(s) per shot" not in out   # no scene voice yet: the default 3
-    assert "3 candidate(s) per shot" in out and "US$" in out, out
+    assert "1 candidate(s) per shot" in out and "US$" in out, out   # an approved Parler title: 1 (Task 8b)
     assert "against the title's 60 CU" in out and "the month's 100 CU" in out, out
     assert _sha(record) == before and not (t.root / "film" / "film-01" / "voice").exists()
     assert run("scene-voice", "narration-x1", "--root", t.root, "--film", 1)[0] == 0

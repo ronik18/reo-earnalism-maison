@@ -56,6 +56,8 @@ def slice_scene(track: np.ndarray, rate: int, timing: list, keys: list, room: di
         raise ValueError(f"scene {sid}: the track has no timing for unit(s) {', '.join(missing) or '(none)'}")
     t0 = float(at[keys[0]]["start"])
     a, b = int(round(t0 * rate)), int(round(float(at[keys[-1]]["end"]) * rate))
+    if len(track) < b <= len(track) + rate // 2000:   # the track end, its time rounded to 1 ms (film.narration_track)
+        b = len(track)
     if not 0 <= a < b <= len(track):
         raise ValueError(f"scene {sid}: its units ({a}-{b}) lie outside the track ({len(track)} samples)")
     n_lead, n_tail = int(round(LEAD * rate)), int(round(TAIL * rate))
@@ -166,12 +168,14 @@ def _split_by_position(row: dict, pause: tuple):
 
 def unit_rows(text: str, start: float, end: float, pauses: list) -> tuple:
     """(rows, breaths) for one unit spoken start..end: rows [{start, end, text, split}] in order, spelling `text`.
-    Pauses are measured pauses on the same timeline; only those of at least BREATH_MIN_S inside the unit count.
+    Pauses are measured pauses on the same timeline; only those of at least BREATH_MIN_S inside the unit count, and
+    none within narration_join.TIDY_KEEP_MS of its start or end (the take's own padding, not a breath).
     A clause mark that match_pauses matches to a pause ends a row at that pause ("split": "pause"); an unmatched
     mark merges its clauses. Every remaining pause cuts a row at the word boundary nearest its position ("split":
     "position" on the row after it only: one flag per boundary); `breaths` lists those pauses. An English
     sentence-final "." counts as a mark (_sentence_marked). Raises ValueError when the rows do not spell `text`."""
-    inner = _long(pauses, (start, end))
+    edge = narration_join.TIDY_KEEP_MS / 1000   # the take's own padding kept at each end after tidy
+    inner = [p for p in _long(pauses, (start, end)) if p[0] > start + edge and p[1] < end - edge]
     marked, swapped = _sentence_marked(text)
     cl = retime.clauses(marked)
     match = retime.match_pauses(marked, inner, (start, end)) if inner else []

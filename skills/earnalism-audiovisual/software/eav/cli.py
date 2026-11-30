@@ -8883,9 +8883,9 @@ STILLS_CANDIDATES_KEY = "stills_candidates"
 
 def stills_candidates(root, cfg=None) -> int:
     """Candidates per shot of a scene stills job (Task 8b, owner 30 Nov 2026: "1 candidate per shot"): the title's
-    orchestrate.json stills_candidates (a whole number 1 to 3), else 1 for a title whose scene voices come from
-    scene-voice (a voice/<scene>.scene-voice.json exists), else STILLS_CANDIDATES_PER_SHOT (3: বিচারক and every
-    earlier title unchanged). ValueError naming the key for any other value."""
+    orchestrate.json stills_candidates (a whole number 1 to 3), else 1 for a title whose films take the owner-approved
+    Parler narration (_parler_title), else STILLS_CANDIDATES_PER_SHOT (3: বিচারক and every earlier title unchanged).
+    ValueError naming the key for any other value."""
     cfg = _title_config(root) if cfg is None else cfg
     if STILLS_CANDIDATES_KEY in cfg:
         n = cfg[STILLS_CANDIDATES_KEY]
@@ -8893,15 +8893,29 @@ def stills_candidates(root, cfg=None) -> int:
             raise ValueError(f"orchestrate.json {STILLS_CANDIDATES_KEY} must be a whole number from 1 to "
                              f"{STILLS_CANDIDATES_PER_SHOT}, not {n!r}")
         return n
-    if any(Path(root).glob("film/film-*/voice/*.scene-voice.json")):
+    if _parler_title(root):
         return 1
     return STILLS_CANDIDATES_PER_SHOT
+
+
+def _parler_title(root) -> bool:
+    """A title whose films take the owner-approved Parler narration: a scene-voice manifest exists, or a film's
+    current narration has an approval on record (_parler_voice), before scene-voice has run."""
+    root = Path(root)
+    if any(root.glob("film/film-*/voice/*.scene-voice.json")):
+        return True
+    try:
+        rec = Record.load(root)
+        films = _plan(rec)["plan"]["films"]
+    except (OSError, ValueError, KeyError, Stop):
+        return False
+    return any(_parler_voice(rec, root, _film_target(i)) is not None for i in range(1, len(films) + 1))
 
 
 def stills_candidates_set(root, cfg=None) -> bool:
     """Whether the candidates per shot come from the title (its key, or the Parler default), not the default 3."""
     cfg = _title_config(root) if cfg is None else cfg
-    return STILLS_CANDIDATES_KEY in cfg or any(Path(root).glob("film/film-*/voice/*.scene-voice.json"))
+    return STILLS_CANDIDATES_KEY in cfg or _parler_title(root)
 
 
 def _film_estimate(rec, film_no: int, rates: dict, candidates=None, wan_res=FILM_ESTIMATE_WAN_RES, docs=None):

@@ -283,3 +283,25 @@ def test_r1_min_none_when_two_forced_stretches():
     cands = _cands((3.0, 10.2), (22.2, 29.4))
     assert scenevoice.r1_min(cands, cands[-1]) is None
     assert scenevoice.r1_min(cands, cands[-1], wan_limit=2)["wan_clips"] == 4
+
+
+def test_slice_scene_takes_the_track_end_rounded_past_its_last_sample():
+    """thakurda smoke (read-only): the last unit's end, rounded to 1 ms, lies one sample past the track's end."""
+    track, timing = _track()
+    keys = [t["unit_key"] for t in timing]
+    b = int(round(timing[-1]["end"] * RATE))
+    out, _ = scenevoice.slice_scene(track[:b - 1], RATE, timing, keys, ROOM, "f01s001")
+    a = int(round(timing[0]["start"] * RATE))
+    assert np.array_equal(out[int(0.85 * RATE):-int(2.0 * RATE)], track[a:b - 1])
+    with pytest.raises(ValueError, match="outside the track"):   # more than half a millisecond short is refused
+        scenevoice.slice_scene(track[:b - RATE // 1000 - 1], RATE, timing, keys, ROOM, "f01s001")
+
+
+def test_unit_rows_ignore_the_takes_own_edge_silence():
+    """thakurda smoke (read-only): a measured silence that runs into the unit's end (or from its start) is the take's
+    own padding, never a breath inside it (it left a 0.1 ms row "আছে?")."""
+    text = "শশি ভাল আছে?"
+    rows, breaths = scenevoice.unit_rows(text, 61.55, 62.911, [(62.6557, 62.9109)])
+    assert len(rows) == 1 and rows[0]["text"] == text and breaths == []
+    rows, breaths = scenevoice.unit_rows(text, 61.55, 62.911, [(61.551, 61.8)])
+    assert len(rows) == 1 and breaths == []
