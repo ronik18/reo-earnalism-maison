@@ -30,7 +30,7 @@ For these titles this replaces section 9's Eleven v4 passages. Eleven v4 (`split
 6. A scene's units do not spell its text. On mismatch the in-unit rule applies, and that scene is refused when it fails: "scene X: boundary inside unit U has no measured pause of at least 0.15 s within tolerance of its text position".
 
 **Build** (deterministic, no listening by ear):
-- Render the whole film track once with `_measured_track`, the function Listen's `bundle-audio` uses. Levelling, tidy and the pauses between units are therefore identical to Listen.
+- Render the whole film track once with `_measured_track`, the function Listen's `bundle-audio` uses. Tidy, room tone and the pauses inside and between units are identical to Listen. Listen renders per source chapter and levels toward the median of each chapter's units, so the levelling is identical to Listen per chapter: for a film of one chapter (all 13 approved titles) the film track is Listen's render; for a film spanning several chapters the whole-film render may level some units differently.
 - Slice each scene from its first unit's start to its last unit's end. Every pause inside a scene is kept sample for sample.
 - Add `passages.LEAD_IN_S` (0.85 s) before and `passages.TAIL_S` (2.0 s) after, as room tone from `narration_join.room_tone`. It uses the title's `expressive.room_tone` settings, seeded with `expressive.gap_seed("<scene>:lead")` and `("<scene>:tail")`.
 - In-unit boundary rule (guard): split at the measured pause (−38 dBFS, at least 0.15 s) whose midpoint is nearest the boundary's position estimate (`retime.match_pauses`), and only within its tolerance. Otherwise refuse that scene. The text is never re-cut or re-spoken.
@@ -50,7 +50,7 @@ For these titles this replaces section 9's Eleven v4 passages. Eleven v4 (`split
 - `scene_state` returns state `voice` with the text `eav scene-voice <job> --root … --film N (owner-approved Parler narration, takes <12 hex>)` when an approved Parler narration exists. It returns the Eleven text only when none exists.
 - A voice WAV with a `.scene-voice.json` manifest whose wav sha256 or digest is not current is state `voice` (rebuild), never `timing`.
 - `scene-voice` joins `orchestrate.ALLOWED`. State `voice` with an approved Parler narration is a local step that orchestrate runs once per film; it takes no owner flag. Without one, `WAITS["voice"]` stays OPERATOR.
-- `bundle-audio` is unchanged: a title with a Parler job keeps `_measured_track`, so Listen and the film use the same samples.
+- `bundle-audio` is unchanged: a title with a Parler job keeps `_measured_track`, so Listen and the film use the same samples (per chapter; see the whole-film render above).
 
 ## B. R1 at Parler pace
 

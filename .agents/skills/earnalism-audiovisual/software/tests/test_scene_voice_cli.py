@@ -460,6 +460,29 @@ class SceneVoiceTests(unittest.TestCase):
         self.assertEqual(state, "voice")
         self.assertIn("rebuild", text.lower())
 
+    def test_owner_line_without_approval_file_offers_scene_voice(self):
+        """Fix round 2 (review I1): one definition of "approved" for the gate and for status."""
+        self.imported()
+        self.approve()
+        (self.root / "maison" / "narration-only-approval.json").unlink()
+        (self.root / "film" / "film-01" / "voice").mkdir(parents=True)   # would otherwise show the Eleven text
+        rec = Record.load(self.root)
+        self.assertTrue(cli._cinematic(rec, self.root, "film-01"))
+        state, text = self.state()
+        self.assertEqual(state, "voice")
+        self.assertIn("scene-voice narration-x1", text)
+        self.assertNotIn("Eleven", text)
+        nxt = cli.next_action(self.root)
+        self.assertIn("scene-voice narration-x1", nxt)
+        self.assertNotIn("Eleven", nxt)
+        self.assertEqual(cli._scene_voice_argv(rec, self.root, 1, "film-01")[:2], ["scene-voice", "narration-x1"])
+        self.assertEqual(cli._approved_take_set(rec, "narration-x1", 1)["digest"], self.scored()["takes_set_sha256"])
+        # an owner line naming another job id (whole-id match) is no approval
+        digest = self.scored()["takes_set_sha256"]
+        (self.d / "docs" / "OWNER_TASKS.md").write_text(f"- narration-x1-u1 takes {digest[:12]}\n", encoding="utf-8")
+        self.assertIsNone(cli._parler_voice(Record.load(self.root), self.root, "film-01"))
+        self.assertIn("Eleven v4", self.state()[1])
+
     def test_without_approval_eleven_text_stays(self):
         self.imported()
         (self.root / "film" / "film-01" / "voice").mkdir(parents=True)   # the title chose the cinematic flow
@@ -467,3 +490,27 @@ class SceneVoiceTests(unittest.TestCase):
         self.assertEqual(state, "voice")
         self.assertIn("Eleven v4", text)
         self.assertNotIn("scene-voice", text)
+
+    # ---------------------------------------------------------------- fix round 2 (review minors 5, 6)
+    def test_manifest_holds_each_unit_text_and_scene_timing_refuses_other_words(self):
+        self.ready()
+        sc = self.scenes()[0]
+        sid = sc["scene_id"]
+        path = self.voice_dir() / f"{sid}.scene-voice.json"
+        man = json.loads(path.read_text(encoding="utf-8"))
+        units = {u["unit_key"]: u for u in cli.voice_units(sc, {"description": ""}, None, self.plan()["language"])}
+        for u in man["units"]:
+            self.assertEqual(u["text_sha256"], hashlib.sha256(units[u["unit_key"]]["text"].encode("utf-8")).hexdigest())
+        man["units"][0]["text_sha256"] = "0" * 64   # the words of the voice are not the unit's words now
+        path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        code, out = run("scene-timing", "--root", self.root, "--film", 1, "--scene", sid)
+        self.assertEqual(code, 2, out)
+        self.assertIn(f"{sid}.scene-voice.json", out)
+        self.assertIn("other words", out)
+
+    def test_rates_flag_says_the_estimate_is_film_estimate(self):
+        self.imported()
+        self.approve()
+        code, out = self.scene_voice("--rates", self.rates)
+        self.assertEqual(code, 0, out)
+        self.assertIn("film-estimate", out)

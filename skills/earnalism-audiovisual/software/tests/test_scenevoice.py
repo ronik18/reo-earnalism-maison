@@ -226,3 +226,14 @@ def test_slice_scene_refuses_missing_key_and_span_outside_track():
         scenevoice.slice_scene(track, RATE, timing, ["f01s001-009"], ROOM, "f01s001")
     with pytest.raises(ValueError, match="outside the track"):
         scenevoice.slice_scene(track[:RATE], RATE, timing, [t["unit_key"] for t in timing], ROOM, "f01s001")
+
+
+def test_sentence_end_needs_a_sentence_after_it():
+    """Fix round 2 (review minor 1): "no." ends a sentence; "a.m." before a lowercase word and "No. 5" do not."""
+    mark = scenevoice.SENTENCE_MARK
+    m, _ = scenevoice._sentence_marked("He said no. Then he left.")
+    assert m == f"He said no{mark} Then he left{mark}"
+    m, _ = scenevoice._sentence_marked("He woke at 7 a.m. then slept.")
+    assert m == f"He woke at 7 a.m. then slept{mark}"
+    m, _ = scenevoice._sentence_marked("No. 5 was red. “Why?” she asked.")
+    assert m == f"No. 5 was red{mark} “Why?” she asked{mark}"

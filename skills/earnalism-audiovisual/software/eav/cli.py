@@ -1347,6 +1347,42 @@ def _quality_state(rec, job, actual=False):
 OWNER_RECORD = "docs/OWNER_TASKS.md"   # the owner's record, found above the title root
 
 
+def _names_job(job_id: str):
+    """The owner-record match of a job id: a whole id, so narration-x1 is not narration-x1-u1."""
+    return re.compile(rf"(?<![\w-]){re.escape(job_id)}(?![\w-])")
+
+
+def _owner_approval(root, job_id: str, digest: str) -> dict:
+    """The one definition of "the owner approved these takes" (scene-voice refusals 4 and 5), shared by the gate
+    (_approved_take_set) and the cheap status reading (_parler_voice). Reads only:
+    {owner: the owner's record or None, line_ok: a line names job_id (whole id) with digest[:12], line_names: a line
+    names job_id at all, file: maison/narration-only-approval.json exists, file_digests: the takes_set_sha256 it names
+    for job_id (None when unreadable), ok: line_ok and (no file, or the file names exactly [digest]), exists: an
+    approval of job_id is on record (the file names it, or with no file an owner line does), approved: the digest
+    (or its 12-hex prefix from an owner line) the approval names, or None}."""
+    from eav import narration_bundle
+    root = Path(root)
+    owner = narration_bundle._owner_record(root, OWNER_RECORD)
+    lines = owner.read_text(encoding="utf-8").splitlines() if owner is not None else []
+    rx = _names_job(job_id)
+    line_names = any(rx.search(ln) for ln in lines)
+    line_ok = any(rx.search(ln) and digest[:12] in ln for ln in lines)
+    apath = root / "maison" / narration_bundle.APPROVAL_FILE
+    file_, digests = apath.exists(), None
+    if file_:
+        try:
+            jobs = json.loads(apath.read_text(encoding="utf-8")).get("jobs")
+            digests = [j.get("takes_set_sha256") for j in jobs or [] if isinstance(j, dict) and j.get("job_id") == job_id]
+        except (OSError, ValueError, AttributeError):
+            digests = None
+    ok = line_ok and (not file_ or digests == [digest])
+    exists = bool(digests) if file_ else line_names
+    approved = (digests[0] if file_ and digests and isinstance(digests[0], str) else
+                digest if not file_ and line_ok else None)
+    return {"owner": owner, "line_ok": line_ok, "line_names": line_names, "file": file_, "file_digests": digests,
+            "ok": ok, "exists": exists, "approved": approved}
+
+
 def _approved_take_set(rec, job_id: str, film: int) -> dict:
     """The owner-approved Parler take set a film's scene voices are cut from (scene-voice, owner decision C,
     30 Nov 2026): {job, digest, score, quality_path}. Refuses (exit 2, or 5 for a score below the gate) unless
@@ -1388,26 +1424,18 @@ def _approved_take_set(rec, job_id: str, film: int) -> dict:
                    f"takes {digest}", f"{PROG} score {job_id} {r} --rates <rates.json>")
     ask = (f"The owner approves the exact current takes first: a line in {OWNER_RECORD} naming {job_id} "
            f"with takes {digest[:12]}; never written for the owner")
-    owner = narration_bundle._owner_record(rec.root, OWNER_RECORD)
-    if owner is None:
+    ap = _owner_approval(rec.root, job_id, digest)
+    if ap["owner"] is None:
         raise Stop(f"{cmd}: the owner's record {OWNER_RECORD} is not a file above {rec.root}", ask)
-    names_job = re.compile(rf"(?<![\w-]){re.escape(job_id)}(?![\w-])")   # narration-x1 is not narration-x1-u1
-    if not any(names_job.search(ln) and digest[:12] in ln for ln in owner.read_text(encoding="utf-8").splitlines()):
-        raise Stop(f"{cmd}: the owner's record {owner} has no line naming {job_id} with takes {digest[:12]}",
+    if not ap["line_ok"]:
+        raise Stop(f"{cmd}: the owner's record {ap['owner']} has no line naming {job_id} with takes {digest[:12]}",
                    ask)
-    apath = rec.root / "maison" / narration_bundle.APPROVAL_FILE
-    if apath.exists():
-        try:
-            jobs = json.loads(apath.read_text(encoding="utf-8")).get("jobs")
-        except (OSError, ValueError, AttributeError):
-            jobs = None
-        named = [j.get("takes_set_sha256") for j in jobs or [] if isinstance(j, dict) and j.get("job_id") == job_id]
-        if named != [digest]:
-            raise Stop(f"{cmd}: {narration_bundle.APPROVAL_REL} names {job_id} with takes {named or None}, not "
-                       f"the current takes {digest}",
-                       f"The owner approves the exact current takes first: {narration_bundle.APPROVAL_REL} naming "
-                       f"{job_id} with takes_set_sha256 {digest}, and a line in {OWNER_RECORD} naming it with "
-                       f"takes {digest[:12]}; never written for the owner")
+    if ap["file"] and ap["file_digests"] != [digest]:
+        raise Stop(f"{cmd}: {narration_bundle.APPROVAL_REL} names {job_id} with takes {ap['file_digests'] or None}, "
+                   f"not the current takes {digest}",
+                   f"The owner approves the exact current takes first: {narration_bundle.APPROVAL_REL} naming "
+                   f"{job_id} with takes_set_sha256 {digest}, and a line in {OWNER_RECORD} naming it with "
+                   f"takes {digest[:12]}; never written for the owner")
     return {"job": job, "digest": digest, "score": st["score"], "quality_path": qpath}
 
 
@@ -1950,9 +1978,9 @@ def scene_state(rec, root, i, sid) -> tuple:
     pv = _parler_voice(rec, root, t)
     if pv is not None:
         cmd = f"{PROG} scene-voice {pv['job_id']} {r} --film {i}"
-        why = ("" if pv["approved"] == pv["current"] else
-               f"; the takes changed since the owner's approval (now {pv['current'][:12]}, approved "
-               f"{pv['approved'][:12]}): the owner approves the current takes first")
+        why = ("" if pv["ok"] else
+               f"; the owner's approval names other takes than the current ones (now {pv['current'][:12]}, approved "
+               f"{(pv['approved'] or 'none')[:12]}): the owner approves the current takes first")
         if not voice.is_file():
             return "voice", (f"{cmd} (owner-approved Parler narration, takes {pv['current'][:12]}){why}")
     man_path = _scene_voice_manifest_path(film_dir, sid)
@@ -2126,31 +2154,26 @@ def _scene_route(rec, root, sid) -> str:
 
 
 def _parler_voice(rec, root, t):
-    """The owner-approved Parler narration of film t, read cheaply for status (scene-voice does the full gate):
-    {"job_id", "approved" (the takes_set_sha256 maison/narration-only-approval.json names), "current" (the digest of
-    the takes as recorded at import, redone units included)} when the approval names the film's current narration;
-    else None."""
+    """The owner-approved Parler narration of film t, read cheaply for status (scene-voice does the full gate on the
+    actual takes): {"job_id", "current" (the digest of the takes as recorded at import, redone units included),
+    "ok" (the owner approved exactly these takes: _owner_approval), "approved" (what the approval names, or None)}
+    when an approval of the film's current narration is on record (_owner_approval "exists"); else None."""
     job = _latest_job(rec, "narration", t)
-    path = Path(root) / "maison" / "narration-only-approval.json"
-    if job is None or not path.is_file():
-        return None
-    try:
-        jobs = json.loads(path.read_text(encoding="utf-8")).get("jobs") or []
-    except (OSError, ValueError, AttributeError):
-        return None
-    named = [j.get("takes_set_sha256") for j in jobs if isinstance(j, dict) and j.get("job_id") == job["job_id"]]
-    if len(named) != 1 or not isinstance(named[0], str):
+    if job is None:
         return None
     rows, _ = _job_units(rec, job)
-    return {"job_id": job["job_id"], "approved": named[0],
-            "current": _takes_digest(_takes_sha256(rec, job, list(rows)))}
+    current = _takes_digest(_takes_sha256(rec, job, list(rows)))
+    ap = _owner_approval(root, job["job_id"], current)
+    if not ap["exists"]:
+        return None
+    return {"job_id": job["job_id"], "current": current, "ok": ap["ok"], "approved": ap["approved"]}
 
 
 def _scene_voice_argv(rec, root, i, t):
     """orchestrate's local scene-voice step of film i: its argv when the owner approved exactly the current takes,
     else None (the owner approves first; without an approved Parler narration the voice is the operator's)."""
     pv = _parler_voice(rec, root, t)
-    if pv is None or pv["approved"] != pv["current"]:
+    if pv is None or not pv["ok"]:
         return None
     return ["scene-voice", pv["job_id"], "--root", str(root), "--film", str(i)]
 
@@ -8628,6 +8651,10 @@ def _boundary_in_unit(scs, per_scene, timing, track_wav):
     raise Stop("the film's voice units do not spell its scenes", "Report as a bug")
 
 
+def _text_sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def _scene_voice_json(doc) -> str:
     """The exact text scene-voice and scene-timing write, so a re-derivation is byte for byte the same."""
     return json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
@@ -8653,6 +8680,10 @@ def _scene_timing_from_scene_voice(rec, plan, sc, t, film_no, voice: Path, man_p
     offs = [{k: u[k] for k in ("unit_key", "start", "end")} for u in man.get("units") or []]
     if [u["unit_key"] for u in units] != [o["unit_key"] for o in offs]:
         raise Stop(f"the scene-voice manifest {man_path} names other units than scene {sid} has now", rebuild)
+    other = [u["unit_key"] for u, m in zip(units, man["units"]) if m.get("text_sha256") != _text_sha(u["text"])]
+    if other:
+        raise Stop(f"the scene-voice manifest {man_path} voiced other words for unit(s) {', '.join(other)} than "
+                   f"scene {sid} has now; its audio is never timed against new text", rebuild)
     tim = _scene_voice_timing(sc, plan["language"], units, offs, voice)
     path = _timing_path(rec.root / "film" / t, sid)
     text = _scene_voice_json(tim)
@@ -8760,8 +8791,9 @@ def cmd_scene_voice(args):
             man = {"schema": SCENE_VOICE_SCHEMA, "scene": sid, "target": t, "job_id": job["job_id"],
                    "takes_set_sha256": digest, "quality_score": ok["score"],
                    "units": [{"unit_key": k, "source_job_id": replaced[k]["job_id"] if k in replaced else holders[k],
-                              "wav_sha256": prov["wav_sha256"][k], "start": o["start"], "end": o["end"],
-                              "replaced": k in replaced} for k, o in zip(keys, offs)],
+                              "wav_sha256": prov["wav_sha256"][k], "text_sha256": _text_sha(u["text"]),
+                              "start": o["start"], "end": o["end"], "replaced": k in replaced}
+                             for k, u, o in zip(keys, units, offs)],
                    "lead_in_s": scenevoice.LEAD, "tail_s": scenevoice.TAIL, "rate": retime.SR,
                    "room_tone": {k: room[k] for k in ("dbfs", "fade_ms", "smooth_ms")},
                    "track_sha256": prov["track_sha256"], "wav_sha256": wav_sha,
@@ -8776,6 +8808,9 @@ def cmd_scene_voice(args):
             for p, src in built.items():
                 p.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(src, p)
+    if getattr(args, "rates", None):
+        print(f"Film estimate: not printed here yet; it comes with {PROG} film-estimate --root {rec.root} "
+              f"--film {args.film} --rates {args.rates}")
     line = (f"{len(scs)} scene voice(s) of {t} from {job['job_id']} (owner-approved Parler narration, takes "
             f"{digest[:12]}, score {ok['score']:.1f})")
     if not changed:

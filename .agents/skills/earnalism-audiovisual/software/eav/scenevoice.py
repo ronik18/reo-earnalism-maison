@@ -1,7 +1,8 @@
 """Scene voices for cinematic films, cut from the owner-approved Parler narration (owner decision C, 30 Nov 2026).
 
 The whole film track is rendered once by the same function Listen's bundle-audio uses (cli._measured_track), so
-levelling, tidy and the pauses between units are identical to Listen. Each scene is sliced from its first unit's
+tidy, room tone and the pauses between units are identical to Listen; levelling is identical per chapter (Listen
+renders per source chapter, the film track per film). Each scene is sliced from its first unit's
 start to its last unit's end, every sample inside kept unchanged, with passages.LEAD_IN_S of room tone before and
 passages.TAIL_S after (narration_join.room_tone, seeded per scene with expressive.gap_seed). The text is never
 re-cut or re-spoken. Pure functions, no I/O.
@@ -23,8 +24,9 @@ TAIL = passages.TAIL_S
 # retime._MARK (Listen's pause marks) has no ASCII ".": English sentence ends are marked locally, in a copy, as the
 # sentence mark "।" so match_pauses snaps them to their measured pause. retime._MARK itself is never changed.
 SENTENCE_MARK = "\u0964"
-_ABBREV = {"mr", "mrs", "ms", "dr", "st", "jr", "sr", "prof", "mt", "vs", "etc", "no", "gen", "col", "capt", "lt",
+_ABBREV = {"mr", "mrs", "ms", "dr", "st", "jr", "sr", "prof", "mt", "vs", "etc", "gen", "col", "capt", "lt",
            "rev", "hon", "sgt", "fr", "messrs", "ft"}
+_OPENERS = "\"'\u201c\u2018([\u2014"
 _WORD_BEFORE = re.compile(r"(\w+)$")
 
 
@@ -74,7 +76,8 @@ def _long(pauses: list, bounds: tuple) -> list:
 
 def _sentence_marked(text: str) -> tuple:
     """(marked, swapped): `text` with each sentence-final "." (followed, after any closing quotes or brackets, by
-    whitespace or the end of the text; not part of "..", "3.5" or an abbreviation such as "Mr." or an initial)
+    whitespace and then, after any opening quotes or brackets, a capital or uncased letter, or by the end of the
+    text; not part of "..", "3.5" or an abbreviation such as "Mr." or an initial)
     replaced by SENTENCE_MARK, one character for one, and per SENTENCE_MARK of the marked text (in order) whether
     it was a "." of the original."""
     out = list(text)
@@ -87,6 +90,11 @@ def _sentence_marked(text: str) -> tuple:
         if (j < len(text) and not text[j].isspace()) or (i and text[i - 1] == ".") or \
                 (i + 1 < len(text) and text[i + 1] == "."):
             continue
+        k = j
+        while k < len(text) and (text[k].isspace() or text[k] in _OPENERS):
+            k += 1
+        if k < len(text) and not (text[k].isupper() or (text[k].isalpha() and text[k].lower() == text[k].upper())):
+            continue   # a sentence starts with a capital (or an uncased letter): not "a.m. then", "No. 5"
         m = _WORD_BEFORE.search(text[:i])
         word = m.group(1) if m else ""
         if not word or word.lower() in _ABBREV or (len(word) == 1 and word.isupper() and word != "I"):
