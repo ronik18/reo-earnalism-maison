@@ -62,10 +62,11 @@ interface Progress {
  * The audio player with every control. The free sample page mounts it alone (`mount()`); the Play story island mounts it
  * with `start` (a handed-over place), `primedAudio` (its one gesture-primed element, used instead of a new one), `onPlace`
  * (save, pause and read the place for a mode change) and `embedded` (the island draws the eyebrow and heading).
- * The island also passes `partLine` and `close` (what its view shows: `islandView` in story-state) and `onMini`, which
- * hears each change of the minimized state, so the docked island can draw only the compact mini-player bar.
+ * The island also passes `barTitle`, `partLine` and `close` (what its view shows: `islandView` in story-state) and
+ * `onMini`, which hears each change of the minimized state, so the docked island can draw the compact mini-player bar
+ * (story title and part title as compact text in this header, beside Open full player).
  */
-export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = false, partLine = true, close = true, onMini }: { boot: Boot; start?: StoryStart; primedAudio?: HTMLAudioElement; onPlace?: (handle: PlaceHandle) => void; embedded?: boolean; partLine?: boolean; close?: boolean; onMini?: (mini: boolean) => void }) {
+export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = false, barTitle = false, partLine = true, close = true, onMini }: { boot: Boot; start?: StoryStart; primedAudio?: HTMLAudioElement; onPlace?: (handle: PlaceHandle) => void; embedded?: boolean; barTitle?: boolean; partLine?: boolean; close?: boolean; onMini?: (mini: boolean) => void }) {
   const [element] = useState(() => primedAudio ?? document.createElement("audio"));
   const audio = useRef<HTMLAudioElement>(element);
   const skipRow = useRef<HTMLDivElement>(null);
@@ -679,7 +680,8 @@ export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = fals
         <div>
           {embedded ? null : <><p className="eyebrow">{t("audio")}</p>
           <h1 lang={boot.locale}>{boot.title}</h1></>}
-          {partLine ? <p lang={boot.locale}>{chapter.title}</p> : null}
+          {embedded && barTitle ? <p className="player-bar-title" lang={boot.locale}>{boot.title}</p> : null}
+          {partLine ? <p className={embedded && barTitle ? "player-bar-part" : undefined} lang={boot.locale}>{chapter.title}</p> : null}
           {mini ? null : <p className="fine ai-disclosure">{t("ai_disclosure_audio")}</p>}
         </div>
         <button onClick={() => setMini((v) => !v)} aria-expanded={!mini}>

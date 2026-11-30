@@ -124,19 +124,24 @@ export function handoverProceeds(trigger: "manual" | "screen_off", exact: boolea
   return trigger === "manual" || exact;
 }
 
-/** What the island shows. `compact` is the docked mini-player bar; the other flags say which parts are on the page. */
-export interface IslandView { compact: boolean; heading: boolean; partLine: boolean; modeSwitch: boolean; close: boolean }
+/**
+ * What the island shows. `compact` is the docked mini-player bar; the other flags say which parts are on the page.
+ * `heading` is the island's big `<h1>`; `barTitle` is the story title as compact text in the player's own header;
+ * `partLine` is the current part title in that header.
+ */
+export interface IslandView { compact: boolean; heading: boolean; barTitle: boolean; partLine: boolean; modeSwitch: boolean; close: boolean }
 
 /**
  * What the island shows (§3.3 "mini player", §4.3). On the play page: the whole island, heading, part line and switch,
  * with no Close player (there the island is the page: closing it would leave no heading and no way back to Film).
- * Docked in #persistent-media on any other page in Audio only: while the player is minimized, only the compact
- * mini-player bar (Open full player, Close player, the audio element, skip and status: the docked player's controls
- * and size before Play story); expanded, the heading and part line come back. The mode switch stays on the play page.
+ * Docked in #persistent-media on any other page in Audio only: while the player is minimized, the compact mini-player
+ * bar, as before Play story: the story title and the current part title as compact text beside Open full player, then
+ * Close player, the audio element, skip and status. The big heading and the mode switch are not in the bar.
+ * Expanded, the heading and part line come back. The mode switch stays on the play page.
  * Hidden parts leave the page and the accessibility tree; they are not just drawn small.
  */
 export function islandView(s: { mode: Mode; onPlayPage: boolean; playerMini: boolean }): IslandView {
   if (s.onPlayPage || s.mode === "film")
-    return { compact: false, heading: true, partLine: true, modeSwitch: s.onPlayPage, close: false };
-  return { compact: s.playerMini, heading: !s.playerMini, partLine: !s.playerMini, modeSwitch: false, close: true };
+    return { compact: false, heading: true, barTitle: false, partLine: true, modeSwitch: s.onPlayPage, close: false };
+  return { compact: s.playerMini, heading: !s.playerMini, barTitle: s.playerMini, partLine: true, modeSwitch: false, close: true };
 }

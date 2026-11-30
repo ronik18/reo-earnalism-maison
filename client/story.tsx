@@ -236,7 +236,8 @@ function Story({ boot, initial, host, anchor }: { boot: StoryBoot; initial: Mode
   return (
     <section className={"play-story" + (view.compact ? " play-story-docked" : "")} aria-labelledby="play-story-title">
       {away ? null : <p className="eyebrow">{t("play_story")}</p>}
-      {/* Docked and minimized, the heading leaves the page and the accessibility tree; it still names the region. */}
+      {/* Docked and minimized, the heading leaves the page and the accessibility tree; it still names the region, and the
+          player's bar shows the story and part titles as compact text. */}
       <h1 id="play-story-title" lang={boot.locale} hidden={!view.heading}>{boot.title}</h1>
       <div role="group" aria-label={t("play_mode")} className="play-mode" hidden={!view.modeSwitch}>
         {options.map((o) => (
@@ -258,7 +259,7 @@ function Story({ boot, initial, host, anchor }: { boot: StoryBoot; initial: Mode
       {notice && !view.compact ? <p className="notice">{notice}</p> : null}
       <p role="status" aria-live="polite" className="play-mode-status">{announcement}</p>
       {mode === "audio" && boot.audio ? (
-        <AudioPlayer key={`audio-${start.key}`} boot={boot.audio} start={start.at} primedAudio={primed} onPlace={register} embedded partLine={view.partLine} close={view.close} onMini={setPlayerMini} />
+        <AudioPlayer key={`audio-${start.key}`} boot={boot.audio} start={start.at} primedAudio={primed} onPlace={register} embedded barTitle={view.barTitle} partLine={view.partLine} close={view.close} onMini={setPlayerMini} />
       ) : mode === "film" && boot.film ? (
         <FilmPlayer key={`film-${start.key}`} boot={boot.film} start={start.at} onPlace={register} embedded />
       ) : null}
