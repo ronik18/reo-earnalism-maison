@@ -158,3 +158,11 @@ def test_title_cu_check_counts_the_modal_part():
     assert cli._cu_over(est, sp, title_room=15.0, month_room=50.0) == ["the title's"]
     assert cli._cu_over(est, sp, title_room=17.0, month_room=12.0) == ["the month's"]
     assert cli._cu_over(est, sp, title_room=17.0, month_room=13.0) == []
+
+
+def test_film_estimate_names_orchestrate_json_for_a_bad_candidates_key(parler_title):
+    t = parler_title
+    (t.root / "orchestrate.json").write_text(json.dumps({"stills_candidates": 0}), encoding="utf-8")
+    assert run("scene-voice", "narration-x1", "--root", t.root, "--film", 1)[0] == 0
+    code, out = run("film-estimate", "--root", t.root, "--film", 1, "--rates", t.prod_rates)
+    assert code == 2 and "stills_candidates" in out and "orchestrate.json" in out.split("Next:")[-1], out

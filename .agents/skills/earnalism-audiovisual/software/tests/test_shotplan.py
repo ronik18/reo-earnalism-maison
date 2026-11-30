@@ -959,3 +959,16 @@ def test_a_failed_one_candidate_shot_is_redrawn_alone_as_a_recorded_fix_and_pick
     assert code == 0, out
     pick = [a for a in cli.Record.load(root).data["artifacts"] if a["kind"] == "stills_pick"][-1]
     assert pick["meta"]["choices"]["f01s014-2"]["candidate"] == 1
+
+
+def test_status_names_a_bad_stills_candidates_value(tmp_path):
+    """Fix round 3 (review minor 4): status never shows 3 quietly for a bad stills_candidates."""
+    root, run = _title(tmp_path)
+    assert run("plan-shots", "--root", root, "--film", 1, "--scene", "f01s014", "--approve", "--by", "claude",
+               "--reviewer", "rev")[0] == 0
+    (root / "film" / "film-01" / "voice").mkdir(parents=True, exist_ok=True)
+    (root / "film" / "film-01" / "voice" / "f01s014.wav").write_bytes(b"RIFF")
+    cfg = json.loads((root / "orchestrate.json").read_text())
+    (root / "orchestrate.json").write_text(json.dumps({**cfg, "stills_candidates": 9}), encoding="utf-8")
+    state, text = cli.scene_state(cli.Record.load(root), root, 1, "f01s014")
+    assert state == "stills_build" and "stills_candidates" in text and "not 9" in text, text

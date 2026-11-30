@@ -2039,8 +2039,8 @@ def scene_state(rec, root, i, sid) -> tuple:
         try:
             n_cand = stills_candidates(root)
             flag = f" --candidates {n_cand}" if stills_candidates_set(root) else ""
-        except ValueError:
-            n_cand, flag = STILLS_CANDIDATES_PER_SHOT, ""
+        except ValueError as e:   # named, never a quiet 3 (fix round 3, minor 4)
+            n_cand, flag = f"<fix orchestrate.json first: {e}>", ""
         return state, (f"Write stills.json for scene {sid} (\"scene\": \"{sid}\"; one item per glide/static shot, key "
                 f"{sid}-<n>, \"candidates\": {n_cand}; references/film-recipe.md) for "
                 + ", ".join(f"{sid}-{s['n']}" for s in stills) + f", then {PROG} job stills {r} --film {i} "
@@ -9054,7 +9054,8 @@ def cmd_film_estimate(args):
     try:
         est = _film_estimate(rec, args.film, rates, args.candidates, args.wan_res, docs)
     except ValueError as e:
-        raise Stop(f"film-estimate: {e}", "Pass the measured rates.json") from None
+        raise Stop(f"film-estimate: {e}", f"Fix the input it names: the measured rates.json, or "
+                   f"{rec.root / 'orchestrate.json'} ({STILLS_CANDIDATES_KEY} 1 to 3, the Wan limit)") from None
     try:
         print(_film_estimate_text(rec, est, rates, _estimate_ledger(rec)))
     except ValueError as e:
