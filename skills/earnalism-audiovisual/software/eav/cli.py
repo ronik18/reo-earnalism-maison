@@ -1340,6 +1340,71 @@ def _quality_state(rec, job, actual=False):
     return st
 
 
+OWNER_RECORD = "docs/OWNER_TASKS.md"   # the owner's record, found above the title root
+
+
+def _approved_take_set(rec, job_id: str, film: int) -> dict:
+    """The owner-approved Parler take set a film's scene voices are cut from (scene-voice, owner decision C,
+    30 Nov 2026): {job, digest, score, quality_path}. Refuses (exit 2, or 5 for a score below the gate) unless
+    job_id is the film's current narration, expressive, freshly scored at QUALITY_MIN or more on the actual takes
+    (redone units included), quality/<job>.json names the same takes_set_sha256, the owner's record has a line
+    with the job id and the digest's first 12 hex, and maison/narration-only-approval.json, when it exists,
+    names this job with the full digest. Nothing is written."""
+    from eav import narration_bundle  # lazy, as bundle-audio --narration-only dispatches to it
+    target = _film_target(film)
+    r = f"--root {rec.root}"
+    cmd = f"scene-voice {job_id} --film {film}"
+    job = _latest_job(rec, "narration", target)
+    if job is None or job["job_id"] != job_id:
+        raise Stop(f"{cmd}: {job_id} is not the current narration of {target} "
+                   f"({job['job_id'] if job else 'none imported'}); a redo job supplies its units through its "
+                   "source job, and a chunk or retired job is never cut",
+                   f"{PROG} scene-voice {job['job_id']} {r} --film {film}" if job else next_action(rec.root))
+    st = _quality_state(rec, job, actual=True)
+    if st is None:
+        raise Stop(f"{cmd}: narration {job_id} is not an expressive narration (no quality gate holds its "
+                   "takes): scene voices come only from the owner-approved Parler narration",
+                   f"Voice {target} with Eleven v4 (split-passages, import-take) instead")
+    if not st["fresh"]:
+        raise Stop(f"{cmd}: the quality score of {job_id} is "
+                   + ("missing" if not st["event"] else
+                      f"stale ({st['score']:.1f} was scored on other takes than the current ones)"),
+                   f"{PROG} score {job_id} {r} --rates <rates.json> --redo")
+    if not st["passed"]:
+        raise Stop(f"QC failure: {cmd}: narration quality {st['score']:.1f}/100 of {job_id} is below "
+                   f"{quality.QUALITY_MIN:g}", f"{PROG} score {job_id} {r} --rates <rates.json> --redo", code=5)
+    digest = st["digest"]
+    qpath = rec.root / "quality" / f"{job_id}.json"
+    try:
+        qdigest = _json(qpath).get("takes_set_sha256")
+    except (OSError, ValueError, AttributeError):
+        qdigest = None
+    if qdigest != digest:
+        raise Stop(f"{cmd}: quality/{job_id}.json names takes_set_sha256 {qdigest!r}, not the current "
+                   f"takes {digest}", f"{PROG} score {job_id} {r} --rates <rates.json>")
+    ask = (f"The owner approves the exact current takes first: a line in {OWNER_RECORD} naming {job_id} "
+           f"with takes {digest[:12]}; never written for the owner")
+    owner = narration_bundle._owner_record(rec.root, OWNER_RECORD)
+    if owner is None:
+        raise Stop(f"{cmd}: the owner's record {OWNER_RECORD} is not a file above {rec.root}", ask)
+    if not any(job_id in ln and digest[:12] in ln for ln in owner.read_text(encoding="utf-8").splitlines()):
+        raise Stop(f"{cmd}: the owner's record {owner} has no line naming {job_id} with takes {digest[:12]}",
+                   ask)
+    apath = rec.root / "maison" / narration_bundle.APPROVAL_FILE
+    if apath.exists():
+        try:
+            jobs = json.loads(apath.read_text(encoding="utf-8")).get("jobs")
+        except (OSError, ValueError, AttributeError):
+            jobs = None
+        named = [j.get("takes_set_sha256") for j in jobs or [] if isinstance(j, dict) and j.get("job_id") == job_id]
+        if named != [digest]:
+            raise Stop(f"{cmd}: {narration_bundle.APPROVAL_REL} names {job_id} with takes {named or None}, not "
+                       f"the current takes {digest}", ask.replace(f"a line in {OWNER_RECORD}",
+                                                                  f"{narration_bundle.APPROVAL_REL} and a line in "
+                                                                  f"{OWNER_RECORD}"))
+    return {"job": job, "digest": digest, "score": st["score"], "quality_path": qpath}
+
+
 def _score_job(rec, job) -> dict:
     """Score the current takes of a film narration job (or group), write quality/<job_id>.json and
     record quality/scored. Returns the result (with the redo history applied)."""
