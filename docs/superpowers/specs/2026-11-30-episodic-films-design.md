@@ -813,3 +813,9 @@ Answered on 30 Nov 2026: the Claude review counts (answer 4). The add-film step,
 - **Overlay styling within `DESIGN.md` tokens:** positions, timings (a 4 s title overlay) and the fullscreen-container approach on desktop. An optional client-built `<track kind="chapters">` only if it needs no new asset or Content-Security-Policy change.
 - **Modal and Colab routing of the film-wide jobs and fix rounds** within the caps, as `orchestrate` already routes jobs (`filmestimate.split`, `filmestimate.py:117-128`).
 - **Test design** for every lane, including PostgreSQL integration tests with a fixture film. Fixtures never become release media (`SKILL.md:236`).
+
+## Owner answers, second round (30 Nov 2026)
+
+- **Long titles:** "Raise their caps". `production/audiovisual/title-caps.json` sets সমাপ্তি to 65 CU and মেঘ ও রৌদ্র to 85 CU. Shot density is unchanged.
+- **Place across revisions:** "Start again". Publishing a new revision (add-film or replace) keeps today's behaviour: readers and listeners restart. No place carry-over is built.
+- **Episode names:** "Number + phrase". The format is "Episode N · <short phrase from that part of the text>". Root proposes the names at title approval and the owner approves them.

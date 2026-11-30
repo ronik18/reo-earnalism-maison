@@ -94,6 +94,10 @@ Last updated: 28 Nov 2026.
     - "Switch now": paid film runs under the 29 Nov films plan pause, and anything that fits is reused. বিচারক gets a new episodic film on its ElevenLabs narration later.
     - "Yes, within reserve": one film-estimate approval per title also authorises automatic remakes inside its 25% reserve. The finished film still comes to the owner.
     - "Yes, count it": a Claude review of each image against the story text counts in the shot score.
+  - **Owner answers on the revised episodic films design (30 Nov 2026):**
+    - "Raise their caps": the title CU caps are now সমাপ্তি 65 and মেঘ ও রৌদ্র 85 (`production/audiovisual/title-caps.json`). Every other title keeps its cap.
+    - "Start again": a new published revision starts readers and listeners from the beginning. Places do not carry over, as today.
+    - "Number + phrase": episodes are named "Episode N · <phrase from the text>". The names are proposed by root and approved by the owner with each title.
   - **Plan status:** ElevenLabs Creator plan, 363,000 credits a month, 41,401 used on 30 Nov, resets about 23 Dec. বিচারক used 14,956 credits for 21 minutes.
 - [ ] **Import further approved titles as unpublished drafts** (nothing visible to readers) for their narration jobs: say so per title after you approve it on the Monday page.
 - [x] **Founding member trigger for US/UK accounts** (27 Nov 2026): **10** paying Indian Pass members starts the US/UK accounts design (Phase 9, T15). **Withdrawn 28 Nov 2026** (see next item).
