@@ -1,0 +1,1752 @@
+{
+ "schema": "earnalism.publication-browser-acceptance.v1",
+ "recorded_on": "2026-11-30",
+ "scope": "Play story (Film | Audio only) browser acceptance, plan Task 11, on a local replica database seeded by e2e/local/seed_play_story.py",
+ "status": "pass",
+ "code": "b6a43b885ed8046be03b508191d6fdf1da53a50f",
+ "method": {
+  "runner": "node e2e/local/play-story.spec.mjs (Playwright Chromium, headless, deviceScaleFactor 2; screenshots saved as 256-colour palette PNGs)",
+  "servers": {
+   "main": "http://127.0.0.1:8791 (MAISON_ENV=local, MAISON_AUDIO, MAISON_VIDEO=true, MAISON_VIDEO_PROVIDER=r2, MAISON_FREE_ACCESS=false; local private storage)",
+   "deferred_region": "http://127.0.0.1:8792 (same database; e2e/local/br_settings.py sets the trusted request.territory to BR)"
+  },
+  "fixtures": {
+   "bicharak": {
+    "edition_id": "8e486c17-1e93-4bf3-ba32-9d3593bc19ed",
+    "title": "বিচারক",
+    "modes": "Audio only, public sample",
+    "audio": "owner-cleared narration bundle and sample from production/audiovisual/bicharak/maison (sha256 af296d06…, 979938aa…)"
+   },
+   "film": {
+    "edition_id": "57e00602-493f-4639-8657-04881f6fbfca",
+    "title": "The Lamp at the Ferry",
+    "modes": "Both",
+    "film": "synthetic ffmpeg testsrc film with WebVTT captions on the live fixture revision",
+    "audio": "48 and 96 kbps synthetic renditions"
+   },
+   "pass": {
+    "edition_id": "f7ae71af-6aed-4443-b620-bc4db4784a73",
+    "title": "The Lantern Keeper",
+    "modes": "Audio only, audio: paid"
+   }
+  },
+  "media_playback": "Playback starts after a trusted click in the page (sticky activation) with HTMLMediaElement.play(); the native controls are not addressable.",
+  "network": "every request outside 127.0.0.1 is aborted and recorded"
+ },
+ "viewports": {
+  "desktop": "1440x900",
+  "phone": "390x844 isMobile hasTouch"
+ },
+ "checks": {
+  "1": {
+   "title": "Title page: Read (.button) then ▶ Play story (.button.secondary), no overflow",
+   "viewports": {
+    "desktop": {
+     "status": "pass",
+     "seconds": 2,
+     "details": {
+      "bicharak": {
+       "actions": {
+        "story": [
+         {
+          "text": "Open this edition",
+          "name": "Open this edition",
+          "className": "button",
+          "href": "/en/read/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/e8c61feb-4928-441b-9a22-7de3d8d1caea/",
+          "glyph_hidden": null,
+          "background": "rgb(74, 28, 39)",
+          "border": "rgb(74, 28, 39)"
+         },
+         {
+          "text": "▶ Play story",
+          "name": "Play story",
+          "className": "button secondary",
+          "href": "/en/play/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/",
+          "glyph_hidden": "▶",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(74, 28, 39)"
+         }
+        ],
+        "other": [
+         "Save"
+        ]
+       },
+       "overflow": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+       }
+      },
+      "film": {
+       "actions": {
+        "story": [
+         {
+          "text": "Open this edition",
+          "name": "Open this edition",
+          "className": "button",
+          "href": "/en/read/57e00602-493f-4639-8657-04881f6fbfca/e454601f-b513-43e3-a549-0e0625319ae8/",
+          "glyph_hidden": null,
+          "background": "rgb(74, 28, 39)",
+          "border": "rgb(74, 28, 39)"
+         },
+         {
+          "text": "▶ Play story",
+          "name": "Play story",
+          "className": "button secondary",
+          "href": "/en/play/57e00602-493f-4639-8657-04881f6fbfca/",
+          "glyph_hidden": "▶",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(74, 28, 39)"
+         }
+        ],
+        "other": [
+         "Save"
+        ]
+       },
+       "overflow": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+       }
+      }
+     }
+    },
+    "phone": {
+     "status": "pass",
+     "seconds": 1,
+     "details": {
+      "bicharak": {
+       "actions": {
+        "story": [
+         {
+          "text": "Open this edition",
+          "name": "Open this edition",
+          "className": "button",
+          "href": "/en/read/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/e8c61feb-4928-441b-9a22-7de3d8d1caea/",
+          "glyph_hidden": null,
+          "background": "rgb(74, 28, 39)",
+          "border": "rgb(74, 28, 39)"
+         },
+         {
+          "text": "▶ Play story",
+          "name": "Play story",
+          "className": "button secondary",
+          "href": "/en/play/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/",
+          "glyph_hidden": "▶",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(74, 28, 39)"
+         }
+        ],
+        "other": [
+         "Save"
+        ]
+       },
+       "overflow": {
+        "scrollWidth": 390,
+        "innerWidth": 390
+       }
+      },
+      "film": {
+       "actions": {
+        "story": [
+         {
+          "text": "Open this edition",
+          "name": "Open this edition",
+          "className": "button",
+          "href": "/en/read/57e00602-493f-4639-8657-04881f6fbfca/e454601f-b513-43e3-a549-0e0625319ae8/",
+          "glyph_hidden": null,
+          "background": "rgb(74, 28, 39)",
+          "border": "rgb(74, 28, 39)"
+         },
+         {
+          "text": "▶ Play story",
+          "name": "Play story",
+          "className": "button secondary",
+          "href": "/en/play/57e00602-493f-4639-8657-04881f6fbfca/",
+          "glyph_hidden": "▶",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(74, 28, 39)"
+         }
+        ],
+        "other": [
+         "Save"
+        ]
+       },
+       "overflow": {
+        "scrollWidth": 390,
+        "innerWidth": 390
+       }
+      }
+     }
+    }
+   }
+  },
+  "2": {
+   "title": "Signed out (Q4): sample, sign-in return_to, Audio only after sign-in; no-sample title goes to sign-in",
+   "viewports": {
+    "desktop": {
+     "status": "pass",
+     "seconds": 7,
+     "details": {
+      "sample_url": "/en/play/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/preview/",
+      "sample_played": {
+       "from": 0.230564,
+       "to": 3.53388,
+       "paused": false
+      },
+      "sign_in_href": "/en/sign-in/?return_to=%2Fen%2Fplay%2F8e486c17-1e93-4bf3-ba32-9d3593bc19ed%2F%3Funit_id%3De8c61feb-4928-441b-9a22-7de3d8d1caea%26mode%3Daudio",
+      "return_to": "/en/play/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/?unit_id=e8c61feb-4928-441b-9a22-7de3d8d1caea&mode=audio",
+      "after_sign_in": "/en/play/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/?unit_id=e8c61feb-4928-441b-9a22-7de3d8d1caea&mode=audio",
+      "after_sign_in_mode": {
+       "initial_mode": "audio",
+       "pressed": [
+        "Audio only"
+       ]
+      },
+      "no_sample_href": "/en/sign-in/?return_to=%2Fen%2Fplay%2F57e00602-493f-4639-8657-04881f6fbfca%2F",
+      "direct_play_signed_out": "/en/sign-in/?return_to=%2Fen%2Fplay%2F57e00602-493f-4639-8657-04881f6fbfca%2F"
+     }
+    },
+    "phone": {
+     "status": "pass",
+     "seconds": 7,
+     "details": {
+      "sample_url": "/en/play/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/preview/",
+      "sample_played": {
+       "from": 0.272162,
+       "to": 3.579266,
+       "paused": false
+      },
+      "sign_in_href": "/en/sign-in/?return_to=%2Fen%2Fplay%2F8e486c17-1e93-4bf3-ba32-9d3593bc19ed%2F%3Funit_id%3De8c61feb-4928-441b-9a22-7de3d8d1caea%26mode%3Daudio",
+      "return_to": "/en/play/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/?unit_id=e8c61feb-4928-441b-9a22-7de3d8d1caea&mode=audio",
+      "after_sign_in": "/en/play/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/?unit_id=e8c61feb-4928-441b-9a22-7de3d8d1caea&mode=audio",
+      "after_sign_in_mode": {
+       "initial_mode": "audio",
+       "pressed": [
+        "Audio only"
+       ]
+      },
+      "no_sample_href": "/en/sign-in/?return_to=%2Fen%2Fplay%2F57e00602-493f-4639-8657-04881f6fbfca%2F",
+      "direct_play_signed_out": "/en/sign-in/?return_to=%2Fen%2Fplay%2F57e00602-493f-4639-8657-04881f6fbfca%2F"
+     }
+    }
+   }
+  },
+  "3": {
+   "title": "Audio-only title: Audio only, Film disabled with reason, 3 s playback, seek, Media Session, Read at the timing paragraph",
+   "viewports": {
+    "desktop": {
+     "status": "pass",
+     "seconds": 6,
+     "details": {
+      "initial_mode": "audio",
+      "film": {
+       "aria_disabled": "true",
+       "description": "No film for this story yet",
+       "pressed": "false"
+      },
+      "audio_pressed": "true",
+      "playback": {
+       "from": 0.222863,
+       "to": 3.526732
+      },
+      "seek": {
+       "target_s": 451,
+       "playing_at": 451.51469
+      },
+      "media_session": {
+       "title": "বিচারক",
+       "artist": "রবীন্দ্রনাথ ঠাকুর",
+       "album": "বিচারক",
+       "artwork": 1
+      },
+      "read": {
+       "path": "/en/read/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/e8c61feb-4928-441b-9a22-7de3d8d1caea/",
+       "anchor": "6ce2fdf2-9fa5-4726-a367-ac5a4c7d778b",
+       "expected_anchor": "6ce2fdf2-9fa5-4726-a367-ac5a4c7d778b",
+       "expected_paragraph_ordinal": 14,
+       "anchor_in_view": 68
+      }
+     }
+    },
+    "phone": {
+     "status": "pass",
+     "seconds": 6,
+     "details": {
+      "initial_mode": "audio",
+      "film": {
+       "aria_disabled": "true",
+       "description": "No film for this story yet",
+       "pressed": "false"
+      },
+      "audio_pressed": "true",
+      "playback": {
+       "from": 0.230563,
+       "to": 3.5161
+      },
+      "seek": {
+       "target_s": 451,
+       "playing_at": 451.596919
+      },
+      "media_session": {
+       "title": "বিচারক",
+       "artist": "রবীন্দ্রনাথ ঠাকুর",
+       "album": "বিচারক",
+       "artwork": 1
+      },
+      "read": {
+       "path": "/en/read/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/e8c61feb-4928-441b-9a22-7de3d8d1caea/",
+       "anchor": "6ce2fdf2-9fa5-4726-a367-ac5a4c7d778b",
+       "expected_anchor": "6ce2fdf2-9fa5-4726-a367-ac5a4c7d778b",
+       "expected_paragraph_ordinal": 14,
+       "anchor_in_view": 68
+      }
+     }
+    }
+   }
+  },
+  "4": {
+   "title": "Both: Film with default captions showing cues, Audio only keeps the place and plays, remembered, Film at the mapped place",
+   "viewports": {
+    "desktop": {
+     "status": "pass",
+     "seconds": 14,
+     "details": {
+      "initial": {
+       "initial_mode": "film",
+       "pressed": [
+        "Film"
+       ]
+      },
+      "captions": {
+       "default": true,
+       "kind": "subtitles",
+       "mode": "showing",
+       "cue": "The lamp at the ferry"
+      },
+      "to_audio": {
+       "film_at_s": 7.937322,
+       "announced": "Now playing audio only from 00:06.",
+       "announced_ms": 6000,
+       "audio_at_s": 6.005005,
+       "continues": {
+        "from": 6.005858,
+        "to": 7.461606,
+        "paused": false,
+        "advanced": true
+       },
+       "focus": {
+        "text": "Audio only",
+        "pressed": "true"
+       },
+       "switch_position": {
+        "page": "/en/play/57e00602-493f-4639-8657-04881f6fbfca/",
+        "status": 200,
+        "outcome": "mapped",
+        "to_location": {
+         "format": "audio",
+         "unit_id": "e454601f-b513-43e3-a549-0e0625319ae8",
+         "position_ms": 6000
+        },
+        "map_id": "74b8ef57-e01d-49e7-97b8-fca2e50de954",
+        "precision": "sentence",
+        "reason_code": null
+       }
+      },
+      "reload_1": {
+       "initial_mode": "audio",
+       "remembered": "audio",
+       "pressed": [
+        "Audio only"
+       ]
+      },
+      "to_film": {
+       "audio_at_s": 15.838677,
+       "announced": "Now playing film from 00:14.",
+       "announced_ms": 14000,
+       "film_at_s": 14.00654,
+       "autoplay": {
+        "from": 14.007662,
+        "to": 15.441945,
+        "paused": false,
+        "advanced": true
+       },
+       "focus": {
+        "text": "Film",
+        "pressed": "true"
+       }
+      },
+      "reload_2": {
+       "initial_mode": "film",
+       "pressed": [
+        "Film"
+       ]
+      }
+     }
+    },
+    "phone": {
+     "status": "pass",
+     "seconds": 13,
+     "details": {
+      "initial": {
+       "initial_mode": "film",
+       "pressed": [
+        "Film"
+       ]
+      },
+      "captions": {
+       "default": true,
+       "kind": "subtitles",
+       "mode": "showing",
+       "cue": "The lamp at the ferry"
+      },
+      "to_audio": {
+       "film_at_s": 7.13438,
+       "announced": "Now playing audio only from 00:06.",
+       "announced_ms": 6000,
+       "audio_at_s": 6,
+       "continues": {
+        "from": 6,
+        "to": 7.44076,
+        "paused": false,
+        "advanced": true
+       },
+       "focus": {
+        "text": "Audio only",
+        "pressed": "true"
+       },
+       "switch_position": {
+        "page": "/en/play/57e00602-493f-4639-8657-04881f6fbfca/",
+        "status": 200,
+        "outcome": "mapped",
+        "to_location": {
+         "format": "audio",
+         "unit_id": "e454601f-b513-43e3-a549-0e0625319ae8",
+         "position_ms": 6000
+        },
+        "map_id": "74b8ef57-e01d-49e7-97b8-fca2e50de954",
+        "precision": "sentence",
+        "reason_code": null
+       }
+      },
+      "reload_1": {
+       "initial_mode": "audio",
+       "remembered": "audio",
+       "pressed": [
+        "Audio only"
+       ]
+      },
+      "to_film": {
+       "audio_at_s": 15.840446,
+       "announced": "Now playing film from 00:14.",
+       "announced_ms": 14000,
+       "film_at_s": 14,
+       "autoplay": {
+        "from": 14,
+        "to": 15.418872,
+        "paused": false,
+        "advanced": true
+       },
+       "focus": {
+        "text": "Film",
+        "pressed": "true"
+       }
+      },
+      "reload_2": {
+       "initial_mode": "film",
+       "pressed": [
+        "Film"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "5": {
+   "title": "Explicit mode and low data: ?mode=film, Settings switch at 48 kbps, Save-Data, reader switch with Save-Data",
+   "viewports": {
+    "desktop": {
+     "status": "pass",
+     "seconds": 11,
+     "details": {
+      "a_explicit": {
+       "initial_mode": "film",
+       "explicit": true,
+       "remembered": "audio",
+       "pressed": [
+        "Film"
+       ]
+      },
+      "a_reload": {
+       "initial_mode": "audio",
+       "pressed": [
+        "Audio only"
+       ]
+      },
+      "b_low_data": {
+       "initial_mode": "audio",
+       "low_data": true,
+       "pressed": [
+        "Audio only"
+       ],
+       "bootstrap_kbps": 48,
+       "bootstrap_asset": "35fb8202-6eb5-44ba-98f5-4bae1a1d72cd",
+       "grants": [
+        {
+         "asset_id": "35fb8202-6eb5-44ba-98f5-4bae1a1d72cd",
+         "quality_kbps": 48,
+         "video": false
+        }
+       ]
+      },
+      "b_off": {
+       "initial_mode": "film",
+       "pressed": [
+        "Film"
+       ]
+      },
+      "c_save_data": {
+       "save_data": true,
+       "server_initial": "film",
+       "pressed": [
+        "Audio only"
+       ],
+       "grants": [
+        "audio"
+       ],
+       "film_bytes": 4
+      },
+      "d_reader": {
+       "link_visible": true,
+       "target": {
+        "anchor": "7b080912-c81b-4954-af9e-d7117674b281",
+        "index": 3,
+        "count": 6
+       },
+       "landed": "/en/play/57e00602-493f-4639-8657-04881f6fbfca/?unit_id=e454601f-b513-43e3-a549-0e0625319ae8&position_ms=14000&mode=audio",
+       "mode": "audio",
+       "position_ms": 14000,
+       "pressed": [
+        "Audio only"
+       ],
+       "switch_position": {
+        "page": "/en/read/57e00602-493f-4639-8657-04881f6fbfca/e454601f-b513-43e3-a549-0e0625319ae8/",
+        "status": 200,
+        "outcome": "mapped",
+        "to_location": {
+         "format": "audio",
+         "unit_id": "e454601f-b513-43e3-a549-0e0625319ae8",
+         "position_ms": 14000
+        },
+        "map_id": "74b8ef57-e01d-49e7-97b8-fca2e50de954",
+        "precision": "sentence",
+        "reason_code": null
+       },
+       "grants": [
+        "audio"
+       ],
+       "expected_position_ms": 14000
+      }
+     }
+    },
+    "phone": {
+     "status": "pass",
+     "seconds": 10,
+     "details": {
+      "a_explicit": {
+       "initial_mode": "film",
+       "explicit": true,
+       "remembered": "audio",
+       "pressed": [
+        "Film"
+       ]
+      },
+      "a_reload": {
+       "initial_mode": "audio",
+       "pressed": [
+        "Audio only"
+       ]
+      },
+      "b_low_data": {
+       "initial_mode": "audio",
+       "low_data": true,
+       "pressed": [
+        "Audio only"
+       ],
+       "bootstrap_kbps": 48,
+       "bootstrap_asset": "35fb8202-6eb5-44ba-98f5-4bae1a1d72cd",
+       "grants": [
+        {
+         "asset_id": "35fb8202-6eb5-44ba-98f5-4bae1a1d72cd",
+         "quality_kbps": 48,
+         "video": false
+        }
+       ]
+      },
+      "b_off": {
+       "initial_mode": "film",
+       "pressed": [
+        "Film"
+       ]
+      },
+      "c_save_data": {
+       "save_data": true,
+       "server_initial": "film",
+       "pressed": [
+        "Audio only"
+       ],
+       "grants": [
+        "audio"
+       ],
+       "film_bytes": 3
+      },
+      "d_reader": {
+       "link_visible": true,
+       "target": {
+        "anchor": "7b080912-c81b-4954-af9e-d7117674b281",
+        "index": 3,
+        "count": 6
+       },
+       "landed": "/en/play/57e00602-493f-4639-8657-04881f6fbfca/?unit_id=e454601f-b513-43e3-a549-0e0625319ae8&position_ms=14000&mode=audio",
+       "mode": "audio",
+       "position_ms": 14000,
+       "pressed": [
+        "Audio only"
+       ],
+       "switch_position": {
+        "page": "/en/read/57e00602-493f-4639-8657-04881f6fbfca/e454601f-b513-43e3-a549-0e0625319ae8/",
+        "status": 200,
+        "outcome": "mapped",
+        "to_location": {
+         "format": "audio",
+         "unit_id": "e454601f-b513-43e3-a549-0e0625319ae8",
+         "position_ms": 14000
+        },
+        "map_id": "74b8ef57-e01d-49e7-97b8-fca2e50de954",
+        "precision": "sentence",
+        "reason_code": null
+       },
+       "grants": [
+        "audio"
+       ],
+       "expected_position_ms": 14000
+      }
+     }
+    }
+   }
+  },
+  "6": {
+   "title": "Screen off (desktop Chromium): film -> audio at the mapped place, announced, stays Audio only, choice unchanged",
+   "viewports": {
+    "desktop": {
+     "status": "pass",
+     "seconds": 2,
+     "details": {
+      "before": {
+       "pressed": [
+        "Film"
+       ],
+       "play_mode": "film"
+      },
+      "hidden": {
+       "film_at_s": 14.0047,
+       "audio_started_at_s": 14,
+       "plays": {
+        "from": 14,
+        "to": 15.451083,
+        "paused": false,
+        "advanced": true
+       },
+       "pressed": [
+        "Audio only"
+       ],
+       "switch_position": {
+        "page": "/en/play/57e00602-493f-4639-8657-04881f6fbfca/",
+        "status": 200,
+        "outcome": "mapped",
+        "to_location": {
+         "format": "audio",
+         "unit_id": "e454601f-b513-43e3-a549-0e0625319ae8",
+         "position_ms": 14000
+        },
+        "map_id": "74b8ef57-e01d-49e7-97b8-fca2e50de954",
+        "precision": "sentence",
+        "reason_code": null
+       },
+       "video_paused": "unmounted"
+      },
+      "visible": {
+       "announced": "Now playing audio only from 00:15.",
+       "pressed": [
+        "Audio only"
+       ],
+       "play_mode": "film"
+      },
+      "not_certified": "Real iOS Safari and Android Chrome lock-screen behaviour (hidden-page play() of the primed <audio>, suspension, Media Session lock-screen controls) is not certified by this run: desktop Chromium keeps sticky user activation and never suspends the page."
+     }
+    }
+   }
+  },
+  "7": {
+   "title": "Mini player persists in Audio mode across an in-app link; docked bar; Close player; Film does a full navigation",
+   "viewports": {
+    "desktop": {
+     "status": "pass",
+     "seconds": 5,
+     "details": {
+      "play_page": {
+       "close_player": 0,
+       "in_persistent": true
+      },
+      "after_link": {
+       "marker": "kept",
+       "connected": true,
+       "audio": {
+        "from": 452.38726,
+        "to": 454.390397,
+        "paused": false,
+        "advanced": true
+       }
+      },
+      "docked": {
+       "switch_visible": false,
+       "heading_visible": false,
+       "close": true,
+       "height": 241,
+       "buttons": [
+        "Film (hidden)",
+        "Audio only (hidden)",
+        "Open full player",
+        "Close player",
+        "",
+        "",
+        "Mark finished (hidden)",
+        "Switch to Read (hidden)",
+        "Close",
+        "Switch to Read",
+        "Cancel",
+        "বিচারক (hidden)"
+       ],
+       "arrived_as": "compact bar"
+      },
+      "expanded": {
+       "switch_visible": false,
+       "heading_visible": false,
+       "close": true
+      },
+      "bar": {
+       "title": {
+        "text": "বিচারক",
+        "left": 35,
+        "right": 1235,
+        "width": 1200,
+        "scroll": 1200,
+        "client": 1200,
+        "overflow": "hidden",
+        "white_space": "nowrap",
+        "text_overflow": "ellipsis",
+        "lang": "bn"
+       },
+       "part": {
+        "text": "বিচারক",
+        "left": 35,
+        "right": 1235,
+        "width": 1200,
+        "scroll": 1200,
+        "client": 1200,
+        "overflow": "hidden",
+        "white_space": "nowrap",
+        "text_overflow": "ellipsis",
+        "lang": "bn"
+       },
+       "hidden": [
+        {
+         "el": "H1",
+         "visible": false
+        },
+        {
+         "el": "play-mode",
+         "visible": false
+        },
+        {
+         "el": "player-options",
+         "visible": false
+        },
+        {
+         "el": "unit-list parts-list",
+         "visible": false
+        }
+       ],
+       "docked": true,
+       "height": 241,
+       "focus": {
+        "text": "Open full player",
+        "in_island": true
+       },
+       "page_overflow": 0
+      },
+      "closed": true,
+      "film_closes_other": {
+       "other_players": [],
+       "playing_audio": false
+      },
+      "film_link": {
+       "marker": null,
+       "playing": 0,
+       "player": false
+      }
+     }
+    },
+    "phone": {
+     "status": "pass",
+     "seconds": 5,
+     "details": {
+      "play_page": {
+       "close_player": 0,
+       "in_persistent": true
+      },
+      "after_link": {
+       "marker": "kept",
+       "connected": true,
+       "audio": {
+        "from": 452.45591,
+        "to": 454.459906,
+        "paused": false,
+        "advanced": true
+       }
+      },
+      "docked": {
+       "switch_visible": false,
+       "heading_visible": false,
+       "close": true,
+       "height": 268,
+       "buttons": [
+        "Film (hidden)",
+        "Audio only (hidden)",
+        "Open full player",
+        "Close player",
+        "",
+        "",
+        "Mark finished (hidden)",
+        "Switch to Read (hidden)",
+        "Close",
+        "Switch to Read",
+        "Cancel",
+        "বিচারক (hidden)"
+       ],
+       "arrived_as": "compact bar"
+      },
+      "expanded": {
+       "switch_visible": false,
+       "heading_visible": false,
+       "close": true
+      },
+      "bar": {
+       "title": {
+        "text": "বিচারক",
+        "left": 31,
+        "right": 229,
+        "width": 198,
+        "scroll": 198,
+        "client": 198,
+        "overflow": "hidden",
+        "white_space": "nowrap",
+        "text_overflow": "ellipsis",
+        "lang": "bn"
+       },
+       "part": {
+        "text": "বিচারক",
+        "left": 31,
+        "right": 229,
+        "width": 198,
+        "scroll": 198,
+        "client": 198,
+        "overflow": "hidden",
+        "white_space": "nowrap",
+        "text_overflow": "ellipsis",
+        "lang": "bn"
+       },
+       "hidden": [
+        {
+         "el": "H1",
+         "visible": false
+        },
+        {
+         "el": "play-mode",
+         "visible": false
+        },
+        {
+         "el": "player-options",
+         "visible": false
+        },
+        {
+         "el": "unit-list parts-list",
+         "visible": false
+        }
+       ],
+       "docked": true,
+       "height": 268,
+       "focus": {
+        "text": "Open full player",
+        "in_island": true
+       },
+       "page_overflow": 0
+      },
+      "closed": true,
+      "film_closes_other": {
+       "other_players": [],
+       "playing_audio": false
+      },
+      "film_link": {
+       "marker": null,
+       "playing": 0,
+       "player": false
+      }
+     }
+    }
+   }
+  },
+  "8": {
+   "title": "Redirects: /listen/ and /watch/ keep query and hash; signed-out /watch/ -> sign-in -> /play/?mode=film",
+   "viewports": {
+    "desktop": {
+     "status": "pass",
+     "seconds": 1,
+     "details": {
+      "listen": {
+       "path": "/en/play/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/",
+       "query": {
+        "unit_id": "e8c61feb-4928-441b-9a22-7de3d8d1caea",
+        "return_to": "/en/vault/",
+        "mode": "audio"
+       },
+       "hash": "#part-2"
+      },
+      "watch": {
+       "path": "/en/play/57e00602-493f-4639-8657-04881f6fbfca/",
+       "query": {
+        "mode": "film"
+       },
+       "hash": "#x"
+      },
+      "signed_out": {
+       "landed": "/en/sign-in/",
+       "return_to": "/en/play/57e00602-493f-4639-8657-04881f6fbfca/?mode=film",
+       "after": "/en/play/57e00602-493f-4639-8657-04881f6fbfca/?mode=film"
+      }
+     }
+    },
+    "phone": {
+     "status": "pass",
+     "seconds": 1,
+     "details": {
+      "listen": {
+       "path": "/en/play/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/",
+       "query": {
+        "unit_id": "e8c61feb-4928-441b-9a22-7de3d8d1caea",
+        "return_to": "/en/vault/",
+        "mode": "audio"
+       },
+       "hash": "#part-2"
+      },
+      "watch": {
+       "path": "/en/play/57e00602-493f-4639-8657-04881f6fbfca/",
+       "query": {
+        "mode": "film"
+       },
+       "hash": "#x"
+      },
+      "signed_out": {
+       "landed": "/en/sign-in/",
+       "return_to": "/en/play/57e00602-493f-4639-8657-04881f6fbfca/?mode=film",
+       "after": "/en/play/57e00602-493f-4639-8657-04881f6fbfca/?mode=film"
+      }
+     }
+    }
+   }
+  },
+  "9": {
+   "title": "No Pass: Pass panel inside #story-island, See the Pass with return_to, paid Pass page line",
+   "viewports": {
+    "desktop": {
+     "status": "pass",
+     "seconds": 3,
+     "details": {
+      "title_play": "/en/play/f7ae71af-6aed-4443-b620-bc4db4784a73/",
+      "panel": {
+       "inside_island": true,
+       "text": "Play story (audio) is part of the Pass.",
+       "see": [
+        {
+         "text": "See the Pass",
+         "className": "button",
+         "href": "/en/pass/?return_to=%2Fen%2Fplay%2Ff7ae71af-6aed-4443-b620-bc4db4784a73%2F"
+        },
+        {
+         "text": "Read",
+         "className": "button secondary",
+         "href": "/en/read/f7ae71af-6aed-4443-b620-bc4db4784a73/"
+        }
+       ],
+       "player": false
+      },
+      "axe_panel": [],
+      "pass_first_visit": "residence form (market_state declare)",
+      "pass_page": true,
+      "pass_page_lead": "Choose from the available ways to read, listen and learn. Every offer shows its own terms."
+     }
+    },
+    "phone": {
+     "status": "pass",
+     "seconds": 2,
+     "details": {
+      "title_play": "/en/play/f7ae71af-6aed-4443-b620-bc4db4784a73/",
+      "panel": {
+       "inside_island": true,
+       "text": "Play story (audio) is part of the Pass.",
+       "see": [
+        {
+         "text": "See the Pass",
+         "className": "button",
+         "href": "/en/pass/?return_to=%2Fen%2Fplay%2Ff7ae71af-6aed-4443-b620-bc4db4784a73%2F"
+        },
+        {
+         "text": "Read",
+         "className": "button secondary",
+         "href": "/en/read/f7ae71af-6aed-4443-b620-bc4db4784a73/"
+        }
+       ],
+       "player": false
+      },
+      "axe_panel": [],
+      "pass_first_visit": "residence form (market_state declare)",
+      "pass_page": true,
+      "pass_page_lead": "Choose from the available ways to read, listen and learn. Every offer shows its own terms."
+     }
+    }
+   }
+  },
+  "10": {
+   "title": "Deferred region BR (trusted territory on the local server): title and /play/ show the unavailable page",
+   "viewports": {
+    "desktop": {
+     "status": "pass",
+     "seconds": 1,
+     "details": {
+      "title": {
+       "status": 404,
+       "heading": "Content unavailable",
+       "player": false,
+       "signed_in": "true"
+      },
+      "play": {
+       "status": 404,
+       "heading": "Content unavailable",
+       "player": false,
+       "signed_in": "true"
+      },
+      "play_both": {
+       "status": 404,
+       "heading": "Content unavailable",
+       "player": false,
+       "signed_in": "true"
+      },
+      "control_in": 200
+     }
+    },
+    "phone": {
+     "status": "pass",
+     "seconds": 1,
+     "details": {
+      "title": {
+       "status": 404,
+       "heading": "Content unavailable",
+       "player": false,
+       "signed_in": "true"
+      },
+      "play": {
+       "status": 404,
+       "heading": "Content unavailable",
+       "player": false,
+       "signed_in": "true"
+      },
+      "play_both": {
+       "status": 404,
+       "heading": "Content unavailable",
+       "player": false,
+       "signed_in": "true"
+      },
+      "control_in": 200
+     }
+    }
+   }
+  },
+  "11": {
+   "title": "Keyboard only (desktop), switch contrast and styling in both places, axe on six pages",
+   "viewports": {
+    "desktop": {
+     "status": "pass",
+     "seconds": 4,
+     "details": {
+      "axe": {
+       "play_film": [],
+       "play_audio": [],
+       "title_film": [],
+       "title_bicharak": [],
+       "settings": [],
+       "pass_panel": [],
+       "sample": []
+      },
+      "tabs_to_play_story": 13,
+      "tabs_to_switch": 5,
+      "switch_order": [
+       "Film",
+       "Audio only"
+      ],
+      "film_mode_style": {
+       "surface": "room maison theme-light room-focused",
+       "surface_rgb": {
+        "r": 26,
+        "g": 14,
+        "b": 18,
+        "a": 1
+       },
+       "in_persistent": false,
+       "in_main": true,
+       "buttons": {
+        "Film": {
+         "pressed": "true",
+         "min_height": "48px",
+         "height": 48,
+         "width": 82,
+         "radius": "999px",
+         "border": "rgb(230, 201, 135)",
+         "color": "rgb(230, 201, 135)",
+         "background": "rgb(53, 40, 49)",
+         "opacity": "1",
+         "border_contrast": 11.72,
+         "text_contrast": 11.72
+        },
+        "Audio only": {
+         "pressed": "false",
+         "min_height": "48px",
+         "height": 48,
+         "width": 132,
+         "radius": "999px",
+         "border": "rgb(74, 48, 56)",
+         "color": "rgb(246, 238, 223)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "border_contrast": 1.59,
+         "text_contrast": 16.33
+        }
+       },
+       "focus": {
+        "button": "Audio only",
+        "outline": "rgb(230, 201, 135)",
+        "outline_style": "solid",
+        "outline_width": "3px",
+        "outline_contrast": 11.72
+       },
+       "pressed": "Film"
+      },
+      "after_enter": {
+       "focus": "Audio only",
+       "pressed": "true",
+       "focus_visible": true
+      },
+      "audio_mode_style": {
+       "surface": "persistent-media",
+       "surface_rgb": {
+        "r": 42,
+        "g": 24,
+        "b": 32,
+        "a": 1
+       },
+       "in_persistent": true,
+       "in_main": false,
+       "buttons": {
+        "Film": {
+         "pressed": "false",
+         "min_height": "48px",
+         "height": 48,
+         "width": 80,
+         "radius": "999px",
+         "border": "rgb(74, 48, 56)",
+         "color": "rgb(246, 238, 223)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "border_contrast": 1.42,
+         "text_contrast": 14.57
+        },
+        "Audio only": {
+         "pressed": "true",
+         "min_height": "48px",
+         "height": 48,
+         "width": 128,
+         "radius": "999px",
+         "border": "rgb(230, 201, 135)",
+         "color": "rgb(230, 201, 135)",
+         "background": "rgb(53, 40, 49)",
+         "opacity": "1",
+         "border_contrast": 10.46,
+         "text_contrast": 10.46
+        }
+       },
+       "focus": {
+        "button": "Audio only",
+        "outline": "rgb(230, 201, 135)",
+        "outline_style": "solid",
+        "outline_width": "3px",
+        "outline_contrast": 10.46
+       },
+       "pressed": "Audio only"
+      }
+     }
+    },
+    "phone": {
+     "status": "pass",
+     "seconds": 4,
+     "details": {
+      "axe": {
+       "play_film": [],
+       "play_audio": [],
+       "title_film": [],
+       "title_bicharak": [],
+       "settings": [],
+       "pass_panel": [],
+       "sample": []
+      }
+     }
+    }
+   }
+  },
+  "12": {
+   "title": "Phone: switch and controls fit at 390 px, tap targets >= 44 px, Bengali title not clipped",
+   "viewports": {
+    "desktop": {
+     "status": "pass",
+     "seconds": 2,
+     "details": {
+      "film": {
+       "scrollWidth": 1440,
+       "controls": [
+        {
+         "el": "button",
+         "text": "Film",
+         "left": 262,
+         "right": 344,
+         "width": 82,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "button",
+         "text": "Audio only",
+         "left": 356,
+         "right": 488,
+         "width": 132,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "video.stream-frame",
+         "text": "",
+         "left": 262,
+         "right": 1178,
+         "width": 916,
+         "height": 515,
+         "media": true
+        },
+        {
+         "el": "button",
+         "text": "Retry",
+         "left": 262,
+         "right": 341,
+         "width": 79,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "a.button",
+         "text": "Read",
+         "left": 262,
+         "right": 350,
+         "width": 88,
+         "height": 48,
+         "media": false
+        }
+       ],
+       "outside": [],
+       "small": []
+      },
+      "audio": {
+       "scrollWidth": 1440,
+       "controls": [
+        {
+         "el": "button",
+         "text": "Film",
+         "left": 35,
+         "right": 115,
+         "width": 80,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "button",
+         "text": "Audio only",
+         "left": 127,
+         "right": 256,
+         "width": 128,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "button",
+         "text": "Minimize player",
+         "left": 1253,
+         "right": 1405,
+         "width": 152,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "audio",
+         "text": "The ferry crossing",
+         "left": 35,
+         "right": 1405,
+         "width": 1370,
+         "height": 54,
+         "media": true
+        },
+        {
+         "el": "button.icon-button",
+         "text": "Back 15 seconds",
+         "left": 35,
+         "right": 79,
+         "width": 44,
+         "height": 44,
+         "media": false
+        },
+        {
+         "el": "button.icon-button",
+         "text": "Forward 30 seconds",
+         "left": 91,
+         "right": 135,
+         "width": 44,
+         "height": 44,
+         "media": false
+        },
+        {
+         "el": "select",
+         "text": "48 kbps96 kbps",
+         "left": 35,
+         "right": 478,
+         "width": 443,
+         "height": 52,
+         "media": false
+        },
+        {
+         "el": "button",
+         "text": "Mark finished",
+         "left": 498,
+         "right": 942,
+         "width": 443,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "select",
+         "text": "0.75×1×1.25×1.5×1.75×2×",
+         "left": 962,
+         "right": 1405,
+         "width": 443,
+         "height": 52,
+         "media": false
+        },
+        {
+         "el": "select",
+         "text": "Off5 minutes15 minutes30 minut",
+         "left": 35,
+         "right": 478,
+         "width": 443,
+         "height": 52,
+         "media": false
+        },
+        {
+         "el": "button",
+         "text": "Switch to Read",
+         "left": 498,
+         "right": 942,
+         "width": 443,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "a",
+         "text": "Read from this chapter",
+         "left": 962,
+         "right": 1405,
+         "width": 443,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "a",
+         "text": "Follow in text",
+         "left": 35,
+         "right": 478,
+         "width": 443,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "button",
+         "text": "The ferry crossing",
+         "left": 35,
+         "right": 206,
+         "width": 171,
+         "height": 48,
+         "media": false
+        }
+       ],
+       "outside": [],
+       "small": []
+      },
+      "bengali_title": {
+       "title_page": {
+        "text": "বিচারক",
+        "scroll": 766,
+        "client": 766,
+        "right": 1288,
+        "height": 60,
+        "lines": 1,
+        "overflow_wrap": "break-word",
+        "page_overflow": 0
+       },
+       "play_page": {
+        "text": "বিচারক",
+        "scroll": 1370,
+        "client": 1370,
+        "right": 1405,
+        "height": 30,
+        "lines": 1,
+        "overflow_wrap": "break-word",
+        "page_overflow": 0
+       }
+      }
+     }
+    },
+    "phone": {
+     "status": "pass",
+     "seconds": 2,
+     "details": {
+      "film": {
+       "scrollWidth": 390,
+       "controls": [
+        {
+         "el": "button",
+         "text": "Film",
+         "left": 16,
+         "right": 98,
+         "width": 82,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "button",
+         "text": "Audio only",
+         "left": 110,
+         "right": 242,
+         "width": 132,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "video.stream-frame",
+         "text": "",
+         "left": 16,
+         "right": 374,
+         "width": 358,
+         "height": 201,
+         "media": true
+        },
+        {
+         "el": "button",
+         "text": "Retry",
+         "left": 16,
+         "right": 95,
+         "width": 79,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "a.button",
+         "text": "Read",
+         "left": 16,
+         "right": 374,
+         "width": 358,
+         "height": 48,
+         "media": false
+        }
+       ],
+       "outside": [],
+       "small": []
+      },
+      "audio": {
+       "scrollWidth": 390,
+       "controls": [
+        {
+         "el": "button",
+         "text": "Film",
+         "left": 31,
+         "right": 111,
+         "width": 80,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "button",
+         "text": "Audio only",
+         "left": 123,
+         "right": 252,
+         "width": 128,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "button",
+         "text": "Minimize player",
+         "left": 245,
+         "right": 365,
+         "width": 120,
+         "height": 75,
+         "media": false
+        },
+        {
+         "el": "audio",
+         "text": "The ferry crossing",
+         "left": 31,
+         "right": 365,
+         "width": 334,
+         "height": 54,
+         "media": true
+        },
+        {
+         "el": "button.icon-button",
+         "text": "Back 15 seconds",
+         "left": 31,
+         "right": 75,
+         "width": 44,
+         "height": 44,
+         "media": false
+        },
+        {
+         "el": "button.icon-button",
+         "text": "Forward 30 seconds",
+         "left": 87,
+         "right": 131,
+         "width": 44,
+         "height": 44,
+         "media": false
+        },
+        {
+         "el": "select",
+         "text": "48 kbps96 kbps",
+         "left": 31,
+         "right": 194,
+         "width": 163,
+         "height": 52,
+         "media": false
+        },
+        {
+         "el": "button",
+         "text": "Mark finished",
+         "left": 202,
+         "right": 365,
+         "width": 163,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "select",
+         "text": "0.75×1×1.25×1.5×1.75×2×",
+         "left": 31,
+         "right": 194,
+         "width": 163,
+         "height": 52,
+         "media": false
+        },
+        {
+         "el": "select",
+         "text": "Off5 minutes15 minutes30 minut",
+         "left": 31,
+         "right": 365,
+         "width": 334,
+         "height": 52,
+         "media": false
+        },
+        {
+         "el": "button",
+         "text": "Switch to Read",
+         "left": 31,
+         "right": 194,
+         "width": 163,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "a",
+         "text": "Read from this chapter",
+         "left": 202,
+         "right": 365,
+         "width": 163,
+         "height": 53,
+         "media": false
+        },
+        {
+         "el": "a",
+         "text": "Follow in text",
+         "left": 31,
+         "right": 194,
+         "width": 163,
+         "height": 48,
+         "media": false
+        },
+        {
+         "el": "button",
+         "text": "The ferry crossing",
+         "left": 31,
+         "right": 202,
+         "width": 171,
+         "height": 48,
+         "media": false
+        }
+       ],
+       "outside": [],
+       "small": []
+      },
+      "bengali_title": {
+       "title_page": {
+        "text": "বিচারক",
+        "scroll": 358,
+        "client": 358,
+        "right": 374,
+        "height": 40,
+        "lines": 1,
+        "overflow_wrap": "break-word",
+        "page_overflow": 0
+       },
+       "play_page": {
+        "text": "বিচারক",
+        "scroll": 334,
+        "client": 334,
+        "right": 365,
+        "height": 30,
+        "lines": 1,
+        "overflow_wrap": "break-word",
+        "page_overflow": 0
+       }
+      }
+     }
+    }
+   }
+  },
+  "13": {
+   "title": "No console errors, media 200/206 with the right type, no /play/ in the service worker cache or sitemap",
+   "viewports": {
+    "desktop": {
+     "status": "pass",
+     "seconds": 0,
+     "details": {
+      "console_errors": [],
+      "expected_br_document_404": 3,
+      "media": {
+       "audio-previews 206 audio/mpeg": 2,
+       "local-assets 206 audio/mpeg": 20,
+       "local-assets 206 video/mp4": 11,
+       "video-captions 200 text/vtt": 8
+      },
+      "service_worker": {
+       "bytes": 8732,
+       "has_play": false
+      },
+      "sitemap": {
+       "bytes": 681,
+       "has_play": false
+      },
+      "bad_media": [],
+      "expected_br": [
+       {
+        "page": "/en/titles/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+       },
+       {
+        "page": "/en/play/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+       },
+       {
+        "page": "/en/play/57e00602-493f-4639-8657-04881f6fbfca/",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+       }
+      ]
+     }
+    },
+    "phone": {
+     "status": "pass",
+     "seconds": 0,
+     "details": {
+      "console_errors": [],
+      "expected_br_document_404": 3,
+      "media": {
+       "audio-previews 206 audio/mpeg": 2,
+       "local-assets 206 audio/mpeg": 18,
+       "local-assets 206 video/mp4": 8,
+       "video-captions 200 text/vtt": 6
+      },
+      "service_worker": {
+       "bytes": 8732,
+       "has_play": false
+      },
+      "sitemap": {
+       "bytes": 681,
+       "has_play": false
+      },
+      "bad_media": [],
+      "expected_br": [
+       {
+        "page": "/en/titles/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+       },
+       {
+        "page": "/en/play/8e486c17-1e93-4bf3-ba32-9d3593bc19ed/",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+       },
+       {
+        "page": "/en/play/57e00602-493f-4639-8657-04881f6fbfca/",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "failures": [],
+ "blocked_requests": [],
+ "screenshots": [
+  "docs/evidence/play-story-20261130/title-desktop.png",
+  "docs/evidence/play-story-20261130/player-audio-desktop.png",
+  "docs/evidence/play-story-20261130/player-film-desktop.png",
+  "docs/evidence/play-story-20261130/settings-low-data-desktop.png",
+  "docs/evidence/play-story-20261130/pass-panel-desktop.png",
+  "docs/evidence/play-story-20261130/title-phone.png",
+  "docs/evidence/play-story-20261130/player-audio-phone.png",
+  "docs/evidence/play-story-20261130/player-film-phone.png",
+  "docs/evidence/play-story-20261130/settings-low-data-phone.png",
+  "docs/evidence/play-story-20261130/docked-bar-phone.png"
+ ],
+ "not_certified": [
+  "Real iOS Safari and Android Chrome: screen lock/backgrounding, the primed <audio> play() while hidden, page suspension and lock-screen Media Session controls (check 6 ran in desktop Chromium only).",
+  "Real devices, R2/CDN delivery, Cloudflare edge country, merchant/Pass payment and production release: local fixtures only (AGENTS.md).",
+  "Check 10 uses a local stand-in for the edge country (e2e/local/br_settings.py), not the Cloudflare request transform."
+ ]
+}
