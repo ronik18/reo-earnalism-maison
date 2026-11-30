@@ -193,7 +193,9 @@ For a title with an owner-approved Parler narration, the film's voice is cut fro
 - It refuses unless the job is the film's current narration, expressive, scored fresh and at least 80, and the owner's
   record (`docs/OWNER_TASKS.md`) names the job id (the whole id) and the first 12 hex of the take-set digest, and,
   when `maison/narration-only-approval.json` exists, it names the job with the full digest. `status`, the cinematic
-  flow and orchestrate use the same check (an owner line alone, with no approval file, counts). Listen's truncation
+  flow and orchestrate use the same check (an owner line alone, with no approval file, counts). A job the owner's
+  record names in a `- withdrawn: <job_id> (<slug>)` line (the owner's "Withdraw them", 30 Nov 2026; whole id) is never
+  approved, whatever the approval file or an owner line says: scene-voice refuses it and no flow offers it. Listen's truncation
   gates apply too (exit 5): a line the score flags `truncation` or a suspect_truncated unit passes only when the owner
   heard and accepted it (`--accept-qc k1,k2`, or recorded for these takes by `bundle-audio --narration-only`). A redo or retire changes
   the digest: every scene voice is then stale and `status` says to rebuild it. Unchanged takes rewrite nothing.

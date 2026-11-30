@@ -145,6 +145,55 @@ class ApprovedTakeSetTests(unittest.TestCase):
         self.assertIn("narration-only-approval.json", str(e))
         self.assertIn(digest, str(e))
 
+    WITHDRAWN = ('    - "Withdraw them": the 7 Parler narration-only Listen items are withdrawn and not published.\n'
+                 "      - withdrawn: {job} (thakurda)\n")
+
+    def test_withdrawn_narration_is_never_approved(self):
+        """A job named in a `withdrawn: <job_id>` line of the owner's record (the owner's "Withdraw them", 30 Nov 2026)
+        is not approved, whatever the approval file or owner line says: the gate refuses it, and status, the
+        cinematic flow and orchestrate never offer its scene voice."""
+        self.imported()
+        self.approve()   # the approval file and the owner line both name exactly these takes
+        digest = self.scored()["takes_set_sha256"]
+        owner = self.d / "docs" / "OWNER_TASKS.md"
+        owner.write_text(owner.read_text(encoding="utf-8") + self.WITHDRAWN.format(job="narration-x1"),
+                         encoding="utf-8")
+        ap = cli._owner_approval(self.root, "narration-x1", digest)
+        self.assertTrue(ap["withdrawn"])
+        self.assertFalse(ap["ok"])
+        self.assertFalse(ap["exists"])
+        self.assertIsNone(ap["approved"])
+        e = self.refused()
+        self.assertEqual(e.code, 2)
+        self.assertIn("withdrawn", str(e))
+        self.assertIn("narration-x1", str(e))
+        rec = Record.load(self.root)
+        self.assertIsNone(cli._parler_voice(rec, self.root, "film-01"))
+        self.assertIsNone(cli._scene_voice_argv(rec, self.root, 1, "film-01"))
+        code, out = run("scene-voice", "narration-x1", "--root", self.root, "--film", 1)
+        self.assertEqual(code, 2, out)
+        self.assertIn("withdrawn", out)
+        (self.root / "maison" / "narration-only-approval.json").unlink()   # the owner line alone: still withdrawn
+        self.assertFalse(cli._owner_approval(self.root, "narration-x1", digest)["ok"])
+        self.assertIn("withdrawn", str(self.refused()))
+
+    def test_withdrawal_of_another_job_leaves_the_approval(self):
+        """Whole-id match: withdrawing narration-x1-u1 or narration-x10 does not touch narration-x1."""
+        self.imported()
+        self.approve()
+        digest = self.scored()["takes_set_sha256"]
+        owner = self.d / "docs" / "OWNER_TASKS.md"
+        owner.write_text(owner.read_text(encoding="utf-8") + self.WITHDRAWN.format(job="narration-x1-u1")
+                         + "      - withdrawn: narration-x10 (didi)\n", encoding="utf-8")
+        ap = cli._owner_approval(self.root, "narration-x1", digest)
+        self.assertFalse(ap["withdrawn"])
+        self.assertTrue(ap["ok"])
+        self.assertTrue(ap["exists"])
+        self.assertEqual(ap["approved"], digest)
+        self.assertEqual(self.gate()["digest"], digest)
+        rec = Record.load(self.root)
+        self.assertEqual(cli._scene_voice_argv(rec, self.root, 1, "film-01")[:2], ["scene-voice", "narration-x1"])
+
     def test_approval_file_is_optional(self):
         self.imported()
         self.approve()

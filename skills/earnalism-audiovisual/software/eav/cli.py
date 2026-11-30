@@ -1370,6 +1370,9 @@ def _names_job(job_id: str):
     return re.compile(rf"(?<![\w-]){re.escape(job_id)}(?![\w-])")
 
 
+_WITHDRAWN = re.compile(r"\s*-\s*withdrawn:\s*(.*)")   # the owner's record: "      - withdrawn: <job_id> (<slug>)"
+
+
 def _owner_approval(root, job_id: str, digest: str) -> dict:
     """The one definition of "the owner approved these takes" (scene-voice refusals 4 and 5), shared by the gate
     (_approved_take_set) and the cheap status reading (_parler_voice). Reads only:
@@ -1377,12 +1380,16 @@ def _owner_approval(root, job_id: str, digest: str) -> dict:
     names job_id at all, file: maison/narration-only-approval.json exists, file_digests: the takes_set_sha256 it names
     for job_id (None when unreadable), ok: line_ok and (no file, or the file names exactly [digest]), exists: an
     approval of job_id is on record (the file names it, or with no file an owner line does), approved: the digest
-    (or its 12-hex prefix from an owner line) the approval names, or None}."""
+    (or its 12-hex prefix from an owner line) the approval names, or None, withdrawn: a `- withdrawn: <job_id>` line
+    of the owner's record names job_id (whole id; the owner's "Withdraw them", 30 Nov 2026)}. A withdrawn job is
+    never approved, whatever the approval file or an owner line says: ok and exists are False, approved None."""
     from eav import narration_bundle
     root = Path(root)
     owner = narration_bundle._owner_record(root, OWNER_RECORD)
     lines = owner.read_text(encoding="utf-8").splitlines() if owner is not None else []
     rx = _names_job(job_id)
+    withdrawn = any(m is not None and rx.search(m.group(1)) for m in map(_WITHDRAWN.match, lines))
+    lines = [ln for ln in lines if not _WITHDRAWN.match(ln)]   # a withdrawal line is never an approval line
     line_names = any(rx.search(ln) for ln in lines)
     line_ok = any(rx.search(ln) and digest[:12] in ln for ln in lines)
     apath = root / "maison" / narration_bundle.APPROVAL_FILE
@@ -1397,8 +1404,10 @@ def _owner_approval(root, job_id: str, digest: str) -> dict:
     exists = bool(digests) if file_ else line_names
     approved = (digests[0] if file_ and digests and isinstance(digests[0], str) else
                 digest if not file_ and line_ok else None)
+    if withdrawn:
+        ok, exists, approved = False, False, None
     return {"owner": owner, "line_ok": line_ok, "line_names": line_names, "file": file_, "file_digests": digests,
-            "ok": ok, "exists": exists, "approved": approved}
+            "ok": ok, "exists": exists, "approved": approved, "withdrawn": withdrawn}
 
 
 def _recorded_qc_accepted(rec, job_id: str, digest: str, keys: set) -> set:
@@ -1461,6 +1470,10 @@ def _approved_take_set(rec, job_id: str, film: int, accept_qc=None) -> dict:
     ap = _owner_approval(rec.root, job_id, digest)
     if ap["owner"] is None:
         raise Stop(f"{cmd}: the owner's record {OWNER_RECORD} is not a file above {rec.root}", ask)
+    if ap["withdrawn"]:
+        raise Stop(f"{cmd}: the owner withdrew {job_id} (a \"withdrawn: {job_id}\" line in {ap['owner']}); its takes are "
+                   "never cut into scene voices", "The film's narration is ElevenLabs (references/earnalism-voice.md); "
+                   "only the owner reverses a withdrawal")
     if not ap["line_ok"]:
         raise Stop(f"{cmd}: the owner's record {ap['owner']} has no line naming {job_id} with takes {digest[:12]}",
                    ask)
