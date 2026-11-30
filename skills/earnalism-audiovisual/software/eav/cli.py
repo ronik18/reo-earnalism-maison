@@ -8977,6 +8977,13 @@ def _film_modal_usd(rec, ledger, t) -> float:
     return float(rows + old)
 
 
+def _cu_over(est, sp, title_room, month_room) -> list:
+    """The CU caps the film passes: the title's by the whole film's CU (the ledger charges a Modal job's CU to the
+    title cap too), the month's by the Colab part only (Modal is outside the Colab month cap)."""
+    return [w for w, need, room in (("the title's", est["cu"], title_room), ("the month's", sp["colab_cu"], month_room))
+            if need > room + 1e-9]
+
+
 def _film_estimate_text(rec, est, rates, ledger) -> str:
     cap, spent, left = _modal_left(rec, rates, ledger)
     sp = filmestimate.split(est, max(left, 0.0))
@@ -8984,8 +8991,7 @@ def _film_estimate_text(rec, est, rates, ledger) -> str:
     t_cap = budget.title_cap(ledger.path, rec.data["title_slug"], ledger.caps)
     t_used = _title_spent(ledger, rec)
     m_used = ledger.spent(None, month, colab_only=True)
-    over = [w for w, room in (("the title's", t_cap - t_used), ("the month's", budget.MONTH_CAP - m_used))
-            if sp["colab_cu"] > room + 1e-9]
+    over = _cu_over(est, sp, t_cap - t_used, budget.MONTH_CAP - m_used)
     head = (f"{_film_target(est['film'])} estimate (R1-minimum plan, {est['candidates']} candidate(s) per shot, Wan "
             f"{est['wan_res']}): {est['shots']} shots, {est['wan_shots']} Wan shot(s) / {est['wan_clips']} clip(s); "
             f"US${est['usd']:.2f} all on Modal or {est['cu']:.1f} CU all on Colab ({est['stills_jobs']} stills "
@@ -8995,8 +9001,9 @@ def _film_estimate_text(rec, est, rates, ledger) -> str:
                  + ", ".join(est["infeasible"]) + ": those scenes are not counted and the owner decides")
     route = (f"Modal: US${spent:.2f} spent of the title's US${cap:.2f} cap, US${max(left, 0.0):.2f} left: "
              f"US${sp['modal_usd']:.2f} on Modal ({sp['modal_jobs']} job(s)); the rest on Colab: "
-             f"{sp['colab_cu']:.1f} CU ({sp['colab_jobs']} job(s)) against the title's {t_cap:g} CU "
-             f"({t_used:.1f} used) and the month's {budget.MONTH_CAP:g} CU ({m_used:.1f} used, {month})"
+             f"{sp['colab_cu']:.1f} CU ({sp['colab_jobs']} job(s)) against the month's {budget.MONTH_CAP:g} CU "
+             f"({m_used:.1f} used, {month}); the whole film's {est['cu']:.1f} CU (Modal jobs included, as the ledger "
+             f"charges them) against the title's {t_cap:g} CU ({t_used:.1f} used)"
              + (f"; over {' and '.join(over)} CU cap: the owner decides" if over else ""))
     return head + ".\n" + route + "."
 

@@ -148,3 +148,13 @@ def test_estimate_uses_resolved_candidates(parler_title):
     assert cli._film_estimate(cli.Record.load(t.root), 1, RATES)["candidates"] == 2
     code, out = run("scene-voice", "narration-x1", "--root", t.root, "--film", 1, "--rates", t.prod_rates)
     assert code == 0 and "2 candidate(s) per shot" in out, out
+
+
+def test_title_cu_check_counts_the_modal_part():
+    """Fix round 3 (review minor 3): the ledger charges a Modal job's CU to the title's cap too, so the title check
+    takes the whole film's CU; the month check takes only the Colab part (Modal is outside the Colab month cap)."""
+    est = {"cu": 16.8}
+    sp = {"colab_cu": 12.9}
+    assert cli._cu_over(est, sp, title_room=15.0, month_room=50.0) == ["the title's"]
+    assert cli._cu_over(est, sp, title_room=17.0, month_room=12.0) == ["the month's"]
+    assert cli._cu_over(est, sp, title_room=17.0, month_room=13.0) == []
