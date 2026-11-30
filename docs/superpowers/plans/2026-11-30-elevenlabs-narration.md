@@ -280,6 +280,11 @@ The estimate is ⌈source characters × 1.12⌉ + 60, measured at 1.000 credit p
 - [ ] **Step 1:** Write the failing test. **Step 2:** Write the docs. **Step 3:** rsync, then `$EAV tests.test_skill_files`, then `diff -r --exclude __pycache__ skills/earnalism-audiovisual .agents/skills/earnalism-audiovisual` → empty.
 - [ ] **Step 4: Commit:** `"earnalism-audiovisual: ElevenLabs narration route (owner 30 Nov): roster, ledger, multi-voice takes, gate; mirror"`.
 
+> **Task 0 result (30 Nov 2026, root):**
+> - **Account:** Creator, 41,401 of 363,000 used, reset unix 1798028894, current overage 0 INR. The connector can't show whether usage-based billing is switched on, so the owner is asked to confirm it is off.
+> - **Speed:** route C (atempo). `creative_get_model_schema` for eleven_v3 and eleven_v4 tts lists no speed setting, only stability (and similarity on v4).
+> - **Task 6 is therefore 0 credits:** A at 1.00 plus atempo 1.05, 1.08 and 1.12, cut at 30.75 s from `db5b38b5` `takes/f01s001.mp3`, sent to the owner as sakshi-tempo-ab.zip.
+
 ### Task 6: English tempo A/B (Root; about 330 credits) → **Owner checkpoint 1**
 
 **Files:** `production/audiovisual/the-selfish-giant/auditions/tempo-ab/{a-1.00.mp3,b-speed-1.08.mp3,c-atempo-1.08.mp3,ab.json}`.
