@@ -1,6 +1,6 @@
 # One "Play story" player (Film | Audio only): design
 
-**Status: DRAFT: awaiting owner approval.** Nothing in this document is built or shipped until the owner approves it on the Monday page or in `docs/OWNER_TASKS.md`. The plan is `docs/superpowers/plans/2026-11-30-play-story.md`. Its Task 0 is the approval gate.
+**Status: APPROVED by the owner, 30 Nov 2026 (answers at the end).** Nothing in this document is built or shipped until the owner approves it on the Monday page or in `docs/OWNER_TASKS.md`. The plan is `docs/superpowers/plans/2026-11-30-play-story.md`. Its Task 0 is the approval gate.
 
 Date: 30 November 2026. Author: Root Integration (Claude). Code references are to `b1124a3`.
 
@@ -394,3 +394,12 @@ Not decided here.
   Until you decide, the wording appears only while every film is free.
 - **Q3. A visible "Low data" setting?** `low_data_mode` exists in the account API but is not on the Settings screen. Should Settings gain a "Low data: start stories in Audio only" toggle? That is a new control on an approved screen. Or should the rule rely only on the browser's data saver (Chrome/Edge/Android only) plus the API field?
 - **Q4. Signed out: sample first or sign-in first?** For a signed-out visitor, should ▶ Play story open the free audio sample where one exists (today's "Listen to the free sample" page, with sign-in at its end), or go straight to sign-in? Either way the title page shows only Read and Play story.
+
+## Owner approval and answers (30 Nov 2026)
+
+The owner approved this design ("Agreed"; "Once the design is ready, use /superpowers:subagent-driven-development to get the implementation completed and deployed") and answered the open questions:
+
+- **Q1, starting mode:** "Film everywhere". Start in Film when a published film exists. Use Audio only when the reader has low data on (Settings or the browser's data saver) or chose Audio only before. No region-based default.
+- **Q2, film and the Pass:** "Film free for now". Audio stays the paid part, and films are free. The Pass says "Play story (audio)". Film joins the Pass later only through a new offer version, by owner decision.
+- **Q3, low-data switch:** "Yes, add the switch". Add one "Low data" toggle in Settings, which writes `Preferences.low_data_mode`. When on, Play story starts in Audio only and uses the lower audio quality. The browser's data saver is also respected.
+- **Q4, signed-out visitors:** "Free sample, then sign-in". Where the title has an approved public audio sample, Play story plays it with a sign-in prompt. Otherwise it goes straight to sign-in.
