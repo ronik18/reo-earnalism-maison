@@ -3,6 +3,7 @@ import {BillingHistory} from "./billing-history";
 import { QueueRecovery } from "./recovery";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { mountIsland } from "./lifecycle";
+import { settingsPatchBody } from "./settings-state";
 import { api, errorText, readBootstrap, t, locale, type Preferences } from "./api";
 function PasswordPurposeConsent() {
   return <div className="password-purpose"><p className="fine">{t("password_purpose_help")} <a href={`/${locale}/privacy/`}>{t("privacy_notice")}</a></p><label className="check-label"><input name="password_purpose_consent" type="checkbox" required />{t("password_purpose_choice")}</label><p className="fine">{t("password_purpose_withdrawal")} <a href="mailto:sales@reoenterprise.org">sales@reoenterprise.org</a>.</p></div>;
@@ -172,10 +173,7 @@ function Account({ staff, google_enabled, google_linked, fresh_until }: AccountB
                 method: "PATCH",
                 version: prefs.version,
                 key: crypto.randomUUID(),
-                body: {
-                  theme: form.get("theme"),
-                  reduced_motion: form.get("reduced_motion") === "on",
-                },
+                body: settingsPatchBody(form),
               });
               setPrefs(updated);
               try {localStorage.removeItem("maison.local-appearance");} catch {}
@@ -207,6 +205,15 @@ function Account({ staff, google_enabled, google_linked, fresh_until }: AccountB
               defaultChecked={prefs?.reduced_motion || false}
             />
             {t("reduced_motion")}
+          </label>
+          <label className="check-label">
+            <input
+              type="checkbox"
+              name="low_data_mode"
+              defaultChecked={prefs?.low_data_mode || false}
+              disabled={!online}
+            />
+            {t("low_data_mode")}
           </label>
           <button className="button" disabled={busy}>
             {t("save")}

@@ -2,6 +2,7 @@
 
 Spec docs/superpowers/specs/2026-11-30-play-story-design.md sections 3 to 5 and the owner answers.
 """
+import hashlib
 import re
 import uuid
 from datetime import timedelta
@@ -12,7 +13,7 @@ from django.conf import settings
 from django.test import TestCase, override_settings
 from django.utils import timezone
 
-from library import test_media_providers as fixtures
+from library import storage, test_media_providers as fixtures
 from library.models import Asset, Rights, Unit
 
 PASSWORD = 'Test-Only-Password-47'
@@ -831,3 +832,36 @@ class PlayModeStyleTests(TestCase):
         self.rule(css, '.room-focused .play-mode :focus-visible')
         # Outside main the only competing button rules are app.css's unscoped ones (0,0,1)-(0,1,1); ours are (0,2,1)+.
         self.assertGreater(css_specificity('.room-focused .play-mode button'), css_specificity('button:hover'))
+
+
+class LowDataSettingsTests(PlayFixture, TestCase):
+    with_film = True
+
+    def before_publish(self):
+        raw = b'rendition 48'
+        self.low = Asset.objects.create(revision=self.revision, unit=self.unit, kind='audio_chapter', state='ready', storage_key=f'revisions/{self.revision.id}/{uuid.uuid4()}',
+                                        sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw), content_type='audio/mpeg')
+        storage.put_private(self.low.storage_key, raw, 'audio/mpeg')
+        self.revision.validation_evidence['media_assets'][str(self.low.id)] = {'sha256': self.low.sha256, 'unit_id': str(self.unit.id), 'duration_ms': self.unit.duration_ms,
+                                                                               'quality_kbps': 48, 'prepared': True, 'measurement_evidence': 'synthetic isolated test only'}
+
+    def test_settings_ships_the_low_data_label(self):
+        import json
+        response = self.client.get('/en/settings/')
+        self.assertEqual(response.status_code, 200)
+        raw = re.search(r'<script id="ui-catalogue" type="application/json">(.*?)</script>', response.content.decode(), re.S).group(1)
+        self.assertEqual(json.loads(raw)['low_data_mode'], 'Low data: start stories in Audio only')
+
+    def test_low_data_patch_starts_play_in_audio(self):
+        import json
+        before = self.boot()
+        self.assertEqual(before['initial_mode'], 'film')
+        self.assertEqual(before['audio']['chapters'][0]['quality_kbps'], 96)
+        version = self.client.get('/api/v1/me/preferences').json()['version']
+        response = self.client.generic('PATCH', '/api/v1/me/preferences', json.dumps({'low_data_mode': True}), content_type='application/json',
+                                       HTTP_IDEMPOTENCY_KEY=str(uuid.uuid4()), HTTP_IF_MATCH=f'"v{version}"')
+        self.assertEqual(response.status_code, 200, response.content)
+        boot = self.boot()
+        self.assertEqual(boot['initial_mode'], 'audio')
+        self.assertEqual(boot['audio']['chapters'][0]['quality_kbps'], 48)
+        self.assertEqual(boot['audio']['chapters'][0]['asset_id'], str(self.low.id))

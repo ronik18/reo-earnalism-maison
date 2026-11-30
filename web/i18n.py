@@ -328,6 +328,7 @@ STRINGS = {
     "empty_list": ("This list has no titles yet.", "এই তালিকায় এখনো কোনো বই নেই।"),
     "confirm_delete": ("Confirm deletion", "মুছে ফেলা নিশ্চিত করুন"),
     "settings_title": ("Make the room yours.", "ঘরটি নিজের মতো সাজান।"),
+    "low_data_mode": ("Low data: start stories in Audio only", "Low data: start stories in Audio only"),
     "reduced_motion": ("Reduce motion", "নড়াচড়া কমান"), "devices": ("Signed-in devices", "প্রবেশ করা যন্ত্র"),
     "revoke_device": ("Sign out this device", "এই যন্ত্র থেকে বের করুন"),
     "offline_revoke_limit": ("A disconnected device may retain its existing offline access until its license expires.", "ইন্টারনেটবিহীন যন্ত্রে পুরোনো অফলাইন অনুমতির মেয়াদ শেষ না হওয়া পর্যন্ত প্রবেশ থাকতে পারে।"),

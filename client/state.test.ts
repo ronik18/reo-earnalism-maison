@@ -1870,3 +1870,4 @@ test("Every buyable Pass card carries its market's tax, price-lock and seller li
   assert.deepEqual(offerCard({ kind: "one_time_pass", auto_renews: false, price: { amount_minor: 9900, currency: "INR" } }, terms), { lines: [terms.INR.tax, "Lock."], buyable: true });
   assert.deepEqual(offerCard({ kind: "edition_purchase", auto_renews: false, price: { amount_minor: 500, currency: "INR" } }, terms), { lines: [], buyable: true });
 });
+import "./settings-state.test.ts";
