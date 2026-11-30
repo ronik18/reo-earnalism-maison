@@ -10,8 +10,8 @@ function resumeURL(item:Resume) {
   const { card, progress } = item, loc = progress.location;
   if (!loc || !card.formats.includes(progress.format)) return `/${locale}/titles/${card.edition_id}/`;
   if (progress.format === "reader") return `/${locale}/read/${card.edition_id}/${encodeURIComponent(loc.unit_id)}/?` + new URLSearchParams({anchor:loc.anchor_id || "",offset:String(loc.offset_chars || 0)});
-  if (progress.format === "audio") return `/${locale}/listen/${card.edition_id}/?` + new URLSearchParams({unit_id:loc.unit_id,position_ms:String(loc.position_ms || 0)});
-  return `/${locale}/watch/${card.edition_id}/?` + new URLSearchParams({unit_id:loc.unit_id,position_ms:String(loc.position_ms || 0)});
+  // Play story at the saved place, in the mode that saved it (the server still applies low data first).
+  return `/${locale}/play/${card.edition_id}/?` + new URLSearchParams({unit_id:loc.unit_id,position_ms:String(loc.position_ms || 0),mode:progress.format === "audio" ? "audio" : "film"});
 }
 function Home() {
   const [continuing,setContinuing] = useState<Resume[]>([]), [downloaded,setDownloaded] = useState<LocalBook[]>([]);
