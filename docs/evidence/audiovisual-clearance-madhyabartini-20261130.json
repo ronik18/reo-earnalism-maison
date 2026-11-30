@@ -1,161 +1,161 @@
 {
- "schema": "earnalism.audiovisual-clearance-evidence.v1",
- "status": "DRAFT_PENDING_OWNER_APPROVAL",
- "edition_slug": "madhyabartini",
- "edition_id": "f415e7a7-1a83-4f43-ac23-56bd605c5a2e",
- "source_revision_id": "4d5fe6a6-76bd-479e-84a5-1fe1d1ec7a0c",
- "source_content_sha256": "9c0cb606566ef983e26492d40d7705f2719ae485e1e7ad9526bc58817e35b7b2",
- "formats": [
-  "reader",
-  "audio"
- ],
- "audio_sha256": [
-  "1fcc3539d916f57627a82a872ccdaf996c2d4d3be0434a01eb2f10d74f79c9ce"
- ],
- "timing_json_sha256": "03ec61496f7bf641d181b36c84b7f3b258ffc68dfac324f1c72c0be2b5037d6b",
- "generators": [
-  {
-   "job_ids": [
-    "narration-f382d0a6-c1of2",
-    "narration-f382d0a6-c2of2",
-    "narration-f382d0a6-c1of2-u1",
-    "narration-f382d0a6-c2of2-u1"
-   ],
-   "licence": "Apache-2.0",
-   "model": "ai4bharat/indic-parler-tts",
-   "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca",
-   "voice": "bn_arnav::story"
-  }
- ],
- "cast": {
-  "cast_sha256": "7b9208d2d95a956d3defac5b3adaf8d33547b6995ca2f1dba2339a77196074ff",
-  "narrator": "Aditi",
-  "characters": {
-   "নিবারণ": "Arnav",
-   "শৈলবালা": "Riya",
-   "হরসুন্দরী": "Riya"
-  },
-  "voices": [
-   "Aditi",
-   "Arnav",
-   "Riya"
+  "schema": "earnalism.audiovisual-clearance-evidence.v1",
+  "status": "DRAFT_PENDING_OWNER_APPROVAL",
+  "edition_slug": "madhyabartini",
+  "edition_id": "f415e7a7-1a83-4f43-ac23-56bd605c5a2e",
+  "source_revision_id": "4d5fe6a6-76bd-479e-84a5-1fe1d1ec7a0c",
+  "source_content_sha256": "9c0cb606566ef983e26492d40d7705f2719ae485e1e7ad9526bc58817e35b7b2",
+  "formats": [
+    "reader",
+    "audio"
   ],
-  "source": "production/audiovisual/madhyabartini/maison/bundle/timing.json provenance.units.0d2c9d32-70fc-4249-be03-d624702dc207 cast/unit_voices"
- },
- "dry_narration": true,
- "music": null,
- "narration_only_release": {
-  "approval_file": "maison/narration-only-approval.json",
-  "approval_sha256": "c5daef51e7280e9c01ff575a6a0e3524c9fb66bdbb87d3b568fe70e63696aa4a",
-  "decision": "Go with second",
-  "films_required": false,
-  "jobs": [
-   {
-    "job_id": "narration-f382d0a6",
-    "score": 96.1,
-    "takes_set_sha256": "fbec83170cc2dda85de473409e5567e0f1080bb8ff17496af3453737fc7b6350"
-   }
+  "audio_sha256": [
+    "1fcc3539d916f57627a82a872ccdaf996c2d4d3be0434a01eb2f10d74f79c9ce"
   ],
-  "score_bed": null
- },
- "territories": [
-  "IN",
-  "US",
-  "GB",
-  "SG",
-  "PH",
-  "TH"
- ],
- "territories_note": "must equal the active whitelist (contracts/publication-policy.json / MAISON_PUBLICATION_TERRITORIES)",
- "term_per_territory": {
-  "IN": {
-   "region": "India",
-   "status": "public_domain",
-   "expired_end_of": 2001,
-   "public_domain_from": 2002,
-   "rule": "Copyright Act 1957 s.22: life + 60 years from the year following death",
-   "source": "https://copyright.gov.in/Copyright_Act_1957/chapter_v.html"
+  "timing_json_sha256": "03ec61496f7bf641d181b36c84b7f3b258ffc68dfac324f1c72c0be2b5037d6b",
+  "generators": [
+    {
+      "job_ids": [
+        "narration-f382d0a6-c1of2",
+        "narration-f382d0a6-c2of2",
+        "narration-f382d0a6-c1of2-u1",
+        "narration-f382d0a6-c2of2-u1"
+      ],
+      "licence": "Apache-2.0",
+      "model": "ai4bharat/indic-parler-tts",
+      "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca",
+      "voice": "multi-voice cast: Aditi, Arnav, Riya"
+    }
+  ],
+  "cast": {
+    "cast_sha256": "7b9208d2d95a956d3defac5b3adaf8d33547b6995ca2f1dba2339a77196074ff",
+    "narrator": "Aditi",
+    "characters": {
+      "নিবারণ": "Arnav",
+      "শৈলবালা": "Riya",
+      "হরসুন্দরী": "Riya"
+    },
+    "voices": [
+      "Aditi",
+      "Arnav",
+      "Riya"
+    ],
+    "source": "production/audiovisual/madhyabartini/maison/bundle/timing.json provenance.units.0d2c9d32-70fc-4249-be03-d624702dc207 cast/unit_voices"
   },
-  "US": {
-   "region": "United States",
-   "status": "public_domain",
-   "expired_end_of": 1989,
-   "public_domain_from": 1990,
-   "rule": "17 U.S.C. 304 / Circular 15a: works first published 95 or more years ago (before 1 January 1931 in 2026) are in the public domain",
-   "source": "https://www.copyright.gov/circs/circ15a.pdf"
+  "dry_narration": true,
+  "music": null,
+  "narration_only_release": {
+    "approval_file": "maison/narration-only-approval.json",
+    "approval_sha256": "c5daef51e7280e9c01ff575a6a0e3524c9fb66bdbb87d3b568fe70e63696aa4a",
+    "decision": "Go with second",
+    "films_required": false,
+    "jobs": [
+      {
+        "job_id": "narration-f382d0a6",
+        "score": 96.1,
+        "takes_set_sha256": "fbec83170cc2dda85de473409e5567e0f1080bb8ff17496af3453737fc7b6350"
+      }
+    ],
+    "score_bed": null
   },
-  "GB": {
-   "region": "United Kingdom",
-   "status": "public_domain",
-   "expired_end_of": 2011,
-   "public_domain_from": 2012,
-   "rule": "CDPA 1988 s.12: life + 70 years from the end of the calendar year of death",
-   "source": "https://www.legislation.gov.uk/ukpga/1988/48/section/12"
+  "territories": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+  ],
+  "territories_note": "must equal the active whitelist (contracts/publication-policy.json / MAISON_PUBLICATION_TERRITORIES)",
+  "term_per_territory": {
+    "IN": {
+      "region": "India",
+      "status": "public_domain",
+      "expired_end_of": 2001,
+      "public_domain_from": 2002,
+      "rule": "Copyright Act 1957 s.22: life + 60 years from the year following death",
+      "source": "https://copyright.gov.in/Copyright_Act_1957/chapter_v.html"
+    },
+    "US": {
+      "region": "United States",
+      "status": "public_domain",
+      "expired_end_of": 1989,
+      "public_domain_from": 1990,
+      "rule": "17 U.S.C. 304 / Circular 15a: works first published 95 or more years ago (before 1 January 1931 in 2026) are in the public domain",
+      "source": "https://www.copyright.gov/circs/circ15a.pdf"
+    },
+    "GB": {
+      "region": "United Kingdom",
+      "status": "public_domain",
+      "expired_end_of": 2011,
+      "public_domain_from": 2012,
+      "rule": "CDPA 1988 s.12: life + 70 years from the end of the calendar year of death",
+      "source": "https://www.legislation.gov.uk/ukpga/1988/48/section/12"
+    },
+    "SG": {
+      "region": "Singapore",
+      "status": "public_domain",
+      "expired_end_of": 2011,
+      "public_domain_from": 2012,
+      "rule": "Copyright Act 2021 s.114: life + 70; terms already expired under the earlier life + 50 rule (before the 2004 extension) are not revived",
+      "source": "https://sso.agc.gov.sg/Act/CA2021?ProvIds=P13-&ViewType=Advance&WiAl=1"
+    },
+    "PH": {
+      "region": "Philippines",
+      "status": "public_domain",
+      "expired_end_of": 1991,
+      "public_domain_from": 1992,
+      "rule": "IP Code s.213.1: life + 50 years from the year following death",
+      "source": "https://ilaw.ipophil.gov.ph/pluginfile.php/146/mod_resource/content/2/Philippine%20IP%20Code.pdf"
+    },
+    "TH": {
+      "region": "Thailand",
+      "status": "public_domain",
+      "expired_end_of": 1991,
+      "public_domain_from": 1992,
+      "rule": "Copyright Act B.E. 2537 s.19: life + 50 years from the death of the author (screened conservatively to the end of that year)",
+      "source": "https://web2026.ipthailand.go.th/wp-content/uploads/2025/05/COPYRIGHT-ACT-B.E.-2537-1994.pdf"
+    }
   },
-  "SG": {
-   "region": "Singapore",
-   "status": "public_domain",
-   "expired_end_of": 2011,
-   "public_domain_from": 2012,
-   "rule": "Copyright Act 2021 s.114: life + 70; terms already expired under the earlier life + 50 rule (before the 2004 extension) are not revived",
-   "source": "https://sso.agc.gov.sg/Act/CA2021?ProvIds=P13-&ViewType=Advance&WiAl=1"
+  "term_source": {
+    "ref": "docs/evidence/publication-clearance-madhyabartini-draft.json books.madhyabartini.territory_terms",
+    "sha256": "8dbcc7a65d28e53449a2790235fec615d638b569e16ccd4b6a490f436c5190f1",
+    "note": "owner-approved on the Monday page on 26 Nov 2026 (docs/evidence/release-20261125-revenue-phases-5-9.md, \"13 titles published\"); only the six active territories are carried here"
   },
-  "PH": {
-   "region": "Philippines",
-   "status": "public_domain",
-   "expired_end_of": 1991,
-   "public_domain_from": 1992,
-   "rule": "IP Code s.213.1: life + 50 years from the year following death",
-   "source": "https://ilaw.ipophil.gov.ph/pluginfile.php/146/mod_resource/content/2/Philippine%20IP%20Code.pdf"
+  "text_source_licence": {
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "মধ্যবর্ত্তিনী by রবীন্দ্রনাথ ঠাকুর; Bengali Wikisource transcription and its contributors.",
+    "contributors_url": "https://bn.wikisource.org/w/index.php?title=%E0%A6%95%E0%A6%A5%E0%A6%BE-%E0%A6%9A%E0%A6%A4%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%AF%E0%A6%BC/%E0%A6%AE%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%A8%E0%A7%80&action=history",
+    "scope": "Applies to the source-derived transcription and formatting only, not covers, Earnalism branding or software.",
+    "author": "রবীন্দ্রনাথ ঠাকুর",
+    "author_died": 1941,
+    "first_published": 1894,
+    "text_source_ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%95%E0%A6%A5%E0%A6%BE-%E0%A6%9A%E0%A6%A4%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%AF%E0%A6%BC/%E0%A6%AE%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%A8%E0%A7%80&oldid=1624594",
+    "text_clearance": "docs/evidence/publication-clearance-madhyabartini-draft.json (books.madhyabartini, owner-approved on the Monday page 26 Nov 2026)"
   },
-  "TH": {
-   "region": "Thailand",
-   "status": "public_domain",
-   "expired_end_of": 1991,
-   "public_domain_from": 1992,
-   "rule": "Copyright Act B.E. 2537 s.19: life + 50 years from the death of the author (screened conservatively to the end of that year)",
-   "source": "https://web2026.ipthailand.go.th/wp-content/uploads/2025/05/COPYRIGHT-ACT-B.E.-2537-1994.pdf"
-  }
- },
- "term_source": {
-  "ref": "docs/evidence/publication-clearance-madhyabartini-draft.json books.madhyabartini.territory_terms",
-  "sha256": "8dbcc7a65d28e53449a2790235fec615d638b569e16ccd4b6a490f436c5190f1",
-  "note": "owner-approved on the Monday page on 26 Nov 2026 (docs/evidence/release-20261125-revenue-phases-5-9.md, \"13 titles published\"); only the six active territories are carried here"
- },
- "text_source_licence": {
-  "license": "CC-BY-SA-4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "attribution": "মধ্যবর্ত্তিনী by রবীন্দ্রনাথ ঠাকুর; Bengali Wikisource transcription and its contributors.",
-  "contributors_url": "https://bn.wikisource.org/w/index.php?title=%E0%A6%95%E0%A6%A5%E0%A6%BE-%E0%A6%9A%E0%A6%A4%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%AF%E0%A6%BC/%E0%A6%AE%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%A8%E0%A7%80&action=history",
-  "scope": "Applies to the source-derived transcription and formatting only, not covers, Earnalism branding or software.",
-  "author": "রবীন্দ্রনাথ ঠাকুর",
-  "author_died": 1941,
-  "first_published": 1894,
-  "text_source_ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%95%E0%A6%A5%E0%A6%BE-%E0%A6%9A%E0%A6%A4%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%AF%E0%A6%BC/%E0%A6%AE%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%A8%E0%A7%80&oldid=1624594",
-  "text_clearance": "docs/evidence/publication-clearance-madhyabartini-draft.json (books.madhyabartini, owner-approved on the Monday page 26 Nov 2026)"
- },
- "cover_provenance": {
-  "ref": "library/intake/madhyabartini/cover_provenance.json",
-  "sha256": "a9b7afe77af6c32e280503bb6dc067667585bad0fee9676113b93c96cca8639d",
-  "note": "the audio release reuses the edition's Monday-approved covers; no new artwork"
- },
- "labels": {
-  "narration": "AI narration (Earnalism Voice, ai4bharat/indic-parler-tts, Apache-2.0)"
- },
- "owner_decisions": {
-  "narration": {
-   "quote": "Approve all",
-   "date": "2026-11-29",
-   "recorded_in": "docs/OWNER_TASKS.md (\"Recast narrations approved\")",
-   "covers": "the takes current at review, takes_set_sha256 prefix fbec83170cc2, including the lines the check left as \"listen\""
+  "cover_provenance": {
+    "ref": "library/intake/madhyabartini/cover_provenance.json",
+    "sha256": "a9b7afe77af6c32e280503bb6dc067667585bad0fee9676113b93c96cca8639d",
+    "note": "the audio release reuses the edition's Monday-approved covers; no new artwork"
   },
-  "release": {
-   "quote": "Go with second",
-   "date": "2026-11-29",
-   "recorded_in": "docs/OWNER_TASKS.md (\"Listen now, narration only\")",
-   "option": "bundle-audio has a narration-only mode, without the background music, so Listen could go out sooner; that changes the order the toolkit enforces"
-  }
- },
- "owner_approval": null,
- "owner_approval_note": "Approved only by the owner on the Monday page, bound to this file's sha256 (attach_audiovisual_audio monday_audio_approval, D8). Claude does not fill this."
+  "labels": {
+    "narration": "AI narration (Earnalism Voice, ai4bharat/indic-parler-tts, Apache-2.0)"
+  },
+  "owner_decisions": {
+    "narration": {
+      "quote": "Approve all",
+      "date": "2026-11-29",
+      "recorded_in": "docs/OWNER_TASKS.md (\"Recast narrations approved\")",
+      "covers": "the takes current at review, takes_set_sha256 prefix fbec83170cc2, including the lines the check left as \"listen\""
+    },
+    "release": {
+      "quote": "Go with second",
+      "date": "2026-11-29",
+      "recorded_in": "docs/OWNER_TASKS.md (\"Listen now, narration only\")",
+      "option": "bundle-audio has a narration-only mode, without the background music, so Listen could go out sooner; that changes the order the toolkit enforces"
+    }
+  },
+  "owner_approval": null,
+  "owner_approval_note": "Approved only by the owner on the Monday page, bound to this file's sha256 (attach_audiovisual_audio monday_audio_approval, D8). Claude does not fill this."
 }

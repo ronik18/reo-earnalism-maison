@@ -1,168 +1,168 @@
 {
- "schema": "earnalism.audiovisual-clearance-evidence.v1",
- "status": "DRAFT_PENDING_OWNER_APPROVAL",
- "edition_slug": "samapti",
- "edition_id": "2be3bc99-f143-4aa4-b080-ade26f7e381a",
- "source_revision_id": "4fc616f0-bcb1-4fbb-b05d-904b33df49de",
- "source_content_sha256": "56ae47a79cdaa005540dea9b48f4c346cb85286183b9be2e2db139a29050ccd1",
- "formats": [
-  "reader",
-  "audio"
- ],
- "audio_sha256": [
-  "94db772d9675b75375d39d382a7f0998f6e4fe4b2d6ca96a93209d8090b98349"
- ],
- "timing_json_sha256": "72a9b54335007be1d86422d1947d463303c8e93a8756c0d0a60bd3475b213519",
- "generators": [
-  {
-   "job_ids": [
-    "narration-4d5c214c-c1of2",
-    "narration-4d5c214c-c2of2",
-    "narration-4d5c214c-c1of2-u1",
-    "narration-4d5c214c-c2of2-u1"
-   ],
-   "licence": "Apache-2.0",
-   "model": "ai4bharat/indic-parler-tts",
-   "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca",
-   "voice": "bn_arnav::story"
-  }
- ],
- "cast": {
-  "cast_sha256": "50147ee7fe0b6d827c794eea070e480dc66c77d3e532bda4f0869ce4ddaf92cd",
-  "narrator": "Aditi",
-  "characters": {
-   "অপূর্ব্ব": "Arnav",
-   "অপূর্ব্বর মা": "Riya",
-   "ঈশান": "Arnav",
-   "কনে": "Riya",
-   "ডাকের রানার": "Arnav",
-   "দাসী": "Riya",
-   "বনমালী": "Arnav",
-   "ভগ্নী": "Riya",
-   "ভগ্নীপতি": "Arnav",
-   "মৃন্ময়ী": "Riya"
-  },
-  "voices": [
-   "Aditi",
-   "Arnav",
-   "Riya"
+  "schema": "earnalism.audiovisual-clearance-evidence.v1",
+  "status": "DRAFT_PENDING_OWNER_APPROVAL",
+  "edition_slug": "samapti",
+  "edition_id": "2be3bc99-f143-4aa4-b080-ade26f7e381a",
+  "source_revision_id": "4fc616f0-bcb1-4fbb-b05d-904b33df49de",
+  "source_content_sha256": "56ae47a79cdaa005540dea9b48f4c346cb85286183b9be2e2db139a29050ccd1",
+  "formats": [
+    "reader",
+    "audio"
   ],
-  "source": "production/audiovisual/samapti/maison/bundle/timing.json provenance.units.56dd1bfe-b05c-4fbc-813c-387b7b23c240 cast/unit_voices"
- },
- "dry_narration": true,
- "music": null,
- "narration_only_release": {
-  "approval_file": "maison/narration-only-approval.json",
-  "approval_sha256": "115bd94474a99cc0753ce75c1503bd0c0260c42332bd2aabab06d3ea2459b959",
-  "decision": "Go with second",
-  "films_required": false,
-  "jobs": [
-   {
-    "job_id": "narration-4d5c214c",
-    "score": 93.2,
-    "takes_set_sha256": "5d79848f87395cb57c6be20e0b174049d5eebbb34558397ec1ad8ed975c0524d"
-   }
+  "audio_sha256": [
+    "94db772d9675b75375d39d382a7f0998f6e4fe4b2d6ca96a93209d8090b98349"
   ],
-  "score_bed": null
- },
- "territories": [
-  "IN",
-  "US",
-  "GB",
-  "SG",
-  "PH",
-  "TH"
- ],
- "territories_note": "must equal the active whitelist (contracts/publication-policy.json / MAISON_PUBLICATION_TERRITORIES)",
- "term_per_territory": {
-  "IN": {
-   "region": "India",
-   "status": "public_domain",
-   "expired_end_of": 2001,
-   "public_domain_from": 2002,
-   "rule": "Copyright Act 1957 s.22: life + 60 years from the year following death",
-   "source": "https://copyright.gov.in/Copyright_Act_1957/chapter_v.html"
+  "timing_json_sha256": "72a9b54335007be1d86422d1947d463303c8e93a8756c0d0a60bd3475b213519",
+  "generators": [
+    {
+      "job_ids": [
+        "narration-4d5c214c-c1of2",
+        "narration-4d5c214c-c2of2",
+        "narration-4d5c214c-c1of2-u1",
+        "narration-4d5c214c-c2of2-u1"
+      ],
+      "licence": "Apache-2.0",
+      "model": "ai4bharat/indic-parler-tts",
+      "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca",
+      "voice": "multi-voice cast: Aditi, Arnav, Riya"
+    }
+  ],
+  "cast": {
+    "cast_sha256": "50147ee7fe0b6d827c794eea070e480dc66c77d3e532bda4f0869ce4ddaf92cd",
+    "narrator": "Aditi",
+    "characters": {
+      "অপূর্ব্ব": "Arnav",
+      "অপূর্ব্বর মা": "Riya",
+      "ঈশান": "Arnav",
+      "কনে": "Riya",
+      "ডাকের রানার": "Arnav",
+      "দাসী": "Riya",
+      "বনমালী": "Arnav",
+      "ভগ্নী": "Riya",
+      "ভগ্নীপতি": "Arnav",
+      "মৃন্ময়ী": "Riya"
+    },
+    "voices": [
+      "Aditi",
+      "Arnav",
+      "Riya"
+    ],
+    "source": "production/audiovisual/samapti/maison/bundle/timing.json provenance.units.56dd1bfe-b05c-4fbc-813c-387b7b23c240 cast/unit_voices"
   },
-  "US": {
-   "region": "United States",
-   "status": "public_domain",
-   "expired_end_of": 1989,
-   "public_domain_from": 1990,
-   "rule": "17 U.S.C. 304 / Circular 15a: works first published 95 or more years ago (before 1 January 1931 in 2026) are in the public domain",
-   "source": "https://www.copyright.gov/circs/circ15a.pdf"
+  "dry_narration": true,
+  "music": null,
+  "narration_only_release": {
+    "approval_file": "maison/narration-only-approval.json",
+    "approval_sha256": "115bd94474a99cc0753ce75c1503bd0c0260c42332bd2aabab06d3ea2459b959",
+    "decision": "Go with second",
+    "films_required": false,
+    "jobs": [
+      {
+        "job_id": "narration-4d5c214c",
+        "score": 93.2,
+        "takes_set_sha256": "5d79848f87395cb57c6be20e0b174049d5eebbb34558397ec1ad8ed975c0524d"
+      }
+    ],
+    "score_bed": null
   },
-  "GB": {
-   "region": "United Kingdom",
-   "status": "public_domain",
-   "expired_end_of": 2011,
-   "public_domain_from": 2012,
-   "rule": "CDPA 1988 s.12: life + 70 years from the end of the calendar year of death",
-   "source": "https://www.legislation.gov.uk/ukpga/1988/48/section/12"
+  "territories": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+  ],
+  "territories_note": "must equal the active whitelist (contracts/publication-policy.json / MAISON_PUBLICATION_TERRITORIES)",
+  "term_per_territory": {
+    "IN": {
+      "region": "India",
+      "status": "public_domain",
+      "expired_end_of": 2001,
+      "public_domain_from": 2002,
+      "rule": "Copyright Act 1957 s.22: life + 60 years from the year following death",
+      "source": "https://copyright.gov.in/Copyright_Act_1957/chapter_v.html"
+    },
+    "US": {
+      "region": "United States",
+      "status": "public_domain",
+      "expired_end_of": 1989,
+      "public_domain_from": 1990,
+      "rule": "17 U.S.C. 304 / Circular 15a: works first published 95 or more years ago (before 1 January 1931 in 2026) are in the public domain",
+      "source": "https://www.copyright.gov/circs/circ15a.pdf"
+    },
+    "GB": {
+      "region": "United Kingdom",
+      "status": "public_domain",
+      "expired_end_of": 2011,
+      "public_domain_from": 2012,
+      "rule": "CDPA 1988 s.12: life + 70 years from the end of the calendar year of death",
+      "source": "https://www.legislation.gov.uk/ukpga/1988/48/section/12"
+    },
+    "SG": {
+      "region": "Singapore",
+      "status": "public_domain",
+      "expired_end_of": 2011,
+      "public_domain_from": 2012,
+      "rule": "Copyright Act 2021 s.114: life + 70; terms already expired under the earlier life + 50 rule (before the 2004 extension) are not revived",
+      "source": "https://sso.agc.gov.sg/Act/CA2021?ProvIds=P13-&ViewType=Advance&WiAl=1"
+    },
+    "PH": {
+      "region": "Philippines",
+      "status": "public_domain",
+      "expired_end_of": 1991,
+      "public_domain_from": 1992,
+      "rule": "IP Code s.213.1: life + 50 years from the year following death",
+      "source": "https://ilaw.ipophil.gov.ph/pluginfile.php/146/mod_resource/content/2/Philippine%20IP%20Code.pdf"
+    },
+    "TH": {
+      "region": "Thailand",
+      "status": "public_domain",
+      "expired_end_of": 1991,
+      "public_domain_from": 1992,
+      "rule": "Copyright Act B.E. 2537 s.19: life + 50 years from the death of the author (screened conservatively to the end of that year)",
+      "source": "https://web2026.ipthailand.go.th/wp-content/uploads/2025/05/COPYRIGHT-ACT-B.E.-2537-1994.pdf"
+    }
   },
-  "SG": {
-   "region": "Singapore",
-   "status": "public_domain",
-   "expired_end_of": 2011,
-   "public_domain_from": 2012,
-   "rule": "Copyright Act 2021 s.114: life + 70; terms already expired under the earlier life + 50 rule (before the 2004 extension) are not revived",
-   "source": "https://sso.agc.gov.sg/Act/CA2021?ProvIds=P13-&ViewType=Advance&WiAl=1"
+  "term_source": {
+    "ref": "docs/evidence/publication-clearance-samapti-draft.json books.samapti.territory_terms",
+    "sha256": "f325eb524dbc353d2e420d32a220d856d29a3191da00ea04c51fd613cf64ffad",
+    "note": "owner-approved on the Monday page on 26 Nov 2026 (docs/evidence/release-20261125-revenue-phases-5-9.md, \"13 titles published\"); only the six active territories are carried here"
   },
-  "PH": {
-   "region": "Philippines",
-   "status": "public_domain",
-   "expired_end_of": 1991,
-   "public_domain_from": 1992,
-   "rule": "IP Code s.213.1: life + 50 years from the year following death",
-   "source": "https://ilaw.ipophil.gov.ph/pluginfile.php/146/mod_resource/content/2/Philippine%20IP%20Code.pdf"
+  "text_source_licence": {
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "সমাপ্তি by রবীন্দ্রনাথ ঠাকুর; Bengali Wikisource transcription and its contributors.",
+    "contributors_url": "https://bn.wikisource.org/w/index.php?title=%E0%A6%95%E0%A6%A5%E0%A6%BE-%E0%A6%9A%E0%A6%A4%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%AF%E0%A6%BC/%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BF&action=history",
+    "scope": "Applies to the source-derived transcription and formatting only, not covers, Earnalism branding or software.",
+    "author": "রবীন্দ্রনাথ ঠাকুর",
+    "author_died": 1941,
+    "first_published": 1894,
+    "text_source_ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%95%E0%A6%A5%E0%A6%BE-%E0%A6%9A%E0%A6%A4%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%AF%E0%A6%BC/%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BF&oldid=1624597",
+    "text_clearance": "docs/evidence/publication-clearance-samapti-draft.json (books.samapti, owner-approved on the Monday page 26 Nov 2026)"
   },
-  "TH": {
-   "region": "Thailand",
-   "status": "public_domain",
-   "expired_end_of": 1991,
-   "public_domain_from": 1992,
-   "rule": "Copyright Act B.E. 2537 s.19: life + 50 years from the death of the author (screened conservatively to the end of that year)",
-   "source": "https://web2026.ipthailand.go.th/wp-content/uploads/2025/05/COPYRIGHT-ACT-B.E.-2537-1994.pdf"
-  }
- },
- "term_source": {
-  "ref": "docs/evidence/publication-clearance-samapti-draft.json books.samapti.territory_terms",
-  "sha256": "f325eb524dbc353d2e420d32a220d856d29a3191da00ea04c51fd613cf64ffad",
-  "note": "owner-approved on the Monday page on 26 Nov 2026 (docs/evidence/release-20261125-revenue-phases-5-9.md, \"13 titles published\"); only the six active territories are carried here"
- },
- "text_source_licence": {
-  "license": "CC-BY-SA-4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "attribution": "সমাপ্তি by রবীন্দ্রনাথ ঠাকুর; Bengali Wikisource transcription and its contributors.",
-  "contributors_url": "https://bn.wikisource.org/w/index.php?title=%E0%A6%95%E0%A6%A5%E0%A6%BE-%E0%A6%9A%E0%A6%A4%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%AF%E0%A6%BC/%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BF&action=history",
-  "scope": "Applies to the source-derived transcription and formatting only, not covers, Earnalism branding or software.",
-  "author": "রবীন্দ্রনাথ ঠাকুর",
-  "author_died": 1941,
-  "first_published": 1894,
-  "text_source_ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%95%E0%A6%A5%E0%A6%BE-%E0%A6%9A%E0%A6%A4%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%AF%E0%A6%BC/%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BF&oldid=1624597",
-  "text_clearance": "docs/evidence/publication-clearance-samapti-draft.json (books.samapti, owner-approved on the Monday page 26 Nov 2026)"
- },
- "cover_provenance": {
-  "ref": "library/intake/samapti/cover_provenance.json",
-  "sha256": "c196e4ed794c68e519c87618769f987ad7f849076def8e6ade17b31f1990b7e3",
-  "note": "the audio release reuses the edition's Monday-approved covers; no new artwork"
- },
- "labels": {
-  "narration": "AI narration (Earnalism Voice, ai4bharat/indic-parler-tts, Apache-2.0)"
- },
- "owner_decisions": {
-  "narration": {
-   "quote": "Approve all",
-   "date": "2026-11-29",
-   "recorded_in": "docs/OWNER_TASKS.md (\"Recast narrations approved\")",
-   "covers": "the takes current at review, takes_set_sha256 prefix 5d79848f8739, including the lines the check left as \"listen\""
+  "cover_provenance": {
+    "ref": "library/intake/samapti/cover_provenance.json",
+    "sha256": "c196e4ed794c68e519c87618769f987ad7f849076def8e6ade17b31f1990b7e3",
+    "note": "the audio release reuses the edition's Monday-approved covers; no new artwork"
   },
-  "release": {
-   "quote": "Go with second",
-   "date": "2026-11-29",
-   "recorded_in": "docs/OWNER_TASKS.md (\"Listen now, narration only\")",
-   "option": "bundle-audio has a narration-only mode, without the background music, so Listen could go out sooner; that changes the order the toolkit enforces"
-  }
- },
- "owner_approval": null,
- "owner_approval_note": "Approved only by the owner on the Monday page, bound to this file's sha256 (attach_audiovisual_audio monday_audio_approval, D8). Claude does not fill this."
+  "labels": {
+    "narration": "AI narration (Earnalism Voice, ai4bharat/indic-parler-tts, Apache-2.0)"
+  },
+  "owner_decisions": {
+    "narration": {
+      "quote": "Approve all",
+      "date": "2026-11-29",
+      "recorded_in": "docs/OWNER_TASKS.md (\"Recast narrations approved\")",
+      "covers": "the takes current at review, takes_set_sha256 prefix 5d79848f8739, including the lines the check left as \"listen\""
+    },
+    "release": {
+      "quote": "Go with second",
+      "date": "2026-11-29",
+      "recorded_in": "docs/OWNER_TASKS.md (\"Listen now, narration only\")",
+      "option": "bundle-audio has a narration-only mode, without the background music, so Listen could go out sooner; that changes the order the toolkit enforces"
+    }
+  },
+  "owner_approval": null,
+  "owner_approval_note": "Approved only by the owner on the Monday page, bound to this file's sha256 (attach_audiovisual_audio monday_audio_approval, D8). Claude does not fill this."
 }
