@@ -371,3 +371,27 @@ class SceneVoiceTests(unittest.TestCase):
         self.assertIn(f"scene {first}: boundary inside unit {first}-", out)
         self.assertIn("has no measured pause of at least 0.15 s within tolerance of its text position", out)
         self.assertFalse(self.voice_dir().exists())
+
+    # ---------------------------------------------------------------- Task 5: scene-timing reads the manifest
+    def test_scene_timing_rederives_scene_voice_timing(self):
+        self.ready()
+        film_dir = self.root / "film" / "film-01"
+        for sc in self.scenes():
+            sid = sc["scene_id"]
+            tf = cli._timing_path(film_dir, sid)
+            before = tf.read_bytes()
+            code, out = run("scene-timing", "--root", self.root, "--film", 1, "--scene", sid)
+            self.assertEqual(code, 0, out)
+            self.assertIn("scene-voice", out)
+            self.assertEqual(tf.read_bytes(), before)
+
+    def test_scene_timing_refuses_edited_scene_voice(self):
+        self.ready()
+        sid = self.scenes()[0]["scene_id"]
+        wav = self.voice_dir() / f"{sid}.wav"
+        b = bytearray(wav.read_bytes())
+        b[len(b) // 2] ^= 0x01   # one sample changed
+        wav.write_bytes(bytes(b))
+        code, out = run("scene-timing", "--root", self.root, "--film", 1, "--scene", sid)
+        self.assertEqual(code, 2, out)
+        self.assertIn(f"{sid}.scene-voice.json", out)

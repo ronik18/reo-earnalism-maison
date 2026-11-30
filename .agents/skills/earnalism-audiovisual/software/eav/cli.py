@@ -8476,6 +8476,9 @@ def cmd_scene_timing(args):
     voice = film_dir / "voice" / f"{args.scene}.wav"
     if not voice.is_file():
         raise Stop(f"scene {args.scene} has no voice {voice}", next_action(rec.root))
+    sv = _scene_voice_manifest_path(film_dir, args.scene)
+    if sv.is_file():   # built by scene-voice from the owner-approved Parler narration
+        return _scene_timing_from_scene_voice(rec, plan, sc, t, args.film, voice, sv)
     manifest_path = film_dir / "voice" / f"{args.scene}.passages.json"
     rows, breaths, bounds_ = [], [], []
     if manifest_path.is_file():
@@ -8572,6 +8575,85 @@ def _boundary_in_unit(scs, per_scene, timing, track_wav):
     raise Stop("the film's voice units do not spell its scenes", "Report as a bug")
 
 
+def _scene_voice_json(doc) -> str:
+    """The exact text scene-voice and scene-timing write, so a re-derivation is byte for byte the same."""
+    return json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
+
+
+def _scene_timing_from_scene_voice(rec, plan, sc, t, film_no, voice: Path, man_path: Path) -> int:
+    """scene-timing of a scene voice built by scene-voice: the timing is re-derived from its manifest (unit edges)
+    and the wav (pauses inside units), never from the punctuation of a hand-placed wav; idempotent."""
+    sid = sc["scene_id"]
+    man = _json(man_path)
+    rebuild = f"{PROG} scene-voice {man.get('job_id')} --root {rec.root} --film {film_no} (rebuild the scene voices)"
+    if man.get("schema") != SCENE_VOICE_SCHEMA or man.get("wav_sha256") != sha256_file(voice):
+        raise Stop(f"{voice} is not the wav its scene-voice manifest {man_path} records", rebuild)
+    job = _find(rec, man.get("job_id"))
+    if job is None:
+        raise Stop(f"the scene-voice manifest {man_path} names unknown job {man.get('job_id')!r}", rebuild)
+    style = job.get("style")
+    units = voice_units(sc, {"description": ""}, None, plan["language"], *([style] if style is not None else []))
+    try:
+        units = scenevoice.scene_units(sc, units)
+    except ValueError as e:
+        raise Stop(str(e), rebuild) from None
+    offs = [{k: u[k] for k in ("unit_key", "start", "end")} for u in man.get("units") or []]
+    if [u["unit_key"] for u in units] != [o["unit_key"] for o in offs]:
+        raise Stop(f"the scene-voice manifest {man_path} names other units than scene {sid} has now", rebuild)
+    tim = _scene_voice_timing(sc, plan["language"], units, offs, voice)
+    path = _timing_path(rec.root / "film" / t, sid)
+    text = _scene_voice_json(tim)
+    same = path.is_file() and path.read_text(encoding="utf-8") == text
+    if not same:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        rec.add_artifact("scene_timing", path, {"target": t, "scene": sid, "job_id": man["job_id"],
+                                                "takes_set_sha256": man.get("takes_set_sha256")})
+    rows = tim["timing"]
+    print(f"Timed {len(rows)} row(s) of {sid} from its scene-voice manifest (unit edges from the film track, "
+          f"pauses measured inside units): speech {rows[0]['start']:.2f}-{rows[-1]['end']:.2f} s of "
+          f"{tim['length_s']:.2f} s; {path} " + ("unchanged." if same else "written."))
+    return 0
+
+
+def _scene_voice_timing(sc, lang, units, offs, wav: Path) -> dict:
+    """The TIMING_SCHEMA document of a scene voice (scene-voice writes it; scene-timing re-derives it from the
+    manifest): unit edges from the film track (offs, in scene-wav seconds), each unit timed inside by
+    scenevoice.unit_rows at the pauses measured on the scene wav. Stops when a unit's rows do not spell it or the
+    scene's beats do not hold."""
+    sid = sc["scene_id"]
+    pauses = retime.detect_pauses(wav, SCENE_VOICE_PAUSE_DB, shotplan.BREATH_MIN_S)
+    rows, breaths = [], []
+    for u, o in zip(units, offs):
+        try:
+            got, br = scenevoice.unit_rows(u["text"], o["start"], o["end"], pauses)
+        except ValueError as e:
+            raise Stop(f"scene {sid}: unit {u['unit_key']}: {e}", "Report as a bug") from None
+        rows += [{"start": round(r["start"], 3), "end": round(r["end"], 3), "text": r["text"],
+                  "split": r["split"], "unit_key": u["unit_key"]} for r in got]
+        breaths += [{"start": round(p[0], 3), "end": round(p[1], 3), "unit_key": u["unit_key"]} for p in br]
+    text, _ = _scene_text(sc, lang)
+    try:
+        shotplan.beats(text, rows)
+    except ValueError as e:
+        raise Stop(f"scene {sid}: its timing does not hold ({e})", "Report as a bug") from None
+    length = len(retime.read(wav)) / retime.SR
+    wav_sha = sha256_file(wav)
+    tim = {"schema": TIMING_SCHEMA, "scene": sid, "source": "scene_voice", "timing": rows, "breaths": breaths,
+           "boundaries": [{"unit_key": o["unit_key"], "start": round(o["start"], 3),
+                           "end": round(o["end"], 3)} for o in offs],
+           "position_tolerance": TIMING_TOLERANCE, "length_s": round(length, 3),
+           "speech_start": rows[0]["start"], "speech_end": rows[-1]["end"],
+           "lead_in_s": round(rows[0]["start"], 3), "tail_s": round(length - rows[-1]["end"], 3),
+           "r9_lead_in_ok": passages.LEAD_IN_RANGE[0] <= rows[0]["start"] <= passages.LEAD_IN_RANGE[1],
+           "voice_sha256": wav_sha,
+           "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation "
+                     "matched by position to measured pauses (retime.match_pauses), every other pause of at "
+                     f"least {shotplan.BREATH_MIN_S:g} s a breath split by position (scenevoice.unit_rows)",
+           "threshold_db": SCENE_VOICE_PAUSE_DB, "min_pause_s": shotplan.BREATH_MIN_S}
+    return tim
+
+
 def cmd_scene_voice(args):
     """eav scene-voice <narration job> --film N (owner decision C, 30 Nov 2026): every scene voice of a film and its
     timing, cut from the owner-approved Parler narration (_approved_take_set). The whole film track is rendered once
@@ -8620,22 +8702,7 @@ def cmd_scene_voice(args):
             span = len(x) - n_lead - int(round(scenevoice.TAIL * retime.SR))
             if len(y) != len(x) or not np.array_equal(y[n_lead:n_lead + span], track[a:a + span]):
                 raise Stop(f"scene {sid}: the written voice does not keep the film track's samples", "Report as a bug")
-            pauses = retime.detect_pauses(wav, SCENE_VOICE_PAUSE_DB, shotplan.BREATH_MIN_S)
-            rows, breaths = [], []
-            for u, o in zip(units, offs):
-                try:
-                    got, br = scenevoice.unit_rows(u["text"], o["start"], o["end"], pauses)
-                except ValueError as e:
-                    raise Stop(f"scene {sid}: unit {u['unit_key']}: {e}", "Report as a bug") from None
-                rows += [{"start": round(r["start"], 3), "end": round(r["end"], 3), "text": r["text"],
-                          "split": r["split"], "unit_key": u["unit_key"]} for r in got]
-                breaths += [{"start": round(p[0], 3), "end": round(p[1], 3), "unit_key": u["unit_key"]} for p in br]
-            text, _ = _scene_text(sc, lang)
-            try:
-                shotplan.beats(text, rows)
-            except ValueError as e:
-                raise Stop(f"scene {sid}: its timing does not hold ({e})", "Report as a bug") from None
-            length = len(x) / retime.SR
+            tim = _scene_voice_timing(sc, lang, units, offs, wav)
             wav_sha = sha256_file(wav)
             man = {"schema": SCENE_VOICE_SCHEMA, "scene": sid, "target": t, "job_id": job["job_id"],
                    "takes_set_sha256": digest, "quality_score": ok["score"],
@@ -8646,20 +8713,8 @@ def cmd_scene_voice(args):
                    "room_tone": {k: room[k] for k in ("dbfs", "fade_ms", "smooth_ms")},
                    "track_sha256": prov["track_sha256"], "wav_sha256": wav_sha,
                    "method": "eav.cli scene-voice: cli._measured_track sliced at unit edges (scenevoice.slice_scene)"}
-            tim = {"schema": TIMING_SCHEMA, "scene": sid, "source": "scene_voice", "timing": rows, "breaths": breaths,
-                   "boundaries": [{"unit_key": o["unit_key"], "start": round(o["start"], 3),
-                                   "end": round(o["end"], 3)} for o in offs],
-                   "position_tolerance": TIMING_TOLERANCE, "length_s": round(length, 3),
-                   "speech_start": rows[0]["start"], "speech_end": rows[-1]["end"],
-                   "lead_in_s": round(rows[0]["start"], 3), "tail_s": round(length - rows[-1]["end"], 3),
-                   "r9_lead_in_ok": passages.LEAD_IN_RANGE[0] <= rows[0]["start"] <= passages.LEAD_IN_RANGE[1],
-                   "voice_sha256": wav_sha,
-                   "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation "
-                             "matched by position to measured pauses (retime.match_pauses), every other pause of at "
-                             f"least {shotplan.BREATH_MIN_S:g} s a breath split by position (scenevoice.unit_rows)",
-                   "threshold_db": SCENE_VOICE_PAUSE_DB, "min_pause_s": shotplan.BREATH_MIN_S}
             for name, doc in ((f"{sid}.scene-voice.json", man), (f"{sid}.timing.json", tim)):
-                (td / name).write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                (td / name).write_text(_scene_voice_json(doc), encoding="utf-8")
             built[film_dir / "voice" / f"{sid}.wav"] = wav
             built[_scene_voice_manifest_path(film_dir, sid)] = td / f"{sid}.scene-voice.json"
             built[_timing_path(film_dir, sid)] = td / f"{sid}.timing.json"
