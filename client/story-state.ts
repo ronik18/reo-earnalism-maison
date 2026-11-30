@@ -123,3 +123,20 @@ export function hostMove(
 export function handoverProceeds(trigger: "manual" | "screen_off", exact: boolean): boolean {
   return trigger === "manual" || exact;
 }
+
+/** What the island shows. `compact` is the docked mini-player bar; the other flags say which parts are on the page. */
+export interface IslandView { compact: boolean; heading: boolean; partLine: boolean; modeSwitch: boolean; close: boolean }
+
+/**
+ * What the island shows (§3.3 "mini player", §4.3). On the play page: the whole island, heading, part line and switch,
+ * with no Close player (there the island is the page: closing it would leave no heading and no way back to Film).
+ * Docked in #persistent-media on any other page in Audio only: while the player is minimized, only the compact
+ * mini-player bar (Open full player, Close player, the audio element, skip and status: the docked player's controls
+ * and size before Play story); expanded, the heading and part line come back. The mode switch stays on the play page.
+ * Hidden parts leave the page and the accessibility tree; they are not just drawn small.
+ */
+export function islandView(s: { mode: Mode; onPlayPage: boolean; playerMini: boolean }): IslandView {
+  if (s.onPlayPage || s.mode === "film")
+    return { compact: false, heading: true, partLine: true, modeSwitch: s.onPlayPage, close: false };
+  return { compact: s.playerMini, heading: !s.playerMini, partLine: !s.playerMini, modeSwitch: false, close: true };
+}

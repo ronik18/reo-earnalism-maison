@@ -10,6 +10,7 @@ import {
   handoverStart,
   hostMove,
   handoverProceeds,
+  islandView,
   type Mode,
 } from "./story-state.ts";
 
@@ -124,4 +125,22 @@ test("handoverProceeds: a screen-off switch needs an exact place; a manual switc
   assert.equal(handoverProceeds("screen_off", false), false); // unmapped, unreleased, failed or no place: the film stays paused
   assert.equal(handoverProceeds("manual", true), true);
   assert.equal(handoverProceeds("manual", false), true); // the reader asked: open the part start and say so
+});
+
+test("islandView: the whole island on the play page; only the compact mini-player bar when docked elsewhere and minimized", () => {
+  // On the play page, in either mode and whatever the player's own minimized state: heading, part line and switch, and
+  // no Close player (the island is the page there: Task 6 M1).
+  for (const mode of ["audio", "film"] as const)
+    for (const playerMini of [false, true])
+      assert.deepEqual(islandView({ mode, onPlayPage: true, playerMini }),
+        { compact: false, heading: true, partLine: true, modeSwitch: true, close: false }, `${mode} ${playerMini}`);
+  // Docked on another page in Audio only, minimized: the compact bar only.
+  assert.deepEqual(islandView({ mode: "audio", onPlayPage: false, playerMini: true }),
+    { compact: true, heading: false, partLine: false, modeSwitch: false, close: true });
+  // Docked and expanded ("Open full player"): heading and part line come back; the switch stays on the play page.
+  assert.deepEqual(islandView({ mode: "audio", onPlayPage: false, playerMini: false }),
+    { compact: false, heading: true, partLine: true, modeSwitch: false, close: true });
+  // Film is an ordinary page, never docked.
+  assert.equal(islandView({ mode: "film", onPlayPage: false, playerMini: true }).compact, false);
+  assert.equal(islandView({ mode: "film", onPlayPage: false, playerMini: true }).modeSwitch, false);
 });

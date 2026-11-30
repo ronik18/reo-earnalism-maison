@@ -390,6 +390,12 @@ body.room-focused{background:var(--paper),#1A0E12;--surface:#2A1820;--raised:#35
 .room-focused .play-mode button[aria-disabled=true],.room-focused .room-page .play-mode button[aria-disabled=true]{opacity:.45;cursor:not-allowed}
 .room-focused .play-mode button[aria-disabled=true]:hover,.room-focused .room-page .play-mode button[aria-disabled=true]:hover{border-color:var(--line)}
 .room-focused .play-mode :focus-visible{outline-color:var(--gold-on-dark)}
+/* The docked Play story island off the play page, minimized: only the compact mini-player bar (the docked player's
+   shape before Play story). The heading, part line and switch are not rendered or carry [hidden]; the island's own
+   live region stays in the accessibility tree but takes no room. */
+.play-story-docked>.play-mode-status{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.play-story-docked .player-mini>header>div:empty{display:none}
+.play-story-docked .player-mini>header{justify-content:flex-start}
 .icon-button svg{width:24px;height:24px}
 
 /* night first: the reader's theme reaches the header; the logo stays unaltered on its ivory plate (.room-logo-mini) */

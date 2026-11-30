@@ -17,6 +17,7 @@ import {
   currentHighlight,
   followScrollDelta,
   isUserScroll,
+  comfortChangeScrolls,
   mapFailed,
   mapFetchPlan,
   type MapEntry,
@@ -1050,6 +1051,8 @@ function Reader({ boot }: { boot: Boot }) {
   }, []);
   function pref<K extends keyof Preferences>(key: K, value: Preferences[K]) {
     if (latestPreferences.current[key] === value) return; // a step against an end stop changes nothing
+    // The new layout's scroll anchoring is not the reader's hand: follow-along keeps re-centring (no 5 s pause).
+    if (comfortChangeScrolls(key)) ownScroll();
     const next = { ...latestPreferences.current, [key]: value };
     latestPreferences.current = next;
     setPreferences(next);
