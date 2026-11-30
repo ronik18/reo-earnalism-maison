@@ -82,3 +82,35 @@
   - **Privacy:** says accounts are for adults aged 18 or older in every country served.
   - **Contact:** shows the email address only, because the support form is not configured in production. The adult notice belongs to the form and appears only with it.
 - **Not certified here:** the deferred-region 403 from a real BR, MY or ID connection. A request with a hand-set country header can't fake Cloudflare's country, so it proves nothing. The behaviour is covered by the reviewed tests.
+
+## Third release, 30 Nov 2026: narration-only Listen, audiovisual tooling, per-title Modal caps (#89, #90)
+
+- **Owner instruction:** "Yes, ship when green" (30 Nov 2026).
+- **Merges:**
+  - ronik18/reo-earnalism-maison#89: merge `608edfa`; CI passed on its head `0166178`.
+  - ronik18/reo-earnalism-maison#90: merge `60f969c`.
+- **First build failed:** deploy `dep-dc6ffcs9v7es73dnvarg` (`608edfa`) failed in the Docker frontend stage.
+  - Cause: `npm run check` hit ENOENT. Client tests from #88 read `contracts/payload-examples.json`, `contracts/api-contracts.md`, `contracts/sentence-split-golden.json`, `static/maison/app.css` and `static/maison/room/room.css`, but the stage copied only `openapi.yaml` and `offline-worker.js`.
+  - Effect: production stayed on `c3d0fd7`, and no migrations ran.
+  - Fix (#90): the frontend stage copies `contracts/` and `static/`. A copy of exactly what the stage receives gave 111/111 client checks passing.
+  - `STATIC_RELEASE_ID` was set back to the previous release while the fix was prepared.
+- **Restore point:** `2026-11-30T04:11:28Z`, WAL LSN `0/7FC6428`, 92 migrations.
+- **Migrations:** 5, applied by the pre-deploy command, which was then removed (97 in total):
+  - `accounts 0007_reader_theme_system`, `accounts 0009_merge_…`;
+  - `library 0008_r2_film_assets`, `library 0009_timingmap_chapters`, `library 0012_merge_…`.
+- **Static release:** `25e3f9d19793f7a8c42f2e05d4344879c43d2694ea3d52d17e9d1a745a98d479`, 229 files from a clean build. Uploaded 229 × 200 and verified 229/229.
+- **Deploy:** `dep-dc6fvvc9v7es73dpcj50`, commit `60f969c`, live at 05:02:55Z.
+- **Rollback:**
+  1. Set `STATIC_RELEASE_ID` to `3304046e5ce1236ffd5990e0962da0afc5b70009eff407943a28665d70fba3ae` and redeploy `c3d0fd7`.
+  2. The five new migrations are additive. Roll back the schema only from the restore point.
+- **Live checks (Chromium, desktop 1440×900 and phone 390×844):**
+  - These all return 200 with no console errors and no overflow: `/en/`, Explore, Pass, Terms, the বিচারক and Selfish Giant title pages, and the Selfish Giant reader.
+  - `/en/listen/<বিচারক>/` signed out redirects to sign-in.
+  - `/en/staff/review/` signed out returns 302.
+  - Every page loads the new static release.
+  - **Not certified:** signed-in member audio playback on production.
+- **Monday page:**
+  - Dry run `job-dc6g7gdg1s2s73cet84g`, then `job-dc6g8mou01pc73c9qng0`, queued 7 pending clearance items: `audiovisual-clearance-<slug>-20261130.json` for thakurda, madhyabartini, megh-o-roudra, samapti, prayashchitta, apad and manbhanjan. Each is labelled with its duration, score and take prefix.
+  - বিচারক's approved audio record and its film record were skipped.
+  - Nothing is staged or published until the owner approves each item.
+- **Film path:** shipped but off. No `MAISON_VIDEO_PROVIDER` / video flag is set on Render.
