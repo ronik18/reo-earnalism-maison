@@ -19,11 +19,14 @@ references/voices-elevenlabs.json. The spoken title, author and closing are neve
 source's title and author, else --title/--author, and --closing always.
 
 The ledger (§6, `production/audiovisual/elevenlabs-ledger.json`, schema eav.eleven-ledger/1) holds one row per
-generation, keyed by sha256 of (model, voice id, settings, exact tagged script). A take is identified across every
+generation, keyed by sha256 of (model, voice id, settings, exact tagged script). The hash rule: the operator sends
+ElevenLabs exactly the script file's text with its outer whitespace stripped; the billed characters, the key and
+the script_sha256 that settle, issue and release match are all of that text. A take is identified across every
 split by (title, edition, take id, voice), never by the random job_draft. `reserve` adds a row per tagged script
 before it is generated and refuses (exit 2, nothing written): a script whose words are not the take's, or that
 breaks the tag rules (passages.check_passage_scripts; a dialogue take may open on [softly]); a take already
-generated that is not a recorded `--redo`; a redo that would be round 4; a take issued and never settled ("possibly
+generated that is not a recorded `--redo`, or whose script (same title and voice) was already generated or issued
+under another take id, as a re-split renumbers takes; a redo that would be round 4; a take issued and never settled ("possibly
 generated"); a `--remaining` above what the last settle left of MONTHLY_CREDITS (unless `--reset-confirmed`); open
 reservations above `--remaining` - 15,000. `issue` marks a row immediately before its ElevenLabs call. `settle`
 marks the row of the generated script (take id + script sha256) generated with the credits the account billed; a
@@ -632,6 +635,15 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None,
                 continue
             done = [r for r in same if r["status"] == "generated"]
             key_done = any(r["key"] == key and r["status"] == "generated" for r in rows)
+            words = script_sha256(script)
+            moved = [r for r in rows if r["take_id"] != tid and r["status"] in ("generated", "issued")
+                     and r.get("title") == plan["title_slug"] and r["voice"] == entry["voice"]
+                     and r["script_sha256"] == words]    # the same words, renumbered by another split
+            if moved and tid not in redo:
+                refused.append(f"{tid}: the same words in the {entry['voice']} voice were already "
+                               f"{moved[0]['status']} as take {moved[0]['take_id']} ({moved[0]['job_draft']}); a new "
+                               f"take needs --redo {tid}=<voicecheck codes> or {tid}=owner:<note>")
+                continue
             rnd = len(done) + 1
             if key_done or done:
                 if tid not in redo:

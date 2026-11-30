@@ -158,6 +158,41 @@ class SplitTakesTest(_Tmp):
         self.assertEqual(got, {"title": "ঠাকুর্দ্দা\n", "author": "রবীন্দ্রনাথ ঠাকুর\n", "closing": "সমাপ্ত\n"})
         self.assertFalse(hasattr(eleven, "CLOSING"))
 
+    def test_moved_words_need_redo(self):
+        """Fix round 2: a re-split with another --cps renumbers the takes (f01s023-t02 becomes f01s023-t03); the
+        same words in the same voice, generated or issued under any take id, are refused without --redo."""
+        a = self._split("a")
+        code, text = run("split-takes", "film-01", "--root", self.root, "--out", self.root / "b", "--cps", 9.0,
+                         "--author", "রবীন্দ্রনাথ ঠাকুর", "--closing", "সমাপ্ত")
+        self.assertEqual(code, 0, text)
+        b = json.loads((self.root / "b" / "takes-plan.json").read_text(encoding="utf-8"))
+        old = next(t for t in a["takes"] if t["take_id"] == "f01s023-t02")
+        new = next(t for t in b["takes"] if t["take_id"] == "f01s023-t03")
+        self.assertEqual((old["text"], old["voice"]), (new["text"], new["voice"]))
+        ledger = self.tmp / "ledger.json"
+        for name, tid in (("a", "f01s023-t02"), ("b", "f01s023-t03")):
+            d = self.tmp / f"batch-{name}"
+            d.mkdir()
+            shutil.copy(self.root / name / f"{tid}.txt", d / f"{tid}.txt")
+        common = ("--ledger", ledger, "--remaining", 300000)
+        code, out = run("eleven", "reserve", "--plan", self.root / "a" / "takes-plan.json", "--scripts",
+                        self.tmp / "batch-a", *common)
+        self.assertEqual(code, 0, out)
+        sha = hashlib.sha256(old["text"].encode("utf-8")).hexdigest()
+        code, out = run("eleven", "issue", "--ledger", ledger, "--take", "f01s023-t02", "--script-sha256", sha)
+        self.assertEqual(code, 0, out)
+        for _ in range(2):      # issued, then generated
+            code, out = run("eleven", "reserve", "--plan", self.root / "b" / "takes-plan.json", "--scripts",
+                            self.tmp / "batch-b", *common)
+            self.assertEqual(code, 2, out)
+            self.assertIn("f01s023-t02", out)
+            code, out = run("eleven", "settle", "--ledger", ledger, "--take", "f01s023-t02", "--script-sha256", sha,
+                            "--generation-id", "g-1", "--flow-id", "f", "--session-id", "s",
+                            "--credits", len(old["text"]), "--usage-after", 50000)
+        code, out = run("eleven", "reserve", "--plan", self.root / "b" / "takes-plan.json", "--scripts",
+                        self.tmp / "batch-b", *common, "--redo", "f01s023-t03=owner:re-split")
+        self.assertEqual(code, 0, out)
+
     def test_assign_voices_deterministic(self):
         code, text = run("split-takes", "film-01", "--root", self.root, "--assign-voices")
         self.assertEqual(code, 0, text)
