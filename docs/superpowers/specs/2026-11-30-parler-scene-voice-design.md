@@ -90,6 +90,9 @@ All figures are stills plus film_clips at the rates in `production/audiovisual/r
 | Spec as written: 3 candidates per shot, Wan 1280×704 | 37.60 | 37.2 |
 | 3 candidates, Wan 896×512 | 30.71 | 28.8 |
 | 1 candidate per glide shot, Wan 896×512 | 16.51 | 16.6 |
+| `eav film-estimate` as built (1 candidate per shot, Wan 896×512; 4 stills jobs, 4 film_clips sessions) | 17.61 | 16.8 |
+
+- The tool's figure is the one the owner sees: US$17.61 / 16.8 CU (30 Nov 2026, read-only). Split as the owner ruled ("Keep the caps; rest on Colab"): US$4.55 on Modal within the US$5.34 left, the rest 12.9 CU on Colab. The earlier calculation (US$16.51) packed the sessions differently.
 
 - Pricing each scene alone, as `plan-shots` prints it today, is about twice as high, because every job pays the 900 s set-up.
 - Music is excluded. 28 ACE-Step scene jobs of 3 cues would be US$35.35 (26.0 CU). The owner's score route ("ACE-Step where the title stays within its cap, otherwise VCSL") makes it VCSL at US$0.
@@ -102,6 +105,7 @@ All figures are stills plus film_clips at the rates in `production/audiovisual/r
 - `eav film-estimate --root <title> --film N --rates <rates.json> [--candidates 1|3]` is read-only. It prints the `shotplan.r1_min` plan's shots, clips, US$ and CU against the title's remaining Modal cap (budget.modal_caps; US$7 for atithi, samapti and megh-o-roudra) and the title and month CU caps. scene-voice prints the same line at its end.
 - When the estimate passes the remaining title cap, orchestrate puts the title in its summary's owner section with the exact figure. It builds no stills, film_clips or music job for that film until an owner event exists: `film-estimate … --record --by <owner> --quote "<owner's words>"` writes `film_estimate/owner_decided` with the figure and its sha256.
 - orchestrate refuses `--by`, so it can never record that event itself.
+- Controller ruling (30 Nov 2026): the film-estimate hold applies to every title, because the owner's rule is an exact figure before spend. It fails closed: until every scene of a film has timing and the film can be priced, orchestrate builds none of its stills, film_clips or music jobs, an operator wait (`estimate_hold`, exit 0). The owner hold (`cap`, exit 3) compares the film's figure less its own spend so far with the title's Modal cap left.
 - `job` and modal-request still refuse past the caps, as they do today.
 
 ## What Phase 1 prepares (per title, hand-written before orchestrate)

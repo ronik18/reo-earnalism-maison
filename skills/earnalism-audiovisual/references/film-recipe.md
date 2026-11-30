@@ -151,9 +151,16 @@ never use it on a cinematic film.)
 flow and `orchestrate` offer `scene-voice` as the voice step (orchestrate runs it once per film; no owner flag). Re-run
 it after any redo or retire. **Before any GPU job**, `eav film-estimate --root R --film N --rates rates.json
 [--candidates 1|3]` prices the R1-minimum plan (shots, Wan shots, clips, US$ and CU) against the title's remaining Modal
-cap and the CU caps; read-only. When the figure passes the remaining cap, orchestrate lists the title in its owner
-section and builds no stills, film_clips or music job until `film-estimate ... --record --by <owner> --quote "<words>"`
-records `film_estimate/owner_decided` (orchestrate refuses `--by`). `stills_candidates` in `orchestrate.json`
+cap (Modal within what is left, the rest in Colab CU: the month's 100 CU by the Colab part, the title's CU cap by the
+whole film's CU, Modal jobs included as the ledger charges them); read-only. The hold applies to **every title** and
+fails closed (controller ruling: the owner's rule is an exact figure before spend). Until every scene of the film has
+timing and the film can be priced, orchestrate builds no stills, film_clips or music job: that is an operator wait
+(`estimate_hold`, listed under the operator with the untimed scenes or the error and the next command; exit 0), so an
+Eleven title's stills wait for its last scene's timing. Once priced, the film's figure less its own stills, film_clips
+and music spend so far is compared with the title's Modal cap left; past it, orchestrate lists the film in its owner
+section (`cap`, exit 3) and builds none of those jobs until `film-estimate ... --record --by <owner> --quote "<words>"`
+records `film_estimate/owner_decided` for a figure at least this one (orchestrate refuses `--by`). The hold prices the
+candidate count and Wan limit of the config the build uses (orchestrate's `--config` included). `stills_candidates` in `orchestrate.json`
 (1 to 3) defaults to **1 for a Parler title** (owner, 30 Nov 2026: a shot whose candidate fails a gate or pick is
 redrawn on its own as an `-rN` fix job) and 3 otherwise.
 
@@ -189,7 +196,10 @@ nothing is guessed.
   lost the veil, sari and age that way). `job stills` refuses an item whose house-style-first prompt
   is estimated over **180 tokens**; keep an item prompt to about 85–90 words. Prompts are positive-only
   (the builder refuses `no`, `not`, `without`, …).
-- Three candidates per shot (`"candidates": 3`, up to 4): `<key>--c1..c3.png`; keys are
+- Candidates per shot: the title's `stills_candidates` (1 for a Parler title, else 3) whenever it is set, applied by
+  every route (orchestrate passes `--candidates N`; a manual `job stills` of a spec with `"scene"` applies the title's
+  count over each item's own `"candidates"`, and a 1-candidate shot is still `<key>--c1`, so pick takes it). A title
+  with neither keeps each item's count (`"candidates": 3`, up to 4): `<key>--c1..c3.png`; keys are
   `<scene_id>-<k>`. A spec carrying a top-level `"scene"` is shot-plan-driven and is refused until that
   scene's plan is approved (R11); a spec without it builds as a pilot or legacy round, so **every
   new-film job declares `"scene"`**.
