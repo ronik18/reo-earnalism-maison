@@ -67,6 +67,10 @@ Last updated: 28 Nov 2026.
   - **English voice:** "Sakshi – Warm Bedtime Storyteller", voice id `XdbTvfQSkW1sgZYKdZdF`, model `eleven_v3`, from job `the-selfish-giant/jobs/narration-elevenlabs-db5b38b5`, with a slightly faster pace.
   - The owner's sample names say "v4"; the take manifests record `eleven_v3`.
   - This supersedes the Parler narration as the playback voice, and the films' "C: Cinematic + Parler" choice for the narration engine.
+  - **Owner answers, 30 Nov:**
+    - "Withdraw them": the 7 Parler narration-only Listen items on the Monday page are withdrawn and not published. Each story gets ElevenLabs narration and comes to the owner once.
+    - "Monthly allowance only": narrate within the plan's monthly credits, then continue after the reset. No overage.
+    - "Subhajit plus character voices": Subhajit narrates, and dialogue uses other ElevenLabs Bengali voices, auditioned for the owner first.
   - **Plan status:** ElevenLabs Creator plan, 363,000 credits a month, 41,401 used on 30 Nov, resets about 23 Dec. বিচারক used 14,956 credits for 21 minutes.
 - [ ] **Import further approved titles as unpublished drafts** (nothing visible to readers) for their narration jobs: say so per title after you approve it on the Monday page.
 - [x] **Founding member trigger for US/UK accounts** (27 Nov 2026): **10** paying Indian Pass members starts the US/UK accounts design (Phase 9, T15). **Withdrawn 28 Nov 2026** (see next item).
