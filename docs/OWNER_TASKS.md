@@ -85,6 +85,10 @@ Last updated: 28 Nov 2026.
     - "Keep the order".
 
     Spec: `docs/superpowers/specs/2026-11-30-elevenlabs-narration-design.md`. Plan: `docs/superpowers/plans/2026-11-30-elevenlabs-narration.md`.
+  - **Episodic films (owner, 30 Nov 2026):**
+    - The owner asked for 3–5 minute episodes per book, autoplaying in sequence, with a score-driven visual loop synced to the narration.
+    - On the audience question the owner delegated the call ("decide wisely"). Root decided that full episodes are for members on Earnalism, and YouTube Shorts and Instagram Reels carry only 1–2 trailer reels per title. Nothing is posted without the owner, and reels need an outside-Earnalism clearance first.
+    - Build: "Go with 'Episode markers on one film per title'". Design: `docs/superpowers/specs/2026-11-30-episodic-films-design.md` (being written).
   - **Plan status:** ElevenLabs Creator plan, 363,000 credits a month, 41,401 used on 30 Nov, resets about 23 Dec. বিচারক used 14,956 credits for 21 minutes.
 - [ ] **Import further approved titles as unpublished drafts** (nothing visible to readers) for their narration jobs: say so per title after you approve it on the Monday page.
 - [x] **Founding member trigger for US/UK accounts** (27 Nov 2026): **10** paying Indian Pass members starts the US/UK accounts design (Phase 9, T15). **Withdrawn 28 Nov 2026** (see next item).
