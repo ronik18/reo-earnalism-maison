@@ -151,7 +151,8 @@ class PreviewEndingTests(TestCase):
         flagged=self.page(formats=['reader','audio','video'],features={'audio':False,'video':False})
         self.assertEqual(self.boot(flagged)['formats'],{'play':False})
     def test_sign_in_returns_to_boundary_anchor(self):
-        boot=self.boot(self.page(formats=['reader','audio','video']))
+        with patch('web.views.public_preview_data',return_value={}):
+            boot=self.boot(self.page(formats=['reader','audio','video']))
         query=parse_qs(urlsplit(boot['sign_in_url']).query)
         self.assertEqual(urlsplit(boot['sign_in_url']).path,'/en/sign-in/')
         target=urlsplit(query['return_to'][0])
@@ -161,7 +162,9 @@ class PreviewEndingTests(TestCase):
         self.assertIn('"return_path": "'+query['return_to'][0].replace('&','\\u0026')+'"',sign_in)
         sign_up=self.client.get('/en/sign-up/?'+urlencode({'return_to':query['return_to'][0]})).content.decode()
         self.assertIn('"return_path": "'+query['return_to'][0].replace('&','\\u0026')+'"',sign_up)
-        self.assertTrue('return_to' in boot['play_sign_in_url'] or boot['play_sign_in_url'].endswith('/preview/'))
+        play=urlsplit(boot['play_sign_in_url'])  # no public sample: sign in, then back to /play/
+        self.assertEqual(play.path,'/en/sign-in/')
+        self.assertEqual(parse_qs(play.query)['return_to'],[reverse('web:play',args=['en',self.edition])])
     def test_external_return_to_is_still_rejected(self):
         from .views import safe_return
         for hostile in ('https://evil.invalid/x','//evil.invalid/x','/\\evil.invalid','/en/sign-in/?return_to=/en/','javascript:alert(1)'):

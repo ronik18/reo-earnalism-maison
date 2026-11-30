@@ -774,13 +774,47 @@ class BengaliTitlesTests(TitlePlayStoryMixin, PlayFixture, TestCase):
         self.assertEqual(boot['audio']['chapters'][0]['title'], self.part_bn)
 
 
+def css_specificity(selector):
+    """(ids, classes/attributes/pseudo-classes, elements) of one simple CSS selector; :not() counts its argument."""
+    selector = re.sub(r'::?[a-z-]+(?=[\s{,]|$)', lambda m: '' if m.group(0).startswith('::') else '.pc', selector)
+    selector = re.sub(r':not\(([^)]*)\)', r' \1', selector)
+    ids = len(re.findall(r'#[\w-]+', selector))
+    classes = len(re.findall(r'\.[\w-]+|\[[^\]]+\]', selector))
+    elements = len(re.findall(r'(?:^|[\s>+~])([a-zA-Z][\w-]*)', selector))
+    return ids, classes, elements
+
+
 class PlayModeStyleTests(TestCase):
-    def test_play_mode_switch_styles(self):
+    def css(self):
         from pathlib import Path
-        css = (Path(settings.BASE_DIR) / 'static/maison/room/room.css').read_text()
-        self.assertRegex(css, r'\.room-focused \.play-mode button\[aria-pressed=true\]\{[^}]*var\(--gold\)')
+        return (Path(settings.BASE_DIR) / 'static/maison/room/room.css').read_text()
+
+    def rule(self, css, selector):
+        """(position, specificity) of the rule whose selector list contains this exact selector."""
+        for match in re.finditer(r'(?:^|})\s*([^{}]+)\{', css):
+            if selector in [part.strip() for part in match.group(1).split(',')]:
+                return match.start(1), css_specificity(selector)
+        self.fail(f'no rule for {selector}')
+
+    def test_play_mode_switch_styles(self):
+        css = self.css()
+        self.assertRegex(css, r'\.room-focused \.room-page \.play-mode button\[aria-pressed=true\]\{[^}]*var\(--gold\)')
         self.assertRegex(css, r'\.room-focused \.play-mode :focus-visible\{[^}]*outline-color:var\(--gold-on-dark\)')
-        self.assertRegex(css, r'\.room-focused \.play-mode button\[aria-disabled=true\]\{[^}]*opacity:\.45')
-        self.assertRegex(css, r'\.room-focused \.play-mode button\{[^}]*min-height:48px[^}]*border-radius:999px')
+        self.assertRegex(css, r'\.room-focused \.room-page \.play-mode button\[aria-disabled=true\]\{[^}]*opacity:\.45')
+        self.assertRegex(css, r'\.room-focused \.room-page \.play-mode button\{[^}]*min-height:48px[^}]*border-radius:999px[^}]*background:transparent')
         for colour in re.findall(r'\.play-mode[^{]*\{([^}]*)\}', css):
             self.assertNotRegex(colour, r'#[0-9A-Fa-f]{3,8}\b', 'no new colour values: tokens only')
+
+    def test_play_mode_rules_win_over_room_button_rules(self):
+        """The switch sits in <main class="room-page">; the room's generic button rules must not reshape it
+        (4px corner, --surface fill, gold-deep hover). A later rule of equal or higher specificity wins."""
+        css = self.css()
+        self.assertEqual(css_specificity('.room-page button:not(.turn-btn):not(.turn-dot)'), (0, 3, 1))
+        for room, ours in (('.room-page button:not(.turn-btn):not(.turn-dot)', '.room-focused .room-page .play-mode button'),
+                           ('.room-page button:not(.turn-btn):not(.turn-dot):hover', '.room-focused .room-page .play-mode button:hover'),
+                           ('.room-page button:not(.turn-btn):not(.turn-dot):hover', '.room-focused .room-page .play-mode button[aria-disabled=true]:hover')):
+            with self.subTest(ours=ours):
+                room_at, room_rank = self.rule(css, room)
+                our_at, our_rank = self.rule(css, ours)
+                self.assertGreaterEqual(our_rank, room_rank)
+                self.assertGreater(our_at, room_at)
