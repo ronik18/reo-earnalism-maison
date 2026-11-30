@@ -1,0 +1,160 @@
+{
+ "schema": "earnalism.audiovisual-clearance-evidence.v1",
+ "status": "DRAFT_PENDING_OWNER_APPROVAL",
+ "edition_slug": "apad",
+ "edition_id": "439e8f15-d679-4137-a2c0-9af5e1eccc5f",
+ "source_revision_id": "9c0978d5-f98e-4308-914c-bc7d7d33d667",
+ "source_content_sha256": "97ca7a18f11d6f1f1cf5bb32abf0386a660011da91b798c87ebac002701f6c5f",
+ "formats": [
+  "reader",
+  "audio"
+ ],
+ "audio_sha256": [
+  "3b8d916f25da3f9986fbe7781519bcb37b172f3a89b330ee77e2276fb6bced17"
+ ],
+ "timing_json_sha256": "8ebd13d537ed3d02c2716c2be92e38ffdfc3e0e2328d8d7c56d2881f977d717f",
+ "generators": [
+  {
+   "job_ids": [
+    "narration-35c43644",
+    "narration-35c43644-u1"
+   ],
+   "licence": "Apache-2.0",
+   "model": "ai4bharat/indic-parler-tts",
+   "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca",
+   "voice": "bn_arnav::story"
+  }
+ ],
+ "cast": {
+  "cast_sha256": "3fd696312486c0e0f00c5b1fce5a04e7f92698154386b5e6c73ef8ce5d724710",
+  "narrator": "Arnav",
+  "characters": {
+   "কিরণ": "Aditi",
+   "নীলকান্ত": "Arjun",
+   "শরৎ": "Arjun",
+   "সতীশ": "Arjun"
+  },
+  "voices": [
+   "Aditi",
+   "Arjun",
+   "Arnav"
+  ],
+  "source": "production/audiovisual/apad/maison/bundle/timing.json provenance.units.0aa50dc4-2332-461c-a037-86392393bb30 cast/unit_voices"
+ },
+ "dry_narration": true,
+ "music": null,
+ "narration_only_release": {
+  "approval_file": "maison/narration-only-approval.json",
+  "approval_sha256": "f74a9f3ad878d302038e5958df5bf471299337f7891aa8d5061f6bca62eb1738",
+  "decision": "Go with second",
+  "films_required": false,
+  "jobs": [
+   {
+    "job_id": "narration-35c43644",
+    "score": 92.8,
+    "takes_set_sha256": "3307627acf35adfbb7a7088a50f51a63d27ff1760475079fd988ef5faf8b8e83"
+   }
+  ],
+  "score_bed": null
+ },
+ "territories": [
+  "IN",
+  "US",
+  "GB",
+  "SG",
+  "PH",
+  "TH"
+ ],
+ "territories_note": "must equal the active whitelist (contracts/publication-policy.json / MAISON_PUBLICATION_TERRITORIES)",
+ "term_per_territory": {
+  "IN": {
+   "region": "India",
+   "status": "public_domain",
+   "expired_end_of": 2001,
+   "public_domain_from": 2002,
+   "rule": "Copyright Act 1957 s.22: life + 60 years from the year following death",
+   "source": "https://copyright.gov.in/Copyright_Act_1957/chapter_v.html"
+  },
+  "US": {
+   "region": "United States",
+   "status": "public_domain",
+   "expired_end_of": 1990,
+   "public_domain_from": 1991,
+   "rule": "17 U.S.C. 304 / Circular 15a: works first published 95 or more years ago (before 1 January 1931 in 2026) are in the public domain",
+   "source": "https://www.copyright.gov/circs/circ15a.pdf"
+  },
+  "GB": {
+   "region": "United Kingdom",
+   "status": "public_domain",
+   "expired_end_of": 2011,
+   "public_domain_from": 2012,
+   "rule": "CDPA 1988 s.12: life + 70 years from the end of the calendar year of death",
+   "source": "https://www.legislation.gov.uk/ukpga/1988/48/section/12"
+  },
+  "SG": {
+   "region": "Singapore",
+   "status": "public_domain",
+   "expired_end_of": 2011,
+   "public_domain_from": 2012,
+   "rule": "Copyright Act 2021 s.114: life + 70; terms already expired under the earlier life + 50 rule (before the 2004 extension) are not revived",
+   "source": "https://sso.agc.gov.sg/Act/CA2021?ProvIds=P13-&ViewType=Advance&WiAl=1"
+  },
+  "PH": {
+   "region": "Philippines",
+   "status": "public_domain",
+   "expired_end_of": 1991,
+   "public_domain_from": 1992,
+   "rule": "IP Code s.213.1: life + 50 years from the year following death",
+   "source": "https://ilaw.ipophil.gov.ph/pluginfile.php/146/mod_resource/content/2/Philippine%20IP%20Code.pdf"
+  },
+  "TH": {
+   "region": "Thailand",
+   "status": "public_domain",
+   "expired_end_of": 1991,
+   "public_domain_from": 1992,
+   "rule": "Copyright Act B.E. 2537 s.19: life + 50 years from the death of the author (screened conservatively to the end of that year)",
+   "source": "https://web2026.ipthailand.go.th/wp-content/uploads/2025/05/COPYRIGHT-ACT-B.E.-2537-1994.pdf"
+  }
+ },
+ "term_source": {
+  "ref": "docs/evidence/publication-clearance-apad-draft.json books.apad.territory_terms",
+  "sha256": "0921e81c61fb52a5fcc965c5da2fb0a0fb29f30bf892ce44fb28b8f8ebaa7cfa",
+  "note": "owner-approved on the Monday page on 26 Nov 2026 (docs/evidence/release-20261125-revenue-phases-5-9.md, \"13 titles published\"); only the six active territories are carried here"
+ },
+ "text_source_licence": {
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "আপদ by রবীন্দ্রনাথ ঠাকুর; Bengali Wikisource transcription and its contributors.",
+  "contributors_url": "https://bn.wikisource.org/w/index.php?title=%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA-%E0%A6%A6%E0%A6%B6%E0%A6%95/%E0%A6%86%E0%A6%AA%E0%A6%A6&action=history",
+  "scope": "Applies to the source-derived transcription and formatting only, not covers, Earnalism branding or software.",
+  "author": "রবীন্দ্রনাথ ঠাকুর",
+  "author_died": 1941,
+  "first_published": 1895,
+  "text_source_ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA-%E0%A6%A6%E0%A6%B6%E0%A6%95/%E0%A6%86%E0%A6%AA%E0%A6%A6&oldid=1624858",
+  "text_clearance": "docs/evidence/publication-clearance-apad-draft.json (books.apad, owner-approved on the Monday page 26 Nov 2026)"
+ },
+ "cover_provenance": {
+  "ref": "library/intake/apad/cover_provenance.json",
+  "sha256": "4d15bfd3be1e675b8d6392ed426c338dbb12a1cc8a1d4be714f521edbd0983eb",
+  "note": "the audio release reuses the edition's Monday-approved covers; no new artwork"
+ },
+ "labels": {
+  "narration": "AI narration (Earnalism Voice, ai4bharat/indic-parler-tts, Apache-2.0)"
+ },
+ "owner_decisions": {
+  "narration": {
+   "quote": "Approve all",
+   "date": "2026-11-29",
+   "recorded_in": "docs/OWNER_TASKS.md (\"Recast narrations approved\")",
+   "covers": "the takes current at review, takes_set_sha256 prefix 3307627acf35, including the lines the check left as \"listen\""
+  },
+  "release": {
+   "quote": "Go with second",
+   "date": "2026-11-29",
+   "recorded_in": "docs/OWNER_TASKS.md (\"Listen now, narration only\")",
+   "option": "bundle-audio has a narration-only mode, without the background music, so Listen could go out sooner; that changes the order the toolkit enforces"
+  }
+ },
+ "owner_approval": null,
+ "owner_approval_note": "Approved only by the owner on the Monday page, bound to this file's sha256 (attach_audiovisual_audio monday_audio_approval, D8). Claude does not fill this."
+}

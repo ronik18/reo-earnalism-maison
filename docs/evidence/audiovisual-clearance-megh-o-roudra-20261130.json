@@ -1,0 +1,171 @@
+{
+ "schema": "earnalism.audiovisual-clearance-evidence.v1",
+ "status": "DRAFT_PENDING_OWNER_APPROVAL",
+ "edition_slug": "megh-o-roudra",
+ "edition_id": "899f8c17-dd85-4b19-82a0-a03f4d8d40ff",
+ "source_revision_id": "3dac775e-d883-4c85-ae88-2275fcbfd19e",
+ "source_content_sha256": "49d3c6c63ce74f120acc77b3ae17c774ebbfa85d38b119dce0fd93618c5ae805",
+ "formats": [
+  "reader",
+  "audio"
+ ],
+ "audio_sha256": [
+  "0c242d3973baf011c1ea3965b6e2b7f6f3fba7551a2af26554803ca18dd9d36a"
+ ],
+ "timing_json_sha256": "83794c68de35e7ffb0f44286d9a872b477e2ce6653804b0a66c5b7e77559d046",
+ "generators": [
+  {
+   "job_ids": [
+    "narration-d0eb4dd7-c1of3",
+    "narration-d0eb4dd7-c2of3",
+    "narration-d0eb4dd7-c3of3"
+   ],
+   "licence": "Apache-2.0",
+   "model": "ai4bharat/indic-parler-tts",
+   "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca",
+   "voice": "bn_arnav::story"
+  }
+ ],
+ "cast": {
+  "cast_sha256": "3b07dad0b4218c4e7f4936c0c6a2a8aac020f8f0bf93020494c3a3da0ff71d37",
+  "narrator": "Arnav",
+  "characters": {
+   "গিরিবালা": "Aditi",
+   "গিরিবালার ভাইরা": "Arjun",
+   "গ্রামের যাত্রীরা": "Arjun",
+   "জমিদার": "Arjun",
+   "জয়েণ্ট সাহেব": "Arjun",
+   "জেলেরা": "Arjun",
+   "পুলিস সাহেব": "Arjun",
+   "বৈষ্ণব ভিক্ষুকেরা": "Arjun",
+   "ভৃত্য": "Arjun",
+   "মাঝি": "Arjun",
+   "ম্যাজিষ্ট্রেট সাহেব": "Arjun",
+   "ম্যানেজার সাহেব": "Arjun",
+   "শশিভূষণ": "Arjun",
+   "হরকুমার": "Arjun"
+  },
+  "voices": [
+   "Aditi",
+   "Arjun",
+   "Arnav"
+  ],
+  "source": "production/audiovisual/megh-o-roudra/maison/bundle/timing.json provenance.units.816b0660-ede1-4435-b679-c0f66cc9b73c cast/unit_voices"
+ },
+ "dry_narration": true,
+ "music": null,
+ "narration_only_release": {
+  "approval_file": "maison/narration-only-approval.json",
+  "approval_sha256": "e4fd491856d311909c7f3c909cf4fb2593f226b333685b336d75ab1388135e3d",
+  "decision": "Go with second",
+  "films_required": false,
+  "jobs": [
+   {
+    "job_id": "narration-d0eb4dd7",
+    "score": 94.1,
+    "takes_set_sha256": "8a6325fcf7b4c5ff27b3a5fb14757c404639ac5e797d9e103b8bb9b49cbba351"
+   }
+  ],
+  "score_bed": null
+ },
+ "territories": [
+  "IN",
+  "US",
+  "GB",
+  "SG",
+  "PH",
+  "TH"
+ ],
+ "territories_note": "must equal the active whitelist (contracts/publication-policy.json / MAISON_PUBLICATION_TERRITORIES)",
+ "term_per_territory": {
+  "IN": {
+   "region": "India",
+   "status": "public_domain",
+   "expired_end_of": 2001,
+   "public_domain_from": 2002,
+   "rule": "Copyright Act 1957 s.22: life + 60 years from the year following death",
+   "source": "https://copyright.gov.in/Copyright_Act_1957/chapter_v.html"
+  },
+  "US": {
+   "region": "United States",
+   "status": "public_domain",
+   "expired_end_of": 1989,
+   "public_domain_from": 1990,
+   "rule": "17 U.S.C. 304 / Circular 15a: works first published 95 or more years ago (before 1 January 1931 in 2026) are in the public domain",
+   "source": "https://www.copyright.gov/circs/circ15a.pdf"
+  },
+  "GB": {
+   "region": "United Kingdom",
+   "status": "public_domain",
+   "expired_end_of": 2011,
+   "public_domain_from": 2012,
+   "rule": "CDPA 1988 s.12: life + 70 years from the end of the calendar year of death",
+   "source": "https://www.legislation.gov.uk/ukpga/1988/48/section/12"
+  },
+  "SG": {
+   "region": "Singapore",
+   "status": "public_domain",
+   "expired_end_of": 2011,
+   "public_domain_from": 2012,
+   "rule": "Copyright Act 2021 s.114: life + 70; terms already expired under the earlier life + 50 rule (before the 2004 extension) are not revived",
+   "source": "https://sso.agc.gov.sg/Act/CA2021?ProvIds=P13-&ViewType=Advance&WiAl=1"
+  },
+  "PH": {
+   "region": "Philippines",
+   "status": "public_domain",
+   "expired_end_of": 1991,
+   "public_domain_from": 1992,
+   "rule": "IP Code s.213.1: life + 50 years from the year following death",
+   "source": "https://ilaw.ipophil.gov.ph/pluginfile.php/146/mod_resource/content/2/Philippine%20IP%20Code.pdf"
+  },
+  "TH": {
+   "region": "Thailand",
+   "status": "public_domain",
+   "expired_end_of": 1991,
+   "public_domain_from": 1992,
+   "rule": "Copyright Act B.E. 2537 s.19: life + 50 years from the death of the author (screened conservatively to the end of that year)",
+   "source": "https://web2026.ipthailand.go.th/wp-content/uploads/2025/05/COPYRIGHT-ACT-B.E.-2537-1994.pdf"
+  }
+ },
+ "term_source": {
+  "ref": "docs/evidence/publication-clearance-megh-o-roudra-draft.json books.megh-o-roudra.territory_terms",
+  "sha256": "5467dfea7be6ca428805c7067380584368dc06f2e7e27e3a3a08a63bdffe8632",
+  "note": "owner-approved on the Monday page on 26 Nov 2026 (docs/evidence/release-20261125-revenue-phases-5-9.md, \"13 titles published\"); only the six active territories are carried here"
+ },
+ "text_source_licence": {
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "মেঘ ও রৌদ্র by রবীন্দ্রনাথ ঠাকুর; Bengali Wikisource transcription and its contributors.",
+  "contributors_url": "https://bn.wikisource.org/w/index.php?title=%E0%A6%95%E0%A6%A5%E0%A6%BE-%E0%A6%9A%E0%A6%A4%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%AF%E0%A6%BC/%E0%A6%AE%E0%A7%87%E0%A6%98%20%E0%A6%93%20%E0%A6%B0%E0%A7%8C%E0%A6%A6%E0%A7%8D%E0%A6%B0&action=history",
+  "scope": "Applies to the source-derived transcription and formatting only, not covers, Earnalism branding or software.",
+  "author": "রবীন্দ্রনাথ ঠাকুর",
+  "author_died": 1941,
+  "first_published": 1894,
+  "text_source_ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%95%E0%A6%A5%E0%A6%BE-%E0%A6%9A%E0%A6%A4%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A6%AF%E0%A6%BC/%E0%A6%AE%E0%A7%87%E0%A6%98%20%E0%A6%93%20%E0%A6%B0%E0%A7%8C%E0%A6%A6%E0%A7%8D%E0%A6%B0&oldid=1624595",
+  "text_clearance": "docs/evidence/publication-clearance-megh-o-roudra-draft.json (books.megh-o-roudra, owner-approved on the Monday page 26 Nov 2026)"
+ },
+ "cover_provenance": {
+  "ref": "library/intake/megh-o-roudra/cover_provenance.json",
+  "sha256": "83dbb7f57a0015030df8ddb762a9f56ef326086e8196ffdf53c8d2cebbadd927",
+  "note": "the audio release reuses the edition's Monday-approved covers; no new artwork"
+ },
+ "labels": {
+  "narration": "AI narration (Earnalism Voice, ai4bharat/indic-parler-tts, Apache-2.0)"
+ },
+ "owner_decisions": {
+  "narration": {
+   "quote": "Approve all",
+   "date": "2026-11-29",
+   "recorded_in": "docs/OWNER_TASKS.md (\"Recast narrations approved\")",
+   "covers": "the takes current at review, takes_set_sha256 prefix 8a6325fcf7b4, including the lines the check left as \"listen\""
+  },
+  "release": {
+   "quote": "Go with second",
+   "date": "2026-11-29",
+   "recorded_in": "docs/OWNER_TASKS.md (\"Listen now, narration only\")",
+   "option": "bundle-audio has a narration-only mode, without the background music, so Listen could go out sooner; that changes the order the toolkit enforces"
+  }
+ },
+ "owner_approval": null,
+ "owner_approval_note": "Approved only by the owner on the Monday page, bound to this file's sha256 (attach_audiovisual_audio monday_audio_approval, D8). Claude does not fill this."
+}
