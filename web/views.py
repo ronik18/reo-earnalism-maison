@@ -1090,14 +1090,44 @@ PLAY_MODES = ("film", "audio")
 UNENTITLED = {"entitlement_required", "access_denied", "email_verification_required"}
 
 
+def _uuid_or_none(value):
+    try:
+        return UUID(str(value)) if value else None
+    except ValueError:
+        return None
+
+
+def _reviewing_draft(user, edition):
+    """True only for a draft reviewer (can_review_draft) on a revision that is not live: the staff film check."""
+    from library.models import Revision
+    from library.services import _live, can_review_draft
+    revision = Revision.objects.filter(pk=edition["edition_revision_id"]).first()
+    return bool(revision and not _live(revision) and can_review_draft(user, revision))
+
+
+def _play_preferences(user):
+    """The member's Preferences row, created on first use. Two tabs opening at once can both miss the row;
+    the loser of the insert race re-reads the winner's row instead of failing the page."""
+    from django.db import IntegrityError, transaction
+    from accounts.models import Preferences
+    row = Preferences.objects.filter(user=user).first()
+    if row is not None:
+        return row
+    try:
+        with transaction.atomic():
+            return Preferences.objects.create(user=user)
+    except IntegrityError:
+        return Preferences.objects.get(user=user)
+
+
 def _film_bootstrap(request, locale, edition, unit_id=None):
     """Today's film page bootstrap (formerly video()), or None when the title has no published film.
     The one exception is a staff reviewer opening a draft film with an explicit ?mode=film, as /watch/ allowed.
     A refused grant reports entitled False with its reason instead of raising. A path unit_id wins over ?unit_id."""
     edition_id = edition["edition_id"]
     film_ready = story_modes_ready(edition)[1]
-    staff_draft = (not edition.get("published_at") and media_formats_ready(edition)[1]
-                   and request.GET.get("mode") == "film")
+    staff_draft = (not film_ready and request.GET.get("mode") == "film" and media_formats_ready(edition)[1]
+                   and _reviewing_draft(request.user, edition))
     if not (film_ready or staff_draft):
         return None
     boot={"edition_id":str(edition_id),"edition_revision_id":edition["edition_revision_id"],"title":edition["title"],"locale":edition["locale"],"enabled":False,"title_url":reverse("web:title",args=[locale,edition_id]),"authenticated":request.user.is_authenticated,"entitled":True,"reason":None,"draft_review":staff_draft}
@@ -1116,11 +1146,13 @@ def _film_bootstrap(request, locale, edition, unit_id=None):
         if provider == "stream":
             rows = rows.filter(duration_ms=F("unit__duration_ms"))
         selected = None
-        wanted_unit = unit_id or request.GET.get("unit_id")
-        if request.GET.get("asset"):
-            selected = rows.filter(pk=UUID(request.GET["asset"])).first()
+        # A malformed ?asset or ?unit_id is treated as absent, never as a 404 for the whole page.
+        wanted_asset = _uuid_or_none(request.GET.get("asset"))
+        wanted_unit = unit_id or _uuid_or_none(request.GET.get("unit_id"))
+        if wanted_asset:
+            selected = rows.filter(pk=wanted_asset).first()
         elif wanted_unit:
-            selected = rows.filter(unit_id=UUID(str(wanted_unit))).order_by("id").first()
+            selected = rows.filter(unit_id=wanted_unit).order_by("id").first()
         else:
             saved = Progress.objects.filter(user=request.user, edition_id=edition_id, revision=revision, format="video").values_list("location", flat=True).first()
             if isinstance(saved, dict) and saved.get("unit_id"):
@@ -1272,10 +1304,9 @@ def _save_data(request):
 @domain_view
 def play(request, locale, edition_id, unit_id=None):
     """One Play story player (Film | Audio only) over today's audio and film bootstraps."""
-    from accounts.models import Preferences
     from library.services import edition_detail
     edition=edition_detail(edition_id,territory=trusted_territory(request),user=request.user)
-    prefs,_=Preferences.objects.get_or_create(user=request.user)
+    prefs=_play_preferences(request.user)
     audio=_audio_bootstrap(request,locale,edition,unit_id)
     film=_film_bootstrap(request,locale,edition,unit_id)
     if audio is None and film is None:
@@ -1284,8 +1315,10 @@ def play(request, locale, edition_id, unit_id=None):
            for name,boot in (("film",film),("audio",audio))}
     ready=[mode for mode in modes.values() if mode["ready"]]
     any_entitled=any(mode["entitled"] for mode in ready)
-    if not any_entitled and any(mode["reason"]!="entitlement_required" for mode in ready):
-        return error_page(request,locale,next(mode["reason"] for mode in ready if mode["reason"]!="entitlement_required"),403)
+    # Film is free (owner Q2): the Pass panel names audio, so it shows only when the audio mode is the one refused.
+    audio_needs_pass=modes["audio"]["ready"] and modes["audio"]["reason"]=="entitlement_required"
+    if not any_entitled and (not audio_needs_pass or any(mode["reason"]!="entitlement_required" for mode in ready)):
+        return error_page(request,locale,next((mode["reason"] for mode in ready if mode["reason"]!="entitlement_required"),"entitlement_required"),403)
     requested=request.GET.get("mode")
     staff_draft=bool(film and film.get("draft_review"))
     low_data=bool(prefs.low_data_mode) or _save_data(request)

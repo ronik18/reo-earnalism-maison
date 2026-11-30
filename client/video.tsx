@@ -3,6 +3,7 @@ import { mountIsland } from "./lifecycle";
 import { api, ApiError, errorText, readBootstrap, session, t } from "./api";
 import { validReturnPath, runReadSwitch, type ListenSwitchResult } from "./state";
 import { approvedFilmURL, approvedStreamURL, renewExpiredFilm, type FilmGrant, type StreamGrant } from "./media-state";
+import type { PlaceHandle, StoryStart } from "./story-state";
 import { loadStreamSDK, type StreamPlayerAPI, type StreamFactory } from "./stream-sdk";
 
 interface Chapter { asset_id: string; unit_id: string; duration_ms: number; title: string; provider?: "r2" | "stream"; sha256?: string | null; captions_url?: string | null }
@@ -28,12 +29,17 @@ export function streamRestoration(sdk:StreamPlayerAPI, at:number, resume:boolean
     prime:()=>{if(resume && current())void sdk.play().catch(()=>{if(current())failed();});},
   };
 }
-function Video({boot}: {boot: Boot}) {
+/**
+ * The film player with every control (native controls, captions, parts, grant renewal, Read here, conflicts). The Play
+ * story island passes `start` (a handed-over place: the film loads there at once), `onPlace` and `embedded`.
+ */
+export function FilmPlayer({boot, start, onPlace, embedded = false}: {boot: Boot; start?: StoryStart; onPlace?: (handle: PlaceHandle) => void; embedded?: boolean}) {
   const chapters = boot.chapters || (boot.asset_id && boot.unit_id && boot.duration_ms ? [{asset_id:boot.asset_id,unit_id:boot.unit_id,duration_ms:boot.duration_ms,title:boot.title}] : []);
   const [online, setOnline] = useState(navigator.onLine), [status, setStatus] = useState(""), [busy, setBusy] = useState(false);
   const [source, setSource] = useState<Source>(), [index, setIndex] = useState(0), [conflict, setConflict] = useState(false);
   const iframe = useRef<HTMLIFrameElement>(null), video = useRef<HTMLVideoElement>(null), filmGrant = useRef<FilmGrant | undefined>(undefined), renewing = useRef(false), swapping = useRef(false), player = useRef<StreamPlayerAPI | undefined>(undefined), factory = useRef<StreamFactory | undefined>(undefined);
   const restorationPending = useRef(false);
+  const playedAt = useRef(0);
   const active = useRef(0), position = useRef(0), playing = useRef(false), progress = useRef<Progress | undefined>(undefined);
   const pending = useRef<{key:string;version:number;body:unknown} | undefined>(undefined);
   const mounted = useRef(true), loading = useRef(false), saving = useRef(false), conflicting = useRef(false), errorRetried = useRef(false);
@@ -72,10 +78,10 @@ function Video({boot}: {boot: Boot}) {
       if (sdk) factory.current = sdk;
       if (!progress.current) {
         const latest = await api<Progress>(path,{signal:abort.signal}); progress.current = latest;
-        const desired = boot.start_asset_id ? chapters.findIndex(c=>c.asset_id===boot.start_asset_id) : at === undefined ? chapters.findIndex(c=>c.unit_id===latest.location?.unit_id) : -1;
+        const desired = boot.start_asset_id && !start ? chapters.findIndex(c=>c.asset_id===boot.start_asset_id) : at === undefined ? chapters.findIndex(c=>c.unit_id===latest.location?.unit_id) : -1;
         if (desired >= 0) i = desired;
         /* An explicit start (the reader's Watch switch) wins over the saved place; load() clamps it to the film. */
-        if (at === undefined && boot.start_asset_id && Number.isFinite(boot.start_ms) && chapters[i].asset_id === boot.start_asset_id) at = boot.start_ms;
+        if (at === undefined && boot.start_asset_id && !start && Number.isFinite(boot.start_ms) && chapters[i].asset_id === boot.start_asset_id) at = boot.start_ms;
         at ??= latest.location?.unit_id===chapters[i].unit_id ? latest.location.position_ms : 0;
       }
       const c = chapters[i];
@@ -136,7 +142,7 @@ function Video({boot}: {boot: Boot}) {
       ()=>setStatus(t("media_retry")),()=>{restorationPending.current=false;});
     const store = () => {position.current = Math.max(0,Math.min(source.chapter.duration_ms,Math.round((sdk.currentTime || 0)*1000)));};
     const ready = () => restoration.ready() && !swapping.current;
-    const update = () => {if(!ready())return;store();if(performance.now()-lastSaved.current>=15000)void save(source.chapter,position.current).catch(e=>{if(mounted.current)setStatus(errorText(e));});};
+    const update = () => {if(!ready())return;store();if(playing.current)playedAt.current=performance.now();if(performance.now()-lastSaved.current>=15000)void save(source.chapter,position.current).catch(e=>{if(mounted.current)setStatus(errorText(e));});};
     const paused = () => {playing.current=false;if(!ready())return;store();void save(source.chapter,position.current).catch(e=>{if(mounted.current)setStatus(errorText(e));});};
     const play = () => {playing.current=true;if(performance.now()>=renewAt.current)void load(active.current,point().position_ms,true);};
     const error = () => {if(source.film)void recoverFilm(sdk as HTMLVideoElement,source);else void recover();};
@@ -151,6 +157,10 @@ function Video({boot}: {boot: Boot}) {
     const hidden = () => {if(document.hidden)void save(undefined,undefined,true).catch(()=>{});else if(playing.current&&performance.now()>=renewAt.current)void load(active.current,point().position_ms,true);};
     const leaving = () => {void save(undefined,undefined,true).catch(()=>{});};
     const timer = window.setInterval(()=>{if(playing.current&&navigator.onLine&&performance.now()>=renewAt.current)void load(active.current,point().position_ms,true);},1000);
+    onPlace?.({format:"video",
+      place:()=>{const c=chapters[active.current];if(!c||!progress.current)return undefined;const at=point(c);return {unit_id:c.unit_id,position_ms:at.position_ms,playing:playing.current,playedAt:playedAt.current};},
+      save:()=>save(),pause:()=>player.current?.pause()});
+    if (start) {const i=chapters.findIndex(c=>c.unit_id===start.unit_id);playing.current=start.autoplay;void load(Math.max(0,i),i>=0?start.position_ms:0,start.autoplay,true);}
     window.addEventListener("online",network);window.addEventListener("offline",network);document.addEventListener("visibilitychange",hidden);window.addEventListener("pagehide",leaving);window.addEventListener("maison:before-navigate",leaving);
     return()=>{mounted.current=false;generation.current++;controller.current?.abort();clearInterval(timer);window.removeEventListener("online",network);window.removeEventListener("offline",network);document.removeEventListener("visibilitychange",hidden);window.removeEventListener("pagehide",leaving);window.removeEventListener("maison:before-navigate",leaving);};
   },[]);
@@ -179,18 +189,20 @@ function Video({boot}: {boot: Boot}) {
       if(!conflicting.current){setConflict(false);setStatus(t("saved_server"));}
     }catch(error){setStatus(errorText(error));}finally{setBusy(false);}
   }
-  return <section className="video-room" aria-labelledby="video-title">
-    <p className="eyebrow">{t("video")}</p><h1 id="video-title" lang={boot.locale}>{boot.title}</h1>
+  const uncaptioned = !!chapter && chapter.provider !== "stream" && !chapter.captions_url;
+  return <section className="video-room" aria-labelledby={embedded?undefined:"video-title"} aria-label={embedded?t("mode_film"):undefined}>
+    {embedded?null:<><p className="eyebrow">{t("video")}</p><h1 id="video-title" lang={boot.locale}>{boot.title}</h1></>}
     {boot.enabled?<p className="fine ai-disclosure">{t("ai_disclosure_film")}</p>:null}
     {source && online ? source.film ? <video ref={video} className="stream-frame" title={chapter?.title || boot.title} controls playsInline preload="metadata" src={source.url}>{source.chapter.captions_url && captionsPath.test(source.chapter.captions_url) ? <track kind="subtitles" default srcLang={boot.locale} src={source.chapter.captions_url} /> : null}</video> : <iframe ref={iframe} title={chapter?.title || boot.title} src={source.url} referrerPolicy="no-referrer" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="stream-frame" /> : <div className="media-unavailable"><h2>{t(!online?"video_offline_title":"video_unavailable_title")}</h2><p>{t(!online?"video_offline_help":"video_unavailable_help")}</p></div>}
+    {boot.enabled && uncaptioned ? <p className="notice">{t("captions_unavailable")}</p> : null}
     <p role="status" aria-live="polite">{busy?t("loading"):status}</p>
     {boot.enabled && chapter && online ? <button disabled={busy||conflict} onClick={()=>void load(active.current,progress.current?point().position_ms:undefined,playing.current,true)}>{t(source?"retry":"watch")}</button> : null}
     {boot.authenticated===false && boot.sign_in_url ? <a className="button" href={validReturnPath(boot.sign_in_url)}>{t("sign_in")}</a>:null}
     {conflict?<div className="notice"><p>{t("conflict")}</p><button disabled={busy} onClick={()=>void resolve(false)}>{t("use_server")}</button><button disabled={busy} onClick={()=>void resolve(true)}>{t("resolve_keep_local")}</button></div>:null}
     {chapters.length>1?<ol className="unit-list">{chapters.map((c,i)=><li key={c.asset_id}><button disabled={busy||conflict} aria-current={i===index?"true":undefined} onClick={()=>void choose(i)}>{c.title}</button></li>)}</ol>:null}
     <p className="notice">{t("video_caption_status")}</p><p>{t("video_pip_help")}</p>
-    <div className="actions">{boot.reader_url?<a className="button secondary" href={validReturnPath(boot.reader_url)} onClick={boot.reader_unit_url?e=>void readHere(e):undefined}>{t("reader")}</a>:null}{boot.player_url?<a className="button secondary" href={validReturnPath(boot.player_url)}>{t("audio")}</a>:null}</div>
+    <div className="actions">{boot.reader_url?<a className="button secondary" href={validReturnPath(boot.reader_url)} onClick={boot.reader_unit_url?e=>void readHere(e):undefined}>{t("reader")}</a>:null}</div>
   </section>;
 }
-export function mount(){const host=document.getElementById("video-island");if(host)mountIsland(host,()=> <Video boot={readBootstrap<Boot>("video-bootstrap")} />);}
+export function mount(){const host=document.getElementById("video-island");if(host)mountIsland(host,()=> <FilmPlayer boot={readBootstrap<Boot>("video-bootstrap")} />);}
 mount();

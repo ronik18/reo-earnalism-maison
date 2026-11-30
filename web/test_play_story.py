@@ -2,6 +2,7 @@
 
 Spec docs/superpowers/specs/2026-11-30-play-story-design.md sections 3 to 5 and the owner answers.
 """
+import re
 import uuid
 from datetime import timedelta
 from unittest import mock
@@ -44,7 +45,7 @@ class PlayFixture:
 
     def add_film(self):
         rev = self.revision
-        rev.access_policy['video'] = 'free'
+        rev.access_policy.setdefault('video', 'free')
         self.unit.duration_ms = 6000; self.unit.save()
         self.second = Unit.objects.create(revision=rev, title='Original fixture chapter 2', ordinal=2, duration_ms=6000)
         key = lambda: f'revisions/{rev.id}/{uuid.uuid4().hex}'
@@ -138,8 +139,11 @@ class AudioOnlyPlayTests(PlayFixture, TestCase):
         self.assertIn(f'<h1 lang="{self.edition.locale}">', html)
         self.assertIn('id="story-bootstrap"', html)
         self.assertNotIn('class="pass-panel"', html)
-        self.assertNotIn("island_script", html)
-        self.assertNotRegex(html, r'<script[^>]+src="[^"]*/story-')
+        self.assertEqual(html.count('id="story-bootstrap"'), 1)
+        # No story island script yet (Task 7 adds it): only the shell bundle is loaded from the build.
+        dist_scripts = re.findall(r'<script[^>]+src="([^"]*/maison/dist/[^"]+)"', html)
+        self.assertTrue(dist_scripts)
+        self.assertFalse([src for src in dist_scripts if '/story' in src], dist_scripts)
 
 
 @override_settings(FREE_ACCESS_ENABLED=False)
@@ -237,10 +241,97 @@ class FilmAndAudioPlayTests(PlayFixture, TestCase):
         self.assertEqual(boot['remembered_mode'], 'audio')
         self.assertEqual(boot['preferences_version'], prefs.version)
 
+    def test_malformed_unit_id_falls_back_to_the_first_part(self):
+        for query in ({'unit_id': 'not-a-uuid', 'mode': 'film'}, {'asset': 'not-a-uuid', 'mode': 'film'}):
+            with self.subTest(query=query):
+                boot = self.boot(**query)
+                self.assertTrue(boot['film']['enabled'])
+                self.assertNotIn('start_asset_id', boot['film'])
+                self.assertEqual(boot['film']['chapters'][0]['unit_id'], str(self.unit.id))
+                self.assertNotIn('start_asset_id', boot['audio'])
+        self.assertEqual(self.get(mode='film', limit=101).status_code, 422)
+
+    def test_live_revision_without_published_at_gets_no_draft_film(self):
+        from library.models import Revision
+        Revision.objects.filter(pk=self.revision.pk).update(published_at=None)
+        self.user.is_staff = False; self.user.is_superuser = False; self.user.save()
+        prefs = self.prefs(); prefs.low_data_mode = True; prefs.save()
+        boot = self.boot(mode='film')
+        self.assertIsNone(boot['film'])
+        self.assertIs(boot['modes']['film']['ready'], False)
+        self.assertEqual(boot['initial_mode'], 'audio')
+
+    def test_preferences_race_rereads_the_row(self):
+        """Two tabs: this request misses the row, the other tab's insert lands first, so our insert hits the
+        unique constraint (a real IntegrityError from PostgreSQL) and the page re-reads the row."""
+        from accounts.models import Preferences
+        row = self.prefs()
+        real_filter = Preferences.objects.filter
+        missed = []
+
+        def first_read_misses(*args, **kwargs):
+            if not missed and kwargs.get('user') == self.user:
+                missed.append(True)
+                return Preferences.objects.none()
+            return real_filter(*args, **kwargs)
+
+        with mock.patch.object(Preferences.objects, 'filter', side_effect=first_read_misses), \
+                mock.patch.object(Preferences.objects, 'get_or_create', side_effect=AssertionError('use the race-safe read')):
+            response = self.get()
+        self.assertEqual(missed, [True])
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(Preferences.objects.filter(user=self.user).count(), 1)
+        self.assertEqual(response.context['bootstrap']['preferences_version'], row.version)
+
     def test_legacy_watch_lands_in_film(self):
         response = self.client.get(f'/en/watch/{self.edition.pk}/', follow=True)
         self.assertEqual(response.redirect_chain[0][1], 302)
         self.assertEqual(response.context['bootstrap']['initial_mode'], 'film')
+
+
+@override_settings(FREE_ACCESS_ENABLED=False)
+class MixedEntitlementPlayTests(PlayFixture, TestCase):
+    """Film paid without a Pass, audio free: the entitled mode plays, Film is disabled, and no Pass panel shows."""
+    with_film = True
+    policy = {'reader': 'free', 'audio': 'free', 'video': 'paid'}
+
+    def setUp(self):
+        super().setUp()
+        self.user.is_staff = False; self.user.is_superuser = False; self.user.save()
+        prefs = self.prefs(); prefs.play_mode = 'film'; prefs.save()
+
+    def test_entitled_mode_plays_and_the_other_is_disabled(self):
+        for query in ({}, {'mode': 'film'}):
+            with self.subTest(query=query):
+                response = self.get(**query)
+                self.assertEqual(response.status_code, 200)
+                boot = response.context['bootstrap']
+                self.assertEqual(boot['initial_mode'], 'audio')
+                self.assertEqual(boot['modes']['film'], {'ready': True, 'entitled': False, 'reason': 'entitlement_required'})
+                self.assertEqual(boot['modes']['audio'], {'ready': True, 'entitled': True, 'reason': None})
+                self.assertIsNone(boot['film'])
+                self.assertIsNotNone(boot['audio'])
+                self.assertIsNone(response.context['pass_panel'])
+                self.assertNotIn('class="pass-panel"', response.content.decode())
+
+
+@override_settings(FREE_ACCESS_ENABLED=False)
+class FilmOnlyUnentitledTests(PlayFixture, TestCase):
+    """Film is free (owner Q2): the Pass panel names audio, so a film-only title never shows it."""
+    with_film = True
+    policy = {'reader': 'free', 'audio': 'free', 'video': 'paid'}
+
+    def setUp(self):
+        super().setUp()
+        self.user.is_staff = False; self.user.is_superuser = False; self.user.save()
+
+    def test_film_only_title_never_shows_the_pass_panel(self):
+        with override_settings(FEATURES={**settings.FEATURES, 'audio': False, 'video': True}):
+            response = self.get()
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.context['error_key'], 'not_authorized')
+        self.assertIsNone(response.context.get('pass_panel'))
+        self.assertNotIn('class="pass-panel"', response.content.decode())
 
 
 class InitialModeRuleTests(TestCase):

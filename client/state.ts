@@ -591,7 +591,7 @@ export async function runFormatSwitch(deps: {
   return "unmapped";
 }
 
-/** The toolbar's Listen action: the reader's current spot to the audio player. */
+/** The reader's switch to Play story in Audio only: the reader's current spot to the audio player (`mode=audio`). */
 export function runListenSwitch(deps: {
   call: (path: string, body: Record<string, unknown>) => Promise<ListenSwitchResult>;
   editionRevisionId: string;
@@ -607,14 +607,14 @@ export function runListenSwitch(deps: {
     from: deps.position as unknown as Record<string, unknown>,
     toFormat: "audio",
     destination: (to) =>
-      to.format === "audio" && Number.isFinite(to.position_ms) ? `${deps.playerUrl}?unit_id=${to.unit_id}&position_ms=${to.position_ms}` : null,
+      to.format === "audio" && Number.isFinite(to.position_ms) ? `${deps.playerUrl}?unit_id=${to.unit_id}&position_ms=${to.position_ms}&mode=audio` : null,
     save: deps.save,
     go: deps.go,
     onError: deps.onError,
   });
 }
 
-/** The toolbar's Watch action: the reader's current spot to the film. `videoUrl` has no query. */
+/** The reader's switch to Play story in Film: the reader's current spot to the film (`mode=film`). `videoUrl` has no query. */
 export function runWatchSwitch(deps: {
   call: (path: string, body: Record<string, unknown>) => Promise<ListenSwitchResult>;
   editionRevisionId: string;
@@ -630,7 +630,7 @@ export function runWatchSwitch(deps: {
     from: deps.position as unknown as Record<string, unknown>,
     toFormat: "video",
     destination: (to) =>
-      to.format === "video" && Number.isFinite(to.position_ms) ? `${deps.videoUrl}?unit_id=${to.unit_id}&position_ms=${to.position_ms}` : null,
+      to.format === "video" && Number.isFinite(to.position_ms) ? `${deps.videoUrl}?unit_id=${to.unit_id}&position_ms=${to.position_ms}&mode=film` : null,
     save: deps.save,
     go: deps.go,
     onError: deps.onError,

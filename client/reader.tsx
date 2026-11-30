@@ -37,6 +37,7 @@ import {
   t,
   type Preferences,
 } from "./api";
+import { startMode, type Mode } from "./story-state";
 import {
   newestProgress,
   progressConflictDecision,
@@ -1056,7 +1057,7 @@ function Reader({ boot }: { boot: Boot }) {
   }
   const hasSwitchSheet = fullReader && !!boot.player_url;
   /** Returns "link" when the caller should follow the toolbar link itself (no sheet to fall back to). */
-  async function switchToFormat(kind: "audio" | "video", videoUrl = ""): Promise<"none" | "sheet" | "link"> {
+  async function switchToFormat(kind: "audio" | "video", videoUrl = "", playerUrl = boot.player_url ?? "", sheet = true): Promise<"none" | "sheet" | "link"> {
     setBusy(true);
     try {
       let failure: unknown;
@@ -1073,10 +1074,10 @@ function Reader({ boot }: { boot: Boot }) {
       };
       const outcome =
         kind === "audio"
-          ? await runListenSwitch({ ...deps, playerUrl: boot.player_url ?? "" })
+          ? await runListenSwitch({ ...deps, playerUrl })
           : await runWatchSwitch({ ...deps, videoUrl });
       // Watch has no chapter-start sheet: its fallback is always the link's own part-start destination.
-      const next = listenFallback(outcome, kind === "audio" && hasSwitchSheet);
+      const next = listenFallback(outcome, sheet && kind === "audio" && hasSwitchSheet);
       if (next === "sheet") {
         // No exact spot, or the switch call failed: the sheet offers the chapter start instead.
         setStatus(outcome === "failed" ? errorText(failure) : t("switch_unmapped_audio"));
@@ -1095,6 +1096,19 @@ function Reader({ boot }: { boot: Boot }) {
   toolbarListen.current = switchToListen;
   const toolbarWatch = useRef(switchToFormat);
   toolbarWatch.current = switchToFormat;
+  /**
+   * The reader's one Play story item. Its href carries no mode; the mode is picked here with the browser's Save-Data
+   * applied (owner Q1), so the mapped URL's explicit mode never bypasses the data saver. Unmapped or failed: the link.
+   */
+  const toolbarPlay = useRef((link: HTMLAnchorElement) => {
+    const flag = (name: string) => link.dataset[name] === "true";
+    const modes = { audio: { ready: flag("audioReady"), entitled: true }, film: { ready: flag("filmReady"), entitled: true } };
+    const initial: Mode = link.dataset.initialMode === "audio" ? "audio" : "film";
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const target = startMode({ modes, initial_mode: initial }, saveData, false);
+    const pathname = new URL(link.href, window.location.href).pathname;
+    return target === "audio" ? toolbarWatch.current("audio", "", pathname, false) : toolbarWatch.current("video", pathname, "", false);
+  });
   useEffect(() => {
     const bind = (selector: string, run: (link: HTMLAnchorElement) => Promise<"none" | "sheet" | "link">, enabled: boolean) => {
       const link = document.querySelector<HTMLAnchorElement>(selector);
@@ -1117,9 +1131,11 @@ function Reader({ boot }: { boot: Boot }) {
       (link) => toolbarWatch.current("video", new URL(link.href, window.location.href).pathname),
       !!fullReader,
     );
+    const offPlay = bind('[data-format-switch="play"]', (link) => toolbarPlay.current(link), !!fullReader);
     return () => {
       offListen?.();
       offWatch?.();
+      offPlay?.();
     };
   }, []);
   const paginated = preferences.reader_layout === "paginated";

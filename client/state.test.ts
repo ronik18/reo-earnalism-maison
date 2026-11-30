@@ -519,6 +519,7 @@ test("Checkout reflects server terminal states without granting pending or refun
 
 // Media capabilities remain bound to their actual format and exact edition revision.
 import "./media-state.test.ts";
+import "./story-state.test.ts";
 
 import { checkoutReturnPath } from "./commerce-state";
 test("Checkout retains exact content return in the shared English journey", () => {
@@ -1546,14 +1547,14 @@ test("the toolbar Listen action sends the current anchor and opens the player at
     },
     editionRevisionId: "rev-1",
     position,
-    playerUrl: "/en/listen/e1/",
+    playerUrl: "/en/play/e1/",
     save: async () => { order.push("save"); },
     go: (url) => { order.push("go"); went.push(url); },
   });
   assert.equal(outcome, "mapped");
   assert.equal(calls[0].path, "/content/switch-position");
   assert.deepEqual(calls[0].body, { edition_revision_id: "rev-1", from_location: position, to_format: "audio" });
-  assert.deepEqual(went, ["/en/listen/e1/?unit_id=u1&position_ms=61500"]);
+  assert.deepEqual(went, ["/en/play/e1/?unit_id=u1&position_ms=61500&mode=audio"]);
   assert.deepEqual(order, ["call", "save", "go"]);
 });
 
@@ -1563,7 +1564,7 @@ test("an unmapped Listen switch stays on the page", async () => {
     call: async () => ({ outcome: "unmapped" }),
     editionRevisionId: "rev-1",
     position: { format: "reader", unit_id: "u1", anchor_id: "a", offset_chars: 0 } as never,
-    playerUrl: "/en/listen/e1/",
+    playerUrl: "/en/play/e1/",
     save: async () => {},
     go: (url) => went.push(url),
   });
@@ -1582,7 +1583,7 @@ test("a Listen switch whose call fails reports failed instead of dead-ending", a
     call: async () => { throw new Error("network"); },
     editionRevisionId: "rev-1",
     position: { format: "reader", unit_id: "u1", anchor_id: "a", offset_chars: 0 } as never,
-    playerUrl: "/en/listen/e1/",
+    playerUrl: "/en/play/e1/",
     save: async () => { saved++; },
     go: (url) => went.push(url),
     onError: (e) => errors.push(e),
@@ -1601,13 +1602,13 @@ test("a failed or conflicting position save does not block a mapped Listen switc
       call: async () => ({ outcome: "mapped", to_location: { format: "audio", unit_id: "u1", position_ms: 1200 } }),
       editionRevisionId: "rev-1",
       position: { format: "reader", unit_id: "u1", anchor_id: "a", offset_chars: 3 } as never,
-      playerUrl: "/en/listen/e1/",
+      playerUrl: "/en/play/e1/",
       save: async () => { throw failure; },
       go: (url) => went.push(url),
       onError: (e) => errors.push(e),
     });
     assert.equal(outcome, "mapped");
-    assert.deepEqual(went, ["/en/listen/e1/?unit_id=u1&position_ms=1200"]); // the page-hide save retries the position
+    assert.deepEqual(went, ["/en/play/e1/?unit_id=u1&position_ms=1200&mode=audio"]); // the page-hide save retries the position
     assert.deepEqual(errors, [failure]);
   }
   // Unmapped with a failing save still reaches the sheet (outcome unmapped), never a thrown dead end.
@@ -1615,7 +1616,7 @@ test("a failed or conflicting position save does not block a mapped Listen switc
     call: async () => ({ outcome: "unmapped" }),
     editionRevisionId: "rev-1",
     position: { format: "reader", unit_id: "u1", anchor_id: "a", offset_chars: 0 } as never,
-    playerUrl: "/en/listen/e1/",
+    playerUrl: "/en/play/e1/",
     save: async () => { throw new Error("network"); },
     go: () => assert.fail("must not navigate"),
   });
@@ -1753,14 +1754,14 @@ test("the toolbar Watch action sends the exact anchor and offset and opens the f
     },
     editionRevisionId: "rev-1",
     position: watchPosition,
-    videoUrl: "/en/watch/e1/",
+    videoUrl: "/en/play/e1/",
     save: async () => {},
     go: (url) => went.push(url),
   });
   assert.equal(outcome, "mapped");
   assert.equal(calls[0].path, "/content/switch-position");
   assert.deepEqual(calls[0].body, { edition_revision_id: "rev-1", from_location: watchPosition, to_format: "video" });
-  assert.deepEqual(went, ["/en/watch/e1/?unit_id=u1&position_ms=83250"]);
+  assert.deepEqual(went, ["/en/play/e1/?unit_id=u1&position_ms=83250&mode=film"]);
 });
 
 test("an unmapped Watch switch does not navigate, so the caller follows the part-start link", async () => {
@@ -1770,7 +1771,7 @@ test("an unmapped Watch switch does not navigate, so the caller follows the part
     const went: string[] = [];
     const outcome = await runWatchSwitch({
       call: async () => unmapped,
-      editionRevisionId: "rev-1", position: watchPosition, videoUrl: "/en/watch/e1/",
+      editionRevisionId: "rev-1", position: watchPosition, videoUrl: "/en/play/e1/",
       save: async () => {}, go: (url) => went.push(url),
     });
     assert.equal(outcome, "unmapped", JSON.stringify(unmapped));
@@ -1783,7 +1784,7 @@ test("a failed Watch switch reports failed, saves nothing and does not navigate"
   let saved = 0;
   const outcome = await runWatchSwitch({
     call: async () => { throw new Error("network"); },
-    editionRevisionId: "rev-1", position: watchPosition, videoUrl: "/en/watch/e1/",
+    editionRevisionId: "rev-1", position: watchPosition, videoUrl: "/en/play/e1/",
     save: async () => { saved++; }, go: (url) => went.push(url), onError: (e) => errors.push(e),
   });
   assert.equal(outcome, "failed");
@@ -1796,11 +1797,11 @@ test("a failing position save does not stop a mapped Watch switch", async () => 
   const went: string[] = [];
   const outcome = await runWatchSwitch({
     call: async () => ({ outcome: "mapped", to_location: { format: "video", unit_id: "u1", position_ms: 0 } }),
-    editionRevisionId: "rev-1", position: watchPosition, videoUrl: "/en/watch/e1/",
+    editionRevisionId: "rev-1", position: watchPosition, videoUrl: "/en/play/e1/",
     save: async () => { throw new Error("conflict"); }, go: (url) => went.push(url),
   });
   assert.equal(outcome, "mapped");
-  assert.deepEqual(went, ["/en/watch/e1/?unit_id=u1&position_ms=0"]);
+  assert.deepEqual(went, ["/en/play/e1/?unit_id=u1&position_ms=0&mode=film"]);
 });
 
 test("Watch to Read sends the film position and opens the reader at the mapped anchor and offset", async () => {
