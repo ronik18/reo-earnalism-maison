@@ -35,10 +35,10 @@ from urllib.parse import parse_qs, urlsplit
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
-from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from django.test import override_settings
 from django.utils import timezone
 
+from integration_tests.live_server import DrainingLiveServerTestCase
 from integration_tests.test_film_playback import browser_prerequisites
 from library import storage
 from library.models import Asset, Edition, Paragraph, Revision, Rights, TimingMap, Unit, Work
@@ -128,7 +128,7 @@ def dom_text(text):
 
 @override_settings(LOCAL=True, MAISON_LOCAL_FIXTURES=True, FREE_ACCESS_ENABLED=False, FEATURES=FEATURES,
                    FEATURE_FLAGS=FEATURES, MEDIA_STORAGE_BACKEND='local')
-class ReadListenBrowserTests(StaticLiveServerTestCase):
+class ReadListenBrowserTests(DrainingLiveServerTestCase):
     host = '127.0.0.1'
 
     @classmethod

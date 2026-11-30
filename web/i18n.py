@@ -654,6 +654,7 @@ STRINGS.update({
     "now_playing_film": ("Now playing film from", "Now playing film from"),
     "exact_place_unavailable": ("Exact place unavailable; starting this part from the beginning.", "Exact place unavailable; starting this part from the beginning."),
     "captions_unavailable": ("Captions are not available for this part.", "Captions are not available for this part."),
+    "captions_failed": ("Captions could not be loaded for this part.", "Captions could not be loaded for this part."),
     "play_part_of_pass": ("Play story (audio) is part of the Pass.", "Play story (audio) is part of the Pass."),
     "see_pass": ("See the Pass", "See the Pass"),
     "pass_includes": ("Reading stays free. The Pass adds Play story (audio).", "Reading stays free. The Pass adds Play story (audio)."),

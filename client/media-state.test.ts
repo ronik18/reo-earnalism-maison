@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {approvedStreamURL} from "./media-state";
+import {approvedStreamURL, captionsNoticeKey, filmActionKey} from "./media-state";
 const now = Date.parse("2026-11-18T12:00:00Z");
 const grant = {asset_id:"asset", edition_revision_id:"revision",transport:"stream_signed",content_type:"video/mp4",url:"https://iframe.videodelivery.net/approved-token",expires_at:"2026-11-18T12:01:30Z"};
 test("Video accepts only current exact-revision short-lived approved Stream grants", () => {
@@ -92,4 +92,14 @@ test("Audio and samples accept the 64 kbps audiobook rendition but no other rate
   assert.equal(approvedAudioURL({...audioGrant,quality_kbps:128},{...chapter,quality_kbps:128},"revision","https://maison.example",now),undefined);
   const preview={asset_id:"clip",edition_revision_id:"revision",unit_id:"unit",url:"/api/v1/content/audio-previews/clip",sha256:"a".repeat(64),bytes:8000,content_type:"audio/mpeg",duration_ms:6000,quality_kbps:64};
   assert.equal(approvedAudioPreviewURL(preview,"revision","https://maison.example"),"https://maison.example"+preview.url);
+});
+
+test("The captions notice shows only when captions are missing or failed to load", () => {
+  assert.equal(captionsNoticeKey(false, false), undefined);
+  assert.equal(captionsNoticeKey(true, false), "captions_unavailable");
+  assert.equal(captionsNoticeKey(false, true), "captions_failed");
+});
+test("The film button says Retry only after an error", () => {
+  assert.equal(filmActionKey(false), "watch");
+  assert.equal(filmActionKey(true), "retry");
 });

@@ -40,12 +40,12 @@ from urllib.parse import urlsplit
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
-from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from django.test import SimpleTestCase, override_settings
 from django.utils import timezone
 
 from billing.models import Entitlement
 from billing.testing import paid_order
+from integration_tests.live_server import DrainingLiveServerTestCase
 from library import storage
 from library.models import Asset, Edition, Revision, Rights, Unit, Work
 from reader.models import Progress
@@ -90,7 +90,7 @@ def redact(url):
 
 @override_settings(LOCAL=True, MAISON_LOCAL_FIXTURES=False, FREE_ACCESS_ENABLED=False, FEATURES=FEATURES,
                    FEATURE_FLAGS=FEATURES, VIDEO_PROVIDER='r2', MEDIA_STORAGE_BACKEND='local')
-class FilmPlaybackBrowserTests(StaticLiveServerTestCase):
+class FilmPlaybackBrowserTests(DrainingLiveServerTestCase):
     host = '127.0.0.1'
 
     @classmethod

@@ -138,6 +138,12 @@ class AudioOnlyPlayTests(PlayFixture, TestCase):
     def test_play_pages_are_noindex(self):
         self.assertRegex(self.get().content.decode(), r'<meta name="robots" content="noindex')
 
+    def test_play_page_has_a_single_back_link(self):
+        html = self.get().content.decode()
+        self.assertEqual(len(re.findall(r'class="room-back"', html)), 1)
+        main = html.split("<main", 1)[1].split("</main>", 1)[0]
+        self.assertNotIn(">Back<", main)
+
     def test_play_shell_loads_the_story_island(self):
         html = self.get().content.decode()
         self.assertIn('<div id="story-island"><p class="eyebrow">Play story</p>', html)
