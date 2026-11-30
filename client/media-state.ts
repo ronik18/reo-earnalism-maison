@@ -96,3 +96,10 @@ export async function renewExpiredFilm(io: FilmRenewalIO): Promise<boolean> {
     return true;
   } finally { io.renewing.current = false; }
 }
+
+/** The captions notice, only in the real cases: no captions for this part, or the captions file failed to load. */
+export function captionsNoticeKey(uncaptioned: boolean, loadFailed: boolean): "captions_unavailable" | "captions_failed" | undefined {
+  return uncaptioned ? "captions_unavailable" : loadFailed ? "captions_failed" : undefined;
+}
+/** The film button reads "Retry" only after an actual error; otherwise it is the plain Watch action. */
+export function filmActionKey(failed: boolean): "retry" | "watch" { return failed ? "retry" : "watch"; }
