@@ -318,7 +318,11 @@ Modal is capped in dollars only (owner decisions of 26 and 29 November 2026), bo
 `production/audiovisual/rates.json` (or `--rates`) and never defaulted: **US$42.50 per UTC calendar month**
 (`modal_month_cap_usd`), shared by every Modal job of every title and session, and **US$6.00 per title over the
 title's whole life** (`modal_title_cap_usd`, the dollar value of the 60 CU title cap at $0.10/CU; keyed like the CU
-title cap, by `edition_id`). A missing or invalid figure (not a number, ≤ 0, a month cap over the approved US$100, a
+title cap, by `edition_id`), except where `modal_title_cap_usd_overrides` names the title's slug: owner, 29 Nov
+2026, "Allow up to US$7" for the three long titles atithi, samapti and megh-o-roudra only (US$7.00 each). The
+overrides fail closed: a value that is not a mapping, a key that is not an existing `production/audiovisual/<slug>`
+title folder, or a cap that is a bool, not a number, ≤ 0 or below `modal_title_cap_usd` refuses every request and
+run, for every title. A missing or invalid figure (not a number, ≤ 0, a month cap over the approved US$100, a
 title cap over the month cap) refuses every request and run. The month's spend is fail closed (`Ledger.modal_spent`):
 the owner's latest bill for the month (`eav modal-reconcile`, kept in `<ledger>.modal-bills.json`), plus every
 estimate or billed amount that settled after that bill (rows carry `settled_at`; a row without it always counts), plus

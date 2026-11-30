@@ -264,7 +264,8 @@ else $EAV_LEDGER, else <root>/../allowance-ledger.json); later commands refuse a
 The 60 CU title cap is lifetime (title-caps.json pinned at init, or beside/above the ledger, sets a title's own cap);
 the 100 CU cap is per calendar month; both are Colab-only.
 Modal (the one route: modal-request, the modal-jobs workflow, modal-run): modal_month_cap_usd of rates.json
-(US$42.50) per UTC month shared by every title, and modal_title_cap_usd (US$6) per title over its whole life, in
+(US$42.50) per UTC month shared by every title, and modal_title_cap_usd (US$6) per title over its whole life (a
+title's modal_title_cap_usd_overrides entry replaces it: US$7 for atithi, samapti and megh-o-roudra), in
 dollars only; both are read from --rates or the rates.json beside the ledger and never defaulted. Modal runs
 narration, stills, music, film_clips, retouch and edit (the last three on the GPU their build manifest prefers).
 """
@@ -4110,7 +4111,7 @@ def cmd_modal_reconcile(args):
     rates = _json(args.rates) if args.rates else None
     try:
         cap = f"US${budget.modal_month_cap(rates):.2f}" if rates else \
-            f"US${_modal_caps(args, ledger)['month']:.2f}"
+            f"US${_modal_caps(args, ledger, rec.data['title_slug'])['month']:.2f}"
     except ValueError as e:
         if rates:
             raise Stop(f"nothing was recorded: {e}", "Fix modal_month_cap_usd in rates.json, or rerun without --rates")
@@ -4326,14 +4327,16 @@ def _move_to_modal(rec, ledger, job_id, colab_units, now):
         raise Stop(f"{e}; Modal was not contacted", f"{PROG} status --root {rec.root}")
 
 
-def _modal_caps(args, ledger) -> dict:
-    """The shared Modal caps, {"month", "title"}, from rates.json: --rates, else the rates.json beside the pinned
-    ledger (production/audiovisual/rates.json; in the workflow, the checkout's copy). Never defaulted: a missing
-    file or a missing or invalid modal_month_cap_usd / modal_title_cap_usd raises ValueError."""
+def _modal_caps(args, ledger, slug) -> dict:
+    """The Modal caps of the title `slug`, {"month", "title"}, from rates.json: --rates, else the rates.json beside
+    the pinned ledger (production/audiovisual/rates.json; in the workflow, the checkout's copy). The title cap is the
+    slug's modal_title_cap_usd_overrides entry, else modal_title_cap_usd; the override keys are checked against the
+    title folders beside the ledger. Never defaulted: a missing file or a missing or invalid modal_month_cap_usd /
+    modal_title_cap_usd / modal_title_cap_usd_overrides raises ValueError."""
     path = Path(getattr(args, "rates", None) or ledger.path.parent / "rates.json")
     rates = _modal_rates(args, ledger)
     try:
-        return budget.modal_caps(rates)
+        return budget.modal_caps(rates, slug, budget.known_title_slugs(ledger.path.parent))
     except ValueError as e:
         raise ValueError(f"{path}: {e}") from None
 
@@ -4375,7 +4378,7 @@ def _reserve_modal(args, rec, job, colab_units, local=False):
     worst = plan["worst_usd"]   # the function timeout at the GPU's rate (the dearer GPU of a fallback list)
     with ledger.locked():   # the cap check and the pending row it allows are one step
         try:
-            caps = _modal_caps(args, ledger)
+            caps = _modal_caps(args, ledger, rec.data["title_slug"])
             ledger.check_modal(month, rec.data["title_slug"], worst, rec.data["source"].get("edition_id"),
                                caps=caps)
             _check_spill(ledger, plan, worst, caps)
@@ -4384,7 +4387,7 @@ def _reserve_modal(args, rec, job, colab_units, local=False):
                        "Hold the job and ask the owner; never run past the Modal cap.", code=3)
         except ValueError as e:   # no caps in rates.json, or an unreadable bills file: fail closed
             raise Stop(f"Modal spend cannot be checked: {e}. Nothing was requested; Modal was not contacted.",
-                       "Repair rates.json (modal_month_cap_usd, modal_title_cap_usd) or the bills file from its "
+                       "Repair rates.json (modal_month_cap_usd, modal_title_cap_usd, modal_title_cap_usd_overrides) or the bills file from its "
                        "history or the owner's figures, then rerun", code=3)
         now = datetime.now(timezone.utc).isoformat(timespec="seconds")
         _move_to_modal(rec, ledger, args.job_id, colab_units, now)
@@ -4420,7 +4423,7 @@ def _requested_run(args, rec, req_path, job):
         # now, for the current month, with this row's worst case moved there, from the checkout's rates.json.
         month = _month()
         try:
-            caps = _modal_caps(args, ledger)
+            caps = _modal_caps(args, ledger, rec.data["title_slug"])
             plan = _modal_plan(args, ledger, job)
             ledger.check_modal(month, rec.data["title_slug"], row["usd"],
                                rec.data["source"].get("edition_id"), exclude_run_id=run_id, caps=caps)
@@ -4483,7 +4486,7 @@ def _check_spill(ledger, plan, worst, caps, exclude_run_id=None):
 
 def cmd_modal_run(args):
     """Run a built narration/stills/music notebook headlessly on Modal; the actual spend is appended
-    to the ledger's modal_spend rows (caps from rates.json: modal_month_cap_usd per UTC month, shared, and modal_title_cap_usd per title, lifetime).
+    to the ledger's modal_spend rows (caps from rates.json: modal_month_cap_usd per UTC month, shared, and modal_title_cap_usd or the title's override, per title, lifetime).
     The job's CU reservation is released when it moves to Modal; it settles in USD at import/close.
     --request (the modal-jobs workflow): reuse the request's pending row and --colab-units instead
     of writing a second row, and record the run's result in the request file.
@@ -7497,7 +7500,7 @@ def cmd_status(args):
               f"{_cap_note(ledger, title)}), {ledger.spent(None, month, colab_only=True):.2f} CU this month on Colab (all titles), "
               f"{_remaining(ledger, rec, month):.2f} CU remaining ({month}).")
         try:
-            caps = _modal_caps(args, ledger)
+            caps = _modal_caps(args, ledger, title)
             month_usd = f"${ledger.modal_spent(month):.2f}"
             print(f"modal: {month_usd} of ${caps['month']:.2f} this month (all titles: the latest bill, what "
                   f"settled after it and every open forecast); title: "

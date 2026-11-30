@@ -180,7 +180,7 @@ def choose_route(kind, compute, rates, ledger, env, month) -> tuple:
     if not (env or {}).get("modal") is True:
         return "colab", NOT_CONFIGURED
     try:
-        caps = budget.modal_caps(rates or {})
+        caps = budget.modal_caps(rates or {}, compute.get("title"), budget.known_title_slugs(ledger.path.parent))
     except ValueError as e:
         return "colab", str(e)
     try:

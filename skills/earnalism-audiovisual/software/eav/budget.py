@@ -12,7 +12,8 @@ file, next to the reservation entries). Entries an older HTTPS-route submit left
 These CU caps apply to Colab work only.
 Modal runs are capped in dollars only, from rates.json (never a default; a missing or invalid value refuses):
 modal_month_cap_usd per UTC month (US$42.50), shared by every Modal job of every title, and
-modal_title_cap_usd per title (US$6) over the title's whole life. A month's Modal spend is fail closed
+modal_title_cap_usd per title (US$6) over the title's whole life, or the title's entry in
+modal_title_cap_usd_overrides (owner, 29 Nov 2026: "Allow up to US$7" for atithi, samapti and megh-o-roudra). A month's Modal spend is fail closed
 (Ledger.modal_spent): the owner's latest bill for it (`eav modal-reconcile`), plus every estimate or billed
 amount settled after that bill, plus every open forecast (a pending row at its worst case). A job is reserved in CU at build time; when it is run on Modal its
 reservation entry is marked `runner: "modal"`; the CU Colab already used on it (`colab_units`,
@@ -155,21 +156,58 @@ def modal_month_cap(rates: dict) -> float:
     return float(v)
 
 
-def modal_title_cap(rates: dict) -> float:
-    """US$ one title may spend on Modal over its whole life: the top-level modal_title_cap_usd of rates.json (US$6, the
-    dollar value of the 60 CU title cap at 0.10/CU), above 0 and at most the month cap. Never defaulted."""
+def known_title_slugs(audiovisual_dir) -> frozenset:
+    """The title slugs production/audiovisual holds: its sub-folders that carry a record.json (a folder such as
+    modal-requests is not a title). The keys of modal_title_cap_usd_overrides are checked against these."""
+    d = Path(audiovisual_dir)
+    try:
+        return frozenset(p.name for p in d.iterdir() if p.is_dir() and (p / "record.json").is_file())
+    except OSError:
+        return frozenset()
+
+
+def _cap_number(v) -> bool:
+    return not isinstance(v, bool) and isinstance(v, (int, float)) and math.isfinite(v)
+
+
+def modal_title_cap(rates: dict, slug, known_slugs=None) -> float:
+    """US$ the title `slug` may spend on Modal over its whole life: its entry in modal_title_cap_usd_overrides of
+    rates.json if it has one (owner, 29 Nov 2026: "Allow up to US$7" for atithi, samapti and megh-o-roudra), else the
+    top-level modal_title_cap_usd (US$6, the dollar value of the 60 CU title cap at 0.10/CU); above 0 and at most the
+    month cap. Never defaulted. An overrides value that is not a dict, names a slug outside known_slugs (the title
+    folders of production/audiovisual, known_title_slugs; None means they cannot be checked) or holds a cap that is not
+    a number, is at most 0, below modal_title_cap_usd or above the month cap refuses every title (ValueError)."""
     month = modal_month_cap(rates)
     v = rates.get("modal_title_cap_usd")
-    if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0 or v > month:
+    if not _cap_number(v) or v <= 0 or v > month:
         raise ValueError("rates.json has no valid modal_title_cap_usd (the owner's Modal cap per title in US$, above 0 "
                          "and at most modal_month_cap_usd; US$6); nothing is requested from Modal without it")
-    return float(v)
+    if "modal_title_cap_usd_overrides" not in rates:
+        return float(v)
+    overrides = rates["modal_title_cap_usd_overrides"]
+    why = "nothing is requested from Modal for any title until it is fixed"
+    if not isinstance(overrides, dict):
+        raise ValueError(f"rates.json modal_title_cap_usd_overrides is not a mapping of title slug to US$; {why}")
+    if known_slugs is None:
+        raise ValueError("rates.json modal_title_cap_usd_overrides cannot be checked against the title folders of "
+                         f"production/audiovisual; {why}")
+    unknown = sorted(str(k) for k in overrides if k not in known_slugs)
+    if unknown:
+        raise ValueError(f"rates.json modal_title_cap_usd_overrides names unknown title slug(s) {', '.join(unknown)} "
+                         f"(no production/audiovisual/<slug> folder with a record.json); {why}")
+    for k, cap in overrides.items():
+        if not _cap_number(cap) or cap <= 0 or cap < v or cap > month:
+            raise ValueError(f"rates.json modal_title_cap_usd_overrides[{k!r}] = {cap!r} is not a US$ cap of at least "
+                             f"modal_title_cap_usd ({float(v):g}) and at most modal_month_cap_usd ({month:g}); {why}")
+    return float(overrides.get(slug, v))
 
 
-def modal_caps(rates: dict) -> dict:
-    """{"month": modal_month_cap_usd, "title": modal_title_cap_usd} of rates.json; ValueError when either is missing
-    or invalid (fail closed)."""
-    return {"month": modal_month_cap(rates), "title": modal_title_cap(rates)}
+def modal_caps(rates: dict, slug, known_slugs=None) -> dict:
+    """{"month": modal_month_cap_usd, "title": the title's cap (modal_title_cap)} of rates.json; ValueError when
+    either is missing or invalid (fail closed)."""
+    if not isinstance(rates, dict):
+        raise ValueError("rates.json is not a mapping; nothing is requested from Modal without its caps")
+    return {"month": modal_month_cap(rates), "title": modal_title_cap(rates, slug, known_slugs)}
 
 
 def units_per_hour(job: dict, rates: dict, gpu: str = None) -> float:
@@ -536,7 +574,8 @@ class Ledger:
 
     def check_modal_title(self, title, worst_case_usd: float, edition_id=None,
                           exclude_run_id=None, *, cap: float) -> None:
-        """The per-title cap (`cap`: modal_title_cap_usd of rates.json) over the title's whole life."""
+        """The per-title cap (`cap`: modal_title_cap(rates, title), modal_title_cap_usd of rates.json or the title's
+        modal_title_cap_usd_overrides entry) over the title's whole life."""
         spent = self.modal_title_usd(title, edition_id, exclude_run_id)
         if self._over(spent, worst_case_usd, cap):
             raise BudgetExceeded(

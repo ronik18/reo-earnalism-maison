@@ -12,7 +12,7 @@ scene, captions) and **one or two Squint-grade story reels** (1080×1920,
 60 s or 120 s). Claude plans, assembles and checks; each GPU job runs in the existing Colab Pro account (the
 owner runs it), or on Modal through the one Modal route, `modal-request` and the `modal-jobs` workflow (narration,
 stills, music, film_clips, retouch and edit; US$42.50 a month shared by all titles (`modal_month_cap_usd` in rates.json) and US$6 per title
-(`modal_title_cap_usd`); [Modal route](references/modal-route.md); reel clips run only in Colab). No other spend.
+(`modal_title_cap_usd`; US$7 for atithi, samapti and megh-o-roudra in `modal_title_cap_usd_overrides`, owner, 29 Nov 2026: "Allow up to US$7"); [Modal route](references/modal-route.md); reel clips run only in Colab). No other spend.
 
 **Core principle:** this skill *conducts*; it does not replace. Every stage is owned by
 an existing Earnalism skill, every gate is enforced by the `eav` CLI, and the CLI's
@@ -190,7 +190,9 @@ superseded, imported film narration marked stale; stills and music kept), then `
   workflow re-checks the caps, runs `modal-run --request` and uploads to the private R2 bucket → `modal-fetch <job_id>
   --root <dir>` (sha256 verified) → `import`. Capped in dollars only, both read from rates.json and never defaulted:
   **US$42.50 per UTC month** (`modal_month_cap_usd`), shared by every Modal job of every title, and **US$6 per title
-  over its whole life** (`modal_title_cap_usd`). A month's spend is the owner's latest bill (`modal-reconcile`) plus
+  over its whole life** (`modal_title_cap_usd`), except **US$7** for atithi, samapti and megh-o-roudra
+  (`modal_title_cap_usd_overrides`; owner, 29 Nov 2026: "Allow up to US$7" for atithi, samapti and megh-o-roudra only; keyed by title slug; an override that is not a mapping, names a slug with no
+  `production/audiovisual/<slug>` folder, or holds a bool, a non-number, ≤ 0 or less than US$6 refuses every request). A month's spend is the owner's latest bill (`modal-reconcile`) plus
   every estimate settled after it plus every open forecast; an unreadable bills file refuses. The worst case is checked
   against both caps (again at run time) and recorded as a `pending` ledger row under the ledger lock before Modal is
   contacted, then replaced by an estimate, and settled from the Modal usage page with
