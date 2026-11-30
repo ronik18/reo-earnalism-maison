@@ -296,7 +296,7 @@ from pathlib import Path, PureWindowsPath
 
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
 from . import adopt, calibrate, cliptouch, cue, facegate, glide, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotplan, touchup, voicecheck
-from . import (cast, eleven, expressive, film_quality, filmestimate, modal_requests, modal_run, narration_join, preview,
+from . import (cast, eleven, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, narration_join, preview,
                quality, social)
 from .record import Record, sha256_file
 from .text import estimate_seconds, sentences
@@ -661,20 +661,23 @@ def _replacements(rec, job) -> dict:
 
 def _job_units(rec, job):
     """(unit_key -> the job's own unit row, the job's cast summary or None) of a narration job or
-    chunk group, from each chunk's job.json; ({}, None) when they cannot be read."""
-    rows, summary = {}, None
-    for c in job.get("chunks") or [job]:
-        if not c.get("inputs_zip"):   # an imported take or an adoption has no inputs.zip
-            continue
-        try:
-            with zipfile.ZipFile(c["inputs_zip"]) as z:
-                data = json.loads(z.read("job.json"))
-        except (OSError, KeyError, ValueError, zipfile.BadZipFile):
-            continue
-        for u in data.get("units") or []:
-            rows[u["unit_key"]] = u
-        summary = summary or data.get("cast")
-    return rows, summary
+    chunk group: each chunk's job.json, or an ElevenLabs take manifest (v1 or v2) through the one
+    adapter eav.jobunits; ({}, None) when they cannot be read."""
+    return jobunits.job_units(job, lambda t: _unit_texts(rec, t))
+
+
+def _unit_texts(rec, target) -> dict:
+    """unit_key -> text of a film's voice units (the v1 take manifest records only their samples)."""
+    m = re.fullmatch(r"film-0*([1-9][0-9]*)", str(target or ""))
+    if not m:
+        return {}
+    plan = _plan(rec)
+    films = plan["plan"]["films"]
+    n = int(m.group(1))
+    if n > len(films):
+        return {}
+    return {u["unit_key"]: u["text"] for sc in films[n - 1]["scenes"]
+            for u in voice_units(sc, {"description": ""}, None, plan["language"], CONTINUOUS)}
 
 
 def _segment_report(rec, job_id) -> dict:
@@ -1111,7 +1114,7 @@ def _measured_track(rec, units, job, out: Path):
     wav_dir = _one_dir(rec, job)
     rows, summary = _job_units(rec, job)
     room = None
-    if summary and summary.get("expressive"):
+    if jobunits.expressive(summary):
         # an expressive title (cast.json with tone): each unit's pause is the one its job row
         # recorded at build (eav.expressive rule table), and pauses are room tone
         missing = [u["unit_key"] for u in units if "pause_rule" not in rows.get(u["unit_key"], {})]
@@ -1139,14 +1142,24 @@ def _measured_track(rec, units, job, out: Path):
                 for k, d in _replacements(rec, job).items() if k in keys}
     if replaced:  # job narration --redo-units: these units come from their redone take
         provenance["replaced_units"] = replaced
-    if summary:  # multi-voice (specs/cast.json): who voiced each unit, segment by segment
+    if jobunits.voiced(summary):  # multi-voice (specs/cast.json): who voiced each unit, segment by segment
         provenance["cast"] = summary
         provenance["unit_voices"] = {
-            u["unit_key"]: [{"voice": s["voice"], "role": s["role"], "speaker": s["speaker"]}
+            u["unit_key"]: [{"voice": s["voice"], "role": s.get("role", "narrator"), "speaker": s.get("speaker")}
                             for s in rows[u["unit_key"]]["segments"]]
             if rows.get(u["unit_key"], {}).get("segments") else
             [{"voice": rows.get(u["unit_key"], {}).get("voice"), "role": "narrator", "speaker": None}]
             for u in units}
+        if not room:  # an ElevenLabs v2 job: the speaker seams inside a unit are room tone in its WAV, so the
+            # track stays one continuous take and scene-voice reads each seam as a breath (scenevoice.unit_rows)
+            seams = {u["unit_key"]: {"segment_gaps_ms": rows[u["unit_key"]]["segment_gaps_ms"],
+                                     "take_ids": [s.get("take_id") for s in rows[u["unit_key"]]["segments"]]}
+                     for u in units if len(rows.get(u["unit_key"], {}).get("segments") or []) > 1
+                     and rows[u["unit_key"]].get("segment_gaps_ms")}
+            if seams:
+                provenance["speaker_seams"] = seams
+                provenance["speaker_seams_rule"] = ("room tone joined at take seams inside the unit WAV "
+                                                    "(passages.join_passages); a pause, read as a breath")
     if room:  # the expressive layer: what each voice was asked for, each pause and the room tone
         for u in units:
             row = rows[u["unit_key"]]
@@ -1259,7 +1272,7 @@ def _quality_job(rec, job_id):
 def _expressive(rec, job) -> bool:
     """A narration job built with the expressive layer (cast.json with `tone`): the gated kind."""
     _, summary = _job_units(rec, job)
-    return bool(summary and summary.get("expressive"))
+    return jobunits.expressive(summary)   # an ElevenLabs job is gated (cast.gated), never expressive
 
 
 def _takes_sha256(rec, job, keys, actual=False) -> dict:
@@ -3719,6 +3732,11 @@ def _take_inputs(args, todo, lang) -> list:
 
 def cmd_import_take(args):
     """File an ElevenLabs narration job: one continuous take per scene, sliced per voice unit."""
+    if getattr(args, "manifest", None):   # take manifest v2: several voices (eav.eleven_import)
+        from eav import eleven_import
+        return eleven_import.import_manifest(sys.modules[__name__], args)
+    if getattr(args, "eleven_ledger", None) or getattr(args, "redo_of", None):
+        raise Stop("--eleven-ledger and --redo-of go with --manifest <takes-plan.json>", "Pass --manifest, or drop them")
     rec = _record(args.root)
     plan = _plan(rec)
     lang = plan["language"]
@@ -3733,7 +3751,7 @@ def cmd_import_take(args):
                    "Pass the owner-picked voice (references/earnalism-voice.md)")
     try:
         credits = budget._check_units(args.credits)
-    except ValueError:
+    except (ValueError, TypeError):
         raise Stop(f"--credits must be the credits the generations used (>= 0), got {args.credits!r}",
                    "Read them from the ElevenLabs usage and rerun")
     if per_passage:
@@ -7797,15 +7815,22 @@ def _status_cast(rec):
                      and str(j["target"] or "").startswith("film-") and not j["retired"]),
                     key=lambda j: j["order"]):
         rows, summary = _job_units(rec, j)
-        if summary:
+        if jobunits.voiced(summary):   # v1's bare {"gated": true} names no cast
             built = (j, rows, summary)
     if built:
         j, rows, c = built
-        n = sum(1 for r in rows.values() if r.get("segments"))
-        print(f"  cast {_used(j)} {j['target']}: narrator {c['narrator']['speaker']} "
-              f"({c['narrator']['gender']}, {c['narrator']['slot']}); characters "
-              + (", ".join(f"{k} {v}" for k, v in c["characters"].items()) or "none")
-              + f"; {n} segmented unit(s) of {len(rows)}")
+        if isinstance(c.get("narrator"), dict):   # Parler: the eav.cast/1 speakers
+            n = sum(1 for r in rows.values() if r.get("segments"))
+            print(f"  cast {_used(j)} {j['target']}: narrator {c['narrator']['speaker']} "
+                  f"({c['narrator']['gender']}, {c['narrator']['slot']}); characters "
+                  + (", ".join(f"{k} {v}" for k, v in c["characters"].items()) or "none")
+                  + f"; {n} segmented unit(s) of {len(rows)}")
+        else:   # ElevenLabs take manifest v2: the voices of its per-unit voice map
+            voices = sorted({s_.get("voice") for r in rows.values() for s_ in r.get("segments") or []
+                             if s_.get("voice")})
+            n = sum(1 for r in rows.values() if len(r.get("segments") or []) > 1)
+            print(f"  cast {_used(j)} {j['target']}: {j.get('engine', 'elevenlabs')} voices "
+                  f"{', '.join(voices) or 'none'}; {n} unit(s) joined from several takes of {len(rows)}")
     if not path.is_file():
         if not built:
             print("  cast: none (single-voice narration with the plan voice)")
@@ -8832,7 +8857,7 @@ def _build_scene_voices(rec, plan, film_no: int, ok: dict, td: Path) -> tuple:
     lang, style = plan["language"], job.get("style")
     per_scene = [voice_units(sc, {"description": ""}, None, lang, *([style] if style is not None else []))
                  for sc in scs]
-    room = _job_units(rec, job)[1]["expressive"]["room_tone"]
+    summary = _job_units(rec, job)[1]
     film_dir = rec.root / "film" / t
     replaced = _replacements(rec, job)
     import numpy as np
@@ -8841,6 +8866,11 @@ def _build_scene_voices(rec, plan, film_no: int, ok: dict, td: Path) -> tuple:
     track = retime.read(track_wav)
     if track.dtype != np.float32:
         raise Stop(f"the film track reads as {track.dtype}, not float32", "Report as a bug")
+    try:   # Parler's expressive room tone; else the job's room_tone (dbfs, a file or a track span) or the default
+        room = jobunits.room_tone(summary, rec.root, track, retime.SR)
+    except ValueError as e:
+        raise Stop(f"scene-voice: the room tone of {job['job_id']} cannot be used: {e}",
+                   "Fix the room_tone of its take manifest cast, or drop it for the default")
     try:
         mine = [scenevoice.scene_units(sc, us) for sc, us in zip(scs, per_scene)]
     except ValueError:
@@ -9869,10 +9899,16 @@ def _parser():
     s.add_argument("--audio", required=True, help="folder of <scene_id>.mp3 takes")
     s.add_argument("--engine", required=True)
     s.add_argument("--model", required=True)
-    s.add_argument("--voice-id", required=True)
-    s.add_argument("--voice-name", required=True)
-    s.add_argument("--credits", type=float, required=True, help="credits the generations used")
+    s.add_argument("--voice-id", help="the ElevenLabs voice id (not with --manifest: the takes plan names each voice)")
+    s.add_argument("--voice-name")
+    s.add_argument("--credits", type=float, help="credits the generations used (not with --manifest: the ledger's)")
     s.add_argument("--job-id")
+    s.add_argument("--manifest", metavar="TAKES_PLAN",
+                   help="ElevenLabs takes-plan.json (split-takes): import one take per same-voice run as a take "
+                        "manifest v2 (several voices, per-voice voicecheck), credits from --eleven-ledger")
+    s.add_argument("--eleven-ledger", help="with --manifest: the ElevenLabs credit ledger (eleven settle)")
+    s.add_argument("--redo-of", metavar="JOB_ID",
+                   help="with --manifest: the imported v2 job whose redone takes this run files, as <job>-u<k>")
     s.add_argument("--cps", type=float, default=passages.CPS_BN,
                    help="Eleven v4 passages: characters per second of narration, for each passage's expected "
                         f"duration (default {passages.CPS_BN:g}, an estimate; use the rate of the first real takes)")
