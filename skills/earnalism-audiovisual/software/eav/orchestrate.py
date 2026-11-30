@@ -562,7 +562,7 @@ def _film_estimate_hold(rec, root, config, i, steps, ledger, rates) -> list:
             raise ValueError("orchestrate.json names no readable rates.json")
         if ledger is None:
             raise ValueError("the title's ledger cannot be read")
-        est = cli._film_estimate(rec, i, rates)
+        est = cli._film_estimate(rec, i, rates, cfg=config)   # the build's own config (--config included)
         if est is None:
             film_dir = Path(root) / "film" / t
             untimed = [sc["scene_id"] for sc in cli._plan(rec)["plan"]["films"][i - 1]["scenes"]

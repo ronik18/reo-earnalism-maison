@@ -1313,3 +1313,30 @@ def test_incomplete_film_is_an_operator_wait_not_a_cap(title):
     assert res["cap"] is True
     owner, operator = _summary(res)
     assert "US$9.00" in owner and "US$9.00" not in operator
+
+
+def test_estimate_uses_orchestrate_config_candidates(title):
+    """Final review minor 3: the hold prices the film at the candidate count the build uses, from orchestrate's
+    --config file too: a Parler title (default 1) whose config says 3 is priced at 3."""
+    sid = _stills_ready(title)
+    for other in title.sids[1:]:
+        title.timing(other)
+    (title.fdir / "voice" / f"{title.sids[-1]}.scene-voice.json").write_text("{}", encoding="utf-8")
+    assert cli.stills_candidates(title.root) == 1
+    other_cfg = title.d / "other-orchestrate.json"
+    title.config()
+    cfg_doc = json.loads((title.root / "orchestrate.json").read_text())
+    cfg_doc["rates"] = str(title.rates.resolve())
+    other_cfg.write_text(json.dumps({**cfg_doc, "stills_candidates": 3}), encoding="utf-8")
+    cfg = orchestrate.load_config(title.root, other_cfg)
+    seen = []
+
+    def fake(plans, rates, candidates, wan_res):
+        seen.append(candidates)
+        return {"usd": 0.0, "cu": 0.0, "candidates": candidates, "jobs": []}
+    with mock.patch.object(cli.filmestimate, "estimate", side_effect=fake), \
+            mock.patch.object(cli, "_modal_left", return_value=(6.0, 0.0, 6.0)):
+        steps = orchestrate.scan(title.root, cfg, now=NOW)
+    assert seen and set(seen) == {3}, seen
+    step = next(s for s in steps if s.scene == sid)
+    assert step.argv[-2:] == ["--candidates", "3"]

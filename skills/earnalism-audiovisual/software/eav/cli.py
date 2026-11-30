@@ -8927,12 +8927,14 @@ def stills_candidates_set(root, cfg=None) -> bool:
     return STILLS_CANDIDATES_KEY in cfg or _parler_title(root)
 
 
-def _film_estimate(rec, film_no: int, rates: dict, candidates=None, wan_res=FILM_ESTIMATE_WAN_RES, docs=None):
+def _film_estimate(rec, film_no: int, rates: dict, candidates=None, wan_res=FILM_ESTIMATE_WAN_RES, docs=None,
+                   cfg=None):
     """The batched estimate of film film_no (filmestimate.estimate) over the R1-minimum plan of every scene
     (scenevoice.r1_min over scenevoice.cut_candidates of its timing: the timing files, or `docs` {scene: timing
     document}), plus {film, scenes, infeasible: scenes with no plan meeting R1-R3 and R12}. None when a scene has no
-    timing yet. ValueError when rates.json lacks a measured rate."""
-    cfg = _title_config(rec.root)
+    timing yet. ValueError when rates.json lacks a measured rate. `cfg` is the orchestrate config the build uses
+    (orchestrate's --config included; default <root>/orchestrate.json), so the candidates and Wan limit match it."""
+    cfg = _title_config(rec.root) if cfg is None else cfg
     candidates = stills_candidates(rec.root, cfg) if candidates is None else candidates
     limit, _ = shotplan.wan_limit(cfg, rates)
     film_dir = rec.root / "film" / _film_target(film_no)
