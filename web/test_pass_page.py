@@ -115,3 +115,16 @@ class PassPageFoundingTests(TestCase):
             self.assertNotIn('INR 99/month', self.main())
         with override_settings(FREE_ACCESS_ENABLED=False):
             self.assertIn('INR 99/month', self.main())
+
+    INCLUDES = 'Reading stays free. The Pass adds Play story (audio).'
+
+    @override_settings(FREE_ACCESS_ENABLED=False)
+    def test_paid_pass_page_says_play_story_audio(self):
+        main = self.main()
+        self.assertIn(self.INCLUDES, main)
+        line = next(l for l in main.splitlines() if self.INCLUDES in l)
+        self.assertNotIn('film', line.lower())
+
+    @override_settings(FREE_ACCESS_ENABLED=True)
+    def test_free_pass_page_has_no_includes_line(self):
+        self.assertNotIn(self.INCLUDES, self.main())

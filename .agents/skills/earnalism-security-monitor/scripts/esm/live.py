@@ -636,7 +636,7 @@ def summary_activity(check, ctx):
 
 # --- repo.sw ---------------------------------------------------------------------------------------
 
-SW_FORBIDDEN = ("/api/", "/read/", "/listen/", "/watch/")
+SW_FORBIDDEN = ("/api/", "/read/", "/listen/", "/watch/", "/play/")
 
 
 def _function_body(source, opener):

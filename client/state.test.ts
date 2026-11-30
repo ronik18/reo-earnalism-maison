@@ -42,6 +42,8 @@ import {
   currentHighlight,
   autoscrollAllowed,
   isUserScroll,
+  comfortChangeScrolls,
+  OWN_SCROLL_MS,
   mapFetchPlan,
   mapFailed,
   MAP_RETRY_MS,
@@ -1054,6 +1056,16 @@ test("test_user_scroll_classification: page turns, horizontal keys and foreign s
   assert.equal(isUserScroll("scroll", undefined, now, now + 100), false); // caused by the reader's own scrollTo
   assert.equal(isUserScroll("click", undefined, now, 0), false);
 });
+
+test("comfortChangeScrolls: a comfort change that lays the text out again opens the reader's own-scroll window; the theme does not", () => {
+  for (const key of ["reader_font_size", "reader_line_height", "reader_margins", "reader_typeface", "reader_alignment", "reader_layout"])
+    assert.equal(comfortChangeScrolls(key), true, key);
+  for (const key of ["reader_theme", "play_mode", ""]) assert.equal(comfortChangeScrolls(key), false, key);
+  // The scroll anchoring that follows within OWN_SCROLL_MS is then not a hand scroll, so follow-along is not paused.
+  const changedAt = 10_000;
+  assert.equal(isUserScroll("scroll", undefined, changedAt + 16, changedAt + OWN_SCROLL_MS), false);
+  assert.equal(autoscrollAllowed(changedAt + 700, undefined), true);
+});
 function luminance(hex: string) {
   const [r, g, b] = [1, 3, 5]
     .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
@@ -1870,3 +1882,4 @@ test("Every buyable Pass card carries its market's tax, price-lock and seller li
   assert.deepEqual(offerCard({ kind: "one_time_pass", auto_renews: false, price: { amount_minor: 9900, currency: "INR" } }, terms), { lines: [terms.INR.tax, "Lock."], buyable: true });
   assert.deepEqual(offerCard({ kind: "edition_purchase", auto_renews: false, price: { amount_minor: 500, currency: "INR" } }, terms), { lines: [], buyable: true });
 });
+import "./settings-state.test.ts";

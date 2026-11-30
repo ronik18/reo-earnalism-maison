@@ -1240,7 +1240,10 @@ class AudiovisualPreviewCommandTests(TestCase):
         self.assertTrue(TimingMap.objects.filter(revision=live, asset=chapter).exists())
         sample = Asset.objects.get(revision=live, kind="preview_audio")
         with override_settings(FEATURES={**settings.FEATURES, "audio": True}):
-            response = self.client.get(f"/en/listen/{live.edition_id}/preview/")
+            legacy = self.client.get(f"/en/listen/{live.edition_id}/preview/")
+            self.assertEqual(legacy.status_code, 302)
+            self.assertEqual(legacy["Location"], f"/en/play/{live.edition_id}/preview/")
+            response = self.client.get(legacy["Location"])
             self.assertEqual(response.status_code, 200)
             self.assertEqual(response.context["bootstrap"]["preview"]["asset_id"], str(sample.id))
             self.assertEqual(response.context["bootstrap"]["preview"]["sha256"], sha)

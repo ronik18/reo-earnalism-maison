@@ -2,6 +2,7 @@
 
 Spec docs/superpowers/specs/2026-11-30-play-story-design.md sections 3 to 5 and the owner answers.
 """
+import hashlib
 import re
 import uuid
 from datetime import timedelta
@@ -12,7 +13,7 @@ from django.conf import settings
 from django.test import TestCase, override_settings
 from django.utils import timezone
 
-from library import test_media_providers as fixtures
+from library import storage, test_media_providers as fixtures
 from library.models import Asset, Rights, Unit
 
 PASSWORD = 'Test-Only-Password-47'
@@ -34,6 +35,7 @@ class PlayFixture:
         self.revision.access_policy = dict(self.policy or {'reader': 'free', 'audio': 'free'})
         if self.with_film:
             self.add_film()
+        self.before_publish()
         self.revision.save()
         self.revision.state = 'live'; self.revision.published_at = timezone.now(); self.revision.save()
         self.edition = self.revision.edition
@@ -42,6 +44,9 @@ class PlayFixture:
         override = override_settings(VIDEO_PROVIDER='r2', FEATURES={**settings.FEATURES, 'audio': True, 'video': True})
         override.enable(); self.addCleanup(override.disable)
         sign_in(self.client, self.user)
+
+    def before_publish(self):
+        """Content changes go here: a live revision is frozen."""
 
     def add_film(self):
         rev = self.revision
@@ -133,17 +138,19 @@ class AudioOnlyPlayTests(PlayFixture, TestCase):
     def test_play_pages_are_noindex(self):
         self.assertRegex(self.get().content.decode(), r'<meta name="robots" content="noindex')
 
-    def test_play_shell_has_heading_eyebrow_and_bootstrap_without_island_script(self):
+    def test_play_shell_loads_the_story_island(self):
         html = self.get().content.decode()
         self.assertIn('<div id="story-island"><p class="eyebrow">Play story</p>', html)
         self.assertIn(f'<h1 lang="{self.edition.locale}">', html)
         self.assertIn('id="story-bootstrap"', html)
         self.assertNotIn('class="pass-panel"', html)
         self.assertEqual(html.count('id="story-bootstrap"'), 1)
-        # No story island script yet (Task 7 adds it): only the shell bundle is loaded from the build.
         dist_scripts = re.findall(r'<script[^>]+src="([^"]*/maison/dist/[^"]+)"', html)
-        self.assertTrue(dist_scripts)
-        self.assertFalse([src for src in dist_scripts if '/story' in src], dist_scripts)
+        story = [src for src in dist_scripts if re.search(r'/story(-[A-Z0-9]+)?\.js', src)]
+        self.assertEqual(len(story), 1, dist_scripts)
+        self.assertRegex(html, r'<script type="module"[^>]+src="[^"]*/maison/dist/story[^"]*"')
+        # The island script comes after the bootstrap it reads.
+        self.assertLess(html.index('id="story-bootstrap"'), html.index(story[0]))
 
 
 @override_settings(FREE_ACCESS_ENABLED=False)
@@ -475,3 +482,386 @@ class PreviewPlayTests(TestCase):
     def test_play_pages_are_noindex(self):
         html = self.client.get(f'/en/play/{self.revision.edition_id}/preview/').content.decode()
         self.assertRegex(html, r'<meta name="robots" content="noindex')
+
+
+# Task 7: entry points (title page, reader switch, preview ending), the story island script and the switch style.
+
+def actions_row(html):
+    return html.split('<div class="actions">', 1)[1].split('</div>', 1)[0]
+
+
+def format_row(html):
+    return html.split('class="format-row"', 1)[1].split('</ul>', 1)[0]
+
+
+def play_story_links(html):
+    """The title page's ▶ Play story actions: (href, inner HTML)."""
+    return re.findall(r'<a class="button secondary" href="([^"]*)">((?:(?!</a>).)*Play story(?:(?!</a>).)*)</a>', actions_row(html))
+
+
+class TitlePlayStoryMixin:
+    def title_html(self):
+        response = self.client.get(f'/en/titles/{self.edition.pk}/')
+        self.assertEqual(response.status_code, 200)
+        return response.content.decode()
+
+    def play_href(self):
+        links = play_story_links(self.title_html())
+        self.assertEqual(len(links), 1, links)
+        return links[0][0].replace('&amp;', '&')
+
+
+class TitleAudioOnlyTests(TitlePlayStoryMixin, PlayFixture, TestCase):
+    def test_title_has_exactly_one_play_story_action(self):
+        import html as htmllib
+        html = self.title_html()
+        actions = actions_row(html)
+        links = play_story_links(html)
+        self.assertEqual(len(links), 1, actions)
+        self.assertEqual(links[0][1], '<span aria-hidden="true">▶</span> Play story')
+        self.assertEqual(re.sub(r'<span aria-hidden="true">.*?</span>', '', links[0][1]).strip(), 'Play story')
+        self.assertRegex(actions, r'<a class="button" href="/en/read/[^"]+">')
+        text = htmllib.unescape(re.sub(r'<script\b.*?</script>', '', html, flags=re.S))  # the UI string catalogue still ships old keys
+        for gone in ('Listen to this edition', 'Listen to the free sample', '>Watch<'):
+            self.assertNotIn(gone, text)
+        self.assertNotIn(f'/en/listen/{self.edition.pk}/', html)
+        self.assertNotIn(f'/en/watch/{self.edition.pk}/', html)
+
+    def test_signed_in_play_story_links_to_play(self):
+        self.assertEqual(self.play_href(), f'/en/play/{self.edition.pk}/')
+
+    def test_signed_out_play_story_without_sample_goes_to_sign_in(self):
+        self.client.logout()
+        target = urlsplit(self.play_href())
+        self.assertEqual(target.path, '/en/sign-in/')
+        self.assertEqual(parse_qs(target.query)['return_to'], [f'/en/play/{self.edition.pk}/'])
+
+    def test_title_format_row_suffix(self):
+        import html as htmllib
+        row = format_row(self.title_html())
+        self.assertIn('class="format-sep" aria-hidden="true"', row)
+        items = re.findall(r'<li>(.*?)</li>', row, re.S)
+        self.assertEqual(len(items), 2, row)
+        play = items[1].replace('<span class="format-sep" aria-hidden="true">·</span>', '')
+        self.assertIn(f'href="/en/play/{self.edition.pk}/"', play)
+        self.assertEqual(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', htmllib.unescape(play))).strip(), 'Play story Audio')
+        self.assertNotIn('Listen', play)
+        self.assertNotIn('Coming soon', row)
+        # Offered (audio is in the edition's formats) but switched off: Play story · Coming soon, without a link.
+        with override_settings(FEATURES={**settings.FEATURES, 'audio': False, 'video': False}):
+            row = format_row(self.title_html())
+        soon = re.findall(r'<span class="format-row-item format-row-soon">.*?</span></span>', row)
+        self.assertEqual(len(soon), 1, row)
+        self.assertIn('Play story', soon[0])
+        self.assertIn('Coming soon', soon[0])
+        self.assertNotIn('href', soon[0])
+
+    def test_title_hides_play_story_when_no_media_is_offered(self):
+        from library import services
+        real = services.edition_detail
+        def reader_only(*args, **kwargs):
+            data = real(*args, **kwargs)
+            return {**data, 'formats': [f for f in data['formats'] if f == 'reader']}
+        with mock.patch('library.services.edition_detail', reader_only):
+            html = self.title_html()
+        self.assertNotIn('Play story', format_row(html))
+        self.assertEqual(play_story_links(html), [])
+
+    def test_no_play_story_action_when_switched_off(self):
+        with override_settings(FEATURES={**settings.FEATURES, 'audio': False, 'video': False}):
+            html = self.title_html()
+        self.assertEqual(play_story_links(html), [])
+
+
+class TitleFilmAndAudioTests(TitlePlayStoryMixin, PlayFixture, TestCase):
+    with_film = True
+
+    def test_title_format_row_suffix(self):
+        row = format_row(self.title_html())
+        self.assertIn('Film and audio', row)
+        self.assertEqual(row.count('Play story'), 1)
+        self.assertNotIn('Coming soon', row)
+        with override_settings(FEATURES={**settings.FEATURES, 'audio': False, 'video': True}):
+            row = format_row(self.title_html())
+        self.assertRegex(row, r'Play story <span class="fine">Film</span>')
+
+    def test_title_has_exactly_one_play_story_action(self):
+        self.assertEqual(self.play_href(), f'/en/play/{self.edition.pk}/')
+        self.assertEqual(len(re.findall(r'class="fine ai-disclosure"', self.title_html())), 1)
+        self.assertIn('audio and film are AI-generated', self.title_html().replace('&#x27;', "'"))
+
+
+@override_settings(FREE_ACCESS_ENABLED=False)
+class ContentsFallbackTests(TitlePlayStoryMixin, PlayFixture, TestCase):
+    """Read locked: each part opens Play story at that part."""
+    with_film = True
+    policy = {'reader': 'paid', 'audio': 'free', 'video': 'free'}
+
+    def setUp(self):
+        super().setUp()
+        self.user.is_staff = False; self.user.is_superuser = False; self.user.save()
+
+    def locked(self):
+        from library import services
+        real = services.edition_detail
+        def no_preview(*args, **kwargs):
+            return {**real(*args, **kwargs), 'preview_available': False}
+        return mock.patch('library.services.edition_detail', no_preview)
+
+    def contents(self, html):
+        return html.split('class="unit-list"', 1)[1].split('</ol>', 1)[0]
+
+    def test_contents_fallback_uses_play(self):
+        with self.locked():
+            contents = self.contents(self.title_html())
+        hrefs = [href.replace('&amp;', '&') for href in re.findall(r'<a href="([^"]+)"', contents)]
+        self.assertEqual(hrefs, [f'/en/play/{self.edition.pk}/?unit_id={unit}' for unit in (self.unit.id, self.second.id)])
+        self.assertNotIn('/listen/', contents)
+        self.assertNotIn('/watch/', contents)
+
+    def test_signed_out_contents_fallback_uses_the_play_target(self):
+        self.client.logout()
+        with self.locked():
+            contents = self.contents(self.title_html())
+        hrefs = [href.replace('&amp;', '&') for href in re.findall(r'<a href="([^"]+)"', contents)]
+        self.assertEqual(len(hrefs), 2, contents)
+        for href, unit in zip(hrefs, (self.unit.id, self.second.id)):
+            target = urlsplit(href)
+            self.assertEqual(target.path, '/en/sign-in/')
+            self.assertEqual(parse_qs(target.query)['return_to'], [f'/en/play/{self.edition.pk}/?unit_id={unit}'])
+
+
+class TitleSampleTests(TitlePlayStoryMixin, TestCase):
+    def setUp(self):
+        from library import test_audio_preview as preview_fixtures
+        preview_fixtures.PublicAudioPreviewTests.setUp(self)
+        self.edition = self.revision.edition
+
+    def test_signed_out_play_story_opens_the_sample(self):
+        self.assertEqual(self.play_href(), f'/en/play/{self.edition.pk}/preview/')
+        self.assertNotIn('Listen to the free sample', re.sub(r'<script\b.*?</script>', '', self.title_html(), flags=re.S))
+
+    def test_signed_in_play_story_skips_the_sample(self):
+        sign_in(self.client, self.user)
+        self.assertEqual(self.play_href(), f'/en/play/{self.edition.pk}/')
+
+
+class ReaderPlaySwitchTests(PlayFixture, TestCase):
+    with_film = True
+
+    def reader_html(self, **headers):
+        response = self.client.get(f'/en/read/{self.edition.pk}/{self.unit.id}/', **headers)
+        self.assertEqual(response.status_code, 200)
+        return response
+
+    def switch(self, html):
+        return html.split('id="reader-format-slot">', 1)[1].split('</nav>', 1)[0]
+
+    def test_reader_switch_has_one_play_item_without_mode(self):
+        response = self.reader_html()
+        switch = self.switch(response.content.decode())
+        items = re.findall(r'<a [^>]*data-format-switch="([^"]+)"[^>]*>(.*?)</a>', switch)
+        self.assertEqual(items, [('play', 'Play story')])
+        link = re.search(r'<a [^>]*data-format-switch="play"[^>]*>', switch).group(0)
+        href = re.search(r'href="([^"]+)"', link).group(1).replace('&amp;', '&')
+        self.assertEqual(href, f'/en/play/{self.edition.pk}/?unit_id={self.unit.id}')
+        self.assertNotIn('mode=', href)
+        self.assertIn('data-audio-ready="true"', link)
+        self.assertIn('data-film-ready="true"', link)
+        self.assertIn('data-initial-mode="film"', link)
+        self.assertEqual(response.context['bootstrap']['player_url'], f'/en/play/{self.edition.pk}/')
+        prefs = self.prefs(); prefs.low_data_mode = True; prefs.save()
+        link = re.search(r'<a [^>]*data-format-switch="play"[^>]*>', self.switch(self.reader_html().content.decode())).group(0)
+        self.assertIn('data-initial-mode="audio"', link)
+        self.assertNotIn('mode=', re.search(r'href="([^"]+)"', link).group(1))
+
+    def test_reader_switch_follows_remembered_choice_and_readiness(self):
+        prefs = self.prefs(); prefs.play_mode = 'audio'; prefs.save()
+        link = re.search(r'<a [^>]*data-format-switch="play"[^>]*>', self.switch(self.reader_html().content.decode())).group(0)
+        self.assertIn('data-initial-mode="audio"', link)
+        with override_settings(FEATURES={**settings.FEATURES, 'audio': True, 'video': False}):
+            prefs.play_mode = 'film'; prefs.save()
+            link = re.search(r'<a [^>]*data-format-switch="play"[^>]*>', self.switch(self.reader_html().content.decode())).group(0)
+        self.assertIn('data-film-ready="false"', link)
+        self.assertIn('data-initial-mode="audio"', link)
+        with override_settings(FEATURES={**settings.FEATURES, 'audio': False, 'video': False}):
+            self.assertNotIn('data-format-switch', self.reader_html().content.decode())
+
+
+@override_settings(FREE_ACCESS_ENABLED=True, MAISON_LOCAL_FIXTURES=True)
+class PreviewEndingPlayTests(TestCase):
+    edition = '20000000-0000-4000-8000-000000000001'
+    unit = '40000000-0000-4000-8000-000000000001'
+
+    @classmethod
+    def setUpClass(cls):
+        import tempfile
+        cls.media = tempfile.TemporaryDirectory(prefix='maison-play-preview-end-')
+        cls.media_override = override_settings(MEDIA_ROOT=cls.media.name); cls.media_override.enable()
+        super().setUpClass()
+
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass(); cls.media_override.disable(); cls.media.cleanup()
+
+    @classmethod
+    def setUpTestData(cls):
+        import io
+        from django.core.management import call_command
+        call_command('seed_local_pilot', stdout=io.StringIO())
+
+    def page(self, formats, sample=None, features=None):
+        from library import services
+        real = services.edition_detail
+        def detail(*args, **kwargs):
+            return {**real(*args, **kwargs), 'formats': list(formats)}
+        with mock.patch('library.services.edition_detail', detail), \
+                mock.patch('web.views.public_preview_data', return_value={'audio': sample} if sample else {}), \
+                override_settings(FEATURES={**settings.FEATURES, **(features or {'audio': True, 'video': True})}):
+            return self.client.get(f'/en/read/{self.edition}/{self.unit}/')
+
+    def boot(self, response):
+        return response.context['bootstrap']
+
+    def fallback(self, response):
+        return response.content.decode().split('data-preview-fallback', 1)[1].split('</section>', 1)[0]
+
+    def test_preview_ending_offers_play(self):
+        response = self.page(['reader', 'audio'])
+        boot = self.boot(response)
+        self.assertEqual(boot['formats'], {'play': True})
+        target = urlsplit(boot['play_sign_in_url'])
+        self.assertEqual(target.path, '/en/sign-in/')
+        self.assertEqual(parse_qs(target.query)['return_to'], [f'/en/play/{self.edition}/'])
+        self.assertNotIn('listen_sign_in_url', boot)
+        self.assertNotIn('watch_sign_in_url', boot)
+        fallback = self.fallback(response)
+        self.assertIn('Sign in free to play the story', fallback)
+        self.assertIn(f'href="{boot["play_sign_in_url"]}"'.replace('&', '&amp;'), fallback)
+        self.assertNotIn('Sign in free to listen', fallback)
+        self.assertNotIn('Sign in free to watch', fallback)
+        sampled = self.boot(self.page(['reader', 'audio'], sample={'unit_id': self.unit, 'asset_id': str(uuid.uuid4())}))
+        self.assertEqual(sampled['play_sign_in_url'], f'/en/play/{self.edition}/preview/')
+        self.assertEqual(self.boot(self.page(['reader', 'video']))['formats'], {'play': True})
+
+    def test_preview_ending_without_media_offers_no_play(self):
+        response = self.page(['reader'])
+        self.assertEqual(self.boot(response)['formats'], {'play': False})
+        self.assertNotIn('play_sign_in_url', self.boot(response))
+        self.assertNotIn('play the story', self.fallback(response))
+        flagged = self.page(['reader', 'audio', 'video'], features={'audio': False, 'video': False})
+        self.assertEqual(self.boot(flagged)['formats'], {'play': False})
+
+
+class BengaliTitlesTests(TitlePlayStoryMixin, PlayFixture, TestCase):
+    title_bn = 'বিচারক'
+    part_bn = 'প্রথম পর্ব'
+
+    def before_publish(self):
+        self.revision.edition.locale = 'bn'; self.revision.edition.save()
+        self.revision.title = self.title_bn
+        self.unit.title = self.part_bn; self.unit.save()
+        Unit.objects.create(revision=self.revision, title='দ্বিতীয় পর্ব', ordinal=2)
+
+    def test_bengali_titles_untouched(self):
+        html = self.title_html()
+        self.assertIn(f'<h1 lang="bn">{self.title_bn}</h1>', html)
+        self.assertIn(f'lang="bn">{self.part_bn}</a>', html)
+        play = self.get().content.decode()
+        self.assertIn(f'<h1 lang="bn">{self.title_bn}</h1>', play)
+        boot = self.boot()
+        self.assertEqual(boot['title'], self.title_bn)
+        self.assertEqual(boot['locale'], 'bn')
+        self.assertEqual(boot['audio']['chapters'][0]['title'], self.part_bn)
+
+
+def css_specificity(selector):
+    """(ids, classes/attributes/pseudo-classes, elements) of one simple CSS selector; :not() counts its argument."""
+    selector = re.sub(r'::?[a-z-]+(?=[\s{,]|$)', lambda m: '' if m.group(0).startswith('::') else '.pc', selector)
+    selector = re.sub(r':not\(([^)]*)\)', r' \1', selector)
+    ids = len(re.findall(r'#[\w-]+', selector))
+    classes = len(re.findall(r'\.[\w-]+|\[[^\]]+\]', selector))
+    elements = len(re.findall(r'(?:^|[\s>+~])([a-zA-Z][\w-]*)', selector))
+    return ids, classes, elements
+
+
+class PlayModeStyleTests(TestCase):
+    def css(self):
+        from pathlib import Path
+        return (Path(settings.BASE_DIR) / 'static/maison/room/room.css').read_text()
+
+    def rule(self, css, selector):
+        """(position, specificity) of the rule whose selector list contains this exact selector."""
+        for match in re.finditer(r'(?:^|})\s*([^{}]+)\{', css):
+            if selector in [part.strip() for part in match.group(1).split(',')]:
+                return match.start(1), css_specificity(selector)
+        self.fail(f'no rule for {selector}')
+
+    def test_play_mode_switch_styles(self):
+        css = self.css()
+        self.assertRegex(css, r'\.room-focused \.room-page \.play-mode button\[aria-pressed=true\]\{[^}]*var\(--gold\)')
+        self.assertRegex(css, r'\.room-focused \.play-mode :focus-visible\{[^}]*outline-color:var\(--gold-on-dark\)')
+        self.assertRegex(css, r'\.room-focused \.room-page \.play-mode button\[aria-disabled=true\]\{[^}]*opacity:\.45')
+        self.assertRegex(css, r'\.room-focused \.room-page \.play-mode button\{[^}]*min-height:48px[^}]*border-radius:999px[^}]*background:transparent')
+        for colour in re.findall(r'\.play-mode[^{]*\{([^}]*)\}', css):
+            self.assertNotRegex(colour, r'#[0-9A-Fa-f]{3,8}\b', 'no new colour values: tokens only')
+
+    def test_play_mode_rules_win_over_room_button_rules(self):
+        """The switch sits in <main class="room-page">; the room's generic button rules must not reshape it
+        (4px corner, --surface fill, gold-deep hover). A later rule of equal or higher specificity wins."""
+        css = self.css()
+        self.assertEqual(css_specificity('.room-page button:not(.turn-btn):not(.turn-dot)'), (0, 3, 1))
+        for room, ours in (('.room-page button:not(.turn-btn):not(.turn-dot)', '.room-focused .room-page .play-mode button'),
+                           ('.room-page button:not(.turn-btn):not(.turn-dot):hover', '.room-focused .room-page .play-mode button:hover'),
+                           ('.room-page button:not(.turn-btn):not(.turn-dot):hover', '.room-focused .room-page .play-mode button[aria-disabled=true]:hover')):
+            with self.subTest(ours=ours):
+                room_at, room_rank = self.rule(css, room)
+                our_at, our_rank = self.rule(css, ours)
+                self.assertGreaterEqual(our_rank, room_rank)
+                self.assertGreater(our_at, room_at)
+
+    def test_play_mode_rules_also_match_outside_main(self):
+        """Audio mode moves #story-island into #persistent-media, outside <main class="room-page">: every switch state
+        needs a selector without .room-page, in the same rule as its .room-page form."""
+        css = self.css()
+        for state in ('button', 'button:hover', 'button[aria-pressed=true]', 'button[aria-disabled=true]', 'button[aria-disabled=true]:hover'):
+            with self.subTest(state=state):
+                plain_at, _ = self.rule(css, f'.room-focused .play-mode {state}')
+                main_at, _ = self.rule(css, f'.room-focused .room-page .play-mode {state}')
+                self.assertEqual(plain_at, main_at)
+        self.rule(css, '.room-focused .play-mode :focus-visible')
+        # Outside main the only competing button rules are app.css's unscoped ones (0,0,1)-(0,1,1); ours are (0,2,1)+.
+        self.assertGreater(css_specificity('.room-focused .play-mode button'), css_specificity('button:hover'))
+
+
+class LowDataSettingsTests(PlayFixture, TestCase):
+    with_film = True
+
+    def before_publish(self):
+        raw = b'rendition 48'
+        self.low = Asset.objects.create(revision=self.revision, unit=self.unit, kind='audio_chapter', state='ready', storage_key=f'revisions/{self.revision.id}/{uuid.uuid4()}',
+                                        sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw), content_type='audio/mpeg')
+        storage.put_private(self.low.storage_key, raw, 'audio/mpeg')
+        self.revision.validation_evidence['media_assets'][str(self.low.id)] = {'sha256': self.low.sha256, 'unit_id': str(self.unit.id), 'duration_ms': self.unit.duration_ms,
+                                                                               'quality_kbps': 48, 'prepared': True, 'measurement_evidence': 'synthetic isolated test only'}
+
+    def test_settings_ships_the_low_data_label(self):
+        import json
+        response = self.client.get('/en/settings/')
+        self.assertEqual(response.status_code, 200)
+        raw = re.search(r'<script id="ui-catalogue" type="application/json">(.*?)</script>', response.content.decode(), re.S).group(1)
+        self.assertEqual(json.loads(raw)['low_data_mode'], 'Low data: start stories in Audio only')
+
+    def test_low_data_patch_starts_play_in_audio(self):
+        import json
+        before = self.boot()
+        self.assertEqual(before['initial_mode'], 'film')
+        self.assertEqual(before['audio']['chapters'][0]['quality_kbps'], 96)
+        version = self.client.get('/api/v1/me/preferences').json()['version']
+        response = self.client.generic('PATCH', '/api/v1/me/preferences', json.dumps({'low_data_mode': True}), content_type='application/json',
+                                       HTTP_IDEMPOTENCY_KEY=str(uuid.uuid4()), HTTP_IF_MATCH=f'"v{version}"')
+        self.assertEqual(response.status_code, 200, response.content)
+        boot = self.boot()
+        self.assertEqual(boot['initial_mode'], 'audio')
+        self.assertEqual(boot['audio']['chapters'][0]['quality_kbps'], 48)
+        self.assertEqual(boot['audio']['chapters'][0]['asset_id'], str(self.low.id))

@@ -17,6 +17,7 @@ import {
   currentHighlight,
   followScrollDelta,
   isUserScroll,
+  comfortChangeScrolls,
   mapFailed,
   mapFetchPlan,
   type MapEntry,
@@ -91,9 +92,9 @@ interface Boot {
   pass_url?: string;
   edition_title?: string;
   remaining_minutes?: number | null;
-  formats?: { listen?: boolean; watch?: boolean };
-  listen_sign_in_url?: string;
-  watch_sign_in_url?: string;
+  formats?: { play?: boolean };
+  /** The public sample where one exists, otherwise sign-in back to /play/ (owner Q4; web/views.py preview_ending). */
+  play_sign_in_url?: string;
   /** Per anchor, the stored index of each CR that starts a CRLF (web/views.py crlf_indexes); see sentences.ts domOffset. */
   crlf?: Record<string, number[]>;
 }
@@ -1050,6 +1051,8 @@ function Reader({ boot }: { boot: Boot }) {
   }, []);
   function pref<K extends keyof Preferences>(key: K, value: Preferences[K]) {
     if (latestPreferences.current[key] === value) return; // a step against an end stop changes nothing
+    // The new layout's scroll anchoring is not the reader's hand: follow-along keeps re-centring (no 5 s pause).
+    if (comfortChangeScrolls(key)) ownScroll();
     const next = { ...latestPreferences.current, [key]: value };
     latestPreferences.current = next;
     setPreferences(next);
@@ -1376,8 +1379,7 @@ function Reader({ boot }: { boot: Boot }) {
                 boot.sign_in_url ||
                 `/${document.documentElement.dataset.uiLocale || "en"}/sign-in/?return_to=${encodeURIComponent(location.pathname + location.search)}`
               }
-              listenUrl={boot.listen_sign_in_url}
-              watchUrl={boot.watch_sign_in_url}
+              playUrl={boot.play_sign_in_url}
             />
           ) : (
             <button onClick={() => setBoundaryOpen(true)}>

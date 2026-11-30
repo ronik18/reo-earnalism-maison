@@ -12,6 +12,9 @@ import {
   switchModel,
   savePlayMode,
   handoverStart,
+  hostMove,
+  handoverProceeds,
+  islandView,
   type Mode,
   type ModeState,
   type PlaceHandle,
@@ -54,7 +57,8 @@ function holdPlayer(host: HTMLElement, boot: StoryBoot) {
   host.dataset.editionId = boot.edition_id;
   host.dataset.revisionId = boot.edition_revision_id;
   host.dataset.preview = "false";
-  document.getElementById("persistent-media")?.append(host);
+  const media = document.getElementById("persistent-media");
+  if (media && hostMove("take", { inPersistent: host.parentElement === media, atAnchor: false }) === "to_persistent") media.append(host);
   document.body.classList.add("has-persistent-player");
 }
 function releasePlayer(host: HTMLElement, anchor: Comment) {
@@ -63,7 +67,7 @@ function releasePlayer(host: HTMLElement, anchor: Comment) {
   delete host.dataset.revisionId;
   delete host.dataset.preview;
   document.body.classList.remove("has-persistent-player");
-  if (anchor.isConnected && anchor.nextSibling !== host) anchor.after(host);
+  if (anchor.isConnected && hostMove("release", { inPersistent: false, atAnchor: anchor.nextSibling === host }) === "to_anchor") anchor.after(host);
 }
 
 function Story({ boot, initial, host, anchor }: { boot: StoryBoot; initial: Mode; host: HTMLElement; anchor: Comment }) {
@@ -77,6 +81,9 @@ function Story({ boot, initial, host, anchor }: { boot: StoryBoot; initial: Mode
     initial === "film" && !both && (boot.low_data || connection()?.saveData === true) ? t("film_uses_data") : "",
   );
   const [away, setAway] = useState(false);
+  const [playerMini, setPlayerMini] = useState(false);
+  /** The last element focused inside the island, so focus is not lost when the part holding it leaves the page. */
+  const lastFocus = useRef<HTMLElement | null>(null);
   const playPath = useRef(location.pathname);
   const handle = useRef<PlaceHandle | undefined>(undefined);
   const version = useRef(boot.preferences_version);
@@ -107,6 +114,7 @@ function Story({ boot, initial, host, anchor }: { boot: StoryBoot; initial: Mode
       await from?.save().catch(() => {});
       let next: StoryStart | undefined;
       let message = "";
+      let exact = false;
       if (place && from) {
         const result = await api<ListenSwitchResult>("/content/switch-position", {
           method: "POST",
@@ -119,14 +127,23 @@ function Story({ boot, initial, host, anchor }: { boot: StoryBoot; initial: Mode
         }).catch(() => undefined);
         const opened = handoverStart(result, place, target, wasPlaying);
         next = opened.start;
+        exact = opened.exact;
         message = opened.exact
           ? `${t(target === "film" ? "now_playing_film" : "now_playing_audio")} ${clockLabel(opened.start.position_ms)}.`
           : t("exact_place_unavailable");
+      }
+      // Screen off without an exact place: the film stays paused at its saved place, and nothing is announced.
+      if (!handoverProceeds(trigger, exact)) {
+        from?.pause();
+        await from?.save().catch(() => {});
+        return;
       }
       handle.current = undefined;
       const action = persistAction(null, boot, target);
       if (action === "release") releasePlayer(host, anchor);
       else holdPlayer(host, boot);
+      // A move blurs the focused switch button; put focus back on the pressed one (spec §7).
+      if (trigger === "manual") buttons.current[target]?.focus();
       setNotice("");
       setStart((s) => ({ key: s.key + 1, at: next }));
       setMode(target);
@@ -188,6 +205,8 @@ function Story({ boot, initial, host, anchor }: { boot: StoryBoot; initial: Mode
     document.addEventListener("visibilitychange", visibility);
     connection()?.addEventListener?.("change", saver);
     window.addEventListener("maison:navigated", navigated);
+    const focused = (e: FocusEvent) => { if (e.target instanceof HTMLElement) lastFocus.current = e.target; };
+    host.addEventListener("focusin", focused);
     host.addEventListener("click", prime, true);
     host.addEventListener("keydown", prime, true);
     primed.addEventListener("play", played);
@@ -195,19 +214,32 @@ function Story({ boot, initial, host, anchor }: { boot: StoryBoot; initial: Mode
       document.removeEventListener("visibilitychange", visibility);
       connection()?.removeEventListener?.("change", saver);
       window.removeEventListener("maison:navigated", navigated);
+      host.removeEventListener("focusin", focused);
       host.removeEventListener("click", prime, true);
       host.removeEventListener("keydown", prime, true);
       primed.removeEventListener("play", played);
     };
   }, []);
 
+  const view = islandView({ mode, onPlayPage: !away, playerMini });
+  // A part that leaves the page (the switch off the play page, Close player back on it, the heading when docked) must
+  // not take keyboard focus with it: focus moves to the player's Open full player / Minimize player button.
+  useEffect(() => {
+    const was = lastFocus.current;
+    if (!was || (was.isConnected && !was.closest("[hidden]"))) return;
+    const active = document.activeElement;
+    if (active && active !== document.body && active !== was) return;
+    host.querySelector<HTMLElement>(".player-panel > header > button")?.focus();
+  }, [view.compact, view.modeSwitch, view.close]);
   const options = switchModel(modes, mode, t);
   const register = (h: PlaceHandle) => { handle.current = h; };
   return (
-    <section className="play-story" aria-labelledby="play-story-title">
+    <section className={"play-story" + (view.compact ? " play-story-docked" : "")} aria-labelledby="play-story-title">
       {away ? null : <p className="eyebrow">{t("play_story")}</p>}
-      <h1 id="play-story-title" lang={boot.locale}>{boot.title}</h1>
-      <div role="group" aria-label={t("play_mode")} className="play-mode" hidden={away}>
+      {/* Docked and minimized, the heading leaves the page and the accessibility tree; it still names the region, and the
+          player's bar shows the story and part titles as compact text. */}
+      <h1 id="play-story-title" lang={boot.locale} hidden={!view.heading}>{boot.title}</h1>
+      <div role="group" aria-label={t("play_mode")} className="play-mode" hidden={!view.modeSwitch}>
         {options.map((o) => (
           <span key={o.mode} className="play-mode-option">
             <button
@@ -224,10 +256,10 @@ function Story({ boot, initial, host, anchor }: { boot: StoryBoot; initial: Mode
           </span>
         ))}
       </div>
-      {notice ? <p className="notice">{notice}</p> : null}
+      {notice && !view.compact ? <p className="notice">{notice}</p> : null}
       <p role="status" aria-live="polite" className="play-mode-status">{announcement}</p>
       {mode === "audio" && boot.audio ? (
-        <AudioPlayer key={`audio-${start.key}`} boot={boot.audio} start={start.at} primedAudio={primed} onPlace={register} embedded />
+        <AudioPlayer key={`audio-${start.key}`} boot={boot.audio} start={start.at} primedAudio={primed} onPlace={register} embedded barTitle={view.barTitle} partLine={view.partLine} close={view.close} onMini={setPlayerMini} />
       ) : mode === "film" && boot.film ? (
         <FilmPlayer key={`film-${start.key}`} boot={boot.film} start={start.at} onPlace={register} embedded />
       ) : null}

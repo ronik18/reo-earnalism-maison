@@ -204,7 +204,7 @@ Play story: Audio only now; Film | Audio only when the film is approved
    "bn": {"narrator": {"voice_id": "j5PhP1QJv2DvlhRv3mEv", "voice_name": "Subhajit – Grounded Bengali Storyteller", "settings": {}},
           "male":   [{"voice_id": "...", "voice_name": "...", "settings": {}}, {"voice_id": "...", "voice_name": "...", "settings": {}}],
           "female": [{"voice_id": "...", "voice_name": "...", "settings": {}}, {"voice_id": "...", "voice_name": "...", "settings": {}}]},
-   "en": {"narrator": {"voice_id": "XdbTvfQSkW1sgZYKdZdF", "voice_name": "Sakshi – Warm Bedtime Storyteller", "settings": {"speed": 1.08}},
+   "en": {"narrator": {"voice_id": "XdbTvfQSkW1sgZYKdZdF", "voice_name": "Sakshi – Warm Bedtime Storyteller", "settings": {}, "post": {"atempo": "<owner pick from the tempo A/B: 1.05 | 1.08 | 1.12>"}},
           "male": [], "female": []}}
   ```
 
@@ -226,7 +226,7 @@ Play story: Audio only now; Film | Audio only when the film is approved
   - A segment with `role: "narrator"` goes to Subhajit.
   - A segment with `role: "character"` goes to its `speaker`'s gender (`characters[speaker].gender`).
   - In each gender, the speaker with the most dialogue characters in the story takes the primary voice and the second takes the secondary. The rest alternate in order of first appearance. A speaker whose previous line in the same scene is by a different speaker of the same gender takes the other voice.
-  - The assignment is written once per title to `specs/cast-voices.json` (`eav.cast-voices/1`: `{speaker: "male-1"|"male-2"|"female-1"|"female-2"}` plus the `cast.json` and roster sha256). Every take re-reads it, so a speaker never changes voice mid-story.
+  - The assignment is written once per title to `specs/cast-voices.json` (`eav.cast-voices/1`: `{"speakers": {<speaker>: "male-1"|"male-2"|"female-1"|"female-2"}, "cast_sha256": …, "roster_sha256": …}`; a voice is assigned by the "previous line in the same scene" neighbour rule). Every take re-reads it, so a speaker never changes voice mid-story.
   - Unit-level `narration_moods` and segment `emotion` become the opening tag of the take (`happy`→`[happy]`, `sad`→`[sad]`, `anger`→`[angry]`, `fear`→`[nervous]`, `tender`→`[softly]`; the full table goes in `references/earnalism-voice.md`).
 - **Edge cases:**
   - English titles: Sakshi only. The owner's character-voice answer names Bengali voices (open question Q3).
@@ -318,7 +318,7 @@ Play story: Audio only now; Film | Audio only when the film is approved
      "segment_gaps_ms": [460],
      "wav": "narration/<job_id>/f01s005-008.wav", "wav_sha256": "<sha256>"}
   ],
-  "cast": {"schema": "eav.cast/1", "expressive": true, "gated": true, "tone": {"…": "from cast.json"}, "narrator_voice": "narrator"},
+  "cast": {"schema": "eav.cast/1", "gated": true, "tone": {"…": "from cast.json"}, "narrator_voice": "narrator"},
   "estimated_boundaries": []
 }
 ```
@@ -329,7 +329,11 @@ The lane implements these rules:
 - **Score input:** `_job_units` reads `units` from this manifest when a job has no `inputs.zip`, and `cast` is its summary. `units[].voice`/`segments` give `_voices` the per-voice view the score measures with.
 - **Gated jobs:** `cast.gated: true` marks every ElevenLabs v2 job as gated, even without a `cast.json` (single-voice English).
 - **v1 stays valid:** `import-take --model eleven_v3` without `--manifest` keeps the v1 behaviour (bicharak `0bca7520`). A v1 job is scored by a v1 adapter: one voice, `units` from `scenes[].units`, `gated: true`.
-- **Redos:** a take is redone by adding a newer take with the same `take_id` and `round` + 1, under `replaced_takes {take_id: [older audio_sha256…]}`. The unit WAVs are rebuilt, and `takes_set_sha256` changes, which voids any approval.
+- **Redos:** a redo is a NEW job id, `<job>-uN`, as in the recast. It goes through `_replacements`/`_redo_history`/`unit_replaced`, so the 3-round cap applies. Import is all-or-nothing. A take is never rebuilt in place.
+- **No `expressive` key in v2.** `expressive` stays Parler's dict. v2 gating is `cast.gated: true` only (lane check, 30 Nov).
+- **Narrator segments carry `"speaker": null`.**
+- **Records:** a v2 job carries the full `_jobs` record set (artifacts, a `job_target` event with voice, voice_id and credits, and `import/accepted`). A take with several segments names its pieces `<unit_key>#<segment>`.
+- **Room tone:** the summary may give `room_tone` as a seconds span or a file. Otherwise eav uses its default.
 
 ## 9. Quality gate for ElevenLabs takes
 
@@ -365,7 +369,9 @@ ElevenLabs takes have no Parler score, so the gate is defined here. A title pass
   - `owner_listen: {listened_in_full: true, review_item: "<Monday item ref>", file_sha256: "<mix sha256>"}`.
 
   It comes with an `docs/OWNER_TASKS.md` line naming the job id and the 12-hex takes prefix. The gates (`_owner_approval`, `narration_bundle`) accept v1 or v2.
-- **The Parler approval files move aside first.** Each title's v1 file (naming its Parler job) is moved with `git mv` to `maison/archive/narration-only-approval.parler-20261129.json`. Nothing is deleted. Without the move, the v1 file blocks the ElevenLabs job (§2.3).
+- **The Parler approval files move aside per title, only when that title's ElevenLabs approval exists.** At that point the v1 file is moved with `git mv` to `maison/archive/narration-only-approval.parler-20261129.json`, in the same commit as the v2 approval. Nothing is deleted.
+  - If all the files were moved up front, `_owner_approval` would fall back to OWNER_TASKS and accept withdrawn Parler jobs.
+  - For the 7 Monday-withdrawn titles, `docs/OWNER_TASKS.md` carries one line per job, `withdrawn: <job_id>`, which `_owner_approval` honours (lane check, 30 Nov).
 - **Bundle:** `bundle-audio --narration-only` gains the owner-approved score bed when the v2 approval names one: `--score-dir/--score-route` plus `--frame-dir` with `--profile audiobook`. It still needs no films.
   - "Narration-only" here means "before the film". The name stays because `scene-voice` and the bundle gate already read this file.
   - The audiobook master as built plays the bed **only at the opening, part changes and closing** (`publishing.md:26-28`). The owner's "full audiobook" wish asks for a bed "mixed under the narration". Q1 asks the owner to choose:
@@ -438,3 +444,18 @@ ElevenLabs takes have no Parler score, so the gate is defined here. A title pass
 - **Q2:** "Re-voice dialogue". বিচারক keeps the approved Subhajit narration, and only its dialogue lines are re-voiced with the auditioned character voices (about 1,500 credits). It replaces the live Parler audio only after the owner approves a replace step.
 - **Q3:** "Sakshi alone". Sakshi voices both English titles at the agreed faster tempo, with no English character voices.
 - **Q4:** "Keep the order", as in §3.
+
+## Rulings from the audiovisual lane's Task 1 (30 Nov 2026, root)
+
+- **Take length:** 45 s is the hard maximum. A shorter take is allowed when no sentence end keeps both parts within 20–45 s. The floor is 8 s: a shorter remainder joins its neighbour, which may then run up to 50 s.
+- **Spoken frames:** no invented defaults. `--closing` is always required, and `--author` is required when the source lacks it. The wording comes from the title's approved Parler bundle, or the owner approves it at that title's approval.
+- **`[softly]` opening a take:** allowed for `role: character` takes, which are separate generations with no carry-over. The no-`[softly]`-opening rule still applies to narrator takes.
+
+## Rulings from the audiovisual lane's Task 2 (30 Nov 2026, root)
+
+- **Voicecheck:** `takes[].voicecheck.pass` may be `null` when the Whisper words check did not run. A take passes when no check failed. `voicecheck.ran` lists the checks that ran.
+- **Frames:** the spoken title, author and closing go in the same v2 manifest, in a top-level `frames` array (`kind`, `take_id`, `voice: "narrator"`, script and audio with their sha256, credits, generation, voicecheck), not as units.
+  - They count in `takes_set_sha256`.
+  - The audiobook bundle uses them; scene-voice ignores them.
+- **Gating:** gating applies to v1 ElevenLabs jobs as well, for example বিচারক `0bca7520`.
+- **Ledger flag:** the CLI flag for the ElevenLabs credit ledger is `--eleven-ledger`.

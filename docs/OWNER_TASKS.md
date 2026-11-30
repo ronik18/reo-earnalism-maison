@@ -69,6 +69,13 @@ Last updated: 28 Nov 2026.
   - This supersedes the Parler narration as the playback voice, and the films' "C: Cinematic + Parler" choice for the narration engine.
   - **Owner answers, 30 Nov:**
     - "Withdraw them": the 7 Parler narration-only Listen items on the Monday page are withdrawn and not published. Each story gets ElevenLabs narration and comes to the owner once.
+      - withdrawn: narration-90d5e987 (thakurda)
+      - withdrawn: narration-f382d0a6 (madhyabartini)
+      - withdrawn: narration-d0eb4dd7 (megh-o-roudra)
+      - withdrawn: narration-4d5c214c (samapti)
+      - withdrawn: narration-0ef4dd52 (prayashchitta)
+      - withdrawn: narration-35c43644 (apad)
+      - withdrawn: narration-23e7ceb3 (manbhanjan)
     - "Monthly allowance only": narrate within the plan's monthly credits, then continue after the reset. No overage.
     - "Subhajit plus character voices": Subhajit narrates, and dialogue uses other ElevenLabs Bengali voices, auditioned for the owner first.
   - **Owner answers on the ElevenLabs narration plan (30 Nov 2026):**
@@ -78,6 +85,15 @@ Last updated: 28 Nov 2026.
     - "Keep the order".
 
     Spec: `docs/superpowers/specs/2026-11-30-elevenlabs-narration-design.md`. Plan: `docs/superpowers/plans/2026-11-30-elevenlabs-narration.md`.
+  - **Episodic films (owner, 30 Nov 2026):**
+    - The owner asked for 3–5 minute episodes per book, autoplaying in sequence, with a score-driven visual loop synced to the narration.
+    - On the audience question the owner delegated the call ("decide wisely"). Root decided that full episodes are for members on Earnalism, and YouTube Shorts and Instagram Reels carry only 1–2 trailer reels per title. Nothing is posted without the owner, and reels need an outside-Earnalism clearance first.
+    - Build: "Go with 'Episode markers on one film per title'". Design: `docs/superpowers/specs/2026-11-30-episodic-films-design.md` (being written).
+  - **Owner answers on the episodic films design (30 Nov 2026):**
+    - "Add-film step": a reviewed step attaches a film to a story that already has live audio. Audio goes live first.
+    - "Switch now": paid film runs under the 29 Nov films plan pause, and anything that fits is reused. বিচারক gets a new episodic film on its ElevenLabs narration later.
+    - "Yes, within reserve": one film-estimate approval per title also authorises automatic remakes inside its 25% reserve. The finished film still comes to the owner.
+    - "Yes, count it": a Claude review of each image against the story text counts in the shot score.
   - **Plan status:** ElevenLabs Creator plan, 363,000 credits a month, 41,401 used on 30 Nov, resets about 23 Dec. বিচারক used 14,956 credits for 21 minutes.
 - [ ] **Import further approved titles as unpublished drafts** (nothing visible to readers) for their narration jobs: say so per title after you approve it on the Monday page.
 - [x] **Founding member trigger for US/UK accounts** (27 Nov 2026): **10** paying Indian Pass members starts the US/UK accounts design (Phase 9, T15). **Withdrawn 28 Nov 2026** (see next item).

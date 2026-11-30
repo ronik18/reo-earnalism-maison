@@ -1,5 +1,9 @@
 """Browser acceptance: a member plays a private Maison film with synced captions and survives grant expiry.
 
+Play story (docs/superpowers/specs/2026-11-30-play-story-design.md): the film plays on /<locale>/play/<edition>/ in
+Film mode. The fixture has no audio, so Film is the only ready mode (spec 4.2 rule 1) and Audio only is disabled; the
+old /watch/ link is kept as the one legacy-URL case (302 to /play/ with mode=film).
+
 Real path, local storage backend: the film and its WebVTT are stored with ``library.storage`` as ready
 assets of a published synthetic revision; the built client (``npm run build``) requests a real film grant,
 plays the ``local_signed`` URL (byte ranges, 206) and loads captions from the authorized captions route.
@@ -198,11 +202,25 @@ class FilmPlaybackBrowserTests(StaticLiveServerTestCase):
               body: JSON.stringify({email, password, password_purpose_consent: true, password_purpose_version: 'password-account-v1'})});
             return r.status; }""", [self.user.email, PASSWORD])
         self.assertEqual(login, 200)
-        # The offline worker is enabled; reload until it controls the page so film requests pass through it.
-        page.goto(f'/en/watch/{self.edition.pk}/')
+        # The legacy /watch/ link: a 302 to /play/ with mode=film added (spec section 5).
+        legacy = page.goto(f'/en/watch/{self.edition.pk}/')
+        self.assertEqual(legacy.request.redirected_from.response().status, 302)
+        self.assertEqual(urlsplit(page.url).path, f'/en/play/{self.edition.pk}/')
+        self.assertEqual(urlsplit(page.url).query, 'mode=film')
+        # The offline worker is enabled; open Play story again until it controls the page so film requests pass through it.
         page.evaluate("() => navigator.serviceWorker.ready.then(() => true)")
-        page.reload()
+        page.goto(f'/en/play/{self.edition.pk}/')
         self.assertTrue(page.evaluate("() => !!navigator.serviceWorker.controller"), 'service worker must control the page')
+        boot = page.evaluate("() => JSON.parse(document.getElementById('story-bootstrap').textContent)")
+        self.assertEqual((boot['initial_mode'], boot['explicit_mode']), ('film', False), boot)
+        self.assertEqual({k: (v['ready'], v['entitled']) for k, v in boot['modes'].items()}, {'film': (True, True), 'audio': (False, False)}, boot['modes'])
+        self.assertIsNone(boot['audio'], boot)
+        page.wait_for_selector('.play-mode button')
+        switch = page.evaluate("""() => Object.fromEntries([...document.querySelectorAll('.play-mode button')].map(b =>
+            [b.textContent.trim(), [b.getAttribute('aria-pressed'), b.getAttribute('aria-disabled')]]))""")
+        self.assertEqual(switch, {'Film': ['true', None], 'Audio only': ['false', 'true']}, 'film only: Film pressed, Audio only disabled')
+        self.assertEqual(page.locator('#play-mode-audio-reason').inner_text(), 'No narration for this story yet')
+        self.assertFalse(page.evaluate("() => !!document.querySelector('#persistent-media #story-island')"), 'Film is an ordinary page, not the mini player')
 
         with patch('library.services.GRANT_SECONDS', EXPIRY_SECONDS):
             page.get_by_role('button', name='Watch').click()

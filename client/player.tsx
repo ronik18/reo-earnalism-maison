@@ -62,8 +62,11 @@ interface Progress {
  * The audio player with every control. The free sample page mounts it alone (`mount()`); the Play story island mounts it
  * with `start` (a handed-over place), `primedAudio` (its one gesture-primed element, used instead of a new one), `onPlace`
  * (save, pause and read the place for a mode change) and `embedded` (the island draws the eyebrow and heading).
+ * The island also passes `barTitle`, `partLine` and `close` (what its view shows: `islandView` in story-state) and
+ * `onMini`, which hears each change of the minimized state, so the docked island can draw the compact mini-player bar
+ * (story title and part title as compact text in this header, beside Open full player).
  */
-export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = false }: { boot: Boot; start?: StoryStart; primedAudio?: HTMLAudioElement; onPlace?: (handle: PlaceHandle) => void; embedded?: boolean }) {
+export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = false, barTitle = false, partLine = true, close = true, onMini }: { boot: Boot; start?: StoryStart; primedAudio?: HTMLAudioElement; onPlace?: (handle: PlaceHandle) => void; embedded?: boolean; barTitle?: boolean; partLine?: boolean; close?: boolean; onMini?: (mini: boolean) => void }) {
   const [element] = useState(() => primedAudio ?? document.createElement("audio"));
   const audio = useRef<HTMLAudioElement>(element);
   const skipRow = useRef<HTMLDivElement>(null);
@@ -74,6 +77,9 @@ export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = fals
   const [status, setStatus] = useState("");
   const [speed, setSpeed] = useState(recallSpeed);
   const [mini, setMini] = useState(false);
+  const latestOnMini = useRef(onMini);
+  latestOnMini.current = onMini;
+  useEffect(() => latestOnMini.current?.(mini), [mini]);
   const [, setLocaleVersion] = useState(0);
   const [position, setPosition] = useState(0);
   const [boundaryOpen, setBoundaryOpen] = useState(false);
@@ -674,14 +680,15 @@ export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = fals
         <div>
           {embedded ? null : <><p className="eyebrow">{t("audio")}</p>
           <h1 lang={boot.locale}>{boot.title}</h1></>}
-          <p lang={boot.locale}>{chapter.title}</p>
+          {embedded && barTitle ? <p className="player-bar-title" lang={boot.locale}>{boot.title}</p> : null}
+          {partLine ? <p className={embedded && barTitle ? "player-bar-part" : undefined} lang={boot.locale}>{chapter.title}</p> : null}
           {mini ? null : <p className="fine ai-disclosure">{t("ai_disclosure_audio")}</p>}
         </div>
         <button onClick={() => setMini((v) => !v)} aria-expanded={!mini}>
           {t(mini ? "expand_player" : "minimize_player")}
         </button>
       </header>
-      <button
+      {close ? <button
         onClick={() => {
           void persist(true)
             .catch(() => {})
@@ -689,7 +696,7 @@ export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = fals
         }}
       >
         {t("close_player")}
-      </button>
+      </button> : null}
       <div className="player-skip" ref={skipRow}>
         <IconButton label={t("back_15_seconds")} icon="i-skip-back-15" disabled={busy} onClick={() => skip(-15)} />
         <IconButton label={t("forward_30_seconds")} icon="i-skip-forward-30" disabled={busy} onClick={() => skip(30)} />

@@ -8,6 +8,9 @@ import {
   switchModel,
   savePlayMode,
   handoverStart,
+  hostMove,
+  handoverProceeds,
+  islandView,
   type Mode,
 } from "./story-state.ts";
 
@@ -106,4 +109,42 @@ test("handoverStart: a mapped place opens there; anything else opens the same pa
     { outcome: "mapped", to_location: { format: "video", unit_id: "u1", position_ms: 5 } },
     { outcome: "mapped", to_location: { format: "audio", unit_id: "u1" } }])
     assert.deepEqual(handoverStart(result, from, "audio", true), { start: { unit_id: "u1", position_ms: 0, autoplay: true }, exact: false }, JSON.stringify(result));
+});
+
+test("hostMove: the island moves only when it is not already where the mode puts it (a move would drop focus)", () => {
+  assert.equal(hostMove("take", { inPersistent: false, atAnchor: true }), "to_persistent");
+  assert.equal(hostMove("take", { inPersistent: true, atAnchor: false }), "none");
+  assert.equal(hostMove("close_and_take", { inPersistent: true, atAnchor: false }), "none");
+  assert.equal(hostMove("release", { inPersistent: true, atAnchor: false }), "to_anchor");
+  assert.equal(hostMove("release", { inPersistent: false, atAnchor: true }), "none");
+  assert.equal(hostMove("continue_existing", { inPersistent: false, atAnchor: true }), "none");
+});
+
+test("handoverProceeds: a screen-off switch needs an exact place; a manual switch always proceeds", () => {
+  assert.equal(handoverProceeds("screen_off", true), true);
+  assert.equal(handoverProceeds("screen_off", false), false); // unmapped, unreleased, failed or no place: the film stays paused
+  assert.equal(handoverProceeds("manual", true), true);
+  assert.equal(handoverProceeds("manual", false), true); // the reader asked: open the part start and say so
+});
+
+test("islandView: the whole island on the play page; the compact mini-player bar, with story and part titles, when docked elsewhere and minimized", () => {
+  // On the play page, in either mode and whatever the player's own minimized state: heading, part line and switch, and
+  // no Close player (the island is the page there: Task 6 M1).
+  for (const mode of ["audio", "film"] as const)
+    for (const playerMini of [false, true])
+      assert.deepEqual(islandView({ mode, onPlayPage: true, playerMini }),
+        { compact: false, heading: true, barTitle: false, partLine: true, modeSwitch: true, close: false }, `${mode} ${playerMini}`);
+  // Docked on another page in Audio only, minimized: the compact bar, which keeps the story title and the part title
+  // as compact text (the mini player before Play story showed both), without the big heading or the switch.
+  const compact = islandView({ mode: "audio", onPlayPage: false, playerMini: true });
+  assert.deepEqual(compact, { compact: true, heading: false, barTitle: true, partLine: true, modeSwitch: false, close: true });
+  assert.ok(compact.barTitle && compact.partLine, "the compact bar names the story and the part");
+  // Docked and expanded ("Open full player"): the heading names the story again, so the bar title goes; the part line
+  // stays; the switch stays on the play page.
+  assert.deepEqual(islandView({ mode: "audio", onPlayPage: false, playerMini: false }),
+    { compact: false, heading: true, barTitle: false, partLine: true, modeSwitch: false, close: true });
+  // Film is an ordinary page, never docked.
+  assert.equal(islandView({ mode: "film", onPlayPage: false, playerMini: true }).compact, false);
+  assert.equal(islandView({ mode: "film", onPlayPage: false, playerMini: true }).modeSwitch, false);
+  assert.equal(islandView({ mode: "film", onPlayPage: false, playerMini: true }).barTitle, false);
 });

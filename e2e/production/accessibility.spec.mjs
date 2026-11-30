@@ -73,7 +73,7 @@ test('no serious accessibility violations on the player', async ({ browser, requ
   if (await consent.count()) await consent.check();
   await page.locator('form button[type="submit"]').click();
   await page.waitForURL((url) => !url.pathname.includes('/sign-in/'), { timeout: 15_000 });
-  const response = await page.goto(`${BASE}/en/listen/${edition.edition_id}/`);
+  const response = await page.goto(`${BASE}/en/play/${edition.edition_id}/`);
   expect(response.status()).toBe(200);
   await expect(page.locator('.player-panel audio')).toBeAttached({ timeout: 20_000 });
   const blocking = await blockingViolations(page);

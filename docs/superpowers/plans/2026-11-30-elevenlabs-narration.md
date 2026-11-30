@@ -280,6 +280,11 @@ The estimate is ⌈source characters × 1.12⌉ + 60, measured at 1.000 credit p
 - [ ] **Step 1:** Write the failing test. **Step 2:** Write the docs. **Step 3:** rsync, then `$EAV tests.test_skill_files`, then `diff -r --exclude __pycache__ skills/earnalism-audiovisual .agents/skills/earnalism-audiovisual` → empty.
 - [ ] **Step 4: Commit:** `"earnalism-audiovisual: ElevenLabs narration route (owner 30 Nov): roster, ledger, multi-voice takes, gate; mirror"`.
 
+> **Task 0 result (30 Nov 2026, root):**
+> - **Account:** Creator, 41,401 of 363,000 used, reset unix 1798028894, current overage 0 INR. The connector can't show whether usage-based billing is switched on, so the owner is asked to confirm it is off.
+> - **Speed:** route C (atempo). `creative_get_model_schema` for eleven_v3 and eleven_v4 tts lists no speed setting, only stability (and similarity on v4).
+> - **Task 6 is therefore 0 credits:** A at 1.00 plus atempo 1.05, 1.08 and 1.12, cut at 30.75 s from `db5b38b5` `takes/f01s001.mp3`, sent to the owner as sakshi-tempo-ab.zip.
+
 ### Task 6: English tempo A/B (Root; about 330 credits) → **Owner checkpoint 1**
 
 **Files:** `production/audiovisual/the-selfish-giant/auditions/tempo-ab/{a-1.00.mp3,b-speed-1.08.mp3,c-atempo-1.08.mp3,ab.json}`.
@@ -331,7 +336,7 @@ The audition audio is committed as with earlier auditions (about 1.5 MB).
 
 **Files:** `production/audiovisual/<13 slugs>/maison/narration-only-approval.json` (moved), and `docs/evidence/audiovisual-clearance-<7 slugs>-20261130.json` (status only).
 
-- [ ] **Step 1: Move the approval files.** For each of the 13 slugs: `git mv production/audiovisual/<slug>/maison/narration-only-approval.json production/audiovisual/<slug>/maison/archive/narration-only-approval.parler-20261129.json`.
+- [ ] **Step 1: Move the approval files, per title and only when that title's ElevenLabs approval v2 exists (spec §10, lane check 30 Nov).** Do it in the same commit as the v2 approval. Never move all 13 up front. For each slug: `git mv production/audiovisual/<slug>/maison/narration-only-approval.json production/audiovisual/<slug>/maison/archive/narration-only-approval.parler-20261129.json`.
 - [ ] **Step 2: Mark the 7 drafts withdrawn.** In each of the 7 drafts, set `"status": "WITHDRAWN_BY_OWNER_2026-11-30_ELEVENLABS"` and add `"withdrawn": {"quote": "Withdraw them", "recorded_in": "docs/OWNER_TASKS.md"}`. `owner_approval` stays null, so `stage` keeps refusing them.
 - [ ] **Step 3: Regression check.** Run `$EAV tests.test_narration_bundle`, then `EAVCLI status --root production/audiovisual/thakurda`. It shows no approval and the Parler job still on record.
 - [ ] **Step 4: Commit:** `"Parler Listen withdrawn (owner 30 Nov): approval files archived, 7 clearance drafts marked withdrawn; nothing deleted"`.
