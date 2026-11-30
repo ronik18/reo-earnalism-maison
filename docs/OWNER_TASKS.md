@@ -71,6 +71,13 @@ Last updated: 28 Nov 2026.
     - "Withdraw them": the 7 Parler narration-only Listen items on the Monday page are withdrawn and not published. Each story gets ElevenLabs narration and comes to the owner once.
     - "Monthly allowance only": narrate within the plan's monthly credits, then continue after the reset. No overage.
     - "Subhajit plus character voices": Subhajit narrates, and dialogue uses other ElevenLabs Bengali voices, auditioned for the owner first.
+  - **Owner answers on the ElevenLabs narration plan (30 Nov 2026):**
+    - "Quiet bed throughout": continuous ducked score under the narration;
+    - "Re-voice dialogue" for বিচারক (about 1,500 credits);
+    - "Sakshi alone" for the English titles;
+    - "Keep the order".
+
+    Spec: `docs/superpowers/specs/2026-11-30-elevenlabs-narration-design.md`. Plan: `docs/superpowers/plans/2026-11-30-elevenlabs-narration.md`.
   - **Plan status:** ElevenLabs Creator plan, 363,000 credits a month, 41,401 used on 30 Nov, resets about 23 Dec. বিচারক used 14,956 credits for 21 minutes.
 - [ ] **Import further approved titles as unpublished drafts** (nothing visible to readers) for their narration jobs: say so per title after you approve it on the Monday page.
 - [x] **Founding member trigger for US/UK accounts** (27 Nov 2026): **10** paying Indian Pass members starts the US/UK accounts design (Phase 9, T15). **Withdrawn 28 Nov 2026** (see next item).

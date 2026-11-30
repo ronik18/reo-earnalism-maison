@@ -431,3 +431,10 @@ ElevenLabs takes have no Parler score, so the gate is defined here. A title pass
   Either way it replaces the live Parler audio only after you approve a replace step.
 - **Q3. English character voices.** Sakshi alone for The Selfish Giant and The Hungry Stone (proposed), or also audition English character voices (about 1,000 credits, next cycle)?
 - **Q4. Order.** The order is cheapest first, with prominence as the tie-breaker (§3): The Selfish Giant and ঠাকুর্দ্দা first, then সমাপ্তি last this cycle; অতিথি, প্রতিহিংসা, The Hungry Stone and মেঘ ও রৌদ্র after the 23 Dec reset. Keep it, or name titles to move up?
+
+## Owner answers (30 Nov 2026)
+
+- **Q1:** "Quiet bed throughout". A continuous instrumental bed sits about 24 LU under the voice and is ducked under speech, in addition to the music at the opening, part changes and closing. This amends the audiobook profile for the ElevenLabs titles.
+- **Q2:** "Re-voice dialogue". বিচারক keeps the approved Subhajit narration, and only its dialogue lines are re-voiced with the auditioned character voices (about 1,500 credits). It replaces the live Parler audio only after the owner approves a replace step.
+- **Q3:** "Sakshi alone". Sakshi voices both English titles at the agreed faster tempo, with no English character voices.
+- **Q4:** "Keep the order", as in §3.
