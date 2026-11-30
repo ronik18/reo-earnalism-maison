@@ -55,7 +55,7 @@ shared file, a provider job or a release, and updates its own row when its lane 
    The HTTPS route is **retired and deleted** (29 Nov, round 2): its only unique capability, `film_clips`, `retouch`
    and `edit` on Modal (A100 first, L4 fallback, the same time limits), was ported into `modal_run.py` first.
    Interface changes for the integration line: `references/modal-route.md`, last section.
-3b. **Done:** `modal_month_cap_usd` stays 42.5 and `modal_title_cap_usd` = 6 is in rates.json (one source for both).
+3b. **Done:** `modal_month_cap_usd` stays 42.5 and `modal_title_cap_usd` = 6 is in rates.json (one source for both). `modal_title_cap_usd_overrides` raises it per title only on the owner's word (29 Nov 2026: 7 for atithi, samapti, megh-o-roudra); invalid overrides refuse every request.
 4. Build autonomy Tasks 2 (cue feedback) and 3 (orchestrate).
 5. Open a pull request into the integration line.
 
