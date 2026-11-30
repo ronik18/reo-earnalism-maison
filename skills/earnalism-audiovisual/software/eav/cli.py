@@ -9034,7 +9034,8 @@ def _film_estimate_text(rec, est, rates, ledger) -> str:
     head = (f"{_film_target(est['film'])} estimate (R1-minimum plan, {est['candidates']} candidate(s) per shot, Wan "
             f"{est['wan_res']}): {est['shots']} shots, {est['wan_shots']} Wan shot(s) / {est['wan_clips']} clip(s); "
             f"US${est['usd']:.2f} all on Modal or {est['cu']:.1f} CU all on Colab ({est['stills_jobs']} stills "
-            f"job(s), {est['clips_jobs']} film_clips session(s))")
+            f"job(s), {est['clips_jobs']} film_clips session(s)); the figure excludes music; a larger approved plan "
+            "may cost more (it prices the R1-minimum plan)")
     if est["infeasible"]:
         head += (f"; no plan meets R1-R3 and R12 (at most {est['wan_limit']} Wan shot(s) per scene) in "
                  + ", ".join(est["infeasible"]) + ": those scenes are not counted and the owner decides")
