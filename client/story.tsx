@@ -12,6 +12,8 @@ import {
   switchModel,
   savePlayMode,
   handoverStart,
+  hostMove,
+  handoverProceeds,
   type Mode,
   type ModeState,
   type PlaceHandle,
@@ -54,7 +56,8 @@ function holdPlayer(host: HTMLElement, boot: StoryBoot) {
   host.dataset.editionId = boot.edition_id;
   host.dataset.revisionId = boot.edition_revision_id;
   host.dataset.preview = "false";
-  document.getElementById("persistent-media")?.append(host);
+  const media = document.getElementById("persistent-media");
+  if (media && hostMove("take", { inPersistent: host.parentElement === media, atAnchor: false }) === "to_persistent") media.append(host);
   document.body.classList.add("has-persistent-player");
 }
 function releasePlayer(host: HTMLElement, anchor: Comment) {
@@ -63,7 +66,7 @@ function releasePlayer(host: HTMLElement, anchor: Comment) {
   delete host.dataset.revisionId;
   delete host.dataset.preview;
   document.body.classList.remove("has-persistent-player");
-  if (anchor.isConnected && anchor.nextSibling !== host) anchor.after(host);
+  if (anchor.isConnected && hostMove("release", { inPersistent: false, atAnchor: anchor.nextSibling === host }) === "to_anchor") anchor.after(host);
 }
 
 function Story({ boot, initial, host, anchor }: { boot: StoryBoot; initial: Mode; host: HTMLElement; anchor: Comment }) {
@@ -107,6 +110,7 @@ function Story({ boot, initial, host, anchor }: { boot: StoryBoot; initial: Mode
       await from?.save().catch(() => {});
       let next: StoryStart | undefined;
       let message = "";
+      let exact = false;
       if (place && from) {
         const result = await api<ListenSwitchResult>("/content/switch-position", {
           method: "POST",
@@ -119,14 +123,23 @@ function Story({ boot, initial, host, anchor }: { boot: StoryBoot; initial: Mode
         }).catch(() => undefined);
         const opened = handoverStart(result, place, target, wasPlaying);
         next = opened.start;
+        exact = opened.exact;
         message = opened.exact
           ? `${t(target === "film" ? "now_playing_film" : "now_playing_audio")} ${clockLabel(opened.start.position_ms)}.`
           : t("exact_place_unavailable");
+      }
+      // Screen off without an exact place: the film stays paused at its saved place, and nothing is announced.
+      if (!handoverProceeds(trigger, exact)) {
+        from?.pause();
+        await from?.save().catch(() => {});
+        return;
       }
       handle.current = undefined;
       const action = persistAction(null, boot, target);
       if (action === "release") releasePlayer(host, anchor);
       else holdPlayer(host, boot);
+      // A move blurs the focused switch button; put focus back on the pressed one (spec §7).
+      if (trigger === "manual") buttons.current[target]?.focus();
       setNotice("");
       setStart((s) => ({ key: s.key + 1, at: next }));
       setMode(target);

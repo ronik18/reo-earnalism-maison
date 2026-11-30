@@ -8,6 +8,8 @@ import {
   switchModel,
   savePlayMode,
   handoverStart,
+  hostMove,
+  handoverProceeds,
   type Mode,
 } from "./story-state.ts";
 
@@ -106,4 +108,20 @@ test("handoverStart: a mapped place opens there; anything else opens the same pa
     { outcome: "mapped", to_location: { format: "video", unit_id: "u1", position_ms: 5 } },
     { outcome: "mapped", to_location: { format: "audio", unit_id: "u1" } }])
     assert.deepEqual(handoverStart(result, from, "audio", true), { start: { unit_id: "u1", position_ms: 0, autoplay: true }, exact: false }, JSON.stringify(result));
+});
+
+test("hostMove: the island moves only when it is not already where the mode puts it (a move would drop focus)", () => {
+  assert.equal(hostMove("take", { inPersistent: false, atAnchor: true }), "to_persistent");
+  assert.equal(hostMove("take", { inPersistent: true, atAnchor: false }), "none");
+  assert.equal(hostMove("close_and_take", { inPersistent: true, atAnchor: false }), "none");
+  assert.equal(hostMove("release", { inPersistent: true, atAnchor: false }), "to_anchor");
+  assert.equal(hostMove("release", { inPersistent: false, atAnchor: true }), "none");
+  assert.equal(hostMove("continue_existing", { inPersistent: false, atAnchor: true }), "none");
+});
+
+test("handoverProceeds: a screen-off switch needs an exact place; a manual switch always proceeds", () => {
+  assert.equal(handoverProceeds("screen_off", true), true);
+  assert.equal(handoverProceeds("screen_off", false), false); // unmapped, unreleased, failed or no place: the film stays paused
+  assert.equal(handoverProceeds("manual", true), true);
+  assert.equal(handoverProceeds("manual", false), true); // the reader asked: open the part start and say so
 });
