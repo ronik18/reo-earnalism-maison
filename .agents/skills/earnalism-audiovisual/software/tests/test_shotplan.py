@@ -927,3 +927,35 @@ def test_job_stills_of_an_earlier_title_is_unchanged(tmp_path):
                                           {"key": "f01s014-2", "prompt": "a door", "seed": 2, "candidates": 2}])
     assert run("job", "stills", "--root", root, "--film", 1, "--rates", rates, "--spec", spec, "--job-id", "s-old")[0] == 0
     assert _job_keys(root, "s-old") == ["f01s014-1", "f01s014-2--c1", "f01s014-2--c2"]
+
+
+def test_a_failed_one_candidate_shot_is_redrawn_alone_as_a_recorded_fix_and_picked(tmp_path):
+    """Owner decision 2 (30 Nov 2026): a shot whose single candidate fails is redrawn on its own as a recorded -rN fix
+    job of one candidate, and pick takes it."""
+    from PIL import Image
+    root, run = _title(tmp_path)
+    assert run("plan-shots", "--root", root, "--film", 1, "--scene", "f01s014", "--approve", "--by", "claude",
+               "--reviewer", "rev")[0] == 0
+    _parler(root)
+    rates, spec = _stills_spec(tmp_path, [{"key": "f01s014-1", "prompt": "a lamp", "seed": 1},
+                                          {"key": "f01s014-2", "prompt": "a door", "seed": 2}])
+    assert run("job", "stills", "--root", root, "--film", 1, "--rates", rates, "--spec", spec, "--job-id", "s-one")[0] == 0
+    fix = tmp_path / "fix.json"   # only the failed shot, a new seed
+    fix.write_text(json.dumps({"scene": "f01s014", "items": [{"key": "f01s014-2", "prompt": "a door", "seed": 7}]}),
+                   encoding="utf-8")
+    code, out = run("job", "stills", "--root", root, "--film", 1, "--rates", rates, "--spec", fix, "--job-id", "s-one-r1")
+    assert code == 0, out
+    assert _job_keys(root, "s-one-r1") == ["f01s014-2--c1"]
+    code, out = run("job", "stills", "--root", root, "--film", 1, "--rates", rates, "--spec", fix, "--job-id", "s-two-r1")
+    assert code == 2 and "no earlier job" in out   # a fix names its earlier job
+    out_dir = root / "stills" / "s-one-r1"   # the import as the record sees it (no Colab here)
+    out_dir.mkdir(parents=True)
+    Image.new("RGB", (64, 36), (0, 120, 0)).save(out_dir / "f01s014-2--c1.png")
+    rec = cli.Record.load(root)
+    rec.event("import", "accepted", {"job_id": "s-one-r1"})
+    choices = tmp_path / "choices.json"
+    choices.write_text(json.dumps({"f01s014-2": 1}), encoding="utf-8")
+    code, out = run("pick", "--root", root, "--job", "s-one-r1", "--choices", choices)
+    assert code == 0, out
+    pick = [a for a in cli.Record.load(root).data["artifacts"] if a["kind"] == "stills_pick"][-1]
+    assert pick["meta"]["choices"]["f01s014-2"]["candidate"] == 1
