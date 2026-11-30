@@ -2038,13 +2038,14 @@ def scene_state(rec, root, i, sid) -> tuple:
                     + ", ".join(f"{sid}-{s['n']}" for s in stills))
         try:
             n_cand = stills_candidates(root)
+            flag = f" --candidates {n_cand}" if stills_candidates_set(root) else ""
         except ValueError:
-            n_cand = STILLS_CANDIDATES_PER_SHOT
+            n_cand, flag = STILLS_CANDIDATES_PER_SHOT, ""
         return state, (f"Write stills.json for scene {sid} (\"scene\": \"{sid}\"; one item per glide/static shot, key "
                 f"{sid}-<n>, \"candidates\": {n_cand}; references/film-recipe.md) for "
                 + ", ".join(f"{sid}-{s['n']}" for s in stills) + f", then {PROG} job stills {r} --film {i} "
-                f"--rates <rates.json> --spec stills.json (media the owner already picked: {PROG} adopt {r} --spec "
-                "adopt.json instead, 0 CU)")
+                f"--rates <rates.json> --spec stills.json{flag} (media the owner already picked: {PROG} adopt {r} "
+                "--spec adopt.json instead, 0 CU)")
     maps = _depth_maps(rec, t)
     no_depth = [s for s in _depth_shots(sp) if (f"{sid}-{s['n']}.png", picks[f"{sid}-{s['n']}"]["sha256"]) not in maps]
     items = _film_clip_items(rec, t)
@@ -2720,7 +2721,15 @@ def _job_spec(rec, args, kind, target):
             raise Stop(f"a {kind} job needs --spec (prompts, seeds{', shots' if kind == 'reel_clips' else ''})",
                        "Write it per references/film-recipe.md or references/reel-recipe.md")
         spec = _json(args.spec)
-        if getattr(args, "candidates", None) is not None:   # Task 8b: the title's candidates per shot, every item
+        cand = getattr(args, "candidates", None)
+        if cand is None and kind == "stills" and spec.get("scene") and isinstance(spec.get("items"), list):
+            try:   # fix round 3 (I3): a scene's stills job takes the title's count on every route, so a
+                if stills_candidates_set(rec.root):   # 1-candidate shot is still <key>--c1 and picked
+                    cand = stills_candidates(rec.root)
+            except ValueError as e:
+                raise Stop(str(e), f"Fix {rec.root / 'orchestrate.json'} ({STILLS_CANDIDATES_KEY}: 1, 2 or 3)") from None
+        if cand is not None:   # Task 8b: the title's candidates per shot, every item
+            args.candidates = cand
             if kind != "stills" or not isinstance(spec.get("items"), list):
                 raise Stop("--candidates sets the candidates per shot of a stills job's items",
                            f"Drop --candidates from the {kind} job")

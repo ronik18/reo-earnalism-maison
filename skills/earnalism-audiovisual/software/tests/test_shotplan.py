@@ -879,3 +879,51 @@ def test_job_stills_candidates_flag_sets_every_item(tmp_path):
     code, out = run("job", "film_clips", "--root", root, "--film", 1, "--rates", rates, "--spec", spec,
                     "--candidates", 1)
     assert code == 2 and "--candidates" in out
+
+
+def _parler(root):
+    """A Parler film's marker: another scene's scene-voice manifest (stills_candidates then defaults to 1)."""
+    v = root / "film" / "film-01" / "voice"
+    v.mkdir(parents=True, exist_ok=True)
+    (v / "f01s099.scene-voice.json").write_text("{}", encoding="utf-8")
+
+
+def _stills_spec(tmp_path, items):
+    rates = tmp_path / "r.json"
+    rates.write_text(json.dumps({"stills": {"s_per_step": 10.0, "units_per_hour": 5.0, "steps": 4,
+                                            "decode_s": 10, "export_s": 10}}), encoding="utf-8")
+    spec = tmp_path / "stills.json"
+    spec.write_text(json.dumps({"scene": "f01s014", "items": items}), encoding="utf-8")
+    return rates, spec
+
+
+def _job_keys(root, job_id):
+    with zipfile.ZipFile(root / "jobs" / job_id / "inputs.zip") as z:
+        return [it["key"] for it in json.loads(z.read("job.json"))["items"]]
+
+
+def test_status_and_a_manual_job_stills_of_a_parler_title_stay_pickable(tmp_path):
+    """Fix round 3 (review I3): a Parler title's 1-candidate stills are named <key>--c1 by every route: the status
+    text names --candidates 1, and job stills without --candidates applies the title's count to a scene's spec."""
+    root, run = _title(tmp_path)
+    assert run("plan-shots", "--root", root, "--film", 1, "--scene", "f01s014", "--approve", "--by", "claude",
+               "--reviewer", "rev")[0] == 0
+    _parler(root)
+    (root / "film" / "film-01" / "voice" / "f01s014.wav").write_bytes(b"RIFF")
+    state, text = cli.scene_state(cli.Record.load(root), root, 1, "f01s014")
+    assert state == "stills_build" and '"candidates": 1' in text and "--candidates 1" in text, text
+    rates, spec = _stills_spec(tmp_path, [{"key": "f01s014-1", "prompt": "a lamp", "seed": 1},
+                                          {"key": "f01s014-2", "prompt": "a door", "seed": 2, "candidates": 3}])
+    code, out = run("job", "stills", "--root", root, "--film", 1, "--rates", rates, "--spec", spec, "--job-id", "s-man")
+    assert code == 0, out
+    assert _job_keys(root, "s-man") == ["f01s014-1--c1", "f01s014-2--c1"]
+
+
+def test_job_stills_of_an_earlier_title_is_unchanged(tmp_path):
+    root, run = _title(tmp_path)
+    assert run("plan-shots", "--root", root, "--film", 1, "--scene", "f01s014", "--approve", "--by", "claude",
+               "--reviewer", "rev")[0] == 0
+    rates, spec = _stills_spec(tmp_path, [{"key": "f01s014-1", "prompt": "a lamp", "seed": 1},
+                                          {"key": "f01s014-2", "prompt": "a door", "seed": 2, "candidates": 2}])
+    assert run("job", "stills", "--root", root, "--film", 1, "--rates", rates, "--spec", spec, "--job-id", "s-old")[0] == 0
+    assert _job_keys(root, "s-old") == ["f01s014-1", "f01s014-2--c1", "f01s014-2--c2"]
