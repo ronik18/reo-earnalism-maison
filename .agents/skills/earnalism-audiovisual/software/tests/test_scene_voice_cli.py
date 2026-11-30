@@ -508,9 +508,9 @@ class SceneVoiceTests(unittest.TestCase):
         self.assertIn(f"{sid}.scene-voice.json", out)
         self.assertIn("other words", out)
 
-    def test_rates_flag_says_the_estimate_is_film_estimate(self):
+    def test_rates_flag_prints_the_film_estimate_line(self):
         self.imported()
         self.approve()
         code, out = self.scene_voice("--rates", self.rates)
         self.assertEqual(code, 0, out)
-        self.assertIn("film-estimate", out)
+        self.assertIn("Film estimate: not available", out)   # the fixture's rates.json measures no stills

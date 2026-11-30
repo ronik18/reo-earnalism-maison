@@ -1681,8 +1681,8 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
             size = {"width": int(s.get("width", 1024)), "height": int(s.get("height", 1024))}
             anchor = _stills_anchor(spec, s, files)
             extra = {"anchor": anchor} if anchor else {}
-            if n == 1:
-                items.append({"key": s["key"], "prompt": prompt, "seed": seed, **size, **extra})
+            if n == 1 and not s.get("candidate_files"):   # candidate_files: a 1-candidate job still names <key>--c1,
+                items.append({"key": s["key"], "prompt": prompt, "seed": seed, **size, **extra})   # so it is picked
                 continue
             # one entry per candidate image, so EXPECTED, the deadline and the manifest see each file
             items += [{"key": f"{s['key']}--c{c}", "base": s["key"], "candidate": c,

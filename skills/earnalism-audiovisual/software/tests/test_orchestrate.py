@@ -1142,3 +1142,69 @@ def test_orchestrate_runs_scene_voice():
         assert "scene-voice" in orchestrate.ALLOWED
     finally:
         t.doCleanups()
+
+
+# ------------------------------------------------------------------------- Task 8 and 8b (owner, 30 Nov 2026)
+def _stills_ready(title):
+    sid = title.sids[0]
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(sid)
+    spec = title.root / "specs" / f"{sid}.stills.json"
+    spec.parent.mkdir(parents=True, exist_ok=True)
+    spec.write_text("{}")
+    return sid
+
+
+def test_orchestrate_holds_over_cap_film(title):
+    sid = _stills_ready(title)
+    cfg = title.config()
+    est = {"usd": 9.0, "cu": 8.4, "candidates": 3, "film": 1}
+    with mock.patch.object(cli, "_film_estimate", return_value=est), \
+            mock.patch.object(cli, "_modal_left", return_value=(6.0, 0.66, 5.34)), \
+            mock.patch.object(cli, "_film_estimate_text", return_value="(the figure)"):
+        steps = orchestrate.scan(title.root, cfg, now=NOW)
+        caps = [s for s in steps if s.state == "cap"]
+        assert len(caps) == 1 and caps[0].waiting_on == "owner" and "US$9" in caps[0].text, caps
+        assert "US$5.34" in caps[0].text and "--record --by" in caps[0].text
+        assert not [s for s in steps if s.argv and s.argv[0] == "job"]
+        title.rec().event("film_estimate", "owner_decided", {"film": 1, "usd": 9.0, "cu": 8.4, "candidates": 3,
+                                                             "estimate_sha256": "0" * 64, "by": "owner",
+                                                             "quote": "Keep the caps; rest on Colab"})
+        steps = orchestrate.scan(title.root, cfg, now=NOW)
+        assert not [s for s in steps if s.state == "cap"]
+        step = next(s for s in steps if s.scene == sid)
+        assert step.state == "stills_build" and step.argv[0] == "job"
+    # a film the estimate cannot price (this fixture's rates.json has no film_clips rate) is never held
+    step = next(s for s in orchestrate.scan(title.root, cfg, now=NOW) if s.scene == sid)
+    assert step.argv and step.argv[0] == "job"
+
+
+def test_stills_candidates_from_orchestrate_json(title):
+    sid = _stills_ready(title)
+    step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
+    assert "--candidates" not in step.argv   # the default 3: বিচারক and earlier titles unchanged
+    step = next(s for s in orchestrate.scan(title.root, title.config(stills_candidates=2), now=NOW) if s.scene == sid)
+    assert step.argv[-2:] == ["--candidates", "2"]
+    orchestrate.check_argv(step.argv)
+
+
+def test_parler_title_defaults_to_one_candidate(title):
+    sid = _stills_ready(title)
+    assert len(title.sids) > 1
+    other = title.sids[-1]   # another scene's scene-voice manifest marks the title as a Parler film
+    (title.fdir / "voice").mkdir(parents=True, exist_ok=True)
+    (title.fdir / "voice" / f"{other}.scene-voice.json").write_text("{}", encoding="utf-8")
+    assert cli.stills_candidates(title.root) == 1
+    step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
+    assert step.argv[-2:] == ["--candidates", "1"]
+    step = next(s for s in orchestrate.scan(title.root, title.config(stills_candidates=3), now=NOW) if s.scene == sid)
+    assert step.argv[-2:] == ["--candidates", "3"]   # the title's own key wins
+
+
+def test_bad_stills_candidates_refused(title):
+    title.config()
+    path = title.root / "orchestrate.json"
+    for bad in (0, 4, True, "1", 1.0):
+        path.write_text(json.dumps({**json.loads(path.read_text()), "stills_candidates": bad}), encoding="utf-8")
+        code, out = run("orchestrate", "--root", title.root)
+        assert code == 2 and "stills_candidates" in out, (bad, out)

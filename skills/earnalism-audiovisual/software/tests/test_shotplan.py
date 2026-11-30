@@ -855,3 +855,27 @@ def test_plan_shots_prints_forced_stretch(tmp_path):
     code, out = run("plan-shots", "--root", root, "--film", 1, "--scene", "f01s014")
     assert code == 1, out
     assert "no legal cut" in out and "the scene's Wan shot (2 actions)" in out, out
+
+
+def test_job_stills_candidates_flag_sets_every_item(tmp_path):
+    """Task 8b: `job stills --candidates N` (orchestrate passes the title's count) sets every item's candidates, so
+    the forecast falls with the count."""
+    root, run = _title(tmp_path)
+    assert run("plan-shots", "--root", root, "--film", 1, "--scene", "f01s014", "--approve", "--by", "claude",
+               "--reviewer", "rev")[0] == 0
+    rates = tmp_path / "r.json"
+    rates.write_text(json.dumps({"stills": {"s_per_step": 10.0, "units_per_hour": 5.0, "steps": 4,
+                                            "decode_s": 10, "export_s": 10}}), encoding="utf-8")
+    items = [{"key": "f01s014-1", "prompt": "a lamp", "seed": 1, "candidates": 3},
+             {"key": "f01s014-2", "prompt": "a door", "seed": 2}]
+    spec = tmp_path / "stills.json"
+    spec.write_text(json.dumps({"scene": "f01s014", "items": items}), encoding="utf-8")
+    code, out = run("job", "stills", "--root", root, "--film", 1, "--rates", rates, "--spec", spec,
+                    "--candidates", 1, "--job-id", "s-one")
+    assert code == 0, out
+    with zipfile.ZipFile(root / "jobs" / "s-one" / "inputs.zip") as z:
+        job = json.loads(z.read("job.json"))
+    assert [it["key"] for it in job["items"]] == ["f01s014-1--c1", "f01s014-2--c1"]   # still picked, one each
+    code, out = run("job", "film_clips", "--root", root, "--film", 1, "--rates", rates, "--spec", spec,
+                    "--candidates", 1)
+    assert code == 2 and "--candidates" in out

@@ -48,6 +48,10 @@
                          film/film-NN/shots/<scene>.timing.json; each clause boundary's pause is matched to its
                          punctuation by position, unpunctuated breaths stay inside their clauses, and a boundary
                          with no pause near its words stops)
+  python3 -m eav.cli film-estimate --root <dir> --film N --rates <rates.json> [--candidates 1|2|3]
+                         [--wan-res 896x512] [--record --by <owner> --quote "<words>"]
+                         (read-only: the film's R1-minimum plan priced batched; Modal within the title's remaining
+                         cap, the rest in Colab CU against the title and month caps; --record is the owner's)
   python3 -m eav.cli scene-voice <narration job> --root <dir> --film N [--rates <rates.json>]
                          (owner-approved Parler narration: the film's current job, freshly scored >= 80, named with
                          its takes in docs/OWNER_TASKS.md; every scene sliced from the Listen track with a 0.85 s
@@ -292,8 +296,8 @@ from pathlib import Path, PureWindowsPath
 
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
 from . import adopt, calibrate, cliptouch, cue, facegate, glide, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotplan, touchup, voicecheck
-from . import (cast, expressive, film_quality, modal_requests, modal_run, narration_join, preview, quality,
-               social)
+from . import (cast, expressive, film_quality, filmestimate, modal_requests, modal_run, narration_join, preview,
+               quality, social)
 from .record import Record, sha256_file
 from .text import estimate_seconds, sentences
 from .voice import CONTINUOUS, EXPRESSIVE, _segments, _style, block_parts, unit_anchors, voice_units
@@ -2032,8 +2036,12 @@ def scene_state(rec, root, i, sid) -> tuple:
             return state, (f"Review the candidates of {jobs[-1]['job_id']} (contact sheets; the gate's verdicts), then "
                     f"{PROG} pick {r} --job {jobs[-1]['job_id']} --choices <{{\"{sid}-<n>\": N}} json> for "
                     + ", ".join(f"{sid}-{s['n']}" for s in stills))
+        try:
+            n_cand = stills_candidates(root)
+        except ValueError:
+            n_cand = STILLS_CANDIDATES_PER_SHOT
         return state, (f"Write stills.json for scene {sid} (\"scene\": \"{sid}\"; one item per glide/static shot, key "
-                f"{sid}-<n>, \"candidates\": 3; references/film-recipe.md) for "
+                f"{sid}-<n>, \"candidates\": {n_cand}; references/film-recipe.md) for "
                 + ", ".join(f"{sid}-{s['n']}" for s in stills) + f", then {PROG} job stills {r} --film {i} "
                 f"--rates <rates.json> --spec stills.json (media the owner already picked: {PROG} adopt {r} --spec "
                 "adopt.json instead, 0 CU)")
@@ -2712,6 +2720,12 @@ def _job_spec(rec, args, kind, target):
             raise Stop(f"a {kind} job needs --spec (prompts, seeds{', shots' if kind == 'reel_clips' else ''})",
                        "Write it per references/film-recipe.md or references/reel-recipe.md")
         spec = _json(args.spec)
+        if getattr(args, "candidates", None) is not None:   # Task 8b: the title's candidates per shot, every item
+            if kind != "stills" or not isinstance(spec.get("items"), list):
+                raise Stop("--candidates sets the candidates per shot of a stills job's items",
+                           f"Drop --candidates from the {kind} job")
+            spec["items"] = [dict(it, candidates=args.candidates, candidate_files=True) if isinstance(it, dict)
+                             else it for it in spec["items"]]   # <key>--cN even for 1: the pick step stays
         if kind in ("retouch", "edit"):
             if args.reel:
                 raise Stop(f"{kind} jobs patch a film's stills", "Pass --film <n>, not --reel")
@@ -8763,6 +8777,64 @@ def _scene_voice_timing(sc, lang, units, offs, wav: Path) -> dict:
     return tim
 
 
+def _build_scene_voices(rec, plan, film_no: int, ok: dict, td: Path) -> tuple:
+    """Every scene voice of film film_no built into the folder td (nothing under the title is written):
+    (built {target path: file in td}, track provenance, scenes, {scene_id: timing document}). `ok` is
+    _approved_take_set's result."""
+    t = _film_target(film_no)
+    job, digest = ok["job"], ok["digest"]
+    scs = plan["plan"]["films"][film_no - 1]["scenes"]
+    lang, style = plan["language"], job.get("style")
+    per_scene = [voice_units(sc, {"description": ""}, None, lang, *([style] if style is not None else []))
+                 for sc in scs]
+    room = _job_units(rec, job)[1]["expressive"]["room_tone"]
+    film_dir = rec.root / "film" / t
+    replaced = _replacements(rec, job)
+    import numpy as np
+    track_wav = td / "track.wav"
+    timing, prov = _measured_track(rec, [u for us in per_scene for u in us], job, track_wav)
+    track = retime.read(track_wav)
+    if track.dtype != np.float32:
+        raise Stop(f"the film track reads as {track.dtype}, not float32", "Report as a bug")
+    try:
+        mine = [scenevoice.scene_units(sc, us) for sc, us in zip(scs, per_scene)]
+    except ValueError:
+        _boundary_in_unit(scs, per_scene, timing, track_wav)
+    holders = _holders(rec, job, [u["unit_key"] for us in mine for u in us])
+    built = {}   # target path -> temp file
+    for sc, units in zip(scs, mine):
+        sid = sc["scene_id"]
+        keys = [u["unit_key"] for u in units]
+        x, offs = scenevoice.slice_scene(track, retime.SR, timing, keys, room, sid)
+        wav = td / f"{sid}.wav"
+        retime.write(wav, x)
+        y = retime.read(wav)
+        n_lead = int(round(scenevoice.LEAD * retime.SR))
+        a = int(round(timing[[t_["unit_key"] for t_ in timing].index(keys[0])]["start"] * retime.SR))
+        span = len(x) - n_lead - int(round(scenevoice.TAIL * retime.SR))
+        if len(y) != len(x) or not np.array_equal(y[n_lead:n_lead + span], track[a:a + span]):
+            raise Stop(f"scene {sid}: the written voice does not keep the film track's samples", "Report as a bug")
+        tim = _scene_voice_timing(sc, lang, units, offs, wav)
+        wav_sha = sha256_file(wav)
+        man = {"schema": SCENE_VOICE_SCHEMA, "scene": sid, "target": t, "job_id": job["job_id"],
+               "takes_set_sha256": digest, "quality_score": ok["score"],
+               "units": [{"unit_key": k, "source_job_id": replaced[k]["job_id"] if k in replaced else holders[k],
+                          "wav_sha256": prov["wav_sha256"][k], "text_sha256": _text_sha(u["text"]),
+                          "start": o["start"], "end": o["end"], "replaced": k in replaced}
+                         for k, u, o in zip(keys, units, offs)],
+               "lead_in_s": scenevoice.LEAD, "tail_s": scenevoice.TAIL, "rate": retime.SR,
+               "room_tone": {k: room[k] for k in ("dbfs", "fade_ms", "smooth_ms")},
+               "track_sha256": prov["track_sha256"], "wav_sha256": wav_sha,
+               "method": "eav.cli scene-voice: cli._measured_track sliced at unit edges (scenevoice.slice_scene)"}
+        for name, doc in ((f"{sid}.scene-voice.json", man), (f"{sid}.timing.json", tim)):
+            (td / name).write_text(_scene_voice_json(doc), encoding="utf-8")
+        built[film_dir / "voice" / f"{sid}.wav"] = wav
+        built[_scene_voice_manifest_path(film_dir, sid)] = td / f"{sid}.scene-voice.json"
+        built[_timing_path(film_dir, sid)] = td / f"{sid}.timing.json"
+    return built, prov, scs, {sc["scene_id"]: json.loads((td / f"{sc['scene_id']}.timing.json").read_text(
+        encoding="utf-8")) for sc in scs}
+
+
 def cmd_scene_voice(args):
     """eav scene-voice <narration job> --film N (owner decision C, 30 Nov 2026): every scene voice of a film and its
     timing, cut from the owner-approved Parler narration (_approved_take_set). The whole film track is rendered once
@@ -8778,64 +8850,16 @@ def cmd_scene_voice(args):
     t = _film_target(args.film)
     ok = _approved_take_set(rec, args.job, args.film)
     job, digest = ok["job"], ok["digest"]
-    lang, style = plan["language"], job.get("style")
-    scs = films[args.film - 1]["scenes"]
-    per_scene = [voice_units(sc, {"description": ""}, None, lang, *([style] if style is not None else []))
-                 for sc in scs]
-    room = _job_units(rec, job)[1]["expressive"]["room_tone"]
     film_dir = rec.root / "film" / t
-    replaced = _replacements(rec, job)
-    import numpy as np
     with tempfile.TemporaryDirectory() as td:
-        td = Path(td)
-        track_wav = td / "track.wav"
-        timing, prov = _measured_track(rec, [u for us in per_scene for u in us], job, track_wav)
-        track = retime.read(track_wav)
-        if track.dtype != np.float32:
-            raise Stop(f"the film track reads as {track.dtype}, not float32", "Report as a bug")
-        try:
-            mine = [scenevoice.scene_units(sc, us) for sc, us in zip(scs, per_scene)]
-        except ValueError:
-            _boundary_in_unit(scs, per_scene, timing, track_wav)
-        holders = _holders(rec, job, [u["unit_key"] for us in mine for u in us])
-        built = {}   # target path -> temp file
-        for sc, units in zip(scs, mine):
-            sid = sc["scene_id"]
-            keys = [u["unit_key"] for u in units]
-            x, offs = scenevoice.slice_scene(track, retime.SR, timing, keys, room, sid)
-            wav = td / f"{sid}.wav"
-            retime.write(wav, x)
-            y = retime.read(wav)
-            n_lead = int(round(scenevoice.LEAD * retime.SR))
-            a = int(round(timing[[t_["unit_key"] for t_ in timing].index(keys[0])]["start"] * retime.SR))
-            span = len(x) - n_lead - int(round(scenevoice.TAIL * retime.SR))
-            if len(y) != len(x) or not np.array_equal(y[n_lead:n_lead + span], track[a:a + span]):
-                raise Stop(f"scene {sid}: the written voice does not keep the film track's samples", "Report as a bug")
-            tim = _scene_voice_timing(sc, lang, units, offs, wav)
-            wav_sha = sha256_file(wav)
-            man = {"schema": SCENE_VOICE_SCHEMA, "scene": sid, "target": t, "job_id": job["job_id"],
-                   "takes_set_sha256": digest, "quality_score": ok["score"],
-                   "units": [{"unit_key": k, "source_job_id": replaced[k]["job_id"] if k in replaced else holders[k],
-                              "wav_sha256": prov["wav_sha256"][k], "text_sha256": _text_sha(u["text"]),
-                              "start": o["start"], "end": o["end"], "replaced": k in replaced}
-                             for k, u, o in zip(keys, units, offs)],
-                   "lead_in_s": scenevoice.LEAD, "tail_s": scenevoice.TAIL, "rate": retime.SR,
-                   "room_tone": {k: room[k] for k in ("dbfs", "fade_ms", "smooth_ms")},
-                   "track_sha256": prov["track_sha256"], "wav_sha256": wav_sha,
-                   "method": "eav.cli scene-voice: cli._measured_track sliced at unit edges (scenevoice.slice_scene)"}
-            for name, doc in ((f"{sid}.scene-voice.json", man), (f"{sid}.timing.json", tim)):
-                (td / name).write_text(_scene_voice_json(doc), encoding="utf-8")
-            built[film_dir / "voice" / f"{sid}.wav"] = wav
-            built[_scene_voice_manifest_path(film_dir, sid)] = td / f"{sid}.scene-voice.json"
-            built[_timing_path(film_dir, sid)] = td / f"{sid}.timing.json"
+        built, prov, scs, _ = _build_scene_voices(rec, plan, args.film, ok, Path(td))
         changed = [p for p, src in built.items() if not p.is_file() or p.read_bytes() != src.read_bytes()]
         if changed:
             for p, src in built.items():
                 p.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(src, p)
-    if getattr(args, "rates", None):
-        print(f"Film estimate: not printed here yet; it comes with {PROG} film-estimate --root {rec.root} "
-              f"--film {args.film} --rates {args.rates}")
+    if getattr(args, "rates", None):   # the same line film-estimate prints, from the timing just built
+        print(_film_estimate_lines(rec, args.film, _json(args.rates), None, FILM_ESTIMATE_WAN_RES))
     line = (f"{len(scs)} scene voice(s) of {t} from {job['job_id']} (owner-approved Parler narration, takes "
             f"{digest[:12]}, score {ok['score']:.1f})")
     if not changed:
@@ -8851,6 +8875,164 @@ def cmd_scene_voice(args):
     print(f"Built {line}: film/{t}/voice/<scene>.wav, <scene>.scene-voice.json and the scene timing.")
     print(f"Next: {next_action(rec.root)}")
     return 0
+
+
+FILM_ESTIMATE_WAN_RES = "896x512"   # the planning resolution of an R1-forced Wan shot (spec C)
+STILLS_CANDIDATES_KEY = "stills_candidates"
+
+
+def stills_candidates(root, cfg=None) -> int:
+    """Candidates per shot of a scene stills job (Task 8b, owner 30 Nov 2026: "1 candidate per shot"): the title's
+    orchestrate.json stills_candidates (a whole number 1 to 3), else 1 for a title whose scene voices come from
+    scene-voice (a voice/<scene>.scene-voice.json exists), else STILLS_CANDIDATES_PER_SHOT (3: বিচারক and every
+    earlier title unchanged). ValueError naming the key for any other value."""
+    cfg = _title_config(root) if cfg is None else cfg
+    if STILLS_CANDIDATES_KEY in cfg:
+        n = cfg[STILLS_CANDIDATES_KEY]
+        if isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= STILLS_CANDIDATES_PER_SHOT:
+            raise ValueError(f"orchestrate.json {STILLS_CANDIDATES_KEY} must be a whole number from 1 to "
+                             f"{STILLS_CANDIDATES_PER_SHOT}, not {n!r}")
+        return n
+    if any(Path(root).glob("film/film-*/voice/*.scene-voice.json")):
+        return 1
+    return STILLS_CANDIDATES_PER_SHOT
+
+
+def stills_candidates_set(root, cfg=None) -> bool:
+    """Whether the candidates per shot come from the title (its key, or the Parler default), not the default 3."""
+    cfg = _title_config(root) if cfg is None else cfg
+    return STILLS_CANDIDATES_KEY in cfg or any(Path(root).glob("film/film-*/voice/*.scene-voice.json"))
+
+
+def _film_estimate(rec, film_no: int, rates: dict, candidates=None, wan_res=FILM_ESTIMATE_WAN_RES, docs=None):
+    """The batched estimate of film film_no (filmestimate.estimate) over the R1-minimum plan of every scene
+    (scenevoice.r1_min over scenevoice.cut_candidates of its timing: the timing files, or `docs` {scene: timing
+    document}), plus {film, scenes, infeasible: scenes with no plan meeting R1-R3 and R12}. None when a scene has no
+    timing yet. ValueError when rates.json lacks a measured rate."""
+    cfg = _title_config(rec.root)
+    candidates = stills_candidates(rec.root, cfg) if candidates is None else candidates
+    limit, _ = shotplan.wan_limit(cfg, rates)
+    film_dir = rec.root / "film" / _film_target(film_no)
+    plans, infeasible = {}, []
+    scs = _plan(rec)["plan"]["films"][film_no - 1]["scenes"]
+    for sc in scs:
+        sid = sc["scene_id"]
+        doc = (docs or {}).get(sid)
+        if doc is None:
+            tf = _timing_path(film_dir, sid)
+            if not tf.is_file():
+                return None
+            doc = _json(tf)
+        length = float(doc.get("length_s") or doc["timing"][-1]["end"])
+        got = scenevoice.r1_min(scenevoice.cut_candidates(doc), length, limit)
+        if got is None:
+            infeasible.append(sid)
+        else:
+            plans[sid] = got
+    est = filmestimate.estimate(plans, rates, candidates, wan_res)
+    est.update(film=film_no, scenes=len(scs), infeasible=infeasible, wan_limit=limit)
+    return est
+
+
+def _modal_left(rec, rates, ledger) -> tuple:
+    """(the title's Modal cap, spent, left) in US$."""
+    slug = rec.data["title_slug"]
+    cap = budget.modal_caps(rates, slug, budget.known_title_slugs(ledger.path.parent))["title"]
+    spent = ledger.modal_title_usd(slug, rec.data["source"].get("edition_id"))
+    return cap, spent, cap - spent
+
+
+def _film_estimate_text(rec, est, rates, ledger) -> str:
+    cap, spent, left = _modal_left(rec, rates, ledger)
+    sp = filmestimate.split(est, max(left, 0.0))
+    month = _month()
+    t_cap = budget.title_cap(ledger.path, rec.data["title_slug"], ledger.caps)
+    t_used = _title_spent(ledger, rec)
+    m_used = ledger.spent(None, month, colab_only=True)
+    over = [w for w, room in (("the title's", t_cap - t_used), ("the month's", budget.MONTH_CAP - m_used))
+            if sp["colab_cu"] > room + 1e-9]
+    head = (f"{_film_target(est['film'])} estimate (R1-minimum plan, {est['candidates']} candidate(s) per shot, Wan "
+            f"{est['wan_res']}): {est['shots']} shots, {est['wan_shots']} Wan shot(s) / {est['wan_clips']} clip(s); "
+            f"US${est['usd']:.2f} all on Modal or {est['cu']:.1f} CU all on Colab ({est['stills_jobs']} stills "
+            f"job(s), {est['clips_jobs']} film_clips session(s))")
+    if est["infeasible"]:
+        head += (f"; no plan meets R1-R3 and R12 (at most {est['wan_limit']} Wan shot(s) per scene) in "
+                 + ", ".join(est["infeasible"]) + ": those scenes are not counted and the owner decides")
+    route = (f"Modal: US${spent:.2f} spent of the title's US${cap:.2f} cap, US${max(left, 0.0):.2f} left: "
+             f"US${sp['modal_usd']:.2f} on Modal ({sp['modal_jobs']} job(s)); the rest on Colab: "
+             f"{sp['colab_cu']:.1f} CU ({sp['colab_jobs']} job(s)) against the title's {t_cap:g} CU "
+             f"({t_used:.1f} used) and the month's {budget.MONTH_CAP:g} CU ({m_used:.1f} used, {month})"
+             + (f"; over {' and '.join(over)} CU cap: the owner decides" if over else ""))
+    return head + ".\n" + route + "."
+
+
+def _estimate_ledger(rec):
+    return _ledger(rec, argparse.Namespace(ledger=None))
+
+
+def _film_estimate_lines(rec, film_no, rates, candidates, wan_res, docs=None) -> str:
+    try:
+        est = _film_estimate(rec, film_no, rates, candidates, wan_res, docs)
+    except ValueError as e:
+        return f"Film estimate: not available ({e})"
+    if est is None:
+        return f"Film estimate: not available (a scene of {_film_target(film_no)} has no timing yet)"
+    try:
+        return _film_estimate_text(rec, est, rates, _estimate_ledger(rec))
+    except ValueError as e:
+        return f"Film estimate: not available ({e})"
+
+
+def cmd_film_estimate(args):
+    """eav film-estimate --film N --rates <rates.json> [--candidates 1|2|3] [--wan-res 896x512|1280x704]: the
+    batched figure of the film's R1-minimum plan against the title's remaining Modal cap, the rest in Colab CU
+    against the title and month CU caps. Read-only, except --record --by <owner> --quote "<owner's words>", which
+    records the owner's decision (film_estimate/owner_decided) on that exact figure."""
+    rec = _record(args.root)
+    films = _plan(rec)["plan"]["films"]
+    if not 1 <= args.film <= len(films):
+        raise Stop(f"film {args.film} is not in the plan ({len(films)} films)", f"{PROG} status --root {rec.root}")
+    if args.record and not ((args.by or "").strip() and (args.quote or "").strip()):
+        raise Stop("--record is the owner's decision on the figure: it needs --by <owner> and --quote \"<words>\"",
+                   "Add --by and --quote (the owner's own words); orchestrate never records it")
+    if not args.record and (args.by or args.quote):
+        raise Stop("--by and --quote go with --record", "Add --record, or drop them")
+    rates = _json(args.rates)
+    docs = None
+    film_dir = rec.root / "film" / _film_target(args.film)
+    scs = films[args.film - 1]["scenes"]
+    if not all(_timing_path(film_dir, sc["scene_id"]).is_file() for sc in scs):
+        pv = _parler_voice(rec, rec.root, _film_target(args.film))
+        if pv is None:
+            raise Stop(f"a scene of {_film_target(args.film)} has no timing and the film has no owner-approved Parler "
+                       "narration to time it from", next_action(rec.root))
+        ok = _approved_take_set(rec, pv["job_id"], args.film)
+        with tempfile.TemporaryDirectory() as td:   # the scene-voice build in memory: nothing is written
+            _, _, _, docs = _build_scene_voices(rec, _plan(rec), args.film, ok, Path(td))
+    try:
+        est = _film_estimate(rec, args.film, rates, args.candidates, args.wan_res, docs)
+    except ValueError as e:
+        raise Stop(f"film-estimate: {e}", "Pass the measured rates.json") from None
+    try:
+        print(_film_estimate_text(rec, est, rates, _estimate_ledger(rec)))
+    except ValueError as e:
+        raise Stop(f"film-estimate: {e}", "Fix rates.json (the Modal caps)") from None
+    if args.record:
+        rec.event("film_estimate", "owner_decided", {
+            "film": args.film, "usd": est["usd"], "cu": est["cu"], "candidates": est["candidates"],
+            "wan_res": est["wan_res"], "estimate_sha256": filmestimate.sha256(est), "by": args.by.strip(),
+            "quote": args.quote.strip()})
+        print(f"Recorded the owner's decision on US${est['usd']:.2f} / {est['cu']:.1f} CU for "
+              f"{_film_target(args.film)} (by {args.by.strip()}).")
+    return 0
+
+
+def film_estimate_decided(rec, film_no: int, est: dict) -> bool:
+    """An owner event film_estimate/owner_decided covers this figure: the same film and candidates, and a figure at
+    least this estimate's US$ (a later, cheaper plan needs no new decision)."""
+    return any(e["stage"] == "film_estimate" and e["result"] == "owner_decided"
+               and e["detail"].get("film") == film_no and e["detail"].get("candidates") == est["candidates"]
+               and float(e["detail"].get("usd", -1)) + 0.005 >= est["usd"] for e in rec.data["events"])
 
 
 # ---------------------------------------------------------------- adoption (G1)
@@ -9532,7 +9714,7 @@ COMMANDS = {"init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_sour
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
             "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
             "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing,
-            "scene-voice": cmd_scene_voice,
+            "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate,
             "exchange-stage": cmd_exchange_stage, "exchange-collect": cmd_exchange_collect,
             "modal-reconcile": cmd_modal_reconcile,
             "retouch": cmd_retouch, "retouch-undo": cmd_retouch_undo,
@@ -9581,6 +9763,9 @@ def _parser():
     s.add_argument("--list-units", action="store_true",
                    help="narration: print the unit keys and texts this job would use; build nothing")
     s.add_argument("--job-id")
+    s.add_argument("--candidates", type=int, choices=(1, 2, 3),
+                   help="stills: candidates per shot for every item (the title's stills_candidates; orchestrate "
+                        "passes it)")
     s.add_argument("--redo-units", metavar="JOB_ID:UNIT_KEY[,UNIT_KEY...]",
                    help="narration only: redo just those units of an imported film narration job "
                         "(a chunk id for a chunked job) as <job_id>-u<k>, with its own settings; on "
@@ -9808,6 +9993,16 @@ def _parser():
     s.add_argument("job", help="the film's current narration job (redo takes are applied through it)")
     s.add_argument("--film", type=int, required=True)
     s.add_argument("--rates", help="the measured rates.json: also print the film estimate (film-estimate)")
+    s = add("film-estimate", help="the film's batched GPU figure (R1-minimum plan) against the title's Modal cap, "
+                                  "the rest in Colab CU; read-only unless the owner's --record")
+    s.add_argument("--film", type=int, required=True)
+    s.add_argument("--rates", required=True)
+    s.add_argument("--candidates", type=int, choices=(1, 2, 3),
+                   help="candidates per shot for comparison (default: the title's, stills_candidates)")
+    s.add_argument("--wan-res", choices=shotplan.WAN_RES, default=FILM_ESTIMATE_WAN_RES)
+    s.add_argument("--record", action="store_true", help="the owner's decision on this figure (needs --by, --quote)")
+    s.add_argument("--by")
+    s.add_argument("--quote")
     s = add("cue", help="per-scene music cue and film mix from ACE-Step stems (peak silence, smooth ducking)")
     s.add_argument("--film", type=int, default=1)
     s.add_argument("--scene")

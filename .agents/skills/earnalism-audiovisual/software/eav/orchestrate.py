@@ -134,6 +134,8 @@ def load_config(root, path=None) -> dict:
             cfg[key] = str((p.parent / cfg[key]).resolve())
     if "parallel" in cfg:
         check_parallel(cfg["parallel"])
+    if cli.STILLS_CANDIDATES_KEY in cfg:   # Task 8b: 1 to 3 candidates per shot; anything else is refused
+        cli.stills_candidates(root, cfg)
     cfg["_sha256"], cfg["_path"] = hashlib.sha256(raw).hexdigest(), str(p)
     return cfg
 
@@ -506,6 +508,8 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held) -> li
         if not config.get("rates"):
             return [Step(sid, state, OPERATOR, "orchestrate.json names no rates.json", None, jid)]
         argv = ["job", kind, *r, "--film", str(i), "--rates", config["rates"], "--spec", str(spec), "--job-id", jid]
+        if kind == "stills" and cli.stills_candidates_set(root, config):   # owner, 30 Nov: "1 candidate per shot"
+            argv += ["--candidates", str(cli.stills_candidates(root, config))]
         if json.dumps(argv) in held:
             return [Step(sid, "cap", OWNER, f"{jid}: a cap stopped its build this month (job exited 3); the owner "
                          "decides; nothing is lowered, split or retried past a cap", None, jid)]
@@ -537,6 +541,32 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held) -> li
     return [Step(sid, state, WAITS.get(state, OPERATOR), text, None, None, paths=paths)]
 
 
+def _film_estimate_hold(rec, root, config, i, steps, ledger, rates) -> list:
+    """Spec C: a film whose batched estimate (cli._film_estimate) passes the title's remaining Modal cap builds no
+    stills, film_clips or music job until the owner records a decision on that figure (film-estimate --record --by,
+    which orchestrate never passes): its BUILD steps become one owner `cap` step with the exact figure. A film whose
+    estimate cannot be made yet (a scene without timing, or rates.json without a measured rate) is not held."""
+    builds = [s for s in steps if s.state in BUILD and s.argv]
+    if not builds or not rates or ledger is None:
+        return steps
+    try:
+        est = cli._film_estimate(rec, i, rates)
+        if est is None:
+            return steps
+        cap, spent, left = cli._modal_left(rec, rates, ledger)
+        if est["usd"] <= left + 1e-9 or cli.film_estimate_decided(rec, i, est):
+            return steps
+        text = cli._film_estimate_text(rec, est, rates, ledger)
+    except (ValueError, OSError, KeyError, cli.Stop):
+        return steps
+    hold = Step(None, "cap", OWNER,
+                f"{cli._film_target(i)}: the film estimate US${est['usd']:.2f} passes the title's remaining Modal cap "
+                f"(US${max(left, 0.0):.2f} of US${cap:.2f}); no stills, film_clips or music job is built until the owner "
+                f"decides: {cli.PROG} film-estimate --root {root} --film {i} --rates <rates.json> --record --by "
+                f"<owner> --quote \"<the owner's words>\". {text}", None, None)
+    return [s for s in steps if s not in builds] + [hold]
+
+
 def scan(root, config, now=None) -> list:
     """Every scene's Step (and the title's, once every scene is accepted). Pure: reads the record, the ledger, the
     files and the journal; writes nothing and runs nothing."""
@@ -549,8 +579,10 @@ def scan(root, config, now=None) -> list:
     steps = []
     for i, f in enumerate(films, 1):
         t = cli._film_target(i)
+        film_steps = []
         for sc in f["scenes"]:
-            steps += _scene_steps(rec, root, config, i, t, sc["scene_id"], ledger, rates, month, held)
+            film_steps += _scene_steps(rec, root, config, i, t, sc["scene_id"], ledger, rates, month, held)
+        steps += _film_estimate_hold(rec, root, config, i, film_steps, ledger, rates)
     if steps and all(s.state == "accepted" for s in steps):
         if cli._artifacts(rec, "evidence_draft"):
             steps.append(Step(None, "rights_clearance", OWNER,
