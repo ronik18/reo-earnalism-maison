@@ -1,0 +1,120 @@
+{
+  "title": "ঠাকুর্দ্দা (Rabindranath Tagore), Maison revision bde56df5-4291-4a5d-820b-1816ff01d7f2",
+  "period": "bengal-1880s",
+  "period_note": "The story was published in 1892 and is set in the Calcutta of its own day. The period lexicon has only the bengal-1880s entry; its terms (oil-lamp era, no wires or posts, flat roofs) hold for early-1890s Calcutta too.",
+  "period_and_place": "Bengal, early 1890s. Present: a North Calcutta neighbourhood (para) of two- and three-storey lime-plastered houses with flat roofs and parapets, arched doorways, louvred wooden shutters in faded ochre and brown, iron-barred windows, narrow brick lanes, clay oil lamps and kerosene lamps on wall brackets, horse-drawn carriages. Kailas babu's house is a small rented lodging (basabari): two whitewashed rooms with a red-oxide floor, a low wooden chouki divan, a wooden clothes rack (alna), a clothes line on a sunny flat roof, an old brass-bound wooden chest, everything spotless and neatly folded. The narrator's family house next door is large and plain, with a heavy iron safe. Memory: Nayanjor, the ancestral zamindari estate in rural Bengal, a great columned mansion with a courtyard, nahabat gate and a lotus tank, first in its lamp-lit glory, later shuttered and crumbling with banyan roots on its walls.",
+  "palette_and_light": "faded ivory white, old gold, muted indigo, terracotta red, soft banana-leaf green; one light family: warm low sunlight and oil-lamp amber, softened like an old photograph's warmth",
+  "light_by_time": "morning shots: pale warm early-morning sunlight through barred windows; midday shots (the governor's visit): bright flat white midday light with sharp short shadows in the shut, sleeping lane; evening and night shots: warm oil-lamp light against deep blue dusk; Nayanjor memory shots: glowing gold lamplight of countless clay lamps, then grey-green daylight on the ruined mansion",
+  "lens_and_look": "Earnalism house style (references/visual-style.md): 2D animated feature-film illustration, appended by the job builder; this bible adds no second style",
+  "clean_frame": "a clean picture surface with plain unlettered walls and clean corners, five natural fingers per hand, period objects of the oil-lamp era: clay oil lamps, kerosene lamps on wall brackets, brass hookahs, brass and silver ware, horse carriages, palanquins, brick lanes, flat roofs with parapets, bare wrists or period bangles",
+  "prompt_order": "the character appearance lines first, word for word from this bible, then what the text shows at that beat, then the place and the shot's own light, then the palette; the house style is appended by the job builder; every prompt describes what is present, positively",
+  "characters": {
+    "kailas": {
+      "speaker": "কৈলাস বাবু",
+      "description": "Kailaschandra Roy Chowdhury (Thakurda), the impoverished last babu of Nayanjor, about 70, gentle and courteous, scrupulously neat",
+      "appearance": "Kailas babu, a gentle 70-year-old Bengali gentleman, thin and upright, kind smiling lined face, smooth clean-shaven chin, short neat white hair and a white moustache, a spotless pleated white dhoti, a crisp white cotton mirzai jacket and a neatly folded white chadar over one shoulder",
+      "appearance_formal": "Kailas babu, a gentle 70-year-old Bengali gentleman, thin and upright, kind smiling lined face, smooth clean-shaven chin, short neat white hair and a white moustache, an old-fashioned white silk jamajora coat to the knee, a white folded pagri turban, a fine old cashmere shawl",
+      "formal_when": "only on the day of the fake Lieutenant-Governor's visit (scenes f01s020-f01s022) and in the f01s007 inventory of saved finery",
+      "anchor": "anchor-kailas-1 (everyday), anchor-kailas-2 (formal jamajora and pagri)",
+      "anchor_file": null,
+      "seed_family": "1100 series"
+    },
+    "kusum": {
+      "speaker": "কুসুম",
+      "description": "Kusummani, Kailas babu's granddaughter, unmarried, who mothers her grandfather; drawn as a grown young woman (film-recipe.md section 2: daughters are drawn as grown young women unless the text requires a child); the text calls her a বালিকা, so she is shown in dignified medium shots and close-ups only",
+      "appearance": "Kusum, a slender 18-year-old Bengali young woman, a plain gentle oval face, large dark expressive eyes, long black hair in a single plait, a small black bindi, thin glass bangles, a plain faded blue cotton sari with a narrow white border, the end drawn over one shoulder",
+      "anchor": "anchor-kusum-1 (calm), anchor-kusum-2 (tearful, standing)",
+      "anchor_file": null,
+      "seed_family": "2100 series"
+    },
+    "narrator": {
+      "description": "the narrator, the rich self-made man's only son next door, an M.A., handsome and proud; in f01s027-f01s028 humbled",
+      "appearance": "the narrator, a handsome 25-year-old Bengali man, a fair oval face, clean-shaven with a thin black moustache, black hair neatly side-parted, a fine white dhoti, a long cream silk panjabi shirt, a cream shawl over one shoulder, polished black pumps",
+      "anchor": "anchor-narrator-1",
+      "anchor_file": null,
+      "seed_family": "3100 series"
+    },
+    "ganesh": {
+      "description": "Ganesh, Kailas babu's old servant, loyal and as proud of Nayanjor as his master",
+      "appearance": "Ganesh, a wiry 65-year-old Bengali servant, a dark weathered face, close-cropped grey hair, a grey stubble, a knee-length coarse white dhoti, a plain white cotton vest, a checked gamchha cloth over one shoulder",
+      "appearance_formal": "Ganesh, a wiry 65-year-old Bengali servant, a dark weathered face, close-cropped grey hair, a grey stubble, a clean white dhoti, a white cotton shirt and a white chadar",
+      "formal_when": "on the day of the visit (f01s020-f01s022), dressed by his master in his own dhoti, chadar and shirt",
+      "anchor": "anchor-ganesh-1",
+      "anchor_file": null,
+      "seed_family": "4100 series"
+    },
+    "deputy": {
+      "speaker": "ডেপুটি বাবু",
+      "description": "the pensioned deputy magistrate of the neighbourhood, who flatters the old man",
+      "appearance": "the deputy babu, a portly 62-year-old Bengali gentleman, a round jowly face, smooth clean-shaven chin, grey bushy side-whiskers, bald crown, small round steel-rimmed spectacles, a black alpaca chapkan coat buttoned over a white dhoti, a walking cane",
+      "anchor": "anchor-deputy-1",
+      "anchor_file": null,
+      "seed_family": "5100 series"
+    },
+    "friend": {
+      "description": "the narrator's friend, a Bengali dressed up as the Lieutenant-Governor; he keeps his tall hat on for fear of being caught",
+      "appearance": "the disguised friend, a tall 26-year-old Bengali man, a long solemn face, a full black beard and moustache, a black silk top hat kept on, a black Victorian frock coat with a high white collar and a grey cravat, grey trousers, white gloves",
+      "anchor": "anchor-friend-1",
+      "anchor_file": null,
+      "seed_family": "6100 series"
+    },
+    "chaprasi": {
+      "speaker": "চাপ্‌রাসি",
+      "description": "two liveried peons in the fake governor's retinue",
+      "appearance": "two liveried Bengali peons, lean men of about 35 with black moustaches, red turbans, long white tunics with a red sash and a plain polished brass badge plate on a red shoulder belt",
+      "anchor": "none: the peons are a pair seen at a distance; if a shot frames a peon's face, the shot plan names \"chaprasi\" in bible_refs and an anchor is added first",
+      "anchor_file": null,
+      "seed_family": "7100 series"
+    },
+    "neighbours": {
+      "speaker": "পাড়ার লোকেরা",
+      "description": "the men of the neighbourhood who humour the old man",
+      "appearance": "three Bengali neighbourhood men of 30 to 60, moustached, in white dhotis, white cotton shirts and chadars, one with a paper-wrapped packet of tobacco",
+      "anchor": "none: a group, drawn without bible_refs to any one face",
+      "anchor_file": null,
+      "seed_family": "8100 series"
+    },
+    "father": {
+      "description": "the narrator's late father, a self-made man who wore his dhoti above the knee and kept accounts to the last cowrie (memory, f01s003-f01s004 only)",
+      "appearance": "the narrator's father, a lean 55-year-old Bengali man of business, a sharp shrewd clean-shaven face, grey hair cropped short, a short coarse white dhoti worn above the knee, a plain white vest, a ledger and a reed pen",
+      "anchor": "anchor-father-1 is deferred: memory shots only; the shot plan of f01s003-f01s004 adds him to bible_refs only after his anchor exists",
+      "anchor_file": null,
+      "seed_family": "9100 series"
+    },
+    "nayanjor_babus": {
+      "description": "the Nayanjor babus of old (imagined memory, f01s001-f01s002), Kailas babu's extravagant ancestors",
+      "appearance": "the Nayanjor babus of old, plump Bengali zamindars with curled moustaches, borderless sheer white Dhaka muslin dhotis and chadars, heavy gold rings, gold-embroidered velvet slippers",
+      "anchor": "none: a group in memory shots, drawn without bible_refs to any one face",
+      "anchor_file": null,
+      "seed_family": "9500 series"
+    }
+  },
+  "anchor_stills": [
+    "anchor-kailas-1 (Kailas babu, everyday)",
+    "anchor-kailas-2 (Kailas babu, formal jamajora and pagri)",
+    "anchor-kusum-1 (Kusum, calm)",
+    "anchor-kusum-2 (Kusum, tearful, standing)",
+    "anchor-narrator-1 (the narrator)",
+    "anchor-ganesh-1 (Ganesh)",
+    "anchor-deputy-1 (the deputy babu)",
+    "anchor-friend-1 (the disguised friend)"
+  ],
+  "anchors_pending": "Every anchor_file is null until the anchor stills job is imported and the owner picks (Phase 2); the identity gate then reports not_run, never a pass, for every character a shot names in bible_refs.",
+  "places": {
+    "kailas_room": "Kailas babu's small rented front room: whitewashed walls, red-oxide floor, a low wooden chouki divan with a white sheet, a wooden clothes rack with folded white clothes, a brass hookah on a stand, an iron-barred window, everything spotless",
+    "kailas_roof": "the flat lime-plastered roof of Kailas babu's lodging with a parapet, a cotton clothes line with a quilt, a pillow cover and a small striped satranchi rug airing in the sun",
+    "inner_room": "a small inner room of the lodging: a wooden takhtaposh plank bed with a thin mat, a shuttered window, a small brass lamp, a plain wall",
+    "lane": "a narrow North Calcutta brick lane at midday, shuttered houses with flat roofs and parapets, empty and asleep, a pair-horse carriage at Kailas babu's arched doorway",
+    "narrator_house": "the narrator's large plain house: a high-ceilinged room with a heavy black iron safe, ledgers, a teak desk",
+    "nayanjor_glory": "Nayanjor mansion in its glory: a great columned courtyard lit by countless clay lamps in rows, silver zari threads raining down from the upper balconies like sunlight",
+    "nayanjor_ruin": "Nayanjor mansion fallen: shuttered columns, peeling plaster, banyan roots on the walls, an empty courtyard in grey-green daylight"
+  },
+  "treasures": "a cut-glass and silver golappash rose-water sprinkler, a small silver attardan perfume box, a gold rekabi plate, a silver albola hookah, a fine old cashmere shawl, the white silk jamajora coat and pagri, a necklace of old gold mohur coins (asrafi mala); always the same objects, kept in an old brass-bound wooden chest",
+  "review_list": "checked on imported stills, never written into a prompt: text, letters, numbers, logos, watermarks, extra fingers, wires or poles, modern objects, spectacles on Kailas babu, a beard on Kailas babu or the narrator, a widow's white on Kusum",
+  "palette_by_layer": {
+    "present": "ivory, old gold, terracotta and muted indigo",
+    "memory": "warmer gold and amber for Nayanjor's glory; grey-green for its ruin"
+  },
+  "music": "specs/music-film-01.json (ACE-Step, instrumental)",
+  "peaks": "specs/peaks.json"
+}

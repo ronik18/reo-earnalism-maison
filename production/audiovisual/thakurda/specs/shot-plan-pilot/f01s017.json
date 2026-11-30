@@ -1,0 +1,231 @@
+{
+  "scene_id": "f01s017",
+  "spine": "Stung by the old man's refusal to offer Kusum, the narrator nurses his anger behind good manners until a mischievous plan strikes him.",
+  "seconds": 32.521,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 3.25,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator's face hardening with anger as he hears the old man's words",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "শুনিয়া আমার বড় রাগ হইল।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 3.25,
+      "end": 7.059,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator alone at his barred window at dusk, looking across at the lamp-lit window of Kailas babu's lodging",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "সে রাগ অনেক দিন পর্যন্ত আমার মনের মধ্যে ছিল—",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
+      "start": 7.059,
+      "end": 10.652,
+      "framing": "medium wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator sitting composed in a cane chair with a book, the dutiful good son, his jaw still tight",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "কেবল ভাল ছেলে বলিয়াই চুপচাপ করিয়াছিলাম।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 10.652,
+      "end": 13.486,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a fork of lightning over the flat roofs and parapets of North Calcutta under a monsoon sky",
+      "bible_refs": [],
+      "sound": {
+        "vo": "যেমন বজ্রের সঙ্গে বিদ্যুৎ থাকে,",
+        "sfx": [
+          "distant thunder"
+        ],
+        "music": "solo"
+      },
+      "layer": "imagined",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 5,
+      "start": 13.486,
+      "end": 18.327,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator's face half in lamplight, a sly sparkle of mischief rising in his eyes",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "তেমনি আমার চরিত্রে রাগের সঙ্গে সঙ্গে একটা কৌতুকপ্রিয়তা জড়িত ছিল।",
+        "sfx": [],
+        "music": "solo"
+      },
+      "layer": "present",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 6,
+      "start": 18.327,
+      "end": 22.476,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu at his arched doorway across the lane, small and gentle, greeting a neighbour with folded hands",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "বৃদ্ধকে শুদ্ধমাত্র নিপীড়ন করা আমার দ্বারা সম্ভব হইত না—",
+        "sfx": [],
+        "music": "solo"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 22.476,
+      "end": 26.887,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.07,
+        "pan_x": 0.0,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator's face breaking into a slow mischievous grin as the plan strikes him",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "কিন্তু একদিন হঠাৎ এমন একটা কৌতুকাবহ প্ল্যান্ মাথায় উদয় হইল,",
+        "sfx": [],
+        "music": null
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "plants": [
+        6
+      ]
+    },
+    {
+      "n": 8,
+      "start": 26.887,
+      "end": 32.521,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.02,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator at his teak desk by lamplight, dipping a pen, beginning to write out his plan",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "যে, সেটা কাজে খাটাইবার প্রলোভন সম্বরণ করিতে পারিলাম না।",
+        "sfx": [
+          "pen scratching"
+        ],
+        "music": "phrase"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 7,
+    "at": 24.6
+  },
+  "motifs": [
+    "the lit window of Kailas babu's lodging seen from the narrator's house (planted in f01s011's watching, changed: now he schemes)",
+    "the narrator's iron safe and teak desk from f01s003, now the desk where the plan is drawn up"
+  ],
+  "fidelity": "Checked against f01s016-f01s018: the narrator is alone with his thoughts (no one else speaks to him here); Kailas babu is seen only as the gentle old man next door, never humiliated yet; the lightning is the text's simile and is drawn as an imagined insert bracketed by the narrator's face; early-1890s Calcutta, oil-lamp light, nothing modern.",
+  "speech_end": 30.521,
+  "compute": {
+    "stills": 8,
+    "wan_shots": 0,
+    "wan_clips": 0,
+    "cu": 0
+  }
+}

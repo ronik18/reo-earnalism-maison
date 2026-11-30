@@ -1,0 +1,70 @@
+{
+ "purpose": "anchor stills for the identity gate (one candidate set per recurring character; the owner picks; anchor_file is then filled in world-bible.json with path, sha256 and face_box)",
+ "note": "no \"scene\": an anchor round is not shot-plan bound; the job builder appends the house style; positive-only wording; character lines word for word from specs/world-bible.json",
+ "items": [
+  {
+   "key": "anchor-kailas-1",
+   "prompt": "Kailas babu, a gentle 70-year-old Bengali gentleman, thin and upright, kind smiling lined face, smooth clean-shaven chin, short neat white hair and a white moustache, a spotless pleated white dhoti, a crisp white cotton mirzai jacket and a neatly folded white chadar over one shoulder, standing in his whitewashed front room beside a chouki divan, hands folded, a welcoming smile, three-quarter view, waist up. Calcutta, 1890s, pale warm morning sunlight through an iron-barred window. Palette of faded ivory, old gold, muted indigo and terracotta.",
+   "seed": 1101,
+   "width": 1344,
+   "height": 768,
+   "candidates": 3
+  },
+  {
+   "key": "anchor-kailas-2",
+   "prompt": "Kailas babu, a gentle 70-year-old Bengali gentleman, thin and upright, kind smiling lined face, smooth clean-shaven chin, short neat white hair and a white moustache, an old-fashioned white silk jamajora coat to the knee, a white folded pagri turban, a fine old cashmere shawl, standing upright and proud in his small whitewashed front room, front view, waist up, eyes bright. Calcutta, 1890s, bright flat midday light. Palette of faded ivory, old gold, muted indigo and terracotta.",
+   "seed": 1111,
+   "width": 1344,
+   "height": 768,
+   "candidates": 3
+  },
+  {
+   "key": "anchor-kusum-1",
+   "prompt": "Kusum, a slender 18-year-old Bengali young woman, a plain gentle oval face, large dark expressive eyes, long black hair in a single plait, a small black bindi, thin glass bangles, a plain faded blue cotton sari with a narrow white border, the end drawn over one shoulder, sitting on a wooden takhtaposh bed in an inner room, hands in her lap, a calm tender gaze, three-quarter view, medium close-up. Calcutta, 1890s, soft warm daylight from a shuttered window. Palette of faded ivory, old gold, muted indigo and terracotta.",
+   "seed": 2101,
+   "width": 1344,
+   "height": 768,
+   "candidates": 3
+  },
+  {
+   "key": "anchor-kusum-2",
+   "prompt": "Kusum, a slender 18-year-old Bengali young woman, a plain gentle oval face, large dark expressive eyes, long black hair in a single plait, a small black bindi, thin glass bangles, a plain faded blue cotton sari with a narrow white border, the end drawn over one shoulder, standing in a small inner room, front view, medium close-up, tears on her cheeks, eyes flashing with anger. Calcutta, 1890s, bright flat midday light. Palette of faded ivory, old gold, muted indigo and terracotta.",
+   "seed": 2111,
+   "width": 1344,
+   "height": 768,
+   "candidates": 3
+  },
+  {
+   "key": "anchor-narrator-1",
+   "prompt": "the narrator, a handsome 25-year-old Bengali man, a fair oval face, clean-shaven with a thin black moustache, black hair neatly side-parted, a fine white dhoti, a long cream silk panjabi shirt, a cream shawl over one shoulder, polished black pumps, standing in a high-ceilinged room beside a heavy black iron safe, a proud confident half-smile, three-quarter view, waist up. Calcutta, 1890s, warm afternoon sunlight. Palette of faded ivory, old gold, muted indigo and terracotta.",
+   "seed": 3101,
+   "width": 1344,
+   "height": 768,
+   "candidates": 3
+  },
+  {
+   "key": "anchor-ganesh-1",
+   "prompt": "Ganesh, a wiry 65-year-old Bengali servant, a dark weathered face, close-cropped grey hair, a grey stubble, a knee-length coarse white dhoti, a plain white cotton vest, a checked gamchha cloth over one shoulder, standing in a doorway of a whitewashed lodging, holding a brass hookah, a loyal patient face, three-quarter view, waist up. Calcutta, 1890s, pale warm morning sunlight. Palette of faded ivory, old gold, muted indigo and terracotta.",
+   "seed": 4101,
+   "width": 1344,
+   "height": 768,
+   "candidates": 3
+  },
+  {
+   "key": "anchor-deputy-1",
+   "prompt": "the deputy babu, a portly 62-year-old Bengali gentleman, a round jowly face, smooth clean-shaven chin, grey bushy side-whiskers, bald crown, small round steel-rimmed spectacles, a black alpaca chapkan coat buttoned over a white dhoti, a walking cane, standing in a brick lane before an arched doorway, leaning on his cane, a sly genial smile, three-quarter view, waist up. Calcutta, 1890s, warm late-afternoon sunlight. Palette of faded ivory, old gold, muted indigo and terracotta.",
+   "seed": 5101,
+   "width": 1344,
+   "height": 768,
+   "candidates": 3
+  },
+  {
+   "key": "anchor-friend-1",
+   "prompt": "the disguised friend, a tall 26-year-old Bengali man, a long solemn face, a full black beard and moustache, a black silk top hat kept on, a black Victorian frock coat with a high white collar and a grey cravat, grey trousers, white gloves, standing stiffly in a small whitewashed room, a grave solemn face under the top hat, front view, waist up. Calcutta, 1890s, bright flat midday light. Palette of faded ivory, old gold, muted indigo and terracotta.",
+   "seed": 6101,
+   "width": 1344,
+   "height": 768,
+   "candidates": 3
+  }
+ ]
+}
