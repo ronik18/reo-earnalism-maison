@@ -136,6 +136,9 @@ def _workflow_layout(case):
     (case.d / ".git").mkdir(exist_ok=True)
     titles.mkdir(parents=True)
     (titles / "rates.json").write_text(json.dumps(PROD_RATES), encoding="utf-8")
+    for slug in PROD_RATES.get("modal_title_cap_usd_overrides", {}):   # the override keys are checked against
+        (titles / slug).mkdir()                                          # the title folders beside the ledger
+        (titles / slug / "record.json").write_text("{}", encoding="utf-8")
 
 
 class _KindFlow:
