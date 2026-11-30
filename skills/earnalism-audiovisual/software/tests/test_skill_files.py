@@ -79,6 +79,10 @@ class SkillFileTests(unittest.TestCase):
         self.assertLessEqual(len(fm["description"]), 1024)
         self.assertLess(len(self.text.splitlines()), 260)
 
+    def test_scene_voice_is_documented(self):
+        for word in ("scene-voice", "film-estimate", "stills_candidates"):
+            self.assertIn(word, self.text)
+
     def test_skill_mentions_every_stage_skill(self):
         for name in STAGE_SKILLS:
             self.assertIn(f"`{name}`", self.text, name)
