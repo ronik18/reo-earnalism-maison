@@ -193,7 +193,9 @@ For a title with an owner-approved Parler narration, the film's voice is cut fro
 - It refuses unless the job is the film's current narration, expressive, scored fresh and at least 80, and the owner's
   record (`docs/OWNER_TASKS.md`) names the job id (the whole id) and the first 12 hex of the take-set digest, and,
   when `maison/narration-only-approval.json` exists, it names the job with the full digest. `status`, the cinematic
-  flow and orchestrate use the same check (an owner line alone, with no approval file, counts). A redo or retire changes
+  flow and orchestrate use the same check (an owner line alone, with no approval file, counts). Listen's truncation
+  gates apply too (exit 5): a line the score flags `truncation` or a suspect_truncated unit passes only when the owner
+  heard and accepted it (`--accept-qc k1,k2`, or recorded for these takes by `bundle-audio --narration-only`). A redo or retire changes
   the digest: every scene voice is then stale and `status` says to rebuild it. Unchanged takes rewrite nothing.
 - Inside a unit, a clause mark is a timing boundary only where it matches a measured pause; a breath of 0.15 s or more is
   a boundary recorded `"split": "position"` (plan review checks the vo column). `scene-timing` re-derives from the manifest.
