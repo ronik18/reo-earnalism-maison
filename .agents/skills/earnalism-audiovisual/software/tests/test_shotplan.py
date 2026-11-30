@@ -796,3 +796,62 @@ def test_an_approval_without_a_plan_hash_passes_unchanged(tmp_path):
     del sp["approved"]["plan_sha256"]
     f.write_text(json.dumps(sp), encoding="utf-8")
     assert "plan_sha256" not in shotplan.require_approved(film, "f01s014")["approved"]
+
+
+# ------------------------------------------------------------------ Task 7: R1 at Parler pace (owner decision C)
+def _tail_scene(last_len=6.8):
+    """Two beats; the second runs to speech_end, and the scene's R4 tail would make its stretch last_len s."""
+    timing = [{"start": 0.85, "end": 4.6, "text": "এক দুই তিন।"}, {"start": 5.0, "end": 9.5, "text": "চার পাঁচ ছয়।"}]
+    base = {"subject": "s", "framing": "wide", "motion": "glide", "layer": "present", "transition_in": "cut",
+            "bible_refs": [], "sound": {"sfx": [], "music": None},
+            "camera": {"move": "push", "zoom": 0.05, "pan_x": 0, "ease": "both"}}
+    shots = [dict(base, beats=[0, 0]), dict(base, beats=[1, 1], plants=[1]), dict(base, beats="tail")]
+    length = 4.8 + last_len   # the cut between beats is at 4.8 s
+    scene = {"scene_id": "f01s001", "text": "এক দুই তিন। চার পাঁচ ছয়।", "shots": shots, "length_s": length,
+             "peak": {"shot": 2, "at": 0.75 * length}, "fidelity": "f", "motifs": ["m"]}
+    return scene, timing, length
+
+
+def test_tail_shot_layout():
+    scene, timing, length = _tail_scene()
+    sp = shotplan.plan(scene, timing, {"characters": {}})
+    s1, s2, tail = sp["shots"]
+    assert s2["end"] == pytest.approx(9.5 + shotplan.TAIL_CUT_S)
+    assert tail["start"] == pytest.approx(9.5 + shotplan.TAIL_CUT_S) and tail["end"] == pytest.approx(length)
+    assert tail["sound"]["vo"] == "" and s2["sound"]["vo"] == "চার পাঁচ ছয়।"
+    assert sp["speech_end"] == 9.5
+    assert not [m for c, m in shotplan.check(sp) if c == "R1"]
+    no_tail = dict(scene, shots=scene["shots"][:2])
+    assert [c for c, _ in shotplan.check(shotplan.plan(no_tail, timing, {"characters": {}}))].count("R1") == 1
+    assert shotplan.long_stretches(shotplan.plan(no_tail, timing, {"characters": {}})) == [(4.8, length)]
+    assert shotplan.long_stretches(sp) == []
+
+
+def test_tail_shot_must_be_last():
+    scene, timing, _ = _tail_scene()
+    shots = scene["shots"]
+    with pytest.raises(ValueError, match="tail"):
+        shotplan.plan(dict(scene, shots=[shots[0], shots[2], shots[1]]), timing, {"characters": {}})
+    with pytest.raises(ValueError, match="tail"):   # a tail needs the scene's length past its words
+        shotplan.plan({k: v for k, v in scene.items() if k != "length_s"}, timing, {"characters": {}})
+
+
+def test_r1_wording_unchanged():
+    assert shotplan.GAP_S == 6.0 and shotplan.WAN_LIMIT_DEFAULT == 1
+    assert (shotplan.PEAK_LO, shotplan.PEAK_HI, shotplan.PEAK_MIN_S) == (0.70, 0.85, 4.0)
+    assert shotplan.TAIL_CUT_S == 0.3
+
+
+def test_plan_shots_prints_forced_stretch(tmp_path):
+    root, run = _title(tmp_path, wan_limit=None)
+    f = root / "film" / "film-01" / "shots" / "f01s014.input.json"
+    d = json.loads(f.read_text(encoding="utf-8"))
+    timing = [dict(t) for t in d["timing"]]
+    timing[2]["end"] = round(timing[2]["start"] + 7.0, 3)   # a 7.0 s beat with no pause inside
+    base = {k: v for k, v in d["shots"][0].items() if k != "beats"}
+    d["shots"] = [dict(base, beats=[i, i]) for i in range(len(timing))]
+    d["timing"] = timing
+    f.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    code, out = run("plan-shots", "--root", root, "--film", 1, "--scene", "f01s014")
+    assert code == 1, out
+    assert "no legal cut" in out and "the scene's Wan shot (2 actions)" in out, out

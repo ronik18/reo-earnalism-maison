@@ -12,6 +12,7 @@ measured pause; an unmatched boundary merges its clauses. Every other measured p
 shotplan.BREATH_MIN_S is a breath: its audio edges are measured and its text split is the word boundary nearest its
 position by the local characters per second ("split": "position", for plan review of the vo column).
 """
+import math
 import re
 
 import numpy as np
@@ -196,3 +197,69 @@ def unit_rows(text: str, start: float, end: float, pauses: list) -> tuple:
     if shotplan._words("".join(r["text"] for r in rows)) != shotplan._words(text):
         raise ValueError("unit timing rows do not spell the unit text")
     return rows, breaths
+
+
+def cut_candidates(timing: dict) -> list:
+    """The legal cut times of a scene timing document (TIMING_SCHEMA): 0, the midpoint of the pause after every beat
+    (shotplan.beats: unit edges, matched clause pauses and breaths), speech_end + shotplan.TAIL_CUT_S (the tail cut,
+    inside the R4 tail with no words) and length_s. No cut is ever placed mid-word or without a measured pause."""
+    rows = timing["timing"]
+    bt = shotplan.beats(" ".join(r["text"] for r in rows), rows)
+    speech_end = float(timing.get("speech_end", bt[-1]["end"]))
+    length = float(timing.get("length_s", speech_end))
+    out = {0.0, round(length, 3)}
+    out |= {round((a["end"] + b["start"]) / 2, 3) for a, b in zip(bt, bt[1:])}
+    if speech_end + shotplan.TAIL_CUT_S < length - 1e-9:
+        out.add(round(speech_end + shotplan.TAIL_CUT_S, 3))
+    return sorted(t for t in out if 0.0 <= t <= length + 1e-9)
+
+
+def _wan_clips(start: float, end: float) -> int:
+    """Chained Wan clips a shot start..end needs: its render length (span plus a cut frame) and one performed action
+    per GAP_S (R1)."""
+    frames = shotplan._f(end) - shotplan._f(start) + 1
+    return max(shotplan.clips_for(frames), math.ceil(round(end - start, 6) / shotplan.GAP_S))
+
+
+def r1_min(cands: list, length: float, wan_limit: int = shotplan.WAN_LIMIT_DEFAULT):
+    """The deterministic R1-minimum shot plan of a scene over its legal cut times `cands` (cut_candidates), or None
+    when none exists. Exhaustive DP over the cuts; it minimises Wan clips, then shots under PEAK_MIN_S (4 s), then
+    shots, subject to R1 (a glide holds at most GAP_S), R2 (at least ceil(length / 6) shots; a Wan shot at most
+    SHOT_HARD_S), R3 (a shot of at least 4 s, not the first, overlapping 70-85 % of the scene) and R12 (at most
+    wan_limit Wan shots). Returns {shots: [(start, end, motion, clips)], stills, wan_clips}."""
+    c = sorted({round(float(x), 3) for x in cands if 0.0 <= x <= length + 1e-9} | {0.0, round(float(length), 3)})
+    n, L = len(c), c[-1]
+    lo, hi = shotplan.PEAK_LO * L, shotplan.PEAK_HI * L
+    floor = math.ceil(round(L, 6) / shotplan.GAP_S)
+    best = [dict() for _ in range(n)]   # best[j][(k, w, p)] = (clips, short, parent state, motion, clips of shot)
+    best[0][(0, 0, 0)] = (0, 0, None, None, 0)
+    for j in range(n):
+        for (k, w, p), (cl, sh, _, _, _) in list(best[j].items()):
+            for j2 in range(j + 1, n):
+                d = c[j2] - c[j]
+                if d > shotplan.SHOT_HARD_S + 1e-9:
+                    break
+                if d <= shotplan.GAP_S + 1e-9:
+                    motion, extra, w2 = "glide", 0, w
+                elif w < wan_limit:
+                    motion, extra, w2 = "wan", _wan_clips(c[j], c[j2]), w + 1
+                else:
+                    continue
+                peak = k >= 1 and d >= shotplan.PEAK_MIN_S - 1e-9 and c[j] < hi + 1e-9 and c[j2] > lo - 1e-9
+                key = (k + 1, w2, 1 if (p or peak) else 0)
+                val = (cl + extra, sh + (1 if d < shotplan.PEAK_MIN_S - 1e-9 else 0))
+                old = best[j2].get(key)
+                if old is None or val < old[:2]:
+                    best[j2][key] = (*val, (j, k, w, p), motion, extra)
+    finals = [(v[0], v[1], key[0], key) for key, v in best[n - 1].items() if key[2] == 1 and key[0] >= floor]
+    if not finals:
+        return None
+    *_, key = min(finals)
+    shots, j = [], n - 1
+    while best[j][key][2] is not None:
+        _, _, parent, motion, extra = best[j][key]
+        pj, pk, pw, pp = parent
+        shots.append((c[pj], c[j], motion, extra))
+        j, key = pj, (pk, pw, pp)
+    shots.reverse()
+    return {"shots": shots, "stills": len(shots), "wan_clips": sum(s[3] for s in shots)}

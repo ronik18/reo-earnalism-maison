@@ -237,3 +237,49 @@ def test_sentence_end_needs_a_sentence_after_it():
     assert m == f"He woke at 7 a.m. then slept{mark}"
     m, _ = scenevoice._sentence_marked("No. 5 was red. “Why?” she asked.")
     assert m == f"No. 5 was red{mark} “Why?” she asked{mark}"
+
+
+# Task 7: cut candidates and the deterministic R1 minimum
+
+def test_cut_candidates():
+    doc = {"timing": [{"start": 0.85, "end": 3.0, "text": "এক দুই।"}, {"start": 3.4, "end": 6.0, "text": "তিন চার"},
+                      {"start": 6.2, "end": 8.0, "text": "পাঁচ।"}],
+           "speech_end": 8.0, "length_s": 10.0}
+    assert scenevoice.cut_candidates(doc) == [0.0, 3.2, 6.1, 8.3, 10.0]
+
+
+def _cands(*stretches):
+    """Candidates every 3 s, except the named (start, end) stretches, which have no cut inside."""
+    out, t = [0.0], 0.0
+    ends = dict(stretches)
+    while t < 40.0 - 1e-9:
+        t = ends.get(round(t, 3), round(t + 3.0, 3))
+        out.append(min(round(t, 3), 40.0))
+    return sorted(set(out))
+
+
+def test_r1_min_uses_wan_only_where_forced():
+    cands = _cands((12.0, 19.2))
+    got = scenevoice.r1_min(cands, cands[-1])
+    wan = [s for s in got["shots"] if s[2] == "wan"]
+    assert len(wan) == 1 and wan[0][:2] == (12.0, 19.2) and wan[0][3] == 2
+    assert got["wan_clips"] == 2
+    assert all(e - s <= 6.0 + 1e-9 for s, e, m, _ in got["shots"] if m != "wan")
+    assert got["shots"][0][0] == 0.0 and got["shots"][-1][1] == cands[-1]
+    assert all(a[1] == b[0] for a, b in zip(got["shots"], got["shots"][1:]))
+    length = cands[-1]
+    assert any(e - s >= 4.0 and s < 0.85 * length and e > 0.70 * length for s, e, _, _ in got["shots"][1:])
+    assert got["stills"] == len(got["shots"])
+    assert len(got["shots"]) >= -(-length // 6)
+
+
+def test_r1_min_glides_only_without_a_forced_stretch():
+    cands = _cands()
+    got = scenevoice.r1_min(cands, cands[-1])
+    assert got["wan_clips"] == 0 and all(m == "glide" for _, _, m, _ in got["shots"])
+
+
+def test_r1_min_none_when_two_forced_stretches():
+    cands = _cands((3.0, 10.2), (22.2, 29.4))
+    assert scenevoice.r1_min(cands, cands[-1]) is None
+    assert scenevoice.r1_min(cands, cands[-1], wan_limit=2)["wan_clips"] == 4

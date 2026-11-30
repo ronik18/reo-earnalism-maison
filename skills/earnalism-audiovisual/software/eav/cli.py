@@ -276,6 +276,7 @@ narration, stills, music, film_clips, retouch and edit (the last three on the GP
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -8392,6 +8393,29 @@ def _scene_usd(sp: dict, rates: dict) -> float:
                for job in (stills, film))
 
 
+def _print_forced_stretches(sp, timing, limit):
+    """R1 at Parler pace: for each shot that holds over 6 s without a Wan beat, the legal cut times inside it (the
+    measured pauses: scenevoice.cut_candidates), or, when there is none, that stretch as the only place for the scene's
+    Wan shot (one performed action per 6 s)."""
+    stretches = shotplan.long_stretches(sp)
+    if not stretches or not timing:
+        return
+    cands = scenevoice.cut_candidates({"timing": timing, "length_s": sp["seconds"],
+                                       "speech_end": sp.get("speech_end", sp["seconds"])})
+    forced = 0
+    for a, b in stretches:
+        inside = [t for t in cands if a + 1e-9 < t < b - 1e-9]
+        if inside:
+            print(f"R1 stretch {a:.2f}-{b:.2f} s: legal cuts at " + ", ".join(f"{t:.2f}" for t in inside) + " s")
+        else:
+            forced += 1
+            print(f"R1 stretch {a:.2f}-{b:.2f} s ({b - a:.1f} s): no legal cut (no measured pause inside); it is the "
+                  f"only place for the scene's Wan shot ({math.ceil(round(b - a, 6) / shotplan.GAP_S)} actions)")
+    if forced > limit:
+        print(f"R12: {forced} stretches have no legal cut but the Wan limit is {limit} per scene: no plan meets R1 "
+              "and R12; the owner decides")
+
+
 def cmd_plan_shots(args):
     rec = _record(args.root)
     if args.approve and not (args.by and args.reviewer):
@@ -8448,6 +8472,7 @@ def cmd_plan_shots(args):
     found = shotplan.check(sp, wan_limit=over["allowed"] if over else limit)
     for code, msg in found:
         print(f"{code}: {msg}")
+    _print_forced_stretches(sp, inp.get("timing") or [], limit)
     hard = [c for c, _ in found if not c.endswith("?")]
     try:
         usd = (f"estimated Modal cost per scene: US${_scene_usd(sp, rates):.2f} "
