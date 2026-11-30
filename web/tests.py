@@ -7,6 +7,7 @@ import json
 import uuid
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import parse_qs, urlsplit
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -17,6 +18,7 @@ from django.utils import timezone
 
 from .i18n import STRINGS, catalogue
 from .views import safe_return, trusted_territory
+from .test_play_story import PlayFixture
 
 
 class ReturnPathTests(SimpleTestCase):
@@ -503,8 +505,9 @@ class ExperienceTests(TestCase):
         self.assertEqual(video["Location"],f"/en/play/{self.edition}/?mode=film")
         guest=self.client.get(video["Location"])
         self.assertEqual(guest.status_code,302)
-        self.assertTrue(guest["Location"].startswith("/en/sign-in/?"))
-        self.assertNotIn(b'<iframe',guest.content)
+        sign_in=urlsplit(guest["Location"])
+        self.assertEqual(sign_in.path,"/en/sign-in/")
+        self.assertEqual(parse_qs(sign_in.query)["return_to"],[f"/en/play/{self.edition}/?mode=film"])
 
     def test_member_home_is_private_and_preview_cannot_bootstrap_protected_navigation(self):
         self.login()
@@ -732,22 +735,6 @@ class TitleFormatRowTests(TestCase):
         self.assertEqual(self._disclosure((True, True)), ["The illustrations and narration in this edition's audio and film are AI-generated."])
         self.assertEqual(self._disclosure((False, False)), [])
 
-    def test_player_and_film_disclosure_text_reaches_the_client_and_never_the_media(self):
-        import html as htmllib
-        self.login()
-        for url in (f"/en/listen/{self.edition}/", f"/en/watch/{self.edition}/"):
-            legacy = self.client.get(url)
-            self.assertEqual(legacy.status_code, 302)
-            self.assertTrue(legacy["Location"].startswith(f"/en/play/{self.edition}/?mode="))
-            # The seeded title has no ready media here (404 not_available); the UI catalogue still carries the text.
-            page = htmllib.unescape(self.client.get(legacy["Location"]).content.decode())
-            self.assertIn("The narration in this edition's audio is AI-generated.", page)
-            self.assertIn("The illustrations and narration in this edition's film are AI-generated.", page)
-        client_src = "".join(open(f).read() for f in ("client/player.tsx", "client/video.tsx"))
-        self.assertIn('t("ai_disclosure_audio")', client_src)
-        self.assertIn('t("ai_disclosure_film")', client_src)
-        self.assertNotRegex(client_src, r"ai_disclosure[^\n]*(speechSynthesis|SpeechSynthesisUtterance|canvas|<video[^>]*>[^\n]*ai_disclosure)")
-
     def test_read_is_first_action_in_dom_order(self):
         with mock.patch("web.views.media_formats_ready", return_value=(True, True)):
             html = self._title()
@@ -829,3 +816,28 @@ class ReaderCrlfBootstrapTests(SimpleTestCase):
         self.assertEqual(text[found['a'][0]:found['a'][0] + 2], '\r\n')
         # The same index space as the sentence offsets the server stores.
         self.assertEqual(split_sentences(text)[1][0], found['a'][0] + 2)
+
+
+class PlayDisclosureTests(PlayFixture, TestCase):
+    """The AI disclosure lines reach the Play story page of a title with ready audio and film, and never the media."""
+    with_film = True
+
+    def test_player_and_film_disclosure_text_reaches_the_client_and_never_the_media(self):
+        import html as htmllib
+        edition = self.revision.edition_id
+        for url, mode in ((f"/en/listen/{edition}/", "audio"), (f"/en/watch/{edition}/", "film")):
+            legacy = self.client.get(url)
+            self.assertEqual(legacy.status_code, 302)
+            self.assertEqual(legacy["Location"], f"/en/play/{edition}/?mode={mode}")
+            response = self.client.get(legacy["Location"])
+            self.assertEqual(response.status_code, 200)
+            boot = response.context["bootstrap"]
+            self.assertTrue(boot["modes"]["audio"]["ready"] and boot["modes"]["film"]["ready"])
+            self.assertEqual(boot["initial_mode"], mode)
+            page = htmllib.unescape(response.content.decode())
+            self.assertIn("The narration in this edition's audio is AI-generated.", page)
+            self.assertIn("The illustrations and narration in this edition's film are AI-generated.", page)
+        client_src = "".join(open(f).read() for f in ("client/player.tsx", "client/video.tsx"))
+        self.assertIn('t("ai_disclosure_audio")', client_src)
+        self.assertIn('t("ai_disclosure_film")', client_src)
+        self.assertNotRegex(client_src, r"ai_disclosure[^\n]*(speechSynthesis|SpeechSynthesisUtterance|canvas|<video[^>]*>[^\n]*ai_disclosure)")

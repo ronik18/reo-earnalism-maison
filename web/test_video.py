@@ -33,7 +33,10 @@ class VideoScreensTests(TestCase):
 
     def test_guest_signin_fallback_and_disabled_video_have_no_fake_chapter(self):
         guest=self.play()
-        self.assertEqual(guest.status_code,302);self.assertIn('/en/sign-in/',guest['Location']);self.assertNotIn(self.video_assets[0].storage_key,guest['Location'])
+        self.assertEqual(guest.status_code,302)
+        from urllib.parse import parse_qs,urlsplit
+        sign_in=urlsplit(guest['Location']);self.assertEqual(sign_in.path,'/en/sign-in/')
+        self.assertEqual(parse_qs(sign_in.query)['return_to'],[f'/en/play/{self.revision.edition_id}/?mode=film'])
         self.login()
         with override_settings(FEATURES={**settings.FEATURES,'video':False}):
             boot=self.play().context['bootstrap'];self.assertIsNone(boot['film']);self.assertFalse(boot['modes']['film']['ready'])
