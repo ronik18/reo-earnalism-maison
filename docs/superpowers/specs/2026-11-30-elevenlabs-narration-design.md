@@ -444,3 +444,9 @@ ElevenLabs takes have no Parler score, so the gate is defined here. A title pass
 - **Q2:** "Re-voice dialogue". বিচারক keeps the approved Subhajit narration, and only its dialogue lines are re-voiced with the auditioned character voices (about 1,500 credits). It replaces the live Parler audio only after the owner approves a replace step.
 - **Q3:** "Sakshi alone". Sakshi voices both English titles at the agreed faster tempo, with no English character voices.
 - **Q4:** "Keep the order", as in §3.
+
+## Rulings from the audiovisual lane's Task 1 (30 Nov 2026, root)
+
+- **Take length:** 45 s is the hard maximum. A shorter take is allowed when no sentence end keeps both parts within 20–45 s. The floor is 8 s: a shorter remainder joins its neighbour, which may then run up to 50 s.
+- **Spoken frames:** no invented defaults. `--closing` is always required, and `--author` is required when the source lacks it. The wording comes from the title's approved Parler bundle, or the owner approves it at that title's approval.
+- **`[softly]` opening a take:** allowed for `role: character` takes, which are separate generations with no carry-over. The no-`[softly]`-opening rule still applies to narrator takes.
