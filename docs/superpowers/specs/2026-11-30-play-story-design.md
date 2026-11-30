@@ -1,6 +1,6 @@
 # One "Play story" player (Film | Audio only): design
 
-**Status: APPROVED by the owner, 30 Nov 2026 (answers at the end).** Nothing in this document is built or shipped until the owner approves it on the Monday page or in `docs/OWNER_TASKS.md`. The plan is `docs/superpowers/plans/2026-11-30-play-story.md`. Its Task 0 is the approval gate.
+**Status: APPROVED by the owner, 30 Nov 2026 (answers at the end).** Approved 30 Nov 2026; Task 0 done (`c0f6a27`). The plan is `docs/superpowers/plans/2026-11-30-play-story.md`.
 
 Date: 30 November 2026. Author: Root Integration (Claude). Code references are to `b1124a3`.
 
@@ -109,7 +109,7 @@ The actions row (`templates/web/title.html:2`) becomes:
 2. **▶ Play story**. Style `.button.secondary`, the approved secondary gold outline.
    - The ▶ is a decorative glyph in `<span aria-hidden="true">`, so the accessible name is "Play story".
    - It is shown when audio or a published film is ready (§4.1). It replaces "Listen to this edition" and "Watch".
-   - "Listen to the free sample" is folded into it for signed-out visitors (§3.2, open question Q4).
+   - "Listen to the free sample" is folded into it for signed-out visitors (§3.2, owner answer Q4).
 3. Classroom, Save and Share are unchanged.
 
 Read stays the primary action because reading is the free promise. Play story is never the primary button.
@@ -134,8 +134,8 @@ The Contents fallback (`title.html:3`) links each unit to `/play/<edition>/?unit
 | **Film only** (a title whose film is published and has no audio) | Read + ▶ Play story; suffix "Film" | The film player as today: captions on, native controls | `Audio only` is disabled with "No narration for this story yet". Low-data and screen-off cannot switch modes. Low data shows the notice "Film uses more data" and does not autoplay. When the screen is hidden, the film pauses wherever the browser pauses it, and progress is saved (today's `client/video.tsx:153`). |
 | **Both** | Read + ▶ Play story; suffix "Film and audio" | Starts in the mode chosen by §4.2 | Both enabled. Changing mode keeps the place (§4.3). |
 | **Neither** (no ready media, or `FEATURES['audio']` and `FEATURES['video']` both off) | No Play story button. The row shows "Play story · Coming soon" when the edition offers a media format whose assets are not ready, and is hidden otherwise. | 404 `not_available`, as `player()` does today (`web/views.py:1215-1219`) | n/a |
-| **Signed out** | ▶ Play story links to sign-in with `return_to=/en/play/<edition>/`. Where a public audio sample exists, the proposal is that Play story opens the sample page instead (Q4). | `@member_required`, so a redirect to sign-in with `return_to` set to the full `/play/` path, query included (`web/views.py:128-134`) | n/a |
-| **No Pass while free access is off** (`FREE_ACCESS_ENABLED=False`, policy `paid`, no entitlement) | ▶ Play story is still shown, because the format exists. | The player shell shows a Pass panel instead of the `not_authorized` page: "Play story (audio and film) is part of the Pass." with `.button` "See the Pass" → `/en/pass/?return_to=/en/play/<edition>/`, and "Read" as `.button.secondary`. Rendered when `authorize_revision` raises `entitlement_required` for every ready mode. If one mode is entitled and the other is not, the entitled mode plays and the other is disabled with "Part of the Pass". | as above |
+| **Signed out** | ▶ Play story opens the approved public audio sample (`/play/<e>/preview/`) where one exists; otherwise it links to sign-in with `return_to=/en/play/<edition>/`. | `/play/` itself stays members-only (`@member_required`): a redirect to sign-in with `return_to` set to the full `/play/` path, query included (`web/views.py:128-134`). Only the public sample under `/play/<e>/preview/` is open. | n/a |
+| **No Pass while free access is off** (`FREE_ACCESS_ENABLED=False`, policy `paid`, no entitlement) | ▶ Play story is still shown, because the format exists. | The player shell shows a Pass panel instead of the `not_authorized` page: "Play story (audio) is part of the Pass." with `.button` "See the Pass" → `/en/pass/?return_to=/en/play/<edition>/`, and "Read" as `.button.secondary`. Rendered when `authorize_revision` raises `entitlement_required` for every ready mode. If one mode is entitled and the other is not, the entitled mode plays and the other is disabled with "Part of the Pass". | as above |
 | **Deferred or out-of-scope region** (BR, MY, ID, AE, CN, any non-whitelisted territory) | Unchanged. `edition_detail` raises `content_unavailable` and the existing region/404 page shows (`library/services.py:404-405`, `available_formats` needs `current_right`). | Same 404/region page. A redirected `/listen/` or `/watch/` link lands there too. | n/a |
 | **Staff reviewing a draft** | Unchanged (draft notice) | Film can be opened only with an explicit `?mode=film` on a draft, as `/watch/` allows today. This keeps the pre-publish browser acceptance that `attach_audiovisual_film publish` requires (`attach_audiovisual_film.py:48`). A draft film is never the default and never counts as "published". | Audio is never offered on a draft, which is unchanged (`library/services.py:166`). |
 
@@ -169,16 +169,17 @@ So "approved, published film" is the film that `attach_audiovisual_film` publish
 
 ### 4.2 The starting mode
 
-Evaluated in this order. The first rule that applies wins.
+Rule 1 comes first. Rule 3 (low data) then wins over every starting mode that a server or link supplies (rules 2, 4 and 5). Otherwise the first rule that applies wins.
 
 1. **Only one mode is ready:** that mode.
-2. **Explicit `?mode=film|audio`** in the URL (from a redirected `/watch/` or `/listen/` link, the reader switch, or Home "Continue"): that mode, if it is ready. An explicit mode is **not** remembered.
+2. **Explicit `?mode=film|audio`** in the URL (from a redirected `/watch/` or `/listen/` link, the reader switch, or Home "Continue"): that mode, if it is ready and rule 3 does not apply. An explicit mode is **not** remembered.
 3. **Low data:** Audio only when either of these holds:
-   - `Preferences.low_data_mode` is true (server-side, `accounts/models.py:62`); or
+   - `Preferences.low_data_mode` is true (the Settings switch, owner answer Q3; server-side, `accounts/models.py:62`); or
    - the browser reports `navigator.connection.saveData === true`. This is client-side, Chromium-only. Safari and Firefox do not expose it, so there the server preference is the only signal.
-   - Low data does not override rule 2: an explicit `?mode=film` still opens Film.
+   - Low data wins over every starting mode that a server or link supplies, including `/watch/` redirects (`?mode=film`), Home "Continue" and the reader link. Only the reader's own tap on the switch inside the player overrides it, and only for that session.
+   - A mode the server writes into a reader-switch link is not explicit for this rule: the reader applies Save-Data first (plan Task 6).
 4. **Remembered choice:** the member's last explicit choice (§4.4).
-5. **Default:** Film. This is the owner's rule "starts in Film when the title has an approved, published film". Open question Q1 asks whether low-data regions should default to Audio only instead.
+5. **Default:** Film, when the title has an approved, published film. Owner answer Q1: Film everywhere; no region default.
 
 The server computes rules 1, 2, 3 (preference half), 4 and 5 into `initial_mode` in the bootstrap. The client then applies the `saveData` half of rule 3 before requesting any grant, so no film bytes are fetched on a Save-Data connection.
 
@@ -222,7 +223,7 @@ When the reader leaves the page entirely (navigation, `pagehide`), nothing switc
 **Choice: a new `Preferences.play_mode` field** (`''` = no choice yet, `'film'`, `'audio'`), saved through the existing `PATCH /api/v1/me/preferences` (`updatePreferences`, `accounts/services.py:363,381`). It is **not** `localStorage`.
 
 Reasons:
-- **The player is members-only** (`@member_required`). Every viewer of `/play/` has a `Preferences` row, so there is no anonymous case to cover.
+- **The player is members-only** (`@member_required`). `play()` creates the row on first visit, like the preferences API, so there is no anonymous case to cover.
 - **It works across devices.** The choice follows the member from phone to laptop, as the reader's typeface and layout already do.
 - **No terminal storage.** The funnel spec deliberately uses no `localStorage` or `sessionStorage` (`…funnel-analytics-design.md:100`). In GB, PECR reg. 6 covers any storage on the device (`…:140`). A server preference that the member sets by pressing a control is ordinary account data, so the player needs no new device-storage paragraph in the privacy notice.
 - **The server can pick the mode** (rule 4) before the page loads. No film grant is requested and then thrown away, and the switch never flashes from Film to Audio.
@@ -271,15 +272,9 @@ Not indexed: `/play/` pages render with `allow_index=False` (the default, `web/v
 
 **Access logic is unchanged.** Film mode calls `authorize_revision(..., 'video')` and audio mode calls `authorize_revision(..., 'audio')`, through the existing `media_chapters`, `media_grant`, `_film_grant` and `video_captions`. Rights always win: `library/test_pass_split.py:48-54` stays green unchanged.
 
-**Pass wording.** Wherever the Pass names the media it adds, the text is **"Play story (audio and film)"**. Concretely:
-- a new string `pass_includes`, "Reading stays free. The Pass adds Play story (audio and film).", shown once under `pass_intro` on the paid Pass page (`templates/web/pass.html`, non-free branch) and in the Pass panel of §3.2;
+**Pass wording.** Wherever the Pass names the media it adds, the text is **"Play story (audio)"**. Films are free for now (owner Q2). Film joins the Pass only by a new owner decision and new offer versions. Concretely:
+- a new string `pass_includes`, "Reading stays free. The Pass adds Play story (audio).", shown once under `pass_intro` on the paid Pass page (`templates/web/pass.html`, non-free branch) and in the Pass panel of §3.2;
 - the free page (`free_pass_intro`, "Read, listen and learn for free …") is unchanged, because free access covers everything live.
-
-**Honesty condition.** "and film" is true only when a Pass entitlement actually opens film. Pass offers grant `formats=['audio','reader']` (`billing/market_pass.py:22`, `billing/founding.py:60`). A film whose policy is `paid` would therefore **not** open with today's Pass. Until the owner answers Q2, the string is rendered **only** if one of these holds:
-- (a) every published film's `video` policy is `free`, which is the case today (`attach_audiovisual_film.py:393`); or
-- (b) new Pass offer versions include `video`.
-
-The plan adds a server-side test that refuses the wording when neither holds (Task 7).
 
 `PASS_ANCHORS` (`web/views.py:627-631`) do not change. Founding-member pricing (D2) is unaffected. Its trigger counts titles with full audio, which this design does not change.
 
@@ -352,7 +347,7 @@ No path changes:
 - **Access:** `authorize_revision`, rights per territory, free/paid policy per format, `FREE_ACCESS_ENABLED` and `library/test_pass_split.py`.
 - **Progress, completion and downloads:** separate `audio`/`video` rows, offline audio downloads (`client/downloads.tsx`), and completions.
 - **Other surfaces:** the podcast feed, social kit links, email, the sitemap, `robots.txt` content, `PASS_ANCHORS` and founding pricing.
-- **The audio player's capabilities:** Media Session, background audio, markers, sentence timing, speed, sleep timer and the 48/96 kbps choice. `audio_quality_kbps` keeps choosing the starting rendition. Low data does not change kbps automatically.
+- **The audio player's capabilities:** Media Session, background audio, markers, sentence timing, speed, sleep timer and the 48/96 kbps choice. `audio_quality_kbps` keeps choosing the starting rendition. Low data starts audio at the lower quality, 48 kbps (owner Q3, `_preferred_kbps`; plan Task 4).
 
 ## 12. Files touched, by lane
 
@@ -362,18 +357,21 @@ No path changes:
 | Frontend | `web/views.py` | New `play()` and helpers `_audio_bootstrap`, `_film_bootstrap`, `_initial_mode` and `_redirect_to_play`. `title()` formats (`:246-256`). `preview_ending` (`:296-305`). Reader `player_url`/`format_switch` (`:335-342`). Series resume (`:1072`). `audio_preview` URLs (`:1196-1204`). `player()`/`video()` become redirects. |
 | Frontend | `web/i18n.py` | Strings `play_story`, `play_mode`, `mode_film`, `mode_audio`, `no_film_yet`, `no_audio_yet`, `film_uses_data`, `data_saver_on`, `switched_screen_off`, `now_playing_audio`, `now_playing_film`, `exact_place_unavailable`, `play_part_of_pass`, `see_pass`, `pass_includes`, `preview_play_free` ("Sign in free to play the story"), `format_film_and_audio`. |
 | Frontend | `templates/web/title.html` | Actions row, format row, Contents fallback. |
-| Frontend | `templates/web/player.html` | Becomes the Play story shell (`#story-island`, `story-bootstrap`). |
+| Frontend | `templates/web/player.html` | Kept for the free sample; the Play story shell is the new `templates/web/play.html`. |
 | Frontend | `templates/web/video.html` | No longer rendered. It is kept, not deleted (AGENTS: no deletion), and listed for later removal with approval. |
 | Frontend | `templates/web/reader.html` | One `data-format-switch="play"` item instead of listen/watch. |
-| Frontend | `templates/web/pass.html` | `pass_includes` line (conditional, §6). |
+| Frontend | `templates/web/pass.html` | `pass_includes` line (§6). |
 | Frontend | `client/story.tsx` (new), `client/story-state.ts` (new), `client/story-state.test.ts` (new), `client/test.mjs` | Island and pure mode rules (§4.2–4.4) with tests. |
 | Frontend | `client/player.tsx`, `client/video.tsx` | Export `AudioPlayer`/`FilmPlayer` components with start, `onPlace` and `primedAudio` props. Remove the film island's Audio link. Keep `mount()` only for the story island. |
 | Frontend | `client/reader.tsx`, `client/media-sheets.tsx`, `client/home.tsx`, `client/build.mjs` | Play switch, preview ending, Continue URLs, island entry. |
 | Frontend | `static/maison/app.css` | `.play-mode` switch (reuses the existing pill/aria-pressed tokens; no new colours). |
 | Backend | `accounts/models.py`, `accounts/migrations/00NN_preferences_play_mode.py`, `accounts/services.py`, `accounts/test_play_mode.py` (new) | `play_mode` field, constraint, PATCH validation. |
 | Backend | `core/rate_limits.py` | Add `/(en|bn)/play/[^/]+/preview/` beside the listen rule (`:38`). Test in `core/test_public_rate_limits.py`. |
-| Media/commerce | `library/test_pass_split.py` | Add a `video` paid case: today's Pass formats do not open film, and a `['reader','audio','video']` entitlement does (documents the §6 condition). No `library/services.py` change. |
-| Media/commerce | `billing/market_pass.py:22`, `billing/founding.py:60` | **Only if the owner answers Q2 "film is in the Pass":** new offer versions with `video` (new versions; existing offers are immutable). |
+| Media/commerce | `library/test_pass_split.py` | Add a `video` paid case: today's Pass formats do not open film, and a `['reader','audio','video']` entitlement does (documents that film is not in the Pass, owner Q2). No change to access logic. |
+| Media/commerce | `billing/market_pass.py:22`, `billing/founding.py:60` | Not in this release (owner Q2). Film joins the Pass only by a later owner decision, as new offer versions with `video` (existing offers are immutable). |
+| Media/commerce | `library/services.py` `_preferred_kbps` | Low data starts audio at 48 kbps (owner Q3; plan Task 4). |
+| Frontend | `client/state.ts`, `client/api.ts`, `client/account.tsx` | The Settings "Low data" switch, which writes `Preferences.low_data_mode` (owner Q3). |
+| Frontend | `static/maison/room/room.css` | Styles for the Settings "Low data" switch. |
 | Root | `contracts/openapi.yaml`, `contracts/screen-contract-matrix.csv` | §10. |
 | Root | `docs/superpowers/specs/2026-11-29-first-party-funnel-analytics-design.md` | §9 amendment note. |
 | Root | `skills/earnalism-security-monitor/references/baseline.json`, `scripts/esm/live.py` | `/play/` entries. |
@@ -384,7 +382,7 @@ The coordinator confirmed that no other lane is editing the listen/film views in
 
 ## 13. Open questions for the owner
 
-Not decided here.
+Answered 30 Nov 2026; see the final section.
 
 - **Q1. Audio only by default in low-data regions?** In regions where mobile data is costly (for example IN, PH, TH), should Play story start in **Audio only** even when a published film exists? The reader would choose Film themselves. Or should Film stay the default everywhere, unless the member's low-data setting or the browser's data saver says otherwise (rule 3)?
 - **Q2. Is film inside the Pass?** The wording "Play story (audio and film)" implies the Pass opens film. Today's Pass offers grant only reader and audio. When charging starts, should:
