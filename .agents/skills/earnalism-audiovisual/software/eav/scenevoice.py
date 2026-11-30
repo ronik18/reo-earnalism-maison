@@ -11,12 +11,21 @@ measured pause; an unmatched boundary merges its clauses. Every other measured p
 shotplan.BREATH_MIN_S is a breath: its audio edges are measured and its text split is the word boundary nearest its
 position by the local characters per second ("split": "position", for plan review of the vo column).
 """
+import re
+
 import numpy as np
 
 from . import expressive, narration_join, passages, retime, shotplan
 
 LEAD = passages.LEAD_IN_S
 TAIL = passages.TAIL_S
+
+# retime._MARK (Listen's pause marks) has no ASCII ".": English sentence ends are marked locally, in a copy, as the
+# sentence mark "।" so match_pauses snaps them to their measured pause. retime._MARK itself is never changed.
+SENTENCE_MARK = "\u0964"
+_ABBREV = {"mr", "mrs", "ms", "dr", "st", "jr", "sr", "prof", "mt", "vs", "etc", "no", "gen", "col", "capt", "lt",
+           "rev", "hon", "sgt", "fr", "messrs", "ft"}
+_WORD_BEFORE = re.compile(r"(\w+)$")
 
 
 def scene_units(scene: dict, units: list) -> list:
@@ -63,12 +72,54 @@ def _long(pauses: list, bounds: tuple) -> list:
                   if b - a >= shotplan.BREATH_MIN_S - 1e-9 and a >= t0 - 1e-9 and b <= t1 + 1e-9)
 
 
+def _sentence_marked(text: str) -> tuple:
+    """(marked, swapped): `text` with each sentence-final "." (followed, after any closing quotes or brackets, by
+    whitespace or the end of the text; not part of "..", "3.5" or an abbreviation such as "Mr." or an initial)
+    replaced by SENTENCE_MARK, one character for one, and per SENTENCE_MARK of the marked text (in order) whether
+    it was a "." of the original."""
+    out = list(text)
+    for i, ch in enumerate(text):
+        if ch != ".":
+            continue
+        j = i + 1
+        while j < len(text) and text[j] in shotplan._CLOSERS.replace(" ", ""):
+            j += 1
+        if (j < len(text) and not text[j].isspace()) or (i and text[i - 1] == ".") or \
+                (i + 1 < len(text) and text[i + 1] == "."):
+            continue
+        m = _WORD_BEFORE.search(text[:i])
+        word = m.group(1) if m else ""
+        if not word or word.lower() in _ABBREV or (len(word) == 1 and word.isupper() and word != "I"):
+            continue
+        out[i] = SENTENCE_MARK
+    marked = "".join(out)
+    swapped = [text[i] == "." for i, c in enumerate(marked) if c == SENTENCE_MARK]
+    return marked, swapped
+
+
+def _unmark(rows: list, swapped: list) -> list:
+    """The rows' texts with each locally marked sentence end back to the original "."."""
+    k = 0
+    for r in rows:
+        chars = list(r["text"])
+        for i, c in enumerate(chars):
+            if c == SENTENCE_MARK:
+                if k < len(swapped) and swapped[k]:
+                    chars[i] = "."
+                k += 1
+        r["text"] = "".join(chars)
+    return rows
+
+
 def split_unit_at(text: str, char_pos: int, pauses: list, bounds: tuple) -> float:
     """The time (seconds, on the pauses' timeline) of a boundary at character char_pos inside a unit whose speech
     runs bounds = (start, end): the midpoint of the measured pause of at least BREATH_MIN_S that
     retime.match_pauses places at that position (by position, within its local tol_s). The boundary is matched as a
     clause mark; a mark already ending text[:char_pos] is that mark. Raises ValueError when no such pause exists:
-    the text is never re-cut or re-spoken."""
+    the text is never re-cut or re-spoken, and a boundary inside a word is refused."""
+    if 0 < char_pos < len(text) and not (text[char_pos - 1].isspace() or text[char_pos].isspace()):
+        raise ValueError(f"boundary inside unit at character {char_pos} is not at a word boundary")
+    text = _sentence_marked(text)[0]
     head, tail = text[:char_pos].rstrip(), text[char_pos:].lstrip()
     head = head if head.rstrip(shotplan._CLOSERS).endswith(tuple(retime._MARK)) else head + ","
     marked = head + " " + tail
@@ -109,10 +160,12 @@ def unit_rows(text: str, start: float, end: float, pauses: list) -> tuple:
     Pauses are measured pauses on the same timeline; only those of at least BREATH_MIN_S inside the unit count.
     A clause mark that match_pauses matches to a pause ends a row at that pause ("split": "pause"); an unmatched
     mark merges its clauses. Every remaining pause cuts a row at the word boundary nearest its position ("split":
-    "position" on the row after it); `breaths` lists those pauses."""
+    "position" on the row after it only: one flag per boundary); `breaths` lists those pauses. An English
+    sentence-final "." counts as a mark (_sentence_marked). Raises ValueError when the rows do not spell `text`."""
     inner = _long(pauses, (start, end))
-    cl = retime.clauses(text)
-    match = retime.match_pauses(text, inner, (start, end)) if inner else []
+    marked, swapped = _sentence_marked(text)
+    cl = retime.clauses(marked)
+    match = retime.match_pauses(marked, inner, (start, end)) if inner else []
     rows, used, cur, t = [], set(), [], float(start)
     for i, (c, _) in enumerate(cl):
         cur.append(c)
@@ -131,4 +184,7 @@ def unit_rows(text: str, start: float, end: float, pauses: list) -> tuple:
         if cut:
             rows[n:n + 1] = list(cut)
             breaths.append(p)
+    _unmark(rows, swapped)
+    if shotplan._words("".join(r["text"] for r in rows)) != shotplan._words(text):
+        raise ValueError("unit timing rows do not spell the unit text")
     return rows, breaths

@@ -1387,7 +1387,8 @@ def _approved_take_set(rec, job_id: str, film: int) -> dict:
     owner = narration_bundle._owner_record(rec.root, OWNER_RECORD)
     if owner is None:
         raise Stop(f"{cmd}: the owner's record {OWNER_RECORD} is not a file above {rec.root}", ask)
-    if not any(job_id in ln and digest[:12] in ln for ln in owner.read_text(encoding="utf-8").splitlines()):
+    names_job = re.compile(rf"(?<![\w-]){re.escape(job_id)}(?![\w-])")   # narration-x1 is not narration-x1-u1
+    if not any(names_job.search(ln) and digest[:12] in ln for ln in owner.read_text(encoding="utf-8").splitlines()):
         raise Stop(f"{cmd}: the owner's record {owner} has no line naming {job_id} with takes {digest[:12]}",
                    ask)
     apath = rec.root / "maison" / narration_bundle.APPROVAL_FILE
@@ -1399,9 +1400,10 @@ def _approved_take_set(rec, job_id: str, film: int) -> dict:
         named = [j.get("takes_set_sha256") for j in jobs or [] if isinstance(j, dict) and j.get("job_id") == job_id]
         if named != [digest]:
             raise Stop(f"{cmd}: {narration_bundle.APPROVAL_REL} names {job_id} with takes {named or None}, not "
-                       f"the current takes {digest}", ask.replace(f"a line in {OWNER_RECORD}",
-                                                                  f"{narration_bundle.APPROVAL_REL} and a line in "
-                                                                  f"{OWNER_RECORD}"))
+                       f"the current takes {digest}",
+                       f"The owner approves the exact current takes first: {narration_bundle.APPROVAL_REL} naming "
+                       f"{job_id} with takes_set_sha256 {digest}, and a line in {OWNER_RECORD} naming it with "
+                       f"takes {digest[:12]}; never written for the owner")
     return {"job": job, "digest": digest, "score": st["score"], "quality_path": qpath}
 
 

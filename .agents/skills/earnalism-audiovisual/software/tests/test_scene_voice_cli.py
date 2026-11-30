@@ -173,3 +173,32 @@ class ApprovedTakeSetTests(unittest.TestCase):
         self.assertEqual(takes[keys[0]], hashlib.sha256(redo_take.read_bytes()).hexdigest())
         self.assertEqual(got["digest"], cli._takes_digest(takes))
         self.assertNotEqual(got["digest"], before)
+
+    # ---------------------------------------------------------------- fix round 1 (review minors 5-7)
+    def test_refuses_a_title_without_the_expressive_layer(self):
+        units = self.init_and_plan()
+        self.write_cast(self.cast_doc(units, tone=False))
+        code, out = run("job", "narration", "--root", self.root, "--rates", self.rates, "--job-id", "narration-x1")
+        self.assertEqual(code, 0, out)
+        folder = self.fake_outputs("narration-x1")
+        code, out = run("import", "narration-x1", "--root", self.root, "--from", folder, "--units", 0.5)
+        self.assertEqual(code, 0, out)
+        e = self.refused()
+        self.assertIn("not an expressive narration", str(e))
+        self.assertEqual(e.code, 2)
+
+    def test_refuses_an_unreadable_quality_json(self):
+        self.imported()
+        self.approve()
+        (self.root / "quality" / "narration-x1.json").write_text("{not json", encoding="utf-8")
+        e = self.refused()
+        self.assertEqual(e.code, 2)
+
+    def test_owner_line_of_another_job_id_does_not_count(self):
+        self.imported()
+        self.approve()
+        digest = self.scored()["takes_set_sha256"]
+        (self.d / "docs" / "OWNER_TASKS.md").write_text(
+            f"- Approve all: narration-x1-u1 takes {digest[:12]}\n", encoding="utf-8")
+        e = self.refused()
+        self.assertIn("has no line naming narration-x1", str(e))

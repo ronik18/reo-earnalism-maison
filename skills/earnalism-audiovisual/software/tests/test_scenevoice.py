@@ -136,3 +136,93 @@ def test_unit_rows_ignore_short_pause():
     assert len(rows) == 1 and rows[0]["text"] == text and rows[0]["split"] == "pause"
     assert (rows[0]["start"], rows[0]["end"]) == (0.0, 3.0)
     assert breaths == []
+
+
+# Fix round 1 (review I1): an English sentence-final "." inside a unit is a timing boundary that snaps to its pause
+
+def _spoken(text, rate=0.06):
+    return scenevoice.retime._spoken_len(text) * rate
+
+
+def test_unit_rows_english_full_stop_snaps_to_its_pause():
+    a, b = "The Giant was very angry indeed.", "He built a wall."
+    text = f"{a} {b}"
+    t1 = _spoken(a)
+    pause = (t1, t1 + 0.5)
+    end = pause[1] + _spoken(b)
+    rows, breaths = scenevoice.unit_rows(text, 0.0, end, [pause])
+    assert [r["text"] for r in rows] == [a, b]
+    assert [r["split"] for r in rows] == ["pause", "pause"]
+    assert (rows[0]["end"], rows[1]["start"]) == (pytest.approx(pause[0]), pytest.approx(pause[1]))
+    assert breaths == []
+
+
+def test_unit_rows_english_abbreviation_is_not_a_sentence_end():
+    a, b = "Mr. Smith came home at last.", "He slept."
+    text = f"{a} {b}"
+    t1 = _spoken(a)
+    pause = (t1, t1 + 0.5)
+    rows, _ = scenevoice.unit_rows(text, 0.0, pause[1] + _spoken(b), [pause])
+    assert [r["text"] for r in rows] == [a, b]
+    assert all("।" not in r["text"] for r in rows)   # the local mark never leaks into the text
+    marked, _ = scenevoice._sentence_marked(text)
+    assert marked.count("।") == 2 and marked.startswith("Mr. ")
+    assert scenevoice._sentence_marked("It cost 3.5 rupees... then")[0] == "It cost 3.5 rupees... then"
+
+
+def test_unit_rows_bengali_danda_snaps_to_its_pause():
+    a, b = "সে অনেক রাতে বাড়ি ফিরল।", "তারপর ঘুমাল।"
+    text = f"{a} {b}"
+    t1 = _spoken(a)
+    pause = (t1, t1 + 0.6)
+    rows, breaths = scenevoice.unit_rows(text, 0.0, pause[1] + _spoken(b), [pause])
+    assert [r["text"] for r in rows] == [a, b]
+    assert [r["split"] for r in rows] == ["pause", "pause"] and breaths == []
+
+
+def test_split_unit_at_english_sentence_end():
+    a, b = "The Giant was very angry indeed.", "He built a wall."
+    text = f"{a} {b}"
+    t1 = _spoken(a)
+    got = scenevoice.split_unit_at(text, len(a), [(t1, t1 + 0.5)], (0.0, t1 + 0.5 + _spoken(b)))
+    assert got == pytest.approx(t1 + 0.25)
+
+
+def test_split_unit_at_refuses_mid_word():
+    with pytest.raises(ValueError, match="word boundary"):
+        scenevoice.split_unit_at("ab cd ef", 4, [(0.2, 0.5)], (0.0, 1.0))
+
+
+def test_unit_rows_refuse_rows_that_do_not_spell_the_text():
+    with pytest.raises(ValueError, match="do not spell"):
+        scenevoice.unit_rows("aa bb\n***\ncc dd", 0.0, 2.0, [])
+
+
+def test_unit_rows_matched_pause_and_breath_in_one_unit():
+    a, b = "aa bb cc dd ee ff,", "gg hh ii jj kk ll"
+    text = f"{a} {b}"
+    t1 = _spoken(a, 0.1)
+    p1 = (t1, t1 + 0.4)
+    t2 = p1[1] + _spoken("gg hh ii", 0.1)
+    p2 = (t2, t2 + 0.2)
+    end = p2[1] + _spoken("jj kk ll", 0.1)
+    rows, breaths = scenevoice.unit_rows(text, 0.0, end, [p1, p2])
+    assert [r["split"] for r in rows] == ["pause", "pause", "position"]
+    assert rows[0]["text"] == a and breaths == [p2]
+    assert scenevoice.shotplan._words("".join(r["text"] for r in rows)) == scenevoice.shotplan._words(text)
+
+
+def test_unit_rows_two_breaths_in_one_unit():
+    text = "ek dui tin char panch chhoy saat aat noy dosh egaro baro"
+    rows, breaths = scenevoice.unit_rows(text, 0.0, 6.0, [(1.9, 2.1), (3.9, 4.1)])
+    assert len(rows) == 3 and len(breaths) == 2
+    assert [r["split"] for r in rows] == ["pause", "position", "position"]
+    assert scenevoice.shotplan._words("".join(r["text"] for r in rows)) == scenevoice.shotplan._words(text)
+
+
+def test_slice_scene_refuses_missing_key_and_span_outside_track():
+    track, timing = _track()
+    with pytest.raises(ValueError, match="no timing"):
+        scenevoice.slice_scene(track, RATE, timing, ["f01s001-009"], ROOM, "f01s001")
+    with pytest.raises(ValueError, match="outside the track"):
+        scenevoice.slice_scene(track[:RATE], RATE, timing, [t["unit_key"] for t in timing], ROOM, "f01s001")
