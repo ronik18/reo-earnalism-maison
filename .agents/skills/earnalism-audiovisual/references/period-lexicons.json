@@ -1,0 +1,29 @@
+{
+  "bengal-1880s": {
+    "label": "Bengal (North Calcutta), 1880s: oil-lamp era, before street electrification and house numbering on plates",
+    "terms": [
+      {"term": "green shutter", "reason": "North Calcutta shutters of the 1880s were muted ochre or brown louvres, not green", "suggest": "louvred wooden shutters in muted ochre and brown"},
+      {"term": "green wooden shutter", "reason": "North Calcutta shutters of the 1880s were muted ochre or brown louvres, not green", "suggest": "louvred wooden shutters in muted ochre and brown"},
+      {"term": "gas lamp", "reason": "gas street lighting on posts does not fit these lanes; light came from oil and kerosene lamps", "suggest": "kerosene lamps on wall brackets"},
+      {"term": "gaslight", "reason": "gas street lighting does not fit these lanes; light came from oil and kerosene lamps", "suggest": "kerosene lamps on wall brackets"},
+      {"term": "lamp post", "reason": "lamps on posts are a gas and electric street scene; here lamps hang on wall brackets", "suggest": "kerosene lamps on wall brackets"},
+      {"term": "electric", "reason": "no electric light or power in the 1880s lanes", "suggest": "oil lamp light"},
+      {"term": "electricity", "reason": "no electric light or power in the 1880s lanes", "suggest": "oil lamp light"},
+      {"term": "electrical", "reason": "no electric light or power in the 1880s lanes", "suggest": "oil lamp light"},
+      {"term": "lamppost", "reason": "lamps on posts are a gas and electric street scene; here lamps hang on wall brackets", "suggest": "kerosene lamps on wall brackets"},
+      {"term": "lamp-post", "reason": "lamps on posts are a gas and electric street scene; here lamps hang on wall brackets", "suggest": "kerosene lamps on wall brackets"},
+      {"term": "streetlight", "reason": "no street lighting on posts in these lanes; light came from oil and kerosene lamps", "suggest": "kerosene lamps on wall brackets"},
+      {"term": "street light", "reason": "no street lighting on posts in these lanes; light came from oil and kerosene lamps", "suggest": "kerosene lamps on wall brackets"},
+      {"term": "cable", "reason": "no overhead cables in the 1880s lanes", "suggest": "a clear sky above the parapets"},
+      {"term": "wire", "reason": "no overhead wires in the 1880s lanes", "suggest": "a clear sky above the parapets"},
+      {"term": "pole", "reason": "no telegraph or utility poles in the 1880s lanes", "suggest": "plain lime-plastered walls"},
+      {"term": "telegraph", "reason": "no telegraph lines in the 1880s lanes", "suggest": "a clear sky above the parapets"},
+      {"term": "house number", "reason": "no painted or enamel house numbers on these houses", "suggest": "plain arched doorways"},
+      {"term": "signboard", "reason": "no lettered signboards; the picture surface stays unlettered", "suggest": "plain unlettered walls"},
+      {"term": "pitched tiled roof", "reason": "North Calcutta houses had flat roofs with parapets, not pitched tile", "suggest": "flat roofs with parapets"},
+      {"term": "pitched roof", "reason": "North Calcutta houses had flat roofs with parapets", "suggest": "flat roofs with parapets"},
+      {"term": "tiled roof", "reason": "North Calcutta houses had flat roofs with parapets, not tile", "suggest": "flat roofs with parapets"},
+      {"term": "chimney", "reason": "no chimneys on these houses; cooking smoke came from courtyard hearths", "suggest": "flat roofs with parapets"}
+    ]
+  }
+}

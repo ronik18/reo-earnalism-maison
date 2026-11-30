@@ -1,11 +1,21 @@
+import contextlib
+import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
-import json
+from eav import budget, cli
+from eav.budget import (USD_PER_CU, BudgetExceeded, Ledger,
+                        cost_summary, title_cap, fit_reel_job, forecast, forecast_seconds)
 
-from eav.budget import (MODAL_MONTH_CAP_USD, MODAL_TITLE_CAP_USD, USD_PER_CU, BudgetExceeded, Ledger,
-                        fit_reel_job, forecast, forecast_seconds)
+# the Modal caps come from rates.json (modal_caps); these tests pass the figures explicitly
+MODAL_MONTH_CAP_USD, MODAL_TITLE_CAP_USD = 30.0, 6.0
+CAPS = {"month": MODAL_MONTH_CAP_USD, "title": MODAL_TITLE_CAP_USD}
+
+# scene 14 entries copied from the live ledger; the forecast_units of the later jobs were added by hand (the live
+# entries written before reserve kept a forecast have none)
+FIXTURE = Path(__file__).parent / "fixtures" / "ledger-f01s014.json"
 
 RATES = {"reel": {"s_per_step": 1.0, "units_per_hour": 10.0}}
 
@@ -32,6 +42,44 @@ class BudgetTests(unittest.TestCase):
         with self.assertRaises(BudgetExceeded):
             self.ledger.reserve("a", "2026-11", 61, "j1")
         self.ledger.reserve("a", "2026-11", 60, "j2")
+
+    def _caps(self, content):
+        (Path(self.tmp.name) / "title-caps.json").write_text(
+            content if isinstance(content, str) else json.dumps(content), encoding="utf-8")
+
+    def test_title_cap_override_allows_up_to_100(self):
+        self._caps({"bicharak": 100})
+        self.assertEqual(title_cap(self.ledger.path, "bicharak"), 100.0)
+        self.ledger.reserve("bicharak", "2026-11", 95, "j1")
+        with self.assertRaises(BudgetExceeded):
+            self.ledger.reserve("bicharak", "2026-12", 101, "j2")
+
+    def test_title_cap_default_60_without_file(self):
+        self.assertEqual(title_cap(self.ledger.path, "bicharak"), 60.0)
+        with self.assertRaises(BudgetExceeded):
+            self.ledger.reserve("bicharak", "2026-11", 61, "j1")
+
+    def test_scratch_ledger_reads_the_real_caps_above_it(self):
+        """G11: a scratch or test ledger inside a title's tree takes the real title-caps.json above it, never 60."""
+        self._caps({"bicharak": 100})
+        scratch = Ledger(Path(self.tmp.name) / "bicharak" / "pilot" / "v5" / "allowance-ledger.json")
+        self.assertEqual(title_cap(scratch.path, "bicharak"), 100.0)
+        scratch.reserve("bicharak", "2026-11", 95, "j1")
+        pinned = Path(self.tmp.name) / "owner" / "title-caps.json"
+        pinned.parent.mkdir()
+        pinned.write_text(json.dumps({"bicharak": 80}), encoding="utf-8")
+        self.assertEqual(title_cap(scratch.path, "bicharak", pinned), 80.0)   # a pinned file wins
+        with self.assertRaises(ValueError):                                     # a pinned file is never assumed
+            title_cap(scratch.path, "bicharak", Path(self.tmp.name) / "gone.json")
+
+    def test_title_caps_file_rejects_non_numbers(self):
+        for bad in ({"bicharak": "100"}, {"bicharak": True}, {"bicharak": -1}):
+            self._caps(bad)
+            with self.assertRaises(ValueError):
+                title_cap(self.ledger.path, "bicharak")
+        self._caps({"bicharak": "100"})
+        with self.assertRaises(ValueError):
+            self.ledger.reserve("bicharak", "2026-11", 1, "j1")
 
     def test_title_cap_is_lifetime_across_months(self):
         """R11: 60 CU per title over its whole life; only the 100 CU cap resets monthly."""
@@ -125,7 +173,7 @@ class ModalSpendTests(unittest.TestCase):
                                           "units": 3.0, "state": "reserved"}]))
         self.assertEqual(self.ledger.modal_month_usd("2026-11"), 0.0)
         self.assertEqual(self.ledger.spent(None, "2026-11"), 3.0)
-        self.ledger.check_modal_month("2026-11", MODAL_MONTH_CAP_USD)  # exactly the cap is fine
+        self.ledger.check_modal_month("2026-11", MODAL_MONTH_CAP_USD, cap=MODAL_MONTH_CAP_USD)  # exactly the cap is fine
 
     def test_rows_append_per_month_and_do_not_disturb_reservations(self):
         self.ledger.reserve("t", "2026-11", 5, "j1")
@@ -187,30 +235,30 @@ class ModalSpendTests(unittest.TestCase):
         self.ledger.record_modal_spend("2026-11", "k1", 20.0, 1.0, "ok", "c")  # another title
         self.assertEqual(self.ledger.modal_title_usd("t"), 5.50)
         with self.assertRaises(BudgetExceeded) as cm:
-            self.ledger.check_modal("2026-11", "t", 0.60)
+            self.ledger.check_modal("2026-11", "t", 0.60, caps=CAPS)
         for word in ("title cap", "5.50", "0.60", "0.50"):
             self.assertIn(word, str(cm.exception))
-        self.ledger.check_modal("2026-11", "t", 0.50)  # exactly the cap is fine
-        self.ledger.check_modal("2026-11", "other", 0.60)
+        self.ledger.check_modal("2026-11", "t", 0.50, caps=CAPS)  # exactly the cap is fine
+        self.ledger.check_modal("2026-11", "other", 0.60, caps=CAPS)
         with self.assertRaises(BudgetExceeded) as cm:  # month: 22.50 + 8 > 30 though title room
-            self.ledger.check_modal("2026-11", "fresh", 8.0)
+            self.ledger.check_modal("2026-11", "fresh", 8.0, caps=CAPS)
         self.assertIn("month cap", str(cm.exception))
 
     def test_title_cap_keyed_by_edition(self):
         self.ledger.reserve("slug-a", "2026-11", 1, "j1", edition_id="ed-1", root="a")
         self.ledger.record_modal_spend("2026-11", "j1", 5.30, 1.0, "ok", "a")
-        self.ledger.check_modal("2026-11", "slug-b", 0.60, edition_id="ed-1")  # 5.90 allowed
+        self.ledger.check_modal("2026-11", "slug-b", 0.60, edition_id="ed-1", caps=CAPS)  # 5.90 allowed
         self.ledger.record_modal_spend("2026-11", "j1", 0.20, 1.0, "ok", "b")
         with self.assertRaises(BudgetExceeded):
-            self.ledger.check_modal("2026-11", "slug-b", 0.60, edition_id="ed-1")
-        self.ledger.check_modal("2026-11", "slug-a", 0.60, edition_id="ed-2")
+            self.ledger.check_modal("2026-11", "slug-b", 0.60, edition_id="ed-1", caps=CAPS)
+        self.ledger.check_modal("2026-11", "slug-a", 0.60, edition_id="ed-2", caps=CAPS)
 
     def test_check_modal_month_boundary(self):
         self.ledger.record_modal_spend("2026-11", "j", 29.50, 1.0, "ok", "a")
         with self.assertRaises(BudgetExceeded) as cm:
-            self.ledger.check_modal_month("2026-11", 0.60)
+            self.ledger.check_modal_month("2026-11", 0.60, cap=MODAL_MONTH_CAP_USD)
         self.assertIn("29.50", str(cm.exception))
-        self.ledger.check_modal_month("2026-11", 0.50)
+        self.ledger.check_modal_month("2026-11", 0.50, cap=MODAL_MONTH_CAP_USD)
 
     def test_replay_job_makes_the_jobs_rows_exactly_the_saved_ones(self):
         self.ledger.reserve("t", "2026-11", 1.0, "a")
@@ -221,7 +269,10 @@ class ModalSpendTests(unittest.TestCase):
         saved = json.loads(self.ledger.path.read_text())
         self.ledger._write(base)  # the fresh head still has a's pending row ...
         self.ledger.record_modal_spend("2026-11", "b", 1.5, 0.0, "pending", "t")  # ... and b's new row
-        self.ledger.record_modal_spend("2026-12", "a", 0.7, 0.0, "pending", "t")  # stray a row
+        stray = self.ledger._raw()   # a stray a row (written directly: a second pending row is refused)
+        self.ledger._put_row(stray, "2026-12", {"run_id": "a#9", "job_id": "a", "usd": 0.7, "seconds": 0.0,
+                                                "at": "t", "status": "pending"})
+        self.ledger._write(stray)
         self.ledger.replay_job("a", saved)
         self.assertEqual(self.ledger.modal_rows(job_id="a"), [])
         self.assertEqual([(r["job_id"], r["usd"]) for r in self.ledger.modal_rows()], [("b", 1.5)])
@@ -443,3 +494,236 @@ class ModalFixWaveTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_settle_refuses_an_overrun_past_the_caps_and_settles_resumes_with_their_job(tmp_path):
+    """I5: actual units over the reservation may not take the title or month past its cap (the owner holds);
+    a resume's linked reservation settles at 0 with its job, so all sessions count once, at the actual CU."""
+    import pytest
+    from eav.budget import BudgetExceeded, Ledger
+    led = Ledger(tmp_path / "ledger.json")
+    led.reserve("t", "2026-12", 55.0, "other")
+    led.reserve("t", "2026-12", 3.0, "job")
+    with pytest.raises(BudgetExceeded):
+        led.settle("job", 6.0)                       # 55 + 6 > 60 lifetime
+    assert next(e for e in led._load() if e["job_id"] == "job")["state"] == "reserved"
+    led.settle("job", 2.0)                           # under the reservation: always fine
+    led.reserve("t", "2026-12", 1.0, "job2")
+    led.reserve("t", "2026-12", 1.5, "job2-resume-1", resume_of="job2")
+    led.settle("job2", 2.4)                          # within job2 + its resume: allowed
+    rows = {e["job_id"]: e for e in led._load()}
+    # each session takes up to its reservation, in order (N2), so the total counts once
+    assert (rows["job2"]["units"], rows["job2-resume-1"]["units"], rows["job2-resume-1"]["state"]) == (1.0, 1.4, "settled")
+    assert abs(led.spent("t", None) - (55.0 + 2.0 + 2.4)) < 1e-9
+
+
+def test_a_resume_reserved_in_a_later_month_is_booked_to_that_month(tmp_path):
+    """N2 (final re-review): settle booked every session's units to the job's first month."""
+    from eav.budget import Ledger
+    led = Ledger(tmp_path / "ledger.json")
+    led.reserve("t", "2026-11", 2.0, "clips-a")
+    led.reserve("t", "2026-12", 1.5, "clips-a-resume-1", resume_of="clips-a")
+    led.settle("clips-a", 3.0)                       # the first session used its 2.0, the resume the rest
+    assert (led.spent(None, "2026-11"), led.spent(None, "2026-12")) == (2.0, 1.0)
+    assert led.spent("t", None) == 3.0
+    led.reserve("t", "2026-11", 1.0, "clips-b")
+    led.reserve("t", "2026-12", 1.0, "clips-b-resume-1", resume_of="clips-b")
+    led.settle("clips-b", 2.5)                       # an overrun goes to the last session, inside the caps
+    assert (led.spent(None, "2026-11"), led.spent(None, "2026-12")) == (3.0, 2.5)
+
+
+class ModalCapTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.ledger = Ledger(Path(tmp.name) / "ledger.json")
+        for j in "abc":
+            self.ledger.reserve("t", "2026-11", 1.0, j)
+
+    def test_modal_month_cap_reads_rates(self):
+        self.assertEqual(budget.modal_month_cap({"modal_month_cap_usd": 42.5}), 42.5)
+
+    def test_modal_month_cap_missing_refuses(self):
+        with self.assertRaisesRegex(ValueError, "modal_month_cap_usd"):
+            budget.modal_month_cap({})
+
+    def test_modal_month_cap_bad_values_refuse(self):
+        for bad in ("42.5", True, 0, -1, float("nan"), float("inf"), 100.01):
+            with self.assertRaisesRegex(ValueError, "modal_month_cap_usd", msg=repr(bad)):
+                budget.modal_month_cap({"modal_month_cap_usd": bad})
+        self.assertEqual(budget.modal_month_cap({"modal_month_cap_usd": 100.0}), 100.0)
+
+    def test_no_module_level_cap_constant(self):
+        # 29 Nov 2026: one route, one cap source: the workflow route's $30 constant is gone; every Modal cap is read
+        # from rates.json and never defaulted.
+        self.assertFalse(hasattr(budget, "MODAL_MONTH_CAP_USD"))
+        with self.assertRaisesRegex(ValueError, "modal_month_cap_usd"):
+            budget.modal_month_cap({})
+        self.assertEqual(budget.MODAL_APPROVED_CEILING_USD, 100.0)
+
+    def test_mark_modal_requires_cap(self):
+        with self.assertRaises(TypeError):
+            self.ledger.mark_modal("a", "2026-11", 1.0, {})
+
+    def test_mark_modal_enforces_the_given_cap(self):
+        self.ledger.mark_modal("a", "2026-11", 40.0, {}, cap=42.5)
+        self.ledger.mark_modal("b", "2026-11", 2.50, {}, cap=42.5)   # 42.50 is not above the cap
+        with self.assertRaisesRegex(BudgetExceeded, r"US\$42\.50 exceeded"):
+            self.ledger.mark_modal("c", "2026-11", 0.01, {}, cap=42.5)
+        self.assertAlmostEqual(self.ledger.modal_spent("2026-11"), 42.5)
+
+
+class CostSummaryTests(unittest.TestCase):
+    def setUp(self):
+        self.entries = json.loads(FIXTURE.read_text(encoding="utf-8"))
+
+    def test_cost_summary_counts_settled_fixes_and_zero_cost_retirements(self):
+        out = cost_summary(self.entries, "bicharak")
+        clips = out["kinds"]["clips"]
+        # door-r2 settled at 0 (never ran), door-r3 resumed once, fix-r1 on forecast, fix-r2 3.43 against 2.13.
+        # Owner 29 Nov: -rN is a fix only when an earlier job of its base exists; door-r2 and fix-r1 have none.
+        self.assertEqual((clips["jobs"], clips["zero_cost"], clips["resumes"], clips["fixes"],
+                          clips["legacy_first"]), (4, 1, 1, 2, 2))
+        self.assertNotIn("reruns", clips)
+        self.assertAlmostEqual(clips["settled_cu"], 0 + 1.6 + 0.4 + 3.43)
+        self.assertAlmostEqual(clips["forecast_cu"], 0.4 + 2.13)
+        self.assertAlmostEqual(clips["overrun_cu"], 3.43 - 2.13)
+        self.assertEqual(clips["no_forecast"], 2)   # the two entries that predate the recorded forecast
+        # the re-run keeps its settled figure, never its forecast; the open reservation and the other title are out
+        self.assertEqual(out["open_reservations"], 1)
+        self.assertEqual(out["scenes"], [{"scene": "f01s014", "settled_cu": 6.65}])
+        self.assertNotIn("other-title", json.dumps(out))
+        self.assertAlmostEqual(out["settled_total_cu"], 6.65)
+
+    def test_cost_summary_marks_a_legacy_rn_first_attempt_not_a_fix(self):
+        """Owner 29 Nov: -r1 means a fix. A historical -rN id whose base never existed in the ledger before it
+        (stills-f01s014-scene-r1) is a legacy first attempt; -rN after an earlier job of its base is a fix."""
+        stills = cost_summary(self.entries, "bicharak")["kinds"]["stills"]
+        # scene-r1 and fix-r1 are first attempts (no earlier stills-f01s014-scene / -fix); fix-r2, fix-r3 are fixes
+        self.assertEqual((stills["jobs"], stills["fixes"], stills["legacy_first"]), (4, 2, 2))
+        self.assertEqual(stills["legacy_first_ids"], ["stills-f01s014-fix-r1", "stills-f01s014-scene-r1"])
+        e = lambda jid: {"job_id": jid, "title": "t", "month": "2026-11", "units": 1.0, "state": "settled",
+                         "forecast_units": 1.0}
+        k = cost_summary([e("stills-f01s001"), e("stills-f01s001-r1"), e("stills-f01s002-r1")], "t")["kinds"]["stills"]
+        self.assertEqual((k["jobs"], k["fixes"], k["legacy_first"], k["legacy_first_ids"]),
+                         (3, 1, 1, ["stills-f01s002-r1"]))
+        code, text = self.cost_report([e("stills-f01s001"), e("stills-f01s001-r1"), e("stills-f01s002-r1")])
+        self.assertEqual(code, 0, text)
+        row = next(line for line in text.splitlines() if line.startswith("stills"))
+        self.assertEqual(row.split()[5:7], ["1", "1"])                        # fixes, legacy first attempts
+        self.assertIn("stills-f01s002-r1: legacy -r1 first attempt (no earlier job of its base), not a fix", text)
+
+    def test_a_tailed_fix_follows_its_tailed_first_attempt(self):
+        """Fix round 1, I1: x-r1-house was refused after its first attempt x-house existed, and the refusal said to
+        build x-house. The tail is part of the lineage in first_attempt_id and earlier_attempt alike."""
+        from eav.budget import earlier_attempt, first_attempt_id
+        self.assertEqual(first_attempt_id("x-r1-house"), "x-house")
+        self.assertEqual(earlier_attempt("x-r1-house", ["x-house"]), "x-house")
+        self.assertEqual(earlier_attempt("x-r2-house", ["x-r1-house"]), "x-r1-house")
+        self.assertIsNone(earlier_attempt("x-r2-house", ["x-r1-judge"]))      # another lineage's fix
+        self.assertEqual(earlier_attempt("x-r8-house", ["x"]), "x")           # the bare base still counts
+        self.assertIsNone(earlier_attempt("x-r1-house", ["y-house"]))
+
+    def test_only_a_real_split_counts_as_an_earlier_session(self):
+        """Fix round 1, M4: base-K matched unrelated ids (stills-film-01 for stills-film-r1, a-7 for a-r1). A split
+        job always leaves base-1 and base-2, so only those make the sessions an earlier job."""
+        from eav.budget import earlier_attempt
+        self.assertIsNone(earlier_attempt("stills-film-r1", ["stills-film-01"]))
+        self.assertIsNone(earlier_attempt("a-r1", ["a-7"]))
+        self.assertEqual(earlier_attempt("clips-x-r1", ["clips-x-1", "clips-x-2"]), "clips-x-1")
+        self.assertEqual(earlier_attempt("clips-x-r1-house", ["clips-x-house-2", "clips-x-house-1"]), "clips-x-house-2")
+
+    def test_reserve_keeps_its_forecast_through_settle(self):
+        with tempfile.TemporaryDirectory() as t:
+            led = Ledger(Path(t) / "l.json")
+            led.reserve("a", "2026-11", 2.0, "clips-f01s001-r1")
+            led.settle("clips-f01s001-r1", 1.5)
+            e = led._load()[0]
+            self.assertEqual((e["units"], e["forecast_units"]), (1.5, 2.0))
+
+    def test_cost_report_estimate_says_how_many_scenes_it_rests_on(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = cli.main(["cost-report", "--ledger", str(FIXTURE), "--title", "bicharak", "--scenes", "10"])
+        text = out.getvalue()
+        self.assertEqual(code, 0)
+        self.assertIn("Estimate for 10 scene(s): 10 x 6.65 CU", text)
+        self.assertIn("based on 1 scene(s) (f01s014)", text)
+        self.assertIn("An estimate, not a forecast", text)
+
+    def cost_report(self, entries, *extra):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = Path(tmp.name) / "report-ledger.json"
+        path.write_text(json.dumps(entries), encoding="utf-8")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = cli.main(["cost-report", "--ledger", str(path), "--title", "t", *extra])
+        return code, out.getvalue()
+
+    def test_cost_report_estimate_is_the_median_of_several_scenes(self):
+        """Task 4 minor: the median was exercised on one scene only."""
+        e = lambda jid, units: {"job_id": jid, "title": "t", "month": "2026-11", "units": units, "state": "settled",
+                                "forecast_units": units}
+        code, text = self.cost_report([e("stills-f01s001", 1.0), e("stills-f01s002", 5.0), e("clips-f01s002", 1.0),
+                                       e("stills-f01s003", 2.0)], "--scenes", "4")
+        self.assertEqual(code, 0, text)
+        self.assertIn("Estimate for 4 scene(s): 4 x 2.00 CU", text)          # median of 1, 6, 2
+        code, text = self.cost_report([e("stills-f01s001", 1.0), e("stills-f01s002", 4.0)], "--scenes", "2")
+        self.assertIn("2 x 2.50 CU", text)                                   # even count: the mean of the middle two
+
+    def test_cost_report_refuses_fewer_than_one_scene(self):
+        """Task 4 minor: --scenes 0 or below was accepted."""
+        for n in ("0", "-3"):
+            code, text = self.cost_report([], "--scenes", n)
+            self.assertEqual(code, 2, text)
+            self.assertIn("at least one scene", text)
+
+    def test_cost_report_shows_n_a_without_a_recorded_forecast(self):
+        """Task 4 minor: the n/a forecast display and the partial no_forecast note were untested."""
+        old = {"job_id": "stills-f01s001", "title": "t", "month": "2026-11", "units": 1.0, "state": "settled"}
+        code, text = self.cost_report([old])
+        row = next(line for line in text.splitlines() if line.startswith("stills"))
+        self.assertEqual(row.split()[3:5], ["n/a", "n/a"])
+        self.assertIn("(1 of 1 without a recorded forecast)", row)
+        code, text = self.cost_report([old, {**old, "job_id": "stills-f01s002", "forecast_units": 0.5}])
+        row = next(line for line in text.splitlines() if line.startswith("stills"))
+        self.assertEqual(row.split()[3:5], ["0.50", "0.50"])                  # the recorded one, its overrun
+        self.assertIn("(1 of 2 without a recorded forecast)", row)
+
+    def test_cost_summary_counts_a_resume_chain_forecast_and_overrun_together(self):
+        """Final review Important 1: settle books the job's entry at most its reservation and the excess on the
+        last resume, so a per-entry overrun hid the chain's. Job 2.8 + resume 2.8 settled at 7.0: forecast 5.6,
+        overrun 1.4."""
+        with tempfile.TemporaryDirectory() as t:
+            led = Ledger(Path(t) / "l.json")
+            led.reserve("t", "2026-11", 2.8, "clips-f01s001")
+            led.reserve("t", "2026-11", 2.8, "clips-f01s001-resume-1", resume_of="clips-f01s001")
+            led.settle("clips-f01s001", 7.0)
+            entries = led._load()
+        clips = cost_summary(entries, "t")["kinds"]["clips"]
+        self.assertEqual((clips["jobs"], clips["resumes"], clips["no_forecast"]), (1, 1, 0))
+        self.assertEqual((clips["settled_cu"], clips["forecast_cu"], clips["overrun_cu"]), (7.0, 5.6, 1.4))
+        code, text = self.cost_report(entries)
+        row = next(line for line in text.splitlines() if line.startswith("clips"))
+        self.assertEqual(row.split()[1:5], ["1", "7.00", "5.60", "1.40"])
+
+    def test_cost_report_shows_n_a_for_a_chain_without_a_recorded_forecast(self):
+        """A chain whose job recorded no forecast is n/a, never 0.00, even when its resume recorded one."""
+        e = lambda jid, units, **kw: {"job_id": jid, "title": "t", "month": "2026-11", "units": units,
+                                      "state": "settled", **kw}
+        for resume in (e("clips-f01s001-resume-1", 2.0, resume_of="clips-f01s001"),
+                       e("clips-f01s001-resume-1", 2.0, resume_of="clips-f01s001", forecast_units=1.0)):
+            entries = [e("clips-f01s001", 1.0), resume]
+            clips = cost_summary(entries, "t")["kinds"]["clips"]
+            self.assertEqual((clips["no_forecast"], clips["forecast_cu"], clips["overrun_cu"]), (1, 0.0, 0.0))
+            code, text = self.cost_report(entries)
+            row = next(line for line in text.splitlines() if line.startswith("clips"))
+            self.assertEqual(row.split()[3:5], ["n/a", "n/a"])
+            self.assertIn("(1 of 1 without a recorded forecast)", row)
+
+    def test_cost_report_stops_on_a_title_with_nothing_settled(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = cli.main(["cost-report", "--ledger", str(FIXTURE), "--title", "nobody"])
+        self.assertEqual(code, 2)

@@ -25558,6 +25558,31 @@
       },
       "path": "narration/narration-4d5c214c-c2of2-u1/f01s058-004.wav",
       "sha256": "4d9201b8e22bb127939dffeef1723a12802cfd310666a7ac95d3384ca77bfe9f"
+    },
+    {
+      "bytes": 2756,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "94db772d9675b75375d39d382a7f0998f6e4fe4b2d6ca96a93209d8090b98349"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/samapti/maison/bundle"
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "be0b38e1006f2b0696617d7198f69bfd5ea5c67c53d4fc12c6afce4782cf9879"
+    },
+    {
+      "bytes": 3222,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "94db772d9675b75375d39d382a7f0998f6e4fe4b2d6ca96a93209d8090b98349"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/samapti/maison/bundle",
+        "narration_only": true
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "d3d83f01d947d3cecd6666219243fb3785e626c3f5083b7ba356224fc440214f"
     }
   ],
   "created_at": "2026-11-26T03:54:10.892127+00:00",
@@ -28273,6 +28298,49 @@
       },
       "result": "scored",
       "stage": "quality"
+    },
+    {
+      "at": "2026-11-29T19:48:32.434730+00:00",
+      "detail": {
+        "audio_sha256": [
+          "94db772d9675b75375d39d382a7f0998f6e4fe4b2d6ca96a93209d8090b98349"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/samapti/maison/bundle",
+        "qc_accepted": [],
+        "quality": {
+          "narration-4d5c214c": {
+            "accepted": false,
+            "score": 93.2,
+            "takes_set_sha256": "5d79848f87395cb57c6be20e0b174049d5eebbb34558397ec1ad8ed975c0524d"
+          }
+        },
+        "suspect_truncated": [],
+        "timing_json_sha256": "72a9b54335007be1d86422d1947d463303c8e93a8756c0d0a60bd3475b213519"
+      },
+      "result": "drafted",
+      "stage": "bundle_audio"
+    },
+    {
+      "at": "2026-11-29T19:48:32.491735+00:00",
+      "detail": {
+        "approval_sha256": "115bd94474a99cc0753ce75c1503bd0c0260c42332bd2aabab06d3ea2459b959",
+        "audio_sha256": [
+          "94db772d9675b75375d39d382a7f0998f6e4fe4b2d6ca96a93209d8090b98349"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/samapti/maison/bundle",
+        "jobs": [
+          {
+            "job_id": "narration-4d5c214c",
+            "score": 93.2,
+            "takes_set_sha256": "5d79848f87395cb57c6be20e0b174049d5eebbb34558397ec1ad8ed975c0524d"
+          }
+        ],
+        "qc_accepted": [],
+        "suspect_truncated": [],
+        "timing_json_sha256": "72a9b54335007be1d86422d1947d463303c8e93a8756c0d0a60bd3475b213519"
+      },
+      "result": "narration_only",
+      "stage": "bundle_audio"
     }
   ],
   "ledger": "../allowance-ledger.json",

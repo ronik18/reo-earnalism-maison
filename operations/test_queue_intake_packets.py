@@ -104,3 +104,81 @@ class QueueIntakePacketsTests(TestCase):
         self.assertEqual(ReviewItem.objects.count(), 0)
         run('--slug', 'two')
         self.assertEqual({i.summary['edition_slug'] for i in ReviewItem.objects.all()}, {'two'})
+
+    # --- audio clearance records (Monday page, D8) ---------------------------------------------------
+    def audio_record(self, slug, name=None, **override):
+        evidence = self.root / 'docs' / 'evidence'
+        evidence.mkdir(parents=True, exist_ok=True)
+        doc = {'schema': 'earnalism.audiovisual-clearance-evidence.v1', 'edition_slug': slug,
+               'status': 'DRAFT_PENDING_OWNER_APPROVAL', 'owner_approval': None, 'audio_sha256': ['a' * 64],
+               'formats': ['reader', 'audio'], 'dry_narration': True,
+               'narration_only_release': {'jobs': [{'job_id': 'narration-1', 'score': 92.8, 'takes_set_sha256': 'c' * 12 + 'd' * 52}]}}
+        doc.update(override)
+        path = evidence / (name or f'audiovisual-clearance-{slug}-20261130.json')
+        path.write_text(json.dumps(doc))
+        return path
+
+    def audio_bundle(self, slug, sha='a' * 64, duration_ms=1745112):
+        bundle = self.root / 'production' / 'audiovisual' / slug / 'maison' / 'bundle'
+        bundle.mkdir(parents=True)
+        (bundle / 'timing.json').write_text(json.dumps({'units': [], 'provenance': {'units': {'u1': {
+            'mp3_sha256': sha, 'mp3_duration_ms': duration_ms}}}}))
+
+    def test_queues_pending_audio_clearance_records(self):
+        self.packet('apad')
+        (self.root / 'library' / 'intake' / 'apad' / 'manifest.json').write_text(
+            json.dumps({'edition': {'slug': 'apad', 'title': 'আপদ'}}, ensure_ascii=False))
+        self.audio_bundle('apad')
+        self.audio_record('apad')
+        self.audio_record('didi')  # no bundle on file: queued, but the line states no duration
+        out = run()
+        self.assertIn('apad: clearance docs/evidence/audiovisual-clearance-apad-20261130.json queued', out)
+        item = ReviewItem.objects.get(ref='docs/evidence/audiovisual-clearance-apad-20261130.json')
+        self.assertEqual((item.kind, item.status), ('clearance', 'pending'))
+        self.assertEqual(item.summary, {'edition_slug': 'apad', 'title':
+            'আপদ: Listen, narration only (no background score), 29:05, score 92.8, takes cccccccccccc'})
+        from operations import review
+        self.assertEqual(item.sha256, review.file_sha256(item.ref))
+        other = ReviewItem.objects.get(ref='docs/evidence/audiovisual-clearance-didi-20261130.json')
+        self.assertEqual(other.summary['title'],
+                         'didi: Listen, narration only (no background score), duration not on file, score 92.8, takes cccccccccccc')
+        self.assertIn('already queued', run())
+        self.assertEqual(ReviewItem.objects.filter(ref__contains='audiovisual-clearance').count(), 2)
+        # --slug narrows the audio records too.
+        ReviewItem.objects.all().delete()
+        run('--slug', 'apad')
+        self.assertEqual(set(ReviewItem.objects.filter(ref__contains='audiovisual').values_list('summary__edition_slug', flat=True)), {'apad'})
+
+    def test_skips_approved_or_non_pending_audio_records(self):
+        self.audio_record('a1', status='OWNER_APPROVED', owner_approval={'by': 'owner', 'at': '2026-11-28'})
+        self.audio_record('a2', status='DRAFT_NOT_APPROVED: complete it')
+        self.audio_record('a3', owner_approval={'by': 'someone', 'at': '2026-11-30'})
+        self.audio_record('a4', schema='other.v1')
+        self.audio_record('a5', name='audiovisual-clearance-other-slug-20261130.json')  # file name names another edition
+        self.audio_record('a6', name='audiovisual-clearance-20261130.json')
+        out = run('--dry-run') + run()
+        self.assertEqual(ReviewItem.objects.count(), 0)
+        for slug in ('a1', 'a2', 'a3', 'a4'):
+            self.assertIn(f'{slug}: audio clearance audiovisual-clearance-{slug}-20261130.json skipped (not pending owner approval)', out)
+        self.assertNotIn('would queue', out)
+
+    def test_skips_film_records(self):
+        self.audio_record('bicharak', name='audiovisual-clearance-bicharak-film-20261130.json', formats=['reader', 'video'])
+        self.audio_record('b2', name='audiovisual-clearance-b2-film-20261130.json', kind='film')
+        self.audio_record('b3', formats=['reader', 'audio', 'video'])
+        out = run()
+        self.assertEqual(ReviewItem.objects.count(), 0)
+        self.assertIn('bicharak: audiovisual-clearance-bicharak-film-20261130.json skipped (not an audio record)', out)
+        self.assertIn('b2: audiovisual-clearance-b2-film-20261130.json skipped (not an audio record)', out)
+        self.assertIn('b3: audiovisual-clearance-b3-20261130.json skipped (not an audio record)', out)
+
+    def test_label_comes_from_the_record(self):
+        self.audio_record('scored', dry_narration=False)
+        self.audio_record('norelease', narration_only_release=None)
+        self.audio_record('dry')
+        run()
+        titles = {i.summary['edition_slug']: i.summary['title'] for i in ReviewItem.objects.all()}
+        self.assertEqual(titles['scored'], 'scored: Listen audio, duration not on file, score 92.8, takes cccccccccccc')
+        self.assertEqual(titles['norelease'], 'norelease: Listen audio, duration not on file, score ?, takes ?')
+        self.assertEqual(titles['dry'],
+                         'dry: Listen, narration only (no background score), duration not on file, score 92.8, takes cccccccccccc')

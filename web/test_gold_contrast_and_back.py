@@ -81,8 +81,8 @@ class SingleBackLinkTests(TestCase):
         html = response.content.decode()
         self.assertEqual(html.count('class="room-back"'), 1)
         self.assertIn(f'<a class="room-back" href="/en/titles/{EN}/">', html)
-        toolbar = re.search(r'<div class="focus-toolbar">(.*?)</div>', html, re.S).group(1)
-        self.assertNotIn("<a", toolbar)
+        # The reader's tools live in the header toolbar (block header_tools); no second focus toolbar.
+        self.assertNotIn('class="focus-toolbar"', html)
         backs = re.findall(r'<a\b[^>]*href="/en/titles/' + EN + r'/"[^>]*>', html)
         self.assertEqual([tag for tag in backs if "room-back" in tag], [f'<a class="room-back" href="/en/titles/{EN}/">'])
 

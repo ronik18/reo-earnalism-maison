@@ -53,10 +53,16 @@ class FilmScoreCommandTests(unittest.TestCase):
         return run("social", "--root", self.root, "--site", "https://theearnalism.com",
                    "--title", "The Selfish Giant", "--author", "Oscar Wilde", *extra)
 
+    def edit_record(self, change):
+        """Rewrite record.json on disk: Record._save merges its own appends with the file (append-only
+        lists), so an edit of rec.data alone would be merged back."""
+        path = self.root / "record.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        change(data)
+        path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
     def drop_scores(self):
-        rec = Record.load(self.root)
-        rec.data["events"] = [e for e in rec.data["events"] if e["result"] != "film_scored"]
-        rec._save()
+        self.edit_record(lambda d: d.update(events=[e for e in d["events"] if e["result"] != "film_scored"]))
 
     def low(self, score=61.5):
         """film-score with a stubbed score_film below the gate."""
@@ -107,9 +113,8 @@ class FilmScoreCommandTests(unittest.TestCase):
         self.assertIsNone(cli._film_score_next(Record.load(self.root), "film-01", "--root x", low_only=True))
 
     def test_gate_refuses_a_stale_score(self):
-        rec = Record.load(self.root)
-        next(e for e in reversed(rec.data["events"]) if e["result"] == "film_scored")["detail"]["film_sha256"] = "0" * 64
-        rec._save()
+        self.edit_record(lambda d: next(e for e in reversed(d["events"]) if e["result"] == "film_scored")[
+            "detail"].update(film_sha256="0" * 64))
         code, out = run("qc", "--root", self.root)
         self.assertEqual(code, 2, out)
         self.assertIn("of another cut", out)

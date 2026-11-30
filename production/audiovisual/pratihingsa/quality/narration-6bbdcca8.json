@@ -6,7 +6,7 @@
     "edges": 5.0,
     "level": 15.0,
     "pacing": 2.5,
-    "truncation": 27.2
+    "truncation": 30.0
   },
   "chunk_job_ids": [
     "narration-6bbdcca8-c1of2",
@@ -26,20 +26,6 @@
       "rate": 3.0,
       "redo_rounds": 1,
       "unit_key": "f01s003-004",
-      "voice": "Aditi"
-    },
-    {
-      "action": "redo",
-      "chars": 38,
-      "flags": [
-        {
-          "category": "truncation",
-          "detail": "190.0 chars/s vs 12.2 typical: words likely missing"
-        }
-      ],
-      "rate": 190.0,
-      "redo_rounds": 0,
-      "unit_key": "f01s004-005",
       "voice": "Aditi"
     },
     {
@@ -176,15 +162,16 @@
     "edges": 0,
     "level": 0,
     "pacing": 9,
-    "truncation": 1
+    "truncation": 0
   },
   "job_id": "narration-6bbdcca8",
   "lines": 269,
-  "minutes": 37.57,
+  "minutes": 37.61,
   "quality_min": 80.0,
   "replaced_units": {
     "f01s002-004": "narration-6bbdcca8-c1of2-u2",
     "f01s003-004": "narration-6bbdcca8-c1of2-u2",
+    "f01s004-005": "narration-6bbdcca8-c1of2-u3",
     "f01s011-003": "narration-6bbdcca8-c1of2-u2",
     "f01s014-006": "narration-6bbdcca8-c1of2-u2",
     "f01s014-007": "narration-6bbdcca8-c1of2-u1",
@@ -195,8 +182,8 @@
     "f01s033-006": "narration-6bbdcca8-c1of2-u2"
   },
   "schema": "eav.quality/1",
-  "score": 83.3,
-  "takes_set_sha256": "f0d20816f747602cea4a61eb35fed1bbfa02934c297c526c456018566bfba9cd",
+  "score": 86.1,
+  "takes_set_sha256": "5b68fd42607d7fcd01135840db639746f3d855eb40df103b1109f68efae0523c",
   "takes_sha256": {
     "f01s001-001": "610703da6e367e9f2f65a938c8bd0202ae0cf81c3f0d512f5eba3a463838168d",
     "f01s001-002": "85da6da2b2be0b608b4ed08f1b67e8acfea18428beedcfc5435404aca8c00b88",
@@ -224,7 +211,7 @@
     "f01s004-002": "950988bbca4671792a465102d77fd9c89fdfd58e31155f57d4fb2ad74fafd7ae",
     "f01s004-003": "843d4c1392a71c456a0ba023d61e966fca2e3cc05c49d124d10e24d0bbb40167",
     "f01s004-004": "824135a97a2add992c9608b2b63bcfc4efd77a0d993178173606144facfd587d",
-    "f01s004-005": "ba6af9f6df1a7566ff284172967309f98f1751a206e59bc99d8cb1580b308c82",
+    "f01s004-005": "c8077c2a5ef6875aa3b817dbf3d66a1fd9b5dcb3a57b0b23635192b31423deaa",
     "f01s004-006": "59d6bf4ec75c7934f5fba8f0a8ec7511af895a4cdcfe1780fda8fe1a7e137e20",
     "f01s004-007": "0c88d15001718d29dd39d83d9ac52c2951e7147a1b54251dbea01db114899654",
     "f01s005-001": "d37b1a88fa2d548e96f557b4bcbaabb174d1573e9a18b28cb11d00be936bae39",

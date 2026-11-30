@@ -1,0 +1,67 @@
+{
+  "audio_sha256": [
+    "3b8d916f25da3f9986fbe7781519bcb37b172f3a89b330ee77e2276fb6bced17"
+  ],
+  "cover_provenance": null,
+  "dry_narration": true,
+  "edition_id": "439e8f15-d679-4137-a2c0-9af5e1eccc5f",
+  "edition_slug": "apad",
+  "formats": [
+    "reader",
+    "audio"
+  ],
+  "generators": [
+    {
+      "job_ids": [
+        "narration-35c43644",
+        "narration-35c43644-u1",
+        "narration-35c43644-u1",
+        "narration-35c43644-u1",
+        "narration-35c43644-u1",
+        "narration-35c43644-u1",
+        "narration-35c43644-u1"
+      ],
+      "licence": "Apache-2.0",
+      "model": "ai4bharat/indic-parler-tts",
+      "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca",
+      "voice": "bn_arnav::story"
+    }
+  ],
+  "music": null,
+  "narration_only_release": {
+    "approval_file": "maison/narration-only-approval.json",
+    "approval_sha256": "f74a9f3ad878d302038e5958df5bf471299337f7891aa8d5061f6bca62eb1738",
+    "decision": "Go with second",
+    "films_required": false,
+    "jobs": [
+      {
+        "job_id": "narration-35c43644",
+        "score": 92.8,
+        "takes_set_sha256": "3307627acf35adfbb7a7088a50f51a63d27ff1760475079fd988ef5faf8b8e83"
+      }
+    ],
+    "score_bed": null
+  },
+  "owner_approval": null,
+  "owner_approval_required": {
+    "at": "<ISO 8601 time>",
+    "by": "<who approved>"
+  },
+  "owner_must_complete": [
+    "territories",
+    "term_per_territory",
+    "text_source_licence",
+    "cover_provenance",
+    "status",
+    "owner_approval"
+  ],
+  "schema": "earnalism.audiovisual-clearance-evidence.v1",
+  "source_content_sha256": "97ca7a18f11d6f1f1cf5bb32abf0386a660011da91b798c87ebac002701f6c5f",
+  "source_revision_id": "9c0978d5-f98e-4308-914c-bc7d7d33d667",
+  "status": "DRAFT_NOT_APPROVED: complete territories, term per territory, text-source licence and cover provenance, then obtain the owner's approval; this CLI never marks clearance",
+  "term_per_territory": {},
+  "territories": [],
+  "territories_note": "must equal the active whitelist (contracts/publication-policy.json / MAISON_PUBLICATION_TERRITORIES)",
+  "text_source_licence": null,
+  "timing_json_sha256": "8ebd13d537ed3d02c2716c2be92e38ffdfc3e0e2328d8d7c56d2881f977d717f"
+}

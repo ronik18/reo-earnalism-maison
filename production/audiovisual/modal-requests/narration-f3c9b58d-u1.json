@@ -1,0 +1,56 @@
+{
+  "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 852012,
+      "path": "f01s008-003.wav",
+      "sha256": "d9daff5e2ad32c99aac1cbcf5a865c2f7ce3c3bc57268774490eb44dc87e0857"
+    },
+    {
+      "bytes": 450604,
+      "path": "f01s024-001.wav",
+      "sha256": "f138560b88a9e7aa0355b1a10f8202ac4c6022588ad6e5a242d482236f4dc074"
+    },
+    {
+      "bytes": 4164,
+      "path": "inputs.zip",
+      "sha256": "20ea6065bc03f8ea2b783ac7185af9b470252b3ec381e102ecb967af2258e405"
+    },
+    {
+      "bytes": 941,
+      "path": "manifest.json",
+      "sha256": "294e82ec324b557ef2095206bea0978711bb73bc4c810582cd1fb3edea9adcf9"
+    },
+    {
+      "bytes": 438,
+      "path": "progress.jsonl",
+      "sha256": "fba6eb6c45714f3e99e9204e8a8e7256ff55af6e368cfbb488b9c809ec6e4de0"
+    },
+    {
+      "bytes": 444,
+      "path": "sessions.jsonl",
+      "sha256": "3f67344e8ba74b78ecb95d0fe3bf9c05767841a748e2dc6e8f16535d37e7764b"
+    }
+  ],
+  "finished_at": "2026-11-29T21:17:55+00:00",
+  "gpu": "L4",
+  "job_id": "narration-f3c9b58d-u1",
+  "modal_contacted_at": "2026-11-29T21:11:00+00:00",
+  "pending_run_id": "narration-f3c9b58d-u1#1",
+  "r2_prefix": "gpu-jobs/kshudhita-pashan/narration-f3c9b58d-u1/run-1/",
+  "requested_at": "2026-11-29T20:12:56+00:00",
+  "run": {
+    "error": null,
+    "run_id": "narration-f3c9b58d-u1#1",
+    "seconds": 403.727782436,
+    "status": "ok",
+    "usd": 0.11203445962599
+  },
+  "schema": "earnalism.modal-request.v1",
+  "seconds": 403.727782436,
+  "status": "done",
+  "title_root": "production/audiovisual/kshudhita-pashan",
+  "usd": 0.11203445962599,
+  "worst_case_usd": 0.580253
+}

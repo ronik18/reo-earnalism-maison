@@ -3,20 +3,31 @@ import { PreviewBoundary, FormatSwitch } from "./media-sheets";
 import { useEffect, useRef, useState } from "react";
 import { mountIsland, closePlayer } from "./lifecycle";
 import { api, ApiError, errorText, readBootstrap, session, t } from "./api";
-import { sleepDeadline, timerExpired, validReturnPath } from "./state";
-interface Chapter {
+import { IconButton } from "./icon-button";
+import { currentHighlight, PLAYBACK_EVENT, PLAYBACK_REQUEST_EVENT, type FollowMap, type PlaybackDetail } from "./sentences";
+import { mediaMetadataFor, recallSpeed, rememberSpeed, activeMarkerIndex, afterPartEnds, clockLabel, placeTitle, positionLabel, seekTarget, sleepTick, validReturnPath, withRendition } from "./state";
+interface Rendition {
   asset_id: string;
-  unit_id: string;
+  quality_kbps: number;
   duration_ms: number;
   sha256: string;
-  quality_kbps: number;
+}
+/** One audio unit, carrying the rendition chosen for the listener plus every prepared rendition. */
+interface Chapter extends Rendition {
+  unit_id: string;
   title: string;
+  markers?: { title: string; start_ms: number }[];
+  renditions?: Rendition[];
 }
 interface Boot {
   edition_id: string;
   edition_revision_id: string;
   title: string;
   locale: string;
+  author?: string;
+  cover_url?: string;
+  cover_width?: number;
+  cover_height?: number;
   chapters: Chapter[];
   reader_url: string;
   reader_available?: boolean;
@@ -52,7 +63,7 @@ function Player({ boot }: { boot: Boot }) {
   const [playing, setPlaying] = useState(false);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
-  const [speed, setSpeed] = useState(1);
+  const [speed, setSpeed] = useState(recallSpeed);
   const [mini, setMini] = useState(false);
   const [, setLocaleVersion] = useState(0);
   const [position, setPosition] = useState(0);
@@ -67,24 +78,74 @@ function Player({ boot }: { boot: Boot }) {
   const pending = useRef<
     { key: string; version: number; body: unknown } | undefined
   >(undefined);
-  const deadline = useRef<number | undefined>(undefined);
-  const endChapter = useRef(false);
+  /** Sleep timer: listening time played so far, and the timer's start and length in that time. */
+  const played = useRef(0);
+  const sleepTimer = useRef<{ setAt: number; ms: number } | undefined>(undefined);
+  const endPart = useRef(false);
+  /** The element's own volume while a fade is dimming it, so it can be put back. */
+  const fadeBase = useRef<number | undefined>(undefined);
   const lastSaved = useRef(0);
   const renewal = useRef(false);
   const activeChapter = useRef(0);
   const saving = useRef(false);
   const conflictRef = useRef(false);
   const [conflict, setConflict] = useState(false);
-  const chapter = boot.chapters[index];
+  const [positions, setPositions] = useState<{ server?: string; device: string }>();
+  const [, setOverrides] = useState<Record<string, Rendition>>({});
+  const overridesRef = useRef<Record<string, Rendition>>({});
+  const actions = useRef({ previous: () => {}, next: () => {} });
+  /** The unit at `i` with any rendition the listener switched to. */
+  function unitAt(i: number): Chapter | undefined {
+    const base = boot.chapters[i];
+    return base && withRendition(base, overridesRef.current[base.unit_id]);
+  }
+  const chapter = unitAt(index) as Chapter;
   const path = `/me/progress/${boot.edition_id}/audio`;
   const fullPlayerPath = useRef(location.pathname);
   const mounted = useRef(true);
   const loadGeneration = useRef(0);
   const previewEnded = useRef(false);
   const previewRenewed = useRef(false);
+  /** Dim the audio to `gain` of the listener's volume; 1 puts the listener's volume back. */
+  function applyFade(gain: number) {
+    const el = audio.current;
+    if (!el) return;
+    if (gain >= 1) {
+      if (fadeBase.current !== undefined) el.volume = fadeBase.current;
+      fadeBase.current = undefined;
+      return;
+    }
+    fadeBase.current ??= el.volume;
+    el.volume = fadeBase.current * gain;
+  }
+  function stopTimer(off = true) {
+    sleepTimer.current = undefined;
+    endPart.current = false;
+    applyFade(1);
+    if (off) setSleep("off");
+  }
+  function chooseTimer(value: string) {
+    applyFade(1);
+    setSleep(value);
+    endPart.current = value === "part";
+    const minutes = Number(value);
+    sleepTimer.current = Number.isFinite(minutes) && minutes > 0 ? { setAt: played.current, ms: minutes * 60000 } : undefined;
+  }
+  /** Name where the server and this device each are, so the listener can choose knowingly. */
+  async function describePositions() {
+    const el = audio.current;
+    const titleOf = (unitId: string | undefined, ms: number) => placeTitle(boot.chapters.find((c) => c.unit_id === unitId), ms);
+    const deviceMs = Math.round((el?.currentTime || 0) * 1000);
+    const device = positionLabel(titleOf(unitAt(activeChapter.current)?.unit_id, deviceMs), deviceMs);
+    setPositions({ device, server: "" });
+    try {
+      const latest = await api<Progress>(path);
+      if (latest.location) setPositions({ device, server: positionLabel(titleOf(latest.location.unit_id, latest.location.position_ms), latest.location.position_ms) });
+    } catch { /* the prompt says the saved position is unavailable */ }
+  }
   async function persist(keepalive = false) {
     const element = audio.current,
-      c = boot.chapters[activeChapter.current];
+      c = unitAt(activeChapter.current);
     if (boot.preview || boot.authenticated === false) return;
     if (
       !element ||
@@ -123,6 +184,7 @@ function Player({ boot }: { boot: Boot }) {
       if (error instanceof ApiError && error.status === 412) {
         conflictRef.current = true;
         setConflict(true);
+        void describePositions();
       }
       throw error;
     } finally {
@@ -160,8 +222,10 @@ function Player({ boot }: { boot: Boot }) {
       setBusy(false);
     }
   }
-  async function load(i: number, at = 0, autoplay = false) {
-    const c = boot.chapters[i];
+  /** `pick` is a rendition the listener asked for; it becomes the unit's rendition only once its grant is approved. */
+  async function load(i: number, at = 0, autoplay = false, pick?: Rendition) {
+    const base = unitAt(i);
+    const c = base && withRendition(base, pick);
     if (!c) return;
     const generation = ++loadGeneration.current;
     setBusy(true);
@@ -194,6 +258,7 @@ function Player({ boot }: { boot: Boot }) {
       const el = audio.current!;
       grant.current = next;
       activeChapter.current = i;
+      if (pick) setRendition(c.unit_id, pick);
       setIndex(i);
       el.src = source;
       el.playbackRate = speed;
@@ -227,9 +292,12 @@ function Player({ boot }: { boot: Boot }) {
         progress.current = p;
         const found = boot.chapters.findIndex((c) =>
           boot.start_asset_id
-            ? c.asset_id === boot.start_asset_id
+            ? c.asset_id === boot.start_asset_id || !!c.renditions?.some((r) => r.asset_id === boot.start_asset_id)
             : c.unit_id === p.location?.unit_id,
         );
+        const startUnit = boot.chapters[found];
+        const startRendition = boot.start_asset_id && startUnit?.asset_id !== boot.start_asset_id ? startUnit?.renditions?.find((r) => r.asset_id === boot.start_asset_id) : undefined;
+        if (startUnit && startRendition) setRendition(startUnit.unit_id, startRendition);
         void load(
           Math.max(0, found),
           boot.start_asset_id
@@ -239,43 +307,48 @@ function Player({ boot }: { boot: Boot }) {
         );
       })
       .catch((e) => setStatus(errorText(e)));
+    let lastTick = performance.now();
     const timer = window.setInterval(() => {
       const el = audio.current;
+      const now = performance.now();
+      const elapsed = now - lastTick;
+      lastTick = now;
       if (!el) return;
-      if (timerExpired(deadline.current, performance.now())) {
+      const unit = unitAt(activeChapter.current);
+      const tick = sleepTick({
+        paused: el.paused,
+        ended: el.ended,
+        elapsedMs: elapsed,
+        playedMs: played.current,
+        timer: sleepTimer.current,
+        endOfPart: endPart.current,
+        unitMs: Number.isFinite(el.duration) && el.duration > 0 ? el.duration * 1000 : unit?.duration_ms ?? Infinity,
+        currentMs: el.currentTime * 1000,
+        rate: el.playbackRate,
+      });
+      played.current = tick.playedMs;
+      if (tick.action === "stop") {
         el.pause();
-        deadline.current = undefined;
-        setSleep("off");
+        stopTimer();
         setStatus(t("sleep_finished"));
-      }
-      if (!el.paused && performance.now() - lastSaved.current >= 15000)
+      } else applyFade(tick.gain);
+      if (!el.paused && now - lastSaved.current >= 15000)
         void persist().catch((e) => setStatus(errorText(e)));
-    }, 1000);
+    }, 250);
     const hidden = () => {
       if (document.hidden) void persist(true).catch(() => {});
     };
     document.addEventListener("visibilitychange", hidden);
     if ("mediaSession" in navigator) {
-      if ("MediaMetadata" in window) navigator.mediaSession.metadata = new MediaMetadata({title: boot.title});
-      navigator.mediaSession.setActionHandler("play", () => {
+      const session = navigator.mediaSession;
+      session.setActionHandler("play", () => {
         void audio.current?.play().catch((e) => setStatus(errorText(e)));
       });
-      navigator.mediaSession.setActionHandler("pause", () =>
-        audio.current?.pause(),
-      );
-      navigator.mediaSession.setActionHandler("seekbackward", () => {
-        if (audio.current)
-          audio.current.currentTime = Math.max(
-            0,
-            audio.current.currentTime - 15,
-          );
-      });
-      navigator.mediaSession.setActionHandler("seekforward", () => {
-        if (audio.current)
-          audio.current.currentTime = Math.min(
-            boot.preview ? boot.preview.duration_ms / 1000 : audio.current.duration,
-            audio.current.currentTime + 15,
-          );
+      session.setActionHandler("pause", () => audio.current?.pause());
+      session.setActionHandler("seekbackward", () => skip(-15));
+      session.setActionHandler("seekforward", () => skip(30));
+      session.setActionHandler("seekto", (details) => {
+        if (audio.current && typeof details.seekTime === "number" && Number.isFinite(details.seekTime)) audio.current.currentTime = seekTarget(0, details.seekTime, durationBound());
       });
     }
     return () => {
@@ -292,6 +365,9 @@ function Player({ boot }: { boot: Boot }) {
           "pause",
           "seekbackward",
           "seekforward",
+          "seekto",
+          "previoustrack",
+          "nexttrack",
         ] as MediaSessionAction[])
           navigator.mediaSession.setActionHandler(key, null);
     };
@@ -299,6 +375,38 @@ function Player({ boot }: { boot: Boot }) {
   useEffect(() => {
     if (audio.current) audio.current.playbackRate = speed;
   }, [speed]);
+  actions.current = { previous: () => void nextChapter(index - 1), next: () => void nextChapter(index + 1) };
+  useEffect(() => {
+    if (!("mediaSession" in navigator) || !chapter) return;
+    const session = navigator.mediaSession;
+    if ("MediaMetadata" in window) session.metadata = new MediaMetadata(mediaMetadataFor(boot, chapter));
+    session.setActionHandler("previoustrack", index > 0 ? () => actions.current.previous() : null);
+    session.setActionHandler("nexttrack", index < boot.chapters.length - 1 ? () => actions.current.next() : null);
+  }, [index, chapter?.asset_id, chapter?.title]);
+  /** Upper bound in seconds for seeking: the sample clip, else this unit's rendition. */
+  function durationBound(): number {
+    const ms = boot.preview ? boot.preview.duration_ms : unitAt(activeChapter.current)?.duration_ms;
+    return ms ? ms / 1000 : NaN;
+  }
+  function skip(delta: number) {
+    const el = audio.current;
+    if (el) el.currentTime = seekTarget(el.currentTime, delta, durationBound());
+  }
+  function syncPositionState() {
+    const el = audio.current;
+    if (!el || !("mediaSession" in navigator) || !navigator.mediaSession.setPositionState) return;
+    const duration = Number.isFinite(el.duration) && el.duration > 0 ? el.duration : durationBound();
+    if (!Number.isFinite(duration) || duration <= 0) return;
+    try {
+      navigator.mediaSession.setPositionState({ duration, playbackRate: el.playbackRate || 1, position: Math.min(duration, Math.max(0, el.currentTime)) });
+    } catch { /* the browser rejected an inconsistent state; the next update corrects it */ }
+  }
+  function setRendition(unitId: string, rendition: Rendition | undefined) {
+    const next = { ...overridesRef.current };
+    if (rendition) next[unitId] = rendition; else delete next[unitId];
+    overridesRef.current = next;
+    setOverrides(next);
+  }
   async function toggleCompletion() {
     if (!completion || busy || boot.preview) return;
     setBusy(true);
@@ -320,10 +428,30 @@ function Player({ boot }: { boot: Boot }) {
     finally {setBusy(false);}
   }
   async function chooseQuality(value: number) {
-    const target = boot.chapters.findIndex(candidate => candidate.unit_id === chapter.unit_id && candidate.quality_kbps === value);
-    if (target < 0 || busy) return;
-    try { await persist(); await load(target, Math.round((audio.current?.currentTime || 0) * 1000), playing); }
-    catch(error) {setStatus(errorText(error));}
+    const target = chapter.renditions?.find((candidate) => candidate.quality_kbps === value);
+    if (!target || target.asset_id === chapter.asset_id || busy) return;
+    try {
+      await persist();
+      await load(index, Math.round((audio.current?.currentTime || 0) * 1000), playing, target);
+    } catch (error) {
+      setStatus(errorText(error));
+    }
+  }
+  /** Play part `i` from `at` ms: a seek inside the current part, otherwise load that part there. */
+  async function openPart(i: number, at: number) {
+    if (busy) return;
+    const el = audio.current;
+    if (i === index && el && el.src) {
+      el.currentTime = seekTarget(0, at / 1000, durationBound());
+      return;
+    }
+    if (boot.preview) previewRenewed.current = false;
+    try {
+      await persist();
+      await load(i, at, playing);
+    } catch (e) {
+      setStatus(errorText(e));
+    }
   }
   async function nextChapter(i: number) {
     if (busy) return;
@@ -401,6 +529,50 @@ function Player({ boot }: { boot: Boot }) {
       setStatus(errorText(e));
     } finally { setBusy(false); }
   }
+  /** Tell the reader (and anyone else listening) where the narration is. Not announced for the short preview. */
+  function announce(closed = false) {
+    if (boot.preview) return;
+    const el = audio.current;
+    const unit = unitAt(activeChapter.current);
+    if (!closed && (!el || !unit)) return;
+    const detail: PlaybackDetail = {
+      edition_id: boot.edition_id,
+      unit_id: unit?.unit_id || "",
+      asset_id: unit?.asset_id || "",
+      ms: Math.max(0, Math.round((el?.currentTime || 0) * 1000)),
+      playing: !!el && !el.paused && !el.ended,
+      closed,
+    };
+    window.dispatchEvent(new CustomEvent<PlaybackDetail>(PLAYBACK_EVENT, { detail }));
+  }
+  const announcer = useRef(announce);
+  announcer.current = announce;
+  useEffect(() => {
+    const again = () => announcer.current();
+    window.addEventListener(PLAYBACK_REQUEST_EVENT, again);
+    return () => {
+      window.removeEventListener(PLAYBACK_REQUEST_EVENT, again);
+      announcer.current(true);
+    };
+  }, []);
+  const [timings, setTimings] = useState<{ unit_id: string; maps: (FollowMap & { asset_id: string })[] }>();
+  useEffect(() => {
+    if (boot.preview || boot.authenticated === false || boot.reader_available === false || !chapter) return;
+    let cancelled = false;
+    setTimings(undefined);
+    api<{ maps: (FollowMap & { asset_id: string })[] }>(`/content/mappings/${boot.edition_revision_id}?unit_id=${chapter.unit_id}&asset_id=${chapter.asset_id}`)
+      .then((r) => { if (!cancelled) setTimings({ unit_id: chapter.unit_id, maps: r.maps }); })
+      .catch(() => {}); // no timing, no Follow in text link
+    return () => { cancelled = true; };
+  }, [chapter?.unit_id, chapter?.asset_id]);
+  const lastFollow = useRef<{ unit_id: string; anchorId: string; start: number } | undefined>(undefined);
+  const now = timings?.unit_id === chapter?.unit_id
+    ? currentHighlight(timings!.maps.filter((m) => m.asset_id === chapter.asset_id), lastFollow.current?.anchorId ?? null, position * 1000)
+    : undefined;
+  if (now?.anchorId) lastFollow.current = { unit_id: chapter.unit_id, anchorId: now.anchorId, start: now.range?.[0] ?? 0 };
+  // a silent gap keeps the last anchor, so the link (and its focus) stays; another chapter drops it
+  const followAt = lastFollow.current?.unit_id === chapter?.unit_id && timings?.unit_id === chapter?.unit_id ? lastFollow.current : undefined;
+  const playingMarker = activeMarkerIndex(chapter?.markers, position * 1000);
   if (!chapter) return <p className="notice">{t("not_available")}</p>;
   return (
     <section
@@ -412,6 +584,7 @@ function Player({ boot }: { boot: Boot }) {
           <p className="eyebrow">{t("audio")}</p>
           <h1 lang={boot.locale}>{boot.title}</h1>
           <p lang={boot.locale}>{chapter.title}</p>
+          {mini ? null : <p className="fine ai-disclosure">{t("ai_disclosure_audio")}</p>}
         </div>
         <button onClick={() => setMini((v) => !v)} aria-expanded={!mini}>
           {t(mini ? "expand_player" : "minimize_player")}
@@ -431,12 +604,17 @@ function Player({ boot }: { boot: Boot }) {
         controls
         preload="metadata"
         aria-label={chapter.title}
-        onPlay={() => setPlaying(true)}
+        onSeeked={() => announce()}
+        onPlay={() => { announce(); setPlaying(true); if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "playing"; }}
+        onRateChange={syncPositionState}
+        onLoadedMetadata={() => { syncPositionState(); announce(); }}
         onWaiting={() => setBuffering(true)}
         onCanPlay={() => setBuffering(false)}
         onPlaying={() => setBuffering(false)}
         onPause={() => {
+          announce();
           setPlaying(false);
+          if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "paused";
           void persist().catch((e) => setStatus(errorText(e)));
         }}
         onSeeking={() => {
@@ -447,6 +625,8 @@ function Player({ boot }: { boot: Boot }) {
           const el = audio.current;
           if (el) {
             setPosition(el.currentTime);
+            announce();
+            syncPositionState();
             if (boot.preview && el.currentTime * 1000 >= boot.preview.duration_ms) {
               el.pause();
               if (el.currentTime * 1000 > boot.preview.duration_ms) el.currentTime = boot.preview.duration_ms / 1000;
@@ -458,14 +638,11 @@ function Player({ boot }: { boot: Boot }) {
           if (boot.preview) { if (!previewEnded.current) { previewEnded.current = true; setBoundaryOpen(true); } return; }
           void persist()
             .then(() => {
-              if (endChapter.current) {
-                endChapter.current = false;
-                setSleep("off");
+              if (afterPartEnds(index, boot.chapters.length, endPart.current) === "advance") void load(index + 1, 0, true);
+              else if (endPart.current) {
+                stopTimer();
                 setStatus(t("sleep_finished"));
-              } else {
-                const next = boot.chapters.findIndex((candidate, at) => at > index && candidate.unit_id !== chapter.unit_id && candidate.quality_kbps === chapter.quality_kbps);
-                if (next >= 0) void load(next, 0, true);
-              }
+              } else applyFade(1);
             })
             .catch((e) => setStatus(errorText(e)));
         }}
@@ -473,12 +650,20 @@ function Player({ boot }: { boot: Boot }) {
           void retryExpired();
         }}
       />
+      <div className="player-skip">
+        <IconButton label={t("back_15_seconds")} icon="i-skip-back-15" disabled={busy} onClick={() => skip(-15)} />
+        <IconButton label={t("forward_30_seconds")} icon="i-skip-forward-30" disabled={busy} onClick={() => skip(30)} />
+      </div>
       <p role="status" aria-live="polite">
         {buffering ? t("buffering") : status}
       </p>
       {conflict ? (
         <div className="notice">
           <p>{t("conflict")}</p>
+          <dl className="conflict-positions">
+            {positions ? <><dt>{t("position_saved")}</dt>{positions.server ? <dd lang={boot.locale}>{positions.server}</dd> : <dd>{t("position_unavailable")}</dd>}</> : null}
+            {positions ? <><dt>{t("position_device")}</dt><dd lang={boot.locale}>{positions.device}</dd></> : null}
+          </dl>
           <button disabled={busy} onClick={() => void resolveProgress(false)}>
             {t("use_server")}
           </button>
@@ -492,13 +677,17 @@ function Player({ boot }: { boot: Boot }) {
         </div>
       ) : null}
       <div className="player-options" hidden={mini}>
-        {!boot.preview ? <label>{t("audio_quality")}<select value={chapter.quality_kbps} disabled={busy} onChange={e => void chooseQuality(Number(e.target.value))}>{boot.chapters.filter(candidate => candidate.unit_id === chapter.unit_id).map(candidate => <option key={candidate.asset_id} value={candidate.quality_kbps}>{candidate.quality_kbps} kbps</option>)}</select></label> : null}
+        {!boot.preview && (chapter.renditions?.length ?? 0) > 1 ? <label>{t("audio_quality")}<select value={chapter.quality_kbps} disabled={busy} onChange={e => void chooseQuality(Number(e.target.value))}>{chapter.renditions!.map(candidate => <option key={candidate.asset_id} value={candidate.quality_kbps}>{candidate.quality_kbps} kbps</option>)}</select></label> : null}
         {completion && !boot.preview ? <button disabled={busy} aria-pressed={completion.is_complete} onClick={() => void toggleCompletion()}>{t(completion.is_complete ? "uncomplete" : "complete")}</button> : null}
         <label>
           {t("playback_speed")}
           <select
             value={speed}
-            onChange={(e) => setSpeed(Number(e.target.value))}
+            onChange={(e) => {
+              const rate = Number(e.target.value);
+              setSpeed(rate);
+              rememberSpeed(rate);
+            }}
           >
             {[0.75, 1, 1.25, 1.5, 1.75, 2].map((s) => (
               <option key={s} value={s}>
@@ -511,14 +700,7 @@ function Player({ boot }: { boot: Boot }) {
           {t("sleep_timer")}
           <select
             value={sleep}
-            onChange={(e) => {
-              setSleep(e.target.value);
-              endChapter.current = e.target.value === "chapter";
-              deadline.current = sleepDeadline(
-                Number(e.target.value),
-                performance.now(),
-              );
-            }}
+            onChange={(e) => chooseTimer(e.target.value)}
           >
             <option value="off">{t("off")}</option>
             {[5, 15, 30, 60].map((m) => (
@@ -526,7 +708,7 @@ function Player({ boot }: { boot: Boot }) {
                 {m} {t("minutes")}
               </option>
             ))}
-            <option value="chapter">{t("end_of_chapter")}</option>
+            <option value="part">{t("end_of_part")}</option>
           </select>
         </label>
         {boot.reader_available !== false ? <><button disabled={busy || !!boot.preview} onClick={() => { setStatus(""); setSwitchOpen(true); }}>
@@ -534,20 +716,43 @@ function Player({ boot }: { boot: Boot }) {
         </button>
         <a href={validReturnPath(boot.reader_url + chapter.unit_id + "/")}>
           {t("read_from_chapter")}
-        </a></> : null}
+        </a>
+        {followAt ? (
+          <a href={validReturnPath(`${boot.reader_url}${chapter.unit_id}/?anchor=${encodeURIComponent(followAt.anchorId)}&offset=${followAt.start}`)}>
+            {t("follow_in_text")}
+          </a>
+        ) : null}</> : null}
       </div>
       <FormatSwitch open={switchOpen} onClose={() => setSwitchOpen(false)} busy={busy} status={status} onExact={() => void switchToRead()} chapterUrl={boot.reader_url + chapter.unit_id + "/"} target="reader" />
       {boot.preview ? <><button onClick={() => setBoundaryOpen(true)}>{t("preview_end_options")}</button><PreviewBoundary editionId={boot.edition_id} format="audio" freeAccess={boot.free_access === true} authenticated={boot.authenticated === true} titleUrl={boot.title_url || `/${document.documentElement.dataset.uiLocale || "en"}/titles/${boot.edition_id}/`} signInUrl={boot.sign_in_url || `/${document.documentElement.dataset.uiLocale || "en"}/sign-in/?return_to=${encodeURIComponent(location.pathname + location.search)}`} passUrl={boot.pass_url || `/${document.documentElement.dataset.uiLocale || "en"}/pass/`} open={boundaryOpen} onClose={() => setBoundaryOpen(false)} onRetry={() => location.assign(validReturnPath(boot.full_player_url || location.pathname + location.search))} /></> : null}
-      <ol className="unit-list" hidden={mini}>
+      <ol className="unit-list parts-list" aria-label={t("parts")} hidden={mini}>
         {boot.chapters.map((c, i) => (
           <li key={c.asset_id}>
             <button
+              lang={boot.locale}
               disabled={busy || (!!boot.preview && i !== 0)}
               aria-current={i === index ? "true" : undefined}
-              onClick={() => void nextChapter(i)}
+              onClick={() => void openPart(i, 0)}
             >
               {c.title}
             </button>
+            {c.markers?.length ? (
+              <ol className="marker-list" aria-label={t("chapters_in_part")}>
+                {c.markers.map((m, k) => (
+                  <li key={k}>
+                    <button
+                      lang={boot.locale}
+                      disabled={busy || (!!boot.preview && (i !== 0 || m.start_ms >= boot.preview.duration_ms))}
+                      aria-current={i === index && k === playingMarker ? "true" : undefined}
+                      onClick={() => void openPart(i, m.start_ms)}
+                    >
+                      {m.title}
+                      <span className="marker-time">{clockLabel(m.start_ms)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
           </li>
         ))}
       </ol>

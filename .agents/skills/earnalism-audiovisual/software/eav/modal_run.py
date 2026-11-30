@@ -1,4 +1,5 @@
-"""Run a built narration/stills/music notebook headlessly (on a Modal GPU, or locally as a dry run).
+"""Run a built narration/stills/music/film_clips/retouch/edit notebook headlessly (on a Modal GPU, or locally as a
+dry run). This is the one Modal route (owner decision of 29 Nov 2026), driven by the modal-jobs workflow.
 
 The notebook is the single source of truth: this module executes the notebook's own code cells
 (everything after the inert `RUN = False` cell) in one shared namespace with `RUN = True`, with a
@@ -10,6 +11,7 @@ Modal authentication comes from the environment the `modal` client reads.
 import ast
 import hashlib
 import json
+import math
 import os
 import shutil
 import _thread
@@ -18,6 +20,7 @@ import tempfile
 import threading
 import time
 import types
+import uuid
 from pathlib import Path, PurePosixPath
 
 # One Modal GPU per job kind: narration and music fit an L4 (24 GB, ~22 GB usable); stills need an
@@ -37,11 +40,103 @@ TIMEOUT_MARGIN_S = 900  # setup, pip and model download; the notebook's own cloc
 # Image build and GPU queue before the function starts (not bounded by its timeout): used only to
 # decide whether a run may still be going in the next UTC month (both months' caps are checked).
 STARTUP_ALLOWANCE_S = 1800
-RUNNABLE_KINDS = ("narration", "stills", "music")
+# film_clips, retouch and edit (ported from the retired HTTPS route, 29 Nov 2026): the GPU, the time limit and the
+# dollar forecast come from the job's build manifest (gpu_choice, watchdog_seconds, usd_forecast below), as they did
+# there; narration, stills and music keep GPU_FOR_KIND and DEADLINE_SECONDS + TIMEOUT_MARGIN_S.
+BUILD_GPU_KINDS = ("film_clips", "retouch", "edit")
+RUNNABLE_KINDS = ("narration", "stills", "music") + BUILD_GPU_KINDS
 # Hugging Face repos that need an accepted-terms read token; modal-run refuses them without HF_TOKEN.
 GATED_REPOS = {"ai4bharat/indic-parler-tts"}
 HF_NOTE = "note: HF_TOKEN not set; gated models will fail"
 CONFIG_NAMES = ("JOB_ID", "KIND", "INPUT_ZIP_SHA256", "DEADLINE_SECONDS", "DRIVE_JOB_DIR")
+
+# ---------------------------------------------------------------- build-manifest GPU kinds (moved from modal_route.py)
+RATES_KEY = "modal_usd_per_hour"
+GPU_NAMES = ("L4", "A100-40GB", "A100-80GB")
+CPU_KEY = "cpu_core"
+MEMORY_KEY, OVERHEAD_KEY = "memory_gib_hour", "start_overhead"
+A100_80_ABOVE_GIB = 40   # a job asking for more GPU memory than an A100 40 GB has gets an A100 80 GB
+CPU_CORES = 4            # each such function requests this many cores; billed per core-hour
+MEMORY_GIB = 48          # and this much memory; billed per GiB-hour
+MARGIN = 1.25            # on the forecast and on every recorded estimate
+# Container start, image load and the cells before the notebook's clock (GPU check, model access, licence and
+# pinned-package preflights) are outside DEADLINE_SECONDS; the function timeout allows this much on top.
+SETUP_S = 900
+FUNCTION_TIMEOUT_S = 3 * 3600   # the longest Modal function timeout this route asks for; a longer job is refused
+GPU_IMAGE_PACKAGES = ("torch", "torchvision", "torchaudio", "transformers", "accelerate", "huggingface_hub",
+                      "safetensors", "sentencepiece", "protobuf", "numpy", "scipy", "pillow", "soundfile",
+                      "imageio", "imageio-ffmpeg", "opencv-python-headless")   # what Colab has preinstalled
+
+
+def usd_rates(rates: dict) -> dict:
+    """{L4, A100-40GB, A100-80GB, cpu_core, memory_gib_hour: US$ per hour, start_overhead_s: seconds} from rates.json
+    "modal_usd_per_hour"; every row needs its source and is never defaulted."""
+    table = rates.get(RATES_KEY) if isinstance(rates, dict) else None
+    if not isinstance(table, dict):
+        raise ValueError(f"rates.json has no {RATES_KEY} table (US$ per hour of L4, A100-40GB, A100-80GB, a CPU "
+                         "core and a GiB of memory, and the start overhead in seconds, each with its source); a Modal "
+                         "job is never forecast without it")
+    out = {}
+    row = table.get(OVERHEAD_KEY)
+    v = row.get("seconds") if isinstance(row, dict) else None
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v < 0 \
+            or not str(row.get("source") or "").strip():
+        raise ValueError(f"rates.json {RATES_KEY}.{OVERHEAD_KEY} needs seconds (container start and image load) "
+                         "and a source")
+    out["start_overhead_s"] = float(v)
+    for name in (*GPU_NAMES, CPU_KEY, MEMORY_KEY):
+        row = table.get(name)
+        v = row.get("usd_per_hour") if isinstance(row, dict) else None
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0 \
+                or not str(row.get("source") or "").strip():
+            raise ValueError(f"rates.json {RATES_KEY}.{name} needs a usd_per_hour above 0 and a source")
+        out[name] = float(v)
+    return out
+
+
+def gpu_choice(build: dict) -> dict:
+    """The Modal GPU the job's build manifest prefers (A100 when it asks for more than 24 GiB, else L4) and its L4
+    fallback, if the build gave it one (the same rule as the Colab notebook's GPU cell)."""
+    gpu = build.get("gpu") or {}
+    preferred = gpu.get("preferred")
+    if preferred == "a100":
+        name = "A100-80GB" if int(build.get("min_vram_gib") or 0) > A100_80_ABOVE_GIB else "A100-40GB"
+    elif preferred == "l4":
+        name = "L4"
+    else:
+        raise ValueError(f"the build manifest prefers GPU {preferred!r}; Modal runs L4 or A100 jobs only")
+    fallback = "L4" if name != "L4" and gpu.get("fallback") == "l4" else None
+    return {"preferred": name, "fallback": fallback, "function": name + ("+L4" if fallback else "")}
+
+
+def gpu_list(choice: dict) -> list:
+    """Modal's GPU request for a gpu_choice: the preferred GPU first, then its fallback (Modal's fallback list)."""
+    return [g for g in (choice["preferred"], choice["fallback"]) if g]
+
+
+def watchdog_seconds(build: dict) -> int:
+    """The function timeout: the longer of the notebook's own hard stops (preferred and L4) plus SETUP_S."""
+    l4 = ((build.get("gpu") or {}).get("l4_settings") or {}).get("deadline_seconds") or 0
+    return int(max(int(build["deadline_seconds"]), int(l4)) + SETUP_S)
+
+
+def _usd(seconds, gpu_rate, cores, memory_gib, table) -> float:
+    hours = (seconds + table["start_overhead_s"]) / 3600
+    return hours * (gpu_rate + cores * table[CPU_KEY] + memory_gib * table[MEMORY_KEY]) * MARGIN
+
+
+def usd_forecast(build: dict, rates: dict) -> float:
+    """Dollars the job may cost: (the watchdog's seconds + the start overhead) at the dearer of its GPUs, CPU_CORES
+    cores and MEMORY_GIB of memory, times MARGIN."""
+    table, choice = usd_rates(rates), gpu_choice(build)
+    return _usd(watchdog_seconds(build), max(table[g] for g in gpu_list(choice)), CPU_CORES, MEMORY_GIB, table)
+
+
+def usd_estimate(seconds: float, gpus: list, rates: dict) -> float:
+    """The recorded estimate of a finished run: its wall seconds as usd_forecast prices them, at the dearer GPU of
+    the request (the client cannot see which one Modal gave), never Modal's bill (modal-settle records that)."""
+    table = usd_rates(rates)
+    return _usd(seconds, max(table[g] for g in gpus), CPU_CORES, MEMORY_GIB, table)
 
 
 def _code_cells(notebook_path) -> list:
@@ -184,7 +279,26 @@ class _Shim:
                 sys.modules[name] = old
 
 
+# Fix round 3, I1 (ported from the deleted HTTPS route's in-container run claim): before the first cell the run
+# writes a marker, holding its run token (the request's pending_run_id, else a fresh token per run_modal call), on the
+# job volume and commits it. Modal starting the same input again (a container restart) finds its own token and runs
+# no cell: the run is recorded "restarted", never run twice. The marker sits beside the job folder, at
+# RUN_MARKER_DIR/<job_id>.json, never inside it: the notebook's manifest lists every file of its folder, and the
+# importer refuses an unlisted one.
+RUN_MARKER_DIR = ".eav-runs"
+
 INTERRUPT_WAIT_S = 5.0  # how long the executor waits for a stop's interrupt to reach it
+
+
+def _already_complete(cells: list, job_dir) -> bool:
+    """The notebook re-run guard's own test: job_dir/manifest.json is this job's and COMPLETE."""
+    try:
+        job_id = read_config(cells[0]).get("JOB_ID") if cells else None
+        prev = json.loads((Path(job_dir) / "manifest.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return bool(job_id) and isinstance(prev, dict) and prev.get("job_id") == job_id \
+        and prev.get("status") == "COMPLETE"
 
 
 def run_cells(cells: list, job_dir, on_stop=None) -> dict:
@@ -198,6 +312,13 @@ def run_cells(cells: list, job_dir, on_stop=None) -> dict:
     job_dir = str(job_dir)
     Path(job_dir).mkdir(parents=True, exist_ok=True)
     g = {"__name__": "__main__", "RUN": True, "HARD_STOPPED": False}
+    if _already_complete(cells, job_dir):
+        # The folder already holds this job's COMPLETE manifest (a run that finished, e.g. before a
+        # failed upload). The notebook's re-run guard would refuse to start; nothing is left to
+        # generate, so no cell runs and the folder is returned as it is for download and upload.
+        print(f"{job_dir}: this job already finished (COMPLETE manifest); no cell was run")
+        g["ALREADY_COMPLETE"] = True
+        return g
     finished = False
     with _Shim(job_dir) as shim:
         rt = shim.runtime
@@ -273,32 +394,70 @@ def remote_python_version() -> str:
     return f"{sys.version_info.major}.{sys.version_info.minor}"
 
 
-def plan(notebook, inputs_zip) -> dict:
-    """What run_modal would do, computed offline: nothing is executed or contacted."""
+def plan(notebook, inputs_zip, build=None, rates=None) -> dict:
+    """What run_modal would do, computed offline: nothing is executed or contacted. A BUILD_GPU_KINDS job needs its
+    build manifest and rates.json: the GPU list, the time limit and the worst case come from them, and a job whose
+    time limit passes FUNCTION_TIMEOUT_S, or whose notebook hard stops differ from its build, is refused
+    (ValueError). worst_usd is what the caps are checked against."""
     cells, config, _ = _prepare(notebook, inputs_zip)
     deadline = int(config["DEADLINE_SECONDS"])
+    out = {"job_id": config["JOB_ID"], "kind": config["KIND"], "cells": len(cells), "app": APP_NAME,
+           "python_version": remote_python_version(),
+           "volume": f"{VOLUME_NAME}:{VOLUME_MOUNT}/{config['JOB_ID']}"}
+    if config["KIND"] in BUILD_GPU_KINDS:
+        if not isinstance(build, dict) or rates is None:
+            raise ValueError(f"a {config['KIND']} job needs its build manifest and rates.json to run on Modal")
+        timeout = watchdog_seconds(build)
+        if timeout > FUNCTION_TIMEOUT_S - 60:
+            raise ValueError(f"job {config['JOB_ID']} may run {timeout} s, past the Modal function timeout "
+                             f"({FUNCTION_TIMEOUT_S} s); split it, or run it on Colab")
+        fallback = config.get("FALLBACK_DEADLINE_SECONDS", deadline)
+        if int(build["deadline_seconds"]) != deadline \
+                or max(deadline, int(fallback)) + SETUP_S != timeout:
+            raise ValueError(f"the notebook's hard stops ({deadline} s, L4 {fallback} s) differ from its build "
+                             "manifest; never run a notebook that changed since it was built")
+        choice = gpu_choice(build)
+        worst = usd_forecast(build, rates)
+        return {**out, "gpu": choice["function"], "gpus": gpu_list(choice), "timeout_seconds": timeout,
+                "cpu": CPU_CORES, "memory_gib": MEMORY_GIB, "forecast_seconds": timeout,
+                "forecast_usd": worst, "worst_usd": worst}
     gpu = gpu_for_kind(config["KIND"])
-    return {"job_id": config["JOB_ID"], "kind": config["KIND"], "cells": len(cells),
-            "gpu": gpu, "app": APP_NAME, "python_version": remote_python_version(),
-            "timeout_seconds": deadline + TIMEOUT_MARGIN_S,
-            "volume": f"{VOLUME_NAME}:{VOLUME_MOUNT}/{config['JOB_ID']}",
-            "forecast_seconds": deadline, "forecast_usd": modal_cost(deadline, gpu)}
+    timeout = deadline + TIMEOUT_MARGIN_S
+    return {**out, "gpu": gpu, "gpus": [gpu], "timeout_seconds": timeout, "forecast_seconds": deadline,
+            "forecast_usd": modal_cost(deadline, gpu), "worst_usd": modal_cost(timeout, gpu)}
 
 
 def execute_remote(cells: list, job_id: str, archive: bytes, volume_mount: str = VOLUME_MOUNT,
-                   commit=None) -> dict:
+                   commit=None, run_token=None) -> dict:
     """Runs inside the Modal container: write inputs.zip into the volume folder, run the cells.
     commit (the volume's commit, looked up inside the container) runs at the hard stop, before the
-    main thread is interrupted, and again at the end, whatever happened."""
+    main thread is interrupted, and again at the end, whatever happened. With run_token, the run
+    marker (RUN_MARKER_DIR/<job_id>.json) is written and committed before the first cell; a marker that already holds
+    this token means Modal restarted this run: nothing runs and {"restarted": True} comes back."""
     folder = Path(volume_mount) / job_id
     folder.mkdir(parents=True, exist_ok=True)
+    if run_token is not None:
+        marker = Path(volume_mount) / RUN_MARKER_DIR / f"{job_id}.json"
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            seen = json.loads(marker.read_text(encoding="utf-8")).get("run")
+        except (OSError, ValueError, AttributeError):
+            seen = None
+        if seen == run_token:
+            return {"hard_stopped": False, "restarted": True}
+        marker.write_text(json.dumps({"run": run_token, "started_at": time.time()}) + "\n", encoding="utf-8")
+        if commit is not None:
+            commit()
     (folder / "inputs.zip").write_bytes(archive)
     try:
         g = run_cells(cells, folder, on_stop=commit)
     finally:
         if commit is not None:
             commit()
-    return {"hard_stopped": g["HARD_STOPPED"]}
+    out = {"hard_stopped": g["HARD_STOPPED"]}
+    if run_token is not None:
+        out["restarted"] = False
+    return out
 
 
 def _commit_volume():
@@ -344,7 +503,7 @@ def _download(volume, job_id, dest: Path) -> None:
 
 
 def run_modal(notebook, inputs_zip, download_dir, on_contact=None,
-              expected_sha256=None) -> dict:
+              expected_sha256=None, build=None, rates=None, run_id=None) -> dict:
     """Run the notebook on a Modal GPU, then download the job folder to download_dir/<job_id>/.
 
     Returns {"seconds": wall seconds measured locally around the remote call (cold start
@@ -360,10 +519,18 @@ def run_modal(notebook, inputs_zip, download_dir, on_contact=None,
     compute seconds. The image's Python equals the local minor version (serialized function).
     Needs modal installed and authenticated; it is imported here, never at module top level.
     expected_sha256 (the build manifest's inputs_sha256): the bytes sent are the bytes checked.
-    The download replaces download_dir/<job_id>/ with exactly what the volume holds."""
+    The download replaces download_dir/<job_id>/ with exactly what the volume holds.
+    A BUILD_GPU_KINDS job (build and rates given) asks for plan()'s GPU list (A100 first, its L4 fallback), its time
+    limit, CPU_CORES cores and MEMORY_GIB of memory on an image with GPU_IMAGE_PACKAGES; its estimate is
+    usd_estimate(seconds, those GPUs, rates).
+    run_id (the request's pending_run_id) is the run marker's token; without it each call gets a fresh one. A run
+    Modal restarted runs no cell and returns status "restarted" (retries=0 is set explicitly, so a failed input is
+    never retried either)."""
+    p = plan(notebook, inputs_zip, build, rates)
     cells, config, archive = _prepare(notebook, inputs_zip, expected_sha256)
-    job_id, deadline = config["JOB_ID"], int(config["DEADLINE_SECONDS"])
-    gpu = gpu_for_kind(config["KIND"])
+    job_id = config["JOB_ID"]
+    built = config["KIND"] in BUILD_GPU_KINDS
+    gpu = p["gpus"] if built and len(p["gpus"]) > 1 else p["gpu"]
     import modal  # optional dependency, only needed to launch
 
     token = os.environ.get("HF_TOKEN") or ""
@@ -375,17 +542,19 @@ def run_modal(notebook, inputs_zip, download_dir, on_contact=None,
     app = modal.App(APP_NAME)
     image = (modal.Image.debian_slim(python_version=remote_python_version())
              .apt_install("git", "ffmpeg", "libsndfile1")  # git: the cells pip-install from GitHub
-             .pip_install("torch", "soundfile", "huggingface_hub")
+             .pip_install(*(GPU_IMAGE_PACKAGES if built else ("torch", "soundfile", "huggingface_hub")))
              .env({"HF_HOME": f"{VOLUME_MOUNT}/hf-cache"})
              .add_local_python_source("eav"))
     volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
+    sized = {"cpu": CPU_CORES, "memory": MEMORY_GIB * 1024} if built else {}
+    run_token = run_id or uuid.uuid4().hex
 
     @app.function(image=image, gpu=gpu, volumes={VOLUME_MOUNT: volume},
-                  timeout=deadline + TIMEOUT_MARGIN_S, serialized=True,
-                  secrets=secrets)
-    def remote(cells_, job_id_, archive_):
+                  timeout=p["timeout_seconds"], serialized=True,
+                  secrets=secrets, retries=0, **sized)
+    def remote(cells_, job_id_, archive_, token_):
         from eav.modal_run import _commit_volume, execute_remote
-        return execute_remote(cells_, job_id_, archive_, commit=_commit_volume)
+        return execute_remote(cells_, job_id_, archive_, commit=_commit_volume, run_token=token_)
 
     if on_contact is not None:
         on_contact()
@@ -393,12 +562,15 @@ def run_modal(notebook, inputs_zip, download_dir, on_contact=None,
     started = time.monotonic()
     try:
         with app.run():
-            outcome = remote.remote(cells, job_id, archive) or {}
+            outcome = remote.remote(cells, job_id, archive, run_token) or {}
     except Exception as e:  # remote failure or timeout: the seconds were still billed
         status, error = "failed", f"{type(e).__name__}: {e}"
     seconds = time.monotonic() - started
     if status == "ok" and outcome.get("hard_stopped"):
         status = "hard_stopped"
+    if status == "ok" and outcome.get("restarted"):
+        status, error = "restarted", ("Modal restarted the run's container after it started; the run marker stopped "
+                                      "it, so it was never run twice (the first attempt's files stay on the volume)")
     dest = Path(download_dir) / job_id
     try:
         _download(volume, job_id, dest)
@@ -408,5 +580,5 @@ def run_modal(notebook, inputs_zip, download_dir, on_contact=None,
         dest.mkdir(parents=True, exist_ok=True)
     if token and error:  # no error text (remote call or download) ever carries the token
         error = error.replace(token, "***")
-    return {"seconds": seconds, "usd": modal_cost(seconds, gpu), "folder": dest,
-            "status": status, "error": error}
+    usd = usd_estimate(seconds, p["gpus"], rates) if built else modal_cost(seconds, p["gpu"])
+    return {"seconds": seconds, "usd": usd, "folder": dest, "status": status, "error": error}

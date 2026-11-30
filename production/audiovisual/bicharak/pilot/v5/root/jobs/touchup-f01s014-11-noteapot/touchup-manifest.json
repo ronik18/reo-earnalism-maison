@@ -1,0 +1,163 @@
+{
+  "engine": "opencv",
+  "items": [
+    {
+      "candidate": "touchup/touchup-f01s014-11-noteapot/f01s014-11--c1.png",
+      "candidate_sha256": "b52ff85c0952066aba5890530c36662937146603c8aed4a2b93ace460b25cebe",
+      "frame_decoder": "ffmpeg select=eq(n,N), lossless PNG",
+      "key": "f01s014-11",
+      "licence": {
+        "licence": "Apache-2.0",
+        "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
+      },
+      "mask": "touchup/touchup-f01s014-11-noteapot/f01s014-11--mask.png",
+      "mask_sha256": "b6b7a0def43dfa4c4af4f5861c66fe9f7a217e9652197bf3a67595670eca3df9",
+      "ops": [
+        {
+          "box": [
+            786,
+            640,
+            886,
+            694
+          ],
+          "feather": 2,
+          "line": [
+            786,
+            665,
+            886,
+            676
+          ],
+          "mask": "line",
+          "note": "bright sheet above the hem, left half (under the pot's base and its left cast shadow)",
+          "op": "fill",
+          "sample": [
+            1000,
+            640
+          ],
+          "width": 30
+        },
+        {
+          "box": [
+            884,
+            640,
+            986,
+            698
+          ],
+          "feather": 2,
+          "line": [
+            884,
+            676,
+            985,
+            681
+          ],
+          "mask": "line",
+          "note": "bright sheet above the hem, right half (under the spout side and the right cast shadow)",
+          "op": "fill",
+          "sample": [
+            1000,
+            640
+          ],
+          "width": 30
+        },
+        {
+          "box": [
+            786,
+            670,
+            838,
+            700
+          ],
+          "feather": 2,
+          "line": [
+            786,
+            686,
+            837,
+            690
+          ],
+          "mask": "line",
+          "note": "shaded front hem of the sheet, left third (shadow and pot base removed; follows the hem's slope)",
+          "op": "fill",
+          "sample": [
+            1000,
+            697
+          ],
+          "width": 16
+        },
+        {
+          "box": [
+            834,
+            676,
+            886,
+            702
+          ],
+          "feather": 2,
+          "line": [
+            834,
+            690,
+            885,
+            693
+          ],
+          "mask": "line",
+          "note": "shaded front hem of the sheet, middle",
+          "op": "fill",
+          "sample": [
+            1000,
+            697
+          ],
+          "width": 12
+        },
+        {
+          "box": [
+            884,
+            680,
+            986,
+            704
+          ],
+          "feather": 2,
+          "line": [
+            884,
+            693,
+            985,
+            698
+          ],
+          "mask": "line",
+          "note": "shaded front hem of the sheet, right third, meeting the untouched hem at x 986",
+          "op": "fill",
+          "sample": [
+            1000,
+            697
+          ],
+          "width": 12
+        },
+        {
+          "box": [
+            786,
+            556,
+            986,
+            666
+          ],
+          "feather": 2,
+          "method": "telea",
+          "note": "the teapot's body, handle and spout: inpainted from the white sheet around it (bed frame rail below left untouched)",
+          "op": "inpaint",
+          "radius": 10
+        }
+      ],
+      "source": "film_clips/clips-f01s014-fix-r2/clips/f01s014-9r.mp4",
+      "source_file": "f01s014-9r.mp4",
+      "source_frame": 96,
+      "source_frame_file": "jobs/touchup-f01s014-11-noteapot/f01s014-11.frame-96.png",
+      "source_frame_sha256": "15147b7123f6591b773deceb81af92902bf0c55e633e44cba42a015d07fb34f3",
+      "source_job": "clips-f01s014-fix-r2",
+      "source_kind": "film_clips",
+      "source_sha256": "dbfb0372d59ea818a5523a219dc2d576d4fc6ec8ac69c81aa0aef9091616c3d1"
+    }
+  ],
+  "job_id": "touchup-f01s014-11-noteapot",
+  "kind": "touchup",
+  "method": "eav.touchup.apply",
+  "opencv": "5.1.0",
+  "scene": "f01s014",
+  "schema": "earnalism.audiovisual-touchup.v1",
+  "spec_sha256": "7bed0cefa0af82bc198803cfa1b53f3d39f128d5fd538aceba989914af677c77",
+  "target": "film-01"
+}

@@ -31,6 +31,11 @@ def corrected(**over):
     return src
 
 
+# No narration imported yet: the title follows the cinematic flow by default (merge of 29 Nov 2026), whose
+# narration step is the Eleven v4 passage route rather than `job narration`.
+NARRATE_NEXT = "Eleven v4 narration"
+
+
 class RebaseSourceTests(unittest.TestCase):
     fake_job, wav, film_ready = RoundTwo.fake_job, RoundTwo.wav, RoundTwo.film_ready  # not its tests
 
@@ -69,7 +74,7 @@ class RebaseSourceTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("2 paragraph(s) changed (¶2, ¶3)", out)
         self.assertIn("Stills and music kept", out)
-        self.assertIn("job narration", out.split("Next:")[-1])
+        self.assertIn(NARRATE_NEXT, out.split("Next:")[-1])
         # source.json is the new export; the old one is kept by its revision id
         self.assertEqual(json.loads((self.root / "source.json").read_text())["revision_id"], "r-2")
         self.assertEqual((self.root / "source.json").read_bytes(), self.new.read_bytes())
@@ -112,7 +117,7 @@ class RebaseSourceTests(unittest.TestCase):
         self.assertTrue(all(k.split("-")[0] in changed for k in ev["plan_changed_voice_units"]))
         code, out = run("status", "--root", self.root)
         self.assertIn("stills and music are kept", out)
-        self.assertIn("job narration", out.split("Next:")[-1])
+        self.assertIn(NARRATE_NEXT, out.split("Next:")[-1])
         # the rebuild is the usual job narration, from the refreshed plan
         code, out = run("job", "narration", "--root", self.root, "--rates", self.rates)
         self.assertEqual(code, 0, out)
@@ -135,7 +140,7 @@ class RebaseSourceTests(unittest.TestCase):
         self.assertEqual((entry["state"], entry["units"]), ("settled", 0))
         ev = [e for e in self.events() if e["stage"] == "rebase_source"][-1]["detail"]
         self.assertEqual(ev["superseded_narration_jobs"], [old_id])
-        self.assertIn("job narration", run("status", "--root", self.root)[1].split("Next:")[-1])
+        self.assertIn(NARRATE_NEXT, run("status", "--root", self.root)[1].split("Next:")[-1])
 
     # --- imported media -----------------------------------------------------------------------
     def test_imported_narration_is_stale_and_film_refuses_it_while_stills_and_music_stay(self):

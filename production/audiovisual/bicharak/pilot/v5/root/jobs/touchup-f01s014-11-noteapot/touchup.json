@@ -1,0 +1,143 @@
+{
+  "items": [
+    {
+      "key": "f01s014-11",
+      "ops": [
+        {
+          "box": [
+            786,
+            640,
+            886,
+            694
+          ],
+          "feather": 2,
+          "line": [
+            786,
+            665,
+            886,
+            676
+          ],
+          "mask": "line",
+          "note": "bright sheet above the hem, left half (under the pot's base and its left cast shadow)",
+          "op": "fill",
+          "sample": [
+            1000,
+            640
+          ],
+          "width": 30
+        },
+        {
+          "box": [
+            884,
+            640,
+            986,
+            698
+          ],
+          "feather": 2,
+          "line": [
+            884,
+            676,
+            985,
+            681
+          ],
+          "mask": "line",
+          "note": "bright sheet above the hem, right half (under the spout side and the right cast shadow)",
+          "op": "fill",
+          "sample": [
+            1000,
+            640
+          ],
+          "width": 30
+        },
+        {
+          "box": [
+            786,
+            670,
+            838,
+            700
+          ],
+          "feather": 2,
+          "line": [
+            786,
+            686,
+            837,
+            690
+          ],
+          "mask": "line",
+          "note": "shaded front hem of the sheet, left third (shadow and pot base removed; follows the hem's slope)",
+          "op": "fill",
+          "sample": [
+            1000,
+            697
+          ],
+          "width": 16
+        },
+        {
+          "box": [
+            834,
+            676,
+            886,
+            702
+          ],
+          "feather": 2,
+          "line": [
+            834,
+            690,
+            885,
+            693
+          ],
+          "mask": "line",
+          "note": "shaded front hem of the sheet, middle",
+          "op": "fill",
+          "sample": [
+            1000,
+            697
+          ],
+          "width": 12
+        },
+        {
+          "box": [
+            884,
+            680,
+            986,
+            704
+          ],
+          "feather": 2,
+          "line": [
+            884,
+            693,
+            985,
+            698
+          ],
+          "mask": "line",
+          "note": "shaded front hem of the sheet, right third, meeting the untouched hem at x 986",
+          "op": "fill",
+          "sample": [
+            1000,
+            697
+          ],
+          "width": 12
+        },
+        {
+          "box": [
+            786,
+            556,
+            986,
+            666
+          ],
+          "feather": 2,
+          "method": "telea",
+          "note": "the teapot's body, handle and spout: inpainted from the white sheet around it (bed frame rail below left untouched)",
+          "op": "inpaint",
+          "radius": 10
+        }
+      ],
+      "source": {
+        "file": "f01s014-9r.mp4",
+        "frame": 96,
+        "job": "clips-f01s014-fix-r2"
+      }
+    }
+  ],
+  "scene": "f01s014"
+}

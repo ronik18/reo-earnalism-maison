@@ -6,7 +6,7 @@
     "edges": 5.0,
     "level": 15.0,
     "pacing": 6.0,
-    "truncation": 27.4
+    "truncation": 30.0
   },
   "chunk_job_ids": [
     "narration-0df5c98d-c1of2",
@@ -125,20 +125,6 @@
       "redo_rounds": 0,
       "unit_key": "f01s028-002",
       "voice": "Arnav"
-    },
-    {
-      "action": "redo",
-      "chars": 8,
-      "flags": [
-        {
-          "category": "truncation",
-          "detail": "no speech"
-        }
-      ],
-      "rate": null,
-      "redo_rounds": 0,
-      "unit_key": "f01s040-013",
-      "voice": "Arjun"
     }
   ],
   "flagged_per_category": {
@@ -148,11 +134,11 @@
     "edges": 0,
     "level": 0,
     "pacing": 7,
-    "truncation": 1
+    "truncation": 0
   },
   "job_id": "narration-0df5c98d",
   "lines": 292,
-  "minutes": 32.43,
+  "minutes": 32.45,
   "quality_min": 80.0,
   "replaced_units": {
     "f01s002-001": "narration-0df5c98d-c1of2-u1",
@@ -164,11 +150,12 @@
     "f01s028-001": "narration-0df5c98d-c1of2-u1",
     "f01s031-003": "narration-0df5c98d-c1of2-u1",
     "f01s037-001": "narration-0df5c98d-c2of2-u1",
-    "f01s040-012": "narration-0df5c98d-c2of2-u1"
+    "f01s040-012": "narration-0df5c98d-c2of2-u1",
+    "f01s040-013": "narration-0df5c98d-c2of2-u2"
   },
   "schema": "eav.quality/1",
-  "score": 87.1,
-  "takes_set_sha256": "6d75103a46b7b866a643bf9c7e7385dfb1a9dbba21bc0e1bd9273a4cf47f17ae",
+  "score": 89.7,
+  "takes_set_sha256": "4f7b2ea4212dd147235b6bc9d45c99974a317a5fa17ddfb56ad6b8be39e1031c",
   "takes_sha256": {
     "f01s001-001": "c5b2572570bd73bae3cf65b129b58f51fd79266dcfcffc35ede5c0ba531b0079",
     "f01s001-002": "f9dd0c5d0df99f02cabcdac2339a998324045365c85d9fb2e329537a0f1bff25",
@@ -461,16 +448,16 @@
     "f01s040-010": "f5749bb3334139ee31c32f013184a27d8bf8e6f9d364fb872c6c2c36cdeedc4c",
     "f01s040-011": "6ba0141efc12e2d331d17c63f1c04eb8be7fe97bef45ca24f93321d03e883171",
     "f01s040-012": "6a90a5515da832f1bbe1a88fed531c18c31181e1ca1d92cd992d47c919b03069",
-    "f01s040-013": "aa9bd10fc2f9d765c507dfac75e79ab1cfc4c7ebf65168e20f521ad9eaa5d810"
+    "f01s040-013": "dbbf0e60c3387f54dc4f3531c96d0b8f8a82e32e47f6f3274ab7c2c2907ced31"
   },
   "target": "film-01",
   "voice_medians": {
     "Aditi": {
-      "level": -27.76,
+      "level": -27.77,
       "rate": 12.91
     },
     "Arjun": {
-      "level": -27.76,
+      "level": -27.77,
       "rate": 11.11
     },
     "Arnav": {

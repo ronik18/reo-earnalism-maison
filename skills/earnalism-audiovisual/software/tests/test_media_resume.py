@@ -1,5 +1,8 @@
 """Stills and music notebooks: skip finished items and resume after a disconnect, with fakes."""
+import contextlib
+import importlib.abc
 import importlib.metadata
+import importlib.util
 import json
 import shutil
 import sys
@@ -13,6 +16,7 @@ from eav import colab_jobs, importer
 from eav.budget import Ledger
 from eav.importer import ImportHeld
 from eav.record import Record
+from tests._notebook_cells import pipeline
 
 RATES = {k: {"s_per_step": 1.0, "units_per_hour": 10.0, "decode_s": 30, "export_s": 20}
          for k in ("narration", "stills", "music")}
@@ -31,17 +35,71 @@ class FakeImage:
         Path(path).write_bytes(("png:" + self.tag).encode())
 
 
+class FakeEmbeds:
+    """A prompt embedding that remembers its text (the stills cell encodes first, then generates)."""
+    def __init__(self, text):
+        self.text = text
+
+    def cpu(self):
+        return self
+
+    def to(self, device):
+        return self
+
+
 class FakeFlux:
+    vae = types.SimpleNamespace(to=lambda device: None)
+
     @classmethod
     def from_pretrained(cls, repo, **kw):
         return cls()
 
+    def to(self, device):
+        return self
+
     def enable_model_cpu_offload(self):
         pass
 
-    def __call__(self, prompt, **kw):
+    def tokenizer_2(self, text):
+        return types.SimpleNamespace(input_ids=text.split())
+
+    def encode_prompt(self, prompt, prompt_2=None, **kw):
+        return FakeEmbeds(prompt), FakeEmbeds(prompt), None
+
+    def __call__(self, prompt=None, **kw):
+        prompt = prompt if prompt is not None else kw["prompt_embeds"].text
         GENERATED.append(prompt)
         return types.SimpleNamespace(images=[FakeImage(prompt + str(kw["generator"].seed))])
+
+
+class FakeTransformer:
+    @classmethod
+    def from_pretrained(cls, repo, **kw):
+        return cls()
+
+    def to(self, device):
+        return self
+
+    def parameters(self):
+        yield types.SimpleNamespace(device=types.SimpleNamespace(type="cuda"))
+
+
+class _FakeFinder(importlib.abc.MetaPathFinder, importlib.abc.Loader):
+    """Serve the fakes again if a cell drops them from sys.modules (the music cell purges
+    huggingface_hub before re-importing it), so no real library or download is ever reached."""
+    def __init__(self, modules):
+        self.modules = modules
+
+    def find_spec(self, name, path=None, target=None):
+        if name in self.modules:
+            return importlib.util.spec_from_loader(name, self)
+        return None
+
+    def create_module(self, spec):
+        return self.modules[spec.name]
+
+    def exec_module(self, module):
+        pass
 
 
 class FakeAce:
@@ -76,8 +134,14 @@ def _modules(weights):
             self.seed = s
             return self
     torch.Generator = Gen
+    torch.no_grad = contextlib.nullcontext
+    torch.cuda = types.SimpleNamespace(
+        get_device_properties=lambda i: types.SimpleNamespace(name="Fake A100", total_memory=40 * 2**30),
+        empty_cache=lambda: None, memory_allocated=lambda: 0)
     diff = types.ModuleType("diffusers")
     diff.FluxPipeline = FakeFlux
+    diff.FluxTransformer2DModel = FakeTransformer
+    diff.BitsAndBytesConfig = lambda **kw: kw
     hub = types.ModuleType("huggingface_hub")
     hub.HfApi = FakeHfApi
     hub.snapshot_download = lambda repo, revision=None: str(weights)
@@ -118,11 +182,14 @@ class _Base:
     def session(self, stop_after=None, manifest=True):
         g = {}
         try:
-            with patch.dict(sys.modules, _modules(self.weights)), patch("subprocess.run"), \
+            modules = _modules(self.weights)
+            finder = _FakeFinder(modules)
+            with patch.dict(sys.modules, modules), patch("subprocess.run"), \
+                    patch.object(sys, "meta_path", [finder] + sys.meta_path), \
                     patch.object(importlib.metadata, "distribution",
                                  lambda n: types.SimpleNamespace(
                                      version="1.0", read_text=lambda f: None)):
-                run, config, clock, verify, gen, man = self.cells
+                run, config, clock, verify, gen, man = pipeline(self.cells)
                 exec(run, g)
                 g["RUN"] = True
                 exec(config, g)

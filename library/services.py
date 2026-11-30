@@ -258,7 +258,19 @@ def global_preview_ttl(revision, class_seconds):
         delattr(revision, '_maison_public_rights')
 
 
-FORMAT_ASSETS = {format: (kind, 'stream' if format == 'video' else 'r2') for kind, format in DELIVERABLE_KINDS.items()}
+# Reader and audio presence is one (kind, provider) pair; video follows the configured provider.
+FORMAT_ASSETS = {format: (kind, 'r2') for kind, format in DELIVERABLE_KINDS.items() if format != 'video'}
+
+
+def video_provider():
+    """The one configured film provider: private R2 (default) or Cloudflare Stream."""
+    return getattr(settings, 'VIDEO_PROVIDER', 'r2')
+
+
+def video_formats_present(assets):
+    """A ready film exists from the configured provider; other providers' rows are inert."""
+    provider = video_provider()
+    return any(a.kind == 'video' and a.state == 'ready' and a.provider == provider for a in assets)
 
 
 def prefetch_ready_assets(revisions):
@@ -267,7 +279,7 @@ def prefetch_ready_assets(revisions):
     rows=[r for r in revisions if not hasattr(r,'_maison_ready_assets')]
     # Presence/cover checks need only these columns, not storage or provider metadata.
     prefetch_related_objects(rows,Prefetch('assets',queryset=Asset.objects.filter(
-        state='ready',kind__in=[*DELIVERABLE_KINDS,'cover']).only('id','revision_id','unit_id','kind','provider','sha256')
+        state='ready',kind__in=[*DELIVERABLE_KINDS,'cover']).only('id','revision_id','unit_id','kind','provider','state','sha256')
         .order_by('created_at','id'),to_attr='_maison_ready_assets'))
     return revisions
 
@@ -281,8 +293,10 @@ def _offered(revision, territory):
 
 
 def available_formats(revision, territory='IN', unit=None):
-    present = {(a.kind, a.provider) for a in ready_assets(revision) if unit is None or a.unit_id == unit.pk}
-    return [f for f in _offered(revision, territory) if FORMAT_ASSETS[f] in present]
+    assets = [a for a in ready_assets(revision) if unit is None or a.unit_id == unit.pk]
+    present = {(a.kind, a.provider) for a in assets}
+    return [f for f in _offered(revision, territory)
+            if (video_formats_present(assets) if f == 'video' else FORMAT_ASSETS[f] in present)]
 
 
 def _cover(revision, path='/api/v1/content/covers/'):
@@ -721,9 +735,11 @@ def _grant_expiry(user,revision,format,action,device_id,territory):
 def _signed_asset(user,asset,revision,device_id,expiry,territory,*,purpose='online',license_id=None):
     from . import storage
     remote=storage.is_r2()
-    if asset.kind=='video' and remote:raise DomainError('provider_not_configured','Video requires its qualified Stream adapter.',503)
+    if asset.kind=='video' and asset.provider=='stream':raise DomainError('provider_not_configured','Stream video is granted only by its Stream adapter.',503)
     if not remote:
-        if asset.kind=='audio_chapter':_asset_valid_local_stream(asset).close()
+        # Local films are checked by recorded size; their bytes were hashed when stored.
+        if asset.kind=='video':storage.verify_local_size(asset.storage_key,asset.bytes)
+        elif asset.kind=='audio_chapter':_asset_valid_local_stream(asset).close()
         else:_asset_valid(asset)
     seconds=math.floor((expiry-timezone.now()).total_seconds())
     if seconds<1:raise DomainError('rights_unavailable','Content authorization is expiring.',403)
@@ -734,7 +750,7 @@ def _signed_asset(user,asset,revision,device_id,expiry,territory,*,purpose='onli
     return {'asset_id':str(asset.id),'unit_id':str(asset.unit_id) if asset.unit_id else None,
             'chunk_id':str(asset.id) if asset.kind=='reader_package' else None,'sha256':asset.sha256,'bytes':asset.bytes,
             'content_type':asset.content_type,'url':url,
-            'range_supported':asset.kind=='audio_chapter'}
+            'range_supported':asset.kind in {'audio_chapter','video'}}
 
 
 def package_grant(user,data,territory='IN'):
@@ -778,8 +794,12 @@ def media_grant(user,data,territory='IN'):
         if data.get('quality_kbps',prepared['quality_kbps'])!=prepared['quality_kbps']:
             raise DomainError('quality_unavailable','The requested prepared audio rendition is unavailable.',409)
     else:
-        from .stream import grant
-        return grant(user,asset,data.get('device_id'),territory)
+        if asset.provider!=video_provider():
+            raise DomainError('provider_not_configured','This video provider is not configured.',503)
+        if asset.provider=='stream':
+            from .stream import grant
+            return grant(user,asset,data.get('device_id'),territory)
+        return _film_grant(user,asset,data,territory)
     descriptor,expiry=_asset_grant(user,asset,data.get('device_id'),territory)
     from .storage import is_r2
     return {'grant_id':str(uuid.uuid4()),'asset_id':str(asset.id),'edition_revision_id':str(asset.revision_id),
@@ -787,6 +807,33 @@ def media_grant(user,data,territory='IN'):
             'content_type':asset.content_type,'sha256':asset.sha256,'range_supported':descriptor['range_supported'],
             'quality_kbps':prepared['quality_kbps'],
             'duration_ms':prepared['duration_ms']}
+
+
+def _film_grant(user,asset,data,territory):
+    """Private R2 film: the audio authorization path, one <=120 s signed GET, Range-capable."""
+    if settings.FEATURES.get('video') is not True:raise DomainError('feature_disabled','Video is unavailable.',503)
+    if data.get('quality_kbps') is not None:
+        raise DomainError('quality_unavailable','Films have one prepared rendition.',409)
+    descriptor,expiry=_asset_grant(user,asset,data.get('device_id'),territory)
+    from .storage import is_r2
+    return {'grant_id':str(uuid.uuid4()),'asset_id':str(asset.id),'edition_revision_id':str(asset.revision_id),
+            'transport':'r2_s3_presigned' if is_r2() else 'local_signed','url':descriptor['url'],'issued_at':iso(timezone.now()),'expires_at':iso(expiry),
+            'content_type':'video/mp4','sha256':asset.sha256,'range_supported':True,
+            'quality_kbps':None,'duration_ms':asset.duration_ms}
+
+
+def video_captions(user,video_asset_id,territory):
+    """Synced WebVTT for a private film: authorized exactly like the film grant, verified bytes."""
+    if settings.FEATURES.get('video') is not True:raise DomainError('feature_disabled','Video is unavailable.',503)
+    try:
+        video=Asset.objects.select_related('revision','revision__edition').get(
+            pk=video_asset_id,kind='video',state='ready',provider=video_provider())
+    except (Asset.DoesNotExist,ValueError,ValidationError):
+        raise DomainError('not_found','Captions not found.',404)
+    authorize_revision(user,video.revision,'video',action='read',territory=territory)
+    captions=Asset.objects.filter(revision_id=video.revision_id,unit_id=video.unit_id,kind='video_captions',state='ready').order_by('-created_at').first()
+    if not captions:raise DomainError('not_found','Captions not found.',404)
+    return _asset_valid(captions)
 
 
 def resolve_signed_asset(user,asset_id,token):
@@ -810,6 +857,11 @@ def resolve_signed_asset(user,asset_id,token):
     if data['purpose']=='offline':
         from reader.download_services import validate_delivery_license
         validate_delivery_license(user,data.get('license_id'),asset,data.get('device'),territory)
+    if asset.kind=='video':
+        # The local route streams films by range; never load or re-hash the whole film per request.
+        from .storage import verify_local_size
+        verify_local_size(asset.storage_key,asset.bytes)
+        return asset,None
     return asset,(_asset_valid_local_stream(asset) if asset.kind=='audio_chapter' else _asset_valid(asset))
 
 
@@ -883,13 +935,13 @@ def prepare_revision_validation(revision):
     identity=[(str(a.id),a.version,a.state,a.sha256,a.bytes,a.storage_key,a.content_type,a.provider,a.duration_ms) for a in assets]
     integrity=True
     try:
-        from .storage import verify_asset
+        from .storage import verification_budget_seconds,verify_asset
         for asset in assets:
             if asset.state=='ready':
                 if asset.provider=='stream':
                     from .stream import verify_video_metadata
                     verify_video_metadata(asset,max_seconds=8)
-                else:verify_asset(asset,max_seconds=8)
+                else:verify_asset(asset,max_seconds=verification_budget_seconds(asset.kind,asset.bytes))
     except DomainError:integrity=False
     coverage=_reader_package_coverage(revision,[a for a in assets if a.state=='ready']) if revision.access_policy.get('reader','deny')!='deny' else True
     current=Revision.objects.only('version','content_sha256').get(pk=revision.pk)
@@ -965,8 +1017,13 @@ def validate_revision(revision,territory='IN',*,prepared=None):
         add('publication_clearance',clearance_ok,'Private exact-text/asset legal evidence must cover all whitelisted regions and offered formats, including applicable distribution permissions; draft term research is insufficient.')
     integrity=prepared['integrity']
     for fmt in formats:
-        kind={'reader':'reader_package','audio':'audio_chapter','video':'video'}[fmt]
-        if not any(a.kind==kind and a.provider==('stream' if fmt=='video' else 'r2') for a in ready_assets):integrity=False
+        if fmt=='video':
+            if not video_formats_present(ready_assets):integrity=False
+            # Synced subtitles are part of a private film: every R2 film unit needs its ready captions.
+            captioned={a.unit_id for a in ready_assets if a.kind=='video_captions'}
+            if any(a.kind=='video' and a.provider=='r2' and a.unit_id not in captioned for a in ready_assets):integrity=False
+            continue
+        if FORMAT_ASSETS[fmt] not in {(a.kind,a.provider) for a in ready_assets}:integrity=False
     if 'reader' in formats and not prepared['coverage']:
         integrity=False
     add('media',integrity and all(a.state=='ready' for a in revision.assets.all()),
@@ -1126,12 +1183,12 @@ def clone_revision(source_id):
             paragraphs.append(paragraph);unit_paragraphs.append(paragraph);anchor_map[str(original.anchor_id)]=str(paragraph.anchor_id)
         assets.append(prepare_reader_package(unit,unit_paragraphs))
         content.append({'unit_id':str(unit.id),'title':unit.title,'ordinal':unit.ordinal,'paragraphs':[paragraph_dto(p) for p in unit_paragraphs]})
-    from .storage import copy_verified
+    from .storage import copy_verified,verification_budget_seconds
     for old in source.assets.exclude(kind__in=['reader_package','timing_map']):
         if old.state!='ready':raise DomainError('source_asset_not_ready','Finish source uploads before cloning this revision.',409)
         if old.provider=='stream':raise DomainError('stream_reimport_required','Prepare a separately approved Stream asset for the new revision.',409)
         aid=uuid.uuid4();key=f'revisions/{clone.id}/{aid}';asset_map[str(old.id)]=str(aid)
-        copy_verified(old,key)
+        copy_verified(old,key,max_seconds=verification_budget_seconds(old.kind,old.bytes))
         assets.append(Asset(id=aid,revision=clone,unit=unit_map.get(old.unit_id),kind=old.kind,state='ready',storage_key=key,
                             sha256=old.sha256,bytes=old.bytes,content_type=old.content_type,copy_verified_bytes=old.bytes,provider=old.provider,duration_ms=old.duration_ms))
     selected=source.validation_evidence.get('cover_pair',{})
@@ -1166,18 +1223,51 @@ def prepared_audio(asset):
         or data.get('prepared') is not True or not data.get('measurement_evidence')
         or type(data.get('duration_ms'))!=int or data['duration_ms']<1 or data['duration_ms']!=asset.unit.duration_ms
         or (asset.duration_ms is not None and data['duration_ms']!=asset.duration_ms)
-        or data.get('quality_kbps') not in {48,96}):
+        or data.get('quality_kbps') not in {48,64,96}):
         raise DomainError('media_not_ready','Audio requires exact prepared rendition and measured duration evidence.',409)
     return data
 
 
-def media_chapters(user,revision_id,territory='IN'):
-    if not settings.FEATURES.get('audio'):return []
-    revision=authorize_revision(user,revision_id,'audio',territory=territory)
-    result=[]
+def _preferred_kbps(user):
+    from django.core.exceptions import ObjectDoesNotExist
+    try:return int(user.preferences.audio_quality_kbps)
+    except (ObjectDoesNotExist,AttributeError):return 96  # anonymous user or no preferences row
+
+
+def _pick_rendition(options,preferred):
+    """The preferred rendition, else the only one, else the nearest (higher quality on a tie)."""
+    return min(options,key=lambda o:(abs(o[0]-preferred),-o[0]))[1]
+
+
+def chosen_audio(user,revision):
+    """([(asset,prepared)] one per unit in unit order, {unit_id: [(kbps,(asset,prepared))] every rendition})."""
+    preferred=_preferred_kbps(user)
+    by_unit={}
     for asset in revision.assets.filter(kind='audio_chapter',state='ready').select_related('unit','revision').order_by('unit__ordinal','id'):
         try:data=prepared_audio(asset)
         except DomainError:continue
-        result.append({'asset_id':str(asset.id),'unit_id':str(asset.unit_id),'duration_ms':data['duration_ms'],
-                       'sha256':asset.sha256,'quality_kbps':data['quality_kbps'],'title':asset.unit.title})
+        by_unit.setdefault(asset.unit_id,[]).append((data['quality_kbps'],(asset,data)))
+    return [_pick_rendition(options,preferred) for options in by_unit.values()],by_unit
+
+
+def media_chapters(user,revision_id,territory='IN'):
+    """One player entry per audio unit: the listener's rendition plus that unit's chapter markers."""
+    if not settings.FEATURES.get('audio'):return []
+    from .models import TimingMap
+    from .audio_chapters import validate_chapters
+    revision=authorize_revision(user,revision_id,'audio',territory=territory)
+    chosen,by_unit=chosen_audio(user,revision)
+    maps={}
+    for row in TimingMap.objects.filter(revision=revision,measured=True,asset_id__in=[a.id for a,_ in chosen]).order_by('id'):
+        maps.setdefault(row.asset_id,[]).append(row)
+    result=[]
+    for asset,data in chosen:
+        entry={'asset_id':str(asset.id),'unit_id':str(asset.unit_id),'duration_ms':data['duration_ms'],
+               'sha256':asset.sha256,'quality_kbps':data['quality_kbps'],'title':asset.unit.title,
+               'renditions':[{'asset_id':str(a.id),'quality_kbps':k,'duration_ms':d['duration_ms'],'sha256':a.sha256}
+                             for k,(a,d) in sorted(by_unit[asset.unit_id],key=lambda o:(o[0],str(o[1][0].id)))]}
+        for row in sorted(maps.get(asset.id,[]),key=lambda m:m.precision!='sentence'):
+            if row.chapters and not validate_chapters(row.chapters,data['duration_ms']):
+                entry['markers']=[{'title':c['title'],'start_ms':c['start_ms']} for c in row.chapters];break
+        result.append(entry)
     return result

@@ -1,6 +1,8 @@
 # Current Maison acceptance checklist
 
-**Authority: $0 new spending.** The $50 pilot is declined. The earlier zero-cost preparation task authorized no provider drill or deployment; the owner subsequently explicitly authorized the India-first source-fix deployment recorded below. No paid provider test, upgrade, remote test project, cloud load/restore or DNS change is included. The Selfish Giant stays draft; legacy is untouched. Hosted CI is skipped for documentation-only updates; local checks run and no branch requirement is changed or bypassed.
+**Owner spending authority, 29 November 2026:** the owner approved Modal (serverless GPU, pay per second) for Earnalism audiovisual production at a hard cap of **US$100 per month**, set as Modal's own workspace spending limit; Starter plan, no monthly fee. Nothing else is newly authorized: every other paid item still needs its own explicit approval.
+
+**Authority (before 29 Nov): $0 new spending.** The $50 pilot is declined. The earlier zero-cost preparation task authorized no provider drill or deployment; the owner subsequently explicitly authorized the India-first source-fix deployment recorded below. No paid provider test, upgrade, remote test project, cloud load/restore or DNS change is included. The Selfish Giant stays draft; legacy is untouched. Hosted CI is skipped for documentation-only updates; local checks run and no branch requirement is changed or bypassed.
 
 **Current service scope:** the owner-approved India-first free account/reading service. The separate [47-region exact-edition publication policy](../contracts/publication-policy.json) is unchanged. India-first service acceptance does not publish the held book, clear foreign expansion or waive the full HLD/LLD production baseline. Physical Android/iOS UAT remains deferred, untested and non-blocking.
 

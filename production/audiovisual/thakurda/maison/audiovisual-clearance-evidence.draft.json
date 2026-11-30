@@ -1,0 +1,64 @@
+{
+  "audio_sha256": [
+    "031b727281a14ca77008d7b86c668d6f19f78084642bdf3b42daab96027f2e58"
+  ],
+  "cover_provenance": null,
+  "dry_narration": true,
+  "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+  "edition_slug": "thakurda",
+  "formats": [
+    "reader",
+    "audio"
+  ],
+  "generators": [
+    {
+      "job_ids": [
+        "narration-90d5e987",
+        "narration-90d5e987-u1",
+        "narration-90d5e987-u1",
+        "narration-90d5e987-u1"
+      ],
+      "licence": "Apache-2.0",
+      "model": "ai4bharat/indic-parler-tts",
+      "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca",
+      "voice": "bn_arnav::story"
+    }
+  ],
+  "music": null,
+  "narration_only_release": {
+    "approval_file": "maison/narration-only-approval.json",
+    "approval_sha256": "c731b205cb482a50b9f11addd3c98301c8f719ad1fa32fe67af7041b9d6f6979",
+    "decision": "Go with second",
+    "films_required": false,
+    "jobs": [
+      {
+        "job_id": "narration-90d5e987",
+        "score": 97.9,
+        "takes_set_sha256": "9a4960843607933425eb1ce307ff1602f70e89ae42e76bf075bad3e60116db4a"
+      }
+    ],
+    "score_bed": null
+  },
+  "owner_approval": null,
+  "owner_approval_required": {
+    "at": "<ISO 8601 time>",
+    "by": "<who approved>"
+  },
+  "owner_must_complete": [
+    "territories",
+    "term_per_territory",
+    "text_source_licence",
+    "cover_provenance",
+    "status",
+    "owner_approval"
+  ],
+  "schema": "earnalism.audiovisual-clearance-evidence.v1",
+  "source_content_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+  "source_revision_id": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+  "status": "DRAFT_NOT_APPROVED: complete territories, term per territory, text-source licence and cover provenance, then obtain the owner's approval; this CLI never marks clearance",
+  "term_per_territory": {},
+  "territories": [],
+  "territories_note": "must equal the active whitelist (contracts/publication-policy.json / MAISON_PUBLICATION_TERRITORIES)",
+  "text_source_licence": null,
+  "timing_json_sha256": "9553d0df3794cacc3d49cc604a9dea58d3660199c88c7dc137d29600e1811fc5"
+}

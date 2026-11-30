@@ -1,0 +1,24 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 1182,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/shasti/narration-7e6b3c2c-c2of2-u1",
+  "generation": {
+    "temperature": 0.91
+  },
+  "inputs_sha256": "6f7773a32aac85664d4b0a5c5f00b04aabd261f61d28e25a8f944049ce02e50c",
+  "job_id": "narration-7e6b3c2c-c2of2-u1",
+  "kind": "narration",
+  "model": {
+    "repo": "ai4bharat/indic-parler-tts",
+    "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
+  },
+  "notebook_sha256": "f7a9fff526b8b79e6cb39ffed8c96f38fafcb7cecc78a44e0d21f215888a766f",
+  "redo": {
+    "source_job_id": "narration-7e6b3c2c-c2of2",
+    "unit_keys": [
+      "f01s033-010"
+    ]
+  },
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "shasti"
+}

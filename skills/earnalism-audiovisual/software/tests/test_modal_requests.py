@@ -13,11 +13,12 @@ import tempfile
 import unittest
 import urllib.error
 import urllib.parse
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
 from eav import budget, cli, modal_requests, modal_run
-from tests.test_modal_run import ModalRunCliTests, fake_runner, fakes, run
+from tests.test_modal_run import ModalRunCliTests, fake_runner, fakes, run, run_raw
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / "AGENTS.md").is_file())
 WORKFLOW = REPO / ".github" / "workflows" / "modal-jobs.yml"
@@ -81,7 +82,7 @@ class ModalRequestTests(unittest.TestCase):
 
     def setUp(self):
         ModalRunCliTests.setUp(self)
-        (self.d / ".git").mkdir()  # the title root sits in a checkout: production/audiovisual/selfish-giant
+        (self.d / ".git").mkdir(exist_ok=True)  # the title root sits in a checkout: production/audiovisual/selfish-giant
         self.ledger = budget.Ledger(self.titles / "allowance-ledger.json")
         p = mock.patch.object(cli, "_MONTH", self.MONTH)
         p.start()
@@ -111,6 +112,14 @@ class ModalRequestTests(unittest.TestCase):
     def set_status(self, status):
         data = self.req()
         data["status"] = status
+        self.req_path.write_text(json.dumps(data))
+
+    def set_lost(self):
+        """A running request whose result never came back, marked running long enough ago that its
+        run is certainly over (modal_requests.ABANDON_AFTER_S)."""
+        data = self.req()
+        old = datetime.now(timezone.utc) - timedelta(seconds=modal_requests.ABANDON_AFTER_S + 60)
+        data.update(status="running", running_at=old.isoformat(timespec="seconds"))
         self.req_path.write_text(json.dumps(data))
 
     def rows(self):
@@ -186,10 +195,12 @@ class ModalRequestTests(unittest.TestCase):
     def test_local_modal_run_refused_while_a_request_is_open(self):
         self.assertEqual(self.request()[0], 0)
         calls = []
+        before = self.ledger_bytes()
         with mock.patch.object(modal_run, "run_modal", fake_runner(0.1, calls=calls)):
-            code, out = run("modal-run", self.job_id, "--root", self.root, "--colab-units", 0)
-        self.assertEqual((code, calls), (2, []), out)
-        self.assertIn("open Modal request", out)
+            code, out = run_raw("modal-run", self.job_id, "--root", self.root, "--colab-units", 0)
+        self.assertEqual((code, calls), (3, []), out)  # a modal-run without --request is never a spend route
+        self.assertIn("Modal runs only through the modal-jobs workflow", out)
+        self.assertEqual(self.ledger_bytes(), before)
         self.assertEqual(len(self.rows()), 1)
 
     # ------------------------------------------------------------ modal-run --request
@@ -214,6 +225,45 @@ class ModalRequestTests(unittest.TestCase):
         self.assertEqual(code, 2, out)
         self.assertEqual(self.rows(), [("failed", 0.22)])
         self.assertEqual(self.req()["run"]["status"], "failed")
+
+    def test_run_request_passes_its_pending_run_id_to_run_modal(self):
+        self.assertEqual(self.request()[0], 0)
+        self.set_status("running")
+        run_ids = []
+        with mock.patch.object(modal_run, "run_modal", fake_runner(0.1, run_ids=run_ids)):
+            code, out = run("modal-run", self.job_id, "--root", self.root, "--request")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(run_ids, [self.req()["pending_run_id"]])
+
+    def test_a_second_run_of_the_same_request_is_restarted_and_runs_no_cell(self):
+        self.assertEqual(self.request()[0], 0)
+        self.set_status("running")
+        pending = self.req()["pending_run_id"]
+        vol = self.d / "vol"
+        marker = vol / modal_run.RUN_MARKER_DIR / f"{self.job_id}.json"
+        marker.parent.mkdir(parents=True)   # the first run of this request already wrote its marker
+        marker.write_text(json.dumps({"run": pending, "started_at": 1.0}) + "\n")
+        cells = ["JOB_ID = 'j'\n", "import pathlib\n"
+                 f"pathlib.Path({str(vol / 'ran.txt')!r}).write_text('ran')\n"]
+        fm, patch = self.modal_patch(lambda v, c, j, a: modal_run.execute_remote(
+            cells, self.job_id, a, volume_mount=str(v), run_token=fm.tokens[-1]))
+        with patch:
+            code, out = run("modal-run", self.job_id, "--root", self.root, "--request")
+        self.assertEqual(fm.tokens, [pending], out)
+        self.assertFalse((vol / "ran.txt").exists())   # no cell ran
+        self.assertEqual(self.req()["run"]["status"], "restarted")
+        self.assertEqual(self.req()["run"]["run_id"], pending)
+        self.assertEqual(code, 2, out)   # a restarted run exits non-zero, as a failed one does
+        self.assertIn("restarted", out)
+
+    def test_modal_run_exits_non_zero_when_the_run_ends_restarted(self):
+        self.assertEqual(self.request()[0], 0)
+        self.set_status("running")
+        with mock.patch.object(modal_run, "run_modal", fake_runner(0.2, "restarted")):
+            code, out = run("modal-run", self.job_id, "--root", self.root, "--request")
+        self.assertEqual(code, 2, out)
+        self.assertEqual(self.rows(), [("restarted", 0.2)])
+        self.assertEqual(self.req()["run"]["status"], "restarted")
 
     def test_run_request_refusals(self):
         code, out = run("modal-run", self.job_id, "--root", self.root, "--request")
@@ -561,7 +611,7 @@ class ModalRequestTests(unittest.TestCase):
         self.set_status("running")
         seen = []
 
-        def runner(notebook, inputs_zip, download_dir, on_contact=None, expected_sha256=None):
+        def runner(notebook, inputs_zip, download_dir, on_contact=None, expected_sha256=None, run_id=None):
             self.assertNotIn("modal_contacted_at", self.req())
             on_contact()
             seen.append(self.req()["modal_contacted_at"])
@@ -691,8 +741,9 @@ class ModalRequestTests(unittest.TestCase):
         self.assertTrue(out["refused"])
         self.assertEqual(self.rows(), [])
 
-    def test_abandon_a_running_request_that_never_reached_modal(self):
-        reserved = self.entry()["units"]
+    def test_abandon_a_lost_running_request_keeps_its_row_counted(self):
+        """Ported run-once guard: a lost status never resubmits blindly. The abandoned run's pending
+        row stays at its worst case until the owner settles it from the bill (fail closed)."""
         self.assertEqual(self.request()[0], 0)
         code, out = run("modal-request", self.job_id, "--root", self.root, "--abandon", "--reason", "x")
         self.assertEqual(code, 2, out)  # requested, not running
@@ -714,16 +765,23 @@ class ModalRequestTests(unittest.TestCase):
         self.assertEqual((self.req_path.read_bytes(), self.ledger_bytes()), before)
         del data["modal_contacted_at"]
         self.req_path.write_text(json.dumps(data))
+        pending = self.rows()
+        self.set_lost()
         code, out = run("modal-request", self.job_id, "--root", self.root, "--abandon", "--reason",
                         "runner cancelled before the Modal step")
         self.assertEqual(code, 0, out)
         req = self.req()
         self.assertEqual(req["status"], "refused")
         self.assertIn("abandoned: runner cancelled", req["error"])
-        self.assertEqual(self.rows(), [])
-        self.assertEqual(self.entry()["units"], reserved)
+        self.assertEqual(self.rows(), pending)            # still pending, still counted
+        self.assertEqual(self.entry()["runner"], "modal")  # the job stays moved to Modal
         code, out = self.request()
-        self.assertEqual(code, 0, out)  # a new request may follow, with a fresh run_id
+        self.assertEqual(code, 2, out)  # fix round 3, I2: not while the abandoned row is unsettled
+        self.assertIn("modal-settle", out)
+        self.assertEqual(run("modal-settle", self.job_id, "--root", self.root, "--usd", 0,
+                             "--run", f"{self.job_id}#1")[0], 0)
+        code, out = self.request()
+        self.assertEqual(code, 0, out)  # then a new request may follow, with a fresh run_id
         self.assertEqual(self.req()["pending_run_id"], f"{self.job_id}#2")
 
     # ------------------------------------------------------------ F1: per-run R2 prefix (B5 M4, M1)
@@ -850,22 +908,23 @@ class ModalRequestTests(unittest.TestCase):
 
     def test_abandon_says_what_is_known_and_a_billed_run_can_be_recorded_after_all(self):
         """M1 item 2: the message never claims Modal was never contacted for the job; it names the
-        released row and the earlier rows kept. If the abandoned run shows up billed, modal-settle
-        --run writes its row again."""
+        row kept and the earlier rows kept. When the abandoned run shows up billed, modal-settle
+        --run settles its row from the bill."""
         self.assertEqual(self.run_and_upload(fake_runner(0.3, "failed"))[0], 0)  # run #1: settled
         self.assertEqual(run("modal-settle", self.job_id, "--root", self.root, "--usd", 0.25)[0], 0)
         self.assertEqual(self.request()[0], 0)  # request #2
-        self.set_status("running")
+        worst = self.rows()[1]
+        self.set_lost()
         code, out = run("modal-request", self.job_id, "--root", self.root, "--abandon", "--reason",
                         "runner cancelled before the Modal step")
         self.assertEqual(code, 0, out)
         self.assertNotIn("Modal was never contacted", out)
         self.assertIn("this request's run recorded no Modal contact", out)
-        self.assertIn(f"its pending row {self.job_id}#2 was released", out)
-        self.assertIn("the job stays moved to Modal (it has earlier Modal runs)", out)
+        self.assertIn(f"its pending row {self.job_id}#2 stays counted at its worst case", out)
+        self.assertIn("the job stays moved to Modal", out)
         self.assertIn(f"{self.job_id}#1 failed billed 0.2500 USD", out)
-        self.assertIn("check the Modal dashboard", out)
-        self.assertEqual(self.rows(), [("failed", 0.25)])
+        self.assertIn("Check the Modal dashboard", out)
+        self.assertEqual(self.rows(), [("failed", 0.25), worst])
         code, out = run("modal-settle", self.job_id, "--root", self.root, "--usd", 0.12,
                         "--run", f"{self.job_id}#2")
         self.assertEqual(code, 0, out)
@@ -875,10 +934,11 @@ class ModalRequestTests(unittest.TestCase):
         """H1 Minor 3: the open request is the reason, not a missing HF_TOKEN."""
         self.assertEqual(self.request()[0], 0)
         env = {k: v for k, v in os.environ.items() if k != "HF_TOKEN"}
+        env["GITHUB_ACTIONS"] = "true"  # even inside Actions, a run without --request is refused first
         with mock.patch.dict(os.environ, env, clear=True):
-            code, out = run("modal-run", self.job_id, "--root", self.root, "--colab-units", 0)
-        self.assertEqual(code, 2, out)
-        self.assertIn("has an open Modal request", out)
+            code, out = run_raw("modal-run", self.job_id, "--root", self.root, "--colab-units", 0)
+        self.assertEqual(code, 3, out)
+        self.assertIn("Modal runs only through the modal-jobs workflow", out)
         self.assertNotIn("HF_TOKEN", out)
 
     def test_a_request_file_that_cannot_be_written_leaves_no_pending_row(self):
@@ -1115,12 +1175,10 @@ class ModalRequestTests(unittest.TestCase):
         self.assertFalse(self.req_path.exists())
 
     def test_a_released_row_billed_after_all_counts_in_the_month_of_its_request(self):
-        """Minor 2: settled in December, the abandoned November run counts in its own month."""
+        """Minor 2: settled in December, the refused November run counts in its own month."""
         self.assertEqual(self.request()[0], 0)
         self.set_status("running")
-        code, out = run("modal-request", self.job_id, "--root", self.root, "--abandon", "--reason",
-                        "runner cancelled before the Modal step")
-        self.assertEqual(code, 0, out)
+        self.assertTrue(self.refuse_unstarted()["refused"])   # released: no Modal contact recorded
         self.assertEqual(self.ledger.released_month(self.job_id, f"{self.job_id}#1"), self.MONTH)
         with mock.patch.object(cli, "_MONTH", "2026-12"):
             code, out = run("modal-settle", self.job_id, "--root", self.root, "--usd", 0.12,
@@ -1134,8 +1192,7 @@ class ModalRequestTests(unittest.TestCase):
         """Minor 2: an older ledger has no released_runs; the request's requested_at decides."""
         self.assertEqual(self.request()[0], 0)
         self.set_status("running")
-        self.assertEqual(run("modal-request", self.job_id, "--root", self.root, "--abandon",
-                             "--reason", "x")[0], 0)
+        self.assertTrue(self.refuse_unstarted()["refused"])
         raw = json.loads(self.ledger_bytes())
         for e in raw:
             e.pop("released_runs", None)
@@ -1183,10 +1240,8 @@ class ModalRequestTests(unittest.TestCase):
         no longer hides it, so a third run is never paid for."""
         self.run_and_upload(fake_runner(0.3, "failed"))
         self.assertEqual(self.req()["status"], "failed")
-        with mock.patch.object(modal_run, "run_modal", fake_runner(0.2)):
-            code, out = run("modal-run", self.job_id, "--root", self.root, "--colab-units", 0,
-                            "--download", self.d / "local")
-        self.assertEqual(code, 0, out)
+        # a local run #2 that finished ok (a row written before modal-run became workflow-only)
+        self.ledger.record_modal_spend(self.MONTH, self.job_id, 0.2, 5.0, "ok", "t", local=True)
         rows = self.ledger.modal_rows(job_id=self.job_id)
         self.assertEqual([(r["status"], bool(r.get("local"))) for r in rows],
                          [("failed", False), ("ok", True)])
@@ -1196,8 +1251,8 @@ class ModalRequestTests(unittest.TestCase):
         self.assertIn("already finished on Modal", out)
         self.assertIn(f"import {self.job_id} --root {self.root} --from <the downloaded folder>", out)
         with mock.patch.object(modal_run, "run_modal", side_effect=AssertionError("contacted")):
-            code, out = run("modal-run", self.job_id, "--root", self.root, "--colab-units", 0)
-        self.assertEqual(code, 2, out)
+            code, out = run_raw("modal-run", self.job_id, "--root", self.root, "--colab-units", 0)
+        self.assertEqual(code, 3, out)
         self.assertEqual((self.req_path.read_bytes(), self.ledger_bytes()), before)
 
 
@@ -1315,7 +1370,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(self.text.count("persist-credentials: false"), 2)
         self.assertEqual(self.text.count("actions/checkout@"), 2)
         self.assertEqual(self.text.count("GH_TOKEN: ${{ github.token }}"), 3)
-        self.assertRegex(self.text, r"spend limit[^\n]*\n#[^\n]*30 USD a month or less")
+        self.assertRegex(self.text, r"spend limit[^\n]*\n#[^\n]*42.50 USD a month or less")
         self.assertIn("refuse-unstarted", self.text)
         self.assertIn("timeout-minutes: 300  # per matrix job, i.e. per request", self.text)
 

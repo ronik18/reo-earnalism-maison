@@ -464,7 +464,8 @@ class ExpressiveJobTests(unittest.TestCase):
             exec(cells[1], g)
             g.update(DRIVE_JOB_DIR=str(drive), DEADLINE_SECONDS=1000)
             try:
-                for c in cells[2:6]:
+                clock = next(n for n, c in enumerate(cells) if "def may_start" in c)  # after the re-run guard,
+                for c in cells[clock:]:                                                # GPU and access cells
                     exec(c, g)
             finally:
                 g["STOP_GUARD"].cancel()

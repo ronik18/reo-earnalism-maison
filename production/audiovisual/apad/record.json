@@ -10561,6 +10561,31 @@
       },
       "path": "narration/narration-35c43644-u1/f01s027-003.wav",
       "sha256": "1457e5813ffe8d35c23f9aa43f85790a2d57db8e566ca7fc329a70196bfbc0bc"
+    },
+    {
+      "bytes": 1739,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "3b8d916f25da3f9986fbe7781519bcb37b172f3a89b330ee77e2276fb6bced17"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/apad/maison/bundle"
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "6ea2f2ea199c2fece0b23a8ff3038bb29e04a635177b6ec7a9d66e687c21bc2b"
+    },
+    {
+      "bytes": 2205,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "3b8d916f25da3f9986fbe7781519bcb37b172f3a89b330ee77e2276fb6bced17"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/apad/maison/bundle",
+        "narration_only": true
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "2576e5c604eb0e409879805563f7be93c563cf1bd9ab59caf5909bb97ffa2ed9"
     }
   ],
   "created_at": "2026-11-26T03:54:12.268352+00:00",
@@ -11431,6 +11456,49 @@
       },
       "result": "scored",
       "stage": "quality"
+    },
+    {
+      "at": "2026-11-29T19:56:40.883763+00:00",
+      "detail": {
+        "audio_sha256": [
+          "3b8d916f25da3f9986fbe7781519bcb37b172f3a89b330ee77e2276fb6bced17"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/apad/maison/bundle",
+        "qc_accepted": [],
+        "quality": {
+          "narration-35c43644": {
+            "accepted": false,
+            "score": 92.8,
+            "takes_set_sha256": "3307627acf35adfbb7a7088a50f51a63d27ff1760475079fd988ef5faf8b8e83"
+          }
+        },
+        "suspect_truncated": [],
+        "timing_json_sha256": "8ebd13d537ed3d02c2716c2be92e38ffdfc3e0e2328d8d7c56d2881f977d717f"
+      },
+      "result": "drafted",
+      "stage": "bundle_audio"
+    },
+    {
+      "at": "2026-11-29T19:56:40.908939+00:00",
+      "detail": {
+        "approval_sha256": "f74a9f3ad878d302038e5958df5bf471299337f7891aa8d5061f6bca62eb1738",
+        "audio_sha256": [
+          "3b8d916f25da3f9986fbe7781519bcb37b172f3a89b330ee77e2276fb6bced17"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/apad/maison/bundle",
+        "jobs": [
+          {
+            "job_id": "narration-35c43644",
+            "score": 92.8,
+            "takes_set_sha256": "3307627acf35adfbb7a7088a50f51a63d27ff1760475079fd988ef5faf8b8e83"
+          }
+        ],
+        "qc_accepted": [],
+        "suspect_truncated": [],
+        "timing_json_sha256": "8ebd13d537ed3d02c2716c2be92e38ffdfc3e0e2328d8d7c56d2881f977d717f"
+      },
+      "result": "narration_only",
+      "stage": "bundle_audio"
     }
   ],
   "ledger": "../allowance-ledger.json",

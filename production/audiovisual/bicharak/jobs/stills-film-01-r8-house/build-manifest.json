@@ -1,0 +1,15 @@
+{
+  "authority_created": false,
+  "deadline_seconds": 4485,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/bicharak/stills-film-01-r8-house",
+  "inputs_sha256": "b71acceb26c4fe62e748df2eb8bb0717e819484c3ec94d0b0a2ab7f7bdf56b31",
+  "job_id": "stills-film-01-r8-house",
+  "kind": "stills",
+  "model": {
+    "repo": "black-forest-labs/FLUX.1-schnell",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "dd18d3f50c3f1827141e29ed2387072492391bdf79f85490f9e0dd7899816b82",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "bicharak"
+}

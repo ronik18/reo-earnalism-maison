@@ -1,0 +1,51 @@
+{
+  "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 277548,
+      "path": "f01s004-005.wav",
+      "sha256": "c8077c2a5ef6875aa3b817dbf3d66a1fd9b5dcb3a57b0b23635192b31423deaa"
+    },
+    {
+      "bytes": 3096,
+      "path": "inputs.zip",
+      "sha256": "a8d195799e11ea4ce66f376681f5ec6e0074ee86b27ae5a7da38692ad1a9a947"
+    },
+    {
+      "bytes": 851,
+      "path": "manifest.json",
+      "sha256": "9b90a093cf55e7d8700b08233940a911a1fb1917453cbe1e3ce16a30541c9e37"
+    },
+    {
+      "bytes": 218,
+      "path": "progress.jsonl",
+      "sha256": "fdf300cc67d15b3cc359576d9a6c0940edf99bc6b1fa73060cfd7d726df8637b"
+    },
+    {
+      "bytes": 386,
+      "path": "sessions.jsonl",
+      "sha256": "83d9e984b353c0bb38a7f7d779f2e5f855c7d6fec8379eebb875a64bafc7fb73"
+    }
+  ],
+  "finished_at": "2026-11-29T21:08:47+00:00",
+  "gpu": "L4",
+  "job_id": "narration-6bbdcca8-c1of2-u3",
+  "modal_contacted_at": "2026-11-29T20:43:14+00:00",
+  "pending_run_id": "narration-6bbdcca8-c1of2-u3#1",
+  "r2_prefix": "gpu-jobs/pratihingsa/narration-6bbdcca8-c1of2-u3/run-1/",
+  "requested_at": "2026-11-29T20:13:01+00:00",
+  "run": {
+    "error": null,
+    "run_id": "narration-6bbdcca8-c1of2-u3#1",
+    "seconds": 1523.307913086,
+    "status": "ok",
+    "usd": 0.4227179458813651
+  },
+  "schema": "earnalism.modal-request.v1",
+  "seconds": 1523.307913086,
+  "status": "done",
+  "title_root": "production/audiovisual/pratihingsa",
+  "usd": 0.4227179458813651,
+  "worst_case_usd": 0.577755
+}

@@ -1,0 +1,63 @@
+{
+  "audio_sha256": [
+    "0c242d3973baf011c1ea3965b6e2b7f6f3fba7551a2af26554803ca18dd9d36a"
+  ],
+  "cover_provenance": null,
+  "dry_narration": true,
+  "edition_id": "899f8c17-dd85-4b19-82a0-a03f4d8d40ff",
+  "edition_slug": "megh-o-roudra",
+  "formats": [
+    "reader",
+    "audio"
+  ],
+  "generators": [
+    {
+      "job_ids": [
+        "narration-d0eb4dd7-c1of3",
+        "narration-d0eb4dd7-c2of3",
+        "narration-d0eb4dd7-c3of3"
+      ],
+      "licence": "Apache-2.0",
+      "model": "ai4bharat/indic-parler-tts",
+      "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca",
+      "voice": "bn_arnav::story"
+    }
+  ],
+  "music": null,
+  "narration_only_release": {
+    "approval_file": "maison/narration-only-approval.json",
+    "approval_sha256": "e4fd491856d311909c7f3c909cf4fb2593f226b333685b336d75ab1388135e3d",
+    "decision": "Go with second",
+    "films_required": false,
+    "jobs": [
+      {
+        "job_id": "narration-d0eb4dd7",
+        "score": 94.1,
+        "takes_set_sha256": "8a6325fcf7b4c5ff27b3a5fb14757c404639ac5e797d9e103b8bb9b49cbba351"
+      }
+    ],
+    "score_bed": null
+  },
+  "owner_approval": null,
+  "owner_approval_required": {
+    "at": "<ISO 8601 time>",
+    "by": "<who approved>"
+  },
+  "owner_must_complete": [
+    "territories",
+    "term_per_territory",
+    "text_source_licence",
+    "cover_provenance",
+    "status",
+    "owner_approval"
+  ],
+  "schema": "earnalism.audiovisual-clearance-evidence.v1",
+  "source_content_sha256": "49d3c6c63ce74f120acc77b3ae17c774ebbfa85d38b119dce0fd93618c5ae805",
+  "source_revision_id": "3dac775e-d883-4c85-ae88-2275fcbfd19e",
+  "status": "DRAFT_NOT_APPROVED: complete territories, term per territory, text-source licence and cover provenance, then obtain the owner's approval; this CLI never marks clearance",
+  "term_per_territory": {},
+  "territories": [],
+  "territories_note": "must equal the active whitelist (contracts/publication-policy.json / MAISON_PUBLICATION_TERRITORIES)",
+  "text_source_licence": null,
+  "timing_json_sha256": "83794c68de35e7ffb0f44286d9a872b477e2ce6653804b0a66c5b7e77559d046"
+}

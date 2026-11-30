@@ -1502,6 +1502,530 @@
     "cu_equivalent": 0.64
   },
   {
+    "job_id": "stills-film-01-r5",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 1.8,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "narration-55c7f7cc",
+    "title": "the-selfish-giant",
+    "month": "2026-11",
+    "units": 0,
+    "state": "settled",
+    "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+    "root": "the-selfish-giant"
+  },
+  {
+    "job_id": "selfish-giant-stills-film-01",
+    "title": "the-selfish-giant",
+    "month": "2026-11",
+    "units": 0,
+    "state": "settled",
+    "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+    "root": "the-selfish-giant"
+  },
+  {
+    "job_id": "selfish-giant-music-film-01",
+    "title": "the-selfish-giant",
+    "month": "2026-11",
+    "units": 0.7,
+    "state": "settled",
+    "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+    "root": "the-selfish-giant"
+  },
+  {
+    "job_id": "stills-film-01-r6-judge",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "stills-film-01-r7-review",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "stills-film-01-r8-house",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 2.4,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "selfish-giant-stills-film-01-house",
+    "title": "the-selfish-giant",
+    "month": "2026-11",
+    "units": 1.4,
+    "state": "settled",
+    "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+    "root": "the-selfish-giant"
+  },
+  {
+    "job_id": "bicharak-voice-audition",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0.35,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "selfish-giant-voice-audition",
+    "title": "the-selfish-giant",
+    "month": "2026-11",
+    "units": 0.4,
+    "state": "settled",
+    "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+    "root": "the-selfish-giant"
+  },
+  {
+    "job_id": "narration-elevenlabs-0bca7520",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "narration-elevenlabs-db5b38b5",
+    "title": "the-selfish-giant",
+    "month": "2026-11",
+    "units": 0,
+    "state": "settled",
+    "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+    "root": "the-selfish-giant"
+  },
+  {
+    "job_id": "stills-film-01-r9",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 10.0,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "selfish-giant-stills-film-01-r9",
+    "title": "the-selfish-giant",
+    "month": "2026-11",
+    "units": 3.0,
+    "state": "settled",
+    "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+    "root": "the-selfish-giant"
+  },
+  {
+    "job_id": "retouch-film-01-r9",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 1.5,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "stills-film-01-r10",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 1.0,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "selfish-giant-retouch-film-01-r9",
+    "title": "the-selfish-giant",
+    "month": "2026-11",
+    "units": 1.0,
+    "state": "settled",
+    "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+    "root": "the-selfish-giant"
+  },
+  {
+    "job_id": "selfish-giant-stills-film-01-r10",
+    "title": "the-selfish-giant",
+    "month": "2026-11",
+    "units": 1.1,
+    "state": "settled",
+    "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+    "root": "the-selfish-giant"
+  },
+  {
+    "job_id": "edit-test-film-01",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 4.3,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "selfish-giant-edit-test-film-01",
+    "title": "the-selfish-giant",
+    "month": "2026-11",
+    "units": 4.8,
+    "state": "settled",
+    "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+    "root": "the-selfish-giant"
+  },
+  {
+    "job_id": "edit-test2-film-01",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "selfish-giant-edit-test2-film-01",
+    "title": "the-selfish-giant",
+    "month": "2026-11",
+    "units": 0,
+    "state": "settled",
+    "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+    "root": "the-selfish-giant"
+  },
+  {
+    "job_id": "edit-test3-film-01",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 1.39,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak",
+    "note": "measured: Colab balance 427 -> 425.61"
+  },
+  {
+    "job_id": "selfish-giant-edit-test3-film-01",
+    "title": "the-selfish-giant",
+    "month": "2026-11",
+    "units": 0,
+    "state": "settled",
+    "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+    "root": "the-selfish-giant"
+  },
+  {
+    "job_id": "selfish-giant-edit-test4-film-01",
+    "title": "the-selfish-giant",
+    "month": "2026-11",
+    "units": 1.4997277777777778,
+    "state": "reserved",
+    "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+    "root": "the-selfish-giant"
+  },
+  {
+    "job_id": "motion-pilot-f01s014",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 2.9,
+    "state": "reserved",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak",
+    "note": "SPIKE: cinematic motion pilot (Wan 2.2 TI2V-5B x4 clips + depth), owner-approved 26 Nov 2026; forecast 70 min on L4"
+  },
+  {
+    "job_id": "stills-pilot2-f01s014",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 1.0,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "motion-pilot2-f01s014",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 2.9,
+    "state": "reserved",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak",
+    "note": "SPIKE: pilot v2 animation, 3 Wan 2.2 TI2V-5B clips at 1280x704 + depth for 8 stills; forecast 70 min on L4"
+  },
+  {
+    "job_id": "motion-pilot3-f01s014",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 2.65,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak",
+    "note": "SPIKE: pilot v3 fix run, 3 new HD takes of the mother's shot (no detached hand); forecast 70 min on L4; measured 421.27 -> 418.62 (L4), 4 of 6 takes before the hard stop"
+  },
+  {
+    "job_id": "music-pilot3-f01s014",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0.1,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "motion-pilot3-f01s014-attempt1",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0.26,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak",
+    "note": "SPIKE: fix run stopped at the input checksum (an older notebook copy met re-staged inputs); nothing generated. Measured: Colab balance 421.53 -> 421.27 (A100)"
+  },
+  {
+    "job_id": "music-pilot3b-f01s014",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0.29,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "stills-pilot4-f01s014",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0.16,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "motion-pilot4-f01s014",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 3.66,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak",
+    "note": "SPIKE: pilot v4 animation (Hem turns into slat light x2, mother sweeps and pauses x2) + depth for 4 new stills + CC0 sound fetch; forecast 70 min on L4"
+  },
+  {
+    "job_id": "motion-pilot4-recover",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0.14,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak",
+    "note": "SPIKE: CPU recovery of motion-pilot4 (sfx + manifest + upload) incl. an idle T4 session found and deleted; Colab 414.38 -> 414.24"
+  },
+  {
+    "job_id": "stills-pilot5-f01s014",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0.09,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "stills-pilot6-f01s014",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0.1,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "motion-pilot5-f01s014",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 1.55,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "stills-pilot7-f01s014",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0.28,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "motion-pilot6-f01s014",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 3.93,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "stills-f01s014-scene-r1",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0.4,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "clips-f01s014-door-r2",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0.0,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "clips-f01s014-door-r3",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 1.6,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "stills-f01s014-fix-r1",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0.4,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "clips-f01s014-fix-r1",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0.4,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "stills-f01s014-fix-r2",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0.23,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "stills-f01s014-fix-r3",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0.19,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "clips-f01s014-fix-r2",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 3.43,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "sfx-f01s014",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0,
+    "state": "settled",
+    "forecast_units": 0.02,
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "sfx-f01s014-r1",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0,
+    "state": "settled",
+    "forecast_units": 0.02,
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "job_id": "stills-f01s014-fix-r4",
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 1.54,
+    "state": "settled",
+    "forecast_units": 0.88,
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak"
+  },
+  {
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0.5,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak",
+    "job_id": "narration-film-01-r3~archived-colab-20261126",
+    "route": "colab",
+    "note": "archived, superseded film-01 Colab line (owner decision 29 Nov 2026); original entry narration-film-01-r3 in production/audiovisual/bicharak/archive/film-01-colab-line-20261126/ledger-entries.json; spend still counted"
+  },
+  {
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak",
+    "job_id": "stills-film-01-r4~archived-colab-20261126",
+    "route": "colab",
+    "note": "archived, superseded film-01 Colab line (owner decision 29 Nov 2026); original entry stills-film-01-r4 in production/audiovisual/bicharak/archive/film-01-colab-line-20261126/ledger-entries.json; spend still counted"
+  },
+  {
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak",
+    "job_id": "music-film-01-r3~archived-colab-20261126",
+    "route": "colab",
+    "note": "archived, superseded film-01 Colab line (owner decision 29 Nov 2026); original entry music-film-01-r3 in production/audiovisual/bicharak/archive/film-01-colab-line-20261126/ledger-entries.json; spend still counted"
+  },
+  {
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 1.5,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak",
+    "job_id": "narration-film-01-r4~archived-colab-20261126",
+    "route": "colab",
+    "note": "archived, superseded film-01 Colab line (owner decision 29 Nov 2026); original entry narration-film-01-r4 in production/audiovisual/bicharak/archive/film-01-colab-line-20261126/ledger-entries.json; spend still counted"
+  },
+  {
+    "title": "bicharak",
+    "month": "2026-11",
+    "units": 0.3,
+    "state": "settled",
+    "edition_id": "9481e1ad-dc15-4b8a-a81c-8752daebec61",
+    "root": "bicharak",
+    "job_id": "music-film-01-r4~archived-colab-20261126",
+    "route": "colab",
+    "note": "archived, superseded film-01 Colab line (owner decision 29 Nov 2026); original entry music-film-01-r4 in production/audiovisual/bicharak/archive/film-01-colab-line-20261126/ledger-entries.json; spend still counted"
+  },
+  {
     "modal_spend": "2026-11",
     "rows": [
       {
@@ -2206,7 +2730,127 @@
         "seconds": 1435.7555817730001,
         "at": "2026-11-29T09:36:01+00:00",
         "status": "ok"
+      },
+      {
+        "run_id": "narration-f3c9b58d-u1#1",
+        "job_id": "narration-f3c9b58d-u1",
+        "usd": 0.11203445962599,
+        "seconds": 403.727782436,
+        "at": "2026-11-29T20:12:56+00:00",
+        "status": "ok"
+      },
+      {
+        "run_id": "narration-0df5c98d-c2of2-u2#1",
+        "job_id": "narration-0df5c98d-c2of2-u2",
+        "usd": 0.37180944781611,
+        "seconds": 1339.8538660039999,
+        "at": "2026-11-29T20:12:59+00:00",
+        "status": "ok"
+      },
+      {
+        "run_id": "narration-6bbdcca8-c1of2-u3#1",
+        "job_id": "narration-6bbdcca8-c1of2-u3",
+        "usd": 0.4227179458813651,
+        "seconds": 1523.307913086,
+        "at": "2026-11-29T20:13:01+00:00",
+        "status": "ok"
+      },
+      {
+        "run_id": "narration-7e6b3c2c-c2of2-u1#1",
+        "job_id": "narration-7e6b3c2c-c2of2-u1",
+        "usd": 0.03983471770076251,
+        "seconds": 143.54853225500003,
+        "at": "2026-11-29T20:13:03+00:00",
+        "status": "ok"
+      },
+      {
+        "run_id": "narration-7e6b3c2c-c1of2-u1#1",
+        "job_id": "narration-7e6b3c2c-c1of2-u1",
+        "usd": 0.032113975232534994,
+        "seconds": 115.72603687399999,
+        "at": "2026-11-29T20:13:05+00:00",
+        "status": "ok"
       }
     ]
+  },
+  {
+    "job_id": "narration-f3c9b58d-u1",
+    "title": "kshudhita-pashan",
+    "month": "2026-11",
+    "units": 0.0,
+    "state": "settled",
+    "edition_id": "54f37caa-050b-47c3-95c2-3cbc214d6485",
+    "root": "kshudhita-pashan",
+    "reserved_units": 0.642280111111111,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-11-29T20:12:56+00:00",
+    "modal_runs_issued": 1,
+    "usd": 0.112034,
+    "cu_equivalent": 1.12
+  },
+  {
+    "job_id": "narration-0df5c98d-c2of2-u2",
+    "title": "nishithe",
+    "month": "2026-11",
+    "units": 0.0,
+    "state": "settled",
+    "edition_id": "e9734480-f2c3-4680-9619-78f6b5850d10",
+    "root": "nishithe",
+    "reserved_units": 0.6371983888888889,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-11-29T20:12:59+00:00",
+    "modal_runs_issued": 1,
+    "usd": 0.371809,
+    "cu_equivalent": 3.72
+  },
+  {
+    "job_id": "narration-6bbdcca8-c1of2-u3",
+    "title": "pratihingsa",
+    "month": "2026-11",
+    "units": 0.0,
+    "state": "settled",
+    "edition_id": "89d6ff7e-42c5-491c-8c05-0a08bc8827d6",
+    "root": "pratihingsa",
+    "reserved_units": 0.6371983888888889,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-11-29T20:13:01+00:00",
+    "modal_runs_issued": 1,
+    "usd": 0.422718,
+    "cu_equivalent": 4.23
+  },
+  {
+    "job_id": "narration-7e6b3c2c-c2of2-u1",
+    "title": "shasti",
+    "month": "2026-11",
+    "units": 0.0,
+    "state": "settled",
+    "edition_id": "7c832e44-2019-4415-9213-4170b41123a3",
+    "root": "shasti",
+    "reserved_units": 0.6371983888888889,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-11-29T20:13:03+00:00",
+    "modal_runs_issued": 1,
+    "usd": 0.039835,
+    "cu_equivalent": 0.4
+  },
+  {
+    "job_id": "narration-7e6b3c2c-c1of2-u1",
+    "title": "shasti",
+    "month": "2026-11",
+    "units": 0.0,
+    "state": "settled",
+    "edition_id": "7c832e44-2019-4415-9213-4170b41123a3",
+    "root": "shasti",
+    "reserved_units": 0.642280111111111,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-11-29T20:13:05+00:00",
+    "modal_runs_issued": 1,
+    "usd": 0.032114,
+    "cu_equivalent": 0.32
   }
 ]

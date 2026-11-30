@@ -1,0 +1,118 @@
+{
+  "status": "HOLD_OWNER_SIGNOFF",
+  "assessed_on": "2026-11-29",
+  "supersedes_scope_of": "docs/evidence/qualification-next-20261121/title-binding-candidate.json (47-territory candidate; file unchanged)",
+  "assessment": "docs/evidence/qualification-next-20261129/title-clearance-9.md",
+  "policy": "contracts/publication-policy.json whitelist (owner_amendment_2026_11_22; owner confirmed 2026-11-29)",
+  "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+  "revision_id": "3988156b-2eee-4839-b542-2d3b8b253307",
+  "revision_version": 42,
+  "text_sha256": "8431612b87bf77f609c4f2f6944d185fa7ea69709b10d6be259e85f27c8165d4",
+  "territories": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+  ],
+  "formats_actions": {
+    "reader": [
+      "read",
+      "preview"
+    ]
+  },
+  "downloads": false,
+  "audio": false,
+  "video": false,
+  "ready_asset_sha256": {
+    "29bc02fb-7f23-49cd-9215-1e371e6e77fc": "ccc7923a5dc0d52b2b684a6a0be99de4140849e7a13ca2ebe3618590e13ac32d",
+    "e13e5534-6deb-4197-85ed-fa2274faad4e": "04fbc420d4db3f51b14955d01d957e2991bd2b78dc8fa15ffeb31f9245b99366",
+    "1c81d508-f673-4d20-b857-fbe0adc850b5": "4b8f41cc244027047785904cd5d93a2249b9cadcfbc0f2a2060914c536d224c1"
+  },
+  "asset_inventory_count": 3,
+  "inventory_only_not_new_remote_byte_verification": true,
+  "region_verdicts": {
+    "IN": "CLEAR_WITH_CONDITION",
+    "US": "CLEAR_WITH_CONDITION",
+    "GB": "CLEAR_WITH_CONDITION",
+    "BR": "NEEDS_COUNSEL_OWNER_ACCEPTED_AVAILABILITY",
+    "SG": "CLEAR_WITH_CONDITION",
+    "MY": "NEEDS_COUNSEL_OWNER_ACCEPTED_AVAILABILITY",
+    "ID": "NEEDS_COUNSEL_OWNER_ACCEPTED_AVAILABILITY",
+    "PH": "CLEAR_WITH_CONDITION",
+    "TH": "CLEAR_WITH_CONDITION"
+  },
+  "publication_clearance_pass": false,
+  "publication_clearance_signatory": "owner only",
+  "closed_by_scope": [
+    "SA cross-border Reader distribution question: SA is deferred (not in the 9-region whitelist); not cleared, not answered, inquiry never sent",
+    "BR, MY and ID owner-only eligibility steps: regions deferred by the owner on 29 Nov 2026; not cleared, not answered, nothing filed, paid or sent: BR (owner only): appoint and pay a Brazil legal representative under Lei 15.211/2025 art.40, or obtain counsel confirmation that art.38 proportionality exempts this provider; MY (owner only): written acceptance of the religious-publication posture, or a Malaysian counsel note on MY-1/MY-2; ID (owner only): register as PSE Lingkup Privat (portal account, signed submission, TDPSE) under Permenkominfo 5/2020 as amended; ID (owner only): submit the PP 17/2025 (PP Tunas) risk self-assessment"
+  ],
+  "remaining": [],
+  "conditions_if_cleared": {
+    "IN": [
+      "Oscar Wilde credited, text unaltered (s.57)",
+      "electronic-only edition (Delivery of Books Act 1954 e-book reach unverified)",
+      "no child personal data collected anywhere (owner, 29 Nov)"
+    ],
+    "US": [
+      "no child personal data collected anywhere (owner, 29 Nov)"
+    ],
+    "GB": [
+      "no user-to-user features on this title (Online Safety Act)",
+      "no child personal data collected anywhere (owner, 29 Nov)"
+    ],
+    "SG": [
+      "Internet Code of Practice compliance under automatic class licence",
+      "act on any IMDA notice",
+      "no Singapore political/religious programmes",
+      "no child personal data collected anywhere (owner, 29 Nov)"
+    ],
+    "PH": [
+      "perpetual attribution to Oscar Wilde (IP Code s.198.1)",
+      "no child personal data collected anywhere (owner, 29 Nov)"
+    ],
+    "TH": [
+      "first-party publisher only, not an intermediary platform (ETDA Royal Decree B.E. 2565)",
+      "no child personal data collected anywhere (owner, 29 Nov)"
+    ],
+    "BR": [
+      "no child personal data collected anywhere (owner, 29 Nov)",
+      "adults-only (18+) accounts",
+      "reporting channel (canal de denuncia)",
+      "Brazil legal representative (Lei 15.211 art.40) unless proportionality exemption confirmed"
+    ],
+    "MY": [
+      "no child personal data collected anywhere (owner, 29 Nov)",
+      "literary-classic presentation, no religious promotion or targeting, English original only",
+      "notice-and-withhold procedure for MY"
+    ],
+    "ID": [
+      "no child personal data collected anywhere (owner, 29 Nov)",
+      "TDPSE registration as PSE Lingkup Privat",
+      "PP 17/2025 self-assessment submitted"
+    ]
+  },
+  "verification_limits": "Research by web search with indexed official extracts and secondary summaries; www.planalto.gov.br unresolvable from this session; operative texts of ECA Digital, PP 17/2025, Permenkominfo 5/2020, PPPA 1984, state enactments and ETDA decree not read in full. Not a legal opinion.",
+  "book_state_recorded_2026_11_21": "draft",
+  "live_revision_id_recorded_2026_11_21": null,
+  "book_state_current": "not read in this assessment (no database or live-site access)",
+  "eligibility_pack": "docs/evidence/qualification-next-20261129/eligibility-br-my-id.md",
+  "owner_availability_decision_2026_11_29": {
+    "quote": "Brazil, Malaysia and Indonesia => Make ourselves eligible to be available and be available. Do not collect any child's data anywhere.",
+    "effect_as_relayed": "The Selfish Giant stays available in all 9 regions; accounts 18+ everywhere including India and the India guardian child-account flow is switched off (separate change, not verified in this lane); anonymous read/preview collects no personal data.",
+    "note": "Owner availability decision, not a legal clearance; region verdicts below remain as assessed."
+  },
+  "regions_dropped_2026_11_29": {
+    "regions": [
+      "BR",
+      "MY",
+      "ID"
+    ],
+    "decision_as_relayed": "Unblocking Brazil, Malaysia and Indonesia must not involve extra cost, complexity or outside communication. Being adult-only does not clear their blockers: Brazil needs a legal representative, Indonesia needs a PSE registration, and Malaysia has the religious-publication question. So the owner chose to drop BR, MY and ID for now.",
+    "effect": "BR, MY and ID are deferred in contracts/publication-policy.json (not cleared, not out of scope). This candidate now covers the six active regions; their region_verdicts and conditions below are kept as the historical assessment. The owner availability decision of 29 Nov 2026 (all 9 regions) is superseded for BR, MY and ID.",
+    "file_name_note": "The file keeps its -9 name so existing links still work; it now lists 6 regions."
+  },
+  "status_note_2026_11_29": "The BR/MY/ID eligibility steps are closed by scope. publication_clearance_pass is still false; the six-region clearance still needs the owner signatory."
+}

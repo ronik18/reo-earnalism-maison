@@ -1,0 +1,78 @@
+{
+ "theme_brief": "ঠাকুর্দ্দা: one Bengali chamber palette (esraj, sitar, bansuri, harmonium, tanpura drone), wry and tender, no vocals. Eight 240 s beds, one per eighth of film-01's 28 scenes as `film --cues-job` spreads them (cue i starts at scene index (i x 28) // 8: scenes 1-3, 4-7, 8-10, 11-14, 15-17, 18-21, 22-24, 25-28); looped by eav.mix.arrange_cues where narration runs longer. Under narration only: no drums, no percussion, no vocals. The story's turn (Kusum's tears, f01s023) falls inside cue 7, whose bed moves from sly to hushed; silence at turns is the edit's job.",
+ "route": "ACE-Step (Apache-2.0), title-level cues for `film --cues-job`; a cinematic (film --shots) route needs one music job per scene with stems by role instead",
+ "items": [
+  {
+   "key": "cue-1-nayanjor-lamps",
+   "scenes": "f01s001-f01s003",
+   "story": "the Nayanjor babus' lamp-lit extravagance, the oil running out, the move to Calcutta, the self-made neighbour",
+   "prompt": "stately sitar phrases over a warm tanpura drone, faded aristocratic grandeur with a wry smile, a lamp burning low, Bengali chamber music of the 1890s, instrumental, slow tempo around 60 bpm, sparse and quiet underscore for spoken narration, no drums, no percussion, no vocals, no choir",
+   "seed": 7201,
+   "duration_s": 240.0,
+   "lyrics": "[instrumental]"
+  },
+  {
+   "key": "cue-2-the-neat-old-man",
+   "scenes": "f01s004-f01s007",
+   "story": "the narrator's irritation; Kailas babu's courtesy, his spotless clothes airing in the sun and his few saved treasures",
+   "prompt": "tender esraj melody over soft harmonium chords and tanpura drone, gentle and dignified, quietly comic, Bengali chamber music of the 1890s, instrumental, slow tempo around 60 bpm, sparse and quiet underscore for spoken narration, no drums, no percussion, no vocals, no choir",
+   "seed": 7202,
+   "duration_s": 240.0,
+   "lyrics": "[instrumental]"
+  },
+  {
+   "key": "cue-3-tobacco-and-rain",
+   "scenes": "f01s008-f01s010",
+   "story": "the neighbourhood humouring Thakurda: Gaya tobacco, the dinner always put off till the rains, the big house never found",
+   "prompt": "light playful sitar and bansuri flute over tanpura drone, warm amused neighbourliness, a hint of monsoon rain, Bengali chamber music of the 1890s, instrumental, slow tempo around 60 bpm, sparse and quiet underscore for spoken narration, no drums, no percussion, no vocals, no choir",
+   "seed": 7203,
+   "duration_s": 240.0,
+   "lyrics": "[instrumental]"
+  },
+  {
+   "key": "cue-4-the-false-fortress",
+   "scenes": "f01s011-f01s014",
+   "story": "the narrator's itch to blow up the old man's fortress of make-believe; chapter two, his pride in the marriage market",
+   "prompt": "restless low esraj and plucked sitar over tanpura drone, ironic and slightly arrogant, a brooding undertow, Bengali chamber music of the 1890s, instrumental, slow tempo around 60 bpm, sparse and quiet underscore for spoken narration, no drums, no percussion, no vocals, no choir",
+   "seed": 7204,
+   "duration_s": 240.0,
+   "lyrics": "[instrumental]"
+  },
+  {
+   "key": "cue-5-the-plan",
+   "scenes": "f01s015-f01s017",
+   "story": "bride-fathers' worship; Kailas babu will not offer Kusum; anger, then a mischievous plan",
+   "prompt": "brooding esraj that turns sly and mischievous, sparse plucked sitar over tanpura drone, lightning-quick ornaments, Bengali chamber music of the 1890s, instrumental, slow tempo around 60 bpm, sparse and quiet underscore for spoken narration, no drums, no percussion, no vocals, no choir",
+   "seed": 7205,
+   "duration_s": 240.0,
+   "lyrics": "[instrumental]"
+  },
+  {
+   "key": "cue-6-the-governors-visit",
+   "scenes": "f01s018-f01s021",
+   "story": "the deputy's flattery, the invitation, the pair-horse carriage, the fake Lieutenant-Governor, the shawl and the gold mohurs",
+   "prompt": "mock-ceremonial stately harmonium and sitar over tanpura drone, playful pomp, tiptoeing mischief, Bengali chamber music of the 1890s, instrumental, slow tempo around 60 bpm, sparse and quiet underscore for spoken narration, no drums, no percussion, no vocals, no choir",
+   "seed": 7206,
+   "duration_s": 240.0,
+   "lyrics": "[instrumental]"
+  },
+  {
+   "key": "cue-7-laughter-then-tears",
+   "scenes": "f01s022-f01s024",
+   "story": "the treasures carried off as 'custom', suppressed laughter, then Kusum's tears and the narrator's shame",
+   "prompt": "sly plucked sitar that falls silent into a hushed sorrowful esraj line over a low tanpura drone, remorse, Bengali chamber music of the 1890s, instrumental, slow tempo around 60 bpm, sparse and quiet underscore for spoken narration, no drums, no percussion, no vocals, no choir",
+   "seed": 7207,
+   "duration_s": 240.0,
+   "lyrics": "[instrumental]"
+  },
+  {
+   "key": "cue-8-kusum",
+   "scenes": "f01s025-f01s028",
+   "story": "Kusum seen as a heart; the sleepless night, the treasures returned, the granddaughter's loving pretence, the proposal and the old man's tears",
+   "prompt": "warm tender esraj and bansuri flute over soft harmonium and tanpura drone, healing and forgiving, a quiet happy ending, Bengali chamber music of the 1890s, instrumental, slow tempo around 60 bpm, sparse and quiet underscore for spoken narration, no drums, no percussion, no vocals, no choir",
+   "seed": 7208,
+   "duration_s": 240.0,
+   "lyrics": "[instrumental]"
+  }
+ ]
+}
