@@ -189,6 +189,21 @@ Every scene is checked before any file is written.
   - `test_orchestrate_holds_over_cap_film`: estimate US$9 against US$5.34 left. Asserts one owner `cap` step that contains "US$9" and no `job` argv. With the owner event recorded, the BUILD step appears.
 - [ ] **Steps 2–4:** FAIL, implement, PASS. Mirror. Commit `eav: per-title film estimate before any GPU job`.
 
+### Task 8b: one candidate per shot (owner, 30 Nov 2026: "1 candidate per shot")
+
+**Files:** `software/eav/cli.py` (the cinematic `job stills` build for a scene), `software/eav/orchestrate.py` (config),
+`software/eav/filmestimate.py`, tests in `test_cli.py`, `test_orchestrate.py`, `test_filmestimate.py`.
+
+- A title's `orchestrate.json` key `stills_candidates` (int, 1 to 3; default 3 so বিচারক and existing titles are
+  unchanged) sets the candidates per shot of the scene stills jobs orchestrate builds. A value outside 1..3, a bool or
+  a non-int is refused (exit 2) with the key named.
+- A title whose scene voice comes from `scene-voice` (a `voice/<scene>.scene-voice.json` exists) defaults to 1 when
+  the key is absent (the owner's decision for the Parler films).
+- `film-estimate` uses the same resolved candidate count by default (its `--candidates` overrides for comparison only).
+- Tests: `test_stills_candidates_from_orchestrate_json`, `test_parler_title_defaults_to_one_candidate`,
+  `test_bad_stills_candidates_refused`, `test_estimate_uses_resolved_candidates`.
+- Check how the stills job forecast counts candidates, so the Colab/Modal forecast falls with the count.
+
 ### Task 9: docs, mirror and the read-only thakurda check
 
 - [ ] **Step 1:**
