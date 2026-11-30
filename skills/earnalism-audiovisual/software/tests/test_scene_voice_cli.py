@@ -8,9 +8,11 @@ import subprocess
 import unittest
 from unittest import mock
 
-from eav import cli, quality
+import numpy as np
+
+from eav import cli, quality, retime, scenevoice, shotplan
 from eav.record import Record
-from tests import test_narration_bundle, test_quality
+from tests import test_expressive, test_narration_bundle, test_quality
 from tests.test_cli import run
 
 
@@ -202,3 +204,170 @@ class ApprovedTakeSetTests(unittest.TestCase):
             f"- Approve all: narration-x1-u1 takes {digest[:12]}\n", encoding="utf-8")
         e = self.refused()
         self.assertIn("has no line naming narration-x1", str(e))
+
+
+class SceneVoiceTests(unittest.TestCase):
+    """Task 4: eav scene-voice cuts every scene voice and its timing from the approved take set."""
+    setUp = test_quality.GateTests.setUp
+    cast_doc = test_quality.GateTests.cast_doc
+    write_cast = test_quality.GateTests.write_cast
+    job_json = test_quality.GateTests.job_json
+    build = test_quality.GateTests.build
+    fake_outputs = test_quality.GateTests.fake_outputs
+    imported = test_quality.GateTests.imported
+    scored = test_narration_bundle.NarrationOnlyTests.scored
+    approve = test_narration_bundle.NarrationOnlyTests.approve
+
+    def init_and_plan(self):
+        """test_expressive's title planned at 20 wpm: two scenes in film 1."""
+        self.assertEqual(run("init", self.src, "--root", self.root, "--slug", test_expressive.TITLE)[0], 0)
+        self.assertEqual(run("plan", "--root", self.root, "--wpm", 20)[0], 0)
+        return cli._plan_units(json.loads((self.root / "plan.json").read_text()))
+
+    def scene_voice(self, *extra):
+        return run("scene-voice", "narration-x1", "--root", self.root, "--film", 1, *extra)
+
+    def ready(self):
+        self.imported()
+        self.approve()
+        code, out = self.scene_voice()
+        self.assertEqual(code, 0, out)
+        return out
+
+    def plan(self):
+        return json.loads((self.root / "plan.json").read_text(encoding="utf-8"))
+
+    def scenes(self):
+        return self.plan()["plan"]["films"][0]["scenes"]
+
+    def voice_dir(self):
+        return self.root / "film" / "film-01" / "voice"
+
+    def outputs(self):
+        film_dir = self.root / "film" / "film-01"
+        out = []
+        for sc in self.scenes():
+            sid = sc["scene_id"]
+            out += [self.voice_dir() / f"{sid}.wav", self.voice_dir() / f"{sid}.scene-voice.json",
+                    cli._timing_path(film_dir, sid)]
+        return out
+
+    def test_builds_every_scene_voice_and_timing(self):
+        out = self.ready()
+        digest = self.scored()["takes_set_sha256"]
+        lang = self.plan()["language"]
+        self.assertGreaterEqual(len(self.scenes()), 2)
+        for sc in self.scenes():
+            sid = sc["scene_id"]
+            wav = self.voice_dir() / f"{sid}.wav"
+            self.assertTrue(wav.is_file(), sid)
+            man = json.loads((self.voice_dir() / f"{sid}.scene-voice.json").read_text(encoding="utf-8"))
+            self.assertEqual(man["schema"], "earnalism.audiovisual-scene-voice.v1")
+            self.assertEqual((man["job_id"], man["takes_set_sha256"]), ("narration-x1", digest))
+            self.assertEqual(man["wav_sha256"], hashlib.sha256(wav.read_bytes()).hexdigest())
+            self.assertAlmostEqual(man["units"][0]["start"], 0.85, places=6)
+            length = len(retime.read(wav)) / retime.SR
+            self.assertAlmostEqual(length - man["units"][-1]["end"], 2.0, delta=0.001)
+            tf = json.loads(cli._timing_path(self.root / "film" / "film-01", sid).read_text(encoding="utf-8"))
+            self.assertEqual(tf["schema"], cli.TIMING_SCHEMA)
+            self.assertEqual(tf["source"], "scene_voice")
+            self.assertEqual(tf["voice_sha256"], man["wav_sha256"])
+            self.assertAlmostEqual(tf["lead_in_s"], 0.85, places=3)
+            self.assertAlmostEqual(tf["tail_s"], 2.0, places=3)
+            text, _ = cli._scene_text(sc, lang)
+            words = shotplan._words("".join(r["text"] for r in tf["timing"]))
+            self.assertEqual(words, shotplan._words(text))
+            self.assertEqual(words, shotplan._words(sc["text"]))
+            shotplan.beats(text, tf["timing"])
+        rec = Record.load(self.root)
+        [ev] = [e["detail"] for e in rec.data["events"] if e["stage"] == "scene_voice" and e["result"] == "built"]
+        self.assertEqual((ev["target"], ev["job_id"], ev["takes_set_sha256"]), ("film-01", "narration-x1", digest))
+        self.assertEqual(ev["scenes"], [sc["scene_id"] for sc in self.scenes()])
+        kinds = [a["kind"] for a in rec.data["artifacts"]]
+        self.assertEqual(kinds.count("scene_voice"), len(self.scenes()))
+        self.assertEqual(kinds.count("scene_timing"), len(self.scenes()))
+        self.assertIn(digest[:12], out)
+
+    def test_inner_pauses_equal_listen(self):
+        self.ready()
+        rec = Record.load(self.root)
+        job = cli._find(rec, "narration-x1")
+        plan = self.plan()
+        units = [u for sc in self.scenes()
+                 for u in cli.voice_units(sc, {"description": ""}, None, plan["language"])]
+        track_wav = self.d / "listen.wav"
+        timing, _ = cli._measured_track(rec, units, job, track_wav)
+        track = retime.read(track_wav)
+        self.assertEqual(track.dtype, np.float32)
+        at = {t["unit_key"]: t for t in timing}
+        lead = int(round(0.85 * retime.SR))
+        for sc in self.scenes():
+            sid = sc["scene_id"]
+            man = json.loads((self.voice_dir() / f"{sid}.scene-voice.json").read_text(encoding="utf-8"))
+            keys = [u["unit_key"] for u in man["units"]]
+            a = int(round(at[keys[0]]["start"] * retime.SR))
+            b = int(round(at[keys[-1]]["end"] * retime.SR))
+            x = retime.read(self.voice_dir() / f"{sid}.wav")
+            self.assertTrue(np.array_equal(x[lead:lead + (b - a)], track[a:b]), sid)
+
+    def test_rerun_rewrites_nothing(self):
+        self.ready()
+        before = {p: (p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest()) for p in self.outputs()}
+        n = len(Record.load(self.root).data["artifacts"])
+        code, out = self.scene_voice()
+        self.assertEqual(code, 0, out)
+        self.assertIn("unchanged", out)
+        after = {p: (p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest()) for p in self.outputs()}
+        self.assertEqual(before, after)
+        rec = Record.load(self.root)
+        self.assertEqual(len([e for e in rec.data["events"] if e["stage"] == "scene_voice"]), 1)
+        self.assertEqual(len(rec.data["artifacts"]), n)
+
+    def test_refusal_writes_nothing(self):
+        self.imported()
+        code, out = self.scene_voice()
+        self.assertEqual(code, 2, out)
+        self.assertFalse(self.voice_dir().exists())
+        self.assertFalse((self.root / "film" / "film-01" / "shots").exists())
+        self.assertEqual([e for e in Record.load(self.root).data["events"] if e["stage"] == "scene_voice"], [])
+
+    def test_never_writes_text(self):
+        self.imported()
+        self.approve()
+        shas = {n: hashlib.sha256((self.root / n).read_bytes()).hexdigest() for n in ("plan.json", "source.json")}
+        texts = {sc["scene_id"]: sc["text"] for sc in self.scenes()}
+        seen = []
+        real = scenevoice.scene_units
+
+        def check(scene, units):
+            self.assertEqual(scene["text"], texts[scene["scene_id"]])
+            seen.append(scene["scene_id"])
+            return real(scene, units)
+        with mock.patch.object(scenevoice, "scene_units", side_effect=check):
+            code, out = self.scene_voice()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(sorted(seen), sorted(texts))
+        self.assertEqual({sc["scene_id"]: sc["text"] for sc in self.scenes()}, texts)
+        self.assertEqual(shas, {n: hashlib.sha256((self.root / n).read_bytes()).hexdigest()
+                                for n in ("plan.json", "source.json")})
+
+    def test_boundary_inside_a_unit_without_pause_is_refused(self):
+        self.imported()
+        self.approve()
+        real = cli.voice_units
+        first = self.scenes()[0]["scene_id"]
+
+        def shifted(sc, *a, **k):   # scene 1's units run one word into scene 2's text, scene 2's lose it
+            units = real(sc, *a, **k)
+            if sc["scene_id"] == first:
+                nxt = real(self.scenes()[1], *a, **k)
+                units[-1] = dict(units[-1], text=units[-1]["text"] + " " + nxt[0]["text"].split()[0])
+            elif sc["scene_id"] == self.scenes()[1]["scene_id"]:
+                units[0] = dict(units[0], text=" ".join(units[0]["text"].split()[1:]))
+            return units
+        with mock.patch.object(cli, "voice_units", side_effect=shifted):
+            code, out = self.scene_voice()
+        self.assertEqual(code, 2, out)
+        self.assertIn(f"scene {first}: boundary inside unit {first}-", out)
+        self.assertIn("has no measured pause of at least 0.15 s within tolerance of its text position", out)
+        self.assertFalse(self.voice_dir().exists())
