@@ -42,7 +42,7 @@ from pathlib import Path
 from . import budget, cli, modal_requests, modal_run
 from .record import Record
 
-ALLOWED = ("scene-timing", "plan-shots", "job", "modal-request", "cue", "film", "qc")
+ALLOWED = ("scene-voice", "scene-timing", "plan-shots", "job", "modal-request", "cue", "film", "qc")
 # Flags no orchestrated command may carry: owner and reviewer decisions, overrides, owner-gated cue and Modal steps,
 # and the fix-id routes (a fix id needs the owner).
 REFUSED_FLAGS = ("--approve", "--by", "--reviewer", "--void-keeps", "--feedback", "--abandon", "--reason",
@@ -476,6 +476,13 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held) -> li
     except (cli.Stop, ValueError, OSError) as e:
         return [Step(sid, "error", OPERATOR, f"{e}", None, None)]
     r = ["--root", str(root)]
+    if state == "voice":   # owner decision C: the approved Parler narration is a local step, once per film
+        argv = cli._scene_voice_argv(rec, root, i, t)
+        if argv:
+            return [Step(sid, state, "", text, argv, None)]
+        pv = cli._parler_voice(rec, root, t)
+        if pv is not None:   # the takes changed since the approval: only the owner approves the current ones
+            return [Step(sid, state, OWNER, text, None, None)]
     if state == "timing":
         return [Step(sid, state, "", text, ["scene-timing", *r, "--film", str(i), "--scene", sid], None)]
     if state == "plan_review":   # prints R1-R3; the approval is the reviewer's (never --approve)

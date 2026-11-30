@@ -1109,3 +1109,36 @@ def test_summary_says_to_commit_the_prompt_with_the_record(title):
     ((_, _, path),) = _queued(title)
     op = Path(res["summary"]).read_text().split("## Waiting on the operator")[1].split("## Caps")[0]
     assert f"commit {path.relative_to(title.d).as_posix()} with record.json" in op
+
+
+# ------------------------------------------------------------------------- the Parler scene voice (owner decision C)
+from tests import test_scene_voice_cli as _svc   # noqa: E402  (helpers only; its classes are collected there)
+
+
+class _SceneVoiceTitle(_svc.unittest.TestCase):
+    __test__ = False
+    for _n in ("setUp", "init_and_plan", "cast_doc", "write_cast", "job_json", "build", "fake_outputs", "imported",
+               "scored", "approve", "scenes", "plan"):
+        locals()[_n] = getattr(_svc.SceneVoiceTests, _n)
+    del _n
+
+    def runTest(self):
+        pass
+
+
+def test_orchestrate_runs_scene_voice():
+    t = _SceneVoiceTitle()
+    t.setUp()
+    try:
+        t.imported()
+        t.approve()
+        rec = Record.load(t.root)
+        sid = t.scenes()[0]["scene_id"]
+        [step] = orchestrate._scene_steps(rec, t.root, {}, 1, "film-01", sid, None, None, None, set())
+        assert step.state == "voice"
+        assert step.argv == ["scene-voice", "narration-x1", "--root", str(t.root), "--film", "1"]
+        assert step.waiting_on == ""
+        orchestrate.check_argv(step.argv)
+        assert "scene-voice" in orchestrate.ALLOWED
+    finally:
+        t.doCleanups()

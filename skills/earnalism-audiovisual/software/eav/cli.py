@@ -1947,6 +1947,28 @@ def scene_state(rec, root, i, sid) -> tuple:
     r, t = f"--root {root}", _film_target(i)
     film_dir = root / "film" / t
     voice = film_dir / "voice" / f"{sid}.wav"
+    pv = _parler_voice(rec, root, t)
+    if pv is not None:
+        cmd = f"{PROG} scene-voice {pv['job_id']} {r} --film {i}"
+        why = ("" if pv["approved"] == pv["current"] else
+               f"; the takes changed since the owner's approval (now {pv['current'][:12]}, approved "
+               f"{pv['approved'][:12]}): the owner approves the current takes first")
+        if not voice.is_file():
+            return "voice", (f"{cmd} (owner-approved Parler narration, takes {pv['current'][:12]}){why}")
+    man_path = _scene_voice_manifest_path(film_dir, sid)
+    if voice.is_file() and man_path.is_file():
+        try:
+            man = _json(man_path)
+        except (OSError, ValueError):
+            man = {}
+        current = pv is not None and man.get("job_id") == pv["job_id"] and \
+            man.get("takes_set_sha256") == pv["current"] and man.get("wav_sha256") == sha256_file(voice)
+        if not current:
+            return "voice", (f"Rebuild scene {sid}'s voice: its scene-voice manifest names other takes or another wav "
+                             "than the current ones; "
+                             + (f"{cmd} (owner-approved Parler narration, takes {pv['current'][:12]}){why}"
+                                if pv is not None else f"{PROG} scene-voice <the film's current narration job> {r} "
+                                f"--film {i} once the owner approves its takes"))
     if not voice.is_file():
         if not (root / VOICE_SETTINGS).is_file():
             return "voice", (f"Eleven v4 narration (references/earnalism-voice.md): write {root / VOICE_SETTINGS} "
@@ -2103,6 +2125,36 @@ def _scene_route(rec, root, sid) -> str:
     return scene_state(rec, root, i, sid)[1]
 
 
+def _parler_voice(rec, root, t):
+    """The owner-approved Parler narration of film t, read cheaply for status (scene-voice does the full gate):
+    {"job_id", "approved" (the takes_set_sha256 maison/narration-only-approval.json names), "current" (the digest of
+    the takes as recorded at import, redone units included)} when the approval names the film's current narration;
+    else None."""
+    job = _latest_job(rec, "narration", t)
+    path = Path(root) / "maison" / "narration-only-approval.json"
+    if job is None or not path.is_file():
+        return None
+    try:
+        jobs = json.loads(path.read_text(encoding="utf-8")).get("jobs") or []
+    except (OSError, ValueError, AttributeError):
+        return None
+    named = [j.get("takes_set_sha256") for j in jobs if isinstance(j, dict) and j.get("job_id") == job["job_id"]]
+    if len(named) != 1 or not isinstance(named[0], str):
+        return None
+    rows, _ = _job_units(rec, job)
+    return {"job_id": job["job_id"], "approved": named[0],
+            "current": _takes_digest(_takes_sha256(rec, job, list(rows)))}
+
+
+def _scene_voice_argv(rec, root, i, t):
+    """orchestrate's local scene-voice step of film i: its argv when the owner approved exactly the current takes,
+    else None (the owner approves first; without an approved Parler narration the voice is the operator's)."""
+    pv = _parler_voice(rec, root, t)
+    if pv is None or pv["approved"] != pv["current"]:
+        return None
+    return ["scene-voice", pv["job_id"], "--root", str(root), "--film", str(i)]
+
+
 def _cinematic(rec, root, t) -> bool:
     """Film t follows the cinematic flow (this branch: Eleven v4 passages, scene timing, shot plans, film --shots)
     once the title has chosen it: a voice.json, a shot plan or scene voice of the film, an imported take or a shots
@@ -2112,7 +2164,8 @@ def _cinematic(rec, root, t) -> bool:
     if not _latest_job(rec, "narration", t) and not _stale_narration(rec, t):
         return True   # nothing narrated yet: the cinematic flow is the default (a rebase that made the imported
         # narration stale keeps the title on the flow it chose, below)
-    return ((Path(root) / VOICE_SETTINGS).is_file() or (film_dir / "shots").is_dir()
+    return (_parler_voice(rec, root, t) is not None   # owner decision C: films from the approved Parler narration
+            or (Path(root) / VOICE_SETTINGS).is_file() or (film_dir / "shots").is_dir()
             or (film_dir / "voice").is_dir()
             or any(a["kind"] == TAKE_JOB for a in rec.data["artifacts"])
             or any(a["meta"].get("mode") == "shots" for a in _artifacts(rec, "film", target=t)))

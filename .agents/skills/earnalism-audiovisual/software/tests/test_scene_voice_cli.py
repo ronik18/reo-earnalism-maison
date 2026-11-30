@@ -395,3 +395,75 @@ class SceneVoiceTests(unittest.TestCase):
         code, out = run("scene-timing", "--root", self.root, "--film", 1, "--scene", sid)
         self.assertEqual(code, 2, out)
         self.assertIn(f"{sid}.scene-voice.json", out)
+
+    # ---------------------------------------------------------------- Task 6: the flow accepts the scene voice
+    def state(self, n=0):
+        rec = Record.load(self.root)
+        return cli.scene_state(rec, self.root, 1, self.scenes()[n]["scene_id"])
+
+    def test_status_names_scene_voice_not_eleven(self):
+        self.imported()
+        self.approve()
+        nxt = cli.next_action(self.root)
+        self.assertIn("scene-voice narration-x1", nxt)
+        self.assertNotIn("Eleven", nxt)
+        self.assertNotIn("voice.json", nxt)
+        state, text = self.state()
+        self.assertEqual(state, "voice")
+        self.assertIn(f"takes {self.scored()['takes_set_sha256'][:12]}", text)
+
+    def test_cinematic_when_narration_only_approval_names_job(self):
+        self.imported()
+        rec = Record.load(self.root)
+        self.assertFalse(cli._cinematic(rec, self.root, "film-01"))   # main flow kept
+        self.approve()
+        self.assertTrue(cli._cinematic(Record.load(self.root), self.root, "film-01"))
+        path = self.root / "maison" / "narration-only-approval.json"
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        doc["jobs"][0]["job_id"] = "narration-other"
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        self.assertFalse(cli._cinematic(Record.load(self.root), self.root, "film-01"))
+
+    def test_scene_state_after_scene_voice_is_paper_edit(self):
+        self.ready()
+        for n in range(len(self.scenes())):
+            self.assertEqual(self.state(n)[0], "paper_edit")
+
+    def test_stale_scene_voice_is_voice_state(self):
+        keys = None
+        self.ready()
+        keys = [u["unit_key"] for u in self.job_json("narration-x1")["units"]]
+        with mock.patch.object(quality, "score_narration",
+                               side_effect=lambda *a, **k: test_quality.low_result(keys)):
+            code, out = run("score", "narration-x1", "--root", self.root, "--rates", self.rates, "--redo")
+        self.assertEqual(code, 0, out)
+        folder = self.fake_outputs("narration-x1-u1")
+        ApprovedTakeSetTests.retake(folder, keys[0])
+        code, out = run("import", "narration-x1-u1", "--root", self.root, "--from", folder, "--units", 0.5)
+        self.assertEqual(code, 0, out)
+        code, out = run("score", "narration-x1", "--root", self.root)
+        self.assertEqual(code, 0, out)
+        state, text = self.state()
+        self.assertEqual(state, "voice")
+        self.assertIn("rebuild", text.lower())
+        self.assertIn("scene-voice narration-x1", text)
+        # an edited voice wav is stale too
+        self.approve()
+        code, out = self.scene_voice()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.state()[0], "paper_edit")
+        wav = self.voice_dir() / f"{self.scenes()[0]['scene_id']}.wav"
+        b = bytearray(wav.read_bytes())
+        b[len(b) // 2] ^= 0x01
+        wav.write_bytes(bytes(b))
+        state, text = self.state()
+        self.assertEqual(state, "voice")
+        self.assertIn("rebuild", text.lower())
+
+    def test_without_approval_eleven_text_stays(self):
+        self.imported()
+        (self.root / "film" / "film-01" / "voice").mkdir(parents=True)   # the title chose the cinematic flow
+        state, text = self.state()
+        self.assertEqual(state, "voice")
+        self.assertIn("Eleven v4", text)
+        self.assertNotIn("scene-voice", text)
