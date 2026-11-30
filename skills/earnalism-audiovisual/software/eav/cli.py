@@ -296,7 +296,7 @@ from pathlib import Path, PureWindowsPath
 
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
 from . import adopt, calibrate, cliptouch, cue, facegate, glide, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotplan, touchup, voicecheck
-from . import (cast, expressive, film_quality, filmestimate, modal_requests, modal_run, narration_join, preview,
+from . import (cast, eleven, expressive, film_quality, filmestimate, modal_requests, modal_run, narration_join, preview,
                quality, social)
 from .record import Record, sha256_file
 from .text import estimate_seconds, sentences
@@ -9798,6 +9798,7 @@ def cmd_retouch_undo(args):
 COMMANDS = {"init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
+            "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven,
             "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
             "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing,
             "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate,
@@ -9891,6 +9892,37 @@ def _parser():
     s.add_argument("target", help="film-NN")
     s.add_argument("--out", required=True, help="folder for <scene_id>-p<NN>.txt")
     s.add_argument("--cps", type=float, default=passages.CPS_BN, help="characters per second used to size passages")
+    s = add("split-takes", help="ElevenLabs: write the untagged take scripts and takes-plan.json of a film "
+                                "(one take per same-voice run), or --assign-voices")
+    s.add_argument("target", nargs="?", help="film-NN")
+    s.add_argument("--out", help="an empty folder for <take_id>.txt, frames/ and takes-plan.json")
+    s.add_argument("--min-s", type=float, default=eleven.MIN_S, help="narrator take length, seconds")
+    s.add_argument("--max-s", type=float, default=eleven.MAX_S, help="narrator take length, seconds")
+    s.add_argument("--cps", type=float, default=eleven.CPS, help="characters per second (English 10.4)")
+    s.add_argument("--assign-voices", action="store_true", help="write specs/cast-voices.json once (design 5.2)")
+    s.add_argument("--title", help="the spoken title (default: orchestrate.json, else the source title)")
+    s.add_argument("--author", help="the spoken author (default: orchestrate.json)")
+    s.add_argument("--closing", help="the spoken closing word (default: সমাপ্ত। / The End.)")
+    e = sub.add_parser("eleven", help="the ElevenLabs credit ledger: reserve before, settle after, status")
+    esub = e.add_subparsers(dest="eleven_command", required=True)
+    r = esub.add_parser("reserve", help="reserve one ledger row per tagged script not yet generated")
+    r.add_argument("--ledger", required=True)
+    r.add_argument("--plan", required=True, help="takes-plan.json from split-takes")
+    r.add_argument("--scripts", required=True, help="folder of the tagged <take_id>.txt (and frames/)")
+    r.add_argument("--remaining", type=int, required=True, help="account remaining credits (account_get_usage)")
+    r.add_argument("--redo", action="append", metavar="TAKE_ID=reason", help="voicecheck codes or owner:<note>")
+    r.add_argument("--explain", help="why a batch settled more than 2%% off its billed characters")
+    r = esub.add_parser("settle", help="mark a reserved take generated with the credits billed")
+    r.add_argument("--ledger", required=True)
+    r.add_argument("--take", required=True)
+    r.add_argument("--generation-id", required=True)
+    r.add_argument("--flow-id", required=True)
+    r.add_argument("--session-id", required=True)
+    r.add_argument("--credits", type=float, required=True)
+    r.add_argument("--usage-after", type=float, required=True)
+    r.add_argument("--job-draft", help="when the take id is reserved for more than one job draft")
+    esub.add_parser("status", help="open reservations, settled credits, blocked batches").add_argument(
+        "--ledger", required=True)
     s = add("audition")
     s.add_argument("--rates", required=True)
     s.add_argument("--from", dest="source", help="the title (a sibling title root's slug) or the "
