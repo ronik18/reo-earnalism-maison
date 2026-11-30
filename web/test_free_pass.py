@@ -134,18 +134,22 @@ class PreviewEndingTests(TestCase):
                 fallback=self.page().content.decode().split('data-preview-fallback',1)[1].split('</section>',1)[0]
                 self.assertIn(expected,fallback)
                 self.assertNotIn(f'{minutes} minute left' if minutes!=1 else '1 minutes',fallback)
-    def test_preview_end_offers_listen_and_watch_when_available(self):
-        both=self.page(formats=['reader','audio','video'])
+    def test_preview_end_offers_play_when_available(self):
+        with patch('web.views.public_preview_data',return_value={}):
+            both=self.page(formats=['reader','audio','video'])
         boot=self.boot(both);html=both.content.decode().split('data-preview-fallback',1)[1].split('</section>',1)[0]
-        self.assertEqual(boot['formats'],{'listen':True,'watch':True})
-        self.assertIn('Sign in free to listen',html);self.assertIn('Sign in free to watch',html)
-        self.assertIn(quote(reverse('web:player',args=['en',self.edition]),safe=''),html)
-        self.assertIn(quote(reverse('web:video',args=['en',self.edition]),safe=''),html)
+        self.assertEqual(boot['formats'],{'play':True})
+        self.assertIn('Sign in free to play the story',html)
+        self.assertNotIn('Sign in free to listen',html);self.assertNotIn('Sign in free to watch',html)
+        self.assertIn(quote(reverse('web:play',args=['en',self.edition]),safe=''),html)
+        with patch('web.views.public_preview_data',return_value={'audio':{'unit_id':self.unit}}):
+            sampled=self.boot(self.page(formats=['reader','audio']))
+        self.assertEqual(sampled['play_sign_in_url'],reverse('web:play-preview',args=['en',self.edition]))
         only=self.page(formats=['reader'])
-        self.assertEqual(self.boot(only)['formats'],{'listen':False,'watch':False})
-        self.assertNotIn('to listen',only.content.decode().split('data-preview-fallback',1)[1].split('</section>',1)[0])
+        self.assertEqual(self.boot(only)['formats'],{'play':False})
+        self.assertNotIn('play the story',only.content.decode().split('data-preview-fallback',1)[1].split('</section>',1)[0])
         flagged=self.page(formats=['reader','audio','video'],features={'audio':False,'video':False})
-        self.assertEqual(self.boot(flagged)['formats'],{'listen':False,'watch':False})
+        self.assertEqual(self.boot(flagged)['formats'],{'play':False})
     def test_sign_in_returns_to_boundary_anchor(self):
         boot=self.boot(self.page(formats=['reader','audio','video']))
         query=parse_qs(urlsplit(boot['sign_in_url']).query)
@@ -157,8 +161,7 @@ class PreviewEndingTests(TestCase):
         self.assertIn('"return_path": "'+query['return_to'][0].replace('&','\\u0026')+'"',sign_in)
         sign_up=self.client.get('/en/sign-up/?'+urlencode({'return_to':query['return_to'][0]})).content.decode()
         self.assertIn('"return_path": "'+query['return_to'][0].replace('&','\\u0026')+'"',sign_up)
-        for field in ('listen_sign_in_url','watch_sign_in_url'):
-            self.assertIn('return_to',boot[field])
+        self.assertTrue('return_to' in boot['play_sign_in_url'] or boot['play_sign_in_url'].endswith('/preview/'))
     def test_external_return_to_is_still_rejected(self):
         from .views import safe_return
         for hostile in ('https://evil.invalid/x','//evil.invalid/x','/\\evil.invalid','/en/sign-in/?return_to=/en/','javascript:alert(1)'):

@@ -9,9 +9,12 @@ class PublicAudioPreviewScreensTests(TestCase):
         preview_fixtures.PublicAudioPreviewTests.setUp(self)
 
     def test_guest_title_and_home_link_to_the_separate_sample(self):
+        # Play story opens the sample directly (owner Q4); the old /listen/ sample link still redirects there.
+        sample = f'/en/play/{self.revision.edition_id}/preview/'
+        self.assertContains(self.client.get(f'/en/titles/{self.revision.edition_id}/'), sample)
+        self.assertContains(self.client.get('/en/'), sample)
         path = f'/en/listen/{self.revision.edition_id}/preview/'
-        self.assertContains(self.client.get(f'/en/titles/{self.revision.edition_id}/'), path)
-        self.assertContains(self.client.get('/en/'), path)
+        self.assertNotContains(self.client.get(f'/en/titles/{self.revision.edition_id}/'), path)
         legacy = self.client.get(path)
         self.assertEqual(legacy.status_code, 302)
         self.assertEqual(legacy['Location'], f'/en/play/{self.revision.edition_id}/preview/')

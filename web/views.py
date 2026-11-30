@@ -237,23 +237,27 @@ def title(request, locale, identifier):
         if pair.get('back'):back_cover='/api/v1/staff/draft-covers/'+pair['back']['asset_id']
     download_bootstrap = {"edition_revision_id":edition["edition_revision_id"],"unit_ids":[u["unit_id"] for u in units],"units":[{"unit_id":u["unit_id"],"title":u["title"]} for u in units],"formats":edition["downloadable_formats"],"title":edition["title"],"locale":edition["locale"]} if django_settings.FEATURES.get("offline_text_audio") and edition["published_at"] and request.user.is_authenticated else None
     sample = public_preview_data(request, edition) if django_settings.FEATURES.get("audio") else {}
-    listen_ready, watch_ready = media_formats_ready(edition)
+    audio_ready, film_ready = story_modes_ready(edition)
     reader_ready = bool(units) and "reader" in edition["formats"]  # text exists; access is a separate question
     reader_url = reverse("web:reader", args=[locale, edition["edition_id"], units[0]["unit_id"]]) if reader_ready else None
     read_needs_sign_in = reader_ready and not (reader_access or edition["preview_available"]) and not request.user.is_authenticated
     if read_needs_sign_in:
         reader_url = reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": reader_url})
-    title_formats = [
-        {"kind": "read", "available": reader_ready, "url": reader_url, "needs_sign_in": read_needs_sign_in},
-        {"kind": "listen", "available": listen_ready, "url": reverse("web:player", args=[locale, edition["edition_id"]]) if listen_ready else None},
-        {"kind": "film", "available": watch_ready, "url": reverse("web:video", args=[locale, edition["edition_id"]]) if watch_ready else None},
-    ]
+    play_ready = audio_ready or film_ready
+    play_url = play_story_url(request, locale, edition["edition_id"], sample) if play_ready else None
+    title_formats = [{"kind": "read", "available": reader_ready, "url": reader_url, "needs_sign_in": read_needs_sign_in}]
+    if play_ready or MEDIA_FORMATS & set(edition["formats"]):
+        # Offered but not ready (switched off, or a staff draft's film): "Play story · Coming soon"; no media offered: no item.
+        media_label = "format_film_and_audio" if audio_ready and film_ready else "format_audio" if audio_ready else "film"
+        title_formats.append({"kind": "play", "available": play_ready, "url": play_url, "media_label": media_label})
+    if play_ready:
+        units = [{**unit, "play_url": play_story_url(request, locale, edition["edition_id"], sample, unit["unit_id"])} for unit in units]
     length = {"minutes": read_minutes(total_read_chars(edition["edition_revision_id"])), "parts": len(units)}
     from learning.classroom import is_teacher
     creators = edition_creators(edition["edition_id"])
     # A one-part story whose only unit is named after the book needs no Contents list.
     single_unit_is_book = len(units) == 1 and " ".join(str(units[0].get("title") or "").split()).casefold() == " ".join(str(edition["title"]).split()).casefold()
-    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=listen_ready, video_available=watch_ready, audio_sample=sample.get("audio"), allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
+    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready, play_url=play_url, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
 
 
 READ_CHARS_PER_MINUTE = 900  # The one Python estimate: title length, preview ending. The reader toolbar's own copy is client/state.ts minutesRemaining.
@@ -271,6 +275,20 @@ def story_modes_ready(edition):
     The one rule for title(), preview_ending(), the reader switch and play() (spec 4.1)."""
     audio_ready, film_ready = media_formats_ready(edition)
     return audio_ready, film_ready and bool(edition.get("published_at"))
+
+
+MEDIA_FORMATS = {"audio", "video"}
+
+
+def play_story_url(request, locale, edition_id, sample, unit_id=None):
+    """Where ▶ Play story goes (owner Q4): members open /play/; a signed-out visitor hears the approved public sample
+    where one exists, otherwise signs in and returns to /play/. A part is kept on the member and sign-in paths."""
+    play = reverse("web:play", args=[locale, edition_id]) + ("?" + urlencode({"unit_id": unit_id}) if unit_id else "")
+    if request.user.is_authenticated:
+        return play
+    if sample and sample.get("audio"):
+        return reverse("web:play-preview", args=[locale, edition_id])
+    return reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": play})
 
 
 def total_read_chars(revision_id):
@@ -304,12 +322,14 @@ def crlf_indexes(paragraphs):
 
 def preview_ending(request, locale, edition_id, edition, document, destination):
     """Fields for the signed-out preview ending: title, minutes left, and the other formats that really exist."""
-    listen, watch = media_formats_ready(edition)
-    fields = {"edition_title": edition.get("title", ""), "formats": {"listen": listen, "watch": watch},
+    audio_ready, film_ready = story_modes_ready(edition)
+    play = audio_ready or film_ready
+    fields = {"edition_title": edition.get("title", ""), "formats": {"play": play},
               "remaining_minutes": remaining_read_minutes(edition["edition_revision_id"], sum(len(p["text"]) for p in document.get("paragraphs", [])))}
-    for flag, name, url_name in ((listen, "listen", "web:player"), (watch, "watch", "web:video")):
-        if flag:
-            fields[name + "_sign_in_url"] = reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": reverse(url_name, args=[locale, edition_id])})
+    if play:
+        # The visitor is signed out here: the public sample where one exists, otherwise sign-in back to /play/ (owner Q4).
+        sample = public_preview_data(request, edition) if django_settings.FEATURES.get("audio") else {}
+        fields["play_sign_in_url"] = play_story_url(request, locale, edition_id, sample)
     return fields
 
 
@@ -340,14 +360,17 @@ def reader(request, locale, edition_id, unit_id=None):
     index=next((i for i,u in enumerate(units) if u["unit_id"]==str(unit_id)),0)
     bootstrap["previous_unit_url"]=reverse("web:reader",args=[locale,edition_id,units[index-1]["unit_id"]]) if index>0 else None
     bootstrap["next_unit_url"]=reverse("web:reader",args=[locale,edition_id,units[index+1]["unit_id"]]) if index+1<len(units) else None
-    bootstrap["player_url"]=reverse("web:player",args=[locale,edition_id]) if request.user.is_authenticated and django_settings.FEATURES.get("audio") and "audio" in edition["formats"] else None
+    bootstrap["player_url"]=reverse("web:play",args=[locale,edition_id]) if request.user.is_authenticated and django_settings.FEATURES.get("audio") and "audio" in edition["formats"] else None
     format_switch = []
     if request.user.is_authenticated and not document.get("preview"):
-        listen_ready, watch_ready = media_formats_ready(edition)
-        if listen_ready:
-            format_switch.append({"kind": "listen", "url": reverse("web:player", args=[locale, edition_id]) + "?" + urlencode({"unit_id": unit_id})})
-        if watch_ready:
-            format_switch.append({"kind": "watch", "url": reverse("web:video", args=[locale, edition_id]) + "?" + urlencode({"unit_id": unit_id})})
+        audio_ready, film_ready = story_modes_ready(edition)
+        if audio_ready or film_ready:
+            # One Play story item. Its URL carries no mode (owner Q1): the client applies Save-Data to initial_mode first.
+            prefs = _play_preferences(request.user)
+            initial = _initial_mode(audio_ready=audio_ready, film_ready=film_ready, requested=None,
+                                    low_data=bool(prefs.low_data_mode) or _save_data(request), remembered=prefs.play_mode)
+            format_switch.append({"kind": "play", "url": reverse("web:play", args=[locale, edition_id]) + "?" + urlencode({"unit_id": unit_id}),
+                                  "audio_ready": audio_ready, "film_ready": film_ready, "initial_mode": initial})
     destination = request.get_full_path()
     if document.get("preview") and document.get("boundary"):
         boundary = document["boundary"]
