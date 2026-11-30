@@ -1186,6 +1186,10 @@ def test_orchestrate_holds_over_cap_film(title):
         title.rec().event("film_estimate", "owner_decided", {"film": 1, "usd": 9.0, "cu": 8.4, "candidates": 3,
                                                              "estimate_sha256": "0" * 64, "by": "owner",
                                                              "quote": "Keep the caps; rest on Colab"})
+        assert [s for s in orchestrate.scan(title.root, cfg, now=NOW) if s.state == "cap"]   # another estimate's sha
+        title.rec().event("film_estimate", "owner_decided", {"film": 1, "usd": 9.0, "cu": 8.4, "candidates": 3,
+                                                             "wan_res": None, "estimate_sha256": cli.filmestimate.sha256(est),
+                                                             "by": "owner", "quote": "Keep the caps; rest on Colab"})
         steps = orchestrate.scan(title.root, cfg, now=NOW)
         assert not [s for s in steps if s.state == "cap"]
         step = next(s for s in steps if s.scene == sid)
@@ -1214,14 +1218,14 @@ def test_film_hold_fails_closed(title):
     [hold] = _held(steps)
     assert "film_clips" in hold.text and "could not" in hold.text, hold.text
     assert not [s for s in steps if s.argv and s.argv[0] == "job"]
-    # a malformed owner decision is an error, never a pass
+    # a malformed owner decision is never a pass
     title.rec().event("film_estimate", "owner_decided", {"film": 1, "usd": "lots", "candidates": 3})
     est = {"usd": 9.0, "cu": 8.4, "candidates": 3, "film": 1}
     with mock.patch.object(cli, "_film_estimate", return_value=est), \
             mock.patch.object(cli, "_modal_left", return_value=(6.0, 0.66, 5.34)), \
             mock.patch.object(cli, "_film_estimate_text", return_value="(the figure)"):
         [hold] = _held(orchestrate.scan(title.root, cfg, now=NOW))
-        assert "lots" in hold.text or "could not" in hold.text
+        assert hold.state == "cap" and "US$9.00" in hold.text   # a malformed decision binds no estimate: held
         assert not [s for s in orchestrate.scan(title.root, cfg, now=NOW) if s.argv and s.argv[0] == "job"]
 
 

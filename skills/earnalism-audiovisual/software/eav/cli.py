@@ -9110,11 +9110,14 @@ def cmd_film_estimate(args):
 
 
 def film_estimate_decided(rec, film_no: int, est: dict) -> bool:
-    """An owner event film_estimate/owner_decided covers this figure: the same film and candidates, and a figure at
-    least this estimate's US$ (a later, cheaper plan needs no new decision)."""
+    """An owner event film_estimate/owner_decided binds exactly this estimate: the same film, candidates and Wan
+    resolution, and the estimate's sha256 (PR #91 review M2: any other plan, cheaper ones included, is a new
+    decision)."""
+    sha = filmestimate.sha256(est)
     return any(e["stage"] == "film_estimate" and e["result"] == "owner_decided"
                and e["detail"].get("film") == film_no and e["detail"].get("candidates") == est["candidates"]
-               and float(e["detail"].get("usd", -1)) + 0.005 >= est["usd"] for e in rec.data["events"])
+               and e["detail"].get("wan_res") == est.get("wan_res") and e["detail"].get("estimate_sha256") == sha
+               for e in rec.data["events"])
 
 
 # ---------------------------------------------------------------- adoption (G1)

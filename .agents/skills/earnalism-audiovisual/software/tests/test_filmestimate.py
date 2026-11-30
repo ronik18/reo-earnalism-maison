@@ -166,3 +166,21 @@ def test_film_estimate_names_orchestrate_json_for_a_bad_candidates_key(parler_ti
     assert run("scene-voice", "narration-x1", "--root", t.root, "--film", 1)[0] == 0
     code, out = run("film-estimate", "--root", t.root, "--film", 1, "--rates", t.prod_rates)
     assert code == 2 and "stills_candidates" in out and "orchestrate.json" in out.split("Next:")[-1], out
+
+
+
+def test_owner_decision_binds_the_exact_estimate(parler_title):
+    """PR #91 review M2: the owner's decision binds the exact estimate (its sha256 and Wan resolution), not any figure
+    at or below it."""
+    t = parler_title
+    assert run("scene-voice", "narration-x1", "--root", t.root, "--film", 1)[0] == 0
+    code, out = run("film-estimate", "--root", t.root, "--film", 1, "--rates", t.prod_rates, "--record",
+                    "--by", "owner (Earnalism)", "--quote", "Keep the caps; rest on Colab")
+    assert code == 0, out
+    rec = cli.Record.load(t.root)
+    est = cli._film_estimate(rec, 1, RATES)
+    assert cli.film_estimate_decided(rec, 1, est)
+    assert not cli.film_estimate_decided(rec, 1, dict(est, wan_res="1280x704"))
+    cheaper = dict(est, usd=est["usd"] - 1.0)   # a cheaper, different plan is another estimate
+    assert not cli.film_estimate_decided(rec, 1, cheaper)
+    assert not cli.film_estimate_decided(rec, 1, cli._film_estimate(rec, 1, RATES, candidates=3))
