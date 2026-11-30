@@ -544,27 +544,41 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held) -> li
 def _film_estimate_hold(rec, root, config, i, steps, ledger, rates) -> list:
     """Spec C: a film whose batched estimate (cli._film_estimate) passes the title's remaining Modal cap builds no
     stills, film_clips or music job until the owner records a decision on that figure (film-estimate --record --by,
-    which orchestrate never passes): its BUILD steps become one owner `cap` step with the exact figure. A film whose
-    estimate cannot be made yet (a scene without timing, or rates.json without a measured rate) is not held."""
+    which orchestrate never passes): its BUILD steps become one owner `cap` step with the exact figure. The gate fails
+    closed (fix round 3): while a scene has no timing the estimate is incomplete, and any error estimating or reading
+    the decision holds the same jobs in one operator `cap` step that names the cause."""
     builds = [s for s in steps if s.state in BUILD and s.argv]
-    if not builds or not rates or ledger is None:
+    if not builds:
         return steps
+    t = cli._film_target(i)
+    stay = [s for s in steps if s not in builds]
+
+    def hold(who, why):
+        return stay + [Step(None, "cap", who, f"{t}: no stills, film_clips or music job is built: {why}", None, None)]
     try:
+        if not rates:
+            raise ValueError("orchestrate.json names no readable rates.json")
+        if ledger is None:
+            raise ValueError("the title's ledger cannot be read")
         est = cli._film_estimate(rec, i, rates)
         if est is None:
-            return steps
+            return hold(OPERATOR, "the film estimate is incomplete: a scene of the film has no timing yet; every "
+                                  "scene is timed first (scene-voice or scene-timing), then the film is priced")
         cap, spent, left = cli._modal_left(rec, rates, ledger)
-        if est["usd"] <= left + 1e-9 or cli.film_estimate_decided(rec, i, est):
+        own = 0.0   # the film's own spend: fix round 3, I2
+        if est["usd"] - own <= left + 1e-9 or cli.film_estimate_decided(rec, i, est):
             return steps
         text = cli._film_estimate_text(rec, est, rates, ledger)
-    except (ValueError, OSError, KeyError, cli.Stop):
-        return steps
-    hold = Step(None, "cap", OWNER,
-                f"{cli._film_target(i)}: the film estimate US${est['usd']:.2f} passes the title's remaining Modal cap "
-                f"(US${max(left, 0.0):.2f} of US${cap:.2f}); no stills, film_clips or music job is built until the owner "
-                f"decides: {cli.PROG} film-estimate --root {root} --film {i} --rates <rates.json> --record --by "
-                f"<owner> --quote \"<the owner's words>\". {text}", None, None)
-    return [s for s in steps if s not in builds] + [hold]
+    except Exception as e:   # fail closed: nothing is built on an estimate that could not be made or read
+        return hold(OPERATOR, f"the film estimate could not be made or its owner decision read ({type(e).__name__}: "
+                              f"{e}); fix the cause, then {cli.PROG} film-estimate --root {root} --film {i} --rates "
+                              "<rates.json>")
+    return stay + [Step(None, "cap", OWNER,
+                        f"{t}: the film estimate US${est['usd']:.2f} (US${est['usd'] - own:.2f} still to spend after "
+                        f"US${own:.2f} of its own jobs) passes the title's remaining Modal cap (US${max(left, 0.0):.2f} "
+                        f"of US${cap:.2f}); no stills, film_clips or music job is built until the owner decides: "
+                        f"{cli.PROG} film-estimate --root {root} --film {i} --rates <rates.json> --record --by <owner> "
+                        f"--quote \"<the owner's words>\". {text}", None, None)]
 
 
 def scan(root, config, now=None) -> list:

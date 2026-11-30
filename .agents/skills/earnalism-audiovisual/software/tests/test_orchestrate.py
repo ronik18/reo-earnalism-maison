@@ -209,6 +209,21 @@ def title(tmp_path):
     return Title(tmp_path)
 
 
+REAL_ESTIMATE = {"test_film_hold_fails_closed", "test_film_fitting_at_start_is_not_held_after_its_own_spend"}
+
+
+@pytest.fixture(autouse=True)
+def _priced_film(request):
+    """The film-estimate hold fails closed (fix round 3): a film it cannot price builds nothing. Tests of other flow
+    give the film a priced, in-cap estimate; the tests named in REAL_ESTIMATE see the real one."""
+    if request.node.name in REAL_ESTIMATE:
+        yield
+        return
+    with mock.patch.object(cli, "_film_estimate",
+                           side_effect=lambda rec, i, rates, *a, **k: {"usd": 0.0, "cu": 0.0, "candidates": 3, "film": i}):
+        yield
+
+
 class FakeRunner:
     """Records every argv; returns the code `codes` gives for its command (default 0)."""
 
@@ -1174,9 +1189,39 @@ def test_orchestrate_holds_over_cap_film(title):
         assert not [s for s in steps if s.state == "cap"]
         step = next(s for s in steps if s.scene == sid)
         assert step.state == "stills_build" and step.argv[0] == "job"
-    # a film the estimate cannot price (this fixture's rates.json has no film_clips rate) is never held
-    step = next(s for s in orchestrate.scan(title.root, cfg, now=NOW) if s.scene == sid)
-    assert step.argv and step.argv[0] == "job"
+
+
+
+def _held(steps):
+    return [s for s in steps if s.state == "cap" and s.scene is None]
+
+
+def test_film_hold_fails_closed(title):
+    """Fix round 3 (review I1): any error while estimating or reading the decision holds the film's GPU jobs and
+    names the error; a scene without timing leaves the estimate incomplete and holds them too."""
+    sid = _stills_ready(title)
+    cfg = title.config()
+    # the estimate is incomplete while another scene has no timing
+    steps = orchestrate.scan(title.root, cfg, now=NOW)
+    [hold] = _held(steps)
+    assert hold.waiting_on == "operator" and "timing" in hold.text and "incomplete" in hold.text
+    assert not [s for s in steps if s.argv and s.argv[0] == "job"]
+    # every scene timed, but this fixture's rates.json has no film_clips rate: held, the cause named
+    for other in title.sids[1:]:
+        title.timing(other)
+    steps = orchestrate.scan(title.root, cfg, now=NOW)
+    [hold] = _held(steps)
+    assert "film_clips" in hold.text and "could not" in hold.text, hold.text
+    assert not [s for s in steps if s.argv and s.argv[0] == "job"]
+    # a malformed owner decision is an error, never a pass
+    title.rec().event("film_estimate", "owner_decided", {"film": 1, "usd": "lots", "candidates": 3})
+    est = {"usd": 9.0, "cu": 8.4, "candidates": 3, "film": 1}
+    with mock.patch.object(cli, "_film_estimate", return_value=est), \
+            mock.patch.object(cli, "_modal_left", return_value=(6.0, 0.66, 5.34)), \
+            mock.patch.object(cli, "_film_estimate_text", return_value="(the figure)"):
+        [hold] = _held(orchestrate.scan(title.root, cfg, now=NOW))
+        assert "lots" in hold.text or "could not" in hold.text
+        assert not [s for s in orchestrate.scan(title.root, cfg, now=NOW) if s.argv and s.argv[0] == "job"]
 
 
 def test_stills_candidates_from_orchestrate_json(title):
