@@ -60,6 +60,7 @@ class Preferences(models.Model):
     audio_quality_kbps=models.PositiveSmallIntegerField(default=96)
     reduced_motion=models.BooleanField(default=False)
     low_data_mode=models.BooleanField(default=False)
+    play_mode=models.CharField(max_length=8,default='',blank=True)
     daily_goal_minutes=models.PositiveSmallIntegerField(default=15)
     interests=models.JSONField(default=list)
     goal=models.CharField(max_length=16,default='relax')
@@ -73,7 +74,8 @@ class Preferences(models.Model):
                      models.CheckConstraint(condition=models.Q(reader_theme__in=['system','light','sepia','dark','true_black']),name='maison_pref_reader_theme'),
                      models.CheckConstraint(condition=models.Q(reader_line_height__gte=1.5,reader_line_height__lte=2.4),name='maison_pref_leading'),
                      models.CheckConstraint(condition=models.Q(audio_quality_kbps__in=[48,96]),name='maison_pref_audio_quality'),
-                     models.CheckConstraint(condition=models.Q(daily_goal_minutes__gte=5,daily_goal_minutes__lte=120),name='maison_pref_goal')]
+                     models.CheckConstraint(condition=models.Q(daily_goal_minutes__gte=5,daily_goal_minutes__lte=120),name='maison_pref_goal'),
+                     models.CheckConstraint(condition=models.Q(play_mode__in=['','film','audio']),name='maison_pref_play_mode')]
 
 
 class Device(models.Model):
