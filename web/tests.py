@@ -499,8 +499,12 @@ class ExperienceTests(TestCase):
         self.assertContains(series,'There are no released series')
         self.assertNotContains(series,'Local original stories')
         video=self.client.get(f"/en/watch/{self.edition}/")
-        self.assertContains(video,'"enabled": false')
-        self.assertNotContains(video,'<iframe')
+        self.assertEqual(video.status_code,302)
+        self.assertEqual(video["Location"],f"/en/play/{self.edition}/?mode=film")
+        guest=self.client.get(video["Location"])
+        self.assertEqual(guest.status_code,302)
+        self.assertTrue(guest["Location"].startswith("/en/sign-in/?"))
+        self.assertNotIn(b'<iframe',guest.content)
 
     def test_member_home_is_private_and_preview_cannot_bootstrap_protected_navigation(self):
         self.login()
@@ -732,7 +736,11 @@ class TitleFormatRowTests(TestCase):
         import html as htmllib
         self.login()
         for url in (f"/en/listen/{self.edition}/", f"/en/watch/{self.edition}/"):
-            page = htmllib.unescape(self.client.get(url).content.decode())
+            legacy = self.client.get(url)
+            self.assertEqual(legacy.status_code, 302)
+            self.assertTrue(legacy["Location"].startswith(f"/en/play/{self.edition}/?mode="))
+            # The seeded title has no ready media here (404 not_available); the UI catalogue still carries the text.
+            page = htmllib.unescape(self.client.get(legacy["Location"]).content.decode())
             self.assertIn("The narration in this edition's audio is AI-generated.", page)
             self.assertIn("The illustrations and narration in this edition's film are AI-generated.", page)
         client_src = "".join(open(f).read() for f in ("client/player.tsx", "client/video.tsx"))

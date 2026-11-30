@@ -1,0 +1,167 @@
+{
+  "schema": "earnalism.audiovisual-clearance-evidence.v1",
+  "status": "DRAFT_PENDING_OWNER_APPROVAL",
+  "edition_slug": "prayashchitta",
+  "edition_id": "82a2e6d1-e279-4179-85a0-d9d52361af05",
+  "source_revision_id": "b3657c17-7c4d-4f4a-b524-c7b1291835f4",
+  "source_content_sha256": "265a285b59289966c2875b57cf5d4d11b04eb2f8a569ccad3e1e18cd1f784a2b",
+  "formats": [
+    "reader",
+    "audio"
+  ],
+  "audio_sha256": [
+    "9a293b44ab2b5fa6a3e5ca77fdc42e30d26b660f08aefb0448710d715bad15a5"
+  ],
+  "timing_json_sha256": "0e4bb34d5e0fd6820c397312750a71024236cfb50094415f1a2af0acb2a79346",
+  "generators": [
+    {
+      "job_ids": [
+        "narration-0ef4dd52-c1of2",
+        "narration-0ef4dd52-c2of2",
+        "narration-0ef4dd52-c1of2-u1",
+        "narration-0ef4dd52-c2of2-u1"
+      ],
+      "licence": "Apache-2.0",
+      "model": "ai4bharat/indic-parler-tts",
+      "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca",
+      "voice": "multi-voice cast: Aditi, Arnav, Riya"
+    }
+  ],
+  "cast": {
+    "cast_sha256": "9b82a567bfe44e7fe5be653af0f682ee24cdd51f0ba2d128dbcd429d7986062b",
+    "narrator": "Aditi",
+    "characters": {
+      "অনাথবন্ধু": "Arnav",
+      "কমল ও ভুবন": "Riya",
+      "কমলা": "Riya",
+      "দ্বারবান": "Arnav",
+      "বড় ভাই": "Arnav",
+      "বিন্ধ্যবাসিনী": "Riya",
+      "বিন্ধ্যর মা": "Riya",
+      "রাজকুমার বাবু": "Arnav",
+      "শ্যামাশঙ্করী": "Riya"
+    },
+    "voices": [
+      "Aditi",
+      "Arnav",
+      "Riya"
+    ],
+    "source": "production/audiovisual/prayashchitta/maison/bundle/timing.json provenance.units.ea6a3767-c591-487d-ac1d-913120820435 cast/unit_voices"
+  },
+  "dry_narration": true,
+  "music": null,
+  "narration_only_release": {
+    "approval_file": "maison/narration-only-approval.json",
+    "approval_sha256": "83fcc38264b9fa03bf4ab58ca581087515408ae246ee82e2a927805f0b8948d9",
+    "decision": "Go with second",
+    "films_required": false,
+    "jobs": [
+      {
+        "job_id": "narration-0ef4dd52",
+        "score": 92.9,
+        "takes_set_sha256": "af1f7b6213a8730fb05432628d7a2b1d0f75b56dbd2013107c0ee6adb04d3b2a"
+      }
+    ],
+    "score_bed": null
+  },
+  "territories": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+  ],
+  "territories_note": "must equal the active whitelist (contracts/publication-policy.json / MAISON_PUBLICATION_TERRITORIES)",
+  "term_per_territory": {
+    "IN": {
+      "region": "India",
+      "status": "public_domain",
+      "expired_end_of": 2001,
+      "public_domain_from": 2002,
+      "rule": "Copyright Act 1957 s.22: life + 60 years from the year following death",
+      "source": "https://copyright.gov.in/Copyright_Act_1957/chapter_v.html"
+    },
+    "US": {
+      "region": "United States",
+      "status": "public_domain",
+      "expired_end_of": 1990,
+      "public_domain_from": 1991,
+      "rule": "17 U.S.C. 304 / Circular 15a: works first published 95 or more years ago (before 1 January 1931 in 2026) are in the public domain",
+      "source": "https://www.copyright.gov/circs/circ15a.pdf"
+    },
+    "GB": {
+      "region": "United Kingdom",
+      "status": "public_domain",
+      "expired_end_of": 2011,
+      "public_domain_from": 2012,
+      "rule": "CDPA 1988 s.12: life + 70 years from the end of the calendar year of death",
+      "source": "https://www.legislation.gov.uk/ukpga/1988/48/section/12"
+    },
+    "SG": {
+      "region": "Singapore",
+      "status": "public_domain",
+      "expired_end_of": 2011,
+      "public_domain_from": 2012,
+      "rule": "Copyright Act 2021 s.114: life + 70; terms already expired under the earlier life + 50 rule (before the 2004 extension) are not revived",
+      "source": "https://sso.agc.gov.sg/Act/CA2021?ProvIds=P13-&ViewType=Advance&WiAl=1"
+    },
+    "PH": {
+      "region": "Philippines",
+      "status": "public_domain",
+      "expired_end_of": 1991,
+      "public_domain_from": 1992,
+      "rule": "IP Code s.213.1: life + 50 years from the year following death",
+      "source": "https://ilaw.ipophil.gov.ph/pluginfile.php/146/mod_resource/content/2/Philippine%20IP%20Code.pdf"
+    },
+    "TH": {
+      "region": "Thailand",
+      "status": "public_domain",
+      "expired_end_of": 1991,
+      "public_domain_from": 1992,
+      "rule": "Copyright Act B.E. 2537 s.19: life + 50 years from the death of the author (screened conservatively to the end of that year)",
+      "source": "https://web2026.ipthailand.go.th/wp-content/uploads/2025/05/COPYRIGHT-ACT-B.E.-2537-1994.pdf"
+    }
+  },
+  "term_source": {
+    "ref": "docs/evidence/publication-clearance-prayashchitta-draft.json books.prayashchitta.territory_terms",
+    "sha256": "c4c3dfbcb00a750f8c47a1c7e2ab9929b36004e6b11801f809a094e86da96c6f",
+    "note": "owner-approved on the Monday page on 26 Nov 2026 (docs/evidence/release-20261125-revenue-phases-5-9.md, \"13 titles published\"); only the six active territories are carried here"
+  },
+  "text_source_licence": {
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "প্রায়শ্চিত্ত by রবীন্দ্রনাথ ঠাকুর; Bengali Wikisource transcription and its contributors.",
+    "contributors_url": "https://bn.wikisource.org/w/index.php?title=%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA-%E0%A6%A6%E0%A6%B6%E0%A6%95/%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%A4&action=history",
+    "scope": "Applies to the source-derived transcription and formatting only, not covers, Earnalism branding or software.",
+    "author": "রবীন্দ্রনাথ ঠাকুর",
+    "author_died": 1941,
+    "first_published": 1895,
+    "text_source_ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA-%E0%A6%A6%E0%A6%B6%E0%A6%95/%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%B6%E0%A7%8D%E0%A6%9A%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%A4&oldid=1624864",
+    "text_clearance": "docs/evidence/publication-clearance-prayashchitta-draft.json (books.prayashchitta, owner-approved on the Monday page 26 Nov 2026)"
+  },
+  "cover_provenance": {
+    "ref": "library/intake/prayashchitta/cover_provenance.json",
+    "sha256": "39cbe3d8993b4377e911256dc00593d7caee1ef9540a924450047b132a347357",
+    "note": "the audio release reuses the edition's Monday-approved covers; no new artwork"
+  },
+  "labels": {
+    "narration": "AI narration (Earnalism Voice, ai4bharat/indic-parler-tts, Apache-2.0)"
+  },
+  "owner_decisions": {
+    "narration": {
+      "quote": "Approve all",
+      "date": "2026-11-29",
+      "recorded_in": "docs/OWNER_TASKS.md (\"Recast narrations approved\")",
+      "covers": "the takes current at review, takes_set_sha256 prefix af1f7b6213a8, including the lines the check left as \"listen\""
+    },
+    "release": {
+      "quote": "Go with second",
+      "date": "2026-11-29",
+      "recorded_in": "docs/OWNER_TASKS.md (\"Listen now, narration only\")",
+      "option": "bundle-audio has a narration-only mode, without the background music, so Listen could go out sooner; that changes the order the toolkit enforces"
+    }
+  },
+  "owner_approval": null,
+  "owner_approval_note": "Approved only by the owner on the Monday page, bound to this file's sha256 (attach_audiovisual_audio monday_audio_approval, D8). Claude does not fill this."
+}

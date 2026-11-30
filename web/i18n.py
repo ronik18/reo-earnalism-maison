@@ -637,3 +637,26 @@ STRINGS.update({
     "email_verification_required": ("Verify your email address first, then try again.", "আগে আপনার ইমেল ঠিকানা যাচাই করুন, তারপর আবার চেষ্টা করুন।"),
     "rate_limited": ("You are going a little too fast. Please wait a minute, then try again.", "আপনি একটু বেশি দ্রুত এগোচ্ছেন। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"),
 })
+# Play story (Film | Audio only), docs/superpowers/specs/2026-11-30-play-story-design.md.
+STRINGS.update({
+    "play_story": ("Play story", "Play story"),
+    "play_mode": ("Playback mode", "Playback mode"),
+    "mode_film": ("Film", "Film"),
+    "mode_audio": ("Audio only", "Audio only"),
+    "no_film_yet": ("No film for this story yet", "No film for this story yet"),
+    "no_audio_yet": ("No narration for this story yet", "No narration for this story yet"),
+    "part_of_pass": ("Part of the Pass", "Part of the Pass"),
+    "film_uses_data": ("Film uses more data", "Film uses more data"),
+    "data_saver_on": ("Data saver is on. Switch to Audio only to use less data.", "Data saver is on. Switch to Audio only to use less data."),
+    "switched_screen_off": ("Switched to Audio only while the screen was off. Press play to continue.", "Switched to Audio only while the screen was off. Press play to continue."),
+    "now_playing_audio": ("Now playing audio only from", "Now playing audio only from"),
+    "now_playing_film": ("Now playing film from", "Now playing film from"),
+    "exact_place_unavailable": ("Exact place unavailable; starting this part from the beginning.", "Exact place unavailable; starting this part from the beginning."),
+    "captions_unavailable": ("Captions are not available for this part.", "Captions are not available for this part."),
+    "play_part_of_pass": ("Play story (audio) is part of the Pass.", "Play story (audio) is part of the Pass."),
+    "see_pass": ("See the Pass", "See the Pass"),
+    "pass_includes": ("Reading stays free. The Pass adds Play story (audio).", "Reading stays free. The Pass adds Play story (audio)."),
+    "preview_play_free": ("Sign in free to play the story", "Sign in free to play the story"),
+    "format_film_and_audio": ("Film and audio", "Film and audio"),
+    "format_audio": ("Audio", "Audio"),
+})

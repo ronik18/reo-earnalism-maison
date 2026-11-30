@@ -314,6 +314,30 @@ def check_approved(doc, slug):
         raise CommandError("Clearance evidence territories do not cover the active whitelist.")
 
 
+MONDAY_PENDING = "DRAFT_PENDING_OWNER_APPROVAL"
+
+
+def monday_audio_approval(ref, doc_sha, doc, slug):
+    """Owner decision D8 (Monday page, 29 Nov 2026) for an audio clearance record.
+
+    A record with status DRAFT_PENDING_OWNER_APPROVAL and owner_approval null is approved only by a non-standing,
+    owner-decided clearance ReviewItem bound to exactly this ref and file sha256 (operations.review.approved_for) whose
+    summary names this edition; any later change to the file voids it. Returns (doc_for_checks, review_item): an
+    in-memory copy marked approved on the Monday page (the file bytes are never changed), or (doc, None) for any other
+    record, which the existing rules then judge unchanged."""
+    if not isinstance(doc, dict) or doc.get("status") != MONDAY_PENDING or doc.get("owner_approval") is not None:
+        return doc, None
+    from operations.review import approved_for
+    path = (ROOT / ref).resolve()
+    ref = path.relative_to(ROOT.resolve()).as_posix() if path.is_relative_to(ROOT.resolve()) else ref
+    item = approved_for("clearance", ref, doc_sha)
+    if item is None or (item.summary or {}).get("edition_slug") != slug:
+        raise CommandError(f"MONDAY_APPROVAL_MISSING: {ref} is pending owner approval; no Monday-page clearance item for "
+                           f"edition {slug} is approved for this exact file (sha256 {doc_sha}).")
+    by = f"owner (Monday page review item {item.id}, decided_by {item.decided_by.public_id})"
+    return {**doc, "status": "APPROVED_ON_MONDAY_PAGE", "owner_approval": {"by": by, "at": item.decided_at.isoformat()}}, item
+
+
 def check_audio_formats(doc):
     if not isinstance(doc.get("formats"), list) or sorted(doc["formats"]) != ["audio", "reader"]:
         raise CommandError('Clearance evidence formats must be exactly ["reader", "audio"].')
@@ -531,6 +555,8 @@ class Command(BaseCommand):
         self.refuse_other_live_media(slug, live)
         if not has_public_domain_evidence(live):
             raise CommandError(f"{slug}: live revision lacks passing public-domain publication clearance; refused.")
+        doc, item = monday_audio_approval(options["evidence"], doc_sha, doc, slug)
+        evidence_ref += f";review_item={item.id};decided_by={item.decided_by.public_id}" if item else ""
         check_evidence(doc, slug, live, bundle)
         plan = self.preflight(live, bundle)
         draft = self.find_or_clone(actor, edition, live, bundle)

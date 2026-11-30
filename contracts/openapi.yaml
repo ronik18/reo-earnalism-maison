@@ -17826,6 +17826,15 @@
               96
             ]
           },
+          "play_mode": {
+            "type": "string",
+            "enum": [
+              "",
+              "film",
+              "audio"
+            ],
+            "description": "Last Film | Audio only choice on Play story; empty until the member chooses."
+          },
           "reduced_motion": {
             "type": "boolean"
           },
@@ -17909,6 +17918,7 @@
           "reader_font_size",
           "reader_layout",
           "audio_quality_kbps",
+          "play_mode",
           "reduced_motion",
           "low_data_mode",
           "daily_goal_minutes",
@@ -17968,6 +17978,15 @@
               48,
               96
             ]
+          },
+          "play_mode": {
+            "type": "string",
+            "enum": [
+              "",
+              "film",
+              "audio"
+            ],
+            "description": "Last Film | Audio only choice on Play story; empty until the member chooses."
           },
           "reduced_motion": {
             "type": "boolean"
