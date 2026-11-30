@@ -1,7 +1,9 @@
 """Browser acceptance for the Read/Listen plan (Task 13): one real journey plus the checks earlier tasks carried here.
 
 Journey: title page -> Read (signed-out preview) -> preview ending -> sign in -> back at the boundary anchor ->
-Listen at the same place -> Back 15 / Forward 30 -> sleep timer "End of part" -> Follow in text highlight.
+Play story (Audio only) at the same place -> Back 15 / Forward 30 -> sleep timer "End of part" -> Follow in text highlight.
+Play story (docs/superpowers/specs/2026-11-30-play-story-design.md): the player is /<locale>/play/<edition>/ with a
+Film | Audio only switch; /listen/ and /watch/ are 302 redirects to it (one legacy-URL case is kept below).
 Carried checks: the <mark> fallback with CSS.highlights removed (across an annotation, cleared on stop), CR/CRLF
 paragraph text against sentence offsets, the four reader themes (header seam), the 360 px toolbar, the Reading
 comfort sheet at 375/1280 px with keyboard only, and axe on the reader (all four themes) and the player.
@@ -312,10 +314,47 @@ class ReadListenBrowserTests(StaticLiveServerTestCase):
     def player_audio_at(self, page, seconds):
         page.evaluate("(t) => { const a = document.querySelector('#persistent-media audio, audio'); a.muted = true; a.currentTime = t; }", seconds)
 
-    def open_player(self, page, position_ms=0, unit=None):
+    def story_bootstrap(self, page):
+        """The Play story page's server bootstrap (json_script #story-bootstrap)."""
+        return page.evaluate("() => { const s = document.getElementById('story-bootstrap'); return s && JSON.parse(s.textContent); }")
+
+    def switch_state(self, page):
+        """The island's Film | Audio only switch: each button's pressed and disabled state."""
+        return page.evaluate("""() => Object.fromEntries([...document.querySelectorAll('.play-mode button')].map(b =>
+            [b.textContent.trim(), {pressed: b.getAttribute('aria-pressed'), disabled: b.getAttribute('aria-disabled')}]))""")
+
+    def assert_audio_mode(self, page):
+        """Audio only: the bootstrap starts in audio and the switch shows Audio only pressed, Film disabled (no film)."""
+        boot = self.story_bootstrap(page)
+        self.assertEqual(boot['initial_mode'], 'audio', boot)
+        self.assertEqual({k: v['ready'] for k, v in boot['modes'].items()}, {'film': self.watch, 'audio': True}, boot['modes'])
+        switch = self.wait(page, "() => document.querySelectorAll('.play-mode button').length === 2", message='the Film | Audio only switch must render')
+        self.assertTrue(switch)
+        state = self.switch_state(page)
+        self.assertEqual(state['Audio only'], {'pressed': 'true', 'disabled': None}, state)
+        if not self.watch:
+            self.assertEqual(state['Film'], {'pressed': 'false', 'disabled': 'true'}, state)
+        # e2e/production/accessibility.spec.mjs waits for this selector on /en/play/: it must match inside the island.
+        self.assertTrue(page.evaluate("() => !!document.querySelector('#story-island .player-panel audio')"), 'the story island holds .player-panel audio')
+        return boot
+
+    def open_player(self, page, position_ms=0, unit=None, legacy=False):
+        """Play story in Audio only at `position_ms`. `legacy` opens the old /listen/ link, which must 302 to /play/
+        with the query kept and mode=audio added (spec section 5)."""
         unit = unit or self.unit1
-        page.goto(f'/en/listen/{self.edition.pk}/?unit_id={unit.pk}&position_ms={position_ms}')
+        path = 'listen' if legacy else 'play'
+        response = page.goto(f'/en/{path}/{self.edition.pk}/?unit_id={unit.pk}&position_ms={position_ms}')
+        landed = urlsplit(page.url)
+        self.assertEqual(landed.path, f'/en/play/{self.edition.pk}/', page.url)
+        query = parse_qs(landed.query)
+        self.assertEqual((query.get('unit_id'), query.get('position_ms')), ([str(unit.pk)], [str(position_ms)]), page.url)
+        if legacy:
+            first = response.request.redirected_from
+            self.assertIsNotNone(first, 'the legacy /listen/ link must redirect')
+            self.assertEqual(first.response().status, 302)
+            self.assertEqual(query.get('mode'), ['audio'], page.url)
         self.wait(page, "() => { const a = document.querySelector('audio'); return a && a.readyState >= 1 && a.src; }", message='player must load its granted audio')
+        self.assert_audio_mode(page)
 
     def open_reader_following(self, page, seconds):
         """Player at `seconds`, then its Follow in text link (the player persists across the client navigation)."""
@@ -334,14 +373,16 @@ class ReadListenBrowserTests(StaticLiveServerTestCase):
         page = self.context()
         title_url = f'/en/titles/{self.edition.pk}/'
         page.goto(title_url)
-        # Carried 6: format row "Read · Listen · Film" with separators and Coming soon; Read first among the actions.
+        # Carried 6, Play story (spec 3.1): format row "Read · Play story" with the "Audio" suffix (no film offered, so no
+        # Coming soon); Read first among the actions.
         row = page.evaluate("""() => { const row = document.querySelector('.format-row');
             return {text: row.innerText.replace(/\\s+/g, ' ').trim(), seps: [...row.querySelectorAll('.format-sep')].map(s => [s.textContent, s.getAttribute('aria-hidden')]),
                     soon: [...row.querySelectorAll('.format-row-soon')].map(s => [s.textContent.trim(), !!s.closest('a')]),
                     links: [...row.querySelectorAll('a')].map(a => a.textContent.trim())}; }""")
-        self.assertEqual(row['seps'], [['·', 'true'], ['·', 'true']], row)
-        self.assertRegex(row['text'], r'^Read · Listen · Film Coming soon$', row)
-        self.assertEqual(row['soon'], [['Film Coming soon', False]], row)
+        self.assertEqual(row['seps'], [['·', 'true']], row)
+        self.assertRegex(row['text'], r'^Read · Play story Audio$', row)
+        self.assertEqual(row['soon'], [], row)
+        self.assertEqual(row['links'], ['Read', 'Play story Audio'], row)
         actions = page.evaluate("() => [...document.querySelectorAll('.actions')[0].querySelectorAll('a.button, button')].map(e => e.textContent.trim())")
         self.assertTrue(actions[0].startswith('Read'), f'Read (the preview) must be the first action in DOM order: {actions}')
         self.shot(page, 'journey-01-title-1280')
@@ -398,13 +439,24 @@ class ReadListenBrowserTests(StaticLiveServerTestCase):
                            arg=str(boundary.anchor_id), message='sign-in must return to the boundary anchor in view')
         self.shot(page, 'journey-03-returned-to-anchor-1280')
 
-        # Listen at the same place: the toolbar switch carries the reader position through /content/switch-position.
+        # Play story at the same place: the toolbar's one Play story item carries the reader position through
+        # /content/switch-position and opens Audio only (the only ready mode) with mode=audio.
         expected = next(s for s in reversed(self.segments[str(self.unit1.pk)]) if s['anchor_id'] == str(boundary.anchor_id))
         switch_bodies = []
         page.on('request', lambda r: switch_bodies.append(r.post_data) if r.url.endswith('/content/switch-position') else None)
-        page.locator('[data-format-switch="listen"]').click()
-        page.wait_for_url(f'**/listen/{self.edition.pk}/**')
+        item = page.locator('.reader-toolbar [data-format-switch="play"]')
+        self.assertEqual(item.inner_text().strip(), 'Play story')
+        self.assertEqual((item.get_attribute('data-audio-ready'), item.get_attribute('data-film-ready'), item.get_attribute('data-initial-mode')),
+                         ('true', 'false', 'audio'))
+        item.click()
+        page.wait_for_url(f'**/play/{self.edition.pk}/?**')
+        self.assertEqual(len(switch_bodies), 1, switch_bodies)
+        handover = json.loads(switch_bodies[0])
+        self.assertEqual((handover['to_format'], handover['edition_revision_id'], handover['from_location']['format'], handover['from_location']['anchor_id']),
+                         ('audio', str(self.revision.pk), 'reader', str(boundary.anchor_id)), handover)
         query = parse_qs(urlsplit(page.url).query)
+        self.assertEqual(urlsplit(page.url).path, f'/en/play/{self.edition.pk}/', page.url)
+        self.assertEqual(query.get('mode'), ['audio'], page.url)
         self.assertEqual(query.get('unit_id'), [str(self.unit1.pk)], page.url)
         opened_ms = int(query['position_ms'][0])
         paragraph_start = next(s for s in self.segments[str(self.unit1.pk)] if s['anchor_id'] == str(boundary.anchor_id))['start_ms']
@@ -419,6 +471,9 @@ class ReadListenBrowserTests(StaticLiveServerTestCase):
         start = self.wait(page, "() => { const a = document.querySelector('audio'); return a && a.readyState >= 1 && a.currentTime > 0 && a.currentTime; }",
                           message='the player must start at the switched position')
         self.assertAlmostEqual(start, opened_ms / 1000, delta=0.25)
+        boot = self.assert_audio_mode(page)
+        self.assertTrue(boot['explicit_mode'], boot)
+        self.assertEqual(boot['audio']['start_ms'], opened_ms, 'the bootstrap starts the audio at the handed-over position')
 
         # Back 15 subtracts 15 s and Forward 30 adds 30 s (paused, so time does not drift); Back 15 clamps at 0.
         def seek(t):
@@ -567,7 +622,7 @@ class ReadListenBrowserTests(StaticLiveServerTestCase):
     def test_player_axe(self):
         page = self.context()
         self.sign_in(page)
-        self.open_player(page, 9000)
+        self.open_player(page, 9000, legacy=True)  # the one legacy /listen/ case: 302 to /play/?…&mode=audio
         page.wait_for_timeout(300)
         self.shot(page, 'player-1280', full_page=True)
         found = self.axe(page, 'player 1280px')
@@ -741,13 +796,15 @@ class ReadListenBrowserTests(StaticLiveServerTestCase):
             self.assertTrue(rect['bottom'] <= rect['playerTop'],
                             f'Task 9 carry item / Task 6 deferred minor: the highlight must stay visible; the narrated sentence must be scrolled clear of the docked player, not left under it: {rect}')
 
-    # ---------------------------------------------------------------- carried 4: narrow widths and the Watch switch
+    # ---------------------------------------------------------------- carried 4: narrow widths and the Play story item
+    # The reader toolbar has one Play story item (data-format-switch="play"); the *_with_watch fixture also has a
+    # published film, so the item reports film ready.
     TOOLBAR_FIT = """() => { const bar = document.querySelector('.reader-toolbar');
       const targets = [...bar.querySelectorAll('a, button')].filter(e => e.offsetParent !== null && getComputedStyle(e).visibility !== 'hidden')
         .map(e => { const b = e.getBoundingClientRect(); return {label: (e.getAttribute('aria-label') || e.textContent).trim().slice(0, 30), w: Math.round(b.width), h: Math.round(b.height),
                                                              left: Math.round(b.left), right: Math.round(b.right)}; });
       return {barScrollWidth: bar.scrollWidth, barClientWidth: bar.clientWidth, docScrollWidth: document.documentElement.scrollWidth, innerWidth,
-              watch: !!bar.querySelector('[data-format-switch="watch"]'), listen: !!bar.querySelector('[data-format-switch="listen"]'),
+              items: [...bar.querySelectorAll('[data-format-switch]')].map(a => ({kind: a.dataset.formatSwitch, audio: a.dataset.audioReady, film: a.dataset.filmReady})),
               small: targets.filter(t => t.w < 44 || t.h < 44), outside: targets.filter(t => t.left < 0 || t.right > innerWidth), targets}; }"""
 
     def toolbar_fits(self, width, watch):
@@ -759,14 +816,67 @@ class ReadListenBrowserTests(StaticLiveServerTestCase):
         fit = page.evaluate(self.TOOLBAR_FIT)
         self.shot(page, f'toolbar-{width}{"-watch" if watch else ""}')
         print(f'\nTOOLBAR FIT {width}{" watch" if watch else ""} ' + json.dumps({k: v for k, v in fit.items() if k != 'targets'}))
-        self.assertTrue(fit['listen'], fit)
-        self.assertEqual(fit['watch'], watch, f'the fixture must {"" if watch else "not "}offer Watch: {fit}')
+        self.assertEqual(fit['items'], [{'kind': 'play', 'audio': 'true', 'film': 'true' if watch else 'false'}],
+                         f'one Play story item; the fixture must {"" if watch else "not "}offer Film: {fit}')
         with self.subTest('BUG frontend static CSS: reader toolbar overflows horizontally', width=width, watch=watch):
             self.assertLessEqual(fit['barScrollWidth'], fit['barClientWidth'], f'no horizontal overflow inside the toolbar at {width} px: {fit}')
             self.assertLessEqual(fit['docScrollWidth'], fit['innerWidth'], f'no horizontal page scroll at {width} px: {fit}')
             self.assertEqual(fit['outside'], [], f'every toolbar control on screen at {width} px')
         with self.subTest('BUG frontend static CSS: reader toolbar targets under 44 px', width=width, watch=watch):
             self.assertEqual(fit['small'], [], f'every toolbar target at least 44x44 px at {width} px')
+
+    def test_play_story_switch_hands_over_the_place_with_watch(self):
+        """Both modes ready: an explicit ?mode=audio starts Audio only; pressing Film sends the audio place to
+        /content/switch-position (to_format video), opens the film at the mapped part and remembers the manual choice.
+        The fixture film has no timing map, so the mapping is not exact: the film opens at the part start and the
+        island says so (spec 4.3). A plain /play/ link then starts in the remembered Film (spec 4.2 rule 4)."""
+        from accounts.models import Preferences
+        page = self.context()
+        self.sign_in(page)
+        page.goto(f'/en/play/{self.edition.pk}/?unit_id={self.unit1.pk}&position_ms=9000&mode=audio')
+        self.wait(page, "() => { const a = document.querySelector('audio'); return a && a.readyState >= 1 && a.src; }", message='player must load its granted audio')
+        boot = self.story_bootstrap(page)
+        self.assertEqual((boot['initial_mode'], boot['explicit_mode'], boot['remembered_mode']), ('audio', True, ''), boot)
+        self.assertEqual({k: (v['ready'], v['entitled']) for k, v in boot['modes'].items()}, {'film': (True, True), 'audio': (True, True)}, boot['modes'])
+        self.wait(page, "() => document.querySelectorAll('.play-mode button').length === 2", message='the Film | Audio only switch must render')
+        self.assertEqual(self.switch_state(page), {'Film': {'pressed': 'false', 'disabled': None}, 'Audio only': {'pressed': 'true', 'disabled': None}})
+        self.assertTrue(page.evaluate("() => !!document.querySelector('#persistent-media #story-island audio')"),
+                        'Audio only holds the island in #persistent-media (the mini player)')
+        self.player_audio_at(page, 12.0)
+        bodies, saved = [], []
+        page.on('request', lambda r: bodies.append(r.post_data) if r.url.endswith('/content/switch-position') else None)
+        page.on('request', lambda r: saved.append(r.post_data) if r.url.endswith('/me/preferences') and r.method == 'PATCH' else None)
+        page.get_by_role('button', name='Film', exact=True).click()
+        self.wait(page, "() => [...document.querySelectorAll('.play-mode button')].some(b => b.textContent.trim() === 'Film' && b.getAttribute('aria-pressed') === 'true')",
+                  message='pressing Film must switch the island to Film')
+        self.wait(page, "() => { const v = document.querySelector('#story-island video'); return v && v.src; }", timeout=20,
+                  message='Film must open the film player with its granted source')
+        self.assertEqual(len(bodies), 1, bodies)
+        handover = json.loads(bodies[0])
+        self.assertEqual(handover['to_format'], 'video', handover)
+        self.assertEqual(handover['edition_revision_id'], str(self.revision.pk), handover)
+        self.assertEqual((handover['from_location']['format'], handover['from_location']['unit_id']), ('audio', str(self.unit1.pk)), handover)
+        self.assertAlmostEqual(handover['from_location']['position_ms'], 12000, delta=300)
+        self.wait(page, "() => document.querySelector('.play-mode-status').textContent.includes('Exact place unavailable')",
+                  message='an unmapped handover must say the part starts from the beginning')
+        self.assertEqual(self.switch_state(page), {'Film': {'pressed': 'true', 'disabled': None}, 'Audio only': {'pressed': 'false', 'disabled': None}})
+        self.assertEqual(page.evaluate("() => document.activeElement && document.activeElement.textContent.trim()"), 'Film',
+                         'focus stays on the pressed switch button')
+        self.assertFalse(page.evaluate("() => !!document.querySelector('#persistent-media #story-island')"),
+                         'Film is an ordinary page: the island leaves #persistent-media')
+        self.wait(page, "() => !document.querySelector('audio')", message='the audio player must close when Film opens')
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and Preferences.objects.get(user=self.user).play_mode != 'film':
+            page.wait_for_timeout(200)
+        self.assertEqual(Preferences.objects.get(user=self.user).play_mode, 'film', f'a manual press with both modes ready is remembered: {saved}')
+        page.goto(f'/en/play/{self.edition.pk}/')
+        boot = self.story_bootstrap(page)
+        self.assertEqual((boot['initial_mode'], boot['explicit_mode'], boot['remembered_mode']), ('film', False, 'film'), boot)
+        self.wait(page, "() => document.querySelectorAll('.play-mode button').length === 2", message='the switch must render')
+        self.assertEqual(self.switch_state(page), {'Film': {'pressed': 'true', 'disabled': None}, 'Audio only': {'pressed': 'false', 'disabled': None}})
+        page.get_by_role('button', name='Watch', exact=True).wait_for(timeout=10000)
+        self.assertFalse(page.evaluate("() => !!document.querySelector('#persistent-media #story-island')"), 'Film is not the mini player')
+        self.assertEqual([e for e in page.errors if 'favicon' not in e], [], 'no page errors on the switch')
 
     def test_toolbar_fits_at_320_without_watch(self):
         self.toolbar_fits(320, watch=False)

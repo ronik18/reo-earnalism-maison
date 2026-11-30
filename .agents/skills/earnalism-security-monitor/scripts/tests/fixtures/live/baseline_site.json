@@ -121,7 +121,7 @@
           "public, max-age=0, must-revalidate"
         ]
       ],
-      "body": "User-agent: *\nAllow: /\nAllow: /api/v1/content/covers/\nDisallow: /api/\nDisallow: /admin/\nDisallow: /en/staff/\nDisallow: /bn/staff/\nDisallow: /*/read/\nDisallow: /*/listen/\nDisallow: /*/watch/\nDisallow: /*/vault/\n\nSitemap: https://theearnalism.com/sitemap.xml\n"
+      "body": "User-agent: *\nAllow: /\nAllow: /api/v1/content/covers/\nDisallow: /api/\nDisallow: /admin/\nDisallow: /en/staff/\nDisallow: /bn/staff/\nDisallow: /*/read/\nDisallow: /*/listen/\nDisallow: /*/watch/\nDisallow: /*/play/\nDisallow: /*/vault/\n\nSitemap: https://theearnalism.com/sitemap.xml\n"
     },
     "GET theearnalism.com /sitemap.xml": {
       "status": 200,

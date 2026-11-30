@@ -434,6 +434,20 @@ class ServiceWorkerTests(unittest.TestCase):
         precached = view.replace('assets += ["/en/offline/"]', 'assets += ["/en/offline/", "/en/read/"]')
         self.assertTrue(any("/en/read/" in p for p in live.sw_problems(worker, precached)))
 
+    def test_service_worker_forbidden_paths_include_play(self):
+        self.assertIn("/play/", live.SW_FORBIDDEN)
+        root = live.REPO_ROOT
+        worker = (root / "static/maison/offline-worker.js").read_text(encoding="utf-8")
+        view = live._sw_view_source((root / "web/views.py").read_text(encoding="utf-8"))
+        self.assertEqual(live.sw_problems(worker, view), [])
+        precached = view.replace('assets += ["/en/offline/"]', 'assets += ["/en/offline/", "/en/play/x/"]')
+        self.assertNotEqual(precached, view)
+        problems = live.sw_problems(worker, precached)
+        self.assertIn("service_worker precaches /en/play/x/", problems)
+        named = worker.replace("const ASSETS", 'const PLAY = "/en/play/x/";\nconst ASSETS', 1)
+        self.assertNotEqual(named, worker)
+        self.assertTrue(any("(/play/)" in p for p in live.sw_problems(named, view)), live.sw_problems(named, view))
+
 
 if __name__ == "__main__":
     unittest.main()
