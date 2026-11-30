@@ -58,7 +58,9 @@ class Command(BaseCommand):
 
     @staticmethod
     def _audio_title(root, slug, doc):
-        """The Monday-page line: '<title>: Listen, narration only (no background score), <mm:ss>, score <s>, takes <prefix12>'."""
+        """The Monday-page line, from the record itself: '<title>: Listen, narration only (no background score), <mm:ss>,
+        score <s>, takes <prefix12>' when dry_narration is true and narration_only_release is present, else
+        '<title>: Listen audio, <mm:ss>, score <s>, takes <prefix12>'."""
         manifest = _json(root / 'library' / 'intake' / slug / 'manifest.json') or {}
         title = (manifest.get('edition') or {}).get('title') or slug
         timing = _json(root / 'production' / 'audiovisual' / slug / 'maison' / 'bundle' / 'timing.json') or {}
@@ -74,7 +76,17 @@ class Command(BaseCommand):
         jobs = [j for j in ((doc.get('narration_only_release') or {}).get('jobs') or []) if isinstance(j, dict)]
         score = '/'.join(str(j.get('score')) for j in jobs) or '?'
         takes = '/'.join(str(j.get('takes_set_sha256') or '')[:12] for j in jobs) or '?'
-        return f'{title}: Listen, narration only (no background score), {length}, score {score}, takes {takes}'
+        release = doc.get('narration_only_release')
+        label = ('Listen, narration only (no background score)'
+                 if doc.get('dry_narration') is True and isinstance(release, dict) and release else 'Listen audio')
+        return f'{title}: {label}, {length}, score {score}, takes {takes}'
+
+    @staticmethod
+    def _is_audio_record(doc):
+        """An audio (Listen) record: formats include audio, and neither formats nor kind show video or film."""
+        formats = doc.get('formats') if isinstance(doc.get('formats'), list) else []
+        kind = str(doc.get('kind') or '').lower()
+        return 'audio' in formats and not {'video', 'film'} & set(formats) and kind not in ('video', 'film')
 
     def _audio_records(self, root, wanted, dry_run):
         from operations.management.commands.attach_audiovisual_audio import EVIDENCE_SCHEMA, MONDAY_PENDING
@@ -84,6 +96,9 @@ class Command(BaseCommand):
             if not isinstance(slug, str) or not slug or not path.name.startswith(f'audiovisual-clearance-{slug}-'):
                 continue
             if wanted and slug not in wanted:
+                continue
+            if not self._is_audio_record(doc):
+                self.stdout.write(f'{slug}: {path.name} skipped (not an audio record)')
                 continue
             if (doc.get('schema') != EVIDENCE_SCHEMA or doc.get('status') != MONDAY_PENDING
                     or doc.get('owner_approval') is not None):

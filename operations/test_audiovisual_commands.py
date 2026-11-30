@@ -407,6 +407,19 @@ class MondayAudioApprovalTests(AudiovisualFixture):
                 self.stage(folder, evidence)
         self.assert_nothing_staged()
 
+    def test_stage_refuses_approval_of_another_kind(self):
+        """An approved item of another kind for the same ref and hash is no clearance approval."""
+        folder, evidence = self.pending()
+        from django.utils import timezone
+        from operations.models import ReviewItem
+        sha = hashlib.sha256((Path(settings.BASE_DIR) / evidence).read_bytes()).hexdigest()
+        for kind in ("cover", "edition"):
+            ReviewItem.objects.create(kind=kind, ref=evidence, sha256=sha, summary={"edition_slug": "bicharak"},
+                                      status="approved", decided_by=self.owner, decided_at=timezone.now())
+        with self.assertRaisesMessage(CommandError, "MONDAY_APPROVAL_MISSING"):
+            self.stage(folder, evidence)
+        self.assert_nothing_staged()
+
     def test_stage_refuses_record_changed_after_approval(self):
         folder, evidence = self.pending()
         self.approve(evidence)

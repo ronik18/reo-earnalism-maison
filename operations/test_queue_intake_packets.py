@@ -111,6 +111,7 @@ class QueueIntakePacketsTests(TestCase):
         evidence.mkdir(parents=True, exist_ok=True)
         doc = {'schema': 'earnalism.audiovisual-clearance-evidence.v1', 'edition_slug': slug,
                'status': 'DRAFT_PENDING_OWNER_APPROVAL', 'owner_approval': None, 'audio_sha256': ['a' * 64],
+               'formats': ['reader', 'audio'], 'dry_narration': True,
                'narration_only_release': {'jobs': [{'job_id': 'narration-1', 'score': 92.8, 'takes_set_sha256': 'c' * 12 + 'd' * 52}]}}
         doc.update(override)
         path = evidence / (name or f'audiovisual-clearance-{slug}-20261130.json')
@@ -160,3 +161,24 @@ class QueueIntakePacketsTests(TestCase):
         for slug in ('a1', 'a2', 'a3', 'a4'):
             self.assertIn(f'{slug}: audio clearance audiovisual-clearance-{slug}-20261130.json skipped (not pending owner approval)', out)
         self.assertNotIn('would queue', out)
+
+    def test_skips_film_records(self):
+        self.audio_record('bicharak', name='audiovisual-clearance-bicharak-film-20261130.json', formats=['reader', 'video'])
+        self.audio_record('b2', name='audiovisual-clearance-b2-film-20261130.json', kind='film')
+        self.audio_record('b3', formats=['reader', 'audio', 'video'])
+        out = run()
+        self.assertEqual(ReviewItem.objects.count(), 0)
+        self.assertIn('bicharak: audiovisual-clearance-bicharak-film-20261130.json skipped (not an audio record)', out)
+        self.assertIn('b2: audiovisual-clearance-b2-film-20261130.json skipped (not an audio record)', out)
+        self.assertIn('b3: audiovisual-clearance-b3-20261130.json skipped (not an audio record)', out)
+
+    def test_label_comes_from_the_record(self):
+        self.audio_record('scored', dry_narration=False)
+        self.audio_record('norelease', narration_only_release=None)
+        self.audio_record('dry')
+        run()
+        titles = {i.summary['edition_slug']: i.summary['title'] for i in ReviewItem.objects.all()}
+        self.assertEqual(titles['scored'], 'scored: Listen audio, duration not on file, score 92.8, takes cccccccccccc')
+        self.assertEqual(titles['norelease'], 'norelease: Listen audio, duration not on file, score ?, takes ?')
+        self.assertEqual(titles['dry'],
+                         'dry: Listen, narration only (no background score), duration not on file, score 92.8, takes cccccccccccc')
