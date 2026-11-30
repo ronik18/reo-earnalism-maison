@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from eav import cli, filmestimate
+from eav import budget, cli, colab_jobs, filmestimate, modal_run
 
 RATES_PATH = Path(__file__).resolve().parents[4] / "production" / "audiovisual" / "rates.json"
 RATES = copy.deepcopy(json.loads(RATES_PATH.read_text(encoding="utf-8")))
@@ -33,13 +33,70 @@ def test_estimate_matches_scene_usd_for_one_scene():
         assert est["shots"] == 12 and est["wan_clips"] == (2 if wan_at else 0)
 
 
-def test_batched_is_cheaper_than_per_scene():
+def test_film_is_priced_as_the_per_scene_jobs():
+    """Defect A (30 Nov 2026): orchestrate builds one job per scene and kind (<slug>-<kind>-<scene>), each with its
+    own set-up, so the film's figure is the sum of the scenes' figures: no batching across scenes."""
     plans = {f"f01s{k:03d}": _sp(f"f01s{k:03d}", wan_at=5 if k % 3 == 0 else None) for k in range(1, 29)}
     est = filmestimate.estimate(plans, RATES, candidates=3)
-    assert est["usd"] < sum(cli._scene_usd(sp, RATES) for sp in plans.values())
-    assert est["shots"] == 28 * 12 and est["stills_jobs"] >= 1
+    assert est["usd"] == pytest.approx(sum(cli._scene_usd(sp, RATES) for sp in plans.values()), abs=0.01)
+    assert est["shots"] == 28 * 12 and est["stills_jobs"] == 28 and est["clips_jobs"] == 28
+    assert {j["scene"] for j in est["jobs"]} == set(plans)
     assert all(j["seconds"] <= 3600 for j in est["jobs"] if j["kind"] == "stills")
     assert all(j["seconds"] <= cli.colab_jobs.FILM_SESSION_S for j in est["jobs"] if j["kind"] == "film_clips")
+
+
+def _job_computes(tmp, sid, shots, candidates, wan_res, rates):
+    """The compute blocks `job` reserves for one scene, built from real specs with the build's own functions: the
+    stills job (cmd_job: chunk_sizes, each chunk derived as _chunk_plan derives it) and the film_clips job
+    (_film_clips_scene_spec's depth stills of the glide shots, split_film_spec's sessions)."""
+    out = []
+    spec = {"scene": sid, "items": [{"key": f"{sid}-{n}", "candidates": candidates} for n in range(1, len(shots) + 1)]}
+    full = colab_jobs.derive_compute("stills", spec, rates, colab_jobs.job_items("stills", spec))
+    out += [colab_jobs.derive_compute("stills", spec, rates, k) for k in colab_jobs.chunk_sizes(full, rates)]
+    art = tmp / sid
+    art.mkdir()
+    items, depth = [], []
+    w, h = (int(x) for x in wan_res.split("x"))
+    for n, (_, _, motion, clips) in enumerate(shots, 1):
+        key = f"{sid}-{n}"
+        (art / f"{key}.png").write_bytes(key.encode())
+        if motion == "glide":
+            depth.append(f"{key}.png")
+        for k in range(clips if motion == "wan" else 0):
+            items.append({"key": key if k == 0 else f"{key}-c{k}", "image": f"{key}.png" if k == 0 else None,
+                          "continue_from": None if k == 0 else (key if k == 1 else f"{key}-c{k - 1}"),
+                          "seed": 1, "prompt": "a beat", "width": w, "height": h, "shot": n})
+    if items or depth:
+        film = {"scene": sid, "art_dir": str(art), "items": items, **({"depth_stills": depth} if depth else {})}
+        out += [colab_jobs.derive_compute("film_clips", sub, rates, colab_jobs.job_items("film_clips", sub))
+                for sub in colab_jobs.split_film_spec(film, rates)]
+    return out
+
+
+def test_estimate_equals_the_sum_of_the_per_scene_job_forecasts(tmp_path):
+    """The figure the owner decides on is what the build reserves: per scene, per kind, each job (stills chunk or
+    film_clips session) with its own set-up, priced with budget.forecast / budget.gpu_seconds on the job's compute
+    block. The fixture film has a scene whose stills need two chunks and one whose clips need two sessions."""
+    glide = lambda a: (a, a + 5.0, "glide", 0)   # noqa: E731
+    plans = {
+        "f01s001": {"shots": [glide(0.0), (5.0, 12.2, "wan", 2), glide(12.2), glide(17.2)]},
+        "f01s002": {"shots": [glide(5.0 * k) for k in range(40)]},                       # 120 stills: 2 chunks
+        "f01s003": {"shots": [glide(0.0), (5.0, 12.2, "wan", 2), glide(12.2), (17.2, 24.4, "wan", 2)]},  # 2 sessions
+    }
+    computes = []
+    for sid, plan in plans.items():
+        computes += _job_computes(tmp_path, sid, plan["shots"], 3, "1280x704", RATES)
+    est = filmestimate.estimate(plans, RATES, candidates=3, wan_res="1280x704")
+    kinds = [c["kind"] for c in computes]
+    assert kinds.count("stills") == 4 and kinds.count("film_clips") == 4   # stills 1 + 2 + 1, film_clips 1 + 1 + 2
+    assert len(est["jobs"]) == len(computes)
+    assert est["stills_jobs"] == kinds.count("stills") and est["clips_jobs"] == kinds.count("film_clips")
+    assert est["cu"] == pytest.approx(round(sum(budget.forecast(c, RATES) for c in computes), 3), abs=1e-3)
+    usd = sum(modal_run.usd_estimate(budget.gpu_seconds(c, RATES), [filmestimate.GPU_NAMES[c.get("gpu", "l4")]],
+                                     RATES) for c in computes)
+    assert est["usd"] == pytest.approx(usd, abs=1e-3)
+    assert sorted(j["cu"] for j in est["jobs"]) == pytest.approx(sorted(budget.forecast(c, RATES) for c in computes))
+    assert [j["scene"] for j in est["jobs"]] == ["f01s001"] * 2 + ["f01s002"] * 3 + ["f01s003"] * 3
 
 
 def test_candidates_scale_stills():
@@ -67,7 +124,7 @@ def test_split_keeps_modal_within_the_cap_and_sends_the_rest_to_colab():
     assert sp["modal_usd"] <= 5.34 and sp["modal_jobs"] + sp["colab_jobs"] == len(est["jobs"])
     assert sp["colab_cu"] > 0
     all_modal = filmestimate.split(est, 1000)
-    assert all_modal["colab_jobs"] == 0 and all_modal["modal_usd"] == pytest.approx(est["usd"])
+    assert all_modal["colab_jobs"] == 0 and all_modal["modal_usd"] == pytest.approx(est["usd"], abs=1e-3)
 
 
 # ------------------------------------------------------------------ the CLI, on the scene-voice fixture title

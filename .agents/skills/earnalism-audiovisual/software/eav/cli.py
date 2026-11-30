@@ -8996,7 +8996,7 @@ def stills_candidates_set(root, cfg=None) -> bool:
 
 def _film_estimate(rec, film_no: int, rates: dict, candidates=None, wan_res=FILM_ESTIMATE_WAN_RES, docs=None,
                    cfg=None):
-    """The batched estimate of film film_no (filmestimate.estimate) over the R1-minimum plan of every scene
+    """The estimate of film film_no (filmestimate.estimate: the per-scene jobs orchestrate builds) over the R1-minimum plan of every scene
     (scenevoice.r1_min over scenevoice.cut_candidates of its timing: the timing files, or `docs` {scene: timing
     document}), plus {film, scenes, infeasible: scenes with no plan meeting R1-R3 and R12}. None when a scene has no
     timing yet. ValueError when rates.json lacks a measured rate. `cfg` is the orchestrate config the build uses
@@ -9063,8 +9063,9 @@ def _film_estimate_text(rec, est, rates, ledger) -> str:
     over = _cu_over(est, sp, t_cap - t_used, budget.MONTH_CAP - m_used)
     head = (f"{_film_target(est['film'])} estimate (R1-minimum plan, {est['candidates']} candidate(s) per shot, Wan "
             f"{est['wan_res']}): {est['shots']} shots, {est['wan_shots']} Wan shot(s) / {est['wan_clips']} clip(s); "
-            f"US${est['usd']:.2f} all on Modal or {est['cu']:.1f} CU all on Colab ({est['stills_jobs']} stills "
-            f"job(s), {est['clips_jobs']} film_clips session(s)); the figure excludes music; a larger approved plan "
+            f"US${est['usd']:.2f} all on Modal or {est['cu']:.1f} CU all on Colab (one job per scene and kind, each "
+            f"with its own set-up, as orchestrate builds them: {est['stills_jobs']} stills job(s), {est['clips_jobs']} "
+            "film_clips job(s)); the figure excludes music; a larger approved plan "
             "may cost more (it prices the R1-minimum plan)")
     if est["infeasible"]:
         head += (f"; no plan meets R1-R3 and R12 (at most {est['wan_limit']} Wan shot(s) per scene) in "

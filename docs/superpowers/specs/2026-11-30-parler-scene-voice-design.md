@@ -83,18 +83,18 @@ R1–R3 as written stay. R1: no stretch over 6 s without a new subject, action o
 
 ## C. Cost for thakurda
 
-All figures are stills plus film_clips at the rates in `production/audiovisual/rates.json`, priced with the functions `_scene_usd` uses (`derive_compute`, `gpu_seconds`, `usd_estimate`). Stills are batched into chunks of at most 3,600 s; film_clips into sessions of at most 70 minutes.
+All figures are stills plus film_clips at the rates in `production/audiovisual/rates.json`, priced with the forecast functions the `job` build uses (`derive_compute`, `budget.forecast`, `gpu_seconds`, `usd_estimate`). orchestrate builds one job per scene and kind (`<slug>-<kind>-<scene>`), so each scene's stills job (cut into chunks of at most 3,600 s only where one scene needs it) and its film_clips job (sessions of at most 70 minutes, a depth-only job for a scene of glides) is priced with its own set-up: decode, export, the stills gate and the depth model, about 0.7 CU on an L4 per job. Nothing is batched across scenes.
 
 | Plan (345 shots, 9 Wan shots / 18 clips) | Modal US$ | Colab CU |
 |---|---|---|
-| Spec as written: 3 candidates per shot, Wan 1280×704 | 37.60 | 37.2 |
-| 3 candidates, Wan 896×512 | 30.71 | 28.8 |
-| 1 candidate per glide shot, Wan 896×512 | 16.51 | 16.6 |
-| `eav film-estimate` as built (1 candidate per shot, Wan 896×512; 4 stills jobs, 4 film_clips sessions) | 17.61 | 16.8 |
+| Spec as written: 3 candidates per shot, Wan 1280×704 | 79.56 | 67.4 |
+| 3 candidates, Wan 896×512 | 74.33 | 61.0 |
+| `eav film-estimate` as built (1 candidate per shot, Wan 896×512; 28 stills jobs, 28 film_clips jobs, one per scene) | 66.91 | 53.6 |
 
-- The tool's figure is the one the owner sees: US$17.61 / 16.8 CU (30 Nov 2026, read-only). Split as the owner ruled ("Keep the caps; rest on Colab"): US$4.55 on Modal within the US$5.34 left, the rest 12.9 CU on Colab. The earlier calculation (US$16.51) packed the sessions differently.
+- The tool's figure is the one the owner sees: US$66.91 / 53.6 CU (30 Nov 2026, read-only, corrected). Split as the owner ruled ("Keep the caps; rest on Colab"): US$4.97 on Modal (4 jobs) within the US$5.34 left, the rest 49.5 CU on Colab (52 jobs). The title's CU check counts the whole film's 53.6 CU, Modal jobs included: it fits the title's 60 CU. The month's 100 CU had 67.1 CU used in November 2026, so the Colab part waits for a month with room or the owner decides.
+- Correction (30 Nov 2026): the first figure, US$17.61 / 16.8 CU, priced 4 stills jobs and 4 film_clips sessions batched across scenes. orchestrate never builds those: it builds one job per scene and kind, each paying its own set-up, so that figure understated the cost about 3×. An owner decision recorded on the old figure does not bind the new one (its `estimate_sha256` differs).
 
-- Pricing each scene alone, as `plan-shots` prints it today, is about twice as high, because every job pays the 900 s set-up.
+- Pricing each scene alone is now the estimate itself: `plan-shots` prints the same per-scene figure, and every job pays the 900 s decode set-up plus export (and the stills gate or depth model).
 - Music is excluded. 28 ACE-Step scene jobs of 3 cues would be US$35.35 (26.0 CU). The owner's score route ("ACE-Step where the title stays within its cap, otherwise VCSL") makes it VCSL at US$0.
 - **Thakurda has US$5.34 left** of its US$6 Modal cap (US$0.66 spent).
 - No compliant film fits. R2's floor alone (1,556 s / 6 = 260 shots) is US$6.18 of stills at one candidate.
@@ -126,6 +126,9 @@ All figures are stills plus film_clips at the rates in `production/audiovisual/r
    - US$16.51–37.60 of GPU work against US$5.34 of Modal cap left.
    - Choose: the remainder on Colab under "B" (16.6–37.2 CU of the title's 60 CU), or more Modal.
    - Optionally approve 1 candidate per glide shot (section 2 says three), which halves the figure.
+   - Corrected 30 Nov 2026 (one job per scene, section C): the figures as asked were batched across scenes. The
+     real range is US$66.91–79.56 / 53.6–67.4 CU; at 1 candidate per shot, US$66.91 / 53.6 CU, within the title's
+     60 CU. The owner sees the corrected figure before any spend.
 
 ## Owner decisions (30 Nov 2026, answered in the audiovisual session)
 

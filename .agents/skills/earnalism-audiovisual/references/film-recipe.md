@@ -150,7 +150,10 @@ never use it on a cinematic film.)
 [earnalism-voice.md](earnalism-voice.md)): the scene wavs are cut from the approved take set, and `status`, the cinematic
 flow and `orchestrate` offer `scene-voice` as the voice step (orchestrate runs it once per film; no owner flag). Re-run
 it after any redo or retire. **Before any GPU job**, `eav film-estimate --root R --film N --rates rates.json
-[--candidates 1|3]` prices the R1-minimum plan (shots, Wan shots, clips, US$ and CU) against the title's remaining Modal
+[--candidates 1|3]` prices the R1-minimum plan (shots, Wan shots, clips, US$ and CU) as the jobs orchestrate builds: one
+per scene and kind (`<slug>-<kind>-<scene>`), each with its own set-up (stills chunks and film_clips sessions only where
+one scene needs them; nothing batched across scenes), with the forecast functions `job` reserves by. It is set against
+the title's remaining Modal
 cap (Modal within what is left, the rest in Colab CU: the month's 100 CU by the Colab part, the title's CU cap by the
 whole film's CU, Modal jobs included as the ledger charges them); read-only. The hold applies to **every title** and
 fails closed (controller ruling: the owner's rule is an exact figure before spend). Until every scene of the film has
@@ -159,7 +162,8 @@ timing and the film can be priced, orchestrate builds no stills, film_clips or m
 Eleven title's stills wait for its last scene's timing. Once priced, the film's figure less its own stills, film_clips
 and music spend so far is compared with the title's Modal cap left; past it, orchestrate lists the film in its owner
 section (`cap`, exit 3) and builds none of those jobs until `film-estimate ... --record --by <owner> --quote "<words>"`
-records `film_estimate/owner_decided` for a figure at least this one (orchestrate refuses `--by`). The hold prices the
+records `film_estimate/owner_decided` for exactly this figure (its `estimate_sha256`; a changed figure is a new
+decision; orchestrate refuses `--by`). The hold prices the
 candidate count and Wan limit of the config the build uses (orchestrate's `--config` included). `stills_candidates` in `orchestrate.json`
 (1 to 3) defaults to **1 for a Parler title** (owner, 30 Nov 2026: a shot whose candidate fails a gate or pick is
 redrawn on its own as an `-rN` fix job) and 3 otherwise.
