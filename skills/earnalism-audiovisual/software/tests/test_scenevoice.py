@@ -76,3 +76,63 @@ def test_slice_is_deterministic():
     assert not np.array_equal(a[:lead], c[:lead])
     assert not np.array_equal(a[-int(2.0 * RATE):], c[-int(2.0 * RATE):])
 
+
+
+# Task 2: in-unit boundary guard and in-unit timing rows
+
+def _words36():
+    """36 two-letter words: at 0.05 s per spoken character, 3.6 s of speech."""
+    return " ".join(["ab"] * 36)
+
+
+def test_split_unit_at_nearest_pause():
+    text = _words36()
+    pos = len(" ".join(["ab"] * 23))   # after word 23: 46 of 72 spoken chars, 2.3 s of speech
+    pauses = [(1.2, 1.4), (2.6, 2.8)]   # the speech-time estimate 2.3 s lies at 2.5 s on the timeline
+    got = scenevoice.split_unit_at(text, pos, pauses, (0.0, 4.0))
+    assert got == pytest.approx(2.7)
+
+
+def test_split_unit_at_refuses_without_pause():
+    text = _words36()
+    pos = len(" ".join(["ab"] * 23))
+    with pytest.raises(ValueError, match="no measured pause"):
+        scenevoice.split_unit_at(text, pos, [(1.2, 1.4)], (0.0, 3.8))
+    with pytest.raises(ValueError, match="no measured pause"):   # a pause shorter than 0.15 s never counts
+        scenevoice.split_unit_at(text, pos, [(1.2, 1.4), (2.5, 2.6)], (0.0, 3.9))
+
+
+def test_unit_rows_merge_unmatched_commas():
+    # 15 spoken chars at 0.1 s each; a 0.3 s pause after comma 2 only (Parler does not pause at most commas)
+    text = "aa bb, cc dd, ee ff"
+    rows, breaths = scenevoice.unit_rows(text, 0.0, 1.8, [(1.0, 1.3)])
+    assert len(rows) == 2
+    assert rows[0]["text"] == "aa bb, cc dd," and "," in rows[0]["text"][:-1]
+    assert rows[1]["text"] == "ee ff"
+    assert (rows[0]["start"], rows[0]["end"], rows[1]["start"], rows[1]["end"]) == (0.0, 1.0, 1.3, 1.8)
+    assert all(r["split"] == "pause" for r in rows)
+    assert breaths == []
+
+
+def test_unit_rows_breath_split_by_position():
+    text = "ek dui tin char panch chhoy saat aat noy dosh"
+    dur = 3.0
+    mid = 0.6 * dur
+    pause = (mid - 0.1, mid + 0.1)
+    rows, breaths = scenevoice.unit_rows(text, 10.0, 10.0 + dur, [(10.0 + pause[0], 10.0 + pause[1])])
+    assert len(rows) == 2
+    assert scenevoice.shotplan._words("".join(r["text"] for r in rows)) == scenevoice.shotplan._words(text)
+    assert rows[1]["split"] == "position"
+    assert rows[0]["end"] == pytest.approx(10.0 + pause[0]) and rows[1]["start"] == pytest.approx(10.0 + pause[1])
+    k = round(mid * len(text) / dur)
+    spaces = [i for i, c in enumerate(text) if c == " "]
+    assert len(rows[0]["text"]) == min(spaces, key=lambda i: abs(i - k))
+    assert breaths == [(10.0 + pause[0], 10.0 + pause[1])]
+
+
+def test_unit_rows_ignore_short_pause():
+    text = "ek dui tin char panch chhoy saat aat noy dosh"
+    rows, breaths = scenevoice.unit_rows(text, 0.0, 3.0, [(1.74, 1.86)])
+    assert len(rows) == 1 and rows[0]["text"] == text and rows[0]["split"] == "pause"
+    assert (rows[0]["start"], rows[0]["end"]) == (0.0, 3.0)
+    assert breaths == []

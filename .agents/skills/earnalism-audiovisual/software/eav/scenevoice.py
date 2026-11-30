@@ -5,10 +5,15 @@ levelling, tidy and the pauses between units are identical to Listen. Each scene
 start to its last unit's end, every sample inside kept unchanged, with passages.LEAD_IN_S of room tone before and
 passages.TAIL_S after (narration_join.room_tone, seeded per scene with expressive.gap_seed). The text is never
 re-cut or re-spoken. Pure functions, no I/O.
+
+Inside a unit (unit_rows) a clause boundary is a timing boundary only when retime.match_pauses matches it to a
+measured pause; an unmatched boundary merges its clauses. Every other measured pause of at least
+shotplan.BREATH_MIN_S is a breath: its audio edges are measured and its text split is the word boundary nearest its
+position by the local characters per second ("split": "position", for plan review of the vo column).
 """
 import numpy as np
 
-from . import expressive, narration_join, passages, shotplan
+from . import expressive, narration_join, passages, retime, shotplan
 
 LEAD = passages.LEAD_IN_S
 TAIL = passages.TAIL_S
@@ -49,3 +54,81 @@ def slice_scene(track: np.ndarray, rate: int, timing: list, keys: list, room: di
     offs = [{"unit_key": k, "start": round(float(at[k]["start"]) - t0 + lead_s, 6),
              "end": round(float(at[k]["end"]) - t0 + lead_s, 6)} for k in keys]
     return out, offs
+
+
+def _long(pauses: list, bounds: tuple) -> list:
+    """The measured pauses of at least BREATH_MIN_S that lie inside bounds, in order."""
+    t0, t1 = bounds
+    return sorted((float(a), float(b)) for a, b in pauses
+                  if b - a >= shotplan.BREATH_MIN_S - 1e-9 and a >= t0 - 1e-9 and b <= t1 + 1e-9)
+
+
+def split_unit_at(text: str, char_pos: int, pauses: list, bounds: tuple) -> float:
+    """The time (seconds, on the pauses' timeline) of a boundary at character char_pos inside a unit whose speech
+    runs bounds = (start, end): the midpoint of the measured pause of at least BREATH_MIN_S that
+    retime.match_pauses places at that position (by position, within its local tol_s). The boundary is matched as a
+    clause mark; a mark already ending text[:char_pos] is that mark. Raises ValueError when no such pause exists:
+    the text is never re-cut or re-spoken."""
+    head, tail = text[:char_pos].rstrip(), text[char_pos:].lstrip()
+    head = head if head.rstrip(shotplan._CLOSERS).endswith(tuple(retime._MARK)) else head + ","
+    marked = head + " " + tail
+    cl = retime.clauses(marked)
+    want, k, acc = shotplan._words(head), None, ""
+    for i, (c, _) in enumerate(cl[:-1]):
+        acc += c
+        if shotplan._words(acc) == want:
+            k = i
+            break
+    inner = _long(pauses, bounds)
+    row = None if k is None else retime.match_pauses(marked, inner, bounds)[k]
+    if row is None or row["pause"] is None:
+        raise ValueError(f"boundary inside unit at character {char_pos} has no measured pause of at least "
+                         f"{shotplan.BREATH_MIN_S} s within tolerance of its text position")
+    a, b = inner[row["pause"]]
+    return round((a + b) / 2, 6)
+
+
+def _split_by_position(row: dict, pause: tuple):
+    """Cut `row` at a breath: (left, right) rows, the text split at the space nearest the breath's position by the
+    row's characters per second; None when the row's text has no word boundary to split at."""
+    txt = row["text"]
+    dur = row["end"] - row["start"]
+    mid = (pause[0] + pause[1]) / 2
+    at = (mid - row["start"]) * len(txt) / dur if dur > 0 else 0
+    spaces = [i for i, c in enumerate(txt) if c == " " and txt[:i].strip() and txt[i:].strip()]
+    if not spaces:
+        return None
+    i = min(spaces, key=lambda j: (abs(j - at), j))
+    left = dict(row, end=round(pause[0], 6), text=txt[:i].strip())
+    right = {"start": round(pause[1], 6), "end": row["end"], "text": txt[i:].strip(), "split": "position"}
+    return left, right
+
+
+def unit_rows(text: str, start: float, end: float, pauses: list) -> tuple:
+    """(rows, breaths) for one unit spoken start..end: rows [{start, end, text, split}] in order, spelling `text`.
+    Pauses are measured pauses on the same timeline; only those of at least BREATH_MIN_S inside the unit count.
+    A clause mark that match_pauses matches to a pause ends a row at that pause ("split": "pause"); an unmatched
+    mark merges its clauses. Every remaining pause cuts a row at the word boundary nearest its position ("split":
+    "position" on the row after it); `breaths` lists those pauses."""
+    inner = _long(pauses, (start, end))
+    cl = retime.clauses(text)
+    match = retime.match_pauses(text, inner, (start, end)) if inner else []
+    rows, used, cur, t = [], set(), [], float(start)
+    for i, (c, _) in enumerate(cl):
+        cur.append(c)
+        j = match[i]["pause"] if i < len(match) else None
+        if j is not None:
+            rows.append({"start": round(t, 6), "end": round(inner[j][0], 6), "text": " ".join(cur), "split": "pause"})
+            used.add(j)
+            cur, t = [], inner[j][1]
+    rows.append({"start": round(t, 6), "end": round(float(end), 6), "text": " ".join(cur), "split": "pause"})
+    breaths = []
+    for j, p in enumerate(inner):
+        if j in used:
+            continue
+        n = next((i for i, r in enumerate(rows) if r["start"] < p[0] and p[1] < r["end"]), None)
+        cut = None if n is None else _split_by_position(rows[n], p)
+        if cut:
+            rows[n:n + 1] = list(cut)
+            breaths.append(p)
+    return rows, breaths
