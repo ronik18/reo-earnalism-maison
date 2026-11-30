@@ -85,3 +85,8 @@ Owner confirmed on 29 Nov in the integration session: "Yes, merge it after #85".
   slower pace (more stills per scene, still one Wan clip).
 - Until that tool lands, the integration line holds Phase 1 for the other titles (thakurda pilot specs stay as they are).
 - Owner, 30 Nov: shots may run under 4 s where R1 needs a new picture; 1 candidate per shot; keep the Modal caps and finish the rest on Colab (live titles first, no new money).
+- **Superseded (owner, 30 Nov 2026, recorded on the integration line, f8c15944 / d959f6d1):** the playback voice is
+  ElevenLabs (Subhajit for Bengali, Sakshi a little faster for English; Subhajit plus auditioned character voices;
+  within the monthly allowance only). Films use Eleven passage scene voices (`import-take`) again; `eav scene-voice`
+  (Parler) stays only as a fallback. The film-estimate hold, 1 candidate per shot, shorter shots and the R1 minimum
+  apply to every film.
