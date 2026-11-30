@@ -209,7 +209,8 @@ def title(tmp_path):
     return Title(tmp_path)
 
 
-REAL_ESTIMATE = {"test_film_hold_fails_closed", "test_film_fitting_at_start_is_not_held_after_its_own_spend"}
+REAL_ESTIMATE = {"test_film_hold_fails_closed", "test_film_fitting_at_start_is_not_held_after_its_own_spend",
+                 "test_incomplete_film_is_an_operator_wait_not_a_cap", "test_estimate_uses_orchestrate_config_candidates"}
 
 
 @pytest.fixture(autouse=True)
@@ -1193,7 +1194,7 @@ def test_orchestrate_holds_over_cap_film(title):
 
 
 def _held(steps):
-    return [s for s in steps if s.state == "cap" and s.scene is None]
+    return [s for s in steps if s.state in ("cap", "estimate_hold") and s.scene is None]
 
 
 def test_film_hold_fails_closed(title):
@@ -1280,3 +1281,35 @@ def test_film_fitting_at_start_is_not_held_after_its_own_spend(title):
         with mock.patch.object(cli, "_modal_left", return_value=(6.0, 4.5, 1.5)):
             [hold] = _held(orchestrate.scan(title.root, cfg, now=NOW))
             assert hold.waiting_on == "owner" and "US$3.00 still to spend" in hold.text
+
+
+
+def _summary(res):
+    text = Path(res["summary"]).read_text(encoding="utf-8")
+    owner = text.split("## Waiting on the owner")[1].split("## ")[0]
+    operator = text.split("## Waiting on the operator")[1].split("## ")[0]
+    return owner, operator
+
+
+def test_incomplete_film_is_an_operator_wait_not_a_cap(title):
+    """Final review I1: a film not yet fully timed (or one the estimate cannot price) is the operator's wait: state
+    estimate_hold, listed only under the operator, and orchestrate does not report a cap (no exit 3). Only a priced
+    figure past the cap without the owner's decision is the owner's cap (exit 3)."""
+    _stills_ready(title)
+    cfg = title.config()
+    res = orchestrate.run(title.root, cfg, 2, runner=FakeRunner(), now=lambda: NOW)
+    assert res["cap"] is False
+    owner, operator = _summary(res)
+    assert "no timing" in operator and "no timing" not in owner and "estimate_hold" in operator
+    [hold] = _held(orchestrate.scan(title.root, cfg, now=NOW))
+    assert (hold.state, hold.waiting_on) == ("estimate_hold", "operator") and "film-estimate" in hold.text
+    code, out = run("orchestrate", "--root", title.root)
+    assert code == 0, out
+    est = {"usd": 9.0, "cu": 8.4, "candidates": 3, "film": 1}
+    with mock.patch.object(cli, "_film_estimate", return_value=est), \
+            mock.patch.object(cli, "_modal_left", return_value=(6.0, 0.66, 5.34)), \
+            mock.patch.object(cli, "_film_estimate_text", return_value="(the figure)"):
+        res = orchestrate.run(title.root, cfg, 2, runner=FakeRunner(), now=lambda: NOW)
+    assert res["cap"] is True
+    owner, operator = _summary(res)
+    assert "US$9.00" in owner and "US$9.00" not in operator

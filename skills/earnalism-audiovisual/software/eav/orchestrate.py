@@ -65,7 +65,7 @@ BUILD = {"stills_build": "stills", "clips_build": "film_clips", "music_build": "
 RUN = {"stills_run": "stills", "clips_run": "film_clips", "music_run": "music"}
 WAITS = {"voice": OPERATOR, "timing": "", "paper_edit": OPERATOR, "plan_review": REVIEWER, "stills_pick": OWNER,
          "cue": "", "scene_film": "", "qc": "", "qc_fix": OPERATOR, "owner_review": OWNER,
-         "owner_changes": OPERATOR, "accepted": ""}
+         "owner_changes": OPERATOR, "accepted": "", "estimate_hold": OPERATOR}
 
 
 class Busy(Exception):
@@ -546,7 +546,8 @@ def _film_estimate_hold(rec, root, config, i, steps, ledger, rates) -> list:
     stills, film_clips or music job until the owner records a decision on that figure (film-estimate --record --by,
     which orchestrate never passes): its BUILD steps become one owner `cap` step with the exact figure. The gate fails
     closed (fix round 3): while a scene has no timing the estimate is incomplete, and any error estimating or reading
-    the decision holds the same jobs in one operator `cap` step that names the cause."""
+    the decision holds the same jobs in one operator `estimate_hold` step that names the cause and the next command
+    (an operator wait: never under the owner, never a cap, so no exit 3; final review I1)."""
     builds = [s for s in steps if s.state in BUILD and s.argv]
     if not builds:
         return steps
@@ -554,7 +555,8 @@ def _film_estimate_hold(rec, root, config, i, steps, ledger, rates) -> list:
     stay = [s for s in steps if s not in builds]
 
     def hold(who, why):
-        return stay + [Step(None, "cap", who, f"{t}: no stills, film_clips or music job is built: {why}", None, None)]
+        return stay + [Step(None, "estimate_hold", who, f"{t}: no stills, film_clips or music job is built yet: {why}",
+                            None, None)]
     try:
         if not rates:
             raise ValueError("orchestrate.json names no readable rates.json")
@@ -562,8 +564,13 @@ def _film_estimate_hold(rec, root, config, i, steps, ledger, rates) -> list:
             raise ValueError("the title's ledger cannot be read")
         est = cli._film_estimate(rec, i, rates)
         if est is None:
-            return hold(OPERATOR, "the film estimate is incomplete: a scene of the film has no timing yet; every "
-                                  "scene is timed first (scene-voice or scene-timing), then the film is priced")
+            film_dir = Path(root) / "film" / t
+            untimed = [sc["scene_id"] for sc in cli._plan(rec)["plan"]["films"][i - 1]["scenes"]
+                       if not cli._timing_path(film_dir, sc["scene_id"]).is_file()]
+            first = cli.scene_state(rec, root, i, untimed[0])[1] if untimed else ""
+            return hold(OPERATOR, f"the film estimate is incomplete: scene(s) {', '.join(untimed)} have no timing "
+                                  f"yet; every scene is timed first, then the film is priced. Next: {first}; then "
+                                  f"{cli.PROG} film-estimate --root {root} --film {i} --rates <rates.json>")
         cap, spent, left = cli._modal_left(rec, rates, ledger)
         own = cli._film_modal_usd(rec, ledger, t)   # net of the film's own spend (fix round 3, I2)
         if est["usd"] - own <= left + 1e-9 or cli.film_estimate_decided(rec, i, est):
