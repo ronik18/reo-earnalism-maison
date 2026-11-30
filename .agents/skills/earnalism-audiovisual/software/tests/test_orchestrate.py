@@ -220,8 +220,10 @@ def _priced_film(request):
     if request.node.name in REAL_ESTIMATE:
         yield
         return
-    with mock.patch.object(cli, "_film_estimate",
-                           side_effect=lambda rec, i, rates, *a, **k: {"usd": 0.0, "cu": 0.0, "candidates": 3, "film": i}):
+    with mock.patch.object(cli, "_film_estimate",   # an estimate of the real shape at US$0.00
+                           side_effect=lambda rec, i, rates, *a, **k: {
+                               **cli.filmestimate.estimate({}, rates, 3), "film": i, "scenes": 0, "infeasible": [],
+                               "wan_limit": 1}):
         yield
 
 
@@ -1344,3 +1346,29 @@ def test_estimate_uses_orchestrate_config_candidates(title):
     assert seen and set(seen) == {3}, seen
     step = next(s for s in steps if s.scene == sid)
     assert step.argv[-2:] == ["--candidates", "3"]
+
+
+def test_hold_reads_the_real_per_title_modal_cap_overrides(tmp_path):
+    """PR #91 review M4: the hold against a real modal_title_cap_usd_overrides (rates.json, not mocked; only the film's
+    figure is the autouse US$0.00, every scene timed). With US$6.50 of other Modal spend each: atithi (cap US$7, its
+    override) is not held; thakurda (cap US$6, the default) is held for the owner."""
+    rates = {**RATES, "modal_title_cap_usd": 6.0, "modal_title_cap_usd_overrides": {"atithi": 7.0}}
+    titles = {slug: Title(tmp_path, slug=slug, rates=rates) for slug in ("atithi", "thakurda")}
+    for slug, t in titles.items():
+        _stills_ready(t)
+        for other in t.sids[1:]:
+            t.timing(other)
+        job = t.job("narration", t.sids[0], job_id=f"{slug}-narration")   # spend outside the film's GPU jobs
+        budget.Ledger(t.ledger).record_modal_spend(MONTH, job, 6.5, 100.0, "ok", "2026-11-28T00:00:00+00:00")
+    left = {}
+    for slug, t in titles.items():
+        cfg = t.config()
+        cap, spent, left[slug] = cli._modal_left(t.rec(), orchestrate._rates(cfg), orchestrate._ledger(t.rec()))
+        assert (slug, cap, spent) == (slug, 7.0 if slug == "atithi" else 6.0, 6.5)
+        steps = orchestrate.scan(t.root, cfg, now=NOW)
+        held = _held(steps)
+        if slug == "atithi":
+            assert not held and [s for s in steps if s.argv and s.argv[0] == "job"]
+        else:
+            assert len(held) == 1 and held[0].state == "cap" and held[0].waiting_on == "owner", held[0].text
+            assert "US$6.00" in held[0].text, held[0].text
