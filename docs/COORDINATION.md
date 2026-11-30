@@ -84,3 +84,4 @@ Owner confirmed on 29 Nov in the integration session: "Yes, merge it after #85".
   the approved take set, and lets scene-timing and plan-shots place cuts on measured breaths so R1 holds at Parler's
   slower pace (more stills per scene, still one Wan clip).
 - Until that tool lands, the integration line holds Phase 1 for the other titles (thakurda pilot specs stay as they are).
+- Owner, 30 Nov: shots may run under 4 s where R1 needs a new picture; 1 candidate per shot; keep the Modal caps and finish the rest on Colab (live titles first, no new money).

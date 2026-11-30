@@ -122,3 +122,13 @@ All figures are stills plus film_clips at the rates in `production/audiovisual/r
    - US$16.51–37.60 of GPU work against US$5.34 of Modal cap left.
    - Choose: the remainder on Colab under "B" (16.6–37.2 CU of the title's 60 CU), or more Modal.
    - Optionally approve 1 candidate per glide shot (section 2 says three), which halves the figure.
+
+## Owner decisions (30 Nov 2026, answered in the audiovisual session)
+
+1. **Shot floor:** "Yes, allow shorter shots". The 27 Nov "4–8 s per shot" is replaced for these films. R1 (new visual
+   information at least every 6 s), R2, R3 and R12 (at most one Wan shot per scene) are unchanged.
+2. **Candidates:** "1 candidate per shot". Stills jobs for these films draw 1 candidate per shot instead of 3. A shot
+   whose candidate fails a gate or the owner's pick is redrawn on its own (a recorded `-rN` fix job).
+3. **Budget:** "Keep the caps; rest on Colab". Each title uses its Modal cap (US$6; US$7 for atithi, samapti and
+   megh-o-roudra) and finishes on the monthly Colab units through the batched Codex prompt, live titles first. No
+   new money. `eav film-estimate` shows each title's exact figure before any job runs.
