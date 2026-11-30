@@ -87,6 +87,8 @@ Owner confirmed on 29 Nov in the integration session: "Yes, merge it after #85".
 - Owner, 30 Nov: shots may run under 4 s where R1 needs a new picture; 1 candidate per shot; keep the Modal caps and finish the rest on Colab (live titles first, no new money).
 - **Superseded (owner, 30 Nov 2026, recorded on the integration line, f8c15944 / d959f6d1):** the playback voice is
   ElevenLabs (Subhajit for Bengali, Sakshi a little faster for English; Subhajit plus auditioned character voices;
-  within the monthly allowance only). Films use Eleven passage scene voices (`import-take`) again; `eav scene-voice`
-  (Parler) stays only as a fallback. The film-estimate hold, 1 candidate per shot, shorter shots and the R1 minimum
+  within the monthly allowance only). Agreed with the integration line (30 Nov): ONE ElevenLabs narration per
+  title serves Listen and the film; `eav scene-voice` cuts the film scene voices from it (made engine-neutral in the
+  narration plan's Tasks 2-4), so films need no second generation. The Eleven v4 passage route (`import-take`)
+  stays for titles that use it. The film-estimate hold, 1 candidate per shot, shorter shots and the R1 minimum
   apply to every film.
