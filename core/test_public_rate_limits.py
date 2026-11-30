@@ -8,7 +8,7 @@ from django.contrib.auth.models import AnonymousUser
 from django.http import JsonResponse
 from django.test import TestCase,RequestFactory,override_settings
 from accounts.models import RateLimitBucket
-from core.rate_limits import MemberRateLimitMiddleware,_operations,_policy
+from core.rate_limits import MemberRateLimitMiddleware,_operations,_policy,_policy_path
 
 
 @override_settings(LOCAL=True,PUBLIC_BASE_URL='https://maison.example',ALLOWED_HOSTS=['maison.example','testserver'],MAISON_PUBLICATION_TERRITORIES=['IN'])
@@ -68,6 +68,21 @@ class PublicRateLimitTests(TestCase):
         self.assertLimited(denied,120)
         self.assertTrue(denied['Content-Type'].startswith('text/html'))
         self.assertNotEqual(self.get(api,ip='192.0.2.11').status_code,429)
+
+    def test_play_preview_shares_the_audio_preview_bucket(self):
+        factory=RequestFactory();edition=str(uuid.uuid4())
+        def resolve(path):
+            request=factory.get(path);request.user=AnonymousUser()
+            return _policy(request),_policy_path(request)
+        play,play_path=resolve('/en/play/'+edition+'/preview/')
+        listen,listen_path=resolve('/en/listen/'+edition+'/preview/')
+        self.assertEqual(play_path,'/api/v1/content/audio-previews/page')
+        self.assertEqual(play_path,listen_path)
+        self.assertEqual(play[0],'public_read');self.assertEqual(play,listen)
+        self.assertEqual(resolve('/en/play/'+edition+'/')[0],(None,None))
+        # Same budget in practice: play and listen previews draw from one counter.
+        self.exhaust(['/en/play/'+edition+'/preview/','/en/listen/'+edition+'/preview/'],120)
+        self.assertLimited(self.get('/en/play/'+edition+'/preview/'),120)
 
     def test_search_limited_per_ip_and_member(self):
         paths=['/api/v1/search?q=a','/api/v1/catalog?q=b','/en/search/?q=c','/en/explore/']
