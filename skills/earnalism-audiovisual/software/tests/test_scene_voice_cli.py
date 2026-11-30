@@ -483,6 +483,18 @@ class SceneVoiceTests(unittest.TestCase):
         self.assertIsNone(cli._parler_voice(Record.load(self.root), self.root, "film-01"))
         self.assertIn("Eleven v4", self.state()[1])
 
+    def test_built_scene_voice_is_not_current_once_the_approval_stops_matching(self):
+        """PR #91 review M1: the scene voice counts as current only while the owner's approval names its takes."""
+        self.ready()
+        self.assertEqual(self.state()[0], "paper_edit")
+        path = self.root / "maison" / "narration-only-approval.json"
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        doc["jobs"][0]["takes_set_sha256"] = "f" * 64   # the approval now names other takes
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        state, text = self.state()
+        self.assertEqual(state, "voice")
+        self.assertIn("approval names other takes", text)
+
     def test_without_approval_eleven_text_stays(self):
         self.imported()
         (self.root / "film" / "film-01" / "voice").mkdir(parents=True)   # the title chose the cinematic flow

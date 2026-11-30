@@ -2030,7 +2030,7 @@ def scene_state(rec, root, i, sid) -> tuple:
             man = _json(man_path)
         except (OSError, ValueError):
             man = {}
-        current = pv is not None and man.get("job_id") == pv["job_id"] and \
+        current = pv is not None and pv["ok"] and man.get("job_id") == pv["job_id"] and \
             man.get("takes_set_sha256") == pv["current"] and man.get("wav_sha256") == sha256_file(voice)
         if not current:
             return "voice", (f"Rebuild scene {sid}'s voice: its scene-voice manifest names other takes or another wav "
