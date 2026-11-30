@@ -450,3 +450,12 @@ ElevenLabs takes have no Parler score, so the gate is defined here. A title pass
 - **Take length:** 45 s is the hard maximum. A shorter take is allowed when no sentence end keeps both parts within 20–45 s. The floor is 8 s: a shorter remainder joins its neighbour, which may then run up to 50 s.
 - **Spoken frames:** no invented defaults. `--closing` is always required, and `--author` is required when the source lacks it. The wording comes from the title's approved Parler bundle, or the owner approves it at that title's approval.
 - **`[softly]` opening a take:** allowed for `role: character` takes, which are separate generations with no carry-over. The no-`[softly]`-opening rule still applies to narrator takes.
+
+## Rulings from the audiovisual lane's Task 2 (30 Nov 2026, root)
+
+- **Voicecheck:** `takes[].voicecheck.pass` may be `null` when the Whisper words check did not run. A take passes when no check failed. `voicecheck.ran` lists the checks that ran.
+- **Frames:** the spoken title, author and closing go in the same v2 manifest, in a top-level `frames` array (`kind`, `take_id`, `voice: "narrator"`, script and audio with their sha256, credits, generation, voicecheck), not as units.
+  - They count in `takes_set_sha256`.
+  - The audiobook bundle uses them; scene-voice ignores them.
+- **Gating:** gating applies to v1 ElevenLabs jobs as well, for example বিচারক `0bca7520`.
+- **Ledger flag:** the CLI flag for the ElevenLabs credit ledger is `--eleven-ledger`.
