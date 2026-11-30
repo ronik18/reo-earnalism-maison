@@ -9900,9 +9900,9 @@ def _parser():
     s.add_argument("--max-s", type=float, default=eleven.MAX_S, help="narrator take length, seconds")
     s.add_argument("--cps", type=float, default=eleven.CPS, help="characters per second (English 10.4)")
     s.add_argument("--assign-voices", action="store_true", help="write specs/cast-voices.json once (design 5.2)")
-    s.add_argument("--title", help="the spoken title (default: orchestrate.json, else the source title)")
-    s.add_argument("--author", help="the spoken author (default: orchestrate.json)")
-    s.add_argument("--closing", help="the spoken closing word (default: সমাপ্ত। / The End.)")
+    s.add_argument("--title", help="the spoken title, exactly (default: the source's title)")
+    s.add_argument("--author", help="the spoken author, exactly (required when the source names none)")
+    s.add_argument("--closing", help="the spoken closing words, exactly (required; never defaulted)")
     e = sub.add_parser("eleven", help="the ElevenLabs credit ledger: reserve before, settle after, status")
     esub = e.add_subparsers(dest="eleven_command", required=True)
     r = esub.add_parser("reserve", help="reserve one ledger row per tagged script not yet generated")
@@ -9912,15 +9912,26 @@ def _parser():
     r.add_argument("--remaining", type=int, required=True, help="account remaining credits (account_get_usage)")
     r.add_argument("--redo", action="append", metavar="TAKE_ID=reason", help="voicecheck codes or owner:<note>")
     r.add_argument("--explain", help="why a batch settled more than 2%% off its billed characters")
-    r = esub.add_parser("settle", help="mark a reserved take generated with the credits billed")
-    r.add_argument("--ledger", required=True)
-    r.add_argument("--take", required=True)
+    r.add_argument("--reset-confirmed", action="store_true",
+                   help="--remaining is above what the last settle left because the monthly credits reset")
+    for name, what in (("issue", "mark a reservation issued, immediately before its ElevenLabs call"),
+                       ("release", "release an open reservation, with --reason"),
+                       ("settle", "mark an open take generated with the credits billed")):
+        r = esub.add_parser(name, help=what)
+        r.add_argument("--ledger", required=True)
+        r.add_argument("--take", required=True)
+        r.add_argument("--script", help="the tagged script file sent (hashed as sent: outer whitespace stripped)")
+        r.add_argument("--script-sha256", help="or that hash, as reserve printed it")
+        r.add_argument("--key", help="the ledger key, to match it too")
+        r.add_argument("--job-draft", help="when the take is reserved for more than one job draft")
+    r = esub.choices["release"]
+    r.add_argument("--reason", help="why (for an issued take: what ElevenLabs history shows)")
+    r = esub.choices["settle"]
     r.add_argument("--generation-id", required=True)
     r.add_argument("--flow-id", required=True)
     r.add_argument("--session-id", required=True)
     r.add_argument("--credits", type=float, required=True)
     r.add_argument("--usage-after", type=float, required=True)
-    r.add_argument("--job-draft", help="when the take id is reserved for more than one job draft")
     esub.add_parser("status", help="open reservations, settled credits, blocked batches").add_argument(
         "--ledger", required=True)
     s = add("audition")

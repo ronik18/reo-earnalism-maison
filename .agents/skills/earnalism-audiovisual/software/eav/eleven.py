@@ -7,22 +7,29 @@ that is never spent (§6). Only the integration (root) session calls ElevenLabs;
 no network call at all.
 
 split-takes (§7): a scene is cut into takes, each a contiguous run of one voice and one speaker. A narrator run is
-cut at sentence or paragraph ends into takes of min_s..max_s (20-45 s) at `cps` (10.6 measured characters per second
-for Subhajit) by `passages.split_passages`; a dialogue run is one take, however short. A take never crosses a speaker
-change or a scene. Each take's text is the scene text exactly, so the takes joined with their `join_before`
-whitespace give the scene text back. Voices come from specs/cast-voices.json, written once per title by
-`--assign-voices` (§5.2: per gender, the speaker with the most dialogue characters takes voice 1, the next voice 2,
-the rest alternate in order of first appearance; a speaker next to a different same-gender speaker in a scene takes
-the other voice), and their ids from references/voices-elevenlabs.json.
+cut at sentence or paragraph ends by `cut_narration` (passages.split_passages, rebalanced over the same ends): takes
+of min_s..max_s (20-45 s) at `cps` (10.6 measured characters per second for Subhajit), max_s hard, a shorter take
+only where no cut keeps every part in range, never a piece under 8 s split off (joined up to 50 s). A dialogue run
+is one take, however short. A take never crosses a speaker change or a scene. Each take's text is the scene text
+exactly, so the takes joined with their `join_before` whitespace give the scene text back. Voices come from
+specs/cast-voices.json, written once per title by `--assign-voices` (§5.2: per gender, the speaker with the most
+dialogue characters takes voice 1, the next voice 2, the rest alternate in order of first appearance; a speaker
+whose previous line in a scene is by a different same-gender speaker takes the other voice), and their ids from
+references/voices-elevenlabs.json. The spoken title, author and closing are never invented or altered: the
+source's title and author, else --title/--author, and --closing always.
 
 The ledger (§6, `production/audiovisual/elevenlabs-ledger.json`, schema eav.eleven-ledger/1) holds one row per
-generation, keyed by sha256 of (model, voice id, settings, exact tagged script). `reserve` adds a row per tagged
-script before it is generated and refuses (exit 2, nothing written): a script whose words are not the take's, or
-that breaks the tag rules (passages.check_passage_scripts); a key or take already generated that is not a recorded
-`--redo`; a redo that would be round 4; open reservations above `--remaining` - 15,000. `settle` marks a row
-generated with the credits the account billed; a batch whose settled credits differ from its billed characters by
-more than 2% blocks the next reserve until `--explain` records why. Every read-modify-write holds the ledger lock and
-writes atomically (temp file + rename).
+generation, keyed by sha256 of (model, voice id, settings, exact tagged script). A take is identified across every
+split by (title, edition, take id, voice), never by the random job_draft. `reserve` adds a row per tagged script
+before it is generated and refuses (exit 2, nothing written): a script whose words are not the take's, or that
+breaks the tag rules (passages.check_passage_scripts; a dialogue take may open on [softly]); a take already
+generated that is not a recorded `--redo`; a redo that would be round 4; a take issued and never settled ("possibly
+generated"); a `--remaining` above what the last settle left of MONTHLY_CREDITS (unless `--reset-confirmed`); open
+reservations above `--remaining` - 15,000. `issue` marks a row immediately before its ElevenLabs call. `settle`
+marks the row of the generated script (take id + script sha256) generated with the credits the account billed; a
+batch whose settled credits differ from its billed characters by more than 2% blocks the next reserve until
+`--explain` records why. `release` frees an open row with a reason. Every read-modify-write holds the ledger lock
+and writes atomically (temp file, fsync, rename).
 """
 import hashlib
 import json
@@ -50,9 +57,11 @@ MIN_S, MAX_S, CPS = 20.0, 45.0, 10.6     # design §7; 10.6 = Subhajit measured 
 FLOOR = 15000                             # credits never spent (§6)
 MISMATCH = 0.02                           # settled credits vs billed characters (§6)
 MAX_ROUND = 3                             # at most three takes, then the owner (earnalism-voice.md:52-58)
+PIECE_MIN_S, CEILING_S = 8.0, 50.0        # integration ruling, 30 Nov: never split off a piece under 8 s; joined, a
+                                          # take may pass max_s by up to 5 s (50 s ceiling) - a long sentence aside
+MONTHLY_CREDITS = 363000                  # ElevenLabs Creator plan, docs/OWNER_TASKS.md:74 (30 Nov 2026)
+OPEN = ("reserved", "issued")             # rows that still count against the credits
 FRAME_UNITS = ("title", "author", "closing")   # cli.FRAME_UNITS: the audiobook's spoken opening and closing
-CLOSING = {"bn": "সমাপ্ত।", "en": "The End."}   # design §10 examples
-_END = {"bn": "।", "en": "."}
 _VOICE_ID = re.compile(r"[A-Za-z0-9]{8,64}")
 
 
@@ -81,6 +90,9 @@ def _atomic_write(path, text: str) -> None:
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.chmod(tmp, 0o644)
         os.replace(tmp, path)
     finally:
         if os.path.exists(tmp):
@@ -187,8 +199,8 @@ def _character_lines(plan: dict, cast: dict) -> list:
 def assign_speakers(lines: list) -> dict:
     """{speaker: "<gender>-1"|"<gender>-2"} from lines [(scene, speaker, gender, characters)] in story order.
     Per gender: the most dialogue characters takes 1 and the next 2 (ties by first appearance); the rest
-    alternate 1, 2, ... in order of first appearance, except that a speaker whose lines sit next to a different
-    already-assigned same-gender speaker in a scene takes the voice those neighbours do not use."""
+    alternate 1, 2, ... in order of first appearance, except that a speaker whose previous line in the same scene
+    is by a different, already-assigned same-gender speaker takes the voice those speakers do not use."""
     total, first, gender_of = {}, {}, {}
     for i, (_, who, gender, n) in enumerate(lines):
         total[who] = total.get(who, 0) + n
@@ -205,7 +217,7 @@ def assign_speakers(lines: list) -> dict:
             for i, (scene, w, g, _) in enumerate(lines):
                 if w != who:
                     continue
-                for j in (i - 1, i + 1):
+                for j in (i - 1,):       # design §5.2: the previous line in the same scene
                     if 0 <= j < len(lines):
                         s2, w2, g2, _ = lines[j]
                         if s2 == scene and g2 == gender and w2 != who and w2 in out:
@@ -241,7 +253,7 @@ def assign_voices(root) -> dict:
 # ------------------------------------------------------------------ split-takes (design §7)
 def _pieces(sc: dict, language: str, cast_units: dict):
     """(scene text, pieces): each piece one cast segment (or a whole unit without one) located in the scene text."""
-    text, headings = scene_text(sc, language)
+    text, _ = scene_text(sc, language)
     pieces, pos = [], 0
     for u in voice_units(sc, {"description": ""}, None, language):
         segs = cast_units.get(u["unit_key"]) or [{"text": u["text"], "role": "narrator"}]
@@ -273,15 +285,11 @@ def _runs(pieces: list, voice_of) -> list:
 
 
 def _cut_run(text: str, run: dict, cps: float, min_s: float, max_s: float) -> list:
-    """A narrator run cut by passages.split_passages at sentence or paragraph ends: [[pieces]] per take."""
+    """A narrator run cut by cut_narration at sentence or paragraph ends: [[pieces]] per take."""
     ps = run["pieces"]
     start, end = ps[0]["start"], ps[-1]["end"]
     after, at = set(), start
-    parts = passages.split_passages(text[start:end], cps=cps, min_s=min_s, max_s=max_s)
-    if len(parts) > 1 and any(len(p.strip()) / cps < min_s or (len(p.strip()) / cps > max_s and len(sentences(p)) > 1)
-                              for p in parts):
-        parts = _balanced(text[start:end], cps, min_s, max_s)
-    for p in parts[:-1]:
+    for p in cut_narration(text[start:end], cps, min_s, max_s)[:-1]:
         at += len(p)
         # voice units end at sentence ends, so every cut falls between two pieces (in the whitespace between them)
         i = next((i for i in range(len(ps) - 1) if ps[i]["end"] <= at <= ps[i + 1]["start"]), None)
@@ -298,21 +306,42 @@ def _cut_run(text: str, run: dict, cps: float, min_s: float, max_s: float) -> li
     return groups
 
 
+def cut_narration(run_text: str, cps: float = CPS, min_s: float = MIN_S, max_s: float = MAX_S) -> list:
+    """A narrator run's takes, cut only at sentence or paragraph ends; "".join(result) == run_text.
+    Integration ruling, 30 Nov 2026: max_s is the hard maximum; a take shorter than min_s only where no cut at
+    the same sentence ends keeps every part within min_s..max_s; never a piece under PIECE_MIN_S (8 s) split
+    off: it is joined to its neighbour even past max_s, up to CEILING_S (50 s). A single sentence is never cut.
+    passages.split_passages cuts first; its cut is rebalanced over the same ends when it breaks these rules."""
+    parts = passages.split_passages(run_text, cps=cps, min_s=min_s, max_s=max_s)
+    if len(parts) > 1 and any(_part_cost(p, cps, min_s, max_s, len(sentences(p)) == 1) > 0 for p in parts):
+        parts = _balanced(run_text, cps, min_s, max_s)
+    return parts
+
+
+def _part_cost(part: str, cps, min_s, max_s, one_sentence: bool) -> float:
+    """0 for a take within the rules; else the rank of its miss: short 1e3, joined past max_s 1e5, a piece under
+    8 s 1e9, past the 50 s ceiling 1e12."""
+    s = len(part.strip()) / cps
+    if min_s <= s <= max_s or (one_sentence and s > max_s):
+        return 0.0
+    if s < PIECE_MIN_S:
+        return 1e9 + PIECE_MIN_S - s
+    if s < min_s:
+        return 1e3 + min_s - s
+    if s <= CEILING_S:
+        return 1e5 + s - max_s
+    return 1e12 + s - CEILING_S
+
+
 def _balanced(run_text: str, cps: float, min_s: float, max_s: float) -> list:
-    """The run cut at the same sentence ends split_passages uses (passages._chunks), chosen so that as few takes
-    as possible fall outside min_s..max_s (a single sentence longer than max_s is allowed; max_s is never
-    exceeded otherwise, so a run that cannot be cut within range leaves a short take), then nearest the middle
-    of the range. Used when split_passages' greedy cut leaves a short or long take inside a longer run."""
+    """The cut at the sentence ends split_passages uses (passages._chunks) whose takes miss the rules least
+    (_part_cost), then lie nearest the middle of min_s..max_s."""
     chunks = [c for c, _ in passages._chunks(run_text)]
     mid = (min_s + max_s) / 2
 
     def cost(i, j):
-        s = len("".join(chunks[i:j]).strip()) / cps
-        if min_s <= s <= max_s or (j - i == 1 and s > max_s):
-            return ((s - mid) / max_s) ** 2
-        if s < min_s:     # max_s is the hard limit (as in split_passages); a short take is the lesser miss
-            return 1000.0 + min_s - s
-        return 1e6 + s - max_s
+        part = "".join(chunks[i:j])
+        return _part_cost(part, cps, min_s, max_s, j - i == 1) + ((len(part.strip()) / cps - mid) / max_s) ** 2
     best = [0.0] + [math.inf] * len(chunks)
     back = [0] * (len(chunks) + 1)
     for j in range(1, len(chunks) + 1):
@@ -385,7 +414,9 @@ def split_takes(root, target: str, out, min_s=MIN_S, max_s=MAX_S, cps=CPS, title
     files = {out / f"{t['take_id']}.txt": t["text"] + "\n" for t in takes}
     files.update({out / "frames" / f"{k}.txt": v + "\n" for k, v in frames.items()})
     data = {"schema": PLAN_SCHEMA, "job_draft": f"narration-elevenlabs-{uuid.uuid4().hex[:8]}",
-            "title_slug": rec["title_slug"], "target": target, "language": lang, "model": MODEL,
+            "title_slug": rec["title_slug"], "edition_id": rec["source"].get("edition_id"),
+            "source_revision": rec["source"].get("revision_id"), "source_sha256": rec["source"].get("content_sha256"),
+            "target": target, "language": lang, "model": MODEL,
             "voices": voices, "min_s": min_s, "max_s": max_s, "cps": cps, "takes": takes,
             "frames": [{"take_id": f"frame-{k}", "frame": k, "voice": "narrator", "text": v, "chars": len(v)}
                        for k, v in frames.items()],
@@ -401,21 +432,18 @@ def split_takes(root, target: str, out, min_s=MIN_S, max_s=MAX_S, cps=CPS, title
 
 
 def _frames(root, source, lang, title, author, closing) -> dict:
-    orch = Path(root) / "orchestrate.json"
-    o = _read(orch) if orch.is_file() else {}
+    """The spoken title, author and closing, exactly as recorded or given (integration ruling, 30 Nov 2026): no
+    invented default and no added end mark. The title and author come from the source when it names them;
+    --closing is always required."""
     units = source.get("units") or []
-    title = title or o.get("title") or (units[0].get("title") if units else None)
-    author = author or o.get("author")
-    closing = closing or CLOSING.get(lang)
-    missing = [k for k, v in (("title", title), ("author", author), ("closing", closing)) if not _norm(v)]
+    title = title if title is not None else (source.get("title") or (units[0].get("title") if units else None))
+    author = author if author is not None else (source.get("author") or (units[0].get("author") if units else None))
+    missing = [k for k, v in (("title", title), ("author", author), ("closing", closing)) if not str(v or "").strip()]
     if missing:
-        raise ValueError(f"no text for the spoken {', '.join(missing)}: pass --{' --'.join(missing)} (or set "
-                         "them in <root>/orchestrate.json)")
-
-    def said(t):
-        t = _norm(t)
-        return t if t[-1] in ".?!।" else t + _END.get(lang, ".")
-    return {"title": said(title), "author": said(author), "closing": said(closing)}
+        raise ValueError(f"no text for the spoken {', '.join(missing)}: pass "
+                         + " ".join(f"--{k} \"<exact words>\"" for k in missing)
+                         + " (never invented; the source does not name it)")
+    return {"title": title, "author": author, "closing": closing}
 
 
 # ------------------------------------------------------------------ the credit ledger (design §6)
@@ -438,6 +466,16 @@ def ledger_key(model: str, voice_id: str, settings: dict, script: str) -> str:
     blob = json.dumps({"model": model, "voice_id": voice_id, "settings": settings or {}, "script": script},
                       ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def script_sha256(script: str) -> str:
+    """sha256 of the script as sent and billed: the tagged file's text without its outer whitespace."""
+    return hashlib.sha256(script.strip().encode("utf-8")).hexdigest()
+
+
+def _identity(r: dict) -> tuple:
+    """A take across every split of the same title and edition (review C1): never the random job_draft."""
+    return (r.get("title"), r.get("edition_id"), r["take_id"], r["voice"])
 
 
 def _scripts(plan: dict, scripts) -> list:
@@ -465,9 +503,14 @@ def _scripts(plan: dict, scripts) -> list:
     return found
 
 
+_OPEN_SOFTLY = re.compile(r"^(\s*)\[softly\]", re.IGNORECASE)
+
+
 def check_scripts(plan: dict, found: list) -> None:
     """Every tagged script holds its take's words exactly and the tag rules (passages.check_passage_scripts);
-    consecutive takes of one narrator run are checked together, so a mood tag is carried across their seam."""
+    consecutive takes of one narrator run are checked together, so a mood tag is carried across their seam.
+    A dialogue take may open on [softly] (integration ruling, 30 Nov: the tender mood of design §5.2); a narrator
+    take keeps the voice rule (never open on a bare [softly])."""
     groups = []
     for entry, script in found:
         g = groups[-1] if groups else None
@@ -480,8 +523,11 @@ def check_scripts(plan: dict, found: list) -> None:
     for g in groups:
         text = g[0][0]["text"] + "".join(e["join_before"] + e["text"] for e, _ in g[1:])
         ids = ", ".join(e["take_id"] for e, _ in g)
+        checked = [s for _, s in g]
+        if g[0][0].get("role") == "character":   # the same tag count, a mood other than the refused bare softly
+            checked[0] = _OPEN_SOFTLY.sub(r"\1[softly-dialogue]", checked[0], count=1)
         try:
-            plain = passages.check_passage_scripts(text, [s for _, s in g])
+            plain = passages.check_passage_scripts(text, checked)
         except ValueError as e:
             raise ValueError(f"take(s) {ids}: {e}") from None
         for (entry, script), got in zip(g, plain):
@@ -504,12 +550,41 @@ def _redo(items) -> dict:
     return out
 
 
-def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None) -> dict:
+def _last_usage(rows) -> float | None:
+    """The account usage recorded by the latest settle (usage_after), or None."""
+    done = [r for r in rows if r.get("usage_after") is not None and r.get("settled_at")]
+    return max(done, key=lambda r: r["settled_at"])["usage_after"] if done else None
+
+
+def _close_batch(data: dict, n) -> dict | None:
+    """Evaluate batch n once none of its rows is open: settled, mismatch (over 2%) or released (nothing
+    generated). Returns the batch when it was closed now."""
+    batch = next((b for b in data["batches"] if b["batch"] == n), None)
+    mine = [r for r in data["rows"] if r.get("batch") == n]
+    if batch is None or batch.get("status") != "open" or any(r["status"] in OPEN for r in mine):
+        return None
+    done = [r for r in mine if r["status"] == "generated"]
+    if not done:
+        batch.update(status="released", settled_at=_now())
+        return batch
+    billed = sum(r["chars"] for r in done)
+    settled = sum(r["credits"] for r in done)
+    diff = abs(settled - billed) / billed if billed else 0.0
+    batch.update(billed_chars=billed, settled_credits=settled, difference=round(diff, 4),
+                 status="mismatch" if diff > MISMATCH else "settled", settled_at=_now())
+    return batch
+
+
+def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None, reset_confirmed=False) -> dict:
     """Reserve one row per tagged script not yet generated; refused (ValueError, nothing written) as the module
-    docstring lists. Returns {"batch", "chars", "rows", "kept", "open", "remaining"}."""
-    plan = _read(plan_path)
+    docstring lists. Returns {"batch", "chars", "rows", "kept", "open", "remaining", "new"}."""
+    plan_bytes = Path(plan_path).read_bytes()
+    plan = json.loads(plan_bytes)
     if plan.get("schema") != PLAN_SCHEMA:
         raise ValueError(f"{plan_path} is not an {PLAN_SCHEMA} takes plan")
+    for k in ("title_slug", "edition_id", "job_draft"):
+        if not plan.get(k):
+            raise ValueError(f"{plan_path} has no {k}; split the takes again with this version of split-takes")
     if isinstance(remaining, bool) or not isinstance(remaining, int) or remaining < 0:
         raise ValueError("--remaining must be the account's remaining credits, a whole number >= 0")
     redo = dict(redo or {})
@@ -526,9 +601,15 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None)
     unknown = sorted(set(redo) - named)
     if unknown:
         raise ValueError(f"--redo names {', '.join(unknown)}, which has no tagged script in {scripts}")
+    plan_sha = hashlib.sha256(plan_bytes).hexdigest()
     with _lock(ledger):
         data = _load(ledger)
         rows, batches = data["rows"], data["batches"]
+        used = _last_usage(rows)
+        if used is not None and remaining > MONTHLY_CREDITS - used and not reset_confirmed:
+            raise ValueError(f"--remaining {remaining} is above the {MONTHLY_CREDITS - used:g} the last settle left "
+                             f"({MONTHLY_CREDITS} monthly credits less usage {used:g}): stale input. Read "
+                             "account_get_usage again; after the monthly reset (about 23 Dec) pass --reset-confirmed")
         blocked = [b for b in batches if b.get("status") == "mismatch"]
         if blocked and not (explain and explain.strip()):
             b = blocked[0]
@@ -537,12 +618,19 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None)
                              "next reserve: rerun with --explain \"<why>\"")
         refused, new, kept, released = [], [], [], []
         for entry, script, v, key in want:
-            tid, draft = entry["take_id"], plan["job_draft"]
-            mine = [r for r in rows if r["job_draft"] == draft and r["take_id"] == tid]
-            done = [r for r in mine if r["status"] == "generated"]
-            if any(r["key"] == key and r["status"] == "reserved" for r in mine):
+            tid = entry["take_id"]
+            me = (plan["title_slug"], plan["edition_id"], tid, entry["voice"])
+            same = [r for r in rows if _identity(r) == me]
+            issued = [r for r in same if r["status"] == "issued"]
+            if issued:
+                refused.append(f"{tid} was issued at {issued[0]['issued_at']} (script {issued[0]['script_sha256'][:12]}) "
+                               "and never settled: possibly generated: settle with the actual credits shown in "
+                               "ElevenLabs history, or release with --reason")
+                continue
+            if any(r["key"] == key and r["status"] == "reserved" for r in same):
                 kept.append(tid)
                 continue
+            done = [r for r in same if r["status"] == "generated"]
             key_done = any(r["key"] == key and r["status"] == "generated" for r in rows)
             rnd = len(done) + 1
             if key_done or done:
@@ -559,18 +647,21 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None)
                 continue
             else:
                 reason = "first"
-            released += [r for r in mine if r["status"] == "reserved"]   # an edited script replaces its reservation
-            new.append({"key": key, "title": plan.get("title_slug"), "job_draft": draft, "take_id": tid,
+            released += [r for r in same if r["status"] == "reserved"]   # an edited script replaces its reservation
+            new.append({"key": key, "title": plan["title_slug"], "edition_id": plan["edition_id"],
+                        "source_revision": plan.get("source_revision"), "source_sha256": plan.get("source_sha256"),
+                        "takes_plan_sha256": plan_sha, "job_draft": plan["job_draft"], "take_id": tid,
                         "voice": entry["voice"], "voice_id": v["voice_id"], "settings": v.get("settings") or {},
-                        "model": model, "script_sha256": hashlib.sha256(script.encode("utf-8")).hexdigest(),
+                        "model": model, "script_sha256": script_sha256(script),
                         "chars": len(script), "estimate": None, "credits": None, "flow_id": None,
-                        "session_id": None, "generation_id": None, "at": _now(), "settled_at": None,
-                        "usage_after": None, "reason": reason, "round": rnd, "status": "reserved"})
+                        "session_id": None, "generation_id": None, "at": _now(), "issued_at": None,
+                        "settled_at": None, "usage_after": None, "reason": reason, "round": rnd,
+                        "status": "reserved"})
         if refused:
             raise ValueError("; ".join(refused) + ". Nothing was reserved")
         chars = sum(r["chars"] for r in new)
         gone = {id(r) for r in released}
-        open_now = sum(r["chars"] for r in rows if r["status"] == "reserved" and id(r) not in gone) + chars
+        open_now = sum(r["chars"] for r in rows if r["status"] in OPEN and id(r) not in gone) + chars
         if open_now > remaining - FLOOR:
             raise ValueError(f"open reservations would be {open_now} credits, above the {remaining} remaining less "
                              f"the {FLOOR} floor ({remaining - FLOOR}); nothing was reserved. Reserve a smaller "
@@ -579,16 +670,19 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None)
             b.update(status="explained", explanation=explain.strip(), explained_at=_now())
         n = max((b["batch"] for b in batches), default=0) + 1
         for r in released:
-            r.update(status="released", released_at=_now(), released_by_batch=n)
+            r.update(status="released", released_at=_now(), release_reason=f"script edited (batch {n})")
         for r in new:
             r["batch"] = n
         rows += new
         if new:
             batches.append({"batch": n, "at": _now(), "job_draft": plan["job_draft"], "remaining": remaining,
-                            "chars": chars, "takes": [r["take_id"] for r in new], "status": "open"})
+                            "reset_confirmed": bool(reset_confirmed), "chars": chars,
+                            "takes": [r["take_id"] for r in new], "status": "open"})
+        for b in {r["batch"] for r in released}:
+            _close_batch(data, b)
         _atomic_write(ledger, _dump(data))
     return {"batch": n if new else None, "chars": chars, "rows": len(new), "kept": kept, "open": open_now,
-            "remaining": remaining}
+            "remaining": remaining, "new": [(r["take_id"], r["script_sha256"]) for r in new]}
 
 
 def _number(value, what):
@@ -597,40 +691,78 @@ def _number(value, what):
     return value
 
 
-def settle(ledger, take_id, generation_id, flow_id, session_id, credits, usage_after, job_draft=None) -> dict:
-    """Mark the take's open reservation generated with the credits the account billed. Returns the row and, when
-    this settles the batch's last row, the batch (status "settled", or "mismatch" over 2%)."""
+def _sha_arg(script=None, sha=None) -> str:
+    if bool(script) == bool(sha):
+        raise ValueError("pass exactly one of --script <the tagged script file sent> and --script-sha256 <hex>")
+    if script:
+        return script_sha256(Path(script).read_text(encoding="utf-8"))
+    if not re.fullmatch(r"[0-9a-f]{64}", sha):
+        raise ValueError("--script-sha256 must be 64 lowercase hex characters")
+    return sha
+
+
+def _open_row(rows, take_id, sha, job_draft=None, key=None, states=None):
+    """The one open row of the take whose script hash (and key, when given) matches; refused otherwise."""
+    states = states or OPEN
+    hits = [r for r in rows if r["take_id"] == take_id and r["status"] in states and r["script_sha256"] == sha
+            and (job_draft is None or r["job_draft"] == job_draft) and (key is None or r["key"] == key)]
+    if not hits:
+        theirs = [r["script_sha256"][:12] for r in rows if r["take_id"] == take_id and r["status"] in states]
+        raise ValueError(f"no open reservation for take {take_id} with script sha256 {sha[:12]}"
+                         + (f" (open: {', '.join(theirs)})" if theirs else "") + "; reserve before generating")
+    if len(hits) > 1:
+        raise ValueError(f"take {take_id} is reserved for {', '.join(r['job_draft'] for r in hits)}: pass "
+                         "--job-draft")
+    return hits[0]
+
+
+def issue(ledger, take_id, script=None, sha=None, job_draft=None, key=None) -> dict:
+    """Mark a reservation issued, immediately before the ElevenLabs call (review I1): from then on reserve never
+    offers it again; it is settled with the credits ElevenLabs shows, or released with a reason."""
+    sha = _sha_arg(script, sha)
+    with _lock(ledger):
+        data = _load(ledger)
+        row = _open_row(data["rows"], take_id, sha, job_draft, key, states=("reserved",))
+        row.update(status="issued", issued_at=_now())
+        _atomic_write(ledger, _dump(data))
+    return row
+
+
+def release(ledger, take_id, reason, script=None, sha=None, job_draft=None, key=None) -> dict:
+    """Release an open (reserved or issued) row, with the operator's reason (an issued one only after ElevenLabs
+    history shows no generation)."""
+    if not str(reason or "").strip():
+        raise ValueError("--reason is required: say why (for an issued take: what ElevenLabs history shows)")
+    sha = _sha_arg(script, sha)
+    with _lock(ledger):
+        data = _load(ledger)
+        row = _open_row(data["rows"], take_id, sha, job_draft, key)
+        row.update(status="released", released_at=_now(), release_reason=reason.strip())
+        _close_batch(data, row["batch"])
+        _atomic_write(ledger, _dump(data))
+    return row
+
+
+def settle(ledger, take_id, generation_id, flow_id, session_id, credits, usage_after, job_draft=None,
+           script=None, sha=None, key=None) -> dict:
+    """Mark the open reservation of the generated script (take id + script sha256, review I2) generated with the
+    credits the account billed. Returns the row and, when this settles the batch's last open row, the batch
+    (status "settled", or "mismatch" over 2%)."""
     _number(credits, "--credits")
     _number(usage_after, "--usage-after")
     for v, what in ((generation_id, "--generation-id"), (flow_id, "--flow-id"), (session_id, "--session-id")):
         if not str(v or "").strip():
             raise ValueError(f"{what} is required")
+    sha = _sha_arg(script, sha)
     with _lock(ledger):
         data = _load(ledger)
         rows = data["rows"]
         if any(r.get("generation_id") == generation_id for r in rows):
             raise ValueError(f"generation {generation_id} is already settled on the ledger; never settled twice")
-        open_ = [r for r in rows if r["take_id"] == take_id and r["status"] == "reserved"
-                 and (job_draft is None or r["job_draft"] == job_draft)]
-        if not open_:
-            raise ValueError(f"no open reservation for take {take_id}; reserve before generating")
-        if len(open_) > 1:
-            raise ValueError(f"take {take_id} is reserved for {', '.join(r['job_draft'] for r in open_)}: pass "
-                             "--job-draft")
-        row = open_[0]
+        row = _open_row(rows, take_id, sha, job_draft, key)
         row.update(status="generated", credits=credits, generation_id=generation_id, flow_id=flow_id,
                    session_id=session_id, usage_after=usage_after, settled_at=_now())
-        batch = next(b for b in data["batches"] if b["batch"] == row["batch"])
-        mine = [r for r in rows if r.get("batch") == batch["batch"]]
-        if not any(r["status"] == "reserved" for r in mine):
-            done = [r for r in mine if r["status"] == "generated"]
-            billed = sum(r["chars"] for r in done)
-            settled = sum(r["credits"] for r in done)
-            diff = abs(settled - billed) / billed if billed else 0.0
-            batch.update(billed_chars=billed, settled_credits=settled, difference=round(diff, 4),
-                         status="mismatch" if diff > MISMATCH else "settled", settled_at=_now())
-        else:
-            batch = None
+        batch = _close_batch(data, row["batch"])
         _atomic_write(ledger, _dump(data))
     return {"row": row, "batch": batch}
 
@@ -638,10 +770,12 @@ def settle(ledger, take_id, generation_id, flow_id, session_id, credits, usage_a
 def status(ledger) -> dict:
     data = _load(ledger)
     rows = data["rows"]
-    return {"open_rows": sum(r["status"] == "reserved" for r in rows),
-            "open_chars": sum(r["chars"] for r in rows if r["status"] == "reserved"),
+    return {"open": [(r["take_id"], r["status"], r["script_sha256"], r["job_draft"]) for r in rows
+                     if r["status"] in OPEN],
+            "open_chars": sum(r["chars"] for r in rows if r["status"] in OPEN),
             "generated": sum(r["status"] == "generated" for r in rows),
             "credits": sum(r["credits"] or 0 for r in rows if r["status"] == "generated"),
+            "last_usage": _last_usage(rows),
             "blocked": [b["batch"] for b in data["batches"] if b.get("status") == "mismatch"]}
 
 
@@ -664,23 +798,40 @@ def cmd_split_takes(args):
 
 
 def cmd_eleven(args):
-    if args.eleven_command == "reserve":
-        r = reserve(args.ledger, args.plan, args.scripts, args.remaining, _redo(args.redo), args.explain)
-        kept = f"; {len(r['kept'])} already reserved, kept" if r["kept"] else ""
+    c = args.eleven_command
+    if c == "reserve":
+        r = reserve(args.ledger, args.plan, args.scripts, args.remaining, _redo(args.redo), args.explain,
+                    args.reset_confirmed)
+        kept = f"; {len(r['kept'])} reserved earlier and not issued, kept" if r["kept"] else ""
         print(f"Reserved {r['rows']} take(s) in batch {r['batch']}: {r['chars']} billed characters{kept}. Open "
-              f"reservations {r['open']} of the {r['remaining']} remaining less the {FLOOR} floor. Next: generate "
-              "each take once (generations_count 1), then eleven settle")
-    elif args.eleven_command == "settle":
-        r = settle(args.ledger, args.take, args.generation_id, args.flow_id, args.session_id, args.credits,
-                   args.usage_after, args.job_draft)
-        print(f"Settled {args.take}: {r['row']['credits']:g} credits for {r['row']['chars']} billed characters.")
-        b = r["batch"]
-        if b and b["status"] == "mismatch":
-            print(f"Batch {b['batch']} settled {b['settled_credits']:g} credits for {b['billed_chars']} billed "
-                  f"characters ({b['difference']:.1%}), over 2%: the next reserve is blocked until --explain")
-        elif b:
-            print(f"Batch {b['batch']} settled within 2% ({b['difference']:.1%}).")
+              f"reservations {r['open']} of the {r['remaining']} remaining less the {FLOOR} floor.")
+        for tid, sha in r["new"]:
+            print(f"  {tid} script_sha256 {sha}")
+        print("Next: for each take, eleven issue immediately before its one ElevenLabs call (generations_count 1), "
+              "then eleven settle with the credits shown")
+    elif c in ("issue", "release", "settle"):
+        common = dict(script=args.script, sha=args.script_sha256, job_draft=args.job_draft, key=args.key)
+        if c == "issue":
+            row = issue(args.ledger, args.take, **common)
+            print(f"Issued {args.take} ({row['job_draft']}, script {row['script_sha256'][:12]}): it is never offered "
+                  "again; settle it with the credits ElevenLabs shows, or release it with --reason")
+        elif c == "release":
+            row = release(args.ledger, args.take, args.reason, **common)
+            print(f"Released {args.take} ({row['job_draft']}, script {row['script_sha256'][:12]}): {args.reason}")
+        else:
+            r = settle(args.ledger, args.take, args.generation_id, args.flow_id, args.session_id, args.credits,
+                       args.usage_after, **common)
+            print(f"Settled {args.take}: {r['row']['credits']:g} credits for {r['row']['chars']} billed characters.")
+            b = r["batch"]
+            if b and b["status"] == "mismatch":
+                print(f"Batch {b['batch']} settled {b['settled_credits']:g} credits for {b['billed_chars']} billed "
+                      f"characters ({b['difference']:.1%}), over 2%: the next reserve is blocked until --explain")
+            elif b:
+                print(f"Batch {b['batch']} settled within 2% ({b['difference']:.1%}).")
     else:
         s = status(args.ledger)
-        print(f"{s['open_rows']} open reservation(s), {s['open_chars']} characters; {s['generated']} generated, "
-              f"{s['credits']:g} credits settled; blocked batches: {s['blocked'] or 'none'}")
+        print(f"{len(s['open'])} open reservation(s), {s['open_chars']} characters; {s['generated']} generated, "
+              f"{s['credits']:g} credits settled; last usage {s['last_usage']}; blocked batches: "
+              f"{s['blocked'] or 'none'}")
+        for tid, st, sha, draft in s["open"]:
+            print(f"  {tid} {st} script_sha256 {sha} {draft}")
