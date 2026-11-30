@@ -565,7 +565,7 @@ def _film_estimate_hold(rec, root, config, i, steps, ledger, rates) -> list:
             return hold(OPERATOR, "the film estimate is incomplete: a scene of the film has no timing yet; every "
                                   "scene is timed first (scene-voice or scene-timing), then the film is priced")
         cap, spent, left = cli._modal_left(rec, rates, ledger)
-        own = 0.0   # the film's own spend: fix round 3, I2
+        own = cli._film_modal_usd(rec, ledger, t)   # net of the film's own spend (fix round 3, I2)
         if est["usd"] - own <= left + 1e-9 or cli.film_estimate_decided(rec, i, est):
             return steps
         text = cli._film_estimate_text(rec, est, rates, ledger)

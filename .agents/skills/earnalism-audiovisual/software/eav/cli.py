@@ -8956,6 +8956,18 @@ def _modal_left(rec, rates, ledger) -> tuple:
     return cap, spent, cap - spent
 
 
+FILM_GPU_KINDS = ("stills", "film_clips", "music")   # the jobs a film estimate prices and its hold holds
+
+
+def _film_modal_usd(rec, ledger, t) -> float:
+    """US$ of Modal spend of film t's own stills, film_clips and music jobs so far (settled and pending rows, and an
+    older HTTPS-route entry's estimate), as Ledger.modal_title_usd counts them for the title."""
+    ids = {j["job_id"] for j in _jobs(rec) if j["target"] == t and j["kind"] in FILM_GPU_KINDS}
+    rows = sum(r["usd"] for r in ledger.modal_rows() if r["job_id"] in ids)
+    old = sum(ledger._modal_usd(e) for e in ledger._load() if e.get("job_id") in ids and e.get("modal"))
+    return float(rows + old)
+
+
 def _film_estimate_text(rec, est, rates, ledger) -> str:
     cap, spent, left = _modal_left(rec, rates, ledger)
     sp = filmestimate.split(est, max(left, 0.0))

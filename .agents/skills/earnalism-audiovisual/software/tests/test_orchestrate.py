@@ -1253,3 +1253,30 @@ def test_bad_stills_candidates_refused(title):
         path.write_text(json.dumps({**json.loads(path.read_text()), "stills_candidates": bad}), encoding="utf-8")
         code, out = run("orchestrate", "--root", title.root)
         assert code == 2 and "stills_candidates" in out, (bad, out)
+
+
+def test_film_fitting_at_start_is_not_held_after_its_own_spend(title):
+    """Fix round 3 (review I2): the film's figure is compared net of its own spend. A film estimated at US$5 with
+    US$6 of cap fits at the start; after US$2 of its own stills settle on Modal, only US$3 remains to spend against
+    US$4 left, so it is still not held. Another title's spend does count against what is left."""
+    a, b = title.sids[0], title.sids[1]
+    _stills_ready(title)
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(b)
+    (title.root / "specs" / f"{b}.stills.json").write_text("{}")
+    cfg = title.config()
+    est = {"usd": 5.0, "cu": 4.0, "candidates": 3, "film": 1}
+    with mock.patch.object(cli, "_film_estimate", return_value=est), \
+            mock.patch.object(cli, "_film_estimate_text", return_value="(the figure)"):
+        assert not _held(orchestrate.scan(title.root, cfg, now=NOW))
+        job = title.stills(a, imported=False)
+        led = budget.Ledger(title.ledger)
+        led.record_modal_spend(MONTH, job, 2.0, 100.0, "ok", "2026-11-28T00:00:00+00:00")
+        assert cli._film_modal_usd(title.rec(), budget.Ledger(title.ledger), "film-01") == 2.0
+        steps = orchestrate.scan(title.root, cfg, now=NOW)
+        assert not _held(steps), [s.text for s in _held(steps)]
+        assert [s for s in steps if s.scene == b and s.argv and s.argv[0] == "job"]
+        led.record_modal_spend(MONTH, "other-title-job", 1.5, 100.0, "ok", "2026-11-28T00:00:00+00:00")
+        with mock.patch.object(cli, "_modal_left", return_value=(6.0, 4.5, 1.5)):
+            [hold] = _held(orchestrate.scan(title.root, cfg, now=NOW))
+            assert hold.waiting_on == "owner" and "US$3.00 still to spend" in hold.text
