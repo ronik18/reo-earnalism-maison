@@ -336,7 +336,7 @@ The audition audio is committed as with earlier auditions (about 1.5 MB).
 
 **Files:** `production/audiovisual/<13 slugs>/maison/narration-only-approval.json` (moved), and `docs/evidence/audiovisual-clearance-<7 slugs>-20261130.json` (status only).
 
-- [ ] **Step 1: Move the approval files.** For each of the 13 slugs: `git mv production/audiovisual/<slug>/maison/narration-only-approval.json production/audiovisual/<slug>/maison/archive/narration-only-approval.parler-20261129.json`.
+- [ ] **Step 1: Move the approval files, per title and only when that title's ElevenLabs approval v2 exists (spec §10, lane check 30 Nov).** Do it in the same commit as the v2 approval. Never move all 13 up front. For each slug: `git mv production/audiovisual/<slug>/maison/narration-only-approval.json production/audiovisual/<slug>/maison/archive/narration-only-approval.parler-20261129.json`.
 - [ ] **Step 2: Mark the 7 drafts withdrawn.** In each of the 7 drafts, set `"status": "WITHDRAWN_BY_OWNER_2026-11-30_ELEVENLABS"` and add `"withdrawn": {"quote": "Withdraw them", "recorded_in": "docs/OWNER_TASKS.md"}`. `owner_approval` stays null, so `stage` keeps refusing them.
 - [ ] **Step 3: Regression check.** Run `$EAV tests.test_narration_bundle`, then `EAVCLI status --root production/audiovisual/thakurda`. It shows no approval and the Parler job still on record.
 - [ ] **Step 4: Commit:** `"Parler Listen withdrawn (owner 30 Nov): approval files archived, 7 clearance drafts marked withdrawn; nothing deleted"`.

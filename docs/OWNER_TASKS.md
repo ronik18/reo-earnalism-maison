@@ -69,6 +69,13 @@ Last updated: 28 Nov 2026.
   - This supersedes the Parler narration as the playback voice, and the films' "C: Cinematic + Parler" choice for the narration engine.
   - **Owner answers, 30 Nov:**
     - "Withdraw them": the 7 Parler narration-only Listen items on the Monday page are withdrawn and not published. Each story gets ElevenLabs narration and comes to the owner once.
+      - withdrawn: narration-90d5e987 (thakurda)
+      - withdrawn: narration-f382d0a6 (madhyabartini)
+      - withdrawn: narration-d0eb4dd7 (megh-o-roudra)
+      - withdrawn: narration-4d5c214c (samapti)
+      - withdrawn: narration-0ef4dd52 (prayashchitta)
+      - withdrawn: narration-35c43644 (apad)
+      - withdrawn: narration-23e7ceb3 (manbhanjan)
     - "Monthly allowance only": narrate within the plan's monthly credits, then continue after the reset. No overage.
     - "Subhajit plus character voices": Subhajit narrates, and dialogue uses other ElevenLabs Bengali voices, auditioned for the owner first.
   - **Owner answers on the ElevenLabs narration plan (30 Nov 2026):**

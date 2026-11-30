@@ -318,7 +318,7 @@ Play story: Audio only now; Film | Audio only when the film is approved
      "segment_gaps_ms": [460],
      "wav": "narration/<job_id>/f01s005-008.wav", "wav_sha256": "<sha256>"}
   ],
-  "cast": {"schema": "eav.cast/1", "expressive": true, "gated": true, "tone": {"…": "from cast.json"}, "narrator_voice": "narrator"},
+  "cast": {"schema": "eav.cast/1", "gated": true, "tone": {"…": "from cast.json"}, "narrator_voice": "narrator"},
   "estimated_boundaries": []
 }
 ```
@@ -329,7 +329,11 @@ The lane implements these rules:
 - **Score input:** `_job_units` reads `units` from this manifest when a job has no `inputs.zip`, and `cast` is its summary. `units[].voice`/`segments` give `_voices` the per-voice view the score measures with.
 - **Gated jobs:** `cast.gated: true` marks every ElevenLabs v2 job as gated, even without a `cast.json` (single-voice English).
 - **v1 stays valid:** `import-take --model eleven_v3` without `--manifest` keeps the v1 behaviour (bicharak `0bca7520`). A v1 job is scored by a v1 adapter: one voice, `units` from `scenes[].units`, `gated: true`.
-- **Redos:** a take is redone by adding a newer take with the same `take_id` and `round` + 1, under `replaced_takes {take_id: [older audio_sha256…]}`. The unit WAVs are rebuilt, and `takes_set_sha256` changes, which voids any approval.
+- **Redos:** a redo is a NEW job id, `<job>-uN`, as in the recast. It goes through `_replacements`/`_redo_history`/`unit_replaced`, so the 3-round cap applies. Import is all-or-nothing. A take is never rebuilt in place.
+- **No `expressive` key in v2.** `expressive` stays Parler's dict. v2 gating is `cast.gated: true` only (lane check, 30 Nov).
+- **Narrator segments carry `"speaker": null`.**
+- **Records:** a v2 job carries the full `_jobs` record set (artifacts, a `job_target` event with voice, voice_id and credits, and `import/accepted`). A take with several segments names its pieces `<unit_key>#<segment>`.
+- **Room tone:** the summary may give `room_tone` as a seconds span or a file. Otherwise eav uses its default.
 
 ## 9. Quality gate for ElevenLabs takes
 
@@ -365,7 +369,9 @@ ElevenLabs takes have no Parler score, so the gate is defined here. A title pass
   - `owner_listen: {listened_in_full: true, review_item: "<Monday item ref>", file_sha256: "<mix sha256>"}`.
 
   It comes with an `docs/OWNER_TASKS.md` line naming the job id and the 12-hex takes prefix. The gates (`_owner_approval`, `narration_bundle`) accept v1 or v2.
-- **The Parler approval files move aside first.** Each title's v1 file (naming its Parler job) is moved with `git mv` to `maison/archive/narration-only-approval.parler-20261129.json`. Nothing is deleted. Without the move, the v1 file blocks the ElevenLabs job (§2.3).
+- **The Parler approval files move aside per title, only when that title's ElevenLabs approval exists.** At that point the v1 file is moved with `git mv` to `maison/archive/narration-only-approval.parler-20261129.json`, in the same commit as the v2 approval. Nothing is deleted.
+  - If all the files were moved up front, `_owner_approval` would fall back to OWNER_TASKS and accept withdrawn Parler jobs.
+  - For the 7 Monday-withdrawn titles, `docs/OWNER_TASKS.md` carries one line per job, `withdrawn: <job_id>`, which `_owner_approval` honours (lane check, 30 Nov).
 - **Bundle:** `bundle-audio --narration-only` gains the owner-approved score bed when the v2 approval names one: `--score-dir/--score-route` plus `--frame-dir` with `--profile audiobook`. It still needs no films.
   - "Narration-only" here means "before the film". The name stays because `scene-voice` and the bundle gate already read this file.
   - The audiobook master as built plays the bed **only at the opening, part changes and closing** (`publishing.md:26-28`). The owner's "full audiobook" wish asks for a bed "mixed under the narration". Q1 asks the owner to choose:
