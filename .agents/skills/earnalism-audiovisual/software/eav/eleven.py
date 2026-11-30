@@ -25,8 +25,9 @@ the script_sha256 that settle, issue and release match are all of that text. A t
 split by (title, edition, take id, voice), never by the random job_draft. `reserve` adds a row per tagged script
 before it is generated and refuses (exit 2, nothing written): a script whose words are not the take's, or that
 breaks the tag rules (passages.check_passage_scripts; a dialogue take may open on [softly]); a take already
-generated that is not a recorded `--redo`, or whose script (same title and voice) was already generated or issued
-under another take id, as a re-split renumbers takes; a redo that would be round 4; a take issued and never settled ("possibly
+generated that is not a recorded `--redo`, or whose words (same title and voice; words_sha256, tags stripped) were already
+generated or issued under another take id, as a re-split renumbers takes (a --redo then counts as a redo of that
+earlier take, recorded in redo_of); a redo that would be round 4; a take issued and never settled ("possibly
 generated"); a `--remaining` above what the last settle left of MONTHLY_CREDITS (unless `--reset-confirmed`); open
 reservations above `--remaining` - 15,000. `issue` marks a row immediately before its ElevenLabs call. `settle`
 marks the row of the generated script (take id + script sha256) generated with the credits the account billed; a
@@ -476,6 +477,12 @@ def script_sha256(script: str) -> str:
     return hashlib.sha256(script.strip().encode("utf-8")).hexdigest()
 
 
+def words_sha256(script: str, source: str = None) -> str:
+    """sha256 of the words alone: the script with every [tag] stripped (eav.take.strip_tags; a bracket run the book
+    text itself has at that place is kept) and whitespace normalised. The same words tagged differently match."""
+    return hashlib.sha256(_norm(strip_tags(script, source)).encode("utf-8")).hexdigest()
+
+
 def _identity(r: dict) -> tuple:
     """A take across every split of the same title and edition (review C1): never the random job_draft."""
     return (r.get("title"), r.get("edition_id"), r["take_id"], r["voice"])
@@ -635,17 +642,18 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None,
                 continue
             done = [r for r in same if r["status"] == "generated"]
             key_done = any(r["key"] == key and r["status"] == "generated" for r in rows)
-            words = script_sha256(script)
+            words = words_sha256(script, entry["text"])
             moved = [r for r in rows if r["take_id"] != tid and r["status"] in ("generated", "issued")
                      and r.get("title") == plan["title_slug"] and r["voice"] == entry["voice"]
-                     and r["script_sha256"] == words]    # the same words, renumbered by another split
+                     and r.get("words_sha256") == words]  # the same words, renumbered by another split
             if moved and tid not in redo:
                 refused.append(f"{tid}: the same words in the {entry['voice']} voice were already "
                                f"{moved[0]['status']} as take {moved[0]['take_id']} ({moved[0]['job_draft']}); a new "
                                f"take needs --redo {tid}=<voicecheck codes> or {tid}=owner:<note>")
                 continue
-            rnd = len(done) + 1
-            if key_done or done:
+            rnd = max(len(done), sum(r["status"] == "generated" for r in moved)) + 1
+            redo_of = {"take_id": moved[-1]["take_id"], "job_draft": moved[-1]["job_draft"]} if moved else None
+            if key_done or done or moved:
                 if tid not in redo:
                     refused.append(f"{tid} is already generated (round {len(done)}); a new take needs "
                                    f"--redo {tid}=<voicecheck codes> or {tid}=owner:<note>")
@@ -664,7 +672,8 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None,
                         "source_revision": plan.get("source_revision"), "source_sha256": plan.get("source_sha256"),
                         "takes_plan_sha256": plan_sha, "job_draft": plan["job_draft"], "take_id": tid,
                         "voice": entry["voice"], "voice_id": v["voice_id"], "settings": v.get("settings") or {},
-                        "model": model, "script_sha256": script_sha256(script),
+                        "model": model, "script_sha256": script_sha256(script), "words_sha256": words,
+                        "redo_of": redo_of,
                         "chars": len(script), "estimate": None, "credits": None, "flow_id": None,
                         "session_id": None, "generation_id": None, "at": _now(), "issued_at": None,
                         "settled_at": None, "usage_after": None, "reason": reason, "round": rnd,

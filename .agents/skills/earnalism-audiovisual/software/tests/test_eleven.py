@@ -411,6 +411,29 @@ class LedgerTest(_Tmp):
         self.assertEqual(code, 2, out)
         self.assertIn("round 4", out)
 
+    def test_retagged_moved_words_need_redo(self):
+        """Re-review N1: the same words under a new take id, tagged differently ([sad] then [happy]), are refused
+        without --redo and go through with it, as a redo of the earlier take."""
+        text = _sentences(2)
+        plan, d = self._write("a", [("x-t01", text)], {"x-t01": "[sad] " + text}, job="narration-elevenlabs-da")
+        self.assertEqual(self._reserve(plan, d)[0], 0)
+        self.assertEqual(run("eleven", "issue", "--ledger", self.ledger, "--take", "x-t01",
+                             "--script-sha256", _sha("[sad] " + text))[0], 0)
+        plan2, d2 = self._write("b", [("x-t02", text)], {"x-t02": "[happy] " + text}, job="narration-elevenlabs-db")
+        code, out = self._reserve(plan2, d2)
+        self.assertEqual(code, 2, out)
+        self.assertIn("x-t01", out)
+        self.assertEqual(self._settle("x-t01", len("[sad] " + text), "g-1", "[sad] " + text)[0], 0)
+        code, out = self._reserve(plan2, d2)
+        self.assertEqual(code, 2, out)          # generated now: still refused
+        code, out = self._reserve(plan2, d2, 300000, "--redo", "x-t02=owner:re-split")
+        self.assertEqual(code, 0, out)
+        row = self._rows()[-1]
+        self.assertEqual((row["take_id"], row["round"], row["reason"], row["redo_of"]),
+                         ("x-t02", 2, "redo:owner:re-split", {"take_id": "x-t01", "job_draft": "narration-elevenlabs-da"}))
+        self.assertEqual(row["words_sha256"], self._rows()[0]["words_sha256"])
+        self.assertNotEqual(row["script_sha256"], self._rows()[0]["script_sha256"])
+
     def test_reserve_refuses_round_4(self):
         text = _sentences(2)
         plan, d = self._write("a", [("f01s001-t01", text)])
