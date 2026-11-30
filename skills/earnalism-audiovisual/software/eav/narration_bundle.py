@@ -10,6 +10,9 @@ approved in <root>/maison/narration-only-approval.json. Everything else stays:
   the owner's record (recorded_in) holds a line with the job id and the digest's first 12 hex;
   any take change voids it;
 - the suspect-truncation gate (--accept-qc only for units the owner heard);
+- the score-truncation gate: a line the current score flags with category `truncation` (no speech, or
+  a far-too-fast rate: words cut off) is refused (exit 5) unless the owner accepted exactly that unit
+  with --accept-qc after listening;
 - the exact-text check and the -16 LUFS / -1 dBTP master (`_write_audio_bundle`, as --dry).
 
 `cli` is imported lazily: cli.py only dispatches here (one flag, one call)."""
@@ -89,6 +92,35 @@ def _check_approval(cli, rec, current: dict) -> tuple:
     return doc, cli.sha256_file(path)
 
 
+def _score_truncated(results) -> list:
+    """The unit keys the current scores flag with a `truncation` flag (silent or cut-off lines), in order."""
+    return list(dict.fromkeys(
+        f["unit_key"] for result in results for f in (result or {}).get("flagged") or []
+        if any(x.get("category") == "truncation" for x in f.get("flags") or [])))
+
+
+def _score_truncation_gate(cli, rec, groups, flagged: list, accepted: set) -> set:
+    """Refuse (exit 5) a score-flagged truncation line the owner has not accepted with --accept-qc.
+    Returns the accepted keys the suspect-truncation gate is to see: an acceptance of a score-flagged
+    unit that is not also suspect_truncated is this gate's, not a stale acceptance there."""
+    open_ = [k for k in flagged if k not in accepted]
+    if open_:
+        raise cli.Stop(f"QC failure: {CMD}: the narration score flags silent or cut-off line(s) "
+                       f"{', '.join(open_)} (category truncation: no speech, or words likely missing)",
+                       "Listen to each. If it is complete, rerun with --accept-qc "
+                       f"{','.join(open_)} (the owner's listening decision); otherwise voice it again: "
+                       f"{cli.PROG} score <job_id> --root {rec.root} --rates <rates.json> --redo", code=5)
+    mine = accepted & set(flagged)
+    if not mine:
+        return accepted
+    suspects = set()   # only when needed: which of them the suspect-truncation gate also holds
+    for job, units in groups:
+        if job.get("engine", "parler") == "parler":
+            suspects |= {x["unit_key"] for x in cli.qc.narration_suspects(units, cli._one_dir(rec, job),
+                                                                          cli._voices(rec, job))}
+    return accepted - (mine - suspects)
+
+
 def cmd(args) -> None:
     from eav import cli  # lazy: cli imports nothing from here
     rec = cli._record(args.root)
@@ -106,7 +138,7 @@ def cmd(args) -> None:
     for i, f in enumerate(plan["plan"]["films"], 1):
         for sc in f["scenes"]:
             scene_film[sc["scene_id"]] = (i, sc)
-    groups, all_units, current = [], [], {}
+    groups, all_units, current, results = [], [], {}, []
     r = f"--root {rec.root}"
     for i, f in enumerate(plan["plan"]["films"], 1):
         job = cli._latest_job(rec, "narration", cli._film_target(i))
@@ -135,11 +167,14 @@ def cmd(args) -> None:
             raise cli.Stop(f"QC failure: {CMD}: narration quality {st['score']:.1f}/100 of {job['job_id']} "
                            f"is below {cli.quality.QUALITY_MIN:g}; no --accept-score on this path",
                            f"{cli.PROG} score {job['job_id']} {r} --rates <rates.json> --redo", code=5)
+        results.append(st["result"])
         current[job["job_id"]] = {"job_id": job["job_id"], "takes_set_sha256": st["digest"],
                                   "score": st["score"]}
     approval, approval_sha = _check_approval(cli, rec, current)
     args.qc_accepted = cli._accept_qc(args, all_units)
-    args.suspect_truncated = cli._truncation_gate(rec, groups, args.qc_accepted, CMD)
+    score_truncated = _score_truncated(results)
+    args.suspect_truncated = cli._truncation_gate(
+        rec, groups, _score_truncation_gate(cli, rec, groups, score_truncated, args.qc_accepted), CMD)
     args.dry = True
     args.score_dir = args.score_route = None
     args.profile = "film"  # the audiovisual lane's bundle-audio --profile: the film-level master
@@ -163,7 +198,7 @@ def cmd(args) -> None:
         rec.event("bundle_audio", "narration_only", {
             "bundle": str(bundle), "audio_sha256": draft["audio_sha256"],
             "timing_json_sha256": draft["timing_json_sha256"], "approval_sha256": approval_sha,
-            "jobs": jobs, "suspect_truncated": args.suspect_truncated,
+            "jobs": jobs, "suspect_truncated": args.suspect_truncated, "score_truncated": score_truncated,
             "qc_accepted": sorted(args.qc_accepted)})
     except BaseException:  # the bundle was empty: leave nothing half-written behind
         if created:

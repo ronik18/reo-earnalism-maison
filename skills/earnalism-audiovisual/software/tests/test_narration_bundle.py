@@ -232,6 +232,39 @@ class NarrationOnlyTests(unittest.TestCase):
         self.assertEqual(ev["detail"]["qc_accepted"], [key])
         self.assertEqual([s["unit_key"] for s in ev["detail"]["suspect_truncated"]], [key])
 
+    def score_with(self, keys, flagged):
+        """Score narration-x1 at 90 (passing) with these flagged lines."""
+        result = {**test_quality.low_result(keys, 90.0, []), "flagged": flagged}
+        with mock.patch.object(quality, "score_narration", side_effect=lambda *a, **k: json.loads(json.dumps(result))):
+            self.assertEqual(run("score", "narration-x1", "--root", self.root)[0], 0)
+        self.assertTrue(quality.passed(self.scored()["score"]), self.scored())
+
+    def test_score_flagged_silent_or_cut_off_line_needs_accept_qc(self):
+        keys, _ = self.imported(score_on_import=False)
+        silent, other = keys[0], keys[1]
+        self.score_with(keys, [
+            {"unit_key": silent, "voice": "Arnav", "chars": 50, "rate": 0.0, "action": "redo",
+             "flags": [{"category": "truncation", "detail": "no speech"}]},
+            {"unit_key": other, "voice": "Arnav", "chars": 50, "rate": 6.1, "action": "redo",
+             "flags": [{"category": "pacing", "detail": "dragging or extra sound: 6.1 chars/s vs 12.0"}]}])
+        self.approve()
+        code, out = self.bundle()
+        self.assertEqual(code, 5, out)
+        self.assertIn("QC failure", out)
+        self.assertIn(silent, out)
+        self.assertNotIn(other, out.split("QC failure", 1)[1])   # a pacing flag alone is not refused here
+        self.assertIn(f"--accept-qc {silent}", out)
+        self.assertFalse((self.d / "b").exists())
+        code, out = self.bundle("--accept-qc", other)   # accepting another unit does not cover it
+        self.assertNotEqual(code, 0, out)
+        self.assertFalse((self.d / "b").exists())
+        code, out = self.bundle("--accept-qc", silent)
+        self.assertEqual(code, 0, out)
+        ev = Record.load(self.root).data["events"][-1]
+        self.assertEqual((ev["stage"], ev["result"]), ("bundle_audio", "narration_only"))
+        self.assertEqual(ev["detail"]["qc_accepted"], [silent])
+        self.assertEqual(ev["detail"]["score_truncated"], [silent])
+
     def test_plain_dry_still_needs_films(self):
         self.imported()
         self.approve()

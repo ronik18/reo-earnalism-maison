@@ -93,7 +93,10 @@ narration score (at least 80) on the current takes. It also needs `<root>/maison
 its full `takes_set_sha256` and score, and `narration_approval` / `release_decision` blocks with
 the owner's quote and a `recorded_in` file such as `docs/OWNER_TASKS.md` holding a line with
 the job id and the digest's first 12 characters). Any re-take voids it. The truncation gate
-and `--accept-qc` apply as before. The evidence draft gets `dry_narration: true` and a
+and `--accept-qc` apply as before, and a line the current narration score flags with category
+`truncation` (silent, "no speech", or cut off at a far-too-fast rate) is refused with exit 5,
+naming its unit keys, unless the owner accepted exactly that unit with `--accept-qc <unit>` after
+listening (the event records them as `score_truncated`). The evidence draft gets `dry_narration: true` and a
 `narration_only_release` block, and the event is `bundle_audio` / `narration_only`.
 
 The CLI's `Next:` line still points to the film pipeline afterwards. The next Maison step is
