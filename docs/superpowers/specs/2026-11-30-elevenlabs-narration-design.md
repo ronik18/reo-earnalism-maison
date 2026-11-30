@@ -204,7 +204,7 @@ Play story: Audio only now; Film | Audio only when the film is approved
    "bn": {"narrator": {"voice_id": "j5PhP1QJv2DvlhRv3mEv", "voice_name": "Subhajit – Grounded Bengali Storyteller", "settings": {}},
           "male":   [{"voice_id": "...", "voice_name": "...", "settings": {}}, {"voice_id": "...", "voice_name": "...", "settings": {}}],
           "female": [{"voice_id": "...", "voice_name": "...", "settings": {}}, {"voice_id": "...", "voice_name": "...", "settings": {}}]},
-   "en": {"narrator": {"voice_id": "XdbTvfQSkW1sgZYKdZdF", "voice_name": "Sakshi – Warm Bedtime Storyteller", "settings": {"speed": 1.08}},
+   "en": {"narrator": {"voice_id": "XdbTvfQSkW1sgZYKdZdF", "voice_name": "Sakshi – Warm Bedtime Storyteller", "settings": {}, "post": {"atempo": "<owner pick from the tempo A/B: 1.05 | 1.08 | 1.12>"}},
           "male": [], "female": []}}
   ```
 
@@ -226,7 +226,7 @@ Play story: Audio only now; Film | Audio only when the film is approved
   - A segment with `role: "narrator"` goes to Subhajit.
   - A segment with `role: "character"` goes to its `speaker`'s gender (`characters[speaker].gender`).
   - In each gender, the speaker with the most dialogue characters in the story takes the primary voice and the second takes the secondary. The rest alternate in order of first appearance. A speaker whose previous line in the same scene is by a different speaker of the same gender takes the other voice.
-  - The assignment is written once per title to `specs/cast-voices.json` (`eav.cast-voices/1`: `{speaker: "male-1"|"male-2"|"female-1"|"female-2"}` plus the `cast.json` and roster sha256). Every take re-reads it, so a speaker never changes voice mid-story.
+  - The assignment is written once per title to `specs/cast-voices.json` (`eav.cast-voices/1`: `{"speakers": {<speaker>: "male-1"|"male-2"|"female-1"|"female-2"}, "cast_sha256": …, "roster_sha256": …}`; a voice is assigned by the "previous line in the same scene" neighbour rule). Every take re-reads it, so a speaker never changes voice mid-story.
   - Unit-level `narration_moods` and segment `emotion` become the opening tag of the take (`happy`→`[happy]`, `sad`→`[sad]`, `anger`→`[angry]`, `fear`→`[nervous]`, `tender`→`[softly]`; the full table goes in `references/earnalism-voice.md`).
 - **Edge cases:**
   - English titles: Sakshi only. The owner's character-voice answer names Bengali voices (open question Q3).
