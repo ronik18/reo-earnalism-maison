@@ -818,3 +818,16 @@ class PlayModeStyleTests(TestCase):
                 our_at, our_rank = self.rule(css, ours)
                 self.assertGreaterEqual(our_rank, room_rank)
                 self.assertGreater(our_at, room_at)
+
+    def test_play_mode_rules_also_match_outside_main(self):
+        """Audio mode moves #story-island into #persistent-media, outside <main class="room-page">: every switch state
+        needs a selector without .room-page, in the same rule as its .room-page form."""
+        css = self.css()
+        for state in ('button', 'button:hover', 'button[aria-pressed=true]', 'button[aria-disabled=true]', 'button[aria-disabled=true]:hover'):
+            with self.subTest(state=state):
+                plain_at, _ = self.rule(css, f'.room-focused .play-mode {state}')
+                main_at, _ = self.rule(css, f'.room-focused .room-page .play-mode {state}')
+                self.assertEqual(plain_at, main_at)
+        self.rule(css, '.room-focused .play-mode :focus-visible')
+        # Outside main the only competing button rules are app.css's unscoped ones (0,0,1)-(0,1,1); ours are (0,2,1)+.
+        self.assertGreater(css_specificity('.room-focused .play-mode button'), css_specificity('button:hover'))
