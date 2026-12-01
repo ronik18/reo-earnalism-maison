@@ -99,13 +99,13 @@ def _score_truncated(results) -> list:
         if any(x.get("category") == "truncation" for x in f.get("flags") or [])))
 
 
-def _score_truncation_gate(cli, rec, groups, flagged: list, accepted: set) -> set:
+def _score_truncation_gate(cli, rec, groups, flagged: list, accepted: set, cmd: str = CMD) -> set:
     """Refuse (exit 5) a score-flagged truncation line the owner has not accepted with --accept-qc.
     Returns the accepted keys the suspect-truncation gate is to see: an acceptance of a score-flagged
     unit that is not also suspect_truncated is this gate's, not a stale acceptance there."""
     open_ = [k for k in flagged if k not in accepted]
     if open_:
-        raise cli.Stop(f"QC failure: {CMD}: the narration score flags silent or cut-off line(s) "
+        raise cli.Stop(f"QC failure: {cmd}: the narration score flags silent or cut-off line(s) "
                        f"{', '.join(open_)} (category truncation: no speech, or words likely missing)",
                        "Listen to each. If it is complete, rerun with --accept-qc "
                        f"{','.join(open_)} (the owner's listening decision); otherwise voice it again: "

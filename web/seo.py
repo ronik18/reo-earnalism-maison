@@ -126,8 +126,8 @@ def page_meta(request, ctx, template=""):
         unit_title = ((ctx.get("document") or {}).get("unit") or {}).get("title") or ""
         title = f"{unit_title} · {edition['title']}" if unit_title and unit_title != edition["title"] else f"Read {edition['title']}"
         description = reader_description(edition, ctx.get("creators"))
-    elif route in ("player", "player-unit", "audio-preview", "video") and edition:
-        verb = "Watch" if route == "video" else "Listen to"
+    elif route in ("player", "player-unit", "audio-preview", "play-preview", "video", "play", "play-unit") and edition:
+        verb = "Watch" if route == "video" else "Play" if route in ("play", "play-unit") else "Listen to"
         title, description = f"{verb} {edition['title']}", f"{verb} {edition['title']} on Earnalism."
     elif route in ("series-detail", "collection") and isinstance(ctx.get("collection"), dict):
         title = ctx["collection"].get("title") or "Collection"

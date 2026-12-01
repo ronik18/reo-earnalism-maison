@@ -24,10 +24,10 @@ class PassSplitTests(TestCase):
         self.edition, self.revision = make_book(units=1, durations=[60_000], policy={'reader': 'free', 'audio': 'paid'})
         self.member = get_user_model().objects.create_user('pass@example.test', 'Pass-Split-Passphrase-26', is_verified=True)
 
-    def pass_entitlement(self, days=30):
+    def pass_entitlement(self, days=30, formats=('reader', 'audio')):
         now = timezone.now()
         return Entitlement.objects.create(grant_key=f'pass:{uuid.uuid4()}', user=self.member, source='subscription_invoice', order=paid_order(self.member, subscription=True),
-                                          scope='platform', formats=['reader', 'audio'], valid_from=now - timedelta(minutes=1),
+                                          scope='platform', formats=list(formats), valid_from=now - timedelta(minutes=1),
                                           valid_until=now + timedelta(days=days))
 
     @override_settings(FREE_ACCESS_ENABLED=True)
@@ -55,3 +55,22 @@ class PassSplitTests(TestCase):
         with self.assertRaises(DomainError) as caught:
             authorize_revision(self.member, self.revision, 'audio')
         self.assertEqual(caught.exception.code, 'rights_unavailable')
+
+    def film_book(self):
+        return make_book(units=1, durations=[60_000], policy={'reader': 'free', 'audio': 'paid', 'video': 'paid'})[1]
+
+    @override_settings(FREE_ACCESS_ENABLED=False)
+    def test_todays_pass_does_not_open_a_paid_film(self):
+        """Why the Pass wording says '(audio)': today's Pass formats exclude video."""
+        revision = self.film_book()
+        self.pass_entitlement()
+        authorize_revision(self.member, revision, 'audio')
+        with self.assertRaises(DomainError) as caught:
+            authorize_revision(self.member, revision, 'video')
+        self.assertEqual(caught.exception.code, 'entitlement_required')
+
+    @override_settings(FREE_ACCESS_ENABLED=False)
+    def test_a_pass_with_video_opens_a_paid_film(self):
+        revision = self.film_book()
+        self.pass_entitlement(formats=('reader', 'audio', 'video'))
+        authorize_revision(self.member, revision, 'video')

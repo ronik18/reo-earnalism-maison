@@ -360,7 +360,7 @@ def session_data(request):
 
 
 def preferences_data(pref):
-    fields=['locale','theme','reader_theme','reader_font_size','reader_typeface','reader_margins','reader_alignment','reader_layout','audio_quality_kbps','reduced_motion','low_data_mode','daily_goal_minutes','interests','goal','search_filters','saved_filters','version']
+    fields=['locale','theme','reader_theme','reader_font_size','reader_typeface','reader_margins','reader_alignment','reader_layout','audio_quality_kbps','reduced_motion','low_data_mode','play_mode','daily_goal_minutes','interests','goal','search_filters','saved_filters','version']
     result={k:getattr(pref,k) for k in fields};result['reader_line_height']=float(pref.reader_line_height);result['updated_at']=iso(pref.updated_at)
     return result
 
@@ -378,7 +378,8 @@ def update_preferences(user,data,base_version):
     if pref.version!=base_version:raise DomainError('version_conflict','Preferences changed on another device.',412,preferences_data(pref))
     choices={'locale':['en','bn'],'theme':['light','dark','true_black'],'reader_theme':['system','light','sepia','dark','true_black'],
         'reader_font_size':[16,20,23,26,30],'reader_typeface':['serif','sans'],'reader_margins':['compact','comfortable','wide'],
-        'reader_alignment':['start','justify'],'reader_layout':['scroll','paginated'],'audio_quality_kbps':[48,96],'goal':['relax','learn','interview']}
+        'reader_alignment':['start','justify'],'reader_layout':['scroll','paginated'],'audio_quality_kbps':[48,96],'goal':['relax','learn','interview'],
+        'play_mode':['','film','audio']}
     allowed=set(preferences_data(pref))-{'version','updated_at'}
     if not data or set(data)-allowed:raise DomainError('validation_error','Invalid preference field.',422)
     for key,value in data.items():

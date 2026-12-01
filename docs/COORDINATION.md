@@ -73,3 +73,22 @@ Owner confirmed on 29 Nov in the integration session: "Yes, merge it after #85".
   beyond those caps is finished on Colab's free monthly allowance, through one batched Codex prompt at a time. `eav
   orchestrate` routes jobs this way.
 - **Owner gates are unchanged.** No title goes over its US$6 Modal cap without the owner's approval.
+
+## Film route for the live titles (owner, 30 Nov 2026: "C: Full films, approved Parler voice")
+
+- The live titles' films use the cinematic route (`eav orchestrate`: scene-timing, plan-shots, stills, one Wan clip per
+  scene, cue, `film --shots`, qc) on the **owner-approved Parler narration** already made for Listen. No new
+  ElevenLabs narration and no ElevenLabs credits for these films.
+- This amends the cinematic film spec's narration rule ("Eleven v4", 26 Nov) for these titles. The audiovisual lane
+  builds the tool that cuts an approved narration job into scene voice (`film/film-NN/voice/<scene>.wav`), bound to
+  the approved take set, and lets scene-timing and plan-shots place cuts on measured breaths so R1 holds at Parler's
+  slower pace (more stills per scene, still one Wan clip).
+- Until that tool lands, the integration line holds Phase 1 for the other titles (thakurda pilot specs stay as they are).
+- Owner, 30 Nov: shots may run under 4 s where R1 needs a new picture; 1 candidate per shot; keep the Modal caps and finish the rest on Colab (live titles first, no new money).
+- **Superseded (owner, 30 Nov 2026, recorded on the integration line, f8c15944 / d959f6d1):** the playback voice is
+  ElevenLabs (Subhajit for Bengali, Sakshi a little faster for English; Subhajit plus auditioned character voices;
+  within the monthly allowance only). Agreed with the integration line (30 Nov): ONE ElevenLabs narration per
+  title serves Listen and the film; `eav scene-voice` cuts the film scene voices from it (made engine-neutral in the
+  narration plan's Tasks 2-4), so films need no second generation. The Eleven v4 passage route (`import-take`)
+  stays for titles that use it. The film-estimate hold, 1 candidate per shot, shorter shots and the R1 minimum
+  apply to every film.

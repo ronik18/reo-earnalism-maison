@@ -237,23 +237,27 @@ def title(request, locale, identifier):
         if pair.get('back'):back_cover='/api/v1/staff/draft-covers/'+pair['back']['asset_id']
     download_bootstrap = {"edition_revision_id":edition["edition_revision_id"],"unit_ids":[u["unit_id"] for u in units],"units":[{"unit_id":u["unit_id"],"title":u["title"]} for u in units],"formats":edition["downloadable_formats"],"title":edition["title"],"locale":edition["locale"]} if django_settings.FEATURES.get("offline_text_audio") and edition["published_at"] and request.user.is_authenticated else None
     sample = public_preview_data(request, edition) if django_settings.FEATURES.get("audio") else {}
-    listen_ready, watch_ready = media_formats_ready(edition)
+    audio_ready, film_ready = story_modes_ready(edition)
     reader_ready = bool(units) and "reader" in edition["formats"]  # text exists; access is a separate question
     reader_url = reverse("web:reader", args=[locale, edition["edition_id"], units[0]["unit_id"]]) if reader_ready else None
     read_needs_sign_in = reader_ready and not (reader_access or edition["preview_available"]) and not request.user.is_authenticated
     if read_needs_sign_in:
         reader_url = reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": reader_url})
-    title_formats = [
-        {"kind": "read", "available": reader_ready, "url": reader_url, "needs_sign_in": read_needs_sign_in},
-        {"kind": "listen", "available": listen_ready, "url": reverse("web:player", args=[locale, edition["edition_id"]]) if listen_ready else None},
-        {"kind": "film", "available": watch_ready, "url": reverse("web:video", args=[locale, edition["edition_id"]]) if watch_ready else None},
-    ]
+    play_ready = audio_ready or film_ready
+    play_url = play_story_url(request, locale, edition["edition_id"], sample) if play_ready else None
+    title_formats = [{"kind": "read", "available": reader_ready, "url": reader_url, "needs_sign_in": read_needs_sign_in}]
+    if play_ready or MEDIA_FORMATS & set(edition["formats"]):
+        # Offered but not ready (switched off, or a staff draft's film): "Play story · Coming soon"; no media offered: no item.
+        media_label = "format_film_and_audio" if audio_ready and film_ready else "format_audio" if audio_ready else "film"
+        title_formats.append({"kind": "play", "available": play_ready, "url": play_url, "media_label": media_label})
+    if play_ready:
+        units = [{**unit, "play_url": play_story_url(request, locale, edition["edition_id"], sample, unit["unit_id"])} for unit in units]
     length = {"minutes": read_minutes(total_read_chars(edition["edition_revision_id"])), "parts": len(units)}
     from learning.classroom import is_teacher
     creators = edition_creators(edition["edition_id"])
     # A one-part story whose only unit is named after the book needs no Contents list.
     single_unit_is_book = len(units) == 1 and " ".join(str(units[0].get("title") or "").split()).casefold() == " ".join(str(edition["title"]).split()).casefold()
-    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=listen_ready, video_available=watch_ready, audio_sample=sample.get("audio"), allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
+    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready, play_url=play_url, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
 
 
 READ_CHARS_PER_MINUTE = 900  # The one Python estimate: title length, preview ending. The reader toolbar's own copy is client/state.ts minutesRemaining.
@@ -263,6 +267,28 @@ def media_formats_ready(edition):
     """(listen, watch): the format is switched on and offered; edition["formats"] is already limited to formats backed by a ready asset (library.services.available_formats). One rule for the title page, the player link and the preview ending."""
     formats = edition.get("formats", [])
     return bool(django_settings.FEATURES.get("audio")) and "audio" in formats, bool(django_settings.FEATURES.get("video")) and "video" in formats
+
+
+def story_modes_ready(edition):
+    """(audio_ready, film_ready) for Play story. Film is ready only for the film that attach_audiovisual_film
+    published on the live revision: media_formats_ready and a published_at (a staff draft film never counts).
+    The one rule for title(), preview_ending(), the reader switch and play() (spec 4.1)."""
+    audio_ready, film_ready = media_formats_ready(edition)
+    return audio_ready, film_ready and bool(edition.get("published_at"))
+
+
+MEDIA_FORMATS = {"audio", "video"}
+
+
+def play_story_url(request, locale, edition_id, sample, unit_id=None):
+    """Where ▶ Play story goes (owner Q4): members open /play/; a signed-out visitor hears the approved public sample
+    where one exists, otherwise signs in and returns to /play/. A part is kept on the member and sign-in paths."""
+    play = reverse("web:play", args=[locale, edition_id]) + ("?" + urlencode({"unit_id": unit_id}) if unit_id else "")
+    if request.user.is_authenticated:
+        return play
+    if sample and sample.get("audio"):
+        return reverse("web:play-preview", args=[locale, edition_id])
+    return reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": play})
 
 
 def total_read_chars(revision_id):
@@ -296,12 +322,14 @@ def crlf_indexes(paragraphs):
 
 def preview_ending(request, locale, edition_id, edition, document, destination):
     """Fields for the signed-out preview ending: title, minutes left, and the other formats that really exist."""
-    listen, watch = media_formats_ready(edition)
-    fields = {"edition_title": edition.get("title", ""), "formats": {"listen": listen, "watch": watch},
+    audio_ready, film_ready = story_modes_ready(edition)
+    play = audio_ready or film_ready
+    fields = {"edition_title": edition.get("title", ""), "formats": {"play": play},
               "remaining_minutes": remaining_read_minutes(edition["edition_revision_id"], sum(len(p["text"]) for p in document.get("paragraphs", [])))}
-    for flag, name, url_name in ((listen, "listen", "web:player"), (watch, "watch", "web:video")):
-        if flag:
-            fields[name + "_sign_in_url"] = reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": reverse(url_name, args=[locale, edition_id])})
+    if play:
+        # The visitor is signed out here: the public sample where one exists, otherwise sign-in back to /play/ (owner Q4).
+        sample = public_preview_data(request, edition) if django_settings.FEATURES.get("audio") else {}
+        fields["play_sign_in_url"] = play_story_url(request, locale, edition_id, sample)
     return fields
 
 
@@ -332,14 +360,17 @@ def reader(request, locale, edition_id, unit_id=None):
     index=next((i for i,u in enumerate(units) if u["unit_id"]==str(unit_id)),0)
     bootstrap["previous_unit_url"]=reverse("web:reader",args=[locale,edition_id,units[index-1]["unit_id"]]) if index>0 else None
     bootstrap["next_unit_url"]=reverse("web:reader",args=[locale,edition_id,units[index+1]["unit_id"]]) if index+1<len(units) else None
-    bootstrap["player_url"]=reverse("web:player",args=[locale,edition_id]) if request.user.is_authenticated and django_settings.FEATURES.get("audio") and "audio" in edition["formats"] else None
+    bootstrap["player_url"]=reverse("web:play",args=[locale,edition_id]) if request.user.is_authenticated and django_settings.FEATURES.get("audio") and "audio" in edition["formats"] else None
     format_switch = []
     if request.user.is_authenticated and not document.get("preview"):
-        listen_ready, watch_ready = media_formats_ready(edition)
-        if listen_ready:
-            format_switch.append({"kind": "listen", "url": reverse("web:player", args=[locale, edition_id]) + "?" + urlencode({"unit_id": unit_id})})
-        if watch_ready:
-            format_switch.append({"kind": "watch", "url": reverse("web:video", args=[locale, edition_id]) + "?" + urlencode({"unit_id": unit_id})})
+        audio_ready, film_ready = story_modes_ready(edition)
+        if audio_ready or film_ready:
+            # One Play story item. Its URL carries no mode (owner Q1): the client applies Save-Data to initial_mode first.
+            prefs = _play_preferences(request.user)
+            initial = _initial_mode(audio_ready=audio_ready, film_ready=film_ready, requested=None,
+                                    low_data=bool(prefs.low_data_mode) or _save_data(request), remembered=prefs.play_mode)
+            format_switch.append({"kind": "play", "url": reverse("web:play", args=[locale, edition_id]) + "?" + urlencode({"unit_id": unit_id}),
+                                  "audio_ready": audio_ready, "film_ready": film_ready, "initial_mode": initial})
     destination = request.get_full_path()
     if document.get("preview") and document.get("boundary"):
         boundary = document["boundary"]
@@ -1069,7 +1100,7 @@ def series(request, locale, slug=None):
                 if progress['format']=='reader':
                     item['resume_url']=reverse('web:reader',args=[locale,item['edition_id'],loc['unit_id']])+'?'+urlencode({'anchor':loc.get('anchor_id',''),'offset':loc.get('offset_chars',0)})
                 elif progress['format']=='audio' and django_settings.FEATURES.get('audio'):
-                    item['resume_url']=reverse('web:player',args=[locale,item['edition_id']])+'?'+urlencode({'unit_id':loc['unit_id'],'position_ms':loc.get('position_ms',0)})
+                    item['resume_url']=reverse('web:play',args=[locale,item['edition_id']])+'?'+urlencode({'unit_id':loc['unit_id'],'position_ms':loc.get('position_ms',0),'mode':'audio'})
                 if item['resume_url']:break
             states[item['edition_id']]=item
         return page(request,locale,"web/series.html",collection=data,cards=data["items"],series_progress=states,content_locale=request.GET.get("content_locale", ""),active_nav="series")
@@ -1078,68 +1109,106 @@ def series(request, locale, slug=None):
     return page(request,locale,"web/series.html",collections=[item for item in data["items"] if item.get("kind")=="series"],next_cursor=data["next_cursor"],active_nav="series")
 
 
-@require_GET
-@domain_view
-def video(request,locale,edition_id):
-    from library.services import edition_detail
-    edition=edition_detail(edition_id,territory=trusted_territory(request),user=request.user)
-    boot={"edition_id":str(edition_id),"edition_revision_id":edition["edition_revision_id"],"title":edition["title"],"locale":edition["locale"],"enabled":False,"title_url":reverse("web:title",args=[locale,edition_id]),"authenticated":request.user.is_authenticated}
-    next_cursor = None
-    if django_settings.FEATURES.get("video") and "video" in edition["formats"]:
-        if not request.user.is_authenticated:
-            boot["sign_in_url"] = reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": request.get_full_path()})
+PLAY_MODES = ("film", "audio")
+UNENTITLED = {"entitlement_required", "access_denied", "email_verification_required"}
+
+
+def _uuid_or_none(value):
+    try:
+        return UUID(str(value)) if value else None
+    except ValueError:
+        return None
+
+
+def _reviewing_draft(user, edition):
+    """True only for a draft reviewer (can_review_draft) on a revision that is not live: the staff film check."""
+    from library.models import Revision
+    from library.services import _live, can_review_draft
+    revision = Revision.objects.filter(pk=edition["edition_revision_id"]).first()
+    return bool(revision and not _live(revision) and can_review_draft(user, revision))
+
+
+def _play_preferences(user):
+    """The member's Preferences row, created on first use. Two tabs opening at once can both miss the row;
+    the loser of the insert race re-reads the winner's row instead of failing the page."""
+    from django.db import IntegrityError, transaction
+    from accounts.models import Preferences
+    row = Preferences.objects.filter(user=user).first()
+    if row is not None:
+        return row
+    try:
+        with transaction.atomic():
+            return Preferences.objects.create(user=user)
+    except IntegrityError:
+        return Preferences.objects.get(user=user)
+
+
+def _film_bootstrap(request, locale, edition, unit_id=None):
+    """Today's film page bootstrap (formerly video()), or None when the title has no published film.
+    The one exception is a staff reviewer opening a draft film with an explicit ?mode=film, as /watch/ allowed.
+    A refused grant reports entitled False with its reason instead of raising. A path unit_id wins over ?unit_id."""
+    edition_id = edition["edition_id"]
+    film_ready = story_modes_ready(edition)[1]
+    staff_draft = (not film_ready and request.GET.get("mode") == "film" and media_formats_ready(edition)[1]
+                   and _reviewing_draft(request.user, edition))
+    if not (film_ready or staff_draft):
+        return None
+    boot={"edition_id":str(edition_id),"edition_revision_id":edition["edition_revision_id"],"title":edition["title"],"locale":edition["locale"],"enabled":False,"title_url":reverse("web:title",args=[locale,edition_id]),"authenticated":request.user.is_authenticated,"entitled":True,"reason":None,"draft_review":staff_draft}
+    from core.api import DomainError
+    from library.models import Asset
+    from library.services import authorize_revision
+    from library.stream import customer_host
+    from django.db.models import F
+    from core.pagination import paginate_queryset
+    from reader.models import Progress
+    try:
+        revision = authorize_revision(request.user, edition["edition_revision_id"], "video", territory=trusted_territory(request))
+        from library.services import video_provider
+        provider = video_provider()
+        rows = Asset.objects.filter(revision=revision, kind="video", provider=provider, state="ready", unit__isnull=False, duration_ms__gt=0).select_related("unit").annotate(video_ordinal=F("unit__ordinal"))
+        if provider == "stream":
+            rows = rows.filter(duration_ms=F("unit__duration_ms"))
+        selected = None
+        # A malformed ?asset or ?unit_id is treated as absent, never as a 404 for the whole page.
+        wanted_asset = _uuid_or_none(request.GET.get("asset"))
+        wanted_unit = unit_id or _uuid_or_none(request.GET.get("unit_id"))
+        if wanted_asset:
+            selected = rows.filter(pk=wanted_asset).first()
+        elif wanted_unit:
+            selected = rows.filter(unit_id=wanted_unit).order_by("id").first()
         else:
-            from core.api import DomainError
-            from library.models import Asset
-            from library.services import authorize_revision
-            from library.stream import customer_host
-            from django.db.models import F
-            from core.pagination import paginate_queryset
-            from reader.models import Progress
-            try:
-                revision = authorize_revision(request.user, edition["edition_revision_id"], "video", territory=trusted_territory(request))
-                from library.services import video_provider
-                provider = video_provider()
-                rows = Asset.objects.filter(revision=revision, kind="video", provider=provider, state="ready", unit__isnull=False, duration_ms__gt=0).select_related("unit").annotate(video_ordinal=F("unit__ordinal"))
-                if provider == "stream":
-                    rows = rows.filter(duration_ms=F("unit__duration_ms"))
-                selected = None
-                if request.GET.get("asset"):
-                    selected = rows.filter(pk=UUID(request.GET["asset"])).first()
-                elif request.GET.get("unit_id"):
-                    selected = rows.filter(unit_id=UUID(request.GET["unit_id"])).order_by("id").first()
-                else:
-                    saved = Progress.objects.filter(user=request.user, edition_id=edition_id, revision=revision, format="video").values_list("location", flat=True).first()
-                    if isinstance(saved, dict) and saved.get("unit_id"):
-                        selected = rows.filter(unit_id=saved["unit_id"]).order_by("id").first()
-                chapter_page = paginate_queryset(request, rows, "video-chapters:"+str(revision.id), ordering="video_ordinal", maximum=100)
-                assets = chapter_page["items"]
-                if selected is not None and all(asset.id != selected.id for asset in assets):
-                    assets = [selected, *assets]
-                captioned = set(Asset.objects.filter(revision=revision, kind="video_captions", state="ready", unit_id__in=[asset.unit_id for asset in assets]).values_list("unit_id", flat=True))
-                chapters = [{"asset_id":str(asset.id), "unit_id":str(asset.unit_id), "duration_ms":asset.duration_ms, "title":asset.unit.title, "provider":asset.provider,
-                             "sha256":asset.sha256 if asset.provider == "r2" else None,
-                             "captions_url":f"/api/v1/content/video-captions/{asset.id}" if asset.provider == "r2" and asset.unit_id in captioned else None} for asset in assets]
-                next_cursor = chapter_page["next_cursor"]
-                if chapters:
-                    boot.update(enabled=True, chapters=chapters, asset_id=chapters[0]["asset_id"], unit_id=chapters[0]["unit_id"], duration_ms=chapters[0]["duration_ms"])
-                    if provider == "stream":
-                        boot["stream_customer_host"] = customer_host()
-                    if selected:
-                        boot["start_asset_id"] = str(selected.id)
-                        # The reader's Watch switch opens the film at the mapped place: an integer within the film.
-                        raw_start = request.GET.get("position_ms", "")
-                        if raw_start.isascii() and raw_start.isdigit() and len(raw_start) <= 12:
-                            boot["start_ms"] = min(int(raw_start), selected.duration_ms)
-            except DomainError as exc:
-                if exc.code not in {"entitlement_required", "access_denied", "email_verification_required"}:
-                    raise
+            saved = Progress.objects.filter(user=request.user, edition_id=edition_id, revision=revision, format="video").values_list("location", flat=True).first()
+            if isinstance(saved, dict) and saved.get("unit_id"):
+                selected = rows.filter(unit_id=saved["unit_id"]).order_by("id").first()
+        chapter_page = paginate_queryset(request, rows, "video-chapters:"+str(revision.id), ordering="video_ordinal", maximum=100)
+        assets = chapter_page["items"]
+        if selected is not None and all(asset.id != selected.id for asset in assets):
+            assets = [selected, *assets]
+        captioned = set(Asset.objects.filter(revision=revision, kind="video_captions", state="ready", unit_id__in=[asset.unit_id for asset in assets]).values_list("unit_id", flat=True))
+        chapters = [{"asset_id":str(asset.id), "unit_id":str(asset.unit_id), "duration_ms":asset.duration_ms, "title":asset.unit.title, "provider":asset.provider,
+                     "sha256":asset.sha256 if asset.provider == "r2" else None,
+                     "captions_url":f"/api/v1/content/video-captions/{asset.id}" if asset.provider == "r2" and asset.unit_id in captioned else None} for asset in assets]
+        boot["next_cursor"] = chapter_page["next_cursor"]
+        if chapters:
+            boot.update(enabled=True, chapters=chapters, asset_id=chapters[0]["asset_id"], unit_id=chapters[0]["unit_id"], duration_ms=chapters[0]["duration_ms"])
+            if provider == "stream":
+                boot["stream_customer_host"] = customer_host()
+            if selected:
+                boot["start_asset_id"] = str(selected.id)
+                # The reader's switch opens the film at the mapped place: an integer within the film.
+                raw_start = request.GET.get("position_ms", "")
+                if raw_start.isascii() and raw_start.isdigit() and len(raw_start) <= 12:
+                    boot["start_ms"] = min(int(raw_start), selected.duration_ms)
+    except DomainError as exc:
+        if exc.code not in UNENTITLED:
+            raise
+        boot.update(entitled=False, reason=exc.code)
     if "reader" in edition["formats"]:
         boot["reader_url"]=reverse("web:reader-start",args=[locale,edition_id])
         boot["reader_unit_url"]=reverse("web:reader",args=[locale,edition_id,UUID(int=0)]).replace(str(UUID(int=0)),"{unit_id}")
-    if django_settings.FEATURES.get("audio") and "audio" in edition["formats"]:
-        boot["player_url"]=reverse("web:player",args=[locale,edition_id])
-    return page(request,locale,"web/video.html",edition=edition,bootstrap=boot,next_cursor=next_cursor,focused=True,active_nav="series")
+    if story_modes_ready(edition)[0]:
+        boot["player_url"]=reverse("web:play",args=[locale,edition_id])+"?"+urlencode({"mode":"audio"})
+    return boot
 
 
 @require_GET
@@ -1193,7 +1262,7 @@ def audio_preview(request, locale, edition_id):
     clip = sample.get("audio")
     if not clip or not clip.get("unit_id"):
         raise DomainError("preview_unavailable", "This preview is unavailable.", 404)
-    full_player_url = reverse("web:player", args=[locale, edition_id]) + "?" + urlencode({"unit_id": clip["unit_id"]})
+    full_player_url = reverse("web:play", args=[locale, edition_id]) + "?" + urlencode({"unit_id": clip["unit_id"], "mode": "audio"})
     bootstrap = {"edition_id": str(edition_id), "edition_revision_id": edition["edition_revision_id"],
                  "title": edition["title"], "locale": edition["locale"], "preview": clip,
                  "chapters": [{key: clip[key] for key in ("asset_id", "unit_id", "duration_ms", "sha256", "quality_kbps")} | {"title": text("listen_sample", locale)}],
@@ -1205,28 +1274,131 @@ def audio_preview(request, locale, edition_id):
     return page(request, locale, "web/player.html", edition=edition, bootstrap=bootstrap, active_nav="explore", focused=True)
 
 
-@require_GET
-@member_required
-@domain_view
-def player(request, locale, edition_id, unit_id=None):
-    from library.services import edition_detail,media_chapters
-    if not django_settings.FEATURES.get("audio"):
-        return error_page(request,locale,"not_available",404)
-    edition=edition_detail(edition_id,territory=trusted_territory(request),user=request.user)
-    chapters=media_chapters(request.user,edition["edition_revision_id"],territory=trusted_territory(request))
-    if not chapters:return error_page(request,locale,"not_available",404)
-    bootstrap={"edition_id":str(edition_id),"edition_revision_id":edition["edition_revision_id"],"title":edition["title"],"locale":edition["locale"],"chapters":chapters,"reader_url":reverse("web:reader-start",args=[locale,edition_id])}
+def _audio_bootstrap(request, locale, edition, unit_id=None):
+    """Today's audio player bootstrap (formerly player()), or None when the title has no ready audio.
+    A refused grant reports entitled False with its reason instead of raising."""
+    from core.api import DomainError
+    from library.services import media_chapters,catalog_card
+    if not story_modes_ready(edition)[0]:
+        return None
+    edition_id=edition["edition_id"]
+    try:
+        chapters=media_chapters(request.user,edition["edition_revision_id"],territory=trusted_territory(request))
+    except DomainError as exc:
+        if exc.code not in UNENTITLED:
+            raise
+        return {"entitled":False,"reason":exc.code}
+    if not chapters:
+        return None
+    bootstrap={"edition_id":str(edition_id),"edition_revision_id":edition["edition_revision_id"],"title":edition["title"],"locale":edition["locale"],"chapters":chapters,"reader_url":reverse("web:reader-start",args=[locale,edition_id]),"entitled":True,"reason":None}
     if edition.get("cover"):bootstrap.update(cover_url=edition["cover"]["url"],cover_width=edition["cover"]["width"],cover_height=edition["cover"]["height"])
-    from library.services import catalog_card
     creators=catalog_card(edition_id,territory=trusted_territory(request),user=request.user).get("creators") or []
     if creators:bootstrap["author"]=", ".join(creators)
-    selected=next((chapter for chapter in chapters if chapter["asset_id"]==request.GET.get("asset") or chapter["unit_id"]==str(unit_id or request.GET.get("unit_id"))),None)
+    wanted_unit=str(unit_id or request.GET.get("unit_id"))
+    selected=next((chapter for chapter in chapters if chapter["asset_id"]==request.GET.get("asset") or chapter["unit_id"]==wanted_unit),None)
     if selected:
         try:start=max(0,min(selected["duration_ms"],int(request.GET.get("position_ms","0"))))
         except (TypeError,ValueError):start=0
         bootstrap.update(start_asset_id=selected["asset_id"],start_ms=start)
     bootstrap.update(reader_available="reader" in edition["formats"],authenticated=True,title_url=reverse("web:title",args=[locale,edition_id]),sign_in_url=reverse("web:sign-in",args=[locale])+"?"+urlencode({"return_to":request.get_full_path()}),pass_url=reverse("web:pass",args=[locale]))
-    return page(request,locale,"web/player.html",edition=edition,bootstrap=bootstrap,active_nav="explore",focused=True)
+    return bootstrap
+
+
+def _initial_mode(*, audio_ready, film_ready, requested, low_data, remembered):
+    """'film' | 'audio' (spec 4.2). Rule 1 (only one mode ready) first; then low data wins over every mode a
+    server or link supplies; then an explicit ?mode, the remembered choice, and the default Film."""
+    if audio_ready != film_ready:
+        return "film" if film_ready else "audio"
+    if low_data:
+        return "audio"
+    if requested in PLAY_MODES:
+        return requested
+    if remembered in PLAY_MODES:
+        return remembered
+    return "film"
+
+
+def _save_data(request):
+    return request.headers.get("Save-Data", "").strip().lower() == "on"
+
+
+@require_GET
+@member_required
+@domain_view
+def play(request, locale, edition_id, unit_id=None):
+    """One Play story player (Film | Audio only) over today's audio and film bootstraps."""
+    from library.services import edition_detail
+    edition=edition_detail(edition_id,territory=trusted_territory(request),user=request.user)
+    prefs=_play_preferences(request.user)
+    audio=_audio_bootstrap(request,locale,edition,unit_id)
+    film=_film_bootstrap(request,locale,edition,unit_id)
+    if audio is None and film is None:
+        return error_page(request,locale,"not_available",404)
+    modes={name:{"ready":boot is not None,"entitled":bool(boot and boot["entitled"]),"reason":boot["reason"] if boot else None}
+           for name,boot in (("film",film),("audio",audio))}
+    ready=[mode for mode in modes.values() if mode["ready"]]
+    any_entitled=any(mode["entitled"] for mode in ready)
+    # Film is free (owner Q2): the Pass panel names audio, so it shows only when the audio mode is the one refused.
+    audio_needs_pass=modes["audio"]["ready"] and modes["audio"]["reason"]=="entitlement_required"
+    if not any_entitled and (not audio_needs_pass or any(mode["reason"]!="entitlement_required" for mode in ready)):
+        return error_page(request,locale,next((mode["reason"] for mode in ready if mode["reason"]!="entitlement_required"),"entitlement_required"),403)
+    requested=request.GET.get("mode")
+    staff_draft=bool(film and film.get("draft_review"))
+    low_data=bool(prefs.low_data_mode) or _save_data(request)
+    playable={name:mode["ready"] and (mode["entitled"] or not any_entitled) for name,mode in modes.items()}
+    initial=_initial_mode(audio_ready=playable["audio"],film_ready=playable["film"],requested=requested,
+                          low_data=low_data and not staff_draft,remembered=prefs.play_mode)
+    play_url=reverse("web:play",args=[locale,edition_id])
+    pass_url=reverse("web:pass",args=[locale])+"?"+urlencode({"return_to":play_url})
+    reader_url=reverse("web:reader-start",args=[locale,edition_id]) if "reader" in edition["formats"] else None
+    bootstrap={"edition_id":str(edition_id),"edition_revision_id":edition["edition_revision_id"],"title":edition["title"],"locale":edition["locale"],
+               "initial_mode":initial,"explicit_mode":requested in PLAY_MODES,"remembered_mode":prefs.play_mode,"low_data":low_data,
+               "modes":modes,"audio":audio if audio and audio["entitled"] else None,"film":film if film and film["entitled"] else None,
+               "reader_url":reader_url,"title_url":reverse("web:title",args=[locale,edition_id]),"pass_url":pass_url,"preferences_version":prefs.version}
+    next_cursor=film.pop("next_cursor",None) if film else None
+    pass_panel={"message":text("play_part_of_pass",locale),"pass_url":pass_url,"reader_url":reader_url} if not any_entitled else None
+    return page(request,locale,"web/play.html",edition=edition,bootstrap=bootstrap,next_cursor=next_cursor,pass_panel=pass_panel,pass_url=pass_url,
+                play_part_of_pass=text("play_part_of_pass",locale),active_nav="explore",focused=True)
+
+
+def _redirect_to_play(request, locale, edition_id, unit_id=None, mode=None, preview=False, permanent=False):
+    """Old /listen/ and /watch/ links: the whole query string is kept and mode is added only when it is missing.
+    No access check here; /play/ does its own, so a redirect reveals nothing about a title."""
+    from django.http import HttpResponsePermanentRedirect
+    if locale not in ("en", "bn"):
+        raise Http404
+    if preview:
+        target = reverse("web:play-preview", args=[locale, edition_id])
+    elif unit_id is not None:
+        target = reverse("web:play-unit", args=[locale, edition_id, unit_id])
+    else:
+        target = reverse("web:play", args=[locale, edition_id])
+    query = request.META.get("QUERY_STRING", "")
+    if mode and "mode" not in request.GET:
+        query = query + ("&" if query else "") + urlencode({"mode": mode})
+    if query:
+        target += "?" + query
+    return (HttpResponsePermanentRedirect if permanent else HttpResponseRedirect)(target)
+
+
+@require_GET
+def listen_redirect(request, locale, edition_id):
+    return _redirect_to_play(request, locale, edition_id, mode="audio", permanent=False)
+
+
+@require_GET
+def listen_unit_redirect(request, locale, edition_id, unit_id):
+    return _redirect_to_play(request, locale, edition_id, unit_id=unit_id, mode="audio", permanent=False)
+
+
+@require_GET
+def watch_redirect(request, locale, edition_id):
+    return _redirect_to_play(request, locale, edition_id, mode="film", permanent=False)
+
+
+@require_GET
+def listen_preview_redirect(request, locale, edition_id):
+    return _redirect_to_play(request, locale, edition_id, preview=True, permanent=False)
 
 
 @require_GET

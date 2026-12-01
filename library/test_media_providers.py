@@ -222,6 +222,31 @@ class ServingRenditionsTests(TestCase):
         result=mappings(self.user,self.revision.id)
         self.assertEqual([m['asset_id'] for m in result['maps']],[str(high.id)])
 
+    def low_data(self,on):
+        from accounts.models import Preferences
+        Preferences.objects.filter(user=self.user).update(low_data_mode=on)
+        self.user=get_user_model().objects.get(pk=self.user.pk)
+
+    def test_low_data_picks_the_48_rendition(self):
+        self.two_renditions(96);self.low_data(True)
+        chapter=svc.media_chapters(self.user,self.revision.id)[0]
+        self.assertEqual((chapter['asset_id'],chapter['quality_kbps']),(str(self.asset.id),48))
+
+    def test_low_data_off_keeps_the_quality_preference(self):
+        high=self.two_renditions(96);self.low_data(False)
+        chapter=svc.media_chapters(self.user,self.revision.id)[0]
+        self.assertEqual((chapter['asset_id'],chapter['quality_kbps']),(str(high.id),96))
+
+    def test_low_data_with_only_96_plays_96(self):
+        self.set_kbps(96);self.prefer(96);self.live();self.low_data(True)
+        chapters=svc.media_chapters(self.user,self.revision.id)
+        self.assertEqual([(c['asset_id'],c['quality_kbps']) for c in chapters],[(str(self.asset.id),96)])
+
+    def test_low_data_mappings_follow_the_48_rendition(self):
+        self.two_renditions(96);self.low_data(True)
+        result=mappings(self.user,self.revision.id)
+        self.assertEqual([m['asset_id'] for m in result['maps']],[str(self.asset.id)])
+
     def test_mappings_asset_id_returns_that_renditions_map(self):
         high=self.two_renditions(96)
         low=mappings(self.user,self.revision.id,asset_id=self.asset.id)

@@ -215,3 +215,15 @@ Interface order: root's contract and config come first, then the backend endpoin
   - Django tests for the page markup, the `from=` links, the privacy section and control, and `web/test_english_interface.py`.
 - **Contract:** a `client/contracts.test.mjs` test for the path, schemas, rate policy and examples, plus the contract SQL validation.
 - **Integration (root):** carousel CTA → sign-in → chapter → switch, and the counters read back.
+
+## Amendment, Play story (30 Nov 2026)
+
+Owner-approved with the Play story design ([`2026-11-30-play-story-design.md`](2026-11-30-play-story-design.md), §9 and its "Owner approval and answers" section). Listen and Watch become one Play story player with a Film | Audio only switch. The event table in §2 is left as written; build it with these changes:
+
+- **The `format` vocabulary stays `read | listen | watch`.** `listen` means Play story in Audio only and `watch` means Play story in Film. The database check constraint and the field table stay valid.
+- **`format_switched`** fires when **▶ Play story** is clicked (title page, reader switch, preview ending). Its `format` is the mode the player will open in: `initial_mode` from the bootstrap, or `listen` if not yet known.
+- **`preview_started`** with `format=listen` fires on `/play/<e>/preview/`, as it would have on `/listen/<e>/preview/`.
+- **New event `play_mode_changed`:** `title` required, `format` `listen|watch` (the new mode), sent by the player island on a **manual** switch only. Automatic low-data or screen-off switches are not sent. When the funnel endpoint is added, the `FunnelEvent.event` enum gains `play_mode_changed`.
+- **`auth_completed` path parsing** maps `/play/` to `format=watch` when the return path carries `mode=film`, and to `listen` otherwise.
+
+There are no new fields, no identifiers and no storage. These remain once-per-page-load events. `operations/management/commands/funnel_report.py` needs no change.

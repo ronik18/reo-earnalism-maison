@@ -12,9 +12,12 @@ class PlayerBootstrapTests(TestCase):
         self.client.post('/en/sign-in/', {'email': self.user.email, 'password': 'Test-Only-Password-47', 'password_purpose_consent': 'on', 'password_purpose_version': 'password-account-v1'})
 
     def boot(self):
-        response = self.client.get(f'/en/listen/{self.revision.edition_id}/')
+        legacy = self.client.get(f'/en/listen/{self.revision.edition_id}/')
+        self.assertEqual(legacy.status_code, 302)
+        self.assertEqual(legacy['Location'], f'/en/play/{self.revision.edition_id}/?mode=audio')
+        response = self.client.get(legacy['Location'])
         self.assertEqual(response.status_code, 200)
-        return response.context['bootstrap']
+        return response.context['bootstrap']['audio']
 
     def test_player_bootstrap_carries_author_from_work_creators(self):
         work = self.revision.edition.work

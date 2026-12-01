@@ -5,6 +5,7 @@ import { mountIsland, closePlayer } from "./lifecycle";
 import { api, ApiError, errorText, readBootstrap, session, t } from "./api";
 import { IconButton } from "./icon-button";
 import { currentHighlight, PLAYBACK_EVENT, PLAYBACK_REQUEST_EVENT, type FollowMap, type PlaybackDetail } from "./sentences";
+import type { PlaceHandle, StoryStart } from "./story-state";
 import { mediaMetadataFor, recallSpeed, rememberSpeed, activeMarkerIndex, afterPartEnds, clockLabel, placeTitle, positionLabel, seekTarget, sleepTick, validReturnPath, withRendition } from "./state";
 interface Rendition {
   asset_id: string;
@@ -57,14 +58,28 @@ interface Progress {
   version: number;
   location?: { unit_id: string; position_ms: number };
 }
-function Player({ boot }: { boot: Boot }) {
-  const audio = useRef<HTMLAudioElement>(null);
+/**
+ * The audio player with every control. The free sample page mounts it alone (`mount()`); the Play story island mounts it
+ * with `start` (a handed-over place), `primedAudio` (its one gesture-primed element, used instead of a new one), `onPlace`
+ * (save, pause and read the place for a mode change) and `embedded` (the island draws the eyebrow and heading).
+ * The island also passes `barTitle`, `partLine` and `close` (what its view shows: `islandView` in story-state) and
+ * `onMini`, which hears each change of the minimized state, so the docked island can draw the compact mini-player bar
+ * (story title and part title as compact text in this header, beside Open full player).
+ */
+export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = false, barTitle = false, partLine = true, close = true, onMini }: { boot: Boot; start?: StoryStart; primedAudio?: HTMLAudioElement; onPlace?: (handle: PlaceHandle) => void; embedded?: boolean; barTitle?: boolean; partLine?: boolean; close?: boolean; onMini?: (mini: boolean) => void }) {
+  const [element] = useState(() => primedAudio ?? document.createElement("audio"));
+  const audio = useRef<HTMLAudioElement>(element);
+  const skipRow = useRef<HTMLDivElement>(null);
+  const playedAt = useRef(0);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [speed, setSpeed] = useState(recallSpeed);
   const [mini, setMini] = useState(false);
+  const latestOnMini = useRef(onMini);
+  latestOnMini.current = onMini;
+  useEffect(() => latestOnMini.current?.(mini), [mini]);
   const [, setLocaleVersion] = useState(0);
   const [position, setPosition] = useState(0);
   const [boundaryOpen, setBoundaryOpen] = useState(false);
@@ -290,6 +305,11 @@ function Player({ boot }: { boot: Boot }) {
       .then((p) => {
         if (cancelled) return;
         progress.current = p;
+        const handed = start ? boot.chapters.findIndex((c) => c.unit_id === start.unit_id) : -1;
+        if (start) {
+          void load(Math.max(0, handed), handed >= 0 ? start.position_ms : 0, start.autoplay);
+          return;
+        }
         const found = boot.chapters.findIndex((c) =>
           boot.start_asset_id
             ? c.asset_id === boot.start_asset_id || !!c.renditions?.some((r) => r.asset_id === boot.start_asset_id)
@@ -573,6 +593,83 @@ function Player({ boot }: { boot: Boot }) {
   // a silent gap keeps the last anchor, so the link (and its focus) stays; another chapter drops it
   const followAt = lastFollow.current?.unit_id === chapter?.unit_id && timings?.unit_id === chapter?.unit_id ? lastFollow.current : undefined;
   const playingMarker = activeMarkerIndex(chapter?.markers, position * 1000);
+  /** The media element's events, read through a ref so each one sees this render's state (the element is not React's). */
+  const mediaEvents: Record<string, () => void> = {
+    seeked: () => announce(),
+    play: () => { announce(); setPlaying(true); if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "playing"; },
+    ratechange: syncPositionState,
+    loadedmetadata: () => { syncPositionState(); announce(); },
+    waiting: () => setBuffering(true),
+    canplay: () => setBuffering(false),
+    playing: () => setBuffering(false),
+    pause: () => {
+      announce();
+      setPlaying(false);
+      if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "paused";
+      void persist().catch((e) => setStatus(errorText(e)));
+    },
+    seeking: () => {
+      const el = audio.current;
+      if (el && boot.preview && el.currentTime * 1000 > boot.preview.duration_ms) el.currentTime = boot.preview.duration_ms / 1000;
+    },
+    timeupdate: () => {
+      const el = audio.current;
+      if (el) {
+        if (!el.paused) playedAt.current = performance.now();
+        setPosition(el.currentTime);
+        announce();
+        syncPositionState();
+        if (boot.preview && el.currentTime * 1000 >= boot.preview.duration_ms) {
+          el.pause();
+          if (el.currentTime * 1000 > boot.preview.duration_ms) el.currentTime = boot.preview.duration_ms / 1000;
+          if (!previewEnded.current) { previewEnded.current = true; setBoundaryOpen(true); }
+        }
+      }
+    },
+    ended: () => {
+      if (boot.preview) { if (!previewEnded.current) { previewEnded.current = true; setBoundaryOpen(true); } return; }
+      void persist()
+        .then(() => {
+          if (afterPartEnds(index, boot.chapters.length, endPart.current) === "advance") void load(index + 1, 0, true);
+          else if (endPart.current) {
+            stopTimer();
+            setStatus(t("sleep_finished"));
+          } else applyFade(1);
+        })
+        .catch((e) => setStatus(errorText(e)));
+    },
+    error: () => {
+      void retryExpired();
+    },
+  };
+  const latestEvents = useRef(mediaEvents);
+  latestEvents.current = mediaEvents;
+  useEffect(() => {
+    // One element for the life of this player: the sample page's own, or the island's primed one (it is kept, not destroyed).
+    element.controls = true;
+    element.preload = "metadata";
+    skipRow.current?.before(element);
+    const bound = Object.keys(latestEvents.current).map((name) => [name, () => latestEvents.current[name]?.()] as const);
+    for (const [name, handler] of bound) element.addEventListener(name, handler);
+    onPlace?.({
+      format: "audio",
+      place: () => {
+        const unit = unitAt(activeChapter.current);
+        if (!unit || !progress.current || !element.src) return undefined;
+        return { unit_id: unit.unit_id, position_ms: Math.max(0, Math.min(unit.duration_ms, Math.round(element.currentTime * 1000))), playing: !element.paused && !element.ended, playedAt: playedAt.current };
+      },
+      save: () => persist(),
+      pause: () => element.pause(),
+    });
+    return () => {
+      for (const [name, handler] of bound) element.removeEventListener(name, handler);
+      element.pause();
+      element.remove();
+    };
+  }, []);
+  useEffect(() => {
+    if (chapter) element.setAttribute("aria-label", chapter.title);
+  }, [chapter?.title]);
   if (!chapter) return <p className="notice">{t("not_available")}</p>;
   return (
     <section
@@ -581,16 +678,17 @@ function Player({ boot }: { boot: Boot }) {
     >
       <header>
         <div>
-          <p className="eyebrow">{t("audio")}</p>
-          <h1 lang={boot.locale}>{boot.title}</h1>
-          <p lang={boot.locale}>{chapter.title}</p>
+          {embedded ? null : <><p className="eyebrow">{t("audio")}</p>
+          <h1 lang={boot.locale}>{boot.title}</h1></>}
+          {embedded && barTitle ? <p className="player-bar-title" lang={boot.locale}>{boot.title}</p> : null}
+          {partLine ? <p className={embedded && barTitle ? "player-bar-part" : undefined} lang={boot.locale}>{chapter.title}</p> : null}
           {mini ? null : <p className="fine ai-disclosure">{t("ai_disclosure_audio")}</p>}
         </div>
         <button onClick={() => setMini((v) => !v)} aria-expanded={!mini}>
           {t(mini ? "expand_player" : "minimize_player")}
         </button>
       </header>
-      <button
+      {close ? <button
         onClick={() => {
           void persist(true)
             .catch(() => {})
@@ -598,59 +696,8 @@ function Player({ boot }: { boot: Boot }) {
         }}
       >
         {t("close_player")}
-      </button>
-      <audio
-        ref={audio}
-        controls
-        preload="metadata"
-        aria-label={chapter.title}
-        onSeeked={() => announce()}
-        onPlay={() => { announce(); setPlaying(true); if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "playing"; }}
-        onRateChange={syncPositionState}
-        onLoadedMetadata={() => { syncPositionState(); announce(); }}
-        onWaiting={() => setBuffering(true)}
-        onCanPlay={() => setBuffering(false)}
-        onPlaying={() => setBuffering(false)}
-        onPause={() => {
-          announce();
-          setPlaying(false);
-          if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "paused";
-          void persist().catch((e) => setStatus(errorText(e)));
-        }}
-        onSeeking={() => {
-          const el = audio.current;
-          if (el && boot.preview && el.currentTime * 1000 > boot.preview.duration_ms) el.currentTime = boot.preview.duration_ms / 1000;
-        }}
-        onTimeUpdate={() => {
-          const el = audio.current;
-          if (el) {
-            setPosition(el.currentTime);
-            announce();
-            syncPositionState();
-            if (boot.preview && el.currentTime * 1000 >= boot.preview.duration_ms) {
-              el.pause();
-              if (el.currentTime * 1000 > boot.preview.duration_ms) el.currentTime = boot.preview.duration_ms / 1000;
-              if (!previewEnded.current) { previewEnded.current = true; setBoundaryOpen(true); }
-            }
-          }
-        }}
-        onEnded={() => {
-          if (boot.preview) { if (!previewEnded.current) { previewEnded.current = true; setBoundaryOpen(true); } return; }
-          void persist()
-            .then(() => {
-              if (afterPartEnds(index, boot.chapters.length, endPart.current) === "advance") void load(index + 1, 0, true);
-              else if (endPart.current) {
-                stopTimer();
-                setStatus(t("sleep_finished"));
-              } else applyFade(1);
-            })
-            .catch((e) => setStatus(errorText(e)));
-        }}
-        onError={() => {
-          void retryExpired();
-        }}
-      />
-      <div className="player-skip">
+      </button> : null}
+      <div className="player-skip" ref={skipRow}>
         <IconButton label={t("back_15_seconds")} icon="i-skip-back-15" disabled={busy} onClick={() => skip(-15)} />
         <IconButton label={t("forward_30_seconds")} icon="i-skip-forward-30" disabled={busy} onClick={() => skip(30)} />
       </div>
@@ -788,7 +835,7 @@ export function mount() {
   document.body.classList.add("has-persistent-player");
   mountIsland(
     host,
-    () => <Player boot={readBootstrap<Boot>("player-bootstrap")} />,
+    () => <AudioPlayer boot={readBootstrap<Boot>("player-bootstrap")} />,
     true,
   );
 }

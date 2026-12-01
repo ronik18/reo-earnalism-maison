@@ -42,7 +42,7 @@ from pathlib import Path
 from . import budget, cli, modal_requests, modal_run
 from .record import Record
 
-ALLOWED = ("scene-timing", "plan-shots", "job", "modal-request", "cue", "film", "qc")
+ALLOWED = ("scene-voice", "scene-timing", "plan-shots", "job", "modal-request", "cue", "film", "qc")
 # Flags no orchestrated command may carry: owner and reviewer decisions, overrides, owner-gated cue and Modal steps,
 # and the fix-id routes (a fix id needs the owner).
 REFUSED_FLAGS = ("--approve", "--by", "--reviewer", "--void-keeps", "--feedback", "--abandon", "--reason",
@@ -65,7 +65,7 @@ BUILD = {"stills_build": "stills", "clips_build": "film_clips", "music_build": "
 RUN = {"stills_run": "stills", "clips_run": "film_clips", "music_run": "music"}
 WAITS = {"voice": OPERATOR, "timing": "", "paper_edit": OPERATOR, "plan_review": REVIEWER, "stills_pick": OWNER,
          "cue": "", "scene_film": "", "qc": "", "qc_fix": OPERATOR, "owner_review": OWNER,
-         "owner_changes": OPERATOR, "accepted": ""}
+         "owner_changes": OPERATOR, "accepted": "", "estimate_hold": OPERATOR}
 
 
 class Busy(Exception):
@@ -134,6 +134,8 @@ def load_config(root, path=None) -> dict:
             cfg[key] = str((p.parent / cfg[key]).resolve())
     if "parallel" in cfg:
         check_parallel(cfg["parallel"])
+    if cli.STILLS_CANDIDATES_KEY in cfg:   # Task 8b: 1 to 3 candidates per shot; anything else is refused
+        cli.stills_candidates(root, cfg)
     cfg["_sha256"], cfg["_path"] = hashlib.sha256(raw).hexdigest(), str(p)
     return cfg
 
@@ -476,6 +478,13 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held) -> li
     except (cli.Stop, ValueError, OSError) as e:
         return [Step(sid, "error", OPERATOR, f"{e}", None, None)]
     r = ["--root", str(root)]
+    if state == "voice":   # owner decision C: the approved Parler narration is a local step, once per film
+        argv = cli._scene_voice_argv(rec, root, i, t)
+        if argv:
+            return [Step(sid, state, "", text, argv, None)]
+        pv = cli._parler_voice(rec, root, t)
+        if pv is not None:   # the takes changed since the approval: only the owner approves the current ones
+            return [Step(sid, state, OWNER, text, None, None)]
     if state == "timing":
         return [Step(sid, state, "", text, ["scene-timing", *r, "--film", str(i), "--scene", sid], None)]
     if state == "plan_review":   # prints R1-R3; the approval is the reviewer's (never --approve)
@@ -499,6 +508,8 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held) -> li
         if not config.get("rates"):
             return [Step(sid, state, OPERATOR, "orchestrate.json names no rates.json", None, jid)]
         argv = ["job", kind, *r, "--film", str(i), "--rates", config["rates"], "--spec", str(spec), "--job-id", jid]
+        if kind == "stills" and cli.stills_candidates_set(root, config):   # owner, 30 Nov: "1 candidate per shot"
+            argv += ["--candidates", str(cli.stills_candidates(root, config))]
         if json.dumps(argv) in held:
             return [Step(sid, "cap", OWNER, f"{jid}: a cap stopped its build this month (job exited 3); the owner "
                          "decides; nothing is lowered, split or retried past a cap", None, jid)]
@@ -530,6 +541,53 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held) -> li
     return [Step(sid, state, WAITS.get(state, OPERATOR), text, None, None, paths=paths)]
 
 
+def _film_estimate_hold(rec, root, config, i, steps, ledger, rates) -> list:
+    """Spec C: a film whose batched estimate (cli._film_estimate) passes the title's remaining Modal cap builds no
+    stills, film_clips or music job until the owner records a decision on that figure (film-estimate --record --by,
+    which orchestrate never passes): its BUILD steps become one owner `cap` step with the exact figure. The gate fails
+    closed (fix round 3): while a scene has no timing the estimate is incomplete, and any error estimating or reading
+    the decision holds the same jobs in one operator `estimate_hold` step that names the cause and the next command
+    (an operator wait: never under the owner, never a cap, so no exit 3; final review I1)."""
+    builds = [s for s in steps if s.state in BUILD and s.argv]
+    if not builds:
+        return steps
+    t = cli._film_target(i)
+    stay = [s for s in steps if s not in builds]
+
+    def hold(who, why):
+        return stay + [Step(None, "estimate_hold", who, f"{t}: no stills, film_clips or music job is built yet: {why}",
+                            None, None)]
+    try:
+        if not rates:
+            raise ValueError("orchestrate.json names no readable rates.json")
+        if ledger is None:
+            raise ValueError("the title's ledger cannot be read")
+        est = cli._film_estimate(rec, i, rates, cfg=config)   # the build's own config (--config included)
+        if est is None:
+            film_dir = Path(root) / "film" / t
+            untimed = [sc["scene_id"] for sc in cli._plan(rec)["plan"]["films"][i - 1]["scenes"]
+                       if not cli._timing_path(film_dir, sc["scene_id"]).is_file()]
+            first = cli.scene_state(rec, root, i, untimed[0])[1] if untimed else ""
+            return hold(OPERATOR, f"the film estimate is incomplete: scene(s) {', '.join(untimed)} have no timing "
+                                  f"yet; every scene is timed first, then the film is priced. Next: {first}; then "
+                                  f"{cli.PROG} film-estimate --root {root} --film {i} --rates <rates.json>")
+        cap, spent, left = cli._modal_left(rec, rates, ledger)
+        own = cli._film_modal_usd(rec, ledger, t)   # net of the film's own spend (fix round 3, I2)
+        if est["usd"] - own <= left + 1e-9 or cli.film_estimate_decided(rec, i, est):
+            return steps
+        text = cli._film_estimate_text(rec, est, rates, ledger)
+    except Exception as e:   # fail closed: nothing is built on an estimate that could not be made or read
+        return hold(OPERATOR, f"the film estimate could not be made or its owner decision read ({type(e).__name__}: "
+                              f"{e}); fix the cause, then {cli.PROG} film-estimate --root {root} --film {i} --rates "
+                              "<rates.json>")
+    return stay + [Step(None, "cap", OWNER,
+                        f"{t}: the film estimate US${est['usd']:.2f} (US${est['usd'] - own:.2f} still to spend after "
+                        f"US${own:.2f} of its own jobs) passes the title's remaining Modal cap (US${max(left, 0.0):.2f} "
+                        f"of US${cap:.2f}); no stills, film_clips or music job is built until the owner decides: "
+                        f"{cli.PROG} film-estimate --root {root} --film {i} --rates <rates.json> --record --by <owner> "
+                        f"--quote \"<the owner's words>\". {text}", None, None)]
+
+
 def scan(root, config, now=None) -> list:
     """Every scene's Step (and the title's, once every scene is accepted). Pure: reads the record, the ledger, the
     files and the journal; writes nothing and runs nothing."""
@@ -542,8 +600,10 @@ def scan(root, config, now=None) -> list:
     steps = []
     for i, f in enumerate(films, 1):
         t = cli._film_target(i)
+        film_steps = []
         for sc in f["scenes"]:
-            steps += _scene_steps(rec, root, config, i, t, sc["scene_id"], ledger, rates, month, held)
+            film_steps += _scene_steps(rec, root, config, i, t, sc["scene_id"], ledger, rates, month, held)
+        steps += _film_estimate_hold(rec, root, config, i, film_steps, ledger, rates)
     if steps and all(s.state == "accepted" for s in steps):
         if cli._artifacts(rec, "evidence_draft"):
             steps.append(Step(None, "rights_clearance", OWNER,

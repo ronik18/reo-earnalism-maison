@@ -36,6 +36,7 @@ POLICY_ALIASES=[
     ('GET',r'/api/v1/catalog','/api/v1/search','any'),  # Same view as /search (preflight S14).
     ('GET',r'/(?:en|bn)/(?:search|explore)/','/api/v1/search','any'),  # SSR catalog/search, same query surface.
     ('GET',r'/(?:en|bn)/listen/[^/]+/preview/','/api/v1/content/audio-previews/page','any'),
+    ('GET',r'/(?:en|bn)/play/[^/]+/preview/','/api/v1/content/audio-previews/page','any'),
     ('GET',r'/(?:en|bn)/read/[^/]+/(?:[^/]+/)?','/api/v1/content/previews/page','anonymous'),
 ]
 

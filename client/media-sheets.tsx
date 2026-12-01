@@ -84,9 +84,9 @@ export function FormatSwitch({open, onClose, busy, status, onExact, chapterUrl, 
   </MediaSheet>;
 }
 
-/** The signed-out preview ending: free sign-in that keeps the place, time left, and the other formats that exist. */
-export function PreviewEnding({ title, lang, minutes, formats, signInUrl, listenUrl, watchUrl }: {
-  title: string; lang: string; minutes?: number | null; formats?: { listen?: boolean; watch?: boolean }; signInUrl: string; listenUrl?: string; watchUrl?: string;
+/** The signed-out preview ending: free sign-in that keeps the place, time left, and Play story when it exists. */
+export function PreviewEnding({ title, lang, minutes, formats, signInUrl, playUrl }: {
+  title: string; lang: string; minutes?: number | null; formats?: { play?: boolean }; signInUrl: string; playUrl?: string;
 }) {
   const [before, after] = splitTitleSlot(t("preview_signin_finish"));
   return <>
@@ -94,8 +94,7 @@ export function PreviewEnding({ title, lang, minutes, formats, signInUrl, listen
     {minutes && minutes > 0 ? <p className="fine">{minutes} {t(minutes === 1 ? "preview_minute_left" : "preview_minutes_left")}</p> : null}
     <p className="actions">
       <a className="button" href={validReturnPath(signInUrl)}>{t("sign_in_free")}</a>
-      {formats?.listen && listenUrl ? <a className="button secondary" href={validReturnPath(listenUrl)}>{t("preview_listen_free")}</a> : null}
-      {formats?.watch && watchUrl ? <a className="button secondary" href={validReturnPath(watchUrl)}>{t("preview_watch_free")}</a> : null}
+      {formats?.play && playUrl ? <a className="button secondary" href={validReturnPath(playUrl)}>{t("preview_play_free")}</a> : null}
     </p>
   </>;
 }

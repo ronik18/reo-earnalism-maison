@@ -7,6 +7,7 @@ import json
 import uuid
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import parse_qs, urlsplit
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -17,6 +18,7 @@ from django.utils import timezone
 
 from .i18n import STRINGS, catalogue
 from .views import safe_return, trusted_territory
+from .test_play_story import PlayFixture
 
 
 class ReturnPathTests(SimpleTestCase):
@@ -499,8 +501,13 @@ class ExperienceTests(TestCase):
         self.assertContains(series,'There are no released series')
         self.assertNotContains(series,'Local original stories')
         video=self.client.get(f"/en/watch/{self.edition}/")
-        self.assertContains(video,'"enabled": false')
-        self.assertNotContains(video,'<iframe')
+        self.assertEqual(video.status_code,302)
+        self.assertEqual(video["Location"],f"/en/play/{self.edition}/?mode=film")
+        guest=self.client.get(video["Location"])
+        self.assertEqual(guest.status_code,302)
+        sign_in=urlsplit(guest["Location"])
+        self.assertEqual(sign_in.path,"/en/sign-in/")
+        self.assertEqual(parse_qs(sign_in.query)["return_to"],[f"/en/play/{self.edition}/?mode=film"])
 
     def test_member_home_is_private_and_preview_cannot_bootstrap_protected_navigation(self):
         self.login()
@@ -697,24 +704,39 @@ class TitleFormatRowTests(TestCase):
     def _title(self):
         return self.client.get(f"/en/titles/{self.edition}/").content.decode()
 
-    def test_title_shows_read_listen_film_row_with_coming_soon(self):
-        with override_settings(FEATURES={**settings.FEATURES, "audio": False, "video": False}):
+    def _offered(self, formats):
+        from library import services
+        real = services.edition_detail
+        def detail(*args, **kwargs):
+            return {**real(*args, **kwargs), "formats": list(formats)}
+        return mock.patch("library.services.edition_detail", detail)
+
+    def test_title_shows_read_and_play_story_row_with_coming_soon(self):
+        with override_settings(FEATURES={**settings.FEATURES, "audio": False, "video": False}), self._offered(["reader", "audio", "video"]):
             html = self._title()
         row = html.split('class="format-row"', 1)[1].split("</ul>", 1)[0]
-        self.assertRegex(row, r"Read.*Listen.*Film")
-        self.assertEqual(row.count("Coming soon"), 2)
-        self.assertEqual(row.count("<a "), 1)  # only Read links; the missing formats are plain text
+        self.assertRegex(row, r"Read.*Play story")
+        self.assertNotIn("Listen", row)
+        self.assertEqual(row.count("Coming soon"), 1)
+        self.assertEqual(row.count("<a "), 1)  # only Read links; Play story is plain text until a media format is ready
         soon = re.findall(r'<span class="format-row-item format-row-soon">.*?</span></span>', row)
-        self.assertEqual(len(soon), 2)
+        self.assertEqual(len(soon), 1)
         self.assertTrue(all("href" not in item for item in soon))
 
+    def test_title_row_hides_play_story_when_no_media_is_offered(self):
+        with self._offered(["reader"]):
+            row = self._title().split('class="format-row"', 1)[1].split("</ul>", 1)[0]
+        self.assertNotIn("Play story", row)
+        self.assertNotIn("Coming soon", row)
+
     def test_title_row_links_formats_that_exist(self):
+        self.login()
         with override_settings(FEATURES={**settings.FEATURES, "audio": True, "video": True}), \
                 mock.patch("web.views.media_formats_ready", return_value=(True, False)):
             html = self._title()
         row = html.split('class="format-row"', 1)[1].split("</ul>", 1)[0]
-        self.assertIn(f"/en/listen/{self.edition}/", row)
-        self.assertEqual(row.count("Coming soon"), 1)
+        self.assertIn(f"/en/play/{self.edition}/", row)
+        self.assertNotIn("Coming soon", row)
 
     def _disclosure(self, ready):
         import html as htmllib
@@ -728,26 +750,16 @@ class TitleFormatRowTests(TestCase):
         self.assertEqual(self._disclosure((True, True)), ["The illustrations and narration in this edition's audio and film are AI-generated."])
         self.assertEqual(self._disclosure((False, False)), [])
 
-    def test_player_and_film_disclosure_text_reaches_the_client_and_never_the_media(self):
-        import html as htmllib
-        self.login()
-        for url in (f"/en/listen/{self.edition}/", f"/en/watch/{self.edition}/"):
-            page = htmllib.unescape(self.client.get(url).content.decode())
-            self.assertIn("The narration in this edition's audio is AI-generated.", page)
-            self.assertIn("The illustrations and narration in this edition's film are AI-generated.", page)
-        client_src = "".join(open(f).read() for f in ("client/player.tsx", "client/video.tsx"))
-        self.assertIn('t("ai_disclosure_audio")', client_src)
-        self.assertIn('t("ai_disclosure_film")', client_src)
-        self.assertNotRegex(client_src, r"ai_disclosure[^\n]*(speechSynthesis|SpeechSynthesisUtterance|canvas|<video[^>]*>[^\n]*ai_disclosure)")
-
     def test_read_is_first_action_in_dom_order(self):
+        self.login()
         with mock.patch("web.views.media_formats_ready", return_value=(True, True)):
             html = self._title()
         actions = html.split('<div class="actions">', 1)[1].split("</div>", 1)[0]
         hrefs = re.findall(r'<a [^>]*href="([^"]+)"', actions)
         self.assertIn("/read/", hrefs[0])
-        self.assertLess(actions.index("/read/"), actions.index("/listen/"))
-        self.assertLess(actions.index("/listen/"), actions.index("/watch/"))
+        self.assertLess(actions.index("/read/"), actions.index("/play/"))
+        self.assertNotIn("/listen/", actions)
+        self.assertNotIn("/watch/", actions)
 
     def test_title_shows_length_and_parts(self):
         from library.models import Paragraph
@@ -765,8 +777,8 @@ class TitleFormatRowTests(TestCase):
         switch = html.split('id="reader-format-slot">', 1)[1].split("</nav>", 1)[0]
         self.assertRegex(switch, r'<a [^>]*href="[^"]*"[^>]*aria-current="page">Read</a>')
         self.assertEqual(switch.count('aria-current'), 1)
-        self.assertIn('data-format-switch="listen"', switch)
-        self.assertIn('data-format-switch="watch"', switch)
+        self.assertEqual(switch.count("data-format-switch="), 1)
+        self.assertIn('data-format-switch="play"', switch)
         # the click behaviour (anchor sent, player opened at the returned position) is tested in client/state.test.ts
         with mock.patch("web.views.media_formats_ready", return_value=(False, False)):
             html = self.client.get(f"/en/read/{self.edition}/{self.unit}/").content.decode()
@@ -803,9 +815,10 @@ class TitleFormatRowTests(TestCase):
         self.assertNotIn("href", item)
 
     def test_format_row_separators_are_visible_but_not_announced(self):
-        row = self._title().split('class="format-row"', 1)[1].split("</ul>", 1)[0]
-        self.assertEqual(row.count('<span class="format-sep" aria-hidden="true">·</span>'), 2)
-        self.assertRegex(re.sub(r"<[^>]+>", " ", row), r"Read.*·.*Listen.*·.*Film")
+        with mock.patch("web.views.media_formats_ready", return_value=(True, False)):
+            row = self._title().split('class="format-row"', 1)[1].split("</ul>", 1)[0]
+        self.assertEqual(row.count('<span class="format-sep" aria-hidden="true">·</span>'), 1)
+        self.assertRegex(re.sub(r"<[^>]+>", " ", row), r"Read.*·.*Play story")
 
 
 class ReaderCrlfBootstrapTests(SimpleTestCase):
@@ -821,3 +834,28 @@ class ReaderCrlfBootstrapTests(SimpleTestCase):
         self.assertEqual(text[found['a'][0]:found['a'][0] + 2], '\r\n')
         # The same index space as the sentence offsets the server stores.
         self.assertEqual(split_sentences(text)[1][0], found['a'][0] + 2)
+
+
+class PlayDisclosureTests(PlayFixture, TestCase):
+    """The AI disclosure lines reach the Play story page of a title with ready audio and film, and never the media."""
+    with_film = True
+
+    def test_player_and_film_disclosure_text_reaches_the_client_and_never_the_media(self):
+        import html as htmllib
+        edition = self.revision.edition_id
+        for url, mode in ((f"/en/listen/{edition}/", "audio"), (f"/en/watch/{edition}/", "film")):
+            legacy = self.client.get(url)
+            self.assertEqual(legacy.status_code, 302)
+            self.assertEqual(legacy["Location"], f"/en/play/{edition}/?mode={mode}")
+            response = self.client.get(legacy["Location"])
+            self.assertEqual(response.status_code, 200)
+            boot = response.context["bootstrap"]
+            self.assertTrue(boot["modes"]["audio"]["ready"] and boot["modes"]["film"]["ready"])
+            self.assertEqual(boot["initial_mode"], mode)
+            page = htmllib.unescape(response.content.decode())
+            self.assertIn("The narration in this edition's audio is AI-generated.", page)
+            self.assertIn("The illustrations and narration in this edition's film are AI-generated.", page)
+        client_src = "".join(open(f).read() for f in ("client/player.tsx", "client/video.tsx"))
+        self.assertIn('t("ai_disclosure_audio")', client_src)
+        self.assertIn('t("ai_disclosure_film")', client_src)
+        self.assertNotRegex(client_src, r"ai_disclosure[^\n]*(speechSynthesis|SpeechSynthesisUtterance|canvas|<video[^>]*>[^\n]*ai_disclosure)")

@@ -52,6 +52,15 @@ Each scene's **two-column AV script** (time | audio | visual), shot list and com
 approved before any stills, clips or cues are built. Claude and an independent reviewer approve each
 scene; the owner approves the reference scene and each finished film (owner decision 3, 27 Nov).
 
+0. Parler titles: `scene-voice` (section 5) writes the scene timing from the unit edges; the shots are planned at
+   **Parler pace** (owner, 30 Nov 2026). Cut candidates are unit boundaries, matched clause pauses, measured breaths
+   (0.15 s at -38 dBFS) and one **tail cut** at speech end + 0.3 s, in the R4 tail with no words (the input names it
+   a final shot with `"beats": "tail"` and empty vo). No cut falls mid-word or without a measured pause. Shots may be
+   **shorter than 4 s** (the 27 Nov 4-8 s floor is replaced for these films); R1 (new information at least every 6 s),
+   R2's 6 s density and 12 s ceiling, R3 and R12 (one Wan shot per scene) are unchanged. A stretch over 6 s inside one
+   unpunctuated clause becomes the scene's single Wan shot (chained clips, each with its own `actions`). For an input
+   whose beats leave a stretch over 6 s, `plan-shots` prints the exact stretches and the legal cut times; the
+   deterministic search is `shotplan.r1_min`. Shots with `split: "position"` rows are checked by the reviewer.
 1. Narration for the scene is imported and re-timed (section 5). Then `scene-timing --film N --scene <id>`
    measures it: each retimed passage's pauses are mapped in order to its punctuation (`retime.clauses`), placed
    on the scene by the join's recorded offsets, and written to `film/film-NN/shots/<scene>.timing.json`
@@ -91,7 +100,7 @@ command claims it.
 | Rule | Standard | Enforced by (and what is not) |
 |---|---|---|
 | **R1** New information | No stretch longer than 6 s without a new subject, action or composition. A camera glide alone adds none | `plan-shots`: a non-Wan shot over 6 s, and a Wan shot over 6 s with fewer `actions` than one per 6 s (each a continuation's own action); `qc new_info` (frame similarity on the film) |
-| **R2** Shot density | At least one shot per 6 s of narration (shots = max(ceil(s/6), beats)); 4–8 s per shot, up to 12 s only for a performed action | `plan-shots`: shot count ceil(s/6), non-Wan over 8 s, any shot over 12 s. **Not enforced:** the 4 s minimum and the `beats` term (reviewer only) |
+| **R2** Shot density | At least one shot per 6 s of narration (shots = max(ceil(s/6), beats)); 4–8 s per shot (Parler films: shorter shots allowed, 30 Nov 2026), up to 12 s only for a performed action | `plan-shots`: shot count ceil(s/6), non-Wan over 8 s, any shot over 12 s. **Not enforced:** the 4 s minimum and the `beats` term (reviewer only) |
 | **R3** Peak | One marked peak per scene at 70–85% of the way through, a planted preceding shot that motivates it, at least 4 s on screen, a mark in the sound (silence or a synced effect) | `plan-shots` (position, length, plant); `cue` silences the music there and `qc peak_silence` checks it |
 | **R4** Sound matches picture | Every visible sound source is heard; day/night ambience matches; each scene ends with a J- or L-cut into the next | `qc sound_on_picture` (every sfx a shot lists has a placed entry over that shot); the join leaves a 2 s room-tone tail. **Not enforced:** day/night match and the J/L-cut itself (reviewer only) |
 | **R5** Captions | On by default, muxed as a track (burned-in on request); ≤ 2 lines, ≤ 42 characters per line, 1–7 s per cue, ≤ 15 characters per second for Bengali | `film --shots` writes them within the limits; `qc captions` re-checks the written file |
@@ -137,7 +146,29 @@ never use it on a cinematic film.)
 
 ## 5. Voice first (details: [earnalism-voice.md](earnalism-voice.md))
 
-The standard is Eleven v4, one take per **passage** of 15–30 s: `split-passages film-NN` writes the
+**Parler titles** with an approved narration use `eav scene-voice <job> --root R --film N` instead (details in
+[earnalism-voice.md](earnalism-voice.md)): the scene wavs are cut from the approved take set, and `status`, the cinematic
+flow and `orchestrate` offer `scene-voice` as the voice step (orchestrate runs it once per film; no owner flag). Re-run
+it after any redo or retire. **Before any GPU job**, `eav film-estimate --root R --film N --rates rates.json
+[--candidates 1|3]` prices the R1-minimum plan (shots, Wan shots, clips, US$ and CU) as the jobs orchestrate builds: one
+per scene and kind (`<slug>-<kind>-<scene>`), each with its own set-up (stills chunks and film_clips sessions only where
+one scene needs them; nothing batched across scenes), with the forecast functions `job` reserves by. It is set against
+the title's remaining Modal
+cap (Modal within what is left, the rest in Colab CU: the month's 100 CU by the Colab part, the title's CU cap by the
+whole film's CU, Modal jobs included as the ledger charges them); read-only. The hold applies to **every title** and
+fails closed (controller ruling: the owner's rule is an exact figure before spend). Until every scene of the film has
+timing and the film can be priced, orchestrate builds no stills, film_clips or music job: that is an operator wait
+(`estimate_hold`, listed under the operator with the untimed scenes or the error and the next command; exit 0), so an
+Eleven title's stills wait for its last scene's timing. Once priced, the film's figure less its own stills, film_clips
+and music spend so far is compared with the title's Modal cap left; past it, orchestrate lists the film in its owner
+section (`cap`, exit 3) and builds none of those jobs until `film-estimate ... --record --by <owner> --quote "<words>"`
+records `film_estimate/owner_decided` for exactly this figure (its `estimate_sha256`; a changed figure is a new
+decision; orchestrate refuses `--by`). The hold prices the
+candidate count and Wan limit of the config the build uses (orchestrate's `--config` included). `stills_candidates` in `orchestrate.json`
+(1 to 3) defaults to **1 for a Parler title** (owner, 30 Nov 2026: a shot whose candidate fails a gate or pick is
+redrawn on its own as an `-rN` fix job) and 3 otherwise.
+
+For other titles the standard is Eleven v4, one take per **passage** of 15–30 s: `split-passages film-NN` writes the
 passages, then `import-take` (model id from the title's `voice.json`, `eleven_v4`) retimes each passage
 (punctuation pauses matched by position, with real room tone; `--no-retime` keeps an already-retimed,
 owner-endorsed take as it is, on record), runs `voicecheck` on it (a scene with a failed passage is listed for redo and not
@@ -169,7 +200,10 @@ nothing is guessed.
   lost the veil, sari and age that way). `job stills` refuses an item whose house-style-first prompt
   is estimated over **180 tokens**; keep an item prompt to about 85–90 words. Prompts are positive-only
   (the builder refuses `no`, `not`, `without`, …).
-- Three candidates per shot (`"candidates": 3`, up to 4): `<key>--c1..c3.png`; keys are
+- Candidates per shot: the title's `stills_candidates` (1 for a Parler title, else 3) whenever it is set, applied by
+  every route (orchestrate passes `--candidates N`; a manual `job stills` of a spec with `"scene"` applies the title's
+  count over each item's own `"candidates"`, and a 1-candidate shot is still `<key>--c1`, so pick takes it). A title
+  with neither keeps each item's count (`"candidates": 3`, up to 4): `<key>--c1..c3.png`; keys are
   `<scene_id>-<k>`. A spec carrying a top-level `"scene"` is shot-plan-driven and is refused until that
   scene's plan is approved (R11); a spec without it builds as a pilot or legacy round, so **every
   new-film job declares `"scene"`**.

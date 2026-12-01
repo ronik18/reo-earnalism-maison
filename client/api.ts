@@ -100,6 +100,8 @@ export interface Preferences {
   reader_theme: string;
   reader_typeface: string;
   reader_layout: string;
+  low_data_mode: boolean;
+  play_mode: "" | "film" | "audio";
 }
 export function readBootstrap<T>(id: string): T {
   return JSON.parse(document.getElementById(id)?.textContent || "{}") as T;

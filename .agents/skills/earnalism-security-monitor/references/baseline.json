@@ -80,9 +80,9 @@
     "domain_attribute": false,
     "path": "/"
   },
-  "robots_disallow": ["/api/", "/admin/", "/en/staff/", "/bn/staff/", "/*/read/", "/*/listen/", "/*/watch/", "/*/vault/"],
+  "robots_disallow": ["/api/", "/admin/", "/en/staff/", "/bn/staff/", "/*/read/", "/*/listen/", "/*/watch/", "/*/play/", "/*/vault/"],
   "robots_allow": ["/api/v1/content/covers/"],
-  "sitemap_forbidden_substrings": ["/read/", "/listen/", "/watch/", "/staff/", "/vault/", "/admin/", "/api/"],
+  "sitemap_forbidden_substrings": ["/read/", "/listen/", "/watch/", "/play/", "/staff/", "/vault/", "/admin/", "/api/"],
   "summary_expected": {
     "schema_version": 1,
     "environment": "production",

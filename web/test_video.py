@@ -26,22 +26,30 @@ class VideoScreensTests(TestCase):
     def login(self):
         self.client.post('/en/sign-in/',{'email':self.user.email,'password':'Test-Only-Password-47','password_purpose_consent':'on','password_purpose_version':'password-account-v1'})
 
+    def play(self,query=None):
+        legacy=self.client.get(self.path,query or {})
+        self.assertEqual(legacy.status_code,302);self.assertTrue(legacy['Location'].startswith(f'/en/play/{self.revision.edition_id}/?'));self.assertIn('mode=film',legacy['Location'])
+        return self.client.get(legacy['Location'])
+
     def test_guest_signin_fallback_and_disabled_video_have_no_fake_chapter(self):
-        boot=self.client.get(self.path).context['bootstrap']
-        self.assertFalse(boot['enabled']);self.assertIn('/en/sign-in/',boot['sign_in_url']);self.assertNotIn('chapters',boot)
+        guest=self.play()
+        self.assertEqual(guest.status_code,302)
+        from urllib.parse import parse_qs,urlsplit
+        sign_in=urlsplit(guest['Location']);self.assertEqual(sign_in.path,'/en/sign-in/')
+        self.assertEqual(parse_qs(sign_in.query)['return_to'],[f'/en/play/{self.revision.edition_id}/?mode=film'])
         self.login()
         with override_settings(FEATURES={**settings.FEATURES,'video':False}):
-            boot=self.client.get(self.path).context['bootstrap'];self.assertFalse(boot['enabled']);self.assertNotIn('chapters',boot)
+            boot=self.play().context['bootstrap'];self.assertIsNone(boot['film']);self.assertFalse(boot['modes']['film']['ready'])
 
     def test_video_keyset_and_selected_actual_unit_are_bound_to_this_revision(self):
         self.login()
-        first=self.client.get(self.path,{'limit':1});boot=first.context['bootstrap']
+        first=self.play({'limit':1});boot=first.context['bootstrap']['film']
         self.assertTrue(boot['enabled']);self.assertEqual(boot['stream_customer_host'],'customer-fixture.cloudflarestream.com')
         self.assertEqual(boot['chapters'][0]['unit_id'],str(self.unit.id));self.assertEqual(len(boot['chapters']),1)
-        second=self.client.get(first.context['next_page_url']);self.assertEqual(len(second.context['bootstrap']['chapters']),1)
-        self.assertNotEqual(boot['chapters'][0]['asset_id'],second.context['bootstrap']['chapters'][0]['asset_id'])
+        second=self.client.get(first.context['next_page_url']);self.assertEqual(len(second.context['bootstrap']['film']['chapters']),1)
+        self.assertNotEqual(boot['chapters'][0]['asset_id'],second.context['bootstrap']['film']['chapters'][0]['asset_id'])
         selected=self.video_assets[-1]
-        response=self.client.get(self.path,{'limit':1,'unit_id':str(selected.unit_id)})
-        self.assertEqual(response.context['bootstrap']['start_asset_id'],str(selected.id))
-        self.assertIn(str(selected.unit_id),[c['unit_id'] for c in response.context['bootstrap']['chapters']])
-        self.assertEqual(self.client.get(self.path,{'limit':101}).status_code,422)
+        response=self.play({'limit':1,'unit_id':str(selected.unit_id)})
+        self.assertEqual(response.context['bootstrap']['film']['start_asset_id'],str(selected.id))
+        self.assertIn(str(selected.unit_id),[c['unit_id'] for c in response.context['bootstrap']['film']['chapters']])
+        self.assertEqual(self.play({'limit':101}).status_code,422)

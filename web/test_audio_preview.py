@@ -9,10 +9,16 @@ class PublicAudioPreviewScreensTests(TestCase):
         preview_fixtures.PublicAudioPreviewTests.setUp(self)
 
     def test_guest_title_and_home_link_to_the_separate_sample(self):
+        # Play story opens the sample directly (owner Q4); the old /listen/ sample link still redirects there.
+        sample = f'/en/play/{self.revision.edition_id}/preview/'
+        self.assertContains(self.client.get(f'/en/titles/{self.revision.edition_id}/'), sample)
+        self.assertContains(self.client.get('/en/'), sample)
         path = f'/en/listen/{self.revision.edition_id}/preview/'
-        self.assertContains(self.client.get(f'/en/titles/{self.revision.edition_id}/'), path)
-        self.assertContains(self.client.get('/en/'), path)
-        response = self.client.get(path)
+        self.assertNotContains(self.client.get(f'/en/titles/{self.revision.edition_id}/'), path)
+        legacy = self.client.get(path)
+        self.assertEqual(legacy.status_code, 302)
+        self.assertEqual(legacy['Location'], f'/en/play/{self.revision.edition_id}/preview/')
+        response = self.client.get(legacy['Location'])
         self.assertEqual(response.status_code, 200)
         boot = response.context['bootstrap']
         self.assertFalse(boot['authenticated'])
@@ -34,11 +40,12 @@ class PublicAudioPreviewScreensTests(TestCase):
         login=self.client.post('/en/sign-in/', {'email':user.email,'password':'Local-Free-Sample-2026','password_purpose_consent':'on','password_purpose_version':'password-account-v1','return_to':'/en/'})
         self.assertEqual(login.status_code,302)
         self.assertFalse(Entitlement.objects.filter(user=user).exists())
-        response=self.client.get(f'/en/listen/{self.revision.edition_id}/preview/')
+        response=self.client.get(f'/en/listen/{self.revision.edition_id}/preview/',follow=True)
+        self.assertEqual(response.redirect_chain,[(f'/en/play/{self.revision.edition_id}/preview/',302)])
         self.assertEqual(response.status_code,200)
         boot=response.context['bootstrap']
         self.assertTrue(boot['free_access']);self.assertTrue(boot['authenticated'])
-        self.assertEqual(boot['full_player_url'],f'/en/listen/{self.revision.edition_id}/?unit_id={self.unit.id}')
+        self.assertEqual(boot['full_player_url'],f'/en/play/{self.revision.edition_id}/?unit_id={self.unit.id}&mode=audio')
         self.assertNotIn(str(self.asset.id),response.content.decode())
         self.assertNotIn(self.asset.storage_key,response.content.decode())
 

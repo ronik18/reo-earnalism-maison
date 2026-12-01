@@ -11,6 +11,7 @@ const result = await build({
     reader: "client/reader.tsx",
     quiz: "client/quiz.tsx",
     player: "client/player.tsx",
+    story: "client/story.tsx",
     downloads: "client/downloads.tsx",
     auth: "client/auth.tsx",
     support: "client/support.tsx",

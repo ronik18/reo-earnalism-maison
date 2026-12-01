@@ -33,7 +33,11 @@ class VideoFilmBootTests(TestCase):
         self.client.post('/en/sign-in/', {'email': self.user.email, 'password': 'Test-Only-Password-47', 'password_purpose_consent': 'on', 'password_purpose_version': 'password-account-v1'})
 
     def boot(self, **query):
-        return self.client.get(self.path, query).context['bootstrap']
+        legacy = self.client.get(self.path, query)
+        self.assertEqual(legacy.status_code, 302)
+        self.assertTrue(legacy['Location'].startswith(f'/en/play/{self.revision.edition_id}/?'))
+        self.assertIn('mode=film', legacy['Location'])
+        return self.client.get(legacy['Location']).context['bootstrap']['film']
 
     def test_r2_film_listed_when_duration_differs_from_unit(self):
         boot = self.boot()
@@ -64,7 +68,7 @@ class VideoFilmBootTests(TestCase):
 
     @override_settings(VIDEO_PROVIDER='stream', STREAM_CUSTOMER_HOST='customer-fixture.cloudflarestream.com')
     def test_r2_only_rows_are_inert_when_stream_is_chosen(self):
-        self.assertFalse(self.boot()['enabled'])  # only r2 rows exist
+        self.assertIsNone(self.boot())  # only r2 rows exist: no film for this provider
 
 
 @override_settings(VIDEO_PROVIDER='r2')

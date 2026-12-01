@@ -61,6 +61,44 @@ Last updated: 28 Nov 2026.
     - bundles committed as for বিচারক;
     - English voices picked from the roster, and you hear the result.
 - [x] **Film route for the live titles** (30 Nov 2026): **"C: Cinematic + Parler"** — the cinematic route (scene-timed shots, stills per shot, a few Wan clips at peaks) built on the owner-approved Parler narration, not ElevenLabs v4. This changes the cinematic spec's narration engine (spec `docs/superpowers/specs/2026-11-27-earnalism-cinematic-film-design.md` named Eleven v4) and needs a new scene-voice command from the audiovisual lane. Expected cost about US$5–11 per film, so most titles come to the owner for a per-title cap figure before they pass their cap ("Ask per title").
+- [x] **One "Play story" button instead of Listen and Watch** (30 Nov 2026): "Agreed". Listen is kept as a capability: full audio is the Pass paywall, the trigger for founding-member pricing, and the product for Play Books and licensing. The separate Listen and Watch buttons merge into one **▶ Play story** player with a **Film | Audio only** switch: Film when the title has an approved film, Audio only otherwise or on low-data/screen-off. The title page offers **Read** and **Play story**. This is an approved design change; spec `docs/superpowers/specs/2026-11-30-play-story-design.md` approved 30 Nov: "Film everywhere", "Film free for now" (Pass = "Play story (audio)"), "Yes, add the switch" (Low data in Settings), "Free sample, then sign-in". Build and deploy via subagent-driven development.
+- [x] **Narration voices: ElevenLabs** (30 Nov 2026), owner: "I approve the below voices for playback voiceover as the owner of Earnalism: 1. bicharak-elevenlabs-v4-passages-1-4 2. selfish-giant-elevenlabs-v4-passages-1-3 but with a little more tempo. Basically, the ElevenLabs voices seem to be much more premium and natural. As audio and video are the primary component for our revenue making, my decision would be to go with these two voices."
+  - **Bengali voice:** "Subhajit – Grounded Bengali Storyteller", voice id `j5PhP1QJv2DvlhRv3mEv`, model `eleven_v3`, from job `bicharak/jobs/narration-elevenlabs-0bca7520`.
+  - **English voice:** "Sakshi – Warm Bedtime Storyteller", voice id `XdbTvfQSkW1sgZYKdZdF`, model `eleven_v3`, from job `the-selfish-giant/jobs/narration-elevenlabs-db5b38b5`, with a slightly faster pace.
+  - The owner's sample names say "v4"; the take manifests record `eleven_v3`.
+  - This supersedes the Parler narration as the playback voice, and the films' "C: Cinematic + Parler" choice for the narration engine.
+  - **Owner answers, 30 Nov:**
+    - "Withdraw them": the 7 Parler narration-only Listen items on the Monday page are withdrawn and not published. Each story gets ElevenLabs narration and comes to the owner once.
+      - withdrawn: narration-90d5e987 (thakurda)
+      - withdrawn: narration-f382d0a6 (madhyabartini)
+      - withdrawn: narration-d0eb4dd7 (megh-o-roudra)
+      - withdrawn: narration-4d5c214c (samapti)
+      - withdrawn: narration-0ef4dd52 (prayashchitta)
+      - withdrawn: narration-35c43644 (apad)
+      - withdrawn: narration-23e7ceb3 (manbhanjan)
+    - "Monthly allowance only": narrate within the plan's monthly credits, then continue after the reset. No overage.
+    - "Subhajit plus character voices": Subhajit narrates, and dialogue uses other ElevenLabs Bengali voices, auditioned for the owner first.
+  - **Owner answers on the ElevenLabs narration plan (30 Nov 2026):**
+    - "Quiet bed throughout": continuous ducked score under the narration;
+    - "Re-voice dialogue" for বিচারক (about 1,500 credits);
+    - "Sakshi alone" for the English titles;
+    - "Keep the order".
+
+    Spec: `docs/superpowers/specs/2026-11-30-elevenlabs-narration-design.md`. Plan: `docs/superpowers/plans/2026-11-30-elevenlabs-narration.md`.
+  - **Episodic films (owner, 30 Nov 2026):**
+    - The owner asked for 3–5 minute episodes per book, autoplaying in sequence, with a score-driven visual loop synced to the narration.
+    - On the audience question the owner delegated the call ("decide wisely"). Root decided that full episodes are for members on Earnalism, and YouTube Shorts and Instagram Reels carry only 1–2 trailer reels per title. Nothing is posted without the owner, and reels need an outside-Earnalism clearance first.
+    - Build: "Go with 'Episode markers on one film per title'". Design: `docs/superpowers/specs/2026-11-30-episodic-films-design.md` (being written).
+  - **Owner answers on the episodic films design (30 Nov 2026):**
+    - "Add-film step": a reviewed step attaches a film to a story that already has live audio. Audio goes live first.
+    - "Switch now": paid film runs under the 29 Nov films plan pause, and anything that fits is reused. বিচারক gets a new episodic film on its ElevenLabs narration later.
+    - "Yes, within reserve": one film-estimate approval per title also authorises automatic remakes inside its 25% reserve. The finished film still comes to the owner.
+    - "Yes, count it": a Claude review of each image against the story text counts in the shot score.
+  - **Owner answers on the revised episodic films design (30 Nov 2026):**
+    - "Raise their caps": the title CU caps are now সমাপ্তি 65 and মেঘ ও রৌদ্র 85 (`production/audiovisual/title-caps.json`). Every other title keeps its cap.
+    - "Start again": a new published revision starts readers and listeners from the beginning. Places do not carry over, as today.
+    - "Number + phrase": episodes are named "Episode N · <phrase from the text>". The names are proposed by root and approved by the owner with each title.
+  - **Plan status:** ElevenLabs Creator plan, 363,000 credits a month, 41,401 used on 30 Nov, resets about 23 Dec. বিচারক used 14,956 credits for 21 minutes.
 - [ ] **Import further approved titles as unpublished drafts** (nothing visible to readers) for their narration jobs: say so per title after you approve it on the Monday page.
 - [x] **Founding member trigger for US/UK accounts** (27 Nov 2026): **10** paying Indian Pass members starts the US/UK accounts design (Phase 9, T15). **Withdrawn 28 Nov 2026** (see next item).
 - [x] **Paying accounts for India, US and UK now** (28 Nov 2026): don't wait for 10 Indian members. US/UK pay through **Paddle as merchant of record** (Paddle collects and files UK VAT and US sales tax; approved design change for US/GB only; Razorpay stays for India). Prices **USD 3.99/month, USD 39/year; GBP 3.49/month, GBP 34/year** (UK VAT included). Scope: **build and prove in sandbox only**; 29 Nov: test runs may switch on an audited **test-only** Pass offer visible only to the owner's staff account, for the run only; test-only subscriptions are **cancelled immediately** at the end of a test so the US and UK tests can run the same day; free access stays on and real charging starts only when you say so. Design and plan being written, then built task by task with reviews.

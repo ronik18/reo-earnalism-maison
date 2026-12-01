@@ -796,3 +796,179 @@ def test_an_approval_without_a_plan_hash_passes_unchanged(tmp_path):
     del sp["approved"]["plan_sha256"]
     f.write_text(json.dumps(sp), encoding="utf-8")
     assert "plan_sha256" not in shotplan.require_approved(film, "f01s014")["approved"]
+
+
+# ------------------------------------------------------------------ Task 7: R1 at Parler pace (owner decision C)
+def _tail_scene(last_len=6.8):
+    """Two beats; the second runs to speech_end, and the scene's R4 tail would make its stretch last_len s."""
+    timing = [{"start": 0.85, "end": 4.6, "text": "এক দুই তিন।"}, {"start": 5.0, "end": 9.5, "text": "চার পাঁচ ছয়।"}]
+    base = {"subject": "s", "framing": "wide", "motion": "glide", "layer": "present", "transition_in": "cut",
+            "bible_refs": [], "sound": {"sfx": [], "music": None},
+            "camera": {"move": "push", "zoom": 0.05, "pan_x": 0, "ease": "both"}}
+    shots = [dict(base, beats=[0, 0]), dict(base, beats=[1, 1], plants=[1]), dict(base, beats="tail")]
+    length = 4.8 + last_len   # the cut between beats is at 4.8 s
+    scene = {"scene_id": "f01s001", "text": "এক দুই তিন। চার পাঁচ ছয়।", "shots": shots, "length_s": length,
+             "peak": {"shot": 2, "at": 0.75 * length}, "fidelity": "f", "motifs": ["m"]}
+    return scene, timing, length
+
+
+def test_tail_shot_layout():
+    scene, timing, length = _tail_scene()
+    sp = shotplan.plan(scene, timing, {"characters": {}})
+    s1, s2, tail = sp["shots"]
+    assert s2["end"] == pytest.approx(9.5 + shotplan.TAIL_CUT_S)
+    assert tail["start"] == pytest.approx(9.5 + shotplan.TAIL_CUT_S) and tail["end"] == pytest.approx(length)
+    assert tail["sound"]["vo"] == "" and s2["sound"]["vo"] == "চার পাঁচ ছয়।"
+    assert sp["speech_end"] == 9.5
+    assert not [m for c, m in shotplan.check(sp) if c == "R1"]
+    no_tail = dict(scene, shots=scene["shots"][:2])
+    assert [c for c, _ in shotplan.check(shotplan.plan(no_tail, timing, {"characters": {}}))].count("R1") == 1
+    assert shotplan.long_stretches(shotplan.plan(no_tail, timing, {"characters": {}})) == [(4.8, length)]
+    assert shotplan.long_stretches(sp) == []
+
+
+def test_tail_shot_must_be_last():
+    scene, timing, _ = _tail_scene()
+    shots = scene["shots"]
+    with pytest.raises(ValueError, match="tail"):
+        shotplan.plan(dict(scene, shots=[shots[0], shots[2], shots[1]]), timing, {"characters": {}})
+    with pytest.raises(ValueError, match="tail"):   # a tail needs the scene's length past its words
+        shotplan.plan({k: v for k, v in scene.items() if k != "length_s"}, timing, {"characters": {}})
+
+
+def test_r1_wording_unchanged():
+    assert shotplan.GAP_S == 6.0 and shotplan.WAN_LIMIT_DEFAULT == 1
+    assert (shotplan.PEAK_LO, shotplan.PEAK_HI, shotplan.PEAK_MIN_S) == (0.70, 0.85, 4.0)
+    assert shotplan.TAIL_CUT_S == 0.3
+
+
+def test_plan_shots_prints_forced_stretch(tmp_path):
+    root, run = _title(tmp_path, wan_limit=None)
+    f = root / "film" / "film-01" / "shots" / "f01s014.input.json"
+    d = json.loads(f.read_text(encoding="utf-8"))
+    timing = [dict(t) for t in d["timing"]]
+    timing[2]["end"] = round(timing[2]["start"] + 7.0, 3)   # a 7.0 s beat with no pause inside
+    base = {k: v for k, v in d["shots"][0].items() if k != "beats"}
+    d["shots"] = [dict(base, beats=[i, i]) for i in range(len(timing))]
+    d["timing"] = timing
+    f.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    code, out = run("plan-shots", "--root", root, "--film", 1, "--scene", "f01s014")
+    assert code == 1, out
+    assert "no legal cut" in out and "the scene's Wan shot (2 actions)" in out, out
+
+
+def test_job_stills_candidates_flag_sets_every_item(tmp_path):
+    """Task 8b: `job stills --candidates N` (orchestrate passes the title's count) sets every item's candidates, so
+    the forecast falls with the count."""
+    root, run = _title(tmp_path)
+    assert run("plan-shots", "--root", root, "--film", 1, "--scene", "f01s014", "--approve", "--by", "claude",
+               "--reviewer", "rev")[0] == 0
+    rates = tmp_path / "r.json"
+    rates.write_text(json.dumps({"stills": {"s_per_step": 10.0, "units_per_hour": 5.0, "steps": 4,
+                                            "decode_s": 10, "export_s": 10}}), encoding="utf-8")
+    items = [{"key": "f01s014-1", "prompt": "a lamp", "seed": 1, "candidates": 3},
+             {"key": "f01s014-2", "prompt": "a door", "seed": 2}]
+    spec = tmp_path / "stills.json"
+    spec.write_text(json.dumps({"scene": "f01s014", "items": items}), encoding="utf-8")
+    code, out = run("job", "stills", "--root", root, "--film", 1, "--rates", rates, "--spec", spec,
+                    "--candidates", 1, "--job-id", "s-one")
+    assert code == 0, out
+    with zipfile.ZipFile(root / "jobs" / "s-one" / "inputs.zip") as z:
+        job = json.loads(z.read("job.json"))
+    assert [it["key"] for it in job["items"]] == ["f01s014-1--c1", "f01s014-2--c1"]   # still picked, one each
+    code, out = run("job", "film_clips", "--root", root, "--film", 1, "--rates", rates, "--spec", spec,
+                    "--candidates", 1)
+    assert code == 2 and "--candidates" in out
+
+
+def _parler(root):
+    """A Parler film's marker: another scene's scene-voice manifest (stills_candidates then defaults to 1)."""
+    v = root / "film" / "film-01" / "voice"
+    v.mkdir(parents=True, exist_ok=True)
+    (v / "f01s099.scene-voice.json").write_text("{}", encoding="utf-8")
+
+
+def _stills_spec(tmp_path, items):
+    rates = tmp_path / "r.json"
+    rates.write_text(json.dumps({"stills": {"s_per_step": 10.0, "units_per_hour": 5.0, "steps": 4,
+                                            "decode_s": 10, "export_s": 10}}), encoding="utf-8")
+    spec = tmp_path / "stills.json"
+    spec.write_text(json.dumps({"scene": "f01s014", "items": items}), encoding="utf-8")
+    return rates, spec
+
+
+def _job_keys(root, job_id):
+    with zipfile.ZipFile(root / "jobs" / job_id / "inputs.zip") as z:
+        return [it["key"] for it in json.loads(z.read("job.json"))["items"]]
+
+
+def test_status_and_a_manual_job_stills_of_a_parler_title_stay_pickable(tmp_path):
+    """Fix round 3 (review I3): a Parler title's 1-candidate stills are named <key>--c1 by every route: the status
+    text names --candidates 1, and job stills without --candidates applies the title's count to a scene's spec."""
+    root, run = _title(tmp_path)
+    assert run("plan-shots", "--root", root, "--film", 1, "--scene", "f01s014", "--approve", "--by", "claude",
+               "--reviewer", "rev")[0] == 0
+    _parler(root)
+    (root / "film" / "film-01" / "voice" / "f01s014.wav").write_bytes(b"RIFF")
+    state, text = cli.scene_state(cli.Record.load(root), root, 1, "f01s014")
+    assert state == "stills_build" and '"candidates": 1' in text and "--candidates 1" in text, text
+    rates, spec = _stills_spec(tmp_path, [{"key": "f01s014-1", "prompt": "a lamp", "seed": 1},
+                                          {"key": "f01s014-2", "prompt": "a door", "seed": 2, "candidates": 3}])
+    code, out = run("job", "stills", "--root", root, "--film", 1, "--rates", rates, "--spec", spec, "--job-id", "s-man")
+    assert code == 0, out
+    assert _job_keys(root, "s-man") == ["f01s014-1--c1", "f01s014-2--c1"]
+
+
+def test_job_stills_of_an_earlier_title_is_unchanged(tmp_path):
+    root, run = _title(tmp_path)
+    assert run("plan-shots", "--root", root, "--film", 1, "--scene", "f01s014", "--approve", "--by", "claude",
+               "--reviewer", "rev")[0] == 0
+    rates, spec = _stills_spec(tmp_path, [{"key": "f01s014-1", "prompt": "a lamp", "seed": 1},
+                                          {"key": "f01s014-2", "prompt": "a door", "seed": 2, "candidates": 2}])
+    assert run("job", "stills", "--root", root, "--film", 1, "--rates", rates, "--spec", spec, "--job-id", "s-old")[0] == 0
+    assert _job_keys(root, "s-old") == ["f01s014-1", "f01s014-2--c1", "f01s014-2--c2"]
+
+
+def test_a_failed_one_candidate_shot_is_redrawn_alone_as_a_recorded_fix_and_picked(tmp_path):
+    """Owner decision 2 (30 Nov 2026): a shot whose single candidate fails is redrawn on its own as a recorded -rN fix
+    job of one candidate, and pick takes it."""
+    from PIL import Image
+    root, run = _title(tmp_path)
+    assert run("plan-shots", "--root", root, "--film", 1, "--scene", "f01s014", "--approve", "--by", "claude",
+               "--reviewer", "rev")[0] == 0
+    _parler(root)
+    rates, spec = _stills_spec(tmp_path, [{"key": "f01s014-1", "prompt": "a lamp", "seed": 1},
+                                          {"key": "f01s014-2", "prompt": "a door", "seed": 2}])
+    assert run("job", "stills", "--root", root, "--film", 1, "--rates", rates, "--spec", spec, "--job-id", "s-one")[0] == 0
+    fix = tmp_path / "fix.json"   # only the failed shot, a new seed
+    fix.write_text(json.dumps({"scene": "f01s014", "items": [{"key": "f01s014-2", "prompt": "a door", "seed": 7}]}),
+                   encoding="utf-8")
+    code, out = run("job", "stills", "--root", root, "--film", 1, "--rates", rates, "--spec", fix, "--job-id", "s-one-r1")
+    assert code == 0, out
+    assert _job_keys(root, "s-one-r1") == ["f01s014-2--c1"]
+    code, out = run("job", "stills", "--root", root, "--film", 1, "--rates", rates, "--spec", fix, "--job-id", "s-two-r1")
+    assert code == 2 and "no earlier job" in out   # a fix names its earlier job
+    out_dir = root / "stills" / "s-one-r1"   # the import as the record sees it (no Colab here)
+    out_dir.mkdir(parents=True)
+    Image.new("RGB", (64, 36), (0, 120, 0)).save(out_dir / "f01s014-2--c1.png")
+    rec = cli.Record.load(root)
+    rec.event("import", "accepted", {"job_id": "s-one-r1"})
+    choices = tmp_path / "choices.json"
+    choices.write_text(json.dumps({"f01s014-2": 1}), encoding="utf-8")
+    code, out = run("pick", "--root", root, "--job", "s-one-r1", "--choices", choices)
+    assert code == 0, out
+    pick = [a for a in cli.Record.load(root).data["artifacts"] if a["kind"] == "stills_pick"][-1]
+    assert pick["meta"]["choices"]["f01s014-2"]["candidate"] == 1
+
+
+def test_status_names_a_bad_stills_candidates_value(tmp_path):
+    """Fix round 3 (review minor 4): status never shows 3 quietly for a bad stills_candidates."""
+    root, run = _title(tmp_path)
+    assert run("plan-shots", "--root", root, "--film", 1, "--scene", "f01s014", "--approve", "--by", "claude",
+               "--reviewer", "rev")[0] == 0
+    (root / "film" / "film-01" / "voice").mkdir(parents=True, exist_ok=True)
+    (root / "film" / "film-01" / "voice" / "f01s014.wav").write_bytes(b"RIFF")
+    cfg = json.loads((root / "orchestrate.json").read_text())
+    (root / "orchestrate.json").write_text(json.dumps({**cfg, "stills_candidates": 9}), encoding="utf-8")
+    state, text = cli.scene_state(cli.Record.load(root), root, 1, "f01s014")
+    assert state == "stills_build" and "stills_candidates" in text and "not 9" in text, text

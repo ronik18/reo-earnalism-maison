@@ -143,6 +143,24 @@ export function isUserScroll(type: string, key: string | undefined, now: number,
   return false;
 }
 
+/** Reading-comfort settings that lay the text out again (all but the colour theme). */
+const LAYOUT_PREFERENCES = new Set([
+  "reader_font_size",
+  "reader_line_height",
+  "reader_margins",
+  "reader_typeface",
+  "reader_alignment",
+  "reader_layout",
+]);
+/**
+ * Does changing this comfort setting scroll the page by itself? A new layout makes the browser's scroll anchoring move
+ * the page to keep the reader's place; the `scroll` event that follows is not a hand scroll, so the change opens the
+ * reader's own-scroll window (`ownScrollUntil`) and follow-along can re-centre the sentence above the docked player.
+ */
+export function comfortChangeScrolls(key: string): boolean {
+  return LAYOUT_PREFERENCES.has(key);
+}
+
 export const MAP_RETRY_MS = 30_000;
 export const MAP_RETRY_MAX_MS = 300_000;
 /** A mappings fetch that failed: when, and how many times in a row. */

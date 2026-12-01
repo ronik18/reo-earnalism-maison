@@ -182,6 +182,27 @@ the book's untagged source text, to catch dropped, added or misread words that t
 - *Limit.* Whisper's Bengali is imperfect: a `words` failure is a prompt to listen to that take, a clean
   result does not replace the owner's listening review.
 
+## Parler scene voice (decision C, 30 Nov 2026)
+
+The owner chose "C: Full films, approved Parler voice" (spec `docs/superpowers/specs/2026-11-30-parler-scene-voice-design.md`).
+For a title with an owner-approved Parler narration, the film's voice is cut from that narration, not voiced again on Eleven v4:
+- `eav scene-voice <narration job> --root R --film N [--rates rates.json]` renders the film track once with the same
+  function Listen uses (tidy, levelling, room tone), slices each scene from its first to its last unit, and adds the
+  0.85 s lead-in and 2 s tail as room tone. It writes `film/film-NN/voice/<scene>.wav`, `<scene>.scene-voice.json`
+  and `shots/<scene>.timing.json`.
+- It refuses unless the job is the film's current narration, expressive, scored fresh and at least 80, and the owner's
+  record (`docs/OWNER_TASKS.md`) names the job id (the whole id) and the first 12 hex of the take-set digest, and,
+  when `maison/narration-only-approval.json` exists, it names the job with the full digest. `status`, the cinematic
+  flow and orchestrate use the same check (an owner line alone, with no approval file, counts). A job the owner's
+  record names in a `- withdrawn: <job_id> (<slug>)` line (the owner's "Withdraw them", 30 Nov 2026; whole id) is never
+  approved, whatever the approval file or an owner line says: scene-voice refuses it and no flow offers it. Listen's truncation
+  gates apply too (exit 5): a line the score flags `truncation` or a suspect_truncated unit passes only when the owner
+  heard and accepted it (`--accept-qc k1,k2`, or recorded for these takes by `bundle-audio --narration-only`). A redo or retire changes
+  the digest: every scene voice is then stale and `status` says to rebuild it. Unchanged takes rewrite nothing.
+- Inside a unit, a clause mark is a timing boundary only where it matches a measured pause; a breath of 0.15 s or more is
+  a boundary recorded `"split": "position"` (plan review checks the vo column). `scene-timing` re-derives from the manifest.
+- Eleven v4 (`split-passages`, `import-take`) stays for titles without an approved Parler narration.
+
 ## Parler route (legacy; kept for audition and Parler-only titles)
 
 Everything from here to the owner decision is the Indic Parler-TTS route of 24 Nov. It is not the

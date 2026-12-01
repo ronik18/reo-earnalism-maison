@@ -1230,7 +1230,9 @@ def prepared_audio(asset):
 
 def _preferred_kbps(user):
     from django.core.exceptions import ObjectDoesNotExist
-    try:return int(user.preferences.audio_quality_kbps)
+    try:
+        prefs=user.preferences
+        return 48 if prefs.low_data_mode else int(prefs.audio_quality_kbps)
     except (ObjectDoesNotExist,AttributeError):return 96  # anonymous user or no preferences row
 
 

@@ -209,6 +209,24 @@ def title(tmp_path):
     return Title(tmp_path)
 
 
+REAL_ESTIMATE = {"test_film_hold_fails_closed", "test_film_fitting_at_start_is_not_held_after_its_own_spend",
+                 "test_incomplete_film_is_an_operator_wait_not_a_cap", "test_estimate_uses_orchestrate_config_candidates"}
+
+
+@pytest.fixture(autouse=True)
+def _priced_film(request):
+    """The film-estimate hold fails closed (fix round 3): a film it cannot price builds nothing. Tests of other flow
+    give the film a priced, in-cap estimate; the tests named in REAL_ESTIMATE see the real one."""
+    if request.node.name in REAL_ESTIMATE:
+        yield
+        return
+    with mock.patch.object(cli, "_film_estimate",   # an estimate of the real shape at US$0.00
+                           side_effect=lambda rec, i, rates, *a, **k: {
+                               **cli.filmestimate.estimate({}, rates, 3), "film": i, "scenes": 0, "infeasible": [],
+                               "wan_limit": 1}):
+        yield
+
+
 class FakeRunner:
     """Records every argv; returns the code `codes` gives for its command (default 0)."""
 
@@ -1109,3 +1127,248 @@ def test_summary_says_to_commit_the_prompt_with_the_record(title):
     ((_, _, path),) = _queued(title)
     op = Path(res["summary"]).read_text().split("## Waiting on the operator")[1].split("## Caps")[0]
     assert f"commit {path.relative_to(title.d).as_posix()} with record.json" in op
+
+
+# ------------------------------------------------------------------------- the Parler scene voice (owner decision C)
+from tests import test_scene_voice_cli as _svc   # noqa: E402  (helpers only; its classes are collected there)
+
+
+class _SceneVoiceTitle(_svc.unittest.TestCase):
+    __test__ = False
+    for _n in ("setUp", "init_and_plan", "cast_doc", "write_cast", "job_json", "build", "fake_outputs", "imported",
+               "scored", "approve", "scenes", "plan"):
+        locals()[_n] = getattr(_svc.SceneVoiceTests, _n)
+    del _n
+
+    def runTest(self):
+        pass
+
+
+def test_orchestrate_runs_scene_voice():
+    t = _SceneVoiceTitle()
+    t.setUp()
+    try:
+        t.imported()
+        t.approve()
+        rec = Record.load(t.root)
+        sid = t.scenes()[0]["scene_id"]
+        [step] = orchestrate._scene_steps(rec, t.root, {}, 1, "film-01", sid, None, None, None, set())
+        assert step.state == "voice"
+        assert step.argv == ["scene-voice", "narration-x1", "--root", str(t.root), "--film", "1"]
+        assert step.waiting_on == ""
+        orchestrate.check_argv(step.argv)
+        assert "scene-voice" in orchestrate.ALLOWED
+    finally:
+        t.doCleanups()
+
+
+# ------------------------------------------------------------------------- Task 8 and 8b (owner, 30 Nov 2026)
+def _stills_ready(title):
+    sid = title.sids[0]
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(sid)
+    spec = title.root / "specs" / f"{sid}.stills.json"
+    spec.parent.mkdir(parents=True, exist_ok=True)
+    spec.write_text("{}")
+    return sid
+
+
+def test_orchestrate_holds_over_cap_film(title):
+    sid = _stills_ready(title)
+    cfg = title.config()
+    est = {"usd": 9.0, "cu": 8.4, "candidates": 3, "film": 1}
+    with mock.patch.object(cli, "_film_estimate", return_value=est), \
+            mock.patch.object(cli, "_modal_left", return_value=(6.0, 0.66, 5.34)), \
+            mock.patch.object(cli, "_film_estimate_text", return_value="(the figure)"):
+        steps = orchestrate.scan(title.root, cfg, now=NOW)
+        caps = [s for s in steps if s.state == "cap"]
+        assert len(caps) == 1 and caps[0].waiting_on == "owner" and "US$9" in caps[0].text, caps
+        assert "US$5.34" in caps[0].text and "--record --by" in caps[0].text
+        assert not [s for s in steps if s.argv and s.argv[0] == "job"]
+        title.rec().event("film_estimate", "owner_decided", {"film": 1, "usd": 9.0, "cu": 8.4, "candidates": 3,
+                                                             "estimate_sha256": "0" * 64, "by": "owner",
+                                                             "quote": "Keep the caps; rest on Colab"})
+        assert [s for s in orchestrate.scan(title.root, cfg, now=NOW) if s.state == "cap"]   # another estimate's sha
+        title.rec().event("film_estimate", "owner_decided", {"film": 1, "usd": 9.0, "cu": 8.4, "candidates": 3,
+                                                             "wan_res": None, "estimate_sha256": cli.filmestimate.sha256(est),
+                                                             "by": "owner", "quote": "Keep the caps; rest on Colab"})
+        steps = orchestrate.scan(title.root, cfg, now=NOW)
+        assert not [s for s in steps if s.state == "cap"]
+        step = next(s for s in steps if s.scene == sid)
+        assert step.state == "stills_build" and step.argv[0] == "job"
+
+
+
+def _held(steps):
+    return [s for s in steps if s.state in ("cap", "estimate_hold") and s.scene is None]
+
+
+def test_film_hold_fails_closed(title):
+    """Fix round 3 (review I1): any error while estimating or reading the decision holds the film's GPU jobs and
+    names the error; a scene without timing leaves the estimate incomplete and holds them too."""
+    sid = _stills_ready(title)
+    cfg = title.config()
+    # the estimate is incomplete while another scene has no timing
+    steps = orchestrate.scan(title.root, cfg, now=NOW)
+    [hold] = _held(steps)
+    assert hold.waiting_on == "operator" and "timing" in hold.text and "incomplete" in hold.text
+    assert not [s for s in steps if s.argv and s.argv[0] == "job"]
+    # every scene timed, but this fixture's rates.json has no film_clips rate: held, the cause named
+    for other in title.sids[1:]:
+        title.timing(other)
+    steps = orchestrate.scan(title.root, cfg, now=NOW)
+    [hold] = _held(steps)
+    assert "film_clips" in hold.text and "could not" in hold.text, hold.text
+    assert not [s for s in steps if s.argv and s.argv[0] == "job"]
+    # a malformed owner decision is never a pass
+    title.rec().event("film_estimate", "owner_decided", {"film": 1, "usd": "lots", "candidates": 3})
+    est = {"usd": 9.0, "cu": 8.4, "candidates": 3, "film": 1}
+    with mock.patch.object(cli, "_film_estimate", return_value=est), \
+            mock.patch.object(cli, "_modal_left", return_value=(6.0, 0.66, 5.34)), \
+            mock.patch.object(cli, "_film_estimate_text", return_value="(the figure)"):
+        [hold] = _held(orchestrate.scan(title.root, cfg, now=NOW))
+        assert hold.state == "cap" and "US$9.00" in hold.text   # a malformed decision binds no estimate: held
+        assert not [s for s in orchestrate.scan(title.root, cfg, now=NOW) if s.argv and s.argv[0] == "job"]
+
+
+def test_stills_candidates_from_orchestrate_json(title):
+    sid = _stills_ready(title)
+    step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
+    assert "--candidates" not in step.argv   # the default 3: বিচারক and earlier titles unchanged
+    step = next(s for s in orchestrate.scan(title.root, title.config(stills_candidates=2), now=NOW) if s.scene == sid)
+    assert step.argv[-2:] == ["--candidates", "2"]
+    orchestrate.check_argv(step.argv)
+
+
+def test_parler_title_defaults_to_one_candidate(title):
+    sid = _stills_ready(title)
+    assert len(title.sids) > 1
+    other = title.sids[-1]   # another scene's scene-voice manifest marks the title as a Parler film
+    (title.fdir / "voice").mkdir(parents=True, exist_ok=True)
+    (title.fdir / "voice" / f"{other}.scene-voice.json").write_text("{}", encoding="utf-8")
+    assert cli.stills_candidates(title.root) == 1
+    step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
+    assert step.argv[-2:] == ["--candidates", "1"]
+    step = next(s for s in orchestrate.scan(title.root, title.config(stills_candidates=3), now=NOW) if s.scene == sid)
+    assert step.argv[-2:] == ["--candidates", "3"]   # the title's own key wins
+
+
+def test_bad_stills_candidates_refused(title):
+    title.config()
+    path = title.root / "orchestrate.json"
+    for bad in (0, 4, True, "1", 1.0):
+        path.write_text(json.dumps({**json.loads(path.read_text()), "stills_candidates": bad}), encoding="utf-8")
+        code, out = run("orchestrate", "--root", title.root)
+        assert code == 2 and "stills_candidates" in out, (bad, out)
+
+
+def test_film_fitting_at_start_is_not_held_after_its_own_spend(title):
+    """Fix round 3 (review I2): the film's figure is compared net of its own spend. A film estimated at US$5 with
+    US$6 of cap fits at the start; after US$2 of its own stills settle on Modal, only US$3 remains to spend against
+    US$4 left, so it is still not held. Another title's spend does count against what is left."""
+    a, b = title.sids[0], title.sids[1]
+    _stills_ready(title)
+    for f in (title.voice, title.timing, title.paper_edit, title.approve):
+        f(b)
+    (title.root / "specs" / f"{b}.stills.json").write_text("{}")
+    cfg = title.config()
+    est = {"usd": 5.0, "cu": 4.0, "candidates": 3, "film": 1}
+    with mock.patch.object(cli, "_film_estimate", return_value=est), \
+            mock.patch.object(cli, "_film_estimate_text", return_value="(the figure)"):
+        assert not _held(orchestrate.scan(title.root, cfg, now=NOW))
+        job = title.stills(a, imported=False)
+        led = budget.Ledger(title.ledger)
+        led.record_modal_spend(MONTH, job, 2.0, 100.0, "ok", "2026-11-28T00:00:00+00:00")
+        assert cli._film_modal_usd(title.rec(), budget.Ledger(title.ledger), "film-01") == 2.0
+        steps = orchestrate.scan(title.root, cfg, now=NOW)
+        assert not _held(steps), [s.text for s in _held(steps)]
+        assert [s for s in steps if s.scene == b and s.argv and s.argv[0] == "job"]
+        led.record_modal_spend(MONTH, "other-title-job", 1.5, 100.0, "ok", "2026-11-28T00:00:00+00:00")
+        with mock.patch.object(cli, "_modal_left", return_value=(6.0, 4.5, 1.5)):
+            [hold] = _held(orchestrate.scan(title.root, cfg, now=NOW))
+            assert hold.waiting_on == "owner" and "US$3.00 still to spend" in hold.text
+
+
+
+def _summary(res):
+    text = Path(res["summary"]).read_text(encoding="utf-8")
+    owner = text.split("## Waiting on the owner")[1].split("## ")[0]
+    operator = text.split("## Waiting on the operator")[1].split("## ")[0]
+    return owner, operator
+
+
+def test_incomplete_film_is_an_operator_wait_not_a_cap(title):
+    """Final review I1: a film not yet fully timed (or one the estimate cannot price) is the operator's wait: state
+    estimate_hold, listed only under the operator, and orchestrate does not report a cap (no exit 3). Only a priced
+    figure past the cap without the owner's decision is the owner's cap (exit 3)."""
+    _stills_ready(title)
+    cfg = title.config()
+    res = orchestrate.run(title.root, cfg, 2, runner=FakeRunner(), now=lambda: NOW)
+    assert res["cap"] is False
+    owner, operator = _summary(res)
+    assert "no timing" in operator and "no timing" not in owner and "estimate_hold" in operator
+    [hold] = _held(orchestrate.scan(title.root, cfg, now=NOW))
+    assert (hold.state, hold.waiting_on) == ("estimate_hold", "operator") and "film-estimate" in hold.text
+    code, out = run("orchestrate", "--root", title.root)
+    assert code == 0, out
+    est = {"usd": 9.0, "cu": 8.4, "candidates": 3, "film": 1}
+    with mock.patch.object(cli, "_film_estimate", return_value=est), \
+            mock.patch.object(cli, "_modal_left", return_value=(6.0, 0.66, 5.34)), \
+            mock.patch.object(cli, "_film_estimate_text", return_value="(the figure)"):
+        res = orchestrate.run(title.root, cfg, 2, runner=FakeRunner(), now=lambda: NOW)
+    assert res["cap"] is True
+    owner, operator = _summary(res)
+    assert "US$9.00" in owner and "US$9.00" not in operator
+
+
+def test_estimate_uses_orchestrate_config_candidates(title):
+    """Final review minor 3: the hold prices the film at the candidate count the build uses, from orchestrate's
+    --config file too: a Parler title (default 1) whose config says 3 is priced at 3."""
+    sid = _stills_ready(title)
+    for other in title.sids[1:]:
+        title.timing(other)
+    (title.fdir / "voice" / f"{title.sids[-1]}.scene-voice.json").write_text("{}", encoding="utf-8")
+    assert cli.stills_candidates(title.root) == 1
+    other_cfg = title.d / "other-orchestrate.json"
+    title.config()
+    cfg_doc = json.loads((title.root / "orchestrate.json").read_text())
+    cfg_doc["rates"] = str(title.rates.resolve())
+    other_cfg.write_text(json.dumps({**cfg_doc, "stills_candidates": 3}), encoding="utf-8")
+    cfg = orchestrate.load_config(title.root, other_cfg)
+    seen = []
+
+    def fake(plans, rates, candidates, wan_res):
+        seen.append(candidates)
+        return {"usd": 0.0, "cu": 0.0, "candidates": candidates, "jobs": []}
+    with mock.patch.object(cli.filmestimate, "estimate", side_effect=fake), \
+            mock.patch.object(cli, "_modal_left", return_value=(6.0, 0.0, 6.0)):
+        steps = orchestrate.scan(title.root, cfg, now=NOW)
+    assert seen and set(seen) == {3}, seen
+    step = next(s for s in steps if s.scene == sid)
+    assert step.argv[-2:] == ["--candidates", "3"]
+
+
+def test_hold_reads_the_real_per_title_modal_cap_overrides(tmp_path):
+    """PR #91 review M4: the hold against a real modal_title_cap_usd_overrides (rates.json, not mocked; only the film's
+    figure is the autouse US$0.00, every scene timed). With US$6.50 of other Modal spend each: atithi (cap US$7, its
+    override) is not held; thakurda (cap US$6, the default) is held for the owner."""
+    rates = {**RATES, "modal_title_cap_usd": 6.0, "modal_title_cap_usd_overrides": {"atithi": 7.0}}
+    titles = {slug: Title(tmp_path, slug=slug, rates=rates) for slug in ("atithi", "thakurda")}
+    for slug, t in titles.items():
+        _stills_ready(t)
+        for other in t.sids[1:]:
+            t.timing(other)
+        job = t.job("narration", t.sids[0], job_id=f"{slug}-narration")   # spend outside the film's GPU jobs
+        budget.Ledger(t.ledger).record_modal_spend(MONTH, job, 6.5, 100.0, "ok", "2026-11-28T00:00:00+00:00")
+    left = {}
+    for slug, t in titles.items():
+        cfg = t.config()
+        cap, spent, left[slug] = cli._modal_left(t.rec(), orchestrate._rates(cfg), orchestrate._ledger(t.rec()))
+        assert (slug, cap, spent) == (slug, 7.0 if slug == "atithi" else 6.0, 6.5)
+        steps = orchestrate.scan(t.root, cfg, now=NOW)
+        held = _held(steps)
+        if slug == "atithi":
+            assert not held and [s for s in steps if s.argv and s.argv[0] == "job"]
+        else:
+            assert len(held) == 1 and held[0].state == "cap" and held[0].waiting_on == "owner", held[0].text
+            assert "US$6.00" in held[0].text, held[0].text
