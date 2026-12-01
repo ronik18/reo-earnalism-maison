@@ -21,7 +21,7 @@ from unittest import mock
 
 import numpy as np
 
-from eav import cli, eleven, jobunits, voicecheck
+from eav import cli, eleven, eleven_import, jobunits, voicecheck
 from eav.record import Record, sha256_file
 
 REPO = Path(__file__).resolve().parents[4]
@@ -35,9 +35,14 @@ ROSTER = {
            "male": [{"voice_id": MALE1, "voice_name": "Male one", "settings": {}}], "female": []},
     "bn": {"narrator": {"voice_id": "j5PhP1QJv2DvlhRv3mEv", "voice_name": "Subhajit", "settings": {}},
            "male": [], "female": []}}
+# one sentence over voice.MAX_UNIT_CHARS (200): the default grid (cast.json, split-takes) splits it into clause units,
+# the continuous style would not (review C1)
+LONG = ("After the long years away with his friend the Cornish ogre, having said all that he had to say, for his "
+        "conversation was limited, he determined to return to his own castle, and when he arrived he saw the "
+        "children playing in the garden.")
 PARAS = [("a1", "heading", "The Garden"),
          ("a2", "paragraph", "Every afternoon the children played in the garden. It was large and lovely."),
-         ("a3", "paragraph", "The giant came back. He had been away for seven years.")]
+         ("a3", "paragraph", "The giant came back. He had been away for seven years. " + LONG)]
 SOURCE = {"language": "en", "edition_id": "e-1", "revision_id": "r-1", "content_sha256": "c" * 64,
           "rights": {"reader": ["preview", "read"]}, "public_domain_evidence": True, "state": "live",
           "assets": [], "timing_maps": [],
@@ -127,6 +132,8 @@ class _Title(unittest.TestCase):
         self.used = 0
         for t in self.plan["takes"]:
             self.write_take(t)
+        for f in self.plan["frames"]:
+            self.write_frame(f)
         self.reserve_and_settle()
 
     # -------------------------------------------------------------- fixtures
@@ -152,17 +159,26 @@ class _Title(unittest.TestCase):
             x[k:k + int(0.2 * RATE)] = 0.0
         write_wav(self.audio / f"{t['take_id']}.wav", x)
 
+    def write_frame(self, f, seed=0, freq=None):
+        """<frame take_id>.wav: the spoken title/author/closing, one narrator tone."""
+        x = np.concatenate([_floor(int(0.12 * RATE), seed + 3),
+                            _voiced(max(len(f["text"]) / CPS, 0.6), freq or FREQ["narrator"], seed + 4),
+                            _floor(int(0.12 * RATE), seed + 5)])
+        write_wav(self.audio / f"{f['take_id']}.wav", x)
+
     def reserve_and_settle(self, redo=None):
         scripts = self.scripts
         if redo:   # only the redone takes' scripts go to reserve (the rest are generated already)
             scripts = self.d / "redo-scripts"
             scripts.mkdir(exist_ok=True)
             for tid in redo:
-                shutil.copy(self.scripts / f"{tid}.txt", scripts / f"{tid}.txt")
+                if tid.startswith("frame-"):
+                    (scripts / "frames").mkdir(exist_ok=True)
+                    shutil.copy(self.scripts / "frames" / f"{tid[6:]}.txt", scripts / "frames" / f"{tid[6:]}.txt")
+                else:
+                    shutil.copy(self.scripts / f"{tid}.txt", scripts / f"{tid}.txt")
         r = eleven.reserve(self.ledger, self.plan_path, scripts, 300000, redo=redo)
         for tid, sha in r["new"]:
-            if tid.startswith("frame-"):
-                continue
             row = next(x for x in json.loads(self.ledger.read_text())["rows"]
                        if x["take_id"] == tid and x["script_sha256"] == sha and x["status"] == "reserved")
             self.used += row["chars"]
@@ -187,6 +203,15 @@ class _Title(unittest.TestCase):
         return next(t for t in self.plan["takes"] if t["role"] == role
                     and any(s["unit_key"] == unit_key for s in t["spans"]))
 
+    def grid(self):
+        """{scene_id: [default-grid voice units]}: the grid of cast.json and split-takes (review C1)."""
+        plan = json.loads((self.root / "plan.json").read_text())
+        return {sc["scene_id"]: cli.voice_units(sc, {"description": ""}, None, "en")
+                for sc in plan["plan"]["films"][0]["scenes"]}
+
+    def units(self):
+        return [u for us in self.grid().values() for u in us]
+
     def snapshot(self):
         files = sorted(str(p.relative_to(self.root)) for p in self.root.rglob("*") if p.is_file())
         return files, (self.root / "record.json").read_bytes()
@@ -198,13 +223,14 @@ class ManifestShapeTest(_Title):
         self.assertTrue(job_id.startswith("narration-elevenlabs-"))
         for k in ("schema", "job_id", "kind", "target", "engine", "model", "method", "voice_style", "voices",
                   "roster_sha256", "cast_sha256", "cast_voices_sha256", "takes_plan_sha256", "credits", "takes",
-                  "units", "cast", "estimated_boundaries"):
+                  "units", "cast", "estimated_boundaries", "frames"):
             self.assertIn(k, man, k)
         self.assertEqual(man["schema"], "earnalism.audiovisual-take-import.v2")
         self.assertEqual((man["kind"], man["target"], man["engine"], man["model"]),
                          ("narration", "film-01", "elevenlabs", "eleven_v3"))
         self.assertEqual(man["method"], "eav.take.slice_take+eav.passages.join_passages")
-        self.assertEqual(man["voice_style"], {"continuous": True})
+        self.assertIsNone(man["voice_style"])   # the default unit grid (review C1), recorded in unit_grid
+        self.assertIn("default", man["unit_grid"])
         self.assertEqual(man["takes_plan_sha256"], sha256_file(self.plan_path))
         self.assertEqual(man["roster_sha256"], sha256_file(self.roster))
         self.assertEqual(man["cast_sha256"], sha256_file(self.root / "specs" / "cast.json"))
@@ -217,7 +243,21 @@ class ManifestShapeTest(_Title):
         self.assertEqual(man["cast"]["narrator_voice"], "narrator")
         ledger = json.loads(self.ledger.read_text())["rows"]
         settled = {r["take_id"]: r for r in ledger if r["status"] == "generated"}
-        self.assertEqual(man["credits"], sum(settled[t["take_id"]]["credits"] for t in man["takes"]))
+        self.assertEqual(man["credits"], sum(settled[t["take_id"]]["credits"] for t in man["takes"] + man["frames"]))
+        # the measured room tone of the takes' own floor (review I1): the noise floor is -58 dBFS
+        self.assertTrue(-66 < man["cast"]["room_tone"]["dbfs"] < -50, man["cast"]["room_tone"])
+        # ruling 30 Nov: frames in the same manifest, not as units
+        self.assertEqual([(f["kind"], f["take_id"], f["voice"]) for f in man["frames"]],
+                         [("title", "frame-title", "narrator"), ("author", "frame-author", "narrator"),
+                          ("closing", "frame-closing", "narrator")])
+        for f in man["frames"]:
+            for k in ("kind", "take_id", "voice", "script", "script_sha256", "audio", "audio_sha256", "chars_billed",
+                      "credits", "generation", "voicecheck"):
+                self.assertIn(k, f, k)
+            self.assertEqual(sha256_file(self.root / f["audio"]), f["audio_sha256"])
+            self.assertEqual(sha256_file(self.root / f["script"]), f["script_sha256"])
+            self.assertTrue(f["voicecheck"]["passed"], f["voicecheck"])
+        self.assertFalse({u["unit_key"] for u in man["units"]} & {f["take_id"] for f in man["frames"]})
         self.assertEqual([t["take_id"] for t in man["takes"]], [t["take_id"] for t in self.plan["takes"]])
         for t in man["takes"]:
             for k in ("take_id", "scene", "voice", "role", "speaker", "script", "script_sha256", "audio",
@@ -236,12 +276,16 @@ class ManifestShapeTest(_Title):
             self.assertEqual((g["round"], g["reason"], g["generations_count"]), (1, "first", 1))
             self.assertIsNone(t["post"])
             self.assertIn("pass", t["voicecheck"])
+            self.assertIn("digital_zero", t["voicecheck"]["ran"])      # ruling 30 Nov: what ran
+            self.assertNotIn("words", t["voicecheck"]["ran"])          # no transcript: not run, pass None ...
+            self.assertIsNone(t["voicecheck"]["pass"])
+            self.assertTrue(t["voicecheck"]["passed"])                 # ... and passing
             self.assertFalse(t["voicecheck"].get("failures"), t["voicecheck"])
             self.assertTrue((self.root / t["voicecheck"]["path"]).is_file())
             for b in t["boundaries"]:
                 self.assertRegex(b["after"], r"#\d+$")
         units = {u["unit_key"]: u for u in man["units"]}
-        self.assertEqual(sorted(units), ["f01s001-001", "f01s001-002", "f01s001-003", "f01s002-001", "f01s002-002"])
+        self.assertEqual(list(units), [u["unit_key"] for u in self.units()])   # the default grid, in order
         for u in man["units"]:
             for k in ("unit_key", "text", "voice", "segments", "segment_gaps_ms", "wav", "wav_sha256"):
                 self.assertIn(k, u, k)
@@ -341,6 +385,66 @@ class ManifestShapeTest(_Title):
         self.assertEqual(self.snapshot(), before)
 
 
+class RoundOneTest(_Title):
+    """Fix round 1: one unit grid (C1), all-or-nothing traces (M6), --accept."""
+
+    def test_units_on_the_cast_grid_spell_every_scene(self):
+        rec, job_id, man = self.imported()
+        units = {u["unit_key"]: u for u in man["units"]}
+        plan = json.loads((self.root / "plan.json").read_text())
+        for sc in plan["plan"]["films"][0]["scenes"]:
+            text, _ = eleven.scene_text(sc, "en")
+            mine = [u for k, u in units.items() if k.startswith(sc["scene_id"] + "-")]
+            self.assertEqual("".join("".join(u["text"].split()) for u in mine), "".join(text.split()))
+        long_units = [u for u in man["units"] if u["text"] and u["text"] in LONG]
+        self.assertGreater(len(long_units), 1)      # the >200-character sentence is clause units, as in cast.json
+        self.assertEqual("".join("".join(u["text"].split()) for u in long_units), "".join(LONG.split()))
+        for u in man["units"]:
+            for seg in u["segments"]:
+                piece = self.root / seg["piece"]
+                self.assertTrue(piece.name.startswith(u["unit_key"] + "#"), (u["unit_key"], seg["piece"]))
+
+    def test_failed_filing_leaves_no_ledger_row(self):
+        allowance = (self.root / json.loads((self.root / "record.json").read_text())["ledger"]).resolve()
+        before_ledger = allowance.read_bytes() if allowance.exists() else None
+        before = self.snapshot()
+        real = Record.event
+
+        def boom(rec_, stage, result, detail):
+            if (stage, result) == ("import", "accepted"):
+                raise RuntimeError("disk full")
+            return real(rec_, stage, result, detail)
+        with mock.patch.object(Record, "event", boom):
+            with self.assertRaises(RuntimeError):
+                cli.main(["import-take", "film-01", "--root", str(self.root), "--manifest", str(self.plan_path),
+                          "--scripts", str(self.scripts), "--audio", str(self.audio), "--engine", "elevenlabs",
+                          "--model", "eleven_v3", "--eleven-ledger", str(self.ledger)])
+        self.assertEqual(self.snapshot(), before)
+        self.assertEqual(allowance.read_bytes() if allowance.exists() else None, before_ledger)
+
+    def test_stale_staging_folder_is_cleaned(self):
+        dead = self.root / ".take-dead"
+        dead.mkdir()
+        (dead / ".pid").write_text("999999999")
+        fresh = self.root / ".take-fresh"   # no pid, younger than an hour: maybe another import, kept
+        fresh.mkdir()
+        self.imported()
+        self.assertFalse(dead.exists())
+        self.assertTrue(fresh.exists())
+
+    def test_accept_after_listening(self):
+        bad = self.take_of("f01s002-002", "narrator")
+        self.write_take(bad, zeros=True)
+        code, out = self.import_take("--accept", f"{bad['take_id']}=owner listened: the dropout is a breath")
+        self.assertEqual(code, 0, out)
+        rec = Record.load(self.root)
+        job_id = [e for e in rec.data["events"] if e["result"] == "job_target"][-1]["detail"]["job_id"]
+        man = json.loads((self.root / "jobs" / job_id / "take-manifest.json").read_text())
+        vc = next(t for t in man["takes"] if t["take_id"] == bad["take_id"])["voicecheck"]
+        self.assertEqual(vc["accepted"]["failures"], ["digital_zero"])
+        self.assertIsNone(vc["pass"])
+
+
 class JobUnitsTest(_Title):
     def test_job_units_reads_manifest(self):
         rec, job_id, man = self.imported()
@@ -356,10 +460,25 @@ class JobUnitsTest(_Title):
         code, out = run("status", "--root", self.root)       # _status_cast tolerates a v2 summary
         self.assertEqual(code, 0, out)
         self.assertIn("male-1", out)
-        units = [u for sc in json.loads((self.root / "plan.json").read_text())["plan"]["films"][0]["scenes"]
-                 for u in cli.voice_units(sc, {"description": ""}, None, "en", cli.CONTINUOUS)]
+        self.assertIsNone(job["style"])          # callers build the job's own (default) unit grid
+        units = self.units()
         timing, prov = cli._measured_track(rec, units, job, self.d / "track.wav")
         self.assertEqual([t["unit_key"] for t in timing], [u["unit_key"] for u in units])
+        # review I1: a take seam on a unit edge gets its punctuation-sized room-tone pause; inside a take the units
+        # abut (the take's own pause); a scene end gets TAKE_SCENE_PAUSE_MS; the track has no digital zero
+        rows_ = {u["unit_key"]: u for u in man["units"]}
+        kinds = set()
+        for a, b in zip(timing, timing[1:]):
+            g = rows_[a["unit_key"]]["gap_after"]
+            kinds.add(g["kind"])
+            self.assertAlmostEqual(b["start"] - a["end"], g["ms"] / 1000, places=3)
+            if g["kind"] == "seam":
+                self.assertTrue(400 <= g["ms"] <= 3500, g)
+        self.assertEqual(kinds, {"take", "seam", "scene"})
+        from eav import retime
+        track = retime.read(self.d / "track.wav")
+        self.assertLess(voicecheck._zero_run_s(track), 0.05)
+        self.assertEqual(prov["take_track"]["room_tone"]["dbfs"], man["cast"]["room_tone"]["dbfs"])
         self.assertEqual(prov["unit_voices"]["f01s001-002"],
                          [{"voice": "narrator", "role": "narrator", "speaker": None},
                           {"voice": "male-1", "role": "character", "speaker": "Giant"}])
@@ -367,8 +486,9 @@ class JobUnitsTest(_Title):
                          next(u for u in man["units"] if u["unit_key"] == "f01s001-002")["segment_gaps_ms"])
         self.assertNotIn("expressive", prov)
 
-    def test_scene_voice_cuts_a_v2_job_with_default_room_tone(self):
-        """scene-voice's build (not its gate, Task 3/4) on a v2 job: lead-in and tail use the default room tone."""
+    def test_scene_voice_cuts_a_v2_job_with_measured_room_tone(self):
+        """scene-voice's build (not its gate, Task 3/4) on a v2 job: lead-in and tail use the room tone measured at
+        import; the frames are ignored."""
         rec, job_id, man = self.imported()
         job = cli._find(rec, job_id)
         plan = json.loads((self.root / "plan.json").read_text())
@@ -376,7 +496,8 @@ class JobUnitsTest(_Title):
             built, prov, scs, docs = cli._build_scene_voices(rec, plan, 1, {"job": job, "digest": "d" * 64,
                                                                             "score": 90.0}, Path(td))
             man1 = json.loads((Path(td) / "f01s001.scene-voice.json").read_text())
-            self.assertEqual(man1["room_tone"]["dbfs"], jobunits.DEFAULT_ROOM_TONE["dbfs"])
+            self.assertEqual(man1["room_tone"]["dbfs"], man["cast"]["room_tone"]["dbfs"])
+            self.assertEqual([u["unit_key"] for u in man1["units"]], [u["unit_key"] for u in self.grid()["f01s001"]])
             self.assertEqual(len(built), 6)
             rows = [r for r in docs["f01s001"]["timing"] if r["unit_key"] == "f01s001-002"]
             self.assertGreaterEqual(len(rows), 2, docs["f01s001"]["timing"])   # the speaker seam is a breath split
@@ -427,6 +548,52 @@ class JobUnitsTest(_Title):
         # an unchanged audio folder is not a redo
         code, out = self.import_take("--redo-of", job_id)
         self.assertEqual(code, 2, out)
+        # an approval bound to the old takes is refused after the redo (owner line and approval file)
+        (self.d / "docs").mkdir()
+        owner = self.d / "docs" / "OWNER_TASKS.md"
+        owner.write_text(f"- Approve {job_id} takes {digest[:12]}\n", encoding="utf-8")
+        self.assertTrue(cli._owner_approval(self.root, job_id, digest)["ok"])
+        self.assertFalse(cli._owner_approval(self.root, job_id, now)["ok"])
+        (self.root / "maison").mkdir()
+        (self.root / "maison" / "narration-only-approval.json").write_text(json.dumps(
+            {"jobs": [{"job_id": job_id, "takes_set_sha256": digest}]}))
+        owner.write_text(f"- Approve {job_id} takes {now[:12]}\n", encoding="utf-8")
+        self.assertFalse(cli._owner_approval(self.root, job_id, now)["ok"])
+
+    def test_frame_redo_changes_takes_set_sha256(self):
+        """Ruling 30 Nov: the frames count in takes_set_sha256, so a frame redo voids an approval."""
+        rec, job_id, man = self.imported()
+        job = cli._find(rec, job_id)
+        rows, _ = cli._job_units(rec, job)
+        takes = cli._takes_sha256(rec, job, list(rows), actual=True)
+        self.assertEqual({k for k in takes if k.startswith("frame:")}, {"frame:title", "frame:author", "frame:closing"})
+        self.assertEqual(cli._takes_sha256(rec, job, list(rows)), takes)   # recorded == actual
+        title = next(f for f in self.plan["frames"] if f["frame"] == "title")
+        self.write_frame(title, seed=9)
+        self.reserve_and_settle(redo={"frame-title": "owner:clearer"})
+        code, out = self.import_take("--redo-of", job_id)
+        self.assertEqual(code, 0, out)
+        rec = Record.load(self.root)
+        job = cli._find(rec, job_id)
+        now = cli._takes_sha256(rec, job, list(rows), actual=True)
+        self.assertNotEqual(now["frame:title"], takes["frame:title"])
+        self.assertEqual({k: v for k, v in now.items() if k != "frame:title"},
+                         {k: v for k, v in takes.items() if k != "frame:title"})
+        self.assertEqual(cli._replacements(rec, job), {})   # no unit changed
+
+    def test_redo_refused_when_roster_tempo_changed(self):
+        rec, job_id, man = self.imported()
+        roster = json.loads(self.roster.read_text())
+        roster["en"]["narrator"]["post"] = {"atempo": 1.05}
+        self.roster.write_text(json.dumps(roster))
+        nar = self.take_of("f01s001-003", "narrator")
+        self.write_take(nar, seed=11)
+        self.reserve_and_settle(redo={nar["take_id"]: "join"})
+        before = self.snapshot()
+        code, out = self.import_take("--redo-of", job_id)
+        self.assertEqual(code, 2, out)
+        self.assertIn("atempo", out)
+        self.assertEqual(self.snapshot(), before)
 
 
 class AtempoTest(_Title):
@@ -499,6 +666,69 @@ class V1ThroughCliTest(_Title):
                         "Sakshi")
         self.assertEqual(code, 2, out)   # the v1 route still needs --credits
         self.assertIn("--credits", out)
+
+
+class RealGridTest(unittest.TestCase):
+    """C1 on real titles (temp copies of record, plan, source and cast; production/ is only read): the takes plan
+    and the import's units use one grid, every scene is spelled exactly and a cast title is not refused."""
+
+    def check(self, slug, scene_ids):
+        src = REPO / "production" / "audiovisual" / slug
+        if not (src / "plan.json").is_file():
+            self.skipTest(f"the {slug} production root is not in this checkout")
+        tmp = tempfile.TemporaryDirectory(prefix=f"eav-grid-{slug}-")
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name) / slug
+        (root / "specs").mkdir(parents=True)
+        rec = json.loads((src / "record.json").read_text(encoding="utf-8"))
+        (root / "record.json").write_text(json.dumps(
+            {"schema": rec["schema"], "created_at": rec["created_at"], "title_slug": rec["title_slug"],
+             "source": rec["source"], "artifacts": [], "events": []}, ensure_ascii=False), encoding="utf-8")
+        for name in ("plan.json", "source.json", "specs/cast.json"):
+            if (src / name).is_file():
+                shutil.copy(src / name, root / name)
+        roster = self.enterContext(tempfile.TemporaryDirectory())
+        rpath = Path(roster) / "voices-elevenlabs.json"
+        rpath.write_text(json.dumps(
+            {**ROSTER, "bn": {"narrator": ROSTER["bn"]["narrator"],
+                              "male": [{"voice_id": "BnMaleOneVoice00001", "voice_name": "m1", "settings": {}},
+                                       {"voice_id": "BnMaleTwoVoice00002", "voice_name": "m2", "settings": {}}],
+                              "female": [{"voice_id": "BnFemaleOneVoice001", "voice_name": "f1", "settings": {}},
+                                         {"voice_id": "BnFemaleTwoVoice002", "voice_name": "f2", "settings": {}}]}}))
+        self.enterContext(mock.patch.object(eleven, "ROSTER", rpath))
+        if (root / "specs" / "cast.json").is_file():
+            eleven.assign_voices(root)
+        tplan = eleven.split_takes(root, "film-01", root / "takes", author="a", closing="c")
+        r = Record.load(root)
+        plan = json.loads((root / "plan.json").read_text(encoding="utf-8"))
+        cast, _ = eleven._cast(root, r.data, plan)
+        todo = [(sc["scene_id"], sc) for sc in plan["plan"]["films"][0]["scenes"] if sc["scene_id"] in scene_ids]
+        units, pieces, _ = eleven_import._layout(cli, r, todo, plan["language"], cast, tplan)
+        for key, sc in todo:
+            text, _ = eleven.scene_text(sc, plan["language"])
+            mine = [u for u in units if u["scene"] == key]
+            want = cli.voice_units(sc, {"description": ""}, None, plan["language"])
+            self.assertEqual([u["unit_key"] for u in mine], [u["unit_key"] for u in want], key)
+            self.assertEqual("".join("".join(u["text"].split()) for u in mine), "".join(text.split()), key)
+            for u in mine:
+                for seg in u["segments"]:
+                    self.assertEqual(seg["text"].strip(), pieces[seg["piece"]]["text"])
+        return units
+
+    def test_bicharak_f01s001_default_grid(self):
+        units = self.check("bicharak", {"f01s001"})
+        plan = json.loads((BICHARAK / "plan.json").read_text(encoding="utf-8"))
+        sc = plan["plan"]["films"][0]["scenes"][0]
+        cont = cli.voice_units(sc, {"description": ""}, None, plan["language"], cli.CONTINUOUS)
+        self.assertEqual((len(units), len(cont)), (10, 6))   # the review's count: 10 default units, 6 continuous
+
+    def test_thakurda_cast_title_not_refused(self):
+        plan = json.loads((REPO / "production" / "audiovisual" / "thakurda" / "plan.json").read_text(encoding="utf-8"))
+        cast = json.loads((REPO / "production" / "audiovisual" / "thakurda" / "specs" / "cast.json").read_text())
+        scenes = [sc["scene_id"] for sc in plan["plan"]["films"][0]["scenes"]
+                  if any(k.startswith(sc["scene_id"] + "-") for k in cast.get("units") or {})][:3]
+        units = self.check("thakurda", set(scenes))
+        self.assertTrue(any(len(u["segments"]) > 1 for u in units))
 
 
 class V1AdapterTest(unittest.TestCase):

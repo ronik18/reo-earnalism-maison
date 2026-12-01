@@ -296,7 +296,7 @@ from pathlib import Path, PureWindowsPath
 
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
 from . import adopt, calibrate, cliptouch, cue, facegate, glide, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotplan, touchup, voicecheck
-from . import (cast, eleven, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, narration_join, preview,
+from . import (cast, eleven, eleven_import, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, narration_join, preview,
                quality, social)
 from .record import Record, sha256_file
 from .text import estimate_seconds, sentences
@@ -671,7 +671,10 @@ def _unit_texts(rec, target) -> dict:
     m = re.fullmatch(r"film-0*([1-9][0-9]*)", str(target or ""))
     if not m:
         return {}
-    plan = _plan(rec)
+    try:
+        plan = _plan(rec)
+    except Stop:
+        return {}
     films = plan["plan"]["films"]
     n = int(m.group(1))
     if n > len(films):
@@ -1128,7 +1131,17 @@ def _measured_track(rec, units, job, out: Path):
                  for u in units]
         room = summary["expressive"]["room_tone"]
     tidied = {}
-    timing = film.narration_track(units, wav_dir, out, room=room, tidied=tidied)
+    take_room = None
+    if not room and any("gap_after" in r for r in rows.values()):
+        # an ElevenLabs v2 job: one continuous take, with §7 room-tone seams where a take seam is a unit edge
+        try:
+            take_room = jobunits.room_tone(summary, rec.root)
+        except ValueError as e:
+            raise Stop(f"the room tone of {job['job_id']} cannot be used: {e}",
+                       "Fix the room_tone of its take manifest cast, or drop it for the default")
+        timing = jobunits.take_track(units, rows, wav_dir, out, take_room)
+    else:
+        timing = film.narration_track(units, wav_dir, out, room=room, tidied=tidied)
     provenance = {"method": "eav.film.narration_track", "measured_with": "ffprobe",
                   "narration_job_id": job["job_id"],
                   "wav_sha256": {u["unit_key"]: sha256_file(film.unit_wav(wav_dir, u["unit_key"]))
@@ -1156,6 +1169,12 @@ def _measured_track(rec, units, job, out: Path):
                                      "take_ids": [s.get("take_id") for s in rows[u["unit_key"]]["segments"]]}
                      for u in units if len(rows.get(u["unit_key"], {}).get("segments") or []) > 1
                      and rows[u["unit_key"]].get("segment_gaps_ms")}
+            if take_room:
+                provenance["take_track"] = {
+                    "method": "eav.jobunits.take_track", "room_tone": take_room,
+                    "edge_keep_ms": round(passages.EDGE_KEEP_S * 1000),
+                    "gaps_ms": {u["unit_key"]: rows[u["unit_key"]]["gap_after"] for u in units[:-1]
+                                if (rows.get(u["unit_key"]) or {}).get("gap_after", {}).get("ms")}}
             if seams:
                 provenance["speaker_seams"] = seams
                 provenance["speaker_seams_rule"] = ("room tone joined at take seams inside the unit WAV "
@@ -1288,6 +1307,12 @@ def _takes_sha256(rec, job, keys, actual=False) -> dict:
             out[k] = None
             continue
         out[k] = sha256_file(p) if actual else recorded.get(_rel(rec, p))
+    # an ElevenLabs v2 job's spoken frames count too (ruling 30 Nov): a frame redo voids an approval
+    for kind, f in eleven_import.frames_in_use(sys.modules[__name__], rec, job).items():
+        audio = (f.get("post") or {}).get("audio") or f["audio"]
+        want = (f.get("post") or {}).get("audio_sha256") or f["audio_sha256"]
+        p = rec.root / audio
+        out[f"frame:{kind}"] = (sha256_file(p) if p.is_file() else None) if actual else want
     return out
 
 
