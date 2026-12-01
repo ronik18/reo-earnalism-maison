@@ -25,7 +25,7 @@ Root/Integration owns provider mutations; this skill prepares and stages.
    [--score-dir <dir> --score-route vcsl|ace-step:<music job_id>]` (profile `audiobook`, the default)
    writes one mono 64 kbps MP3 per Maison unit with its own master (`eav.mix.master_audiobook`: −18 LUFS ±1,
    ≤ −2 dBTP and LRA 4–8 LU measured on the encoded file; the score bed only at the opening, part changes and
-   closing, 24 LU under the voice). `--frame-dir` holds `title.wav`, `author.wav` and `closing.wav` (the spoken
+   closing, 24 LU under the voice; an ElevenLabs title's owner-approved v2 `--narration-only` build adds a quiet bed throughout the narration, see SKILL.md Narration-only release). `--frame-dir` holds `title.wav`, `author.wav` and `closing.wav` (the spoken
    title and author that open part 1, the closing word after which 3 s of room tone end the last part).
    `timing.json` rows then also carry `chapters` and `sentences` (docs/interface-notes/2026-11-27-audio-bundle-sentences-chapters.md).
    Staging with `attach_audiovisual_audio` currently needs `--profile film` until the importer change in the interface note lands

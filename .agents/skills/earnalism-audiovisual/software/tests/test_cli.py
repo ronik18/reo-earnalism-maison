@@ -2361,8 +2361,18 @@ class ImportTakeCliTests(unittest.TestCase):
         Image.new("RGB", (320, 180), (0, 0, 0)).save(self.d / "end.png")
         bed = self.d / "bed.wav"
         self.noise(bed, 30)
-        code, out = run("film", "--root", self.root, "--logo", self.d / "logo.png", "--end-card",
-                        self.d / "end.png", "--score", bed, "--score-route", "vcsl")
+        film = ("film", "--root", self.root, "--logo", self.d / "logo.png", "--end-card", self.d / "end.png",
+                "--score", bed, "--score-route", "vcsl")
+        # ElevenLabs plan Task 3: a v1 ElevenLabs job is held by the narration score gate like a gated Parler one
+        code, out = run(*film)
+        self.assertEqual(code, 2, out)
+        self.assertIn("no quality score", out)
+        self.assertIn(f"score {job_id} --root", out)
+        code, out = run("score", job_id, "--root", self.root)
+        self.assertEqual(code, 0, out)
+        self.assertIn("raw takes", out)
+        score = json.loads((self.root / "quality" / f"{job_id}.json").read_text())["score"]
+        code, out = run(*film, *(() if score >= 80 else ("--accept-score", f"{score:.1f}")))
         self.assertEqual(code, 0, out)
         timing = json.loads((self.root / "film" / "film-01" / "timing.json").read_text())["units"]
         self.assertEqual([t["unit_key"] for t in timing], [u["unit_key"] for u in units])

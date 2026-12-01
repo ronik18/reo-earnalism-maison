@@ -184,6 +184,81 @@ class ScoreTests(unittest.TestCase):
         self.assertTrue(cmds[0].endswith("--redo-units g-c1of2:a-001,a-002"))
         self.assertTrue(cmds[1].endswith("--redo-units g-c2of2:b-001"))
 
+    # ---------------------------------------------------------------- the engine-aware limits (ElevenLabs plan Task 3)
+    def eleven(self, units, **kw):
+        return self.flagged(quality.score_narration(units, self.d, {}, False, engine="elevenlabs", **kw))
+
+    @staticmethod
+    def with_gap(gap_s, speech_s=2.0, lead=0.2, tail=0.3):
+        """Speech, a silence of gap_s inside the line, speech: (chars at CPS, samples)."""
+        x = np.concatenate([quiet(lead), tone(speech_s), quiet(gap_s), tone(speech_s), quiet(tail)])
+        return int((2 * speech_s + gap_s) * CPS), x
+
+    def test_engine_limits_table(self):
+        L = quality.ENGINE_LIMITS
+        self.assertEqual(L["parler"], {"truncation_cap_s": quality.TRUNCATION_CAP_S, "dropout_s": quality.DROPOUT_S,
+                                       "dropout_tagged_s": quality.DROPOUT_S, "lead_s": quality.LEAD_S,
+                                       "trail_s": quality.TRAIL_S})
+        self.assertEqual((quality.TRUNCATION_CAP_S, quality.DROPOUT_S, quality.LEAD_S, quality.TRAIL_S),
+                         (29.0, 1.6, 0.8, 1.5))
+        self.assertEqual(L["elevenlabs"], {"truncation_cap_s": None, "dropout_s": 2.5, "dropout_tagged_s": 4.0,
+                                           "lead_s": 1.2, "trail_s": 2.0})
+        self.assertEqual(quality.QUALITY_MIN, 80.0)
+        with self.assertRaises(ValueError):
+            quality.score_narration([], self.d, {}, False, engine="nope")
+
+    def test_eleven_long_line_not_truncation(self):
+        chars = int(37.6 * CPS)
+        units = self.job({5: (chars, take(37.6))})   # a 37.6 s line: past Parler's ~30 s cut-off
+        parler = self.flagged(quality.score_narration(units, self.d, {}, False))
+        self.assertIn("at Parler's ~30 s cut-off", parler["s01-006"]["flags"][0]["detail"])
+        res = quality.score_narration(units, self.d, {}, False, engine="elevenlabs")
+        self.assertEqual(res["flagged"], [])
+        self.assertEqual(res["score"], 100.0)
+
+    def test_eleven_tagged_long_pause_ok(self):
+        units = self.job({6: self.with_gap(3.0), 8: self.with_gap(4.5)})
+        self.assertIn("dropout", [x["category"] for x in self.flagged(
+            quality.score_narration(units, self.d, {}, False))["s01-007"]["flags"]])   # Parler: any 1.6 s+ stall
+        f = self.eleven(units, pause_units={"s01-007", "s01-009"})
+        self.assertNotIn("s01-007", f)   # 3 s at a tagged pause: under 4.0
+        self.assertEqual([x["category"] for x in f["s01-009"]["flags"]], ["dropout"])   # 4.5 s: over 4.0 anywhere
+        self.assertIn("4.0", f["s01-009"]["flags"][0]["detail"])
+
+    def test_eleven_untagged_3s_silence_flagged(self):
+        units = self.job({6: self.with_gap(3.0), 8: self.with_gap(2.0)})
+        f = self.eleven(units)
+        self.assertEqual([x["category"] for x in f["s01-007"]["flags"]], ["dropout"])
+        self.assertEqual(f["s01-007"]["action"], "redo")
+        self.assertIn("2.5", f["s01-007"]["flags"][0]["detail"])
+        self.assertNotIn("s01-009", f)   # 2.0 s: under 2.5 (Parler would flag it)
+        self.assertIn("s01-009", self.flagged(quality.score_narration(units, self.d, {}, False)))
+
+    def test_eleven_edges(self):
+        units = self.job({4: (60, take(60 / CPS, lead=1.0, tail=1.8)), 9: (57, take(57 / CPS, lead=1.4, tail=0.3)),
+                          12: (58, take(58 / CPS, lead=0.2, tail=2.4))})
+        f = self.eleven(units)
+        self.assertNotIn("s01-005", f)   # lead 1.0 and trail 1.8: inside 1.2 / 2.0 (Parler: edges)
+        self.assertIn("s01-005", self.flagged(quality.score_narration(units, self.d, {}, False)))
+        self.assertEqual([x["category"] for x in f["s01-010"]["flags"]], ["edges"])
+        self.assertEqual([x["category"] for x in f["s01-013"]["flags"]], ["edges"])
+        self.assertEqual(f["s01-013"]["action"], "listen")
+
+    def test_eleven_keeps_every_other_check(self):
+        cut = np.concatenate([quiet(0.2), (0.1 * np.sin(2 * np.pi * 220 * np.arange(R * 5) / R)).astype("float32")])
+        units = self.job({3: (120, take(4.0)), 4: (60, cut), 5: (50, quiet(3.0))})
+        f = self.eleven(units)
+        self.assertIn("words likely missing", f["s01-004"]["flags"][0]["detail"])
+        self.assertEqual([x["category"] for x in f["s01-005"]["flags"]], ["abrupt_end"])
+        self.assertEqual(f["s01-006"]["flags"], [{"category": "truncation", "detail": "no speech"}])
+
+    def test_parler_is_the_default_engine_and_unchanged(self):
+        units = self.job({3: (120, take(4.0)), 11: (60, np.concatenate(
+            [quiet(0.2), tone(2.5), quiet(3.0), tone(2.5), quiet(0.3)]))})
+        for expressive in (False, True):
+            self.assertEqual(quality.score_narration(units, self.d, {}, expressive),
+                             quality.score_narration(units, self.d, {}, expressive, engine="parler"))
+
 
 def low_result(keys, score=62.5, action_keys=None):
     """A score below the gate with truncation on action_keys (default: the first two keys)."""

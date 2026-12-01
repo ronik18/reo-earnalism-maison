@@ -226,6 +226,91 @@ class AudiobookMasterTests(unittest.TestCase):
                 tracemalloc.stop()
         self.assertLess(peak, whole // 3)
 
+    # ---- Owner Q1 = (b), 30 Nov 2026: a quiet bed THROUGHOUT, in addition to the opening/part/closing music ----
+    def master_under(self, name="under.mp3", **cues):
+        out = self.d / name
+        return mix.master_audiobook(self.narr, {"under": self.bed, **cues}, out), out
+
+    def test_under_bed_24lu_below_voice(self):
+        info, out = self.master_under(opening=[self.title, self.author], closing=self.closing)
+        self.assertGreaterEqual(info["bed_under_voice_lu"], 24.0)
+        stem = self.d / "ustem.wav"
+        retime.write(stem, self.stem(info))
+        self.assertGreaterEqual(mix.measure(out)["lufs"] - mix.measure(stem)["lufs"], 24.0)
+        x = self.stem(info)
+        # continuous: music in the middle of the chapter (where the part/intro/outro beds never play) ...
+        self.assertGreater(m.rms_db(x[int(20 * 48000):int(28 * 48000)]), -90)
+        # ... and in every second of the narration (10 s windows would hide a gap)
+        a = int((info["voice_offset_s"] + 1) * 48000)
+        for lo in range(a, a + 30 * 48000, 48000):
+            self.assertGreater(m.rms_db(x[lo:lo + 48000]), -90)
+        self.assertTrue(info["bed_throughout"])
+
+    def test_under_bed_never_under_title_or_author(self):
+        info, _ = self.master_under(opening=[self.title, self.author], closing=self.closing)
+        x = self.stem(info)
+        self.assertEqual(float(np.abs(x[:int((info["voice_offset_s"] - 0.1) * 48000)]).max()), 0.0)
+
+    def test_under_bed_ducks_6_db_under_speech(self):
+        m.noise_wav(self.bed, 12, colour="white")   # flat level over short windows: the difference is the ducking
+        narr = self.d / "long-pause.wav"
+        retime.write(narr, np.concatenate([_tone(3.0), _gap(6.0), _tone(3.0), _gap(6.0), _tone(3.0)]))
+        with mock.patch.object(mix, "LRA_LU", (0.0, 60.0)):
+            info = mix.master_audiobook(narr, {"under": self.bed}, self.d / "lp-under.mp3")
+        x = self.stem(info)
+        off = info["voice_offset_s"]
+        win = lambda a, b: m.rms_db(x[int((off + a) * 48000):int((off + b) * 48000)])
+        # speech 0-3 s, pause 3-9 s (hold 2 s, release 1.5 s: fully risen by 6.5 s), speech 9-12 s
+        self.assertAlmostEqual(win(7.0, 8.5) - win(1.0, 2.5), 6.0, delta=1.0)
+        self.assertAlmostEqual(win(7.0, 8.5) - win(10.0, 11.5), 6.0, delta=1.0)
+
+    def test_master_gates_still_hold(self):
+        for cues in ({}, {"opening": [self.title, self.author], "closing": self.closing},
+                     {"intro": self.bed, "outro": self.bed, "opening": [self.title, self.author],
+                      "closing": self.closing}):
+            with self.subTest(cues=sorted(cues)):
+                info, out = self.master_under(**cues)
+                got = mix.measure(out)
+                self.assertLessEqual(abs(got["lufs"] - (-18)), 1)
+                self.assertLessEqual(got["true_peak"], -2.0)
+                self.assertGreaterEqual(got["lra"], 4.0)
+                self.assertLessEqual(got["lra"], 8.0)
+                self.assertEqual(self.probe(out)["bit_rate"], "64000")
+
+    def test_under_bed_hands_over_to_the_intro_and_outro_without_a_gap_or_a_double(self):
+        m.noise_wav(self.bed, 12, colour="white")
+        info, _ = self.master_under(intro=self.bed, outro=self.bed, opening=[self.title, self.author],
+                                    closing=self.closing)
+        x = self.stem(info)
+        off = info["voice_offset_s"]
+        # around the end of the intro window (voice start + 4 s) and the start of the outro window
+        lvl = lambda a, b: m.rms_db(x[int(a * 48000):int(b * 48000)])
+        ref = lvl(off + 6, off + 7)   # an under-bed second after the intro window (ducked or not alike)
+        for t in (off + 3.0, off + 4.0, off + 5.0):
+            self.assertLess(abs(lvl(t, t + 0.5) - ref), 4.0, t)       # no dip and no +6 dB double bed
+        end = info["closing_start_s"]
+        for t in (end - 6, end - 4, end - 3):
+            self.assertLess(abs(lvl(t, t + 0.5) - ref), 4.0, t)
+
+    def test_under_bed_memory_stays_chunked(self):
+        long_s = self.d / "ten.wav"
+        m.speech_gap_wav(long_s, 600, 3, 590)
+        whole = 600 * 48000 * 4
+        with mock.patch.object(mix, "LRA_LU", (0.0, 20.0)):
+            tracemalloc.start()
+            try:
+                mix.master_audiobook(long_s, {"under": self.bed}, self.d / "ten.mp3")
+                peak = tracemalloc.get_traced_memory()[1]
+            finally:
+                tracemalloc.stop()
+        self.assertLess(peak, whole // 3)
+
+    def test_without_under_nothing_changes(self):
+        info, _ = self.master_part()
+        self.assertFalse(info["bed_throughout"])
+        x = self.stem(info)
+        self.assertEqual(float(np.abs(x[int(20 * 48000):int(28 * 48000)]).max()), 0.0)
+
     def test_no_score_pumping_in_pauses(self):
         info, _ = self.master_part()
         x = self.stem(info)

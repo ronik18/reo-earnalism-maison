@@ -235,7 +235,8 @@ class ApprovedTakeSetTests(unittest.TestCase):
         code, out = run("import", "narration-x1", "--root", self.root, "--from", folder, "--units", 0.5)
         self.assertEqual(code, 0, out)
         e = self.refused()
-        self.assertIn("not an expressive narration", str(e))
+        self.assertIn("not a gated narration", str(e))
+        self.assertNotIn("Parler", str(e))   # engine-neutral wording (ElevenLabs plan Task 3)
         self.assertEqual(e.code, 2)
 
     def test_refuses_an_unreadable_quality_json(self):
