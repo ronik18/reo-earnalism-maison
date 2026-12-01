@@ -575,6 +575,13 @@ TOKEN = "hf_FAKE_secret_value_123"
 
 class ModalRunCliTests(unittest.TestCase):
     def setUp(self):
+        # A subclass that names a MONTH must have it in force BEFORE this setUp creates the job (`eav job` stamps the
+        # ledger entry with the current month): patching it afterwards made these tests depend on the calendar.
+        month = getattr(self, "MONTH", None)
+        if month:
+            pin = mock.patch.object(cli, "_MONTH", month)
+            pin.start()
+            self.addCleanup(pin.stop)
         env = mock.patch.dict(os.environ, {"HF_TOKEN": TOKEN})  # the narration model is gated
         env.start()
         self.addCleanup(env.stop)
