@@ -243,21 +243,27 @@ def title(request, locale, identifier):
     read_needs_sign_in = reader_ready and not (reader_access or edition["preview_available"]) and not request.user.is_authenticated
     if read_needs_sign_in:
         reader_url = reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": reader_url})
-    play_ready = audio_ready or film_ready
-    play_url = play_story_url(request, locale, edition["edition_id"], sample) if play_ready else None
+    # Spec 3.2 "Staff reviewing a draft": a reviewer's draft film opens only with an explicit ?mode=film. It never counts
+    # as film ready (story_modes_ready), so the Play story link names the mode instead of showing "Coming soon".
+    draft_film = (not film_ready and not edition.get("published_at") and media_formats_ready(edition)[1]
+                  and _reviewing_draft(request.user, edition))
+    play_ready = audio_ready or film_ready or draft_film
+    play_url = (staff_draft_film_url(locale, edition["edition_id"]) if draft_film
+                else play_story_url(request, locale, edition["edition_id"], sample) if play_ready else None)
     title_formats = [{"kind": "read", "available": reader_ready, "url": reader_url, "needs_sign_in": read_needs_sign_in}]
     if play_ready or MEDIA_FORMATS & set(edition["formats"]):
-        # Offered but not ready (switched off, or a staff draft's film): "Play story · Coming soon"; no media offered: no item.
+        # Offered but not ready (switched off): "Play story · Coming soon"; no media offered: no item.
         media_label = "format_film_and_audio" if audio_ready and film_ready else "format_audio" if audio_ready else "film"
         title_formats.append({"kind": "play", "available": play_ready, "url": play_url, "media_label": media_label})
     if play_ready:
-        units = [{**unit, "play_url": play_story_url(request, locale, edition["edition_id"], sample, unit["unit_id"])} for unit in units]
+        units = [{**unit, "play_url": staff_draft_film_url(locale, edition["edition_id"], unit["unit_id"]) if draft_film
+                  else play_story_url(request, locale, edition["edition_id"], sample, unit["unit_id"])} for unit in units]
     length = {"minutes": read_minutes(total_read_chars(edition["edition_revision_id"])), "parts": len(units)}
     from learning.classroom import is_teacher
     creators = edition_creators(edition["edition_id"])
     # A one-part story whose only unit is named after the book needs no Contents list.
     single_unit_is_book = len(units) == 1 and " ".join(str(units[0].get("title") or "").split()).casefold() == " ".join(str(edition["title"]).split()).casefold()
-    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready, play_url=play_url, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
+    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready or draft_film, play_url=play_url, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
 
 
 READ_CHARS_PER_MINUTE = 900  # The one Python estimate: title length, preview ending. The reader toolbar's own copy is client/state.ts minutesRemaining.
@@ -289,6 +295,12 @@ def play_story_url(request, locale, edition_id, sample, unit_id=None):
     if sample and sample.get("audio"):
         return reverse("web:play-preview", args=[locale, edition_id])
     return reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": play})
+
+
+def staff_draft_film_url(locale, edition_id, unit_id=None):
+    """A draft reviewer's Play story link: /play/ with an explicit mode=film (spec 3.2), the only way a draft film opens."""
+    query = ({"unit_id": unit_id} if unit_id else {}) | {"mode": "film"}
+    return reverse("web:play", args=[locale, edition_id]) + "?" + urlencode(query)
 
 
 def total_read_chars(revision_id):
