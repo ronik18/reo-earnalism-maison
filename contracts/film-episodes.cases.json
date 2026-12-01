@@ -1,0 +1,2543 @@
+[
+  {
+    "case": "valid_three_episodes_no_acts",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": null
+  },
+  {
+    "case": "valid_two_acts_golden",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "7a4c0d11-3b2e-4f6a-9c8d-000000000002",
+      "mp4_sha256": "57e2d9ce74e40ebb3cd90c8d627f1b269a845de803d85fd334d494549f7a3881",
+      "duration_ms": 1698440,
+      "acts": [
+        {
+          "n": 1,
+          "title": "প্রথম পরিচ্ছেদ",
+          "start_ms": 0
+        },
+        {
+          "n": 2,
+          "title": "দ্বিতীয় পরিচ্ছেদ",
+          "start_ms": 784000
+        }
+      ],
+      "episodes": [
+        {
+          "n": 1,
+          "act": 1,
+          "title": "নয়নজোড়ের জমিদারের এককালে বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন",
+          "start_ms": 0,
+          "end_ms": 262000,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": 1,
+          "title": "তাঁহারা লক্ষ টাকা দিয়া বিড়ালশাবকের বিবাহ দিতেন",
+          "start_ms": 262000,
+          "end_ms": 520500,
+          "recap": {
+            "start_ms": 247760,
+            "end_ms": 260080
+          }
+        },
+        {
+          "n": 3,
+          "act": 1,
+          "title": "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে",
+          "start_ms": 520500,
+          "end_ms": 784000,
+          "recap": {
+            "start_ms": 506260,
+            "end_ms": 518580
+          }
+        },
+        {
+          "n": 4,
+          "act": 2,
+          "title": "কর্কশতায় তাঁহাদের সুকোমল বাবুয়ানা ব্যথিত হইত",
+          "start_ms": 784000,
+          "end_ms": 1012000,
+          "recap": null
+        },
+        {
+          "n": 5,
+          "act": 2,
+          "title": "বাবু উপাধি লাভ করিতে বিস্তর দুঃসাধ্য তপশ্চরণ",
+          "start_ms": 1012000,
+          "end_ms": 1243000,
+          "recap": {
+            "start_ms": 997760,
+            "end_ms": 1010080
+          }
+        },
+        {
+          "n": 6,
+          "act": 2,
+          "title": "তখনকার কালের বাবুয়ানার আদর্শ বড় সহজ ছিল না",
+          "start_ms": 1243000,
+          "end_ms": 1469000,
+          "recap": {
+            "start_ms": 1228760,
+            "end_ms": 1241080
+          }
+        },
+        {
+          "n": 7,
+          "act": 2,
+          "title": "খানা নাচ ঘোড়দৌড় এবং সেলাম সুপারিসের শ্রাদ্ধ",
+          "start_ms": 1469000,
+          "end_ms": 1698440,
+          "recap": {
+            "start_ms": 1454760,
+            "end_ms": 1467080
+          }
+        }
+      ]
+    },
+    "rule": null
+  },
+  {
+    "case": "valid_two_acts_merged_short_act",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "7a4c0d11-3b2e-4f6a-9c8d-000000000002",
+      "mp4_sha256": "57e2d9ce74e40ebb3cd90c8d627f1b269a845de803d85fd334d494549f7a3881",
+      "duration_ms": 760000,
+      "acts": [
+        {
+          "n": 1,
+          "title": "প্রথম পরিচ্ছেদ",
+          "start_ms": 0
+        },
+        {
+          "n": 2,
+          "title": "দ্বিতীয় পরিচ্ছেদ",
+          "start_ms": 104000
+        }
+      ],
+      "episodes": [
+        {
+          "n": 1,
+          "act": 1,
+          "title": "নয়নজোড়ের জমিদারের এককালে বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন",
+          "start_ms": 0,
+          "end_ms": 262000,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": 2,
+          "title": "তাঁহারা লক্ষ টাকা দিয়া বিড়ালশাবকের বিবাহ দিতেন",
+          "start_ms": 262000,
+          "end_ms": 520500,
+          "recap": {
+            "start_ms": 247760,
+            "end_ms": 260080
+          }
+        },
+        {
+          "n": 3,
+          "act": 2,
+          "title": "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে",
+          "start_ms": 520500,
+          "end_ms": 760000,
+          "recap": {
+            "start_ms": 506260,
+            "end_ms": 518580
+          }
+        }
+      ]
+    },
+    "rule": null
+  },
+  {
+    "case": "title_60_bengali_code_points_valid",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "7a4c0d11-3b2e-4f6a-9c8d-000000000002",
+      "mp4_sha256": "57e2d9ce74e40ebb3cd90c8d627f1b269a845de803d85fd334d494549f7a3881",
+      "duration_ms": 1698440,
+      "acts": [
+        {
+          "n": 1,
+          "title": "প্রথম পরিচ্ছেদ",
+          "start_ms": 0
+        },
+        {
+          "n": 2,
+          "title": "দ্বিতীয় পরিচ্ছেদ",
+          "start_ms": 784000
+        }
+      ],
+      "episodes": [
+        {
+          "n": 1,
+          "act": 1,
+          "title": "নয়নজোড়ের জমিদারের এককালে বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন",
+          "start_ms": 0,
+          "end_ms": 262000,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": 1,
+          "title": "তখনও সাধারণের নিকট হইতে বাবু উপাধি লাভ করিতে বিস্তর দুঃসাধ্য",
+          "start_ms": 262000,
+          "end_ms": 520500,
+          "recap": {
+            "start_ms": 247760,
+            "end_ms": 260080
+          }
+        },
+        {
+          "n": 3,
+          "act": 1,
+          "title": "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে",
+          "start_ms": 520500,
+          "end_ms": 784000,
+          "recap": {
+            "start_ms": 506260,
+            "end_ms": 518580
+          }
+        },
+        {
+          "n": 4,
+          "act": 2,
+          "title": "কর্কশতায় তাঁহাদের সুকোমল বাবুয়ানা ব্যথিত হইত",
+          "start_ms": 784000,
+          "end_ms": 1012000,
+          "recap": null
+        },
+        {
+          "n": 5,
+          "act": 2,
+          "title": "বাবু উপাধি লাভ করিতে বিস্তর দুঃসাধ্য তপশ্চরণ",
+          "start_ms": 1012000,
+          "end_ms": 1243000,
+          "recap": {
+            "start_ms": 997760,
+            "end_ms": 1010080
+          }
+        },
+        {
+          "n": 6,
+          "act": 2,
+          "title": "তখনকার কালের বাবুয়ানার আদর্শ বড় সহজ ছিল না",
+          "start_ms": 1243000,
+          "end_ms": 1469000,
+          "recap": {
+            "start_ms": 1228760,
+            "end_ms": 1241080
+          }
+        },
+        {
+          "n": 7,
+          "act": 2,
+          "title": "খানা নাচ ঘোড়দৌড় এবং সেলাম সুপারিসের শ্রাদ্ধ",
+          "start_ms": 1469000,
+          "end_ms": 1698440,
+          "recap": {
+            "start_ms": 1454760,
+            "end_ms": 1467080
+          }
+        }
+      ]
+    },
+    "rule": null
+  },
+  {
+    "case": "episode_150000_ms_valid",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 750000,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 150000,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 150000,
+          "end_ms": 450000,
+          "recap": {
+            "start_ms": 135760,
+            "end_ms": 148080
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 450000,
+          "end_ms": 750000,
+          "recap": {
+            "start_ms": 435760,
+            "end_ms": 448080
+          }
+        }
+      ]
+    },
+    "rule": null
+  },
+  {
+    "case": "episode_360000_ms_valid",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 960000,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 360000,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 360000,
+          "end_ms": 660000,
+          "recap": {
+            "start_ms": 345760,
+            "end_ms": 358080
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 660000,
+          "end_ms": 960000,
+          "recap": {
+            "start_ms": 645760,
+            "end_ms": 658080
+          }
+        }
+      ]
+    },
+    "rule": null
+  },
+  {
+    "case": "recap_10000_ms_valid",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 250000,
+            "end_ms": 260000
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": null
+  },
+  {
+    "case": "recap_15000_ms_valid",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 245000,
+            "end_ms": 260000
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": null
+  },
+  {
+    "case": "recap_null_after_episode_1_valid",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": null
+        }
+      ]
+    },
+    "rule": null
+  },
+  {
+    "case": "recap_in_an_episode_before_the_previous_valid",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 200000,
+            "end_ms": 212000
+          }
+        }
+      ]
+    },
+    "rule": null
+  },
+  {
+    "case": "recap_on_episode_end_valid",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 250840,
+            "end_ms": 262840
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": null
+  },
+  {
+    "case": "episode_numbers_skip",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 4,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-NUMBERING"
+  },
+  {
+    "case": "act_numbers_skip",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "7a4c0d11-3b2e-4f6a-9c8d-000000000002",
+      "mp4_sha256": "57e2d9ce74e40ebb3cd90c8d627f1b269a845de803d85fd334d494549f7a3881",
+      "duration_ms": 1698440,
+      "acts": [
+        {
+          "n": 1,
+          "title": "প্রথম পরিচ্ছেদ",
+          "start_ms": 0
+        },
+        {
+          "n": 3,
+          "title": "দ্বিতীয় পরিচ্ছেদ",
+          "start_ms": 784000
+        }
+      ],
+      "episodes": [
+        {
+          "n": 1,
+          "act": 1,
+          "title": "নয়নজোড়ের জমিদারের এককালে বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন",
+          "start_ms": 0,
+          "end_ms": 262000,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": 1,
+          "title": "তাঁহারা লক্ষ টাকা দিয়া বিড়ালশাবকের বিবাহ দিতেন",
+          "start_ms": 262000,
+          "end_ms": 520500,
+          "recap": {
+            "start_ms": 247760,
+            "end_ms": 260080
+          }
+        },
+        {
+          "n": 3,
+          "act": 1,
+          "title": "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে",
+          "start_ms": 520500,
+          "end_ms": 784000,
+          "recap": {
+            "start_ms": 506260,
+            "end_ms": 518580
+          }
+        },
+        {
+          "n": 4,
+          "act": 3,
+          "title": "কর্কশতায় তাঁহাদের সুকোমল বাবুয়ানা ব্যথিত হইত",
+          "start_ms": 784000,
+          "end_ms": 1012000,
+          "recap": null
+        },
+        {
+          "n": 5,
+          "act": 3,
+          "title": "বাবু উপাধি লাভ করিতে বিস্তর দুঃসাধ্য তপশ্চরণ",
+          "start_ms": 1012000,
+          "end_ms": 1243000,
+          "recap": {
+            "start_ms": 997760,
+            "end_ms": 1010080
+          }
+        },
+        {
+          "n": 6,
+          "act": 3,
+          "title": "তখনকার কালের বাবুয়ানার আদর্শ বড় সহজ ছিল না",
+          "start_ms": 1243000,
+          "end_ms": 1469000,
+          "recap": {
+            "start_ms": 1228760,
+            "end_ms": 1241080
+          }
+        },
+        {
+          "n": 7,
+          "act": 3,
+          "title": "খানা নাচ ঘোড়দৌড় এবং সেলাম সুপারিসের শ্রাদ্ধ",
+          "start_ms": 1469000,
+          "end_ms": 1698440,
+          "recap": {
+            "start_ms": 1454760,
+            "end_ms": 1467080
+          }
+        }
+      ]
+    },
+    "rule": "E-NUMBERING"
+  },
+  {
+    "case": "episode_act_names_missing_act",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "7a4c0d11-3b2e-4f6a-9c8d-000000000002",
+      "mp4_sha256": "57e2d9ce74e40ebb3cd90c8d627f1b269a845de803d85fd334d494549f7a3881",
+      "duration_ms": 1698440,
+      "acts": [
+        {
+          "n": 1,
+          "title": "প্রথম পরিচ্ছেদ",
+          "start_ms": 0
+        },
+        {
+          "n": 2,
+          "title": "দ্বিতীয় পরিচ্ছেদ",
+          "start_ms": 784000
+        }
+      ],
+      "episodes": [
+        {
+          "n": 1,
+          "act": 1,
+          "title": "নয়নজোড়ের জমিদারের এককালে বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন",
+          "start_ms": 0,
+          "end_ms": 262000,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": 1,
+          "title": "তাঁহারা লক্ষ টাকা দিয়া বিড়ালশাবকের বিবাহ দিতেন",
+          "start_ms": 262000,
+          "end_ms": 520500,
+          "recap": {
+            "start_ms": 247760,
+            "end_ms": 260080
+          }
+        },
+        {
+          "n": 3,
+          "act": 1,
+          "title": "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে",
+          "start_ms": 520500,
+          "end_ms": 784000,
+          "recap": {
+            "start_ms": 506260,
+            "end_ms": 518580
+          }
+        },
+        {
+          "n": 4,
+          "act": 2,
+          "title": "কর্কশতায় তাঁহাদের সুকোমল বাবুয়ানা ব্যথিত হইত",
+          "start_ms": 784000,
+          "end_ms": 1012000,
+          "recap": null
+        },
+        {
+          "n": 5,
+          "act": 2,
+          "title": "বাবু উপাধি লাভ করিতে বিস্তর দুঃসাধ্য তপশ্চরণ",
+          "start_ms": 1012000,
+          "end_ms": 1243000,
+          "recap": {
+            "start_ms": 997760,
+            "end_ms": 1010080
+          }
+        },
+        {
+          "n": 6,
+          "act": 2,
+          "title": "তখনকার কালের বাবুয়ানার আদর্শ বড় সহজ ছিল না",
+          "start_ms": 1243000,
+          "end_ms": 1469000,
+          "recap": {
+            "start_ms": 1228760,
+            "end_ms": 1241080
+          }
+        },
+        {
+          "n": 7,
+          "act": 3,
+          "title": "খানা নাচ ঘোড়দৌড় এবং সেলাম সুপারিসের শ্রাদ্ধ",
+          "start_ms": 1469000,
+          "end_ms": 1698440,
+          "recap": {
+            "start_ms": 1454760,
+            "end_ms": 1467080
+          }
+        }
+      ]
+    },
+    "rule": "E-NUMBERING"
+  },
+  {
+    "case": "episode_act_null_when_acts_exist",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "7a4c0d11-3b2e-4f6a-9c8d-000000000002",
+      "mp4_sha256": "57e2d9ce74e40ebb3cd90c8d627f1b269a845de803d85fd334d494549f7a3881",
+      "duration_ms": 1698440,
+      "acts": [
+        {
+          "n": 1,
+          "title": "প্রথম পরিচ্ছেদ",
+          "start_ms": 0
+        },
+        {
+          "n": 2,
+          "title": "দ্বিতীয় পরিচ্ছেদ",
+          "start_ms": 784000
+        }
+      ],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "নয়নজোড়ের জমিদারের এককালে বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন",
+          "start_ms": 0,
+          "end_ms": 262000,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": 1,
+          "title": "তাঁহারা লক্ষ টাকা দিয়া বিড়ালশাবকের বিবাহ দিতেন",
+          "start_ms": 262000,
+          "end_ms": 520500,
+          "recap": {
+            "start_ms": 247760,
+            "end_ms": 260080
+          }
+        },
+        {
+          "n": 3,
+          "act": 1,
+          "title": "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে",
+          "start_ms": 520500,
+          "end_ms": 784000,
+          "recap": {
+            "start_ms": 506260,
+            "end_ms": 518580
+          }
+        },
+        {
+          "n": 4,
+          "act": 2,
+          "title": "কর্কশতায় তাঁহাদের সুকোমল বাবুয়ানা ব্যথিত হইত",
+          "start_ms": 784000,
+          "end_ms": 1012000,
+          "recap": null
+        },
+        {
+          "n": 5,
+          "act": 2,
+          "title": "বাবু উপাধি লাভ করিতে বিস্তর দুঃসাধ্য তপশ্চরণ",
+          "start_ms": 1012000,
+          "end_ms": 1243000,
+          "recap": {
+            "start_ms": 997760,
+            "end_ms": 1010080
+          }
+        },
+        {
+          "n": 6,
+          "act": 2,
+          "title": "তখনকার কালের বাবুয়ানার আদর্শ বড় সহজ ছিল না",
+          "start_ms": 1243000,
+          "end_ms": 1469000,
+          "recap": {
+            "start_ms": 1228760,
+            "end_ms": 1241080
+          }
+        },
+        {
+          "n": 7,
+          "act": 2,
+          "title": "খানা নাচ ঘোড়দৌড় এবং সেলাম সুপারিসের শ্রাদ্ধ",
+          "start_ms": 1469000,
+          "end_ms": 1698440,
+          "recap": {
+            "start_ms": 1454760,
+            "end_ms": 1467080
+          }
+        }
+      ]
+    },
+    "rule": "E-NUMBERING"
+  },
+  {
+    "case": "episode_act_set_when_no_acts",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": 1,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-NUMBERING"
+  },
+  {
+    "case": "gap_between_episodes",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 263000,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-CONTIGUOUS"
+  },
+  {
+    "case": "overlap_between_episodes",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262000,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-CONTIGUOUS"
+  },
+  {
+    "case": "first_start_not_zero",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 1000,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-CONTIGUOUS"
+  },
+  {
+    "case": "last_end_not_duration",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 820000,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-CONTIGUOUS"
+  },
+  {
+    "case": "episode_149999_ms",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 749999,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 149999,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 149999,
+          "end_ms": 449999,
+          "recap": {
+            "start_ms": 135759,
+            "end_ms": 148079
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 449999,
+          "end_ms": 749999,
+          "recap": {
+            "start_ms": 435759,
+            "end_ms": 448079
+          }
+        }
+      ]
+    },
+    "rule": "E-LENGTH"
+  },
+  {
+    "case": "episode_360001_ms",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 960001,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 360001,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 360001,
+          "end_ms": 660001,
+          "recap": {
+            "start_ms": 345761,
+            "end_ms": 358081
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 660001,
+          "end_ms": 960001,
+          "recap": {
+            "start_ms": 645761,
+            "end_ms": 658081
+          }
+        }
+      ]
+    },
+    "rule": "E-LENGTH"
+  },
+  {
+    "case": "last_episode_over_360000_ms_with_credits",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 900121,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 900121,
+          "recap": {
+            "start_ms": 525880,
+            "end_ms": 538200
+          }
+        }
+      ]
+    },
+    "rule": "E-LENGTH"
+  },
+  {
+    "case": "act_start_not_on_a_boundary_second_heading_in_one_episode",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "7a4c0d11-3b2e-4f6a-9c8d-000000000002",
+      "mp4_sha256": "57e2d9ce74e40ebb3cd90c8d627f1b269a845de803d85fd334d494549f7a3881",
+      "duration_ms": 760000,
+      "acts": [
+        {
+          "n": 1,
+          "title": "প্রথম পরিচ্ছেদ",
+          "start_ms": 0
+        },
+        {
+          "n": 2,
+          "title": "দ্বিতীয় পরিচ্ছেদ",
+          "start_ms": 104000
+        },
+        {
+          "n": 3,
+          "title": "তৃতীয় পরিচ্ছেদ",
+          "start_ms": 200000
+        }
+      ],
+      "episodes": [
+        {
+          "n": 1,
+          "act": 1,
+          "title": "নয়নজোড়ের জমিদারের এককালে বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন",
+          "start_ms": 0,
+          "end_ms": 262000,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": 3,
+          "title": "তাঁহারা লক্ষ টাকা দিয়া বিড়ালশাবকের বিবাহ দিতেন",
+          "start_ms": 262000,
+          "end_ms": 520500,
+          "recap": {
+            "start_ms": 247760,
+            "end_ms": 260080
+          }
+        },
+        {
+          "n": 3,
+          "act": 3,
+          "title": "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে",
+          "start_ms": 520500,
+          "end_ms": 760000,
+          "recap": {
+            "start_ms": 506260,
+            "end_ms": 518580
+          }
+        }
+      ]
+    },
+    "rule": "E-ACTS"
+  },
+  {
+    "case": "acts_first_start_not_zero",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "7a4c0d11-3b2e-4f6a-9c8d-000000000002",
+      "mp4_sha256": "57e2d9ce74e40ebb3cd90c8d627f1b269a845de803d85fd334d494549f7a3881",
+      "duration_ms": 1698440,
+      "acts": [
+        {
+          "n": 1,
+          "title": "প্রথম পরিচ্ছেদ",
+          "start_ms": 5000
+        },
+        {
+          "n": 2,
+          "title": "দ্বিতীয় পরিচ্ছেদ",
+          "start_ms": 784000
+        }
+      ],
+      "episodes": [
+        {
+          "n": 1,
+          "act": 1,
+          "title": "নয়নজোড়ের জমিদারের এককালে বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন",
+          "start_ms": 0,
+          "end_ms": 262000,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": 1,
+          "title": "তাঁহারা লক্ষ টাকা দিয়া বিড়ালশাবকের বিবাহ দিতেন",
+          "start_ms": 262000,
+          "end_ms": 520500,
+          "recap": {
+            "start_ms": 247760,
+            "end_ms": 260080
+          }
+        },
+        {
+          "n": 3,
+          "act": 1,
+          "title": "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে",
+          "start_ms": 520500,
+          "end_ms": 784000,
+          "recap": {
+            "start_ms": 506260,
+            "end_ms": 518580
+          }
+        },
+        {
+          "n": 4,
+          "act": 2,
+          "title": "কর্কশতায় তাঁহাদের সুকোমল বাবুয়ানা ব্যথিত হইত",
+          "start_ms": 784000,
+          "end_ms": 1012000,
+          "recap": null
+        },
+        {
+          "n": 5,
+          "act": 2,
+          "title": "বাবু উপাধি লাভ করিতে বিস্তর দুঃসাধ্য তপশ্চরণ",
+          "start_ms": 1012000,
+          "end_ms": 1243000,
+          "recap": {
+            "start_ms": 997760,
+            "end_ms": 1010080
+          }
+        },
+        {
+          "n": 6,
+          "act": 2,
+          "title": "তখনকার কালের বাবুয়ানার আদর্শ বড় সহজ ছিল না",
+          "start_ms": 1243000,
+          "end_ms": 1469000,
+          "recap": {
+            "start_ms": 1228760,
+            "end_ms": 1241080
+          }
+        },
+        {
+          "n": 7,
+          "act": 2,
+          "title": "খানা নাচ ঘোড়দৌড় এবং সেলাম সুপারিসের শ্রাদ্ধ",
+          "start_ms": 1469000,
+          "end_ms": 1698440,
+          "recap": {
+            "start_ms": 1454760,
+            "end_ms": 1467080
+          }
+        }
+      ]
+    },
+    "rule": "E-ACTS"
+  },
+  {
+    "case": "act_starts_not_increasing",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "7a4c0d11-3b2e-4f6a-9c8d-000000000002",
+      "mp4_sha256": "57e2d9ce74e40ebb3cd90c8d627f1b269a845de803d85fd334d494549f7a3881",
+      "duration_ms": 1698440,
+      "acts": [
+        {
+          "n": 1,
+          "title": "প্রথম পরিচ্ছেদ",
+          "start_ms": 0
+        },
+        {
+          "n": 2,
+          "title": "দ্বিতীয় পরিচ্ছেদ",
+          "start_ms": 784000
+        },
+        {
+          "n": 3,
+          "title": "তৃতীয় পরিচ্ছেদ",
+          "start_ms": 520500
+        }
+      ],
+      "episodes": [
+        {
+          "n": 1,
+          "act": 1,
+          "title": "নয়নজোড়ের জমিদারের এককালে বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন",
+          "start_ms": 0,
+          "end_ms": 262000,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": 1,
+          "title": "তাঁহারা লক্ষ টাকা দিয়া বিড়ালশাবকের বিবাহ দিতেন",
+          "start_ms": 262000,
+          "end_ms": 520500,
+          "recap": {
+            "start_ms": 247760,
+            "end_ms": 260080
+          }
+        },
+        {
+          "n": 3,
+          "act": 1,
+          "title": "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে",
+          "start_ms": 520500,
+          "end_ms": 784000,
+          "recap": {
+            "start_ms": 506260,
+            "end_ms": 518580
+          }
+        },
+        {
+          "n": 4,
+          "act": 2,
+          "title": "কর্কশতায় তাঁহাদের সুকোমল বাবুয়ানা ব্যথিত হইত",
+          "start_ms": 784000,
+          "end_ms": 1012000,
+          "recap": null
+        },
+        {
+          "n": 5,
+          "act": 2,
+          "title": "বাবু উপাধি লাভ করিতে বিস্তর দুঃসাধ্য তপশ্চরণ",
+          "start_ms": 1012000,
+          "end_ms": 1243000,
+          "recap": {
+            "start_ms": 997760,
+            "end_ms": 1010080
+          }
+        },
+        {
+          "n": 6,
+          "act": 2,
+          "title": "তখনকার কালের বাবুয়ানার আদর্শ বড় সহজ ছিল না",
+          "start_ms": 1243000,
+          "end_ms": 1469000,
+          "recap": {
+            "start_ms": 1228760,
+            "end_ms": 1241080
+          }
+        },
+        {
+          "n": 7,
+          "act": 2,
+          "title": "খানা নাচ ঘোড়দৌড় এবং সেলাম সুপারিসের শ্রাদ্ধ",
+          "start_ms": 1469000,
+          "end_ms": 1698440,
+          "recap": {
+            "start_ms": 1454760,
+            "end_ms": 1467080
+          }
+        }
+      ]
+    },
+    "rule": "E-ACTS"
+  },
+  {
+    "case": "act_start_at_film_end",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "7a4c0d11-3b2e-4f6a-9c8d-000000000002",
+      "mp4_sha256": "57e2d9ce74e40ebb3cd90c8d627f1b269a845de803d85fd334d494549f7a3881",
+      "duration_ms": 1698440,
+      "acts": [
+        {
+          "n": 1,
+          "title": "প্রথম পরিচ্ছেদ",
+          "start_ms": 0
+        },
+        {
+          "n": 2,
+          "title": "দ্বিতীয় পরিচ্ছেদ",
+          "start_ms": 1698440
+        }
+      ],
+      "episodes": [
+        {
+          "n": 1,
+          "act": 1,
+          "title": "নয়নজোড়ের জমিদারের এককালে বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন",
+          "start_ms": 0,
+          "end_ms": 262000,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": 1,
+          "title": "তাঁহারা লক্ষ টাকা দিয়া বিড়ালশাবকের বিবাহ দিতেন",
+          "start_ms": 262000,
+          "end_ms": 520500,
+          "recap": {
+            "start_ms": 247760,
+            "end_ms": 260080
+          }
+        },
+        {
+          "n": 3,
+          "act": 1,
+          "title": "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে",
+          "start_ms": 520500,
+          "end_ms": 784000,
+          "recap": {
+            "start_ms": 506260,
+            "end_ms": 518580
+          }
+        },
+        {
+          "n": 4,
+          "act": 2,
+          "title": "কর্কশতায় তাঁহাদের সুকোমল বাবুয়ানা ব্যথিত হইত",
+          "start_ms": 784000,
+          "end_ms": 1012000,
+          "recap": null
+        },
+        {
+          "n": 5,
+          "act": 2,
+          "title": "বাবু উপাধি লাভ করিতে বিস্তর দুঃসাধ্য তপশ্চরণ",
+          "start_ms": 1012000,
+          "end_ms": 1243000,
+          "recap": {
+            "start_ms": 997760,
+            "end_ms": 1010080
+          }
+        },
+        {
+          "n": 6,
+          "act": 2,
+          "title": "তখনকার কালের বাবুয়ানার আদর্শ বড় সহজ ছিল না",
+          "start_ms": 1243000,
+          "end_ms": 1469000,
+          "recap": {
+            "start_ms": 1228760,
+            "end_ms": 1241080
+          }
+        },
+        {
+          "n": 7,
+          "act": 2,
+          "title": "খানা নাচ ঘোড়দৌড় এবং সেলাম সুপারিসের শ্রাদ্ধ",
+          "start_ms": 1469000,
+          "end_ms": 1698440,
+          "recap": {
+            "start_ms": 1454760,
+            "end_ms": 1467080
+          }
+        }
+      ]
+    },
+    "rule": "E-ACTS"
+  },
+  {
+    "case": "recap_on_episode_1",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": {
+            "start_ms": 1000,
+            "end_ms": 13000
+          }
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-RECAP"
+  },
+  {
+    "case": "recap_9999_ms",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 250001,
+            "end_ms": 260000
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-RECAP"
+  },
+  {
+    "case": "recap_15001_ms",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 244999,
+            "end_ms": 260000
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-RECAP"
+  },
+  {
+    "case": "recap_in_a_later_episode",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 600000,
+            "end_ms": 612000
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-RECAP"
+  },
+  {
+    "case": "recap_in_its_own_episode",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 300000,
+            "end_ms": 312000
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-RECAP"
+  },
+  {
+    "case": "recap_crosses_an_episode_boundary",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 256000,
+            "end_ms": 268000
+          }
+        }
+      ]
+    },
+    "rule": "E-RECAP"
+  },
+  {
+    "case": "title_61_code_points",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "7a4c0d11-3b2e-4f6a-9c8d-000000000002",
+      "mp4_sha256": "57e2d9ce74e40ebb3cd90c8d627f1b269a845de803d85fd334d494549f7a3881",
+      "duration_ms": 1698440,
+      "acts": [
+        {
+          "n": 1,
+          "title": "প্রথম পরিচ্ছেদ",
+          "start_ms": 0
+        },
+        {
+          "n": 2,
+          "title": "দ্বিতীয় পরিচ্ছেদ",
+          "start_ms": 784000
+        }
+      ],
+      "episodes": [
+        {
+          "n": 1,
+          "act": 1,
+          "title": "নয়নজোড়ের জমিদারের এককালে বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন",
+          "start_ms": 0,
+          "end_ms": 262000,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": 1,
+          "title": "জমিদারের এককালে বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন। তখনকার কালের",
+          "start_ms": 262000,
+          "end_ms": 520500,
+          "recap": {
+            "start_ms": 247760,
+            "end_ms": 260080
+          }
+        },
+        {
+          "n": 3,
+          "act": 1,
+          "title": "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে",
+          "start_ms": 520500,
+          "end_ms": 784000,
+          "recap": {
+            "start_ms": 506260,
+            "end_ms": 518580
+          }
+        },
+        {
+          "n": 4,
+          "act": 2,
+          "title": "কর্কশতায় তাঁহাদের সুকোমল বাবুয়ানা ব্যথিত হইত",
+          "start_ms": 784000,
+          "end_ms": 1012000,
+          "recap": null
+        },
+        {
+          "n": 5,
+          "act": 2,
+          "title": "বাবু উপাধি লাভ করিতে বিস্তর দুঃসাধ্য তপশ্চরণ",
+          "start_ms": 1012000,
+          "end_ms": 1243000,
+          "recap": {
+            "start_ms": 997760,
+            "end_ms": 1010080
+          }
+        },
+        {
+          "n": 6,
+          "act": 2,
+          "title": "তখনকার কালের বাবুয়ানার আদর্শ বড় সহজ ছিল না",
+          "start_ms": 1243000,
+          "end_ms": 1469000,
+          "recap": {
+            "start_ms": 1228760,
+            "end_ms": 1241080
+          }
+        },
+        {
+          "n": 7,
+          "act": 2,
+          "title": "খানা নাচ ঘোড়দৌড় এবং সেলাম সুপারিসের শ্রাদ্ধ",
+          "start_ms": 1469000,
+          "end_ms": 1698440,
+          "recap": {
+            "start_ms": 1454760,
+            "end_ms": 1467080
+          }
+        }
+      ]
+    },
+    "rule": "E-TITLE"
+  },
+  {
+    "case": "title_empty",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-TITLE"
+  },
+  {
+    "case": "title_leading_space",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": " it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-TITLE"
+  },
+  {
+    "case": "title_trailing_space",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter ",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-TITLE"
+  },
+  {
+    "case": "title_with_newline",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still\nwinter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-TITLE"
+  },
+  {
+    "case": "act_title_empty",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "7a4c0d11-3b2e-4f6a-9c8d-000000000002",
+      "mp4_sha256": "57e2d9ce74e40ebb3cd90c8d627f1b269a845de803d85fd334d494549f7a3881",
+      "duration_ms": 1698440,
+      "acts": [
+        {
+          "n": 1,
+          "title": "প্রথম পরিচ্ছেদ",
+          "start_ms": 0
+        },
+        {
+          "n": 2,
+          "title": "",
+          "start_ms": 784000
+        }
+      ],
+      "episodes": [
+        {
+          "n": 1,
+          "act": 1,
+          "title": "নয়নজোড়ের জমিদারের এককালে বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন",
+          "start_ms": 0,
+          "end_ms": 262000,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": 1,
+          "title": "তাঁহারা লক্ষ টাকা দিয়া বিড়ালশাবকের বিবাহ দিতেন",
+          "start_ms": 262000,
+          "end_ms": 520500,
+          "recap": {
+            "start_ms": 247760,
+            "end_ms": 260080
+          }
+        },
+        {
+          "n": 3,
+          "act": 1,
+          "title": "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে",
+          "start_ms": 520500,
+          "end_ms": 784000,
+          "recap": {
+            "start_ms": 506260,
+            "end_ms": 518580
+          }
+        },
+        {
+          "n": 4,
+          "act": 2,
+          "title": "কর্কশতায় তাঁহাদের সুকোমল বাবুয়ানা ব্যথিত হইত",
+          "start_ms": 784000,
+          "end_ms": 1012000,
+          "recap": null
+        },
+        {
+          "n": 5,
+          "act": 2,
+          "title": "বাবু উপাধি লাভ করিতে বিস্তর দুঃসাধ্য তপশ্চরণ",
+          "start_ms": 1012000,
+          "end_ms": 1243000,
+          "recap": {
+            "start_ms": 997760,
+            "end_ms": 1010080
+          }
+        },
+        {
+          "n": 6,
+          "act": 2,
+          "title": "তখনকার কালের বাবুয়ানার আদর্শ বড় সহজ ছিল না",
+          "start_ms": 1243000,
+          "end_ms": 1469000,
+          "recap": {
+            "start_ms": 1228760,
+            "end_ms": 1241080
+          }
+        },
+        {
+          "n": 7,
+          "act": 2,
+          "title": "খানা নাচ ঘোড়দৌড় এবং সেলাম সুপারিসের শ্রাদ্ধ",
+          "start_ms": 1469000,
+          "end_ms": 1698440,
+          "recap": {
+            "start_ms": 1454760,
+            "end_ms": 1467080
+          }
+        }
+      ]
+    },
+    "rule": "E-TITLE"
+  },
+  {
+    "case": "extra_key",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ],
+      "notes": "x"
+    },
+    "rule": "E-SHAPE"
+  },
+  {
+    "case": "episode_extra_key",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          },
+          "name": "Episode 2"
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-SHAPE"
+  },
+  {
+    "case": "recap_extra_key",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920,
+            "text": "x"
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-SHAPE"
+  },
+  {
+    "case": "episode_missing_recap",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360
+        }
+      ]
+    },
+    "rule": "E-SHAPE"
+  },
+  {
+    "case": "wrong_schema_id",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-timing.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-SHAPE"
+  },
+  {
+    "case": "mp4_sha256_uppercase",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747A676DBD4388311263C092BE5C6B2D4FD551FD7AF0270E7207702C8DFD0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-SHAPE"
+  },
+  {
+    "case": "unit_id_not_a_uuid",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "the-selfish-giant",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": [
+        {
+          "n": 1,
+          "act": null,
+          "title": "as they were coming from school",
+          "start_ms": 0,
+          "end_ms": 262840,
+          "recap": null
+        },
+        {
+          "n": 2,
+          "act": null,
+          "title": "it was still winter",
+          "start_ms": 262840,
+          "end_ms": 540120,
+          "recap": {
+            "start_ms": 248600,
+            "end_ms": 260920
+          }
+        },
+        {
+          "n": 3,
+          "act": null,
+          "title": "Years went over",
+          "start_ms": 540120,
+          "end_ms": 818360,
+          "recap": {
+            "start_ms": 524000,
+            "end_ms": 537640
+          }
+        }
+      ]
+    },
+    "rule": "E-SHAPE"
+  },
+  {
+    "case": "episodes_empty",
+    "doc": {
+      "schema": "earnalism.audiovisual-film-episodes.v1",
+      "unit_id": "5e1f15b0-91a7-4c2e-8d3b-000000000001",
+      "mp4_sha256": "076747a676dbd4388311263c092be5c6b2d4fd551fd7af0270e7207702c8dfd0",
+      "duration_ms": 818360,
+      "acts": [],
+      "episodes": []
+    },
+    "rule": "E-SHAPE"
+  }
+]

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "earnalism.audiovisual-film-episodes.v1",
+  "title": "Film episode cue list",
+  "description": "One unit's film as numbered 3-5 minute episodes on the film timeline (episodic films design 7.1 and 7.4, plan Task 0a). eav writes it as film/film-NN/film.episodes.json and bundle-film carries it as the unit row's optional episodes/episodes_sha256 pair; attach_audiovisual_film validates it and stores the parsed acts and episodes in validation_evidence.media_assets[<video asset id>]; library.film_episodes validates it again before the story boot passes it to the player unchanged. Times are integer milliseconds on the film timeline, which starts with the 4 s title card (episode 1 starts at 0 ms) and ends after the 5 s credits and the END card (the last episode ends at duration_ms); episode bounds apply to that timeline. A title is the phrase only, in the book's own words and the edition's language; the player composes 'Episode n · <title>'. Lengths are Unicode code points (Python len, TypeScript [...s].length). JSON Schema cannot express the cross-field rules, so they are listed under x-rules by code and every validator implements all of them; a document that breaks this schema anywhere else (missing, extra or mistyped key, bad pattern, bad const) is reported as E-SHAPE before the cross-field rules run, and a title that breaks its bounds or pattern is E-TITLE. Patterns are anchored at both ends (use re.fullmatch in Python). The golden example and the cases file beside this schema are synthetic fixtures (no real film); the title phrases of the valid documents are quoted from the public-domain texts of The Selfish Giant and ঠাকুর্দ্দা.",
+  "x-rules": {
+    "E-NUMBERING": "episodes[i].n == i + 1 for i in 0..N-1 and acts[i].n == i + 1 for i in 0..A-1; when acts is empty every episode's act is null, otherwise every episode's act is an integer naming an existing act (null is refused).",
+    "E-CONTIGUOUS": "episodes[0].start_ms == 0, episodes[k].end_ms == episodes[k + 1].start_ms for every k, and episodes[-1].end_ms == duration_ms: the episodes cover [0, duration_ms] with no gap and no overlap.",
+    "E-LENGTH": "every episode has 150000 <= end_ms - start_ms <= 360000, measured on the film timeline: episode 1 includes the 4 s title card and the last episode includes the 5 s credits and the END card.",
+    "E-ACTS": "when acts exist: acts[0].start_ms == 0; act starts strictly increase; every act start equals some episode's start_ms, or lies strictly inside an episode that crosses at most one act heading (an act shorter than 150 s merges into its neighbour episode, crossing one heading).",
+    "E-RECAP": "episode 1's recap is null; a non-null recap has 10000 <= end_ms - start_ms <= 15000 and lies inside one earlier episode (that episode's start_ms <= recap.start_ms and recap.end_ms <= its end_ms).",
+    "E-TITLE": "every act and episode title is 1-60 Unicode code points, with no leading or trailing whitespace and no line break; it is never truncated to fit."
+  },
+  "type": "object",
+  "required": ["schema", "unit_id", "mp4_sha256", "duration_ms", "acts", "episodes"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "description": "The contract id, following the film_timing precedent (earnalism.audiovisual-film-timing.v1).",
+      "const": "earnalism.audiovisual-film-episodes.v1"
+    },
+    "unit_id": {
+      "description": "The Maison unit the film narrates, as a lowercase UUID string.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "mp4_sha256": {
+      "description": "Lowercase hex sha256 of the film MP4 the markers were measured on; a list that does not match the staged film is refused and never shipped.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "duration_ms": {
+      "description": "The film's measured duration in milliseconds; the last episode ends here.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "acts": {
+      "description": "Chapter headings (acts) in order; [] for a title with no headings.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["n", "title", "start_ms"],
+        "additionalProperties": false,
+        "properties": {
+          "n": {"description": "Act number, 1..A in order.", "type": "integer", "minimum": 1},
+          "title": {
+            "description": "The heading in the book's words and the edition's language (E-TITLE).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "pattern": "^\\S(?:[^\\n\\r]*\\S)?$"
+          },
+          "start_ms": {"description": "Where the act's heading falls on the film timeline.", "type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "episodes": {
+      "description": "Episodes in order, contiguous over [0, duration_ms].",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["n", "act", "title", "start_ms", "end_ms", "recap"],
+        "additionalProperties": false,
+        "properties": {
+          "n": {"description": "Episode number, 1..N in order.", "type": "integer", "minimum": 1},
+          "act": {
+            "description": "The act this episode belongs to, or null when acts is empty (E-NUMBERING).",
+            "anyOf": [{"type": "integer", "minimum": 1}, {"type": "null"}]
+          },
+          "title": {
+            "description": "The phrase only, in the book's words from the episode's first half and the edition's language; the player shows 'Episode n · <title>' (E-TITLE).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "pattern": "^\\S(?:[^\\n\\r]*\\S)?$"
+          },
+          "start_ms": {"description": "Episode start on the film timeline (a scene start; 0 for episode 1).", "type": "integer", "minimum": 0},
+          "end_ms": {"description": "Episode end, the next episode's start_ms (duration_ms for the last).", "type": "integer", "minimum": 1},
+          "recap": {
+            "description": "A 10-15 s span of an earlier episode played only on resume after a gap (design 7.3), or null; always null for episode 1 (E-RECAP).",
+            "anyOf": [
+              {
+                "type": "object",
+                "required": ["start_ms", "end_ms"],
+                "additionalProperties": false,
+                "properties": {
+                  "start_ms": {"type": "integer", "minimum": 0},
+                  "end_ms": {"type": "integer", "minimum": 1}
+                }
+              },
+              {"type": "null"}
+            ]
+          }
+        }
+      }
+    }
+  }
+}
