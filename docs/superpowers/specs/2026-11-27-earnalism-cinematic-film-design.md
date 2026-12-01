@@ -248,6 +248,10 @@ The planner turns each scene's text plus the measured narration timing into a **
   - Luminance jumps over 25% only on a deliberate cut.
 - **R11 Paper edit first.** Each scene's two-column AV script, shot list and compute budget are approved, with a stopwatch pass, before anything is generated.
 
+> **Amended 1 Dec 2026 (episodic films design §9; owner: "Go with 'Episode markers on one film per title'", and answers "Yes, within reserve" and "Yes, count it", 30 Nov 2026).** R1–R12 are unchanged. Two scores are **added**, not substituted (`docs/superpowers/specs/2026-11-30-episodic-films-design.md` §7.2):
+> - **The shot score (0–100, pass at 75)**, from the existing gates plus the root session's adherence review of each still or Wan take against its shot-plan line: identity 20, period 15, anatomy 15, technical 15, sync 15, adherence 20 (design §7.2.1). An unmeasured component is `review`, never a pass. A shot below 75 is regenerated only inside the 25 % reserve the owner records with the title's figure; sync and framing faults are fixed free.
+> - **The episode rules E1–E4 (0–100, gate 80)** for each 3–5 minute episode (design §7.2.2): **E1** a hook in the first 10 s (25), **E2** peak placement and strength (25), **E3** ends on a turn (30), **E4** length, full at 180–300 s (20). They are score items, never a `plan-shots` refusal.
+
 ### 9. Listen: the audiobook (from the 27 Nov Listen re-review)
 
 - **Narration fixes in `eav`:**
@@ -361,6 +365,7 @@ The pilot files and the two-column AV script are kept in `production/audiovisual
 1. **Compute: (a).** বিচারক's lifetime cap rises from 60 to **100 CU**, and the 100 CU monthly cap stays. Budget code makes per-title caps configurable; the default stays 60 for other titles.
 2. **Read and Listen UX (sections 9–10): approved now.** They get their own plan, run by the frontend and backend lanes in parallel with the film work.
 3. **Paper-edit approval (R11):** Claude plus an independent reviewer approve each scene's paper edit. The owner approves the reference scene (scene 14 v4) and each finished film.
+   - **Amended 1 Dec 2026 (episodic films design §7.7, §9).** The owner's approval of each finished film becomes **one approval per title**, covering the film, its episode names, markers and recaps, the shot and episode score reports and the spend against the figure and reserve (`episodes --approve --by <owner> --quote "<owner's words>"`). Claude plus an independent reviewer still approve each scene's paper edit.
 
 ### The questions as asked
 
