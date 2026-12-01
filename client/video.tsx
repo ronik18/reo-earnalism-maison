@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 
 import { mountIsland } from "./lifecycle";
 import { api, ApiError, errorText, readBootstrap, session, t } from "./api";
 import { validReturnPath, runReadSwitch, type ListenSwitchResult } from "./state";
-import { approvedFilmURL, approvedStreamURL, renewExpiredFilm, captionsNoticeKey, filmActionKey, type FilmGrant, type StreamGrant } from "./media-state";
+import { approvedFilmURL, approvedStreamURL, renewExpiredFilm, captionsNoticeKey, captionsTrackURL, uncaptionedPart, filmActionKey, type FilmGrant, type StreamGrant } from "./media-state";
 import type { PlaceHandle, StoryStart } from "./story-state";
 import { loadStreamSDK, type StreamPlayerAPI, type StreamFactory } from "./stream-sdk";
 
@@ -15,7 +15,6 @@ interface Boot {
 }
 interface Progress { version: number; location?: { unit_id: string; position_ms: number } }
 interface Source { url: string; chapter: Chapter; generation: number; at: number; resume: boolean; film: boolean }
-const captionsPath = /^\/api\/v1\/content\/video-captions\/[0-9a-f-]+$/;
 /** A new iframe can expose cached duration before its media is loaded. */
 export function streamRestoration(sdk:StreamPlayerAPI, at:number, resume:boolean, current:()=>boolean, failed:()=>void, restoredPosition:()=>void) {
   let restored=false;
@@ -190,11 +189,11 @@ export function FilmPlayer({boot, start, onPlace, embedded = false}: {boot: Boot
       if(!conflicting.current){setConflict(false);setStatus(t("saved_server"));}
     }catch(error){setStatus(errorText(error));}finally{setBusy(false);}
   }
-  const uncaptioned = !!chapter && chapter.provider !== "stream" && !chapter.captions_url;
+  const uncaptioned = uncaptionedPart(chapter);
   return <section className="video-room" aria-labelledby={embedded?undefined:"video-title"} aria-label={embedded?t("mode_film"):undefined}>
     {embedded?null:<><p className="eyebrow">{t("video")}</p><h1 id="video-title" lang={boot.locale}>{boot.title}</h1></>}
     {boot.enabled?<p className="fine ai-disclosure">{t("ai_disclosure_film")}</p>:null}
-    {source && online ? source.film ? <video ref={video} className="stream-frame" title={chapter?.title || boot.title} controls playsInline preload="metadata" src={source.url}>{source.chapter.captions_url && captionsPath.test(source.chapter.captions_url) ? <track kind="subtitles" default srcLang={boot.locale} src={source.chapter.captions_url} onError={()=>setCaptionsFailed(true)} /> : null}</video> : <iframe ref={iframe} title={chapter?.title || boot.title} src={source.url} referrerPolicy="no-referrer" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="stream-frame" /> : <div className="media-unavailable"><h2>{t(!online?"video_offline_title":"video_unavailable_title")}</h2><p>{t(!online?"video_offline_help":"video_unavailable_help")}</p></div>}
+    {source && online ? source.film ? <video ref={video} className="stream-frame" title={chapter?.title || boot.title} controls playsInline preload="metadata" src={source.url}>{captionsTrackURL(source.chapter.captions_url) ? <track kind="subtitles" default srcLang={boot.locale} src={captionsTrackURL(source.chapter.captions_url)} onError={()=>setCaptionsFailed(true)} /> : null}</video> : <iframe ref={iframe} title={chapter?.title || boot.title} src={source.url} referrerPolicy="no-referrer" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="stream-frame" /> : <div className="media-unavailable"><h2>{t(!online?"video_offline_title":"video_unavailable_title")}</h2><p>{t(!online?"video_offline_help":"video_unavailable_help")}</p></div>}
     {boot.enabled && captionsNoticeKey(uncaptioned, captionsFailed) ? <p className="notice">{t(captionsNoticeKey(uncaptioned, captionsFailed)!)}</p> : null}
     <p role="status" aria-live="polite">{busy?t("loading"):status}</p>
     {boot.enabled && chapter && online && (!source || failed) ? <button disabled={busy||conflict} onClick={()=>void load(active.current,progress.current?point().position_ms:undefined,playing.current,true)}>{t(filmActionKey(failed))}</button> : null}
