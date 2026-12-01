@@ -98,6 +98,11 @@ Last updated: 28 Nov 2026.
     - "Raise their caps": the title CU caps are now সমাপ্তি 65 and মেঘ ও রৌদ্র 85 (`production/audiovisual/title-caps.json`). Every other title keeps its cap.
     - "Start again": a new published revision starts readers and listeners from the beginning. Places do not carry over, as today.
     - "Number + phrase": episodes are named "Episode N · <phrase from the text>". The names are proposed by root and approved by the owner with each title.
+  - **Episodic films, recorded 1 Dec 2026 (no owner action needed now):**
+    - **Paused:** paid film runs under `docs/superpowers/plans/2026-11-29-films-for-live-titles.md` (owner: "Switch now"). That plan is marked superseded for films; its reusable inputs (world bibles, look-books, anchors, peaks, music briefs, picked stills) carry over at 0 CU where they fit.
+    - The pause holds until you approve the episodic films pilot (plan `docs/superpowers/plans/2026-12-01-episodic-films.md`, Task 21). No title starts paid film stages before then, and none without your `film-estimate --record` on its figure (first pass plus the 25% reserve).
+    - Spend to date per title is recorded in the design (`docs/superpowers/specs/2026-11-30-episodic-films-design.md`, answer 2).
+    - The episode cue list contract is in `contracts/film-episodes.schema.json`.
   - **Sakshi tempo (owner, 1 Dec 2026):** "Go with Sakshi's tempo as 1.08." English narration (The Selfish Giant, The Hungry Stone) is slowed-up by `atempo` 1.08 after recording, applied once before slicing (`en.narrator.post.atempo = 1.08`); no ElevenLabs speed setting is used.
   - **Plan status:** ElevenLabs Creator plan, 363,000 credits a month, 41,401 used on 30 Nov, resets about 23 Dec. বিচারক used 14,956 credits for 21 minutes.
 - [ ] **Import further approved titles as unpublished drafts** (nothing visible to readers) for their narration jobs: say so per title after you approve it on the Monday page.

@@ -407,6 +407,25 @@ class DraftFilmPlayTests(TestCase):
         self.assertEqual(response.status_code, 404)
         self.assertNotIn('bootstrap', response.context)
 
+    def test_staff_title_page_opens_the_draft_film_with_explicit_mode(self):
+        """Spec 3.2 "Staff reviewing a draft" (Task 7 M1): a reviewer of a draft with a film sees Play story · Film linking
+        to /play/ with an explicit ?mode=film, never "Coming soon". The draft film is still never the default link."""
+        sign_in(self.client, self.staff)
+        response = self.client.get(f'/en/titles/{self.edition.pk}/')
+        self.assertEqual(response.status_code, 200)
+        html = response.content.decode()
+        row = format_row(html)
+        self.assertNotIn('Coming soon', row)
+        self.assertNotIn('format-row-soon', row)
+        film_url = f'{self.path}?mode=film'
+        self.assertIn(f'href="{film_url}"', row)
+        self.assertRegex(row, r'Play story <span class="fine">Film</span>')
+        self.assertEqual([href for href, _ in play_story_links(html)], [film_url])
+        self.assertNotIn(f'href="{self.path}"', html)
+        # The link it gives really opens the draft film for the reviewer.
+        boot = self.client.get(self.path, {'mode': 'film'}).context['bootstrap']
+        self.assertEqual((boot['initial_mode'], boot['film']['draft_review']), ('film', True))
+
 
 class NeitherModeTests(TestCase):
     def test_neither_mode_is_404(self):

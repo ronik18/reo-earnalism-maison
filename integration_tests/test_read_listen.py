@@ -878,6 +878,53 @@ class ReadListenBrowserTests(DrainingLiveServerTestCase):
         self.assertFalse(page.evaluate("() => !!document.querySelector('#persistent-media #story-island')"), 'Film is not the mini player')
         self.assertEqual([e for e in page.errors if 'favicon' not in e], [], 'no page errors on the switch')
 
+    def test_play_story_film_returns_to_the_play_page_after_a_soft_navigation_with_watch(self):
+        """Final review I1: Audio only holds the island in #persistent-media; a soft navigation to the title page removes
+        the play page's place for it. Back on the play page through ▶ Play story ("player continues"), pressing Film must
+        bring the island back into <main>: the film never plays inside the fixed mini player."""
+        from accounts.models import Preferences
+        page = self.context()
+        self.sign_in(page)
+        play_path, title_path = f'/en/play/{self.edition.pk}/', f'/en/titles/{self.edition.pk}/'
+        page.goto(play_path)
+        self.wait(page, "() => document.querySelectorAll('.play-mode button').length === 2", message='the switch must render')
+        self.assertEqual(self.switch_state(page)['Film']['pressed'], 'true', 'both ready, nothing remembered: Film first')
+        page.get_by_role('button', name='Audio only', exact=True).click()
+        self.wait(page, "() => !!document.querySelector('#persistent-media #story-island audio')",
+                  message='Audio only must hold the island in #persistent-media')
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and Preferences.objects.get(user=self.user).play_mode != 'audio':
+            page.wait_for_timeout(200)
+        self.assertEqual(Preferences.objects.get(user=self.user).play_mode, 'audio', 'the manual Audio only press is remembered')
+        # A soft navigation (the mini player keeps playing) to the title page: the marker survives only without a full load.
+        page.evaluate("""(href) => { window.__softNavigation = true; const a = document.createElement('a'); a.href = href;
+            a.textContent = 'Title'; document.querySelector('main').append(a); a.click(); }""", title_path)
+        self.wait(page, f"() => location.pathname === {json.dumps(title_path)} && !!document.querySelector('.title-layout')",
+                  message='the title page must open')
+        self.assertTrue(page.evaluate('() => window.__softNavigation === true'), 'the title page must be a soft navigation')
+        self.assertTrue(page.evaluate("() => !!document.querySelector('#persistent-media #story-island audio')"), 'the mini player stays')
+        page.locator(f'.actions a.button.secondary[href="{play_path}"]').click()
+        self.wait(page, f"() => location.pathname === {json.dumps(play_path)} && !document.querySelector('main #story-island')",
+                  message='▶ Play story must reach the play page with the running player continuing')
+        self.assertTrue(page.evaluate('() => window.__softNavigation === true'), 'the play page must be a soft navigation')
+        self.wait(page, "() => { const s = document.querySelector('#persistent-media .play-mode'); return s && !s.hidden; }",
+                  message='back on the play page, the docked island shows the switch')
+        self.assertEqual(self.switch_state(page)['Audio only']['pressed'], 'true')
+        page.get_by_role('button', name='Film', exact=True).click()
+        self.wait(page, "() => { const v = document.querySelector('#story-island video'); return v && v.src; }", timeout=20,
+                  message='Film must open the film player with its granted source')
+        where = page.evaluate("""() => { const v = document.querySelector('#story-island video');
+            return {inMain: !!v.closest('main'), inPersistent: !!v.closest('#persistent-media'),
+                    persistentEmpty: !document.querySelector('#persistent-media').children.length,
+                    bodyClass: document.body.classList.contains('has-persistent-player'),
+                    held: !!document.querySelector('[data-persistent-player]'),
+                    continues: [...document.querySelectorAll('main p')].some(p => p.checkVisibility() && p.textContent.trim() === 'Your listening continues in the player below.')}; }""")
+        self.assertEqual(where, {'inMain': True, 'inPersistent': False, 'persistentEmpty': True, 'bodyClass': False, 'held': False, 'continues': False},
+                         'Film is an ordinary page inside <main>, never the fixed mini player')
+        self.assertEqual(page.evaluate("() => document.activeElement && document.activeElement.textContent.trim()"), 'Film',
+                         'focus stays on the pressed switch button')
+        self.assertEqual([e for e in page.errors if 'favicon' not in e], [], 'no page errors')
+
     def test_toolbar_fits_at_320_without_watch(self):
         self.toolbar_fits(320, watch=False)
 

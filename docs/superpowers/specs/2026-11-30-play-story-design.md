@@ -139,6 +139,8 @@ The Contents fallback (`title.html:3`) links each unit to `/play/<edition>/?unit
 | **Deferred or out-of-scope region** (BR, MY, ID, AE, CN, any non-whitelisted territory) | Unchanged. `edition_detail` raises `content_unavailable` and the existing region/404 page shows (`library/services.py:404-405`, `available_formats` needs `current_right`). | Same 404/region page. A redirected `/listen/` or `/watch/` link lands there too. | n/a |
 | **Staff reviewing a draft** | Unchanged (draft notice) | Film can be opened only with an explicit `?mode=film` on a draft, as `/watch/` allows today. This keeps the pre-publish browser acceptance that `attach_audiovisual_film publish` requires (`attach_audiovisual_film.py:48`). A draft film is never the default and never counts as "published". This staff path is exempt from the low-data rule (§4.2 rule 3): it is an internal acceptance check, not reader playback, and drafts offer no audio. | Audio is never offered on a draft, which is unchanged (`library/services.py:166`). |
 
+> **Amended 1 Dec 2026 (episodic films design §9; owner: "Go with 'Episode markers on one film per title'", 30 Nov 2026).** Film-only row: low data also means **no auto-continue at episode markers**. Under `Preferences.low_data_mode` or `navigator.connection.saveData`, the player shows no countdown at a marker; it pauses at the marker and offers "Episode n · <name> · Play" (`docs/superpowers/specs/2026-11-30-episodic-films-design.md` §7.3).
+
 ### 3.3 Inside the player
 
 - One page, one heading: the edition title (`lang="bn"` for Bengali editions), the eyebrow "Play story" and the current part title.
@@ -147,6 +149,8 @@ The Contents fallback (`title.html:3`) links each unit to `/play/<edition>/?unit
 - In film mode, every existing film control stays: native controls, captions track, part list, grant renewal, Read here and conflict resolution.
 - The film island's separate "Audio" link (`client/video.tsx:192`) and the audio player's lack of a film link are both replaced by the switch.
 - "Read" in both modes opens the reader at the mapped place (`runReadSwitch`). This is the transcript (§7).
+
+> **Amended 1 Dec 2026 (episodic films design §9; owner: "Go with 'Episode markers on one film per title'", 30 Nov 2026).** In film mode, when the part has an episode list, **the part list becomes the episode rail** ("Episode 2 · <name> · 4:12", the current episode `aria-current`, earlier ones "Watched", acts as `lang="bn"` group headings; choosing one seeks inside the same `<video>`). The player adds the **"Next episode in 5 s · Cancel" countdown** (playback continues straight through; Cancel pauses at the next marker), a **skippable 10–15 s recap** shown only on resume after a gap of more than 12 hours inside episode 2 or later, never written to Progress, and an **end card** on the last episode ("Read the story"; "Hear the full narration" only when Audio only is ready and checkout is on). Details: `docs/superpowers/specs/2026-11-30-episodic-films-design.md` §7.3.
 
 ## 4. Rules
 
@@ -179,6 +183,7 @@ Rule 1 comes first. Rule 3 (low data) then wins over every starting mode that a 
    - Low data wins over every starting mode that a server or link supplies, including `/watch/` redirects (`?mode=film`), Home "Continue" and the reader link. Only the reader's own tap on the switch inside the player overrides it, and only for that session.
    - One exception: staff opening a draft film with an explicit `?mode=film` (§3.2 staff row) is exempt, because it is an internal acceptance check, not reader playback, and drafts offer no audio.
    - A mode the server writes into a reader-switch link is not explicit for this rule: the reader applies Save-Data first (plan Task 6).
+   - **Amended 1 Dec 2026 (episodic films design §9; owner: "Go with 'Episode markers on one film per title'", 30 Nov 2026):** low data also stops at **every episode marker**. A film that plays under low data (the reader's own tap on Film) never auto-continues into the next episode: no countdown, a pause at the marker and a Play offer (`docs/superpowers/specs/2026-11-30-episodic-films-design.md` §7.3).
 4. **Remembered choice:** the member's last explicit choice (§4.4).
 5. **Default:** Film, when the title has an approved, published film. Owner answer Q1: Film everywhere; no region default.
 
@@ -306,11 +311,19 @@ Not indexed: `/play/` pages render with `allow_index=False` (the default, `web/v
 
 **Contrast and size:** the switch uses the approved 48 px pill with a gold pressed state (`app.css:74` pattern) and meets 3:1 against `--raised`. The disabled state follows `DESIGN.md` (45 % opacity, no hover).
 
+> **Amended 1 Dec 2026 (episodic films design §9; owner: "Go with 'Episode markers on one film per title'", 30 Nov 2026): the episode overlays** (`docs/superpowers/specs/2026-11-30-episodic-films-design.md` §7.3).
+> - **Keyboard:** Cancel, Skip recap, the rail buttons and the end-card actions are reachable with Tab and work with Enter or Space. An overlay never takes focus from the video or a control, and focus is never trapped.
+> - **Live region:** each overlay is announced once through the existing polite live region. The rail buttons' names include the episode number, name and length.
+> - **Reduced motion:** under `prefers-reduced-motion`, no countdown ring, no fades and no slide-ins; the text appears and disappears.
+> - **Contrast and captions:** overlay text holds at least 4.5:1 with the caption halo treatment and never covers the captions track.
+> - **Fullscreen and Picture-in-Picture:** where overlays cannot render (iOS native fullscreen, Picture-in-Picture), playback simply continues and the rail is restored on exit.
+
 ## 8. Language
 
 - The interface is English only (`docs/UNIFIED_READER_JOURNEY.md:3`). New strings go into `web/i18n.py`. Following the current pattern for English-only additions (for example `web/i18n.py:508-509,512`), the second tuple slot repeats the English.
 - **Bengali text is kept as is:** edition titles, part titles, author names, marker titles, captions and narration stay in Bengali with `lang="bn"` and Noto Bengali fonts, exactly as `player.tsx`/`video.tsx` render them today. Nothing is transliterated or translated.
 - "Play story", "Film" and "Audio only" are English interface labels and are not translated.
+- **Amended 1 Dec 2026 (episodic films design §9; owner: "Number + phrase", 30 Nov 2026):** new English strings `episode`, `next_episode_in`, `cancel_autoplay`, `previously`, `skip_recap`, `watched`, `read_the_story` and `hear_full_narration`. Episodes are named "Episode N · <phrase from the text>": "Episode" is an English interface label, and the phrase stays in the edition's language; Bengali names and act headings are kept as is with `lang="bn"`, never transliterated, translated or truncated.
 
 ## 9. Analytics (first-party funnel)
 
@@ -349,6 +362,7 @@ No path changes:
 - **Progress, completion and downloads:** separate `audio`/`video` rows, offline audio downloads (`client/downloads.tsx`), and completions.
 - **Other surfaces:** the podcast feed, social kit links, email, the sitemap, `robots.txt` content, `PASS_ANCHORS` and founding pricing.
 - **The audio player's capabilities:** Media Session, background audio, markers, sentence timing, speed, sleep timer and the 48/96 kbps choice. `audio_quality_kbps` keeps choosing the starting rendition. Low data starts audio at the lower quality, 48 kbps (owner Q3, `_preferred_kbps`; plan Task 4).
+- **Amended 1 Dec 2026 (episodic films design §9; owner: "Go with 'Episode markers on one film per title'", 30 Nov 2026):** the episode list rides in the film asset's revision evidence (`validation_evidence.media_assets[<video asset id>]`) with **no new asset kind**, no migration and no OpenAPI change, under `contracts/film-episodes.schema.json`. Progress stays one `video` row per edition; the episode is derived from `position_ms`.
 
 ## 12. Files touched, by lane
 
@@ -380,6 +394,11 @@ No path changes:
 | Root | `docs/OWNER_TASKS.md`, `docs/evidence/…` | Approval record, browser evidence, release record. |
 
 The coordinator confirmed that no other lane is editing the listen/film views in `web/views.py`, `templates/web/*` player/video templates, `client/*player*` or the `library/services.py` media grants.
+
+> **Amended 1 Dec 2026 (episodic films design §9; owner: "Go with 'Episode markers on one film per title'", 30 Nov 2026): files for the episodes.**
+> - **Frontend:** `client/video.tsx`, `client/story.tsx`, `client/story-state.ts` and its tests, `web/views.py` (`_film_bootstrap` adds `episodes` and `acts` to each chapter, and a story-boot checkout flag), `web/i18n.py`, `web/test_video_film.py`, `static/maison/app.css`: rail, countdown, recap, end card, the low-data stop at markers, strings. They start after the contract lands.
+> - **Media/commerce:** `library/film_episodes.py` (new) and its tests: the validator and `episodes_for`; `library/services.py` (`clone_revision` skip-kinds for rollback). No migration.
+> - **Root:** `contracts/film-episodes.schema.json` and its golden example (first); `operations/management/commands/attach_audiovisual_film.py` (the `episodes` pair, `add-film`, `rollback-film`); `integration_tests/test_film_playback.py`; `e2e/production/accessibility.spec.mjs`.
 
 ## 13. Open questions for the owner
 

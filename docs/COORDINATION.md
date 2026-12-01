@@ -92,3 +92,20 @@ Owner confirmed on 29 Nov in the integration session: "Yes, merge it after #85".
   narration plan's Tasks 2-4), so films need no second generation. The Eleven v4 passage route (`import-take`)
   stays for titles that use it. The film-estimate hold, 1 candidate per shot, shorter shots and the R1 minimum
   apply to every film.
+
+## Episodic films (owner, 30 Nov 2026: "Go with 'Episode markers on one film per title'")
+
+Recorded 1 Dec 2026 (episodic films design §9, `docs/superpowers/specs/2026-11-30-episodic-films-design.md`; plan
+`docs/superpowers/plans/2026-12-01-episodic-films.md`).
+- **Paid film runs are paused.** Owner answer 2, "Switch now" (recorded: "paid film runs under the 29 Nov films plan
+  pause, and anything that fits is reused."). No paid film stage runs under
+  `docs/superpowers/plans/2026-11-29-films-for-live-titles.md`, and no title starts its paid stages under the episodic
+  plan, until the episodic pilot (plan Task 21) is owner-approved. Reuse at 0 CU (`eav adopt`) is allowed where an
+  approved shot plan matches.
+- **Adherence review records: root writes, the audiovisual lane reads.** Owner answer 4, "Yes, count it" (recorded: "a
+  Claude review of each image against the story text counts in the shot score."). `orchestrate` (audiovisual lane)
+  writes the contact sheets and `quality/shots/review-request-<job>-<k>.json`; only the root session writes
+  `quality/shots/review-<job>-<k>.json`; the audiovisual lane only reads them (design §7.2.4). Files travel by the
+  branches' normal merge, and root tells the audiovisual lane when a review has landed.
+- **The episode cue list contract** is `contracts/film-episodes.schema.json` (`earnalism.audiovisual-film-episodes.v1`)
+  with its golden example and cases beside it. Root owns it; eav writes to it, library validates it, the player reads it.

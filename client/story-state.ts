@@ -117,6 +117,24 @@ export function hostMove(
 }
 
 /**
+ * Where a Film release puts the island (final review I1). Its place on the play page is a comment anchor in `<main>`; a
+ * soft navigation removes that anchor with the old page. Without a connected anchor the island still leaves the mini
+ * player for `<main>`: Film is an ordinary page and never plays inside the fixed `#persistent-media` bar.
+ */
+export function releaseMove(where: { anchorConnected: boolean; atAnchor: boolean }): "to_anchor" | "to_main" | "none" {
+  if (!where.anchorConnected) return "to_main";
+  return hostMove("release", { inPersistent: false, atAnchor: where.atAnchor }) === "to_anchor" ? "to_anchor" : "none";
+}
+
+/** What a play page that found its story already playing ("continue_existing") hands the running island: its new place. */
+export interface StoryAnchorOffer { editionId: string; revisionId: string }
+
+/** The running island adopts a new play-page place only for its own story and revision. */
+export function adoptsAnchor(boot: { edition_id: string; edition_revision_id: string }, offer: StoryAnchorOffer | undefined): boolean {
+  return !!offer && offer.editionId === boot.edition_id && offer.revisionId === boot.edition_revision_id;
+}
+
+/**
  * Whether a handover changes mode (§4.3). A screen-off switch happens only on an exact mapped place; if any step fails
  * the film stays paused at its saved place. A manual switch always proceeds (part start, "Exact place unavailable").
  */
