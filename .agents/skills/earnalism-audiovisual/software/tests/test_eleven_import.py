@@ -454,7 +454,9 @@ class JobUnitsTest(_Title):
         self.assertIs(summary["gated"], True)
         self.assertFalse(cli._expressive(rec, job))        # lane decision 1
         self.assertTrue(jobunits.gated(summary))
-        self.assertIsNone(cli._quality_state(rec, job))   # the engine-neutral gate is Task 3/4
+        st = cli._quality_state(rec, job)   # Task 3: the job is gated (cast.gated), held by the score gate
+        self.assertIsNotNone(st)
+        self.assertEqual(st["voicecheck"]["failed"], [])
         voices = cli._voices(rec, job)
         self.assertEqual(voices["f01s001-002"]["voice"], "narrator")
         code, out = run("status", "--root", self.root)       # _status_cast tolerates a v2 summary
@@ -487,7 +489,7 @@ class JobUnitsTest(_Title):
         self.assertNotIn("expressive", prov)
 
     def test_scene_voice_cuts_a_v2_job_with_measured_room_tone(self):
-        """scene-voice's build (not its gate, Task 3/4) on a v2 job: lead-in and tail use the room tone measured at
+        """scene-voice's build (its gate: tests/test_eleven_gate.py) on a v2 job: lead-in and tail use the room tone measured at
         import; the frames are ignored."""
         rec, job_id, man = self.imported()
         job = cli._find(rec, job_id)
@@ -654,7 +656,7 @@ class V1ThroughCliTest(_Title):
                  for u in cli.voice_units(sc, {"description": ""}, None, "en", cli.CONTINUOUS)]
         self.assertEqual({k: r["text"] for k, r in rows.items()}, {u["unit_key"]: u["text"] for u in units})
         self.assertEqual(summary, {"gated": True})
-        self.assertIsNone(cli._quality_state(rec, job))
+        self.assertIsNotNone(cli._quality_state(rec, job))   # Task 3: a v1 ElevenLabs job is gated too
         self.assertEqual(cli._voices(rec, job), {})
         timing, prov = cli._measured_track(rec, units, job, self.d / "v1-track.wav")
         self.assertNotIn("cast", prov)

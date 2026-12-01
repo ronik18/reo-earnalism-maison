@@ -4,8 +4,9 @@ The owner-approved narration of a title goes on Maison Listen without its films,
 Only bundle-audio's film/qc precondition is waived, and only for the exact take set the owner
 approved in <root>/maison/narration-only-approval.json. Everything else stays:
 
-- the narration quality score gate (expressive titles only: a fresh score of at least 80 on the
-  actual takes); --accept-score is refused on this path;
+- the narration quality score gate (gated titles: Parler's expressive layer or ElevenLabs takes; a fresh score of
+  at least 80 on the actual takes, and no ElevenLabs take whose voicecheck failed unaccepted); --accept-score is
+  refused on this path;
 - the approval names each current job id with the FULL takes_set_sha256 and the exact score, and
   the owner's record (recorded_in) holds a line with the job id and the digest's first 12 hex;
   any take change voids it;
@@ -109,7 +110,7 @@ def _score_truncation_gate(cli, rec, groups, flagged: list, accepted: set, cmd: 
                        f"{', '.join(open_)} (category truncation: no speech, or words likely missing)",
                        "Listen to each. If it is complete, rerun with --accept-qc "
                        f"{','.join(open_)} (the owner's listening decision); otherwise voice it again: "
-                       f"{cli.PROG} score <job_id> --root {rec.root} --rates <rates.json> --redo", code=5)
+                       f"{cli.PROG} score <job_id> --root {rec.root} (Parler: --rates <rates.json> --redo)", code=5)
     mine = accepted & set(flagged)
     if not mine:
         return accepted
@@ -154,19 +155,20 @@ def cmd(args) -> None:
         st = cli._quality_state(rec, job, actual=True)
         if st is None:
             raise cli.Stop(f"{CMD}: narration-only needs a narration quality score: {job['job_id']} is "
-                           "not an expressive narration (no gate to hold the takes to)",
+                           "not a gated narration (no gate to hold the takes to)",
                            f"{cli.PROG} bundle-audio {r} with the films and qc, or voice the title with "
-                           "the expressive layer")
+                           "the expressive layer or as ElevenLabs takes (import-take --manifest)")
         if not st["fresh"]:
             raise cli.Stop(f"{CMD}: narration {job['job_id']} has "
                            + ("no quality score" if not st["event"] else
                               f"a quality score ({st['score']:.1f}) of other takes than the current ones")
                            + f" (gate ≥ {cli.quality.QUALITY_MIN:g})",
-                           f"{cli.PROG} score {job['job_id']} {r} --rates <rates.json> --redo")
+                           cli._score_hint(job, r))
+        cli._voicecheck_refusal(CMD, job, st, r)
         if not st["passed"]:
             raise cli.Stop(f"QC failure: {CMD}: narration quality {st['score']:.1f}/100 of {job['job_id']} "
                            f"is below {cli.quality.QUALITY_MIN:g}; no --accept-score on this path",
-                           f"{cli.PROG} score {job['job_id']} {r} --rates <rates.json> --redo", code=5)
+                           cli._score_hint(job, r), code=5)
         results.append(st["result"])
         current[job["job_id"]] = {"job_id": job["job_id"], "takes_set_sha256": st["digest"],
                                   "score": st["score"]}

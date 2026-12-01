@@ -182,15 +182,15 @@ the book's untagged source text, to catch dropped, added or misread words that t
 - *Limit.* Whisper's Bengali is imperfect: a `words` failure is a prompt to listen to that take, a clean
   result does not replace the owner's listening review.
 
-## Parler scene voice (decision C, 30 Nov 2026)
+## Scene voice from the approved narration (decision C, 30 Nov 2026; Parler or ElevenLabs)
 
 The owner chose "C: Full films, approved Parler voice" (spec `docs/superpowers/specs/2026-11-30-parler-scene-voice-design.md`).
-For a title with an owner-approved Parler narration, the film's voice is cut from that narration, not voiced again on Eleven v4:
+For a title with an owner-approved narration, the film's voice is cut from that narration, not voiced again on Eleven v4. The narration may be Parler's expressive layer or ElevenLabs takes (the one narration of the title that also serves Listen, spec `docs/superpowers/specs/2026-11-30-elevenlabs-narration-design.md`); no ElevenLabs credit is spent for the film:
 - `eav scene-voice <narration job> --root R --film N [--rates rates.json]` renders the film track once with the same
   function Listen uses (tidy, levelling, room tone), slices each scene from its first to its last unit, and adds the
   0.85 s lead-in and 2 s tail as room tone. It writes `film/film-NN/voice/<scene>.wav`, `<scene>.scene-voice.json`
   and `shots/<scene>.timing.json`.
-- It refuses unless the job is the film's current narration, expressive, scored fresh and at least 80, and the owner's
+- It refuses unless the job is the film's current narration, gated (Parler expressive, or an ElevenLabs job: `cast.gated`, a take manifest v1 or v2), scored fresh and at least 80 (and no ElevenLabs take whose voicecheck failed, unless the owner accepted it after listening; loudness is the audiobook master's gate, not this one), and the owner's
   record (`docs/OWNER_TASKS.md`) names the job id (the whole id) and the first 12 hex of the take-set digest, and,
   when `maison/narration-only-approval.json` exists, it names the job with the full digest. `status`, the cinematic
   flow and orchestrate use the same check (an owner line alone, with no approval file, counts). A job the owner's
@@ -201,7 +201,7 @@ For a title with an owner-approved Parler narration, the film's voice is cut fro
   the digest: every scene voice is then stale and `status` says to rebuild it. Unchanged takes rewrite nothing.
 - Inside a unit, a clause mark is a timing boundary only where it matches a measured pause; a breath of 0.15 s or more is
   a boundary recorded `"split": "position"` (plan review checks the vo column). `scene-timing` re-derives from the manifest.
-- Eleven v4 (`split-passages`, `import-take`) stays for titles without an approved Parler narration.
+- Eleven v4 (`split-passages`, `import-take`) stays for titles without an approved narration.
 
 ## Parler route (legacy; kept for audition and Parler-only titles)
 
@@ -598,6 +598,7 @@ above -28 dB) and edges 5 (over 0.8 s lead or 1.5 s trail). Each category loses 
 the share of its flagged lines goes from 0 to 4 % (1 % costs a quarter). Medians are per voice, from
 single-voice lines of at least 40 characters; the rate tests judge lines of at least 25.
 
+- **ElevenLabs jobs** (design §9) are scored raw with their own limits (`quality.ENGINE_LIMITS`): no ~30 s cut-off; a silence inside a line is a dropout over 2.5 s (4.0 s where its take script has a `[pause]`, `[short pause]` or `[long pause]` inside the line's words, or the line opens a heading); edges over 1.2 s lead or 2.0 s trail. Weights and the 80 gate are Parler's. `score` also lists the takes' voicecheck (`takes[].voicecheck`: a take passes with no failed check, or an owner `--accept`; `pass: null` with no failure passes). A job needs no `--rates`: its redo is a take (`eleven reserve --redo <take_id>=<codes>`, then `import-take --manifest <takes-plan.json> --redo-of <job>`), printed with the flagged lines; `score --redo` (Parler's `--redo-units` builder) refuses it. A take manifest v1 (one take per scene, no per-take voicecheck) is gated and scored too but has no redo route: its flagged lines go to the owner's listen. A v1 job whose rows have no text is not scored.
 - **Output.** `quality/<job_id>.json` (`eav.quality/1`: score, categories, lines, minutes, voice
   medians, flagged lines with their reasons and the sha256 of every take scored) and a record event
   `quality/scored` (score, categories, json sha256, the takes' set sha256). It prints the lines

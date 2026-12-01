@@ -478,11 +478,11 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held) -> li
     except (cli.Stop, ValueError, OSError) as e:
         return [Step(sid, "error", OPERATOR, f"{e}", None, None)]
     r = ["--root", str(root)]
-    if state == "voice":   # owner decision C: the approved Parler narration is a local step, once per film
+    if state == "voice":   # owner decision C: the approved narration (any engine) is a local step, once per film
         argv = cli._scene_voice_argv(rec, root, i, t)
         if argv:
             return [Step(sid, state, "", text, argv, None)]
-        pv = cli._parler_voice(rec, root, t)
+        pv = cli._approved_voice(rec, root, t)
         if pv is not None:   # the takes changed since the approval: only the owner approves the current ones
             return [Step(sid, state, OWNER, text, None, None)]
     if state == "timing":
