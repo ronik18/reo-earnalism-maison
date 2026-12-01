@@ -9,7 +9,8 @@ Input (`scene` dict, merged with the plan.json scene fields `scene_id` and `text
   spine    one sentence: what the scene is about
   fidelity the reviewer's one-line R7 note (no frame contradicts this or the neighbouring scenes' text)
   motifs   motifs reused from earlier scenes, changed (R8)
-  shots    [{beats: [first, last], subject, framing, motion: wan|glide|static, layer, transition_in,
+  shots    [{beats: [first, last] (or "tail": the last shot only, the R4 tail after the words; the shot before it then
+             ends TAIL_CUT_S after the last word, and its vo is empty), subject, framing, motion: wan|glide|static, layer, transition_in,
              bible_refs, camera: {move, zoom, pan_x, ease} (required for glide), wan_res (required for
              wan), sound: {sfx, music}, plants: [earlier shot numbers] (the peak shot)}]
   peak     {shot, at}: the shot that carries the peak and the second it lands on
@@ -52,6 +53,7 @@ SHOT_HARD_S = 12.0   # R2: longest shot at all
 WAN_LIMIT_DEFAULT = 1   # R12 (owner, 29 Nov 2026, "C plus B"): Wan clips for key beats only; the rest glides over stills
 WAN_LIMIT_KEY, WAN_LIMIT_RATES_KEY = "max_wan_shots_per_scene", "film_max_wan_shots_per_scene"
 PEAK_LO, PEAK_HI, PEAK_MIN_S = 0.70, 0.85, 4.0
+TAIL_CUT_S = 0.3     # a "tail" shot cuts in this long after the last word, inside the R4 tail (no words are cut)
 # Planning estimate only (spec 2026-11-27 compute: about 0.6 CU per 1280x704 Wan clip on an L4, scaled by
 # pixel count for 896x512). The job's own forecast is still derived from the measured rates.json at build.
 WAN_CU_1280 = 0.6
@@ -204,13 +206,27 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
     shots_in = scene.get("shots")
     if not isinstance(shots_in, list) or not shots_in:
         raise ValueError("the planner input has no shots")
+    tails = [i for i, si in enumerate(shots_in, 1) if si.get("beats") == "tail"]
+    if tails and (tails != [len(shots_in)] or len(shots_in) < 2):
+        raise ValueError(f"shot {tails[0]} has beats \"tail\": only the last shot, after at least one shot with words, "
+                         "may be the scene's tail")
+    total = scene.get("length_s")
+    if tails and (not _num(total) or total < bt[-1]["end"] + TAIL_CUT_S + 1e-9):
+        raise ValueError(f"a \"tail\" shot needs the scene's length_s past its last word plus {TAIL_CUT_S:g} s "
+                         f"(the R4 tail; last word ends {bt[-1]['end']:g} s, length_s {total!r})")
     shots, nxt = [], 0
     for i, si in enumerate(shots_in, 1):
         b = si.get("beats")
-        if (not isinstance(b, list) or len(b) != 2 or not all(isinstance(x, int) for x in b)
+        if b == "tail":
+            b = None
+            nxt_tail = True
+        else:
+            nxt_tail = False
+        if not nxt_tail and (not isinstance(b, list) or len(b) != 2 or not all(isinstance(x, int) for x in b)
                 or b[0] != nxt or b[1] < b[0] or b[1] >= len(bt)):
             raise ValueError(f"shot {i} beats {b!r} must continue from beat {nxt} (shots tile 0..{len(bt) - 1} in order)")
-        nxt = b[1] + 1
+        if not nxt_tail:
+            nxt = b[1] + 1
         motion = si.get("motion")
         if motion not in MOTIONS:
             raise ValueError(f"shot {i} motion must be one of {', '.join(MOTIONS)}")
@@ -228,13 +244,21 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
         if unknown:
             raise ValueError(f"shot {i} bible_refs {unknown} are not in the world bible characters")
         sound = si.get("sound") or {}
-        start = 0.0 if i == 1 else round((bt[b[0] - 1]["end"] + bt[b[0]]["start"]) / 2, 3)
-        last = b[1] == len(bt) - 1
-        end = bt[-1]["end"] if last else round((bt[b[1]]["end"] + bt[b[1] + 1]["start"]) / 2, 3)
+        if nxt_tail:   # the R4 tail: no words; the shot before it ends TAIL_CUT_S after the last word
+            if nxt != len(bt):
+                raise ValueError(f"shot {i} is the tail, but the shots before it end at beat {nxt - 1} of "
+                                 f"{len(bt) - 1}: the tail follows the last word")
+            start = round(bt[-1]["end"] + TAIL_CUT_S, 3)
+            shots[-1]["end"] = start
+            end, vo = float(total), ""
+        else:
+            start = 0.0 if i == 1 else round((bt[b[0] - 1]["end"] + bt[b[0]]["start"]) / 2, 3)
+            last = b[1] == len(bt) - 1
+            end = bt[-1]["end"] if last else round((bt[b[1]]["end"] + bt[b[1] + 1]["start"]) / 2, 3)
+            vo = " ".join(x["text"] for x in bt[b[0]:b[1] + 1])
         shot = {"n": i, "start": start, "end": end, "framing": _need(si, i, "framing"), "camera": _camera(si, i),
                 "motion": motion, "wan_res": res, "subject": _need(si, i, "subject"), "bible_refs": list(refs),
-                "sound": {"vo": " ".join(x["text"] for x in bt[b[0]:b[1] + 1]), "sfx": list(sound.get("sfx") or []),
-                          "music": sound.get("music")},
+                "sound": {"vo": vo, "sfx": list(sound.get("sfx") or []), "music": sound.get("music")},
                 "layer": si["layer"], "transition_in": si["transition_in"]}
         if si.get("plants"):
             shot["plants"] = list(si["plants"])
@@ -254,7 +278,6 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
     if nxt != len(bt):
         raise ValueError(f"shots end at beat {nxt - 1} but the narration has beats up to {len(bt) - 1}: beats must be covered")
     seconds = bt[-1]["end"]
-    total = scene.get("length_s")
     if total is not None:   # the scene runs past its last word: the R4 tail of room tone (scene-timing)
         if not _num(total) or total < seconds - 1e-9:
             raise ValueError(f"scene length_s {total!r} must be a number at least the last clause's end {seconds:g}")
@@ -271,6 +294,12 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
                      "cu": round(sum(clips[s["n"]] * WAN_CU_1280 * _PIXELS[s["wan_res"]] / _PIXELS["1280x704"]
                                      for s in wan), 3)}
     return sp
+
+
+def long_stretches(sp: dict) -> list:
+    """[(start, end)] of every shot that holds more than GAP_S seconds without a Wan beat (R1's stretches)."""
+    return [(s["start"], s["end"]) for s in sorted(sp.get("shots") or [], key=lambda s: s["start"])
+            if s["motion"] != "wan" and s["end"] - s["start"] > GAP_S + 1e-9]
 
 
 def wan_shots(sp: dict) -> list:
