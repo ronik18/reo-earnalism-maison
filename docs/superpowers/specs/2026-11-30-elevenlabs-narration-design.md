@@ -204,7 +204,7 @@ Play story: Audio only now; Film | Audio only when the film is approved
    "bn": {"narrator": {"voice_id": "j5PhP1QJv2DvlhRv3mEv", "voice_name": "Subhajit – Grounded Bengali Storyteller", "settings": {}},
           "male":   [{"voice_id": "...", "voice_name": "...", "settings": {}}, {"voice_id": "...", "voice_name": "...", "settings": {}}],
           "female": [{"voice_id": "...", "voice_name": "...", "settings": {}}, {"voice_id": "...", "voice_name": "...", "settings": {}}]},
-   "en": {"narrator": {"voice_id": "XdbTvfQSkW1sgZYKdZdF", "voice_name": "Sakshi – Warm Bedtime Storyteller", "settings": {}, "post": {"atempo": "<owner pick from the tempo A/B: 1.05 | 1.08 | 1.12>"}},
+   "en": {"narrator": {"voice_id": "XdbTvfQSkW1sgZYKdZdF", "voice_name": "Sakshi – Warm Bedtime Storyteller", "settings": {}, "post": {"atempo": 1.08}},
           "male": [], "female": []}}
   ```
 
