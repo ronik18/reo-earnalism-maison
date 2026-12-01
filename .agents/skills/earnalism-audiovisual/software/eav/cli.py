@@ -7457,7 +7457,8 @@ def _qc_passed(rec) -> bool:
 
 
 def cmd_bundle_audio(args):
-    if getattr(args, "narration_only", False):  # owner decision 29 Nov 2026; logic in eav/narration_bundle.py
+    if getattr(args, "narration_only", False) or getattr(args, "review", False):
+        # owner decision 29 Nov 2026 (--review: ElevenLabs plan Task 4); logic in eav/narration_bundle.py
         from eav import narration_bundle
         return narration_bundle.cmd(args)
     rec = _record(args.root)
@@ -7552,6 +7553,8 @@ def _audiobook_cues(args, bed, n: int, count: int, unit: dict) -> dict:
             cues["part"] = bed
         if n == count:
             cues["outro"] = bed
+        if getattr(args, "bed_throughout", None) is True:
+            cues["under"] = bed   # owner Q1 = b (30 Nov 2026): also a quiet bed under the whole narration
     return cues
 
 
@@ -7747,6 +7750,10 @@ def _write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args):
                 _ff("-i", master, "-ar", 48000, "-ac", 2, "-c:a", "libmp3lame", "-b:a", "96k",
                     *film.disclosure_metadata(), mp3)
             dur_ms = round(film._duration(mp3) * 1000)
+            if isinstance(getattr(args, "unit_times", None), list):   # --review: each voice unit's place in the mix
+                args.unit_times += [{"unit_id": unit["unit_id"], "unit_key": t["unit_key"],
+                                     "start_s": round(t["start"] + offset, 3), "end_s": round(t["end"] + offset, 3)}
+                                    for t in timing]
             segs, sents, unmeasured, mapping = [], [], [], {}
             for p in unit["paragraphs"]:
                 times = [t for t, a in zip(timing, tags) if a == p["anchor_id"]]
@@ -7799,6 +7806,9 @@ def _write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args):
                 prov_units[unit["unit_id"]]["replaced_units"] = prov["replaced_units"]
                 run_ids += [v["job_id"] for v in prov["replaced_units"].values()
                             if v["job_id"] not in run_ids]
+    done = getattr(args, "after_chapters", None)   # narration_bundle: the review mix, or its check (before any record)
+    if callable(done) and done(bundle) is True:
+        return None
     ids = sorted(job_ids)
     provenance = {"method": "eav.film.narration_track" if ids else "eav.cli scene voices + scene-timing",
                   "measured_with": "ffprobe",
@@ -7825,8 +7835,12 @@ def _write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args):
         "dry_narration": bool(args.dry),
         "music": None if args.dry else {
             **_music_licence(args.score_route),
-            "mix": ("score bed at the opening, part changes and closing only, 24 LU under the voice, ducked "
-                    "6 dB with a 1.5 s release (eav.mix.master_audiobook, -18 LUFS)"
+            "mix": (("a quiet score bed throughout the narration (never under the title or author), and at the "
+                     "opening, part changes and closing, 24 LU under the voice, ducked a further 6 dB under "
+                     "speech with a 1.5 s release (eav.mix.master_audiobook, -18 LUFS)"
+                     if getattr(args, "bed_throughout", None) is True else
+                     "score bed at the opening, part changes and closing only, 24 LU under the voice, ducked "
+                     "6 dB with a 1.5 s release (eav.mix.master_audiobook, -18 LUFS)")
                     if args.profile == "audiobook" else
                     "per-chapter score bed, ducked under speech (eav.mix.duck_and_master, -16 LUFS)"),
             "score_sha256": {u: v["score_sha256"] for u, v in prov_units.items()}},
@@ -10464,6 +10478,7 @@ def _parser():
                    help="expressive titles: the exact current narration quality score (below the "
                         "gate) the owner accepts after listening to its flagged lines")
     s.add_argument("--narration-only", action="store_true", help="owner-approved narration only (no films, qc or score bed): needs maison/narration-only-approval.json naming the current takes; see eav/narration_bundle.py")
+    s.add_argument("--review", action="store_true", help="the owner's full-listen mix (implies --narration-only): writes review-mix.mp3, its sha256 and review.json to --out, and no bundle or evidence draft; needs no approval; a v2 approval names this hash; see eav/narration_bundle.py")
     s = add("bundle-film")
     s.add_argument("--film", required=True, help="film id, e.g. film-01")
     s.add_argument("--unit-id", required=True, help="the Maison unit UUID the film belongs to")
