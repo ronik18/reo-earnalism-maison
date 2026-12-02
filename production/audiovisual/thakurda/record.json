@@ -15658,6 +15658,885 @@
       },
       "path": "jobs/narration-elevenlabs-4c5a4e84-u1/scripts/f01s028-t03.txt",
       "sha256": "deb735ab8efb92d6ab550e611904c35b610c9c57f3af6df559e6a73065e1383e"
+    },
+    {
+      "bytes": 108672,
+      "kind": "narration_take",
+      "meta": {
+        "engine": "elevenlabs",
+        "forecast_units": 0.0,
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "manifest": "jobs/narration-elevenlabs-4c5a4e84-u2/take-manifest.json",
+        "model": "eleven_v3",
+        "month": "2026-12",
+        "redo": {
+          "source_job_id": "narration-elevenlabs-4c5a4e84",
+          "unit_keys": [
+            "f01s004-004",
+            "f01s004-005",
+            "f01s004-006",
+            "f01s004-007",
+            "f01s008-004",
+            "f01s009-005",
+            "f01s010-006",
+            "f01s010-007",
+            "f01s010-008",
+            "f01s011-003",
+            "f01s011-004",
+            "f01s011-005",
+            "f01s011-006",
+            "f01s011-007",
+            "f01s013-001",
+            "f01s013-002",
+            "f01s013-003",
+            "f01s016-001",
+            "f01s016-002",
+            "f01s016-003",
+            "f01s016-004",
+            "f01s016-005",
+            "f01s016-006",
+            "f01s016-007",
+            "f01s018-004",
+            "f01s018-005",
+            "f01s018-006",
+            "f01s020-003",
+            "f01s020-004",
+            "f01s020-005",
+            "f01s026-005",
+            "f01s026-006",
+            "f01s027-001",
+            "f01s027-002",
+            "f01s027-003",
+            "f01s028-004",
+            "f01s028-005",
+            "f01s028-006"
+          ]
+        },
+        "take_manifest": "earnalism.audiovisual-take-import.v2"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/take-manifest.json",
+      "sha256": "daaf84a7decc7e0c33fe65ce4abeaba118e8108beaba9df3ad2c1aac60821d48"
+    },
+    {
+      "bytes": 102356,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s004-004.wav",
+      "sha256": "8325aa8480dafb592d8b49bf939f86e7350b55c7238b92d6d33fc28036fb3e67"
+    },
+    {
+      "bytes": 2350132,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s004-005.wav",
+      "sha256": "12ba11d54e26d5a6223d13f1a99e4809df6aaaae8db09e88a272a69c58440c07"
+    },
+    {
+      "bytes": 278756,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s004-006.wav",
+      "sha256": "00c839fc60396d5dfb9e5098102562749c8439aac489c5baeba4154bc6bc0d0f"
+    },
+    {
+      "bytes": 197172,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s004-007.wav",
+      "sha256": "97eca5f86459d5706c6b54c8e1b5adc6706e03fde5d7b0d881629b9413d70deb"
+    },
+    {
+      "bytes": 423404,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s008-004.wav",
+      "sha256": "1cf95e1a8e6cd586253ea806bb7dc538d2977ecf4edf5dc20d4bca1e6671d707"
+    },
+    {
+      "bytes": 936628,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s009-005.wav",
+      "sha256": "5d9c72a02b5c8fab3b907bab68053aa64066a9d14903b6c6b15b29855dd562f8"
+    },
+    {
+      "bytes": 865286,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s010-006.wav",
+      "sha256": "87de7e1405e684e33c98042688333628ef7ed8708c3aff241a03cc2c53e3fb0d"
+    },
+    {
+      "bytes": 657134,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s010-007.wav",
+      "sha256": "561e7517b2731dfacdf88b5789e531ccd64025795f74b56d8bce7d7a350409e5"
+    },
+    {
+      "bytes": 926144,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s010-008.wav",
+      "sha256": "270bb671cd05b98c45ab89f9a6432aaf5bdae65e45243c2ab541018673582dcb"
+    },
+    {
+      "bytes": 239066,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-003.wav",
+      "sha256": "ea8eca5ae9804ca154f1b62e6bc1234d2b7a3d0e5f1442e4e7df72894555b7b2"
+    },
+    {
+      "bytes": 863522,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-004.wav",
+      "sha256": "97abee37134ef5b36ac775520df68851c731154a8638e5da13f3a7e640df2e40"
+    },
+    {
+      "bytes": 747980,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-005.wav",
+      "sha256": "a847ef31b661fbacebb762d42cf56f36fffa9277b1c40939bde06df56bab4aad"
+    },
+    {
+      "bytes": 786788,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-006.wav",
+      "sha256": "501bcf9072e740df3ded48d8dfbe29c3fc0c8b38a1ded22e960b1e97f24aa269"
+    },
+    {
+      "bytes": 890864,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-007.wav",
+      "sha256": "2afb4c50d03c36b62fce432207c08a8ef0b8503e06f4afa0a1fa9b5ae0ba0730"
+    },
+    {
+      "bytes": 170270,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s013-001.wav",
+      "sha256": "c165bdf181f8b2177eac9106536a529516880e30a0ca87b0e67a69cbe7ba45a0"
+    },
+    {
+      "bytes": 944666,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s013-002.wav",
+      "sha256": "25cae4044d98029d8fd2694f82a8e9291a2aafd0cf336bb9ac1937b57efbecf1"
+    },
+    {
+      "bytes": 268172,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s013-003.wav",
+      "sha256": "c8e61083e0f0deefeb62a17f867c70a53785d422c114721bf1ac7a6353db7f49"
+    },
+    {
+      "bytes": 374012,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-001.wav",
+      "sha256": "a850c166028430499bac2b75914eb66f69e899917df53a0c47b180cf9543ea63"
+    },
+    {
+      "bytes": 495728,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-002.wav",
+      "sha256": "7ec3e80fec61c0aaa85906add69d9611c42e6731e80d344e45c9838808c8dfbe"
+    },
+    {
+      "bytes": 366074,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-003.wav",
+      "sha256": "65d71601551e5d474d7dc33d32ee95746c3647a7f217f4df4f3475760847bf4e"
+    },
+    {
+      "bytes": 1085786,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-004.wav",
+      "sha256": "219544765092584cb866e0e4dbb80d702d335c5e3a244df8aea7a849b1c95cee"
+    },
+    {
+      "bytes": 179530,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-005.wav",
+      "sha256": "5759e164a4809ad9501d842466258440b68e32d9a900202af16cb3006bc52c7c"
+    },
+    {
+      "bytes": 906740,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-006.wav",
+      "sha256": "7e3d6d7d91088cfabca66d5848b93c50d9f9e46625484f12033528e5478b3e56"
+    },
+    {
+      "bytes": 550854,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-007.wav",
+      "sha256": "7d84c17dbcd893fd6e053642590d66571a47d553048060305c3538f1950cef6b"
+    },
+    {
+      "bytes": 1052858,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s018-004.wav",
+      "sha256": "93df397e7fa2f24ccdbc6b2c62634864e15b845677596dc2c088d9b05ca89f08"
+    },
+    {
+      "bytes": 203346,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s018-005.wav",
+      "sha256": "91f5949cb964be1952f56873a15c9aee7e1d20cdb4757ee7c6b7db148d2d7f6d"
+    },
+    {
+      "bytes": 271700,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s018-006.wav",
+      "sha256": "88ba2f961a16ee0de8e5ba36d75a3c58e7717621083650ebd7f72a92c1d2a815"
+    },
+    {
+      "bytes": 723724,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s020-003.wav",
+      "sha256": "ed74653a6f89a28bd2901353f87c5f7bd82689d0337fdb5b35db118cd9541783"
+    },
+    {
+      "bytes": 1151494,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s020-004.wav",
+      "sha256": "3e3e297f5cb22a9a86563fe71b02b82a26bd1e23e4605fd21ccbe3dd133651ed"
+    },
+    {
+      "bytes": 1374642,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s020-005.wav",
+      "sha256": "77d2fe40520a5bca30277e6d11f9ca644eb72ba9bc2bb3e7262e63fa2c8f167a"
+    },
+    {
+      "bytes": 908062,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s026-005.wav",
+      "sha256": "51f58df16ad06640f2ff9f388320284457b823e9f9fb1399841a7cb934f74dfe"
+    },
+    {
+      "bytes": 383274,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s026-006.wav",
+      "sha256": "9068e36f44538f9e45fe7fd92beae8e301485d34b721de3cd36a9259041d93e5"
+    },
+    {
+      "bytes": 954808,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s027-001.wav",
+      "sha256": "bd38677ae08f072097890672fa8c99e91efe0e8836f16a9d6f602540a2a387ad"
+    },
+    {
+      "bytes": 280962,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s027-002.wav",
+      "sha256": "239ff24d5c19f6b7b9f1a481d4a1cf19ab3870a73a8c3eaaf571fe5500a2ce03"
+    },
+    {
+      "bytes": 1459754,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s027-003.wav",
+      "sha256": "037fa2863db3c103d7745a708a4646de17a014ae300b05cdc78a48de21ce93f8"
+    },
+    {
+      "bytes": 406646,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s028-004.wav",
+      "sha256": "c32a484549b00cf5ca8b2033e1964540c1cd5c6c74679f2cda585831329bb3ac"
+    },
+    {
+      "bytes": 1445200,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s028-005.wav",
+      "sha256": "d26687bb99f52e3ef50a0dceff715cf6aa2db71763899615cc87017cc7f6fa60"
+    },
+    {
+      "bytes": 1041246,
+      "kind": "narration",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "model": "eleven_v3"
+      },
+      "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s028-006.wav",
+      "sha256": "ba1cfaa42a8696294cd13c6be0c78b1ad04b435d220c3af857d489582dafb78d"
+    },
+    {
+      "bytes": 549231,
+      "kind": "take_audio",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s004-t02",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/takes/f01s004-t02.mp3",
+      "sha256": "b2d1ef7b642838c2d9bd701fd7d3c336d78f4376a34f37117fdffceba4e224af"
+    },
+    {
+      "bytes": 1033,
+      "kind": "take_script",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s004-t02",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/scripts/f01s004-t02.txt",
+      "sha256": "043e0ae5f901e397386d37dc000eac42b094cd9e17257bb2fa2fc525bf1643fd"
+    },
+    {
+      "bytes": 94909,
+      "kind": "take_audio",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s008-t02",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/takes/f01s008-t02.mp3",
+      "sha256": "93c283320cd22ca4ab26082b407b0d395221b8515fae7a4f4a914f4c6285b9ff"
+    },
+    {
+      "bytes": 217,
+      "kind": "take_script",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s008-t02",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/scripts/f01s008-t02.txt",
+      "sha256": "c552ecd352af3631c6b213d60800d10e46e9ebba0022659236beb1b0ae45acb0"
+    },
+    {
+      "bytes": 116643,
+      "kind": "take_audio",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s009-t04",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/takes/f01s009-t04.mp3",
+      "sha256": "911cc070e0d6f8b025fe32a482c3544b083e95f77ed2246156a6346eeb6098eb"
+    },
+    {
+      "bytes": 191,
+      "kind": "take_script",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s009-t04",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/scripts/f01s009-t04.txt",
+      "sha256": "0c0c4da212dbd4688c056c860b23da32f522434df1027223c614a1da1de416fc"
+    },
+    {
+      "bytes": 462295,
+      "kind": "take_audio",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s010-t09",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/takes/f01s010-t09.mp3",
+      "sha256": "c5c20afa7799488a019fbe6a23db348aa5f548dd48ddfea82d5abb7094d79bd2"
+    },
+    {
+      "bytes": 953,
+      "kind": "take_script",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s010-t09",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/scripts/f01s010-t09.txt",
+      "sha256": "8fb9998f0af80b5c7d30ea2fe057ad8ca6652fac9e9231bee543720b4d7e88c1"
+    },
+    {
+      "bytes": 658318,
+      "kind": "take_audio",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s011-t02",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/takes/f01s011-t02.mp3",
+      "sha256": "90aaeb8766b2e68996ddd8c4ec6c0de09b2a5f937561618091835bdcb3a51d67"
+    },
+    {
+      "bytes": 1314,
+      "kind": "take_script",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s011-t02",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/scripts/f01s011-t02.txt",
+      "sha256": "7e87393c914516e03a1a7e2a09b6411e9bfc2f7b7d8a0f46303f0b99c09106cc"
+    },
+    {
+      "bytes": 269198,
+      "kind": "take_audio",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s013-t01",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/takes/f01s013-t01.mp3",
+      "sha256": "abe9542c1f026de7c738c7d3a66856d61efb0b13275cf83cc6125532a4dfd1d4"
+    },
+    {
+      "bytes": 511,
+      "kind": "take_script",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s013-t01",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/scripts/f01s013-t01.txt",
+      "sha256": "9dc198e4b3af3e3889be5def741ae9a6518aa54858e5d5eb21997031b0acd423"
+    },
+    {
+      "bytes": 439307,
+      "kind": "take_audio",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s016-t01",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/takes/f01s016-t01.mp3",
+      "sha256": "1dc3667c57fdb902613421944bf39c53591a2935edbaf5bd3dc5ca2680f5b1bb"
+    },
+    {
+      "bytes": 916,
+      "kind": "take_script",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s016-t01",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/scripts/f01s016-t01.txt",
+      "sha256": "d96930ec523ab92d4e421017e110e7dc881c28f511124430594e4f53f8576470"
+    },
+    {
+      "bytes": 315173,
+      "kind": "take_audio",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s016-t02",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/takes/f01s016-t02.mp3",
+      "sha256": "48e655a26af890c4308de9f7784285123df88e5f200f8d0e0aa39c604d99f399"
+    },
+    {
+      "bytes": 643,
+      "kind": "take_script",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s016-t02",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/scripts/f01s016-t02.txt",
+      "sha256": "bb5e0bfd08b2802c3a53a34aebe1349c5ac2fc65b66506f405c354dbf782b108"
+    },
+    {
+      "bytes": 129600,
+      "kind": "take_audio",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s018-t04",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/takes/f01s018-t04.mp3",
+      "sha256": "831887b6c80161fe562dab2a93ff8ddde007c350a0404ea603f35f0ab748a1e9"
+    },
+    {
+      "bytes": 224,
+      "kind": "take_script",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s018-t04",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/scripts/f01s018-t04.txt",
+      "sha256": "768572da25897cc42ae696c8a18c0f726594236d06be998d454ec7a23b877688"
+    },
+    {
+      "bytes": 68160,
+      "kind": "take_audio",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s020-t02",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/takes/f01s020-t02.mp3",
+      "sha256": "310dad28d4dc3b7fbb382246208d93731714ed10dc42695658693faaa9a5fab6"
+    },
+    {
+      "bytes": 58,
+      "kind": "take_script",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s020-t02",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/scripts/f01s020-t02.txt",
+      "sha256": "cc62177fec689b3c504cc09fed689fc8b60f57fadb287f2ff1a7401eb350baab"
+    },
+    {
+      "bytes": 476506,
+      "kind": "take_audio",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s020-t03",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/takes/f01s020-t03.mp3",
+      "sha256": "3294e6f6a2c7182542078d05e503e65cba3d3a9c3e3ca8eed47d987f9016df88"
+    },
+    {
+      "bytes": 1040,
+      "kind": "take_script",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s020-t03",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/scripts/f01s020-t03.txt",
+      "sha256": "77231d8b0e1a1fbadd914ed137708bbec2de81006cc19e569c8fb938f7f5326a"
+    },
+    {
+      "bytes": 252480,
+      "kind": "take_audio",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s026-t03",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/takes/f01s026-t03.mp3",
+      "sha256": "97767b649f13221639035b4afcb43920e50dadaee1ae3002e92dd74a6995f17c"
+    },
+    {
+      "bytes": 454,
+      "kind": "take_script",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s026-t03",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/scripts/f01s026-t03.txt",
+      "sha256": "ffc85d113fb2b7ffa097318ab7cfff5755547327a70df0c9435303623e2bca4a"
+    },
+    {
+      "bytes": 507017,
+      "kind": "take_audio",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s027-t01",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/takes/f01s027-t01.mp3",
+      "sha256": "531e9473bda7ff62a816e4a58f2fb39b2e26ef3026e1b5750ce8c6e95435f186"
+    },
+    {
+      "bytes": 890,
+      "kind": "take_script",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s027-t01",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/scripts/f01s027-t01.txt",
+      "sha256": "d2add1d0978a8adbb72084f7fdf2449a7d8733fdad2a631b300d376df54fa932"
+    },
+    {
+      "bytes": 542961,
+      "kind": "take_audio",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s028-t03",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/takes/f01s028-t03.mp3",
+      "sha256": "8fd6da65b75d15d3c061cd8b0cb91c0708c09c1a94bff58c1fd354630000f027"
+    },
+    {
+      "bytes": 973,
+      "kind": "take_script",
+      "meta": {
+        "engine": "elevenlabs",
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "job_kind": "narration",
+        "key": "f01s028-t03",
+        "model": "eleven_v3"
+      },
+      "path": "jobs/narration-elevenlabs-4c5a4e84-u2/scripts/f01s028-t03.txt",
+      "sha256": "deb735ab8efb92d6ab550e611904c35b610c9c57f3af6df559e6a73065e1383e"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -18802,6 +19681,965 @@
         "redo_lines": 15,
         "score": 79.5,
         "takes_set_sha256": "e9640cc84ff9c847e4d839d7ac505ec6e111f508c4eda6745874584667e531d5"
+      },
+      "result": "scored",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-02T13:40:44.967398+00:00",
+      "detail": {
+        "credits": 3667.0,
+        "engine": "elevenlabs",
+        "estimated_boundaries": [],
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "kind": "narration",
+        "model": "eleven_v3",
+        "redo": {
+          "source_job_id": "narration-elevenlabs-4c5a4e84",
+          "unit_keys": [
+            "f01s004-004",
+            "f01s004-005",
+            "f01s004-006",
+            "f01s004-007",
+            "f01s008-004",
+            "f01s009-005",
+            "f01s010-006",
+            "f01s010-007",
+            "f01s010-008",
+            "f01s011-003",
+            "f01s011-004",
+            "f01s011-005",
+            "f01s011-006",
+            "f01s011-007",
+            "f01s013-001",
+            "f01s013-002",
+            "f01s013-003",
+            "f01s016-001",
+            "f01s016-002",
+            "f01s016-003",
+            "f01s016-004",
+            "f01s016-005",
+            "f01s016-006",
+            "f01s016-007",
+            "f01s018-004",
+            "f01s018-005",
+            "f01s018-006",
+            "f01s020-003",
+            "f01s020-004",
+            "f01s020-005",
+            "f01s026-005",
+            "f01s026-006",
+            "f01s027-001",
+            "f01s027-002",
+            "f01s027-003",
+            "f01s028-004",
+            "f01s028-005",
+            "f01s028-006"
+          ]
+        },
+        "takes_plan_sha256": "25241e2edff6a918238204f09f767f44c9e946089b63017a44a1bcabc6e682d8",
+        "target": "film-01",
+        "voice": "Subhajit \u2013 Grounded Bengali Storyteller",
+        "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+        "voice_style": null,
+        "voices": {
+          "female-1": "bAflOx3qWJ0dSskWpOUH",
+          "male-1": "2jEx4hVYePE2ZcBrZfqj",
+          "male-2": "713Bv3p3NNV0DJn7YgBo",
+          "narrator": "j5PhP1QJv2DvlhRv3mEv"
+        }
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-02T13:40:46.321205+00:00",
+      "detail": {
+        "accepted": {},
+        "atempo": {},
+        "credits": 3667.0,
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "model": "eleven_v3",
+        "takes": {
+          "f01s004-t02": "b2d1ef7b642838c2d9bd701fd7d3c336d78f4376a34f37117fdffceba4e224af",
+          "f01s008-t02": "93c283320cd22ca4ab26082b407b0d395221b8515fae7a4f4a914f4c6285b9ff",
+          "f01s009-t04": "911cc070e0d6f8b025fe32a482c3544b083e95f77ed2246156a6346eeb6098eb",
+          "f01s010-t09": "c5c20afa7799488a019fbe6a23db348aa5f548dd48ddfea82d5abb7094d79bd2",
+          "f01s011-t02": "90aaeb8766b2e68996ddd8c4ec6c0de09b2a5f937561618091835bdcb3a51d67",
+          "f01s013-t01": "abe9542c1f026de7c738c7d3a66856d61efb0b13275cf83cc6125532a4dfd1d4",
+          "f01s016-t01": "1dc3667c57fdb902613421944bf39c53591a2935edbaf5bd3dc5ca2680f5b1bb",
+          "f01s016-t02": "48e655a26af890c4308de9f7784285123df88e5f200f8d0e0aa39c604d99f399",
+          "f01s018-t04": "831887b6c80161fe562dab2a93ff8ddde007c350a0404ea603f35f0ab748a1e9",
+          "f01s020-t02": "310dad28d4dc3b7fbb382246208d93731714ed10dc42695658693faaa9a5fab6",
+          "f01s020-t03": "3294e6f6a2c7182542078d05e503e65cba3d3a9c3e3ca8eed47d987f9016df88",
+          "f01s026-t03": "97767b649f13221639035b4afcb43920e50dadaee1ae3002e92dd74a6995f17c",
+          "f01s027-t01": "531e9473bda7ff62a816e4a58f2fb39b2e26ef3026e1b5750ce8c6e95435f186",
+          "f01s028-t03": "8fd6da65b75d15d3c061cd8b0cb91c0708c09c1a94bff58c1fd354630000f027"
+        },
+        "target": "film-01",
+        "voicecheck": {
+          "f01s004-t02": null,
+          "f01s008-t02": null,
+          "f01s009-t04": null,
+          "f01s010-t09": null,
+          "f01s011-t02": null,
+          "f01s013-t01": null,
+          "f01s016-t01": null,
+          "f01s016-t02": null,
+          "f01s018-t04": null,
+          "f01s020-t02": null,
+          "f01s020-t03": null,
+          "f01s026-t03": null,
+          "f01s027-t01": null,
+          "f01s028-t03": null
+        },
+        "warnings": {
+          "f01s004-t02": [
+            "no_breath",
+            "tail"
+          ],
+          "f01s008-t02": [
+            "tail"
+          ],
+          "f01s009-t04": [
+            "clicks"
+          ],
+          "f01s010-t09": [
+            "tail"
+          ],
+          "f01s011-t02": [
+            "tail"
+          ],
+          "f01s013-t01": [
+            "tail"
+          ],
+          "f01s016-t01": [
+            "tail"
+          ],
+          "f01s016-t02": [
+            "tail"
+          ],
+          "f01s018-t04": [
+            "tail",
+            "clicks"
+          ],
+          "f01s020-t02": [
+            "clicks"
+          ],
+          "f01s020-t03": [
+            "no_breath",
+            "tail"
+          ],
+          "f01s028-t03": [
+            "tail"
+          ]
+        }
+      },
+      "result": "takes_checked",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-02T13:40:46.341454+00:00",
+      "detail": {
+        "actual_units": 0,
+        "credits": 3667.0,
+        "engine": "elevenlabs",
+        "estimated_boundaries": [],
+        "files": [
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s004-004.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s004-005.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s004-006.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s004-007.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s008-004.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s009-005.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s010-006.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s010-007.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s010-008.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-003.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-004.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-005.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-006.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-007.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s013-001.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s013-002.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s013-003.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-001.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-002.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-003.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-004.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-005.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-006.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-007.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s018-004.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s018-005.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s018-006.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s020-003.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s020-004.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s020-005.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s026-005.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s026-006.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s027-001.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s027-002.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s027-003.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s028-004.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s028-005.wav",
+          "narration/narration-elevenlabs-4c5a4e84-u2/f01s028-006.wav"
+        ],
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "kind": "narration",
+        "manifest_sha256": "daaf84a7decc7e0c33fe65ce4abeaba118e8108beaba9df3ad2c1aac60821d48"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-02T13:40:46.478699+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s004-004.wav",
+        "original_sha256": "415a75ad446022d483c9abb5e80f3ef3f17fbe09e90480cf148e3bf7cd6c7f15",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s004-004.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s004-004.wav",
+        "seconds": 1.16,
+        "sha256": "8325aa8480dafb592d8b49bf939f86e7350b55c7238b92d6d33fc28036fb3e67",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s004-t02"
+        ],
+        "unit_key": "f01s004-004"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:46.677717+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s004-005.wav",
+        "original_sha256": "87eee735005faefde1c187e4288b82f4c483c549e59e6cd4117c74cc15f8ff3e",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s004-005.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s004-005.wav",
+        "seconds": 26.645,
+        "sha256": "12ba11d54e26d5a6223d13f1a99e4809df6aaaae8db09e88a272a69c58440c07",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s004-t02"
+        ],
+        "unit_key": "f01s004-005"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:46.821550+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s004-006.wav",
+        "original_sha256": "4bcc5f82a5594983d09b4da3f88ca53ec9ca6e632ee8da524741f256cdc2bdc0",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s004-006.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s004-006.wav",
+        "seconds": 3.16,
+        "sha256": "00c839fc60396d5dfb9e5098102562749c8439aac489c5baeba4154bc6bc0d0f",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s004-t02"
+        ],
+        "unit_key": "f01s004-006"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:46.968327+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s004-007.wav",
+        "original_sha256": "321ee741e0b679e69c81c5fb7e2a8f0f47f0d351d8b3cfc62f80dc2d44bb2d35",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s004-007.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s004-007.wav",
+        "seconds": 2.235,
+        "sha256": "97eca5f86459d5706c6b54c8e1b5adc6706e03fde5d7b0d881629b9413d70deb",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s004-t02"
+        ],
+        "unit_key": "f01s004-007"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:47.108090+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s008-004.wav",
+        "original_sha256": "ee475830e30b53e1bc7d0ab51bae4ea964c64b60f332a4bb7b50541230ca33c3",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s008-004.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s008-004.wav",
+        "seconds": 4.8,
+        "sha256": "1cf95e1a8e6cd586253ea806bb7dc538d2977ecf4edf5dc20d4bca1e6671d707",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s008-t02"
+        ],
+        "unit_key": "f01s008-004"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:47.256316+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s009-005.wav",
+        "original_sha256": "ec4c02cb5d5aae934bbcc722512cb3f1996a9d855bc61f504398147b8b725e26",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s009-005.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s009-005.wav",
+        "seconds": 9.756,
+        "sha256": "5d9c72a02b5c8fab3b907bab68053aa64066a9d14903b6c6b15b29855dd562f8",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s009-t03",
+          "f01s009-t04"
+        ],
+        "unit_key": "f01s009-005"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:47.402857+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s010-006.wav",
+        "original_sha256": "1749eb924493d36e110efc6feb10e521c3596235f3a7155341df7fb3adf5a35c",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s010-006.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s010-006.wav",
+        "seconds": 9.81,
+        "sha256": "87de7e1405e684e33c98042688333628ef7ed8708c3aff241a03cc2c53e3fb0d",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s010-t09"
+        ],
+        "unit_key": "f01s010-006"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:47.524960+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s010-007.wav",
+        "original_sha256": "5331ba816624522c9c3d9907d3e224b2e9ba21ce529eac4856dfa5ffa48ec7e7",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s010-007.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s010-007.wav",
+        "seconds": 7.45,
+        "sha256": "561e7517b2731dfacdf88b5789e531ccd64025795f74b56d8bce7d7a350409e5",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s010-t09"
+        ],
+        "unit_key": "f01s010-007"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:47.689443+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s010-008.wav",
+        "original_sha256": "93c62062233ace595ab45f33918dedb7c2e0dc60b391b961781699868f26933c",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s010-008.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s010-008.wav",
+        "seconds": 10.5,
+        "sha256": "270bb671cd05b98c45ab89f9a6432aaf5bdae65e45243c2ab541018673582dcb",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s010-t09"
+        ],
+        "unit_key": "f01s010-008"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:47.847815+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s011-003.wav",
+        "original_sha256": "b1772b6e25cfe972c2c1425e679d308549b858e216601fc16e6156b7a2fe088e",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-003.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s011-003.wav",
+        "seconds": 2.71,
+        "sha256": "ea8eca5ae9804ca154f1b62e6bc1234d2b7a3d0e5f1442e4e7df72894555b7b2",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s011-t02"
+        ],
+        "unit_key": "f01s011-003"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:48.011863+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s011-004.wav",
+        "original_sha256": "e585fdc4f965fd618091b4d3704a688b8c749352ac1f2c2f3fad6acf290720e5",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-004.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s011-004.wav",
+        "seconds": 9.79,
+        "sha256": "97abee37134ef5b36ac775520df68851c731154a8638e5da13f3a7e640df2e40",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s011-t02"
+        ],
+        "unit_key": "f01s011-004"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:48.157000+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s011-005.wav",
+        "original_sha256": "d3f1bb7c65612d6fe7508490492601c98f70ec346b9637c05cda75de31569e23",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-005.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s011-005.wav",
+        "seconds": 8.48,
+        "sha256": "a847ef31b661fbacebb762d42cf56f36fffa9277b1c40939bde06df56bab4aad",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s011-t02"
+        ],
+        "unit_key": "f01s011-005"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:48.297445+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s011-006.wav",
+        "original_sha256": "1f9b45c0ce067daf83e987cf8e4b97169a8217593a8ca53f2bff904d9ac21958",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-006.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s011-006.wav",
+        "seconds": 8.92,
+        "sha256": "501bcf9072e740df3ded48d8dfbe29c3fc0c8b38a1ded22e960b1e97f24aa269",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s011-t02"
+        ],
+        "unit_key": "f01s011-006"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:48.433520+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s011-007.wav",
+        "original_sha256": "ee3d54ce122ba129cac8d55d4bec355eac6b9e9c33318c25c7b019b4eae0ac41",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-007.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s011-007.wav",
+        "seconds": 10.1,
+        "sha256": "2afb4c50d03c36b62fce432207c08a8ef0b8503e06f4afa0a1fa9b5ae0ba0730",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s011-t02"
+        ],
+        "unit_key": "f01s011-007"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:48.563335+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s013-001.wav",
+        "original_sha256": "13ccddb65d1eb357a32b391c9ec024e2dba7b15f28f627f337f8eea1c16ecf72",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s013-001.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s013-001.wav",
+        "seconds": 1.93,
+        "sha256": "c165bdf181f8b2177eac9106536a529516880e30a0ca87b0e67a69cbe7ba45a0",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s013-t01"
+        ],
+        "unit_key": "f01s013-001"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:48.710282+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s013-002.wav",
+        "original_sha256": "999498ae31b8902483f6871c4fef8e9d37d528a8e55531eef9dd1b0613f8c260",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s013-002.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s013-002.wav",
+        "seconds": 10.71,
+        "sha256": "25cae4044d98029d8fd2694f82a8e9291a2aafd0cf336bb9ac1937b57efbecf1",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s013-t01"
+        ],
+        "unit_key": "f01s013-002"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:48.835391+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s013-003.wav",
+        "original_sha256": "9d21cbe15396e9ce61c1e9996eda2921bcffb7df07c71a659d25a76dd0993095",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s013-003.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s013-003.wav",
+        "seconds": 3.04,
+        "sha256": "c8e61083e0f0deefeb62a17f867c70a53785d422c114721bf1ac7a6353db7f49",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s013-t01"
+        ],
+        "unit_key": "f01s013-003"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:48.962002+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s016-001.wav",
+        "original_sha256": "2355e66c545959a86224ba4d0e05d525f55495d039147d613eee5fb35cf3bdd8",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-001.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s016-001.wav",
+        "seconds": 4.24,
+        "sha256": "a850c166028430499bac2b75914eb66f69e899917df53a0c47b180cf9543ea63",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s016-t01"
+        ],
+        "unit_key": "f01s016-001"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:49.091643+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s016-002.wav",
+        "original_sha256": "f4057a22cb878c77601042ba94ecec3bc6ba007e7851665c93a6dfa1d8b84a3f",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-002.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s016-002.wav",
+        "seconds": 5.62,
+        "sha256": "7ec3e80fec61c0aaa85906add69d9611c42e6731e80d344e45c9838808c8dfbe",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s016-t01"
+        ],
+        "unit_key": "f01s016-002"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:49.229278+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s016-003.wav",
+        "original_sha256": "09b1b73ee445552d5a7e2f2974fa41603dc8596824faf40ef2bee181d529f649",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-003.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s016-003.wav",
+        "seconds": 4.15,
+        "sha256": "65d71601551e5d474d7dc33d32ee95746c3647a7f217f4df4f3475760847bf4e",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s016-t01"
+        ],
+        "unit_key": "f01s016-003"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:49.383535+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s016-004.wav",
+        "original_sha256": "2980fa0fbf85005f6e4fbc13243883b5454544eb23b75f5c0c5886c2704d2ed1",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-004.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s016-004.wav",
+        "seconds": 12.31,
+        "sha256": "219544765092584cb866e0e4dbb80d702d335c5e3a244df8aea7a849b1c95cee",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s016-t01"
+        ],
+        "unit_key": "f01s016-004"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:49.512142+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s016-005.wav",
+        "original_sha256": "936570ffcb76c2371dd53170d848d153852b5c5912a859d353e1a665525c0de5",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-005.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s016-005.wav",
+        "seconds": 2.035,
+        "sha256": "5759e164a4809ad9501d842466258440b68e32d9a900202af16cb3006bc52c7c",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s016-t02"
+        ],
+        "unit_key": "f01s016-005"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:49.659351+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s016-006.wav",
+        "original_sha256": "687258a3035dc0a8e86c8bac4e4bfa345606608380f8647766f27a287680711a",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-006.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s016-006.wav",
+        "seconds": 10.28,
+        "sha256": "7e3d6d7d91088cfabca66d5848b93c50d9f9e46625484f12033528e5478b3e56",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s016-t02"
+        ],
+        "unit_key": "f01s016-006"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:49.793647+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s016-007.wav",
+        "original_sha256": "f858b275a027563ed02eb3c5461d702eb7dc4d7db87d07fda1114c1c6859899a",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-007.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s016-007.wav",
+        "seconds": 6.245,
+        "sha256": "7d84c17dbcd893fd6e053642590d66571a47d553048060305c3538f1950cef6b",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s016-t02"
+        ],
+        "unit_key": "f01s016-007"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:49.973453+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s018-004.wav",
+        "original_sha256": "cc3d8864fb7d953e4ac18ddbe1b5927f1df65a8f66da111f4caf7fa828cd4ccb",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s018-004.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s018-004.wav",
+        "seconds": 10.966,
+        "sha256": "93df397e7fa2f24ccdbc6b2c62634864e15b845677596dc2c088d9b05ca89f08",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s018-t03",
+          "f01s018-t04"
+        ],
+        "unit_key": "f01s018-004"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:50.147531+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s018-005.wav",
+        "original_sha256": "df74b5708ed8e65abedf247a9a2a74dbfa280e3ed46a81a02a5c4978138b1233",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s018-005.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s018-005.wav",
+        "seconds": 2.305,
+        "sha256": "91f5949cb964be1952f56873a15c9aee7e1d20cdb4757ee7c6b7db148d2d7f6d",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s018-t04"
+        ],
+        "unit_key": "f01s018-005"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:50.309701+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s018-006.wav",
+        "original_sha256": "c0c6752ed4751225583a5800b0474fb930bce51622d76706821a967cc9357e49",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s018-006.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s018-006.wav",
+        "seconds": 3.08,
+        "sha256": "88ba2f961a16ee0de8e5ba36d75a3c58e7717621083650ebd7f72a92c1d2a815",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s018-t04"
+        ],
+        "unit_key": "f01s018-006"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:50.492988+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s020-003.wav",
+        "original_sha256": "8f9bcb4c3060873794924cf096d18dbb509ec7a28f790dd4049b984ed6b7a4bf",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s020-003.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s020-003.wav",
+        "seconds": 7.538,
+        "sha256": "ed74653a6f89a28bd2901353f87c5f7bd82689d0337fdb5b35db118cd9541783",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s020-t01",
+          "f01s020-t02"
+        ],
+        "unit_key": "f01s020-003"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:50.664095+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s020-004.wav",
+        "original_sha256": "8fda0c907c45a9bcfaa360547b16966b6627753133e4864310b0c059060b83ec",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s020-004.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s020-004.wav",
+        "seconds": 13.055,
+        "sha256": "3e3e297f5cb22a9a86563fe71b02b82a26bd1e23e4605fd21ccbe3dd133651ed",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s020-t03"
+        ],
+        "unit_key": "f01s020-004"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:50.821015+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s020-005.wav",
+        "original_sha256": "6fcb45a7ecfa359931c993f4a38b5b234b684b0b3ad59e6b0e4b46c5f4391849",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s020-005.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s020-005.wav",
+        "seconds": 15.585,
+        "sha256": "77d2fe40520a5bca30277e6d11f9ca644eb72ba9bc2bb3e7262e63fa2c8f167a",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s020-t03"
+        ],
+        "unit_key": "f01s020-005"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:50.995559+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s026-005.wav",
+        "original_sha256": "64733310ed4975bf958dfdf1241f28efeb46cd0c20465d3c4607fcd089fd5d34",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s026-005.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s026-005.wav",
+        "seconds": 10.295,
+        "sha256": "51f58df16ad06640f2ff9f388320284457b823e9f9fb1399841a7cb934f74dfe",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s026-t03"
+        ],
+        "unit_key": "f01s026-005"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:51.133164+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s026-006.wav",
+        "original_sha256": "83c99141b3efd5de9d217ce6e381ae9a21a51fd449fa87fe5e8cf339df7dcca8",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s026-006.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s026-006.wav",
+        "seconds": 4.345,
+        "sha256": "9068e36f44538f9e45fe7fd92beae8e301485d34b721de3cd36a9259041d93e5",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s026-t03"
+        ],
+        "unit_key": "f01s026-006"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:51.276966+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s027-001.wav",
+        "original_sha256": "15cc7579ecdcbc4d529d3ab2d51657ab2551af94721f251fa210550d8af734f5",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s027-001.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s027-001.wav",
+        "seconds": 10.825,
+        "sha256": "bd38677ae08f072097890672fa8c99e91efe0e8836f16a9d6f602540a2a387ad",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s027-t01"
+        ],
+        "unit_key": "f01s027-001"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:51.430874+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s027-002.wav",
+        "original_sha256": "e15183c2f8215e0c2f64d9f498f2d4bbf71afa765e649e8f681dfdec3595fe20",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s027-002.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s027-002.wav",
+        "seconds": 3.185,
+        "sha256": "239ff24d5c19f6b7b9f1a481d4a1cf19ab3870a73a8c3eaaf571fe5500a2ce03",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s027-t01"
+        ],
+        "unit_key": "f01s027-002"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:51.606185+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s027-003.wav",
+        "original_sha256": "b4d1788230cfb8975ac2392d63253d5d5fe08131e01b0b7d965ce3c159f49459",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s027-003.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s027-003.wav",
+        "seconds": 16.55,
+        "sha256": "037fa2863db3c103d7745a708a4646de17a014ae300b05cdc78a48de21ce93f8",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s027-t01"
+        ],
+        "unit_key": "f01s027-003"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:51.772164+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s028-004.wav",
+        "original_sha256": "98654d5022a2b1135a90cfc94886cde2961a9dc3d0f73ce3ee4e67bc0778d784",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s028-004.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s028-004.wav",
+        "seconds": 4.61,
+        "sha256": "c32a484549b00cf5ca8b2033e1964540c1cd5c6c74679f2cda585831329bb3ac",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s028-t03"
+        ],
+        "unit_key": "f01s028-004"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:51.934089+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s028-005.wav",
+        "original_sha256": "778b8a2637a656dd268f02dd8a896f7b5149c4bb8c1baf5fb841880afd3d9fcf",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s028-005.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s028-005.wav",
+        "seconds": 16.385,
+        "sha256": "d26687bb99f52e3ef50a0dceff715cf6aa2db71763899615cc87017cc7f6fa60",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s028-t03"
+        ],
+        "unit_key": "f01s028-005"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:40:52.079684+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84-u2",
+        "original_path": "narration/narration-elevenlabs-4c5a4e84/f01s028-006.wav",
+        "original_sha256": "a03ddfcf832ac1953f7b166d64ae9af3638364b4cf4b1492819ba159e131f356",
+        "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s028-006.wav",
+        "previous_path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s028-006.wav",
+        "seconds": 11.805,
+        "sha256": "ba1cfaa42a8696294cd13c6be0c78b1ad04b435d220c3af857d489582dafb78d",
+        "source_job_id": "narration-elevenlabs-4c5a4e84",
+        "takes": [
+          "f01s028-t03"
+        ],
+        "unit_key": "f01s028-006"
+      },
+      "result": "unit_replaced",
+      "stage": "narration"
+    },
+    {
+      "at": "2026-12-02T13:41:08.283881+00:00",
+      "detail": {
+        "categories": {
+          "abrupt_end": 5.8,
+          "clipping": 10.0,
+          "dropout": 15.0,
+          "edges": 4.3,
+          "level": 12.9,
+          "pacing": 8.7,
+          "truncation": 17.4
+        },
+        "expressive": false,
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "json_sha256": "9102c6923a3ad1aa55928fc116c6f5f70162eaa0ca05fd0f97358e06e6c93cbb",
+        "lines": 178,
+        "listen_lines": 2,
+        "passed": false,
+        "path": "quality/narration-elevenlabs-4c5a4e84.json",
+        "quality_min": 80.0,
+        "redo_lines": 9,
+        "score": 74.1,
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d"
       },
       "result": "scored",
       "stage": "quality"
