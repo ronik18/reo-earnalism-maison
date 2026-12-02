@@ -454,3 +454,112 @@ class AddFilmTests(AddFilmFixture):
         self.assertEqual(translated_maps(draft), translated_maps(live))
         self.assertEqual({k[2] for k in translated_maps(draft)}, {"paragraph", "sentence"})
         self.assertTrue(all(chapters for _, chapters, _ in translated_maps(draft).values()))
+
+
+class RollbackFilmTests(AddFilmFixture):
+    """rollback-film: a reader-and-audio revision built from the live film revision; nothing is deleted."""
+
+    def live_film(self, sample=False):
+        live, source, audio_sha, folder, evidence, before, staged = self.added(sample=sample)
+        checks = {"audio_playback": True, "video_playback": True, **({"audio_preview": True} if sample else {})}
+        self.publish_film(self.browser(staged["content_sha256"], checks=checks, tag="filmlive"))
+        return Edition.objects.get(slug="bicharak").live_revision, audio_sha, folder
+
+    def rollback_evidence(self, audio_sha, tag="rollback", **override):
+        return self.evidence(self.export(), audio_sha, tag=tag, **{"narration": NARRATION, **override})
+
+    def test_rollback_draft_has_no_film_and_same_audio(self):
+        live, audio_sha, _ = self.live_film()
+        before = snapshot(live)
+        staged = self.rollback_film(self.rollback_evidence(audio_sha))
+        self.assertEqual(snapshot(live), before)
+        draft = Revision.objects.get(pk=staged["revision_id"])
+        self.assertEqual(draft.state, "draft")
+        self.assertFalse(draft.assets.filter(kind__in=["video", "video_captions"]).exists())
+        self.assertFalse(TimingMap.objects.filter(revision=draft, asset__kind="video").exists())
+        self.assertEqual(draft.access_policy["video"], "deny")
+        self.assertEqual(draft.access_policy["audio"], live.access_policy["audio"])
+        self.assertEqual(translated_maps(draft), translated_maps(live))
+        self.assertEqual(Asset.objects.get(revision=draft, kind="audio_chapter").sha256, audio_sha)
+        clearance = draft.validation_evidence["publication_clearance"]
+        self.assertEqual((clearance["formats"], sorted(clearance["format_evidence"])), (["reader", "audio"], ["audio", "reader"]))
+        self.assertFalse(draft.rights.filter(format="video", approved=True).exists())
+        self.assertEqual(staged["browser_checks_required"], ["audio_playback"])
+        checks = {c["code"]: c["status"] for c in validate_revision(draft, prepared=prepare_revision_validation(draft.id))["checks"]}
+        self.assertEqual({k for k, v in checks.items() if v == "fail"}, {"browser"}, checks)
+        # Publish needs audio playback; then the film revision is retired, never deleted, and its private bytes stay.
+        with self.assertRaisesMessage(CommandError, "audio playback"):
+            self.publish_film(self.browser(draft.content_sha256, checks={"video_playback": True}, tag="rbvideo"))
+        result = self.publish_film(self.browser(draft.content_sha256, checks={"audio_playback": True}, tag="rb"))
+        self.assertEqual((result["status"], str(Edition.objects.get(slug="bicharak").live_revision_id)), ("published", str(draft.id)))
+        retired = snapshot(live)
+        self.assertEqual(retired["revision"]["state"], "retired")
+        self.assertEqual((retired["assets"], retired["maps"], retired["bytes"]), (before["assets"], before["maps"], before["bytes"]))
+        self.assertTrue(any(a["kind"] == "video" for a in retired["assets"]))
+
+    def test_rollback_rerun_reports_the_same_draft(self):
+        _, audio_sha, _ = self.live_film()
+        evidence = self.rollback_evidence(audio_sha)
+        staged = self.rollback_film(evidence)
+        counts = (Revision.objects.count(), Asset.objects.count(), TimingMap.objects.count())
+        again = self.rollback_film(evidence)
+        self.assertEqual((again["revision_id"], again["asset_sha256"]), (staged["revision_id"], staged["asset_sha256"]))
+        self.assertEqual((Revision.objects.count(), Asset.objects.count(), TimingMap.objects.count()), counts)
+
+    def test_rollback_carries_the_sample(self):
+        live, audio_sha, _ = self.live_film(sample=True)
+        staged = self.rollback_film(self.rollback_evidence(audio_sha))
+        self.assertEqual(staged["browser_checks_required"], ["audio_playback", "audio_preview"])
+        draft = Revision.objects.get(pk=staged["revision_id"])
+        self.assertEqual(Asset.objects.get(revision=draft, kind="preview_audio").sha256,
+                         Asset.objects.get(revision=live, kind="preview_audio").sha256)
+        with self.assertRaisesMessage(CommandError, "audio_preview"):
+            self.publish_film(self.browser(draft.content_sha256, checks={"audio_playback": True}, tag="nosample"))
+
+    def test_rollback_refuses_without_live_film(self):
+        live, _, audio_sha = self.live_audio()
+        before = snapshot(live)
+        with self.assertRaisesMessage(CommandError, "carries no film"):
+            self.rollback_film(self.rollback_evidence(audio_sha))
+        self.assertEqual(snapshot(live), before)
+        self.assertFalse(Revision.objects.filter(edition=live.edition, state="draft").exists())
+
+    def test_rollback_refuses_evidence_that_does_not_clear_the_live_audio(self):
+        live, audio_sha, _ = self.live_film()
+        before = snapshot(live)
+        cases = [("formats", {"formats": ["reader", "video"]}, "formats"), ("audio", {"audio_sha256": ["0" * 64]}, "audio_sha256"),
+                 ("narration", {"narration": {"job_id": "other", "takes_set_sha256": "d" * 64}}, "different narration"),
+                 ("draft", {"status": "DRAFT_NOT_APPROVED"}, "draft")]
+        for tag, override, message in cases:
+            with self.subTest(tag), self.assertRaisesMessage(CommandError, message):
+                self.rollback_film(self.rollback_evidence(audio_sha, tag=tag, **override))
+        self.assertEqual(snapshot(live), before)
+        self.assertFalse(Revision.objects.filter(edition=live.edition, state="draft").exists())
+
+    def test_rollback_then_add_film_again_with_same_bundle(self):
+        _, audio_sha, folder = self.live_film()
+        film_sha = Asset.objects.get(revision=Edition.objects.get(slug="bicharak").live_revision, kind="video").sha256
+        staged = self.rollback_film(self.rollback_evidence(audio_sha))
+        self.publish_film(self.browser(staged["content_sha256"], checks={"audio_playback": True}, tag="rb"))
+        rolled = Edition.objects.get(slug="bicharak").live_revision
+        self.assertFalse(rolled.assets.filter(kind="video").exists())
+        before = snapshot(rolled)
+        # "The same bundle": the same film, captions and cue list bytes. film.json and the cue list name the unit id, and
+        # every clone gets new unit ids, so eav bundle-film re-binds them to the current export (a film.json that names
+        # the retired revision's unit is refused, as for stage).
+        with self.assertRaisesMessage(CommandError, "is not a unit of the live revision"):
+            self.add_film(folder, self.add_film_evidence(self.export(), tag="stale"))
+        source = self.export()
+        rebound = self.episodic_bundle(source["units"][0]["unit_id"], folder_name="rebound")
+        self.assertEqual([(rebound / n).read_bytes() for n in ("film.mp4", "film.vtt")],
+                         [(folder / n).read_bytes() for n in ("film.mp4", "film.vtt")])
+        again = self.add_film(rebound, self.add_film_evidence(source, tag="again"))
+        self.assertEqual(snapshot(rolled), before)
+        result = self.publish_film(self.browser(again["content_sha256"], checks={"audio_playback": True, "video_playback": True},
+                                                tag="again"))
+        live = Edition.objects.get(slug="bicharak").live_revision
+        self.assertEqual((result["status"], str(live.id)), ("published", again["revision_id"]))
+        self.assertEqual(Asset.objects.get(revision=live, kind="video").sha256, film_sha)
+        self.assertEqual(Asset.objects.get(revision=live, kind="audio_chapter").sha256, audio_sha)
+        self.assertEqual(translated_maps(live), translated_maps(rolled))
+        self.assertEqual(validate_revision(live, prepared=prepare_revision_validation(live.id))["status"], "pass")

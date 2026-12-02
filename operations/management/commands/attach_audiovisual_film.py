@@ -4,6 +4,7 @@ private R2; Cloudflare Stream stays unprovisioned).
 
   attach_audiovisual_film stage <slug> --publisher <public_id> --bundle <dir> --evidence <docs/evidence/...json>
   attach_audiovisual_film add-film <slug> --publisher <public_id> --bundle <dir> --evidence <docs/evidence/...json>
+  attach_audiovisual_film rollback-film <slug> --publisher <public_id> --evidence <docs/evidence/...json>
   attach_audiovisual_film publish <slug> --publisher <public_id> --browser-report <repo-relative json>
 
 The same audited path as attach_audiovisual_audio, whose Command this subclasses: a named active verified staff
@@ -67,6 +68,14 @@ and the clearance carries audio's format_evidence from the live clearance. Befor
 verify_carried_audio checks the draft's audio equals the live audio (sha set, maps under the anchor translation,
 prepared copies, sample, access_policy.audio); any difference refuses and leaves the draft. The live revision is never
 written. Publishing it starts readers and listeners again from the beginning ("Start again"); nothing is deleted.
+
+rollback-film (design §7.8 Rollback): builds a reader-and-audio draft from a live revision that carries a film and
+owner-cleared audio: clone_revision with skip_kinds video and video_captions, the audio carried as add-film carries it,
+access video=deny, the copied reader and audio rights re-approved (video rights left unapproved) and reader and audio
+clearance from --evidence (an audio record: formats exactly reader and audio, audio_sha256 = the live chapter hashes,
+the narration the live audio was cleared with). verify_carried_audio runs before the draft is offered; publish then
+needs a browser report covering audio_playback (and audio_preview when a sample is carried). The film revision is
+retired by publish, never deleted, and its private objects stay, so the same bundle can be added again with add-film.
 
 publish: --browser-report {"sha256": <staged content_sha256>, "status": "pass", "scope": "...",
 "checks": {"video_playback": true, ...}} (plus audio_playback when audio is staged or carried on the same draft, and
@@ -289,7 +298,7 @@ class Command(audio.Command):
     FORMAT = "video"
     BUNDLE_HELP = "stage: directory holding film.json and its listed MP4 and VTT files only"
     REASON = "Owner-cleared full film with captions"
-    PHASES = audio.Command.PHASES + ("add-film",)
+    PHASES = audio.Command.PHASES + ("add-film", "rollback-film")
 
     def stage(self, actor, edition, live, options):
         slug = edition.slug
@@ -509,9 +518,9 @@ class Command(audio.Command):
         return checks + (["audio_preview"] if "preview_audio" in kinds else [])
 
     def find_or_clone_for(self, actor, edition, live, phase, extra):
-        """The add-film draft of this live revision (a rerun resumes it), else a fresh clone. Never joins another
-        command's draft."""
-        key = self.MARKER
+        """The add-film or rollback-film draft of this live revision (a rerun resumes it), else a fresh clone. Never
+        joins another command's draft. rollback-film clones without the film (clone_revision skip_kinds)."""
+        key = "audiovisual_rollback" if phase == "rollback-film" else self.MARKER
         marker = {**extra, "phase": phase, "source_revision_id": str(live.id), "source_content_sha256": live.content_sha256}
         found = Revision.objects.filter(edition=edition, state__in=["draft", "ready"],
                                         **{f"validation_evidence__{key}__source_revision_id": marker["source_revision_id"],
@@ -521,8 +530,9 @@ class Command(audio.Command):
         draft = found.order_by("-created_at").first()
         if draft is not None:
             return draft
+        skip = ("video", "video_captions") if phase == "rollback-film" else ()
         try:
-            clone = clone_revision(live.id)
+            clone = clone_revision(live.id, skip_kinds=skip)
         except DomainError as exc:
             raise CommandError(f"{exc.code}: {exc.message}") from None
         with transaction.atomic():
@@ -532,3 +542,54 @@ class Command(audio.Command):
             current.save()
             audit(actor, "revision.clone", current, {"source_revision_id": str(live.id), "phase": phase, "channel": "server_job"})
         return current
+
+    # --- rollback-film: the live film revision back to reader and audio; nothing is deleted ---------------------
+    def rollback_film(self, actor, edition, live, options):
+        """Builds a reader-and-audio draft from the live film revision (design §7.8 Rollback): a clone without video
+        and captions, the audio carried as add-film carries it, access video=deny, reader and audio clearance from
+        --evidence. publish needs a browser report covering audio_playback (and audio_preview when a sample is
+        carried). The film revision is retired by publish, never deleted; its private objects stay."""
+        slug = edition.slug
+        doc, _, evidence_ref = audio.read_evidence(options["evidence"])
+        self.ignored_territories = audio.ignored_territories(doc)
+        if not live.assets.filter(kind="video").exists():
+            raise CommandError(f"{slug}: the live revision carries no film; there is nothing to roll back.")
+        if not has_public_domain_evidence(live):
+            raise CommandError(f"{slug}: live revision lacks passing public-domain publication clearance; refused.")
+        audio.check_live_audio(slug, live)
+        audio.check_approved(doc, slug)
+        audio.check_audio_formats(doc)
+        spoken = {live.content_sha256, live.validation_evidence["audiovisual_audio"].get("source_content_sha256")}
+        if doc.get("source_content_sha256") not in spoken:
+            raise CommandError("Clearance evidence names a different text hash from the one the live narration speaks.")
+        chapters = sorted(live.assets.filter(kind="audio_chapter", state="ready").values_list("sha256", flat=True))
+        if not isinstance(doc.get("audio_sha256"), list) or sorted(doc["audio_sha256"]) != chapters:
+            raise CommandError("Clearance evidence audio_sha256 differs from the live chapter MP3 hashes.")
+        audio.check_record_complete(doc)
+        live_narration = audio.narration_of(audio.evidence_file(audio.clearance_refs(live).get("audio")))
+        if live_narration is not None and audio.narration_of(doc) != live_narration:
+            raise CommandError(f"{slug}: the evidence names a different narration from the one that cleared the live audio.")
+        draft = self.find_or_clone_for(actor, edition, live, "rollback-film", {})
+        if draft.state == "draft":
+            audio.carry_audio(live, draft, actor=actor)
+            if "publication_clearance" not in draft.validation_evidence:
+                now = timezone.now()
+                with transaction.atomic():
+                    current = Revision.objects.select_for_update().get(pk=draft.pk)
+                    if current.state != "draft" or current.content_sha256 != draft.content_sha256:
+                        raise CommandError("Clone changed while clearing it; review the current draft.")
+                    current.access_policy = {**current.access_policy, "video": "deny"}
+                    current.save()
+                    self.approve_rights(actor, live, current, evidence_ref, now, formats={"reader", "audio"})
+                    self.record_clearance(actor, live, current, evidence_ref, now, carried={"audio": evidence_ref},
+                                          basis="owner_authorized_public_domain_term_evidence_rollback_film")
+            if draft.assets.filter(kind__in=["video", "video_captions"]).exists():
+                raise CommandError(f"The draft {draft.id} still carries film assets; it is left unpublished for review.")
+            audio.verify_carried_audio(live, draft)
+        draft.refresh_from_db()
+        self.emit({"status": "staged", "phase": "rollback-film", "edition_id": str(edition.id), "revision_id": str(draft.id),
+            "state": draft.state, "content_sha256": draft.content_sha256, "source_revision_id": str(live.id),
+            "evidence_ref": evidence_ref, "asset_sha256": {str(a.id): a.sha256 for a in draft.assets.filter(state="ready")},
+            "browser_checks_required": self.required_checks(draft),
+            "audio": [{"unit_id": str(a.unit_id), "asset_id": str(a.id), "sha256": a.sha256, "duration_ms": a.duration_ms}
+                      for a in draft.assets.filter(kind="audio_chapter").order_by("unit__ordinal")]})
