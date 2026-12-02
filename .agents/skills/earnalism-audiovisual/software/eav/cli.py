@@ -2802,6 +2802,32 @@ def next_action(root, scene=None) -> str:
 
 
 # ---------------------------------------------------------------- commands
+def _clearance_problems(src: dict) -> list[str]:
+    """Why an export's owner-verified `clearance` block does not hold (empty: it does). The block is
+    re-verified against the evidence file, the policy and the exact input as they are now."""
+    from . import sourcerights   # lazily: sources.py imports cli
+    c = src.get("clearance")
+    if not isinstance(c, dict):
+        return ["clearance is not an object"]
+    try:
+        reasons = list(sourcerights.verify_clearance(c, policy_path=sourcerights.POLICY))
+    except ValueError as e:
+        return [str(e)]
+    try:
+        want = sourcerights.active_regions(sourcerights.POLICY)[0]
+    except ValueError:
+        want = None
+    if want is not None and c.get("regions") != want:
+        reasons.append(f"clearance regions {c.get('regions')} do not cover every active region {want}")
+    if (c.get("basis") == "public_domain") is not (src.get("public_domain_evidence") is True):
+        reasons.append(f"public_domain_evidence {src.get('public_domain_evidence')!r} does not match "
+                       f"clearance basis {c.get('basis')!r}")
+    ad = src.get("adapter")
+    if not isinstance(ad, dict) or ad.get("input_sha256") != c.get("input_sha256"):
+        reasons.append("adapter.input_sha256 is not the input the clearance binds")
+    return reasons
+
+
 def _validate_export(src_path: Path) -> dict:
     """The checks init makes on a Maison export (rebase-source makes the same ones)."""
     try:
@@ -2819,7 +2845,12 @@ def _validate_export(src_path: Path) -> dict:
     if not isinstance(src.get("edition_id"), str) or not src["edition_id"].strip():
         raise Stop("no cleared source: the export has no edition_id (the allowance is keyed by it)",
                    "Re-export it on the server: python manage.py export_audiovisual_source <slug> --out <path>")
-    if src.get("public_domain_evidence") is not True:
+    if "clearance" in src:
+        reasons = _clearance_problems(src)
+        if reasons:
+            raise Stop("no cleared source: " + "; ".join(reasons),
+                       "The owner writes the rights evidence (references/sources.md), then re-run make")
+    elif src.get("public_domain_evidence") is not True:
         raise Stop("the revision carries no passing public-domain publication clearance; "
                    "non-public-domain titles are out of scope for this skill",
                    "Hold the title. Clear the Reader edition first (`earnalism-book-production`)")
@@ -2848,8 +2879,10 @@ def cmd_init(args):
     rec = Record.create(root, slug, {
         "edition_id": src.get("edition_id"), "revision_id": src["revision_id"],
         "content_sha256": src["content_sha256"], "language": src["language"],
-        "rights": src.get("rights", {}), "public_domain_evidence": True,
-        "state": src.get("state"), "export_sha256": sha256_file(src_path)})
+        "rights": src.get("rights", {}),
+        "public_domain_evidence": src.get("public_domain_evidence") is True,
+        "state": src.get("state"), "export_sha256": sha256_file(src_path),
+        **{k: src[k] for k in ("clearance", "adapter") if k in src}})
     rec.data["ledger"] = Path(os.path.relpath(ledger, root.resolve())).as_posix()  # R17: relative pin
     caps = Path(args.title_caps).resolve() if args.title_caps else budget.caps_path(ledger)
     if caps is not None:   # G11: the caps the ledger is held to, pinned like the ledger
@@ -2858,7 +2891,8 @@ def cmd_init(args):
     shutil.copyfile(src_path, root / "source.json")
     rec.add_artifact("source", root / "source.json", {"revision_id": src["revision_id"]})
     audio_read = "read" in (src.get("rights") or {}).get("audio", [])
-    rec.event("init", "ok", {"slug": slug, "audio_rights_on_maison": audio_read})
+    rec.event("init", "ok", {"slug": slug, "audio_rights_on_maison": audio_read,
+                             "source_kind": (src.get("adapter") or {}).get("id", "maison_export")})
     print(f"Initialised {slug}: revision {src['revision_id']}, {len(units)} units, "
           f"language {src['language']}.")
     if not audio_read:
@@ -3052,7 +3086,13 @@ def cmd_rebase_source(args):
         shutil.copyfile(new_path, cur_path)
     rec.data["source"].update(revision_id=new_rev, content_sha256=new["content_sha256"],
                               state=new.get("state"), rights=new.get("rights", {}),
-                              export_sha256=sha256_file(cur_path), public_domain_evidence=True)
+                              export_sha256=sha256_file(cur_path),
+                              public_domain_evidence=new.get("public_domain_evidence") is True)
+    for k in ("clearance", "adapter"):
+        if k in new:
+            rec.data["source"][k] = new[k]
+        else:
+            rec.data["source"].pop(k, None)
     rec._save()
     rec.add_artifact("source_previous", backup, {"revision_id": old_rev})
     rec.add_artifact("source", cur_path, {"revision_id": new_rev, "rebased_from": old_rev})

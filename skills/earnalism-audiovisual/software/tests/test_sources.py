@@ -215,7 +215,8 @@ def test_missing_policy_fails_closed(work):
     assert any("policy" in x for x in r["gate"]["reasons"])
 
 
-def test_with_pd_rights_doc_validates_as_export(work, tmp_path):
+def test_with_pd_rights_doc_validates_as_export(work, tmp_path, monkeypatch):
+    monkeypatch.setattr(sourcerights, "POLICY", work / "policy.json")
     p = _with_rights(work, GIANT)
     r = _build(rights_path=p, policy_path=work / "policy.json")
     assert r["gate"] == {"status": "passed", "on": None, "reasons": []}

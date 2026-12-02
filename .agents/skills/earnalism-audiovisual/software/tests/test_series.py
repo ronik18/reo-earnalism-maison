@@ -161,7 +161,8 @@ def test_nothing_defaults_to_signed_off(work):
     assert r["doc"]["public_domain_evidence"] is False
 
 
-def test_series_validates_as_export(work):
+def test_series_validates_as_export(work, monkeypatch):
+    monkeypatch.setattr(sourcerights, "POLICY", POLICY)
     r = _build(work)
     assert r["gate"] == {"status": "passed", "on": None, "reasons": []}
     doc = r["doc"]
@@ -171,11 +172,7 @@ def test_series_validates_as_export(work):
     assert doc["adapter"]["input_sha256"] == r["input_sha256"]
     from eav import sources
     out = sources.write_src(work / "root", doc)
-    try:
-        cli._validate_export(out)
-    except cli.Stop as e:
-        if "public-domain" not in str(e):   # PENDING Task 6: _validate_export learns the clearance block
-            raise
+    cli._validate_export(out)
 
 
 def test_language_and_slug_checked(work):
