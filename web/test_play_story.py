@@ -871,3 +871,65 @@ class LowDataSettingsTests(PlayFixture, TestCase):
         self.assertEqual(boot['initial_mode'], 'audio')
         self.assertEqual(boot['audio']['chapters'][0]['quality_kbps'], 48)
         self.assertEqual(boot['audio']['chapters'][0]['asset_id'], str(self.low.id))
+
+
+CREDIT = {'license': 'CC-BY-SA-4.0', 'license_url': 'https://creativecommons.org/licenses/by-sa/4.0/',
+          'attribution': 'Fixture story by Fixture Author; Bengali Wikisource transcription and its contributors.',
+          'contributors_url': 'https://bn.wikisource.org/w/index.php?title=Fixture&action=history'}
+
+
+class _CreditBase(TitlePlayStoryMixin, PlayFixture):
+    """The text-source credit (CC BY-SA: creator credit, licence link, note of changes) on the title and Play story pages."""
+    credit = CREDIT
+
+    def before_publish(self):
+        if self.credit is not None:
+            self.revision.validation_evidence = {**self.revision.validation_evidence, 'text_source': dict(self.credit)}
+
+    def pages(self):
+        return [self.title_html(), self.client.get(self.path).content.decode()]
+
+    @staticmethod
+    def credit_lines(html):
+        return re.findall(r'<p class="fine text-source">(.*?)</p>', html, re.S)
+
+
+class TextSourceShownTests(_CreditBase, TestCase):
+    def test_title_and_play_pages_show_the_credit_with_the_licence_link_and_a_note_of_changes(self):
+        import html as htmllib
+        for page in self.pages():
+            lines = self.credit_lines(page)
+            self.assertEqual(len(lines), 1)
+            text = htmllib.unescape(lines[0])
+            for part in ('Text source:', 'Fixture story by Fixture Author', 'CC BY-SA 4.0', 'Contributors',
+                         'Adapted for reading and listening.'):
+                self.assertIn(part, text)
+            self.assertIn('href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener"', lines[0])
+            self.assertIn('href="https://bn.wikisource.org/w/index.php?title=Fixture&amp;action=history" rel="noopener"', lines[0])
+
+
+class NoTextSourceTests(_CreditBase, TestCase):
+    credit = None
+
+    def test_a_revision_without_a_credit_shows_no_credit_line(self):
+        for page in self.pages():
+            self.assertEqual(self.credit_lines(page), [])
+
+
+class UnsafeTextSourceTests(_CreditBase, TestCase):
+    credit = {**CREDIT, 'license_url': 'javascript:alert(1)'}
+
+    def test_a_credit_whose_licence_link_is_not_https_shows_nothing(self):
+        for page in self.pages():
+            self.assertEqual(self.credit_lines(page), [])
+
+
+class InsecureContributorsLinkTests(_CreditBase, TestCase):
+    credit = {**CREDIT, 'contributors_url': 'http://insecure.example/'}
+
+    def test_a_non_https_contributors_link_is_dropped_but_the_credit_stays(self):
+        for page in self.pages():
+            lines = self.credit_lines(page)
+            self.assertEqual(len(lines), 1)
+            self.assertNotIn('insecure.example', lines[0])
+            self.assertIn('rel="license noopener"', lines[0])

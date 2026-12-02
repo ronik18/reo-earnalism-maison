@@ -257,7 +257,7 @@ def title(request, locale, identifier):
     creators = edition_creators(edition["edition_id"])
     # A one-part story whose only unit is named after the book needs no Contents list.
     single_unit_is_book = len(units) == 1 and " ".join(str(units[0].get("title") or "").split()).casefold() == " ".join(str(edition["title"]).split()).casefold()
-    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready, play_url=play_url, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
+    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, text_source=_text_source(edition["edition_revision_id"]),  creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready, play_url=play_url, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
 
 
 READ_CHARS_PER_MINUTE = 900  # The one Python estimate: title length, preview ending. The reader toolbar's own copy is client/state.ts minutesRemaining.
@@ -278,6 +278,26 @@ def story_modes_ready(edition):
 
 
 MEDIA_FORMATS = {"audio", "video"}
+
+
+def _text_source(revision_id):
+    """The text-source credit the clearance record keeps on the revision (validation_evidence.text_source), or None.
+    CC BY-SA asks for the creator's credit, a link to the licence and an indication of changes (2 Dec 2026). Only
+    https links are shown; a revision without a credit shows nothing."""
+    from library.models import Revision
+    try:
+        evidence = Revision.objects.filter(pk=revision_id).values_list("validation_evidence", flat=True).first() or {}
+    except (ValueError, TypeError):
+        return None
+    source = evidence.get("text_source") if isinstance(evidence, dict) else None
+    if not isinstance(source, dict):
+        return None
+    credit, licence, url = source.get("attribution"), source.get("license"), source.get("license_url")
+    if not all(isinstance(v, str) and v.strip() for v in (credit, licence, url)) or not url.startswith("https://"):
+        return None
+    contributors = source.get("contributors_url")
+    return {"credit": credit.strip(), "licence": {"CC-BY-SA-4.0": "CC BY-SA 4.0"}.get(licence, licence), "licence_url": url,
+            "contributors_url": contributors if isinstance(contributors, str) and contributors.startswith("https://") else ""}
 
 
 def play_story_url(request, locale, edition_id, sample, unit_id=None):
@@ -1357,7 +1377,7 @@ def play(request, locale, edition_id, unit_id=None):
                "reader_url":reader_url,"title_url":reverse("web:title",args=[locale,edition_id]),"pass_url":pass_url,"preferences_version":prefs.version}
     next_cursor=film.pop("next_cursor",None) if film else None
     pass_panel={"message":text("play_part_of_pass",locale),"pass_url":pass_url,"reader_url":reader_url} if not any_entitled else None
-    return page(request,locale,"web/play.html",edition=edition,bootstrap=bootstrap,next_cursor=next_cursor,pass_panel=pass_panel,pass_url=pass_url,
+    return page(request,locale,"web/play.html",edition=edition,text_source=_text_source(edition["edition_revision_id"]),bootstrap=bootstrap,next_cursor=next_cursor,pass_panel=pass_panel,pass_url=pass_url,
                 play_part_of_pass=text("play_part_of_pass",locale),active_nav="explore",focused=True)
 
 

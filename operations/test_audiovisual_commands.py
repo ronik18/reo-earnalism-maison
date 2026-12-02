@@ -187,6 +187,32 @@ class AudiovisualCommandTests(AudiovisualFixture):
         self.assertTrue(AuditEvent.objects.filter(actor=self.publisher, action="asset.complete", entity_id=str(asset.id),
                                                   detail__channel="server_job").exists())
 
+    CREDIT = {"license": "CC-BY-SA-4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+              "attribution": "Synthetic story by a synthetic author; Bengali Wikisource transcription and its contributors.",
+              "contributors_url": "https://bn.wikisource.org/w/index.php?title=Synthetic&action=history", "scope": "transcription only"}
+
+    def staged_with_credit(self, credit):
+        self.publish_bicharak()
+        source = self.export()
+        folder, audio_sha = self.bundle(source)
+        evidence = self.evidence(source, audio_sha, text_source_licence=credit)
+        return folder, evidence, self.stage(folder, evidence)
+
+    def test_stage_keeps_the_text_source_credit_on_the_draft_and_is_idempotent(self):
+        folder, evidence, staged = self.staged_with_credit(self.CREDIT)
+        draft = Revision.objects.get(pk=staged["revision_id"])
+        self.assertEqual(draft.validation_evidence["text_source"], self.CREDIT)
+        version = draft.version
+        again = self.stage(folder, evidence)
+        draft.refresh_from_db()
+        self.assertEqual((again["revision_id"], draft.version), (staged["revision_id"], version))
+        self.assertEqual(draft.validation_evidence["text_source"], self.CREDIT)
+
+    def test_stage_adds_no_text_source_for_a_record_without_a_filled_credit_object(self):
+        _, _, _, _, staged = self.staged()   # the synthetic record's text_source_licence is a plain string
+        draft = Revision.objects.get(pk=staged["revision_id"])
+        self.assertNotIn("text_source", draft.validation_evidence)
+
     def test_stage_rerun_is_idempotent(self):
         _, folder, _, evidence, staged = self.staged()
         revisions, assets, maps = Revision.objects.count(), Asset.objects.count(), TimingMap.objects.count()
