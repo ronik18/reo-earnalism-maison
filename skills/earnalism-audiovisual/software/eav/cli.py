@@ -11272,7 +11272,6 @@ def _parser():
     s.add_argument("--config", help="orchestrate.json (default: <root>/orchestrate.json)")
     s.add_argument("--parallel", type=int, help="Modal requests at once, 1-4")
     s.add_argument("--monthly-credits", type=int, help="the ElevenLabs plan's monthly credits")
-    s.add_argument("--mode", choices=("real", "dry"), default="real", help=argparse.SUPPRESS)
     s = add("make-quote", help="the whole-run quote (ElevenLabs credits, Colab CU, Modal US$); read-only unless the "
                                "owner's --record")
     s.add_argument("--rates", help="the measured rates.json (default: the one orchestrate.json names)")

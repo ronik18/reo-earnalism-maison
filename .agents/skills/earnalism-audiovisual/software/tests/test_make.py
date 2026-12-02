@@ -10,6 +10,7 @@ from eav import cli, make, makestate, orchestrate
 from eav.orchestrate import COMPUTE, OPERATOR, OWNER, REVIEWER, Step
 from eav.record import Record
 
+from tests._makeharness import Actors, Harness, StubRunner, no_network  # noqa: F401  (no_network: the fixture)
 from tests.test_cli import SOURCE, run
 from tests.test_orchestrate import Title
 
@@ -457,3 +458,184 @@ def test_owner_wait_is_not_advanced_by_make(tmp_path, monkeypatch):
         assert out["orchestrate"] is None and out["state"]["waiting"]["gate"] == "G2"
     assert not [e for e in Record.load(root).data["events"] if e["stage"] == "make" and e["result"] == "stage_started"
                 and e["detail"]["stage"] not in ("init", "plan")]
+
+
+# ------------------------------------------------------------------------------------------------ Task 7: the dry-run harness
+import ast  # noqa: E402
+import socket  # noqa: E402
+import subprocess  # noqa: E402
+import urllib.request  # noqa: E402
+
+REPO_AV = Path(__file__).resolve().parents[4] / "production" / "audiovisual"
+
+
+@pytest.fixture
+def h(tmp_path):
+    return Harness(tmp_path)
+
+
+def _tree(root):
+    root = Path(root)
+    return {str(p.relative_to(root)): p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()} \
+        if root.is_dir() else {}
+
+
+def test_real_mode_refuses_stub_runner(h):
+    before = _tree(h.d)
+    with pytest.raises(ValueError, match="stub runner"):
+        make.run(h.root, h.source, ["en"], rates_path=h.rates, runner=StubRunner(h), mode="real")
+    assert _tree(h.d) == before   # nothing written, no lock file
+
+
+def test_real_mode_refuses_dry_root(h):
+    assert (h.root / make.DRY_SENTINEL).is_file()
+    before = _tree(h.d)
+    with pytest.raises(ValueError, match="dry-run root"):
+        make.run(h.root, h.source, ["en"], rates_path=h.rates, runner=lambda argv: (0, ""), mode="real")
+    assert _tree(h.d) == before
+
+
+test_real_mode_refuses_dry_run_root = test_real_mode_refuses_dry_root
+
+
+def test_real_mode_refuses_stub_events(tmp_path):
+    t = Title(tmp_path)
+    t.rec().event("import", "accepted", {"job_id": "x", "stub": True})
+    with pytest.raises(ValueError, match=r"import/accepted.*stub"):
+        make.run(t.root, t.d / f"{t.slug}.json", ["en"], rates_path=t.rates, runner=lambda argv: (0, ""), mode="real")
+
+
+def test_real_mode_still_runs_on_a_root_with_no_stub(tmp_path):
+    src, root, rates = fresh(tmp_path)
+    assert go(root, src, rates)["exit"] == 0
+
+
+def test_dry_run_refuses_real_runner(h):
+    before = _tree(h.d)
+    with pytest.raises(ValueError, match="real provider or subprocess runner"):
+        make.run(h.root, h.source, ["en"], rates_path=h.rates, runner=orchestrate.subprocess_runner, mode="dry_run")
+    with pytest.raises(ValueError, match="real provider or subprocess runner"):
+        make.run(h.root, h.source, ["en"], rates_path=h.rates, runner=lambda argv: (0, ""), mode="dry_run")
+    assert _tree(h.d) == before
+
+
+def test_dry_run_refuses_root_without_the_marker(tmp_path):
+    t = Title(tmp_path)
+    with pytest.raises(ValueError, match="no make/DRY_RUN marker"):
+        make.run(t.root, t.d / f"{t.slug}.json", ["en"], rates_path=t.rates, runner=StubRunner(), mode="dry_run")
+
+
+def test_dry_run_refuses_root_with_real_record(tmp_path):
+    t = Title(tmp_path)   # a record made by a real init, then a marker dropped on it
+    (t.root / "make").mkdir(exist_ok=True)
+    (t.root / make.DRY_SENTINEL).write_text(json.dumps({"created_at": datetime.now(timezone.utc).isoformat()}))
+    before = _tree(t.root)
+    with pytest.raises(ValueError, match="predates the dry-run marker"):
+        make.run(t.root, t.d / f"{t.slug}.json", ["en"], rates_path=t.rates, runner=StubRunner(), mode="dry_run")
+    assert _tree(t.root) == before
+    (t.root / make.DRY_SENTINEL).write_text("{}")   # a marker with no creation time cannot vouch for a record either
+    with pytest.raises(ValueError, match="predates the dry-run marker"):
+        make.run(t.root, t.d / f"{t.slug}.json", ["en"], rates_path=t.rates, runner=StubRunner(), mode="dry_run")
+
+
+def test_dry_mode_refuses_production_paths(h):
+    h.step()   # a dry root with a record
+    real = REPO_AV / "allowance-ledger.json"
+    watched = {p: p.read_bytes() for p in (real, REPO_AV / "elevenlabs-ledger.json")}
+    rec = json.loads((h.root / "record.json").read_text())
+    rec["ledger"] = os.path.relpath(real, h.root)   # the record now pins this repository's real ledger
+    (h.root / "record.json").write_text(json.dumps(rec))
+    with pytest.raises(ValueError, match="inside .*production/audiovisual"):
+        h.step()
+    assert {p: p.read_bytes() for p in watched} == watched   # no byte of the real files changed
+
+
+def test_dry_mode_refuses_a_root_inside_production(tmp_path):
+    inside = REPO_AV / "dry-run-never-created"
+    with pytest.raises(ValueError, match="inside .*production/audiovisual"):
+        make.check_mode(inside, tmp_path / "rates.json", StubRunner(), "dry_run")
+    assert not inside.exists()
+
+
+def test_unknown_mode_is_refused(h):
+    with pytest.raises(ValueError, match="mode must be"):
+        make.check_mode(h.root, h.rates, StubRunner(), "stub")
+
+
+def test_eav_never_imports_tests():
+    eav = Path(make.__file__).parent
+    for p in sorted(eav.glob("*.py")):
+        src = p.read_text(encoding="utf-8")
+        for bad in ("import tests", "from tests", "_makeharness", "StubRunner"):
+            assert bad not in src, f"{p.name} mentions {bad}"
+        for node in ast.walk(ast.parse(src)):
+            names = [a.name for a in node.names] if isinstance(node, ast.Import) else \
+                [node.module or ""] if isinstance(node, ast.ImportFrom) else []
+            assert not any(n == "tests" or n.startswith("tests.") for n in names), f"{p.name} imports {names}"
+
+
+def test_cli_has_no_dry_run_flag(tmp_path, capsys):
+    with pytest.raises(SystemExit):
+        cli.main(["make", "x.json", "--root", str(tmp_path), "--mode", "dry"])
+    assert "--mode" not in " ".join(make.__doc__.split()) and not hasattr(make, "MODES")
+
+
+def test_network_guard_trips():
+    with pytest.raises(AssertionError, match="network in a no-spend test"):
+        socket.create_connection(("example.com", 443))
+    with pytest.raises(AssertionError, match="network in a no-spend test"):
+        urllib.request.urlopen("https://example.com")
+    with pytest.raises(AssertionError, match="network in a no-spend test"):
+        socket.socket().connect(("127.0.0.1", 9))
+    for argv in (["modal", "run"], ["gh", "api", "x"], ["curl", "https://example.com"], ["git", "push"]):
+        with pytest.raises(AssertionError, match="network in a no-spend test"):
+            subprocess.run(argv)
+    assert subprocess.run(["git", "--version"], capture_output=True).returncode == 0   # other programs still run
+
+
+def test_stub_provider_never_reaches_network(h):
+    with mock.patch.object(socket.socket, "connect", side_effect=AssertionError("socket")) as conn, \
+            mock.patch.object(socket, "create_connection", side_effect=AssertionError("socket")) as cc, \
+            mock.patch.object(urllib.request, "urlopen", side_effect=AssertionError("urlopen")) as uo:
+        h.drive(until_gate="G3")
+        job_id = h.providers.eleven(h)
+        assert job_id is None   # the narration is already imported; the provider acts once
+        h.providers.compute(h)
+        h.runner(["modal-request", "--root", str(h.root), "--job-id", "m1"])
+        h.providers.compute(h)
+        assert conn.call_count == cc.call_count == uo.call_count == 0
+    assert any(e["detail"].get("stub") is True for e in Record.load(h.root).data["events"])
+
+
+def test_harness_spends_nothing(h):
+    watched = [REPO_AV / "allowance-ledger.json", REPO_AV / "elevenlabs-ledger.json"]
+    before = {p: p.read_bytes() for p in watched}
+    modal_before = _tree(REPO_AV / "modal-requests")
+    rows = h.drive(until_gate="G3")
+    assert rows[-1]["gate"] == "G3" and rows[-1]["waiting_on"] == "owner"
+    assert {p: p.read_bytes() for p in watched} == before
+    assert _tree(REPO_AV / "modal-requests") == modal_before
+    led = json.loads(h.eleven_ledger.read_text())
+    assert not [r for r in led["rows"] if r.get("status") == "generated" and (r.get("credits") or 0) > 0]
+    assert not (h.root / "modal-requests").exists() or not list((h.root / "modal-requests").glob("*"))
+
+
+def test_scripted_actors_act_only_when_the_test_scripts_them(h):
+    row = h.step()
+    assert row["gate"] == "G2" and row["waiting_on"] == "owner"
+    again = h.step()   # make alone never decides for the owner: still waiting, nothing decided
+    assert again["gate"] == "G2"
+    rec = Record.load(h.root)
+    assert not [e for e in rec.data["events"] if (e["stage"], e["result"]) == make.QUOTE_EVENT]
+    h.actors.owner("G2")
+    assert h.step()["stage"] == "narration"
+
+
+def test_harness_walks_to_g4_with_every_owner_wait_in_order(h):
+    rows = h.drive(until_gate="G4")
+    owner_waits = [r["gate"] for r in rows if r["waiting_on"] == "owner"]
+    assert owner_waits[:2] == ["G2", "G3"] and rows[-1]["gate"] == "G4" and rows[-1]["waiting_on"] == "reviewer"
+    assert all(set(r) == {"run", "stage", "gate", "waiting_on", "next"} for r in rows)
+    assert makestate.load(h.root)["mode"] == "dry_run"
+    events = Record.load(h.root).data["events"]
+    assert all(e["detail"].get("stub") is True for e in events if e["stage"] in ("scene_voice", "import"))

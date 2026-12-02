@@ -21,6 +21,10 @@ MAKE_REFUSED = orchestrate.REFUSED_FLAGS + ("--record", "--quote")
 LOCK_NAME = ".make.lock"
 JOURNAL_STAGE = "make"
 JOURNAL_FILE = "journal.jsonl"   # <root>/make/: events written before the record exists, replayed into it after init
+DRY_SENTINEL = "make/DRY_RUN"   # written by the test harness when it builds a dry-run root; the shipped CLI never writes it
+REPO = Path(__file__).resolve().parents[4]   # the checkout that contains eav/ (skills/earnalism-audiovisual/software/eav)
+PRODUCTION = REPO / "production" / "audiovisual"
+MODE_NAMES = ("real", "dry_run")
 MAX_STEPS = 8   # make stages (init, plan, a hand-over to orchestrate) in one run
 ELEVEN_LEDGER = "production/audiovisual/elevenlabs-ledger.json"
 STEP_STAGE = {"plan_review": ("film", "G4"), "episodes_approve": ("watch", "G5"),
@@ -445,6 +449,82 @@ def _fill_stages(doc, journal_events, run_id):
     doc["run_id"] = run_id
 
 
+# ------------------------------------------------------------------------------------------------ mode guards
+def _inside(path, folder) -> bool:
+    try:
+        Path(path).resolve().relative_to(Path(folder).resolve())
+        return True
+    except ValueError:
+        return False
+
+
+def _sentinel(root):
+    """The dry-run marker as a dict, {} for a marker that cannot be read, None when the root has none."""
+    p = Path(root) / DRY_SENTINEL
+    if not p.is_file():
+        return None
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return doc if isinstance(doc, dict) else {}
+
+
+def _record_events(root) -> list:
+    """The record's events, [] when there is no readable record (a fresh root)."""
+    if not (Path(root) / "record.json").is_file():
+        return []
+    try:
+        return list(Record.load(root).data["events"])
+    except (OSError, ValueError, KeyError):
+        return []
+
+
+def check_mode(root, rates_path, runner, mode) -> None:
+    """ValueError unless runner, root and mode agree. Real mode refuses a runner marked `stub`, a root marked as a
+    dry-run root and any record event whose detail says `"stub": true`. Dry-run mode runs only a runner marked `stub`
+    on a root whose marker (DRY_SENTINEL) was written before its record, and never on a root, rates file or pinned
+    ledger inside this checkout's production/audiovisual. Raised before anything is written."""
+    root = Path(root)
+    if mode not in MODE_NAMES:
+        raise ValueError(f"mode must be one of {MODE_NAMES}, not {mode!r}")
+    marker = _sentinel(root)
+    events = _record_events(root)
+    stub = getattr(runner, "stub", False) is True
+    if mode == "real":
+        if getattr(runner, "stub", False):
+            raise ValueError("real mode refuses a stub runner: stubs exist only in the test harness")
+        if marker is not None:
+            raise ValueError(f"real mode refuses {root}: it is a dry-run root ({DRY_SENTINEL})")
+        for i, e in enumerate(events):
+            if isinstance(e.get("detail"), dict) and e["detail"].get("stub") is True:
+                raise ValueError(f"real mode refuses {root}: record event #{i} {e.get('stage')}/{e.get('result')} "
+                                 "is a stub event (detail stub: true)")
+        return
+    if not stub:
+        raise ValueError("dry-run mode refuses a real provider or subprocess runner: it takes only a stub runner")
+    paths = {"root": root, "rates": rates_path}
+    for what, p in paths.items():   # first: a forged marker inside production never vouches for it
+        if p is not None and _inside(p, PRODUCTION):
+            raise ValueError(f"dry-run mode refuses the {what} {p}: it is inside {PRODUCTION}")
+    if marker is None:
+        raise ValueError(f"dry-run mode refuses {root}: it has no {DRY_SENTINEL} marker, so it is not a dry-run root")
+    if (root / "record.json").is_file():
+        try:
+            rec = Record.load(root)
+            led = cli._estimate_ledger(rec).path
+            paths.update(ledger=led, eleven_ledger=led.parent / "elevenlabs-ledger.json")
+        except (OSError, ValueError, KeyError, cli.Stop):
+            raise ValueError(f"dry-run mode refuses {root}: its record or pinned ledger cannot be read") from None
+    for what, p in paths.items():
+        if p is not None and _inside(p, PRODUCTION):
+            raise ValueError(f"dry-run mode refuses the {what} {p}: it is inside {PRODUCTION}")
+    made = marker.get("created_at")
+    first = min((e.get("at") for e in events if e.get("at")), default=None)
+    if events and (not isinstance(made, str) or first is None or first < made):
+        raise ValueError(f"dry-run mode refuses {root}: its record predates the dry-run marker (a real record)")
+
+
 def run(root, source_path, langs, *, rates_path, config_path=None, parallel=None,
         runner=orchestrate.subprocess_runner, now=orchestrate.utcnow, mode="real", monthly_credits=None) -> dict:
     """One resumable pass over the title: init and plan when they are next, then the film stages through orchestrate,
@@ -452,6 +532,7 @@ def run(root, source_path, langs, *, rates_path, config_path=None, parallel=None
     "exit" (0 waiting, 2 error or busy, 3 a cap)}. Raises Busy when another make holds the root; a running orchestrate
     is a clean exit 2 with the operator waiting. Writes only make/ files and what init, plan and orchestrate write."""
     root, source_path, langs = Path(root), Path(source_path), [str(x) for x in langs]
+    check_mode(root, rates_path, runner, mode)   # before the root or any lock is touched
     root.mkdir(parents=True, exist_ok=True)
     lock = _lock(root)
     try:
@@ -570,7 +651,6 @@ def run(root, source_path, langs, *, rates_path, config_path=None, parallel=None
 
 # ------------------------------------------------------------------------------------------------ the CLI
 LANG_CHOICES = ("en", "bn")
-MODES = {"real": "real", "dry": "dry_run"}
 
 
 def quote_lines(q) -> list:
@@ -624,6 +704,7 @@ def quote_only(root, source_path, langs, *, rates_path, config, monthly_credits=
     """`make --quote`: derive, rebuild make/quote.json and make/state.json, run nothing. Before plan there is no quote:
     nothing is written and the next step is the make run itself. Returns {"state", "exit"}."""
     root = Path(root)
+    check_mode(root, rates_path, None, mode)
     st = derive(root, source_path, langs, config, now)
     if makestate.STAGES.index(st["stage"]) < makestate.STAGES.index("quote"):
         bad = st["stages"][st["stage"]]["status"] == "error" or st["stage"] == "source"
@@ -689,12 +770,16 @@ def cmd_make(args) -> int:
     if not rates or not Path(rates).is_file():
         raise stop(f"the measured rates.json is {'missing: ' + str(rates) if rates else 'not named'}",
                    f"Pass --rates <rates.json>, or name it in {root / orchestrate.CONFIG_NAME}")
-    mode = MODES[args.mode]
+    mode = "real"   # the shipped CLI has no dry-run flag: stubs and dry-run roots exist only in the test harness
     if args.quote:
         if not _make_idle(root):
             raise stop(f"another make holds {root / LOCK_NAME}", "Wait for it to finish, then rerun the same command")
-        res = quote_only(root, source, langs, rates_path=rates, config=config, monthly_credits=args.monthly_credits,
-                         mode=mode)
+        try:
+            res = quote_only(root, source, langs, rates_path=rates, config=config, monthly_credits=args.monthly_credits,
+                             mode=mode)
+        except ValueError as e:
+            raise stop(str(e), f"Use a root made by {cli.PROG} init for a real run; dry-run roots are for the tests") \
+                from None
         st = res["state"]
         lines = _summary(st)
         q = _read_quote(root)
@@ -706,6 +791,8 @@ def cmd_make(args) -> int:
                   runner=orchestrate.subprocess_runner, mode=mode, monthly_credits=args.monthly_credits)
     except Busy as e:
         raise stop(str(e), "Wait for it to finish; one make per title root, then rerun the same command") from None
+    except ValueError as e:   # check_mode: a dry-run root or a stub event on a real run
+        raise stop(str(e), f"Use a root made by {cli.PROG} init for a real run; dry-run roots are for the tests") from None
     st, orch, code = res["state"], res.get("orchestrate"), res["exit"]
     lines = _summary(st)
     q = _read_quote(root)
