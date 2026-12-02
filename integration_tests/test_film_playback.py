@@ -303,6 +303,206 @@ class FilmPlaybackBrowserTests(DrainingLiveServerTestCase):
             EVIDENCE.write_text(text)
 
 
+EPISODIC_FILM = Path(settings.BASE_DIR) / 'integration_tests/fixtures/episodic-film.mp4'
+EPISODE_STATE = """() => { const v = document.querySelector('video'); const s = document.querySelector('.video-room [role=status]');
+    const q = sel => { const e = document.querySelector(sel); return e ? e.textContent : null; };
+    return {time: v && v.currentTime, paused: v && v.paused, status: s && s.textContent, countdown: q('.episode-countdown'),
+            marker: q('.episode-marker'), offer: q('.episode-offer'), active: document.activeElement && document.activeElement.outerHTML.slice(0, 80)}; }"""
+
+
+@override_settings(LOCAL=True, MAISON_LOCAL_FIXTURES=False, FREE_ACCESS_ENABLED=False, FEATURES=FEATURES,
+                   FEATURE_FLAGS=FEATURES, VIDEO_PROVIDER='r2', MEDIA_STORAGE_BACKEND='local')
+class EpisodeBrowserTests(DrainingLiveServerTestCase):
+    """Episodic films Task 16 (design §7.3): the rail, the next-episode countdown, keyboard Cancel stopping at exactly the
+    marker, and low data stopping at every marker with an offer to play on.
+
+    Fixture (``integration_tests/fixtures/episodic-film.mp4``, original, synthetic, local-only, never published): 300 s
+    of 128x72 H.264 Constrained Baseline at 1 fps, no audio, faststart, made with ``ffmpeg -f lavfi -i
+    testsrc=size=128x72:rate=1:duration=300 -c:v libx264 -profile:v baseline -level 3.0 -pix_fmt yuv420p -crf 51 -g 1
+    -an -map_metadata -1 -fflags +bitexact -flags:v +bitexact -movflags +faststart episodic-film.mp4``. Its cue list is
+    two contract-valid 150 s episodes (contracts/film-episodes.schema.json), stored in the video asset's evidence as
+    add-film stores it.
+    """
+    host = '127.0.0.1'
+    EPISODES = [{'n': 1, 'act': None, 'title': 'as they were coming from school', 'start_ms': 0, 'end_ms': 150000, 'recap': None},
+                {'n': 2, 'act': None, 'title': 'it was still winter', 'start_ms': 150000, 'end_ms': 300000,
+                 'recap': {'start_ms': 130000, 'end_ms': 142000}}]
+
+    @classmethod
+    def setUpClass(cls):
+        sync_playwright = browser_prerequisites()
+        super().setUpClass()
+        cls.async_unsafe = os.environ.get('DJANGO_ALLOW_ASYNC_UNSAFE')
+        os.environ['DJANGO_ALLOW_ASYNC_UNSAFE'] = 'true'
+        cls.playwright = sync_playwright().start()
+        try:
+            cls.browser = cls.playwright.chromium.launch()
+        except Exception:
+            cls.browser = cls.playwright.chromium.launch(executable_path='/opt/pw-browsers/chromium')
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.playwright.stop()
+        super().tearDownClass()
+        if cls.async_unsafe is None:
+            os.environ.pop('DJANGO_ALLOW_ASYNC_UNSAFE', None)
+        else:
+            os.environ['DJANGO_ALLOW_ASYNC_UNSAFE'] = cls.async_unsafe
+
+    store = FilmPlaybackBrowserTests.store
+    wait = FilmPlaybackBrowserTests.wait
+
+    def setUp(self):
+        directory = TemporaryDirectory(prefix='maison-episode-browser-')
+        self.addCleanup(directory.cleanup)
+        media = override_settings(MEDIA_ROOT=Path(directory.name) / 'media')
+        media.enable()
+        self.addCleanup(media.disable)
+        self.user = get_user_model().objects.create_user('episode-browser@example.test', PASSWORD, is_verified=True)
+        key = uuid.uuid4().hex[:12]
+        work = Work.objects.create(slug='synthetic-episode-browser-' + key, title='Synthetic episode acceptance')
+        self.edition = Edition.objects.create(work=work, slug=work.slug, locale='en')
+        self.revision = Revision.objects.create(edition=self.edition, title=work.title, access_policy={'video': 'paid'})
+        self.unit = Unit.objects.create(revision=self.revision, ordinal=1, title='Synthetic episodic film', duration_ms=300000)
+        self.film = self.store('video', 'mp4', EPISODIC_FILM.read_bytes(), 'video/mp4', duration_ms=300000)
+        self.revision.validation_evidence = {'media_assets': {str(self.film.pk): {
+            'sha256': self.film.sha256, 'unit_id': str(self.unit.pk), 'duration_ms': 300000, 'acts': [],
+            'episodes': self.EPISODES, 'episodes_sha256': hashlib.sha256(json.dumps(self.EPISODES).encode()).hexdigest()}}}
+        now = timezone.now()
+        Rights.objects.create(revision=self.revision, format='video', action='read', territories=['IN'],
+                              starts_at=now - timedelta(days=1), ends_at=now + timedelta(days=1), approved=True, test_only=False)
+        self.revision.state = 'live'
+        self.revision.published_at = now
+        self.revision.save()
+        self.edition.live_revision = self.revision
+        self.edition.save()
+        Entitlement.objects.create(grant_key='synthetic-episode-browser-' + key, user=self.user, edition=self.edition,
+                                   formats=['video'], source='one_time_order', scope='edition', order=paid_order(self.user),
+                                   valid_from=now - timedelta(seconds=1), valid_until=now + timedelta(hours=1))
+
+    def open_film(self):
+        context = self.browser.new_context(base_url=self.live_server_url)
+        self.addCleanup(context.close)
+        page = context.new_page()
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.goto('/en/')
+        login = page.evaluate("""async ([email, password]) => {
+            const s = await (await fetch('/api/v1/session', {cache: 'no-store'})).json();
+            const r = await fetch('/api/v1/auth/login', {method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRFToken': s.csrf_token},
+              body: JSON.stringify({email, password, password_purpose_consent: true, password_purpose_version: 'password-account-v1'})});
+            return r.status; }""", [self.user.email, PASSWORD])
+        self.assertEqual(login, 200)
+        page.goto(f'/en/play/{self.edition.pk}/')
+        page.get_by_role('button', name='Watch').click()
+        page.wait_for_selector('.film-stage video.stream-frame')
+        self.wait(page, "() => document.querySelector('video').readyState >= 1", message='film metadata must load')
+        return page, errors
+
+    def play_from(self, page, seconds):
+        page.evaluate(f"() => {{ const v = document.querySelector('video'); v.muted = true; v.currentTime = {seconds}; return v.play(); }}")
+
+    def saved_position(self, expected_ms, timeout=10):
+        deadline = time.monotonic() + timeout
+        saved = None
+        while time.monotonic() < deadline:
+            saved = Progress.objects.filter(user=self.user, edition=self.edition, format='video').values_list('location', flat=True).first()
+            if saved and saved.get('position_ms') == expected_ms:
+                return saved
+            time.sleep(0.2)
+        self.fail(f'progress must be saved at {expected_ms}: {saved}')
+
+    def test_rail_countdown_seek_and_keyboard_cancel_stop_at_the_marker(self):
+        page, errors = self.open_film()
+        rail = page.locator('.episode-rail button')
+        self.assertEqual(rail.all_inner_texts(), ['Episode 1 · as they were coming from school · 2:30', 'Episode 2 · it was still winter · 2:30'])
+        self.assertEqual(rail.nth(0).get_attribute('aria-current'), 'true')
+        self.assertIsNone(page.query_selector('.unit-list'), 'the rail replaces the part list')
+        self.assertEqual(page.locator('.video-room .ai-disclosure').count(), 1)
+        self.assertFalse(re.search(r'\bAI\b', page.locator('.episode-rail').inner_text()))
+
+        # Continuous playback into the last 5 s shows the countdown and announces it once in the live region.
+        self.play_from(page, 140)
+        self.wait(page, "() => !!document.querySelector('.episode-countdown')", timeout=15, message='countdown must show before the marker')
+        self.assertRegex(page.locator('.episode-countdown').inner_text(), r'Next episode in [1-5] s')
+        self.assertIn('Next episode in', page.locator('.video-room [role=status]').inner_text())
+        self.assertFalse(re.search(r'\bAI\b', page.locator('.episode-countdown').inner_text()))
+        # A seek while it shows clears it; a scrub into the window never brings it back for that marker, and playback
+        # carries straight on through the marker with the episode name shown.
+        page.evaluate("() => { document.querySelector('video').currentTime = 146.5; }")
+        self.wait(page, "() => !document.querySelector('.episode-countdown')", message='a seek must clear the countdown')
+        self.wait(page, """() => { const v = document.querySelector('video'); return v.currentTime > 148.5; }""", message='playback must continue')
+        self.assertIsNone(page.query_selector('.episode-countdown'), 'a scrub into the window shows no countdown')
+        self.wait(page, """() => { const v = document.querySelector('video'); return !v.paused && v.currentTime > 150.5; }""",
+                  message='without Cancel, playback carries straight on through the marker')
+        self.wait(page, "() => { const m = document.querySelector('.episode-marker'); return m && m.textContent; }", message='the marker names the episode')
+        self.assertEqual(' '.join(page.locator('.episode-marker').text_content().split()), 'Episode 2 · it was still winter')
+        self.assertEqual(rail.nth(1).get_attribute('aria-current'), 'true')
+        self.assertIn('Watched', page.locator('.episode-rail li').nth(0).inner_text())
+
+        # Back before the marker: the countdown returns; Tab reaches Cancel and Enter stops at exactly the marker.
+        page.evaluate("() => { document.querySelector('video').currentTime = 141; }")
+        self.wait(page, "() => !!document.querySelector('.episode-countdown')", timeout=15, message='countdown must show again')
+        page.locator('video').focus()
+        for _ in range(40):
+            if page.evaluate("() => document.activeElement === document.querySelector('.episode-countdown button')"):
+                break
+            page.keyboard.press('Tab')
+        self.assertTrue(page.evaluate("() => document.activeElement === document.querySelector('.episode-countdown button')"),
+                        f'Cancel must be reachable with Tab: {page.evaluate(EPISODE_STATE)}')
+        page.keyboard.press('Enter')
+        self.assertEqual(page.locator('.episode-countdown button').get_attribute('aria-pressed'), 'true')
+        self.wait(page, "() => { const v = document.querySelector('video'); return v.paused && Math.abs(v.currentTime - 150) < 0.01; }",
+                  timeout=15, message='Cancel must pause at exactly the next episode start')
+        self.assertEqual(self.saved_position(150000)['unit_id'], str(self.unit.pk))
+        page.wait_for_timeout(600)
+        self.assertTrue(page.evaluate("() => document.querySelector('video').paused"), 'stopped at the marker, no new play')
+        self.assertEqual(errors, [])
+
+    def test_low_data_stops_at_the_marker_and_offers_the_next_episode(self):
+        from accounts.models import Preferences
+        Preferences.objects.update_or_create(user=self.user, defaults={'low_data_mode': True})
+        page, errors = self.open_film()
+        self.assertIs(page.evaluate("() => JSON.parse(document.getElementById('story-bootstrap').textContent).low_data"), True)
+        self.play_from(page, 144)
+        self.wait(page, "() => { const v = document.querySelector('video'); return v.paused && Math.abs(v.currentTime - 150) < 0.01; }",
+                  timeout=15, message='low data must stop at the marker')
+        self.assertIsNone(page.query_selector('.episode-countdown'), 'no countdown under low data')
+        self.assertEqual(' '.join(page.locator('.episode-offer').text_content().split()), 'Episode 2 · it was still winter · Play')
+        self.assertEqual(self.saved_position(150000)['position_ms'], 150000)
+        page.wait_for_timeout(800)
+        self.assertTrue(page.evaluate("() => document.querySelector('video').paused"), 'never autoplays under low data')
+        page.locator('.episode-offer button').focus()
+        page.keyboard.press('Enter')
+        self.wait(page, "() => { const v = document.querySelector('video'); return !v.paused && v.currentTime > 150.3; }",
+                  message='Play continues into the next episode')
+        self.assertIsNone(page.query_selector('.episode-offer'))
+        self.assertEqual(errors, [])
+
+
+    def test_recap_after_a_gap_is_skippable_and_never_writes_progress(self):
+        saved = Progress.objects.create(user=self.user, edition=self.edition, revision=self.revision, format='video',
+                                        location={'unit_id': str(self.unit.pk), 'position_ms': 200000}, last_operation_id=uuid.uuid4())
+        Progress.objects.filter(pk=saved.pk).update(updated_at=timezone.now() - timedelta(hours=13))
+        page, errors = self.open_film()
+        self.wait(page, "() => { const r = document.querySelector('.episode-recap'); return r && r.textContent; }", message='the recap must offer itself')
+        self.assertIn('Previously', page.locator('.episode-recap').inner_text())
+        self.wait(page, "() => Math.abs(document.querySelector('video').currentTime - 130) < 0.5", message='the recap starts at its span')
+        self.play_from(page, 131)
+        self.wait(page, "() => document.querySelector('video').currentTime > 132", message='the recap plays')
+        page.evaluate("() => document.querySelector('video').pause()")
+        page.wait_for_timeout(800)
+        row = Progress.objects.get(pk=saved.pk)
+        self.assertEqual((row.location['position_ms'], row.version), (200000, 1), 'progress is never written from inside the recap')
+        page.get_by_role('button', name='Skip recap').focus()
+        page.keyboard.press('Enter')
+        self.wait(page, "() => Math.abs(document.querySelector('video').currentTime - 200) < 0.5 && !document.querySelector('.episode-recap')",
+                  message='Skip recap returns to the saved place')
+        self.assertEqual(page.locator('.episode-rail button').nth(1).get_attribute('aria-current'), 'true')
+        self.assertEqual(errors, [])
+
+
 class BrowserGateTests(SimpleTestCase):
     """CI sets MAISON_REQUIRE_BROWSER=1: a missing playwright or client bundle must fail, never skip."""
 

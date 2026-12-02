@@ -94,3 +94,34 @@ export function watched(eps: Episode[], position_ms: number): Set<number> {
   const current = eps.length ? episodeAt(eps, position_ms).n : 0;
   return new Set(eps.filter((ep) => ep.n < current).map((ep) => ep.n));
 }
+
+/** "m:ss" of an episode's length (2:30 to 6:00). */
+export function lengthLabel(ms: number): string {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+}
+
+/**
+ * "Episode n · <title>": the name shown at a marker and in the low-data offer. The title is the contract's phrase, whole
+ * (at most 60 code points by E-TITLE): it is never truncated. `word` is the UI string for "Episode".
+ */
+export function episodeName(ep: Episode, word = "Episode", locale = "en"): string {
+  return `${word} ${ep.n.toLocaleString(locale, { useGrouping: false })} · ${ep.title}`;
+}
+
+/** The rail button's accessible name: "Episode n · <title> · m:ss", the number in the UI locale, the title whole. */
+export function railLabel(ep: Episode, locale: string, word = "Episode"): string {
+  return `${episodeName(ep, word, locale)} · ${lengthLabel(ep.end_ms - ep.start_ms)}`;
+}
+
+/**
+ * One player tick of the countdown with its entry rule (Review Focus 1): it appears only when continuous playback
+ * enters `[marker - 5 s, marker)` from before it, and stays while playback continues. `showing` is the episode n the
+ * countdown currently announces, or null. A scrub into the window, then playing on, never shows it for that marker.
+ */
+export function countdownStep(eps: Episode[], prev_ms: number, now_ms: number, seeking: boolean, lowData: boolean, showing: number | null): { show: boolean; seconds: number; next: Episode | null } {
+  const c = countdown(eps, prev_ms, now_ms, seeking, lowData);
+  if (!c.show || !c.next) return c;
+  if (showing === c.next.n || prev_ms < c.next.start_ms - COUNTDOWN_MS) return c;
+  return { show: false, seconds: 0, next: null };
+}

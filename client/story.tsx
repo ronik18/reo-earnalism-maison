@@ -42,6 +42,8 @@ interface StoryBoot {
   title_url: string;
   pass_url: string;
   preferences_version: number | null;
+  /** Free access off and the Pass page can sell to this member (episodic films §7.3: the end card's narration offer). */
+  checkout_on?: boolean;
 }
 type Connection = EventTarget & { saveData?: boolean };
 const connection = () => (navigator as Navigator & { connection?: Connection }).connection;
@@ -129,7 +131,11 @@ function Story({ boot, initial, host, anchor: firstAnchor }: { boot: StoryBoot; 
   }
 
   /** Save, pause and map the current place into `target`, then show it (§4.3). Never blocks on the preference. */
-  async function handover(target: Mode, trigger: "manual" | "screen_off") {
+  /**
+   * `fixed` opens the target at a given place instead of mapping the current one: the film's end card hands over to
+   * Audio only at the start of the part (design §7.3). It is not a press on the switch, so it is never remembered.
+   */
+  async function handover(target: Mode, trigger: "manual" | "screen_off", fixed?: StoryStart) {
     if (busyRef.current || target === modeRef.current) return;
     busyRef.current = true;
     setBusy(true);
@@ -142,7 +148,11 @@ function Story({ boot, initial, host, anchor: firstAnchor }: { boot: StoryBoot; 
       let next: StoryStart | undefined;
       let message = "";
       let exact = false;
-      if (place && from) {
+      if (fixed) {
+        next = fixed;
+        exact = true;
+        message = `${t(target === "film" ? "now_playing_film" : "now_playing_audio")} ${clockLabel(fixed.position_ms)}.`;
+      } else if (place && from) {
         const result = await api<ListenSwitchResult>("/content/switch-position", {
           method: "POST",
           key: crypto.randomUUID(),
@@ -176,7 +186,7 @@ function Story({ boot, initial, host, anchor: firstAnchor }: { boot: StoryBoot; 
       setMode(target);
       if (trigger === "screen_off") screenOff.current = true;
       else if (message) say(message);
-      if (trigger === "manual" && shouldRemember("manual", both))
+      if (!fixed && trigger === "manual" && shouldRemember("manual", both))
         void savePlayMode(
           {
             patch: async (body, at) => {
@@ -294,7 +304,14 @@ function Story({ boot, initial, host, anchor: firstAnchor }: { boot: StoryBoot; 
       {mode === "audio" && boot.audio ? (
         <AudioPlayer key={`audio-${start.key}`} boot={boot.audio} start={start.at} primedAudio={primed} onPlace={register} embedded barTitle={view.barTitle} partLine={view.partLine} close={view.close} onMini={setPlayerMini} />
       ) : mode === "film" && boot.film ? (
-        <FilmPlayer key={`film-${start.key}`} boot={boot.film} start={start.at} onPlace={register} embedded />
+        <FilmPlayer key={`film-${start.key}`} boot={boot.film} start={start.at} onPlace={register} embedded lowData={boot.low_data}
+          episodeEnd={{
+            checkoutOn: !!boot.checkout_on,
+            audioReady: modes.audio.ready,
+            entitledAudio: modes.audio.ready && modes.audio.entitled,
+            passUrl: boot.pass_url,
+            hearAudio: (unitId) => void handover("audio", "manual", { unit_id: unitId, position_ms: 0, autoplay: true }),
+          }} />
       ) : null}
     </section>
   );

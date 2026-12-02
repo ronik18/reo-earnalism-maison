@@ -10,6 +10,9 @@ import {
   recapPlan,
   endCardActions,
   watched,
+  railLabel,
+  episodeName,
+  countdownStep,
   type Episode,
 } from "./episodes.ts";
 
@@ -143,4 +146,37 @@ test("watched: episodes before the current place", () => {
   assert.deepEqual([...watched(eps, 0)], []);
   assert.deepEqual([...watched(eps, e2.start_ms)], [1]);
   assert.deepEqual([...watched(eps, e3.start_ms + 1)], [1, 2]);
+});
+
+test("rail_label_has_number_title_length", () => {
+  assert.equal(railLabel(e1, "en"), "Episode 1 · as they were coming from school · 4:22");
+  assert.equal(railLabel(e2, "en"), "Episode 2 · it was still winter · 4:37");
+  assert.equal(railLabel({ ...e3, start_ms: 0, end_ms: 150_000 }, "en"), "Episode 3 · Years went over · 2:30");
+  assert.equal(railLabel({ ...e3, start_ms: 0, end_ms: 360_000 }, "en", "Episode"), "Episode 3 · Years went over · 6:00");
+  assert.equal(episodeName(e2), "Episode 2 · it was still winter");
+});
+
+test("rail_label_keeps_full_bengali_title", () => {
+  const cases = JSON.parse(readFileSync("contracts/film-episodes.cases.json", "utf8")) as { case: string; doc: { episodes: Episode[] } }[];
+  const doc = cases.find((c) => c.case === "title_60_bengali_code_points_valid")!.doc;
+  const long = doc.episodes.find((e) => [...e.title].length === 60)!;
+  const label = railLabel(long, "en");
+  assert.ok(label.includes(` · ${long.title} · `), "the whole name, never truncated");
+  assert.equal(label, `Episode ${long.n} · ${long.title} · ${railLabel(long, "en").split(" · ").pop()}`);
+  assert.equal([...episodeName(long)].length, [...`Episode ${long.n} · `].length + 60);
+});
+
+test("countdown_step_shows_only_when_playback_enters_the_window", () => {
+  const m = e2.start_ms;
+  // Continuous playback from before the window into it: shown, then kept while it plays on.
+  assert.equal(countdownStep(eps, m - 5200, m - 4900, false, false, null).show, true);
+  assert.equal(countdownStep(eps, m - 4900, m - 4600, false, false, 2).seconds, 5);
+  assert.equal(countdownStep(eps, m - 1100, m - 800, false, false, 2).seconds, 1);
+  // A scrub back into the last 5 s, then playing on: never shown for that marker.
+  assert.equal(countdownStep(eps, m - 60_000, m - 3000, false, false, null).show, false);
+  assert.equal(countdownStep(eps, m - 3000, m - 2700, false, false, null).show, false);
+  // A seek while it shows clears it.
+  assert.equal(countdownStep(eps, m - 3000, m - 2700, true, false, 2).show, false);
+  // Low data: none.
+  assert.equal(countdownStep(eps, m - 5200, m - 4900, false, true, null).show, false);
 });
