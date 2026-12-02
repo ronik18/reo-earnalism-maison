@@ -1,3 +1,4 @@
+function cset(c){var n=c.slice(-6,-4),b='../shared/covers-opt/c'+n+'-';return b+'160.webp 160w, '+b+'240.webp 240w, '+b+'320.webp 320w'}
 /* Concept D prototype behaviour. No network calls; state is local only. */
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)};
@@ -64,8 +65,8 @@
         return true;
       });
       var en=list.filter(function(b){return b.lang==='en'}),bn=list.filter(function(b){return b.lang==='bn'});
-      enShelf.innerHTML=en.map(function(b){return '<li><a href="book.html?id='+b.id+'"><img class="cover" src="../shared/'+b.cover+'" alt="Cover of '+esc(b.title)+'" width="208" height="312"><h3>'+esc(b.title)+'</h3><p class="by">'+esc(b.author)+'</p></a></li>'}).join('');
-      bnIndex.innerHTML=bn.map(function(b){return '<li><a href="book.html?id='+b.id+'" lang="bn"><img src="../shared/'+b.cover+'" alt="Cover of '+esc(b.title)+'" width="56" height="84"><span><strong>'+esc(b.title)+'</strong><span>'+esc(b.author)+(b.format.indexOf('Listen')>-1?' · Read and listen':'')+'</span></span></a></li>'}).join('');
+      enShelf.innerHTML=en.map(function(b){return '<li><a href="book.html?id='+b.id+'"><img class="cover" src="../shared/'+b.cover+'" srcset="'+cset(b.cover)+'" sizes="208px" loading="lazy" decoding="async" alt=""Cover of '+esc(b.title)+'" width="208" height="312"><h3>'+esc(b.title)+'</h3><p class="by">'+esc(b.author)+'</p></a></li>'}).join('');
+      bnIndex.innerHTML=bn.map(function(b){return '<li><a href="book.html?id='+b.id+'" lang="bn"><img src="../shared/'+b.cover+'" srcset="'+cset(b.cover)+'" sizes="56px" loading="lazy" decoding="async" alt="Cover of '+esc(b.title)+'" width="56" height="84"><span><strong>'+esc(b.title)+'</strong><span>'+esc(b.author)+(b.format.indexOf('Listen')>-1?' · Read and listen':'')+'</span></span></a></li>'}).join('');
       enGroup.hidden=!en.length;bnGroup.hidden=!bn.length;
       $('#en-n').textContent=en.length;$('#bn-n').textContent=bn.length;
       empty.hidden=list.length>0;
@@ -85,7 +86,7 @@
       document.title='Earnalism · Concept D · '+b.title;
       var h=$('#book-title');h.textContent=b.title;h.setAttribute('lang',b.lang);
       var by=$('#book-by');by.textContent=b.author;by.setAttribute('lang',b.lang);
-      var c=$('#book-cover');c.src='../shared/'+b.cover;c.alt='Cover of '+b.title;
+      var c=$('#book-cover');c.src='../shared/'+b.cover;c.srcset=cset(b.cover);c.alt='Cover of '+b.title;
       ['#book-summary','#book-sample'].forEach(function(s){var e=$(s);if(e)e.remove()});
       $('#book-facts').remove();
       var n=document.createElement('p');n.className='aside-note';

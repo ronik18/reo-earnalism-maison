@@ -1,6 +1,6 @@
 {
  "concept": "concept-b",
- "date": "2026-12-02T20:28:42.539Z",
+ "date": "2026-12-02T20:29:06.104Z",
  "pages": {
   "book.html": {
    "320": {
@@ -350,7 +350,7 @@
    "mobile_perf": 0.84,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 4207,
+   "LCPms": 4206,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
@@ -365,28 +365,28 @@
    "note": "lab, local server, simulated mobile throttling"
   },
   "library.html": {
-   "mobile_perf": 0.85,
+   "mobile_perf": 0.76,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 4134,
+   "LCPms": 6304,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
   "pass.html": {
-   "mobile_perf": 0.94,
+   "mobile_perf": 0.99,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 3032,
+   "LCPms": 1952,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
   "reader-bn.html": {
-   "mobile_perf": 0.85,
+   "mobile_perf": 0.86,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 3901,
+   "LCPms": 3753,
    "CLS": 0.063,
    "TBTms": 8,
    "note": "lab, local server, simulated mobile throttling"

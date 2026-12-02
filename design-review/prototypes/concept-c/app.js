@@ -1,3 +1,4 @@
+function cset(c){var n=c.slice(-6,-4),b='../shared/covers-opt/c'+n+'-';return b+'160.webp 160w, '+b+'240.webp 240w, '+b+'320.webp 320w'}
 /* Concept C prototype behaviour. No network calls; state is local only. */
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)};
@@ -49,7 +50,7 @@
     if(id!==null&&bk.dataset.id!==id){
       var b=window.EA_BOOKS[+id];
       if(b){
-        $('#bk-img').src='../shared/'+b.cover;$('#bk-img').alt='Cover of '+b.title;
+        $('#bk-img').src='../shared/'+b.cover;$('#bk-img').srcset=cset(b.cover);$('#bk-img').alt='Cover of '+b.title;
         var h=$('#bk-title');h.textContent=b.title;h.setAttribute('lang',b.lang);
         var by=$('#bk-by');by.textContent=b.author;by.setAttribute('lang',b.lang);
         $('#bk-blurb').textContent='Catalogue data only in this prototype. The edition’s description is not reproduced here.';

@@ -1,3 +1,4 @@
+function cset(c){var n=c.slice(-6,-4),b='../shared/covers-opt/c'+n+'-';return b+'160.webp 160w, '+b+'240.webp 240w, '+b+'320.webp 320w'}
 /* Concept A prototype behaviour. No network calls; data comes from data.js (real catalogue titles). */
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -15,7 +16,7 @@
 
   // home: a spine pulls its cover forward in the viewer
   var pull=$('#pullImg');
-  if(pull){$$('.spines a').forEach(function(a){var go=function(){var b=byId(a.dataset.i);pull.src='../shared/'+b.cover;$('#pullT').textContent=b.title;$('#pullT').lang=b.lang;$('#pullA').textContent=b.author;$('#pullLink').href='book.html?id='+b.id;$('#pullL').href='book.html?id='+b.id};a.addEventListener('mouseenter',go);a.addEventListener('focus',go)})}
+  if(pull){$$('.spines a').forEach(function(a){var go=function(){var b=byId(a.dataset.i);pull.src='../shared/'+b.cover;pull.srcset=cset(b.cover);$('#pullT').textContent=b.title;$('#pullT').lang=b.lang;$('#pullA').textContent=b.author;$('#pullLink').href='book.html?id='+b.id;$('#pullL').href='book.html?id='+b.id};a.addEventListener('mouseenter',go);a.addEventListener('focus',go)})}
 
   // library: catalogue drawer filters the shelf
   var shelves=$('#shelves');
@@ -32,7 +33,7 @@
       [['bn','Bengali'],['en','English']].forEach(function(g){
         var list=m.filter(function(b){return b.lang===g[0]}); if(!list.length)return;
         out+='<section aria-labelledby="sh-'+g[0]+'"><div class="shelf-h"><h2 id="sh-'+g[0]+'">'+g[1]+'</h2><span>'+list.length+(list.length===1?' edition':' editions')+'</span></div><ul class="books">'+
-          list.map(function(b,n){return '<li><a href="book.html?id='+b.id+'"><img src="../shared/'+b.cover+'" srcset="covers160/c'+('0'+b.id).slice(-2)+'.jpg 160w, ../shared/'+b.cover+' 320w" sizes="(max-width:560px) 45vw, 224px" alt="" width="320" height="480"'+(n<4?'':' loading="lazy"')+'><span class="pl" aria-hidden="true"></span><span class="t" lang="'+b.lang+'">'+esc(b.title)+'</span><span class="a" lang="'+b.lang+'">'+esc(b.author)+'</span>'+(b.format.indexOf('Listen')>-1?'<span class="f">Read and listen</span>':'')+'</a></li>'}).join('')+'</ul></section>'});
+          list.map(function(b,n){return '<li><a href="book.html?id='+b.id+'"><img src="../shared/'+b.cover+'" srcset="'+cset(b.cover)+'" sizes="(max-width:560px) 45vw, 224px" alt="" width="320" height="480"'+(n<4?'':' loading="lazy"')+'><span class="pl" aria-hidden="true"></span><span class="t" lang="'+b.lang+'">'+esc(b.title)+'</span><span class="a" lang="'+b.lang+'">'+esc(b.author)+'</span>'+(b.format.indexOf('Listen')>-1?'<span class="f">Read and listen</span>':'')+'</a></li>'}).join('')+'</ul></section>'});
       shelves.innerHTML=out; $('#empty').hidden=m.length>0;
       $('#count').textContent=m.length+(m.length===1?' edition':' editions');
     };
@@ -46,7 +47,7 @@
   if(bt){
     var id=+(new URLSearchParams(location.search).get('id')||0); var b=byId(id)||byId(0);
     document.title=b.title+' · Earnalism (Concept A)';
-    var cover=$('#bCover'); cover.src='../shared/'+b.cover; cover.alt='Cover of '+b.title;
+    var cover=$('#bCover'); cover.src='../shared/'+b.cover;cover.srcset=cset(b.cover); cover.alt='Cover of '+b.title;
     bt.textContent=b.title; bt.lang=b.lang; $('#bBy').textContent=b.author; $('#bBy').lang=b.lang;
     var d=$('#bDesc'); if(DESC[b.id]){d.textContent=DESC[b.id];d.lang=b.lang} else d.hidden=true;
     var mt=META[b.id]; $('#bLen').textContent=mt?mt[0]:'Not shown in this prototype'; $('#bLang').textContent=b.lang==='bn'?'বাংলা':'English'; if(b.lang==='bn')$('#bLang').lang='bn';
@@ -54,6 +55,6 @@
     if(READER[b.id]){r.href=READER[b.id]} else {r.replaceWith(Object.assign(document.createElement('p'),{className:'fine',textContent:'The free preview of this edition is not part of this prototype.'}));$('#bNote').hidden=true}
     var fp=$('#first'); if(b.id===1){var t=$('.fp-text',fp);t.lang='bn';t.innerHTML='<p class="bn-lead">'+esc(window.DESC[1])+'</p><a class="link" href="reader-bn.html" lang="en">Continue reading</a>'} else if(b.id!==0)fp.hidden=true;
     var others=B.filter(function(x){return x.id!==b.id}).slice(0,6);
-    $('#mini').innerHTML=others.map(function(x){return '<li><a href="book.html?id='+x.id+'"><img src="../shared/'+x.cover+'" alt="" width="320" height="480" loading="lazy"><span class="pl" aria-hidden="true"></span><span class="t" lang="'+x.lang+'">'+esc(x.title)+'</span></a></li>'}).join('');
+    $('#mini').innerHTML=others.map(function(x){return '<li><a href="book.html?id='+x.id+'"><img src="../shared/'+x.cover+'" srcset="'+cset(x.cover)+'" sizes="120px" decoding="async" alt="" width="320" height="480" loading="lazy"><span class="pl" aria-hidden="true"></span><span class="t" lang="'+x.lang+'">'+esc(x.title)+'</span></a></li>'}).join('');
   }
 })();

@@ -1,6 +1,6 @@
 {
  "concept": "concept-d",
- "date": "2026-12-02T20:25:21.551Z",
+ "date": "2026-12-02T20:31:03.726Z",
  "pages": {
   "book.html": {
    "320": {
@@ -521,7 +521,7 @@
    "mobile_perf": 0.87,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 3906,
+   "LCPms": 3923,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
@@ -530,7 +530,7 @@
    "mobile_perf": 0.76,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 6152,
+   "LCPms": 6154,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
@@ -539,16 +539,16 @@
    "mobile_perf": 0.77,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 5252,
+   "LCPms": 5255,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
   "library.html": {
-   "mobile_perf": 0.76,
+   "mobile_perf": 0.77,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 6154,
+   "LCPms": 5781,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
@@ -557,17 +557,17 @@
    "mobile_perf": 0.95,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 3005,
+   "LCPms": 3013,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
   "reader-bn.html": {
-   "mobile_perf": 0.87,
+   "mobile_perf": 0.88,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 3306,
-   "CLS": 0.07,
+   "LCPms": 3304,
+   "CLS": 0.024,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
@@ -575,7 +575,7 @@
    "mobile_perf": 0.97,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 2252,
+   "LCPms": 2254,
    "CLS": 0.022,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
@@ -590,10 +590,10 @@
    "note": "lab, local server, simulated mobile throttling"
   },
   "signin.html": {
-   "mobile_perf": 0.95,
+   "mobile_perf": 0.97,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 3003,
+   "LCPms": 2553,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
