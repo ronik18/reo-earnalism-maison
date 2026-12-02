@@ -10148,15 +10148,21 @@ def cmd_film_estimate(args):
     except ValueError as e:
         raise Stop(f"film-estimate: {e}", "Fix rates.json (the Modal caps)") from None
     if args.record:
-        rec.event("film_estimate", "owner_decided", {
-            "film": args.film, "usd": est["usd"], "cu": est["cu"], "figure_usd": est["figure_usd"],
-            "figure_cu": est["figure_cu"], "reserve": est["reserve"], "takes": est["takes"],
-            "candidates": est["candidates"], "wan_res": est["wan_res"], "estimate_sha256": filmestimate.sha256(est), "by": args.by.strip(),
-            "quote": args.quote.strip()})
+        record_film_estimate_decision(rec, args.film, est, args.by, args.quote)
         print(f"Recorded the owner's decision on the figure US${est['figure_usd']:.2f} / {est['figure_cu']:.1f} CU "
               f"(first pass US${est['usd']:.2f} / {est['cu']:.1f} CU + reserve) for "
               f"{_film_target(args.film)} (by {args.by.strip()}).")
     return 0
+
+
+def record_film_estimate_decision(rec, film_no: int, est: dict, by: str, quote: str) -> None:
+    """The one writer of film_estimate/owner_decided: the owner's decision on this exact figure. Called only by an
+    owner-run command with the owner's own --by and --quote (film-estimate --record, make-quote --record)."""
+    rec.event("film_estimate", "owner_decided", {
+        "film": film_no, "usd": est["usd"], "cu": est["cu"], "figure_usd": est["figure_usd"],
+        "figure_cu": est["figure_cu"], "reserve": est["reserve"], "takes": est["takes"],
+        "candidates": est["candidates"], "wan_res": est["wan_res"], "estimate_sha256": filmestimate.sha256(est),
+        "by": by.strip(), "quote": quote.strip()})
 
 
 def _film_estimate_decision(rec, film_no: int, est: dict):
@@ -10870,13 +10876,18 @@ def cmd_retouch_undo(args):
           f"supplied by {_rel(rec, now['path'])}.")
 
 
+def cmd_make_quote(args):
+    from . import makequote   # makequote imports this module
+    return makequote.cmd_make_quote(args)
+
+
 COMMANDS = {"init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
             "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven,
             "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
             "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing, "episodes": cmd_episodes, "shot-score": cmd_shot_score,
-            "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate,
+            "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate, "make-quote": cmd_make_quote,
             "exchange-stage": cmd_exchange_stage, "exchange-collect": cmd_exchange_collect,
             "modal-reconcile": cmd_modal_reconcile,
             "retouch": cmd_retouch, "retouch-undo": cmd_retouch_undo,
@@ -11245,6 +11256,18 @@ def _parser():
     s.add_argument("--record", action="store_true", help="the owner's decision on this figure (needs --by, --quote)")
     s.add_argument("--by")
     s.add_argument("--quote")
+    s = add("make-quote", help="the whole-run quote (ElevenLabs credits, Colab CU, Modal US$); read-only unless the "
+                               "owner's --record")
+    s.add_argument("--rates", help="the measured rates.json (default: the one orchestrate.json names)")
+    s.add_argument("--langs", help="comma-separated languages (default: the source language)")
+    s.add_argument("--monthly-credits", type=int, help="the ElevenLabs plan's monthly credits (default eleven.MONTHLY_CREDITS)")
+    s.add_argument("--eleven-ledger", help="the ElevenLabs credit ledger (default elevenlabs-ledger.json beside the allowance ledger)")
+    s.add_argument("--record", action="store_true", help="the owner's decision on this quote (needs --sha, --by, --quote)")
+    s.add_argument("--sha", help="with --record: the quote's sha256 the owner read")
+    s.add_argument("--by")
+    s.add_argument("--quote")
+    s.add_argument("--accept-incomplete", action="store_true",
+                   help="with --record: the owner accepts a quote that leaves something unpriced (named in the refusal)")
     s = add("cue", help="per-scene music cue and film mix from ACE-Step stems (peak silence, smooth ducking)")
     s.add_argument("--film", type=int, default=1)
     s.add_argument("--scene")

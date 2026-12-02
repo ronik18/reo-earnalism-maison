@@ -239,3 +239,121 @@ def text_lines(q: dict) -> list:
                    + ". The owner may accept an incomplete quote with --accept-incomplete")
     out.append(f"Quote sha256 {q['sha256']}")
     return out
+
+
+# ------------------------------------------------------------------------------------------------ the owner's decision
+EVENT = ("make", "quote_decided")
+
+
+def decided(rec) -> dict | None:
+    """The detail of the latest make/quote_decided event, else None."""
+    found = [e["detail"] for e in rec.data["events"] if (e["stage"], e["result"]) == EVENT]
+    return found[-1] if found else None
+
+
+def _priced_langs(q: dict) -> list:
+    return [r["lang"] for r in q["langs"] if r["credits"] is not None]
+
+
+def drift(decided: dict, q: dict) -> list:
+    """One reason per item where `q` no longer fits what the owner decided: the credits or any film's figure_usd or
+    figure_cu above the decided ones, or the source sha or the priced languages changed. Empty when within (a cheaper
+    quote stays decided). A decision that recorded no figures fails closed: it names that and nothing is within it."""
+    d = decided or {}
+    out = []
+    if d.get("source_sha256") != q.get("source_sha256"):
+        out.append("the source changed (the sha256 of the export differs from the decided one)")
+    langs = [r["lang"] for r in q.get("langs") or [] if r.get("credits") is not None]
+    if sorted(d.get("langs") or []) != sorted(langs):
+        out.append(f"the priced languages changed (decided {','.join(d.get('langs') or []) or 'none'}, "
+                   f"now {','.join(langs) or 'none'})")
+    credits = (q.get("eleven") or {}).get("credits")
+    if not isinstance(d.get("credits"), (int, float)):
+        out.append("the decision records no credits")
+    elif isinstance(credits, (int, float)) and credits > d["credits"]:
+        out.append(f"ElevenLabs credits {credits} exceed the decided {d['credits']}")
+    old = {f.get("film"): f for f in d.get("films") or [] if isinstance(f, dict)}
+    for f in q.get("films") or []:
+        was = old.get(f.get("film"))
+        if was is None:
+            out.append(f"film {f.get('film')} was not in the decided quote")
+            continue
+        for key, unit in (("figure_usd", "US$"), ("figure_cu", " CU")):
+            if not isinstance(was.get(key), (int, float)):
+                out.append(f"film {f['film']}: the decision records no {key}")
+            elif f[key] > was[key] + 1e-9:
+                out.append(f"film {f['film']} {key} {f[key]:g} exceeds the decided {was[key]:g}")
+    return out
+
+
+def _film_hold_decisions(rec, q, rates, cfg, by, quote) -> list:
+    """The owner's film-estimate decisions this quote carries: for each film priced on measured timing whose current
+    estimate (cli._film_estimate, as orchestrate's hold computes it) has exactly the sha256 and the figure the quote
+    embeds, the one writer cli.record_film_estimate_decision. Anything else (provisional timing, a drifted sha or
+    figure) writes nothing and the film-estimate hold stays the owner's. Returns the film numbers decided."""
+    done = []
+    for f in q["films"]:
+        if f["basis"] != "measured":
+            continue
+        est = cli._film_estimate(rec, f["film"], rates, cfg=cfg)
+        if est is None or filmestimate.sha256(est) != f["estimate_sha256"] \
+                or (est["figure_usd"], est["figure_cu"]) != (f["figure_usd"], f["figure_cu"]):
+            continue
+        cli.record_film_estimate_decision(rec, f["film"], est, by, quote)
+        done.append(f["film"])
+    return done
+
+
+def cmd_make_quote(args) -> int:
+    """eav make-quote --root R [--rates P] [--langs a,b] [--monthly-credits N]: print the whole-run quote (read-only).
+    The owner's --record --sha <sha> --by <owner> --quote "<words>" [--accept-incomplete] records the decision
+    (make/quote_decided) on exactly that quote and, for each film priced on measured timing, the film-estimate decision
+    (film_estimate/owner_decided, through the one writer) on its identical figure. Owner-only: make never runs it."""
+    stop = cli.Stop
+    rec = cli._record(args.root)
+    root = rec.root
+    if args.record:
+        if not ((args.by or "").strip() and (args.quote or "").strip() and (args.sha or "").strip()):
+            raise stop("--record is the owner's decision on the quote: it needs --sha <the quote's sha256>, "
+                       "--by <owner> and --quote \"<words>\"",
+                       "Add --sha, --by and --quote (the owner's own words); make never records it")
+    elif args.by or args.quote or args.sha or args.accept_incomplete:
+        raise stop("--sha, --by, --quote and --accept-incomplete go with --record", "Add --record, or drop them")
+    cfg = cli._title_config(root)
+    rates_path = args.rates or cfg.get("rates")
+    if not rates_path:
+        raise stop("make-quote needs the measured rates.json", "Pass --rates, or name it in orchestrate.json")
+    rates = cli._json(rates_path)
+    plan_lang = cli._plan(rec)["language"]
+    langs = [x.strip() for x in (args.langs or plan_lang).split(",") if x.strip()]
+    eled = args.eleven_ledger or cli._estimate_ledger(rec).path.parent / "elevenlabs-ledger.json"
+    q = quote(root, langs, rates_path, eleven_ledger=eled, monthly_credits=args.monthly_credits, config=cfg)
+    for line in text_lines(q):
+        print(line)
+    if not args.record:
+        return 0
+    if args.sha.strip() != q["sha256"]:
+        raise stop(f"--sha {args.sha.strip()[:12]} is not this quote (sha256 {q['sha256'][:12]}): nothing recorded",
+                   f"Read the quote above and record its sha: {cli.PROG} make-quote --root {root} --record --sha "
+                   f"{q['sha256']} --by <owner> --quote \"<the owner's words>\"")
+    if not q["complete"] and not args.accept_incomplete:
+        raise stop("the quote is incomplete, not priced: " + "; ".join(q["missing"]) + ": nothing recorded",
+                   "The owner either completes what is named, or accepts the quote as it stands with "
+                   "--accept-incomplete (only the priced languages are then bound)")
+    accepted = bool(not q["complete"] and args.accept_incomplete)
+    by, words = args.by.strip(), args.quote.strip()
+    write(root, q)
+    rec.event(*EVENT, {
+        "sha256": q["sha256"], "source_sha256": q["source_sha256"], "credits": q["eleven"]["credits"],
+        "figure_usd": round(sum(f["figure_usd"] for f in q["films"]), 4),
+        "figure_cu": round(sum(f["figure_cu"] for f in q["films"]), 3), "modal_usd": q["modal"]["usd"],
+        "colab_cu": q["colab"]["cu"], "langs": _priced_langs(q),
+        "films": [{k: f[k] for k in ("film", "basis", "estimate_sha256", "figure_usd", "figure_cu")} for f in q["films"]],
+        "by": by, "quote": words, "accepted_incomplete": accepted, "accepted_missing": list(q["missing"]) if accepted else []})
+    films = _film_hold_decisions(rec, q, rates, cfg, by, words)
+    print(f"Recorded the owner's decision on the whole-run quote {q['sha256'][:12]} (by {by})"
+          + (f"; accepted incomplete, not priced: {'; '.join(q['missing'])}" if accepted else "")
+          + (f"; the film-estimate decision of film {', '.join(map(str, films))} on the identical figure"
+             if films else "; no film-estimate decision: the film figure is decided by film-estimate --record once "
+                                 "narration gives it measured timing") + ".")
+    return 0

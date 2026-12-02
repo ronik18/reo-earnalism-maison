@@ -7,15 +7,30 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import cli, episodes, makestate, orchestrate
+from . import cli, episodes, makequote, makestate, orchestrate
 from .orchestrate import COMPUTE, OPERATOR, OWNER, REVIEWER, ROOT
 from .record import Record, sha256_file
 
 RANK = ("error", "cap", OWNER, ROOT, REVIEWER, OPERATOR, COMPUTE, "")
 QUOTE_EVENT = ("make", "quote_decided")
+MAKE_ALLOWED = ("init", "plan")   # make-quote --record and every film-estimate decision are the owner's, never make's
+MAKE_REFUSED = orchestrate.REFUSED_FLAGS + ("--record", "--quote")
 ELEVEN_LEDGER = "production/audiovisual/elevenlabs-ledger.json"
 STEP_STAGE = {"plan_review": ("film", "G4"), "episodes_approve": ("watch", "G5"),
               "rights_clearance": ("publish", "G6"), "bundle": ("publish", "G6")}
+
+
+def check_argv(argv) -> None:
+    """ValueError unless argv is a command make itself runs (init, plan) without a refused flag or a unique prefix of
+    one (argparse takes a prefix as the flag)."""
+    argv = [str(a) for a in argv]
+    if not argv or argv[0] not in MAKE_ALLOWED:
+        raise ValueError(f"make never runs {argv[:1]}: it runs only {', '.join(MAKE_ALLOWED)} (and orchestrate)")
+    bad = [a for a in argv[1:] if a.split("=")[0] in MAKE_REFUSED or a.startswith(orchestrate.REFUSED_PREFIXES) or (
+        len(a.split("=")[0]) > 3 and a.startswith("--") and any(f.startswith(a.split("=")[0]) for f in MAKE_REFUSED
+                                                                  + orchestrate.REFUSED_PREFIXES))]
+    if bad:
+        raise ValueError(f"make never passes {', '.join(bad)} (an owner decision)")
 
 
 # ------------------------------------------------------------------------------------------------ the one next step
@@ -187,10 +202,15 @@ def derive(root, source_path, langs, config, now=None) -> dict:
     decided = ev["detail"].get("sha256") if ev else None
     if doc["quote"]:
         doc["quote"]["decided_sha256"] = decided
-    if not (ev and q and decided == q["sha256"]):
+    # The decision stands while the quote is the one decided, or a newer one is within it (a cheaper measured figure);
+    # a higher credit total or film figure, another source or other priced languages reopen it. The film-estimate hold
+    # reopens by itself (its decision binds the estimate sha256).
+    reasons = [] if (ev and q and decided == q["sha256"]) else (
+        makequote.drift(ev["detail"], q) if ev and q else [])
+    if not (ev and q and not reasons):
         sha_arg = q["sha256"] if q else "<sha of the printed quote>"
         if ev and q:
-            lead = "The quote changed since the owner decided it; "
+            lead = "The quote changed since the owner decided it (" + "; ".join(reasons) + "); "
         elif q is None:
             lead = f"The whole-run quote is not written yet (run {cmd} to price it); "
         else:
@@ -243,6 +263,10 @@ def derive(root, source_path, langs, config, now=None) -> dict:
                 "licences); nothing is staged or published by make")
     elif gate == "G6":
         text = f"{step.text}; nothing is staged or published by make"
+    elif step.state == "cap":   # the film-estimate hold stays the owner's; the quote never stands in for it
+        within = "above" if makequote.drift(ev["detail"], q) else "within"
+        text = (f"{step.text} (this figure is {within} the approved quote; only film-estimate --record, or "
+                f"make-quote --record on the identical figure, decides it)")
     else:
         text = step.text
     return finish(stage, "waiting" if on != "nobody" else "pending", on, gate, text)

@@ -9,9 +9,13 @@ from pathlib import Path
 
 import pytest
 
-from eav import cli, eleven, filmestimate, makequote, makestate
+from unittest import mock
 
-from tests.test_orchestrate import Title
+from eav import cli, eleven, filmestimate, make, makequote, makestate, orchestrate
+from eav.record import Record
+
+from tests.test_cli import run
+from tests.test_orchestrate import Title, _stills_ready
 
 NOW = datetime(2026, 12, 2, 10, 0, tzinfo=timezone.utc)
 REAL_RATES = Path(__file__).resolve().parents[4] / "production" / "audiovisual" / "rates.json"
@@ -235,3 +239,256 @@ def test_quote_reads_only(t, eled, tmp_path):
     q(t, eled, langs=("en", "bn"))
     assert snapshot(tmp_path) == before
     assert not (t.root / "make").exists()
+
+
+# ------------------------------------------------------------------------------------------------ the owner's decision
+def timed(t):
+    for sid in t.sids:
+        t.timing(sid)
+
+
+def mq(t, eled, *extra, langs="en"):
+    """eav make-quote as the owner runs it (config from orchestrate.json: rates, title, author, closing)."""
+    return run("make-quote", "--root", t.root, "--langs", langs, "--eleven-ledger", eled, *extra)
+
+
+def events(t, stage, result):
+    return [e for e in t.rec().data["events"] if (e["stage"], e["result"]) == (stage, result)]
+
+
+@pytest.fixture
+def owner(t, eled):
+    t.config(closing=FRAMES["closing"])
+    timed(t)
+    return t
+
+
+def record(t, eled, sha=None, *extra, langs="en", by="Owner"):
+    sha = sha or makequote.quote(t.root, [langs], t.rates, eleven_ledger=eled, config=cli._title_config(t.root),
+                                 now=None)["sha256"] if "," not in langs else sha
+    return mq(t, eled, "--record", "--sha", sha, "--by", by, "--quote", "Go ahead", *extra, langs=langs)
+
+
+def test_record_needs_by_quote_and_matching_sha(owner, eled):
+    t = owner
+    code, out = mq(t, eled)   # read-only: prints the quote and the sha
+    sha = next(l for l in out.splitlines() if l.startswith("Quote sha256 ")).split()[-1]
+    assert code == 0 and not events(t, "make", "quote_decided") and not (t.root / "make").exists()
+    for extra in (["--record", "--sha", sha, "--quote", "Go"], ["--record", "--sha", sha, "--by", "O"],
+                  ["--record", "--by", "O", "--quote", "Go"], ["--record", "--sha", sha, "--by", " ", "--quote", "Go"]):
+        assert mq(t, eled, *extra)[0] == 2
+    assert mq(t, eled, "--record", "--sha", "0" * 64, "--by", "O", "--quote", "Go")[0] == 2   # wrong sha
+    assert mq(t, eled, "--by", "O")[0] == 2 and mq(t, eled, "--sha", sha)[0] == 2   # --by/--sha go with --record
+    assert not events(t, "make", "quote_decided") and not events(t, "film_estimate", "owner_decided")
+    code, out = mq(t, eled, "--record", "--sha", sha, "--by", "Owner", "--quote", "Go ahead")
+    assert code == 0, out
+    [ev] = events(t, "make", "quote_decided")
+    d = ev["detail"]
+    on_disk = json.loads((t.root / "make" / "quote.json").read_text())
+    assert d["sha256"] == on_disk["sha256"] == sha and d["by"] == "Owner" and d["quote"] == "Go ahead"
+    assert d["accepted_incomplete"] is False and d["langs"] == ["en"] and d["credits"] == on_disk["eleven"]["credits"]
+    assert d["figure_usd"] == on_disk["films"][0]["figure_usd"] and d["figure_cu"] == on_disk["films"][0]["figure_cu"]
+
+
+def test_incomplete_quote_needs_explicit_owner_acceptance(owner, eled):
+    t = owner
+    cfg = cli._title_config(t.root)
+    q2 = makequote.quote(t.root, ["en", "bn"], t.rates, eleven_ledger=eled, config=cfg, now=None)
+    assert q2["complete"] is False
+    code, out = mq(t, eled, "--record", "--sha", q2["sha256"], "--by", "O", "--quote", "Go", langs="en,bn")
+    assert code == 2 and "STOP: the quote is incomplete, not priced" in out and "P4" in out and "bn text" in out \
+        and "--accept-incomplete" in out
+    assert not events(t, "make", "quote_decided") and not events(t, "film_estimate", "owner_decided")
+    code, out = mq(t, eled, "--record", "--sha", q2["sha256"], "--by", "O", "--quote", "Go", "--accept-incomplete",
+                   langs="en,bn")
+    assert code == 0, out
+    [ev] = events(t, "make", "quote_decided")
+    assert ev["detail"]["accepted_incomplete"] is True and ev["detail"]["langs"] == ["en"]   # only the source is bound
+    assert any("bn text" in m for m in ev["detail"]["accepted_missing"])
+    bn = next(r for r in json.loads((t.root / "make" / "quote.json").read_text())["langs"] if r["lang"] == "bn")
+    assert bn["label"] == "AI translation" and bn["credits"] is None
+    assert "accepted incomplete" in out
+
+
+def test_missing_closing_refusal_names_it(t, eled):
+    timed(t)
+    t.config()   # no closing anywhere
+    q1 = makequote.quote(t.root, ["en"], t.rates, eleven_ledger=eled, config=cli._title_config(t.root), now=None)
+    code, out = mq(t, eled, "--record", "--sha", q1["sha256"], "--by", "O", "--quote", "Go")
+    assert code == 2 and "STOP: the quote is incomplete, not priced: the spoken en closing" in out and not events(t, "make", "quote_decided")
+
+
+def cheaper(t, factor=0.5):
+    r = json.loads(t.rates.read_text())
+    for v in r.values():
+        if isinstance(v, dict) and "s_per_step" in v:
+            v["s_per_step"] *= factor
+    t.rates.write_text(json.dumps(r), encoding="utf-8")
+
+
+def source_path(t):
+    return t.d / f"{t.slug}.json"
+
+
+def derive(t, langs=("en",)):
+    return make.derive(t.root, source_path(t), list(langs), cli._title_config(t.root), NOW)
+
+
+def fresh_quote(t, eled, langs=("en",)):
+    q1 = makequote.quote(t.root, list(langs), t.rates, eleven_ledger=eled, config=cli._title_config(t.root), now=None)
+    makequote.write(t.root, q1)
+    return q1
+
+
+def test_drift_reopens_g2(t, eled):
+    t.config(closing=FRAMES["closing"])
+    q0 = makequote.quote(t.root, ["en"], t.rates, eleven_ledger=eled, config=cli._title_config(t.root), now=None)
+    assert q0["films"][0]["basis"] == "provisional" and q0["complete"] is False   # the fixture's scenes are tiny
+    code, out = mq(t, eled, "--record", "--sha", q0["sha256"], "--by", "O", "--quote", "Go", "--accept-incomplete")
+    assert code == 0, out
+    assert not events(t, "film_estimate", "owner_decided")   # a provisional figure never decides the film hold
+    st = derive(t)
+    assert st["gates"]["G2"]["status"] == "passed"
+    timed(t)   # narration measured: the real film figure
+    q1 = fresh_quote(t, eled)
+    assert q1["films"][0]["figure_cu"] > q0["films"][0]["figure_cu"]
+    dec = makequote.decided(t.rec())
+    reasons = makequote.drift(dec, q1)
+    assert reasons and any("figure_cu" in r for r in reasons)
+    st = derive(t)
+    assert st["gates"]["G2"]["status"] == "waiting" and st["stage"] == "quote" and st["waiting"]["on"] == "owner"
+    nxt = make.next_text(st)
+    assert reasons[0] in nxt and f"--sha {q1['sha256']}" in nxt and "--record" in nxt
+
+
+def test_credit_source_and_language_drift_each_reopen(owner, eled):
+    t = owner
+    assert mq(t, eled, "--record", "--sha", fresh_quote(t, eled)["sha256"], "--by", "O", "--quote", "Go")[0] == 0
+    dec = makequote.decided(t.rec())
+    base = json.loads((t.root / "make" / "quote.json").read_text())
+    assert makequote.drift(dec, base) == []
+    more = json.loads(json.dumps(base))
+    more["eleven"]["credits"] += 1
+    assert any("credits" in r for r in makequote.drift(dec, more))
+    other = json.loads(json.dumps(base))
+    other["source_sha256"] = "f" * 64
+    assert any("source" in r for r in makequote.drift(dec, other))
+    langs = json.loads(json.dumps(base))
+    langs["langs"].append({"lang": "bn", "role": "translation", "ai_translation": True, "label": "AI translation",
+                           "credits": 10})
+    assert any("languages" in r for r in makequote.drift(dec, langs))
+    usd = json.loads(json.dumps(base))
+    usd["films"][0]["figure_usd"] += 0.5
+    assert any("figure_usd" in r for r in makequote.drift(dec, usd))
+    assert makequote.drift({"sha256": "x"}, base)   # a decision with no figures is never "within"
+
+
+def test_cheaper_measured_estimate_keeps_g2(owner, eled):
+    t = owner
+    q0 = fresh_quote(t, eled)
+    assert mq(t, eled, "--record", "--sha", q0["sha256"], "--by", "O", "--quote", "Go")[0] == 0
+    cheaper(t)
+    q1 = fresh_quote(t, eled)
+    assert q1["sha256"] != q0["sha256"] and q1["films"][0]["figure_cu"] < q0["films"][0]["figure_cu"] \
+        and q1["films"][0]["figure_usd"] < q0["films"][0]["figure_usd"]
+    assert makequote.drift(makequote.decided(t.rec()), q1) == []
+    st = derive(t)
+    assert st["gates"]["G2"]["status"] == "passed" and st["quote"]["decided_sha256"] == q0["sha256"] != q1["sha256"]
+
+
+def test_make_never_runs_make_quote():
+    with pytest.raises(ValueError):
+        make.check_argv(["make-quote", "--root", "R", "--record"])
+    with pytest.raises(ValueError):
+        make.check_argv(["film-estimate", "--root", "R", "--record"])
+    for bad in (["init", "--rec"], ["plan", "--by=x"], ["plan", "--quote", "x"], ["plan", "--accept-incomplete"]):
+        with pytest.raises(ValueError):
+            make.check_argv(bad)
+    make.check_argv(["plan", "--root", "R"])
+    assert "make-quote" not in make.MAKE_ALLOWED and "--record" in make.MAKE_REFUSED
+
+
+def hold(t):
+    """orchestrate's film-estimate hold of film 1 (the film is episodic: held whatever the cap), else None."""
+    steps = orchestrate.scan(t.root, orchestrate.load_config(t.root), now=None)
+    return next((s for s in steps if s.state == "cap"), None)
+
+
+@pytest.fixture
+def held(t, eled):
+    t.config(closing=FRAMES["closing"])
+    _stills_ready(t)
+    (t.fdir / "episodes.plan.json").write_text("{}", encoding="utf-8")
+    return t
+
+
+def approved_voice(monkeypatch):
+    monkeypatch.setattr(cli, "_latest_job", lambda rec, kind, t, **k: {"job_id": f"narration-{t}"})
+    monkeypatch.setattr(cli, "_approved_voice", lambda rec, root, t: {"job_id": f"narration-{t}", "ok": True})
+
+
+def test_film_estimate_hold_still_owner_recorded(held, eled, monkeypatch):
+    t = held
+    q1 = fresh_quote(t, eled)
+    # a quote_decided event that did not come through make-quote --record decides nothing about the film
+    t.rec().event("make", "quote_decided", {**{k: q1[k] for k in ("sha256", "source_sha256")}, "credits": q1["eleven"]["credits"],
+                  "langs": ["en"], "films": [{k: f[k] for k in ("film", "estimate_sha256", "figure_usd", "figure_cu")}
+                                              for f in q1["films"]], "by": "x", "quote": "y"})
+    approved_voice(monkeypatch)
+    step = hold(t)
+    assert step is not None and step.waiting_on == "owner" and not events(t, "film_estimate", "owner_decided")
+    st = derive(t)
+    assert st["gates"]["G2"]["status"] == "passed" and st["waiting"]["on"] == "owner"
+    nxt = make.next_text(st)
+    assert "film-estimate --root" in nxt and "--record" in nxt and "within the approved quote" in nxt
+    cheaper(t)   # a cheaper figure: the quote still stands, the hold reopens as the owner's
+    fresh_quote(t, eled)
+    assert hold(t) is not None
+    assert "within the approved quote" in make.next_text(derive(t))
+    assert "above the approved quote" not in make.next_text(derive(t))
+
+
+def test_make_quote_record_decides_the_hold_on_the_identical_figure(held, eled, monkeypatch):
+    t = held
+    assert hold(t) is not None
+    q1 = fresh_quote(t, eled)
+    code, out = mq(t, eled, "--record", "--sha", q1["sha256"], "--by", "Owner", "--quote", "Fine")
+    assert code == 0, out
+    [fe] = events(t, "film_estimate", "owner_decided")
+    est = cli._film_estimate(t.rec(), 1, json.loads(t.rates.read_text()), cfg=cli._title_config(t.root))
+    assert fe["detail"]["estimate_sha256"] == filmestimate.sha256(est) == q1["films"][0]["estimate_sha256"]
+    assert (fe["detail"]["by"], fe["detail"]["quote"]) == ("Owner", "Fine") and fe["detail"]["figure_cu"] == est["figure_cu"]
+    assert cli.film_estimate_decided(t.rec(), 1, est) and hold(t) is None
+    assert "film 1" in out
+    # the figure moves (cheaper rates): the decision binds the old sha, the hold reopens by itself
+    cheaper(t)
+    assert hold(t) is not None
+
+
+def test_hold_decision_needs_current_sha_and_equal_figure(held, eled):
+    t = held
+    q1 = fresh_quote(t, eled)
+    rates, cfg = json.loads(t.rates.read_text()), cli._title_config(t.root)
+    bad_sha = json.loads(json.dumps(q1))
+    bad_sha["films"][0]["estimate_sha256"] = "0" * 64
+    bad_fig = json.loads(json.dumps(q1))
+    bad_fig["films"][0]["figure_usd"] += 0.01
+    prov = json.loads(json.dumps(q1))
+    prov["films"][0]["basis"] = "provisional"
+    for q in (bad_sha, bad_fig, prov):
+        assert makequote._film_hold_decisions(t.rec(), q, rates, cfg, "O", "Go") == []
+    assert not events(t, "film_estimate", "owner_decided")
+    assert makequote._film_hold_decisions(t.rec(), q1, rates, cfg, "O", "Go") == [1]
+    assert len(events(t, "film_estimate", "owner_decided")) == 1
+
+
+def test_film_estimate_record_still_the_one_writer(held, eled):
+    t = held
+    rates = t.rates
+    code, out = run("film-estimate", "--root", t.root, "--film", 1, "--rates", rates, "--record", "--by", "O", "--quote", "Go")
+    assert code == 0, out
+    [fe] = events(t, "film_estimate", "owner_decided")
+    assert set(fe["detail"]) >= {"film", "usd", "cu", "figure_usd", "figure_cu", "reserve", "takes", "candidates",
+                                 "wan_res", "estimate_sha256", "by", "quote"}
+    code, out = run("film-estimate", "--root", t.root, "--film", 1, "--rates", rates, "--record", "--by", "O")
+    assert code == 2 and len(events(t, "film_estimate", "owner_decided")) == 1
