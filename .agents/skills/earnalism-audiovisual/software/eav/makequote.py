@@ -331,6 +331,8 @@ def cmd_make_quote(args) -> int:
     for line in text_lines(q):
         print(line)
     if not args.record:
+        print(f"Next: the owner decides on this quote; owner runs: {cli.PROG} make-quote --root {root} --record --sha "
+              f"{q['sha256']} --by <owner> --quote \"<the owner's words>\"")
         return 0
     if args.sha.strip() != q["sha256"]:
         raise stop(f"--sha {args.sha.strip()[:12]} is not this quote (sha256 {q['sha256'][:12]}): nothing recorded",
@@ -356,4 +358,5 @@ def cmd_make_quote(args) -> int:
           + (f"; the film-estimate decision of film {', '.join(map(str, films))} on the identical figure"
              if films else "; no film-estimate decision: the film figure is decided by film-estimate --record once "
                                  "narration gives it measured timing") + ".")
+    print(f"Next: run {cli.PROG} make --root {root} --langs {','.join(langs)} to continue")
     return 0

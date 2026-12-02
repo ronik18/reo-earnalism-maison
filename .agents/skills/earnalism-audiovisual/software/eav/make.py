@@ -223,8 +223,8 @@ def derive(root, source_path, langs, config, now=None) -> dict:
         else:
             lead = ""
         return finish("quote", "waiting", OWNER, "G2",
-                      f"{lead}The owner reads the whole-run quote ({cli.PROG} make-quote --root {root}) and records the "
-                      f"decision: {cli.PROG} make-quote --root {root} --record --sha {sha_arg} --by <owner> "
+                      f"{lead}The owner reads the whole-run quote ({cli.PROG} make-quote --root {root}) and decides; owner "
+                      f"runs: {cli.PROG} make-quote --root {root} --record --sha {sha_arg} --by <owner> "
                       "--quote \"<the owner's words>\"")
     gates["G2"].update(status="passed", evidence=_event_evidence(ev))
 
@@ -566,3 +566,159 @@ def run(root, source_path, langs, *, rates_path, config_path=None, parallel=None
     finally:
         fcntl.flock(lock, fcntl.LOCK_UN)
         lock.close()
+
+
+# ------------------------------------------------------------------------------------------------ the CLI
+LANG_CHOICES = ("en", "bn")
+MODES = {"real": "real", "dry": "dry_run"}
+
+
+def quote_lines(q) -> list:
+    """The quote as `make` prints it: the four whole-run figures, each naming where its cap comes from."""
+    e, m, c = q["eleven"], q["modal"], q["colab"]
+    fits = lambda x: "fits" if x else "OVER"   # noqa: E731
+    mine = {
+        "ElevenLabs total": f"ElevenLabs credits: {e['credits']} against {e['available']} available ({fits(e['fits'])}); "
+                            f"cap source eleven.MONTHLY_CREDITS {e['monthly']} less {e['used_this_month']:g} used, "
+                            f"{e['open']} open, floor {e['floor']} (eleven.FLOOR)",
+        "Modal:": f"Modal US${m['usd']:.2f} this run: title US${m['title_spent']:.2f} of US${m['title_cap']:.2f} "
+                  f"(rates.json modal_title_cap_usd), month US${m['month_spent']:.2f} of US${m['month_cap']:.2f} "
+                  f"(rates.json modal_month_cap_usd): {fits(m['fits'])}",
+        "Colab:": f"Colab CU {c['cu']:.1f} this run: title {c['title_used']:g} of {c['title_cap']:g} (title-caps.json), "
+                  f"month {c['month_used']:g} of {c['month_cap']:g} (budget.MONTH_CAP): {fits(c['fits'])}",
+        "Compute time": f"Compute time about {q['wall_hours']:g} hours (GPU job seconds plus narration at the narrator's "
+                        "pace; cap source: none, compute time not calendar time)"}
+    out = []
+    for ln in makequote.text_lines(q):
+        key = next((k for k in mine if ln.startswith(k)), None)
+        out.append(mine[key] if key else ln)
+    return out
+
+
+def _safe_lines(lines):
+    """Status lines never start with `Next:`: the one Next line is the command's, last."""
+    out = []
+    for ln in lines:
+        for one in str(ln).splitlines() or [""]:
+            out.append("- " + one if one.lstrip().startswith("Next:") else one)
+    return out
+
+
+def _summary(st) -> list:
+    gates = ", ".join(f"{g} {v['status']}" for g, v in st["gates"].items())
+    w = st["waiting"]
+    on = f"waiting on {w['on']}" + (f" at {w['gate']}" if w.get("gate") else "")
+    return [f"Stage: {st['stage']} ({st['stages'][st['stage']]['status']}; {on})", f"Gates: {gates}"]
+
+
+def _final(lines, st, code):
+    """Print the status lines then exactly one Next line; return the exit code."""
+    for ln in _safe_lines(lines):
+        print(ln)
+    print(f"Next: {next_text(st)}")
+    return code
+
+
+def quote_only(root, source_path, langs, *, rates_path, config, monthly_credits=None, now=orchestrate.utcnow,
+               mode="real") -> dict:
+    """`make --quote`: derive, rebuild make/quote.json and make/state.json, run nothing. Before plan there is no quote:
+    nothing is written and the next step is the make run itself. Returns {"state", "exit"}."""
+    root = Path(root)
+    st = derive(root, source_path, langs, config, now)
+    if makestate.STAGES.index(st["stage"]) < makestate.STAGES.index("quote"):
+        bad = st["stages"][st["stage"]]["status"] == "error" or st["stage"] == "source"
+        return {"state": st, "exit": 2 if bad else 0}
+    err = _refresh_quote(root, langs, rates_path, monthly_credits, now, True)
+    if err:
+        _hold(st, "quote", "error", OWNER, f"The whole-run quote cannot be built ({err}); the owner looks at it: "
+              f"{cli.PROG} make-quote --root {root}")
+        return {"state": st, "exit": 2}
+    st = derive(root, source_path, langs, config, now)
+    try:
+        old = makestate.load(root)
+    except ValueError:
+        old = None
+    st["mode"] = (old or {}).get("mode", mode)
+    st["inputs"] = makestate.carry_inputs((old or {}).get("inputs"), root)
+    _fill_stages(st, Journal(root).events(), (old or {}).get("run_id"))
+    makestate.write(root, st)
+    return {"state": st, "exit": 0}
+
+
+def _make_idle(root) -> bool:
+    """True unless another make holds the root (probed without creating the lock file)."""
+    p = Path(root) / LOCK_NAME
+    if not p.exists():
+        return True
+    with open(p, "a") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return False
+        fcntl.flock(f, fcntl.LOCK_UN)
+    return True
+
+
+def cmd_make(args) -> int:
+    """eav make [source] --root R --langs bn,en --rates P [--quote]: one resumable pass; the last line is the one
+    `Next:`. Exit 0 a wait the owner, root or operator holds (or done), 2 an owner error or another make/orchestrate
+    running, 3 a cap that needs the owner. --quote prices the run and writes make/quote.json and make/state.json only."""
+    stop = cli.Stop
+    root = Path(args.root)
+    if args.source:
+        source = Path(args.source)
+    elif (root / "record.json").is_file():
+        source = root / "source.json"
+    else:
+        raise stop(f"{root} has no record.json yet, so make needs the cleared Maison export",
+                   f"Run {cli.PROG} make <source.json> --root {root} --langs en")
+    langs = [x.strip() for x in (args.langs or "").split(",") if x.strip()]
+    if not langs:
+        try:
+            langs = [cli._json(source).get("language") or "en"]
+        except (OSError, ValueError):
+            langs = ["en"]
+    bad = [x for x in langs if x not in LANG_CHOICES]
+    if bad:
+        raise stop(f"--langs takes en and bn, not {', '.join(bad)}", f"Run {cli.PROG} make with --langs en or en,bn")
+    try:
+        config = orchestrate.load_config(root, args.config)
+        rates = args.rates or config.get("rates")
+    except ValueError as e:
+        raise stop(str(e), f"Fix {args.config or root / orchestrate.CONFIG_NAME}") from None
+    if not rates or not Path(rates).is_file():
+        raise stop(f"the measured rates.json is {'missing: ' + str(rates) if rates else 'not named'}",
+                   f"Pass --rates <rates.json>, or name it in {root / orchestrate.CONFIG_NAME}")
+    mode = MODES[args.mode]
+    if args.quote:
+        if not _make_idle(root):
+            raise stop(f"another make holds {root / LOCK_NAME}", "Wait for it to finish, then rerun the same command")
+        res = quote_only(root, source, langs, rates_path=rates, config=config, monthly_credits=args.monthly_credits,
+                         mode=mode)
+        st = res["state"]
+        lines = _summary(st)
+        q = _read_quote(root)
+        if q is not None and st["stage"] == "quote":
+            lines += quote_lines(q)
+        return _final(lines, st, res["exit"])
+    try:
+        res = run(root, source, langs, rates_path=rates, config_path=args.config, parallel=args.parallel,
+                  runner=orchestrate.subprocess_runner, mode=mode, monthly_credits=args.monthly_credits)
+    except Busy as e:
+        raise stop(str(e), "Wait for it to finish; one make per title root, then rerun the same command") from None
+    st, orch, code = res["state"], res.get("orchestrate"), res["exit"]
+    lines = _summary(st)
+    q = _read_quote(root)
+    if q is not None and st["stage"] == "quote":
+        lines += quote_lines(q)
+    if orch:
+        lines += orchestrate.status_lines(orch.get("steps") or [])
+        try:
+            lines += orchestrate.caps_lines(Record.load(root), config, cli._month())
+        except (OSError, ValueError, KeyError):
+            pass
+        if orch.get("colab_reserved"):
+            lines.append(orchestrate.LEDGER_REMINDER)
+    if st["stage"] == "source" and code == 0:
+        code = 2   # nothing ran: the owner has not cleared the source
+    return _final(lines, st, code)

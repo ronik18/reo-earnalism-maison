@@ -10881,7 +10881,14 @@ def cmd_make_quote(args):
     return makequote.cmd_make_quote(args)
 
 
-COMMANDS = {"init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
+def cmd_make(args):
+    from . import make   # make imports this module
+    return make.cmd_make(args)
+
+
+SELF_NEXT = ("make", "make-quote")   # these print their own single Next: line (main adds none)
+
+COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
             "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven,
@@ -11256,6 +11263,16 @@ def _parser():
     s.add_argument("--record", action="store_true", help="the owner's decision on this figure (needs --by, --quote)")
     s.add_argument("--by")
     s.add_argument("--quote")
+    s = add("make", help="the front door: init, plan, the whole-run quote, then the film stages until something waits "
+                         "on someone; always one Next: line (never runs an owner decision)")
+    s.add_argument("source", nargs="?", help="the cleared Maison export (needed until record.json exists)")
+    s.add_argument("--langs", help="comma-separated en,bn (default: the source language)")
+    s.add_argument("--rates", help="the measured rates.json (default: the one orchestrate.json names)")
+    s.add_argument("--quote", action="store_true", help="print and write the whole-run quote only; runs nothing")
+    s.add_argument("--config", help="orchestrate.json (default: <root>/orchestrate.json)")
+    s.add_argument("--parallel", type=int, help="Modal requests at once, 1-4")
+    s.add_argument("--monthly-credits", type=int, help="the ElevenLabs plan's monthly credits")
+    s.add_argument("--mode", choices=("real", "dry"), default="real", help=argparse.SUPPRESS)
     s = add("make-quote", help="the whole-run quote (ElevenLabs credits, Colab CU, Modal US$); read-only unless the "
                                "owner's --record")
     s.add_argument("--rates", help="the measured rates.json (default: the one orchestrate.json names)")
@@ -11408,7 +11425,7 @@ def main(argv=None) -> int:
         print(f"Next: fix the input it names, then rerun; {PROG} status --root {args.root}"
               if hasattr(args, "root") else "Next: fix the input it names, then rerun")
         return 2
-    if hasattr(args, "root"):
+    if hasattr(args, "root") and args.command not in SELF_NEXT:
         print(f"Next: {next_action(args.root, _route_scene(args))}")
     return 0
 
