@@ -34,7 +34,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from . import colab_jobs, eleven, passages, take, voicecheck
+from . import colab_jobs, eleven, languages, passages, take, voicecheck
 from .jobunits import V2
 from .record import sha256_file
 from .voice import TAKE_SCENE_PAUSE_MS, voice_units
@@ -564,7 +564,7 @@ def import_manifest(c, args):
         expected, measured, rate_of = {}, {}, {}
         for v in by_voice:
             ids = [t["take_id"] for t in plan_takes if t["voice"] == v and t["take_id"] in lengths]
-            cps = tplan.get("cps") or passages.CPS_BN
+            cps = tplan.get("cps") or languages.passage_cps(lang)
             exp, ok = passages.expected_durations([chars[i] for i in ids], [lengths[i] for i in ids], cps)
             expected.update(zip(ids, exp))
             measured[v] = ok

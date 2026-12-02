@@ -53,13 +53,9 @@ def _norm(t) -> str:
 def _narrator_cps(lang: str):
     """(cps, where it came from): the narrator's measured cps in the voice roster when it has one, else eleven.CPS."""
     try:
-        roster = json.loads(Path(eleven.ROSTER).read_text(encoding="utf-8"))
-        v = ((roster.get(lang) or {}).get("narrator") or {}).get("cps")
-    except (OSError, ValueError, AttributeError):
-        v = None
-    if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0:
-        return float(v), f"voices-elevenlabs.json {lang} narrator cps"
-    return float(eleven.CPS), "eleven.CPS"
+        return eleven.narrator_cps(lang), f"voices-elevenlabs.json {lang} narrator cps"
+    except ValueError:
+        return float(eleven.CPS), "eleven.CPS"
 
 
 def _frames(doc: dict, config: dict, label: str):

@@ -10,7 +10,8 @@
     "narrator": {
       "voice_id": "j5PhP1QJv2DvlhRv3mEv",
       "voice_name": "Subhajit – Grounded Bengali Storyteller",
-      "settings": {}
+      "settings": {},
+      "cps": 10.6
     },
     "male": [
       {
@@ -49,7 +50,8 @@
       "settings": {},
       "post": {
         "atempo": 1.08
-      }
+      },
+      "cps": 10.4
     },
     "male": [],
     "female": []

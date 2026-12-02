@@ -19,13 +19,14 @@ THAKURDA = REPO / "production" / "audiovisual" / "thakurda"
 SUBHAJIT = "j5PhP1QJv2DvlhRv3mEv"
 ROSTER = {
     "schema": "eav.voices/2", "engine": "elevenlabs", "model": "eleven_v3", "status": "chosen",
-    "bn": {"narrator": {"voice_id": SUBHAJIT, "voice_name": "Subhajit – Grounded Bengali Storyteller", "settings": {}},
+    "bn": {"narrator": {"voice_id": SUBHAJIT, "voice_name": "Subhajit – Grounded Bengali Storyteller", "settings": {},
+                           "cps": 10.6},
            "male": [{"voice_id": "MaleOneVoiceId00001", "voice_name": "Male one", "settings": {}},
                     {"voice_id": "MaleTwoVoiceId00002", "voice_name": "Male two", "settings": {}}],
            "female": [{"voice_id": "FemaleOneVoiceId001", "voice_name": "Female one", "settings": {}},
                       {"voice_id": "FemaleTwoVoiceId002", "voice_name": "Female two", "settings": {}}]},
     "en": {"narrator": {"voice_id": "XdbTvfQSkW1sgZYKdZdF", "voice_name": "Sakshi – Warm Bedtime Storyteller",
-                        "settings": {"speed": 1.08}}, "male": [], "female": []}}
+                        "settings": {"speed": 1.08}, "cps": 10.4}, "male": [], "female": []}}
 
 
 def run(*argv):

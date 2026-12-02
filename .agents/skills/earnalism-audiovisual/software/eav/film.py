@@ -8,6 +8,7 @@ import tempfile
 import unicodedata
 from pathlib import Path
 
+from . import languages
 from .voice import voice_units
 
 RATE = 48000
@@ -933,8 +934,6 @@ def assemble_shots(shot_clips: list, lens: list, transitions: list, audio: Path,
 # ====================================================================== captions (WebVTT)
 CAP_LINES, CAP_LINE_CHARS = 2, 42
 CAP_MIN_S, CAP_MAX_S = 1.0, 7.0
-CAP_CPS = {"bn": 15.0}          # characters per second; other languages 20
-CAP_CPS_DEFAULT = 20.0
 _JOINERS = "‌‍"
 _SPLIT_AFTER = ",;:!?।॥—–…-"   # punctuation after which a line may break
 _VIRAMA = "্"
@@ -1075,7 +1074,7 @@ def _place(key, text, start, end, prev_end, next_start, cps, single, hold=CAP_HO
 
 def _caption_cues(timing: list, units: list, lang: str, offset: float) -> list:
     text = {u["unit_key"]: u["text"] for u in units}
-    cps = CAP_CPS.get(lang, CAP_CPS_DEFAULT)
+    cps = languages.caption_cps(lang)       # characters per second, from references/languages.json
     order = sorted(timing, key=lambda t: t["start"])
     for i, t in enumerate(order):
         if t["unit_key"] not in text:

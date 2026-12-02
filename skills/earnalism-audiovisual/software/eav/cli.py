@@ -320,6 +320,7 @@ import zlib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path, PureWindowsPath
 
+from . import languages
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
 from . import adopt, calibrate, cliptouch, cue, facegate, glide, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotplan, touchup, voicecheck
 from . import (adherence, cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, narration_join,
@@ -331,7 +332,7 @@ from .voice import CONTINUOUS, EXPRESSIVE, _segments, _style, block_parts, unit_
 PROG = "python3 -m eav.cli"
 ROSTER = (Path(__file__).resolve().parents[3] / "earnalism-audiobook-go-live" / "references"
           / "final-voice-roster.json")
-STORY_PROFILE = {"en": "en_tisha", "bn": "bn_arnav"}
+STORY_PROFILE = {c: languages.story_profile(c) for c in languages.codes()}   # references/languages.json
 STORYTELLER_ROSTER = Path(__file__).resolve().parents[2] / "references" / "storyteller-voices.json"
 OWNER_SELECTED = "OWNER_SELECTED"
 AUDITION_TARGET = "audition"
@@ -2836,7 +2837,7 @@ def _validate_export(src_path: Path) -> dict:
         raise Stop(f"no cleared source: cannot read {src_path}: {e}",
                    "Export it on the server: python manage.py export_audiovisual_source <slug> --out <path>")
     units = src.get("units") or []
-    if src.get("language") not in STORY_PROFILE or not units or not SHA.fullmatch(
+    if src.get("language") not in languages.codes() or not units or not SHA.fullmatch(
             str(src.get("content_sha256", ""))) or not src.get("revision_id") or any(
             not (p.get("text") or "").strip() for u in units for p in u.get("paragraphs") or [{}]):
         raise Stop("no cleared source: the export lacks language en/bn, units, paragraph text, "
@@ -11045,7 +11046,9 @@ def _parser():
     s.add_argument("--out", help="an empty folder for <take_id>.txt, frames/ and takes-plan.json")
     s.add_argument("--min-s", type=float, default=eleven.MIN_S, help="narrator take length, seconds")
     s.add_argument("--max-s", type=float, default=eleven.MAX_S, help="narrator take length, seconds")
-    s.add_argument("--cps", type=float, default=eleven.CPS, help="characters per second (English 10.4)")
+    s.add_argument("--cps", type=float, default=None,
+                   help="characters per second (default: the narrator's measured rate in voices-elevenlabs.json "
+                        "for the title's language)")
     s.add_argument("--assign-voices", action="store_true", help="write specs/cast-voices.json once (design 5.2)")
     s.add_argument("--title", help="the spoken title, exactly (default: the source's title)")
     s.add_argument("--author", help="the spoken author, exactly (required when the source names none)")

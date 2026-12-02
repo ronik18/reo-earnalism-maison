@@ -14,7 +14,7 @@ import unicodedata
 import uuid
 from pathlib import Path
 
-from . import cli, sourcerights
+from . import cli, languages, sourcerights
 from .record import sha256_file
 
 ADAPTER_VERSION = "1"
@@ -22,12 +22,10 @@ KINDS = ("maison_export", "text", "series")
 TEXT_SUFFIXES = (".md", ".txt")
 NAMESPACE = uuid.UUID("5d0e6c3a-7f41-4b8e-9a2c-3e1f0b7a6d94")
 SCHEMA_NOTE = "references/sources.md"
-# PENDING (Task 10/11): the Bengali block moves to references/languages.json script_ranges; the language set to languages.codes().
-SCRIPT_RANGES = {"bn": ((0x0980, 0x09FF),)}
 
 
 def _languages() -> tuple:
-    return tuple(cli.STORY_PROFILE)
+    return languages.codes()
 
 
 # ------------------------------------------------------------------------------------------------ detect and hash
@@ -254,15 +252,22 @@ def write_src(root, doc) -> Path:
 
 # ------------------------------------------------------------------------------------------------ the text adapter
 def _check_script(language: str, blocks: list[dict]) -> None:
-    ranges = SCRIPT_RANGES.get("bn")
     letters = [c for b in blocks for c in b["text"] if c.isalpha()]
     if not letters:
         raise ValueError("the text has no letters")
-    share = sum(any(lo <= ord(c) <= hi for lo, hi in ranges) for c in letters) / len(letters)
-    if language == "bn" and share < 0.5:
-        raise ValueError(f"language bn but only {share:.0%} of the letters are Bengali; check --language")
-    if language != "bn" and share > 0.5:
-        raise ValueError(f"language {language} but {share:.0%} of the letters are Bengali; check --language")
+
+    def share_of(code):
+        _, lo, hi = languages.script(code)
+        return sum(lo <= ord(c) <= hi for c in letters) / len(letters)
+    own = languages.script(language)
+    if own is not None and share_of(language) < 0.5:
+        raise ValueError(f"language {language} but only {share_of(language):.0%} of the letters are {own[0]}; "
+                         "check --language")
+    if own is None:
+        for code, (name, _, _) in languages.scripts().items():
+            if share_of(code) > 0.5:
+                raise ValueError(f"language {language} but {share_of(code):.0%} of the letters are {name}; "
+                                 "check --language")
 
 
 def build_text(path, *, slug: str, language: str, rights_path, policy_path=sourcerights.POLICY) -> dict:

@@ -79,7 +79,8 @@ def test_measured_quote_equals_film_estimate(t, eled):
 def test_provisional_basis_is_labelled(t, eled):
     got = q(t, eled)
     [f] = got["films"]
-    assert f["basis"] == "provisional" and f["cps_source"] == "eleven.CPS" and f["cps"] == eleven.CPS
+    assert f["basis"] == "provisional" and f["cps"] == eleven.narrator_cps("en") == 10.4   # English narrator, from the roster
+    assert f["cps_source"] == "voices-elevenlabs.json en narrator cps"
     assert any("not priced until timing is measured" in line for line in makequote.text_lines(got))   # no plan: no figure
     assert not (t.fdir / "voice").exists()   # the provisional timing is in memory only
 

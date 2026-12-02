@@ -1,14 +1,14 @@
 """ElevenLabs narration: take planning (`split-takes`) and the credit ledger (`eleven reserve|settle|status`).
 
-Owner decisions of 30 Nov 2026 (docs/superpowers/specs/2026-11-30-elevenlabs-narration-design.md): Subhajit narrates
-the Bengali titles and auditioned ElevenLabs voices speak the dialogue (§5.2); Sakshi alone, a little faster, the
-English ones; everything within the Creator plan's monthly credits, with no overage and a floor of 15,000 credits
+Owner decisions of 30 Nov 2026 (docs/superpowers/specs/2026-11-30-elevenlabs-narration-design.md): the roster's
+Bengali narrator narrates the Bengali titles and auditioned ElevenLabs voices speak the dialogue (§5.2); the English
+narrator alone, a little faster, the English ones; everything within the Creator plan's monthly credits, with no overage and a floor of 15,000 credits
 that is never spent (§6). Only the integration (root) session calls ElevenLabs; this module never does, and makes
 no network call at all.
 
 split-takes (§7): a scene is cut into takes, each a contiguous run of one voice and one speaker. A narrator run is
 cut at sentence or paragraph ends by `cut_narration` (passages.split_passages, rebalanced over the same ends): takes
-of min_s..max_s (20-45 s) at `cps` (10.6 measured characters per second for Subhajit), max_s hard, a shorter take
+of min_s..max_s (20-45 s) at `cps` (the narrator's measured characters per second, narrator_cps), max_s hard, a shorter take
 only where no cut keeps every part in range, never a piece under 8 s split off (joined up to 50 s). A dialogue run
 is one take, however short. A take never crosses a speaker change or a scene. Each take's text is the scene text
 exactly, so the takes joined with their `join_before` whitespace give the scene text back. Voices come from
@@ -58,7 +58,24 @@ PLAN_SCHEMA = "eav.takes-plan/1"
 CAST_VOICES_SCHEMA = "eav.cast-voices/1"
 LEDGER_SCHEMA = "eav.eleven-ledger/1"
 MODEL = "eleven_v3"
-MIN_S, MAX_S, CPS = 20.0, 45.0, 10.6     # design §7; 10.6 = Subhajit measured (§2.2); English: --cps 10.4
+MIN_S, MAX_S = 20.0, 45.0                 # design §7
+
+
+def narrator_cps(lang: str = "bn") -> float:
+    """The narrator's measured characters per second, read from the roster (<lang>.narrator.cps; design §2.2). A roster
+    without a positive number there is an error naming the file, never a typed default."""
+    try:
+        data = json.loads(Path(ROSTER).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise ValueError(f"cannot read the narrator cps from the roster {ROSTER} ({e})") from e
+    v = ((data.get(lang) or {}).get("narrator") or {}).get("cps") if isinstance(data, dict) else None
+    if not isinstance(v, (int, float)) or isinstance(v, bool) or not v > 0:
+        raise ValueError(f"{ROSTER} has no positive {lang} narrator cps (characters per second measured on the owner's "
+                         f"narrator takes); add \"cps\" to the {lang} narrator entry")
+    return float(v)
+
+
+CPS = narrator_cps("bn")                  # kept for callers; English reads narrator_cps("en")
 FLOOR = 15000                             # credits never spent (§6)
 MISMATCH = 0.02                           # settled credits vs billed characters (§6)
 MAX_ROUND = 3                             # at most three takes, then the owner (earnalism-voice.md:52-58)
@@ -366,15 +383,17 @@ def _balanced(run_text: str, cps: float, min_s: float, max_s: float) -> list:
     return out
 
 
-def split_takes(root, target: str, out, min_s=MIN_S, max_s=MAX_S, cps=CPS, title=None, author=None,
+def split_takes(root, target: str, out, min_s=MIN_S, max_s=MAX_S, cps=None, title=None, author=None,
                 closing=None) -> dict:
     """Write <out>/<take_id>.txt, <out>/frames/{title,author,closing}.txt and <out>/takes-plan.json (refused when
     any of them exists) and return the plan."""
     root, out = Path(root), Path(out)
-    if not (0 < min_s <= max_s) or not cps > 0:
-        raise ValueError("--min-s, --max-s and --cps must be positive with min <= max")
     rec, plan, source = _root_inputs(root)
     lang = plan["language"]
+    if cps is None:                      # the narrator's measured rate for this title's language (roster)
+        cps = narrator_cps(lang)
+    if not (0 < min_s <= max_s) or not cps > 0:
+        raise ValueError("--min-s, --max-s and --cps must be positive with min <= max")
     scenes = _film_scenes(plan, target)
     cast, cast_sha = _cast(root, rec, plan)
     roster, roster_sha = _roster()

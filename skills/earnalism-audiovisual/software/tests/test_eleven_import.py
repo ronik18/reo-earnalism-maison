@@ -31,9 +31,9 @@ RATE = 44100
 SAKSHI, MALE1 = "XdbTvfQSkW1sgZYKdZdF", "EnMaleOneVoiceId0001"
 ROSTER = {
     "schema": "eav.voices/2", "engine": "elevenlabs", "model": "eleven_v3", "status": "chosen",
-    "en": {"narrator": {"voice_id": SAKSHI, "voice_name": "Sakshi", "settings": {}},
+    "en": {"narrator": {"voice_id": SAKSHI, "voice_name": "Sakshi", "settings": {}, "cps": 10.6},
            "male": [{"voice_id": MALE1, "voice_name": "Male one", "settings": {}}], "female": []},
-    "bn": {"narrator": {"voice_id": "j5PhP1QJv2DvlhRv3mEv", "voice_name": "Subhajit", "settings": {}},
+    "bn": {"narrator": {"voice_id": "j5PhP1QJv2DvlhRv3mEv", "voice_name": "Subhajit", "settings": {}, "cps": 10.6},
            "male": [], "female": []}}
 # one sentence over voice.MAX_UNIT_CHARS (200): the default grid (cast.json, split-takes) splits it into clause units,
 # the continuous style would not (review C1)

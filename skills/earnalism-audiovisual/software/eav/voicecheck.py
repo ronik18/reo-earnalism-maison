@@ -31,8 +31,8 @@ accepted v4 takes), exceeding it is a WARNING with the measured value and the li
 (signal facts) and the profile-relative checks stay redos.
 
 Engines. Every limit above is Parler's and `check(..., engine="parler")` (the default) applies them exactly. ElevenLabs
-v3 emotion tags move pitch and brightness by design (the 74 real thakurda takes: median pitch deviation 1.0 st, max 4.45;
-brightness up to 7 dB), so `engine="elevenlabs"` splits the checks (owner ruling 2 Dec 2026, evidence in ELEVEN_LIMITS):
+v3 emotion tags move pitch and brightness by design (the 74 real takes of the calibration title: median pitch deviation 1.0 st, max 4.45;
+brightness up to 7 dB; provenance in references/calibration/voicecheck-limits.json), so `engine="elevenlabs"` splits the checks (owner ruling 2 Dec 2026, evidence in ELEVEN_LIMITS):
 - BLOCKS (failures, the redo gate) only what no listener forgives: a wrong voice (pitch_median beyond
   ELEVEN_LIMITS["pitch_gross_st"]), clipping, a dropout (digital_zero), truncation or a runaway (duration far from the
   characters' expected seconds), silent audio (silent) and unreadable audio (corrupt).
@@ -42,6 +42,7 @@ brightness up to 7 dB), so `engine="elevenlabs"` splits the checks (owner ruling
   normalises loudness. A take with no voiced frame that has speech-level audio (a whisper) is a pitch_median flag with
   value None. pitch_spread, monotone, no_breath, tail and clicks stay uncalibrated warnings as above.
 """
+import functools
 import hashlib
 import json
 import subprocess
@@ -56,41 +57,55 @@ HOP = 0.010
 WIN = 0.025
 NFFT = 2048
 MIN_VOICED_WIN = 60          # voiced 10 ms frames needed in a 2 s window to judge it
-LIMITS = {"duration_pct": 0.12, "pitch_median_st": 1.5, "pitch_spread_st": 3.0, "monotone_st": 1.5,
-          "monotone_frac": 0.20, "max_run_s": 9.0, "pause_s": 0.15, "tail_db": -50.0, "brightness_db": 2.0,
-          "jump_ratio": 1.5, "clicks_per_s": 0.2, "zero_run_s": 0.05, "join_lu": 1.5, "join_st": 1.5,
-          "true_peak_db": -0.1}
-# a jump-free profile (rate 0) would make "1.5x the profile" fail every later take; controller ruling R-a keeps this floor
-JUMP_FLOOR = 0.1
+CALIBRATION = Path(__file__).resolve().parents[2] / "references" / "calibration" / "voicecheck-limits.json"
+_LIMITS_SCHEMA = "eav.voicecheck-limits/1"
+_LIMIT_KEYS = ("duration_pct", "pitch_median_st", "pitch_spread_st", "monotone_st", "monotone_frac", "max_run_s",
+               "pause_s", "tail_db", "brightness_db", "jump_ratio", "clicks_per_s", "zero_run_s", "join_lu", "join_st",
+               "true_peak_db")
+_ELEVEN_KEYS = ("pitch_gross_st", "duration_long_ratio", "duration_long_s", "duration_short_ratio", "duration_short_s",
+                "zero_run_s", "clip_level", "clip_samples", "silent_level_db", "silent_speech_s")
+
+
+def load_limits(path=CALIBRATION) -> dict:
+    """The calibrated limits of the voice gate, read from the calibration file (eav.voicecheck-limits/1) and checked:
+    every key present and numeric, the schema named; a bad file is an error naming it."""
+    def bad(why):
+        raise ValueError(f"{path} is not a valid {_LIMITS_SCHEMA} calibration file: {why}")
+    try:
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise ValueError(f"cannot read the voicecheck calibration {path} ({e})") from e
+    if not isinstance(doc, dict) or doc.get("schema") != _LIMITS_SCHEMA:
+        bad(f"schema must be {_LIMITS_SCHEMA!r}")
+
+    def num(v):
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+    for group, keys in (("limits", _LIMIT_KEYS), ("eleven_limits", _ELEVEN_KEYS)):
+        g = doc.get(group)
+        if not isinstance(g, dict) or set(g) != set(keys) or not all(num(g[k]) for k in keys):
+            bad(f"{group!r} must hold exactly the numbers {', '.join(keys)}")
+    for k in ("words_margin", "words_ceiling", "words_min_takes", "jump_floor"):
+        if not num(doc.get(k)):
+            bad(f"{k!r} must be a number")
+    return doc
+
+
+_CAL = load_limits()
+LIMITS = _CAL["limits"].copy()
+# a jump-free profile (rate 0) would make "1.5x the profile" fail every later take: JUMP_FLOOR is the floor
+JUMP_FLOOR = _CAL["jump_floor"]
 CODES = ("duration", "pitch_median", "pitch_spread", "monotone", "no_breath", "tail", "brightness", "jumps",
          "clicks", "digital_zero", "join", "true_peak", "words", "clipping", "silent", "corrupt")
 ENGINES = ("parler", "elevenlabs")
-# ElevenLabs hard blocks, chosen from the distribution over the 74 real thakurda takes, its 3 spoken frames and the 10
-# audition clips of 1 Dec 2026 (the table is in .superpowers/sdd/2026-12-02-voicecheck-report.md), each with its margin:
-#  pitch_gross_st   |take median - the voice's profile median| in semitones. Real takes max 4.45 (p99 3.9), frames max 6.23
-#                   (a one-word closing), clips of a voice against its takes max 4.0; 8.0 is 1.8 st above the worst real
-#                   case and under an octave (12): an octave-wrong or opposite-sex voice (the audition's other voices read
-#                   -6.3 to +13.2 st against the narrator, the two women furthest off at 8.3 and 13.2; closer voices are the
-#                   owner's ear, shown as a flag).
-#  duration_*       blocked when seconds > 2.0 x expected + 4 s (real takes: at most 2.0 x + 1.0 s) or < 0.55 x expected and
-#                   >= 1 s short (real minimum 0.745 x): truncation or a runaway, not a tag's pause (Parler: 12 percent).
-#  zero_run_s       digital zero inside a take (a dropout): real takes and clips 0.000 s; the limit is Parler's 0.05 s.
-#  clip_samples     samples at full scale (|x| >= clip_level): real takes and clips 0 (peak 0.979); more than 8 is clipping
-#                   (Parler's true-peak rule, -0.1 dB, sits 0.08 dB above the real maximum -0.18 and is not used).
-#  silent_*         the take's 95th-percentile frame level below -45 dBFS (real min -25.0) or under 0.3 s of speech (real
-#                   min 0.61 s): nothing was spoken. A corrupt file fails to decode.
-ELEVEN_LIMITS = {"pitch_gross_st": 8.0, "duration_long_ratio": 2.0, "duration_long_s": 4.0,
-                 "duration_short_ratio": 0.55, "duration_short_s": 1.0, "zero_run_s": 0.05, "clip_level": 0.999,
-                 "clip_samples": 8, "silent_level_db": -45.0, "silent_speech_s": 0.3}
+# ElevenLabs hard blocks (pitch_gross_st, duration_*, zero_run_s, clip_*, silent_*): the calibration file's
+# eleven_limits, with the distribution and margins they were chosen from in its provenance.
+ELEVEN_LIMITS = _CAL["eleven_limits"].copy()
 FLAG_WIN, FLAG_MIN_VOICED = 100, 20   # a flag is timed at the 1 s window (half overlap) that deviates most
-# Word check. CER is the Whisper-vs-source edit distance over normalised characters / source length.
-# WORDS_MARGIN is an absolute CER added to the accepted takes' median (ESTIMATE: 0.05, five characters
-# per hundred; re-tune from the first accepted takes). WORDS_CEILING is the provisional absolute limit
-# used until WORDS_MIN_TAKES accepted takes give a median: a dropped sentence of a 20-30 s passage is
-# ~15-25% of its characters, Whisper's own Bengali misreads are well below that (ESTIMATE, uncalibrated).
-WORDS_MARGIN = 0.05
-WORDS_CEILING = 0.15
-WORDS_MIN_TAKES = 3
+# Word check: CER is the Whisper-vs-source edit distance over normalised characters / source length (the limits and
+# their provenance are in the calibration file).
+WORDS_MARGIN = _CAL["words_margin"]
+WORDS_CEILING = _CAL["words_ceiling"]
+WORDS_MIN_TAKES = _CAL["words_min_takes"]
 TRANSCRIPT_SCHEMA = "earnalism.audiovisual-transcripts.v1"
 # code -> (LIMITS key, metrics key, "max" when a measured value above the limit fails, "min" when below)
 PROVISIONAL = {"pitch_spread": ("pitch_spread_st", "pitch_spread_st", "min"),
@@ -98,7 +113,28 @@ PROVISIONAL = {"pitch_spread": ("pitch_spread_st", "pitch_spread_st", "min"),
                "no_breath": ("max_run_s", "max_run_s", "max"),
                "tail": ("tail_db", "tail_dbfs", "max"),
                "clicks": ("clicks_per_s", "click_rate", "max")}
-_BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+
+
+class _DigitMap:
+    """str.translate table: every Unicode decimal digit (category Nd) to its ASCII digit; ASCII and every other
+    character stay as they are (Bengali digits map exactly as before)."""
+
+    @staticmethod
+    @functools.lru_cache(maxsize=None)
+    def _one(cp):
+        c = chr(cp)
+        if cp < 0x80 or unicodedata.category(c) != "Nd":
+            return None
+        return ord(str(unicodedata.decimal(c)))
+
+    def __getitem__(self, cp):
+        v = self._one(cp)
+        if v is None:
+            raise LookupError(cp)
+        return v
+
+
+_DIGITS = _DigitMap()
 
 
 def sha256_file(path: Path) -> str:
@@ -110,9 +146,9 @@ def sha256_file(path: Path) -> str:
 
 
 def normalise(text: str) -> str:
-    """NFC, lower case, Bengali digits to ASCII, ZWNJ/ZWJ and every punctuation mark (। ॥ quotes, dashes)
+    """NFC, lower case, every Unicode decimal digit (Bengali, Devanagari, ...) to ASCII, ZWNJ/ZWJ and every punctuation mark (। ॥ quotes, dashes)
     removed, whitespace collapsed to single spaces. Whisper and the book disagree on these, not on words."""
-    t = unicodedata.normalize("NFC", str(text)).lower().translate(_BN_DIGITS)
+    t = unicodedata.normalize("NFC", str(text)).lower().translate(_DIGITS)
     t = "".join(" " if c.isspace() else c for c in t if c not in "\u200c\u200d" and not unicodedata.category(c).startswith("P"))
     return " ".join(t.split())
 
