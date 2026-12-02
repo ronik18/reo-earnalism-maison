@@ -1,9 +1,9 @@
 {
   "audio_sha256": [
-    "031b727281a14ca77008d7b86c668d6f19f78084642bdf3b42daab96027f2e58"
+    "af662c12fea39fc676ef4115a445d40e45c431491fb8b65a2c248a1e3932a8b9"
   ],
   "cover_provenance": null,
-  "dry_narration": true,
+  "dry_narration": false,
   "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
   "edition_slug": "thakurda",
   "formats": [
@@ -12,32 +12,93 @@
   ],
   "generators": [
     {
+      "credits": 19258.0,
+      "engine": "elevenlabs",
       "job_ids": [
-        "narration-90d5e987",
-        "narration-90d5e987-u1",
-        "narration-90d5e987-u1",
-        "narration-90d5e987-u1"
+        "narration-elevenlabs-4c5a4e84"
       ],
-      "licence": "Apache-2.0",
-      "model": "ai4bharat/indic-parler-tts",
-      "revision": "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca",
-      "voice": "bn_arnav::story"
+      "licence": "ElevenLabs paid-plan commercial licence (owner decision 2026-11-24)",
+      "model": "elevenlabs/eleven_v3",
+      "voice": "Subhajit – Grounded Bengali Storyteller",
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+    },
+    {
+      "credits": 7564.0,
+      "engine": "elevenlabs",
+      "job_ids": [
+        "narration-elevenlabs-4c5a4e84-u1"
+      ],
+      "licence": "ElevenLabs paid-plan commercial licence (owner decision 2026-11-24)",
+      "model": "elevenlabs/eleven_v3",
+      "voice": "Subhajit – Grounded Bengali Storyteller",
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+    },
+    {
+      "credits": 3667.0,
+      "engine": "elevenlabs",
+      "job_ids": [
+        "narration-elevenlabs-4c5a4e84-u2"
+      ],
+      "licence": "ElevenLabs paid-plan commercial licence (owner decision 2026-11-24)",
+      "model": "elevenlabs/eleven_v3",
+      "voice": "Subhajit – Grounded Bengali Storyteller",
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv"
     }
   ],
-  "music": null,
+  "music": {
+    "licence": "Apache-2.0",
+    "mix": "a quiet score bed throughout the narration (never under the title or author), and at the opening, part changes and closing, 24 LU under the voice, ducked a further 6 dB under speech with a 1.5 s release (eav.mix.master_audiobook, -18 LUFS)",
+    "music_job_id": "music-8e657e0c",
+    "route": "ace-step:music-8e657e0c",
+    "score_sha256": {
+      "56704ee3-26a0-4fce-8770-29e0b0d76069": "289420e210d9123e18ab2f311398d5b9d9454cab3c0883b5d70c2965d1698e35"
+    },
+    "source_and_licence": "ACE-Step ACE-Step/ACE-Step-v1-3.5B, Apache-2.0, instrumental cues from imported music job music-8e657e0c (revision, seeds and hashes in its manifest)"
+  },
+  "narration": {
+    "approval_sha256": "247e7b238fb70632f3fd311c01bb174aab84e98480b3ffe5f71b7cfe55745ff8",
+    "credits": 19258.0,
+    "engine": "elevenlabs",
+    "job_id": "narration-elevenlabs-4c5a4e84",
+    "model": "eleven_v3",
+    "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+    "voices": {
+      "female-1": "bAflOx3qWJ0dSskWpOUH",
+      "male-1": "2jEx4hVYePE2ZcBrZfqj",
+      "male-2": "713Bv3p3NNV0DJn7YgBo",
+      "narrator": "j5PhP1QJv2DvlhRv3mEv"
+    }
+  },
   "narration_only_release": {
     "approval_file": "maison/narration-only-approval.json",
-    "approval_sha256": "c731b205cb482a50b9f11addd3c98301c8f719ad1fa32fe67af7041b9d6f6979",
-    "decision": "Go with second",
+    "approval_schema": "earnalism.narration-only-approval.v2",
+    "approval_sha256": "247e7b238fb70632f3fd311c01bb174aab84e98480b3ffe5f71b7cfe55745ff8",
+    "decision": "Quiet bed throughout",
     "films_required": false,
+    "frames_sha256": {
+      "author": "0f97258ace714d5d1da3e90edfb4888489809de6205a726efa8cce7a7d97c533",
+      "closing": "3baeae467612eae746560700d4bc2de5f517c13f9d7da8bdafab75a2d089436c",
+      "title": "8a7e9a50b27bd692b6fa5ed3c859d542716a2447a0ea6f0b3d5e947262f32c02"
+    },
     "jobs": [
       {
-        "job_id": "narration-90d5e987",
-        "score": 97.9,
-        "takes_set_sha256": "9a4960843607933425eb1ce307ff1602f70e89ae42e76bf075bad3e60116db4a"
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "score": 74.1,
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d"
       }
     ],
-    "score_bed": null
+    "owner_listen": {
+      "file_sha256": "93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85",
+      "listened_in_full": true,
+      "review_item": "owner chat, 2 Dec 2026: the themed scored review mix was sent to the owner as a file and approved"
+    },
+    "score_bed": {
+      "route": "ace-step:music-8e657e0c",
+      "score_sha256": {
+        "56704ee3-26a0-4fce-8770-29e0b0d76069": "289420e210d9123e18ab2f311398d5b9d9454cab3c0883b5d70c2965d1698e35"
+      },
+      "throughout": true
+    }
   },
   "owner_approval": null,
   "owner_approval_required": {
@@ -52,6 +113,7 @@
     "status",
     "owner_approval"
   ],
+  "release_blockers": [],
   "schema": "earnalism.audiovisual-clearance-evidence.v1",
   "source_content_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
   "source_revision_id": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
@@ -60,5 +122,5 @@
   "territories": [],
   "territories_note": "must equal the active whitelist (contracts/publication-policy.json / MAISON_PUBLICATION_TERRITORIES)",
   "text_source_licence": null,
-  "timing_json_sha256": "9553d0df3794cacc3d49cc604a9dea58d3660199c88c7dc137d29600e1811fc5"
+  "timing_json_sha256": "2987ceed7ead137235b0cfeb2fccb6fbb902a8b307a46740a90fc9dd8bdcec88"
 }

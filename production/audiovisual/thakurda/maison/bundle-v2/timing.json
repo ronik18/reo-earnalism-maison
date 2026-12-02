@@ -1,0 +1,3658 @@
+{
+  "provenance": {
+    "frame_units_sha256": {
+      "author": "0f97258ace714d5d1da3e90edfb4888489809de6205a726efa8cce7a7d97c533",
+      "closing": "3baeae467612eae746560700d4bc2de5f517c13f9d7da8bdafab75a2d089436c",
+      "title": "8a7e9a50b27bd692b6fa5ed3c859d542716a2447a0ea6f0b3d5e947262f32c02"
+    },
+    "measured_with": "ffprobe",
+    "method": "eav.film.narration_track",
+    "narration_job_id": "narration-elevenlabs-4c5a4e84",
+    "profile": "audiobook",
+    "sentence_splitter": "eav.text.sentences",
+    "units": {
+      "56704ee3-26a0-4fce-8770-29e0b0d76069": {
+        "bed_under_voice_lu": 24.0,
+        "cast": {
+          "engine": "elevenlabs",
+          "gated": true,
+          "narrator_voice": "narrator",
+          "room_tone": {
+            "dbfs": -61.74,
+            "fade_ms": 10,
+            "measured_from": "the median floor of the takes' quiet frames (eav.eleven_import._floor_db)",
+            "method": "eav.narration_join.room_tone",
+            "smooth_ms": 0.5
+          },
+          "schema": "eav.cast/1",
+          "tone": {
+            "atmosphere": "wry, remorseful and tender",
+            "expressivity": "slightly expressive",
+            "pace": "moderate",
+            "rationale": "A first-person satire of a proud ruined zamindar and the narrator's cruel prank that turns, through the granddaughter's tears, into remorse, respect and a tender marriage proposal."
+          }
+        },
+        "chapter_wav_sha256": "f677ad534ba2eff21bfb44742fdf855141083eb28baaba94dd02d64bc4b25fbc",
+        "duck_db": 6.0,
+        "encoder": "ffmpeg libmp3lame 64 kbps CBR mono 48 kHz",
+        "lra_lu": 4.8,
+        "lufs": -18.6,
+        "mastered_with": "eav.mix.master_audiobook",
+        "mp3_duration_ms": 1633464,
+        "mp3_sha256": "af662c12fea39fc676ef4115a445d40e45c431491fb8b65a2c248a1e3932a8b9",
+        "narration_job_id": "narration-elevenlabs-4c5a4e84",
+        "release_s": 1.5,
+        "replaced_units": {
+          "f01s004-004": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s004-004.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s004-004.wav",
+            "replaces_sha256": "415a75ad446022d483c9abb5e80f3ef3f17fbe09e90480cf148e3bf7cd6c7f15",
+            "sha256": "8325aa8480dafb592d8b49bf939f86e7350b55c7238b92d6d33fc28036fb3e67"
+          },
+          "f01s004-005": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s004-005.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s004-005.wav",
+            "replaces_sha256": "87eee735005faefde1c187e4288b82f4c483c549e59e6cd4117c74cc15f8ff3e",
+            "sha256": "12ba11d54e26d5a6223d13f1a99e4809df6aaaae8db09e88a272a69c58440c07"
+          },
+          "f01s004-006": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s004-006.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s004-006.wav",
+            "replaces_sha256": "4bcc5f82a5594983d09b4da3f88ca53ec9ca6e632ee8da524741f256cdc2bdc0",
+            "sha256": "00c839fc60396d5dfb9e5098102562749c8439aac489c5baeba4154bc6bc0d0f"
+          },
+          "f01s004-007": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s004-007.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s004-007.wav",
+            "replaces_sha256": "321ee741e0b679e69c81c5fb7e2a8f0f47f0d351d8b3cfc62f80dc2d44bb2d35",
+            "sha256": "97eca5f86459d5706c6b54c8e1b5adc6706e03fde5d7b0d881629b9413d70deb"
+          },
+          "f01s007-002": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s007-002.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s007-002.wav",
+            "replaces_sha256": "383e0faf9df7bf2f1466ac410cf7398641eafb81890456b1e625caa79d8d5ed4",
+            "sha256": "aa04e62d7dd45ce8d161649663b32b9d2a848bcef2ea43b56010a82dc1824b8b"
+          },
+          "f01s007-003": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s007-003.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s007-003.wav",
+            "replaces_sha256": "94c517e621d3ded74ecf10ccca8b22fa49681c086a5d399c40f3b692285d1155",
+            "sha256": "49d2afecd87eed0a11e5fbf533305406f48308ef5dc6cfb4d078fb9230d96202"
+          },
+          "f01s007-004": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s007-004.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s007-004.wav",
+            "replaces_sha256": "8ba7269706dfaaddf3628160d0695abad84a2a08cabc144b24259bf6fb5ca45b",
+            "sha256": "bf350503f322270291e2d180a7b980d8c1c8fafc4acb2ed243309c6408ffd0a1"
+          },
+          "f01s008-004": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s008-004.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s008-004.wav",
+            "replaces_sha256": "ee475830e30b53e1bc7d0ab51bae4ea964c64b60f332a4bb7b50541230ca33c3",
+            "sha256": "1cf95e1a8e6cd586253ea806bb7dc538d2977ecf4edf5dc20d4bca1e6671d707"
+          },
+          "f01s009-005": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s009-005.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s009-005.wav",
+            "replaces_sha256": "ec4c02cb5d5aae934bbcc722512cb3f1996a9d855bc61f504398147b8b725e26",
+            "sha256": "5d9c72a02b5c8fab3b907bab68053aa64066a9d14903b6c6b15b29855dd562f8"
+          },
+          "f01s010-002": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s010-002.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s010-002.wav",
+            "replaces_sha256": "3d4d303c5a8a357f36285e126c03c904d620c209a241119da3a5c69674ec569c",
+            "sha256": "f496d1c390a651f8997b7c2f5f3d781b4da2119e855519acd47d78cb8cd75607"
+          },
+          "f01s010-006": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s010-006.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s010-006.wav",
+            "replaces_sha256": "1749eb924493d36e110efc6feb10e521c3596235f3a7155341df7fb3adf5a35c",
+            "sha256": "87de7e1405e684e33c98042688333628ef7ed8708c3aff241a03cc2c53e3fb0d"
+          },
+          "f01s010-007": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s010-007.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s010-007.wav",
+            "replaces_sha256": "5331ba816624522c9c3d9907d3e224b2e9ba21ce529eac4856dfa5ffa48ec7e7",
+            "sha256": "561e7517b2731dfacdf88b5789e531ccd64025795f74b56d8bce7d7a350409e5"
+          },
+          "f01s010-008": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s010-008.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s010-008.wav",
+            "replaces_sha256": "93c62062233ace595ab45f33918dedb7c2e0dc60b391b961781699868f26933c",
+            "sha256": "270bb671cd05b98c45ab89f9a6432aaf5bdae65e45243c2ab541018673582dcb"
+          },
+          "f01s010-009": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s010-009.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s010-009.wav",
+            "replaces_sha256": "94d904efac334e5e7ffe75aed6b3c0b9fe9615340134d13f6b2e6ad61abc4840",
+            "sha256": "8c8c20f3c6eeb7338e031e8bc69fe4206407a74f2fb275f8a9afa3075c246e32"
+          },
+          "f01s011-003": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-003.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s011-003.wav",
+            "replaces_sha256": "b1772b6e25cfe972c2c1425e679d308549b858e216601fc16e6156b7a2fe088e",
+            "sha256": "ea8eca5ae9804ca154f1b62e6bc1234d2b7a3d0e5f1442e4e7df72894555b7b2"
+          },
+          "f01s011-004": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-004.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s011-004.wav",
+            "replaces_sha256": "e585fdc4f965fd618091b4d3704a688b8c749352ac1f2c2f3fad6acf290720e5",
+            "sha256": "97abee37134ef5b36ac775520df68851c731154a8638e5da13f3a7e640df2e40"
+          },
+          "f01s011-005": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-005.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s011-005.wav",
+            "replaces_sha256": "d3f1bb7c65612d6fe7508490492601c98f70ec346b9637c05cda75de31569e23",
+            "sha256": "a847ef31b661fbacebb762d42cf56f36fffa9277b1c40939bde06df56bab4aad"
+          },
+          "f01s011-006": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-006.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s011-006.wav",
+            "replaces_sha256": "1f9b45c0ce067daf83e987cf8e4b97169a8217593a8ca53f2bff904d9ac21958",
+            "sha256": "501bcf9072e740df3ded48d8dfbe29c3fc0c8b38a1ded22e960b1e97f24aa269"
+          },
+          "f01s011-007": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s011-007.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s011-007.wav",
+            "replaces_sha256": "ee3d54ce122ba129cac8d55d4bec355eac6b9e9c33318c25c7b019b4eae0ac41",
+            "sha256": "2afb4c50d03c36b62fce432207c08a8ef0b8503e06f4afa0a1fa9b5ae0ba0730"
+          },
+          "f01s012-001": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s012-001.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s012-001.wav",
+            "replaces_sha256": "1f6e2cccb3883ffb41807f94eda1dc406e66308f7e674d5758a3059fac45cbdd",
+            "sha256": "6b0fe978dc0e633ea16491ae936e9bcd96935f0f6e39ee903636af45b1e00dd9"
+          },
+          "f01s013-001": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s013-001.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s013-001.wav",
+            "replaces_sha256": "13ccddb65d1eb357a32b391c9ec024e2dba7b15f28f627f337f8eea1c16ecf72",
+            "sha256": "c165bdf181f8b2177eac9106536a529516880e30a0ca87b0e67a69cbe7ba45a0"
+          },
+          "f01s013-002": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s013-002.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s013-002.wav",
+            "replaces_sha256": "999498ae31b8902483f6871c4fef8e9d37d528a8e55531eef9dd1b0613f8c260",
+            "sha256": "25cae4044d98029d8fd2694f82a8e9291a2aafd0cf336bb9ac1937b57efbecf1"
+          },
+          "f01s013-003": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s013-003.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s013-003.wav",
+            "replaces_sha256": "9d21cbe15396e9ce61c1e9996eda2921bcffb7df07c71a659d25a76dd0993095",
+            "sha256": "c8e61083e0f0deefeb62a17f867c70a53785d422c114721bf1ac7a6353db7f49"
+          },
+          "f01s014-001": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s014-001.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s014-001.wav",
+            "replaces_sha256": "4a59d1bc0c42aa29a5bc0daa48639f423587d4d40ffc2ac0709851f5d5933c00",
+            "sha256": "57935846950c4358b9503985ffbf1536133edf6ddc2b3e23cd635cd23dd63b2f"
+          },
+          "f01s014-002": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s014-002.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s014-002.wav",
+            "replaces_sha256": "1c9043910570e3d1004526bfc46643d19324734a8507d90ac39bb4d57da75fe5",
+            "sha256": "9adf40aff5ec6f51c8073b0d42a9911344214f3e32c50f57054ed13dc26ec60c"
+          },
+          "f01s016-001": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-001.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s016-001.wav",
+            "replaces_sha256": "2355e66c545959a86224ba4d0e05d525f55495d039147d613eee5fb35cf3bdd8",
+            "sha256": "a850c166028430499bac2b75914eb66f69e899917df53a0c47b180cf9543ea63"
+          },
+          "f01s016-002": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-002.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s016-002.wav",
+            "replaces_sha256": "f4057a22cb878c77601042ba94ecec3bc6ba007e7851665c93a6dfa1d8b84a3f",
+            "sha256": "7ec3e80fec61c0aaa85906add69d9611c42e6731e80d344e45c9838808c8dfbe"
+          },
+          "f01s016-003": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-003.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s016-003.wav",
+            "replaces_sha256": "09b1b73ee445552d5a7e2f2974fa41603dc8596824faf40ef2bee181d529f649",
+            "sha256": "65d71601551e5d474d7dc33d32ee95746c3647a7f217f4df4f3475760847bf4e"
+          },
+          "f01s016-004": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-004.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s016-004.wav",
+            "replaces_sha256": "2980fa0fbf85005f6e4fbc13243883b5454544eb23b75f5c0c5886c2704d2ed1",
+            "sha256": "219544765092584cb866e0e4dbb80d702d335c5e3a244df8aea7a849b1c95cee"
+          },
+          "f01s016-005": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-005.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s016-005.wav",
+            "replaces_sha256": "936570ffcb76c2371dd53170d848d153852b5c5912a859d353e1a665525c0de5",
+            "sha256": "5759e164a4809ad9501d842466258440b68e32d9a900202af16cb3006bc52c7c"
+          },
+          "f01s016-006": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-006.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s016-006.wav",
+            "replaces_sha256": "687258a3035dc0a8e86c8bac4e4bfa345606608380f8647766f27a287680711a",
+            "sha256": "7e3d6d7d91088cfabca66d5848b93c50d9f9e46625484f12033528e5478b3e56"
+          },
+          "f01s016-007": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s016-007.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s016-007.wav",
+            "replaces_sha256": "f858b275a027563ed02eb3c5461d702eb7dc4d7db87d07fda1114c1c6859899a",
+            "sha256": "7d84c17dbcd893fd6e053642590d66571a47d553048060305c3538f1950cef6b"
+          },
+          "f01s018-004": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s018-004.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s018-004.wav",
+            "replaces_sha256": "cc3d8864fb7d953e4ac18ddbe1b5927f1df65a8f66da111f4caf7fa828cd4ccb",
+            "sha256": "93df397e7fa2f24ccdbc6b2c62634864e15b845677596dc2c088d9b05ca89f08"
+          },
+          "f01s018-005": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s018-005.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s018-005.wav",
+            "replaces_sha256": "df74b5708ed8e65abedf247a9a2a74dbfa280e3ed46a81a02a5c4978138b1233",
+            "sha256": "91f5949cb964be1952f56873a15c9aee7e1d20cdb4757ee7c6b7db148d2d7f6d"
+          },
+          "f01s018-006": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s018-006.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s018-006.wav",
+            "replaces_sha256": "c0c6752ed4751225583a5800b0474fb930bce51622d76706821a967cc9357e49",
+            "sha256": "88ba2f961a16ee0de8e5ba36d75a3c58e7717621083650ebd7f72a92c1d2a815"
+          },
+          "f01s018-007": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s018-007.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s018-007.wav",
+            "replaces_sha256": "9b6964834d7ae9beec20f04bc204b80a1e274938f81a4aaea75ef4b7786f87ac",
+            "sha256": "4123eb9fdc002dc9a006f737b52017818dafc15c51d94bc51155c91e7ca6e319"
+          },
+          "f01s018-008": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s018-008.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s018-008.wav",
+            "replaces_sha256": "20d7f6a6add97e45ef7e30090ffe559b6ce86c08ea7cee8190a1effdde0e4c72",
+            "sha256": "b7350ea83f79e5502fe03bfa48c9206f9aee333687212aaa9de6d12e395dc524"
+          },
+          "f01s019-001": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s019-001.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s019-001.wav",
+            "replaces_sha256": "72225d78560e64af636bfd404b7cb04f46bef0ff2219609bd62fe6dcc38e79bc",
+            "sha256": "c676ef21a17217cc112c0331a257fd46b7f9dfe5cd0f0f35127f28b7f361d6dd"
+          },
+          "f01s019-002": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s019-002.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s019-002.wav",
+            "replaces_sha256": "c7733da883443aa1772429f768d628136f1146ca12991d488832baef05a81d7f",
+            "sha256": "f0ae879fde334972fecfd254ee5af98a99895b1da2ccade2c17bcb8a48b74706"
+          },
+          "f01s019-003": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s019-003.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s019-003.wav",
+            "replaces_sha256": "bd444167301104e7359a1f35007773a9ba311cd720e4989751d7305efe35b670",
+            "sha256": "cf9e467e47566f5f00d7882a1314addfa03258199cf88ec2efac4c6a6f6d7ebc"
+          },
+          "f01s020-003": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s020-003.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s020-003.wav",
+            "replaces_sha256": "8f9bcb4c3060873794924cf096d18dbb509ec7a28f790dd4049b984ed6b7a4bf",
+            "sha256": "ed74653a6f89a28bd2901353f87c5f7bd82689d0337fdb5b35db118cd9541783"
+          },
+          "f01s020-004": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s020-004.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s020-004.wav",
+            "replaces_sha256": "8fda0c907c45a9bcfaa360547b16966b6627753133e4864310b0c059060b83ec",
+            "sha256": "3e3e297f5cb22a9a86563fe71b02b82a26bd1e23e4605fd21ccbe3dd133651ed"
+          },
+          "f01s020-005": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s020-005.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s020-005.wav",
+            "replaces_sha256": "6fcb45a7ecfa359931c993f4a38b5b234b684b0b3ad59e6b0e4b46c5f4391849",
+            "sha256": "77d2fe40520a5bca30277e6d11f9ca644eb72ba9bc2bb3e7262e63fa2c8f167a"
+          },
+          "f01s021-004": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s021-004.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s021-004.wav",
+            "replaces_sha256": "80543f0ea3ed5febcc3a2bda0c12d8dbcfcbfb7a0f6bdf900b90813a930fcadb",
+            "sha256": "4d2919459666ec3ab9a4b286d42c33510d79f629462a6b1699e311981a9daae2"
+          },
+          "f01s021-005": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s021-005.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s021-005.wav",
+            "replaces_sha256": "393d92ce9029fc3be9c919dde9d4123bf036428ff3c333fc2bc17ea93d7d1a35",
+            "sha256": "5bbaeab7ec04958c87633c43c610ff03230b8e67ae3bb1a17497c76427614eed"
+          },
+          "f01s022-001": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s022-001.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s022-001.wav",
+            "replaces_sha256": "5de73f62614ad430554cfe19439cf45cd41b926b6e2ac6b33c724597c2ecc30e",
+            "sha256": "c9fbf9f8da19751f57f4a8df16c194f2ebd734d44ec47c1bb7f5e4d41bede242"
+          },
+          "f01s022-002": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s022-002.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s022-002.wav",
+            "replaces_sha256": "19ad6d5a4dc1267addfc9df1f58364873aa59772ba5a85717d999e95b4cc8ec2",
+            "sha256": "f788fafd574146651a9b85de2a71cd424a3381a6601764440289beeb7cab9afd"
+          },
+          "f01s022-003": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s022-003.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s022-003.wav",
+            "replaces_sha256": "41ac84b69e6ae3f4f268abf79a4a5e8d8450d34b35855754488759387bcaad05",
+            "sha256": "fcb5793757c5e89ade91cfbb1db2bc82de4796cf108875ba71656b9bbabf0fe3"
+          },
+          "f01s023-001": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s023-001.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s023-001.wav",
+            "replaces_sha256": "56b01f221329e4d08262f72e4b4ce755df1d671615e4d47db6cc44d3637070f5",
+            "sha256": "7f8017cad25ae065e802ab85ca1ccbe7e6bc7deb696e5bf0006dc2b5ce9f9b46"
+          },
+          "f01s023-002": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s023-002.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s023-002.wav",
+            "replaces_sha256": "c683c9949c62920b94c2a875c45cd55e1727417b285b85b9d69d70c7064d1c32",
+            "sha256": "7264d3f93552e2092bcfbcc59f0a8ab5a84f405faf91ebffc1e5828921fcb049"
+          },
+          "f01s023-003": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s023-003.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s023-003.wav",
+            "replaces_sha256": "e0ec61f40215841ac2498fe010d5f986ed58215dd6823122df65b241ab811bc0",
+            "sha256": "c9ab0056e66b1987fbff4c7e60bcec413e8ca2b2bf616b44f6913dabcf4657a5"
+          },
+          "f01s024-001": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s024-001.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s024-001.wav",
+            "replaces_sha256": "9ee96dcc4b7946fa9e9db2a2aba61f06688d94698c943c03ffd8d4fa4c0c9277",
+            "sha256": "1f721ccaefcb380dcd17a2ebffb5d12dd7df6d86d905a77a7e28ef42cb6c1e23"
+          },
+          "f01s024-002": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s024-002.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s024-002.wav",
+            "replaces_sha256": "e8c3282a9ab626867568c0806f199e61a51025b38107a25dd4a463068d1754b1",
+            "sha256": "122cf3d22328c787bca0618cb1e7c9ca6d032ba3507f2deb098a1f01e687b854"
+          },
+          "f01s024-003": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s024-003.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s024-003.wav",
+            "replaces_sha256": "90416ce094d299ba9b3a3758b0a5929bc8b9404ec1adb15ef8549bf4ee016171",
+            "sha256": "c6b4bd2263bb2748ef39ea43b95e59f0b797fc3b0e6297f97bf2628b2bf047d7"
+          },
+          "f01s024-004": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s024-004.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s024-004.wav",
+            "replaces_sha256": "1d62ffd4e1e48e77b281a02f195ce01549092822b06e6e670ac0d37a7c980a81",
+            "sha256": "db4a9d1216d34a84ed0e819f9a44b000a3f2ce0c96f2378160dd4dcdd5c83a07"
+          },
+          "f01s024-005": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s024-005.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s024-005.wav",
+            "replaces_sha256": "2c1ddcd89d76efceb123e0f4ce316efc0402b3c5119e2761700270732f826e2f",
+            "sha256": "8e2ee018f66f8c3d31e568659d1bd96de6085812bc6d3b444652f2798669c5f5"
+          },
+          "f01s024-006": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s024-006.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s024-006.wav",
+            "replaces_sha256": "48986182a6f8115e1b5f9ce28137bd7eb286e59b504d9e140cda39147d9f97ee",
+            "sha256": "51ea7d18c98bc3e18854df966cabd8b979081873f2ac90674c2bc40eb426316f"
+          },
+          "f01s025-004": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s025-004.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s025-004.wav",
+            "replaces_sha256": "dcc96ce4da70ce2517261ff0e79fd72492e1db8961a8fcd3a8ae476cfcbeb206",
+            "sha256": "1efe6ddff189d62a899cf0acac956c23ccae44a49bfa15e628e3d055fce0be03"
+          },
+          "f01s025-005": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s025-005.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s025-005.wav",
+            "replaces_sha256": "e50b28d8aa40a605e0440132534e615c92dc0680eebfdd81280c40f4ab7ba67a",
+            "sha256": "c545bd5b5821b52a917deff35d71fdb91a27ed77e3b40b1b3e2947cb88b8b4e6"
+          },
+          "f01s026-005": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s026-005.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s026-005.wav",
+            "replaces_sha256": "64733310ed4975bf958dfdf1241f28efeb46cd0c20465d3c4607fcd089fd5d34",
+            "sha256": "51f58df16ad06640f2ff9f388320284457b823e9f9fb1399841a7cb934f74dfe"
+          },
+          "f01s026-006": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s026-006.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s026-006.wav",
+            "replaces_sha256": "83c99141b3efd5de9d217ce6e381ae9a21a51fd449fa87fe5e8cf339df7dcca8",
+            "sha256": "9068e36f44538f9e45fe7fd92beae8e301485d34b721de3cd36a9259041d93e5"
+          },
+          "f01s027-001": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s027-001.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s027-001.wav",
+            "replaces_sha256": "15cc7579ecdcbc4d529d3ab2d51657ab2551af94721f251fa210550d8af734f5",
+            "sha256": "bd38677ae08f072097890672fa8c99e91efe0e8836f16a9d6f602540a2a387ad"
+          },
+          "f01s027-002": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s027-002.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s027-002.wav",
+            "replaces_sha256": "e15183c2f8215e0c2f64d9f498f2d4bbf71afa765e649e8f681dfdec3595fe20",
+            "sha256": "239ff24d5c19f6b7b9f1a481d4a1cf19ab3870a73a8c3eaaf571fe5500a2ce03"
+          },
+          "f01s027-003": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s027-003.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s027-003.wav",
+            "replaces_sha256": "b4d1788230cfb8975ac2392d63253d5d5fe08131e01b0b7d965ce3c159f49459",
+            "sha256": "037fa2863db3c103d7745a708a4646de17a014ae300b05cdc78a48de21ce93f8"
+          },
+          "f01s027-004": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s027-004.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s027-004.wav",
+            "replaces_sha256": "ba56d80565aca00480775d01d3acd418f0216796894e7cfeb733a72abbec3c87",
+            "sha256": "4e43f3c8898e7da3945ea63d0c832d42f18207eea2522c87f7f90cd9c2d847ba"
+          },
+          "f01s027-005": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s027-005.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s027-005.wav",
+            "replaces_sha256": "a4885a8bd549cdb4448d7391e68fddfc3f1f950b0274d1e31ed67d0b4b828bee",
+            "sha256": "328a6fe134be451c3327116dfe821692683c9d80d81a823929318e154c2e76e8"
+          },
+          "f01s027-006": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s027-006.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s027-006.wav",
+            "replaces_sha256": "3b6e6dbbaa9a7f86d9ec0f94a2216e041d7137bc90c76751b73128b5e666355e",
+            "sha256": "c40a1a9dfd4b2e7380f6b6391d8a0fe838481403bb3cf9e78283a4d33d403f92"
+          },
+          "f01s027-007": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u1",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u1/f01s027-007.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s027-007.wav",
+            "replaces_sha256": "0fdcc9eb8ee334a5ce5257c50f8d52f37757bebd12b4d686170eebc36112d90a",
+            "sha256": "2269152e4d1b9f57f1aba559438f9d05c41e964f3b684a932b927aee2d73113b"
+          },
+          "f01s028-004": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s028-004.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s028-004.wav",
+            "replaces_sha256": "98654d5022a2b1135a90cfc94886cde2961a9dc3d0f73ce3ee4e67bc0778d784",
+            "sha256": "c32a484549b00cf5ca8b2033e1964540c1cd5c6c74679f2cda585831329bb3ac"
+          },
+          "f01s028-005": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s028-005.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s028-005.wav",
+            "replaces_sha256": "778b8a2637a656dd268f02dd8a896f7b5149c4bb8c1baf5fb841880afd3d9fcf",
+            "sha256": "d26687bb99f52e3ef50a0dceff715cf6aa2db71763899615cc87017cc7f6fa60"
+          },
+          "f01s028-006": {
+            "job_id": "narration-elevenlabs-4c5a4e84-u2",
+            "path": "narration/narration-elevenlabs-4c5a4e84-u2/f01s028-006.wav",
+            "replaces_path": "narration/narration-elevenlabs-4c5a4e84/f01s028-006.wav",
+            "replaces_sha256": "a03ddfcf832ac1953f7b166d64ae9af3638364b4cf4b1492819ba159e131f356",
+            "sha256": "ba1cfaa42a8696294cd13c6be0c78b1ad04b435d220c3af857d489582dafb78d"
+          }
+        },
+        "score_sha256": "289420e210d9123e18ab2f311398d5b9d9454cab3c0883b5d70c2965d1698e35",
+        "sentence_mapping": {
+          "00c27c99-6be9-4547-b963-df313d930949": "punctuation",
+          "147a31fb-630d-4ced-9565-adbeee75ab65": "punctuation",
+          "173eed26-0686-4fbb-87b3-e1c73d410634": "punctuation",
+          "198ec137-4e0c-4356-8b63-0454ea5cc69e": "single",
+          "20102906-6af2-4103-adfd-5106aab384f6": "punctuation",
+          "23d04155-b1fc-454c-8299-ea71b691fd02": "punctuation",
+          "2a214ffa-775f-4c26-b987-244a04f7f986": "single",
+          "2ed5e2aa-e325-4997-ac05-1a375a20f6d9": "punctuation",
+          "2f6b3225-82f1-4b5d-9bee-ca5ee7139f38": "single",
+          "31ae04e6-ebf0-4cd8-8471-746e632c2a76": "punctuation",
+          "3a378869-2907-494d-861b-3568dafe1d3c": "punctuation",
+          "3c3358e5-1b98-4e41-a7b1-90ff9ab92e09": "longest",
+          "3c758678-cb63-4020-8cc2-27e8faee7e8f": "longest",
+          "40fb62f4-8c76-427f-bc1f-f3043f6cbf2e": "single",
+          "4a0ffceb-fe88-47fd-812c-c14b19214a5e": "punctuation",
+          "4cb994b5-fb53-4bd9-8ebd-a644a09b85c7": "longest",
+          "58d7e9da-73e5-4d57-9d8e-0b8abbab653c": "punctuation",
+          "5ae3f322-1885-471d-9d78-efc3631102e8": "single",
+          "5b09708b-8da9-4a77-9613-90e66b052065": "punctuation",
+          "63bb6032-4455-49ea-93bd-6e7bc6d27935": "punctuation",
+          "659bdad0-a740-4347-b86b-3f2cd1d3058c": "punctuation",
+          "6b2f9663-0ec6-4acd-b7cc-99f8c14905ec": "single",
+          "6d9d7731-3cad-4ca0-897d-dab89d93a384": "single",
+          "74d0f9fb-534f-4712-aed3-e2c91997af58": "single",
+          "888a0192-ea26-44f0-bd6a-cce931361c09": "punctuation",
+          "8e6bd13c-3960-4a3e-9165-e23b44369c79": "punctuation",
+          "8fad718c-4f1c-4aff-b225-584093d084ba": "punctuation",
+          "91cdcab3-7174-4af5-8a00-8beeec730835": "longest",
+          "9640a46e-1353-4cc6-b576-dc25c7c8592f": "punctuation",
+          "a0294b59-54f4-49bf-a6c9-8532edfb5b06": "punctuation",
+          "a335e90b-c5a2-494c-b1bf-ff8eb7870c02": "punctuation",
+          "aaff1ef0-27fb-4531-9af2-d68ad1a36ba4": "punctuation",
+          "af1e07f7-0a70-4dca-9a6a-a2a0fe9305ac": "punctuation",
+          "b7f13567-9853-42b3-b37c-3a9a8c297cb7": "longest",
+          "bc6730d4-f036-48f5-bc06-6923a25c6c78": "punctuation",
+          "bda7db59-da2e-49ec-a3f6-3e76e0705738": "punctuation",
+          "c1cf40a4-736f-400c-a67c-67c21f6c866f": "single",
+          "c72bb354-1597-489f-9fc2-e9eb07bd0023": "single",
+          "c8566b6b-1bcf-433a-ab53-01bc679f31c6": "single",
+          "c9a1d81e-55d4-4c58-a8b3-089e529e0c39": "longest",
+          "cb731e7b-dde4-4fba-a5fb-f662a3f5f6bd": "punctuation",
+          "cedca682-fe03-4962-87d9-8730e224d9f4": "punctuation",
+          "d22f8438-8e98-4c09-9356-13dcefd56886": "longest",
+          "d685e2f4-f9d0-47b9-b8cc-b1d35c0b0f01": "punctuation",
+          "d9004c70-9d93-4490-899f-708764fde167": "longest",
+          "da7ed997-3d30-4b9c-976e-1276f3bf59a6": "single",
+          "da8706aa-6d72-4318-8599-9ae37c91b761": "punctuation",
+          "e2748ea2-d30c-4fe5-8a82-89b62467ed33": "single",
+          "e38b051a-b632-41e7-b862-42e20e837054": "punctuation",
+          "e446f1ad-7894-40a1-9654-2b328ee7bd79": "single",
+          "e45f1cb0-a5c3-4ab1-9cd1-818fc3a63bbe": "punctuation",
+          "e8d6aef2-42c3-461b-9eb4-2fc31a0630b4": "punctuation",
+          "ed3d4e55-dbf0-48e3-bcf0-ec7a47f87876": "punctuation",
+          "f276b75f-ace1-4e02-99a6-119b7bf688b7": "single",
+          "f31f18bd-e30b-487d-8af7-e974a6974b55": "punctuation",
+          "f4a18f34-cfc5-4d6f-866d-54bfc9e7bf38": "punctuation",
+          "f6c3bdd6-4979-4fdd-81ed-b51ccca2b8f5": "single"
+        },
+        "sentences_unmeasured": [],
+        "true_peak_dbtp": -2.7,
+        "unit_voices": {
+          "f01s001-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s001-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s001-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s001-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s001-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s001-006": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s001-007": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s002-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s002-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s002-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s002-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s002-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s003-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s003-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s003-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s003-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s003-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s003-006": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s003-007": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s003-008": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s004-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s004-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s004-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s004-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s004-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s004-006": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s004-007": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s005-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s005-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s005-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s005-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s005-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s005-006": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s005-007": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s005-008": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            },
+            {
+              "role": "character",
+              "speaker": "কৈলাস বাবু",
+              "voice": "male-1"
+            }
+          ],
+          "f01s005-009": [
+            {
+              "role": "character",
+              "speaker": "কৈলাস বাবু",
+              "voice": "male-1"
+            }
+          ],
+          "f01s005-010": [
+            {
+              "role": "character",
+              "speaker": "কৈলাস বাবু",
+              "voice": "male-1"
+            }
+          ],
+          "f01s005-011": [
+            {
+              "role": "character",
+              "speaker": "কৈলাস বাবু",
+              "voice": "male-1"
+            }
+          ],
+          "f01s005-012": [
+            {
+              "role": "character",
+              "speaker": "কৈলাস বাবু",
+              "voice": "male-1"
+            }
+          ],
+          "f01s005-013": [
+            {
+              "role": "character",
+              "speaker": "কৈলাস বাবু",
+              "voice": "male-1"
+            }
+          ],
+          "f01s005-014": [
+            {
+              "role": "character",
+              "speaker": "কৈলাস বাবু",
+              "voice": "male-1"
+            }
+          ],
+          "f01s005-015": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s006-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s006-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s006-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s006-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s006-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s006-006": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s007-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s007-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s007-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s007-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s008-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s008-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s008-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s008-004": [
+            {
+              "role": "character",
+              "speaker": "পাড়ার লোকেরা",
+              "voice": "male-2"
+            }
+          ],
+          "f01s009-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            },
+            {
+              "role": "character",
+              "speaker": "কৈলাস বাবু",
+              "voice": "male-1"
+            }
+          ],
+          "f01s009-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s009-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s009-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s009-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            },
+            {
+              "role": "character",
+              "speaker": "পাড়ার লোকেরা",
+              "voice": "male-2"
+            }
+          ],
+          "f01s010-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s010-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            },
+            {
+              "role": "character",
+              "speaker": "কৈলাস বাবু",
+              "voice": "male-1"
+            }
+          ],
+          "f01s010-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            },
+            {
+              "role": "character",
+              "speaker": "পাড়ার লোকেরা",
+              "voice": "male-2"
+            }
+          ],
+          "f01s010-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            },
+            {
+              "role": "character",
+              "speaker": "কৈলাস বাবু",
+              "voice": "male-1"
+            }
+          ],
+          "f01s010-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            },
+            {
+              "role": "character",
+              "speaker": "পাড়ার লোকেরা",
+              "voice": "male-2"
+            }
+          ],
+          "f01s010-006": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s010-007": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s010-008": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s010-009": [
+            {
+              "role": "character",
+              "speaker": "কৈলাস বাবু",
+              "voice": "male-1"
+            }
+          ],
+          "f01s011-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s011-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s011-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s011-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s011-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s011-006": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s011-007": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s011-008": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s011-009": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s012-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s012-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s012-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s012-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s012-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s012-006": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s013-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s013-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s013-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s013-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s013-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s013-006": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s014-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s014-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s014-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s014-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s014-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s015-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s015-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s015-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s015-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s015-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s015-006": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s015-007": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s016-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s016-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s016-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s016-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s016-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s016-006": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s016-007": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s017-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s017-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s017-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s017-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s018-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s018-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            },
+            {
+              "role": "character",
+              "speaker": "ডেপুটি বাবু",
+              "voice": "male-2"
+            }
+          ],
+          "f01s018-003": [
+            {
+              "role": "character",
+              "speaker": "ডেপুটি বাবু",
+              "voice": "male-2"
+            }
+          ],
+          "f01s018-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            },
+            {
+              "role": "character",
+              "speaker": "কৈলাস বাবু",
+              "voice": "male-1"
+            }
+          ],
+          "f01s018-005": [
+            {
+              "role": "character",
+              "speaker": "কৈলাস বাবু",
+              "voice": "male-1"
+            }
+          ],
+          "f01s018-006": [
+            {
+              "role": "character",
+              "speaker": "কৈলাস বাবু",
+              "voice": "male-1"
+            }
+          ],
+          "f01s018-007": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s018-008": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s019-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s019-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s019-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s019-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s019-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s019-006": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s020-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s020-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s020-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            },
+            {
+              "role": "character",
+              "speaker": "চাপ্‌রাসি",
+              "voice": "male-2"
+            }
+          ],
+          "f01s020-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s020-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s021-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s021-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s021-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s021-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s021-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s022-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s022-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s022-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s022-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s022-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s022-006": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s023-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s023-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s023-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s023-004": [
+            {
+              "role": "character",
+              "speaker": "কুসুম",
+              "voice": "female-1"
+            },
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s024-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s024-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s024-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s024-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s024-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s024-006": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s025-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s025-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s025-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s025-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s025-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s026-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s026-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s026-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s026-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            },
+            {
+              "role": "character",
+              "speaker": "কুসুম",
+              "voice": "female-1"
+            }
+          ],
+          "f01s026-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s026-006": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s027-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s027-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s027-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s027-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s027-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s027-006": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s027-007": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s028-001": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s028-002": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s028-003": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            },
+            {
+              "role": "character",
+              "speaker": "কৈলাস বাবু",
+              "voice": "male-1"
+            }
+          ],
+          "f01s028-004": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s028-005": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ],
+          "f01s028-006": [
+            {
+              "role": "narrator",
+              "speaker": null,
+              "voice": "narrator"
+            }
+          ]
+        },
+        "voice_offset_ms": 13460,
+        "voice_unit_pauses_ms": [
+          [
+            27496,
+            28278
+          ],
+          [
+            58792,
+            59992
+          ],
+          [
+            82072,
+            82974
+          ],
+          [
+            110894,
+            112094
+          ],
+          [
+            147614,
+            148492
+          ],
+          [
+            178892,
+            180092
+          ],
+          [
+            207052,
+            207888
+          ],
+          [
+            240993,
+            242193
+          ],
+          [
+            266593,
+            267516
+          ],
+          [
+            326678,
+            327531
+          ],
+          [
+            329931,
+            331131
+          ],
+          [
+            370091,
+            371291
+          ],
+          [
+            385771,
+            386621
+          ],
+          [
+            416031,
+            417231
+          ],
+          [
+            452497,
+            452992
+          ],
+          [
+            457792,
+            458992
+          ],
+          [
+            464644,
+            465587
+          ],
+          [
+            508765,
+            509965
+          ],
+          [
+            523742,
+            524581
+          ],
+          [
+            528628,
+            529593
+          ],
+          [
+            538480,
+            539487
+          ],
+          [
+            551576,
+            552462
+          ],
+          [
+            580104,
+            580581
+          ],
+          [
+            590097,
+            591297
+          ],
+          [
+            612113,
+            613019
+          ],
+          [
+            653019,
+            653806
+          ],
+          [
+            672902,
+            674102
+          ],
+          [
+            686582,
+            687510
+          ],
+          [
+            717830,
+            718876
+          ],
+          [
+            741702,
+            742902
+          ],
+          [
+            758489,
+            759513
+          ],
+          [
+            785593,
+            786793
+          ],
+          [
+            809193,
+            810189
+          ],
+          [
+            831149,
+            832349
+          ],
+          [
+            859789,
+            860610
+          ],
+          [
+            881791,
+            882991
+          ],
+          [
+            909311,
+            910215
+          ],
+          [
+            928776,
+            929976
+          ],
+          [
+            964376,
+            965576
+          ],
+          [
+            992547,
+            993383
+          ],
+          [
+            1009734,
+            1010547
+          ],
+          [
+            1028907,
+            1030107
+          ],
+          [
+            1058628,
+            1059527
+          ],
+          [
+            1098567,
+            1099767
+          ],
+          [
+            1131212,
+            1132613
+          ],
+          [
+            1161253,
+            1162453
+          ],
+          [
+            1189733,
+            1190647
+          ],
+          [
+            1209888,
+            1211088
+          ],
+          [
+            1237008,
+            1237921
+          ],
+          [
+            1269201,
+            1270401
+          ],
+          [
+            1305321,
+            1305911
+          ],
+          [
+            1319995,
+            1321195
+          ],
+          [
+            1364917,
+            1366117
+          ],
+          [
+            1394100,
+            1395050
+          ],
+          [
+            1419124,
+            1420324
+          ],
+          [
+            1457698,
+            1458437
+          ],
+          [
+            1473077,
+            1474277
+          ],
+          [
+            1504620,
+            1505551
+          ],
+          [
+            1542991,
+            1544191
+          ],
+          [
+            1576797,
+            1578142
+          ]
+        ],
+        "wav_sha256": {
+          "f01s001-001": "ae5c5c89125c31687a8c7d4ab3c632bbae4b1f4f4c5d83104bade3dd93b3c0ca",
+          "f01s001-002": "0175674d4b3b2231ae42d1287566a238d816871cd67048a21ec8ba8e85f800b1",
+          "f01s001-003": "fc79e0c6603b442f8f2f715661b34ac8e2c2283f0cd9c8f28b7c960c7ad9ef57",
+          "f01s001-004": "d4bf97285ea9883282317c7f06988545865e85a9a56b42dde64e6e64e2841645",
+          "f01s001-005": "83e53e6d2d7cb40d7d6b66528fa6768492f10381de94f96e56f79aec4480af46",
+          "f01s001-006": "d8df3e435d74f286e224a04f81f79d3a8afbc93b8e2317ce388e36f679665617",
+          "f01s001-007": "fbe27c19a1c4b65e57cf7ffeaf8a5e0aebd2663a73418400676507fdf13a5802",
+          "f01s002-001": "7ff04d0ae93b27e85c54541e25d162d50f428c9e3cdae2c70b5997f7ea1f0f0f",
+          "f01s002-002": "72b76aa53d11ae3fdc6c816e82d6fb8b5f94458a5266922e83b8dcef7f0a41ce",
+          "f01s002-003": "d7119c15cb7b1f4e03b6787f56d155c7ee4f0290384ade7296ddab4ecbde7a11",
+          "f01s002-004": "63461f42f66d6644785eb3733b42d3597efd0dd877773e780908cf775ca637a7",
+          "f01s002-005": "ab99f6d2dede296f05ff79df1e6545cc8edf836af72f14fcefbf219e347ea675",
+          "f01s003-001": "6a72f009cfc46baa93e10db18b9240af5c31656a1a5c3c238d0228a68c8aac81",
+          "f01s003-002": "a58a3ea194dacfef8f8090292f77f20c3eafa806d4e2739168066bd6d2e4655a",
+          "f01s003-003": "2f9ce74ab67e20858e102857d16453d03ef3ec815c0c4b63515899db92b791cb",
+          "f01s003-004": "b29282911b380235c285e348bcc46460951d6c0361210491cf5825c493e333bb",
+          "f01s003-005": "3b030d1a2f02d0e833bc6994a78279b3fa75be167525f46f2a86937c276dd38b",
+          "f01s003-006": "0860fd64d7373e0d987206a04377c1a26fc9d00b0d1103c7c0939fc1cfed9d3c",
+          "f01s003-007": "a0e14abc65f001fba7404ecb6ffc215773b20c70b3c06daa7289d1d859f32c2a",
+          "f01s003-008": "657296ff12dfbfa0f48c6ff9efa3f68c2e3aa9106cf3f44b3ad4b30fc4e2fb34",
+          "f01s004-001": "db3f46bc8ad739383b44ed26971536d8fbea01d8f38bcc04469b677e9c9baae7",
+          "f01s004-002": "f76862ce6210701f972faa46708b905003b032da01af2ccc69cb88d2d48f936b",
+          "f01s004-003": "56282cb091d8d927e6d94f63fa22725c8160a9f1832758c473759badc8026030",
+          "f01s004-004": "8325aa8480dafb592d8b49bf939f86e7350b55c7238b92d6d33fc28036fb3e67",
+          "f01s004-005": "12ba11d54e26d5a6223d13f1a99e4809df6aaaae8db09e88a272a69c58440c07",
+          "f01s004-006": "00c839fc60396d5dfb9e5098102562749c8439aac489c5baeba4154bc6bc0d0f",
+          "f01s004-007": "97eca5f86459d5706c6b54c8e1b5adc6706e03fde5d7b0d881629b9413d70deb",
+          "f01s005-001": "2f35f60c8f3069fc4a53b23e46d6b7fac148a13d7923ada6f15871db9a20f027",
+          "f01s005-002": "0a82118b71c66817cec0ae536fa3fe84d4626184b5e0f37e4f38ecb3cd182f2a",
+          "f01s005-003": "be2af30f38bbeceaea859e449ee0d0a9ecabbba0beccb2dac695287116bde2c7",
+          "f01s005-004": "0077b646fbea874db59ded00232c33c3c06812f87f8ca9fc52a83b239ac5aca8",
+          "f01s005-005": "febb9f38f886bcf8e40a77f1ccfd72b538a24d66aa970d847d25ec520b8383df",
+          "f01s005-006": "b914649789f8cfb34aae700f4400aa5accaee860d07ae3a6c5d6b65d7406096f",
+          "f01s005-007": "09ee555df7b52bcfde531478f4a6053f9f517cbf3146d658f3d2cba6879b5bad",
+          "f01s005-008": "3a6d5cc35763993f08d939bf5db3344cb944b6767a6a5e44e6e4fbeb6f08f7f4",
+          "f01s005-009": "592a4b2bb0db0271b0e4b8b8261ea62d5d948af02f8923a9ec8a23d6c0c2b29e",
+          "f01s005-010": "cd937ed13bb7308906c3ad95ed2e8c42d7286b65d98a29652d52c729ae5a8897",
+          "f01s005-011": "3fdf708d233aee5d998ff381da2e91cb2207ea334d654cab0beafb09d61ee903",
+          "f01s005-012": "d220669a1a8a03b0a905ce92e94a05d4b023c5238f313094fe9f5259f9949746",
+          "f01s005-013": "226d4aa7c6dc46dd1866f6b23f8c2d5d92f2a0dfdbc9e3254abb46f23e6bfbf6",
+          "f01s005-014": "6ced34d8f0853f88f8f7ece449a0f6374b5203c4bd5316d26c330a1124b7073e",
+          "f01s005-015": "234e625ef6550e0aba55563d2591608c3efe99f7f0ea3df7a7041764d5dbddf8",
+          "f01s006-001": "21fe2282072341ce2a58304fb73bba8c85788dfaa4eca142c39b271f1419da7f",
+          "f01s006-002": "3a9332712642b0f47a0257619e649554f244ab43a67a17057abf54a0c928ca4d",
+          "f01s006-003": "40a1e63262aa38cb8f1a175e5faf37670c76bcd5c7053e3ce3410a371319573f",
+          "f01s006-004": "2d55de06cb924eaf4cc5b8828bb95a25a7ddd3fac2a1c2c06d478d65dccdddd3",
+          "f01s006-005": "079aed5c779f528c8f0747f34a3662a3eca46a220beb29df93edacfcc941da5f",
+          "f01s006-006": "679aad046d04bd221a707b8e4f71e5ffa8958852046e089e59345e190179cec9",
+          "f01s007-001": "09d14e9e6e6fd9d166f2348fb313f7ce6f9bfa8cce623844b994fb8beab6ba76",
+          "f01s007-002": "aa04e62d7dd45ce8d161649663b32b9d2a848bcef2ea43b56010a82dc1824b8b",
+          "f01s007-003": "49d2afecd87eed0a11e5fbf533305406f48308ef5dc6cfb4d078fb9230d96202",
+          "f01s007-004": "bf350503f322270291e2d180a7b980d8c1c8fafc4acb2ed243309c6408ffd0a1",
+          "f01s008-001": "4473dae2b8843be99f745daa54beb4043ea4a4f781d63418a7387a6b8ba04002",
+          "f01s008-002": "a54a9a8db068c8dac531686e8b732a32bb4f9d7dd8833f6b356ac7524cc8f917",
+          "f01s008-003": "2b6c4526ec05958de5cc594becb90319aace3e8f024c6e71e2ee85cfb7b4f838",
+          "f01s008-004": "1cf95e1a8e6cd586253ea806bb7dc538d2977ecf4edf5dc20d4bca1e6671d707",
+          "f01s009-001": "72b65feb40cf586bd657f64d12858abe5a2cb31ec733d1ffca155796750b2af4",
+          "f01s009-002": "ac7b74c9da75ea7d5ab353c06a8413e1db66349b543ae2ec93ef16a7a8bc85dd",
+          "f01s009-003": "72d7f4d59eba7cb092b6dd18de71b6befbfc5bb8ddb1aeff872208232ed0565c",
+          "f01s009-004": "a90ba5d5c991194b04d86324846b6b9f4b114a79a9ffdfdc40c7f6a94e5679cd",
+          "f01s009-005": "5d9c72a02b5c8fab3b907bab68053aa64066a9d14903b6c6b15b29855dd562f8",
+          "f01s010-001": "951ca515b5f266ac2bbb419fe466bd5fe43276d7351c7accc51ab15966b87920",
+          "f01s010-002": "f496d1c390a651f8997b7c2f5f3d781b4da2119e855519acd47d78cb8cd75607",
+          "f01s010-003": "4169128c431e0d0bc9b4241972ddb2567f7bbd707c23822194ddcd656560e769",
+          "f01s010-004": "aac3d590b3db25b8219df45c9a7e1b7031e09bdbab2bb14c1064d927bbfe8e3f",
+          "f01s010-005": "60f67bc01bdc169df78f8ca42dcf3c1ee536ca41d2eb71a1b8b94364538c995c",
+          "f01s010-006": "87de7e1405e684e33c98042688333628ef7ed8708c3aff241a03cc2c53e3fb0d",
+          "f01s010-007": "561e7517b2731dfacdf88b5789e531ccd64025795f74b56d8bce7d7a350409e5",
+          "f01s010-008": "270bb671cd05b98c45ab89f9a6432aaf5bdae65e45243c2ab541018673582dcb",
+          "f01s010-009": "8c8c20f3c6eeb7338e031e8bc69fe4206407a74f2fb275f8a9afa3075c246e32",
+          "f01s011-001": "60569c5cf2598c55e2343b20b5451d296360e3c90a8537d3a937c39b97c492f1",
+          "f01s011-002": "9105fb3e422f714eff85f22d7134a4dffaf073fa6a703eea10478191b20adb73",
+          "f01s011-003": "ea8eca5ae9804ca154f1b62e6bc1234d2b7a3d0e5f1442e4e7df72894555b7b2",
+          "f01s011-004": "97abee37134ef5b36ac775520df68851c731154a8638e5da13f3a7e640df2e40",
+          "f01s011-005": "a847ef31b661fbacebb762d42cf56f36fffa9277b1c40939bde06df56bab4aad",
+          "f01s011-006": "501bcf9072e740df3ded48d8dfbe29c3fc0c8b38a1ded22e960b1e97f24aa269",
+          "f01s011-007": "2afb4c50d03c36b62fce432207c08a8ef0b8503e06f4afa0a1fa9b5ae0ba0730",
+          "f01s011-008": "f99ebb5455c03654f15ec5154893e6b9f94fd581179fe3cf2a8c0f49c6f69303",
+          "f01s011-009": "285c5c215a795d6d515330554018aa9f1c185d5a84935cb7a0a1782e63516d36",
+          "f01s012-001": "6b0fe978dc0e633ea16491ae936e9bcd96935f0f6e39ee903636af45b1e00dd9",
+          "f01s012-002": "789f0cae98606ec8f83010a81095672bd3acfcf5d37143c3c1f2d1aa40d3abb2",
+          "f01s012-003": "960c4ebbf874ddb2461c8773acc7e483d7bff2fb787c7b7b2e45b01f41a48474",
+          "f01s012-004": "6bd0fc48bd6bf4454bfc585fabc98d6187540861188f54e9afcac54d242e95d7",
+          "f01s012-005": "152fa204941ce35b4cad9e049f9fd9a53c1f0941817432348ca5cd05d91d4505",
+          "f01s012-006": "41c1ea8551aa35429245bc577f5db5ba450c692efb533582ee68956b410dbd0f",
+          "f01s013-001": "c165bdf181f8b2177eac9106536a529516880e30a0ca87b0e67a69cbe7ba45a0",
+          "f01s013-002": "25cae4044d98029d8fd2694f82a8e9291a2aafd0cf336bb9ac1937b57efbecf1",
+          "f01s013-003": "c8e61083e0f0deefeb62a17f867c70a53785d422c114721bf1ac7a6353db7f49",
+          "f01s013-004": "95f0eb704c514ced2e0fc985dee77f48bb141bf7da5c396f0b9ff5514a85d8e0",
+          "f01s013-005": "de42177f535147e69f34335293ff599ca3182be11118c29cbfe8f3cd8963ed8e",
+          "f01s013-006": "702add3d4fa3959ae2a54eb7cbc1e0e43d3c4e27e72e78e35a36bfefae3d237e",
+          "f01s014-001": "57935846950c4358b9503985ffbf1536133edf6ddc2b3e23cd635cd23dd63b2f",
+          "f01s014-002": "9adf40aff5ec6f51c8073b0d42a9911344214f3e32c50f57054ed13dc26ec60c",
+          "f01s014-003": "d57f20937e43dbbf585ae537f6ca0ff2d51c3b6cf819ce474a44d09433ed3f77",
+          "f01s014-004": "28b93bab348bc5738916e9f6cb3e1df93946237eb50e9d1297c92a16a887b371",
+          "f01s014-005": "dfa0a247a7f2d1c07f1903d3531e31ab9a73f82930b67039d4755d9d364f5dc2",
+          "f01s015-001": "4539fc13c1e50b6e191d657c5bbf09ac6c5a3435350ff567a05af49fa20d8321",
+          "f01s015-002": "13678297826ac4e72aff3dca465ad1d2d16ebc4f612be94d1c10265d07025b25",
+          "f01s015-003": "a4c79eaa1c575d2514ad858f7d0a32934d772ede5ecce06c36058370e040089f",
+          "f01s015-004": "139d784b225a9bc6a77fdc6aa04715139c0c5c5e27ebc713464699629e901879",
+          "f01s015-005": "fdc305066d49c6cdc0a460a577f9ecd077fe108c1b2ce68084b50d24cda0b977",
+          "f01s015-006": "7020bd4abc5999e91aba5a13b42585c334a3994ca07864ddbd02a545d4911f1a",
+          "f01s015-007": "592610d8b8b582e9f1fb4d161b8c290906321a775ffc06699f0448080988e373",
+          "f01s016-001": "a850c166028430499bac2b75914eb66f69e899917df53a0c47b180cf9543ea63",
+          "f01s016-002": "7ec3e80fec61c0aaa85906add69d9611c42e6731e80d344e45c9838808c8dfbe",
+          "f01s016-003": "65d71601551e5d474d7dc33d32ee95746c3647a7f217f4df4f3475760847bf4e",
+          "f01s016-004": "219544765092584cb866e0e4dbb80d702d335c5e3a244df8aea7a849b1c95cee",
+          "f01s016-005": "5759e164a4809ad9501d842466258440b68e32d9a900202af16cb3006bc52c7c",
+          "f01s016-006": "7e3d6d7d91088cfabca66d5848b93c50d9f9e46625484f12033528e5478b3e56",
+          "f01s016-007": "7d84c17dbcd893fd6e053642590d66571a47d553048060305c3538f1950cef6b",
+          "f01s017-001": "6419f2e711e7ac29e9e4b798cbe440b03603b9699886e82d7cbe2d790c650abd",
+          "f01s017-002": "ef6b6d0ffa5b86acfc1003a1195047a574ad552f1bf89f81edb1a29090481c7b",
+          "f01s017-003": "f51861a7d69137d1d6a50bf2837c379646d4d14c876db97264539cb620e428fa",
+          "f01s017-004": "a58d17d64e35410cf0355d9c2e44b8cd5b3114b3bb5489b9f0096b9b0ee8d535",
+          "f01s018-001": "8a6eee224314a32d9952ae5c87734db03e118e2b9ce7882327d49e35806dc050",
+          "f01s018-002": "2cbd849397376128a7c3acd5a07c827c5dd88923baf6a4f0bf1afdf61cb5efe7",
+          "f01s018-003": "38d004700ba6affcaccd10f821796c20582ee67f73ebdf64bf0be787bd9cd6f9",
+          "f01s018-004": "93df397e7fa2f24ccdbc6b2c62634864e15b845677596dc2c088d9b05ca89f08",
+          "f01s018-005": "91f5949cb964be1952f56873a15c9aee7e1d20cdb4757ee7c6b7db148d2d7f6d",
+          "f01s018-006": "88ba2f961a16ee0de8e5ba36d75a3c58e7717621083650ebd7f72a92c1d2a815",
+          "f01s018-007": "4123eb9fdc002dc9a006f737b52017818dafc15c51d94bc51155c91e7ca6e319",
+          "f01s018-008": "b7350ea83f79e5502fe03bfa48c9206f9aee333687212aaa9de6d12e395dc524",
+          "f01s019-001": "c676ef21a17217cc112c0331a257fd46b7f9dfe5cd0f0f35127f28b7f361d6dd",
+          "f01s019-002": "f0ae879fde334972fecfd254ee5af98a99895b1da2ccade2c17bcb8a48b74706",
+          "f01s019-003": "cf9e467e47566f5f00d7882a1314addfa03258199cf88ec2efac4c6a6f6d7ebc",
+          "f01s019-004": "ae57c5263cf66a3353eb3e50fbcb0d92643c24062b1778f07792459f74434f5c",
+          "f01s019-005": "44655c657a6aa7e850a0ffc93c25e297fe39dac0d1f8ba8523713453e2f6a725",
+          "f01s019-006": "e16bab26399e139b3118f00fc9b04f54dcca6cd8953a8bc38c8cee9aecb1d7d6",
+          "f01s020-001": "aaf1313ca22e0f2315484b278c8ab6827ab70b1e8e06a6a4e2f032513bd7d057",
+          "f01s020-002": "73c82a7f265b1fcfc8f1187e19d25ddb0550d8dede22e138399eb1801f02c4be",
+          "f01s020-003": "ed74653a6f89a28bd2901353f87c5f7bd82689d0337fdb5b35db118cd9541783",
+          "f01s020-004": "3e3e297f5cb22a9a86563fe71b02b82a26bd1e23e4605fd21ccbe3dd133651ed",
+          "f01s020-005": "77d2fe40520a5bca30277e6d11f9ca644eb72ba9bc2bb3e7262e63fa2c8f167a",
+          "f01s021-001": "0f3ccce04d5d5b369d1606aed7b9e5778831e887318dad2b60db99085241c584",
+          "f01s021-002": "398b956c7bc56e898f1f13cc5fd0dc5c493d77256fbcaba2d1bd0cfb95654a36",
+          "f01s021-003": "80be98e7aca9c9b7ea6405302bb9d425b58140f5843f76534637e62c919863a2",
+          "f01s021-004": "4d2919459666ec3ab9a4b286d42c33510d79f629462a6b1699e311981a9daae2",
+          "f01s021-005": "5bbaeab7ec04958c87633c43c610ff03230b8e67ae3bb1a17497c76427614eed",
+          "f01s022-001": "c9fbf9f8da19751f57f4a8df16c194f2ebd734d44ec47c1bb7f5e4d41bede242",
+          "f01s022-002": "f788fafd574146651a9b85de2a71cd424a3381a6601764440289beeb7cab9afd",
+          "f01s022-003": "fcb5793757c5e89ade91cfbb1db2bc82de4796cf108875ba71656b9bbabf0fe3",
+          "f01s022-004": "4f706aa6a417bd5efc27cf8fe5b51d317c9468827749b2e9704b49f1058b26be",
+          "f01s022-005": "2a2f33a0adcd11fa36ff3c2216b657c0871926cb7f089913c7d164e6d7b5dc54",
+          "f01s022-006": "68784873800565d92c083ace026c328f67680870592ab292e6158d4f3e0eb1dc",
+          "f01s023-001": "7f8017cad25ae065e802ab85ca1ccbe7e6bc7deb696e5bf0006dc2b5ce9f9b46",
+          "f01s023-002": "7264d3f93552e2092bcfbcc59f0a8ab5a84f405faf91ebffc1e5828921fcb049",
+          "f01s023-003": "c9ab0056e66b1987fbff4c7e60bcec413e8ca2b2bf616b44f6913dabcf4657a5",
+          "f01s023-004": "db6364adffeb96264b4cea2dd6b94d9a487c399b8e35e3fca14634ebeca04c2f",
+          "f01s024-001": "1f721ccaefcb380dcd17a2ebffb5d12dd7df6d86d905a77a7e28ef42cb6c1e23",
+          "f01s024-002": "122cf3d22328c787bca0618cb1e7c9ca6d032ba3507f2deb098a1f01e687b854",
+          "f01s024-003": "c6b4bd2263bb2748ef39ea43b95e59f0b797fc3b0e6297f97bf2628b2bf047d7",
+          "f01s024-004": "db4a9d1216d34a84ed0e819f9a44b000a3f2ce0c96f2378160dd4dcdd5c83a07",
+          "f01s024-005": "8e2ee018f66f8c3d31e568659d1bd96de6085812bc6d3b444652f2798669c5f5",
+          "f01s024-006": "51ea7d18c98bc3e18854df966cabd8b979081873f2ac90674c2bc40eb426316f",
+          "f01s025-001": "1aefde425d9a6b7e7bc6a262f437033df8bf08ecbfdeb7157820fdf3c324c149",
+          "f01s025-002": "7581153f66d142632b369d96b4c8308d13d517b75dc95dc168fccfdfd3c35675",
+          "f01s025-003": "4589e72bdbd63de48f52f6d2799bb351a5025f4e2f788ddd1c5d4be444606dcd",
+          "f01s025-004": "1efe6ddff189d62a899cf0acac956c23ccae44a49bfa15e628e3d055fce0be03",
+          "f01s025-005": "c545bd5b5821b52a917deff35d71fdb91a27ed77e3b40b1b3e2947cb88b8b4e6",
+          "f01s026-001": "4ceac1a0e1ca7221672c870988bbcf77a074e1bceafc8507d10d3173c0573b54",
+          "f01s026-002": "b20daf729cc09105d8e827c0e8e2f3a8aaf1047e9b59ae0f83df7428f5b12278",
+          "f01s026-003": "18fdde15737cc6213c1ade9f75750e0da81070b24723946a470cbfe81667cb43",
+          "f01s026-004": "93b465155c123cb7e2670174e94a5861608950214aa0a7e47a8a73d9956e9e0a",
+          "f01s026-005": "51f58df16ad06640f2ff9f388320284457b823e9f9fb1399841a7cb934f74dfe",
+          "f01s026-006": "9068e36f44538f9e45fe7fd92beae8e301485d34b721de3cd36a9259041d93e5",
+          "f01s027-001": "bd38677ae08f072097890672fa8c99e91efe0e8836f16a9d6f602540a2a387ad",
+          "f01s027-002": "239ff24d5c19f6b7b9f1a481d4a1cf19ab3870a73a8c3eaaf571fe5500a2ce03",
+          "f01s027-003": "037fa2863db3c103d7745a708a4646de17a014ae300b05cdc78a48de21ce93f8",
+          "f01s027-004": "4e43f3c8898e7da3945ea63d0c832d42f18207eea2522c87f7f90cd9c2d847ba",
+          "f01s027-005": "328a6fe134be451c3327116dfe821692683c9d80d81a823929318e154c2e76e8",
+          "f01s027-006": "c40a1a9dfd4b2e7380f6b6391d8a0fe838481403bb3cf9e78283a4d33d403f92",
+          "f01s027-007": "2269152e4d1b9f57f1aba559438f9d05c41e964f3b684a932b927aee2d73113b",
+          "f01s028-001": "bde30f9cb95abc4bcb842c5aa6bb6139f6dde69d1abe7d6f5abeda81e9cb448c",
+          "f01s028-002": "ce37db835b5cbcf2f367afa4d1a84f49c4f61103c721f9088d684211d8fb8dbf",
+          "f01s028-003": "47aa7afb481014a6fe229724009ebfb9344a2519897aee0b6145dc086ad5df3c",
+          "f01s028-004": "c32a484549b00cf5ca8b2033e1964540c1cd5c6c74679f2cda585831329bb3ac",
+          "f01s028-005": "d26687bb99f52e3ef50a0dceff715cf6aa2db71763899615cc87017cc7f6fa60",
+          "f01s028-006": "ba1cfaa42a8696294cd13c6be0c78b1ad04b435d220c3af857d489582dafb78d"
+        }
+      }
+    }
+  },
+  "units": [
+    {
+      "chapters": [
+        {
+          "start_ms": 13460,
+          "title": "প্রথম পরিচ্ছেদ"
+        },
+        {
+          "start_ms": 756362,
+          "title": "দ্বিতীয় পরিচ্ছেদ"
+        }
+      ],
+      "mp3": "unit-001.mp3",
+      "segments": [
+        {
+          "anchor_id": "5ae3f322-1885-471d-9d78-efc3631102e8",
+          "end_ms": 15001,
+          "end_offset_chars": 15,
+          "start_ms": 13460,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "aaff1ef0-27fb-4531-9af2-d68ad1a36ba4",
+          "end_ms": 40956,
+          "end_offset_chars": 295,
+          "start_ms": 15001,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "f4a18f34-cfc5-4d6f-866d-54bfc9e7bf38",
+          "end_ms": 72252,
+          "end_offset_chars": 349,
+          "start_ms": 41738,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "d685e2f4-f9d0-47b9-b8cc-b1d35c0b0f01",
+          "end_ms": 88902,
+          "end_offset_chars": 168,
+          "start_ms": 73452,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "58d7e9da-73e5-4d57-9d8e-0b8abbab653c",
+          "end_ms": 124354,
+          "end_offset_chars": 385,
+          "start_ms": 88902,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "2a214ffa-775f-4c26-b987-244a04f7f986",
+          "end_ms": 140804,
+          "end_offset_chars": 173,
+          "start_ms": 125554,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "63bb6032-4455-49ea-93bd-6e7bc6d27935",
+          "end_ms": 192352,
+          "end_offset_chars": 597,
+          "start_ms": 140804,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "3c758678-cb63-4020-8cc2-27e8faee7e8f",
+          "end_ms": 254453,
+          "end_offset_chars": 693,
+          "start_ms": 193552,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "ed3d4e55-dbf0-48e3-bcf0-ec7a47f87876",
+          "end_ms": 280053,
+          "end_offset_chars": 257,
+          "start_ms": 255653,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "91cdcab3-7174-4af5-8a00-8beeec730835",
+          "end_ms": 343391,
+          "end_offset_chars": 654,
+          "start_ms": 280976,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "c9a1d81e-55d4-4c58-a8b3-089e529e0c39",
+          "end_ms": 383551,
+          "end_offset_chars": 447,
+          "start_ms": 344591,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "173eed26-0686-4fbb-87b3-e1c73d410634",
+          "end_ms": 429491,
+          "end_offset_chars": 511,
+          "start_ms": 384751,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "74d0f9fb-534f-4712-aed3-e2c91997af58",
+          "end_ms": 445652,
+          "end_offset_chars": 166,
+          "start_ms": 430691,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "f276b75f-ace1-4e02-99a6-119b7bf688b7",
+          "end_ms": 471252,
+          "end_offset_chars": 312,
+          "start_ms": 445652,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "cb731e7b-dde4-4fba-a5fb-f662a3f5f6bd",
+          "end_ms": 489784,
+          "end_offset_chars": 201,
+          "start_ms": 472452,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "659bdad0-a740-4347-b86b-3f2cd1d3058c",
+          "end_ms": 522225,
+          "end_offset_chars": 332,
+          "start_ms": 489784,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "3a378869-2907-494d-861b-3568dafe1d3c",
+          "end_ms": 537202,
+          "end_offset_chars": 155,
+          "start_ms": 523425,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "6b2f9663-0ec6-4acd-b7cc-99f8c14905ec",
+          "end_ms": 542088,
+          "end_offset_chars": 46,
+          "start_ms": 538041,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "c1cf40a4-736f-400c-a67c-67c21f6c866f",
+          "end_ms": 551940,
+          "end_offset_chars": 101,
+          "start_ms": 543053,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "f31f18bd-e30b-487d-8af7-e974a6974b55",
+          "end_ms": 603557,
+          "end_offset_chars": 612,
+          "start_ms": 552947,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "c8566b6b-1bcf-433a-ab53-01bc679f31c6",
+          "end_ms": 625573,
+          "end_offset_chars": 238,
+          "start_ms": 604757,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "147a31fb-630d-4ced-9565-adbeee75ab65",
+          "end_ms": 686362,
+          "end_offset_chars": 724,
+          "start_ms": 626479,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "23d04155-b1fc-454c-8299-ea71b691fd02",
+          "end_ms": 755162,
+          "end_offset_chars": 823,
+          "start_ms": 687562,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "c72bb354-1597-489f-9fc2-e9eb07bd0023",
+          "end_ms": 758199,
+          "end_offset_chars": 18,
+          "start_ms": 756362,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "2ed5e2aa-e325-4997-ac05-1a375a20f6d9",
+          "end_ms": 771949,
+          "end_offset_chars": 162,
+          "start_ms": 758199,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "a0294b59-54f4-49bf-a6c9-8532edfb5b06",
+          "end_ms": 799053,
+          "end_offset_chars": 320,
+          "start_ms": 772973,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "e45f1cb0-a5c3-4ab1-9cd1-818fc3a63bbe",
+          "end_ms": 822653,
+          "end_offset_chars": 241,
+          "start_ms": 800253,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "20102906-6af2-4103-adfd-5106aab384f6",
+          "end_ms": 844609,
+          "end_offset_chars": 242,
+          "start_ms": 823649,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "2f6b3225-82f1-4b5d-9bee-ca5ee7139f38",
+          "end_ms": 851589,
+          "end_offset_chars": 58,
+          "start_ms": 845809,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "40fb62f4-8c76-427f-bc1f-f3043f6cbf2e",
+          "end_ms": 859209,
+          "end_offset_chars": 92,
+          "start_ms": 851589,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "4a0ffceb-fe88-47fd-812c-c14b19214a5e",
+          "end_ms": 895251,
+          "end_offset_chars": 384,
+          "start_ms": 859209,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "d22f8438-8e98-4c09-9356-13dcefd56886",
+          "end_ms": 925710,
+          "end_offset_chars": 361,
+          "start_ms": 896451,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "e446f1ad-7894-40a1-9654-2b328ee7bd79",
+          "end_ms": 942236,
+          "end_offset_chars": 204,
+          "start_ms": 925710,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "d9004c70-9d93-4490-899f-708764fde167",
+          "end_ms": 952816,
+          "end_offset_chars": 111,
+          "start_ms": 943436,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "bc6730d4-f036-48f5-bc06-6923a25c6c78",
+          "end_ms": 977836,
+          "end_offset_chars": 272,
+          "start_ms": 952816,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "e8d6aef2-42c3-461b-9eb4-2fc31a0630b4",
+          "end_ms": 1006007,
+          "end_offset_chars": 334,
+          "start_ms": 979036,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "00c27c99-6be9-4547-b963-df313d930949",
+          "end_ms": 1042367,
+          "end_offset_chars": 414,
+          "start_ms": 1006843,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "8e6bd13c-3960-4a3e-9165-e23b44369c79",
+          "end_ms": 1072088,
+          "end_offset_chars": 346,
+          "start_ms": 1043567,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "31ae04e6-ebf0-4cd8-8471-746e632c2a76",
+          "end_ms": 1112027,
+          "end_offset_chars": 426,
+          "start_ms": 1072987,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "da7ed997-3d30-4b9c-976e-1276f3bf59a6",
+          "end_ms": 1125577,
+          "end_offset_chars": 131,
+          "start_ms": 1113227,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "e2748ea2-d30c-4fe5-8a82-89b62467ed33",
+          "end_ms": 1138637,
+          "end_offset_chars": 147,
+          "start_ms": 1125577,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "4cb994b5-fb53-4bd9-8ebd-a644a09b85c7",
+          "end_ms": 1174713,
+          "end_offset_chars": 426,
+          "start_ms": 1138637,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "a335e90b-c5a2-494c-b1bf-ff8eb7870c02",
+          "end_ms": 1203193,
+          "end_offset_chars": 310,
+          "start_ms": 1175913,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "f6c3bdd6-4979-4fdd-81ed-b51ccca2b8f5",
+          "end_ms": 1223348,
+          "end_offset_chars": 239,
+          "start_ms": 1204107,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "bda7db59-da2e-49ec-a3f6-3e76e0705738",
+          "end_ms": 1250468,
+          "end_offset_chars": 330,
+          "start_ms": 1224548,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "af1e07f7-0a70-4dca-9a6a-a2a0fe9305ac",
+          "end_ms": 1282661,
+          "end_offset_chars": 367,
+          "start_ms": 1251381,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "6d9d7731-3cad-4ca0-897d-dab89d93a384",
+          "end_ms": 1302196,
+          "end_offset_chars": 226,
+          "start_ms": 1283861,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "198ec137-4e0c-4356-8b63-0454ea5cc69e",
+          "end_ms": 1333455,
+          "end_offset_chars": 346,
+          "start_ms": 1302196,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "5b09708b-8da9-4a77-9613-90e66b052065",
+          "end_ms": 1378377,
+          "end_offset_chars": 468,
+          "start_ms": 1334655,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "cedca682-fe03-4962-87d9-8730e224d9f4",
+          "end_ms": 1432584,
+          "end_offset_chars": 599,
+          "start_ms": 1379577,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "8fad718c-4f1c-4aff-b225-584093d084ba",
+          "end_ms": 1452959,
+          "end_offset_chars": 220,
+          "start_ms": 1433784,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "888a0192-ea26-44f0-bd6a-cce931361c09",
+          "end_ms": 1486537,
+          "end_offset_chars": 357,
+          "start_ms": 1452959,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "e38b051a-b632-41e7-b862-42e20e837054",
+          "end_ms": 1518080,
+          "end_offset_chars": 317,
+          "start_ms": 1487737,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "b7f13567-9853-42b3-b37c-3a9a8c297cb7",
+          "end_ms": 1556451,
+          "end_offset_chars": 457,
+          "start_ms": 1519011,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "9640a46e-1353-4cc6-b576-dc25c7c8592f",
+          "end_ms": 1571831,
+          "end_offset_chars": 165,
+          "start_ms": 1557651,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "da8706aa-6d72-4318-8599-9ae37c91b761",
+          "end_ms": 1596212,
+          "end_offset_chars": 243,
+          "start_ms": 1571831,
+          "start_offset_chars": 0
+        },
+        {
+          "anchor_id": "3c3358e5-1b98-4e41-a7b1-90ff9ab92e09",
+          "end_ms": 1624402,
+          "end_offset_chars": 302,
+          "start_ms": 1596212,
+          "start_offset_chars": 0
+        }
+      ],
+      "sentences": [
+        {
+          "anchor_id": "5ae3f322-1885-471d-9d78-efc3631102e8",
+          "end_ms": 15001,
+          "sentence_index": 0,
+          "start_ms": 13460
+        },
+        {
+          "anchor_id": "aaff1ef0-27fb-4531-9af2-d68ad1a36ba4",
+          "end_ms": 20513,
+          "sentence_index": 0,
+          "start_ms": 15001
+        },
+        {
+          "anchor_id": "aaff1ef0-27fb-4531-9af2-d68ad1a36ba4",
+          "end_ms": 24767,
+          "sentence_index": 1,
+          "start_ms": 21396
+        },
+        {
+          "anchor_id": "aaff1ef0-27fb-4531-9af2-d68ad1a36ba4",
+          "end_ms": 40956,
+          "sentence_index": 2,
+          "start_ms": 25404
+        },
+        {
+          "anchor_id": "f4a18f34-cfc5-4d6f-866d-54bfc9e7bf38",
+          "end_ms": 52491,
+          "sentence_index": 0,
+          "start_ms": 41738
+        },
+        {
+          "anchor_id": "f4a18f34-cfc5-4d6f-866d-54bfc9e7bf38",
+          "end_ms": 72252,
+          "sentence_index": 1,
+          "start_ms": 53360
+        },
+        {
+          "anchor_id": "d685e2f4-f9d0-47b9-b8cc-b1d35c0b0f01",
+          "end_ms": 80423,
+          "sentence_index": 0,
+          "start_ms": 73452
+        },
+        {
+          "anchor_id": "d685e2f4-f9d0-47b9-b8cc-b1d35c0b0f01",
+          "end_ms": 88902,
+          "sentence_index": 1,
+          "start_ms": 81066
+        },
+        {
+          "anchor_id": "58d7e9da-73e5-4d57-9d8e-0b8abbab653c",
+          "end_ms": 95532,
+          "sentence_index": 0,
+          "start_ms": 88902
+        },
+        {
+          "anchor_id": "58d7e9da-73e5-4d57-9d8e-0b8abbab653c",
+          "end_ms": 113017,
+          "sentence_index": 1,
+          "start_ms": 96434
+        },
+        {
+          "anchor_id": "58d7e9da-73e5-4d57-9d8e-0b8abbab653c",
+          "end_ms": 124354,
+          "sentence_index": 2,
+          "start_ms": 114058
+        },
+        {
+          "anchor_id": "2a214ffa-775f-4c26-b987-244a04f7f986",
+          "end_ms": 140804,
+          "sentence_index": 0,
+          "start_ms": 125554
+        },
+        {
+          "anchor_id": "63bb6032-4455-49ea-93bd-6e7bc6d27935",
+          "end_ms": 143541,
+          "sentence_index": 0,
+          "start_ms": 140804
+        },
+        {
+          "anchor_id": "63bb6032-4455-49ea-93bd-6e7bc6d27935",
+          "end_ms": 147853,
+          "sentence_index": 1,
+          "start_ms": 144154
+        },
+        {
+          "anchor_id": "63bb6032-4455-49ea-93bd-6e7bc6d27935",
+          "end_ms": 152149,
+          "sentence_index": 2,
+          "start_ms": 148619
+        },
+        {
+          "anchor_id": "63bb6032-4455-49ea-93bd-6e7bc6d27935",
+          "end_ms": 161073,
+          "sentence_index": 3,
+          "start_ms": 152619
+        },
+        {
+          "anchor_id": "63bb6032-4455-49ea-93bd-6e7bc6d27935",
+          "end_ms": 166306,
+          "sentence_index": 4,
+          "start_ms": 161988
+        },
+        {
+          "anchor_id": "63bb6032-4455-49ea-93bd-6e7bc6d27935",
+          "end_ms": 192352,
+          "sentence_index": 5,
+          "start_ms": 167142
+        },
+        {
+          "anchor_id": "3c758678-cb63-4020-8cc2-27e8faee7e8f",
+          "end_ms": 214940,
+          "sentence_index": 0,
+          "start_ms": 193552
+        },
+        {
+          "anchor_id": "3c758678-cb63-4020-8cc2-27e8faee7e8f",
+          "end_ms": 220512,
+          "sentence_index": 1,
+          "start_ms": 216007
+        },
+        {
+          "anchor_id": "3c758678-cb63-4020-8cc2-27e8faee7e8f",
+          "end_ms": 248660,
+          "sentence_index": 2,
+          "start_ms": 221430
+        },
+        {
+          "anchor_id": "3c758678-cb63-4020-8cc2-27e8faee7e8f",
+          "end_ms": 254453,
+          "sentence_index": 3,
+          "start_ms": 249453
+        },
+        {
+          "anchor_id": "ed3d4e55-dbf0-48e3-bcf0-ec7a47f87876",
+          "end_ms": 265130,
+          "sentence_index": 0,
+          "start_ms": 255653
+        },
+        {
+          "anchor_id": "ed3d4e55-dbf0-48e3-bcf0-ec7a47f87876",
+          "end_ms": 269111,
+          "sentence_index": 1,
+          "start_ms": 265748
+        },
+        {
+          "anchor_id": "ed3d4e55-dbf0-48e3-bcf0-ec7a47f87876",
+          "end_ms": 280053,
+          "sentence_index": 2,
+          "start_ms": 269911
+        },
+        {
+          "anchor_id": "91cdcab3-7174-4af5-8a00-8beeec730835",
+          "end_ms": 290596,
+          "sentence_index": 0,
+          "start_ms": 280976
+        },
+        {
+          "anchor_id": "91cdcab3-7174-4af5-8a00-8beeec730835",
+          "end_ms": 296531,
+          "sentence_index": 1,
+          "start_ms": 291222
+        },
+        {
+          "anchor_id": "91cdcab3-7174-4af5-8a00-8beeec730835",
+          "end_ms": 312538,
+          "sentence_index": 2,
+          "start_ms": 297138
+        },
+        {
+          "anchor_id": "91cdcab3-7174-4af5-8a00-8beeec730835",
+          "end_ms": 318957,
+          "sentence_index": 3,
+          "start_ms": 313171
+        },
+        {
+          "anchor_id": "91cdcab3-7174-4af5-8a00-8beeec730835",
+          "end_ms": 320211,
+          "sentence_index": 4,
+          "start_ms": 319532
+        },
+        {
+          "anchor_id": "91cdcab3-7174-4af5-8a00-8beeec730835",
+          "end_ms": 324487,
+          "sentence_index": 5,
+          "start_ms": 320898
+        },
+        {
+          "anchor_id": "91cdcab3-7174-4af5-8a00-8beeec730835",
+          "end_ms": 329430,
+          "sentence_index": 6,
+          "start_ms": 325233
+        },
+        {
+          "anchor_id": "91cdcab3-7174-4af5-8a00-8beeec730835",
+          "end_ms": 332827,
+          "sentence_index": 7,
+          "start_ms": 330903
+        },
+        {
+          "anchor_id": "91cdcab3-7174-4af5-8a00-8beeec730835",
+          "end_ms": 335268,
+          "sentence_index": 8,
+          "start_ms": 333552
+        },
+        {
+          "anchor_id": "91cdcab3-7174-4af5-8a00-8beeec730835",
+          "end_ms": 340116,
+          "sentence_index": 9,
+          "start_ms": 336209
+        },
+        {
+          "anchor_id": "91cdcab3-7174-4af5-8a00-8beeec730835",
+          "end_ms": 341668,
+          "sentence_index": 10,
+          "start_ms": 341085
+        },
+        {
+          "anchor_id": "91cdcab3-7174-4af5-8a00-8beeec730835",
+          "end_ms": 343391,
+          "sentence_index": 11,
+          "start_ms": 343388
+        },
+        {
+          "anchor_id": "c9a1d81e-55d4-4c58-a8b3-089e529e0c39",
+          "end_ms": 346779,
+          "sentence_index": 0,
+          "start_ms": 344591
+        },
+        {
+          "anchor_id": "c9a1d81e-55d4-4c58-a8b3-089e529e0c39",
+          "end_ms": 366214,
+          "sentence_index": 1,
+          "start_ms": 347232
+        },
+        {
+          "anchor_id": "c9a1d81e-55d4-4c58-a8b3-089e529e0c39",
+          "end_ms": 373869,
+          "sentence_index": 2,
+          "start_ms": 366956
+        },
+        {
+          "anchor_id": "c9a1d81e-55d4-4c58-a8b3-089e529e0c39",
+          "end_ms": 379652,
+          "sentence_index": 3,
+          "start_ms": 374506
+        },
+        {
+          "anchor_id": "c9a1d81e-55d4-4c58-a8b3-089e529e0c39",
+          "end_ms": 383551,
+          "sentence_index": 4,
+          "start_ms": 380200
+        },
+        {
+          "anchor_id": "173eed26-0686-4fbb-87b3-e1c73d410634",
+          "end_ms": 399229,
+          "sentence_index": 0,
+          "start_ms": 384751
+        },
+        {
+          "anchor_id": "173eed26-0686-4fbb-87b3-e1c73d410634",
+          "end_ms": 420341,
+          "sentence_index": 1,
+          "start_ms": 400163
+        },
+        {
+          "anchor_id": "173eed26-0686-4fbb-87b3-e1c73d410634",
+          "end_ms": 429491,
+          "sentence_index": 2,
+          "start_ms": 420983
+        },
+        {
+          "anchor_id": "74d0f9fb-534f-4712-aed3-e2c91997af58",
+          "end_ms": 445652,
+          "sentence_index": 0,
+          "start_ms": 430691
+        },
+        {
+          "anchor_id": "f276b75f-ace1-4e02-99a6-119b7bf688b7",
+          "end_ms": 471252,
+          "sentence_index": 0,
+          "start_ms": 445652
+        },
+        {
+          "anchor_id": "cb731e7b-dde4-4fba-a5fb-f662a3f5f6bd",
+          "end_ms": 478104,
+          "sentence_index": 0,
+          "start_ms": 472452
+        },
+        {
+          "anchor_id": "cb731e7b-dde4-4fba-a5fb-f662a3f5f6bd",
+          "end_ms": 489784,
+          "sentence_index": 1,
+          "start_ms": 479137
+        },
+        {
+          "anchor_id": "659bdad0-a740-4347-b86b-3f2cd1d3058c",
+          "end_ms": 511943,
+          "sentence_index": 0,
+          "start_ms": 489784
+        },
+        {
+          "anchor_id": "659bdad0-a740-4347-b86b-3f2cd1d3058c",
+          "end_ms": 522225,
+          "sentence_index": 1,
+          "start_ms": 512913
+        },
+        {
+          "anchor_id": "3a378869-2907-494d-861b-3568dafe1d3c",
+          "end_ms": 527936,
+          "sentence_index": 0,
+          "start_ms": 523425
+        },
+        {
+          "anchor_id": "3a378869-2907-494d-861b-3568dafe1d3c",
+          "end_ms": 537202,
+          "sentence_index": 1,
+          "start_ms": 528564
+        },
+        {
+          "anchor_id": "6b2f9663-0ec6-4acd-b7cc-99f8c14905ec",
+          "end_ms": 542088,
+          "sentence_index": 0,
+          "start_ms": 538041
+        },
+        {
+          "anchor_id": "c1cf40a4-736f-400c-a67c-67c21f6c866f",
+          "end_ms": 551940,
+          "sentence_index": 0,
+          "start_ms": 543053
+        },
+        {
+          "anchor_id": "f31f18bd-e30b-487d-8af7-e974a6974b55",
+          "end_ms": 565005,
+          "sentence_index": 0,
+          "start_ms": 552947
+        },
+        {
+          "anchor_id": "f31f18bd-e30b-487d-8af7-e974a6974b55",
+          "end_ms": 603557,
+          "sentence_index": 1,
+          "start_ms": 566006
+        },
+        {
+          "anchor_id": "c8566b6b-1bcf-433a-ab53-01bc679f31c6",
+          "end_ms": 625573,
+          "sentence_index": 0,
+          "start_ms": 604757
+        },
+        {
+          "anchor_id": "147a31fb-630d-4ced-9565-adbeee75ab65",
+          "end_ms": 628824,
+          "sentence_index": 0,
+          "start_ms": 626479
+        },
+        {
+          "anchor_id": "147a31fb-630d-4ced-9565-adbeee75ab65",
+          "end_ms": 640250,
+          "sentence_index": 1,
+          "start_ms": 629543
+        },
+        {
+          "anchor_id": "147a31fb-630d-4ced-9565-adbeee75ab65",
+          "end_ms": 649608,
+          "sentence_index": 2,
+          "start_ms": 641702
+        },
+        {
+          "anchor_id": "147a31fb-630d-4ced-9565-adbeee75ab65",
+          "end_ms": 655944,
+          "sentence_index": 3,
+          "start_ms": 650631
+        },
+        {
+          "anchor_id": "147a31fb-630d-4ced-9565-adbeee75ab65",
+          "end_ms": 666479,
+          "sentence_index": 4,
+          "start_ms": 656777
+        },
+        {
+          "anchor_id": "147a31fb-630d-4ced-9565-adbeee75ab65",
+          "end_ms": 686362,
+          "sentence_index": 5,
+          "start_ms": 667359
+        },
+        {
+          "anchor_id": "23d04155-b1fc-454c-8299-ea71b691fd02",
+          "end_ms": 700042,
+          "sentence_index": 0,
+          "start_ms": 687562
+        },
+        {
+          "anchor_id": "23d04155-b1fc-454c-8299-ea71b691fd02",
+          "end_ms": 731256,
+          "sentence_index": 1,
+          "start_ms": 701199
+        },
+        {
+          "anchor_id": "23d04155-b1fc-454c-8299-ea71b691fd02",
+          "end_ms": 755162,
+          "sentence_index": 2,
+          "start_ms": 732419
+        },
+        {
+          "anchor_id": "c72bb354-1597-489f-9fc2-e9eb07bd0023",
+          "end_ms": 758199,
+          "sentence_index": 0,
+          "start_ms": 756362
+        },
+        {
+          "anchor_id": "2ed5e2aa-e325-4997-ac05-1a375a20f6d9",
+          "end_ms": 768575,
+          "sentence_index": 0,
+          "start_ms": 758199
+        },
+        {
+          "anchor_id": "2ed5e2aa-e325-4997-ac05-1a375a20f6d9",
+          "end_ms": 771949,
+          "sentence_index": 1,
+          "start_ms": 769223
+        },
+        {
+          "anchor_id": "a0294b59-54f4-49bf-a6c9-8532edfb5b06",
+          "end_ms": 790125,
+          "sentence_index": 0,
+          "start_ms": 772973
+        },
+        {
+          "anchor_id": "a0294b59-54f4-49bf-a6c9-8532edfb5b06",
+          "end_ms": 799053,
+          "sentence_index": 1,
+          "start_ms": 790828
+        },
+        {
+          "anchor_id": "e45f1cb0-a5c3-4ab1-9cd1-818fc3a63bbe",
+          "end_ms": 813859,
+          "sentence_index": 0,
+          "start_ms": 800253
+        },
+        {
+          "anchor_id": "e45f1cb0-a5c3-4ab1-9cd1-818fc3a63bbe",
+          "end_ms": 822653,
+          "sentence_index": 1,
+          "start_ms": 815306
+        },
+        {
+          "anchor_id": "20102906-6af2-4103-adfd-5106aab384f6",
+          "end_ms": 829992,
+          "sentence_index": 0,
+          "start_ms": 823649
+        },
+        {
+          "anchor_id": "20102906-6af2-4103-adfd-5106aab384f6",
+          "end_ms": 839177,
+          "sentence_index": 1,
+          "start_ms": 830668
+        },
+        {
+          "anchor_id": "20102906-6af2-4103-adfd-5106aab384f6",
+          "end_ms": 844609,
+          "sentence_index": 2,
+          "start_ms": 839926
+        },
+        {
+          "anchor_id": "2f6b3225-82f1-4b5d-9bee-ca5ee7139f38",
+          "end_ms": 851589,
+          "sentence_index": 0,
+          "start_ms": 845809
+        },
+        {
+          "anchor_id": "40fb62f4-8c76-427f-bc1f-f3043f6cbf2e",
+          "end_ms": 859209,
+          "sentence_index": 0,
+          "start_ms": 851589
+        },
+        {
+          "anchor_id": "4a0ffceb-fe88-47fd-812c-c14b19214a5e",
+          "end_ms": 867672,
+          "sentence_index": 0,
+          "start_ms": 859209
+        },
+        {
+          "anchor_id": "4a0ffceb-fe88-47fd-812c-c14b19214a5e",
+          "end_ms": 873249,
+          "sentence_index": 1,
+          "start_ms": 868169
+        },
+        {
+          "anchor_id": "4a0ffceb-fe88-47fd-812c-c14b19214a5e",
+          "end_ms": 879871,
+          "sentence_index": 2,
+          "start_ms": 874153
+        },
+        {
+          "anchor_id": "4a0ffceb-fe88-47fd-812c-c14b19214a5e",
+          "end_ms": 889250,
+          "sentence_index": 3,
+          "start_ms": 880603
+        },
+        {
+          "anchor_id": "4a0ffceb-fe88-47fd-812c-c14b19214a5e",
+          "end_ms": 895251,
+          "sentence_index": 4,
+          "start_ms": 889786
+        },
+        {
+          "anchor_id": "d22f8438-8e98-4c09-9356-13dcefd56886",
+          "end_ms": 902078,
+          "sentence_index": 0,
+          "start_ms": 896451
+        },
+        {
+          "anchor_id": "d22f8438-8e98-4c09-9356-13dcefd56886",
+          "end_ms": 909436,
+          "sentence_index": 1,
+          "start_ms": 902488
+        },
+        {
+          "anchor_id": "d22f8438-8e98-4c09-9356-13dcefd56886",
+          "end_ms": 920438,
+          "sentence_index": 2,
+          "start_ms": 910196
+        },
+        {
+          "anchor_id": "d22f8438-8e98-4c09-9356-13dcefd56886",
+          "end_ms": 922757,
+          "sentence_index": 3,
+          "start_ms": 920814
+        },
+        {
+          "anchor_id": "d22f8438-8e98-4c09-9356-13dcefd56886",
+          "end_ms": 925710,
+          "sentence_index": 4,
+          "start_ms": 923745
+        },
+        {
+          "anchor_id": "e446f1ad-7894-40a1-9654-2b328ee7bd79",
+          "end_ms": 942236,
+          "sentence_index": 0,
+          "start_ms": 925710
+        },
+        {
+          "anchor_id": "d9004c70-9d93-4490-899f-708764fde167",
+          "end_ms": 945898,
+          "sentence_index": 0,
+          "start_ms": 943436
+        },
+        {
+          "anchor_id": "d9004c70-9d93-4490-899f-708764fde167",
+          "end_ms": 952816,
+          "sentence_index": 1,
+          "start_ms": 946502
+        },
+        {
+          "anchor_id": "bc6730d4-f036-48f5-bc06-6923a25c6c78",
+          "end_ms": 962973,
+          "sentence_index": 0,
+          "start_ms": 952816
+        },
+        {
+          "anchor_id": "bc6730d4-f036-48f5-bc06-6923a25c6c78",
+          "end_ms": 977836,
+          "sentence_index": 1,
+          "start_ms": 963973
+        },
+        {
+          "anchor_id": "e8d6aef2-42c3-461b-9eb4-2fc31a0630b4",
+          "end_ms": 986365,
+          "sentence_index": 0,
+          "start_ms": 979036
+        },
+        {
+          "anchor_id": "e8d6aef2-42c3-461b-9eb4-2fc31a0630b4",
+          "end_ms": 1006007,
+          "sentence_index": 1,
+          "start_ms": 987594
+        },
+        {
+          "anchor_id": "00c27c99-6be9-4547-b963-df313d930949",
+          "end_ms": 1017430,
+          "sentence_index": 0,
+          "start_ms": 1006843
+        },
+        {
+          "anchor_id": "00c27c99-6be9-4547-b963-df313d930949",
+          "end_ms": 1019600,
+          "sentence_index": 1,
+          "start_ms": 1018190
+        },
+        {
+          "anchor_id": "00c27c99-6be9-4547-b963-df313d930949",
+          "end_ms": 1023190,
+          "sentence_index": 2,
+          "start_ms": 1020650
+        },
+        {
+          "anchor_id": "00c27c99-6be9-4547-b963-df313d930949",
+          "end_ms": 1029350,
+          "sentence_index": 3,
+          "start_ms": 1024090
+        },
+        {
+          "anchor_id": "00c27c99-6be9-4547-b963-df313d930949",
+          "end_ms": 1042367,
+          "sentence_index": 4,
+          "start_ms": 1029960
+        },
+        {
+          "anchor_id": "8e6bd13c-3960-4a3e-9165-e23b44369c79",
+          "end_ms": 1054110,
+          "sentence_index": 0,
+          "start_ms": 1043567
+        },
+        {
+          "anchor_id": "8e6bd13c-3960-4a3e-9165-e23b44369c79",
+          "end_ms": 1072088,
+          "sentence_index": 1,
+          "start_ms": 1054430
+        },
+        {
+          "anchor_id": "31ae04e6-ebf0-4cd8-8471-746e632c2a76",
+          "end_ms": 1088250,
+          "sentence_index": 0,
+          "start_ms": 1072987
+        },
+        {
+          "anchor_id": "31ae04e6-ebf0-4cd8-8471-746e632c2a76",
+          "end_ms": 1104730,
+          "sentence_index": 1,
+          "start_ms": 1089090
+        },
+        {
+          "anchor_id": "31ae04e6-ebf0-4cd8-8471-746e632c2a76",
+          "end_ms": 1112027,
+          "sentence_index": 2,
+          "start_ms": 1105520
+        },
+        {
+          "anchor_id": "da7ed997-3d30-4b9c-976e-1276f3bf59a6",
+          "end_ms": 1125577,
+          "sentence_index": 0,
+          "start_ms": 1113227
+        },
+        {
+          "anchor_id": "e2748ea2-d30c-4fe5-8a82-89b62467ed33",
+          "end_ms": 1138637,
+          "sentence_index": 0,
+          "start_ms": 1125577
+        },
+        {
+          "anchor_id": "4cb994b5-fb53-4bd9-8ebd-a644a09b85c7",
+          "end_ms": 1141910,
+          "sentence_index": 0,
+          "start_ms": 1138637
+        },
+        {
+          "anchor_id": "4cb994b5-fb53-4bd9-8ebd-a644a09b85c7",
+          "end_ms": 1144560,
+          "sentence_index": 1,
+          "start_ms": 1143100
+        },
+        {
+          "anchor_id": "4cb994b5-fb53-4bd9-8ebd-a644a09b85c7",
+          "end_ms": 1174713,
+          "sentence_index": 2,
+          "start_ms": 1146110
+        },
+        {
+          "anchor_id": "a335e90b-c5a2-494c-b1bf-ff8eb7870c02",
+          "end_ms": 1197020,
+          "sentence_index": 0,
+          "start_ms": 1175913
+        },
+        {
+          "anchor_id": "a335e90b-c5a2-494c-b1bf-ff8eb7870c02",
+          "end_ms": 1203193,
+          "sentence_index": 1,
+          "start_ms": 1198320
+        },
+        {
+          "anchor_id": "f6c3bdd6-4979-4fdd-81ed-b51ccca2b8f5",
+          "end_ms": 1223348,
+          "sentence_index": 0,
+          "start_ms": 1204107
+        },
+        {
+          "anchor_id": "bda7db59-da2e-49ec-a3f6-3e76e0705738",
+          "end_ms": 1229390,
+          "sentence_index": 0,
+          "start_ms": 1224548
+        },
+        {
+          "anchor_id": "bda7db59-da2e-49ec-a3f6-3e76e0705738",
+          "end_ms": 1241270,
+          "sentence_index": 1,
+          "start_ms": 1229960
+        },
+        {
+          "anchor_id": "bda7db59-da2e-49ec-a3f6-3e76e0705738",
+          "end_ms": 1250468,
+          "sentence_index": 2,
+          "start_ms": 1242010
+        },
+        {
+          "anchor_id": "af1e07f7-0a70-4dca-9a6a-a2a0fe9305ac",
+          "end_ms": 1272850,
+          "sentence_index": 0,
+          "start_ms": 1251381
+        },
+        {
+          "anchor_id": "af1e07f7-0a70-4dca-9a6a-a2a0fe9305ac",
+          "end_ms": 1282661,
+          "sentence_index": 1,
+          "start_ms": 1273450
+        },
+        {
+          "anchor_id": "6d9d7731-3cad-4ca0-897d-dab89d93a384",
+          "end_ms": 1302196,
+          "sentence_index": 0,
+          "start_ms": 1283861
+        },
+        {
+          "anchor_id": "198ec137-4e0c-4356-8b63-0454ea5cc69e",
+          "end_ms": 1333455,
+          "sentence_index": 0,
+          "start_ms": 1302196
+        },
+        {
+          "anchor_id": "5b09708b-8da9-4a77-9613-90e66b052065",
+          "end_ms": 1336720,
+          "sentence_index": 0,
+          "start_ms": 1334655
+        },
+        {
+          "anchor_id": "5b09708b-8da9-4a77-9613-90e66b052065",
+          "end_ms": 1365190,
+          "sentence_index": 1,
+          "start_ms": 1337230
+        },
+        {
+          "anchor_id": "5b09708b-8da9-4a77-9613-90e66b052065",
+          "end_ms": 1368980,
+          "sentence_index": 2,
+          "start_ms": 1366820
+        },
+        {
+          "anchor_id": "5b09708b-8da9-4a77-9613-90e66b052065",
+          "end_ms": 1373820,
+          "sentence_index": 3,
+          "start_ms": 1369700
+        },
+        {
+          "anchor_id": "5b09708b-8da9-4a77-9613-90e66b052065",
+          "end_ms": 1378377,
+          "sentence_index": 4,
+          "start_ms": 1374940
+        },
+        {
+          "anchor_id": "cedca682-fe03-4962-87d9-8730e224d9f4",
+          "end_ms": 1382960,
+          "sentence_index": 0,
+          "start_ms": 1379577
+        },
+        {
+          "anchor_id": "cedca682-fe03-4962-87d9-8730e224d9f4",
+          "end_ms": 1400390,
+          "sentence_index": 1,
+          "start_ms": 1383700
+        },
+        {
+          "anchor_id": "cedca682-fe03-4962-87d9-8730e224d9f4",
+          "end_ms": 1407560,
+          "sentence_index": 2,
+          "start_ms": 1401410
+        },
+        {
+          "anchor_id": "cedca682-fe03-4962-87d9-8730e224d9f4",
+          "end_ms": 1423580,
+          "sentence_index": 3,
+          "start_ms": 1408600
+        },
+        {
+          "anchor_id": "cedca682-fe03-4962-87d9-8730e224d9f4",
+          "end_ms": 1432584,
+          "sentence_index": 4,
+          "start_ms": 1424460
+        },
+        {
+          "anchor_id": "8fad718c-4f1c-4aff-b225-584093d084ba",
+          "end_ms": 1435750,
+          "sentence_index": 0,
+          "start_ms": 1433784
+        },
+        {
+          "anchor_id": "8fad718c-4f1c-4aff-b225-584093d084ba",
+          "end_ms": 1452959,
+          "sentence_index": 1,
+          "start_ms": 1436620
+        },
+        {
+          "anchor_id": "888a0192-ea26-44f0-bd6a-cce931361c09",
+          "end_ms": 1462570,
+          "sentence_index": 0,
+          "start_ms": 1452959
+        },
+        {
+          "anchor_id": "888a0192-ea26-44f0-bd6a-cce931361c09",
+          "end_ms": 1471160,
+          "sentence_index": 1,
+          "start_ms": 1463740
+        },
+        {
+          "anchor_id": "888a0192-ea26-44f0-bd6a-cce931361c09",
+          "end_ms": 1481620,
+          "sentence_index": 2,
+          "start_ms": 1471950
+        },
+        {
+          "anchor_id": "888a0192-ea26-44f0-bd6a-cce931361c09",
+          "end_ms": 1486537,
+          "sentence_index": 3,
+          "start_ms": 1482750
+        },
+        {
+          "anchor_id": "e38b051a-b632-41e7-b862-42e20e837054",
+          "end_ms": 1497510,
+          "sentence_index": 0,
+          "start_ms": 1487737
+        },
+        {
+          "anchor_id": "e38b051a-b632-41e7-b862-42e20e837054",
+          "end_ms": 1518080,
+          "sentence_index": 1,
+          "start_ms": 1499170
+        },
+        {
+          "anchor_id": "b7f13567-9853-42b3-b37c-3a9a8c297cb7",
+          "end_ms": 1524610,
+          "sentence_index": 0,
+          "start_ms": 1519011
+        },
+        {
+          "anchor_id": "b7f13567-9853-42b3-b37c-3a9a8c297cb7",
+          "end_ms": 1536500,
+          "sentence_index": 1,
+          "start_ms": 1525530
+        },
+        {
+          "anchor_id": "b7f13567-9853-42b3-b37c-3a9a8c297cb7",
+          "end_ms": 1544990,
+          "sentence_index": 2,
+          "start_ms": 1537210
+        },
+        {
+          "anchor_id": "b7f13567-9853-42b3-b37c-3a9a8c297cb7",
+          "end_ms": 1556451,
+          "sentence_index": 3,
+          "start_ms": 1545940
+        },
+        {
+          "anchor_id": "9640a46e-1353-4cc6-b576-dc25c7c8592f",
+          "end_ms": 1564510,
+          "sentence_index": 0,
+          "start_ms": 1557651
+        },
+        {
+          "anchor_id": "9640a46e-1353-4cc6-b576-dc25c7c8592f",
+          "end_ms": 1571831,
+          "sentence_index": 1,
+          "start_ms": 1565230
+        },
+        {
+          "anchor_id": "da8706aa-6d72-4318-8599-9ae37c91b761",
+          "end_ms": 1590230,
+          "sentence_index": 0,
+          "start_ms": 1571831
+        },
+        {
+          "anchor_id": "da8706aa-6d72-4318-8599-9ae37c91b761",
+          "end_ms": 1596212,
+          "sentence_index": 1,
+          "start_ms": 1591720
+        },
+        {
+          "anchor_id": "3c3358e5-1b98-4e41-a7b1-90ff9ab92e09",
+          "end_ms": 1613300,
+          "sentence_index": 0,
+          "start_ms": 1596212
+        },
+        {
+          "anchor_id": "3c3358e5-1b98-4e41-a7b1-90ff9ab92e09",
+          "end_ms": 1624402,
+          "sentence_index": 1,
+          "start_ms": 1615130
+        }
+      ],
+      "unit_id": "56704ee3-26a0-4fce-8770-29e0b0d76069"
+    }
+  ]
+}
