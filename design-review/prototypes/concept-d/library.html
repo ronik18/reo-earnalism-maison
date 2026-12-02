@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Library · Earnalism · Concept D</title>
+<link rel="stylesheet" href="../shared/fonts/typography.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="rail"><div class="rail-in">
+    <a class="plate" href="index.html" aria-label="Earnalism home"><img src="../shared/logo.png" alt="Earnalism — Where Learning Becomes Earning" width="1400" height="500"></a>
+    <nav aria-label="Primary"><ul class="nav">
+      <li><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c3-1 5.5-.6 8 1 2.5-1.6 5-2 8-1V18c-3-.9-5.5-.5-8 1-2.5-1.5-5-1.9-8-1z"/><path d="M12 6.5V19"/></svg><span>Today</span></a></li>
+      <li><a href="library.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M10 6v14M15 4v16M20 8l-2 12"/></svg><span>Library</span></a></li>
+      <li><a href="pass.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="10" rx="1.5"/><path d="M9 7v10" stroke-dasharray="2 2"/></svg><span>Pass</span></a></li>
+      <li><a href="#signin" title="Prototype: sign-in is not connected"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.8 3.5-5.5 7-5.5s6.2 1.7 7 5.5"/></svg><span>Sign in</span></a></li>
+    </ul></nav>
+    <div class="rail-foot"><p>Reading stays free.</p><a class="link" href="library.html#q">Search the library</a></div>
+  </div></aside>
+  <div class="topbar"><a class="plate" href="index.html" aria-label="Earnalism home"><img src="../shared/logo.png" alt="Earnalism — Where Learning Becomes Earning" width="1400" height="500"></a></div>
+  <main id="main"><div class="wrap">
+    <section class="page-head">
+      <p class="eyebrow">Library</p>
+      <h1 style="margin-top:12px">Find a familiar voice.</h1>
+    </section>
+    <form class="finder" id="library" role="search" aria-label="Search the library" novalidate>
+      <div class="field"><label for="q">Title, creator or topic</label><input id="q" type="search" autocomplete="off"></div>
+      <div class="field"><label for="lang">Language</label><select id="lang"><option value="">All languages</option><option value="en">English</option><option value="bn">Bengali</option></select></div>
+      <div class="field"><label for="fmt">Format</label><select id="fmt"><option value="">All</option><option value="listen">Read and listen</option></select></div>
+      <div class="field"><label for="acc">Access</label><select id="acc"><option>All</option><option>Free preview</option></select></div>
+      <details class="more" style="grid-column:1/-1">
+        <summary>More filters</summary>
+        <div class="grid">
+          <div class="field"><label for="house">House</label><select id="house"><option>All</option><option>Classics</option><option>Golpo Stories</option><option>Learn</option><option>Interview preparation</option><option>Series</option><option>Collections</option></select></div>
+          <div class="field"><label for="author">Author</label><input id="author" type="text" autocomplete="off"></div>
+          <div class="field"><label for="topic">Topic</label><input id="topic" type="text" autocomplete="off"></div>
+          <div class="field"><label for="level">Level</label><select id="level"><option>All</option></select></div>
+          <div class="field"><label for="dmin">Minimum duration (minutes)</label><input id="dmin" type="number" min="0" inputmode="numeric"></div>
+          <div class="field"><label for="dmax">Maximum duration (minutes)</label><input id="dmax" type="number" min="0" inputmode="numeric"></div>
+          <div class="field"><label for="pub">Published within (days)</label><input id="pub" type="number" min="0" inputmode="numeric"></div>
+          <p class="proto note">Prototype: only Author, Language, Format and the search box change the results here.</p>
+        </div>
+      </details>
+    </form>
+    <div class="toolbar"><p class="count" id="count" role="status" aria-live="polite"></p>
+    <button class="link" type="button" id="clear" style="background:none;border:0;cursor:pointer;font:inherit;font-weight:600;padding:0">Clear filters</button></div>
+
+    <section class="group" id="en-group" aria-labelledby="en-h">
+      <h2 id="en-h">English <small><span id="en-n">2</span> editions</small></h2>
+      <ul class="shelf big" id="en-shelf" role="region" aria-label="English editions, scrolls sideways" tabindex="0"></ul>
+    </section>
+    <section class="group" id="bn-group" aria-labelledby="bn-h">
+      <h2 id="bn-h">Bengali <small><span id="bn-n">14</span> editions</small></h2>
+      <ul class="index" id="bn-index"></ul>
+    </section>
+    <div class="empty" id="empty" hidden><h2 style="font-size:1.75rem">Nothing on the shelf matches.</h2><p style="margin-top:8px">Try a shorter search or clear the filters.</p></div>
+<footer class="foot">
+  <a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a>
+  <span style="margin-left:auto">Earnalism · Free access in India · A Reo Enterprise Venture</span>
+  <span class="proto" style="flex-basis:100%">Concept D is a design prototype. Buttons that would sign in or buy are not connected to any Earnalism service.</span>
+</footer>
+  </div></main>
+</div>
+<nav class="tabs" aria-label="Primary">
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c3-1 5.5-.6 8 1 2.5-1.6 5-2 8-1V18c-3-.9-5.5-.5-8 1-2.5-1.5-5-1.9-8-1z"/><path d="M12 6.5V19"/></svg><span>Today</span></a>
+    <a href="library.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M10 6v14M15 4v16M20 8l-2 12"/></svg><span>Library</span></a>
+    <a href="pass.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="10" rx="1.5"/><path d="M9 7v10" stroke-dasharray="2 2"/></svg><span>Pass</span></a>
+    <a href="#signin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.8 3.5-5.5 7-5.5s6.2 1.7 7 5.5"/></svg><span>Sign in</span></a>
+</nav>
+<script type="application/json" id="books-data">[{"id":0,"title":"The Selfish Giant","author":"Oscar Wilde","lang":"en","cover":"covers/c00.jpg","format":"Read"},{"id":1,"title":"অতিথি","author":"রবীন্দ্রনাথ ঠাকুর","lang":"bn","cover":"covers/c01.jpg","format":"Read"},{"id":2,"title":"আপদ","author":"রবীন্দ্রনাথ ঠাকুর","lang":"bn","cover":"covers/c02.jpg","format":"Read"},{"id":3,"title":"ক্ষুধিত পাষাণ","author":"রবীন্দ্রনাথ ঠাকুর","lang":"bn","cover":"covers/c03.jpg","format":"Read"},{"id":4,"title":"The Hungry Stone","author":"Rabindranath Tagore","lang":"en","cover":"covers/c04.jpg","format":"Read"},{"id":5,"title":"ঠাকুর্দ্দা","author":"রবীন্দ্রনাথ ঠাকুর","lang":"bn","cover":"covers/c05.jpg","format":"Read"},{"id":6,"title":"দিদি","author":"রবীন্দ্রনাথ ঠাকুর","lang":"bn","cover":"covers/c06.jpg","format":"Read"},{"id":7,"title":"নিশীথে","author":"রবীন্দ্রনাথ ঠাকুর","lang":"bn","cover":"covers/c07.jpg","format":"Read"},{"id":8,"title":"প্রতিহিংসা","author":"রবীন্দ্রনাথ ঠাকুর","lang":"bn","cover":"covers/c08.jpg","format":"Read"},{"id":9,"title":"প্রায়শ্চিত্ত","author":"রবীন্দ্রনাথ ঠাকুর","lang":"bn","cover":"covers/c09.jpg","format":"Read"},{"id":10,"title":"বিচারক","author":"রবীন্দ্রনাথ ঠাকুর","lang":"bn","cover":"covers/c10.jpg","format":"Read · Listen"},{"id":11,"title":"মধ্যবর্ত্তিনী","author":"রবীন্দ্রনাথ ঠাকুর","lang":"bn","cover":"covers/c11.jpg","format":"Read"},{"id":12,"title":"মানভঞ্জন","author":"রবীন্দ্রনাথ ঠাকুর","lang":"bn","cover":"covers/c12.jpg","format":"Read"},{"id":13,"title":"মেঘ ও রৌদ্র","author":"রবীন্দ্রনাথ ঠাকুর","lang":"bn","cover":"covers/c13.jpg","format":"Read"},{"id":14,"title":"শাস্তি","author":"রবীন্দ্রনাথ ঠাকুর","lang":"bn","cover":"covers/c14.jpg","format":"Read"},{"id":15,"title":"সমাপ্তি","author":"রবীন্দ্রনাথ ঠাকুর","lang":"bn","cover":"covers/c15.jpg","format":"Read"}]</script>
+<script src="app.js"></script>
+</body>
+</html>
