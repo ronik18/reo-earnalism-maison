@@ -4,6 +4,13 @@ scene waits on someone: the owner (still picks, a scene's review, a cap, a fix i
 narration, the Colab batch, the push of Modal requests, rights clearance), the reviewer (the shot plan) or the
 operator (creative input, imports, fixes).
 
+Automatic fix jobs (owner answer 3, 30 Nov 2026, "Yes, within reserve"; episodic films plan Task 3): the one exception
+to "only the owner names an -rN id". Once the owner has decided a film's figure (film-estimate --record, which carries
+its 25 % reserve), orchestrate builds <slug>-stills-fNN-r1/-r2 and <slug>-film-clips-fNN-r1 for the shots whose shot score
+says `regenerate`, only while the whole job's forecast fits what is left of that reserve (budget.reserve_used), and stops
+with an owner `cap` step ("reserve used") when it does not. `job --within-reserve` tests the same rule again under the
+ledger lock. Legacy and per-scene ids, stills -r3, film_clips -r2 and every REFUSED_FLAGS route stay the owner's.
+
 Modal (controller ruling, 29 Nov 2026): a job that may go to Modal is filed with `modal-request`, which writes the
 request file and the worst-case pending row under the ledger lock. The orchestrator never commits, pushes or runs the
 modal-jobs workflow: the daily summary lists the request files to commit and push on the integration line. A job that
@@ -24,9 +31,12 @@ One orchestrator per title root (<root>/.orchestrate.lock, flock). Titles share 
 which holds within one checkout only: Colab bookings through orchestrate happen in one checkout at a time (pull the
 ledger before `--run`, commit and push it right after; the run prints LEDGER_REMINDER whenever it reserved Colab CU).
 """
+import contextlib
 import fcntl
 import hashlib
+import io
 import json
+import math
 import os
 import re
 import subprocess
@@ -39,10 +49,10 @@ from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import budget, cli, modal_requests, modal_run
+from . import budget, cli, filmestimate, modal_requests, modal_run
 from .record import Record
 
-ALLOWED = ("scene-voice", "scene-timing", "plan-shots", "job", "modal-request", "cue", "film", "qc")
+ALLOWED = ("scene-voice", "scene-timing", "plan-shots", "job", "modal-request", "cue", "film", "qc", "shot-score")
 # Flags no orchestrated command may carry: owner and reviewer decisions, overrides, owner-gated cue and Modal steps,
 # and the fix-id routes (a fix id needs the owner).
 REFUSED_FLAGS = ("--approve", "--by", "--reviewer", "--void-keeps", "--feedback", "--abandon", "--reason",
@@ -66,6 +76,9 @@ RUN = {"stills_run": "stills", "clips_run": "film_clips", "music_run": "music"}
 WAITS = {"voice": OPERATOR, "timing": "", "paper_edit": OPERATOR, "plan_review": REVIEWER, "stills_pick": OWNER,
          "cue": "", "scene_film": "", "qc": "", "qc_fix": OPERATOR, "owner_review": OWNER,
          "owner_changes": OPERATOR, "accepted": "", "estimate_hold": OPERATOR}
+
+
+FIX_ROUNDS = budget.FIX_ROUNDS   # automatic fix rounds a film's kind may have (owner answer 3, 30 Nov 2026): stills 2, film_clips 1
 
 
 class Busy(Exception):
@@ -308,7 +321,7 @@ def _film_job_id(slug, kind, film) -> str:
     """The film-wide job's id, <slug>-<kind>-fNN (stills -> "thakurda-stills-f01", film_clips ->
     "thakurda-film-clips-f01"): the id filmestimate prices (chunks -c<i>of<n>, sessions -<k>, fixes -rN follow it).
     It never equals a per-scene id (<slug>-<kind>-<scene>: f01s001), so an older film's jobs do not clash."""
-    return f"{slug}-{kind.replace('_', '-')}-f{int(film):02d}"
+    return budget.film_job_id(slug, kind, film)
 
 
 def _id_used(rec, ledger, job_id) -> bool:
@@ -480,6 +493,10 @@ def _run_steps(rec, root, config, i, t, sid, state, text, ledger, rates, month) 
                                                          "edition_id": rec.data["source"].get("edition_id")},
                                       rates, ledger, env, month) if rates is not None else \
                 ("colab", "orchestrate.json names no readable rates.json")
+            if route == "modal":   # a film-level fix job: its dollars must fit the recorded reserve's too
+                fits, short = _fix_modal_fits(rec, config, i, rates, ledger, j)
+                if not fits:
+                    route, why = "colab", short
             if route == "modal":
                 out.append(Step(sid, state, "", f"file {jid} for the modal-jobs workflow ({why})",
                                 ["modal-request", jid, "--root", str(root), "--colab-units", "0", "--rates",
@@ -534,8 +551,8 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held, st=No
                          "attempt", None, jid)]
         if _id_used(rec, ledger, jid):
             return [Step(sid, "held", OWNER, f"{jid} is already used (in this record or on the shared ledger, which "
-                         "may be another title's): a fix id needs the owner (the orchestrator never names an -rN "
-                         "fix)", None, jid)]
+                         "may be another title's): a fix id needs the owner (the orchestrator names an -rN fix "
+                         "only for the film's own stills or film_clips job, inside its recorded reserve)", None, jid)]
         if not config.get("rates"):
             return [Step(sid, state, OPERATOR, "orchestrate.json names no rates.json", None, jid)]
         argv = ["job", kind, *r, "--film", str(i), "--rates", config["rates"], "--spec", str(spec), "--job-id", jid]
@@ -607,8 +624,8 @@ def _film_build_steps(rec, root, config, i, states, ledger, rates, held) -> list
             continue
         if _id_used(rec, ledger, jid):
             out.append(Step(None, "held", OWNER, f"{jid} is already used (in this record or on the shared ledger, which "
-                            "may be another title's): a fix id needs the owner (the orchestrator never names an -rN "
-                            "fix)", None, jid))
+                            "may be another title's): a fix id needs the owner (the orchestrator names an -rN fix "
+                            "only for the film's own stills or film_clips job, inside its recorded reserve)", None, jid))
             continue
         if not config.get("rates"):
             out.append(Step(None, state, OPERATOR, "orchestrate.json names no rates.json", None, jid))
@@ -700,6 +717,255 @@ def _film_estimate_hold(rec, root, config, i, steps, ledger, rates) -> list:
                         f"--quote \"<the owner's words>\". {text}", None, None)]
 
 
+# ------------------------------------------------------------------------------------------------ automatic fix jobs
+# Owner answer 3 (30 Nov 2026, "Yes, within reserve"; plan D3 and Task 3): the owner's one film-estimate decision per
+# title also authorises AUTOMATIC remakes inside the 25 % reserve that decision recorded. This is the one exception to
+# "only the owner names an -rN id": orchestrate may name <slug>-stills-fNN-r1 and -r2 and <slug>-film-clips-fNN-r1, for
+# the shots the shot score gives the verdict `regenerate`, while their whole forecast fits what is left of the reserve.
+# Everything else (a legacy or per-scene id, stills -r3, film_clips -r2, a refused flag) still waits on the owner.
+# Fail closed throughout: any doubt (no decision, no reserve, no scores, a score of an older round, an open fix job, a
+# forecast that cannot be made) builds nothing. The `job` command tests the same rule again under the ledger lock
+# (--within-reserve), so a stale scan, a restart or a second orchestrator cannot spend past it.
+FIX_STATE = {"stills": "stills_fix", "film_clips": "clips_fix"}
+SHORT_LIST = 25   # shots named in a hold's text
+
+
+def _read_scores(root, film):
+    """{shot key: score} of the film as eav.shotscore.read_scores returns them (Task 5), or None when scoring is not
+    there or fails: no score, no fix."""
+    try:
+        from . import shotscore
+        got = shotscore.read_scores(root, film)
+    except Exception:
+        return None
+    return got if isinstance(got, dict) else None
+
+
+def _score_rows(scores) -> list:
+    """The usable scores: {key, kind (stills|film_clips), job_id (the job whose media was scored), total, status,
+    verdict}. A score missing any of them is ignored (it can never start a fix)."""
+    rows = []
+    for key, sc in (scores or {}).items():
+        try:
+            total = float(sc["total"])
+            ok = (isinstance(sc["kind"], str) and sc["kind"] in FIX_ROUNDS and isinstance(sc["job_id"], str)
+                  and isinstance(sc["verdict"], str) and isinstance(sc["status"], str) and math.isfinite(total))
+        except (KeyError, TypeError, ValueError):
+            continue
+        if ok:
+            rows.append({"key": str(sc.get("key") or key), "kind": sc["kind"], "job_id": sc["job_id"], "total": total,
+                         "status": sc["status"], "verdict": sc["verdict"]})
+    return rows
+
+
+def _round_of(base, job_id):
+    """0 for the first pass (the job, its chunks -cIofN or sessions -K), N for fix round N (-rN and its chunks or
+    sessions) of the film job `base`; None for any other id."""
+    m = re.fullmatch(re.escape(base) + r"(?:-r(\d+))?(?:-c\d+of\d+|-\d+)?", str(job_id))
+    return None if m is None else int(m.group(1) or 0)
+
+
+def _family_state(rec, base, kind) -> str:
+    """"none" (no such job), "open" (a part of it is built and not imported, or unfinished), "imported" (every live part
+    is imported) or "ended" (every part superseded, closed or retired) for the job `base` as the record sees it: the
+    job itself, its chunk group, or (film_clips) its sessions <base>-<k>."""
+    fam = [l for l in cli._logical(rec) if l["job_id"] == base or (
+        kind == "film_clips" and re.fullmatch(re.escape(base) + r"-\d+", l["job_id"]))]
+    if not fam:
+        return "none"
+    live = [l for l in fam if not cli._ended(l)]
+    if not live:
+        return "ended"
+    return "imported" if all(l["imported"] and not l["unfinished"] for l in live) else "open"
+
+
+def _rounds_seen(rec, ledger, base) -> tuple:
+    """(rounds the record knows, rounds only the ledger knows) of the film job `base`: N of every id <base>-rN[...]."""
+    pat = re.compile(re.escape(base) + r"-r(\d+)(?:-|$)")
+
+    def rounds(ids):
+        return {int(m.group(1)) for i in ids for m in [pat.match(str(i))] if m}
+    in_record = rounds([j["job_id"] for j in cli._jobs(rec)] + [(j["chunk"] or {}).get("group") for j in cli._jobs(rec)])
+    try:
+        on_ledger = rounds([budget.original_id(e["job_id"]) for e in ledger._load()])
+    except (OSError, ValueError):
+        on_ledger = set()
+    return in_record, on_ledger - in_record
+
+
+def _fix_forecast(rec, root, config, i, argv) -> float:
+    """The CU `job` reserves for this fix argv (cli._job_plan and cli._job_forecast: the one function `job` itself uses,
+    so the figure tested against the reserve is the figure reserved; every chunk and session summed). Nothing is built.
+    Stop, ValueError or OSError when the spec cannot be priced."""
+    try:
+        ns = cli._parser().parse_args([str(a) for a in argv])
+    except SystemExit:
+        raise ValueError(f"the fix step's arguments are not a valid `job` call: {argv}") from None
+    with contextlib.redirect_stdout(io.StringIO()):
+        plan = cli._job_plan(rec, ns, ns.kind, cli._film_target(i))
+        fc = cli._job_forecast(ns.kind, plan["spec"], plan["items"], cli._json(ns.rates))
+    return float(fc["units"])
+
+
+def _used(rec, ledger, slug, i) -> dict:
+    return budget.reserve_used(ledger, slug, budget.film_job_ids(slug, i),
+                               {j["job_id"]: j["forecast_units"] for j in cli._jobs(rec)})
+
+
+def _shot_list(rows, everything=False) -> str:
+    """"key (score)" of the shots below the pass mark (or of every row given), lowest score first."""
+    low = sorted((r for r in rows if everything or r["total"] < cli_threshold()), key=lambda r: (r["total"], r["key"]))
+    shown = ", ".join(f"{r['key']} ({r['total']:g})" for r in low[:SHORT_LIST])
+    return (shown + (f" and {len(low) - SHORT_LIST} more" if len(low) > SHORT_LIST else "")) or "none"
+
+
+def cli_threshold() -> float:
+    """The shot score's pass mark (design 7.2.1, 75); shotscore.THRESHOLD once Task 5 lands."""
+    try:
+        from . import shotscore
+        return float(shotscore.THRESHOLD)
+    except Exception:
+        return 75.0
+
+
+def _fix_context(rec, root, config, i, ledger, rates):
+    """(est, reserve, rows) when the film's current estimate is decided with a usable recorded reserve and scores exist,
+    else None (nothing is built)."""
+    if not rates or ledger is None:
+        return None
+    try:
+        est = cli._film_estimate(rec, i, rates, cfg=config)
+    except (cli.Stop, ValueError, OSError, KeyError):
+        return None   # a film that cannot be priced is held (and said so) by _film_estimate_hold, never fixed
+    if est is None:
+        return None
+    decision = cli._film_estimate_decision(rec, i, est)
+    reserve = cli.recorded_reserve(decision, est)
+    if reserve is None:
+        return None
+    rows = _score_rows(_read_scores(root, i))
+    return (est, reserve, rows) if rows else None
+
+
+def _fix_kind(rec, root, config, i, ledger, rates, held, kind, ctx, states) -> tuple | None:
+    """([steps], pick_waits) of the film's `kind` fix loop, or None when it does not apply. pick_waits: a stills fix round
+    is due, built or running, so the owner's pick waits."""
+    est, reserve, rows = ctx
+    slug, t = rec.data["title_slug"], cli._film_target(i)
+    base = budget.film_job_id(slug, kind, i)
+    state = FIX_STATE[kind]
+    if _family_state(rec, base, kind) != "imported":
+        return None   # no first pass, or one still running: nothing to fix yet (a legacy or per-scene film has no base)
+    if kind == "stills" and (_family_state(rec, budget.film_job_id(slug, "film_clips", i), "film_clips") != "none"
+                             or not any(st in ("stills_pick", "stills_run") for st, _ in states.values())):
+        return None   # the stills are picked or the film's clips are under way: the fix rounds are over
+    known, ledger_only = _rounds_seen(rec, ledger, base)
+    if ledger_only:
+        return [Step(None, state, OPERATOR, f"{t}: the ledger holds fix job(s) {', '.join(f'{base}-r{n}' for n in sorted(ledger_only))}"
+                     " that this record does not know; no automatic fix is built until that is cleared", None, None)], \
+            kind == "stills"
+    if any(_family_state(rec, f"{base}-r{n}", kind) == "open" for n in known):
+        return [], kind == "stills"   # a fix round is built and not imported: the next waits for it (its run step is the scenes')
+    done = max([n for n in known if _family_state(rec, f"{base}-r{n}", kind) == "imported"], default=0)
+    n = max(known, default=0) + 1
+    regen = sorted((r for r in rows if r["kind"] == kind and r["verdict"] == "regenerate" and r["status"] == "fail"),
+                   key=lambda r: (r["total"], r["key"]))
+    if not regen:
+        return None
+    stale = [r for r in regen if _round_of(base, r["job_id"]) != done]
+    if stale:   # the scores describe an older round's media: round N+1 is planned only from the latest round's
+        return [Step(None, state, OPERATOR, f"{t}: waiting for shot-score of {base if done == 0 else f'{base}-r{done}'}: "
+                     f"{len(stale)} shot(s) ({', '.join(r['key'] for r in stale[:5])}) still carry the score of an older "
+                     "round; no fix is built from them", None, None)], kind == "stills"
+    jid = f"{base}-r{n}"
+    if n > FIX_ROUNDS[kind]:
+        return [Step(None, "held", OWNER, f"{jid} would be {kind} fix round {n}, past the {FIX_ROUNDS[kind]} automatic "
+                     f"round(s): it is the owner's. Shots still to regenerate, lowest score first: "
+                     f"{_shot_list(regen, everything=True)}; "
+                     f"all shots below {cli_threshold():g}: {_shot_list(rows)}", None, jid)], False
+    spec = Path(root) / "specs" / f"f{i:02d}.{kind}-r{n}.json"
+    if not spec.is_file():
+        argv = ["shot-score", "--root", str(root), "--film", str(i), "--fix-spec", "--kind", kind, "--round", str(n)]
+        return [Step(None, state, "", f"{jid}: write {spec.name}, the {len(regen)} shot(s) to regenerate "
+                     f"({_shot_list(regen)}) with a changed seed", argv, None)], kind == "stills"
+    if _id_used(rec, ledger, jid):
+        return [Step(None, "held", OWNER, f"{jid} is already used on the ledger or in the record: a fix id needs the "
+                     "owner", None, jid)], False
+    argv = ["job", kind, "--root", str(root), "--film", str(i), "--rates", config["rates"], "--spec", str(spec),
+            "--job-id", jid, "--within-reserve", filmestimate.sha256(est)]
+    if kind == "stills" and cli.stills_candidates_set(root, config):
+        argv += ["--candidates", str(cli.stills_candidates(root, config))]
+    try:
+        forecast = _fix_forecast(rec, root, config, i, argv)
+    except (cli.Stop, ValueError, OSError, KeyError) as e:
+        return [Step(None, state, OPERATOR, f"{jid}: the fix spec {spec.name} cannot be priced, so no fix is built: "
+                     f"{e}", None, jid)], kind == "stills"
+    used = _used(rec, ledger, slug, i)
+    room = reserve["cu"] - used["cu"]
+    if not math.isfinite(forecast) or forecast > room + 1e-9:
+        return [Step(None, "cap", OWNER, f"{t}: reserve used: {jid} would forecast {forecast:.2f} CU (all of it; a fix is "
+                     f"never split to fit) and the film's recorded reserve is {reserve['cu']:.2f} CU with "
+                     f"{used['cu']:.2f} CU used by its fix jobs ({max(room, 0.0):.2f} left). Nothing is built; "
+                     f"remaining shots below {cli_threshold():g}, lowest first: {_shot_list(rows)}", None, jid,
+                     why="the recorded reserve is used")], False
+    if json.dumps(argv) in held:
+        return [Step(None, "cap", OWNER, f"{jid}: a cap stopped its build this month (job exited 3); the owner decides; "
+                     "nothing is lowered, split or retried past a cap", None, jid)], False
+    return [Step(None, state, "", f"{jid}: the fix of {len(regen)} shot(s), lowest score first ({_shot_list(regen)}); "
+                 f"forecast {forecast:.2f} CU of the reserve's {max(room, 0.0):.2f} CU left", argv, jid)], kind == "stills"
+
+
+def _fix_scan(rec, root, config, i, ledger, rates, held=frozenset(), states=None) -> tuple:
+    """([Step], stills_round_open) for film i: at most ONE fix step per film at a time (the next scan sees the open
+    reservation it made), stills before film_clips."""
+    try:
+        ctx = _fix_context(rec, root, config, i, ledger, rates)
+        if ctx is None:
+            return [], False
+        if states is None:
+            states = {sc["scene_id"]: _scene_state(rec, root, i, sc["scene_id"])
+                      for sc in cli._plan(rec)["plan"]["films"][i - 1]["scenes"]}
+        for kind in ("stills", "film_clips"):
+            got = _fix_kind(rec, root, config, i, ledger, rates, held, kind, ctx, states)
+            if got is not None and (got[0] or got[1]):
+                return got
+    except Exception as e:   # fail closed, said once: nothing is built on a state that could not be read
+        return [Step(None, "estimate_hold", OPERATOR, f"{cli._film_target(i)}: no automatic fix is built: the fix loop "
+                     f"could not be evaluated ({type(e).__name__}: {e})", None, None)], False
+    return [], False
+
+
+def _fix_steps(rec, root, config, i, ledger, rates, held=frozenset(), states=None) -> list:
+    """The film's automatic fix step (see the block comment above): one `shot-score --fix-spec` step while the round's
+    spec is missing, then one `job <kind> --film i --spec specs/fNN.<kind>-rN.json --job-id <slug>-<kind>-fNN-rN
+    --within-reserve <sha>` step; or one owner `cap` step "reserve used" listing the shots still below 75."""
+    return _fix_scan(rec, root, config, i, ledger, rates, held, states)[0]
+
+
+def _fix_modal_fits(rec, config, i, rates, ledger, job) -> tuple:
+    """(True, "") unless `job` is a fix job of film i's reserve whose worst-case Modal US$ does not fit the reserve's
+    dollars less what the film's fix jobs already used on Modal (fail closed: no decision, no reserve or no forecast
+    means Colab)."""
+    slug = rec.data["title_slug"]
+    lineage = budget.fix_lineage(job["job_id"])
+    if lineage is None or lineage[0] not in budget.film_job_ids(slug, i):
+        return True, ""
+    try:
+        est = cli._film_estimate(rec, i, rates, cfg=config)
+        reserve = cli.recorded_reserve(cli._film_estimate_decision(rec, i, est), est) if est else None
+        if reserve is None:
+            return False, "the film's recorded reserve cannot be read: a fix job goes to Colab"
+        worst = forecast_usd(job, rates)
+        used = _used(rec, ledger, slug, i)
+    except Exception as e:
+        return False, f"the fix job's Modal share cannot be tested against the reserve ({type(e).__name__}: {e}): Colab"
+    if used["modal_usd"] + worst > reserve["usd"] + 1e-9:
+        return False, (f"the recorded reserve of US${reserve['usd']:.2f} has US${used['modal_usd']:.2f} used on Modal; "
+                       f"this fix's US${worst:.2f} worst case does not fit")
+    return True, ""
+
+
+
 def scan(root, config, now=None) -> list:
     """Every scene's Step (and the title's, once every scene is accepted). Pure: reads the record, the ledger, the
     files and the journal; writes nothing and runs nothing."""
@@ -719,7 +985,12 @@ def scan(root, config, now=None) -> list:
                                        st=states[sc["scene_id"]])
         film_steps += _film_build_steps(rec, root, config, i, states, ledger, rates, held)
         film_steps = _collapse_film_wide(rec, film_steps)
-        steps += _film_estimate_hold(rec, root, config, i, film_steps, ledger, rates)
+        fix, stills_round_open = _fix_scan(rec, root, config, i, ledger, rates, held, states)
+        if stills_round_open:   # every stills fix round finishes before the owner's pick
+            film_steps = [replace(s, waiting_on="", paths=[], text="waiting for the film's automatic still fix round "
+                                  f"before the pick ({s.text[:80]}...)") if s.state == "stills_pick" and s.waiting_on == OWNER
+                          else s for s in film_steps]
+        steps += _film_estimate_hold(rec, root, config, i, film_steps + fix, ledger, rates)
     if steps and all(s.state == "accepted" for s in steps):
         if cli._artifacts(rec, "evidence_draft"):
             steps.append(Step(None, "rights_clearance", OWNER,

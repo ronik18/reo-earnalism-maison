@@ -16,6 +16,10 @@
                          --job-id <slug>-<kind>-fNN   (ONE job for the whole film: every scene's
                          specs/<scene>.<kind>.json composed into jobs/<job id>.spec.json, keys <scene>-<n>; built
                          once every scene is ready; or --spec with "scenes": [...]; the row lists the scenes)
+  python3 -m eav.cli job <stills|film_clips> ... --job-id <slug>-<kind>-fNN-rN --within-reserve <estimate sha256>
+                         (orchestrate's automatic film-level fix: refused with exit 3, nothing built or reserved, unless
+                         the owner decided that estimate and the whole forecast fits the reserve it recorded, less what
+                         the film's other fix jobs used; tested under the ledger lock; stills -r1/-r2, film_clips -r1)
   python3 -m eav.cli job sfx --root <dir> --rates <rates.json> [--film N] --spec <sfx.json> [--job-id <id>]
                          ({"sfx": {"<name>": "<search words>"}}: a CPU-only Colab job (its forecast CU is the CPU rate times its hard stop) that fetches CC0 or
                          author-released public-domain sounds from Wikimedia Commons into sfx/<job>/ with licences.json;
@@ -431,6 +435,14 @@ def _refuse_done(rec, ledger, job_id, kind, fix_of=None) -> None:
                f"Ask the owner before any re-run, and give it a new fix id: {hint}")
 
 
+def _chunk_groups(ids) -> list:
+    """The group ids whose chunks <group>-c1of<n>..<group>-c<n>of<n> are ALL among `ids` (a build is all or nothing,
+    so a group with a chunk missing was never built)."""
+    have = set(ids)
+    found = {m.group(1): int(m.group(3)) for i in have for m in [re.fullmatch(r"(.+)-c(\d+)of(\d+)", str(i))] if m}
+    return [g for g, n in sorted(found.items()) if all(f"{g}-c{k}of{n}" in have for k in range(1, n + 1))]
+
+
 def _require_fix_base(rec, ledger, job_id) -> None:
     """Owner, 29 Nov 2026: -r1 means a fix. A new -rN id needs an earlier job of its base (the id without -rN, or
     with -r(N-1)) on the ledger or in record.json; historical ids are left as they are."""
@@ -439,6 +451,7 @@ def _require_fix_base(rec, ledger, job_id) -> None:
         return
     title = rec.data["title_slug"]
     ids = [e["job_id"] for e in ledger._load() if e.get("title") == title] + [j["job_id"] for j in _jobs(rec)]
+    ids += _chunk_groups(ids)   # a first attempt built as chunks -c1ofN..-cNofN is its group's id, the fix base
     if budget.earlier_attempt(job_id, ids) is None:
         base, n = lineage
         looked = " or ".join(budget.first_attempts(job_id)
@@ -447,6 +460,49 @@ def _require_fix_base(rec, ledger, job_id) -> None:
                    f"or in {rec.root / 'record.json'}. {budget.FIRST_ATTEMPT_RULE}. Nothing was built or reserved.",
                    f"Build the first attempt as --job-id {budget.first_attempt_id(job_id)}; name a fix -rN only "
                    "after its earlier job exists")
+
+
+def _require_within_reserve(rec, ledger, args, kind, spec, units) -> None:
+    """`job --within-reserve <estimate sha256>` (orchestrate's automatic fix job, owner answer 3 of 30 Nov 2026): Stop
+    (exit 3, nothing built or reserved) unless ALL of these hold, tested again here under the ledger lock whatever the
+    scan that named the job saw:
+    - the id is the film-level fix lineage <slug>-<kind>-f<NN>-r<N> of THIS film (no tail), N within budget.FIX_ROUNDS,
+      and the job binds scenes of the film ("scenes", not one "scene");
+    - the owner decided the estimate with this sha256 for this film (film_estimate/owner_decided) and recorded its
+      reserve;
+    - the whole forecast (every chunk and session summed: a fix is never split to fit) is no more than the recorded
+      reserve's CU less what the film's other fix jobs used (budget.reserve_used: settled units, the forecast of the
+      open ones, Modal jobs by their forecast CU and rows in US$; the record's own jobs count too if the ledger lost
+      them)."""
+    slug, film_no = rec.data["title_slug"], args.film
+    job_id = spec.get("job_id") or ""
+    lineage = budget.fix_lineage(job_id)
+    stop = lambda why, code=3: Stop(f"Refused: {job_id or 'this job'} is not an automatic fix inside the reserve: {why}. "
+                                    "Nothing was built or reserved.", "The owner decides; orchestrate names a film-level "
+                                    "fix only inside the recorded reserve", code=code)
+    if kind not in budget.FIX_ROUNDS or lineage is None \
+            or job_id != f"{budget.film_job_id(slug, kind, film_no)}-r{lineage[1]}":
+        raise stop(f"only {budget.film_job_id(slug, kind or 'stills', film_no)}-r<N> of film {film_no} is a film-level fix id")
+    if not 1 <= lineage[1] <= budget.FIX_ROUNDS[kind]:
+        raise stop(f"{kind} has {budget.FIX_ROUNDS[kind]} automatic fix round(s); -r{lineage[1]} is the owner's")
+    if "scenes" not in spec or spec.get("scene"):
+        raise stop("a film-level fix binds the film's scenes (\"scenes\")")
+    decision = next((e for e in reversed(rec.data["events"])
+                     if e["stage"] == "film_estimate" and e["result"] == "owner_decided"
+                     and e["detail"].get("film") == film_no
+                     and e["detail"].get("estimate_sha256") == args.within_reserve), None)
+    if decision is None:
+        raise stop(f"no owner decision (film_estimate/owner_decided) on the estimate {str(args.within_reserve)[:12]} "
+                   f"of film {film_no}")
+    reserve = recorded_reserve(decision)
+    if reserve is None:
+        raise stop("the owner's decision records no usable reserve")
+    ids = budget.film_job_ids(slug, film_no)
+    used = budget.reserve_used(ledger, slug, ids, {j["job_id"]: j["forecast_units"] for j in _jobs(rec)})
+    if units > reserve["cu"] - used["cu"] + 1e-9:
+        raise stop(f"reserve used: this job forecasts {units:.2f} CU (all of it, never split) and the film's recorded "
+                   f"reserve is {reserve['cu']:.2f} CU with {used['cu']:.2f} CU used by its fix jobs "
+                   f"({max(reserve['cu'] - used['cu'], 0.0):.2f} left)")
 
 
 def _cap_note(ledger, title) -> str:
@@ -3768,19 +3824,10 @@ def _audition_report(rec, job):
               f"{voices_file}; no title's narration changed.")
 
 
-def cmd_job(args):
-    rec = _record(args.root)
-    kind = args.kind
-    if args.resume:
-        return _resume_film_clips(args, rec)
-    if args.redo_units:
-        return _redo_units(rec, args)
-    if args.replace_chunk:
-        return _replace_chunk(rec, args)
-    if kind == "reel_clips" and not args.reel:
-        raise Stop("reel_clips jobs belong to one reel", "Pass --reel <n>")
-    target = (AUDITION_TARGET if kind == "narration" and args.audition
-              else f"reel-{args.reel}" if args.reel else _film_target(args.film))
+def _job_plan(rec, args, kind, target) -> dict:
+    """The spec of a stills/film_clips/... job as `job` builds it, before anything is priced or reserved: {spec, items,
+    bound} (bound: the scenes it binds, every one with its approved plan, R11). Shared by `job` and by orchestrate's
+    forecast of a fix job, so the figure the reserve guard tests is the one `job` reserves."""
     if getattr(args, "film_wide", False):   # one spec from every scene's specs/<sid>.<kind>.json
         args.spec = str(_film_wide_spec_path(rec, args, kind, target))
     spec, items = _job_spec(rec, args, kind, target)
@@ -3798,11 +3845,12 @@ def cmd_job(args):
         spec = (_film_clips_scenes_spec(rec, args, spec, target, approved) if "scenes" in spec
                 else _film_clips_scene_spec(rec, args, spec, target, approved[bound[0]]))
         items = colab_jobs.job_items(kind, spec)
-    if args.list_units:  # for writing directions.json: the keys this job would use; nothing built
-        for u in colab_jobs.narration_units(spec):
-            print(f"{u['unit_key']}\t{u['text']}")
-        return
-    rates = _json(args.rates)
+    return {"spec": spec, "items": items, "bound": bound}
+
+
+def _job_forecast(kind, spec, items, rates) -> dict:
+    """{specs, computes, compute, pairs, unchunkable, sizes, units}: the sessions or chunks a job is cut into and the CU
+    forecast of the whole job (the sum of every chunk's or session's), the one figure every cap is checked against."""
     specs = [spec]
     try:  # R21: items and steps come from the job itself, rates from the last measured run
         if kind == "film_clips":   # I5: one job per Colab session (70 min), split where needed
@@ -3825,15 +3873,52 @@ def cmd_job(args):
         except ValueError as e:
             pairs, unchunkable = [(items, items)], e
     sizes = [k for _, k in pairs] if pairs else []  # forecast items per chunk
+    units = (sum(budget.forecast({**compute, "items": k}, rates) for k in sizes) if len(sizes) > 1
+             else sum(budget.forecast(c, rates) for c in computes))
+    return {"specs": specs, "computes": computes, "compute": compute, "pairs": pairs, "unchunkable": unchunkable,
+            "sizes": sizes, "units": units}
+
+
+def cmd_job(args):
+    if getattr(args, "within_reserve", None):   # the reserve test and the reservation are one step under the ledger lock
+        rec = _record(args.root)
+        with _ledger(rec, args).locked():
+            return _cmd_job(args)
+    return _cmd_job(args)
+
+
+def _cmd_job(args):
+    rec = _record(args.root)
+    kind = args.kind
+    if args.resume:
+        return _resume_film_clips(args, rec)
+    if args.redo_units:
+        return _redo_units(rec, args)
+    if args.replace_chunk:
+        return _replace_chunk(rec, args)
+    if kind == "reel_clips" and not args.reel:
+        raise Stop("reel_clips jobs belong to one reel", "Pass --reel <n>")
+    target = (AUDITION_TARGET if kind == "narration" and args.audition
+              else f"reel-{args.reel}" if args.reel else _film_target(args.film))
+    plan = _job_plan(rec, args, kind, target)
+    spec, items, bound = plan["spec"], plan["items"], plan["bound"]
+    if args.list_units:  # for writing directions.json: the keys this job would use; nothing built
+        for u in colab_jobs.narration_units(spec):
+            print(f"{u['unit_key']}\t{u['text']}")
+        return
+    rates = _json(args.rates)
+    u = _job_forecast(kind, spec, items, rates)
+    specs, computes, compute, pairs, unchunkable, sizes, units = (u[k] for k in (
+        "specs", "computes", "compute", "pairs", "unchunkable", "sizes", "units"))
     ledger, month = _ledger(rec, args), _month()
+    if getattr(args, "within_reserve", None):   # orchestrate's automatic fix: the reserve test, before anything else
+        _require_within_reserve(rec, ledger, args, kind, spec, units)
     for jid in [spec.get("job_id")] + [sp.get("job_id") for sp in specs]:   # before anything is reserved
         if jid:
             _refuse_done(rec, ledger, jid, kind, fix_of=spec.get("job_id"))
     if spec.get("job_id"):
         _require_fix_base(rec, ledger, spec["job_id"])
-    # the caps see the whole job: the sum of every chunk's (or session's) forecast, checked once
-    units = (sum(budget.forecast({**compute, "items": k}, rates) for k in sizes) if len(sizes) > 1
-             else sum(budget.forecast(c, rates) for c in computes))
+    # the caps see the whole job: the sum of every chunk's (or session's) forecast (units), checked once
     remaining = _remaining(ledger, rec, month)
     if units > remaining:
         hint = "Hold the job and ask the owner; never retry past a cap."
@@ -9554,16 +9639,41 @@ def cmd_film_estimate(args):
     return 0
 
 
+def _film_estimate_decision(rec, film_no: int, est: dict):
+    """The latest owner event film_estimate/owner_decided that binds exactly this estimate (the same film, candidates,
+    takes, Wan resolution and estimate sha256), or None."""
+    sha = filmestimate.sha256(est)
+    found = [e for e in rec.data["events"]
+             if e["stage"] == "film_estimate" and e["result"] == "owner_decided"
+             and e["detail"].get("film") == film_no and e["detail"].get("candidates") == est["candidates"]
+             and e["detail"].get("takes") == est.get("takes")
+             and e["detail"].get("wan_res") == est.get("wan_res") and e["detail"].get("estimate_sha256") == sha]
+    return found[-1] if found else None
+
+
+def recorded_reserve(decision, est=None):
+    """{share, cu, usd} the owner's decision recorded as the reserve of the film's figure, or None (fail closed) when
+    the event has none, it is not a finite non-negative number, or it differs from `est`'s own reserve (the sha binds
+    the estimate, so a differing event was edited by hand)."""
+    r = (decision or {}).get("detail", {}).get("reserve")
+    if not isinstance(r, dict):
+        return None
+    try:
+        cu, usd = float(r["cu"]), float(r["usd"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if not all(math.isfinite(x) and x >= 0 for x in (cu, usd)) or isinstance(r["cu"], bool) or isinstance(r["usd"], bool):
+        return None
+    if est is not None and (r != est.get("reserve")):
+        return None
+    return {"share": r.get("share"), "cu": cu, "usd": usd}
+
+
 def film_estimate_decided(rec, film_no: int, est: dict) -> bool:
     """An owner event film_estimate/owner_decided binds exactly this estimate: the same film, candidates, takes and Wan
     resolution, and the estimate's sha256 (PR #91 review M2: any other plan, cheaper ones included, is a new
     decision)."""
-    sha = filmestimate.sha256(est)
-    return any(e["stage"] == "film_estimate" and e["result"] == "owner_decided"
-               and e["detail"].get("film") == film_no and e["detail"].get("candidates") == est["candidates"]
-               and e["detail"].get("takes") == est.get("takes")
-               and e["detail"].get("wan_res") == est.get("wan_res") and e["detail"].get("estimate_sha256") == sha
-               for e in rec.data["events"])
+    return _film_estimate_decision(rec, film_no, est) is not None
 
 
 # ---------------------------------------------------------------- adoption (G1)
@@ -10302,6 +10412,10 @@ def _parser():
     s.add_argument("--candidates", type=int, choices=(1, 2, 3),
                    help="stills: candidates per shot for every item (the title's stills_candidates; orchestrate "
                         "passes it)")
+    s.add_argument("--within-reserve", metavar="ESTIMATE_SHA256",
+                   help="orchestrate's automatic film-level fix job (<slug>-<kind>-fNN-rN): build it only if the owner "
+                        "decided that estimate (film_estimate/owner_decided) and the job's whole forecast fits the "
+                        "recorded 25 %% reserve less what the film's other fix jobs used; refused (exit 3) otherwise")
     s.add_argument("--redo-units", metavar="JOB_ID:UNIT_KEY[,UNIT_KEY...]",
                    help="narration only: redo just those units of an imported film narration job "
                         "(a chunk id for a chunked job) as <job_id>-u<k>, with its own settings; on "
