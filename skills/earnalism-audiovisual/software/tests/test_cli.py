@@ -693,6 +693,34 @@ class RoundTwo:
         """Two approved scenes of static shots, their scene mixes, cards, captions: one 24 fps film."""
         self.shots_end_to_end()
 
+    def test_film_shots_writes_the_episode_list_for_the_whole_film_only_when_it_has_a_plan(self):
+        """Episodic films Task 4: the whole-film cut calls the writer once with the cut's own scenes; no episodes plan
+        writes nothing; a plan for this film's scenes that does not fit a 23 s cut is reported, never fatal."""
+        calls, results = [], []
+        real = cli._write_film_episodes
+
+        def spy(rec, t, film_n, film_dir, out, shot_scenes, starts, timing):
+            ids = [sid for sid, _, _ in shot_scenes]
+            if not calls:
+                self.assertEqual(real(rec, t, film_n, film_dir, out, shot_scenes, starts, timing), "no plan")
+                plan = {"schema": "eav.episodes-plan/1", "film": 1, "head_s": 4.0, "tail_s": 8.0, "acts": [],
+                        "episodes": [{"n": 1, "act": None, "scenes": ids, "seconds": 35.0}],
+                        "scenes": {sid: {"episode": 1, "episode_end": sid == ids[-1]} for sid in ids}}
+                (film_dir / "episodes.plan.json").write_text(json.dumps(plan), encoding="utf-8")
+            calls.append((t, film_n, ids, [round(x, 3) for x in starts], len(timing)))
+            results.append(real(rec, t, film_n, film_dir, out, shot_scenes, starts, timing))
+            return results[-1]
+        with mock.patch.object(cli, "_write_film_episodes", spy):
+            self.shots_end_to_end()
+        self.assertEqual(len(calls), 1)
+        t, film_n, ids, starts, n_clauses = calls[0]
+        self.assertEqual((t, film_n, starts), ("film-01", 1, [0.0, 11.5]))
+        self.assertEqual(len(ids), 2)
+        self.assertGreater(n_clauses, 0)
+        self.assertTrue(results[0].startswith("not written") and "E-LENGTH" in results[0], results)
+        self.assertFalse((self.root / "film" / "film-01" / "film.episodes.json").exists())   # E-LENGTH: a 23 s film
+        self.assertEqual([a for a in Record.load(self.root).data["artifacts"] if a["kind"] == "film_episodes"], [])
+
     FILM_RATES = {"film_clips": {"clip_s_hd": 900, "clip_s_hd_a100": 215, "clip_s_sd": 435, "units_per_hour_l4": 2.4,
                                  "units_per_hour_a100": 4.5, "decode_s": 300, "export_s": 60}}
 
@@ -877,8 +905,10 @@ class RoundTwo:
         from eav import glide
         with mock.patch.object(cli.film, "ENCODE_PRESET", "ultrafast"), \
                 mock.patch.object(cli.film, "FRAME", (640, 360)), \
-                mock.patch.object(glide, "W", 640), mock.patch.object(glide, "H", 360):
+                mock.patch.object(glide, "W", 640), mock.patch.object(glide, "H", 360), \
+                mock.patch.object(cli, "_write_film_episodes") as episodes_writer:
             code, out = run(*args)
+        episodes_writer.assert_not_called()      # a scene's own cut never writes the film's episode list
         self.assertEqual(code, 0, out)
         fdir = self.root / "film" / "film-01"
         rec = Record.load(self.root)

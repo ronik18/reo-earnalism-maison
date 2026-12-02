@@ -397,6 +397,34 @@ def check(sp: dict, for_job: bool = False, wan_limit: int = None) -> list:
     return out
 
 
+def episode_advice(sp: dict, timing: list, first: bool, last: bool) -> list:
+    """Advice lines for an episode's FIRST scene (E1, the hook in the first 10 s) and LAST scene (E3, ends on a turn:
+    the peak at 75-85 % of the scene). Measurements for the planner, never a rule: they affect only the episode
+    score (episodic films design 7.2.2), so no scene is ever refused for them."""
+    out = []
+    if first:
+        shots = sorted(sp.get("shots") or [], key=lambda s: s["start"])
+        voice = min((c["start"] for c in timing or [] if isinstance(c.get("start"), (int, float))), default=None)
+        n10 = sum(1 for s in shots if s["start"] < 10.0 - 1e-9)
+        cuts = [s["start"] for s in shots if s["start"] > 1e-9]
+        cut = (f"first cut at {cuts[0]:.1f} s" + (" (over 5 s)" if cuts[0] > 5.0 + 1e-9 else "")) if cuts \
+            else "no cut in the scene (over 5 s)"
+        say = "narration timing not measured" if voice is None else (
+            f"narration starts {voice:.2f} s after the marker" + (" (over 2 s)" if voice > 2.0 + 1e-9 else ""))
+        out.append(f"E1: {say}; {n10} shot(s) in the first 10 s (two wanted); {cut}; the opening shot's hook "
+                   "is the reviewer's call (advice only, never a refusal)")
+    if last:
+        pk, secs = sp.get("peak"), sp.get("seconds")
+        if isinstance(pk, dict) and isinstance(pk.get("at"), (int, float)) and secs:
+            frac = pk["at"] / secs
+            ok = 0.75 - 1e-9 <= frac <= 0.85 + 1e-9
+            out.append(f"E3: the peak lands at {frac:.0%} of the scene, {'within' if ok else 'outside'} 75-85 % "
+                       "(advice only, never a refusal; R3's 70-85 % band still decides the plan)")
+        else:
+            out.append("E3: no peak marked, so its place in the scene cannot be measured (advice only)")
+    return out
+
+
 def validate(shotplan: dict, for_job: bool = False, wan_limit: int = None) -> list:
     """The violated rule codes, each once, in rule order. 'R7?'/'R8?' are soft warnings; R11 only with for_job=True;
     R12 only with a wan_limit."""

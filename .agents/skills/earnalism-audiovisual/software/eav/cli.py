@@ -56,6 +56,9 @@
                          film/film-NN/shots/<scene>.timing.json; each clause boundary's pause is matched to its
                          punctuation by position, unpunctuated breaths stay inside their clauses, and a boundary
                          with no pause near its words stops)
+  python3 -m eav.cli episodes --root <dir> --film N --plan
+                         (3-5 minute episodes on scene ends, acts from chapter headings: film/film-NN/episodes.plan.json;
+                         film --shots then writes film.episodes.json, bundle-film carries it)
   python3 -m eav.cli film-estimate --root <dir> --film N --rates <rates.json> [--candidates 1|2|3]
                          [--wan-res 896x512] [--record --by <owner> --quote "<words>"]
                          (read-only: the film's R1-minimum plan priced batched; Modal within the title's remaining
@@ -304,7 +307,7 @@ from pathlib import Path, PureWindowsPath
 
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
 from . import adopt, calibrate, cliptouch, cue, facegate, glide, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotplan, touchup, voicecheck
-from . import (cast, eleven, eleven_import, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, narration_join, preview,
+from . import (cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, narration_join, preview,
                quality, social)
 from .record import Record, sha256_file
 from .text import estimate_seconds, sentences
@@ -6514,6 +6517,8 @@ def _film_shots(args, rec, plan, t, scs):
                                         **({"burned": str(burned)} if burned else {})})
     print(f"Assembled {out}: {info['duration']:.1f} s, {len(shots)} shots at 24 fps, {m['lufs']:.1f} LUFS, "
           f"TP {m['true_peak']:.1f} dBTP, captions {vtt.name}" + (f", burned-in rendition {burned.name}" if burned else "") + ".")
+    if not only:
+        _write_film_episodes(rec, t, args.film, film_dir, out, scenes, starts, timing)
     for key, r in sorted(review.items()):
         print(f"MOTION REVIEW {r['scene']} shot {r['shot']} take {key}: {r['notes']}"
               + (f" (passed on the recorded override: {r['override']})" if r.get("override") else "")
@@ -6534,6 +6539,98 @@ def _film_shots(args, rec, plan, t, scs):
               "before the owner sees the cut; qc fails a double or missing pupil.")
         for x in faces["not_judged"]:
             print(f"FACE NOT JUDGED {sid} {x}: no eye on a face was found; look at it on the sheet")
+
+
+def _write_film_episodes(rec, t, film_n, film_dir, out, shot_scenes, starts, timing) -> str:
+    """After a whole-film `film --shots`: film/film-NN/film.episodes.json in the contract's shape, when the film has
+    an episodes.plan.json. `shot_scenes` is [(scene_id, shot plan, mix)], `starts` the frame-aligned scene starts and
+    `timing` the clause timing on the film's scene timeline (both without the title card). The cut is already
+    recorded, so a list that cannot be written is reported loudly and any older list removed; it never fails the
+    film. Returns "written", "no plan" or "not written: <why>"."""
+    plan = episodes.read_plan(film_dir)
+    if plan is None:
+        return "no plan"
+    stale = film_dir / "film.episodes.json"
+
+    def refuse(why):
+        stale.unlink(missing_ok=True)
+        print(f"EPISODES NOT WRITTEN: {why}. film.episodes.json is not written, so bundle-film will not ship episodes.")
+        return f"not written: {why}"
+    ids = [sid for sid, _, _ in shot_scenes]
+    order = [sid for e in plan["episodes"] for sid in e["scenes"]]
+    if ids != order:
+        return refuse(f"episodes.plan.json is for other scenes than this film's; rerun {PROG} episodes --root "
+                      f"{rec.root} --film {film_n} --plan")
+    names = {}
+    names_file = film_dir / "episode-names.json"
+    try:
+        if names_file.is_file():
+            raw = json.loads(names_file.read_text(encoding="utf-8"))
+            if not isinstance(raw, dict) or not all(isinstance(v, str) for v in raw.values()):
+                raise ValueError("it must be an object of episode number to phrase")
+            names = {int(k): v for k, v in raw.items()}
+    except (ValueError, OSError) as e:
+        return refuse(f"{names_file} is not usable ({e}); it holds {{\"1\": \"<phrase>\", ...}}")
+    try:
+        duration_ms = round(float(film_bundle.probe(out)["format"]["duration"]) * 1000)
+        mp4_sha = sha256_file(out)
+        plan_row = _plan(rec)["plan"]["films"][film_n - 1]
+        units = plan_row.get("unit_ids") or []
+        unit = units[0] if len(units) == 1 and re.fullmatch(episodes._UUID, str(units[0])) else episodes.NIL_UNIT
+        starts_ms = {sid: episodes._ms(plan["head_s"] + s) for sid, s in zip(ids, starts)}
+        bare = episodes.cue_list(plan, starts, duration_ms, unit, mp4_sha, names, [], {})
+        peaks = []
+        for e in plan["episodes"]:
+            at = [(starts_ms[sid] + episodes._ms(sp["peak"]["at"]) if isinstance(sp.get("peak"), dict)
+                   and isinstance(sp["peak"].get("at"), (int, float)) else None)
+                  for sid, sp, _ in shot_scenes if sid in e["scenes"]]
+            at = [a for a in at if a is not None]
+            peaks.append(at[-1] if at else None)
+        clauses = [(episodes._ms(plan["head_s"] + c["start"]), episodes._ms(plan["head_s"] + c["end"])) for c in timing]
+        recaps = episodes.snap_recaps([(x["start_ms"], x["end_ms"]) for x in bare["episodes"]], peaks, clauses)
+        doc = episodes.cue_list(plan, starts, duration_ms, unit, mp4_sha, names, episodes.acts_for(plan, starts), recaps)
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as e:
+        return refuse(f"{type(e).__name__}: {e}")
+    codes = episodes.validate(doc)
+    if codes:
+        lens = ", ".join(f"{(x['end_ms'] - x['start_ms']) / 1000:.0f}" for x in doc["episodes"])
+        return refuse(f"the cue list breaks the episodes contract ({', '.join(codes)}; episode lengths {lens} s on the "
+                      f"film timeline); rerun {PROG} episodes --root {rec.root} --film {film_n} --plan and re-assemble")
+    stale.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    rec.add_artifact("film_episodes", stale, {"target": t, "mp4_sha256": mp4_sha})
+    held = [e["n"] for e in doc["episodes"][1:] if e["recap"] is None]
+    print(f"Wrote {stale}: {len(doc['episodes'])} episodes, {len(doc['acts'])} act(s), {duration_ms} ms."
+          + (f" No recap span fits episode(s) {', '.join(map(str, held))} (recap null)." if held else "")
+          + (f" Episode name(s) {', '.join(map(str, episodes.placeholder_titles(doc)))} are still placeholders: root "
+             f"writes {names_file.name}; bundle-film refuses placeholders." if episodes.placeholder_titles(doc) else ""))
+    return "written"
+
+
+def cmd_episodes(args):
+    """eav episodes --film N --plan: partition the film's scenes into 3-5 minute episodes (a run of whole scenes
+    each) on the measured scene timing, acts from chapter headings, and write film/film-NN/episodes.plan.json."""
+    rec = _record(args.root)
+    if not args.plan:
+        raise Stop("episodes needs a mode: --plan", f"{PROG} episodes --root {rec.root} --film {args.film} --plan")
+    _plan(rec)
+    if not 1 <= args.film <= len(_plan(rec)["plan"]["films"]):
+        raise Stop(f"film {args.film} is not in the plan", f"{PROG} status --root {rec.root}")
+    t = _film_target(args.film)
+    try:
+        plan = episodes.plan_film(rec.root, args.film)
+    except ValueError as e:
+        raise Stop(f"episodes --plan: {e}", f"Fix what it names (re-scene or scene-timing), then rerun "
+                   f"{PROG} episodes --root {rec.root} --film {args.film} --plan") from None
+    path = episodes.plan_path(rec.root / "film" / t)
+    rec.add_artifact("episodes_plan", path, {"target": t})
+    rec.event("episodes", "planned", {"target": t, "episodes": len(plan["episodes"]), "acts": len(plan["acts"])})
+    for e in plan["episodes"]:
+        print(f"Episode {e['n']}: {e['seconds']:.1f} s, act {e['act'] if e['act'] is not None else '-'}, "
+              f"scenes {e['scenes'][0]}-{e['scenes'][-1]}"
+              + ("" if episodes.TARGET_S[0] <= e["seconds"] <= episodes.TARGET_S[1] else " (outside 180-300 s: E4 loses points)"))
+    print(f"Planned {len(plan['episodes'])} episodes ({len(plan['acts'])} act(s)) for {t}: {path}. Then plan-shots for "
+          f"each scene (it prints E1/E3 advice for an episode's first and last scene).")
+    return 0
 
 
 def _patch_stills(rec, t) -> bool:
@@ -8377,12 +8474,23 @@ def cmd_bundle_film(args):
     bundle = Path(args.out)
     if bundle.exists() and any(bundle.iterdir()):
         raise Stop(f"{bundle} is not empty", "Pass a new --out directory")
-    manifest = film_bundle.build(mp4, srt, args.unit_id, bundle)
+    eps_path = None
+    eps_arts = _artifacts(rec, "film_episodes", target=t)
+    if eps_arts:
+        eps_path = rec.root / eps_arts[-1]["path"]
+        if not eps_path.is_file() or sha256_file(eps_path) != eps_arts[-1]["sha256"]:
+            raise Stop(f"film.episodes.json of {t} changed since film --shots wrote it",
+                       f"{PROG} film --root {rec.root} --shots ... (it writes the list again)")
+    elif episodes.plan_path(rec.root / "film" / t).is_file():
+        raise Stop(f"{t} has an episode plan but no film.episodes.json from its last assembly (film --shots writes it "
+                   "only for a valid list)", f"Fix the cause it printed, then rerun {PROG} film --root {rec.root} --shots ...")
+    manifest = film_bundle.build(mp4, srt, args.unit_id, bundle, episodes=eps_path)
     u = manifest["units"][0]
     rec.event("bundle_film", "bundled", {"target": t, "bundle": str(bundle),
                                          "mp4_sha256": u["mp4_sha256"]})
-    print(f"Bundled {t}: {u['bytes']} bytes, {u['duration_ms']} ms, mp4 {u['mp4_sha256'][:12]}. "
-          f"Stage it with attach_audiovisual_film.")
+    n_eps = len(json.loads((bundle / "film.episodes.json").read_text(encoding="utf-8"))["episodes"]) if eps_path else 0
+    print(f"Bundled {t}: {u['bytes']} bytes, {u['duration_ms']} ms, mp4 {u['mp4_sha256'][:12]}"
+          + (f", {n_eps} episodes" if n_eps else "") + ". Stage it with attach_audiovisual_film.")
 
 
 def cmd_glide(args):
@@ -9047,6 +9155,13 @@ def cmd_plan_shots(args):
     for code, msg in found:
         print(f"{code}: {msg}")
     _print_forced_stretches(sp, inp.get("timing") or [], limit)
+    ep_plan = episodes.read_plan(film_dir)
+    if ep_plan and args.scene in ep_plan.get("scenes", {}):   # E1/E3: measured for the planner, never a refusal
+        mark = ep_plan["scenes"][args.scene]
+        ep = next((e for e in ep_plan["episodes"] if e["n"] == mark["episode"]), None)
+        for line in shotplan.episode_advice(sp, inp.get("timing") or [], bool(ep and ep["scenes"][0] == args.scene),
+                                            bool(mark.get("episode_end"))):
+            print(f"{line}.")
     hard = [c for c, _ in found if not c.endswith("?")]
     try:
         usd = (f"estimated Modal cost per scene: US${_scene_usd(sp, rates):.2f} "
@@ -10355,7 +10470,7 @@ COMMANDS = {"init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_sour
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
             "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven,
             "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
-            "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing,
+            "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing, "episodes": cmd_episodes,
             "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate,
             "exchange-stage": cmd_exchange_stage, "exchange-collect": cmd_exchange_collect,
             "modal-reconcile": cmd_modal_reconcile,
@@ -10689,6 +10804,10 @@ def _parser():
     s.add_argument("--min-pause", type=float, default=TIMING_MIN_PAUSE_S,
                    help=f"shortest pause that ends a clause (default {TIMING_MIN_PAUSE_S:g} s)")
     s.add_argument("--threshold-db", type=float, default=-38.0, help="silence threshold (default -38 dBFS)")
+    s = add("episodes", help="the film's 3-5 minute episodes on scene ends (acts from chapter headings): "
+                             "film/film-NN/episodes.plan.json")
+    s.add_argument("--film", type=int, required=True)
+    s.add_argument("--plan", action="store_true", help="partition the scenes (needs scene-timing for every scene)")
     s = add("scene-voice", help="every scene voice and its timing of a film, cut from the owner-approved "
                                 "narration, Parler or ElevenLabs (no Eleven v4, no new takes)")
     s.add_argument("job", help="the film's current narration job (redo takes are applied through it)")
