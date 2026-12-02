@@ -1,6 +1,6 @@
 # REVENUE_STRATEGY: frozen baseline for owner approval (2 Dec 2026)
 
-Status: PROPOSED BASELINE. Frozen once the owner approves; reopened only by new evidence that changes the economics (the gates in section 6).
+Status: price ladder (section 2b) APPROVED by the owner on 2 Dec 2026 ("Approve the ladder"), including the founding limit of 1,000 members and the US/UK steps above US$3.99; the rest of the baseline awaits the owner's word. Frozen once the owner approves; reopened only by new evidence that changes the economics (the gates in section 6).
 Builds on, and does not replace: `docs/superpowers/specs/2026-11-24-earnalism-revenue-strategy-design.md`. Numbers: `docs/revenue/target_math.py`.
 Target: INR 9,00,000/month NET profit after tax (proprietorship, about 30%), sustainable. Not GST registered (owner, 2 Dec 2026).
 
