@@ -80,6 +80,13 @@ class LogoPlateTests(SimpleTestCase):
         for theme in ('light','sepia','dark','true_black'):
             self.assertIn('body.reader-theme-'+theme,css)
         self.assertRegex(css,r'reader-theme-dark \.room-evening :focus-visible[^{]*\{outline-color:var\(--gold-on-dark\)')
+    def test_cream_home_sections_keep_dark_ink_in_dark_and_true_black_themes(self):
+        """P0 (2 Dec 2026): a dark-theme member saw cream text on cream cards on the home page."""
+        css=(Path(settings.BASE_DIR)/'static/maison/room/room.css').read_text()
+        rule=re.search(r'body\.room:is\(\.theme-dark,\.theme-true_black\) :is\(\.room-hero,\.room-band:not\(\.room-dark\),\.turner-band\)\{([^}]*)\}',css)
+        self.assertIsNotNone(rule)
+        self.assertIn('--ink:#24161A',rule.group(1));self.assertIn('color-scheme:light',rule.group(1))
+        self.assertRegex(css,r'\.theme-dark,\.theme-true_black\) \.room-band:not\(\.room-dark\):not\(\.room-parchment\)\{background:var\(--paper\),var\(--ivory\)\}')
     def test_new_header_rules_use_tokens_not_raw_hex_for_light_themes(self):
         css=(Path(settings.BASE_DIR)/'static/maison/room/room.css').read_text()
         for theme in ('light','sepia'):
