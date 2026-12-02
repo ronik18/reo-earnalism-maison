@@ -1,0 +1,162 @@
+{
+  "bn": {
+    "female": [
+      {
+        "archetypes": [
+          "bright",
+          "young",
+          "adult"
+        ],
+        "rights": {
+          "basis": "fixture basis",
+          "consent": "fixture consent",
+          "licence": "fixture licence",
+          "recorded_by": "fixture recorder"
+        },
+        "settings": {},
+        "traits": {
+          "age": "adult",
+          "register": "fixture"
+        },
+        "voice_id": "Fixture05Voice0001",
+        "voice_name": "Fixture female one"
+      },
+      {
+        "archetypes": [
+          "warm"
+        ],
+        "settings": {},
+        "traits": {
+          "age": "adult",
+          "register": "fixture"
+        },
+        "voice_id": "Fixture06Voice0001",
+        "voice_name": "Fixture female two"
+      }
+    ],
+    "male": [
+      {
+        "archetypes": [
+          "sly",
+          "low"
+        ],
+        "rights": {
+          "basis": "fixture basis",
+          "consent": "fixture consent",
+          "licence": "fixture licence",
+          "recorded_by": "fixture recorder"
+        },
+        "settings": {},
+        "traits": {
+          "age": "adult",
+          "register": "fixture"
+        },
+        "voice_id": "Fixture01Voice0001",
+        "voice_name": "Fixture male one"
+      },
+      {
+        "archetypes": [
+          "warm",
+          "elder"
+        ],
+        "rights": {
+          "basis": "fixture basis",
+          "consent": "fixture consent",
+          "licence": "fixture licence",
+          "recorded_by": "fixture recorder"
+        },
+        "settings": {},
+        "traits": {
+          "age": "elder",
+          "register": "fixture"
+        },
+        "voice_id": "Fixture02Voice0001",
+        "voice_name": "Fixture male two"
+      },
+      {
+        "archetypes": [
+          "bright"
+        ],
+        "rights": {
+          "basis": "fixture basis",
+          "consent": "fixture consent",
+          "licence": "fixture licence",
+          "recorded_by": "fixture recorder"
+        },
+        "settings": {},
+        "traits": {
+          "age": "young",
+          "register": "fixture"
+        },
+        "voice_id": "Fixture03Voice0001",
+        "voice_name": "Fixture male three"
+      },
+      {
+        "archetypes": [
+          "bright"
+        ],
+        "rights": {
+          "basis": "fixture basis",
+          "consent": "fixture consent",
+          "licence": "fixture licence",
+          "recorded_by": "fixture recorder"
+        },
+        "settings": {},
+        "traits": {
+          "age": "adult",
+          "register": "fixture"
+        },
+        "voice_id": "Fixture04Voice0001",
+        "voice_name": "Fixture male four"
+      }
+    ],
+    "narrator": {
+      "archetypes": [
+        "storyteller",
+        "warm"
+      ],
+      "cps": 10.0,
+      "rights": {
+        "basis": "fixture basis",
+        "consent": "fixture consent",
+        "licence": "fixture licence",
+        "recorded_by": "fixture recorder"
+      },
+      "settings": {},
+      "traits": {
+        "age": "adult",
+        "register": "fixture"
+      },
+      "voice_id": "FixtureNarrator0001",
+      "voice_name": "Fixture narrator"
+    }
+  },
+  "en": {
+    "female": [],
+    "male": [],
+    "narrator": {
+      "archetypes": [
+        "storyteller",
+        "warm"
+      ],
+      "cps": 10.4,
+      "rights": {
+        "basis": "fixture basis",
+        "consent": "fixture consent",
+        "licence": "fixture licence",
+        "recorded_by": "fixture recorder"
+      },
+      "settings": {},
+      "traits": {
+        "age": "adult",
+        "register": "fixture"
+      },
+      "voice_id": "FixtureEnglish0001",
+      "voice_name": "Fixture English narrator"
+    }
+  },
+  "engine": "elevenlabs",
+  "model": "eleven_v3",
+  "schema": "eav.voices/2",
+  "status": "fixture"
+}

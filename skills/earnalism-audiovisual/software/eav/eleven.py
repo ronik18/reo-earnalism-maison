@@ -179,12 +179,49 @@ def _cast(root, rec, plan):
     return data, _sha_file(path)
 
 
+AGE_BANDS = ("young", "adult", "elder")    # a roster voice's age band; there is no child voice (a child takes a young one)
+RIGHTS_KEYS = ("basis", "licence", "consent", "recorded_by")
+
+
+def _voice_entries(data: dict):
+    """(where, entry) of every narrator and gender slot of every language in a roster document."""
+    for lang, block in data.items():
+        if not isinstance(block, dict):
+            continue
+        if isinstance(block.get("narrator"), dict):
+            yield f"{lang}.narrator", block["narrator"]
+        for gender in cast_mod.GENDERS:
+            for i, v in enumerate(block.get(gender) or []):
+                if isinstance(v, dict):
+                    yield f"{lang}.{gender}[{i}]", v
+
+
+def check_roster_fields(data: dict, where=None) -> None:
+    """The optional traits, archetypes and rights of roster entries: a type error names the entry. A roster without
+    them is valid (nothing is required here; auto-cast alone decides what it can propose)."""
+    where = where or ROSTER
+    for at, v in _voice_entries(data):
+        if "traits" in v:
+            t = v["traits"]
+            if not isinstance(t, dict) or t.get("age") not in AGE_BANDS or not isinstance(t.get("register"), str):
+                raise ValueError(f"{where} {at}.traits must be {{age: one of {AGE_BANDS}, register: text}}")
+        if "archetypes" in v:
+            a = v["archetypes"]
+            if not isinstance(a, list) or not all(isinstance(x, str) and x.strip() for x in a):
+                raise ValueError(f"{where} {at}.archetypes must be a list of words")
+        if "rights" in v:
+            r = v["rights"]
+            if not isinstance(r, dict) or not all(isinstance(r.get(k), str) for k in RIGHTS_KEYS):
+                raise ValueError(f"{where} {at}.rights must give text for {', '.join(RIGHTS_KEYS)}")
+
+
 def _roster():
     if not Path(ROSTER).is_file():
         raise ValueError(f"the ElevenLabs voice roster {ROSTER} is missing (design §5.2, plan Task 5)")
     data = _read(ROSTER)
     if data.get("schema") != "eav.voices/2" or data.get("engine") != "elevenlabs":
         raise ValueError(f"{ROSTER} is not an eav.voices/2 ElevenLabs roster")
+    check_roster_fields(data)
     return data, _sha_file(ROSTER)
 
 
@@ -253,8 +290,10 @@ def assign_speakers(lines: list) -> dict:
     return out
 
 
-def assign_voices(root) -> dict:
-    """Write <root>/specs/cast-voices.json once (refused when it exists) and return it."""
+def assign_voices(root, confirmed=None) -> dict:
+    """Write <root>/specs/cast-voices.json once (refused when it exists) and return it. With `confirmed` (the owner's
+    confirmed cast proposal, resolved by the integration line) the speakers are the confirmed labels and the file
+    records the proposal's sha256; without it the speakers come from assign_speakers, as before."""
     root = Path(root)
     rec, plan, _ = _root_inputs(root)
     out = root / "specs" / "cast-voices.json"
@@ -265,10 +304,15 @@ def assign_voices(root) -> dict:
     if cast is None:
         raise ValueError(f"{cast_mod.cast_path(root)} is missing: a title without a cast is narrated by the "
                          "narrator voice alone and needs no cast-voices.json")
-    _, roster_sha = _roster()
+    roster, roster_sha = _roster()
+    lines = _character_lines(plan, cast)
     data = {"schema": CAST_VOICES_SCHEMA, "title_slug": rec["title_slug"],
-            "speakers": assign_speakers(_character_lines(plan, cast)),
-            "cast_sha256": cast_sha, "roster_sha256": roster_sha}
+            "speakers": assign_speakers(lines), "cast_sha256": cast_sha, "roster_sha256": roster_sha}
+    if confirmed is not None:
+        from . import autocast
+        data["speakers"] = autocast.confirmed_labels(confirmed, plan["language"], roster, roster_sha,
+                                                     {who for _, who, _, _ in lines})
+        data["cast_proposal_sha256"] = autocast.sha256(confirmed)
     _atomic_write(out, _dump(data))
     return data
 
