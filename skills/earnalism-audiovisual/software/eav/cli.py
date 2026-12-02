@@ -10171,6 +10171,9 @@ def _parser():
     r.add_argument("--explain", help="why a batch settled more than 2%% off its billed characters")
     r.add_argument("--reset-confirmed", action="store_true",
                    help="--remaining is above what the last settle left because the monthly credits reset")
+    r.add_argument("--monthly-credits", type=int, metavar="N",
+                   help="the plan's monthly credits for the stale --remaining guard (default eleven.MONTHLY_CREDITS, "
+                        "441650 since 2 Dec 2026)")
     for name, what in (("issue", "mark a reservation issued, immediately before its ElevenLabs call"),
                        ("release", "release an open reservation, with --reason"),
                        ("settle", "mark an open take generated with the credits billed")):

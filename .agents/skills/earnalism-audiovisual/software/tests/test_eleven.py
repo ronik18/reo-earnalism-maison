@@ -585,6 +585,60 @@ class LedgerTest(_Tmp):
         self.assertEqual(code, 0, out)
         self.assertTrue(json.loads(self.ledger.read_text(encoding="utf-8"))["batches"][-1]["reset_confirmed"])
 
+    def test_ledger_lock_file_is_gitignored(self):
+        """`eleven reserve` leaves production/audiovisual/elevenlabs-ledger.json.lock beside the ledger: never committed."""
+        lines = (REPO / ".gitignore").read_text(encoding="utf-8").splitlines()
+        self.assertIn("production/audiovisual/elevenlabs-ledger.json.lock", lines)
+
+    def _settled_with_usage(self, usage=100000):
+        text = _sentences(2)
+        plan, d = self._write("a", [("f01s001-t01", text)])
+        self.assertEqual(self._reserve(plan, d)[0], 0)
+        self.assertEqual(self._settle("f01s001-t01", len(text), "gen-1", text, usage=usage)[0], 0)
+
+    def test_monthly_credits_is_the_upgraded_plan(self):
+        """2 Dec 2026: the plan is 441,650 credits a month (was 363,000): a --remaining the old constant called stale
+        is the real one now."""
+        self.assertEqual(eleven.MONTHLY_CREDITS, 441650)
+        self._settled_with_usage(100000)
+        plan2, d2 = self._write("b", [("f01s002-t01", _sentences(2, 50))], job="narration-elevenlabs-0000bbbb")
+        self.assertEqual(self._reserve(plan2, d2, 441650 - 100000)[0], 0)      # 341,650: over the old 263,000
+        plan3, d3 = self._write("c", [("f01s003-t01", _sentences(2, 80))], job="narration-elevenlabs-0000cccc")
+        code, out = self._reserve(plan3, d3, 441650 - 100000 + 1)
+        self.assertEqual(code, 2, out)
+        self.assertIn("441650", out)
+
+    def test_monthly_total_can_be_passed_explicitly(self):
+        self._settled_with_usage(100000)
+        plan2, d2 = self._write("b", [("f01s002-t01", _sentences(2, 50))], job="narration-elevenlabs-0000bbbb")
+        self.assertEqual(self._reserve(plan2, d2, 450000 - 100000, "--monthly-credits", 450000)[0], 0)
+        plan3, d3 = self._write("c", [("f01s003-t01", _sentences(2, 80))], job="narration-elevenlabs-0000cccc")
+        code, out = self._reserve(plan3, d3, 450000 - 100000 + 1, "--monthly-credits", 450000)
+        self.assertEqual(code, 2, out)
+        self.assertIn("450000", out)
+        self.assertEqual(json.loads(self.ledger.read_text(encoding="utf-8"))["batches"][-1]["monthly_credits"], 450000)
+
+    def test_a_settle_from_an_earlier_month_does_not_block_a_fresh_remaining(self):
+        """The stale guard compares with this month's usage only: after the reset the first --remaining needs no
+        --reset-confirmed (and one from the current month still blocks, test_reserve_refuses_stale_remaining)."""
+        self._settled_with_usage(400000)
+        data = json.loads(self.ledger.read_text(encoding="utf-8"))
+        for r in data["rows"]:
+            if r.get("settled_at"):
+                r["settled_at"] = "2026-11-30T10:00:00+00:00"
+        self.ledger.write_text(json.dumps(data), encoding="utf-8")
+        plan2, d2 = self._write("b", [("f01s002-t01", _sentences(2, 50))], job="narration-elevenlabs-0000bbbb")
+        with mock.patch.object(eleven, "_now", return_value="2026-12-02T09:00:00+00:00"):
+            code, out = self._reserve(plan2, d2, eleven.MONTHLY_CREDITS)
+        self.assertEqual(code, 0, out)
+        self.assertFalse(json.loads(self.ledger.read_text(encoding="utf-8"))["batches"][-1]["reset_confirmed"])
+        # the same ledger read in November (the settle's own month) is stale input again
+        plan3, d3 = self._write("c", [("f01s003-t01", _sentences(2, 80))], job="narration-elevenlabs-0000cccc")
+        with mock.patch.object(eleven, "_now", return_value="2026-11-30T23:00:00+00:00"):
+            code, out = self._reserve(plan3, d3, eleven.MONTHLY_CREDITS)
+        self.assertEqual(code, 2, out)
+        self.assertIn("--reset-confirmed", out)
+
     def test_settle_mismatch_blocks_next(self):
         text = _sentences(4)
         plan, d = self._write("a", [("f01s001-t01", text)])

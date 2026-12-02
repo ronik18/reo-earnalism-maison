@@ -25,7 +25,9 @@ the narration and the music at the opening, part changes and closing; --frame-di
 when the bundle's chapter MP3s, joined as `--review` joins them, are the very file the owner heard in full
 (owner_listen.file_sha256). A v1 approval still builds as before: no score, no frames, the film-level dry master.
 
-`--review` writes that full-listen mix (review-mix.mp3, its sha256 and review.json) to --out and nothing else: no
+`--review` writes that full-listen mix (review-mix.mp3, its sha256 and review.json, which lists the score-flagged lines and
+the takes' `voicecheck_flags`: pitch, brightness, join and jumps the owner is to listen for, with their place in the mix)
+to --out and nothing else: no
 bundle, no evidence draft, no record event, no approval needed. The owner listens to it in full, and the approval names
 its hash.
 
@@ -278,6 +280,30 @@ def _review_hash(cli, bundle: Path) -> str:
         return _concat(cli, sorted(bundle.glob("unit-*.mp3")), Path(td) / REVIEW_MIX)
 
 
+def voicecheck_flags(cli, rec, groups) -> list:
+    """The voicecheck flags (takes[].voicecheck.flags, ElevenLabs engine) of the takes and frames the jobs use now, for
+    the owner's listen: [{take_id, scene, code, t_s, value, unit_key, offset_s}] ({take_id, frame, code, t_s, value} for a
+    spoken frame). t_s is seconds into the take; unit_key and offset_s place it in the voice unit it falls in (the
+    take's cut points are in its boundaries)."""
+    from eav import jobunits
+    out = []
+    for job, _ in groups:
+        for tid, t in jobunits.takes_in_use(cli._take_manifests(rec, job)).items():
+            for f in (t.get("voicecheck") or {}).get("flags") or []:
+                row = {"take_id": tid, "code": f["code"], "t_s": f["t_s"], "value": f["value"]}
+                if t.get("frame"):
+                    out.append({"take_id": tid, "frame": t["frame"], **row})
+                    continue
+                cuts = [b["at_s"] for b in t.get("boundaries") or []]
+                i = sum(1 for c in cuts if c <= f["t_s"])
+                spans = t.get("spans") or []
+                if spans:
+                    row.update(scene=t.get("scene"), unit_key=spans[min(i, len(spans) - 1)]["unit_key"],
+                               offset_s=round(f["t_s"] - (cuts[i - 1] if i else 0.0), 3))
+                out.append(row)
+    return sorted(out, key=lambda r: (r["take_id"], r["t_s"], r["code"]))
+
+
 def _write_review(cli, rec, bundle: Path, out: Path, info: dict) -> str:
     """review-mix.mp3, review-mix.sha256 and review.json in `out`; returns the mix's sha256."""
     mp3s = sorted(bundle.glob("unit-*.mp3"))
@@ -296,10 +322,18 @@ def _write_review(cli, rec, bundle: Path, out: Path, info: dict) -> str:
         flagged.append({"unit_key": f["unit_key"], "categories": sorted({x.get("category") for x in f.get("flags") or []}),
                         **({"start_s": round(start[hit[0]["unit_id"]] + hit[0]["start_s"], 3),
                             "end_s": round(start[hit[0]["unit_id"]] + hit[0]["end_s"], 3)} if hit else {})})
+    vflags = []
+    for f in info.get("voicecheck_flags") or []:
+        row = {k: v for k, v in f.items() if k != "offset_s"}
+        hit = [x for (uid, k), x in times.items() if k == f.get("unit_key")]
+        if hit:   # its place in the review mix: the chapter's start + the unit's start + the offset into the unit
+            base = start[hit[0]["unit_id"]]
+            row["start_s"] = round(min(base + hit[0]["start_s"] + f["offset_s"], base + hit[0]["end_s"]), 3)
+        vflags.append(row)
     doc = {"schema": REVIEW_SCHEMA, "mix": REVIEW_MIX, "file_sha256": sha, "duration_s": round(t, 3),
            "edition_slug": rec.data["title_slug"], "jobs": info["jobs"], "score_bed": info["score_bed"],
            "bed_throughout": info["score_bed"] is not None, "frames": info["frames"], "chapters": chapters,
-           "flagged": flagged,
+           "flagged": flagged, "voicecheck_flags": vflags,
            "listen": "the owner listens to the whole file; the v2 approval's owner_listen.file_sha256 is this hash"}
     cli._write_json(out / REVIEW_JSON, doc)
     return sha
@@ -390,7 +424,7 @@ def cmd(args) -> None:
                         for j, c in current.items()}
         if v2:
             _build_v2(cli, rec, plan, src, lang, bundle, scene_film, args, jobs, want, frame_dir, approval,
-                      approval_sha, review, score_truncated, results)
+                      approval_sha, review, score_truncated, results, voicecheck_flags(cli, rec, groups))
         else:
             _build_v1(cli, rec, plan, src, lang, bundle, scene_film, args, jobs, approval, approval_sha,
                       score_truncated)
@@ -440,7 +474,7 @@ def _build_v1(cli, rec, plan, src, lang, bundle, scene_film, args, jobs, approva
 
 
 def _build_v2(cli, rec, plan, src, lang, bundle, scene_film, args, jobs, want, frame_dir, approval, approval_sha,
-              review, score_truncated, results):
+              review, score_truncated, results, vflags=()):
     """The audiobook profile of an ElevenLabs title, before its film: the job's spoken frames, a quiet bed throughout
     when the approval names a score. --review stops after the chapters and writes the review mix to --out."""
     bed = want["score_bed"]
@@ -454,7 +488,7 @@ def _build_v2(cli, rec, plan, src, lang, bundle, scene_film, args, jobs, want, f
         args.unit_times = []
         out, work = bundle, Path(tempfile.mkdtemp(prefix="eav-review-"))
         info = {"units": src["units"], "unit_times": args.unit_times, "flagged": flagged, "jobs": jobs,
-                "score_bed": bed, "frames": want["frames"]}
+                "score_bed": bed, "frames": want["frames"], "voicecheck_flags": vflags}
         shas = []
 
         def stop(b):   # the chapters are built: join them into the review mix and write nothing else
