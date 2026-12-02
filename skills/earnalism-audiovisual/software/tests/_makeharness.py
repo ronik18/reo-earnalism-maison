@@ -13,7 +13,7 @@ import socket
 import subprocess
 import threading
 import urllib.request
-from contextlib import contextmanager, redirect_stderr, redirect_stdout
+from contextlib import contextmanager, nullcontext, redirect_stderr, redirect_stdout
 from datetime import datetime, timezone
 from io import StringIO
 from pathlib import Path
@@ -24,7 +24,7 @@ import pytest
 import numpy as np
 
 from eav import (cli, eleven, episodes as episodes_mod, film as film_mod, make, makestate, modal_requests,
-                 narration_bundle, orchestrate, retime, scenevoice, shotplan)
+                 narration_bundle, orchestrate, retime, scenevoice, shotplan, sourcerights)
 from eav.record import Record, sha256_file
 
 from tests._media import sine_wav
@@ -38,6 +38,7 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures" / "make"
 NETWORK_MSG = "network in a no-spend test"
 FORBIDDEN_PROGRAMS = ("modal", "gh", "curl")
 OWNER = "the-owner"
+ADAPTER_RIGHTS = {"text": ("rights.json", "rights.json"), "series": ("signoff.json", "signoff.json")}   # (fixture, file)
 FRAMES = {"title": "The Selfish Giant", "author": "Oscar Wilde"}
 
 
@@ -371,12 +372,54 @@ class StubProviders:
 
 
 # ------------------------------------------------------------------------------------------------ the scripted actors
+class _Role:
+    """An actor that is called for its main act and carries named acts as attributes: `actors.owner("G2")`,
+    `actors.owner.write_rights()`, `actors.reviewer("f01s001")`, `actors.reviewer.write_factcheck()`."""
+
+    def __init__(self, call, **acts):
+        self._call = call
+        self.__dict__.update(acts)
+
+    def __call__(self, *a, **k):
+        return self._call(*a, **k)
+
+
 class Actors:
     """Each actor writes only the record events and files its role writes today, through the real public writers
-    (cli.main, the owner's approval files). `make` never calls one; only the test script does."""
+    (cli.main, the owner's approval files). `make` never calls one; only the test script does. The rights evidence,
+    the reviewer's fact-check and the owner's sign-off are written only here, by copying the fixture the owner or the
+    reviewer would have written (nothing outside tests/ ever writes one)."""
 
     def __init__(self, harness):
         self.h = harness
+        self.owner = _Role(self._owner, write_rights=self.write_rights)
+        self.reviewer = _Role(self._reviewer, write_factcheck=self.write_factcheck)
+
+    def _put(self, name, dest):
+        """Copy the fixture evidence file `name` to `dest` in the owner's folder, with the evidence files it names
+        (alongside it, as the owner would keep them)."""
+        h = self.h
+        src = FIXTURES / h.slug / name
+        doc = json.loads(src.read_text(encoding="utf-8"))
+        shutil.copyfile(src, dest)
+        for e in [*(doc.get("evidence") or []), doc.get("licence")]:
+            if isinstance(e, dict) and e.get("path"):
+                shutil.copyfile(src.parent / e["path"], dest.parent / e["path"])
+        return dest
+
+    def write_rights(self):
+        """The owner's act at G1: the rights evidence (text) or the script sign-off (series), written for this input."""
+        h = self.h
+        self._note("owner", "G1")
+        assert h.kind != "maison_export", "a Maison export has no G1 evidence to write"
+        return self._put(h.rights_fixture, h.rights_file)
+
+    def write_factcheck(self):
+        """The reviewer's act at G1 (series): the fact-check of every cited claim, beside the outline."""
+        h = self.h
+        self._note("reviewer", "factcheck")
+        assert h.kind == "series", "only a series has a reviewer fact-check"
+        return self._put("factcheck.json", h.source.parent / "factcheck.json")
 
     def _cli(self, *argv):
         code, out = _in_process(argv)
@@ -388,8 +431,10 @@ class Actors:
         self.h.log.append({"after_run": self.h.runs, "actor": actor, "what": what})
 
     # owner ----------------------------------------------------------------------------------------------------
-    def owner(self, gate):
+    def _owner(self, gate):
         h = self.h
+        if gate == "G1":
+            return self.write_rights()
         self._note("owner", gate)
         if gate == "G2":
             q = json.loads((h.root / "make" / "quote.json").read_text(encoding="utf-8"))
@@ -439,7 +484,7 @@ class Actors:
         return digest
 
     # reviewer / root / operator: the scripts the film stages need (see Harness.drive for which are used) ---------
-    def reviewer(self, scene, reviewer="reviewer"):
+    def _reviewer(self, scene, reviewer="reviewer"):
         self._note("reviewer", f"approve {scene}")
         return self._cli("plan-shots", "--root", self.h.root, "--film", 1, "--scene", scene, "--approve",
                          "--by", "claude", "--reviewer", reviewer)
@@ -619,10 +664,13 @@ class Harness:
     """A fake checkout under tmp_path (production/audiovisual/<slug>, .git, a tmp rates.json, allowance ledger,
     ElevenLabs ledger and title-caps.json) and a dry-run title root marked make/DRY_RUN before anything else."""
 
-    def __init__(self, tmp_path, golden_slug="the-selfish-giant", langs=("en",), now=None):
+    def __init__(self, tmp_path, golden_slug="the-selfish-giant", langs=("en",), now=None, *,
+                 source_kind="maison_export"):
         self.d = Path(tmp_path)
         self.slug, self.langs = golden_slug, list(langs)
         self.now = now
+        self.kind = source_kind
+        assert source_kind in makestate.SOURCE_KINDS, source_kind
         (self.d / ".git").mkdir(parents=True, exist_ok=True)
         self.av = self.d / "production" / "audiovisual"
         self.av.mkdir(parents=True, exist_ok=True)
@@ -632,13 +680,18 @@ class Harness:
         self.eleven_ledger = self.av / "elevenlabs-ledger.json"
         self.caps = self.av / "title-caps.json"
         self.source = self.d / f"{self.slug}.json"
+        self.owner_dir = self.d / "owner"
+        self.policy = self.d / "contracts" / "publication-policy.json"
+        self.rights_fixture, self.rights_file = ADAPTER_RIGHTS.get(source_kind, (None, None))
         self._write_rates()
         self.ledger.write_text("[]", encoding="utf-8")
         self.eleven_ledger.write_text(json.dumps({"schema": eleven.LEDGER_SCHEMA, "rows": [], "batches": []}),
                                       encoding="utf-8")
         self.caps.write_text(json.dumps({self.slug: 60}), encoding="utf-8")
         fixture = FIXTURES / self.slug / "source.json"
-        if fixture.is_file():
+        if source_kind != "maison_export":
+            self._place_adapter_input()   # the owner's text or outline (never the rights, sign-off or fact-check)
+        elif fixture.is_file():
             shutil.copyfile(fixture, self.source)
         else:
             self.source.write_text(json.dumps({**SOURCE, "edition_id": f"e-{self.slug}"}), encoding="utf-8")
@@ -659,6 +712,30 @@ class Harness:
         self.log = []
         self.first_quote = None   # the whole-run quote make first wrote (what the owner first reads at G2)
 
+    def _place_adapter_input(self):
+        """The fixture input in the owner's folder and the policy in the fake checkout's contracts/."""
+        fx = FIXTURES / self.slug
+        self.owner_dir.mkdir(parents=True, exist_ok=True)
+        if self.kind == "text":
+            self.source = self.owner_dir / "giant.md"
+            shutil.copyfile(fx / "giant.md", self.source)
+        else:
+            self.source = self.owner_dir / "outline.md"
+            shutil.copyfile(fx / "outline.md", self.source)
+            shutil.copytree(fx / "episodes", self.owner_dir / "episodes")
+        self.rights_file = self.owner_dir / self.rights_file
+        self.policy.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(FIXTURES.parent / "sources" / "policy.json", self.policy)
+
+    def _spec(self):
+        """What `make` is given: the Maison export path as in P1, else the SourceSpec the CLI would build from the
+        owner's flags; --rights only once the owner has written a file to point it at."""
+        if self.kind == "maison_export":
+            return self.source
+        return make.source_spec(source=str(self.source), series=self.kind == "series", slug=self.slug,
+                                source_lang=self.langs[0],
+                                rights=str(self.rights_file) if self.rights_file.is_file() else None)
+
     def _write_rates(self):
         # a pinned copy of the measured rates (fixtures/make/rates.json): a later production re-measure never moves a golden
         rates = json.loads((FIXTURES / "rates.json").read_text(encoding="utf-8"))
@@ -671,8 +748,10 @@ class Harness:
         """One `make.run(mode="dry_run", runner=StubRunner)`; the transcript row {run, stage, gate, waiting_on, next}."""
         self.runs += 1
         try:
-            res = make.run(self.root, self.source, self.langs, rates_path=self.rates, runner=self.runner,
-                           mode="dry_run", now=self.now or orchestrate.utcnow)
+            with mock.patch.object(sourcerights, "POLICY", self.policy) if self.kind != "maison_export" \
+                    else nullcontext():   # the fake checkout's policy copy; the real one is never read or written
+                res = make.run(self.root, self._spec(), self.langs, rates_path=self.rates, runner=self.runner,
+                               mode="dry_run", now=self.now or orchestrate.utcnow)
         except make.Busy as e:   # what the CLI does with it: one Next line, nothing written, the operator waits
             try:
                 stage = makestate.load(self.root)["stage"]
@@ -697,7 +776,11 @@ class Harness:
             gate, on = row["gate"], row["waiting_on"]
             if gate == until_gate and (on == "owner" or until_gate != "G6"):   # G6: past the operator's bundle step
                 break
-            if on == "owner" and gate in ("G2", "G3", "G5"):
+            if gate == "G1" and on == "owner":   # the rights evidence or script sign-off, written by the scripted owner
+                self.actors.owner("G1")
+            elif gate == "G1" and on == "reviewer":   # the series fact-check, by the scripted reviewer
+                self.actors.reviewer.write_factcheck()
+            elif on == "owner" and gate in ("G2", "G3", "G5"):
                 self.actors.owner(gate)
             elif on == "owner" and gate is None and "film-estimate --root" in row["next"] and "--record" in row["next"]:
                 self.actors.owner("ESTIMATE")

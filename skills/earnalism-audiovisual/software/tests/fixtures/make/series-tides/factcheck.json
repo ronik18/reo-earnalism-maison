@@ -1,6 +1,6 @@
 {
   "schema": "eav.series-factcheck/1",
-  "scripts_sha256": "0e72a2bab60a1e2cd725217e5cda86d8b6d1f4233784f815073bccfb45daaf16",
+  "scripts_sha256": "dac3de8b31a0fca553d559ad2d6fc7d2e72c5e9930cb58c7855c895f45229ac8",
   "by": "the-fixture-reviewer",
   "role": "reviewer",
   "claims": [
@@ -29,25 +29,25 @@
       "note": "checked against the cited fixture note"
     },
     {
-      "anchor_index": 7,
-      "n": 2,
-      "verdict": "supported",
-      "note": "checked against the cited fixture note"
-    },
-    {
       "anchor_index": 8,
       "n": 2,
-      "verdict": "supported",
-      "note": "checked against the cited fixture note"
-    },
-    {
-      "anchor_index": 8,
-      "n": 3,
       "verdict": "supported",
       "note": "checked against the cited fixture note"
     },
     {
       "anchor_index": 9,
+      "n": 2,
+      "verdict": "supported",
+      "note": "checked against the cited fixture note"
+    },
+    {
+      "anchor_index": 9,
+      "n": 3,
+      "verdict": "supported",
+      "note": "checked against the cited fixture note"
+    },
+    {
+      "anchor_index": 10,
       "n": 3,
       "verdict": "supported",
       "note": "checked against the cited fixture note"

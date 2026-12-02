@@ -14,13 +14,16 @@ from pathlib import Path
 
 import pytest
 
-from eav import cli, make, makequote, makestate, scenes
+from eav import cli, eleven, make, makequote, makestate, orchestrate, scenes
 from eav.record import Record
 
 from tests._makeharness import FIXTURES, OWNER, Harness, StubRunner
 
-CASES = {"the-selfish-giant": ["en"], "thakurda": ["bn", "en"]}
-ROOT_TOKEN, SHA_TOKEN = "@@ROOT@@", "@@SHA@@"
+CASES = {"the-selfish-giant": ["en"], "thakurda": ["bn", "en"], "text-giant": ["en"], "series-tides": ["en"]}
+KINDS = {"the-selfish-giant": "maison_export", "thakurda": "maison_export", "text-giant": "text",
+         "series-tides": "series"}
+ADAPTERS = ("text-giant", "series-tides")
+ROOT_TOKEN, SHA_TOKEN, TMP_TOKEN = "@@ROOT@@", "@@SHA@@", "@@TMP@@"
 OWNER_ORDER = ["G2", "G3", "G2", "pick", "G5", "G6"]   # the owner's waits, in design section 4.7 order (see test below)
 
 
@@ -34,23 +37,30 @@ def update_requested() -> bool:
     return True
 
 
-def pattern_of(text, root) -> str:
-    """A regex for one `next` text: the root path and any 64-hex sha become placeholders, the rest is literal."""
-    t = re.sub(r"[0-9a-f]{64}", SHA_TOKEN, str(text).replace(str(root), ROOT_TOKEN))
-    return re.escape(t).replace(ROOT_TOKEN, "<ROOT>").replace(SHA_TOKEN, "[0-9a-f]{64}")
+def pattern_of(text, root, base=None) -> str:
+    """A regex for one `next` text: the root path, the checkout it sits in (the owner's own folder for a text or
+    series source lives there) and any 64-hex sha become placeholders, the rest is literal."""
+    t = str(text).replace(str(root), ROOT_TOKEN)
+    if base is not None:
+        t = t.replace(str(base), TMP_TOKEN)
+    t = re.sub(r"[0-9a-f]{64}", SHA_TOKEN, t)
+    return re.escape(t).replace(ROOT_TOKEN, "<ROOT>").replace(TMP_TOKEN, "<TMP>").replace(SHA_TOKEN, "[0-9a-f]{64}")
 
 
-def matches(pattern, text, root) -> bool:
-    return re.fullmatch(pattern.replace("<ROOT>", re.escape(str(root))), text) is not None
+def matches(pattern, text, root, base=None) -> bool:
+    pattern = pattern.replace("<ROOT>", re.escape(str(root)))
+    if base is not None:
+        pattern = pattern.replace("<TMP>", re.escape(str(base)))
+    return re.fullmatch(pattern, text) is not None
 
 
 def golden_doc(h, rows) -> dict:
     q = h.first_quote
-    return {"slug": h.slug, "langs": h.langs,
+    return {"slug": h.slug, "source_kind": h.kind, "langs": h.langs,
             "quote": {"credits": q["eleven"]["credits"], "complete": q["complete"],
                       "basis": make._quote_block(q)["basis"]},
             "transcript": [{"stage": r["stage"], "gate": r["gate"], "waiting_on": r["waiting_on"],
-                            "next_pattern": pattern_of(r["next"], h.root)} for r in rows]}
+                            "next_pattern": pattern_of(r["next"], h.root, h.d)} for r in rows]}
 
 
 def golden_path(slug) -> Path:
@@ -63,7 +73,7 @@ def load_golden(slug) -> dict:
 
 def walk(tmp_path, slug):
     """The harness walked from the first make run to the owner's G6 wait."""
-    h = Harness(tmp_path, slug, CASES[slug])
+    h = Harness(tmp_path, slug, CASES[slug], source_kind=KINDS[slug])
     return h, h.drive(until_gate="G6")
 
 
@@ -85,10 +95,16 @@ def assert_matches_golden(h, rows):
     assert [r["stage"] for r in rows] == [t["stage"] for t in g["transcript"]]
     for n, (r, t) in enumerate(zip(rows, g["transcript"]), 1):
         assert (r["stage"], r["gate"], r["waiting_on"]) == (t["stage"], t["gate"], t["waiting_on"]), f"row {n}"
-        assert matches(t["next_pattern"], r["next"], h.root), f"row {n}: {r['next']!r} vs {t['next_pattern']!r}"
+        assert matches(t["next_pattern"], r["next"], h.root, h.d), f"row {n}: {r['next']!r} vs {t['next_pattern']!r}"
     assert len(rows) == len(g["transcript"])
     doc = golden_doc(h, rows)
     assert (doc["slug"], doc["langs"], doc["quote"]) == (g["slug"], g["langs"], g["quote"])
+    assert doc["source_kind"] == g.get("source_kind", "maison_export")
+
+
+def expected_owner_order(slug) -> list:
+    """The owner's waits for a title: G1 first (the rights evidence or the script sign-off) for an adapter source."""
+    return (["G1"] if slug in ADAPTERS else []) + OWNER_ORDER
 
 
 def owner_waits(h, rows) -> list:
@@ -122,7 +138,7 @@ def test_update_is_refused_under_ci(monkeypatch):
 
 
 # ------------------------------------------------------------------------------------------------ the required tests
-@pytest.mark.parametrize("slug", sorted(CASES))
+@pytest.mark.parametrize("slug", ["the-selfish-giant", "thakurda"])
 def test_fixture_sources_are_clean_cuts_that_plan_to_two_scenes(slug):
     src_path = FIXTURES / slug / "source.json"
     src = cli._validate_export(src_path)   # init's own checks
@@ -169,9 +185,10 @@ def test_thakurda_transcript_matches_golden(walked):
 @pytest.mark.parametrize("slug", sorted(CASES))
 def test_every_owner_wait_is_reached_by_make_not_skipped(walked, slug):
     h, rows = walked(slug)
-    assert owner_waits(h, rows) == OWNER_ORDER   # none skipped, none reordered: the quote, the listen, ..., the rights
+    want = expected_owner_order(slug)
+    assert owner_waits(h, rows) == want   # none skipped, none reordered: the rights, the quote, the listen, ...
     owner_acts = [x for x in h.log if x["actor"] == "owner"]
-    assert [x["what"].split()[0] for x in owner_acts] == ["G2", "G3", "G2", "pick", "G5"]
+    assert [x["what"].split()[0] for x in owner_acts] == [g for g in want if g != "G6"]
     for i, r in enumerate(rows):
         if r["waiting_on"] != "owner":
             continue
@@ -198,6 +215,8 @@ def test_every_owner_wait_is_reached_by_make_not_skipped(walked, slug):
     assert not [e for e in events if e["stage"] == "make" and e["result"] != "quote_decided" and "by" in e["detail"]]
     st = makestate.load(h.root)
     assert st["gates"]["G2"]["status"] == st["gates"]["G3"]["status"] == st["gates"]["G5"]["status"] == "passed"
+    if slug in ADAPTERS:   # G1 was passed by the rights file the scripted owner wrote, never by make
+        assert st["gates"]["G1"]["status"] == "passed" and st["source"]["kind"] == KINDS[slug]
     assert st["gates"]["G6"]["status"] == "waiting"
 
 
@@ -287,4 +306,115 @@ def test_goldens_keep_every_wait_of_p1(slug):
     rows = load_golden(slug)["transcript"]
     kept = [(r["stage"], r["gate"], r["waiting_on"]) for r in rows
             if r["waiting_on"] in ("owner", "reviewer", "root", "compute")]
-    assert kept == P1_WAITS
+    g1 = {"text-giant": [("source", "G1", "owner")],
+          "series-tides": [("source", "G1", "reviewer"), ("source", "G1", "owner")]}.get(slug, [])
+    assert kept == g1 + P1_WAITS   # an adapter source adds only its G1 waits in front
+
+
+# ------------------------------------------------------------------------------------------------ Task 9: text and series
+def test_text_giant_first_row_is_g1_owner(tmp_path):
+    row = Harness(tmp_path, "text-giant", source_kind="text").step()
+    assert (row["stage"], row["gate"], row["waiting_on"]) == ("source", "G1", "owner")
+
+
+def test_text_source_g1_waits_until_owner_evidence(tmp_path):
+    h = Harness(tmp_path, "text-giant", source_kind="text")
+    assert not (h.owner_dir / "rights.json").exists()   # the harness never pre-places the evidence
+    for _ in range(2):   # make alone never passes G1, however often it runs
+        row = h.step()
+        assert (row["stage"], row["gate"], row["waiting_on"]) == ("source", "G1", "owner")
+    assert not (h.root / "record.json").exists() and not (h.root / "make" / "src.json").exists()   # before init
+    assert not (h.owner_dir / "rights.json").exists() and h.log == []
+    h.actors.owner.write_rights()   # the scripted owner supplies the evidence
+    assert [x["actor"] for x in h.log] == ["owner"]
+    row = h.step()
+    assert (row["stage"], row["gate"], row["waiting_on"]) == ("quote", "G2", "owner")
+    st = makestate.load(h.root)
+    assert st["gates"]["G1"]["status"] == "passed" and st["source"]["rights"]["basis"] == "public_domain"
+    assert (h.root / "make" / "src.json").is_file()
+
+
+def test_text_giant_transcript_matches_golden(walked):
+    h, rows = walked("text-giant")
+    assert h.langs == ["en"] and h.kind == "text"
+    assert [(r["stage"], r["gate"], r["waiting_on"]) for r in rows[:2]] == [("source", "G1", "owner"),
+                                                                           ("quote", "G2", "owner")]
+    assert_matches_golden(h, rows)
+    assert owner_waits(h, rows) == ["G1"] + OWNER_ORDER
+    # after G1 the stages are the Selfish Giant's, wait for wait
+    giant = [(r["stage"], r["gate"], r["waiting_on"]) for r in load_golden("the-selfish-giant")["transcript"]]
+    assert [(r["stage"], r["gate"], r["waiting_on"]) for r in rows[1:]] == giant
+    assert rows[-1]["gate"] == "G6" and rows[-1]["waiting_on"] == "owner"
+
+
+def test_series_g1_waits_for_factcheck_then_signoff(tmp_path):
+    h = Harness(tmp_path, "series-tides", source_kind="series")
+    first = h.step()
+    assert (first["stage"], first["gate"], first["waiting_on"]) == ("source", "G1", "reviewer")
+    assert h.step()["waiting_on"] == "reviewer"   # nothing moves until the reviewer writes the fact-check
+    assert not (h.owner_dir / "factcheck.json").exists() and not (h.owner_dir / "signoff.json").exists()
+    h.actors.owner.write_rights()   # the owner's sign-off cannot stand in for the reviewer's fact-check
+    row = h.step()
+    assert (row["gate"], row["waiting_on"]) == ("G1", "reviewer")
+    (h.owner_dir / "signoff.json").unlink()   # (the sign-off is the owner's to write again once the fact-check is in)
+    h.actors.reviewer.write_factcheck()
+    second = h.step()
+    assert (second["stage"], second["gate"], second["waiting_on"]) == ("source", "G1", "owner")
+    assert not (h.root / "record.json").exists()   # still before init
+    h.actors.owner.write_rights()
+    third = h.step()
+    assert (third["stage"], third["gate"], third["waiting_on"]) == ("quote", "G2", "owner")
+    assert [x["actor"] for x in h.log] == ["owner", "reviewer", "owner"]
+
+
+def test_series_tides_transcript_matches_golden(walked):
+    h, rows = walked("series-tides")
+    assert h.langs == ["en"] and h.kind == "series"
+    assert [(r["stage"], r["gate"], r["waiting_on"]) for r in rows[:3]] == [
+        ("source", "G1", "reviewer"), ("source", "G1", "owner"), ("quote", "G2", "owner")]
+    assert_matches_golden(h, rows)
+    assert owner_waits(h, rows) == ["G1"] + OWNER_ORDER
+    assert [x["actor"] for x in h.log][:2] == ["reviewer", "owner"]   # the fact-check before the sign-off
+    assert rows[-1]["gate"] == "G6" and rows[-1]["waiting_on"] == "owner"
+
+
+def test_series_quote_carries_no_citation_text(walked):
+    h, rows = walked("series-tides")
+    src = json.loads((h.root / "make" / "src.json").read_text(encoding="utf-8"))
+    assert src["citations"] and not re.search(r"\[\d+\]", json.dumps(src["units"], ensure_ascii=False))
+    plan = json.loads((h.root / "plan.json").read_text(encoding="utf-8"))["plan"]
+    scs = [sc for f in plan["films"] for sc in f["scenes"]]
+    spoken_text = [eleven.scene_text(sc, "en")[0] for sc in scs]   # what the voice is sent (and so what is billed)
+    assert not [t for t in spoken_text if re.search(r"\[\d+\]", t)]
+    for u in src["units"]:   # every spoken paragraph is in the scenes, whole
+        for para in u["paragraphs"]:
+            assert any(para["text"] in t for t in spoken_text), para["text"]
+    spoken = sum(len(t) for t in spoken_text)
+    lang = next(x for x in h.first_quote["langs"] if x["lang"] == "en")   # the quote the owner first read at G2
+    frames, _gone = makequote._frames(cli._json(h.root / "source.json"), orchestrate.load_config(h.root), "en")
+    assert not [t for t in frames.values() if re.search(r"\[\d+\]", t)]
+    assert lang["credits"] == spoken + sum(len(v) for v in frames.values())   # the spoken scenes and the title frames   # the characters of the spoken text, no [n] markers
+
+
+def test_harness_places_no_evidence_and_no_other_actor_writes_it(walked):
+    for slug in ADAPTERS:
+        h, _ = walked(slug)
+        who = [x["actor"] for x in h.log if x["what"] in ("G1", "factcheck")]
+        assert who == (["reviewer", "owner"] if slug == "series-tides" else ["owner"])
+
+
+@pytest.mark.parametrize("slug", ADAPTERS)
+def test_adapter_drives_spend_nothing(tmp_path, slug):
+    from tests.test_make import REPO_AV, _tree
+    policy = REPO_AV.parents[1] / "contracts" / "publication-policy.json"
+    watched = [REPO_AV / "allowance-ledger.json", REPO_AV / "elevenlabs-ledger.json", policy]
+    before = {p: p.read_bytes() for p in watched}
+    modal_before = _tree(REPO_AV / "modal-requests")
+    h = Harness(tmp_path, slug, CASES[slug], source_kind=KINDS[slug])
+    rows = h.drive(until_gate="G6")
+    assert rows[-1]["gate"] == "G6"
+    assert {p: p.read_bytes() for p in watched} == before   # the real ledgers and the real policy: untouched
+    assert _tree(REPO_AV / "modal-requests") == modal_before
+    assert h.policy.read_bytes() != b"" and h.policy != policy
+    led = json.loads(h.eleven_ledger.read_text())
+    assert not [r for r in led["rows"] if r.get("status") == "generated" and (r.get("credits") or 0) > 0]
