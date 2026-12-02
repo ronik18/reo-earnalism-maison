@@ -152,10 +152,21 @@ class MaisonSocialAccountAdapter(DefaultSocialAccountAdapter):
             if sociallogin.is_existing and sociallogin.user.pk!=request.user.pk:
                 raise ImmediateHttpResponse(oauth_problem(DomainError('identity_already_linked','This Google identity cannot be linked.',409),request))
             return
-        # An existing account for this email is told to sign in and link Google first, in every
-        # launch mode; it is never auto-linked and never sent to account creation.
-        if not sociallogin.is_existing and (User.objects.filter(email=email).exists() or EmailAddress.objects.filter(email__iexact=email).exists()):
-            raise ImmediateHttpResponse(oauth_problem(DomainError('identity_link_required','Sign in to your existing account, then explicitly link Google in Settings.',409),request))
+        # Owner decision, 2 Dec 2026: Google confirms this email and the existing account's
+        # email is verified too, so the same person is signed in and the Google identity is
+        # linked. An unverified or ambiguous match is never linked: it is told to sign in first.
+        if not sociallogin.is_existing:
+            matches=list(User.objects.filter(email=email))
+            others=EmailAddress.objects.filter(email__iexact=email).exclude(user__in=matches).exists()
+            if matches or others:
+                owner=matches[0] if len(matches)==1 and not others else None
+                confirmed=owner is not None and owner.is_active and (owner.is_verified or EmailAddress.objects.filter(user=owner,email__iexact=email,verified=True).exists())
+                if not confirmed or SocialAccount.objects.filter(user=owner,provider=sociallogin.account.provider).exists():
+                    raise ImmediateHttpResponse(oauth_problem(DomainError('identity_link_required','Sign in to your existing account, then explicitly link Google in Settings.',409),request))
+                sociallogin.user=owner;sociallogin.account.user=owner
+                sociallogin.save(request,connect=True)
+                audit(owner,'account.google_linked_on_sign_in',owner)
+                return
         from .enrollment import adult_declaration
         # Every territory and environment: a new account needs the 18+ declaration.
         if not sociallogin.is_existing:
