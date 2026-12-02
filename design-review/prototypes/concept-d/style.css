@@ -347,3 +347,4 @@ h1{text-wrap:balance}
   .r-bottom span:last-child{display:none}
   .r-top .name{max-width:36vw}
 }
+@media (max-width:599px){.rooms-btns .room{flex:1 1 0;padding:0 var(--s2)}}
