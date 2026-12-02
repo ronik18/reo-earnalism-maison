@@ -1590,3 +1590,180 @@ def test_summary_names_a_film_wide_step_as_the_title_not_none(title):
         res = orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: NOW)
     text = Path(res["summary"]).read_text(encoding="utf-8")
     assert "None" not in text and "- cap title" in text
+
+
+# ------------------------------------------------------------------------------------------------- Task 7: one approval per title
+def _episodic(title, sids=None):
+    """film/film-01/episodes.plan.json for the title's scenes: one episode (the plan's lengths do not matter here)."""
+    sids = sids or title.sids
+    plan = {"schema": "eav.episodes-plan/1", "film": 1, "head_s": 4.0, "tail_s": 8.0, "acts": [],
+            "episodes": [{"n": 1, "act": None, "scenes": list(sids), "seconds": 160.0}],
+            "scenes": {s: {"episode": 1, "episode_end": s == sids[-1]} for s in sids}}
+    title.fdir.mkdir(parents=True, exist_ok=True)
+    (title.fdir / "episodes.plan.json").write_text(json.dumps(plan), encoding="utf-8")
+
+
+def _ready_title(title):
+    for sid in title.sids:
+        title.to_owner_review(sid)
+    _episodic(title)
+
+
+def _top(title, cfg=None):
+    return [s for s in orchestrate.scan(title.root, cfg or title.config(), now=NOW) if s.scene is None]
+
+
+def _whole_film(title, payload=b"the whole film"):
+    out = title.fdir / "film-01.mp4"
+    out.write_bytes(payload)
+    rec = title.rec()
+    rec.add_artifact("film", out, {"target": "film-01", "mode": "shots", "scenes": title.sids})
+    rec.event("film", "assembled", {"target": "film-01", "duration": 23.0, "mode": "shots"})
+    cue = title.fdir / "film.episodes.json"
+    cue.write_text("{}", encoding="utf-8")
+    rec.add_artifact("film_episodes", cue, {"target": "film-01", "mp4_sha256": sha256_file(out)})
+    return out
+
+
+def test_episodic_scene_needs_no_owner_scene_review(title):
+    sid = title.sids[0]
+    title.to_owner_review(sid)
+    assert title.state(sid)[0] == "owner_review"            # before the film has an episode plan
+    _episodic(title)
+    state, text = title.state(sid)
+    assert state == "scene_ready" and "--approve" in text and "episodes" in text
+    step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
+    assert step.state == "scene_ready" and step.waiting_on == "" and step.argv is None
+    assert orchestrate.WAITS["scene_ready"] == ""
+
+
+def test_a_failing_qc_still_stops_an_episodic_scene(title):
+    sid = title.sids[0]
+    title.to_owner_review(sid)
+    _episodic(title)
+    title.qc(failed=[f"film-01/{sid}:loudness"])
+    assert title.state(sid)[0] == "qc_fix"
+
+
+def test_legacy_film_keeps_scene_review(title):
+    for sid in title.sids:
+        title.to_owner_review(sid)
+    assert not (title.fdir / "episodes.plan.json").exists()
+    cfg = title.config()
+    steps = orchestrate.scan(title.root, cfg, now=NOW)
+    assert {(s.scene, s.state, s.waiting_on) for s in steps} == {(sid, "owner_review", "owner") for sid in title.sids}
+    assert not any(s.state.startswith("title_") or s.state == "episodes_approve" for s in steps)
+
+
+def test_title_steps_wait_for_every_scene(title):
+    title.to_owner_review(title.sids[0])
+    _episodic(title)
+    cfg = title.config()
+    steps = orchestrate.scan(title.root, cfg, now=NOW)
+    assert [s.scene for s in steps if s.scene is None] == []     # the second scene is still being made
+
+
+def test_title_steps_in_order(title):
+    from tests.test_episodes import HEAD, TAIL                      # noqa: F401  (the contract's constants)
+    _ready_title(title)
+    cfg = title.config()
+    r = str(title.root)
+    # 1. every scene is scene_ready: the whole film is cut
+    (s,) = _top(title, cfg)
+    assert s.state == "title_film" and s.waiting_on == ""
+    assert s.argv[:6] == ["film", "--root", r, "--film", "1", "--shots"] and "--scene" not in s.argv
+    assert s.argv[s.argv.index("--logo") + 1] == cfg["logo"]
+    # 2. qc of the whole film
+    out = _whole_film(title)
+    (s,) = _top(title, cfg)
+    assert (s.state, s.argv) == ("title_qc", ["qc", "--root", r])
+    title.qc()
+    # 3. film-score
+    (s,) = _top(title, cfg)
+    assert (s.state, s.argv) == ("title_film_score", ["film-score", "film-01", "--root", r])
+    sha = sha256_file(out)
+    title.rec().event("quality", "film_scored", {"target": "film-01", "score": 91.0, "film_sha256": sha, "passed": True})
+    # 4. episodes --score
+    (s,) = _top(title, cfg)
+    assert (s.state, s.argv) == ("title_episodes_score", ["episodes", "--root", r, "--film", "1", "--score"])
+    assert run("episodes", "--root", title.root, "--film", 1, "--score")[0] == 0
+    # 5. the owner's one approval, with what he looks at, and no command orchestrate could run
+    (s,) = _top(title, cfg)
+    assert (s.state, s.waiting_on, s.argv) == ("episodes_approve", "owner", None)
+    assert s.paths[:3] == ["film/film-01/film-01.mp4", "film/film-01/film.episodes.json", "quality/episodes-01.json"]
+    assert "quality/film-01.json" in s.paths
+    assert "episodes --root" in s.text and "--approve --by" in s.text and "--quote" in s.text
+    # the same scan again changes nothing: the whole run never reaches --approve
+    assert [x.argv for x in orchestrate.scan(title.root, cfg, now=NOW) if x.argv] == []
+
+
+def test_a_scene_recut_after_the_whole_film_asks_for_the_whole_film_again(title):
+    _ready_title(title)
+    cfg = title.config()
+    _whole_film(title)
+    title.qc()
+    assert _top(title, cfg)[0].state == "title_film_score"
+    title.scene_film(title.sids[0])                 # a scene was filmed again after the whole film
+    assert _top(title, cfg) == []                   # and its own qc comes first
+    title.qc()
+    (s,) = _top(title, cfg)
+    assert s.state == "title_film" and s.argv[0] == "film"
+
+
+def test_a_failing_whole_film_qc_waits_on_the_operator(title):
+    _ready_title(title)
+    cfg = title.config()
+    _whole_film(title)
+    title.qc(failed=["film-01:loudness", "film-01:faces"])
+    (s,) = _top(title, cfg)
+    assert s.state == "title_qc_fix" and s.waiting_on == "operator" and s.argv is None and "loudness" in s.text
+
+
+def test_a_low_film_score_waits_on_the_owner_and_runs_nothing(title):
+    _ready_title(title)
+    cfg = title.config()
+    out = _whole_film(title)
+    title.qc()
+    title.rec().event("quality", "film_scored", {"target": "film-01", "score": 70.0, "film_sha256": sha256_file(out),
+                                                 "passed": False})
+    (s,) = _top(title, cfg)
+    assert s.state == "title_film_score_low" and s.waiting_on == "owner" and s.argv is None and "70" in s.text
+
+
+def test_an_approved_title_is_accepted_and_goes_on_to_rights(title):
+    _ready_title(title)
+    cfg = title.config()
+    out = _whole_film(title)
+    sha = sha256_file(out)
+    cue = title.fdir / "film.episodes.json"
+    rec = title.rec()
+    rec.event("episodes", "owner_approved", {"target": "film-01", "film": 1, "by": "owner", "quote": "yes",
+                                             "mp4_sha256": sha, "episodes_sha256": sha256_file(cue)})
+    assert {title.state(sid)[0] for sid in title.sids} == {"accepted"}
+    steps = orchestrate.scan(title.root, cfg, now=NOW)
+    assert [(s.state, s.waiting_on) for s in steps if s.scene is None] == [("bundle", "operator")]
+    cue.write_text('{"changed": true}')              # film --shots wrote another cue list after the approval
+    title.rec().add_artifact("film_episodes", cue, {"target": "film-01", "mp4_sha256": sha})
+    assert {title.state(sid)[0] for sid in title.sids} == {"scene_ready"}
+
+
+def test_orchestrate_never_approves(title):
+    _ready_title(title)
+    cfg = title.config()
+    out = _whole_film(title)
+    title.qc()
+    title.rec().event("quality", "film_scored", {"target": "film-01", "score": 91.0, "film_sha256": sha256_file(out),
+                                                 "passed": True})
+    assert run("episodes", "--root", title.root, "--film", 1, "--score")[0] == 0
+    fake = FakeRunner()
+    res = orchestrate.run(title.root, cfg, 2, runner=fake, now=lambda: NOW)
+    assert not any(a in ("--approve", "--by", "--quote", "--accept-episode-score", "--supersede")
+                   for argv in fake.calls for a in argv)
+    assert res["waiting"] and [w["state"] for w in res["waiting"] if w["scene"] is None] == ["episodes_approve"]
+    for argv in (["episodes", "--root", "r", "--film", "1", "--approve", "--by", "o", "--quote", "q"],
+                 ["episodes", "--root", "r", "--film", "1", "--by", "o"],
+                 ["episodes", "--root", "r", "--film", "1", "--accept-episode-score", "70"]):
+        with pytest.raises(ValueError):
+            orchestrate.check_argv(argv)
+    orchestrate.check_argv(["episodes", "--root", "r", "--film", "1", "--score"])
+    assert {"episodes", "film-score"} <= set(orchestrate.ALLOWED)

@@ -49,10 +49,11 @@ from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import adherence, budget, cli, filmestimate, modal_requests, modal_run, shotscore
+from . import adherence, budget, cli, episodes, filmestimate, modal_requests, modal_run, shotscore
 from .record import Record
 
-ALLOWED = ("scene-voice", "scene-timing", "plan-shots", "job", "modal-request", "cue", "film", "qc", "shot-score")
+ALLOWED = ("scene-voice", "scene-timing", "plan-shots", "job", "modal-request", "cue", "film", "qc", "shot-score",
+           "episodes", "film-score")
 # Flags no orchestrated command may carry: owner and reviewer decisions, overrides, owner-gated cue and Modal steps,
 # and the fix-id routes (a fix id needs the owner).
 REFUSED_FLAGS = ("--approve", "--by", "--reviewer", "--void-keeps", "--feedback", "--abandon", "--reason",
@@ -76,7 +77,9 @@ BUILD = {"stills_build": "stills", "clips_build": "film_clips", "music_build": "
 RUN = {"stills_run": "stills", "clips_run": "film_clips", "music_run": "music"}
 WAITS = {"voice": OPERATOR, "timing": "", "paper_edit": OPERATOR, "plan_review": REVIEWER, "stills_pick": OWNER,
          "cue": "", "scene_film": "", "qc": "", "qc_fix": OPERATOR, "owner_review": OWNER,
-         "owner_changes": OPERATOR, "accepted": "", "estimate_hold": OPERATOR, "adherence_review": ROOT}
+         "owner_changes": OPERATOR, "accepted": "", "estimate_hold": OPERATOR, "adherence_review": ROOT,
+         "scene_ready": "", "title_film": "", "title_qc": "", "title_qc_fix": OPERATOR, "title_film_score": "",
+         "title_film_score_low": OWNER, "title_episodes_score": "", "episodes_approve": OWNER}
 
 
 FIX_ROUNDS = budget.FIX_ROUNDS   # automatic fix rounds a film's kind may have (owner answer 3, 30 Nov 2026): stills 2, film_clips 1
@@ -941,6 +944,73 @@ def _fix_steps(rec, root, config, i, ledger, rates, held=frozenset(), states=Non
     return _fix_scan(rec, root, config, i, ledger, rates, held, states)[0]
 
 
+# ------------------------------------------------------------------------------------------------ one approval per title
+# Episodic films (plan D4, design 7.7): a scene whose cut passed qc is `scene_ready` and waits on nobody. When every scene is,
+# the title runs in order: the whole film (`film --shots`), `qc`, `film-score`, `episodes --score`, and then the owner's one
+# approval (`episodes --approve --by --quote`, which orchestrate can never pass: it is a wait with no argv).
+def _title_steps(rec, root, config, i, t, states) -> list:
+    if not (Path(root) / "film" / t / "episodes.plan.json").is_file():
+        return []
+    if not states or any(st != "scene_ready" for st, _ in states.values()):
+        return []
+    r = ["--root", str(root)]
+    whole = cli._shots_film_art(rec, t)
+    events = rec.data["events"]
+    made = max((k for k, e in enumerate(events) if e["stage"] == "film" and e["result"] == "assembled"
+                and e["detail"].get("target") == t and e["detail"].get("mode") == "shots"), default=-1)
+    recut = any(e["stage"] == "film" and e["result"] == "scene_assembled" and e["detail"].get("target") == t
+                for e in events[made + 1:])   # a scene was filmed again after the whole film
+    if whole is None or made < 0 or recut:
+        need = [k for k in ("logo", "end_card", "title", "author") if not config.get(k)]
+        text = (f"{t}: every scene is cut and passed qc; assemble the whole film (the episodes' cue list is written with "
+                "it)")
+        if need:
+            return [Step(None, "title_film", OPERATOR, f"orchestrate.json needs {', '.join(need)} for the whole film. "
+                         f"{text}", None, None)]
+        argv = ["film", *r, "--film", str(i), "--shots", "--logo", config["logo"], "--end-card", config["end_card"],
+                "--title", str(config["title"]), "--author", str(config["author"])]
+        return [Step(None, "title_film", "", text, argv + (["--burn"] if config.get("burn") else []), None)]
+    qcs = [(k, e) for k, e in enumerate(events) if e["stage"] == "qc" and k > made]
+    if not qcs:
+        return [Step(None, "title_qc", "", f"{t}: qc of the whole film", ["qc", *r], None)]
+    failing = [f for f in qcs[-1][1]["detail"].get("failed") or [] if f.startswith(f"{t}:")]
+    if failing:
+        return [Step(None, "title_qc_fix", OPERATOR, f"{t}: the whole film fails qc ({', '.join(failing)}; qc/report.json): "
+                     f"fix only those items, assemble the whole film again ({cli.PROG} film {' '.join(r)} --film {i} "
+                     f"--shots ...), then {cli.PROG} qc {' '.join(r)}", None, None)]
+    fs = cli._film_score_state(rec, whole)
+    if not fs["fresh"]:
+        return [Step(None, "title_film_score", "", f"{t}: the film quality score of the whole film",
+                     ["film-score", t, *r], None)]
+    if not (fs["passed"] or fs["accepted"]):
+        return [Step(None, "title_film_score_low", OWNER, cli._film_score_next(rec, t, " ".join(r))
+                     or f"{t}: film quality {fs['score']} is below the gate", None, None)]
+    ev = episodes.latest_scored(rec, t)
+    try:
+        cue = cli._artifacts(rec, "film_episodes", target=t)
+        cur = {"mp4_sha256": whole["sha256"], "episodes_sha256": cue[-1]["sha256"] if cue else None,
+               "shot_score_report_sha256": episodes.shot_report_sha256(root, i),
+               "review_sha256": episodes._sha(episodes.review_path(root, i)),
+               "plan_sha256": episodes.plan_sha256(Path(root) / "film" / t)}
+    except OSError:
+        cur = {}
+    score_file = episodes.score_path(root, i)
+    fresh = bool(ev) and bool(cur) and all(ev.get(k) == v for k, v in cur.items()) and score_file.is_file() \
+        and cli.sha256_file(score_file) == ev.get("json_sha256")
+    if not fresh:
+        return [Step(None, "title_episodes_score", "", f"{t}: the episode score E1-E4 of the whole film",
+                     ["episodes", *r, "--film", str(i), "--score"], None)]
+    cues = cli._artifacts(rec, "film_episodes", target=t)
+    paths = [whole["path"], cues[-1]["path"], f"quality/episodes-{i:02d}.json", f"quality/{t}.json", "quality/shots/"]
+    low = "" if ev["passed"] else (f" It is BELOW the {episodes.GATE} gate: the owner accepts exactly {ev['score']:g} with "
+                                   f"--accept-episode-score {ev['score']:g}, or the film is fixed first.")
+    return [Step(None, "episodes_approve", OWNER,
+                 f"{t}: the owner watches the whole film ({whole['path']}), its episode names and markers "
+                 f"({cues[-1]['path']}), the shot and episode score reports (episode score {ev['score']:g}/100) and the "
+                 f"spend, then approves the title once: {cli.PROG} episodes {' '.join(r)} --film {i} --approve --by "
+                 f"<owner> --quote \"<the owner's words>\"." + low, None, None, paths=paths)]
+
+
 # ------------------------------------------------------------------------------------------------ the shot score
 # Design 7.2.1 and 7.2.4: after a film's stills, fix or film_clips job is imported (and gated by its own notebook), orchestrate
 # writes the contact sheets and the review request (a free local step), then WAITS on root (`adherence_review`) until
@@ -1042,6 +1112,7 @@ def scan(root, config, now=None) -> list:
             film_steps += _scene_steps(rec, root, config, i, t, sc["scene_id"], ledger, rates, month, held,
                                        st=states[sc["scene_id"]])
         film_steps += _film_build_steps(rec, root, config, i, states, ledger, rates, held)
+        film_steps += _title_steps(rec, root, config, i, t, states)
         film_steps = _collapse_film_wide(rec, film_steps)
         scoring, scoring_stills = _score_steps(rec, root, config, i, t, states)
         fix, stills_round_open = _fix_scan(rec, root, config, i, ledger, rates, held, states)

@@ -9,6 +9,7 @@ rule of the contract (E-SHAPE first, then E-NUMBERING, E-CONTIGUOUS, E-LENGTH, E
 Everything is on the FILM timeline: the 4 s title card sits before episode 1 and the credits and END card after the
 last episode, so the episode bounds count them (D7). Nothing here calls a provider.
 """
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -23,6 +24,17 @@ PEAK_BAND = (0.75, 0.85)        # E3: the closing peak lies at 75-85 % of its sc
 RECAP_S = (10.0, 15.0)
 NIL_UNIT = "00000000-0000-0000-0000-000000000000"   # a film whose plan names no single unit: bundle-film binds it
 _EPS = 1e-6
+
+# The episode score (design 7.2.2): E1-E4, per episode out of 100; the film's score is its lowest episode.
+GATE = 80
+WEIGHTS = {"E1": 25, "E2": 25, "E3": 30, "E4": 20}
+SCORE_SCHEMA = "earnalism.audiovisual-episode-score.v1"
+REVIEW_SCHEMA = "earnalism.audiovisual-episode-review.v1"
+REQUEST_SCHEMA = "earnalism.audiovisual-episode-review-request.v1"
+REVIEWER = "claude-root-session"   # adherence.REVIEWER: only root's session writes the turn review
+ONSET_MAX_S, HOOK_WINDOW_S, HOOK_SHOTS = 2.0, 10.0, 2
+PLACE_FULL, PLACE_ZERO = (0.55, 0.90), (0.30, 1.00)   # E2: peak position as a share of the episode
+STRONG, OK_STRONG = 85.0, 75.0                         # E2: the main peak shot's score
 
 
 # ====================================================================================== the partition
@@ -130,6 +142,15 @@ def read_plan(film_dir):
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+class HeadingInsideScene(ValueError):
+    """A chapter heading that is not the first line of its scene; `.scene_id` names it."""
+
+    def __init__(self, scene_id: str):
+        self.scene_id = scene_id
+        super().__init__(f"scene {scene_id} has a chapter heading that is not its first line: a heading must open a "
+                         f"scene (an act starts at a scene start), so the title has to be re-scened at that heading")
+
+
 def _heading_title(line: str) -> str:
     return re.sub(r"^\s*#+\s*", "", line).strip().rstrip("।.").strip()
 
@@ -198,8 +219,7 @@ def plan_film(root, film_no: int) -> dict:
     for sc, fr in zip(scs, frames):
         title, inside = _scene_heading(sc, film)
         if inside:
-            raise ValueError(f"scene {sc['scene_id']} has a chapter heading that is not its first line: a heading must "
-                             f"open a scene (an act starts at a scene start); re-scene the title at that heading")
+            raise HeadingInsideScene(sc["scene_id"])
         if title is not None:
             act_no += 1
             acts.append({"n": act_no, "title": title, "scene": sc["scene_id"]})
@@ -399,3 +419,304 @@ def _recaps_ok(eps: list) -> bool:
         if not any(p["start_ms"] <= r["start_ms"] and r["end_ms"] <= p["end_ms"] for p in eps[:k]):
             return False
     return True
+
+
+# ====================================================================================== the episode score
+def _num(x) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def _ramp(x: float, zero_lo: float, full_lo: float, full_hi: float, zero_hi: float, points: float) -> float:
+    """`points` between full_lo and full_hi, falling linearly to 0 at zero_lo below and at zero_hi above."""
+    if x <= zero_lo or x >= zero_hi:
+        return 0.0
+    if x < full_lo:
+        return points * (x - zero_lo) / (full_lo - zero_lo)
+    if x > full_hi:
+        return points * (zero_hi - x) / (zero_hi - full_hi)
+    return float(points)
+
+
+def _check(points: float, top: float, detail: str) -> dict:
+    return {"points": round(float(points), 3), "max": top, "detail": detail}
+
+
+def _group(checks: dict, top: int) -> dict:
+    pts = round(sum(c["points"] for c in checks.values()), 3)
+    return {"points": pts, "max": top, "checks": checks}
+
+
+def _e1(ep, cut, scores, timing, finds) -> dict:
+    sid = ep["scenes"][0]
+    clauses = [c for c in (timing or {}).get(sid) or [] if isinstance(c, dict) and _num(c.get("start"))]
+    onset = min((c["start"] for c in clauses), default=None)   # from the marker: the scene start (episode 1: after the title card)
+    if onset is None:
+        finds.append(f"E1: the narration timing of {sid} is not measured (run scene-timing), so the onset scores 0")
+        c1 = _check(0, 5, "narration timing not measured")
+    else:
+        ok = onset <= ONSET_MAX_S + _EPS
+        c1 = _check(5 if ok else 0, 5, f"narration starts {onset:.2f} s after the marker (within {ONSET_MAX_S:g} s wanted)")
+        if not ok:
+            finds.append(f"E1: narration starts {onset:.2f} s after the marker, over {ONSET_MAX_S:g} s")
+    shots = sorted(((cut.get("scenes") or {}).get(sid) or {}).get("shots") or [], key=lambda x: x["start"])
+    n10 = sum(1 for x in shots if x["start"] < HOOK_WINDOW_S - _EPS)
+    c2 = _check(10 if n10 >= HOOK_SHOTS else 0, 10, f"{n10} shot(s) in the first {HOOK_WINDOW_S:g} s ({HOOK_SHOTS} wanted)")
+    if n10 < HOOK_SHOTS:
+        finds.append(f"E1: {n10} shot(s) in the first {HOOK_WINDOW_S:g} s of {sid}; {HOOK_SHOTS} wanted")
+    first = shots[0]["n"] if shots else None
+    row = scores.get(f"{sid}-{first}") if first is not None else None
+    hook = bool(row and row.get("hook") is True)
+    c3 = _check(10 if hook else 0, 10, "the opening shot's adherence review marks it a hook" if hook else
+                "the opening shot is not marked a hook by the adherence review" if row else "the opening shot has no score or review")
+    if not hook:
+        finds.append(f"E1: the opening shot {sid}-{first} is not marked a hook by the adherence review")
+    return _group({"onset": c1, "first_cuts": c2, "hook": c3}, WEIGHTS["E1"])
+
+
+def _main_peak(ep, cut, head_s):
+    """(scene id, shot, position in the episode in seconds) of the latest R3 peak inside the episode, or None."""
+    sizes = [(sid, ((cut.get("scenes") or {}).get(sid) or {})) for sid in ep["scenes"]]
+    offset, spots = (head_s if ep["n"] == 1 else 0.0), []
+    for sid, sc in sizes:
+        pk = sc.get("peak")
+        if isinstance(pk, dict) and _num(pk.get("at")) and pk.get("shot") is not None:
+            spots.append((sid, pk["shot"], offset + float(pk["at"])))
+        offset += float(sc.get("seconds") or 0.0)
+    return spots[-1] if spots else None
+
+
+def _e2(ep, cut, scores, head_s, finds) -> dict:
+    pk = _main_peak(ep, cut, head_s)
+    if pk is None:
+        finds.append(f"E2: no scene of episode {ep['n']} marks a peak, so its place and strength score 0")
+        return _group({"placement": _check(0, 15, "no peak marked"), "strength": _check(0, 10, "no peak marked")},
+                      WEIGHTS["E2"])
+    sid, shot, pos = pk
+    frac = pos / float(ep["seconds"])
+    place = _ramp(frac, PLACE_ZERO[0], PLACE_FULL[0], PLACE_FULL[1], PLACE_ZERO[1], 15.0)
+    if place < 15.0 - _EPS:
+        finds.append(f"E2: the main peak lies at {frac:.0%} of episode {ep['n']} (full marks at "
+                     f"{PLACE_FULL[0]:.0%}-{PLACE_FULL[1]:.0%})")
+    row = scores.get(f"{sid}-{shot}")
+    total = float(row["total"]) if isinstance(row, dict) and _num(row.get("total")) else None
+    if total is None:
+        finds.append(f"E2: the main peak shot {sid}-{shot} has no shot score, so its strength scores 0")
+        strength, why = 0, "the peak shot is not scored"
+    else:
+        strength = 10 if total >= STRONG else 5 if total >= OK_STRONG else 0
+        why = f"the peak shot {sid}-{shot} scores {total:g} (full from {STRONG:g}, half from {OK_STRONG:g})"
+        if strength < 10:
+            finds.append(f"E2: {why}")
+    return _group({"placement": _check(place, 15, f"the main peak lies at {frac:.1%} of the episode"),
+                   "strength": _check(strength, 10, why)}, WEIGHTS["E2"])
+
+
+def _e3(ep, last, plan, cut, reviews, finds) -> dict:
+    sid = ep["scenes"][-1]
+    sc = (cut.get("scenes") or {}).get(sid) or {}
+    rv = ((reviews or {}).get("episodes") or {}).get(ep["n"]) or {}
+    ended = bool((plan.get("scenes") or {}).get(sid, {}).get("episode_end"))
+    checks = {"episode_end": _check(10 if ended else 0, 10, f"the last scene {sid} " + ("ends the episode" if ended else "does not end it"))}
+    if last:   # the title's last episode ends on the story's last line, the credits and END, not on a turn
+        credits = bool(cut.get("ends_with_credits")) and float(plan.get("tail_s") or 0.0) > 0.0
+        checks["credits_and_end"] = _check(10 if credits else 0, 10, "the last line is followed by the credits and END"
+                                           if credits else "the cut does not end on the credits and END")
+        ok = rv.get("ends_on_last_line") is True
+        checks["ends_on_last_line"] = _check(10 if ok else 0, 10, "root's review: the film ends on the story's last line"
+                                             if ok else "root's review of the ending is missing or says it does not")
+        for k, c in checks.items():
+            if c["points"] < c["max"]:
+                finds.append(f"E3: {c['detail']}")
+        return _group(checks, WEIGHTS["E3"])
+    pk, secs = sc.get("peak"), sc.get("seconds")
+    if isinstance(pk, dict) and _num(pk.get("at")) and _num(secs) and secs > 0:
+        frac = pk["at"] / secs
+        ok = PEAK_BAND[0] - _EPS <= frac <= PEAK_BAND[1] + _EPS
+        checks["peak_band"] = _check(10 if ok else 0, 10, f"the peak lies at {frac:.1%} of {sid} (full marks at "
+                                     f"{PEAK_BAND[0]:.0%}-{PEAK_BAND[1]:.0%})")
+    else:
+        checks["peak_band"] = _check(0, 10, f"{sid} marks no peak")
+    ok = rv.get("no_shot_after_peak_resolves_turn") is True
+    checks["no_resolution_after_peak"] = _check(10 if ok else 0, 10, "root's review: no shot after the peak resolves the turn"
+                                                if ok else "root's review that no shot after the peak resolves the turn is "
+                                                "missing or says one does")
+    for k, c in checks.items():
+        if c["points"] < c["max"]:
+            finds.append(f"E3: {c['detail']}")
+    return _group(checks, WEIGHTS["E3"])
+
+
+def _e4(ep, finds) -> dict:
+    secs = float(ep["seconds"])
+    pts = _ramp(secs, HARD_S[0], TARGET_S[0], TARGET_S[1], HARD_S[1], 20.0)
+    if pts < 20.0 - _EPS:
+        finds.append(f"E4: episode {ep['n']} runs {secs:.1f} s (full marks at {TARGET_S[0]:g}-{TARGET_S[1]:g} s)")
+    return _group({"length": _check(pts, 20, f"{secs:.1f} s on the film timeline")}, WEIGHTS["E4"])
+
+
+def score(plan: dict, cut_meta: dict, shot_scores: dict, reviews: dict, timing: dict, out=None, bind=None) -> dict:
+    """The episode score (design 7.2.2) of every episode of `plan` (episodes.plan.json). Pure, and never a refusal: an
+    input that is missing scores 0 for its item and says so in `findings`.
+    `cut_meta`: {"scenes": {scene id: {"seconds", "shots": [{n, start, end}], "peak": {shot, at} | None}}, "ends_with_credits"}
+    from the shot plans of the cut; `shot_scores`: {shot key "<scene>-<n>": {"total", "hook"}} (shot-score);
+    `reviews`: {"episodes": {n: {"no_shot_after_peak_resolves_turn", "ends_on_last_line"}}} (root's turn review);
+    `timing`: {scene id: [clause {start, end}]} on each scene's own timeline (the marker is the scene start, so the
+    title card before episode 1 never counts). Returns {schema, film, gate, episodes: [{n, E1..E4, total, findings}],
+    score (the lowest episode), worst_episode, passed}; writes it to `out` and adds `bind` {hash name: value} when given."""
+    eps, rows = plan["episodes"], []
+    head_s = float(plan.get("head_s") or 0.0)
+    for k, ep in enumerate(eps):
+        finds = []
+        row = {"n": ep["n"], "seconds": ep["seconds"], "scenes": list(ep["scenes"])}
+        row["E1"] = _e1(ep, cut_meta or {}, shot_scores or {}, timing or {}, finds)
+        row["E2"] = _e2(ep, cut_meta or {}, shot_scores or {}, head_s, finds)
+        row["E3"] = _e3(ep, k == len(eps) - 1, plan, cut_meta or {}, reviews or {}, finds)
+        row["E4"] = _e4(ep, finds)
+        row["total"] = round(sum(row[c]["points"] for c in WEIGHTS), 2)
+        row["findings"] = finds
+        rows.append(row)
+    worst = min(rows, key=lambda r: (r["total"], r["n"]))
+    doc = {"schema": SCORE_SCHEMA, "film": plan.get("film"), "gate": GATE, "weights": dict(WEIGHTS), "episodes": rows,
+           "score": worst["total"], "worst_episode": worst["n"], "passed": worst["total"] >= GATE - _EPS}
+    doc.update(bind or {})
+    if out is not None:
+        out = Path(out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return doc
+
+
+def passes(doc: dict) -> bool:
+    """The film's episode score meets the gate (every episode does: the score is the lowest one)."""
+    return _num(doc.get("score")) and doc["score"] >= GATE - _EPS
+
+
+# ====================================================================================== files, bindings, approval
+def score_path(root, film_no: int) -> Path:
+    return Path(root) / "quality" / f"episodes-{film_no:02d}.json"
+
+
+def review_path(root, film_no: int) -> Path:
+    return Path(root) / "quality" / f"episode-review-{film_no:02d}.json"
+
+
+def request_path(root, film_no: int) -> Path:
+    return Path(root) / "quality" / f"episode-review-request-{film_no:02d}.json"
+
+
+def _sha(path):
+    try:
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    except OSError:
+        return None
+
+
+def read_review(root, film_no: int) -> dict:
+    """root's turn review of film `film_no`: {"episodes": {n: {...}}} from quality/episode-review-NN.json, or {} when it
+    is missing, unreadable or not written by root's session (an unmeasured review is never a pass)."""
+    try:
+        doc = json.loads(review_path(root, film_no).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not (isinstance(doc, dict) and doc.get("schema") == REVIEW_SCHEMA and doc.get("reviewer") == REVIEWER
+            and isinstance(doc.get("episodes"), dict)):
+        return {}
+    out = {}
+    for k, v in doc["episodes"].items():
+        if str(k).isdigit() and isinstance(v, dict):
+            out[int(k)] = v
+    return {"episodes": out}
+
+
+def plan_sha256(film_dir):
+    return _sha(plan_path(film_dir))
+
+
+def shot_report_sha256(root, film_no: int):
+    """One digest over the film's quality/shots/<scene>.json files in film order (what the owner approves as the shot
+    score report); None when a scene has no file."""
+    from . import shotscore
+    h = hashlib.sha256()
+    ids = shotscore.film_scenes(root, film_no)
+    if not ids:
+        return None
+    for sid in ids:
+        d = _sha(shotscore.scene_path(root, sid))
+        if d is None:
+            return None
+        h.update(d.encode())
+    return h.hexdigest()
+
+
+def gather(root, film_no: int, plan: dict) -> tuple:
+    """(cut_meta, shot_scores, reviews, timing) of film `film_no` from the files the score reads: each scene's shot plan
+    and measured timing, shot-score's files and root's review."""
+    from . import shotplan, shotscore
+    film_dir = Path(root) / "film" / f"film-{film_no:02d}"
+    scenes, timing = {}, {}
+    for sid in [s for e in plan["episodes"] for s in e["scenes"]]:
+        paths = shotplan.paths(film_dir, sid)
+        try:
+            sp = json.loads(paths["plan"].read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            sp = {}
+        scenes[sid] = {"seconds": sp.get("seconds") or _scene_seconds(film_dir, sid),
+                       "shots": [{"n": x["n"], "start": x["start"], "end": x["end"]} for x in sp.get("shots") or []
+                                 if isinstance(x, dict) and "n" in x and _num(x.get("start")) and _num(x.get("end"))],
+                       "peak": sp.get("peak") if isinstance(sp.get("peak"), dict) else None}
+        try:
+            doc = json.loads((paths["dir"] / f"{sid}.timing.json").read_text(encoding="utf-8"))
+            rows = doc.get("timing") if isinstance(doc, dict) else doc
+        except (OSError, ValueError):
+            rows = None
+        timing[sid] = [c for c in rows or [] if isinstance(c, dict)]
+    cut = {"scenes": scenes, "ends_with_credits": False}
+    return cut, shotscore.read_scores(root, film_no), read_review(root, film_no), timing
+
+
+def write_request(root, film_no: int, plan: dict, cut: dict) -> Path:
+    """quality/episode-review-request-NN.json: what root reviews per episode (the last scene's peak and the shots after
+    it), and where it writes the review."""
+    rows = []
+    for ep in plan["episodes"]:
+        sid = ep["scenes"][-1]
+        sc = (cut.get("scenes") or {}).get(sid) or {}
+        pk = sc.get("peak") if isinstance(sc.get("peak"), dict) else {}
+        after = [x["n"] for x in sc.get("shots") or [] if _num(pk.get("at")) and x["start"] >= pk["at"] - _EPS
+                 and x["n"] != pk.get("shot")]
+        rows.append({"n": ep["n"], "last_scene": sid, "peak": pk or None, "shots_after_the_peak": after,
+                     "last_episode": ep is plan["episodes"][-1],
+                     "asks": ["no_shot_after_peak_resolves_turn"] + (["ends_on_last_line"] if ep is plan["episodes"][-1] else [])})
+    doc = {"schema": REQUEST_SCHEMA, "film": film_no, "reviewer": REVIEWER, "episodes": rows,
+           "review_path": review_path(root, film_no).relative_to(Path(root)).as_posix(),
+           "review_schema": REVIEW_SCHEMA}
+    p = request_path(root, film_no)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return p
+
+
+def _events(rec, result, target):
+    return [(i, e["detail"]) for i, e in enumerate(rec.data["events"]) if e["stage"] == "episodes"
+            and e["result"] == result and e["detail"].get("target") == target]
+
+
+def approval_in_force(rec, target):
+    """The latest episodes/owner_approved event detail of `target` that no later approval_superseded cancelled, else None."""
+    ok = _events(rec, "owner_approved", target)
+    if not ok:
+        return None
+    gone = _events(rec, "approval_superseded", target)
+    last = ok[-1]
+    return None if gone and gone[-1][0] > last[0] else last[1]
+
+
+def approval_fresh(rec, target, mp4_sha256, episodes_sha256) -> bool:
+    """An approval in force binds exactly this cut and cue list (their recorded sha256)."""
+    a = approval_in_force(rec, target)
+    return bool(a) and a.get("mp4_sha256") == mp4_sha256 and a.get("episodes_sha256") == episodes_sha256
+
+
+def latest_scored(rec, target):
+    ev = _events(rec, "scored", target)
+    return ev[-1][1] if ev else None

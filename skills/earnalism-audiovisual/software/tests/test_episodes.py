@@ -782,3 +782,437 @@ def test_bundle_film_command_without_a_plan_is_the_old_bundle(tmp_path, mp4):
     code, out = run("bundle-film", "--root", root, "--film", "film-01", "--unit-id", UNIT, "--out", tmp_path / "b")
     assert code == 0, out
     assert "episodes" not in json.loads((tmp_path / "b" / "film.json").read_text())["units"][0]
+
+
+# ------------------------------------------------------------------------------------------- Task 7: the episode score
+def _ep_in(groups=(("s1",),), lens=None, peaks=None, hook=True, onset=0.85, cuts=(0.0, 4.0, 9.0), review=True,
+           peak_total=90.0, credits=True):
+    """(plan, cut_meta, shot_scores, reviews, timing) of a film of episodes made of `groups` of scenes of 228 s (or
+    `lens`); `peaks` {scene: (shot, at)}; every shot scores 90 and carries `hook`."""
+    lens = lens or {sid: 228.0 for g in groups for sid in g}
+    eps = []
+    for k, g in enumerate(groups, 1):
+        secs = sum(lens[s] for s in g) + (HEAD if k == 1 else 0) + (TAIL if k == len(groups) else 0)
+        eps.append({"n": k, "act": None, "scenes": list(g), "seconds": secs})
+    where = {sid: {"episode": e["n"], "episode_end": sid == e["scenes"][-1]} for e in eps for sid in e["scenes"]}
+    plan = {"schema": episodes.PLAN_SCHEMA, "film": 1, "head_s": HEAD, "tail_s": TAIL, "acts": [], "episodes": eps,
+            "scenes": where}
+    peaks = peaks or {}
+    scenes = {}
+    for sid, ln in lens.items():
+        shots = [{"n": i + 1, "start": c, "end": cuts[i + 1] if i + 1 < len(cuts) else ln} for i, c in enumerate(cuts)]
+        pk = peaks.get(sid)
+        scenes[sid] = {"seconds": ln, "shots": shots, "peak": {"shot": pk[0], "at": pk[1]} if pk else None}
+    scores = {f"{sid}-{n}": {"total": 90.0, "hook": hook} for sid in lens for n in range(1, len(cuts) + 1)}
+    for sid, pk in peaks.items():
+        scores[f"{sid}-{pk[0]}"]["total"] = peak_total
+    timing = {sid: [{"start": onset, "end": onset + 5.0}] for sid in lens}
+    rv = {e["n"]: {"no_shot_after_peak_resolves_turn": review, "ends_on_last_line": review} for e in eps}
+    return plan, {"scenes": scenes, "ends_with_credits": credits}, scores, {"episodes": rv}, timing
+
+
+def _pts(doc, check, n=1):
+    return doc["episodes"][n - 1][check]["points"]
+
+
+def test_gate_and_weights_are_the_design_values():
+    assert episodes.GATE == 80
+    assert episodes.WEIGHTS == {"E1": 25, "E2": 25, "E3": 30, "E4": 20}
+
+
+def test_e1_scores_onset_cuts_and_hook():
+    assert _pts(episodes.score(*_ep_in()), "E1") == 25
+    assert _pts(episodes.score(*_ep_in(onset=2.0)), "E1") == 25          # within 2 s
+    assert _pts(episodes.score(*_ep_in(onset=2.01)), "E1") == 20
+    assert _pts(episodes.score(*_ep_in(cuts=(0.0, 10.0))), "E1") == 15   # one shot in the first 10 s
+    assert _pts(episodes.score(*_ep_in(cuts=(0.0, 9.99))), "E1") == 25
+    assert _pts(episodes.score(*_ep_in(hook=False)), "E1") == 15
+    assert _pts(episodes.score(*_ep_in(onset=3.0, cuts=(0.0,), hook=False)), "E1") == 0
+
+
+def test_e1_episode_one_is_counted_after_the_title_card():
+    # the title card is HEAD seconds before scene one: the 2 s are measured from the marker (the scene start)
+    doc = episodes.score(*_ep_in(onset=1.5))
+    assert _pts(doc, "E1") == 25 and HEAD + 1.5 > 2.0
+
+
+def test_e1_looks_at_the_first_scene_of_each_episode():
+    inp = _ep_in(groups=(("s1", "s2"), ("s3",)))
+    plan, cut, scores, rv, timing = inp
+    timing["s2"] = [{"start": 9.0, "end": 12.0}]          # a late voice in an episode's SECOND scene counts for nothing
+    timing["s3"] = [{"start": 9.0, "end": 12.0}]
+    doc = episodes.score(plan, cut, scores, rv, timing)
+    assert _pts(doc, "E1", 1) == 25 and _pts(doc, "E1", 2) == 20
+
+
+@pytest.mark.parametrize("frac,pts", [(0.30, 0.0), (0.425, 7.5), (0.55, 15.0), (0.70, 15.0), (0.90, 15.0),
+                                      (0.95, 7.5), (0.10, 0.0)])
+def test_e2_placement_curve_points(frac, pts):
+    at = frac * 240.0 - HEAD            # one episode of 240 s on the film timeline: title card, one scene, tail
+    plan, cut, scores, rv, timing = _ep_in(lens={"s1": 228.0}, peaks={"s1": (3, min(max(at, 0.0), 228.0))})
+    doc = episodes.score(plan, cut, scores, rv, timing)
+    assert doc["episodes"][0]["E2"]["checks"]["placement"]["points"] == pytest.approx(pts, abs=1e-6)
+
+
+def test_e2_placement_ends_of_the_curve():
+    ramp = lambda f: episodes._ramp(f, *episodes.PLACE_ZERO[:1], *episodes.PLACE_FULL, episodes.PLACE_ZERO[1], 15.0)  # noqa: E731
+    assert (ramp(1.0), ramp(1.2), ramp(0.30), ramp(0.0)) == (0.0, 0.0, 0.0, 0.0) and ramp(0.99) > 0
+
+
+def test_e2_strength_bands():
+    for total, pts in ((100.0, 10), (85.0, 10), (84.99, 5), (75.0, 5), (74.99, 0), (0.0, 0)):
+        doc = episodes.score(*_ep_in(peaks={"s1": (3, 150.0)}, peak_total=total))
+        assert doc["episodes"][0]["E2"]["checks"]["strength"]["points"] == pts, total
+
+
+def test_e2_main_peak_is_the_latest_peak_in_the_episode_and_a_missing_one_scores_zero():
+    plan, cut, scores, rv, timing = _ep_in(groups=(("s1", "s2"),), lens={"s1": 100.0, "s2": 100.0},
+                                           peaks={"s1": (3, 5.0), "s2": (3, 90.0)})
+    scores["s1-3"]["total"] = 0.0                       # the early peak is weak, the latest one strong
+    doc = episodes.score(plan, cut, scores, rv, timing)
+    assert doc["episodes"][0]["E2"]["checks"]["strength"]["points"] == 10
+    cut["scenes"]["s1"]["peak"] = cut["scenes"]["s2"]["peak"] = None
+    gone = episodes.score(plan, cut, scores, rv, timing)
+    assert _pts(gone, "E2") == 0 and gone["episodes"][0]["findings"]
+
+
+def test_e3_full_marks_for_an_ending_turn():
+    plan, cut, scores, rv, timing = _ep_in(groups=(("s1",), ("s2",)), lens={"s1": 160.0, "s2": 160.0},
+                                           peaks={"s1": (3, 128.0), "s2": (3, 128.0)})   # 80 % of each scene
+    doc = episodes.score(plan, cut, scores, rv, timing)
+    assert doc["episodes"][0]["E3"]["points"] == 30
+    assert {k: v["points"] for k, v in doc["episodes"][0]["E3"]["checks"].items()} == {
+        "episode_end": 10, "peak_band": 10, "no_resolution_after_peak": 10}
+
+
+
+def test_e3_peak_70_74_keeps_r3_scores_zero():
+    for pct in (0.70, 0.72, 0.74):
+        assert shotplan.PEAK_LO - 1e-9 <= pct <= shotplan.PEAK_HI + 1e-9        # R3 (70-85 %) still holds
+        plan, cut, scores, rv, timing = _ep_in(groups=(("s1",), ("s2",)), lens={"s1": 160.0, "s2": 160.0},
+                                               peaks={"s1": (3, 160.0 * pct)})
+        doc = episodes.score(plan, cut, scores, rv, timing)
+        checks = doc["episodes"][0]["E3"]["checks"]
+        assert checks["peak_band"]["points"] == 0 and checks["episode_end"]["points"] == 10
+        assert checks["no_resolution_after_peak"]["points"] == 10 and doc["episodes"][0]["E3"]["points"] == 20
+    for pct in (0.75, 0.85):
+        plan, cut, scores, rv, timing = _ep_in(groups=(("s1",), ("s2",)), lens={"s1": 160.0, "s2": 160.0},
+                                               peaks={"s1": (3, 160.0 * pct)})
+        assert episodes.score(plan, cut, scores, rv, timing)["episodes"][0]["E3"]["checks"]["peak_band"]["points"] == 10
+    plan, cut, scores, rv, timing = _ep_in(groups=(("s1",), ("s2",)), lens={"s1": 160.0, "s2": 160.0},
+                                           peaks={"s1": (3, 160.0 * 0.86)})
+    assert episodes.score(plan, cut, scores, rv, timing)["episodes"][0]["E3"]["checks"]["peak_band"]["points"] == 0
+
+
+def test_e3_review_that_a_shot_after_the_peak_resolves_the_turn_loses_its_points_and_none_is_not_a_pass():
+    plan, cut, scores, rv, timing = _ep_in(groups=(("s1",), ("s2",)), lens={"s1": 160.0, "s2": 160.0},
+                                           peaks={"s1": (3, 128.0)})
+    rv["episodes"][1]["no_shot_after_peak_resolves_turn"] = False
+    assert episodes.score(plan, cut, scores, rv, timing)["episodes"][0]["E3"]["points"] == 20
+    assert episodes.score(plan, cut, scores, {}, timing)["episodes"][0]["E3"]["points"] == 20   # no review: 0, said so
+    doc = episodes.score(plan, cut, scores, {}, timing)
+    assert any("review" in f for f in doc["episodes"][0]["findings"])
+
+
+@pytest.mark.parametrize("secs,pts", [(150.0, 0.0), (165.0, 10.0), (180.0, 20.0), (240.0, 20.0), (300.0, 20.0),
+                                      (330.0, 10.0), (360.0, 0.0), (100.0, 0.0), (400.0, 0.0)])
+def test_e4_curve(secs, pts):
+    plan, cut, scores, rv, timing = _ep_in(lens={"s1": secs - HEAD - TAIL})
+    assert _pts(episodes.score(plan, cut, scores, rv, timing), "E4") == pytest.approx(pts)
+
+
+def test_last_episode_judged_on_ending():
+    # the last episode's peak is nowhere near 75-85 %: only the ending counts, never the band
+    plan, cut, scores, rv, timing = _ep_in(peaks={"s1": (3, 30.0)})
+    e3 = episodes.score(plan, cut, scores, rv, timing)["episodes"][0]["E3"]
+    assert e3["points"] == 30 and "peak_band" not in e3["checks"]
+    assert set(e3["checks"]) == {"episode_end", "credits_and_end", "ends_on_last_line"}
+    no_credits = episodes.score(*_ep_in(credits=False))["episodes"][0]["E3"]
+    assert no_credits["checks"]["credits_and_end"]["points"] == 0 and no_credits["points"] == 20
+    no_last_line = _ep_in()
+    no_last_line[3]["episodes"][1]["ends_on_last_line"] = False
+    assert episodes.score(*no_last_line)["episodes"][0]["E3"]["checks"]["ends_on_last_line"]["points"] == 0
+    # a middle episode is not excused from the band
+    mid = _ep_in(groups=(("s1",), ("s2",)), lens={"s1": 160.0, "s2": 160.0}, peaks={"s1": (3, 30.0)})
+    assert "peak_band" in episodes.score(*mid)["episodes"][0]["E3"]["checks"]
+
+
+def test_the_film_score_is_the_lowest_episode_and_the_gate_is_80():
+    plan, cut, scores, rv, timing = _ep_in(groups=(("s1",), ("s2",)), lens={"s1": 160.0, "s2": 160.0},
+                                           peaks={"s1": (3, 128.0), "s2": (3, 128.0)})
+    good = episodes.score(plan, cut, scores, rv, timing)
+    assert good["gate"] == 80 and good["score"] == min(e["total"] for e in good["episodes"])
+    assert good["passed"] is (good["score"] >= 80)
+    plan["episodes"][0]["seconds"] = 120.0                  # E4 -> 0 for episode 1 only
+    bad = episodes.score(plan, cut, scores, rv, timing)
+    assert bad["episodes"][0]["E4"]["points"] == 0
+    assert bad["score"] == bad["episodes"][0]["total"] < good["score"]
+    assert bad["worst_episode"] == 1
+    edge = {**bad, "score": 80.0}
+    assert episodes.passes(edge) and not episodes.passes({**bad, "score": 79.99})
+
+
+def test_score_never_refuses_on_missing_inputs_and_says_what_is_missing():
+    plan, *_ = _ep_in(groups=(("s1",), ("s2",)), lens={"s1": 160.0, "s2": 160.0})
+    doc = episodes.score(plan, {"scenes": {}}, {}, {}, {})
+    assert doc["score"] < 80 and not doc["passed"]
+    assert all(e["findings"] for e in doc["episodes"])
+
+
+def test_score_writes_the_report_when_asked(tmp_path):
+    out = tmp_path / "quality" / "episodes-01.json"
+    doc = episodes.score(*_ep_in(), out=out, bind={"mp4_sha256": "ab" * 32})
+    on_disk = json.loads(out.read_text(encoding="utf-8"))
+    assert on_disk == doc and on_disk["schema"] == episodes.SCORE_SCHEMA and on_disk["mp4_sha256"] == "ab" * 32
+
+
+# ------------------------------------------------------------------------------------------- Task 7: the CLI
+def _ep_title(tmp_path, specs=None, *, review=True, hook=True, peak_total=90.0, film_score=90.0, names=True):
+    """A 12-scene title with its episode plan, shot plans, scene timing, the whole-film cut and its cue list, shot score
+    files, root's episode review and a film score: everything `episodes --score` and `--approve` read."""
+    from eav import adherence, shotscore
+    root, run = _cli_title(tmp_path, specs or [(67.0, ["a b c."])] * 12)
+    assert run("episodes", "--root", root, "--film", 1, "--plan")[0] == 0
+    fdir = root / "film" / "film-01"
+    plan = episodes.read_plan(fdir)
+    sids = [s for e in plan["episodes"] for s in e["scenes"]]
+    for sid in sids:
+        (fdir / "shots" / f"{sid}.json").write_text(json.dumps({
+            "seconds": 67.0, "shots": [{"n": 1, "start": 0.0, "end": 5.0}, {"n": 2, "start": 5.0, "end": 30.0},
+                                       {"n": 3, "start": 30.0, "end": 67.0}], "peak": {"shot": 3, "at": 54.0}}))
+        (fdir / "shots" / f"{sid}.timing.json").write_text(json.dumps(
+            {"length_s": 67.0, "timing": [{"start": 0.85, "end": 6.0, "text": "a"}]}))
+        shotscore.write_scene(root, sid, {f"{sid}-{n}": {"key": f"{sid}-{n}", "kind": "stills", "job_id": "j", "total":
+                                                         peak_total if n == 3 else 90.0, "status": "pass", "verdict": "pass",
+                                                         "hook": hook} for n in (1, 2, 3)}, 1)
+    out = fdir / "film-01.mp4"
+    out.write_bytes(b"the whole film")
+    sha = hashlib.sha256(out.read_bytes()).hexdigest()
+    rec = Record.load(root)
+    rec.add_artifact("film", out, {"target": "film-01", "mode": "shots"})
+    rec.event("film", "assembled", {"target": "film-01", "duration": 800.0, "mode": "shots"})
+    frames = film.scene_frames([67.0] * 12)
+    starts = [sum(frames[:k]) / film.SHOT_FPS for k in range(12)]
+    dur = round((sum(frames) / film.SHOT_FPS + HEAD + TAIL) * 1000)
+    nm = {e["n"]: f"part {e['n']}" for e in plan["episodes"]} if names else {}
+    doc = episodes.cue_list(plan, starts, dur, UNIT, sha, nm, episodes.acts_for(plan, starts), {})
+    cue = fdir / "film.episodes.json"
+    cue.write_text(json.dumps(doc), encoding="utf-8")
+    rec.add_artifact("film_episodes", cue, {"target": "film-01", "mp4_sha256": sha})
+    if film_score is not None:
+        rec.event("quality", "film_scored", {"target": "film-01", "score": film_score, "film_sha256": sha,
+                                             "passed": film_score >= 80})
+    if review:
+        episodes.review_path(root, 1).parent.mkdir(parents=True, exist_ok=True)
+        episodes.review_path(root, 1).write_text(json.dumps({
+            "schema": episodes.REVIEW_SCHEMA, "reviewer": adherence.REVIEWER, "film": 1,
+            "episodes": {str(e["n"]): {"no_shot_after_peak_resolves_turn": True, "ends_on_last_line": True}
+                         for e in plan["episodes"]}}), encoding="utf-8")
+    return {"root": root, "run": run, "fdir": fdir, "mp4": out, "cue": cue, "plan": plan, "sids": sids, "sha": sha}
+
+
+def _approve(t, *extra, by="the owner", quote="I approve this film"):
+    return t["run"]("episodes", "--root", t["root"], "--film", 1, "--approve", "--by", by, "--quote", quote, *extra)
+
+
+def _scored(t):
+    code, out = t["run"]("episodes", "--root", t["root"], "--film", 1, "--score")
+    assert code == 0, out
+    return json.loads(episodes.score_path(t["root"], 1).read_text(encoding="utf-8"))
+
+
+def _events(root, result, stage="episodes"):
+    return [e["detail"] for e in Record.load(root).data["events"] if e["stage"] == stage and e["result"] == result]
+
+
+def test_episodes_score_command_writes_the_report_and_records_it(tmp_path):
+    t = _ep_title(tmp_path)
+    doc = _scored(t)
+    assert doc["schema"] == episodes.SCORE_SCHEMA and doc["passed"] and doc["score"] >= 80
+    assert len(doc["episodes"]) == len(t["plan"]["episodes"])
+    assert doc["mp4_sha256"] == t["sha"]
+    assert doc["episodes_sha256"] == hashlib.sha256(t["cue"].read_bytes()).hexdigest()
+    ev = _events(t["root"], "scored")[-1]
+    assert ev["target"] == "film-01" and ev["score"] == doc["score"] and ev["mp4_sha256"] == t["sha"]
+    assert ev["json_sha256"] == hashlib.sha256(episodes.score_path(t["root"], 1).read_bytes()).hexdigest()
+
+
+def test_episodes_score_without_the_cut_says_what_to_run_first(tmp_path):
+    root, run = _cli_title(tmp_path, [(67.0, ["a b c."])] * 12)
+    assert run("episodes", "--root", root, "--film", 1, "--plan")[0] == 0
+    code, out = run("episodes", "--root", root, "--film", 1, "--score")
+    assert code == 2 and "--shots" in out and "no whole-film cut" in out
+
+
+def test_episodes_score_asks_root_for_the_turn_review_when_it_is_missing(tmp_path):
+    t = _ep_title(tmp_path, review=False)
+    doc = _scored(t)
+    assert any("review" in f for e in doc["episodes"] for f in e["findings"])
+    req = json.loads(episodes.request_path(t["root"], 1).read_text(encoding="utf-8"))
+    assert [e["n"] for e in req["episodes"]] == [e["n"] for e in t["plan"]["episodes"]]
+    assert req["review_path"] == str(episodes.review_path(t["root"], 1).relative_to(t["root"]))
+
+
+def test_approve_binds_all_hashes_and_refuses_stale(tmp_path):
+    t = _ep_title(tmp_path)
+    _scored(t)
+    root = t["root"]
+    rec = Record.load(root)
+    rec.event("film_estimate", "owner_decided", {"film": 1, "usd": 2.0, "cu": 3.0, "figure_usd": 2.5, "figure_cu": 3.75,
+                                                 "reserve": {"share": 0.25, "cu": 0.75, "usd": 0.5},
+                                                 "estimate_sha256": "e" * 64, "by": "o", "quote": "q"})
+    code, out = _approve(t)
+    assert code == 0, out
+    (ev,) = _events(root, "owner_approved")
+    assert ev["by"] == "the owner" and ev["quote"] == "I approve this film" and ev["target"] == "film-01"
+    assert ev["mp4_sha256"] == t["sha"]
+    assert ev["episodes_sha256"] == hashlib.sha256(t["cue"].read_bytes()).hexdigest()
+    shots = hashlib.sha256()
+    for sid in t["sids"]:
+        shots.update(hashlib.sha256((root / "quality" / "shots" / f"{sid}.json").read_bytes()).hexdigest().encode())
+    assert ev["shot_score_report_sha256"] == shots.hexdigest()
+    assert ev["episode_score_sha256"] == hashlib.sha256(episodes.score_path(root, 1).read_bytes()).hexdigest()
+    assert ev["spend"]["figure"]["figure_usd"] == 2.5 and ev["spend"]["figure"]["estimate_sha256"] == "e" * 64
+    assert ev["spend"]["reserve"] == {"share": 0.25, "cu": 0.75, "usd": 0.5}
+    assert ev["spend"]["used"]["cu"] == 0.0 and set(ev["spend"]["used"]) >= {"cu", "usd"}
+
+
+@pytest.mark.parametrize("what", ["mp4", "cue", "shot_scores", "score_file", "review", "plan"])
+def test_approve_refuses_a_stale_hash(tmp_path, what):
+    t = _ep_title(tmp_path)
+    _scored(t)
+    root = t["root"]
+    if what == "mp4":
+        t["mp4"].write_bytes(b"another cut")
+    elif what == "cue":
+        t["cue"].write_text(t["cue"].read_text() + " ")
+    elif what == "shot_scores":
+        p = root / "quality" / "shots" / f"{t['sids'][0]}.json"
+        p.write_text(p.read_text().replace('"total": 90.0', '"total": 91.0', 1))
+    elif what == "score_file":
+        p = episodes.score_path(root, 1)
+        p.write_text(p.read_text() + " ")
+    elif what == "review":
+        p = episodes.review_path(root, 1)
+        p.write_text(p.read_text() + " ")
+    else:
+        p = t["fdir"] / "episodes.plan.json"
+        p.write_text(p.read_text() + " ")
+    code, out = _approve(t)
+    assert code == 2 and "changed since" in out, out
+    assert not _events(root, "owner_approved")
+    if what in ("shot_scores", "review", "plan", "score_file"):
+        assert f"episodes --root {root} --film 1 --score" in out
+
+
+def test_approve_never_scored_is_refused(tmp_path):
+    t = _ep_title(tmp_path)
+    code, out = _approve(t)
+    assert code == 2 and "--score" in out and not _events(t["root"], "owner_approved")
+
+
+def test_approve_needs_the_owners_words(tmp_path):
+    t = _ep_title(tmp_path)
+    _scored(t)
+    for kw in ({"by": ""}, {"quote": "  "}):
+        code, out = _approve(t, **kw)
+        assert code == 2 and "--by" in out and "--quote" in out
+    assert not _events(t["root"], "owner_approved")
+
+
+def test_approve_refuses_without_a_film_score_of_80_or_its_recorded_acceptance(tmp_path):
+    t = _ep_title(tmp_path, film_score=79.0)
+    _scored(t)
+    code, out = _approve(t)
+    assert code == 2 and "film-score" in out and "79" in out and not _events(t["root"], "owner_approved")
+    Record.load(t["root"]).event("quality", "film_accepted", {"target": "film-01", "score": 79.0, "film_sha256": t["sha"],
+                                                               "command": "qc", "by": "owner (--accept-film-score)"})
+    assert _approve(t)[0] == 0
+    (tmp_path / "n").mkdir()
+    t2 = _ep_title(tmp_path / "n", film_score=None)               # never scored
+    _scored(t2)
+    code, out = _approve(t2)
+    assert code == 2 and "film-score" in out
+
+
+def test_approve_below_the_gate_needs_the_exact_accepted_score(tmp_path):
+    t = _ep_title(tmp_path, review=False, hook=False, peak_total=50.0)
+    doc = _scored(t)
+    assert not doc["passed"] and doc["score"] < 80
+    code, out = _approve(t)
+    assert code == 2 and "80" in out and "--accept-episode-score" in out
+    code, out = _approve(t, "--accept-episode-score", f"{doc['score'] + 1:g}")
+    assert code == 2 and not _events(t["root"], "owner_approved")
+    code, out = _approve(t, "--accept-episode-score", f"{doc['score']:g}")
+    assert code == 0, out
+    (ev,) = _events(t["root"], "owner_approved")
+    assert ev["accepted_episode_score"] == doc["score"] and ev["episode_score"] == doc["score"]
+    (tmp_path / "ok").mkdir()
+    t2 = _ep_title(tmp_path / "ok")
+    _scored(t2)
+    code, out = _approve(t2, "--accept-episode-score", "50")      # nothing below the gate to accept
+    assert code == 2 and not _events(t2["root"], "owner_approved")
+
+
+def test_approve_refuses_placeholder_names(tmp_path):
+    t = _ep_title(tmp_path, names=False)
+    _scored(t)
+    code, out = _approve(t)
+    assert code == 2 and "placeholder" in out and "episode-names.json" in out
+
+
+def test_approve_is_the_owners_alone_orchestrate_cannot_pass_it(tmp_path):
+    from eav import orchestrate
+    for argv in (["episodes", "--root", "r", "--film", "1", "--approve", "--by", "x", "--quote", "y"],
+                 ["episodes", "--root", "r", "--film", "1", "--by", "x"],
+                 ["episodes", "--root", "r", "--film", "1", "--accept-episode-score", "70"],
+                 ["episodes", "--root", "r", "--film", "1", "--supersede", "--reason", "x"]):
+        with pytest.raises(ValueError):
+            orchestrate.check_argv(argv)
+    orchestrate.check_argv(["episodes", "--root", "r", "--film", "1", "--score"])
+    orchestrate.check_argv(["film-score", "film-01", "--root", "r"])
+
+
+# ------------------------------------------------------------------------------------------- Task 7: re-plan, headings
+def test_replan_is_refused_once_the_owner_approved_the_plan(tmp_path):
+    t = _ep_title(tmp_path)
+    _scored(t)
+    assert _approve(t)[0] == 0
+    plan_file = t["fdir"] / "episodes.plan.json"
+    before = plan_file.read_bytes()
+    code, out = t["run"]("episodes", "--root", t["root"], "--film", 1, "--plan")
+    assert code == 2 and "approv" in out.lower() and "--supersede" in out and "the owner" in out
+    assert plan_file.read_bytes() == before
+    assert len(_events(t["root"], "planned")) == 1
+
+
+def test_replan_after_the_owner_supersedes_the_approval_is_allowed_once(tmp_path):
+    t = _ep_title(tmp_path)
+    _scored(t)
+    assert _approve(t)[0] == 0
+    code, out = t["run"]("episodes", "--root", t["root"], "--film", 1, "--supersede", "--by", "the owner")
+    assert code == 2 and "--reason" in out and not _events(t["root"], "approval_superseded")
+    code, out = t["run"]("episodes", "--root", t["root"], "--film", 1, "--supersede", "--by", "the owner", "--reason",
+                         "re-scene the title")
+    assert code == 0, out
+    (ev,) = _events(t["root"], "approval_superseded")
+    assert ev["target"] == "film-01" and ev["by"] == "the owner" and ev["reason"] == "re-scene the title"
+    assert ev["mp4_sha256"] == t["sha"]
+    assert episodes.approval_in_force(Record.load(t["root"]), "film-01") is None   # the approval is gone
+    assert t["run"]("episodes", "--root", t["root"], "--film", 1, "--plan")[0] == 0
+
+
+def test_supersede_without_an_approval_says_so(tmp_path):
+    t = _ep_title(tmp_path)
+    code, out = t["run"]("episodes", "--root", t["root"], "--film", 1, "--supersede", "--by", "o", "--reason", "r")
+    assert code == 2 and "no approval" in out.lower()
+
+
+def test_heading_refusal_names_the_scene_and_the_exact_re_scene_command(tmp_path):
+    specs = [(67.0, ["a b c."])] * 5 + [(67.0, ["ভোর হইল।", "দ্বিতীয় পরিচ্ছেদ।", "পাখি ডাকিল।"])] + [(67.0, ["a."])] * 6
+    root, run = _cli_title(tmp_path, specs)
+    code, out = run("episodes", "--root", root, "--film", 1, "--plan")
+    assert code == 2
+    assert "scene f01s006" in out and "heading" in out
+    assert f"python3 -m eav.cli plan --root {root}" in out
+    assert not (root / "film" / "film-01" / "episodes.plan.json").exists()

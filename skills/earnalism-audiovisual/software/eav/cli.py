@@ -58,7 +58,17 @@
                          with no pause near its words stops)
   python3 -m eav.cli episodes --root <dir> --film N --plan
                          (3-5 minute episodes on scene ends, acts from chapter headings: film/film-NN/episodes.plan.json;
-                         film --shots then writes film.episodes.json, bundle-film carries it)
+                         film --shots then writes film.episodes.json, bundle-film carries it; refused once the owner
+                         approved the plan)
+  python3 -m eav.cli episodes --root <dir> --film N --score
+                         (the episode score E1-E4, gate 80: quality/episodes-NN.json from the cut, the shot plans, the shot
+                         scores and root's turn review; writes quality/episode-review-request-NN.json for root)
+  python3 -m eav.cli episodes --root <dir> --film N --approve --by <owner> --quote "<words>" [--accept-episode-score <n>]
+                         (the owner's ONE approval per title: records episodes/owner_approved bound to the mp4, film.episodes.json,
+                         the shot score report, the episode score and the spend; refuses on any stale hash or a film score
+                         below 80 not accepted; orchestrate never runs it)
+  python3 -m eav.cli episodes --root <dir> --film N --supersede --by <owner> --reason "<why>"
+                         (the owner withdraws that approval so the film may be re-planned)
   python3 -m eav.cli shot-score --root <dir> --film N [--scene ID] | --request --kind stills|film_clips |
                          --fix-spec --kind stills|film_clips --round N
                          (the 0-100 shot score, pass 75: quality/shots/<scene>.json from the gates and root's adherence
@@ -2295,7 +2305,7 @@ def _colab_action(rec, job) -> str:
 # _scene_next's; after it: film --shots --scene, qc, the owner's review (`review`), accepted.
 PRE_MIX_STATES = ("voice", "timing", "paper_edit", "plan_review", "stills_build", "stills_run", "stills_pick",
                   "clips_build", "clips_run", "music_build", "music_run", "cue")
-POST_MIX_STATES = ("scene_film", "qc", "qc_fix", "owner_review", "owner_changes", "accepted")
+POST_MIX_STATES = ("scene_film", "qc", "qc_fix", "scene_ready", "owner_review", "owner_changes", "accepted")
 
 
 def _pick_holders(rec, jobs, want) -> list:
@@ -2514,6 +2524,15 @@ def _scene_after_mix(rec, root, i, sid) -> tuple:
     if failing:
         return "qc_fix", (f"Fix only the failing items of scene {sid} ({', '.join(failing)}; qc/report.json), "
                           f"re-assemble it ({PROG} film {r} --film {i} --scene {sid} --shots ...), then {PROG} qc {r}")
+    if episodes.plan_path(Path(root) / "film" / t).is_file():   # one owner approval per title (episodic films, D4)
+        whole, cues = _shots_film_art(rec, t), _artifacts(rec, "film_episodes", target=t)
+        held = episodes.approval_in_force(rec, t)
+        if whole and cues and episodes.approval_fresh(rec, t, whole["sha256"], cues[-1]["sha256"]):
+            return "accepted", (f"Scene {sid} is part of {t}, which the owner approved ({held.get('by')}): the film, its "
+                                f"episodes and their scores. The whole film: {PROG} status {r} (without --scene)")
+        return "scene_ready", (f"Scene {sid} is cut and passed qc ({art['path']}); nobody waits on it. The owner approves "
+                               f"the whole title once, after the whole-film cut, qc, film-score and episodes --score: "
+                               f"{PROG} episodes {r} --film {i} --approve --by <owner> --quote \"<words>\"")
     if verdict is None:
         return "owner_review", (
             f"Owner reviews scene {sid} ({art['path']}: picture, motion, sound; listening stays unassessed until "
@@ -6652,18 +6671,46 @@ def _write_film_episodes(rec, t, film_n, film_dir, out, shot_scenes, starts, tim
     return "written"
 
 
+def _shots_film_art(rec, t):
+    """The latest whole-film `film --shots` cut of target t, or None."""
+    found = [a for a in _artifacts(rec, "film", target=t) if a["meta"].get("mode") == "shots"]
+    return found[-1] if found else None
+
+
 def cmd_episodes(args):
-    """eav episodes --film N --plan: partition the film's scenes into 3-5 minute episodes (a run of whole scenes
-    each) on the measured scene timing, acts from chapter headings, and write film/film-NN/episodes.plan.json."""
+    """eav episodes --film N: --plan partitions the film's scenes into 3-5 minute episodes (a run of whole scenes each)
+    on the measured scene timing, acts from chapter headings, and writes film/film-NN/episodes.plan.json; --score
+    scores the whole-film cut (E1-E4, gate 80); --approve is the owner's one approval of the title; --supersede
+    withdraws it so the film may be planned again."""
     rec = _record(args.root)
-    if not args.plan:
-        raise Stop("episodes needs a mode: --plan", f"{PROG} episodes --root {rec.root} --film {args.film} --plan")
+    modes = [m for m in ("plan", "score", "approve", "supersede") if getattr(args, m)]
+    if len(modes) != 1:
+        raise Stop("episodes takes exactly one mode: --plan, --score, --approve or --supersede",
+                   f"{PROG} episodes --root {rec.root} --film {args.film} --plan")
     _plan(rec)
     if not 1 <= args.film <= len(_plan(rec)["plan"]["films"]):
         raise Stop(f"film {args.film} is not in the plan", f"{PROG} status --root {rec.root}")
     t = _film_target(args.film)
+    return {"plan": _episodes_plan, "score": _episodes_score, "approve": _episodes_approve,
+            "supersede": _episodes_supersede}[modes[0]](rec, args, t)
+
+
+def _episodes_plan(rec, args, t):
+    held = episodes.approval_in_force(rec, t)
+    if held:
+        raise Stop(f"episodes --plan: the owner already approved {t}'s episodes ({held.get('by')}: \"{held.get('quote')}\"; "
+                   f"cut {str(held.get('mp4_sha256'))[:12]}); planning again would silently replace the plan that was approved",
+                   f"Only the owner may withdraw the approval: {PROG} episodes --root {rec.root} --film {args.film} "
+                   f"--supersede --by <owner> --reason \"<why>\"; then rerun --plan, film --shots, qc, film-score and "
+                   f"episodes --score, and approve the new cut")
     try:
         plan = episodes.plan_film(rec.root, args.film)
+    except episodes.HeadingInsideScene as e:
+        raise Stop(f"episodes --plan: scene {e.scene_id} has a chapter heading that is not its first line: a heading must "
+                   f"open a scene (an act starts at a scene start), so the title is re-scened at that heading",
+                   f"{PROG} plan --root {rec.root}   (re-scenes the title; it refuses once jobs are built, then the "
+                   f"owner decides how scene {e.scene_id} is split); then rerun {PROG} episodes --root {rec.root} "
+                   f"--film {args.film} --plan") from None
     except ValueError as e:
         raise Stop(f"episodes --plan: {e}", f"Fix what it names (re-scene or scene-timing), then rerun "
                    f"{PROG} episodes --root {rec.root} --film {args.film} --plan") from None
@@ -6676,6 +6723,160 @@ def cmd_episodes(args):
               + ("" if episodes.TARGET_S[0] <= e["seconds"] <= episodes.TARGET_S[1] else " (outside 180-300 s: E4 loses points)"))
     print(f"Planned {len(plan['episodes'])} episodes ({len(plan['acts'])} act(s)) for {t}: {path}. Then plan-shots for "
           f"each scene (it prints E1/E3 advice for an episode's first and last scene).")
+    return 0
+
+
+def _episodes_inputs(rec, film_n, t, actual):
+    """(plan, whole-film art, its cue-list art, current binding hashes) of the film's cut; Stop naming the command to run
+    first when the plan, the cut or the cue list is missing or not of this cut. `actual`: hash the files now (approve)
+    instead of reading the recorded sha256 (orchestrate's scan)."""
+    film_dir = rec.root / "film" / t
+    r = f"--root {rec.root}"
+    plan = episodes.read_plan(film_dir)
+    if plan is None:
+        raise Stop(f"{t} has no episodes.plan.json", f"{PROG} episodes {r} --film {film_n} --plan")
+    art = _shots_film_art(rec, t)
+    if art is None:
+        raise Stop(f"{t} has no whole-film cut yet", f"{PROG} film {r} --film {film_n} --shots --logo <approved logo lockup> "
+                   "--end-card <approved END> --title <title> --author <author>, then qc, film-score and "
+                   f"{PROG} episodes {r} --film {film_n} --score")
+    mp4 = rec.root / art["path"]
+    if not mp4.is_file():
+        raise Stop(f"{art['path']} is missing", f"{PROG} film {r} --film {film_n} --shots ...")
+    cues = [a for a in _artifacts(rec, "film_episodes", target=t)]
+    cue = cues[-1] if cues else None
+    cue_file = film_dir / "film.episodes.json"
+    if cue is None or not cue_file.is_file():
+        raise Stop(f"{t} has no film.episodes.json from its last assembly", f"{PROG} film {r} --film {film_n} --shots ... "
+                   "(it writes film.episodes.json when the episodes plan is fine)")
+    cur = {"mp4_sha256": sha256_file(mp4) if actual else art["sha256"],
+           "episodes_sha256": sha256_file(cue_file) if actual else cue["sha256"],
+           "shot_score_report_sha256": episodes.shot_report_sha256(rec.root, film_n),
+           "review_sha256": episodes._sha(episodes.review_path(rec.root, film_n)),
+           "plan_sha256": episodes.plan_sha256(film_dir)}
+    return plan, art, cue, cur
+
+
+def _episodes_score(rec, args, t):
+    n, r = args.film, f"--root {rec.root}"
+    plan, art, cue, cur = _episodes_inputs(rec, n, t, actual=True)
+    if cur["mp4_sha256"] != art["sha256"] or cue["meta"].get("mp4_sha256") != cur["mp4_sha256"]:
+        raise Stop(f"{art['path']} changed since film --shots made it, or film.episodes.json is not of it",
+                   f"{PROG} film {r} --film {n} --shots ...")
+    cut, scores, reviews, timing = episodes.gather(rec.root, n, plan)
+    cut["ends_with_credits"] = True   # film --shots always ends on the credits and the END card
+    out = episodes.score_path(rec.root, n)
+    doc = episodes.score(plan, cut, scores, reviews, timing, out=out, bind=cur)
+    req = episodes.write_request(rec.root, n, plan, cut)
+    rec.event("episodes", "scored", {"target": t, "film": n, "score": doc["score"], "passed": doc["passed"],
+                                     "worst_episode": doc["worst_episode"], "path": _rel(rec, out),
+                                     "json_sha256": sha256_file(out), **cur})
+    print(f"{t} episode score {doc['score']:.1f}/100 (lowest of {len(doc['episodes'])} episodes; "
+          + (f"≥{episodes.GATE} ok" if doc["passed"] else f"below {episodes.GATE}") + ")")
+    for e in doc["episodes"]:
+        print(f"  Episode {e['n']}: {e['total']:g}/100 (" + ", ".join(f"{c} {e[c]['points']:g}/{e[c]['max']}" for c in episodes.WEIGHTS) + ")")
+        for f in e["findings"]:
+            print(f"    {f}")
+    if not reviews:
+        print(f"  root's turn review is missing: root reads {_rel(rec, req)} and writes "
+              f"{_rel(rec, episodes.review_path(rec.root, n))} ({episodes.REVIEW_SCHEMA}); then rerun {PROG} episodes {r} --film {n} --score")
+    print(f"  written: {out}")
+    return 0
+
+
+def _spend_of(rec, n) -> dict:
+    """{figure, reserve, used}: the owner's recorded figure of the film (None when none was decided), its reserve, and
+    what the fix jobs have used of it on the ledger."""
+    ev = next((e["detail"] for e in reversed(rec.data["events"]) if e["stage"] == "film_estimate"
+               and e["result"] == "owner_decided" and e["detail"].get("film") == n), None)
+    slug = rec.data["title_slug"]
+    used = budget.reserve_used(_estimate_ledger(rec), slug, budget.film_job_ids(slug, n),
+                               {j["job_id"]: j["forecast_units"] for j in _jobs(rec)})
+    keep = ("usd", "cu", "figure_usd", "figure_cu", "takes", "candidates", "wan_res", "estimate_sha256")
+    return {"figure": {k: ev[k] for k in keep if k in ev} if ev else None,
+            "reserve": ev.get("reserve") if ev else None, "used": used}
+
+
+def _episodes_approve(rec, args, t):
+    n, r = args.film, f"--root {rec.root}"
+    if not ((args.by or "").strip() and (args.quote or "").strip()):
+        raise Stop("--approve is the owner's decision on the title: it needs --by <owner> and --quote \"<the owner's words>\"",
+                   "Add --by and --quote (the owner's own words); orchestrate never records it")
+    plan, art, cue, cur = _episodes_inputs(rec, n, t, actual=True)
+    if cur["mp4_sha256"] != art["sha256"]:
+        raise Stop(f"{art['path']} changed since film --shots made it", f"{PROG} film {r} --film {n} --shots ..., then qc, "
+                   f"film-score and episodes --score")
+    cue_doc = _json(rec.root / "film" / t / "film.episodes.json")
+    if cur["episodes_sha256"] != cue["sha256"] or cue["meta"].get("mp4_sha256") != cur["mp4_sha256"]:
+        raise Stop(f"film.episodes.json changed since film --shots wrote it, or it is not of this cut",
+                   f"{PROG} film {r} --film {n} --shots ... (it writes the cue list again)")
+    bad = episodes.validate(cue_doc)
+    if bad:
+        raise Stop(f"film.episodes.json breaks the episodes contract ({', '.join(bad)})", f"{PROG} episodes {r} --film {n} --plan, "
+                   "then film --shots")
+    ph = episodes.placeholder_titles(cue_doc)
+    if ph:
+        raise Stop(f"episode name(s) {', '.join(map(str, ph))} are still placeholders: the owner approves the names",
+                   f"Root writes {rec.root / 'film' / t / 'episode-names.json'} ({{\"1\": \"<phrase>\", ...}}), then film --shots, "
+                   f"qc, film-score, episodes --score")
+    fs = _film_score_state(rec, art, actual=True)
+    if not (fs["passed"] or fs["accepted"]):
+        raise Stop(f"{t} has no film-score of at least {film_quality.FILM_QUALITY_MIN:g} for this cut"
+                   + (f" (it scored {fs['score']:.1f}; the owner has not accepted it)" if fs["fresh"] else
+                      " (no film quality score of this exact cut)"),
+                   _film_score_next(rec, t, r) or f"{PROG} film-score {t} {r}")
+    ev = episodes.latest_scored(rec, t)
+    if ev is None:
+        raise Stop(f"{t} has no episode score", f"{PROG} episodes {r} --film {n} --score")
+    changed = [k for k in cur if ev.get(k) != cur[k]]
+    score_file = episodes.score_path(rec.root, n)
+    if not score_file.is_file() or sha256_file(score_file) != ev.get("json_sha256"):
+        changed.append("episode_score")
+    if changed:
+        raise Stop(f"the episode score of {t} is stale: {', '.join(changed)} changed since it was made",
+                   f"{PROG} episodes {r} --film {n} --score")
+    doc = _json(score_file)
+    given = args.accept_episode_score
+    accepted = None
+    if not episodes.passes(doc):
+        if given is None or round(float(given), 1) != round(float(doc["score"]), 1):
+            raise Stop(f"the episode score of {t} is {doc['score']:.1f}/100, below {episodes.GATE}"
+                       + (f" (--accept-episode-score {given:g} is not its exact score)" if given is not None else ""),
+                       f"Fix it (re-plan, re-plan the first and last scenes, root's review), or the owner accepts exactly "
+                       f"this score: {PROG} episodes {r} --film {n} --approve --by <owner> --quote \"<words>\" "
+                       f"--accept-episode-score {doc['score']:g}")
+        accepted = doc["score"]
+    elif given is not None:
+        raise Stop(f"--accept-episode-score {given:g}: the episode score is {doc['score']:.1f}, not below {episodes.GATE}",
+                   "Drop it and rerun")
+    spend = _spend_of(rec, n)
+    rec.event("episodes", "owner_approved", {
+        "target": t, "film": n, "by": args.by.strip(), "quote": args.quote.strip(), "episode_score": doc["score"],
+        "accepted_episode_score": accepted, "film_score": fs["score"], "film_score_accepted": fs["accepted"],
+        "mp4_sha256": cur["mp4_sha256"], "episodes_sha256": cur["episodes_sha256"],
+        "shot_score_report_sha256": cur["shot_score_report_sha256"],
+        "episode_score_sha256": ev["json_sha256"], "review_sha256": cur["review_sha256"], "plan_sha256": cur["plan_sha256"],
+        "spend": spend})
+    print(f"Recorded the owner's approval of {t} ({args.by.strip()}): the film {cur['mp4_sha256'][:12]}, its "
+          f"{len(plan['episodes'])} episodes, the shot score report and the episode score {doc['score']:.1f}"
+          + (" (accepted below the gate)" if accepted is not None else "")
+          + (f"; spend: figure US${spend['figure']['figure_usd']:.2f}, {spend['used']['cu']:.2f} CU of the reserve used"
+             if spend["figure"] else "; no film-estimate decision on record") + ".")
+    return 0
+
+
+def _episodes_supersede(rec, args, t):
+    if not ((args.by or "").strip() and (args.reason or "").strip()):
+        raise Stop("--supersede is the owner's decision: it needs --by <owner> and --reason \"<why>\"",
+                   f"{PROG} episodes --root {rec.root} --film {args.film} --supersede --by <owner> --reason \"<why>\"")
+    held = episodes.approval_in_force(rec, t)
+    if not held:
+        raise Stop(f"{t} has no approval of its episodes to supersede", f"{PROG} episodes --root {rec.root} --film {args.film} --plan")
+    rec.event("episodes", "approval_superseded", {"target": t, "film": args.film, "by": args.by.strip(),
+                                                  "reason": args.reason.strip(), "mp4_sha256": held.get("mp4_sha256"),
+                                                  "episodes_sha256": held.get("episodes_sha256")})
+    print(f"Withdrew the approval of {t} (by {args.by.strip()}). The film may be planned again: {PROG} episodes "
+          f"--root {rec.root} --film {args.film} --plan")
     return 0
 
 
@@ -10914,6 +11115,13 @@ def _parser():
                              "film/film-NN/episodes.plan.json")
     s.add_argument("--film", type=int, required=True)
     s.add_argument("--plan", action="store_true", help="partition the scenes (needs scene-timing for every scene)")
+    s.add_argument("--score", action="store_true", help="the episode score E1-E4 (gate 80) of the whole-film cut")
+    s.add_argument("--approve", action="store_true", help="the owner's one approval of the title (needs --by and --quote)")
+    s.add_argument("--supersede", action="store_true", help="the owner withdraws the approval (needs --by and --reason)")
+    s.add_argument("--by", help="with --approve or --supersede: the owner's name")
+    s.add_argument("--quote", help="with --approve: the owner's own words")
+    s.add_argument("--reason", help="with --supersede: why the approval is withdrawn")
+    s.add_argument("--accept-episode-score", type=float, help="with --approve: the exact score below the gate the owner accepts")
     s = add("shot-score", help="the 0-100 shot score (pass 75) from the gates and root's adherence review; --request "
                                "writes the review request, --fix-spec the fix round's spec (free CPU, nothing spent)")
     s.add_argument("--film", type=int, required=True)
