@@ -99,9 +99,10 @@ def test_set_input_records_sha_and_refuses_reserved_keys(tmp_path):
     ms.write(tmp_path, _doc())
     f = tmp_path / "make" / "style.json"
     f.write_text('{"a": 1}', encoding="utf-8")
-    doc = ms.set_input(tmp_path, "style_pack", f, "eav.style-pack/1", "1")
+    doc = ms.set_input(tmp_path, "style_pack", f, "eav.style-pack-choice/1", "1")
     slot = doc["inputs"]["style_pack"]
-    assert slot == {"schema": "eav.style-pack/1", "path": "make/style.json", "sha256": sha256_file(f), "version": "1"}
+    assert slot == {"schema": "eav.style-pack-choice/1", "path": "make/style.json", "sha256": sha256_file(f), "version": "1",
+                    "status": "proposed"}
     assert ms.load(tmp_path)["inputs"]["style_pack"] == slot
     for bad in ("gates", "stage", "quote", "nonsense"):
         with pytest.raises(ValueError):
@@ -114,7 +115,7 @@ def test_carry_inputs_drops_changed_files(tmp_path):
     a, b = tmp_path / "a.json", tmp_path / "b.json"
     a.write_text("1")
     b.write_text("2")
-    ms.set_input(tmp_path, "cast", a, "eav.cast/1", "1")
+    ms.set_input(tmp_path, "cast", a, "eav.cast-proposal/1", "1")
     old = ms.set_input(tmp_path, "score_arc", b, "eav.score-arc/1", "1")["inputs"]
     assert ms.carry_inputs(old, tmp_path) == old
     a.write_text("changed")
@@ -209,3 +210,81 @@ def test_rights_shape_is_checked():
     assert any("source.rights" in e for e in ms.validate(_with(s)))
     s["rights"] = "x"
     assert any("source.rights" in e for e in ms.validate(_with(s)))
+
+
+# ---- P3: waiting.input, fixed slot schemas, informational status ----
+
+def _slot(slot, **extra):
+    return {"schema": ms.INPUT_SCHEMAS[slot], "path": f"make/inputs/{slot}.json", "sha256": "c" * 64,
+            "version": "1", **extra}
+
+
+def test_input_schemas_are_fixed_per_slot():
+    assert ms.INPUT_SCHEMAS == {"treatment": "eav.treatment/1", "style_pack": "eav.style-pack-choice/1",
+                                "cast": "eav.cast-proposal/1", "score_arc": "eav.score-arc/1"}
+    assert ms.INPUT_STATUS == ("proposed", "confirmed")
+    assert ms.CONFIRM_ORDER == ms.INPUT_SLOTS
+
+
+def test_waiting_input_must_be_a_slot():
+    d = _doc()
+    d["waiting"] = {"on": "owner", "gate": None, "stage": "plan", "next": "x", "input": "voices"}
+    assert any("INPUT_SLOTS" in e and "waiting.input" in e for e in ms.validate(d))
+
+
+def test_waiting_input_is_never_a_gate():
+    d = _doc()
+    d["waiting"] = {"on": "owner", "gate": "G2", "stage": "plan", "next": "x", "input": "cast"}
+    assert any("waiting.input" in e and "gate" in e for e in ms.validate(d))
+    d["waiting"]["gate"] = None
+    assert ms.validate(d) == []
+    for slot in ms.INPUT_SLOTS:
+        d["waiting"]["input"] = slot
+        assert ms.validate(d) == []
+    d["waiting"]["input"] = None
+    d["waiting"]["gate"] = "G2"
+    assert ms.validate(d) == []
+
+
+def test_waiting_input_needs_owner_or_nobody():
+    d = _doc()
+    d["waiting"] = {"on": "root", "gate": None, "stage": "plan", "next": "x", "input": "cast"}
+    assert any("waiting.input" in e and "owner" in e for e in ms.validate(d))
+    d["waiting"]["on"] = "nobody"
+    assert ms.validate(d) == []
+
+
+def test_slot_schema_is_fixed(tmp_path):
+    ms.write(tmp_path, _doc())
+    f = tmp_path / "make" / "c.json"
+    f.write_text("{}", encoding="utf-8")
+    with pytest.raises(ValueError):
+        ms.set_input(tmp_path, "cast", f, "eav.treatment/1", "1")
+    assert ms.load(tmp_path)["inputs"]["cast"] is None
+    d = _doc()
+    d["inputs"]["cast"] = _slot("treatment")
+    assert any("inputs.cast.schema" in e for e in ms.validate(d))
+
+
+def test_status_is_informational(tmp_path):
+    d = _doc()
+    d["inputs"]["cast"] = _slot("cast", status="confirmed")
+    assert ms.validate(d) == []
+    d["inputs"]["cast"]["status"] = "approved"
+    assert any("INPUT_STATUS" in e for e in ms.validate(d))
+    ms.write(tmp_path, _doc())
+    f = tmp_path / "make" / "c.json"
+    f.write_text("{}", encoding="utf-8")
+    out = ms.set_input(tmp_path, "cast", f, "eav.cast-proposal/1", "1")["inputs"]["cast"]
+    assert out["status"] == "proposed"
+    out = ms.set_input(tmp_path, "cast", f, "eav.cast-proposal/1", "1", status="confirmed")["inputs"]["cast"]
+    assert out["status"] == "confirmed"
+    with pytest.raises(ValueError):
+        ms.set_input(tmp_path, "cast", f, "eav.cast-proposal/1", "1", status="approved")
+
+
+def test_p2_example_still_valid():
+    assert ms.validate(json.loads(FIXTURE.read_text(encoding="utf-8"))) == []
+    d = _doc()
+    d["inputs"]["cast"] = _slot("cast")  # a slot without status (P2 shape) stays valid
+    assert ms.validate(d) == []

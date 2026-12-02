@@ -15,6 +15,10 @@ STAGES = ("source", "init", "plan", "quote", "narration", "voice_listen", "film"
 GATES = ("G1", "G2", "G3", "G4", "G5", "G6")
 GATE_STAGE = {"G1": "source", "G2": "quote", "G3": "voice_listen", "G4": "film", "G5": "watch", "G6": "publish"}
 INPUT_SLOTS = ("treatment", "style_pack", "cast", "score_arc")
+INPUT_SCHEMAS = {"treatment": "eav.treatment/1", "style_pack": "eav.style-pack-choice/1",
+                 "cast": "eav.cast-proposal/1", "score_arc": "eav.score-arc/1"}
+INPUT_STATUS = ("proposed", "confirmed")   # informational only: never read for a gate
+CONFIRM_ORDER = INPUT_SLOTS
 SOURCE_KINDS = ("maison_export", "text", "series")
 ADAPTER_KEYS = ("id", "version", "input_path", "input_sha256", "evidence_path")
 RIGHTS_BASES = ("public_domain", "owner_licence", "owned_original")
@@ -160,6 +164,14 @@ def validate(doc) -> list:
             errs.append(f"waiting.on: must be one of {WAIT_ON}")
         elif w.get("gate") is not None and w["gate"] not in GATES:
             errs.append("waiting.gate: must be G1..G6")
+        if isinstance(w, dict) and w.get("input") is not None:
+            if w["input"] not in INPUT_SLOTS:
+                errs.append(f"waiting.input: must be absent, null or one of INPUT_SLOTS {INPUT_SLOTS}")
+            else:
+                if w.get("on") not in ("owner", "nobody"):
+                    errs.append("waiting.input: needs waiting.on owner or nobody")
+                if w.get("gate") is not None:
+                    errs.append("waiting.input: an input wait is never a gate (waiting.gate must be null)")
     ins = doc.get("inputs")
     if "inputs" in doc:
         if not isinstance(ins, dict) or set(ins) != set(INPUT_SLOTS):
@@ -171,6 +183,11 @@ def validate(doc) -> list:
                 if not isinstance(v, dict) or not all(isinstance(v.get(f), str) and v.get(f)
                                                       for f in ("schema", "path", "sha256", "version")):
                     errs.append(f"inputs.{k}: must be null or {{schema, path, sha256, version}}")
+                    continue
+                if v["schema"] != INPUT_SCHEMAS[k]:
+                    errs.append(f"inputs.{k}.schema: must be {INPUT_SCHEMAS[k]}")
+                if "status" in v and v["status"] not in INPUT_STATUS:
+                    errs.append(f"inputs.{k}.status: must be one of INPUT_STATUS {INPUT_STATUS}")
     return errs
 
 
@@ -202,9 +219,13 @@ def _resolve(root, file_path) -> Path:
     return fp if fp.is_absolute() else Path(root) / fp
 
 
-def set_input(root, slot: str, file_path, schema: str, version: str) -> dict:
+def set_input(root, slot: str, file_path, schema: str, version: str, status: str = "proposed") -> dict:
     if slot not in INPUT_SLOTS:
         raise ValueError(f"{slot!r} is not an input slot {INPUT_SLOTS}; builders write nothing else")
+    if schema != INPUT_SCHEMAS[slot]:
+        raise ValueError(f"{slot} takes schema {INPUT_SCHEMAS[slot]}, not {schema!r}")
+    if status not in INPUT_STATUS:
+        raise ValueError(f"status must be one of INPUT_STATUS {INPUT_STATUS}")
     fp = _resolve(root, file_path)
     if not fp.is_file():
         raise ValueError(f"{fp}: not a file")
@@ -215,7 +236,8 @@ def set_input(root, slot: str, file_path, schema: str, version: str) -> dict:
         rel = str(fp.resolve().relative_to(Path(root).resolve()))
     except ValueError:
         rel = str(fp)
-    doc["inputs"][slot] = {"schema": schema, "path": rel, "sha256": sha256_file(fp), "version": version}
+    doc["inputs"][slot] = {"schema": schema, "path": rel, "sha256": sha256_file(fp), "version": version,
+                        "status": status}
     write(root, doc)
     return doc
 
