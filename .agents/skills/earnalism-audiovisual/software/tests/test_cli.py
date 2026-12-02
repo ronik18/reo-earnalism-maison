@@ -921,7 +921,8 @@ class RoundTwo:
         self.assertIn(f"{cli.PROG} qc --root {self.root}", out.split("Next:")[-1])
         self.assertNotIn("--scene", cli.next_action(self.root))            # the whole film keeps its own route
         # C1: qc checks the scene cut and the whole film side by side, each with its own flat output paths
-        code, out = run("qc", "--root", self.root)
+        with mock.patch.object(cli, "_film_score_gate", return_value={}):   # film-score has its own tests
+            code, out = run("qc", "--root", self.root)
         self.assertIn(code, (0, 5), out)                                     # a gate may fail; qc never stops
         report = json.loads((self.root / "qc" / "report.json").read_text())
         self.assertEqual(sorted(report["items"]), ["film-01", f"film-01/{s2}"])
@@ -933,7 +934,8 @@ class RoundTwo:
                 mock.patch.object(glide, "W", 640), mock.patch.object(glide, "H", 360):
             code, out = run(*[a for a in args if a not in ("--scene", s2)])  # then the whole film again
         self.assertEqual(code, 0, out)
-        code, out = run("qc", "--root", self.root)
+        with mock.patch.object(cli, "_film_score_gate", return_value={}):
+            code, out = run("qc", "--root", self.root)
         self.assertIn(code, (0, 5), out)
         self.assertEqual(sorted(json.loads((self.root / "qc" / "report.json").read_text())["items"]),
                          ["film-01", f"film-01/{s2}"])
@@ -1904,7 +1906,8 @@ class CliTests(RoundTwo, unittest.TestCase):
         (fd / "shots" / "s1.json").write_text(json.dumps({"scene_id": "s1", "seconds": 4.0, "shots": [
             {"n": 1, "motion": "glide", "start": 0.0, "end": 4.0, "sound": {"sfx": []}}]}))
         Record.load(self.root).add_artifact("film", video, {"target": "film-01", "mode": "shots", "scenes": ["s1"]})
-        code, _ = run("qc", "--root", self.root)
+        with mock.patch.object(cli, "_film_score_gate", return_value={}):   # film-score has its own tests
+            code, _ = run("qc", "--root", self.root)
         report = json.loads((self.root / "qc" / "report.json").read_text())
         item = report["items"]["film-01"]
         for gate in ("new_info", "holds", "black_bars", "hitches", "flashes"):

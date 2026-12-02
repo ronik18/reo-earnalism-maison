@@ -1999,15 +1999,37 @@ def _score_film_art(rec, art) -> dict:
     mp4 = rec.root / art["path"]
     folder = mp4.parent
     if not mp4.is_file() or not (folder / "timing.json").is_file():
-        raise Stop(f"{t}: {art['path']} or its timing.json is missing", f"{PROG} status --root {rec.root}")
+        raise Stop(f"{t}: {art['path']} or its timing.json is missing",
+                   f"{PROG} film --shots ... (a cut assembled before film-score covered it)"
+                   if art["meta"].get("mode") == "shots" else f"{PROG} status --root {rec.root}")
     sha = sha256_file(mp4)
     opt = lambda p: p if p.is_file() else None  # noqa: E731 (a missing one is unmeasured, never full points)
-    result = film_quality.score_film(
-        mp4, folder / "timing.json", films[n - 1]["scenes"],
-        (film_quality.stills_map(rec.root, art["meta"]["stills_by_key"]) if "stills_by_key" in art["meta"]
-         else _linked_stills(rec, t)),
-        mix_wav=opt(folder / "mix.wav"), narration_wav=opt(folder / "narration.wav"),
-        srt=opt(folder / f"{t}.srt"), size=tuple(art["meta"].get("size") or (1920, 1080)))
+    size = tuple(art["meta"].get("size") or (1920, 1080))
+    if art["meta"].get("mode") == "shots":
+        spans = art["meta"].get("shot_spans")
+        if not spans:
+            raise Stop(f"{t}: {art['path']} records no shot spans (assembled before film-score covered --shots cuts)",
+                       f"Assemble it again: {PROG} film --root {rec.root} --film {n} --shots --logo <lockup> --end-card "
+                       "<END> --title <T> --author <A>")
+        stills = {}
+        for m_ in art["meta"].get("face_media") or []:   # the stills the cut shows, as it recorded them
+            if m_["kind"] != "still":
+                continue
+            f = rec.root / m_["path"]
+            if not f.is_file():
+                raise Stop(f"{t}: the still {m_['key']} of the cut ({m_['path']}) is missing", f"{PROG} status --root {rec.root}")
+            stills[m_["key"]] = f
+        result = film_quality.score_film(
+            mp4, folder / "timing.json", films[n - 1]["scenes"], stills, mix_wav=opt(folder / "audio" / "film.mix.wav"),
+            narration_wav=opt(folder / "narration.wav"), srt=opt(folder / f"{t}.srt"), size=size,
+            mode="shots", shots=spans)
+    else:
+        result = film_quality.score_film(
+            mp4, folder / "timing.json", films[n - 1]["scenes"],
+            (film_quality.stills_map(rec.root, art["meta"]["stills_by_key"]) if "stills_by_key" in art["meta"]
+             else _linked_stills(rec, t)),
+            mix_wav=opt(folder / "mix.wav"), narration_wav=opt(folder / "narration.wav"),
+            srt=opt(folder / f"{t}.srt"), size=size)
     result.update(target=t, film_path=art["path"], film_sha256=sha)
     path = _write_json(rec.root / "quality" / f"{t}.json", result)
     fixes = {}
@@ -2082,7 +2104,7 @@ def _film_score_next(rec, t, r, low_only=False):
 
 
 def _film_score_gate(rec, args, cmd) -> dict:
-    """Refuse qc/social while the latest pre-cinematic film (not `--shots`) of a target has no film score of its current mp4
+    """Refuse qc/social while the latest film (also a `--shots` cut) of a target has no film score of its current mp4
     (sha256) of at least FILM_QUALITY_MIN, unless the owner names that exact score with
     --accept-film-score (recorded as quality/film_accepted). Returns target -> {score,
     film_sha256, accepted}."""
@@ -2092,9 +2114,6 @@ def _film_score_gate(rec, args, cmd) -> dict:
     for a in rec.data["artifacts"]:
         if a["kind"] == "film":
             latest[a["meta"]["target"]] = a
-    # A cinematic (`film --shots`) cut writes no film timing.json, so film-score cannot score it; qc's own film gates
-    # (R1-R10, faces, identity) gate it instead (merge of 29 Nov 2026).
-    latest = {t: a for t, a in latest.items() if a["meta"].get("mode") != "shots"}
     out, accept, used = {}, [], set()
     for t, art in sorted(latest.items()):
         st = _film_score_state(rec, art, actual=True)
@@ -6466,6 +6485,27 @@ def _film_identity(rec, t, sids, face_media):
                    f"sha256>\"}}}}, key " + ", ".join(k for k, _ in fails), code=5)
 
 
+def _write_score_inputs(film_dir, scenes, scene_fr, timing) -> dict:
+    """film-score's inputs of a whole `film --shots` cut: film/film-NN/timing.json (the clause timing on the film's
+    timeline, offset film.TITLE_S) and narration.wav (the scenes' voices joined on the same frame-aligned starts as
+    the scene mixes; none when a scene's voice file is absent, which leaves the narration checks unmeasured).
+    Returns the sha256s for the cut's meta."""
+    path = _write_json(film_dir / "timing.json", {"units": [
+        {"unit_key": c["unit_key"], "start": round(film.TITLE_S + c["start"], 3),
+         "end": round(film.TITLE_S + c["end"], 3)} for c in timing]})
+    out = {"timing_sha256": sha256_file(path)}
+    narration = film_dir / "narration.wav"
+    voices = [film_dir / "voice" / f"{sid}.wav" for sid, _, _ in scenes]
+    if all(v.is_file() for v in voices):
+        film.join_scene_mixes(voices, scene_fr, narration)
+        out["narration_sha256"] = sha256_file(narration)
+    else:
+        narration.unlink(missing_ok=True)
+        print("NARRATION.WAV NOT WRITTEN: a scene has no voice file; film-score cannot measure sync and speech "
+              "intelligibility until every scene's voice is imported and the film is assembled again.")
+    return out
+
+
 def _film_shots(args, rec, plan, t, scs):
     """cinematic film: every scene's approved shot plan, rendered shot by shot (glide, Wan, static; cached),
     joined at 24 fps with the scene mixes, a captions track, the title and credit cards, the logo and the END."""
@@ -6511,6 +6551,7 @@ def _film_shots(args, rec, plan, t, scs):
     caption_top = []   # film-timeline spans of shots whose burned captions sit at the top (shot plan "caption")
     starts = [sum(scene_fr[:k]) / film.SHOT_FPS for k in range(len(scenes))]   # frame-aligned scene starts
     face_media, scene_picks = [], {}   # I3: the exact media of every shot, recorded for qc's face gate
+    shot_spans = []   # every shot's span on the film timeline (after the title card), recorded for film-score
     for (sid, sp, scene_mix), at in zip(scenes, starts):
         for i, c in enumerate(_scene_clauses(film_dir, sid), 1):
             key = f"{sid}-{i:03d}"
@@ -6520,6 +6561,10 @@ def _film_shots(args, rec, plan, t, scs):
             shots.append({**shot, "scene_id": sid})
             if shot.get("caption") == "top":
                 caption_top.append((round(film.TITLE_S + at + shot["start"], 3), round(film.TITLE_S + at + shot["end"], 3)))
+            shot_spans.append({"scene_id": sid, "n": shot["n"], "motion": shot["motion"],
+                               "start": round(film.TITLE_S + at + shot["start"], 3),
+                               "end": round(film.TITLE_S + at + shot["end"], 3),
+                               **({"key": f"{sid}-{shot['n']}"} if shot["motion"] != "wan" else {})})
             assets.append(_shot_assets(rec, t, sid, shot, clip_items, picks, stills_dir, depth_maps, review))
             face_media += _shot_face_media(rec, t, sid, shot, assets[-1], scene_picks)
         mixes.append(scene_mix)
@@ -6536,6 +6581,9 @@ def _film_shots(args, rec, plan, t, scs):
             raise Stop(f"scene {shot['scene_id']} shot {shot['n']}: {e}", "Fix the shot plan's camera or the inputs")
     mixed = film_dir / "audio" / (f"{stem}.film-mix.wav" if only else "film.mix.wav")
     film.join_scene_mixes(mixes, scene_fr, mixed)   # each mix held to its frame-aligned scene length
+    scored = {}   # what film-score reads of a whole film: its clause timing and its narration on the film's timeline
+    if not only:
+        scored = _write_score_inputs(film_dir, scenes, scene_fr, timing)
     try:
         vtt = film_dir / f"{stem}.vtt"
         vtt.write_text(film.captions(timing, units, lang, offset=film.TITLE_S), encoding="utf-8")
@@ -6560,7 +6608,7 @@ def _film_shots(args, rec, plan, t, scs):
                    f"is {FILM_LUFS:g} +-{LUFS_TOL:g} LUFS and at most {film.SHOT_TP_MAX} dBTP",
                    "Re-balance the scene mixes (cue) and rerun film", code=5)
     meta = {"target": t, "mode": "shots", "lufs": m["lufs"], "true_peak": m["true_peak"], "stills": stills_info,
-            "motion_review": review, "face_media": face_media,
+            "motion_review": review, "face_media": face_media, "shot_spans": shot_spans, **scored,
             "scenes": [s for s, _, _ in scenes], "shots": len(shots), "cards_sha256": sha256_file(film_dir / "cards" / "cards.json"),
             "captions_sha256": sha256_file(vtt), **({"caption_top": caption_top} if caption_top else {}), **info}
     if only:   # a scene's own cut: its own artifact kinds, so the whole film's record (and bundle-film) never sees it

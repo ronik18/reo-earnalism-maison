@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -384,6 +385,9 @@ class FaceGateQcTests(unittest.TestCase):
         self.src = self.d / "selfish-giant.json"
         self.src.write_text(json.dumps(SOURCE), encoding="utf-8")
         (self.d / "rates.json").write_text(json.dumps(RATES), encoding="utf-8")
+        score_gate = mock.patch.object(cli, "_film_score_gate", return_value={})   # film-score has its own tests
+        score_gate.start()
+        self.addCleanup(score_gate.stop)
 
     def init_and_plan(self):
         self.assertEqual(_run("init", self.src, "--root", self.root)[0], 0)

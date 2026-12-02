@@ -674,10 +674,10 @@ What the CLI does, in order:
 candidate-bound review: opening, every join, the climax and the full ending. No AI notice is
 shown on screen (R9): the disclosure is in each media file's metadata and on Maison.
 
-## 14. Film score (gate ≥ 80, pre-cinematic films)
+## 14. Film score (gate ≥ 80, every film)
 
 `eav.film_quality.score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav, narration_wav,
-srt, delivery="youtube")` scores an assembled film 0–100 before the owner sees it; the gate is
+srt, delivery="youtube", size, mode="stills"|"shots", shots=None)` scores an assembled film 0–100 before the owner sees it; the gate is
 `FILM_QUALITY_MIN = 80`. It reads what `film` wrote (`film-NN.mp4`, `timing.json`, `film-NN.srt`,
 `mix.wav` with its `mix.score-ducked.wav` stem, `narration.wav`), the film's scenes and the exact
 stills it used (`stills_map(root, <film artifact>.stills_by_key)`). Six categories, each split
@@ -698,8 +698,15 @@ signal-level: it cannot see a still that contradicts the text or hear a wrong wo
 review stays the approval.
 
 **CLI.** `film` (without `--shots`) scores the film it just assembled and prints the score (advisory:
-the film stands). A `film --shots` cut writes no film `timing.json`, so it is not scored: qc's film gates (section 10)
-gate it, and the gate below leaves it out. `film-score <film_id> --root <dir>` (`1`, `01` or `film-01`) scores the latest assembled
+the film stands). A `film --shots` cut does not score itself: it writes `film/film-NN/timing.json` (the clause timing
+on the film's timeline, offset by the 4 s title card) and `narration.wav` (the scenes' `voice/<scene>.wav` joined on the same
+frame-aligned starts as the scene mixes; not written, and the sync and intelligibility checks then unmeasured, while a
+scene's voice file is absent), records every shot's span in the cut, and `film-score` scores it with `mode="shots"`: 24 fps
+delivery; pacing by shotplan's own limits (a glide or static shot at most 6 s, a Wan shot at most 12 s, at least one shot
+per 6 s of a scene); the duration rule is the picture end + the credits card + the END card; the closing fade, title, credits and
+END cards are not picture defects; a freeze wholly inside a `static` shot is exempt (D6), a frozen glide counts; subtitle cues
+must be on screen for each spoken clause (the captions hold and merge cues). qc's film gates (section 10) still apply on top.
+`film-score <film_id> --root <dir>` (`1`, `01` or `film-01`) scores the latest assembled
 cut again: it writes `quality/film-NN.json` (the result plus `film_sha256`), records the event
 `quality/film_scored` (score, categories, mp4 sha256, findings per fix) and prints the score, the
 categories and the findings grouped by fix; `Next:` names the fixes or the next step. Fix the
@@ -707,7 +714,7 @@ findings (a stills job for each `regenerate_still:<key>`, remix, retime, rerende
 again and it scores the new cut.
 
 **Gate.** `qc` (which hands the package to the owner's review) and `social` (the YouTube film
-description, the hand-off to posting) refuse while the latest pre-cinematic film of any target has no film score
+description, the hand-off to posting) refuse while the latest film (also a `--shots` cut) of any target has no film score
 (exit 2), a score of another cut (the mp4's sha256 differs: exit 2) or a score below 80 (exit 5).
 After the owner has reviewed the findings, `--accept-film-score <score>` (the exact current score,
 repeatable per film) lets that command through and is recorded as `quality/film_accepted`; a value

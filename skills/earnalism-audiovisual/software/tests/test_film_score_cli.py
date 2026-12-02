@@ -1,12 +1,16 @@
 """film-score: the film quality score of the assembled film, recorded, and the gate on qc and social."""
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-from eav import film_quality
+import numpy as np
+
+from eav import cli, film, film_quality
 from eav.record import Record, sha256_file
+from tests import _media as m
 from tests.test_cli import RoundTwo, SOURCE, RATES, run
 from tests.test_social import EDITION
 
@@ -148,6 +152,133 @@ class FilmScoreCommandTests(unittest.TestCase):
         code, out = run("qc", "--root", self.root, "--accept-film-score", "50")
         self.assertEqual(code, 2, out)
         self.assertIn("no film below the gate", out)
+
+
+class ShotsCutScoreTests(unittest.TestCase):
+    """Episodic films Task 6: a `film --shots` cut is scored like any film, and qc and social gate it."""
+    fake_job, wav, noise, film_ready = RoundTwo.fake_job, RoundTwo.wav, RoundTwo.noise, RoundTwo.film_ready
+    shots_end_to_end = RoundTwo.shots_end_to_end
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.d = Path(cls.tmp.name)
+        cls.root = cls.d / "titles" / "selfish-giant"
+        cls.src = cls.d / "selfish-giant.json"
+        cls.src.write_text(json.dumps(SOURCE), encoding="utf-8")
+        cls.rates = cls.d / "rates.json"
+        cls.rates.write_text(json.dumps(RATES), encoding="utf-8")
+        self = cls()
+        self.shots_end_to_end()
+        cls.record = (cls.root / "record.json").read_text(encoding="utf-8")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def init_and_plan(self):
+        self.assertEqual(run("init", self.src, "--root", self.root)[0], 0)
+        self.assertEqual(run("plan", "--root", self.root)[0], 0)
+
+    def setUp(self):
+        (self.root / "record.json").write_text(self.record, encoding="utf-8")
+        self.fdir = self.root / "film" / "film-01"
+        self.mp4 = self.fdir / "film-01.mp4"
+
+    def events(self, result):
+        return [e for e in Record.load(self.root).data["events"] if e["stage"] == "quality" and e["result"] == result]
+
+    def art(self):
+        return [a for a in Record.load(self.root).data["artifacts"] if a["kind"] == "film"][-1]
+
+    def low(self, score=61.5):
+        fake = {"schema": film_quality.SCHEMA, "score": score, "gate": 80.0, "passed": False,
+                "categories": {c: 0.0 for c in film_quality.WEIGHTS}, "checks": {}, "duration_s": 1.0,
+                "delivery": "youtube", "unmeasured": [], "elapsed_s": 0.1,
+                "findings": [{"category": "pacing", "at_s": 5.0, "detail": "shot 1 holds 7 s", "fix": "retime"}]}
+        with mock.patch.object(film_quality, "score_film", return_value=fake):
+            return run("film-score", "film-01", "--root", self.root)
+
+    def test_the_cut_records_what_film_score_reads(self):
+        meta = self.art()["meta"]
+        timing = json.loads((self.fdir / "timing.json").read_text(encoding="utf-8"))["units"]
+        self.assertTrue(timing)
+        self.assertTrue(all(u["start"] >= film.TITLE_S for u in timing), timing)   # the film timeline, after the title card
+        self.assertEqual(meta["timing_sha256"], sha256_file(self.fdir / "timing.json"))
+        spans = meta["shot_spans"]
+        self.assertEqual(spans[0]["start"], film.TITLE_S)
+        self.assertEqual({s["motion"] for s in spans}, {"static"})
+        self.assertTrue(all(s["key"] == f"{s['scene_id']}-{s['n']}" for s in spans))
+        self.assertFalse((self.fdir / "narration.wav").exists())     # the fixture imports no scene voice: reported, not written
+
+    def test_gate_now_scores_shots_cuts(self):
+        self.assertEqual(self.events("film_scored"), [])
+        code, out = run("qc", "--root", self.root)
+        self.assertEqual(code, 2, out)                               # an unscored --shots cut no longer passes the gate
+        self.assertIn("film-01 has no film quality score", out)
+        self.assertIn("Next: python3 -m eav.cli film-score film-01", out)
+        code, out = run("film-score", "film-01", "--root", self.root)
+        self.assertEqual(code, 0, out)
+        ev = self.events("film_scored")
+        self.assertEqual(len(ev), 1)
+        d = ev[0]["detail"]     # the shape episodes --approve reads
+        self.assertEqual((d["target"], d["film_sha256"], d["path"]), ("film-01", sha256_file(self.mp4), "quality/film-01.json"))
+        self.assertEqual(d["passed"], film_quality.passed(d["score"]))
+        st = cli._film_score_state(Record.load(self.root), self.art(), actual=True)
+        self.assertTrue(st["fresh"])
+        res = json.loads((self.root / "quality" / "film-01.json").read_text(encoding="utf-8"))
+        self.assertEqual(res["film_sha256"], sha256_file(self.mp4))
+        self.assertNotIn("fps", res["checks"]["delivery"]["format"]["value"]["wrong"])   # scored at 24 fps
+        code, out = self.low()
+        self.assertEqual(code, 0, out)
+        code, out = run("qc", "--root", self.root)
+        self.assertEqual(code, 5, out)
+        self.assertIn("film-01 film quality 61.5/100 is below 80", out)
+        code, out = run("qc", "--root", self.root, "--accept-film-score", "62")
+        self.assertEqual(code, 5, out)
+        self.assertIn("is not its current score", out)
+        code, out = run("qc", "--root", self.root, "--accept-film-score", "61.5")
+        self.assertIn("film-01 film quality 61.5/100 below 80 accepted by the owner", out)
+        acc = self.events("film_accepted")
+        self.assertEqual([(a["detail"]["score"], a["detail"]["film_sha256"]) for a in acc], [(61.5, sha256_file(self.mp4))])
+
+    def test_a_cut_assembled_before_scoring_covered_it_asks_for_a_new_assembly(self):
+        def strip(d):
+            for a in d["artifacts"]:
+                if a["kind"] == "film":
+                    a["meta"].pop("shot_spans", None)
+        path = self.root / "record.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        strip(data)
+        path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        code, out = run("film-score", "film-01", "--root", self.root)
+        self.assertEqual(code, 2, out)
+        self.assertIn("records no shot spans", out)
+        self.assertIn("--shots", out.split("Next:", 1)[1])
+        self.assertEqual(self.events("film_scored"), [])
+
+    def test_narration_wav_joins_the_scene_voices_on_the_cut_frame_starts(self):
+        d = Path(tempfile.mkdtemp(dir=self.d))
+        (d / "voice").mkdir()
+        m.speech_gap_wav(d / "voice" / "s1.wav", 4.0, 0.0, 3.5)
+        m.speech_gap_wav(d / "voice" / "s2.wav", 3.0, 0.3, 2.8)
+        scenes = [("s1", {}, None), ("s2", {}, None)]
+        frames = film.scene_frames([4.0, 3.0])
+        timing = [{"unit_key": "s1-001", "start": 0.0, "end": 3.5}, {"unit_key": "s2-001", "start": 4.3, "end": 6.8}]
+        out = cli._write_score_inputs(d, scenes, frames, timing)
+        written = json.loads((d / "timing.json").read_text(encoding="utf-8"))["units"]
+        self.assertEqual([(u["unit_key"], u["start"], u["end"]) for u in written],
+                         [("s1-001", film.TITLE_S, film.TITLE_S + 3.5), ("s2-001", film.TITLE_S + 4.3, film.TITLE_S + 6.8)])
+        self.assertEqual(out["narration_sha256"], sha256_file(d / "narration.wav"))
+        x = np.abs(m.samples(d / "narration.wav"))
+        self.assertAlmostEqual(len(x) / 48000, 7.0, delta=0.05)
+        sec = lambda a, b: float(x[int(a * 48000):int(b * 48000)].max())
+        self.assertGreater(sec(0.1, 3.4), 0.1)       # scene 1 speaks
+        self.assertLess(sec(3.6, 4.2), 0.01)         # the pause across the scene boundary
+        self.assertGreater(sec(4.4, 6.7), 0.1)       # scene 2 speaks from its own 0.3 s: start 4.0 + 0.3
+        (d / "voice" / "s2.wav").unlink()
+        cli._write_score_inputs(d, scenes, frames, timing)
+        self.assertFalse((d / "narration.wav").exists())      # a stale narration is never scored against a new cut
 
 
 if __name__ == "__main__":
