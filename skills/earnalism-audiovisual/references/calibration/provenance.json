@@ -1,0 +1,15 @@
+{
+ "schema": "eav.provenance/1",
+ "mix.TRUE_PEAK_LIMIT": "loudnorm ceiling: AAC encoding adds ~0.6 dB on peaks, so -1.5 measured -0.9 in the bicharak film; -2.0 keeps the encoded film under the -1.0 dBTP gate",
+ "mix._gain_for": "The sample index and frame centres are float64: float32 holds integers exactly only up to 2**24 (~350 s at 48 kHz), past which np.arange(start, ..., dtype=float32) stops advancing and a whole 30 s chunk took the gain of its first sample (the un-ducked spans of bicharak film-01).",
+ "film_quality.DARK_LUMA": "orchestrator ruling: f01s019-2 of bicharak was a false positive (a still darker than 0.18 mean luminance is a night shot: smooth, not soft).",
+ "film_quality.SPAN_MAX_S": "orchestrator ruling: the owner approved bicharak with stills of 13.6-19.3 s, median 16.2 s.",
+ "film._body_ceiling_for_true_peak": "বিচারক film-01: -1.5 dBTP mix, -0.9 encoded; peaky narration used to force a broadband gain cut that dropped the film below the loudness target.",
+ "colab_jobs.HOUSE_STYLE": "Owner 2026-11-24: one look for every book's stills, the 2D animated feature-film illustration of the বিচারক stills he chose.",
+ "colab_jobs.T5_ESTIMATE_LIMIT": "Calibrated on the six recorded truncated stills jobs (bicharak r8-house, r9, r10, pilot2, pilot4, pilot5), whose truncated prompts all estimate 188 or more with estimate_t5_tokens, against the clean pilot6 prompt at 178. Some clean prompts (up to ~207 on the older estimate) must now be shortened; that is the intended cost.",
+ "colab_jobs.EDIT_EXAMPLES": "Edit (owner 2026-11-25, free test on Colab Pro) repairs held shots the open text-to-image models drew wrong: a child widow given a bindi or looking too young, a judge with a beard, the Giant at the wrong scale, snow inside rooms.",
+ "budget.ARCHIVED_SEP": "Owner decision of 29 Nov 2026 on the bicharak film-01 Colab line: an archived, superseded record is kept on the ledger under its original id plus this suffix; its spend is counted; it is never a job again.",
+ "cli._gated": "A v1 manifest held by the quality gate, such as bicharak's 0bca7520 (an ElevenLabs job whose takes cast.gated holds).",
+ "cli.stills_candidates": "STILLS_CANDIDATES_PER_SHOT is 3: বিচারক and every earlier title unchanged (Task 8b, owner 30 Nov 2026: \"1 candidate per shot\" for a title whose films take the owner-approved narration).",
+ "periodcheck": "The বিচারক scene 14 stills showed green shutters, gas lamps on posts, pitched tile roofs, overhead wires and house numbers; the lexicon's terms came from them."
+}

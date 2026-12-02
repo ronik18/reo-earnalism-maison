@@ -1,7 +1,8 @@
 """Look-book period check: period-wrong details in a title's world bible and stills prompts, found before
-any still is made (the বিচারক scene 14 stills showed green shutters, gas lamps on posts, pitched tile roofs,
-overhead wires and house numbers). The lexicon (references/period-lexicons.json) is keyed by period id; the
-world bible's "period" field selects it, and the first entry is the default."""
+any still is made. The lexicon (references/period-lexicons.json) is keyed by period id; the world bible's
+"period" field selects it, and the first entry is the default. The lexicon's "bible_fields" lists the bible
+fields that are read; it is not a period."""
+# calibration: references/calibration/provenance.json "periodcheck"
 import hashlib
 import json
 import re
@@ -9,9 +10,30 @@ from pathlib import Path
 
 LEXICON_PATH = Path(__file__).resolve().parents[2] / "references" / "period-lexicons.json"
 OVERRIDE_PREFIX = "period:"          # picks/gate-overrides.json {"period:<term>": "<reason>"}
-BIBLE_FIELDS = ("period_and_place", "clean_frame", "palette_and_light", "light_by_time", "judge_attire")
+FIELDS_KEY = "bible_fields"          # the lexicon's own key: the bible fields to read, not a period
+EXTRA_FIELDS_KEY = "period_check_fields"   # a world bible may name more fields to scan, never fewer
 NEGATORS = {"no", "not", "without", "never", "none", "nor"}
 _CLAUSE_END = re.compile(r"[.;:,!?\n]")
+
+
+def periods(lexicon: dict) -> list:
+    """The period ids of the lexicon, in file order (its "bible_fields" entry is not one)."""
+    return [k for k in lexicon if k != FIELDS_KEY]
+
+
+def bible_fields(lexicon: dict, bible: dict = None) -> tuple:
+    """The bible fields the check reads: the lexicon's "bible_fields", plus any the world bible names in
+    "period_check_fields". A bible adds fields and never removes one."""
+    fields = lexicon.get(FIELDS_KEY) if isinstance(lexicon, dict) else None
+    if not isinstance(fields, list) or not fields or not all(isinstance(f, str) and f for f in fields):
+        raise ValueError(f"references/period-lexicons.json \"{FIELDS_KEY}\" must be a non-empty list of bible "
+                         f"field names; got {fields!r}")
+    extra = (bible or {}).get(EXTRA_FIELDS_KEY)
+    out = list(fields)
+    for f in (extra if isinstance(extra, list) else ()):
+        if isinstance(f, str) and f and f not in out:
+            out.append(f)
+    return tuple(out)
 
 
 def load_lexicon(path=None) -> dict:
@@ -25,17 +47,19 @@ def lexicon_sha256(lexicon: dict, period: str) -> str:
 
 
 def period_of(bible: dict, lexicon: dict) -> str:
-    period = (bible or {}).get("period") or next(iter(lexicon))
-    if period not in lexicon:
+    known = periods(lexicon)
+    period = (bible or {}).get("period") or known[0]
+    if period not in known:
         raise ValueError(f"world bible period {period!r} is not in the period lexicon "
-                         f"({', '.join(lexicon)}); add it to references/period-lexicons.json")
+                         f"({', '.join(known)}); add it to references/period-lexicons.json")
     return period
 
 
-def bible_texts(bible: dict) -> dict:
-    """{where: text} of the bible fields the check reads: BIBLE_FIELDS (place, clean frame, light, attire) and the
-    character lines."""
-    out = {f: bible[f] for f in BIBLE_FIELDS if isinstance(bible.get(f), str)}
+def bible_texts(bible: dict, lexicon: dict = None) -> dict:
+    """{where: text} of the bible fields the check reads (bible_fields: the lexicon's list plus the bible's own
+    period_check_fields) and the character lines."""
+    lexicon = load_lexicon() if lexicon is None else lexicon
+    out = {f: bible[f] for f in bible_fields(lexicon, bible) if isinstance(bible.get(f), str)}
     chars = bible.get("characters")
     for name, c in (chars.items() if isinstance(chars, dict) else ()):
         for field in ("description", "appearance"):
@@ -55,7 +79,7 @@ def check(texts: dict, lexicon: dict, period: str = None) -> list:
     """Findings [{"where", "term", "reason", "suggest"}] for every period-wrong term in texts {where: text}.
     Word-boundary match (a plural matches its singular); a negated term ("no wires") is not flagged here, the
     stills builder refuses the negative word itself. The longest term wins where terms overlap."""
-    entry = lexicon[period or next(iter(lexicon))]
+    entry = lexicon[period or periods(lexicon)[0]]
     findings = []
     for where, text in texts.items():
         spans = []

@@ -405,11 +405,12 @@ def _audio_graph(mixed_idx, end_idx, total, end_s, ceiling_db=None, gain_db=0.0,
 
 
 def _body_ceiling_for_true_peak(mixed_audio, end_video, total, end_s, tries=4, shape=None, tp_max=TP_MAX) -> dict:
-    """AAC encoding raises inter-sample peaks (বিচারক film-01: -1.5 dBTP mix, -0.9 encoded), and
+    """AAC encoding raises inter-sample peaks (a -1.5 dBTP mix measured -0.9 once encoded), and
     peaky narration used to force a broadband gain cut that dropped the film below the loudness
     target. Encode the audio alone, measure it, and lower the body's limiter ceiling (not its
     gain) until the encoded track meets tp_max; the END's own sound is never changed. Only if the
     limiter cannot get there is a gain cut applied. Returns {"ceiling_db", "gain_db", "fallback"}."""
+    # calibration: references/calibration/provenance.json "film._body_ceiling_for_true_peak"
     from .mix import measure
     ceiling, gain = tp_max - LIMITER_START_MARGIN, 0.0
     with tempfile.TemporaryDirectory() as td:

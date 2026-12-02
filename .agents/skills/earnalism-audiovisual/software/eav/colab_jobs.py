@@ -49,7 +49,8 @@ MAX_REGIONS = 6
 STRENGTH_RANGE = (0.5, 1.0)
 # Edit (owner 2026-11-25, free test on Colab Pro): an instruction-following image editor repairs
 # held shots the open text-to-image models drew wrong (a child widow given a bindi or looking too
-# young, a judge with a beard, the Giant at the wrong scale, snow inside rooms). Qwen-Image-Edit-2511
+# young, a beard on a character who has none, a figure at the wrong scale, snow inside rooms;
+# calibration: references/calibration/provenance.json "colab_jobs.EDIT_EXAMPLES"). Qwen-Image-Edit-2511
 # (Hub card `license: apache-2.0`, ~20.4B params, diffusers QwenImageEditPlusPipeline) takes the
 # still to edit first, then up to two reference images, and has a real negative prompt with
 # true_cfg_scale. Its revision is resolved and recorded at run time; the notebook re-reads the card
@@ -130,8 +131,9 @@ FILM_NEGATIVE = ("photorealistic, 3D render, CGI, text, logo, watermark, extra f
                  "pan, flicker")
 
 # Owner 2026-11-24: one look for every book's stills, the 2D animated feature-film illustration
-# of the বিচারক stills he chose. Appended to every stills prompt by the job builder (prompts carry
-# content, period, palette and light only); a prompt asking for another look is refused.
+# the owner chose. Appended to every stills prompt by the job builder (prompts carry content, period,
+# palette and light only); a prompt asking for another look is refused.
+# calibration: references/calibration/provenance.json "colab_jobs.HOUSE_STYLE"
 HOUSE_STYLE = ("Earnalism house style: 2D animated feature-film illustration, clean confident line art, "
                "soft cel shading with gentle painterly gradients, expressive faces with eyes proportioned "
                "to age, consistent character designs, cinematic composition, clean image edges and plain "
@@ -1004,10 +1006,8 @@ def narration_units(spec: dict) -> list:
 
 
 T5_MAX = 256  # FLUX.1-schnell's T5 limit: tokens past it are cut (the stills template says the same)
-# Refuse above this estimate, well under T5_MAX: calibrated on the six recorded truncated stills jobs
-# (bicharak r8-house, r9, r10, pilot2, pilot4, pilot5), whose truncated prompts all estimate 188 or more
-# with estimate_t5_tokens, against the clean pilot6 prompt at 178. Some clean prompts (up to ~207 on the
-# older estimate) must now be shortened; that is the intended cost.
+# Refuse above this estimate, well under T5_MAX: calibrated on recorded truncated and clean stills jobs.
+# calibration: references/calibration/provenance.json "colab_jobs.T5_ESTIMATE_LIMIT"
 T5_ESTIMATE_LIMIT = 180
 
 
@@ -1551,7 +1551,7 @@ def _period_check(record, spec: dict) -> dict:
     bible_path = record.root / "specs" / "world-bible.json"
     bible = json.loads(bible_path.read_text(encoding="utf-8")) if bible_path.is_file() else {}
     period = periodcheck.period_of(bible, lexicon)
-    texts = periodcheck.bible_texts(bible)
+    texts = periodcheck.bible_texts(bible, lexicon)
     texts.update({f"prompt:{s['key']}": s["prompt"] for s in spec["items"]})
     findings = periodcheck.check(texts, lexicon, period)
     open_ = periodcheck.refuse_unless_overridden(findings, record.root)

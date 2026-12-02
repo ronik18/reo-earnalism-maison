@@ -299,7 +299,7 @@ The 60 CU title cap is lifetime (title-caps.json pinned at init, or beside/above
 the 100 CU cap is per calendar month; both are Colab-only.
 Modal (the one route: modal-request, the modal-jobs workflow, modal-run): modal_month_cap_usd of rates.json
 (US$42.50) per UTC month shared by every title, and modal_title_cap_usd (US$6) per title over its whole life (a
-title's modal_title_cap_usd_overrides entry replaces it: US$7 for atithi, samapti and megh-o-roudra), in
+title's entry replaces it, for the titles named in rates.json modal_title_cap_usd_overrides), in
 dollars only; both are read from --rates or the rates.json beside the ledger and never defaulted. Modal runs
 narration, stills, music, film_clips, retouch and edit (the last three on the GPU their build manifest prefers).
 """
@@ -1382,9 +1382,10 @@ def _engine(job) -> str:
 
 def _gated(rec, job) -> bool:
     """The job's takes are held by the quality gate (ElevenLabs plan Task 3): Parler's expressive layer, or an
-    ElevenLabs job (cast.gated: a v2 manifest, or a v1 one such as bicharak's 0bca7520). The one gate helper:
+    ElevenLabs job (cast.gated: a v2 manifest, or a v1 one). The one gate helper:
     _quality_state, the import's score and status all ask it. `_expressive` stays for what only Parler's expressive
     layer does (_measured_track's tidy and levelling, the score's expressive argument)."""
+    # calibration: references/calibration/provenance.json "cli._gated"
     _, summary = _job_units(rec, job)
     return jobunits.gated(summary)
 
@@ -9069,7 +9070,7 @@ def cmd_lookbook_check(args):
     data = _json(bible)
     lexicon = periodcheck.load_lexicon()
     period = periodcheck.period_of(data, lexicon)
-    findings = periodcheck.check(periodcheck.bible_texts(data), lexicon, period)
+    findings = periodcheck.check(periodcheck.bible_texts(data, lexicon), lexicon, period)
     if findings:
         print(f"Look-book check ({period}): {len(findings)} period-wrong term(s) in {bible}:")
         print(periodcheck.describe(findings))
@@ -10011,8 +10012,9 @@ STILLS_CANDIDATES_KEY = "stills_candidates"
 def stills_candidates(root, cfg=None) -> int:
     """Candidates per shot of a scene stills job (Task 8b, owner 30 Nov 2026: "1 candidate per shot"): the title's
     orchestrate.json stills_candidates (a whole number 1 to 3), else 1 for a title whose films take the owner-approved
-    narration (_approved_title), else STILLS_CANDIDATES_PER_SHOT (3: বিচারক and every earlier title unchanged).
+    narration (_approved_title), else STILLS_CANDIDATES_PER_SHOT (3, every earlier title unchanged).
     ValueError naming the key for any other value."""
+    # calibration: references/calibration/provenance.json "cli.stills_candidates"
     cfg = _title_config(root) if cfg is None else cfg
     if STILLS_CANDIDATES_KEY in cfg:
         n = cfg[STILLS_CANDIDATES_KEY]
@@ -11236,7 +11238,7 @@ def _parser():
     s = sub.add_parser("cost-report", help="settled CU per job kind and per scene from the ledger, and an estimate "
                        "for N scenes (standalone: reads the ledger only)")
     s.add_argument("--ledger", required=True)
-    s.add_argument("--title", required=True, help="the title slug in the ledger, e.g. bicharak")
+    s.add_argument("--title", required=True, help="the title slug in the ledger, e.g. <slug>")
     s.add_argument("--scenes", type=int, help="scenes of the new title: prints N x the median settled cost per scene")
     s = add("lookbook-check", help="period check of the world bible before any stills (exit 1 on a finding)")
     s.add_argument("--bible", help="world bible (default <root>/specs/world-bible.json)")

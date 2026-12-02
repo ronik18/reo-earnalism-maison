@@ -51,16 +51,19 @@ METHOD = ("classical OpenCV (sclera/pupil geometry on flat 2-D art), no model, n
           "(references/model-licences.md)")
 IDENTITY = ("not measured: the DINOv2 anchor similarity needs torch, which this container lacks; identity, age, "
             "moles and marks are judged on the face close-up sheet")
-CALIBRATION = ("28 Nov 2026, scene 14 v7: take f01s014-9p (the veiled mother, two pupils in her left eye) fails in "
-               "53 of 61 sampled frames (0-106, the owner's 0:51 is about frame 55); its start still "
-               "pilot/v6/art/f01s014-9.png has the same double pupil (FLUX drew it, Wan kept it) and fails too; takes "
-               "12a, 13s, 13t, 14x and the scene's other picked stills raise nothing; the pale cyan LED of the original "
-               "take 12a and of anchor-hem.png is a glow. False-positive sweep over 406 other stills and pilot takes of "
-               "both titles (r9 candidates, pilot clips): see references/film-recipe.md. 28 Nov 2026 (hardening): the "
-               "labelled scene 14 set references/calibration/scene14-labels.json (9p, 9q, start still 9 and Selfish "
-               "Giant f01s002-2--c1 fail; the one-pupil still, 14y frames 66-70 and 9r frames 78-120 pass) is caught "
-               "with no false alarm by these thresholds (eav calibrate, references/calibration/face-thresholds.json). "
-               "Uncalibrated beyond that evidence.")
+THRESHOLDS_RECORD = Path(__file__).resolve().parents[2] / "references" / "calibration" / "face-thresholds.json"
+
+
+def calibration_note() -> str:
+    """The calibration evidence note recorded with every verdict: "provenance" of face-thresholds.json."""
+    try:
+        note = json.loads(THRESHOLDS_RECORD.read_text(encoding="utf-8")).get("provenance")
+    except (OSError, ValueError, AttributeError):
+        note = None
+    if not isinstance(note, str) or not note.strip():
+        raise Unavailable(f"{THRESHOLDS_RECORD}: no \"provenance\" note; the face gate does not record a verdict "
+                          "without the evidence it was calibrated on")
+    return note
 
 THRESHOLDS = {
     "step": 2,                    # clip: every 2nd frame
@@ -692,7 +695,7 @@ def check(path, thresholds: dict = None, key: str = None, expect_face: bool = Fa
     return {"key": key or path.stem, "file": path.name, "kind": kind, "sha256": sha256_file(path),
             "fps": round(fps, 3) if fps else None, "sampled": len(frames), "frames": frames, **res,
             "identity": IDENTITY, "method": METHOD, "version": VERSION, "code_sha256": CODE_SHA256,
-            "thresholds": dict(t), **calibrate.status("face", dict(t)), "calibration": CALIBRATION}
+            "thresholds": dict(t), **calibrate.status("face", dict(t)), "calibration": calibration_note()}
 
 
 # ------------------------------------------------------------------------------------------------ sheet

@@ -25,5 +25,6 @@
       {"term": "tiled roof", "reason": "North Calcutta houses had flat roofs with parapets, not tile", "suggest": "flat roofs with parapets"},
       {"term": "chimney", "reason": "no chimneys on these houses; cooking smoke came from courtyard hearths", "suggest": "flat roofs with parapets"}
     ]
-  }
+  },
+  "bible_fields": ["period_and_place", "clean_frame", "palette_and_light", "light_by_time", "judge_attire"]
 }

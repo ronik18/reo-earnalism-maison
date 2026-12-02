@@ -195,11 +195,36 @@ def test_pending_list_is_well_formed():
     assert CONFIG["pending"] == sorted(CONFIG["pending"], key=lambda e: (e["file"], e["literal"]))
 
 
-@pytest.mark.xfail(strict=True, reason="Tasks 11-12 empty the pending list; Task 12 removes this marker")
 def test_pending_is_only_root_requests():
-    assert CONFIG["pending"], "pending is empty: remove the xfail marker and keep the assertion below"
     assert all(e["task"] in ("R1", "R2") for e in CONFIG["pending"]), \
         sorted({(e["file"], e["task"]) for e in CONFIG["pending"] if e["task"] not in ("R1", "R2")})
+
+
+PROVENANCE = REFERENCES / "calibration" / "provenance.json"
+POINTER = re.compile(r'#\s*calibration:\s*references/calibration/provenance\.json\s+"([^"]+)"')
+
+
+def test_every_pointer_resolves():
+    """Each `# calibration: references/calibration/provenance.json "<key>"` names a key of the file, and every
+    key is pointed to from exactly one place."""
+    doc = json.loads(PROVENANCE.read_text("utf-8"))
+    assert doc["schema"] == "eav.provenance/1"
+    keys = {k: v for k, v in doc.items() if k != "schema"}
+    assert keys and all(isinstance(v, str) and v.strip() for v in keys.values())
+    seen = {}
+    for p in scan_files(EAV):
+        for m in POINTER.finditer(p.read_text("utf-8")):
+            seen.setdefault(m.group(1), []).append(p.name)
+    assert set(seen) <= set(keys), f"pointers to keys the file does not hold: {sorted(set(seen) - set(keys))}"
+    assert set(keys) <= set(seen), f"keys nothing points to: {sorted(set(keys) - set(seen))}"
+    assert {k: v for k, v in seen.items() if len(v) != 1} == {}, "a key is pointed to from more than one place"
+    assert {k: v[0].split(".")[0] for k, v in seen.items()} == {
+        k: (k if "." not in k else k.split(".")[0]) for k in keys}, "a pointer sits outside its own module"
+
+
+def test_pointer_regex_finds_and_rejects():
+    assert POINTER.findall('x = 1  # calibration: references/calibration/provenance.json "mix.A"') == ["mix.A"]
+    assert POINTER.findall('# see references/calibration/provenance.json "mix.A"') == []
 
 
 # ---------------------------------------------------------------- mutation checks

@@ -322,8 +322,8 @@ def _job_id(slug, kind, sid) -> str:
 
 
 def _film_job_id(slug, kind, film) -> str:
-    """The film-wide job's id, <slug>-<kind>-fNN (stills -> "thakurda-stills-f01", film_clips ->
-    "thakurda-film-clips-f01"): the id filmestimate prices (chunks -c<i>of<n>, sessions -<k>, fixes -rN follow it).
+    """The film-wide job's id, <slug>-<kind>-fNN (stills -> "<slug>-stills-f01", film_clips ->
+    "<slug>-film-clips-f01"): the id filmestimate prices (chunks -c<i>of<n>, sessions -<k>, fixes -rN follow it).
     It never equals a per-scene id (<slug>-<kind>-<scene>: f01s001), so an older film's jobs do not clash."""
     return budget.film_job_id(slug, kind, film)
 
