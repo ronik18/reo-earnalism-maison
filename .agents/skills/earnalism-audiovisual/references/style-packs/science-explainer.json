@@ -1,0 +1,145 @@
+{
+  "schema": "eav.style-pack/1",
+  "id": "science-explainer",
+  "version": "1",
+  "label": "Science explainer",
+  "classifier": {
+    "source_kinds": [
+      "maison_export",
+      "text",
+      "series"
+    ],
+    "cues": {
+      "bn": [
+        "পরীক্ষা",
+        "তাপমাত্রা",
+        "কিলোমিটার",
+        "বিজ্ঞানী",
+        "আবিষ্কার"
+      ],
+      "en": [
+        "experiment",
+        "temperature",
+        "kilometres",
+        "scientists",
+        "hypothesis",
+        "kg",
+        "percent"
+      ]
+    },
+    "features": {
+      "dialogue_share": 0.0,
+      "year_mentions": 0.5,
+      "question_share": 0.5,
+      "citations": 2.0,
+      "cue_hits": 1.5
+    }
+  },
+  "visual": {
+    "prompt_prefix": "Bright laboratory and nature scenes, clear daylight, teal and cream palette with a coral accent, clean diagrammatic framing, smooth matte texture.",
+    "anchors": {
+      "palette": "teal, cream, coral accent",
+      "light": "clear even daylight",
+      "framing": "clean diagrammatic compositions, close detail then wide",
+      "texture": "smooth matte surfaces"
+    }
+  },
+  "pacing": {
+    "shot_seconds_hint": [
+      2.5,
+      4.5
+    ],
+    "transitions": [
+      "cut",
+      "match"
+    ],
+    "pauses": {
+      "sentence": 0.4,
+      "comma": 0.2,
+      "paragraph": 0.8
+    }
+  },
+  "voices": {
+    "narrator": {
+      "bn": [
+        "explainer",
+        "bright",
+        "clear"
+      ],
+      "en": [
+        "explainer",
+        "bright",
+        "clear"
+      ]
+    },
+    "roles": {
+      "protagonist": [
+        "curious",
+        "adult"
+      ],
+      "elder": [
+        "calm elder"
+      ],
+      "child": [
+        "young"
+      ],
+      "antagonist": [
+        "dry",
+        "adult"
+      ]
+    }
+  },
+  "score": {
+    "palette": {
+      "calm": {
+        "instrumentation": "light piano and soft harp pulse",
+        "tempo_bpm": 76,
+        "mode": "mixolydian",
+        "tonic": "G"
+      },
+      "happy": {
+        "instrumentation": "bright piano phrases",
+        "tempo_bpm": 104,
+        "mode": "ionian",
+        "tonic": "C"
+      },
+      "sad": {
+        "instrumentation": "slow piano and harp",
+        "tempo_bpm": 60,
+        "mode": "aeolian",
+        "tonic": "E"
+      },
+      "anger": {
+        "instrumentation": "steady piano pulse",
+        "tempo_bpm": 96,
+        "mode": "dorian",
+        "tonic": "D"
+      },
+      "fear": {
+        "instrumentation": "sparse harp notes",
+        "tempo_bpm": 64,
+        "mode": "phrygian",
+        "tonic": "A"
+      },
+      "surprise": {
+        "instrumentation": "quick bright piano phrase",
+        "tempo_bpm": 112,
+        "mode": "lydian",
+        "tonic": "F"
+      },
+      "disgust": {
+        "instrumentation": "flat soft piano",
+        "tempo_bpm": 70,
+        "mode": "dorian",
+        "tonic": "B"
+      }
+    },
+    "anchor": "light piano and harp, curious and clear, a short recurring motif",
+    "edges": {
+      "recap_bed_s": 10.5,
+      "cliffhanger_sting_s": 2.0,
+      "end_sting_s": 3.5
+    },
+    "route": "vcsl"
+  }
+}
