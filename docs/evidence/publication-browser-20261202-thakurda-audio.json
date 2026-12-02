@@ -1,0 +1,339 @@
+{
+ "schema": "earnalism.publication-browser-acceptance.v1",
+ "recorded_on": "2026-12-02",
+ "sha256": "4cf2c67c2c0d8b54d0f3d887cb03db0a2f645e6ebbefc41df161111cf97dcbf6",
+ "status": "fail",
+ "scope": "production staged audio draft c849b89a (thakurda reader+audio, CC BY-SA text-source credit), reviewed on an exact local replica: same revision, unit, 57 paragraph/anchor, asset and timing-map IDs and the same content_sha256",
+ "revision_id": "c849b89a-3b31-4684-8f6c-046550c951f9",
+ "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+ "unit_id": "319ef918-86a7-4c4f-b8dc-6b6370dbe0b7",
+ "source_revision_id": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+ "source_content_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+ "audio": {
+  "asset_id": "6929fc0b-ce3b-45bb-a597-a1be685da9f2",
+  "sha256": "af662c12fea39fc676ef4115a445d40e45c431491fb8b65a2c248a1e3932a8b9",
+  "bytes": 13068107,
+  "duration_ms": 1633464,
+  "quality_kbps": 64
+ },
+ "timing_map_ids": {
+  "paragraph": "5ac83434-2fbf-4b92-8cb1-235ba8364bff",
+  "sentence": "ac63c21e-9c95-41b0-9ca9-a2e1b3650c9a"
+ },
+ "replica": {
+  "ids_file": "production/audiovisual/thakurda/maison/staged-c849b89a-ids.json",
+  "recomputed_revision_hash": "4cf2c67c2c0d8b54d0f3d887cb03db0a2f645e6ebbefc41df161111cf97dcbf6",
+  "stored_content_sha256": "4cf2c67c2c0d8b54d0f3d887cb03db0a2f645e6ebbefc41df161111cf97dcbf6",
+  "hash_matches_production": true,
+  "unit_ids_titles_ordinals": true,
+  "paragraph_ids_anchor_ids_ordinals_kinds_text_sha256": true,
+  "texts_equal_live_bde56df5": true,
+  "audio_chapter_id_sha_bytes": true,
+  "reader_package_id_and_sha256_1420bbbf": true,
+  "reader_source_and_covers_ids_sha256": true,
+  "timing_map_ids": true,
+  "access_policy": true,
+  "text_source_evidence": true,
+  "publication_clearance_ref_and_asset_ids": true,
+  "bundle_sha256_f2ecdb9a": true
+ },
+ "checks": {
+  "audio_playback": true,
+  "reader_paragraphs_exact": true,
+  "audio_player_present": true,
+  "chapter_mp3_loads_200_206_audio_mpeg": true,
+  "duration_matches_1633464_ms_within_0_1s": true,
+  "playback_advances_3s": true,
+  "seek_0731": true,
+  "switch_to_read_lands_on_timing_json_paragraph_0731": true,
+  "no_horizontal_overflow": true,
+  "no_page_or_console_errors": true,
+  "text_source_credit_title_page": true,
+  "text_source_credit_play_page": false,
+  "timing_follows_playback": "not_applicable: the release player has no timing highlight; the TimingMap drives Switch to Read, checked above"
+ },
+ "criteria": [
+  "every paragraph rendered in order with its exact anchor and text",
+  "the Play page audio element loads the 1633464 ms chapter MP3 (HTTP 206, audio/mpeg)",
+  "playback advances at least 3 s after pressing play",
+  "seeking to about 07:31 works and playback continues",
+  "Switch to Read at about 07:31 lands on the paragraph timing.json maps to 07:31",
+  "the CC BY-SA text-source credit (Text source label, credit, CC BY-SA 4.0 licence link, Contributors link, Adapted for reading and listening.) is visible on the title page and on the Play page",
+  "no horizontal overflow",
+  "no page or console errors"
+ ],
+ "seek_target": {
+  "at": "07:31",
+  "ms": 451000,
+  "paragraph_ordinal": 14,
+  "staged_anchor_id": "029eba80-4ac7-427a-aa84-d2b151e07d69"
+ },
+ "failures": [
+  "Play page: the text-source credit is present in the server-rendered HTML (class text-source, inside #story-island) but is removed when the story island hydrates, so it is NOT visible on the Play page a user sees (0 .text-source elements after load, desktop and mobile). Cause: templates/web/play.html puts the credit inside #story-island and client/story.tsx re-renders that node without it; web/test_play_story.py only asserts the server HTML. Needs a fix in the frontend lane (render the credit from the island or place it outside #story-island) and a re-run of this acceptance; status stays fail until then."
+ ],
+ "viewports": {
+  "desktop": {
+   "viewport": "1440x900",
+   "signed_in_as": {
+    "as": "reader-desktop@replica.test",
+    "verified_reader": true,
+    "staff": false
+   },
+   "title": {
+    "credit": {
+     "present": true,
+     "visible": true,
+     "text": "Text source: ঠাকুর্দ্দা by রবীন্দ্রনাথ ঠাকুর; Bengali Wikisource transcription and its contributors. CC BY-SA 4.0 · Contributors Adapted for reading and listening.",
+     "label_ok": true,
+     "credit_ok": true,
+     "licence_link": {
+      "text": "CC BY-SA 4.0",
+      "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+     },
+     "contributors_link": {
+      "text": "Contributors",
+      "href": "https://bn.wikisource.org/w/index.php?title=%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA-%E0%A6%A6%E0%A6%B6%E0%A6%95/%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A6%BE&action=history"
+     },
+     "changes_ok": true,
+     "in_viewport_after_scroll": true,
+     "pass": true
+    },
+    "horizontal_overflow": false
+   },
+   "reader": {
+    "paragraphs_rendered": 57,
+    "paragraphs_expected": 57,
+    "text_and_anchor_order_exact": true,
+    "first": "প্রথম পরিচ্ছেদ।",
+    "last": " বৃদ্ধ আমাকে পরম সৎপাত্র জানিয়া একান্তমনে কামনা করিতেছিলেন।",
+    "horizontal_overflow": false
+   },
+   "play": {
+    "audio_after_load": {
+     "paused": true,
+     "currentTime": 461.167,
+     "duration": 1633.421688,
+     "readyState": 4,
+     "error": null,
+     "src_local_asset": true
+    },
+    "expected_duration_s": 1633.464,
+    "duration_matches_within_0_1s": true,
+    "chapter_buttons": 2,
+    "credit": {
+     "present": false,
+     "pass": false
+    },
+    "credit_in_server_html": true,
+    "play_method": "clicked native play control",
+    "playback": {
+     "start_s": 461.62,
+     "after_4s": 465.63,
+     "advanced_s": 4.01,
+     "paused": false
+    },
+    "seek_0731": {
+     "target_s": 451,
+     "landed_s": 451,
+     "after_3s": 453.93,
+     "advanced_after_s": 2.93,
+     "paused": false
+    },
+    "horizontal_overflow": false
+   },
+   "media": {
+    "mp3_responses": [
+     {
+      "url": "/api/v1/content/local-assets/6929fc0b-ce3b-45bb-a597-a1be685da9f2",
+      "status": 206,
+      "content_type": "audio/mpeg",
+      "range": "bytes=0-",
+      "content_range": "bytes 0-13068106/13068107"
+     },
+     {
+      "url": "/api/v1/content/local-assets/6929fc0b-ce3b-45bb-a597-a1be685da9f2",
+      "status": 206,
+      "content_type": "audio/mpeg",
+      "range": "bytes=3670016-",
+      "content_range": "bytes 3670016-13068106/13068107"
+     },
+     {
+      "url": "/api/v1/content/local-assets/6929fc0b-ce3b-45bb-a597-a1be685da9f2",
+      "status": 206,
+      "content_type": "audio/mpeg",
+      "range": "bytes=3768320-",
+      "content_range": "bytes 3768320-13068106/13068107"
+     },
+     {
+      "url": "/api/v1/content/local-assets/6929fc0b-ce3b-45bb-a597-a1be685da9f2",
+      "status": 206,
+      "content_type": "audio/mpeg",
+      "range": "bytes=0-",
+      "content_range": "bytes 0-13068106/13068107"
+     },
+     {
+      "url": "/api/v1/content/local-assets/6929fc0b-ce3b-45bb-a597-a1be685da9f2",
+      "status": 206,
+      "content_type": "audio/mpeg",
+      "range": "bytes=3670016-",
+      "content_range": "bytes 3670016-13068106/13068107"
+     },
+     {
+      "url": "/api/v1/content/local-assets/6929fc0b-ce3b-45bb-a597-a1be685da9f2",
+      "status": 206,
+      "content_type": "audio/mpeg",
+      "range": "bytes=4718592-",
+      "content_range": "bytes 4718592-13068106/13068107"
+     },
+     {
+      "url": "/api/v1/content/local-assets/6929fc0b-ce3b-45bb-a597-a1be685da9f2",
+      "status": 206,
+      "content_type": "audio/mpeg",
+      "range": "bytes=3571712-",
+      "content_range": "bytes 3571712-13068106/13068107"
+     }
+    ],
+    "grants": [
+     200,
+     200
+    ],
+    "all_mp3_responses_200_or_206_audio_mpeg": true
+   },
+   "switch_to_read": {
+    "audio_position_ms": 454224,
+    "dialog_buttons": [
+     "Close",
+     "Switch to Read",
+     "Cancel"
+    ],
+    "landed_path": "/en/read/96b09e3c-11ee-41d0-bcfa-44c8a4549b73/319ef918-86a7-4c4f-b8dc-6b6370dbe0b7/",
+    "anchor": "029eba80-4ac7-427a-aa84-d2b151e07d69",
+    "paragraph_ordinal_expected": 14,
+    "expected_anchor": "029eba80-4ac7-427a-aa84-d2b151e07d69",
+    "matches_timing_json": true,
+    "paragraph_in_viewport": true,
+    "horizontal_overflow": false
+   },
+   "page_errors": []
+  },
+  "mobile": {
+   "viewport": "390x844",
+   "signed_in_as": {
+    "as": "reader-mobile@replica.test",
+    "verified_reader": true,
+    "staff": false
+   },
+   "title": {
+    "credit": {
+     "present": true,
+     "visible": true,
+     "text": "Text source: ঠাকুর্দ্দা by রবীন্দ্রনাথ ঠাকুর; Bengali Wikisource transcription and its contributors. CC BY-SA 4.0 · Contributors Adapted for reading and listening.",
+     "label_ok": true,
+     "credit_ok": true,
+     "licence_link": {
+      "text": "CC BY-SA 4.0",
+      "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+     },
+     "contributors_link": {
+      "text": "Contributors",
+      "href": "https://bn.wikisource.org/w/index.php?title=%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA-%E0%A6%A6%E0%A6%B6%E0%A6%95/%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A6%BE&action=history"
+     },
+     "changes_ok": true,
+     "in_viewport_after_scroll": true,
+     "pass": true
+    },
+    "horizontal_overflow": false
+   },
+   "reader": {
+    "paragraphs_rendered": 57,
+    "paragraphs_expected": 57,
+    "text_and_anchor_order_exact": true,
+    "first": "প্রথম পরিচ্ছেদ।",
+    "last": " বৃদ্ধ আমাকে পরম সৎপাত্র জানিয়া একান্তমনে কামনা করিতেছিলেন।",
+    "horizontal_overflow": false
+   },
+   "play": {
+    "audio_after_load": {
+     "paused": true,
+     "currentTime": 0,
+     "duration": 1633.421688,
+     "readyState": 4,
+     "error": null,
+     "src_local_asset": true
+    },
+    "expected_duration_s": 1633.464,
+    "duration_matches_within_0_1s": true,
+    "chapter_buttons": 2,
+    "credit": {
+     "present": false,
+     "pass": false
+    },
+    "credit_in_server_html": true,
+    "play_method": "clicked native play control",
+    "playback": {
+     "start_s": 0.46,
+     "after_4s": 4.46,
+     "advanced_s": 4,
+     "paused": false
+    },
+    "seek_0731": {
+     "target_s": 451,
+     "landed_s": 451,
+     "after_3s": 453.93,
+     "advanced_after_s": 2.93,
+     "paused": false
+    },
+    "horizontal_overflow": false
+   },
+   "media": {
+    "mp3_responses": [
+     {
+      "url": "/api/v1/content/local-assets/6929fc0b-ce3b-45bb-a597-a1be685da9f2",
+      "status": 206,
+      "content_type": "audio/mpeg",
+      "range": "bytes=0-",
+      "content_range": "bytes 0-13068106/13068107"
+     },
+     {
+      "url": "/api/v1/content/local-assets/6929fc0b-ce3b-45bb-a597-a1be685da9f2",
+      "status": 206,
+      "content_type": "audio/mpeg",
+      "range": "bytes=0-",
+      "content_range": "bytes 0-13068106/13068107"
+     },
+     {
+      "url": "/api/v1/content/local-assets/6929fc0b-ce3b-45bb-a597-a1be685da9f2",
+      "status": 206,
+      "content_type": "audio/mpeg",
+      "range": "bytes=131072-",
+      "content_range": "bytes 131072-13068106/13068107"
+     }
+    ],
+    "grants": [
+     200,
+     200
+    ],
+    "all_mp3_responses_200_or_206_audio_mpeg": true
+   },
+   "switch_to_read": {
+    "audio_position_ms": 454099,
+    "dialog_buttons": [
+     "Close",
+     "Switch to Read",
+     "Cancel"
+    ],
+    "landed_path": "/en/read/96b09e3c-11ee-41d0-bcfa-44c8a4549b73/319ef918-86a7-4c4f-b8dc-6b6370dbe0b7/",
+    "anchor": "029eba80-4ac7-427a-aa84-d2b151e07d69",
+    "paragraph_ordinal_expected": 14,
+    "expected_anchor": "029eba80-4ac7-427a-aa84-d2b151e07d69",
+    "matches_timing_json": true,
+    "paragraph_in_viewport": true,
+    "horizontal_overflow": false
+   },
+   "page_errors": []
+  }
+ },
+ "screenshots_dir": "/tmp/claude-0/-home-user-reo-earnalism-maison/003be0f2-5053-5579-8db4-26cf3d2f164a/scratchpad/thakurda-shots/",
+ "method": "Chromium (Playwright, headless) against merged main 3bd0068 serving a local PostgreSQL 16 replica on 127.0.0.1 with MAISON_AUDIO and MAISON_FREE_ACCESS on and local private storage. No production, Render or Cloudflare write; Neon was read only (SELECT) to export the ids. Replica: a verified staff publisher with public_id 649b8725-9f77-4dfd-bad9-74eacd7a973c; publish_cleared_editions import / evidence (docs/evidence/publication-browser-20261126-thakurda.json) / publish reproduced edition 96b09e3c-11ee-41d0-bcfa-44c8a4549b73 and live revision bde56df5-4291-4a5d-820b-1816ff01d7f2 (content_sha256 0da978c6..., version 69). The real attach_audiovisual_audio stage thakurda --bundle production/audiovisual/thakurda/maison/bundle-v2 --evidence docs/evidence/audiovisual-clearance-thakurda-20261202.json ran with clone_revision's uuid4 calls answered, in its own order (revision, unit, paragraph id + anchor id per paragraph, reader package, then each copied source asset matched by sha256), by the IDs in staged-c849b89a-ids.json. The recomputed revision hash equals production's 4cf2c67c..., the rebuilt reader package sha256 equals production's 1420bbbf..., the bundle sha256 equals f2ecdb9a..., the audio asset id 6929fc0b... matched stage's own stable_id, and every paragraph/anchor id, text sha256, kind, ordinal, asset id/sha, covers, reader source, both TimingMap rows (ids set after stage; they are model-default uuid4), text_source evidence and publication_clearance (evidence_ref, asset ids) match the export. Draft audio is not served by the release code, so the pages were exercised on a disposable copy of the replica where the staged draft was published through the release code's own transitions (attach_audiovisual_audio publish, full validate_revision: all checks pass) with a copy-only bootstrap report that was deleted and never committed; the revision, IDs and hash are unchanged by publishing. On that copy a fresh verified non-staff reader per viewport signed in via the form at 1440x900 and 390x844 (mobile emulation, touch), deviceScaleFactor 2: title page credit, the reader's 57 paragraphs compared with export_audiovisual_source --revision of the staged draft, the Play page audio element, grant and every MP3 response, the native play control, a seek to 451 s, and Switch to Read compared with the paragraph timing.json maps to 451000 ms (live anchors matched to staged anchors by ordinal). Not run: attach_audiovisual_audio publish with this report on a fresh restore, because a report whose status is fail is refused by design.",
+ "not_certified": "R2/CDN delivery, real devices, listening quality and production release."
+}
