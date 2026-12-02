@@ -1165,10 +1165,19 @@ def _transition_revision(user,revision_id,action,expected_version,expected_sha25
     return staff_state(revision)
 
 
-def clone_revision(source_id):
-    """Prepare copies outside locks, then atomically persist the exact unchanged source snapshot."""
+SKIPPABLE_CLONE_KINDS = ('video', 'video_captions')
+
+
+def clone_revision(source_id, *, skip_kinds=()):
+    """Prepare copies outside locks, then atomically persist the exact unchanged source snapshot.
+
+    skip_kinds may name only the film kinds (video, video_captions); those assets are left out of the clone (the source
+    keeps them, nothing is deleted). The default copies everything."""
+    skip_kinds = tuple(skip_kinds)
+    if any(kind not in SKIPPABLE_CLONE_KINDS for kind in skip_kinds):
+        raise DomainError('invalid_skip_kinds', 'Only video and video_captions can be skipped when cloning a revision.', 400)
     source=Revision.objects.select_related('edition').get(pk=source_id)
-    if source.assets.filter(provider='stream').exists():
+    if source.assets.filter(provider='stream').exclude(kind__in=skip_kinds).exists():
         raise DomainError('stream_reimport_required','Prepare a separately approved Stream asset for the new revision.',409)
     source_version=source.version
     clone=Revision(id=uuid.uuid4(),edition=source.edition,title=source.title,description=source.description,
@@ -1184,7 +1193,7 @@ def clone_revision(source_id):
         assets.append(prepare_reader_package(unit,unit_paragraphs))
         content.append({'unit_id':str(unit.id),'title':unit.title,'ordinal':unit.ordinal,'paragraphs':[paragraph_dto(p) for p in unit_paragraphs]})
     from .storage import copy_verified,verification_budget_seconds
-    for old in source.assets.exclude(kind__in=['reader_package','timing_map']):
+    for old in source.assets.exclude(kind__in=['reader_package','timing_map',*skip_kinds]):
         if old.state!='ready':raise DomainError('source_asset_not_ready','Finish source uploads before cloning this revision.',409)
         if old.provider=='stream':raise DomainError('stream_reimport_required','Prepare a separately approved Stream asset for the new revision.',409)
         aid=uuid.uuid4();key=f'revisions/{clone.id}/{aid}';asset_map[str(old.id)]=str(aid)
