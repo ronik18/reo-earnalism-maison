@@ -1,0 +1,84 @@
+{
+  "schema": "earnalism.elevenlabs-audition/1",
+  "date": "2026-12-01",
+  "model": "eleven_v3",
+  "flow_id": "dNx60FOKFqmDVD5dQosq",
+  "credits_total": 593,
+  "account_used_before": 41401,
+  "account_used_after": 41994,
+  "note": "Owner audition under the plan's Task 7. Lines are real dialogue from the cast files. One take per voice (generations_count 1). The ElevenLabs credit ledger was not used (no takes plan exists for an audition); the spend is recorded here and counts against this month's 363,000. No clip is for publication.",
+  "clips": [
+    {
+      "clip": "clips/1-male-old-Dr-Mahmood-Kailash-Babu.mp3",
+      "sha256": "58f2cbdbd2b985dd5916feff1cf5444dd8a3d988acdb807c248d47b1abdc96ff",
+      "duration_s": 9.64,
+      "voice_id": "6fKdJFZHa5oCXNSVGieE",
+      "voice_name": "Dr Mahmood - Calm & Telecasting Host",
+      "slot": "male (old)",
+      "speaker_and_lines": "কৈলাস বাবু (ঠাকুর্দ্দা f01s005-011..012)",
+      "script": "[cheerfully] মধুর ছেলেটির জ্বর হয়েছিল শুনে ছিলুম সে এখন ভাল আছে ত? হরিচরণ বাবুকে অনেককাল দেখিনি তাঁর অসুখ বিসুখ কিছু হয় নি?",
+      "credits": 125,
+      "note": "British-Bangladeshi accent; the library's only voice labelled old"
+    },
+    {
+      "clip": "clips/2-male-adult-Amaresh-Kumar-Apurba.mp3",
+      "sha256": "f251f6c8b001c16e972c6da3a8a2d70f71cbe2de50c3da7f5cb21453965c8be8",
+      "duration_s": 4.83,
+      "voice_id": "0zPq3gNzRIaZuvHlblph",
+      "voice_name": "Amaresh Kumar",
+      "slot": "male (adult)",
+      "speaker_and_lines": "অপূর্ব্ব (সমাপ্তি f01s016-003, f01s017-002)",
+      "script": "[earnestly] মেয়ে দেখেছি মা, ওর মধ্যে একটিকে আমার পছন্দ হয়েচে। মৃন্ময়ীকে ছাড়া আর কাহাকেও বিবাহ করিব না।",
+      "credits": 106,
+      "note": "natural West Bengal accent"
+    },
+    {
+      "clip": "clips/3-male-dramatic-Rahat-Chhidam-Dukhiram.mp3",
+      "sha256": "a3fec686bb514924b0564c05a79037acd3dbc33ba61f1fa339c75910546eebf3",
+      "duration_s": 8.99,
+      "voice_id": "2jEx4hVYePE2ZcBrZfqj",
+      "voice_name": "Rahat",
+      "slot": "male (dramatic)",
+      "speaker_and_lines": "ছিদাম (শাস্তি f01s011-002) and দুখিরাম (f01s034-001)",
+      "script": "[fearfully] ঝগড়া করিয়া ছোট বৌ বড় বৌয়ের মাথায় এক দায়ের কোপ বসাইয়া দিয়াছে। [sadly] ভাত চাহিয়াছিলাম, ভাত দেয় নাই।",
+      "credits": 120,
+      "note": "deep, adaptive; Bangladeshi accent"
+    },
+    {
+      "clip": "clips/4-female-young-Israt-Mrinmoyee.mp3",
+      "sha256": "38a99c9cc07f29ec045f28822c816b008b674f6e591dff64891ea6a63e4927b2",
+      "duration_s": 5.96,
+      "voice_id": "bAflOx3qWJ0dSskWpOUH",
+      "voice_name": "Israt - Female Bangla Storyteller",
+      "slot": "female (young)",
+      "speaker_and_lines": "মৃন্ময়ী (সমাপ্তি f01s023-002, f01s025-008)",
+      "script": "[angrily] তুমি আমাকে বিয়ে করলে কেন? [sobbing] বাবা, আমাকে তুমি নিয়ে যাও!",
+      "credits": 74,
+      "note": "warm, expressive"
+    },
+    {
+      "clip": "clips/5-female-adult-Girija-Chandara.mp3",
+      "sha256": "65d78de1a511337efa840276a489267e9fd07d3a6148182cb556a5bf0e769fb5",
+      "duration_s": 4.83,
+      "voice_id": "3DF5lO2rtqNp6A9emuj0",
+      "voice_name": "Girija - Captivating, Dramatic Narrator",
+      "slot": "female (adult)",
+      "speaker_and_lines": "চন্দরা (শাস্তি f01s020-006, f01s025-006)",
+      "script": "[sharply] কেন দিদি তোমার এত ভয় কিসের! [coldly] আমি তাহাকে দেখিতে পারিতাম না।",
+      "credits": 77,
+      "note": "dramatic, emotional range"
+    },
+    {
+      "clip": "clips/6-female-older-Indrani-K-Apurbas-mother.mp3",
+      "sha256": "bbd4c5782975d523a581616851a9e4d8b84500757ba6fafbaa2ea6b13284bb2d",
+      "duration_s": 7.24,
+      "voice_id": "N6PAsaEqAXM8EIxJn9g3",
+      "voice_name": "Indrani K - Energetic & Animated",
+      "slot": "female (older character)",
+      "speaker_and_lines": "অপূর্ব্বর মা (সমাপ্তি f01s016-001, f01s008-010)",
+      "script": "[warmly] কেমন রে অপু, মেয়ে কেমন দেখ্‌লি? পাত্রী দেখা হইয়াছে, সে জন্য তোকে ভাবিতে হইবে না।",
+      "credits": 91,
+      "note": "bold, theatrical; the library has no voice labelled an older woman"
+    }
+  ]
+}
