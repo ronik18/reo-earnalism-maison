@@ -1942,6 +1942,10 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
     """
     if kind not in KINDS:
         raise ValueError(f"unknown job kind: {kind!r}")
+    if kind == "music" and spec.get("route") == "local":     # composed on this machine: no reservation, no notebook
+        if chunk is not None or replace is not None or redo is not None:
+            raise ValueError("a local music job is never chunked, replaced or redone")
+        return _build_local_music(record, spec, Path(out))
     if (chunk is not None or replace is not None) and kind not in CHUNKED_KINDS:
         raise ValueError(f"{kind} jobs are never chunked")
     title = record.data["title_slug"]
@@ -2032,6 +2036,57 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
     return {"job_id": job_id, "notebook": result["notebook"],
             "inputs_zip": result["inputs_zip"], "manifest": result["manifest"],
             "forecast_units": units}
+
+
+def _build_local_music(record, spec: dict, out: Path) -> dict:
+    """The inert bundle of a locally composed music job (compose.COMPOSER, route "local"): inputs.zip with job.json
+    (the arc and the scene, so the inputs hash binds them) and build-manifest.json, no notebook and no ledger entry
+    (0 CU, 0 gpu seconds). The record's colab_job artifact is the build manifest. compose.render writes the outputs."""
+    from . import compose
+    title = record.data["title_slug"]
+    job_id = spec.get("job_id") or new_job_id("music")
+    if not _SAFE.fullmatch(job_id) or not _SAFE.fullmatch(title):
+        raise ValueError("job_id and title slug must be lowercase letters, digits and hyphens")
+    try:
+        out.resolve().relative_to(record.root.resolve())
+    except ValueError:
+        raise ValueError("out must be inside the record root") from None
+    sid, seconds, arc = spec.get("scene"), spec.get("seconds"), spec.get("arc")
+    compose.check_arc(arc, sid, seconds)
+    job_dir = out / job_id
+    if job_dir.exists():
+        raise FileExistsError(f"bundle already exists: {job_dir}")
+    items = [{"key": key, "role": role, "seed": int(arc["motif"]["seed"]) + k, "duration_s": float(seconds)}
+             for k, (role, key) in enumerate(compose.stem_keys(arc, sid).items())]
+    compute = {"cu": 0, "gpu_seconds": 0}
+    kit_sha = hashlib.sha256((compose.KIT / "manifest.json").read_bytes()).hexdigest()
+    job_json = {"schema": JOB_SCHEMA, "kind": "music", "job_id": job_id, "title": title, "model": compose.COMPOSER,
+                "repo": compose.COMPOSER, "route": "local", "runner": "local", "compute": compute, "scene": sid,
+                "seconds": float(seconds), "items": items, "arc": arc, "edges": list(spec.get("edges") or []),
+                "kit": {"manifest_sha256": kit_sha}}
+    archive = _zip_bytes({"job.json": (json.dumps(job_json, indent=2, sort_keys=True) + "\n").encode("utf-8")})
+    zip_sha = hashlib.sha256(archive).hexdigest()
+    manifest = {"schema": "earnalism.audiovisual-build.v1", "job_id": job_id, "kind": "music", "title": title,
+                "inputs_sha256": zip_sha, "model": {"repo": compose.COMPOSER, "revision": f"kit:{kit_sha}"},
+                "route": "local", "runner": "local", "compute": compute, "authority_created": False}
+    job_dir.mkdir(parents=True)
+    paths = {"inputs_zip": job_dir / "inputs.zip", "manifest": job_dir / "build-manifest.json"}
+    paths["inputs_zip"].write_bytes(archive)
+    paths["manifest"].write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    artifacts = list(record.data["artifacts"])
+    try:
+        record.add_artifact("colab_job", paths["manifest"], {
+            "job_id": job_id, "job_kind": "music", "forecast_units": 0.0, "route": "local",
+            "month": datetime.now(timezone.utc).strftime("%Y-%m"),
+            "inputs_zip": paths["inputs_zip"].resolve().relative_to(record.root.resolve()).as_posix(),
+            "manifest": paths["manifest"].resolve().relative_to(record.root.resolve()).as_posix()})
+    except BaseException:
+        shutil.rmtree(job_dir, ignore_errors=True)
+        record.data["artifacts"] = artifacts
+        raise
+    record.event("job", "built", {"job_id": job_id, "kind": "music", "forecast_units": 0.0, "route": "local"})
+    return {"job_id": job_id, "notebook": str(paths["manifest"]), "inputs_zip": str(paths["inputs_zip"]),
+            "manifest": str(paths["manifest"]), "forecast_units": 0.0}
 
 
 def resume_notebook(notebook: Path, out: Path, deadline_s: float, resume_id: str, keys: list,

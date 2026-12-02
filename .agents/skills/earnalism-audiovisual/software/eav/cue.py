@@ -546,7 +546,77 @@ def licence_ok(record) -> str | None:
         return "cc0-synthesis" if rule == "cc0-synthesis" else "cc0"
     if _PD.fullmatch(lic) and rule == "author-release":
         return "author-release"
+    if rule == OWNED_RULE and not owned_composition_missing(record):
+        return OWNED_RULE
     return None
+
+
+OWNED_LICENCE = "Earnalism original composition"
+OWNED_RULE = "owned-composition"
+_SHA64 = re.compile(r"[0-9a-f]{64}")
+
+
+def owned_composition_missing(record) -> list:
+    """What a locally composed cue's licence record lacks (R6), [] when it is complete. An Earnalism composition
+    rendered from CC0 samples is accepted only when the record carries the sample set, the CC0 source of those
+    samples and every sample's sha256 and CC0-1.0 licence: {"licence": OWNED_LICENCE, "basis": {"rule":
+    "owned-composition", "samples": [{file, sha256, licence}], "source": {collection, licence}}}."""
+    if not isinstance(record, dict):
+        return ["a licence record"]
+    basis = record.get("basis") if isinstance(record.get("basis"), dict) else {}
+    miss = []
+    if str(record.get("licence") or "").strip() != OWNED_LICENCE:
+        miss.append(f'licence "{OWNED_LICENCE}" (it says {record.get("licence")!r})')
+    if basis.get("rule") != OWNED_RULE:
+        miss.append(f'basis.rule "{OWNED_RULE}"')
+    samples = basis.get("samples")
+    if not isinstance(samples, list) or not samples:
+        miss.append("the sample set (basis.samples)")
+    else:
+        for i, s in enumerate(samples, 1):
+            s = s if isinstance(s, dict) else {}
+            name = s.get("file") if isinstance(s.get("file"), str) and s.get("file") else None
+            label = name or f"sample {i}"
+            if name is None:
+                miss.append(f"the file name of sample {i}")
+            if not isinstance(s.get("sha256"), str) or not _SHA64.fullmatch(s["sha256"]):
+                miss.append(f"the sha256 of {label}")
+            if s.get("licence") != "CC0-1.0":
+                miss.append(f"the CC0-1.0 licence of {label} (it says {s.get('licence')!r})")
+    src = basis.get("source")
+    if not isinstance(src, dict) or not str(src.get("collection") or "").strip():
+        miss.append("its CC0 source (basis.source.collection)")
+    elif src.get("licence") != "CC0-1.0":
+        miss.append(f"the CC0-1.0 licence of its source (basis.source.licence says {src.get('licence')!r})")
+    return miss
+
+
+def stem_licence_problems(stems_dir) -> list:
+    """For an imported music folder that carries licences.json (a locally composed job), one problem per stem whose
+    record is missing or not accepted by licence_ok, naming what is missing. [] for a folder without licences.json
+    (an ACE-Step job: unchanged)."""
+    lic = Path(stems_dir) / "licences.json"
+    if not lic.is_file():
+        return []
+    try:
+        records = json.loads(lic.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return [f"licences.json is unreadable ({e})"]
+    records = records if isinstance(records, dict) else {}
+    out = []
+    for p in sorted(Path(stems_dir).iterdir()):
+        if not p.is_file() or p.suffix.lower() not in STEM_EXTS or p.stem.endswith(".raw"):
+            continue
+        rec = records.get(p.name)
+        if licence_ok(rec) is not None:
+            continue
+        if not isinstance(rec, dict):
+            out.append(f"{p.name}: no licence record")
+        elif (rec.get("basis") or {}).get("rule") == OWNED_RULE or rec.get("licence") == OWNED_LICENCE:
+            out.append(f"{p.name}: the record lacks " + ", ".join(owned_composition_missing(rec)))
+        else:
+            out.append(f"{p.name}: licence {rec.get('licence')!r} is not accepted")
+    return out
 
 
 _SFX_STOP = {"the", "and", "for", "with", "of", "a", "an", "in", "on", "at", "to", "sound", "audio", "filetype"}

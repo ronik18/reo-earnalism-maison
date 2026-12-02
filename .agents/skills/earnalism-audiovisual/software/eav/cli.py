@@ -322,7 +322,7 @@ from pathlib import Path, PureWindowsPath
 
 from . import languages
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
-from . import adopt, calibrate, cliptouch, cue, facegate, glide, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotplan, touchup, voicecheck
+from . import adopt, calibrate, cliptouch, compose, cue, facegate, glide, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotplan, touchup, voicecheck
 from . import (adherence, cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, narration_join,
                preview, quality, shotscore, social)
 from .record import Record, sha256_file
@@ -4030,6 +4030,49 @@ def cmd_job(args):
     return _cmd_job(args)
 
 
+def _local_music_job(rec, args):
+    """job music --local: the arc's stems composed in-process from the CC0 VCSL samples (compose.render) into
+    jobs/<id>/outputs, as an inert music job with route "local". 0 CU and 0 US$: nothing is reserved and no ledger row
+    is written. `import` brings it in as it does any music job. --spec: {"scene", "seconds", "arc": <score arc json,
+    relative to the spec; default make/inputs/score-arc.json>, "edges"?: [scorearc.edge_cues rows]}."""
+    if args.kind != "music":
+        raise Stop(f"--local composes a music job only, not {args.kind}", "Drop --local, or build a music job")
+    if not args.spec:
+        raise Stop("a local music job needs --spec", 'Write {"scene": "<scene id>", "seconds": <n>, "arc": "<arc.json>"}')
+    doc = _json(args.spec)
+    sid, seconds = doc.get("scene"), doc.get("seconds")
+    arc_path = Path(args.spec).resolve().parent / doc["arc"] if doc.get("arc") else rec.root / "make" / "inputs" / "score-arc.json"
+    try:
+        arc = _json(arc_path)
+        compose.check_arc(arc, sid, seconds)
+    except (OSError, ValueError) as e:
+        raise Stop(f"job not built: {e}", "Pass the scene's score arc (vcsl route) and its seconds")
+    errs = compose.check_kit()
+    if errs:
+        raise Stop("job not built: the VCSL sample kit does not verify: " + "; ".join(errs),
+                   "Restore skills/earnalism-video/software/assets/music/vcsl-piano-harp-v1 (never download samples)")
+    taken = {j["job_id"] for j in _jobs(rec)}
+    job_id = args.job_id or colab_jobs.new_job_id("music")
+    if job_id in taken:
+        raise Stop(f"--job-id {job_id} is already a job id in this record", "Pass a new --job-id (or none)")
+    snapshot = (list(rec.data["artifacts"]), list(rec.data["events"]))
+    try:
+        result = colab_jobs.build_job("music", rec, {"route": "local", "job_id": job_id, "scene": sid,
+                                                     "seconds": seconds, "arc": arc, "edges": doc.get("edges") or []},
+                                      None, None, rec.root / "jobs")
+        compose.render(arc, sid, seconds, rec.root / "jobs" / job_id / "outputs", edges=doc.get("edges"),
+                       job_id=job_id, input_zip_sha256=sha256_file(result["inputs_zip"]))
+    except (ValueError, FileExistsError, OSError) as e:
+        shutil.rmtree(rec.root / "jobs" / job_id, ignore_errors=True)
+        rec.rollback(snapshot)
+        raise Stop(f"job not built: {e}", "Fix the spec and rerun")
+    rec.event("cli", "job_target", {"job_id": job_id, "target": _film_target(args.film), "kind": "music",
+                                    "scene": sid, "route": "local"})
+    print(f"Built music job {job_id} for {_film_target(args.film)} scene {sid}: composed locally from the CC0 VCSL samples "
+          f"(0 CU, 0 US$, no ledger row). Next: {PROG} import {job_id} --root {rec.root} --from "
+          f"{rec.root / 'jobs' / job_id / 'outputs'}")
+
+
 def _cmd_job(args):
     rec = _record(args.root)
     kind = args.kind
@@ -4039,6 +4082,8 @@ def _cmd_job(args):
         return _redo_units(rec, args)
     if args.replace_chunk:
         return _replace_chunk(rec, args)
+    if getattr(args, "local", False):
+        return _local_music_job(rec, args)
     if kind == "reel_clips" and not args.reel:
         raise Stop("reel_clips jobs belong to one reel", "Pass --reel <n>")
     target = (AUDITION_TARGET if kind == "narration" and args.audition
@@ -4224,6 +4269,14 @@ def _settled_as(ledger, job_id, units) -> str:
     return f"settled {units:g} CU"
 
 
+def _build_route(job) -> str:
+    """The route a built job's manifest names ("local" for a locally composed music job), else None."""
+    try:
+        return _json(job["manifest"]).get("route")
+    except (OSError, ValueError, TypeError, AttributeError):
+        return None
+
+
 def cmd_import(args):
     rec = _record(args.root)
     job = next((j for j in _jobs(rec) if j["job_id"] == args.job_id), None)
@@ -4237,9 +4290,13 @@ def cmd_import(args):
     extra = {}
     if job["kind"] == "reel_clips":
         extra = {"archive": Path(args.source), "archive_sha256": args.archive_sha256}
-    ledger = _ledger(rec, args)
-    _no_pending_modal(rec, ledger, args.job_id, "imported")
-    units = _modal_units(ledger, args.job_id, args.units)
+    local = job["kind"] == "music" and _build_route(job) == "local"   # composed on this machine: no ledger row
+    if local:
+        ledger, units = None, 0.0
+    else:
+        ledger = _ledger(rec, args)
+        _no_pending_modal(rec, ledger, args.job_id, "imported")
+        units = _modal_units(ledger, args.job_id, args.units)
     review = _redo_review(rec, job, Path(args.source)) if job["redo"] else None
     try:
         arts = importer.import_job(rec, {k: job[k] for k in ("job_id", "kind", "notebook",
@@ -4255,7 +4312,8 @@ def cmd_import(args):
                    f"{PROG} import {args.job_id} ...; never rebuild or rerun the job to get past it.",
                    code=4)
     print(f"Imported {len(arts)} verified file(s) from {job['kind']} job {args.job_id}; "
-          f"{_settled_as(ledger, args.job_id, units)}.")
+          + ("composed locally, 0 CU and 0 US$ (no ledger row)." if local else
+             f"{_settled_as(ledger, args.job_id, units)}."))
     if job["kind"] == "sfx":
         detail = next(e["detail"] for e in reversed(rec.data["events"]) if e["stage"] == "import")
         if detail.get("sfx_review"):
@@ -9279,6 +9337,11 @@ def cmd_cue(args):
             raise Stop(f"scene {doc.get('scene')} already mixes stems of {args.stems}; a scene never borrows another "
                        "scene's cue", f"Build scene {args.scene}'s own music job")
     roles_of = _music_roles(job, stems_dir)
+    unlicensed = cue.stem_licence_problems(stems_dir)   # a locally composed job carries its R6 records beside the stems
+    if unlicensed:
+        raise Stop("music stems without a licence record cue accepts: " + " | ".join(unlicensed),
+                   "A locally composed cue needs its sample set, the CC0 source and each sample's sha256 "
+                   "(licences.json beside the stems, rule \"owned-composition\"); rebuild the job with job music --local")
     audio = film_dir / "audio"
     mix_wav = audio / f"{args.scene}.mix.wav"
     prev = _json(mix_wav.with_suffix(".json")) if mix_wav.with_suffix(".json").is_file() else {}
@@ -10986,6 +11049,9 @@ def _parser():
     s.add_argument("--list-units", action="store_true",
                    help="narration: print the unit keys and texts this job would use; build nothing")
     s.add_argument("--job-id")
+    s.add_argument("--local", action="store_true",
+                   help="music: compose the scene's stems from the CC0 VCSL samples in-process (0 CU, 0 US$, no ledger "
+                        "row); --spec {\"scene\", \"seconds\", \"arc\"}; then import as usual")
     s.add_argument("--film-wide", action="store_true",
                    help="stills or film_clips: ONE job for the whole film, composed from every scene's "
                         "specs/<scene>.<kind>.json (needs --job-id <slug>-<kind>-fNN; a spec with \"scenes\" "
