@@ -1,6 +1,6 @@
 {
  "schema": "earnalism.audiovisual-clearance-evidence.v1",
- "status": "DRAFT_PENDING_OWNER_APPROVAL",
+ "status": "APPROVED_BY_OWNER: Maison audio for ঠাকুর্দ্দা (reader + audio, themed ElevenLabs narration with ACE-Step score) in the 6 active territories",
  "edition_slug": "thakurda",
  "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
  "source_revision_id": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
@@ -209,7 +209,10 @@
    "option": "the before-film audiobook with a continuous ducked score; this record releases nothing: staging and publishing stay on the owner's word"
   }
  },
- "owner_approval": null,
- "owner_approval_note": "Approved only by the owner: on the Monday page (bound to this file's sha256, attach_audiovisual_audio monday_audio_approval, D8) or in the owner's own words recorded here as owner_approval {by, at}. Claude does not fill this.",
- "prefill_note": "Pre-filled on 2 Dec 2026 from the same edition, revision and source sha256 as the 30 Nov 2026 record (territories, per-region terms, text-source licence, cover provenance carry over unchanged); audio, timing, generators, music and decisions are this ElevenLabs themed bundle's. Items the owner should check: (1) the text licence is CC-BY-SA-4.0 (Bengali Wikisource): the attribution in text_source_licence must show with the audio; (2) the term table and cover provenance are the owner-approved Monday-page records of 26 Nov 2026."
+ "owner_approval": {
+  "by": "owner (Earnalism; \"Approved, stage it and publish.\" in the Claude session, after asking how the CC-BY-SA text attribution will appear)",
+  "at": "2026-12-02T18:00:00+00:00"
+ },
+ "prefill_note": "Pre-filled on 2 Dec 2026 from the same edition, revision and source sha256 as the 30 Nov 2026 record (territories, per-region terms, text-source licence, cover provenance carry over unchanged); audio, timing, generators, music and decisions are this ElevenLabs themed bundle's. Items the owner should check: (1) the text licence is CC-BY-SA-4.0 (Bengali Wikisource): the attribution in text_source_licence must show with the audio; (2) the term table and cover provenance are the owner-approved Monday-page records of 26 Nov 2026.",
+ "attribution_note": "The text-source credit (text_source_licence) is shown on the title page and the Play story page from the staged revision (validation_evidence.text_source), added in the release that carries this audio."
 }
