@@ -563,12 +563,37 @@ class Command(BaseCommand):
         if draft.state == "draft" and not draft.assets.filter(kind="audio_chapter").exists():
             self.attach(actor, live, draft, bundle, plan, evidence_ref)
         draft.refresh_from_db()
+        self.record_text_source(actor, draft, doc)
+        draft.refresh_from_db()
         self.emit({"status": "staged", "edition_id": str(edition.id), "revision_id": str(draft.id), "state": draft.state,
             "content_sha256": draft.content_sha256, "source_revision_id": str(live.id), "bundle_sha256": bundle["bundle_sha256"],
             "evidence_ref": evidence_ref,
             "asset_sha256": {str(a.id): a.sha256 for a in draft.assets.filter(state="ready")},
             "audio": [{"unit_id": str(a.unit_id), "asset_id": str(a.id), "sha256": a.sha256, "duration_ms": a.duration_ms}
                       for a in draft.assets.filter(kind="audio_chapter").order_by("unit__ordinal")]})
+
+    TEXT_SOURCE_KEYS = ("license", "license_url", "attribution", "contributors_url", "author", "author_died",
+                        "first_published", "scope")
+
+    def record_text_source(self, actor, draft, doc):
+        """Keep the approved record's text-source credit on the staged revision (validation_evidence.text_source) so the
+        title and Play story pages can show it: CC BY-SA asks for the creator's credit, the licence link and an
+        indication of changes (2 Dec 2026). A record whose text_source_licence is not a filled object adds nothing.
+        Idempotent; only a draft changes."""
+        source = doc.get("text_source_licence")
+        if not isinstance(source, dict):
+            return
+        keep = {k: source[k] for k in self.TEXT_SOURCE_KEYS if isinstance(source.get(k), (str, int)) and source.get(k) != ""}
+        if not keep:
+            return
+        with transaction.atomic():
+            current = Revision.objects.select_for_update().get(pk=draft.pk)
+            if current.state != "draft" or current.validation_evidence.get("text_source") == keep:
+                return
+            current.validation_evidence = {**current.validation_evidence, "text_source": keep}
+            current.version += 1
+            current.save()
+            audit(actor, "revision.evidence", current, {"text_source": keep.get("license"), "channel": "server_job"})
 
     def refuse_other_live_media(self, slug, live):
         """Refuse before any mutation when the live revision offers a format this run cannot clear.
