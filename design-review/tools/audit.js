@@ -1,3 +1,4 @@
+// v2 change (after lazy-loading was added): 'broken' = image finished loading with zero size and a real URL (a failed load); not-yet-loaded lazy images are no longer counted. tools/imgcheck.js separately scrolls every page and reports 404s.
 // Usage: NODE_PATH=$(npm root -g) node audit.js concept-a [--lh]
 // Serves ../prototypes on a free loopback port and records measured evidence to ../evidence/<concept>.json
 const http=require('http'),fs=require('fs'),path=require('path');
@@ -22,7 +23,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
    const ax=await p.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return r.violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length}))});
    const m=await p.evaluate(()=>{const de=document.documentElement;const tg=[...document.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])')].filter(e=>{const r=e.getBoundingClientRect();const cs=getComputedStyle(e);return r.width>0&&r.height>0&&cs.visibility!=='hidden'});
     const u24=tg.filter(e=>{const r=e.getBoundingClientRect();return r.width<24||r.height<24}).map(e=>e.outerHTML.slice(0,70)),u44=tg.filter(e=>{const r=e.getBoundingClientRect();return r.width<44||r.height<44}).length;
-    return {overflow:de.scrollWidth>de.clientWidth,h1:document.querySelectorAll('h1').length,noAlt:[...document.images].filter(i=>!i.hasAttribute('alt')).length,broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).length,targets:tg.length,under24:u24,under44:u44,lang:de.lang,title:document.title,landmarks:['main','nav','header','footer'].filter(s=>document.querySelector(s)).join(',')}});
+    return {overflow:de.scrollWidth>de.clientWidth,h1:document.querySelectorAll('h1').length,noAlt:[...document.images].filter(i=>!i.hasAttribute('alt')).length,broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.currentSrc).length,targets:tg.length,under24:u24,under44:u44,lang:de.lang,title:document.title,landmarks:['main','nav','header','footer'].filter(s=>document.querySelector(s)).join(',')}});
    // keyboard: tab through, focus indicator visible?
    let noFocus=0,tabs=0;for(let i=0;i<40;i++){await p.keyboard.press('Tab');const f=await p.evaluate(()=>{const e=document.activeElement;if(!e||e===document.body)return null;const cs=getComputedStyle(e);return {outline:cs.outlineStyle!=='none'&&parseFloat(cs.outlineWidth)>=2,shadow:cs.boxShadow!=='none'}});if(!f)break;tabs++;if(!f.outline&&!f.shadow)noFocus++}
    res[w]={axe:ax,...m,tabStops:tabs,focusNoIndicator:noFocus,consoleErrors:errs,externalRequests:ext};
