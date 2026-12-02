@@ -192,10 +192,11 @@ def test_write_records_slot_as_proposed(pack, root):
 
 
 def test_arc_changes_nothing_without_confirmation():
-    """No module outside scorearc, make (which only PROPOSES the arc, Task 9) and makequote (which only PRICES the confirmed arc, Task 10) imports it: cue, mix, colab_jobs and
-    the build never see an arc."""
+    """No module outside scorearc, make (which only PROPOSES the arc, Task 9), makequote (which only PRICES the
+    confirmed arc, Task 10) and cli (the operator's `score-arc` command, which reads only the owner-confirmed arc,
+    Task 11) imports it: cue, mix, colab_jobs, compose and the build never see an arc."""
     for f in (SOFTWARE / "eav").glob("*.py"):
-        if f.name in ("scorearc.py", "make.py", "makequote.py"):
+        if f.name in ("scorearc.py", "make.py", "makequote.py", "cli.py"):
             continue
         for node in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
             names = []

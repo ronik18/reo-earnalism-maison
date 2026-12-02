@@ -877,9 +877,22 @@ def status(ledger) -> dict:
 
 
 # ------------------------------------------------------------------ CLI (cli.py holds only the parsers)
+def _confirmed_cast(root):
+    """The owner's confirmed cast proposal (the whole document, `chosen` applied) when the title has one, None when it
+    has no cast proposal (the speakers then come from assign_speakers, as before, or from an existing cast). A cast
+    that is only proposed is refused naming the owner's command: a proposal never casts anyone."""
+    from . import cli, makeinputs
+    rec = cli._record(root)
+    try:
+        doc = makeinputs.require(rec, rec.root, "cast", whole=True)
+    except makeinputs.Unconfirmed as e:
+        raise ValueError(f"{e}; owner runs: {e.command}") from None
+    return None if doc is None or (doc.get("proposed") or {}).get("source") == "existing" else doc
+
+
 def cmd_split_takes(args):
     if args.assign_voices:
-        data = assign_voices(args.root)
+        data = assign_voices(args.root, confirmed=_confirmed_cast(args.root))
         print(f"Wrote {Path(args.root) / 'specs' / 'cast-voices.json'}: "
               + ", ".join(f"{k} {v}" for k, v in sorted(data["speakers"].items(), key=lambda kv: kv[1])))
         return

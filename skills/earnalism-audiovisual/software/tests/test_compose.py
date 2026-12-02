@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from eav import budget, cli, colab_jobs, compose, cue, importer, record, scorearc, stylepacks
+from eav import budget, cli, colab_jobs, compose, cue, importer, makeinputs, record, scorearc, stylepacks
 from eav.importer import ImportHeld
 from eav.record import Record
 
@@ -23,6 +23,25 @@ from tests.test_shotplan import _title
 SOFTWARE = Path(__file__).resolve().parents[1]
 SID = "f01s014"
 SECONDS = 9.0
+
+
+CONFIRMED = {}      # the score arc the scripted owner has confirmed for the title under test (set by _local_title)
+
+
+@pytest.fixture(autouse=True)
+def _owner_confirmation(monkeypatch):
+    """`job music --local` composes the owner-CONFIRMED arc only (makeinputs.require). These tests are about the
+    composition, so the confirmation is stood in for here; the gate itself is tested in test_film_consumers."""
+    orig = makeinputs.require
+    CONFIRMED.clear()
+
+    def fake(rec, root, slot, packs_dir=None, **kw):
+        if slot == "score_arc" and "arc" in CONFIRMED:
+            return CONFIRMED["arc"]
+        return orig(rec, root, slot, packs_dir, **kw)
+    monkeypatch.setattr(makeinputs, "require", fake)
+    yield
+    CONFIRMED.clear()
 
 
 def _arc(tmp_path, sid=SID, seconds=SECONDS, pack_id="fable"):
@@ -156,9 +175,9 @@ def test_render_refuses_a_bad_kit_and_a_scored_scene(tmp_path):
 def _local_title(tmp_path, seconds=SECONDS):
     root, run_ = _title(tmp_path)
     arc = _arc(tmp_path / "arcdir" if (tmp_path / "arcdir").mkdir() is None else tmp_path, seconds=seconds)
-    (tmp_path / "arc.json").write_text(json.dumps(arc), encoding="utf-8")
+    CONFIRMED["arc"] = arc
     spec = tmp_path / "local.json"
-    spec.write_text(json.dumps({"scene": SID, "seconds": seconds, "arc": "arc.json"}), encoding="utf-8")
+    spec.write_text(json.dumps({"scene": SID, "seconds": seconds}), encoding="utf-8")
     rates = tmp_path / "rates.json"
     rates.write_text(json.dumps(RATES), encoding="utf-8")
     return root, run_, arc, spec, rates
@@ -207,10 +226,13 @@ def test_local_job_refusals(tmp_path):
     code, out = run_("job", "stills", "--root", root, "--rates", rates, "--spec", spec, "--local")
     assert code == 2 and "music" in out
     doc = json.loads(spec.read_text())
-    (tmp_path / "paid.json").write_text(json.dumps(dict(arc, route="ace-step")), encoding="utf-8")
-    spec.write_text(json.dumps(dict(doc, arc="paid.json")), encoding="utf-8")
+    CONFIRMED["arc"] = dict(arc, route="ace-step")       # the owner confirmed the paid route: nothing is composed here
     code, out = run_("job", "music", "--root", root, "--rates", rates, "--spec", spec, "--local")
     assert code == 2 and "vcsl" in out
+    CONFIRMED["arc"] = arc
+    spec.write_text(json.dumps(dict(doc, arc="arc.json")), encoding="utf-8")     # a spec never names its own arc
+    code, out = run_("job", "music", "--root", root, "--rates", rates, "--spec", spec, "--local")
+    assert code == 2 and "confirmed" in out
     assert not [j for j in cli._jobs(Record.load(root)) if j["kind"] == "music"]
 
 

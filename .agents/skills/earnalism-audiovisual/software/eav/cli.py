@@ -2490,7 +2490,11 @@ def scene_state(rec, root, i, sid) -> tuple:
         music = [j for j in _jobs(rec) if j["kind"] == "music" and j["target"] == t and sid in _job_scenes(j)
                  and j["imported"] and not _ended(j)]
         if not music:
-            return "music_run" if _pending_scene_jobs(rec, t, sid, "music") else "music_build", (f"Write music.json for scene {sid} (\"scene\": \"{sid}\", stems with \"role\" drone, solo or phrase, "
+            arc = _arc_if_confirmed(rec, root)
+            scored = (f"The owner confirmed a score arc (route {arc['route']}): {PROG} score-arc {r} --film {i} "
+                      f"--write-specs writes scene {sid}'s music, cue and fx specs where absent; then " if _arc_scene_open(arc, sid)
+                      else "")
+            return "music_run" if _pending_scene_jobs(rec, t, sid, "music") else "music_build", (scored + f"Write music.json for scene {sid} (\"scene\": \"{sid}\", stems with \"role\" drone, solo or phrase, "
                     f"three seeds each; references/film-recipe.md), then {PROG} job music {r} --film {i} --rates "
                     f"<rates.json> --spec music.json (stems already made for this scene: {PROG} adopt {r} --spec "
                     "adopt.json, 0 CU)")
@@ -4030,23 +4034,69 @@ def cmd_job(args):
     return _cmd_job(args)
 
 
+def _confirmed_input(rec, slot, *, needed=False, whole=False):
+    """The owner-confirmed input for a film-stage consumer (makeinputs.require): None when the title has no proposal
+    for the slot, or Stop naming the exact owner command when it is proposed and not confirmed (a proposal is never
+    used). makeinputs imports this module, so it is imported here."""
+    from . import makeinputs
+    try:
+        return makeinputs.require(rec, rec.root, slot, needed=needed, whole=whole)
+    except makeinputs.Unconfirmed as e:
+        raise Stop(str(e), e.command) from None
+
+
+def _arc_if_confirmed(rec, root):
+    """The confirmed score arc (route as the owner chose it) for step texts and orchestrate's argv: None when there is
+    no arc proposal or the owner has not confirmed it. Never a gate and never raises."""
+    from . import makeinputs
+    try:
+        if makeinputs.read_proposal(root, "score_arc")[0] is None:
+            return None
+        return makeinputs.resolved(rec, root, "score_arc")
+    except (ValueError, OSError, KeyError, TypeError):
+        return None
+
+
+def _arc_scene_open(arc, sid) -> bool:
+    """The confirmed arc scores scene `sid`: it is one of the arc's scenes and not already scored."""
+    return bool(arc) and sid in (arc.get("scenes") or {}) and sid not in (arc.get("skip_scenes") or [])
+
+
+def _music_route_gate(rec, spec_path):
+    """A Colab/Modal (ACE-Step) music job under a title that has a score arc: the arc must be confirmed, and a scene the
+    owner confirmed for the local vcsl route is never built as a paid job. A title with no arc proposal is unchanged."""
+    arc = _confirmed_input(rec, "score_arc")
+    try:
+        spec = _json(spec_path)
+    except (OSError, ValueError):
+        return          # an unreadable spec is refused by the plan, as before
+    sid = spec.get("scene") if isinstance(spec, dict) and isinstance(spec.get("scene"), str) else None
+    if arc and arc.get("route") == "vcsl" and sid and _arc_scene_open(arc, sid):
+        raise Stop(f"job not built: the owner confirmed the vcsl (local) score route for scene {sid}; a paid music job "
+                   "would spend against it", f"{PROG} job music --root {rec.root} --film <n> --rates <rates.json> "
+                   f"--spec specs/{sid}.music.json --local (0 CU), or the owner re-confirms the arc with --choose ace-step")
+
+
 def _local_music_job(rec, args):
-    """job music --local: the arc's stems composed in-process from the CC0 VCSL samples (compose.render) into
-    jobs/<id>/outputs, as an inert music job with route "local". 0 CU and 0 US$: nothing is reserved and no ledger row
-    is written. `import` brings it in as it does any music job. --spec: {"scene", "seconds", "arc": <score arc json,
-    relative to the spec; default make/inputs/score-arc.json>, "edges"?: [scorearc.edge_cues rows]}."""
+    """job music --local: the owner-confirmed arc's stems composed in-process from the CC0 VCSL samples
+    (compose.render) into jobs/<id>/outputs, as an inert music job with route "local". 0 CU and 0 US$: nothing is
+    reserved and no ledger row is written. `import` brings it in as it does any music job. The arc is
+    makeinputs.resolved(score_arc) (the route the owner confirmed), refused when it is only proposed. --spec:
+    {"scene", "seconds", "edges"?: [scorearc.edge_cues rows]}."""
     if args.kind != "music":
         raise Stop(f"--local composes a music job only, not {args.kind}", "Drop --local, or build a music job")
     if not args.spec:
         raise Stop("a local music job needs --spec", 'Write {"scene": "<scene id>", "seconds": <n>, "arc": "<arc.json>"}')
     doc = _json(args.spec)
     sid, seconds = doc.get("scene"), doc.get("seconds")
-    arc_path = Path(args.spec).resolve().parent / doc["arc"] if doc.get("arc") else rec.root / "make" / "inputs" / "score-arc.json"
+    if "arc" in doc:
+        raise Stop("job not built: a local music spec names no arc: the arc composed is the owner's confirmed one",
+                   "Drop \"arc\" from the spec (score-arc --write-specs writes it without)")
+    arc = _confirmed_input(rec, "score_arc", needed=True)   # the owner's confirmed arc and route, never the proposal file
     try:
-        arc = _json(arc_path)
         compose.check_arc(arc, sid, seconds)
     except (OSError, ValueError) as e:
-        raise Stop(f"job not built: {e}", "Pass the scene's score arc (vcsl route) and its seconds")
+        raise Stop(f"job not built: {e}", "Pass the scene's seconds, a scene of the confirmed vcsl score arc")
     errs = compose.check_kit()
     if errs:
         raise Stop("job not built: the VCSL sample kit does not verify: " + "; ".join(errs),
@@ -4088,6 +4138,8 @@ def _cmd_job(args):
         raise Stop("reel_clips jobs belong to one reel", "Pass --reel <n>")
     target = (AUDITION_TARGET if kind == "narration" and args.audition
               else f"reel-{args.reel}" if args.reel else _film_target(args.film))
+    if kind == "music" and args.spec:
+        _music_route_gate(rec, args.spec)   # before the plan: a vcsl spec carries no items to plan
     plan = _job_plan(rec, args, kind, target)
     spec, items, bound = plan["spec"], plan["items"], plan["bound"]
     if args.list_units:  # for writing directions.json: the keys this job would use; nothing built
@@ -9608,6 +9660,18 @@ def _print_forced_stretches(sp, timing, limit):
               "and R12; the owner decides")
 
 
+def _pace_notes(rec, sp) -> list:
+    """`P?` lines for plan-shots from the owner's confirmed style pack (stylepacks.pace_advice), [] for a title with no
+    pack proposal. A pack that is only proposed gives one line naming the owner's command and no advice: the
+    proposal is never used. Advice only: it changes no check or validate result and never refuses."""
+    from . import stylepacks
+    try:
+        pk = _confirmed_input(rec, "style_pack")
+    except Stop as e:
+        return [f"P?: the style pack is proposed, not confirmed, so there is no pace advice ({e.next_action})"]
+    return stylepacks.pace_advice(sp, pk["definition"]) if pk else []
+
+
 def cmd_plan_shots(args):
     rec = _record(args.root)
     if args.approve and not (args.by and args.reviewer):
@@ -9672,6 +9736,8 @@ def cmd_plan_shots(args):
         for line in shotplan.episode_advice(sp, inp.get("timing") or [], bool(ep and ep["scenes"][0] == args.scene),
                                             bool(mark.get("episode_end"))):
             print(f"{line}.")
+    for line in _pace_notes(rec, sp):   # soft, like R7?: never a refusal, never part of `found`
+        print(line)
     hard = [c for c, _ in found if not c.endswith("?")]
     try:
         usd = (f"estimated Modal cost per scene: US${_scene_usd(sp, rates):.2f} "
@@ -10992,6 +11058,107 @@ def cmd_make_confirm(args):
     return makeinputs.cmd_make_confirm(args)
 
 
+EDGE_FX_DB = cue.STEM_DB["phrase"]     # an edge sting sits at the level of the cue's own melodic stem
+
+
+def _measured_s(film_dir, sc) -> float:
+    """A scene's measured length (scene-timing, or its shot plan) when there is one, else the plan's estimate."""
+    return episodes._scene_seconds(film_dir, sc["scene_id"]) or float(sc["seconds"])
+
+
+def _arc_edges(films, film_dir, arc):
+    """[scorearc.edge_cues rows] of film `films`'s scenes on its episodes plan, each with the scene's start (s on
+    the scene timeline, no title card) and length; [] when the film has no episodes plan."""
+    from . import scorearc
+    eps = episodes.read_plan(film_dir)
+    if not eps:
+        return [], {}
+    secs = {sc["scene_id"]: _measured_s(film_dir, sc) for sc in films}
+    order = [sid for e in eps["episodes"] for sid in e["scenes"]]
+    starts, t = [], 0.0
+    for sid in order:
+        starts.append(t)
+        t += secs[sid]
+    rows = scorearc.edge_cues(arc, eps, starts, [secs[sid] for sid in order])
+    return rows, dict(zip(order, starts))
+
+
+def cmd_score_arc(args):
+    """score-arc --root R --film N [--write-specs]: the owner-confirmed score arc, scene by scene for film N. With
+    --write-specs, the scene's music spec (ACE-Step items, or the vcsl scene/seconds/edges for `job music --local`),
+    its cue spec (tonic from the motif) and its fx spec (the edge stings) are written, each only where the file is
+    absent. Refused without a confirmed arc. Never confirms, spends or composes anything."""
+    from . import scorearc
+    rec = _record(args.root)
+    arc = _confirmed_input(rec, "score_arc", needed=True)
+    films = _plan(rec)["plan"]["films"]
+    if not 1 <= args.film <= len(films):
+        raise Stop(f"film {args.film} is not in the plan ({len(films)} films)", f"{PROG} status --root {rec.root}")
+    scs = films[args.film - 1]["scenes"]
+    film_dir = rec.root / "film" / _film_target(args.film)
+    route, skip, motif = arc["route"], list(arc.get("skip_scenes") or []), arc["motif"]
+    print(f"Score arc (confirmed by the owner): route {route}, motif seed {motif['seed']}, {motif['tonic']} "
+          f"{motif['mode']} at {motif['tempo_bpm']:g} bpm.")
+    priced = None
+    if route == scorearc.ROUTE_PAID:   # the build prices the jobs with the very function the quote used
+        rates = _plan_rates(args, _title_config(rec.root))
+        if rates is None:
+            raise Stop("the ACE-Step route is paid and needs rates.json to price its music jobs",
+                       f"Pass --rates <rates.json> (or name it in orchestrate.json)")
+        try:
+            priced = scorearc.music_jobs(arc, _plan(rec), rates)
+        except ValueError as e:
+            raise Stop(str(e), "Record a measured music rate in rates.json, or the owner re-confirms the arc with --choose vcsl")
+        print(f"{len(priced)} ACE-Step music job(s), about US${sum(j['usd'] for j in priced):.2f} and "
+              f"{sum(j['cu'] for j in priced):.1f} CU (rates.json music, an ESTIMATE until measured).")
+    try:
+        edges, start_of = _arc_edges(scs, film_dir, arc)
+    except (KeyError, ValueError) as e:
+        raise Stop(f"the episode edges cannot be placed: {e}", f"{PROG} episodes --root {rec.root} --film {args.film}")
+    if skip:
+        print(f"Already scored, left alone: {', '.join(s_ for s_ in skip if s_ in {sc['scene_id'] for sc in scs}) or 'none in this film'}.")
+    from . import orchestrate
+    slug = rec.data["title_slug"]
+    wrote = []
+    for sc in scs:
+        sid, secs = sc["scene_id"], _measured_s(film_dir, sc)
+        if not _arc_scene_open(arc, sid):
+            print(f"  {sid}: " + ("already scored; the arc never touches it" if sid in skip else "not in the arc"))
+            continue
+        pal = arc["scenes"][sid]
+        mine = [e for e in edges if e["scene"] == sid]
+        print(f"  {sid}: {pal['mood']} ({pal['palette']['instrumentation']}, {pal['palette']['tonic']} "
+              f"{pal['palette']['mode']}, {pal['palette']['tempo_bpm']:g} bpm), {secs:g} s"
+              + (f"; edge: {', '.join(e['kind'] for e in mine)}" if mine else ""))
+        if not args.write_specs:
+            continue
+        specs = rec.root / "specs"
+        job = orchestrate._job_id(slug, "music", sid)
+        if route == scorearc.ROUTE_PAID:
+            music = scorearc.music_spec(arc, sid, float(sc["seconds"]))   # the seconds the quote and build price
+        else:
+            music = {"scene": sid, "seconds": secs, **({"edges": mine} if mine else {})}
+        files = {f"{sid}.music.json": music, f"{sid}.cue.json": {"tonic": motif["tonic"]}}
+        if mine and route == scorearc.ROUTE_LOCAL:   # the stings are composed by the local route into music/<job>/
+            files[f"{sid}.fx.json"] = {"foley": [
+                {"path": f"../music/{job}/{compose.edge_key(sid, e['kind'])}.wav", "at": round(e["at_s"] - start_of[sid], 6),
+                 "gain_db": EDGE_FX_DB, "fin": 0.0, "fout": 0.0} for e in mine]}
+            files[f"{sid}.cue.json"]["fx"] = f"specs/{sid}.fx.json"
+        for name, doc in files.items():
+            if (specs / name).exists():
+                print(f"    specs/{name} exists; left as it is")
+            else:
+                _write_json(specs / name, doc)
+                wrote.append(f"specs/{name}")
+    if args.write_specs:
+        print(f"Wrote {len(wrote)} file(s): {', '.join(wrote) or 'none'}.")
+    how = ("job music --local (0 CU, composed here from the CC0 VCSL samples)" if route == scorearc.ROUTE_LOCAL
+           else "job music --rates <rates.json> (the priced ACE-Step jobs above)")
+    print(f"Next: {PROG} " + (f"score-arc --root {rec.root} --film {args.film} --write-specs, then {PROG} " if not args.write_specs else "")
+          + f"{how} --root {rec.root} --film {args.film} --spec specs/<scene>.music.json for each scene")
+    return 0
+
+
 def cmd_make(args):
     from . import make   # make imports this module
     return make.cmd_make(args)
@@ -11005,7 +11172,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven,
             "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
             "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing, "episodes": cmd_episodes, "shot-score": cmd_shot_score,
-            "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate, "make-quote": cmd_make_quote, "make-confirm": cmd_make_confirm,
+            "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate, "make-quote": cmd_make_quote, "make-confirm": cmd_make_confirm, "score-arc": cmd_score_arc,
             "exchange-stage": cmd_exchange_stage, "exchange-collect": cmd_exchange_collect,
             "modal-reconcile": cmd_modal_reconcile,
             "retouch": cmd_retouch, "retouch-undo": cmd_retouch_undo,
@@ -11417,6 +11584,12 @@ def _parser():
     s.add_argument("--quote")
     s.add_argument("--choose", help="with --record: the owner's own pick where the proposal has none (a style pack id, "
                                     "<speaker>=<roster label>,... for missing cast voices, or a score route)")
+    s = add("score-arc", help="the owner-confirmed score arc for one film: each scene's plan; --write-specs writes its "
+                              "music, cue and fx specs where absent (never overwrites)")
+    s.add_argument("--film", type=int, default=1)
+    s.add_argument("--write-specs", action="store_true", help="write specs/<scene>.music.json, .cue.json and .fx.json "
+                                                              "where the file is absent")
+    s.add_argument("--rates", help="rates.json (the ACE-Step route prices its music jobs; default: orchestrate.json's)")
     s = add("cue", help="per-scene music cue and film mix from ACE-Step stems (peak silence, smooth ducking)")
     s.add_argument("--film", type=int, default=1)
     s.add_argument("--scene")

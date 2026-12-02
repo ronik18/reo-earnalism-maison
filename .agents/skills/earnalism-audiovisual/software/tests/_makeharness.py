@@ -667,7 +667,14 @@ class Actors:
             return True
         m = re.search(r"Write specs/(\S+?)\.(music)\.json", text)
         if m:
-            self.write_specs(m.group(2), [m.group(1)])
+            if "The owner confirmed a score arc" in text:   # the operator's own command writes the arc's specs (never over a file)
+                self._cli("score-arc", "--root", self.h.root, "--film", 1, "--write-specs", "--rates", self.h.rates)
+            else:
+                self.write_specs(m.group(2), [m.group(1)])
+            return True
+        m = re.search(r"was composed locally .*?operator imports it \(.*? import (\S+) --root \S+ --from (\S+)\)", text)
+        if m:   # a local job's zero-spend import is the operator's own step, as for any job
+            self._cli("import", m.group(1), "--root", self.h.root, "--from", m.group(2))
             return True
         m = re.search(r"Write specs/(\S+?)\.cue\.json", text)
         if m:

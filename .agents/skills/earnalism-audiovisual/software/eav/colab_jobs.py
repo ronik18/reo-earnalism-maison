@@ -1054,6 +1054,25 @@ def job_items(kind: str, spec: dict) -> int:
     return len(spec.get("shots" if kind == "reel_clips" else "items") or [])
 
 
+def _confirmed_pack(record):
+    """{id, version, sha256, prefix} of the style pack the owner confirmed for this title, None when the title has
+    no style pack proposal. ValueError (naming the owner's make-confirm command) when a pack is proposed and not
+    confirmed: a proposal is never used. The makeinputs import is local (it imports the cli, which imports this)."""
+    root = getattr(record, "root", None)
+    if root is None:
+        return None
+    from . import makeinputs
+    try:
+        doc = makeinputs.require(record, root, "style_pack")
+    except makeinputs.Unconfirmed as e:
+        raise ValueError(f"{e}; owner runs: {e.command}") from None
+    if doc is None:
+        return None
+    d = doc["definition"]
+    return {"id": doc["pack"], "version": d["version"], "sha256": doc["sha256"],
+            "prefix": d["visual"]["prompt_prefix"]}
+
+
 def _check_prompt(kind: str, key, prompt) -> None:
     """Positive-only wording and the house style, as for stills (references/visual-style.md)."""
     if not isinstance(prompt, str) or not prompt.strip():
@@ -1666,6 +1685,7 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
     if kind == "stills":
         _check_model(kind, spec, STILLS_REPO)
         items, files = [], {}
+        pack = _confirmed_pack(record)      # None for a title with no style pack proposal: the prompts are as before
         for s in spec["items"]:
             clash = [w for w in STYLE_CONFLICTS if w in s["prompt"].lower()]
             if clash:
@@ -1675,6 +1695,8 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
                 raise ValueError(f"stills key {s['key']!r} ends like a candidate file (--cN); "
                                  "use candidates instead")
             prompt = s["prompt"].rstrip() + " " + HOUSE_STYLE
+            if pack:     # the owner's confirmed pack: prefix, then the content, then the house style
+                prompt = pack["prefix"] + " " + prompt
             tokens = estimate_t5_tokens(prompt)  # look_first reorders the same tokens
             if tokens > T5_ESTIMATE_LIMIT:
                 raise ValueError(f"stills prompt {s['key']!r} (with the house style) is about {tokens} tokens "
@@ -1701,7 +1723,9 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
         if not items:
             raise ValueError("no stills requested")
         period_check = _period_check(record, spec)
-        return {"payload": {"items": items, **_scenes_payload(spec)}, "files": files, "repo": STILLS_REPO,
+        return {"payload": {"items": items, **_scenes_payload(spec),
+                            **({"style_pack": {k: pack[k] for k in ("id", "version", "sha256")}} if pack else {})},
+                "files": files, "repo": STILLS_REPO,
                 "revision": "resolved-at-run-time", "steps": STILLS_STEPS, "compute": compute,
                 "period_check": period_check}
     if kind == "music":

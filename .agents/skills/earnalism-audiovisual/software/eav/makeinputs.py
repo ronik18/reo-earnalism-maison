@@ -240,6 +240,37 @@ def resolved(rec, root, slot, packs_dir=None):
     return None if doc is None else _proposed(slot, doc)
 
 
+class Unconfirmed(ValueError):
+    """A film-stage consumer found a proposal the owner has not confirmed (or none at all). `command` is the exact
+    owner command to run (or the make run that proposes it): the consumer refuses and names it, and never uses the
+    proposal."""
+
+    def __init__(self, slot, message, command):
+        super().__init__(message)
+        self.slot, self.command = slot, command
+
+
+def require(rec, root, slot, packs_dir=None, *, needed=False, whole=False):
+    """The owner-confirmed `slot` as `resolved` returns it, for a film-stage consumer: None when the title has no
+    proposal for the slot (the consumer then behaves exactly as before P3), the confirmed input when the owner
+    confirmed the current proposal, else Unconfirmed naming the owner's make-confirm command. A proposal, a stale
+    confirmation or a forged state file is never used. With `needed` a missing proposal is refused as well (the
+    consumer has no pre-P3 behaviour to fall back to) and names the make run that proposes it. `whole` returns the
+    whole confirmed document (`resolved_doc`) instead of its `proposed` part."""
+    if read_proposal(root, slot)[0] is None:
+        if needed:
+            raise Unconfirmed(slot, f"the title has no {slot} proposal, so there is nothing for the owner to confirm",
+                              f"{cli.PROG} make --root {root}")
+        return None
+    got = (resolved_doc if whole else resolved)(rec, root, slot, packs_dir)
+    if got is not None:
+        return got
+    step = STEP[slot]
+    read, record_cmd, need = confirm_commands(root, step)
+    raise Unconfirmed(slot, f"the {slot} is proposed but the owner has not confirmed it (a proposal is never used); "
+                      f"the owner reads it with: {read}", f"{record_cmd}{need}")
+
+
 def _missing_voices(doc) -> list:
     return list(doc.get("missing") or [])
 

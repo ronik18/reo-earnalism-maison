@@ -472,6 +472,11 @@ def _run_steps(rec, root, config, i, t, sid, state, text, ledger, rates, month) 
                             "supersede it yourself (orchestrate never files it for Modal nor puts it in a Colab "
                             "prompt)", None, jid))
             continue
+        if cli._build_route(j) == "local":   # composed on this machine: no Colab batch, no Modal request, 0 CU
+            out.append(Step(sid, state, OPERATOR, f"{jid} was composed locally from the CC0 VCSL samples (0 CU, 0 US$): "
+                            f"the operator imports it ({cli.PROG} import {jid} --root {root} --from "
+                            f"{Path(root) / 'jobs' / jid / 'outputs'}); orchestrate never imports", None, jid, "local"))
+            continue
         req_path = modal_requests.request_path(root, jid)
         req = modal_requests.read_request(req_path) if req_path.is_file() else None
         if req is not None and req["status"] in modal_requests.OPEN:
@@ -560,6 +565,9 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held, st=No
         if not config.get("rates"):
             return [Step(sid, state, OPERATOR, "orchestrate.json names no rates.json", None, jid)]
         argv = ["job", kind, *r, "--film", str(i), "--rates", config["rates"], "--spec", str(spec), "--job-id", jid]
+        if kind == "music" and (arc := cli._arc_if_confirmed(rec, root)) and cli._arc_scene_open(arc, sid) \
+                and arc.get("route") == "vcsl":   # the owner's confirmed local route: composed here, 0 CU
+            argv += ["--local"]
         if kind == "stills" and cli.stills_candidates_set(root, config):   # owner, 30 Nov: "1 candidate per shot"
             argv += ["--candidates", str(cli.stills_candidates(root, config))]
         if json.dumps(argv) in held:
