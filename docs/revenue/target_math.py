@@ -43,8 +43,26 @@ def contrib_in(m, a, registered=True):
     return net*(1-PAY_FEE)*(1-REFUNDS) - VAR_COST
 def contrib_usd(m):                     # Paddle merchant of record, annual not modelled separately (assumed same monthly-equivalent)
     return ((m*(1-PADDLE_PCT) - PADDLE_FIX)*(1-REFUNDS) - 0.05) * USD_INR
-NEED = (TARGET/(1-0.30) + FIXED)        # contribution needed per month at 30% tax
-print(f"\ncontribution needed per month at 30% tax: INR {NEED:,.0f}")
+def tax_new_regime(income):
+    """Individual new regime, tax year 2026-27, as set out in the accountant's advisory (2 Dec 2026): slabs, surcharge 10% above 50 L,
+    15% above 1 Cr, 25% above 2 Cr (no marginal relief modelled), cess 4%. Reproduces INR 33,72,720 at INR 1.08 Cr."""
+    slabs = ((400_000, 0.0), (800_000, 0.05), (1_200_000, 0.10), (1_600_000, 0.15), (2_000_000, 0.20), (2_400_000, 0.25), (float('inf'), 0.30))
+    tax, low = 0.0, 0.0
+    for top, rate in slabs:
+        if income > low: tax += (min(income, top) - low) * rate
+        low = top
+    sur = 0.25 if income > 20_000_000 else 0.15 if income > 10_000_000 else 0.10 if income > 5_000_000 else 0.0
+    return tax * (1 + sur) * 1.04
+def pretax_for_net(net_annual):
+    lo, hi = net_annual, net_annual * 3
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        if mid - tax_new_regime(mid) < net_annual: lo = mid
+        else: hi = mid
+    return hi
+PRE_ANNUAL = pretax_for_net(TARGET * 12)
+NEED = PRE_ANNUAL / 12 + FIXED          # contribution needed per month: pre-tax profit at the accountant's new-regime tax + fixed costs
+print(f"\npre-tax profit for INR 9 L/month NET (new regime, progressive): INR {PRE_ANNUAL/12:,.0f}/month (tax INR {tax_new_regime(PRE_ANNUAL):,.0f}/yr, effective {tax_new_regime(PRE_ANNUAL)/PRE_ANNUAL:.1%}); contribution needed per month incl. fixed costs: INR {NEED:,.0f}")
 ladder = []
 for name, m, a in (("IN 99/999 (today's plan)",99,999),("IN 149/1499",149,1499),("IN 199/1999",199,1999),("IN 249/2499",249,2499),("IN 299/2999",299,2999)):
     c = contrib_in(m, a); ladder.append((name, round(c), round(NEED/c)))

@@ -22,10 +22,10 @@ Resource order: Reuse > Repair > Optimize > Integrate > Extend > Build > Purchas
 ## 2. The gap (computed: `python3 docs/revenue/target_math.py`, output `docs/revenue/REVENUE_MODEL.csv`)
 INR 9 L/month NET after tax needs about INR 12.6 L/month contribution at 25% tax (INR 9.6 L at 0%; entity type unknown).
 At INR 72 contribution per paying member (INR 99/999 plan mix, 18% GST, fees, refunds, infra; assumptions, low-medium confidence):
-13,300 to 18,600 paying members. At 2-3% free-to-paid that is 440,000 to 930,000 monthly active users. LTV about INR 900; payback-safe CAC under INR 430.
+13,300 to 19,300 paying members. At 2-3% free-to-paid that is 440,000 to 930,000 monthly active users. LTV about INR 900; payback-safe CAC under INR 430.
 Verdict: NOT supported by current evidence for 2027 on the INR 99 B2C Pass alone. The year-1 model total (INR 12.9 L for the year) is about
 1/9 of ONE month of the target. It becomes plausible only if ARPU rises (higher tiers, diaspora USD, B2B/CSR, licensing) AND audience compounds.
-Highest-leverage hypotheses (all unvalidated): (a) the approved US/UK tier (US$3.99) needs about 4,800 members at 30% tax, not 18,600 (ARPU about 4x);
+Highest-leverage hypotheses (all unvalidated): (a) the approved US/UK tier (US$3.99) needs about 5,000 members after the advisory's tax, not 19,300 (ARPU about 4x);
 (b) one catalogue licence deal (Storytel/Kuku/Pocket FM) is unmodelled upside; (c) classroom/CSR seats at INR 200/yr need about 90,000 seats.
 
 ## 3. Critical path (fastest credible)
@@ -36,8 +36,8 @@ Highest-leverage hypotheses (all unvalidated): (a) the approved US/UK tier (US$3
 Go/no-go: published film under 2,000 views/month after 3 months, or Pass conversion under 1% of MAU, invalidates the base case.
 
 ## 4. Owner decisions (2 Dec 2026) and what they mean
-- **Tax basis:** proprietorship, about 30%. At 30% the target needs about 18,600 India members (INR 99/999 plan) or about 4,800 US/UK members
-  (US$3.99, already approved 28 Nov, Paddle merchant of record; INR 279 contribution each), or a mix. Model keeps 0/25/30% until an accountant confirms.
+- **Tax basis:** proprietorship; the accountant's advisory (2 Dec 2026, see docs/revenue/ACCOUNTANT_ANSWERS.md) computes new-regime tax of INR 52.6 L a year at the pre-tax profit needed, effective 32.8%. The target needs about 19,300 India members (INR 99/999 plan) or about 5,000 US/UK members
+  (US$3.99, already approved 28 Nov, Paddle merchant of record; INR 279 contribution each), or a mix. Model now uses the progressive new-regime tax (target_math.py).
 - **Paid Pass "sooner":** recorded as the owner's intent to end free access earlier than the 90-day data gate. Nothing is switched on or charged by this
   record. The existing path (docs/OWNER_TASKS.md): end free access (G0.5), Razorpay test mode and a sandbox payment, then LIVE only with merchant approval
   and the owner's explicit live sign-off; US/UK via Paddle, test-only until the owner says real charging starts. Open facts before live: GST registration
@@ -51,6 +51,8 @@ Go/no-go: published film under 2,000 views/month after 3 months, or Pass convers
 - Matrices written: `docs/revenue/SKILL_CAPABILITY_MATRIX.md`, `docs/revenue/CONTENT_MULTIPLICATION_MATRIX.md`. Baseline strategy PROPOSED for approval: `docs/revenue/REVENUE_STRATEGY.md`; plan: `docs/revenue/EXECUTION_ROADMAP.md`.
 
 - **Price ladder APPROVED by the owner (2 Dec 2026):** founding INR 99/999 and US$3.99/39 locked; Standard INR 149/1,499 and US$5.99/59 at 30+ titles; Plus INR 199/1,999 and US$7.99/79 at 50+ titles with tracks and certificates. Target mix: 3,000 India @199 + 2,000 US/UK @5.99 = 5,000 paying members (about 170,000 MAU at 3%). Elasticity unknown, measure by cohorts. See REVENUE_STRATEGY.md 2b.
+
+- **Accountant's advisory received (2 Dec 2026):** summarised in docs/revenue/ACCOUNTANT_ANSWERS.md (source is not a practising CA; conditional on a written CA opinion on 5 matters). Key: GST threshold INR 20 L; no GST may be shown while unregistered; voluntary registration advised before launch; new regime tax; company only above about INR 53-54 L retained profit; Paddle acceptance is a gating risk; checkout must capture billing state and country.
 
 ## 5. Done this session
 Fixes live: Google sign-in link (#95), dark-theme home (#96), Explore cards and gold Read button (#97). `eav make` design approved. ঠाকুর्দ्दा

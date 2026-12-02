@@ -2,7 +2,7 @@
 
 Status: price ladder (section 2b) APPROVED by the owner on 2 Dec 2026 ("Approve the ladder"), including the founding limit of 1,000 members and the US/UK steps above US$3.99; the rest of the baseline awaits the owner's word. Frozen once the owner approves; reopened only by new evidence that changes the economics (the gates in section 6).
 Builds on, and does not replace: `docs/superpowers/specs/2026-11-24-earnalism-revenue-strategy-design.md`. Numbers: `docs/revenue/target_math.py`.
-Target: INR 9,00,000/month NET profit after tax (proprietorship, about 30%), sustainable. Not GST registered (owner, 2 Dec 2026).
+Target: INR 9,00,000/month NET profit after tax (proprietorship, new regime: effective about 32.8% at this scale, per the accountant's advisory), sustainable. Not GST registered (owner, 2 Dec 2026).
 
 ## 1. Honest position
 
@@ -25,21 +25,21 @@ Not pursued now: paid ads (no authority, no funnel data), standalone courses and
 
 ## 2b. Recommended price ladder (computed: `python3 docs/revenue/target_math.py`, `docs/revenue/PRICE_LADDER.csv`)
 
-Contribution needed for INR 9 L net at 30% tax: INR 13.46 L/month (INR 12.86 L pre-tax profit + INR 0.6 L costs). Members needed ALONE, GST-registered
+Contribution needed for INR 9 L net after tax: INR 13.98 L/month (INR 13.38 L pre-tax profit at the new-regime tax of INR 52.6 L a year, plus INR 0.6 L costs). Members needed ALONE, GST-registered
 (18% inside the price), same fee, refund, churn and cost assumptions:
 
 | Plan (monthly / annual) | Contribution per member | Members needed alone |
 |---|---|---|
-| India INR 99 / 999 (today's reference) | INR 72 | 18,600 |
-| India INR 149 / 1,499 | INR 111 | 12,100 |
-| India INR 199 / 1,999 | INR 149 | 9,000 |
-| India INR 299 / 2,999 | INR 226 | 5,900 |
-| US/UK US$3.99 (approved 28 Nov) | INR 279 | 4,800 |
-| US/UK US$5.99 / 59 | INR 443 | 3,000 |
-| US/UK US$7.99 | INR 607 | 2,200 |
+| India INR 99 / 999 (today's reference) | INR 72 | 19,300 |
+| India INR 149 / 1,499 | INR 111 | 12,600 |
+| India INR 199 / 1,999 | INR 149 | 9,400 |
+| India INR 299 / 2,999 | INR 226 | 6,200 |
+| US/UK US$3.99 (approved 28 Nov) | INR 279 | 5,000 |
+| US/UK US$5.99 / 59 | INR 443 | 3,200 |
+| US/UK US$7.99 | INR 607 | 2,300 |
 
-**Mix that reaches the target: 3,000 India members at INR 199/1,999 plus 2,000 US/UK members at US$5.99 = 5,000 paying members**
-(INR 13.3 L contribution). At 3% free-to-paid that is about 170,000 monthly active users, against about 620,000 on the INR 99 plan alone.
+**Mix that reaches the target: 3,000 India members at INR 199/1,999 plus about 2,150 US/UK members at US$5.99 = about 5,150 paying members**
+(INR 14.0 L contribution). At 3% free-to-paid that is about 170,000 monthly active users, against about 650,000 on the INR 99 plan alone.
 
 **Price only helps if conversion holds.** MAU needed is flat if demand elasticity is about 1, falls 20-45% if buyers are price-insensitive
 (e about 0.5) and rises 20-190% if they are price-sensitive (e 1.5-2). Elasticity for a new Bengali catalogue is unknown, so it must be measured,
