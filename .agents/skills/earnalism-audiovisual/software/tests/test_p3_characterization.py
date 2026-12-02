@@ -75,7 +75,10 @@ def quote_figures(tmp: Path, slug: str) -> dict:
 
 
 def p2_waits(slug: str) -> list:
-    return [[r["stage"], r["gate"], r["waiting_on"]] for r in load_golden(slug)["transcript"]]
+    """The golden's waits with the P3 owner input waits (the make-confirm rows, no gate) taken out: what is left is
+    the P2 transcript, unchanged."""
+    return [[r["stage"], r["gate"], r["waiting_on"]] for r in load_golden(slug)["transcript"]
+            if "make\\-confirm" not in r["next_pattern"]]
 
 
 # ------------------------------------------------------------------------------------------------ the tests

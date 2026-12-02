@@ -24,7 +24,10 @@ KINDS = {"the-selfish-giant": "maison_export", "thakurda": "maison_export", "tex
          "series-tides": "series"}
 ADAPTERS = ("text-giant", "series-tides")
 ROOT_TOKEN, SHA_TOKEN, TMP_TOKEN = "@@ROOT@@", "@@SHA@@", "@@TMP@@"
-OWNER_ORDER = ["G2", "G3", "G2", "pick", "G5", "G6"]   # the owner's waits, in design section 4.7 order (see test below)
+# the owner's waits, in design section 4.7 order (see test below): P3 first has the owner confirm the treatment with its
+# style pack, the cast and the score arc (three steps, R7), each a wait with no gate, then the quote and the rest as in P2
+INPUT_WAITS = [("quote", None, "owner")] * 3
+OWNER_ORDER = ["confirm", "confirm", "confirm", "G2", "G3", "G2", "pick", "G5", "G6"]
 
 
 # ------------------------------------------------------------------------------------------------ golden plumbing
@@ -112,7 +115,8 @@ def owner_waits(h, rows) -> list:
     out = []
     for r in rows:
         if r["waiting_on"] == "owner":
-            out.append(r["gate"] or ("pick" if "eav.cli pick" in r["next"] else "estimate"))
+            out.append(r["gate"] or ("confirm" if "make-confirm --root" in r["next"] else
+                                     "pick" if "eav.cli pick" in r["next"] else "estimate"))
     return out
 
 
@@ -153,7 +157,8 @@ def test_fixture_sources_are_clean_cuts_that_plan_to_two_scenes(slug):
 
 def test_selfish_giant_reaches_first_owner_wait(tmp_path):
     row = Harness(tmp_path, "the-selfish-giant").step()
-    assert (row["stage"], row["waiting_on"], row["gate"]) == ("quote", "owner", "G2")
+    assert (row["stage"], row["waiting_on"], row["gate"]) == ("quote", "owner", None)   # the treatment, before the quote
+    assert "make-confirm" in row["next"] and "treatment+style_pack" in row["next"]
 
 
 def test_selfish_giant_transcript_matches_golden(walked):
@@ -177,7 +182,8 @@ def test_thakurda_transcript_matches_golden(walked):
     assert [(x["lang"], x["label"]) for x in state["langs"]] == [("bn", None), ("en", "AI translation")]
     events = [e["detail"] for e in Record.load(h.root).data["events"] if (e["stage"], e["result"]) == make.QUOTE_EVENT]
     assert events[0]["accepted_incomplete"] is True and events[0]["langs"] == ["bn"]   # the owner accepted it incomplete
-    assert [x["what"] for x in h.log if x["actor"] == "owner"][:2] == ["G2", "G3"]   # the owner, not make, decided it
+    assert [x["what"] for x in h.log if x["actor"] == "owner" and not x["what"].startswith("confirm")][:2] == [
+        "G2", "G3"]   # the owner, not make, decided it
     assert_matches_golden(h, rows)
     assert owner_waits(h, rows) == OWNER_ORDER
 
@@ -212,7 +218,10 @@ def test_every_owner_wait_is_reached_by_make_not_skipped(walked, slug):
     assert len(holds) == 1 and holds[0]["detail"]["by"] == OWNER
     assert [e["detail"]["by"] for e in events if (e["stage"], e["result"]) == make.QUOTE_EVENT] == [OWNER] * len(
         [e for e in events if (e["stage"], e["result"]) == make.QUOTE_EVENT])
-    assert not [e for e in events if e["stage"] == "make" and e["result"] != "quote_decided" and "by" in e["detail"]]
+    inputs = [e for e in events if (e["stage"], e["result"]) == make.INPUT_EVENT]   # the owner's three confirmations
+    assert len(inputs) == 3 and all(e["detail"]["by"] == OWNER for e in inputs)
+    assert not [e for e in events if e["stage"] == "make" and e["result"] not in ("quote_decided", "input_confirmed")
+                and "by" in e["detail"]]
     st = makestate.load(h.root)
     assert st["gates"]["G2"]["status"] == st["gates"]["G3"]["status"] == st["gates"]["G5"]["status"] == "passed"
     if slug in ADAPTERS:   # G1 was passed by the rights file the scripted owner wrote, never by make
@@ -277,7 +286,7 @@ def test_concurrent_make_in_harness(tmp_path):
     finally:
         slow.release.set()
         t.join(30)
-    assert first["row"]["gate"] == "G2" and slow.plans == 1   # exactly one ran
+    assert (first["row"]["gate"], first["row"]["waiting_on"]) == (None, "owner") and slow.plans == 1   # exactly one ran
     assert len([e for e in Record.load(h.root).data["events"] if e["stage"] == "make" and e["result"] == "run_started"]) == 1
     h.runs = 0
     rows = h.drive(until_gate="G6")
@@ -308,7 +317,7 @@ def test_goldens_keep_every_wait_of_p1(slug):
             if r["waiting_on"] in ("owner", "reviewer", "root", "compute")]
     g1 = {"text-giant": [("source", "G1", "owner")],
           "series-tides": [("source", "G1", "reviewer"), ("source", "G1", "owner")]}.get(slug, [])
-    assert kept == g1 + P1_WAITS   # an adapter source adds only its G1 waits in front
+    assert kept == g1 + INPUT_WAITS + P1_WAITS   # an adapter source adds only its G1 waits; P3 adds the three input waits
 
 
 # ------------------------------------------------------------------------------------------------ Task 9: text and series
@@ -328,7 +337,7 @@ def test_text_source_g1_waits_until_owner_evidence(tmp_path):
     h.actors.owner.write_rights()   # the scripted owner supplies the evidence
     assert [x["actor"] for x in h.log] == ["owner"]
     row = h.step()
-    assert (row["stage"], row["gate"], row["waiting_on"]) == ("quote", "G2", "owner")
+    assert (row["stage"], row["gate"], row["waiting_on"]) == ("quote", None, "owner")   # the treatment confirm, then G2
     st = makestate.load(h.root)
     assert st["gates"]["G1"]["status"] == "passed" and st["source"]["rights"]["basis"] == "public_domain"
     assert (h.root / "make" / "src.json").is_file()
@@ -338,7 +347,7 @@ def test_text_giant_transcript_matches_golden(walked):
     h, rows = walked("text-giant")
     assert h.langs == ["en"] and h.kind == "text"
     assert [(r["stage"], r["gate"], r["waiting_on"]) for r in rows[:2]] == [("source", "G1", "owner"),
-                                                                           ("quote", "G2", "owner")]
+                                                                           ("quote", None, "owner")]
     assert_matches_golden(h, rows)
     assert owner_waits(h, rows) == ["G1"] + OWNER_ORDER
     # after G1 the stages are the Selfish Giant's, wait for wait
@@ -363,7 +372,7 @@ def test_series_g1_waits_for_factcheck_then_signoff(tmp_path):
     assert not (h.root / "record.json").exists()   # still before init
     h.actors.owner.write_rights()
     third = h.step()
-    assert (third["stage"], third["gate"], third["waiting_on"]) == ("quote", "G2", "owner")
+    assert (third["stage"], third["gate"], third["waiting_on"]) == ("quote", None, "owner")
     assert [x["actor"] for x in h.log] == ["owner", "reviewer", "owner"]
 
 
@@ -371,7 +380,7 @@ def test_series_tides_transcript_matches_golden(walked):
     h, rows = walked("series-tides")
     assert h.langs == ["en"] and h.kind == "series"
     assert [(r["stage"], r["gate"], r["waiting_on"]) for r in rows[:3]] == [
-        ("source", "G1", "reviewer"), ("source", "G1", "owner"), ("quote", "G2", "owner")]
+        ("source", "G1", "reviewer"), ("source", "G1", "owner"), ("quote", None, "owner")]
     assert_matches_golden(h, rows)
     assert owner_waits(h, rows) == ["G1"] + OWNER_ORDER
     assert [x["actor"] for x in h.log][:2] == ["reviewer", "owner"]   # the fact-check before the sign-off

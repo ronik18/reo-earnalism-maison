@@ -10,7 +10,7 @@ from eav import cli, make, makestate, orchestrate
 from eav.orchestrate import COMPUTE, OPERATOR, OWNER, REVIEWER, Step
 from eav.record import Record
 
-from tests._makeharness import Actors, Harness, StubRunner, no_network  # noqa: F401  (no_network: the fixture)
+from tests._makeharness import Actors, Harness, StubRunner, confirm_inputs, fixture_roster, no_network  # noqa: F401  (no_network: the fixture)
 from tests.test_cli import SOURCE, run
 from tests.test_orchestrate import Title
 
@@ -63,12 +63,17 @@ def test_fresh_root_next_is_init(tmp_path):
 
 
 def test_planned_root_without_decided_quote_waits_g2(t):
-    st = derive(t)
+    st = derive(t)   # P3: the owner's three input steps come first, then the quote
+    assert st["stage"] == "quote" and st["gates"]["G2"]["status"] == "open" and st["waiting"]["gate"] is None
+    assert st["waiting"]["input"] == "treatment" and st["waiting"]["on"] == "nobody"   # make writes the proposal
+    confirm_inputs(t.root, ["en"])
+    with fixture_roster():
+        st = derive(t)
     assert st["stage"] == "quote" and st["gates"]["G2"]["status"] == "waiting"
     assert st["gates"]["G1"]["status"] == "passed" and st["gates"]["G1"]["evidence"]["stage"] == "init"
     nxt = make.next_text(st)
     assert "make-quote --root" in nxt and "--record" in nxt and "\n" not in nxt
-    assert st["waiting"]["on"] == "owner" and st["waiting"]["gate"] == "G2"
+    assert st["waiting"]["on"] == "owner" and st["waiting"]["gate"] == "G2" and "input" not in st["waiting"]
     assert makestate.validate(st) == []
 
 
@@ -178,6 +183,11 @@ def test_forged_state_never_passes_a_gate(t):
         doc["gates"][g].update(status="passed", evidence=ev)
     makestate.write(t.root, doc)
     st = derive(t)
+    assert st["gates"]["G2"]["status"] == "open" and st["gates"]["G3"]["status"] == "open"   # the treatment wait first
+    assert st["stage"] == "quote" and st["waiting"]["input"] == "treatment"
+    confirm_inputs(t.root, ["en"])
+    with fixture_roster():
+        st = derive(t)
     assert st["gates"]["G2"]["status"] == "waiting" and st["gates"]["G3"]["status"] == "open"
     assert st["stage"] == "quote"
 
@@ -278,7 +288,8 @@ def test_fresh_run_inits_plans_and_stops_at_g2(tmp_path):
     assert [a[0] for a in out["ran"]] == ["init", "plan"] and out["ran"] == r.calls
     assert out["ran"][0][:2] == ["init", str(src)] and out["ran"][1] == ["plan", "--root", str(root)]
     assert out["exit"] == 0 and out["state"]["stage"] == "quote"
-    assert out["state"]["waiting"]["on"] == "owner" and out["state"]["waiting"]["gate"] == "G2"
+    assert out["state"]["waiting"]["on"] == "owner" and out["state"]["waiting"]["gate"] is None
+    assert out["state"]["waiting"]["input"] == "treatment"   # P3: the owner confirms the inputs, then the quote (G2)
     assert (root / "make" / "quote.json").is_file() and makestate.load(root)["stage"] == "quote"
     assert out["state"]["stages"]["init"]["attempts"] == 1 and out["state"]["stages"]["init"]["status"] == "done"
     kinds = [e["result"] for e in Record.load(root).data["events"] if e["stage"] == "make"]
@@ -462,9 +473,9 @@ def test_owner_wait_is_not_advanced_by_make(tmp_path, monkeypatch):
     monkeypatch.setattr(orchestrate, "run", lambda *a, **k: pytest.fail("make handed an owner wait to orchestrate"))
     for _ in range(2):
         out = go(root, src, rates)
-        assert out["orchestrate"] is None and out["state"]["waiting"]["gate"] == "G2"
+        assert out["orchestrate"] is None and out["state"]["waiting"]["input"] == "treatment"
     assert not [e for e in Record.load(root).data["events"] if e["stage"] == "make" and e["result"] == "stage_started"
-                and e["detail"]["stage"] not in ("init", "plan")]
+                and e["detail"]["stage"] not in ("init", "plan") and e["detail"]["argv"][0] != "propose"]
 
 
 # ------------------------------------------------------------------------------------------------ Task 7: the dry-run harness
@@ -628,7 +639,7 @@ def test_harness_spends_nothing(h):
 
 
 def test_scripted_actors_act_only_when_the_test_scripts_them(h):
-    row = h.step()
+    row = h.drive(until_gate="G2")[-1]   # the scripted owner confirms the three P3 inputs on the way
     assert row["gate"] == "G2" and row["waiting_on"] == "owner"
     again = h.step()   # make alone never decides for the owner: still waiting, nothing decided
     assert again["gate"] == "G2"
@@ -640,7 +651,7 @@ def test_scripted_actors_act_only_when_the_test_scripts_them(h):
 
 def test_harness_walks_to_g4_with_every_owner_wait_in_order(h):
     rows = h.drive(until_gate="G4")
-    owner_waits = [r["gate"] for r in rows if r["waiting_on"] == "owner"]
+    owner_waits = [r["gate"] for r in rows if r["waiting_on"] == "owner" and r["gate"]]   # (the input waits have none)
     assert owner_waits[:2] == ["G2", "G3"] and rows[-1]["gate"] == "G4" and rows[-1]["waiting_on"] == "reviewer"
     assert all(set(r) == {"run", "stage", "gate", "waiting_on", "next"} for r in rows)
     assert makestate.load(h.root)["mode"] == "dry_run"

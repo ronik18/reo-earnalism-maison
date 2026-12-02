@@ -10,13 +10,18 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import cli, episodes, makequote, makestate, orchestrate, sourcerights
+from . import cli, eleven, episodes, makeinputs, makequote, makestate, orchestrate, scorearc, sourcerights, stylepacks, treatment
 from .orchestrate import COMPUTE, OPERATOR, OWNER, REVIEWER, ROOT
 from .record import Record, sha256_file
 
 RANK = ("error", "cap", OWNER, ROOT, REVIEWER, OPERATOR, COMPUTE, "")
 QUOTE_EVENT = ("make", "quote_decided")
-MAKE_ALLOWED = ("init", "plan")   # make-quote --record and every film-estimate decision are the owner's, never make's
+INPUT_EVENT = makeinputs.EVENT   # the owner's confirmation event: written only by make-confirm --record
+PROPOSED_EVENT = ("make", "input_proposed")   # {slot, sha256, bound}: journalled each time a new proposal file is written
+STEP_SLOTS = {"treatment": ("treatment", "style_pack"), "cast": ("cast",), "score_arc": ("score_arc",)}   # one owner step each
+# make-quote --record, every film-estimate decision and make-confirm are the owner's, never make's. Proposals are built
+# in-process (makeinputs.write_proposal), never through a command.
+MAKE_ALLOWED = ("init", "plan")
 MAKE_REFUSED = orchestrate.REFUSED_FLAGS + ("--choose", "make-confirm", "--record", "--quote")   # make-confirm is the owner's
 LOCK_NAME = ".make.lock"
 JOURNAL_STAGE = "make"
@@ -272,6 +277,149 @@ def _changed_text(spec, root, langs, rec, rad, now_sha) -> str:
             f"references/sources.md) and re-runs {cmd} --rights <that file>, then runs {_rebase_cmd(root)} (owner); "
             "make never runs rebase-source")
 
+
+# ------------------------------------------------------------------------------------------------ the owner's inputs
+def _proposal_for(root, slot, rec, langs) -> dict:
+    """The proposal document `slot` should hold now, from its inputs only (pure: it writes nothing and never reads a
+    confirmation of its own slot). It dispatches on the slot, never on a pack id: the treatment over source.json, the
+    style pack that follows it, the cast and the score arc from the style pack the owner confirmed. ValueError when an
+    input it needs is missing or not confirmed."""
+    root = Path(root)
+    if slot == "treatment":
+        src = cli._json(root / "source.json")
+        ad = rec.data["source"].get("adapter")
+        return treatment.propose(None, src, ad["id"] if isinstance(ad, dict) else "maison_export", stylepacks.DIR)
+    if slot == "style_pack":
+        tdoc, tsha = makeinputs.read_proposal(root, "treatment")
+        if tdoc is None:
+            raise ValueError("no treatment proposal yet")
+        return makeinputs.style_pack_doc(tdoc, tsha)
+    chosen = makeinputs.resolved_doc(rec, root, "style_pack")
+    if chosen is None or not (chosen.get("proposed") or {}).get("definition"):
+        raise ValueError("the style pack is not confirmed yet")
+    pack = chosen["proposed"]["definition"]
+    if slot == "cast":
+        return makeinputs.cast_doc(root, list(langs), pack)
+    if slot == "score_arc":
+        _, plan, _ = eleven._root_inputs(root)
+        cast, _ = eleven._cast(root, rec, plan)
+        return scorearc.propose(root, pack, cli._json(root / "plan.json"), cast, rec.data["source"]["edition_id"])
+    raise ValueError(f"{slot!r} is not an input slot {makestate.INPUT_SLOTS}")
+
+
+def _current(root, slot, rec, langs):
+    """(fresh proposal, why it cannot be built): the proposal the slot should hold, or None and the reason."""
+    try:
+        return _proposal_for(root, slot, rec, langs), None
+    except (ValueError, OSError, KeyError, TypeError, IndexError) as e:
+        return None, _one_line(e)
+
+
+def _file_sha(root, slot):
+    try:
+        return makeinputs.read_proposal(root, slot)[1]
+    except ValueError:
+        return None   # unreadable: stale, make writes it again
+
+
+def _stale(root, slot, fresh) -> bool:
+    """True when the proposal file is missing, unreadable, edited, or its `bound` no longer matches the inputs it was
+    made from. The score arc is compared by `bound` alone: film progress after the quote (a scene scored) is not an
+    input and never reopens it."""
+    try:
+        have, sha = makeinputs.read_proposal(root, slot)
+    except ValueError:
+        return True
+    if not isinstance(have, dict) or have.get("bound") != fresh.get("bound"):
+        return True
+    return slot != "score_arc" and sha != makeinputs.sha256_doc(fresh)
+
+
+def _owner_text(root, step) -> str:
+    """The owner's confirm sentence for a step whose proposals are current: what was proposed (a proposal, not a
+    decision), the command that reads it and the exact one that records it."""
+    read, record, need = makeinputs.confirm_commands(root, step)
+    doc = makeinputs.read_proposal(root, step)[0] or {}
+    body = doc.get("proposed") if isinstance(doc.get("proposed"), dict) else {k: v for k, v in doc.items() if k != "bound"}
+    if step == "treatment":
+        pack = body.get("pack")
+        what = (f"make proposes the style pack {pack} for this source (genre {body.get('genre')}, period "
+                f"{body.get('period')})") if pack else "make proposes no style pack (none cleared the margin), so the owner chooses one"
+        who = "the owner confirms the treatment and its style pack in one step"
+    elif step == "cast":
+        who = "the owner confirms the cast"
+        if body.get("source") == "existing":
+            what = f"make proposes the existing {body.get('path')} unchanged"
+        else:
+            parts = [f"{lang}: narrator {((b or {}).get('narrator') or {}).get('label')}" + "".join(
+                f", {w} {v.get('label')}" for w, v in sorted(((b or {}).get("speakers") or {}).items()))
+                for lang, b in sorted(body.items())]
+            what = "make proposes " + "; ".join(parts)
+            if doc.get("complete") is False:
+                miss = "; ".join(f"{m['lang']} {m['speaker']}: no qualifying voice: {m['missing']}"
+                                 for m in doc.get("missing") or [])
+                what += (f". The proposal is incomplete ({miss}); the owner or root supplies the missing voice rights "
+                         "notes in references/voices-elevenlabs.json, or the owner fills every missing speaker with "
+                         "--choose")
+    else:
+        who = "the owner confirms the score arc"
+        what = (f"make proposes the {body.get('route')} route, motif seed {(body.get('motif') or {}).get('seed')}, "
+                f"{len(body.get('scenes') or {})} scene(s), {len(body.get('skip_scenes') or [])} already scored")
+    return (f"{who[0].upper() + who[1:]}: {what}; it is a proposal, not a decision. The owner reads it with {read}, "
+            f"then owner runs: {record}{need}")
+
+
+def _input_wait(root, rec, langs):
+    """(step, kind, text) for the first owner input step not confirmed on a current proposal, else None. kind
+    "propose": a proposal is missing or no longer matches its inputs (run builds it); kind "owner": the owner's confirm
+    wait. Reads only the proposal files and the record, never make/state.json."""
+    for step in makeinputs.STEPS:
+        for slot in STEP_SLOTS[step]:
+            fresh, err = _current(root, slot, rec, langs)
+            if err is not None:   # an input it needs is missing or unreadable: the owner or root fixes it
+                return step, "owner", (f"The owner or root fixes what the {step} proposal needs (make cannot propose the "
+                                       f"{slot}: {err}), then run {_make_cmd(root, langs)} again")
+            if _stale(root, slot, fresh):
+                return step, "propose", (f"Run {_make_cmd(root, langs)}: it proposes the {step} (a proposal; the owner "
+                                         "confirms it)")
+        if makeinputs.confirmation(rec, root, step) is None:
+            return step, "owner", _owner_text(root, step)
+    return None
+
+
+def _make_cmd(root, langs) -> str:
+    return f"{cli.PROG} make --root {root} --langs {','.join(langs)}"
+
+
+def _p3_applies(root, rec, decided) -> bool:
+    """The P3 input waits apply to every title except one that passed the quote before any proposal existed: a G2
+    decision with no proposal file and no confirmation is a title started before P3, and its waits stay as they were."""
+    if not decided:
+        return True
+    d = Path(root) / makeinputs.DIR
+    return any((d / f).is_file() for f in makeinputs.FILES.values()) or any(
+        (e["stage"], e["result"]) == makeinputs.EVENT for e in rec.data["events"])
+
+
+def _inputs_projection(root, rec) -> dict:
+    """{slot: entry} for every proposal file on disk, its status read from the record (proposed or confirmed). The
+    state file is never read."""
+    out = {}
+    for slot in makestate.INPUT_SLOTS:
+        try:
+            doc, sha = makeinputs.read_proposal(root, slot)
+        except ValueError:
+            continue
+        if not isinstance(doc, dict) or doc.get("schema") != makestate.INPUT_SCHEMAS[slot]:
+            continue
+        try:
+            conf = makeinputs.confirmation(rec, root, slot)
+        except (OSError, ValueError, KeyError, TypeError):
+            conf = None
+        out[slot] = {"schema": doc["schema"], "path": f"{makeinputs.DIR}/{makeinputs.FILES[slot]}", "sha256": sha,
+                     "version": str(doc.get("version") or "1"), "status": "confirmed" if conf else "proposed"}
+    return out
+
 # ------------------------------------------------------------------------------------------------ derive
 def derive(root, source, langs, config, now=None) -> dict:
     """A makestate document for this title, every stage and gate read from the record. Pure: it writes nothing and
@@ -378,10 +526,21 @@ def derive(root, source, langs, config, now=None) -> dict:
     if not (root / "plan.json").is_file():
         return finish("plan", "pending", "nobody", None, f"Run {cmd}: it plans the title ({cli.PROG} plan --root {root})")
 
-    # --- G2: the owner's decision on the whole-run quote, bound by sha
+    # --- the owner's inputs: treatment + style pack, cast, score arc, in that order, before the quote
     q = _read_quote(root)
     doc["quote"] = _quote_block(q)
     ev = _quote_decided(rec)
+    doc["inputs"] = {k: None for k in makestate.INPUT_SLOTS} | _inputs_projection(root, rec)
+    if _p3_applies(root, rec, ev):
+        pending = _input_wait(root, rec, langs)
+        if pending is not None:
+            step, kind, text = pending
+            finish("quote", "pending" if kind == "propose" else "waiting", "nobody" if kind == "propose" else OWNER,
+                   None, text)
+            doc["waiting"]["input"] = step
+            return doc
+
+    # --- G2: the owner's decision on the whole-run quote, bound by sha
     decided = ev["detail"].get("sha256") if ev else None
     if doc["quote"]:
         doc["quote"]["decided_sha256"] = decided
@@ -649,6 +808,36 @@ def _refresh_quote(root, langs, rates_path, monthly_credits, now, strict):
     return None
 
 
+def _merge_inputs(st, old, root) -> dict:
+    """The state's inputs from the proposal files and the record (derive's projection), falling back to the earlier
+    state's entry only for a slot with no file reading of its own. An earlier "confirmed" is never carried."""
+    carried = makestate.carry_inputs(old, root)
+    mine = st.get("inputs") or {}
+    return {k: mine.get(k) or ({**carried[k], "status": "proposed"} if carried[k] else None)
+            for k in makestate.INPUT_SLOTS}
+
+
+def _propose(root, step, langs, st, mode, journal) -> None:
+    """Build and write the proposals of one owner step (makeinputs.write_proposal), journalling make/input_proposed
+    for each new file. Writes the state once first when there is none, so the slot can be entered in it. Never
+    confirms, never runs a command."""
+    rec = Record.load(root)
+    try:
+        have = makestate.load(root)
+    except ValueError:
+        have = None
+    if have is None:
+        st["mode"] = mode
+        makestate.write(root, st)
+    for slot in STEP_SLOTS[step]:
+        doc = _proposal_for(root, slot, rec, langs)
+        before = _file_sha(root, slot)
+        p = makeinputs.write_proposal(root, slot, doc)
+        after = _file_sha(root, slot)
+        if after != before:
+            journal.emit(PROPOSED_EVENT[1], {"slot": slot, "sha256": after, "bound": doc.get("bound")})
+
+
 def _fill_stages(doc, journal_events, run_id):
     for e in journal_events:
         d = e["detail"]
@@ -790,6 +979,26 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
                           "G1")
                     st["gates"]["G1"].update(status="waiting", evidence=None)
                     break
+            if st["waiting"].get("input"):   # a proposal to build: in-process, one counted step, never a command
+                step = st["waiting"]["input"]
+                steps += 1
+                journal.emit("stage_started", {"stage": st["stage"], "argv": ["propose", step], "run_id": run_id})
+                try:
+                    _propose(root, step, langs, st, mode, journal)
+                except (ValueError, OSError, KeyError, TypeError) as e:
+                    journal.emit("stage_finished", {"stage": st["stage"], "exit": 1, "run_id": run_id})
+                    _hold(st, "quote", "error", OWNER, f"The {step} proposal cannot be built ({_one_line(e)}); the owner "
+                          f"or root looks at it, then run {cmd}")
+                    exit_code = 2
+                    break
+                journal.emit("stage_finished", {"stage": st["stage"], "exit": 0, "run_id": run_id})
+                st = derived()
+                if st["waiting"]["on"] == "nobody" and st["waiting"].get("input") == step:
+                    _hold(st, "quote", "error", OWNER, f"The {step} proposal did not settle after it was written; the "
+                          f"owner or root looks at {root}/{makeinputs.DIR}, then run {cmd}")
+                    exit_code = 2
+                    break
+                continue
             mine = _argv_for(st, spec, root)
             if mine is None:
                 steps += 1
@@ -868,7 +1077,7 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
         except ValueError:
             old = None
         st["mode"] = mode
-        st["inputs"] = makestate.carry_inputs((old or {}).get("inputs"), root)
+        st["inputs"] = _merge_inputs(st, (old or {}).get("inputs"), root)
         _fill_stages(st, journal.events(), run_id)
         makestate.write(root, st)
         return {"state": st, "ran": ran, "orchestrate": orch, "exit": exit_code}
@@ -945,7 +1154,7 @@ def quote_only(root, source, langs, *, rates_path, config, monthly_credits=None,
     except ValueError:
         old = None
     st["mode"] = (old or {}).get("mode", mode)
-    st["inputs"] = makestate.carry_inputs((old or {}).get("inputs"), root)
+    st["inputs"] = _merge_inputs(st, (old or {}).get("inputs"), root)
     _fill_stages(st, Journal(root).events(), (old or {}).get("run_id"))
     makestate.write(root, st)
     return {"state": st, "exit": 0}

@@ -192,9 +192,10 @@ def test_write_records_slot_as_proposed(pack, root):
 
 
 def test_arc_changes_nothing_without_confirmation():
-    """No module outside scorearc imports it: cue, mix, colab_jobs and the build never see an arc."""
+    """No module outside scorearc and make (which only PROPOSES the arc, Task 9) imports it: cue, mix, colab_jobs and
+    the build never see an arc."""
     for f in (SOFTWARE / "eav").glob("*.py"):
-        if f.name == "scorearc.py":
+        if f.name in ("scorearc.py", "make.py"):
             continue
         for node in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
             names = []

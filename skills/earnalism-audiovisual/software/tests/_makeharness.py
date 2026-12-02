@@ -422,7 +422,8 @@ class Actors:
         return self._put("factcheck.json", h.source.parent / "factcheck.json")
 
     def _cli(self, *argv):
-        code, out = _in_process(argv)
+        with mock.patch.object(eleven, "ROSTER", self.h.roster):   # the fixture roster: the real one has no rights notes
+            code, out = _in_process(argv)
         assert code == 0, f"{argv[0]} exited {code}: {out}"
         return out
 
@@ -450,6 +451,22 @@ class Actors:
             return self._cli("film-estimate", "--root", h.root, "--film", 1, "--rates", h.rates, "--record", "--by",
                              OWNER, "--quote", "go (scripted)")
         raise AssertionError(f"the scripted owner has no script for {gate}")
+
+    def owner_confirms_input(self, text, choose=None):
+        """The owner's `make-confirm --record` of the proposal a wait names, on exactly the sha the wait prints. A
+        treatment that proposes no pack needs --choose (`choose` or the first pack the wait lists)."""
+        m = re.search(r"--slot (\S+) --record --sha ([0-9a-f]{64}) ", text)
+        assert m, f"no make-confirm command in {text!r}"
+        slot, sha = m.groups()
+        self._note("owner", f"confirm {slot}")
+        extra = []
+        hint = re.search(r"--choose <([^>]+)>", text)
+        if choose is not None:
+            extra = ["--choose", choose]
+        elif hint and slot.startswith("treatment"):
+            extra = ["--choose", hint.group(1).split("|")[0]]
+        return self._cli("make-confirm", "--root", self.h.root, "--slot", slot, "--record", "--sha", sha, "--by", OWNER,
+                         "--quote", "confirmed (scripted)", *extra)
 
     def owner_picks(self, text):
         """The owner's `pick` of candidate 1 for every still of the job a `stills_pick` wait names."""
@@ -659,6 +676,29 @@ class Actors:
         return False
 
 
+def fixture_roster(path=None):
+    """The ElevenLabs roster the P3 cast is proposed from, patched to the fixture (the real one carries no rights notes)."""
+    return mock.patch.object(eleven, "ROSTER", path or FIXTURES.parent / "stylepacks" / "roster.json")
+
+
+def confirm_inputs(root, langs, roster=None, by=OWNER):
+    """The scripted owner's three confirmations (treatment with its style pack, cast, score arc) on proposals written
+    in-process, for a test that needs the title past the P3 input waits without driving make. The records are the
+    owner's own events, written by makeinputs.record_confirmation exactly as make-confirm --record would."""
+    from eav import makeinputs
+    roster = roster or FIXTURES.parent / "stylepacks" / "roster.json"
+    with mock.patch.object(eleven, "ROSTER", roster):
+        for step in makeinputs.STEPS:
+            rec = Record.load(root)
+            for slot in make.STEP_SLOTS[step]:
+                makeinputs.write_proposal(root, slot, make._proposal_for(root, slot, rec, langs))
+            choose = None
+            if step == "treatment" and makeinputs.read_proposal(root, "treatment")[0]["proposed"]["pack"] is None:
+                choose = makeinputs.stylepacks.ids()[0]
+            makeinputs.record_confirmation(rec, root, step, makeinputs._step_sha(root, step), by, "confirmed (scripted)",
+                                           choose=choose, roster_path=roster)
+
+
 # ------------------------------------------------------------------------------------------------ the harness
 class Harness:
     """A fake checkout under tmp_path (production/audiovisual/<slug>, .git, a tmp rates.json, allowance ledger,
@@ -705,6 +745,8 @@ class Harness:
         (self.root / "orchestrate.json").write_text(json.dumps({
             "rates": "../rates.json", **FRAMES, "logo": str(logo), "end_card": str(end), "burn": False, "modal": True,
             "parallel": 2}), encoding="utf-8")
+        self.roster = self.d / "voices-elevenlabs.json"
+        shutil.copyfile(FIXTURES.parent / "stylepacks" / "roster.json", self.roster)
         self.runner = StubRunner(self)
         self.providers = StubProviders(self)
         self.actors = Actors(self)
@@ -748,7 +790,8 @@ class Harness:
         """One `make.run(mode="dry_run", runner=StubRunner)`; the transcript row {run, stage, gate, waiting_on, next}."""
         self.runs += 1
         try:
-            with mock.patch.object(sourcerights, "POLICY", self.policy) if self.kind != "maison_export" \
+            with mock.patch.object(eleven, "ROSTER", self.roster), \
+                    mock.patch.object(sourcerights, "POLICY", self.policy) if self.kind != "maison_export" \
                     else nullcontext():   # the fake checkout's policy copy; the real one is never read or written
                 res = make.run(self.root, self._spec(), self.langs, rates_path=self.rates, runner=self.runner,
                                mode="dry_run", now=self.now or orchestrate.utcnow)
@@ -780,6 +823,8 @@ class Harness:
                 self.actors.owner("G1")
             elif gate == "G1" and on == "reviewer":   # the series fact-check, by the scripted reviewer
                 self.actors.reviewer.write_factcheck()
+            elif on == "owner" and gate is None and "make-confirm --root" in row["next"] and "--record" in row["next"]:
+                self.actors.owner_confirms_input(row["next"])
             elif on == "owner" and gate in ("G2", "G3", "G5"):
                 self.actors.owner(gate)
             elif on == "owner" and gate is None and "film-estimate --root" in row["next"] and "--record" in row["next"]:

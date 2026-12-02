@@ -116,13 +116,10 @@ def propose_treatment(root, src_doc, kind, packs_dir=None) -> Path:
     return write_proposal(root, "treatment", doc)
 
 
-def propose_style_pack(root, packs_dir=None) -> Path:
-    """The style pack that follows the treatment proposal: the proposed pack, or none when the treatment proposes
-    none (the owner then chooses at the treatment step). Bound to the treatment proposal's sha256."""
+def style_pack_doc(tdoc, tsha, packs_dir=None) -> dict:
+    """The style pack proposal that follows a treatment proposal (`tdoc`, whose file sha256 is `tsha`): the proposed
+    pack, or none when the treatment proposes none (the owner then chooses at the treatment step). Pure."""
     packs_dir = packs_dir or stylepacks.DIR
-    tdoc, tsha = read_proposal(root, "treatment")
-    if tdoc is None:
-        raise ValueError("no treatment proposal yet; propose the treatment first")
     pid = (tdoc.get("proposed") or {}).get("pack")
     if pid is None:
         body = {"pack": None, "path": None, "sha256": None, "definition": None}
@@ -131,21 +128,33 @@ def propose_style_pack(root, packs_dir=None) -> Path:
         body = {"pack": pid, "path": f"references/style-packs/{pid}.json", "sha256": stylepacks.sha256(pid, packs_dir),
                 "definition": stylepacks.load(pid, packs_dir)}
         reasons = [f"the style pack follows the proposed treatment ({pid}); the owner confirms both in one step"]
-    doc = {"schema": makestate.INPUT_SCHEMAS["style_pack"], "version": "1", "status": "proposal", "decision": None,
-           "bound": {"treatment": tsha}, "proposed": body, "alternatives": [], "reasons": reasons}
-    return write_proposal(root, "style_pack", doc)
+    return {"schema": makestate.INPUT_SCHEMAS["style_pack"], "version": "1", "status": "proposal", "decision": None,
+            "bound": {"treatment": tsha}, "proposed": body, "alternatives": [], "reasons": reasons}
 
 
-def propose_cast(root, langs, pack, roster_path=None) -> Path:
-    """autocast.propose is pure and writes nothing; this stores its document as the cast proposal. An existing
-    specs/cast-voices.json comes back from autocast bare and is wrapped so it is a proposal like the others."""
+def propose_style_pack(root, packs_dir=None) -> Path:
+    """The style pack that follows the treatment proposal, bound to its sha256, stored as the style_pack proposal."""
+    tdoc, tsha = read_proposal(root, "treatment")
+    if tdoc is None:
+        raise ValueError("no treatment proposal yet; propose the treatment first")
+    return write_proposal(root, "style_pack", style_pack_doc(tdoc, tsha, packs_dir))
+
+
+def cast_doc(root, langs, pack, roster_path=None) -> dict:
+    """autocast.propose is pure and writes nothing; an existing specs/cast-voices.json comes back from autocast bare
+    and is wrapped so it is a proposal like the others. Pure."""
     body = autocast.propose(root, langs, pack, roster_path)
     if body.get("source") == "existing":
         body = {"schema": autocast.SCHEMA, "version": autocast.VERSION, "status": "proposal", "decision": None,
                 "bound": {"cast_voices": body["sha256"]}, "proposed": body, "alternatives": [],
                 "reasons": [f"{body['path']} already exists and is proposed unchanged"], "complete": True,
                 "missing": []}
-    return write_proposal(root, "cast", body)
+    return body
+
+
+def propose_cast(root, langs, pack, roster_path=None) -> Path:
+    """cast_doc, stored as the cast proposal."""
+    return write_proposal(root, "cast", cast_doc(root, langs, pack, roster_path))
 
 
 # ------------------------------------------------------------------------------------------------ the owner's record
@@ -408,6 +417,24 @@ def _cast_checks(doc, choose, roster_path, root):
     return parse_choose("cast", choose, doc, roster)
 
 
+def confirm_commands(root, step):
+    """(read command, record command, extra --choose hint) for an owner step: the exact commands the owner runs, with
+    the step's current sha256. The hint is empty unless the owner must choose (no pack proposed, an incomplete cast)."""
+    arg, sha = STEP_ARG[step], _step_sha(root, step)
+    read = f"{cli.PROG} make-confirm --root {root} --slot {arg}"
+    record = f"{read} --record --sha {sha} --by <owner> --quote \"<the owner's words>\""
+    need = ""
+    if step == "treatment":
+        tdoc = read_proposal(root, "treatment")[0]
+        if tdoc is not None and (tdoc.get("proposed") or {}).get("pack") is None:
+            need = f" --choose <{'|'.join(stylepacks.ids())}>"
+    elif step == "cast":
+        cdoc = read_proposal(root, "cast")[0]
+        if cdoc is not None and cdoc.get("complete") is False:
+            need = " --choose \"<speaker>=<roster label>\""
+    return read, record, need
+
+
 # ------------------------------------------------------------------------------------------------ the command
 def _summary(slot, doc) -> list:
     body = _proposed(slot, doc)
@@ -461,12 +488,7 @@ def cmd_make_confirm(args) -> int:
         print(f" {s}: make/inputs/{FILES[s]} sha256 {h}")
         for line in _summary(s, d):
             print(line)
-    cmd = f"{cli.PROG} make-confirm --root {root} --slot {arg} --record --sha {sha} --by <owner> --quote \"<the owner's words>\""
-    need = ""
-    if step == "treatment" and docs["treatment"][0]["proposed"].get("pack") is None:
-        need = f" --choose <{'|'.join(stylepacks.ids())}>"
-    elif step == "cast" and docs["cast"][0].get("complete") is False:
-        need = " --choose \"<speaker>=<roster label>\""
+    _, cmd, need = confirm_commands(root, step)
     if not args.record:
         print(f"Next: the owner confirms this proposal; owner runs: {cmd}{need}")
         return 0

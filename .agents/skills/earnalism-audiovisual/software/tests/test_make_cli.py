@@ -126,8 +126,8 @@ def test_next_is_owner_command_at_g2(tmp_path, capsys, inproc):
     for extra in ((), ("--quote",)):
         rc, out = call(capsys, mk(src, root, rates, *extra))
         last = out.rstrip().splitlines()[-1]
-        assert re.match(r"Next: .*owner runs: .*make-quote --root .* --record --sha [0-9a-f]{64} --by <owner> --quote",
-                        last), last
+        assert re.match(r"Next: .*owner runs: .*make-confirm --root .* --slot treatment\+style_pack --record --sha "
+                        r"[0-9a-f]{64} --by <owner> --quote", last), last   # P3: the inputs, then G2's make-quote
         assert make.MAKE_REFUSED[-2:] == ("--record", "--quote")
 
 
