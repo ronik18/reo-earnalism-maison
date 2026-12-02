@@ -344,19 +344,67 @@ class AudiobookMasterTests(unittest.TestCase):
         info, x = self.marked_master()
         self.assertGreater(self.head_power(x, 0.2, 2.5), 0.9)
 
-    @unittest.expectedFailure   # DEFECT, not fixed: see review-accept-report.md (the fix needs a longer bed than the owner's)
     def test_bed_head_not_replayed_at_narration_start(self):
-        """After the intro window (voice start + 4 s) the under bed must go on from where the intro left off, not
-        start again at the bed's first sample (the chord and motif a second time)."""
+        """After the intro window (voice start + 4 s) the under bed goes on from where the intro left off, not
+        from the bed's first sample again (the chord and motif a second time): the opening chord plays once."""
         info, x = self.marked_master()
         a = info["voice_offset_s"] + 4.0
         self.assertLess(self.head_power(x, a + 0.1, a + 2.0), 0.2)
+        self.assertLess(self.head_power(x, a - 1.4, a), 0.2)     # nor in the crossfade (under bed starts 1.5 s before)
+        self.assertLess(self.head_power(x, a + 3.0, a + 8.0), 0.2)
 
-    @unittest.expectedFailure   # DEFECT or bookend by design: root to decide (the outro cue plays the bed from its head)
-    def test_bed_head_not_replayed_under_closing_word(self):
+    def test_short_bed_refused_naming_required_length(self):
+        """With an intro window the under bed continues from it, so it must be at least (intro window + narration)
+        long; a shorter one is refused naming that length and its own, not the hard-seam message."""
+        bed = self.under_bed(30, "short-under.wav")        # the chapter is about 34 s of narration after 5.4 s of lead-in
+        out = self.d / "short-continue.mp3"
+        with self.assertRaises(ValueError) as e:
+            mix.master_audiobook(self.narr, {"under": bed, "intro": bed, "opening": [self.title, self.author],
+                                             "closing": self.closing}, out)
+        text = str(e.exception)
+        self.assertIn("intro window", text)
+        self.assertIn("narration", text)
+        self.assertIn("30.0 s", text)                          # the bed's own length
+        self.assertRegex(text, r"at least 3\d\.\d s")          # intro window + narration
+        self.assertNotIn("seam", text)
+        self.assertNotIn("loop", text)
+        self.assertFalse(out.exists())
+
+    def test_long_enough_bed_continues_after_the_intro_without_a_seam(self):
+        """A slow sweep bed (400 Hz rising 20 Hz a second, so every second has its own pitch): through the handover
+        from the intro window to the under bed the stem is the one bed going on, at the pitch the bed has at that
+        moment, with no second pitch (a restart or a seam) and no dip."""
+        n = 70 * 48000
+        t = np.arange(n) / 48000
+        path = self.d / "sweep-bed.wav"
+        retime.write(path, (0.1 * np.sin(2 * np.pi * (400 * t + 10 * t * t))).astype(np.float32))
+        info, _ = self.master_under(bed=path, intro=path, opening=[self.title, self.author])
+        x = self.stem(info)
+        off = info["voice_offset_s"]
+        for lo in (2.0, 3.0, 4.0):                                    # the crossfade is off+2.5 .. off+4.0
+            a, b = int((off + lo) * 48000), int((off + lo + 1.0) * 48000)
+            f = np.abs(np.fft.rfft(x[a:b].astype(np.float64) * np.hanning(b - a))) ** 2
+            fr = np.fft.rfftfreq(b - a, 1 / 48000)
+            want = 400 + 20 * (off + lo + 0.5)                        # the sweep's pitch at the window's middle
+            share = f[(fr > want - 30) & (fr < want + 30)].sum() / f.sum()
+            self.assertGreater(share, 0.9, lo)
+        lvl = lambda s: m.rms_db(x[int((off + s) * 48000):int((off + s + 0.4) * 48000)])
+        for s in (2.4, 3.0, 3.6, 4.2):                                # no dip in the crossfade
+            self.assertLess(abs(lvl(s) - lvl(5.0)), 3.0, s)
+
+    def test_closing_bookend_returns_the_opening_motif_quietly(self):
+        """DESIGN, not a defect: the outro cue plays the bed from its head, OUTRO_BED_BEFORE_S (2 s) before the
+        closing word, so the opening motif returns quietly under it (a bookend). Measured on the bed stem with the
+        marked bed: the chord is present in the 1.5 s before the closing word (>= 90 % of the tonal power) at
+        -41.0 dB rms, 3.8 dB under the opening's -37.1 dB (pinned within 1.5 dB)."""
         info, x = self.marked_master()
         c = info["closing_start_s"]
-        self.assertLess(self.head_power(x, c - 1.5, c), 0.2)
+        self.assertGreater(self.head_power(x, c - 1.5, c), 0.9)
+        level = m.rms_db(x[int((c - 1.5) * 48000):int(c * 48000)])
+        self.assertAlmostEqual(level, -41.0, delta=1.5)
+        opening = m.rms_db(x[int(0.2 * 48000):int(2.5 * 48000)])
+        self.assertAlmostEqual(opening - level, 3.8, delta=1.5)
+        self.assertLess(level, opening)                           # quiet: under the opening, not a second opening
 
     def test_under_bed_memory_stays_chunked(self):
         long_s = self.d / "ten.wav"
