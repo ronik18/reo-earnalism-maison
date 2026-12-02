@@ -47,7 +47,16 @@ body.room{margin:0;min-width:300px;color:var(--ink);font:400 1.0625rem/1.65 var(
 .room-btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:4px;border:1.5px solid transparent;font:600 1rem/1 var(--ui);text-decoration:none;cursor:pointer}
 .room-btn-wine{background:var(--burgundy);color:var(--ivory)}.room-btn-wine:hover{background:var(--wine)}
 /* Gold fills behind dark labels use the approved fill token --gold-fill: body.room redefines --gold as the darker gold text colour #7A5A1E, so fills never resolve through --gold. */
-.room-btn-gold{background:var(--gold-fill);color:var(--burgundy-deep);border-color:var(--gold-deep)}.room-btn-gold:hover{background:#E3C072}
+.room-btn-gold{background:linear-gradient(180deg,#E8C676,var(--gold-fill));color:var(--burgundy-deep);border-color:var(--gold-deep);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 var(--gold-deep),0 8px 14px -6px rgba(26,14,18,.55);transition:transform 120ms ease,box-shadow 120ms ease}
+.room-btn-gold:hover{background:linear-gradient(180deg,#F0D088,#E3C072);transform:translateY(-1px)}
+.room-btn-gold:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 var(--gold-deep),0 3px 6px -3px rgba(26,14,18,.5)}
+/* a gold button keeps its dark label in every member theme (the themed link colour would be gold on gold) */
+body.room .room-page a.room-btn-gold{color:var(--burgundy-deep)}
+.room-btn-sm{min-height:40px;padding:0 20px;font-size:.95rem}
+/* the whole book card opens the book: the title link's existing tap-target ::after (100% of its positioned parent) now spans the card; the Read button stays on top */
+.book-row:has(.card-open){position:relative}
+.book-row:has(.card-open) h3 a{position:static}
+.book-row .card-open{position:relative;z-index:1;margin-top:10px}
 .room-btn-line{border-color:var(--burgundy);color:var(--burgundy)}.room-btn-line:hover{background:var(--parchment)}
 .room-dark .room-btn-line{border-color:var(--gold-on-dark);color:var(--gold-on-dark)}.room-dark .room-btn-line:hover{background:rgba(230,201,135,.1)}
 .room-cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
