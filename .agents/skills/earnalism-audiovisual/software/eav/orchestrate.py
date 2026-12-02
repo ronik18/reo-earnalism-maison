@@ -35,7 +35,7 @@ import tempfile
 import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -263,6 +263,16 @@ def _built_here(rec) -> set:
     return out
 
 
+def _built_by_us(job, mine) -> bool:
+    """A job orchestrate itself built: its id, its chunk group, or (film_clips) the id of the job a session of it was
+    split from (`job film_clips` names its sessions <id>-<k>)."""
+    jid = job["job_id"]
+    if jid in mine or (job.get("chunk") or {}).get("group") in mine:
+        return True
+    base = re.fullmatch(r"(.+)-\d+", jid)
+    return job["kind"] == "film_clips" and base is not None and base.group(1) in mine
+
+
 class _Journal:
     """Record writes from the run's threads, one at a time (the record merges with every other writer on save)."""
 
@@ -294,13 +304,21 @@ def _job_id(slug, kind, sid) -> str:
     return f"{slug}-{kind.replace('_', '-')}-{sid}"
 
 
+def _film_job_id(slug, kind, film) -> str:
+    """The film-wide job's id, <slug>-<kind>-fNN (stills -> "thakurda-stills-f01", film_clips ->
+    "thakurda-film-clips-f01"): the id filmestimate prices (chunks -c<i>of<n>, sessions -<k>, fixes -rN follow it).
+    It never equals a per-scene id (<slug>-<kind>-<scene>: f01s001), so an older film's jobs do not clash."""
+    return f"{slug}-{kind.replace('_', '-')}-f{int(film):02d}"
+
+
 def _id_used(rec, ledger, job_id) -> bool:
     ids = {j["job_id"] for j in cli._jobs(rec)} | {(j["chunk"] or {}).get("group") for j in cli._jobs(rec)}
     try:
         ids |= {e["job_id"] for e in ledger._load()}
     except (OSError, ValueError):
         pass
-    return job_id in ids or any(i and i.startswith((job_id + "-c", job_id + "-r")) for i in ids)
+    return job_id in ids or any(i and (i.startswith((job_id + "-c", job_id + "-r")) or re.fullmatch(
+        re.escape(job_id) + r"-\d+", i)) for i in ids)   # chunks, fixes and film_clips sessions (<id>-<k>)
 
 
 def _legacy_ids_used(rec, ledger, slug, kind, sid) -> list:
@@ -353,7 +371,7 @@ def _keeps_of_old_narration(rec, root, t, sid) -> bool:
 
 
 def _cue_step(rec, root, config, i, t, sid, text) -> Step:
-    music = [j for j in cli._jobs(rec) if j["kind"] == "music" and j["target"] == t and j["scene"] == sid
+    music = [j for j in cli._jobs(rec) if j["kind"] == "music" and j["target"] == t and sid in cli._job_scenes(j)
              and j["imported"] and not cli._ended(j)]
     spec = Path(root) / "specs" / f"{sid}.cue.json"
     if not music:
@@ -432,7 +450,7 @@ def _run_steps(rec, root, config, i, t, sid, state, text, ledger, rates, month) 
     out = []
     for j in jobs:
         jid = j["job_id"]
-        if jid not in mine and (j.get("chunk") or {}).get("group") not in mine:   # I-A: built by hand
+        if not _built_by_us(j, mine):   # I-A: built by hand
             out.append(Step(sid, "held", OPERATOR, f"held: job {jid} was built outside orchestrate; import, close or "
                             "supersede it yourself (orchestrate never files it for Modal nor puts it in a Colab "
                             "prompt)", None, jid))
@@ -472,11 +490,22 @@ def _run_steps(rec, root, config, i, t, sid, state, text, ledger, rates, month) 
     return out
 
 
-def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held) -> list:
+FILM_WIDE = {"stills_build": "stills", "clips_build": "film_clips"}   # built once per film, not per scene
+STAGE_ORDER = cli.PRE_MIX_STATES   # the flow up to the mix; every other state is after it
+
+
+def _scene_state(rec, root, i, sid):
+    """(state, text) of a scene, or ("error", message) when its state cannot be read."""
     try:
-        state, text = cli.scene_state(rec, root, i, sid)
+        return cli.scene_state(rec, root, i, sid)
     except (cli.Stop, ValueError, OSError) as e:
-        return [Step(sid, "error", OPERATOR, f"{e}", None, None)]
+        return "error", f"{e}"
+
+
+def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held, st=None) -> list:
+    state, text = st or _scene_state(rec, root, i, sid)
+    if state == "error":
+        return [Step(sid, "error", OPERATOR, text, None, None)]
     r = ["--root", str(root)]
     if state == "voice":   # owner decision C: the approved narration (any engine) is a local step, once per film
         argv = cli._scene_voice_argv(rec, root, i, t)
@@ -489,6 +518,8 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held) -> li
         return [Step(sid, state, "", text, ["scene-timing", *r, "--film", str(i), "--scene", sid], None)]
     if state == "plan_review":   # prints R1-R3; the approval is the reviewer's (never --approve)
         return [Step(sid, state, REVIEWER, text, ["plan-shots", *r, "--film", str(i), "--scene", sid], None)]
+    if state in FILM_WIDE:   # the film's stills and film_clips jobs are built once, by _film_build_steps
+        return []
     if state in BUILD:
         kind = BUILD[state]
         spec = Path(root) / "specs" / f"{sid}.{kind}.json"
@@ -517,8 +548,8 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held) -> li
     if state in RUN:
         return _run_steps(rec, root, config, i, t, sid, state, text, ledger, rates, month)
     if state == "stills_pick":
-        jobs = [j for j in cli._jobs(rec) if j["kind"] == "stills" and j["target"] == t and j["scene"] == sid
-                and j["imported"] and not cli._ended(j) and not j["adopted"]]
+        jobs = [j for j in cli._jobs(rec) if j["kind"] == "stills" and j["target"] == t
+                and sid in cli._job_scenes(j) and j["imported"] and not cli._ended(j) and not j["adopted"]]
         sheets = [f"stills/{j['job_id']}/" for j in jobs[-1:]]
         return [Step(sid, state, OWNER, f"pick the stills of scene {sid} (contact sheets {', '.join(sheets)}). {text}",
                      None, None, paths=sheets)]
@@ -541,10 +572,80 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held) -> li
     return [Step(sid, state, WAITS.get(state, OPERATOR), text, None, None, paths=paths)]
 
 
+def _before(state, stage) -> bool:
+    """The scene state is still ahead of `stage` in the flow (or unreadable): the film's job there cannot be built."""
+    return state == "error" or (state in STAGE_ORDER and STAGE_ORDER.index(state) < STAGE_ORDER.index(stage))
+
+
+def _film_build_steps(rec, root, config, i, states, ledger, rates, held) -> list:
+    """The film's stills job and film_clips job, each ONE step with scene=None once every scene is ready for it (in
+    that BUILD state, or already past it: a scene with no still or no clip to make). The scenes already there wait
+    ("waiting for the film's other scenes"). The id is <slug>-<kind>-fNN, the one film-estimate prices; a used id
+    (any attempt, chunk, session or fix) is the owner's, as the per-scene ids always were."""
+    out, slug, r = [], rec.data["title_slug"], ["--root", str(root)]
+    for state, kind in FILM_WIDE.items():
+        mine = [sid for sid, (st, _) in states.items() if st == state]
+        if not mine:
+            continue
+        jid = _film_job_id(slug, kind, i)
+        early = [sid for sid, (st, _) in states.items() if _before(st, state)]
+        if early:
+            out += [Step(sid, state, "", f"waiting for the film's other scenes ({', '.join(early)}): the film's {kind} "
+                         f"job {jid} is built once, when every scene is ready", None, None) for sid in mine]
+            continue
+        missing = [sid for sid in mine if not (Path(root) / "specs" / f"{sid}.{kind}.json").is_file()]
+        if missing:
+            out.append(Step(None, state, OPERATOR, f"Write specs/<scene>.{kind}.json for scene(s) {', '.join(missing)} "
+                            f"(the operator's creative input); the film's one {kind} job {jid} is built from every "
+                            f"scene's spec. {states[missing[0]][1]}", None, None))
+            continue
+        legacy = {sid: _legacy_ids_used(rec, ledger, slug, kind, sid) for sid in mine}
+        if any(legacy.values()):
+            out += [Step(sid, "held", OWNER, f"{', '.join(ids)} already built this scene's {kind} (an id from before "
+                         "<slug>-<kind>-<scene>): the owner names the fix id; orchestrate builds no fresh first "
+                         "attempt", None, jid) for sid, ids in legacy.items() if ids]
+            continue
+        if _id_used(rec, ledger, jid):
+            out.append(Step(None, "held", OWNER, f"{jid} is already used (in this record or on the shared ledger, which "
+                            "may be another title's): a fix id needs the owner (the orchestrator never names an -rN "
+                            "fix)", None, jid))
+            continue
+        if not config.get("rates"):
+            out.append(Step(None, state, OPERATOR, "orchestrate.json names no rates.json", None, jid))
+            continue
+        argv = ["job", kind, *r, "--film", str(i), "--rates", config["rates"], "--film-wide", "--job-id", jid]
+        if kind == "stills" and cli.stills_candidates_set(root, config):   # owner, 30 Nov: "1 candidate per shot"
+            argv += ["--candidates", str(cli.stills_candidates(root, config))]
+        if json.dumps(argv) in held:
+            out.append(Step(None, "cap", OWNER, f"{jid}: a cap stopped its build this month (job exited 3); the owner "
+                            "decides; nothing is lowered, split or retried past a cap", None, jid))
+            continue
+        out.append(Step(None, state, "", f"{jid}: one {kind} job for the whole film, composed from specs/<scene>.{kind}"
+                        f".json of scene(s) {', '.join(mine)}", argv, jid))
+    return out
+
+
+def _collapse_film_wide(rec, steps) -> list:
+    """A built film-wide job waits on compute once, not once per scene it binds: the scenes' identical steps for it
+    become one step with scene=None."""
+    wide = {j["job_id"] for j in cli._jobs(rec) if j["scenes"]}
+    seen, out = set(), []
+    for s in steps:
+        if s.scene is not None and s.job_id in wide:
+            key = (s.state, s.job_id, s.waiting_on, json.dumps(s.argv))
+            if key in seen:
+                continue
+            seen.add(key)
+            s = replace(s, scene=None)
+        out.append(s)
+    return out
+
+
 def _film_estimate_hold(rec, root, config, i, steps, ledger, rates) -> list:
-    """Spec C: a film whose batched estimate (cli._film_estimate) passes the title's remaining Modal cap builds no
-    stills, film_clips or music job until the owner records a decision on that figure (film-estimate --record --by,
-    which orchestrate never passes): its BUILD steps become one owner `cap` step with the exact figure. The gate fails
+    """Spec C and plan D2: a film whose figure (cli._film_estimate: first pass + the 25 % reserve) passes the title's
+    remaining Modal cap builds no stills, film_clips or music job until the owner records a decision on that figure
+    (film-estimate --record --by, which orchestrate never passes); an episodic film (film/film-NN/episodes.plan.json)
+    builds none until then WHATEVER the cap. Its BUILD steps become one owner `cap` step with the exact figure. The gate fails
     closed (fix round 3): while a scene has no timing the estimate is incomplete, and any error estimating or reading
     the decision holds the same jobs in one operator `estimate_hold` step that names the cause and the next command
     (an operator wait: never under the owner, never a cap, so no exit 3; final review I1)."""
@@ -573,17 +674,28 @@ def _film_estimate_hold(rec, root, config, i, steps, ledger, rates) -> list:
                                   f"{cli.PROG} film-estimate --root {root} --film {i} --rates <rates.json>")
         cap, spent, left = cli._modal_left(rec, rates, ledger)
         own = cli._film_modal_usd(rec, ledger, t)   # net of the film's own spend (fix round 3, I2)
-        if est["usd"] - own <= left + 1e-9 or cli.film_estimate_decided(rec, i, est):
+        to_spend = est["figure_usd"] - own   # the figure (first pass + reserve) is what the owner decides
+        episodic = (Path(root) / "film" / t / "episodes.plan.json").is_file()
+        if cli.film_estimate_decided(rec, i, est):
+            return steps
+        if not episodic and to_spend <= left + 1e-9:   # an older film that fits the Modal room needs no decision
             return steps
         text = cli._film_estimate_text(rec, est, rates, ledger)
+        title_room = budget.title_cap(ledger.path, rec.data["title_slug"], ledger.caps) - cli._title_spent(ledger, rec)
+        why = (f"passes the title's remaining Modal cap (US${max(left, 0.0):.2f} of US${cap:.2f})"
+               if to_spend > left + 1e-9 else
+               f"fits the title's remaining Modal cap (US${max(left, 0.0):.2f} of US${cap:.2f}), but an episodic film "
+               "builds nothing before the owner's decision, whatever the cap")
     except Exception as e:   # fail closed: nothing is built on an estimate that could not be made or read
         return hold(OPERATOR, f"the film estimate could not be made or its owner decision read ({type(e).__name__}: "
                               f"{e}); fix the cause, then {cli.PROG} film-estimate --root {root} --film {i} --rates "
                               "<rates.json>")
     return stay + [Step(None, "cap", OWNER,
-                        f"{t}: the film estimate US${est['usd']:.2f} (US${est['usd'] - own:.2f} still to spend after "
-                        f"US${own:.2f} of its own jobs) passes the title's remaining Modal cap (US${max(left, 0.0):.2f} "
-                        f"of US${cap:.2f}); no stills, film_clips or music job is built until the owner decides: "
+                        f"{t}: the film figure US${est['figure_usd']:.2f} / {est['figure_cu']:.1f} CU (first pass "
+                        f"US${est['usd']:.2f} + {est['reserve']['share'] * 100:.0f} % reserve; "
+                        f"US${to_spend:.2f} still to spend after US${own:.2f} of its own jobs; the title has "
+                        f"{max(title_room, 0.0):.1f} CU of room) {why}; no stills, film_clips or music job is built "
+                        f"until the owner decides: "
                         f"{cli.PROG} film-estimate --root {root} --film {i} --rates <rates.json> --record --by <owner> "
                         f"--quote \"<the owner's words>\". {text}", None, None)]
 
@@ -601,8 +713,12 @@ def scan(root, config, now=None) -> list:
     for i, f in enumerate(films, 1):
         t = cli._film_target(i)
         film_steps = []
+        states = {sc["scene_id"]: _scene_state(rec, root, i, sc["scene_id"]) for sc in f["scenes"]}
         for sc in f["scenes"]:
-            film_steps += _scene_steps(rec, root, config, i, t, sc["scene_id"], ledger, rates, month, held)
+            film_steps += _scene_steps(rec, root, config, i, t, sc["scene_id"], ledger, rates, month, held,
+                                       st=states[sc["scene_id"]])
+        film_steps += _film_build_steps(rec, root, config, i, states, ledger, rates, held)
+        film_steps = _collapse_film_wide(rec, film_steps)
         steps += _film_estimate_hold(rec, root, config, i, film_steps, ledger, rates)
     if steps and all(s.state == "accepted" for s in steps):
         if cli._artifacts(rec, "evidence_draft"):
@@ -770,13 +886,13 @@ def write_summary(root, steps, caps, day, colab_prompt=None, requests=()) -> Pat
         owner_lines.append((f"- {handed_over(sent)} Jobs: " if sent else
                             "- Colab batch (the next orchestrate --run puts these in its prompt): ") + ", ".join(ids))
     jobs = {j["job_id"]: j for j in cli._jobs(rec)}
-    copy_lines = [f"- {s.scene} {s.job_id}: {_drive_copy(root, jobs[s.job_id])} in {s.sent_in}; commit {s.sent_in} "
+    copy_lines = [f"- {s.scene or 'title'} {s.job_id}: {_drive_copy(root, jobs[s.job_id])} in {s.sent_in}; commit {s.sent_in} "
                   "with record.json"
                   for s in colab if s.sent_in and s.job_id in jobs]
     if requests:
         owner_lines.append("- Modal request files written; commit and push these on the integration line to run "
                            "them: " + ", ".join(_rel(_repo(root), p) for p in requests))
-    hold_lines = [f"- cap {s.scene} {s.job_id or ''}: {s.why or s.text}"[:300] for s in holds]
+    hold_lines = [f"- cap {s.scene or 'title'} {s.job_id or ''}: {s.why or s.text}"[:300] for s in holds]
     op_lines = [f"- {s.scene or 'title'} {s.state}: {s.text}"[:240] for s in operator]
     head = [f"# {rec.data['title_slug']}: orchestrate summary {day}", ""]
     tail = ["", "## Caps"] + [f"- {c}" for c in caps]

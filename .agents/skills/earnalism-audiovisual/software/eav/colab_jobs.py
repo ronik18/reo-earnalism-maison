@@ -1395,6 +1395,17 @@ def _chains(items: list) -> list:
     return out
 
 
+def _scenes_payload(spec: dict) -> dict:
+    """A film-wide stills or film_clips job lists every scene it binds, {"scenes": [...]} (and no "scene")."""
+    scenes = spec.get("scenes")
+    if scenes is None:
+        return {}
+    if spec.get("scene") or not isinstance(scenes, list) or not scenes or len(set(scenes)) != len(scenes) \
+            or not all(isinstance(x, str) and _SAFE.fullmatch(x) for x in scenes):
+        raise ValueError("a film-wide job's \"scenes\" is a list of distinct scene ids (and the spec has no \"scene\")")
+    return {"scenes": list(scenes)}
+
+
 def check_film_plan(spec: dict, plan: dict, covered=()) -> None:
     """A spec that declares "scene" is bound to that scene's approved shot plan: every item names (shot)
     a motion == "wan" shot at that shot's wan_res, every take's continue_from chain covers the shot's render
@@ -1690,7 +1701,7 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
         if not items:
             raise ValueError("no stills requested")
         period_check = _period_check(record, spec)
-        return {"payload": {"items": items}, "files": files, "repo": STILLS_REPO,
+        return {"payload": {"items": items, **_scenes_payload(spec)}, "files": files, "repo": STILLS_REPO,
                 "revision": "resolved-at-run-time", "steps": STILLS_STEPS, "compute": compute,
                 "period_check": period_check}
     if kind == "music":
@@ -1728,7 +1739,7 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
                             "guidance": FILM_GUIDANCE, "frames": FILM_FRAMES, "fps": FILM_FPS,
                             "depth_model": FILM_DEPTH_REPO, **({"sfx": sfx} if sfx else {}),
                             **({"depth_stills": depth} if depth else {}),
-                            **({"scene": spec["scene"]} if spec.get("scene") else {})},
+                            **({"scene": spec["scene"]} if spec.get("scene") else {}), **_scenes_payload(spec)},
                 "files": files, "repo": FILM_REPO, "revision": "resolved-at-run-time",
                 "steps": FILM_STEPS, "compute": compute, "diffusers": FILM_DIFFUSERS,
                 "clip_s": {"hd": rates[kind]["clip_s_hd_a100" if compute["gpu"] == "a100" else "clip_s_hd"],

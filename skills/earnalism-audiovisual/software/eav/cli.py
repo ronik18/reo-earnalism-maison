@@ -12,6 +12,10 @@
                          [--film N | --reel N] [--spec <spec.json>] [--clause "..."]
                          (narration/stills forecast over 3600 s: built as chunks <id>-c<i>of<n>, each
                           its own job of <= 3600 s; the caps are checked once for the sum)
+  python3 -m eav.cli job <stills|film_clips> --root <dir> --rates <rates.json> --film N --film-wide
+                         --job-id <slug>-<kind>-fNN   (ONE job for the whole film: every scene's
+                         specs/<scene>.<kind>.json composed into jobs/<job id>.spec.json, keys <scene>-<n>; built
+                         once every scene is ready; or --spec with "scenes": [...]; the row lists the scenes)
   python3 -m eav.cli job sfx --root <dir> --rates <rates.json> [--film N] --spec <sfx.json> [--job-id <id>]
                          ({"sfx": {"<name>": "<search words>"}}: a CPU-only Colab job (its forecast CU is the CPU rate times its hard stop) that fetches CC0 or
                          author-released public-domain sounds from Wikimedia Commons into sfx/<job>/ with licences.json;
@@ -553,6 +557,8 @@ def _jobs(rec) -> list:
                     "style": details.get(jid, {}).get("voice_style"),
                     "voice": details.get(jid, {}).get("voice"),
                     "scene": details.get(jid, {}).get("scene"),   # the scene a cinematic job is bound to
+                    # a film-wide stills or film_clips job: every scene it binds (and then no "scene")
+                    "scenes": details.get(jid, {}).get("scenes"),
                     "via": details.get(jid, {}).get("via", "colab"),   # "modal" only on a record from the retired HTTPS route
                     "notebook": rec.root / a["path"] if colab else None,
                     "inputs_zip": rec.root / m["inputs_zip"] if colab else None,
@@ -2236,9 +2242,17 @@ def _scene_next(rec, root, i, sid) -> str:
     return text if state in PRE_MIX_STATES else ""
 
 
+def _job_scenes(job) -> list:
+    """The scenes a job is bound to: a film-wide job's "scenes", or its one "scene" (a per-scene job), or []."""
+    if job.get("scenes"):
+        return list(job["scenes"])
+    return [job["scene"]] if job.get("scene") else []
+
+
 def _pending_scene_jobs(rec, t, sid, kind) -> list:
-    """Built jobs of one scene and kind that are neither imported nor ended (they wait on compute)."""
-    return [j for j in _jobs(rec) if j["kind"] == kind and j["target"] == t and j["scene"] == sid
+    """Built jobs of one scene and kind that are neither imported nor ended (they wait on compute); a film-wide job
+    is the job of every scene it binds."""
+    return [j for j in _jobs(rec) if j["kind"] == kind and j["target"] == t and sid in _job_scenes(j)
             and not j["imported"] and not _ended(j) and not j["adopted"]]
 
 
@@ -2298,7 +2312,7 @@ def scene_state(rec, root, i, sid) -> tuple:
     picks = _scene_picks(rec, t, sid)
     stills = [s for s in _still_shots(sp) if f"{sid}-{s['n']}" not in picks]
     if stills:
-        jobs = [j for j in _jobs(rec) if j["kind"] == "stills" and j["target"] == t and j["scene"] == sid
+        jobs = [j for j in _jobs(rec) if j["kind"] == "stills" and j["target"] == t and sid in _job_scenes(j)
                 and j["imported"] and not _ended(j) and not j["adopted"]]
         state = "stills_run" if _pending_scene_jobs(rec, t, sid, "stills") else "stills_pick" if jobs \
             else "stills_build"
@@ -2333,7 +2347,7 @@ def scene_state(rec, root, i, sid) -> tuple:
                 "clips.json (depth stills are filled in from the picks; split per 70-minute session; takes and depth "
                 f"maps that already exist: {PROG} adopt {r} --spec adopt.json, 0 CU)")
     if not (film_dir / "audio" / f"{sid}.mix.wav").is_file():
-        music = [j for j in _jobs(rec) if j["kind"] == "music" and j["target"] == t and j["scene"] == sid
+        music = [j for j in _jobs(rec) if j["kind"] == "music" and j["target"] == t and sid in _job_scenes(j)
                  and j["imported"] and not _ended(j)]
         if not music:
             return "music_run" if _pending_scene_jobs(rec, t, sid, "music") else "music_build", (f"Write music.json for scene {sid} (\"scene\": \"{sid}\", stems with \"role\" drone, solo or phrase, "
@@ -2508,7 +2522,7 @@ def next_action(root, scene=None) -> str:
                        if g["kind"] == "stills" else "")
                     + f"To give the whole group up instead: {PROG} supersede {c['job_id']} --root {root} "
                     "--group --reason \"<why>\"")
-    pending = [j for j in jobs if not j["imported"] and not _ended(j) and (scene is None or j["scene"] == scene)]
+    pending = [j for j in jobs if not j["imported"] and not _ended(j) and (scene is None or scene in _job_scenes(j))]
     if pending:
         return _colab_action(rec, pending[0])
     if scene:
@@ -2996,7 +3010,8 @@ def _job_spec(rec, args, kind, target):
                        "Write it per references/film-recipe.md or references/reel-recipe.md")
         spec = _json(args.spec)
         cand = getattr(args, "candidates", None)
-        if cand is None and kind == "stills" and spec.get("scene") and isinstance(spec.get("items"), list):
+        if cand is None and kind == "stills" and (spec.get("scene") or spec.get("scenes")) \
+                and isinstance(spec.get("items"), list):
             try:   # fix round 3 (I3): a scene's stills job takes the title's count on every route, so a
                 if stills_candidates_set(rec.root):   # 1-candidate shot is still <key>--c1 and picked
                     cand = stills_candidates(rec.root)
@@ -3068,7 +3083,8 @@ def _scene_picks(rec, t, sid) -> dict:
     Nothing else is a cinematic still: no unpicked file, no base job, no older film's still with the same key (C2)."""
     out = {}
     for j in sorted(_jobs(rec), key=lambda j: j["order"]):
-        if j["kind"] not in PICK_KINDS or j["target"] != t or not j["imported"] or _ended(j) or j["scene"] != sid:
+        if j["kind"] not in PICK_KINDS or j["target"] != t or not j["imported"] or _ended(j) \
+                or sid not in _job_scenes(j):
             continue
         for key, c in (_latest_pick(rec, j["job_id"]) or {}).items():
             if key.rpartition("-")[0] != sid:
@@ -3136,6 +3152,8 @@ def _film_clips_scene_spec(rec, args, spec, t, approved):
         jj = _job_json(j)
         if jj.get("scene") == sid:
             covered |= {i.get("shot") for i in jj.get("items") or []}
+        elif sid in (jj.get("scenes") or []):   # a film-wide job: the items keyed <sid>-... are this scene's
+            covered |= {i.get("shot") for i in jj.get("items") or [] if str(i.get("key", "")).startswith(sid + "-")}
     if not spec.get("items") and not depth:
         raise Stop(f"nothing to build for scene {sid}: every Wan shot has a job and every glide still has a depth map",
                    next_action(rec.root))
@@ -3146,6 +3164,136 @@ def _film_clips_scene_spec(rec, args, spec, t, approved):
                    "shot's wan_res, chain continuations until each take covers its shot, and give every wan shot "
                    "at least one item")
     return spec
+
+
+FILM_WIDE_KINDS = ("stills", "film_clips")
+FILM_WIDE_BUILD = {"stills": "stills_build", "film_clips": "clips_build"}   # the scene state that needs the job
+
+
+def _spec_scenes(spec, kind, film_scenes=None) -> list:
+    """The scenes a stills/film_clips/music/retouch/edit spec binds: its "scene", or the "scenes" of a film-wide job
+    (stills and film_clips only; every one a scene of the film), else []. Stop for a malformed binding."""
+    if kind not in ("stills", "film_clips", "music", "retouch", "edit"):
+        return []   # (a narration spec's "scenes" are its scene texts)
+    if "scenes" not in spec:
+        return [spec["scene"]] if spec.get("scene") else []
+    got = spec["scenes"]
+    if kind not in FILM_WIDE_KINDS:
+        raise Stop(f"a {kind} job binds one scene (\"scene\"); \"scenes\" is for film-wide stills and film_clips jobs",
+                   f"Use \"scene\" in the {kind} spec")
+    if spec.get("scene"):
+        raise Stop("the spec has both \"scene\" and \"scenes\"", "A film-wide job lists \"scenes\" only")
+    if not isinstance(got, list) or not got or not all(isinstance(x, str) for x in got) or len(set(got)) != len(got):
+        raise Stop(f"\"scenes\" must be a list of distinct scene ids, not {got!r}", "Fix the spec's \"scenes\"")
+    unknown = [x for x in got if film_scenes is not None and x not in film_scenes]
+    if unknown:
+        raise Stop(f"scene(s) {', '.join(unknown)} are not scenes of this film", f"The film's scenes: "
+                   f"{', '.join(film_scenes)}")
+    return got
+
+
+def _film_wide_spec_path(rec, args, kind, target) -> Path:
+    """job stills|film_clips --film-wide: ONE spec composed from the specs/<sid>.<kind>.json of every scene of the
+    film that needs the job (the scenes in the state <kind>'s BUILD state), written beside the job as
+    jobs/<job id>.spec.json. Refused while any scene is still before that state (the film gets one job, built once
+    every scene is ready), naming the scenes whose spec file is missing, or whose specs disagree beyond their items."""
+    if kind not in FILM_WIDE_KINDS:
+        raise Stop(f"--film-wide is for stills and film_clips jobs, not {kind}", f"Drop --film-wide from the {kind} job")
+    if args.reel or args.spec:
+        raise Stop("--film-wide composes the spec itself from specs/<scene>.<kind>.json; it takes no --spec and no --reel",
+                   "Drop --spec (or pass a spec with \"scenes\": [...] and no --film-wide)")
+    if not args.job_id:
+        raise Stop("--film-wide needs --job-id <slug>-<kind>-fNN (the film's one job)", "Add --job-id")
+    films = _plan(rec)["plan"]["films"]
+    if not 1 <= args.film <= len(films):
+        raise Stop(f"film {args.film} is not in the plan ({len(films)} films)", f"{PROG} status --root {rec.root}")
+    scenes = [sc["scene_id"] for sc in films[args.film - 1]["scenes"]]
+    want = FILM_WIDE_BUILD[kind]
+    states = {sid: scene_state(rec, rec.root, args.film, sid) for sid in scenes}
+    early = [sid for sid in scenes if states[sid][0] in PRE_MIX_STATES
+             and PRE_MIX_STATES.index(states[sid][0]) < PRE_MIX_STATES.index(want)]
+    if early:
+        raise Stop(f"the film's {kind} job waits for every scene: {', '.join(f'{sid} ({states[sid][0]})' for sid in early)} "
+                   f"not ready yet; nothing was built", states[early[0]][1])
+    need = [sid for sid in scenes if states[sid][0] == want]
+    if not need:
+        raise Stop(f"no scene of film {args.film} is waiting for a {kind} job", next_action(rec.root))
+    files = {sid: rec.root / "specs" / f"{sid}.{kind}.json" for sid in need}
+    missing = [sid for sid, f in files.items() if not f.is_file()]
+    if missing:
+        raise Stop(f"scene(s) {', '.join(missing)} have no specs/<scene>.{kind}.json: the film-wide {kind} job needs "
+                   "every scene's spec; nothing was built", "Write them (references/film-recipe.md)")
+    base, items, sfx, depth = None, [], {}, None
+    for sid in need:
+        sp = dict(_json(files[sid]))
+        if sp.get("scene") not in (None, sid):
+            raise Stop(f"{files[sid].name} binds scene {sp['scene']!r}, not {sid}", "Fix the spec's \"scene\"")
+        for k in ("scene", "scenes", "job_id"):
+            sp.pop(k, None)
+        mine = sp.pop("items", None) or []
+        stray = [i.get("key") for i in mine if not str(i.get("key", "")).startswith(sid + "-")]
+        if stray:
+            raise Stop(f"{files[sid].name}: item key(s) {', '.join(map(str, stray))} are not <{sid}>-<n>",
+                       "Keys of a film-wide job stay <scene>-<n> so every scene finds its shots")
+        items += mine
+        sfx_i = sp.pop("sfx", None)
+        for name, query in (sfx_i or {}).items():
+            if sfx.setdefault(name, query) != query:
+                raise Stop(f"sound {name!r} has different search words in two scene specs", "Make them agree")
+        dep = sp.pop("depth_stills", None)
+        if dep is not None:
+            if depth is None:
+                depth = type(dep)()
+            if type(dep) is not type(depth):
+                raise Stop("depth_stills is a list in one scene spec and a map in another", "Drop depth_stills")
+            depth.update(dep) if isinstance(dep, dict) else depth.extend(dep)
+        if "art_dir" in sp:
+            art = sp["art_dir"]
+            resolve = lambda d: d if not isinstance(d, str) or Path(d).is_absolute() else str(
+                (files[sid].parent / d).resolve())
+            sp["art_dir"] = ([resolve(d) for d in art] if isinstance(art, list) else
+                             {k: resolve(v) for k, v in art.items()} if isinstance(art, dict) else resolve(art))
+        if base is None:
+            base = sp
+        elif sp != base:
+            diff = sorted(k for k in set(sp) | set(base) if sp.get(k) != base.get(k))
+            raise Stop(f"the specs of scene {need[0]} and scene {sid} differ in {', '.join(diff)} (apart from "
+                       "their items): one job has one set of options", "Make them agree, or build separate jobs")
+    spec = {**(base or {}), "scenes": need, "items": items, **({"sfx": sfx} if sfx else {}),
+            **({"depth_stills": depth} if depth is not None else {})}
+    out = rec.root / "jobs" / f"{args.job_id}.spec.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(spec, indent=1, ensure_ascii=False), encoding="utf-8")
+    return out
+
+
+def _film_clips_scenes_spec(rec, args, spec, t, approved):
+    """A film-wide film_clips spec ("scenes"): each scene's items (keys <sid>-...) and depth stills are bound to that
+    scene's approved plan exactly as a per-scene job (_film_clips_scene_spec: the picks fill the depth stills, every
+    take's chain covers its shot, every wan shot has an item or an earlier job), and the results are joined."""
+    scenes = spec["scenes"]
+    common = {k: v for k, v in spec.items() if k not in ("scenes", "items", "depth_stills")}
+    per = {sid: [] for sid in scenes}
+    for item in spec.get("items") or []:
+        sid = next((s for s in scenes if str(item.get("key", "")).startswith(s + "-")), None)
+        if sid is None:
+            raise Stop(f"job not built: film_clips item {item.get('key')!r} is not <scene>-... of this job's scenes "
+                       f"({', '.join(scenes)})", "Name the items <scene>-<n>... after their scene")
+        per[sid].append(item)
+    listed = spec.get("depth_stills")
+    items, depth = [], {}
+    for sid in scenes:
+        sub = {**common, "scene": sid, "items": per[sid]}
+        if listed is not None:
+            sub["depth_stills"] = ({n: v for n, v in listed.items() if n.startswith(sid + "-")} if isinstance(listed, dict)
+                                   else [n for n in listed if str(n).startswith(sid + "-")])
+        got = _film_clips_scene_spec(rec, args, sub, t, approved[sid])
+        items += got.get("items") or []
+        depth.update(got.get("depth_stills") or {})
+    out = {**common, "scenes": scenes, "items": items}
+    if depth:
+        out["depth_stills"] = depth
+    return out
 
 
 def _resume_film_clips(args, rec):
@@ -3633,15 +3781,23 @@ def cmd_job(args):
         raise Stop("reel_clips jobs belong to one reel", "Pass --reel <n>")
     target = (AUDITION_TARGET if kind == "narration" and args.audition
               else f"reel-{args.reel}" if args.reel else _film_target(args.film))
+    if getattr(args, "film_wide", False):   # one spec from every scene's specs/<sid>.<kind>.json
+        args.spec = str(_film_wide_spec_path(rec, args, kind, target))
     spec, items = _job_spec(rec, args, kind, target)
-    if kind in ("stills", "film_clips", "music", "retouch", "edit") and spec.get("scene"):  # R11: a shot-plan-driven job needs the approved paper edit
+    film_scenes = ([sc["scene_id"] for sc in _plan(rec)["plan"]["films"][args.film - 1]["scenes"]]
+                   if kind in FILM_WIDE_KINDS and "scenes" in spec and 1 <= args.film <= len(_plan(rec)["plan"]["films"])
+                   else None)
+    bound = _spec_scenes(spec, kind, film_scenes)
+    approved = {}
+    for sid in bound:   # R11: a shot-plan-driven job needs the approved paper edit, of every scene it binds
         try:
-            approved = shotplan.require_approved(rec.root / "film" / target, spec["scene"])
+            approved[sid] = shotplan.require_approved(rec.root / "film" / target, sid)
         except shotplan.NotApproved as e:
-            raise Stop(str(e), f"{PROG} plan-shots --root {rec.root} --film {args.film or '<n>'} --scene {spec['scene']}")
-        if kind == "film_clips":  # the approved plan limits what is built: its wan shots, at its wan_res
-            spec = _film_clips_scene_spec(rec, args, spec, target, approved)
-            items = colab_jobs.job_items(kind, spec)
+            raise Stop(str(e), f"{PROG} plan-shots --root {rec.root} --film {args.film or '<n>'} --scene {sid}")
+    if kind == "film_clips" and bound:   # the approved plan limits what is built: its wan shots, at its wan_res
+        spec = (_film_clips_scenes_spec(rec, args, spec, target, approved) if "scenes" in spec
+                else _film_clips_scene_spec(rec, args, spec, target, approved[bound[0]]))
+        items = colab_jobs.job_items(kind, spec)
     if args.list_units:  # for writing directions.json: the keys this job would use; nothing built
         for u in colab_jobs.narration_units(spec):
             print(f"{u['unit_key']}\t{u['text']}")
@@ -3703,6 +3859,8 @@ def cmd_job(args):
         extra["voice"] = args.voice
     if isinstance(spec.get("scene"), str):
         extra["scene"] = spec["scene"]
+    if kind in FILM_WIDE_KINDS and bound and "scenes" in spec:
+        extra["scenes"] = list(bound)   # a film-wide job: the row keeps the list and no "scene"
     if len(sizes) > 1:
         try:
             results = _build_chunks(rec, kind, spec, ledger, rates, month, [n for n, _ in pairs], target,
@@ -6572,6 +6730,12 @@ def cmd_pick(args):
         raise Stop("the gate does not pass: " + " | ".join(blocked),
                    "Pick a candidate whose gate passed, or look at it yourself and rerun with the "
                    "per-key override named above (the reason is recorded in the pick)")
+    kept = {}
+    if job.get("scenes"):   # a film-wide job is picked scene by scene: the picks of the other scenes stay
+        prior, prior_over = _latest_pick(rec, args.job) or {}, _latest_pick_overrides(rec, args.job)
+        kept = {k: v for k, v in prior.items() if k not in picked and k in cands}
+        overrides = {**{k: v for k, v in prior_over.items() if k in kept}, **overrides}
+        picked = {**kept, **picked}
     version = len(_artifacts(rec, "stills_pick", job_id=args.job)) + 1
     extra = {**({"overrides": overrides} if overrides else {}), **({"advisories": advisories} if advisories else {})}
     path = _write_json(rec.root / "picks" / f"{args.job}.pick-{version}.json",
@@ -6587,8 +6751,10 @@ def cmd_pick(args):
     for key, adv in sorted(advisories.items()):
         print(f"WARNING (advisory until {rec.root.name}/gate-calibration.json exists): {key} c{adv['candidate']}: "
               f"{adv['why']}")
-    print(f"Picked {len(picked)} still(s) of {args.job}: "
-          + ", ".join(f"{k} -> c{v['candidate']}" for k, v in sorted(picked.items()))
+    now = {k: v for k, v in picked.items() if k not in kept}
+    print(f"Picked {len(now)} still(s) of {args.job}: "
+          + ", ".join(f"{k} -> c{v['candidate']}" for k, v in sorted(now.items()))
+          + (f"; kept the earlier picks of {', '.join(sorted(kept))}" if kept else "")
           + ". The film uses only these candidates; a later pick replaces this one.")
 
 
@@ -8461,7 +8627,7 @@ def cmd_cue(args):
     stems_dir = rec.root / "music" / args.stems
     if job is None or not stems_dir.is_dir():   # I9/F13: an imported music job, never a folder copied by hand
         raise Stop(f"{args.stems} is not an imported music job of this title", next_action(rec.root))
-    if job["scene"] != args.scene:              # one cue per scene: never another scene's stems
+    if _job_scenes(job) != [args.scene]:        # one cue per scene: never another scene's stems
         raise Stop(f"music job {args.stems} is " + (f"scene {job['scene']}'s own" if job["scene"] else
                                                     "not bound to a scene") + f", not scene {args.scene}'s",
                    f"Build scene {args.scene}'s own stems: {PROG} job music --root {rec.root} --film {args.film} "
@@ -10129,6 +10295,10 @@ def _parser():
     s.add_argument("--list-units", action="store_true",
                    help="narration: print the unit keys and texts this job would use; build nothing")
     s.add_argument("--job-id")
+    s.add_argument("--film-wide", action="store_true",
+                   help="stills or film_clips: ONE job for the whole film, composed from every scene's "
+                        "specs/<scene>.<kind>.json (needs --job-id <slug>-<kind>-fNN; a spec with \"scenes\" "
+                        "does the same without this flag)")
     s.add_argument("--candidates", type=int, choices=(1, 2, 3),
                    help="stills: candidates per shot for every item (the title's stills_candidates; orchestrate "
                         "passes it)")
