@@ -1,6 +1,6 @@
 {
  "concept": "concept-a",
- "date": "2026-12-02T20:33:02.561Z",
+ "date": "2026-12-02T20:41:26.838Z",
  "pages": {
   "book.html": {
    "320": {
@@ -347,39 +347,39 @@
  },
  "lighthouse": {
   "book.html": {
-   "mobile_perf": 0.9,
+   "mobile_perf": 0.89,
    "a11y": 1,
    "bestPractices": 1,
-   "LCPms": 3607,
+   "LCPms": 3608,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
   "index.html": {
-   "mobile_perf": 0.85,
+   "mobile_perf": 0.87,
    "a11y": 1,
    "bestPractices": 1,
-   "LCPms": 3830,
+   "LCPms": 3762,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
   "library.html": {
-   "mobile_perf": 0.82,
+   "mobile_perf": 0.83,
    "a11y": 1,
    "bestPractices": 1,
-   "LCPms": 4578,
+   "LCPms": 4505,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
   "pass.html": {
-   "mobile_perf": 0.99,
+   "mobile_perf": 0.97,
    "a11y": 1,
    "bestPractices": 1,
-   "LCPms": 1953,
+   "LCPms": 1876,
    "CLS": 0,
-   "TBTms": 0,
+   "TBTms": 171,
    "note": "lab, local server, simulated mobile throttling"
   },
   "reader-bn.html": {
@@ -387,7 +387,7 @@
    "a11y": 1,
    "bestPractices": 1,
    "LCPms": 2854,
-   "CLS": 0.009,
+   "CLS": 0.05,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
@@ -395,7 +395,7 @@
    "mobile_perf": 0.96,
    "a11y": 1,
    "bestPractices": 1,
-   "LCPms": 2402,
+   "LCPms": 2554,
    "CLS": 0.048,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"

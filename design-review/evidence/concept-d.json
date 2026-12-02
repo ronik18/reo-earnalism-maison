@@ -1,6 +1,6 @@
 {
  "concept": "concept-d",
- "date": "2026-12-02T20:36:24.312Z",
+ "date": "2026-12-02T20:44:50.430Z",
  "pages": {
   "book.html": {
    "320": {
@@ -65,7 +65,7 @@
     "overflow": false,
     "h1": 1,
     "noAlt": 0,
-    "broken": 6,
+    "broken": 0,
     "targets": 39,
     "under24": [],
     "under44": 0,
@@ -82,7 +82,7 @@
     "overflow": false,
     "h1": 1,
     "noAlt": 0,
-    "broken": 5,
+    "broken": 0,
     "targets": 39,
     "under24": [],
     "under44": 0,
@@ -99,7 +99,7 @@
     "overflow": false,
     "h1": 1,
     "noAlt": 0,
-    "broken": 4,
+    "broken": 0,
     "targets": 42,
     "under24": [],
     "under44": 0,
@@ -518,56 +518,56 @@
  },
  "lighthouse": {
   "book.html": {
-   "mobile_perf": 0.91,
+   "mobile_perf": 0.9,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 3457,
+   "LCPms": 3605,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
   "index.html": {
-   "mobile_perf": 0.8,
+   "mobile_perf": 0.82,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 4814,
+   "LCPms": 4584,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
   "learn.html": {
-   "mobile_perf": 0.8,
+   "mobile_perf": 0.81,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 4582,
+   "LCPms": 4505,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
   "library.html": {
-   "mobile_perf": 0.83,
+   "mobile_perf": 0.84,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 4357,
+   "LCPms": 4209,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
   "pass.html": {
-   "mobile_perf": 0.97,
+   "mobile_perf": 0.98,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 2555,
+   "LCPms": 2405,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
   "reader-bn.html": {
-   "mobile_perf": 0.88,
+   "mobile_perf": 0.87,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 3236,
-   "CLS": 0.035,
+   "LCPms": 3301,
+   "CLS": 0.07,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
@@ -575,16 +575,16 @@
    "mobile_perf": 0.97,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 2252,
+   "LCPms": 2402,
    "CLS": 0.022,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
   "series.html": {
-   "mobile_perf": 0.97,
+   "mobile_perf": 0.98,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 2562,
+   "LCPms": 2401,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
