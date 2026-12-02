@@ -138,6 +138,19 @@ def scan(root: Path, forb: dict) -> dict:
     return out
 
 
+PACKS = REFERENCES / "style-packs"
+
+
+def scan_packs(packs: Path, forb: dict) -> dict:
+    """{(pack file name, literal): count} over every style pack file: a pack is data and may not name a title."""
+    out = {}
+    for p in sorted(Path(packs).glob("*.json")):
+        for lit, n in scan_text(p.read_text("utf-8"), forb).items():
+            if not lit.startswith(CONST_PREFIX):
+                out[(p.name, lit)] = n
+    return out
+
+
 def _pending() -> dict:
     return {(e["file"], e["literal"].casefold() if not e["literal"].startswith(CONST_PREFIX) else e["literal"]):
             (e["task"], e["count"]) for e in CONFIG["pending"]}
@@ -298,3 +311,19 @@ def test_forbidden_set_is_data_driven(tmp_path):
     assert "fixture unit" in f and "not-a-slug" not in f      # a fixture folder counts only with an export
     assert "models" not in f and "skipped" not in f and not any("elevenlabs-audition" in k for k in f)
     assert {s.casefold() for s in SEED} <= set(forbidden(tmp_path / "none", refs, fx))   # the seed needs no data
+
+
+def test_no_pack_names_a_title():
+    assert PACKS.is_dir() and list(PACKS.glob("*.json")), "no style packs were scanned"
+    assert scan_packs(PACKS, forbidden()) == {}
+
+
+def test_guard_scans_packs(tmp_path):
+    forb = forbidden()
+    bengali = sorted(lit for lit in forb if not _is_latin(lit))
+    assert bengali, "the forbidden set holds no Bengali title"
+    (tmp_path / "planted.json").write_text(json.dumps({"id": "planted", "label": "A tale of " + bengali[0]},
+                                                      ensure_ascii=False), "utf-8")
+    (tmp_path / "clean.json").write_text(json.dumps({"id": "clean", "label": "A quiet tale"}), "utf-8")
+    hits = scan_packs(tmp_path, forb)
+    assert hits == {("planted.json", bengali[0]): 1}, hits

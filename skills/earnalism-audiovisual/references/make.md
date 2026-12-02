@@ -8,7 +8,7 @@ state file).
 
 **make never approves, spends past a cap, or publishes.** It runs only `init`, `plan` and `orchestrate.run`
 (`make.MAKE_ALLOWED`). It never runs or passes `pick`, `--approve`, `review`, `close`, `supersede`, `bundle-audio`,
-`bundle-film`, `film-estimate --record`, `make-quote --record`, `episodes --approve`, `--by`, `--quote`, `--accept*` or
+`bundle-film`, `film-estimate --record`, `make-quote --record`, `make-confirm`, `--choose`, `episodes --approve`, `--by`, `--quote`, `--accept*` or
 `--override*` (`make.MAKE_REFUSED`, checked before any process starts). It reaches Modal only through orchestrate's
 `modal-request` (a request file; never `modal-run`), never calls `eleven reserve|issue|settle` or any provider (its
 narration stage waits on the integration line) and stages nothing on Maison. Gates are read from owner-written record
@@ -23,6 +23,7 @@ events; a hand-edited `make/state.json` cannot pass one.
 | `make --root R --quote` | Prices the run and writes only `make/quote.json` and `make/state.json`; runs nothing, takes no lock file, and refuses (exit 2) while another make holds the root. Before `plan` it writes nothing. |
 | `make-quote --root R` | Prints the quote (read-only). |
 | `make-quote --root R --record --sha S --by OWNER --quote "words" [--accept-incomplete]` | **Owner only.** Records the owner's decision (see below). |
+| `make-confirm --root R --slot treatment+style_pack\|cast\|score_arc [--record --sha S --by OWNER --quote "words" [--choose ...]]` | **Owner only** to record; read-only without `--record`. Confirms a creative proposal (see [The owner's creative inputs](#the-owners-creative-inputs-p3)). |
 
 Options: `--rates` (default: the `rates` named in `orchestrate.json`), `--config`, `--parallel N` (Modal requests at once,
 1-4), `--monthly-credits N` (default `eleven.MONTHLY_CREDITS`). There is no dry-run flag: `make` always runs real.
@@ -47,7 +48,7 @@ Stages (`makestate.STAGES`) run in order; a gate is passed only by the owner eve
 |---|---|---|---|
 | `source` | G1 | owner (book production clears a Maison export); for `text` and `series` the owner, and for a series' fact-check the reviewer first | a Maison export: its clearance evidence (`public_domain_evidence`); an uncleared source stops at exit 2 and names `earnalism-book-production`. `text`/`series`: the owner's `eav.source-rights/1` file bound to the input sha and every active region (series: the reviewer's `factcheck.json`, then the owner's `owned_original` sign-off). make never writes either; a changed text reopens G1 and needs the owner's `rebase-source` ([sources](sources.md)) |
 | `init`, `plan` | | make | `init` and `plan` themselves |
-| `quote` | G2 | owner | `make-quote --record` on the current quote sha; passes again if `makequote.drift` is empty |
+| `quote` | G2 | owner | the three creative-input confirms (below) first, then `make-quote --record` on the current quote sha; passes again if `makequote.drift` is empty |
 | `narration` | | root (integration line, ElevenLabs ledger) | make never generates narration |
 | `voice_listen` | G3 | owner | `_approved_voice`: the owner's approval of the current takes |
 | `film` | G4 | reviewer (plan-shots), then operator/compute/root | the reviewer's `plan-shots --approve`; `standing` is reserved and never set by make |
@@ -67,9 +68,46 @@ no shot plan meets R1-R3 on provisional timing and the film has no figure: the q
 or 0 CU. While any film is unpriced the Modal and Colab total lines print `incomplete (film N not priced until timing is measured)` and `cap check pending until film N is priced`, with no total and no cap comparison (the ElevenLabs line keeps its own rule; once every film is priced the totals print numbers as before). quote.json keeps numeric 0 with `priced: false` and its numeric totals (the INCOMPLETE line names `film figure: not priced until
 timing is measured`, so `--record` needs the owner's `--accept-incomplete`). Once scene timing is measured, the figure
 changes, so G2 reopens and the owner runs `make-quote --record` a second time on the measured quote. That second record
-also decides the film-estimate hold on the identical figure. The committed goldens show the owner waits in order: G2,
+also decides the film-estimate hold on the identical figure. The committed goldens show the owner waits in order: the three creative-input confirms (treatment+style pack, cast, score arc), G2,
 G3, G2 (measured), stills pick, G5, G6. Every title does this once; it is how Tasks 3 to 5 behave, not a design choice
 made for the owner.
+
+## The owner's creative inputs (P3)
+
+After `plan`, `make` proposes what P1 and P2 left hand-made, in-process (journalled as `stage_started`/`stage_finished`
+with argv `["propose", step]` and the event `make/input_proposed` per new proposal file). The proposals are files under
+`<root>/make/inputs/`: `treatment.json`, `style-pack.json`, `cast.json`, `score-arc.json` (status `proposal`, decision
+`null`; [style packs](style-packs.md) has what each holds). **A proposal is never a decision.** There are three owner
+confirm waits, in this order, each before G2 and each refused until the earlier is confirmed:
+
+1. `make-confirm --root R --slot treatment+style_pack`: one approval binds both the treatment and the style pack
+   hashes (`--slot treatment` and `--slot style_pack` are aliases of it).
+2. `--slot cast`.
+3. `--slot score_arc`.
+
+Shapes (the `Next:` line prints the exact command with the current sha):
+
+```
+make-confirm --root R --slot treatment+style_pack                       # read-only: prints the proposal and the command
+make-confirm --root R --slot treatment+style_pack --record --sha S --by OWNER --quote "words" [--choose PACK]
+make-confirm --root R --slot cast --record --sha S --by OWNER --quote "words" [--choose "speaker=label,..."]
+make-confirm --root R --slot score_arc --record --sha S --by OWNER --quote "words" [--choose vcsl|ace-step]
+```
+
+Each wait is `waiting.on` `owner`, gate `null`, `waiting.input` the step (`treatment`, `cast` or `score_arc`). While a
+proposal is missing or stale the wait is on nobody: run `make` again. Each slot's `inputs[slot].status` is `proposed`
+until the owner's `make/input_confirmed` event binds the current proposal sha256; a hand-edited `state.json`, a proposal
+edited afterwards or a changed upstream input (source, pack, roster, plan, an earlier slot) reopens the wait. An
+incomplete cast (a speaker with no qualifying voice, R5) names what is missing and who supplies it.
+
+Consumers read the confirmed input through `makeinputs.resolved()` / `resolved_doc()` (the proposal with the owner's
+`--choose` applied). `makeinputs.require` refuses an unconfirmed or stale proposal, naming the exact `make-confirm`
+command, and returns `None` for a title with no proposal, which behaves exactly as before P3. A pre-P3 title (the
+owner already decided G2, there is no proposal file and no `input_confirmed` event) waits unchanged; a title that has any
+proposal is reopened. Once confirmed: the stills prompt gets the pack's prefix (and the job records the pack id,
+version and sha), `eleven split-takes --assign-voices` uses the confirmed cast, `job music --local` and `score-arc`
+use the confirmed route, and `plan-shots` prints soft `P?:` pace lines. `make` never runs `make-confirm` or passes
+`--choose`; the owner does.
 
 ## The quote
 
@@ -85,6 +123,7 @@ is the sha256 of the quote without its own `sha256`, so the same inputs give the
 | `films[]` | per film: `basis` (`provisional` or `measured`), `estimate_sha256`, `figure_usd`, `figure_cu`, `split` (Modal/Colab); the same `cli._film_estimate` the film-estimate hold uses, not a parallel calculation |
 | `modal` | `usd`, `title_cap`, `title_spent`, `month_cap`, `month_spent`, `fits` |
 | `colab` | `cu`, `title_cap`, `title_used`, `month_cap`, `month_used`, `fits` |
+| `inputs` | present only when the title has a creative-input proposal: `style_pack` (`id`, `version`, `sha256`, `confirmed`), `cast` (`sha256`, `confirmed`, `voices`: ElevenLabs credits per voice from `autocast.credits_by_voice`; `[]` until confirmed) and `score` (`sha256`, `confirmed`, `route`, `jobs`, `usd`, `cu`, `basis`, `split`). A title with no proposal has no `inputs` key, so its quote and sha are as before P3 |
 | `wall_hours` | GPU seconds plus narration at the narrator's characters per second |
 | `complete`, `missing[]` | `missing` names exactly what is unpriced |
 
@@ -115,6 +154,7 @@ refused naming `missing`, unless the owner adds `--accept-incomplete`; the event
 shared writer `cli.record_film_estimate_decision` (the one `film-estimate --record` uses); films on provisional timing
 write nothing. Drift reopens G2 and the hold: if a later quote exceeds the decided figure or credits (`makequote.drift`),
 G2 waits again with the reasons in `Next:`; a cheaper measured quote keeps G2 passed.
+Drift also covers the creative inputs: a different confirmed style pack or cast sha, or a confirmed score whose US$ or CU rose (for example the owner's `--choose ace-step`, priced through `scorearc.music_jobs`), reopens G2 naming the reason; a cheaper score does not. An unconfirmed cast adds the missing line "cast not confirmed: ElevenLabs credits for the cast are not priced" (the quote is incomplete), and the local VCSL route is 0 CU and 0 US$. In the film stage a locally composed music job is an operator import row in the transcript, not a compute row.
 
 ## The state shape P2 and P3 consume (`<root>/make/state.json`, schema `eav.make-state/1`)
 
@@ -135,8 +175,10 @@ Written atomically by `makestate.write` at the end of every `make` run (and by `
   "gates": {"G1": {"status": "passed", "evidence": {"stage": "cli", "result": "init", "at": "…"}, "standing": false},
             "G2": {"status": "waiting", "evidence": null, "standing": false}, "G3": {…}, "G4": {…}, "G5": {…}, "G6": {…}},
   "waiting": {"on": "owner", "gate": "G2", "stage": "quote", "next": "eav make-quote --root R --record --sha <sha> --by <owner> --quote \"<owner's words>\""},
+  (a creative-input wait instead: {"on": "owner", "gate": null, "stage": "quote", "input": "treatment", "next": "..."})
   "quote": {"path": "make/quote.json", "sha256": "<hex>", "decided_sha256": null, "complete": false, "basis": "provisional"},
-  "inputs": {"treatment": null, "style_pack": null, "cast": null, "score_arc": null},
+  "inputs": {"treatment": null, "style_pack": null, "cast": null,
+             "score_arc": {"schema": "eav.score-arc/1", "path": "make/inputs/score-arc.json", "sha256": "<hex>", "version": "1", "status": "proposed"}},
   "run_id": "…", "updated_at": "…"
 }
 ```
@@ -144,7 +186,7 @@ Written atomically by `makestate.write` at the end of every `make` run (and by `
 - Enums: `stage` and `stages` keys = `makestate.STAGES` = `("source", "init", "plan", "quote", "narration", "voice_listen", "film", "watch", "publish")`; stage `status` ∈ `pending|running|done|waiting|error`; gate `status` ∈ `open|waiting|passed`; `waiting.on` ∈ `owner|root|reviewer|operator|compute|nobody`; `source.kind` ∈ `makestate.SOURCE_KINDS = ("maison_export", "text", "series")`; `mode` ∈ `real|dry_run`.
 - Gate map: G1 → `source` (export clearance), G2 → `quote`, G3 → `voice_listen` (owner-approved narration of the current takes), G4 → the `plan_review` steps inside `film`, G5 → `watch` (`episodes_approve`), G6 → `publish` (`rights_clearance`/`bundle`; make never acts).
 - **P2 (source adapters, built)** extends `SOURCE_KINDS` with `"text"` and `"series"`, fills `source.adapter = {"id", "version", "input_path", "input_sha256", "evidence_path"}` (null for a Maison export) and `source.rights = {"basis", "public_domain_evidence"}`, and emits the existing `src.json` shape (`cli._validate_export`) at `<root>/make/src.json`; `make` feeds that path to `init`. P2 adds no stage before `source`.
-- **P3 (packs, cast, score arc)** fills the four `inputs` slots, each `{"schema": str, "path": str (root-relative), "sha256": hex, "version": str}` or `null`, only via `makestate.set_input(root, slot, path, schema, version)`. `make` carries slots forward across rebuilds only while the file's sha256 still matches; P1 records them and does not act on them.
+- **P3 (packs, cast, score arc, built)** fills the four `inputs` slots (`treatment`, `style_pack`, `cast`, `score_arc`), each `{"schema": str, "path": str (root-relative), "sha256": hex, "version": str, "status": "proposed"|"confirmed"}` or `null`, only via `makestate.set_input(root, slot, path, schema, version, status=)`. `status` is informational and is never read for a gate: a confirmation is the owner's `make/input_confirmed` event bound to the proposal's sha256 (below). `waiting.input` (one of the four slot names, `on` `owner` or `nobody`, `gate` null) names the creative input a wait is about; it is `treatment` for the first owner step, which covers `style_pack` too. `make` carries slots forward across rebuilds only while the file's sha256 still matches.
 - Builders never write `stage`, `stages`, `gates`, `waiting` or `quote` (`set_input` refuses; `validate` rejects unknown top-level keys).
 
 ## The dry-run harness (tests only)
@@ -156,6 +198,6 @@ with a truthy `stub`, a root holding the marker, and any record event with `deta
 `production/audiovisual`, or a record that predates the marker. The harness blocks sockets and `modal`, `gh`, `curl` and
 `git push` subprocesses, uses a pinned `tests/fixtures/make/rates.json`, and scripts the owner, reviewer, operator and
 root as separate actors who act only when a test says so. Every stand-in writes events with `stub: true`. Goldens:
-`tests/fixtures/make/{the-selfish-giant,thakurda}/golden.json` (stage, gate, waiting on, next pattern per run;
+`tests/fixtures/make/{the-selfish-giant,thakurda,text-giant,series-tides}/golden.json` (24 to 26 rows each, with three creative-input confirm waits before G2; stage, gate, waiting on, next pattern per run;
 `EAV_UPDATE_GOLDENS=1` rewrites, and fails under `CI`). The goldens use the pinned US$12 Modal title cap; the real US$6 cap overflowing music to an owner Colab batch is not
 scripted. A dry run certifies the order of waits, not real providers.

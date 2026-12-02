@@ -404,3 +404,17 @@ class SourceDocsTests(unittest.TestCase):
         mk = (CANONICAL / "references" / "make.md").read_text(encoding="utf-8")
         for phrase in ('"text"', '"series"', "is_idle"):
             self.assertIn(phrase, mk, phrase)
+
+
+class StylePackDocsTests(unittest.TestCase):
+    def test_style_packs_are_documented(self):
+        skill = (CANONICAL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("references/style-packs.md", skill)
+        self.assertLess(len(skill.splitlines()), 260)
+        doc = (CANONICAL / "references" / "style-packs.md").read_text(encoding="utf-8")
+        for phrase in ("eav.style-pack/1", "make-confirm", "a proposal is never a decision", "rights",
+                       "owned-composition", "AI translation"):
+            self.assertIn(phrase, doc, phrase)
+        mk = (CANONICAL / "references" / "make.md").read_text(encoding="utf-8")
+        for phrase in ("input_confirmed", "waiting.input", "make-confirm"):
+            self.assertIn(phrase, mk, phrase)
