@@ -45,11 +45,15 @@ Go/no-go: published film under 2,000 views/month after 3 months, or Pass convers
 - **Diaspora tier:** reuse the approved US/UK Paddle prices (US$3.99/mo, US$39/yr; GBP 3.49/34); validation only, nothing charged until the owner says.
 - **Marketing skills:** run none that spend money; hook-writer and lead-magnets only on the first film's assets; ad-manager only with spend authority.
 
+## 4b. Owner decisions, later on 2 Dec 2026
+- **Free access ENDED** (instruction: "End free access with two titles and no audience"). `MAISON_FREE_ACCESS=false` set on Render, deploy dep-dc8178nlk1mc73862cvg. All 16 live titles keep free reading (intrinsic policy); Pass has 0 offers so nothing is purchasable; side-by-side bn/en reading is now a Pass feature (by design), so it is off for everyone until the Pass is on sale.
+- **Reo Enterprise: proprietorship, not GST registered.** No GST shown or charged below the registration threshold; plan registration before it is crossed (accountant to confirm).
+- Matrices written: `docs/revenue/SKILL_CAPABILITY_MATRIX.md`, `docs/revenue/CONTENT_MULTIPLICATION_MATRIX.md`. Baseline strategy PROPOSED for approval: `docs/revenue/REVENUE_STRATEGY.md`; plan: `docs/revenue/EXECUTION_ROADMAP.md`.
+
 ## 5. Done this session
 Fixes live: Google sign-in link (#95), dark-theme home (#96), Explore cards and gold Read button (#97). `eav make` design approved. ঠाকুর्দ्दा
 narration waits on the lane's tooling and ElevenLabs availability. Cost ledger: no new spend this session (ElevenLabs/Modal/Colab ledgers
 stay in production/audiovisual/*ledger*.json; this mandate adds none).
 
 ## 6. Next actions
-(1) Owner sets when free access ends. (2) Write CONTENT_MULTIPLICATION_MATRIX.md and SKILL_CAPABILITY_MATRIX.md from the existing recipe and the
-capability check above, no new research. (3) Freeze the baseline strategy for approval. (4) Continue `eav make` P1 plan via the lane.
+(1) Owner approves or edits the baseline in REVENUE_STRATEGY.md. (2) ঠাকুর্দ্দা narration finish (roadmap #2). (3) Continue `eav make` P1 plan via the lane.
