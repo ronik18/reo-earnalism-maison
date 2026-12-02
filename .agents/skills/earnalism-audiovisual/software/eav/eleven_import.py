@@ -11,7 +11,10 @@ confirmed on 30 Nov 2026:
   A unit of one piece is that piece sample for sample; a unit of several pieces is joined with punctuation-sized
   room-tone seams (passages.seam_lengths, passages.join_passages); segment_gaps_ms records the seams.
 - Each take is voicechecked against its voice's profile, film/<target>/voice/takes/voicecheck-profile.<voice>.json,
-  measured from the first import and reused on every redo. The result lives at takes[].voicecheck.pass.
+  measured from the first import and reused on every redo, with the ElevenLabs limits (voicecheck engine "elevenlabs",
+  ruling 2 Dec 2026): only a wrong voice, clipping, a dropout, truncation, silent or corrupt audio blocks; pitch,
+  brightness, join and jumps beyond Parler's numbers are takes[].voicecheck.flags [{code, t_s, value}] for the owner's
+  listen. The result lives at takes[].voicecheck.pass.
 - All or nothing: a missing or invalid file, an unsettled take or a failed voicecheck files nothing (no job, no
   profile, no record row). A failed take is reported with the units of its scene it blocks and its codes; the
   other scenes passed. `--accept TAKE_ID=reason` records the owner's acceptance after listening.
@@ -286,7 +289,7 @@ def measured_room_tone(levels: list):
 
 
 VOICECHECK_RAN = ("duration", "pitch_median", "pitch_spread", "monotone", "no_breath", "tail", "clicks",
-                  "digital_zero", "true_peak")
+                  "digital_zero", "clipping", "silent")
 
 
 def _ran(res: dict, prof: dict, prev) -> list:
@@ -573,7 +576,7 @@ def import_manifest(c, args):
             tid, v = t["take_id"], t["voice"]
             scene = t.get("scene", "frames")
             pv = prev.get((scene, v)) if "scene" in t else None
-            res = voicecheck.check(srcs[tid], expected[tid], profiles[v], pv)
+            res = voicecheck.check(srcs[tid], expected[tid], profiles[v], pv, engine="elevenlabs")
             if ("kind" in t or not measured[v]) and "duration" in res["failures"]:   # a guessed rate: a warning only
                 res["failures"] = [x for x in res["failures"] if x != "duration"]
                 res["warnings"] = res.get("warnings", []) + ["duration"]
@@ -589,7 +592,7 @@ def import_manifest(c, args):
             t["voicecheck"] = {"path": f"{rel}/voicecheck/{tid}.voicecheck.json", "pass": res["pass"],
                                "passed": not res["failures"], "ran": res["ran"],
                                "failures": res["failures"], "warnings": res.get("warnings", []),
-                               "not_run": res.get("not_run", []),
+                               "flags": res.get("flags", []), "not_run": res.get("not_run", []),
                                **({"accepted": res["accepted"]} if res.get("accepted") else {})}
             if res["failures"]:
                 failed.setdefault(scene, []).append(f"{tid} ({', '.join(res['failures'])})")

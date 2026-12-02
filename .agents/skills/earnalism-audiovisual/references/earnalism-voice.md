@@ -145,6 +145,16 @@ limit (`warnings` and `warning_values` in the result), never a redo and never a 
 exactly like the words check's provisional ceiling. The profile-relative checks, duration, join, digital zero and
 true peak stay redos.
 
+**ElevenLabs takes use their own limits (owner ruling 2 Dec 2026, `voicecheck.check(..., engine="elevenlabs")`, which
+`import-take --manifest` applies to every take and spoken frame).** The limits above are Parler's; v3 emotion tags move
+pitch and brightness on purpose (the 74 thakurda takes: median pitch deviation 1.0 st, max 4.45; brightness up to 7 dB). Only
+what no listener forgives blocks: a wrong voice (`pitch_median`: the take's median more than 8 st from its voice's profile),
+`clipping` (more than 8 full-scale samples), a dropout (`digital_zero`), truncation or a runaway (`duration`: over 2x the
+expected seconds + 4 s, or under 0.55x and at least 1 s short), `silent` and `corrupt` audio (`voicecheck.ELEVEN_LIMITS`). Pitch (1.5 st), brightness
+(2 dB), join and jumps beyond the Parler numbers are recorded as `takes[].voicecheck.flags` `[{code, t_s, value}]`
+(t_s: seconds into the take) and listed in `bundle-audio --review`'s `review.json` (`voicecheck_flags`, with
+`unit_key` and `start_s` in the mix) for the owner's full listen, which is the gate; the mix normalises loudness.
+
 One narration feeds both the film and the audiobook, so the stricter audiobook limits (joins 1.5 LU
 and ±1.5 semitones, 30–50 ms crossfades) apply to both. Measurement is not listening: a PASS means
 "not flagged", and the owner's review is the listening assessment (see Never).

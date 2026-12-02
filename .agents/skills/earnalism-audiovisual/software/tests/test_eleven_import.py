@@ -733,6 +733,57 @@ class RealGridTest(unittest.TestCase):
         self.assertTrue(any(len(u["segments"]) > 1 for u in units))
 
 
+class EngineAwareVoicecheckTest(_Title):
+    """2 Dec 2026 ruling: an ElevenLabs take is voicechecked with the ElevenLabs limits (eav.voicecheck, engine
+    "elevenlabs"): emotion-tag pitch is a flag recorded at takes[].voicecheck.flags, only gross faults block."""
+
+    def long_narrator(self):
+        return next(t for t in self.plan["takes"] if t["take_id"] == "f01s002-t02")
+
+    def st(self, n):
+        return FREQ["narrator"] * 2 ** (n / 12)
+
+    def test_emotion_tag_take_imports_with_a_flag(self):
+        t = self.long_narrator()
+        self.write_take(t, freq=self.st(3.0))     # a strong [excited]: 3 st above the voice, Parler's limit is 1.5
+        rec, job_id, man = self.imported()
+        vc = next(x for x in man["takes"] if x["take_id"] == t["take_id"])["voicecheck"]
+        self.assertEqual(vc["failures"], [])
+        self.assertNotIn(vc["pass"], (False,))
+        self.assertEqual([f["code"] for f in vc["flags"]], ["pitch_median"])
+        self.assertEqual(set(vc["flags"][0]), {"code", "t_s", "value"})
+        self.assertGreater(vc["flags"][0]["value"], 2.0)
+        self.assertIn("clipping", vc["ran"])
+        self.assertTrue(jobunits.voicecheck_ok(vc))
+        rows = json.loads((self.root / vc["path"]).read_text(encoding="utf-8"))
+        self.assertEqual(rows["flags"], vc["flags"])
+        for other in man["takes"]:
+            self.assertEqual(set(other["voicecheck"]) >= {"pass", "ran", "flags"}, True, other["take_id"])
+
+    def test_emotion_tag_frame_imports_with_a_flag(self):
+        f = next(f for f in self.plan["frames"] if f["take_id"] == "frame-closing")
+        self.write_frame(f, freq=self.st(-3.0))
+        rec, job_id, man = self.imported()
+        vc = next(x for x in man["frames"] if x["take_id"] == "frame-closing")["voicecheck"]
+        self.assertEqual((vc["failures"], [x["code"] for x in vc["flags"]]), ([], ["pitch_median"]))
+
+    def test_gross_pitch_outlier_blocks_the_import(self):
+        t = self.long_narrator()
+        self.write_take(t, freq=self.st(voicecheck.ELEVEN_LIMITS["pitch_gross_st"] + 1.5))
+        before = self.snapshot()
+        code, out = self.import_take()
+        self.assertEqual(code, 2, out)
+        self.assertIn("failed voicecheck", out)
+        self.assertIn("f01s002-t02 (pitch_median)", out)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_dropout_still_blocks_the_import(self):
+        self.write_take(self.long_narrator(), zeros=True)
+        code, out = self.import_take()
+        self.assertEqual(code, 2, out)
+        self.assertIn("digital_zero", out)
+
+
 class V1AdapterTest(unittest.TestCase):
     def test_v1_adapter(self):
         man = BICHARAK / "jobs" / V1_JOB / "take-manifest.json"
