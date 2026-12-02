@@ -105,6 +105,13 @@ Last updated: 28 Nov 2026.
     - The episode cue list contract is in `contracts/film-episodes.schema.json`.
   - **Sakshi tempo (owner, 1 Dec 2026):** "Go with Sakshi's tempo as 1.08." English narration (The Selfish Giant, The Hungry Stone) is slowed-up by `atempo` 1.08 after recording, applied once before slicing (`en.narrator.post.atempo = 1.08`); no ElevenLabs speed setting is used.
   - **Bengali character-voice audition (1 Dec 2026):** six library voices read real dialogue (ঠাকুর্দ্দা, সমাপ্তি, শাস্তি). 593 ElevenLabs credits (account 41,401 to 41,994 used), recorded in `production/audiovisual/elevenlabs-audition-20261201/audition.json`. **Awaiting the owner's pick:** two male and two female character voices. Subhajit stays the narrator.
+  - **Owner answers on the audition (2 Dec 2026):**
+    - Credit order: "সমাপ্তি waits". বিচারক is narrated this cycle (full new v2 job, about 17,000 credits); সমাপ্তি moves to after the ~23 Dec reset.
+    - Dr Mahmood: rejected ("Pause & Punctuation Issue"). Amaresh Kumar: rejected ("Too fast and lack naturalness").
+    - Rahat (Chhidam), Israt, Girija, Indrani: "Fits their respective roles, but need to be accurately validated with the text and corresponding speech for accuracy." Accepted conditionally on a word-by-word check of speech against the text.
+    - So the female voices are Israt, Girija, Indrani (young, adult, older). One male voice (Rahat) is accepted; replacement male voices (an older man for Kailash Babu, a young man for Apurba) are being auditioned.
+    - **Round 2 (2 Dec):** replacement male clips (Syed, Mazed Talukdar-03, VALF, Rahat on a neutral line) and an independent word-by-word check of all clips. Rahat, Israt and Girija pass; **Indrani mispronounces "পাত্রী"** (heard as "পাতা থ্রি"). Awaiting the owner's pick: a second male voice, who voices Kailash Babu, and the Indrani fix. Total audition about 1,370 credits (593 + about 777 generation and checking).
+    - **Account (2 Dec):** the owner upgraded the ElevenLabs plan: limit 441,650 credits (was 363,000); the counter reset. The credit order must be re-worked on the new allowance (the "সমাপ্তি waits" ruling was made on the old one).
   - **Plan status:** ElevenLabs Creator plan, 363,000 credits a month, 41,401 used on 30 Nov, resets about 23 Dec. বিচারক used 14,956 credits for 21 minutes.
 - [ ] **Import further approved titles as unpublished drafts** (nothing visible to readers) for their narration jobs: say so per title after you approve it on the Monday page.
 - [x] **Founding member trigger for US/UK accounts** (27 Nov 2026): **10** paying Indian Pass members starts the US/UK accounts design (Phase 9, T15). **Withdrawn 28 Nov 2026** (see next item).

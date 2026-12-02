@@ -3,7 +3,7 @@
   "date": "2026-12-01",
   "model": "eleven_v3",
   "flow_id": "dNx60FOKFqmDVD5dQosq",
-  "credits_total": 593,
+  "credits_total": 1370,
   "account_used_before": 41401,
   "account_used_after": 41994,
   "note": "Owner audition under the plan's Task 7. Lines are real dialogue from the cast files. One take per voice (generations_count 1). The ElevenLabs credit ledger was not used (no takes plan exists for an audition); the spend is recorded here and counts against this month's 363,000. No clip is for publication.",
@@ -79,6 +79,70 @@
       "script": "[warmly] কেমন রে অপু, মেয়ে কেমন দেখ্‌লি? পাত্রী দেখা হইয়াছে, সে জন্য তোকে ভাবিতে হইবে না।",
       "credits": 91,
       "note": "bold, theatrical; the library has no voice labelled an older woman"
+    },
+    {
+      "clip": "clips/7-male-old-Syed-Kailash-Babu.mp3",
+      "sha256": "f407d8f1b1618929b87521d78dbb6b607ef055669c53079c9b6f96211f82956f",
+      "duration_s": 8.91,
+      "voice_id": "fCckJmWQH9jeEmbAYpxv",
+      "voice_name": "Syed - Natural & Calm Bengali Narration",
+      "slot": "male (old, replacement)",
+      "speaker_and_lines": "কৈলাস বাবু (ঠাকুর্দ্দা f01s005-011..012)",
+      "script": "[cheerfully] মধুর ছেলেটির জ্বর হয়েছিল শুনে ছিলুম সে এখন ভাল আছে ত? হরিচরণ বাবুকে অনেককাল দেখিনি তাঁর অসুখ বিসুখ কিছু হয় নি?",
+      "credits": 125,
+      "note": "mild: heard 'ত' as 'তাও'; otherwise exact"
+    },
+    {
+      "clip": "clips/8-male-old-Mazed-Talukdar-Kailash-Babu.mp3",
+      "sha256": "d95437f6bf29cb482bb69017c8e848e7a1ecc45d48097534c7c8d4714585086a",
+      "duration_s": 9.25,
+      "voice_id": "oaRPRCwF6IVkimT1QKpn",
+      "voice_name": "Mazed Talukdar-03",
+      "slot": "male (old, replacement)",
+      "speaker_and_lines": "কৈলাস বাবু (ঠাকুর্দ্দা f01s005-011..012)",
+      "script": "[cheerfully] মধুর ছেলেটির জ্বর হয়েছিল শুনে ছিলুম সে এখন ভাল আছে ত? হরিচরণ বাবুকে অনেককাল দেখিনি তাঁর অসুখ বিসুখ কিছু হয় নি?",
+      "credits": 125,
+      "note": "exact (spelling-normalised); last '?' not marked"
+    },
+    {
+      "clip": "clips/9-male-young-VALF-Apurba.mp3",
+      "sha256": "c1ad904c0e7e93573f4abe647519d090f2c5b8eab4bb49f47c7f2edfa1060b4a",
+      "duration_s": 6.92,
+      "voice_id": "713Bv3p3NNV0DJn7YgBo",
+      "voice_name": "VALF - Natural Bengali Story Narrator",
+      "slot": "male (young, replacement)",
+      "speaker_and_lines": "অপূর্ব্ব (সমাপ্তি f01s016-003, f01s017-002)",
+      "script": "[earnestly] মেয়ে দেখেছি মা, ওর মধ্যে একটিকে আমার পছন্দ হয়েচে। মৃন্ময়ীকে ছাড়া আর কাহাকেও বিবাহ করিব না।",
+      "credits": 106,
+      "note": "exact"
+    },
+    {
+      "clip": "clips/10-male-Rahat-Kailash-Babu-neutral-line.mp3",
+      "sha256": "71532b8a2571430cd5a8dfabcd3c22aec93d8c126efe0368c8ec0fef0ec6517c",
+      "duration_s": 10.68,
+      "voice_id": "2jEx4hVYePE2ZcBrZfqj",
+      "voice_name": "Rahat",
+      "slot": "male (dramatic) on a neutral line",
+      "speaker_and_lines": "কৈলাস বাবু (ঠাকুর্দ্দা f01s005-011..012)",
+      "script": "[cheerfully] মধুর ছেলেটির জ্বর হয়েছিল শুনে ছিলুম সে এখন ভাল আছে ত? হরিচরণ বাবুকে অনেককাল দেখিনি তাঁর অসুখ বিসুখ কিছু হয় নি?",
+      "credits": 125,
+      "note": "exact (also fixes the source's 'শুনে ছিলুম' into one word)"
     }
-  ]
+  ],
+  "verification": {
+    "method": "Independent speech-to-text (ElevenLabs scribe_v1) on the audio itself, attached as a reference file. A first pass that connected the check to the generation node only echoed the prompt and was discarded.",
+    "results": {
+      "Rahat": "exact on the Kailash line; the first violent line (Chhidam/Dukhiram) could not be checked (the upload was blocked by content moderation)",
+      "Israt": "exact",
+      "Girija": "words exact; the voice pauses after 'দিদি' (script has no pause there)",
+      "Indrani K": "FAIL: mispronounces 'পাত্রী' (heard as 'পাতা থ্রি'); rest exact",
+      "Syed": "words exact except 'ত' heard as 'তাও'",
+      "Mazed Talukdar-03": "exact",
+      "VALF": "exact"
+    },
+    "asr_credits": 296
+  },
+  "credits_generation": 1074,
+  "credits_asr": 296,
+  "account_note": "Owner upgraded the ElevenLabs plan on 2 Dec (limit 363,000 -> 441,650, counter reset). The usage counter read 362 afterwards and does not match the ~777 credits summed from per-generation costs; treat the per-generation costs as the record."
 }
