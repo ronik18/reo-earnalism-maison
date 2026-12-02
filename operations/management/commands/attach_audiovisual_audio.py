@@ -738,7 +738,7 @@ class Command(BaseCommand):
     FORMAT = "audio"
     BUNDLE_HELP = "stage: directory holding timing.json and the chapter MP3s only"
     REASON = "Owner-cleared narration audio"
-    PHASES = ("stage", "stage-preview", "publish")  # attach_audiovisual_film adds "add-film"
+    PHASES = ("stage", "stage-preview", "publish")  # attach_audiovisual_film adds "add-film" and "rollback-film"
 
     def add_arguments(self, parser):
         parser.add_argument("phase", choices=self.PHASES)
@@ -747,7 +747,8 @@ class Command(BaseCommand):
         parser.add_argument("--bundle", help=self.BUNDLE_HELP)
         parser.add_argument("--clip", help="stage-preview: the owner-approved sample MP3")
         parser.add_argument("--preview-json", help="stage-preview: the sample's preview.json")
-        parser.add_argument("--evidence", help="stage, stage-preview, add-film: repo-relative clearance JSON under docs/evidence/")
+        parser.add_argument("--evidence", help="stage, stage-preview, add-film, rollback-film: repo-relative clearance JSON "
+                                               "under docs/evidence/")
         parser.add_argument("--browser-report", help="publish: repo-relative browser acceptance JSON for the staged hash")
 
     def handle(self, *args, **options):
@@ -767,6 +768,10 @@ class Command(BaseCommand):
             if not options.get("bundle") or not options.get("evidence"):
                 raise CommandError("add-film requires --bundle and --evidence.")
             return self.add_film(actor, edition, live, options)
+        if options["phase"] == "rollback-film":
+            if not options.get("evidence"):
+                raise CommandError("rollback-film requires --evidence (the reader and audio clearance record).")
+            return self.rollback_film(actor, edition, live, options)
         if not options.get("browser_report"):
             raise CommandError("publish requires --browser-report.")
         return self.publish_staged(actor, edition, live, options["browser_report"])
@@ -821,9 +826,14 @@ class Command(BaseCommand):
             # A staged public sample (stage-preview) is published by the audio command too.
             drafts = drafts | staged.filter(validation_evidence__audiovisual_preview__source_revision_id=str(live.id),
                                             assets__kind="preview_audio")
+        if self.MARKER == "audiovisual_film":
+            # A rollback-film draft (reader and audio, no film) is published by the film command too.
+            drafts = drafts | staged.filter(validation_evidence__audiovisual_rollback__source_revision_id=str(live.id))
         draft = drafts.distinct().order_by("-created_at").first()
         if draft is None:
             if live.validation_evidence.get(self.MARKER) and live.assets.filter(kind=kind).exists():
+                return self.emit({"status": "already_live", "edition_id": str(edition.id), "revision_id": str(live.id)})
+            if self.MARKER == "audiovisual_film" and live.validation_evidence.get("audiovisual_rollback"):
                 return self.emit({"status": "already_live", "edition_id": str(edition.id), "revision_id": str(live.id)})
             raise CommandError(f"{edition.slug}: no staged {self.FORMAT} draft of the live revision; run the stage phase first.")
         report, report_ref = read_report(report_path)
@@ -1108,7 +1118,7 @@ class Command(BaseCommand):
             self.approve_rights(actor, live, current, evidence_ref, now)
             self.record_clearance(actor, live, current, evidence_ref, now)
 
-    def record_clearance(self, actor, live, current, evidence_ref, now, carried=None):
+    def record_clearance(self, actor, live, current, evidence_ref, now, carried=None, basis=None):
         """publication_clearance for every offered format and every ready asset hash of the draft.
 
         library.services.publication_clearance_matches demands formats == the offered formats and asset_sha256 ==
@@ -1133,18 +1143,22 @@ class Command(BaseCommand):
             "ignored_territories": getattr(self, "ignored_territories", {"deferred": [], "out_of_scope_or_unknown": []}),
             "formats": offered, "format_evidence": {f: covered[f] for f in offered},
             "asset_sha256": {str(a.id): a.sha256 for a in ready},
-            "evidence_ref": evidence_ref, "basis": f"owner_authorized_public_domain_term_evidence_{self.FORMAT}",
+            "evidence_ref": evidence_ref, "basis": basis or f"owner_authorized_public_domain_term_evidence_{self.FORMAT}",
             "source_revision_id": str(live.id), "recorded_by": str(actor.public_id), "recorded_at": now.isoformat()}
         current.validation_evidence = {**current.validation_evidence, "publication_clearance": clearance}
         current.version += 1
         current.save()
         audit(actor, "revision.evidence", current, {"publication_clearance": evidence_ref, "channel": "server_job"})
 
-    def approve_rights(self, actor, live, current, evidence_ref, now):
+    def approve_rights(self, actor, live, current, evidence_ref, now, formats=None):
+        """Re-approve the copied rights that were cleared on the live revision (only `formats`, when given) and add
+        approved read rights for this command's format (unless `formats` leaves it out: rollback-film)."""
         cleared = {(r.format, r.action, tuple(r.territories), r.starts_at, r.ends_at)
                    for r in live.rights.filter(approved=True, test_only=False)}
         for right in current.rights.filter(approved=False, test_only=False):
             if (right.format, right.action, tuple(right.territories), right.starts_at, right.ends_at) not in cleared:
+                continue
+            if formats is not None and right.format not in formats:
                 continue
             right.approved = True
             right.evidence = json.dumps({"evidence_ref": evidence_ref, "reapproved_from_revision": str(live.id),
@@ -1152,6 +1166,8 @@ class Command(BaseCommand):
             right.version += 1
             right.save()
             audit(actor, "rights.approve", right, {"format": right.format, "action": right.action, "channel": "server_job"})
+        if formats is not None and self.FORMAT not in formats:
+            return
         if not current.rights.filter(format=self.FORMAT, action="read", approved=True, test_only=False).exists():
             evidence = json.dumps({"territories": territories(), "evidence_ref": evidence_ref,
                                    "basis": "owner-authorized public-domain term evidence"}, ensure_ascii=False)
