@@ -11305,7 +11305,14 @@ def _parser():
     s.add_argument("--quote")
     s = add("make", help="the front door: init, plan, the whole-run quote, then the film stages until something waits "
                          "on someone; always one Next: line (never runs an owner decision)")
-    s.add_argument("source", nargs="?", help="the cleared Maison export (needed until record.json exists)")
+    s.add_argument("source", nargs="?", help="the cleared Maison export, a .md/.txt file or folder, or with --series "
+                                             "the outline (needed until record.json exists)")
+    s.add_argument("--series", action="store_true", help="the source is a series outline (.md) with episode scripts")
+    s.add_argument("--rights", help="the owner's eav.source-rights/1 evidence (text/series, before init; "
+                                    "references/sources.md); make never writes or infers it")
+    s.add_argument("--slug", help="the title slug (text/series, before init; never inferred)")
+    s.add_argument("--source-lang", dest="source_lang", choices=tuple(STORY_PROFILE),
+                   help="the source's language (text/series, before init; never inferred)")
     s.add_argument("--langs", help="comma-separated en,bn (default: the source language)")
     s.add_argument("--rates", help="the measured rates.json (default: the one orchestrate.json names)")
     s.add_argument("--quote", action="store_true", help="print and write the whole-run quote only; runs nothing")

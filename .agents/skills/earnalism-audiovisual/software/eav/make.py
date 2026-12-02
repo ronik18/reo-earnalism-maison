@@ -10,7 +10,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import cli, episodes, makequote, makestate, orchestrate
+from . import cli, episodes, makequote, makestate, orchestrate, sourcerights
 from .orchestrate import COMPUTE, OPERATOR, OWNER, REVIEWER, ROOT
 from .record import Record, sha256_file
 
@@ -25,6 +25,8 @@ DRY_SENTINEL = "make/DRY_RUN"   # written by the test harness when it builds a d
 REPO = Path(__file__).resolve().parents[4]   # the checkout that contains eav/ (skills/earnalism-audiovisual/software/eav)
 PRODUCTION = REPO / "production" / "audiovisual"
 MODE_NAMES = ("real", "dry_run")
+SRC_FILE = "src.json"   # <root>/make/src.json: the adapter's document, written only by run through sources.write_src
+ADAPTED_EVENT = ("make", "source_adapted")   # G1's evidence for a text or series source
 MAX_STEPS = 8   # make stages (init, plan, a hand-over to orchestrate) in one run
 ELEVEN_LEDGER = "production/audiovisual/elevenlabs-ledger.json"
 STEP_STAGE = {"plan_review": ("film", "G4"), "episodes_approve": ("watch", "G5"),
@@ -139,40 +141,183 @@ def _langs(langs, source_lang) -> list:
     return out
 
 
-# ------------------------------------------------------------------------------------------------ derive
-def derive(root, source_path, langs, config, now=None) -> dict:
-    """A makestate document for this title, every stage and gate read from the record. Pure: it writes nothing and
-    runs nothing. `waiting` says who acts next and `waiting["next"]` is the one sentence for them."""
-    root, source_path = Path(root), Path(source_path)
-    cmd = f"{cli.PROG} make {source_path} --root {root} --langs {','.join(langs)}"
-    exp, stop, rec, load_err = None, None, None, None
+# ------------------------------------------------------------------------------------------------ the source spec
+def source_spec(args=None, **kw) -> dict:
+    """SourceSpec {kind, path, slug, language, rights} from the make arguments (a Namespace or keyword arguments
+    source, series, rights, slug, source_lang). Nothing is defaulted: slug, language and rights stay None until given.
+    ValueError for a URL, a series without an outline, or a text path that does not exist (sources.detect says why);
+    any other path stays a Maison export, as in P1, so an unreadable export is the owner's G1 wait."""
+    from . import sources   # lazily: sources imports cli
+    get = (lambda k: getattr(args, k, None)) if args is not None and not isinstance(args, dict) \
+        else (lambda k: (args or {}).get(k))
+    g = lambda k: kw[k] if k in kw else get(k)   # noqa: E731
+    path, is_series = g("source"), bool(g("series"))
+    s = str(path)
     try:
-        exp = cli._json(source_path)
-    except (OSError, ValueError):
-        exp = None
+        kind = sources.detect(s, series=is_series)
+    except ValueError:
+        suffix = Path(s).suffix.lower()
+        if "://" in s or is_series or Path(s).is_dir() or suffix in sources.TEXT_SUFFIXES:
+            raise
+        kind = "maison_export"
+    adapted = kind != "maison_export"
+    return {"kind": kind, "path": s, "slug": (g("slug") or None) if adapted else None,
+            "language": (g("source_lang") or None) if adapted else None,
+            "rights": (str(g("rights")) if g("rights") else None) if adapted else None}
+
+
+def _as_spec(source) -> dict:
+    """A SourceSpec as given, or P1's shim: a bare path is a Maison export."""
+    if isinstance(source, dict):
+        return {"slug": None, "language": None, "rights": None, **source}
+    return {"kind": "maison_export", "path": str(source), "slug": None, "language": None, "rights": None}
+
+
+def _adapt(spec, slug=None, language=None):
+    """The adapter's verdict for this spec: {"doc", "gate", "adapter", "input_sha256", ...}. ValueError when the
+    source cannot be adapted (the owner fixes it). Pure: it reads files and writes nothing."""
+    from . import series, sources
+    build = series.build_series if spec["kind"] == "series" else sources.build_text
+    return build(spec["path"], slug=slug or spec["slug"], language=language or spec["language"],
+                 rights_path=spec["rights"], policy_path=sourcerights.POLICY)
+
+
+def _input_sha(kind, path) -> str:
+    from . import series, sources
+    return series.scripts_sha256(path) if kind == "series" else sources.input_sha256(path)
+
+
+def _adapter_cmd(spec, root, langs, fresh) -> str:
+    parts = [f"{cli.PROG} make {spec['path']}"] + (["--series"] if spec["kind"] == "series" else [])
+    parts += [f"--root {root}", f"--langs {','.join(langs)}"]
+    if fresh and spec["kind"] != "maison_export":
+        parts += [f"--slug {spec['slug']}", f"--source-lang {spec['language']}"]
+    return " ".join(parts)
+
+
+def _regions_text() -> str:
+    try:
+        return ", ".join(sourcerights.active_regions(sourcerights.POLICY)[0])
+    except ValueError:
+        return "every active region in contracts/publication-policy.json"
+
+
+def _g1_text(spec, root, langs, res, err) -> tuple:
+    """(who waits, the one sentence) for a source the adapter did not pass. Never names a default: what the owner or
+    the reviewer must supply, where it is described and the exact command to run again."""
+    base = _adapter_cmd(spec, root, langs, True)
+    if err is not None:
+        return OWNER, f"The owner fixes the source ({err}), then re-runs {base}"
+    gate, sha = res["gate"], res["input_sha256"]
+    reasons = "; ".join(gate["reasons"])
+    if gate["on"] == "reviewer":
+        fc = Path(spec["path"]).parent / "factcheck.json"
+        return REVIEWER, (f"The reviewer fact-checks every claim and writes {fc} (schema eav.series-factcheck/1, "
+                          f"scripts_sha256 {sha}, role reviewer, by, a verdict per citation; see references/sources.md), "
+                          f"then re-run {base}{' --rights ' + spec['rights'] if spec['rights'] else ''} ({reasons})")
+    if gate["on"] == "root":
+        return ROOT, f"Root restores the publication policy or the rights tooling ({reasons}), then re-run {base}"
+    what = "the script sign-off (basis owned_original)" if spec["kind"] == "series" else "the rights evidence"
+    where = spec["rights"] or f"{root}/make/rights/{spec['slug']}.json"
+    return OWNER, (f"The owner writes {what} as an eav.source-rights/1 file at {where} (basis, by, quote, at, "
+                   f"input_sha256 {sha}, a status for every region {_regions_text()}, the evidence files; see "
+                   f"references/sources.md), then re-run {base} --rights {where}; make never writes it or infers a basis "
+                   f"({reasons})")
+
+
+
+def _text_path(spec, rad) -> str:
+    """The text to compare with the recorded adapter input: the one given now, else the one recorded at init."""
+    return spec["path"] if spec["kind"] != "maison_export" else str(rad.get("input_path"))
+
+
+def _text_now(spec, rad):
+    """The sha256 of the input text now (None when it cannot be read: that reopens G1 as well)."""
+    try:
+        return _input_sha(rad.get("id"), _text_path(spec, rad))
+    except (ValueError, OSError):
+        return None
+
+
+def _rebase_cmd(root) -> str:
+    return f"{cli.PROG} rebase-source {root}/make/{SRC_FILE} --root {root} --reason \"<why the text changed>\""
+
+
+def _rewrite(spec, rec, rad):
+    """The adapter's verdict for the changed text under the owner's new evidence, or None while there is none."""
+    if spec["kind"] == "maison_export" or not spec["rights"]:
+        return None
+    try:
+        res = _adapt(spec, slug=rec.data["title_slug"], language=rec.data["source"]["language"])
+    except (ValueError, OSError):
+        return None
+    return res if res["gate"]["status"] == "passed" else None
+
+
+def _changed_text(spec, root, langs, rec, rad, now_sha) -> str:
+    cmd = _adapter_cmd(spec, root, langs, False)
+    head = (f"The text changed since init (recorded {str(rad.get('input_sha256'))[:12]}, now "
+            f"{str(now_sha)[:12] if now_sha else 'unreadable'}): ")
+    if _rewrite(spec, rec, rad) is not None:
+        return (head + f"the owner's evidence for the new text holds and make wrote {root}/make/{SRC_FILE}; the owner "
+                f"runs {_rebase_cmd(root)} (owner), then re-run {cmd}")
+    return (head + f"the owner writes rights for the new text (eav.source-rights/1 with the new input_sha256, "
+            f"references/sources.md) and re-runs {cmd} --rights <that file>, then runs {_rebase_cmd(root)} (owner); "
+            "make never runs rebase-source")
+
+# ------------------------------------------------------------------------------------------------ derive
+def derive(root, source, langs, config, now=None) -> dict:
+    """A makestate document for this title, every stage and gate read from the record. Pure: it writes nothing and
+    runs nothing. `waiting` says who acts next and `waiting["next"]` is the one sentence for them. `source` is a
+    SourceSpec (see source_spec) or, as in P1, the path of a Maison export."""
+    root, spec = Path(root), _as_spec(source)
+    source_path = Path(spec["path"])
+    cmd = f"{cli.PROG} make {source_path} --root {root} --langs {','.join(langs)}"
+    exp, stop, rec, load_err, res, aerr = None, None, None, None, None, None
     if (root / "record.json").is_file():
         try:
             rec = Record.load(root)
         except (OSError, ValueError) as e:
             load_err = str(e)
+    rsrc = rec.data.get("source", {}) if rec else {}
+    rad = rsrc.get("adapter") if isinstance(rsrc.get("adapter"), dict) else None
+    pre = rec is None and load_err is None and spec["kind"] != "maison_export"   # an adapter source before init
+    if pre:
+        try:
+            res = _adapt(spec)
+        except (ValueError, OSError) as e:
+            aerr = _one_line(e)
     else:
         try:
-            cli._validate_export(source_path)
-        except cli.Stop as e:
-            stop = e
+            exp = cli._json(source_path)
+        except (OSError, ValueError):
+            exp = None
+        if rec is None and load_err is None:
+            try:
+                cli._validate_export(source_path)
+            except cli.Stop as e:
+                stop = e
     exp = exp if isinstance(exp, dict) else {}
-    rsrc = rec.data.get("source", {}) if rec else {}
-    lang = rsrc.get("language") or exp.get("language") or ""
-    slug = (rec.data.get("title_slug") if rec else None) or source_path.stem
+    lang = rsrc.get("language") or exp.get("language") or (spec["language"] if pre else "") or ""
+    slug = (rec.data.get("title_slug") if rec else None) or (spec["slug"] if pre and spec["slug"] else None) \
+        or source_path.stem
     edition = rsrc.get("edition_id") or (exp.get("edition_id") if isinstance(exp.get("edition_id"), str) else "") \
-        or "unknown"
-    pd = (rsrc.get("public_domain_evidence") is True) if rec else (exp.get("public_domain_evidence") is True)
+        or (res["doc"]["edition_id"] if res else "") or "unknown"
+    pd = (rsrc.get("public_domain_evidence") is True) if rec else (
+        (res["doc"].get("public_domain_evidence") is True) if res else exp.get("public_domain_evidence") is True)
     sha = rsrc.get("export_sha256")
-    if sha is None and source_path.is_file():
+    if sha is None and pre and res:
+        sha = res["input_sha256"]
+    elif sha is None and not pre and source_path.is_file():
         sha = sha256_file(source_path)
-    doc = makestate.new(slug, edition, "real", {
-        "kind": "maison_export", "path": "source.json" if rec else str(source_path), "sha256": sha,
-        "language": lang, "adapter": None, "rights": {"public_domain_evidence": pd}}, _langs(langs, lang))
+    src = {"kind": "maison_export", "path": "source.json" if rec else str(source_path), "sha256": sha,
+           "language": lang, "adapter": None, "rights": {"public_domain_evidence": pd}}
+    adapter = rad if rec else (res["adapter"] if res else None)
+    if adapter is not None:
+        clr = (rsrc.get("clearance") if rec else (res["doc"].get("clearance") if res else None)) or {}
+        src.update(kind=adapter["id"], adapter=dict(adapter),
+                   rights={"basis": clr.get("basis"), "public_domain_evidence": pd})
+    doc = makestate.new(slug, edition, "real", src, _langs(langs, lang))
     doc["updated_at"] = _iso(now)
     gates = doc["gates"]
 
@@ -187,6 +332,13 @@ def derive(root, source_path, langs, config, now=None) -> dict:
         return doc
 
     # --- source / init / plan
+    if pre:
+        if aerr is not None or res["gate"]["status"] != "passed":
+            on, text = _g1_text(spec, root, langs, res, aerr)
+            return finish("source", "waiting", on, "G1", text)
+        return finish("init", "pending", "nobody", None,
+                      f"Run {_adapter_cmd(spec, root, langs, True)}{' --rights ' + spec['rights'] if spec['rights'] else ''}: "
+                      f"it writes {root}/make/{SRC_FILE} from the cleared source, initialises the title root and plans it")
     if rec is None and load_err is None:
         if stop is not None:
             hint = str(stop.next_action)
@@ -202,7 +354,20 @@ def derive(root, source_path, langs, config, now=None) -> dict:
         return finish("init", "error", OWNER, None,
                       f"The owner looks at {root} ({_one_line(why)}); make never runs a second init: "
                       f"{cli.PROG} status --root {root}")
-    gates["G1"].update(status="passed", evidence=_event_evidence(inits[-1]))
+    g1_event = inits[-1]
+    if rad is not None:   # an adapter source: G1 holds only while the owner's evidence and the exact text still hold
+        text_now = _text_now(spec, rad)
+        if text_now != rad.get("input_sha256"):
+            return finish("source", "waiting", OWNER, "G1", _changed_text(spec, root, langs, rec, rad, text_now))
+        reasons = cli._clearance_problems(rsrc) if isinstance(rsrc.get("clearance"), dict) \
+            else ["the record holds no verified clearance"]
+        if reasons:
+            return finish("source", "waiting", OWNER, "G1",
+                          f"The owner re-clears the source ({'; '.join(reasons)}): the owner corrects the rights evidence "
+                          f"{rad.get('evidence_path')} (references/sources.md), then re-run {cmd}")
+        adapted = [e for e in Journal(root).events() if (e["stage"], e["result"]) == ADAPTED_EVENT]
+        g1_event = adapted[-1] if adapted else g1_event
+    gates["G1"].update(status="passed", evidence=_event_evidence(g1_event))
     if not (root / "plan.json").is_file():
         return finish("plan", "pending", "nobody", None, f"Run {cmd}: it plans the title ({cli.PROG} plan --root {root})")
 
@@ -414,13 +579,51 @@ def _hold(doc, stage, status, on, text, gate=None) -> dict:
     return doc
 
 
-def _argv_for(doc, source_path, root):
-    """The command make itself runs for a derived state, or None (film and later stages go to orchestrate)."""
+def _argv_for(doc, source, root):
+    """The command make itself runs for a derived state, or None (film and later stages go to orchestrate). For an
+    adapter source `init` reads <root>/make/src.json (written by _stage_adapted) and takes the slug the owner gave."""
+    spec = _as_spec(source)
     if doc["stage"] == "init":
-        return "init", ["init", str(source_path), "--root", str(root)]
+        if spec["kind"] == "maison_export":
+            return "init", ["init", spec["path"], "--root", str(root)]
+        return "init", ["init", str(Path(root) / "make" / SRC_FILE), "--root", str(root), "--slug", spec["slug"]]
     if doc["stage"] == "plan":
         return "plan", ["plan", "--root", str(root)]
     return None
+
+
+def _stage_adapted(root, spec, journal) -> None:
+    """Write <root>/make/src.json (only through sources.write_src, which refuses a document with no clearance) and
+    journal make/source_adapted. ValueError when the adapter no longer clears the source."""
+    from . import sources
+    res = _adapt(spec)
+    if res["gate"]["status"] != "passed":
+        raise ValueError("; ".join(res["gate"]["reasons"]) or "the source is not cleared")
+    p = sources.write_src(root, res["doc"])
+    detail = {"adapter": res["adapter"]["id"], "input_sha256": res["adapter"]["input_sha256"],
+              "src_sha256": sha256_file(p), "evidence_sha256": res["doc"]["clearance"]["evidence_sha256"]}
+    seen = [e for e in journal.events() if (e["stage"], e["result"]) == ADAPTED_EVENT
+            and all(e["detail"].get(k) == v for k, v in detail.items())]
+    if not seen:
+        journal.emit(ADAPTED_EVENT[1], detail)
+
+
+def _stage_rewrite(root, spec) -> None:
+    """After init, a changed text with the owner's new evidence in place: refresh make/src.json so the owner can run
+    rebase-source on it. make itself never runs rebase-source."""
+    from . import sources
+    if spec["kind"] == "maison_export" or not (Path(root) / "record.json").is_file():
+        return
+    try:
+        rec = Record.load(root)
+        rad = rec.data["source"].get("adapter")
+        if not isinstance(rad, dict) or _text_now(spec, rad) == rad.get("input_sha256"):
+            return
+        res = _rewrite(spec, rec, rad)
+        if res is not None:
+            sources.write_src(root, res["doc"])
+    except (OSError, ValueError, KeyError):
+        pass
 
 
 def _refresh_quote(root, langs, rates_path, monthly_credits, now, strict):
@@ -525,13 +728,14 @@ def check_mode(root, rates_path, runner, mode) -> None:
         raise ValueError(f"dry-run mode refuses {root}: its record predates the dry-run marker (a real record)")
 
 
-def run(root, source_path, langs, *, rates_path, config_path=None, parallel=None,
+def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
         runner=orchestrate.subprocess_runner, now=orchestrate.utcnow, mode="real", monthly_credits=None) -> dict:
     """One resumable pass over the title: init and plan when they are next, then the film stages through orchestrate,
     stopping at the first wait. Returns {"state", "ran" (make's own argv), "orchestrate" (its result or None),
     "exit" (0 waiting, 2 error or busy, 3 a cap)}. Raises Busy when another make holds the root; a running orchestrate
     is a clean exit 2 with the operator waiting. Writes only make/ files and what init, plan and orchestrate write."""
-    root, source_path, langs = Path(root), Path(source_path), [str(x) for x in langs]
+    root, spec, langs = Path(root), _as_spec(source), [str(x) for x in langs]
+    source_path = Path(spec["path"])
     check_mode(root, rates_path, runner, mode)   # before the root or any lock is touched
     root.mkdir(parents=True, exist_ok=True)
     lock = _lock(root)
@@ -549,7 +753,7 @@ def run(root, source_path, langs, *, rates_path, config_path=None, parallel=None
             config, par, cfg_err = {}, None, str(e)
 
         def derived():
-            return derive(root, source_path, langs, config, now)
+            return derive(root, spec, langs, config, now)
 
         if _orchestrate_running(root):
             st = derived()
@@ -557,6 +761,7 @@ def run(root, source_path, langs, *, rates_path, config_path=None, parallel=None
                   f"Another orchestrate is running on {root}: wait for it to finish, then run {cmd}")
             return {"state": st, "ran": [], "orchestrate": None, "exit": 2}
         journal.emit("run_started", {"run_id": run_id, "mode": mode})
+        _stage_rewrite(root, spec)
         st = derived()
         steps = 0
         while cfg_err is None and steps < MAX_STEPS:
@@ -570,7 +775,15 @@ def run(root, source_path, langs, *, rates_path, config_path=None, parallel=None
                 st = derived()
             if st["waiting"]["on"] != "nobody":
                 break
-            mine = _argv_for(st, source_path, root)
+            if st["stage"] == "init" and spec["kind"] != "maison_export" and not (root / "record.json").is_file():
+                try:
+                    _stage_adapted(root, spec, journal)
+                except (ValueError, OSError) as e:   # the evidence no longer holds: back to the owner, nothing run
+                    _hold(st, "source", "waiting", OWNER, f"The owner re-clears the source ({_one_line(e)}): {cmd}",
+                          "G1")
+                    st["gates"]["G1"].update(status="waiting", evidence=None)
+                    break
+            mine = _argv_for(st, spec, root)
             if mine is None:
                 steps += 1
                 journal.emit("stage_started", {"stage": st["stage"], "argv": ["orchestrate"], "run_id": run_id})
@@ -696,13 +909,13 @@ def _final(lines, st, code):
     return code
 
 
-def quote_only(root, source_path, langs, *, rates_path, config, monthly_credits=None, now=orchestrate.utcnow,
+def quote_only(root, source, langs, *, rates_path, config, monthly_credits=None, now=orchestrate.utcnow,
                mode="real") -> dict:
     """`make --quote`: derive, rebuild make/quote.json and make/state.json, run nothing. Before plan there is no quote:
     nothing is written and the next step is the make run itself. Returns {"state", "exit"}."""
     root = Path(root)
     check_mode(root, rates_path, None, mode)
-    st = derive(root, source_path, langs, config, now)
+    st = derive(root, source, langs, config, now)
     if makestate.STAGES.index(st["stage"]) < makestate.STAGES.index("quote"):
         bad = st["stages"][st["stage"]]["status"] == "error" or st["stage"] == "source"
         return {"state": st, "exit": 2 if bad else 0}
@@ -711,7 +924,7 @@ def quote_only(root, source_path, langs, *, rates_path, config, monthly_credits=
         _hold(st, "quote", "error", OWNER, f"The whole-run quote cannot be built ({err}); the owner looks at it: "
               f"{cli.PROG} make-quote --root {root}")
         return {"state": st, "exit": 2}
-    st = derive(root, source_path, langs, config, now)
+    st = derive(root, source, langs, config, now)
     try:
         old = makestate.load(root)
     except ValueError:
@@ -743,18 +956,31 @@ def cmd_make(args) -> int:
     running, 3 a cap that needs the owner. --quote prices the run and writes make/quote.json and make/state.json only."""
     stop = cli.Stop
     root = Path(args.root)
+    has_record = (root / "record.json").is_file()
     if args.source:
-        source = Path(args.source)
-    elif (root / "record.json").is_file():
-        source = root / "source.json"
+        try:
+            source = source_spec(args)
+        except ValueError as e:   # a URL, a missing file, a series without an outline: never a source
+            raise stop(str(e), f"Give {cli.PROG} make a Maison export (.json), a .md/.txt file or folder, or --series "
+                               "with a .md outline") from None
+        if source["kind"] != "maison_export" and not has_record:
+            missing = [f for f, v in (("--source-lang en|bn (never inferred)", source["language"]),
+                                      ("--slug <title-slug>", source["slug"])) if not v]
+            if missing:
+                raise stop(f"a {source['kind']} source needs {' and '.join(missing)} before init",
+                           f"Run {cli.PROG} make {source['path']} --root {root} --langs <langs> {' '.join(missing)}"
+                           + (" --series" if source["kind"] == "series" else "")
+                           + " (rights evidence is the owner's: --rights <file>, references/sources.md)")
+    elif has_record:
+        source = _as_spec(root / "source.json")
     else:
         raise stop(f"{root} has no record.json yet, so make needs the cleared Maison export",
                    f"Run {cli.PROG} make <source.json> --root {root} --langs en")
     langs = [x.strip() for x in (args.langs or "").split(",") if x.strip()]
     if not langs:
         try:
-            langs = [cli._json(source).get("language") or "en"]
-        except (OSError, ValueError):
+            langs = [source["language"] or cli._json(source["path"]).get("language") or "en"]
+        except (OSError, ValueError, AttributeError):
             langs = ["en"]
     bad = [x for x in langs if x not in LANG_CHOICES]
     if bad:
