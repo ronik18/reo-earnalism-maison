@@ -232,3 +232,228 @@ def test_approval_of_other_takes_does_not_pass_g3(t, monkeypatch):
     monkeypatch.setattr(cli, "_approved_voice", lambda rec, root, tg: {"job_id": "narr-1", "ok": False})
     st = derive(t)
     assert st["stage"] == "voice_listen" and st["gates"]["G3"]["status"] == "waiting"
+
+
+# ============================================================================================== make.run (Task 5)
+import threading
+
+from tests.test_orchestrate import FakeRunner, GATE_WORDS, RATES
+
+
+class InProc(FakeRunner):
+    """Records every argv and runs init/plan through the real in-process cli.main."""
+
+    def __call__(self, argv):
+        with self.lock:
+            self.calls.append(list(argv))
+        return run(*argv)
+
+
+def fresh(tmp_path, slug="the-garden"):
+    (tmp_path / ".git").mkdir(exist_ok=True)
+    av = tmp_path / "production" / "audiovisual"
+    av.mkdir(parents=True, exist_ok=True)
+    (av / "rates.json").write_text(json.dumps(RATES), encoding="utf-8")
+    src = tmp_path / f"{slug}.json"
+    src.write_text(json.dumps({**SOURCE, "edition_id": f"e-{slug}"}), encoding="utf-8")
+    return src, av / slug, av / "rates.json"
+
+
+def go(root, src, rates, runner=None, **kw):
+    return make.run(root, src, ["en"], rates_path=rates, runner=runner or InProc(), now=lambda: NOW, **kw)
+
+
+def snapshot(root):
+    return {str(p.relative_to(root)): p.read_bytes() for p in sorted(Path(root).rglob("*")) if p.is_file()}
+
+
+from pathlib import Path  # noqa: E402
+
+
+def test_fresh_run_inits_plans_and_stops_at_g2(tmp_path):
+    src, root, rates = fresh(tmp_path)
+    r = InProc()
+    out = go(root, src, rates, r)
+    assert [a[0] for a in out["ran"]] == ["init", "plan"] and out["ran"] == r.calls
+    assert out["ran"][0][:2] == ["init", str(src)] and out["ran"][1] == ["plan", "--root", str(root)]
+    assert out["exit"] == 0 and out["state"]["stage"] == "quote"
+    assert out["state"]["waiting"]["on"] == "owner" and out["state"]["waiting"]["gate"] == "G2"
+    assert (root / "make" / "quote.json").is_file() and makestate.load(root)["stage"] == "quote"
+    assert out["state"]["stages"]["init"]["attempts"] == 1 and out["state"]["stages"]["init"]["status"] == "done"
+    kinds = [e["result"] for e in Record.load(root).data["events"] if e["stage"] == "make"]
+    assert kinds[0] == "run_started" and "stage_finished" in kinds and kinds[-1] == "run_finished"
+
+
+def test_second_run_is_idempotent(tmp_path):
+    src, root, rates = fresh(tmp_path)
+    go(root, src, rates)
+    first = makestate.load(root)
+    r = InProc()
+    out = go(root, src, rates, r)
+    assert out["ran"] == [] and r.calls == []
+    second = makestate.load(root)
+    for d in (first, second):
+        d.pop("run_id"), d.pop("updated_at")
+    assert first == second and out["exit"] == 0
+
+
+def _open_start(root, stage, argv, run_id):
+    make.Journal(root).emit("stage_started", {"stage": stage, "argv": argv, "run_id": run_id})
+
+
+def test_init_interrupted_once_is_rerun_once(tmp_path):
+    src, root, rates = fresh(tmp_path)
+    _open_start(root, "init", ["init", str(src), "--root", str(root)], "crash1")
+    r = InProc()
+    out = go(root, src, rates, r)
+    assert [a[0] for a in r.calls] == ["init", "plan"] and out["exit"] == 0
+    starts = [e for e in Record.load(root).data["events"] if e["result"] == "stage_started"
+              and e["detail"]["stage"] == "init"]
+    assert len(starts) == 2 and starts[1]["detail"]["rerun_of"] == "crash1"   # the replayed crash, then the rerun
+
+
+def test_init_interrupted_twice_is_owner_error(tmp_path):
+    src, root, rates = fresh(tmp_path)
+    for rid in ("c1", "c2"):
+        _open_start(root, "init", ["init", str(src), "--root", str(root)], rid)
+    r = InProc()
+    out = go(root, src, rates, r)
+    assert r.calls == [] and out["exit"] == 2
+    assert out["state"]["stage"] == "init" and out["state"]["stages"]["init"]["status"] == "error"
+    assert out["state"]["waiting"]["on"] == "owner" and not (root / "record.json").exists()
+
+
+def test_half_init_is_an_error_not_a_second_init(tmp_path):
+    src, root, rates = fresh(tmp_path)
+    root.mkdir(parents=True)
+    Record.create(root, "the-garden", {"edition_id": "e-the-garden"})
+    r = InProc()
+    out = go(root, src, rates, r)
+    assert r.calls == [] and out["exit"] == 2
+    assert out["state"]["stages"]["init"]["status"] == "error" and str(root) in out["state"]["waiting"]["next"]
+
+
+def test_orchestrate_crash_is_resumed_by_orchestrate_journal(t, monkeypatch):
+    write_quote(t)
+    approved_voice(monkeypatch)
+    t.config()
+    argv = ["scene-timing", "--root", str(t.root), "--film", "1", "--scene", t.sids[0]]
+    step = Step(t.sids[0], "timing", "", "timing", argv, None)
+    monkeypatch.setattr(orchestrate, "scan", lambda *a, **k: [Step(**vars(step))])
+    seen, real = [], orchestrate.run
+
+    def spy(*a, **k):
+        seen.append(1)
+        return real(*a, **k)
+    monkeypatch.setattr(orchestrate, "run", spy)
+    monkeypatch.setattr(make, "_refresh_quote", lambda *a, **k: None)   # the planted quote stands for the owner's
+    t.rec().event("orchestrate", "step_started", {"run_id": "dead", "scene": t.sids[0], "state": "timing", "argv": argv})
+    r = FakeRunner()
+    out = make.run(t.root, t.d / f"{t.slug}.json", ["en"], rates_path=t.rates, runner=r, now=lambda: NOW)
+    assert seen == [1] and out["orchestrate"] is not None
+    assert r.calls.count(argv) == 1   # orchestrate's own rule: the open step is rerun once, with the same argv
+    started = [e["detail"] for e in t.rec().data["events"] if e["result"] == "step_started"]
+    assert started[-1]["rerun_of"] == "dead"
+    assert all(c[0] not in ("init", "plan") for c in r.calls)
+
+
+def test_second_make_is_busy_and_writes_nothing(tmp_path):
+    src, root, rates = fresh(tmp_path)
+    go(root, src, rates)
+    before = snapshot(root)
+    held, release, ready = None, threading.Event(), threading.Event()
+
+    def hold():
+        with open(root / make.LOCK_NAME, "a") as f:
+            import fcntl
+            fcntl.flock(f, fcntl.LOCK_EX)
+            ready.set()
+            release.wait(10)
+    th = threading.Thread(target=hold)
+    th.start()
+    ready.wait(10)
+    try:
+        with pytest.raises(make.Busy):
+            go(root, src, rates)
+    finally:
+        release.set()
+        th.join()
+    assert snapshot(root) == before
+
+
+def test_make_while_orchestrate_runs_is_busy(t):
+    import fcntl
+    before = snapshot(t.root)
+    with open(t.root / orchestrate.LOCK_NAME, "a") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        r = InProc()
+        out = make.run(t.root, t.d / f"{t.slug}.json", ["en"], rates_path=t.rates, runner=r, now=lambda: NOW)
+        before = {k: v for k, v in before.items()}
+    assert out["exit"] == 2 and out["state"]["waiting"]["on"] == "operator" and r.calls == []
+    assert "orchestrate" in make.next_text(out["state"]) and "wait" in make.next_text(out["state"])
+    assert makestate.load(t.root) is None   # nothing written by this run
+
+
+def test_never_runs_a_gate_command(tmp_path):
+    src, root, rates = fresh(tmp_path)
+    r = InProc()
+    go(root, src, rates, r)
+    words = set(GATE_WORDS) | {"make-quote", "--record", "split-takes", "eleven", "modal-run", "bundle-film",
+                               "episodes", "film-estimate", "--quote"}
+    for argv in r.calls:
+        assert argv[0] in make.MAKE_ALLOWED and not words & set(argv), argv
+
+
+@pytest.mark.parametrize("argv", [["init", "--rec"], ["plan", "--by=x"], ["pick"], ["plan", "--accept-score"],
+                                  ["make-quote", "--record"], ["init", "--quo", "x"], []])
+def test_check_argv_refuses_prefixes(argv):
+    with pytest.raises(ValueError):
+        make.check_argv(argv)
+    make.check_argv(["plan", "--root", "r"])
+
+
+def test_check_argv_gates_the_runner(tmp_path):
+    src, root, rates = fresh(tmp_path)
+    r = InProc()
+    with mock.patch.object(make, "_argv_for", return_value=("init", ["pick", "--root", str(root)])):
+        out = go(root, src, rates, r)
+    assert r.calls == [] and out["exit"] == 2
+
+
+def _film_ready(t, monkeypatch):
+    write_quote(t)
+    approved_voice(monkeypatch)
+    t.config()
+    monkeypatch.setattr(make, "_refresh_quote", lambda *a, **k: None)
+    step = Step("s1", "timing", "", "timing", ["scene-timing", "--root", "R"], None)
+    monkeypatch.setattr(orchestrate, "scan", lambda *a, **k: [step])
+
+
+def _orch(t, **over):
+    res = {"ran": [], "waiting": [], "cap": False, "summary": "s", "colab_prompt": None, "steps": [],
+           "colab_reserved": False, **over}
+    return mock.patch.object(orchestrate, "run", side_effect=lambda *a, **k: dict(res))
+
+
+def test_cap_exit_from_orchestrate_is_exit_3(t, monkeypatch):
+    _film_ready(t, monkeypatch)
+    with _orch(t, cap=True):
+        out = make.run(t.root, t.d / f"{t.slug}.json", ["en"], rates_path=t.rates, runner=FakeRunner(), now=lambda: NOW)
+    assert out["exit"] == 3 and out["state"]["waiting"]["on"] == "owner"
+
+
+def test_ledger_reminder_passed_through(t, monkeypatch):
+    _film_ready(t, monkeypatch)
+    with _orch(t, ran=[["job"]], colab_reserved=True):
+        out = make.run(t.root, t.d / f"{t.slug}.json", ["en"], rates_path=t.rates, runner=FakeRunner(), now=lambda: NOW)
+    assert out["orchestrate"]["colab_reserved"] is True and out["exit"] == 0
+
+
+def test_owner_wait_is_not_advanced_by_make(tmp_path, monkeypatch):
+    src, root, rates = fresh(tmp_path)
+    monkeypatch.setattr(orchestrate, "run", lambda *a, **k: pytest.fail("make handed an owner wait to orchestrate"))
+    for _ in range(2):
+        out = go(root, src, rates)
+        assert out["orchestrate"] is None and out["state"]["waiting"]["gate"] == "G2"
+    assert not [e for e in Record.load(root).data["events"] if e["stage"] == "make" and e["result"] == "stage_started"
+                and e["detail"]["stage"] not in ("init", "plan")]

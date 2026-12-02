@@ -3,7 +3,10 @@
 `derive` reads the record, the plan, ledgers and journal and writes nothing. A gate passes only on an owner event or an
 owner file the record names (make/quote_decided, the approved narration, episodes/owner_approved); a hand-edited
 make/state.json is never read for a gate. Owner waits are never skipped: `pick_next` ranks them above any runnable step."""
+import fcntl
 import json
+import os
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -15,6 +18,10 @@ RANK = ("error", "cap", OWNER, ROOT, REVIEWER, OPERATOR, COMPUTE, "")
 QUOTE_EVENT = ("make", "quote_decided")
 MAKE_ALLOWED = ("init", "plan")   # make-quote --record and every film-estimate decision are the owner's, never make's
 MAKE_REFUSED = orchestrate.REFUSED_FLAGS + ("--record", "--quote")
+LOCK_NAME = ".make.lock"
+JOURNAL_STAGE = "make"
+JOURNAL_FILE = "journal.jsonl"   # <root>/make/: events written before the record exists, replayed into it after init
+MAX_STEPS = 8   # make stages (init, plan, a hand-over to orchestrate) in one run
 ELEVEN_LEDGER = "production/audiovisual/elevenlabs-ledger.json"
 STEP_STAGE = {"plan_review": ("film", "G4"), "episodes_approve": ("watch", "G5"),
               "rights_clearance": ("publish", "G6"), "bundle": ("publish", "G6")}
@@ -279,3 +286,283 @@ def next_text(state) -> str:
     if text:
         return text
     return f"Run {cli.PROG} make <source> --root <root> --langs <langs> to continue"
+
+
+# ------------------------------------------------------------------------------------------------ run
+class Busy(Exception):
+    """Another make holds this title root."""
+
+
+class Journal:
+    """The make journal: record events (stage "make"). Before record.json exists they go to <root>/make/journal.jsonl
+    and are replayed into the record as soon as it loads; every entry carries a `jid`, so a replay cut short by a crash
+    is finished, never doubled."""
+
+    def __init__(self, root):
+        self.root = Path(root)
+        self.file = self.root / "make" / JOURNAL_FILE
+
+    def _record(self):
+        try:
+            return Record.load(self.root)
+        except (OSError, ValueError):
+            return None
+
+    def _pending(self, rec) -> list:
+        try:
+            lines = self.file.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            return []
+        have = {e["detail"].get("jid") for e in (rec.data["events"] if rec else []) if e["stage"] == JOURNAL_STAGE}
+        out = []
+        for ln in lines:
+            try:
+                e = json.loads(ln)
+            except ValueError:
+                continue   # a torn last line from a crash: the event never happened
+            if isinstance(e, dict) and e.get("detail", {}).get("jid") not in have:
+                out.append(e)
+        return out
+
+    def flush(self):
+        rec = self._record()
+        if rec is not None:
+            for e in self._pending(rec):
+                rec.event(JOURNAL_STAGE, e["result"], {**e["detail"], "replayed": True})
+
+    def emit(self, result, detail):
+        detail = {**detail, "jid": uuid.uuid4().hex}
+        rec = self._record()
+        if rec is not None:
+            self.flush()
+            rec.event(JOURNAL_STAGE, result, detail)
+            return
+        self.file.parent.mkdir(parents=True, exist_ok=True)
+        with open(self.file, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(), "stage": JOURNAL_STAGE,
+                                "result": result, "detail": detail}, sort_keys=True) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+
+    def events(self) -> list:
+        """Every make event in order: not-yet-replayed file entries, then the record's."""
+        rec = self._record()
+        return self._pending(rec) + [e for e in (rec.data["events"] if rec else []) if e["stage"] == JOURNAL_STAGE]
+
+
+def _key(stage, argv) -> str:
+    return json.dumps([stage, [str(a) for a in argv]])
+
+
+def open_starts(events) -> dict:
+    """{key: [stage_started events]} for starts with no finish after them. A finished run of the same stage and argv
+    closes every earlier open start of it (it was rerun and completed)."""
+    opened = {}
+    for e in events:
+        d = e["detail"]
+        if e["result"] == "stage_started":
+            opened.setdefault(_key(d.get("stage"), d.get("argv", [])), []).append(e)
+        elif e["result"] == "stage_finished":
+            for k, starts in list(opened.items()):
+                if json.loads(k)[0] == d.get("stage") and any(s["detail"].get("run_id") == d.get("run_id")
+                                                              for s in starts):
+                    opened[k] = []
+    return {k: v for k, v in opened.items() if v}
+
+
+def _call(argv, runner) -> tuple:
+    """The only way make runs a command: checked against MAKE_ALLOWED / MAKE_REFUSED before any process starts."""
+    check_argv(argv)
+    out = runner([str(a) for a in argv])
+    return (out, "") if isinstance(out, int) else (int(out[0]), str(out[1] or ""))
+
+
+def _lock(root):
+    f = open(Path(root) / LOCK_NAME, "a")
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        f.close()
+        raise Busy(f"another make holds {Path(root) / LOCK_NAME}") from None
+    return f
+
+
+def _orchestrate_running(root) -> bool:
+    p = Path(root) / orchestrate.LOCK_NAME
+    if not p.exists():
+        return False
+    with open(p, "a") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return True
+        fcntl.flock(f, fcntl.LOCK_UN)
+    return False
+
+
+def _hold(doc, stage, status, on, text, gate=None) -> dict:
+    """Put the state at `stage` with that status and one waiting sentence (the stages before it done)."""
+    doc["stage"] = stage
+    i = makestate.STAGES.index(stage)
+    for k, s in enumerate(makestate.STAGES):
+        doc["stages"][s]["status"] = "done" if k < i else (status if k == i else "pending")
+    doc["waiting"] = {"on": on, "gate": gate, "stage": stage, "next": _one_line(text)}
+    return doc
+
+
+def _argv_for(doc, source_path, root):
+    """The command make itself runs for a derived state, or None (film and later stages go to orchestrate)."""
+    if doc["stage"] == "init":
+        return "init", ["init", str(source_path), "--root", str(root)]
+    if doc["stage"] == "plan":
+        return "plan", ["plan", "--root", str(root)]
+    return None
+
+
+def _refresh_quote(root, langs, rates_path, monthly_credits, now, strict):
+    """Write make/quote.json from the record. Past G2 a failure keeps the earlier file (the decision stands on it)."""
+    try:
+        rec = Record.load(root)
+        eled = cli._estimate_ledger(rec).path.parent / "elevenlabs-ledger.json"
+        q = makequote.quote(root, langs, rates_path, eleven_ledger=eled, monthly_credits=monthly_credits,
+                            config=cli._title_config(root), now=now() if callable(now) else now)
+        old = _read_quote(root)
+        if old is None or old["sha256"] != q["sha256"]:
+            makequote.write(root, q)
+    except (ValueError, OSError, cli.Stop) as e:
+        if strict:
+            return f"{type(e).__name__}: {_one_line(e)}"
+    return None
+
+
+def _fill_stages(doc, journal_events, run_id):
+    for e in journal_events:
+        d = e["detail"]
+        if e["result"] == "stage_started" and d.get("stage") in doc["stages"]:
+            doc["stages"][d["stage"]]["attempts"] += 1
+        elif e["result"] == "stage_finished" and d.get("stage") in doc["stages"] and d.get("exit") == 0:
+            doc["stages"][d["stage"]].update(run_id=d.get("run_id"), at=e.get("at"))
+    doc["run_id"] = run_id
+
+
+def run(root, source_path, langs, *, rates_path, config_path=None, parallel=None,
+        runner=orchestrate.subprocess_runner, now=orchestrate.utcnow, mode="real", monthly_credits=None) -> dict:
+    """One resumable pass over the title: init and plan when they are next, then the film stages through orchestrate,
+    stopping at the first wait. Returns {"state", "ran" (make's own argv), "orchestrate" (its result or None),
+    "exit" (0 waiting, 2 error or busy, 3 a cap)}. Raises Busy when another make holds the root; a running orchestrate
+    is a clean exit 2 with the operator waiting. Writes only make/ files and what init, plan and orchestrate write."""
+    root, source_path, langs = Path(root), Path(source_path), [str(x) for x in langs]
+    root.mkdir(parents=True, exist_ok=True)
+    lock = _lock(root)
+    try:
+        run_id = uuid.uuid4().hex[:12]
+        journal = Journal(root)
+        ran, orch, cap, exit_code = [], None, False, 0
+        cmd = f"{cli.PROG} make {source_path} --root {root} --langs {','.join(langs)}"
+        cfg_err = None
+        try:
+            config = orchestrate.load_config(root, config_path)
+            par = orchestrate.check_parallel(parallel if parallel is not None
+                                             else config.get("parallel", orchestrate.PARALLEL_DEFAULT))
+        except ValueError as e:
+            config, par, cfg_err = {}, None, str(e)
+
+        def derived():
+            return derive(root, source_path, langs, config, now)
+
+        if _orchestrate_running(root):
+            st = derived()
+            _hold(st, st["stage"], "waiting", OPERATOR,
+                  f"Another orchestrate is running on {root}: wait for it to finish, then run {cmd}")
+            return {"state": st, "ran": [], "orchestrate": None, "exit": 2}
+        journal.emit("run_started", {"run_id": run_id, "mode": mode})
+        st = derived()
+        steps = 0
+        while cfg_err is None and steps < MAX_STEPS:
+            if makestate.STAGES.index(st["stage"]) >= makestate.STAGES.index("quote"):
+                err = _refresh_quote(root, langs, rates_path, monthly_credits, now, st["stage"] == "quote")
+                if err:
+                    _hold(st, "quote", "error", OWNER, f"The whole-run quote cannot be built ({err}); the owner looks "
+                          f"at it: {cli.PROG} make-quote --root {root}")
+                    exit_code = 2
+                    break
+                st = derived()
+            if st["waiting"]["on"] != "nobody":
+                break
+            mine = _argv_for(st, source_path, root)
+            if mine is None:
+                steps += 1
+                journal.emit("stage_started", {"stage": st["stage"], "argv": ["orchestrate"], "run_id": run_id})
+                try:
+                    res = orchestrate.run(root, config, par, runner, now)
+                except orchestrate.Busy:
+                    journal.emit("stage_finished", {"stage": st["stage"], "exit": 2, "run_id": run_id})
+                    _hold(st, st["stage"], "waiting", OPERATOR,
+                          f"Another orchestrate is running on {root}: wait for it to finish, then run {cmd}")
+                    exit_code = 2
+                    break
+                journal.emit("stage_finished", {"stage": st["stage"], "exit": 0, "run_id": run_id})
+                orch = {**res, "ran": (orch["ran"] if orch else []) + res["ran"],
+                        "cap": bool(res.get("cap")) or bool(orch and orch["cap"]),
+                        "colab_reserved": bool(res.get("colab_reserved")) or bool(orch and orch["colab_reserved"])}
+                cap = orch["cap"]
+                stage = st["stage"]
+                st = derived()
+                if st["waiting"]["on"] == "nobody":   # the run's own last scan knows why a step is still open
+                    step = pick_next(res.get("steps") or [])
+                    on = step.waiting_on if step and step.waiting_on in makestate.WAIT_ON and step.waiting_on \
+                        else OWNER if step and step.state in ("error", "cap") else OPERATOR
+                    _hold(st, stage, "waiting", on, step.text if step else f"Orchestrate stopped; run {cmd}")
+                if cap and st["waiting"]["on"] != OWNER:
+                    _hold(st, st["stage"], "waiting", OWNER, f"A cap stopped a step (exit 3): {st['waiting']['next']}; "
+                          "the owner decides")
+                break   # orchestrate runs every scene to its wait itself; one hand-over per run
+            stage, argv = mine
+            starts = open_starts(journal.events()).get(_key(stage, argv), [])
+            if len(starts) >= 2:
+                _hold(st, stage, "error", OWNER,
+                      f"{stage} was interrupted twice (runs {', '.join(str(s['detail'].get('run_id')) for s in starts)});"
+                      f" the owner looks at {root} ({cli.PROG} status --root {root}); make does not run it a third time")
+                exit_code = 2
+                break
+            steps += 1
+            detail = {"stage": stage, "argv": argv, "run_id": run_id}
+            if starts:
+                detail["rerun_of"] = starts[-1]["detail"].get("run_id")
+            journal.emit("stage_started", detail)
+            try:
+                code, out = _call(argv, runner)
+            except Exception as e:   # the runner itself failed: journalled, never left as an open start
+                code, out = -1, f"{type(e).__name__}: {e}"
+            journal.emit("stage_finished", {"stage": stage, "exit": code, "run_id": run_id})
+            ran.append(argv)
+            if code:
+                last = (out.strip().splitlines() or [""])[-1]
+                st = derived()
+                _hold(st, stage, "error", OWNER, f"{stage} exited {code}: {last}; the owner looks at it, then run {cmd}")
+                exit_code = 2
+                break
+            st = derived()
+        if cfg_err is not None:
+            _hold(st, st["stage"], "error", OWNER, f"The orchestrate settings cannot be read ({cfg_err}); fix them, "
+                  f"then run {cmd}")
+            exit_code = 2
+        if st["waiting"]["on"] == "nobody" and exit_code == 0:   # the step budget ran out with work left
+            _hold(st, st["stage"], "waiting", OPERATOR, f"This run stopped after {MAX_STEPS} stages; run {cmd} again")
+        if cap and exit_code == 0:
+            exit_code = 3
+        elif st["stages"][st["stage"]]["status"] == "error":
+            exit_code = exit_code or 2
+        journal.emit("run_finished", {"stage": st["stage"], "waiting_on": st["waiting"]["on"], "run_id": run_id})
+        try:
+            old = makestate.load(root)
+        except ValueError:
+            old = None
+        st["mode"] = mode
+        st["inputs"] = makestate.carry_inputs((old or {}).get("inputs"), root)
+        _fill_stages(st, journal.events(), run_id)
+        makestate.write(root, st)
+        return {"state": st, "ran": ran, "orchestrate": orch, "exit": exit_code}
+    finally:
+        fcntl.flock(lock, fcntl.LOCK_UN)
+        lock.close()
