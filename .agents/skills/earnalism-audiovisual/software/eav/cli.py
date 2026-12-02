@@ -1433,6 +1433,15 @@ def _redo_history(rec, job):
     return rounds, pending
 
 
+def _redo_cap(job) -> dict:
+    """apply_redo_history's cap for the job: a Parler unit is redone MAX_REDO_ROUNDS times; an ElevenLabs line is a
+    take, and eleven reserve --redo refuses a fourth (eleven.MAX_ROUND takes = eleven.REDO_ROUNDS redo rounds)."""
+    if _engine(job) == "parler":
+        return {}
+    return {"max_rounds": eleven.REDO_ROUNDS,
+            "reason": f"take cap reached ({eleven.MAX_ROUND} takes): the owner listens"}
+
+
 def _take_manifests(rec, job) -> list:
     """The take manifests (v1 or v2) an ElevenLabs job's takes are in now, oldest first: its own, then its live redo
     jobs' (a redo job's take replaces the one with the same id). [] for a Parler job or a group."""
@@ -1506,8 +1515,8 @@ def _eleven_redo_commands(rec, job, result) -> list:
     rows, _ = _job_units(rec, job)
     takes = {}
     for f in result["flagged"]:
-        if f["unit_key"] not in quality.redo_keys(result):
-            continue
+        if f["unit_key"] not in quality.redo_keys(result) or f.get("redo_rounds", 0) >= eleven.REDO_ROUNDS:
+            continue   # a line at the take cap is the owner's listen (eleven reserve --redo would STOP)
         cats = {x["category"] for x in f["flags"]}
         for seg in (rows.get(f["unit_key"]) or {}).get("segments") or []:
             if seg.get("take_id"):
@@ -1566,7 +1575,7 @@ def _quality_state(rec, job, actual=False):
     st["passed"] = st["fresh"] and quality.passed(st["score"]) and not st["voicecheck"]["failed"]
     if st["fresh"]:
         try:
-            st["result"] = quality.apply_redo_history(_json(rec.root / d["path"]), *_redo_history(rec, job))
+            st["result"] = quality.apply_redo_history(_json(rec.root / d["path"]), *_redo_history(rec, job), **_redo_cap(job))
         except (OSError, ValueError, KeyError):
             st["fresh"] = st["passed"] = False
         st["accepted"] = any(e["stage"] == "quality" and e["result"] == "accepted"
@@ -1768,7 +1777,7 @@ def _score_job(rec, job) -> dict:
     wav_dir = _one_dir(rec, job)
     result = quality.score_narration(list(rows.values()), wav_dir, _voices(rec, job), expressive_, engine=engine,
                                      pause_units=_pause_units(rec, job) if engine != "parler" else ())
-    quality.apply_redo_history(result, *_redo_history(rec, job))
+    quality.apply_redo_history(result, *_redo_history(rec, job), **_redo_cap(job))
     takes = _takes_sha256(rec, job, list(rows), actual=True)
     replaced = _replacements(rec, job)
     result.update(job_id=job["job_id"], chunk_job_ids=_chunk_ids(job), target=job["target"],

@@ -239,11 +239,13 @@ def score_narration(units, wav_dir, voices, expressive: bool, engine: str = "par
             "flagged": flagged}
 
 
-def apply_redo_history(result: dict, rounds: dict, pending: dict) -> dict:
+def apply_redo_history(result: dict, rounds: dict, pending: dict, max_rounds: int = MAX_REDO_ROUNDS,
+                       reason: str = None) -> dict:
     """The score's flagged lines with the record's redo history: rounds = unit_key -> redo rounds
     already made (imported redos plus pending redo jobs); pending = unit_key -> the pending redo
     job naming it. A redo line in a pending job keeps `redo` with `pending_redo` (never built
-    twice); a redo line past MAX_REDO_ROUNDS moves to `listen` ("redone 3 times"). Idempotent: the
+    twice); a redo line at max_rounds (default MAX_REDO_ROUNDS; an ElevenLabs job passes its take cap, eleven.REDO_ROUNDS)
+    moves to `listen` with `reason` (default "redone N times"). Idempotent: the
     action is derived from the line's flags again each time."""
     for f in result["flagged"]:
         f.pop("pending_redo", None)
@@ -254,9 +256,9 @@ def apply_redo_history(result: dict, rounds: dict, pending: dict) -> dict:
             continue
         if f["unit_key"] in pending:
             f["pending_redo"] = pending[f["unit_key"]]
-        elif f["redo_rounds"] >= MAX_REDO_ROUNDS:
+        elif f["redo_rounds"] >= max_rounds:
             f["action"] = "listen"
-            f["reason"] = f"redone {MAX_REDO_ROUNDS} times"
+            f["reason"] = reason or f"redone {max_rounds} times"
     return result
 
 

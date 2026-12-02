@@ -62,6 +62,7 @@ MIN_S, MAX_S, CPS = 20.0, 45.0, 10.6     # design §7; 10.6 = Subhajit measured 
 FLOOR = 15000                             # credits never spent (§6)
 MISMATCH = 0.02                           # settled credits vs billed characters (§6)
 MAX_ROUND = 3                             # at most three takes, then the owner (earnalism-voice.md:52-58)
+REDO_ROUNDS = MAX_ROUND - 1               # redo rounds after the first take: 2 rounds = 3 takes; eav score uses this
 PIECE_MIN_S, CEILING_S = 8.0, 50.0        # integration ruling, 30 Nov: never split off a piece under 8 s; joined, a
                                           # take may pass max_s by up to 5 s (50 s ceiling) - a long sentence aside
 MONTHLY_CREDITS = 441650                  # the plan upgraded on 2 Dec 2026 (docs/OWNER_TASKS.md; was 363,000); `reserve --monthly-credits N` overrides

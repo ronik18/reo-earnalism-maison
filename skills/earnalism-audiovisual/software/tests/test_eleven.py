@@ -411,6 +411,23 @@ class LedgerTest(_Tmp):
         self.assertEqual(code, 2, out)
         self.assertIn("round 4", out)
 
+    def test_score_never_emits_a_redo_that_reserve_refuses(self):
+        """score and eleven reserve --redo share the take cap: at 1, 2 and 3 takes the score's action for a
+        flagged line is `redo` exactly when reserve --redo accepts a new take."""
+        from eav import quality
+        text = _sentences(2)
+        plan, d = self._write("a", [("f01s001-t01", text)])
+        self.assertEqual(self._reserve(plan, d)[0], 0)
+        self.assertEqual(self._settle("f01s001-t01", len(text), "gen-1", text)[0], 0)
+        for takes in (1, 2, 3):
+            res = {"flagged": [{"unit_key": "u", "flags": [{"category": "dropout", "detail": ""}]}]}
+            quality.apply_redo_history(res, {"u": takes - 1}, {}, max_rounds=eleven.REDO_ROUNDS)
+            code, out = self._reserve(plan, d, 300000, "--redo", "f01s001-t01=dropout")
+            self.assertEqual(res["flagged"][0]["action"] == "redo", code == 0, (takes, out))
+            if code == 0:
+                self.assertEqual(self._settle("f01s001-t01", len(text), f"gen-{takes + 1}", text)[0], 0)
+        self.assertEqual(res["flagged"][0]["action"], "listen")
+
     def test_retagged_moved_words_need_redo(self):
         """Re-review N1: the same words under a new take id, tagged differently ([sad] then [happy]), are refused
         without --redo and go through with it, as a redo of the earlier take."""

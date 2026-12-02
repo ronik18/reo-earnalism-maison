@@ -14,7 +14,7 @@ from unittest import mock
 
 import numpy as np
 
-from eav import cli, jobunits, quality
+from eav import cli, eleven, jobunits, quality
 from eav.record import Record
 from tests import test_eleven_import as tei
 from tests.test_eleven_import import run
@@ -313,6 +313,48 @@ class RedoAndTextTest(_Gate):
         quiet = tei._floor(int(gap_s * tei.RATE), 3)
         tei.write_wav(wav, np.concatenate([tei._floor(int(0.1 * tei.RATE), 4), a, quiet, b,
                                            tei._floor(int(0.1 * tei.RATE), 5)]))
+
+    def _capped_result(self, rounds):
+        """The v2 job with one dropout line given `rounds` imported redo rounds, scored as the gate scores it."""
+        rec, job, job_id, man = self.v2()
+        unit = [u for u in man["units"] if len(u["segments"]) == 1 and len(u["text"].split()) > 3][-1]
+        self.damage(job_id, unit["unit_key"], 3.2)
+        code, out = run("score", job_id, "--root", self.root)
+        self.assertEqual(code, 0, out)
+        rec = Record.load(self.root)
+        for i in range(rounds):
+            rec.event("narration", "unit_replaced", {"source_job_id": job_id, "unit_key": unit["unit_key"],
+                                                     "job_id": f"{job_id}-u{i + 1}"})
+        job = cli._find(rec, job_id)
+        result = quality.apply_redo_history(
+            json.loads((self.root / "quality" / f"{job_id}.json").read_text()),
+            *cli._redo_history(rec, job), **cli._redo_cap(job))
+        return rec, job, unit["unit_key"], {f["unit_key"]: f for f in result["flagged"]}, result
+
+    def test_line_at_three_takes_is_a_listen_line_not_redo(self):
+        """Two redo rounds are three takes: eleven reserve --redo refuses a fourth, so score says listen."""
+        rec, job, key, flagged, result = self._capped_result(eleven.MAX_ROUND - 1)
+        self.assertEqual(flagged[key]["redo_rounds"], 2)
+        self.assertEqual(flagged[key]["action"], "listen")
+        self.assertEqual(flagged[key]["reason"], "take cap reached (3 takes): the owner listens")
+        self.assertNotIn(key, quality.redo_keys(result))
+
+    def test_line_at_two_takes_is_still_redo(self):
+        rec, job, key, flagged, result = self._capped_result(eleven.MAX_ROUND - 2)
+        self.assertEqual(flagged[key]["action"], "redo")
+        self.assertNotIn("reason", flagged[key])
+        self.assertIn(key, quality.redo_keys(result))
+        self.assertEqual(len(cli._redo_commands(rec, job, result)), 1)
+
+    def test_redo_commands_skip_capped_lines(self):
+        """Even a stale file that still says redo gives no command for a line at the take cap."""
+        rec, job, key, flagged, result = self._capped_result(eleven.MAX_ROUND - 1)
+        stale = json.loads(json.dumps(result))
+        for f in stale["flagged"]:
+            if f["unit_key"] == key:
+                f["action"] = "redo"
+                f.pop("reason", None)
+        self.assertEqual(cli._redo_commands(rec, job, stale), [])
 
     def test_redo_command_is_an_eleven_redo_not_redo_units(self):
         rec, job, job_id, man = self.v2()
