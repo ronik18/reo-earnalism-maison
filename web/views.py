@@ -1197,9 +1197,14 @@ def _film_bootstrap(request, locale, edition, unit_id=None):
         if selected is not None and all(asset.id != selected.id for asset in assets):
             assets = [selected, *assets]
         captioned = set(Asset.objects.filter(revision=revision, kind="video_captions", state="ready", unit_id__in=[asset.unit_id for asset in assets]).values_list("unit_id", flat=True))
+        # The episode cue list (contracts/film-episodes.schema.json) passes through unchanged, or both keys are null:
+        # a film without one, or whose stored list no longer fits the asset, plays exactly as before (episodic films §7.4).
+        from library.film_episodes import episodes_for
+        cues = {asset.id: episodes_for(asset) or {} for asset in assets}
         chapters = [{"asset_id":str(asset.id), "unit_id":str(asset.unit_id), "duration_ms":asset.duration_ms, "title":asset.unit.title, "provider":asset.provider,
                      "sha256":asset.sha256 if asset.provider == "r2" else None,
-                     "captions_url":f"/api/v1/content/video-captions/{asset.id}" if asset.provider == "r2" and asset.unit_id in captioned else None} for asset in assets]
+                     "captions_url":f"/api/v1/content/video-captions/{asset.id}" if asset.provider == "r2" and asset.unit_id in captioned else None,
+                     "episodes":cues[asset.id].get("episodes"), "acts":cues[asset.id].get("acts")} for asset in assets]
         boot["next_cursor"] = chapter_page["next_cursor"]
         if chapters:
             boot.update(enabled=True, chapters=chapters, asset_id=chapters[0]["asset_id"], unit_id=chapters[0]["unit_id"], duration_ms=chapters[0]["duration_ms"])
@@ -1368,6 +1373,9 @@ def play(request, locale, edition_id, unit_id=None):
                "modes":modes,"audio":audio if audio and audio["entitled"] else None,"film":film if film and film["entitled"] else None,
                "reader_url":reader_url,"title_url":reverse("web:title",args=[locale,edition_id]),"pass_url":pass_url,"preferences_version":prefs.version}
     next_cursor=film.pop("next_cursor",None) if film else None
+    # Checkout is on (the film end card's "Hear the full narration"): free access off and the Pass page can sell to this
+    # member, by the same market rule the Pass page uses (episodic films §7.3; no new rule).
+    bootstrap["checkout_on"]=not getattr(django_settings,"FREE_ACCESS_ENABLED",False) and pass_market(request)["market_state"]=="open"
     pass_panel={"message":text("play_part_of_pass",locale),"pass_url":pass_url,"reader_url":reader_url} if not any_entitled else None
     return page(request,locale,"web/play.html",edition=edition,bootstrap=bootstrap,next_cursor=next_cursor,pass_panel=pass_panel,pass_url=pass_url,
                 play_part_of_pass=text("play_part_of_pass",locale),active_nav="explore",focused=True)
