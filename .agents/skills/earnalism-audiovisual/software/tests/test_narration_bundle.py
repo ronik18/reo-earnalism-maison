@@ -587,15 +587,100 @@ class V2ApprovalTests(tei._Title):
         self.assertIn("quality score", out)
         self.assertFalse(self.out.exists())
 
-    def test_review_refuses_accept_score_and_a_film_profile(self):
+    def test_review_refuses_a_film_profile_and_a_passing_accept_score(self):
         self.prepared()
-        code, out = self.review("--accept-score", "70")
+        code, out = self.review("--accept-score", "70")   # the score passes: nothing to accept
         self.assertEqual(code, 2, out)
-        self.assertIn("no accepted score", out)
+        self.assertIn("already passes", out)
         code, out = self.review("--profile", "film")
         self.assertEqual(code, 2, out)
         self.assertIn("audiobook profile", out)
         self.assertFalse(self.out.exists())
+
+    # ---- --review --accept-score: the review mix IS the owner's listen, so the acceptance cannot come later
+    def low(self, score=62.5, action="listen"):
+        """prepared(score=False), then score the job below the gate: every flagged line is `action`."""
+        self.prepared(score=False)
+        rec = Record.load(self.root)
+        rows, _ = cli._job_units(rec, cli._find(rec, self.job_id))
+        res = test_quality.low_result(list(rows)[:2], score=score)
+        for f in res["flagged"]:
+            f["flags"] = [{"category": "truncation" if action == "redo" else "level", "detail": "x"}]
+        with mock.patch.object(quality, "score_narration", side_effect=lambda *a, **k: json.loads(json.dumps(res))):
+            code, out = tei.run("score", self.job_id, "--root", self.root)
+        self.assertEqual(code, 0, out)
+        return res
+
+    def accepted(self):
+        return [e["detail"] for e in Record.load(self.root).data["events"]
+                if e["stage"] == "quality" and e["result"] == "accepted"]
+
+    def test_review_accepts_exact_current_score(self):
+        self.low()
+        code, out = self.review(*self.score_flags(), "--accept-score", "62.5")
+        self.assertEqual(code, 0, out)
+        self.assertTrue((self.out / narration_bundle.REVIEW_MIX).is_file())
+        self.assertIn("accepted by the owner", out)
+        self.assertEqual(len(self.accepted()), 1)
+
+    def test_review_accepts_when_listen_lines_are_all_listened(self):
+        """The owner-listened case: listen lines present (none to redo), the exact score given: the review is written."""
+        res = self.low(action="listen")
+        code, out = self.review(*self.score_flags(), "--accept-score", "62.5")
+        self.assertEqual(code, 0, out)
+        doc = json.loads((self.out / narration_bundle.REVIEW_JSON).read_text())
+        self.assertEqual({f["unit_key"] for f in doc["flagged"]}, {f["unit_key"] for f in res["flagged"]})
+        self.assertTrue(all(f["action"] == "listen" for f in json.loads(
+            (self.root / "quality" / f"{self.job_id}.json").read_text())["flagged"]))
+
+    def test_review_refuses_wrong_score_number(self):
+        self.low()
+        for wrong in ("62.4", "80", "70"):
+            code, out = self.review(*self.score_flags(), "--accept-score", wrong)
+            self.assertEqual(code, 5, out)
+            self.assertIn("is not the current score", out)
+            self.assertFalse(self.out.exists())
+        self.assertEqual(self.accepted(), [])
+
+    def test_review_refuses_accept_score_when_score_passes(self):
+        self.prepared()
+        self.assertTrue(self.state()["passed"])
+        code, out = self.review(*self.score_flags(), "--accept-score", f"{self.state()['score']:.1f}")
+        self.assertEqual(code, 2, out)
+        self.assertIn("already passes", out)
+        self.assertFalse(self.out.exists())
+        self.assertEqual(self.accepted(), [])
+
+    def test_review_without_accept_score_still_refuses_below_gate(self):
+        self.low()
+        code, out = self.review(*self.score_flags())
+        self.assertEqual(code, 5, out)
+        self.assertIn("below 80", out)
+        self.assertFalse(self.out.exists())
+        self.assertEqual(self.accepted(), [])
+
+    def test_review_accept_score_refuses_while_redo_lines_remain(self):
+        self.low(action="redo")
+        code, out = self.review(*self.score_flags(), "--accept-score", "62.5")
+        self.assertEqual(code, 5, out)
+        self.assertIn("redo", out)
+        self.assertFalse(self.out.exists())
+        self.assertEqual(self.accepted(), [])
+
+    def test_review_accept_score_records_owner_event_like_normal_path(self):
+        """The same quality/accepted event the film / bundle-audio path records (cli._quality_gate), same `by`."""
+        self.low()
+        code, out = self.review(*self.score_flags(), "--accept-score", "62.5")
+        self.assertEqual(code, 0, out)
+        rec = Record.load(self.root)
+        cli._quality_gate(rec, cli._find(rec, self.job_id), mock.Mock(accept_score=62.5), "bundle-audio")
+        review, normal = self.accepted()
+        self.assertEqual(review["by"], "owner (--accept-score)")
+        self.assertEqual(review["command"], narration_bundle.CMD + " --review")
+        self.assertEqual({k: v for k, v in review.items() if k != "command"},
+                         {k: v for k, v in normal.items() if k != "command"})
+        self.assertEqual(set(review), {"job_id", "score", "takes_set_sha256", "command", "by"})
+        self.assertEqual(review["score"], 62.5)
 
     def test_v1_refuses_an_elevenlabs_job(self):
         """I1 (review of Tasks 3-4): a v1 approval has no full-listen record and no review-mix hash, so it never
