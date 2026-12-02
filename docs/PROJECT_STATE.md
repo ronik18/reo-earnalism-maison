@@ -1,6 +1,6 @@
 # PROJECT_STATE (compact source of truth; resume from here)
 
-Updated 2 Dec 2026. Mandate: Reo Enterprise x Earnalism, INR 9,00,000/month sustainable NET profit (after tax) from 2027, as early as
+Updated 2 Dec 2026 (owner answers recorded in section 4). Mandate: Reo Enterprise x Earnalism, INR 9,00,000/month sustainable NET profit (after tax) from 2027, as early as
 realistic. Never confuse revenue, contribution, cash and net profit. No spend, post, charge or publish without the owner's word.
 Resource order: Reuse > Repair > Optimize > Integrate > Extend > Build > Purchase.
 
@@ -25,7 +25,7 @@ At INR 72 contribution per paying member (INR 99/999 plan mix, 18% GST, fees, re
 13,300 to 18,600 paying members. At 2-3% free-to-paid that is 440,000 to 930,000 monthly active users. LTV about INR 900; payback-safe CAC under INR 430.
 Verdict: NOT supported by current evidence for 2027 on the INR 99 B2C Pass alone. The year-1 model total (INR 12.9 L for the year) is about
 1/9 of ONE month of the target. It becomes plausible only if ARPU rises (higher tiers, diaspora USD, B2B/CSR, licensing) AND audience compounds.
-Highest-leverage hypotheses (all unvalidated): (a) diaspora USD tier at about US$4.99 needs about 3,500 members for the target, not 17,000 (ARPU about 5x);
+Highest-leverage hypotheses (all unvalidated): (a) the approved US/UK tier (US$3.99) needs about 4,800 members at 30% tax, not 18,600 (ARPU about 4x);
 (b) one catalogue licence deal (Storytel/Kuku/Pocket FM) is unmodelled upside; (c) classroom/CSR seats at INR 200/yr need about 90,000 seats.
 
 ## 3. Critical path (fastest credible)
@@ -35,9 +35,15 @@ Highest-leverage hypotheses (all unvalidated): (a) diaspora USD tier at about US
 4. Scale only the stream whose measured contribution per rupee is best; stop streams that miss their gate. Reforecast monthly from real data.
 Go/no-go: published film under 2,000 views/month after 3 months, or Pass conversion under 1% of MAU, invalidates the base case.
 
-## 4. Decisions pending (owner)
-Entity/tax treatment for the target; Pass stays free until the 90-day data gate; diaspora USD tier as a validation experiment; which marketing
-skills may run (none cost money; paid ads and ad-manager need spend authority).
+## 4. Owner decisions (2 Dec 2026) and what they mean
+- **Tax basis:** proprietorship, about 30%. At 30% the target needs about 18,600 India members (INR 99/999 plan) or about 4,800 US/UK members
+  (US$3.99, already approved 28 Nov, Paddle merchant of record; INR 279 contribution each), or a mix. Model keeps 0/25/30% until an accountant confirms.
+- **Paid Pass "sooner":** recorded as the owner's intent to end free access earlier than the 90-day data gate. Nothing is switched on or charged by this
+  record. The existing path (docs/OWNER_TASKS.md): end free access (G0.5), Razorpay test mode and a sandbox payment, then LIVE only with merchant approval
+  and the owner's explicit live sign-off; US/UK via Paddle, test-only until the owner says real charging starts. Open facts before live: GST registration
+  status for charging 18% GST (accountant), live merchant approvals, refund and cancellation pages. Risk to watch: conversion near zero with 2 titles and no audience.
+- **Diaspora tier:** reuse the approved US/UK Paddle prices (US$3.99/mo, US$39/yr; GBP 3.49/34); validation only, nothing charged until the owner says.
+- **Marketing skills:** run none that spend money; hook-writer and lead-magnets only on the first film's assets; ad-manager only with spend authority.
 
 ## 5. Done this session
 Fixes live: Google sign-in link (#95), dark-theme home (#96), Explore cards and gold Read button (#97). `eav make` design approved. ঠाকুর्দ्दा
@@ -45,5 +51,5 @@ narration waits on the lane's tooling and ElevenLabs availability. Cost ledger: 
 stay in production/audiovisual/*ledger*.json; this mandate adds none).
 
 ## 6. Next actions
-(1) Owner answers section 4. (2) Write CONTENT_MULTIPLICATION_MATRIX.md and SKILL_CAPABILITY_MATRIX.md from the existing recipe and the
+(1) Owner sets when free access ends. (2) Write CONTENT_MULTIPLICATION_MATRIX.md and SKILL_CAPABILITY_MATRIX.md from the existing recipe and the
 capability check above, no new research. (3) Freeze the baseline strategy for approval. (4) Continue `eav make` P1 plan via the lane.

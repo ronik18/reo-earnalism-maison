@@ -27,3 +27,11 @@ print(f"contribution per paying member per month: INR {C:.1f}; lifetime {life:.1
 print("tax  members   conv  MAU")
 for r in rows: print(f"{r['tax']:.0%}  {r['paying_members']:>7,}  {r['conversion']:.0%}  {r['monthly_active_users']:>9,}")
 w = csv.DictWriter(open('docs/revenue/REVENUE_MODEL.csv','w',newline=''), fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+
+# US/UK tier already approved 28 Nov 2026 (docs/OWNER_TASKS.md): USD 3.99/mo via Paddle (merchant of record). Assumptions: INR per USD 88
+# (medium), Paddle 5% + USD 0.50 per transaction (published list fee, confirm), refunds 2%, no India GST, indirect tax remitted by Paddle.
+USD_INR, PADDLE_PCT, PADDLE_FIX, USD_PRICE = 88.0, 0.05, 0.50, 3.99
+c_usd = ((USD_PRICE*(1-PADDLE_PCT) - PADDLE_FIX)*(1-REFUNDS) - 0.05) * USD_INR
+print(f"US/UK member contribution per month: INR {c_usd:.0f}")
+for tax in (0.0, 0.25, 0.30):
+    pre = TARGET/(1-tax); print(f"  tax {tax:.0%}: {(pre+FIXED)/c_usd:,.0f} US/UK members alone would carry the target")
