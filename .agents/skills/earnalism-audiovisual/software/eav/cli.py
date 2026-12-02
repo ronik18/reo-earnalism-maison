@@ -59,6 +59,11 @@
   python3 -m eav.cli episodes --root <dir> --film N --plan
                          (3-5 minute episodes on scene ends, acts from chapter headings: film/film-NN/episodes.plan.json;
                          film --shots then writes film.episodes.json, bundle-film carries it)
+  python3 -m eav.cli shot-score --root <dir> --film N [--scene ID] | --request --kind stills|film_clips |
+                         --fix-spec --kind stills|film_clips --round N
+                         (the 0-100 shot score, pass 75: quality/shots/<scene>.json from the gates and root's adherence
+                         review; --request writes the contact sheets and review requests root answers; --fix-spec writes
+                         specs/fNN.<kind>-rN.json with only the shots to regenerate; free CPU, nothing is spent)
   python3 -m eav.cli film-estimate --root <dir> --film N --rates <rates.json> [--candidates 1|2|3]
                          [--wan-res 896x512] [--record --by <owner> --quote "<words>"]
                          (read-only: the film's R1-minimum plan priced batched; Modal within the title's remaining
@@ -307,8 +312,8 @@ from pathlib import Path, PureWindowsPath
 
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
 from . import adopt, calibrate, cliptouch, cue, facegate, glide, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotplan, touchup, voicecheck
-from . import (cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, narration_join, preview,
-               quality, social)
+from . import (adherence, cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, narration_join,
+               preview, quality, shotscore, social)
 from .record import Record, sha256_file
 from .text import estimate_seconds, sentences
 from .voice import CONTINUOUS, EXPRESSIVE, _segments, _style, block_parts, unit_anchors, voice_units
@@ -6633,6 +6638,66 @@ def cmd_episodes(args):
     return 0
 
 
+def cmd_shot_score(args):
+    """eav shot-score --film N [--scene ID]: score the film's shots (free CPU gates plus root's recorded adherence review)
+    into quality/shots/<scene>.json. --request --kind K: write the contact sheets and review requests of the newest K
+    round for root. --fix-spec --kind K --round N: write specs/fNN.<kind>-rN.json (only the regenerate shots)."""
+    rec = _record(args.root)
+    if not 1 <= args.film <= len(_plan(rec)["plan"]["films"]):
+        raise Stop(f"film {args.film} is not in the plan", f"{PROG} status --root {rec.root}")
+    if args.request and args.fix_spec:
+        raise Stop("shot-score takes one mode: --request or --fix-spec", f"{PROG} shot-score --root {rec.root} --film {args.film}")
+    if args.request or args.fix_spec:
+        if not args.kind:
+            raise Stop("--kind stills|film_clips is needed", f"{PROG} shot-score --root {rec.root} --film {args.film} "
+                       f"{'--request' if args.request else '--fix-spec'} --kind stills")
+    if args.request:
+        family, files = shotscore.write_review_requests(rec, args.film, args.kind)
+        if family is None:
+            raise Stop(f"film {args.film} has no imported {args.kind} job to review", f"{PROG} status --root {rec.root}")
+        left = adherence.pending(rec.root, family)
+        print(f"Review request of {family}: {len(files)} batch(es) of up to {adherence.SHOTS_PER_BATCH} shots in "
+              f"{adherence.shots_dir(rec.root)} ({', '.join(p.name for p in files) or 'none: every shot reuses a review'}). "
+              f"Root reviews them and writes review-{family}-<k>.json; batches waiting: {left or 'none'}.")
+        return 0
+    if args.fix_spec:
+        if not args.round or args.round < 1:
+            raise Stop("--round N (1 or more) is needed with --fix-spec", f"{PROG} shot-score --root {rec.root} --film "
+                       f"{args.film} --fix-spec --kind {args.kind} --round 1")
+        skipped = []
+        try:
+            path = shotscore.fix_spec(rec.root, args.film, args.kind, args.round, rec.data["title_slug"], skipped)
+        except ValueError as e:
+            raise Stop(f"shot-score --fix-spec: {e}", f"{PROG} shot-score --root {rec.root} --film {args.film}") from None
+        spec = _json(path)
+        print(f"Wrote {path}: {len(spec['items'])} item(s) of {', '.join(spec['scenes'])} to regenerate with changed seeds "
+              f"(job {args.kind} --spec {path.name}; orchestrate builds it inside the recorded reserve).")
+        if skipped:
+            print(f"NOTE: the review's note was not appended for {', '.join(sorted(set(skipped)))}: the generator refuses "
+                  "negative or style words and over-long prompts; the seed still changes. Word the note positively "
+                  "(what is there) in the review record to have it appended.")
+        return 0
+    try:
+        res = shotscore.score_film(rec, args.film, only=[args.scene] if args.scene else None)
+    except (ValueError, OSError, Stop) as e:
+        raise Stop(f"shot-score: {e}", f"{PROG} status --root {rec.root}") from None
+    if args.scene and args.scene not in res:
+        raise Stop(f"scene {args.scene} has no shot plan (or is not in film {args.film})", f"{PROG} plan-shots --root {rec.root}")
+    n = {"pass": 0, "review": 0, "blocked": 0, "fail": 0}
+    for sid, r in res.items():
+        for key, sc in sorted(r["scores"].items()):
+            n[sc["status"]] += 1
+            if sc["status"] != "pass" or sc["verdict"] != "pass":
+                print(f"{key} ({sc['kind']}): {sc['total']:g} {sc['status']} -> {sc['verdict']}"
+                      + (f"; unmeasured: {', '.join(sc['unmeasured'])}" if sc["unmeasured"] else "")
+                      + (f"; blocked: {', '.join(sc['blocked'])}" if sc["blocked"] else ""))
+        for key, why in sorted(r["unscored"].items()):
+            print(f"{key}: not scored: {why}")
+    print(f"Scored {sum(n.values())} shot(s) of {len(res)} scene(s) (pass at {shotscore.THRESHOLD}): "
+          + ", ".join(f"{v} {k}" for k, v in n.items()) + f". Written to {adherence.shots_dir(rec.root)}.")
+    return 0
+
+
 def _patch_stills(rec, t) -> bool:
     """The film's stills come from picks and patches (this branch's route: candidates jobs, retouch, touchup or
     edit jobs, holds; _film_stills) rather than main's per-key rule (_stills_view, `retouch`)."""
@@ -10470,7 +10535,7 @@ COMMANDS = {"init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_sour
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
             "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven,
             "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
-            "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing, "episodes": cmd_episodes,
+            "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing, "episodes": cmd_episodes, "shot-score": cmd_shot_score,
             "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate,
             "exchange-stage": cmd_exchange_stage, "exchange-collect": cmd_exchange_collect,
             "modal-reconcile": cmd_modal_reconcile,
@@ -10808,6 +10873,14 @@ def _parser():
                              "film/film-NN/episodes.plan.json")
     s.add_argument("--film", type=int, required=True)
     s.add_argument("--plan", action="store_true", help="partition the scenes (needs scene-timing for every scene)")
+    s = add("shot-score", help="the 0-100 shot score (pass 75) from the gates and root's adherence review; --request "
+                               "writes the review request, --fix-spec the fix round's spec (free CPU, nothing spent)")
+    s.add_argument("--film", type=int, required=True)
+    s.add_argument("--scene", help="score only this scene (default: every scene of the film)")
+    s.add_argument("--request", action="store_true", help="write the contact sheets and review requests of the newest round")
+    s.add_argument("--fix-spec", action="store_true", help="write specs/fNN.<kind>-rN.json from the regenerate verdicts")
+    s.add_argument("--kind", choices=shotscore.KINDS)
+    s.add_argument("--round", type=int, help="with --fix-spec: the fix round (stills 1-2, film_clips 1)")
     s = add("scene-voice", help="every scene voice and its timing of a film, cut from the owner-approved "
                                 "narration, Parler or ElevenLabs (no Eleven v4, no new takes)")
     s.add_argument("job", help="the film's current narration job (redo takes are applied through it)")

@@ -49,7 +49,7 @@ from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import budget, cli, filmestimate, modal_requests, modal_run
+from . import adherence, budget, cli, filmestimate, modal_requests, modal_run, shotscore
 from .record import Record
 
 ALLOWED = ("scene-voice", "scene-timing", "plan-shots", "job", "modal-request", "cue", "film", "qc", "shot-score")
@@ -71,11 +71,12 @@ SOFTWARE_DIR = Path(__file__).resolve().parent.parent
 NOT_CONFIGURED = ("Modal not configured (orchestrate.json \"modal\": true and a title root under "
                   "production/audiovisual/ of the checkout)")
 OWNER, OPERATOR, REVIEWER, COMPUTE = "owner", "operator", "reviewer", "compute"
+ROOT = "root"   # the integration line's session: it writes the adherence review records (design 7.2.4)
 BUILD = {"stills_build": "stills", "clips_build": "film_clips", "music_build": "music"}
 RUN = {"stills_run": "stills", "clips_run": "film_clips", "music_run": "music"}
 WAITS = {"voice": OPERATOR, "timing": "", "paper_edit": OPERATOR, "plan_review": REVIEWER, "stills_pick": OWNER,
          "cue": "", "scene_film": "", "qc": "", "qc_fix": OPERATOR, "owner_review": OWNER,
-         "owner_changes": OPERATOR, "accepted": "", "estimate_hold": OPERATOR}
+         "owner_changes": OPERATOR, "accepted": "", "estimate_hold": OPERATOR, "adherence_review": ROOT}
 
 
 FIX_ROUNDS = budget.FIX_ROUNDS   # automatic fix rounds a film's kind may have (owner answer 3, 30 Nov 2026): stills 2, film_clips 1
@@ -942,6 +943,65 @@ def _fix_steps(rec, root, config, i, ledger, rates, held=frozenset(), states=Non
     return _fix_scan(rec, root, config, i, ledger, rates, held, states)[0]
 
 
+# ------------------------------------------------------------------------------------------------ the shot score
+# Design 7.2.1 and 7.2.4: after a film's stills, fix or film_clips job is imported (and gated by its own notebook), orchestrate
+# writes the contact sheets and the review request (a free local step), then WAITS on root (`adherence_review`) until
+# every batch has a matching review record; only then does it score each scene (`shot-score`, free CPU). Fix rounds
+# (`_fix_scan`) read those scores, so they come after. Nothing here passes --by or --approve, and nothing is spent.
+SCORE_STATE = {"request": "adherence_request", "wait": "adherence_review", "score": "shot_score"}
+
+
+def _family_media(root, kind, jobs) -> bool:
+    for j in jobs:
+        base = Path(root) / kind / j["job_id"]
+        if kind == "stills" and any(p.suffix.lower() in cli.film.STILL_EXTS for p in base.glob("*")):
+            return True
+        if kind == "film_clips" and any((base / "clips").glob("*.mp4")):
+            return True
+    return False
+
+
+def _score_steps(rec, root, config, i, t, states) -> tuple:
+    """([Step], stills_open): the film's scoring steps, kind by kind (stills first), one outstanding stage at a time
+    per kind: write the review request; wait on root for its batches; score the scenes the round's jobs bind. Only a
+    film built as the film-wide job (<slug>-<kind>-fNN) with its media on disk is scored; a legacy or per-scene film
+    is not. `stills_open`: the stills are not scored yet, so the owner's pick waits."""
+    slug, out, stills_open = rec.data["title_slug"], [], False
+    r = ["--root", str(root)]
+    order = shotscore.film_scenes(root, i)
+    for kind in ("stills", "film_clips"):
+        base = budget.film_job_id(slug, kind, i)
+        if _family_state(rec, base, kind) != "imported":
+            continue
+        if kind == "stills" and not any(st in ("stills_pick", "stills_run") for st, _ in states.values()):
+            continue   # the stills are picked: their score came first, the pick is the owner's now
+        rnd = shotscore.latest_round(rec, i, kind)
+        jobs = [j for j in cli._jobs(rec) if j["kind"] == kind and j["target"] == t and j["imported"]
+                and not cli._ended(j) and shotscore.round_of(base, j["job_id"]) == rnd]
+        if rnd is None or not _family_media(root, kind, jobs):
+            continue
+        family = shotscore.family_id(base, rnd)
+        if not adherence.requested(root, family):
+            out.append(Step(None, SCORE_STATE["request"], "", f"{t}: write the review request and contact sheets of "
+                            f"{family} for root", ["shot-score", *r, "--film", str(i), "--request", "--kind", kind], family))
+        elif adherence.pending(root, family):
+            waiting = adherence.pending(root, family)
+            files = [str(Path(root) / p) for p in adherence.request_files(root, family)]
+            out.append(Step(None, SCORE_STATE["wait"], ROOT, f"{t}: root reviews {len(waiting)} batch(es) of {family} "
+                            f"({', '.join(f'{k}' for k in waiting)}; up to {adherence.SHOTS_PER_BATCH} shots each) and "
+                            f"writes quality/shots/review-{family}-<k>.json; nothing of {family} is scored or fixed "
+                            "until then", None, family, paths=files))
+        else:
+            bound = {sid for j in jobs for sid in cli._job_scenes(j)}
+            for sid in [s for s in order if s in bound]:
+                if shotscore.scored_jobs(root, i, sid).get(kind) != family:
+                    out.append(Step(sid, SCORE_STATE["score"], "", f"scene {sid}: score the shots of {family}",
+                                    ["shot-score", *r, "--film", str(i), "--scene", sid], family))
+        if kind == "stills" and out:
+            stills_open = True
+    return out, stills_open
+
+
 def _fix_modal_fits(rec, config, i, rates, ledger, job) -> tuple:
     """(True, "") unless `job` is a fix job of film i's reserve whose worst-case Modal US$ does not fit the reserve's
     dollars less what the film's fix jobs already used on Modal (fail closed: no decision, no reserve or no forecast
@@ -985,8 +1045,12 @@ def scan(root, config, now=None) -> list:
                                        st=states[sc["scene_id"]])
         film_steps += _film_build_steps(rec, root, config, i, states, ledger, rates, held)
         film_steps = _collapse_film_wide(rec, film_steps)
+        scoring, scoring_stills = _score_steps(rec, root, config, i, t, states)
         fix, stills_round_open = _fix_scan(rec, root, config, i, ledger, rates, held, states)
-        if stills_round_open:   # every stills fix round finishes before the owner's pick
+        if scoring:   # the scores are being made: the fix loop's "waiting for shot-score" placeholder says nothing new
+            fix = [s for s in fix if not (s.argv is None and s.state in FIX_STATE.values() and "waiting for shot-score" in s.text)]
+        film_steps += scoring
+        if stills_round_open or scoring_stills:   # every stills fix round (and its score) finishes before the owner's pick
             film_steps = [replace(s, waiting_on="", paths=[], text="waiting for the film's automatic still fix round "
                                   f"before the pick ({s.text[:80]}...)") if s.state == "stills_pick" and s.waiting_on == OWNER
                           else s for s in film_steps]
@@ -1140,6 +1204,7 @@ def write_summary(root, steps, caps, day, colab_prompt=None, requests=()) -> Pat
              (s.route == "colab" and "cap" in s.why.lower())]
     holds = [s for s in steps if s.state == "cap" or (s.route == "colab" and "cap US$" in s.why)]
     operator = [s for s in steps if s.waiting_on in (OPERATOR, REVIEWER)]
+    root_waits = [s for s in steps if s.waiting_on == ROOT]
 
     def item(s):
         where = f" ({', '.join(s.paths)})" if s.paths else ""
@@ -1168,13 +1233,17 @@ def write_summary(root, steps, caps, day, colab_prompt=None, requests=()) -> Pat
     head = [f"# {rec.data['title_slug']}: orchestrate summary {day}", ""]
     tail = ["", "## Caps"] + [f"- {c}" for c in caps]
     budget_left = SUMMARY_MAX_LINES - len(head) - len(tail) - 6
+    root_lines = [f"- {s.job_id}: review the contact sheets and write quality/shots/review-{s.job_id}-<k>.json: "
+                  + ", ".join(_rel(root, p) for p in s.paths) for s in root_waits]
     sections = [("## Waiting on the owner", owner_lines + hold_lines), ("## Waiting on the operator",
                                                                          copy_lines + op_lines)]
+    if root_lines:
+        sections.append(("## Waiting on root (adherence review)", root_lines))
     body = []
+    share = max(budget_left // len(sections), 1)
     for title, lines in sections:
-        keep = lines if len(lines) <= max(budget_left // 2, 1) else \
-            lines[:max(budget_left // 2, 1) - 1] + [f"- ... and {len(lines) - max(budget_left // 2, 1) + 1} more "
-                                                    f"(eav orchestrate --root {root})"]
+        keep = lines if len(lines) <= share else \
+            lines[:share - 1] + [f"- ... and {len(lines) - share + 1} more (eav orchestrate --root {root})"]
         body += [title] + (keep or ["- nothing"]) + [""]
     text = "\n".join(head + body[:-1] + tail) + "\n"
     out.write_text(text, encoding="utf-8")
