@@ -14,7 +14,7 @@
   "expressive": false,
   "flagged": [
     {
-      "action": "redo",
+      "action": "listen",
       "chars": 109,
       "flags": [
         {
@@ -23,12 +23,13 @@
         }
       ],
       "rate": 121.1,
+      "reason": "take cap reached (3 takes): the owner listens",
       "redo_rounds": 2,
       "unit_key": "f01s004-004",
       "voice": "narrator"
     },
     {
-      "action": "redo",
+      "action": "listen",
       "chars": 104,
       "flags": [
         {
@@ -37,12 +38,13 @@
         }
       ],
       "rate": 4.0,
+      "reason": "take cap reached (3 takes): the owner listens",
       "redo_rounds": 2,
       "unit_key": "f01s004-005",
       "voice": "narrator"
     },
     {
-      "action": "redo",
+      "action": "listen",
       "chars": 101,
       "flags": [
         {
@@ -51,12 +53,13 @@
         }
       ],
       "rate": 38.8,
+      "reason": "take cap reached (3 takes): the owner listens",
       "redo_rounds": 2,
       "unit_key": "f01s004-006",
       "voice": "narrator"
     },
     {
-      "action": "redo",
+      "action": "listen",
       "chars": 65,
       "flags": [
         {
@@ -65,6 +68,7 @@
         }
       ],
       "rate": 31.9,
+      "reason": "take cap reached (3 takes): the owner listens",
       "redo_rounds": 2,
       "unit_key": "f01s004-007",
       "voice": "narrator"
@@ -88,7 +92,7 @@
       "voice": "narrator"
     },
     {
-      "action": "redo",
+      "action": "listen",
       "chars": 75,
       "flags": [
         {
@@ -97,12 +101,13 @@
         }
       ],
       "rate": 16.0,
+      "reason": "take cap reached (3 takes): the owner listens",
       "redo_rounds": 2,
       "unit_key": "f01s008-004",
       "voice": "male-2"
     },
     {
-      "action": "redo",
+      "action": "listen",
       "chars": 124,
       "flags": [
         {
@@ -111,12 +116,13 @@
         }
       ],
       "rate": 12.3,
+      "reason": "take cap reached (3 takes): the owner listens",
       "redo_rounds": 2,
       "unit_key": "f01s010-008",
       "voice": "narrator"
     },
     {
-      "action": "redo",
+      "action": "listen",
       "chars": 27,
       "flags": [
         {
@@ -125,12 +131,13 @@
         }
       ],
       "rate": 19.0,
+      "reason": "take cap reached (3 takes): the owner listens",
       "redo_rounds": 2,
       "unit_key": "f01s016-005",
       "voice": "narrator"
     },
     {
-      "action": "redo",
+      "action": "listen",
       "chars": 76,
       "flags": [
         {
@@ -139,12 +146,13 @@
         }
       ],
       "rate": 12.6,
+      "reason": "take cap reached (3 takes): the owner listens",
       "redo_rounds": 2,
       "unit_key": "f01s016-007",
       "voice": "narrator"
     },
     {
-      "action": "redo",
+      "action": "listen",
       "chars": 34,
       "flags": [
         {
@@ -153,6 +161,7 @@
         }
       ],
       "rate": 18.9,
+      "reason": "take cap reached (3 takes): the owner listens",
       "redo_rounds": 2,
       "unit_key": "f01s027-002",
       "voice": "narrator"
