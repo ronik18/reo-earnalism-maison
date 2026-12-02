@@ -6,10 +6,12 @@ never calls an actor. A dry-run root carries make/DRY_RUN (written before init),
 detail["stub"] == True, and make.run refuses to mix stubs with real mode (make.check_mode)."""
 import json
 import os
+import re
 import shlex
 import shutil
 import socket
 import subprocess
+import threading
 import urllib.request
 from contextlib import contextmanager, redirect_stderr, redirect_stdout
 from datetime import datetime, timezone
@@ -19,16 +21,19 @@ from unittest import mock
 
 import pytest
 
-from eav import cli, eleven, make, narration_bundle, orchestrate
-from eav.record import Record
+import numpy as np
+
+from eav import (cli, eleven, episodes as episodes_mod, film as film_mod, make, makestate, modal_requests,
+                 narration_bundle, orchestrate, retime, scenevoice, shotplan)
+from eav.record import Record, sha256_file
 
 from tests._media import sine_wav
-from tests._shotflow import noise_png
+from tests._shotflow import noise_png, write_review, tiny_clip
 from tests.test_cli import SOURCE
-from tests.test_orchestrate import RATES, Title
+from tests._shotflow import FILM_RATES
+from tests.test_orchestrate import RATES
 
 REPO = Path(__file__).resolve().parents[4]
-REAL_RATES = REPO / "production" / "audiovisual" / "rates.json"
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "make"
 NETWORK_MSG = "network in a no-spend test"
 FORBIDDEN_PROGRAMS = ("modal", "gh", "curl")
@@ -75,12 +80,17 @@ def no_network():
         yield
 
 
+_CLI_LOCK = threading.RLock()
+
+
 def _in_process(argv):
-    """The real cli.main in this process: (exit code, its output)."""
-    out = StringIO()
-    with redirect_stdout(out), redirect_stderr(out):
-        code = cli.main([str(a) for a in argv])
-    return code, out.getvalue()
+    """The real cli.main in this process: (exit code, its output). One at a time: stdout and stderr are redirected
+    process-wide, and orchestrate may run two steps on threads."""
+    with _CLI_LOCK:
+        out = StringIO()
+        with redirect_stdout(out), redirect_stderr(out):
+            code = cli.main([str(a) for a in argv])
+        return code, out.getvalue()
 
 
 def _stub_event(rec, stage, result, detail=None):
@@ -98,7 +108,7 @@ class StubRunner:
     def __init__(self, harness=None, effects=None):
         self.h = harness
         self.calls = []
-        self.effects = {"job": self._job, "modal-request": self._modal_request, "cue": self._cue, "film": self._film,
+        self.effects = {"cue": self._cue, "film": self._film,
                         "qc": self._qc, "film-score": self._film_score, "scene-voice": self._scene_voice}
         self.effects.update(effects or {})
 
@@ -118,48 +128,157 @@ class StubRunner:
     def _root(self, argv):
         return Path(self._opt(argv, "--root"))
 
-    def _job(self, argv):
-        """job <kind> --root R ...: the job's own folder and a stub event; no notebook, no reservation."""
-        root, kind = self._root(argv), argv[1]
-        job_id = self._opt(argv, "--job-id", f"stub-{kind}")
-        (root / "jobs" / job_id).mkdir(parents=True, exist_ok=True)
-        (root / "jobs" / job_id / "stub.json").write_text(json.dumps({"stub": True, "kind": kind}), encoding="utf-8")
-        _stub_event(Record.load(root), "job", "stub_built", {"job_id": job_id, "kind": kind})
-
-    def _modal_request(self, argv):
-        root = self._root(argv)
-        job_id = self._opt(argv, "--job-id", "stub-modal")
-        (root / "modal-requests").mkdir(parents=True, exist_ok=True)
-        (root / "modal-requests" / f"{job_id}.json").write_text(json.dumps({"stub": True, "job_id": job_id}),
-                                                              encoding="utf-8")
-        _stub_event(Record.load(root), "modal_request", "filed", {"job_id": job_id})
-
     def _cue(self, argv):
-        _stub_event(Record.load(self._root(argv)), "cue", "stub_done", {"argv": argv[1:]})
+        """cue --scene S --stems J --pick --tonic T | cue --scene S --stems J [--fx F]: the pick file of the stems job,
+        then the scene's mix and its note, as the real cue leaves them (a tone for the mix: no stem is measured)."""
+        root, sid, stems = self._root(argv), self._opt(argv, "--scene"), self._opt(argv, "--stems")
+        rec = Record.load(root)
+        if "--pick" in argv:
+            pick = root / "music" / stems / "cue-pick.json"
+            pick.write_text(json.dumps({role: f"{sid}-{role}-1" for role in ("drone", "solo", "phrase")}), encoding="utf-8")
+            _stub_event(rec, "cue", "stub_picked", {"scene": sid, "stems_job": stems})
+            return
+        audio = root / "film" / cli._film_target(int(self._opt(argv, "--film", 1))) / "audio"
+        audio.mkdir(parents=True, exist_ok=True)
+        length = json.loads(cli._timing_path(audio.parent, sid).read_text(encoding="utf-8"))["length_s"]
+        sine_wav(audio / f"{sid}.mix.wav", round(length, 2), freq=330)
+        (audio / f"{sid}.mix.json").write_text(json.dumps({"scene": sid, "stems_job": stems, "keep": [], "stub": True}),
+                                               encoding="utf-8")
+        _stub_event(rec, "cue", "stub_mixed", {"scene": sid, "stems_job": stems})
 
     def _film(self, argv):
-        root = self._root(argv)
-        out = root / "film" / "film-01" / "stub-film.mp4"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_bytes(b"stub film")
-        _stub_event(Record.load(root), "film", "stub_assembled", {"path": out.name})
+        """film --shots [--scene S]: the cut as a tiny video of the right length, its artifacts and event, as the real
+        assembly leaves them; a whole film also gets its film.episodes.json from the real cue-list writer."""
+        root, only = self._root(argv), self._opt(argv, "--scene")
+        n = int(self._opt(argv, "--film", 1))
+        rec = Record.load(root)
+        t = cli._film_target(n)
+        fdir = root / "film" / t
+        scs = cli._plan(rec)["plan"]["films"][n - 1]["scenes"]
+        scenes = [(sc["scene_id"], shotplan.require_approved(fdir, sc["scene_id"]), fdir / "audio" / f"{sc['scene_id']}.mix.wav")
+                  for sc in scs if only in (None, sc["scene_id"])]
+        if only:
+            out = fdir / f"{t}-{only}.mp4"
+            tiny_video(out, scenes[0][1]["seconds"])
+            rec.add_artifact("scene_film", out, {
+                "target": t, "scene": only, "mode": "shots", "scenes": [only], "stub": True,
+                "mix_sha256": sha256_file(scenes[0][2])})
+            rec.event("film", "scene_assembled", {"target": t, "scene": only, "duration": scenes[0][1]["seconds"],
+                                                  "mode": "shots", "stub": True})
+            return
+        frames = film_mod.scene_frames([sp["seconds"] for _, sp, _ in scenes])
+        starts = [sum(frames[:k]) / film_mod.SHOT_FPS for k in range(len(scenes))]
+        timing = []
+        for (sid, _, _), at in zip(scenes, starts):
+            for i, c in enumerate(cli._scene_clauses(fdir, sid), 1):
+                timing.append({"unit_key": f"{sid}-{i:03d}", "start": round(at + c["start"], 3), "end": round(at + c["end"], 3)})
+        plan = episodes_mod.read_plan(fdir)
+        out = fdir / f"{t}.mp4"
+        tiny_video(out, plan["head_s"] + sum(frames) / film_mod.SHOT_FPS + plan["tail_s"])
+        rec.add_artifact("film", out, {"target": t, "mode": "shots", "lufs": -16.0, "true_peak": -3.0, "stub": True,
+                                       "scenes": [sid for sid, _, _ in scenes]})
+        rec.event("film", "assembled", {"target": t, "duration": plan["head_s"] + sum(frames) / film_mod.SHOT_FPS
+                                        + plan["tail_s"], "mode": "shots", "stub": True})
+        verdict = cli._write_film_episodes(rec, t, n, fdir, out, scenes, starts, timing)
+        assert verdict == "written", f"the cue list of the stub film: {verdict}"
 
     def _qc(self, argv):
         _stub_event(Record.load(self._root(argv)), "qc", "pass", {"failed": []})
 
     def _film_score(self, argv):
-        _stub_event(Record.load(self._root(argv)), "film_score", "stub_done", {"argv": argv[1:]})
+        """film-score film-NN: the quality score event of the whole film, bound to the cut's sha256."""
+        root = self._root(argv)
+        rec = Record.load(root)
+        t = argv[1]
+        art = cli._shots_film_art(rec, t)
+        _stub_event(rec, "quality", "film_scored", {"target": t, "film_sha256": art["sha256"], "score": 91.0})
 
     def _scene_voice(self, argv):
-        """scene-voice <job> --film N: one tiny scene voice per scene of the film, as the real command leaves them."""
+        """scene-voice <job> --film N: the scene voices and their manifests as the real command leaves them (the unit
+        edges, the takes digest the owner approved), from stand-in speech with a pause at every clause and breath: the
+        real scene-timing then times each scene from the manifest, as it does a title's own. The takes themselves
+        are the stub narration's; the owner's approval is what the manifest binds, never written here."""
         root = self._root(argv)
         film = int(self._opt(argv, "--film", 1))
         rec = Record.load(root)
-        fdir = root / "film" / cli._film_target(film)
+        plan, t = cli._plan(rec), cli._film_target(film)
+        pv = cli._approved_voice(rec, root, t)
+        assert pv and pv["ok"], "scene-voice runs only on the narration the owner approved"
+        job = cli._find(rec, pv["job_id"])
+        style = job.get("style")
+        fdir = root / "film" / t
         (fdir / "voice").mkdir(parents=True, exist_ok=True)
-        for n, sc in enumerate(cli._plan(rec)["plan"]["films"][film - 1]["scenes"]):
-            sine_wav(fdir / "voice" / f"{sc['scene_id']}.wav", 0.5, freq=220 + 10 * n)
-        _stub_event(rec, "scene_voice", "built", {"job_id": argv[1] if len(argv) > 1 else None, "film": film})
+        z = lambda sec: np.zeros(int(sec * retime.SR), np.float32)   # noqa: E731
+        for sc in plan["plan"]["films"][film - 1]["scenes"]:
+            units = scenevoice.scene_units(sc, cli.voice_units(sc, {"description": ""}, None, plan["language"],
+                                                               *([style] if style is not None else [])))
+            parts, at, offs = [z(SCENE_LEAD_S)], SCENE_LEAD_S, []
+            for i, u in enumerate(units):
+                y = speech_samples(u["text"], lead=0.0, tail=0.0)
+                offs.append({"unit_key": u["unit_key"], "start": round(at, 3), "end": round(at + len(y) / retime.SR, 3),
+                             "text_sha256": cli._text_sha(u["text"])})
+                parts.append(y)
+                at += len(y) / retime.SR
+                if i < len(units) - 1:
+                    parts.append(z(CLAUSE_GAP_S))
+                    at += CLAUSE_GAP_S
+            parts.append(z(SCENE_TAIL_S))
+            wav = fdir / "voice" / f"{sc['scene_id']}.wav"
+            retime.write(wav, np.concatenate(parts))
+            (fdir / "voice" / f"{sc['scene_id']}.scene-voice.json").write_text(json.dumps({
+                "schema": cli.SCENE_VOICE_SCHEMA, "scene": sc["scene_id"], "job_id": pv["job_id"],
+                "takes_set_sha256": pv["current"], "wav_sha256": sha256_file(wav), "units": offs, "stub": True}),
+                encoding="utf-8")
+        _stub_event(rec, "scene_voice", "built", {"target": t, "job_id": pv["job_id"], "takes_set_sha256": pv["current"],
+                                                  "scenes": [sc["scene_id"] for sc in plan["plan"]["films"][film - 1]["scenes"]]})
+
+
+SCENE_LEAD_S, SCENE_TAIL_S = 0.85, 2.0   # the real scene voice's room-tone lead-in and tail
+
+CHUNK_CHARS = 30   # a stand-in narrator draws a breath inside a clause longer than this
+SPEECH_S_PER_CHAR, BREATH_S, CLAUSE_GAP_S = 0.15, 0.35, 0.6
+
+
+def chunk_words(clause, limit=CHUNK_CHARS) -> list:
+    """The clause cut at word boundaries into pieces of about equal length, none over `limit` characters: where the
+    stand-in narrator breathes, and where the operator's paper edit may cut."""
+    words, out = clause.split(), []
+    while words:
+        rest = len(" ".join(words))
+        target = rest / -(-rest // limit)   # the pieces still to come share what is left evenly
+        cur = words.pop(0)
+        while words and len(cur) < target and len(cur) + 1 + len(words[0]) <= limit:
+            cur += " " + words.pop(0)
+        out.append(cur)
+    return out
+
+
+def tiny_video(path, seconds):
+    """A tiny real mp4 of that length (2 fps, 64x36): what a stub assembly leaves in place of a film."""
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"testsrc2=s=64x36:r=2:d={seconds}",
+                    "-pix_fmt", "yuv420p", str(path)], check=True)
+
+
+def speech_samples(text, lead=0.5, tail=0.5):
+    """Deterministic stand-in speech: a tone per piece of every clause of `text` (retime.clauses, then chunk_words),
+    a breath's silence between the pieces of a clause, a clause gap at every clause boundary, `lead` and `tail` of
+    silence around it. Slow (SPEECH_S_PER_CHAR) so a two-scene film runs past the 150 s an episode needs."""
+    clauses = retime.clauses(text)
+    z = lambda s: np.zeros(int(s * retime.SR), np.float32)   # noqa: E731
+    parts, n = [z(lead)], 0
+    for i, (c, _) in enumerate(clauses):
+        pieces = chunk_words(c)
+        for j, piece in enumerate(pieces):
+            t = np.arange(int(SPEECH_S_PER_CHAR * len(piece) * retime.SR)) / retime.SR
+            parts.append((0.3 * np.sin(2 * np.pi * (180 + 7 * n) * t)).astype(np.float32))
+            n += 1
+            if j < len(pieces) - 1:
+                parts.append(z(BREATH_S))
+        if i < len(clauses) - 1:
+            parts.append(z(CLAUSE_GAP_S))
+    parts.append(z(tail))
+    return np.concatenate(parts)
 
 
 # ------------------------------------------------------------------------------------------------ the stub providers
@@ -176,6 +295,7 @@ class StubProviders:
         target = cli._film_target(1)
         if cli._latest_job(rec, "narration", target) is not None:
             return None
+        h.log.append({"after_run": h.runs, "actor": "root", "what": "narration"})
         job_id = f"narration-{h.slug}-stub"
         out = h.root / "narration" / job_id
         out.mkdir(parents=True, exist_ok=True)
@@ -204,18 +324,50 @@ class StubProviders:
         return job_id
 
     def compute(self, h=None):
-        """Fulfils a filed modal-request file or a colab_queued job with noise stills and the import event."""
+        """Fulfils every open modal request the way the workflow, the fetch and the import leave a finished job: the
+        request done, the job's media under its kind's folder, and the import event; or, for a job in no request
+        (a Colab job), the same media and event. Tiny deterministic files; no network, no credit."""
         h = h or self.h
         done = []
         rec = Record.load(h.root)
-        for p in sorted((h.root / "modal-requests").glob("*.json")) if (h.root / "modal-requests").is_dir() else []:
-            job_id = p.stem
-            if any(e["stage"] == "import" and e["detail"].get("job_id") == job_id for e in rec.data["events"]):
+        imported = {e["detail"].get("job_id") for e in rec.data["events"] if (e["stage"], e["result"]) == ("import", "accepted")}
+        for j in cli._jobs(rec):
+            if j["imported"] or j["job_id"] in imported or j["kind"] not in ("stills", "film_clips", "music"):
                 continue
-            noise_png(h.root / "stills" / job_id / f"{job_id}-1--c1.png", seed=len(done) + 1, size=(64, 36))
-            _stub_event(rec, "import", "accepted", {"job_id": job_id})
-            done.append(job_id)
+            path = modal_requests.request_path(h.root, j["job_id"])
+            req = modal_requests.read_request(path) if path.is_file() else None
+            if req is not None and req["status"] not in modal_requests.OPEN:
+                continue
+            self._media(rec, j)
+            if req is not None:
+                modal_requests.write_request(path, {**req, "status": "done", "finished_at": modal_requests.now(),
+                                                    "stub": True})
+            _stub_event(rec, "import", "accepted", {"job_id": j["job_id"]})
+            done.append(j["job_id"])
+            h.log.append({"after_run": h.runs, "actor": "compute", "what": j["job_id"]})
         return done
+
+    def _media(self, rec, job):
+        """What an imported job of that kind holds, per scene of the job, from the scenes' approved shot plans."""
+        root, jid, kind = self.h.root, job["job_id"], job["kind"]
+        fdir = root / "film" / job["target"]
+        for n, sid in enumerate(cli._job_scenes(job)):
+            sp = shotplan.require_approved(fdir, sid)
+            if kind == "stills":
+                for s in cli._still_shots(sp):
+                    noise_png(root / "stills" / jid / f"{sid}-{s['n']}--c1.png", seed=10 * n + s["n"], size=(64, 36))
+                    (root / "stills" / jid / f"{sid}-{s['n']}--c1.gate.json").write_text(json.dumps(
+                        {"eyes": 0, "hands_detached": False, "anachronisms": [], "anchor_similarity": None, "pass": True,
+                         "needs_review": False, "notes": [], "stub": True}), encoding="utf-8")
+            elif kind == "film_clips":
+                for n, clips in shotplan.wan_clips_needed(sp).items():
+                    for c in range(clips):
+                        tiny_clip(root / "film_clips" / jid / "clips" / f"{sid}-{n}{'abcdefgh'[c]}.mp4")
+            elif kind == "music":
+                (root / "music" / jid).mkdir(parents=True, exist_ok=True)
+                for role in ("drone", "solo", "phrase"):
+                    for seed in (1, 2, 3):
+                        sine_wav(root / "music" / jid / f"{sid}-{role}-{seed}.wav", 1.0, freq=110 + 10 * seed)
 
 
 # ------------------------------------------------------------------------------------------------ the scripted actors
@@ -231,9 +383,14 @@ class Actors:
         assert code == 0, f"{argv[0]} exited {code}: {out}"
         return out
 
+    def _note(self, actor, what):
+        """The actor log: who acted after which run. A test reads it to prove an owner wait was met by the owner."""
+        self.h.log.append({"after_run": self.h.runs, "actor": actor, "what": what})
+
     # owner ----------------------------------------------------------------------------------------------------
     def owner(self, gate):
         h = self.h
+        self._note("owner", gate)
         if gate == "G2":
             q = json.loads((h.root / "make" / "quote.json").read_text(encoding="utf-8"))
             extra = [] if q.get("complete") else ["--accept-incomplete"]
@@ -241,7 +398,27 @@ class Actors:
                              "--record", "--sha", q["sha256"], "--by", OWNER, "--quote", "go (scripted)", *extra)
         if gate == "G3":
             return self.owner_approves_narration()
+        if gate == "G5":   # the owner watches the whole film and approves the title once
+            return self._cli("episodes", "--root", h.root, "--film", 1, "--approve", "--by", OWNER, "--quote",
+                             "watched, approved (scripted)")
+        if gate == "ESTIMATE":   # the film-estimate hold: the owner's decision on the film's own figure
+            return self._cli("film-estimate", "--root", h.root, "--film", 1, "--rates", h.rates, "--record", "--by",
+                             OWNER, "--quote", "go (scripted)")
         raise AssertionError(f"the scripted owner has no script for {gate}")
+
+    def owner_picks(self, text):
+        """The owner's `pick` of candidate 1 for every still of the job a `stills_pick` wait names."""
+        job_id = re.search(r"pick --root \S+ --job (\S+)", text).group(1)
+        self._note("owner", f"pick {job_id}")
+        rec = Record.load(self.h.root)
+        job = next(j for j in cli._jobs(rec) if j["job_id"] == job_id)
+        choices = {}
+        for sid in cli._job_scenes(job):
+            sp = shotplan.require_approved(self.h.root / "film" / job["target"], sid)
+            choices.update({f"{sid}-{s['n']}": 1 for s in cli._still_shots(sp)})
+        path = self.h.d / f"choices-{job_id}.json"
+        path.write_text(json.dumps(choices), encoding="utf-8")
+        return self._cli("pick", "--root", self.h.root, "--job", job_id, "--choices", path)
 
     def owner_approves_narration(self):
         """The owner's approval of exactly the current takes: a line in the owner's record and the v2 approval file."""
@@ -263,26 +440,178 @@ class Actors:
 
     # reviewer / root / operator: the scripts the film stages need (see Harness.drive for which are used) ---------
     def reviewer(self, scene, reviewer="reviewer"):
+        self._note("reviewer", f"approve {scene}")
         return self._cli("plan-shots", "--root", self.h.root, "--film", 1, "--scene", scene, "--approve",
                          "--by", "claude", "--reviewer", reviewer)
 
-    def root(self, text="root"):
-        raise AssertionError("the scripted root writes adherence review files per scene; none is scripted for P1")
+    def root_reviews(self, text) -> bool:
+        """Root's adherence review of the batches an `adherence_review` wait names (the request's own hashes copied, as
+        root's session writes them): `root reviews N batch(es) of <family> (<k>, ...; ...)`."""
+        m = re.search(r"root reviews \d+ batch\(es\) of (\S+) \(([\d, ]+);", text)
+        if not m:
+            return False
+        self._note("root", f"review {m.group(1)}")
+        for k in [int(x) for x in m.group(2).split(",")]:   # the opening shot of the film is marked a hook (E1)
+            write_review(self.h.root, m.group(1), k, per_key={"f01s001-1": {"hook": True}})
+        self._episode_review()
+        return True
+
+    def _episode_review(self):
+        """root's turn review of the episodes (E3): written once the episodes are planned, from the approved shot plans
+        (the request asks only what the plans show: the shots after each peak, the last line)."""
+        h = self.h
+        path = episodes_mod.review_path(h.root, 1)
+        plan = episodes_mod.read_plan(h.root / "film" / "film-01")
+        if plan is None or path.is_file():
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({
+            "schema": episodes_mod.REVIEW_SCHEMA, "reviewer": episodes_mod.REVIEWER, "film": 1, "stub": True,
+            "episodes": {str(e["n"]): {"no_shot_after_peak_resolves_turn": True, "ends_on_last_line": True}
+                         for e in plan["episodes"]}}), encoding="utf-8")
 
     def operator(self, scene):
-        """The operator's paper edit of a scene (the plan-shots input file), written as Title.paper_edit writes it."""
+        """The operator's paper edit of a scene (the planner input without "timing": plan-shots reads the measured one):
+        one shot per beat of the scene voice's timing, except one Wan shot over the beat or two
+        that hold the peak (R3: 70 to 85 % of the scene; a Wan shot over 6 s declares an action per 6 s, R1)."""
         h = self.h
-        shim = Title.__new__(Title)   # only the fields paper_edit reads: no init, no ledger, no second root
-        shim.d, shim.root, shim.n = h.d, h.root, 0
-        shim.fdir = h.root / "film" / "film-01"
+        fdir = h.root / "film" / "film-01"
         plan = json.loads((h.root / "plan.json").read_text(encoding="utf-8"))
-        shim.scenes = {sc["scene_id"]: sc for sc in plan["plan"]["films"][0]["scenes"]}
-        shim.sids = list(shim.scenes)
-        shim.paper_edit(scene)
+        sc = next(x for x in plan["plan"]["films"][0]["scenes"] if x["scene_id"] == scene)
+        measured = json.loads(cli._timing_path(fdir, scene).read_text(encoding="utf-8"))
+        beats = shotplan.beats(sc["text"], measured["timing"])
+        k, length = len(beats), measured["length_s"]
+        lo, hi = 0.71 * length, 0.84 * length
+        peak = next(((j, size) for size in (1, 2) for j in range(1, k - size + 1)
+                     if 4.2 <= beats[j + size - 1]["end"] - beats[j]["start"] <= 5.9
+                     and beats[j]["start"] < hi and beats[j + size - 1]["end"] > lo), None)
+        assert peak, f"scene {scene}: no beat holds the peak (R3); the stand-in voice or the fixture needs a change"
+        j, size = peak
+        start, end = beats[j]["start"], beats[j + size - 1]["end"]
+        peak_at = round((max(start, lo) + min(end, hi)) / 2, 3)
+        # one short beat is the scene's Wan shot: a single clip's chain covers it, so the film's clips fit one session
+        wan = next((i for i in range(k) if not j <= i < j + size and 2.0 <= beats[i]["end"] - beats[i]["start"] <= 4.2), None)
+        assert wan is not None, f"scene {scene}: no beat of 2 to 4.2 s for the Wan shot"
+
+        def shot(b, tr, **kw):
+            return {"beats": b, "subject": "a room", "framing": "wide", "motion": "static", "layer": "present",
+                    "transition_in": tr, "bible_refs": [], "sound": {"sfx": [], "music": None}, **kw}
+        shots, at_shot = [], None
+        i = 0
+        while i < k:
+            if i == j:
+                shots.append(shot([j, j + size - 1], "dissolve", plants=[1]))
+                at_shot = len(shots)
+                i += size
+                continue
+            kw = {"motion": "wan", "wan_res": "1280x704"} if i == wan else {}
+            shots.append(shot([i, i], "cut", **kw))
+            i += 1
+        shots.append(shot("tail", "cut"))   # the scene's 2 s tail after the last word is its own short shot (R4)
+        inp = {"spine": "s", "fidelity": "f", "motifs": ["m"],
+               "peak": {"shot": at_shot, "at": peak_at}, "shots": shots}
+        paths = shotplan.paths(fdir, scene)
+        paths["dir"].mkdir(parents=True, exist_ok=True)
+        paths["input"].write_text(json.dumps(inp), encoding="utf-8")
         bible = h.root / "specs" / "world-bible.json"
         bible.parent.mkdir(exist_ok=True)
         if not bible.exists():
             bible.write_text(json.dumps({"characters": {}}), encoding="utf-8")
+
+
+    # -- the operator's creative inputs for the film stages (specs/<scene>.<kind>.json) -----------------------------
+    def _approved_plan(self, scene):
+        return shotplan.require_approved(self.h.root / "film" / "film-01", scene)
+
+    def write_specs(self, kind, scenes):
+        """specs/<scene>.<kind>.json for each scene, from its approved shot plan: stills for the glide and static
+        shots, clips for the Wan shot (its reference image is the operator's own file), the music stems."""
+        h = self.h
+        specs = h.root / "specs"
+        specs.mkdir(exist_ok=True)
+        for sid in scenes:
+            sp = self._approved_plan(sid)
+            if kind == "stills":
+                doc = {"scene": sid, "items": [
+                    {"key": f"{sid}-{s['n']}", "prompt": f"a quiet room, shot {s['n']}, soft evening light", "seed": 100 + s["n"],
+                     "candidates": 1} for s in cli._still_shots(sp)]}
+            elif kind == "film_clips":
+                art = specs / "art"
+                art.mkdir(exist_ok=True)
+                items = []
+                for n, clips in shotplan.wan_clips_needed(sp).items():   # a take's chain must cover its shot
+                    noise_png(art / f"{sid}-{n}.png", seed=900 + n, size=(64, 36))
+                    for c in range(clips):
+                        key = f"{sid}-{n}" + "abcdefgh"[c]
+                        items.append({"key": key, "shot": n, "prompt": "a figure turns, static locked-off camera",
+                                      "seed": 7 + c, "width": 1280, "height": 704,
+                                      **({"image": f"{sid}-{n}.png"} if c == 0 else {"continue_from": items[-1]["key"]})})
+                doc = {"scene": sid, "art_dir": "art", "items": items}
+            elif kind == "music":
+                length = json.loads(cli._timing_path(h.root / "film" / "film-01", sid).read_text(encoding="utf-8"))["length_s"]
+                doc = {"scene": sid, "items": [
+                    {"key": f"{sid}-{role}-{seed}", "role": role, "prompt": f"a low {role}, no percussion, no voices",
+                     "seed": seed, "duration_s": round(length + 2.0, 1)}
+                    for role in ("drone", "solo", "phrase") for seed in (1, 2, 3)]}
+            else:
+                raise AssertionError(f"the scripted operator has no {kind} spec")
+            (specs / f"{sid}.{kind}.json").write_text(json.dumps(doc), encoding="utf-8")
+
+    def write_cue_spec(self, scene):
+        (self.h.root / "specs").mkdir(exist_ok=True)
+        (self.h.root / "specs" / f"{scene}.cue.json").write_text(json.dumps({"tonic": "D"}), encoding="utf-8")
+
+    def operator_bundles(self):
+        """The operator's `bundle-audio`, as a record only: the draft evidence file it opens for the owner's rights
+        review (status DRAFT_NOT_APPROVED, as the real draft says) and its artifact. No audio is bundled and nothing
+        is staged or published."""
+        h = self.h
+        rec = Record.load(h.root)
+        draft = h.root / "maison" / cli.EVIDENCE_DRAFT
+        draft.parent.mkdir(exist_ok=True)
+        draft.write_text(json.dumps({"schema": cli.EVIDENCE_SCHEMA, "edition_slug": h.slug, "stub": True,
+                                     "status": "DRAFT_NOT_APPROVED: dry-run stub; this CLI never marks clearance"}),
+                         encoding="utf-8")
+        rec.add_artifact("evidence_draft", draft, {"bundle": str(h.root / "maison" / "bundle"), "stub": True})
+
+    def plan_episodes(self):
+        """The operator plans the film's episodes (a real command), once, when the film has no plan; and root, who
+        names the episodes before the whole film is assembled (film/film-NN/episode-names.json), gives each a
+        phrase in the title's language."""
+        film_dir = self.h.root / "film" / "film-01"
+        if not (film_dir / "episodes.plan.json").is_file():
+            self._cli("episodes", "--root", self.h.root, "--film", 1, "--plan")
+            plan = json.loads((film_dir / "episodes.plan.json").read_text(encoding="utf-8"))
+            word = {"en": "The first part", "bn": "প্রথম পর্ব"}[json.loads((self.h.root / "plan.json").read_text(
+                encoding="utf-8"))["language"]]
+            (film_dir / "episode-names.json").write_text(json.dumps(
+                {str(e["n"]): word if e["n"] == 1 else f"{word} {e['n']}" for e in plan["episodes"]},
+                ensure_ascii=False), encoding="utf-8")
+
+    def operator_acts(self, text) -> bool:
+        """Do what the operator wait `text` asks for, if the script covers it; False when it does not."""
+        self._note("operator", text[:60])
+        if "the operator bundles the audio" in text:
+            self.operator_bundles()
+            return True
+        m = re.search(r"Write the paper edit of scene (\S+)", text)
+        if m:
+            self.operator(m.group(1))
+            return True
+        m = re.search(r"Write specs/<scene>\.(\w+)\.json for scene\(s\) ([\w, ]+?) \(", text)
+        if m:
+            self.plan_episodes()
+            self.write_specs(m.group(1), [x.strip() for x in m.group(2).split(",")])
+            return True
+        m = re.search(r"Write specs/(\S+?)\.(music)\.json", text)
+        if m:
+            self.write_specs(m.group(2), [m.group(1)])
+            return True
+        m = re.search(r"Write specs/(\S+?)\.cue\.json", text)
+        if m:
+            self.write_cue_spec(m.group(1))
+            return True
+        return False
 
 
 # ------------------------------------------------------------------------------------------------ the harness
@@ -321,17 +650,19 @@ class Harness:
         logo.write_bytes(b"png")
         end.write_bytes(b"png")
         (self.root / "orchestrate.json").write_text(json.dumps({
-            "rates": "../rates.json", **FRAMES, "logo": str(logo), "end_card": str(end), "burn": False,
+            "rates": "../rates.json", **FRAMES, "logo": str(logo), "end_card": str(end), "burn": False, "modal": True,
             "parallel": 2}), encoding="utf-8")
         self.runner = StubRunner(self)
         self.providers = StubProviders(self)
         self.actors = Actors(self)
         self.runs = 0
+        self.log = []
+        self.first_quote = None   # the whole-run quote make first wrote (what the owner first reads at G2)
 
     def _write_rates(self):
-        rates = json.loads(REAL_RATES.read_text(encoding="utf-8"))   # read only: the tmp copy is what the run sees
-        rates.pop("modal_title_cap_usd_overrides", None)
-        for k, v in RATES.items():
+        # a pinned copy of the measured rates (fixtures/make/rates.json): a later production re-measure never moves a golden
+        rates = json.loads((FIXTURES / "rates.json").read_text(encoding="utf-8"))
+        for k, v in {**RATES, **FILM_RATES}.items():
             rates.setdefault(k, v)
         self.rates.write_text(json.dumps(rates), encoding="utf-8")
 
@@ -339,10 +670,20 @@ class Harness:
     def step(self) -> dict:
         """One `make.run(mode="dry_run", runner=StubRunner)`; the transcript row {run, stage, gate, waiting_on, next}."""
         self.runs += 1
-        res = make.run(self.root, self.source, self.langs, rates_path=self.rates, runner=self.runner,
-                       mode="dry_run", now=self.now or orchestrate.utcnow)
+        try:
+            res = make.run(self.root, self.source, self.langs, rates_path=self.rates, runner=self.runner,
+                           mode="dry_run", now=self.now or orchestrate.utcnow)
+        except make.Busy as e:   # what the CLI does with it: one Next line, nothing written, the operator waits
+            try:
+                stage = makestate.load(self.root)["stage"]
+            except (OSError, ValueError, KeyError, TypeError):
+                stage = "source"
+            return {"run": self.runs, "stage": stage, "gate": None, "waiting_on": "operator",
+                    "next": f"{e}; wait for it to finish, then run the same make command again"}
         st = res["state"]
         w = st["waiting"]
+        if self.first_quote is None and (self.root / "make" / "quote.json").is_file():
+            self.first_quote = json.loads((self.root / "make" / "quote.json").read_text(encoding="utf-8"))
         return {"run": self.runs, "stage": st["stage"], "gate": w.get("gate"), "waiting_on": w["on"],
                 "next": make.next_text(st)}
 
@@ -354,16 +695,24 @@ class Harness:
             row = self.step()
             rows.append(row)
             gate, on = row["gate"], row["waiting_on"]
-            if gate == until_gate:
+            if gate == until_gate and (on == "owner" or until_gate != "G6"):   # G6: past the operator's bundle step
                 break
-            if on == "owner" and gate in ("G2", "G3"):
+            if on == "owner" and gate in ("G2", "G3", "G5"):
                 self.actors.owner(gate)
+            elif on == "owner" and gate is None and "film-estimate --root" in row["next"] and "--record" in row["next"]:
+                self.actors.owner("ESTIMATE")
+            elif on == "owner" and gate is None and "eav.cli pick --root" in row["next"]:
+                self.actors.owner_picks(row["next"])
             elif row["stage"] == "narration" and on == "root":
                 self.providers.eleven()
             elif row["stage"] == "voice_listen" and on == "owner":
                 self.actors.owner("G3")
-            elif row["stage"] == "film" and on == "operator" and "paper edit of scene" in row["next"]:
-                self.actors.operator(row["next"].split("paper edit of scene ")[1].split()[0])
+            elif on == "operator" and self.actors.operator_acts(row["next"]):
+                pass
+            elif on == "root" and self.actors.root_reviews(row["next"]):
+                pass
+            elif on == "operator" and "nobody waits on it" in row["next"]:
+                pass   # make stops after one hand-over to orchestrate; the next run carries on (no actor needed)
             elif gate == "G4" and on == "reviewer" and "--scene " in row["next"]:
                 self.actors.reviewer(row["next"].split("--scene ")[1].split()[0].rstrip(";"))
             elif on == "compute":

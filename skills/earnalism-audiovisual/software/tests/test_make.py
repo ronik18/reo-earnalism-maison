@@ -601,7 +601,7 @@ def test_stub_provider_never_reaches_network(h):
         job_id = h.providers.eleven(h)
         assert job_id is None   # the narration is already imported; the provider acts once
         h.providers.compute(h)
-        h.runner(["modal-request", "--root", str(h.root), "--job-id", "m1"])
+        h.runner(["qc", "--root", str(h.root)])   # a stub effect: its event, no process
         h.providers.compute(h)
         assert conn.call_count == cc.call_count == uo.call_count == 0
     assert any(e["detail"].get("stub") is True for e in Record.load(h.root).data["events"])
