@@ -54,6 +54,8 @@ Go/no-go: published film under 2,000 views/month after 3 months, or Pass convers
 
 - **Accountant's advisory received (2 Dec 2026):** summarised in docs/revenue/ACCOUNTANT_ANSWERS.md (source is not a practising CA; conditional on a written CA opinion on 5 matters). Key: GST threshold INR 20 L; no GST may be shown while unregistered; voluntary registration advised before launch; new regime tax; company only above about INR 53-54 L retained profit; Paddle acceptance is a gating risk; checkout must capture billing state and country.
 
+- **Founding Pass offers created (2 Dec 2026, draft only):** founding-pass-month INR 99 and founding-pass-year INR 999 in production, test_only, unapproved, inactive, via `manage.py ensure_pass_offers founding --actor-id N` (PR #98). Not purchasable. US/GB offers need Paddle sandbox price ids (owner). Standard/Plus codes are created when their stage gates are met.
+
 ## 5. Done this session
 Fixes live: Google sign-in link (#95), dark-theme home (#96), Explore cards and gold Read button (#97). `eav make` design approved. ঠाকুর्দ्दा
 narration waits on the lane's tooling and ElevenLabs availability. Cost ledger: no new spend this session (ElevenLabs/Modal/Colab ledgers
