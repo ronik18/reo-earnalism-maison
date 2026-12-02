@@ -369,6 +369,9 @@ body.room-focused{background:var(--paper),#1A0E12;--surface:#2A1820;--raised:#35
 .room-top:not(.room-evening){--ink:#24161A;--muted:#5C4A4E;--line:#DCCAA8;--gold:#7A5A1E;--accent:#4A1C27;color:var(--ink)}
 .room-top:not(.room-evening) .room-search{color:var(--ink-soft);border-color:var(--line)}
 .room-top:not(.room-evening) .room-who{color:var(--burgundy)}
+/* the cream home sections keep their own ink palette in the dark and true-black themes (P0, 2 Dec 2026: cream text on cream) */
+body.room:is(.theme-dark,.theme-true_black) :is(.room-hero,.room-band:not(.room-dark),.turner-band){--surface:#FFFDF8;--raised:#F3E8D4;--ink:#24161A;--muted:#5C4A4E;--gold:#7A5A1E;--line:#DCCAA8;--accent:#4A1C27;color:var(--ink);color-scheme:light}
+body.room:is(.theme-dark,.theme-true_black) .room-band:not(.room-dark):not(.room-parchment){background:var(--paper),var(--ivory)}
 
 /* the one primary action of a form reads as primary */
 .room-page form button:not([type=button]):not([type=reset]):not(.secondary),.room-page button.primary{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--ivory)!important;min-height:48px;padding:0 24px}
