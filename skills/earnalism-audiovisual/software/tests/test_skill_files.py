@@ -377,3 +377,15 @@ class FinalFixWaveDocsTests(unittest.TestCase):
                        "film-score", "qc", "private review copy", "stage nothing on Maison", "video clearance",
                        "Yes, on Watch", "Cloudflare Stream", "full film", "public", "unsigned or long-lived R2 URL"):
             self.assertIn(phrase, row, phrase)
+
+
+class MakeDocsTests(unittest.TestCase):
+    def test_make_is_documented(self):
+        skill = (CANONICAL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("`make`", skill)
+        self.assertIn("(references/make.md)", skill)
+        self.assertLess(len(skill.splitlines()), 260)
+        ref = (CANONICAL / "references" / "make.md").read_text(encoding="utf-8")
+        for phrase in ("eav.make-state/1", "make-quote --record", "AI translation", "modal_title_cap_usd",
+                       "title-caps.json", "MONTHLY_CREDITS"):
+            self.assertIn(phrase, ref, phrase)

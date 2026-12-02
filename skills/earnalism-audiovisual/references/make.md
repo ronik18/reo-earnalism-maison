@@ -1,0 +1,155 @@
+# eav make: the front door
+
+`python3 -m eav.cli make <source.json> --root R --langs bn,en [--rates rates.json] [--quote]` is one resumable pass over a
+title. It validates the cleared Maison export, runs `init` and `plan`, prices the whole run, then hands the film stages
+to `orchestrate` until something waits on someone. The output ends with exactly one `Next:` line. Run it again after
+whoever was named has acted; there is nothing else to remember (resume is derived from `record.json`, never from the
+state file).
+
+**make never approves, spends past a cap, or publishes.** It runs only `init`, `plan` and `orchestrate.run`
+(`make.MAKE_ALLOWED`). It never runs or passes `pick`, `--approve`, `review`, `close`, `supersede`, `bundle-audio`,
+`bundle-film`, `film-estimate --record`, `make-quote --record`, `episodes --approve`, `--by`, `--quote`, `--accept*` or
+`--override*` (`make.MAKE_REFUSED`, checked before any process starts). It reaches Modal only through orchestrate's
+`modal-request` (a request file; never `modal-run`), never calls `eleven reserve|issue|settle` or any provider (its
+narration stage waits on the integration line) and stages nothing on Maison. Gates are read from owner-written record
+events; a hand-edited `make/state.json` cannot pass one.
+
+## The command
+
+| Form | Does |
+|---|---|
+| `make SRC --root R --langs bn,en` | One pass: `init`, `plan`, quote, then orchestrate until a wait. `SRC` is needed until `R/record.json` exists. `--langs` takes `en` and `bn` only (default: the source language). |
+| `make --root R` | Resume: re-derives every stage and gate from the record. |
+| `make --root R --quote` | Prices the run and writes only `make/quote.json` and `make/state.json`; runs nothing, takes no lock file, and refuses (exit 2) while another make holds the root. Before `plan` it writes nothing. |
+| `make-quote --root R` | Prints the quote (read-only). |
+| `make-quote --root R --record --sha S --by OWNER --quote "words" [--accept-incomplete]` | **Owner only.** Records the owner's decision (see below). |
+
+Options: `--rates` (default: the `rates` named in `orchestrate.json`), `--config`, `--parallel N` (Modal requests at once,
+1-4), `--monthly-credits N` (default `eleven.MONTHLY_CREDITS`). There is no dry-run flag: `make` always runs real.
+
+Exit codes: 0 a wait held by the owner, root, reviewer, operator or compute (or done); 2 an owner error: the source is not
+cleared, another `make` or a hand-run `orchestrate --run` holds the root, bad rates or `--langs`, a failed `init`/`plan`,
+a stage interrupted twice; 3 an orchestrate cap that needs the owner. Exactly one `Next:` line ends every run, always a
+command or a named person's action.
+
+Concurrency and resume: one `<root>/.make.lock` (flock, non-blocking) per run; a held `.orchestrate.lock` stops make
+with exit 2 and writes nothing. Stages are journalled (`make` events `run_started`, `stage_started`, `stage_finished`,
+`run_finished`; before `record.json` exists they sit in `make/journal.jsonl` and are replayed into the record). A stage
+started but not finished is rerun once, and only if the next derive still yields that exact argv; interrupted twice it is
+a stage error for the owner. A half-made `init` (record without `source.json`) is an error, never a second `init`.
+Film-stage crashes are orchestrate's journal, untouched.
+
+## Stages and gates
+
+Stages (`makestate.STAGES`) run in order; a gate is passed only by the owner event named here, re-derived every run.
+
+| Stage | Gate | Who acts | Passed by |
+|---|---|---|---|
+| `source` | G1 | owner (book production clears the export) | the export's clearance evidence (`public_domain_evidence`); an uncleared source stops at exit 2 and names `earnalism-book-production` |
+| `init`, `plan` | | make | `init` and `plan` themselves |
+| `quote` | G2 | owner | `make-quote --record` on the current quote sha; passes again if `makequote.drift` is empty |
+| `narration` | | root (integration line, ElevenLabs ledger) | make never generates narration |
+| `voice_listen` | G3 | owner | `_approved_voice`: the owner's approval of the current takes |
+| `film` | G4 | reviewer (plan-shots), then operator/compute/root | the reviewer's `plan-shots --approve`; `standing` is reserved and never set by make |
+| `watch` | G5 | owner | `episodes --approve` (`episodes.approval_in_force`) |
+| `publish` | G6 | owner (rights clearance) | never passed by make; it stages and publishes nothing |
+
+Order of waits `pick_next` uses (`make.RANK`): error, cap, owner, root, reviewer, operator, compute. An owner wait always
+outranks a runnable step.
+
+### Current behaviour flagged for root's review: G2 reopens once per title
+
+Before narration there is no measured timing, so the first quote prices the films on provisional timing; on a real title
+no shot plan meets R1-R3 on provisional timing and the film figure is 0. Once scene timing is measured, the figure
+changes, so G2 reopens and the owner runs `make-quote --record` a second time on the measured quote. That second record
+also decides the film-estimate hold on the identical figure. The committed goldens show the owner waits in order: G2,
+G3, G2 (measured), stills pick, G5, G6. Every title does this once; it is how Tasks 3 to 5 behave, not a design choice
+made for the owner.
+
+## The quote
+
+`make/quote.json`, schema `eav.make-quote/1`, rebuilt every run from the quote stage on (so drift can be seen); `sha256`
+is the sha256 of the quote without its own `sha256`, so the same inputs give the same sha. Fields:
+
+| Field | Meaning |
+|---|---|
+| `title_slug`, `edition_id`, `source_sha256` | what is priced |
+| `langs[]` | one row per language: `lang`, `role` (`source`/`translation`), `ai_translation`, `label`, `credits` (or `null` with `status: "pending_p4"`) |
+| `month` | the calendar month the quote was read in; it is in the sha, so a quote read in one month does not match `--sha` in the next (recompute and read again) |
+| `eleven` | `credits` (sum of the known ones), `monthly`, `used_this_month`, `open`, `floor`, `available`, `fits` |
+| `films[]` | per film: `basis` (`provisional` or `measured`), `estimate_sha256`, `figure_usd`, `figure_cu`, `split` (Modal/Colab); the same `cli._film_estimate` the film-estimate hold uses, not a parallel calculation |
+| `modal` | `usd`, `title_cap`, `title_spent`, `month_cap`, `month_spent`, `fits` |
+| `colab` | `cu`, `title_cap`, `title_used`, `month_cap`, `month_used`, `fits` |
+| `wall_hours` | GPU seconds plus narration at the narrator's characters per second |
+| `complete`, `missing[]` | `missing` names exactly what is unpriced |
+
+Cap sources (never typed into make code; a test greps `eav/make*.py` for the literals):
+
+- Modal: `budget.modal_caps(rates, slug, known_title_slugs)` over `rates.json`: `modal_month_cap_usd` (US$42.50) and
+  `modal_title_cap_usd` (US$6, with `modal_title_cap_usd_overrides` per title). Spend from the shared ledger
+  (`modal_spent`, `modal_title_usd`).
+- Colab: `budget.MONTH_CAP` per month and `budget.title_cap(ledger, slug, title_caps)`, i.e. `title-caps.json` beside the
+  ledger, else `budget.TITLE_CAP`.
+- ElevenLabs: `eleven.MONTHLY_CREDITS` (or `--monthly-credits`), `eleven.FLOOR`, and `elevenlabs-ledger.json` beside the
+  allowance ledger (`--eleven-ledger` on `make-quote`).
+
+Completeness. Real Maison exports carry no spoken closing, so a real quote is incomplete until a closing is in
+`orchestrate.json` (`closing`) or the export; make never invents one (the missing line reads "the spoken en closing"). A
+bn+en quote prices English credits from the English text characters (`translations.en`) when the export carries them,
+else the row is `pending (P4)` with `credits: null` and its text is listed in `missing`. The English row keeps the label
+**AI translation** (standing rule) in the quote, the state and the lines. A title with no plan meeting R1-R3 on
+provisional timing is also incomplete and says so.
+
+### The owner's `make-quote --record`
+
+Owner-only: it needs `--sha` (the sha the owner read), `--by` and `--quote`; the flags without `--record` are refused, and
+make refuses `--record` and `--quote` itself. It records `make/quote_decided` on exactly that sha. An incomplete quote is
+refused naming `missing`, unless the owner adds `--accept-incomplete`; the event then records `accepted_incomplete` and
+`accepted_missing`, and only the priced languages are bound. For each film priced on measured timing whose current
+`cli._film_estimate` sha and figure equal the quote's row, it also writes `film_estimate/owner_decided` through the single
+shared writer `cli.record_film_estimate_decision` (the one `film-estimate --record` uses); films on provisional timing
+write nothing. Drift reopens G2 and the hold: if a later quote exceeds the decided figure or credits (`makequote.drift`),
+G2 waits again with the reasons in `Next:`; a cheaper measured quote keeps G2 passed.
+
+## The state shape P2 and P3 consume (`<root>/make/state.json`, schema `eav.make-state/1`)
+
+Written atomically by `makestate.write` at the end of every `make` run (and by `make --quote`); rebuilt from the record each run. Builders read it; they write only through `makestate.set_input` (P3 slots) or by producing the files named below (P2). Example committed at `tests/fixtures/make/state.example.json` and validated by `makestate.validate`.
+
+```json
+{
+  "schema": "eav.make-state/1",
+  "title_slug": "the-selfish-giant", "edition_id": "e-…", "mode": "real",
+  "source": {"kind": "maison_export", "path": "source.json", "sha256": "<hex>", "language": "en",
+             "adapter": null, "rights": {"public_domain_evidence": true}},
+  "langs": [{"lang": "en", "role": "source", "ai_translation": false, "label": null},
+            {"lang": "bn", "role": "translation", "ai_translation": true, "label": "AI translation", "status": "pending_p4"}],
+  "stage": "quote",
+  "stages": {"source": {"status": "done", "attempts": 1, "run_id": "…", "at": "…"}, "init": {…}, "plan": {…},
+             "quote": {"status": "waiting", …}, "narration": {"status": "pending", …}, "voice_listen": {…},
+             "film": {…}, "watch": {…}, "publish": {…}},
+  "gates": {"G1": {"status": "passed", "evidence": {"stage": "cli", "result": "init", "at": "…"}, "standing": false},
+            "G2": {"status": "waiting", "evidence": null, "standing": false}, "G3": {…}, "G4": {…}, "G5": {…}, "G6": {…}},
+  "waiting": {"on": "owner", "gate": "G2", "stage": "quote", "next": "eav make-quote --root R --record --sha <sha> --by <owner> --quote \"<owner's words>\""},
+  "quote": {"path": "make/quote.json", "sha256": "<hex>", "decided_sha256": null, "complete": false, "basis": "provisional"},
+  "inputs": {"treatment": null, "style_pack": null, "cast": null, "score_arc": null},
+  "run_id": "…", "updated_at": "…"
+}
+```
+
+- Enums: `stage` and `stages` keys = `makestate.STAGES` = `("source", "init", "plan", "quote", "narration", "voice_listen", "film", "watch", "publish")`; stage `status` ∈ `pending|running|done|waiting|error`; gate `status` ∈ `open|waiting|passed`; `waiting.on` ∈ `owner|root|reviewer|operator|compute|nobody`; `source.kind` ∈ `makestate.SOURCE_KINDS = ("maison_export",)`; `mode` ∈ `real|dry_run`.
+- Gate map: G1 → `source` (export clearance), G2 → `quote`, G3 → `voice_listen` (owner-approved narration of the current takes), G4 → the `plan_review` steps inside `film`, G5 → `watch` (`episodes_approve`), G6 → `publish` (`rights_clearance`/`bundle`; make never acts).
+- **P2 (source adapters)** extends `SOURCE_KINDS` with `"text"` and `"series"`, fills `source.adapter = {"id", "version", "input_path", "input_sha256", "evidence_path"}`, and emits the existing `src.json` shape (`cli._validate_export`) at `<root>/make/src.json`; `make` feeds that path to `init`. P2 adds no stage before `source`.
+- **P3 (packs, cast, score arc)** fills the four `inputs` slots, each `{"schema": str, "path": str (root-relative), "sha256": hex, "version": str}` or `null`, only via `makestate.set_input(root, slot, path, schema, version)`. `make` carries slots forward across rebuilds only while the file's sha256 still matches; P1 records them and does not act on them.
+- Builders never write `stage`, `stages`, `gates`, `waiting` or `quote` (`set_input` refuses; `validate` rejects unknown top-level keys).
+
+## The dry-run harness (tests only)
+
+`tests/_makeharness.py` walks a title to each owner wait with no network and no spend; the shipped CLI has no flag for
+it. A dry root carries `make/DRY_RUN`; `make.check_mode` runs first in `run` and `quote_only`: real mode refuses a runner
+with a truthy `stub`, a root holding the marker, and any record event with `detail.stub` true; dry mode takes only a
+`stub is True` runner, needs the marker, and refuses a root, rates file or ledger inside this checkout's
+`production/audiovisual`, or a record that predates the marker. The harness blocks sockets and `modal`, `gh`, `curl` and
+`git push` subprocesses, uses a pinned `tests/fixtures/make/rates.json`, and scripts the owner, reviewer, operator and
+root as separate actors who act only when a test says so. Every stand-in writes events with `stub: true`. Goldens:
+`tests/fixtures/make/{the-selfish-giant,thakurda}/golden.json` (stage, gate, waiting on, next pattern per run;
+`EAV_UPDATE_GOLDENS=1` rewrites, and fails under `CI`). A dry run certifies the order of waits, not real providers.
