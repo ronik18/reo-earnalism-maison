@@ -50,6 +50,8 @@ Go/no-go: published film under 2,000 views/month after 3 months, or Pass convers
 - **Reo Enterprise: proprietorship, not GST registered.** No GST shown or charged below the registration threshold; plan registration before it is crossed (accountant to confirm).
 - Matrices written: `docs/revenue/SKILL_CAPABILITY_MATRIX.md`, `docs/revenue/CONTENT_MULTIPLICATION_MATRIX.md`. Baseline strategy PROPOSED for approval: `docs/revenue/REVENUE_STRATEGY.md`; plan: `docs/revenue/EXECUTION_ROADMAP.md`.
 
+- **Price ladder (computed, for approval):** founding INR 99/999 and US$3.99/39 locked; Standard INR 149/1,499 and US$5.99/59 at 30+ titles; Plus INR 199/1,999 and US$7.99/79 at 50+ titles with tracks and certificates. Target mix: 3,000 India @199 + 2,000 US/UK @5.99 = 5,000 paying members (about 170,000 MAU at 3%). Elasticity unknown, measure by cohorts. See REVENUE_STRATEGY.md 2b.
+
 ## 5. Done this session
 Fixes live: Google sign-in link (#95), dark-theme home (#96), Explore cards and gold Read button (#97). `eav make` design approved. ঠाকুর्দ्दा
 narration waits on the lane's tooling and ElevenLabs availability. Cost ledger: no new spend this session (ElevenLabs/Modal/Colab ledgers

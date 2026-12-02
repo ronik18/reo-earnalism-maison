@@ -35,3 +35,34 @@ c_usd = ((USD_PRICE*(1-PADDLE_PCT) - PADDLE_FIX)*(1-REFUNDS) - 0.05) * USD_INR
 print(f"US/UK member contribution per month: INR {c_usd:.0f}")
 for tax in (0.0, 0.25, 0.30):
     pre = TARGET/(1-tax); print(f"  tax {tax:.0%}: {(pre+FIXED)/c_usd:,.0f} US/UK members alone would carry the target")
+
+# ---- Price ladder (2 Dec 2026): members needed for the target at candidate prices; GST-registered, 30% tax, same fee/refund/cost assumptions
+def contrib_in(m, a, registered=True):
+    gross = (1-ANNUAL_SHARE)*m + ANNUAL_SHARE*a/12
+    net = gross/(1+GST) if registered else gross
+    return net*(1-PAY_FEE)*(1-REFUNDS) - VAR_COST
+def contrib_usd(m):                     # Paddle merchant of record, annual not modelled separately (assumed same monthly-equivalent)
+    return ((m*(1-PADDLE_PCT) - PADDLE_FIX)*(1-REFUNDS) - 0.05) * USD_INR
+NEED = (TARGET/(1-0.30) + FIXED)        # contribution needed per month at 30% tax
+print(f"\ncontribution needed per month at 30% tax: INR {NEED:,.0f}")
+ladder = []
+for name, m, a in (("IN 99/999 (today's plan)",99,999),("IN 149/1499",149,1499),("IN 199/1999",199,1999),("IN 249/2499",249,2499),("IN 299/2999",299,2999)):
+    c = contrib_in(m, a); ladder.append((name, round(c), round(NEED/c)))
+for name, m in (("US/UK USD 3.99 (approved)",3.99),("US/UK USD 5.99",5.99),("US/UK USD 7.99",7.99)):
+    c = contrib_usd(m); ladder.append((name, round(c), round(NEED/c)))
+for r in ladder: print(f"{r[0]:<28} contribution/member INR {r[1]:>4}  members alone: {r[2]:>7,}")
+# Mix needed: x India members at 199/1999 plus y US/UK members at 5.99
+ci, cu = contrib_in(199,1999), contrib_usd(5.99)
+for x, y in ((3000, 2000), (4500, 1500), (2000, 2500)):
+    print(f"mix {x:,} India @199/1999 + {y:,} US/UK @5.99 = INR {x*ci+y*cu:,.0f} contribution (need {NEED:,.0f}), {x+y:,} members")
+# Price vs conversion: MAU needed relative to INR 99, conversion = c0*(P/99)^-e (illustrative; real e unknown, validate with launch cohorts)
+print("\nMAU needed vs INR 99 plan (1.00 = same), by price elasticity e (illustrative):")
+for e in (0.5, 1.0, 1.5, 2.0):
+    out=[]
+    for m, a in ((99,999),(149,1499),(199,1999),(299,2999)):
+        members = NEED/contrib_in(m, a); conv_rel = (m/99)**(-e)
+        base = NEED/contrib_in(99,999)
+        out.append(f"{m}: {members/conv_rel/base:.2f}")
+    print(f"  e={e}: " + "  ".join(out))
+with open('docs/revenue/PRICE_LADDER.csv','w',newline='') as f:
+    w=csv.writer(f); w.writerow(['plan','contribution_per_member_inr','members_alone_for_target_at_30pct_tax']); w.writerows(ladder)

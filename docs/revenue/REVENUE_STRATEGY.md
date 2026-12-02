@@ -16,12 +16,48 @@ path is to buy information cheaply and early, then scale the one stream the data
 
 | Rank | Engine | Class | Why it is in | Time to first rupee | Cost to start |
 |---|---|---|---|---|---|
-| 1 | **US/UK Pass via Paddle** (US$3.99/mo, US$39/yr; already approved 28 Nov) | Near-term recurring | About 4x the contribution per member of the India Pass (INR 279 vs 72); about 4,800 members carry the target at 30% tax | After Paddle live approval | Built, sandbox-proven only |
+| 1 | **US/UK Pass via Paddle** (US$3.99/mo founding, ladder in 2b; approved price today US$3.99/39) | Near-term recurring | About 4x the contribution per member of the India Pass (INR 279 vs 72); about 4,800 members carry the target at 30% tax | After Paddle live approval | Built, sandbox-proven only |
 | 2 | **India Pass** (INR 99/mo, INR 999/yr) | Near-term recurring | Home market, lowest price anchor; carries volume | After Razorpay live approval | Built |
 | 3 | **Content flywheel** (YouTube long form + Shorts + quote cards) | Medium-term engine | The only traffic source in the plan; feeds 1, 2, 4 | 3 to 6 months (needs 1,000 subscribers and 4,000 watch hours for ads) | Narration credits + CU already budgeted |
 | 4 | **Licensing** (catalogue deal for the owned translation and audiobook) and **CSR/classroom seats** | Upside / long-term | Unmodelled but the only step-change in ARPU; schools need slow pilots | Unknown | Packaging time only |
 
 Not pursued now: paid ads (no authority, no funnel data), standalone courses and e-books (hold until a film has views), coins/episodic pay (rejected, baseline deviation), site ads (rejected).
+
+## 2b. Recommended price ladder (computed: `python3 docs/revenue/target_math.py`, `docs/revenue/PRICE_LADDER.csv`)
+
+Contribution needed for INR 9 L net at 30% tax: INR 13.46 L/month (INR 12.86 L pre-tax profit + INR 0.6 L costs). Members needed ALONE, GST-registered
+(18% inside the price), same fee, refund, churn and cost assumptions:
+
+| Plan (monthly / annual) | Contribution per member | Members needed alone |
+|---|---|---|
+| India INR 99 / 999 (today's reference) | INR 72 | 18,600 |
+| India INR 149 / 1,499 | INR 111 | 12,100 |
+| India INR 199 / 1,999 | INR 149 | 9,000 |
+| India INR 299 / 2,999 | INR 226 | 5,900 |
+| US/UK US$3.99 (approved 28 Nov) | INR 279 | 4,800 |
+| US/UK US$5.99 / 59 | INR 443 | 3,000 |
+| US/UK US$7.99 | INR 607 | 2,200 |
+
+**Mix that reaches the target: 3,000 India members at INR 199/1,999 plus 2,000 US/UK members at US$5.99 = 5,000 paying members**
+(INR 13.3 L contribution). At 3% free-to-paid that is about 170,000 monthly active users, against about 620,000 on the INR 99 plan alone.
+
+**Price only helps if conversion holds.** MAU needed is flat if demand elasticity is about 1, falls 20-45% if buyers are price-insensitive
+(e about 0.5) and rises 20-190% if they are price-sensitive (e 1.5-2). Elasticity for a new Bengali catalogue is unknown, so it must be measured,
+not assumed. Benchmarks: Storytel India INR 149/month with 400,000+ titles; Kuku INR 899/year; SpeakX about INR 300/month; Everand US$11.99.
+Earnalism has 16 free-to-read titles today, so it has no pricing power for INR 199 yet.
+
+**Recommendation: a price ladder that follows the catalogue and the value, with founding prices locked.** Each step needs the owner's approval; nothing is charged until live merchant approval and the owner's sign-off.
+
+| Stage (trigger) | India | US/UK | What the member gets that justifies it |
+|---|---|---|---|
+| Founding (first 1,000 members, or until 30 titles) | INR 99 / 999, locked for life | US$3.99 / 39, locked for life | Early believers; price-lock shown on the page; also our cleanest elasticity read |
+| Standard (30+ titles with audio, films and learning tracks) | INR 149 / 1,499 | US$5.99 / 59 | Play story, parallel bn/en, offline, new titles a week early |
+| Plus (50+ titles; learning tracks with certificates and printable worksheets) | INR 199 / 1,999 | US$7.99 / 79 | Everything in Standard plus tracks, quizzes, certificates, worksheets |
+
+Rules: prices are tax-inclusive from day one, so GST registration later does not change what a customer pays (it changes what we keep, 15%).
+No decoy tiers, no fake urgency, one-step cancel, annual about 2 months free (about 17% off). Founding members are never repriced. Raise a stage price
+only when the stage's gates are met: catalogue size, 60-day retention above 70%, and conversion at the previous price not falling by more than the revenue gain.
+Cohort-based price steps (each new cohort sees the next price) measure elasticity without showing two people different prices at once.
 
 ## 3. GST position (not registered)
 
