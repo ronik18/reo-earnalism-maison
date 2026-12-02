@@ -34,6 +34,8 @@ const head = (title, extra = '') => `<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · Earnalism · Concept D</title>
 <script>try{var r=localStorage.getItem('cd-room');if(r==='evening'||r==='night')document.documentElement.setAttribute('data-room',r)}catch(e){}</script>
+<link rel="preload" href="../shared/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../shared/fonts/dm-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared/fonts/typography.css">
 <link rel="stylesheet" href="style.css">
 ${extra}</head>`;
@@ -79,7 +81,7 @@ ${scripts}<script src="app.js"></script>
 `;
 
 /* ───────── home ───────── */
-const shelfItems = books.map(b => `<li><a href="book.html?id=${b.id}"><img class="cover" src="../shared/${b.cover}" alt="Cover of ${esc(b.title)}" width="184" height="276"><h3 lang="${b.lang}">${esc(b.title)}</h3></a></li>`).join('\n      ');
+const shelfItems = books.map(b => `<li><a href="book.html?id=${b.id}"><img class="cover" src="../shared/${b.cover}" alt="Cover of ${esc(b.title)}" width="184" height="276" decoding="async"${b.id > 3 ? ' fetchpriority="low"' : ''}><h3 lang="${b.lang}">${esc(b.title)}</h3></a></li>`).join('\n      ');
 const home = `    <section class="lede" aria-labelledby="h1">
       <p class="eyebrow"><span id="greet">The Earnalism reading room</span></p>
       <h1 id="h1" style="margin-top:12px">Carry a world of stories into your day.</h1>
@@ -96,7 +98,7 @@ const home = `    <section class="lede" aria-labelledby="h1">
     </section>
 
     <section class="quiet" id="quiet" aria-labelledby="quiet-h">
-      <a href="book.html" tabindex="-1" aria-hidden="true"><img class="cover" src="../shared/covers/c00.jpg" alt="" width="300" height="450"></a>
+      <a href="book.html" tabindex="-1" aria-hidden="true"><img class="cover" src="../shared/covers/c00.jpg" alt="" width="300" height="450" fetchpriority="high"></a>
       <div>
         <p class="eyebrow" id="quiet-h">Today’s quiet page</p>
         <h2 id="quiet-title">The Selfish Giant</h2>

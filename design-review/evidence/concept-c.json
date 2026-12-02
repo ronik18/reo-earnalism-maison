@@ -1,6 +1,6 @@
 {
  "concept": "concept-c",
- "date": "2026-12-02T20:15:56.135Z",
+ "date": "2026-12-02T20:21:18.408Z",
  "pages": {
   "book-en.html": {
    "320": {
@@ -123,13 +123,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 32,
+    "targets": 37,
     "under24": [],
     "under44": 2,
     "lang": "en",
     "title": "Earnalism · Concept C",
     "landmarks": "main,nav,header,footer",
-    "tabStops": 32,
+    "tabStops": 37,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -140,13 +140,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 32,
+    "targets": 37,
     "under24": [],
     "under44": 2,
     "lang": "en",
     "title": "Earnalism · Concept C",
     "landmarks": "main,nav,header,footer",
-    "tabStops": 32,
+    "tabStops": 37,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -157,13 +157,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 34,
+    "targets": 39,
     "under24": [],
     "under44": 2,
     "lang": "en",
     "title": "Earnalism · Concept C",
     "landmarks": "main,nav,header,footer",
-    "tabStops": 34,
+    "tabStops": 39,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -294,13 +294,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 21,
+    "targets": 22,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "The Selfish Giant · Reader · Concept C",
     "landmarks": "main,header,footer",
-    "tabStops": 13,
+    "tabStops": 11,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -311,13 +311,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 21,
+    "targets": 22,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "The Selfish Giant · Reader · Concept C",
     "landmarks": "main,header,footer",
-    "tabStops": 13,
+    "tabStops": 11,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -328,13 +328,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 21,
+    "targets": 22,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "The Selfish Giant · Reader · Concept C",
     "landmarks": "main,header,footer",
-    "tabStops": 13,
+    "tabStops": 14,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -351,13 +351,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 21,
+    "targets": 22,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "আপদ · Reader · Concept C",
     "landmarks": "main,header,footer",
-    "tabStops": 13,
+    "tabStops": 11,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -368,13 +368,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 21,
+    "targets": 22,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "আপদ · Reader · Concept C",
     "landmarks": "main,header,footer",
-    "tabStops": 13,
+    "tabStops": 11,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -385,13 +385,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 21,
+    "targets": 22,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "আপদ · Reader · Concept C",
     "landmarks": "main,header,footer",
-    "tabStops": 13,
+    "tabStops": 14,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -400,6 +400,71 @@
    "textZoom200": {
     "overflow": false
    }
+  }
+ },
+ "lighthouse": {
+  "book-en.html": {
+   "mobile_perf": 0.89,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 3608,
+   "CLS": 0,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "book.html": {
+   "mobile_perf": 0.94,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 3003,
+   "CLS": 0,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "index.html": {
+   "mobile_perf": 0.85,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 4130,
+   "CLS": 0.024,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "library.html": {
+   "mobile_perf": 0.84,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 4288,
+   "CLS": 0,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "pass.html": {
+   "mobile_perf": 0.97,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 2477,
+   "CLS": 0,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "reader-en.html": {
+   "mobile_perf": 0.97,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 2553,
+   "CLS": 0.011,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "reader.html": {
+   "mobile_perf": 0.93,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 2855,
+   "CLS": 0,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
   }
  }
 }

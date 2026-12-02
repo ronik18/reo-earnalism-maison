@@ -20,7 +20,7 @@ const srv = http.createServer((q, r) => { const f = path.join(root, decodeURICom
     const topY0 = await p.evaluate(() => document.querySelector('.page h1').getBoundingClientRect().top + scrollY);
     const op = () => p.evaluate(() => +getComputedStyle(document.getElementById('r-top')).opacity);
     const r = { startOpacity: await op() };
-    for (let i = 0; i < 8; i++) { await p.mouse.wheel(0, 220); await p.waitForTimeout(60) }
+    for (let i = 0; i < 4; i++) { await p.mouse.wheel(0, 120); await p.waitForTimeout(60) }
     await p.waitForTimeout(700); r.afterScrollDownOpacity = await op();
     r.contentOffsetUnchanged = (await p.evaluate(() => document.querySelector('.page h1').getBoundingClientRect().top + scrollY)) === topY0;
     // keyboard: Tab must reveal controls and land on a control inside the hidden bar

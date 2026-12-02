@@ -32,7 +32,7 @@
       [['bn','Bengali'],['en','English']].forEach(function(g){
         var list=m.filter(function(b){return b.lang===g[0]}); if(!list.length)return;
         out+='<section aria-labelledby="sh-'+g[0]+'"><div class="shelf-h"><h2 id="sh-'+g[0]+'">'+g[1]+'</h2><span>'+list.length+(list.length===1?' edition':' editions')+'</span></div><ul class="books">'+
-          list.map(function(b,n){return '<li><a href="book.html?id='+b.id+'"><img src="../shared/'+b.cover+'" alt="" width="320" height="480"'+(n<6?'':' loading="lazy"')+'><span class="pl" aria-hidden="true"></span><span class="t" lang="'+b.lang+'">'+esc(b.title)+'</span><span class="a" lang="'+b.lang+'">'+esc(b.author)+'</span>'+(b.format.indexOf('Listen')>-1?'<span class="f">Read and listen</span>':'')+'</a></li>'}).join('')+'</ul></section>'});
+          list.map(function(b,n){return '<li><a href="book.html?id='+b.id+'"><img src="../shared/'+b.cover+'" srcset="covers160/c'+('0'+b.id).slice(-2)+'.jpg 160w, ../shared/'+b.cover+' 320w" sizes="(max-width:560px) 45vw, 224px" alt="" width="320" height="480"'+(n<4?'':' loading="lazy"')+'><span class="pl" aria-hidden="true"></span><span class="t" lang="'+b.lang+'">'+esc(b.title)+'</span><span class="a" lang="'+b.lang+'">'+esc(b.author)+'</span>'+(b.format.indexOf('Listen')>-1?'<span class="f">Read and listen</span>':'')+'</a></li>'}).join('')+'</ul></section>'});
       shelves.innerHTML=out; $('#empty').hidden=m.length>0;
       $('#count').textContent=m.length+(m.length===1?' edition':' editions');
     };

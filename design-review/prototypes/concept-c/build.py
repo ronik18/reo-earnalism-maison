@@ -17,7 +17,7 @@ def head(active, title):
     nav = [('index.html', 'home', 'Home'), ('library.html', 'library', 'Library'), ('pass.html', 'pass', 'Pass')]
     links = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{i(k, t)}</a>' for h, k, t in nav)
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(title)}</title><link rel="stylesheet" href="style.css"></head><body>
+<title>{E(title)}</title><link rel="stylesheet" href="../shared/fonts/typography.css"><link rel="preload" as="font" type="font/woff2" crossorigin href="../shared/fonts/dm-sans-latin-standard-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="../shared/fonts/cormorant-garamond-latin-wght-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="../shared/fonts/noto-serif-bengali-bengali-400-normal.woff2"><link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="head"><a class="logo" href="index.html" aria-label="Earnalism, home"><img src="../shared/logo.png" alt="Earnalism" width="145" height="52"></a>
 <nav class="nav" aria-label="Primary">{links}</nav>
@@ -56,7 +56,7 @@ def home():
  <div class="acts"><a class="btn" href="#" data-signin>{i('start', 'Start reading free')}</a><a class="btn ghost" href="library.html">Explore the library</a></div>
  <nav class="strip" aria-label="Bengali editions">{''.join(f'<a lang="bn" href="{"book.html" if b["id"]==APAD else "book.html?id="+str(b["id"])}">{E(b["title"])}</a>' for b in [books[2],books[1],books[3],books[11],books[7]])}</nav>
  <p class="where proto">Open in India, the United States, the United Kingdom, Singapore, the Philippines and Thailand.</p></div>
- <figure><a href="book.html"><img src="../shared/{apad['cover']}" alt="Cover of আপদ by রবীন্দ্রনাথ ঠাকুর" width="320" height="480"></a>
+ <figure><a href="book.html"><img src="../shared/{apad['cover']}" alt="Cover of আপদ by রবীন্দ্রনাথ ঠাকুর" width="320" height="480" fetchpriority="high"></a>
  <figcaption><span class="eyebrow">{i('today', 'Today’s reading')}</span><b lang="bn">আপদ</b></figcaption></figure>
 </section>
 
@@ -115,11 +115,11 @@ def book(b, is_bn):
     lang = b['lang']
     if is_bn:
         blurb = 'ঝড়ের রাতে নদী থেকে তুলে আনা এক অনাথ কিশোর কীভাবে এক নিঃসন্তান সংসারে আপদ থেকে আপন হয়ে ওঠে।'
-        dur, rd, other = '23 min · 1 part', 'reader.html', '<a class="link" style="padding:0" href="book-en.html">Also on the shelf: <span lang="en">The Selfish Giant</span> (English)</a>'
+        dur, rd, other = '23 min · 1 part', 'reader.html', '<a class="link" style="display:block;padding:10px 0" href="book-en.html">Also on the shelf: <span lang="en">The Selfish Giant</span> (English)</a>'
         lng = '<span lang="bn">বাংলা</span>'
     else:
         blurb = 'A giant discovers how kindness brings spring back to his garden.'
-        dur, rd, other = '10 min · 1 part', 'reader-en.html', '<a class="link" style="padding:0" href="book.html">Also on the shelf: <span lang="bn">আপদ</span> (বাংলা)</a>'
+        dur, rd, other = '10 min · 1 part', 'reader-en.html', '<a class="link" style="display:block;padding:10px 0" href="book.html">Also on the shelf: <span lang="bn">আপদ</span> (বাংলা)</a>'
         lng = 'English'
     return head('library.html', f'{b["title"]} · Concept C') + f'''
 <main id="main"><p class="wrap" style="margin:16px auto 0"><a class="link" style="padding-left:0" href="library.html">← {i('library', 'Library')}</a></p>
@@ -148,7 +148,7 @@ def reader(is_bn):
     lead0 = leads[1][0]
     left = '16 minutes left to read' if is_bn else '7 minutes left to read'
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(title)} · Reader · Concept C</title><link rel="stylesheet" href="style.css"></head><body>
+<title>{E(title)} · Reader · Concept C</title><link rel="stylesheet" href="../shared/fonts/typography.css"><link rel="preload" as="font" type="font/woff2" crossorigin href="../shared/fonts/dm-sans-latin-standard-normal.woff2">{'<link rel="preload" as="font" type="font/woff2" crossorigin href="../shared/fonts/noto-serif-bengali-bengali-400-normal.woff2">' if is_bn else '<link rel="preload" as="font" type="font/woff2" crossorigin href="../shared/fonts/source-serif-4-latin-standard-normal.woff2">'}<link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="rbar"><a class="back" href="{'book.html' if is_bn else 'book-en.html'}">← {i('back', 'Back')}</a><h1 class="ttl" lang="{lang}">{E(title)}</h1>
 <details class="comfort"><summary>Reading comfort</summary><div class="cpanel ctl" role="group" aria-label="Reading comfort"><div class="row"><span class="lbl">Text size</span><div class="grp"><button type="button" id="minus" aria-label="Smaller text">A−</button><button type="button" id="plus" aria-label="Larger text">A+</button></div><span id="sz" class="proto" style="min-width:48px" aria-live="polite">22 px</span></div>

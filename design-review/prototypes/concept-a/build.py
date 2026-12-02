@@ -25,9 +25,11 @@ def contrast(a, b):
 IVORY = (0xF6, 0xF0, 0xE2)
 
 os.makedirs(os.path.join(HERE, 'thumbs'), exist_ok=True)
+os.makedirs(os.path.join(HERE, 'covers160'), exist_ok=True)
 for b in books:
     full = Image.open(os.path.join(SHARED, b['cover'])).convert('RGB')
     full.crop((40, 60, 280, 300)).resize((72, 72), Image.LANCZOS).save(os.path.join(HERE, 'thumbs', 'c%02d.jpg' % b['id']), quality=82)
+    full.resize((160, 240), Image.LANCZOS).save(os.path.join(HERE, 'covers160', 'c%02d.jpg' % b['id']), quality=80)
     im = full.resize((32, 48))
     px = list(im.getdata())
     px.sort(key=lambda p: -(colorsys.rgb_to_hsv(*[v / 255 for v in p])[1] * colorsys.rgb_to_hsv(*[v / 255 for v in p])[2]))
@@ -135,6 +137,16 @@ def page_index():
 ''' + footer() + '</body></html>'
 
 # ---------------------------------------------------------------- library
+def shelves_html():
+    out = ''
+    for code, name in (('bn', 'Bengali'), ('en', 'English')):
+        lst = [b for b in books if b['lang'] == code]
+        items = ''.join(
+            f'<li><a href="book.html?id={b["id"]}"><img src="../shared/{b["cover"]}" srcset="covers160/c{b["id"]:02d}.jpg 160w, ../shared/{b["cover"]} 320w" sizes="(max-width:560px) 45vw, 224px" alt="" width="320" height="480"{"" if n < 4 else " loading=lazy"}><span class="pl" aria-hidden="true"></span><span class="t" lang="{code}">{esc(b["title"])}</span><span class="a" lang="{code}">{esc(b["author"])}</span>{"<span class=f>Read and listen</span>" if b["listen"] else ""}</a></li>'
+            for n, b in enumerate(lst))
+        out += f'<section aria-labelledby="sh-{code}"><div class="shelf-h"><h2 id="sh-{code}">{name}</h2><span>{len(lst)} editions</span></div><ul class="books">{items}</ul></section>'
+    return out
+
 def page_library():
     return head('Library · Earnalism (Concept A)') + header('library.html') + '''<main id="main">
 <section class="lib-head"><div class="wrap"><p class="eyebrow">The catalogue</p><h1>Find a familiar voice.</h1></div></section>
@@ -158,7 +170,7 @@ def page_library():
 </div></details>
 <div class="card-foot"><button class="btn btn-ghost" type="button" id="clear">Clear filters</button><p id="count" role="status" aria-live="polite">16 editions</p><span class="hole" aria-hidden="true"></span></div>
 </form>
-<div id="shelves"></div>
+<div id="shelves">@@SHELVES@@</div>
 <p id="empty" class="empty" hidden>No editions match these filters. <button class="link btnlink" type="button" id="clear2">Clear filters</button></p>
 </div></section></main>
 ''' + footer() + '</body></html>'
@@ -249,6 +261,7 @@ pages = {'index.html': page_index(), 'library.html': page_library(), 'book.html'
          'reader.html': page_reader('en'), 'reader-bn.html': page_reader('bn'), 'pass.html': page_pass()}
 import re
 for name, src in pages.items():
+    src = src.replace('@@SHELVES@@', shelves_html())
     src = re.sub(r'(<input type="radio"[^>]*>)(<label[^>]*>.*?</label>)', r'<span class="opt">\1\2</span>', src)
     open(os.path.join(HERE, name), 'w').write(src)
 print('built', ', '.join(pages))

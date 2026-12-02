@@ -1,0 +1,92 @@
+{
+ "date": "2026-12-02T20:19:17.859Z",
+ "reader": {
+  "reader.html@1440": {
+   "startOpacity": 1,
+   "afterScrollDownOpacity": 0,
+   "contentOffsetUnchanged": true,
+   "focusAfterTab": "back",
+   "opacityWhileFocused": 1,
+   "focusedControlInViewport": true,
+   "panelOpensByKeyboard": true,
+   "escClosesPanelAndReturnsFocus": true,
+   "scrollUpReveals": true,
+   "layoutShiftScore": 0.0105,
+   "body": {
+    "fontSizePx": 20,
+    "lineHeightPx": 34,
+    "measurePx": 717,
+    "family": "\"Source Serif 4\""
+   }
+  },
+  "reader.html@390": {
+   "startOpacity": 1,
+   "afterScrollDownOpacity": 0,
+   "contentOffsetUnchanged": true,
+   "focusAfterTab": "back",
+   "opacityWhileFocused": 1,
+   "focusedControlInViewport": true,
+   "panelOpensByKeyboard": true,
+   "escClosesPanelAndReturnsFocus": true,
+   "scrollUpReveals": true,
+   "layoutShiftScore": 0.0117,
+   "body": {
+    "fontSizePx": 19,
+    "lineHeightPx": 32,
+    "measurePx": 358,
+    "family": "\"Source Serif 4\""
+   }
+  },
+  "reader-bn.html@1440": {
+   "startOpacity": 1,
+   "afterScrollDownOpacity": 0,
+   "contentOffsetUnchanged": true,
+   "focusAfterTab": "back",
+   "opacityWhileFocused": 1,
+   "focusedControlInViewport": true,
+   "panelOpensByKeyboard": true,
+   "escClosesPanelAndReturnsFocus": true,
+   "scrollUpReveals": true,
+   "layoutShiftScore": 0.0068,
+   "body": {
+    "fontSizePx": 22,
+    "lineHeightPx": 43,
+    "measurePx": 576,
+    "family": "\"Noto Serif Bengali\""
+   }
+  },
+  "reader-bn.html@390": {
+   "startOpacity": 1,
+   "afterScrollDownOpacity": 0,
+   "contentOffsetUnchanged": true,
+   "focusAfterTab": "back",
+   "opacityWhileFocused": 1,
+   "focusedControlInViewport": true,
+   "panelOpensByKeyboard": true,
+   "escClosesPanelAndReturnsFocus": true,
+   "scrollUpReveals": true,
+   "layoutShiftScore": 0.0341,
+   "body": {
+    "fontSizePx": 21,
+    "lineHeightPx": 41,
+    "measurePx": 358,
+    "family": "\"Noto Serif Bengali\""
+   }
+  },
+  "reducedMotionTransitionOnChrome": "0s",
+  "reducedMotionBodyTransition": "0s"
+ },
+ "rooms": {
+  "morning": "no axe violations on any page at 1440 and 390",
+  "evening": "no axe violations on any page at 1440 and 390",
+  "night": "no axe violations on any page at 1440 and 390"
+ },
+ "resume": {
+  "eyebrow": "Where you left off",
+  "title": "অতিথি",
+  "button": "Continue reading",
+  "href": "reader-bn.html",
+  "resumeVisible": true,
+  "text": "57% of the free preview. Prototype: this place is kept on this device only."
+ }
+}
