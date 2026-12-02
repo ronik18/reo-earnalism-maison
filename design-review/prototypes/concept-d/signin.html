@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Earnalism · Concept D</title>
+<script>try{var r=localStorage.getItem('cd-room');if(r==='evening'||r==='night')document.documentElement.setAttribute('data-room',r)}catch(e){}</script>
+<link rel="stylesheet" href="../shared/fonts/typography.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="rail"><div class="rail-in">
+    <div class="mast"><a href="index.html" aria-label="Earnalism home"><img src="../shared/logo.png" alt="Earnalism — Where Learning Becomes Earning" width="1400" height="500"></a></div>
+    <nav aria-label="Primary"><ul class="nav">
+      <li><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c3-1 5.5-.6 8 1 2.5-1.6 5-2 8-1V18c-3-.9-5.5-.5-8 1-2.5-1.5-5-1.9-8-1z"/><path d="M12 6.5V19"/></svg><span>Today</span></a></li>
+      <li><a href="library.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M10 6v14M15 4v16M20 8l-2 12"/></svg><span>Library</span></a></li>
+      <li><a href="learn.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 4.5-9 4.5-9-4.5z"/><path d="M7 11.5V16c0 1.4 2.2 2.8 5 2.8s5-1.4 5-2.8v-4.5"/></svg><span>Learn</span></a></li>
+      <li><a href="series.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span>Series</span></a></li>
+      <li><a href="pass.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="10" rx="1.5"/><path d="M9 7v10" stroke-dasharray="2 2"/></svg><span>Pass</span></a></li>
+      <li><a href="signin.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.8 3.5-5.5 7-5.5s6.2 1.7 7 5.5"/></svg><span>Sign in</span></a></li>
+    </ul></nav>
+    <div class="rail-foot"><p>Reading stays free.</p><a class="link" href="library.html#q">Search the library</a></div>
+  </div></aside>
+  <div class="topbar mast"><a href="index.html" aria-label="Earnalism home"><img src="../shared/logo.png" alt="Earnalism — Where Learning Becomes Earning" width="1400" height="500"></a><a class="link" href="signin.html">Sign in</a></div>
+  <main id="main"><div class="wrap">
+    <section class="page-head">
+      <p class="eyebrow">Sign in</p>
+      <h1 style="margin-top:12px;max-width:14ch">Your place is waiting.</h1>
+    </section>
+    <form class="auth" id="auth" novalidate>
+      <div class="field"><label for="auth-email">Email address</label><input id="auth-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+      <div class="field"><label for="auth-password">Password</label><input id="auth-password" name="password" type="password" required autocomplete="current-password"></div>
+      <div class="auth-row"><button type="button" class="linkbtn" id="pw-toggle" aria-controls="auth-password" aria-pressed="false">Show password</button><a class="link" href="#forgot">Forgot your password?</a></div>
+      <fieldset class="consent"><legend>Privacy</legend>
+        <p>Reo Enterprise uses your password to verify your identity and secure your Earnalism account. Passwords are stored as protected hashes.</p>
+        <label class="check"><input type="checkbox" name="password_purpose_consent" required><span>I consent to this use of my password for account access and security.</span></label>
+        <p class="proto">You may decline or withdraw by contacting us, or request account deletion in Settings. Without this processing, password access cannot be provided. (The contact address shown on the live page is omitted in this prototype.)</p>
+      </fieldset>
+      <div class="row-actions"><button class="btn" type="submit">Sign in</button></div>
+      <p class="proto" id="auth-status" role="status" aria-live="polite">Prototype: nothing is sent.</p>
+    </form>
+    <section class="others" aria-labelledby="oth-h">
+      <h2 id="oth-h">Other ways to sign in</h2>
+      <div class="row-actions"><button type="button" class="btn alt">Continue with Google</button><button type="button" class="btn alt">Email me a sign-in link</button></div>
+      <p class="proto">Works after you connect Google in Settings.</p>
+      <p style="margin-top:var(--s6)">New to Earnalism? <a class="link" href="#create">Create an account</a></p>
+    </section>
+<footer class="foot">
+  <a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a>
+  <span style="margin-left:auto">Earnalism · Free access in India · A Reo Enterprise Venture</span>
+  <span class="proto" style="flex-basis:100%">Concept D is a design prototype. Buttons that would sign in or buy are not connected to any Earnalism service.</span>
+</footer>
+  </div></main>
+</div>
+<nav class="tabs" aria-label="Primary">
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c3-1 5.5-.6 8 1 2.5-1.6 5-2 8-1V18c-3-.9-5.5-.5-8 1-2.5-1.5-5-1.9-8-1z"/><path d="M12 6.5V19"/></svg><span>Today</span></a>
+    <a href="library.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M10 6v14M15 4v16M20 8l-2 12"/></svg><span>Library</span></a>
+    <a href="learn.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 4.5-9 4.5-9-4.5z"/><path d="M7 11.5V16c0 1.4 2.2 2.8 5 2.8s5-1.4 5-2.8v-4.5"/></svg><span>Learn</span></a>
+    <a href="series.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span>Series</span></a>
+    <a href="pass.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="10" rx="1.5"/><path d="M9 7v10" stroke-dasharray="2 2"/></svg><span>Pass</span></a>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>

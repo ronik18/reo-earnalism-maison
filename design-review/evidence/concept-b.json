@@ -1,6 +1,6 @@
 {
  "concept": "concept-b",
- "date": "2026-12-02T20:07:41.257Z",
+ "date": "2026-12-02T20:17:01.585Z",
  "pages": {
   "book.html": {
    "320": {
@@ -9,13 +9,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 18,
+    "targets": 17,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "The Selfish Giant · Earnalism (Concept B)",
     "landmarks": "main,nav,header,footer",
-    "tabStops": 18,
+    "tabStops": 17,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -26,13 +26,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 18,
+    "targets": 17,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "The Selfish Giant · Earnalism (Concept B)",
     "landmarks": "main,nav,header,footer",
-    "tabStops": 18,
+    "tabStops": 17,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -100,7 +100,7 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 44,
+    "targets": 42,
     "under24": [],
     "under44": 0,
     "lang": "en",
@@ -157,7 +157,7 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 47,
+    "targets": 48,
     "under24": [],
     "under44": 0,
     "lang": "en",
@@ -180,13 +180,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 14,
+    "targets": 13,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "Earnalism Pass (Concept B)",
     "landmarks": "main,nav,header,footer",
-    "tabStops": 14,
+    "tabStops": 13,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -197,13 +197,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 14,
+    "targets": 13,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "Earnalism Pass (Concept B)",
     "landmarks": "main,nav,header,footer",
-    "tabStops": 14,
+    "tabStops": 13,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -221,6 +221,63 @@
     "title": "Earnalism Pass (Concept B)",
     "landmarks": "main,nav,header,footer",
     "tabStops": 20,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "reducedMotionRunningAnimations": 0,
+   "textZoom200": {
+    "overflow": false
+   }
+  },
+  "reader-bn.html": {
+   "320": {
+    "axe": [],
+    "overflow": false,
+    "h1": 1,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 4,
+    "under24": [],
+    "under44": 0,
+    "lang": "en",
+    "title": "অতিথি · Earnalism (Concept B, Bengali reader)",
+    "landmarks": "main,header",
+    "tabStops": 4,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "390": {
+    "axe": [],
+    "overflow": false,
+    "h1": 1,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 4,
+    "under24": [],
+    "under44": 0,
+    "lang": "en",
+    "title": "অতিথি · Earnalism (Concept B, Bengali reader)",
+    "landmarks": "main,header",
+    "tabStops": 4,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "1440": {
+    "axe": [],
+    "overflow": false,
+    "h1": 1,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 4,
+    "under24": [],
+    "under44": 0,
+    "lang": "en",
+    "title": "অতিথি · Earnalism (Concept B, Bengali reader)",
+    "landmarks": "main,header",
+    "tabStops": 4,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -286,6 +343,62 @@
    "textZoom200": {
     "overflow": false
    }
+  }
+ },
+ "lighthouse": {
+  "book.html": {
+   "mobile_perf": 0.84,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 4279,
+   "CLS": 0,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "index.html": {
+   "mobile_perf": 0.82,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 4729,
+   "CLS": 0,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "library.html": {
+   "mobile_perf": 0.85,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 4131,
+   "CLS": 0,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "pass.html": {
+   "mobile_perf": 0.99,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 1951,
+   "CLS": 0,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "reader-bn.html": {
+   "mobile_perf": 0.85,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 3904,
+   "CLS": 0.063,
+   "TBTms": 12,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "reader.html": {
+   "mobile_perf": 0.97,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 2553,
+   "CLS": 0,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
   }
  }
 }

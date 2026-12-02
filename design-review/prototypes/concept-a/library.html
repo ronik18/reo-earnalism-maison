@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Library · Earnalism (Concept A)</title>
+<meta name="description" content="Concept A design prototype for Earnalism. Not connected to any Earnalism service.">
+<link rel="icon" href="data:,"><script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="../shared/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../shared/fonts/dm-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/fonts/typography.css"><link rel="stylesheet" href="style.css">
+</head><body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="top dark"><div class="wrap bar">
+<a class="plate" href="index.html" aria-label="Earnalism, home"><img src="../shared/logo.png" alt="Earnalism" width="132" height="47"></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Primary"><ul><li><a href="index.html">Home</a></li><li><a href="library.html" aria-current="page">Library</a></li><li><a href="pass.html">Pass</a></li><li><a href="#" data-proto>Sign in</a></li></ul></nav></div></header>
+<main id="main">
+<section class="lib-head"><div class="wrap"><p class="eyebrow">The catalogue</p><h1>Find a familiar voice.</h1></div></section>
+<section class="lib-desk"><div class="wrap">
+<form class="card" id="finder" role="search" aria-label="Search the library" onsubmit="return false">
+<div class="card-top"><label for="q">Title, creator or topic</label><input id="q" name="q" type="search" autocomplete="off"></div>
+<div class="facets">
+<fieldset><legend>Content language</legend><div class="seg"><span class="opt"><input type="radio" name="lang" id="l-all" value="" checked><label for="l-all">All</label></span><span class="opt"><input type="radio" name="lang" id="l-bn" value="bn"><label for="l-bn">Bengali</label></span><span class="opt"><input type="radio" name="lang" id="l-en" value="en"><label for="l-en">English</label></span></div></fieldset>
+<fieldset><legend>Format</legend><div class="seg"><span class="opt"><input type="radio" name="fmt" id="f-all" value="" checked><label for="f-all">All</label></span><span class="opt"><input type="radio" name="fmt" id="f-read" value="Read"><label for="f-read">Read</label></span><span class="opt"><input type="radio" name="fmt" id="f-listen" value="Listen"><label for="f-listen">Read and listen</label></span></div></fieldset>
+<fieldset><legend>Author</legend><div class="seg"><span class="opt"><input type="radio" name="auth" id="a-all" value="" checked><label for="a-all">All</label></span><span class="opt"><input type="radio" name="auth" id="a-rt" value="রবীন্দ্রনাথ ঠাকুর|Rabindranath Tagore"><label for="a-rt">Tagore</label></span><span class="opt"><input type="radio" name="auth" id="a-ow" value="Oscar Wilde"><label for="a-ow">Wilde</label></span></div></fieldset>
+</div>
+<details class="more"><summary>More filters</summary>
+<p class="fine">Layout only in this prototype: these do not filter the shelf.</p>
+<div class="more-grid">
+<div><label for="m-house">House</label><select id="m-house"><option>All</option><option>Classics</option><option>Golpo Stories</option><option>Learn</option><option>Interview preparation</option><option>Series</option><option>Collections</option></select></div>
+<div><label for="m-level">Level</label><select id="m-level"><option>All</option></select></div>
+<div><label for="m-min">Minimum duration (minutes)</label><input id="m-min" type="number" inputmode="numeric" min="0"></div>
+<div><label for="m-max">Maximum duration (minutes)</label><input id="m-max" type="number" inputmode="numeric" min="0"></div>
+<div><label for="m-topic">Topic</label><input id="m-topic" type="text"></div>
+<div><label for="m-pub">Published within (days)</label><input id="m-pub" type="number" inputmode="numeric" min="0"></div>
+</div></details>
+<div class="card-foot"><button class="btn btn-ghost" type="button" id="clear">Clear filters</button><p id="count" role="status" aria-live="polite">16 editions</p><span class="hole" aria-hidden="true"></span></div>
+</form>
+<div id="shelves"></div>
+<p id="empty" class="empty" hidden>No editions match these filters. <button class="link btnlink" type="button" id="clear2">Clear filters</button></p>
+</div></section></main>
+<footer class="foot dark"><div class="wrap">
+<div class="foot-grid"><div><p class="foot-mark">Earnalism</p><p class="foot-line">Good books. Wider horizons. A Reo Enterprise venture.</p></div>
+<ul class="foot-links"><li><a href="library.html">Library</a></li><li><a href="pass.html">Earnalism Pass</a></li><li><a href="#" data-proto>Contact</a></li><li><a href="#" data-proto>Privacy</a></li><li><a href="#" data-proto>Terms</a></li></ul></div>
+<p class="foot-small">Earnalism · Free access in India · A Reo Enterprise Venture</p>
+<p class="foot-small proto-note">Concept A is a design prototype. Buttons that would sign in, subscribe or open other services are not connected to any Earnalism service.</p>
+</div></footer>
+<dialog id="proto" aria-labelledby="proto-h"><h2 id="proto-h">Prototype</h2><p>This link is not part of the Concept A prototype. Nothing is sent anywhere and no account is created.</p><button class="btn btn-primary" type="button" id="protoClose">Close</button></dialog>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>

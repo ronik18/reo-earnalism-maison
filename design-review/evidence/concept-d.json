@@ -1,6 +1,6 @@
 {
  "concept": "concept-d",
- "date": "2026-12-02T20:08:02.122Z",
+ "date": "2026-12-02T20:15:43.275Z",
  "pages": {
   "book.html": {
    "320": {
@@ -9,13 +9,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 12,
+    "targets": 14,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "The Selfish Giant · Earnalism · Concept D",
     "landmarks": "main,nav,footer",
-    "tabStops": 12,
+    "tabStops": 14,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -26,13 +26,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 12,
+    "targets": 14,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "The Selfish Giant · Earnalism · Concept D",
     "landmarks": "main,nav,footer",
-    "tabStops": 12,
+    "tabStops": 14,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -43,13 +43,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 13,
+    "targets": 15,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "The Selfish Giant · Earnalism · Concept D",
     "landmarks": "main,nav,footer",
-    "tabStops": 13,
+    "tabStops": 15,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -61,70 +61,109 @@
   },
   "index.html": {
    "320": {
-    "axe": [
-     {
-      "id": "listitem",
-      "impact": "serious",
-      "n": 16
-     }
-    ],
+    "axe": [],
     "overflow": false,
     "h1": 1,
     "noAlt": 0,
-    "broken": 6,
-    "targets": 33,
+    "broken": 0,
+    "targets": 39,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "Today · Earnalism · Concept D",
     "landmarks": "main,nav,footer",
-    "tabStops": 32,
+    "tabStops": 38,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
    },
    "390": {
-    "axe": [
-     {
-      "id": "listitem",
-      "impact": "serious",
-      "n": 16
-     }
-    ],
+    "axe": [],
     "overflow": false,
     "h1": 1,
     "noAlt": 0,
-    "broken": 5,
-    "targets": 33,
+    "broken": 0,
+    "targets": 39,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "Today · Earnalism · Concept D",
     "landmarks": "main,nav,footer",
-    "tabStops": 32,
+    "tabStops": 38,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
    },
    "1440": {
-    "axe": [
-     {
-      "id": "listitem",
-      "impact": "serious",
-      "n": 16
-     }
-    ],
+    "axe": [],
     "overflow": false,
     "h1": 1,
     "noAlt": 0,
-    "broken": 4,
-    "targets": 36,
+    "broken": 0,
+    "targets": 42,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "Today · Earnalism · Concept D",
     "landmarks": "main,nav,footer",
-    "tabStops": 35,
+    "tabStops": 40,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "reducedMotionRunningAnimations": 0,
+   "textZoom200": {
+    "overflow": false
+   }
+  },
+  "learn.html": {
+   "320": {
+    "axe": [],
+    "overflow": false,
+    "h1": 1,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 14,
+    "under24": [],
+    "under44": 0,
+    "lang": "en",
+    "title": "Learn · Earnalism · Concept D",
+    "landmarks": "main,nav,footer",
+    "tabStops": 14,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "390": {
+    "axe": [],
+    "overflow": false,
+    "h1": 1,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 14,
+    "under24": [],
+    "under44": 0,
+    "lang": "en",
+    "title": "Learn · Earnalism · Concept D",
+    "landmarks": "main,nav,footer",
+    "tabStops": 14,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "1440": {
+    "axe": [],
+    "overflow": false,
+    "h1": 1,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 15,
+    "under24": [],
+    "under44": 0,
+    "lang": "en",
+    "title": "Learn · Earnalism · Concept D",
+    "landmarks": "main,nav,footer",
+    "tabStops": 15,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -136,70 +175,52 @@
   },
   "library.html": {
    "320": {
-    "axe": [
-     {
-      "id": "listitem",
-      "impact": "serious",
-      "n": 2
-     }
-    ],
+    "axe": [],
     "overflow": false,
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 39,
+    "targets": 41,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "Library · Earnalism · Concept D",
     "landmarks": "main,nav,footer",
-    "tabStops": 32,
+    "tabStops": 34,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
    },
    "390": {
-    "axe": [
-     {
-      "id": "listitem",
-      "impact": "serious",
-      "n": 2
-     }
-    ],
+    "axe": [],
     "overflow": false,
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 39,
+    "targets": 41,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "Library · Earnalism · Concept D",
     "landmarks": "main,nav,footer",
-    "tabStops": 32,
+    "tabStops": 34,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
    },
    "1440": {
-    "axe": [
-     {
-      "id": "listitem",
-      "impact": "serious",
-      "n": 2
-     }
-    ],
+    "axe": [],
     "overflow": false,
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 40,
+    "targets": 42,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "Library · Earnalism · Concept D",
     "landmarks": "main,nav,footer",
-    "tabStops": 33,
+    "tabStops": 35,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -216,13 +237,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 10,
+    "targets": 12,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "Pass · Earnalism · Concept D",
     "landmarks": "main,nav,footer",
-    "tabStops": 10,
+    "tabStops": 12,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -233,13 +254,13 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 10,
+    "targets": 12,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "Pass · Earnalism · Concept D",
     "landmarks": "main,nav,footer",
-    "tabStops": 10,
+    "tabStops": 12,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -250,13 +271,70 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 11,
+    "targets": 13,
     "under24": [],
     "under44": 0,
     "lang": "en",
     "title": "Pass · Earnalism · Concept D",
     "landmarks": "main,nav,footer",
-    "tabStops": 11,
+    "tabStops": 13,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "reducedMotionRunningAnimations": 0,
+   "textZoom200": {
+    "overflow": false
+   }
+  },
+  "reader-bn.html": {
+   "320": {
+    "axe": [],
+    "overflow": false,
+    "h1": 1,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 4,
+    "under24": [],
+    "under44": 0,
+    "lang": "en",
+    "title": "অতিথি · Earnalism · Concept D",
+    "landmarks": "main,header,footer",
+    "tabStops": 4,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "390": {
+    "axe": [],
+    "overflow": false,
+    "h1": 1,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 4,
+    "under24": [],
+    "under44": 0,
+    "lang": "en",
+    "title": "অতিথি · Earnalism · Concept D",
+    "landmarks": "main,header,footer",
+    "tabStops": 4,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "1440": {
+    "axe": [],
+    "overflow": false,
+    "h1": 1,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 4,
+    "under24": [],
+    "under44": 0,
+    "lang": "en",
+    "title": "অতিথি · Earnalism · Concept D",
+    "landmarks": "main,header,footer",
+    "tabStops": 4,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -273,7 +351,7 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 3,
+    "targets": 4,
     "under24": [],
     "under44": 0,
     "lang": "en",
@@ -290,7 +368,7 @@
     "h1": 1,
     "noAlt": 0,
     "broken": 0,
-    "targets": 3,
+    "targets": 4,
     "under24": [],
     "under44": 0,
     "lang": "en",
@@ -322,51 +400,201 @@
    "textZoom200": {
     "overflow": false
    }
+  },
+  "series.html": {
+   "320": {
+    "axe": [],
+    "overflow": false,
+    "h1": 1,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 12,
+    "under24": [],
+    "under44": 0,
+    "lang": "en",
+    "title": "Series · Earnalism · Concept D",
+    "landmarks": "main,nav,footer",
+    "tabStops": 12,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "390": {
+    "axe": [],
+    "overflow": false,
+    "h1": 1,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 12,
+    "under24": [],
+    "under44": 0,
+    "lang": "en",
+    "title": "Series · Earnalism · Concept D",
+    "landmarks": "main,nav,footer",
+    "tabStops": 12,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "1440": {
+    "axe": [],
+    "overflow": false,
+    "h1": 1,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 13,
+    "under24": [],
+    "under44": 0,
+    "lang": "en",
+    "title": "Series · Earnalism · Concept D",
+    "landmarks": "main,nav,footer",
+    "tabStops": 13,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "reducedMotionRunningAnimations": 0,
+   "textZoom200": {
+    "overflow": false
+   }
+  },
+  "signin.html": {
+   "320": {
+    "axe": [],
+    "overflow": false,
+    "h1": 1,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 20,
+    "under24": [],
+    "under44": 1,
+    "lang": "en",
+    "title": "Sign in · Earnalism · Concept D",
+    "landmarks": "main,nav,footer",
+    "tabStops": 20,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "390": {
+    "axe": [],
+    "overflow": false,
+    "h1": 1,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 20,
+    "under24": [],
+    "under44": 1,
+    "lang": "en",
+    "title": "Sign in · Earnalism · Concept D",
+    "landmarks": "main,nav,footer",
+    "tabStops": 20,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "1440": {
+    "axe": [],
+    "overflow": false,
+    "h1": 1,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 21,
+    "under24": [],
+    "under44": 1,
+    "lang": "en",
+    "title": "Sign in · Earnalism · Concept D",
+    "landmarks": "main,nav,footer",
+    "tabStops": 21,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "reducedMotionRunningAnimations": 0,
+   "textZoom200": {
+    "overflow": false
+   }
   }
  },
  "lighthouse": {
   "book.html": {
-   "mobile_perf": 0.87,
+   "mobile_perf": 0.89,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 3752,
+   "LCPms": 3753,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
   "index.html": {
-   "mobile_perf": 0.78,
-   "a11y": 0.95,
+   "mobile_perf": 0.74,
+   "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 5403,
-   "CLS": 0.016,
+   "LCPms": 6078,
+   "CLS": 0,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "learn.html": {
+   "mobile_perf": 0.74,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 5253,
+   "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
   "library.html": {
-   "mobile_perf": 0.78,
-   "a11y": 0.96,
+   "mobile_perf": 0.92,
+   "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 4878,
+   "LCPms": 3305,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
   "pass.html": {
-   "mobile_perf": 0.95,
+   "mobile_perf": 0.94,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 2853,
+   "LCPms": 3002,
    "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   },
+  "reader-bn.html": {
+   "mobile_perf": 0.84,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 3312,
+   "CLS": 0.07,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
   "reader.html": {
+   "mobile_perf": 1,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 1110,
+   "CLS": 0.022,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "series.html": {
    "mobile_perf": 0.95,
    "a11y": 1,
    "bestPractices": 0.96,
-   "LCPms": 2403,
-   "CLS": 0.022,
+   "LCPms": 2851,
+   "CLS": 0,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "signin.html": {
+   "mobile_perf": 0.95,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 2851,
+   "CLS": 0,
    "TBTms": 0,
    "note": "lab, local server, simulated mobile throttling"
   }
