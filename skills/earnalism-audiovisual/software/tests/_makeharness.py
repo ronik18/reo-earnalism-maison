@@ -816,6 +816,42 @@ class Harness:
         return {"run": self.runs, "stage": st["stage"], "gate": w.get("gate"), "waiting_on": w["on"],
                 "next": make.next_text(st)}
 
+    def start_before_p3(self) -> list:
+        """A title as it stood before P3: the quote decided by the scripted owner while no proposal file and no input
+        confirmation exists (make/inputs is cleared in this tmp root only), so its waits are as P2 froze them and no score
+        arc is confirmed. Returns the rows walked on the way (G1 for an adapter source, then the first input wait).
+        The owner's act is the same `make-quote --record` the real owner runs, on the sha the read-out prints."""
+        rows = []
+        for _ in range(6):
+            row = self.step()
+            rows.append(row)
+            if row["gate"] == "G1" and row["waiting_on"] == "owner":
+                self.actors.owner("G1")
+            elif row["gate"] == "G1" and row["waiting_on"] == "reviewer":
+                self.actors.reviewer.write_factcheck()
+            else:
+                break
+        shutil.rmtree(self.root / "make" / "inputs")   # nothing proposed, nothing confirmed: a title from before P3
+        self.actors._note("owner", "G2")
+        read = self.actors._cli("make-quote", "--root", self.root, "--rates", self.rates, "--langs", ",".join(self.langs))
+        sha = re.search(r"Quote sha256 ([0-9a-f]{64})", read).group(1)
+        self.actors._cli("make-quote", "--root", self.root, "--rates", self.rates, "--langs", ",".join(self.langs),
+                         "--record", "--sha", sha, "--by", OWNER, "--quote", "go (scripted)",
+                         *(["--accept-incomplete"] if "INCOMPLETE" in read else []))
+        return rows
+
+    def walk_before_p3(self) -> list:
+        """The transcript of a title with no confirmed score arc, from the first run to the owner's G6: the G1 rows (an
+        adapter source), the owner's G2 decision `start_before_p3` makes (row `quote G2 owner`, the wait it answers), then
+        every row the walk prints. Nothing is proposed or confirmed in the root."""
+        start = self.start_before_p3()
+        rows = [r for r in start if r["gate"] == "G1"] + [{"stage": "quote", "gate": "G2", "waiting_on": "owner",
+                                                           "next": "(decided by start_before_p3)"}]
+        rows += self.drive(until_gate="G6")
+        assert rows[-1]["gate"] == "G6" and rows[-1]["waiting_on"] == "owner"
+        assert not (self.root / "make" / "inputs").exists()
+        return rows
+
     def drive(self, until_gate="G6", max_runs=40) -> list:
         """Alternate step() with the actor or provider the row waits on, until the title waits at `until_gate`
         (or a wait no script covers), or max_runs. Returns the transcript rows."""

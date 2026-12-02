@@ -9,12 +9,14 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import threading
 from pathlib import Path
+from unittest import mock
 
 import pytest
 
-from eav import cli, eleven, make, makequote, makestate, orchestrate, scenes
+from eav import cli, eleven, make, makeinputs, makequote, makestate, orchestrate, record as record_mod, scenes, sources, stylepacks
 from eav.record import Record
 
 from tests._makeharness import FIXTURES, OWNER, Harness, StubRunner
@@ -310,14 +312,36 @@ def test_no_golden_row_is_idle(slug):
         assert not re.search(r"run.*make.*again", r["next_pattern"].replace("\\", "")), f"row {n}"
 
 
+def g1_of(slug):
+    return {"text-giant": [("source", "G1", "owner")],
+            "series-tides": [("source", "G1", "reviewer"), ("source", "G1", "owner")]}.get(slug, [])
+
+
+def kept_waits(rows):
+    return [(r["stage"], r["gate"], r["waiting_on"]) for r in rows if r["waiting_on"] in ("owner", "reviewer", "root", "compute")]
+
+
+# the same waits for a title whose owner confirmed the score arc on its default vcsl route (the goldens): the music is
+# composed locally at 0 CU, so the last compute row (the ACE-Step music job) is not there; every other wait is P1's
+P1_WAITS_VCSL_ARC = P1_WAITS[:-3] + P1_WAITS[-2:]
+
+
 @pytest.mark.parametrize("slug", sorted(CASES))
 def test_goldens_keep_every_wait_of_p1(slug):
-    rows = load_golden(slug)["transcript"]
-    kept = [(r["stage"], r["gate"], r["waiting_on"]) for r in rows
-            if r["waiting_on"] in ("owner", "reviewer", "root", "compute")]
-    g1 = {"text-giant": [("source", "G1", "owner")],
-          "series-tides": [("source", "G1", "reviewer"), ("source", "G1", "owner")]}.get(slug, [])
-    assert kept == g1 + INPUT_WAITS + P1_WAITS   # an adapter source adds only its G1 waits; P3 adds the three input waits
+    """The goldens (a confirmed vcsl arc): P1's waits, the three input waits, and no music compute row (ruling, Task 12)."""
+    kept = kept_waits(load_golden(slug)["transcript"])
+    assert P1_WAITS[-3] == ("film", None, "compute") and P1_WAITS_VCSL_ARC.count(("film", None, "compute")) == 2
+    assert kept == g1_of(slug) + INPUT_WAITS + P1_WAITS_VCSL_ARC   # an adapter source adds only its G1 waits
+
+
+@pytest.mark.parametrize("slug", sorted(CASES))
+def test_no_arc_title_keeps_every_wait_of_p1(tmp_path, slug):
+    """A title with no confirmed score arc (decided before any proposal existed) walks P1's waits exactly, the ACE-Step
+    music compute row included, and has no input wait."""
+    h = Harness(tmp_path, slug, CASES[slug], source_kind=KINDS[slug])
+    rows = h.walk_before_p3()
+    assert kept_waits(rows) == g1_of(slug) + P1_WAITS
+    assert not [r for r in rows if "make-confirm" in r["next"]]
 
 
 # ------------------------------------------------------------------------------------------------ Task 9: text and series
@@ -427,3 +451,142 @@ def test_adapter_drives_spend_nothing(tmp_path, slug):
     assert h.policy.read_bytes() != b"" and h.policy != policy
     led = json.loads(h.eleven_ledger.read_text())
     assert not [r for r in led["rows"] if r.get("status") == "generated" and (r.get("credits") or 0) > 0]
+
+
+# ------------------------------------------------------------------------------------------------ Task 12: P3 goldens
+def test_input_waits_sit_immediately_before_the_first_g2():
+    """Three confirm rows (R7: the treatment with its style pack is one owner step), each a wait with no gate on the owner,
+    in CONFIRM_ORDER, immediately before the quote's G2. Nothing else is new in a golden against P2's waits."""
+    for slug in sorted(CASES):
+        rows = load_golden(slug)["transcript"]
+        g2 = next(i for i, r in enumerate(rows) if r["gate"] == "G2")
+        before = rows[g2 - 3:g2]
+        assert [(r["stage"], r["gate"], r["waiting_on"]) for r in before] == INPUT_WAITS
+        slots = [re.search(r"--slot (\S+?) --record", r["next_pattern"].replace("\\", "")).group(1) for r in before]
+        assert slots == ["treatment+style_pack", "cast", "score_arc"]
+        assert not [r for i, r in enumerate(rows) if "make\\-confirm" in r["next_pattern"] and not g2 - 3 <= i < g2]
+    assert [k for k in makestate.CONFIRM_ORDER if k != "style_pack"] == ["treatment", "cast", "score_arc"]
+
+
+@pytest.mark.parametrize("slug", sorted(CASES))
+def test_golden_quote_credits_unchanged(tmp_path, slug):
+    """The quote's ElevenLabs credits did not move with P3: the golden's equals Task 1's frozen value (the two Maison
+    titles) and, for every title, the credits of the quote the same title gets with no proposal at all."""
+    credits = load_golden(slug)["quote"]["credits"]
+    frozen = json.loads((FIXTURES.parent / "p3" / "frozen.json").read_text(encoding="utf-8"))["quote"]
+    if slug in frozen:
+        assert credits == frozen[slug]["credits"]
+    h = Harness(tmp_path, slug, CASES[slug], source_kind=KINDS[slug])
+    h.walk_before_p3()
+    q = json.loads((h.root / "make" / "quote.json").read_text(encoding="utf-8"))
+    assert q["eleven"]["credits"] == credits
+
+
+@pytest.mark.parametrize("slug", sorted(CASES))
+def test_owner_confirms_each_input_in_order_once(walked, slug):
+    """The actor log: the scripted owner confirmed the three steps in CONFIRM_ORDER, each right after the run that printed
+    its wait, and the record holds exactly those three events, each by the owner."""
+    h, rows = walked(slug)
+    acts = [x for x in h.log if x["actor"] == "owner" and x["what"].startswith("confirm")]
+    assert [x["what"] for x in acts] == ["confirm treatment+style_pack", "confirm cast", "confirm score_arc"]
+    runs = {r["run"]: r for r in rows}
+    for x in acts:
+        wait = runs[x["after_run"]]
+        assert wait["waiting_on"] == "owner" and wait["gate"] is None and f"--slot {x['what'].split()[1]} " in wait["next"]
+    ev = [e["detail"] for e in Record.load(h.root).data["events"] if (e["stage"], e["result"]) == make.INPUT_EVENT]
+    assert [d["slot"] for d in ev] == ["treatment", "cast", "score_arc"] and {d["by"] for d in ev} == {OWNER}
+
+
+# ------------------------------------------------------------------------------------------------ one proposal golden per pack
+STUB = FIXTURES.parent / "stylepacks" / "stub-text.md"
+PROPOSALS = FIXTURES.parent / "stylepacks" / "proposals"
+
+
+def proposals_for(tmp_path, pack):
+    """The four proposal documents for stylepacks/stub-text.md with the owner choosing `pack` at the treatment step (the
+    classifier's own proposal is overridden by --choose, so each pack's own plan is shown), made by the code `make` runs
+    and read off the proposal files (the style pack as the owner's choice resolves it): treatment and style pack, then the cast and score arc proposed from the confirmed
+    pack, up to the score-arc wait. The confirmations are the scripted owner's events, written as make-confirm would."""
+    fx = FIXTURES.parent / "stylepacks"
+    root = Path(tmp_path) / "title"
+    (root / "specs").mkdir(parents=True)
+    for name, dest in (("plan.json", "plan.json"), ("record.json", "record.json"), ("cast.json", "specs/cast.json")):
+        shutil.copy(fx / name, root / dest)
+    doc = json.loads((root / "record.json").read_text(encoding="utf-8"))
+    doc["schema"] = record_mod.SCHEMA   # the shared fixture record predates the live schema name
+    (root / "record.json").write_text(json.dumps(doc), encoding="utf-8")
+    blocks = sources.parse_markdown(STUB.read_text(encoding="utf-8"))
+    units = [{"title": "u", "paragraphs": [{"kind": b["kind"], "text": b["text"]} for b in blocks]}]
+    src = sources.emit(units, kind="text", slug="stub", language="en", input_sha="0" * 64, clearance=None,
+                       adapter={"id": "text"})
+    (root / "source.json").write_text(json.dumps(src), encoding="utf-8")
+    with mock.patch.object(eleven, "ROSTER", fx / "roster.json"):
+        for step in makeinputs.STEPS:
+            rec = Record.load(root)
+            for slot in make.STEP_SLOTS[step]:
+                makeinputs.write_proposal(root, slot, make._proposal_for(root, slot, rec, ["en"]))
+            if step == "score_arc":
+                break   # the score-arc wait: the owner has not confirmed it
+            makeinputs.record_confirmation(rec, root, step, makeinputs._step_sha(root, step), OWNER, "confirmed (scripted)",
+                                           choose=pack if step == "treatment" else None, roster_path=fx / "roster.json")
+    docs = {slot: makeinputs.read_proposal(root, slot)[0] for slot in makestate.CONFIRM_ORDER}
+    docs["style_pack"] = makeinputs.resolved_doc(Record.load(root), root, "style_pack")   # the proposal with the owner's --choose
+    return docs
+
+
+def proposal_golden_path(pack) -> Path:
+    return PROPOSALS / f"{pack}.golden.json"
+
+
+@pytest.mark.parametrize("pack", stylepacks.ids())
+def test_pack_proposal_goldens(tmp_path, pack):
+    got = proposals_for(tmp_path, pack)
+    assert list(got) == ["treatment", "style_pack", "cast", "score_arc"] and all(d["status"] == "proposal" for d in got.values())
+    assert got["style_pack"]["proposed"]["pack"] == pack   # forced through the owner's --choose
+    assert str(tmp_path) not in json.dumps(got)   # no path of this run in a golden
+    text = json.dumps(got, indent=1, ensure_ascii=False, sort_keys=True) + "\n"
+    if update_requested():
+        PROPOSALS.mkdir(exist_ok=True)
+        proposal_golden_path(pack).write_text(text, encoding="utf-8")
+    assert text == proposal_golden_path(pack).read_text(encoding="utf-8")
+
+
+def test_every_pack_has_a_proposal_golden():
+    assert sorted(p.name for p in PROPOSALS.glob("*.golden.json")) == [f"{i}.golden.json" for i in sorted(stylepacks.ids())]
+
+
+def test_two_packs_produce_different_plans(tmp_path):
+    """Design section 5, P3 'done when': the same stub text under two packs gives a different visual, voice and score plan."""
+    a, b = (proposals_for(tmp_path / n, n) for n in ("fable", "science-explainer"))
+    va, vb = (d["style_pack"]["proposed"]["definition"]["visual"] for d in (a, b))
+    assert va["prompt_prefix"] != vb["prompt_prefix"]
+    na, nb = (d["cast"]["proposed"]["en"]["narrator"] for d in (a, b))
+    assert (na["voice_id"], na["why"]) != (nb["voice_id"], nb["why"])
+    sa, sb = a["score_arc"], b["score_arc"]
+    assert sa["prompt_anchor"] != sb["prompt_anchor"]
+    assert {k: v["palette"] for k, v in sa["scenes"].items()} != {k: v["palette"] for k, v in sb["scenes"].items()}
+
+
+def tree_hashes(root) -> dict:
+    root = Path(root)
+    files = [root] if root.is_file() else sorted(p for p in root.rglob("*") if p.is_file()) if root.is_dir() else []
+    return {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+
+
+@pytest.mark.parametrize("slug", ["the-selfish-giant", "series-tides"])
+def test_harness_spends_nothing_and_touches_no_real_file(tmp_path, slug):
+    """A full drive (every P3 confirm, the local composition, the whole film) leaves the real roster, ledgers, modal
+    requests, publication policy and the VCSL kit byte-identical: the drive uses tmp_path copies of the roster, rates and
+    policy, and the kit is read in place."""
+    from eav import compose
+    from tests.test_make import REPO_AV
+    repo = REPO_AV.parents[1]
+    watched = [Path(eleven.ROSTER), REPO_AV / "allowance-ledger.json", REPO_AV / "elevenlabs-ledger.json",
+               REPO_AV / "modal-requests", repo / "contracts" / "publication-policy.json", Path(compose.KIT)]
+    before = {str(w): tree_hashes(w) for w in watched}
+    h = Harness(tmp_path, slug, CASES[slug], source_kind=KINDS[slug])
+    assert h.roster != Path(eleven.ROSTER)   # the drive's roster is the tmp copy of the fixture, never the real one
+    rows = h.drive(until_gate="G6")
+    assert rows[-1]["gate"] == "G6"
+    assert {str(w): tree_hashes(w) for w in watched} == before
+    assert before[str(watched[0])] and before[str(watched[-1])]   # (the real roster and the kit exist: the comparison bites)

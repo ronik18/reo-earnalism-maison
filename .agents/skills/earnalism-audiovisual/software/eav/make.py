@@ -302,7 +302,7 @@ def _proposal_for(root, slot, rec, langs) -> dict:
         return makeinputs.cast_doc(root, list(langs), pack)
     if slot == "score_arc":
         _, plan, _ = eleven._root_inputs(root)
-        cast, _ = eleven._cast(root, rec, plan)
+        cast, _ = eleven._cast(root, rec.data, plan)
         return scorearc.propose(root, pack, cli._json(root / "plan.json"), cast, rec.data["source"]["edition_id"])
     raise ValueError(f"{slot!r} is not an input slot {makestate.INPUT_SLOTS}")
 

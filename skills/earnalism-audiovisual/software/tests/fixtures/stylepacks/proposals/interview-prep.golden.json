@@ -1,0 +1,309 @@
+{
+ "cast": {
+  "alternatives": [],
+  "bound": {
+   "cast": "79c69446042216e5eeecb042a55955c804341dcc68395defbc8f45ca84f42d17",
+   "plan": "432fd76c3d73b337a7738469516121871f2eb795eeebd2bf5a79e4ca9668f432",
+   "roster": "8528ca724eece24c013e08fcd6545ced8856733f887d462842954acefc06dc42",
+   "style_pack": "988321fe1cb965cf951ffeebc2fd20b91eb0f87e0a6e593792389389f9e30771"
+  },
+  "complete": true,
+  "decision": null,
+  "missing": [],
+  "proposed": {
+   "en": {
+    "label": "AI translation",
+    "narrator": {
+     "label": "narrator",
+     "rights": {
+      "basis": "fixture basis",
+      "consent": "fixture consent",
+      "licence": "fixture licence",
+      "recorded_by": "fixture recorder"
+     },
+     "voice_id": "FixtureEnglish0001",
+     "voice_name": "Fixture English narrator",
+     "why": "the en narrator"
+    },
+    "reasons": [
+     "narrator-only: en is an AI translation, read by its narrator; the cast belongs to bn"
+    ],
+    "speakers": {}
+   }
+  },
+  "reasons": [
+   "en: narrator-only: en is an AI translation, read by its narrator; the cast belongs to bn"
+  ],
+  "schema": "eav.cast-proposal/1",
+  "status": "proposal",
+  "version": "1"
+ },
+ "score_arc": {
+  "bound": {
+   "cast": "e12a9d639c30265660c415ce0bcc086f4311e9c79979b1cec3e6fa089c5b789d",
+   "plan": "a52f5dd81fe00e63146a5d562617c1824a3d34110b745b12250942ddacb557ba",
+   "style_pack": "988321fe1cb965cf951ffeebc2fd20b91eb0f87e0a6e593792389389f9e30771"
+  },
+  "decision": null,
+  "edges": {
+   "cliffhanger_sting_s": 2.0,
+   "end_sting_s": 3.5,
+   "recap_bed_s": 10.0
+  },
+  "motif": {
+   "degrees": [
+    1,
+    2,
+    7,
+    5,
+    2,
+    6
+   ],
+   "mode": "dorian",
+   "seed": 1000057323,
+   "tempo_bpm": 68,
+   "tonic": "B"
+  },
+  "prompt_anchor": "light piano and harp, steady and encouraging, a short recurring motif",
+  "route": "vcsl",
+  "scenes": {
+   "f01s001": {
+    "mood": "calm",
+    "palette": {
+     "instrumentation": "soft piano with light harp",
+     "mode": "ionian",
+     "tempo_bpm": 72,
+     "tonic": "C"
+    }
+   },
+   "f01s002": {
+    "mood": "calm",
+    "palette": {
+     "instrumentation": "soft piano with light harp",
+     "mode": "ionian",
+     "tempo_bpm": 72,
+     "tonic": "C"
+    }
+   }
+  },
+  "schema": "eav.score-arc/1",
+  "skip_scenes": [],
+  "status": "proposal",
+  "version": "1"
+ },
+ "style_pack": {
+  "alternatives": [],
+  "bound": {
+   "treatment": "4745671be1cfc23925421698f4c2a754b82480c9bcb8050ecfd2fad3de71ee20"
+  },
+  "decision": null,
+  "proposed": {
+   "definition": {
+    "classifier": {
+     "cues": {
+      "bn": [
+       "প্রশ্ন",
+       "উত্তর",
+       "সাক্ষাৎকার",
+       "চাকরি"
+      ],
+      "en": [
+       "question:",
+       "answer:",
+       "interview",
+       "tell me about",
+       "how would you",
+       "candidate"
+      ]
+     },
+     "features": {
+      "citations": 0.0,
+      "cue_hits": 2.0,
+      "dialogue_share": 0.5,
+      "question_share": 3.0,
+      "year_mentions": 0.0
+     },
+     "source_kinds": [
+      "maison_export",
+      "text",
+      "series"
+     ]
+    },
+    "id": "interview-prep",
+    "label": "Interview preparation",
+    "pacing": {
+     "pauses": {
+      "comma": 0.22,
+      "paragraph": 0.9,
+      "sentence": 0.45
+     },
+     "shot_seconds_hint": [
+      3.0,
+      5.0
+     ],
+     "transitions": [
+      "cut",
+      "dissolve"
+     ]
+    },
+    "schema": "eav.style-pack/1",
+    "score": {
+     "anchor": "light piano and harp, steady and encouraging, a short recurring motif",
+     "edges": {
+      "cliffhanger_sting_s": 2.0,
+      "end_sting_s": 3.5,
+      "recap_bed_s": 10.0
+     },
+     "palette": {
+      "anger": {
+       "instrumentation": "steady low piano",
+       "mode": "dorian",
+       "tempo_bpm": 88,
+       "tonic": "D"
+      },
+      "calm": {
+       "instrumentation": "soft piano with light harp",
+       "mode": "ionian",
+       "tempo_bpm": 72,
+       "tonic": "C"
+      },
+      "disgust": {
+       "instrumentation": "muted piano",
+       "mode": "dorian",
+       "tempo_bpm": 68,
+       "tonic": "B"
+      },
+      "fear": {
+       "instrumentation": "sparse harp",
+       "mode": "phrygian",
+       "tempo_bpm": 62,
+       "tonic": "E"
+      },
+      "happy": {
+       "instrumentation": "bright piano phrases",
+       "mode": "mixolydian",
+       "tempo_bpm": 100,
+       "tonic": "G"
+      },
+      "sad": {
+       "instrumentation": "slow piano",
+       "mode": "aeolian",
+       "tempo_bpm": 58,
+       "tonic": "A"
+      },
+      "surprise": {
+       "instrumentation": "quick piano phrase",
+       "mode": "lydian",
+       "tempo_bpm": 108,
+       "tonic": "F"
+      }
+     },
+     "route": "vcsl"
+    },
+    "version": "1",
+    "visual": {
+     "anchors": {
+      "framing": "calm medium shots, steady eye level",
+      "light": "soft window light",
+      "palette": "slate blue, warm grey, soft white",
+      "texture": "smooth wood and fabric"
+     },
+     "prompt_prefix": "Modern office and meeting-room scenes, soft window light, slate blue and warm grey palette, calm medium framing, smooth wood and fabric texture."
+    },
+    "voices": {
+     "narrator": {
+      "bn": [
+       "coach",
+       "friendly",
+       "clear"
+      ],
+      "en": [
+       "coach",
+       "friendly",
+       "clear"
+      ]
+     },
+     "roles": {
+      "antagonist": [
+       "firm",
+       "adult"
+      ],
+      "child": [
+       "young"
+      ],
+      "elder": [
+       "calm elder"
+      ],
+      "protagonist": [
+       "confident",
+       "adult"
+      ]
+     }
+    }
+   },
+   "pack": "interview-prep",
+   "path": "references/style-packs/interview-prep.json",
+   "sha256": "a03de4747c2c98c3c72412aaa3f29854e0f09733918190dcfc607526bf761865"
+  },
+  "reasons": [
+   "the style pack follows the proposed treatment (fable); the owner confirms both in one step"
+  ],
+  "schema": "eav.style-pack-choice/1",
+  "status": "proposal",
+  "version": "1"
+ },
+ "treatment": {
+  "alternatives": [
+   "fable",
+   "classic-literature",
+   "interview-prep",
+   "science-explainer",
+   "history"
+  ],
+  "bound": {
+   "packs": {
+    "classic-literature": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+    "fable": "882d5924acd7415503e3fdd8786a4fb0462e3d43bfbd00ef5b628068db88b12b",
+    "history": "583996eed76c4edc1f3fe65e8777f4dd6d508f3cc0a63c905aea7d03e58ca6b8",
+    "interview-prep": "a03de4747c2c98c3c72412aaa3f29854e0f09733918190dcfc607526bf761865",
+    "science-explainer": "6571e5640730a191d65eb9233dababb8cb3cd6c22127cf3188828de9124ad807"
+   },
+   "source": "59d5148869970fcc10db627e537706e5134f7007be6f68d578a744ac4b613837"
+  },
+  "decision": null,
+  "features": {
+   "citations": 0,
+   "cue_hits": {
+    "classic-literature": 0,
+    "fable": 14,
+    "history": 0,
+    "interview-prep": 0,
+    "science-explainer": 0
+   },
+   "dialogue_share": 0.3333,
+   "question_share": 0.1538,
+   "year_mentions": 0
+  },
+  "proposed": {
+   "audience": "adult",
+   "genre": "Fable and folk tale",
+   "pack": "fable",
+   "period": "unstated",
+   "scores": {
+    "classic-literature": 0.5208,
+    "fable": 0.9444,
+    "history": 0.0,
+    "interview-prep": 0.3554,
+    "science-explainer": 0.057
+   },
+   "setting": "unstated",
+   "tone": "unstated"
+  },
+  "reasons": [
+   "'fable' scores 0.9444, 0.4236 above the next pack (MIN_MARGIN 0.1); this is a proposal and the owner confirms or chooses"
+  ],
+  "schema": "eav.treatment/1",
+  "status": "proposal",
+  "version": "1"
+ }
+}

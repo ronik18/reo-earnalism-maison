@@ -117,13 +117,7 @@
    "stage": "film",
    "gate": null,
    "waiting_on": "operator",
-   "next_pattern": "Write\\ specs/f01s001\\.music\\.json\\ \\(the\\ operator's\\ creative\\ input\\)\\.\\ Write\\ music\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\",\\ stems\\ with\\ \"role\"\\ drone,\\ solo\\ or\\ phrase,\\ three\\ seeds\\ each;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ music\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ music\\.json\\ \\(stems\\ already\\ made\\ for\\ this\\ scene:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json,\\ 0\\ CU\\)"
-  },
-  {
-   "stage": "film",
-   "gate": null,
-   "waiting_on": "operator",
-   "next_pattern": "Write\\ specs/f01s002\\.music\\.json\\ \\(the\\ operator's\\ creative\\ input\\)\\.\\ Write\\ music\\.json\\ for\\ scene\\ f01s002\\ \\(\"scene\":\\ \"f01s002\",\\ stems\\ with\\ \"role\"\\ drone,\\ solo\\ or\\ phrase,\\ three\\ seeds\\ each;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ music\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ music\\.json\\ \\(stems\\ already\\ made\\ for\\ this\\ scene:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json,\\ 0\\ CU\\)"
+   "next_pattern": "Write\\ specs/f01s001\\.music\\.json\\ \\(the\\ operator's\\ creative\\ input\\)\\.\\ The\\ owner\\ confirmed\\ a\\ score\\ arc\\ \\(route\\ vcsl\\):\\ python3\\ \\-m\\ eav\\.cli\\ score\\-arc\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-write\\-specs\\ writes\\ scene\\ f01s001's\\ music,\\ cue\\ and\\ fx\\ specs\\ where\\ absent;\\ then\\ Write\\ music\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\",\\ stems\\ with\\ \"role\"\\ drone,\\ solo\\ or\\ phrase,\\ three\\ seeds\\ each;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ music\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ music\\.json\\ \\(stems\\ already\\ made\\ for\\ this\\ scene:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json,\\ 0\\ CU\\)"
   },
   {
    "stage": "film",
@@ -134,20 +128,14 @@
   {
    "stage": "film",
    "gate": null,
-   "waiting_on": "compute",
-   "next_pattern": "Modal\\ request\\ production/audiovisual/modal\\-requests/thakurda\\-music\\-f01s001\\.json\\ is\\ requested\\ \\(the\\ modal\\-jobs\\ workflow\\ runs\\ it\\ from\\ a\\ push\\ to\\ the\\ integration\\ line\\)"
+   "waiting_on": "operator",
+   "next_pattern": "thakurda\\-music\\-f01s001\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ thakurda\\-music\\-f01s001\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/thakurda\\-music\\-f01s001/outputs\\);\\ orchestrate\\ never\\ imports"
   },
   {
    "stage": "film",
    "gate": null,
    "waiting_on": "operator",
-   "next_pattern": "Write\\ specs/f01s001\\.cue\\.json\\ \\{\"tonic\":\\ \"D\",\\ \"fx\":\\ \"specs/f01s001\\.fx\\.json\"\\}\\ \\(the\\ operator's\\ creative\\ input\\)\\.\\ python3\\ \\-m\\ eav\\.cli\\ cue\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001\\ \\-\\-stems\\ thakurda\\-music\\-f01s001\\ \\-\\-pick\\ \\-\\-tonic\\ <note>,\\ then\\ python3\\ \\-m\\ eav\\.cli\\ cue\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001\\ \\-\\-stems\\ thakurda\\-music\\-f01s001\\ \\-\\-fx\\ <fx\\.json,\\ every\\ sound\\ with\\ its\\ licence\\ record>"
-  },
-  {
-   "stage": "film",
-   "gate": null,
-   "waiting_on": "operator",
-   "next_pattern": "Write\\ specs/f01s002\\.cue\\.json\\ \\{\"tonic\":\\ \"D\",\\ \"fx\":\\ \"specs/f01s002\\.fx\\.json\"\\}\\ \\(the\\ operator's\\ creative\\ input\\)\\.\\ python3\\ \\-m\\ eav\\.cli\\ cue\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002\\ \\-\\-stems\\ thakurda\\-music\\-f01s002\\ \\-\\-pick\\ \\-\\-tonic\\ <note>,\\ then\\ python3\\ \\-m\\ eav\\.cli\\ cue\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002\\ \\-\\-stems\\ thakurda\\-music\\-f01s002\\ \\-\\-fx\\ <fx\\.json,\\ every\\ sound\\ with\\ its\\ licence\\ record>"
+   "next_pattern": "thakurda\\-music\\-f01s002\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ thakurda\\-music\\-f01s002\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/thakurda\\-music\\-f01s002/outputs\\);\\ orchestrate\\ never\\ imports"
   },
   {
    "stage": "watch",

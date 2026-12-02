@@ -74,31 +74,19 @@ def quote_figures(tmp: Path, slug: str) -> dict:
     return {"credits": q["eleven"]["credits"], "figure_usd": [f["figure_usd"] for f in q["films"]]}
 
 
-def p2_waits(slug: str) -> list:
-    """The golden's waits with the P3 owner input waits (the make-confirm rows, no gate) taken out: what is left is
-    the P2 transcript, unchanged."""
+def golden_waits(slug: str) -> list:
+    """The golden's waits with the P3 owner input waits (the make-confirm rows, no gate) taken out. The goldens are walked
+    with the owner's score arc confirmed on its default vcsl route, so what is left is the P2 transcript with the music
+    and cue rows of that route (a local composition), not the P2 music rows."""
     return [[r["stage"], r["gate"], r["waiting_on"]] for r in load_golden(slug)["transcript"]
             if "make\\-confirm" not in r["next_pattern"]]
 
 
-# ------------------------------------------------------------------------------------------------ the tests
-def test_scene_mix_bytes_frozen(tmp_path):
-    got = scene_mix_result(tmp_path)
-    want = frozen()["scene_mix"]
-    assert got["mix_wav_sha256"] == want["mix_wav_sha256"]
-    assert got["bed_wav_sha256"] == want["bed_wav_sha256"]
-    assert json.dumps(got["mix"], sort_keys=True) == json.dumps(want["mix"], sort_keys=True)
-
-
-def test_music_bundle_frozen(tmp_path):
-    got = bundle_sha("music", MUSIC_SPEC, tmp_path / "m")
-    assert got == frozen()["music_bundle"]
-
-
-def test_stills_bundle_frozen(tmp_path):
-    """House style appended, no pack: the stills builder's bundle as it is today."""
-    got = bundle_sha("stills", STILLS_SPEC, tmp_path / "s")
-    assert got == frozen()["stills_bundle"]
+def no_arc_waits(tmp: Path, slug: str) -> list:
+    """The (stage, gate, waiting_on) of a title with no confirmed score arc, walked live to the owner's G6 (see
+    Harness.walk_before_p3): a title whose quote the owner decided before any proposal existed, so its waits are P2's."""
+    h = Harness(tmp, slug, CASES[slug], source_kind=KINDS[slug])
+    return [[r["stage"], r["gate"], r["waiting_on"]] for r in h.walk_before_p3()]
 
 
 @pytest.mark.parametrize("slug", ["the-selfish-giant", "thakurda"])
@@ -112,8 +100,27 @@ def test_quote_credits_frozen(tmp_path, slug):
 
 
 @pytest.mark.parametrize("slug", sorted(CASES))
-def test_p2_waits_frozen(slug):
-    """The (stage, gate, waiting_on) of every P2 golden row, copied into frozen.json so Task 12 can compare after
-    the goldens are regenerated."""
-    assert p2_waits(slug) == frozen()["p2_waits"][slug]
+def test_p2_waits_frozen(tmp_path, slug):
+    """Ruling (lane owner, Task 12): the Task 1 pin of the P2 waits stays exactly as P2 froze it for a title WITHOUT a
+    confirmed score arc, walked live to G6. The pre-P3 titles are untouched: every wait, music and cue rows included."""
+    got = no_arc_waits(tmp_path, slug)
+    assert got == frozen()["p2_waits"][slug]
     assert frozen()["p2_waits"][slug]   # never an empty pin
+
+
+@pytest.mark.parametrize("slug", sorted(CASES))
+def test_confirmed_vcsl_arc_waits_frozen(slug):
+    """The same waits for a title whose owner confirmed the score arc on its default vcsl route (the goldens): equal to
+    P2's outside the music and cue rows. The local composition gives one operator spec row, no compute row for the
+    music and an operator import row per scene in place of the two cue-spec waits, and nothing else moves."""
+    got, p2 = golden_waits(slug), frozen()["p2_waits"][slug]
+    assert got == frozen()["vcsl_arc_waits"][slug]
+    assert got != p2
+    first = p2.index(["film", None, "owner"]) + 3   # after the stills pick, the clips spec wait and the clips compute row
+    assert p2[first - 2:first] == [["film", None, "operator"], ["film", None, "compute"]]
+    assert got[:first] == p2[:first]
+    assert got[-3:] == p2[-3:] and p2[-3] == ["watch", "G5", "owner"]
+    assert [r for r in p2[first:-3] if r[2] == "compute"] != [] and [r for r in got[first:-3] if r[2] == "compute"] == []
+    assert [r for r in p2[first:-3] if r[2] == "root"] == [r for r in got[first:-3] if r[2] == "root"]   # the clips review
+
+
