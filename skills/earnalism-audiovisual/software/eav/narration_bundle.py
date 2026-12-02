@@ -448,6 +448,20 @@ def narration_ref(jobs) -> dict:
     return {"job_id": [j["job_id"] for j in jobs], "takes_set_sha256": {j["job_id"]: j["takes_set_sha256"] for j in jobs}}
 
 
+def check_narration(cli, rec, jobs) -> None:
+    """Refuse, before anything is written, an evidence draft whose "narration" (from bundle-film) names other takes
+    than the approved ones: the draft would silently change what its clearance is about."""
+    path = rec.root / "maison" / cli.EVIDENCE_DRAFT
+    old = (cli._json(path) if path.is_file() else {}).get("narration")
+    new = narration_ref(jobs)
+    if old is None or all(old.get(k) == new[k] for k in new):
+        return
+    raise cli.Stop(f"{CMD}: the evidence draft {path} already names narration job {old.get('job_id')} (takes "
+                   f"{str(old.get('takes_set_sha256'))[:12]}), but the approved narration is {new['job_id']} "
+                   f"(takes {str(new['takes_set_sha256'])[:12]}): not overwriting it",
+                   f"Rebuild bundle-film from the approved narration, or move the draft aside ({path}) and rerun")
+
+
 def _clean(bundle: Path, created: bool) -> None:
     """The bundle was empty: leave nothing half-written behind."""
     if created:
@@ -462,6 +476,7 @@ def _build_v1(cli, rec, plan, src, lang, bundle, scene_film, args, jobs, approva
     args.score_dir = args.score_route = None
     args.profile = "film"  # the audiovisual lane's bundle-audio --profile: the film-level master
     args.frame_dir = None
+    check_narration(cli, rec, jobs)
     created = not bundle.exists()
     try:
         cli._write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args)
@@ -535,6 +550,7 @@ def _build_v2(cli, rec, plan, src, lang, bundle, scene_film, args, jobs, want, f
                            "and have the owner listen to it in full again")
         return False
     args.after_chapters = same_mix
+    check_narration(cli, rec, jobs)
     created = not bundle.exists()
     try:
         cli._write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args)

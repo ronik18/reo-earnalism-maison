@@ -621,6 +621,58 @@ class RoundTwo:
         prov = json.loads((bundle / "timing.json").read_text())["provenance"]
         self.assertTrue(all(u["mastered_with"] == "eav.mix.master" for u in prov["units"].values()))
 
+    # --- bundle-audio keeps what bundle-film wrote into the evidence draft ------------------------
+    D1 = "a" * 64
+
+    def seed_draft(self, narration=None, **extra):
+        path = self.root / "maison" / cli.EVIDENCE_DRAFT
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"narration": narration or {"job_id": "narration-x1", "takes_set_sha256": self.D1},
+                                    "custom_owner_note": {"keep": "me"}, **extra}), encoding="utf-8")
+        return path
+
+    def test_bundle_audio_keeps_existing_narration_key(self):
+        self.reviewed()
+        path = self.seed_draft()
+        code, out = run("bundle-audio", "--profile", "film", "--root", self.root, "--out", self.d / "b", "--dry")
+        self.assertEqual(code, 0, out)
+        draft = json.loads(path.read_text())
+        self.assertEqual(draft["narration"], {"job_id": "narration-x1", "takes_set_sha256": self.D1})
+        self.assertEqual(draft["custom_owner_note"], {"keep": "me"})   # a key bundle-audio does not own
+        self.assertEqual(draft["schema"], cli.EVIDENCE_SCHEMA)         # the keys it owns are still written
+        self.assertTrue(draft["audio_sha256"])
+
+    def test_bundle_audio_after_bundle_film_roundtrip(self):
+        from tests.test_film_bundle import SRT, UNIT, make_mp4
+        self.reviewed()
+        film = self.root / "film" / "film-01"
+        make_mp4(film / "film-01.mp4")
+        (film / "film-01.srt").write_text(SRT, encoding="utf-8")
+        (film / "voice").mkdir()
+        (film / "voice" / "s1.scene-voice.json").write_text(json.dumps(
+            {"schema": cli.SCENE_VOICE_SCHEMA, "scene": "s1", "target": "film-01", "job_id": "narration-x1",
+             "takes_set_sha256": self.D1}), encoding="utf-8")
+        rec = Record.load(self.root)
+        rec.add_artifact("subtitles", film / "film-01.srt", {"target": "film-01"})
+        rec.add_artifact("film", film / "film-01.mp4", {"target": "film-01"})
+        report = self.root / "qc" / "report.json"
+        report.parent.mkdir()
+        report.write_text(json.dumps({"result": "pass", "items": {"film-01": {
+            "sha256": sha256_file(film / "film-01.mp4"), "checks": {"loudness": "pass"}}}}), encoding="utf-8")
+        rec.add_artifact("qc_report", report, {"failed": []})
+        rec.event("qc", "pass", {"failed": []})
+        code, out = run("bundle-film", "--root", self.root, "--film", "film-01", "--unit-id", UNIT,
+                        "--out", self.d / "bf")
+        self.assertEqual(code, 0, out)
+        path = self.root / "maison" / cli.EVIDENCE_DRAFT
+        self.assertEqual(json.loads(path.read_text())["narration"],
+                         {"job_id": "narration-x1", "takes_set_sha256": self.D1})
+        code, out = run("bundle-audio", "--profile", "film", "--root", self.root, "--out", self.d / "ba", "--dry")
+        self.assertEqual(code, 0, out)
+        draft = json.loads(path.read_text())
+        self.assertEqual(draft["narration"], {"job_id": "narration-x1", "takes_set_sha256": self.D1})
+        self.assertTrue(draft["audio_sha256"])
+
     def test_bundle_audio_dry_gate_miss_exits_with_gate_error(self):
         self.reviewed()
         bundle = self.d / "bundle"

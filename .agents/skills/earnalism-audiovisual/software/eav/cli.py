@@ -8557,7 +8557,10 @@ def _write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args):
                                               for k in FRAME_UNITS})
     timing_path = _write_json(bundle / "timing.json", {"units": rows, "provenance": provenance})
     audio = [v["mp3_sha256"] for v in prov_units.values()]
-    draft = _write_json(rec.root / "maison" / EVIDENCE_DRAFT, {
+    draft_path = rec.root / "maison" / EVIDENCE_DRAFT
+    kept = _json(draft_path) if draft_path.is_file() else {}   # what bundle-film (narration) or the owner wrote there
+    kept.pop("narration_only_release", None)   # this run's own key: stale once it is not a narration-only run
+    draft = _write_json(draft_path, {**kept,
         "schema": EVIDENCE_SCHEMA,
         "status": "DRAFT_NOT_APPROVED: complete territories, term per territory, text-source licence "
                   "and cover provenance, then obtain the owner's approval; this CLI never marks clearance",

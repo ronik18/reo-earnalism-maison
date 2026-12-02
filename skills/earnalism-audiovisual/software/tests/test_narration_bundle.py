@@ -117,6 +117,32 @@ class NarrationOnlyTests(unittest.TestCase):
         draft = json.loads((self.root / "maison" / cli.EVIDENCE_DRAFT).read_text())
         self.assertEqual(draft["narration"], {"job_id": "narration-x1", "takes_set_sha256": digest})
 
+    def test_bundle_audio_refuses_conflicting_narration(self):
+        self.imported()
+        self.approve()
+        digest = self.scored()["takes_set_sha256"]
+        path = self.root / "maison" / cli.EVIDENCE_DRAFT
+        path.parent.mkdir(parents=True, exist_ok=True)
+        for other in ({"job_id": "narration-old", "takes_set_sha256": digest},
+                      {"job_id": "narration-x1", "takes_set_sha256": "f" * 64}):
+            with self.subTest(other=other):
+                before = json.dumps({"narration": other, "note": 1})
+                path.write_text(before, encoding="utf-8")
+                code, out = self.bundle()
+                self.assertEqual(code, 2, out)
+                self.assertIn(other["job_id"], out)
+                self.assertIn("narration-x1", out)
+                self.assertEqual(path.read_text(), before)   # the draft is untouched
+                self.assertFalse((self.d / "b").exists())
+        # the same narration is no conflict: it is rewritten with the other keys kept
+        path.write_text(json.dumps({"narration": {"job_id": "narration-x1", "takes_set_sha256": digest},
+                                    "note": 1}), encoding="utf-8")
+        code, out = self.bundle()
+        self.assertEqual(code, 0, out)
+        draft = json.loads(path.read_text())
+        self.assertEqual(draft["note"], 1)
+        self.assertEqual(draft["narration"], {"job_id": "narration-x1", "takes_set_sha256": digest})
+
     def test_refuses_without_approval_file(self):
         self.imported()
         code, out = self.bundle()
