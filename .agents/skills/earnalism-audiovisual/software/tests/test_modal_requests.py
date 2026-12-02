@@ -75,7 +75,7 @@ class FakeR2:
 
 
 class ModalRequestTests(unittest.TestCase):
-    MONTH = "2026-11"
+    MONTH = __import__("time").strftime("%Y-%m", __import__("time").gmtime())  # the code reads the current UTC month
     TITLES = ("production", "audiovisual")  # the workflow runs title roots under production/audiovisual
     modal_patch = ModalRunCliTests.modal_patch
     ledger_bytes = ModalRunCliTests.ledger_bytes
@@ -1175,18 +1175,18 @@ class ModalRequestTests(unittest.TestCase):
         self.assertFalse(self.req_path.exists())
 
     def test_a_released_row_billed_after_all_counts_in_the_month_of_its_request(self):
-        """Minor 2: settled in December, the refused November run counts in its own month."""
+        """Minor 2: settled in a later month, the refused run counts in its own month."""
         self.assertEqual(self.request()[0], 0)
         self.set_status("running")
         self.assertTrue(self.refuse_unstarted()["refused"])   # released: no Modal contact recorded
         self.assertEqual(self.ledger.released_month(self.job_id, f"{self.job_id}#1"), self.MONTH)
-        with mock.patch.object(cli, "_MONTH", "2026-12"):
+        with mock.patch.object(cli, "_MONTH", "2099-01"):
             code, out = run("modal-settle", self.job_id, "--root", self.root, "--usd", 0.12,
                             "--run", f"{self.job_id}#1")
         self.assertEqual(code, 0, out)
         self.assertIn(f"in {self.MONTH}", out)
         self.assertEqual(self.ledger.modal_month_usd(self.MONTH), 0.12)
-        self.assertEqual(self.ledger.modal_rows(month="2026-12"), [])
+        self.assertEqual(self.ledger.modal_rows(month="2099-01"), [])
 
     def test_a_released_row_without_a_recorded_month_uses_the_requested_at_month(self):
         """Minor 2: an older ledger has no released_runs; the request's requested_at decides."""

@@ -4,12 +4,16 @@ score gate (fresh, >= 80, on the actual takes), the exact-takes approval, the su
 gate and the exact-text check all stay; --accept-score and a score bed are refused."""
 import hashlib
 import json
+import shutil
 import subprocess
 import unittest
+from pathlib import Path
 from unittest import mock
 
-from eav import cli, narration_bundle, quality
+from eav import cli, mix, narration_bundle, quality
 from eav.record import Record
+from tests import _media as media
+from tests import test_eleven_import as tei
 from tests import test_quality
 from tests.test_cli import run
 
@@ -276,3 +280,397 @@ class NarrationOnlyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class V2ApprovalTests(tei._Title):
+    """ElevenLabs plan Task 4: approval v2 (ElevenLabs engine, score bed, frames, the owner's full listen) and the
+    before-film audiobook with its score. A v1 approval (a Parler title) still builds as before (NarrationOnlyTests)."""
+
+    def setUp(self):
+        super().setUp()
+        self.out, self.b = self.d / "review", self.d / "b"
+        self.job_id = self.man = None
+
+    # ---------------------------------------------------------------- helpers
+    def prepared(self, score=True):
+        """The imported v2 job (frames included), scored, the owner's record naming it."""
+        rec, self.job_id, self.man = self.imported()
+        if score:
+            code, out = tei.run("score", self.job_id, "--root", self.root)
+            self.assertEqual(code, 0, out)
+        return self
+
+    def state(self):
+        rec = Record.load(self.root)
+        return cli._quality_state(rec, cli._find(rec, self.job_id), actual=True)
+
+    def scores(self):
+        d = self.d / "scores"
+        if not d.exists():
+            d.mkdir()
+            for u in ("u-1", "u-2"):
+                media.noise_wav(d / f"{u}.wav", 12)
+        return d
+
+    def bundle(self, *argv):
+        # the fixture speech is a few seconds with no loudness range: the 4-8 LU gate is tested in test_mix
+        with mock.patch.object(mix, "LRA_LU", (0.0, 60.0)):
+            return tei.run("bundle-audio", "--root", self.root, *argv)
+
+    def review(self, *extra, out=None):
+        return self.bundle("--review", "--out", out or self.out, *extra)
+
+    def score_flags(self):
+        return ("--score-dir", self.scores(), "--score-route", "vcsl")
+
+    def review_hash(self, *extra):
+        code, out = self.review(*(extra or self.score_flags()))
+        self.assertEqual(code, 0, out)
+        return json.loads((self.out / "review.json").read_text())["file_sha256"]
+
+    def owner_line(self, extra=""):
+        st = self.state()
+        owner = self.d / "docs" / "OWNER_TASKS.md"
+        owner.parent.mkdir(parents=True, exist_ok=True)
+        owner.write_text(f"# Owner tasks\n\n- Approve all: {self.job_id} takes {st['digest'][:12]} (score "
+                         f"{st['score']:.1f})\n" + extra, encoding="utf-8")
+
+    def approve(self, listen_sha=None, bed=True, **over):
+        """maison/narration-only-approval.json, schema v2, as the owner's approval of the current takes and mix."""
+        st = self.state()
+        rec = Record.load(self.root)
+        voices = [e["detail"] for e in rec.data["events"] if e["result"] == "job_target"][-1]["voices"]
+        doc = {"schema": narration_bundle.APPROVAL_SCHEMA_V2, "edition_slug": rec.data["title_slug"],
+               "engine": "elevenlabs", "voices": voices,
+               "jobs": [{"job_id": self.job_id, "takes_set_sha256": st["digest"], "score": st["score"]}],
+               "score_bed": ({"route": "vcsl", "score_sha256": {
+                   u: hashlib.sha256((self.scores() / f"{u}.wav").read_bytes()).hexdigest() for u in ("u-1", "u-2")}}
+                             if bed else None),
+               "frames": {f["kind"]: f["audio_sha256"] for f in self.man["frames"]},
+               "owner_listen": {"listened_in_full": True, "review_item": "monday-2026-12-01-selfish-giant",
+                                "file_sha256": listen_sha},
+               "narration_approval": {"quote": "Approve the Selfish Giant", "recorded_in": "docs/OWNER_TASKS.md"},
+               "release_decision": {"quote": "Go with the score", "recorded_in": "docs/OWNER_TASKS.md"},
+               "by": "owner (Earnalism)", "at": "2026-12-01"}
+        for k, v in over.items():
+            doc[k] = v
+        path = self.root / "maison" / narration_bundle.APPROVAL_FILE
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+        self.owner_line()
+        return doc
+
+    def ready(self):
+        """prepared + a review the owner listened to + the v2 approval naming its hash."""
+        self.prepared()
+        sha = self.review_hash()
+        self.approve(listen_sha=sha)
+        return sha
+
+    def build(self, *extra, flags=True):
+        return self.bundle("--narration-only", "--out", self.b, *(extra or (self.score_flags() if flags else ())))
+
+    def draft(self):
+        return json.loads((self.root / "maison" / cli.EVIDENCE_DRAFT).read_text())
+
+    def assertNothingBuilt(self):
+        self.assertFalse(self.b.exists() and any(self.b.iterdir()))
+        self.assertFalse((self.root / "maison" / cli.EVIDENCE_DRAFT).exists())
+        self.assertNotIn(("bundle_audio", "narration_only"),
+                         [(e["stage"], e["result"]) for e in Record.load(self.root).data["events"]])
+
+    # ---------------------------------------------------------------- tests
+    def test_v2_with_score_bed_builds_audiobook(self):
+        sha = self.ready()
+        code, out = self.build()
+        self.assertEqual(code, 0, out)
+        draft = self.draft()
+        self.assertIs(draft["dry_narration"], False)
+        self.assertEqual(draft["music"]["route"], "vcsl")
+        self.assertEqual(draft["music"]["licence"], "CC0-1.0")
+        self.assertIn("throughout", draft["music"]["mix"])
+        self.assertEqual(sorted(draft["music"]["score_sha256"]), ["u-1", "u-2"])
+        prov = json.loads((self.b / "timing.json").read_text())["provenance"]
+        self.assertEqual(prov["profile"], "audiobook")
+        # the frames' hashes: the job's own spoken title, author and closing
+        self.assertEqual(prov["frame_units_sha256"], {f["kind"]: f["audio_sha256"] for f in self.man["frames"]})
+        for row in prov["units"].values():
+            self.assertEqual(row["mastered_with"], "eav.mix.master_audiobook")
+            self.assertGreaterEqual(row["bed_under_voice_lu"], 24.0)
+            self.assertIsNotNone(row["score_sha256"])
+        rel = draft["narration_only_release"]
+        self.assertEqual(rel["approval_schema"], narration_bundle.APPROVAL_SCHEMA_V2)
+        self.assertEqual(rel["score_bed"]["route"], "vcsl")
+        self.assertIs(rel["score_bed"]["throughout"], True)
+        self.assertIs(rel["films_required"], False)
+        self.assertEqual(rel["frames_sha256"], prov["frame_units_sha256"])
+        self.assertEqual(rel["owner_listen"]["file_sha256"], sha)
+        narr = draft["narration"]
+        self.assertEqual((narr["engine"], narr["model"], narr["job_id"]), ("elevenlabs", "eleven_v3", self.job_id))
+        self.assertEqual(narr["takes_set_sha256"], self.state()["digest"])
+        self.assertEqual(narr["credits"], self.man["credits"])
+        self.assertEqual(narr["approval_sha256"], rel["approval_sha256"])
+        ev = [e for e in Record.load(self.root).data["events"] if (e["stage"], e["result"]) == ("bundle_audio", "narration_only")][-1]
+        self.assertEqual(ev["detail"]["review_sha256"], sha)
+        self.assertEqual(sorted(p.name for p in self.b.iterdir()), ["timing.json", "unit-001.mp3", "unit-002.mp3"])
+
+    def test_the_bundle_is_the_mix_the_owner_heard(self):
+        """The review mix is the chapter MP3s joined: same bytes in, same file out, run after run."""
+        sha = self.ready()
+        code, out = self.build()
+        self.assertEqual(code, 0, out)
+        joined = self.d / "joined.mp3"
+        narration_bundle._concat(cli, sorted(self.b.glob("unit-*.mp3")), joined)
+        self.assertEqual(cli.sha256_file(joined), sha)
+        self.assertEqual(cli.sha256_file(self.out / "review-mix.mp3"), sha)
+
+    def test_v2_without_a_score_bed_is_a_dry_audiobook_with_frames(self):
+        self.prepared()
+        code, out = self.review()
+        self.assertEqual(code, 0, out)
+        sha = json.loads((self.out / "review.json").read_text())["file_sha256"]
+        self.approve(listen_sha=sha, bed=False)
+        code, out = self.build(flags=False)
+        self.assertEqual(code, 0, out)
+        draft = self.draft()
+        self.assertIs(draft["dry_narration"], True)
+        self.assertIsNone(draft["music"])
+        self.assertIsNone(draft["narration_only_release"]["score_bed"])
+        self.assertEqual(sorted(draft["narration_only_release"]["frames_sha256"]), ["author", "closing", "title"])
+
+    def test_v2_refuses_without_full_listen(self):
+        sha = self.ready()
+        for bad in ({"listened_in_full": False}, {"listened_in_full": "true"}, {}):
+            with self.subTest(bad=bad):
+                self.approve(listen_sha=sha, owner_listen={"review_item": "m-1", "file_sha256": sha, **bad})
+                code, out = self.build()
+                self.assertEqual(code, 2, out)
+                self.assertIn("listened_in_full", out)
+                self.assertNothingBuilt()
+        self.approve(listen_sha=sha, owner_listen=None)
+        code, out = self.build()
+        self.assertEqual(code, 2, out)
+        self.assertIn("listened_in_full", out)
+        self.assertNothingBuilt()
+
+    def test_v2_refuses_a_listen_of_another_file(self):
+        self.ready()
+        self.approve(listen_sha="0" * 64)
+        code, out = self.build()
+        self.assertEqual(code, 2, out)
+        self.assertIn("not the mix the owner heard in full", out)
+        self.assertNothingBuilt()
+        self.approve(listen_sha="not-a-hash")
+        code, out = self.build()
+        self.assertEqual(code, 2, out)
+        self.assertIn("file_sha256", out)
+        self.assertNothingBuilt()
+
+    def test_review_writes_mix_only(self):
+        self.prepared()
+        before = sorted(str(p.relative_to(self.root)) for p in self.root.rglob("*") if p.is_file())
+        events = len(Record.load(self.root).data["events"])
+        arts = len(Record.load(self.root).data["artifacts"])
+        code, out = self.review(*self.score_flags())
+        self.assertEqual(code, 0, out)
+        self.assertEqual(sorted(p.name for p in self.out.iterdir()), ["review-mix.mp3", "review-mix.sha256", "review.json"])
+        sha = cli.sha256_file(self.out / "review-mix.mp3")
+        self.assertEqual((self.out / "review-mix.sha256").read_text().split()[0], sha)
+        doc = json.loads((self.out / "review.json").read_text())
+        self.assertEqual((doc["schema"], doc["file_sha256"], doc["bed_throughout"]),
+                         (narration_bundle.REVIEW_SCHEMA, sha, True))
+        self.assertEqual(doc["jobs"][0]["job_id"], self.job_id)
+        self.assertEqual([c["unit_id"] for c in doc["chapters"]], ["u-1", "u-2"])
+        self.assertEqual(doc["chapters"][1]["start_s"], doc["chapters"][0]["end_s"])
+        self.assertAlmostEqual(doc["duration_s"], doc["chapters"][-1]["end_s"], places=2)
+        # nothing under the title's root changed: no maison/bundle, no evidence draft, no event, no artifact
+        self.assertEqual(sorted(str(p.relative_to(self.root)) for p in self.root.rglob("*") if p.is_file()), before)
+        rec = Record.load(self.root)
+        self.assertEqual((len(rec.data["events"]), len(rec.data["artifacts"])), (events, arts))
+        self.assertFalse((self.root / "maison" / cli.EVIDENCE_DRAFT).exists())
+        self.assertFalse((self.root / "maison" / "bundle").exists())
+        # a decodable MP3 that carries the disclosure and the title's whole audio
+        probe = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_name",
+                                           "-of", "json", str(self.out / "review-mix.mp3")], check=True,
+                                          capture_output=True, text=True).stdout)
+        self.assertEqual(probe["streams"][0]["codec_name"], "mp3")
+        self.assertAlmostEqual(float(probe["format"]["duration"]), doc["duration_s"], delta=0.3)
+
+    def test_review_needs_no_approval_and_is_repeatable(self):
+        self.prepared()
+        self.assertFalse((self.root / "maison" / narration_bundle.APPROVAL_FILE).exists())
+        sha = self.review_hash()
+        shutil.rmtree(self.out)
+        self.assertEqual(self.review_hash(), sha)   # the same takes, score and frames give the same file
+        shutil.rmtree(self.out)
+        other = self.review_hash("--score-dir", self.scores(), "--score-route", "vcsl", "--frame-dir", self.frames_copy())
+        self.assertEqual(other, sha)   # byte-identical frames in --frame-dir change nothing
+
+    def frames_copy(self):
+        d = self.d / "frames"
+        d.mkdir(exist_ok=True)
+        for f in self.man["frames"]:
+            shutil.copyfile(self.root / f["audio"], d / f"{f['kind']}.wav")
+        return d
+
+    def test_review_still_holds_the_score_gate(self):
+        self.prepared(score=False)
+        code, out = self.review(*self.score_flags())
+        self.assertEqual(code, 2, out)
+        self.assertIn("quality score", out)
+        self.assertFalse(self.out.exists())
+
+    def test_review_refuses_accept_score_and_a_film_profile(self):
+        self.prepared()
+        code, out = self.review("--accept-score", "70")
+        self.assertEqual(code, 2, out)
+        self.assertIn("no accepted score", out)
+        code, out = self.review("--profile", "film")
+        self.assertEqual(code, 2, out)
+        self.assertIn("audiobook profile", out)
+        self.assertFalse(self.out.exists())
+
+    def test_v1_still_refuses_score(self):
+        """A v1 approval takes no score bed, and a v1 file never builds the v2 audiobook (regression)."""
+        self.prepared()
+        self.approve(listen_sha="0" * 64)
+        doc = json.loads((self.root / "maison" / narration_bundle.APPROVAL_FILE).read_text())
+        v1 = {"schema": narration_bundle.APPROVAL_SCHEMA, "edition_slug": doc["edition_slug"], "jobs": doc["jobs"],
+              "narration_approval": doc["narration_approval"], "release_decision": doc["release_decision"]}
+        (self.root / "maison" / narration_bundle.APPROVAL_FILE).write_text(json.dumps(v1), encoding="utf-8")
+        for extra in (("--score-dir", self.scores()), ("--score-route", "vcsl"), ("--accept-score", "90")):
+            code, out = self.bundle("--narration-only", "--out", self.b, *extra)
+            self.assertEqual(code, 2, out)
+            self.assertIn("no accepted score" if extra[0] == "--accept-score" else "no score bed", out)
+            self.assertNothingBuilt()
+        # without score flags the v1 approval builds the film-level dry master as before: no score, no frames
+        code, out = self.bundle("--narration-only", "--out", self.b, "--frame-dir", self.d / "x")
+        self.assertEqual(code, 0, out)
+        draft = self.draft()
+        self.assertIs(draft["dry_narration"], True)
+        self.assertIsNone(draft["narration_only_release"]["score_bed"])
+        self.assertNotIn("owner_listen", draft["narration_only_release"])
+        self.assertEqual(json.loads((self.b / "timing.json").read_text())["provenance"].get("profile"), None)
+
+    def test_stale_takes_refused(self):
+        sha = self.ready()
+        st = self.state()
+        # the approval names other takes than the current ones
+        self.approve(listen_sha=sha)
+        doc = json.loads((self.root / "maison" / narration_bundle.APPROVAL_FILE).read_text())
+        doc["jobs"][0]["takes_set_sha256"] = "f" * 64
+        (self.root / "maison" / narration_bundle.APPROVAL_FILE).write_text(json.dumps(doc), encoding="utf-8")
+        code, out = self.build()
+        self.assertEqual(code, 2, out)
+        self.assertIn("approves takes_set_sha256", out)
+        self.assertIn(st["digest"], out)
+        self.assertNothingBuilt()
+        # a take changes after the score and the owner's listen: the score is of other takes than the current ones
+        self.approve(listen_sha=sha)
+        wavs = sorted((self.root / "narration" / self.job_id).glob("*.wav"))
+        self.assertTrue(wavs)
+        tei.write_wav(wavs[0], tei._voiced(1.5, 210.0, 98))
+        code, out = self.build()
+        self.assertEqual(code, 2, out)
+        self.assertIn("other takes than the current ones", out)
+        self.assertNothingBuilt()
+        code, out = self.review(*self.score_flags(), out=self.d / "review2")
+        self.assertEqual(code, 2, out)
+        self.assertFalse((self.d / "review2").exists())
+
+    def test_v2_refuses_other_score_frames_engine_or_voices(self):
+        sha = self.ready()
+        good = json.loads((self.root / "maison" / narration_bundle.APPROVAL_FILE).read_text())
+        cases = {
+            "route": ({"score_bed": {**good["score_bed"], "route": "ace-step:x"}}, "score route"),
+            "score hash": ({"score_bed": {"route": "vcsl", "score_sha256": {"u-1": "0" * 64, "u-2": "1" * 64}}},
+                           "score hashes"),
+            "no bed approved": ({"score_bed": None}, "score_bed null"),
+            "frames": ({"frames": {**good["frames"], "closing": "2" * 64}}, "approves frames"),
+            "engine": ({"engine": "parler"}, "engine"),
+            "voices": ({"voices": {"narrator": "x"}}, "voices"),
+            "no voices": ({"voices": []}, "no voices"),
+            "no review item": ({"owner_listen": {**good["owner_listen"], "review_item": ""}}, "review_item"),
+        }
+        for name, (over, why) in cases.items():
+            with self.subTest(name):
+                self.approve(listen_sha=sha, **over)
+                code, out = self.build()
+                self.assertEqual(code, 2, out)
+                self.assertIn(why, out)
+                self.assertNothingBuilt()
+        # the approval names a bed, but the build has none
+        self.approve(listen_sha=sha)
+        code, out = self.build(flags=False)
+        self.assertEqual(code, 2, out)
+        self.assertIn("score_bed set", out)
+        self.assertNothingBuilt()
+
+    def test_v2_refuses_changed_score_files_and_other_frames(self):
+        sha = self.ready()
+        media.noise_wav(self.scores() / "u-2.wav", 13)   # another bed than the one the owner heard
+        code, out = self.build()
+        self.assertEqual(code, 2, out)
+        self.assertIn("score hashes", out)
+        self.assertNothingBuilt()
+        media.noise_wav(self.scores() / "u-2.wav", 12)
+        d = self.frames_copy()
+        tei.write_wav(d / "closing.wav", tei._voiced(1.0, 300.0, 5))
+        code, out = self.build("--score-dir", self.scores(), "--score-route", "vcsl", "--frame-dir", d)
+        self.assertEqual(code, 2, out)
+        self.assertIn("not the closing frame of the narration", out)
+        self.assertNothingBuilt()
+
+    def test_v2_refuses_a_bundle_that_is_not_the_reviewed_mix(self):
+        """The review hash covers the audio: a changed bed, even one whose approval hashes were also updated."""
+        sha = self.ready()
+        media.noise_wav(self.scores() / "u-1.wav", 14, colour="white")
+        self.approve(listen_sha=sha)            # the score hashes now match the new bed, the review hash does not
+        code, out = self.build()
+        self.assertEqual(code, 2, out)
+        self.assertIn("not the mix the owner heard in full", out)
+        self.assertNothingBuilt()
+
+    def test_a_withdrawn_job_is_never_approved(self):
+        sha = self.ready()
+        self.owner_line(f"      - withdrawn: {self.job_id} (selfish-giant)\n")
+        code, out = self.build()
+        self.assertEqual(code, 2, out)
+        self.assertIn("withdraws", out)
+        self.assertNothingBuilt()
+
+    def test_owner_approval_reads_v2(self):
+        """`_owner_approval` (scene-voice refusals 4, 5) reads the v2 file as it reads v1: no schema check, and a
+        `withdrawn:` line still voids the job."""
+        sha = self.ready()
+        st = self.state()
+        ap = cli._owner_approval(self.root, self.job_id, st["digest"])
+        self.assertTrue(ap["ok"] and ap["exists"] and ap["file"])
+        self.assertEqual(ap["file_digests"], [st["digest"]])
+        self.assertEqual(ap["approved"], st["digest"])
+        self.assertFalse(ap["withdrawn"])
+        other = cli._owner_approval(self.root, "narration-elevenlabs-00000000", st["digest"])
+        self.assertFalse(other["ok"] or other["exists"])
+        self.owner_line(f"      - withdrawn: {self.job_id} (selfish-giant)\n")
+        ap = cli._owner_approval(self.root, self.job_id, st["digest"])
+        self.assertTrue(ap["withdrawn"])
+        self.assertFalse(ap["ok"] or ap["exists"])
+        self.assertIsNone(ap["approved"])
+
+    def test_v2_is_not_for_parler_titles(self):
+        self.prepared()
+        with mock.patch.object(cli, "_engine", return_value="parler"):
+            code, out = self.review(*self.score_flags())
+        self.assertEqual(code, 2, out)
+        self.assertIn("ElevenLabs", out)
+        self.assertFalse(self.out.exists())
+
+    def test_a_score_flag_pair_is_needed_together(self):
+        self.prepared()
+        code, out = self.review("--score-dir", self.scores())
+        self.assertEqual(code, 2, out)
+        self.assertIn("both", out)
+        code, out = self.review("--score-dir", self.d / "empty", "--score-route", "vcsl")
+        self.assertEqual(code, 2, out)
+        self.assertIn("no chapter score", out)
+        self.assertFalse(self.out.exists())

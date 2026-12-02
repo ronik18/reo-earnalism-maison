@@ -53,8 +53,8 @@
                          (read-only: the film's R1-minimum plan priced batched; Modal within the title's remaining
                          cap, the rest in Colab CU against the title and month caps; --record is the owner's)
   python3 -m eav.cli scene-voice <narration job> --root <dir> --film N [--rates <rates.json>]
-                         (owner-approved Parler narration: the film's current job, freshly scored >= 80, named with
-                         its takes in docs/OWNER_TASKS.md; every scene sliced from the Listen track with a 0.85 s
+                         (owner-approved narration, any engine the quality gate holds: the film's current job, freshly
+                         scored >= 80, named with its takes in docs/OWNER_TASKS.md; every scene sliced from the Listen track with a 0.85 s
                          lead-in and a 2 s tail into film/film-NN/voice/<scene>.wav, its manifest and timing)
   python3 -m eav.cli job film_clips --root <dir> --rates <rates.json> --resume <job_id> [--from <partial download>]
                          (reserves the rest of a job a hard stop cut short, then writes its resume notebook)
@@ -296,7 +296,7 @@ from pathlib import Path, PureWindowsPath
 
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
 from . import adopt, calibrate, cliptouch, cue, facegate, glide, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotplan, touchup, voicecheck
-from . import (cast, eleven, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, narration_join, preview,
+from . import (cast, eleven, eleven_import, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, narration_join, preview,
                quality, social)
 from .record import Record, sha256_file
 from .text import estimate_seconds, sentences
@@ -671,7 +671,10 @@ def _unit_texts(rec, target) -> dict:
     m = re.fullmatch(r"film-0*([1-9][0-9]*)", str(target or ""))
     if not m:
         return {}
-    plan = _plan(rec)
+    try:
+        plan = _plan(rec)
+    except Stop:
+        return {}
     films = plan["plan"]["films"]
     n = int(m.group(1))
     if n > len(films):
@@ -1128,7 +1131,17 @@ def _measured_track(rec, units, job, out: Path):
                  for u in units]
         room = summary["expressive"]["room_tone"]
     tidied = {}
-    timing = film.narration_track(units, wav_dir, out, room=room, tidied=tidied)
+    take_room = None
+    if not room and any("gap_after" in r for r in rows.values()):
+        # an ElevenLabs v2 job: one continuous take, with §7 room-tone seams where a take seam is a unit edge
+        try:
+            take_room = jobunits.room_tone(summary, rec.root)
+        except ValueError as e:
+            raise Stop(f"the room tone of {job['job_id']} cannot be used: {e}",
+                       "Fix the room_tone of its take manifest cast, or drop it for the default")
+        timing = jobunits.take_track(units, rows, wav_dir, out, take_room)
+    else:
+        timing = film.narration_track(units, wav_dir, out, room=room, tidied=tidied)
     provenance = {"method": "eav.film.narration_track", "measured_with": "ffprobe",
                   "narration_job_id": job["job_id"],
                   "wav_sha256": {u["unit_key"]: sha256_file(film.unit_wav(wav_dir, u["unit_key"]))
@@ -1156,6 +1169,12 @@ def _measured_track(rec, units, job, out: Path):
                                      "take_ids": [s.get("take_id") for s in rows[u["unit_key"]]["segments"]]}
                      for u in units if len(rows.get(u["unit_key"], {}).get("segments") or []) > 1
                      and rows[u["unit_key"]].get("segment_gaps_ms")}
+            if take_room:
+                provenance["take_track"] = {
+                    "method": "eav.jobunits.take_track", "room_tone": take_room,
+                    "edge_keep_ms": round(passages.EDGE_KEEP_S * 1000),
+                    "gaps_ms": {u["unit_key"]: rows[u["unit_key"]]["gap_after"] for u in units[:-1]
+                                if (rows.get(u["unit_key"]) or {}).get("gap_after", {}).get("ms")}}
             if seams:
                 provenance["speaker_seams"] = seams
                 provenance["speaker_seams_rule"] = ("room tone joined at take seams inside the unit WAV "
@@ -1275,6 +1294,20 @@ def _expressive(rec, job) -> bool:
     return jobunits.expressive(summary)   # an ElevenLabs job is gated (cast.gated), never expressive
 
 
+def _engine(job) -> str:
+    """The engine of a narration job (a group's too): parler unless its job_target event names another."""
+    return (job or {}).get("engine") or "parler"
+
+
+def _gated(rec, job) -> bool:
+    """The job's takes are held by the quality gate (ElevenLabs plan Task 3): Parler's expressive layer, or an
+    ElevenLabs job (cast.gated: a v2 manifest, or a v1 one such as bicharak's 0bca7520). The one gate helper:
+    _quality_state, the import's score and status all ask it. `_expressive` stays for what only Parler's expressive
+    layer does (_measured_track's tidy and levelling, the score's expressive argument)."""
+    _, summary = _job_units(rec, job)
+    return jobunits.gated(summary)
+
+
 def _takes_sha256(rec, job, keys, actual=False) -> dict:
     """unit_key -> sha256 of the take the mix uses now (redone takes included): as recorded at
     import (cheap: next/status), or of the files on disk (actual: the gates)."""
@@ -1288,6 +1321,12 @@ def _takes_sha256(rec, job, keys, actual=False) -> dict:
             out[k] = None
             continue
         out[k] = sha256_file(p) if actual else recorded.get(_rel(rec, p))
+    # an ElevenLabs v2 job's spoken frames count too (ruling 30 Nov): a frame redo voids an approval
+    for kind, f in eleven_import.frames_in_use(sys.modules[__name__], rec, job).items():
+        audio = (f.get("post") or {}).get("audio") or f["audio"]
+        want = (f.get("post") or {}).get("audio_sha256") or f["audio_sha256"]
+        p = rec.root / audio
+        out[f"frame:{kind}"] = (sha256_file(p) if p.is_file() else None) if actual else want
     return out
 
 
@@ -1314,6 +1353,54 @@ def _redo_history(rec, job):
     return rounds, pending
 
 
+def _take_manifests(rec, job) -> list:
+    """The take manifests (v1 or v2) an ElevenLabs job's takes are in now, oldest first: its own, then its live redo
+    jobs' (a redo job's take replaces the one with the same id). [] for a Parler job or a group."""
+    if job is None or job.get("kind") != "narration" or job.get("redo") or job.get("chunk") or job.get("of") \
+            or job.get("inputs_zip") or job.get("adopted") or not job.get("manifest"):
+        return []
+    out = []
+    jobs = [job] + sorted((j for j in _jobs(rec) if j["redo"] and j["redo"]["source_job_id"] == job["job_id"]
+                           and j["imported"] and not j["retired"]), key=lambda j: j["order"])
+    for j in jobs:
+        data = jobunits.manifest_data(j["manifest"]) if j.get("manifest") and not j.get("inputs_zip") else None
+        if data is None or data.get("schema") not in (jobunits.V1, jobunits.V2):
+            break
+        out.append(data)
+    return out
+
+
+def _voicecheck_state(rec, job) -> dict:
+    """The voicecheck of the takes of an ElevenLabs v2 job as it stands (jobunits.voicecheck_state): a take that
+    failed and was not accepted after listening holds the gate. Nothing to gate for Parler and v1 jobs."""
+    return jobunits.voicecheck_state(_take_manifests(rec, job) if _engine(job) != "parler" else [])
+
+
+def _pause_units(rec, job) -> set:
+    """The units of an ElevenLabs job that may hold the longer tagged silence (jobunits.pause_units): a pause tag
+    inside their words in the take script, or opening one of the film's headings."""
+    manifests = _take_manifests(rec, job)
+    if not manifests:
+        return set()
+    rows, _ = _job_units(rec, job)
+    headings = []
+    try:
+        plan = _plan(rec)
+        m = re.fullmatch(r"film-0*([1-9][0-9]*)", str(job.get("target") or ""))
+        for sc in plan["plan"]["films"][int(m.group(1)) - 1]["scenes"] if m else []:
+            headings += list(_scene_text(sc, plan["language"])[1])
+    except (Stop, OSError, KeyError, IndexError, ValueError):
+        headings = []
+    return jobunits.pause_units(manifests, rec.root, rows, headings)
+
+
+def _score_hint(job, r, redo=True) -> str:
+    """The command that scores a job again: Parler's builds its redo jobs with --rates/--redo; an ElevenLabs job has
+    no such builder (its redo is eleven reserve --redo, printed with the flagged lines)."""
+    return (f"{PROG} score {job['job_id']} {r}"
+            + (" --rates <rates.json>" + (" --redo" if redo else "") if _engine(job) == "parler" else ""))
+
+
 def _holders(rec, job, keys) -> dict:
     """unit_key -> the job or chunk whose take it is (what --redo-units names)."""
     return {k: next((c["job_id"] for c in job["chunks"]
@@ -1322,13 +1409,44 @@ def _holders(rec, job, keys) -> dict:
 
 
 def _redo_specs(rec, job, result) -> list:
-    """[(chunk id, [unit keys])]: one --redo-units per chunk holding redo lines."""
+    """[(chunk id, [unit keys])]: one --redo-units per chunk holding redo lines (a Parler job; an ElevenLabs job's
+    redo is a take, _redo_commands)."""
+    if _engine(job) != "parler":
+        return []
     keys = quality.redo_keys(result)
     holder = _holders(rec, job, keys)
     return [(c, [k for k in keys if holder[k] == c]) for c in dict.fromkeys(holder[k] for k in keys)]
 
 
+def _eleven_redo_commands(rec, job, result) -> list:
+    """The ElevenLabs redo of the flagged lines (ElevenLabs plan Task 3): a take is voiced again, never a unit. For
+    each take holding a line to redo, `eleven reserve --redo <take_id>=owner:score-<flagged categories>`, then the
+    redo import (import-take --manifest ... --redo-of <job>). A v1 job (one take per scene, no per-take record) has
+    no redo route: [] (the lines go to the owner's listen)."""
+    rows, _ = _job_units(rec, job)
+    takes = {}
+    for f in result["flagged"]:
+        if f["unit_key"] not in quality.redo_keys(result):
+            continue
+        cats = {x["category"] for x in f["flags"]}
+        for seg in (rows.get(f["unit_key"]) or {}).get("segments") or []:
+            if seg.get("take_id"):
+                takes.setdefault(seg["take_id"], set()).update(cats)
+    if not takes:
+        return []
+    redo = " ".join(f"--redo {t}=owner:score-{'+'.join(sorted(c))}" for t, c in sorted(takes.items()))
+    m = re.fullmatch(r"film-0*([1-9][0-9]*)", str(job["target"] or ""))
+    film = f"film-{int(m.group(1)):02d}" if m else "<film-NN>"
+    return [f"{PROG} eleven reserve --ledger <elevenlabs-ledger.json> --plan <takes-plan.json> --scripts <scripts> "
+            f"--remaining <credits left> {redo}; generate and settle each, download it over its old file, then "
+            f"{PROG} import-take {film} --root {rec.root} --manifest <takes-plan.json> --scripts <scripts> "
+            f"--audio <audio> --engine elevenlabs --model eleven_v3 --eleven-ledger <elevenlabs-ledger.json> "
+            f"--redo-of {job['job_id']}"]
+
+
 def _redo_commands(rec, job, result) -> list:
+    if _engine(job) != "parler":
+        return _eleven_redo_commands(rec, job, result)
     return [f"{PROG} job narration --root {rec.root} --rates <rates.json> --redo-units {c}:{','.join(ks)}"
             for c, ks in _redo_specs(rec, job, result)]
 
@@ -1339,17 +1457,33 @@ def _latest_quality(rec, job_id):
                  and e["result"] == "scored" and e["detail"].get("job_id") == job_id), None)
 
 
+def _voicecheck_refusal(cmd, job, st, r) -> None:
+    """Refuse (exit 5) an ElevenLabs job with a take whose voicecheck failed and the owner did not accept after
+    listening (design §9.1): --accept-score never waives it; the take is voiced again, or the owner's --accept
+    (import-take, recorded) says it was heard."""
+    failed = ((st or {}).get("voicecheck") or {}).get("failed")
+    if failed:
+        listing = "; ".join(f"{f['take_id']} ({', '.join(f['failures'])})" for f in failed[:8])
+        raise Stop(f"QC failure: {cmd}: voicecheck failed on {len(failed)} take(s) of {job['job_id']}: {listing}",
+                   "Voice each again (eleven reserve --redo <take_id>=<codes>, then import-take --manifest "
+                   f"<takes-plan.json> --redo-of {job['job_id']}), or after the owner listens import it with "
+                   "--accept <take_id>=\"<reason>\"", code=5)
+
+
 def _quality_state(rec, job, actual=False):
-    """None for a job that is not expressive (never gated); else {event, fresh, score, passed,
-    accepted, result (the scored json with the redo history applied now), digest}."""
-    if not _expressive(rec, job):
+    """None for a job the quality gate does not hold (_gated: Parler's expressive layer or an ElevenLabs job); else
+    {event, fresh, score, passed, accepted, result (the scored json with the redo history applied now), digest,
+    voicecheck (an ElevenLabs v2 job's takes: {takes, failed, ran, words_not_run}; no failed take is the gate's)}.
+    `passed` needs a fresh score of at least QUALITY_MIN and no take whose voicecheck failed unaccepted."""
+    if not _gated(rec, job):
         return None
     rows, _ = _job_units(rec, job)
     digest = _takes_digest(_takes_sha256(rec, job, list(rows), actual))
     d = _latest_quality(rec, job["job_id"])
     st = {"event": d, "digest": digest, "fresh": bool(d) and d.get("takes_set_sha256") == digest,
-          "score": d.get("score") if d else None, "result": None, "accepted": False}
-    st["passed"] = st["fresh"] and quality.passed(st["score"])
+          "score": d.get("score") if d else None, "result": None, "accepted": False,
+          "voicecheck": _voicecheck_state(rec, job)}
+    st["passed"] = st["fresh"] and quality.passed(st["score"]) and not st["voicecheck"]["failed"]
     if st["fresh"]:
         try:
             st["result"] = quality.apply_redo_history(_json(rec.root / d["path"]), *_redo_history(rec, job))
@@ -1375,7 +1509,7 @@ _WITHDRAWN = re.compile(r"\s*-\s*withdrawn:\s*(.*)")   # the owner's record: "  
 
 def _owner_approval(root, job_id: str, digest: str) -> dict:
     """The one definition of "the owner approved these takes" (scene-voice refusals 4 and 5), shared by the gate
-    (_approved_take_set) and the cheap status reading (_parler_voice). Reads only:
+    (_approved_take_set) and the cheap status reading (_approved_voice). Reads only:
     {owner: the owner's record or None, line_ok: a line names job_id (whole id) with digest[:12], line_names: a line
     names job_id at all, file: maison/narration-only-approval.json exists, file_digests: the takes_set_sha256 it names
     for job_id (None when unreadable), ok: line_ok and (no file, or the file names exactly [digest]), exists: an
@@ -1427,12 +1561,14 @@ def _recorded_qc_accepted(rec, job_id: str, digest: str, keys: set) -> set:
 
 
 def _approved_take_set(rec, job_id: str, film: int, accept_qc=None) -> dict:
-    """The owner-approved Parler take set a film's scene voices are cut from (scene-voice, owner decision C,
-    30 Nov 2026): {job, digest, score, quality_path}. Refuses (exit 2, or 5 for a score below the gate) unless
-    job_id is the film's current narration, expressive, freshly scored at QUALITY_MIN or more on the actual takes
-    (redone units included), quality/<job>.json names the same takes_set_sha256, the owner's record has a line
-    with the job id and the digest's first 12 hex, and maison/narration-only-approval.json, when it exists,
-    names this job with the full digest. Nothing is written."""
+    """The owner-approved take set a film's scene voices are cut from (scene-voice, owner decision C, 30 Nov 2026;
+    any engine whose narration the quality gate holds: Parler's expressive layer or ElevenLabs takes): {job, digest,
+    score, quality_path}. Refuses (exit 2, or 5 for a score below the gate or a failed voicecheck) unless job_id is
+    the film's current narration, gated, freshly scored at QUALITY_MIN or more on the actual takes (redone units
+    included) with no take whose voicecheck failed unaccepted, quality/<job>.json names the same takes_set_sha256,
+    the owner's record has a line with the job id and the digest's first 12 hex, no `withdrawn: <job_id>` line
+    names it, and maison/narration-only-approval.json, when it exists, names this job with the full digest.
+    Loudness is the audiobook master's gate, not this one. Nothing is written."""
     from eav import narration_bundle  # lazy, as bundle-audio --narration-only dispatches to it
     target = _film_target(film)
     r = f"--root {rec.root}"
@@ -1445,17 +1581,18 @@ def _approved_take_set(rec, job_id: str, film: int, accept_qc=None) -> dict:
                    f"{PROG} scene-voice {job['job_id']} {r} --film {film}" if job else next_action(rec.root))
     st = _quality_state(rec, job, actual=True)
     if st is None:
-        raise Stop(f"{cmd}: narration {job_id} is not an expressive narration (no quality gate holds its "
-                   "takes): scene voices come only from the owner-approved Parler narration",
+        raise Stop(f"{cmd}: narration {job_id} is not a gated narration (no quality gate holds its "
+                   "takes): scene voices come only from an owner-approved, quality-gated narration",
                    f"Voice {target} with Eleven v4 (split-passages, import-take) instead")
     if not st["fresh"]:
         raise Stop(f"{cmd}: the quality score of {job_id} is "
                    + ("missing" if not st["event"] else
                       f"stale ({st['score']:.1f} was scored on other takes than the current ones)"),
-                   f"{PROG} score {job_id} {r} --rates <rates.json> --redo")
+                   _score_hint(job, r))
+    _voicecheck_refusal(cmd, job, st, r)
     if not st["passed"]:
         raise Stop(f"QC failure: {cmd}: narration quality {st['score']:.1f}/100 of {job_id} is below "
-                   f"{quality.QUALITY_MIN:g}", f"{PROG} score {job_id} {r} --rates <rates.json> --redo", code=5)
+                   f"{quality.QUALITY_MIN:g}", _score_hint(job, r), code=5)
     digest = st["digest"]
     qpath = rec.root / "quality" / f"{job_id}.json"
     try:
@@ -1464,7 +1601,7 @@ def _approved_take_set(rec, job_id: str, film: int, accept_qc=None) -> dict:
         qdigest = None
     if qdigest != digest:
         raise Stop(f"{cmd}: quality/{job_id}.json names takes_set_sha256 {qdigest!r}, not the current "
-                   f"takes {digest}", f"{PROG} score {job_id} {r} --rates <rates.json>")
+                   f"takes {digest}", _score_hint(job, r, redo=False))
     ask = (f"The owner approves the exact current takes first: a line in {OWNER_RECORD} naming {job_id} "
            f"with takes {digest[:12]}; never written for the owner")
     ap = _owner_approval(rec.root, job_id, digest)
@@ -1512,9 +1649,17 @@ def _score_job(rec, job) -> dict:
     rows, _ = _job_units(rec, job)
     if not rows:
         raise Stop(f"the job.json rows of {job['job_id']} cannot be read", "Report as a bug")
-    expressive_ = _expressive(rec, job)
+    textless = [k for k, r_ in rows.items() if not r_.get("text")]
+    if textless:   # a v1 take manifest keeps no unit text: it comes from plan.json (jobunits, via _unit_texts)
+        raise Stop(f"{job['job_id']}: {len(textless)} unit row(s) have no text ({', '.join(textless[:4])}"
+                   f"{'...' if len(textless) > 4 else ''}), so the score cannot measure their speaking rate; a "
+                   "take manifest v1 takes its unit text from plan.json",
+                   f"Restore plan.json for {job['target']} ({PROG} plan --root {rec.root}), then {PROG} score "
+                   f"{job['job_id']} --root {rec.root}")
+    expressive_, engine = _expressive(rec, job), _engine(job)
     wav_dir = _one_dir(rec, job)
-    result = quality.score_narration(list(rows.values()), wav_dir, _voices(rec, job), expressive_)
+    result = quality.score_narration(list(rows.values()), wav_dir, _voices(rec, job), expressive_, engine=engine,
+                                     pause_units=_pause_units(rec, job) if engine != "parler" else ())
     quality.apply_redo_history(result, *_redo_history(rec, job))
     takes = _takes_sha256(rec, job, list(rows), actual=True)
     replaced = _replacements(rec, job)
@@ -1558,7 +1703,30 @@ def _print_score(rec, job, result):
             print(f"    {f['unit_key']}" + (f" ({f['voice']})" if f.get("voice") else "")
                   + f": {f['chars']} chars; " + "; ".join(f"{x['category']}: {x['detail']}" for x in f["flags"])
                   + extra)
+    if _engine(job) != "parler":
+        vc = _voicecheck_state(rec, job)
+        if vc["takes"]:
+            print(f"  voicecheck: {vc['takes']} take(s), {len(vc['failed'])} failed"
+                  + (": " + "; ".join(f"{f['take_id']} ({', '.join(f['failures'])})" for f in vc["failed"][:8])
+                     if vc["failed"] else "")
+                  + (f"; the words check did not run on {len(vc['words_not_run'])} (the owner's full listen "
+                     "covers the words)" if vc["words_not_run"] else ""))
+        else:
+            print("  voicecheck: none on record (a take manifest v1 has no per-take voicecheck); the owner's full "
+                  "listen covers the takes")
+        for c in _redo_commands(rec, job, result) if not quality.passed(result["score"]) else []:
+            print(f"  to redo: {c}")
     print(f"  written: {rec.root / 'quality' / (job['job_id'] + '.json')}")
+
+
+def _voicecheck_next(job, st):
+    """The next step for an ElevenLabs job with a failed take (none: nothing failed)."""
+    failed = st["voicecheck"]["failed"]
+    if not failed:
+        return None
+    return (f"Voicecheck failed on {', '.join(f['take_id'] for f in failed[:8])}: voice each again "
+            f"(eleven reserve --redo <take_id>=<codes>, then import-take --manifest <takes-plan.json> --redo-of "
+            f"{job['job_id']}), or the owner listens and imports it with --accept <take_id>=\"<reason>\"")
 
 
 def _quality_next(rec, job, r, film_cmd=None):
@@ -1576,13 +1744,16 @@ def _quality_next(rec, job, r, film_cmd=None):
         if not st["fresh"]:
             return (f"{PROG} score {job['job_id']} {r} (the narration quality score, gate "
                     f"≥ {quality.QUALITY_MIN:g}, of the current takes; film, bundle-audio and preview "
-                    "refuse an expressive title without it)")
+                    "refuse a gated title without it)")
         cmds = _redo_commands(rec, job, st["result"])
         if cmds:
             return (f"Quality {st['score']:.1f}/100 is below {quality.QUALITY_MIN:g}: voice the flagged "
-                    f"lines again: {'; '.join(cmds)} (or {PROG} score {job['job_id']} {r} --rates "
-                    "<rates.json> --redo builds them); run and import them, then score again")
-        return None
+                    f"lines again: {'; '.join(cmds)}"
+                    + (f" (or {PROG} score {job['job_id']} {r} --rates <rates.json> --redo builds them)"
+                       if _engine(job) == "parler" else "") + "; run and import them, then score again")
+        return _voicecheck_next(job, st)
+    if st["voicecheck"]["failed"]:
+        return _voicecheck_next(job, st)
     n = len(st["result"]["flagged"])
     return (f"Quality {st['score']:.1f}/100 is below {quality.QUALITY_MIN:g} and none of its {n} flagged "
             f"line(s) is left to voice again (quality/{job['job_id']}.json). The owner listens to them; "
@@ -1590,9 +1761,10 @@ def _quality_next(rec, job, r, film_cmd=None):
 
 
 def _quality_gate(rec, job, args, cmd) -> dict:
-    """Refuse film/bundle-audio/preview of an expressive title whose narration has no current
-    score of at least QUALITY_MIN, unless the owner names the exact current score with
-    --accept-score (recorded). Titles without the expressive layer are never gated (None)."""
+    """Refuse film/bundle-audio/preview of a gated title (Parler's expressive layer, or ElevenLabs takes) whose
+    narration has no current score of at least QUALITY_MIN, or has a take whose voicecheck failed unaccepted
+    (never waived by --accept-score), unless the owner names the exact current score with --accept-score
+    (recorded). Other titles are never gated (None)."""
     given = getattr(args, "accept_score", None)
     st = _quality_state(rec, job, actual=True)
     if st is None:
@@ -1602,8 +1774,9 @@ def _quality_gate(rec, job, args, cmd) -> dict:
         raise Stop(f"{cmd}: narration {_used(job)} has "
                    + ("no quality score" if not st["event"] else
                       f"a quality score ({st['score']:.1f}) of other takes than the current ones")
-                   + f" (gate ≥ {quality.QUALITY_MIN:g} for an expressive title)",
-                   f"{PROG} score {job['job_id']} {r} --rates <rates.json> --redo")
+                   + f" (gate ≥ {quality.QUALITY_MIN:g} for a gated title)",
+                   _score_hint(job, r))
+    _voicecheck_refusal(cmd, job, st, r)
     if st["passed"]:
         if given is not None:
             raise Stop(f"--accept-score {given}: the current score {st['score']:.1f} already passes "
@@ -1614,8 +1787,8 @@ def _quality_gate(rec, job, args, cmd) -> dict:
         raise Stop(f"QC failure: {cmd}: narration quality {st['score']:.1f}/100 is below "
                    f"{quality.QUALITY_MIN:g}" + (f" (--accept-score {given} is not the current score)"
                                                  if given is not None else "")
-                   + f"; {len(redo)} chunk(s) with lines to redo (quality/{job['job_id']}.json)",
-                   f"{PROG} score {job['job_id']} {r} --rates <rates.json> --redo"
+                   + f"; {len(redo)} command(s) to redo lines (quality/{job['job_id']}.json)",
+                   _score_hint(job, r)
                    + ("" if redo else f" (nothing left to redo: the owner listens to the flagged lines "
                       f"and may pass --accept-score {st['score']:.1f})"), code=5)
     rec.event("quality", "accepted", {"job_id": job["job_id"], "score": st["score"],
@@ -1636,6 +1809,13 @@ def cmd_score(args):
     if quality.passed(result["score"]):
         print(f"--redo: nothing to build, the score passes {quality.QUALITY_MIN:g}.")
         return
+    if _engine(job) != "parler":   # an ElevenLabs line is a take: eleven reserve --redo, not a unit-redo job
+        cmds = _redo_commands(rec, job, result)
+        raise Stop(f"--redo builds Parler narration jobs (job narration --redo-units); {job['job_id']} is "
+                   f"{_engine(job)}: a flagged line is voiced again as a take, never built here",
+                   "; ".join(cmds) if cmds else
+                   "No line has a take to voice again (a take manifest v1 has one take per scene): the owner "
+                   "listens to the flagged lines and re-imports the title as a v2 job if they need voicing again")
     specs = _redo_specs(rec, job, result)
     if not specs:
         print("--redo: no line is left to voice again (each is pending, capped at "
@@ -1859,7 +2039,7 @@ def _import_quality(rec, job):
         else:
             logical = _source_logical(rec, job)
         if logical is None or not logical["imported"] or logical["retired"] \
-                or not str(logical["target"] or "").startswith("film-") or not _expressive(rec, logical):
+                or not str(logical["target"] or "").startswith("film-") or not _gated(rec, logical):
             return
         result = _score_job(rec, logical)
     except (Stop, OSError, KeyError, ValueError, subprocess.CalledProcessError) as e:
@@ -1883,8 +2063,8 @@ def _status_quality(rec):
         if st is None and d is None:
             continue
         head = f"  quality {g['job_id']} {g['target']}: "
-        if st is None:  # not expressive: never gated
-            print(head + f"{d['score']:.1f}/100 (not gated: no expressive layer)")
+        if st is None:  # not gated: neither Parler's expressive layer nor an ElevenLabs job
+            print(head + f"{d['score']:.1f}/100 (not gated: no expressive layer, not an ElevenLabs job)")
         elif not st["fresh"]:
             print(head + ("not scored yet" if d is None else f"{d['score']:.1f}/100 is STALE (the takes "
                           "changed since)") + f": {PROG} score {g['job_id']} --root {rec.root}")
@@ -2042,14 +2222,14 @@ def scene_state(rec, root, i, sid) -> tuple:
     r, t = f"--root {root}", _film_target(i)
     film_dir = root / "film" / t
     voice = film_dir / "voice" / f"{sid}.wav"
-    pv = _parler_voice(rec, root, t)
+    pv = _approved_voice(rec, root, t)
     if pv is not None:
         cmd = f"{PROG} scene-voice {pv['job_id']} {r} --film {i}"
         why = ("" if pv["ok"] else
                f"; the owner's approval names other takes than the current ones (now {pv['current'][:12]}, approved "
                f"{(pv['approved'] or 'none')[:12]}): the owner approves the current takes first")
         if not voice.is_file():
-            return "voice", (f"{cmd} (owner-approved Parler narration, takes {pv['current'][:12]}){why}")
+            return "voice", (f"{cmd} (owner-approved narration, takes {pv['current'][:12]}){why}")
     man_path = _scene_voice_manifest_path(film_dir, sid)
     if voice.is_file() and man_path.is_file():
         try:
@@ -2061,7 +2241,7 @@ def scene_state(rec, root, i, sid) -> tuple:
         if not current:
             return "voice", (f"Rebuild scene {sid}'s voice: its scene-voice manifest names other takes or another wav "
                              "than the current ones; "
-                             + (f"{cmd} (owner-approved Parler narration, takes {pv['current'][:12]}){why}"
+                             + (f"{cmd} (owner-approved narration, takes {pv['current'][:12]}){why}"
                                 if pv is not None else f"{PROG} scene-voice <the film's current narration job> {r} "
                                 f"--film {i} once the owner approves its takes"))
     if not voice.is_file():
@@ -2225,8 +2405,8 @@ def _scene_route(rec, root, sid) -> str:
     return scene_state(rec, root, i, sid)[1]
 
 
-def _parler_voice(rec, root, t):
-    """The owner-approved Parler narration of film t, read cheaply for status (scene-voice does the full gate on the
+def _approved_voice(rec, root, t):
+    """The owner-approved narration of film t (any engine the quality gate holds), read cheaply for status (scene-voice does the full gate on the
     actual takes): {"job_id", "current" (the digest of the takes as recorded at import, redone units included),
     "ok" (the owner approved exactly these takes: _owner_approval), "approved" (what the approval names, or None)}
     when an approval of the film's current narration is on record (_owner_approval "exists"); else None."""
@@ -2238,13 +2418,17 @@ def _parler_voice(rec, root, t):
     ap = _owner_approval(root, job["job_id"], current)
     if not ap["exists"]:
         return None
-    return {"job_id": job["job_id"], "current": current, "ok": ap["ok"], "approved": ap["approved"]}
+    return {"job_id": job["job_id"], "current": current, "ok": ap["ok"], "approved": ap["approved"],
+            "engine": _engine(job)}
+
+
+_parler_voice = _approved_voice   # the name before the narration became engine-neutral (ElevenLabs plan Task 3)
 
 
 def _scene_voice_argv(rec, root, i, t):
     """orchestrate's local scene-voice step of film i: its argv when the owner approved exactly the current takes,
-    else None (the owner approves first; without an approved Parler narration the voice is the operator's)."""
-    pv = _parler_voice(rec, root, t)
+    else None (the owner approves first; without an approved narration the voice is the operator's)."""
+    pv = _approved_voice(rec, root, t)
     if pv is None or not pv["ok"]:
         return None
     return ["scene-voice", pv["job_id"], "--root", str(root), "--film", str(i)]
@@ -2253,13 +2437,13 @@ def _scene_voice_argv(rec, root, i, t):
 def _cinematic(rec, root, t) -> bool:
     """Film t follows the cinematic flow (this branch: Eleven v4 passages, scene timing, shot plans, film --shots)
     once the title has chosen it: a voice.json, a shot plan or scene voice of the film, an imported take or a shots
-    film, or no imported narration yet (narration made stale by a rebase still counts as imported). A film whose imported Parler narration is current and has none of these follows
+    film, or no imported narration yet (narration made stale by a rebase still counts as imported). A film whose imported, approved-or-Parler narration is current and has none of these follows
     main's flow (quality score, stills, film, film score)."""
     film_dir = Path(root) / "film" / t
     if not _latest_job(rec, "narration", t) and not _stale_narration(rec, t):
         return True   # nothing narrated yet: the cinematic flow is the default (a rebase that made the imported
         # narration stale keeps the title on the flow it chose, below)
-    return (_parler_voice(rec, root, t) is not None   # owner decision C: films from the approved Parler narration
+    return (_approved_voice(rec, root, t) is not None   # owner decision C: films from the approved narration
             or (Path(root) / VOICE_SETTINGS).is_file() or (film_dir / "shots").is_dir()
             or (film_dir / "voice").is_dir()
             or any(a["kind"] == TAKE_JOB for a in rec.data["artifacts"])
@@ -7273,7 +7457,8 @@ def _qc_passed(rec) -> bool:
 
 
 def cmd_bundle_audio(args):
-    if getattr(args, "narration_only", False):  # owner decision 29 Nov 2026; logic in eav/narration_bundle.py
+    if getattr(args, "narration_only", False) or getattr(args, "review", False):
+        # owner decision 29 Nov 2026 (--review: ElevenLabs plan Task 4); logic in eav/narration_bundle.py
         from eav import narration_bundle
         return narration_bundle.cmd(args)
     rec = _record(args.root)
@@ -7368,6 +7553,8 @@ def _audiobook_cues(args, bed, n: int, count: int, unit: dict) -> dict:
             cues["part"] = bed
         if n == count:
             cues["outro"] = bed
+        if getattr(args, "bed_throughout", None) is True:
+            cues["under"] = bed   # owner Q1 = b (30 Nov 2026): also a quiet bed under the whole narration
     return cues
 
 
@@ -7563,6 +7750,10 @@ def _write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args):
                 _ff("-i", master, "-ar", 48000, "-ac", 2, "-c:a", "libmp3lame", "-b:a", "96k",
                     *film.disclosure_metadata(), mp3)
             dur_ms = round(film._duration(mp3) * 1000)
+            if isinstance(getattr(args, "unit_times", None), list):   # --review: each voice unit's place in the mix
+                args.unit_times += [{"unit_id": unit["unit_id"], "unit_key": t["unit_key"],
+                                     "start_s": round(t["start"] + offset, 3), "end_s": round(t["end"] + offset, 3)}
+                                    for t in timing]
             segs, sents, unmeasured, mapping = [], [], [], {}
             for p in unit["paragraphs"]:
                 times = [t for t, a in zip(timing, tags) if a == p["anchor_id"]]
@@ -7615,6 +7806,9 @@ def _write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args):
                 prov_units[unit["unit_id"]]["replaced_units"] = prov["replaced_units"]
                 run_ids += [v["job_id"] for v in prov["replaced_units"].values()
                             if v["job_id"] not in run_ids]
+    done = getattr(args, "after_chapters", None)   # narration_bundle: the review mix, or its check (before any record)
+    if callable(done) and done(bundle) is True:
+        return None
     ids = sorted(job_ids)
     provenance = {"method": "eav.film.narration_track" if ids else "eav.cli scene voices + scene-timing",
                   "measured_with": "ffprobe",
@@ -7641,8 +7835,12 @@ def _write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args):
         "dry_narration": bool(args.dry),
         "music": None if args.dry else {
             **_music_licence(args.score_route),
-            "mix": ("score bed at the opening, part changes and closing only, 24 LU under the voice, ducked "
-                    "6 dB with a 1.5 s release (eav.mix.master_audiobook, -18 LUFS)"
+            "mix": (("a quiet score bed throughout the narration (never under the title or author), and at the "
+                     "opening, part changes and closing, 24 LU under the voice, ducked a further 6 dB under "
+                     "speech with a 1.5 s release (eav.mix.master_audiobook, -18 LUFS)"
+                     if getattr(args, "bed_throughout", None) is True else
+                     "score bed at the opening, part changes and closing only, 24 LU under the voice, ducked "
+                     "6 dB with a 1.5 s release (eav.mix.master_audiobook, -18 LUFS)")
                     if args.profile == "audiobook" else
                     "per-chapter score bed, ducked under speech (eav.mix.duck_and_master, -16 LUFS)"),
             "score_sha256": {u: v["score_sha256"] for u, v in prov_units.items()}},
@@ -8675,7 +8873,7 @@ def cmd_scene_timing(args):
     if not voice.is_file():
         raise Stop(f"scene {args.scene} has no voice {voice}", next_action(rec.root))
     sv = _scene_voice_manifest_path(film_dir, args.scene)
-    if sv.is_file():   # built by scene-voice from the owner-approved Parler narration
+    if sv.is_file():   # built by scene-voice from the owner-approved narration
         return _scene_timing_from_scene_voice(rec, plan, sc, t, args.film, voice, sv)
     manifest_path = film_dir / "voice" / f"{args.scene}.passages.json"
     rows, breaths, bounds_ = [], [], []
@@ -8925,7 +9123,7 @@ def _build_scene_voices(rec, plan, film_no: int, ok: dict, td: Path) -> tuple:
 
 def cmd_scene_voice(args):
     """eav scene-voice <narration job> --film N (owner decision C, 30 Nov 2026): every scene voice of a film and its
-    timing, cut from the owner-approved Parler narration (_approved_take_set). The whole film track is rendered once
+    timing, cut from the owner-approved narration (_approved_take_set; Parler's expressive layer or ElevenLabs takes). The whole film track is rendered once
     with _measured_track (Listen's bundle-audio function), each scene is sliced from its first unit's start to its
     last unit's end, sample for sample, with a 0.85 s room-tone lead-in and a 2 s tail (scenevoice.slice_scene), and
     timed per unit (scenevoice.unit_rows). Every scene is built and checked in a temporary folder before any file
@@ -8949,7 +9147,7 @@ def cmd_scene_voice(args):
                 shutil.copyfile(src, p)
     if getattr(args, "rates", None):   # the same line film-estimate prints, from the timing just built
         print(_film_estimate_lines(rec, args.film, _json(args.rates), None, FILM_ESTIMATE_WAN_RES))
-    line = (f"{len(scs)} scene voice(s) of {t} from {job['job_id']} (owner-approved Parler narration, takes "
+    line = (f"{len(scs)} scene voice(s) of {t} from {job['job_id']} (owner-approved narration, takes "
             f"{digest[:12]}, score {ok['score']:.1f})")
     if not changed:
         print(f"Scene voices unchanged: {line}; nothing rewritten.")
@@ -8973,7 +9171,7 @@ STILLS_CANDIDATES_KEY = "stills_candidates"
 def stills_candidates(root, cfg=None) -> int:
     """Candidates per shot of a scene stills job (Task 8b, owner 30 Nov 2026: "1 candidate per shot"): the title's
     orchestrate.json stills_candidates (a whole number 1 to 3), else 1 for a title whose films take the owner-approved
-    Parler narration (_parler_title), else STILLS_CANDIDATES_PER_SHOT (3: বিচারক and every earlier title unchanged).
+    narration (_approved_title), else STILLS_CANDIDATES_PER_SHOT (3: বিচারক and every earlier title unchanged).
     ValueError naming the key for any other value."""
     cfg = _title_config(root) if cfg is None else cfg
     if STILLS_CANDIDATES_KEY in cfg:
@@ -8982,14 +9180,14 @@ def stills_candidates(root, cfg=None) -> int:
             raise ValueError(f"orchestrate.json {STILLS_CANDIDATES_KEY} must be a whole number from 1 to "
                              f"{STILLS_CANDIDATES_PER_SHOT}, not {n!r}")
         return n
-    if _parler_title(root):
+    if _approved_title(root):
         return 1
     return STILLS_CANDIDATES_PER_SHOT
 
 
-def _parler_title(root) -> bool:
-    """A title whose films take the owner-approved Parler narration: a scene-voice manifest exists, or a film's
-    current narration has an approval on record (_parler_voice), before scene-voice has run."""
+def _approved_title(root) -> bool:
+    """A title whose films take the owner-approved narration: a scene-voice manifest exists, or a film's
+    current narration has an approval on record (_approved_voice), before scene-voice has run."""
     root = Path(root)
     if any(root.glob("film/film-*/voice/*.scene-voice.json")):
         return True
@@ -8998,13 +9196,16 @@ def _parler_title(root) -> bool:
         films = _plan(rec)["plan"]["films"]
     except (OSError, ValueError, KeyError, Stop):
         return False
-    return any(_parler_voice(rec, root, _film_target(i)) is not None for i in range(1, len(films) + 1))
+    return any(_approved_voice(rec, root, _film_target(i)) is not None for i in range(1, len(films) + 1))
+
+
+_parler_title = _approved_title   # the name before the narration became engine-neutral
 
 
 def stills_candidates_set(root, cfg=None) -> bool:
-    """Whether the candidates per shot come from the title (its key, or the Parler default), not the default 3."""
+    """Whether the candidates per shot come from the title (its key, or the approved-narration default), not the default 3."""
     cfg = _title_config(root) if cfg is None else cfg
-    return STILLS_CANDIDATES_KEY in cfg or _parler_title(root)
+    return STILLS_CANDIDATES_KEY in cfg or _approved_title(root)
 
 
 def _film_estimate(rec, film_no: int, rates: dict, candidates=None, wan_res=FILM_ESTIMATE_WAN_RES, docs=None,
@@ -9128,9 +9329,9 @@ def cmd_film_estimate(args):
     film_dir = rec.root / "film" / _film_target(args.film)
     scs = films[args.film - 1]["scenes"]
     if not all(_timing_path(film_dir, sc["scene_id"]).is_file() for sc in scs):
-        pv = _parler_voice(rec, rec.root, _film_target(args.film))
+        pv = _approved_voice(rec, rec.root, _film_target(args.film))
         if pv is None:
-            raise Stop(f"a scene of {_film_target(args.film)} has no timing and the film has no owner-approved Parler "
+            raise Stop(f"a scene of {_film_target(args.film)} has no timing and the film has no owner-approved "
                        "narration to time it from", next_action(rec.root))
         ok = _approved_take_set(rec, pv["job_id"], args.film)
         with tempfile.TemporaryDirectory() as td:   # the scene-voice build in memory: nothing is written
@@ -10167,8 +10368,8 @@ def _parser():
     s.add_argument("--min-pause", type=float, default=TIMING_MIN_PAUSE_S,
                    help=f"shortest pause that ends a clause (default {TIMING_MIN_PAUSE_S:g} s)")
     s.add_argument("--threshold-db", type=float, default=-38.0, help="silence threshold (default -38 dBFS)")
-    s = add("scene-voice", help="every scene voice and its timing of a film, cut from the owner-approved Parler "
-                                "narration (no Eleven v4, no new takes)")
+    s = add("scene-voice", help="every scene voice and its timing of a film, cut from the owner-approved "
+                                "narration, Parler or ElevenLabs (no Eleven v4, no new takes)")
     s.add_argument("job", help="the film's current narration job (redo takes are applied through it)")
     s.add_argument("--film", type=int, required=True)
     s.add_argument("--rates", help="the measured rates.json: also print the film estimate (film-estimate)")
@@ -10277,6 +10478,7 @@ def _parser():
                    help="expressive titles: the exact current narration quality score (below the "
                         "gate) the owner accepts after listening to its flagged lines")
     s.add_argument("--narration-only", action="store_true", help="owner-approved narration only (no films, qc or score bed): needs maison/narration-only-approval.json naming the current takes; see eav/narration_bundle.py")
+    s.add_argument("--review", action="store_true", help="the owner's full-listen mix (implies --narration-only): writes review-mix.mp3, its sha256 and review.json to --out, and no bundle or evidence draft; needs no approval; a v2 approval names this hash; see eav/narration_bundle.py")
     s = add("bundle-film")
     s.add_argument("--film", required=True, help="film id, e.g. film-01")
     s.add_argument("--unit-id", required=True, help="the Maison unit UUID the film belongs to")
