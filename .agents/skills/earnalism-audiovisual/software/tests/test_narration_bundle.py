@@ -871,7 +871,9 @@ class V2ApprovalTests(tei._Title):
         self.assertEqual(code, 5, out)
         self.assertIn("u-1", out)
         self.assertIn("0.5 s", out)
-        self.assertIn("shorter than", out)
+        self.assertIn("must be at least", out)      # a bed continues the opening bed: intro window + narration (no loop, no seam)
+        self.assertIn("intro window", out)
+        self.assertNotIn("seam", out)
         self.assertFalse((self.out / "review.json").exists())
 
     def test_v2_is_not_for_parler_titles(self):
