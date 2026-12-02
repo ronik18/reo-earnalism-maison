@@ -1560,6 +1560,32 @@ def _recorded_qc_accepted(rec, job_id: str, digest: str, keys: set) -> set:
     return out
 
 
+def _require_v2_listen(rec, cmd: str, job_id: str, digest: str) -> None:
+    """A non-Parler (ElevenLabs) narration is cut into scene voices only on maison/narration-only-approval.json of
+    schema v2 with owner_listen.listened_in_full true that names this job with the full takes digest (design §10;
+    review of ElevenLabs Tasks 3-4, I2). An owner-record line, a v1 file or a v2 file without the full listen is
+    refused. The bundle checks the rest of the file (mix hash, score bed, frames); this reads what scene-voice needs."""
+    from eav import narration_bundle
+    rel, v2 = narration_bundle.APPROVAL_REL, narration_bundle.APPROVAL_SCHEMA_V2
+    fix = (f"The owner's v2 approval: {rel} (schema {v2}, jobs [{job_id}: takes_set_sha256 {digest}], "
+           f"owner_listen.listened_in_full true after listening to the whole {PROG} bundle-audio --review file); "
+           "never written for the owner")
+    doc = narration_bundle._read_approval(rec)
+    if doc is None:
+        raise Stop(f"{cmd}: {job_id} is an ElevenLabs narration: it needs the owner's v2 approval, and {rel} is "
+                   f"missing or unreadable (a line in {OWNER_RECORD} alone never releases it)", fix)
+    if doc.get("schema") != v2:
+        raise Stop(f"{cmd}: {rel} has schema {doc.get('schema')!r}; an ElevenLabs narration needs {v2} "
+                   "(a v1 approval records no full listen)", fix)
+    listen = doc.get("owner_listen")
+    if not isinstance(listen, dict) or listen.get("listened_in_full") is not True:
+        raise Stop(f"{cmd}: {rel} has no owner_listen.listened_in_full true: the owner approves an ElevenLabs "
+                   "narration only after listening to the whole file", fix)
+    named = [j.get("takes_set_sha256") for j in doc.get("jobs") or [] if isinstance(j, dict) and j.get("job_id") == job_id]
+    if named != [digest]:
+        raise Stop(f"{cmd}: {rel} names {job_id} with takes {named or None}, not the current takes {digest}", fix)
+
+
 def _approved_take_set(rec, job_id: str, film: int, accept_qc=None) -> dict:
     """The owner-approved take set a film's scene voices are cut from (scene-voice, owner decision C, 30 Nov 2026;
     any engine whose narration the quality gate holds: Parler's expressive layer or ElevenLabs takes): {job, digest,
@@ -1620,6 +1646,8 @@ def _approved_take_set(rec, job_id: str, film: int, accept_qc=None) -> dict:
                    f"The owner approves the exact current takes first: {narration_bundle.APPROVAL_REL} naming "
                    f"{job_id} with takes_set_sha256 {digest}, and a line in {OWNER_RECORD} naming it with "
                    f"takes {digest[:12]}; never written for the owner")
+    if _engine(job) != "parler":   # design §10: an ElevenLabs job is cut only on the owner's v2 full-listen approval
+        _require_v2_listen(rec, cmd, job_id, digest)
     # Listen's two truncation gates (PR #91 review I1), the bundle's own functions: a line the score flags
     # `truncation` and a qc.narration_suspects unit pass only when the owner accepted them after listening
     # (--accept-qc now, or recorded for exactly these takes by bundle-audio --narration-only or scene-voice)

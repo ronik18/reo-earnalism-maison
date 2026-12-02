@@ -379,6 +379,13 @@ def cmd(args) -> None:
             want = {"engine": "elevenlabs", "score_bed": _scores(cli, rec, src, args), "frames": frames,
                     "review_sha256": None,   # known only after the build: checked by the after_chapters hook
                     "voices": events.get(groups[0][0]["job_id"], {}).get("voices") if len(groups) == 1 else None}
+        else:
+            others = sorted({cli._engine(j) for j, _ in groups} - {"parler"})
+            if others:   # a v1 approval has no full-listen record and no review-mix hash (design §10)
+                raise cli.Stop(f"{cmd_name}: the narration here is {', '.join(others)}; a v1 approval never releases "
+                               "it (it records no full listen and no review-mix hash)",
+                               f"The owner's v2 approval ({APPROVAL_SCHEMA_V2}, owner_listen.listened_in_full true, "
+                               f"file_sha256 of the {CMD} --review mix) in {APPROVAL_REL}; never written for the owner")
         approval, approval_sha = (None, None) if review else _check_approval(cli, rec, current, want)
         args.qc_accepted = cli._accept_qc(args, all_units)
         score_truncated = _score_truncated(results)
