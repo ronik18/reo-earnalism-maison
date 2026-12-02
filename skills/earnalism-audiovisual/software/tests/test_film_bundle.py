@@ -171,3 +171,53 @@ class BundleTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SceneVoiceDigestTests(unittest.TestCase):
+    """Task 8: the film evidence draft names the narration the scene voices were cut from."""
+    D1, D2 = "a" * 64, "b" * 64
+
+    def voices(self, root, *specs):
+        d = root / "film" / "film-01" / "voice"
+        d.mkdir(parents=True, exist_ok=True)
+        for sid, job, digest in specs:
+            (d / f"{sid}.scene-voice.json").write_text(json.dumps(
+                {"schema": cli.SCENE_VOICE_SCHEMA, "scene": sid, "target": "film-01", "job_id": job,
+                 "takes_set_sha256": digest}), encoding="utf-8")
+
+    def bundle(self, t):
+        return run("bundle-film", "--root", str(Path(t) / "title"), "--film", "film-01", "--unit-id", UNIT,
+                   "--out", str(Path(t) / "b"))
+
+    def test_film_draft_names_scene_voice_digest(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = make_root(t)
+            self.voices(root, ("s1", "narration-x1", self.D1), ("s2", "narration-x1", self.D1))
+            code, out = self.bundle(t)
+            self.assertEqual(code, 0, out)
+            draft = json.loads((root / "maison" / cli.EVIDENCE_DRAFT).read_text())
+            self.assertEqual(draft["narration"], {"job_id": "narration-x1", "takes_set_sha256": self.D1})
+
+    def test_film_draft_keeps_the_rest_of_an_existing_draft(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = make_root(t)
+            self.voices(root, ("s1", "narration-x1", self.D1))
+            path = root / "maison" / cli.EVIDENCE_DRAFT
+            path.parent.mkdir()
+            path.write_text(json.dumps({"territories": [], "audio_sha256": ["x"]}), encoding="utf-8")
+            self.assertEqual(self.bundle(t)[0], 0)
+            draft = json.loads(path.read_text())
+            self.assertEqual(draft["audio_sha256"], ["x"])
+            self.assertEqual(draft["narration"]["job_id"], "narration-x1")
+
+    def test_film_draft_refuses_mixed_scene_voices(self):
+        for specs in ((("s1", "narration-x1", self.D1), ("s2", "narration-x2", self.D1)),
+                      (("s1", "narration-x1", self.D1), ("s2", "narration-x1", self.D2))):
+            with self.subTest(specs=specs), tempfile.TemporaryDirectory() as t:
+                root = make_root(t)
+                self.voices(root, *specs)
+                code, out = self.bundle(t)
+                self.assertEqual(code, 2, out)
+                self.assertIn("scene-voice", out)
+                self.assertFalse((Path(t) / "b").exists())
+                self.assertFalse((root / "maison" / cli.EVIDENCE_DRAFT).exists())

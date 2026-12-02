@@ -440,6 +440,14 @@ def cmd(args) -> None:
             shutil.rmtree(staged, ignore_errors=True)
 
 
+def narration_ref(jobs) -> dict:
+    """The evidence draft's "narration" key: the approved job and the digest of its takes (a list and a map by job when
+    the title has several). bundle-film writes the same two keys from the scene-voice manifests."""
+    if len(jobs) == 1:
+        return {"job_id": jobs[0]["job_id"], "takes_set_sha256": jobs[0]["takes_set_sha256"]}
+    return {"job_id": [j["job_id"] for j in jobs], "takes_set_sha256": {j["job_id"]: j["takes_set_sha256"] for j in jobs}}
+
+
 def _clean(bundle: Path, created: bool) -> None:
     """The bundle was empty: leave nothing half-written behind."""
     if created:
@@ -463,6 +471,7 @@ def _build_v1(cli, rec, plan, src, lang, bundle, scene_film, args, jobs, approva
             "approval_file": APPROVAL_REL, "approval_sha256": approval_sha, "jobs": jobs,
             "films_required": False, "score_bed": None,
             "decision": approval["release_decision"]["quote"]}
+        draft["narration"] = narration_ref(jobs)
         cli._write_json(draft_path, draft)
         rec.add_artifact("evidence_draft", draft_path, {"bundle": str(bundle),
                                                         "audio_sha256": draft["audio_sha256"],
@@ -543,9 +552,7 @@ def _build_v2(cli, rec, plan, src, lang, bundle, scene_film, args, jobs, want, f
             "decision": approval["release_decision"]["quote"]}
         draft["narration"] = {
             "engine": "elevenlabs", "model": models[0] if len(models) == 1 else models,
-            "job_id": jobs[0]["job_id"] if len(jobs) == 1 else [j["job_id"] for j in jobs],
-            "takes_set_sha256": jobs[0]["takes_set_sha256"] if len(jobs) == 1 else
-            {j["job_id"]: j["takes_set_sha256"] for j in jobs},
+            **narration_ref(jobs),
             "voices": approval["voices"], "credits": sum(d.get("credits") or 0 for d in ev),
             "approval_sha256": approval_sha}
         cli._write_json(draft_path, draft)

@@ -108,6 +108,15 @@ class NarrationOnlyTests(unittest.TestCase):
         self.assertIn("Maison audio:", out)
         self.no_film_events()
 
+    def test_audio_draft_names_narration_digest(self):
+        self.imported()
+        self.approve()
+        digest = self.scored()["takes_set_sha256"]
+        code, out = self.bundle()
+        self.assertEqual(code, 0, out)
+        draft = json.loads((self.root / "maison" / cli.EVIDENCE_DRAFT).read_text())
+        self.assertEqual(draft["narration"], {"job_id": "narration-x1", "takes_set_sha256": digest})
+
     def test_refuses_without_approval_file(self):
         self.imported()
         code, out = self.bundle()

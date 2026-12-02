@@ -8807,6 +8807,28 @@ def _status_cast(rec):
               + f"; {len(c['segments'])} segmented unit(s)")
 
 
+def _film_narration(rec, t) -> dict | None:
+    """{"job_id", "takes_set_sha256"} named by every scene-voice manifest of film t, or None when it has none. Scenes
+    cut from different jobs or different takes never go into one film's evidence."""
+    seen = {}
+    for p in sorted((rec.root / "film" / t / "voice").glob("*.scene-voice.json")):
+        man = _json(p)
+        job, digest = man.get("job_id"), man.get("takes_set_sha256")
+        if not job or not digest:
+            raise Stop(f"the scene-voice manifest {p.name} of {t} names no narration job or takes digest",
+                       f"{PROG} scene-voice <narration job> --root {rec.root} --film {t[-2:].lstrip('0')}")
+        seen[p.name] = (job, digest)
+    if len(set(seen.values())) > 1:
+        raise Stop(f"the scene-voice manifests of {t} name different narrations: "
+                   + "; ".join(f"{n}: {j} {d[:12]}" for n, (j, d) in seen.items()),
+                   f"Rebuild every scene voice from the one approved narration: {PROG} scene-voice <job> "
+                   f"--root {rec.root} --film {t[-2:].lstrip('0')}")
+    if not seen:
+        return None
+    job, digest = next(iter(seen.values()))
+    return {"job_id": job, "takes_set_sha256": digest}
+
+
 def cmd_bundle_film(args):
     """Bundle one assembled, qc-passed film for Maison's private R2 delivery."""
     rec = _record(args.root)
@@ -8846,8 +8868,17 @@ def cmd_bundle_film(args):
     elif episodes.plan_path(rec.root / "film" / t).is_file():
         raise Stop(f"{t} has an episode plan but no film.episodes.json from its last assembly (film --shots writes it "
                    "only for a valid list)", f"Fix the cause it printed, then rerun {PROG} film --root {rec.root} --shots ...")
+    narration = _film_narration(rec, t)   # refuses scene voices of different takes before anything is written
     manifest = film_bundle.build(mp4, srt, args.unit_id, bundle, episodes=eps_path)
     u = manifest["units"][0]
+    if narration:
+        draft_path = rec.root / "maison" / EVIDENCE_DRAFT
+        draft = _json(draft_path) if draft_path.is_file() else {
+            "schema": EVIDENCE_SCHEMA, "edition_slug": rec.data["title_slug"],
+            "status": "DRAFT_NOT_APPROVED: the film's narration only; this CLI never marks clearance"}
+        draft["narration"] = narration
+        _write_json(draft_path, draft)
+        rec.add_artifact("evidence_draft", draft_path, {"bundle": str(bundle), "film": t})
     rec.event("bundle_film", "bundled", {"target": t, "bundle": str(bundle),
                                          "mp4_sha256": u["mp4_sha256"]})
     n_eps = len(json.loads((bundle / "film.episodes.json").read_text(encoding="utf-8"))["episodes"]) if eps_path else 0
