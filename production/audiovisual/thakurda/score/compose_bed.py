@@ -14,7 +14,7 @@ from eav import mix
 import editorial_score
 
 SHIFT = mix.INTRO_BED_AFTER_S - mix.BED_RELEASE_S   # 2.5 s
-PAD_S = 8.0   # silence appended after the composed bed so it is longer than the narration
+PAD_S = 40.0   # silence appended after the composed bed so it comfortably exceeds intro window + narration (2 Dec 2026: the opening no longer restarts the bed, so the bed must cover both)
 
 # one cue kind per scene (editorial_score scene diagrams: harmony set + phrase), alternating colour; the literary turns
 # are authored as silences below

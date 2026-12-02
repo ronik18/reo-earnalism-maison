@@ -47,3 +47,7 @@ The toolkit's fixed label inside the composer's JSON ("Light, Seen Again") is th
 
 ## Status
 Private candidate. No human listening to the scored mix has happened; instrumental quality and fit are unreviewed.
+
+
+## Revision 2 (2 Dec 2026)
+The bed was regenerated with 40 s of trailing silence (was 8 s): 1649.742 s against 1610.942 s of narration. Reason: the under-bed no longer restarts after the intro window (audiovisual lane, mix.master_audiobook), so the bed must cover intro window + narration. Same VCSL CC0 sources and cues; `python3 compose_bed.py <new dir> vcsl/56704ee3-26a0-4fce-8770-29e0b0d76069.wav`.
