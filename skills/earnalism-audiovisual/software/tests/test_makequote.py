@@ -405,6 +405,10 @@ def test_make_never_runs_make_quote():
     for bad in (["init", "--rec"], ["plan", "--by=x"], ["plan", "--quote", "x"], ["plan", "--accept-incomplete"]):
         with pytest.raises(ValueError):
             make.check_argv(bad)
+    with pytest.raises(ValueError):
+        make.check_argv(["make-confirm", "--root", "R", "--slot", "cast", "--record"])
+    with pytest.raises(ValueError):
+        make.check_argv(["plan", "--choose", "history"])
     make.check_argv(["plan", "--root", "R"])
     assert "make-quote" not in make.MAKE_ALLOWED and "--record" in make.MAKE_REFUSED
 

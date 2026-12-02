@@ -17,7 +17,7 @@ from .record import Record, sha256_file
 RANK = ("error", "cap", OWNER, ROOT, REVIEWER, OPERATOR, COMPUTE, "")
 QUOTE_EVENT = ("make", "quote_decided")
 MAKE_ALLOWED = ("init", "plan")   # make-quote --record and every film-estimate decision are the owner's, never make's
-MAKE_REFUSED = orchestrate.REFUSED_FLAGS + ("--record", "--quote")
+MAKE_REFUSED = orchestrate.REFUSED_FLAGS + ("--choose", "make-confirm", "--record", "--quote")   # make-confirm is the owner's
 LOCK_NAME = ".make.lock"
 JOURNAL_STAGE = "make"
 JOURNAL_FILE = "journal.jsonl"   # <root>/make/: events written before the record exists, replayed into it after init

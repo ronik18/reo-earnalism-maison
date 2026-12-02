@@ -10987,12 +10987,17 @@ def cmd_make_quote(args):
     return makequote.cmd_make_quote(args)
 
 
+def cmd_make_confirm(args):
+    from . import makeinputs   # makeinputs imports this module
+    return makeinputs.cmd_make_confirm(args)
+
+
 def cmd_make(args):
     from . import make   # make imports this module
     return make.cmd_make(args)
 
 
-SELF_NEXT = ("make", "make-quote")   # these print their own single Next: line (main adds none)
+SELF_NEXT = ("make", "make-quote", "make-confirm")   # these print their own single Next: line (main adds none)
 
 COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
@@ -11000,7 +11005,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven,
             "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
             "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing, "episodes": cmd_episodes, "shot-score": cmd_shot_score,
-            "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate, "make-quote": cmd_make_quote,
+            "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate, "make-quote": cmd_make_quote, "make-confirm": cmd_make_confirm,
             "exchange-stage": cmd_exchange_stage, "exchange-collect": cmd_exchange_collect,
             "modal-reconcile": cmd_modal_reconcile,
             "retouch": cmd_retouch, "retouch-undo": cmd_retouch_undo,
@@ -11402,6 +11407,16 @@ def _parser():
     s.add_argument("--quote")
     s.add_argument("--accept-incomplete", action="store_true",
                    help="with --record: the owner accepts a quote that leaves something unpriced (named in the refusal)")
+    s = add("make-confirm", help="the owner's confirmation of a proposed input (treatment+style_pack, cast, score_arc); "
+                                 "read-only unless --record")
+    s.add_argument("--slot", required=True, choices=("treatment+style_pack", "treatment", "style_pack", "cast", "score_arc"),
+                   help="the owner's step: treatment+style_pack is one approval of both (treatment and style_pack are aliases)")
+    s.add_argument("--record", action="store_true", help="the owner's confirmation of this proposal (needs --sha, --by, --quote)")
+    s.add_argument("--sha", help="with --record: the sha256 the owner read (printed by make-confirm)")
+    s.add_argument("--by")
+    s.add_argument("--quote")
+    s.add_argument("--choose", help="with --record: the owner's own pick where the proposal has none (a style pack id, "
+                                    "<speaker>=<roster label>,... for missing cast voices, or a score route)")
     s = add("cue", help="per-scene music cue and film mix from ACE-Step stems (peak silence, smooth ducking)")
     s.add_argument("--film", type=int, default=1)
     s.add_argument("--scene")
