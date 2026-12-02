@@ -112,6 +112,9 @@ Last updated: 28 Nov 2026.
     - So the female voices are Israt, Girija, Indrani (young, adult, older). One male voice (Rahat) is accepted; replacement male voices (an older man for Kailash Babu, a young man for Apurba) are being auditioned.
     - **Round 2 (2 Dec):** replacement male clips (Syed, Mazed Talukdar-03, VALF, Rahat on a neutral line) and an independent word-by-word check of all clips. Rahat, Israt and Girija pass; **Indrani mispronounces "পাত্রী"** (heard as "পাতা থ্রি"). Awaiting the owner's pick: a second male voice, who voices Kailash Babu, and the Indrani fix. Total audition about 1,370 credits (593 + about 777 generation and checking).
     - **Account (2 Dec):** the owner upgraded the ElevenLabs plan: limit 441,650 credits (was 363,000); the counter reset. The credit order must be re-worked on the new allowance (the "সমাপ্তি waits" ruling was made on the old one).
+  - **Voices and first title (owner, 2 Dec 2026):** "Rahat for Kailash Babu, VALF second male, fix Indrani. Start with only 1 title first - Audio + Video - complete GO LIVE ready."
+    - Roster `references/voices-elevenlabs.json`: male-1 Rahat, male-2 VALF; female-1 Israt, female-2 Girija, female-3 Indrani K (pronunciation of "পাত্রী" to be fixed first).
+    - First title: **ঠাকুর্দ্দা** (Kailash Babu is its main character), audio and film, every gate, owner approvals, then publish.
   - **Plan status:** ElevenLabs Creator plan, 363,000 credits a month, 41,401 used on 30 Nov, resets about 23 Dec. বিচারক used 14,956 credits for 21 minutes.
 - [ ] **Import further approved titles as unpublished drafts** (nothing visible to readers) for their narration jobs: say so per title after you approve it on the Monday page.
 - [x] **Founding member trigger for US/UK accounts** (27 Nov 2026): **10** paying Indian Pass members starts the US/UK accounts design (Phase 9, T15). **Withdrawn 28 Nov 2026** (see next item).
