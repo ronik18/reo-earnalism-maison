@@ -20694,6 +20694,18 @@
       },
       "result": "accepted",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-02T16:01:51.755478+00:00",
+      "detail": {
+        "by": "owner (--accept-score)",
+        "command": "bundle-audio --narration-only --review",
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "score": 74.1,
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d"
+      },
+      "result": "accepted",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",
