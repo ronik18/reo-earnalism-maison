@@ -38,7 +38,7 @@
    "stage": "quote",
    "gate": "G2",
    "waiting_on": "owner",
-   "next_pattern": "The\\ quote\\ changed\\ since\\ the\\ owner\\ decided\\ it\\ \\(film\\ 1\\ figure_usd\\ 3\\.4565\\ exceeds\\ the\\ decided\\ 0;\\ film\\ 1\\ figure_cu\\ 2\\.834\\ exceeds\\ the\\ decided\\ 0\\);\\ The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\""
+   "next_pattern": "The\\ quote\\ changed\\ since\\ the\\ owner\\ decided\\ it\\ \\(film\\ 1\\ figure_usd\\ 3\\.4565\\ exceeds\\ the\\ decided\\ quote,\\ which\\ did\\ not\\ price\\ film\\ 1\\ \\(not\\ priced\\ until\\ timing\\ is\\ measured\\);\\ film\\ 1\\ figure_cu\\ 2\\.834\\ exceeds\\ the\\ decided\\ quote,\\ which\\ did\\ not\\ price\\ film\\ 1\\ \\(not\\ priced\\ until\\ timing\\ is\\ measured\\)\\);\\ The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\""
   },
   {
    "stage": "film",

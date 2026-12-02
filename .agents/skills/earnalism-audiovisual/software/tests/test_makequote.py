@@ -80,7 +80,7 @@ def test_provisional_basis_is_labelled(t, eled):
     got = q(t, eled)
     [f] = got["films"]
     assert f["basis"] == "provisional" and f["cps_source"] == "eleven.CPS" and f["cps"] == eleven.CPS
-    assert any("provisional" in line for line in makequote.text_lines(got))
+    assert any("not priced until timing is measured" in line for line in makequote.text_lines(got))   # no plan: no figure
     assert not (t.fdir / "voice").exists()   # the provisional timing is in memory only
 
 
@@ -492,3 +492,51 @@ def test_film_estimate_record_still_the_one_writer(held, eled):
                                  "wan_res", "estimate_sha256", "by", "quote"}
     code, out = run("film-estimate", "--root", t.root, "--film", 1, "--rates", rates, "--record", "--by", "O")
     assert code == 2 and len(events(t, "film_estimate", "owner_decided")) == 1
+
+
+# ------------------------------------------------------------------------------------------------ a film with no price
+def test_provisional_film_line_never_prints_zero(t, eled, capsys):
+    """A provisional film no plan can meet (figure 0 inside) is shown as not priced, never as US$0 or 0 CU: in the
+    make-quote text, the make quote lines, the refusal of --record and the G2 text after a decision."""
+    t.config(closing=FRAMES["closing"])
+    got = q(t, eled)
+    [f] = got["films"]
+    assert f["basis"] == "provisional" and f["priced"] is False and f["figure_usd"] == 0 and f["figure_cu"] == 0
+    for lines in (makequote.text_lines(got), make.quote_lines(got)):
+        film = [ln for ln in lines if ln.startswith("Film 1")]
+        assert len(film) == 1 and "(Modal/Colab): not priced until timing is measured" in film[0], film
+        assert "US$0" not in film[0] and "0 CU" not in film[0] and "0.0 CU" not in film[0] and "figure" not in film[0]
+    code, out = mq(t, eled, "--record", "--sha", makequote.quote(
+        t.root, ["en"], t.rates, eleven_ledger=eled, config=cli._title_config(t.root), now=None)["sha256"],
+        "--by", "O", "--quote", "Go")
+    assert code == 2 and "film figure: not priced until timing is measured" in out
+    assert not events(t, "make", "quote_decided")
+    film_line = next(ln for ln in out.splitlines() if ln.startswith("Film 1"))
+    assert "(Modal/Colab): not priced until timing is measured" in film_line and "US$0" not in film_line
+    # the owner accepts the incomplete quote; measured timing then prices the film and reopens G2 without a zero
+    code, out = mq(t, eled, "--record", "--sha", makequote.quote(
+        t.root, ["en"], t.rates, eleven_ledger=eled, config=cli._title_config(t.root), now=None)["sha256"],
+        "--by", "O", "--quote", "Go", "--accept-incomplete")
+    assert code == 0, out
+    [ev] = events(t, "make", "quote_decided")
+    assert ev["detail"]["films"][0]["priced"] is False
+    timed(t)
+    q1 = fresh_quote(t, eled)
+    reasons = makequote.drift(makequote.decided(t.rec()), q1)
+    assert reasons and all("decided 0" not in r and "US$0" not in r for r in reasons)
+    assert any("not priced until timing is measured" in r for r in reasons)
+    nxt = make.next_text(derive(t))
+    assert "not priced until timing is measured" in nxt and "decided 0" not in nxt
+
+
+def test_provisional_quote_missing_names_film_figure(t, eled):
+    got = q(t, eled)
+    [f] = got["films"]
+    assert f["priced"] is False and got["complete"] is False
+    assert any("film figure: not priced until timing is measured" in m and "f01s001" in m and "R1-R3" in m
+               for m in got["missing"]), got["missing"]
+    assert any("film figure: not priced until timing is measured" in ln for ln in makequote.text_lines(got))
+    for sid in t.sids:
+        t.timing(sid)
+    measured = q(t, eled)
+    assert [f["priced"] for f in measured["films"]] == [True] and "film figure" not in " ".join(measured["missing"])

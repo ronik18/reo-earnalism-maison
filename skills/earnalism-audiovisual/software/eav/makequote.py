@@ -156,15 +156,16 @@ def quote(root, langs, rates_path, *, eleven_ledger, monthly_credits=None, confi
         modal_usd += used_modal
         ests.append(est)
         splits.append(sp)
-        row = {"film": i, "basis": "provisional" if docs else "measured",
+        row = {"film": i, "basis": "provisional" if docs else "measured", "priced": not est["infeasible"],
                "estimate_sha256": filmestimate.sha256(est), "figure_usd": est["figure_usd"],
                "figure_cu": est["figure_cu"], "split": sp}
         if docs:
             row.update(cps=cps, cps_source=cps_source)
         films.append(row)
         if est["infeasible"]:
-            missing.append(f"{cli._film_target(i)}: no shot plan meets R1-R3 and R12 in scene(s) "
-                           f"{', '.join(est['infeasible'])} (their GPU cost is not counted)")
+            why = "not priced until timing is measured" if docs else "not priced"
+            missing.append(f"film figure: {why} ({cli._film_target(i)}: no shot plan meets R1-R3 and R12 in scene(s) "
+                           f"{', '.join(est['infeasible'])}; their GPU cost is not counted)")
 
     # --- caps and spend
     modal = {"usd": round(modal_usd, 4), "title_cap": caps["title"], "title_spent": round(title_spent, 4),
@@ -201,6 +202,34 @@ def write(root, q: dict) -> Path:
 
 
 # ------------------------------------------------------------------------------------------------ the printed quote
+UNPRICED = "not priced until timing is measured"
+
+
+def unpriced(q: dict) -> list:
+    """The film numbers of `q` with no price (no plan meets the rules): their stored figure is a numeric 0 that is
+    never shown to the owner as a price."""
+    return [f["film"] for f in q.get("films") or [] if f.get("priced") is False]
+
+
+def film_line(f: dict) -> str:
+    """One film as printed for the owner: its figure, or, with no price, that it is not priced (never US$0 / 0 CU)."""
+    if f.get("priced") is False:
+        return f"Film {f['film']} (Modal/Colab): " + (UNPRICED if f["basis"] == "provisional" else "not priced: no shot "
+                                                      "plan meets R1-R3 and R12, see INCOMPLETE")
+    how = (f"provisional timing at {f['cps']:g} characters per second ({f['cps_source']}): the measured figure "
+           "comes after narration" if f["basis"] == "provisional" else "measured timing")
+    sp = f["split"]
+    return (f"Film {f['film']}: figure US${f['figure_usd']:.2f} / {f['figure_cu']:.1f} CU incl. reserve, "
+            f"{how}; Modal US${sp['modal_usd']:.2f}, Colab {sp['colab_cu']:.1f} CU "
+            f"(estimate {f['estimate_sha256'][:12]})")
+
+
+def excludes(q: dict) -> str:
+    """Appended to the Modal and Colab totals: the films they leave out because those have no price."""
+    n = unpriced(q)
+    return f" (excludes film {', '.join(map(str, n))}: {UNPRICED})" if n else ""
+
+
 def text_lines(q: dict) -> list:
     """The quote as printed for the owner: one figure per line, each with where its cap comes from."""
     e, m, c = q["eleven"], q["modal"], q["colab"]
@@ -218,18 +247,13 @@ def text_lines(q: dict) -> list:
                f"{e['monthly']} monthly (eleven.MONTHLY_CREDITS or --monthly-credits) less {e['used_this_month']:g} used "
                f"this month, {e['open']} open reservations and the {e['floor']} floor (eleven.FLOOR)")
     for f in q["films"]:
-        how = (f"provisional timing at {f['cps']:g} characters per second ({f['cps_source']}): the measured figure "
-               "comes after narration" if f["basis"] == "provisional" else "measured timing")
-        sp = f["split"]
-        out.append(f"Film {f['film']}: figure US${f['figure_usd']:.2f} / {f['figure_cu']:.1f} CU incl. reserve, "
-                   f"{how}; Modal US${sp['modal_usd']:.2f}, Colab {sp['colab_cu']:.1f} CU "
-                   f"(estimate {f['estimate_sha256'][:12]})")
+        out.append(film_line(f))
     out.append(f"Modal: US${m['usd']:.2f} this run, US${m['title_spent']:.2f} spent of the title's US${m['title_cap']:.2f} "
                f"cap (rates.json modal_title_cap_usd and overrides), US${m['month_spent']:.2f} of the month's "
-               f"US${m['month_cap']:.2f} (rates.json modal_month_cap_usd): {ok(m['fits'])}")
+               f"US${m['month_cap']:.2f} (rates.json modal_month_cap_usd): {ok(m['fits'])}" + excludes(q))
     out.append(f"Colab: {c['cu']:.1f} CU this run, the whole figure against the title's {c['title_cap']:g} CU "
                f"(title-caps.json, {c['title_used']:g} used) and the month's {c['month_cap']:g} CU "
-               f"(budget.MONTH_CAP, {c['month_used']:g} used): {ok(c['fits'])}")
+               f"(budget.MONTH_CAP, {c['month_used']:g} used): {ok(c['fits'])}" + excludes(q))
     out.append(f"Compute time about {q['wall_hours']:g} hours (GPU job seconds plus narration at the narrator's pace); "
                "compute time, not calendar time")
     if q["complete"]:
@@ -281,6 +305,9 @@ def drift(decided: dict, q: dict) -> list:
         for key, unit in (("figure_usd", "US$"), ("figure_cu", " CU")):
             if not isinstance(was.get(key), (int, float)):
                 out.append(f"film {f['film']}: the decision records no {key}")
+            elif was.get("priced") is False and f.get("priced") is not False:
+                out.append(f"film {f['film']} {key} {f[key]:g} exceeds the decided quote, which did not price film "
+                           f"{f['film']} ({UNPRICED})")
             elif f[key] > was[key] + 1e-9:
                 out.append(f"film {f['film']} {key} {f[key]:g} exceeds the decided {was[key]:g}")
     return out
@@ -293,7 +320,7 @@ def _film_hold_decisions(rec, q, rates, cfg, by, quote) -> list:
     figure) writes nothing and the film-estimate hold stays the owner's. Returns the film numbers decided."""
     done = []
     for f in q["films"]:
-        if f["basis"] != "measured":
+        if f["basis"] != "measured" or f.get("priced") is False:
             continue
         est = cli._film_estimate(rec, f["film"], rates, cfg=cfg)
         if est is None or filmestimate.sha256(est) != f["estimate_sha256"] \
@@ -350,7 +377,7 @@ def cmd_make_quote(args) -> int:
         "figure_usd": round(sum(f["figure_usd"] for f in q["films"]), 4),
         "figure_cu": round(sum(f["figure_cu"] for f in q["films"]), 3), "modal_usd": q["modal"]["usd"],
         "colab_cu": q["colab"]["cu"], "langs": _priced_langs(q),
-        "films": [{k: f[k] for k in ("film", "basis", "estimate_sha256", "figure_usd", "figure_cu")} for f in q["films"]],
+        "films": [{k: f[k] for k in ("film", "basis", "priced", "estimate_sha256", "figure_usd", "figure_cu")} for f in q["films"]],
         "by": by, "quote": words, "accepted_incomplete": accepted, "accepted_missing": list(q["missing"]) if accepted else []})
     films = _film_hold_decisions(rec, q, rates, cfg, by, words)
     print(f"Recorded the owner's decision on the whole-run quote {q['sha256'][:12]} (by {by})"

@@ -60,7 +60,9 @@ outranks a runnable step.
 ### Current behaviour flagged for root's review: G2 reopens once per title
 
 Before narration there is no measured timing, so the first quote prices the films on provisional timing; on a real title
-no shot plan meets R1-R3 on provisional timing and the film figure is 0. Once scene timing is measured, the figure
+no shot plan meets R1-R3 on provisional timing and the film has no figure: the quote prints `Film N (Modal/Colab): not priced until timing is measured`, never US$0
+or 0 CU (quote.json keeps numeric 0 with `priced: false`; the INCOMPLETE line names `film figure: not priced until
+timing is measured`, so `--record` needs the owner's `--accept-incomplete`). Once scene timing is measured, the figure
 changes, so G2 reopens and the owner runs `make-quote --record` a second time on the measured quote. That second record
 also decides the film-estimate hold on the identical figure. The committed goldens show the owner waits in order: G2,
 G3, G2 (measured), stills pick, G5, G6. Every title does this once; it is how Tasks 3 to 5 behave, not a design choice
@@ -152,4 +154,5 @@ with a truthy `stub`, a root holding the marker, and any record event with `deta
 `git push` subprocesses, uses a pinned `tests/fixtures/make/rates.json`, and scripts the owner, reviewer, operator and
 root as separate actors who act only when a test says so. Every stand-in writes events with `stub: true`. Goldens:
 `tests/fixtures/make/{the-selfish-giant,thakurda}/golden.json` (stage, gate, waiting on, next pattern per run;
-`EAV_UPDATE_GOLDENS=1` rewrites, and fails under `CI`). A dry run certifies the order of waits, not real providers.
+`EAV_UPDATE_GOLDENS=1` rewrites, and fails under `CI`). The goldens use the pinned US$12 Modal title cap; the real US$6 cap overflowing music to an owner Colab batch is not
+scripted. A dry run certifies the order of waits, not real providers.
