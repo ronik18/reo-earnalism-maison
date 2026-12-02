@@ -6,7 +6,13 @@ owner decides G2. Every figure is read from an existing estimator or cap file; n
 * Modal US$ and Colab CU: `filmestimate.split` against `budget.modal_caps` (rates.json) and `budget.title_cap`
   (title-caps.json) / `budget.MONTH_CAP`, with the spend the pinned allowance ledger records;
 * ElevenLabs credits: the characters `eleven.scene_text` gives (one credit per character, tags aside) against
-  `eleven.MONTHLY_CREDITS`, `eleven.FLOOR` and the credit ledger.
+  `eleven.MONTHLY_CREDITS`, `eleven.FLOOR` and the credit ledger;
+* P3 inputs (`inputs`): the style pack, the cast and the score arc as the owner CONFIRMED them (makeinputs.resolved_doc),
+  else as proposed and marked `confirmed: false`. A confirmed cast is split per voice by autocast.credits_by_voice (the
+  sum is `eleven.credits`); a confirmed arc on the `ace-step` route is priced by scorearc.music_jobs, the one function
+  the build calls, and split after the films on the title's remaining Modal room (filmestimate.split); `vcsl` and
+  `existing` price 0. An unconfirmed input prices nothing and the quote says so. A title with no proposal and no
+  confirmation has no `inputs` key at all: its quote, and so its sha256, is byte-identical to the one before P3.
 
 `quote` reads and never writes; only `write` writes. The quote carries no clock reading, so the same record, rates and
 ledgers give the same `sha256` (the digest the owner records with `make-quote --record`)."""
@@ -15,7 +21,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import budget, cli, eleven, filmestimate, makestate, text
+from . import autocast, budget, cli, eleven, filmestimate, makeinputs, makestate, scorearc, text
 from .record import Record, sha256_file
 
 SCHEMA = "eav.make-quote/1"
@@ -79,6 +85,73 @@ def _langs(codes, source_lang) -> list:
     if source_lang and source_lang not in out:
         out.insert(0, source_lang)
     return out
+
+
+# ------------------------------------------------------------------------------------------------ the P3 inputs
+ZERO_SPLIT = {"modal_usd": 0.0, "modal_jobs": 0, "colab_cu": 0.0, "colab_jobs": 0, "reserve_on_modal_usd": 0.0}
+BASIS_LOCAL, BASIS_PAID, BASIS_EXISTING = "local VCSL, 0 CU", "rates.json music (ESTIMATE)", "existing music, 0 CU"
+BASIS_NONE = "not confirmed: nothing priced"
+CAST_NOT_CONFIRMED = "cast not confirmed: ElevenLabs credits for the cast are not priced"
+NOT_CONFIRMED = {"cast": CAST_NOT_CONFIRMED,
+                 "score": "score arc not confirmed: its ace-step music is not priced"}
+
+
+def _slot(rec, root, slot):
+    """(document, confirmed): the confirmed document with the owner's `chosen` applied, else the current proposal, else
+    (None, False)."""
+    doc = makeinputs.resolved_doc(rec, root, slot)
+    if doc is not None:
+        return doc, True
+    return makeinputs.read_proposal(root, slot)[0], False
+
+
+def _pack_entry(doc, confirmed):
+    if doc is None:
+        return None
+    p = doc.get("proposed") or {}
+    return {"id": p.get("pack"), "version": (p.get("definition") or {}).get("version"), "sha256": p.get("sha256"),
+            "confirmed": confirmed}
+
+
+def _inputs(rec, root, plan, rates, priced, modal_left, missing):
+    """(inputs, music) for the quote, or (None, None) when the title has no proposal and no confirmation of any P3
+    input. `music` carries the arc's priced split and its totals for the caller's cap sums; `missing` is extended with
+    what an unconfirmed input leaves unpriced."""
+    pack_doc, pack_ok = _slot(rec, root, "style_pack")
+    cast_doc, cast_ok = _slot(rec, root, "cast")
+    arc_doc, arc_ok = _slot(rec, root, "score_arc")
+    if pack_doc is None and cast_doc is None and arc_doc is None:
+        return None, None
+    # cast: per-voice credits of the confirmed cast only (autocast.credits_by_voice, the function the build uses)
+    cast = None
+    if cast_doc is not None:
+        cast = {"sha256": makeinputs.sha256_doc(cast_doc), "confirmed": cast_ok, "voices": []}
+        if cast_ok:
+            body = cast_doc["proposed"] if (cast_doc.get("proposed") or {}).get("source") == "existing" else cast_doc
+            try:
+                cast["voices"] = autocast.credits_by_voice(root, body, priced)
+            except ValueError as e:
+                missing.append(f"the confirmed cast cannot be priced: {e}")
+    if not cast or not cast["confirmed"]:
+        missing.append(NOT_CONFIRMED["cast"])
+    # score arc: music jobs through scorearc.music_jobs (shared with the build), only for the confirmed arc
+    music = {"split": dict(ZERO_SPLIT), "cu_all": 0.0, "seconds": 0.0}
+    score = None
+    if arc_doc is not None:
+        arc = makeinputs.resolved(rec, root, "score_arc") if arc_ok else {k: v for k, v in arc_doc.items()}
+        route = arc.get("route")
+        jobs = scorearc.music_jobs(arc, plan, rates) if arc_ok else []
+        if jobs:
+            sp = filmestimate.split({"jobs": jobs, "reserve": {"usd": 0.0, "cu": 0.0}}, modal_left)
+            music = {"split": sp, "cu_all": sum(j["cu"] for j in jobs), "seconds": sum(j["seconds"] for j in jobs)}
+        basis = (BASIS_NONE if not arc_ok else BASIS_PAID if route == scorearc.ROUTE_PAID
+                 else BASIS_EXISTING if route == scorearc.ROUTE_EXISTING else BASIS_LOCAL)
+        score = {"sha256": makeinputs.sha256_doc(arc_doc), "confirmed": arc_ok, "route": route, "jobs": len(jobs),
+                 "usd": round(sum(j["usd"] for j in jobs), 4), "cu": round(music["cu_all"], 3), "basis": basis,
+                 "split": music["split"]}
+        if not arc_ok and route == scorearc.ROUTE_PAID:
+            missing.append(NOT_CONFIRMED["score"])
+    return {"style_pack": _pack_entry(pack_doc, pack_ok), "cast": cast, "score": score}, music
 
 
 # ------------------------------------------------------------------------------------------------ the quote
@@ -163,6 +236,11 @@ def quote(root, langs, rates_path, *, eleven_ledger, monthly_credits=None, confi
             missing.append(f"film figure: {why} ({cli._film_target(i)}: no shot plan meets R1-R3 and R12 in scene(s) "
                            f"{', '.join(est['infeasible'])}; their GPU cost is not counted)")
 
+    # --- the owner's confirmed P3 inputs: the pack, the cast per voice, the arc's music (after the films, same caps)
+    inputs, music = _inputs(rec, root, plan, rates, [r["lang"] for r in rows if r["credits"] is not None], left, missing)
+    if inputs is not None:
+        modal_usd += music["split"]["modal_usd"] + music["split"]["reserve_on_modal_usd"]
+
     # --- caps and spend
     modal = {"usd": round(modal_usd, 4), "title_cap": caps["title"], "title_spent": round(title_spent, 4),
              "month_cap": caps["month"], "month_spent": round(month_spent, 4),
@@ -170,16 +248,19 @@ def quote(root, langs, rates_path, *, eleven_ledger, monthly_credits=None, confi
     t_cap = budget.title_cap(ledger.path, slug, ledger.caps)
     t_used = cli._title_spent(ledger, rec)
     m_used = ledger.spent(None, month, colab_only=True)
-    colab_cu = round(sum(s["colab_cu"] for s in splits), 3)
-    over = cli._cu_over({"figure_cu": sum(e["figure_cu"] for e in ests)}, {"colab_cu": colab_cu},
+    colab_cu = round(sum(s["colab_cu"] for s in splits) + (music["split"]["colab_cu"] if inputs is not None else 0.0), 3)
+    over = cli._cu_over({"figure_cu": sum(e["figure_cu"] for e in ests) + (music["cu_all"] if inputs is not None else 0.0)},
+                        {"colab_cu": colab_cu},
                         t_cap - t_used, budget.MONTH_CAP - m_used)
     colab = {"cu": colab_cu, "title_cap": t_cap, "title_used": round(t_used, 3), "month_cap": budget.MONTH_CAP,
              "month_used": round(m_used, 3), "fits": not over}
-    gpu_s = sum(j["seconds"] for e in ests for j in e["jobs"])
+    gpu_s = sum(j["seconds"] for e in ests for j in e["jobs"]) + (music["seconds"] if inputs is not None else 0.0)
     q = {"schema": SCHEMA, "title_slug": slug, "edition_id": edition,
          "source_sha256": rec.data["source"].get("export_sha256") or sha256_file(root / "source.json"),
          "langs": rows, "month": month, "eleven": el, "films": films, "modal": modal, "colab": colab,
          "wall_hours": round(gpu_s / 3600 + credits / cps / 3600, 2), "complete": not missing, "missing": missing}
+    if inputs is not None:
+        q["inputs"] = inputs
     q["sha256"] = sha256(q)
     return q
 
@@ -266,6 +347,46 @@ def colab_total(q: dict, long: bool = True) -> str:
             f"month {c['month_used']:g} of {c['month_cap']:g} (budget.MONTH_CAP): {ok(c['fits'])}")
 
 
+def _how(entry) -> str:
+    return (f"confirmed by the owner (sha256 {entry['sha256'][:12]})" if entry["confirmed"]
+            else "proposal, not confirmed")
+
+
+def input_lines(q: dict) -> list:
+    """The three P3 input lines (none for a title with no P3 input), each naming its source: the owner's confirmation or
+    the proposal that is not one."""
+    inp = q.get("inputs")
+    if not inp:
+        return []
+    out, pack, cast, score = [], inp.get("style_pack"), inp.get("cast"), inp.get("score")
+    if pack is None:
+        out.append("Style pack: none proposed yet; nothing is priced from it")
+    elif pack.get("id") is None:
+        out.append(f"Style pack: none proposed, the owner chooses one; {_how(pack)}")
+    else:
+        out.append(f"Style pack: {pack['id']} version {pack['version']} (pack sha256 {pack['sha256'][:12]}), "
+                   f"{_how(pack)}; it prices nothing")
+    ai = {r["lang"]: r for r in q["langs"] if r.get("ai_translation")}
+    if cast is None:
+        out.append("Cast: none proposed yet; " + CAST_NOT_CONFIRMED)
+    elif not cast["confirmed"]:
+        out.append(f"Cast: proposal, not confirmed; {CAST_NOT_CONFIRMED}")
+    else:
+        per = ", ".join(f"{v['lang']}{' ' + AI_LABEL if v['lang'] in ai else ''} {v['label']} {v['credits']}"
+                        for v in cast["voices"])
+        out.append(f"Cast: {per or 'no voice'} credits per voice (AI translation rows labelled; sum "
+                   f"{sum(v['credits'] for v in cast['voices'])} = the ElevenLabs total), {_how(cast)}")
+    if score is None:
+        out.append("Score: none proposed yet; nothing is priced from it")
+    elif not score["confirmed"]:
+        out.append(f"Score: {score['route']}, proposal, not confirmed; its music is not priced")
+    else:
+        sp = score["split"]
+        out.append(f"Score: {score['route']}, {score['basis']}: {score['jobs']} music job(s) US${score['usd']:.2f} / "
+                   f"{score['cu']:.1f} CU (Modal US${sp['modal_usd']:.2f}, Colab {sp['colab_cu']:.1f} CU), {_how(score)}")
+    return out
+
+
 def text_lines(q: dict) -> list:
     """The quote as printed for the owner: one figure per line, each with where its cap comes from."""
     e = q["eleven"]
@@ -286,6 +407,7 @@ def text_lines(q: dict) -> list:
         out.append(film_line(f))
     out.append(modal_total(q))
     out.append(colab_total(q))
+    out += input_lines(q)
     out.append(f"Compute time about {q['wall_hours']:g} hours (GPU job seconds plus narration at the narrator's pace); "
                "compute time, not calendar time")
     if q["complete"]:
@@ -311,6 +433,26 @@ def _priced_langs(q: dict) -> list:
     return [r["lang"] for r in q["langs"] if r["credits"] is not None]
 
 
+def _input_drift(was: dict, now: dict) -> list:
+    """Reasons from the P3 inputs: a different confirmed style pack or cast (sha256), or a score that costs more than the
+    decided one (usd or cu). An unconfirmed entry prices nothing and is no reason by itself, a decision that recorded no
+    inputs stands until one is confirmed, and a cheaper score (the vcsl route, fewer jobs) keeps G2."""
+    out = []
+    for slot in ("style_pack", "cast"):
+        a, b = (was.get(slot) or {}), (now.get(slot) or {})
+        old = a.get("sha256") if a.get("confirmed") else None
+        new = b.get("sha256") if b.get("confirmed") else None
+        if old != new:
+            out.append(f"{slot}.sha256 changed (decided {(old or 'not confirmed')[:12]}, now {(new or 'not confirmed')[:12]}): "
+                       f"the confirmed {slot.replace('_', ' ')} is not the decided one")
+    a, b = (was.get("score") or {}), (now.get("score") or {})
+    for key, unit in (("usd", "US$"), ("cu", " CU")):
+        if (b.get(key) or 0.0) > (a.get(key) or 0.0) + 1e-9:
+            out.append(f"score.{key} {b[key]:g} exceeds the decided {a.get(key) or 0.0:g}"
+                       f" (route {a.get('route') or 'none'} -> {b.get('route')}): the arc's music costs more")
+    return out
+
+
 def drift(decided: dict, q: dict) -> list:
     """One reason per item where `q` no longer fits what the owner decided: the credits or any film's figure_usd or
     figure_cu above the decided ones, or the source sha or the priced languages changed. Empty when within (a cheaper
@@ -328,6 +470,7 @@ def drift(decided: dict, q: dict) -> list:
         out.append("the decision records no credits")
     elif isinstance(credits, (int, float)) and credits > d["credits"]:
         out.append(f"ElevenLabs credits {credits} exceed the decided {d['credits']}")
+    out += _input_drift(d.get("inputs") or {}, q.get("inputs") or {})
     old = {f.get("film"): f for f in d.get("films") or [] if isinstance(f, dict)}
     for f in q.get("films") or []:
         was = old.get(f.get("film"))
@@ -410,6 +553,7 @@ def cmd_make_quote(args) -> int:
         "figure_cu": round(sum(f["figure_cu"] for f in q["films"]), 3), "modal_usd": q["modal"]["usd"],
         "colab_cu": q["colab"]["cu"], "langs": _priced_langs(q),
         "films": [{k: f[k] for k in ("film", "basis", "priced", "estimate_sha256", "figure_usd", "figure_cu")} for f in q["films"]],
+        **({"inputs": q["inputs"]} if "inputs" in q else {}),
         "by": by, "quote": words, "accepted_incomplete": accepted, "accepted_missing": list(q["missing"]) if accepted else []})
     films = _film_hold_decisions(rec, q, rates, cfg, by, words)
     print(f"Recorded the owner's decision on the whole-run quote {q['sha256'][:12]} (by {by})"

@@ -11,10 +11,12 @@ import pytest
 
 from unittest import mock
 
-from eav import cli, eleven, filmestimate, make, makequote, makestate, orchestrate
+from eav import autocast, cli, eleven, filmestimate, make, makeinputs, makequote, makestate, orchestrate, scorearc
 from eav.record import Record
 
+from tests._makeharness import FIXTURES, Harness
 from tests.test_cli import run
+from tests.test_make_golden import CASES, KINDS
 from tests.test_orchestrate import Title, _stills_ready
 
 NOW = datetime(2026, 12, 2, 10, 0, tzinfo=timezone.utc)
@@ -223,14 +225,19 @@ def test_write_is_atomic_and_binds_the_sha(t, eled):
 def test_no_literal_caps_in_make_modules():
     base = Path(makequote.__file__).parent
     banned = {42.5, 6.0, 60.0, 100.0, 441650.0, 15000.0}
-    for name in ("make.py", "makequote.py", "makestate.py"):
+    # the six P3 modules also use 6 and 60 as music-theory degrees, seconds per minute and a stills token budget, which
+    # no cap is: they are scanned for the values only a cap can be (the Modal month, the Colab month, ElevenLabs)
+    unambiguous = banned - {6.0, 60.0}
+    for name, ban in (("make.py", banned), ("makequote.py", banned), ("makestate.py", banned),
+                      ("stylepacks.py", unambiguous), ("treatment.py", unambiguous), ("autocast.py", unambiguous),
+                      ("scorearc.py", unambiguous), ("compose.py", unambiguous), ("makeinputs.py", unambiguous)):
         for tok in tokenize.generate_tokens(io.StringIO((base / name).read_text(encoding="utf-8")).readline):
             if tok.type == tokenize.NUMBER:
                 try:
                     v = float(tok.string)
                 except ValueError:
                     continue   # 0o644
-                assert v not in banned, f"{name}:{tok.start[0]} has the literal {tok.string}"
+                assert v not in ban, f"{name}:{tok.start[0]} has the literal {tok.string}"
 
 
 def test_quote_reads_only(t, eled, tmp_path):
@@ -593,3 +600,270 @@ def test_provisional_quote_missing_names_film_figure(t, eled):
         t.timing(sid)
     measured = q(t, eled)
     assert [f["priced"] for f in measured["films"]] == [True] and "film figure" not in " ".join(measured["missing"])
+
+
+# ------------------------------------------------------------------------------------------------ P3: the confirmed inputs
+ROSTER = FIXTURES.parent / "stylepacks" / "roster.json"
+OWNER = "Owner"
+
+
+def inputs_for(root, langs, confirm=("treatment", "cast", "score_arc"), choose=None):
+    """The three owner steps on proposals written in-process (as make.run writes them): each step in `confirm` gets
+    the owner's record (makeinputs.record_confirmation, as make-confirm --record writes it) and each other step is
+    proposed only. Stops at the first step that is not confirmed (a later proposal binds the earlier confirmation)."""
+    choose = choose or {}
+    with mock.patch.object(eleven, "ROSTER", ROSTER):
+        for step in makeinputs.STEPS:
+            rec = Record.load(root)
+            for slot in make.STEP_SLOTS[step]:
+                makeinputs.write_proposal(root, slot, make._proposal_for(root, slot, rec, langs))
+            if step not in confirm:
+                break
+            pick = choose.get(step)
+            if step == "treatment" and makeinputs.read_proposal(root, "treatment")[0]["proposed"]["pack"] is None:
+                pick = pick or makeinputs.stylepacks.ids()[0]
+            makeinputs.record_confirmation(rec, root, step, makeinputs._step_sha(root, step), OWNER, "ok",
+                                           choose=pick, roster_path=ROSTER)
+
+
+def reconfirm(root, step, choose=None):
+    rec = Record.load(root)
+    with mock.patch.object(eleven, "ROSTER", ROSTER):
+        makeinputs.record_confirmation(rec, root, step, makeinputs._step_sha(root, step), OWNER, "again",
+                                       choose=choose, roster_path=ROSTER)
+
+
+def pq(t, eled, langs=("en",), **kw):
+    return q(t, eled, langs=langs, config={"closing": FRAMES["closing"]}, **kw)
+
+
+def music_rates(**over):
+    r = rates_copy(**over)
+    assert "music" in r   # the real rates.json carries the (ESTIMATE) music rate the build prices with
+    return r
+
+
+@pytest.mark.parametrize("slug", ["thakurda", "the-selfish-giant"])
+def test_voice_credits_sum_to_eleven_credits(tmp_path, slug):
+    h = Harness(tmp_path, slug, CASES[slug], source_kind=KINDS[slug])
+    h.step()
+    frozen = json.loads((Path(__file__).resolve().parent / "fixtures" / "p3" / "frozen.json").read_text())
+    inputs_for(h.root, h.langs)
+    got = makequote.quote(h.root, h.langs, h.rates, eleven_ledger=h.eleven_ledger)
+    cast = got["inputs"]["cast"]
+    assert cast["confirmed"] is True and cast["voices"]
+    assert sum(v["credits"] for v in cast["voices"]) == got["eleven"]["credits"] == frozen["quote"][slug]["credits"]
+    rec = Record.load(h.root)
+    with mock.patch.object(eleven, "ROSTER", ROSTER):
+        want = autocast.credits_by_voice(h.root, makeinputs.resolved_doc(rec, h.root, "cast"), h.langs)
+    assert cast["voices"] == want and cast["sha256"]
+
+
+def test_unconfirmed_inputs_are_labelled(t, eled):
+    t.config(closing=FRAMES["closing"])
+    inputs_for(t.root, ["en"], confirm=("treatment",))
+    got = pq(t, eled)
+    assert got["inputs"]["style_pack"]["confirmed"] is True
+    assert got["inputs"]["cast"]["confirmed"] is False and got["inputs"]["cast"]["voices"] == []
+    assert got["inputs"]["score"] is None   # the arc is proposed only once the cast is confirmed
+    lines = makequote.text_lines(got)
+    assert any(l.startswith("Style pack:") and "confirmed by the owner" in l for l in lines)
+    assert any(l.startswith("Cast:") and "proposal, not confirmed" in l for l in lines)
+    assert any(l.startswith("Score:") and "none proposed yet" in l for l in lines)
+    t.rates.write_text(json.dumps(music_rates()), encoding="utf-8")
+    inputs_for(t.root, ["en"], confirm=("treatment", "cast"))
+    arc = makeinputs.read_proposal(t.root, "score_arc")[0]
+    arc["route"] = "ace-step"   # a proposal that would cost: still nothing is priced until the owner confirms it
+    makeinputs.write_proposal(t.root, "score_arc", arc)
+    later = pq(t, eled)
+    assert later["inputs"]["score"]["confirmed"] is False and later["inputs"]["score"]["usd"] == 0.0
+    assert any(l.startswith("Score: ace-step, proposal, not confirmed") for l in makequote.text_lines(later))
+    assert any("score arc not confirmed" in m for m in later["missing"])
+    assert any("cast not confirmed: ElevenLabs credits for the cast are not priced" in l for l in lines)
+    assert not got["complete"] and any("cast not confirmed" in m for m in got["missing"])
+    assert got["modal"]["usd"] == pq(t, eled)["modal"]["usd"]   # an unconfirmed arc prices nothing, whatever its route
+
+
+def test_confirmed_inputs_are_labelled_and_priced_by_voice(t, eled):
+    t.config(closing=FRAMES["closing"])
+    inputs_for(t.root, ["en"])
+    got = pq(t, eled)
+    lines = makequote.text_lines(got)
+    cast = next(l for l in lines if l.startswith("Cast:"))
+    assert "confirmed by the owner" in cast and "credits" in cast and "proposal, not confirmed" not in cast
+    assert any(l.startswith("Score: vcsl") for l in lines)
+    assert not any("not confirmed" in m for m in got["missing"])
+    assert got["inputs"]["score"]["basis"] == "local VCSL, 0 CU"
+
+
+def test_vcsl_score_adds_nothing(t, eled):
+    t.config(closing=FRAMES["closing"])
+    base = pq(t, eled)
+    assert "inputs" not in base
+    inputs_for(t.root, ["en"])
+    got = pq(t, eled)
+    score = got["inputs"]["score"]
+    assert (score["route"], score["jobs"], score["usd"], score["cu"]) == ("vcsl", 0, 0.0, 0.0)
+    for k in ("modal", "colab", "films", "eleven"):
+        assert got[k] == base[k], k
+    assert got["complete"] == base["complete"]
+
+
+def test_no_p3_input_quote_is_byte_identical(t, eled):
+    """A title with no proposal and no confirmation: no `inputs` key at all, so the quote (and its sha256) is what it
+    was before P3."""
+    t.config(closing=FRAMES["closing"])
+    got = pq(t, eled)
+    assert "inputs" not in got
+    legacy = {k: v for k, v in got.items() if k != "sha256"}
+    assert got["sha256"] == makequote.sha256(legacy)
+    assert not any(l.startswith(("Style pack:", "Cast:", "Score:")) for l in makequote.text_lines(got))
+    assert makequote.drift({"sha256": "x", "source_sha256": got["source_sha256"], "credits": got["eleven"]["credits"],
+                            "langs": ["en"], "films": [{k: f[k] for k in ("film", "basis", "priced", "figure_usd",
+                                                                           "figure_cu")} for f in got["films"]]},
+                           got) == []
+
+
+def ace(t, eled, **rates):
+    t.rates.write_text(json.dumps(music_rates(**rates)), encoding="utf-8")
+    t.config(closing=FRAMES["closing"])
+    inputs_for(t.root, ["en"], choose={"score_arc": "ace-step"})
+
+
+def test_quote_and_build_share_music_jobs(t, eled):
+    ace(t, eled)
+    spy = mock.Mock(wraps=scorearc.music_jobs)
+    with mock.patch.object(scorearc, "music_jobs", spy):
+        got = pq(t, eled)
+    assert spy.call_count == 1
+    arc, plan, rates = spy.call_args.args
+    rec = Record.load(t.root)
+    assert arc == makeinputs.resolved(rec, t.root, "score_arc") and arc["route"] == "ace-step"
+    assert plan == cli._plan(rec) and rates == json.loads(t.rates.read_text())
+    jobs = scorearc.music_jobs(arc, plan, rates)
+    score = got["inputs"]["score"]
+    assert score["jobs"] == len(jobs) > 0
+    assert score["usd"] == round(sum(j["usd"] for j in jobs), 4) and score["cu"] == round(sum(j["cu"] for j in jobs), 3)
+    assert score["basis"] == "rates.json music (ESTIMATE)"
+
+
+def test_ace_step_score_within_caps(t, eled):
+    t.config(closing=FRAMES["closing"])
+    base = pq(t, eled)
+    ace(t, eled)
+    got = pq(t, eled)
+    score = got["inputs"]["score"]
+    assert score["usd"] > 0 and score["split"]["modal_jobs"] == score["jobs"] and score["split"]["colab_jobs"] == 0
+    assert got["modal"]["usd"] == round(base["modal"]["usd"] + score["split"]["modal_usd"], 4)
+    assert got["colab"]["cu"] == base["colab"]["cu"]
+    assert got["modal"]["title_cap"] == base["modal"]["title_cap"] == rates_copy()["modal_title_cap_usd"]
+    assert got["modal"]["fits"] is True
+    # over the title cap: the rest goes to Colab, as for films, and the Colab figure carries it
+    cap = round(score["usd"] / 2, 4)
+    ace(t, eled, modal_title_cap_usd=cap)
+    tight = pq(t, eled)["inputs"]["score"]
+    assert tight["split"]["colab_jobs"] > 0 and tight["split"]["colab_cu"] > 0
+    whole = pq(t, eled)
+    assert whole["modal"]["title_cap"] == cap and whole["modal"]["usd"] <= cap + 1e-9
+    assert whole["colab"]["cu"] == round(base["colab"]["cu"] + tight["split"]["colab_cu"], 3)
+
+
+def test_ace_step_without_a_music_rate_fails_closed(t, eled):
+    r = music_rates()
+    r.pop("music")
+    t.rates.write_text(json.dumps(r), encoding="utf-8")
+    t.config(closing=FRAMES["closing"])
+    inputs_for(t.root, ["en"], choose={"score_arc": "ace-step"})
+    with pytest.raises(ValueError, match="music"):
+        pq(t, eled)
+
+
+def decide(got):
+    return {"sha256": got["sha256"], "source_sha256": got["source_sha256"], "credits": got["eleven"]["credits"],
+            "langs": [r["lang"] for r in got["langs"] if r["credits"] is not None],
+            "films": [{k: f[k] for k in ("film", "basis", "priced", "figure_usd", "figure_cu")} for f in got["films"]],
+            **({"inputs": got["inputs"]} if "inputs" in got else {})}
+
+
+def test_pack_or_cast_change_reopens_g2(t, eled):
+    t.config(closing=FRAMES["closing"])
+    inputs_for(t.root, ["en"])
+    got = pq(t, eled)
+    dec = decide(got)
+    assert makequote.drift(dec, got) == []
+    # a re-confirmed cast with a different voice for the narrator
+    doc = makeinputs.read_proposal(t.root, "cast")[0]
+    roster = json.loads(ROSTER.read_text())
+    assert doc["proposed"]["en"]["narrator"]
+    rec = Record.load(t.root)
+    with mock.patch.object(eleven, "ROSTER", ROSTER):
+        before = makeinputs.resolved_doc(rec, t.root, "cast")
+    other = json.loads(json.dumps(doc))
+    other["proposed"]["en"]["narrator"]["why"] = "changed"
+    makeinputs.write_proposal(t.root, "cast", other)
+    reconfirm(t.root, "cast")
+    after = pq(t, eled)
+    assert after["inputs"]["cast"]["sha256"] != got["inputs"]["cast"]["sha256"]
+    assert any("cast.sha256" in r for r in makequote.drift(dec, after))
+    # a re-confirmed pack
+    choose = next(i for i in makeinputs.stylepacks.ids() if i != got["inputs"]["style_pack"]["id"])
+    inputs_for(t.root, ["en"], confirm=("treatment",), choose={"treatment": choose})
+    swapped = pq(t, eled)
+    assert swapped["inputs"]["style_pack"]["sha256"] != got["inputs"]["style_pack"]["sha256"]
+    assert any("style_pack.sha256" in r for r in makequote.drift(dec, swapped))
+
+
+def test_route_change_reopens_and_a_cheaper_score_does_not(t, eled):
+    t.config(closing=FRAMES["closing"])
+    inputs_for(t.root, ["en"])
+    free = pq(t, eled)
+    dec_free = decide(free)
+    t.rates.write_text(json.dumps(music_rates()), encoding="utf-8")
+    reconfirm(t.root, "score_arc", choose="ace-step")
+    paid = pq(t, eled)
+    assert paid["inputs"]["score"]["usd"] > 0 and paid["inputs"]["score"]["route"] == "ace-step"
+    reasons = makequote.drift(dec_free, paid)
+    assert any("score" in r and "route" in r or "score.usd" in r for r in reasons)
+    dec_paid = decide(paid)
+    assert makequote.drift(dec_paid, paid) == []
+    reconfirm(t.root, "score_arc", choose="vcsl")
+    cheap = pq(t, eled)
+    assert cheap["inputs"]["score"]["route"] == "vcsl" and cheap["inputs"]["score"]["usd"] == 0.0
+    assert makequote.drift(dec_paid, cheap) == []   # cheaper only: G2 stays
+
+
+def test_unconfirmed_entries_never_drift_and_old_decisions_stand(t, eled):
+    t.config(closing=FRAMES["closing"])
+    base = pq(t, eled)
+    legacy = {k: v for k, v in decide(base).items() if k != "inputs"}
+    inputs_for(t.root, ["en"], confirm=())
+    prop = pq(t, eled)
+    assert prop["inputs"]["cast"] is None or prop["inputs"]["cast"]["confirmed"] is False
+    assert makequote.drift(legacy, prop) == []
+
+
+def test_record_stores_inputs_and_still_refuses_an_incomplete_quote(owner, eled):
+    t = owner
+    inputs_for(t.root, ["en"], confirm=("treatment",))
+    got = makequote.quote(t.root, ["en"], t.rates, eleven_ledger=eled, config=cli._title_config(t.root), now=None)
+    assert not got["complete"] and any("cast not confirmed" in m for m in got["missing"])
+    code, out = record(t, eled, got["sha256"])
+    assert code != 0 and "cast not confirmed" in out and not events(t, "make", "quote_decided")
+    code, out = record(t, eled, got["sha256"], "--accept-incomplete")
+    assert code == 0, out
+    assert makequote.decided(t.rec())["inputs"] == got["inputs"]
+
+
+def test_existing_cast_that_cannot_be_priced_is_named(t, eled):
+    """A confirmed existing cast-voices file whose voice the roster does not carry for the language is named as missing
+    (the quote is incomplete), never priced as the narrator's."""
+    import shutil
+    (t.root / "specs").mkdir(exist_ok=True)
+    shutil.copy(ROSTER.parent / "cast-voices.frozen.json", t.root / "specs" / "cast-voices.json")
+    t.config(closing=FRAMES["closing"])
+    inputs_for(t.root, ["en"])
+    with mock.patch.object(eleven, "ROSTER", ROSTER):
+        got = pq(t, eled)
+    cast = got["inputs"]["cast"]
+    assert cast["confirmed"] is True and cast["voices"] == []
+    assert not got["complete"] and any("confirmed cast cannot be priced" in m for m in got["missing"])
