@@ -1,13 +1,127 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 46062522,
+      "path": "cue-1-nayanjor-lamps.wav",
+      "sha256": "0329afadd2ad540806dab84d4da239f98ee4cd88598911af14babcb5c2adf7bc"
+    },
+    {
+      "bytes": 1498,
+      "path": "cue-1-nayanjor-lamps_input_params.json",
+      "sha256": "2b40ce72efc35c9bcb0ea9cdf728080f8f92f96548a90c8be4ef8d6a584b63ff"
+    },
+    {
+      "bytes": 46062522,
+      "path": "cue-2-the-neat-old-man.wav",
+      "sha256": "569febcbd7e02af84ce31b91def6ccf5b472bb69b8b46a48878e31e7acb127c6"
+    },
+    {
+      "bytes": 1489,
+      "path": "cue-2-the-neat-old-man_input_params.json",
+      "sha256": "79f977ad547b24b095f78eda4c68b5a314b28fe27fc7df15e8fc10073e7ce2ee"
+    },
+    {
+      "bytes": 46062522,
+      "path": "cue-3-tobacco-and-rain.wav",
+      "sha256": "57ba646490a09d3547eb33b8f444c687d07d88f880b7a4ce49e6828471c45117"
+    },
+    {
+      "bytes": 1499,
+      "path": "cue-3-tobacco-and-rain_input_params.json",
+      "sha256": "e58b577178a43a67be93165139317971aec177acca4094a40bdaaa65b5f7dc59"
+    },
+    {
+      "bytes": 46062522,
+      "path": "cue-4-the-false-fortress.wav",
+      "sha256": "53c828d04e783ccd23273ff5cd4fecebf019c9d1638d42ec075e49c51432af8f"
+    },
+    {
+      "bytes": 1497,
+      "path": "cue-4-the-false-fortress_input_params.json",
+      "sha256": "a1d00d93b0d72add10e3bd6b783f326667085ccfd7372f9ba9d580bacbee275a"
+    },
+    {
+      "bytes": 46062522,
+      "path": "cue-5-the-plan.wav",
+      "sha256": "adae1229797906fe71cbfeb6d1ad10c96c869edd45e014d2641454964d4b0834"
+    },
+    {
+      "bytes": 1493,
+      "path": "cue-5-the-plan_input_params.json",
+      "sha256": "640abe3060706fff02fae45756092b715eb781298878563ec135e2f1f4683c70"
+    },
+    {
+      "bytes": 46062522,
+      "path": "cue-6-the-governors-visit.wav",
+      "sha256": "8b73f8c9d213716f2b5b556f3ece0f8a5dad84d303d6ab098e0f73ac16dc80a6"
+    },
+    {
+      "bytes": 1489,
+      "path": "cue-6-the-governors-visit_input_params.json",
+      "sha256": "b9ad72b9c460bebb8c775e8cfe42ad0abf7726034ec5bed1e981db080322d45e"
+    },
+    {
+      "bytes": 46062522,
+      "path": "cue-7-laughter-then-tears.wav",
+      "sha256": "4b1991c4d34d3b5a9ce0543a8c9bc666ad166998bd3438c6fd091854b87af673"
+    },
+    {
+      "bytes": 1496,
+      "path": "cue-7-laughter-then-tears_input_params.json",
+      "sha256": "6cf17a2d56f0d8cd3b4b25de03b17c4d664ab9dc52b03e599cebb724f6607f93"
+    },
+    {
+      "bytes": 46062522,
+      "path": "cue-8-kusum.wav",
+      "sha256": "783431022112c1224cbaf97eb482a3b97c85da1aeedde09a915f17e9704a0455"
+    },
+    {
+      "bytes": 1496,
+      "path": "cue-8-kusum_input_params.json",
+      "sha256": "ba2c03094e299c218b794ca186c3ebbf52ad1e335a581337774dc0cae971a4b2"
+    },
+    {
+      "bytes": 3729,
+      "path": "inputs.zip",
+      "sha256": "52a039d1b2b92dabf3c17a4e66fba4b95f174eb0d5f7a71696d94da696d79a3c"
+    },
+    {
+      "bytes": 3057,
+      "path": "manifest.json",
+      "sha256": "1584ea1f440042f7dc5f20a8efa6445196a56164128d5f910bb930a62c1ceeda"
+    },
+    {
+      "bytes": 1902,
+      "path": "progress.jsonl",
+      "sha256": "79b49786ebfc19c7465a3726d902bac77771d032c21813f6a1223a6780c57cfb"
+    },
+    {
+      "bytes": 1994,
+      "path": "sessions.jsonl",
+      "sha256": "3c5a2d31d39789e0d88d5f51106284c8132e3f741903155cfef1a37aa83284d3"
+    }
+  ],
+  "finished_at": "2026-12-02T16:32:35+00:00",
   "gpu": "L4",
   "job_id": "music-8e657e0c",
+  "modal_contacted_at": "2026-12-02T16:20:03+00:00",
   "pending_run_id": "music-8e657e0c#1",
   "r2_prefix": "gpu-jobs/thakurda/music-8e657e0c/run-1/",
   "requested_at": "2026-12-02T16:12:58+00:00",
+  "run": {
+    "error": null,
+    "run_id": "music-8e657e0c#1",
+    "seconds": 631.898046597,
+    "status": "ok",
+    "usd": 0.1753517079306675
+  },
   "running_at": "2026-12-02T16:19:56+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 631.898046597,
+  "status": "done",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 0.1753517079306675,
   "worst_case_usd": 1.01565
 }
