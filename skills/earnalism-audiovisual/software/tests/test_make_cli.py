@@ -115,8 +115,8 @@ def test_quote_prints_credits_cu_usd_and_wall_time(tmp_path, capsys, inproc):
     call(capsys, mk(src, root, rates))
     rc, out = call(capsys, mk(src, root, rates, "--quote"))
     lines = out.splitlines()
-    for head, source in (("ElevenLabs credits", "eleven.MONTHLY_CREDITS"), ("Colab CU", "budget.MONTH_CAP"),
-                         ("Modal US$", "modal_month_cap_usd"), ("Compute time", "cap source")):
+    for head, source in (("ElevenLabs credits", "eleven.MONTHLY_CREDITS"), ("Colab", "budget.MONTH_CAP"),
+                         ("Modal", "modal_month_cap_usd"), ("Compute time", "cap source")):
         hit = [ln for ln in lines if ln.startswith(head)]
         assert len(hit) == 1 and source in hit[0], (head, out)
 

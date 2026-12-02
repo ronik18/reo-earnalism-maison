@@ -529,6 +529,54 @@ def test_provisional_film_line_never_prints_zero(t, eled, capsys):
     assert "not priced until timing is measured" in nxt and "decided 0" not in nxt
 
 
+def _totals(lines):
+    return [ln for ln in lines if ln.startswith(("Modal", "Colab"))]
+
+
+def test_totals_print_incomplete_while_a_film_is_unpriced(t, eled):
+    t.config(closing=FRAMES["closing"])
+    got = q(t, eled)
+    assert got["films"][0]["priced"] is False
+    for lines in (makequote.text_lines(got), make.quote_lines(got)):
+        modal, colab = _totals(lines)
+        for ln, name in ((modal, "Modal"), (colab, "Colab")):
+            assert ln.startswith(name) and "incomplete (film 1 not priced until timing is measured)" in ln, ln
+            assert "cap check pending until film 1 is priced" in ln and "fits" not in ln and "OVER" not in ln, ln
+            assert "this run" not in ln and " of " not in ln, ln
+    assert isinstance(got["modal"]["usd"], (int, float)) and isinstance(got["colab"]["cu"], (int, float))   # json keeps numbers
+    assert any(ln.startswith("ElevenLabs total") for ln in makequote.text_lines(got))   # its own rule, unchanged
+
+
+def test_totals_print_numbers_when_all_films_priced(t, eled):
+    timed(t)
+    got = q(t, eled)
+    assert got["films"][0]["priced"] is True
+    for lines in (makequote.text_lines(got), make.quote_lines(got)):
+        modal, colab = _totals(lines)
+        assert f"US${got['modal']['usd']:.2f} this run" in modal and "incomplete" not in modal and "pending" not in modal
+        assert f"{got['colab']['cu']:.1f} CU this run" in colab or f"Colab CU {got['colab']['cu']:.1f} this run" in colab
+        assert "incomplete" not in colab and ("fits" in modal or "OVER" in modal) and ("fits" in colab or "OVER" in colab)
+
+
+def test_incomplete_totals_never_print_a_zero_or_partial_sum(t, eled):
+    timed(t)
+    got = json.loads(json.dumps(q(t, eled)))
+    priced = got["films"][0]
+    unpriced = {**priced, "film": 2, "priced": False, "basis": "provisional", "cps": 14.0, "cps_source": "x",
+                "figure_usd": 0, "figure_cu": 0}
+    got["films"] = [priced, unpriced]
+    got["modal"]["usd"], got["colab"]["cu"] = 12.34, 5.6   # a partial sum of the priced film only
+    for lines in (makequote.text_lines(got), make.quote_lines(got)):
+        for ln in _totals(lines):
+            assert "film 2 not priced until timing is measured" in ln, ln
+            for bad in ("12.34", "5.6 CU", "US$0.00 this run", "0.0 CU", "this run", "fits", "OVER"):
+                assert bad not in ln, (bad, ln)
+    got["films"] = [{**unpriced, "film": 1}]
+    got["modal"]["usd"], got["colab"]["cu"] = 0.0, 0.0
+    for ln in _totals(makequote.text_lines(got)) + _totals(make.quote_lines(got)):
+        assert "US$0.00" not in ln.split("(", 1)[0] and "0.0 CU" not in ln and "incomplete" in ln, ln
+
+
 def test_provisional_quote_missing_names_film_figure(t, eled):
     got = q(t, eled)
     [f] = got["films"]

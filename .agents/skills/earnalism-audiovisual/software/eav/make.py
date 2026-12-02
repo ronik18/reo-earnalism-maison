@@ -655,17 +655,14 @@ LANG_CHOICES = ("en", "bn")
 
 def quote_lines(q) -> list:
     """The quote as `make` prints it: the four whole-run figures, each naming where its cap comes from."""
-    e, m, c = q["eleven"], q["modal"], q["colab"]
+    e = q["eleven"]
     fits = lambda x: "fits" if x else "OVER"   # noqa: E731
     mine = {
         "ElevenLabs total": f"ElevenLabs credits: {e['credits']} against {e['available']} available ({fits(e['fits'])}); "
                             f"cap source eleven.MONTHLY_CREDITS {e['monthly']} less {e['used_this_month']:g} used, "
                             f"{e['open']} open, floor {e['floor']} (eleven.FLOOR)",
-        "Modal:": f"Modal US${m['usd']:.2f} this run: title US${m['title_spent']:.2f} of US${m['title_cap']:.2f} "
-                  f"(rates.json modal_title_cap_usd), month US${m['month_spent']:.2f} of US${m['month_cap']:.2f} "
-                  f"(rates.json modal_month_cap_usd): {fits(m['fits'])}" + makequote.excludes(q),
-        "Colab:": f"Colab CU {c['cu']:.1f} this run: title {c['title_used']:g} of {c['title_cap']:g} (title-caps.json), "
-                  f"month {c['month_used']:g} of {c['month_cap']:g} (budget.MONTH_CAP): {fits(c['fits'])}" + makequote.excludes(q),
+        "Modal:": makequote.modal_total(q, long=False),
+        "Colab:": makequote.colab_total(q, long=False),
         "Compute time": f"Compute time about {q['wall_hours']:g} hours (GPU job seconds plus narration at the narrator's "
                         "pace; cap source: none, compute time not calendar time)"}
     out = []

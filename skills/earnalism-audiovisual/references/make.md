@@ -61,7 +61,7 @@ outranks a runnable step.
 
 Before narration there is no measured timing, so the first quote prices the films on provisional timing; on a real title
 no shot plan meets R1-R3 on provisional timing and the film has no figure: the quote prints `Film N (Modal/Colab): not priced until timing is measured`, never US$0
-or 0 CU (quote.json keeps numeric 0 with `priced: false`; the INCOMPLETE line names `film figure: not priced until
+or 0 CU. While any film is unpriced the Modal and Colab total lines print `incomplete (film N not priced until timing is measured)` and `cap check pending until film N is priced`, with no total and no cap comparison (the ElevenLabs line keeps its own rule; once every film is priced the totals print numbers as before). quote.json keeps numeric 0 with `priced: false` and its numeric totals (the INCOMPLETE line names `film figure: not priced until
 timing is measured`, so `--record` needs the owner's `--accept-incomplete`). Once scene timing is measured, the figure
 changes, so G2 reopens and the owner runs `make-quote --record` a second time on the measured quote. That second record
 also decides the film-estimate hold on the identical figure. The committed goldens show the owner waits in order: G2,

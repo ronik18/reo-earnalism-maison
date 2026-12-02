@@ -224,15 +224,55 @@ def film_line(f: dict) -> str:
             f"(estimate {f['estimate_sha256'][:12]})")
 
 
-def excludes(q: dict) -> str:
-    """Appended to the Modal and Colab totals: the films they leave out because those have no price."""
+def _films(n: list) -> str:
+    return ("film " if len(n) == 1 else "films ") + ", ".join(map(str, n))
+
+
+def incomplete(q: dict) -> str:
+    """While any film is unpriced the Modal and Colab totals are not figures at all (a partial sum would read as a
+    price): `incomplete (film N not priced until timing is measured)`, else empty."""
     n = unpriced(q)
-    return f" (excludes film {', '.join(map(str, n))}: {UNPRICED})" if n else ""
+    return f"incomplete ({_films(n)} {UNPRICED})" if n else ""
+
+
+def _pending(q: dict) -> str:
+    return f"cap check pending until {_films(unpriced(q))} {'is' if len(unpriced(q)) == 1 else 'are'} priced"
+
+
+def modal_total(q: dict, long: bool = True) -> str:
+    """The Modal total line (after `Modal`): numbers against the caps, or `incomplete` with no number-vs-cap check."""
+    m, ok = q["modal"], (lambda x: "fits" if x else "OVER")
+    if incomplete(q):
+        return (f"Modal: {incomplete(q)}; {_pending(q)} (title cap US${m['title_cap']:.2f} "
+                f"(rates.json modal_title_cap_usd and overrides), month cap US${m['month_cap']:.2f} (rates.json "
+                f"modal_month_cap_usd); US${m['title_spent']:.2f} title and US${m['month_spent']:.2f} month already spent)")
+    if long:
+        return (f"Modal: US${m['usd']:.2f} this run, US${m['title_spent']:.2f} spent of the title's US${m['title_cap']:.2f} "
+                f"cap (rates.json modal_title_cap_usd and overrides), US${m['month_spent']:.2f} of the month's "
+                f"US${m['month_cap']:.2f} (rates.json modal_month_cap_usd): {ok(m['fits'])}")
+    return (f"Modal US${m['usd']:.2f} this run: title US${m['title_spent']:.2f} of US${m['title_cap']:.2f} "
+            f"(rates.json modal_title_cap_usd), month US${m['month_spent']:.2f} of US${m['month_cap']:.2f} "
+            f"(rates.json modal_month_cap_usd): {ok(m['fits'])}")
+
+
+def colab_total(q: dict, long: bool = True) -> str:
+    """The Colab total line, as modal_total."""
+    c, ok = q["colab"], (lambda x: "fits" if x else "OVER")
+    if incomplete(q):
+        return (f"Colab: {incomplete(q)}; {_pending(q)} (title cap {c['title_cap']:g} CU "
+                f"(title-caps.json), month cap {c['month_cap']:g} CU (budget.MONTH_CAP); {c['title_used']:g} title and "
+                f"{c['month_used']:g} month CU already used)")
+    if long:
+        return (f"Colab: {c['cu']:.1f} CU this run, the whole figure against the title's {c['title_cap']:g} CU "
+                f"(title-caps.json, {c['title_used']:g} used) and the month's {c['month_cap']:g} CU "
+                f"(budget.MONTH_CAP, {c['month_used']:g} used): {ok(c['fits'])}")
+    return (f"Colab CU {c['cu']:.1f} this run: title {c['title_used']:g} of {c['title_cap']:g} (title-caps.json), "
+            f"month {c['month_used']:g} of {c['month_cap']:g} (budget.MONTH_CAP): {ok(c['fits'])}")
 
 
 def text_lines(q: dict) -> list:
     """The quote as printed for the owner: one figure per line, each with where its cap comes from."""
-    e, m, c = q["eleven"], q["modal"], q["colab"]
+    e = q["eleven"]
     ok = lambda fits: "fits" if fits else "OVER"   # noqa: E731
     out = [f"Whole-run quote for {q['title_slug']} (edition {q['edition_id']}, source {q['source_sha256'][:12]}), "
            f"{q['month']} caps and spend"]
@@ -248,12 +288,8 @@ def text_lines(q: dict) -> list:
                f"this month, {e['open']} open reservations and the {e['floor']} floor (eleven.FLOOR)")
     for f in q["films"]:
         out.append(film_line(f))
-    out.append(f"Modal: US${m['usd']:.2f} this run, US${m['title_spent']:.2f} spent of the title's US${m['title_cap']:.2f} "
-               f"cap (rates.json modal_title_cap_usd and overrides), US${m['month_spent']:.2f} of the month's "
-               f"US${m['month_cap']:.2f} (rates.json modal_month_cap_usd): {ok(m['fits'])}" + excludes(q))
-    out.append(f"Colab: {c['cu']:.1f} CU this run, the whole figure against the title's {c['title_cap']:g} CU "
-               f"(title-caps.json, {c['title_used']:g} used) and the month's {c['month_cap']:g} CU "
-               f"(budget.MONTH_CAP, {c['month_used']:g} used): {ok(c['fits'])}" + excludes(q))
+    out.append(modal_total(q))
+    out.append(colab_total(q))
     out.append(f"Compute time about {q['wall_hours']:g} hours (GPU job seconds plus narration at the narrator's pace); "
                "compute time, not calendar time")
     if q["complete"]:
