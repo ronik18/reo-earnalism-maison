@@ -3071,11 +3071,16 @@ def cmd_rebase_source(args):
           + (" Narration is rebuilt from the corrected text." if stale_text else ""))
 
 
+def _rebase_usage(root) -> str:
+    return f'{PROG} rebase-source <corrected export.json> --root {root} --reason "<why the text was corrected>"'
+
+
 def cmd_plan(args):
     rec = _record(args.root)
     if _jobs(rec):
         raise Stop("jobs were already built from the current plan; re-planning would desynchronise them",
-                   f"{PROG} status --root {rec.root}")
+                   f"Correct the text with {_rebase_usage(rec.root)} (the plan is kept by position); "
+                   f"{PROG} status --root {rec.root} shows where the title stands")
     src = _json(rec.root / "source.json")
     p = scenes.plan_film(src, wpm=args.wpm)
     anchors = [p_["anchor_id"] for u in src["units"] for p_ in u["paragraphs"]]
@@ -6756,9 +6761,11 @@ def _episodes_plan(rec, args, t):
     except episodes.HeadingInsideScene as e:
         raise Stop(f"episodes --plan: scene {e.scene_id} has a chapter heading that is not its first line: a heading must "
                    f"open a scene (an act starts at a scene start), so the title is re-scened at that heading",
-                   f"{PROG} plan --root {rec.root}   (re-scenes the title; it refuses once jobs are built, then the "
-                   f"owner decides how scene {e.scene_id} is split); then rerun {PROG} episodes --root {rec.root} "
-                   f"--film {args.film} --plan") from None
+                   (f"Jobs are already built, so plan refuses; for scene {e.scene_id} use {_rebase_usage(rec.root)} "
+                    f"(the owner decides how the scene is split)" if _jobs(rec) else
+                   f"{PROG} plan --root {rec.root}   (no jobs are built yet, so this re-scenes the title at scene "
+                   f"{e.scene_id}'s heading)")
+                   + f"; then rerun {PROG} episodes --root {rec.root} --film {args.film} --plan") from None
     except ValueError as e:
         raise Stop(f"episodes --plan: {e}", f"Fix what it names (re-scene or scene-timing), then rerun "
                    f"{PROG} episodes --root {rec.root} --film {args.film} --plan") from None

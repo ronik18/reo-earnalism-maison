@@ -1214,5 +1214,20 @@ def test_heading_refusal_names_the_scene_and_the_exact_re_scene_command(tmp_path
     code, out = run("episodes", "--root", root, "--film", 1, "--plan")
     assert code == 2
     assert "scene f01s006" in out and "heading" in out
-    assert f"python3 -m eav.cli plan --root {root}" in out
+    assert f"python3 -m eav.cli plan --root {root}" in out and "rebase-source" not in out
     assert not (root / "film" / "film-01" / "episodes.plan.json").exists()
+
+
+def test_heading_refusal_with_jobs_built_names_rebase_source_and_its_exact_usage(tmp_path):
+    specs = [(67.0, ["a b c."])] * 5 + [(67.0, ["ভোর হইল।", "দ্বিতীয় পরিচ্ছেদ।", "পাখি ডাকিল।"])] + [(67.0, ["a."])] * 6
+    root, run = _cli_title(tmp_path, specs)
+    rec = Record.load(root)
+    rec.event("cli", "job_target", {"job_id": "stills-0001", "target": "film-01", "kind": "stills"})
+    rec.add_artifact("colab_job", root / "plan.json", {"job_id": "stills-0001", "job_kind": "stills",
+                                                       "forecast_units": 0.0, "month": "2026-11",
+                                                       "inputs_zip": "jobs/x/inputs.zip", "manifest": "jobs/x/m.json"})
+    code, out = run("episodes", "--root", root, "--film", 1, "--plan")
+    assert code == 2 and "scene f01s006" in out
+    assert (f'python3 -m eav.cli rebase-source <corrected export.json> --root {root} '
+            f'--reason "<why the text was corrected>"') in out
+    assert f"eav.cli plan --root {root}" not in out

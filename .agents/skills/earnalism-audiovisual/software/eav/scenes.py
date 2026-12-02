@@ -43,6 +43,8 @@ def _plan_unit_scenes(unit: dict, language: str, wpm: float, film_no: int) -> li
             cur = []
 
     for anchor, kind, s, para_end in items:
+        if kind == "heading" and not (cur and cur[-1]["anchor_id"] == anchor):
+            close()   # a chapter heading is always the first line of a scene, however short the scene before it
         s_secs = estimate_seconds(s, language, wpm)
         if cur:
             extra = estimate_seconds(" " + s, language, wpm)
@@ -54,7 +56,8 @@ def _plan_unit_scenes(unit: dict, language: str, wpm: float, film_no: int) -> li
     close()
 
     # Fold a short trailing scene into its predecessor when it still fits.
-    if len(scenes) >= 2 and secs(scenes[-1]) < MIN_S:
+    # (never a scene that opens on a chapter heading: that heading would stop being a scene's first line)
+    if len(scenes) >= 2 and secs(scenes[-1]) < MIN_S and scenes[-1][0]["kind"] != "heading":
         merged = _merge(scenes[-2], scenes[-1])
         if secs(merged) <= MAX_S:
             scenes[-2:] = [merged]

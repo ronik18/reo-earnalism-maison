@@ -1519,6 +1519,15 @@ class CliTests(RoundTwo, unittest.TestCase):
         self.assertEqual(run("init", self.src, "--root", self.root)[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
 
+    def test_plan_refusal_with_jobs_names_rebase_source_with_its_exact_usage(self):
+        self.init_and_plan()
+        self.fake_job("stills", "film-01", lambda rec, jid, jd, out: None)
+        code, out = run("plan", "--root", self.root)
+        self.assertNotEqual(code, 0)
+        self.assertIn(f'python3 -m eav.cli rebase-source <corrected export.json> --root {self.root} '
+                      f'--reason "<why the text was corrected>"', out)
+        self.assertNotIn("cli plan", out)
+
     def test_cli_status_on_empty_root_says_init(self):
         code, out = run("status", "--root", self.root)
         self.assertEqual(code, 0)
