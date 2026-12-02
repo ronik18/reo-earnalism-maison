@@ -1,0 +1,215 @@
+{
+ "schema": "earnalism.audiovisual-clearance-evidence.v1",
+ "status": "DRAFT_PENDING_OWNER_APPROVAL",
+ "edition_slug": "thakurda",
+ "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+ "source_revision_id": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+ "source_content_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+ "formats": [
+  "reader",
+  "audio"
+ ],
+ "audio_sha256": [
+  "af662c12fea39fc676ef4115a445d40e45c431491fb8b65a2c248a1e3932a8b9"
+ ],
+ "timing_json_sha256": "2987ceed7ead137235b0cfeb2fccb6fbb902a8b307a46740a90fc9dd8bdcec88",
+ "generators": [
+  {
+   "credits": 19258.0,
+   "engine": "elevenlabs",
+   "job_ids": [
+    "narration-elevenlabs-4c5a4e84"
+   ],
+   "licence": "ElevenLabs paid-plan commercial licence (owner decision 2026-11-24)",
+   "model": "elevenlabs/eleven_v3",
+   "voice": "Subhajit – Grounded Bengali Storyteller",
+   "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+  },
+  {
+   "credits": 7564.0,
+   "engine": "elevenlabs",
+   "job_ids": [
+    "narration-elevenlabs-4c5a4e84-u1"
+   ],
+   "licence": "ElevenLabs paid-plan commercial licence (owner decision 2026-11-24)",
+   "model": "elevenlabs/eleven_v3",
+   "voice": "Subhajit – Grounded Bengali Storyteller",
+   "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+  },
+  {
+   "credits": 3667.0,
+   "engine": "elevenlabs",
+   "job_ids": [
+    "narration-elevenlabs-4c5a4e84-u2"
+   ],
+   "licence": "ElevenLabs paid-plan commercial licence (owner decision 2026-11-24)",
+   "model": "elevenlabs/eleven_v3",
+   "voice": "Subhajit – Grounded Bengali Storyteller",
+   "voice_id": "j5PhP1QJv2DvlhRv3mEv"
+  }
+ ],
+ "narration": {
+  "approval_sha256": "247e7b238fb70632f3fd311c01bb174aab84e98480b3ffe5f71b7cfe55745ff8",
+  "credits": 19258.0,
+  "engine": "elevenlabs",
+  "job_id": "narration-elevenlabs-4c5a4e84",
+  "model": "eleven_v3",
+  "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+  "voices": {
+   "female-1": "bAflOx3qWJ0dSskWpOUH",
+   "male-1": "2jEx4hVYePE2ZcBrZfqj",
+   "male-2": "713Bv3p3NNV0DJn7YgBo",
+   "narrator": "j5PhP1QJv2DvlhRv3mEv"
+  }
+ },
+ "dry_narration": false,
+ "music": {
+  "licence": "Apache-2.0",
+  "mix": "a quiet score bed throughout the narration (never under the title or author), and at the opening, part changes and closing, 24 LU under the voice, ducked a further 6 dB under speech with a 1.5 s release (eav.mix.master_audiobook, -18 LUFS)",
+  "music_job_id": "music-8e657e0c",
+  "route": "ace-step:music-8e657e0c",
+  "score_sha256": {
+   "56704ee3-26a0-4fce-8770-29e0b0d76069": "289420e210d9123e18ab2f311398d5b9d9454cab3c0883b5d70c2965d1698e35"
+  },
+  "source_and_licence": "ACE-Step ACE-Step/ACE-Step-v1-3.5B, Apache-2.0, instrumental cues from imported music job music-8e657e0c (revision, seeds and hashes in its manifest)"
+ },
+ "narration_only_release": {
+  "approval_file": "maison/narration-only-approval.json",
+  "approval_schema": "earnalism.narration-only-approval.v2",
+  "approval_sha256": "247e7b238fb70632f3fd311c01bb174aab84e98480b3ffe5f71b7cfe55745ff8",
+  "decision": "Quiet bed throughout",
+  "films_required": false,
+  "frames_sha256": {
+   "author": "0f97258ace714d5d1da3e90edfb4888489809de6205a726efa8cce7a7d97c533",
+   "closing": "3baeae467612eae746560700d4bc2de5f517c13f9d7da8bdafab75a2d089436c",
+   "title": "8a7e9a50b27bd692b6fa5ed3c859d542716a2447a0ea6f0b3d5e947262f32c02"
+  },
+  "jobs": [
+   {
+    "job_id": "narration-elevenlabs-4c5a4e84",
+    "score": 74.1,
+    "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d"
+   }
+  ],
+  "owner_listen": {
+   "file_sha256": "93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85",
+   "listened_in_full": true,
+   "review_item": "owner chat, 2 Dec 2026: the themed scored review mix was sent to the owner as a file and approved"
+  },
+  "score_bed": {
+   "route": "ace-step:music-8e657e0c",
+   "score_sha256": {
+    "56704ee3-26a0-4fce-8770-29e0b0d76069": "289420e210d9123e18ab2f311398d5b9d9454cab3c0883b5d70c2965d1698e35"
+   },
+   "throughout": true
+  }
+ },
+ "territories": [
+  "IN",
+  "US",
+  "GB",
+  "SG",
+  "PH",
+  "TH"
+ ],
+ "territories_note": "must equal the active whitelist (contracts/publication-policy.json / MAISON_PUBLICATION_TERRITORIES)",
+ "term_per_territory": {
+  "IN": {
+   "region": "India",
+   "status": "public_domain",
+   "expired_end_of": 2001,
+   "public_domain_from": 2002,
+   "rule": "Copyright Act 1957 s.22: life + 60 years from the year following death",
+   "source": "https://copyright.gov.in/Copyright_Act_1957/chapter_v.html"
+  },
+  "US": {
+   "region": "United States",
+   "status": "public_domain",
+   "expired_end_of": 1990,
+   "public_domain_from": 1991,
+   "rule": "17 U.S.C. 304 / Circular 15a: works first published 95 or more years ago (before 1 January 1931 in 2026) are in the public domain",
+   "source": "https://www.copyright.gov/circs/circ15a.pdf"
+  },
+  "GB": {
+   "region": "United Kingdom",
+   "status": "public_domain",
+   "expired_end_of": 2011,
+   "public_domain_from": 2012,
+   "rule": "CDPA 1988 s.12: life + 70 years from the end of the calendar year of death",
+   "source": "https://www.legislation.gov.uk/ukpga/1988/48/section/12"
+  },
+  "SG": {
+   "region": "Singapore",
+   "status": "public_domain",
+   "expired_end_of": 2011,
+   "public_domain_from": 2012,
+   "rule": "Copyright Act 2021 s.114: life + 70; terms already expired under the earlier life + 50 rule (before the 2004 extension) are not revived",
+   "source": "https://sso.agc.gov.sg/Act/CA2021?ProvIds=P13-&ViewType=Advance&WiAl=1"
+  },
+  "PH": {
+   "region": "Philippines",
+   "status": "public_domain",
+   "expired_end_of": 1991,
+   "public_domain_from": 1992,
+   "rule": "IP Code s.213.1: life + 50 years from the year following death",
+   "source": "https://ilaw.ipophil.gov.ph/pluginfile.php/146/mod_resource/content/2/Philippine%20IP%20Code.pdf"
+  },
+  "TH": {
+   "region": "Thailand",
+   "status": "public_domain",
+   "expired_end_of": 1991,
+   "public_domain_from": 1992,
+   "rule": "Copyright Act B.E. 2537 s.19: life + 50 years from the death of the author (screened conservatively to the end of that year)",
+   "source": "https://web2026.ipthailand.go.th/wp-content/uploads/2025/05/COPYRIGHT-ACT-B.E.-2537-1994.pdf"
+  }
+ },
+ "term_source": {
+  "ref": "docs/evidence/publication-clearance-thakurda-draft.json books.thakurda.territory_terms",
+  "sha256": "e7c86acee1862d6bfc4f4ea78b2c683bde89b024e64acecce1fbe694df3143d7",
+  "note": "owner-approved on the Monday page on 26 Nov 2026 (docs/evidence/release-20261125-revenue-phases-5-9.md, \"13 titles published\"); only the six active territories are carried here"
+ },
+ "text_source_licence": {
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "ঠাকুর্দ্দা by রবীন্দ্রনাথ ঠাকুর; Bengali Wikisource transcription and its contributors.",
+  "contributors_url": "https://bn.wikisource.org/w/index.php?title=%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA-%E0%A6%A6%E0%A6%B6%E0%A6%95/%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A6%BE&action=history",
+  "scope": "Applies to the source-derived transcription and formatting only, not covers, Earnalism branding or software.",
+  "author": "রবীন্দ্রনাথ ঠাকুর",
+  "author_died": 1941,
+  "first_published": 1895,
+  "text_source_ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA-%E0%A6%A6%E0%A6%B6%E0%A6%95/%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A6%BE&oldid=1624860",
+  "text_clearance": "docs/evidence/publication-clearance-thakurda-draft.json (books.thakurda, owner-approved on the Monday page 26 Nov 2026)"
+ },
+ "cover_provenance": {
+  "ref": "library/intake/thakurda/cover_provenance.json",
+  "sha256": "4366903d6d2d0b1a6f842ae272b063978800201e6d60618702adbe0a4208a1cf",
+  "note": "the audio release reuses the edition's Monday-approved covers; no new artwork"
+ },
+ "labels": {
+  "narration": "AI narration (Earnalism Voice: ElevenLabs eleven_v3, four voices)",
+  "music": "AI-generated score (ACE-Step, Apache-2.0)"
+ },
+ "owner_decisions": {
+  "narration": {
+   "quote": "Narration approved, proceed with frames.",
+   "date": "2026-12-02",
+   "recorded_in": "docs/OWNER_TASKS.md (\"ঠাকুর্দ্দা ElevenLabs narration approved\")",
+   "covers": "job narration-elevenlabs-4c5a4e84, takes_set_sha256 prefix 148e3eb40c96, quality 74.1; the six listened takes accepted by the owner"
+  },
+  "themed_mix": {
+   "quote": "Themed mix approved, build the bundle.",
+   "date": "2026-12-02",
+   "recorded_in": "docs/OWNER_TASKS.md (\"ঠাকুর্দ্দা themed scored audiobook approved\")",
+   "covers": "the full themed scored review mix, sha256 93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85, music job music-8e657e0c"
+  },
+  "release": {
+   "quote": "Quiet bed throughout",
+   "date": "2026-11-30",
+   "recorded_in": "docs/OWNER_TASKS.md (ElevenLabs narration plan answers)",
+   "option": "the before-film audiobook with a continuous ducked score; this record releases nothing: staging and publishing stay on the owner's word"
+  }
+ },
+ "owner_approval": null,
+ "owner_approval_note": "Approved only by the owner: on the Monday page (bound to this file's sha256, attach_audiovisual_audio monday_audio_approval, D8) or in the owner's own words recorded here as owner_approval {by, at}. Claude does not fill this.",
+ "prefill_note": "Pre-filled on 2 Dec 2026 from the same edition, revision and source sha256 as the 30 Nov 2026 record (territories, per-region terms, text-source licence, cover provenance carry over unchanged); audio, timing, generators, music and decisions are this ElevenLabs themed bundle's. Items the owner should check: (1) the text licence is CC-BY-SA-4.0 (Bengali Wikisource): the attribution in text_source_licence must show with the audio; (2) the term table and cover provenance are the owner-approved Monday-page records of 26 Nov 2026."
+}
