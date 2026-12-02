@@ -229,6 +229,8 @@ BED_ACTIVE_DB = -50.0           # voice frames above this duck the bed (room ton
 OPEN_LEAD_S, OPEN_GAP_S, BODY_LEAD_S = 1.0, 0.8, 1.5   # room tone before/between title+author, before the body
 CLOSE_GAP_S, TAIL_S, PART_TAIL_S = 3.0, 1.5, 0.5       # room tone before the closing word, after it (book end), after a part
 INTRO_BED_AFTER_S, PART_BED_AFTER_S, OUTRO_BED_BEFORE_S = 4.0, 6.0, 2.0
+# The outro bed is the bed played from its head, OUTRO_BED_BEFORE_S before the closing word: the opening motif returns
+# quietly under the closing word, a deliberate bookend of the opening (root, 2 Dec 2026), not a replay defect.
 
 
 def _bed_gain_db(active: np.ndarray, frame_s: float = 0.01) -> np.ndarray:
@@ -333,11 +335,12 @@ class _Chain:
 
 class _LoopBed:
     """The continuous bed under the voice (owner Q1 = b, 30 Nov 2026), made on demand: samples [lo, hi) of a window
-    that starts at sample a0 and is n samples long, the bed looped as often as it takes, faded in and out, at
-    `gain`. Nothing the length of the chapter is ever held in memory (only the bed itself)."""
+    that starts at sample a0 and is n samples long, read from the bed's sample `start` on (the master's own sample
+    a0 when the bed goes on from the intro/part bed, so the opening is never played twice), faded in and out, at
+    `gain`. master_audiobook never lets it wrap (a bed too short is refused). Nothing the length of the chapter is ever held in memory (only the bed itself)."""
 
-    def __init__(self, y, a0: int, n: int, gain: float, fade_in_s: float, fade_out_s: float):
-        self.y, self.a0, self.n, self.gain = y, a0, n, np.float32(gain)
+    def __init__(self, y, a0: int, n: int, gain: float, fade_in_s: float, fade_out_s: float, start: int = 0):
+        self.y, self.a0, self.n, self.gain, self.start = y, a0, n, np.float32(gain), start
         self.fi, self.fo = min(int(fade_in_s * RATE), n // 2), min(int(fade_out_s * RATE), n // 2)
 
     def slice(self, lo: int, hi: int):
@@ -346,7 +349,7 @@ class _LoopBed:
         if b <= a:
             return None
         i = np.arange(a - self.a0, b - self.a0)
-        x = self.y[i % len(self.y)] * self.gain
+        x = self.y[(i + self.start) % len(self.y)] * self.gain
         if self.fi and i[0] < self.fi:
             x = x * np.minimum(i / self.fi, 1.0).astype(np.float32)
         if self.fo and i[-1] >= self.n - self.fo:
@@ -375,7 +378,11 @@ def master_audiobook(narration: Path, cues: dict, out: Path) -> dict:
       intro / part / outro   score bed WAVs: music at the opening, at the part start, at the closing
       under     a score bed WAV that plays quietly THROUGHOUT the narration (owner Q1 = b, 30 Nov 2026), looped to
                 fit, from the first spoken word of the body to its end: never under the title or author, and
-                handed over to the intro/part/outro beds where they overlap
+                handed over to the intro/part/outro beds where they overlap.
+                With an intro or part bed it CONTINUES that bed (the same file, from where the intro window ends, never
+                from its first sample again: the opening chord plays once), so it must be at least intro window +
+                narration long (a shorter bed is refused naming that length). The outro bed is the one deliberate
+                return: a quiet BOOKEND, the bed's head again under the closing word (see OUTRO_BED_BEFORE_S)
     Beds are loudness-matched BED_UNDER_VOICE_LU under the voice, ducked BED_DUCK_DB under speech with a
     BED_RELEASE_S release. Everything runs in 10 s chunks, so memory does not grow with the part's length.
     Returns the measured numbers, where the narration starts in the master (voice_offset_s, to be added to
@@ -447,7 +454,19 @@ def master_audiobook(narration: Path, cues: dict, out: Path) -> dict:
                 y = retime.read(Path(cues["under"]))
                 if not len(y):
                     raise ValueError(f"empty score bed {cues['under']}")
-                if len(y) < b - a:   # a looped bed has a hard seam at its end: refuse, never crossfade (root, 1 Dec 2026)
+                # With an intro/part bed the under bed CONTINUES it (bed sample = master sample: the opening chord
+                # plays once, never again at the narration), so it must reach the end of the span; without one it
+                # starts at its own sample 0 where the narration starts. A bed that is too short would loop with a
+                # hard seam: refused, never crossfaded (root, 1 Dec 2026).
+                cont = head_end is not None
+                need = b if cont else b - a
+                if len(y) < need:
+                    if cont:
+                        raise ValueError(
+                            f"score bed {Path(cues['under']).name} is {len(y) / RATE:.1f} s: with the opening bed it "
+                            f"continues from, it must be at least {need / RATE:.1f} s (the {head_end / RATE:.1f} s "
+                            f"intro window + {(need - head_end) / RATE:.1f} s of narration after it); give this "
+                            "chapter a score at least that long")
                     raise ValueError(
                         f"score bed {Path(cues['under']).name} is {len(y) / RATE:.1f} s, shorter than the "
                         f"{(b - a) / RATE:.1f} s of narration it runs under: it would loop with a hard seam; "
@@ -455,7 +474,8 @@ def master_audiobook(narration: Path, cues: dict, out: Path) -> dict:
                 level = _looped_lufs(Path(cues["under"]), (b - a) / RATE)
                 lazy.append(_LoopBed(y, a, b - a, 10 ** ((voice_lufs - BED_UNDER_VOICE_LU - level) / 20),
                                      BED_RELEASE_S if head_end is not None and a < head_end else BED_FADE_IN_S,
-                                     BED_FADE_IN_S if outro_a is not None else BED_RELEASE_S))
+                                     BED_FADE_IN_S if outro_a is not None else BED_RELEASE_S,
+                                     start=a if cont else 0))
                 nominal.append(voice_lufs - BED_UNDER_VOICE_LU)
                 under_span = (a, b)
         bed_under = round(voice_lufs - max(nominal), 2) if nominal else None
