@@ -9210,7 +9210,7 @@ def stills_candidates_set(root, cfg=None) -> bool:
 
 def _film_estimate(rec, film_no: int, rates: dict, candidates=None, wan_res=FILM_ESTIMATE_WAN_RES, docs=None,
                    cfg=None):
-    """The estimate of film film_no (filmestimate.estimate: the per-scene jobs orchestrate builds) over the R1-minimum plan of every scene
+    """The estimate of film film_no (filmestimate.estimate: the film-wide batched jobs, 2 takes per Wan shot and the 25 % reserve) over the R1-minimum plan of every scene
     (scenevoice.r1_min over scenevoice.cut_candidates of its timing: the timing files, or `docs` {scene: timing
     document}), plus {film, scenes, infeasible: scenes with no plan meeting R1-R3 and R12}. None when a scene has no
     timing yet. ValueError when rates.json lacks a measured rate. `cfg` is the orchestrate config the build uses
@@ -9235,7 +9235,7 @@ def _film_estimate(rec, film_no: int, rates: dict, candidates=None, wan_res=FILM
             infeasible.append(sid)
         else:
             plans[sid] = got
-    est = filmestimate.estimate(plans, rates, candidates, wan_res)
+    est = filmestimate.estimate(plans, rates, candidates, wan_res, film=film_no, slug=rec.data["title_slug"])
     est.update(film=film_no, scenes=len(scs), infeasible=infeasible, wan_limit=limit)
     return est
 
@@ -9261,9 +9261,9 @@ def _film_modal_usd(rec, ledger, t) -> float:
 
 
 def _cu_over(est, sp, title_room, month_room) -> list:
-    """The CU caps the film passes: the title's by the whole film's CU (the ledger charges a Modal job's CU to the
-    title cap too), the month's by the Colab part only (Modal is outside the Colab month cap)."""
-    return [w for w, need, room in (("the title's", est["cu"], title_room), ("the month's", sp["colab_cu"], month_room))
+    """The CU caps the film passes: the title's by the whole figure's CU, first pass and reserve (the ledger charges a
+    Modal job's CU to the title cap too), the month's by the Colab part only (Modal is outside the Colab month cap)."""
+    return [w for w, need, room in (("the title's", est["figure_cu"], title_room), ("the month's", sp["colab_cu"], month_room))
             if need > room + 1e-9]
 
 
@@ -9276,18 +9276,21 @@ def _film_estimate_text(rec, est, rates, ledger) -> str:
     m_used = ledger.spent(None, month, colab_only=True)
     over = _cu_over(est, sp, t_cap - t_used, budget.MONTH_CAP - m_used)
     head = (f"{_film_target(est['film'])} estimate (R1-minimum plan, {est['candidates']} candidate(s) per shot, Wan "
-            f"{est['wan_res']}): {est['shots']} shots, {est['wan_shots']} Wan shot(s) / {est['wan_clips']} clip(s); "
-            f"US${est['usd']:.2f} all on Modal or {est['cu']:.1f} CU all on Colab (one job per scene and kind, each "
-            f"with its own set-up, as orchestrate builds them: {est['stills_jobs']} stills job(s), {est['clips_jobs']} "
-            "film_clips job(s)); the figure excludes music; a larger approved plan "
+            f"{est['wan_res']}, {est['takes']} take(s) per Wan shot): {est['shots']} shots, {est['wan_shots']} Wan "
+            f"shot(s) / {est['wan_clips']} clip(s) in all takes; first pass US${est['usd']:.2f} / {est['cu']:.1f} CU + "
+            f"{est['reserve']['share'] * 100:.0f} % reserve US${est['reserve']['usd']:.2f} / "
+            f"{est['reserve']['cu']:.1f} CU = figure US${est['figure_usd']:.2f} / {est['figure_cu']:.1f} CU, all on "
+            f"Modal or all on Colab (film-wide batched jobs, one set-up per job: {est['stills_jobs']} stills job(s), "
+            f"{est['clips_jobs']} film_clips job(s)); the figure excludes music; a larger approved plan "
             "may cost more (it prices the R1-minimum plan)")
     if est["infeasible"]:
         head += (f"; no plan meets R1-R3 and R12 (at most {est['wan_limit']} Wan shot(s) per scene) in "
                  + ", ".join(est["infeasible"]) + ": those scenes are not counted and the owner decides")
     route = (f"Modal: US${spent:.2f} spent of the title's US${cap:.2f} cap, US${max(left, 0.0):.2f} left: "
              f"US${sp['modal_usd']:.2f} on Modal ({sp['modal_jobs']} job(s)); the rest on Colab: "
-             f"{sp['colab_cu']:.1f} CU ({sp['colab_jobs']} job(s)) against the month's {budget.MONTH_CAP:g} CU "
-             f"({m_used:.1f} used, {month}); the whole film's {est['cu']:.1f} CU (Modal jobs included, as the ledger "
+             f"{sp['colab_cu']:.1f} CU ({sp['colab_jobs']} job(s), the reserve included unless Modal has room for all of it) "
+             f"against the month's {budget.MONTH_CAP:g} CU "
+             f"({m_used:.1f} used, {month}); the whole figure's {est['figure_cu']:.1f} CU (Modal jobs included, as the ledger "
              f"charges them) against the title's {t_cap:g} CU ({t_used:.1f} used)"
              + (f"; over {' and '.join(over)} CU cap: the owner decides" if over else ""))
     return head + ".\n" + route + "."
@@ -9347,21 +9350,24 @@ def cmd_film_estimate(args):
         raise Stop(f"film-estimate: {e}", "Fix rates.json (the Modal caps)") from None
     if args.record:
         rec.event("film_estimate", "owner_decided", {
-            "film": args.film, "usd": est["usd"], "cu": est["cu"], "candidates": est["candidates"],
-            "wan_res": est["wan_res"], "estimate_sha256": filmestimate.sha256(est), "by": args.by.strip(),
+            "film": args.film, "usd": est["usd"], "cu": est["cu"], "figure_usd": est["figure_usd"],
+            "figure_cu": est["figure_cu"], "reserve": est["reserve"], "takes": est["takes"],
+            "candidates": est["candidates"], "wan_res": est["wan_res"], "estimate_sha256": filmestimate.sha256(est), "by": args.by.strip(),
             "quote": args.quote.strip()})
-        print(f"Recorded the owner's decision on US${est['usd']:.2f} / {est['cu']:.1f} CU for "
+        print(f"Recorded the owner's decision on the figure US${est['figure_usd']:.2f} / {est['figure_cu']:.1f} CU "
+              f"(first pass US${est['usd']:.2f} / {est['cu']:.1f} CU + reserve) for "
               f"{_film_target(args.film)} (by {args.by.strip()}).")
     return 0
 
 
 def film_estimate_decided(rec, film_no: int, est: dict) -> bool:
-    """An owner event film_estimate/owner_decided binds exactly this estimate: the same film, candidates and Wan
+    """An owner event film_estimate/owner_decided binds exactly this estimate: the same film, candidates, takes and Wan
     resolution, and the estimate's sha256 (PR #91 review M2: any other plan, cheaper ones included, is a new
     decision)."""
     sha = filmestimate.sha256(est)
     return any(e["stage"] == "film_estimate" and e["result"] == "owner_decided"
                and e["detail"].get("film") == film_no and e["detail"].get("candidates") == est["candidates"]
+               and e["detail"].get("takes") == est.get("takes")
                and e["detail"].get("wan_res") == est.get("wan_res") and e["detail"].get("estimate_sha256") == sha
                for e in rec.data["events"])
 
