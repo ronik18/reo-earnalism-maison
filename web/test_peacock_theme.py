@@ -87,6 +87,15 @@ class LogoPlateTests(SimpleTestCase):
         self.assertIsNotNone(rule)
         self.assertIn('--ink:#24161A',rule.group(1));self.assertIn('color-scheme:light',rule.group(1))
         self.assertRegex(css,r'\.theme-dark,\.theme-true_black\) \.room-band:not\(\.room-dark\):not\(\.room-parchment\)\{background:var\(--paper\),var\(--ivory\)\}')
+    def test_book_cards_open_the_book_with_a_3d_gold_read_button(self):
+        """P0 (2 Dec 2026): Explore cards only linked the title; Read was plain text. Now the whole card opens the book."""
+        base=Path(settings.BASE_DIR)
+        cards=(base/'templates/web/includes/cards.html').read_text()
+        self.assertRegex(cards,r'<a class="room-btn room-btn-gold room-btn-sm card-open" href="\{% url \'web:title\' ui_locale card\.edition_id %\}"')
+        css=(base/'static/maison/room/room.css').read_text()
+        self.assertRegex(css,r'\.room-btn-gold\{background:linear-gradient\(180deg,#E8C676,var\(--gold-fill\)\);[^}]*inset 0 1px 0 rgba\(255,255,255,\.55\)')
+        self.assertIn('body.room .room-page a.room-btn-gold{color:var(--burgundy-deep)}',css)
+        self.assertIn('.book-row:has(.card-open) h3 a{position:static}',css)
     def test_new_header_rules_use_tokens_not_raw_hex_for_light_themes(self):
         css=(Path(settings.BASE_DIR)/'static/maison/room/room.css').read_text()
         for theme in ('light','sepia'):
