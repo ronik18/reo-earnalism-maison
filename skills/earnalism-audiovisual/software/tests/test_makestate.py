@@ -122,3 +122,90 @@ def test_carry_inputs_drops_changed_files(tmp_path):
     assert out["cast"] is None and out["score_arc"] == old["score_arc"]
     assert out["treatment"] is None and out["style_pack"] is None
     assert ms.carry_inputs(None, tmp_path) == {k: None for k in ms.INPUT_SLOTS}
+
+
+# ---- P2: source kinds text/series, adapter and rights shape ----
+
+ADAPTER = {"id": "text", "version": "1", "input_path": "giant.md", "input_sha256": "b" * 64,
+           "evidence_path": "rights.json"}
+
+
+def _src(kind="text", adapter="default", basis="public_domain", pd=True):
+    if adapter == "default":
+        adapter = None if kind == "maison_export" else {**ADAPTER, "id": kind}
+    return {"kind": kind, "path": "make/src.json", "sha256": "a" * 64, "language": "en", "adapter": adapter,
+            "rights": {"basis": basis, "public_domain_evidence": pd}}
+
+
+def _with(src):
+    d = _doc()
+    d["source"] = src
+    return d
+
+
+def test_example_fixture_is_still_valid():
+    assert ms.validate(json.loads(FIXTURE.read_text(encoding="utf-8"))) == []
+    assert ms.SOURCE_KINDS == ("maison_export", "text", "series")
+    assert ms.ADAPTER_KEYS == ("id", "version", "input_path", "input_sha256", "evidence_path")
+    assert ms.RIGHTS_BASES == ("public_domain", "owner_licence", "owned_original")
+
+
+def test_valid_text_and_series_sources():
+    assert ms.validate(_with(_src("text"))) == []
+    assert ms.validate(_with(_src("series", basis="owned_original", pd=False))) == []
+    assert ms.validate(_with(_src("maison_export", basis=None, pd=True))) == []
+
+
+def test_text_kind_needs_adapter_block():
+    errs = ms.validate(_with(_src("text", adapter=None)))
+    assert any("source.adapter" in e for e in errs)
+
+
+def test_adapter_block_has_exactly_the_keys():
+    a = dict(ADAPTER)
+    del a["version"]
+    assert any("source.adapter" in e for e in ms.validate(_with(_src("text", adapter=a))))
+    assert any("source.adapter" in e for e in ms.validate(_with(_src("text", adapter={**ADAPTER, "x": 1}))))
+
+
+def test_adapter_sha_must_be_64_hex():
+    for bad in ("abc", "Z" * 64, 5):
+        errs = ms.validate(_with(_src("text", adapter={**ADAPTER, "input_sha256": bad})))
+        assert any("input_sha256" in e for e in errs), bad
+
+
+def test_maison_export_refuses_adapter_block():
+    errs = ms.validate(_with(_src("maison_export", adapter=dict(ADAPTER), basis=None)))
+    assert any("source.adapter" in e for e in errs)
+
+
+def test_adapter_id_matches_kind():
+    errs = ms.validate(_with(_src("series", adapter={**ADAPTER, "id": "text"}, basis="owned_original", pd=False)))
+    assert any("source.adapter.id" in e for e in errs)
+
+
+def test_pd_flag_needs_pd_basis():
+    errs = ms.validate(_with(_src("text", basis="owner_licence", pd=True)))
+    assert any("public_domain_evidence" in e for e in errs)
+    assert any("public_domain_evidence" in e for e in ms.validate(_with(_src("text", basis=None, pd=True))))
+
+
+def test_series_basis_is_owned_original():
+    errs = ms.validate(_with(_src("series", basis="public_domain", pd=False)))
+    assert any("series" in e and "owned_original" in e for e in errs)
+    assert ms.validate(_with(_src("series", basis=None, pd=False))) == []
+
+
+def test_unknown_basis_rejected():
+    errs = ms.validate(_with(_src("text", basis="fair_use", pd=False)))
+    assert any("RIGHTS_BASES" in e for e in errs)
+
+
+def test_rights_shape_is_checked():
+    s = _src("text")
+    s["rights"] = {"basis": "public_domain", "public_domain_evidence": "yes"}
+    assert any("public_domain_evidence" in e for e in ms.validate(_with(s)))
+    s["rights"] = {"basis": "public_domain", "public_domain_evidence": True, "extra": 1}
+    assert any("source.rights" in e for e in ms.validate(_with(s)))
+    s["rights"] = "x"
+    assert any("source.rights" in e for e in ms.validate(_with(s)))

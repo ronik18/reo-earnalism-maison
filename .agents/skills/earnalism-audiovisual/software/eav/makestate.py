@@ -4,6 +4,7 @@ The record is the source of every gate; this file is never trusted to pass one. 
 `set_input`. No record access and no I/O beyond `<root>/make/`."""
 import json
 import os
+import re
 import tempfile
 from pathlib import Path
 
@@ -14,7 +15,10 @@ STAGES = ("source", "init", "plan", "quote", "narration", "voice_listen", "film"
 GATES = ("G1", "G2", "G3", "G4", "G5", "G6")
 GATE_STAGE = {"G1": "source", "G2": "quote", "G3": "voice_listen", "G4": "film", "G5": "watch", "G6": "publish"}
 INPUT_SLOTS = ("treatment", "style_pack", "cast", "score_arc")
-SOURCE_KINDS = ("maison_export",)
+SOURCE_KINDS = ("maison_export", "text", "series")
+ADAPTER_KEYS = ("id", "version", "input_path", "input_sha256", "evidence_path")
+RIGHTS_BASES = ("public_domain", "owner_licence", "owned_original")
+_HEX64 = re.compile(r"[0-9a-f]{64}")
 WAIT_ON = ("owner", "root", "reviewer", "operator", "compute", "nobody")
 MODES = ("real", "dry_run")
 STAGE_STATUS = ("pending", "running", "done", "waiting", "error")
@@ -58,6 +62,40 @@ def new(slug: str, edition_id: str, mode: str, source: dict, langs: list) -> dic
     }
 
 
+def _check_source(src) -> list:
+    errs = []
+    kind = src.get("kind")
+    ad = src.get("adapter")
+    if kind == "maison_export":
+        if ad is not None:
+            errs.append("source.adapter: a maison_export has no adapter (must be null)")
+    elif kind in SOURCE_KINDS:
+        if not isinstance(ad, dict):
+            errs.append(f"source.adapter: a {kind} source needs an adapter block with {ADAPTER_KEYS}")
+        else:
+            if set(ad) != set(ADAPTER_KEYS):
+                errs.append(f"source.adapter: keys must be exactly {ADAPTER_KEYS}")
+            if ad.get("id") != kind:
+                errs.append(f"source.adapter.id: must equal source.kind {kind!r}")
+            h = ad.get("input_sha256")
+            if not (isinstance(h, str) and _HEX64.fullmatch(h)):
+                errs.append("source.adapter.input_sha256: must be a 64-hex string")
+    rights = src.get("rights", {})
+    if not isinstance(rights, dict) or not set(rights) <= {"basis", "public_domain_evidence"}:
+        return errs + ["source.rights: must be {basis, public_domain_evidence}"]
+    basis = rights.get("basis")
+    pd = rights.get("public_domain_evidence", False)
+    if basis is not None and basis not in RIGHTS_BASES:
+        errs.append(f"source.rights.basis: must be null or one of RIGHTS_BASES {RIGHTS_BASES}")
+    if not isinstance(pd, bool):
+        errs.append("source.rights.public_domain_evidence: must be a boolean")
+    elif pd and basis != "public_domain" and not (basis is None and kind == "maison_export"):
+        errs.append("source.rights.public_domain_evidence: true needs basis public_domain")
+    if kind == "series" and basis not in (None, "owned_original"):
+        errs.append("source.rights.basis: a series source is owned_original (or null), never " + repr(basis))
+    return errs
+
+
 def validate(doc) -> list:
     if not isinstance(doc, dict):
         return ["state: not an object"]
@@ -81,6 +119,8 @@ def validate(doc) -> list:
             errs.append("source: must be an object")
         elif src.get("kind") not in SOURCE_KINDS:
             errs.append(f"source.kind: must be one of {SOURCE_KINDS}")
+        else:
+            errs.extend(_check_source(src))
     langs = doc.get("langs")
     if "langs" in doc:
         if not isinstance(langs, list) or not langs:
