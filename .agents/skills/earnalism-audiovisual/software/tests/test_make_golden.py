@@ -263,3 +263,28 @@ def test_concurrent_make_in_harness(tmp_path):
     h.runs = 0
     rows = h.drive(until_gate="G6")
     assert_matches_golden(h, rows)
+
+
+# ------------------------------------------------------------------------------------------------ Task 8: no idle rows
+# The waits of the P1 goldens (owner, reviewer, root, compute), frozen from the committed goldens before the idle rows
+# were tidied away: (stage, gate, waiting_on) in transcript order. Both titles walk the same gates.
+P1_WAITS = [("quote", "G2", "owner"), ("narration", None, "root"), ("voice_listen", "G3", "owner"),
+            ("quote", "G2", "owner"), ("film", "G4", "reviewer"), ("film", "G4", "reviewer"),
+            ("film", None, "compute"), ("film", None, "root"), ("film", None, "owner"), ("film", None, "compute"),
+            ("film", None, "root"), ("film", None, "compute"), ("watch", "G5", "owner"), ("publish", "G6", "owner")]
+
+
+@pytest.mark.parametrize("slug", sorted(CASES))
+def test_no_golden_row_is_idle(slug):
+    for n, r in enumerate(load_golden(slug)["transcript"]):
+        assert r["waiting_on"] != "nobody", f"row {n}"
+        assert "nobody waits on it" not in r["next_pattern"].replace("\\", ""), f"row {n}"
+        assert not re.search(r"run.*make.*again", r["next_pattern"].replace("\\", "")), f"row {n}"
+
+
+@pytest.mark.parametrize("slug", sorted(CASES))
+def test_goldens_keep_every_wait_of_p1(slug):
+    rows = load_golden(slug)["transcript"]
+    kept = [(r["stage"], r["gate"], r["waiting_on"]) for r in rows
+            if r["waiting_on"] in ("owner", "reviewer", "root", "compute")]
+    assert kept == P1_WAITS

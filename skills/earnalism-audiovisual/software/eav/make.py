@@ -52,11 +52,18 @@ def _rank(s) -> int:
     return RANK.index(key) if key in RANK else len(RANK)
 
 
+def is_idle(step) -> bool:
+    """A step nobody waits on and nothing runs for (a scene cut and passed qc): no argv, no one named, not an error or a
+    cap. An owner, root, reviewer, operator or compute wait is never idle."""
+    return step.argv is None and step.waiting_on == "" and step.state not in ("error", "cap")
+
+
 def pick_next(steps):
     """The step to act on: `error` and `cap` first, then by who waits (owner, root, reviewer, operator, compute, then
-    runnable); ties keep plan order. None when every step is accepted (or there are none)."""
+    runnable), then idle steps (chosen only when nothing else is open); ties keep plan order. None when every step is
+    accepted (or there are none)."""
     open_ = [s for s in steps if s.state != "accepted"]
-    return min(open_, key=_rank) if open_ else None   # min keeps the first of equal ranks
+    return min(open_, key=lambda s: (is_idle(s), _rank(s))) if open_ else None   # min keeps the first of equal ranks
 
 
 # ------------------------------------------------------------------------------------------------ small readers
@@ -763,7 +770,7 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
         journal.emit("run_started", {"run_id": run_id, "mode": mode})
         _stage_rewrite(root, spec)
         st = derived()
-        steps = 0
+        steps, last_sig = 0, None
         while cfg_err is None and steps < MAX_STEPS:
             if makestate.STAGES.index(st["stage"]) >= makestate.STAGES.index("quote"):
                 err = _refresh_quote(root, langs, rates_path, monthly_credits, now, st["stage"] == "quote")
@@ -802,15 +809,23 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
                 cap = orch["cap"]
                 stage = st["stage"]
                 st = derived()
-                if st["waiting"]["on"] == "nobody":   # the run's own last scan knows why a step is still open
-                    step = pick_next(res.get("steps") or [])
-                    on = step.waiting_on if step and step.waiting_on in makestate.WAIT_ON and step.waiting_on \
-                        else OWNER if step and step.state in ("error", "cap") else OPERATOR
-                    _hold(st, stage, "waiting", on, step.text if step else f"Orchestrate stopped; run {cmd}")
+                sig = (json.dumps(res["ran"]), st["stage"], st["waiting"]["next"])
+                repeated, last_sig = sig == last_sig, sig
+                if st["waiting"]["on"] == "nobody" and (not res["ran"] or repeated):
+                    # no-progress guard: orchestrate ran nothing, or this hand-over ran exactly what the last one ran and
+                    # left the same next step. A stall to report, never "run make again", and never another hand-over.
+                    idle_ids = [x.scene for x in (res.get("steps") or []) if is_idle(x) and x.scene]
+                    what = ", ".join(idle_ids) if idle_ids else "no open film step"
+                    lead = "orchestrate has nothing to run and no one is waiting" if not res["ran"] \
+                        else "orchestrate ran the same steps twice and the next step did not change"
+                    _hold(st, stage, "waiting", OPERATOR,
+                          f"{lead}: {what}; report this ({cli.PROG} status --root {root})")
                 if cap and st["waiting"]["on"] != OWNER:
                     _hold(st, st["stage"], "waiting", OWNER, f"A cap stopped a step (exit 3): {st['waiting']['next']}; "
                           "the owner decides")
-                break   # orchestrate runs every scene to its wait itself; one hand-over per run
+                if cap or st["waiting"]["on"] != "nobody":
+                    break   # a wait, a cap or a stall ends the loop; only runnable work hands over again
+                continue    # orchestrate ran something and nothing waits yet: hand over again (bounded by MAX_STEPS)
             stage, argv = mine
             starts = open_starts(journal.events()).get(_key(stage, argv), [])
             if len(starts) >= 2:

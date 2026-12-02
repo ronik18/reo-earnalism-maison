@@ -340,7 +340,9 @@ def test_orchestrate_crash_is_resumed_by_orchestrate_journal(t, monkeypatch):
     t.config()
     argv = ["scene-timing", "--root", str(t.root), "--film", "1", "--scene", t.sids[0]]
     step = Step(t.sids[0], "timing", "", "timing", argv, None)
-    monkeypatch.setattr(orchestrate, "scan", lambda *a, **k: [Step(**vars(step))])
+    after = Step(t.sids[0], "stills_pick", OWNER, "pick the stills", None, None)
+    ran = []   # the step is the next one until a runner has run it, then the scene waits on the owner
+    monkeypatch.setattr(orchestrate, "scan", lambda *a, **k: [Step(**vars(after if ran else step))])
     seen, real = [], orchestrate.run
 
     def spy(*a, **k):
@@ -350,7 +352,12 @@ def test_orchestrate_crash_is_resumed_by_orchestrate_journal(t, monkeypatch):
     monkeypatch.setattr(make, "_refresh_quote", lambda *a, **k: None)   # the planted quote stands for the owner's
     t.rec().event("orchestrate", "step_started", {"run_id": "dead", "scene": t.sids[0], "state": "timing", "argv": argv})
     r = FakeRunner()
-    out = make.run(t.root, t.d / f"{t.slug}.json", ["en"], rates_path=t.rates, runner=r, now=lambda: NOW)
+    inner = r.__call__
+
+    def runner(a):
+        ran.append(a)
+        return inner(a)
+    out = make.run(t.root, t.d / f"{t.slug}.json", ["en"], rates_path=t.rates, runner=runner, now=lambda: NOW)
     assert seen == [1] and out["orchestrate"] is not None
     assert r.calls.count(argv) == 1   # orchestrate's own rule: the open step is rerun once, with the same argv
     started = [e["detail"] for e in t.rec().data["events"] if e["result"] == "step_started"]
@@ -639,3 +646,131 @@ def test_harness_walks_to_g4_with_every_owner_wait_in_order(h):
     assert makestate.load(h.root)["mode"] == "dry_run"
     events = Record.load(h.root).data["events"]
     assert all(e["detail"].get("stub") is True for e in events if e["stage"] in ("scene_voice", "import"))
+
+
+# ------------------------------------------------------------------------------------------------ Task 8: idle rows
+def idle(scene="f01s001"):
+    return Step(scene, "scene_ready", "", f"Scene {scene} is cut and passed qc (film/{scene}.mp4); nobody waits on it.",
+                None, None)
+
+
+def test_is_idle_is_exactly_an_argv_less_step_nobody_waits_on():
+    assert make.is_idle(idle())
+    assert not make.is_idle(Step("a", "timing", "", "t", ["scene-timing"], None))
+    for on in (OWNER, OPERATOR, COMPUTE, REVIEWER, "root"):
+        assert not make.is_idle(Step("a", "x", on, "t", None, None))
+    assert not make.is_idle(Step("a", "error", "", "boom", None, None))
+    assert not make.is_idle(Step(None, "cap", "", "cap", None, None))
+
+
+def test_idle_step_never_outranks_a_wait():
+    own = Step("b", "stills_pick", OWNER, "pick", None, None)
+    oper = Step("c", "voice", OPERATOR, "write the spec", None, None)
+    run_ = Step("d", "timing", "", "timing", ["scene-timing"], None)
+    err = Step("e", "error", OPERATOR, "boom", None, None)
+    assert make.pick_next([idle(), oper, own]) is own
+    assert make.pick_next([idle(), oper]) is oper
+    assert make.pick_next([idle(), run_]) is run_
+    assert make.pick_next([idle(), err]) is err
+    assert make.pick_next([idle("a"), idle("b")]).scene == "a"   # only idle steps left: the first, in plan order
+    assert make.pick_next([idle(), Step("e", "accepted", "", "ok", None, None)]).state == "scene_ready"
+
+
+def test_owner_wait_beside_idle_steps_is_kept(t, monkeypatch):
+    write_quote(t)
+    approved_voice(monkeypatch)
+    steps = [idle("f01s001"), idle("f01s002"), idle("f01s003"),
+             Step(None, "episodes_approve", OWNER, "film-01: the owner watches the whole film", None, None)]
+    with mock.patch.object(orchestrate, "scan", return_value=steps):
+        st = derive(t)
+    assert st["gates"]["G5"]["status"] == "waiting"
+    assert st["waiting"]["on"] == "owner" and st["waiting"]["gate"] == "G5" and st["stage"] == "watch"
+
+
+def _mk(t, **kw):
+    return make.run(t.root, t.d / f"{t.slug}.json", ["en"], rates_path=t.rates, runner=FakeRunner(), now=lambda: NOW, **kw)
+
+
+def _counting(results, monkeypatch=None):
+    """A fake orchestrate.run answering from `results` (a list of `ran` lists; the last one repeats) and counting calls.
+    With `monkeypatch`, scan advances after each hand-over (a new runnable step each time), as a real title does."""
+    calls = []
+    if monkeypatch is not None:
+        monkeypatch.setattr(orchestrate, "scan", lambda *a, **k: [
+            Step("s1", "timing", "", f"timing {len(calls)}", ["scene-timing", "--n", str(len(calls))], None)])
+
+    def fake(*a, **k):
+        calls.append(1)
+        ran = results[min(len(calls), len(results)) - 1]
+        return {"ran": ran, "waiting": [], "cap": False, "summary": "s", "colab_prompt": None, "steps": [],
+                "colab_reserved": False}
+    return calls, mock.patch.object(orchestrate, "run", side_effect=fake)
+
+
+def test_only_idle_steps_is_a_stall_diagnostic(t, monkeypatch):
+    write_quote(t)
+    approved_voice(monkeypatch)
+    t.config()
+    monkeypatch.setattr(make, "_refresh_quote", lambda *a, **k: None)
+    steps = [idle("f01s001"), idle("f01s002")]
+    monkeypatch.setattr(orchestrate, "scan", lambda *a, **k: steps)
+    res = {"ran": [], "waiting": [], "cap": False, "summary": "s", "colab_prompt": None, "steps": steps,
+           "colab_reserved": False}
+    with mock.patch.object(orchestrate, "run", side_effect=lambda *a, **k: dict(res)):
+        out = _mk(t)
+    w = out["state"]["waiting"]
+    assert w["on"] == "operator" and out["exit"] == 0
+    assert "report this" in w["next"] and "f01s001" in w["next"] and "f01s002" in w["next"]
+    assert "run make" not in w["next"].lower() and " make " not in w["next"] and "nobody waits on it" not in w["next"]
+    assert f"status --root {t.root}" in w["next"]
+
+
+def test_handover_loops_until_orchestrate_has_nothing_to_run(t, monkeypatch):
+    _film_ready(t, monkeypatch)
+    calls, patch = _counting([[["job"]], [["film"]], []], monkeypatch)
+    with patch:
+        out = _mk(t)
+    assert len(calls) == 3
+    assert out["orchestrate"]["ran"] == [["job"], ["film"]]
+    assert "again" not in out["state"]["waiting"]["next"] and out["state"]["waiting"]["on"] == "operator"
+
+
+def test_handover_stops_when_orchestrate_ran_nothing(t, monkeypatch):
+    _film_ready(t, monkeypatch)
+    calls, patch = _counting([[]], monkeypatch)
+    with patch:
+        _mk(t)
+    assert len(calls) == 1
+
+
+def test_handover_counts_against_max_steps(t, monkeypatch):
+    _film_ready(t, monkeypatch)
+    calls, patch = _counting([[["job"]]], monkeypatch)   # always runs something: only the budget ends it
+    with patch:
+        out = _mk(t)
+    assert len(calls) == make.MAX_STEPS
+    w = out["state"]["waiting"]
+    assert w["on"] == "operator" and f"stopped after {make.MAX_STEPS} stages" in w["next"]
+
+
+def test_handover_stops_at_a_real_wait_between_calls(t, monkeypatch):
+    """After a hand-over that ran something, a real owner wait ends the loop: the next scan shows it."""
+    _film_ready(t, monkeypatch)
+    pick = Step("s1", "stills_pick", OWNER, "pick the stills of s1", None, None)
+    calls, patch = _counting([[["job"]]], monkeypatch)
+    monkeypatch.setattr(orchestrate, "scan", lambda *a, **k: [Step(
+        "s1", "timing", "", "t", ["scene-timing", "--n", str(len(calls))], None)] if len(calls) < 2 else [idle("a"), pick])
+    with patch:
+        out = _mk(t)
+    assert out["state"]["waiting"]["on"] == "owner" and "pick the stills" in out["state"]["waiting"]["next"]
+    assert len(calls) == 2
+
+
+def test_no_progress_guard_stops_a_spinning_handover(t, monkeypatch):
+    """orchestrate runs the same thing twice and the very same step is still next: stop, report it, never spin."""
+    _film_ready(t, monkeypatch)   # the scan never moves
+    calls, patch = _counting([[["job"]]])
+    with patch:
+        out = _mk(t)
+    w = out["state"]["waiting"]
+    assert len(calls) == 2 and w["on"] == "operator" and "report this" in w["next"] and "did not change" in w["next"]

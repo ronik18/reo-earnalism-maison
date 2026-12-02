@@ -131,18 +131,6 @@
    "next_pattern": "Write\\ specs/f01s002\\.cue\\.json\\ \\{\"tonic\":\\ \"D\",\\ \"fx\":\\ \"specs/f01s002\\.fx\\.json\"\\}\\ \\(the\\ operator's\\ creative\\ input\\)\\.\\ python3\\ \\-m\\ eav\\.cli\\ cue\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002\\ \\-\\-stems\\ thakurda\\-music\\-f01s002\\ \\-\\-pick\\ \\-\\-tonic\\ <note>,\\ then\\ python3\\ \\-m\\ eav\\.cli\\ cue\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002\\ \\-\\-stems\\ thakurda\\-music\\-f01s002\\ \\-\\-fx\\ <fx\\.json,\\ every\\ sound\\ with\\ its\\ licence\\ record>"
   },
   {
-   "stage": "film",
-   "gate": null,
-   "waiting_on": "operator",
-   "next_pattern": "Scene\\ f01s001\\ is\\ cut\\ and\\ passed\\ qc\\ \\(film/film\\-01/film\\-01\\-f01s001\\.mp4\\);\\ nobody\\ waits\\ on\\ it\\.\\ The\\ owner\\ approves\\ the\\ whole\\ title\\ once,\\ after\\ the\\ whole\\-film\\ cut,\\ qc,\\ film\\-score\\ and\\ episodes\\ \\-\\-score:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<words>\""
-  },
-  {
-   "stage": "film",
-   "gate": null,
-   "waiting_on": "operator",
-   "next_pattern": "Scene\\ f01s001\\ is\\ cut\\ and\\ passed\\ qc\\ \\(film/film\\-01/film\\-01\\-f01s001\\.mp4\\);\\ nobody\\ waits\\ on\\ it\\.\\ The\\ owner\\ approves\\ the\\ whole\\ title\\ once,\\ after\\ the\\ whole\\-film\\ cut,\\ qc,\\ film\\-score\\ and\\ episodes\\ \\-\\-score:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<words>\""
-  },
-  {
    "stage": "watch",
    "gate": "G5",
    "waiting_on": "owner",
