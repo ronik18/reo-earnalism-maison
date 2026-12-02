@@ -566,9 +566,7 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held, st=No
     if state in RUN:
         return _run_steps(rec, root, config, i, t, sid, state, text, ledger, rates, month)
     if state == "stills_pick":
-        jobs = [j for j in cli._jobs(rec) if j["kind"] == "stills" and j["target"] == t
-                and sid in cli._job_scenes(j) and j["imported"] and not cli._ended(j) and not j["adopted"]]
-        sheets = [f"stills/{j['job_id']}/" for j in jobs[-1:]]
+        sheets = [f"stills/{j['job_id']}/" for j, _ in cli.stills_pick_jobs(rec, root, i, sid)]
         return [Step(sid, state, OWNER, f"pick the stills of scene {sid} (contact sheets {', '.join(sheets)}). {text}",
                      None, None, paths=sheets)]
     if state == "cue":

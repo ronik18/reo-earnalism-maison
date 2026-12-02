@@ -2298,6 +2298,40 @@ PRE_MIX_STATES = ("voice", "timing", "paper_edit", "plan_review", "stills_build"
 POST_MIX_STATES = ("scene_film", "qc", "qc_fix", "owner_review", "owner_changes", "accepted")
 
 
+def _pick_holders(rec, jobs, want) -> list:
+    """[(job, [keys])]: which of the imported stills `jobs` (build order) holds each key of `want` (the latest job
+    wins, as in _scene_picks), in job order. A film-wide job cut into chunks keeps a scene's shots in whichever chunk
+    they fell; with no image on disk to say (or none of the keys found) the last job is named for every key."""
+    where = {}
+    for j in jobs:
+        try:
+            files = _stills_files(rec, j["job_id"], j["kind"])
+        except OSError:
+            continue
+        for stem in files:
+            key = colab_jobs.CANDIDATE_SUFFIX.sub("", stem)
+            if key in want:
+                where[key] = j
+    held = [(j, [k for k in want if where.get(k) is j]) for j in jobs]
+    held = [(j, keys) for j, keys in held if keys]
+    return held or [(jobs[-1], list(want))]
+
+
+def stills_pick_jobs(rec, root, i, sid) -> list:
+    """[(job, [keys])] of the imported stills jobs that hold the still shots of scene `sid` its owner has yet to pick
+    (what scene_state names at stills_pick); [] when the scene is not at a pick."""
+    t = _film_target(i)
+    try:
+        sp = shotplan.require_approved(Path(root) / "film" / t, sid)
+    except shotplan.NotApproved:
+        return []
+    picks = _scene_picks(rec, t, sid)
+    want = [f"{sid}-{s['n']}" for s in _still_shots(sp) if f"{sid}-{s['n']}" not in picks]
+    jobs = [j for j in _jobs(rec) if j["kind"] == "stills" and j["target"] == t and sid in _job_scenes(j)
+            and j["imported"] and not _ended(j) and not j["adopted"]]
+    return _pick_holders(rec, jobs, want) if want and jobs else []
+
+
 def _scene_next(rec, root, i, sid) -> str:
     """The cinematic flow's next step for one scene (C3), or "" when its mix is made: v4 passages (voicecheck runs
     in import-take) -> scene-timing -> plan-shots and approval -> stills job, pick -> film_clips (Wan shots plus
@@ -2380,10 +2414,12 @@ def scene_state(rec, root, i, sid) -> tuple:
                 and j["imported"] and not _ended(j) and not j["adopted"]]
         state = "stills_run" if _pending_scene_jobs(rec, t, sid, "stills") else "stills_pick" if jobs \
             else "stills_build"
-        if jobs:
-            return state, (f"Review the candidates of {jobs[-1]['job_id']} (contact sheets; the gate's verdicts), then "
-                    f"{PROG} pick {r} --job {jobs[-1]['job_id']} --choices <{{\"{sid}-<n>\": N}} json> for "
-                    + ", ".join(f"{sid}-{s['n']}" for s in stills))
+        if jobs:   # one job usually; a chunked film-wide job: each chunk that holds some of the scene's shots
+            held = _pick_holders(rec, jobs, [f"{sid}-{s['n']}" for s in stills])
+            return state, (f"Review the candidates of {' and '.join(j['job_id'] for j, _ in held)} (contact sheets; "
+                    f"the gate's verdicts), then " + "; then ".join(
+                        f"{PROG} pick {r} --job {j['job_id']} --choices <{{\"{sid}-<n>\": N}} json> for "
+                        + ", ".join(keys) for j, keys in held))
         try:
             n_cand = stills_candidates(root)
             flag = f" --candidates {n_cand}" if stills_candidates_set(root) else ""
@@ -3392,7 +3428,11 @@ def _resume_film_clips(args, rec):
     with tempfile.TemporaryDirectory() as td, zipfile.ZipFile(job["inputs_zip"]) as z:
         for name in {i["image"] for i in left if i.get("image")} | set(depth):
             (Path(td) / name).write_bytes(z.read(name))
-        sub = {"art_dir": td, "items": left, "min_vram_gib": build.get("min_vram_gib", 0),
+        # a continuation whose head is finished starts from the head's last frame on Drive: priced as a clip with an
+        # image (one more depth map, conservative), since the forecast's spec needs every continue_from inside it
+        priced = [dict(i, continue_from=None, image=i.get("image") or "done-head.png")
+                  if i.get("continue_from") in done else i for i in left]
+        sub = {"art_dir": td, "items": priced, "min_vram_gib": build.get("min_vram_gib", 0),
                "gpu_fallback": "l4" if (build.get("gpu") or {}).get("fallback") else "none",
                **({"depth_stills": sorted(depth)} if depth else {}),
                **({"sfx": jj["sfx"]} if jj.get("sfx") and not (folder and (folder / "sfx-licences.json").is_file()) else {})}
@@ -3540,8 +3580,9 @@ def _replace_chunk(rec, args):
                    "Hold the job and ask the owner; never retry past a cap.", code=3)
     except (ValueError, FileExistsError, KeyError) as e:
         raise Stop(f"job not built: {e}", "Fix the input it names and rerun")
+    bound = {k: old[k] for k in ("scene", "scenes") if old.get(k)}   # the replacement is the same scenes' job
     rec.event("cli", "job_target", {"job_id": result["job_id"], "target": old["target"],
-                                    "kind": args.kind, "chunk": {**c, "replaces": old["job_id"]}})
+                                    "kind": args.kind, "chunk": {**c, "replaces": old["job_id"]}, **bound})
     print(f"Built {args.kind} job {result['job_id']} for {old['target']}: chunk {c['index']} of "
           f"{c['of']} of group {c['group']} again (replaces {old['job_id']}; the same "
           f"{compute['items']} items), forecast {units:.2f} CU reserved ({remaining - units:.2f} CU "
