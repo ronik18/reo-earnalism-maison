@@ -17047,6 +17047,31 @@
       },
       "path": "music/music-8e657e0c/cue-8-kusum_input_params.json",
       "sha256": "ba2c03094e299c218b794ca186c3ebbf52ad1e335a581337774dc0cae971a4b2"
+    },
+    {
+      "bytes": 3112,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "af662c12fea39fc676ef4115a445d40e45c431491fb8b65a2c248a1e3932a8b9"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/maison/bundle-v2"
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "f94f8e363d7c4bec572a123349a5462d28a76f186793eff66f92e44b043bc929"
+    },
+    {
+      "bytes": 4943,
+      "kind": "evidence_draft",
+      "meta": {
+        "audio_sha256": [
+          "af662c12fea39fc676ef4115a445d40e45c431491fb8b65a2c248a1e3932a8b9"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/maison/bundle-v2",
+        "narration_only": true
+      },
+      "path": "maison/audiovisual-clearance-evidence.draft.json",
+      "sha256": "876a9102d0095476e4c5af44b4c23458802f97b4476ecd09c38055ac6011cd8e"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -21297,6 +21322,72 @@
       },
       "result": "accepted",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-02T17:10:03.277038+00:00",
+      "detail": {
+        "audio_sha256": [
+          "af662c12fea39fc676ef4115a445d40e45c431491fb8b65a2c248a1e3932a8b9"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/maison/bundle-v2",
+        "qc_accepted": [
+          "f01s004-004",
+          "f01s004-006",
+          "f01s004-007"
+        ],
+        "quality": {
+          "narration-elevenlabs-4c5a4e84": {
+            "accepted": true,
+            "score": 74.1,
+            "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d"
+          }
+        },
+        "suspect_truncated": [],
+        "timing_json_sha256": "2987ceed7ead137235b0cfeb2fccb6fbb902a8b307a46740a90fc9dd8bdcec88"
+      },
+      "result": "drafted",
+      "stage": "bundle_audio"
+    },
+    {
+      "at": "2026-12-02T17:10:03.338755+00:00",
+      "detail": {
+        "approval_schema": "earnalism.narration-only-approval.v2",
+        "approval_sha256": "247e7b238fb70632f3fd311c01bb174aab84e98480b3ffe5f71b7cfe55745ff8",
+        "audio_sha256": [
+          "af662c12fea39fc676ef4115a445d40e45c431491fb8b65a2c248a1e3932a8b9"
+        ],
+        "bundle": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/maison/bundle-v2",
+        "frames_sha256": {
+          "author": "0f97258ace714d5d1da3e90edfb4888489809de6205a726efa8cce7a7d97c533",
+          "closing": "3baeae467612eae746560700d4bc2de5f517c13f9d7da8bdafab75a2d089436c",
+          "title": "8a7e9a50b27bd692b6fa5ed3c859d542716a2447a0ea6f0b3d5e947262f32c02"
+        },
+        "jobs": [
+          {
+            "job_id": "narration-elevenlabs-4c5a4e84",
+            "score": 74.1,
+            "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d"
+          }
+        ],
+        "qc_accepted": [
+          "f01s004-004",
+          "f01s004-006",
+          "f01s004-007"
+        ],
+        "review_sha256": "93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85",
+        "score_bed": {
+          "route": "ace-step:music-8e657e0c"
+        },
+        "score_truncated": [
+          "f01s004-004",
+          "f01s004-006",
+          "f01s004-007"
+        ],
+        "suspect_truncated": [],
+        "timing_json_sha256": "2987ceed7ead137235b0cfeb2fccb6fbb902a8b307a46740a90fc9dd8bdcec88"
+      },
+      "result": "narration_only",
+      "stage": "bundle_audio"
     }
   ],
   "ledger": "../allowance-ledger.json",
