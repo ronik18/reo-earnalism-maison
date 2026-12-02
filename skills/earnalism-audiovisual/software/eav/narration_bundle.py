@@ -6,7 +6,7 @@ approved in <root>/maison/narration-only-approval.json. Everything else stays:
 
 - the narration quality score gate (gated titles: Parler's expressive layer or ElevenLabs takes; a fresh score of
   at least 80 on the actual takes, and no ElevenLabs take whose voicecheck failed unaccepted); --accept-score is
-  refused on this path;
+  refused on this path, except with --review (the owner's full listen; the exact current score, recorded);
 - the approval names each current job id with the FULL takes_set_sha256 and the exact score, and
   the owner's record (recorded_in) holds a line with the job id and the digest's first 12 hex;
   any take change voids it;
@@ -351,7 +351,8 @@ def cmd(args) -> None:
     doc = _read_approval(rec)
     v2 = review or (doc or {}).get("schema") == APPROVAL_SCHEMA_V2
     cmd_name = CMD + (" --review" if review else "")
-    if getattr(args, "accept_score", None) is not None:
+    given = getattr(args, "accept_score", None)
+    if given is not None and not review:   # --review: the owner's full listen IS the listen --accept-score records
         raise cli.Stop(f"{cmd_name}: no accepted score on this path: the owner approved takes that pass the gate",
                        f"Drop --accept-score and rerun {CMD}")
     if not v2 and (getattr(args, "score_dir", None) or getattr(args, "score_route", None)):
@@ -392,9 +393,20 @@ def cmd(args) -> None:
                            + f" (gate ≥ {cli.quality.QUALITY_MIN:g})",
                            cli._score_hint(job, r))
         cli._voicecheck_refusal(cmd_name, job, st, r)
-        if not st["passed"]:
+        if review and given is not None:
+            # the owner's --accept-score on the review mix: the one gate and event of film/bundle-audio (cli._quality_gate);
+            # it still needs every line to redo voiced again (a capped line is a `listen` line, which the listen covers)
+            if not st["passed"] and any(f["action"] == "redo" for f in st["result"]["flagged"]):
+                raise cli.Stop(f"QC failure: {cmd_name}: narration quality {st['score']:.1f}/100 of {job['job_id']} "
+                               f"is below {cli.quality.QUALITY_MIN:g} and still has lines to redo: voice them again "
+                               "before --accept-score (it accepts what the owner listens to)",
+                               cli._score_hint(job, r), code=5)
+            cli._quality_gate(rec, job, args, cmd_name)   # raises as the normal path does; records the acceptance
+        elif not st["passed"]:
             raise cli.Stop(f"QC failure: {cmd_name}: narration quality {st['score']:.1f}/100 of {job['job_id']} "
-                           f"is below {cli.quality.QUALITY_MIN:g}; no --accept-score on this path",
+                           f"is below {cli.quality.QUALITY_MIN:g}; "
+                           + (f"the owner's listen to the --review mix can go ahead with --accept-score {st['score']:.1f}"
+                              if review else "no --accept-score on this path"),
                            cli._score_hint(job, r), code=5)
         results.append(st["result"])
         current[job["job_id"]] = {"job_id": job["job_id"], "takes_set_sha256": st["digest"],

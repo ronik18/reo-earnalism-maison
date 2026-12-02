@@ -315,6 +315,49 @@ class AudiobookMasterTests(unittest.TestCase):
         for t in (end - 6, end - 4, end - 3):
             self.assertLess(abs(lvl(t, t + 0.5) - ref), 4.0, t)
 
+    # ---- 2 Dec 2026 review: the bed's own head (opening chord and motif) is heard twice -------------------------
+    def marked_bed(self, seconds=70):
+        """A bed whose first 3 s is a loud 440 Hz chord and the rest a 1000 Hz drone: where 440 Hz is heard, the bed's head is."""
+        n = int(seconds * 48000)
+        t = np.arange(n) / 48000
+        y = 0.05 * np.sin(2 * np.pi * 1000 * t)
+        y[:3 * 48000] = 0.3 * np.sin(2 * np.pi * 440 * t[:3 * 48000])
+        path = self.d / "marked-bed.wav"
+        retime.write(path, y.astype(np.float32))
+        return path
+
+    def head_power(self, x, a, b):
+        """Share of the 440 Hz chord's power in stem seconds [a, b)."""
+        seg = x[int(a * 48000):int(b * 48000)] * np.hanning(int(b * 48000) - int(a * 48000))
+        f = np.abs(np.fft.rfft(seg)) ** 2
+        fr = np.fft.rfftfreq(len(seg), 1 / 48000)
+        near = lambda hz: f[(fr > hz - 25) & (fr < hz + 25)].sum()
+        return near(440) / (near(440) + near(1000) + 1e-12)
+
+    def marked_master(self):
+        bed = self.marked_bed()
+        info, _ = self.master_under(bed=bed, intro=bed, outro=bed, opening=[self.title, self.author], closing=self.closing)
+        return info, self.stem(info)
+
+    def test_bed_head_replay_is_the_opening_by_design_and_nothing_else(self):
+        """The intro cue IS the bed's head under the title and author (design): the chord is heard there."""
+        info, x = self.marked_master()
+        self.assertGreater(self.head_power(x, 0.2, 2.5), 0.9)
+
+    @unittest.expectedFailure   # DEFECT, not fixed: see review-accept-report.md (the fix needs a longer bed than the owner's)
+    def test_bed_head_not_replayed_at_narration_start(self):
+        """After the intro window (voice start + 4 s) the under bed must go on from where the intro left off, not
+        start again at the bed's first sample (the chord and motif a second time)."""
+        info, x = self.marked_master()
+        a = info["voice_offset_s"] + 4.0
+        self.assertLess(self.head_power(x, a + 0.1, a + 2.0), 0.2)
+
+    @unittest.expectedFailure   # DEFECT or bookend by design: root to decide (the outro cue plays the bed from its head)
+    def test_bed_head_not_replayed_under_closing_word(self):
+        info, x = self.marked_master()
+        c = info["closing_start_s"]
+        self.assertLess(self.head_power(x, c - 1.5, c), 0.2)
+
     def test_under_bed_memory_stays_chunked(self):
         long_s = self.d / "ten.wav"
         m.speech_gap_wav(long_s, 600, 3, 590)

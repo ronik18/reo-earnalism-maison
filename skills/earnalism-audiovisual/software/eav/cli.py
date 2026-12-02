@@ -11338,7 +11338,7 @@ def _parser():
                    help="expressive titles: the exact current narration quality score (below the "
                         "gate) the owner accepts after listening to its flagged lines")
     s.add_argument("--narration-only", action="store_true", help="owner-approved narration only (no films, qc or score bed): needs maison/narration-only-approval.json naming the current takes; see eav/narration_bundle.py")
-    s.add_argument("--review", action="store_true", help="the owner's full-listen mix (implies --narration-only): writes review-mix.mp3, its sha256 and review.json to --out, and no bundle or evidence draft; needs no approval; a v2 approval names this hash; see eav/narration_bundle.py")
+    s.add_argument("--review", action="store_true", help="the owner's full-listen mix (implies --narration-only): writes review-mix.mp3, its sha256 and review.json to --out, and no bundle or evidence draft; needs no approval; a v2 approval names this hash; below the gate it takes --accept-score <exact current score> (the owner's listen, recorded); see eav/narration_bundle.py")
     s = add("bundle-film")
     s.add_argument("--film", required=True, help="film id, e.g. film-01")
     s.add_argument("--unit-id", required=True, help="the Maison unit UUID the film belongs to")
