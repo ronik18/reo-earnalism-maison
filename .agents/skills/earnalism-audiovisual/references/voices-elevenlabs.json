@@ -2,17 +2,55 @@
   "schema": "eav.voices/2",
   "engine": "elevenlabs",
   "model": "eleven_v3",
-  "status": "narrators-chosen",
+  "status": "chosen",
   "chosen_by": "owner (Earnalism)",
-  "chosen_at": "2026-11-30",
-  "note": "Narrators approved by the owner on 30 Nov 2026 (Subhajit for Bengali, Sakshi for English); English tempo 1.08 chosen on 1 Dec 2026. The male and female character voices stay empty until the owner picks them after the audition (plan Task 7); nothing that needs a character voice can be split before then.",
+  "chosen_at": "2026-12-02",
+  "note": "Narrators approved by the owner on 30 Nov 2026 (Subhajit for Bengali, Sakshi for English; English tempo 1.08 on 1 Dec). Character voices chosen 2 Dec 2026 after the audition (production/audiovisual/elevenlabs-audition-20261201): male-1 Rahat (Kailash Babu), male-2 VALF; female-1 Israt, female-2 Girija, female-3 Indrani K (her pronunciation of 'patri' must be fixed and re-tested before she is used).",
   "bn": {
-    "narrator": {"voice_id": "j5PhP1QJv2DvlhRv3mEv", "voice_name": "Subhajit – Grounded Bengali Storyteller", "settings": {}},
-    "male": [],
-    "female": []
+    "narrator": {
+      "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+      "voice_name": "Subhajit – Grounded Bengali Storyteller",
+      "settings": {}
+    },
+    "male": [
+      {
+        "voice_id": "2jEx4hVYePE2ZcBrZfqj",
+        "voice_name": "Rahat",
+        "settings": {}
+      },
+      {
+        "voice_id": "713Bv3p3NNV0DJn7YgBo",
+        "voice_name": "VALF - Natural Bengali Story Narrator",
+        "settings": {}
+      }
+    ],
+    "female": [
+      {
+        "voice_id": "bAflOx3qWJ0dSskWpOUH",
+        "voice_name": "Israt - Female Bangla Storyteller",
+        "settings": {}
+      },
+      {
+        "voice_id": "3DF5lO2rtqNp6A9emuj0",
+        "voice_name": "Girija - Captivating, Dramatic Narrator",
+        "settings": {}
+      },
+      {
+        "voice_id": "N6PAsaEqAXM8EIxJn9g3",
+        "voice_name": "Indrani K - Energetic & Animated",
+        "settings": {}
+      }
+    ]
   },
   "en": {
-    "narrator": {"voice_id": "XdbTvfQSkW1sgZYKdZdF", "voice_name": "Sakshi – Warm Bedtime Storyteller", "settings": {}, "post": {"atempo": 1.08}},
+    "narrator": {
+      "voice_id": "XdbTvfQSkW1sgZYKdZdF",
+      "voice_name": "Sakshi – Warm Bedtime Storyteller",
+      "settings": {},
+      "post": {
+        "atempo": 1.08
+      }
+    },
     "male": [],
     "female": []
   }

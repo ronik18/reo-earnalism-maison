@@ -532,6 +532,38 @@ class FilmVerificationBudgetTests(TestCase):
         budgets = {call.args[0].kind: call.kwargs.get('max_seconds', 8) for call in copy.call_args_list}
         self.assertEqual(budgets, {'video': 64, 'video_captions': 8})
 
+    def clone_with(self, **kwargs):
+        with patch('library.storage.copy_verified'):
+            clone = svc.clone_revision(self.revision.pk, **kwargs)
+        return set(clone.assets.exclude(kind='reader_package').values_list('kind', flat=True))
+
+    def test_clone_skips_video_and_captions(self):
+        self.film()
+        self.captions()
+        self.assertEqual(self.clone_with(skip_kinds=('video', 'video_captions')), set())
+        self.assertEqual(Revision.objects.filter(edition=self.edition).count(), 2)
+
+    def test_clone_skips_only_the_named_kind(self):
+        self.film()
+        self.captions()
+        self.assertEqual(self.clone_with(skip_kinds=('video',)), {'video_captions'})
+
+    def test_clone_default_copies_everything(self):
+        self.film()
+        self.captions()
+        self.assertEqual(self.clone_with(), {'video', 'video_captions'})
+
+    def test_clone_refuses_other_skip_kinds(self):
+        self.film()
+        for kinds in (('audio_chapter',), ('video', 'cover'), ('reader_package',), ('',)):
+            with self.subTest(kinds=kinds), patch('library.storage.copy_verified') as copy, \
+                    self.assertRaises(DomainError) as refused:
+                svc.clone_revision(self.revision.pk, skip_kinds=kinds)
+            self.assertEqual(refused.exception.code, 'invalid_skip_kinds')
+            self.assertEqual(refused.exception.status, 400)
+            copy.assert_not_called()
+        self.assertEqual(Revision.objects.filter(edition=self.edition).count(), 1)
+
     def test_copy_verified_large_slow_film_mismatch_fails_within_scaled_budget(self):
         from . import storage
         mib = 200  # 13 s budget; 50 ms per read takes 10 s, so the read completes and the hash decides
