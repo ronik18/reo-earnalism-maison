@@ -1,0 +1,334 @@
+{
+  "schema": "eav.title-literals-pending/1",
+  "note": "Tests and fixtures are the only places allowed to name a title. This file is the guard's seed and its pending list: the title, slug, voice and language literals still in eav/ that Tasks 11-12 (and root requests R1/R2) remove. The guard asserts the actual hits equal this list, count for count; Tasks 11-12 shrink it to empty.",
+  "seed": [
+    "thakurda",
+    "ঠাকুর্দ্দা",
+    "bicharak",
+    "বিচারক",
+    "selfish giant",
+    "selfish-giant",
+    "subhajit",
+    "sakshi",
+    "judge_attire",
+    "en_tisha",
+    "bn_arnav",
+    "giant"
+  ],
+  "non_title_dirs": [
+    "modal-requests",
+    "models",
+    "codex-prompts"
+  ],
+  "non_title_dir_prefixes": [
+    "elevenlabs-audition"
+  ],
+  "pending": [
+    {
+      "file": "budget.py",
+      "literal": "atithi",
+      "count": 2,
+      "task": "task 12"
+    },
+    {
+      "file": "budget.py",
+      "literal": "bicharak",
+      "count": 1,
+      "task": "task 12"
+    },
+    {
+      "file": "budget.py",
+      "literal": "megh-o-roudra",
+      "count": 2,
+      "task": "task 12"
+    },
+    {
+      "file": "budget.py",
+      "literal": "samapti",
+      "count": 2,
+      "task": "task 12"
+    },
+    {
+      "file": "budget.py",
+      "literal": "thakurda",
+      "count": 2,
+      "task": "task 12"
+    },
+    {
+      "file": "cast.py",
+      "literal": "aditi",
+      "count": 1,
+      "task": "R1"
+    },
+    {
+      "file": "cast.py",
+      "literal": "arjun",
+      "count": 3,
+      "task": "R1"
+    },
+    {
+      "file": "cast.py",
+      "literal": "arnav",
+      "count": 1,
+      "task": "R1"
+    },
+    {
+      "file": "cast.py",
+      "literal": "const:SPEAKERS",
+      "count": 1,
+      "task": "R1"
+    },
+    {
+      "file": "cast.py",
+      "literal": "kabir",
+      "count": 2,
+      "task": "R1"
+    },
+    {
+      "file": "cast.py",
+      "literal": "mary",
+      "count": 2,
+      "task": "R1"
+    },
+    {
+      "file": "cast.py",
+      "literal": "priya",
+      "count": 2,
+      "task": "R1"
+    },
+    {
+      "file": "cast.py",
+      "literal": "raghav",
+      "count": 2,
+      "task": "R1"
+    },
+    {
+      "file": "cast.py",
+      "literal": "rashmi",
+      "count": 1,
+      "task": "R1"
+    },
+    {
+      "file": "cast.py",
+      "literal": "riya",
+      "count": 1,
+      "task": "R1"
+    },
+    {
+      "file": "cast.py",
+      "literal": "tapan",
+      "count": 1,
+      "task": "R1"
+    },
+    {
+      "file": "cast.py",
+      "literal": "thoma",
+      "count": 2,
+      "task": "R1"
+    },
+    {
+      "file": "cast.py",
+      "literal": "tisha",
+      "count": 2,
+      "task": "R1"
+    },
+    {
+      "file": "cli.py",
+      "literal": "atithi",
+      "count": 1,
+      "task": "task 12"
+    },
+    {
+      "file": "cli.py",
+      "literal": "bicharak",
+      "count": 2,
+      "task": "task 12"
+    },
+    {
+      "file": "cli.py",
+      "literal": "bn_arnav",
+      "count": 1,
+      "task": "task 11"
+    },
+    {
+      "file": "cli.py",
+      "literal": "const:STORY_PROFILE",
+      "count": 1,
+      "task": "task 11"
+    },
+    {
+      "file": "cli.py",
+      "literal": "en_tisha",
+      "count": 1,
+      "task": "task 11"
+    },
+    {
+      "file": "cli.py",
+      "literal": "megh-o-roudra",
+      "count": 1,
+      "task": "task 12"
+    },
+    {
+      "file": "cli.py",
+      "literal": "samapti",
+      "count": 1,
+      "task": "task 12"
+    },
+    {
+      "file": "cli.py",
+      "literal": "বিচারক",
+      "count": 1,
+      "task": "task 12"
+    },
+    {
+      "file": "colab_jobs.py",
+      "literal": "bicharak",
+      "count": 1,
+      "task": "task 12"
+    },
+    {
+      "file": "colab_jobs.py",
+      "literal": "giant",
+      "count": 1,
+      "task": "task 12"
+    },
+    {
+      "file": "colab_jobs.py",
+      "literal": "বিচারক",
+      "count": 1,
+      "task": "task 12"
+    },
+    {
+      "file": "eleven.py",
+      "literal": "const:CPS",
+      "count": 1,
+      "task": "task 11"
+    },
+    {
+      "file": "eleven.py",
+      "literal": "sakshi",
+      "count": 1,
+      "task": "task 11"
+    },
+    {
+      "file": "eleven.py",
+      "literal": "subhajit",
+      "count": 3,
+      "task": "task 11"
+    },
+    {
+      "file": "facegate.py",
+      "literal": "giant",
+      "count": 1,
+      "task": "task 12"
+    },
+    {
+      "file": "film.py",
+      "literal": "const:CAP_CPS",
+      "count": 1,
+      "task": "task 11"
+    },
+    {
+      "file": "film.py",
+      "literal": "const:CAP_CPS_DEFAULT",
+      "count": 1,
+      "task": "task 11"
+    },
+    {
+      "file": "film.py",
+      "literal": "বিচারক",
+      "count": 1,
+      "task": "task 12"
+    },
+    {
+      "file": "film_quality.py",
+      "literal": "bicharak",
+      "count": 2,
+      "task": "task 12"
+    },
+    {
+      "file": "mix.py",
+      "literal": "bicharak",
+      "count": 2,
+      "task": "task 12"
+    },
+    {
+      "file": "orchestrate.py",
+      "literal": "thakurda",
+      "count": 2,
+      "task": "task 12"
+    },
+    {
+      "file": "passages.py",
+      "literal": "const:CPS_BN",
+      "count": 1,
+      "task": "task 11"
+    },
+    {
+      "file": "periodcheck.py",
+      "literal": "judge_attire",
+      "count": 1,
+      "task": "task 12"
+    },
+    {
+      "file": "periodcheck.py",
+      "literal": "বিচারক",
+      "count": 1,
+      "task": "task 12"
+    },
+    {
+      "file": "sources.py",
+      "literal": "const:SCRIPT_RANGES",
+      "count": 1,
+      "task": "task 11"
+    },
+    {
+      "file": "voicecheck.py",
+      "literal": "const:ELEVEN_LIMITS",
+      "count": 1,
+      "task": "task 11"
+    },
+    {
+      "file": "voicecheck.py",
+      "literal": "const:JUMP_FLOOR",
+      "count": 1,
+      "task": "task 11"
+    },
+    {
+      "file": "voicecheck.py",
+      "literal": "const:LIMITS",
+      "count": 1,
+      "task": "task 11"
+    },
+    {
+      "file": "voicecheck.py",
+      "literal": "const:WORDS_CEILING",
+      "count": 1,
+      "task": "task 11"
+    },
+    {
+      "file": "voicecheck.py",
+      "literal": "const:WORDS_MARGIN",
+      "count": 1,
+      "task": "task 11"
+    },
+    {
+      "file": "voicecheck.py",
+      "literal": "const:WORDS_MIN_TAKES",
+      "count": 1,
+      "task": "task 11"
+    },
+    {
+      "file": "voicecheck.py",
+      "literal": "const:_BN_DIGITS",
+      "count": 1,
+      "task": "task 11"
+    },
+    {
+      "file": "voicecheck.py",
+      "literal": "thakurda",
+      "count": 2,
+      "task": "task 11"
+    }
+  ]
+}
