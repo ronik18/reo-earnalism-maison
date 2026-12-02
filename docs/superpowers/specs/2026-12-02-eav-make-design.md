@@ -1,6 +1,6 @@
 # One-command audiovisual skill (`eav make`): design and plan
 
-Status: PROPOSED, 2 Dec 2026. Needs the owner's answers to the three decisions in section 7 before the lane starts P2.
+Status: APPROVED by the owner's answers on 2 Dec 2026 (section 7). The lane starts at P1 once its episodic Tasks 7 and 6 are done.
 Authority: `docs/superpowers/specs/2026-11-24-earnalism-revenue-strategy-design.md` (the content flywheel: one film per title,
 Bengali and English versions, reels, learning tracks), `2026-11-30-episodic-films-design.md`, the owner's 2 Dec 2026 request.
 Owner of the build: the audiovisual lane (`skills/earnalism-audiovisual`, mirror `.agents/skills/earnalism-audiovisual` byte-identical).
@@ -113,11 +113,13 @@ Parallel work: P2 and P3 do not share files and can run as two builders; P1 firs
 - **Cost surprise.** One quote before anything runs; every step reserves against the ledgers before it starts.
 - **Voices.** Roster only; no cloning of real people without written consent.
 
-## 7. Decisions needed from the owner
+## 7. Owner decisions (2 Dec 2026, the owner's answers)
 
-1. **First sources:** books and owned texts only, or also knowledge-series scripts written by Claude (recommended: both, series after P2 adapters).
-2. **Languages per run:** `bn,en` together (recommended, shared visuals) or one at a time.
-3. **Standing approval:** may the owner pre-approve G4 (shot plan) inside an approved quote and a style pack so a run only stops at G3, G5, G6? (recommended: yes for packs the owner has listened to).
+1. **First sources:** books and owned or public-domain texts first, then knowledge-series scripts (series after the P2 adapters).
+2. **Languages per run:** `bn` and `en` together, with shared visuals and score; English stays labelled as AI translation.
+3. **Standing approval:** the owner may pre-approve G4 (shot plan) inside an approved quote and a style pack the owner has listened to.
+   A run then stops only at G3 (voice listen), G5 (watch the first package) and G6 (publish). The owner still approves the money (G2),
+   every release and every first listen per pack and language; the lane never writes an approval the owner did not give.
 
 ## 8. Non-goals
 

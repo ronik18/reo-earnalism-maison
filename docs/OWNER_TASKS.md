@@ -132,3 +132,6 @@ Last updated: 28 Nov 2026.
 - [x] D11 footnote style in the reader for মেঘ ও রৌদ্র (25 Nov 2026).
 - [x] Monday-page approval of the 12 pipeline titles (clearance and cover) and The Hungry Stone (clearance, cover, AI-translation label), 26 Nov 2026; all 13 published the same day.
 - [x] D8 Monday-page approval unlocks publishing; D9 two-click cancel; D10 public podcast previews.
+
+## 2 Dec 2026: one-command audiovisual skill (`eav make`)
+Design and plan: `docs/superpowers/specs/2026-12-02-eav-make-design.md`. Owner answers: books/owned texts first then knowledge series; `bn` and `en` together; pre-approval of the shot plan (G4) allowed for styles the owner has listened to, inside an approved quote. The owner still approves the quote, the first listen per style pack and language, watching the first package, and publishing.
