@@ -18,7 +18,7 @@ events; a hand-edited `make/state.json` cannot pass one.
 
 | Form | Does |
 |---|---|
-| `make SRC --root R --langs bn,en` | One pass: `init`, `plan`, quote, then orchestrate until a wait. `SRC` is needed until `R/record.json` exists. `--langs` takes `en` and `bn` only (default: the source language). |
+| `make SRC --root R --langs bn,en` | One pass: `init`, `plan`, quote, then orchestrate until a wait. `SRC` is needed until `R/record.json` exists: a Maison export, or a `.md`/`.txt` file or folder, or with `--series` an outline (with `--slug`, `--source-lang`, `--rights`; [sources](sources.md)). `--langs` takes `en` and `bn` only (default: the source language). |
 | `make --root R` | Resume: re-derives every stage and gate from the record. |
 | `make --root R --quote` | Prices the run and writes only `make/quote.json` and `make/state.json`; runs nothing, takes no lock file, and refuses (exit 2) while another make holds the root. Before `plan` it writes nothing. |
 | `make-quote --root R` | Prints the quote (read-only). |
@@ -45,7 +45,7 @@ Stages (`makestate.STAGES`) run in order; a gate is passed only by the owner eve
 
 | Stage | Gate | Who acts | Passed by |
 |---|---|---|---|
-| `source` | G1 | owner (book production clears the export) | the export's clearance evidence (`public_domain_evidence`); an uncleared source stops at exit 2 and names `earnalism-book-production` |
+| `source` | G1 | owner (book production clears a Maison export); for `text` and `series` the owner, and for a series' fact-check the reviewer first | a Maison export: its clearance evidence (`public_domain_evidence`); an uncleared source stops at exit 2 and names `earnalism-book-production`. `text`/`series`: the owner's `eav.source-rights/1` file bound to the input sha and every active region (series: the reviewer's `factcheck.json`, then the owner's `owned_original` sign-off). make never writes either; a changed text reopens G1 and needs the owner's `rebase-source` ([sources](sources.md)) |
 | `init`, `plan` | | make | `init` and `plan` themselves |
 | `quote` | G2 | owner | `make-quote --record` on the current quote sha; passes again if `makequote.drift` is empty |
 | `narration` | | root (integration line, ElevenLabs ledger) | make never generates narration |
@@ -55,7 +55,10 @@ Stages (`makestate.STAGES`) run in order; a gate is passed only by the owner eve
 | `publish` | G6 | owner (rights clearance) | never passed by make; it stages and publishes nothing |
 
 Order of waits `pick_next` uses (`make.RANK`): error, cap, owner, root, reviewer, operator, compute. An owner wait always
-outranks a runnable step.
+outranks a runnable step. **Idle rows:** a step with no argv, no one named and neither `error` nor `cap` is idle
+(`make.is_idle`, for example a scene already cut and passed qc). It is chosen only when nothing else is open and is never
+printed as a wait. `run` loops the orchestrate hand-over until a derived wait, a cap, a stall (orchestrate ran nothing and
+no one waits: an operator row asking to report it) or `MAX_STEPS`. No idle operator row shows in `Next:` or the goldens.
 
 ### Current behaviour flagged for root's review: G2 reopens once per title
 
@@ -138,9 +141,9 @@ Written atomically by `makestate.write` at the end of every `make` run (and by `
 }
 ```
 
-- Enums: `stage` and `stages` keys = `makestate.STAGES` = `("source", "init", "plan", "quote", "narration", "voice_listen", "film", "watch", "publish")`; stage `status` ∈ `pending|running|done|waiting|error`; gate `status` ∈ `open|waiting|passed`; `waiting.on` ∈ `owner|root|reviewer|operator|compute|nobody`; `source.kind` ∈ `makestate.SOURCE_KINDS = ("maison_export",)`; `mode` ∈ `real|dry_run`.
+- Enums: `stage` and `stages` keys = `makestate.STAGES` = `("source", "init", "plan", "quote", "narration", "voice_listen", "film", "watch", "publish")`; stage `status` ∈ `pending|running|done|waiting|error`; gate `status` ∈ `open|waiting|passed`; `waiting.on` ∈ `owner|root|reviewer|operator|compute|nobody`; `source.kind` ∈ `makestate.SOURCE_KINDS = ("maison_export", "text", "series")`; `mode` ∈ `real|dry_run`.
 - Gate map: G1 → `source` (export clearance), G2 → `quote`, G3 → `voice_listen` (owner-approved narration of the current takes), G4 → the `plan_review` steps inside `film`, G5 → `watch` (`episodes_approve`), G6 → `publish` (`rights_clearance`/`bundle`; make never acts).
-- **P2 (source adapters)** extends `SOURCE_KINDS` with `"text"` and `"series"`, fills `source.adapter = {"id", "version", "input_path", "input_sha256", "evidence_path"}`, and emits the existing `src.json` shape (`cli._validate_export`) at `<root>/make/src.json`; `make` feeds that path to `init`. P2 adds no stage before `source`.
+- **P2 (source adapters, built)** extends `SOURCE_KINDS` with `"text"` and `"series"`, fills `source.adapter = {"id", "version", "input_path", "input_sha256", "evidence_path"}` (null for a Maison export) and `source.rights = {"basis", "public_domain_evidence"}`, and emits the existing `src.json` shape (`cli._validate_export`) at `<root>/make/src.json`; `make` feeds that path to `init`. P2 adds no stage before `source`.
 - **P3 (packs, cast, score arc)** fills the four `inputs` slots, each `{"schema": str, "path": str (root-relative), "sha256": hex, "version": str}` or `null`, only via `makestate.set_input(root, slot, path, schema, version)`. `make` carries slots forward across rebuilds only while the file's sha256 still matches; P1 records them and does not act on them.
 - Builders never write `stage`, `stages`, `gates`, `waiting` or `quote` (`set_input` refuses; `validate` rejects unknown top-level keys).
 

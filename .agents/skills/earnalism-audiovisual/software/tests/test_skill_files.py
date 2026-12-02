@@ -389,3 +389,18 @@ class MakeDocsTests(unittest.TestCase):
         for phrase in ("eav.make-state/1", "make-quote --record", "AI translation", "modal_title_cap_usd",
                        "title-caps.json", "MONTHLY_CREDITS"):
             self.assertIn(phrase, ref, phrase)
+
+
+class SourceDocsTests(unittest.TestCase):
+    def test_sources_are_documented(self):
+        skill = (CANONICAL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("references/sources.md", skill)
+        self.assertLess(len(skill.splitlines()), 260)
+        src = (CANONICAL / "references" / "sources.md").read_text(encoding="utf-8")
+        for phrase in ("eav.source-rights/1", "public_domain", "owner_licence", "owned_original",
+                       "contracts/publication-policy.json", "a URL is never a source", "rebase-source",
+                       "AI translation"):
+            self.assertIn(phrase, src, phrase)
+        mk = (CANONICAL / "references" / "make.md").read_text(encoding="utf-8")
+        for phrase in ('"text"', '"series"', "is_idle"):
+            self.assertIn(phrase, mk, phrase)
