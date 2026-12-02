@@ -309,7 +309,7 @@ class V2ApprovalTests(tei._Title):
         if not d.exists():
             d.mkdir()
             for u in ("u-1", "u-2"):
-                media.noise_wav(d / f"{u}.wav", 12)
+                media.noise_wav(d / f"{u}.wav", 40)   # as long as the chapter: no bed loops (I3)
         return d
 
     def bundle(self, *argv):
@@ -496,6 +496,38 @@ class V2ApprovalTests(tei._Title):
         self.assertEqual(probe["streams"][0]["codec_name"], "mp3")
         self.assertAlmostEqual(float(probe["format"]["duration"]), doc["duration_s"], delta=0.3)
 
+    def test_review_lists_the_voicecheck_flags_with_their_place_in_the_mix(self):
+        """2 Dec 2026: pitch/brightness/join/jumps are flags on the take, and review.json shows each to the owner."""
+        take = next(t for t in self.plan["takes"] if t["take_id"] == "f01s002-t02")
+        self.write_take(take, freq=tei.FREQ["narrator"] * 2 ** (3 / 12))
+        self.write_frame(next(f for f in self.plan["frames"] if f["take_id"] == "frame-closing"),
+                         freq=tei.FREQ["narrator"] * 2 ** (-3 / 12))
+        self.prepared()
+        code, out = self.review(*self.score_flags())
+        self.assertEqual(code, 0, out)
+        doc = json.loads((self.out / "review.json").read_text())
+        flags = doc["voicecheck_flags"]
+        mine = [f for f in flags if f["take_id"] == "f01s002-t02"]
+        self.assertEqual([f["code"] for f in mine], ["pitch_median"])
+        f = mine[0]
+        self.assertEqual({"take_id", "scene", "code", "t_s", "value", "unit_key", "start_s"}, set(f))
+        self.assertEqual(f["scene"], "f01s002")
+        self.assertTrue(f["unit_key"].startswith("f01s002-"))
+        self.assertGreater(f["value"], 2.0)
+        self.assertTrue(0 <= f["start_s"] <= doc["duration_s"], f)
+        unit = next(c for c in doc["chapters"] if c["unit_id"] == "u-2")
+        self.assertTrue(unit["start_s"] <= f["start_s"] <= unit["end_s"], (f, unit))
+        closing = next(f for f in flags if f["take_id"] == "frame-closing")
+        self.assertEqual((closing["frame"], closing["code"]), ("closing", "pitch_median"))
+        self.assertNotIn("start_s", closing)
+        self.assertEqual({f["take_id"] for f in flags}, {"f01s002-t02", "frame-closing"})
+
+    def test_review_without_flags_has_an_empty_list(self):
+        self.prepared()
+        code, out = self.review(*self.score_flags())
+        self.assertEqual(code, 0, out)
+        self.assertEqual(json.loads((self.out / "review.json").read_text())["voicecheck_flags"], [])
+
     def test_review_needs_no_approval_and_is_repeatable(self):
         self.prepared()
         self.assertFalse((self.root / "maison" / narration_bundle.APPROVAL_FILE).exists())
@@ -530,8 +562,10 @@ class V2ApprovalTests(tei._Title):
         self.assertIn("audiobook profile", out)
         self.assertFalse(self.out.exists())
 
-    def test_v1_still_refuses_score(self):
-        """A v1 approval takes no score bed, and a v1 file never builds the v2 audiobook (regression)."""
+    def test_v1_refuses_an_elevenlabs_job(self):
+        """I1 (review of Tasks 3-4): a v1 approval has no full-listen record and no review-mix hash, so it never
+        releases an ElevenLabs job, with or without score flags; the refusal names the v2 approval. (Parler jobs
+        keep the v1 path: NarrationOnlyTests.)"""
         self.prepared()
         self.approve(listen_sha="0" * 64)
         doc = json.loads((self.root / "maison" / narration_bundle.APPROVAL_FILE).read_text())
@@ -543,14 +577,11 @@ class V2ApprovalTests(tei._Title):
             self.assertEqual(code, 2, out)
             self.assertIn("no accepted score" if extra[0] == "--accept-score" else "no score bed", out)
             self.assertNothingBuilt()
-        # without score flags the v1 approval builds the film-level dry master as before: no score, no frames
         code, out = self.bundle("--narration-only", "--out", self.b, "--frame-dir", self.d / "x")
-        self.assertEqual(code, 0, out)
-        draft = self.draft()
-        self.assertIs(draft["dry_narration"], True)
-        self.assertIsNone(draft["narration_only_release"]["score_bed"])
-        self.assertNotIn("owner_listen", draft["narration_only_release"])
-        self.assertEqual(json.loads((self.b / "timing.json").read_text())["provenance"].get("profile"), None)
+        self.assertEqual(code, 2, out)
+        self.assertIn(narration_bundle.APPROVAL_SCHEMA_V2, out)
+        self.assertIn("elevenlabs", out)
+        self.assertNothingBuilt()
 
     def test_stale_takes_refused(self):
         sha = self.ready()
@@ -656,6 +687,21 @@ class V2ApprovalTests(tei._Title):
         self.assertTrue(ap["withdrawn"])
         self.assertFalse(ap["ok"] or ap["exists"])
         self.assertIsNone(ap["approved"])
+
+    def test_a_score_bed_shorter_than_its_chapter_is_refused(self):
+        """I3: the audiobook never loops a bed under a chapter longer than it: QC failure naming the chapter
+        and both durations; a bed as long as the chapter builds (test_v2_with_score_bed_builds_audiobook)."""
+        self.prepared()
+        short = self.d / "short-scores"
+        short.mkdir()
+        for u in ("u-1", "u-2"):
+            media.noise_wav(short / f"{u}.wav", 0.5)
+        code, out = self.review("--score-dir", short, "--score-route", "vcsl")
+        self.assertEqual(code, 5, out)
+        self.assertIn("u-1", out)
+        self.assertIn("0.5 s", out)
+        self.assertIn("shorter than", out)
+        self.assertFalse((self.out / "review.json").exists())
 
     def test_v2_is_not_for_parler_titles(self):
         self.prepared()

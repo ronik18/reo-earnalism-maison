@@ -40,6 +40,19 @@ class _Gate(tei._Title):
                          + extra, encoding="utf-8")
         return digest
 
+    def v2_file(self, job_id, digest, listened=True, schema=None, **over):
+        """maison/narration-only-approval.json as the owner's v2 approval of the takes (design §10); only what
+        scene-voice reads is here (the bundle checks the rest)."""
+        from eav import narration_bundle
+        doc = {"schema": schema or narration_bundle.APPROVAL_SCHEMA_V2,
+               "jobs": [{"job_id": job_id, "takes_set_sha256": digest}],
+               "owner_listen": {"listened_in_full": listened, "file_sha256": "a" * 64}}
+        doc.update(over)
+        path = self.root / "maison" / "narration-only-approval.json"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        return path
+
     def scene_voice(self, job_id):
         return run("scene-voice", job_id, "--root", self.root, "--film", 1)
 
@@ -167,6 +180,7 @@ class SceneVoiceElevenTest(_Gate):
         self.assertIn("owner's record", out)
         self.assertNotIn("Parler", out)
         digest = self.approve(job_id)
+        self.v2_file(job_id, digest)
         code, out = self.scene_voice(job_id)
         self.assertEqual(code, 0, out)
         self.assertIn(digest[:12], out)
@@ -197,14 +211,11 @@ class SceneVoiceElevenTest(_Gate):
         digest = self.approve(job_id, line=False)
         self.assertIn(digest[:12], str(refused()))   # no line naming it
         self.approve(job_id)
-        self.assertEqual(gate()["digest"], digest)
         # 5 (approval file): names other takes than the current ones
-        apath = self.root / "maison" / "narration-only-approval.json"
-        apath.parent.mkdir()
-        apath.write_text(json.dumps({"jobs": [{"job_id": job_id, "takes_set_sha256": "f" * 64}]}), encoding="utf-8")
+        apath = self.v2_file(job_id, "f" * 64)
         e = refused()
         self.assertIn("narration-only-approval.json", str(e))
-        apath.write_text(json.dumps({"jobs": [{"job_id": job_id, "takes_set_sha256": digest}]}), encoding="utf-8")
+        self.v2_file(job_id, digest)
         self.assertEqual(gate()["digest"], digest)
         # 2/3 (score): below the gate, then stale
         def low(data):
@@ -236,9 +247,41 @@ class SceneVoiceElevenTest(_Gate):
             e = ex
         self.assertIn("current narration", str(e))
 
+    def test_eleven_job_needs_the_v2_approval_with_a_full_listen(self):
+        """I2 (review of Tasks 3-4; design §10): an ElevenLabs job is cut only on the owner's v2 approval file with
+        listened_in_full true naming this job and the full digest; an OWNER_TASKS line alone, a v1 file or a v2
+        file without the full listen is refused and nothing is cut."""
+        from eav import narration_bundle
+        rec, job, job_id, man = self.v2()
+        digest = self.approve(job_id)   # the owner's line, no approval file
+        voice = self.root / "film" / "film-01" / "voice"
+
+        def refused(why, names_v2=True):
+            code, out = self.scene_voice(job_id)
+            self.assertEqual(code, 2, out)
+            self.assertIn(why, out)
+            if names_v2:
+                self.assertIn(narration_bundle.APPROVAL_SCHEMA_V2, out)
+            self.assertEqual(list(voice.glob("*.wav")), [])
+        refused("missing or unreadable")
+        self.v2_file(job_id, digest, schema=narration_bundle.APPROVAL_SCHEMA)
+        refused("schema")
+        self.v2_file(job_id, digest, listened=False)
+        refused("listened_in_full")
+        self.v2_file(job_id, digest, owner_listen={"file_sha256": "a" * 64})
+        refused("listened_in_full")
+        self.v2_file(job_id, digest, owner_listen={"listened_in_full": "true"})
+        refused("listened_in_full")
+        self.v2_file(job_id, digest[:12])
+        refused("narration-only-approval.json names", names_v2=False)   # a prefix is not the full digest
+        self.v2_file(job_id, digest)
+        code, out = self.scene_voice(job_id)
+        self.assertEqual(code, 0, out)
+
     def test_withdrawn_eleven_job_is_never_approved(self):
         rec, job, job_id, man = self.v2()
         digest = self.approve(job_id, extra=f'    - "Withdraw them":\n      - withdrawn: {job_id} (selfish-giant)\n')
+        self.v2_file(job_id, digest)   # a complete v2 approval does not undo the withdrawal
         ap = cli._owner_approval(self.root, job_id, digest)
         self.assertTrue(ap["withdrawn"])
         self.assertFalse(ap["ok"])

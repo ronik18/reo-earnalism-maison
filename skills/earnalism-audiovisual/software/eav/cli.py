@@ -1560,6 +1560,32 @@ def _recorded_qc_accepted(rec, job_id: str, digest: str, keys: set) -> set:
     return out
 
 
+def _require_v2_listen(rec, cmd: str, job_id: str, digest: str) -> None:
+    """A non-Parler (ElevenLabs) narration is cut into scene voices only on maison/narration-only-approval.json of
+    schema v2 with owner_listen.listened_in_full true that names this job with the full takes digest (design §10;
+    review of ElevenLabs Tasks 3-4, I2). An owner-record line, a v1 file or a v2 file without the full listen is
+    refused. The bundle checks the rest of the file (mix hash, score bed, frames); this reads what scene-voice needs."""
+    from eav import narration_bundle
+    rel, v2 = narration_bundle.APPROVAL_REL, narration_bundle.APPROVAL_SCHEMA_V2
+    fix = (f"The owner's v2 approval: {rel} (schema {v2}, jobs [{job_id}: takes_set_sha256 {digest}], "
+           f"owner_listen.listened_in_full true after listening to the whole {PROG} bundle-audio --review file); "
+           "never written for the owner")
+    doc = narration_bundle._read_approval(rec)
+    if doc is None:
+        raise Stop(f"{cmd}: {job_id} is an ElevenLabs narration: it needs the owner's v2 approval, and {rel} is "
+                   f"missing or unreadable (a line in {OWNER_RECORD} alone never releases it)", fix)
+    if doc.get("schema") != v2:
+        raise Stop(f"{cmd}: {rel} has schema {doc.get('schema')!r}; an ElevenLabs narration needs {v2} "
+                   "(a v1 approval records no full listen)", fix)
+    listen = doc.get("owner_listen")
+    if not isinstance(listen, dict) or listen.get("listened_in_full") is not True:
+        raise Stop(f"{cmd}: {rel} has no owner_listen.listened_in_full true: the owner approves an ElevenLabs "
+                   "narration only after listening to the whole file", fix)
+    named = [j.get("takes_set_sha256") for j in doc.get("jobs") or [] if isinstance(j, dict) and j.get("job_id") == job_id]
+    if named != [digest]:
+        raise Stop(f"{cmd}: {rel} names {job_id} with takes {named or None}, not the current takes {digest}", fix)
+
+
 def _approved_take_set(rec, job_id: str, film: int, accept_qc=None) -> dict:
     """The owner-approved take set a film's scene voices are cut from (scene-voice, owner decision C, 30 Nov 2026;
     any engine whose narration the quality gate holds: Parler's expressive layer or ElevenLabs takes): {job, digest,
@@ -1620,6 +1646,8 @@ def _approved_take_set(rec, job_id: str, film: int, accept_qc=None) -> dict:
                    f"The owner approves the exact current takes first: {narration_bundle.APPROVAL_REL} naming "
                    f"{job_id} with takes_set_sha256 {digest}, and a line in {OWNER_RECORD} naming it with "
                    f"takes {digest[:12]}; never written for the owner")
+    if _engine(job) != "parler":   # design §10: an ElevenLabs job is cut only on the owner's v2 full-listen approval
+        _require_v2_listen(rec, cmd, job_id, digest)
     # Listen's two truncation gates (PR #91 review I1), the bundle's own functions: a line the score flags
     # `truncation` and a qc.narration_suspects unit pass only when the owner accepted them after listening
     # (--accept-qc now, or recorded for exactly these takes by bundle-audio --narration-only or scene-voice)
@@ -9210,7 +9238,7 @@ def stills_candidates_set(root, cfg=None) -> bool:
 
 def _film_estimate(rec, film_no: int, rates: dict, candidates=None, wan_res=FILM_ESTIMATE_WAN_RES, docs=None,
                    cfg=None):
-    """The estimate of film film_no (filmestimate.estimate: the per-scene jobs orchestrate builds) over the R1-minimum plan of every scene
+    """The estimate of film film_no (filmestimate.estimate: the film-wide batched jobs, 2 takes per Wan shot and the 25 % reserve) over the R1-minimum plan of every scene
     (scenevoice.r1_min over scenevoice.cut_candidates of its timing: the timing files, or `docs` {scene: timing
     document}), plus {film, scenes, infeasible: scenes with no plan meeting R1-R3 and R12}. None when a scene has no
     timing yet. ValueError when rates.json lacks a measured rate. `cfg` is the orchestrate config the build uses
@@ -9235,7 +9263,7 @@ def _film_estimate(rec, film_no: int, rates: dict, candidates=None, wan_res=FILM
             infeasible.append(sid)
         else:
             plans[sid] = got
-    est = filmestimate.estimate(plans, rates, candidates, wan_res)
+    est = filmestimate.estimate(plans, rates, candidates, wan_res, film=film_no, slug=rec.data["title_slug"])
     est.update(film=film_no, scenes=len(scs), infeasible=infeasible, wan_limit=limit)
     return est
 
@@ -9261,9 +9289,9 @@ def _film_modal_usd(rec, ledger, t) -> float:
 
 
 def _cu_over(est, sp, title_room, month_room) -> list:
-    """The CU caps the film passes: the title's by the whole film's CU (the ledger charges a Modal job's CU to the
-    title cap too), the month's by the Colab part only (Modal is outside the Colab month cap)."""
-    return [w for w, need, room in (("the title's", est["cu"], title_room), ("the month's", sp["colab_cu"], month_room))
+    """The CU caps the film passes: the title's by the whole figure's CU, first pass and reserve (the ledger charges a
+    Modal job's CU to the title cap too), the month's by the Colab part only (Modal is outside the Colab month cap)."""
+    return [w for w, need, room in (("the title's", est["figure_cu"], title_room), ("the month's", sp["colab_cu"], month_room))
             if need > room + 1e-9]
 
 
@@ -9276,18 +9304,21 @@ def _film_estimate_text(rec, est, rates, ledger) -> str:
     m_used = ledger.spent(None, month, colab_only=True)
     over = _cu_over(est, sp, t_cap - t_used, budget.MONTH_CAP - m_used)
     head = (f"{_film_target(est['film'])} estimate (R1-minimum plan, {est['candidates']} candidate(s) per shot, Wan "
-            f"{est['wan_res']}): {est['shots']} shots, {est['wan_shots']} Wan shot(s) / {est['wan_clips']} clip(s); "
-            f"US${est['usd']:.2f} all on Modal or {est['cu']:.1f} CU all on Colab (one job per scene and kind, each "
-            f"with its own set-up, as orchestrate builds them: {est['stills_jobs']} stills job(s), {est['clips_jobs']} "
-            "film_clips job(s)); the figure excludes music; a larger approved plan "
+            f"{est['wan_res']}, {est['takes']} take(s) per Wan shot): {est['shots']} shots, {est['wan_shots']} Wan "
+            f"shot(s) / {est['wan_clips']} clip(s) in all takes; first pass US${est['usd']:.2f} / {est['cu']:.1f} CU + "
+            f"{est['reserve']['share'] * 100:.0f} % reserve US${est['reserve']['usd']:.2f} / "
+            f"{est['reserve']['cu']:.1f} CU = figure US${est['figure_usd']:.2f} / {est['figure_cu']:.1f} CU, all on "
+            f"Modal or all on Colab (film-wide batched jobs, one set-up per job: {est['stills_jobs']} stills job(s), "
+            f"{est['clips_jobs']} film_clips job(s)); the figure excludes music; a larger approved plan "
             "may cost more (it prices the R1-minimum plan)")
     if est["infeasible"]:
         head += (f"; no plan meets R1-R3 and R12 (at most {est['wan_limit']} Wan shot(s) per scene) in "
                  + ", ".join(est["infeasible"]) + ": those scenes are not counted and the owner decides")
     route = (f"Modal: US${spent:.2f} spent of the title's US${cap:.2f} cap, US${max(left, 0.0):.2f} left: "
              f"US${sp['modal_usd']:.2f} on Modal ({sp['modal_jobs']} job(s)); the rest on Colab: "
-             f"{sp['colab_cu']:.1f} CU ({sp['colab_jobs']} job(s)) against the month's {budget.MONTH_CAP:g} CU "
-             f"({m_used:.1f} used, {month}); the whole film's {est['cu']:.1f} CU (Modal jobs included, as the ledger "
+             f"{sp['colab_cu']:.1f} CU ({sp['colab_jobs']} job(s), the reserve included unless Modal has room for all of it) "
+             f"against the month's {budget.MONTH_CAP:g} CU "
+             f"({m_used:.1f} used, {month}); the whole figure's {est['figure_cu']:.1f} CU (Modal jobs included, as the ledger "
              f"charges them) against the title's {t_cap:g} CU ({t_used:.1f} used)"
              + (f"; over {' and '.join(over)} CU cap: the owner decides" if over else ""))
     return head + ".\n" + route + "."
@@ -9347,21 +9378,24 @@ def cmd_film_estimate(args):
         raise Stop(f"film-estimate: {e}", "Fix rates.json (the Modal caps)") from None
     if args.record:
         rec.event("film_estimate", "owner_decided", {
-            "film": args.film, "usd": est["usd"], "cu": est["cu"], "candidates": est["candidates"],
-            "wan_res": est["wan_res"], "estimate_sha256": filmestimate.sha256(est), "by": args.by.strip(),
+            "film": args.film, "usd": est["usd"], "cu": est["cu"], "figure_usd": est["figure_usd"],
+            "figure_cu": est["figure_cu"], "reserve": est["reserve"], "takes": est["takes"],
+            "candidates": est["candidates"], "wan_res": est["wan_res"], "estimate_sha256": filmestimate.sha256(est), "by": args.by.strip(),
             "quote": args.quote.strip()})
-        print(f"Recorded the owner's decision on US${est['usd']:.2f} / {est['cu']:.1f} CU for "
+        print(f"Recorded the owner's decision on the figure US${est['figure_usd']:.2f} / {est['figure_cu']:.1f} CU "
+              f"(first pass US${est['usd']:.2f} / {est['cu']:.1f} CU + reserve) for "
               f"{_film_target(args.film)} (by {args.by.strip()}).")
     return 0
 
 
 def film_estimate_decided(rec, film_no: int, est: dict) -> bool:
-    """An owner event film_estimate/owner_decided binds exactly this estimate: the same film, candidates and Wan
+    """An owner event film_estimate/owner_decided binds exactly this estimate: the same film, candidates, takes and Wan
     resolution, and the estimate's sha256 (PR #91 review M2: any other plan, cheaper ones included, is a new
     decision)."""
     sha = filmestimate.sha256(est)
     return any(e["stage"] == "film_estimate" and e["result"] == "owner_decided"
                and e["detail"].get("film") == film_no and e["detail"].get("candidates") == est["candidates"]
+               and e["detail"].get("takes") == est.get("takes")
                and e["detail"].get("wan_res") == est.get("wan_res") and e["detail"].get("estimate_sha256") == sha
                for e in rec.data["events"])
 
@@ -10165,6 +10199,9 @@ def _parser():
     r.add_argument("--explain", help="why a batch settled more than 2%% off its billed characters")
     r.add_argument("--reset-confirmed", action="store_true",
                    help="--remaining is above what the last settle left because the monthly credits reset")
+    r.add_argument("--monthly-credits", type=int, metavar="N",
+                   help="the plan's monthly credits for the stale --remaining guard (default eleven.MONTHLY_CREDITS, "
+                        "441650 since 2 Dec 2026)")
     for name, what in (("issue", "mark a reservation issued, immediately before its ElevenLabs call"),
                        ("release", "release an open reservation, with --reason"),
                        ("settle", "mark an open take generated with the credits billed")):

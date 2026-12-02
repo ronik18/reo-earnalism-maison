@@ -447,6 +447,11 @@ def master_audiobook(narration: Path, cues: dict, out: Path) -> dict:
                 y = retime.read(Path(cues["under"]))
                 if not len(y):
                     raise ValueError(f"empty score bed {cues['under']}")
+                if len(y) < b - a:   # a looped bed has a hard seam at its end: refuse, never crossfade (root, 1 Dec 2026)
+                    raise ValueError(
+                        f"score bed {Path(cues['under']).name} is {len(y) / RATE:.1f} s, shorter than the "
+                        f"{(b - a) / RATE:.1f} s of narration it runs under: it would loop with a hard seam; "
+                        "give this chapter a score at least that long")
                 level = _looped_lufs(Path(cues["under"]), (b - a) / RATE)
                 lazy.append(_LoopBed(y, a, b - a, 10 ** ((voice_lufs - BED_UNDER_VOICE_LU - level) / 20),
                                      BED_RELEASE_S if head_end is not None and a < head_end else BED_FADE_IN_S,

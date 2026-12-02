@@ -227,9 +227,32 @@ class AudiobookMasterTests(unittest.TestCase):
         self.assertLess(peak, whole // 3)
 
     # ---- Owner Q1 = (b), 30 Nov 2026: a quiet bed THROUGHOUT, in addition to the opening/part/closing music ----
-    def master_under(self, name="under.mp3", **cues):
+    def under_bed(self, seconds=60, name="under-bed.wav", **kw):
+        """A bed at least as long as the chapter: a bed throughout is never looped (review of Tasks 3-4, I3)."""
+        path = self.d / name
+        m.noise_wav(path, seconds, **kw)
+        return path
+
+    def master_under(self, name="under.mp3", bed=None, **cues):
         out = self.d / name
-        return mix.master_audiobook(self.narr, {"under": self.bed, **cues}, out), out
+        return mix.master_audiobook(self.narr, {"under": bed or self.under_bed(), **cues}, out), out
+
+    def test_under_bed_shorter_than_the_chapter_is_refused(self):
+        """I3: a bed that would loop under the chapter (a hard seam at its end) is refused, naming both durations."""
+        with self.assertRaises(ValueError) as e:
+            mix.master_audiobook(self.narr, {"under": self.bed, "opening": [self.title, self.author],
+                                             "closing": self.closing}, self.d / "short.mp3")   # 12 s bed, 34 s chapter
+        text = str(e.exception)
+        self.assertIn("score bed", text)
+        self.assertIn("12.0 s", text)
+        self.assertRegex(text, r"3\d\.\d s")      # the chapter's narration, 34 s and the lead-in
+        self.assertIn("loop", text)
+        self.assertFalse((self.d / "short.mp3").exists())
+
+    def test_under_bed_as_long_as_the_chapter_still_works(self):
+        info, out = self.master_under()
+        self.assertTrue(info["bed_throughout"])
+        self.assertTrue(out.is_file())
 
     def test_under_bed_24lu_below_voice(self):
         info, out = self.master_under(opening=[self.title, self.author], closing=self.closing)
@@ -252,7 +275,7 @@ class AudiobookMasterTests(unittest.TestCase):
         self.assertEqual(float(np.abs(x[:int((info["voice_offset_s"] - 0.1) * 48000)]).max()), 0.0)
 
     def test_under_bed_ducks_6_db_under_speech(self):
-        m.noise_wav(self.bed, 12, colour="white")   # flat level over short windows: the difference is the ducking
+        m.noise_wav(self.bed, 40, colour="white")   # flat level over short windows (as long as the chapter): the difference is the ducking
         narr = self.d / "long-pause.wav"
         retime.write(narr, np.concatenate([_tone(3.0), _gap(6.0), _tone(3.0), _gap(6.0), _tone(3.0)]))
         with mock.patch.object(mix, "LRA_LU", (0.0, 60.0)):
@@ -279,7 +302,7 @@ class AudiobookMasterTests(unittest.TestCase):
 
     def test_under_bed_hands_over_to_the_intro_and_outro_without_a_gap_or_a_double(self):
         m.noise_wav(self.bed, 12, colour="white")
-        info, _ = self.master_under(intro=self.bed, outro=self.bed, opening=[self.title, self.author],
+        info, _ = self.master_under(bed=self.under_bed(colour="white"), intro=self.bed, outro=self.bed, opening=[self.title, self.author],
                                     closing=self.closing)
         x = self.stem(info)
         off = info["voice_offset_s"]
@@ -296,14 +319,15 @@ class AudiobookMasterTests(unittest.TestCase):
         long_s = self.d / "ten.wav"
         m.speech_gap_wav(long_s, 600, 3, 590)
         whole = 600 * 48000 * 4
+        bed = self.under_bed(620, "long-bed.wav")   # the bed is as long as the chapter, and is held whole
         with mock.patch.object(mix, "LRA_LU", (0.0, 20.0)):
             tracemalloc.start()
             try:
-                mix.master_audiobook(long_s, {"under": self.bed}, self.d / "ten.mp3")
+                mix.master_audiobook(long_s, {"under": bed}, self.d / "ten.mp3")
                 peak = tracemalloc.get_traced_memory()[1]
             finally:
                 tracemalloc.stop()
-        self.assertLess(peak, whole // 3)
+        self.assertLess(peak, int(620 / 600 * whole) * 2 + whole // 3)   # two copies of the bed and the chunks
 
     def test_without_under_nothing_changes(self):
         info, _ = self.master_part()

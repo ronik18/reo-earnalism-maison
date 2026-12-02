@@ -1337,7 +1337,7 @@ def test_estimate_uses_orchestrate_config_candidates(title):
     cfg = orchestrate.load_config(title.root, other_cfg)
     seen = []
 
-    def fake(plans, rates, candidates, wan_res):
+    def fake(plans, rates, candidates, wan_res, **film):   # film= and slug= (Task 1)
         seen.append(candidates)
         return {"usd": 0.0, "cu": 0.0, "candidates": candidates, "jobs": []}
     with mock.patch.object(cli.filmestimate, "estimate", side_effect=fake), \

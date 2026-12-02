@@ -37,6 +37,7 @@ production/audiovisual/*/film/*/stills/
 production/audiovisual/*/.record.lock
 production/audiovisual/*/.orchestrate.lock
 production/audiovisual/codex-prompts/*.lock
+production/audiovisual/elevenlabs-ledger.json.lock
 # Identity gate weights (eav fetch-models, sha256-verified): never committed
 production/audiovisual/models/
 # Film bundles: the MP4 copy stays local (film.json and film.vtt are tracked)
