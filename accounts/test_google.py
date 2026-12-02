@@ -87,16 +87,24 @@ class GoogleOIDCAcceptanceTests(TestCase):
         self.assertTrue(self.client.get('/api/v1/session',HTTP_HOST='localhost').json()['authenticated'])
         with patch('requests.sessions.Session.request',side_effect=AssertionError('Replay must not exchange code')):
             self.assertEqual(self.client.get('/api/v1/auth/google/callback',{'state':params['state'],'code':'synthetic-code'},HTTP_HOST='localhost').status_code,403)
-    def test_email_collision_requires_explicit_fresh_link_and_subject_stays_authoritative(self):
+    def test_verified_email_collision_links_google_and_signs_in(self):
         user=User.objects.create_user('google-member@example.test',PASS,is_verified=True)
-        params=self.start();response,_=self.finish(params);self.assertEqual(response.status_code,409,response.content);self.assertFalse(SocialAccount.objects.exists())
-        self.client.post('/api/v1/auth/login',{'email':user.email,'password':PASS,'password_purpose_consent':True,'password_purpose_version':'password-account-v1'},content_type='application/json',HTTP_HOST='localhost')
-        params=self.start(intent='link',return_path='/en/settings/');response,_=self.finish(params)
-        self.assertEqual(response.status_code,302,response.content);self.assertEqual(SocialAccount.objects.get().user_id,user.pk)
+        params=self.start();response,_=self.finish(params);self.assertEqual(response.status_code,302,response.content)
+        self.assertEqual(SocialAccount.objects.get().user_id,user.pk);self.assertEqual(User.objects.count(),1)
+        self.assertTrue(self.client.get('/api/v1/session',HTTP_HOST='localhost').json()['authenticated'])
         self.client.delete('/api/v1/session',HTTP_HOST='localhost')
         params=self.start();response,_=self.finish(params,self.claims(params,email='new-provider-email@example.test'))
         self.assertEqual(response.status_code,302,response.content);user.refresh_from_db();self.assertEqual(user.email,'google-member@example.test')
         self.assertEqual(User.objects.count(),1)
+    def test_unverified_email_collision_is_never_linked(self):
+        User.objects.create_user('google-member@example.test',PASS,is_verified=False)
+        params=self.start();response,_=self.finish(params);self.assertEqual(response.status_code,409,response.content)
+        self.assertEqual(response.json()['code'],'identity_link_required');self.assertFalse(SocialAccount.objects.exists())
+    def test_collision_with_other_google_identity_is_refused(self):
+        user=User.objects.create_user('google-member@example.test',PASS,is_verified=True)
+        SocialAccount.objects.create(user=user,provider='google',uid='other-subject',extra_data={})
+        params=self.start();response,_=self.finish(params);self.assertEqual(response.status_code,409,response.content)
+        self.assertEqual(SocialAccount.objects.count(),1)
     def test_nonce_signature_issuer_audience_expiry_and_verified_email_are_enforced(self):
         variants=[{'nonce':'wrong'}, {'iss':'https://invalid.example'}, {'aud':'wrong-client'}, {'exp':int(time.time())-1}, {'email_verified':False}, {'email':'invalid-email'}, {'azp':'wrong-authorized-party'}]
         for override in variants:
@@ -162,7 +170,7 @@ class GoogleOIDCAcceptanceTests(TestCase):
         self.assertFalse(SocialAccount.objects.exists());self.assertFalse(User.objects.exists())
 
     def test_native_email_collision_recovers_in_saved_locale_without_secret_query(self):
-        user=User.objects.create_user('google-member@example.test',PASS,is_verified=True)
+        user=User.objects.create_user('google-member@example.test',PASS,is_verified=False)
         params=self.start(return_path='/bn/vault/')
         mocked,_=self.provider(self.claims(params),params)
         with mocked:
@@ -177,7 +185,7 @@ class GoogleOIDCAcceptanceTests(TestCase):
 
     def test_india_launch_existing_password_account_is_told_to_link_not_to_create(self):
         """Regression (24 Nov 2026): an existing member got 'No new account was created' instead."""
-        user=User.objects.create_user('google-member@example.test',PASS,is_verified=True)
+        user=User.objects.create_user('google-member@example.test',PASS,is_verified=False)
         with override_settings(INDIA_FIRST_LAUNCH_ENABLED=True,MAISON_ACCOUNT_MODES={'IN':'adult_only'}):
             params=self.start(return_path='/en/vault/')
             mocked,_=self.provider(self.claims(params),params)
