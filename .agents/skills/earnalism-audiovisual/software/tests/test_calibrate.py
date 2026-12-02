@@ -86,6 +86,20 @@ class CalibrateTests(SyntheticLabels, unittest.TestCase):
         labels.write_text(labels.read_text() + " ", encoding="utf-8")   # the labels changed: re-calibrate first
         self.assertFalse(motiongate.gate_clip(mp4, self.d / "g2")["thresholds_calibrated"])
 
+    def test_calibrate_record_keeps_provenance(self):
+        """facegate.calibration_note() reads "provenance" from the record; a re-record must not drop it."""
+        labels = self.labels(self.face_labels())
+        calibrate.record("face", labels, None, self.d)
+        path = calibrate.record_path("face")
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        doc["provenance"] = "the owner's calibration evidence note"
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        again = calibrate.record("face", labels, None, self.d)
+        self.assertEqual(again["provenance"], "the owner's calibration evidence note")
+        self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["provenance"], "the owner's calibration evidence note")
+        fresh = self.d / "fresh.json"
+        self.assertNotIn("provenance", calibrate.record("face", labels, None, self.d, out=fresh))   # none to carry
+
     def test_face_gate_records_calibrated_on_too(self):
         labels = self.labels(self.face_labels())
         sha = calibrate.record("face", labels, None, self.d)["calibrated_on"]
