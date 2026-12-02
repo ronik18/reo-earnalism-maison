@@ -682,6 +682,57 @@ class V2ApprovalTests(tei._Title):
         self.assertEqual(set(review), {"job_id", "score", "takes_set_sha256", "command", "by"})
         self.assertEqual(review["score"], 62.5)
 
+    # ---- the release build honours the owner's recorded acceptance of the SAME takes and the EXACT same score
+    def accepted_at_review(self, score=62.5):
+        """low(), then the owner's --review --accept-score (the recorded event); returns the review mix's hash."""
+        self.low(score=score)
+        code, out = self.review(*self.score_flags(), "--accept-score", f"{score}")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(len(self.accepted()), 1)
+        return json.loads((self.out / "review.json").read_text())["file_sha256"]
+
+    def test_release_build_honours_recorded_acceptance_same_digest_and_score(self):
+        sha = self.accepted_at_review()
+        self.approve(listen_sha=sha)
+        code, out = self.build()
+        self.assertEqual(code, 0, out)
+        self.assertIn("accepted by the owner", out)
+        self.assertIn("62.5", out)
+        self.assertTrue(any(e["stage"] == "bundle_audio" and e["result"] == "narration_only"
+                            for e in Record.load(self.root).data["events"]))
+        self.assertEqual(len(self.accepted()), 1)      # the build reads the owner's record, it writes none
+
+    def test_release_build_refuses_when_takes_digest_changed_since_acceptance(self):
+        sha = self.accepted_at_review()
+        self.approve(listen_sha=sha)
+        wavs = sorted((self.root / "narration" / self.job_id).glob("*.wav"))
+        tei.write_wav(wavs[0], tei._voiced(1.5, 210.0, 98))
+        code, out = self.build()
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("takes_set_sha256 changed since the owner's acceptance", out)
+        self.assertNothingBuilt()
+        self.assertEqual(len(self.accepted()), 1)
+
+    def test_release_build_refuses_when_score_differs_from_acceptance(self):
+        sha = self.accepted_at_review(62.5)
+        res = test_quality.low_result(list(cli._job_units(Record.load(self.root), cli._find(Record.load(self.root), self.job_id))[0])[:2], score=70.0)
+        with mock.patch.object(quality, "score_narration", side_effect=lambda *a, **k: json.loads(json.dumps(res))):
+            self.assertEqual(tei.run("score", self.job_id, "--root", self.root)[0], 0)
+        self.approve(listen_sha=sha)
+        code, out = self.build()
+        self.assertEqual(code, 5, out)
+        self.assertIn("score 70.0 differs from the owner's accepted 62.5", out)
+        self.assertNothingBuilt()
+
+    def test_release_build_without_any_acceptance_still_refuses_below_gate(self):
+        self.low()
+        self.approve(listen_sha="0" * 64)
+        code, out = self.build()
+        self.assertEqual(code, 5, out)
+        self.assertIn("below 80", out)
+        self.assertNothingBuilt()
+        self.assertEqual(self.accepted(), [])
+
     def test_v1_refuses_an_elevenlabs_job(self):
         """I1 (review of Tasks 3-4): a v1 approval has no full-listen record and no review-mix hash, so it never
         releases an ElevenLabs job, with or without score flags; the refusal names the v2 approval. (Parler jobs

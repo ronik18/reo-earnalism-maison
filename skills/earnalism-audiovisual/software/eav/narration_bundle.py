@@ -6,7 +6,8 @@ approved in <root>/maison/narration-only-approval.json. Everything else stays:
 
 - the narration quality score gate (gated titles: Parler's expressive layer or ElevenLabs takes; a fresh score of
   at least 80 on the actual takes, and no ElevenLabs take whose voicecheck failed unaccepted); --accept-score is
-  refused on this path, except with --review (the owner's full listen; the exact current score, recorded);
+  refused on this path, except with --review (the owner's full listen; the exact current score, recorded); the
+  release build then honours that recorded acceptance only for the same takes_set_sha256 and the exact same score;
 - the approval names each current job id with the FULL takes_set_sha256 and the exact score, and
   the owner's record (recorded_in) holds a line with the job id and the digest's first 12 hex;
   any take change voids it;
@@ -339,6 +340,14 @@ def _write_review(cli, rec, bundle: Path, out: Path, info: dict) -> str:
     return sha
 
 
+def _recorded_acceptances(rec, job_id: str) -> list:
+    """The owner's recorded quality/accepted events of a narration job (details, oldest first): read only, the event
+    cli._quality_gate writes for --accept-score. Never written here."""
+    return [e["detail"] for e in rec.data["events"] if e["stage"] == "quality" and e["result"] == "accepted"
+            and e["detail"].get("job_id") == job_id and e["detail"].get("score") is not None
+            and e["detail"].get("takes_set_sha256")]
+
+
 def cmd(args) -> None:
     from eav import cli  # lazy: cli imports nothing from here
     rec = cli._record(args.root)
@@ -367,7 +376,7 @@ def cmd(args) -> None:
     for i, f in enumerate(plan["plan"]["films"], 1):
         for sc in f["scenes"]:
             scene_film[sc["scene_id"]] = (i, sc)
-    groups, all_units, current, results = [], [], {}, []
+    groups, all_units, current, results, accepted_jobs = [], [], {}, [], {}
     r = f"--root {rec.root}"
     for i, f in enumerate(plan["plan"]["films"], 1):
         job = cli._latest_job(rec, "narration", cli._film_target(i))
@@ -386,11 +395,16 @@ def cmd(args) -> None:
                            "not a gated narration (no gate to hold the takes to)",
                            f"{cli.PROG} bundle-audio {r} with the films and qc, or voice the title with "
                            "the expressive layer or as ElevenLabs takes (import-take --manifest)")
+        owner_accepted = _recorded_acceptances(rec, job["job_id"])   # read only: the owner's --accept-score events
         if not st["fresh"]:
             raise cli.Stop(f"{cmd_name}: narration {job['job_id']} has "
                            + ("no quality score" if not st["event"] else
                               f"a quality score ({st['score']:.1f}) of other takes than the current ones")
-                           + f" (gate ≥ {cli.quality.QUALITY_MIN:g})",
+                           + f" (gate ≥ {cli.quality.QUALITY_MIN:g})"
+                           + ("; takes_set_sha256 changed since the owner's acceptance (score "
+                              f"{owner_accepted[-1]['score']:.1f} of takes {owner_accepted[-1]['takes_set_sha256'][:12]}, "
+                              f"now {st['digest'][:12]}): the acceptance does not carry over"
+                              if owner_accepted and not st["accepted"] and not st["passed"] else ""),
                            cli._score_hint(job, r))
         cli._voicecheck_refusal(cmd_name, job, st, r)
         if review and given is not None:
@@ -402,7 +416,17 @@ def cmd(args) -> None:
                                "before --accept-score (it accepts what the owner listens to)",
                                cli._score_hint(job, r), code=5)
             cli._quality_gate(rec, job, args, cmd_name)   # raises as the normal path does; records the acceptance
+        elif not st["passed"] and st["accepted"]:
+            # the owner's recorded acceptance of exactly these takes at exactly this score (cli._quality_gate's event)
+            print(f"{cmd_name}: quality {st['score']:.1f}/100 below {cli.quality.QUALITY_MIN:g} of {job['job_id']} "
+                  "accepted by the owner (--accept-score, recorded for these takes and this score).")
+            accepted_jobs[job["job_id"]] = True
         elif not st["passed"]:
+            if owner_accepted:
+                raise cli.Stop(f"QC failure: {cmd_name}: narration quality score {st['score']:.1f} differs from the "
+                               f"owner's accepted {owner_accepted[-1]['score']:.1f} of {job['job_id']} (same takes); "
+                               "the owner's acceptance is of that exact score, so it does not carry over",
+                               cli._score_hint(job, r), code=5)
             raise cli.Stop(f"QC failure: {cmd_name}: narration quality {st['score']:.1f}/100 of {job['job_id']} "
                            f"is below {cli.quality.QUALITY_MIN:g}; "
                            + (f"the owner's listen to the --review mix can go ahead with --accept-score {st['score']:.1f}"
@@ -439,7 +463,8 @@ def cmd(args) -> None:
             rec, groups, _score_truncation_gate(cli, rec, groups, score_truncated, args.qc_accepted, cmd_name),
             cmd_name)
         jobs = [current[j] for j in sorted(current)]
-        args.quality = {j: {"score": c["score"], "takes_set_sha256": c["takes_set_sha256"], "accepted": False}
+        args.quality = {j: {"score": c["score"], "takes_set_sha256": c["takes_set_sha256"],
+                                "accepted": bool(accepted_jobs.get(j))}
                         for j, c in current.items()}
         if v2:
             _build_v2(cli, rec, plan, src, lang, bundle, scene_film, args, jobs, want, frame_dir, approval,
