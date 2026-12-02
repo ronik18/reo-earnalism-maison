@@ -50,3 +50,6 @@ production/**/pilot/
 # Film renders and intermediate audio are large; they live in private R2, not git
 production/audiovisual/*/film/**/*.wav
 production/audiovisual/*/film/**/*.mp4
+
+# ঠাকুর্দ্দা: the fetched Modal download cache (the imported cues live in music/)
+production/audiovisual/thakurda/.downloads/
