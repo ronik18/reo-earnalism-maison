@@ -142,3 +142,10 @@ background-image:
 @media (max-width:600px){.logo img{height:84px;margin-block:-16px;margin-left:-13px}.logo{min-height:52px}.head .wrap{min-height:76px}}
 @media (max-width:359px){.logo img{height:70px;margin-block:-13px}}
 @media (min-width:1200px){.head-end,.head-end .btn,.head-end .signin{white-space:nowrap}.nav a{padding:0 9px;font-size:.9375rem}.head-end{gap:4px}.head-end .signin{padding:0 6px}.head-end .btn{padding:0 14px}.head .wrap{gap:8px}.logo{flex:none}}
+/* FINAL logo rule: header height is unchanged (76px desktop/tablet, 64px phone); the logo is zoomed by trimming the master's transparent margin, so the artwork fills the header */
+.logo{min-height:0;align-items:center}
+.head .wrap{min-height:76px}
+.logo img{height:110px;margin:-21px 0 -25px -18px}
+@media (max-width:860px){.head .wrap{min-height:76px}.logo img{height:96px;margin:-18px 0 -22px -15px}}
+@media (max-width:600px){.head .wrap{min-height:64px}.logo img{height:82px;margin:-15px 0 -19px -13px}.nav.open{top:64px!important}}
+@media (max-width:359px){.logo img{height:72px;margin:-13px 0 -17px -11px}}
