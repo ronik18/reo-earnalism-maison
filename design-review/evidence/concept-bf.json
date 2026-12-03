@@ -1,6 +1,6 @@
 {
  "concept": "concept-bf",
- "date": "2026-12-03T06:05:39.231Z",
+ "date": "2026-12-03T06:19:51.333Z",
  "pages": {
   "index.html": {
    "320": {
@@ -173,7 +173,7 @@
     "overflow": false
    }
   },
-  "reader.html": {
+  "reader-scroll.html": {
    "320": {
     "axe": [],
     "overflow": false,
@@ -221,6 +221,63 @@
     "title": "Reading The Selfish Giant · Earnalism (Concept B+F)",
     "landmarks": "main,header",
     "tabStops": 7,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "reducedMotionRunningAnimations": 0,
+   "textZoom200": {
+    "overflow": false
+   }
+  },
+  "reader.html": {
+   "320": {
+    "axe": [],
+    "overflow": false,
+    "h1": 0,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 17,
+    "under24": [],
+    "under44": 1,
+    "lang": "en",
+    "title": "The Selfish Giant · Read (Concept B+F)",
+    "landmarks": "main,nav,header,footer",
+    "tabStops": 16,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "390": {
+    "axe": [],
+    "overflow": false,
+    "h1": 0,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 17,
+    "under24": [],
+    "under44": 1,
+    "lang": "en",
+    "title": "The Selfish Giant · Read (Concept B+F)",
+    "landmarks": "main,nav,header,footer",
+    "tabStops": 16,
+    "focusNoIndicator": 0,
+    "consoleErrors": [],
+    "externalRequests": []
+   },
+   "1440": {
+    "axe": [],
+    "overflow": false,
+    "h1": 0,
+    "noAlt": 0,
+    "broken": 0,
+    "targets": 26,
+    "under24": [],
+    "under44": 1,
+    "lang": "en",
+    "title": "The Selfish Giant · Read (Concept B+F)",
+    "landmarks": "main,nav,header,footer",
+    "tabStops": 25,
     "focusNoIndicator": 0,
     "consoleErrors": [],
     "externalRequests": []
@@ -286,6 +343,62 @@
    "textZoom200": {
     "overflow": false
    }
+  }
+ },
+ "lighthouse": {
+  "index.html": {
+   "mobile_perf": 0.81,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 4802,
+   "CLS": 0,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "library.html": {
+   "mobile_perf": 0.84,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 4205,
+   "CLS": 0,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "listen.html": {
+   "mobile_perf": 0.92,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 3228,
+   "CLS": 0,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "reader-scroll.html": {
+   "mobile_perf": 0.97,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 2554,
+   "CLS": 0,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "reader.html": {
+   "mobile_perf": 0.94,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 3078,
+   "CLS": 0.009,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
+  },
+  "watch.html": {
+   "mobile_perf": 0.99,
+   "a11y": 1,
+   "bestPractices": 0.96,
+   "LCPms": 2179,
+   "CLS": 0.005,
+   "TBTms": 0,
+   "note": "lab, local server, simulated mobile throttling"
   }
  }
 }
