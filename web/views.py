@@ -229,6 +229,8 @@ def title(request, locale, identifier):
             pass
     other_locale = "bn" if edition["locale"] == "en" else "en"
     paired = [card for card in catalog_cards(locale=other_locale, territory=trusted_territory(request)) if card["work_id"] == edition["work_id"]]
+    # "More on the shelf": the same published, territory-filtered catalogue as Home, minus this edition (max 6).
+    more_titles = [card for card in catalog_cards(locale=None, territory=trusted_territory(request)) if card["edition_id"] != str(edition["edition_id"])][:6]
     back_cover=None
     if not edition['published_at']:
         from library.models import Revision
@@ -257,7 +259,7 @@ def title(request, locale, identifier):
     creators = edition_creators(edition["edition_id"])
     # A one-part story whose only unit is named after the book needs no Contents list.
     single_unit_is_book = len(units) == 1 and " ".join(str(units[0].get("title") or "").split()).casefold() == " ".join(str(edition["title"]).split()).casefold()
-    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, text_source=_text_source(edition["edition_revision_id"]),  creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready, play_url=play_url, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
+    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, text_source=_text_source(edition["edition_revision_id"]),  creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, more_titles=more_titles, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready, play_url=play_url, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
 
 
 READ_CHARS_PER_MINUTE = 900  # The one Python estimate: title length, preview ending. The reader toolbar's own copy is client/state.ts minutesRemaining.

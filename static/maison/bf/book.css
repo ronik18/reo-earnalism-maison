@@ -90,3 +90,21 @@ main.bk-main{max-width:none;margin:0;padding:0;min-height:0}
 .bk .title-layout{display:block;gap:0;margin:0;padding:56px 0 88px}
 .bk .bk-book>.bk-wrap{padding-block:0}
 @media (max-width:900px){.bk .title-layout{padding:32px 0 56px}}
+
+/* Facts as a definition list */
+.bk .bk-dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 24px;margin:0;padding:4px 0}
+.bk .bk-dl dt{color:var(--k-soft);font-size:.9375rem}
+.bk .bk-dl dd{margin:0;font-weight:500;color:var(--k-ink);padding:0}
+.bk .bk-facts .bk-dl .title-length{margin:0;padding:0}
+
+/* More on the shelf */
+.bk .bk-shelf{padding:80px 0 96px}
+.bk .bk-shelf h2{font:500 clamp(2rem,4vw,3rem)/1.1 var(--k-display);margin:0 0 32px;color:var(--k-ink)}
+.bk .bk-row6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 24px;list-style:none;margin:0;padding:0}
+.bk .bk-row6 a{display:block;text-decoration:none;color:var(--k-ink)}
+.bk .bk-row6 img,.bk .bk-nocover{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;box-shadow:var(--k-shadow);background:var(--k-deep)}
+.bk .bk-t{display:block;margin-top:12px;font:500 1.1875rem/1.25 var(--k-display)}
+.bk .bk-t[lang=bn]{font-family:var(--bf-f-bn,'Noto Serif Bengali',serif);font-size:1.0625rem;line-height:1.5}
+.bk .bk-row6 a:hover .bk-t{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:900px){.bk .bk-row6{grid-template-columns:repeat(3,minmax(0,1fr))}.bk .bk-shelf{padding:56px 0 64px}}
+@media (max-width:520px){.bk .bk-row6{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}

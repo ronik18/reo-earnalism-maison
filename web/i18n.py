@@ -516,6 +516,7 @@ STRINGS.update({
     "film": ("Film", "Film"),
     "coming_soon": ("Coming soon", "Coming soon"),
     "length_minutes": ("min", "min"),
+    "title_length": ("Length", "দৈর্ঘ্য"), "more_on_shelf": ("More on the shelf", "তাকে আরও"),
     "length_part": ("part", "part"),
     "length_parts": ("parts", "parts"),
     "format_row": ("Ways to enjoy this title", "Ways to enjoy this title"),

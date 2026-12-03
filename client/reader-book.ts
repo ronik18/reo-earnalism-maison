@@ -97,6 +97,7 @@ export function createBook(o: BookOptions) {
   let flow = "";
   let busy = false;
   let active = false;
+  let coverFailed = false;
   let settleTimer = 0;
 
   /** The page text: a copy of the reading text without ids, so the page holds no duplicate ids or live anchors. */
@@ -123,7 +124,8 @@ export function createBook(o: BookOptions) {
     const bar = document.querySelector<HTMLElement>(".reader-toolbar");
     const top = bar ? bar.offsetHeight : 64;
     const single = vw <= 900;
-    const availH = Math.max(360, window.innerHeight - top - (single ? 150 : 170));
+    // Room under the top bar for the desk padding, the stage margin, the hint and the pager.
+    const availH = Math.max(340, window.innerHeight - top - (single ? 196 : 206));
     let pw: number, ph: number;
     if (single) {
       pw = Math.min(vw - 28, 440);
@@ -205,9 +207,10 @@ export function createBook(o: BookOptions) {
     flow = flowHTML();
     S.n = measure();
     const n = S.n;
-    const cover = o.cover
-      ? face("front rd-cover", `<img src="${esc(o.cover.src)}"${o.cover.srcset ? ` srcset="${esc(o.cover.srcset)}" sizes="${S.pw}px"` : ""} alt="" decoding="async">`)
-      : face("front rd-cover rd-cover-plain", `<div class="rd-cover-t" lang="${esc(o.locale)}"><b>${esc(o.bookTitle)}</b>${o.byline ? `<span>${esc(o.byline)}</span>` : ""}</div>`);
+    const plainCover = `<div class="rd-cover-t" lang="${esc(o.locale)}"><b>${esc(o.bookTitle)}</b>${o.byline ? `<span>${esc(o.byline)}</span>` : ""}</div>`;
+    const cover = o.cover && !coverFailed
+      ? face("front rd-cover", `<img src="${esc(o.cover.src)}"${o.cover.srcset ? ` srcset="${esc(o.cover.srcset)}" sizes="${S.pw}px"` : ""} width="${S.pw}" height="${S.ph}" alt="" decoding="async">`)
+      : face("front rd-cover rd-cover-plain", plainCover);
     const inside = face("back rd-inside", `<div class="rd-plate"><b lang="${esc(o.locale)}">${esc(o.bookTitle)}</b><span>${esc(o.brand)}</span><i></i></div>`);
     const pf = (i: number) => face("front", pageHTML(i));
     const pb = (i: number) => face("back", pageHTML(i));
@@ -225,6 +228,14 @@ export function createBook(o: BookOptions) {
     leaves.forEach((l, i) => (html += `<div class="rd-leaf" data-i="${i}">${l[0]}${l[1]}</div>`));
     book.innerHTML = html;
     S.leaves = Array.from(book.querySelectorAll<Leaf>(".rd-leaf"));
+    // A cover that cannot load (offline, blocked) becomes the plain bookcloth cover with the title.
+    book.querySelector(".rd-cover img")?.addEventListener("error", (event) => {
+      coverFailed = true;
+      const front = (event.target as HTMLElement).closest(".rd-face");
+      if (!front) return;
+      front.classList.add("rd-cover-plain");
+      front.innerHTML = plainCover + '<i class="rd-shade"></i>';
+    }, { once: true });
     S.t = page === null ? 0 : clamp(leafForPage(page, S.single), 0, S.L);
     range.max = String(S.L);
     apply(null);

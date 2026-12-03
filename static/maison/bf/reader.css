@@ -108,8 +108,8 @@ body.rd-view-book{background:#2B0813}
 body.rd-view-book.room-focused main.room-page{max-width:none;padding:0 0 64px;background:#2B0813;color:#F3E6CC}
 body.rd-view-book #reader{background:transparent;box-shadow:none;border-radius:0;color:#F3E6CC;margin:0 auto;padding:24px clamp(16px,4vw,40px) 0}
 body.rd-view-book #reader>.edition-title,body.rd-view-book #reading-text,body.rd-view-book #parallel-caption{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;column-width:auto!important}
-body.rd-view-book #reader a{color:#E9D29A}
-body.rd-view-book #reader .notice,body.rd-view-book #reader .fine,body.rd-view-book #reader p{color:#F3E6CC}
+body.rd-view-book #reader a:not(dialog *):not(.button){color:#E9D29A}
+body.rd-view-book #reader :is(.notice,.fine,p):not(dialog *){color:#F3E6CC}
 body.rd-view-book #reader .preview-ending,body.rd-view-book #reader .preview-boundary{border-top:1px solid rgba(233,210,154,.55)}
 body.rd-view-book #reader .preview-boundary>p:first-child,body.rd-view-book #reader .preview-ending>.notice{font:500 clamp(1.6rem,3vw,2.1rem)/1.2 var(--bf-f-display,'Cormorant Garamond','Noto Serif Bengali',Georgia,serif);color:#FBF6EC;padding:0;border:0}
 body.rd-view-book #reader button:focus-visible,body.rd-view-book #reader a:focus-visible{outline-color:#E9D29A}
@@ -140,7 +140,6 @@ body.rd-view-book .reader-toolbar .reader-tools{gap:6px}
 body.rd-view-book .reader-toolbar :is(.reader-tool,.format-switch-item,#parallel-toggle){padding:0 10px;font-size:.875rem}
 body.rd-view-book .reader-toolbar .format-switch-item[aria-current]{display:none}
 }
-@media (max-width:479px){body.rd-view-book .reader-toolbar .room-logo-mini{display:none}}
 
 /* Before the script runs: a wide screen that allows motion opens on the book, so keep its frame and do not flash the
    scroll text. Without scripts (.rd-nojs, from <noscript>) the scroll view stays. */
@@ -174,7 +173,7 @@ body[data-route=reader]:not(.rd-view-book) #reader:not([data-parallel=on]) .read
 body[data-route=reader]:not(.rd-view-book) .reading-text mark{border-radius:2px}
 @media (min-width:1180px){body[data-route=reader]:not(.rd-view-book) #reader:not([data-parallel=on]) .reading-text>p[data-anchor]::before{content:counter(rd-para,decimal-leading-zero);position:absolute;left:-64px;width:36px;text-align:right;font:600 .6875rem/2.6 var(--bf-f-ui,'DM Sans',system-ui,sans-serif);letter-spacing:.08em;color:var(--rd-soft)}}
 @media (max-width:600px){body[data-route=reader]:not(.rd-view-book) #reader:not([data-parallel=on]) .reading-text{padding-left:22px}}
-body[data-route=reader]:not(.rd-view-book) #reader a{color:var(--rd-fg);text-underline-offset:4px}
+body[data-route=reader]:not(.rd-view-book) #reader a:not(dialog *):not(.button){color:var(--rd-fg);text-underline-offset:4px}
 /* the free-preview gate */
 body[data-route=reader]:not(.rd-view-book) #reader .preview-ending,body[data-route=reader]:not(.rd-view-book) #reader .preview-boundary{margin:40px 0 0 44px;padding:32px 0 0;border-top:2px solid var(--rd-rule)}
 @media (max-width:600px){body[data-route=reader]:not(.rd-view-book) #reader .preview-ending,body[data-route=reader]:not(.rd-view-book) #reader .preview-boundary{margin-left:22px}}
@@ -182,12 +181,12 @@ body[data-route=reader] #reader .preview-boundary>p:first-child,body[data-route=
 body[data-route=reader]:not(.rd-view-book) #reader .preview-ending-copy{font:450 1.1875rem/1.5 var(--bf-f-ui,'DM Sans','Noto Sans Bengali',system-ui,sans-serif);margin-top:12px;max-width:44ch;color:var(--rd-fg)}
 body[data-route=reader]:not(.rd-view-book) #reader :is(.preview-ending,.preview-boundary) .fine{font-weight:600;color:var(--rd-soft);margin-top:20px}
 body[data-route=reader] #reader :is(.preview-ending,.preview-boundary) .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-body.room-focused[data-route=reader]:not(.rd-view-book) .room-page #reader .button{min-height:52px;display:inline-flex;align-items:center;padding:0 24px;border-radius:2px;background:var(--rd-fg);border:1px solid var(--rd-fg);color:var(--rd-bg);font:600 1rem/1 var(--bf-f-ui,'DM Sans','Noto Sans Bengali',system-ui,sans-serif);text-decoration:none}
-body.room-focused[data-route=reader]:not(.rd-view-book) .room-page #reader .button.secondary{background:transparent;color:var(--rd-fg)}
-body.room-focused[data-route=reader].rd-view-book .room-page #reader .button{min-height:52px;display:inline-flex;align-items:center;padding:0 24px;border-radius:2px;background:#FBF6EC;border:1px solid #FBF6EC;color:#5A1426;font:600 1rem/1 var(--bf-f-ui,'DM Sans','Noto Sans Bengali',system-ui,sans-serif);text-decoration:none}
-body.room-focused[data-route=reader].rd-view-book .room-page #reader .button.secondary{background:transparent;color:#E9D29A;border-color:#E9D29A}
+body.room-focused[data-route=reader]:not(.rd-view-book) .room-page #reader .button:not(dialog *){min-height:52px;display:inline-flex;align-items:center;padding:0 24px;border-radius:2px;background:var(--rd-fg);border:1px solid var(--rd-fg);color:var(--rd-bg);font:600 1rem/1 var(--bf-f-ui,'DM Sans','Noto Sans Bengali',system-ui,sans-serif);text-decoration:none}
+body.room-focused[data-route=reader]:not(.rd-view-book) .room-page #reader .button.secondary:not(dialog *){background:transparent;color:var(--rd-fg)}
+body.room-focused[data-route=reader].rd-view-book .room-page #reader .button:not(dialog *){min-height:52px;display:inline-flex;align-items:center;padding:0 24px;border-radius:2px;background:#FBF6EC;border:1px solid #FBF6EC;color:#5A1426;font:600 1rem/1 var(--bf-f-ui,'DM Sans','Noto Sans Bengali',system-ui,sans-serif);text-decoration:none}
+body.room-focused[data-route=reader].rd-view-book .room-page #reader .button.secondary:not(dialog *){background:transparent;color:#E9D29A;border-color:#E9D29A}
 /* the reader's own controls: square, quiet, 44px */
-body[data-route=reader] #reader :is(.reader-actions,.annotation-list,#progress-conflict,.preview-boundary) button{min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:2px;font:600 .9375rem var(--bf-f-ui,'DM Sans','Noto Sans Bengali',system-ui,sans-serif);cursor:pointer}
+body[data-route=reader] #reader :is(.reader-actions,.annotation-list,#progress-conflict,.preview-boundary) button{min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:2px;background:transparent;color:inherit;font:600 .9375rem var(--bf-f-ui,'DM Sans','Noto Sans Bengali',system-ui,sans-serif);cursor:pointer}
 body[data-route=reader] #reader .unit-navigation{display:flex;justify-content:space-between;gap:12px;margin:32px 0 0;flex-wrap:wrap}
 body[data-route=reader] #reader .unit-navigation a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 body[data-route=reader] #reader .annotation-list{border-top-color:var(--rd-rule)}
@@ -195,19 +194,28 @@ body[data-route=reader].rd-view-book #reader .annotation-list{border-top-color:r
 body[data-route=reader].rd-view-book #reader .annotation-list article{border-bottom-color:rgba(233,210,154,.3)}
 
 /* ------------------------------------------------------------------ reading comfort (book.css .ctl2, reader-scroll .panel) */
-dialog.rd-comfort{--ink:#2A0B14;--muted:#5E4148;--surface:#FBF6EC;--line:#5E4148;--gold:#5A1426;--accent:#5A1426;background:#FBF6EC;color:#2A0B14;border:1px solid #B58D3F;border-radius:2px;box-shadow:0 18px 40px -24px rgba(42,11,20,.45);max-width:560px}
-dialog.rd-comfort .dialog-heading h2{font:600 1.75rem/1.1 var(--bf-f-display,'Cormorant Garamond','Noto Serif Bengali',Georgia,serif);color:#2A0B14}
-dialog.rd-comfort .dialog-heading button{min-height:44px;padding:0 14px;border:1.5px solid #5E4148;border-radius:2px;background:#FBF6EC;color:#2A0B14;font:600 .9375rem var(--bf-f-ui,'DM Sans',system-ui,sans-serif)}
-dialog.rd-comfort .comfort-label{font:600 .875rem/1.2 var(--bf-f-ui,'DM Sans','Noto Sans Bengali',system-ui,sans-serif);color:#5E4148}
-dialog.rd-comfort :is(.comfort-step,.comfort-swatch,.comfort-segment){border:1.5px solid #5E4148;border-radius:2px;background:#FBF6EC;color:#2A0B14;font-family:var(--bf-f-ui,'DM Sans','Noto Sans Bengali',system-ui,sans-serif)}
-dialog.rd-comfort .comfort-step{flex:1;min-width:44px}
-dialog.rd-comfort .comfort-value{min-width:48px;color:#2A0B14}
-dialog.rd-comfort [aria-checked=true]{background:#5A1426;color:#FBF6EC;border-color:#5A1426;box-shadow:none}
-dialog.rd-comfort .comfort-swatch[aria-checked=true] .comfort-chip{border-color:#E9D29A}
-dialog.rd-comfort button:focus-visible{outline:3px solid #5A1426;outline-offset:2px}
-dialog.rd-comfort .comfort-chip{border-radius:2px}
-dialog.rd-comfort p.fine{color:#5E4148}
+:is(#reader,body) dialog.rd-comfort{--ink:#2A0B14;--muted:#5E4148;--surface:#FBF6EC;--line:#5E4148;--gold:#5A1426;--accent:#5A1426;background:#FBF6EC;color:#2A0B14;border:1px solid #B58D3F;border-radius:2px;box-shadow:0 18px 40px -24px rgba(42,11,20,.45);max-width:560px}
+:is(#reader,body) dialog.rd-comfort .dialog-heading h2{font:600 1.75rem/1.1 var(--bf-f-display,'Cormorant Garamond','Noto Serif Bengali',Georgia,serif);color:#2A0B14}
+:is(#reader,body) dialog.rd-comfort .dialog-heading button{min-height:44px;padding:0 14px;border:1.5px solid #5E4148;border-radius:2px;background:#FBF6EC;color:#2A0B14;font:600 .9375rem var(--bf-f-ui,'DM Sans',system-ui,sans-serif)}
+:is(#reader,body) dialog.rd-comfort .comfort-label{font:600 .875rem/1.2 var(--bf-f-ui,'DM Sans','Noto Sans Bengali',system-ui,sans-serif);color:#5E4148}
+:is(#reader,body) dialog.rd-comfort :is(.comfort-step,.comfort-swatch,.comfort-segment){border:1.5px solid #5E4148;border-radius:2px;background:#FBF6EC;color:#2A0B14;font-family:var(--bf-f-ui,'DM Sans','Noto Sans Bengali',system-ui,sans-serif)}
+:is(#reader,body) dialog.rd-comfort .comfort-step{flex:1;min-width:44px}
+:is(#reader,body) dialog.rd-comfort .comfort-value{min-width:48px;color:#2A0B14}
+:is(#reader,body) dialog.rd-comfort [aria-checked=true]{background:#5A1426;color:#FBF6EC;border-color:#5A1426;box-shadow:none}
+:is(#reader,body) dialog.rd-comfort .comfort-swatch[aria-checked=true] .comfort-chip{border-color:#E9D29A}
+:is(#reader,body) dialog.rd-comfort button:focus-visible{outline:3px solid #5A1426;outline-offset:2px}
+:is(#reader,body) dialog.rd-comfort .comfort-chip{border-radius:2px}
+:is(#reader,body) dialog.rd-comfort p.fine{color:#5E4148}
 
 @media (prefers-reduced-motion:reduce){.rd-leaf,.rd-book,.rd-tilt,.rd-hint,.rd-pager{transition:none!important}.rd-leaf .rd-shade{animation:none!important}}
 body.reduced-motion .rd-leaf,body.reduced-motion .rd-book,body.reduced-motion .rd-tilt{transition:none!important}
 body.reduced-motion .rd-leaf .rd-shade{animation:none!important}
+/* book view top bar as in the mock: Back, title over the page, Scroll view / Listen / Aa */
+body.rd-view-book .reader-toolbar .rd-aa-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.rd-view-book .reader-toolbar .reader-minutes{display:none}
+body[data-route=reader] #reader :is(.reader-actions,.annotation-list,#progress-conflict,.preview-boundary) button:hover:not(:disabled){background:rgba(127,90,40,.12)}
+body[data-route=reader] #reader :is(.reader-actions,.annotation-list,#progress-conflict,.preview-boundary) button:disabled{opacity:.55;cursor:default}
+/* sheets and dialogs that open from the reader keep their own paper and ink in every view and theme */
+body[data-route=reader] #reader dialog{color:var(--ink,#301620)}
+body[data-route=reader] #reader dialog :is(p,.fine){color:var(--muted,#725d64)}
+body[data-route=reader] #reader dialog a:not(.button){color:var(--accent,#7d2b40)}
