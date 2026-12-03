@@ -42,6 +42,7 @@
 
 /* member strip (signed-in readers keep the continue island) */
 .bfh-member{padding:40px 0 8px}
+.bfh-member[hidden]{display:none}
 .bfh .bfh-h1-sm{margin:6px 0 0;font-size:clamp(2rem,3.6vw,2.75rem);margin-top:6px}
 .bfh-member #home-island{margin-top:16px}
 

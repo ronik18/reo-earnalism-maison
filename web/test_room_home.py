@@ -123,6 +123,8 @@ class RoomHomeTests(TestCase):
         # The i18n catalogue script lists every key; the visible markup must not offer the signup call.
         visible = re.sub(r'<script id="ui-catalogue"[^>]*>.*?</script>', "", page, flags=re.S)
         self.assertNotIn("Start reading free", visible)
+        # The band ships hidden; the client reveals it only when there is something to resume.
+        self.assertRegex(page, r'<section class="bfh-member room-member"[^>]*\shidden>')
 
     def test_every_room_asset_is_in_the_static_tree(self):
         page = self.html()
