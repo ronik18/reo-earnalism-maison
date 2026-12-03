@@ -9960,6 +9960,7 @@ def _parser():
     r.add_argument("--plan", required=True, help="takes-plan.json from split-takes")
     r.add_argument("--scripts", required=True, help="folder of the tagged <take_id>.txt (and frames/)")
     r.add_argument("--remaining", type=int, required=True, help="account remaining credits (account_get_usage)")
+    r.add_argument("--rates", required=True, help="rates.json: elevenlabs_monthly_credits is the plan's monthly credits")
     r.add_argument("--redo", action="append", metavar="TAKE_ID=reason", help="voicecheck codes or owner:<note>")
     r.add_argument("--explain", help="why a batch settled more than 2%% off its billed characters")
     r.add_argument("--reset-confirmed", action="store_true",

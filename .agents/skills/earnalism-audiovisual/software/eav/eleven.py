@@ -28,7 +28,7 @@ breaks the tag rules (passages.check_passage_scripts; a dialogue take may open o
 generated that is not a recorded `--redo`, or whose words (same title and voice; words_sha256, tags stripped) were already
 generated or issued under another take id, as a re-split renumbers takes (a --redo then counts as a redo of that
 earlier take, recorded in redo_of); a redo that would be round 4; a take issued and never settled ("possibly
-generated"); a `--remaining` above what the last settle left of MONTHLY_CREDITS (unless `--reset-confirmed`); open
+generated"); a `--remaining` above what the last settle left of the monthly credits (rates.json elevenlabs_monthly_credits; unless `--reset-confirmed`); open
 reservations above `--remaining` - 15,000. `issue` marks a row immediately before its ElevenLabs call. `settle`
 marks the row of the generated script (take id + script sha256) generated with the credits the account billed; a
 batch whose settled credits differ from its billed characters by more than 2% blocks the next reserve until
@@ -63,7 +63,7 @@ MISMATCH = 0.02                           # settled credits vs billed characters
 MAX_ROUND = 3                             # at most three takes, then the owner (earnalism-voice.md:52-58)
 PIECE_MIN_S, CEILING_S = 8.0, 50.0        # integration ruling, 30 Nov: never split off a piece under 8 s; joined, a
                                           # take may pass max_s by up to 5 s (50 s ceiling) - a long sentence aside
-MONTHLY_CREDITS = 363000                  # ElevenLabs Creator plan, docs/OWNER_TASKS.md:74 (30 Nov 2026)
+MAX_MONTHLY_CREDITS = 1_000_000          # sanity ceiling for rates.json elevenlabs_monthly_credits (never the allowance itself)
 OPEN = ("reserved", "issued")             # rows that still count against the credits
 FRAME_UNITS = ("title", "author", "closing")   # cli.FRAME_UNITS: the audiobook's spoken opening and closing
 _VOICE_ID = re.compile(r"[A-Za-z0-9]{8,64}")
@@ -585,7 +585,17 @@ def _close_batch(data: dict, n) -> dict | None:
     return batch
 
 
-def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None, reset_confirmed=False) -> dict:
+def monthly_credits(rates: dict) -> int:
+    """The plan's monthly credits from rates.json `elevenlabs_monthly_credits`; never defaulted (fail closed)."""
+    v = rates.get("elevenlabs_monthly_credits") if isinstance(rates, dict) else None
+    if type(v) is not int or not 0 < v <= MAX_MONTHLY_CREDITS:
+        raise ValueError("rates.json elevenlabs_monthly_credits must be a whole number of credits above 0 and at most "
+                         f"{MAX_MONTHLY_CREDITS} (read it from account_get_usage), got {v!r}")
+    return v
+
+
+def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None, reset_confirmed=False, *,
+            monthly_credits: int) -> dict:
     """Reserve one row per tagged script not yet generated; refused (ValueError, nothing written) as the module
     docstring lists. Returns {"batch", "chars", "rows", "kept", "open", "remaining", "new"}."""
     plan_bytes = Path(plan_path).read_bytes()
@@ -616,10 +626,10 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None,
         data = _load(ledger)
         rows, batches = data["rows"], data["batches"]
         used = _last_usage(rows)
-        if used is not None and remaining > MONTHLY_CREDITS - used and not reset_confirmed:
-            raise ValueError(f"--remaining {remaining} is above the {MONTHLY_CREDITS - used:g} the last settle left "
-                             f"({MONTHLY_CREDITS} monthly credits less usage {used:g}): stale input. Read "
-                             "account_get_usage again; after the monthly reset (about 23 Dec) pass --reset-confirmed")
+        if used is not None and remaining > monthly_credits - used and not reset_confirmed:
+            raise ValueError(f"--remaining {remaining} is above the {monthly_credits - used:g} the last settle left "
+                             f"({monthly_credits} monthly credits less usage {used:g}): stale input. Read "
+                             "account_get_usage again; after the monthly reset (the date account_get_usage shows) pass --reset-confirmed")
         blocked = [b for b in batches if b.get("status") == "mismatch"]
         if blocked and not (explain and explain.strip()):
             b = blocked[0]
@@ -821,8 +831,9 @@ def cmd_split_takes(args):
 def cmd_eleven(args):
     c = args.eleven_command
     if c == "reserve":
+        rates = json.loads(Path(args.rates).read_text(encoding="utf-8"))
         r = reserve(args.ledger, args.plan, args.scripts, args.remaining, _redo(args.redo), args.explain,
-                    args.reset_confirmed)
+                    args.reset_confirmed, monthly_credits=monthly_credits(rates))
         kept = f"; {len(r['kept'])} reserved earlier and not issued, kept" if r["kept"] else ""
         print(f"Reserved {r['rows']} take(s) in batch {r['batch']}: {r['chars']} billed characters{kept}. Open "
               f"reservations {r['open']} of the {r['remaining']} remaining less the {FLOOR} floor.")
