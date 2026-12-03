@@ -1,6 +1,6 @@
 # Scalable content pipeline and data-first app behaviour: design
 
-Status: **proposal, decided by Claude acting as the owner at the owner's request (3 Dec 2026). Not approved; nothing is built.**
+Status: **proposal, revision 2 (3 Dec 2026), re-checked against public data and the live ElevenLabs account (section 10). Not approved; nothing is built.** Section 10 supersedes any conflicting figure above.
 Nothing here ends free access, publishes a title, spends money or changes the approved architecture. Every spending item still needs the owner's authority (AGENTS.md).
 
 ## 1. Intent
@@ -45,7 +45,7 @@ Time: 3-4 working days to wire the queue, gate and cost governor and run the fir
 | B1 | **Switch on first-party measurement now** (finish the funnel-counter plan; privacy wording A; no cookies, no third parties). Metrics fixed in advance: title visit to preview start, preview finish, sign-up, chapter finished, Film or Audio chosen, return at day 7 and day 28. | Today we have no data. This is the cheapest, highest-value step and unblocks every later decision. |
 | B2 | **Free access stays on for at least 30 days of measurement.** Read is free forever (acquisition, rights-safe); film free for now; audio is the Pass. | Keeps the approved revenue design; no price is tested before there are users. |
 | B3 | **Pass switch-on rule (replaces guessing):** end free access for audio only when **both** hold: at least 10,000 monthly title-page visits (G0.5, approved) **and** at least 1,500 verified members with day-28 return at or above 20% among members who finished a chapter. First price: INR 99/month or INR 999/year; US and GB via Paddle at US$3.99 or GBP 3.49. | Traffic alone can be bots or one viral post; retention shows habit. The 1,500 and 20% are my assumptions, labelled, to be replaced by the observed numbers after 30 days. |
-| B4 | **Web first, installable web app now (US$0, days).** Finish the web manifest and install prompts. | India is overwhelmingly Android (about 95% share, approximate); installable web reaches it today. |
+| B4 | **Web first, installable web app now (US$0, days).** Finish the web manifest and install prompts. | India is overwhelmingly Android (about 92-94% of mobile OS share, StatCounter 2026); installable web reaches it today. |
 | B5 | **Android app trigger:** at least 500 weekly active members and at least 30% of sessions on phones. Build Capacitor shell with RevenueCat; Play fee US$25 once; 15% platform fee. **iOS trigger:** at least 50 paying US or GB members, or an Apple-only partner request; US$99 a year; 15% under the small-business programme. | Avoids store fees and review work before traction; one shell serves both stores. |
 | B6 | **Default behaviour on the site:** Play story shows Film or Audio only by connection and device (already approved); preview first, sign-in after the free chapter; episode autoplay. No change until B1 data says otherwise. | Keeps the approved design stable while measuring. |
 
@@ -78,3 +78,48 @@ Token figures are estimates from this session's measured agent usage (130-295k p
 ## 9. Left to the builder
 
 Exact gate queries, the cost governor's reporting format, wording of the privacy notice (owner decision A or B in the analytics spec), and the web manifest assets (icons already approved). The analytics decisions in section 11 of the funnel spec still need owner approval before Tasks 1, 3 and 10 merge.
+
+## 10. Revision 2: checked against public data (3 Dec 2026)
+
+Method: web search of public pages plus a read-only call to the live ElevenLabs account. Secondary or blog sources are marked *directional*. Dollar-rupee conversions use about Rs 88 per US$ (my assumption, not fetched).
+
+### 10.1 What changed
+
+| Item in revision 1 | Public or live data | Change |
+|---|---|---|
+| India Android about 95% | StatCounter 2026: Android 92-94%, iOS 6-7.5% | Use 93%. Web-first and Android-first still hold for India. |
+| ElevenLabs 363,000 credits a month (repo) | **Live account: Creator, limit 441,650, used 31,718, annual billing, overage Rs 0, resets about 2 Jan 2027.** Public Creator tiers list about 100-121k credits, so the repo figure and the public list are both stale or differ. | Capacity is about 29 narrations of বিচারক size a month, not 24 (v3 is about 1 credit per character, matching 14,956 credits for 21 minutes). Plan price is not shown by the API; owner to confirm. |
+| Audio marginal cost about US$0 | Audio is a fixed plan cost, not free | Cost per audio title is plan price divided by titles narrated; it falls only while the allowance is used. Idle credits are wasted at reset. |
+| Conversion mode 2.5% of actives | RevenueCat 2026: freemium trial-to-paid median 2.1%; D35 download-to-paid median 2.6% North America, 2.0% Western Europe, **1.4% India and Southeast Asia** (cross-category, not content-specific) | Planning conversion: India 1.4%, US/GB 2.0-2.6%. 2.5% for India was optimistic. |
+| ARPU about Rs 83 | Kuku FM FY25 revenue Rs 242 crore over 10 million paying users is about Rs 240 a year per payer (*directional*, blog sources, my arithmetic); Storytel India Rs 299 Unlimited, Rs 149 Select (App Store listing, coupon site); Kuku Rs 99-399 a month (aggregator) | Rs 999 a year is above what the largest Indian audio app appears to realise per payer. Treat India revenue as small and keep US/GB as the revenue market. |
+| Revenue is India-led | TechCrunch citing Appfigures: Pocket FM gets 82% of downloads from India but 98% of revenue from outside India | Monetisation test leads in US/GB (Paddle) with English audio; India stays reach and free-tier acquisition. |
+| Paddle fees | Paddle: 5% + 50 cents per transaction, plus about 1.5% on some international sales (secondary sources). US$3.99 monthly: about 17.5% effective (net US$3.29). US$39 annual: about 6.3% | Lead with annual in US/GB. At monthly US$3.99, an app-store 15% would be cheaper than Paddle, so do not assume stores cost more. |
+| Razorpay | Vendor page: new accounts activated from 1 Jul 2026 pay zero platform fee on domestic payments up to Rs 5 lakh GMV or 90 days; UPI AutoPay limit Rs 15,000 | Verify the account's activation date; if eligible the first 90 days cost nothing. No failure-rate data found. |
+| RevenueCat free to about US$2,500 | Official pricing page: free up to US$2,500 monthly tracked revenue, then 1%; the plans page says US$1,000 | Immaterial at our scale; confirm before integration. |
+| Google Play 15% | 2026 restructure: service fee 10% plus a 5% billing fee in US, UK and EEA; older help page still says 15% for subscriptions | About 15% either way; confirm. Apple 15% small-business rate rests on a 2021 source: verify. Play US$25 and Apple US$99 not re-verified. |
+| Modal caps | Modal rates (mirrored): A100-80GB about US$2.50/hr, L40S about US$1.95/hr, H100 about US$3.95/hr | US$6 per title is about 2.4 A100-hours; US$42.50 is about 17 A100-hours a month. The cap, not price, is the limit. Other providers list about half price (March 2026); switching is a vendor change needing owner approval, not recommended now. |
+| Demand for paid Bengali audio | No consolidated size found. About 40 free Bengali story channels on YouTube, some with lakhs of subscribers (2022 list); an industry piece says the paid-listener market still needs tracking | Free substitutes for public-domain classics are plentiful. Our reasons to pay are narration quality, film, bilingual text and no ads; that is a hypothesis to test, not a fact. |
+| iOS web apps | Home Screen web apps with push work outside the EU on recent iOS; EU behaviour confirmed only for 2024 | Installable web is viable for iOS outside the EU; EU state unverified. Android TWA and Play billing not verified. |
+
+### 10.2 Economics (arithmetic on the figures above)
+
+- Running burn I can see: Modal cap US$42.50 plus the ElevenLabs plan (price unknown; if the public Creator list price of US$22 a month applied, about US$65 a month, about US$780 a year). Hosting, database and tax costs are not counted.
+- Net Pass revenue per payer: India Rs 83 a month, about US$0.95; US/GB annual plan about US$36.6 a year, about US$3.05 a month; US/GB monthly US$3.29.
+- Break-even on US$65 a month: about 68 India payers or about 20-22 US/GB payers.
+- Actives needed at benchmark conversion: India about 4,900 (68 / 1.4%); US/GB about 800-1,100 (22 / 2.0-2.6%). The G0.5 gate of 10,000 title visits a month is therefore in the right range for India-only revenue, and the 1,500 verified members gate in B3 is too high for US/GB and too low for India, so it is replaced below.
+- The revenue valve (A4: film budget at most 25% of last month's net Pass revenue) only exceeds the US$42.50 floor above about US$170 a month of net revenue, roughly 180 India payers or 55 US/GB payers.
+
+### 10.3 Revised decisions (replace the matching rows above)
+
+| # | Revised decision |
+|---|---|
+| B3 | **Pass switch-on rule is economic, not a member count.** End free access for audio when the 60-day trailing monthly actives, weighted at benchmark conversion (India 1.4%, US/GB 2.3%) and net revenue per payer above, project at least 1.5 times the known monthly burn, and G0.5 (10,000 monthly title visits) also holds. Recompute the threshold when the ElevenLabs plan price and hosting costs are confirmed. The 20% day-28 return stays as a health check, not a gate. |
+| B7 (new, needs owner approval) | **Price-intent signal before ending free access:** an honest "Pass opens when we reach our goal; join the list" prompt on audio, counting clicks and sign-ups. It adds a willingness-to-pay signal at no cost. It changes behaviour on the Pass page, so it is a design deviation until approved. |
+| B8 (new) | **Market order for the first paid test:** US/GB web checkout first, English audio (Aesop volumes, Sakshi voice) plus Bengali for the diaspora; India follows at the planned Rs 99/999 after the test. US/GB annual plan is the default offer because Paddle's flat 50 cents makes monthly costly. |
+| A1 | Audio-first stays, now sized by credits: about 29 narrations of বিচারক size a month on the live allowance. Do not narrate past the allowance (no overage, as approved); unused credits at reset are the real waste, so keep the queue full. |
+| A2 and A4 | Unchanged, with the valve described as dormant below about US$170 a month of net revenue. |
+| B5 | Android trigger unchanged (about 93% India Android). iOS trigger unchanged. |
+
+### 10.4 Still unknown (cannot be settled from public data)
+
+Our own demand and conversion; Bengali willingness to pay; the ElevenLabs plan price; hosting and database cost; current Rs per US$; Razorpay activation date; Apple and Google fee terms for our programmes; Android TWA and Play billing behaviour; US and UK iOS share (not searched). The first 30 days of funnel data replace these assumptions.
