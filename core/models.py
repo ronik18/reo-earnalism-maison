@@ -58,3 +58,28 @@ class AuditEvent(models.Model):
     class Meta:
         db_table = 'maison_audit'
         indexes = [models.Index(fields=['entity_kind','entity_id','created_at'], name='maison_audit_entity_idx')]
+
+
+class FunnelDailyCount(models.Model):
+    """One counter per (day, event, title, format, region). Aggregates only: no IP, user, device, session or URL."""
+    day = models.DateField()
+    event = models.CharField(max_length=24)
+    title = models.UUIDField(null=True, blank=True)
+    format = models.CharField(max_length=6, blank=True, default='')
+    region = models.CharField(max_length=2)
+    count = models.PositiveBigIntegerField()
+
+    class Meta:
+        db_table = 'maison_funnel_daily_count'
+        constraints = [
+            models.UniqueConstraint(fields=['day', 'event', 'title', 'format', 'region'], nulls_distinct=False, name='maison_funnel_daily_uq'),
+            models.CheckConstraint(condition=Q(count__gte=1), name='maison_funnel_count_positive'),
+            models.CheckConstraint(condition=Q(region__regex=r'^[A-Z]{2}$'), name='maison_funnel_region_code'),
+            models.CheckConstraint(name='maison_funnel_event_fields', condition=(
+                Q(event='title_viewed', title__isnull=False, format='')
+                | Q(event='preview_started', title__isnull=False, format__in=['read', 'listen'])
+                | (Q(event='auth_completed', format__in=['', 'read', 'listen', 'watch']) & (Q(title__isnull=False) | Q(format='')))
+                | Q(event__in=['chapter_started', 'preview_finished', 'chapter_finished'], title__isnull=False, format='read')
+                | Q(event__in=['format_switched', 'play_mode_changed'], title__isnull=False, format__in=['listen', 'watch'])
+            )),
+        ]
