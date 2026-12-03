@@ -250,6 +250,30 @@ The items (blocking unless marked; every item is shown to the owner before the r
 | `label.period` | the world bible and `picks/gate-overrides.json` | no period-wrong term, or the owner's recorded `period:<term>` reason (cited) |
 | `label.factcheck` (a series only) | `factcheck.json` beside the outline | the reviewer's, bound to the current scripts, every claim supported |
 
+## The rubric and the promotional drafts (P5)
+
+How a P5-aware title differs, in one place. The items and their thresholds are in [quality-rubric](quality-rubric.md); the drafts in
+[promo](promo.md). Both are proposals for the owner; `make` approves, waives, uploads, stages or publishes nothing.
+
+- **The marker.** `make` writes the `make/p5_aware` journal event on its first run of a title (no earlier make run, no film yet; the same rule
+  as `make/p4_aware`). A title without it has no rubric hold, no promo row, no `review` key and no `make/promo` folder: every title made before
+  P5 keeps its transcript row for row.
+- **The rubric hold.** When the film is ready for the owner's watch, `make` evaluates the rubric in memory and writes
+  `make/review/rubric-<film>.json` (`eav.rubric-report/1`). A blocking item that is `fail` or `not_run` (never a pass) holds G5: stage `watch`,
+  gate `None`, `waiting.review: "rubric"`, on the first failing item's fixer, the text naming the report, its sha256 and every open item's fix.
+  The owner's `make-review --slot rubric --waive` of a waivable item (bound to that report's sha256) lifts only that item; label items are never
+  waivable. A clean report adds "a proposal, not an approval" to the usual G5 wait.
+- **The promo stage.** After a language's G5, `make` cuts the trailer, the film-cut reel and the thumbnail in-process
+  (`make/promo_drafted`), then waits on the owner: `waiting.review: "promo"`, gate `None`, text "The owner reviews the drafts in `<dir>` (nothing is
+  uploaded, staged or published): `make-review --root R --slot promo --lang L --record --sha S --by OWNER --quote "..."`". A blocked manifest waits on
+  root and names its problems. One owner review per language blocks G6 and is never inherited; the G6 rows then read as before.
+- **State.** `waiting.review` (absent, `null`, `"rubric"` or `"promo"`) and a `review` block `{lang: {rubric: {path, sha256, verdict}, promo:
+  {path, sha256, status}}}`; both are informational and never read for a gate (the record's events are).
+- **The command.** `make-review` is in the command table above and is **owner only** to record: its `--by` and `--quote` text is the owner's, not a
+  verified identity. Read-only without `--record`.
+- **`MAKE_REFUSED`** now also holds `make-review`, `--waive`, `social`, `bundle-film`, `r2-upload` and `r2-probe` beside the older refusals, checked
+  before any process starts: `make` never runs a review, a waiver, a posting kit, a bundle or an upload.
+
 ## The quote
 
 `make/quote.json`, schema `eav.make-quote/1`, rebuilt every run from the quote stage on (so drift can be seen); `sha256`
