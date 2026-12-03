@@ -326,6 +326,28 @@ def test_no_literal_caps_in_make_modules():
                 assert v not in ban, f"{name}:{tok.start[0]} has the literal {tok.string}"
 
 
+def test_no_literal_caps_in_p5_modules():
+    """The six P5 modules (the rubric, the owner's make-review, the promo drafts and their three cuts) spend nothing and
+    type no cap: makereview.py and promo.py hold none of the cap values at all; trailer.py, filmreel.py and
+    thumbnail.py use 6 and 60 only as rounding digits, seconds per minute and a PNG compression level, and rubric.py
+    100 only as the scale of its informational dimension score, so those are scanned for the values only a cap can be."""
+    base = Path(makequote.__file__).parent
+    banned = {42.5, 6.0, 60.0, 100.0, 441650.0, 15000.0}
+    unambiguous = banned - {6.0, 60.0}
+    scans = {"makereview.py": banned, "promo.py": banned, "trailer.py": unambiguous, "filmreel.py": unambiguous,
+             "thumbnail.py": unambiguous, "rubric.py": unambiguous - {100.0}}
+    for name, ban in scans.items():
+        numbers = [tok for tok in tokenize.generate_tokens(io.StringIO((base / name).read_text(encoding="utf-8")).readline)
+                   if tok.type == tokenize.NUMBER]
+        assert numbers, name   # (the scan reads the module's numbers: it bites)
+        for tok in numbers:
+            try:
+                v = float(tok.string)
+            except ValueError:
+                continue
+            assert v not in ban, f"{name}:{tok.start[0]} has the literal {tok.string}"
+
+
 def test_quote_without_redo_share_key_is_unchanged(t, eled):
     """No `eleven_redo_share` in the rates: no reserve anywhere in the quote (the P4 Task 3 byte-identical contract)."""
     t.config(closing=FRAMES["closing"])
