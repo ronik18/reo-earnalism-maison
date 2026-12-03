@@ -4089,18 +4089,27 @@ def _arc_scene_open(arc, sid) -> bool:
 
 
 def _music_route_gate(rec, spec_path):
-    """A Colab/Modal (ACE-Step) music job under a title that has a score arc: the arc must be confirmed, and a scene the
-    owner confirmed for the local vcsl route is never built as a paid job. A title with no arc proposal is unchanged."""
+    """A Colab/Modal (ACE-Step) music job under a title that has a score arc: the arc must be confirmed, and while the
+    owner's confirmed route is the local one (vcsl, or existing: every scene already scored) no paid music job is
+    built, with or without a scene in its spec. Only the owner's re-confirmation of the arc with --choose ace-step
+    opens it. A title with no arc proposal is unchanged."""
     arc = _confirmed_input(rec, "score_arc")
-    try:
-        spec = _json(spec_path)
-    except (OSError, ValueError):
-        return          # an unreadable spec is refused by the plan, as before
-    sid = spec.get("scene") if isinstance(spec, dict) and isinstance(spec.get("scene"), str) else None
-    if arc and arc.get("route") == "vcsl" and sid and _arc_scene_open(arc, sid):
-        raise Stop(f"job not built: the owner confirmed the vcsl (local) score route for scene {sid}; a paid music job "
-                   "would spend against it", f"{PROG} job music --root {rec.root} --film <n> --rates <rates.json> "
-                   f"--spec specs/{sid}.music.json --local (0 CU), or the owner re-confirms the arc with --choose ace-step")
+    if arc and arc.get("route") in ("vcsl", "existing"):
+        try:
+            spec = _json(spec_path)
+        except (OSError, ValueError):
+            return          # an unreadable spec is refused by the plan, as before
+        sid = spec.get("scene") if isinstance(spec, dict) and isinstance(spec.get("scene"), str) else None
+        ofs = f" for scene {sid}" if sid else ""
+        choose = (f"; the owner re-confirms the arc with: {PROG} make-confirm --root {rec.root} --slot score_arc "
+                  f"--choose ace-step --record --sha <the arc's sha256> --by <owner> --quote \"<the owner's words>\""
+                  if arc.get("route") == "vcsl" else "; every scene already has a score, so there is no paid route to choose")
+        local = (f" (0 CU: {PROG} job music --root {rec.root} --film <n> --rates <rates.json> --spec "
+                 f"specs/{sid}.music.json --local)") if sid and arc.get("route") == "vcsl" else ""
+        raise Stop(f"job not built: the owner confirmed the {arc['route']} (local) score route{ofs}; a paid music job "
+                   f"would spend against it{local}{choose}",
+                   f"{PROG} make-confirm --root {rec.root} --slot score_arc --choose ace-step"
+                   if arc.get("route") == "vcsl" else "Score the film locally; no paid music job applies")
 
 
 def _local_music_job(rec, args):

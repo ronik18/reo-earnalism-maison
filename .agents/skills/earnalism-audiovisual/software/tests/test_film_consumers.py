@@ -315,6 +315,35 @@ def test_title_without_inputs_builds_music_as_before(t):
     assert code == 0, out
 
 
+def sceneless_music_spec(t):
+    spec = t.root / "m-sceneless.json"
+    spec.write_text(json.dumps({"items": [{"key": "m1", "role": "drone", "prompt": "soft piano", "seed": 3,
+                                           "duration_s": 30}]}), encoding="utf-8")
+    return spec
+
+
+def test_scene_less_paid_music_refused_under_vcsl_route(t, eled):
+    confirmed_title(t, eled)                                       # vcsl confirmed by the owner
+    ready_scene(t, FIRST)
+    code, out = run("job", "music", "--root", t.root, "--film", 1, "--rates", t.rates, "--spec", sceneless_music_spec(t))
+    assert code == 2 and "make-confirm" in out and "--slot score_arc --choose ace-step" in out
+    assert not [j for j in cli._jobs(t.rec()) if j["kind"] == "music"]
+
+
+def test_paid_music_allowed_when_owner_chose_ace_step(t, eled):
+    confirmed_title(t, eled, score_arc="ace-step")
+    ready_scene(t, FIRST)
+    code, out = run("job", "music", "--root", t.root, "--film", 1, "--rates", t.rates, "--spec", sceneless_music_spec(t))
+    assert code == 0, out
+    assert [j["kind"] for j in cli._jobs(t.rec())] == ["music"]
+
+
+def test_title_without_arc_unchanged(t):
+    ready_scene(t, FIRST)
+    code, out = run("job", "music", "--root", t.root, "--film", 1, "--rates", t.rates, "--spec", sceneless_music_spec(t))
+    assert code == 0, out
+
+
 # ------------------------------------------------------------------------------------------------ edge stings
 def test_edge_stings_reach_the_scene_mix(t, eled):
     confirmed_title(t, eled)
