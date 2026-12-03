@@ -451,16 +451,23 @@ def test_adoption_uses_source_picks_by_sha(walked):
     crec = Record.load(child)
     adopted = [a for a in crec.data["artifacts"] if a["kind"] == cli.ADOPT_JOB]
     assert adopted
-    bound, music = set(), set()
+    bound, music, licences = set(), set(), set()
     for a in adopted:
         doc = json.loads((child / a["path"]).read_text(encoding="utf-8"))
         assert doc["spent_cu"] == 0
         for rel, sha in doc["files"].items():
-            (music if doc["kind"] == "music" else bound).add(sha)
+            (licences if rel == "licences.json" else music if doc["kind"] == "music" else bound).add(sha)
     assert bound == _picked(h)
     src = Record.load(h.root)
     assert music == {a["sha256"] for a in src.data["artifacts"] if a["kind"] == "music"
                      and a["path"].endswith(".wav")}
+    # the source's owned-composition records travel with the adopted stems (R6): cue re-verifies them in the child
+    assert licences and licences == {a["sha256"] for a in src.data["artifacts"] if a["kind"] == "music"
+                                     and a["path"].endswith("/licences.json")}
+    from eav import cue
+    for j in (j for j in cli._jobs(crec) if j["adopted"] and j["kind"] == "music"):
+        assert (child / "music" / j["job_id"] / "licences.json").is_file()
+        assert cue.stem_licence_problems(child / "music" / j["job_id"], composed=True) == []
     specs = sorted((child / make.ADOPT_DIR).glob("*.json"))
     assert [p.stem for p in specs] == [sc["scene_id"] for sc in cli._plan(crec)["plan"]["films"][0]["scenes"]]
     for p in specs:

@@ -10728,7 +10728,7 @@ def _adopt_music(spec, load):
     if src.kind != "music":
         raise adopt.Refused(f"music: {entry['job']} is a {src.kind} job, not a music job")
     lic = src.licence("music")
-    names = {Path(n).stem: n for n in src.files if Path(n).suffix.lower() in cue.STEM_EXTS}
+    names = {Path(n).stem: n for n in adopt.stems(src)}
     keys = entry.get("keys") or sorted(names)
     roles = entry.get("roles") or {}
     bad = [k for k in keys if k not in names] + [k for k in roles if k not in keys]
@@ -10749,6 +10749,10 @@ def _adopt_music(spec, load):
     binding = {"source": {k: src.prov.get(k) for k in ("origin", "record", "folder", "job_id", "input_zip_sha256",
                                                        "verified_against") if src.prov.get(k)},
                "stems": stems, "licence": lic}
+    if lic["model"] == compose.COMPOSER:   # the owned-composition records travel with the stems: cue re-verifies them
+        path, sha = src.file(adopt.LICENCES)
+        files.append((path, adopt.LICENCES, sha, "licences", None))
+        binding["licences_sha256"] = sha
     return binding, files, items
 
 
@@ -10874,7 +10878,10 @@ def cmd_adopt(args):
             groups.append(("clips", "film_clips", {"clips": clips, "depth": depth}, clip_files + depth_files,
                            {"scene": sid, "items": clip_items, **({"depth_stills": depth_stills} if depth_stills else {})}))
         if music:
-            groups.append(("music", "music", {"music": music}, music_files, {"scene": sid, "items": music_items}))
+            composed = {"route": "local", "model": compose.COMPOSER} if music["licence"]["model"] == compose.COMPOSER \
+                else {}   # what `cue` reads to re-verify an adopted composition's records (R6)
+            groups.append(("music", "music", {"music": music}, music_files,
+                           {"scene": sid, "items": music_items, **composed}))
         known = {j["job_id"] for j in _jobs(rec)}
         done, kept = [], []
         for tag, kind, binding, files, job in groups:
