@@ -100,14 +100,16 @@ body.bf .connection-status{position:relative;z-index:35;background:var(--bf-bind
 .bf-nav a[data-m]::before{content:"";width:9px;height:15px;margin-right:8px;background:var(--bf-foil);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
 .bf-nav .bf-nav-extra{display:none}
 .bf-head-end{margin-left:auto;display:flex;align-items:center;gap:4px;white-space:nowrap}
-.bf-signin{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;text-decoration:none;font:500 .9375rem/1.2 var(--bf-f-ui);color:var(--bf-ink)}
+.bf-signin{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;text-decoration:none;font:500 1.0625rem/1.2 var(--bf-f-ui);color:var(--bf-ink)}
 .bf-signin:hover{text-decoration:underline;text-underline-offset:4px}
-.bf-head-end .bf-btn{min-height:44px;padding:0 14px;font-size:.9375rem}
+.bf-head-end .bf-btn{min-height:44px;padding:0 14px}
 .bf-menu-btn{display:none;align-items:center;min-height:44px;min-width:44px;border:1px solid var(--bf-ink);background:transparent;color:var(--bf-ink);border-radius:2px;font:600 .9375rem var(--bf-f-ui);padding:0 14px;cursor:pointer}
 .bf-menu-btn[aria-expanded=true]{background:var(--bf-ink);color:var(--bf-paper)}
 
 /* seven links plus Sign in and the button do not fit below 1200px: Menu takes over */
+@media (min-width:1200px){.bf-logo{margin-right:calc(var(--h)*.316)}}
 @media (max-width:1199px){
+  .bf-signin,.bf-head-end .bf-btn{font-size:.9375rem}
   .bf-nav,.bf-head-end .bf-signin{display:none}
   .bf-menu-btn{display:inline-flex}
   .bf-nav.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--bf-paper);border-bottom:1px solid var(--bf-gold-line);padding:8px var(--bf-gutter) 16px;z-index:30;box-shadow:var(--bf-shadow)}
