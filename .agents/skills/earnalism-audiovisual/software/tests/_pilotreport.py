@@ -32,8 +32,8 @@ ROLE_OF = [
     (r"(^|/)docs/OWNER_TASKS\.md$", "owner"),
     (r"(^|/)choices-[^/]*\.json$", "owner"),
     (r"(^|/)shots/[^/]*\.approved\.json$", "reviewer"),
-    (r"(^|/)quality/shots/review-", "root"),
-    (r"(^|/)quality/episode-review-[^/]*\.json$", "root"),
+    (r"(^|/)quality/shots/review-(?!requests?-|sheet-)", "root"),   # root's review; make writes the request and sheets
+    (r"(^|/)quality/episode-review-\d+\.json$", "root"),            # root's turn review; make writes the request
     (r"(^|/)episode-names\.json$", "root"),
     (r"(^|/)elevenlabs-ledger\.json$", "root"),
     (r"(^|/)eleven-audio-", "root"),
@@ -42,7 +42,13 @@ ROLE_OF = [
     (r"(^|/)shots/[^/]*\.input\.json$", "operator"),
     (r"(^|/)orchestrate\.json$", "operator"),
     (r"(^|/)maison/[^/]*\.draft\.json$", "operator"),
-    (r"(^|/)(stills|film_clips|music|modal-requests)/", "compute"),
+    # make's own files beside the compute media (reconciled with the real walk, P6 Task 4): the Modal request make
+    # writes (the provider only marks it done), a derived language's adopted copies of the source's media, and what
+    # make derives from imported media (a clip's contact sheet and motion verdict, the cue's pick)
+    (r"(^|/)modal-requests/", "make"),
+    (r"(^|/)(stills|film_clips|music)/adopt-[^/]+/", "make"),
+    (r"\.contact\.png$|\.motion\.json$|(^|/)cue-pick\.json$", "make"),
+    (r"(^|/)(stills|film_clips|music)/", "compute"),
 ]
 _ROLE_RX = [(re.compile(rx), role) for rx, role in ROLE_OF]
 
@@ -55,8 +61,12 @@ def role_of(path: str) -> str:
 
 
 # ---------------------------------------------------------------- how an act is made
-# Regexes over the actor log's `what`; first match wins. Operator waits log the first 60 characters of the wait text.
+# Regexes over the actor log's `what`; first match wins. Operator waits log the first 60 characters of the wait text,
+# so via_of is given the whole wait text too and matches that when `what` is its prefix.
 VIA = [
+    (r"^The operator writes the spoken closing words", "file"),   # "closing" written into orchestrate.json by hand
+    (r"^closing$", "file"),
+    (r"^as_imported$", "stub"),                         # the harness's stand-in for the real import (STANDINS)
     (r"^G1$", "file"),                                  # the rights evidence or script sign-off, copied in
     (r"^factcheck$", "file"),
     (r"^G3( \w+)?$", "file"),                           # the narration approval line and file
@@ -69,6 +79,7 @@ VIA = [
     (r"^order \w+ \d+$", "stub"),
     (r"^narration$", "stub"),
     (r"^Write the paper edit of scene", "file"),
+    (r"^Write specs/\S+\.music\.json.*The owner confirmed a score arc", "cli"),   # score-arc --write-specs
     (r"^Write specs/", "file"),
     (r"^The owner confirmed a score arc", "cli"),
     (r"was composed locally|^Local music", "cli"),      # the zero-spend import
@@ -79,9 +90,12 @@ VIA = [
 _VIA_RX = [(re.compile(rx), via) for rx, via in VIA]
 
 
-def via_of(what: str):
+def via_of(what: str, text: str = None):
+    """How the act `what` is made; `text` the whole wait text the act answers (an operator's `what` is its first 60
+    characters), matched instead of `what` when `what` is its prefix."""
+    hay = text if text and text.startswith(what) else what
     for rx, via in _VIA_RX:
-        if rx.search(what):
+        if rx.search(hay):
             return via
     return None
 
@@ -220,3 +234,17 @@ CANNOT_PROVE = [
     "owner's real G3/G5.",
     "The derived-language film bundle (R10 pending): the bn film is not film-bundled.",
 ]
+
+
+def hidden_acts(rows, slug=None) -> list:
+    """(run, actor, path, authoring role) for every file an act wrote whose authoring role (role_of) is another
+    person's or compute's, sorted; `make` (the tools' own files) is no person's. A harness stand-in act ("harness")
+    is listed as well: it writes what a real provider or command would. `slug` is replaced by <SLUG> in the path."""
+    out = []
+    for r in rows:
+        for a in r.get("acts", ()):
+            for p in a.get("wrote", ()):
+                role = role_of(p)
+                if role != "make" and role != a["actor"]:
+                    out.append((r["run"], a["actor"], p.replace(slug, "<SLUG>") if slug else p, role))
+    return sorted(out)

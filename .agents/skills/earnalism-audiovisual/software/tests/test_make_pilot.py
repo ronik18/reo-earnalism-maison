@@ -4,6 +4,7 @@ Task 2: the hooks (frames=, real_caps=, the setup list, act(), the spoken-closin
 export with translations[bn] from the first make run to the owner's G6 (pilot_walk, the module fixture `piloted`). The
 audit, the classification, leg A and the report are later tasks. No spend, no network (tests/conftest.py blocks the network for every test_make* module)."""
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -12,7 +13,7 @@ from eav import budget, cli, compose, eleven, make, makequote, makestate, narror
 from eav.record import Record
 
 from tests._makeharness import FIXTURES, OWNER, REPO, REPO_AV, Harness, network_blocked
-from tests._pilotreport import role_of, snapshot
+from tests._pilotreport import diff, hidden_acts, role_of, snapshot, via_of
 from tests.test_make_golden import assert_matches_golden, tree_hashes
 
 PILOT = "pilot-lantern-ferry"
@@ -140,6 +141,109 @@ def _set_source_fault(h):
 PRECONDITION = "fixture precondition"
 
 
+def _events(h) -> dict:
+    """lang -> the events of that language's record.json (the title root and each derived child root), as written."""
+    out = {}
+    for lang in h.langs:
+        p = h.root_of(lang) / "record.json"
+        if p.is_file():
+            out[lang] = json.loads(p.read_text(encoding="utf-8")).get("events", [])
+    return out
+
+
+def _new_events(a, b) -> list:
+    """The events recorded from `a` to `b` (_events), as {lang, stage, result, by}; `by` is detail.by or None."""
+    out = []
+    for lang, evs in b.items():
+        old = a.get(lang, [])
+        new = evs[len(old):] if evs[:len(old)] == old else [e for e in evs if e not in old]
+        for e in new:
+            d = e.get("detail") if isinstance(e.get("detail"), dict) else {}
+            out.append({"lang": lang, "stage": e["stage"], "result": e["result"], "by": d.get("by")})
+    return out
+
+
+class _Audit:
+    """The per-act file audit of one walk. `cut()` closes a window (make's step, or the re-check): the files changed
+    (_pilotreport.diff of snapshots of h.d) and the record events added since the last cut. Inside an act window
+    (begin/end), every h.log entry opens a new act and closes the one before; StubProviders.compute logs a job after
+    fulfilling it, so a compute entry closes its own writes. What changed while no act was open is `unlogged`."""
+
+    AFTER_WRITE = ("compute",)
+
+    def __init__(self, h):
+        self.h, self.snap, self.ev = h, snapshot(h.d), _events(h)
+        self.acts, self.text = None, ""
+
+    def cut(self):
+        snap, ev = snapshot(self.h.d), _events(self.h)
+        out = diff(self.snap, snap), _new_events(self.ev, ev)
+        self.snap, self.ev = snap, ev
+        return out
+
+    def begin(self, text=""):
+        self.text = text   # the wait text the act answers (an operator's logged `what` is its first 60 characters)
+        wrote, events = self.cut()   # nothing is expected between make's cut and here: anything is unlogged
+        self.start, self.start_ev = self.snap, self.ev
+        self.acts, self.open, self.unlogged, self.unlogged_events = [], None, list(wrote), list(events)
+
+    def _close(self, wrote, events):
+        if self.open is not None:
+            self.open["wrote"], self.open["events"] = wrote, events
+        else:
+            self.unlogged += wrote
+            self.unlogged_events += events
+
+    def entry(self, actor, what):
+        if self.acts is None:   # an entry outside an act window (none is expected: make never logs)
+            return
+        wrote, events = self.cut()
+        act = {"actor": actor, "what": what, "via": via_of(what, self.text), "wrote": [], "events": []}
+        self.acts.append(act)
+        if actor in self.AFTER_WRITE:
+            self.open = act
+            self._close(wrote, events)
+            self.open = None
+        else:
+            self._close(wrote, events)
+            self.open = act
+
+    def end(self) -> dict:
+        self._close(*self.cut())
+        out = {"acts": self.acts, "act_window_wrote": diff(self.start, self.snap),
+               "act_events": _new_events(self.start_ev, self.ev), "unlogged": sorted(set(self.unlogged)),
+               "unlogged_events": self.unlogged_events}
+        self.acts = None
+        return out
+
+
+class _AuditLog(list):
+    """h.log, with each append (an actor's or provider's note) opening an act in the audit."""
+
+    def __init__(self, audit):
+        super().__init__()
+        self.audit = audit
+
+    def append(self, entry):
+        self.audit.entry(entry["actor"], entry["what"])
+        super().append(entry)
+
+
+def _audited(h) -> _Audit:
+    """Attach the audit to a fresh harness: h.log becomes an _AuditLog, and the harness's as_imported stand-in (run at
+    the source's G5 before the owner acts) is its own act, actor "harness" (it is not an actor's note: h.log keeps
+    only what the actors and providers log)."""
+    audit = _Audit(h)
+    h.log = _AuditLog(audit)
+    imported = h.as_imported
+
+    def as_imported():
+        audit.entry("harness", "as_imported")
+        return imported()
+    h.as_imported = as_imported
+    return audit
+
+
 def pilot_walk(tmp_path, max_runs=160) -> dict:
     """Leg B: Harness.step, then the actor the row names (Harness.act), from the first make run to the owner's G6 wait.
     At every owner wait before G6, make is run once more first with nobody acting: that run must print the identical
@@ -151,19 +255,28 @@ def pilot_walk(tmp_path, max_runs=160) -> dict:
     is invented for it). `blocked` is then {"run", "row", "why"} (the row is the last of `rows`, not acted on), else
     None.
 
+    Every row also carries its audit (Task 4, _Audit): make_wrote/make_events (its make run), recheck_wrote/
+    recheck_events (the re-check at an owner wait), acts [{actor, what, via, wrote, events}], act_window_wrote/
+    act_events (the whole act window) and unlogged/unlogged_events (changed while no act was open).
+
     Returns {"h", "rows", "acts", "rechecked", "fault_take", "blocked"}: each row {leg, run, stage, gate, waiting_on,
-    lang, next}; acts[run] the h.log entries the act on that row logged (an owner act follows its re-check run, so its
+    lang, next, + the audit}; acts[run] the h.log entries the act on that row logged (an owner act follows its re-check run, so its
     after_run is the re-check's run number; it is still keyed by the row it answers)."""
     h = Harness(tmp_path, PILOT, ["en", "bn"], p4=True, real_caps=True, frames=FRAMES_PILOT, p6=True)
+    audit = _audited(h)
     rows, acts, rechecked, fault_take, cleared, blocked = [], {}, 0, None, False, None
+    none = {"acts": [], "act_window_wrote": [], "act_events": [], "unlogged": [], "unlogged_events": []}
     for _ in range(max_runs):
         row = {"leg": LEG_B, "lang": None, **h.step()}
+        row["make_wrote"], row["make_events"] = audit.cut()
+        row.update(recheck_wrote=[], recheck_events=[], **none)
         rows.append(row)
         if proj(row)[:4] == G6_END:
             break
         if row["waiting_on"] == "owner":
             before = owner_marks(h)
             again = h.step()
+            row["recheck_wrote"], row["recheck_events"] = audit.cut()
             assert proj(again) == proj(row), f"run {row['run']}: the owner's wait moved with nobody acting: {again}"
             assert owner_marks(h) == before, f"run {again['run']}: make wrote an owner event or file"
             rechecked += 1
@@ -176,8 +289,10 @@ def pilot_walk(tmp_path, max_runs=160) -> dict:
         if not cleared and row["lang"] is None and row["gate"] == "G3" and row["waiting_on"] == "owner":
             h.providers.faults, cleared = {}, True
         n = len(h.log)
+        audit.begin(row["next"])
         ok = h.act(row)
-        acts[row["run"]] = h.log[n:]
+        row.update(audit.end())
+        acts[row["run"]] = list(h.log[n:])
         if not ok:
             blocked = {"run": row["run"], "row": row, "why": "no script covers this wait"}
             break
@@ -307,3 +422,142 @@ def test_all_rows_carry_leg_b(piloted):
     assert piloted["all_rows"] == piloted["rows"] and {r["leg"] for r in piloted["all_rows"]} == {LEG_B}
     # every row was acted on but the last: the owner's G6 wait, where the walk stops (nothing past it runs)
     assert set(piloted["acts"]) == {r["run"] for r in piloted["rows"][:-1]}
+
+
+# ------------------------------------------------------------------------------------------------ Task 4: the audit
+# Who acts on every row: pilot_walk snapshots the fake checkout (h.d) around make's window (step) and around every act
+# (each h.log entry opens one; the harness's as_imported stand-in is its own act), and diffs every root's record.json
+# events across the same windows. Each row carries make_wrote/make_events (its make run), recheck_wrote/recheck_events
+# (the re-check run at an owner wait), acts [{actor, what, via, wrote, events}], act_window_wrote/act_events (the
+# whole act window) and unlogged (files changed in the act window that no act was open for).
+PERSON_ROLES = ("owner", "reviewer", "root", "operator")
+
+
+def _all_acts(rows):
+    return [(r, a) for r in rows for a in r["acts"]]
+
+
+def test_no_unlogged_writes(piloted):
+    for r in piloted["rows"]:
+        if r["act_window_wrote"]:
+            assert r["acts"], f"run {r['run']}: files changed with no logged act: {r['act_window_wrote']}"
+        assert not r["unlogged"], f"run {r['run']}: files changed while no act was open: {r['unlogged']}"
+        assert sorted({p for a in r["acts"] for p in a["wrote"]}) == r["act_window_wrote"], r["run"]
+        assert not r["unlogged_events"], (r["run"], r["unlogged_events"])
+
+
+# the files of a person's role make writes in its own window, reconciled with the real walk (P6 Task 4): the derived
+# lane derives bn's paper edits and world bible from the source's (langedit.derive_input) and copies the source's
+# cue and fx specs, so no operator act writes them in bn. Pinned: a new one needs a reviewed test edit.
+MAKE_WRITES_FOR_A_PERSON = [
+    (36, "production/audiovisual/<SLUG>/langs/bn/film/film-01/shots/f01s001.input.json", "operator"),
+    (36, "production/audiovisual/<SLUG>/langs/bn/specs/world-bible.json", "operator"),
+    (37, "production/audiovisual/<SLUG>/langs/bn/film/film-01/shots/f01s002.input.json", "operator"),
+    (39, "production/audiovisual/<SLUG>/langs/bn/specs/f01s001.cue.json", "operator"),
+    (39, "production/audiovisual/<SLUG>/langs/bn/specs/f01s002.cue.json", "operator"),
+    (39, "production/audiovisual/<SLUG>/langs/bn/specs/f01s002.fx.json", "operator"),
+]
+
+
+def test_make_writes_only_in_its_own_window(piloted):
+    """make runs only inside step, so every file changed outside its runs is an act's (test_no_unlogged_writes); in
+    its runs make records no event carrying a `by`, writes no owner, reviewer or root file and no compute media, and
+    writes an operator's file only where the derived lane derives it (pinned above). The re-check at an owner wait
+    writes make's own files only (its run_started/run_finished events and state)."""
+    slug = piloted["h"].slug
+    got = []
+    for r in piloted["rows"]:
+        got += [(r["run"], p.replace(slug, "<SLUG>"), role_of(p)) for p in r["make_wrote"] if role_of(p) != "make"]
+        assert not [p for p in r["recheck_wrote"] if role_of(p) != "make"], (r["run"], r["recheck_wrote"])
+        for key in ("make_events", "recheck_events"):
+            assert not [e for e in r[key] if e.get("by")], (r["run"], key)
+        assert {(e["stage"], e["result"]) for e in r["recheck_events"]} <= {("make", "run_started"),
+                                                                           ("make", "run_finished")}, r["run"]
+    assert got == MAKE_WRITES_FOR_A_PERSON
+
+
+def test_owner_files_written_only_in_owner_acts(piloted):
+    for r in piloted["rows"]:
+        for a in r["acts"]:
+            owner_paths = [p for p in a["wrote"] if role_of(p) == "owner"]
+            assert not owner_paths or a["actor"] == "owner", (r["run"], a, owner_paths)
+            if a["actor"] == "owner":
+                assert r["waiting_on"] == "owner"
+        assert not [p for p in r["make_wrote"] if role_of(p) == "owner"]
+        assert not [e for e in r["make_events"] if e.get("by")]
+
+
+def test_owner_events_only_in_owner_acts(piloted):
+    """Every event carrying the owner's `by` was recorded inside an owner act, on a row waiting on the owner."""
+    seen = 0
+    for r in piloted["rows"]:
+        for a in r["acts"]:
+            mine = [e for e in a["events"] if e.get("by") == OWNER]
+            assert not mine or (a["actor"] == "owner" and r["waiting_on"] == "owner"), (r["run"], a["what"], mine)
+            seen += len(mine)
+    assert seen == len([e for e in Record.load(piloted["h"].root).data["events"]
+                        if isinstance(e.get("detail"), dict) and e["detail"].get("by") == OWNER]) + len(
+        [e for e in Record.load(piloted["h"].root_of("bn")).data["events"]
+         if isinstance(e.get("detail"), dict) and e["detail"].get("by") == OWNER])
+
+
+# the owner-authored files of the walk: only the designed owner files (the G3 approval of each language's takes and
+# its line in the owner's record, the stills pick's choices); the export carries G1, so no rights file is written
+OWNER_FILES = {"docs/OWNER_TASKS.md", "production/audiovisual/<SLUG>/maison/narration-only-approval.json",
+               "production/audiovisual/<SLUG>/langs/bn/maison/narration-only-approval.json", "choices-<JOB>.json"}
+
+
+def test_owner_authored_files_are_only_the_designed_ones(piloted):
+    h = piloted["h"]
+    wrote = {p for _, a in _all_acts(piloted["rows"]) for p in a["wrote"] if role_of(p) == "owner"}
+    norm = {re.sub(r"^choices-.+\.json$", "choices-<JOB>.json", p.replace(h.slug, "<SLUG>")) for p in wrote}
+    assert norm == OWNER_FILES and len(wrote) == len(OWNER_FILES)
+
+
+def test_every_written_file_has_a_role(piloted):
+    """Every file an act wrote has an authoring role in ROLE_OF (`make` stands for the tools' own files)."""
+    roles = {role_of(p) for _, a in _all_acts(piloted["rows"]) for p in a["wrote"]}
+    assert roles <= {"owner", "reviewer", "root", "operator", "compute", "make"}
+
+
+def test_every_act_has_a_via(piloted):
+    unclassified = [(r["run"], a["actor"], a["what"]) for r, a in _all_acts(piloted["rows"]) if not a["via"]]
+    assert not unclassified
+    assert all(a["via"] == via_of(a["what"], r["next"]) for r, a in _all_acts(piloted["rows"]))
+
+
+def test_every_logged_act_is_audited(piloted):
+    """The audit's acts are h.log's entries, in order (plus the harness's as_imported stand-in), keyed by the row."""
+    logged = [(a["actor"], a["what"]) for _, a in _all_acts(piloted["rows"]) if a["actor"] != "harness"]
+    assert logged == [(e["actor"], e["what"]) for e in piloted["h"].log]
+    for r in piloted["rows"]:
+        assert [(a["actor"], a["what"]) for a in r["acts"] if a["actor"] != "harness"] == [
+            (e["actor"], e["what"]) for e in piloted["acts"].get(r["run"], [])]
+
+
+def test_role_of_every_written_file(piloted):
+    """A file one role authors, written inside another role's act, is a hidden act (reported, pinned)."""
+    assert hidden_acts(piloted["rows"], piloted["h"].slug) == EXPECTED_HIDDEN
+# The hidden acts of the walk (a file one role authors, written inside another role's act), reconciled with the real
+# walk (P6 Task 4); each is printed in the report. The plan expected root's episode names and turn review inside the
+# operator's episodes act: in en the names come with the operator's stills-specs act (Actors.write_specs plans the
+# episodes first) and root's turn review with root's own adherence review (not hidden); in bn both come with the
+# operator's episodes act. Also: the operator's zero-spend import copies the music make composed locally (from the
+# VCSL samples) into music/<job>/, and the harness's as_imported stand-in rewrites the source's Wan takes at the G5
+# (what the real import leaves, so bn can adopt them).
+EXPECTED_HIDDEN = [
+    (20, "operator", "production/audiovisual/<SLUG>/film/film-01/episode-names.json", "root"),
+    (29, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-drone-2721894598.wav", "compute"),
+    (29, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-phrase-2721894600.wav", "compute"),
+    (29, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-solo-2721894599.wav", "compute"),
+    (29, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/licences.json", "compute"),
+    (30, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-drone-2721894598.wav", "compute"),
+    (30, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-end_sting.wav", "compute"),
+    (30, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-phrase-2721894600.wav", "compute"),
+    (30, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-solo-2721894599.wav", "compute"),
+    (30, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/licences.json", "compute"),
+    (31, "harness", "production/audiovisual/<SLUG>/film_clips/<SLUG>-film-clips-f01/clips/f01s001-1a.mp4", "compute"),
+    (31, "harness", "production/audiovisual/<SLUG>/film_clips/<SLUG>-film-clips-f01/clips/f01s002-2a.mp4", "compute"),
+    (38, "operator", "production/audiovisual/<SLUG>/langs/bn/film/film-01/episode-names.json", "root"),
+    (38, "operator", "production/audiovisual/<SLUG>/langs/bn/quality/episode-review-01.json", "root"),
+]

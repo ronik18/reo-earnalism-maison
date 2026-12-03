@@ -40,8 +40,16 @@ ROLE_SAMPLES = [
     ("root/film/film-01/shots/s01.input.json", "operator"), ("orchestrate.json", "operator"),
     ("root/maison/audiovisual-clearance-evidence.draft.json", "operator"),
     ("root/stills/s01-1.png", "compute"), ("root/film_clips/s01-2a.mp4", "compute"),
-    ("root/music/s01-drone-1.wav", "compute"), ("root/modal-requests/j1.json", "compute"),
+    ("root/music/s01-drone-1.wav", "compute"), ("production/audiovisual/modal-requests/j1.json", "make"),
     ("root/record.json", "make"), ("root/make/quote.json", "make"),
+    # make's own files the real walk shows beside root's reviews and the compute media (P6 Task 4)
+    ("root/quality/shots/review-request-j1-1.json", "make"), ("root/quality/shots/review-requests-j1.json", "make"),
+    ("root/quality/shots/review-sheet-j1-1-1.jpg", "make"), ("root/quality/episode-review-request-01.json", "make"),
+    ("root/langs/bn/stills/adopt-s01-stills-ab12/s01-2--c1.png", "make"),
+    ("root/langs/bn/music/adopt-s01-music-cd34/licences.json", "make"),
+    ("root/film_clips/j2/clips/s01-1a.contact.png", "make"), ("root/film_clips/j2/clips/s01-1a.motion.json", "make"),
+    ("root/music/j3/cue-pick.json", "make"), ("root/film_clips/j2/clips/s01-1a.mp4", "compute"),
+    ("root/music/j3/licences.json", "compute"),
 ]
 
 
@@ -74,11 +82,54 @@ def test_via_of(what, via):
     assert pr.via_of(what) == via
 
 
+# (what, the whole wait text, via): an operator's `what` is the first 60 characters of the wait it answers
+VIA_TEXT_SAMPLES = [
+    ("The operator writes the spoken closing words, exactly as the",
+     "The operator writes the spoken closing words, exactly as the narrator speaks them", "file"),
+    ("closing", "The operator writes the spoken closing words", "file"),
+    ("as_imported", "film-01: the owner watches the whole film", "stub"),
+    ("Write specs/s01.music.json (the operator's creative inpu",
+     "Write specs/s01.music.json (the operator's creative input). The owner confirmed a score arc: the operator's "
+     "own command writes its specs", "cli"),
+    ("Write specs/s01.music.json (the operator's creative inpu",
+     "Write specs/s01.music.json (the operator's creative input).", "file"),
+    ("bn (AI translation): Every scene is accepted: the operator b",
+     "bn (AI translation): Every scene is accepted: the operator bundles the audio (eav.cli bundle-audio)", "stub"),
+    ("bn (AI translation): the operator plans the bn film's episod",
+     "bn (AI translation): the operator plans the bn film's episodes on its own timing", "cli"),
+]
+
+
+@pytest.mark.parametrize("what,text,via", VIA_TEXT_SAMPLES)
+def test_via_of_reads_the_whole_wait(what, text, via):
+    assert pr.via_of(what, text) == via   # "closing" and "as_imported" are their own acts: the text is not read
+
+
+def test_via_of_ignores_a_text_the_what_does_not_start():
+    assert pr.via_of("G2", "Write specs/s01.music.json. The owner confirmed a score arc") == "cli"
+    assert pr.via_of("bn (AI translation): the operator b") is None   # truncated, no text: unclassified
+
+
 def test_via_unknown_is_none_and_every_pattern_used():
     assert pr.via_of("something nobody scripted") is None
+    samples = [*VIA_SAMPLES, *((t if t.startswith(w) else w, v) for w, t, v in VIA_TEXT_SAMPLES)]
     for rx, via in pr.VIA:
-        assert any(re.search(rx, w) and v == via for w, v in VIA_SAMPLES), rx
+        assert any(re.search(rx, w) and v == via for w, v in samples), rx
     assert {v for _, v in pr.VIA} == {"cli", "file", "stub"}
+
+
+# ---------------------------------------------------------------- hidden acts
+def test_hidden_acts():
+    rows = [{"run": 3, "acts": [
+        {"actor": "operator", "what": "w", "wrote": ["p/the-slug/film/film-01/episode-names.json",
+                                                    "p/the-slug/specs/s01.stills.json", "p/the-slug/record.json"]},
+        {"actor": "owner", "what": "G3", "wrote": ["docs/OWNER_TASKS.md"]}]},
+        {"run": 1, "acts": [{"actor": "harness", "what": "as_imported", "wrote": ["r/film_clips/j/clips/a.mp4"]}]},
+        {"run": 2, "acts": []}]
+    assert pr.hidden_acts(rows, "the-slug") == [
+        (1, "harness", "r/film_clips/j/clips/a.mp4", "compute"),
+        (3, "operator", "p/<SLUG>/film/film-01/episode-names.json", "root")]
+    assert pr.hidden_acts(rows)[1][2] == "p/the-slug/film/film-01/episode-names.json"
 
 
 # ---------------------------------------------------------------- classify / category
