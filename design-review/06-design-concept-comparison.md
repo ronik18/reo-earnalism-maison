@@ -22,25 +22,28 @@ Local lab, loopback server, no compression, Lighthouse simulated slow-4G mobile.
 - No horizontal overflow (also at 200% text), one h1 per page, no target under 24 px, visible focus indicator on all tab stops tested, reduced-motion respected, no console errors, no external requests.
 - All 342 images load on scroll with zero failed requests. Some lazy images never load because they are hidden by design (B's cover wall items 9+) or sit in a horizontal shelf (D); the harness's broken-image rule was tightened to count only failed loads (documented in tools/audit.js).
 - Lighthouse accessibility 1.00 on every page. Performance 0.80 to 1.00.
-- LCP after WebP covers, lazy loading, inlined critical CSS (target 2.5 s):
+- LCP in seconds, latest single run after WebP covers, lazy loading, inlined CSS and the 560 px logo (target 2.5 s; noisy, see below):
 
 | Page | A | B | C | D |
 |---|---|---|---|---|
-| Home | 3.8 | 4.7 | 3.2 | 4.6 |
-| Library | 4.5 | 4.1 | 3.7 | 4.2 |
-| Book | 3.6 | 3.9 | 2.9 / 3.6 | 3.6 |
-| Pass | 1.9 | 1.9 | 2.5 | 2.4 |
-| Reader | 2.6 / 2.9 (bn) | 2.6 / 3.9 (bn) | 2.4 (en) / 2.9 | 2.4 / 3.3 (bn) |
+| Home | 3.6 | 4.7 | 3.2 | 3.3 |
+| Library | 4.5 | 2.9 | 3.7 | 3.6 |
+| Book | 3.5 | 3.9 | 2.9 / 3.5 (en) | 3.0 |
+| Pass | 1.9 | 1.8 | 2.4 | 2.0 |
+| Reader | 2.6 / 2.9 (bn) | 2.6 / 3.8 (bn) | 2.4 (en) / 2.9 (bn) | 2.4 / 3.3 (bn) |
 
-Cover optimisation and CSS inlining each moved LCP by only 0 to 0.3 s. A trial with a 560 px lossless logo took A's home from 3.8 s to 2.1 s, but it did not change A's library or B's pages. The remaining weight on those pages is two fonts on the critical path: Source Serif 4 (122 KB) and Noto Serif Bengali (70 KB), plus the 138 KB full-size logo.
+Open issue from this run: C's English reader shows CLS 0.285 (above the 0.1 target) in one run, up from 0.00; it needs a re-measure and a fix before any claim about C's layout stability.
+
+Cover optimisation, CSS inlining and the approved 560 px logo rendition (36 KB instead of 138 KB, applied to all concepts) each moved LCP by roughly 0 to 0.5 s, which is inside the noise: repeated Lighthouse runs on the same unchanged A home page gave 3.8 s and 3.2 s (an earlier single run of 2.1 s was not reproducible and should be disregarded). Treat any single LCP figure here as plus or minus about 0.7 s; a proper comparison needs the median of several runs and field data.
+The remaining weight on content pages is fonts on the critical path: A's home loads about 330 KB of fonts (Source Serif 4 120 KB, Noto Serif Bengali 68 KB, Noto Sans Bengali 46 KB, DM Sans 61 KB, Cormorant 37 KB) because it shows both English and Bengali text.
 
 ## Why not 90
 - Performance is 10% of the score. Even a perfect 10 adds only about 3 points to any concept.
 - Accessibility, reading and mobile are capped by evidence not available here: screen-reader, real-device, other-browser and 400% zoom testing, native-speaker review of Bengali text, and real-user testing.
 - Brand and trust are lower for A, C and D because they depart from the approved Ivory/Burgundy/Gold identity.
 
-## What would move the scores (needs owner decisions)
-1. Approve a 2x-scale rendition of the official logo (a resized copy; the original file is untouched). Trial file `prototypes/shared/logo-560.webp` (36 KB, lossless) is unused until approved. This would bring A's home under 2.5 s.
+## What would move the scores
+1. (Done, approved 2026-12-03) A 560 px lossless rendition of the official logo is used everywhere; `logo.png` and the full-size WebP are untouched.
 2. Approve serving fewer font files on the first screen (subset or swap Source Serif 4 on non-reader pages), or accept a different typeface for excerpts. Subsetting Noto or Source fonts needs a licence check of the OFL reserved font names.
 3. Native-speaker review of C's Bengali interface labels.
 4. A small real-user test with a screen reader and a phone.
