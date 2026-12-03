@@ -95,6 +95,21 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .scrub{height:24px;background:linear-gradient(rgba(251,246,236,.3),rgba(251,246,236,.3)) center/100% 6px no-repeat;border-radius:0}.scrub i{top:9px;bottom:auto;height:6px}.scrub b{top:4px}
 
 .screen .still{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.screen .still h2{font-size:clamp(2rem,3.8vw,3.4rem);max-width:7em}
+/* book and pass pages */
+.book{border-bottom:3px solid transparent;border-image:var(--foil) 1}
+.book .cover{padding:10px}
+.book .cover img{outline:1px solid var(--gold-line);outline-offset:6px}
+.pass .status.cloth{border-left:0;padding:48px 40px;color:var(--paper)}
+.pass .status.cloth::before{left:16px;top:16px;right:16px;bottom:16px;width:auto;opacity:1;background:none}
+.pass .status.cloth h2,.pass .status.cloth .eyebrow,.pass .status.cloth .state,.pass .status.cloth .fine,.pass .status.cloth .proto{color:var(--paper)}
+.pass .status.cloth .btn{background:var(--paper);color:var(--binding)}
+.pass .status.cloth .btn:focus-visible{outline-color:var(--gold-on-binding)}
+.row6 a{display:block}
+/* header survives larger text: wrap rather than overflow */
+.head .wrap{flex-wrap:wrap}
+.nav{flex-wrap:wrap}
+/* seven nav links no longer fit in one row at 861 to 1040 px: use the menu button there too */
+@media (min-width:861px) and (max-width:1040px){.nav,.head-end .signin{display:none}.menu-btn{display:inline-flex;align-items:center}.head .wrap{gap:12px}.head-end .btn{padding:0 14px;font-size:.9375rem}.nav.open{display:flex;position:absolute;left:0;right:0;top:76px;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--gold-line);padding:8px var(--gutter) 16px;z-index:30;margin:0}.nav.open a{min-height:48px;border-bottom:1px solid rgba(181,141,63,.35)}.head{position:relative}}
 @media (max-width:900px){.cloth{padding:36px 20px}.listen{grid-template-columns:minmax(0,1fr);gap:36px}.listen>div:first-child{max-width:260px;margin:0 auto}.watchgrid{grid-template-columns:minmax(0,1fr)}.screen{aspect-ratio:4/3}.screen .still{grid-template-columns:1fr;justify-items:center;padding:0 6%}.screen .still h2{display:none}.screen .still img{justify-self:center;height:56%;margin-top:6%}.cc{left:50%;max-width:90%;bottom:74px;font-size:.9375rem}.wave{gap:2px}.wave i{min-width:1px}.deck{gap:12px}.rule li button{grid-template-columns:32px minmax(0,1fr) auto}}
 @media (max-width:900px){.cloth[style*='padding:40px']{padding:20px!important}.screen{aspect-ratio:1/1}.screen .still img{height:46%;margin-top:7%}.bigplay{top:34%;width:64px;height:64px}.cc{bottom:84px}}
 @media (max-width:900px){.screen .still img{display:none}.screen .still h2{display:block;font-size:1.75rem;text-align:center;margin:-34% 0 0;max-width:none}.bigplay{top:46%}}
