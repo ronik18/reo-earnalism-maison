@@ -125,3 +125,13 @@ background-image:
  repeating-linear-gradient(90deg,rgba(122,90,30,.035) 0 1px,transparent 1px 34px),
  radial-gradient(ellipse at 50% 0,transparent 55%,rgba(122,90,30,.10) 100%)}
 .head,.foot{position:relative}
+/* Logo: larger, prominently readable (pixels unchanged, scaled from the 560px master) */
+.head .wrap{min-height:112px}.logo{min-height:84px}.logo img{height:84px;width:auto}
+.nav.open{top:100%!important}
+@media (max-width:860px){.head .wrap{min-height:84px}.logo{min-height:60px}.logo img{height:60px}}
+@media (max-width:600px){.head .wrap{min-height:76px}.logo img{height:52px}}
+@media (max-width:359px){.logo img{height:46px}}
+@media (min-width:1041px){.head .wrap{gap:12px;flex-wrap:nowrap}.nav{margin-left:0;gap:0;flex-wrap:nowrap}.nav a{padding:0 12px}.head-end .signin{padding:0 8px}.head-end .btn{padding:0 16px}}
+@media (min-width:861px){.head .wrap{min-height:128px}.logo{min-height:100px}.logo img{height:100px}}
+@media (max-width:860px){.logo img{height:68px}.logo{min-height:68px}.head .wrap{min-height:92px}}
+@media (max-width:600px){.logo img{height:58px}.logo{min-height:58px}.head .wrap{min-height:80px}}
