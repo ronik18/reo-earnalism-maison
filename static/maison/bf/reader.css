@@ -16,7 +16,13 @@ body[data-route=reader] .rd-aa-chip{font:600 1rem/1 var(--bf-f-ui,'DM Sans',syst
 body[data-route=reader] .rd-where{display:none}
 body[data-route=reader] .rd-view-toggle[hidden]{display:none!important}
 @media (max-width:639px){body[data-route=reader] .reader-toolbar .rd-view-toggle{display:none}}
-@media (max-width:479px){body[data-route=reader] .rd-aa-chip{display:none}}
+/* narrow phones: the tools stay on one row under Back / title / logo (two toolbar rows in all): compact pills, and
+   comfort shows as its Aa chip with the label kept for assistive tech */
+@media (max-width:479px){
+body[data-route=reader] .reader-toolbar .reader-tools .reader-tool{padding:0 8px;font-size:.8125rem;line-height:1.1;width:auto;white-space:nowrap}
+body[data-route=reader] .reader-toolbar .rd-aa{min-width:44px;padding:0 6px}
+body[data-route=reader] .reader-toolbar .rd-aa-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
 
 /* ------------------------------------------------------------------ the desk (book view) */
 body[data-route=reader] .rd-desk{display:none}

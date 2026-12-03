@@ -139,3 +139,6 @@ footer.bf-foot{display:block;max-width:none;margin:0;padding:64px 0 40px;border-
 @media (max-width:860px){.bf-foot .bf-cols{grid-template-columns:repeat(3,minmax(0,1fr))}.bf-foot .bf-cols>div:first-child{grid-column:1/-1}}
 @media (max-width:600px){.bf-foot .bf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* focused header (Read, Listen, Watch) on narrow phones: a compact logo (the same artwork, cropped and scaled by --s;
+   the pixels are not altered) so row one stays one control high */
+@media (max-width:479px){body.bf.room-focused .room-top .room-logo-mini{--s:.1}}
