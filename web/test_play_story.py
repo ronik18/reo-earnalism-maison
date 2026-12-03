@@ -935,3 +935,12 @@ class InsecureContributorsLinkTests(_CreditBase, TestCase):
             self.assertEqual(len(lines), 1)
             self.assertNotIn('insecure.example', lines[0])
             self.assertIn('rel="license noopener"', lines[0])
+
+
+class CreditOutsideIslandTests(_CreditBase, TestCase):
+    def test_play_credit_sits_outside_the_hydrated_story_island(self):
+        html = self.client.get(self.path).content.decode()
+        island = html[html.index('<div id="story-island">'):]
+        island = island[:island.index('</div>')]
+        self.assertNotIn('text-source', island)
+        self.assertEqual(len(self.credit_lines(html)), 1)
