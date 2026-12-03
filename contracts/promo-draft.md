@@ -4,7 +4,7 @@ Written by the audiovisual toolkit (`eav make`, `eav promo`) for local review on
 
 Location: `make/promo/<lang>/draft-NNN/promo.json`, with `promo.sha256` (the manifest's sha256) beside it. A draft folder is never overwritten; a changed input makes a new draft.
 
-Per language, cut from the film the owner approved at G5 (`film-01` only; one draft set per film is pending for multi-film titles):
+Per language, one draft set per film, named by film index, each cut from that film as the owner approved it at G5: a single-film title's set sits at the top of `draft-NNN/` with the manifest keys below; a title of several films has each set in `draft-NNN/film-NN/` and its one manifest lists them under `films` (each `target`, `dir`, `film`, `rubric`, `assets`, files relative to `dir`) in place of the top-level `film`, `rubric` and `assets`, its problems each starting with `film-NN: `; the one review per language binds every film's set:
 
 | Asset key | File | Shape |
 |---|---|---|
