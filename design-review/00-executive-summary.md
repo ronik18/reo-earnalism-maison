@@ -31,7 +31,7 @@ Measured on B+F (local lab; Lighthouse simulated mobile; not field data):
 
 - Book and Pass were measured later with a median of 3 runs on the gzip server; their Lighthouse accessibility, best-practices and CLS were not run, but the axe and layout audit of all eight B+F pages found no issues. Book LCP is 2.63 s (runs 2.33, 2.63, 2.63), just over the 2.5 s target.
 - Home (4.8 s before, 3.0 s now) and library (4.2 s before, 3.16 s now) LCP improved but are still over the 2.5 s target. Home and library figures are medians of 3 runs on a gzip server; the other rows are single earlier runs on an uncompressed server, so they are not directly comparable. See `08-performance-review.md`.
-- axe-core audit of B+F pages found no violations at 1440, 390 and 320 px (it did flag a missing `h1` on the reader, now fixed).
+- axe-core and layout audit of all eight B+F pages (home, library, book, pass, reader, scroll reader, listen, watch) found no issues at 1440, 390 and 320 px, 200% text and reduced motion. The audit earlier flagged a missing `h1` on the reader and a header overflow at 200% text after the Pass link was added; both are fixed.
 - Page-turn smoothness, 4x CPU throttle, 4 turns: desktop 8 of 294 frames over 33 ms (was 69 of 233 before optimization); mobile 1 of 300; home scroll 0. Details, causes and the backend review are in `08-performance-review.md`. An earlier figure of 5 of 296 was invalid and has been corrected there.
 - Listen and Watch playback is simulated. Reader text is an excerpt typed from memory.
 
@@ -44,13 +44,13 @@ Measured on B+F (local lab; Lighthouse simulated mobile; not field data):
 ## Deliverables
 
 - Audit: `01-production-ui-audit.md` (70 captures, 11 findings; partly visual review, partial measurements).
-- Concepts: `prototypes/concept-{a,b,c,d}/`, each with pages at desktop and mobile and a `NOTES.md`; screens in `screenshots/`; gallery `comparison-gallery/index.html`; evidence in `evidence/`; tooling in `tools/` (see its README).
-- Comparison and recommendation: `06-design-concept-comparison.md` (covers A to D only; E, F, G and B+F are not yet added to its table).
+- Concepts: `prototypes/concept-{a,b,c,d}/` and the chosen `prototypes/concept-bf/` (home, library, book, pass, reader, scroll reader, listen, watch), each with pages at desktop and mobile and a `NOTES.md`; screens in `screenshots/`; gallery `comparison-gallery/index.html` (production, A to D and B+F side by side, plus the B+F-only Listen, Watch and 3D reader screens); evidence in `evidence/`; tooling in `tools/` (see its README).
+- Comparison and recommendation: `06-design-concept-comparison.md` (A to D and B+F; E, F and G are not scored).
 - Performance and backend review: `08-performance-review.md`.
 
 ## Recommendation
 
-The owner has chosen **B+F**. Before implementation: fix the home and library LCP, score B+F on the rubric, and get owner approval for the deviations from DESIGN.md listed below. For reference, the earlier recommendation was to use **B as the base**: no identity change, best trust and usability. Borrow from C the Bengali-first titles and margin-notes reader, and from D "today's quiet page" and fading reader chrome. A, C and the rest of D need an owner decision on rebrand (they depart from the Ivory/Burgundy/Gold identity). First fix B's slow home and library pages.
+The owner has chosen **B+F**. Before implementation: get owner approval for the deviations from DESIGN.md listed below, and re-measure home and library LCP (3.0 s and 3.16 s, accepted for the prototype but over the 2.5 s target) on a real device or the production CDN. For reference, the earlier recommendation was to use **B as the base**: no identity change, best trust and usability. Borrow from C the Bengali-first titles and margin-notes reader, and from D "today's quiet page" and fading reader chrome. A, C and the rest of D need an owner decision on rebrand (they depart from the Ivory/Burgundy/Gold identity).
 
 ## Not done / needs owner or outside evidence
 
