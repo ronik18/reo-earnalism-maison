@@ -25,6 +25,19 @@ Chromium (Playwright), CPU throttled 4x, frame times from `requestAnimationFrame
 5. **Less script and fewer font preloads.** `bf.js` went from 10.3 KB to 6.4 KB by removing library and reader code that Listen and Watch never ran. Each page now preloads only the fonts it shows above the fold.
 6. **Accessibility fix found by the audit:** the reader page had no `h1`. It now has one.
 
+## Home and library LCP (added later)
+
+Lab, Lighthouse simulated mobile, median of 3 runs (runs agreed within ~10 ms). The "before" runs used a plain server that does not compress; the "after" runs used `tools/serve-gzip.js`, which gzips text as production would, so part of the gain is compression and not only the page changes.
+
+| Page | LCP before | LCP after | FCP after | Perf score | Transfer |
+|---|---|---|---|---|---|
+| Home | 4.8 s | 3.0 s | 1.95 s | 0.81 to 0.93 | 721 KB to 404 KB |
+| Library | 4.2 s | 3.16 s | 2.25 s | 0.84 to 0.91 | 793 KB to 487 KB |
+
+Changes: preload only the headline font (Cormorant) so the other fonts stop competing for bandwidth; `content-visibility:auto` on below-the-fold home sections and on library cards after the first row (their fonts and images are not fetched during first load); two more library covers lazy-loaded. Like-for-like on the plain server, the preload and deferral changes alone took home from 4.8 s to 3.3 s. Library filters, search and the empty state, layout at 1440, 390 and 320 px, and image loading were re-checked after the change.
+
+**Both pages are still over the 2.5 s target.** The remaining gap is mostly first paint (FCP about 2 s), which comes from the HTML, then stylesheet, then paint chain over the simulated slow connection. Not yet tried: inlining the critical part of `luxe.css`, and trimming the large inline style block in each page.
+
 ## Not done or not verified
 - Real-device and real-GPU testing. Headless software rendering understates what a phone GPU does well and overstates what it does badly.
 - Lighthouse scores were not re-compared in this pass beyond the audit run; compare them only with the noise caveat above.
