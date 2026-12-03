@@ -1,0 +1,42 @@
+{
+ "schema": "eav.quality/1",
+ "categories": {},
+ "lines": 12,
+ "minutes": 3.2,
+ "expressive": false,
+ "voice_medians": {
+  "narrator": {
+   "rate": 11.0,
+   "level": -22.0
+  }
+ },
+ "score": 70.0,
+ "flagged": [
+  {
+   "unit_key": "s01-003",
+   "voice": "narrator",
+   "chars": 120,
+   "rate": 11.0,
+   "flags": [
+    {
+     "category": "dropout",
+     "detail": "3.0 s silence inside the line (over 1.6 s)"
+    }
+   ],
+   "action": "redo"
+  },
+  {
+   "unit_key": "s01-004",
+   "voice": "narrator",
+   "chars": 120,
+   "rate": 11.0,
+   "flags": [
+    {
+     "category": "abrupt_end",
+     "detail": "take ends at -18 dB (cut mid-sound)"
+    }
+   ],
+   "action": "redo"
+  }
+ ]
+}
