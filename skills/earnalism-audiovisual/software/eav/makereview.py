@@ -11,7 +11,8 @@ writes either event.
                                    `fail` or `not_run` of that report and the rubric allows it (never a label.* item).
   --slot promo --lang L            the latest promo draft manifest of that language (read-only without --record).
                                    `--record --sha S --by OWNER --quote "words"` records make/promo_reviewed for the
-                                   exact manifest, only while it is a `draft` (never a blocked one).
+                                   exact manifest, only while it is a `draft` (never a blocked one). The manifest lists
+                                   one draft set per film of the title, so one review covers every film's drafts.
 
 `--root` is the title root that holds the report or the drafts (a derived language's child root for its own film). A
 waiver binds the report's sha256, and the report names the rubric's sha256 and the film's: if either input changes
@@ -134,9 +135,10 @@ def latest_manifest(root, lang):
 
 
 def record_promo(rec, root, lang, sha, by, quote) -> dict:
-    """Record make/promo_reviewed for the newest draft manifest of `lang`. ValueError (nothing recorded) when --by or
-    --quote is blank, there is no draft, `sha` is not its sha256 (a stale manifest), its sidecar disagrees, or it is not
-    a `draft` (a blocked manifest is not reviewed: it is fixed)."""
+    """Record make/promo_reviewed for the newest draft manifest of `lang` (it binds every film's draft set the manifest
+    lists, through its sha256). ValueError (nothing recorded) when --by or --quote is blank, there is no draft, `sha` is
+    not its sha256 (a stale manifest), its sidecar disagrees, or it is not a `draft` (a blocked manifest is not reviewed:
+    it is fixed)."""
     _words(sha, by, quote)
     doc, current, side, _ = latest_manifest(root, lang)
     if doc is None:
@@ -235,8 +237,11 @@ def cmd_make_review(args) -> int:
         raise stop(f"there is no promo draft of {lang} yet", f"{cli.PROG} make --root {root}")
     print(f"make-review promo: the newest draft of {lang} (draft {doc.get('n')}), manifest sha256 {sha}, status {doc.get('status')}")
     print(f" manifest {path}")
-    for kind, a in sorted((doc.get("assets") or {}).items()):
-        print(f" {kind}: {a.get('file')} sha256 {a.get('sha256')}")
+    sets = doc.get("films") if isinstance(doc.get("films"), list) else [doc]   # one set per film, named by film index
+    for e in sets:
+        sub = f"{e.get('dir')}/" if e is not doc else ""
+        for kind, a in sorted(((e.get("assets") if isinstance(e, dict) else None) or {}).items()):
+            print(f" {kind}: {sub}{a.get('file')} sha256 {a.get('sha256')}")
     for p in doc.get("problems") or []:
         print(f" PROBLEM: {p}")
     cmd = owner_command(root, "promo", lang=lang, sha=sha)

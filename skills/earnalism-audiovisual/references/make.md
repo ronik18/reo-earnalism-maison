@@ -91,6 +91,12 @@ narrator says them. It is one string for the title's source language, not a per-
   the source.
 - **Absent or blank:** make waits on the operator, who writes `"closing"` in `orchestrate.json` (a frames wait); then make
   splits. It never invents one. The quote prices those frames only once the key exists.
+- **Before the first quote (P6).** On a title marked `make/p6_aware` (journalled on make's first run of the title, before
+  any `make/quote_decided`; the same first-run rule as `make/p4_aware`) whose narration runs through the loop, this
+  operator wait comes at stage `quote`, after the owner's input confirmations and before the owner's first G2: the first
+  quote the owner decides already prices the closing's characters, so G2 never reopens for them. The wait text names the
+  same `"closing"` key and ends "so the whole-run quote prices them before the owner decides it (G2)". A title without
+  the marker (every committed golden) keeps the frames wait after G2 at `narration`, word for word.
 - **A derived language** has no `"closing"` here: its title, author and closing come only from `translations[lang]` of the
   corrected export (the child root's `source.json`), and a missing one is a wait naming the field and `translations[lang]`.
   The source language's `orchestrate.json` values are not reused for it.
@@ -263,10 +269,12 @@ How a P5-aware title differs, in one place. The items and their thresholds are i
   gate `None`, `waiting.review: "rubric"`, on the first failing item's fixer, the text naming the report, its sha256 and every open item's fix.
   The owner's `make-review --slot rubric --waive` of a waivable item (bound to that report's sha256) lifts only that item; label items are never
   waivable. A clean report adds "a proposal, not an approval" to the usual G5 wait.
-- **The promo stage.** After a language's G5, `make` cuts the trailer, the film-cut reel and the thumbnail in-process
-  (`make/promo_drafted`), then waits on the owner: `waiting.review: "promo"`, gate `None`, text "The owner reviews the drafts in `<dir>` (nothing is
+- **The promo stage.** After a language's G5, `make` cuts the trailer, the film-cut reel and the thumbnail of every film in-process, one
+  draft set per film named by film index (one film: the set at the draft's top, as before; several: `film-NN/` inside the one draft) and one
+  manifest per language (`make/promo_drafted`), then waits on the owner: `waiting.review: "promo"`, gate `None`, text "The owner reviews the drafts in `<dir>` (nothing is
   uploaded, staged or published): `make-review --root R --slot promo --lang L --record --sha S --by OWNER --quote "..."`". A blocked manifest waits on
-  root and names its problems. One owner review per language blocks G6 and is never inherited; the G6 rows then read as before.
+  root and names its problems. One owner review per language (covering every film's set, bound to the manifest's sha256) blocks G6 and is
+  never inherited; the G6 rows then read as before.
 - **State.** `waiting.review` (absent, `null`, `"rubric"` or `"promo"`) and a `review` block `{lang: {rubric: {path, sha256, verdict}, promo:
   {path, sha256, status}}}`; both are informational and never read for a gate (the record's events are).
 - **The command.** `make-review` is in the command table above and is **owner only** to record: its `--by` and `--quote` text is the owner's, not a
@@ -285,12 +293,28 @@ is the sha256 of the quote without its own `sha256`, so the same inputs give the
 | `langs[]` | one row per language: `lang`, `role` (`source`/`translation`), `ai_translation`, `label`, `credits` (or `null` with `status: "pending_p4"`) |
 | `month` | the calendar month the quote was read in; it is in the sha, so a quote read in one month does not match `--sha` in the next (recompute and read again) |
 | `eleven` | `credits` (sum of the known ones), `monthly`, `used_this_month`, `open`, `floor`, `available`, `fits` |
-| `films[]` | per film: `basis` (`provisional` or `measured`), `estimate_sha256`, `figure_usd`, `figure_cu`, `split` (Modal/Colab); the same `cli._film_estimate` the film-estimate hold uses, not a parallel calculation |
-| `modal` | `usd`, `title_cap`, `title_spent`, `month_cap`, `month_spent`, `fits` |
+| `films[]` | per film: `basis` (`provisional` or `measured`), `estimate_sha256`, `figure_usd`, `figure_cu`, `split` (Modal/Colab); the same `cli._film_estimate` the film-estimate hold uses, not a parallel calculation; on a P6-aware title also `worst_usd` (below) |
+| `modal` | `usd`, `title_cap`, `title_spent`, `month_cap`, `month_spent`, `fits`; on a P6-aware title also `worst_usd`, `own_spent`, `minimum_usd` (below) |
 | `colab` | `cu`, `title_cap`, `title_used`, `month_cap`, `month_used`, `fits` |
 | `inputs` | present only when the title has a creative-input proposal: `style_pack` (`id`, `version`, `sha256`, `confirmed`), `cast` (`sha256`, `confirmed`, `voices`: ElevenLabs credits per voice from `autocast.credits_by_voice`; `[]` until confirmed) and `score` (`sha256`, `confirmed`, `route`, `jobs`, `usd`, `cu`, `basis`, `split`). A title with no proposal has no `inputs` key, so its quote and sha are as before P3 |
 | `wall_hours` | GPU seconds plus narration at the narrator's characters per second |
 | `complete`, `missing[]` | `missing` names exactly what is unpriced |
+
+**The decided figure bounds the router (P6, root ruling F6).** On a title marked `make/p6_aware` the Modal figure the
+owner decides is an upper bound on what the router can reserve for the planned jobs. Each planned job (the film's
+stills chunks and film_clips sessions, and a confirmed arc's ace-step music) is priced at
+`filmestimate.router_worst_usd`: the worst case `modal_run.plan` gives the job the build writes (the figure
+`orchestrate.choose_route` admits and `modal-request` reserves), and `split` routes the jobs at that worst case, so a job
+whose worst case does not fit what the title has left goes to Colab exactly as the router sends it. Each film carries
+`worst_usd` (its jobs' worst case plus the reserve, which fix jobs never pass: `--within-reserve`); `figure_usd` and
+`figure_cu` stay the R1-minimum figure with the sha film-estimate binds, printed as `minimum plan ..., for information`.
+The cap check (`fits`) is against the worst case. A quote taken after spending takes the films' own Modal rows
+(`cli._film_modal_usd`: pending at their worst case, settled at what they cost) out of the title's spend before the
+split and out of the figure after it: `modal.usd` is the worst case less `own_spent`, never below 0, so `title_spent` plus
+`usd` is the decided figure and nothing is counted twice. `drift` reopens G2 when a film's `worst_usd` rises above the
+decided one. The bound is for the planned jobs; an approved shot plan larger than the R1-minimum plan builds larger
+jobs, which the router still admits only inside the caps. A title without the marker keeps its pre-P6 numbers, quote
+and sha256.
 
 Cap sources (never typed into make code; a test greps `eav/make*.py` for the literals):
 

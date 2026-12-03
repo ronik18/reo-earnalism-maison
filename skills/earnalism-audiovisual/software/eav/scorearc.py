@@ -205,10 +205,11 @@ def edge_cues(arc, episodes_plan, starts_s, length_s) -> list:
     return sorted(out, key=lambda c: (c["at_s"], c["kind"]))
 
 
-def music_jobs(arc, plan, rates) -> list:
+def music_jobs(arc, plan, rates, worst=False) -> list:
     """One priced job per scene music_spec that is not None, priced as the build prices them (derive_compute, then
     budget.gpu_seconds, modal_run.usd_estimate and budget.forecast through filmestimate._price). [] for the vcsl and
-    existing routes, which price nothing. ValueError naming rates.json when it has no measured music rate."""
+    existing routes, which price nothing. ValueError naming rates.json when it has no measured music rate. `worst` adds
+    each job's worst_usd (filmestimate.router_worst_usd: what the router may reserve for it)."""
     if arc.get("route") != ROUTE_PAID:
         return []
     jobs = []
@@ -218,5 +219,5 @@ def music_jobs(arc, plan, rates) -> list:
         if spec is None:
             continue
         compute = colab_jobs.derive_compute("music", spec, rates, len(spec["items"]))
-        jobs.append(filmestimate._price(compute, rates, [sid], f"{sid}-music"))
+        jobs.append(filmestimate._price(compute, rates, [sid], f"{sid}-music", worst))
     return jobs

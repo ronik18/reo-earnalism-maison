@@ -57,13 +57,14 @@ def small_spec() -> dict:
     return sp
 
 
-def make_film(path: Path, seconds: float = SECONDS):
-    """testsrc2 picture and gated pink noise sound (loud inside the sentences, silent between), AAC in an mp4."""
+def make_film(path: Path, seconds: float = SECONDS, seed: int = 1):
+    """testsrc2 picture and gated pink noise sound (loud inside the sentences, silent between), AAC in an mp4; `seed` is
+    the noise's (another seed, another film's sound)."""
     gate = "+".join(f"between(t,{a},{b})" for _, a, b in UNITS)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"testsrc2=s={SIZE[0]}x{SIZE[1]}:r={FPS}:d={seconds}",
-                    "-f", "lavfi", "-i", f"anoisesrc=d={seconds}:c=pink:r=48000:a=0.3:seed=1", "-af",
+                    "-f", "lavfi", "-i", f"anoisesrc=d={seconds}:c=pink:r=48000:a=0.3:seed={seed}", "-af",
                     f"volume='min(1,{gate})':eval=frame,aformat=channel_layouts=stereo", "-threads", "1", "-fflags", "+bitexact", "-flags:v", "+bitexact", "-flags:a", "+bitexact",
                     "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
                     "-shortest", str(path)], check=True)
@@ -128,3 +129,89 @@ def skip_unless_recorded(rec: dict):
     if pillow_block() != pillow:
         pytest.skip(f"byte pin recorded with Pillow {pillow}; this run is on {pillow_block()}: the raster of another "
                     "Pillow, FreeType or raqm build legitimately differs (determinism and structure are still asserted)")
+
+
+# ------------------------------------------------------------------------------------------------ a title of several films
+SCENES = ["s01", "s02", "s03", "s04"]
+TITLE = "A Test Title"
+
+
+def _still_png(path: Path, seed: int) -> Path:
+    """A deterministic gradient picture standing in for an owner-picked still."""
+    from PIL import Image
+    w, h = 320, 180
+    img = Image.new("RGB", (w, h))
+    px = img.load()
+    for x in range(w):
+        for y in range(h):
+            px[x, y] = ((x * 255 // w + seed * 40) % 256, (y * 255 // h) % 256, (x + y + seed * 17) % 256)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path)
+    return path
+
+
+def build_title(tmp_path, films=2, lang="en", derived=False, name="title") -> SimpleNamespace:
+    """A finished title of `films` films, each the tiny film (film-NN with noise seed NN, so the films' sound and every
+    cut of them differ) with its sentence timing, scene clauses, shot spans, episodes plan and cards, every film approved by the owner
+    (G5), an owner-picked still per film, a plan.json naming the films and a source.json with the title. A derived
+    language (`derived`) is an AI-translation root. The record stand-in records events like Record.event."""
+    from eav import colab_jobs
+    root = Path(tmp_path) / name
+    root.mkdir(parents=True)
+    arts, events, stills = [], [], {}
+    for i in range(1, films + 1):
+        t = f"film-{i:02d}"
+        fdir = root / "film" / t
+        mp4 = fdir / f"{t}.mp4"
+        make_film(mp4, seed=i)
+        (fdir / "timing.json").write_text(json.dumps({"units": timing()}), encoding="utf-8")
+        (fdir / "shots").mkdir()
+        for sid in SCENES:
+            rows = [{"start": a, "end": b, "text": TEXTS[k]} for k, a, b in UNITS if k.startswith(sid + "-")]
+            (fdir / "shots" / f"{sid}.input.json").write_text(json.dumps({"timing": rows}), encoding="utf-8")
+        (fdir / "episodes.plan.json").write_text(json.dumps({**episodes_plan(), "film": i}), encoding="utf-8")
+        film.cards(TITLE, "An Author", fdir / "cards", language=lang)
+        sha = sha256_file(mp4)
+        spans = [{"scene_id": s, "n": n, "start": a, "end": b} for s, n, a, b, _ in SHOTS]
+        arts.append({"kind": "film", "path": mp4.relative_to(root).as_posix(), "sha256": sha, "bytes": mp4.stat().st_size,
+                     "meta": {"target": t, "stills": {}, "shot_spans": spans, "scenes": list(SCENES)}})
+        png = _still_png(root / "stills" / f"j{i}" / "s02-2.png", seed=i)
+        psha = sha256_file(png)
+        arts.append({"kind": "stills", "path": png.relative_to(root).as_posix(), "sha256": psha,
+                     "bytes": png.stat().st_size, "meta": {"job_id": f"j{i}", "model": {"repo": colab_jobs.STILLS_REPO}}})
+        stills[t] = {"job_id": f"j{i}", "key": "s02-2", "sha256": psha, "path": png, "score": 95.0}
+        events.append({"at": f"2026-12-02T1{i}:00:00+00:00", "stage": "episodes", "result": "owner_approved",
+                       "detail": {"target": t, "film": i, "mp4_sha256": sha, "episodes_sha256": "e" * 64}})
+    (root / "plan.json").write_text(json.dumps({"plan": {"films": [{"scenes": [{"scene_id": s} for s in SCENES]}
+                                                                   for _ in range(films)]}}), encoding="utf-8")
+    src = {"title": TITLE, **({"ai_translation": True, "translations": {lang: {"title": TITLE}}} if derived else {})}
+    (root / "source.json").write_text(json.dumps(src), encoding="utf-8")
+    data = {"artifacts": arts, "events": events, "source": {"language": lang, "ai_translation": derived}}
+    rec = SimpleNamespace(root=root, data=data, stills=stills, lang=lang)
+
+    def event(stage, result, detail=None):
+        data["events"].append({"at": "2026-12-03T09:00:00+00:00", "stage": stage, "result": result, "detail": detail or {}})
+    rec.event = event
+    return rec
+
+
+def title_inputs(rec):
+    """The patches a built title's promo inputs need beside its files: its stems (none), its shot scores, and the
+    owner-picked still of each film (thumbnail.pick reads the pick records a stand-in does not keep)."""
+    from contextlib import ExitStack
+    from unittest import mock
+    from eav import shotscore, thumbnail
+    scores = {f"{s}-{n}": {"total": sc} for s, n, _, _, sc in SHOTS}
+    stack = ExitStack()
+    stack.enter_context(mock.patch.object(promo, "used_of", lambda r, root, target: {"stems": [], "stills": []}))
+    stack.enter_context(mock.patch.object(shotscore, "read_scores", lambda root, n: scores))
+    stack.enter_context(mock.patch.object(thumbnail, "pick", lambda r, root, target, sc: dict(rec.stills[target])))
+    return stack
+
+
+def small_spec_file(dirpath) -> Path:
+    """small_spec() written as a spec file (the build and the staleness check read the spec by path)."""
+    p = Path(dirpath) / "promo-small.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(small_spec(), indent=1), encoding="utf-8")
+    return p

@@ -1,0 +1,693 @@
+"""The P6 pilot (a dry, offline, end-to-end rehearsal of one synthetic title in en and bn): the harness hooks it needs.
+
+Task 2: the hooks (frames=, real_caps=, the setup list, act(), the spoken-closing act). Task 3: leg B, the walk of the
+export with translations[bn] from the first make run to the owner's G6 (pilot_walk, the module fixture `piloted`). The
+audit, the classification, leg A and the report are later tasks. No spend, no network (tests/conftest.py blocks the network for every test_make* module)."""
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+from eav import budget, cli, compose, eleven, make, makequote, makestate, narrorder
+from eav.record import Record
+
+from tests._makeharness import FIXTURES, OWNER, REPO, REPO_AV, Harness, network_blocked
+from tests._pilotlegs import leg_a, pilot_harness, words_variant
+from tests._pilotreport import (CLASSES, GAPS, HITM_CATEGORIES, STANDINS, category, classify, diff, hidden_acts,
+                                human_touches, role_of, setup_rows, snapshot, via_of)
+from tests.test_make_golden import assert_matches_golden, tree_hashes
+
+PILOT = "pilot-lantern-ferry"
+FRAMES_PILOT = {k: v for k, v in json.loads((FIXTURES / PILOT / "frames.json").read_text(encoding="utf-8")).items()
+                if k != "closing"}   # title and author only: the spoken closing is the operator's wait
+
+
+def test_drive_is_step_plus_act(tmp_path):
+    h = Harness(tmp_path, "the-selfish-giant")
+    rows = []
+    for _ in range(80):
+        row = h.step()
+        rows.append(row)
+        if row["gate"] == "G6" and row["waiting_on"] == "owner" or not h.act(row):
+            break
+    assert_matches_golden(h, rows)   # the committed golden, unchanged
+
+
+def test_setup_lists_every_preplaced_file(tmp_path):
+    h = Harness(tmp_path, PILOT, ["en", "bn"], p4=True, real_caps=True, frames=FRAMES_PILOT, p6=True)
+    placed = {p.relative_to(h.d).as_posix() for p in h.d.rglob("*") if p.is_file()}
+    assert placed == {s["path"] for s in h.setup}
+    assert {s["role"] for s in h.setup} <= {"operator", "root", "harness"}
+
+
+def test_real_caps_are_read_not_typed(tmp_path):
+    before = (REPO_AV / "rates.json").read_bytes()
+    h = Harness(tmp_path, PILOT, ["en", "bn"], real_caps=True, frames=FRAMES_PILOT, p6=True)
+    prod, tmp = json.loads(before), json.loads(h.rates.read_text())
+    for k in ("modal_month_cap_usd", "modal_title_cap_usd", "eleven_redo_share"):
+        assert tmp[k] == prod[k]
+    assert (REPO_AV / "rates.json").read_bytes() == before
+
+
+def test_frames_without_closing_waits_on_the_operator(tmp_path):
+    h = Harness(tmp_path, PILOT, ["en", "bn"], p4=True, real_caps=True, frames=FRAMES_PILOT, p6=True)
+    assert "closing" not in json.loads((h.root / "orchestrate.json").read_text())
+    rows = h.drive(until_gate="G3", stop=lambda r: "spoken closing words" in r["next"])
+    assert rows[-1]["waiting_on"] == "operator" and rows[-1]["gate"] is None
+    assert rows[-1]["stage"] == "quote" and not [r for r in rows if r["gate"] == "G2"]   # P6: before the first G2
+    assert h.actors.operator_acts(rows[-1]["next"]) and h.log[-1]["what"] == "closing"
+
+
+# ------------------------------------------------------------------------------------------------ Task 3: leg B
+LEG_B = "mx"   # leg B: the Maison export carrying translations[bn] (leg A, the text front door, is "text"; Task 6)
+G6_END = ("publish", "G6", "owner", None)   # the staged bundle awaiting the owner: nothing past it runs
+# the owner's waits as design section 4.7 orders them for an en source with a derived bn: the three P3 confirms, G2 on
+# the provisional quote, G3, G2 again on the measured quote, the stills pick, G5; then bn's own G3 and G5 (no standing
+# approval); then G6. Hard-coded here, never read from a golden.
+# F2 (P6 Task 3, FIXED by root's ruling, make asks the closing first): the operator's spoken-closing wait used to come
+# after the first G2, and the closing's characters raised the quote so G2 reopened before order 1. A P6-aware title
+# (Harness(p6=True), make/p6_aware) now waits on the operator for the closing after the three confirms and before the
+# first G2, at stage "quote", so the first quote prices it and G2 is decided once before order 1
+# (test_leg_b_g2_does_not_reopen_for_the_closing).
+DESIGNED_OWNER_ORDER = ["confirm", "confirm", "confirm", "G2", "G3", "G2", "pick", "G5", "G3 bn", "G5 bn", "G6"]
+CLOSING_WAIT = "The operator writes the spoken closing words"
+OWNER_EVENTS = (make.QUOTE_EVENT, make.INPUT_EVENT, ("episodes", "owner_approved"), ("film_estimate", "owner_decided"))
+
+
+def proj(row) -> tuple:
+    """What a wait is: where make stopped, on whom, for which language, and the exact Next text it printed."""
+    return row["stage"], row["gate"], row["waiting_on"], row.get("lang"), row["next"]
+
+
+def pilot_owner_waits(rows) -> list:
+    """The owner's waits in walk order, named by gate or, for a wait with no gate, by what is confirmed, picked or
+    decided; a derived language's wait carries its code ("G3 bn")."""
+    out = []
+    for r in rows:
+        if r["waiting_on"] != "owner":
+            continue
+        name = r["gate"] or ("confirm" if "make-confirm --root" in r["next"] else
+                             "pick" if "eav.cli pick" in r["next"] else
+                             "promo" if "--slot promo" in r["next"] else
+                             "estimate" if "film-estimate --root" in r["next"] else "?")
+        out.append(f"{name} {r['lang']}" if r.get("lang") else name)
+    return out
+
+
+def quote_basis(detail) -> str:
+    """The basis of a recorded quote decision, read as make reads a quote (make._quote_block over its films)."""
+    return make._quote_block(detail)["basis"]
+
+
+def watched_real() -> list:
+    """The real files and trees a no-spend walk must leave byte-identical."""
+    return [Path(eleven.ROSTER), REPO_AV / "allowance-ledger.json", REPO_AV / "elevenlabs-ledger.json",
+            REPO_AV / "rates.json", REPO_AV / "title-caps.json", REPO_AV / "modal-requests", REPO / "contracts",
+            Path(compose.KIT)]
+
+
+def owner_marks(h) -> tuple:
+    """Everything only the owner writes, across the title root and each derived language's root: the owner's events
+    (detail.by) and the owner-authored files (_pilotreport.role_of) with their sha256."""
+    events = []
+    for lang in h.langs:
+        rp = h.root_of(lang) / "record.json"
+        if rp.is_file():
+            events += [(lang, e["stage"], e["result"], e["at"]) for e in Record.load(h.root_of(lang)).data["events"]
+                       if isinstance(e.get("detail"), dict) and e["detail"].get("by")]
+    files = {p: s for p, s in snapshot(h.d).items() if role_of(p) == "owner"}
+    return events, files
+
+
+def _set_source_fault(h):
+    """Script the score's fault on the shortest narrator take of the source's open first order (round 1 only), after
+    checking the plan's precondition: the redo of that take fits the owner's redo reserve, ceil(first pass *
+    eleven_redo_share) with production's share. Returns (take_id, None), or (None, why) when the precondition fails:
+    the fixture text is then to be shortened (Task 1), never the share, and the walk stops there."""
+    rec = Record.load(h.root)
+    op = narrorder.open_order(h.root, eleven._load(make._eleven_ledger(rec))["rows"], rec)
+    assert op is not None and op["n"] == 1 and op["kind"] == "first", op
+    takes = [t for t in op["takes"] if not t["take_id"].startswith("frame-")]
+    shortest = min(takes, key=lambda t: (t["chars_untagged"], t["take_id"]))
+    first_pass = sum(t["chars_untagged"] for t in op["takes"])
+    reserve = makequote.redo_reserve(first_pass, json.loads(h.rates.read_text(encoding="utf-8")))
+    if reserve is None or shortest["chars_untagged"] > reserve:
+        return None, (f"{PRECONDITION}: the shortest narrator take {shortest['take_id']} ({shortest['chars_untagged']} "
+                      f"characters) does not fit the en redo reserve {reserve} (ceil({first_pass} first-pass credits x "
+                      f"production's eleven_redo_share)); shorten the fixture text, never the share")
+    h.providers.faults = {shortest["take_id"]: "truncate"}
+    return shortest["take_id"], None
+
+
+PRECONDITION = "fixture precondition"
+
+
+def _events(h) -> dict:
+    """lang -> the events of that language's record.json (the title root and each derived child root), as written."""
+    out = {}
+    for lang in h.langs:
+        p = h.root_of(lang) / "record.json"
+        if p.is_file():
+            out[lang] = json.loads(p.read_text(encoding="utf-8")).get("events", [])
+    return out
+
+
+def _new_events(a, b) -> list:
+    """The events recorded from `a` to `b` (_events), as {lang, stage, result, by}; `by` is detail.by or None."""
+    out = []
+    for lang, evs in b.items():
+        old = a.get(lang, [])
+        new = evs[len(old):] if evs[:len(old)] == old else [e for e in evs if e not in old]
+        for e in new:
+            d = e.get("detail") if isinstance(e.get("detail"), dict) else {}
+            out.append({"lang": lang, "stage": e["stage"], "result": e["result"], "by": d.get("by")})
+    return out
+
+
+class _Audit:
+    """The per-act file audit of one walk. `cut()` closes a window (make's step, or the re-check): the files changed
+    (_pilotreport.diff of snapshots of h.d) and the record events added since the last cut. Inside an act window
+    (begin/end), every h.log entry opens a new act and closes the one before; StubProviders.compute logs a job after
+    fulfilling it, so a compute entry closes its own writes. What changed while no act was open is `unlogged`."""
+
+    AFTER_WRITE = ("compute",)
+
+    def __init__(self, h):
+        self.h, self.snap, self.ev = h, snapshot(h.d), _events(h)
+        self.acts, self.text = None, ""
+
+    def cut(self):
+        snap, ev = snapshot(self.h.d), _events(self.h)
+        out = diff(self.snap, snap), _new_events(self.ev, ev)
+        self.snap, self.ev = snap, ev
+        return out
+
+    def begin(self, text=""):
+        self.text = text   # the wait text the act answers (an operator's logged `what` is its first 60 characters)
+        wrote, events = self.cut()   # nothing is expected between make's cut and here: anything is unlogged
+        self.start, self.start_ev = self.snap, self.ev
+        self.acts, self.open, self.unlogged, self.unlogged_events = [], None, list(wrote), list(events)
+
+    def _close(self, wrote, events):
+        if self.open is not None:
+            self.open["wrote"], self.open["events"] = wrote, events
+        else:
+            self.unlogged += wrote
+            self.unlogged_events += events
+
+    def entry(self, actor, what):
+        if self.acts is None:   # an entry outside an act window (none is expected: make never logs)
+            return
+        wrote, events = self.cut()
+        act = {"actor": actor, "what": what, "via": via_of(what, self.text), "wrote": [], "events": []}
+        self.acts.append(act)
+        if actor in self.AFTER_WRITE:
+            self.open = act
+            self._close(wrote, events)
+            self.open = None
+        else:
+            self._close(wrote, events)
+            self.open = act
+
+    def end(self) -> dict:
+        self._close(*self.cut())
+        out = {"acts": self.acts, "act_window_wrote": diff(self.start, self.snap),
+               "act_events": _new_events(self.start_ev, self.ev), "unlogged": sorted(set(self.unlogged)),
+               "unlogged_events": self.unlogged_events}
+        self.acts = None
+        return out
+
+
+class _AuditLog(list):
+    """h.log, with each append (an actor's or provider's note) opening an act in the audit."""
+
+    def __init__(self, audit):
+        super().__init__()
+        self.audit = audit
+
+    def append(self, entry):
+        self.audit.entry(entry["actor"], entry["what"])
+        super().append(entry)
+
+
+def _audited(h) -> _Audit:
+    """Attach the audit to a fresh harness: h.log becomes an _AuditLog, and the harness's as_imported stand-in (run at
+    the source's G5 before the owner acts) is its own act, actor "harness" (it is not an actor's note: h.log keeps
+    only what the actors and providers log)."""
+    audit = _Audit(h)
+    h.log = _AuditLog(audit)
+    imported = h.as_imported
+
+    def as_imported():
+        audit.entry("harness", "as_imported")
+        return imported()
+    h.as_imported = as_imported
+    return audit
+
+
+def pilot_walk(tmp_path, max_runs=160) -> dict:
+    """Leg B: Harness.step, then the actor the row names (Harness.act), from the first make run to the owner's G6 wait.
+    At every owner wait before G6, make is run once more first with nobody acting: that run must print the identical
+    wait and leave every owner event and owner file as it was (counted in `rechecked`; the re-check rows are not in
+    `rows`). The source's scripted fault (the shortest narrator take of order 1, round 1) is set on the row that asks
+    root to voice order 1 and cleared at the source's G3, so the bn lane runs clean.
+
+    The walk stops at the first blocking row: the fault's precondition failing, or a wait no script covers (no actor
+    is invented for it). `blocked` is then {"run", "row", "why"} (the row is the last of `rows`, not acted on), else
+    None.
+
+    Every row also carries its audit (Task 4, _Audit): make_wrote/make_events (its make run), recheck_wrote/
+    recheck_events (the re-check at an owner wait), acts [{actor, what, via, wrote, events}], act_window_wrote/
+    act_events (the whole act window) and unlogged/unlogged_events (changed while no act was open).
+
+    Returns {"h", "rows", "acts", "rechecked", "fault_take", "blocked"}: each row {leg, run, stage, gate, waiting_on,
+    lang, next, + the audit}; acts[run] the h.log entries the act on that row logged (an owner act follows its re-check run, so its
+    after_run is the re-check's run number; it is still keyed by the row it answers)."""
+    h = Harness(tmp_path, PILOT, ["en", "bn"], p4=True, real_caps=True, frames=FRAMES_PILOT, p6=True)
+    audit = _audited(h)
+    rows, acts, rechecked, fault_take, cleared, blocked = [], {}, 0, None, False, None
+    none = {"acts": [], "act_window_wrote": [], "act_events": [], "unlogged": [], "unlogged_events": []}
+    for _ in range(max_runs):
+        row = {"leg": LEG_B, "lang": None, **h.step()}
+        row["make_wrote"], row["make_events"] = audit.cut()
+        row.update(recheck_wrote=[], recheck_events=[], **none)
+        rows.append(row)
+        if proj(row)[:4] == G6_END:
+            break
+        if row["waiting_on"] == "owner":
+            before = owner_marks(h)
+            again = h.step()
+            row["recheck_wrote"], row["recheck_events"] = audit.cut()
+            assert proj(again) == proj(row), f"run {row['run']}: the owner's wait moved with nobody acting: {again}"
+            assert owner_marks(h) == before, f"run {again['run']}: make wrote an owner event or file"
+            rechecked += 1
+        if fault_take is None and row["stage"] == "narration" and row["waiting_on"] == "root" \
+                and row["lang"] is None and "voices order" in row["next"]:
+            fault_take, why = _set_source_fault(h)
+            if why:
+                blocked = {"run": row["run"], "row": row, "why": why}
+                break
+        if not cleared and row["lang"] is None and row["gate"] == "G3" and row["waiting_on"] == "owner":
+            h.providers.faults, cleared = {}, True
+        n = len(h.log)
+        audit.begin(row["next"])
+        ok = h.act(row)
+        row.update(audit.end())
+        acts[row["run"]] = list(h.log[n:])
+        if not ok:
+            blocked = {"run": row["run"], "row": row, "why": "no script covers this wait"}
+            break
+    else:
+        pytest.fail(f"leg B did not reach the owner's G6 in {max_runs} runs; last {rows[-1]}")
+    return {"h": h, "rows": rows, "acts": acts, "rechecked": rechecked, "fault_take": fault_take, "blocked": blocked}
+
+
+@pytest.fixture(scope="module")
+def leg_b(tmp_path_factory):
+    """Leg B walked once for the module, under network_blocked(), with the watched real files hashed around it.
+    `all_rows` holds every leg's rows (leg B's tagged LEG_B here; later tasks add leg A and the words variant)."""
+    before = {str(w): tree_hashes(w) for w in watched_real()}
+    with network_blocked():
+        out = pilot_walk(tmp_path_factory.mktemp("pilot-legb"))
+    out["before"], out["after"] = before, {str(w): tree_hashes(w) for w in watched_real()}
+    out["all_rows"] = [*setup_rows(out["h"].setup, LEG_B), *out["rows"]]
+    return out
+
+
+@pytest.fixture(scope="module")
+def other_legs(tmp_path_factory):
+    """Leg A (the text front door, "text", with its harness's setup rows) and the words variant ("asr"), walked once for
+    the module (a few seconds; tests/_pilotlegs.py). The asr variant is leg B's title with an asr rate: no setup rows."""
+    with network_blocked():
+        text = leg_a(tmp_path_factory.mktemp("pilot-lega"))
+        asr = words_variant(tmp_path_factory.mktemp("pilot-asr"))
+    placed = pilot_harness(tmp_path_factory.mktemp("pilot-lega-setup"), "text").setup
+    return [*setup_rows(placed, "text"), *text, *asr]
+
+
+@pytest.fixture(scope="module")
+def piloted(leg_b, other_legs):
+    """The walk the leg B tests read: a walk that reached the owner's G6. A blocking row fails every leg B test with
+    its run, row and reason (no xfail: the walk is unblocked since P6 Task 3c)."""
+    b = leg_b["blocked"]
+    assert b is None, f"leg B blocked at run {b['run']} ({proj(b['row'])[:4]}): {b['why']}\n{b['row']['next']}"
+    return {**leg_b, "all_rows": [*leg_b["all_rows"], *other_legs]}
+
+
+# Findings the walk met and the fixture fixed, so leg B reaches G6 (each pinned by a test so it cannot come back):
+# F1 (Task 3b): the shortest en narrator take over the redo reserve at production's 0.15 share
+#   (test_pilot_fixture.test_pilot_redo_reserve_covers_the_shortest_narrator_take);
+# F3 (Task 3b): scene 2's Wan beat needing a two-clip chain, so film_clips split into two Colab sessions and the second
+#   went to an owner Colab batch over the US$6 title cap (test_no_job_goes_to_an_owner_colab_batch);
+# F2 (root's ruling, make asks the closing before the first quote): test_leg_b_g2_does_not_reopen_for_the_closing;
+# F5 (Task 3c): bn sentences with fewer beats than their en sentence, so langedit.derive_input collapsed shots and the
+#   bn lane was held on root; then, with more bn than en beats, derived shots holding over 6 s (R1) and the peak below
+#   70 % (R3) at the bn reviewer's G4. The bn text now has each en sentence's beat count
+#   (test_pilot_fixture.test_pilot_bn_sentences_have_at_least_the_en_beats).
+def test_no_job_goes_to_an_owner_colab_batch(piloted):
+    assert piloted["fault_take"] and [d["kind"] for d, _ in narrorder.read_all(piloted["h"].root)] == ["first", "redo"]
+    assert not [r for r in piloted["rows"] if "Colab batch" in r["next"]]
+
+
+def test_leg_b_g2_does_not_reopen_for_the_closing(leg_b):
+    """F2 fixed (root's ruling): on the P6-aware pilot the operator's closing wait sits after the three confirms and
+    before the first G2, at stage "quote"; the owner decides G2 exactly once before the source's order 1 and no
+    quote drift reopens it."""
+    rows = leg_b["rows"]
+    o1 = next(i for i, r in enumerate(rows)
+              if r["lang"] is None and r["stage"] == "narration" and "voices order" in r["next"])
+    head = rows[:o1]
+    closing = [i for i, r in enumerate(head) if CLOSING_WAIT in r["next"]]
+    g2 = [i for i, r in enumerate(head) if r["gate"] == "G2" and r["waiting_on"] == "owner"]
+    confirms = [i for i, r in enumerate(head) if r["waiting_on"] == "owner" and "make-confirm --root" in r["next"]]
+    assert len(closing) == 1 and len(g2) == 1 and len(confirms) == 3, [proj(r)[:4] for r in head]
+    assert max(confirms) < closing[0] < g2[0]
+    assert proj(head[closing[0]])[:4] == ("quote", None, "operator", None)
+    assert pilot_owner_waits(head) == DESIGNED_OWNER_ORDER[:4]
+    assert not [r for r in head if "The quote changed since the owner decided it" in r["next"]]
+
+
+# the leg B tests
+def test_pilot_reaches_the_staged_bundle_at_g6(piloted):
+    h, rows = piloted["h"], piloted["rows"]
+    assert (rows[-1]["stage"], rows[-1]["gate"], rows[-1]["waiting_on"], rows[-1]["lang"]) == ("publish", "G6", "owner", None)
+    for lang in ("en", "bn"):
+        assert (h.root_of(lang) / "maison" / cli.EVIDENCE_DRAFT).is_file()
+    assert makestate.load(h.root)["gates"]["G6"]["status"] == "waiting"
+
+
+def test_owner_waits_in_design_order(piloted):
+    assert pilot_owner_waits(piloted["rows"]) == DESIGNED_OWNER_ORDER
+
+
+def test_owner_wait_does_not_move_without_the_owner(piloted):
+    assert piloted["rechecked"] == len([r for r in piloted["rows"] if r["waiting_on"] == "owner"]) - 1   # all but G6
+
+
+def test_gates_passed_only_by_owner_events(piloted):
+    ev = Record.load(piloted["h"].root).data["events"]
+    owner_ev = [e for e in ev if (e["stage"], e["result"]) in OWNER_EVENTS]
+    assert owner_ev and {e["detail"]["by"] for e in owner_ev} == {OWNER}
+
+
+def test_quote_provisional_then_measured_within_real_caps(piloted):
+    h = piloted["h"]
+    assert make._quote_block(h.first_quote)["basis"] == "provisional"
+    decided = [e["detail"] for e in Record.load(h.root).data["events"] if (e["stage"], e["result"]) == make.QUOTE_EVENT]
+    assert len(decided) == 2
+    assert [quote_basis(d) for d in decided] == ["provisional", "measured"]
+    rates = json.loads(h.rates.read_text())
+    q = json.loads((h.root / "make" / "quote.json").read_text())
+    cap = budget.modal_title_cap(rates, h.slug, budget.known_title_slugs(h.av))
+    assert q["modal"]["usd"] <= cap <= rates["modal_month_cap_usd"]
+
+
+def test_narration_loop_redo_within_the_reserve(piloted):
+    h = piloted["h"]
+    orders = [d for d, _ in narrorder.read_all(h.root)]
+    assert [o["kind"] for o in orders] == ["first", "redo"]
+    assert orders[1]["takes"][0]["reason"].startswith("auto:score-")
+    assert [t["take_id"] for t in orders[1]["takes"]] == [piloted["fault_take"]]
+    led = eleven._load(make._eleven_ledger(Record.load(h.root)))["rows"]
+    shas = {o["n"]: s for o, s in narrorder.read_all(h.root)}
+    for o in orders:
+        assert sum(r["chars"] for r in led if r["order_sha256"] == shas[o["n"]]) <= o["max_credits"]
+    bn = [d for d, _ in narrorder.read_all(h.root_of("bn"))]
+    assert [o["kind"] for o in bn] == ["first"] and all(o["label"] == makestate.AI_LABEL for o in bn)
+
+
+def test_bn_lane_shares_the_pictures_and_keeps_the_label(piloted):
+    h = piloted["h"]
+    crec = Record.load(h.root_of("bn"))
+    assert not [j for j in cli._jobs(crec) if j["kind"] in ("stills", "film_clips", "music") and not j["adopted"]]
+    assert crec.data["source"]["label"] == makestate.AI_LABEL and cli._film_label(crec) == makestate.AI_LABEL
+    assert all(r["next"].startswith("bn (AI translation): ") for r in piloted["rows"] if r["lang"] == "bn")
+
+
+def test_pilot_spends_nothing_and_touches_no_real_file(piloted):
+    assert piloted["after"] == piloted["before"]   # tree_hashes of the watched real files, taken around the walk
+    before = piloted["before"]   # the real rates and contracts exist (the comparison bites; a sparse checkout may lack
+    assert before[str(REPO_AV / "rates.json")] and before[str(REPO / "contracts")]   # modal-requests/ or the kit)
+
+
+def test_all_rows_carry_leg_b(piloted):
+    assert [r for r in piloted["all_rows"] if r["leg"] == LEG_B and not r.get("setup")] == piloted["rows"]
+    assert {r["leg"] for r in piloted["rows"]} == {LEG_B}
+    # every row was acted on but the last: the owner's G6 wait, where the walk stops (nothing past it runs)
+    assert set(piloted["acts"]) == {r["run"] for r in piloted["rows"][:-1]}
+
+
+# ------------------------------------------------------------------------------------------------ Task 4: the audit
+# Who acts on every row: pilot_walk snapshots the fake checkout (h.d) around make's window (step) and around every act
+# (each h.log entry opens one; the harness's as_imported stand-in is its own act), and diffs every root's record.json
+# events across the same windows. Each row carries make_wrote/make_events (its make run), recheck_wrote/recheck_events
+# (the re-check run at an owner wait), acts [{actor, what, via, wrote, events}], act_window_wrote/act_events (the
+# whole act window) and unlogged (files changed in the act window that no act was open for).
+PERSON_ROLES = ("owner", "reviewer", "root", "operator")
+
+
+def _all_acts(rows):
+    return [(r, a) for r in rows for a in r["acts"]]
+
+
+def test_no_unlogged_writes(piloted):
+    for r in piloted["rows"]:
+        if r["act_window_wrote"]:
+            assert r["acts"], f"run {r['run']}: files changed with no logged act: {r['act_window_wrote']}"
+        assert not r["unlogged"], f"run {r['run']}: files changed while no act was open: {r['unlogged']}"
+        assert sorted({p for a in r["acts"] for p in a["wrote"]}) == r["act_window_wrote"], r["run"]
+        assert not r["unlogged_events"], (r["run"], r["unlogged_events"])
+
+
+# the files of a person's role make writes in its own window, reconciled with the real walk (P6 Task 4): the derived
+# lane derives bn's paper edits and world bible from the source's (langedit.derive_input) and copies the source's
+# cue and fx specs, so no operator act writes them in bn. Pinned: a new one needs a reviewed test edit.
+MAKE_WRITES_FOR_A_PERSON = [
+    (36, "production/audiovisual/<SLUG>/langs/bn/film/film-01/shots/f01s001.input.json", "operator"),
+    (36, "production/audiovisual/<SLUG>/langs/bn/specs/world-bible.json", "operator"),
+    (37, "production/audiovisual/<SLUG>/langs/bn/film/film-01/shots/f01s002.input.json", "operator"),
+    (39, "production/audiovisual/<SLUG>/langs/bn/specs/f01s001.cue.json", "operator"),
+    (39, "production/audiovisual/<SLUG>/langs/bn/specs/f01s002.cue.json", "operator"),
+    (39, "production/audiovisual/<SLUG>/langs/bn/specs/f01s002.fx.json", "operator"),
+]
+
+
+def test_make_writes_only_in_its_own_window(piloted):
+    """make runs only inside step, so every file changed outside its runs is an act's (test_no_unlogged_writes); in
+    its runs make records no event carrying a `by`, writes no owner, reviewer or root file and no compute media, and
+    writes an operator's file only where the derived lane derives it (pinned above). The re-check at an owner wait
+    writes make's own files only (its run_started/run_finished events and state)."""
+    slug = piloted["h"].slug
+    got = []
+    for r in piloted["rows"]:
+        got += [(r["run"], p.replace(slug, "<SLUG>"), role_of(p)) for p in r["make_wrote"] if role_of(p) != "make"]
+        assert not [p for p in r["recheck_wrote"] if role_of(p) != "make"], (r["run"], r["recheck_wrote"])
+        for key in ("make_events", "recheck_events"):
+            assert not [e for e in r[key] if e.get("by")], (r["run"], key)
+        assert {(e["stage"], e["result"]) for e in r["recheck_events"]} <= {("make", "run_started"),
+                                                                           ("make", "run_finished")}, r["run"]
+    assert got == MAKE_WRITES_FOR_A_PERSON
+
+
+def test_owner_files_written_only_in_owner_acts(piloted):
+    for r in piloted["rows"]:
+        for a in r["acts"]:
+            owner_paths = [p for p in a["wrote"] if role_of(p) == "owner"]
+            assert not owner_paths or a["actor"] == "owner", (r["run"], a, owner_paths)
+            if a["actor"] == "owner":
+                assert r["waiting_on"] == "owner"
+        assert not [p for p in r["make_wrote"] if role_of(p) == "owner"]
+        assert not [e for e in r["make_events"] if e.get("by")]
+
+
+def test_owner_events_only_in_owner_acts(piloted):
+    """Every event carrying the owner's `by` was recorded inside an owner act, on a row waiting on the owner."""
+    seen = 0
+    for r in piloted["rows"]:
+        for a in r["acts"]:
+            mine = [e for e in a["events"] if e.get("by") == OWNER]
+            assert not mine or (a["actor"] == "owner" and r["waiting_on"] == "owner"), (r["run"], a["what"], mine)
+            seen += len(mine)
+    assert seen == len([e for e in Record.load(piloted["h"].root).data["events"]
+                        if isinstance(e.get("detail"), dict) and e["detail"].get("by") == OWNER]) + len(
+        [e for e in Record.load(piloted["h"].root_of("bn")).data["events"]
+         if isinstance(e.get("detail"), dict) and e["detail"].get("by") == OWNER])
+
+
+# the owner-authored files of the walk: only the designed owner files (the G3 approval of each language's takes and
+# its line in the owner's record, the stills pick's choices); the export carries G1, so no rights file is written
+OWNER_FILES = {"docs/OWNER_TASKS.md", "production/audiovisual/<SLUG>/maison/narration-only-approval.json",
+               "production/audiovisual/<SLUG>/langs/bn/maison/narration-only-approval.json", "choices-<JOB>.json"}
+
+
+def test_owner_authored_files_are_only_the_designed_ones(piloted):
+    h = piloted["h"]
+    wrote = {p for _, a in _all_acts(piloted["rows"]) for p in a["wrote"] if role_of(p) == "owner"}
+    norm = {re.sub(r"^choices-.+\.json$", "choices-<JOB>.json", p.replace(h.slug, "<SLUG>")) for p in wrote}
+    assert norm == OWNER_FILES and len(wrote) == len(OWNER_FILES)
+
+
+def test_every_written_file_has_a_role(piloted):
+    """Every file an act wrote has an authoring role in ROLE_OF (`make` stands for the tools' own files)."""
+    roles = {role_of(p) for _, a in _all_acts(piloted["rows"]) for p in a["wrote"]}
+    assert roles <= {"owner", "reviewer", "root", "operator", "compute", "make"}
+
+
+def test_every_act_has_a_via(piloted):
+    unclassified = [(r["run"], a["actor"], a["what"]) for r, a in _all_acts(piloted["rows"]) if not a["via"]]
+    assert not unclassified
+    assert all(a["via"] == via_of(a["what"], r["next"]) for r, a in _all_acts(piloted["rows"]))
+
+
+def test_every_logged_act_is_audited(piloted):
+    """The audit's acts are h.log's entries, in order (plus the harness's as_imported stand-in), keyed by the row."""
+    logged = [(a["actor"], a["what"]) for _, a in _all_acts(piloted["rows"]) if a["actor"] != "harness"]
+    assert logged == [(e["actor"], e["what"]) for e in piloted["h"].log]
+    for r in piloted["rows"]:
+        assert [(a["actor"], a["what"]) for a in r["acts"] if a["actor"] != "harness"] == [
+            (e["actor"], e["what"]) for e in piloted["acts"].get(r["run"], [])]
+
+
+def test_role_of_every_written_file(piloted):
+    """A file one role authors, written inside another role's act, is a hidden act (reported, pinned)."""
+    assert hidden_acts(piloted["rows"], piloted["h"].slug) == EXPECTED_HIDDEN
+# The hidden acts of the walk (a file one role authors, written inside another role's act), reconciled with the real
+# walk (P6 Task 4); each is printed in the report. The plan expected root's episode names and turn review inside the
+# operator's episodes act: in en the names come with the operator's stills-specs act (Actors.write_specs plans the
+# episodes first) and root's turn review with root's own adherence review (not hidden); in bn both come with the
+# operator's episodes act. Also: the operator's zero-spend import copies the music make composed locally (from the
+# VCSL samples) into music/<job>/, and the harness's as_imported stand-in rewrites the source's Wan takes at the G5
+# (what the real import leaves, so bn can adopt them).
+EXPECTED_HIDDEN = [
+    (20, "operator", "production/audiovisual/<SLUG>/film/film-01/episode-names.json", "root"),
+    (29, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-drone-2721894598.wav", "compute"),
+    (29, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-phrase-2721894600.wav", "compute"),
+    (29, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-solo-2721894599.wav", "compute"),
+    (29, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/licences.json", "compute"),
+    (30, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-drone-2721894598.wav", "compute"),
+    (30, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-end_sting.wav", "compute"),
+    (30, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-phrase-2721894600.wav", "compute"),
+    (30, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-solo-2721894599.wav", "compute"),
+    (30, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/licences.json", "compute"),
+    (31, "harness", "production/audiovisual/<SLUG>/film_clips/<SLUG>-film-clips-f01/clips/f01s001-1a.mp4", "compute"),
+    (31, "harness", "production/audiovisual/<SLUG>/film_clips/<SLUG>-film-clips-f01/clips/f01s002-2a.mp4", "compute"),
+    (38, "operator", "production/audiovisual/<SLUG>/langs/bn/film/film-01/episode-names.json", "root"),
+    (38, "operator", "production/audiovisual/<SLUG>/langs/bn/quality/episode-review-01.json", "root"),
+]
+
+
+# ------------------------------------------------------------------------------------------------ Task 5: the classes
+# Every row of every leg (leg B "mx", leg A "text", the words variant "asr", and each harness's setup rows, run 0)
+# classifies to one class (_pilotreport.classify); every human-in-the-middle, re-run and setup row maps to a category
+# with its gap (GAPS). KNOWN_HITM is the walk's count of each (leg, category, lang), reconciled with the real walk
+# (P6 Task 5); it is hard-coded here (never read from a golden), so a new human step needs a reviewed test edit.
+# Differences from the plan's expected table, each a finding in the task report:
+# - setup:rates and setup:roster: root's rates/caps file and the ElevenLabs roster are placed by the harness as root's
+#   config (Harness.setup); the plan's table names only orchestrate.json and title-caps. setup:orchestrate counts its
+#   three operator files (orchestrate.json, the logo and the end card it names).
+# - episodes:plan en is 0: the scripted operator plans the en episodes inside its stills-specs act (run 20, the hidden
+#   act EXPECTED_HIDDEN pins), so make never waits on it in en; bn waits once (run 38).
+# - rerun is 0: no leg B row stops after an orchestrate hand-over ("nobody waits on it") in this walk.
+# - words appears only in the asr variant (leg "asr"), once, as planned; leg A ("text") meets no operator wait before
+#   its first confirm.
+KNOWN_HITM = {
+    ("mx", "setup:orchestrate", None): 3, ("mx", "setup:title-caps", None): 1, ("mx", "setup:rates", None): 1,
+    ("mx", "setup:roster", None): 1,
+    ("mx", "frames:closing", None): 1,
+    ("mx", "paper-edit", None): 2,
+    ("mx", "specs:stills", None): 1, ("mx", "specs:film_clips", None): 1, ("mx", "specs:music", None): 1,
+    ("mx", "owner:pick", None): 1,
+    ("mx", "import:local-music", None): 2,
+    ("mx", "episodes:plan", "bn"): 1,
+    ("mx", "bundle-audio", None): 1, ("mx", "bundle-audio", "bn"): 1,
+    ("text", "setup:orchestrate", None): 3, ("text", "setup:title-caps", None): 1, ("text", "setup:rates", None): 1,
+    ("text", "setup:roster", None): 1,
+    ("asr", "frames:closing", None): 1, ("asr", "words", None): 1,
+}
+# the human touches per title (_pilotreport.human_touches; the task report and the P6 report read them)
+TOUCHES = {
+    "mx": {"owner designed": 10, "owner hitm": 1, "reviewer": 4, "root": 5, "compute": 2, "operator": 11,
+           "rerun": 0, "setup": 6, "hidden": 2},
+    "text": {"owner designed": 2, "owner hitm": 0, "reviewer": 0, "root": 0, "compute": 0, "operator": 0,
+             "rerun": 0, "setup": 6, "hidden": 0},
+}
+
+
+def test_all_rows_hold_every_leg(piloted):
+    rows = piloted["all_rows"]
+    assert [r for r in rows if r["leg"] == LEG_B and not r.get("setup")] == piloted["rows"]
+    assert {r["leg"] for r in rows} == {LEG_B, "text", "asr"}
+    assert {r["leg"] for r in rows if r.get("setup")} == {LEG_B, "text"}   # the asr variant is leg B's title
+
+
+def test_every_row_has_exactly_one_class(piloted):
+    for r in piloted["all_rows"]:
+        assert classify(r) in CLASSES, (r["leg"], r["run"])
+
+
+def test_every_operator_row_is_reported(piloted):
+    for r in piloted["all_rows"]:
+        if r["waiting_on"] == "operator":
+            assert classify(r) in ("hitm", "rerun", "setup") and category(r), (r["leg"], r["run"], r["next"][:80])
+
+
+def test_every_hitm_rerun_setup_row_has_a_category_with_a_gap(piloted):
+    for r in piloted["all_rows"]:
+        if classify(r) in ("hitm", "rerun", "setup"):
+            assert category(r) in HITM_CATEGORIES and GAPS[category(r)].strip(), (r["leg"], r["run"])
+
+
+def test_hitm_set_is_pinned(piloted):
+    got = Counter((r["leg"], category(r), r["lang"]) for r in piloted["all_rows"]
+                  if classify(r) in ("hitm", "rerun", "setup"))
+    assert got == Counter(KNOWN_HITM)
+
+
+def test_every_category_names_its_gap():
+    assert {c for _, c, _ in KNOWN_HITM} <= set(GAPS) and all(GAPS[c].strip() for c in GAPS)
+
+
+def test_designed_rows_are_only_owner_and_reviewer(piloted):
+    """A designed gate waits on the owner or the reviewer, and only that person acts on it; the one other act the
+    walk shows on a designed row is the harness's as_imported stand-in at the source's G5 (STANDINS), no person."""
+    for r in piloted["all_rows"]:
+        if classify(r) == "designed-gate":
+            assert r["waiting_on"] in ("owner", "reviewer")
+            assert all(a["actor"] == r["waiting_on"] or (a["actor"], a["what"]) == ("harness", "as_imported")
+                       for a in r.get("acts", ())), (r["leg"], r["run"], r["acts"])
+
+
+def test_handoff_rows_are_acted_on_by_their_role(piloted):
+    for r in piloted["rows"][:-1]:
+        kind = classify(r)
+        if kind.startswith("handoff-"):
+            assert [a["actor"] for a in r["acts"]] == [kind.split("-", 1)[1]], (r["run"], r["acts"])
+
+
+def test_every_stub_is_declared(tmp_path):
+    h = Harness(tmp_path, PILOT, ["en", "bn"], frames=FRAMES_PILOT)
+    declared = set(STANDINS)
+    assert {f"runner:{k}" for k in h.runner.effects} | {"providers:eleven_order", "providers:compute",
+            "harness:as_imported", "actors:operator_bundles"} == declared
+
+
+STANDINS_NOT_REACHED = set()   # every declared stand-in runs in leg B
+
+
+def test_the_walk_uses_only_declared_standins(piloted):
+    """Every stand-in the leg B walk actually ran is in STANDINS, and every STANDINS entry the walk can reach ran."""
+    h, acts = piloted["h"], [a for r in piloted["rows"] for a in r["acts"]]
+    used = {f"runner:{c[0]}" for c in h.runner.calls if c[0] in h.runner.effects}
+    used |= {"providers:eleven_order" for a in acts if a["actor"] == "root" and a["what"].startswith("order ")}
+    used |= {"providers:compute" for a in acts if a["actor"] == "compute"}
+    used |= {"harness:as_imported" for a in acts if a["actor"] == "harness"}
+    used |= {"actors:operator_bundles" for a in acts if a["actor"] == "operator" and "bundles the audio" in a["what"]}
+    assert used <= set(STANDINS)
+    assert set(STANDINS) - used == STANDINS_NOT_REACHED
+
+
+def test_human_touches_per_title(piloted):
+    for leg, want in TOUCHES.items():
+        assert human_touches([r for r in piloted["all_rows"] if r["leg"] == leg]) == want, leg

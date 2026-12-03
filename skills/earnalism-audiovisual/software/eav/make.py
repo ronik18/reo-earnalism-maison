@@ -34,6 +34,7 @@ MAKE_REFUSED = orchestrate.REFUSED_FLAGS + ("--choose", "make-confirm",   # make
 ORDER_EVENT = ("make", "narration_ordered")   # {lang, n, sha256, kind, takes, max_credits}: journalled per order written
 P4_AWARE_EVENT = ("make", "p4_aware")         # the title's narration runs through the loop (see _p4_applies)
 P5_AWARE_EVENT = ("make", "p5_aware")         # the title's G5 carries the quality rubric report (see _p5_applies)
+P6_AWARE_EVENT = makequote.P6_AWARE_EVENT    # closing before the first G2; the quote at the worst case (see _p6_applies)
 RUBRIC_EVENT = ("make", "rubric_written")     # {target, lang, sha256, verdict, blocking_fails}: journalled when the report's sha changes
 PROMO_DRAFTED_EVENT = ("make", "promo_drafted")   # {lang, n, sha256, status, problems}: journalled per draft make cuts
 # A derived language's lane (P4, shared visuals): make writes these in-process in the child root and journals them there
@@ -467,6 +468,14 @@ def _p5_applies(rec) -> bool:
     return rec is not None and any((e["stage"], e["result"]) == P5_AWARE_EVENT for e in rec.data["events"])
 
 
+def _p6_applies(rec) -> bool:
+    """The operator's spoken-closing wait comes before the owner's first quote decision (G2), so the first quote prices
+    the closing's characters and G2 never reopens for them, only when a P6-aware make marked the title (`make/p6_aware`)
+    on its first run, before any quote decision. A title without the marker keeps its frames wait after G2, word for
+    word."""
+    return rec is not None and any((e["stage"], e["result"]) == P6_AWARE_EVENT for e in rec.data["events"])
+
+
 def _eleven_ledger(rec) -> Path:
     """The ElevenLabs ledger beside the title's pinned allowance ledger (as the quote reads it)."""
     return cli._estimate_ledger(rec).path.parent / "elevenlabs-ledger.json"
@@ -523,6 +532,20 @@ def _mark_p5_aware(root, journal=None, run_id=None) -> None:
     journal.emit(P5_AWARE_EVENT[1], {})
 
 
+def _mark_p6_aware(root, journal=None, run_id=None) -> None:
+    """Record, once, that this title's spoken closing is asked for before its first quote decision: only on make's first
+    run of the title (no earlier make run on its journal or record; `run_id` is this run's) and only while no quote is
+    decided (no make/quote_decided event). Written through the make journal, so a title `make` initialises gets it with
+    its first record. A title an earlier make ran, or one with a decided quote, is never marked: it keeps its pre-P6
+    frames wait after G2."""
+    journal = journal or Journal(root)
+    events = journal.events()
+    if any((e["stage"], e["result"]) in (P6_AWARE_EVENT, QUOTE_EVENT) for e in events) or any(
+            e["result"] == "run_started" and e["detail"].get("run_id") != run_id for e in events):
+        return
+    journal.emit(P6_AWARE_EVENT[1], {})
+
+
 def _rates_doc(path) -> dict:
     """rates.json as a dict ({} when unreadable: no `asr` rate, so the words check is NOT RUN, never a pass)."""
     try:
@@ -569,6 +592,18 @@ def _frames_wait(root, a, config):
     return (f"The operator writes the spoken closing words, exactly as the narrator says them, as \"closing\" in {where} "
             "(split-takes never invents them; \"title\" and \"author\" there too when the source does not name them), "
             f"then make splits the takes of {a.detail.get('target')}")
+
+
+def _closing_wait(root, rec, ev, config):
+    """P6: the operator's wait for the spoken closing words before the owner's first quote decision, on a P6-aware title
+    whose narration runs through the loop and whose orchestrate.json names no "closing" (the same key the frames wait
+    reads, so that wait never comes after G2 for it), else None."""
+    if ev is not None or not (_p6_applies(rec) and _p4_applies(rec)) or str((config or {}).get("closing") or "").strip():
+        return None
+    where = (config or {}).get("_path") or Path(root) / orchestrate.CONFIG_NAME
+    return (f"The operator writes the spoken closing words, exactly as the narrator says them, as \"closing\" in {where} "
+            "(split-takes never invents them; \"title\" and \"author\" there too when the source does not name them), "
+            "so the whole-run quote prices them before the owner decides it (G2)")
 
 
 def _loop_wait(a) -> tuple:
@@ -858,17 +893,20 @@ def _rubric_attach(view) -> str:
             f"{waived}.")
 
 
-def _promo_target(rec) -> str:
-    """The film a title's promo drafts are cut from: its first film (one draft set per language)."""
-    return cli._film_target(1)
+def _promo_targets(rec) -> list:
+    """The films a title's promo drafts are cut from: every film of its plan, one draft set per film, named by film
+    index, all in one draft (one manifest) per language; a title of one film keeps its one set at the draft's top."""
+    return promo.targets(rec)
 
 
 def _promo_view(lane_root, lrec, lang, root, cmd):
     """The promo drafts of `lang` in `lane_root` once that root's G5 is passed, read and never written (pure): None when
     the owner reviewed the current drafts (that root's G6 rows follow, unchanged), else {on, text, block}. No current,
     non-stale manifest: make cuts the drafts next (nobody). A blocked one: root fixes what it names. A draft: the owner
-    reviews it with make-review, which make never runs; the review binds that manifest's sha256 in that root only."""
-    t = _promo_target(lrec)
+    reviews it with make-review, which make never runs; the review binds that manifest's sha256 in that root only, and
+    so every film's draft set in it (one review per language, whatever the number of films)."""
+    films = _promo_targets(lrec)
+    t = promo.names(films)
     base = promo.lang_dir(lane_root, lang)
     why = []
     try:
@@ -878,11 +916,12 @@ def _promo_view(lane_root, lrec, lang, root, cmd):
     if got is not None:
         doc, sha = got
         why = promo.stale(lane_root, lang, lrec)
-        if doc.get("film", {}).get("target") != t:
-            why.append(f"film: the drafts are of {doc.get('film', {}).get('target')}, not {t}")
+        have = promo.targets_of(doc)
+        if have != films:
+            why.append(f"film: the drafts are of {promo.names(map(str, have))}, not {t}")
         if not why and doc.get("status") == "blocked":
-            had = [x for x in doc.get("problems") or [] if not str(x).startswith(promo.CUT_PROBLEM)]
-            if promo.recheck(lrec, lane_root, t, lang) != had:
+            had = [x for x in doc.get("problems") or [] if not promo.cut_problem(x)]
+            if promo.recheck(lrec, lane_root, films, lang) != had:
                 why.append("sources: the licence re-check now reads otherwise than the blocked draft's")
     if got is None or why:
         reason = f" (the newest drafts are stale: {'; '.join(why)})" if why else ""
@@ -1153,6 +1192,11 @@ def derive(root, source, langs, config, now=None, *, rates_path=None, monthly_cr
                    None, text)
             doc["waiting"]["input"] = step
             return doc
+
+    # --- P6: the spoken closing before the first G2, so the quote the owner decides already prices it
+    closing = _closing_wait(root, rec, ev, config)
+    if closing:
+        return finish("quote", "waiting", OPERATOR, None, closing)
 
     # --- G2: the owner's decision on the whole-run quote, bound by sha
     decided = ev["detail"].get("sha256") if ev else None
@@ -1795,6 +1839,7 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
         _mark_p3_aware(root, journal)
         _mark_p4_aware(root, journal, run_id)
         _mark_p5_aware(root, journal, run_id)
+        _mark_p6_aware(root, journal, run_id)
         _stage_rewrite(root, spec)
         st = derived()
         steps, last_sig = 0, None
@@ -1844,7 +1889,7 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
                 journal.emit("stage_started", {"stage": st["stage"], "argv": ["promo", plang], "run_id": run_id})
                 try:
                     prec = Record.load(proot)
-                    _, psha = promo.build(prec, proot, plang, _promo_target(prec))
+                    _, psha = promo.build(prec, proot, plang, _promo_targets(prec))
                     pdoc, _ = promo.current(proot, plang)
                 except Exception as e:   # nothing is retried past a failure: the owner or root looks at it
                     journal.emit("stage_finished", {"stage": st["stage"], "exit": 1, "run_id": run_id})

@@ -417,3 +417,153 @@ def test_g5_in_force_uses_the_owners_event_only():
     src = (EAV / "promo.py").read_text(encoding="utf-8")
     assert "approval_in_force" in src and ".event(" not in src and "add_artifact" not in src
     assert episodes.approval_in_force.__module__ == "eav.episodes"
+
+
+# ------------------------------------------------------------------------------------------------ one draft set per film
+TODAY_KEYS = ["schema", "n", "lang", "role", "label", "film", "rubric", "spec", "toolchain", "code_version", "assets",
+              "sources", "problems", "status"]   # a single-film manifest, key for key, as before the per-film sets
+SET_FILES = {"trailer.mp4", "reel.mp4", "reel.vtt", "reel-post.txt", "thumbnail.png", "thumbnail.json", "cards"}
+TWO = ["film-01", "film-02"]
+
+
+def _cut(rec, spec_file, targets, lang=None):
+    with fx.title_inputs(rec), mock.patch.object(promo, "SPEC_PATH", spec_file):
+        return promo.build(rec, rec.root, lang or rec.lang, targets)
+
+
+def _title(tmp, films, derived=False, lang="en"):
+    rec = fx.build_title(tmp, films=films, lang=lang, derived=derived)
+    spec_file = fx.small_spec_file(tmp / "spec")
+    return rec, spec_file
+
+
+def _copy(rec, dest):
+    """The built title copied to `dest` with its own record stand-in (a test that changes it leaves the original)."""
+    import copy
+    import shutil
+    from types import SimpleNamespace
+    root = Path(dest) / rec.root.name
+    shutil.copytree(rec.root, root)
+    data = copy.deepcopy(rec.data)
+    new = SimpleNamespace(root=root, data=data, lang=rec.lang,
+                          stills={t: {**s, "path": root / Path(s["path"]).relative_to(rec.root)} for t, s in rec.stills.items()})
+    new.event = lambda stage, result, detail=None: data["events"].append(
+        {"at": "2026-12-03T09:00:00+00:00", "stage": stage, "result": result, "detail": detail or {}})
+    return new
+
+
+@pytest.fixture(scope="module")
+def two(tmp_path_factory):
+    tmp = tmp_path_factory.mktemp("two")
+    rec, spec_file = _title(tmp, 2)
+    path, sha = _cut(rec, spec_file, promo.targets(rec))
+    return rec, spec_file, path, sha
+
+
+def test_two_film_title_gets_one_draft_set_per_film_named_by_index(two):
+    rec, spec_file, path, sha = two
+    assert promo.targets(rec) == TWO
+    doc, cur = promo.current(rec.root, "en")
+    assert cur == sha and path == rec.root / "make" / "promo" / "en" / "draft-001" / promo.MANIFEST
+    assert doc["schema"] == promo.SCHEMA == "eav.promo-draft/1" and doc["status"] == "draft" and doc["problems"] == []
+    assert not {"film", "rubric", "assets"} & set(doc) and [e["target"] for e in doc["films"]] == TWO
+    assert promo.targets_of(doc) == TWO and [sub for sub, _ in promo.entries(doc)] == TWO
+    d = path.parent
+    assert sorted(p.name for p in d.iterdir()) == [*TWO, promo.MANIFEST, promo.MANIFEST_SHA]   # no set at the top
+    seen = {}
+    for e in doc["films"]:
+        t = e["target"]
+        assert e["dir"] == t and set(e["assets"]) == set(promo.KINDS) and e["rubric"] is None
+        assert e["film"]["mp4_sha256"] == promo.film_source(rec, rec.root, t)["mp4_sha256"]
+        assert e["film"]["target"] == t and e["film"]["g5_event"]
+        assert SET_FILES <= {p.name for p in (d / t).iterdir()}
+        for a in e["assets"].values():
+            assert sha256_file(d / t / a["file"]) == a["sha256"] and "label" not in a
+        assert e["assets"]["reel"]["captions"] == "reel.vtt" and (d / t / "reel.vtt").read_text().startswith("WEBVTT")
+        assert e["assets"]["thumbnail"]["still"]["sha256"] == rec.stills[t]["sha256"]
+        seen[t] = {k: a["sha256"] for k, a in e["assets"].items()}
+    assert all(seen["film-01"][k] != seen["film-02"][k] for k in ("trailer", "reel", "thumbnail"))   # each its own film
+    assert not OWNER_KEYS & set(_keys(doc)) and doc["role"] == "source" and doc["label"] is None
+    with mock.patch.object(promo, "SPEC_PATH", spec_file):
+        assert promo.stale(rec.root, "en", rec) == []
+
+
+def test_single_film_title_is_byte_identical(tmp_path):
+    """A title of one film keeps today's draft exactly: the set at the draft's top, the manifest key for key, and the
+    same bytes whether the build is given its one film or the list of the title's films."""
+    a, spec_file = _title(tmp_path / "a", 1)
+    b = fx.build_title(tmp_path / "b", films=1)
+    assert promo.targets(a) == ["film-01"]
+    from eav import make
+    assert make._promo_targets(a) == ["film-01"]
+    pa, sa = _cut(a, spec_file, "film-01")
+    pb, sb = _cut(b, spec_file, promo.targets(b))
+    assert pa.read_bytes() == pb.read_bytes() and sa == sb
+    doc = json.loads(pa.read_text(encoding="utf-8"))
+    assert list(doc) == TODAY_KEYS and "films" not in doc and doc["film"]["target"] == "film-01"
+    assert SET_FILES | {promo.MANIFEST, promo.MANIFEST_SHA} == {p.name for p in pa.parent.iterdir()}
+    assert promo.entries(doc) == [("", doc)] and promo.targets_of(doc) == ["film-01"]
+
+
+def test_one_review_binds_the_whole_set_and_lapses_when_any_film_changes(two, tmp_path):
+    from eav import make, makereview
+    rec0, spec_file, _, _ = two
+    rec = _copy(rec0, tmp_path)
+    root = rec.root
+    doc, sha = promo.current(root, "en")
+    with mock.patch.object(promo, "SPEC_PATH", spec_file):
+        v = make._promo_view(root, rec, "en", root, "CMD")
+        assert v["on"] == make.OWNER and v["block"] == {"promo": {"path": "make/promo/en/draft-001/promo.json",
+                                                                    "sha256": sha, "status": "draft"}}
+        assert f"--slot promo --lang en --record --sha {sha}" in v["text"]   # one review for both films' drafts
+        makereview.record_promo(rec, root, "en", sha, "the owner", "watched both films' drafts")
+        assert make._promo_view(root, rec, "en", root, "CMD") is None
+        assert [d["manifest_sha256"] for d in (e["detail"] for e in rec.data["events"])
+                if d.get("manifest_sha256")] == [sha]
+        thumb = root / "make" / "promo" / "en" / "draft-001" / "film-02" / "thumbnail.png"
+        thumb.write_bytes(thumb.read_bytes() + b"\0")   # one film's draft changes
+        assert promo.stale(root, "en", rec) == ["film-02: asset thumbnail: thumbnail.png changed or is missing"]
+        v = make._promo_view(root, rec, "en", root, "CMD")
+        assert v["on"] == "nobody" and "film-02: asset thumbnail" in v["text"] and "film-01, film-02" in v["text"]
+
+
+def test_every_film_needs_its_g5_and_a_film_problem_blocks_the_set(two, tmp_path):
+    from eav import make
+    rec0, spec_file, _, _ = two
+    rec = _copy(rec0, tmp_path / "g5")
+    rec.data["events"] = [e for e in rec.data["events"] if e["detail"].get("target") != "film-02"]
+    with pytest.raises(ValueError, match="G5 is not passed for film-02"):
+        _cut(rec, spec_file, TWO)
+    assert [p.name for p in promo.lang_dir(rec.root, "en").iterdir()] == ["draft-001"]   # nothing new is cut
+    bad = _copy(rec0, tmp_path / "lic")
+    next(a for a in bad.data["artifacts"] if a["meta"].get("job_id") == "j2")["meta"]["model"]["repo"] = "somebody/nc"
+    path, sha = _cut(bad, spec_file, TWO)
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    assert doc["status"] == "blocked" and doc["problems"] and all(p.startswith("film-02: ") for p in doc["problems"])
+    assert any("somebody/nc" in p for p in doc["problems"]) and all(e["assets"] == {} for e in doc["films"])
+    assert sorted(p.name for p in path.parent.iterdir()) == [promo.MANIFEST, promo.MANIFEST_SHA]   # no media at all
+    with fx.title_inputs(bad), mock.patch.object(promo, "SPEC_PATH", spec_file):
+        assert promo.recheck(bad, bad.root, TWO, "en") == doc["problems"]
+        v = make._promo_view(bad.root, bad, "en", bad.root, "CMD")
+        assert v["on"] == make.ROOT and "somebody/nc" in v["text"]   # root fixes it; never cut again for nothing
+
+
+def test_derived_language_drafts_of_every_film_carry_the_label(tmp_path):
+    from eav import filmreel, trailer
+    rec, spec_file = _title(tmp_path, 2, derived=True)
+    path, _ = _cut(rec, spec_file, promo.targets(rec))
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    label = makestate.AI_LABEL
+    line = film.label_line(label, "en")
+    assert (doc["role"], doc["label"], doc["status"]) == ("translation", label, "draft")
+    assert [e["target"] for e in doc["films"]] == TWO
+    for e in doc["films"]:
+        d = path.parent / e["dir"]
+        assert [a.get("label") for a in e["assets"].values()] == [label] * len(promo.KINDS)
+        mp4 = promo.film_source(rec, rec.root, e["target"])["mp4"]
+        for mod, kind in ((trailer, "trailer"), (filmreel, "reel")):   # the END card of each cut
+            segs = [{k: s[k] for k in ("t0", "t1")} for s in e["assets"][kind]["segments"]]
+            assert line in mod.graph(mp4, segs, d / "cards", label=label, language="en", role="translation")["video"]
+        assert (d / "reel.vtt").read_text(encoding="utf-8").split("\n")[2] == f"NOTE {line}"
+        assert (d / "reel-post.txt").read_text(encoding="utf-8").rstrip("\n").endswith(line)
+        assert json.loads((d / "thumbnail.json").read_text(encoding="utf-8"))["label"] == line

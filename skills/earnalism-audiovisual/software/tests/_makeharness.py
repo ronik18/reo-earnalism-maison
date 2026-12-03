@@ -38,6 +38,7 @@ from tests._shotflow import FILM_RATES
 from tests.test_orchestrate import RATES
 
 REPO = Path(__file__).resolve().parents[4]
+REPO_AV = REPO / "production" / "audiovisual"   # read-only here: real_caps copies three caps out of its rates.json
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "make"
 NETWORK_MSG = "network in a no-spend test"
 FORBIDDEN_PROGRAMS = ("modal", "gh", "curl")
@@ -290,23 +291,9 @@ class StubRunner:
         style = job.get("style")
         fdir = root / "film" / t
         (fdir / "voice").mkdir(parents=True, exist_ok=True)
-        z = lambda sec: np.zeros(int(sec * retime.SR), np.float32)   # noqa: E731
         for sc in plan["plan"]["films"][film - 1]["scenes"]:
-            units = scenevoice.scene_units(sc, cli.voice_units(sc, {"description": ""}, None, plan["language"],
-                                                               *([style] if style is not None else [])))
-            parts, at, offs = [z(SCENE_LEAD_S)], SCENE_LEAD_S, []
-            for i, u in enumerate(units):
-                y = speech_samples(u["text"], lead=0.0, tail=0.0)
-                offs.append({"unit_key": u["unit_key"], "start": round(at, 3), "end": round(at + len(y) / retime.SR, 3),
-                             "text_sha256": cli._text_sha(u["text"])})
-                parts.append(y)
-                at += len(y) / retime.SR
-                if i < len(units) - 1:
-                    parts.append(z(CLAUSE_GAP_S))
-                    at += CLAUSE_GAP_S
-            parts.append(z(SCENE_TAIL_S))
             wav = fdir / "voice" / f"{sc['scene_id']}.wav"
-            retime.write(wav, np.concatenate(parts))
+            _, offs = stand_in_scene_voice(sc, plan["language"], style, wav)
             (fdir / "voice" / f"{sc['scene_id']}.scene-voice.json").write_text(json.dumps({
                 "schema": cli.SCENE_VOICE_SCHEMA, "scene": sc["scene_id"], "job_id": pv["job_id"],
                 "takes_set_sha256": pv["current"], "wav_sha256": sha256_file(wav), "units": offs, "stub": True}),
@@ -316,6 +303,29 @@ class StubRunner:
 
 
 SCENE_LEAD_S, SCENE_TAIL_S = 0.85, 2.0   # the real scene voice's room-tone lead-in and tail
+
+
+def stand_in_scene_voice(sc, lang, style, wav) -> tuple:
+    """(units, offs): one plan scene's stand-in scene voice written to `wav` (speech_samples per voice unit, a clause
+    gap between units, the real lead-in and tail) and its unit edges as the scene-voice manifest records them. The
+    stub scene-voice command writes every scene with this; the pilot fixture tests time a scene with it too."""
+    units = scenevoice.scene_units(sc, cli.voice_units(sc, {"description": ""}, None, lang,
+                                                       *([style] if style is not None else [])))
+    z = lambda sec: np.zeros(int(sec * retime.SR), np.float32)   # noqa: E731
+    parts, at, offs = [z(SCENE_LEAD_S)], SCENE_LEAD_S, []
+    for i, u in enumerate(units):
+        y = speech_samples(u["text"], lead=0.0, tail=0.0)
+        offs.append({"unit_key": u["unit_key"], "start": round(at, 3), "end": round(at + len(y) / retime.SR, 3),
+                     "text_sha256": cli._text_sha(u["text"])})
+        parts.append(y)
+        at += len(y) / retime.SR
+        if i < len(units) - 1:
+            parts.append(z(CLAUSE_GAP_S))
+            at += CLAUSE_GAP_S
+    parts.append(z(SCENE_TAIL_S))
+    Path(wav).parent.mkdir(parents=True, exist_ok=True)
+    retime.write(wav, np.concatenate(parts))
+    return units, offs
 
 CHUNK_CHARS = 30   # a stand-in narrator draws a breath inside a clause longer than this
 SPEECH_S_PER_CHAR, BREATH_S, CLAUSE_GAP_S = 0.15, 0.35, 0.6
@@ -908,6 +918,18 @@ class Actors:
                          encoding="utf-8")
         rec.add_artifact("evidence_draft", draft, {"bundle": str(root / "maison" / "bundle"), "stub": True})
 
+    def write_closing(self) -> Path:
+        """The operator's act at the frames wait: the spoken closing words, from the fixture's frames.json, written as
+        "closing" into the title's orchestrate.json (split-takes never invents them)."""
+        h = self.h
+        frames = json.loads((FIXTURES / h.slug / "frames.json").read_text(encoding="utf-8"))
+        path = h.root / "orchestrate.json"
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        doc["closing"] = frames["closing"]
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        self._note("operator", "closing")
+        return path
+
     def plan_episodes(self, lang=None):
         """The operator plans the film's episodes (a real command), once, when the film has no plan; and root, who
         names the episodes before the whole film is assembled (film/film-NN/episode-names.json), gives each a
@@ -930,6 +952,9 @@ class Actors:
         """Do what the operator wait `text` asks for, if the script covers it; False when it does not. `lang`: the
         derived language whose wait it is (its child root)."""
         self._note("operator", text[:60])
+        if "The operator writes the spoken closing words" in text:
+            self.write_closing()
+            return True
         if "the operator bundles the audio" in text:
             self.operator_bundles(lang)
             return True
@@ -992,7 +1017,7 @@ class Harness:
     ElevenLabs ledger and title-caps.json) and a dry-run title root marked make/DRY_RUN before anything else."""
 
     def __init__(self, tmp_path, golden_slug="the-selfish-giant", langs=("en",), now=None, *,
-                 source_kind="maison_export", p4=False, p5=False, p5_faults=()):
+                 source_kind="maison_export", p4=False, p5=False, p5_faults=(), frames=None, real_caps=False, p6=False):
         self.d = Path(tmp_path)
         # p4=False: the title is walked as one that existed before P4 (its make never wrote make/p4_aware), so its
         # narration waits are root's import and the owner's G3, as every committed golden pins them. p4=True: the
@@ -1004,7 +1029,17 @@ class Harness:
         # `p5_faults` ("shot", "lufs", "recap", "disclosure", "label"; WEAK) script weak media, so the rubric holds the
         # film; drive() has the named actors fix "shot", "lufs" and "recap" (Actors.fixes_rubric), never the others.
         self.p5, self.p5_faults = p5, set(p5_faults)
+        # p6=False: the title is walked as one that existed before P6 (its make never wrote make/p6_aware), so the
+        # operator's frames wait comes after G2, as every committed golden pins it. p6=True: the P6-aware make marks the
+        # title and asks for the spoken closing before the owner's first quote decision (tests/test_make_p6_closing.py).
+        self.p6 = p6
         self.slug, self.langs = golden_slug, list(langs)
+        # frames=None keeps FRAMES (every committed golden); a dict replaces the title/author of orchestrate.json and
+        # never writes "closing" (the operator's frames wait). real_caps=True reads the Modal caps and the redo share
+        # from production's rates.json (read-only) instead of the pinned fixture values.
+        self.frames = dict(frames) if frames is not None else dict(FRAMES)
+        self.real_caps = real_caps
+        self.setup = []   # {"path": rel to self.d, "role": operator|root|harness, "why": str}: every file placed below
         self.now = now
         self.kind = source_kind
         assert source_kind in makestate.SOURCE_KINDS, source_kind
@@ -1021,29 +1056,41 @@ class Harness:
         self.policy = self.d / "contracts" / "publication-policy.json"
         self.rights_fixture, self.rights_file = ADAPTER_RIGHTS.get(source_kind, (None, None))
         self._write_rates()
+        self._placed(self.rates, "root", "the measured rates and caps (a tmp copy; production's is never written)")
         self.ledger.write_text("[]", encoding="utf-8")
         self.eleven_ledger.write_text(json.dumps({"schema": eleven.LEDGER_SCHEMA, "rows": [], "batches": []}),
                                       encoding="utf-8")
+        self._placed(self.ledger, "harness", "an empty Modal allowance ledger")
+        self._placed(self.eleven_ledger, "harness", "an empty ElevenLabs ledger (zero real credits)")
         self.caps.write_text(json.dumps({self.slug: 60}), encoding="utf-8")
+        self._placed(self.caps, "root", "the Colab per-title cap entry (root's config)")
         fixture = FIXTURES / self.slug / "source.json"
         if source_kind != "maison_export":
             self._place_adapter_input()   # the owner's text or outline (never the rights, sign-off or fact-check)
         elif fixture.is_file():
             shutil.copyfile(fixture, self.source)
+            self._placed(self.source, "harness", "the Maison export of the title (the export's own clearance is G1)")
         else:
             self.source.write_text(json.dumps({**SOURCE, "edition_id": f"e-{self.slug}"}), encoding="utf-8")
+            self._placed(self.source, "harness", "a generic Maison export")
         marker = self.root / make.DRY_SENTINEL   # first: before any record exists in the root
         marker.parent.mkdir(parents=True, exist_ok=True)
         marker.write_text(json.dumps({"schema": "eav.make-dry-run/1", "slug": self.slug,
                                       "created_at": datetime.now(timezone.utc).isoformat()}), encoding="utf-8")
+        self._placed(marker, "harness", "the dry-run marker (written before the record)")
         logo, end = self.d / "logo.png", self.d / "end.png"
         logo.write_bytes(b"png")
         end.write_bytes(b"png")
+        self._placed(logo, "operator", "the title's logo (a stand-in image)")
+        self._placed(end, "operator", "the title's end card (a stand-in image)")
         (self.root / "orchestrate.json").write_text(json.dumps({
-            "rates": "../rates.json", **FRAMES, "logo": str(logo), "end_card": str(end), "burn": False, "modal": True,
-            "parallel": 2}), encoding="utf-8")
+            "rates": "../rates.json", **self.frames, "logo": str(logo), "end_card": str(end), "burn": False,
+            "modal": True, "parallel": 2}), encoding="utf-8")
+        self._placed(self.root / "orchestrate.json", "operator",
+                     "the title's frames, logo, end card, Modal route and parallelism (hand-written per title)")
         self.roster = self.d / "voices-elevenlabs.json"
         shutil.copyfile(FIXTURES.parent / "stylepacks" / "roster.json", self.roster)
+        self._placed(self.roster, "root", "the fixture ElevenLabs roster (a copy; the real one is never read)")
         self.runner = StubRunner(self)
         self.providers = StubProviders(self)
         self.actors = Actors(self)
@@ -1053,20 +1100,35 @@ class Harness:
         drafts = itertools.count(1)
         self._uuid = SimpleNamespace(uuid4=lambda: uuid.UUID(int=next(drafts)))   # eleven's job_draft, deterministic
 
+    def _placed(self, path, role, why):
+        """Record a file the constructor placed (self.setup), by its path relative to the fake checkout."""
+        self.setup.append({"path": Path(path).relative_to(self.d).as_posix(), "role": role, "why": why})
+
+    @property
+    def text_name(self) -> str:
+        """The owner's text file in the fixture dir (the one *.md; giant.md for text-giant, outline.md for a series)."""
+        names = sorted(p.name for p in (FIXTURES / self.slug).glob("*.md") if p.name.lower() != "readme.md")
+        return names[0] if len(names) == 1 else ("giant.md" if self.kind == "text" else "outline.md")
+
     def _place_adapter_input(self):
         """The fixture input in the owner's folder and the policy in the fake checkout's contracts/."""
         fx = FIXTURES / self.slug
         self.owner_dir.mkdir(parents=True, exist_ok=True)
         if self.kind == "text":
-            self.source = self.owner_dir / "giant.md"
-            shutil.copyfile(fx / "giant.md", self.source)
+            self.source = self.owner_dir / self.text_name
+            shutil.copyfile(fx / self.text_name, self.source)
         else:
-            self.source = self.owner_dir / "outline.md"
-            shutil.copyfile(fx / "outline.md", self.source)
+            self.source = self.owner_dir / self.text_name
+            shutil.copyfile(fx / self.text_name, self.source)
             shutil.copytree(fx / "episodes", self.owner_dir / "episodes")
+            for p in sorted((self.owner_dir / "episodes").rglob("*")):
+                if p.is_file():
+                    self._placed(p, "harness", "an episode script of the owner's outline")
+        self._placed(self.source, "harness", "the owner's text or outline (never the rights, sign-off or fact-check)")
         self.rights_file = self.owner_dir / self.rights_file
         self.policy.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(FIXTURES.parent / "sources" / "policy.json", self.policy)
+        self._placed(self.policy, "harness", "a copy of the publication policy in the fake checkout")
 
     def _spec(self):
         """What `make` is given: the Maison export path as in P1, else the SourceSpec the CLI would build from the
@@ -1082,6 +1144,16 @@ class Harness:
         rates = json.loads((FIXTURES / "rates.json").read_text(encoding="utf-8"))
         for k, v in {**RATES, **FILM_RATES}.items():
             rates.setdefault(k, v)
+        if self.real_caps:   # read-only from production: the caps are the owner's, never typed here
+            prod = json.loads((REPO_AV / "rates.json").read_text(encoding="utf-8"))
+            for k in ("modal_month_cap_usd", "modal_title_cap_usd", "eleven_redo_share"):
+                if k in prod:
+                    rates[k] = prod[k]
+            # the overrides name production titles; budget refuses a slug with no title folder, and this fake checkout
+            # holds only this title: keep this title's own entry if production has one (it has none), never another's
+            if "modal_title_cap_usd_overrides" in prod:
+                rates["modal_title_cap_usd_overrides"] = {k: v for k, v in prod["modal_title_cap_usd_overrides"].items()
+                                                          if k == self.slug}
         self.rates.write_text(json.dumps(rates), encoding="utf-8")
 
     # -- one run ---------------------------------------------------------------------------------------------
@@ -1096,6 +1168,8 @@ class Harness:
                     mock.patch.object(make, "_mark_p4_aware", lambda *a, **k: None) if not self.p4 \
                     else nullcontext(), \
                     mock.patch.object(make, "_mark_p5_aware", lambda *a, **k: None) if not self.p5 \
+                    else nullcontext(), \
+                    mock.patch.object(make, "_mark_p6_aware", lambda *a, **k: None) if not self.p6 \
                     else nullcontext(), \
                     mock.patch.object(rubric, "evaluate", self._scripted_rubric) if self.p5 else nullcontext(), \
                     mock.patch.object(eleven, "uuid", self._uuid):
@@ -1280,47 +1354,57 @@ class Harness:
                 break
             if stop is not None and stop(row):
                 break
-            if row.get("lang"):
-                if not self.lane_acts(row):
-                    break
-                continue
-            if gate == "G5" and on == "owner" and self.derived():
-                self.as_imported()
-            if gate == "G5" and on == "owner" and self.p5:
-                self.models_imported()
-            if gate == "G1" and on == "owner":   # the rights evidence or script sign-off, written by the scripted owner
-                self.actors.owner("G1")
-            elif gate == "G1" and on == "reviewer":   # the series fact-check, by the scripted reviewer
-                self.actors.reviewer.write_factcheck()
-            elif on == "owner" and gate is None and "make-confirm --root" in row["next"] and "--record" in row["next"]:
-                self.actors.owner_confirms_input(row["next"])
-            elif on == "owner" and gate is None and "--slot promo" in row["next"] and "--record" in row["next"]:
-                self.owner_reviews_promo(row["next"])
-            elif row["stage"] == "watch" and gate is None and on in ("root", "operator") \
-                    and row["next"].startswith("The quality rubric holds"):
-                if not self.actors.fixes_rubric(row["next"]):
-                    break   # an item no script fixes (a label, the disclosure): the drive stops at the hold
-            elif on == "owner" and gate in ("G2", "G3", "G5"):
-                self.actors.owner(gate)
-            elif on == "owner" and gate is None and "film-estimate --root" in row["next"] and "--record" in row["next"]:
-                self.actors.owner("ESTIMATE")
-            elif on == "owner" and gate is None and "eav.cli pick --root" in row["next"]:
-                self.actors.owner_picks(row["next"])
-            elif row["stage"] == "narration" and on == "root":
-                self.providers.eleven()
-            elif row["stage"] == "voice_listen" and on == "owner":
-                self.actors.owner("G3")
-            elif on == "operator" and self.actors.operator_acts(row["next"]):
-                pass
-            elif on == "root" and self.actors.root_reviews(row["next"]):
-                pass
-            elif on == "operator" and "nobody waits on it" in row["next"]:
-                pass   # make stops after one hand-over to orchestrate; the next run carries on (no actor needed)
-            elif gate == "G4" and on == "reviewer" and "--scene " in row["next"]:
-                self.actors.reviewer(row["next"].split("--scene ")[1].split()[0].rstrip(";"))
-            elif on == "compute":
-                if not self.providers.compute():
-                    break
-            else:
-                break   # a wait no script covers (film stages are scripted by the test that needs them)
+            if not self.act(row):
+                break
         return rows
+
+    def act(self, row) -> bool:
+        """The actor or provider the wait `row` names (one step of drive); False when no script covers it. A derived
+        language's row (P4, `lang`) is met in its child root (lane_acts); the source's G5 first records the source's
+        media as the real import does, so a derived language can adopt them (as_imported)."""
+        gate, on = row["gate"], row["waiting_on"]
+        if row.get("lang"):
+            return self.lane_acts(row)
+        if gate == "G5" and on == "owner" and self.derived():
+            self.as_imported()
+        if gate == "G5" and on == "owner" and self.p5:
+            self.models_imported()
+        if gate == "G1" and on == "owner":   # the rights evidence or script sign-off, written by the scripted owner
+            self.actors.owner("G1")
+        elif gate == "G1" and on == "reviewer":   # the series fact-check, by the scripted reviewer
+            self.actors.reviewer.write_factcheck()
+        elif on == "owner" and gate is None and "make-confirm --root" in row["next"] and "--record" in row["next"]:
+            self.actors.owner_confirms_input(row["next"])
+        elif on == "owner" and gate is None and "--slot promo" in row["next"] and "--record" in row["next"]:
+            self.owner_reviews_promo(row["next"])
+        elif row["stage"] == "watch" and gate is None and on in ("root", "operator") \
+                and row["next"].startswith("The quality rubric holds"):
+            if not self.actors.fixes_rubric(row["next"]):
+                return False   # an item no script fixes (a label, the disclosure): the drive stops at the hold
+        elif on == "owner" and gate in ("G2", "G3", "G5"):
+            self.actors.owner(gate)
+        elif on == "owner" and gate is None and "film-estimate --root" in row["next"] and "--record" in row["next"]:
+            self.actors.owner("ESTIMATE")
+        elif on == "owner" and gate is None and "eav.cli pick --root" in row["next"]:
+            self.actors.owner_picks(row["next"])
+        elif row["stage"] == "narration" and on == "root" and "voices order" in row["next"] \
+                and "eleven" not in vars(self.providers):   # a P4 source order (a test that binds its own voicing keeps it)
+            self.providers.eleven_order()
+        elif row["stage"] == "narration" and on == "root":
+            self.providers.eleven()
+        elif row["stage"] == "voice_listen" and on == "owner":
+            self.actors.owner("G3")
+        elif on == "operator" and self.actors.operator_acts(row["next"]):
+            pass
+        elif on == "root" and self.actors.root_reviews(row["next"]):
+            pass
+        elif on == "operator" and "nobody waits on it" in row["next"]:
+            pass   # make stops after one hand-over to orchestrate; the next run carries on (no actor needed)
+        elif gate == "G4" and on == "reviewer" and "--scene " in row["next"]:
+            self.actors.reviewer(row["next"].split("--scene ")[1].split()[0].rstrip(";"))
+        elif on == "compute":
+            if not self.providers.compute():
+                return False
+        else:
+            return False   # a wait no script covers (film stages are scripted by the test that needs them)
+        return True
