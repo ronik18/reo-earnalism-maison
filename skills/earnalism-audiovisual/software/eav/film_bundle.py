@@ -88,10 +88,18 @@ def _episodes_doc(episodes_path: Path, unit_id: str, mp4_sha: str, duration_ms: 
     return {**doc, "unit_id": unit_id}
 
 
-def build(mp4: Path, srt: Path, unit_id: str, out: Path, episodes: Path = None) -> dict:
+R10_REFUSAL = ("the film bundle contract has no AI-translation label yet (root request R10): a derived language's "
+               "film cannot be bundled until contracts/earnalism.audiovisual-film-bundle.v1 carries it")
+
+
+def build(mp4: Path, srt: Path, unit_id: str, out: Path, episodes: Path = None, label=None) -> dict:
     """Validate the MP4 and write film.mp4, film.vtt and film.json under `out`. With `episodes` (the cue list
     film.episodes.json of eav film --shots) it is checked and copied as film.episodes.json, and the unit row gains
-    "episodes" and "episodes_sha256"; the last episode must end at the film's duration."""
+    "episodes" and "episodes_sha256"; the last episode must end at the film's duration.
+    `label` is a derived language's AI-translation label: the contract has no field for it (R10), so a labelled
+    film is refused, never bundled without its label."""
+    if label is not None:
+        raise ValueError(R10_REFUSAL)
     size = Path(mp4).stat().st_size
     if size > MAX_BYTES:
         raise ValueError(f"the film is {size} bytes, over the 1 073 741 824 byte limit")

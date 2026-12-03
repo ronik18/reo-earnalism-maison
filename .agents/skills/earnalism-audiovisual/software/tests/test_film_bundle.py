@@ -169,6 +169,54 @@ class BundleTests(unittest.TestCase):
             self.assertIn("bytes", out)
 
 
+def set_source(root, **kw):
+    path = Path(root) / "record.json"
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    doc["source"].update(kw)
+    path.write_text(json.dumps(doc), encoding="utf-8")
+
+
+class DerivedLanguageBundleTests(unittest.TestCase):
+    """Task 11 (P4): until the contract carries the AI-translation label (root request R10), a derived language's
+    film is refused, so its label cannot be lost; the source bundle is unchanged."""
+
+    def derived_root(self, t, **source):
+        root = make_root(t)
+        set_source(root, ai_translation=True, label="AI translation", **source)
+        return root
+
+    def test_bundle_film_refuses_derived_without_r10(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = self.derived_root(t)
+            b = Path(t) / "b"
+            code, out = run("bundle-film", "--root", str(root), "--film", "film-01", "--unit-id", UNIT, "--out", str(b))
+            self.assertEqual(code, 2, out)
+            self.assertIn("R10", out)
+            self.assertIn("AI-translation label", out)
+            self.assertFalse((b / "film.json").exists())
+
+    def test_build_refuses_a_label_and_the_source_bundle_is_unchanged(self):
+        with tempfile.TemporaryDirectory() as t:
+            mp4, srt = Path(t) / "f.mp4", Path(t) / "f.srt"
+            make_mp4(mp4)
+            srt.write_text(SRT, encoding="utf-8")
+            with self.assertRaises(ValueError) as e:
+                film_bundle.build(mp4, srt, UNIT, Path(t) / "x", label="AI translation")
+            self.assertIn("R10", str(e.exception))
+            self.assertFalse((Path(t) / "x").exists())
+            manifest = film_bundle.build(mp4, srt, UNIT, Path(t) / "y", label=None)
+            self.assertEqual(sorted(manifest["units"][0]), ["bytes", "duration_ms", "mp4", "mp4_sha256", "unit_id",
+                                                           "vtt", "vtt_sha256"])
+
+    def test_an_untranslated_source_record_still_bundles(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = make_root(t)
+            set_source(root, ai_translation=False)
+            code, out = run("bundle-film", "--root", str(root), "--film", "film-01", "--unit-id", UNIT,
+                            "--out", str(Path(t) / "b"))
+            self.assertEqual(code, 0, out)
+
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -6811,10 +6811,11 @@ def _film_shots(args, rec, plan, t, scs):
     except ValueError as e:
         raise Stop(f"captions: {e}", "Re-time the narration or split the clause in the planner input")
     fonts = Path(args.fonts) if args.fonts else None
-    card = film.cards(args.title, args.author, film_dir / "cards", fonts)
+    label = _film_label(rec)
+    card = film.cards(args.title, args.author, film_dir / "cards", fonts, label=label, language=lang)
     common = dict(logo=Path(args.logo), end_card=Path(args.end_card), title_card=Path(card["cards"]["title"]),
                   credits_card=Path(card["cards"]["credits"]), captions_vtt=vtt, fonts_dir=fonts,
-                  caption_top=caption_top)
+                  caption_top=caption_top, label=label, label_lang=lang)
     out = film_dir / f"{stem}.mp4"
     info = film.assemble_shots(clips, lens, overlaps, mixed, out, **common)
     burned = None
@@ -7219,6 +7220,12 @@ def _patch_stills(rec, t) -> bool:
     return bool(_held_keys(rec, t))
 
 
+def _film_label(rec):
+    """The AI-translation label of a derived language's film, from its record; there is no flag that drops it."""
+    from . import makestate
+    return makestate.AI_LABEL if rec.data["source"].get("ai_translation") is True else None
+
+
 def cmd_film(args):
     rec = _record(args.root)
     plan = _plan(rec)
@@ -7314,7 +7321,7 @@ def cmd_film(args):
                        "retouched_keys": sorted(k for k, v in have.items() if "retouch" in v)}
     info = film.assemble(plan["plan"], timing, stills_dir, out / "mix.wav",
                          Path(args.logo), Path(args.end_card), out / f"{t}.mp4",
-                         film=args.film - 1, language=lang, style=narr["style"])
+                         film=args.film - 1, language=lang, style=narr["style"], label=_film_label(rec))
     for kind, p in (("timing", out / "timing.json"), ("subtitles", out / f"{t}.srt"),
                     ("mix", out / "mix.wav")):
         rec.add_artifact(kind, p, {"target": t})
@@ -9086,7 +9093,7 @@ def cmd_bundle_film(args):
         raise Stop(f"{t} has an episode plan but no film.episodes.json from its last assembly (film --shots writes it "
                    "only for a valid list)", f"Fix the cause it printed, then rerun {PROG} film --root {rec.root} --shots ...")
     narration = _film_narration(rec, t)   # refuses scene voices of different takes before anything is written
-    manifest = film_bundle.build(mp4, srt, args.unit_id, bundle, episodes=eps_path)
+    manifest = film_bundle.build(mp4, srt, args.unit_id, bundle, episodes=eps_path, label=_film_label(rec))
     u = manifest["units"][0]
     if narration:
         draft_path = rec.root / "maison" / EVIDENCE_DRAFT
