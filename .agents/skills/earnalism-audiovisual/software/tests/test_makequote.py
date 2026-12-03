@@ -230,7 +230,9 @@ def test_no_literal_caps_in_make_modules():
     unambiguous = banned - {6.0, 60.0}
     for name, ban in (("make.py", banned), ("makequote.py", banned), ("makestate.py", banned),
                       ("stylepacks.py", unambiguous), ("treatment.py", unambiguous), ("autocast.py", unambiguous),
-                      ("scorearc.py", unambiguous), ("compose.py", unambiguous), ("makeinputs.py", unambiguous)):
+                      ("scorearc.py", unambiguous), ("compose.py", unambiguous), ("makeinputs.py", unambiguous),
+                      *((n, banned) for n in ("narrbudget.py", "narrorder.py", "narrloop.py", "langtext.py", "langedit.py")
+                        if (base / n).is_file())):   # the P4 modules, as each task adds them
         for tok in tokenize.generate_tokens(io.StringIO((base / name).read_text(encoding="utf-8")).readline):
             if tok.type == tokenize.NUMBER:
                 try:
@@ -238,6 +240,28 @@ def test_no_literal_caps_in_make_modules():
                 except ValueError:
                     continue   # 0o644
                 assert v not in ban, f"{name}:{tok.start[0]} has the literal {tok.string}"
+
+
+def test_redo_reserve_in_the_quote_only_with_the_owners_share(t, eled):
+    t.config(closing=FRAMES["closing"])
+    base = q(t, eled)
+    assert "reserve" not in base["eleven"] and "with_reserve" not in base["eleven"]
+    assert all("reserve" not in r for r in base["langs"])
+    t.rates.write_text(json.dumps(rates_copy(eleven_redo_share=0.25)), encoding="utf-8")
+    got = q(t, eled, langs=("en", "bn"))
+    en, bn = got["langs"]
+    assert en["reserve"] == -(-en["credits"] // 4) and "reserve" not in bn   # the unpriced translation has no credits
+    e = got["eleven"]
+    assert e["reserve"] == en["reserve"] and e["with_reserve"] == e["credits"] + e["reserve"]
+    assert e["fits"] == (e["with_reserve"] <= e["available"])
+    assert any("redo reserve" in l for l in makequote.text_lines(got))
+    assert got["sha256"] != base["sha256"]
+    # a share that leaves less than first pass + reserve available no longer fits
+    tight = q(t, eled, monthly_credits=eleven.FLOOR + e["credits"] + 1)
+    assert tight["eleven"]["credits"] <= tight["eleven"]["available"] and tight["eleven"]["fits"] is False
+    t.rates.write_text(json.dumps(rates_copy(eleven_redo_share=1.5)), encoding="utf-8")
+    with pytest.raises(ValueError, match="rates.json"):
+        q(t, eled)
 
 
 def test_quote_reads_only(t, eled, tmp_path):

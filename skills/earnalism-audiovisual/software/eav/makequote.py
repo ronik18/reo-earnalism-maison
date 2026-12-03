@@ -18,6 +18,7 @@ owner decides G2. Every figure is read from an existing estimator or cap file; n
 ledgers give the same `sha256` (the digest the owner records with `make-quote --record`)."""
 import hashlib
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -27,10 +28,24 @@ from .record import Record, sha256_file
 SCHEMA = "eav.make-quote/1"
 AI_LABEL = makestate.AI_LABEL
 PENDING = "pending_p4"
+REDO_SHARE_KEY = "eleven_redo_share"   # rates.json, optional and the owner's: the redo credits as a share of a language's first pass
 
 
 def path(root) -> Path:
     return Path(root) / "make" / "quote.json"
+
+
+def redo_reserve(credits, rates) -> int | None:
+    """The redo credits the owner's rates.json share sets aside for `credits` first-pass credits: ceil(credits * share).
+    None when rates.json has no `eleven_redo_share` (no automatic redo credits then); ValueError naming rates.json when
+    the value is not a number from 0 to 1. The share is never typed in code."""
+    if not isinstance(rates, dict) or REDO_SHARE_KEY not in rates:
+        return None
+    share = rates[REDO_SHARE_KEY]
+    if isinstance(share, bool) or not isinstance(share, (int, float)) or not 0 <= share <= 1:
+        raise ValueError(f"rates.json {REDO_SHARE_KEY} must be a number from 0 to 1 (the redo credits as a share of the "
+                         f"first pass); got {share!r}")
+    return math.ceil(credits * share)
 
 
 def provisional_timing(scene_text: str, cps: float) -> dict:
@@ -195,6 +210,10 @@ def quote(root, langs, rates_path, *, eleven_ledger, monthly_credits=None, confi
             missing.append(f"the {lang} text (the AI translation, P4): its credits are not quoted")
         rows.append(row)
     credits = sum(r["credits"] for r in rows if r["credits"] is not None)
+    for r in rows:   # the owner's redo share (rates.json), only when it has one: no key, no change to the quote
+        res = None if r["credits"] is None else redo_reserve(r["credits"], rates)
+        if res is not None:
+            r["reserve"] = res
     monthly = eleven.MONTHLY_CREDITS if monthly_credits is None else monthly_credits
     st = eleven.status(eleven_ledger)
     used = eleven._this_month_usage(eleven._load(eleven_ledger)["rows"])
@@ -202,6 +221,9 @@ def quote(root, langs, rates_path, *, eleven_ledger, monthly_credits=None, confi
     el = {"credits": credits, "basis": "untagged_chars", "monthly": monthly, "used_this_month": used or 0,
           "used_known": used is not None, "open": st["open_chars"], "floor": eleven.FLOOR, "available": available,
           "fits": credits <= available}
+    if any("reserve" in r for r in rows):
+        reserve = sum(r.get("reserve", 0) for r in rows)
+        el.update(reserve=reserve, with_reserve=credits + reserve, fits=credits + reserve <= available)
 
     # --- the films: the real estimate, on measured or provisional timing
     cps, cps_source = _narrator_cps(src_lang)
@@ -400,6 +422,9 @@ def text_lines(q: dict) -> list:
             tag = f" ({r['label']})" if r["ai_translation"] else ""
             out.append(f"ElevenLabs {r['lang']}{tag}: {r['credits']} credits (untagged characters of every scene plus "
                        "the spoken title, author and closing)")
+    if "reserve" in e:
+        out.append(f"ElevenLabs redo reserve: {e['reserve']} credits ({REDO_SHARE_KEY} in rates.json), {e['with_reserve']} "
+                   "with the first pass; only what the owner decides here may be spent on automatic redo takes")
     out.append(f"ElevenLabs total: {e['credits']} credits against {e['available']} available ({ok(e['fits'])}): "
                f"{e['monthly']} monthly (eleven.MONTHLY_CREDITS or --monthly-credits) less {e['used_this_month']:g} used "
                f"this month, {e['open']} open reservations and the {e['floor']} floor (eleven.FLOOR)")
@@ -470,6 +495,9 @@ def drift(decided: dict, q: dict) -> list:
         out.append("the decision records no credits")
     elif isinstance(credits, (int, float)) and credits > d["credits"]:
         out.append(f"ElevenLabs credits {credits} exceed the decided {d['credits']}")
+    reserve = (q.get("eleven") or {}).get("reserve")
+    if isinstance(reserve, (int, float)) and reserve > (d.get("reserve") or 0):
+        out.append(f"ElevenLabs redo reserve {reserve} exceeds the decided {d.get('reserve') or 0}")
     out += _input_drift(d.get("inputs") or {}, q.get("inputs") or {})
     old = {f.get("film"): f for f in d.get("films") or [] if isinstance(f, dict)}
     for f in q.get("films") or []:
@@ -552,6 +580,7 @@ def cmd_make_quote(args) -> int:
         "figure_usd": round(sum(f["figure_usd"] for f in q["films"]), 4),
         "figure_cu": round(sum(f["figure_cu"] for f in q["films"]), 3), "modal_usd": q["modal"]["usd"],
         "colab_cu": q["colab"]["cu"], "langs": _priced_langs(q),
+        **({"reserve": q["eleven"]["reserve"]} if "reserve" in q["eleven"] else {}),
         "films": [{k: f[k] for k in ("film", "basis", "priced", "estimate_sha256", "figure_usd", "figure_cu")} for f in q["films"]],
         **({"inputs": q["inputs"]} if "inputs" in q else {}),
         "by": by, "quote": words, "accepted_incomplete": accepted, "accepted_missing": list(q["missing"]) if accepted else []})
