@@ -2,19 +2,24 @@ import { build } from "esbuild";
 import { mkdir } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 await mkdir(".local", { recursive: true });
-await build({
-  entryPoints: ["client/state.test.ts"],
-  outfile: ".local/client-tests.cjs",
-  bundle: true,
-  platform: "node",
-  format: "cjs",
-  target: "node24",
-});
+const bundles = {
+  "client/state.test.ts": ".local/client-tests.cjs",
+  "client/reader-book.test.ts": ".local/reader-book-tests.cjs",
+};
+for (const [entry, outfile] of Object.entries(bundles))
+  await build({
+    entryPoints: [entry],
+    outfile,
+    bundle: true,
+    platform: "node",
+    format: "cjs",
+    target: "node24",
+  });
 const result = spawnSync(
   process.execPath,
   [
     "--test",
-    ".local/client-tests.cjs",
+    ...Object.values(bundles),
     "client/contracts.test.mjs",
     "client/worker.test.mjs",
   ],
