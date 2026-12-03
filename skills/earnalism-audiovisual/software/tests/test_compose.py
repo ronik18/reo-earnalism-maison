@@ -504,3 +504,38 @@ def test_composition_sample_hash_mismatch_refused_at_mix(tmp_path, monkeypatch):
     monkeypatch.setattr(compose, "check_kit", lambda kit=compose.KIT: ["a.wav: sha256 differs from the manifest"])
     code, out = _pick(run_, root, jid)
     assert code == 2 and "kit does not verify" in out
+
+
+# ------------------------------------------------------------------------------------------------ one read per sample
+def _flaky_reader(monkeypatch, *, tamper_from=2):
+    """compose._read_bytes returns the real bytes on a path's first read and different bytes from the `tamper_from`th."""
+    real = compose._read_bytes
+    reads = {}
+
+    def reader(path):
+        k = str(path)
+        reads[k] = reads.get(k, 0) + 1
+        data = real(path)
+        return data if reads[k] < tamper_from else bytes(reversed(data))
+    monkeypatch.setattr(compose, "_read_bytes", reader)
+    return reads
+
+
+def test_compose_hashes_the_bytes_it_decodes(tmp_path, monkeypatch):
+    arc = _arc(tmp_path)
+    clean = compose.render(arc, SID, SECONDS, tmp_path / "clean")
+    compose._CACHE.clear()
+    reads = _flaky_reader(monkeypatch)
+    swapped = compose.render(arc, SID, SECONDS, tmp_path / "swapped")
+    assert swapped == clean                               # the later (swapped) bytes were never used
+    assert reads and set(reads.values()) == {1}           # every sample is read exactly once
+    for key, digest in clean["files"].items():
+        assert _sha(tmp_path / "swapped" / f"{key}.wav") == digest
+
+
+def test_compose_refuses_a_sample_whose_read_bytes_differ(tmp_path, monkeypatch):
+    arc = _arc(tmp_path)
+    _flaky_reader(monkeypatch, tamper_from=1)
+    with pytest.raises(ValueError, match="sha256 differs"):
+        compose.render(arc, SID, SECONDS, tmp_path / "o")
+    assert not (tmp_path / "o").exists()

@@ -256,3 +256,19 @@ def test_heading_with_claim_without_citation_refused(work):
     assert "episodes/02.md" in str(e.value) and "line 1" in str(e.value) and "heading" in str(e.value)
     p.write_text(p.read_text(encoding="utf-8").replace("## The moon causes two tides a day", "## The moon causes two tides a day [2]", 1), encoding="utf-8")
     assert _build(work)["doc"]["units"]
+
+
+def test_series_refuses_a_symlinked_script(work, tmp_path):
+    real = tmp_path / "real-02.md"
+    real.write_bytes((work / "episodes" / "02.md").read_bytes())
+    (work / "episodes" / "02.md").unlink()
+    (work / "episodes" / "02.md").symlink_to(real)
+    with pytest.raises(ValueError) as e:
+        _build(work)
+    assert "symlink" in str(e.value) and "02.md" in str(e.value)
+
+
+def test_series_refuses_oversized_scripts(work, monkeypatch):
+    monkeypatch.setattr(series.sources, "MAX_FILE_BYTES", 200)
+    with pytest.raises(ValueError, match="larger than"):
+        _build(work)

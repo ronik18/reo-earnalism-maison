@@ -331,3 +331,68 @@ def test_no_literal_title_or_caps_in_sources():
     src = (Path(sources.__file__)).read_text(encoding="utf-8").lower()
     for word in ("giant", "selfish", "wilde", "thakurda"):
         assert word not in src
+
+
+# ------------------------------------------------------------------------------------------------ hostile inputs
+def test_adapter_refuses_symlink_file(tmp_path):
+    real = tmp_path / "real.md"
+    real.write_text("A plain paragraph.\n", encoding="utf-8")
+    link = tmp_path / "link.md"
+    link.symlink_to(real)
+    with pytest.raises(ValueError) as e:
+        _build(link)
+    assert "symlink" in str(e.value) and "link.md" in str(e.value)
+
+
+def test_adapter_refuses_symlink_folder_entry(tmp_path):
+    d = tmp_path / "folder"
+    d.mkdir()
+    (d / "01.md").write_text("A plain paragraph.\n", encoding="utf-8")
+    outside = tmp_path / "outside.md"
+    outside.write_text("Elsewhere.\n", encoding="utf-8")
+    (d / "02.md").symlink_to(outside)
+    with pytest.raises(ValueError) as e:
+        _build(d)
+    assert "symlink" in str(e.value) and "02.md" in str(e.value)
+    with pytest.raises(ValueError, match="symlink"):
+        sources.input_sha256(d)
+
+
+def test_adapter_refuses_oversized_input(tmp_path, monkeypatch):
+    monkeypatch.setattr(sources, "MAX_FILE_BYTES", 100)
+    big = tmp_path / "big.md"
+    big.write_text("word " * 40, encoding="utf-8")
+    with pytest.raises(ValueError, match=r"big\.md.*larger than"):
+        _build(big)
+    monkeypatch.setattr(sources, "MAX_FILE_BYTES", 100)
+    monkeypatch.setattr(sources, "MAX_TOTAL_BYTES", 150)
+    d = tmp_path / "many"
+    d.mkdir()
+    for n in "abc":
+        (d / f"{n}.md").write_text("word " * 16, encoding="utf-8")        # 80 bytes each: 240 > 150 in total
+    with pytest.raises(ValueError, match="total"):
+        _build(d)
+    assert sources.MAX_FILE_BYTES > 0 and sources.MAX_TOTAL_BYTES >= sources.MAX_FILE_BYTES
+
+
+def test_write_src_uses_exclusive_temp_file(work, tmp_path, monkeypatch):
+    doc = _build(rights_path=_with_rights(work, GIANT), policy_path=work / "policy.json")["doc"]
+    root = tmp_path / "root"
+    (root / "make").mkdir(parents=True)
+    victim = tmp_path / "victim.txt"
+    victim.write_text("precious", encoding="utf-8")
+    (root / "make" / "src.json.tmp").symlink_to(victim)                     # the predictable name, planted
+    opened = []
+    real_open = sources.os.open
+
+    def spy(path, flags, *a, **k):
+        opened.append((str(path), flags))
+        return real_open(path, flags, *a, **k)
+    monkeypatch.setattr(sources.os, "open", spy)
+    p = sources.write_src(root, doc)
+    assert victim.read_text(encoding="utf-8") == "precious"
+    assert json.loads(p.read_text(encoding="utf-8")) == json.loads(json.dumps(doc))
+    tmps = [(n, f) for n, f in opened if n != str(p)]
+    assert tmps and all(f & sources.os.O_EXCL and f & sources.os.O_CREAT for _, f in tmps)
+    assert all(not n.endswith("src.json.tmp") for n, _ in tmps)
+    assert [q.name for q in p.parent.iterdir() if q.name not in ("src.json", "src.json.tmp")] == []

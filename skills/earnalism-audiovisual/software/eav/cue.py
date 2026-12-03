@@ -65,6 +65,14 @@ def read(path, start=0.0, dur=None, ch=2, af=None):
     return np.frombuffer(raw, np.float32).reshape(-1, ch).copy()
 
 
+def read_bytes(data: bytes, ch=2):
+    """`read` for audio already in memory (ffmpeg reads it from stdin), so the bytes decoded are the bytes the caller
+    hashed and the file is never opened a second time."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-ac", str(ch), "-ar", str(SR), "-f", "f32le", "-"],
+                         input=data, capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, ch).copy()
+
+
 def stem_path(stems_dir, key) -> Path:
     for ext in STEM_EXTS:
         p = Path(stems_dir) / (key + ext)

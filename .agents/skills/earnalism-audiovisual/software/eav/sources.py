@@ -20,6 +20,10 @@ from .record import sha256_file
 ADAPTER_VERSION = "1"
 KINDS = ("maison_export", "text", "series")
 TEXT_SUFFIXES = (".md", ".txt")
+# Input caps, so a hostile or mistaken input cannot exhaust memory. Chosen well above any real text source (a long novel
+# is about 3 MB of plain text) and far above every fixture, yet bounded: 4 MiB for one file, 16 MiB for a whole source.
+MAX_FILE_BYTES = 4 * 1024 * 1024
+MAX_TOTAL_BYTES = 16 * 1024 * 1024
 NAMESPACE = uuid.UUID("5d0e6c3a-7f41-4b8e-9a2c-3e1f0b7a6d94")
 SCHEMA_NOTE = "references/sources.md"
 
@@ -29,6 +33,23 @@ def _languages() -> tuple:
 
 
 # ------------------------------------------------------------------------------------------------ detect and hash
+def guard_input(f) -> int:
+    """The size of a source file after refusing a symlink (a link could be re-pointed between hash and read) and a file
+    over MAX_FILE_BYTES. Raises ValueError naming the path."""
+    f = Path(f)
+    if f.is_symlink():
+        raise ValueError(f"{f} is a symlink; a source is never read through a link (copy the real file in)")
+    size = f.stat().st_size
+    if size > MAX_FILE_BYTES:
+        raise ValueError(f"{f} is {size} bytes, larger than the {MAX_FILE_BYTES} byte limit for one source file")
+    return size
+
+
+def guard_total(sizes, what) -> None:
+    if sum(sizes) > MAX_TOTAL_BYTES:
+        raise ValueError(f"{what} is {sum(sizes)} bytes in total, larger than the {MAX_TOTAL_BYTES} byte limit for one source")
+
+
 def detect(path, *, series: bool = False) -> str:
     s = str(path)
     accepted = f"a Maison export (.json), a {' or '.join(TEXT_SUFFIXES)} file, or a folder of them (series: a .md outline)"
@@ -37,6 +58,8 @@ def detect(path, *, series: bool = False) -> str:
     p = Path(s)
     if not p.exists():
         raise ValueError(f"{s} does not exist; give {accepted}")
+    if p.is_symlink():
+        raise ValueError(f"{s} is a symlink; a source is never read through a link (copy the real file in)")
     if p.is_dir():
         if series:
             raise ValueError(f"series needs a .md outline file, not a folder ({s})")
@@ -45,6 +68,7 @@ def detect(path, *, series: bool = False) -> str:
     if suffix == ".json":
         if series:
             raise ValueError(f"series needs a .md outline, not {s}")
+        guard_input(p)
         try:
             d = json.loads(p.read_text(encoding="utf-8"))
         except (OSError, ValueError) as e:
@@ -63,12 +87,18 @@ def detect(path, *, series: bool = False) -> str:
 
 def _files(path: Path) -> tuple[list[Path], list[str]]:
     """(accepted files in natural order, ignored hidden names). A visible file we cannot read as text is refused."""
+    if path.is_symlink():
+        raise ValueError(f"{path} is a symlink; a source is never read through a link (copy the real file in)")
     if path.is_file():
+        guard_input(path)
         return [path], []
     accepted, ignored = [], []
     for f in sorted(path.iterdir(), key=lambda q: q.name):
         if f.name.startswith("."):
             ignored.append(f.name)
+        elif f.is_symlink():
+            raise ValueError(f"{f.name} in {path} is a symlink; a source is never read through a link "
+                             "(copy the real file in)")
         elif f.is_file() and f.suffix.lower() in TEXT_SUFFIXES:
             accepted.append(f)
         else:
@@ -77,6 +107,7 @@ def _files(path: Path) -> tuple[list[Path], list[str]]:
     if not accepted:
         raise ValueError(f"{path} holds no {'/'.join(TEXT_SUFFIXES)} files")
     accepted.sort(key=lambda q: _natural(q.name))
+    guard_total([guard_input(f) for f in accepted], str(path))
     return accepted, ignored
 
 
@@ -244,9 +275,21 @@ def write_src(root, doc) -> Path:
     if p.is_file() and p.read_bytes() == data:
         return p
     p.parent.mkdir(parents=True, exist_ok=True)
-    tmp = p.with_name(p.name + ".tmp")
-    tmp.write_bytes(data)
-    os.replace(tmp, p)
+    # a unique temp name created with O_EXCL beside the target, never a predictable name that could be a planted link
+    tmp = p.with_name(f".{p.name}.{uuid.uuid4().hex}.tmp")
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o644)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, p)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
     return p
 
 

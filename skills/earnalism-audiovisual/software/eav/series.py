@@ -33,6 +33,7 @@ MARKER = re.compile(r"[ \t]*\[(\d+)\]")
 # ------------------------------------------------------------------------------------------------ outline
 def parse_outline(outline_path) -> dict:
     p = Path(outline_path)
+    sources.guard_input(p)
     try:
         raw = p.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as e:
@@ -75,8 +76,9 @@ def parse_outline(outline_path) -> dict:
 
 def _script_path(outline_path, e) -> Path:
     f = Path(outline_path).parent / e["script"]
-    if not f.is_file():
+    if not f.is_symlink() and not f.is_file():
         raise ValueError(f"episode {e['n']} script {e['script']} not found")
+    sources.guard_input(f)
     return f
 
 
@@ -189,6 +191,8 @@ def build_series(outline_path, *, slug: str, language: str, rights_path, policy_
     if d.get("language") != language:
         raise ValueError(f"outline language {d.get('language')!r} != {language!r}; they must agree")
     refs = {s["n"]: s["ref"] for s in d["sources"]}
+    sources.guard_total([sources.guard_input(op)] + [sources.guard_input(_script_path(op, e)) for e in d["episodes"]],
+                        f"series {op}")
     sha = scripts_sha256(op)
     units, cites, all_blocks, flat = [], {}, [], 0
     claims: list[tuple[int, int]] = []

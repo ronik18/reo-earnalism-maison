@@ -67,14 +67,26 @@ def _kit_manifest(kit):
     return doc, []
 
 
+def _read_bytes(path) -> bytes:
+    """The one reader of a sample's bytes: the bytes hashed are the bytes decoded."""
+    return Path(path).read_bytes()
+
+
 def check_kit(kit=KIT) -> list:
     """Every problem with the sample kit, [] when it is sound: each sample's file exists and its sha256 matches the
     manifest, and the kit and every sample are CC0-1.0. Offline, read only, fails closed (a missing or unreadable
     manifest is an error, never a pass)."""
+    return _verify_kit(kit)[0]
+
+
+def _verify_kit(kit=KIT) -> tuple[list, dict]:
+    """(problems, {file name: the verified bytes}). Each sample is read ONCE: its sha256 is taken over exactly the
+    bytes returned here, and a render decodes those same bytes from memory, so a swap after the hash cannot pass."""
     kit = Path(kit)
+    blobs: dict = {}
     doc, errs = _kit_manifest(kit)
     if doc is None:
-        return errs
+        return errs, blobs
     if doc.get("license") != CC0:
         errs.append(f"the kit licence is {doc.get('license')!r}, not {CC0}")
     for s in doc["samples"]:
@@ -94,30 +106,42 @@ def check_kit(kit=KIT) -> list:
         path = kit / name
         if not path.is_file():
             errs.append(f"{name}: sample file is missing from {kit}")
-        elif _sha256(path) != want:
+            continue
+        try:
+            data = _read_bytes(path)
+        except OSError as e:
+            errs.append(f"{name}: sample file is unreadable: {e}")
+            continue
+        if hashlib.sha256(data).hexdigest() != want:
             errs.append(f"{name}: sha256 differs from the manifest")
-    return errs
+        else:
+            blobs[name] = data
+    return errs, blobs
 
 
 _CACHE = {}
 
 
-def _load(path: Path):
-    st = path.stat()
-    key = (str(path), st.st_mtime_ns, st.st_size)
-    if key not in _CACHE:
-        x = cue.read(path).astype(np.float64)
-        _CACHE[key] = x * (LEVEL / max(float(np.sqrt((x ** 2).mean())), 1e-6))   # one loudness for every sample
-    return _CACHE[key]
+def _decode(data: bytes):
+    """Decode a sample from memory (ffmpeg reads stdin); the file is never opened again."""
+    return cue.read_bytes(data)
+
+
+def _load(data: bytes, sha: str):
+    """The loudness-matched samples of `data`, whose sha256 is `sha` (decoded once per distinct content)."""
+    if sha not in _CACHE:
+        x = _decode(data).astype(np.float64)
+        _CACHE[sha] = x * (LEVEL / max(float(np.sqrt((x ** 2).mean())), 1e-6))   # one loudness for every sample
+    return _CACHE[sha]
 
 
 class _Kit:
     """The verified samples of one render, and which of them were used."""
 
-    def __init__(self, kit):
+    def __init__(self, kit, blobs):
         kit = Path(kit)
         doc, errs = _kit_manifest(kit)
-        self.dir, self.doc = kit, doc
+        self.dir, self.doc, self.blobs = kit, doc, blobs
         self.samples = sorted(({"file": s["file"], "root": s["root_midi"], "sha256": s["sha256"],
                                 "licence": s.get("license", doc.get("license"))} for s in doc["samples"]),
                               key=lambda s: (s["root"], s["file"]))
@@ -156,7 +180,7 @@ def _note(kit, midi, seconds, rel=0.4, gain=1.0, fade_in=0.005):
     """One pitched note of `seconds`: the nearest sample resampled by linear interpolation (so the pitch is
     midi), sustained as long as asked, faded in and out."""
     s = kit.nearest(midi)
-    x = _load(kit.dir / s["file"])
+    x = _load(kit.blobs[s["file"]], s["sha256"])
     ratio = 2.0 ** ((midi - s["root"]) / 12.0)
     n = max(1, int(round(seconds * SR)))
     src = _sustain(x, int(math.ceil(n * ratio)) + 2)
@@ -324,7 +348,7 @@ def render(arc, sid, seconds, out_dir, kit=KIT, *, edges=None, job_id=None, inpu
     bytes. Raises ValueError (writing nothing) for a kit that does not verify, a route that is not the local one or
     a scene that is scored already."""
     check_arc(arc, sid, seconds)
-    errs = check_kit(kit)
+    errs, blobs = _verify_kit(kit)
     if errs:
         raise ValueError("the sample kit does not verify, nothing is composed: " + "; ".join(errs))
     mine = [e for e in (edges or []) if e.get("scene") == sid]
@@ -336,7 +360,7 @@ def render(arc, sid, seconds, out_dir, kit=KIT, *, edges=None, job_id=None, inpu
         raise FileExistsError(f"{out} already holds a render")
     motif = arc["motif"]
     scale, pc = _scale(motif)
-    k = _Kit(kit)
+    k = _Kit(kit, blobs)
     out.mkdir(parents=True, exist_ok=True)
     made = {}                                   # key -> (sha256, sample files used)
     work = [(key, role, seconds) for role, key in stem_keys(arc, sid).items()]
