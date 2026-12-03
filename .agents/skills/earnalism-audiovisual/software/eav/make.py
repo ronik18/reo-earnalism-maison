@@ -391,14 +391,33 @@ def _make_cmd(root, langs) -> str:
     return f"{cli.PROG} make --root {root} --langs {','.join(langs)}"
 
 
+P3_AWARE_EVENT = ("make", "p3_aware")
+
+
 def _p3_applies(root, rec, decided) -> bool:
-    """The P3 input waits apply to every title except one that passed the quote before any proposal existed: a G2
-    decision with no proposal file and no confirmation is a title started before P3, and its waits stay as they were."""
+    """The P3 input waits apply to every title except one that passed the quote before any proposal existed AND was never
+    seen by a P3-aware make: a G2 decision with no proposal file, no confirmation and no `make/p3_aware` marker is a title
+    started before P3, and its waits stay as they were. A title a P3-aware make started (or ran, while it was
+    still undecided) carries the marker, so a quote-only run plus the owner's `make-quote --record` can never turn it
+    into a pre-P3 title."""
     if not decided:
         return True
     d = Path(root) / makeinputs.DIR
     return any((d / f).is_file() for f in makeinputs.FILES.values()) or any(
-        (e["stage"], e["result"]) == makeinputs.EVENT for e in rec.data["events"])
+        (e["stage"], e["result"]) in (makeinputs.EVENT, P3_AWARE_EVENT) for e in rec.data["events"])
+
+
+def _mark_p3_aware(root, journal=None) -> None:
+    """Record, once, that a P3-aware `make` has handled this title while its quote was still undecided. Written through
+    the make journal, so a title `make` initialises gets it with its first record (replayed at init). Never for a title
+    whose quote was already decided without it, and never by `make --quote`, which writes only quote.json and
+    state.json: that one keeps the pre-P3 waits."""
+    journal = journal or Journal(root)
+    events = journal.events()
+    if any((e["stage"], e["result"]) == P3_AWARE_EVENT for e in events) \
+            or any((e["stage"], e["result"]) == QUOTE_EVENT for e in events):
+        return
+    journal.emit(P3_AWARE_EVENT[1], {})
 
 
 def _inputs_projection(root, rec) -> dict:
@@ -957,6 +976,7 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
                   f"Another orchestrate is running on {root}: wait for it to finish, then run {cmd}")
             return {"state": st, "ran": [], "orchestrate": None, "exit": 2}
         journal.emit("run_started", {"run_id": run_id, "mode": mode})
+        _mark_p3_aware(root, journal)
         _stage_rewrite(root, spec)
         st = derived()
         steps, last_sig = 0, None

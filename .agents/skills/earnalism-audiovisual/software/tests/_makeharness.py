@@ -832,6 +832,7 @@ class Harness:
             else:
                 break
         shutil.rmtree(self.root / "make" / "inputs")   # nothing proposed, nothing confirmed: a title from before P3
+        self.strip_p3_marker()   # and its record predates the marker a P3-aware make writes
         self.actors._note("owner", "G2")
         read = self.actors._cli("make-quote", "--root", self.root, "--rates", self.rates, "--langs", ",".join(self.langs))
         sha = re.search(r"Quote sha256 ([0-9a-f]{64})", read).group(1)
@@ -839,6 +840,17 @@ class Harness:
                          "--record", "--sha", sha, "--by", OWNER, "--quote", "go (scripted)",
                          *(["--accept-incomplete"] if "INCOMPLETE" in read else []))
         return rows
+
+    def strip_p3_marker(self) -> None:
+        """Make the record look as one written before P3: drop the `make/p3_aware` events a P3-aware make adds."""
+        p = self.root / "record.json"
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        doc["events"] = [e for e in doc["events"] if (e["stage"], e["result"]) != make.P3_AWARE_EVENT]
+        p.write_text(json.dumps(doc), encoding="utf-8")
+        j = self.root / "make" / make.JOURNAL_FILE   # the journal replays what the record no longer holds
+        if j.is_file():
+            keep = [ln for ln in j.read_text(encoding="utf-8").splitlines() if make.P3_AWARE_EVENT[1] not in ln]
+            j.write_text("".join(ln + "\n" for ln in keep), encoding="utf-8")
 
     def walk_before_p3(self) -> list:
         """The transcript of a title with no confirmed score arc, from the first run to the owner's G6: the G1 rows (an

@@ -4,6 +4,7 @@ never runs make-confirm. No network, no spend: the harness's stub providers and 
 import ast
 import json
 import shutil
+from unittest import mock
 from pathlib import Path
 
 import pytest
@@ -319,8 +320,53 @@ def test_title_past_the_quote_before_p3_keeps_its_waits(tmp_path):
     d = make.derive(h.root, h._spec(), h.langs, orchestrate.load_config(h.root))
     assert d["waiting"].get("input") == "treatment"
     old = json.loads(Path(h.root / "record.json").read_text(encoding="utf-8"))
-    old["events"] = [e for e in old["events"] if (e["stage"], e["result"]) != makeinputs.EVENT]
+    old["events"] = [e for e in old["events"] if (e["stage"], e["result"]) not in (makeinputs.EVENT, make.P3_AWARE_EVENT)]
     Path(h.root / "record.json").write_text(json.dumps(old), encoding="utf-8")
     d = make.derive(h.root, h._spec(), h.langs, orchestrate.load_config(h.root))
     assert d["waiting"].get("input") is None and d["stage"] == "narration"   # legacy: its waits are as they were
     assert not (h.root / "make" / "inputs").exists()
+
+
+def _to_first_input_wait(h):
+    """What `start_before_p3` does up to the owner's G2 act, without stripping anything: G1 answered, then the first
+    input wait, with no proposal file on disk yet."""
+    for _ in range(6):
+        row = h.step()
+        if row["gate"] == "G1" and row["waiting_on"] == "owner":
+            h.actors.owner("G1")
+        elif row["gate"] == "G1" and row["waiting_on"] == "reviewer":
+            h.actors.reviewer.write_factcheck()
+        else:
+            break
+    shutil.rmtree(h.root / "make" / "inputs", ignore_errors=True)   # no proposal exists yet
+
+
+def test_quote_only_then_record_cannot_skip_p3_confirms(tmp_path):
+    """A title started by a P3-aware make stays P3-aware: `make --quote`, then the owner's `make-quote --record`, before
+    any proposal exists, must not turn it into a pre-P3 title that skips the three confirmations."""
+    h = Harness(tmp_path, SLUG)
+    _to_first_input_wait(h)
+    cfg = orchestrate.load_config(h.root)
+    with mock.patch.object(make, "check_mode"):   # the mode guard is the harness's business, not this test's
+        res = make.quote_only(h.root, h._spec(), h.langs, rates_path=h.rates, config=cfg, mode="dry_run")
+    assert res["exit"] == 0
+    h.actors._note("owner", "G2")
+    read = h.actors._cli("make-quote", "--root", h.root, "--rates", h.rates, "--langs", ",".join(h.langs))
+    import re
+    sha = re.search(r"Quote sha256 ([0-9a-f]{64})", read).group(1)
+    h.actors._cli("make-quote", "--root", h.root, "--rates", h.rates, "--langs", ",".join(h.langs), "--record",
+                  "--sha", sha, "--by", OWNER, "--quote", "go (scripted)",
+                  *(["--accept-incomplete"] if "INCOMPLETE" in read else []))
+    assert [e for e in Record.load(h.root).data["events"] if (e["stage"], e["result"]) == make.QUOTE_EVENT]
+    d = make.derive(h.root, h._spec(), h.langs, orchestrate.load_config(h.root))
+    assert d["waiting"].get("input") == "treatment", d["waiting"]
+    assert d["stage"] != "narration"
+
+
+def test_pre_p3_title_keeps_old_waits(tmp_path):
+    """The frozen P2 walk: a title whose record carries no marker (decided before P3) keeps P2's waits row for row, and
+    a make or a quote-only run over it adds no marker, so it never becomes P3-aware by being looked at."""
+    h = Harness(tmp_path, SLUG)
+    rows = h.walk_before_p3()
+    assert rows[-1]["gate"] == "G6" and not (h.root / "make" / "inputs").exists()
+    assert not [e for e in Record.load(h.root).data["events"] if (e["stage"], e["result"]) == make.P3_AWARE_EVENT]
