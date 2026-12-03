@@ -34,20 +34,38 @@ def _shots(plan: dict, wan_res: str) -> list:
     return [(s, e, m, c, wan_res) for s, e, m, c in shots]
 
 
-def _price(job: dict, rates: dict, scenes: list, name: str) -> dict:
+def router_worst_usd(job: dict, rates: dict) -> float:
+    """The worst case the router admits and modal-request reserves for a job of this compute (`job`, as
+    colab_jobs.derive_compute gives it), exactly as the build writes the job: colab_jobs.gpu_plan's hard stops (the spec
+    the estimate prices: no min_vram_gib of its own, so a film_clips job takes the L4 floor), then modal_run.plan's
+    worst_usd: modal_run.usd_forecast of the build manifest for a BUILD_GPU_KINDS job, else modal_run.modal_cost of the
+    hard stop plus TIMEOUT_MARGIN_S on the kind's GPU. ValueError when rates.json lacks a Modal rate."""
+    kind = job["kind"]
+    min_vram = colab_jobs.film_min_vram({}) if kind == "film_clips" else colab_jobs.min_vram_gib({})
+    gpu = colab_jobs.gpu_plan(kind, {}, min_vram, job, rates)
+    if kind in modal_run.BUILD_GPU_KINDS:
+        return modal_run.usd_forecast({"deadline_seconds": gpu["deadline_seconds"], "min_vram_gib": min_vram,
+                                       "gpu": {k: gpu[k] for k in ("preferred", "fallback", "l4_settings")}}, rates)
+    return modal_run.modal_cost(gpu["deadline_seconds"] + modal_run.TIMEOUT_MARGIN_S, modal_run.gpu_for_kind(kind))
+
+
+def _price(job: dict, rates: dict, scenes: list, name: str, worst: bool = False) -> dict:
     seconds = budget.gpu_seconds(job, rates)
     gpus = [GPU_NAMES[job.get("gpu", "l4")]]
-    return {"scenes": scenes, "job": name, "kind": job["kind"], "seconds": round(seconds, 1),
-            "usd": modal_run.usd_estimate(seconds, gpus, rates), "cu": budget.forecast(job, rates)}
+    out = {"scenes": scenes, "job": name, "kind": job["kind"], "seconds": round(seconds, 1),
+           "usd": modal_run.usd_estimate(seconds, gpus, rates), "cu": budget.forecast(job, rates)}
+    if worst:   # only on request: the estimate the owner's film-estimate decision binds never carries it
+        out["worst_usd"] = round(router_worst_usd(job, rates), 6)
+    return out
 
 
-def _stills_jobs(scenes: list, images: int, rates: dict, name: str) -> list:
+def _stills_jobs(scenes: list, images: int, rates: dict, name: str, worst: bool = False) -> list:
     """The film's stills job of `images` images, as `job stills` builds it: one job, or chunks of at most
     MAX_CHUNK_SECONDS (chunk_sizes), each chunk's compute derived for its own item count (its own set-up)."""
     full = colab_jobs.derive_compute("stills", {}, rates, images)
     sizes = colab_jobs.chunk_sizes(full, rates)
     return [_price(colab_jobs.derive_compute("stills", {}, rates, k), rates, scenes,
-                   name if len(sizes) == 1 else colab_jobs.chunk_job_id(name, i, len(sizes)))
+                   name if len(sizes) == 1 else colab_jobs.chunk_job_id(name, i, len(sizes)), worst)
             for i, k in enumerate(sizes, 1)]
 
 
@@ -74,7 +92,7 @@ def _clips_job(chains: list, depth: int, rates: dict) -> dict:
     return film
 
 
-def _clips_jobs(scenes: list, chains: list, depth: int, rates: dict, name: str) -> list:
+def _clips_jobs(scenes: list, chains: list, depth: int, rates: dict, name: str, worst: bool = False) -> list:
     """The film's film_clips job as `job film_clips` builds it (colab_jobs.split_film_spec): whole chains packed in
     order into sessions of at most FILM_SESSION_S, the film's depth stills in the first session; one session is
     one job (<id>-<k> when split). ValueError when one chain alone does not fit a session, as the build refuses."""
@@ -91,11 +109,11 @@ def _clips_jobs(scenes: list, chains: list, depth: int, rates: dict, name: str) 
         cur.append(ch)
     sessions.append(cur)
     return [_price(_clips_job(chs, depth if k == 1 else 0, rates), rates, scenes,
-                   name if len(sessions) == 1 else f"{name}-{k}") for k, chs in enumerate(sessions, 1)]
+                   name if len(sessions) == 1 else f"{name}-{k}", worst) for k, chs in enumerate(sessions, 1)]
 
 
 def estimate(plans: dict, rates: dict, candidates: int = 1, wan_res: str = "896x512", takes: int = WAN_TAKES,
-             film: int = 1, slug: str = "") -> dict:
+             film: int = 1, slug: str = "", worst: bool = False) -> dict:
     """{stills_usd, clips_usd, usd, cu, stills_jobs, clips_jobs, shots, wan_shots, wan_clips, glides, candidates, takes,
     shape, reserve, figure_usd, figure_cu, wan_res, jobs} of film number `film`: `plans` {scene_id: shot plan or
     R1-minimum plan}; every shot has one still of `candidates` images; a Wan shot is `takes` full chains of its clips
@@ -103,8 +121,10 @@ def estimate(plans: dict, rates: dict, candidates: int = 1, wan_res: str = "896x
     `jobs` are the film-wide jobs the build makes (the stills job's chunks, then the film_clips sessions), each
     {scenes, job, kind, seconds, usd, cu}, ids <slug>-stills-f<NN> and <slug>-film-clips-f<NN>; usd and cu are their
     sums (the first pass). `reserve` {share, cu, usd} is RESERVE_SHARE of the first pass; figure_usd and figure_cu are
-    the first pass plus the reserve: the figure the owner decides on. ValueError when rates.json lacks a measured
-    rate or a Wan chain alone overruns a session."""
+    the first pass plus the reserve: the figure the owner decides on. With `worst`, each job also carries `worst_usd`
+    (router_worst_usd: what the router may reserve for it) and the estimate their sum `worst_usd`; without_worst gives
+    back the estimate without them (the same dict and sha256). ValueError when rates.json lacks a measured rate or a
+    Wan chain alone overruns a session."""
     if isinstance(candidates, bool) or not isinstance(candidates, int) or not 1 <= candidates <= colab_jobs.MAX_CANDIDATES:
         raise ValueError(f"candidates must be 1 to {colab_jobs.MAX_CANDIDATES}, not {candidates!r}")
     if isinstance(takes, bool) or not isinstance(takes, int) or not 1 <= takes <= MAX_TAKES:
@@ -124,9 +144,9 @@ def estimate(plans: dict, rates: dict, candidates: int = 1, wan_res: str = "896x
     prefix = f"{slug}-" if slug else ""
     jobs = []
     if shots:
-        jobs += _stills_jobs(scenes, candidates * shots, rates, f"{prefix}stills-f{film:02d}")
+        jobs += _stills_jobs(scenes, candidates * shots, rates, f"{prefix}stills-f{film:02d}", worst)
     if chains or glides:   # a film of glides only still runs a depth-only film_clips job
-        jobs += _clips_jobs(scenes, chains, glides, rates, f"{prefix}film-clips-f{film:02d}")
+        jobs += _clips_jobs(scenes, chains, glides, rates, f"{prefix}film-clips-f{film:02d}", worst)
     stills = [j for j in jobs if j["kind"] == "stills"]
     clips = [j for j in jobs if j["kind"] == "film_clips"]
     out = {"stills_usd": round(sum(j["usd"] for j in stills), 4), "clips_usd": round(sum(j["usd"] for j in clips), 4),
@@ -139,7 +159,23 @@ def estimate(plans: dict, rates: dict, candidates: int = 1, wan_res: str = "896x
                       "usd": round(RESERVE_SHARE * out["usd"], 4)}
     out["figure_usd"] = round(out["usd"] + out["reserve"]["usd"], 4)
     out["figure_cu"] = round(out["cu"] + out["reserve"]["cu"], 3)
+    if worst:
+        out["worst_usd"] = round(sum(j["worst_usd"] for j in jobs), 4)
     return out
+
+
+def without_worst(est: dict) -> dict:
+    """The estimate without the router's worst case (estimate(worst=True)): exactly estimate(worst=False), so its sha256
+    is the one film-estimate and its owner decision bind."""
+    out = {k: v for k, v in est.items() if k != "worst_usd"}
+    out["jobs"] = [{k: v for k, v in j.items() if k != "worst_usd"} for j in est["jobs"]]
+    return out
+
+
+def at_worst(est: dict) -> dict:
+    """The estimate (worst=True) with each job priced at its worst_usd, the shape `split` reads: split then routes the
+    jobs as the router admits them (a job on Modal while its worst case fits what the title has left)."""
+    return {"jobs": [{**j, "usd": j["worst_usd"]} for j in est["jobs"]], "reserve": est["reserve"]}
 
 
 def split(est: dict, modal_left_usd: float) -> dict:

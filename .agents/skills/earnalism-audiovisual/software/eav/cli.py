@@ -10279,12 +10279,14 @@ def stills_candidates_set(root, cfg=None) -> bool:
 
 
 def _film_estimate(rec, film_no: int, rates: dict, candidates=None, wan_res=FILM_ESTIMATE_WAN_RES, docs=None,
-                   cfg=None):
+                   cfg=None, worst=False):
     """The estimate of film film_no (filmestimate.estimate: the film-wide batched jobs, 2 takes per Wan shot and the 25 % reserve) over the R1-minimum plan of every scene
     (scenevoice.r1_min over scenevoice.cut_candidates of its timing: the timing files, or `docs` {scene: timing
     document}), plus {film, scenes, infeasible: scenes with no plan meeting R1-R3 and R12}. None when a scene has no
     timing yet. ValueError when rates.json lacks a measured rate. `cfg` is the orchestrate config the build uses
-    (orchestrate's --config included; default <root>/orchestrate.json), so the candidates and Wan limit match it."""
+    (orchestrate's --config included; default <root>/orchestrate.json), so the candidates and Wan limit match it.
+    `worst` adds the router's worst case of each planned job (filmestimate.estimate(worst=True)); the estimate the owner's
+    decision binds is filmestimate.without_worst of it."""
     cfg = _title_config(rec.root) if cfg is None else cfg
     candidates = stills_candidates(rec.root, cfg) if candidates is None else candidates
     limit, _ = shotplan.wan_limit(cfg, rates)
@@ -10305,7 +10307,7 @@ def _film_estimate(rec, film_no: int, rates: dict, candidates=None, wan_res=FILM
             infeasible.append(sid)
         else:
             plans[sid] = got
-    est = filmestimate.estimate(plans, rates, candidates, wan_res, film=film_no, slug=rec.data["title_slug"])
+    est = filmestimate.estimate(plans, rates, candidates, wan_res, film=film_no, slug=rec.data["title_slug"], worst=worst)
     est.update(film=film_no, scenes=len(scs), infeasible=infeasible, wan_limit=limit)
     return est
 

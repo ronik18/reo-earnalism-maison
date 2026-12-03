@@ -291,12 +291,28 @@ is the sha256 of the quote without its own `sha256`, so the same inputs give the
 | `langs[]` | one row per language: `lang`, `role` (`source`/`translation`), `ai_translation`, `label`, `credits` (or `null` with `status: "pending_p4"`) |
 | `month` | the calendar month the quote was read in; it is in the sha, so a quote read in one month does not match `--sha` in the next (recompute and read again) |
 | `eleven` | `credits` (sum of the known ones), `monthly`, `used_this_month`, `open`, `floor`, `available`, `fits` |
-| `films[]` | per film: `basis` (`provisional` or `measured`), `estimate_sha256`, `figure_usd`, `figure_cu`, `split` (Modal/Colab); the same `cli._film_estimate` the film-estimate hold uses, not a parallel calculation |
-| `modal` | `usd`, `title_cap`, `title_spent`, `month_cap`, `month_spent`, `fits` |
+| `films[]` | per film: `basis` (`provisional` or `measured`), `estimate_sha256`, `figure_usd`, `figure_cu`, `split` (Modal/Colab); the same `cli._film_estimate` the film-estimate hold uses, not a parallel calculation; on a P6-aware title also `worst_usd` (below) |
+| `modal` | `usd`, `title_cap`, `title_spent`, `month_cap`, `month_spent`, `fits`; on a P6-aware title also `worst_usd`, `own_spent`, `minimum_usd` (below) |
 | `colab` | `cu`, `title_cap`, `title_used`, `month_cap`, `month_used`, `fits` |
 | `inputs` | present only when the title has a creative-input proposal: `style_pack` (`id`, `version`, `sha256`, `confirmed`), `cast` (`sha256`, `confirmed`, `voices`: ElevenLabs credits per voice from `autocast.credits_by_voice`; `[]` until confirmed) and `score` (`sha256`, `confirmed`, `route`, `jobs`, `usd`, `cu`, `basis`, `split`). A title with no proposal has no `inputs` key, so its quote and sha are as before P3 |
 | `wall_hours` | GPU seconds plus narration at the narrator's characters per second |
 | `complete`, `missing[]` | `missing` names exactly what is unpriced |
+
+**The decided figure bounds the router (P6, root ruling F6).** On a title marked `make/p6_aware` the Modal figure the
+owner decides is an upper bound on what the router can reserve for the planned jobs. Each planned job (the film's
+stills chunks and film_clips sessions, and a confirmed arc's ace-step music) is priced at
+`filmestimate.router_worst_usd`: the worst case `modal_run.plan` gives the job the build writes (the figure
+`orchestrate.choose_route` admits and `modal-request` reserves), and `split` routes the jobs at that worst case, so a job
+whose worst case does not fit what the title has left goes to Colab exactly as the router sends it. Each film carries
+`worst_usd` (its jobs' worst case plus the reserve, which fix jobs never pass: `--within-reserve`); `figure_usd` and
+`figure_cu` stay the R1-minimum figure with the sha film-estimate binds, printed as `minimum plan ..., for information`.
+The cap check (`fits`) is against the worst case. A quote taken after spending takes the films' own Modal rows
+(`cli._film_modal_usd`: pending at their worst case, settled at what they cost) out of the title's spend before the
+split and out of the figure after it: `modal.usd` is the worst case less `own_spent`, never below 0, so `title_spent` plus
+`usd` is the decided figure and nothing is counted twice. `drift` reopens G2 when a film's `worst_usd` rises above the
+decided one. The bound is for the planned jobs; an approved shot plan larger than the R1-minimum plan builds larger
+jobs, which the router still admits only inside the caps. A title without the marker keeps its pre-P6 numbers, quote
+and sha256.
 
 Cap sources (never typed into make code; a test greps `eav/make*.py` for the literals):
 

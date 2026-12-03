@@ -34,7 +34,7 @@ MAKE_REFUSED = orchestrate.REFUSED_FLAGS + ("--choose", "make-confirm",   # make
 ORDER_EVENT = ("make", "narration_ordered")   # {lang, n, sha256, kind, takes, max_credits}: journalled per order written
 P4_AWARE_EVENT = ("make", "p4_aware")         # the title's narration runs through the loop (see _p4_applies)
 P5_AWARE_EVENT = ("make", "p5_aware")         # the title's G5 carries the quality rubric report (see _p5_applies)
-P6_AWARE_EVENT = ("make", "p6_aware")         # the spoken closing is asked for before the first G2 (see _p6_applies)
+P6_AWARE_EVENT = makequote.P6_AWARE_EVENT    # closing before the first G2; the quote at the worst case (see _p6_applies)
 RUBRIC_EVENT = ("make", "rubric_written")     # {target, lang, sha256, verdict, blocking_fails}: journalled when the report's sha changes
 PROMO_DRAFTED_EVENT = ("make", "promo_drafted")   # {lang, n, sha256, status, problems}: journalled per draft make cuts
 # A derived language's lane (P4, shared visuals): make writes these in-process in the child root and journals them there

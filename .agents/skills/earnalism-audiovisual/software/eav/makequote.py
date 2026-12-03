@@ -13,6 +13,14 @@ owner decides G2. Every figure is read from an existing estimator or cap file; n
   the build calls, and split after the films on the title's remaining Modal room (filmestimate.split); `vcsl` and
   `existing` price 0. An unconfirmed input prices nothing and the quote says so. A title with no proposal and no
   confirmation has no `inputs` key at all: its quote, and so its sha256, is byte-identical to the one before P3.
+* P6 (root ruling F6), only on a title marked `make/p6_aware`: the Modal figure is an upper bound on what the router can
+  reserve. Every planned job (the films' and the arc's music) is split and priced at its worst case
+  (filmestimate.router_worst_usd, the figure orchestrate.choose_route admits and modal-request reserves), each film
+  carries `worst_usd` (its jobs' worst case plus the reserve) beside its R1-minimum figure (kept for information, with
+  the sha film-estimate binds), the cap check is against the worst case, and the films' own Modal rows so far
+  (cli._film_modal_usd: pending and settled) are taken out of the title's spend before the split and out of the figure
+  after it, so a quote taken after spending never counts them twice and never goes below 0. A title without the marker
+  keeps its pre-P6 numbers, so its quote and sha256 are byte-identical.
 
 `quote` reads and never writes; only `write` writes. The quote carries no clock reading, so the same record, rates and
 ledgers give the same `sha256` (the digest the owner records with `make-quote --record`)."""
@@ -28,6 +36,7 @@ from .record import Record, sha256_file
 SCHEMA = "eav.make-quote/1"
 AI_LABEL = makestate.AI_LABEL
 PENDING = "pending_p4"
+P6_AWARE_EVENT = ("make", "p6_aware")   # journalled by make on a title's first run (make._mark_p6_aware)
 REDO_SHARE_KEY = "eleven_redo_share"   # rates.json, optional and the owner's: the redo credits as a share of a language's first pass
 
 
@@ -62,6 +71,18 @@ def provisional_timing(scene_text: str, cps: float) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------ small readers
+def p6_aware(rec) -> bool:
+    """The title carries the P6 marker (make/p6_aware): its quote prices the router's worst case (see the module doc)."""
+    return rec is not None and any((e["stage"], e["result"]) == P6_AWARE_EVENT for e in rec.data["events"])
+
+
+def _own_spent(rec, ledger, films: int, title_spent: float) -> float:
+    """US$ of the films' own Modal rows so far (cli._film_modal_usd of each film: its stills, film_clips and music jobs,
+    pending at their worst case and settled at what they cost), never more than the title's spend that holds them."""
+    own = sum(cli._film_modal_usd(rec, ledger, cli._film_target(i)) for i in range(1, films + 1))
+    return max(min(own, title_spent), 0.0)
+
+
 def _month(now) -> str:
     n = now() if callable(now) else now
     return (n or datetime.now(timezone.utc)).strftime("%Y-%m")
@@ -157,10 +178,12 @@ def _pack_entry(doc, confirmed):
             "confirmed": confirmed}
 
 
-def _inputs(rec, root, plan, rates, priced, modal_left, missing):
+def _inputs(rec, root, plan, rates, priced, modal_left, missing, worst=False, modal_left_min=0.0):
     """(inputs, music) for the quote, or (None, None) when the title has no proposal and no confirmation of any P3
     input. `music` carries the arc's priced split and its totals for the caller's cap sums; `missing` is extended with
-    what an unconfirmed input leaves unpriced."""
+    what an unconfirmed input leaves unpriced. `worst` (P6): the arc's jobs are split at their worst case, the score
+    carries `worst_usd`, and music["minimum"] is what the same jobs put on Modal at their estimate against
+    `modal_left_min` (for information)."""
     pack_doc, pack_ok = _slot(rec, root, "style_pack")
     cast_doc, cast_ok = _slot(rec, root, "cast")
     arc_doc, arc_ok = _slot(rec, root, "score_arc")
@@ -179,20 +202,28 @@ def _inputs(rec, root, plan, rates, priced, modal_left, missing):
     if not cast or not cast["confirmed"]:
         missing.append(NOT_CONFIRMED["cast"])
     # score arc: music jobs through scorearc.music_jobs (shared with the build), only for the confirmed arc
-    music = {"split": dict(ZERO_SPLIT), "cu_all": 0.0, "seconds": 0.0}
+    music = {"split": dict(ZERO_SPLIT), "cu_all": 0.0, "seconds": 0.0, "minimum": 0.0}
     score = None
     if arc_doc is not None:
         arc = makeinputs.resolved(rec, root, "score_arc") if arc_ok else {k: v for k, v in arc_doc.items()}
         route = arc.get("route")
-        jobs = scorearc.music_jobs(arc, plan, rates) if arc_ok else []
+        # the build's own call, with the worst case asked for only on a P6 quote (the same arguments otherwise)
+        jobs = (scorearc.music_jobs(arc, plan, rates, worst=True) if worst else scorearc.music_jobs(arc, plan, rates)) \
+            if arc_ok else []
         if jobs:
-            sp = filmestimate.split({"jobs": jobs, "reserve": {"usd": 0.0, "cu": 0.0}}, modal_left)
-            music = {"split": sp, "cu_all": sum(j["cu"] for j in jobs), "seconds": sum(j["seconds"] for j in jobs)}
+            nothing = {"usd": 0.0, "cu": 0.0}
+            routed = [{**j, "usd": j["worst_usd"]} for j in jobs] if worst else jobs
+            sp = filmestimate.split({"jobs": routed, "reserve": nothing}, modal_left)
+            music = {"split": sp, "cu_all": sum(j["cu"] for j in jobs), "seconds": sum(j["seconds"] for j in jobs),
+                     "minimum": filmestimate.split({"jobs": jobs, "reserve": nothing}, modal_left_min)["modal_usd"]
+                     if worst else 0.0}
         basis = (BASIS_NONE if not arc_ok else BASIS_PAID if route == scorearc.ROUTE_PAID
                  else BASIS_EXISTING if route == scorearc.ROUTE_EXISTING else BASIS_LOCAL)
         score = {"sha256": makeinputs.sha256_doc(arc_doc), "confirmed": arc_ok, "route": route, "jobs": len(jobs),
                  "usd": round(sum(j["usd"] for j in jobs), 4), "cu": round(music["cu_all"], 3), "basis": basis,
                  "split": music["split"]}
+        if worst:
+            score["worst_usd"] = round(sum(j["worst_usd"] for j in jobs), 4)
         if not arc_ok and route == scorearc.ROUTE_PAID:
             missing.append(NOT_CONFIRMED["score"])
     return {"style_pack": _pack_entry(pack_doc, pack_ok), "cast": cast, "score": score}, music
@@ -265,7 +296,10 @@ def quote(root, langs, rates_path, *, eleven_ledger, monthly_credits=None, confi
     caps = budget.modal_caps(rates, slug, budget.known_title_slugs(ledger.path.parent))
     title_spent = ledger.modal_title_usd(slug, edition)
     month_spent = ledger.modal_spent(month)
-    left = max(caps["title"] - title_spent, 0.0)
+    p6 = p6_aware(rec)
+    own = _own_spent(rec, ledger, len(plan["plan"]["films"]), title_spent) if p6 else 0.0
+    left = max(caps["title"] - (title_spent - own), 0.0)   # P6: the films' own rows are re-priced below, not counted twice
+    left_min, minimum = left, 0.0
     films, ests, splits, modal_usd = [], [], [], 0.0
     for i, f in enumerate(plan["plan"]["films"], 1):
         film_dir = rec.root / "film" / cli._film_target(i)
@@ -274,8 +308,15 @@ def quote(root, langs, rates_path, *, eleven_ledger, monthly_credits=None, confi
         empty = [s for s, d in docs.items() if not d["timing"]]
         if empty:
             raise ValueError(f"{cli._film_target(i)}: scene(s) {', '.join(empty)} have no narrated text to time")
-        est = cli._film_estimate(rec, i, rates, docs=docs or None, cfg=cfg)
-        sp = filmestimate.split(est, left)
+        est = cli._film_estimate(rec, i, rates, docs=docs or None, cfg=cfg, worst=p6)
+        if p6:   # routed and priced at the router's worst case; the R1-minimum split is for information only
+            full, est = est, filmestimate.without_worst(est)
+            sp = filmestimate.split(filmestimate.at_worst(full), left)
+            sp_min = filmestimate.split(est, left_min)
+            left_min = max(left_min - sp_min["modal_usd"] - sp_min["reserve_on_modal_usd"], 0.0)
+            minimum += sp_min["modal_usd"] + sp_min["reserve_on_modal_usd"]
+        else:
+            sp = filmestimate.split(est, left)
         used_modal = sp["modal_usd"] + sp["reserve_on_modal_usd"]
         left = max(left - used_modal, 0.0)
         modal_usd += used_modal
@@ -284,6 +325,8 @@ def quote(root, langs, rates_path, *, eleven_ledger, monthly_credits=None, confi
         row = {"film": i, "basis": "provisional" if docs else "measured", "priced": not est["infeasible"],
                "estimate_sha256": filmestimate.sha256(est), "figure_usd": est["figure_usd"],
                "figure_cu": est["figure_cu"], "split": sp}
+        if p6:
+            row["worst_usd"] = round(full["worst_usd"] + est["reserve"]["usd"], 4)
         if docs:
             row.update(cps=cps, cps_source=cps_source)
         films.append(row)
@@ -293,14 +336,21 @@ def quote(root, langs, rates_path, *, eleven_ledger, monthly_credits=None, confi
                            f"{', '.join(est['infeasible'])}; their GPU cost is not counted)")
 
     # --- the owner's confirmed P3 inputs: the pack, the cast per voice, the arc's music (after the films, same caps)
-    inputs, music = _inputs(rec, root, plan, rates, [r["lang"] for r in rows if r["credits"] is not None], left, missing)
+    inputs, music = _inputs(rec, root, plan, rates, [r["lang"] for r in rows if r["credits"] is not None], left, missing,
+                            worst=p6, modal_left_min=left_min)
     if inputs is not None:
         modal_usd += music["split"]["modal_usd"] + music["split"]["reserve_on_modal_usd"]
+        minimum += music["minimum"]
 
     # --- caps and spend
+    worst_usd = modal_usd
+    if p6:   # what is still to reserve: the worst case less the films' own rows so far, never below 0
+        modal_usd = max(worst_usd - own, 0.0)
     modal = {"usd": round(modal_usd, 4), "title_cap": caps["title"], "title_spent": round(title_spent, 4),
              "month_cap": caps["month"], "month_spent": round(month_spent, 4),
              "fits": title_spent + modal_usd <= caps["title"] + 1e-9 and month_spent + modal_usd <= caps["month"] + 1e-9}
+    if p6:
+        modal.update(worst_usd=round(worst_usd, 4), own_spent=round(own, 4), minimum_usd=round(minimum, 4))
     t_cap = budget.title_cap(ledger.path, slug, ledger.caps)
     t_used = cli._title_spent(ledger, rec)
     m_used = ledger.spent(None, month, colab_only=True)
@@ -352,6 +402,12 @@ def film_line(f: dict) -> str:
     how = (f"provisional timing at {f['cps']:g} characters per second ({f['cps_source']}): the measured figure "
            "comes after narration" if f["basis"] == "provisional" else "measured timing")
     sp = f["split"]
+    if "worst_usd" in f:   # P6: the decided figure bounds what the router may reserve
+        return (f"Film {f['film']}: Modal worst case US${f['worst_usd']:.2f} incl. reserve (the most the router may "
+                f"reserve for the planned jobs: the figure the owner decides), {how}; minimum plan "
+                f"US${f['figure_usd']:.2f} / {f['figure_cu']:.1f} CU incl. reserve, for information; Modal "
+                f"US${sp['modal_usd']:.2f}, Colab {sp['colab_cu']:.1f} CU at the worst case "
+                f"(estimate {f['estimate_sha256'][:12]})")
     return (f"Film {f['film']}: figure US${f['figure_usd']:.2f} / {f['figure_cu']:.1f} CU incl. reserve, "
             f"{how}; Modal US${sp['modal_usd']:.2f}, Colab {sp['colab_cu']:.1f} CU "
             f"(estimate {f['estimate_sha256'][:12]})")
@@ -379,6 +435,18 @@ def modal_total(q: dict, long: bool = True) -> str:
         return (f"Modal: {incomplete(q)}; {_pending(q)} (title cap US${m['title_cap']:.2f} "
                 f"(rates.json modal_title_cap_usd and overrides), month cap US${m['month_cap']:.2f} (rates.json "
                 f"modal_month_cap_usd); US${m['title_spent']:.2f} title and US${m['month_spent']:.2f} month already spent)")
+    if "worst_usd" in m:   # P6: the router's worst case, net of the films' own rows; the minimum plan is information
+        net = (f"the router's worst case for the planned jobs US${m['worst_usd']:.2f}, less US${m['own_spent']:.2f} "
+               f"already spent or pending on the films' own jobs; minimum plan US${m['minimum_usd']:.2f}, for "
+               "information")
+        if long:
+            return (f"Modal: US${m['usd']:.2f} this run at the worst case ({net}), US${m['title_spent']:.2f} spent of the "
+                    f"title's US${m['title_cap']:.2f} cap (rates.json modal_title_cap_usd and overrides), "
+                    f"US${m['month_spent']:.2f} of the month's US${m['month_cap']:.2f} (rates.json modal_month_cap_usd): "
+                    f"{ok(m['fits'])}")
+        return (f"Modal US${m['usd']:.2f} this run at the worst case ({net}): title US${m['title_spent']:.2f} of "
+                f"US${m['title_cap']:.2f} (rates.json modal_title_cap_usd), month US${m['month_spent']:.2f} of "
+                f"US${m['month_cap']:.2f} (rates.json modal_month_cap_usd): {ok(m['fits'])}")
     if long:
         return (f"Modal: US${m['usd']:.2f} this run, US${m['title_spent']:.2f} spent of the title's US${m['title_cap']:.2f} "
                 f"cap (rates.json modal_title_cap_usd and overrides), US${m['month_spent']:.2f} of the month's "
@@ -512,7 +580,7 @@ def _input_drift(was: dict, now: dict) -> list:
             out.append(f"{slot}.sha256 changed (decided {(old or 'not confirmed')[:12]}, now {(new or 'not confirmed')[:12]}): "
                        f"the confirmed {slot.replace('_', ' ')} is not the decided one")
     a, b = (was.get("score") or {}), (now.get("score") or {})
-    for key, unit in (("usd", "US$"), ("cu", " CU")):
+    for key, unit in (("usd", "US$"), ("cu", " CU"), ("worst_usd", "US$")):   # worst_usd: P6 quotes only
         if (b.get(key) or 0.0) > (a.get(key) or 0.0) + 1e-9:
             out.append(f"score.{key} {b[key]:g} exceeds the decided {a.get(key) or 0.0:g}"
                        f" (route {a.get('route') or 'none'} -> {b.get('route')}): the arc's music costs more")
@@ -557,6 +625,12 @@ def drift(decided: dict, q: dict) -> list:
                            f"{f['film']} ({UNPRICED})")
             elif f[key] > was[key] + 1e-9:
                 out.append(f"film {f['film']} {key} {f[key]:g} exceeds the decided {was[key]:g}")
+        if "worst_usd" in f:   # P6: the decided figure is the router's worst case the owner approved
+            if not isinstance(was.get("worst_usd"), (int, float)):
+                out.append(f"film {f['film']}: the decision records no worst_usd (the router's worst case)")
+            elif was.get("priced") is not False and f["worst_usd"] > was["worst_usd"] + 1e-9:
+                out.append(f"film {f['film']} worst_usd {f['worst_usd']:g} exceeds the decided {was['worst_usd']:g} "
+                           "(the router's worst case for the planned jobs)")
     if "accepted_incomplete" in d:   # every recorded decision says it; a hand-built one that does not says nothing here
         accepted = set(d.get("accepted_missing") or [])
         for line in q.get("missing") or []:
@@ -637,7 +711,8 @@ def cmd_make_quote(args) -> int:
         "figure_cu": round(sum(f["figure_cu"] for f in q["films"]), 3), "modal_usd": q["modal"]["usd"],
         "colab_cu": q["colab"]["cu"], "langs": _priced_langs(q),
         **({"reserve": q["eleven"]["reserve"]} if "reserve" in q["eleven"] else {}),
-        "films": [{k: f[k] for k in ("film", "basis", "priced", "estimate_sha256", "figure_usd", "figure_cu")} for f in q["films"]],
+        "films": [{k: f[k] for k in ("film", "basis", "priced", "estimate_sha256", "figure_usd", "figure_cu", "worst_usd")
+                   if k in f} for f in q["films"]],
         **({"inputs": q["inputs"]} if "inputs" in q else {}),
         "fits": {part: q[part]["fits"] for part in ("eleven", "modal", "colab")},
         "by": by, "quote": words, "accepted_incomplete": accepted, "accepted_missing": list(q["missing"]) if accepted else []})
