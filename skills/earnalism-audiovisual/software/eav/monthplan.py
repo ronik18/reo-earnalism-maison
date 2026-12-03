@@ -18,7 +18,21 @@ def _demand_slugs(demand) -> list:
     titles = demand.get("titles") if isinstance(demand, dict) else None
     if not isinstance(titles, list):
         raise ValueError("the demand file has no titles list (it is the JSON of `manage.py demand_gate --json`)")
-    return [str(t["title"]) for t in titles if isinstance(t, dict) and t.get("qualifies") is True and t.get("title")]
+    # demand_gate emits the edition UUID as "title" and the title folder name as "slug"; the caps, picks and
+    # forecasts here are keyed by that slug. A file without slugs (older output) falls back to the title value.
+    return [str(t.get("slug") or t["title"]) for t in titles
+            if isinstance(t, dict) and t.get("qualifies") is True and t.get("title")]
+
+
+def _day_of_month(month, today) -> int:
+    """The day the pause rule judges: today's day only inside the current month. A past month is over (so it is
+    never paused by today's date) and a future month has not begun (day 1)."""
+    current = f"{today.year:04d}-{today.month:02d}"
+    if month < current:
+        return 31
+    if month > current:
+        return 1
+    return today.day
 
 
 def build(rates, ledger, eleven_status, month, today, demand=None, picks=(), forecasts=None, known_slugs=None) -> dict:
@@ -34,13 +48,14 @@ def build(rates, ledger, eleven_status, month, today, demand=None, picks=(), for
     reasons = []
 
     over = spent >= PAUSE_FRACTION * cap
-    paused = over and today.day < PAUSE_BEFORE_DAY
+    day = _day_of_month(month, today)
+    paused = over and day < PAUSE_BEFORE_DAY
     line = f"Modal spent US${spent:.2f} of US${cap:.2f} ({fraction:.0%}) for {month}"
     if paused:
-        reasons.append(f"{line}: at or above 80% before day {PAUSE_BEFORE_DAY} (today is day {today.day}); "
+        reasons.append(f"{line}: at or above 80% before day {PAUSE_BEFORE_DAY} (day {day} of the month); "
                        "Tier 2 film is paused until next month")
     elif over:
-        reasons.append(f"{line}: at or above 80%, but day {today.day} is day {PAUSE_BEFORE_DAY} or later, "
+        reasons.append(f"{line}: at or above 80%, but day {day} is day {PAUSE_BEFORE_DAY} or later, "
                        "so the film tier is not paused")
     else:
         reasons.append(f"{line}: below 80%, the film tier is open")

@@ -60,6 +60,18 @@ class FunnelEndpointTests(TestCase):
         self.assertEqual(r.status_code, 403)
         self.assertEqual(self.total(), 0)
 
+    def test_matching_origin_is_not_enough_when_the_browser_says_cross_site(self):
+        # Browsers send Sec-Fetch-Site themselves and scripts cannot set it, so a page on a sibling or other site
+        # that reaches this endpoint is refused even though the Origin value looks right.
+        for site in ("cross-site", "same-site", "none"):
+            with self.subTest(site=site):
+                r = self.post(body(VIEW), HTTP_SEC_FETCH_SITE=site)
+                self.assertEqual(r.status_code, 403)
+        self.assertEqual(self.total(), 0)
+
+    def test_matching_origin_with_same_origin_fetch_site_accepted(self):
+        self.assertEqual(self.post(body(VIEW), HTTP_SEC_FETCH_SITE="same-origin").status_code, 204)
+
     def test_missing_origin_with_sec_fetch_same_origin_accepted(self):
         r = self.client.post(URL, body(VIEW), content_type="application/json", HTTP_SEC_FETCH_SITE="same-origin")
         self.assertEqual(r.status_code, 204)
@@ -162,6 +174,20 @@ class AuthCompletedTests(TestCase):
         self.login()
         row = FunnelDailyCount.objects.get(event="auth_completed")
         self.assertEqual((row.title, row.format), (None, ""))
+
+    def test_staff_and_superuser_sign_ins_are_not_counted(self):
+        from accounts.models import User
+        for flag in ("is_staff", "is_superuser"):
+            User.objects.filter(pk=self.user.pk).update(**{flag: True})
+            self.user.refresh_from_db()
+            self.login()
+            User.objects.filter(pk=self.user.pk).update(**{flag: False})
+            self.user.refresh_from_db()
+        self.assertEqual(FunnelDailyCount.objects.count(), 0)
+
+    def test_member_sign_in_is_still_counted(self):
+        self.login()
+        self.assertEqual(FunnelDailyCount.objects.get(event="auth_completed").count, 1)
 
     def test_gpc_counts_nothing_and_login_still_succeeds(self):
         self.login(f"/en/read/{EN}/", HTTP_SEC_GPC="1")

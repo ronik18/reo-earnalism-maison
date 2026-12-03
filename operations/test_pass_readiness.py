@@ -104,6 +104,15 @@ class PassReadinessTest(TestCase):
         r = run()
         self.assertEqual((r['title_visits_30d'], r['active_members_30d']), (0, 0))
 
+    def test_staff_and_deleted_accounts_are_not_active_members(self):
+        members(2)
+        recent = timezone.now() - timedelta(days=1)
+        staff = User.objects.create_user('staff@example.test', 'Synthetic-Passphrase-47', is_staff=True)
+        root = User.objects.create_user('root@example.test', 'Synthetic-Passphrase-47', is_superuser=True)
+        gone = User.objects.create_user('gone@example.test', 'Synthetic-Passphrase-47', is_active=False)
+        User.objects.filter(pk__in=[staff.pk, root.pk, gone.pk]).update(last_login=recent)
+        self.assertEqual(run()['active_members_30d'], 2)
+
     def test_interest_tally_counts_each_choice_once_per_member(self):
         try:
             model = apps.get_model('core', 'PassInterest')

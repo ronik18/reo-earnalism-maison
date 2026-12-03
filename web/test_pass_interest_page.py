@@ -26,6 +26,20 @@ class PassInterestPageTests(SeedFixture, TestCase):
             self.assertIn(label, html)
         self.assertIn('id="pass-interest"', html)
 
+    def test_member_card_is_hidden_without_javascript_and_the_form_never_posts_nowhere(self):
+        """Saving needs the script (it PUTs to the API). Without it the card stays hidden rather than offering a
+        button that does nothing; the script un-hides it when it binds."""
+        self.login()
+        html = self.client.get("/en/pass/").content.decode()
+        opening = html.split('id="pass-interest-card"', 1)[1].split(">", 1)[0]
+        self.assertIn("hidden", opening)
+        self.assertNotIn("javascript:", html.split('id="pass-interest"', 1)[1].split(">", 1)[0])
+
+    def test_anonymous_sign_in_card_is_not_hidden(self):
+        html = self.client.get("/en/pass/").content.decode()
+        opening = html.split('id="pass-interest-card"', 1)[1].split(">", 1)[0]
+        self.assertNotIn("hidden", opening)
+
     def test_anonymous_sees_sign_in_not_the_form(self):
         html = self.client.get("/en/pass/").content.decode()
         self.assertNotIn('id="pass-interest"', html)

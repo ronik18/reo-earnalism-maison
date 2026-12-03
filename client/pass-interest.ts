@@ -11,6 +11,9 @@ export function bindPassInterest(doc: Doc, send: Send, count: (e: FunnelEvent) =
   const form = doc.getElementById("pass-interest");
   if (!form || form.dataset?.bound === "1") return;
   if (form.dataset) form.dataset.bound = "1";
+  // Saving goes through the API, so the card is rendered hidden and only shown once this script is running.
+  const card = doc.getElementById("pass-interest-card");
+  if (card) card.hidden = false;
   count({ event: "pass_prompt_shown", format: "listen" });
   let pending = false;
   form.addEventListener("submit", async (event: { preventDefault(): void }) => {

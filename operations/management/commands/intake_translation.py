@@ -65,6 +65,16 @@ class Command(BaseCommand):
                                            root / 'docs/evidence' / f'publication-clearance-{source_slug}-draft.json')
                                if p.is_file()), None)
         if clearance_path is None:
+            # Earlier titles were cleared together in one combined record, so look for a record that lists the book.
+            for candidate in sorted((root / 'docs/evidence').glob('publication-clearance-*.json')):
+                try:
+                    listed = json.loads(candidate.read_text(encoding='utf-8')).get('books')
+                except (OSError, ValueError, AttributeError):
+                    continue
+                if isinstance(listed, dict) and isinstance(listed.get(source_slug), dict):
+                    clearance_path = candidate
+                    break
+        if clearance_path is None:
             raise CommandError(f'SOURCE_CLEARANCE_MISSING: no clearance record for {source_slug}')
         source_record = _load(clearance_path)
         source_book = (source_record.get('books') or {}).get(source_slug) if isinstance(source_record, dict) else None

@@ -58,6 +58,12 @@ class ValidateBatchTest(TestCase):
             with self.subTest(bad=bad):
                 self.reject({'events': [{'event': 'title_viewed', 'title': bad}]})
 
+    def test_title_must_be_lowercase_canonical(self):
+        # The contract pattern is lowercase hyphenated; an uppercase or unhyphenated spelling is not the same string.
+        for bad in (T1.upper(), T1.replace('-', ''), '{' + T1 + '}', 'urn:uuid:' + T1):
+            with self.subTest(bad=bad):
+                self.reject({'events': [{'event': 'title_viewed', 'title': bad}]})
+
     def test_format_wrong_for_event_rejected(self):
         self.reject({'events': [{'event': 'format_switched', 'title': T1, 'format': 'read'}]})
         self.reject({'events': [{'event': 'title_viewed', 'title': T1, 'format': 'read'}]})
@@ -164,3 +170,4 @@ class AttributionTests(SimpleTestCase):
     def test_other_or_malformed_paths_give_nothing(self):
         for path in ("/", "/en/explore/", "/en/titles/not-a-uuid/", None, "", "//evil.example/"):
             self.assertEqual(self.attr(path), (None, ""), path)
+

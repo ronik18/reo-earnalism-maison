@@ -104,3 +104,16 @@ class DemandGateTest(TestCase):
             p.write_text('{"min_visits": "x", "min_titles_for_median": 3, "window_days": 14}')
             with mock.patch.object(demand_gate, 'CONTRACT', p), self.assertRaisesMessage(CommandError, 'min_visits'):
                 run()
+
+
+class DemandGateSlugTest(TestCase):
+    def test_each_title_carries_its_edition_slug_for_plan_month(self):
+        from library.models import Edition, Work
+        work = Work.objects.create(slug='atithi', title='Atithi')
+        edition = Edition.objects.create(work=work, slug='atithi', locale='en')
+        put(edition.id, 'title_viewed', 100)
+        stray = uuid.uuid4()
+        put(stray, 'title_viewed', 50)
+        rows = {r['title']: r for r in run()['titles']}
+        self.assertEqual(rows[str(edition.id)]['slug'], 'atithi')
+        self.assertIsNone(rows[str(stray)]['slug'])

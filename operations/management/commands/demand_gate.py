@@ -8,6 +8,7 @@ min_titles_for_median such titles there is no median and nothing qualifies. Thre
 """
 import json
 import statistics
+import uuid
 from datetime import date, timedelta
 
 from django.conf import settings
@@ -66,6 +67,11 @@ class Command(BaseCommand):
             entry = totals.setdefault(row['title'], {'title': str(row['title']), 'visits': 0, 'previews_finished': 0})
             entry['visits' if row['event'] == 'title_viewed' else 'previews_finished'] = int(row['n'])
         titles = list(totals.values())
+        # eav plan-month keys titles by slug, so each row also carries its edition slug (null for an unknown edition).
+        from library.models import Edition
+        slugs = dict(Edition.objects.filter(pk__in=list(totals)).values_list('pk', 'slug'))
+        for t in titles:
+            t['slug'] = slugs.get(uuid.UUID(t['title']))
         for t in titles:
             t['finish_rate'] = t['previews_finished'] / t['visits'] if t['visits'] else None
         eligible = [t['finish_rate'] for t in titles if t['visits'] >= minimum]

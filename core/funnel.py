@@ -52,7 +52,7 @@ def _title(value):
         parsed = uuid.UUID(value)
     except ValueError:
         raise _bad('title must be a UUID string') from None
-    if parsed.version != 4 or str(parsed) != value.lower():
+    if parsed.version != 4 or str(parsed) != value:
         raise _bad('title must be a UUID version 4')
     return parsed
 
@@ -100,11 +100,18 @@ def record(events: Iterable[FunnelEvent], *, region: str, day: date) -> int:
 
 
 def same_origin(request) -> bool:
-    """A browser beacon from this site: Origin matches the host, or (no Origin) Sec-Fetch-Site says same-origin."""
+    """A browser beacon from this site. Needs Origin to match the (validated) request host or the canonical public
+    URL, or, with no Origin, Sec-Fetch-Site same-origin. Whenever the browser sends Sec-Fetch-Site it must say
+    same-origin: browsers set it themselves and page scripts cannot, so a sibling or foreign page is refused even if
+    its Origin value were to match. A non-browser client can send any headers; the per-client rate limit is what
+    bounds counting from those, not this check."""
+    fetch_site = request.headers.get('Sec-Fetch-Site')
+    if fetch_site is not None and fetch_site != 'same-origin':
+        return False
     origin = request.headers.get('Origin')
     if origin:
         return origin == f'{request.scheme}://{request.get_host()}' or origin == getattr(settings, 'PUBLIC_BASE_URL', None)
-    return request.headers.get('Sec-Fetch-Site') == 'same-origin'
+    return fetch_site == 'same-origin'
 
 
 def region_for(request) -> str:

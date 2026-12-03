@@ -196,6 +196,27 @@ class IntakeTranslationCommandTests(TestCase):
             self.run_command('--method', 'ai')
         self.assertFalse((self.root / 'library/intake/kp-en').exists())
 
+    def test_a_combined_clearance_record_that_lists_the_source_book_is_found(self):
+        evidence = self.root / 'docs/evidence'
+        exact = evidence / 'publication-clearance-kp.json'
+        record = json.loads(exact.read_text(encoding='utf-8'))
+        record['books']['other'] = dict(record['books']['kp'])
+        exact.unlink()
+        (evidence / 'publication-clearance-20261123.json').write_text(json.dumps(record), encoding='utf-8')
+        self.run_command('--method', 'ai')
+        draft = json.loads((evidence / 'publication-clearance-kp-en-draft.json').read_text(encoding='utf-8'))
+        self.assertEqual(draft['status'], 'DRAFT_PENDING_OWNER_APPROVAL')
+
+    def test_a_source_book_listed_in_no_clearance_record_is_still_refused(self):
+        evidence = self.root / 'docs/evidence'
+        record = json.loads((evidence / 'publication-clearance-kp.json').read_text(encoding='utf-8'))
+        (evidence / 'publication-clearance-kp.json').unlink()
+        record['books'] = {'other': record['books']['kp']}
+        (evidence / 'publication-clearance-20261123.json').write_text(json.dumps(record), encoding='utf-8')
+        with self.assertRaisesRegex(CommandError, 'SOURCE_CLEARANCE_MISSING'):
+            self.run_command('--method', 'ai')
+        self.assertFalse((self.root / 'library/intake/kp-en').exists())
+
     def test_same_slug_as_source_is_refused_even_with_replace(self):
         with self.assertRaisesRegex(CommandError, 'SAME_SLUG'):
             self.run_command('--method', 'ai', '--replace', slug='kp')

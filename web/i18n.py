@@ -609,6 +609,8 @@ STRINGS.update({
     "review_item_changed": ("Changed since it was queued; it cannot be approved.", "সারিতে তোলার পরে বদলেছে; অনুমোদন করা যাবে না।"),
     "review_none_decided": ("Nothing was decided. Tick at least one pending item first.", "কিছু সিদ্ধান্ত হয়নি। আগে অন্তত একটি অপেক্ষমাণ আইটেম বাছুন।"),
     "ai_translation": ("AI translation", "এআই অনুবাদ"),
+    "also_in_english": ("Also in English", "ইংরেজিতেও পাওয়া যায়"),
+    "also_in_bengali": ("Also in Bengali", "বাংলাতেও পাওয়া যায়"),
     "translated_by": ("Translated with AI, edited by {name}", "এআই-সহায়ক অনুবাদ, সম্পাদনা: {name}"),
     "parallel_toggle": ("Side by side", "পাশাপাশি"),
     "parallel_caption": ("Original and translation, side by side", "মূল ও অনুবাদ, পাশাপাশি"),
