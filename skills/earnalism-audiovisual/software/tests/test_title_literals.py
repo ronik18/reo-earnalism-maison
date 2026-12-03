@@ -180,6 +180,17 @@ def test_scan_root_excludes_only_tests():
 def test_new_modules_in_guard_scope():
     names = {p.relative_to(EAV).as_posix() for p in scan_files(EAV)}
     assert {"narrloop.py", "narrorder.py", "narrbudget.py", "langtext.py", "langedit.py"} <= names
+    assert {"rubric.py", "makereview.py", "promo.py", "trailer.py", "filmreel.py", "thumbnail.py"} <= names
+
+
+def test_p5_json_files_are_title_free():
+    """The two P5 data files are scanned for a title, a slug or a voice: they are data, and name none."""
+    forb = forbidden()
+    for name in ("quality-rubric.json", "promo.json"):
+        path = REFERENCES / name
+        assert path.is_file(), name
+        hits = {k: n for k, n in scan_text(path.read_text("utf-8"), forb).items() if not k.startswith(CONST_PREFIX)}
+        assert hits == {}, (name, hits)
 
 
 def test_no_title_literals_in_eav():

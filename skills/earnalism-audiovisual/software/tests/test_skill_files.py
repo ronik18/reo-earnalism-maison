@@ -438,3 +438,49 @@ class LanguagesDocsTests(unittest.TestCase):
         for phrase in ("eav.narration-order/1", "eleven reserve --order", "--accept-score", "waiting.lang",
                        "held_no_text"):
             self.assertIn(phrase, mk, phrase)
+
+
+class RubricAndPromoDocsTests(unittest.TestCase):
+    def _read(self, *parts):
+        return (CANONICAL.joinpath(*parts)).read_text(encoding="utf-8")
+
+    def test_rubric_and_promo_documented(self):
+        skill = self._read("SKILL.md")
+        self.assertIn("references/quality-rubric.md", skill)
+        self.assertIn("references/promo.md", skill)
+        self.assertLess(len(skill.splitlines()), 260)
+        rubric = " ".join(self._read("references", "quality-rubric.md").split())
+        for phrase in ("eav.rubric-report/1", "not_run", "make-review", "never waivable", "a proposal"):
+            self.assertIn(phrase, rubric, phrase)
+        promo = " ".join(self._read("references", "promo.md").split())
+        for phrase in ("eav.promo-draft/1", "AI translation", "soft", "nothing is uploaded", "R14"):
+            self.assertIn(phrase, promo, phrase)
+        make = " ".join(self._read("references", "make.md").split())
+        for phrase in ("waiting.review", "make/p5_aware", "make-review",
+                       "## The rubric and the promotional drafts (P5)"):
+            self.assertIn(phrase, make, phrase)
+
+    def test_every_rubric_item_is_listed_with_its_status(self):
+        import json
+        doc = json.loads(self._read("references", "quality-rubric.json"))
+        text = self._read("references", "quality-rubric.md")
+        rows = {}
+        for line in text.splitlines():
+            m = re.match(r"\| `([a-z_]+\.[a-z_]+)` \|", line)
+            if m:
+                rows[m.group(1)] = line
+        self.assertEqual(sorted(rows), sorted(i["id"] for i in doc["items"]))
+        for item in doc["items"]:
+            line = rows[item["id"]]
+            self.assertIn("blocking" if item["blocking"] else "advisory", line, item["id"])
+            self.assertIn("waivable" if item["waivable"] else "never waivable", line, item["id"])
+            for key in ("min", "max", "range", "target"):
+                if key in item:
+                    self.assertIn(item[key], line, item["id"])
+
+    def test_promo_docs_state_the_rules(self):
+        promo = " ".join(self._read("references", "promo.md").split())
+        for phrase in ("LETTERBOXED", "never burned in", "never cropped", "film-01", "G5", "G6", "never invents",
+                       "a hook only", "make-review --root R --slot promo", "blocked"):
+            self.assertIn(phrase, promo, phrase)
+
