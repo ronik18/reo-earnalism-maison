@@ -511,3 +511,15 @@ request. A request refused after its reservation was restored, when another job 
 released CU meanwhile, says which CU cap is now exceeded: hold that job for the owner. If the request
 file cannot be written, `modal-request` releases its pending row again. Never edit a request file by
 hand.
+
+## Monthly routine: `plan-month`
+
+At the start of each month, and before queueing any film, run
+`python3 -m eav.cli plan-month --month YYYY-MM --rates production/audiovisual/rates.json [--demand <demand_gate --json>] [--pick SLUG ...] [--forecast SLUG=USD ...] [--json]`.
+It is read-only and reports Modal spent against the month cap, ElevenLabs credits free (the allowance is
+`elevenlabs_monthly_credits` of rates.json, usage is the last settled `usage_after`), and `tier2_paused`: true when Modal spend is at least 80% of the
+cap and it is before day 20. A film `fits` only when its `film-estimate` figure (passed as `--forecast`) is within the title cap and within the month's
+remaining room; a title with no estimate is listed as `no film estimate`. The report never enforces anything: the ledger reserve stays the only enforcer.
+
+Queue order: Bengali classics as serial parts first; Aesop volumes after, as free reach content. Revenue valve: film budget above US$42.50 only after the
+owner raises Modal's workspace limit, and only while it is at most 25% of last month's net Pass revenue.
