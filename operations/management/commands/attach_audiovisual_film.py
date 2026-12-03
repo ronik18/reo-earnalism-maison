@@ -109,7 +109,11 @@ BUNDLE_SCHEMA = "earnalism.audiovisual-film-bundle.v1"
 UNIT_KEYS = {"unit_id", "mp4", "vtt", "mp4_sha256", "vtt_sha256", "duration_ms", "bytes"}
 TIMING_KEYS = {"timing", "timing_sha256"}  # optional, together: transition until every film is re-bundled with a map
 EPISODE_KEYS = {"episodes", "episodes_sha256"}  # optional, together: the episode cue list (contracts/film-episodes.schema.json)
-ROW_KEY_SETS = (UNIT_KEYS, UNIT_KEYS | TIMING_KEYS, UNIT_KEYS | EPISODE_KEYS, UNIT_KEYS | TIMING_KEYS | EPISODE_KEYS)
+LABEL_KEYS = {"language", "ai_translation_label"}  # optional, together: a derived language's film (owner request R10)
+AI_TRANSLATION_LABEL = "AI translation"
+LANGUAGE_CODE = re.compile(r"[a-z]{2,3}(-[A-Za-z0-9]{2,8})*")
+ROW_KEY_SETS = tuple(UNIT_KEYS | extra for extra in (set(), TIMING_KEYS, EPISODE_KEYS, TIMING_KEYS | EPISODE_KEYS)
+                     for extra in (extra, extra | LABEL_KEYS))
 MAX_FILM_BYTES = 1_073_741_824
 MAX_VTT_BYTES = 1_048_576
 MAX_MANIFEST_BYTES = 1_048_576
@@ -194,6 +198,8 @@ def read_film_bundle(folder):
                                              or not isinstance(row["timing_sha256"], str) or not HEX64.fullmatch(row["timing_sha256"])))
                     or ("episodes" in row and (not _plain_name(row["episodes"], ".json") or row["episodes"] == "film.json"
                                                or not isinstance(row["episodes_sha256"], str) or not HEX64.fullmatch(row["episodes_sha256"])))
+                    or ("language" in row and (not isinstance(row["language"], str) or not LANGUAGE_CODE.fullmatch(row["language"])
+                                               or row["ai_translation_label"] != AI_TRANSLATION_LABEL))
                     or not all(isinstance(row[k], str) and HEX64.fullmatch(row[k]) for k in ("mp4_sha256", "vtt_sha256"))
                     or not all(type(row[k]) is int for k in ("duration_ms", "bytes"))):
                 raise ValueError
@@ -267,12 +273,15 @@ def read_film_bundle(folder):
                 raise CommandError(f"{row['episodes']} refused: {exc}") from None
             episodes = {"sha256": row["episodes_sha256"], "parsed": parsed}
         units.append({"unit_id": row["unit_id"], "timing": timing, "episodes": episodes,
+                      "language": row.get("language"), "ai_translation_label": row.get("ai_translation_label"),
                       "mp4": {"path": mp4, "sha256": mp4_sha, "bytes": size, **measured},
                       "vtt": {"path": vtt, "sha256": row["vtt_sha256"], "bytes": vtt_bytes}})
     fold = {"film_json_sha256": sha256(raw), "mp4": {u["unit_id"]: u["mp4"]["sha256"] for u in units},
             "vtt": {u["unit_id"]: u["vtt"]["sha256"] for u in units}}
     if any(u["timing"] for u in units):  # absent for a film without a map, so those bundles keep their old hash
         fold["timing"] = {u["unit_id"]: u["timing"]["sha256"] for u in units if u["timing"]}
+    if any(u["language"] for u in units):  # likewise: only a derived-language film binds its label into the bundle hash
+        fold["labels"] = {u["unit_id"]: [u["language"], u["ai_translation_label"]] for u in units if u["language"]}
     if any(u["episodes"] for u in units):  # likewise: bundles without a cue list keep their old hash
         fold["episodes"] = {u["unit_id"]: u["episodes"]["sha256"] for u in units if u["episodes"]}
     bundle_sha = digest(canonical_bytes(fold))
@@ -338,6 +347,9 @@ class Command(audio.Command):
         for item in bundle["units"]:
             if item["unit_id"] not in units:
                 raise CommandError(f"film.json unit {item['unit_id']} is not a unit of the live revision.")
+            if item["language"] and item["language"] == live.edition.locale:
+                raise CommandError(f"film.json unit {item['unit_id']} carries the AI translation label for the source language "
+                                   f"{item['language']}; a source-language film has neither key.")
             parsed = None
             if item["timing"]:
                 try:
@@ -434,6 +446,8 @@ class Command(audio.Command):
                     "codecs": ["h264", "aac"], "faststart": True, "captions_asset_id": str(captions.id), "prepared": True,
                     "measurement_evidence": f"audiovisual_film_bundle:{bundle['bundle_sha256']}/ffprobe:{mp4['measurement_sha256']}",
                     "actual_viewing": False}
+                if item["language"]:
+                    media[str(video.id)].update({"language": item["language"], "ai_translation_label": item["ai_translation_label"]})
                 if item["episodes"]:
                     media[str(video.id)].update({"episodes": item["episodes"]["parsed"]["episodes"],
                                                  "acts": item["episodes"]["parsed"]["acts"],
