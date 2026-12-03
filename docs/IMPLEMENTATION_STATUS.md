@@ -56,6 +56,12 @@ The target remains one Django application, PostgreSQL and direct object delivery
 | U05 | Reader font/size/leading/margins/alignment/theme/layout and search/saved-filter preferences persist; six accepted Houses align across UI/API. | `web/tests.py; accounts/tests.py; contracts/openapi.yaml` | Full cross-device typography/device acceptance pending. |
 | U06 | Semantic native quiz radios, fieldset labels, keyboard/focus controls, reduced-motion preference and nonfake results. | `web/tests.py; templates/web/quiz.html; static/maison/style.css` | Physical iOS/Android, screen-reader and full accessibility acceptance remain pending. |
 
+## 3 December 2026: pipeline scale and data-first behaviour
+
+Shipped on branch `claude/beautiful-brown-f1d8lp`: the ElevenLabs allowance read from `rates.json` (441,650 credits), first-party daily funnel counters (no cookie, no personal data) with a staff report, the `demand_gate` and `pass_readiness` commands, `eav plan-month`, the member-only Pass-interest question with counted prompt events, and the installable web app. Still owner-gated: serial release, YouTube posting and any Pass price change. Free access is unchanged; no spending, publication or cutover was done.
+
+Local evidence (PostgreSQL 16 container): `web accounts core` 794 tests OK (51 skipped); `integration_tests` 20 OK; client typecheck, 177 tests and build OK; `makemigrations --check` clean; eav `test_monthplan`, `test_eleven`, `test_budget` OK (the full eav suite and `test_cli` exceed 15 minutes here and were not completed). `operations library billing learning reader` ran 1,454 tests with 3 environment-only failures: two assert PostgreSQL 17 or 18 (this container has 16) and one needs the superuser right to set `session_replication_role`. Not run: real-browser and device checks of the beacon, install prompt and iOS hint; Bengali copy for the Pass question is a draft that needs native review.
+
 ## Next integration action
 
 The Selfish Giant is now imported in draft with retained cover/browser evidence and named-country rights; see SELFISH_GIANT_HANDOFF.md. Continue the approved LLD sequence and close the baseline/provider/device gaps before production activation. Retain the existing platform throughout qualification and cutover.

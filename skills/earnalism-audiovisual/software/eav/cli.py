@@ -88,6 +88,8 @@
                          (checks the signed URLs, writes jobs/<job_id>/exchange.json)
   python3 -m eav.cli exchange-collect <job_id> --root <dir> --units <CU Colab shows>
                          [--account <id> --bucket <name>]   (downloads outputs.tar, then import)
+  python3 -m eav.cli plan-month --month YYYY-MM --rates <rates.json> [--demand FILE] [--pick SLUG ...] [--forecast SLUG=USD ...] [--json]
+                         (read-only month report: Modal spent against the cap, ElevenLabs credits free, film-tier pause)
   python3 -m eav.cli modal-reconcile --root <dir> --usd <US$ Modal's usage page shows> --month YYYY-MM [--rates <rates.json>]
                          (records the real bill; the month-cap check uses it + later settled estimates + open forecasts)
   python3 -m eav.cli retouch <key> --root <dir> (--target film-NN|reel-N | --film N | --reel N)
@@ -296,7 +298,7 @@ from pathlib import Path, PureWindowsPath
 
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
 from . import adopt, calibrate, cliptouch, cue, facegate, glide, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotplan, touchup, voicecheck
-from . import (cast, eleven, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, narration_join, preview,
+from . import (cast, eleven, monthplan, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, narration_join, preview,
                quality, social)
 from .record import Record, sha256_file
 from .text import estimate_seconds, sentences
@@ -4341,6 +4343,33 @@ def cmd_exchange_collect(args):
 
 
 # ---------------------------------------------------------------- Modal bills (references/modal-route.md)
+def cmd_plan_month(args):
+    """eav plan-month --month YYYY-MM --rates rates.json [--demand FILE] [--pick SLUG ...] [--forecast SLUG=USD ...]
+    [--json]: Modal spend against the month cap, ElevenLabs credits free, and whether the film tier should wait.
+    Read-only, exit 0 always when it can report; the ledger reserve stays the only enforcer."""
+    if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", args.month or ""):
+        raise ValueError(f"--month must be YYYY-MM, not {args.month!r}")
+    rates_path = Path(args.rates).resolve()
+    rates = _json(rates_path)
+    av = rates_path.parent
+    ledger = budget.Ledger(Path(args.ledger) if args.ledger else av / "allowance-ledger.json")
+    est = eleven.status(Path(args.eleven_ledger) if args.eleven_ledger else av / "elevenlabs-ledger.json")
+    demand = _json(args.demand) if args.demand else None
+    forecasts = {}
+    for item in args.forecast or []:
+        slug, sep, usd = item.partition("=")
+        try:
+            forecasts[slug] = float(usd)
+        except ValueError:
+            sep = ""
+        if not slug or not sep or not math.isfinite(forecasts[slug]) or forecasts[slug] < 0:
+            raise ValueError(f"--forecast must be SLUG=USD with USD a number of at least 0, not {item!r}")
+    today = datetime.strptime(args.today, "%Y-%m-%d").date() if args.today else datetime.now(timezone.utc).date()
+    plan = monthplan.build(rates, ledger, est, args.month, today, demand=demand, picks=tuple(args.pick or ()),
+                           forecasts=forecasts, known_slugs=budget.known_title_slugs(av))
+    print(json.dumps(plan, indent=2, ensure_ascii=False) if args.json else monthplan.format_text(plan))
+
+
 def cmd_modal_reconcile(args):
     """Record the real Modal bill of a month (the US$ Modal's usage page shows); the cap then uses it plus the
     estimates of Modal jobs settled after it plus the forecasts of every open Modal job."""
@@ -9847,7 +9876,7 @@ COMMANDS = {"init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_sour
             "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing,
             "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate,
             "exchange-stage": cmd_exchange_stage, "exchange-collect": cmd_exchange_collect,
-            "modal-reconcile": cmd_modal_reconcile,
+            "modal-reconcile": cmd_modal_reconcile, "plan-month": cmd_plan_month,
             "retouch": cmd_retouch, "retouch-undo": cmd_retouch_undo,
             "supersede": cmd_supersede, "close": cmd_close, "retire": cmd_retire,
             "modal-run": cmd_modal_run, "modal-settle": cmd_modal_settle,
@@ -9960,6 +9989,7 @@ def _parser():
     r.add_argument("--plan", required=True, help="takes-plan.json from split-takes")
     r.add_argument("--scripts", required=True, help="folder of the tagged <take_id>.txt (and frames/)")
     r.add_argument("--remaining", type=int, required=True, help="account remaining credits (account_get_usage)")
+    r.add_argument("--rates", required=True, help="rates.json: elevenlabs_monthly_credits is the plan's monthly credits")
     r.add_argument("--redo", action="append", metavar="TAKE_ID=reason", help="voicecheck codes or owner:<note>")
     r.add_argument("--explain", help="why a batch settled more than 2%% off its billed characters")
     r.add_argument("--reset-confirmed", action="store_true",
@@ -10014,6 +10044,16 @@ def _parser():
     s.add_argument("--usd", type=float, required=True, help="the month's Modal bill so far, from Modal's usage page")
     s.add_argument("--month", required=True, help="YYYY-MM")
     s.add_argument("--rates", help="rates.json, to show the month cap (modal_month_cap_usd)")
+    s = sub.add_parser("plan-month", help="the month's Modal and ElevenLabs headroom and the film-tier pause (read-only)")
+    s.add_argument("--month", required=True, help="YYYY-MM")
+    s.add_argument("--rates", required=True, help="rates.json; the ledgers are read from its folder unless given")
+    s.add_argument("--ledger", help="the shared allowance ledger (default: allowance-ledger.json beside rates.json)")
+    s.add_argument("--eleven-ledger", help="the ElevenLabs ledger (default: elevenlabs-ledger.json beside rates.json)")
+    s.add_argument("--demand", help="the JSON of `manage.py demand_gate --json`; qualified titles are listed")
+    s.add_argument("--pick", action="append", help="a title slug to check (repeatable)")
+    s.add_argument("--forecast", action="append", help="SLUG=US$ from that title's film-estimate (repeatable)")
+    s.add_argument("--today", help="YYYY-MM-DD (default: today, UTC)")
+    s.add_argument("--json", action="store_true")
     s = add("modal-run")
     s.add_argument("job_id")
     s.add_argument("--download", help="where the job folder lands (default <root>/modal-downloads)")

@@ -159,7 +159,7 @@ class _Title(unittest.TestCase):
             scripts.mkdir(exist_ok=True)
             for tid in redo:
                 shutil.copy(self.scripts / f"{tid}.txt", scripts / f"{tid}.txt")
-        r = eleven.reserve(self.ledger, self.plan_path, scripts, 300000, redo=redo)
+        r = eleven.reserve(self.ledger, self.plan_path, scripts, 300000, redo=redo, monthly_credits=441650)
         for tid, sha in r["new"]:
             if tid.startswith("frame-"):
                 continue

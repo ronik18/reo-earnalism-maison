@@ -5,6 +5,9 @@ await mkdir(".local", { recursive: true });
 const bundles = {
   "client/state.test.ts": ".local/client-tests.cjs",
   "client/reader-book.test.ts": ".local/reader-book-tests.cjs",
+  "client/funnel.test.ts": ".local/funnel-tests.cjs",
+  "client/install.test.ts": ".local/install-tests.cjs",
+  "client/pass-interest.test.ts": ".local/pass-interest-tests.cjs",
 };
 for (const [entry, outfile] of Object.entries(bundles))
   await build({

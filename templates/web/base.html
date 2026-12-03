@@ -1,7 +1,7 @@
 {% load static maison %}<!doctype html>
 <html lang="en" data-ui-locale="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="{% if allow_index %}index,follow{% else %}noindex,nofollow{% endif %}"><title>{% block title %}{{ meta.title|default:ui.site_name }}{% endblock %}</title>
+<meta name="maison-funnel" content="{% if funnel_on %}on{% else %}off{% endif %}"><meta name="robots" content="{% if allow_index %}index,follow{% else %}noindex,nofollow{% endif %}"><title>{% block title %}{{ meta.title|default:ui.site_name }}{% endblock %}</title>
 <meta name="description" content="{% block description %}{{ meta.description }}{% endblock %}">
 <link rel="icon" href="{% static 'maison/icons/favicon.ico' %}" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" href="{% static 'maison/icons/icon-192.png' %}" sizes="192x192"><link rel="icon" type="image/png" href="{% static 'maison/icons/icon-512.png' %}" sizes="512x512">
@@ -67,8 +67,9 @@
     <div><h2>{% ui 'nav_account' %}</h2><ul>{% if request.user.is_authenticated %}<li><a href="{% url 'web:vault' ui_locale %}">{% ui 'vault' %}</a></li>{% else %}<li><a href="{% url 'web:sign-up' ui_locale %}?return_to={{ signup_return_to|urlencode }}">{% ui 'start_reading_free' %}</a></li>{% endif %}<li><a href="{% url 'web:pass' ui_locale %}">{% ui 'pass' %}</a></li><li><a href="{% url 'web:settings' ui_locale %}">{% ui 'settings' %}</a></li></ul></div>
     <div><h2>{% ui 'nav_help' %}</h2><ul><li><a href="{% url 'web:contact' ui_locale %}">{% ui 'contact' %}</a></li><li><a href="{% url 'web:privacy' ui_locale %}">{% ui 'privacy_notice' %}</a></li><li><a href="{% url 'web:terms' ui_locale %}">{% ui 'service_terms' %}</a></li></ul></div>
   </div>
+  <div class="bf-install"><button type="button" class="bf-btn bf-btn-gold" data-install-app hidden>{% ui 'install_app' %}</button><p class="bf-install-hint" data-install-ios hidden>{% ui 'install_ios_hint' %}</p></div>
   <p class="bf-fine">{% if local_build %}{% ui 'local_notice' %}{% elif india_first_launch %}Earnalism · Free access in India · A Reo Enterprise Venture{% else %}© 2026 Earnalism · operated by Reo Enterprise. Public-domain works and licensed editions keep their own terms.{% endif %}</p>
 </div></footer>{% endif %}
 <div id="persistent-media"></div>
-{{ ui|json_script:'ui-catalogue' }}{% island_script 'shell' %}{% block bootstrap %}{% endblock %}
+{% if funnel_page %}{{ funnel_page|json_script:'funnel-page' }}{% endif %}{{ ui|json_script:'ui-catalogue' }}{% island_script 'shell' %}{% block bootstrap %}{% endblock %}
 </body></html>

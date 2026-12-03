@@ -27,8 +27,10 @@ LOCAL = ENVIRONMENT != 'production'
 MAISON_LOCAL_FIXTURES = LOCAL
 # Owner-approved India-first service launch; edition rights retain their own policy.
 INDIA_FIRST_LAUNCH_ENABLED = not LOCAL
-from .territories import parse_service_territories, validate_account_modes, validate_territory_notices
+from .territories import parse_paused_territories, parse_service_territories, validate_account_modes, validate_territory_notices
 MAISON_SERVICE_TERRITORIES = parse_service_territories(os.getenv('MAISON_SERVICE_TERRITORIES', ''), MAISON_PUBLICATION_TERRITORIES)
+# Funnel counting is paused in these territories (GB by default when served: PECR, funnel spec section 7).
+MAISON_FUNNEL_PAUSED_TERRITORIES = parse_paused_territories(os.getenv('MAISON_FUNNEL_PAUSED_TERRITORIES'), MAISON_SERVICE_TERRITORIES)
 # Every territory is 'adult_only': self-declared 18+. Owner instruction 29 Nov 2026:
 # "Do not collect any child's data anywhere." (supersedes the 22 Nov India 'open' mode).
 # Owner decision 29 Nov 2026: BR, MY and ID are deferred (contracts/publication-policy.json).
@@ -65,6 +67,7 @@ INSTALLED_APPS = [
 ]
 MIDDLEWARE = [
     'operations.middleware.RequestContextMiddleware',
+    'operations.middleware.CookielessBeaconMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'web.middleware.UnifiedJourneyMiddleware',
     'operations.middleware.OriginMiddleware',

@@ -28,6 +28,9 @@ ROSTER = {
                         "settings": {"speed": 1.08}}, "male": [], "female": []}}
 
 
+ALLOWANCE = 441650          # the live account's limit on 3 Dec 2026 (rates.json elevenlabs_monthly_credits)
+
+
 def run(*argv):
     out = io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
@@ -44,6 +47,18 @@ class _Tmp(unittest.TestCase):
         patcher = mock.patch.object(eleven, "ROSTER", self.roster)
         patcher.start()
         self.addCleanup(patcher.stop)
+
+
+class MonthlyCreditsTest(unittest.TestCase):
+    def test_monthly_credits_reads_rates(self):
+        self.assertEqual(eleven.monthly_credits({"elevenlabs_monthly_credits": 441650}), 441650)
+
+    def test_monthly_credits_fails_closed(self):
+        for bad in (None, True, 0, -1, "441650", 441650.0, 2_000_000):
+            rates = {} if bad is None else {"elevenlabs_monthly_credits": bad}
+            with self.subTest(bad=bad), self.assertRaises(ValueError) as cm:
+                eleven.monthly_credits(rates)
+            self.assertIn("elevenlabs_monthly_credits", str(cm.exception))
 
 
 class SplitTakesTest(_Tmp):
@@ -174,7 +189,9 @@ class SplitTakesTest(_Tmp):
             d = self.tmp / f"batch-{name}"
             d.mkdir()
             shutil.copy(self.root / name / f"{tid}.txt", d / f"{tid}.txt")
-        common = ("--ledger", ledger, "--remaining", 300000)
+        rates = self.tmp / "rates.json"
+        rates.write_text(json.dumps({"elevenlabs_monthly_credits": ALLOWANCE}), encoding="utf-8")
+        common = ("--ledger", ledger, "--remaining", 300000, "--rates", rates)
         code, out = run("eleven", "reserve", "--plan", self.root / "a" / "takes-plan.json", "--scripts",
                         self.tmp / "batch-a", *common)
         self.assertEqual(code, 0, out)
@@ -307,6 +324,8 @@ class LedgerTest(_Tmp):
     def setUp(self):
         super().setUp()
         self.ledger = self.tmp / "elevenlabs-ledger.json"
+        self.rates = self.tmp / "rates.json"
+        self.rates.write_text(json.dumps({"elevenlabs_monthly_credits": ALLOWANCE}), encoding="utf-8")
 
     def _write(self, name, takes, scripts=None, frames=(), **kw):
         d = self.tmp / name
@@ -324,7 +343,7 @@ class LedgerTest(_Tmp):
 
     def _reserve(self, plan, scripts, remaining=300000, *extra):
         return run("eleven", "reserve", "--ledger", self.ledger, "--plan", plan, "--scripts", scripts,
-                   "--remaining", remaining, *extra)
+                   "--remaining", remaining, "--rates", self.rates, *extra)
 
     def _settle(self, take, credits, gen, script, *extra, usage=50000):
         return run("eleven", "settle", "--ledger", self.ledger, "--take", take, "--generation-id", gen,
@@ -574,14 +593,15 @@ class LedgerTest(_Tmp):
         plan, d = self._write("a", [("f01s001-t01", text)])
         self.assertEqual(self._reserve(plan, d)[0], 0)
         self.assertEqual(self._settle("f01s001-t01", len(text), "gen-1", text, usage=100000)[0], 0)
-        left = eleven.MONTHLY_CREDITS - 100000
+        left = ALLOWANCE - 100000
         plan2, d2 = self._write("b", [("f01s002-t01", _sentences(2, 50))], job="narration-elevenlabs-0000bbbb")
         code, out = self._reserve(plan2, d2, left + 1)
         self.assertEqual(code, 2, out)
         self.assertIn("--reset-confirmed", out)
+        self.assertIn("441650", out.replace(",", ""))
         self.assertEqual(self._reserve(plan2, d2, left)[0], 0)
         plan3, d3 = self._write("c", [("f01s003-t01", _sentences(2, 80))], job="narration-elevenlabs-0000cccc")
-        code, out = self._reserve(plan3, d3, eleven.MONTHLY_CREDITS, "--reset-confirmed")
+        code, out = self._reserve(plan3, d3, ALLOWANCE, "--reset-confirmed")
         self.assertEqual(code, 0, out)
         self.assertTrue(json.loads(self.ledger.read_text(encoding="utf-8"))["batches"][-1]["reset_confirmed"])
 

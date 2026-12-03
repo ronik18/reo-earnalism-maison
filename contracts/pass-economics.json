@@ -1,0 +1,20 @@
+{
+  "monthly_burn_usd": null,
+  "monthly_burn_usd_source": "Unknown: owner to supply the ElevenLabs plan price and hosting cost (design 2026-12-03 section 10.3 B3). Null means not ready.",
+  "usd_per_inr": 0.012,
+  "usd_per_inr_source": "Assumption, design 2026-12-03 section 10.2; replace with the current rate.",
+  "india": {
+    "conversion": 0.014,
+    "net_monthly_per_payer_usd": 0.95,
+    "source": "Assumption, design 2026-12-03 section 10: benchmark 1.4% conversion; INR 99 a month net of fees and tax."
+  },
+  "west": {
+    "conversion": 0.023,
+    "net_monthly_per_payer_usd": 3.05,
+    "source": "Assumption, design 2026-12-03 section 10: benchmark 2.3% conversion; US$3.99 / GBP 3.49 net of fees and tax. Informational only."
+  },
+  "min_title_visits": 10000,
+  "min_title_visits_source": "G0.5, approved design 2026-12-03: 10,000 monthly title visits.",
+  "burn_multiple": 1.5,
+  "burn_multiple_source": "Design 2026-12-03 section 10.3 B3: projected net at least 1.5 times known monthly burn."
+}

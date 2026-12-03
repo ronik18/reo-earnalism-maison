@@ -85,8 +85,10 @@ export function FormatSwitch({open, onClose, busy, status, onExact, chapterUrl, 
 }
 
 /** The signed-out preview ending: free sign-in that keeps the place, time left, and Play story when it exists. */
-export function PreviewEnding({ title, lang, minutes, formats, signInUrl, playUrl }: {
+export function PreviewEnding({ title, lang, minutes, formats, signInUrl, playUrl, funnel }: {
   title: string; lang: string; minutes?: number | null; formats?: { play?: boolean }; signInUrl: string; playUrl?: string;
+  /** Counts the Play story press (format_switched): the edition and the mode the player opens in. */
+  funnel?: { title: string; format: "listen" | "watch" };
 }) {
   const [before, after] = splitTitleSlot(t("preview_signin_finish"));
   return <>
@@ -94,7 +96,7 @@ export function PreviewEnding({ title, lang, minutes, formats, signInUrl, playUr
     {minutes && minutes > 0 ? <p className="fine">{minutes} {t(minutes === 1 ? "preview_minute_left" : "preview_minutes_left")}</p> : null}
     <p className="actions">
       <a className="button" href={validReturnPath(signInUrl)}>{t("sign_in_free")}</a>
-      {formats?.play && playUrl ? <a className="button secondary" href={validReturnPath(playUrl)}>{t("preview_play_free")}</a> : null}
+      {formats?.play && playUrl ? <a className="button secondary" href={validReturnPath(playUrl)} {...(funnel ? { "data-funnel-event": "format_switched", "data-funnel-title": funnel.title, "data-funnel-format": funnel.format } : {})}>{t("preview_play_free")}</a> : null}
     </p>
   </>;
 }

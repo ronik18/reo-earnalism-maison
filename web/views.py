@@ -42,10 +42,38 @@ def content_languages(request):
     return published_content_languages(trusted_territory(request))
 
 
+def funnel_enabled(request):
+    """Visit counting is paused per region (MAISON_FUNNEL_PAUSED_TERRITORIES); a region outside the service list is never paused."""
+    return trusted_territory(request) not in django_settings.MAISON_FUNNEL_PAUSED_TERRITORIES
+
+
+def funnel_event(event, edition_id, fmt=""):
+    """One counted page event: an event name, the edition UUID and (where the event takes one) a format. No other field exists."""
+    row = {"event": event, "title": str(edition_id)}
+    if fmt:
+        row["format"] = fmt
+    return row
+
+
+def play_funnel_format(request, audio_ready, film_ready, sample=False):
+    """The funnel format of a Play story press: the mode the player opens in, listen = Audio only and watch = Film.
+    A member's own remembered mode and data saver decide it as in play(); a signed-out visitor's mode is not yet known, so it
+    is listen, except that a film-only title can only open in Film (spec amendment, 30 Nov 2026)."""
+    if request.user.is_authenticated:
+        from accounts.models import Preferences
+        prefs = Preferences.objects.filter(user=request.user).first()
+        mode = _initial_mode(audio_ready=audio_ready, film_ready=film_ready, requested=None,
+                             low_data=bool(prefs and prefs.low_data_mode) or _save_data(request), remembered=prefs.play_mode if prefs else "")
+        return "watch" if mode == "film" else "listen"
+    return "watch" if film_ready and not audio_ready and not sample else "listen"
+
+
 def context(request, locale, **extra):
     if locale not in ("en", "bn"):
         raise Http404
     locale = "en"
+    funnel_events = extra.pop("funnel_events", None)
+    funnel_on = funnel_enabled(request)
     prefs = None
     if request.user.is_authenticated:
         try:
@@ -68,6 +96,7 @@ def context(request, locale, **extra):
         # which also carries the first-party attribution tags (docs/CAMPAIGN_LINKS.md).
         "signup_return_to": safe_return(request.get_full_path(), locale) if request.method == "GET" and request.GET.get("utm_source") else reverse("web:explore", args=["en"]),
         "safe_request_id":str(getattr(request,"request_id","")), "retry_url":safe_return(request.get_full_path(),locale) if request.method=="GET" else "",
+        "funnel_on": funnel_on, "funnel_page": {"events": funnel_events} if funnel_on and funnel_events else None,
         "free_access":getattr(django_settings,"FREE_ACCESS_ENABLED",False),
         "free_access_available":getattr(django_settings,"FREE_ACCESS_ENABLED",False) and trusted_territory(request) in django_settings.MAISON_PUBLICATION_TERRITORIES,
         "active_nav": "home", "focused": False, "offline_enabled":django_settings.FEATURES.get("offline_text_audio",False), "local_build":django_settings.LOCAL, "allow_index":False, **extra,
@@ -247,6 +276,7 @@ def title(request, locale, identifier):
         reader_url = reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": reader_url})
     play_ready = audio_ready or film_ready
     play_url = play_story_url(request, locale, edition["edition_id"], sample) if play_ready else None
+    play_format = play_funnel_format(request, audio_ready, film_ready, bool(sample and sample.get("audio"))) if play_ready else ""
     title_formats = [{"kind": "read", "available": reader_ready, "url": reader_url, "needs_sign_in": read_needs_sign_in}]
     if play_ready or MEDIA_FORMATS & set(edition["formats"]):
         # Offered but not ready (switched off, or a staff draft's film): "Play story · Coming soon"; no media offered: no item.
@@ -259,7 +289,7 @@ def title(request, locale, identifier):
     creators = edition_creators(edition["edition_id"])
     # A one-part story whose only unit is named after the book needs no Contents list.
     single_unit_is_book = len(units) == 1 and " ".join(str(units[0].get("title") or "").split()).casefold() == " ".join(str(edition["title"]).split()).casefold()
-    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, text_source=_text_source(edition["edition_revision_id"]),  creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, more_titles=more_titles, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready, play_url=play_url, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
+    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, text_source=_text_source(edition["edition_revision_id"]),  creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, more_titles=more_titles, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready, play_url=play_url, play_funnel_format=play_format, funnel_events=[funnel_event("title_viewed", edition["edition_id"])] if edition["published_at"] else None, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
 
 
 READ_CHARS_PER_MINUTE = 900  # The one Python estimate: title length, preview ending. The reader toolbar's own copy is client/state.ts minutesRemaining.
@@ -352,6 +382,7 @@ def preview_ending(request, locale, edition_id, edition, document, destination):
         # The visitor is signed out here: the public sample where one exists, otherwise sign-in back to /play/ (owner Q4).
         sample = public_preview_data(request, edition) if django_settings.FEATURES.get("audio") else {}
         fields["play_sign_in_url"] = play_story_url(request, locale, edition_id, sample)
+        fields["play_funnel_format"] = play_funnel_format(request, audio_ready, film_ready, bool(sample and sample.get("audio")))
     return fields
 
 
@@ -420,7 +451,7 @@ def reader(request, locale, edition_id, unit_id=None):
         before, _, after = ui_text("preview_signin_finish").partition("{title}")
         preview_copy = {"before": before, "after": after, "minutes": bootstrap.get("remaining_minutes")}
     pair = None if document.get("preview") or not request.user.is_authenticated else parallel_rows(document, parallel_companion(request.user, edition_id, unit_id, territory=trusted_territory(request)))
-    return page(request, locale, "web/reader.html", document=document, preview_copy=preview_copy, preview_bootstrap=bootstrap, format_switch=format_switch, edition=edition, creators=edition_creators(edition["edition_id"]), translation=edition_translation(edition["edition_id"]), pair=pair, bootstrap=bootstrap, focused=True, site_header=True, stage_nav="reader", active_nav="explore", return_to=destination, reader_theme=saved_theme, has_chapters=any(p.get("kind") == "heading" for p in document.get("paragraphs", [])))
+    return page(request, locale, "web/reader.html", document=document, preview_copy=preview_copy, preview_bootstrap=bootstrap, format_switch=format_switch, edition=edition, creators=edition_creators(edition["edition_id"]), translation=edition_translation(edition["edition_id"]), pair=pair, bootstrap=bootstrap, focused=True, site_header=True, stage_nav="reader", active_nav="explore", return_to=destination, reader_theme=saved_theme, funnel_events=[funnel_event("preview_started" if document.get("preview") else "chapter_started", edition_id, "read")] if edition.get("published_at") else None, has_chapters=any(p.get("kind") == "heading" for p in document.get("paragraphs", [])))
 
 
 def parallel_rows(document, companion):
@@ -825,6 +856,9 @@ def pass_page(request, locale):
     destination = safe_return(request.GET.get("return_to"),locale) if request.GET.get("return_to") else reverse("web:explore",args=[locale])
     context = pass_market(request)
     residence = context.pop("residence")
+    if request.user.is_authenticated:
+        from core.models import PassInterest
+        context["pass_interest"] = PassInterest.objects.filter(user=request.user).first()
     from accounts.residence import current_notice_version
     bootstrap = {"return_path": safe_return(request.GET.get("return_to"), locale), "market": context["market"],
                  "market_state": context["market_state"], "free_access": context["market_state"] == "free",
@@ -1293,7 +1327,7 @@ def audio_preview(request, locale, edition_id):
                  "title_url": reverse("web:title", args=[locale, edition_id]),
                  "sign_in_url": reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": full_player_url}),
                  "pass_url": reverse("web:pass", args=[locale]) + "?" + urlencode({"return_to": full_player_url})}
-    return page(request, locale, "web/player.html", edition=edition, bootstrap=bootstrap, active_nav="explore", focused=True, site_header=True, site_footer=True, stage_nav="audio")
+    return page(request, locale, "web/player.html", edition=edition, bootstrap=bootstrap, active_nav="explore", focused=True, site_header=True, site_footer=True, stage_nav="audio", funnel_events=[funnel_event("preview_started", edition_id, "listen")] if edition.get("published_at") else None)
 
 
 def _audio_bootstrap(request, locale, edition, unit_id=None):

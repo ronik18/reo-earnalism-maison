@@ -3,7 +3,7 @@
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "info": {
     "title": "Earnalism Maison API",
-    "version": "1.1.1",
+    "version": "1.1.3",
     "description": "Implementation contract,17Nov2026. One Django application, same-origin /api/v1. Design only, no deployed endpoint claims. PublicUUID4,UTC timestamps,snake_case,en/bn. Session cookie+CSRF, not app bearerJWT. Monetary values exclusively server-owned approved terms. Examples use fictional IDs/example domains, never productiondata or approved prices. India-first service rollout has one provider-independent direct parent-permission route; edition publication territory/rights policy remains separate and unchanged."
   },
   "servers": [
@@ -17036,6 +17036,209 @@
           }
         }
       }
+    },
+    "/funnel/events": {
+      "post": {
+        "operationId": "recordFunnelEvents",
+        "summary": "Count funnel steps as daily aggregates",
+        "tags": [
+          "Operations"
+        ],
+        "security": [],
+        "description": "CSRF-exempt by owner decision of 29 Nov 2026 (funnel spec section 11, decision 1); requires the same-origin Origin header, or Sec-Fetch-Site same-origin when Origin is absent; never reads the session, the user or any cookie; sets no cookie. Body at most 4096 bytes and 1 to 20 events, application/json or text/plain (sendBeacon). Validation is atomic: one bad event counts nothing, and auth_completed is never accepted from a client. Success is 204 with no body even when nothing was counted (Global Privacy Control, Do Not Track, a paused region or an unpublished title).",
+        "x-phase": "P0",
+        "x-cache-policy": "private_no_store",
+        "x-rate-limit": {
+          "policy": "funnel_event"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FunnelEventBatch"
+              }
+            },
+            "text/plain": {
+              "schema": {
+                "$ref": "#/components/schemas/FunnelEventBatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Accepted (counted or deliberately ignored)",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "description": "Opaque correlation UUID; safe to show support."
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "maxLength": 180
+                },
+                "description": "private,no-store unless endpoint explicitly public."
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": "Seconds until applicable window resets."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "422": {
+            "$ref": "#/components/responses/422"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        }
+      }
+    },
+    "/me/pass-interest": {
+      "put": {
+        "operationId": "putPassInterest",
+        "summary": "Answer the Pass question",
+        "tags": [
+          "Accounts"
+        ],
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "description": "Member-only, one answer per member; a second PUT replaces the first. choice is audio, parts, both or neither; notify says whether the member asked to be emailed before anything changes. Answers204. The answer is kept with the account until the member or the account is deleted, and is included in the privacy export.",
+        "x-phase": "P0",
+        "x-cache-policy": "private_no_store",
+        "x-rate-limit": {
+          "policy": "member_write"
+        },
+        "responses": {
+          "204": {
+            "description": "Saved",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "description": "Opaque correlation UUID; safe to show support."
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "maxLength": 180
+                },
+                "description": "private,no-store unless endpoint explicitly public."
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": "Seconds until applicable window resets."
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "412": {
+            "$ref": "#/components/responses/412"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "422": {
+            "$ref": "#/components/responses/422"
+          },
+          "428": {
+            "$ref": "#/components/responses/428"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PassInterestInput"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -27339,6 +27542,82 @@
           "expires"
         ],
         "description": "Paddle customer portal link (spec 4.6), from create-customer-portal-session; temporary."
+      },
+      "FunnelEvent": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event"
+        ],
+        "description": "One counted step. Fields are opaque: title is a published Edition UUID4, format is the format of the step. No identifier of any person, device, session or URL is accepted. Field rules per event: title_viewed needs title and no format; preview_started needs title and format read or listen; chapter_started, preview_finished and chapter_finished need title and format read; format_switched and play_mode_changed need title and format listen or watch. pass_prompt_shown and pass_prompt_answered carry no title and need format listen.",
+        "properties": {
+          "event": {
+            "type": "string",
+            "enum": [
+              "title_viewed",
+              "preview_started",
+              "chapter_started",
+              "preview_finished",
+              "chapter_finished",
+              "format_switched",
+              "play_mode_changed",
+              "pass_prompt_shown",
+              "pass_prompt_answered"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "read",
+              "listen",
+              "watch"
+            ]
+          }
+        }
+      },
+      "FunnelEventBatch": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "events"
+        ],
+        "properties": {
+          "events": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "$ref": "#/components/schemas/FunnelEvent"
+            }
+          }
+        }
+      },
+      "PassInterestInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "choice",
+          "notify"
+        ],
+        "properties": {
+          "choice": {
+            "type": "string",
+            "enum": [
+              "audio",
+              "parts",
+              "both",
+              "neither"
+            ]
+          },
+          "notify": {
+            "type": "boolean"
+          }
+        }
       }
     },
     "parameters": {
@@ -28088,6 +28367,61 @@
             }
           }
         }
+      },
+      "415": {
+        "description": "Unsupported media type",
+        "headers": {
+          "X-Request-ID": {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "description": "Opaque correlation UUID; safe to show support."
+          },
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "maxLength": 180
+            },
+            "description": "private,no-store unless endpoint explicitly public."
+          },
+          "RateLimit-Limit": {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "RateLimit-Remaining": {
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "RateLimit-Reset": {
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Seconds until applicable window resets."
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "type": "https://earnalism.example/problems/payload_too_large",
+              "title": "Payload too large",
+              "status": 413,
+              "code": "payload_too_large",
+              "detail": "The action could not be completed.",
+              "request_id": "09000000-0000-4000-8000-000000000001",
+              "retryable": false
+            }
+          }
+        }
       }
     },
     "securitySchemes": {
@@ -28198,6 +28532,11 @@
       "requests": 1200,
       "window_seconds": 60,
       "scope": "verifiedmerchant; adaptiveboundedintake,503onoverload"
+    },
+    "funnel_event": {
+      "requests": 60,
+      "window_seconds": 60,
+      "scope": "IP HMAC"
     }
   },
   "x-limits": {
@@ -28240,5 +28579,5 @@
     ],
     "provider_activation_requires_explicit_boolean_and_qualification": true
   },
-  "x-contract-revision-note": "1.1.0 reconciles the undeployed design draft. Existing live legacy APIs are untouched. Local-only protocol variants never establish provider acceptance. 21Nov2026 owner-approved minimum guardian workflow preparation: qualified-policy gated prospective slots, independent review, one-time account claims and separately scoped rights; no public legal activation."
+  "x-contract-revision-note": "1.1.0 reconciles the undeployed design draft. Existing live legacy APIs are untouched. Local-only protocol variants never establish provider acceptance. 21Nov2026 owner-approved minimum guardian workflow preparation: qualified-policy gated prospective slots, independent review, one-time account claims and separately scoped rights; no public legal activation. 1.1.2 (3 Dec 2026): first-party funnel counting route /funnel/events, CSRF-exempt and same-origin only, daily aggregate counters with no personal data; the landing carousel events of the 29 Nov design are dropped because the shipped home page has no carousel."
 }

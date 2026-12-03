@@ -18,6 +18,22 @@ def parse_service_territories(raw, whitelist):
     return tuple(codes)
 
 
+def parse_paused_territories(raw, service_territories):
+    """Territories where funnel counting is paused. Unset means GB (PECR) when GB is served; an explicit value is strict."""
+    if raw is None:
+        return tuple(c for c in ('GB',) if c in service_territories)
+    codes = []
+    for part in raw.split(','):
+        code = part.strip().upper()
+        if not code:
+            continue
+        if not re.fullmatch('[A-Z]{2}', code) or code not in service_territories:
+            raise ImproperlyConfigured(f'Paused funnel territory {part.strip()!r} is not a service territory')
+        if code not in codes:
+            codes.append(code)
+    return tuple(codes)
+
+
 # Owner instruction 29 Nov 2026: accounts are for adults only in every territory.
 ACCOUNT_MODES = ('adult_only',)
 

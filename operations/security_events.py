@@ -18,6 +18,7 @@ def request_event(request, response, duration_ms):
     match = getattr(request, 'resolver_match', None)
     route = getattr(match, 'route', '') if match else ''
     route = re.sub(r'[^A-Za-z0-9/_<>:.-]', '?', str(route))[:256] or 'unmatched'
+    if route.startswith('api/v1/funnel/'):actor_id = None  # the beacon never identifies a member, not even in the security log
     method = request.method if re.fullmatch(r'[A-Z]{1,12}', request.method) else 'OTHER'
     territory = getattr(request, 'territory', '')
     if not re.fullmatch('[A-Z]{2}', territory):territory = 'ZZ'

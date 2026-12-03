@@ -6,6 +6,8 @@ from .services import bind_device
 @receiver(user_logged_in,dispatch_uid='maison-bind-device')
 def on_login(sender,request,user,**kwargs):
     bind_device(request,user)
+    from core.funnel import count_auth_completed
+    count_auth_completed(request,user)
     evidence=getattr(request,'_maison_admin_password_consent',None)
     if evidence is not None:
         from .password_consent import record_password_purpose_consent
