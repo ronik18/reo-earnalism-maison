@@ -679,3 +679,20 @@ STRINGS.update({
     "format_film_and_audio": ("Film and audio", "Film and audio"),
     "format_audio": ("Audio", "Audio"),
 })
+
+# The B+F site header and footer (templates/web/base.html) and the home shelf label.
+STRINGS.update({
+    "nav_main": ("Main", "প্রধান"),
+    "nav_home_label": ("Earnalism home", "আর্নালিজম হোম"),
+    "nav_library": ("Library", "লাইব্রেরি"),
+    "nav_read": ("Read", "পড়ুন"),
+    "nav_listen": ("Listen", "শুনুন"),
+    "nav_watch": ("Watch", "দেখুন"),
+    "nav_pass": ("Pass", "পাস"),
+    "nav_menu": ("Menu", "মেনু"),
+    "nav_help": ("Help", "সাহায্য"),
+    "nav_account": ("Your account", "আপনার অ্যাকাউন্ট"),
+    "start_reading_free": ("Start reading free", "বিনামূল্যে পড়া শুরু করুন"),
+    "now_on_shelf": ("Now on the shelf", "এখন তাকে"),
+    "footer_tagline": ("Good books. Wider horizons. A Reo Enterprise venture.", "ভালো বই। প্রসারিত দিগন্ত। রিও এন্টারপ্রাইজের একটি উদ্যোগ।"),
+})

@@ -20,7 +20,7 @@
         {% else %}<a class="bfh-btn" href="{% url 'web:sign-up' ui_locale %}?return_to={% url 'web:explore' ui_locale %}">Start reading free</a>{% endif %}
         <a class="bfh-btn bfh-ghost" href="{% url 'web:explore' ui_locale %}">Explore the library</a>
       </div>
-      {% if featured %}<p class="bfh-featured"><span class="bfh-featured-label">Now on the shelf</span> <span class="bfh-featured-title" lang="{{ featured.locale }}">{{ featured.title }}</span>
+      {% if featured %}<p class="bfh-featured"><span class="bfh-featured-label">{% ui 'now_on_shelf' %}</span> <span class="bfh-featured-title" lang="{{ featured.locale }}">{{ featured.title }}</span>
         {% if not request.user.is_authenticated and reader_sample_available %}<a class="bfh-link" href="{% url 'web:reader-start' ui_locale featured.edition_id %}">{% ui 'preview' %}</a>{% else %}<a class="bfh-link" href="{% url 'web:title' ui_locale featured.edition_id %}">{% ui 'view_edition' %}</a>{% endif %}{% if audio_sample %}<a class="bfh-link" href="{% url 'web:play-preview' ui_locale featured.edition_id %}">{% ui 'listen_sample' %}</a>{% endif %}</p>{% endif %}
       {% if free_access %}<p class="bfh-where">Free while we open our doors in {{ open_countries }}. No payment card needed.</p>{% else %}<p class="bfh-where">Open in {{ open_countries }}.</p>{% endif %}
     </div>
