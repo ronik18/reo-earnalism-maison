@@ -132,3 +132,42 @@ class FunnelEndpointTests(TestCase):
 
     def test_get_is_405(self):
         self.assertEqual(self.client.get(URL).status_code, 405)
+
+
+class AuthCompletedTests(TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory(); self.addCleanup(directory.cleanup)
+        override = override_settings(MEDIA_ROOT=directory.name, MAISON_LOCAL_FIXTURES=True, LOCAL=True, PUBLIC_BASE_URL="https://theearnalism.com",
+                                     MAISON_FUNNEL_PAUSED_TERRITORIES=())
+        override.enable(); self.addCleanup(override.disable)
+        call_command("seed_local_pilot", stdout=io.StringIO())
+        from accounts.models import User
+        self.user = User.objects.create_user(email="a@example.com", password="correct horse battery 9")
+
+    def login(self, return_to=None, **extra):
+        from django.contrib.auth.signals import user_logged_in
+        from django.test import RequestFactory
+        data = {"return_to": return_to} if return_to else {}
+        request = RequestFactory().post("/en/sign-in/", data, **extra)
+        request.territory = "IN"
+        request.session = self.client.session
+        user_logged_in.send(sender=type(self.user), request=request, user=self.user)
+
+    def test_title_and_format_come_from_return_path(self):
+        self.login(f"/en/read/{EN}/")
+        row = FunnelDailyCount.objects.get(event="auth_completed")
+        self.assertEqual((str(row.title), row.format, row.count), (EN, "read", 1))
+
+    def test_no_return_path_counts_untitled(self):
+        self.login()
+        row = FunnelDailyCount.objects.get(event="auth_completed")
+        self.assertEqual((row.title, row.format), (None, ""))
+
+    def test_gpc_counts_nothing_and_login_still_succeeds(self):
+        self.login(f"/en/read/{EN}/", HTTP_SEC_GPC="1")
+        self.assertEqual(FunnelDailyCount.objects.count(), 0)
+
+    def test_counter_failure_never_blocks_sign_in(self):
+        from unittest import mock
+        with mock.patch("core.funnel.record", side_effect=RuntimeError("down")):
+            self.login(f"/en/read/{EN}/")

@@ -3,7 +3,7 @@ import uuid
 from datetime import date
 
 from django.db import IntegrityError, connection, transaction
-from django.test import TestCase, TransactionTestCase
+from django.test import SimpleTestCase, TestCase, TransactionTestCase
 
 from core.api import DomainError
 from core.funnel import CLIENT_EVENTS, EVENTS, FunnelEvent, record, validate_batch
@@ -139,3 +139,27 @@ class ConcurrentRecordTest(TransactionTestCase):
         for t in threads:
             t.join()
         self.assertEqual(FunnelDailyCount.objects.get(event='auth_completed').count, 200)
+
+
+class AttributionTests(SimpleTestCase):
+    T = "20000000-0000-4000-8000-000000000001"
+
+    def attr(self, path):
+        from core.funnel import attribution_from_path
+        return attribution_from_path(path)
+
+    def test_title_page_has_title_without_format(self):
+        self.assertEqual(self.attr(f"/en/titles/{self.T}/"), (uuid.UUID(self.T), ""))
+
+    def test_read_and_unit_paths_map_to_read(self):
+        self.assertEqual(self.attr(f"/bn/read/{self.T}/")[1], "read")
+        self.assertEqual(self.attr(f"/en/read/{self.T}/20000000-0000-4000-8000-0000000000aa/")[1], "read")
+
+    def test_listen_and_play_map_to_listen_and_film_to_watch(self):
+        self.assertEqual(self.attr(f"/en/listen/{self.T}/")[1], "listen")
+        self.assertEqual(self.attr(f"/en/play/{self.T}/")[1], "listen")
+        self.assertEqual(self.attr(f"/en/play/{self.T}/?mode=film")[1], "watch")
+
+    def test_other_or_malformed_paths_give_nothing(self):
+        for path in ("/", "/en/explore/", "/en/titles/not-a-uuid/", None, "", "//evil.example/"):
+            self.assertEqual(self.attr(path), (None, ""), path)

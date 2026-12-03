@@ -1,14 +1,19 @@
 """First-party funnel counting: daily aggregate counters, no personal data (docs/superpowers/specs/2026-11-29-first-party-funnel-analytics-design.md)."""
+import logging
+import re
 import uuid
 from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date
+from urllib.parse import parse_qs, urlsplit
 
 from django.conf import settings
-from django.db import connection
+from django.db import connection, transaction
 
 from .api import DomainError
+
+logger = logging.getLogger(__name__)
 
 CLIENT_EVENTS = frozenset({
     'title_viewed', 'preview_started', 'chapter_started', 'preview_finished', 'chapter_finished',
@@ -115,3 +120,46 @@ def published_titles(events):
     ids = {e.title for e in events}
     live = set(Edition.objects.filter(pk__in=ids, live_revision__isnull=False).values_list('pk', flat=True))
     return [e for e in events if e.title in live]
+
+
+_PATH = re.compile(r'^/(?:en|bn)/(titles|read|listen|play)/([0-9a-fA-F-]{36})(?:/|$)')
+
+
+def attribution_from_path(path):
+    """(title uuid | None, format) from a safe return path. /play/ is listen unless ?mode=film."""
+    match = _PATH.match(path or '')
+    if not match:
+        return None, ''
+    try:
+        title = uuid.UUID(match[2])
+    except ValueError:
+        return None, ''
+    kind = match[1]
+    if kind == 'titles':
+        return title, ''
+    if kind == 'play':
+        query = parse_qs(urlsplit(path).query)
+        return title, 'watch' if query.get('mode') == ['film'] else 'listen'
+    return title, kind
+
+
+def count_auth_completed(request, user=None) -> None:
+    """Count one sign-in, attributed to the page the member came from. Never raises."""
+    try:
+        region = region_for(request)
+        if not may_count(request, region):
+            return
+        from .api import DomainError as _Err
+        from accounts.services import safe_return_path
+        try:
+            path = safe_return_path(request.POST.get('return_to'))
+        except _Err:
+            path = ''
+        title, fmt = attribution_from_path(path)
+        event = FunnelEvent('auth_completed', title, fmt)
+        if title is not None and not published_titles([event]):
+            event = FunnelEvent('auth_completed', None, '')
+        with transaction.atomic():  # a savepoint: a failed upsert must not poison the sign-in transaction
+            record([event], region=region, day=date.today())
+    except Exception:  # a counter must never block sign-in
+        logger.warning('funnel auth_completed not counted', exc_info=True)
