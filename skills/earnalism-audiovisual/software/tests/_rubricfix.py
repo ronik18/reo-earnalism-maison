@@ -93,7 +93,8 @@ def build(root, *, scores=None, lufs=-16.0, true_peak=-3.0, film_score=88.0, spa
     if translation and cards:
         (folder / "cards").mkdir()
         c = folder / "cards" / "cards.json"
-        c.write_text(json.dumps({"title": "T", "label": film.label_line(makestate.AI_LABEL, language)}), encoding="utf-8")
+        doc = {"title": "T"} if cards == "nolabel" else {"title": "T", "label": film.label_line(makestate.AI_LABEL, language)}
+        c.write_text(json.dumps(doc), encoding="utf-8")
         meta["cards_sha256"] = hashlib.sha256(c.read_bytes()).hexdigest()
     if vtt is not None:
         (folder / f"{TARGET}.vtt").write_text(vtt, encoding="utf-8")

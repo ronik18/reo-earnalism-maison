@@ -15,11 +15,13 @@ never is."""
 import hashlib
 import json
 import os
+import subprocess
 import tempfile
 from collections import namedtuple
 from pathlib import Path
 
-from . import episodes, film, film_quality, languages, makestate, qc, quality, shotscore, stylepacks
+from . import (episodes, film, film_quality, languages, makestate, periodcheck, qc, quality, shotscore,
+               stylepacks)
 
 SCHEMA = "eav.quality-rubric/1"
 PATH = Path(__file__).resolve().parents[2] / "references" / "quality-rubric.json"
@@ -69,7 +71,7 @@ def resolve_ref(ref: str, *, pack: dict = None, lang: str = None):
         mod, attr = REFS[ref]
         return getattr(mod, attr)
     if ref == CAPTION_CPS_REF:
-        if not lang:
+        if lang is None:
             raise ValueError(f"{ref} needs the film's language")
         return languages.caption_cps(lang)
     if ref.startswith(PACK_PREFIX) and len(ref) > len(PACK_PREFIX):
@@ -529,6 +531,350 @@ READERS = {"shot_scores": _r_shot_scores, "film_score": _r_film_score, "shot_spa
            "voice_margin": _r_voice_margin}
 
 
+# ------------------------------------------------------------------------------------------------ story
+def _score_doc(c):
+    """(score document, its scored event, None) when the film's episode score is of this cut, else (None, event, why)."""
+    f = episodes.score_path(c.root, c.film)
+    ev, doc = episodes.latest_scored(c.rec, c.target), _json_file(f)
+    if ev is None or not isinstance(doc, dict):
+        return None, ev, f"no episode score of {c.target} (quality/{f.name})"
+    if ev.get("json_sha256") != _file_sha(f) or (c.art and ev.get("mp4_sha256") != c.art["sha256"]):
+        return None, ev, "the episode score is of another cut, or was edited after it was recorded"
+    c.evidence["episodes_score"] = ev["json_sha256"]
+    return doc, ev, None
+
+
+def _r_episodes(c, d):
+    thr = min_of(d, pack=c.pack, lang=c.lang)
+    want = f"every episode >= {thr:g}"
+    doc, ev, why = _score_doc(c)
+    if doc is None:
+        return c.item(d, "not_run", why, want, fix={"who": "root", "text": "{cli} episodes --root {root} --film {film} --score"})
+    rows = [e for e in doc.get("episodes") or [] if isinstance(e, dict)]
+    totals = {e.get("n"): e.get("total") for e in rows}
+    low = sorted(n for n, t in totals.items() if not (_num(t) and t >= thr))
+    cites = f"{ev.get('path')} sha256 {str(ev.get('json_sha256'))[:12]}"
+    if not rows:
+        return c.item(d, "not_run", "the episode score lists no episode", want, cites)
+    if not low:
+        return c.item(d, "pass", f"{len(rows)} episode(s), the lowest {min(t for t in totals.values()):g}", want, cites)
+    seen = "; ".join(f"episode {n} at {totals[n]:g}" if _num(totals[n]) else f"episode {n} unscored" for n in low)
+    accepted = next((e for e in c.rec.data["events"] if e["stage"] == "episodes" and e["result"] == "owner_approved"
+                     and e["detail"].get("target") == c.target and _num(doc.get("score"))
+                     and e["detail"].get("accepted_episode_score") == doc["score"]
+                     and e["detail"].get("episode_score_sha256") == ev.get("json_sha256")), None)
+    if accepted is not None:
+        return c.item(d, "owner_accepted", seen, want, _cite(accepted))
+    return c.item(d, "fail", seen, want, cites)
+
+
+def _cue_list(c):
+    p = c.film_dir / "film.episodes.json"
+    doc = _json_file(p)
+    if not isinstance(doc, dict) or not isinstance(doc.get("episodes"), list):
+        return None
+    if c.art and doc.get("mp4_sha256") != c.art["sha256"]:
+        return None
+    c.evidence["cue_list"] = _file_sha(p)
+    return doc
+
+
+def _r_hook_recap(c, d):
+    lo, hi = resolve_ref(d["range"])
+    want = f"a hook on every episode; a recap of {lo:g}-{hi:g} s on every episode after the first"
+    cue = _cue_list(c)
+    if cue is None:
+        return c.item(d, "not_run", f"{c.target} has no film.episodes.json of this cut", want)
+    off = []
+    for k, e in enumerate(cue["episodes"]):
+        if not k:
+            continue
+        r = e.get("recap")
+        if not isinstance(r, dict):
+            off.append(f"episode {e.get('n')} has no recap")
+            continue
+        secs = (r["end_ms"] - r["start_ms"]) / 1000.0
+        if not lo - _TOL <= secs <= hi + _TOL:
+            off.append(f"episode {e.get('n')} recap runs {secs:.1f} s")
+    if off:
+        return c.item(d, "fail", "; ".join(off), want, "film.episodes.json")
+    doc, _, why = _score_doc(c)
+    if doc is None:
+        return c.item(d, "not_run", f"every recap is in place; the hook cannot be read: {why}", want, "film.episodes.json",
+                      fix={"who": "root", "text": "{cli} episodes --root {root} --film {film} --score"})
+    no_hook = [e.get("n") for e in doc.get("episodes") or []
+               if ((((e.get("E1") or {}).get("checks") or {}).get("hook") or {}).get("points") or 0)
+               < ((((e.get("E1") or {}).get("checks") or {}).get("hook") or {}).get("max") or 0)]
+    if no_hook:
+        return c.item(d, "fail", "the opening shot of episode " + ", ".join(map(str, no_hook)) + " is not marked a hook",
+                      want, "the episode score's E1", fix={"who": "root", "text": "root's adherence review marks the opening shot (a hook) in the shot score, then "
+                                                        "{cli} episodes --root {root} --film {film} --score"})
+    return c.item(d, "pass", f"{len(cue['episodes'])} episode(s): every recap in place, every opening a hook", want,
+                  "film.episodes.json")
+
+
+def _arc_rows(c):
+    """(confirmed arc, its edge cue rows) or (None, []) when the title has no confirmed score arc."""
+    from . import makeinputs
+    try:
+        arc = makeinputs.resolved(c.rec, c.root, "score_arc")
+    except (ValueError, OSError, KeyError):
+        arc = None
+    if not isinstance(arc, dict):
+        return None, []
+    from . import cli
+    films = (cli._plan(c.rec)["plan"]["films"][c.film - 1])["scenes"]
+    rows, _ = cli._arc_edges(films, c.film_dir, arc)
+    return arc, rows
+
+
+def _r_score_arc(c, d):
+    arc, rows = _arc_rows(c)
+    if arc is None:
+        return c.item(d, "pass", "no score arc is confirmed for this title: no edge cue is promised")
+    if not rows:
+        return c.item(d, "not_run", f"the confirmed score arc has no edge cue to place: {c.target} has no episodes plan")
+    local = arc.get("route") == "vcsl"
+    gone = []
+    for e in rows:
+        spec = _json_file(c.root / "specs" / f"{e['scene']}.music.json")
+        if not isinstance(spec, dict) or (local and e["kind"] not in {x.get("kind") for x in spec.get("edges") or []}):
+            gone.append(f"{e['scene']} {e['kind']}")
+    if gone:
+        return c.item(d, "fail", f"{len(gone)} of {len(rows)} edge cue(s) are not in the scene's music spec: " + _some(gone),
+                      "every edge cue of the confirmed arc is built")
+    return c.item(d, "pass", f"{len(rows)} edge cue(s) of the confirmed arc are in the music specs", "every edge cue of the confirmed arc is built")
+
+
+# ------------------------------------------------------------------------------------------------ captions
+CPS_WORDS = "characters/s"   # the speed problems of qc.check_captions end "<n> characters/s, at most <cap>"
+
+
+def _vtt(c):
+    p = c.film_dir / f"{c.target}.vtt"
+    try:
+        text = p.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    c.evidence["captions"] = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    return text
+
+
+def _sync_cues(c):
+    """The film-score's cue-sync check: the check row {loss, value}, or None when it was not measured."""
+    st = _cli()._film_score_state(c.rec, c.art) if c.art else {"event": None, "fresh": False}
+    if not st["fresh"]:
+        return None
+    doc = _json_file(c.root / (st["event"].get("path") or ""))
+    row = (((doc or {}).get("checks") or {}).get("sync") or {}).get("cues")
+    return row if isinstance(row, dict) and _num(row.get("loss")) else None
+
+
+def _r_caption_accuracy(c, d):
+    want = "captions within film.captions' limits and every cue on its measured narration unit"
+    text = _vtt(c)
+    if text is None:
+        return c.item(d, "not_run", f"{c.target}/{c.target}.vtt is not on disk", want)
+    problems = [p for p in qc.check_captions(text, c.lang) if CPS_WORDS not in p]
+    if problems:
+        return c.item(d, "fail", f"{len(problems)} caption problem(s): " + _some(problems), want, f"film/{c.target}/{c.target}.vtt")
+    sync = _sync_cues(c)
+    if sync is None:
+        return c.item(d, "not_run", "the captions are clean; the film-score's cue sync check was not measured for this cut",
+                      want, fix={"who": "root", "text": "{cli} film-score {target} --root {root}"})
+    off = (sync.get("value") or {}).get("off")
+    if sync["loss"] > 0 or (_num(off) and off > 0):
+        return c.item(d, "fail", f"{off if _num(off) else 'some'} subtitle cue(s) are off their narration unit "
+                      "(film-score: sync, cues)", want, f"quality/{c.target}.json")
+    return c.item(d, "pass", "captions clean; every cue on its narration unit", want, f"quality/{c.target}.json")
+
+
+def _r_caption_cps(c, d):
+    cap = resolve_ref(d["max"], lang=c.lang)
+    want = f"at most {cap:g} characters/s ({c.lang or 'default'})"
+    text = _vtt(c)
+    if text is None:
+        return c.item(d, "not_run", f"{c.target}/{c.target}.vtt is not on disk", want)
+    fast = [p for p in qc.check_captions(text, c.lang) if CPS_WORDS in p]
+    if fast:
+        return c.item(d, "fail", f"{len(fast)} cue(s) too fast: " + _some(fast), want, f"film/{c.target}/{c.target}.vtt")
+    return c.item(d, "pass", "every cue is within the reading speed", want, f"film/{c.target}/{c.target}.vtt")
+
+
+# ------------------------------------------------------------------------------------------------ label
+def _r_film_label(c, d):
+    if not c.translation:
+        return c.item(d, "pass", "the source language: the film carries no label and none is asked", "no label on the source")
+    try:
+        line = film.label_line(makestate.AI_LABEL, c.lang)
+    except ValueError as e:
+        return c.item(d, "fail", str(e), f"the label line of {makestate.AI_LABEL!r}")
+    want = f"the title, credits and END cards carry {line!r}"
+    gone = _need_film(c, d)
+    if gone:
+        return gone
+    p = c.film_dir / "cards" / "cards.json"
+    doc = _json_file(p)
+    if not isinstance(doc, dict):
+        return c.item(d, "not_run", f"{c.target}/cards/cards.json is not on disk, so the label line cannot be read", want)
+    if _file_sha(p) != c.meta.get("cards_sha256"):
+        return c.item(d, "fail", "cards.json is not the one this cut was made with (its sha256 differs from the film's)", want)
+    if doc.get("label") != line:
+        return c.item(d, "fail", f"the cards carry {doc.get('label')!r}, not {line!r}: the film has no label line", want,
+                      f"film/{c.target}/cards/cards.json")
+    return c.item(d, "pass", f"the cards carry {line!r}", want, f"film/{c.target}/cards/cards.json")
+
+
+def _container_tags(path):
+    """The mp4's container tags {name: value}, or None when ffprobe cannot read it."""
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format_tags", "-of", "json", str(path)],
+                             check=True, capture_output=True, text=True).stdout
+        return (json.loads(out).get("format") or {}).get("tags") or {}
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return None
+
+
+def _r_disclosure(c, d):
+    want = f"the container's comment and description say {film.DISCLOSURE_META!r}"
+    gone = _need_film(c, d)
+    if gone:
+        return gone
+    tags = _container_tags(c.root / c.art["path"])
+    if tags is None:
+        return c.item(d, "not_run", f"{c.art['path']} cannot be probed for its metadata", want)
+    tags = {k.lower(): v for k, v in tags.items()}
+    miss = [k for k in ("comment", "description") if tags.get(k) != film.DISCLOSURE_META]
+    if miss:
+        return c.item(d, "fail", f"{c.art['path']} lacks the AI disclosure in its {' and '.join(miss)} tag", want, c.art["path"])
+    return c.item(d, "pass", "the AI disclosure is in the container metadata", want, c.art["path"])
+
+
+def _stems_dirs(c):
+    """({scene: stems job}, [scenes whose mix record is missing]) from each scene's cue mix record."""
+    jobs, absent = {}, []
+    for sid in c.meta.get("scenes") or []:
+        mix = _json_file(c.film_dir / "audio" / f"{sid}.mix.json")
+        if not isinstance(mix, dict):
+            absent.append(sid)
+        else:
+            jobs[sid] = mix
+    return jobs, absent
+
+
+def _composed(c, job_id) -> bool:
+    """A music job composed by the local route (its licence records are the owned-composition ones, re-verified)."""
+    from . import compose
+    try:
+        cli = _cli()
+        job = next(j for j in cli._jobs(c.rec) if j["job_id"] == job_id)
+        jj = cli._job_json(job)
+        return jj.get("route") == "local" or compose.COMPOSER in (jj.get("model"), jj.get("repo"))
+    except Exception:   # a job that cannot be read is not known to be composed
+        return False
+
+
+def _r_licences(c, d):
+    from . import cue
+    want = "every stem, sound and still has a verified licence record"
+    gone = _need_film(c, d)
+    if gone:
+        return gone
+    mixes, absent = _stems_dirs(c)
+    problems, stems, seen = [], 0, set()
+    for sid, mix in sorted(mixes.items()):
+        job = mix.get("stems_job")
+        if job and job not in seen:
+            seen.add(job)
+            sdir = c.root / "music" / job
+            if not sdir.is_dir():
+                problems.append(f"{sid}: the stems folder music/{job} is missing")
+            else:
+                problems += [f"{job}: {p}" for p in cue.stem_licence_problems(sdir, composed=_composed(c, job))]
+                stems += len([p for p in sdir.iterdir() if p.suffix.lower() in cue.STEM_EXTS])
+        for kind in ("ambience", "foley"):
+            for e in (mix.get("fx") or {}).get(kind) or []:
+                lic = e.get("licence")
+                if not (isinstance(lic, dict) and lic.get("basis")):
+                    problems.append(f"{sid}: {kind} {Path(str(e.get('path'))).name} has no licence record in the cue's mix")
+    blockers = ((c.meta.get("stills") or {}).get("release_blockers")) or []
+    problems += [f"still {b.get('key')}: {b.get('blocker')}" for b in blockers]
+    if problems:
+        return c.item(d, "fail", f"{len(problems)} licence problem(s): " + _some(problems), want)
+    if not mixes:
+        return c.item(d, "not_run", "no cue mix record of the film's scenes: the stems cannot be traced"
+                      + (f" ({', '.join(absent)})" if absent else ""), want)
+    return c.item(d, "pass", f"{stems} stem(s) in {len(seen)} music job(s), the sounds and the stills carry a licence record "
+                  + (f"(no mix record of {', '.join(absent)})" if absent else ""), want)
+
+
+def _bible(c):
+    """(path of the world bible, the root it belongs to): the film's own, else the source root's of a derived child."""
+    for root in (c.root, _source_root(c)):
+        if root is not None and (root / "specs" / "world-bible.json").is_file():
+            return root / "specs" / "world-bible.json", root
+    return None, None
+
+
+def _source_root(c):
+    d = (c.rec.data.get("source") or {}).get("derived_from")
+    return (c.root / d["root"]).resolve() if isinstance(d, dict) and d.get("root") else None
+
+
+def _r_period(c, d):
+    want = "no period-wrong term in the world bible, or the owner's recorded reason for it"
+    path, home = _bible(c)
+    if path is None:
+        return c.item(d, "not_run", "no world bible (specs/world-bible.json) to check", want,
+                      fix={"who": "root", "text": "{cli} lookbook-check --root {root}"})
+    try:
+        bible = json.loads(path.read_text(encoding="utf-8"))
+        lex = periodcheck.load_lexicon()
+        period = periodcheck.period_of(bible, lex)
+        found = periodcheck.check(periodcheck.bible_texts(bible, lex), lex, period)
+        held = periodcheck.overrides(home)
+    except (OSError, ValueError) as e:
+        return c.item(d, "not_run", f"the period check cannot run: {e}", want)
+    if not found:
+        return c.item(d, "pass", f"no period-wrong term ({period})", want)
+    open_ = [f for f in found if f["term"] not in held]
+    if open_:
+        return c.item(d, "fail", f"{len(open_)} period-wrong term(s) ({period}): "
+                      + _some(f"{f['term']!r} in {f['where']}" for f in open_), want)
+    terms = sorted({f["term"] for f in found})
+    return c.item(d, "owner_accepted", f"{len(found)} term(s) stand on the owner's recorded reasons: " + _some(terms), want,
+                  "picks/gate-overrides.json: " + ", ".join(f"period:{t}" for t in terms))
+
+
+def _r_factcheck(c, d):
+    want = "the reviewer's factcheck.json bound to the current scripts, every claim supported"
+    ad = (c.rec.data.get("source") or {}).get("adapter") or {}
+    p = Path(str(ad.get("input_path") or "")).parent / "factcheck.json"
+    doc = _json_file(p) if ad.get("input_path") else None
+    if not isinstance(doc, dict):
+        return c.item(d, "fail", f"no factcheck.json beside the series outline ({p})", want)
+    sha = ad.get("input_sha256")
+    why = []
+    if doc.get("schema") != "eav.series-factcheck/1":
+        why.append("its schema is not eav.series-factcheck/1")
+    if doc.get("scripts_sha256") != sha:
+        why.append("it was written for other scripts than the current ones")
+    if doc.get("role") != "reviewer" or not str(doc.get("by") or "").strip():
+        why.append("it is not signed by a reviewer")
+    bad = [f"anchor {r.get('anchor_index')} [{r.get('n')}] is {r.get('verdict')}" for r in doc.get("claims") or []
+           if isinstance(r, dict) and r.get("verdict") != "supported"]
+    if bad:
+        why.append(_some(bad))
+    if why:
+        return c.item(d, "fail", "; ".join(why), want, str(p))
+    return c.item(d, "pass", f"{len(doc.get('claims') or [])} claim(s) supported by {doc['by']}", want, str(p))
+
+
+READERS.update({"episodes": _r_episodes, "hook_recap": _r_hook_recap, "score_arc": _r_score_arc,
+                "caption_accuracy": _r_caption_accuracy, "caption_cps": _r_caption_cps, "film_label": _r_film_label,
+                "disclosure": _r_disclosure, "licences": _r_licences, "period": _r_period, "factcheck": _r_factcheck})
+
+
 def _applies(c, d) -> bool:
     when = d.get("when")
     if when == "pack":
@@ -553,6 +899,18 @@ def _motion(c, defs) -> list:
 
 def _sound(c, defs) -> list:
     return _run(c, defs, "sound")
+
+
+def _story(c, defs) -> list:
+    return _run(c, defs, "story")
+
+
+def _captions(c, defs) -> list:
+    return _run(c, defs, "captions")
+
+
+def _label(c, defs) -> list:
+    return _run(c, defs, "label")
 
 
 def _field(item, name):
@@ -601,8 +959,8 @@ def evaluate(root, target, *, lang=None, rec=None, now=None) -> dict:
             "verdict": v, "blocking_fails": fails}
 
 
-_DIMENSIONS = {"picture": _picture, "motion": _motion, "sound": _sound,
-               "story": lambda c, defs: [], "captions": lambda c, defs: [], "label": lambda c, defs: []}
+_DIMENSIONS = {"picture": _picture, "motion": _motion, "sound": _sound, "story": _story, "captions": _captions,
+               "label": _label}
 
 
 def dump(report) -> str:

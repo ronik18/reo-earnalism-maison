@@ -5,7 +5,7 @@ from unittest import mock
 
 import pytest
 
-from eav import cli, film_quality, quality, rubric, shotscore, stylepacks
+from eav import cli, episodes, film_quality, quality, rubric, shotscore, stylepacks
 from tests import _rubricfix as fx
 from tests.test_makeinputs import BY, WORDS, confirm_treatment, propose_treatment_step, rec as mi_rec  # noqa: F401
 from tests.test_makeinputs import root as mi_root, roster_path, _roster  # noqa: F401  (fixtures)
@@ -335,3 +335,249 @@ def test_no_film_is_not_run_everywhere(root):
     rep = fx.evaluate(root, rec)
     assert fx.item(rep, "sound.loudness")["status"] == "not_run" and rep["film"]["mp4_sha256"] is None
     assert rep["verdict"] == "blocked"
+
+
+# ====================================================================================== Task 4: story, captions, label
+def test_every_item_has_a_reader():
+    assert set(rubric.READERS) == set(rubric.READS)
+    assert {i["reads"] for i in rubric.load()["items"]} == set(rubric.READS)
+
+
+def test_missing_recap_fails_story(root):
+    fx.build(root, recap_s=None)
+    it = fx.item(fx.evaluate(root), "story.hook_recap")
+    assert it["status"] == "fail" and "episode 2 has no recap" in it["measured"]
+    assert it["fix"]["who"] == "operator" and f"{cli.PROG} episodes --root {root} --film 1 --plan" in it["fix"]["text"]
+    short = root.parent / "short"
+    fx.build(short, recap_s=episodes.RECAP_S[0] - 2)
+    it = fx.item(fx.evaluate(short), "story.hook_recap")
+    assert it["status"] == "fail" and "recap runs 8.0 s" in it["measured"]
+    long = root.parent / "long"
+    fx.build(long, recap_s=episodes.RECAP_S[1] + 3)
+    assert "recap runs 18.0 s" in fx.item(fx.evaluate(long), "story.hook_recap")["measured"]
+    for edge in episodes.RECAP_S:   # the gate's own edges are inside it
+        ok = root.parent / f"edge{edge:g}"
+        fx.build(ok, recap_s=edge)
+        assert fx.item(fx.evaluate(ok), "story.hook_recap")["status"] == "pass"
+
+
+def test_hook_missing_fails_and_no_cue_list_is_not_run(root):
+    fx.build(root, episodes_doc="nohook")
+    it = fx.item(fx.evaluate(root), "story.hook_recap")
+    assert it["status"] == "fail" and "not marked a hook" in it["measured"]
+    gone = root.parent / "gone"
+    rec = fx.build(gone)
+    (gone / "film" / fx.TARGET / "film.episodes.json").unlink()
+    assert fx.item(fx.evaluate(gone, fx.reload(gone)), "story.hook_recap")["status"] == "not_run"
+    noscore = root.parent / "noscore"
+    fx.build(noscore, episodes_doc=None)
+    (noscore / "film" / fx.TARGET / "film.episodes.json").write_text(json.dumps({"mp4_sha256": "x", "episodes": []}), encoding="utf-8")
+    assert fx.item(fx.evaluate(noscore), "story.hook_recap")["status"] == "not_run"
+
+
+def test_episode_score_below_gate_fails(root):
+    rec = fx.build(root, episodes_doc="low")
+    it = fx.item(fx.evaluate(root, rec), "story.episodes")
+    assert it["status"] == "fail" and "episode 1 at 60" in it["measured"]
+    assert it["threshold"] == f"every episode >= {episodes.GATE:g}"
+    ev = next(e for e in rec.data["events"] if e["result"] == "scored")
+    approval = {"target": fx.TARGET, "episode_score_sha256": ev["detail"]["json_sha256"]}
+    rec.event("episodes", "owner_approved", {**approval, "accepted_episode_score": 60.0})
+    ok = fx.item(fx.evaluate(root, fx.reload(root)), "story.episodes")
+    assert ok["status"] == "owner_accepted" and ok["cites"].startswith("episodes/owner_approved@")
+    other = root.parent / "other"
+    rec2 = fx.build(other, episodes_doc="low")
+    ev2 = next(e for e in rec2.data["events"] if e["result"] == "scored")
+    rec2.event("episodes", "owner_approved", {"target": fx.TARGET, "episode_score_sha256": ev2["detail"]["json_sha256"],
+                                              "accepted_episode_score": 61.0})
+    assert fx.item(fx.evaluate(other, fx.reload(other)), "story.episodes")["status"] == "fail"
+    good = root.parent / "good"
+    fx.build(good)
+    assert fx.item(fx.evaluate(good), "story.episodes")["status"] == "pass"
+
+
+def test_episode_score_of_another_cut_or_missing_is_not_run(root):
+    rec = fx.build(root)
+    ev = next(e for e in rec.data["events"] if e["result"] == "scored")
+    ev["detail"]["mp4_sha256"] = "0" * 64
+    assert fx.item(fx.evaluate(root, rec), "story.episodes")["status"] == "not_run"
+    none = root.parent / "none"
+    fx.build(none, episodes_doc=None)
+    assert fx.item(fx.evaluate(none), "story.episodes")["status"] == "not_run"
+
+
+def test_score_arc_item(root):
+    fx.build(root)
+    it = fx.item(fx.evaluate(root), "story.score_arc")
+    assert it["status"] == "pass" and "no score arc is confirmed" in it["measured"]
+    arc = {"route": "vcsl"}
+    rows = [{"kind": "recap_bed", "scene": "s2", "at_s": 0.0, "dur_s": 12.0}]
+    with mock.patch.object(rubric, "_arc_rows", return_value=(arc, rows)):
+        gone = fx.item(fx.evaluate(root), "story.score_arc")
+        assert gone["status"] == "fail" and "s2 recap_bed" in gone["measured"]
+        (root / "specs").mkdir()
+        (root / "specs" / "s2.music.json").write_text(json.dumps({"edges": rows}), encoding="utf-8")
+        assert fx.item(fx.evaluate(root), "story.score_arc")["status"] == "pass"
+    with mock.patch.object(rubric, "_arc_rows", return_value=(arc, [])):
+        assert fx.item(fx.evaluate(root), "story.score_arc")["status"] == "not_run"
+
+
+def test_caption_overspeed_fails(root):
+    fx.build(root, vtt=fx.FAST_VTT)
+    rep = fx.evaluate(root)
+    it = fx.item(rep, "captions.cps")
+    assert it["status"] == "fail" and "cue at 16.000 s" in it["measured"] and "characters/s" in it["measured"]
+    assert it["threshold"].startswith("at most ") and "en" in it["threshold"]
+    assert fx.item(rep, "captions.accuracy")["status"] == "pass"   # the speed is the other item's
+    good = root.parent / "good"
+    fx.build(good)
+    assert fx.item(fx.evaluate(good), "captions.cps")["status"] == "pass"
+
+
+def test_caption_accuracy_fails_on_layout_and_on_cue_sync(root):
+    three = fx.GOOD_VTT + "\n00:00:16.000 --> 00:00:19.000\na\nb\nc\n"
+    fx.build(root, vtt=three)
+    it = fx.item(fx.evaluate(root), "captions.accuracy")
+    assert it["status"] == "fail" and "3 lines" in it["measured"]
+    sync = root.parent / "sync"
+    fx.build(sync, sync_off=2)
+    it = fx.item(fx.evaluate(sync), "captions.accuracy")
+    assert it["status"] == "fail" and "2 subtitle cue(s)" in it["measured"]
+    novtt = root.parent / "novtt"
+    fx.build(novtt, vtt=None)
+    rep = fx.evaluate(novtt)
+    assert fx.item(rep, "captions.accuracy")["status"] == "not_run" and fx.item(rep, "captions.cps")["status"] == "not_run"
+    unscored = root.parent / "unscored"
+    fx.build(unscored, film_score=None)
+    it = fx.item(fx.evaluate(unscored), "captions.accuracy")
+    assert it["status"] == "not_run" and "cue sync" in it["measured"]
+
+
+def test_derived_film_without_label_fails_not_waivable(root):
+    fx.build(root, translation=True, language="bn", cards="nolabel")
+    rep = fx.evaluate(root)
+    it = fx.item(rep, "label.ai_translation")
+    assert it["status"] == "fail" and it["blocking"] is True and "no label line" in it["measured"]
+    assert next(i for i in rubric.load()["items"] if i["id"] == "label.ai_translation")["waivable"] is False
+    assert rep["verdict"] == "blocked" and "label.ai_translation" in rep["blocking_fails"]
+    absent = root.parent / "absent"
+    fx.build(absent, translation=True, language="bn", cards=False)
+    assert fx.item(fx.evaluate(absent), "label.ai_translation")["status"] == "not_run"
+    ok = root.parent / "ok"
+    fx.build(ok, translation=True, language="bn")
+    pass_ = fx.item(fx.evaluate(ok), "label.ai_translation")
+    assert pass_["status"] == "pass" and "AI translation (" in pass_["measured"]
+    # cards of another cut than this film are not its label
+    swapped = root.parent / "swapped"
+    rec = fx.build(swapped, translation=True, language="bn")
+    art = next(a for a in rec.data["artifacts"] if a["kind"] == "film")
+    art["meta"]["cards_sha256"] = "0" * 64
+    assert fx.item(fx.evaluate(swapped, rec), "label.ai_translation")["status"] == "fail"
+
+
+def test_source_film_label_item_is_pass_with_null_label(root):
+    fx.build(root)
+    rep = fx.evaluate(root)
+    it = fx.item(rep, "label.ai_translation")
+    assert it["status"] == "pass" and rep["label"] is None and rep["role"] == "source"
+    # a source film is never asked for a label, even when its cards carry none
+    assert "no label is asked" in it["measured"] or "none is asked" in it["measured"]
+
+
+def test_disclosure_in_the_container_metadata(root):
+    fx.build(root, mp4="meta")
+    assert fx.item(fx.evaluate(root), "label.disclosure")["status"] == "pass"
+    bare = root.parent / "bare"
+    fx.build(bare, mp4="bare")
+    it = fx.item(fx.evaluate(bare), "label.disclosure")
+    assert it["status"] == "fail" and "comment and description" in it["measured"]
+    fake = root.parent / "fake"
+    fx.build(fake)
+    assert fx.item(fx.evaluate(fake), "label.disclosure")["status"] == "not_run"
+
+
+def test_licence_item_fails_on_missing_record(root):
+    fx.build(root, stems="unlicensed")
+    it = fx.item(fx.evaluate(root), "label.licences")
+    assert it["status"] == "fail" and "s1-drone.wav" in it["measured"] and it["blocking"] is True
+    assert it["fix"]["who"] == "root"
+    good = root.parent / "good"
+    fx.build(good)
+    assert fx.item(fx.evaluate(good), "label.licences")["status"] == "pass"
+    blocked = root.parent / "blocked"
+    fx.build(blocked, extra_meta={"stills": {"release_blockers": [{"key": "s1-1", "blocker": "licence unverified"}]}})
+    it = fx.item(fx.evaluate(blocked), "label.licences")
+    assert it["status"] == "fail" and "still s1-1" in it["measured"]
+    nomix = root.parent / "nomix"
+    fx.build(nomix, stems=False)
+    assert fx.item(fx.evaluate(nomix), "label.licences")["status"] == "not_run"
+    nolic = root.parent / "nolic"
+    rec = fx.build(nolic)
+    mix = nolic / "film" / fx.TARGET / "audio" / "s1.mix.json"
+    doc = json.loads(mix.read_text(encoding="utf-8"))
+    doc["fx"]["foley"] = [{"path": "/x/step.wav"}]
+    mix.write_text(json.dumps(doc), encoding="utf-8")
+    it = fx.item(fx.evaluate(nolic, rec), "label.licences")
+    assert it["status"] == "fail" and "step.wav" in it["measured"]
+
+
+def test_period_findings_cite_owner_overrides(root):
+    fx.build(root, bible=fx.BAD_BIBLE)
+    it = fx.item(fx.evaluate(root), "label.period")
+    assert it["status"] == "fail" and "'gas lamp'" in it["measured"]
+    held = root.parent / "held"
+    fx.build(held, bible=fx.BAD_BIBLE, overrides={"period:gas lamp": "the book names a gas lamp"})
+    it = fx.item(fx.evaluate(held), "label.period")
+    assert it["status"] == "owner_accepted" and "period:gas lamp" in it["cites"]
+    assert "picks/gate-overrides.json" in it["cites"]
+    clean = root.parent / "clean"
+    fx.build(clean, bible=fx.BIBLE)
+    assert fx.item(fx.evaluate(clean), "label.period")["status"] == "pass"
+    nobible = root.parent / "nobible"
+    fx.build(nobible)
+    assert fx.item(fx.evaluate(nobible), "label.period")["status"] == "not_run"
+    bad = root.parent / "badjson"
+    fx.build(bad, bible=fx.BIBLE)
+    (bad / "picks").mkdir()
+    (bad / "picks" / "gate-overrides.json").write_text("{", encoding="utf-8")
+    assert fx.item(fx.evaluate(bad), "label.period")["status"] == "not_run"
+
+
+def test_derived_period_reads_the_source_roots_bible(tmp_path):
+    src = tmp_path / "src"
+    fx.build(src, bible=fx.BAD_BIBLE)
+    child = src / "langs" / "bn"
+    rec = fx.build(child, translation=True, language="bn")
+    rec.data["source"]["derived_from"] = {"root": "../.."}
+    assert fx.item(fx.evaluate(child, rec), "label.period")["status"] == "fail"
+
+
+def test_series_needs_factcheck(root):
+    sha = "5" * 64
+    fx.build(root, series=True)
+    it = fx.item(fx.evaluate(root), "label.factcheck")
+    assert it["status"] == "fail" and it["blocking"] is True and "no factcheck.json" in it["measured"]
+    assert it["fix"]["who"] == "reviewer"
+    good = {"schema": "eav.series-factcheck/1", "scripts_sha256": sha, "role": "reviewer", "by": "R. Viewer",
+            "claims": [{"anchor_index": 1, "n": 1, "verdict": "supported"}]}
+    (root / "factcheck.json").write_text(json.dumps(good), encoding="utf-8")
+    assert fx.item(fx.evaluate(root), "label.factcheck")["status"] == "pass"
+    for bend in ({"scripts_sha256": "0" * 64}, {"role": "owner"}, {"by": ""},
+                 {"claims": [{"anchor_index": 1, "n": 1, "verdict": "unsupported"}]}, {"schema": "x"}):
+        (root / "factcheck.json").write_text(json.dumps({**good, **bend}), encoding="utf-8")
+        assert fx.item(fx.evaluate(root), "label.factcheck")["status"] == "fail", bend
+    export = root.parent / "export"
+    fx.build(export)
+    assert "label.factcheck" not in {i["id"] for i in fx.evaluate(export)["items"]}
+
+
+def test_the_ready_film_is_ready_for_the_owner_and_nothing_more(root):
+    fx.build(root, mp4="meta", bible=fx.BIBLE)
+    rep = fx.evaluate(root)
+    assert rep["verdict"] == "ready_for_owner" and rep["blocking_fails"] == []
+    assert {i["id"] for i in rep["items"]} == {i["id"] for i in rubric.load()["items"]
+                                               if i.get("when") not in ("pack", "series")}
+    assert {i["status"] for i in rep["items"]} == {"pass"}
+    assert all(rep["dimensions"][d]["score"] == 100 for d in rubric.DIMENSIONS)
+    assert not set(keys_of(rep)) & set(OWNER_KEYS)
+    assert "approved" not in set(values_of(rep)) and "passed" not in set(values_of(rep))
