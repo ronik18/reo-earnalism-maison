@@ -175,6 +175,23 @@ def test_series_validates_as_export(work, monkeypatch):
     cli._validate_export(out)
 
 
+def test_series_clearance_copy_refused(work, monkeypatch):
+    import hashlib
+    from eav import sources
+    monkeypatch.setattr(sourcerights, "POLICY", POLICY)
+    doc = _build(work)["doc"]
+    path = sources.write_src(work / "root", doc)
+    assert cli._validate_export(path)["adapter"]["id"] == "series"      # unmodified: accepted
+    forged = json.loads(json.dumps(doc))
+    forged["units"][0]["paragraphs"][-1]["text"] += " An uncleared claim."
+    forged["content_sha256"] = hashlib.sha256(json.dumps(forged["units"], sort_keys=True, ensure_ascii=False)
+                                              .encode("utf-8")).hexdigest()
+    bad = work / "forged.json"
+    bad.write_text(json.dumps(forged), encoding="utf-8")
+    with pytest.raises(cli.Stop, match="text differs from the cleared input"):
+        cli._validate_export(bad)
+
+
 def test_language_and_slug_checked(work):
     with pytest.raises(ValueError, match="language"):
         _build(work, language="fr")

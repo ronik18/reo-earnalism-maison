@@ -2834,6 +2834,30 @@ def _clearance_problems(src: dict) -> list[str]:
     return reasons
 
 
+def _adapter_text_problem(src: dict) -> None:
+    """A clearance binds the INPUT's sha, not the export's text: re-run the adapter on the cleared input (same language
+    and slug) and require the export's units, content_sha256 and revision_id to be exactly what it emits. An export
+    that carries a cleared block over other text is refused (Stop)."""
+    from . import series, sources   # lazily: sources.py imports cli
+    ad, kind = src["adapter"], (src["adapter"].get("id"))
+    prefix = {"text": "x-text-", "series": "x-series-"}.get(kind)
+    eid = src.get("edition_id")
+    if prefix is None or not eid.startswith(prefix):
+        raise Stop(f"no cleared source: adapter {kind!r} and edition_id {eid!r} do not name a known adapter export",
+                   "Rebuild the export with `make` from the cleared input")
+    build = sources.build_text if kind == "text" else series.build_series
+    try:
+        rebuilt = build(ad.get("input_path") or "", slug=eid[len(prefix):], language=src["language"],
+                        rights_path=None)["doc"]
+    except (OSError, ValueError, TypeError) as e:
+        raise Stop(f"no cleared source: the cleared input {ad.get('input_path')!r} cannot be re-read to check the "
+                   f"text ({e})", "Restore the cleared input where the adapter block names it, then re-run make")
+    if (rebuilt["units"], rebuilt["content_sha256"], rebuilt["revision_id"]) != (
+            src["units"], src["content_sha256"], src["revision_id"]):
+        raise Stop("no cleared source: text differs from the cleared input (the clearance covers the input the adapter "
+                   "read, not this text)", "Rebuild the export with `make` from the cleared input")
+
+
 def _validate_export(src_path: Path) -> dict:
     """The checks init makes on a Maison export (rebase-source makes the same ones)."""
     try:
@@ -2856,6 +2880,8 @@ def _validate_export(src_path: Path) -> dict:
         if reasons:
             raise Stop("no cleared source: " + "; ".join(reasons),
                        "The owner writes the rights evidence (references/sources.md), then re-run make")
+        if isinstance(src.get("adapter"), dict):
+            _adapter_text_problem(src)
     elif src.get("public_domain_evidence") is not True:
         raise Stop("the revision carries no passing public-domain publication clearance; "
                    "non-public-domain titles are out of scope for this skill",

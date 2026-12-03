@@ -230,6 +230,50 @@ def test_with_pd_rights_doc_validates_as_export(work, tmp_path, monkeypatch):
     assert cli._validate_export(out) == json.loads(out.read_text(encoding="utf-8"))
 
 
+def _cleared_export(work, tmp_path, monkeypatch):
+    monkeypatch.setattr(sourcerights, "POLICY", work / "policy.json")
+    r = _build(rights_path=_with_rights(work, GIANT), policy_path=work / "policy.json")
+    assert r["gate"]["status"] == "passed"
+    return r["doc"]
+
+
+def test_init_accepts_unmodified_adapter_export(work, tmp_path, monkeypatch):
+    doc = _cleared_export(work, tmp_path, monkeypatch)
+    out = sources.write_src(tmp_path / "root", doc)
+    assert cli._validate_export(out)["content_sha256"] == doc["content_sha256"]
+
+
+def test_init_refuses_clearance_copied_onto_other_text(work, tmp_path, monkeypatch):
+    """A cleared clearance+adapter block pasted onto an export whose paragraph text differs must not pass init."""
+    doc = _cleared_export(work, tmp_path, monkeypatch)
+    forged = json.loads(json.dumps(doc))
+    para = next(p for u in forged["units"] for p in u["paragraphs"] if p["kind"] == "paragraph")
+    para["text"] += " Uncleared sentence."
+    # an attacker also keeps the export self-consistent: recompute content_sha256 over the changed units
+    import hashlib
+    forged["content_sha256"] = hashlib.sha256(json.dumps(forged["units"], sort_keys=True, ensure_ascii=False)
+                                              .encode("utf-8")).hexdigest()
+    path = tmp_path / "forged.json"
+    path.write_text(json.dumps(forged), encoding="utf-8")
+    with pytest.raises(cli.Stop, match="text differs from the cleared input"):
+        cli._validate_export(path)
+    # and through init itself, no record is created
+    root = tmp_path / "title"
+    from tests.test_cli import run
+    code, out = run("init", path, "--root", root, "--slug", SLUG)
+    assert code != 0 and "text differs from the cleared input" in out
+    assert not (root / "record.json").exists()
+
+
+def test_init_refuses_changed_content_sha_with_same_units(work, tmp_path, monkeypatch):
+    doc = _cleared_export(work, tmp_path, monkeypatch)
+    forged = dict(doc, content_sha256="0" * 64)
+    path = tmp_path / "forged.json"
+    path.write_text(json.dumps(forged), encoding="utf-8")
+    with pytest.raises(cli.Stop, match="text differs from the cleared input"):
+        cli._validate_export(path)
+
+
 def test_write_src_atomic_and_idempotent(work, tmp_path):
     doc = _build(rights_path=_with_rights(work, GIANT), policy_path=work / "policy.json")["doc"]
     root = tmp_path / "root"
