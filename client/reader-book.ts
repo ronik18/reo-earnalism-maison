@@ -90,6 +90,7 @@ export function createBook(o: BookOptions) {
   const stage = $("#rd-stage"), tilt = $(".rd-tilt"), book = $("#rd-book");
   const range = $<HTMLInputElement>("#rd-range"), prev = $<HTMLButtonElement>("#rd-prev"), next = $<HTMLButtonElement>("#rd-next");
   const status = $("#rd-status");
+  const live = o.desk.querySelector<HTMLElement>("#rd-live");
   const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const reduce = () => reduceQuery.matches || document.body.classList.contains("reduced-motion");
   const S = { t: 0, L: 0, n: 0, single: false, pw: 0, ph: 0, pad: 0, fs: 0, pt: 0, leaves: [] as Leaf[], starts: [] as Array<[string, number]> };
@@ -99,6 +100,7 @@ export function createBook(o: BookOptions) {
   let active = false;
   let coverFailed = false;
   let settleTimer = 0;
+  let pending: number | null = null; // a target asked for while a page was turning (the slider, held keys)
 
   /** The page text: a copy of the reading text without ids, so the page holds no duplicate ids or live anchors. */
   function flowHTML(): string {
@@ -273,8 +275,12 @@ export function createBook(o: BookOptions) {
     status.textContent = text;
     range.value = String(t);
     range.setAttribute("aria-valuetext", text);
+    // A focused button that becomes disabled would drop focus to the page: hand it to the other way, else the slider.
+    const focused = document.activeElement;
     prev.disabled = t <= 0;
     next.disabled = t >= L;
+    if (focused === prev && prev.disabled) (next.disabled ? range : next).focus({ preventScroll: true });
+    else if (focused === next && next.disabled) (prev.disabled ? range : prev).focus({ preventScroll: true });
     edges();
     o.onSettle(fraction(), text);
   }
@@ -284,18 +290,36 @@ export function createBook(o: BookOptions) {
     settleTimer = window.setTimeout(() => {
       busy = false;
       apply(null);
+      if (live) live.textContent = label();
       after();
+      if (pending !== null) {
+        const to = pending;
+        pending = null;
+        go(to);
+      }
     }, reduce() ? 20 : TURN_MS + 30);
   }
 
   function go(to: number) {
     to = clamp(to, 0, S.L);
-    if (to === S.t || busy) return;
-    const a = Math.min(S.t, to), b = Math.max(S.t, to), mv: number[] = [];
-    for (let j = a; j < b; j++) mv.push(j);
+    if (busy) {
+      pending = to;
+      return;
+    }
+    if (to === S.t) return;
+    const dir = to > S.t ? 1 : -1;
+    if (Math.abs(to - S.t) > 1) {
+      // A jump (the slider, Home, End): the leaves in between change sides at once, unanimated, and only the
+      // last leaf turns, so one leaf at a time carries will-change and no blank sheets fly past.
+      book.classList.add("is-jump");
+      S.t = to - dir;
+      apply(null);
+      void book.offsetWidth;
+      book.classList.remove("is-jump");
+    }
     busy = true;
     S.t = to;
-    apply(mv);
+    apply([dir === 1 ? to - 1 : to]);
     settle(() => o.onTurn(anchorNow(), fraction()));
   }
 
@@ -323,6 +347,11 @@ export function createBook(o: BookOptions) {
     }
     const dx = e.clientX - D.x, dy = e.clientY - D.y;
     if (!D.dir && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+      const sel = window.getSelection();
+      if (sel && !sel.isCollapsed && sel.anchorNode && o.desk.contains(sel.anchorNode)) {
+        D = null; // a drag that is selecting text does not turn the page
+        return;
+      }
       const dir = dx < 0 ? 1 : -1, i = dir === 1 ? S.t : S.t - 1;
       if (i < 0 || i >= S.L) {
         D = null;
@@ -376,6 +405,13 @@ export function createBook(o: BookOptions) {
     if (!active || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     const target = e.target as HTMLElement;
     if (target.closest("input, textarea, select, [contenteditable], dialog[open]") && target !== range) return;
+    if (o.desk.classList.contains("is-immersive") && (e.key === "Escape" || e.key === "Tab")) {
+      o.onMiddle(); // leave immersive mode: the controls come back; Tab then moves focus as usual
+      if (e.key === "Escape") e.preventDefault();
+      return;
+    }
+    // Keys on the top bar's links and buttons (and other controls outside the desk) keep their own meaning.
+    if (target.closest(".reader-toolbar, a, button, [role=radio], [role=tab], [role=menuitem]") && !o.desk.contains(target)) return;
     if (target === range && e.key.startsWith("Arrow")) return; // the slider moves itself
     const plain = target === document.body || target.id === "main" || !!target.closest("#rd-desk");
     if (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && plain && target.tagName !== "BUTTON")) go(S.t + 1);
@@ -437,6 +473,7 @@ export function createBook(o: BookOptions) {
       active = false;
       window.clearTimeout(settleTimer);
       busy = false;
+      pending = null;
       book.innerHTML = "";
       S.leaves = [];
     },
@@ -453,8 +490,12 @@ export function createBook(o: BookOptions) {
       if (t === S.t) return;
       window.clearTimeout(settleTimer);
       busy = false;
+      pending = null;
+      book.classList.add("is-jump");
       S.t = t;
       apply(null);
+      void book.offsetWidth;
+      book.classList.remove("is-jump");
     },
     anchor: anchorNow,
     fraction,
