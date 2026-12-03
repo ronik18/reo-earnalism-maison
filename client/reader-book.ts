@@ -37,14 +37,24 @@ export function anchorForPage(starts: Array<[string, number]>, page: number): st
   return found;
 }
 
-/** The location label for leaf position t ("Front cover", "Page 3 / 6", "Page 4–5 / 5", "End of chapter"). */
-export function bookLabel(t: number, leaves: number, pages: number, single: boolean, words: { cover: string; page: string; end: string }): string {
+export interface BookWords {
+  cover: string;
+  page: string;
+  pages?: string; // the plural for a spread ("Pages 4–5 of 5"); the singular when absent
+  of?: string; // "of"; a slash when absent
+  end: string;
+}
+
+/** The location label for leaf position t ("Front cover", "Page 3 of 6", "Pages 4–5 of 5", "End of chapter"). */
+export function bookLabel(t: number, leaves: number, pages: number, single: boolean, words: BookWords): string {
   if (t <= 0) return words.cover;
   if (t >= leaves) return words.end;
-  if (single) return `${words.page} ${t} / ${pages}`;
+  const of = words.of ? ` ${words.of} ` : " / ";
+  if (single) return `${words.page} ${t}${of}${pages}`;
   const right = 2 * (t - 1), left = right - 1;
-  if (left < 0) return `${words.page} 1 / ${pages}`;
-  return `${words.page} ${left + 1}${right < pages ? "–" + (right + 1) : ""} / ${pages}`;
+  if (left < 0) return `${words.page} 1${of}${pages}`;
+  if (right >= pages) return `${words.page} ${left + 1}${of}${pages}`;
+  return `${words.pages || words.page} ${left + 1}–${right + 1}${of}${pages}`;
 }
 
 export interface BookStyle {
@@ -65,7 +75,7 @@ export interface BookOptions {
   cover: { src: string; srcset: string } | null;
   brand: string;
   endText: string;
-  words: { cover: string; page: string; end: string };
+  words: BookWords;
   /** After a turn by the reader: the anchor now at the top of the open page, and the fraction read. */
   onTurn: (anchor: string | null, fraction: number) => void;
   /** Every settle, including the first layout: the fraction read and the location label. */
@@ -124,10 +134,14 @@ export function createBook(o: BookOptions) {
   function dims() {
     const vw = o.desk.clientWidth || window.innerWidth;
     const bar = document.querySelector<HTMLElement>(".reader-toolbar");
-    const top = bar ? bar.offsetHeight : 64;
+    // The site header (.bf-head) sits above the bar on the book view: the book fits under both.
+    const head = document.querySelector<HTMLElement>(".bf-head");
+    const headH = head && head.offsetParent !== null ? head.offsetHeight : 0;
+    o.desk.style.setProperty("--rd-head-h", headH + "px");
+    const top = (bar ? bar.offsetHeight : 64) + headH;
     const single = vw <= 900;
     // Room under the top bar for the desk padding, the stage margin, the hint and the pager.
-    const availH = Math.max(340, window.innerHeight - top - (single ? 196 : 206));
+    const availH = Math.max(300, window.innerHeight - top - (single ? 196 : 206));
     let pw: number, ph: number;
     if (single) {
       pw = Math.min(vw - 28, 440);

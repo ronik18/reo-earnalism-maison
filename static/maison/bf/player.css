@@ -271,3 +271,10 @@ body:has(#persistent-media .pl-full)>footer{order:3}
 @media (prefers-contrast:more){
   .pl .pl-rule>li>button{border-bottom-color:var(--pl-gold-line)}
 }
+/* Listen and Watch under the site header (body.bf-stage): the page's own bar is a quiet line on the paper
+   (Back, then the title), not a second dark header; the mock has the site header alone above the page */
+body.bf-stage:not([data-route=reader]) .room-top.room-evening{position:static;background:transparent;border-bottom:0;color:var(--bf-ink,#2A0B14)}
+body.bf-stage:not([data-route=reader]) .room-top .room-wrap{min-height:52px;padding-top:8px;padding-bottom:0;gap:16px}
+body.bf-stage:not([data-route=reader]) .room-top .room-back{color:var(--bf-binding,#5A1426);font-weight:600}
+body.bf-stage:not([data-route=reader]) .room-top .room-evening-title{color:var(--bf-ink-soft,#5E4148);font-size:1.0625rem}
+body.bf-stage:not([data-route=reader]) .room-top :focus-visible{outline:3px solid var(--bf-binding,#5A1426);outline-offset:2px}

@@ -142,3 +142,6 @@ footer.bf-foot{display:block;max-width:none;margin:0;padding:64px 0 40px;border-
 /* focused header (Read, Listen, Watch) on narrow phones: a compact logo (the same artwork, cropped and scaled by --s;
    the pixels are not altered) so row one stays one control high */
 @media (max-width:479px){body.bf.room-focused .room-top .room-logo-mini{--s:.1}}
+/* Read, Listen and Watch (body.bf-stage): the site header (.bf-head) sits above the page's own bar (the focused
+   header, .room-top), as in the B+F mock; the brand is in the site header, so the bar drops its mini logo */
+body.bf-stage:not([data-route=reader]) .room-top .room-logo-mini,body.bf-stage.rd-view-book .room-top .room-logo-mini{display:none}

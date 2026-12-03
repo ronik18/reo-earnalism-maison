@@ -680,7 +680,13 @@ function Reader({ boot }: { boot: Boot }) {
       cover: desk.dataset.cover ? { src: desk.dataset.cover, srcset: desk.dataset.coverSrcset || "" } : null,
       brand: desk.dataset.brand || "Earnalism",
       endText: desk.dataset.end || t("end_of_chapter"),
-      words: { cover: desk.dataset.front || t("review_front"), page: desk.dataset.page || t("page"), end: t("end_of_chapter") },
+      words: {
+        cover: desk.dataset.front || t("review_front"),
+        page: desk.dataset.page || t("page"),
+        pages: label("reader_pages", "Pages", "পৃষ্ঠা"),
+        of: label("reader_of", "of", "/"),
+        end: t("end_of_chapter"),
+      },
       onTurn: (anchor) => {
         interacted.current = true;
         heldPosition.current = false;

@@ -20,7 +20,7 @@
 <script src="{% static 'maison/app.js' %}?v={% asset_version 'maison/app.js' %}" defer></script>
 <script src="{% static 'maison/room/room.js' %}?v={% asset_version 'maison/room/room.js' %}" defer></script>
 <script src="{% static 'maison/bf/bf.js' %}?v={% asset_version 'maison/bf/bf.js' %}" defer></script>{% block scripts %}{% endblock %}</head>
-<body data-route="{{ request.resolver_match.url_name }}" data-member-id="{{ request.user.public_id|default:'' }}" data-member="{{ request.user.is_authenticated|yesno:'true,false' }}" data-offline-enabled="{{ offline_enabled|yesno:'true,false' }}" class="room maison bf theme-{{ app_theme }}{% if focused %} room-focused{% endif %}{% if reduced_motion %} reduced-motion{% endif %}{% if reader_theme %} reader-theme-{{ reader_theme }}{% endif %}"{% if reader_theme %} data-reader-theme-saved="{{ reader_theme }}"{% endif %} lang="en">{% block early_theme %}{% endblock %}
+<body data-route="{{ request.resolver_match.url_name }}" data-member-id="{{ request.user.public_id|default:'' }}" data-member="{{ request.user.is_authenticated|yesno:'true,false' }}" data-offline-enabled="{{ offline_enabled|yesno:'true,false' }}" class="room maison bf theme-{{ app_theme }}{% if focused %} room-focused{% endif %}{% if site_header %} bf-stage{% endif %}{% if reduced_motion %} reduced-motion{% endif %}{% if reader_theme %} reader-theme-{{ reader_theme }}{% endif %}"{% if reader_theme %} data-reader-theme-saved="{{ reader_theme }}"{% endif %} lang="en">{% block early_theme %}{% endblock %}
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1V19c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.5V20" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-head" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="14" width="4.5" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="16.5" y="14" width="4.5" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
@@ -40,15 +40,10 @@
   <symbol id="i-tri" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
 </svg>
 <a class="skip-link" href="#main">{% ui 'skip_content' %}</a>
-{% if focused %}<header class="room-top room-evening{% block header_class %}{% endblock %}"><div class="room-wrap">
-  <a class="room-back" href="{% if edition.edition_id %}{% url 'web:title' ui_locale edition.edition_id %}{% else %}{% url 'web:home' ui_locale %}{% endif %}"><svg aria-hidden="true"><use href="#i-back"/></svg><span>{% ui 'back' %}</span></a>
-  <span class="room-evening-title"{% if edition.locale %} lang="{{ edition.locale }}"{% endif %}>{{ edition.title|default:ui.site_name }}</span>
-  {% block header_tools %}{% endblock %}
-  <a class="room-logo room-logo-mini" href="{% url 'web:home' ui_locale %}" aria-label="Earnalism home"><img src="{% static 'maison/logo.png' %}" alt="" width="1400" height="500"></a>
-</div></header>{% block header_after %}{% endblock %}{% else %}<header class="bf-head"><div class="bf-wrap bf-head-in">
+{% if not focused or site_header %}<header class="bf-head"><div class="bf-wrap bf-head-in">
   <a class="bf-logo" href="{% url 'web:home' ui_locale %}" aria-label="Earnalism home"><img src="{% static 'maison/logo.png' %}" alt="Earnalism — Where Learning Becomes Earning — A Reo Enterprise venture" width="1400" height="500"></a>
   <nav class="bf-nav" id="bf-nav" aria-label="Main">
-    <a href="{% url 'web:home' ui_locale %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>Home</a><a href="{% url 'web:explore' ui_locale %}"{% if active_nav == 'explore' and not request.GET.format %} aria-current="page"{% endif %}>Library</a><a href="{% url 'web:explore' ui_locale %}?format=reader" data-m{% if active_nav == 'explore' and request.GET.format == 'reader' %} aria-current="page"{% endif %}>Read</a><a href="{% url 'web:explore' ui_locale %}?format=audio" data-m{% if active_nav == 'explore' and request.GET.format == 'audio' %} aria-current="page"{% endif %}>Listen</a><a href="{% url 'web:explore' ui_locale %}?format=video" data-m{% if active_nav == 'explore' and request.GET.format == 'video' %} aria-current="page"{% endif %}>Watch</a><a href="{% url 'web:pass' ui_locale %}"{% if active_nav == 'pass' %} aria-current="page"{% endif %}>Pass</a><a href="{% url 'web:learn' ui_locale %}"{% if active_nav == 'learn' %} aria-current="page"{% endif %}>Learn</a>
+    <a href="{% url 'web:home' ui_locale %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>Home</a><a href="{% url 'web:explore' ui_locale %}"{% if active_nav == 'explore' and not request.GET.format and not stage_nav %} aria-current="page"{% endif %}>Library</a><a href="{% url 'web:explore' ui_locale %}?format=reader" data-m{% if stage_nav == 'reader' or active_nav == 'explore' and request.GET.format == 'reader' and not stage_nav %} aria-current="page"{% endif %}>Read</a><a href="{% url 'web:explore' ui_locale %}?format=audio" data-m{% if stage_nav == 'audio' or active_nav == 'explore' and request.GET.format == 'audio' and not stage_nav %} aria-current="page"{% endif %}>Listen</a><a href="{% url 'web:explore' ui_locale %}?format=video" data-m{% if stage_nav == 'video' or active_nav == 'explore' and request.GET.format == 'video' and not stage_nav %} aria-current="page"{% endif %}>Watch</a><a href="{% url 'web:pass' ui_locale %}"{% if active_nav == 'pass' %} aria-current="page"{% endif %}>Pass</a><a href="{% url 'web:learn' ui_locale %}"{% if active_nav == 'learn' %} aria-current="page"{% endif %}>Learn</a>
     {% if request.user.is_authenticated %}<a class="bf-nav-extra bf-nav-signin" href="{% url 'web:settings' ui_locale %}">Your account</a>{% else %}<a class="bf-nav-extra bf-nav-signin" href="{% url 'web:sign-in' ui_locale %}?return_to={{ return_to|urlencode }}">{% ui 'sign_in' %}</a>{% if not auth_mode %}<a class="bf-nav-extra bf-nav-cta" href="{% url 'web:sign-up' ui_locale %}?return_to={{ signup_return_to|urlencode }}">Start reading free</a>{% endif %}{% endif %}
   </nav>
   <div class="bf-head-end">
@@ -58,9 +53,15 @@
     <button class="bf-menu-btn" type="button" aria-expanded="false" aria-controls="bf-nav">Menu</button>
   </div>
 </div></header>{% endif %}
+{% if focused %}<header class="room-top room-evening{% block header_class %}{% endblock %}"{% if site_header %} role="region" aria-label="{{ edition.title|default:ui.site_name }}"{% endif %}><div class="room-wrap">
+  <a class="room-back" href="{% if edition.edition_id %}{% url 'web:title' ui_locale edition.edition_id %}{% else %}{% url 'web:home' ui_locale %}{% endif %}"><svg aria-hidden="true"><use href="#i-back"/></svg><span>{% ui 'back' %}</span></a>
+  <span class="room-evening-title"{% if edition.locale %} lang="{{ edition.locale }}"{% endif %}>{{ edition.title|default:ui.site_name }}</span>
+  {% block header_tools %}{% endblock %}
+  <a class="room-logo room-logo-mini" href="{% url 'web:home' ui_locale %}" aria-label="Earnalism home"><img src="{% static 'maison/logo.png' %}" alt="" width="1400" height="500"></a>
+</div></header>{% block header_after %}{% endblock %}{% endif %}
 <div id="connection-status" class="connection-status" role="status" hidden>{% ui 'offline' %}</div>
 <main id="main" tabindex="-1" class="{% block main_class %}room-page{% endblock %}">{% block content %}{% endblock %}{% if request.resolver_match.url_name == 'settings' %}<nav class="account-legal-links footer-links" aria-label="{% ui 'footer_links' %}"><a href="{% url 'web:privacy' ui_locale %}">{% ui 'privacy_notice' %}</a><a href="{% url 'web:terms' ui_locale %}">{% ui 'service_terms' %}</a><a href="{% url 'web:contact' ui_locale %}">{% ui 'contact' %}</a></nav>{% endif %}</main>
-{% if not focused %}<footer class="bf-foot"><div class="bf-wrap">
+{% if not focused or site_footer %}<footer class="bf-foot"><div class="bf-wrap">
   <div class="bf-cols">
     <div><p class="bf-brand">Earnalism</p><p class="bf-brand-sub">Good books. Wider horizons. A Reo Enterprise venture.</p></div>
     <div><h2>Library</h2><ul><li><a href="{% url 'web:explore' ui_locale %}">Explore</a></li><li><a href="{% url 'web:learn' ui_locale %}">Learn</a></li><li><a href="{% url 'web:series' ui_locale %}">Series</a></li></ul></div>

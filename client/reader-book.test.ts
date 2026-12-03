@@ -42,4 +42,8 @@ test("location labels", () => {
   assert.equal(bookLabel(3, 4, 5, false, words), "Page 4–5 / 5");
   assert.equal(bookLabel(4, 4, 5, false, words), "End of chapter");
   assert.equal(bookLabel(3, 7, 5, true, words), "Page 3 / 5");
+  const en = { ...words, pages: "Pages", of: "of" };
+  assert.equal(bookLabel(3, 4, 5, false, en), "Pages 4–5 of 5", "a spread names both pages, as in the mock");
+  assert.equal(bookLabel(3, 7, 6, true, en), "Page 3 of 6");
+  assert.equal(bookLabel(4, 5, 6, false, en), "Page 6 of 6", "a last page alone on the left is singular");
 });

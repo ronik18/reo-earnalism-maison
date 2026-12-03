@@ -520,6 +520,8 @@ STRINGS.update({
     "reader_scroll_view": ("Scroll view", "স্ক্রল করে পড়ুন"),
     "reader_book_view": ("Book view", "বই আকারে পড়ুন"),
     "reader_book": ("Book", "বই"),
+    "reader_pages": ("Pages", "পৃষ্ঠা"),
+    "reader_of": ("of", "/"),
     "reader_book_hint": ("Drag a page, swipe, tap the page edge, or use the arrow keys. Tap the middle to hide the controls.", "পাতা টানুন বা সোয়াইপ করুন, পাতার কিনারায় চাপুন, অথবা তীর-চাবি ব্যবহার করুন। নিয়ন্ত্রণ লুকাতে মাঝখানে চাপুন।"),
     "same_story_three_ways": ("The same story, three ways", "একই গল্প, তিন ভাবে"),
     "playback_position": ("Playback position", "চলার অবস্থান"),

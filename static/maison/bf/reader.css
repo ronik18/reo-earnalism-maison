@@ -27,7 +27,7 @@ body[data-route=reader] .reader-toolbar .rd-aa-label{position:absolute;width:1px
 /* ------------------------------------------------------------------ the desk (book view) */
 body[data-route=reader] .rd-desk{display:none}
 body.rd-view-book .rd-desk{display:block}
-body[data-route=reader] .rd-desk{--sheet:#FBF6EC;--ink-t:#2A0B14;--ink-s:#5E4148;position:relative;overflow:hidden;color:#F3E6CC;padding:20px 0 24px;min-height:calc(100dvh - var(--reader-toolbar-h,77px));
+body[data-route=reader] .rd-desk{--sheet:#FBF6EC;--ink-t:#2A0B14;--ink-s:#5E4148;position:relative;overflow:hidden;color:#F3E6CC;padding:20px 0 24px;min-height:calc(100dvh - var(--reader-toolbar-h,77px) - var(--rd-head-h,0px));
 background:radial-gradient(ellipse at 50% 38%,rgba(255,214,160,.22),transparent 62%),radial-gradient(ellipse at 50% 125%,rgba(0,0,0,.6),transparent 60%),
 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .02 0 0 0 0 .04 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E"),
 repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px),linear-gradient(#4A1020,#2B0813)}
@@ -229,3 +229,11 @@ body[data-route=reader] #reader :is(.reader-actions,.annotation-list,#progress-c
 body[data-route=reader] #reader dialog{color:var(--ink,#301620)}
 body[data-route=reader] #reader dialog :is(p,.fine){color:var(--muted,#725d64)}
 body[data-route=reader] #reader dialog a:not(.button){color:var(--accent,#7d2b40)}
+/* the site header: above the book (as in the mock); the scroll view is the focused reading page with its own bar only */
+body[data-route=reader].bf-stage:not(.rd-view-book) .bf-head{display:none}
+@media (min-width:640px) and (prefers-reduced-motion:no-preference){
+body[data-route=reader]:not(.rd-view-scroll):not(.rd-view-book):not(.reduced-motion):not(:has(.rd-nojs)) .bf-head{display:block}
+body[data-route=reader]:not(.rd-view-scroll):not(.rd-view-book):not(.reduced-motion):not(:has(.rd-nojs)) .room-top .room-logo-mini{display:none}
+}
+/* the book's bar under the site header is part of the desk, as in the mock: no rule between them */
+body.rd-view-book.bf-stage .reader-toolbar.room-evening{border-bottom-color:transparent}
