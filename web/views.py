@@ -856,6 +856,9 @@ def pass_page(request, locale):
     destination = safe_return(request.GET.get("return_to"),locale) if request.GET.get("return_to") else reverse("web:explore",args=[locale])
     context = pass_market(request)
     residence = context.pop("residence")
+    if request.user.is_authenticated:
+        from core.models import PassInterest
+        context["pass_interest"] = PassInterest.objects.filter(user=request.user).first()
     from accounts.residence import current_notice_version
     bootstrap = {"return_path": safe_return(request.GET.get("return_to"), locale), "market": context["market"],
                  "market_state": context["market_state"], "free_access": context["market_state"] == "free",

@@ -1,6 +1,6 @@
 # Scalable content pipeline and data-first app behaviour: design
 
-Status: **proposal, revision 2 (3 Dec 2026), re-checked against public data and the live ElevenLabs account (section 10). Not approved; nothing is built.** Sections 10 and 11 supersede any conflicting figure above.
+Status: **approved by the owner and implemented on branch claude/beautiful-brown-f1d8lp (3 Dec 2026).** Shipped: ElevenLabs allowance from rates.json, first-party daily funnel counters with the staff report, the `demand_gate` and `pass_readiness` reports, `eav plan-month`, the member-only Pass-interest question and the installable web app. Still owner-gated: serial release, YouTube posting and any Pass price change. Free access is unchanged. Sections 10 and 11 supersede any conflicting figure above.
 Nothing here ends free access, publishes a title, spends money or changes the approved architecture. Every spending item still needs the owner's authority (AGENTS.md).
 
 ## 1. Intent
