@@ -18,7 +18,7 @@ repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px)
 .book{position:relative;width:calc(var(--pw)*2);height:var(--ph);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
 .book.single{width:var(--pw)}
 .leaf{--a:0deg;position:absolute;top:0;left:50%;width:var(--pw);height:var(--ph);transform-origin:left center;transform-style:preserve-3d;transform:rotateY(0deg);transition:transform .95s cubic-bezier(.45,.05,.25,1)}
-.pg{contain:strict}
+.pg{position:absolute;inset:0;contain:layout paint}
 .leaf.turning{will-change:transform}
 .leaf.turning .shade{animation:shd .95s cubic-bezier(.45,.05,.25,1)}
 .leaf.drag .shade{opacity:var(--sh,0);animation:none}
