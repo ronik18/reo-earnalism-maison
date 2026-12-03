@@ -505,6 +505,9 @@ def drift(decided: dict, q: dict) -> list:
         if was is None:
             out.append(f"film {f.get('film')} was not in the decided quote")
             continue
+        if was.get("priced") is not False and f.get("priced") is False:
+            out.append(f"film {f.get('film')} is no longer priced ({UNPRICED}): the decided quote priced it, and its "
+                       "figures now read zero")
         for key, unit in (("figure_usd", "US$"), ("figure_cu", " CU")):
             if not isinstance(was.get(key), (int, float)):
                 out.append(f"film {f['film']}: the decision records no {key}")
@@ -513,6 +516,18 @@ def drift(decided: dict, q: dict) -> list:
                            f"{f['film']} ({UNPRICED})")
             elif f[key] > was[key] + 1e-9:
                 out.append(f"film {f['film']} {key} {f[key]:g} exceeds the decided {was[key]:g}")
+    if "accepted_incomplete" in d:   # every recorded decision says it; a hand-built one that does not says nothing here
+        accepted = set(d.get("accepted_missing") or [])
+        for line in q.get("missing") or []:
+            if line not in accepted:
+                out.append(f"a missing item the decided quote did not carry: {line}")
+        if not d["accepted_incomplete"] and q.get("complete") is False:
+            out.append("the quote is now incomplete (not every language, frame and film is priced); the owner decided a "
+                       "complete one")
+    decided_fits = d.get("fits") if isinstance(d.get("fits"), dict) else {}
+    for part, what in (("eleven", "ElevenLabs credits"), ("modal", "Modal spend"), ("colab", "Colab compute units")):
+        if (q.get(part) or {}).get("fits") is False and decided_fits.get(part, True) is not False:
+            out.append(f"{part}: {what} are OVER their cap now (they fit when the owner decided)")
     return out
 
 
@@ -583,6 +598,7 @@ def cmd_make_quote(args) -> int:
         **({"reserve": q["eleven"]["reserve"]} if "reserve" in q["eleven"] else {}),
         "films": [{k: f[k] for k in ("film", "basis", "priced", "estimate_sha256", "figure_usd", "figure_cu")} for f in q["films"]],
         **({"inputs": q["inputs"]} if "inputs" in q else {}),
+        "fits": {part: q[part]["fits"] for part in ("eleven", "modal", "colab")},
         "by": by, "quote": words, "accepted_incomplete": accepted, "accepted_missing": list(q["missing"]) if accepted else []})
     films = _film_hold_decisions(rec, q, rates, cfg, by, words)
     print(f"Recorded the owner's decision on the whole-run quote {q['sha256'][:12]} (by {by})"

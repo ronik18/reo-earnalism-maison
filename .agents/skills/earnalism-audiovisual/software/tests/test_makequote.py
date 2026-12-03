@@ -891,3 +891,80 @@ def test_existing_cast_that_cannot_be_priced_is_named(t, eled):
     cast = got["inputs"]["cast"]
     assert cast["confirmed"] is True and cast["voices"] == []
     assert not got["complete"] and any("confirmed cast cannot be priced" in m for m in got["missing"])
+
+
+# ------------------------------------------------------------------------------------------------ drift: what reopens G2
+def _decided_base(owner, eled):
+    """The owner decides a measured, complete quote; returns (decision detail, the quote on disk as a mutable copy)."""
+    t = owner
+    assert mq(t, eled, "--record", "--sha", fresh_quote(t, eled)["sha256"], "--by", "O", "--quote", "Go")[0] == 0
+    dec = makequote.decided(t.rec())
+    base = json.loads((t.root / "make" / "quote.json").read_text())
+    assert base["complete"] is True and base["films"][0]["priced"] is True and makequote.drift(dec, base) == []
+    return dec, base
+
+
+def test_drift_priced_film_becoming_unpriced(owner, eled):
+    dec, base = _decided_base(owner, eled)
+    q2 = json.loads(json.dumps(base))
+    q2["films"][0].update(priced=False, figure_usd=0.0, figure_cu=0.0)
+    reasons = makequote.drift(dec, q2)
+    assert any("film 1" in r and "no longer priced" in r for r in reasons), reasons
+
+
+def test_drift_new_missing_line(owner, eled):
+    dec, base = _decided_base(owner, eled)
+    q2 = json.loads(json.dumps(base))
+    q2["missing"] = ["film figure: not priced (a new missing line)"]
+    reasons = makequote.drift(dec, q2)
+    assert any("a new missing line" in r for r in reasons), reasons
+    # a missing line the owner already accepted is not new
+    t = owner
+    cheap = json.loads(json.dumps(base))
+    dec2 = dict(dec, accepted_incomplete=True, accepted_missing=["kept line"])
+    cheap.update(complete=False, missing=["kept line"])
+    assert not any("missing" in r for r in makequote.drift(dec2, cheap))
+
+
+def test_drift_complete_to_incomplete(owner, eled):
+    dec, base = _decided_base(owner, eled)
+    q2 = json.loads(json.dumps(base))
+    q2["complete"] = False
+    reasons = makequote.drift(dec, q2)
+    assert any("incomplete" in r for r in reasons), reasons
+
+
+@pytest.mark.parametrize("part", ["eleven", "modal", "colab"])
+def test_drift_fits_turning_over(owner, eled, part):
+    dec, base = _decided_base(owner, eled)
+    assert base[part]["fits"] is True
+    q2 = json.loads(json.dumps(base))
+    q2[part]["fits"] = False
+    reasons = makequote.drift(dec, q2)
+    assert any("OVER" in r and part in r for r in reasons), reasons
+
+
+def test_cheaper_quote_still_keeps_g2(owner, eled):
+    t = owner
+    dec, base = _decided_base(t, eled)
+    cheaper(t)
+    q1 = fresh_quote(t, eled)
+    assert q1["complete"] and all(f["priced"] for f in q1["films"]) and q1["sha256"] != base["sha256"]
+    assert makequote.drift(dec, q1) == []
+    st = derive(t)
+    assert st["gates"]["G2"]["status"] == "passed"
+
+
+def test_unbuildable_quote_past_g2_is_a_g2_wait(owner, eled):
+    t = owner
+    dec, base = _decided_base(t, eled)
+    assert derive(t)["gates"]["G2"]["status"] == "passed"
+    broken = t.d / "no-such-rates.json"          # the rates the quote prices from can no longer be read
+    err = make._refresh_quote(t.root, ["en"], broken, None, NOW, False)   # past G2: not strict, as make.run calls it
+    assert err is None
+    st = derive(t)
+    assert st["gates"]["G2"]["status"] == "waiting" and st["stage"] == "quote" and st["waiting"]["on"] == "owner"
+    assert "cannot be rebuilt" in make.next_text(st)
+    # the owner (or root) fixes the rates and the quote is rebuilt: the decided quote holds again
+    assert make._refresh_quote(t.root, ["en"], t.rates, None, NOW, False) is None
+    assert derive(t)["gates"]["G2"]["status"] == "passed"

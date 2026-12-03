@@ -568,6 +568,9 @@ def derive(root, source, langs, config, now=None) -> dict:
     # reopens by itself (its decision binds the estimate sha256).
     reasons = [] if (ev and q and decided == q["sha256"]) else (
         makequote.drift(ev["detail"], q) if ev and q else [])
+    stale = _quote_error(root) if ev and q else None   # the quote on disk is not current: it cannot be rebuilt
+    if stale:
+        reasons = [f"the whole-run quote cannot be rebuilt ({stale}), so the decided quote on disk may be out of date"] + reasons
     if not (ev and q and not reasons):
         sha_arg = q["sha256"] if q else "<sha of the printed quote>"
         if ev and q:
@@ -821,10 +824,39 @@ def _refresh_quote(root, langs, rates_path, monthly_credits, now, strict):
         old = _read_quote(root)
         if old is None or old["sha256"] != q["sha256"]:
             makequote.write(root, q)
+        _quote_error_clear(root)
     except (ValueError, OSError, cli.Stop) as e:
+        _quote_error_mark(root, f"{type(e).__name__}: {_one_line(e)}")
         if strict:
             return f"{type(e).__name__}: {_one_line(e)}"
     return None
+
+
+QUOTE_ERROR = "quote-error.json"
+
+
+def _quote_error(root):
+    """The reason the whole-run quote could not be rebuilt on the last refresh, else None."""
+    try:
+        doc = json.loads((Path(root) / "make" / QUOTE_ERROR).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return doc.get("error") if isinstance(doc, dict) and isinstance(doc.get("error"), str) else None
+
+
+def _quote_error_mark(root, why) -> None:
+    """Remember that make/quote.json is stale because the quote cannot be built now (derive never passes G2 on it)."""
+    try:
+        makestate._atomic_write(Path(root) / "make" / QUOTE_ERROR, json.dumps({"error": why}, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+
+
+def _quote_error_clear(root) -> None:
+    try:
+        (Path(root) / "make" / QUOTE_ERROR).unlink()
+    except OSError:
+        pass
 
 
 def _merge_inputs(st, old, root) -> dict:
