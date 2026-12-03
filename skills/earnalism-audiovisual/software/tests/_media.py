@@ -1,8 +1,11 @@
 """Shared ffmpeg fixture helpers for mix/film tests."""
+import functools
+import platform
 import subprocess
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 
 def ff(*args):
@@ -34,3 +37,21 @@ def samples(path: Path) -> np.ndarray:
 
 def rms_db(x: np.ndarray) -> float:
     return 20 * np.log10(max(float(np.sqrt(np.mean(x ** 2))), 1e-9))
+
+
+@functools.lru_cache(maxsize=None)
+def toolchain_fingerprint() -> dict:
+    """What the bytes of generated audio depend on: numpy, the ffmpeg build (its first version line) and Python
+    major.minor. A byte pin of generated audio is recorded with this and applies only where it is equal."""
+    first = subprocess.run(["ffmpeg", "-version"], check=True, capture_output=True,
+                           text=True).stdout.splitlines()[0]
+    return {"numpy": np.__version__, "ffmpeg": first,
+            "python": ".".join(platform.python_version_tuple()[:2])}
+
+
+def skip_unless_recorded_toolchain(recorded: dict):
+    """Skip (never silently pass) a byte pin of audio computed on another toolchain than the one that froze it."""
+    now = toolchain_fingerprint()
+    if now != recorded:
+        pytest.skip(f"byte pin recorded on toolchain {recorded}; this run is on {now}: the audio bytes of another "
+                    "numpy/ffmpeg build legitimately differ (determinism and structure are still asserted)")

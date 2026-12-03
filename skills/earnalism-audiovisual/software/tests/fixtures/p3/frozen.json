@@ -513,7 +513,12 @@
    "voice_over_music_db": 17.0,
    "voice_sha256": "44701c3d22a10f34a16904926db5ab8073b3eb58566da4b18c5746fa234b965e"
   },
-  "mix_wav_sha256": "455dbf5736cb29d8033bc249f990e1b3c21b57904112fc5ec4368c891d123892"
+  "mix_wav_sha256": "455dbf5736cb29d8033bc249f990e1b3c21b57904112fc5ec4368c891d123892",
+  "toolchain": {
+   "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+   "numpy": "2.5.3",
+   "python": "3.13"
+  }
  },
  "stills_bundle": {
   "job_id": "stills-frozen",

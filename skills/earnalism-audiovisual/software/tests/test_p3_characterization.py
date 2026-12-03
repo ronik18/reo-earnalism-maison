@@ -34,7 +34,7 @@ def sha(b: bytes) -> str:
 
 
 # ------------------------------------------------------------------------------------------------ the computations
-def scene_mix_result(d: Path) -> dict:
+def scene_mix_result(d: Path, steer=None) -> dict:
     """cue.scene_mix over the tests/_media fixture stems, cuts and peak: the sha256 of the written mix and its
     measurements (the paths and the bed's name are the temp dir's, so only their content is kept)."""
     stems = d / "stems"
@@ -46,7 +46,7 @@ def scene_mix_result(d: Path) -> dict:
     ff("-f", "lavfi", "-i", f"aevalsrc=0.3*sin(2*PI*220*t)*lt(mod(t\\,3)\\,1.8):s=48000:d={TOTAL}", "-ac", "1", str(voice))
     out = d / "mix.wav"
     r = cue.scene_mix(voice, list(CUTS), PEAK_AT, {k: stems / f"{k}.wav" for k in ("drone", "solo", "phrase")},
-                      [], [], out, TOTAL)
+                      [], [], out, TOTAL, steer)
     meta = {k: v for k, v in r.items() if k != "bed"}
     return {"mix_wav_sha256": sha(out.read_bytes()), "bed_wav_sha256": sha(Path(r["bed"]).read_bytes()), "mix": meta}
 

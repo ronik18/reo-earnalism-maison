@@ -16,7 +16,8 @@ from eav import budget, cli, colab_jobs, compose, cue, eleven, makeinputs, orche
 from eav.record import Record
 
 from tests._makeharness import network_blocked
-from tests._media import ff
+from tests import _media as media
+from tests._media import ff, skip_unless_recorded_toolchain
 from tests.test_cli import run
 from tests.test_colab_jobs import RATES
 from tests.test_makequote import eled, inputs_for, rates_copy, reconfirm, t  # noqa: F401  (fixtures)
@@ -123,12 +124,50 @@ def test_stills_stale_confirmation_gives_no_prefix(t):
         stills_bundle(t)
 
 
+def _mix_in(tmp_path, name, **kw):
+    d = tmp_path / name
+    d.mkdir()
+    return scene_mix_result(d, **kw)
+
+
+def test_no_arc_mix_deterministic_and_unchanged_by_p3(tmp_path):
+    """Any toolchain: two runs of the no-arc mix are byte-identical, and the no-arc call is byte-identical to the run
+    with every steer/arc input explicitly absent (compared with fresh runs in this environment)."""
+    a, b = _mix_in(tmp_path, "a"), _mix_in(tmp_path, "b")
+    c = _mix_in(tmp_path, "c", steer=cue.Steer())
+    assert a == b                                                   # determinism: mix, bed and every measurement
+    assert a == c                                                   # no steer/arc input: nothing moves
+    assert a["mix"]["bed_sha256"] == a["bed_wav_sha256"]
+
+
+def test_no_arc_mix_structure_matches_frozen(tmp_path):
+    """Any toolchain: the measurements and margins equal the frozen ones, the audio-analysis floats within 0.05 dB.
+    The file hashes (bed_sha256, voice_sha256) are bytes of the toolchain, the byte pin's business."""
+    got, want = _mix_in(tmp_path, "a")["mix"], frozen()["scene_mix"]["mix"]
+    assert set(got) == set(want)
+    for k in want:
+        if k.endswith("_sha256"):
+            assert len(got[k]) == 64
+        else:
+            assert got[k] == pytest.approx(want[k], abs=0.05), k
+
+
 def test_no_arc_mix_byte_identical(tmp_path):
-    """cue.scene_mix on the Task 1 fixture: no arc, and no confirmed input anywhere, is the frozen sha."""
-    got = scene_mix_result(tmp_path)
+    """cue.scene_mix on the Task 1 fixture: no arc, and no confirmed input anywhere, is the frozen sha. The bytes are
+    those of the numpy/ffmpeg build that froze them, so the pin applies only on the recorded toolchain."""
     want = frozen()["scene_mix"]
+    skip_unless_recorded_toolchain(want["toolchain"])
+    got = scene_mix_result(tmp_path)
     assert got["mix_wav_sha256"] == want["mix_wav_sha256"] and got["bed_wav_sha256"] == want["bed_wav_sha256"]
     assert got["mix"] == want["mix"]
+
+
+def test_byte_pin_is_skipped_on_another_toolchain(monkeypatch):
+    other = {**media.toolchain_fingerprint(), "ffmpeg": "ffmpeg version 0.0-other"}
+    monkeypatch.setattr(media, "toolchain_fingerprint", lambda: other)
+    with pytest.raises(pytest.skip.Exception) as e:
+        skip_unless_recorded_toolchain(frozen()["scene_mix"]["toolchain"])
+    assert "0.0-other" in str(e.value) and "6.1.1" in str(e.value)
 
 
 # ------------------------------------------------------------------------------------------------ score-arc command
