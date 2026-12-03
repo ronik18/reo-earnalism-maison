@@ -3,14 +3,18 @@ on a blocking item; nothing the report says ever passes G5, and make never write
 that was not marked P5-aware keeps its G5 word for word (the committed goldens)."""
 import ast
 import json
+import subprocess
 from pathlib import Path
+from unittest import mock
 
 import pytest
 
 import eav
-from eav import cli, make, makereview, makestate, rubric
+from eav import cli, film, filmreel, make, makereview, makestate, promo, rubric, trailer
 from eav.record import Record
+from tests import _makeharness
 from tests._makeharness import Harness, OWNER
+from tests.test_make_golden import assert_matches_golden
 from tests.test_p5_characterization import frozen
 
 GIANT, BNEN = "the-selfish-giant", "thakurda-bnen"
@@ -68,10 +72,12 @@ def test_ready_report_still_waits_g5(tmp_path):
     assert st["review"]["en"]["rubric"]["verdict"] == "ready_for_owner" and "review" not in st["waiting"]
     rec = Record.load(h.root)
     assert not [e for e in rec.data["events"] if (e["stage"], e["result"]) == ("episodes", "owner_approved")]
-    # only the owner's approval passes it
+    # only the owner's approval passes it (Task 11: the promo drafts' owner review then stands before G6)
+    h.models_imported()
     h.actors.owner("G5")
     row = h.step()
-    assert row["gate"] == "G6" and state_of(h)["gates"]["G5"]["status"] == "passed"
+    assert (row["gate"], row["waiting_on"]) == (None, "owner") and "--slot promo" in row["next"]
+    assert state_of(h)["gates"]["G5"]["status"] == "passed" and state_of(h)["gates"]["G6"]["status"] != "passed"
 
 
 def test_forged_report_never_passes_g5(tmp_path):
@@ -233,3 +239,214 @@ def test_a_derived_film_without_its_label_blocks_its_g5(tmp_path):
     with pytest.raises(AssertionError):
         h.actors._cli("make-review", "--root", h.root_of("en"), "--slot", "rubric", "--target", "film-01", "--record",
                       "--sha", report_of(h.root_of("en"))[1], "--waive", "label.ai_translation", "--by", OWNER, "--quote", "x")
+
+
+# ------------------------------------------------------------------------------------------------ the promo drafts (Task 11)
+LABEL = makestate.AI_LABEL
+NEW_REFUSED = ("--waive", "social", "bundle-film", "r2-upload", "r2-probe")
+
+
+def promo_wait(lang=None):
+    """The drive stops at the owner's review of `lang`'s drafts (None: the source's)."""
+    return lambda r: r["waiting_on"] == "owner" and r["gate"] is None and "--slot promo" in r["next"] \
+        and r.get("lang") == lang
+
+
+def promo_events(root, kind=make.PROMO_DRAFTED_EVENT):
+    return [e["detail"] for e in Record.load(root).data["events"] if (e["stage"], e["result"]) == kind]
+
+
+def owner_text(h, root, lang, n, sha):
+    cmd = (f"{cli.PROG} make-review --root {root} --slot promo --lang {lang} --record --sha {sha} --by <owner> "
+           "--quote \"<the owner's words>\"")
+    return (f"The owner reviews the drafts in {root / 'make' / 'promo' / lang / f'draft-{n:03d}'} (nothing is uploaded, "
+            f"staged or published): `{cmd}`")
+
+
+def test_drafts_follow_g5_and_wait_owner(tmp_path):
+    h = Harness(tmp_path, GIANT, p5=True)
+    g5 = h.drive(until_gate="G5")[-1]
+    row = h.step()   # the owner has not watched: nothing is cut, and G5 still waits on the owner
+    assert (row["stage"], row["gate"], row["waiting_on"], row["next"]) == (g5["stage"], "G5", "owner", g5["next"])
+    assert not (h.root / "make" / "promo").exists() and not promo_events(h.root)
+    h.models_imported()
+    h.actors.owner("G5")
+    row = h.step()
+    d = h.root / "make" / "promo" / "en"
+    assert [p.name for p in d.iterdir()] == ["draft-001"]
+    files = {p.name for p in (d / "draft-001").iterdir()}
+    assert {"trailer.mp4", "reel.mp4", "reel.vtt", "reel-post.txt", "thumbnail.png", "promo.json", "promo.sha256"} <= files
+    doc, sha = promo.current(h.root, "en")
+    assert doc["status"] == "draft" and doc["problems"] == [] and set(doc["assets"]) == set(promo.KINDS)
+    assert (doc["role"], doc["label"], doc["n"]) == ("source", None, 1)
+    assert doc["film"]["mp4_sha256"] == promo.film_source(Record.load(h.root), h.root, "film-01")["mp4_sha256"]
+    for a in doc["assets"].values():
+        assert promo.sha256_file(d / "draft-001" / a["file"]) == a["sha256"] and "label" not in a
+    assert (row["stage"], row["gate"], row["waiting_on"]) == ("publish", None, "owner")
+    assert row["next"] == owner_text(h, h.root, "en", 1, sha)
+    st = state_of(h)
+    assert st["waiting"]["review"] == "promo" and st["gates"]["G5"]["status"] == "passed"
+    assert st["gates"]["G6"]["status"] == "open" and st["gates"]["G6"]["evidence"] is None
+    assert st["review"]["en"]["promo"] == {"path": "make/promo/en/draft-001/promo.json", "sha256": sha, "status": "draft"}
+    assert [(e["lang"], e["n"], e["sha256"], e["status"]) for e in promo_events(h.root)] == [("en", 1, sha, "draft")]
+    assert not promo_events(h.root, makereview.PROMO_EVENT)          # make never records the owner's review
+    # the next run cuts nothing again: the drafts wait for the owner as they are; nor does the operator's `promo`
+    assert h.step() == {**row, "run": row["run"] + 1}
+    out = h.actors._cli("promo", "--root", h.root)
+    assert "are not stale; nothing is cut again" in out and sha in out and "--slot promo" in out.splitlines()[-1]
+    assert [p.name for p in d.iterdir()] == ["draft-001"] and len(promo_events(h.root)) == 1
+
+
+def test_review_of_drafts_is_not_g6(tmp_path):
+    h = Harness(tmp_path, GIANT, p5=True)
+    rows = h.drive(until_gate="G6", stop=promo_wait())
+    assert not [r for r in rows if r["gate"] == "G6"]                  # no G6 row before the owner's review
+    sha = promo.current(h.root, "en")[1]
+    h.owner_reviews_promo(rows[-1]["next"])
+    assert [e["manifest_sha256"] for e in promo_events(h.root, makereview.PROMO_EVENT)] == [sha]
+    rows = h.drive(until_gate="G6")
+    g6 = [r for r in rows if r["gate"] == "G6"]
+    want = [w for w in frozen()["waiting"][GIANT] if w["gate"] == "G6"]
+    assert [(r["stage"], r["gate"], r["waiting_on"]) for r in g6] == [(w["stage"], w["gate"], w["waiting_on"]) for w in want]
+    assert [r["next"].replace(str(h.root), "<ROOT>") for r in g6] == [w["waiting"]["next"] for w in want]
+    assert rows[-1]["waiting_on"] == "owner" and "evidence.draft.json" in rows[-1]["next"]   # the frozen rights_clearance row
+    assert not [r for r in rows if "--slot promo" in r["next"]]       # the review is not asked again
+    st = state_of(h)
+    assert st["gates"]["G6"]["status"] == "waiting" and st["gates"]["G6"]["evidence"] is None   # G6 stays the owner's
+    assert "review" not in st["waiting"]
+
+
+def test_blocked_draft_waits_root(tmp_path):
+    h = Harness(tmp_path, GIANT, p5=True)
+    h.drive(until_gate="G5")
+    h.models_imported()
+    h.actors.owner("G5")
+    film_dir = h.root / "film" / "film-01"
+    job = json.loads((film_dir / "audio" / "f01s001.mix.json").read_text(encoding="utf-8"))["stems_job"]
+    lic = h.root / "music" / job / "licences.json"
+    kept = json.loads(lic.read_text(encoding="utf-8"))
+    stem = sorted(kept)[0]
+    lic.write_text(json.dumps({k: v for k, v in kept.items() if k != stem}), encoding="utf-8")   # one record removed
+    row = h.step()
+    assert (row["stage"], row["gate"], row["waiting_on"]) == ("publish", None, "root")
+    assert stem in row["next"] and "blocked" in row["next"] and "nothing is uploaded" in row["next"].lower()
+    doc, sha = promo.current(h.root, "en")
+    assert doc["status"] == "blocked" and doc["assets"] == {} and any(stem in p for p in doc["problems"])
+    draft = h.root / "make" / "promo" / "en" / "draft-001"
+    assert sorted(p.name for p in draft.iterdir()) == ["promo.json", "promo.sha256"]   # no media in a blocked draft
+    st = state_of(h)
+    assert st["waiting"]["review"] == "promo" and st["review"]["en"]["promo"]["status"] == "blocked"
+    with pytest.raises(AssertionError):   # a blocked draft is fixed, never reviewed
+        h.actors._cli("make-review", "--root", h.root, "--slot", "promo", "--lang", "en", "--record", "--sha", sha,
+                      "--by", OWNER, "--quote", "x")
+    assert h.step()["waiting_on"] == "root" and len(promo_events(h.root)) == 1   # held, not cut again for nothing
+    lic.write_text(json.dumps(kept), encoding="utf-8")   # root restores the record: make cuts the next draft
+    row = h.step()
+    doc, sha = promo.current(h.root, "en")
+    assert (doc["n"], doc["status"]) == (2, "draft") and row["next"] == owner_text(h, h.root, "en", 2, sha)
+
+
+def test_changed_film_reopens_review(tmp_path):
+    h = Harness(tmp_path, GIANT, p5=True)
+    rows = h.drive(until_gate="G6", stop=promo_wait())
+    old = promo.current(h.root, "en")[1]
+    h.owner_reviews_promo(rows[-1]["next"])
+    assert h.step()["gate"] == "G6"
+    # the film is assembled again (the stub assembly, with other bytes), so the owner's G5 no longer binds it
+    real = _makeharness.tiny_video
+
+    def other_bytes(path, seconds, disclosed=False, sound=None):
+        real(path, seconds, disclosed=disclosed, sound=sound)
+        again = Path(path).with_name("again.mp4")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-map", "0", "-c", "copy", "-map_metadata", "0",
+                        "-metadata", "title=assembled again", str(again)], check=True)
+        again.replace(path)
+    argv = [c for c in h.runner.calls if c[0] == "film" and "--scene" not in c][-1]
+    with mock.patch.object(_makeharness, "tiny_video", other_bytes):
+        h.runner(argv)
+    mp4 = h.root / "film" / "film-01" / "film-01.mp4"
+    assert promo.stale(h.root, "en", Record.load(h.root))             # the drafts are of the old cut
+    rows = h.drive(until_gate="G6", stop=promo_wait())
+    assert [r for r in rows if r["gate"] == "G5" and r["waiting_on"] == "owner"]   # the owner watched the new cut
+    doc, sha = promo.current(h.root, "en")
+    assert doc["n"] == 2 and sha != old and rows[-1]["next"] == owner_text(h, h.root, "en", 2, sha)
+    assert doc["film"]["mp4_sha256"] == promo.sha256_file(mp4)
+    assert makereview.promo_reviewed(Record.load(h.root), "en", old) and not makereview.promo_reviewed(
+        Record.load(h.root), "en", sha)                                   # the old review does not carry over
+    assert not [r for r in rows if r["gate"] == "G6"]
+
+
+def test_make_never_runs_publish_commands(tmp_path):
+    calls = []
+    real = make._call
+
+    def spy(argv, runner, confirmed_cast=False):
+        calls.append([str(a) for a in argv])
+        return real(argv, runner, confirmed_cast=confirmed_cast)
+    h = Harness(tmp_path, GIANT, p5=True)
+    with mock.patch.object(make, "_call", spy):
+        rows = h.drive(until_gate="G6", stop=promo_wait())
+        h.owner_reviews_promo(rows[-1]["next"])
+        h.drive(until_gate="G6")
+    assert calls and all(c[0] in make.MAKE_ALLOWED for c in calls)
+    every = calls + h.runner.calls
+    assert not [c for c in every if c[0] in ("make-review", "social", "bundle-film", "r2-upload", "r2-probe", "promo")]
+    assert not [c for c in every if "--waive" in c or "--record" in c]
+    assert (h.root / "make" / "promo" / "en" / "draft-001" / "promo.json").is_file()   # cut in-process, not by a command
+    for name in NEW_REFUSED:
+        assert name in make.MAKE_REFUSED and name not in make.MAKE_ALLOWED
+        with pytest.raises(ValueError):
+            make.check_argv([name, "--root", "r"])
+        with pytest.raises(ValueError):
+            make.check_argv(["score", "job", "--root", "r", name])
+    with pytest.raises(ValueError):
+        make.check_argv(["adopt", "--spec", "s", "--root", "r", "--waive=label.disclosure"])
+
+
+def test_derived_language_drafts_labelled(tmp_path):
+    h = Harness(tmp_path, BNEN, langs=("bn", "en"), p5=True)
+    rows = h.drive(until_gate="G6", max_runs=60, stop=promo_wait("en"))
+    assert rows[-1]["lang"] == "en" and rows[-1]["next"].startswith(f"en ({LABEL}): The owner reviews the drafts")
+    child = h.root_of("en")
+    en, en_sha = promo.current(child, "en")
+    bn, _ = promo.current(h.root, "bn")
+    assert rows[-1]["next"] == f"en ({LABEL}): " + owner_text(h, child, "en", 1, en_sha)
+    line = film.label_line(LABEL, "en")
+    # en: the manifest and every asset carry the label (Tasks 8-10 checks, on the drafts make cut)
+    assert (en["role"], en["label"], en["status"]) == ("translation", LABEL, "draft")
+    assert all(a["label"] == LABEL for a in en["assets"].values()) and set(en["assets"]) == set(promo.KINDS)
+    d = child / "make" / "promo" / "en" / "draft-001"
+    mp4 = promo.film_source(Record.load(child), child, "film-01")["mp4"]
+    assert "label" not in json.loads((d / "cards" / "cards.json").read_text(encoding="utf-8"))   # drawn once, on END
+    segs = [{k: s[k] for k in ("t0", "t1")} for s in en["assets"]["trailer"]["segments"]]
+    g = trailer.graph(mp4, segs, d / "cards", label=LABEL, language="en", role="translation")
+    assert line in g["video"] and g["video"].count("drawtext") == 1
+    vtt = (d / "reel.vtt").read_text(encoding="utf-8").split("\n")
+    assert vtt[0] == "WEBVTT" and vtt[2] == f"NOTE {line}"
+    rsegs = [{k: s[k] for k in ("t0", "t1")} for s in en["assets"]["reel"]["segments"]]
+    g = filmreel.graph(mp4, rsegs, d / "cards", label=LABEL, language="en", role="translation")
+    assert line in g["video"] and g["video"].count("drawtext") == 1
+    assert promo.probe(d / "reel.mp4")["subtitles"] == ["mov_text"]
+    assert (d / "reel-post.txt").read_text(encoding="utf-8").rstrip("\n").endswith(line)
+    th = json.loads((d / "thumbnail.json").read_text(encoding="utf-8"))
+    assert th["label"] == line and th["strings"][-1] == line
+    # bn (the source): none
+    assert (bn["role"], bn["label"], bn["status"]) == ("source", None, "draft")
+    assert all("label" not in a for a in bn["assets"].values())
+    b = h.root / "make" / "promo" / "bn" / "draft-001"
+    assert "NOTE" not in (b / "reel.vtt").read_text(encoding="utf-8")
+    assert json.loads((b / "thumbnail.json").read_text(encoding="utf-8"))["label"] is None
+    assert LABEL not in (b / "reel-post.txt").read_text(encoding="utf-8")
+    # one review per language: the source's review does not stand for en
+    reviewed = promo_events(h.root, makereview.PROMO_EVENT) + promo_events(child, makereview.PROMO_EVENT)
+    assert [e["lang"] for e in reviewed] == ["bn"]
+    assert not makereview.promo_reviewed(Record.load(child), "en", en_sha)
+
+
+def test_pre_p5_title_has_no_promo_stage(tmp_path):
+    h = Harness(tmp_path, GIANT)   # p5=False: walked as a title that existed before P5
+    rows = h.drive(until_gate="G6", max_runs=80)
+    assert_matches_golden(h, rows)
+    assert not [r for r in rows if "--slot promo" in r["next"] or "promo drafts" in r["next"]]
+    assert not (h.root / "make" / "promo").exists() and not promo_events(h.root)
+    assert "review" not in state_of(h)

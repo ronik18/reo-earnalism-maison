@@ -28,6 +28,8 @@ SPEC_SCHEMA = "eav.promo-spec/1"
 DIR = "make/promo"
 CODE_VERSION = "promo-1"
 KINDS = ("trailer", "reel", "thumbnail")
+BUILD_PROBLEM = "build: "   # a reason the drafts could not be cut other than a source's licence (a manifest problem prefix)
+CUT_PROBLEM = BUILD_PROBLEM + "the drafts cannot be cut: "   # the cut itself failed (retried only once an input changes)
 STATUSES = ("draft", "blocked")
 MANIFEST, MANIFEST_SHA = "promo.json", "promo.sha256"
 SPEC_PATH = Path(__file__).resolve().parents[2] / "references" / "promo.json"
@@ -349,16 +351,19 @@ def _walk_keys(node):
             yield from _walk_keys(v)
 
 
-def manifest(rec, root, target, lang, *, role, label, used, assets, rubric=None, n=1, spec_path=None) -> dict:
+def manifest(rec, root, target, lang, *, role, label, used, assets, rubric=None, n=1, spec_path=None,
+             problems=()) -> dict:
     """The `eav.promo-draft/1` document. The sources are re-verified here: on any problem the status is `blocked`, the
     problems are listed and NO asset is listed (a blocked draft has no media). `assets` is {kind: entry} for kinds in
-    KINDS; a derived language's entries each carry the label. `rubric` is the rubric report's path under `root`."""
+    KINDS; a derived language's entries each carry the label. `rubric` is the rubric report's path under `root`.
+    `problems` are further reasons the drafts could not be cut (`build`'s, each starting with BUILD_PROBLEM)."""
     require_label(role, label)
     bad = sorted(set(assets) - set(KINDS))
     if bad:
         raise ValueError(f"unknown promo asset kind(s) {bad}; the kinds are {list(KINDS)}")
     src = film_source(rec, root, target)
-    rows, problems = _check(root, used)
+    rows, found = _check(root, used)
+    problems = found + [str(p) for p in problems]
     listed = {} if problems else {k: {**v, **({"label": label} if label else {})} for k, v in sorted(assets.items())}
     doc = {"schema": SCHEMA, "n": n, "lang": lang, "role": role, "label": label,
            "film": {"mp4_sha256": src["mp4_sha256"], "target": target, "g5_event": src["g5_event"]},
@@ -461,3 +466,200 @@ def stale(root, lang, rec) -> list:
         if not p.is_file() or sha256_file(p) != a["sha256"]:
             out.append(f"asset {k}: {a['file']} changed or is missing")
     return out
+
+
+# ----------------------------------------------------------------------------------------------- the build
+def picture_root(rec, root) -> Path:
+    """The root whose pictures the film shows: its own, or for a derived language's child root (an AI translation) the
+    source root it was derived from (a derived film adopts the source's pictures and makes no shot of its own)."""
+    src = rec.data.get("source") or {}
+    d = src.get("derived_from")
+    if src.get("ai_translation") is True and isinstance(d, dict) and d.get("root"):
+        return (Path(root) / d["root"]).resolve()
+    return Path(root)
+
+
+def film_text(root, target, scenes) -> tuple:
+    """(timing, units) of the finished film: its clause timing on the FILM timeline (film/<target>/timing.json, written
+    by the assembly) and each clause's words (the scenes' measured clauses, keyed as the assembly keys them)."""
+    cli = _cli()
+    fdir = Path(root) / "film" / target
+    try:
+        timing = _json(fdir / "timing.json")["units"]
+    except (OSError, ValueError, KeyError, TypeError):
+        raise ValueError(f"{fdir / 'timing.json'} cannot be read: the film's clause timing is what the cut follows") from None
+    units = [{"unit_key": f"{sid}-{i:03d}", "text": c["text"]} for sid in scenes
+             for i, c in enumerate(cli._scene_clauses(fdir, sid), 1)]
+    if [t["unit_key"] for t in timing] != [u["unit_key"] for u in units]:
+        raise ValueError(f"{fdir / 'timing.json'} is not the timing of the film's clauses: the film is assembled again first")
+    return timing, units
+
+
+def _render(rec, root, lang, target, out, *, role, label, still, scores, title, spec_doc) -> dict:
+    """Cut the three drafts into `out` from the owner-watched film: {kind: manifest entry}. Raises ValueError (or a process
+    error) on anything that does not fit; the caller removes what was written."""
+    from . import filmreel, thumbnail, trailer
+    src = film_source(rec, root, target)
+    arts = [a for a in rec.data["artifacts"] if a["kind"] == "film" and a["meta"].get("target") == target]
+    meta = arts[-1]["meta"]
+    if not meta.get("shot_spans"):
+        raise ValueError(f"the film of {target} records no shot spans: the drafts follow its shots")
+    fdir = Path(root) / "film" / target
+    shots = trailer.scored_shots(meta["shot_spans"], scores)
+    plan = episodes.read_plan(fdir)
+    if plan is None:
+        raise ValueError(f"{fdir} has no episodes plan: the drafts never give away the resolution, which it names")
+    timing, units = film_text(root, target, meta.get("scenes") or [])
+    try:
+        own = _json(fdir / "cards" / "cards.json")
+        card_title, author = own["title"], own["author"]
+    except (OSError, ValueError, KeyError, TypeError):
+        raise ValueError(f"{fdir / 'cards' / 'cards.json'} cannot be read: the drafts carry only the film's own cards") from None
+    cards_dir = Path(out) / "cards"
+    film.cards(card_title, author, cards_dir, label=None, language=lang)   # the label is drawn once, on the END card
+    assets = {}
+    segs = trailer.plan(timing, shots, plan, spec_doc)
+    tr = trailer.render(src["mp4"], segs, cards_dir, Path(out) / "trailer.mp4", label=label, language=lang, role=role,
+                        spec=spec_doc)
+    assets["trailer"] = {"file": "trailer.mp4", "sha256": tr["sha256"], "segments": tr["segments"],
+                         "cards": "cards/cards.json", "seconds": tr["seconds"], "lufs": tr["lufs"],
+                         "true_peak": tr["true_peak"]}
+    rsegs = filmreel.plan(timing, shots, plan, spec_doc)
+    vtt = Path(out) / "reel.vtt"
+    vtt.write_text(filmreel.captions(timing, units, lang, rsegs, label=label, spec=spec_doc), encoding="utf-8")
+    rl = filmreel.render(src["mp4"], rsegs, vtt, cards_dir, Path(out) / "reel.mp4", label=label, language=lang, role=role,
+                         spec=spec_doc)
+    lines = [ln for _, _, _, cue_lines in filmreel.cues_of(timing, units, lang, rsegs) for ln in cue_lines]
+    post = Path(out) / "reel-post.txt"
+    post.write_text(filmreel.post_text(title, lines, label=label, language=lang), encoding="utf-8")
+    assets["reel"] = {"file": "reel.mp4", "sha256": rl["sha256"], "captions": "reel.vtt",
+                      "captions_sha256": rl["captions_sha256"], "post": "reel-post.txt", "post_sha256": sha256_file(post),
+                      "segments": rl["segments"], "width": rl["width"], "height": rl["height"], "seconds": rl["seconds"],
+                      "lufs": rl["lufs"], "true_peak": rl["true_peak"]}
+    th = thumbnail.render(still["path"], title, Path(out) / "thumbnail.png", label=label, language=lang, role=role,
+                          spec=spec_doc)
+    assets["thumbnail"] = {"file": "thumbnail.png", "sha256": th["sha256"], "meta": "thumbnail.json",
+                           "still": {"job_id": still["job_id"], "key": still["key"], "sha256": still["sha256"]},
+                           "title": th["title"], "size": th["size"]}
+    return assets
+
+
+def _clear(out) -> None:
+    """Remove what a failed cut left in its own new draft folder (only there): a blocked draft holds no media."""
+    import shutil
+    for p in Path(out).iterdir():
+        if p.is_dir():
+            shutil.rmtree(p)
+        elif p.name not in (MANIFEST, MANIFEST_SHA):
+            p.unlink()
+
+
+def _inputs(rec, root, target, lang) -> dict:
+    """What the drafts of `target` are cut from, read now: {used, still, title, scores, role, label, problems}. `used` is
+    used_of's sources plus the thumbnail's owner-picked still (so its licence is re-verified too); `problems` are the
+    reasons the inputs fall short (no picked still, no title), each starting with BUILD_PROBLEM."""
+    from . import shotscore, thumbnail
+    from .record import Record
+    root = Path(root)
+    translation = (rec.data.get("source") or {}).get("ai_translation") is True
+    role, label = ("translation", makestate.AI_LABEL) if translation else ("source", None)
+    used = used_of(rec, root, target)
+    pic_root = picture_root(rec, root)
+    pic_rec = rec if pic_root == root else Record.load(pic_root)
+    scores = shotscore.read_scores(pic_root, int(str(target).rpartition("-")[2]))
+    problems, still, title = [], None, None
+    try:
+        still = thumbnail.pick(pic_rec, pic_root, target, scores)
+    except (ValueError, _cli().Stop) as e:
+        problems.append(f"{BUILD_PROBLEM}the thumbnail has no still: {' '.join(str(e).split())}")
+    if still is not None and not any(s.get("key") == still["key"] and s.get("sha256") == still["sha256"]
+                                     for s in used["stills"]):
+        used["stills"].append({"key": still["key"], "job_id": still["job_id"], "sha256": still["sha256"],
+                               "path": still["path"], "repo": _repo_of(pic_rec, still["job_id"])})
+    try:
+        title = thumbnail.title_of(root, lang, derived=translation)
+    except ValueError as e:
+        problems.append(f"{BUILD_PROBLEM}{' '.join(str(e).split())}")
+    return {"used": used, "still": still, "title": title, "scores": scores, "role": role, "label": label,
+            "problems": problems}
+
+
+def recheck(rec, root, target, lang) -> list:
+    """The problems a draft of `target` would be blocked on now, in a manifest's order (the licence re-check, then the
+    inputs'), without cutting anything: what a blocked manifest's problems are compared with, apart from CUT_PROBLEM ones
+    (a cut that failed is tried again only when something it was made from changed: `stale`)."""
+    got = _inputs(rec, root, target, lang)
+    return sources_problems(rec, root, target, got["used"]) + got["problems"]
+
+
+def build(rec, root, lang, target, spec_path=None) -> tuple:
+    """Cut a trailer, a vertical reel and a thumbnail of `target` (the film the owner watched: G5 in force) into the
+    next new `make/promo/<lang>/draft-NNN/` and write its manifest; returns (manifest path, sha256). Local files only:
+    nothing is generated, uploaded, staged or published. Every stem and still (the thumbnail's owner-picked still
+    included) is re-verified first: on any problem the manifest is `blocked`, names each problem and holds no media.
+    A cut that does not fit (too little film, no owner-picked still, a gate missed) is `blocked` the same way. A derived
+    language (an AI-translation child root) is labelled on the manifest and on every asset."""
+    root = Path(root)
+    film_source(rec, root, target)   # no draft of a film the owner has not watched
+    got = _inputs(rec, root, target, lang)
+    used, still, title, scores = got["used"], got["still"], got["title"], got["scores"]
+    role, label = got["role"], got["label"]
+    problems = sources_problems(rec, root, target, used) + got["problems"]
+    out = draft_dir(root, lang)
+    n = int(_DRAFT.fullmatch(out.name)[1])
+    report = Path("make") / "review" / f"rubric-{target}.json"
+    rubric_rel = report.as_posix() if (root / report).is_file() else None
+    assets = {}
+    if not problems:
+        try:
+            assets = _render(rec, root, lang, target, out, role=role, label=label, still=still, scores=scores,
+                             title=title, spec_doc=spec(spec_path))
+        except (ValueError, OSError, subprocess.CalledProcessError) as e:
+            _clear(out)
+            assets, problems = {}, [f"{CUT_PROBLEM}{' '.join(str(e).split())}"]
+    doc = manifest(rec, root, target, lang, role=role, label=label, used=used, assets=assets, rubric=rubric_rel, n=n,
+                   spec_path=spec_path, problems=[p for p in problems if p.startswith(BUILD_PROBLEM)])
+    if doc["status"] == "blocked":
+        _clear(out)
+    return write_manifest(out, doc)
+
+
+def cmd_promo(args) -> int:
+    """eav promo --root R [--lang L] [--target film-NN]: the in-process build make runs, for an operator by hand. It
+    cuts a new draft only when there is no current one (or it is stale), prints the manifest, and names the owner's
+    review command; it records no review and passes no gate."""
+    from . import makereview
+    cli = _cli()
+    rec = cli._record(args.root)
+    root = rec.root
+    own = (rec.data.get("source") or {}).get("language")
+    lang = args.lang or own
+    if lang != own:
+        raise cli.Stop(f"--lang {lang} is not this root's language ({own}); a derived language's drafts are cut in its "
+                       "own child root", f"{cli.PROG} promo --root <the {lang} root> --lang {lang}")
+    target = args.target or cli._film_target(1)
+    try:
+        film_source(rec, root, target)
+    except ValueError as e:
+        raise cli.Stop(str(e), f"the owner watches {target} first ({cli.PROG} episodes --root {root} --approve ...)") from e
+    try:
+        got = current(root, lang)
+    except ValueError:
+        got = None
+    if got is not None and got[0]["film"]["target"] == target and not stale(root, lang, rec) \
+            and got[0]["status"] == "draft":
+        doc, sha = got
+        print(f"promo: the current {lang} drafts (draft {doc['n']}, manifest sha256 {sha}) are not stale; nothing is cut "
+              "again")
+    else:
+        path, sha = build(rec, root, lang, target)
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+        print(f"promo: cut the {lang} drafts of {target} into {Path(path).parent} (manifest sha256 {sha}, status "
+              f"{doc['status']}); local files only: nothing leaves this machine")
+    for kind, a in sorted((doc.get("assets") or {}).items()):
+        print(f" {kind}: {a['file']} sha256 {a['sha256']}")
+    for p in doc.get("problems") or []:
+        print(f" PROBLEM: {p}")
+    print("Next: " + (f"the owner reviews the drafts: {makereview.owner_command(root, 'promo', lang=lang, sha=sha)}"
+                      if doc["status"] == "draft" else "root fixes each problem above, then cuts the drafts again"))
+    return 0

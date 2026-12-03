@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import (cli, compose, eleven, episodes, langedit, langtext, makeinputs, makequote, makereview, makestate, narrloop,
-               narrorder, orchestrate, rubric, scorearc, shotplan, sourcerights, stylepacks, treatment)
+               narrorder, orchestrate, promo, rubric, scorearc, shotplan, sourcerights, stylepacks, treatment)
 from .orchestrate import COMPUTE, OPERATOR, OWNER, REVIEWER, ROOT
 from .record import Record, sha256_file
 
@@ -28,12 +28,14 @@ STEP_SLOTS = {"treatment": ("treatment", "style_pack"), "cast": ("cast",), "scor
 # `import-take`, `bundle-audio` and `--redo` are refused like every owner flag.
 MAKE_ALLOWED = ("init", "plan", "split-takes", "score", "lang-root", "adopt")
 MAKE_REFUSED = orchestrate.REFUSED_FLAGS + ("--choose", "make-confirm",   # make-confirm and make-review are the owner's
-                                            "make-review", "--redo", "import-take", "eleven", "bundle-audio", "--record",
-                                            "--quote")
+                                            "make-review", "--redo", "import-take", "eleven", "bundle-audio",
+                                            "--waive", "social", "bundle-film", "r2-upload", "r2-probe",   # P5: no publish
+                                            "--record", "--quote")
 ORDER_EVENT = ("make", "narration_ordered")   # {lang, n, sha256, kind, takes, max_credits}: journalled per order written
 P4_AWARE_EVENT = ("make", "p4_aware")         # the title's narration runs through the loop (see _p4_applies)
 P5_AWARE_EVENT = ("make", "p5_aware")         # the title's G5 carries the quality rubric report (see _p5_applies)
 RUBRIC_EVENT = ("make", "rubric_written")     # {target, lang, sha256, verdict, blocking_fails}: journalled when the report's sha changes
+PROMO_DRAFTED_EVENT = ("make", "promo_drafted")   # {lang, n, sha256, status, problems}: journalled per draft make cuts
 # A derived language's lane (P4, shared visuals): make writes these in-process in the child root and journals them there
 INPUT_EVENT_LANG = ("make", "derived_input_written")   # {lang, scene, path, sha256}: a proposal, never an approval
 ADOPT_SPEC_EVENT = ("make", "adopt_spec_written")       # {lang, scene, path, sha256}: the record-source spec adopt reads
@@ -856,6 +858,55 @@ def _rubric_attach(view) -> str:
             f"{waived}.")
 
 
+def _promo_target(rec) -> str:
+    """The film a title's promo drafts are cut from: its first film (one draft set per language)."""
+    return cli._film_target(1)
+
+
+def _promo_view(lane_root, lrec, lang, root, cmd):
+    """The promo drafts of `lang` in `lane_root` once that root's G5 is passed, read and never written (pure): None when
+    the owner reviewed the current drafts (that root's G6 rows follow, unchanged), else {on, text, block}. No current,
+    non-stale manifest: make cuts the drafts next (nobody). A blocked one: root fixes what it names. A draft: the owner
+    reviews it with make-review, which make never runs; the review binds that manifest's sha256 in that root only."""
+    t = _promo_target(lrec)
+    base = promo.lang_dir(lane_root, lang)
+    why = []
+    try:
+        got = promo.current(lane_root, lang)
+    except ValueError as e:
+        got, why = None, [_one_line(e)]
+    if got is not None:
+        doc, sha = got
+        why = promo.stale(lane_root, lang, lrec)
+        if doc.get("film", {}).get("target") != t:
+            why.append(f"film: the drafts are of {doc.get('film', {}).get('target')}, not {t}")
+        if not why and doc.get("status") == "blocked":
+            had = [x for x in doc.get("problems") or [] if not str(x).startswith(promo.CUT_PROBLEM)]
+            if promo.recheck(lrec, lane_root, t, lang) != had:
+                why.append("sources: the licence re-check now reads otherwise than the blocked draft's")
+    if got is None or why:
+        reason = f" (the newest drafts are stale: {'; '.join(why)})" if why else ""
+        return {"on": "nobody", "block": None, "target": t, "text": (
+            f"Run {cmd}: it cuts the {lang} promo drafts of {t} (a trailer, a reel with soft captions and a thumbnail) "
+            f"from the film the owner watched, in-process into a new {base}/draft-NNN with its manifest{reason}; local "
+            "files only: nothing is generated, uploaded, staged or published")}
+    doc, sha = got
+    d = base / f"draft-{doc['n']:03d}"
+    rel = (d / promo.MANIFEST).relative_to(root).as_posix()
+    block = {"promo": {"path": rel, "sha256": sha, "status": doc["status"]}}
+    if doc["status"] == "blocked":
+        return {"on": ROOT, "block": block, "target": t, "text": (
+            f"The {lang} promo drafts of {t} are blocked ({d / promo.MANIFEST}, sha256 {sha}): "
+            f"{'; '.join(map(str, doc.get('problems') or []))}. Root fixes each (every stem's and still's licence record "
+            "is re-verified, never assumed); make cuts the drafts again once it reads otherwise. Nothing is uploaded, "
+            "staged or published")}
+    if makereview.promo_reviewed(lrec, lang, sha):
+        return None
+    return {"on": OWNER, "block": block, "target": t, "text": (
+        f"The owner reviews the drafts in {d} (nothing is uploaded, staged or published): "
+        f"`{makereview.owner_command(lane_root, 'promo', lang=lang, sha=sha)}`")}
+
+
 def _lane(root, rec, lang, config, now, rates_path, monthly, cmd) -> Lane:
     """The derived language `lang`'s next wait or step, read from the source root and its child root (pure). The text
     comes from source.json translations[lang] only: none is held (held_no_text, no wait), one that does not fit the
@@ -1173,6 +1224,27 @@ def derive(root, source, langs, config, now=None, *, rates_path=None, monthly_cr
     approvals = [_approval_event(rec, t) for t in targets]
     if all(approvals):
         gates["G5"].update(status="passed", evidence=_event_evidence(approvals[-1]))
+
+    def finish_promo(v):
+        """The source's promo drafts wait (P5): between its G5 (passed) and its G6, which stays the owner's."""
+        finish("publish", "pending" if v["on"] == "nobody" else "waiting", v["on"], None, v["text"])
+        doc["waiting"]["review"] = "promo"
+        return doc
+
+    # --- P5: the source's promo drafts, once its G5 is passed and before its G6 rows. A draft make cuts comes first
+    # (in-process, next run); the owner's review and root's fixes take their place among the G6 rows below
+    src_promo, p5 = None, _p5_applies(rec)
+    if p5 and all(approvals) and step is not None and STEP_STAGE.get(step.state, ("film",))[0] == "publish":
+        try:
+            src_promo = _promo_view(root, rec, lang, root, cmd)
+        except Exception as e:   # the drafts could not be read: an owner-visible error, never a skipped wait
+            return finish("publish", "error", OWNER, None,
+                          f"The owner looks at why the promo drafts of {root} cannot be read ({type(e).__name__}: "
+                          f"{_one_line(e)}): {cli.PROG} make-review --root {root} --slot promo --lang {lang}")
+        if src_promo is not None and src_promo["block"]:
+            doc.setdefault("review", {}).setdefault(lang, {}).update(src_promo["block"])
+        if src_promo is not None and src_promo["on"] == "nobody":
+            return finish_promo(src_promo)
     # --- the derived languages (P4): only once the owner's G5 of the source froze its pictures, in --langs order; the
     # source's own steps up to its G5 come first, and the G6 of each root comes after every language's G5
     lanes = [x for x in doc["langs"] if x.get("role") == "translation"]
@@ -1195,16 +1267,46 @@ def derive(root, source, langs, config, now=None, *, rates_path=None, monthly_cr
                 doc["narration"] = makestate.set_narration(doc, lg["lang"], **lw.narration)["narration"]
             if lw.stage is None:
                 continue
+            if lw.stage == "publish" and p5:   # P5: this language's own promo drafts, after its own G5, before its G6
+                try:
+                    pv = _promo_view(lw.child, Record.load(lw.child), lg["lang"], root, cmd)
+                except Exception as e:   # the drafts could not be read: an owner-visible error, never a skipped wait
+                    lg["status"] = "active"
+                    return finish_lane(Lane(lg["lang"], "active", lw.child, "publish", OWNER, None, _lane_text(
+                        lg["lang"], f"the owner looks at why the {lg['lang']} promo drafts cannot be read "
+                                    f"({type(e).__name__}: {_one_line(e)}): {cli.PROG} make-review --root {lw.child} "
+                                    f"--slot promo --lang {lg['lang']}")), "error")
+                if pv is not None:
+                    lg["status"] = "active"
+                    if pv["block"]:
+                        doc.setdefault("review", {}).setdefault(lg["lang"], {}).update(pv["block"])
+                    lw = Lane(lg["lang"], "active", lw.child, "publish", pv["on"], None, _lane_text(lg["lang"], pv["text"]),
+                              None, None, None, "promo")
+                    if pv["on"] == "nobody":   # make cuts this language's drafts next, in --langs order
+                        return finish_lane(lw)
             if lw.stage == "publish":
                 g6.append(lw)
                 continue
             return finish_lane(lw)
+        # P5: a promo wait stands in for its root's G6 rows. The first that is not the owner's comes first (root's fix of
+        # a blocked draft, an operator's bundle), the source's before the languages'; then the owner's review of each
+        # language's drafts, in that order, before any owner's G6 row
+        if p5 and (src_promo is not None or any(lw.hold == "promo" for lw in g6)):
+            rows = ([("source", src_promo["on"] if src_promo else step.waiting_on, src_promo is not None)]
+                    if step is not None else []) + [(lw, lw.on, lw.hold == "promo") for lw in g6]
+            pick = next((r for r, on, _ in rows if on != OWNER), None) or next(r for r, _, held in rows if held)
+            if pick != "source":
+                return finish_lane(pick)
+            if src_promo is not None:
+                return finish_promo(src_promo)
         # G6 of each root, the source's first: a root whose G6 waits on the owner does not hold another root's own
         # G6 step (its bundle); with every G6 the owner's, the source's is named first
-        if g6 and (step is None or step.waiting_on == OWNER):
+        elif g6 and (step is None or step.waiting_on == OWNER):
             free = [lw for lw in g6 if lw.on != OWNER]
             if step is None or free:
                 return finish_lane(free[0] if free else g6[0])
+    if src_promo is not None:   # P5: the source's promo drafts wait before its G6 rows
+        return finish_promo(src_promo)
     if step is None:
         return finish("film", "pending", "nobody", None, f"Run {cmd}: orchestrate has no open film step")
     stage, gate = STEP_STAGE.get(step.state, ("film", None))
@@ -1732,6 +1834,32 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
                 if st["waiting"]["on"] == "nobody" and st["waiting"].get("input") == step:
                     _hold(st, "quote", "error", OWNER, f"The {step} proposal did not settle after it was written; the "
                           f"owner or root looks at {root}/{makeinputs.DIR}, then run {cmd}")
+                    exit_code = 2
+                    break
+                continue
+            if st["waiting"].get("review") == "promo":   # P5: the promo drafts, cut in-process, one counted step
+                plang = st["waiting"].get("lang") or st["source"]["language"]
+                proot = langtext.child_root(root, plang) if st["waiting"].get("lang") else root
+                steps += 1
+                journal.emit("stage_started", {"stage": st["stage"], "argv": ["promo", plang], "run_id": run_id})
+                try:
+                    prec = Record.load(proot)
+                    _, psha = promo.build(prec, proot, plang, _promo_target(prec))
+                    pdoc, _ = promo.current(proot, plang)
+                except Exception as e:   # nothing is retried past a failure: the owner or root looks at it
+                    journal.emit("stage_finished", {"stage": st["stage"], "exit": 1, "run_id": run_id})
+                    _hold(st, st["stage"], "error", OWNER, f"The {plang} promo drafts cannot be cut ({type(e).__name__}: "
+                          f"{_one_line(e)}); the owner or root looks at {promo.lang_dir(proot, plang)}, then run {cmd}")
+                    exit_code = 2
+                    break
+                Journal(proot).emit(PROMO_DRAFTED_EVENT[1], {"lang": plang, "n": pdoc["n"], "sha256": psha,
+                                                            "status": pdoc["status"], "problems": pdoc["problems"]})
+                journal.emit("stage_finished", {"stage": st["stage"], "exit": 0, "run_id": run_id})
+                st = derived()
+                if st["waiting"]["on"] == "nobody" and st["waiting"].get("review") == "promo" and \
+                        (st["waiting"].get("lang") or st["source"]["language"]) == plang:
+                    _hold(st, st["stage"], "error", OWNER, f"The {plang} promo drafts did not settle after make cut "
+                          f"draft {pdoc['n']}; the owner or root looks at {promo.lang_dir(proot, plang)}, then run {cmd}")
                     exit_code = 2
                     break
                 continue

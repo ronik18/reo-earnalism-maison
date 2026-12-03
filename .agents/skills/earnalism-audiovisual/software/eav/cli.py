@@ -11164,6 +11164,11 @@ def cmd_make_review(args):
     return makereview.cmd_make_review(args)
 
 
+def cmd_promo(args):
+    from . import promo   # promo imports this module
+    return promo.cmd_promo(args)
+
+
 def cmd_make_confirm(args):
     from . import makeinputs   # makeinputs imports this module
     return makeinputs.cmd_make_confirm(args)
@@ -11281,7 +11286,7 @@ def cmd_lang_root(args):
     return langtext.build_child(args.root, args.lang)
 
 
-SELF_NEXT = ("make", "make-quote", "make-confirm", "make-review")   # these print their own single Next: line (main adds none)
+SELF_NEXT = ("make", "make-quote", "make-confirm", "make-review", "promo")   # these print their own single Next: line (main adds none)
 
 COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
@@ -11290,7 +11295,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "lang-root": cmd_lang_root,
             "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
             "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing, "episodes": cmd_episodes, "shot-score": cmd_shot_score,
-            "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate, "make-quote": cmd_make_quote, "make-confirm": cmd_make_confirm, "make-review": cmd_make_review, "score-arc": cmd_score_arc,
+            "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate, "make-quote": cmd_make_quote, "make-confirm": cmd_make_confirm, "make-review": cmd_make_review, "promo": cmd_promo, "score-arc": cmd_score_arc,
             "exchange-stage": cmd_exchange_stage, "exchange-collect": cmd_exchange_collect,
             "modal-reconcile": cmd_modal_reconcile,
             "retouch": cmd_retouch, "retouch-undo": cmd_retouch_undo,
@@ -11720,6 +11725,10 @@ def _parser():
     s.add_argument("--by")
     s.add_argument("--quote")
     s.add_argument("--reason", help="with --waive: why (optional, recorded as given)")
+    s = add("promo", help="cut the local promo drafts (trailer, reel with soft captions, thumbnail) of a film the owner "
+                          "watched into a new make/promo/<lang>/draft-NNN; nothing is uploaded, staged or published")
+    s.add_argument("--lang", help="the root's language (default: the title root's own language)")
+    s.add_argument("--target", help="the film, e.g. film-01 (default: the first film)")
     s = add("score-arc", help="the owner-confirmed score arc for one film: each scene's plan; --write-specs writes its "
                               "music, cue and fx specs where absent (never overwrites)")
     s.add_argument("--film", type=int, default=1)

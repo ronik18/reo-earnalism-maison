@@ -27,7 +27,7 @@ from tests.test_reel import _script
 
 HERE = Path(__file__).resolve().parent
 FROZEN = HERE / "fixtures" / "p5" / "frozen.json"
-FROZEN_SHA256 = "b3e331bb35752765b1f8725adaef7b1b86f72ddc055028998ea924796a1a287c"   # the sha256 of fixtures/p5/frozen.json as committed (test_frozen_file_is_unchanged)
+FROZEN_SHA256 = "ef93ba2f86a79b5f4cf28571d0823cbbcf07080d1e9c5a89eb5986848a878fa0"   # the sha256 of fixtures/p5/frozen.json as committed (test_frozen_file_is_unchanged)
 SLUGS = sorted(GOLDENS)
 GIANT, BNEN = "the-selfish-giant", "thakurda-bnen"
 EXPORTS = ("the-selfish-giant", "thakurda", "thakurda-bnen")   # their quote sha256 does not depend on the temp dir
@@ -320,6 +320,9 @@ def test_bundle_refusals_frozen(tmp_path):
     assert got["label"] == makestate.AI_LABEL
 
 
+NEW_IN_TASK_11 = ("--waive", "social", "bundle-film", "r2-upload", "r2-probe")
+
+
 def test_make_lists_frozen():
     """Task 11 extends only MAKE_REFUSED, by exactly the names listed there: the other lists never change."""
     got, want = lists_block(), frozen()["lists"]
@@ -327,6 +330,7 @@ def test_make_lists_frozen():
         assert got[key] == want[key], key
     assert got["make_refused"] == want["make_refused"]
     assert "make-review" in got["make_refused"]   # added with make-review (P5 Task 6), the list and this assertion together
+    assert got["make_refused"][-7:-2] == list(NEW_IN_TASK_11)   # P5 Task 11: added with the frozen list, together
 
 
 def test_byte_pin_skips_on_other_toolchain(monkeypatch):

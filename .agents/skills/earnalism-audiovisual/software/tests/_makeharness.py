@@ -183,12 +183,24 @@ class StubRunner:
         out = fdir / f"{t}.mp4"
         p5 = getattr(self.h, "p5", False)
         faults = getattr(self.h, "p5_faults", set())
+        sound = None
+        if p5:   # the film's sound: the scene mixes on the frame-aligned scene starts, after the title card
+            sound = fdir / "audio" / "film.mix.wav"
+            film_mod.join_scene_mixes([m for _, _, m in scenes], frames, sound)
+            pad = fdir / "audio" / "film.stub-sound.wav"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(sound), "-af",
+                            f"adelay={int(plan['head_s'] * 1000)}:all=1", str(pad)], check=True)
+            sound = pad
         tiny_video(out, plan["head_s"] + sum(frames) / film_mod.SHOT_FPS + plan["tail_s"],
-                   disclosed=p5 and "disclosure" not in faults)
+                   disclosed=p5 and "disclosure" not in faults, sound=sound)
         meta = {"target": t, "mode": "shots", "lufs": -18.5 if "lufs" in faults else -16.0, "true_peak": -3.0,
                 "stub": True, "scenes": [sid for sid, _, _ in scenes]}
         if p5:
             meta.update(self._p5_evidence(root, rec, t, fdir, units, timing, faults))
+            meta["shot_spans"] = [{"scene_id": sid, "n": shot["n"], "motion": shot["motion"],
+                                   "start": round(film_mod.TITLE_S + at + shot["start"], 3),
+                                   "end": round(film_mod.TITLE_S + at + shot["end"], 3)}
+                                  for (sid, sp, _), at in zip(scenes, starts) for shot in sp["shots"]]
         rec.add_artifact("film", out, meta)
         rec.event("film", "assembled", {"target": t, "duration": plan["head_s"] + sum(frames) / film_mod.SHOT_FPS
                                         + plan["tail_s"], "mode": "shots", "stub": True})
@@ -202,6 +214,9 @@ class StubRunner:
         "label") are the harness's scripted weak media; a drive without them leaves a film the rubric accepts."""
         lang = cli._plan(rec)["language"]
         (fdir / f"{t}.vtt").write_text(film_mod.captions(timing, units, lang, offset=film_mod.TITLE_S), encoding="utf-8")
+        (fdir / "timing.json").write_text(json.dumps({"units": [   # the clause timing on the film's timeline, as assembled
+            {"unit_key": c["unit_key"], "start": round(film_mod.TITLE_S + c["start"], 3),
+             "end": round(film_mod.TITLE_S + c["end"], 3)} for c in timing]}), encoding="utf-8")
         label = None if "label" in faults else cli._film_label(rec)
         cards = fdir / "cards" / "cards.json"
         cards.parent.mkdir(parents=True, exist_ok=True)
@@ -313,12 +328,22 @@ def chunk_words(clause, limit=CHUNK_CHARS) -> list:
     return out
 
 
-def tiny_video(path, seconds, disclosed=False):
+def tiny_video(path, seconds, disclosed=False, sound=None):
     """A tiny real mp4 of that length (2 fps, 64x36): what a stub assembly leaves in place of a film. `disclosed` puts the
-    AI disclosure in its container metadata, as the real assembly does (P5 drives only: the quality rubric reads it)."""
+    AI disclosure in its container metadata, as the real assembly does (P5 drives only: the quality rubric reads it).
+    `sound` (P5 drives only) is the film's mix wav: the film then runs at the film's own frame rate with that sound, as
+    a finished film the promo drafts are cut from does."""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"testsrc2=s=64x36:r=2:d={seconds}",
-                    "-pix_fmt", "yuv420p", *(film_mod.disclosure_metadata() if disclosed else []), str(path)], check=True)
+    if sound is None:
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"testsrc2=s=64x36:r=2:d={seconds}",
+                        "-pix_fmt", "yuv420p", *(film_mod.disclosure_metadata() if disclosed else []), str(path)],
+                       check=True)
+        return
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+                    f"testsrc2=s=64x36:r={film_mod.SHOT_FPS}:d={seconds}", "-i", str(sound), "-af",
+                    f"apad=whole_dur={seconds}", "-t", f"{seconds}", "-threads", "1", "-c:v", "libx264", "-preset",
+                    "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k",
+                    *(film_mod.disclosure_metadata() if disclosed else []), str(path)], check=True)
 
 
 def speech_samples(text, lead=0.5, tail=0.5):
@@ -1077,11 +1102,37 @@ class Harness:
                     rec.add_artifact("motion_gate", mj, {**meta, "clip": p.name})
                 rec.add_artifact(j["kind"], p, meta)
 
+    def models_imported(self):
+        """P5 drives: the model record the real import leaves on each still (the job's MODEL_INFO), which the promo
+        drafts re-verify against adopt.MODEL_LICENCES; the stub import leaves none (idempotent). The music is composed
+        locally (its owned-composition licences.json is the composer's own, re-verified as it stands)."""
+        from eav.colab_jobs import STILLS_REPO
+        rec = Record.load(self.root)
+        have = {a["path"] for a in rec.data["artifacts"]}
+        for j in cli._jobs(rec):
+            if not j["imported"] or j["adopted"] or j["kind"] != "stills":
+                continue
+            meta = {"job_id": j["job_id"], "job_kind": j["kind"], "stub": True, "model": {"repo": STILLS_REPO}}
+            for p in sorted((self.root / j["kind"] / j["job_id"]).rglob("*.png")):
+                if p.relative_to(self.root).as_posix() not in have:
+                    rec.add_artifact(j["kind"], p, meta)
+
+    def owner_reviews_promo(self, text, lang=None):
+        """The owner's `make-review --record` of the promo drafts a wait names, on exactly the manifest sha it prints."""
+        m = re.search(r"make-review --root (\S+) --slot promo --lang (\S+) --record --sha ([0-9a-f]{64}) ", text)
+        assert m, f"no make-review promo command in {text!r}"
+        root, code, sha = m.groups()
+        self.actors._note("owner", f"promo {code}")
+        return self.actors._cli("make-review", "--root", root, "--slot", "promo", "--lang", code, "--record", "--sha",
+                                sha, "--by", OWNER, "--quote", "watched the drafts (scripted)")
+
     def lane_acts(self, row) -> bool:
         """The actor or provider a derived language's wait (`row["lang"]`) names, in its child root; False when no
         script covers it."""
         lang, gate, on, nxt = row["lang"], row["gate"], row["waiting_on"], row["next"]
-        if row["stage"] == "narration" and on == "root" and "voices order" in nxt:
+        if on == "owner" and gate is None and "--slot promo" in nxt and "--record" in nxt:
+            self.owner_reviews_promo(nxt, lang)
+        elif row["stage"] == "narration" and on == "root" and "voices order" in nxt:
             self.providers.eleven_order(root=self.root_of(lang))
         elif on == "owner" and gate in ("G3", "G5"):
             self.actors.owner(gate, lang)
@@ -1163,12 +1214,16 @@ class Harness:
                 continue
             if gate == "G5" and on == "owner" and self.derived():
                 self.as_imported()
+            if gate == "G5" and on == "owner" and self.p5:
+                self.models_imported()
             if gate == "G1" and on == "owner":   # the rights evidence or script sign-off, written by the scripted owner
                 self.actors.owner("G1")
             elif gate == "G1" and on == "reviewer":   # the series fact-check, by the scripted reviewer
                 self.actors.reviewer.write_factcheck()
             elif on == "owner" and gate is None and "make-confirm --root" in row["next"] and "--record" in row["next"]:
                 self.actors.owner_confirms_input(row["next"])
+            elif on == "owner" and gate is None and "--slot promo" in row["next"] and "--record" in row["next"]:
+                self.owner_reviews_promo(row["next"])
             elif on == "owner" and gate in ("G2", "G3", "G5"):
                 self.actors.owner(gate)
             elif on == "owner" and gate is None and "film-estimate --root" in row["next"] and "--record" in row["next"]:
