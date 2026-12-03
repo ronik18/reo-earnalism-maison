@@ -1,7 +1,7 @@
 # Promotional drafts (P5)
 
-For each language of a P5-aware title, once the owner has watched and approved its film (G5), `make` cuts three **drafts** from that
-exact film for the owner's review: a trailer, a film-cut reel and a thumbnail. They are local files beside the title's record: nothing is
+For each language of a P5-aware title, once the owner has watched and approved its films (G5), `make` cuts three **drafts** from each
+exact film for the owner's review: a trailer, a film-cut reel and a thumbnail. There is **one draft set per film**, named by film index. They are local files beside the title's record: nothing is
 uploaded, staged, posted or paid. There is no route out of the toolkit for a draft: G6, any bundle and any post stay the owner's and
 root's. The spec is [`promo.json`](promo.json) (schema `eav.promo-spec/1`: format facts, not caps; a `module.NAME` string is a reference
 to the constant of that eav module). A promo contract for Maison (R14) is **pending**: until root and the owner settle it, a draft is a
@@ -9,8 +9,8 @@ local review copy and nothing consumes it.
 
 ## What each draft is cut from
 
-The cut is the film the owner approved at G5, read at its sha256; the drafts of a language lapse the moment that film, the G5 event, the
-rubric report or the spec changes. **`make` never invents**: no new shot, narration, music, caption or sentence is generated, and no paid
+Each set is cut from its film as the owner approved it at G5, read at its sha256; the drafts of a language lapse the moment any of its
+films, their G5 events, their rubric reports or the spec changes. **`make` never invents**: no new shot, narration, music, caption or sentence is generated, and no paid
 call is made. Every second, word and still comes from the film, its timing and its records.
 
 | Draft | Cut from | Shape |
@@ -33,7 +33,19 @@ draft. The manifest records the schema `eav.promo-draft/1`, `n`, `lang`, `role` 
 (`mp4_sha256`, `target`, the G5 event it follows), the `rubric` report's path and sha256, the `spec` (version and sha256), the `toolchain`,
 the `code_version`, the `assets` (file names, sha256s, segments, durations, loudness and true peak), the `sources` re-verified, the `problems`
 and `status` (`draft` or `blocked`). It carries no owner key (`by`, `quote`, `approved`, `decision`, `waived`): the manifest is evidence, never
-a decision. Drafts are cut from the first film of the title only (`film-01`); a multi-film title gets drafts of `film-01`.
+a decision.
+
+**One draft set per film, named by film index.** Every film of the title gets its own trailer, reel (with `reel.vtt` and the post
+text) and thumbnail, all in the one draft of the language, under one manifest:
+
+- A title of **one film** (every committed golden title) keeps its set at the top of `draft-NNN/`, and its manifest names `film`,
+  `rubric` and `assets` exactly as above: its folder, manifest bytes and goldens are unchanged.
+- A title of **several films** holds each film's set in `draft-NNN/film-NN/` (`film-01/`, `film-02/`, ...). Its manifest keeps the schema
+  `eav.promo-draft/1` and lists the sets under `films`, one entry per film in order (`target`, `dir` = `film-NN`, `film`, `rubric`,
+  `assets`, the asset files relative to `dir`), in place of the top-level `film`, `rubric` and `assets`; `sources` is every film's,
+  once each, and each problem starts with its film (`film-02: ...`).
+
+A film the owner has not approved at G5 stops the whole build: no draft set is cut for any film until every film's G5 is in force.
 
 ## The licence re-check, and blocked manifests
 
@@ -42,11 +54,12 @@ record; a model stem needs its model in the licence table), each ambience and fo
 thumbnail's still), and the fonts' sha256s and OFL texts. A failing check, or a missing input (no picked and scored still, no title, no
 shot spans, no episode plan), gives a manifest with `status: "blocked"`, **no media**, and every problem named (the stem file, the still,
 the missing field). A blocked draft waits on root: `waiting.review: "promo"` on `root`. It re-opens as a new draft only when the re-check
-differs from the recorded problems, and a cut that failed is retried only when an input changed, so `make` never loops.
+differs from the recorded problems, and a cut that failed is retried only when an input changed, so `make` never loops. For a title of
+several films, one film's problem blocks the whole set: no film's media is kept, and the problem names its film.
 
 ## The label and the disclosure surfaces
 
-A derived language is an AI translation: **every asset made for it carries the label** `AI translation` (the one constant
+A derived language is an AI translation: **every asset made for it, of every film, carries the label** `AI translation` (the one constant
 `makestate.AI_LABEL`, held by `promo.require_label`; a derived language with another label, or a source with one, is refused). The surfaces:
 
 - the manifest (`label`) and each asset's entry;
@@ -75,12 +88,14 @@ make-review --root R --slot promo --lang L --record --sha S --by OWNER --quote "
 
 `--record` writes `make/promo_reviewed` bound to that manifest's sha256 in that language's own record. **One owner review per language
 blocks G6, and it is never inherited**: a source language's review does not count for a derived language, and a changed film or a new draft
-lapses the review. The review is the owner's note on a local draft, not a publishing decision. The G6 rows keep their text. "Owner only"
+lapses the review. For a title of several films the one review covers every film's draft set: the manifest's sha256 binds each set's
+files, so a change to any film's draft (or film) lapses it and `make` cuts a new draft for the owner to review again. There is still exactly
+one promo wait per language, whatever the number of films. The review is the owner's note on a local draft, not a publishing decision. The G6 rows keep their text. "Owner only"
 rests on the `--by` and `--quote` text, not on a verified identity. `make` never runs `make-review` or any publish command (`social`,
 `bundle-film`, `r2-upload`, `r2-probe`, `--waive`; `make.MAKE_REFUSED`).
 
-`python3 -m eav.cli promo --root R [--lang L] [--target film-NN]` cuts a language's drafts by hand when none is current; it never records a
-review and names the owner's command. Drafts follow the owner's G5 only: a film no owner has watched has no manifest.
+`python3 -m eav.cli promo --root R [--lang L] [--target film-NN]` cuts a language's drafts by hand when none is current (every film's set,
+unless `--target` names one film); it never records a review and names the owner's command. Drafts follow the owner's G5 only: a film no owner has watched has no manifest.
 
 ## Not in P5
 

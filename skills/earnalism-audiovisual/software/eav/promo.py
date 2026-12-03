@@ -5,6 +5,12 @@ owner's own `episodes --approve`). Nothing here generates, sends or posts anythi
 (promo, trailer, filmreel, thumbnail) import no network, provider, job or exchange module, and write only under
 `<root>/make/promo/<lang>/draft-NNN/`. A draft directory is numbered and never rewritten.
 
+One draft set per film, named by film index. A title of one film keeps its set at the top of the draft, the manifest
+naming its `film`, `rubric` and `assets`. A title of several films holds each film's set in `film-NN/` inside the same
+draft, and its manifest lists them under `films` (each `target`, `dir`, `film`, `rubric`, `assets`) in place of those
+three keys; its problems each start with the film (`film-NN: `). Either way there is one manifest per language, so the
+owner's one review of a language binds every film's drafts through its sha256.
+
 The manifest (`eav.promo-draft/1`) lists every source with its sha256 and licence. Before a draft is built the licence
 of every music stem and every still is re-verified here (`sources_problems`), and the fonts' sha256 and OFL text are
 re-read; any problem makes the manifest `blocked` with no media listed, never a draft without its record. A derived
@@ -36,6 +42,8 @@ SPEC_PATH = Path(__file__).resolve().parents[2] / "references" / "promo.json"
 REF_MODULES = ("film", "film_quality", "reel")
 _REF = re.compile(r"([a-z_]+)\.([A-Z][A-Z0-9_]*)(?:\.([a-z_]+))?")
 _DRAFT = re.compile(r"draft-(\d{3,})")
+_FILM = re.compile(r"film-\d{2,}")
+_FILM_PROBLEM = re.compile(r"film-\d{2,}: ")
 
 # The fixed, single-threaded, bit-exact encoder arguments of every draft video (x264 parameters as reel.assemble).
 ENCODE_ARGS = ["-threads", "1", "-fflags", "+bitexact", "-flags:v", "+bitexact", "-flags:a", "+bitexact",
@@ -372,10 +380,90 @@ def manifest(rec, root, target, lang, *, role, label, used, assets, rubric=None,
            "spec": {"version": _json(spec_path or SPEC_PATH).get("version"), "sha256": spec_sha256(spec_path)},
            "toolchain": toolchain(), "code_version": CODE_VERSION, "assets": listed, "sources": rows,
            "problems": problems, "status": "blocked" if problems else "draft"}
+    return _no_owner_keys(doc)
+
+
+def _no_owner_keys(doc) -> dict:
     owner = {"by", "quote", "approved", "decision", "waived"} & set(_walk_keys(doc))
     if owner:
         raise ValueError(f"a promo manifest has no owner keys; found {sorted(owner)}")
     return doc
+
+
+def manifest_set(rec, root, lang, *, role, label, films, n=1, spec_path=None) -> dict:
+    """The `eav.promo-draft/1` document of a title of several films: one entry per film under `films` ({target, dir,
+    film, rubric, assets}, its set in the draft's `film-NN/`) in place of `film`, `rubric` and `assets`. `films` is
+    [{target, used, assets, rubric, problems}] in film order. Each film's sources are re-verified here as `manifest`
+    does; any problem of any film (each starting with its film) makes the whole set `blocked` with no asset listed."""
+    require_label(role, label)
+    rows, problems, out = [], [], []
+    for f in films:
+        t = f["target"]
+        bad = sorted(set(f["assets"]) - set(KINDS))
+        if bad:
+            raise ValueError(f"unknown promo asset kind(s) {bad}; the kinds are {list(KINDS)}")
+        src = film_source(rec, root, t)
+        frows, found = _check(root, f["used"])
+        problems += [f"{t}: {p}" for p in found + [str(p) for p in f.get("problems") or ()]]
+        rows += [r for r in frows if r not in rows]
+        out.append({"target": t, "dir": t,
+                    "film": {"mp4_sha256": src["mp4_sha256"], "target": t, "g5_event": src["g5_event"]},
+                    "rubric": ({"path": _rel(root, Path(root) / f["rubric"]), "sha256": sha256_file(Path(root) / f["rubric"])}
+                               if f.get("rubric") else None),
+                    "assets": f["assets"]})
+    for e in out:
+        e["assets"] = {} if problems else {k: {**v, **({"label": label} if label else {})}
+                                           for k, v in sorted(e["assets"].items())}
+    doc = {"schema": SCHEMA, "n": n, "lang": lang, "role": role, "label": label, "films": out,
+           "spec": {"version": _json(spec_path or SPEC_PATH).get("version"), "sha256": spec_sha256(spec_path)},
+           "toolchain": toolchain(), "code_version": CODE_VERSION, "sources": rows, "problems": problems,
+           "status": "blocked" if problems else "draft"}
+    return _no_owner_keys(doc)
+
+
+def targets(rec) -> list:
+    """The films a title's drafts are cut from: every film of its plan, in order (film-01 first); one draft set each."""
+    cli = _cli()
+    return [cli._film_target(i) for i in range(1, len(cli._plan(rec)["plan"]["films"]) + 1)]
+
+
+def _targets(target) -> list:
+    """`target` as a list of films: one film (`film-NN`) or a list of them, none repeated."""
+    got = [target] if isinstance(target, str) else list(target or [])
+    if not got or len(set(got)) != len(got) or not all(isinstance(t, str) and _FILM.fullmatch(t) for t in got):
+        raise ValueError(f"the drafts are cut from one or more distinct films film-NN, not {target!r}")
+    return got
+
+
+def entries(doc) -> list:
+    """[(folder of the set inside the draft, entry with `film`, `rubric` and `assets`)]: a single-film manifest is its
+    own one entry (folder ""); a manifest of several films lists one entry per film, its folder `film-NN`."""
+    if "films" not in doc:
+        return [("", doc)]
+    out = []
+    for e in doc["films"] if isinstance(doc["films"], list) else []:
+        sub = e.get("dir") if isinstance(e, dict) else None
+        if not (isinstance(sub, str) and _FILM.fullmatch(sub)):
+            raise ValueError(f"a promo manifest's film entry names no film folder film-NN ({sub!r})")
+        out.append((sub, e))
+    return out
+
+
+def targets_of(doc) -> list:
+    """The films a manifest's drafts are of, in its order."""
+    return [(e.get("film") or {}).get("target") for _, e in entries(doc)]
+
+
+def names(films) -> str:
+    """The films as text: `film-01`, or `film-01, film-02`."""
+    return ", ".join(films)
+
+
+def cut_problem(problem) -> bool:
+    """A problem that says the cut itself failed (CUT_PROBLEM, after its film for a title of several films)."""
+    p = str(problem)
+    m = _FILM_PROBLEM.match(p)
+    return p[m.end() if m else 0:].startswith(CUT_PROBLEM)
 
 
 def lang_dir(root, lang) -> Path:
@@ -434,23 +522,27 @@ def current(root, lang):
 
 
 def stale(root, lang, rec) -> list:
-    """What changed since the current manifest was written, each named: the film (its sha256, or G5 no longer in force),
-    the rubric report, the spec, a source, or a draft file. [] when nothing did (or there is no manifest)."""
+    """What changed since the current manifest was written, each named: a film (its sha256, or G5 no longer in force),
+    its rubric report, the spec, a source, or a draft file of any film's set (named after its film, `film-NN: `, for a
+    title of several films). [] when nothing did (or there is no manifest)."""
     got = current(root, lang)
     if got is None:
         return []
     doc, _ = got
     out = []
-    try:
-        now = film_source(rec, root, doc["film"]["target"])
-        if now["mp4_sha256"] != doc["film"]["mp4_sha256"]:
-            out.append("film: its sha256 changed")
-    except ValueError as e:
-        out.append(f"film: {e}")
-    if doc.get("rubric"):
-        p = Path(root) / doc["rubric"]["path"]
-        if not p.is_file() or sha256_file(p) != doc["rubric"]["sha256"]:
-            out.append(f"rubric: {doc['rubric']['path']} changed or is missing")
+    sets = entries(doc)
+    for sub, e in sets:
+        pre = f"{sub}: " if sub else ""
+        try:
+            now = film_source(rec, root, e["film"]["target"])
+            if now["mp4_sha256"] != e["film"]["mp4_sha256"]:
+                out.append(f"{pre}film: its sha256 changed")
+        except ValueError as err:
+            out.append(f"{pre}film: {err}")
+        if e.get("rubric"):
+            p = Path(root) / e["rubric"]["path"]
+            if not p.is_file() or sha256_file(p) != e["rubric"]["sha256"]:
+                out.append(f"{pre}rubric: {e['rubric']['path']} changed or is missing")
     try:
         if spec_sha256() != doc["spec"]["sha256"]:
             out.append("spec: references/promo.json changed")
@@ -461,10 +553,11 @@ def stale(root, lang, rec) -> list:
         if not p.is_file() or sha256_file(p) != s["sha256"]:
             out.append(f"source {s['kind']} {s['path']}: changed or is missing")
     d = Path(root) / DIR / lang / f"draft-{doc['n']:03d}"
-    for k, a in (doc.get("assets") or {}).items():
-        p = d / a["file"]
-        if not p.is_file() or sha256_file(p) != a["sha256"]:
-            out.append(f"asset {k}: {a['file']} changed or is missing")
+    for sub, e in sets:
+        for k, a in (e.get("assets") or {}).items():
+            p = d / sub / a["file"]
+            if not p.is_file() or sha256_file(p) != a["sha256"]:
+                out.append(f"{sub + ': ' if sub else ''}asset {k}: {a['file']} changed or is missing")
     return out
 
 
@@ -585,20 +678,32 @@ def _inputs(rec, root, target, lang) -> dict:
 
 
 def recheck(rec, root, target, lang) -> list:
-    """The problems a draft of `target` would be blocked on now, in a manifest's order (the licence re-check, then the
-    inputs'), without cutting anything: what a blocked manifest's problems are compared with, apart from CUT_PROBLEM ones
-    (a cut that failed is tried again only when something it was made from changed: `stale`)."""
-    got = _inputs(rec, root, target, lang)
-    return sources_problems(rec, root, target, got["used"]) + got["problems"]
+    """The problems a draft of `target` (one film, or a list of the title's films) would be blocked on now, in a
+    manifest's order (film by film: the licence re-check, then the inputs'; after its film, `film-NN: `, for several),
+    without cutting anything: what a blocked manifest's problems are compared with, apart from CUT_PROBLEM ones (a cut
+    that failed is tried again only when something it was made from changed: `stale`)."""
+    films = _targets(target)
+    out = []
+    for t in films:
+        got = _inputs(rec, root, t, lang)
+        found = sources_problems(rec, root, t, got["used"]) + got["problems"]
+        out += found if len(films) == 1 else [f"{t}: {p}" for p in found]
+    return out
 
 
 def build(rec, root, lang, target, spec_path=None) -> tuple:
-    """Cut a trailer, a vertical reel and a thumbnail of `target` (the film the owner watched: G5 in force) into the
-    next new `make/promo/<lang>/draft-NNN/` and write its manifest; returns (manifest path, sha256). Local files only:
-    nothing is generated, uploaded, staged or published. Every stem and still (the thumbnail's owner-picked still
-    included) is re-verified first: on any problem the manifest is `blocked`, names each problem and holds no media.
-    A cut that does not fit (too little film, no owner-picked still, a gate missed) is `blocked` the same way. A derived
-    language (an AI-translation child root) is labelled on the manifest and on every asset."""
+    """Cut a trailer, a vertical reel and a thumbnail of each film of `target` (one film, or a list of the title's
+    films: every one the owner watched, G5 in force) into the next new `make/promo/<lang>/draft-NNN/` and write its one
+    manifest; returns (manifest path, sha256). One film's set sits at the draft's top, as it always has; several films'
+    each sit in `film-NN/` (`manifest_set`). Local files only: nothing is generated, uploaded, staged or published.
+    Every stem and still (the thumbnail's owner-picked still included) is re-verified first: on any problem the manifest
+    is `blocked`, names each problem and holds no media. A cut that does not fit (too little film, no owner-picked
+    still, a gate missed) is `blocked` the same way. A derived language (an AI-translation child root) is labelled on
+    the manifest and on every asset of every film."""
+    films = _targets(target)
+    if len(films) > 1:
+        return _build_set(rec, root, lang, films, spec_path)
+    target = films[0]
     root = Path(root)
     film_source(rec, root, target)   # no draft of a film the owner has not watched
     got = _inputs(rec, root, target, lang)
@@ -624,10 +729,48 @@ def build(rec, root, lang, target, spec_path=None) -> tuple:
     return write_manifest(out, doc)
 
 
+def _build_set(rec, root, lang, films, spec_path=None) -> tuple:
+    """`build` of a title of several films: each film's set cut into `film-NN/` of one new draft, one manifest. Any
+    film's problem blocks the whole set (no media of any film); a cut that fails clears every film's set."""
+    root = Path(root)
+    for t in films:
+        film_source(rec, root, t)   # no draft of a film the owner has not watched
+    got = {t: _inputs(rec, root, t, lang) for t in films}
+    role, label = got[films[0]]["role"], got[films[0]]["label"]
+    problems = {t: sources_problems(rec, root, t, got[t]["used"]) + got[t]["problems"] for t in films}
+    out = draft_dir(root, lang)
+    n = int(_DRAFT.fullmatch(out.name)[1])
+    rubrics = {}
+    for t in films:
+        report = Path("make") / "review" / f"rubric-{t}.json"
+        rubrics[t] = report.as_posix() if (root / report).is_file() else None
+    assets = {t: {} for t in films}
+    if not any(problems.values()):
+        sp = spec(spec_path)
+        for t in films:
+            try:
+                (out / t).mkdir()
+                g = got[t]
+                assets[t] = _render(rec, root, lang, t, out / t, role=role, label=label, still=g["still"],
+                                    scores=g["scores"], title=g["title"], spec_doc=sp)
+            except (ValueError, OSError, subprocess.CalledProcessError) as e:
+                _clear(out)
+                assets = {x: {} for x in films}
+                problems[t] = [f"{CUT_PROBLEM}{' '.join(str(e).split())}"]
+                break
+    doc = manifest_set(rec, root, lang, role=role, label=label, n=n, spec_path=spec_path, films=[
+        {"target": t, "used": got[t]["used"], "assets": assets[t], "rubric": rubrics[t],
+         "problems": [p for p in problems[t] if p.startswith(BUILD_PROBLEM)]} for t in films])
+    if doc["status"] == "blocked":
+        _clear(out)
+    return write_manifest(out, doc)
+
+
 def cmd_promo(args) -> int:
-    """eav promo --root R [--lang L] [--target film-NN]: the in-process build make runs, for an operator by hand. It
-    cuts a new draft only when there is no current one (or it is stale), prints the manifest, and names the owner's
-    review command; it records no review and passes no gate."""
+    """eav promo --root R [--lang L] [--target film-NN]: the in-process build make runs, for an operator by hand (every
+    film of the title, one draft set each, unless --target names one). It cuts a new draft only when there is no current
+    one of those films (or it is stale), prints the manifest, and names the owner's review command; it records no review
+    and passes no gate."""
     from . import makereview
     cli = _cli()
     rec = cli._record(args.root)
@@ -637,27 +780,31 @@ def cmd_promo(args) -> int:
     if lang != own:
         raise cli.Stop(f"--lang {lang} is not this root's language ({own}); a derived language's drafts are cut in its "
                        "own child root", f"{cli.PROG} promo --root <the {lang} root> --lang {lang}")
-    target = args.target or cli._film_target(1)
-    try:
-        film_source(rec, root, target)
-    except ValueError as e:
-        raise cli.Stop(str(e), f"the owner watches {target} first ({cli.PROG} episodes --root {root} --approve ...)") from e
+    films = [args.target] if args.target else targets(rec)
+    for target in films:
+        try:
+            film_source(rec, root, target)
+        except ValueError as e:
+            raise cli.Stop(str(e), f"the owner watches {target} first ({cli.PROG} episodes --root {root} --approve ...)") \
+                from e
     try:
         got = current(root, lang)
+        if got is not None and targets_of(got[0]) != films:
+            got = None
     except ValueError:
         got = None
-    if got is not None and got[0]["film"]["target"] == target and not stale(root, lang, rec) \
-            and got[0]["status"] == "draft":
+    if got is not None and not stale(root, lang, rec) and got[0]["status"] == "draft":
         doc, sha = got
         print(f"promo: the current {lang} drafts (draft {doc['n']}, manifest sha256 {sha}) are not stale; nothing is cut "
               "again")
     else:
-        path, sha = build(rec, root, lang, target)
+        path, sha = build(rec, root, lang, films)
         doc = json.loads(Path(path).read_text(encoding="utf-8"))
-        print(f"promo: cut the {lang} drafts of {target} into {Path(path).parent} (manifest sha256 {sha}, status "
+        print(f"promo: cut the {lang} drafts of {names(films)} into {Path(path).parent} (manifest sha256 {sha}, status "
               f"{doc['status']}); local files only: nothing leaves this machine")
-    for kind, a in sorted((doc.get("assets") or {}).items()):
-        print(f" {kind}: {a['file']} sha256 {a['sha256']}")
+    for sub, e in entries(doc):
+        for kind, a in sorted((e.get("assets") or {}).items()):
+            print(f" {kind}: {sub + '/' if sub else ''}{a['file']} sha256 {a['sha256']}")
     for p in doc.get("problems") or []:
         print(f" PROBLEM: {p}")
     print("Next: " + (f"the owner reviews the drafts: {makereview.owner_command(root, 'promo', lang=lang, sha=sha)}"

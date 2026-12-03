@@ -1059,15 +1059,20 @@ def test_promo_drive_touches_no_real_file(walked, name):
         assert not [e for e in Record.load(root).data["events"] if e["stage"] in ("social", "r2", "publish", "upload")]
 
 
-def test_promo_drafts_are_cut_from_the_first_film_only(walked):
-    """Pinned as built (Task 11; open for root): a title's drafts are cut from its first film only, one draft set per
-    language under make/promo/<lang>/, so a title of several films gets drafts of film-01. A per-film layout would
-    change this pin."""
+def test_single_film_title_keeps_one_draft_set_at_the_draft_top(walked):
+    """One draft set per film, named by film index (root's ruling): a title of one film (every golden title) keeps its
+    one set at the top of make/promo/<lang>/draft-NNN/, its manifest with `film`, `rubric` and `assets` as before and no
+    `films` list, so its drafts, manifest bytes and goldens are as they were. A title of several films is
+    test_promo's (test_two_film_title_gets_one_draft_set_per_film_named_by_index)."""
     h, _ = walked("thakurda-bnen-p5")
     for lang in h.langs:
         root = h.root_of(lang)
         rec = Record.load(root)
-        assert make._promo_target(rec) == cli._film_target(1) == "film-01"
+        assert make._promo_targets(rec) == promo.targets(rec) == [cli._film_target(1)] == ["film-01"]
         doc, _ = promo.current(root, lang)
         assert doc["film"]["target"] == "film-01" and doc["rubric"]["path"] == "make/review/rubric-film-01.json"
+        assert "films" not in doc and promo.entries(doc) == [("", doc)]
         assert [p.name for p in promo.lang_dir(root, lang).iterdir() if p.is_dir()] == ["draft-001"]
+        d = promo.lang_dir(root, lang) / "draft-001"
+        assert not [p for p in d.iterdir() if p.is_dir() and p.name.startswith("film-")]
+        assert all((d / a["file"]).is_file() for a in doc["assets"].values())
