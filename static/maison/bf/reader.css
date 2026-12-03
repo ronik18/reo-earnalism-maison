@@ -237,3 +237,6 @@ body[data-route=reader]:not(.rd-view-scroll):not(.rd-view-book):not(.reduced-mot
 }
 /* the book's bar under the site header is part of the desk, as in the mock: no rule between them */
 body.rd-view-book.bf-stage .reader-toolbar.room-evening{border-bottom-color:transparent}
+/* the reading-progress hairline lives in the reader bar (its landmark) and runs along the bar's lower edge; when the
+   bar slides away on scroll it stays at the top of the window */
+body[data-route=reader] .reader-toolbar>.reader-progress{position:absolute;top:100%;bottom:auto}

@@ -18,7 +18,7 @@ body.room{margin:0;min-width:300px;color:var(--ink);font:400 1.0625rem/1.65 var(
 .room img{display:block;max-width:100%;height:auto}
 .room button{font:inherit}
 .room :focus-visible{outline:3px solid var(--wine);outline-offset:3px;border-radius:3px}
-.room-dark :focus-visible,.room-footer :focus-visible,.room-nav :focus-visible{outline-color:var(--gold-on-dark)}
+
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 .room svg{width:20px;height:20px}
 .skip-link{position:absolute;left:-999px;top:8px;z-index:50;background:var(--burgundy);color:var(--ivory);padding:12px 16px}
@@ -30,93 +30,47 @@ body.room{margin:0;min-width:300px;color:var(--ink);font:400 1.0625rem/1.65 var(
 
 /* type */
 .room h1,.room h2,.room h3{font-family:var(--display);font-weight:500;letter-spacing:-.01em;margin:0}
-.room-link{color:var(--burgundy);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
 
 /* buttons */
-.room-btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:4px;border:1.5px solid transparent;font:600 1rem/1 var(--ui);text-decoration:none;cursor:pointer}
 
 /* Gold fills behind dark labels use the approved fill token --gold-fill: body.room redefines --gold as the darker gold text colour #7A5A1E, so fills never resolve through --gold. */
-.room-btn-gold{background:linear-gradient(180deg,#E8C676,var(--gold-fill));color:var(--burgundy-deep);border-color:var(--gold-deep);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 var(--gold-deep),0 8px 14px -6px rgba(26,14,18,.55);transition:transform 120ms ease,box-shadow 120ms ease}
-.room-btn-gold:hover{background:linear-gradient(180deg,#F0D088,#E3C072);transform:translateY(-1px)}
-.room-btn-gold:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 var(--gold-deep),0 3px 6px -3px rgba(26,14,18,.5)}
+
 /* a gold button keeps its dark label in every member theme (the themed link colour would be gold on gold) */
-body.room .room-page a.room-btn-gold{color:var(--burgundy-deep)}
-.room-cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 
 /* header: ivory plate, cropped logo, capsule menu */
 .room-top{position:sticky;top:0;z-index:20;background:rgba(251,246,236,.97);border-bottom:1px solid var(--line)}
 .room-top .room-wrap{display:flex;align-items:center;gap:28px;min-height:100px}
 .room-logo{--s:.25;display:block;flex:0 0 auto;overflow:hidden;width:calc(1114px*var(--s));height:calc(281px*var(--s))}
 .room-logo img{height:calc(500px*var(--s));width:calc(1197px*var(--s));max-width:none;object-fit:cover;object-position:0 0;margin:calc(-102px*var(--s)) 0 0 calc(-83px*var(--s))}
-.room-nav{display:flex;gap:2px;padding:5px;border-radius:999px;background:linear-gradient(180deg,#2A1820,#1A0E12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px -12px rgba(26,14,18,.6)}
-.room-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;color:var(--night-ink);text-decoration:none;font-weight:600;font-size:.9375rem}
-.room-nav a[aria-current=page]{background:linear-gradient(180deg,#E8C676,var(--gold-fill));color:var(--burgundy-deep);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 6px rgba(0,0,0,.35)}
-.room-cta{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;margin:5px;padding:0 20px;border-radius:999px;font-weight:600;font-size:.9375rem;text-decoration:none;
-  background:linear-gradient(180deg,#E8C676,var(--gold-fill));color:var(--burgundy-deep);box-shadow:0 0 0 5px #1F1116,inset 0 1px 0 rgba(255,255,255,.5),0 12px 24px -10px rgba(26,14,18,.65)}
-.room-cta:hover{background:linear-gradient(180deg,#F0D48C,#E3C072)}
-.room-cta:focus-visible{outline-offset:7px}
-@media (max-width:1320px){.room-top .room-wrap{gap:14px}.room-nav a{padding:0 12px}.room-cta{padding:0 16px}}
+
+@media (max-width:1320px){.room-top .room-wrap{gap:14px}}
 @media (max-width:1180px){.room-logo{--s:.21}}
-@media (max-width:1060px){.room-top .room-wrap{flex-wrap:wrap;row-gap:10px;padding-top:12px;padding-bottom:12px;min-height:0}.room-nav{order:3;width:100%}.room-nav a{flex:1 1 auto}}
-@media (max-width:900px){.room-logo{--s:.19}.room-cta{display:none}.room-nav{overflow-x:auto;scrollbar-width:none}.room-nav a{padding:0 8px;font-size:.875rem}}
+@media (max-width:1060px){.room-top .room-wrap{flex-wrap:wrap;row-gap:10px;padding-top:12px;padding-bottom:12px;min-height:0}}
+@media (max-width:900px){.room-logo{--s:.19}}
 @media (max-width:400px){.room-logo{--s:.17}}
 
 /* sections */
-.room-band{padding:104px 0}
-@media (max-width:640px){.room-band{padding:64px 0}}
-.room-parchment{background:var(--paper),var(--parchment)}
-.room-dark{position:relative;overflow:hidden;background:var(--paper),linear-gradient(160deg,var(--burgundy),var(--burgundy-deep));color:var(--ivory)}
-.room-dark::before{content:"";position:absolute;width:680px;height:680px;right:-240px;top:-240px;background:url(../peacock/svg/alpana-halo.svg) center/contain no-repeat;opacity:.22;pointer-events:none}
 
 /* hero (illustration unchanged) */
-.room-hero{position:relative;overflow:hidden;padding:72px 0 88px;background:radial-gradient(70% 90% at 100% 0%,rgba(243,232,212,.92) 0%,transparent 60%),var(--paper),var(--ivory)}
-.room-hero::before{content:"";position:absolute;width:620px;height:620px;left:-260px;bottom:-260px;background:url(../peacock/svg/alpana-halo.svg) center/contain no-repeat;opacity:.16;pointer-events:none}
-@media (max-width:900px){.room-hero{padding-top:40px}}
 
 /* carousel: taste-first page turner */
-.turner-band{padding:88px 0 96px;background:var(--paper),var(--parchment)}
-.turn-stage{touch-action:pan-y;display:grid;grid-template-columns:minmax(0,1fr);perspective:1800px;perspective-origin:30% 50%;position:relative;padding-right:36px}
-.turn-card{grid-area:1/1;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:44px 48px;border-radius:10px;
-  background:var(--paper),#FFFDF8;border:1px solid rgba(184,145,63,.3);
-  box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(36,22,26,.08),0 20px 36px -16px rgba(36,22,26,.38),0 54px 80px -40px rgba(36,22,26,.45);
-  transform-origin:left center;backface-visibility:hidden;transition:transform 900ms cubic-bezier(.2,.7,.2,1),opacity 600ms ease,filter 600ms ease;opacity:0;pointer-events:none}
-.turn-card.is-active{opacity:1;transform:none;z-index:4;pointer-events:auto}
-.turn-card.is-next1{opacity:1;transform:translateX(18px) translateZ(-60px) rotateY(-3deg);z-index:3;filter:brightness(.97)}
-.turn-card.is-next2{opacity:1;transform:translateX(34px) translateZ(-120px) rotateY(-5deg);z-index:2;filter:brightness(.94)}
-.turn-card.is-past{opacity:0;transform:rotateY(-108deg);z-index:5}
-.turn-card h3{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.08;margin-bottom:14px}
-.turn-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-.room-cover .rule{height:2px;width:36px;background:linear-gradient(90deg,var(--gold-deep),#F0DA9E)}
+
 .dev .bar{display:block;height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:10px}
 .dev .bar i{display:block;height:100%;width:46%;background:linear-gradient(90deg,var(--gold-deep),#F0DA9E)}
 
 .dev.phone{width:96px;height:180px;border-radius:18px;background:#FFFDF8;border:6px solid var(--night);padding:16px 10px;box-shadow:0 20px 30px -16px rgba(36,22,26,.55)}
 
-.turn-controls{display:flex;align-items:center;gap:4px;width:max-content;max-width:100%;margin:28px auto 0;padding:5px;border-radius:999px;background:linear-gradient(180deg,#2A1820,#1A0E12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px -12px rgba(26,14,18,.6)}
-.turn-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:999px;border:0;background:none;color:var(--night-ink);cursor:pointer;padding:0}
-.turn-pause[aria-pressed=true]{background:linear-gradient(180deg,#E8C676,var(--gold-fill));color:var(--burgundy-deep)}
-.turn-dot{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
-.turn-dot::before{content:"";width:9px;height:9px;border-radius:999px;background:rgba(246,238,223,.4);transition:width 300ms,background 300ms}
-.turn-dot[aria-current=true]::before{width:26px;background:linear-gradient(90deg,#E8C676,var(--gold))}
-.turn-controls :focus-visible{outline:3px solid var(--gold-on-dark);outline-offset:-3px}
 .sr-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (max-width:900px){.turn-stage{padding-right:16px}.turn-card{grid-template-columns:1fr;gap:20px;padding:28px 22px}
-  .turn-card.is-next1{transform:translateX(8px) translateZ(-40px)}.turn-card.is-next2{transform:translateX(16px) translateZ(-80px)}}
+
 @media (max-width:600px){
   .dev.phone{width:66px;height:124px;border-width:5px;padding:12px 8px;border-radius:14px}}
-@media (max-width:400px){.turn-dot{width:28px}.turn-controls{gap:0}}
 
 /* footer */
-.room-footer{background:var(--paper),var(--night);color:var(--night-soft);padding:64px 0 28px;font-size:.9375rem}
-.room-footer a{color:var(--night-ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.room-footer a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* motion */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}
-  .turn-card,.turn-card.is-next1,.turn-card.is-next2,.turn-card.is-past{transform:none!important;transition:opacity 300ms ease!important}
-  .turn-card.is-next1,.turn-card.is-next2{opacity:0}}
-.reduced-motion .turn-card,.reduced-motion .turn-card.is-next1,.reduced-motion .turn-card.is-next2,.reduced-motion .turn-card.is-past{transform:none!important;transition:opacity 300ms ease!important}
-.reduced-motion .turn-card.is-next1,.reduced-motion .turn-card.is-next2{opacity:0}
+  
+  }
 
 /* =====================================================================
    Every other screen: the shared component layer (app.css) restyled for the reading room.
@@ -127,7 +81,7 @@ body.room{--canvas:transparent;--surface:#FFFDF8;--raised:#F3E8D4;--ink:#24161A;
 body.room.theme-dark,body.room.theme-true_black{--surface:#2A1820;--raised:#352831;--ink:#F6EEDF;--muted:#CDBDB4;--gold:#E6C987;--line:#4A3038;--accent:#8B3446;color-scheme:dark;background:var(--paper),#1A0E12}
 body.room.theme-true_black{--surface:#121012;--raised:#1E1A1E;background:#000}
 /* neutralise app.css shell-era globals inside the new shell */
-.room-footer{display:block;max-width:none;margin:0;border-top:0;font-size:.9375rem}
+
 .room-home{display:block}
 #persistent-media{left:18px}
 
@@ -156,8 +110,7 @@ body.room.theme-true_black{--surface:#121012;--raised:#1E1A1E;background:#000}
 .room-page button:not(.turn-btn):not(.turn-dot):hover{border-color:var(--gold-deep)}
 .room-page .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .room-page input:not([type=checkbox]):not([type=radio]),.room-page select,.room-page textarea{background:#fff;border:1px solid var(--line);border-radius:4px;color:var(--ink);min-height:50px}
-.theme-dark .room-page input:not([type=checkbox]):not([type=radio]),.theme-dark .room-page select,.theme-dark .room-page textarea,
-.theme-true_black .room-page input:not([type=checkbox]):not([type=radio]),.theme-true_black .room-page select,.theme-true_black .room-page textarea{background:var(--surface)}
+.theme-dark .room-page input:not([type=checkbox]):not([type=radio]),.theme-dark .room-page select,.theme-dark .room-page textarea,.theme-true_black .room-page input:not([type=checkbox]):not([type=radio]),.theme-true_black .room-page select,.theme-true_black .room-page textarea{background:var(--surface)}
 .room-page input:focus,.room-page select:focus,.room-page textarea:focus{border-color:var(--accent);outline:3px solid rgba(107,35,53,.25);outline-offset:1px}
 .room-page input[type=checkbox],.room-page input[type=radio]{accent-color:var(--accent);width:20px;height:20px}
 .room-page label{color:var(--ink)}
@@ -165,11 +118,8 @@ body.room.theme-true_black{--surface:#121012;--raised:#1E1A1E;background:#000}
 .room-page .error-notice{color:#8B2335;border-color:#8B2335;background:#FBEDEE}
 
 /* paper cards */
-.room-page .book-row,.room-page .content-card,.room-page .notice,.room-page .choice-card,.room-page .auth-panel,.room-page .onboarding-panel,
-.room-page .ornamental-panel,.room-page .status-panel,.room-page .member-home,.room-page .free-pass-card,.room-page .pass-reference,.room-page .offer-card,.room-page .empty-state,
-.room-page .player-panel,.room-page .media-unavailable{background:var(--paper),var(--surface);border:1px solid rgba(184,145,63,.28);border-radius:8px;box-shadow:var(--card-shadow)}
-.theme-dark .room-page :is(.book-row,.content-card,.notice,.choice-card,.auth-panel,.onboarding-panel,.ornamental-panel,.status-panel,.member-home,.free-pass-card,.pass-reference,.offer-card,.empty-state,.player-panel,.media-unavailable),
-.theme-true_black .room-page :is(.book-row,.content-card,.notice,.choice-card,.auth-panel,.onboarding-panel,.ornamental-panel,.status-panel,.member-home,.free-pass-card,.pass-reference,.offer-card,.empty-state,.player-panel,.media-unavailable){background:var(--surface);box-shadow:none}
+.room-page .book-row,.room-page .content-card,.room-page .notice,.room-page .choice-card,.room-page .auth-panel,.room-page .onboarding-panel,.room-page .ornamental-panel,.room-page .status-panel,.room-page .member-home,.room-page .free-pass-card,.room-page .pass-reference,.room-page .offer-card,.room-page .empty-state,.room-page .player-panel,.room-page .media-unavailable{background:var(--paper),var(--surface);border:1px solid rgba(184,145,63,.28);border-radius:8px;box-shadow:var(--card-shadow)}
+.theme-dark .room-page :is(.book-row,.content-card,.notice,.choice-card,.auth-panel,.onboarding-panel,.ornamental-panel,.status-panel,.member-home,.free-pass-card,.pass-reference,.offer-card,.empty-state,.player-panel,.media-unavailable),.theme-true_black .room-page :is(.book-row,.content-card,.notice,.choice-card,.auth-panel,.onboarding-panel,.ornamental-panel,.status-panel,.member-home,.free-pass-card,.pass-reference,.offer-card,.empty-state,.player-panel,.media-unavailable){background:var(--surface);box-shadow:none}
 .room-page .empty-state{padding:32px}
 .room-page .auth-panel,.room-page .onboarding-panel,.room-page .ornamental-panel,.room-page .status-panel{padding:40px;max-width:760px}
 .room-page .auth-panel::after,.room-page .onboarding-panel::after,.room-page .ornamental-panel::after{display:none}
@@ -215,8 +165,6 @@ body.room-focused{background:var(--paper),#1A0E12;--surface:#2A1820;--raised:#35
 /* the ivory header plate keeps its own palette whatever the member's theme */
 .room-top:not(.room-evening){--ink:#24161A;--muted:#5C4A4E;--line:#DCCAA8;--gold:#7A5A1E;--accent:#4A1C27;color:var(--ink)}
 /* the cream home sections keep their own ink palette in the dark and true-black themes (P0, 2 Dec 2026: cream text on cream) */
-body.room:is(.theme-dark,.theme-true_black) :is(.room-hero,.room-band:not(.room-dark),.turner-band){--surface:#FFFDF8;--raised:#F3E8D4;--ink:#24161A;--muted:#5C4A4E;--gold:#7A5A1E;--line:#DCCAA8;--accent:#4A1C27;color:var(--ink);color-scheme:light}
-body.room:is(.theme-dark,.theme-true_black) .room-band:not(.room-dark):not(.room-parchment){background:var(--paper),var(--ivory)}
 
 /* the one primary action of a form reads as primary */
 .room-page form button:not([type=button]):not([type=reset]):not(.secondary),.room-page button.primary{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--ivory)!important;min-height:48px;padding:0 24px}
@@ -319,22 +267,22 @@ body.reduced-motion .reader-toolbar{transition:none}
 /* Tap targets: at least 44x44 CSS px of hit area; the invisible ::after grows the target without moving what is seen */
 .room-logo-mini{overflow:visible;position:relative}
 .room-logo-mini img{clip-path:inset(calc(102px*var(--s)) 0 calc(117px*var(--s)) calc(83px*var(--s)))}
-.room-logo-mini,.focus-toolbar>a,.actions>a:not(.button),[data-preview-fallback] a,.book-row h3 a,.series-episodes h2 a,.unit-list a,.room-footer a{position:relative}
-.room-logo-mini::after,.focus-toolbar>a::after,.actions>a:not(.button)::after,[data-preview-fallback] a::after,.book-row h3 a::after,.series-episodes h2 a::after,.unit-list a::after,.room-footer a::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.room-logo-mini,.focus-toolbar>a,.actions>a:not(.button),[data-preview-fallback] a,.book-row h3 a,.series-episodes h2 a,.unit-list a{position:relative}
+.room-logo-mini::after,.focus-toolbar>a::after,.actions>a:not(.button)::after,[data-preview-fallback] a::after,.book-row h3 a::after,.series-episodes h2 a::after,.unit-list a::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
 /* Below 400px the carousel dots sit 28px apart, so letting the nearest dot win caps each hit area at 28px wide.
    Upward and downward each dot reaches through the pill's 5px padding, where no other control is nearer.
    A negative margin keeps the layout; a positioned ::after would re-layer the dot and shift its anti-aliasing. */
-.turn-dot{height:54px;margin:-5px 0}
+
 /* Hero art: <picture> serves AVIF/WebP renditions; display:contents keeps the img laid out as the frame's own child */
-.room-hero-picture{display:contents}
+
 /* Element boxes of at least 44x44, not only the ::after hit area. Each rule grows the box with padding or min-width
    and gives the space back with an equal negative margin (or grows into empty space), so nothing visible moves. */
-.room-footer a,.book-row h3 a,.series-episodes h2 a,.unit-list a{min-width:44px}
+.book-row h3 a,.series-episodes h2 a,.unit-list a{min-width:44px}
 .focus-toolbar>a{padding:0 7px;margin:0 -7px}
 .title-layout .actions>a:not(.button):not(.text-link){padding:9px 0;margin:-9px 0}
 [data-preview-fallback] a{padding:11px 0}
 /* stacked carousel cards sit back in perspective (down to 0.94x), so their links get 4px of spare height */
-.turn-actions .room-link{min-height:48px;margin:-2px 0}
+
 /* The mini logo link box grows to 44px tall (5px above, 6px below keep its pixel snapping). Its ivory tile moves to
    pseudo-elements painted as before: the fill under the logo (::before) and the 4px outline over it (::after). */
 .room-logo-mini{box-sizing:content-box;padding:5px 0 6px;margin:-5px 0 -6px;background:none;outline:0;isolation:isolate}

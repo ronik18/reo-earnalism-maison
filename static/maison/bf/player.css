@@ -13,7 +13,7 @@
    ".pl.pl" prefix on controls and the :is(#persistent-media,main) prefix on headings. */
 
 .pl,
-main.room-page:has(>link.pl-css),
+main.room-page.pl-page,
 #persistent-media:has(.pl-full){
   --pl-paper:var(--bf-paper,#FBF6EC);--pl-paper-deep:var(--bf-paper-deep,#F1E6D2);
   --pl-binding:var(--bf-binding,#5A1426);--pl-binding-deep:var(--bf-binding-deep,#3A0C18);
@@ -32,13 +32,13 @@ main.room-page:has(>link.pl-css),
 }
 
 /* ---------- the page: paper under the room header, in place of the room's dark ground ---------- */
-body.room:has(link.pl-css){background:var(--bf-noise,none),var(--bf-paper,#FBF6EC);color:var(--bf-ink,#2A0B14)}
-body main.room-page:has(>link.pl-css){max-width:none;min-height:0;padding:0 max(var(--pl-gutter),calc((100% - var(--pl-wrap))/2 + var(--pl-gutter)));color:var(--pl-ink)}
-main.room-page:has(>link.pl-css) a{color:var(--pl-binding)}
-main.room-page:has(>link.pl-css) .pl-back{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;font-weight:600}
-main.room-page:has(>link.pl-css) .text-source{max-width:68ch;margin:0 0 16px;color:var(--pl-ink-soft);font-size:.9375rem}
-main.room-page:has(>link.pl-css) .text-source a{text-underline-offset:3px}
-main.room-page:has(>link.pl-css)>.button{margin-bottom:56px}
+body.room.pl-body{background:var(--bf-noise,none),var(--bf-paper,#FBF6EC);color:var(--bf-ink,#2A0B14)}
+body.pl-body main.room-page.pl-page{max-width:none;min-height:0;padding:0 max(var(--pl-gutter),calc((100% - var(--pl-wrap))/2 + var(--pl-gutter)));color:var(--pl-ink)}
+main.room-page.pl-page a{color:var(--pl-binding)}
+main.room-page.pl-page .pl-back{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;font-weight:600}
+main.room-page.pl-page .text-source{max-width:68ch;margin:0 0 16px;color:var(--pl-ink-soft);font-size:.9375rem}
+main.room-page.pl-page .text-source a{text-underline-offset:3px}
+main.room-page.pl-page>.button{margin-bottom:56px}
 
 /* the audio player's dock, when this page is the player's own page: an ordinary block between header and footer */
 body:has(#persistent-media .pl-full){display:flex;flex-direction:column}
