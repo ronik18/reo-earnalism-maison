@@ -1,0 +1,46 @@
+{
+  "schema": "eav.promo-spec/1",
+  "version": "1",
+  "note": "Format facts of the local promo drafts, not caps. A string of the form module.NAME (or module.NAME.key) is a reference to the constant of that eav module; promo.spec resolves it. No spend, no upload, no logo.",
+  "loudness": {
+    "target": "film_quality.DELIVERY_LUFS.youtube",
+    "tolerance": "film_quality.LUFS_TOL",
+    "true_peak_max": "film.SHOT_TP_MAX"
+  },
+  "trailer": {
+    "seconds": [
+      30,
+      90
+    ],
+    "segment_seconds": [
+      4,
+      14
+    ],
+    "card_seconds": {
+      "title": 2,
+      "end": 3
+    },
+    "crossfade_s": 0.25
+  },
+  "reel": {
+    "max_seconds": 60,
+    "segment_seconds": [
+      4,
+      14
+    ],
+    "card_seconds": 3,
+    "width": "reel.W",
+    "height": "reel.H",
+    "fps": "reel.FPS",
+    "captions": "soft",
+    "picture": "letterbox",
+    "crossfade_s": 0.25
+  },
+  "thumbnail": {
+    "size": [
+      1280,
+      720
+    ],
+    "band_frac": 0.26
+  }
+}

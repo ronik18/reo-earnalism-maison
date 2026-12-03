@@ -1,0 +1,457 @@
+"""Promo drafts: the draft manifest, the provenance and licence re-check, and the fixed encoder arguments.
+
+A trailer, a vertical reel and a thumbnail are cut locally from a FINISHED film the owner has watched (G5 passed by the
+owner's own `episodes --approve`). Nothing here generates, sends or posts anything: the modules of this stream
+(promo, trailer, filmreel, thumbnail) import no network, provider, job or exchange module, and write only under
+`<root>/make/promo/<lang>/draft-NNN/`. A draft directory is numbered and never rewritten.
+
+The manifest (`eav.promo-draft/1`) lists every source with its sha256 and licence. Before a draft is built the licence
+of every music stem and every still is re-verified here (`sources_problems`), and the fonts' sha256 and OFL text are
+re-read; any problem makes the manifest `blocked` with no media listed, never a draft without its record. A derived
+language carries the AI-translation label (`makestate.AI_LABEL`) on the manifest and on every asset in it.
+The manifest has no owner keys; its verdict words are `draft` and `blocked`, never `passed` or `approved`.
+"""
+import hashlib
+import importlib
+import json
+import os
+import platform
+import re
+import subprocess
+from pathlib import Path
+
+from . import adopt, compose, cue, episodes, film, makestate
+from .record import sha256_file
+
+SCHEMA = "eav.promo-draft/1"
+SPEC_SCHEMA = "eav.promo-spec/1"
+DIR = "make/promo"
+CODE_VERSION = "promo-1"
+KINDS = ("trailer", "reel", "thumbnail")
+STATUSES = ("draft", "blocked")
+MANIFEST, MANIFEST_SHA = "promo.json", "promo.sha256"
+SPEC_PATH = Path(__file__).resolve().parents[2] / "references" / "promo.json"
+REF_MODULES = ("film", "film_quality", "reel")
+_REF = re.compile(r"([a-z_]+)\.([A-Z][A-Z0-9_]*)(?:\.([a-z_]+))?")
+_DRAFT = re.compile(r"draft-(\d{3,})")
+
+# The fixed, single-threaded, bit-exact encoder arguments of every draft video (x264 parameters as reel.assemble).
+ENCODE_ARGS = ["-threads", "1", "-fflags", "+bitexact", "-flags:v", "+bitexact", "-flags:a", "+bitexact",
+               "-c:v", "libx264", "-preset", "veryfast", "-qp", "20",
+               "-x264-params", "mbtree=0:rc-lookahead=0:scenecut=0", "-g", "48", "-bf", "0", "-pix_fmt", "yuv420p",
+               "-c:a", "aac", "-b:a", "192k", *film.disclosure_metadata(), "-movflags", "+faststart"]
+
+
+# ----------------------------------------------------------------------------------------------- the spec
+def resolve_ref(value):
+    """A string `module.NAME` (or `module.NAME.key` for a dict constant) of film, film_quality or reel is that module's
+    constant; any other value is returned unchanged."""
+    if not isinstance(value, str):
+        return value
+    m = _REF.fullmatch(value)
+    if not m or m[1] not in REF_MODULES:
+        return value
+    mod = importlib.import_module(f"eav.{m[1]}")
+    if not hasattr(mod, m[2]):
+        raise ValueError(f"the reference {value!r} names no constant of eav.{m[1]}")
+    got = getattr(mod, m[2])
+    if m[3] is not None:
+        if not isinstance(got, dict) or m[3] not in got:
+            raise ValueError(f"the reference {value!r} names no key {m[3]!r} of eav.{m[1]}.{m[2]}")
+        got = got[m[3]]
+    return got
+
+
+def _resolve(node):
+    if isinstance(node, dict):
+        return {k: _resolve(v) for k, v in node.items()}
+    if isinstance(node, list):
+        return [_resolve(v) for v in node]
+    return resolve_ref(node)
+
+
+def _num(x) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def _pair(x, what):
+    if not (isinstance(x, list) and len(x) == 2 and all(_num(v) and v > 0 for v in x) and x[0] < x[1]):
+        raise ValueError(f"promo spec {what} must be [low, high] with 0 < low < high")
+
+
+def spec(path=None) -> dict:
+    """references/promo.json, validated, with its references resolved to the module constants."""
+    path = Path(path) if path else SPEC_PATH
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise ValueError(f"the promo spec {path} cannot be read ({e})") from None
+    if not isinstance(raw, dict) or raw.get("schema") != SPEC_SCHEMA:
+        raise ValueError(f"the promo spec must have schema {SPEC_SCHEMA!r}")
+    doc = _resolve(raw)
+    for kind in ("loudness", *(k for k in KINDS)):
+        if not isinstance(doc.get(kind), dict):
+            raise ValueError(f"the promo spec has no {kind!r} block")
+    ld = doc["loudness"]
+    if not all(_num(ld.get(k)) for k in ("target", "tolerance", "true_peak_max")):
+        raise ValueError("promo spec loudness needs numeric target, tolerance and true_peak_max")
+    tr, rl, th = doc["trailer"], doc["reel"], doc["thumbnail"]
+    _pair(tr.get("seconds"), "trailer.seconds")
+    _pair(tr.get("segment_seconds"), "trailer.segment_seconds")
+    if not (isinstance(tr.get("card_seconds"), dict) and all(_num(tr["card_seconds"].get(k)) and tr["card_seconds"][k] > 0
+                                                              for k in ("title", "end"))):
+        raise ValueError("promo spec trailer.card_seconds needs positive title and end")
+    if not (_num(tr.get("crossfade_s")) and tr["crossfade_s"] > 0):
+        raise ValueError("promo spec trailer.crossfade_s must be positive")
+    if not (_num(rl.get("max_seconds")) and rl["max_seconds"] > 0):
+        raise ValueError("promo spec reel.max_seconds must be positive")
+    _pair(rl.get("segment_seconds"), "reel.segment_seconds")
+    if rl.get("captions") != "soft":
+        raise ValueError('promo spec reel.captions must be "soft": nothing is burned into the picture')
+    if rl.get("picture") != "letterbox":
+        raise ValueError('promo spec reel.picture must be "letterbox": the film frame is never cropped')
+    if not all(isinstance(rl.get(k), int) and rl[k] > 0 for k in ("width", "height", "fps")):
+        raise ValueError("promo spec reel width, height and fps must be positive integers")
+    if not (_num(rl.get("card_seconds")) and rl["card_seconds"] > 0 and _num(rl.get("crossfade_s")) and rl["crossfade_s"] > 0):
+        raise ValueError("promo spec reel card_seconds and crossfade_s must be positive")
+    if not (isinstance(th.get("size"), list) and len(th["size"]) == 2 and all(isinstance(v, int) and v > 0 for v in th["size"])):
+        raise ValueError("promo spec thumbnail.size must be [width, height]")
+    if not (_num(th.get("band_frac")) and 0 < th["band_frac"] < 1):
+        raise ValueError("promo spec thumbnail.band_frac must be between 0 and 1")
+    return doc
+
+
+def spec_sha256(path=None) -> str:
+    return sha256_file(Path(path) if path else SPEC_PATH)
+
+
+def toolchain() -> dict:
+    """What the bytes of a rendered draft depend on (the same three keys as tests/_media): numpy, the ffmpeg build
+    (its first version line) and Python major.minor."""
+    import numpy
+    first = subprocess.run(["ffmpeg", "-version"], check=True, capture_output=True, text=True).stdout.splitlines()[0]
+    return {"numpy": numpy.__version__, "ffmpeg": first, "python": ".".join(platform.python_version_tuple()[:2])}
+
+
+# ----------------------------------------------------------------------------------------------- the label
+def require_label(role, label) -> None:
+    """A derived language's (role "translation") asset carries exactly the AI-translation label; a source's carries none."""
+    if role == "translation":
+        if label != makestate.AI_LABEL:
+            raise ValueError(f"a translation is labelled {makestate.AI_LABEL!r} on every derived asset; got {label!r}")
+    elif role == "source":
+        if label is not None:
+            raise ValueError(f"only a derived language is labelled; a source's asset has no label (got {label!r})")
+    else:
+        raise ValueError(f"role must be 'source' or 'translation', not {role!r}")
+
+
+# ----------------------------------------------------------------------------------------------- ffprobe
+def probe(path) -> dict:
+    """{width, height, fps, seconds, audio, subtitles} of a media file, from ffprobe."""
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)],
+                         check=True, capture_output=True, text=True).stdout
+    j = json.loads(out)
+    v = next((s for s in j["streams"] if s.get("codec_type") == "video"), None)
+    if v is None:
+        raise ValueError(f"{path} has no video stream")
+    num, _, den = str(v.get("r_frame_rate", "0/1")).partition("/")
+    fps = float(num) / float(den or 1) if float(den or 1) else 0.0
+    return {"width": int(v["width"]), "height": int(v["height"]), "fps": fps,
+            "seconds": float(j["format"]["duration"]),
+            "audio": any(s.get("codec_type") == "audio" for s in j["streams"]),
+            "subtitles": [s.get("codec_name") for s in j["streams"] if s.get("codec_type") == "subtitle"],
+            "tags": {k.lower(): v for k, v in (j.get("format", {}).get("tags") or {}).items()}}
+
+
+def ffmpeg(args, capture=False, loglevel="error"):
+    """Run ffmpeg with `args`; the one place a draft module starts a process."""
+    return subprocess.run(["ffmpeg", "-y", "-hide_banner", "-nostats", "-v", loglevel, *args], check=True,
+                          capture_output=capture, text=capture)
+
+
+# ----------------------------------------------------------------------------------------------- the owner-watched film
+def film_source(rec, root, target) -> dict:
+    """{mp4, mp4_sha256, g5_event} of `target`, only when the owner's own approval (episodes/owner_approved) is in force
+    for exactly this cut. A film the owner has not watched yields no draft: G5 is the owner's `episodes --approve`."""
+    ap = episodes.approval_in_force(rec, target)
+    if not ap:
+        raise ValueError(f"G5 is not passed for {target}: the owner has not approved the watched film (no "
+                         "episodes/owner_approved in force), so no promo draft is cut from it")
+    arts = [a for a in rec.data["artifacts"] if a["kind"] == "film" and a["meta"].get("target") == target]
+    if not arts:
+        raise ValueError(f"{target} has no finished film on record")
+    path = Path(rec.root) / arts[-1]["path"]
+    if not path.is_file():
+        raise ValueError(f"the film {path} is missing")
+    sha = sha256_file(path)
+    if sha != ap.get("mp4_sha256"):
+        raise ValueError(f"G5 for {target} binds film {str(ap.get('mp4_sha256'))[:12]} but the film on disk is "
+                         f"{sha[:12]}: the owner approves this cut first")
+    idx = max(i for i, e in enumerate(rec.data["events"]) if e["stage"] == "episodes" and e["result"] == "owner_approved"
+              and e["detail"] == ap)
+    return {"mp4": path, "mp4_sha256": sha, "g5_event": f"{idx}@{rec.data['events'][idx].get('at')}"}
+
+
+# ----------------------------------------------------------------------------------------------- sources and licences
+def _cli():
+    from . import cli
+    return cli
+
+
+def _json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def _rel(root, path) -> str:
+    try:
+        return Path(path).resolve().relative_to(Path(root).resolve()).as_posix()
+    except ValueError:
+        return str(Path(path).resolve())
+
+
+def _repo_of(rec, job_id):
+    for a in rec.data["artifacts"]:
+        m = a["meta"]
+        if m.get("job_id") == job_id and isinstance(m.get("model"), dict) and m["model"].get("repo"):
+            return m["model"]["repo"]
+    return None
+
+
+def _owned_claim(stems_dir) -> bool:
+    try:
+        recs = _json(Path(stems_dir) / "licences.json")
+    except (OSError, ValueError):
+        return False
+    return isinstance(recs, dict) and any(cue._owned_claim(r) for r in recs.values())
+
+
+def used_of(rec, root, target) -> dict:
+    """What the finished film is made of, read from its record: {stems: [{job_id, dir, composed, repo}], stills:
+    [{key, job_id, sha256, path, repo}]}. A stems job is composed when its build route is local, its job names the
+    composer, or its licences.json claims the owned-composition licence (the strict reading)."""
+    cli = _cli()
+    root = Path(root)
+    jobs = {j["job_id"]: j for j in cli._jobs(rec)}
+    stems, seen = [], set()
+    for mj in sorted((root / "film" / target / "audio").glob("*.mix.json")):
+        jid = _json(mj).get("stems_job")
+        if not jid or jid in seen:
+            continue
+        seen.add(jid)
+        d = root / "music" / jid
+        job = jobs.get(jid)
+        jj = cli._job_json(job) if job else {}
+        composed = bool(job and cli._build_route(job) == "local") or jj.get("route") == "local" \
+            or compose.COMPOSER in (jj.get("model"), jj.get("repo")) or _owned_claim(d)
+        stems.append({"job_id": jid, "dir": d, "composed": composed, "repo": _repo_of(rec, jid)})
+    arts = [a for a in rec.data["artifacts"] if a["kind"] == "film" and a["meta"].get("target") == target]
+    stills = []
+    for key, info in sorted(((arts[-1]["meta"].get("stills") or {}) if arts else {}).items()):
+        match = next((a for a in rec.data["artifacts"] if a["meta"].get("job_id") == info.get("job_id")
+                      and a["sha256"] == info.get("sha256") and Path(a["path"]).suffix.lower() in film.STILL_EXTS), None)
+        stills.append({"key": key, "job_id": info.get("job_id"), "sha256": info.get("sha256"),
+                       "path": (root / match["path"]) if match else None, "repo": _repo_of(rec, info.get("job_id"))})
+    return {"stems": stems, "stills": stills}
+
+
+def _font_rows(fonts_dir=None) -> tuple:
+    """([rows], [problems]) of the Maison fonts the cards and thumbnail draw with: each file's sha256 against the font
+    manifest's, and the OFL text beside them."""
+    d = Path(fonts_dir) if fonts_dir else film._default_fonts_dir()
+    rows, problems = [], []
+    try:
+        listed = {f["file"]: f["sha256"] for f in _json(d / "font-manifest.json")["files"]}
+    except (OSError, ValueError, KeyError, TypeError):
+        listed = None
+        problems.append(f"fonts: {d / 'font-manifest.json'} cannot be read, so the font sha256s cannot be verified")
+    if not list(d.glob("*-OFL.txt")):
+        problems.append(f"fonts: no OFL licence text beside the fonts in {d}")
+    for role, name in film.FONT_FILES.items():
+        p = d / name
+        if not p.is_file():
+            problems.append(f"font {name} ({role}) is missing")
+            continue
+        sha = sha256_file(p)
+        if listed is not None and listed.get(name) != sha:
+            problems.append(f"font {name}: sha256 {sha[:12]} is not the font manifest's {str(listed.get(name))[:12]}")
+        rows.append({"kind": "font", "path": str(p.resolve()), "sha256": sha, "licence": "OFL"})
+    return rows, problems
+
+
+def sources_problems(rec, root, target, used) -> list:
+    """Why a draft of `target` may not be made, re-verified now ([] only when every source verifies): each music stem's
+    licence record (cue.stem_licence_problems; a composed job's owned-composition records against the CC0 kit; any
+    other job's model must be one whose outputs may be adopted), each still's file and sha256 and its model in
+    adopt.MODEL_LICENCES, and the fonts' sha256 and OFL text. A problem is never returned as a pass."""
+    return _check(root, used)[1]
+
+
+def _check(root, used) -> tuple:
+    rows, problems = [], []
+    for s in used.get("stems") or []:
+        d = Path(s["dir"])
+        if not d.is_dir():
+            problems.append(f"stems {s.get('job_id')}: the folder {d} is missing")
+            continue
+        problems += [f"stems {s.get('job_id')}: {p}" for p in cue.stem_licence_problems(d, composed=bool(s.get("composed")))]
+        repo = s.get("repo")
+        if not s.get("composed") and repo not in adopt.MODEL_LICENCES:
+            problems.append(f"stems {s.get('job_id')}: model {repo or 'not recorded'} is not one whose outputs may be "
+                            f"used ({', '.join(sorted(adopt.MODEL_LICENCES))})")
+        try:
+            records = _json(d / "licences.json")
+        except (OSError, ValueError):
+            records = {}
+        for p in sorted(d.iterdir()):
+            if p.is_file() and p.suffix.lower() in cue.STEM_EXTS and not p.stem.endswith(".raw"):
+                r = records.get(p.name) if isinstance(records, dict) else None
+                lic = (r or {}).get("licence") if isinstance(r, dict) else None
+                rows.append({"kind": "stem", "path": _rel(root, p), "sha256": sha256_file(p),
+                             "licence": lic or adopt.MODEL_LICENCES.get(repo)})
+    for s in used.get("stills") or []:
+        key = s.get("key")
+        repo = s.get("repo")
+        if repo not in adopt.MODEL_LICENCES:
+            problems.append(f"still {key}: model {repo or 'not recorded'} is not one whose outputs may be used "
+                            f"({', '.join(sorted(adopt.MODEL_LICENCES))})")
+        p = s.get("path")
+        if not p or not Path(p).is_file():
+            problems.append(f"still {key}: the picked file is not on record or is missing")
+            continue
+        sha = sha256_file(p)
+        if sha != s.get("sha256"):
+            problems.append(f"still {key}: sha256 {sha[:12]} is not the picked {str(s.get('sha256'))[:12]}")
+        rows.append({"kind": "still", "path": _rel(root, p), "sha256": sha, "licence": adopt.MODEL_LICENCES.get(repo)})
+    frows, fproblems = _font_rows(used.get("fonts_dir"))
+    return rows + frows, problems + fproblems
+
+
+def source_rows(root, used) -> list:
+    """The manifest's `sources`: every stem, still and font with its sha256 and licence."""
+    return _check(root, used)[0]
+
+
+# ----------------------------------------------------------------------------------------------- the manifest
+def _walk_keys(node):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            yield k
+            yield from _walk_keys(v)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _walk_keys(v)
+
+
+def manifest(rec, root, target, lang, *, role, label, used, assets, rubric=None, n=1, spec_path=None) -> dict:
+    """The `eav.promo-draft/1` document. The sources are re-verified here: on any problem the status is `blocked`, the
+    problems are listed and NO asset is listed (a blocked draft has no media). `assets` is {kind: entry} for kinds in
+    KINDS; a derived language's entries each carry the label. `rubric` is the rubric report's path under `root`."""
+    require_label(role, label)
+    bad = sorted(set(assets) - set(KINDS))
+    if bad:
+        raise ValueError(f"unknown promo asset kind(s) {bad}; the kinds are {list(KINDS)}")
+    src = film_source(rec, root, target)
+    rows, problems = _check(root, used)
+    listed = {} if problems else {k: {**v, **({"label": label} if label else {})} for k, v in sorted(assets.items())}
+    doc = {"schema": SCHEMA, "n": n, "lang": lang, "role": role, "label": label,
+           "film": {"mp4_sha256": src["mp4_sha256"], "target": target, "g5_event": src["g5_event"]},
+           "rubric": ({"path": _rel(root, Path(root) / rubric), "sha256": sha256_file(Path(root) / rubric)}
+                      if rubric else None),
+           "spec": {"version": _json(spec_path or SPEC_PATH).get("version"), "sha256": spec_sha256(spec_path)},
+           "toolchain": toolchain(), "code_version": CODE_VERSION, "assets": listed, "sources": rows,
+           "problems": problems, "status": "blocked" if problems else "draft"}
+    owner = {"by", "quote", "approved", "decision", "waived"} & set(_walk_keys(doc))
+    if owner:
+        raise ValueError(f"a promo manifest has no owner keys; found {sorted(owner)}")
+    return doc
+
+
+def lang_dir(root, lang) -> Path:
+    if not re.fullmatch(r"[A-Za-z]{2,3}(?:-[A-Za-z0-9]+)*", str(lang)):
+        raise ValueError(f"{lang!r} is not a language code")
+    return Path(root) / DIR / lang
+
+
+def _drafts(root, lang) -> list:
+    d = lang_dir(root, lang)
+    if not d.is_dir():
+        return []
+    return sorted((int(m[1]), p) for p in d.iterdir() if p.is_dir() and (m := _DRAFT.fullmatch(p.name)))
+
+
+def draft_dir(root, lang) -> Path:
+    """The next free `make/promo/<lang>/draft-NNN`, created now; an existing one is never reused or rewritten."""
+    found = _drafts(root, lang)
+    n = (found[-1][0] if found else 0) + 1
+    out = lang_dir(root, lang) / f"draft-{n:03d}"
+    out.mkdir(parents=True, exist_ok=False)
+    return out
+
+
+def write_manifest(dir, doc) -> tuple:
+    """promo.json and promo.sha256 in `dir` (written once, atomically); returns (path, sha256 of the file's bytes)."""
+    dir = Path(dir)
+    path = dir / MANIFEST
+    if path.exists():
+        raise ValueError(f"{path} exists: a draft's manifest is never rewritten; make the next draft")
+    data = (json.dumps(doc, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
+    sha = hashlib.sha256(data).hexdigest()
+    tmp = dir / (MANIFEST + ".tmp")
+    tmp.write_bytes(data)
+    os.replace(tmp, path)
+    (dir / MANIFEST_SHA).write_text(sha + "\n", encoding="utf-8")
+    return path, sha
+
+
+def current(root, lang):
+    """(document, sha256) of the newest draft's manifest, or None when there is none. A manifest whose bytes do not match
+    its sha256 sidecar is refused, never trusted."""
+    for n, d in reversed(_drafts(root, lang)):
+        p = d / MANIFEST
+        if not p.is_file():
+            continue
+        sha = sha256_file(p)
+        try:
+            side = (d / MANIFEST_SHA).read_text(encoding="utf-8").strip()
+        except OSError:
+            side = None
+        if side != sha:
+            raise ValueError(f"{p} does not match its sha256 sidecar: it was edited after it was written")
+        return json.loads(p.read_text(encoding="utf-8")), sha
+    return None
+
+
+def stale(root, lang, rec) -> list:
+    """What changed since the current manifest was written, each named: the film (its sha256, or G5 no longer in force),
+    the rubric report, the spec, a source, or a draft file. [] when nothing did (or there is no manifest)."""
+    got = current(root, lang)
+    if got is None:
+        return []
+    doc, _ = got
+    out = []
+    try:
+        now = film_source(rec, root, doc["film"]["target"])
+        if now["mp4_sha256"] != doc["film"]["mp4_sha256"]:
+            out.append("film: its sha256 changed")
+    except ValueError as e:
+        out.append(f"film: {e}")
+    if doc.get("rubric"):
+        p = Path(root) / doc["rubric"]["path"]
+        if not p.is_file() or sha256_file(p) != doc["rubric"]["sha256"]:
+            out.append(f"rubric: {doc['rubric']['path']} changed or is missing")
+    try:
+        if spec_sha256() != doc["spec"]["sha256"]:
+            out.append("spec: references/promo.json changed")
+    except OSError:
+        out.append("spec: references/promo.json is missing")
+    for s in doc.get("sources") or []:
+        p = Path(s["path"]) if os.path.isabs(s["path"]) else Path(root) / s["path"]
+        if not p.is_file() or sha256_file(p) != s["sha256"]:
+            out.append(f"source {s['kind']} {s['path']}: changed or is missing")
+    d = Path(root) / DIR / lang / f"draft-{doc['n']:03d}"
+    for k, a in (doc.get("assets") or {}).items():
+        p = d / a["file"]
+        if not p.is_file() or sha256_file(p) != a["sha256"]:
+            out.append(f"asset {k}: {a['file']} changed or is missing")
+    return out
