@@ -44,6 +44,13 @@ class MonthPlanTests(Fixture):
         self.assertIn("80%", text)
         self.assertIn("34.00", text)
 
+    def test_paused_month_refuses_a_film_that_would_otherwise_fit(self):
+        self.bill(34.0)
+        r = self.build(today=date(2026, 12, 12), picks=("t-1",), forecasts={"t-1": 3.0})
+        film = r["films"][0]
+        self.assertIs(film["fits"], False)
+        self.assertTrue(any("t-1" in line and "paused" in line for line in r["reasons"]))
+
     def test_not_paused_after_day_twenty(self):
         self.bill(34.0)
         r = self.build(today=date(2026, 12, 21))

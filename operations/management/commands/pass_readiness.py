@@ -5,6 +5,7 @@
 Assumptions live in contracts/pass-economics.json. Counts are events and members, not visitors.
 """
 import json
+import math
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -28,7 +29,7 @@ def _number(data, path, *, allow_null=False, positive=False):
         value = value.get(key) if isinstance(value, dict) else None
     if value is None and allow_null:
         return None
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or value != value or value < 0 or (positive and value == 0):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0 or (positive and value == 0):
         raise CommandError(f'pass-economics contract: {path} must be a {"positive" if positive else "non-negative"} number')
     return value
 
@@ -104,7 +105,7 @@ class Command(BaseCommand):
             ready, note = False, 'burn unknown: owner to supply plan price and hosting cost'
         elif visits < eco['min_title_visits']:
             ready, note = False, f"not ready: {visits} title visits in 30 days, need {eco['min_title_visits']:g}"
-        elif scenarios['india']['projected_net_usd'] < eco['burn_multiple'] * burn:
+        elif not scenarios['india']['projected_net_usd'] >= eco['burn_multiple'] * burn:
             ready, note = False, f"not ready: India projects {scenarios['india']['ratio_to_burn']:.2f} times burn, need {eco['burn_multiple']:g}"
         else:
             ready, note = True, f"ready: {visits} title visits and India projects {scenarios['india']['ratio_to_burn']:.2f} times burn"

@@ -75,6 +75,8 @@ class Command(BaseCommand):
                 t['qualifies'], t['reason'] = False, f'under {minimum} visits'
             elif median is None:
                 t['qualifies'], t['reason'] = False, f'no median: fewer than {min_titles} titles with {minimum} visits'
+            elif not t['finish_rate']:
+                t['qualifies'], t['reason'] = False, 'no finishes: nothing to compare with the median'
             elif t['finish_rate'] >= median:
                 t['qualifies'], t['reason'] = True, 'finish rate at or above median'
             else:

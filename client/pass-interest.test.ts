@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { bindPassInterest, PASS_SAVED_TEXT } from "./pass-interest.ts";
+import { bindPassInterest, PASS_SAVED_TEXT, watchPassInterest } from "./pass-interest.ts";
 
-function setup(choice: string | null = "both", notify = true) {
-  const form: any = { listeners: {} as Record<string, (e: any) => void>, addEventListener(t: string, fn: any) { this.listeners[t] = fn; },
+function setup(choice: string | null = "both", notify = true, reject = false) {
+  const form: any = { dataset: {} as Record<string, string>, listeners: {} as Record<string, (e: any) => void>, addEventListener(t: string, fn: any) { this.listeners[t] = fn; },
     querySelector(sel: string) {
       if (sel.includes("choice")) return choice === null ? null : { value: choice };
       if (sel.includes("notify")) return { checked: notify };
@@ -17,7 +17,7 @@ function setup(choice: string | null = "both", notify = true) {
   const counted: unknown[] = [];
   const sent: unknown[] = [];
   let release: () => void = () => {};
-  const send = (body: unknown) => { sent.push(body); return new Promise<void>((resolve) => { release = resolve; }); };
+  const send = (body: unknown) => { sent.push(body); return reject ? Promise.reject(new Error("x")) : new Promise<void>((resolve) => { release = resolve; }); };
   bindPassInterest(doc as any, send as any, (e: unknown) => counted.push(e));
   const submit = () => form.listeners.submit({ preventDefault() {} });
   return { form, status, button, counted, sent, submit, release: () => release() };
@@ -56,16 +56,31 @@ test("pass-interest: nothing is sent when no option is chosen", async () => {
 });
 
 test("pass-interest: a failed save shows an error and does not count the answer", async () => {
-  const s = setup();
-  const counted = s.counted.length;
-  const form = s.form; // reject path
-  const doc = { getElementById: () => form };
-  let rejected = false;
-  const sent: unknown[] = [];
-  bindPassInterest(doc as any, (() => { rejected = true; return Promise.reject(new Error("x")); }) as any, (e: unknown) => sent.push(e));
-  await form.listeners.submit({ preventDefault() {} });
-  assert.ok(rejected);
+  const s = setup("both", true, true);
+  await s.submit();
   assert.notEqual(s.status.textContent, PASS_SAVED_TEXT);
-  assert.equal(sent.filter((e: any) => e.event === "pass_prompt_answered").length, 0);
-  assert.equal(counted, 1);
+  assert.equal(s.status.textContent.length > 0, true);
+  assert.equal(s.counted.filter((e: any) => e.event === "pass_prompt_answered").length, 0);
+});
+
+test("pass-interest: binding the same form twice counts the prompt and sends once", async () => {
+  const s = setup();
+  const doc = { getElementById: () => s.form };
+  bindPassInterest(doc as any, (() => Promise.resolve()) as any, (e: unknown) => s.counted.push(e));
+  assert.equal(s.counted.filter((e: any) => e.event === "pass_prompt_shown").length, 1);
+});
+
+test("pass-interest: a soft navigation to the Pass page binds the new card", () => {
+  const listeners: Record<string, () => void> = {};
+  const win = { addEventListener: (t: string, fn: () => void) => { listeners[t] = fn; }, maisonCount: (e: unknown) => counted.push(e) };
+  const counted: unknown[] = [];
+  let card: any = null;
+  const doc = { getElementById: () => card };
+  watchPassInterest(win as any, doc as any, (() => Promise.resolve()) as any);
+  assert.deepEqual(counted, []);
+  card = { dataset: {}, addEventListener() {}, querySelector: () => null };
+  listeners["maison:navigated"]();
+  assert.deepEqual(counted, [{ event: "pass_prompt_shown", format: "listen" }]);
+  listeners["maison:navigated"]();
+  assert.equal(counted.length, 1);
 });

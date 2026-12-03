@@ -31,6 +31,14 @@ def run(*args):
 
 
 class DemandGateTest(TestCase):
+    def test_zero_median_finish_rate_qualifies_nothing(self):
+        for _ in range(3):
+            title(100, 0)
+        report = run()
+        self.assertEqual(report['median_finish_rate'], 0)
+        self.assertFalse(any(t['qualifies'] for t in report['titles']))
+        self.assertIn('no finishes', report['titles'][0]['reason'])
+
     def rows(self, report):
         return {r['title']: r for r in report['titles']}
 

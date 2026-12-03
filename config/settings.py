@@ -67,6 +67,7 @@ INSTALLED_APPS = [
 ]
 MIDDLEWARE = [
     'operations.middleware.RequestContextMiddleware',
+    'operations.middleware.CookielessBeaconMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'web.middleware.UnifiedJourneyMiddleware',
     'operations.middleware.OriginMiddleware',

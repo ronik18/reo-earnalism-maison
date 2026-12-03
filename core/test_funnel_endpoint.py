@@ -5,7 +5,7 @@ import tempfile
 from datetime import date
 
 from django.core.management import call_command
-from django.test import TestCase, override_settings
+from django.test import Client, TestCase, override_settings
 from django.urls import resolve
 
 from core.models import FunnelDailyCount
@@ -171,3 +171,23 @@ class AuthCompletedTests(TestCase):
         from unittest import mock
         with mock.patch("core.funnel.record", side_effect=RuntimeError("down")):
             self.login(f"/en/read/{EN}/")
+
+
+class BeaconIgnoresCookiesTests(TestCase):
+    """A signed-in browser's beacon must not read or change its session (spec: no cookie in, no cookie out)."""
+
+    def test_signed_in_member_with_a_missing_device_cookie_is_not_logged_out_by_the_beacon(self):
+        from django.conf import settings
+        from accounts.models import User
+        from accounts.test_security_p1 import CHOICE
+        User.objects.create_user("b@example.com", "Regression-Password-Choice-47", is_verified=True)
+        client = Client(enforce_csrf_checks=True, REMOTE_ADDR="192.0.2.88")
+        csrf = client.get("/api/v1/session").json()["csrf_token"]
+        r = client.post("/api/v1/auth/login", json.dumps({"email": "b@example.com", "password": "Regression-Password-Choice-47", **CHOICE}),
+                        content_type="application/json", HTTP_X_CSRFTOKEN=csrf)
+        self.assertEqual(r.status_code, 200)
+        client.cookies.pop(getattr(settings, "DEVICE_COOKIE_NAME", "__Host-earnalism_device"), None)
+        r = client.post(URL, body(VIEW), content_type="text/plain", **SAME)
+        self.assertEqual(r.status_code, 204)
+        self.assertEqual(len(r.cookies), 0, dict(r.cookies))
+        self.assertNotIn("Set-Cookie", r)

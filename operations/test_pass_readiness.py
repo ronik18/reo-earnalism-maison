@@ -47,6 +47,13 @@ def members(n, days_ago=1):
 
 
 class PassReadinessTest(TestCase):
+    def test_non_finite_assumption_is_rejected_by_field_name(self):
+        for bad in (float('inf'), float('nan')):
+            with self.assertRaisesMessage(CommandError, 'india.net_monthly_per_payer_usd'):
+                p = json.loads(json.dumps(BASE))
+                p['india']['net_monthly_per_payer_usd'] = bad
+                run(eco=p)
+
     def test_no_counters_is_not_ready(self):
         r = run()
         self.assertFalse(r['ready'])

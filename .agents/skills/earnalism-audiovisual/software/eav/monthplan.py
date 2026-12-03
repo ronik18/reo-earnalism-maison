@@ -58,8 +58,10 @@ def build(rates, ledger, eleven_status, month, today, demand=None, picks=(), for
             reasons.append(f"{s}: no film estimate (run film-estimate and pass --forecast {s}=<US$>)")
         else:
             fc = float(fc)
-            fits = fc <= title_cap and spent + fc <= cap
-            if fc > title_cap:
+            fits = not paused and fc <= title_cap and spent + fc <= cap
+            if paused:
+                reasons.append(f"{s}: not scheduled, the film tier is paused this month (spent US${spent:.2f} of US${cap:.2f})")
+            elif fc > title_cap:
                 reasons.append(f"{s}: forecast US${fc:.2f} is above its title cap US${title_cap:.2f}")
             elif spent + fc > cap:
                 reasons.append(f"{s}: forecast US${fc:.2f} on US${spent:.2f} spent passes the month cap US${cap:.2f}")

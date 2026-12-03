@@ -9,7 +9,8 @@ type Send = (body: { choice: string; notify: boolean }) => Promise<unknown>;
 
 export function bindPassInterest(doc: Doc, send: Send, count: (e: FunnelEvent) => void): void {
   const form = doc.getElementById("pass-interest");
-  if (!form) return;
+  if (!form || form.dataset?.bound === "1") return;
+  if (form.dataset) form.dataset.bound = "1";
   count({ event: "pass_prompt_shown", format: "listen" });
   let pending = false;
   form.addEventListener("submit", async (event: { preventDefault(): void }) => {
@@ -34,10 +35,15 @@ export function bindPassInterest(doc: Doc, send: Send, count: (e: FunnelEvent) =
   });
 }
 
-export function installPassInterest(win: { maisonCount?: (e: FunnelEvent) => void }, doc: Doc): void {
+/** Binds the card now and again after every soft navigation (the player persists, so /pass/ may arrive without a reload). */
+export function watchPassInterest(win: { addEventListener(type: string, fn: () => void): void; maisonCount?: (e: FunnelEvent) => void }, doc: Doc, send: Send): void {
+  const bind = () => bindPassInterest(doc, send, (e) => win.maisonCount?.(e));
+  bind();
+  win.addEventListener("maison:navigated", bind);
+}
+
+export function installPassInterest(win: { addEventListener(type: string, fn: () => void): void; maisonCount?: (e: FunnelEvent) => void }, doc: Doc): void {
   try {
-    void import("./api").then(({ api }) =>
-      bindPassInterest(doc, (body) => api("/me/pass-interest", { method: "PUT", body }), (e) => win.maisonCount?.(e)),
-    );
+    void import("./api").then(({ api }) => watchPassInterest(win, doc, (body) => api("/me/pass-interest", { method: "PUT", body })));
   } catch { /* the Pass page works without the card */ }
 }
