@@ -67,6 +67,24 @@ class MonthPlanTests(Fixture):
         r = self.build(demand=demand, forecasts={"t-1": 5.0})
         self.assertEqual(r["films"], [{"slug": "t-1", "forecast_usd": 5.0, "title_cap_usd": 6.0, "fits": True}])
 
+    def test_demand_title_is_keyed_by_slug_so_its_override_cap_applies(self):
+        # demand_gate emits the edition UUID as "title" and the title folder as "slug"; the cap overrides key slugs.
+        rates = dict(RATES, modal_title_cap_usd_overrides={"atithi": 7.0})
+        demand = {"titles": [{"title": "2f6c1c9e-0000-4000-8000-000000000001", "slug": "atithi", "qualifies": True}]}
+        r = monthplan.build(rates, self.ledger, {"last_usage": 1.0}, MONTH, date(2026, 12, 12), demand=demand,
+                            forecasts={"atithi": 6.5}, known_slugs=frozenset({"atithi"}))
+        self.assertEqual(r["films"], [{"slug": "atithi", "forecast_usd": 6.5, "title_cap_usd": 7.0, "fits": True}])
+
+    def test_past_month_is_not_paused_by_todays_day(self):
+        self.bill(36.0)  # 85% of the cap, but December is over when "today" is in January
+        r = self.build(today=date(2027, 1, 5))
+        self.assertIs(r["tier2_paused"], False)
+
+    def test_future_month_uses_its_first_day_not_todays(self):
+        self.ledger.record_modal_bill("2027-01", 36.0, "test")
+        r = monthplan.build(RATES, self.ledger, {"last_usage": 1.0}, "2027-01", date(2026, 12, 25))
+        self.assertIs(r["tier2_paused"], True)
+
     def test_title_forecast_above_title_cap_does_not_fit(self):
         r = self.build(picks=("a",), forecasts={"a": 6.5})
         self.assertIs(r["films"][0]["fits"], False)

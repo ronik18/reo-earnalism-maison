@@ -91,7 +91,7 @@ class Command(BaseCommand):
 
     def report(self, eco, today, now):
         visits = FunnelDailyCount.objects.filter(event='title_viewed', day__gt=today - timedelta(days=30), day__lte=today).aggregate(n=Sum('count'))['n'] or 0
-        members = get_user_model().objects.filter(last_login__gte=now - timedelta(days=30)).count()
+        members = get_user_model().objects.filter(last_login__gte=now - timedelta(days=30), is_active=True, is_staff=False, is_superuser=False).count()
         burn = eco['monthly_burn_usd']
         scenarios = {}
         for name in ('india', 'west'):
