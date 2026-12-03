@@ -282,8 +282,9 @@ class SiteQualityTests(TestCase):
         Work.objects.filter(editions__id=EN).update(creators=["রবীন্দ্রনাথ ঠাকুর"])
         bengali_author = '<p lang="bn">রবীন্দ্রনাথ ঠাকুর</p>'
         self.assertRegex(self.get(f"/en/titles/{EN}/"), r'<h1 lang="en">[^<]+</h1>' + bengali_author)
-        self.assertEqual(self.get("/en/explore/").count(bengali_author), 2)
-        self.assertIn('<p class="room-muted" lang="bn">রবীন্দ্রনাথ ঠাকুর</p>', self.get("/en/"))
+        bengali_card_author = '<span class="a" lang="bn">রবীন্দ্রনাথ ঠাকুর</span>'
+        self.assertEqual(self.get("/en/explore/").count(bengali_card_author), 2)
+        self.assertIn(bengali_card_author, self.get("/en/"))
         self.assertNotIn('lang="en">রবীন্দ্রনাথ', self.get("/en/explore/"))
         for path in ("/en/", "/en/explore/", "/en/learn/", f"/en/titles/{BN}/", self.reader_bn):
             parser = UnmarkedBengali()
