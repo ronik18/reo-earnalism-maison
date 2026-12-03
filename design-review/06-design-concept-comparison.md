@@ -2,17 +2,26 @@
 
 Updated 2026-12-02. Scores are expert judgements on the brief's weights, informed by measurements. They are not user-test results. **No concept reaches 90, and the evidence does not support claiming it** (see "Why not 90").
 
-| Category (weight) | Production | A Athenaeum | B Editorial | C Bengal | D Sanctuary |
-|---|---|---|---|---|---|
-| Visual sophistication (15) | 6 | 8.5 | 8 | 8.5 | 8 |
-| Brand identity and originality (15) | 6 | 8.5 | 7.5 | 9 | 7.5 |
-| Usability and navigation (15) | 5 | 8 | 8.5 | 8 | 8 |
-| Reading and typography (15) | 6 | 8 | 8.5 | 8.5 | 8 |
-| Mobile and responsive (10) | 6 | 8 | 8 | 8 | 8 |
-| Accessibility (10) | 5 | 8.5 | 8.5 | 8.5 | 8.5 |
-| Trust and conversion clarity (10) | 6 | 7 | 8.5 | 7 | 7 |
-| Performance and feasibility (10) | 7 | 6 | 6.5 | 6.5 | 6 |
-| **Weighted /100** | **58.5** | **79.0** | **80.2** | **81.0** | **76.8** |
+| Category (weight) | Production | A Athenaeum | B Editorial | C Bengal | D Sanctuary | B+F |
+|---|---|---|---|---|---|---|
+| Visual sophistication (15) | 6 | 8.5 | 8 | 8.5 | 8 | 8.5 |
+| Brand identity and originality (15) | 6 | 8.5 | 7.5 | 9 | 7.5 | 8 |
+| Usability and navigation (15) | 5 | 8 | 8.5 | 8 | 8 | 8.5 |
+| Reading and typography (15) | 6 | 8 | 8.5 | 8.5 | 8 | 8 |
+| Mobile and responsive (10) | 6 | 8 | 8 | 8 | 8 | 8 |
+| Accessibility (10) | 5 | 8.5 | 8.5 | 8.5 | 8.5 | 8 |
+| Trust and conversion clarity (10) | 6 | 7 | 8.5 | 7 | 7 | 7.5 |
+| Performance and feasibility (10) | 7 | 6 | 6.5 | 6.5 | 6 | 6.5 |
+| **Weighted /100** | **58.5** | **79.0** | **80.2** | **81.0** | **76.8** | **79.5** |
+
+**B+F (added 2026-12-03, owner's chosen direction)** is scored by the same judge on the same weights, so it is not independent of the builder. It scores 79.5, slightly below B's 80.2, for these reasons:
+- Reading and typography 8 (B 8.5): the 3D paperback reader is less comfortable for long reading than plain scrolling (small two-page spreads), its text is an excerpt typed from memory, and Bengali text in the 3D reader is untested. A plain scroll view is offered as the alternative.
+- Accessibility 8 (B 8.5): axe finds 0 violations and Lighthouse accessibility is 1.00, and the book has keyboard, slider and button controls, but the 3D stage is hidden from assistive technology and replaced by a note pointing to the scroll view. No screen-reader test was done.
+- Trust and conversion clarity 7.5 (B 8.5): the Book and Pass pages were not rebuilt in B+F, so their links are disabled or redirected to the reader; the conversion path is not demonstrated.
+- Visual sophistication 8.5 (B 8): bookcloth, gilt frame, foil bookmarks, paper texture and the 3D reader add craft and keep the approved palette.
+- Brand identity 8 (B 7.5): a physical-book identity within Ivory, Burgundy and Gold. Held at 8 because the texture, 3D reader and foil details are departures from DESIGN.md that need owner approval.
+- Performance and feasibility 6.5 (same as B): home LCP 3.0 s and library 3.16 s are improved but over 2.5 s, page-turn smoothness is good in the lab (8 of 294 slow frames), but real-device behaviour of the CSS 3D reader is untested.
+Listen and Watch are not separately scored; their playback is simulated. Concepts E, F and G are not scored.
 
 Production's performance score is not measured here; its other scores rest on the partial review in 01.
 

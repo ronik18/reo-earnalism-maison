@@ -14,7 +14,7 @@ Updated 2026-12-03. Scope: audit of production plus four concepts (A to D) built
 
 Screens built: Home, Library with filters, Reader (3D paperback with drag, swipe, tap and keyboard; plus a plain scroll view), Listener, Video. Approved palette only; paper texture on pages; no jewel colours or marbling. Files: `prototypes/concept-bf/`; mocks in `screenshots/concept-bf/` (`reader3d-*.png` are the 3D reader).
 
-**Rubric score: not assigned.** B+F has not been scored on the weighted categories above, and I will not carry B's 80.2 over, because the finish, the new reader and the new Listener and Video screens all changed. B's 80.2 is the starting point only. Scoring it needs a fresh judgement against the same table.
+**Rubric score: 79.5 out of 100** (B 80.2, C 81.0, A 79.0, D 76.8, production 58.5). This is an expert judgement by the same judge on the same weights, not a user-test result, and it is not independent of the builder. B+F scores slightly below B because the 3D reader is less comfortable for long reading, the 3D stage is hidden from assistive technology and was not screen-reader tested, and the Book and Pass pages were not rebuilt so the conversion path is not shown. It scores higher on visual sophistication and brand. The category breakdown and reasons are in `06-design-concept-comparison.md`. **It does not reach 90, and the evidence does not support claiming it.**
 
 Measured on B+F (local lab; Lighthouse simulated mobile; not field data):
 
