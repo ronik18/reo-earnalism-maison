@@ -39,6 +39,12 @@ shared file, a provider job or a release, and updates its own row when its lane 
   `production/audiovisual/allowance-ledger.json`) before `orchestrate --run`, and commit and push the ledger right
   after; `orchestrate --run` prints this reminder whenever it reserved Colab CU.
 - **ElevenLabs.** Only the integration line, for narration. The audiovisual lane asks before generating any voice.
+  `make` only writes the order file `make/narration/order-NNN.json` (schema `eav.narration-order/1`) with its
+  `order-NNN.sha256` sidecar and waits; the integration line alone runs `eleven reserve --order <file>`, issue,
+  generate, settle and `import-take`, never past the order's `max_credits`; `make` never reserves, issues, settles or
+  imports. `eleven reserve --order` refuses on any mismatch with the sidecar, plan, title, edition, language, take, round
+  or redo reason, and every row it writes carries `order_sha256`. A sidecar with no order file is an unreadable order:
+  `make` waits for root to remove it.
 - **Ledger.** `production/audiovisual/allowance-ledger.json` exists on both lines. On merge, keep the **union of
   entries**, never one side's file. A job id appears once; when both sides hold the same id, keep the settled state.
 - **Render / Neon / Cloudflare.** Only the integration line deploys or changes provider settings, and only with the
