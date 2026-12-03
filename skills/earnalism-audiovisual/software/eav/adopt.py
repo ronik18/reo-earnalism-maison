@@ -18,6 +18,7 @@ import re
 import zipfile
 from pathlib import Path
 
+from . import compose
 from .colab_jobs import (EDIT_REPO, FILM_DEPTH_REPO, FILM_REPO, MUSIC_REPO, RETOUCH_REPO, STILLS_REPO)
 from .importer import OUTPUTS_SCHEMA
 from .record import sha256_file
@@ -82,6 +83,10 @@ class Source:
     def licence(self, what: str) -> dict:
         """{"model", "licence"} of an output of this job: "depth" (Depth Anything V2 Small only) or its main model."""
         repo = self.depth_model if what == "depth" else self.model_repo()
+        model = self.prov.get("model") or {}
+        if what == "music" and repo is None and model.get("model") == compose.COMPOSER and model.get("route") == "local" \
+                and (model.get("kit") or {}).get("licence") == compose.CC0:   # stems composed here from the CC0 kit
+            return {"model": compose.COMPOSER, "licence": compose.CC0}
         if what == "depth" and repo != FILM_DEPTH_REPO:
             raise Refused(f"{self.job_id}: the depth model of its depth maps is {repo or 'not recorded'}, not "
                           f"{FILM_DEPTH_REPO} (Base and Large are non-commercial); its depth maps are not adopted")

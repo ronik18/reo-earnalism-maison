@@ -10,8 +10,8 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import (cli, eleven, episodes, makeinputs, makequote, makestate, narrloop, narrorder, orchestrate, scorearc,
-               sourcerights, stylepacks, treatment)
+from . import (cli, compose, eleven, episodes, langedit, langtext, makeinputs, makequote, makestate, narrloop, narrorder,
+               orchestrate, scorearc, shotplan, sourcerights, stylepacks, treatment)
 from .orchestrate import COMPUTE, OPERATOR, OWNER, REVIEWER, ROOT
 from .record import Record, sha256_file
 
@@ -29,6 +29,10 @@ MAKE_REFUSED = orchestrate.REFUSED_FLAGS + ("--choose", "make-confirm",   # make
                                             "--redo", "import-take", "eleven", "bundle-audio", "--record", "--quote")
 ORDER_EVENT = ("make", "narration_ordered")   # {lang, n, sha256, kind, takes, max_credits}: journalled per order written
 P4_AWARE_EVENT = ("make", "p4_aware")         # the title's narration runs through the loop (see _p4_applies)
+# A derived language's lane (P4, shared visuals): make writes these in-process in the child root and journals them there
+INPUT_EVENT_LANG = ("make", "derived_input_written")   # {lang, scene, path, sha256}: a proposal, never an approval
+ADOPT_SPEC_EVENT = ("make", "adopt_spec_written")       # {lang, scene, path, sha256}: the record-source spec adopt reads
+SCORE_SPECS_EVENT = ("make", "score_specs_written")     # {lang, scene, files}: the cue spec copied, the fx recomputed
 LOCK_NAME = ".make.lock"
 JOURNAL_STAGE = "make"
 JOURNAL_FILE = "journal.jsonl"   # <root>/make/: events written before the record exists, replayed into it after init
@@ -572,6 +576,298 @@ def _inputs_projection(root, rec) -> dict:
                      "version": str(doc.get("version") or "1"), "status": "confirmed" if conf else "proposed"}
     return out
 
+# ------------------------------------------------------------------------------------------------ derived languages
+ADOPT_DIR = "make/adopt"   # <child>/make/adopt/<scene>.json: the adopt spec make writes from the source's picks
+BIBLE = "specs/world-bible.json"   # the source's world bible: the shots it names are the same in every language
+PICTURE_STATES = ("stills_build", "stills_run", "stills_pick", "clips_build", "clips_run", "music_build", "music_run")
+
+
+class Lane:
+    """One derived language's next wait or step. `stage` None: nothing to show (held, or done). `act` is what make
+    itself does for a step nobody waits on: ("argv", stage, argv), ("order", target, action), ("input", film dir, sid,
+    doc), ("adopt", spec path, spec, argv), ("specs", {path: doc}) or ("orchestrate", config)."""
+
+    def __init__(self, lang, status, child=None, stage=None, on=None, gate=None, text=None, act=None, narration=None):
+        self.lang, self.status, self.child = lang, status, child
+        self.stage, self.on, self.gate, self.text, self.act, self.narration = stage, on, gate, text, act, narration
+
+
+def _lane_text(lang, text) -> str:
+    return f"{lang} ({makestate.AI_LABEL}): {text}"
+
+
+def _child_config(child, config) -> dict:
+    """The orchestrate settings of a derived language's root: the source's, with the spoken frames (title, author,
+    closing) of the child's own text (its source.json, which lang-root copied from translations[lang]) and none other."""
+    try:
+        src = cli._json(Path(child) / "source.json")
+    except (OSError, ValueError):
+        src = {}
+    out = {k: v for k, v in (config or {}).items() if k not in FRAME_KEYS}
+    for k in FRAME_KEYS:
+        if str(src.get(k) or "").strip():
+            out[k] = str(src[k])
+    return out
+
+
+def _adopted(crec, t, sid) -> list:
+    return [j for j in cli._jobs(crec) if j["adopted"] and j["target"] == t and sid in cli._job_scenes(j)
+            and not cli._ended(j)]
+
+
+def _spec_files(child, sid) -> list:
+    """The adopt specs make wrote for a scene, oldest first: <scene>.json, then <scene>-2.json, ..."""
+    d = Path(child) / ADOPT_DIR
+    out = [d / f"{sid}.json"] if (d / f"{sid}.json").is_file() else []
+    n = 2
+    while (d / f"{sid}-{n}.json").is_file():
+        out.append(d / f"{sid}-{n}.json")
+        n += 1
+    return out
+
+
+def _bound(spec) -> dict:
+    """The sha256s an adopt spec (langedit.adopt_spec) binds: stills and depth by key, each Wan chain by shot."""
+    return {"stills": {k: v.get("sha256") for k, v in (spec.get("stills") or {}).items()},
+            "clips": {str(k): list(v.get("sha256") or []) for k, v in (spec.get("clips") or {}).items()},
+            "depth": {k: v.get("sha256") for k, v in (spec.get("depth") or {}).items()}}
+
+
+def _source_music(rec, t, sid):
+    jobs = [j for j in cli._jobs(rec) if j["kind"] == "music" and j["target"] == t and sid in cli._job_scenes(j)
+            and j["imported"] and not cli._ended(j) and not j["adopted"]]
+    return jobs[-1]["job_id"] if jobs else None
+
+
+def _scene_prep(root, rec, child, crec, lang, i, sid, state):
+    """(Step, act) of make's own work on one derived scene before orchestrate takes it, else None. In order: an
+    adoption whose source pictures changed (root's wait: never re-adopted silently); the derived planner input, written
+    only where absent (a proposal; the reviewer approves it, G4); the adoption of the source's picked media, only
+    after the reviewer's approval and R13; the cue and fx specs from the source's confirmed score arc."""
+    t = cli._film_target(i)
+    cfdir, pfdir = Path(child) / "film" / t, Path(root) / "film" / t
+    adopted = _adopted(crec, t, sid)
+    specs = _spec_files(child, sid)
+    if adopted and specs:
+        try:
+            now_bound = _bound(langedit.adopt_spec(root, shotplan.require_approved(cfdir, sid),
+                                                   langedit.parent_media(rec, i, sid)))
+        except (ValueError, OSError, KeyError) as e:
+            now_bound = {"error": _one_line(e)}
+        was = _bound(json.loads(specs[-1].read_text(encoding="utf-8")))
+        if now_bound != was:
+            what = now_bound.get("error") or ", ".join(sorted(
+                k for kind in ("stills", "clips", "depth") for k in set(was[kind]) | set(now_bound[kind])
+                if was[kind].get(k) != now_bound[kind].get(k)))
+            return orchestrate.Step(sid, "adopt_stale", ROOT, ((
+                f"scene {sid} was adopted from source pictures that changed since ({what}): its binding "
+                f"{specs[-1].relative_to(child)} is stale, so its film is not built. Root retires the scene's adopted "
+                f"jobs ({', '.join(j['job_id'] for j in adopted)}: {cli.PROG} retire --root {child} --job <id> ...); "
+                "make then adopts the current picks. make never re-adopts silently")), None, None), None
+    if state == "paper_edit":
+        try:
+            pinput = json.loads(shotplan.paths(pfdir, sid)["input"].read_text(encoding="utf-8"))
+            shotplan.require_approved(pfdir, sid)
+            ptext = next(sc["text"] for sc in cli._plan(rec)["plan"]["films"][i - 1]["scenes"] if sc["scene_id"] == sid)
+            ctext = next(sc["text"] for sc in cli._plan(crec)["plan"]["films"][i - 1]["scenes"] if sc["scene_id"] == sid)
+            ptiming = cli._json(cli._timing_path(pfdir, sid))["timing"]
+            ctiming = cli._json(cli._timing_path(cfdir, sid))["timing"]
+            doc, why = langedit.derive_input(pinput, ptext, ptiming, ctext, ctiming, scene_id=sid)
+        except (ValueError, OSError, KeyError, StopIteration, shotplan.NotApproved) as e:
+            doc, why = None, [_one_line(e)]
+        if doc is None:
+            return orchestrate.Step(sid, "lane_held", ROOT, ((
+                f"scene {sid}: the source's approved shots cannot be laid on the {lang} timing ({'; '.join(why)}); "
+                "root decides (a corrected export through book production and the owner's rebase-source, or a new "
+                "source shot plan); make writes no paper edit of its own")), None, None), None
+        return (orchestrate.Step(sid, "derived_input", "", ((
+            f"make writes the derived paper edit of scene {sid} ({shotplan.paths(cfdir, sid)['input'].relative_to(child)}: "
+            "the source's shots on this language's measured timing; a proposal the reviewer approves, G4)")), None, None),
+            ("input", cfdir, sid, doc, Path(root) / BIBLE))
+    if state in PICTURE_STATES and not adopted:
+        try:
+            csp = shotplan.require_approved(cfdir, sid)
+            media = langedit.parent_media(rec, i, sid)
+            r13 = [m for c, m in shotplan.check(csp, shared=media) if c == "R13"]
+            spec = langedit.adopt_spec(root, csp, media) if not r13 else None
+        except (ValueError, OSError, KeyError) as e:
+            r13, spec = [_one_line(e)], None
+        if spec is None:
+            return orchestrate.Step(sid, "lane_held", ROOT, ((
+                f"scene {sid}: the source's picked media do not cover the {lang} timing (R13: {'; '.join(r13)}); "
+                "root decides (a longer clip is made in the source language, or the source shot plan changes); make "
+                "adopts nothing and builds no picture job here")), None, None), None
+        music = _source_music(rec, t, sid)
+        if music:
+            spec["music"] = {"job": music}
+            spec["sources"].setdefault(music, {"root": str(Path(root).resolve())})
+        d = Path(child) / ADOPT_DIR
+        path = d / f"{sid}.json" if not specs else d / f"{sid}-{len(specs) + 1}.json"
+        argv = ["adopt", "--spec", str(path), "--root", str(child), "--scene", sid]
+        return (orchestrate.Step(sid, "adopt", "", ((
+            f"make adopts the source's picked stills, clips and music of scene {sid} by sha256 at 0 CU "
+            f"({cli.PROG} {' '.join(argv)})")), None, None), ("adopt", path, spec, argv))
+    if state == "cue" and not (Path(child) / "specs" / f"{sid}.cue.json").is_file():
+        return _score_specs(root, rec, child, crec, lang, i, sid)
+    return None
+
+
+def _score_specs(root, rec, child, crec, lang, i, sid):
+    """The cue spec copied from the source and the fx spec recomputed on this language's timing, when the source's
+    score arc is confirmed; None otherwise (orchestrate's own operator wait names them)."""
+    t = cli._film_target(i)
+    cfdir = Path(child) / "film" / t
+    arc = cli._arc_if_confirmed(rec, root)
+    pcue = Path(root) / "specs" / f"{sid}.cue.json"
+    if arc is None or not pcue.is_file():
+        return None
+    if episodes.plan_path(Path(root) / "film" / t).is_file() and not episodes.plan_path(cfdir).is_file():
+        return orchestrate.Step(sid, "score_specs", "", (   # idle: the film's episodes plan comes first (_episodes_wait)
+            f"scene {sid} waits for the film's episodes plan: its fx spec places the edge cues on it"), None, None), None
+    try:
+        cue_doc = cli._json(pcue)
+        edges, start_of = cli._arc_edges(cli._plan(crec)["plan"]["films"][i - 1]["scenes"], cfdir, arc)
+    except (OSError, ValueError, KeyError) as e:
+        return orchestrate.Step(sid, "lane_held", ROOT, ((
+            f"scene {sid}: the source's cue spec or the episode edges cannot be read ({_one_line(e)}); root looks at "
+            "it")), None, None), None
+    mine = [e for e in edges if e["scene"] == sid]
+    music = [j for j in _adopted(crec, t, sid) if j["kind"] == "music"]
+    files, cue_doc = {}, {k: v for k, v in cue_doc.items() if k != "fx"}
+    if mine and music:
+        jid = music[-1]["job_id"]
+        files[f"{sid}.fx.json"] = {"foley": [
+            {"path": f"../music/{jid}/{compose.edge_key(sid, e['kind'])}.wav", "at": float(f"{e['at_s'] - start_of[sid]:.6f}"),
+             "gain_db": cli.EDGE_FX_DB, "fin": 0.0, "fout": 0.0} for e in mine]}
+        cue_doc["fx"] = f"specs/{sid}.fx.json"
+    files[f"{sid}.cue.json"] = cue_doc
+    return (orchestrate.Step(sid, "score_specs", "", ((
+        f"make writes scene {sid}'s cue spec (copied from the source's confirmed score arc) and its fx spec (the edge "
+        "cues recomputed on this language's timing), each only where absent")), None, None),
+        ("specs", {Path(child) / "specs" / n: d for n, d in files.items()}))
+
+
+def _episodes_wait(root, child, crec, lang, i):
+    """The operator's wait for the derived film's episodes plan, once every scene's shot plan is approved, when the
+    source film has one and the derived film has none."""
+    t = cli._film_target(i)
+    if not episodes.plan_path(Path(root) / "film" / t).is_file() or episodes.plan_path(Path(child) / "film" / t).is_file():
+        return None
+    for sc in cli._plan(crec)["plan"]["films"][i - 1]["scenes"]:
+        try:
+            shotplan.require_approved(Path(child) / "film" / t, sc["scene_id"])
+        except shotplan.NotApproved:
+            return None
+    return orchestrate.Step(None, "episodes_plan", OPERATOR, ((
+        f"the operator plans the {lang} film's episodes on its own timing ({cli.PROG} episodes --root {child} --film {i} "
+        f"--plan) and root names each episode in {lang} ({child}/film/{t}/episode-names.json), as for the source film")),
+        None, None)
+
+
+def _lane(root, rec, lang, config, now, rates_path, monthly, cmd) -> Lane:
+    """The derived language `lang`'s next wait or step, read from the source root and its child root (pure). The text
+    comes from source.json translations[lang] only: none is held (held_no_text, no wait), one that does not fit the
+    source plan is unaligned (root's wait). Then lang-root, the child's own narration loop (its G3), its derived shot
+    plans (the reviewer's G4), the adoption of the source's picks after R13, and the child film through orchestrate
+    (its G5, then G6)."""
+    root = Path(root)
+    tr = langtext.translation(cli._json(root / "source.json"), lang)
+    if tr is None:
+        return Lane(lang, "held_no_text")
+    child = langtext.child_root(root, lang)
+    if not (child / "record.json").is_file():
+        try:
+            langtext.derived_plan(cli._plan(rec), tr, lang)
+            langtext.derived_src(root, lang)
+        except langtext.Unaligned as e:
+            return Lane(lang, "unaligned", None, "narration", ROOT, None, _lane_text(lang, (
+                f"the text of translations[{lang}] cannot be laid onto the source plan "
+                f"({'anchor ' + str(e.anchor) + ': ' if e.anchor else ''}{e.why}). The fix is a corrected export through "
+                f"book production (earnalism-book-production), then the owner's {_rebase_cmd(root)}; make never "
+                "guesses, edits or translates the text")))
+        argv = ["lang-root", "--root", str(root), "--lang", lang]
+        return Lane(lang, "active", None, "narration", "nobody", None, _lane_text(lang, (
+            f"Run {cmd}: it runs {cli.PROG} {' '.join(argv)} (the {makestate.AI_LABEL} child root from translations[{lang}] "
+            "only)")), ("argv", "narration", argv))
+    crec = Record.load(child)
+    derived = [e["detail"] for e in crec.data["events"] if (e["stage"], e["result"]) == ("lang", "derived")]
+    src_sha = sha256_file(root / "source.json")
+    if not derived or derived[-1].get("source_sha256") != src_sha:
+        return Lane(lang, "active", child, "narration", ROOT, None, _lane_text(lang, (
+            f"the child root {child} was derived from another source.json than the source root's now ({src_sha[:12]}); "
+            "root decides how the changed source reaches this language; make never rebuilds or overwrites a child")))
+    cfg = _child_config(child, config)
+    rates = _rates_doc(rates_path or (config or {}).get("rates"))
+    ledger = _eleven_ledger(crec)
+    for i in range(1, len(cli._plan(crec)["plan"]["films"]) + 1):
+        t = cli._film_target(i)
+        a = narrloop.next_action(child, lang, rec=crec, target=t, ledger_path=ledger, rates=rates, monthly=monthly,
+                                 budget_rec=rec)
+        if a is None:
+            continue
+        nar = _narration_block(child, a)
+        if a.kind == "split" and a.argv and "--assign-voices" not in a.argv and not cfg.get("closing"):
+            return Lane(lang, "active", child, "narration", ROOT, None, _lane_text(lang, (
+                f"translations[{lang}] has no spoken \"closing\", so make cannot split the takes of {t}: it comes only "
+                "from a corrected export through book production and the owner's rebase-source; make never invents "
+                "it")), None, nar)
+        stage, _, on, gate = _loop_wait(a)
+        text = a.text.replace(f"make-quote --root {child}", f"make-quote --root {root}")   # the decision is the source's
+        act = None
+        if on == "nobody":
+            act = ("order", t, a) if a.order is not None else ("argv", "narration", _split_argv(a.argv, cfg))
+            text = f"Run {cmd}: {text}"
+        return Lane(lang, "active", child, stage, on, gate, _lane_text(lang, text), act, nar)
+    steps = orchestrate.scan(child, cfg, now if isinstance(now, datetime) else None)
+    acts, out = {}, []
+    films = cli._plan(crec)["plan"]["films"]
+    preps = {}
+    for i, f in enumerate(films, 1):
+        for sc in f["scenes"]:
+            sid = sc["scene_id"]
+            try:
+                state = cli.scene_state(crec, child, i, sid)[0]
+            except (cli.Stop, ValueError, OSError):
+                continue
+            got = _scene_prep(root, rec, child, crec, lang, i, sid, state)
+            if got is not None:
+                preps[sid] = got
+        ew = _episodes_wait(root, child, crec, lang, i)
+        if ew is not None:
+            out.append(ew)
+    for s in steps:
+        if s.scene in preps or (s.scene is None and s.state in orchestrate.BUILD and not s.argv):
+            continue   # make's own step stands for the scene; a film-wide spec wait builds nothing in a derived root
+        if s.state in orchestrate.BUILD and s.argv:   # a derived language builds no picture or music job of its own
+            s = orchestrate.Step(s.scene, "lane_held", ROOT, _lane_text(lang, (
+                f"the {lang} root would build {' '.join(s.argv[:2])}; a derived language only adopts the source's "
+                "media, so root looks at why (nothing is built)")), None, None)
+        out.append(s)
+    for step, act in preps.values():
+        if act is not None:   # make's own step: never idle, never handed to orchestrate (its argv is only a marker)
+            step = orchestrate.Step(step.scene, step.state, step.waiting_on, step.text, ["make", step.state], None)
+            acts[id(step)] = act
+        out.append(step)
+    step = pick_next(out)
+    if step is None:
+        return Lane(lang, "done", child)
+    stage, gate = STEP_STAGE.get(step.state, ("film", None))
+    on = step.waiting_on if step.waiting_on in makestate.WAIT_ON else (OWNER if step.state in ("error", "cap")
+                                                                      else "nobody")
+    status = "done" if stage == "publish" else "active"
+    if id(step) in acts:
+        return Lane(lang, status, child, stage, "nobody", gate, _lane_text(lang, f"Run {cmd}: {step.text}"),
+                    acts[id(step)])
+    if on == "nobody":
+        what = f"it runs {cli.PROG} {' '.join(step.argv)} through orchestrate" if step.argv else step.text
+        return Lane(lang, status, child, stage, on, gate, _lane_text(lang, f"Run {cmd}: {what} (in {child})"),
+                    ("orchestrate", cfg))
+    text = step.text
+    if gate == "G6":
+        text = f"{text}; nothing is staged or published by make"
+    return Lane(lang, status, child, stage, on, gate, _lane_text(lang, text))
+
+
 # ------------------------------------------------------------------------------------------------ derive
 def derive(root, source, langs, config, now=None, *, rates_path=None, monthly_credits=None) -> dict:
     """A makestate document for this title, every stage and gate read from the record. Pure: it writes nothing and
@@ -637,6 +933,17 @@ def derive(root, source, langs, config, now=None, *, rates_path=None, monthly_cr
         if gate:
             gates[gate].update(status="waiting", evidence=None)
         doc["waiting"] = {"on": on, "gate": gate, "stage": stage, "next": _one_line(text)}
+        return doc
+
+    def finish_lane(lw, status=None):
+        """A derived language's wait: the stage and who acts, `waiting.lang` naming the language. The gates block
+        stays the source's own evidence (a derived language never inherits nor changes it)."""
+        doc["stage"] = lw.stage
+        i = makestate.STAGES.index(lw.stage)
+        st = status or ("pending" if lw.on == "nobody" else "waiting")
+        for k, s_ in enumerate(makestate.STAGES):
+            doc["stages"][s_]["status"] = "done" if k < i else (st if k == i else "pending")
+        doc["waiting"] = {"on": lw.on, "gate": lw.gate, "stage": lw.stage, "next": _one_line(lw.text), "lang": lw.lang}
         return doc
 
     # --- source / init / plan
@@ -763,6 +1070,36 @@ def derive(root, source, langs, config, now=None, *, rates_path=None, monthly_cr
     approvals = [_approval_event(rec, t) for t in targets]
     if all(approvals):
         gates["G5"].update(status="passed", evidence=_event_evidence(approvals[-1]))
+    # --- the derived languages (P4): only once the owner's G5 of the source froze its pictures, in --langs order; the
+    # source's own steps up to its G5 come first, and the G6 of each root comes after every language's G5
+    lanes = [x for x in doc["langs"] if x.get("role") == "translation"]
+    if lanes and all(approvals) and (step is None or STEP_STAGE.get(step.state, ("film",))[0] == "publish"):
+        g6 = []
+        for lg in lanes:
+            try:
+                lw = _lane(root, rec, lg["lang"], config, now, rates_path, monthly_credits, cmd)
+            except Exception as e:   # the lane could not be read: an owner-visible error, never a skipped wait
+                lg["status"] = "active"
+                return finish_lane(Lane(lg["lang"], "active", None, "film", OWNER, None, _lane_text(lg["lang"], (
+                    f"the owner looks at why the {lg['lang']} lane cannot be read ({type(e).__name__}: {_one_line(e)}): "
+                    f"{cli.PROG} status --root {langtext.child_root(root, lg['lang'])}")), "error"))
+            lg["status"] = lw.status
+            if lw.child is not None:
+                lg["root"] = f"{langtext.CHILD_DIR}/{lg['lang']}"
+            if lw.narration is not None:
+                doc["narration"] = makestate.set_narration(doc, lg["lang"], **lw.narration)["narration"]
+            if lw.stage is None:
+                continue
+            if lw.stage == "publish":
+                g6.append(lw)
+                continue
+            return finish_lane(lw)
+        # G6 of each root, the source's first: a root whose G6 waits on the owner does not hold another root's own
+        # G6 step (its bundle); with every G6 the owner's, the source's is named first
+        if g6 and (step is None or step.waiting_on == OWNER):
+            free = [lw for lw in g6 if lw.on != OWNER]
+            if step is None or free:
+                return finish_lane(free[0] if free else g6[0])
     if step is None:
         return finish("film", "pending", "nobody", None, f"Run {cmd}: orchestrate has no open film step")
     stage, gate = STEP_STAGE.get(step.state, ("film", None))
@@ -1151,6 +1488,58 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
         def derived():
             return derive(root, spec, langs, config, now, rates_path=rates_path, monthly_credits=monthly_credits)
 
+        def write_order(lane_root, target, a, ljournal) -> bool:
+            """Write one narration order in `lane_root` (the source root, or a derived language's child root) and journal
+            it there; False (the state held at the owner) when it is a second order of this run or cannot be written."""
+            if ordered:
+                _hold(st, "narration", "error", OWNER, f"make would write a second narration order in one run "
+                      f"(after order {ordered[-1]}); the owner or root looks at {lane_root}/{narrorder.DIR}")
+                return False
+            journal.emit("stage_started", {"stage": "narration", "argv": ["order", target, a.kind], "run_id": run_id})
+            try:
+                path, sha = narrorder.write(lane_root, a.order)
+                written, _ = narrorder.load(path)
+            except (ValueError, OSError) as e:
+                journal.emit("stage_finished", {"stage": "narration", "exit": 1, "run_id": run_id})
+                _hold(st, "narration", "error", OWNER, f"The narration order of {target} cannot be written "
+                      f"({_one_line(e)}); the owner or root looks at {lane_root}/{narrorder.DIR}, then run {cmd}")
+                return False
+            ljournal.emit(ORDER_EVENT[1], {"lang": written["lang"], "n": written["n"], "sha256": sha,
+                                           "kind": written["kind"], "takes": [t["take_id"] for t in written["takes"]],
+                                           "max_credits": written["max_credits"]})
+            journal.emit("stage_finished", {"stage": "narration", "exit": 0, "run_id": run_id})
+            ordered.append(written["n"])
+            return True
+
+        def write_lane_files(lane) -> bool:
+            """A derived language's in-process files, each only where absent (journalled in its child root): the derived
+            paper edit (a proposal; never approved here) or the scene's cue and fx specs. True when a file was written."""
+            lj = Journal(lane.child)
+            if lane.act[0] == "input":
+                _, film_dir, sid, doc, bible = lane.act
+                p = langedit.write_input(film_dir, sid, doc)
+                if p is not None:
+                    lj.emit(INPUT_EVENT_LANG[1], {"lang": lane.lang, "scene": sid, "path": str(p.relative_to(lane.child)),
+                                                  "sha256": sha256_file(p)})
+                mine = lane.child / BIBLE
+                if bible.is_file() and not mine.exists():   # the source's bible, copied once, never over a file
+                    mine.parent.mkdir(parents=True, exist_ok=True)
+                    with open(mine, "xb") as f:
+                        f.write(bible.read_bytes())
+                    lj.emit(SCORE_SPECS_EVENT[1], {"lang": lane.lang, "files": [BIBLE]})
+                return p is not None
+            wrote = []
+            for p, doc in lane.act[1].items():
+                if p.exists():
+                    continue
+                p.parent.mkdir(parents=True, exist_ok=True)
+                with open(p, "x", encoding="utf-8") as f:
+                    f.write(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+                wrote.append(str(p.relative_to(lane.child)))
+            if wrote:
+                lj.emit(SCORE_SPECS_EVENT[1], {"lang": lane.lang, "files": wrote})
+            return bool(wrote)
+
         if _orchestrate_running(root):
             st = derived()
             _hold(st, st["stage"], "waiting", OPERATOR,
@@ -1202,7 +1591,61 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
                     break
                 continue
             mine, cast_ok = _argv_for(st, spec, root), False
-            if st["stage"] == "narration":   # only a P4-aware title is ever runnable at narration
+            oroot, ocfg, lane_lang = root, config, st["waiting"].get("lang")
+            if lane_lang:   # a derived language's own step, in its child root
+                lane = _lane(root, Record.load(root), lane_lang, config, now, rates_path, monthly_credits, cmd)
+                if lane.on != "nobody" or lane.act is None:
+                    _hold(st, st["stage"], "error", OWNER, f"The {lane_lang} step changed while make ran; run {cmd} again "
+                          f"({cli.PROG} status --root {root})")
+                    exit_code = 2
+                    break
+                kind = lane.act[0]
+                if kind == "order":
+                    steps += 1
+                    if not write_order(lane.child, lane.act[1], lane.act[2], Journal(lane.child)):
+                        exit_code = 2
+                        break
+                    st = derived()
+                    continue
+                if kind in ("input", "specs"):   # a proposal or the arc's specs: in-process, only where absent
+                    steps += 1
+                    journal.emit("stage_started", {"stage": st["stage"], "argv": [kind, lane_lang], "run_id": run_id})
+                    try:
+                        wrote = write_lane_files(lane)
+                    except (ValueError, OSError) as e:
+                        journal.emit("stage_finished", {"stage": st["stage"], "exit": 1, "run_id": run_id})
+                        _hold(st, st["stage"], "error", OWNER, f"make cannot write the {lane_lang} {kind} ({_one_line(e)}); "
+                              f"the owner or root looks at {lane.child}, then run {cmd}")
+                        exit_code = 2
+                        break
+                    journal.emit("stage_finished", {"stage": st["stage"], "exit": 0, "run_id": run_id})
+                    st = derived()
+                    if not wrote:
+                        _hold(st, st["stage"], "error", OWNER, f"the {lane_lang} {kind} did not settle after make wrote "
+                              f"it; the owner or root looks at {lane.child}, then run {cmd}")
+                        exit_code = 2
+                        break
+                    continue
+                if kind == "adopt":   # the spec from the source's own picks (written once), then `adopt --spec`
+                    _, spec_path, spec_doc, argv = lane.act
+                    if not spec_path.is_file():
+                        spec_path.parent.mkdir(parents=True, exist_ok=True)
+                        with open(spec_path, "x", encoding="utf-8") as f:
+                            f.write(json.dumps(spec_doc, indent=2, ensure_ascii=False) + "\n")
+                        Journal(lane.child).emit(ADOPT_SPEC_EVENT[1], {"lang": lane_lang, "scene": spec_doc["scene"],
+                                                                      "path": str(spec_path.relative_to(lane.child)),
+                                                                      "sha256": sha256_file(spec_path)})
+                    mine = (st["stage"], argv)
+                elif kind == "argv":
+                    mine = (lane.act[1], lane.act[2])
+                else:   # the child film through orchestrate, as the source's
+                    mine, oroot, ocfg = None, lane.child, lane.act[1]
+                if mine is not None and mine[1] in ran:   # it ran in this run and the lane asks for it again: a stall
+                    _hold(st, st["stage"], "error", OWNER, f"{cli.PROG} {' '.join(mine[1])} ran and the {lane_lang} step "
+                          f"did not move on; the owner looks at it ({cli.PROG} status --root {lane.child or root})")
+                    exit_code = 2
+                    break
+            elif st["stage"] == "narration":   # only a P4-aware title is ever runnable at narration
                 rec_now = Record.load(root)
                 got = _loop_action(root, rec_now, st["source"]["language"], config, rates_path, monthly_credits)
                 a = got[1] if got else None
@@ -1212,29 +1655,10 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
                     exit_code = 2
                     break
                 if a.order is not None:   # an order or a redo order: written in-process, once per round
-                    if ordered:
-                        _hold(st, "narration", "error", OWNER, f"make would write a second narration order in one run "
-                              f"(after order {ordered[-1]}); the owner or root looks at {root}/{narrorder.DIR}")
-                        exit_code = 2
-                        break
                     steps += 1
-                    journal.emit("stage_started", {"stage": "narration", "argv": ["order", got[0], a.kind],
-                                                   "run_id": run_id})
-                    try:
-                        path, sha = narrorder.write(root, a.order)
-                        written, _ = narrorder.load(path)
-                    except (ValueError, OSError) as e:
-                        journal.emit("stage_finished", {"stage": "narration", "exit": 1, "run_id": run_id})
-                        _hold(st, "narration", "error", OWNER, f"The narration order of {got[0]} cannot be written "
-                              f"({_one_line(e)}); the owner or root looks at {root}/{narrorder.DIR}, then run {cmd}")
+                    if not write_order(root, got[0], a, journal):
                         exit_code = 2
                         break
-                    journal.emit(ORDER_EVENT[1], {"lang": written["lang"], "n": written["n"], "sha256": sha,
-                                                  "kind": written["kind"],
-                                                  "takes": [t["take_id"] for t in written["takes"]],
-                                                  "max_credits": written["max_credits"]})
-                    journal.emit("stage_finished", {"stage": "narration", "exit": 0, "run_id": run_id})
-                    ordered.append(written["n"])
                     st = derived()
                     continue
                 if _split_argv(a.argv, config) in ran:   # it ran in this run and the loop asks for it again: a stall
@@ -1248,7 +1672,7 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
                 steps += 1
                 journal.emit("stage_started", {"stage": st["stage"], "argv": ["orchestrate"], "run_id": run_id})
                 try:
-                    res = orchestrate.run(root, config, par, runner, now)
+                    res = orchestrate.run(oroot, ocfg, par, runner, now)
                 except orchestrate.Busy:
                     journal.emit("stage_finished", {"stage": st["stage"], "exit": 2, "run_id": run_id})
                     _hold(st, st["stage"], "waiting", OPERATOR,
@@ -1369,6 +1793,12 @@ def _summary(st) -> list:
     return [f"Stage: {st['stage']} ({st['stages'][st['stage']]['status']}; {on})", f"Gates: {gates}"]
 
 
+def _lang_lines(st) -> list:
+    """One info line per derived language that is held for want of its text (never a wait, never a Next: line)."""
+    return [f"{lg['lang']} ({lg.get('label')}): held, no text: source.json has no translations[{lg['lang']}]; make never "
+            "translates, invents or copies it" for lg in (st or {}).get("langs") or [] if lg.get("status") == "held_no_text"]
+
+
 def _final(lines, st, code):
     """Print the status lines then exactly one Next line; return the exit code."""
     for ln in _safe_lines(lines):
@@ -1472,7 +1902,7 @@ def cmd_make(args) -> int:
             raise stop(str(e), f"Use a root made by {cli.PROG} init for a real run; dry-run roots are for the tests") \
                 from None
         st = res["state"]
-        lines = _summary(st)
+        lines = _summary(st) + _lang_lines(st)
         q = _read_quote(root)
         if q is not None and st["stage"] == "quote":
             lines += quote_lines(q)
@@ -1485,7 +1915,7 @@ def cmd_make(args) -> int:
     except ValueError as e:   # check_mode: a dry-run root or a stub event on a real run
         raise stop(str(e), f"Use a root made by {cli.PROG} init for a real run; dry-run roots are for the tests") from None
     st, orch, code = res["state"], res.get("orchestrate"), res["exit"]
-    lines = _summary(st)
+    lines = _summary(st) + _lang_lines(st)
     q = _read_quote(root)
     if q is not None and st["stage"] == "quote":
         lines += quote_lines(q)

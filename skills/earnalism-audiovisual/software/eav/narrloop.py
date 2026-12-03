@@ -220,13 +220,15 @@ def _owner_listen_cmds(root, score) -> str:
             f"listen runs it with --accept-score {float(score):.1f} (the exact current score)")
 
 
-def next_action(root, lang, *, rec, target, ledger_path, rates, monthly=None):
+def next_action(root, lang, *, rec, target, ledger_path, rates, monthly=None, budget_rec=None):
     """The one next step of `lang`'s narration of `target` in this root, or None when the owner's approval of the current
     takes is in force. Pure: it reads the record, the takes plan, the orders, the ledger, the decided quote (narrbudget),
     the latest score and the transcripts, and writes nothing. An order it returns is a document for make to write
     (`narrorder.write`); it never reserves, issues, settles, imports, scores, accepts or approves anything itself. The
     step order is the module's (P4 Task 6): split, unreadable or open order (wait), first order or requote, approval in
-    force, score, words, redo within the room, owner accept, owner listen (G3)."""
+    force, score, words, redo within the room, owner accept, owner listen (G3). `budget_rec` is the record whose decided
+    quote holds this language's allowance (a derived language's child root reads its source root's decision); by default
+    `rec`. The spend is still read from `ledger_path` and this root's own takes plans."""
     root = Path(root)
     pp = _plan_path(root, target)
     base = {"lang": lang, "target": target}
@@ -295,8 +297,8 @@ def next_action(root, lang, *, rec, target, ledger_path, rates, monthly=None):
                        orders=[d["n"] for d in mine])
         entries = _plan_entries(plan)
         chars = sum(e["chars"] for e in entries)
-        rm = narrbudget.room(rec, root, lang, ledger_path, monthly)
-        ok = narrbudget.approved(rec, lang)
+        rm = narrbudget.room(budget_rec or rec, root, lang, ledger_path, monthly)
+        ok = narrbudget.approved(budget_rec or rec, lang)
         if ok is None or rm["room"] < chars:
             return act("requote",
                        f"The approved narration credits leave {rm['room']} of the {chars} the first pass of {target} "
@@ -371,8 +373,8 @@ def next_action(root, lang, *, rec, target, ledger_path, rates, monthly=None):
     detail = {"capped": capped, "unledgered": unledgered, "listen": listen_lines}
     unordered = []
     if due:
-        ok = narrbudget.approved(rec, lang)
-        rm = narrbudget.room(rec, root, lang, ledger_path, monthly)
+        ok = narrbudget.approved(budget_rec or rec, lang)
+        rm = narrbudget.room(budget_rec or rec, root, lang, ledger_path, monthly)
         # automatic redo spends only within an owner-approved redo share (rates.json eleven_redo_share, decided in G2)
         share = ok is not None and (ok.get("reserve") or 0) > 0
         avail = rm["room"] if share else 0
