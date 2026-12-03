@@ -23,6 +23,15 @@ function setup(choice: string | null = "both", notify = true, reject = false) {
   return { form, status, button, counted, sent, submit, release: () => release() };
 }
 
+test("pass-interest: the card stays hidden until the script binds it, then is shown", () => {
+  const card: any = { hidden: true };
+  const form: any = { dataset: {}, addEventListener() {}, querySelector: () => null };
+  const doc = { getElementById: (id: string) => (id === "pass-interest" ? form : id === "pass-interest-card" ? card : null) };
+  assert.equal(card.hidden, true);
+  bindPassInterest(doc as any, (() => Promise.resolve()) as any, () => {});
+  assert.equal(card.hidden, false);
+});
+
 test("pass-interest: the prompt is counted as shown once, with format listen and no title", () => {
   const s = setup();
   assert.deepEqual(s.counted, [{ event: "pass_prompt_shown", format: "listen" }]);

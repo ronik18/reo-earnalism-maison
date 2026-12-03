@@ -91,6 +91,7 @@
 main.ps-page{max-width:none;margin:0;padding:0;min-height:0}
 
 .ps-ask{margin-block:1.5rem;padding:1.25rem;border:1px solid var(--bf-line,#d9cdb4);border-radius:12px;background:var(--bf-paper,#fbf6ec)}
+.ps-ask[hidden]{display:none}
 .ps-ask fieldset{border:0;margin:0 0 .75rem;padding:0;display:grid;gap:.5rem}
 .ps-ask label{display:flex;gap:.5rem;align-items:center;min-height:44px}
 .ps-ask .ps-notify{margin-bottom:.75rem}
