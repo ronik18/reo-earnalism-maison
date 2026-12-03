@@ -11159,6 +11159,11 @@ def cmd_make_quote(args):
     return makequote.cmd_make_quote(args)
 
 
+def cmd_make_review(args):
+    from . import makereview   # makereview imports this module
+    return makereview.cmd_make_review(args)
+
+
 def cmd_make_confirm(args):
     from . import makeinputs   # makeinputs imports this module
     return makeinputs.cmd_make_confirm(args)
@@ -11276,7 +11281,7 @@ def cmd_lang_root(args):
     return langtext.build_child(args.root, args.lang)
 
 
-SELF_NEXT = ("make", "make-quote", "make-confirm")   # these print their own single Next: line (main adds none)
+SELF_NEXT = ("make", "make-quote", "make-confirm", "make-review")   # these print their own single Next: line (main adds none)
 
 COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
@@ -11285,7 +11290,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "lang-root": cmd_lang_root,
             "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
             "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing, "episodes": cmd_episodes, "shot-score": cmd_shot_score,
-            "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate, "make-quote": cmd_make_quote, "make-confirm": cmd_make_confirm, "score-arc": cmd_score_arc,
+            "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate, "make-quote": cmd_make_quote, "make-confirm": cmd_make_confirm, "make-review": cmd_make_review, "score-arc": cmd_score_arc,
             "exchange-stage": cmd_exchange_stage, "exchange-collect": cmd_exchange_collect,
             "modal-reconcile": cmd_modal_reconcile,
             "retouch": cmd_retouch, "retouch-undo": cmd_retouch_undo,
@@ -11704,6 +11709,17 @@ def _parser():
     s.add_argument("--quote")
     s.add_argument("--choose", help="with --record: the owner's own pick where the proposal has none (a style pack id, "
                                     "<speaker>=<roster label>,... for missing cast voices, or a score route)")
+    s = add("make-review", help="the owner's waiver of a blocking rubric item (--slot rubric) or review of the promo drafts "
+                                "(--slot promo); read-only unless --record")
+    s.add_argument("--slot", required=True, choices=("rubric", "promo"), help="rubric: a film's quality rubric report; promo: a language's draft")
+    s.add_argument("--target", help="--slot rubric: the film, e.g. film-01")
+    s.add_argument("--lang", help="the language of the report or the drafts (default: the title's source language)")
+    s.add_argument("--record", action="store_true", help="the owner's decision on this report or draft (needs --sha, --by, --quote)")
+    s.add_argument("--sha", help="with --record: the sha256 the owner read (printed by make-review)")
+    s.add_argument("--waive", help="--slot rubric with --record: ITEM[,ITEM], the blocking items the owner waives for this exact report")
+    s.add_argument("--by")
+    s.add_argument("--quote")
+    s.add_argument("--reason", help="with --waive: why (optional, recorded as given)")
     s = add("score-arc", help="the owner-confirmed score arc for one film: each scene's plan; --write-specs writes its "
                               "music, cue and fx specs where absent (never overwrites)")
     s.add_argument("--film", type=int, default=1)
