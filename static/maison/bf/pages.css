@@ -154,6 +154,7 @@ body[data-route=settings] .account-legal-links a{display:inline-flex;align-items
 @media (min-width:900px){
   .bfp-settings #account-island>form#account-settings-form{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);column-gap:56px}
   .bfp-settings #account-island>form#account-settings-form>*{grid-column:2;max-width:520px}
+  .bfp-settings #account-island>form#account-settings-form>button{justify-self:start}
 }
 /* classroom: reading page keeps its own reader styles; the wrapper only sets the measure */
 .bfp-classroom{max-width:860px;padding-top:24px}
