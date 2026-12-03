@@ -36,7 +36,7 @@
 .lib-row{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:16px}
 .lib-field{min-width:0}
 .lib label{display:block;margin:0 0 6px;font:600 .875rem/1.3 var(--l-ui);color:var(--l-ink)}
-.lib input:not([type=checkbox]):not([type=radio]),.lib select{display:block;width:100%;min-height:48px;margin:0;font:450 1rem var(--l-ui);color:var(--l-ink);background:#FFFDF8;border:1px solid var(--l-soft);border-radius:2px;padding:0 12px}
+.lib input:not([type=checkbox]):not([type=radio]),.lib select{display:block;width:100%;min-height:48px;margin:0;font:450 1rem var(--l-ui);color:var(--l-ink);background:var(--bf-paper,#FBF6EC);border:1px solid var(--l-soft);border-radius:2px;padding:0 12px}
 .lib input::placeholder{color:var(--l-soft)}
 .lib-more{margin-top:16px}
 .lib-more summary{display:inline-flex;align-items:center;min-height:44px;font-weight:600;cursor:pointer;color:var(--l-binding);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}

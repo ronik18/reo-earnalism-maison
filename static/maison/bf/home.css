@@ -32,7 +32,7 @@
 .bfh-btn.bfh-light:hover{background:var(--h-deep)}
 .bfh-btn.bfh-gold-o{background:transparent;color:var(--h-gold-on);border-color:var(--h-gold-on)}
 .bfh-btn.bfh-gold-o:hover{background:rgba(233,210,154,.12)}
-.bfh a:focus-visible,.bfh [tabindex]:focus-visible{outline:3px solid var(--h-binding);outline-offset:3px}
+.bfh a:focus-visible,.bfh [tabindex]:focus-visible{outline:3px solid var(--h-binding);outline-offset:2px}
 .bfh-band a:focus-visible,.bfh-band [tabindex]:focus-visible{outline-color:var(--h-gold-on)}
 .bfh-acts{display:flex;flex-wrap:wrap;gap:12px}
 
@@ -97,7 +97,7 @@
 .bfh-wall-grid li:first-child>a>.t{font-size:1.75rem}
 .bfh-wall-grid li:nth-child(4n+3){margin-top:28px}
 .bfh-wall-grid li:nth-child(4n+5){margin-top:12px}
-.bfh-wall-soon{display:flex;gap:32px;flex-wrap:wrap}.bfh-wall-soon li{width:min(220px,44%);margin:0!important}
+.bfh-wall-soon{display:flex;gap:32px;flex-wrap:wrap}.bfh-wall-grid.bfh-wall-soon li{width:min(220px,44%);margin:0}
 
 /* essay */
 .bfh-essay{padding:104px 0}

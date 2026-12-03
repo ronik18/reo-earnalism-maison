@@ -79,8 +79,8 @@ body:has(#persistent-media .pl-full)>footer{order:3}
 .pl.pl .pl-modes .play-mode button.l{color:var(--pl-listen)}
 .pl.pl .pl-modes .play-mode button.w{color:var(--pl-watch)}
 .pl.pl .pl-modes .pl-read:hover,.pl.pl .pl-modes .play-mode button:hover{background:var(--pl-paper-deep)}
-.pl.pl .pl-modes .play-mode button.l[aria-pressed=true]{background:var(--pl-listen);border-color:var(--pl-listen);color:#fff}
-.pl.pl .pl-modes .play-mode button.w[aria-pressed=true]{background:var(--pl-watch);border-color:var(--pl-watch);color:#fff}
+.pl.pl .pl-modes .play-mode button.l[aria-pressed=true]{background:var(--pl-listen);border-color:var(--pl-listen);color:var(--pl-paper)}
+.pl.pl .pl-modes .play-mode button.w[aria-pressed=true]{background:var(--pl-watch);border-color:var(--pl-watch);color:var(--pl-paper)}
 .pl.pl .pl-modes .play-mode button[aria-disabled=true]{opacity:.45;cursor:not-allowed}
 .pl.pl .pl-modes .play-mode button[aria-disabled=true]:hover{background:transparent}
 .pl .pl-modes[hidden],.pl .pl-modes .play-mode[hidden]{display:none}

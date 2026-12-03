@@ -120,7 +120,9 @@ class RoomHomeTests(TestCase):
         self.client.post("/en/sign-in/", data)
         page = self.html()
         self.assertIn("home-island", page)
-        self.assertNotIn("Start reading free", page)
+        # The i18n catalogue script lists every key; the visible markup must not offer the signup call.
+        visible = re.sub(r'<script id="ui-catalogue"[^>]*>.*?</script>', "", page, flags=re.S)
+        self.assertNotIn("Start reading free", visible)
 
     def test_every_room_asset_is_in_the_static_tree(self):
         page = self.html()

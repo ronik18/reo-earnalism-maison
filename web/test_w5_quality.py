@@ -128,13 +128,11 @@ class W5TapTargetStyleTests(TestCase):
 
     def test_small_links_get_44px_boxes_that_give_the_space_back(self):
         for rule in (
-            ".room-footer a,.book-row h3 a,.series-episodes h2 a,.unit-list a{min-width:44px}",
+            ".book-row h3 a,.series-episodes h2 a,.unit-list a{min-width:44px}",
             ".focus-toolbar>a{padding:0 7px;margin:0 -7px}",
             ".title-layout .actions>a:not(.button):not(.text-link){padding:9px 0;margin:-9px 0}",
             "[data-preview-fallback] a{padding:11px 0}",
-            ".turn-actions .room-link{min-height:48px;margin:-2px 0}",
             ".room-logo-mini{box-sizing:content-box;padding:5px 0 6px;margin:-5px 0 -6px;background:none;outline:0;isolation:isolate}",
-            ".room-hero-picture{display:contents}",
         ):
             self.assertIn(rule, self.css)
         # the 44px box grows only the title page's sign-in link, never a .text-link (whose 16px top margin must hold)

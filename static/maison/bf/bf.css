@@ -4,7 +4,7 @@
    Every token and class here is prefixed bf- so it cannot collide with app.css / room.css while pages migrate.
 
    TOKENS (custom properties on :root)
-     colour   --bf-paper --bf-paper-deep --bf-rose-wash --bf-binding --bf-binding-deep --bf-ink --bf-ink-soft
+     colour   --bf-paper --bf-paper-deep --bf-binding --bf-binding-deep --bf-ink --bf-ink-soft
               --bf-gold-text (gold on paper) --bf-gold-on-binding (gold on burgundy) --bf-gold-line (hairlines)
               --bf-foil (decorative only, never behind text) --bf-read --bf-listen --bf-watch (mode colours)
      texture  --bf-cloth (burgundy bookcloth) --bf-noise (paper grain)
@@ -25,7 +25,7 @@
    pages keep their own top bar (room-top room-evening) until Tasks 5 and 6 replace it. */
 
 :root{
-  --bf-paper:#FBF6EC;--bf-paper-deep:#F1E6D2;--bf-rose-wash:#EBD3CF;
+  --bf-paper:#FBF6EC;--bf-paper-deep:#F1E6D2;
   --bf-binding:#5A1426;--bf-binding-deep:#3A0C18;
   --bf-ink:#2A0B14;--bf-ink-soft:#5E4148;
   --bf-gold-text:#7A5A1E;--bf-gold-on-binding:#E9D29A;--bf-gold-line:#B58D3F;

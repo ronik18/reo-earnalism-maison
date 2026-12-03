@@ -22,7 +22,7 @@
   --p-ui:var(--bf-f-ui,var(--f-ui,'DM Sans','Noto Sans Bengali',system-ui,sans-serif));
   --p-read:var(--bf-f-read,var(--f-read,'Source Serif 4','Noto Serif Bengali',Georgia,serif));
   --p-shadow:0 18px 40px -24px rgba(42,11,20,.45);
-  --p-field:#FFFDF8;
+  --p-field:var(--bf-paper,#FBF6EC);
   max-width:1180px;margin:0 auto;padding:56px var(--p-gutter) 96px;
   color:var(--p-ink);font-family:var(--p-ui);font-size:1.0625rem;line-height:1.65;box-sizing:border-box;
 }

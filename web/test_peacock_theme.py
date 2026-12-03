@@ -85,10 +85,10 @@ class LogoPlateTests(SimpleTestCase):
     def test_cream_home_sections_keep_dark_ink_in_dark_and_true_black_themes(self):
         """P0 (2 Dec 2026): a dark-theme member saw cream text on cream cards on the home page."""
         css=(Path(settings.BASE_DIR)/'static/maison/room/room.css').read_text()
-        rule=re.search(r'body\.room:is\(\.theme-dark,\.theme-true_black\) :is\(\.room-hero,\.room-band:not\(\.room-dark\),\.turner-band\)\{([^}]*)\}',css)
-        self.assertIsNotNone(rule)
-        self.assertIn('--ink:#24161A',rule.group(1));self.assertIn('color-scheme:light',rule.group(1))
-        self.assertRegex(css,r'\.theme-dark,\.theme-true_black\) \.room-band:not\(\.room-dark\):not\(\.room-parchment\)\{background:var\(--paper\),var\(--ivory\)\}')
+        # Final review (Dec 2026): the dead .room-hero/.room-band/.turner-band sections and their dark-theme
+        # overrides were removed; the B+F home keeps its own ivory sections, so no cream-on-cream rule remains.
+        self.assertNotRegex(css,r'\.room-hero|\.room-band|\.turner-band')
+        self.assertIn('bf/home.css',(Path(settings.BASE_DIR)/'templates/web/home.html').read_text())
     def test_book_cards_open_the_book_with_a_3d_gold_read_button(self):
         """P0 (2 Dec 2026): Explore cards only linked the title; Read was plain text. Now the whole card opens the book."""
         base=Path(settings.BASE_DIR)
@@ -97,8 +97,7 @@ class LogoPlateTests(SimpleTestCase):
         self.assertRegex(cards,r'<a class="lib-item" href="\{% url \'web:title\' ui_locale card\.edition_id %\}" aria-label="')
         self.assertIn("{% ui format %}",cards)
         css=(base/'static/maison/room/room.css').read_text()
-        self.assertRegex(css,r'\.room-btn-gold\{background:linear-gradient\(180deg,#E8C676,var\(--gold-fill\)\);[^}]*inset 0 1px 0 rgba\(255,255,255,\.55\)')
-        self.assertIn('body.room .room-page a.room-btn-gold{color:var(--burgundy-deep)}',css)
+        self.assertNotIn('.room-btn-gold',css)  # dead gold button removed in the final review (Dec 2026)
         self.assertIn('.lib-item::before{content:"No. " counter(ed,decimal-leading-zero)',(base/'static/maison/bf/library.css').read_text())
     def test_new_header_rules_use_tokens_not_raw_hex_for_light_themes(self):
         css=(Path(settings.BASE_DIR)/'static/maison/room/room.css').read_text()

@@ -312,11 +312,10 @@ class TapTargetAndLogoStyleTests(TestCase):
     def test_small_controls_get_a_44px_hit_area_without_moving(self):
         rule = re.search(r"([^{}]*)::after\{content:\"\";position:absolute;left:50%;top:50%;width:max\(100%,44px\);height:max\(100%,44px\)", self.css)
         self.assertIsNotNone(rule)
-        for selector in (".room-logo-mini", ".focus-toolbar>a", ".actions>a:not(.button)", ".book-row h3 a", ".room-footer a", ".unit-list a"):
+        for selector in (".room-logo-mini", ".focus-toolbar>a", ".actions>a:not(.button)", ".book-row h3 a", ".unit-list a"):
             self.assertIn(selector + "::after", rule.group(1) + "::after")
-        # The carousel pill keeps its approved layout: 28px dots below 400px, hit area grown only into the pill padding.
-        self.assertIn("@media (max-width:400px){.turn-dot{width:28px}.turn-controls{gap:0}}", self.css)
-        self.assertIn(".turn-dot{height:54px;margin:-5px 0}", self.css)
+        # The dead carousel pill (.turn-dot/.turn-controls) was removed in the final review (Dec 2026).
+        self.assertNotIn(".turn-dot{", self.css)
 
 
     def test_reader_logo_image_box_stops_at_the_visible_logo(self):
