@@ -99,3 +99,14 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 @media (max-width:900px){.cloth[style*='padding:40px']{padding:20px!important}.screen{aspect-ratio:1/1}.screen .still img{height:46%;margin-top:7%}.bigplay{top:34%;width:64px;height:64px}.cc{bottom:84px}}
 @media (max-width:900px){.screen .still img{display:none}.screen .still h2{display:block;font-size:1.75rem;text-align:center;margin:-34% 0 0;max-width:none}.bigplay{top:46%}}
 @media (max-width:400px){.wave{gap:1px;overflow:hidden}.wave i{min-width:0}}
+
+/* paper texture over every page (cheap: absolute overlay, no repaint on scroll) */
+body{position:relative}
+body::before{content:"";position:absolute;inset:0;z-index:90;pointer-events:none;mix-blend-mode:multiply;opacity:.9;
+background-image:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .6' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .30 0 0 0 0 .16 0 0 0 .34 -.06'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E"),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E"),
+ repeating-linear-gradient(0deg,rgba(122,90,30,.07) 0 1px,transparent 1px 5px),
+ repeating-linear-gradient(90deg,rgba(122,90,30,.035) 0 1px,transparent 1px 34px),
+ radial-gradient(ellipse at 50% 0,transparent 55%,rgba(122,90,30,.10) 100%)}
+.head,.foot{position:relative}
