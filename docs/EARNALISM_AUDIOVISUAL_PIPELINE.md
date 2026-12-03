@@ -207,3 +207,11 @@ the served assets, protected playback/ending, correct per-format availability
 and applicable billing/entitlement behavior. A GO LIVE instruction carries routine
 work within recorded authority; private-only instructions remain private. This
 guide grants no new purchases, runtime runs, publication or deployment authority.
+
+## Tier 2 demand gate
+
+Tier 1 is audio for every cleared title. Tier 2 (episodic film) is made only when `python manage.py demand_gate [--days 14] [--json]` qualifies the title, or the owner names it. A title qualifies with at least 100 title views in the window and a preview finish rate at or above the median over titles with 100 views; with fewer than 3 such titles there is no median and nothing qualifies. Thresholds and their source are in `contracts/demand-gate.json`. The command is read-only and reads `core.FunnelDailyCount`.
+
+## Monthly planning
+
+At the start of each month run `eav plan-month --month YYYY-MM --rates production/audiovisual/rates.json [--pick SLUG] [--forecast SLUG=USD]`. It prints the Modal and ElevenLabs room for the month, the queue order and which films fit; it is read-only and spends nothing. Details: `skills/earnalism-audiovisual/references/compute-budget.md`.
