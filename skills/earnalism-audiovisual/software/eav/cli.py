@@ -4131,6 +4131,14 @@ def _local_music_job(rec, args):
     job_id = args.job_id or colab_jobs.new_job_id("music")
     if job_id in taken:
         raise Stop(f"--job-id {job_id} is already a job id in this record", "Pass a new --job-id (or none)")
+    if not isinstance(job_id, str) or not colab_jobs._SAFE.fullmatch(job_id):   # before any filesystem action
+        raise Stop(f"job not built: --job-id {job_id!r} must be lowercase letters, digits and hyphens "
+                   "(never a path, '..' or empty)", "Pass a plain --job-id (or none)")
+    jobs_dir = rec.root / "jobs"
+    job_dir = jobs_dir / job_id
+    if os.path.lexists(job_dir):
+        raise Stop(f"job not built: {job_dir} already exists; a job directory is never overwritten or deleted",
+                   "Pass a new --job-id (or none)")
     snapshot = (list(rec.data["artifacts"]), list(rec.data["events"]))
     try:
         result = colab_jobs.build_job("music", rec, {"route": "local", "job_id": job_id, "scene": sid,
@@ -4139,7 +4147,12 @@ def _local_music_job(rec, args):
         compose.render(arc, sid, seconds, rec.root / "jobs" / job_id / "outputs", edges=doc.get("edges"),
                        job_id=job_id, input_zip_sha256=sha256_file(result["inputs_zip"]))
     except (ValueError, FileExistsError, OSError) as e:
-        shutil.rmtree(rec.root / "jobs" / job_id, ignore_errors=True)
+        # job_dir did not exist when this call began, so anything there was created by it; still delete only a real
+        # directory that resolves strictly under <root>/jobs
+        real = job_dir.resolve()
+        if (job_dir.is_dir() and not job_dir.is_symlink() and real != jobs_dir.resolve()
+                and jobs_dir.resolve() in real.parents):
+            shutil.rmtree(real, ignore_errors=True)
         rec.rollback(snapshot)
         raise Stop(f"job not built: {e}", "Fix the spec and rerun")
     rec.event("cli", "job_target", {"job_id": job_id, "target": _film_target(args.film), "kind": "music",

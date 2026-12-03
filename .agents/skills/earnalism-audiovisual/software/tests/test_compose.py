@@ -374,3 +374,68 @@ def test_compose_is_offline_and_reads_the_kit_in_place():
     skill = SOFTWARE.parent
     assert not [p for p in skill.rglob("*") if p.suffix == ".wav" and "vcsl" in str(p).lower()]
     assert not [p for p in skill.rglob("vcsl*")]
+
+
+# ------------------------------------------------------------------------------------------------ the job id
+def _local_run(tmp_path, *extra):
+    root, run_, arc, spec, rates = _local_title(tmp_path)
+    (root / "SENTINEL").write_text("keep", encoding="utf-8")
+    (root / "jobs").mkdir(exist_ok=True)
+    victim = root.parent / "x"                 # where jobs/../../x points
+    victim.mkdir(exist_ok=True)
+    (victim / "SENTINEL").write_text("keep", encoding="utf-8")
+    sib = root / "sibling"
+    sib.mkdir(exist_ok=True)
+    (sib / "SENTINEL").write_text("keep", encoding="utf-8")
+    code, out = run_("job", "music", "--root", root, "--rates", rates, "--spec", spec, "--local", *extra)
+    return root, code, out
+
+
+def _survives(root):
+    assert (root / "record.json").is_file() and (root / "SENTINEL").read_text() == "keep"
+    assert (root / "sibling" / "SENTINEL").read_text() == "keep"
+    assert (root.parent / "x" / "SENTINEL").read_text() == "keep"
+
+
+def test_local_music_job_refuses_dotdot_id_and_deletes_nothing(tmp_path):
+    root, code, out = _local_run(tmp_path, "--job-id=..")
+    assert code == 2, out
+    _survives(root)
+    assert (root / "jobs").is_dir() or not (root / "jobs").exists()
+    assert not [j for j in cli._jobs(Record.load(root)) if j["kind"] == "music"]
+
+
+@pytest.mark.parametrize("bad", ["../../x", "/tmp/abs-job", "a/b", "", ".", "A_b", "-x"])
+def test_local_music_job_refuses_traversal_id(tmp_path, bad):
+    root, code, out = _local_run(tmp_path, f"--job-id={bad}")
+    _survives(root)
+    if bad:      # an empty --job-id is the default (a fresh id): that one is built, everything else is refused
+        assert code == 2, out
+        assert not [j for j in cli._jobs(Record.load(root)) if j["kind"] == "music"]
+
+
+def test_local_music_job_never_deletes_preexisting_job_dir(tmp_path):
+    root, run_, arc, spec, rates = _local_title(tmp_path)
+    pre = root / "jobs" / "mine"
+    pre.mkdir(parents=True)
+    (pre / "SENTINEL").write_text("keep", encoding="utf-8")
+    code, out = run_("job", "music", "--root", root, "--rates", rates, "--spec", spec, "--local", "--job-id", "mine")
+    assert code == 2 and "already exists" in out, out
+    assert (pre / "SENTINEL").read_text() == "keep"
+
+
+def test_local_music_job_cleans_up_only_its_own_dir_on_error(tmp_path, monkeypatch):
+    root, run_, arc, spec, rates = _local_title(tmp_path)
+    (root / "SENTINEL").write_text("keep", encoding="utf-8")
+    other = root / "jobs" / "other-job"
+    other.mkdir(parents=True)
+    (other / "SENTINEL").write_text("keep", encoding="utf-8")
+
+    def boom(*a, **k):
+        raise ValueError("render failed")
+    monkeypatch.setattr(compose, "render", boom)
+    code, out = run_("job", "music", "--root", root, "--rates", rates, "--spec", spec, "--local", "--job-id", "mine")
+    assert code == 2 and "render failed" in out, out
+    assert not (root / "jobs" / "mine").exists()                 # its own half-built dir is gone
+    assert (other / "SENTINEL").read_text() == "keep" and (root / "SENTINEL").read_text() == "keep"
+    assert not [j for j in cli._jobs(Record.load(root)) if j["kind"] == "music"]
