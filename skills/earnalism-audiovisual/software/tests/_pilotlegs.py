@@ -19,7 +19,8 @@ def tag(leg, row):
 
 
 def pilot_harness(tmp_path, source_kind="maison_export") -> Harness:
-    return Harness(tmp_path, PILOT, LANGS, source_kind=source_kind, p4=True, real_caps=True, frames=FRAMES_PILOT)
+    return Harness(tmp_path, PILOT, LANGS, source_kind=source_kind, p4=True, real_caps=True, frames=FRAMES_PILOT,
+                   p6=True)
 
 
 def leg_a(tmp_path) -> list:

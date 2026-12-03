@@ -13,7 +13,8 @@ def proj(row):
 
 
 def test_text_leg_g1_waits_on_the_owner_until_evidence(tmp_path):
-    h = Harness(tmp_path, PILOT, ["en", "bn"], source_kind="text", p4=True, real_caps=True, frames=FRAMES_PILOT)
+    h = Harness(tmp_path, PILOT, ["en", "bn"], source_kind="text", p4=True, real_caps=True, frames=FRAMES_PILOT,
+                p6=True)
     for _ in range(2):
         assert proj(h.step()) == ("source", "G1", "owner")
     assert not (h.root / "record.json").exists() and h.log == []

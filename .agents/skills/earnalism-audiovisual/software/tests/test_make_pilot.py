@@ -32,7 +32,7 @@ def test_drive_is_step_plus_act(tmp_path):
 
 
 def test_setup_lists_every_preplaced_file(tmp_path):
-    h = Harness(tmp_path, PILOT, ["en", "bn"], p4=True, real_caps=True, frames=FRAMES_PILOT)
+    h = Harness(tmp_path, PILOT, ["en", "bn"], p4=True, real_caps=True, frames=FRAMES_PILOT, p6=True)
     placed = {p.relative_to(h.d).as_posix() for p in h.d.rglob("*") if p.is_file()}
     assert placed == {s["path"] for s in h.setup}
     assert {s["role"] for s in h.setup} <= {"operator", "root", "harness"}
@@ -40,7 +40,7 @@ def test_setup_lists_every_preplaced_file(tmp_path):
 
 def test_real_caps_are_read_not_typed(tmp_path):
     before = (REPO_AV / "rates.json").read_bytes()
-    h = Harness(tmp_path, PILOT, ["en", "bn"], real_caps=True, frames=FRAMES_PILOT)
+    h = Harness(tmp_path, PILOT, ["en", "bn"], real_caps=True, frames=FRAMES_PILOT, p6=True)
     prod, tmp = json.loads(before), json.loads(h.rates.read_text())
     for k in ("modal_month_cap_usd", "modal_title_cap_usd", "eleven_redo_share"):
         assert tmp[k] == prod[k]
@@ -48,10 +48,11 @@ def test_real_caps_are_read_not_typed(tmp_path):
 
 
 def test_frames_without_closing_waits_on_the_operator(tmp_path):
-    h = Harness(tmp_path, PILOT, ["en", "bn"], p4=True, real_caps=True, frames=FRAMES_PILOT)
+    h = Harness(tmp_path, PILOT, ["en", "bn"], p4=True, real_caps=True, frames=FRAMES_PILOT, p6=True)
     assert "closing" not in json.loads((h.root / "orchestrate.json").read_text())
     rows = h.drive(until_gate="G3", stop=lambda r: "spoken closing words" in r["next"])
     assert rows[-1]["waiting_on"] == "operator" and rows[-1]["gate"] is None
+    assert rows[-1]["stage"] == "quote" and not [r for r in rows if r["gate"] == "G2"]   # P6: before the first G2
     assert h.actors.operator_acts(rows[-1]["next"]) and h.log[-1]["what"] == "closing"
 
 
@@ -61,11 +62,13 @@ G6_END = ("publish", "G6", "owner", None)   # the staged bundle awaiting the own
 # the owner's waits as design section 4.7 orders them for an en source with a derived bn: the three P3 confirms, G2 on
 # the provisional quote, G3, G2 again on the measured quote, the stills pick, G5; then bn's own G3 and G5 (no standing
 # approval); then G6. Hard-coded here, never read from a golden.
-# FINDING (P6 Task 3, observed in the real walk, runs 7-11): the operator's spoken-closing wait comes after the first
-# G2, and the closing's characters raise the quote (ElevenLabs credits 2259 over the decided 2251, redo reserve 340 over
-# 338 with the Task 3b fixture text), so G2 reopens before order 1: an extra owner quote round the plan's order did not list. Kept as observed (the
-# second "G2"), not hidden; whether make should ask for the closing before the first quote is root's call.
-DESIGNED_OWNER_ORDER = ["confirm", "confirm", "confirm", "G2", "G2", "G3", "G2", "pick", "G5", "G3 bn", "G5 bn", "G6"]
+# F2 (P6 Task 3, FIXED by root's ruling, make asks the closing first): the operator's spoken-closing wait used to come
+# after the first G2, and the closing's characters raised the quote so G2 reopened before order 1. A P6-aware title
+# (Harness(p6=True), make/p6_aware) now waits on the operator for the closing after the three confirms and before the
+# first G2, at stage "quote", so the first quote prices it and G2 is decided once before order 1
+# (test_leg_b_g2_does_not_reopen_for_the_closing).
+DESIGNED_OWNER_ORDER = ["confirm", "confirm", "confirm", "G2", "G3", "G2", "pick", "G5", "G3 bn", "G5 bn", "G6"]
+CLOSING_WAIT = "The operator writes the spoken closing words"
 OWNER_EVENTS = (make.QUOTE_EVENT, make.INPUT_EVENT, ("episodes", "owner_approved"), ("film_estimate", "owner_decided"))
 
 
@@ -151,7 +154,7 @@ def pilot_walk(tmp_path, max_runs=160) -> dict:
     Returns {"h", "rows", "acts", "rechecked", "fault_take", "blocked"}: each row {leg, run, stage, gate, waiting_on,
     lang, next}; acts[run] the h.log entries the act on that row logged (an owner act follows its re-check run, so its
     after_run is the re-check's run number; it is still keyed by the row it answers)."""
-    h = Harness(tmp_path, PILOT, ["en", "bn"], p4=True, real_caps=True, frames=FRAMES_PILOT)
+    h = Harness(tmp_path, PILOT, ["en", "bn"], p4=True, real_caps=True, frames=FRAMES_PILOT, p6=True)
     rows, acts, rechecked, fault_take, cleared, blocked = [], {}, 0, None, False, None
     for _ in range(max_runs):
         row = {"leg": LEG_B, "lang": None, **h.step()}
@@ -197,44 +200,44 @@ def leg_b(tmp_path_factory):
 
 @pytest.fixture(scope="module")
 def piloted(leg_b):
-    """The walk the leg B tests read: only a walk that reached the owner's G6. While a blocking row stands (a reported
-    finding, pinned by test_leg_b_blocked_only_at_the_reported_finding) each leg B test is an xfail naming it, so the
-    tests run for real the moment the blocker is removed."""
-    if leg_b["blocked"]:
-        b = leg_b["blocked"]
-        pytest.xfail(f"leg B blocked at run {b['run']} ({b['row']['stage']}, {b['row']['waiting_on']}): {b['why']}")
+    """The walk the leg B tests read: a walk that reached the owner's G6. A blocking row fails every leg B test with
+    its run, row and reason (no xfail: the walk is unblocked since P6 Task 3c)."""
+    b = leg_b["blocked"]
+    assert b is None, f"leg B blocked at run {b['run']} ({proj(b['row'])[:4]}): {b['why']}\n{b['row']['next']}"
     return leg_b
 
 
-# The walk's first blocking row, pinned so it cannot change unnoticed. When the blocker is removed this test fails:
-# delete the entry (and this pin) and the leg B tests run for real.
-# Fixed in the fixture (P6 Task 3b): F1, run 12, the shortest en narrator take (213 characters) over the redo reserve
-# (186 at production's 0.15 share); F3, run 27/28, scene 2's Wan beat needing a two-clip chain, so film_clips split
-# into two Colab sessions whose worst case passed the US$6 title cap and the second went to an owner Colab batch.
-# F5 (P6 Task 3b, open; the fixture's bn translation, Task 1): the bn lane's shot adoption. The scripted paper edit
-# gives every en beat a shot, and several bn sentences have fewer beats than their en sentence (scene f01s001
-# sentence 1: 6 en, 4 bn; scene f01s002 sentences 1, 5, 6, 7), so langedit.derive_input collapses shots (f01s001
-# shots 2 and 5) and make waits on root ("root decides (a corrected export ... or a new source shot plan)"), a wait
-# no script covers. The fix is the fixture's bn text (at least as many beats per sentence as the en sentence), not
-# a new actor.
-KNOWN_BLOCKER = {"run": 38, "proj": ("film", None, "root", "bn"), "why": "no script covers this wait",
-                 "next_has": "the source's approved shots cannot be laid on the bn timing"}
+# Findings the walk met and the fixture fixed, so leg B reaches G6 (each pinned by a test so it cannot come back):
+# F1 (Task 3b): the shortest en narrator take over the redo reserve at production's 0.15 share
+#   (test_pilot_fixture.test_pilot_redo_reserve_covers_the_shortest_narrator_take);
+# F3 (Task 3b): scene 2's Wan beat needing a two-clip chain, so film_clips split into two Colab sessions and the second
+#   went to an owner Colab batch over the US$6 title cap (test_no_job_goes_to_an_owner_colab_batch);
+# F2 (root's ruling, make asks the closing before the first quote): test_leg_b_g2_does_not_reopen_for_the_closing;
+# F5 (Task 3c): bn sentences with fewer beats than their en sentence, so langedit.derive_input collapsed shots and the
+#   bn lane was held on root; then, with more bn than en beats, derived shots holding over 6 s (R1) and the peak below
+#   70 % (R3) at the bn reviewer's G4. The bn text now has each en sentence's beat count
+#   (test_pilot_fixture.test_pilot_bn_sentences_have_at_least_the_en_beats).
+def test_no_job_goes_to_an_owner_colab_batch(piloted):
+    assert piloted["fault_take"] and [d["kind"] for d, _ in narrorder.read_all(piloted["h"].root)] == ["first", "redo"]
+    assert not [r for r in piloted["rows"] if "Colab batch" in r["next"]]
 
 
-def test_leg_b_blocked_only_at_the_reported_finding(leg_b):
-    b = leg_b["blocked"]
-    assert b is not None, "leg B reached G6: remove KNOWN_BLOCKER and this pin"
-    assert (b["run"], proj(b["row"])[:4], b["why"].split(":")[0]) == \
-        (KNOWN_BLOCKER["run"], KNOWN_BLOCKER["proj"], KNOWN_BLOCKER["why"]), b
-    assert KNOWN_BLOCKER["next_has"] in b["row"]["next"], b["row"]["next"]
-    # up to the block every owner wait was re-checked, identical, with no owner write, and nothing real was touched
-    assert leg_b["rechecked"] == len([r for r in leg_b["rows"] if r["waiting_on"] == "owner"])
-    assert leg_b["after"] == leg_b["before"]
-    # the owner's waits up to the block are the observed order's head, the extra G2 (closing drift) included
-    assert pilot_owner_waits(leg_b["rows"]) == DESIGNED_OWNER_ORDER[:10]
-    # past F1 and F3: the source's narration redo ran inside the reserve and no job went to an owner Colab batch
-    assert leg_b["fault_take"] and [d["kind"] for d, _ in narrorder.read_all(leg_b["h"].root)] == ["first", "redo"]
-    assert not [r for r in leg_b["rows"] if "Colab batch" in r["next"]]
+def test_leg_b_g2_does_not_reopen_for_the_closing(leg_b):
+    """F2 fixed (root's ruling): on the P6-aware pilot the operator's closing wait sits after the three confirms and
+    before the first G2, at stage "quote"; the owner decides G2 exactly once before the source's order 1 and no
+    quote drift reopens it."""
+    rows = leg_b["rows"]
+    o1 = next(i for i, r in enumerate(rows)
+              if r["lang"] is None and r["stage"] == "narration" and "voices order" in r["next"])
+    head = rows[:o1]
+    closing = [i for i, r in enumerate(head) if CLOSING_WAIT in r["next"]]
+    g2 = [i for i, r in enumerate(head) if r["gate"] == "G2" and r["waiting_on"] == "owner"]
+    confirms = [i for i, r in enumerate(head) if r["waiting_on"] == "owner" and "make-confirm --root" in r["next"]]
+    assert len(closing) == 1 and len(g2) == 1 and len(confirms) == 3, [proj(r)[:4] for r in head]
+    assert max(confirms) < closing[0] < g2[0]
+    assert proj(head[closing[0]])[:4] == ("quote", None, "operator", None)
+    assert pilot_owner_waits(head) == DESIGNED_OWNER_ORDER[:4]
+    assert not [r for r in head if "The quote changed since the owner decided it" in r["next"]]
 
 
 # the leg B tests
@@ -302,4 +305,5 @@ def test_pilot_spends_nothing_and_touches_no_real_file(piloted):
 
 def test_all_rows_carry_leg_b(piloted):
     assert piloted["all_rows"] == piloted["rows"] and {r["leg"] for r in piloted["all_rows"]} == {LEG_B}
-    assert set(piloted["acts"]) == {r["run"] for r in piloted["rows"]}
+    # every row was acted on but the last: the owner's G6 wait, where the walk stops (nothing past it runs)
+    assert set(piloted["acts"]) == {r["run"] for r in piloted["rows"][:-1]}

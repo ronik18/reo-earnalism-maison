@@ -291,23 +291,9 @@ class StubRunner:
         style = job.get("style")
         fdir = root / "film" / t
         (fdir / "voice").mkdir(parents=True, exist_ok=True)
-        z = lambda sec: np.zeros(int(sec * retime.SR), np.float32)   # noqa: E731
         for sc in plan["plan"]["films"][film - 1]["scenes"]:
-            units = scenevoice.scene_units(sc, cli.voice_units(sc, {"description": ""}, None, plan["language"],
-                                                               *([style] if style is not None else [])))
-            parts, at, offs = [z(SCENE_LEAD_S)], SCENE_LEAD_S, []
-            for i, u in enumerate(units):
-                y = speech_samples(u["text"], lead=0.0, tail=0.0)
-                offs.append({"unit_key": u["unit_key"], "start": round(at, 3), "end": round(at + len(y) / retime.SR, 3),
-                             "text_sha256": cli._text_sha(u["text"])})
-                parts.append(y)
-                at += len(y) / retime.SR
-                if i < len(units) - 1:
-                    parts.append(z(CLAUSE_GAP_S))
-                    at += CLAUSE_GAP_S
-            parts.append(z(SCENE_TAIL_S))
             wav = fdir / "voice" / f"{sc['scene_id']}.wav"
-            retime.write(wav, np.concatenate(parts))
+            _, offs = stand_in_scene_voice(sc, plan["language"], style, wav)
             (fdir / "voice" / f"{sc['scene_id']}.scene-voice.json").write_text(json.dumps({
                 "schema": cli.SCENE_VOICE_SCHEMA, "scene": sc["scene_id"], "job_id": pv["job_id"],
                 "takes_set_sha256": pv["current"], "wav_sha256": sha256_file(wav), "units": offs, "stub": True}),
@@ -317,6 +303,29 @@ class StubRunner:
 
 
 SCENE_LEAD_S, SCENE_TAIL_S = 0.85, 2.0   # the real scene voice's room-tone lead-in and tail
+
+
+def stand_in_scene_voice(sc, lang, style, wav) -> tuple:
+    """(units, offs): one plan scene's stand-in scene voice written to `wav` (speech_samples per voice unit, a clause
+    gap between units, the real lead-in and tail) and its unit edges as the scene-voice manifest records them. The
+    stub scene-voice command writes every scene with this; the pilot fixture tests time a scene with it too."""
+    units = scenevoice.scene_units(sc, cli.voice_units(sc, {"description": ""}, None, lang,
+                                                       *([style] if style is not None else [])))
+    z = lambda sec: np.zeros(int(sec * retime.SR), np.float32)   # noqa: E731
+    parts, at, offs = [z(SCENE_LEAD_S)], SCENE_LEAD_S, []
+    for i, u in enumerate(units):
+        y = speech_samples(u["text"], lead=0.0, tail=0.0)
+        offs.append({"unit_key": u["unit_key"], "start": round(at, 3), "end": round(at + len(y) / retime.SR, 3),
+                     "text_sha256": cli._text_sha(u["text"])})
+        parts.append(y)
+        at += len(y) / retime.SR
+        if i < len(units) - 1:
+            parts.append(z(CLAUSE_GAP_S))
+            at += CLAUSE_GAP_S
+    parts.append(z(SCENE_TAIL_S))
+    Path(wav).parent.mkdir(parents=True, exist_ok=True)
+    retime.write(wav, np.concatenate(parts))
+    return units, offs
 
 CHUNK_CHARS = 30   # a stand-in narrator draws a breath inside a clause longer than this
 SPEECH_S_PER_CHAR, BREATH_S, CLAUSE_GAP_S = 0.15, 0.35, 0.6

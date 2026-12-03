@@ -3,8 +3,10 @@ import hashlib
 import json
 from pathlib import Path
 
-from eav import cli, eleven, langtext, make, makequote, scenes, sources
+from eav import cli, eleven, langedit, langtext, make, makequote, scenes, shotplan, sources
 from eav import text as text_mod
+
+from tests._makeharness import stand_in_scene_voice
 
 PILOT = "pilot-lantern-ferry"
 HERE = Path(__file__).resolve().parent
@@ -75,6 +77,32 @@ def test_pilot_redo_reserve_covers_the_shortest_narrator_take():
     reserve = makequote.redo_reserve(first_pass, rates)
     assert reserve is not None and min(takes) <= 0.8 * reserve, (takes, first_pass, reserve)
     assert (sorted(takes), first_pass) == ([124, 296, 325, 399], 1186)   # the text this was measured on
+
+
+def _beats_per_sentence(sc, lang, tmp) -> list:
+    """The beats of each sentence of one plan scene as the walk measures them: the harness's stand-in scene voice,
+    timed by the real scene-timing (cli._scene_voice_timing), cut into beats by shotplan.beats and into sentences by
+    langedit._sentences (what langedit.derive_input maps the source's shots by)."""
+    wav = tmp / f"{lang}-{sc['scene_id']}.wav"
+    units, offs = stand_in_scene_voice(sc, lang, None, wav)
+    timing = cli._scene_voice_timing(sc, lang, units, offs, wav)["timing"]
+    return [len(s) for s in langedit._sentences(shotplan.beats(sc["text"], timing))]
+
+
+def test_pilot_bn_sentences_have_at_least_the_en_beats(tmp_path):
+    """P6 Task 3c (finding F5): the bn lane lays the source's approved shots on the bn timing sentence by sentence
+    (langedit.derive_input), one shot per en beat in the scripted paper edit; a bn sentence with fewer beats than its
+    en sentence collapses shots and the lane is held on root. So every bn sentence has at least its en beats."""
+    src = cli._validate_export(FX / "source.json")
+    plan = {"plan": scenes.plan_film(src, wpm=120), "language": "en"}
+    bplan = langtext.derived_plan(plan, src["translations"]["bn"], "bn")
+    counts = {}
+    for sc, bsc in zip(plan["plan"]["films"][0]["scenes"], bplan["plan"]["films"][0]["scenes"]):
+        en, bn = _beats_per_sentence(sc, "en", tmp_path), _beats_per_sentence(bsc, "bn", tmp_path)
+        assert len(bn) == len(en) and all(b >= e for b, e in zip(bn, en)), (sc["scene_id"], en, bn)
+        counts[sc["scene_id"]] = (en, bn)
+    assert counts == {"f01s001": ([6, 11, 3, 3], [6, 11, 3, 3]),   # the text this was measured on
+                      "f01s002": ([4, 3, 5, 3, 4, 3, 6, 1], [4, 3, 5, 3, 4, 3, 6, 1])}
 
 
 def test_pilot_text_leg_is_the_same_text():
