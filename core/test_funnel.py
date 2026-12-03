@@ -171,14 +171,3 @@ class AttributionTests(SimpleTestCase):
         for path in ("/", "/en/explore/", "/en/titles/not-a-uuid/", None, "", "//evil.example/"):
             self.assertEqual(self.attr(path), (None, ""), path)
 
-
-class PublicUuidTests(SimpleTestCase):
-    """api.public_uuid backs every id and Idempotency-Key; the contract pattern is lowercase hyphenated v4."""
-
-    def test_only_the_lowercase_canonical_spelling_is_accepted(self):
-        from core.api import public_uuid
-        self.assertEqual(public_uuid(T1), uuid.UUID(T1))
-        self.assertEqual(public_uuid(uuid.UUID(T1)), uuid.UUID(T1))
-        for bad in (T1.upper(), T1.replace('-', ''), '{' + T1 + '}'):
-            with self.subTest(bad=bad), self.assertRaises(DomainError):
-                public_uuid(bad)

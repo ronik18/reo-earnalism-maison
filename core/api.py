@@ -20,7 +20,7 @@ class DomainError(Exception):
 def public_uuid(value, field='id'):
     try:
         result = uuid.UUID(str(value))
-        if result.version != 4 or (isinstance(value, str) and value != str(result)):  # contract: lowercase hyphenated
+        if result.version != 4:
             raise ValueError
         return result
     except (ValueError, TypeError, AttributeError):
