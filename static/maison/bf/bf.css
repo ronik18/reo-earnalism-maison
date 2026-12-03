@@ -55,8 +55,7 @@ body.bf.theme-light:not(.room-focused)::before{content:"";position:absolute;inse
 body.bf .skip-link{position:absolute;left:-999px;top:8px;z-index:100;background:var(--bf-binding);color:var(--bf-paper);padding:12px 16px;transform:none}
 body.bf .skip-link:focus{left:8px}
 .bf-head :focus-visible,.bf-btn:focus-visible,.bf-link:focus-visible{outline:3px solid var(--bf-binding);outline-offset:2px;border-radius:2px}
-.bf-band :focus-visible,.bf-foot :focus-visible,.bf-head .bf-btn:focus-visible{outline-color:var(--bf-gold-on-binding)}
-.bf-head .bf-btn:focus-visible{outline-color:var(--bf-binding);outline-offset:3px}
+.bf-band :focus-visible,.bf-foot :focus-visible{outline-color:var(--bf-gold-on-binding)}
 
 .bf-wrap{max-width:var(--bf-wrap);margin-inline:auto;padding-inline:var(--bf-gutter)}
 .bf-display{font-family:var(--bf-f-display);font-weight:500;letter-spacing:-.01em;line-height:1.05}
@@ -122,7 +121,7 @@ body.bf .connection-status{background:var(--bf-binding-deep);color:var(--bf-pape
 }
 
 /* footer: burgundy bookcloth (app.css styles bare footer elements, so reset them here) */
-footer.bf-foot{display:block;max-width:none;margin:0;padding:64px 0 40px;border-top:0;position:relative;background:linear-gradient(0deg,rgba(0,0,0,.25),transparent),var(--bf-cloth);color:var(--bf-paper);font-size:1rem;content-visibility:auto;contain-intrinsic-size:auto 480px}
+footer.bf-foot{display:block;max-width:none;margin:0;padding:64px 0 40px;border-top:0;position:relative;background:linear-gradient(0deg,rgba(0,0,0,.25),transparent),var(--bf-cloth);color:var(--bf-paper);font-size:1rem}
 .bf-foot .bf-cols{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:32px}
 .bf-foot h2{margin:0 0 12px;font:600 1.25rem/1.2 var(--bf-f-display);letter-spacing:0;text-transform:none;color:var(--bf-gold-on-binding)}
 .bf-foot ul{list-style:none;margin:0;padding:0}
@@ -135,5 +134,4 @@ footer.bf-foot{display:block;max-width:none;margin:0;padding:64px 0 40px;border-
 @media (max-width:860px){.bf-foot .bf-cols{grid-template-columns:repeat(3,minmax(0,1fr))}.bf-foot .bf-cols>div:first-child{grid-column:1/-1}}
 @media (max-width:600px){.bf-foot .bf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* focused pages (reader, player, classroom) keep the existing evening bar */
 @media (prefers-reduced-motion:reduce){.bf-nav a,.bf-btn{transition:none}}

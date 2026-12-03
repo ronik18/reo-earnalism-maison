@@ -10,7 +10,12 @@
     button.setAttribute("aria-expanded", String(open));
     if (!open && returnFocus) button.focus();
   }
-  button.addEventListener("click", function () { set(button.getAttribute("aria-expanded") !== "true", false); });
+  button.addEventListener("click", function (event) {
+    var open = button.getAttribute("aria-expanded") !== "true";
+    set(open, false);
+    // The links come before the button in the page, so a keyboard user is moved onto them.
+    if (open && event.detail === 0) nav.querySelector("a").focus();
+  });
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
       event.preventDefault();
