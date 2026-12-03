@@ -119,7 +119,9 @@ are read in place from `skills/earnalism-video`; each sample's sha256 is checked
 CC0-1.0 licence. R6: a locally composed cue's licence record is
 `{"licence": "Earnalism original composition", "basis": {"rule": "owned-composition", "samples": [{file, sha256,
 licence: "CC0-1.0"}], "source": {collection, licence}}}`, and `cue.licence_ok` accepts the `owned-composition` rule
-only when the record carries the sample set, the CC0 source and every sample's sha256.
+only for a locally composed music job (`local_music=True`) and only when the record carries the sample set, the CC0 source
+and every sample's sha256. sfx import, ambience and foley refuse it; `cue` re-verifies the samples against the kit and its
+manifest, and a composed job's stem with no record in licences.json is refused.
 
 **The `ace-step` route** is the owner's alternative (`make-confirm --choose ace-step`). It is a Modal music job priced
 from the `rates.json` `music` rate (an ESTIMATE until measured) through `scorearc.music_jobs`, the one function the

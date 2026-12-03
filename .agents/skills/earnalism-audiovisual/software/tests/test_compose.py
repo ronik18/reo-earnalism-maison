@@ -137,7 +137,7 @@ def test_render_writes_the_record_and_manifest(tmp_path):
     lic = json.loads((out / "licences.json").read_text(encoding="utf-8"))
     for key in _keys(arc).values():
         rec = lic[f"{key}.wav"]
-        assert cue.licence_ok(rec) == "owned-composition"
+        assert cue.licence_ok(rec, local_music=True) == "owned-composition"
         assert rec["licence"] == "Earnalism original composition"
         assert rec["basis"]["samples"] and all(s["licence"] == "CC0-1.0" for s in rec["basis"]["samples"])
         kit = {s["file"]: s["sha256"] for s in json.loads((compose.KIT / "manifest.json").read_text())["samples"]}
@@ -314,10 +314,10 @@ def _r6():
 
 
 def test_owned_composition_licence():
-    assert cue.licence_ok(_r6()) == "owned-composition"
+    assert cue.licence_ok(_r6(), local_music=True) == "owned-composition"
     bad = copy.deepcopy(_r6())
     bad["basis"]["samples"][1]["licence"] = "CC-BY-4.0"
-    assert cue.licence_ok(bad) is None
+    assert cue.licence_ok(bad, local_music=True) is None
     assert "licence" in " ".join(cue.owned_composition_missing(bad))
 
 
@@ -335,7 +335,7 @@ def test_owned_composition_licence():
 def test_owned_composition_refused_naming_what_is_missing(mutate, words):
     rec = copy.deepcopy(_r6())
     mutate(rec)
-    assert cue.licence_ok(rec) is None
+    assert cue.licence_ok(rec, local_music=True) is None
     assert words in " ".join(cue.owned_composition_missing(rec))
 
 
@@ -346,7 +346,7 @@ def test_other_licences_behave_as_before():
     assert cue.licence_ok({"licence": "CC-BY-4.0"}) is None
     assert cue.licence_ok({"licence": "Public Domain"}) is None
     # a CC0 licence cannot borrow the owned-composition rule, nor the rule a CC0 licence
-    assert cue.licence_ok({"licence": "CC0-1.0", "basis": {"rule": "owned-composition"}}) is None
+    assert cue.licence_ok({"licence": "CC0-1.0", "basis": {"rule": "owned-composition"}}, local_music=True) is None
     assert cue.licence_ok(None) is None and cue.licence_ok("CC0") is None
 
 
@@ -439,3 +439,68 @@ def test_local_music_job_cleans_up_only_its_own_dir_on_error(tmp_path, monkeypat
     assert not (root / "jobs" / "mine").exists()                 # its own half-built dir is gone
     assert (other / "SENTINEL").read_text() == "keep" and (root / "SENTINEL").read_text() == "keep"
     assert not [j for j in cli._jobs(Record.load(root)) if j["kind"] == "music"]
+
+
+# ------------------------------------------------------------------------------------------------ where the licence is accepted
+def _imported_local(tmp_path):
+    root, run_, jid = _imported_ready(tmp_path)
+    assert run_("import", jid, "--root", root, "--from", root / "jobs" / jid / "outputs")[0] == 0
+    return root, run_, jid, root / "music" / jid
+
+
+def _pick(run_, root, jid):
+    return run_("cue", "--root", root, "--film", 1, "--scene", SID, "--stems", jid, "--pick", "--tonic", "D")
+
+
+def test_owned_composition_refused_for_sound_licence_paths_outside_local_music(tmp_path):
+    """No licence path but the local music import accepts owned-composition: not the default of licence_ok, not the
+    ambience/foley sound licence, not a music folder of a job that was not composed locally."""
+    assert cue.licence_ok(_r6()) is None
+    assert cue.licence_ok(_r6(), local_music=True) == "owned-composition"
+    snd = tmp_path / "fx"
+    snd.mkdir()
+    (snd / "rain.wav").write_bytes(b"x")
+    (snd / "licences.json").write_text(json.dumps({"rain.wav": _r6()}), encoding="utf-8")
+    with pytest.raises(ValueError, match="owned-composition"):
+        cue.sound_licence(snd / "rain.wav")
+    assert cue.sound_licence(snd / "rain.wav", [snd])["basis"] == "owned-composition"   # a composed job's own folder
+    bad = _r6()
+    bad["basis"]["samples"][0]["sha256"] = "0" * 64
+    (snd / "licences.json").write_text(json.dumps({"rain.wav": bad}), encoding="utf-8")
+    with pytest.raises(ValueError, match="kit"):
+        cue.sound_licence(snd / "rain.wav", [snd])
+    stems = tmp_path / "stems"
+    stems.mkdir()
+    (stems / "a-drone-1.wav").write_bytes(b"x")
+    (stems / "licences.json").write_text(json.dumps({"a-drone-1.wav": _r6()}), encoding="utf-8")
+    assert cue.stem_licence_problems(stems) and "composed locally" in " ".join(cue.stem_licence_problems(stems))
+    assert cue.stem_licence_problems(stems, composed=True) == []   # the same record, in the one place it is accepted
+
+
+def test_composition_stem_without_licence_record_is_refused_at_mix(tmp_path):
+    root, run_, jid, folder = _imported_local(tmp_path)
+    assert _pick(run_, root, jid)[0] == 0
+    (folder / "licences.json").unlink()
+    code, out = _pick(run_, root, jid)
+    assert code == 2 and "licences.json" in out and "composed" in out
+    doc = {n: _r6() for n in ("x.wav",)}          # a record for another file is no record for these stems
+    (folder / "licences.json").write_text(json.dumps(doc), encoding="utf-8")
+    code, out = _pick(run_, root, jid)
+    assert code == 2 and "no licence record" in out
+
+
+def test_composition_sample_hash_mismatch_refused_at_mix(tmp_path, monkeypatch):
+    root, run_, jid, folder = _imported_local(tmp_path)
+    lic = folder / "licences.json"
+    good = json.loads(lic.read_text())
+    doc = copy.deepcopy(good)
+    first = sorted(doc)[0]
+    doc[first]["basis"]["samples"][0]["sha256"] = "0" * 64      # well-formed, but not the kit's sample
+    lic.write_text(json.dumps(doc), encoding="utf-8")
+    code, out = _pick(run_, root, jid)
+    assert code == 2 and first in out and "kit" in out
+    lic.write_text(json.dumps(good), encoding="utf-8")
+    assert _pick(run_, root, jid)[0] == 0
+    monkeypatch.setattr(compose, "check_kit", lambda kit=compose.KIT: ["a.wav: sha256 differs from the manifest"])
+    code, out = _pick(run_, root, jid)
+    assert code == 2 and "kit does not verify" in out

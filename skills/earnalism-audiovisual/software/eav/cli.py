@@ -9428,7 +9428,9 @@ def cmd_cue(args):
             raise Stop(f"scene {doc.get('scene')} already mixes stems of {args.stems}; a scene never borrows another "
                        "scene's cue", f"Build scene {args.scene}'s own music job")
     roles_of = _music_roles(job, stems_dir)
-    unlicensed = cue.stem_licence_problems(stems_dir)   # a locally composed job carries its R6 records beside the stems
+    jj = _job_json(job)
+    composed = jj.get("route") == "local" or compose.COMPOSER in (jj.get("model"), jj.get("repo"))
+    unlicensed = cue.stem_licence_problems(stems_dir, composed=composed)   # R6: a composed job's records, re-verified here
     if unlicensed:
         raise Stop("music stems without a licence record cue accepts: " + " | ".join(unlicensed),
                    "A locally composed cue needs its sample set, the CC0 source and each sample's sha256 "
@@ -9495,7 +9497,7 @@ def cmd_cue(args):
     licences, refused = {}, []
     for e in (e for v in items.values() for e in v):   # I10: a licence on file for every sound, fail closed
         try:
-            licences[e["path"]] = cue.sound_licence(e["path"])
+            licences[e["path"]] = cue.sound_licence(e["path"], [stems_dir] if composed else [])
         except ValueError as err:
             refused.append(str(err))
     if refused:

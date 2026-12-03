@@ -184,6 +184,9 @@ def _sfx_check(present: dict, requested: dict) -> dict:
         name = _SFX_JOB.fullmatch(n).group(1)
         if name not in requested:
             raise ImportHeld(f"{n} is a sound nobody asked for (the job's sounds: {', '.join(sorted(requested))})")
+        if cue._owned_claim(records[n]):
+            raise ImportHeld(f"{n} claims the owned-composition licence, which is accepted only for a locally composed "
+                             "music job (job music --local), never for an sfx sound: refused")
         if cue.licence_ok(records[n]) is None:
             lic = records[n].get("licence") if isinstance(records[n], dict) else records[n]
             raise ImportHeld(f"{n} has no CC0 or author-released public-domain licence record (its record says "
@@ -236,8 +239,8 @@ def _check_composition(manifest, present, kit) -> None:
     for name in sorted(n for n in present if n.endswith(".wav")):
         rec = records.get(name)
         missing = cue.owned_composition_missing(rec)
-        if cue.licence_ok(rec) is None:
-            raise ImportHeld(f"{name} has no licence record cue accepts: lacks " + ", ".join(missing))
+        if cue.licence_ok(rec, local_music=True) != cue.OWNED_RULE:
+            raise ImportHeld(f"{name} has no owned-composition licence record cue accepts: lacks " + ", ".join(missing))
         for s in rec["basis"]["samples"]:
             if kit.get(s["file"]) != s["sha256"]:
                 raise ImportHeld(f"{name}: sample {s['file']} is not the verified kit's (sha256 differs)")

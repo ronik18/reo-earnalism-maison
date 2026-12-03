@@ -512,6 +512,17 @@ class SfxImportTests(unittest.TestCase):
                 self.assertEqual(self.ledger._load()[0]["state"], "reserved")
                 self.assertEqual(self.record.data["artifacts"][1:], [])
 
+    def test_owned_composition_refused_for_sfx_import(self):
+        """The owned-composition licence belongs to a locally composed music job only: an sfx job's record that claims it
+        is refused, whole, with nothing placed and the reservation left open."""
+        from tests.test_compose import _r6
+        with self.assertRaises(ImportHeld) as c:
+            importer.import_job(self.record, self.job, self.good(**{"sfx-broom-1.wav": _r6()}), self.ledger, 0.02)
+        self.assertIn("sfx-broom-1.wav", str(c.exception))
+        self.assertIn("owned-composition", str(c.exception))
+        self.assertFalse((self.record.root / "sfx").exists())
+        self.assertEqual(self.ledger._load()[0]["state"], "reserved")
+
     def test_sfx_import_holds_a_sound_without_a_record_and_a_record_without_a_sound(self):
         files = {"sfx-crows-1.wav": b"a", "sfx-broom-1.wav": b"b"}
         with self.assertRaises(ImportHeld):
