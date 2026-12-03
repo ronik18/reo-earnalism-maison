@@ -22,15 +22,18 @@ Local lab, loopback server, no compression, Lighthouse simulated slow-4G mobile.
 - No horizontal overflow (also at 200% text), one h1 per page, no target under 24 px, visible focus indicator on all tab stops tested, reduced-motion respected, no console errors, no external requests.
 - All 342 images load on scroll with zero failed requests. Some lazy images never load because they are hidden by design (B's cover wall items 9+) or sit in a horizontal shelf (D); the harness's broken-image rule was tightened to count only failed loads (documented in tools/audit.js).
 - Lighthouse accessibility 1.00 on every page. Performance 0.80 to 1.00.
-- LCP in seconds, latest single run after WebP covers, lazy loading, inlined CSS and the 560 px logo (target 2.5 s; noisy, see below):
+- LCP in seconds, latest single run after the font trim (Source Serif 4 now loads on reader pages only; target 2.5 s; noisy, see below):
 
 | Page | A | B | C | D |
 |---|---|---|---|---|
-| Home | 3.6 | 4.7 | 3.2 | 3.3 |
-| Library | 4.5 | 2.9 | 3.7 | 3.6 |
-| Book | 3.5 | 3.9 | 2.9 / 3.5 (en) | 3.0 |
-| Pass | 1.9 | 1.8 | 2.4 | 2.0 |
-| Reader | 2.6 / 2.9 (bn) | 2.6 / 3.8 (bn) | 2.4 (en) / 2.9 (bn) | 2.4 / 3.3 (bn) |
+| Home | 2.9 | 4.7 | 3.2 | 2.9 |
+| Library | 3.6 | 4.0 | 3.7 | 2.9 |
+| Book | 2.7 | 2.9 | 2.9 / 2.7 (en) | 2.3 |
+| Pass | 1.9 | 1.9 | 2.4 | 2.0 |
+| Reader | 2.4 / 2.9 (bn) | 2.6 / 3.8 (bn) | 2.6 (en) / 2.9 (bn) | 2.4 / 3.3 (bn) |
+
+Lighthouse performance score per page: A 0.90 to 1.00, B 0.82 to 1.00, C 0.88 to 0.98, D 0.87 to 0.99. Reader CLS is at most 0.07 (D, Bengali; A English 0.048, B Bengali 0.063), below the 0.1 "good" line; every other page is 0.
+Only D's book page (2.3 s) and the Pass pages are under 2.5 s in this run. B's home (4.7 s) is the weakest and has not been investigated further. These are single runs, so no page can be called a confirmed pass or fail.
 
 Resolved: C's reader layout shift (0.285 in one Lighthouse run) came from a script collapsing the notes drawer after first paint on mobile. The drawer state is now set during parsing; Lighthouse CLS is 0 on both readers and a throttled-browser measurement gives 0.006 (English) and 0.013 (Bengali) on mobile.
 
