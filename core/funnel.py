@@ -19,7 +19,8 @@ CLIENT_EVENTS = frozenset({
     'title_viewed', 'preview_started', 'chapter_started', 'preview_finished', 'chapter_finished',
     'format_switched', 'play_mode_changed',
 })
-EVENTS = CLIENT_EVENTS | {'auth_completed'}
+PASS_EVENTS = frozenset({'pass_prompt_shown', 'pass_prompt_answered'})
+EVENTS = CLIENT_EVENTS | PASS_EVENTS | {'auth_completed'}
 MAX_EVENTS = 20
 # event -> allowed formats ('' means none). Every client event requires a title.
 _FORMATS = {
@@ -67,6 +68,11 @@ def validate_batch(data: object) -> list[FunnelEvent]:
         if not isinstance(row, dict) or not set(row) <= {'event', 'title', 'format'}:
             raise _bad('an event may only carry event, title and format')
         name = row.get('event')
+        if name in PASS_EVENTS:
+            if set(row) != {'event', 'format'} or row['format'] != 'listen':
+                raise _bad(f'{name} takes only format listen')
+            events.append(FunnelEvent(name, None, 'listen'))
+            continue
         if name not in CLIENT_EVENTS:
             raise _bad('unknown event')
         if 'title' not in row:
@@ -117,9 +123,9 @@ def may_count(request, region: str) -> bool:
 def published_titles(events):
     """Keep only events whose edition is live; counters never hold a draft or unknown title."""
     from library.models import Edition
-    ids = {e.title for e in events}
+    ids = {e.title for e in events if e.title is not None}
     live = set(Edition.objects.filter(pk__in=ids, live_revision__isnull=False).values_list('pk', flat=True))
-    return [e for e in events if e.title in live]
+    return [e for e in events if e.title is None or e.title in live]
 
 
 _PATH = re.compile(r'^/(?:en|bn)/(titles|read|listen|play)/([0-9a-fA-F-]{36})(?:/|$)')

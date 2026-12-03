@@ -81,5 +81,19 @@ class FunnelDailyCount(models.Model):
                 | (Q(event='auth_completed', format__in=['', 'read', 'listen', 'watch']) & (Q(title__isnull=False) | Q(format='')))
                 | Q(event__in=['chapter_started', 'preview_finished', 'chapter_finished'], title__isnull=False, format='read')
                 | Q(event__in=['format_switched', 'play_mode_changed'], title__isnull=False, format__in=['listen', 'watch'])
+                | Q(event__in=['pass_prompt_shown', 'pass_prompt_answered'], title__isnull=True, format='listen')
             )),
         ]
+
+
+class PassInterest(models.Model):
+    """A member's one answer to "what should the Pass include". Removed with the account, included in the export."""
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='pass_interest')
+    choice = models.CharField(max_length=8, choices=[('audio', 'audio'), ('parts', 'parts'), ('both', 'both'), ('neither', 'neither')])
+    notify = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = 'maison_pass_interest'
+        constraints = [models.CheckConstraint(condition=Q(choice__in=['audio', 'parts', 'both', 'neither']), name='maison_pass_interest_choice')]
