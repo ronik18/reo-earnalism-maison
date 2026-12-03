@@ -53,13 +53,13 @@ export const SLEEP_MINUTES = [5, 15, 30, 60] as const;
 export function labelOr(translated: string, key: string, fallback: string): string {
   return translated === key.replaceAll("_", " ") ? fallback : translated;
 }
-/** Add `<link rel="stylesheet">` for the player styles once. The docked mini player outlives the page that loaded them, so a client-side visit must be able to bring them in. */
-export function ensureStylesheet(doc: Document, href: string | undefined): void {
+/** Add `<link rel="stylesheet">` to the head for the player styles once (a link in the page body leaves with the page). The docked mini player outlives the page that loaded them, so a client-side visit must be able to bring them in. */
+export function ensureStylesheet(doc: Document, href: string | null | undefined): void {
   if (!href) return;
   let target: URL;
   try { target = new URL(href, doc.baseURI); } catch { return; }
   if (!/^https?:$/.test(target.protocol) || !target.pathname.endsWith(".css")) return;
-  const present = Array.from(doc.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')).some((link) => new URL(link.href, doc.baseURI).pathname === target.pathname);
+  const present = Array.from(doc.head.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')).some((link) => new URL(link.href, doc.baseURI).pathname === target.pathname);
   if (present) return;
   const link = doc.createElement("link");
   link.rel = "stylesheet";

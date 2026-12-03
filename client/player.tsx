@@ -1,9 +1,10 @@
 import { approvedAudioURL, approvedAudioPreviewURL, type AudioPreviewDescriptor } from "./media-state";
 import { PreviewBoundary, FormatSwitch } from "./media-sheets";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { mountIsland, closePlayer } from "./lifecycle";
 import { api, ApiError, errorText, readBootstrap, session, t } from "./api";
-import { IconButton } from "./icon-button";
+import { PlayGlyph, WaveScrubber, lbl } from "./player-ui";
+import { SLEEP_MINUTES, SPEEDS, ensureStylesheet, mmss, timeLeft } from "./player-ui-state";
 import { currentHighlight, PLAYBACK_EVENT, PLAYBACK_REQUEST_EVENT, type FollowMap, type PlaybackDetail } from "./sentences";
 import type { PlaceHandle, StoryStart } from "./story-state";
 import { mediaMetadataFor, recallSpeed, rememberSpeed, activeMarkerIndex, afterPartEnds, clockLabel, placeTitle, positionLabel, seekTarget, sleepTick, validReturnPath, withRendition } from "./state";
@@ -65,8 +66,9 @@ interface Progress {
  * The island also passes `barTitle`, `partLine` and `close` (what its view shows: `islandView` in story-state) and
  * `onMini`, which hears each change of the minimized state, so the docked island can draw the compact mini-player bar
  * (story title and part title as compact text in this header, beside Open full player).
+ * `heading` is the island's own `<h1>` (embedded only): the player draws it inside its bookcloth panel, where the title belongs.
  */
-export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = false, barTitle = false, partLine = true, close = true, onMini }: { boot: Boot; start?: StoryStart; primedAudio?: HTMLAudioElement; onPlace?: (handle: PlaceHandle) => void; embedded?: boolean; barTitle?: boolean; partLine?: boolean; close?: boolean; onMini?: (mini: boolean) => void }) {
+export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = false, barTitle = false, partLine = true, close = true, onMini, heading }: { boot: Boot; start?: StoryStart; primedAudio?: HTMLAudioElement; onPlace?: (handle: PlaceHandle) => void; embedded?: boolean; barTitle?: boolean; partLine?: boolean; close?: boolean; onMini?: (mini: boolean) => void; heading?: ReactNode }) {
   const [element] = useState(() => primedAudio ?? document.createElement("audio"));
   const audio = useRef<HTMLAudioElement>(element);
   const skipRow = useRef<HTMLDivElement>(null);
@@ -85,6 +87,8 @@ export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = fals
   const [boundaryOpen, setBoundaryOpen] = useState(false);
   const [switchOpen, setSwitchOpen] = useState(false);
   const [buffering, setBuffering] = useState(false);
+  /** A source is attached to the element: the transport buttons and the scrubber work only then. */
+  const [ready, setReady] = useState(false);
   const [completion, setCompletion] = useState<{ version: number; is_complete: boolean }>();
   const pendingCompletion = useRef<{key:string;version:number;body:{operation_id:string;edition_revision_id:string;is_complete:boolean}} | undefined>(undefined);
   const [sleep, setSleep] = useState("off");
@@ -253,6 +257,8 @@ export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = fals
         el.src = source;
         el.currentTime = Math.max(0, Math.min(at, boot.preview.duration_ms) / 1000);
         el.playbackRate = speed;
+        setReady(true);
+        setPosition(el.currentTime);
         if (autoplay) await el.play();
         return true;
       }
@@ -278,6 +284,8 @@ export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = fals
       el.src = source;
       el.playbackRate = speed;
       el.currentTime = Math.max(0, Math.min(at / 1000, c.duration_ms / 1000));
+      setReady(true);
+      setPosition(el.currentTime);
       if (autoplay) await el.play();
       setStatus("");
       return true;
@@ -410,7 +418,20 @@ export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = fals
   }
   function skip(delta: number) {
     const el = audio.current;
-    if (el) el.currentTime = seekTarget(el.currentTime, delta, durationBound());
+    if (el) { el.currentTime = seekTarget(el.currentTime, delta, durationBound()); setPosition(el.currentTime); }
+  }
+  /** The scrubber's seek, in seconds, bounded to this unit (or the sample clip). */
+  function seekTo(seconds: number) {
+    const el = audio.current;
+    if (!el || !el.src) return;
+    el.currentTime = seekTarget(0, seconds, durationBound());
+    setPosition(el.currentTime);
+  }
+  function togglePlay() {
+    const el = audio.current;
+    if (!el || !el.src) return;
+    if (el.paused) void el.play().catch((e) => setStatus(errorText(e)));
+    else el.pause();
   }
   function syncPositionState() {
     const el = audio.current;
@@ -646,7 +667,8 @@ export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = fals
   latestEvents.current = mediaEvents;
   useEffect(() => {
     // One element for the life of this player: the sample page's own, or the island's primed one (it is kept, not destroyed).
-    element.controls = true;
+    // The player draws its own transport (play, scrubber, skip, speed); the element carries no native controls.
+    element.controls = false;
     element.preload = "metadata";
     skipRow.current?.before(element);
     const bound = Object.keys(latestEvents.current).map((name) => [name, () => latestEvents.current[name]?.()] as const);
@@ -671,129 +693,153 @@ export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = fals
     if (chapter) element.setAttribute("aria-label", chapter.title);
   }, [chapter?.title]);
   if (!chapter) return <p className="notice">{t("not_available")}</p>;
+  const duration = Number.isFinite(audio.current?.duration) && (audio.current?.duration ?? 0) > 0 ? audio.current!.duration : durationBound();
+  const coverOK = (() => { try { return !!boot.cover_url && new URL(boot.cover_url, location.href).origin === location.origin; } catch { return false; } })();
+  const sameBar = embedded && barTitle;
+  const transport = busy || !ready;
+  const unknownLabel = (key: string, fallback: string) => lbl(key, fallback);
   return (
     <section
-      className={"player-panel" + (mini ? " player-mini" : "")}
+      className={"player-panel pl pl-audio" + (mini ? " player-mini" : "") + (embedded ? "" : " pl-solo pl-full")}
       aria-label={t("audio")}
     >
-      <header>
-        <div>
-          {embedded ? null : <><p className="eyebrow">{t("audio")}</p>
-          <h1 lang={boot.locale}>{boot.title}</h1></>}
-          {embedded && barTitle ? <p className="player-bar-title" lang={boot.locale}>{boot.title}</p> : null}
-          {partLine ? <p className={embedded && barTitle ? "player-bar-part" : undefined} lang={boot.locale}>{chapter.title}</p> : null}
-          {mini ? null : <p className="fine ai-disclosure">{t("ai_disclosure_audio")}</p>}
+      <div className="pl-cloth">
+        <div className="pl-listen">
+          {coverOK && !mini ? <div className="pl-cover"><img src={boot.cover_url} width={boot.cover_width || 240} height={boot.cover_height || 360} alt="" decoding="async" /></div> : null}
+          <div className="pl-main">
+            <header className="pl-head">
+              <div className="pl-titles">
+                {embedded ? heading ?? null : <><p className="eyebrow">{t("audio")}</p>
+                <h1 lang={boot.locale}>{boot.title}</h1></>}
+                {sameBar ? <p className="player-bar-title" lang={boot.locale}>{boot.title}</p> : null}
+                {boot.author && !mini ? <p className="pl-author" lang={boot.locale}>{boot.author}</p> : null}
+                {partLine ? <p className={"pl-part" + (sameBar ? " player-bar-part" : "")} lang={boot.locale}>{chapter.title}</p> : null}
+                {mini ? null : <p className="fine ai-disclosure">{t("ai_disclosure_audio")}</p>}
+              </div>
+            </header>
+            <div className="pl-scrub">
+              <WaveScrubber position={position} duration={duration} label={unknownLabel("playback_position", "Playback position")} disabled={transport} onSeek={seekTo} />
+              <div className="times pl-times"><span>{mmss(position)}</span><span>{timeLeft(position, duration)}</span></div>
+            </div>
+            <div className="player-skip pl-deck" ref={skipRow}>
+              <button type="button" className="rnd" aria-label={t("back_15_seconds")} disabled={transport} onClick={() => skip(-15)}>{"−15"}</button>
+              <button type="button" className="play" aria-label={playing ? unknownLabel("pause", "Pause") : unknownLabel("play", "Play")} disabled={transport} onClick={togglePlay}><PlayGlyph paused={!playing} size={34} /></button>
+              <button type="button" className="rnd" aria-label={t("forward_30_seconds")} disabled={transport} onClick={() => skip(30)}>+30</button>
+            </div>
+            <p role="status" aria-live="polite" className="pl-status">
+              {buffering ? t("buffering") : status}
+            </p>
+            {conflict ? (
+              <div className="notice pl-conflict">
+                <p>{t("conflict")}</p>
+                <dl className="conflict-positions">
+                  {positions ? <><dt>{t("position_saved")}</dt>{positions.server ? <dd lang={boot.locale}>{positions.server}</dd> : <dd>{t("position_unavailable")}</dd>}</> : null}
+                  {positions ? <><dt>{t("position_device")}</dt><dd lang={boot.locale}>{positions.device}</dd></> : null}
+                </dl>
+                <button disabled={busy} onClick={() => void resolveProgress(false)}>
+                  {t("use_server")}
+                </button>
+                <button
+                  disabled={busy}
+                  onClick={() => void resolveProgress(true)}
+                  aria-label={t("resolve_keep_local")}
+                >
+                  {t("use_local")}
+                </button>
+              </div>
+            ) : null}
+            <div className="player-options opts pl-opts" hidden={mini}>
+              {!boot.preview && (chapter.renditions?.length ?? 0) > 1 ? <label className="pl-select"><span className="pl-label">{t("audio_quality")}</span><select value={chapter.quality_kbps} disabled={busy} onChange={e => void chooseQuality(Number(e.target.value))}>{chapter.renditions!.map(candidate => <option key={candidate.asset_id} value={candidate.quality_kbps}>{candidate.quality_kbps} kbps</option>)}</select></label> : null}
+              {completion && !boot.preview ? <button type="button" disabled={busy} aria-pressed={completion.is_complete} onClick={() => void toggleCompletion()}>{t(completion.is_complete ? "uncomplete" : "complete")}</button> : null}
+              <label className="pl-select">
+                <span className="pl-label">{t("playback_speed")}</span>
+                <select
+                  value={speed}
+                  onChange={(e) => {
+                    const rate = Number(e.target.value);
+                    setSpeed(rate);
+                    rememberSpeed(rate);
+                  }}
+                >
+                  {SPEEDS.map((s) => (
+                    <option key={s} value={s}>
+                      {s}×
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="pl-select" data-on={sleep !== "off" ? "true" : undefined}>
+                <span className="pl-label">{t("sleep_timer")}</span>
+                <select
+                  value={sleep}
+                  onChange={(e) => chooseTimer(e.target.value)}
+                >
+                  <option value="off">{t("sleep_timer")}: {t("off")}</option>
+                  {SLEEP_MINUTES.map((m) => (
+                    <option key={m} value={m}>
+                      {t("sleep_timer")}: {m} {t("minutes")}
+                    </option>
+                  ))}
+                  <option value="part">{t("sleep_timer")}: {t("end_of_part")}</option>
+                </select>
+              </label>
+              {boot.reader_available !== false ? <><button type="button" disabled={busy || !!boot.preview} onClick={() => { setStatus(""); setSwitchOpen(true); }}>
+                {t("switch_to_read")}
+              </button>
+              <a href={validReturnPath(boot.reader_url + chapter.unit_id + "/")}>
+                {t("read_from_chapter")}
+              </a>
+              {followAt ? (
+                <a href={validReturnPath(`${boot.reader_url}${chapter.unit_id}/?anchor=${encodeURIComponent(followAt.anchorId)}&offset=${followAt.start}`)}>
+                  {t("follow_in_text")}
+                </a>
+              ) : null}</> : null}
+            </div>
+            <div className="pl-tools">
+              <button type="button" data-pl-toggle onClick={() => setMini((v) => !v)} aria-expanded={!mini}>
+                {t(mini ? "expand_player" : "minimize_player")}
+              </button>
+              {close ? <button
+                type="button"
+                onClick={() => {
+                  void persist(true)
+                    .catch(() => {})
+                    .finally(() => closePlayer());
+                }}
+              >
+                {t("close_player")}
+              </button> : null}
+              {boot.preview ? <button type="button" onClick={() => setBoundaryOpen(true)}>{t("preview_end_options")}</button> : null}
+            </div>
+          </div>
         </div>
-        <button onClick={() => setMini((v) => !v)} aria-expanded={!mini}>
-          {t(mini ? "expand_player" : "minimize_player")}
-        </button>
-      </header>
-      {close ? <button
-        onClick={() => {
-          void persist(true)
-            .catch(() => {})
-            .finally(() => closePlayer());
-        }}
-      >
-        {t("close_player")}
-      </button> : null}
-      <div className="player-skip" ref={skipRow}>
-        <IconButton label={t("back_15_seconds")} icon="i-skip-back-15" disabled={busy} onClick={() => skip(-15)} />
-        <IconButton label={t("forward_30_seconds")} icon="i-skip-forward-30" disabled={busy} onClick={() => skip(30)} />
-      </div>
-      <p role="status" aria-live="polite">
-        {buffering ? t("buffering") : status}
-      </p>
-      {conflict ? (
-        <div className="notice">
-          <p>{t("conflict")}</p>
-          <dl className="conflict-positions">
-            {positions ? <><dt>{t("position_saved")}</dt>{positions.server ? <dd lang={boot.locale}>{positions.server}</dd> : <dd>{t("position_unavailable")}</dd>}</> : null}
-            {positions ? <><dt>{t("position_device")}</dt><dd lang={boot.locale}>{positions.device}</dd></> : null}
-          </dl>
-          <button disabled={busy} onClick={() => void resolveProgress(false)}>
-            {t("use_server")}
-          </button>
-          <button
-            disabled={busy}
-            onClick={() => void resolveProgress(true)}
-            aria-label={t("resolve_keep_local")}
-          >
-            {t("use_local")}
-          </button>
-        </div>
-      ) : null}
-      <div className="player-options" hidden={mini}>
-        {!boot.preview && (chapter.renditions?.length ?? 0) > 1 ? <label>{t("audio_quality")}<select value={chapter.quality_kbps} disabled={busy} onChange={e => void chooseQuality(Number(e.target.value))}>{chapter.renditions!.map(candidate => <option key={candidate.asset_id} value={candidate.quality_kbps}>{candidate.quality_kbps} kbps</option>)}</select></label> : null}
-        {completion && !boot.preview ? <button disabled={busy} aria-pressed={completion.is_complete} onClick={() => void toggleCompletion()}>{t(completion.is_complete ? "uncomplete" : "complete")}</button> : null}
-        <label>
-          {t("playback_speed")}
-          <select
-            value={speed}
-            onChange={(e) => {
-              const rate = Number(e.target.value);
-              setSpeed(rate);
-              rememberSpeed(rate);
-            }}
-          >
-            {[0.75, 1, 1.25, 1.5, 1.75, 2].map((s) => (
-              <option key={s} value={s}>
-                {s}×
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {t("sleep_timer")}
-          <select
-            value={sleep}
-            onChange={(e) => chooseTimer(e.target.value)}
-          >
-            <option value="off">{t("off")}</option>
-            {[5, 15, 30, 60].map((m) => (
-              <option key={m} value={m}>
-                {m} {t("minutes")}
-              </option>
-            ))}
-            <option value="part">{t("end_of_part")}</option>
-          </select>
-        </label>
-        {boot.reader_available !== false ? <><button disabled={busy || !!boot.preview} onClick={() => { setStatus(""); setSwitchOpen(true); }}>
-          {t("switch_to_read")}
-        </button>
-        <a href={validReturnPath(boot.reader_url + chapter.unit_id + "/")}>
-          {t("read_from_chapter")}
-        </a>
-        {followAt ? (
-          <a href={validReturnPath(`${boot.reader_url}${chapter.unit_id}/?anchor=${encodeURIComponent(followAt.anchorId)}&offset=${followAt.start}`)}>
-            {t("follow_in_text")}
-          </a>
-        ) : null}</> : null}
       </div>
       <FormatSwitch open={switchOpen} onClose={() => setSwitchOpen(false)} busy={busy} status={status} onExact={() => void switchToRead()} chapterUrl={boot.reader_url + chapter.unit_id + "/"} target="reader" />
-      {boot.preview ? <><button onClick={() => setBoundaryOpen(true)}>{t("preview_end_options")}</button><PreviewBoundary editionId={boot.edition_id} format="audio" freeAccess={boot.free_access === true} authenticated={boot.authenticated === true} titleUrl={boot.title_url || `/${document.documentElement.dataset.uiLocale || "en"}/titles/${boot.edition_id}/`} signInUrl={boot.sign_in_url || `/${document.documentElement.dataset.uiLocale || "en"}/sign-in/?return_to=${encodeURIComponent(location.pathname + location.search)}`} passUrl={boot.pass_url || `/${document.documentElement.dataset.uiLocale || "en"}/pass/`} open={boundaryOpen} onClose={() => setBoundaryOpen(false)} onRetry={() => location.assign(validReturnPath(boot.full_player_url || location.pathname + location.search))} /></> : null}
-      <ol className="unit-list parts-list" aria-label={t("parts")} hidden={mini}>
+      {boot.preview ? <PreviewBoundary editionId={boot.edition_id} format="audio" freeAccess={boot.free_access === true} authenticated={boot.authenticated === true} titleUrl={boot.title_url || `/${document.documentElement.dataset.uiLocale || "en"}/titles/${boot.edition_id}/`} signInUrl={boot.sign_in_url || `/${document.documentElement.dataset.uiLocale || "en"}/sign-in/?return_to=${encodeURIComponent(location.pathname + location.search)}`} passUrl={boot.pass_url || `/${document.documentElement.dataset.uiLocale || "en"}/pass/`} open={boundaryOpen} onClose={() => setBoundaryOpen(false)} onRetry={() => location.assign(validReturnPath(boot.full_player_url || location.pathname + location.search))} /> : null}
+      <h2 className="pl-h2" hidden={mini}>{t("chapters")}</h2>
+      <ol className="unit-list parts-list pl-rule" aria-label={t("parts")} hidden={mini}>
         {boot.chapters.map((c, i) => (
           <li key={c.asset_id}>
             <button
-              lang={boot.locale}
+              type="button"
               disabled={busy || (!!boot.preview && i !== 0)}
               aria-current={i === index ? "true" : undefined}
               onClick={() => void openPart(i, 0)}
             >
-              {c.title}
+              <span className="t" lang={boot.locale}>{c.title}</span>
+              <small className="pl-dur">{mmss(c.duration_ms / 1000)}</small>
             </button>
             {c.markers?.length ? (
               <ol className="marker-list" aria-label={t("chapters_in_part")}>
                 {c.markers.map((m, k) => (
                   <li key={k}>
                     <button
-                      lang={boot.locale}
+                      type="button"
                       disabled={busy || (!!boot.preview && (i !== 0 || m.start_ms >= boot.preview.duration_ms))}
                       aria-current={i === index && k === playingMarker ? "true" : undefined}
                       onClick={() => void openPart(i, m.start_ms)}
                     >
-                      {m.title}
+                      <span lang={boot.locale}>{m.title}</span>
                       <span className="marker-time">{clockLabel(m.start_ms)}</span>
                     </button>
                   </li>
@@ -827,6 +873,7 @@ export function mount() {
     );
     return;
   }
+  ensureStylesheet(document, document.querySelector("link.pl-css")?.getAttribute("href"));
   host.dataset.persistentPlayer = "true";
   host.dataset.editionId = boot.edition_id;
   host.dataset.revisionId = boot.edition_revision_id;

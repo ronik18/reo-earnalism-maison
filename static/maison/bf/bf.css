@@ -37,6 +37,12 @@
   --bf-f-ui:'DM Sans','Noto Sans Bengali',system-ui,sans-serif;
   --bf-f-read:'Source Serif 4','Noto Serif Bengali',Georgia,serif;
   --bf-f-bn:'Noto Serif Bengali','Cormorant Garamond',serif;
+  --bf-fibre:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .6' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .30 0 0 0 0 .16 0 0 0 .34 -.06'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E"),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E"),
+  repeating-linear-gradient(0deg,rgba(122,90,30,.07) 0 1px,transparent 1px 5px),
+  repeating-linear-gradient(90deg,rgba(122,90,30,.035) 0 1px,transparent 1px 34px),
+  radial-gradient(ellipse at 50% 0,transparent 55%,rgba(122,90,30,.10) 100%);
   --bf-gutter:clamp(16px,4vw,40px);--bf-wrap:1180px;
   --bf-shadow:0 18px 40px -24px rgba(42,11,20,.45)
 }
@@ -45,13 +51,9 @@
 /* paper: laid grain on the page and a fixed fibre overlay (light themes only; reader/dark pages keep their own ground).
    The overlay sits at z-index 25: under the header and its menu panel (30), the connection banner (35) and the skip link (100). */
 body.bf.theme-light:not(.room-focused){background:var(--bf-noise),var(--bf-paper)}
-body.bf.theme-light:not(.room-focused)::before{content:"";position:fixed;inset:0;z-index:25;pointer-events:none;mix-blend-mode:multiply;opacity:.9;
-  background-image:
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .6' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .30 0 0 0 0 .16 0 0 0 .34 -.06'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E"),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E"),
-  repeating-linear-gradient(0deg,rgba(122,90,30,.07) 0 1px,transparent 1px 5px),
-  repeating-linear-gradient(90deg,rgba(122,90,30,.035) 0 1px,transparent 1px 34px),
-  radial-gradient(ellipse at 50% 0,transparent 55%,rgba(122,90,30,.10) 100%)}
+body.bf.theme-light:not(.room-focused)::before{content:"";position:fixed;inset:0;z-index:25;pointer-events:none;mix-blend-mode:multiply;opacity:.9;background-image:var(--bf-fibre)}
+/* the header and its menu panel sit above the overlay, so they carry the same fibre themselves */
+.bf-head::before,.bf-nav.open::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:multiply;opacity:.9;background-image:var(--bf-fibre)}
 
 /* skip link and focus (rings are scoped to B+F parts so unmigrated pages keep theirs) */
 body.bf .skip-link{position:absolute;left:-999px;top:8px;z-index:100;background:var(--bf-binding);color:var(--bf-paper);padding:12px 16px;transform:none}

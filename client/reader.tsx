@@ -30,12 +30,14 @@ import {
   storedOffset,
 } from "./sentences";
 import { setupParallel } from "./parallel";
+import { createBook, initialView, VIEW_KEY, type Book, type ReaderView } from "./reader-book";
 import {
   api,
   ApiError,
   errorText,
   readBootstrap,
   t,
+  ui,
   type Preferences,
 } from "./api";
 import { startMode, type Mode } from "./story-state";
@@ -45,7 +47,6 @@ import {
   meaningfulSelection,
   samePosition,
   observedPosition,
-  pageCount,
   type Position,
   runListenSwitch,
   runWatchSwitch,
@@ -128,6 +129,17 @@ interface Annotation {
 function prefersDark(): boolean {
   try {
     return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  } catch {
+    return false;
+  }
+}
+/** A UI string that may not be in the catalogue yet: the catalogue wins, else the built-in English or Bengali. */
+function label(key: string, en: string, bn: string): string {
+  return ui[key] || (document.documentElement.dataset.uiLocale === "bn" ? bn : en);
+}
+function reducedMotion(): boolean {
+  try {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("reduced-motion");
   } catch {
     return false;
   }
@@ -267,7 +279,28 @@ function Reader({ boot }: { boot: Boot }) {
   const [passage, setPassage] = useState(paragraphs.current[0]?.anchor || "");
   const [noteStatus, setNoteStatus] = useState("");
   const pendingNote = useRef<string | undefined>(undefined);
-  const [pages, setPages] = useState({ current: 1, total: 1 });
+  /** Book (3D paperback) or Scroll view. The scroll text is always the source of the position and the annotations. */
+  const [view, setViewState] = useState<ReaderView>(() => {
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem(VIEW_KEY);
+    } catch {}
+    if (reader.dataset.parallel === "on") return "scroll";
+    const wide = window.matchMedia("(min-width: 640px)").matches;
+    return initialView(stored, preferences.reader_layout, wide, reducedMotion());
+  });
+  const viewRef = useRef(view);
+  viewRef.current = view;
+  const book = useRef<Book | undefined>(undefined);
+  /** Set by the toolbar effect: redraws the progress hairline and the minutes left. */
+  const redrawProgress = useRef<() => void>(() => {});
+  function setView(next: ReaderView, remember: boolean) {
+    if (remember)
+      try {
+        localStorage.setItem(VIEW_KEY, next);
+      } catch {}
+    setViewState(next);
+  }
   const progressPath = `/me/progress/${boot.edition_id}/reader`;
   const completePath = `/me/completion/${boot.edition_id}/reader`;
   /** An exact place set by jump() stays as it is until the reader scrolls by hand (see observedPosition). */
@@ -278,6 +311,10 @@ function Reader({ boot }: { boot: Boot }) {
     if (item) {
       position.current = p;
       heldPosition.current = true;
+      if (book.current?.active) {
+        book.current.goToAnchor(item.anchor); // the book opens the page that holds the paragraph
+        return;
+      }
       ownScrollUntil.current = Date.now() + OWN_SCROLL_MS; // the scroll event this jump causes is not the reader's
       item.node.scrollIntoView({ block: "start", behavior: "instant" });
     }
@@ -476,7 +513,8 @@ function Reader({ boot }: { boot: Boot }) {
           .filter((e) => e.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         const first = visible[0]?.target as HTMLElement | undefined;
-        if (first)
+        // In the book view the scroll text is off screen: the book reports the position (onTurn) instead.
+        if (first && viewRef.current === "scroll")
           position.current = observedPosition(
             position.current,
             boot.unit_id,
@@ -495,15 +533,6 @@ function Reader({ boot }: { boot: Boot }) {
       window.addEventListener(type, release, { passive: true });
     window.addEventListener("scroll", release, { passive: true, capture: true });
     paragraphs.current.forEach((p) => observer.observe(p.node));
-    const measure = () =>
-      setPages({
-        current:
-          Math.floor(reading.scrollLeft / (reading.clientWidth + 50)) + 1,
-        total: pageCount(reading.scrollWidth, reading.clientWidth),
-      });
-    const resize = new ResizeObserver(measure);
-    resize.observe(reading);
-    reading.addEventListener("scroll", measure, { passive: true });
     if (boot.anchor)
       jump({
         ...position.current,
@@ -578,9 +607,7 @@ function Reader({ boot }: { boot: Boot }) {
       for (const type of ["wheel", "touchmove", "keydown"])
         window.removeEventListener(type, release);
       window.removeEventListener("scroll", release, { capture: true });
-      resize.disconnect();
       clearInterval(timer);
-      reading.removeEventListener("scroll", measure);
       for (const event of ["wheel", "touchmove", "keydown"])
         reading.removeEventListener(event, interaction);
       document.removeEventListener("visibilitychange", visibility);
@@ -613,8 +640,139 @@ function Reader({ boot }: { boot: Boot }) {
       document.body.classList.remove("reader-theme-" + name);
     document.body.classList.add("reader-theme-" + theme);
     reader.classList.toggle("sans", preferences.reader_typeface === "sans");
-    reader.dataset.layout = preferences.reader_layout || "scroll";
+    const desk = document.getElementById("rd-desk");
+    if (desk) desk.dataset.theme = theme;
+    book.current?.setStyle({
+      size: Number(preferences.reader_font_size) || 20,
+      leading,
+      sans: preferences.reader_typeface === "sans",
+      justify: effectiveAlignment(preferences.reader_alignment, boot.content_locale) === "justify",
+      margins: String(preferences.reader_margins || "comfortable"),
+    });
   }, [preferences]);
+  // The book: created once; opened and closed as the view changes. Its pages are a copy of the scroll text.
+  useEffect(() => {
+    const desk = document.getElementById("rd-desk");
+    if (!desk || !document.getElementById("rd-book")) return;
+    const hint = document.getElementById("rd-hint");
+    if (hint)
+      hint.textContent = label(
+        "reader_book_hint",
+        "Drag a page, swipe, tap the page edge, or use the arrow keys. Tap the middle to hide the controls.",
+        "পাতা টানুন বা সোয়াইপ করুন, পাতার কিনারায় চাপুন, অথবা তীর-চাবি ব্যবহার করুন। নিয়ন্ত্রণ লুকাতে মাঝখানে চাপুন।",
+      );
+    // The open page sits under the title in the top bar (decorative: the slider below carries it for assistive tech).
+    let where = document.querySelector<HTMLElement>(".rd-where");
+    const title = document.querySelector(".reader-toolbar .room-evening-title");
+    if (!where && title) {
+      where = document.createElement("span");
+      where.className = "rd-where";
+      where.setAttribute("aria-hidden", "true");
+      title.after(where);
+    }
+    const created = createBook({
+      desk,
+      source: reading,
+      locale: boot.content_locale,
+      title: desk.dataset.title || "",
+      bookTitle: desk.dataset.bookTitle || desk.dataset.title || "",
+      byline: desk.dataset.byline || "",
+      cover: desk.dataset.cover ? { src: desk.dataset.cover, srcset: desk.dataset.coverSrcset || "" } : null,
+      brand: desk.dataset.brand || "Earnalism",
+      endText: desk.dataset.end || t("end_of_chapter"),
+      words: { cover: desk.dataset.front || t("review_front"), page: desk.dataset.page || t("page"), end: t("end_of_chapter") },
+      onTurn: (anchor) => {
+        interacted.current = true;
+        heldPosition.current = false;
+        if (anchor)
+          position.current = { format: "reader", unit_id: boot.unit_id, anchor_id: anchor, offset_chars: 0 };
+      },
+      onSettle: (_fraction, text) => {
+        if (where) where.textContent = text;
+        redrawProgress.current();
+      },
+      onMiddle: () => {
+        const immersive = desk.classList.toggle("is-immersive");
+        document.querySelector(".reader-toolbar")?.classList.toggle("is-hidden", immersive);
+      },
+    });
+    book.current = created;
+    const leading = Math.max(Number(latestPreferences.current.reader_line_height) || 1.65, boot.content_locale === "bn" ? 1.8 : 1.5);
+    created.setStyle({
+      size: Number(latestPreferences.current.reader_font_size) || 20,
+      leading,
+      sans: latestPreferences.current.reader_typeface === "sans",
+      justify: effectiveAlignment(latestPreferences.current.reader_alignment, boot.content_locale) === "justify",
+      margins: String(latestPreferences.current.reader_margins || "comfortable"),
+    });
+    return () => {
+      created.close();
+      created.destroy();
+      book.current = undefined;
+    };
+  }, []);
+  useEffect(() => {
+    const body = document.body;
+    body.classList.toggle("rd-view-book", view === "book");
+    body.classList.toggle("rd-view-scroll", view === "scroll");
+    reader.dataset.layout = view;
+    const toggle = document.getElementById("reader-view-toggle");
+    if (toggle) {
+      toggle.hidden = !book.current;
+      toggle.textContent =
+        view === "book"
+          ? label("reader_scroll_view", "Scroll view", "স্ক্রল করে পড়ুন")
+          : label("reader_book_view", "Book view", "বই আকারে পড়ুন");
+    }
+    const b = book.current;
+    if (!b) return;
+    const desk = document.getElementById("rd-desk");
+    if (view === "book") {
+      const first = paragraphs.current[0]?.anchor;
+      const placed = heldPosition.current || interacted.current || position.current.anchor_id !== first || position.current.offset_chars > 0;
+      let run = true;
+      // Fonts change the page breaks: lay the pages out once they are ready.
+      void (document.fonts?.ready ?? Promise.resolve()).then(() => {
+        if (!run || viewRef.current !== "book") return;
+        b.open(position.current.anchor_id || null, { cover: !placed });
+        redrawProgress.current();
+      });
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return () => {
+        run = false;
+      };
+    }
+    if (b.active) {
+      const anchor = b.anchor();
+      const atCover = b.fraction() === 0;
+      b.close();
+      desk?.classList.remove("is-immersive");
+      document.querySelector(".reader-toolbar")?.classList.remove("is-hidden");
+      if (anchor && !atCover) jump({ ...position.current, anchor_id: position.current.anchor_id || anchor });
+      else window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    redrawProgress.current();
+    return undefined;
+  }, [view]);
+  useEffect(() => {
+    // Side by side needs the scroll view: the book shows one language. Turning it on there switches views.
+    const toggle = document.getElementById("parallel-toggle");
+    const onToggle = () => {
+      if (reader.dataset.parallel === "on" && viewRef.current === "book") setView("scroll", false);
+    };
+    toggle?.addEventListener("click", onToggle);
+    const viewToggle = document.getElementById("reader-view-toggle");
+    const onView = () => {
+      const next = viewRef.current === "book" ? "scroll" : "book";
+      setView(next, true);
+      pref("reader_layout", next === "book" ? "paginated" : "scroll");
+    };
+    viewToggle?.addEventListener("click", onView);
+    return () => {
+      toggle?.removeEventListener("click", onToggle);
+      viewToggle?.removeEventListener("click", onView);
+    };
+  }, []);
   useEffect(() => {
     paragraphs.current.forEach((p) => {
       const chars = Array.from(p.text);
