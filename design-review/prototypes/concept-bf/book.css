@@ -68,3 +68,4 @@ repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px)
 @media (prefers-reduced-motion:reduce){.leaf,.book,.tilt{transition:none!important}}
 
 .ctl2 .lk{display:flex;gap:8px}.ctl2 .lk a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border:1.5px solid #5E4148;color:#2A0B14;text-decoration:none;font:500 1rem var(--f-ui);border-radius:2px}
+body::before{display:none}
