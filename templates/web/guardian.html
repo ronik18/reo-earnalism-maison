@@ -1,5 +1,5 @@
-{% extends 'web/base.html' %}{% load maison %}
-{% block content %}
+{% extends 'web/base.html' %}{% load static maison %}
+{% block scripts %}<link rel="stylesheet" href="{% static 'maison/bf/pages.css' %}?v={% asset_version 'maison/bf/pages.css' %}">{% endblock %}{% block content %}<div class="bfp bfp-legal bfp-guardian">
 <article class="narrow ornamental-panel" aria-labelledby="guardian-heading">
   <p class="eyebrow">Children and guardians</p>
   <h1 id="guardian-heading">A thoughtful place for every reader.</h1>
@@ -37,6 +37,6 @@
   </section>
   <a class="text-link" href="{% url 'web:explore' 'en' %}">Explore available reading</a>
 </article>
-{% endblock %}
+</div>{% endblock %}
 
 {% block bootstrap %}{% if guardian_journey %}{{ guardian_bootstrap|json_script:'guardian-bootstrap' }}{% island_script 'guardian' %}{% endif %}{% endblock %}
