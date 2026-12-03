@@ -18,6 +18,7 @@
      .bf-matra    gold rule with a short thick start (set a width, e.g. style="width:220px")
      .bf-link     burgundy underlined text link (pale gold on .bf-band)
      .bf-btn      button, 48px: default burgundy; modifiers .bf-btn-ghost .bf-btn-light .bf-btn-gold
+                  and .bf-btn--block (full width at <=600px, opt-in; the shell itself does not need it)
      .bf-display  display heading face (Cormorant Garamond 500)
 
    The header and footer ship from templates/web/base.html (.bf-head .bf-foot). The reader and player
@@ -41,9 +42,10 @@
 }
 :lang(bn){--bf-f-ui:'Noto Sans Bengali','DM Sans',system-ui,sans-serif;--bf-f-display:'Noto Serif Bengali','Cormorant Garamond',serif}
 
-/* paper: laid grain on the page and the fibre overlay (light themes only; reader/dark pages keep their own ground) */
-body.bf.theme-light:not(.room-focused){position:relative;background:var(--bf-noise),var(--bf-paper)}
-body.bf.theme-light:not(.room-focused)::before{content:"";position:absolute;inset:0;z-index:90;pointer-events:none;mix-blend-mode:multiply;opacity:.9;
+/* paper: laid grain on the page and a fixed fibre overlay (light themes only; reader/dark pages keep their own ground).
+   The overlay sits at z-index 25: under the header and its menu panel (30), the connection banner (35) and the skip link (100). */
+body.bf.theme-light:not(.room-focused){background:var(--bf-noise),var(--bf-paper)}
+body.bf.theme-light:not(.room-focused)::before{content:"";position:fixed;inset:0;z-index:25;pointer-events:none;mix-blend-mode:multiply;opacity:.9;
   background-image:
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .6' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .30 0 0 0 0 .16 0 0 0 .34 -.06'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E"),
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E"),
@@ -80,10 +82,10 @@ body.bf .skip-link:focus{left:8px}
 .bf-btn-gold:hover{background:rgba(233,210,154,.12);border-color:var(--bf-gold-on-binding)}
 
 /* connection status (node and id are owned by app.js) */
-body.bf .connection-status{background:var(--bf-binding-deep);color:var(--bf-paper);border:0;border-bottom:1px solid var(--bf-gold-line);font:500 .9375rem/1.4 var(--bf-f-ui);text-align:center;padding:8px var(--bf-gutter);margin:0}
+body.bf .connection-status{position:relative;z-index:35;background:var(--bf-binding-deep);color:var(--bf-paper);border:0;border-bottom:1px solid var(--bf-gold-line);font:500 .9375rem/1.4 var(--bf-f-ui);text-align:center;padding:8px var(--bf-gutter);margin:0}
 
 /* header: 76px desktop and tablet, 64px phone, plus the 1px rule. The logo is zoomed, never the bar. */
-.bf-head{position:relative;z-index:30;background:var(--bf-paper);border-bottom:1px solid rgba(181,141,63,.45)}
+.bf-head{position:relative;z-index:30;background:var(--bf-noise),var(--bf-paper);border-bottom:1px solid rgba(181,141,63,.45)}
 .bf-head-in{display:flex;align-items:center;gap:8px;min-height:76px}
 /* logo.png is 1400x500 with transparent margin; the artwork box is x83-1197, y102-383 (2.228h by .562h).
    The anchor is exactly that box and clips the margin, so nothing invisible overlaps the nav. */
@@ -106,7 +108,6 @@ body.bf .connection-status{background:var(--bf-binding-deep);color:var(--bf-pape
 @media (max-width:1199px){
   .bf-nav,.bf-head-end .bf-signin{display:none}
   .bf-menu-btn{display:inline-flex}
-  .bf-head-end .bf-btn{padding:0 14px}
   .bf-nav.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--bf-paper);border-bottom:1px solid var(--bf-gold-line);padding:8px var(--bf-gutter) 16px;z-index:30;box-shadow:var(--bf-shadow)}
   .bf-nav.open a{justify-content:flex-start;min-height:48px;border-bottom:1px solid rgba(181,141,63,.35)}
   .bf-nav.open .bf-nav-signin{display:inline-flex}
@@ -116,8 +117,8 @@ body.bf .connection-status{background:var(--bf-binding-deep);color:var(--bf-pape
   .bf-logo{--h:86px}
   .bf-head-in{min-height:64px}
   .bf-head-end .bf-btn{display:none}
-  .bf-nav.open .bf-nav-cta{display:inline-flex;justify-content:center;margin-top:12px;border:1px solid var(--bf-binding);background:var(--bf-binding);color:var(--bf-paper);font-weight:600}
-  .bf-btn{width:100%}
+  .bf-nav.open .bf-nav-cta{display:inline-flex;justify-content:center;width:100%;margin-top:12px;border:1px solid var(--bf-binding);background:var(--bf-binding);color:var(--bf-paper);font-weight:600}
+  .bf-btn--block{width:100%}
 }
 
 /* footer: burgundy bookcloth (app.css styles bare footer elements, so reset them here) */
@@ -129,9 +130,8 @@ footer.bf-foot{display:block;max-width:none;margin:0;padding:64px 0 40px;border-
 .bf-foot a{display:inline-block;min-height:44px;min-width:44px;margin:0;line-height:44px;text-decoration:none;color:var(--bf-paper)}
 .bf-foot a:hover{text-decoration:underline}
 .bf-foot .bf-brand{font:500 1.5rem var(--bf-f-display)}
-.bf-foot .bf-brand-sub{color:#E3D5D8;max-width:30ch;font-size:.9375rem}
-.bf-foot .bf-fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(233,210,154,.3);font-size:.875rem;color:#E3D5D8;max-width:none}
+.bf-foot .bf-brand-sub{color:rgba(251,246,236,.85);max-width:30ch;font-size:.9375rem}
+.bf-foot .bf-fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(233,210,154,.3);font-size:.875rem;color:rgba(251,246,236,.85);max-width:none}
 @media (max-width:860px){.bf-foot .bf-cols{grid-template-columns:repeat(3,minmax(0,1fr))}.bf-foot .bf-cols>div:first-child{grid-column:1/-1}}
 @media (max-width:600px){.bf-foot .bf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-@media (prefers-reduced-motion:reduce){.bf-nav a,.bf-btn{transition:none}}

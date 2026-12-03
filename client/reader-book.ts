@@ -59,7 +59,8 @@ export interface BookOptions {
   desk: HTMLElement;
   source: HTMLElement;
   locale: string;
-  title: string;
+  title: string; // the unit (chapter) title, at the head of the first page
+  bookTitle: string; // the edition title, on the cover and the inside plate
   byline: string;
   cover: { src: string; srcset: string } | null;
   brand: string;
@@ -206,8 +207,8 @@ export function createBook(o: BookOptions) {
     const n = S.n;
     const cover = o.cover
       ? face("front rd-cover", `<img src="${esc(o.cover.src)}"${o.cover.srcset ? ` srcset="${esc(o.cover.srcset)}" sizes="${S.pw}px"` : ""} alt="" decoding="async">`)
-      : face("front rd-cover rd-cover-plain", `<div class="rd-cover-t" lang="${esc(o.locale)}"><b>${esc(o.title)}</b>${o.byline ? `<span>${esc(o.byline)}</span>` : ""}</div>`);
-    const inside = face("back rd-inside", `<div class="rd-plate"><b lang="${esc(o.locale)}">${esc(o.byline || o.title)}</b><span>${esc(o.brand)}</span><i></i></div>`);
+      : face("front rd-cover rd-cover-plain", `<div class="rd-cover-t" lang="${esc(o.locale)}"><b>${esc(o.bookTitle)}</b>${o.byline ? `<span>${esc(o.byline)}</span>` : ""}</div>`);
+    const inside = face("back rd-inside", `<div class="rd-plate"><b lang="${esc(o.locale)}">${esc(o.bookTitle)}</b><span>${esc(o.brand)}</span><i></i></div>`);
     const pf = (i: number) => face("front", pageHTML(i));
     const pb = (i: number) => face("back", pageHTML(i));
     const end = (cls: string) => face(cls, `<div class="rd-endpg"><p>${esc(o.endText)}</p></div>`);
