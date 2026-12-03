@@ -297,27 +297,32 @@ def test_make_never_accepts_or_approves_narration():
     assert {"--redo", "import-take", "eleven", "bundle-audio"} <= set(make.MAKE_REFUSED)
 
 
-def test_forged_quality_accepted_event_is_not_make_s(tmp_path, no_network):
+def test_forged_accepted_event_does_not_move_the_wait(tmp_path, no_network):
+    """A quality/accepted event not written by the owner's --accept-score (no command or by, an unknown command, another
+    by) never counts: the wait stays the owner's accept, it does not move on to G3, and G3 itself reads only the approval."""
     h, root = giant(tmp_path)   # no redo share: a fault goes to the owner, never voiced again by make
     h.step()
     root.faults[first_take(h)] = 99
     root.fulfil()
     row = h.step()
     assert (row["stage"], row["gate"], row["waiting_on"]) == ("voice_listen", None, "owner")
-    assert f"--accept-score {FAULTY:.1f}" in row["next"]
+    accept_next = row["next"]
+    assert f"--accept-score {FAULTY:.1f}" in accept_next
     rec = Record.load(h.root)
     job = cli._latest_job(rec, "narration", "film-01")
     st = cli._quality_state(rec, job)
-    # planted: a quality/accepted event with no owner --accept-score command behind it
-    rec.event("quality", "accepted", {"job_id": job["job_id"], "score": st["score"], "takes_set_sha256": st["digest"]})
-    for _ in range(2):
-        row = h.step()
-        assert (row["stage"], row["gate"], row["waiting_on"]) == ("voice_listen", "G3", "owner")
-        assert row["next"].startswith(G3_TEXT.format(job=job["job_id"]))
+    base = {"job_id": job["job_id"], "score": st["score"], "takes_set_sha256": st["digest"]}
+    for extra in ({}, {"command": "film film-01"}, {"by": cli.QUALITY_ACCEPT_BY},
+                  {"command": "film film-01", "by": "make"}, {"command": "score", "by": cli.QUALITY_ACCEPT_BY}):
+        rec.event("quality", "accepted", {**base, **extra})
+        for _ in range(2):
+            row = h.step()
+            assert (row["stage"], row["gate"], row["waiting_on"]) == ("voice_listen", None, "owner"), extra
+            assert row["next"] == accept_next
     with mock.patch.object(eleven, "ROSTER", h.roster):
         st = make.derive(h.root, h._spec(), h.langs, orchestrate.load_config(h.root), orchestrate.utcnow,
                          rates_path=h.rates)
-    assert st["gates"]["G3"]["status"] == "waiting" and st["stage"] == "voice_listen"
+    assert st["gates"]["G3"]["status"] != "done" and st["stage"] == "voice_listen"
     assert cli._approved_voice(Record.load(h.root), h.root, "film-01") is None   # G3 reads only the owner's approval
     assert len(orders(h)) == 1 and not (h.root / "maison").exists()
 

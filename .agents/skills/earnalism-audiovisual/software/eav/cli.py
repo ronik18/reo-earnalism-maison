@@ -1561,6 +1561,22 @@ def _voicecheck_refusal(cmd, job, st, r) -> None:
                    "--accept <take_id>=\"<reason>\"", code=5)
 
 
+# The one writer of a quality/accepted event is _quality_gate (the owner's --accept-score); it records `command` (the
+# command that ran it) and `by`. Only an event with one of these commands and exactly this `by` counts as the owner's
+# acceptance; any other event of that name (planted, hand-edited, from another tool) is ignored.
+QUALITY_ACCEPT_BY = "owner (--accept-score)"
+QUALITY_ACCEPT_COMMANDS = re.compile(r"film film-\d+|bundle-audio|preview|bundle-audio --narration-only(?: --review)?")
+
+
+def _owner_accept_event(e) -> bool:
+    """True for a quality/accepted event written by the owner's --accept-score (_quality_gate): a known command and `by`."""
+    d = e.get("detail")
+    if not isinstance(d, dict):
+        return False
+    c = d.get("command")
+    return d.get("by") == QUALITY_ACCEPT_BY and isinstance(c, str) and QUALITY_ACCEPT_COMMANDS.fullmatch(c) is not None
+
+
 def _quality_state(rec, job, actual=False):
     """None for a job the quality gate does not hold (_gated: Parler's expressive layer or an ElevenLabs job); else
     {event, fresh, score, passed, accepted, result (the scored json with the redo history applied now), digest,
@@ -1580,7 +1596,7 @@ def _quality_state(rec, job, actual=False):
             st["result"] = quality.apply_redo_history(_json(rec.root / d["path"]), *_redo_history(rec, job), **_redo_cap(job))
         except (OSError, ValueError, KeyError):
             st["fresh"] = st["passed"] = False
-        st["accepted"] = any(e["stage"] == "quality" and e["result"] == "accepted"
+        st["accepted"] = any(e["stage"] == "quality" and e["result"] == "accepted" and _owner_accept_event(e)
                              and e["detail"].get("job_id") == job["job_id"]
                              and e["detail"].get("takes_set_sha256") == digest
                              and e["detail"].get("score") == st["score"] for e in rec.data["events"])
@@ -1912,7 +1928,7 @@ def _quality_gate(rec, job, args, cmd) -> dict:
                       f"and may pass --accept-score {st['score']:.1f})"), code=5)
     rec.event("quality", "accepted", {"job_id": job["job_id"], "score": st["score"],
                                       "takes_set_sha256": st["digest"], "command": cmd,
-                                      "by": "owner (--accept-score)"})
+                                      "by": QUALITY_ACCEPT_BY})
     print(f"{cmd}: quality {st['score']:.1f}/100 below {quality.QUALITY_MIN:g} accepted by the owner "
           "(--accept-score, recorded).")
     return {"score": st["score"], "takes_set_sha256": st["digest"], "accepted": True}
