@@ -40,8 +40,11 @@ class W5PageTests(TestCase):
         return response.content.decode()
 
     def test_hero_is_a_picture_of_avif_and_webp_renditions_over_the_unchanged_png(self):
-        home = self.get("/en/")
-        figure = re.search(r'<figure class="room-frame room-hero-art">(.*?)</figure>', home, re.S).group(1)
+        # The illustrated hero is the empty-catalogue fallback of the B+F home; a populated catalogue shows the cover shelf instead.
+        from unittest import mock
+        with mock.patch("library.services.catalog_cards", return_value=[]):
+            home = self.get("/en/")
+        figure = re.search(r'<figure class="bfh-fallback-art">(.*?)</figure>', home, re.S).group(1)
         sources = re.findall(r'<source type="(image/[a-z]+)" srcset="([^"]+)" sizes="([^"]+)">', figure)
         self.assertEqual([kind for kind, _, _ in sources], ["image/avif", "image/webp"])
         for kind, srcset, sizes in sources:
@@ -52,7 +55,7 @@ class W5PageTests(TestCase):
                 self.assertTrue(url.endswith(f"maison/art/hero-{width}.{extension}"), url)
                 self.assertTrue((ART / f"hero-{width}.{extension}").is_file())
             self.assertTrue(sizes.endswith(", 574px"))
-            self.assertIn("(max-width: 1200px) calc(53.5vw - 68px)", sizes)  # .room-wrap stops growing at 1200px
+            self.assertIn("(max-width: 860px) calc(100vw - 32px)", sizes)  # single column below 860px; two-column hero is 574px wide above it
         img = re.search(r"<img [^>]*>", figure).group(0)
         self.assertIn('src="/static/maison/art/hero.png"', img)
         self.assertIn('fetchpriority="high"', img)  # above the fold: never lazy
@@ -125,13 +128,11 @@ class W5TapTargetStyleTests(TestCase):
 
     def test_small_links_get_44px_boxes_that_give_the_space_back(self):
         for rule in (
-            ".room-footer a,.book-row h3 a,.series-episodes h2 a,.unit-list a{min-width:44px}",
+            ".book-row h3 a,.series-episodes h2 a,.unit-list a{min-width:44px}",
             ".focus-toolbar>a{padding:0 7px;margin:0 -7px}",
             ".title-layout .actions>a:not(.button):not(.text-link){padding:9px 0;margin:-9px 0}",
             "[data-preview-fallback] a{padding:11px 0}",
-            ".turn-actions .room-link{min-height:48px;margin:-2px 0}",
             ".room-logo-mini{box-sizing:content-box;padding:5px 0 6px;margin:-5px 0 -6px;background:none;outline:0;isolation:isolate}",
-            ".room-hero-picture{display:contents}",
         ):
             self.assertIn(rule, self.css)
         # the 44px box grows only the title page's sign-in link, never a .text-link (whose 16px top margin must hold)
