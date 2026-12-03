@@ -1,0 +1,18 @@
+{
+ "note": "Byte pins of the promo drafts rendered from tests/_promofix's tiny film on the recorded toolchain (numpy, ffmpeg, Python, Pillow with raqm). Never edited to pass: another toolchain skips, it does not fail.",
+ "trailer": {
+  "toolchain": {
+   "numpy": "2.5.3",
+   "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+   "python": "3.13",
+   "pillow": {
+    "pillow": "13.0.0",
+    "raqm": "0.11.0",
+    "freetype": "2.14.3",
+    "fribidi": "1.0.13",
+    "harfbuzz": "14.5.0"
+   }
+  },
+  "sha256": "423cf6345ddde7db19d0d0fc4c297154ac5990084976dbcd6bacdc72150bcb40"
+ }
+}

@@ -6,9 +6,12 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
+import pytest
 
 from eav import film, promo
 from eav.record import sha256_file
+
+from tests import _media
 
 FPS = 24
 SIZE = (320, 180)
@@ -61,8 +64,9 @@ def make_film(path: Path, seconds: float = SECONDS):
     path.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"testsrc2=s={SIZE[0]}x{SIZE[1]}:r={FPS}:d={seconds}",
                     "-f", "lavfi", "-i", f"anoisesrc=d={seconds}:c=pink:r=48000:a=0.3:seed=1", "-af",
-                    f"volume='min(1,{gate})':eval=frame,aformat=channel_layouts=stereo", "-c:v", "libx264", "-preset", "veryfast",
-                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", str(path)], check=True)
+                    f"volume='min(1,{gate})':eval=frame,aformat=channel_layouts=stereo", "-threads", "1", "-fflags", "+bitexact", "-flags:v", "+bitexact", "-flags:a", "+bitexact",
+                    "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
+                    "-shortest", str(path)], check=True)
 
 
 def cards(dirpath: Path, label=None, language="en", title="A Test Title", author="An Author") -> dict:
@@ -103,3 +107,24 @@ def frame(path, t, size=None) -> np.ndarray:
 def psnr(a, b) -> float:
     mse = float(np.mean((a - b) ** 2))
     return 99.0 if mse == 0 else 10 * np.log10(255.0 ** 2 / mse)
+
+
+def pillow_block() -> dict:
+    from PIL import __version__, features
+    return {"pillow": __version__, "raqm": features.version("raqm"), "freetype": features.version("freetype2"),
+            "fribidi": features.version("fribidi"), "harfbuzz": features.version("harfbuzz")}
+
+
+def toolchain() -> dict:
+    """What a draft's bytes depend on: numpy, the ffmpeg build, Python, and the Pillow build that drew its cards."""
+    return {**_media.toolchain_fingerprint(), "pillow": pillow_block()}
+
+
+def skip_unless_recorded(rec: dict):
+    """Skip (never silently pass) a byte pin recorded on another toolchain than this run's."""
+    recorded = dict(rec["toolchain"])
+    pillow = recorded.pop("pillow")
+    _media.skip_unless_recorded_toolchain(recorded)
+    if pillow_block() != pillow:
+        pytest.skip(f"byte pin recorded with Pillow {pillow}; this run is on {pillow_block()}: the raster of another "
+                    "Pillow, FreeType or raqm build legitimately differs (determinism and structure are still asserted)")

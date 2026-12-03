@@ -146,6 +146,12 @@ def require_label(role, label) -> None:
         raise ValueError(f"role must be 'source' or 'translation', not {role!r}")
 
 
+def role_of(label) -> str:
+    """The role a builder infers when it is not told: a label means a derived language, no label a source. Whichever
+    role applies, `require_label` then holds the label to exactly makestate.AI_LABEL."""
+    return "translation" if label is not None else "source"
+
+
 # ----------------------------------------------------------------------------------------------- ffprobe
 def probe(path) -> dict:
     """{width, height, fps, seconds, audio, subtitles} of a media file, from ffprobe."""
