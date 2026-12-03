@@ -2,18 +2,22 @@
 (already loaded) instead of Source Serif 4 (120 KB), so the reading font is fetched only on reader pages.
 Idempotent. Run after build -> optimize-images.js -> inline-css.py. Pipeline order is in tools/README.md."""
 import glob,os
-SEL={'a':'.ex[lang=en],.card input[type=search],.blurb',
+SEL={'a':'.ex[lang=en],.card input[type=search],.blurb,.dropcap,.dropcap + p',
      'b':'.excerpt',
      'c':'.recto .blurb[lang="en"]',
      'd':'.excerpt,.reading'}
+VARS={'a':'--f-read','b':'--f-read','c':'--f-read','d':'--font-read'}
+EXTRA={'d':"--font-bn:'Noto Serif Bengali','Cormorant Garamond',serif;"}
 STACK="'Cormorant Garamond','Cormorant Fallback','Noto Serif Bengali',Georgia,serif"
 n=0
 for c,sel in SEL.items():
     for f in sorted(glob.glob(f'prototypes/concept-{c}/*.html')):
         if os.path.basename(f).startswith('reader') or os.path.basename(f).startswith('signin'): continue
         h=open(f).read()
-        if 'data-fonttrim' in h or '<style data-inlined>' not in h: continue
-        css=f"<style data-fonttrim>{sel}{{font-family:{STACK};font-weight:500;font-size-adjust:.475}}</style>"
+        if '<style data-inlined>' not in h: continue
+        import re
+        h=re.sub(r'<style data-fonttrim>.*?</style>','',h,flags=re.S)
+        css=f"<style data-fonttrim>:root{{{VARS[c]}:{STACK};{EXTRA.get(c,'')}}}{sel}{{font-family:{STACK};font-weight:500;font-size-adjust:.475}}</style>"
         i=h.index('</style>',h.index('<style data-inlined>'))+len('</style>')
         h=h[:i]+css+h[i:];open(f,'w').write(h);n+=1
 print('trimmed',n,'pages')
