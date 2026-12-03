@@ -11357,6 +11357,9 @@ def _parser():
     r.add_argument("--monthly-credits", type=int, metavar="N",
                    help="the plan's monthly credits for the stale --remaining guard (default eleven.MONTHLY_CREDITS, "
                         "441650 since 2 Dec 2026)")
+    r.add_argument("--order", metavar="ORDER.json",
+                   help="a narration order make wrote (make/narration/order-NNN.json): the batch must stay inside it "
+                        "(its takes, rounds, redo reasons and max_credits); with it --redo may be left out")
     for name, what in (("issue", "mark a reservation issued, immediately before its ElevenLabs call"),
                        ("release", "release an open reservation, with --reason"),
                        ("settle", "mark an open take generated with the credits billed")):
