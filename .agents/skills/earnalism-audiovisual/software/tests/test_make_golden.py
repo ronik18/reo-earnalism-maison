@@ -10,17 +10,18 @@ import json
 import os
 import re
 import shutil
+import socket
 import threading
 from pathlib import Path
 from unittest import mock
 
 import pytest
 
-from eav import (cli, eleven, make, makeinputs, makequote, makestate, narrorder, orchestrate, record as record_mod, scenes,
-                 sources, stylepacks)
+from eav import (cli, eleven, make, makeinputs, makequote, makereview, makestate, narrorder, orchestrate, promo,
+                 record as record_mod, rubric, scenes, sources, stylepacks)
 from eav.record import Record
 
-from tests._makeharness import FIXTURES, OWNER, Harness, StubRunner
+from tests._makeharness import FIXTURES, OWNER, WEAK, Harness, StubRunner
 
 CASES = {"the-selfish-giant": ["en"], "thakurda": ["bn", "en"], "text-giant": ["en"], "series-tides": ["en"]}
 BNEN = "thakurda-bnen"   # P4: thakurda with a cleared translations.en, so en is a derived language with its own lane
@@ -28,6 +29,11 @@ GOLDENS = {**CASES, BNEN: ["bn", "en"]}
 KINDS = {"the-selfish-giant": "maison_export", "thakurda": "maison_export", "text-giant": "text",
          "series-tides": "series", BNEN: "maison_export"}
 ADAPTERS = ("text-giant", "series-tides")
+# P5 (Task 12): the P5-aware drives, each golden under fixtures/make/<name>/golden.json, walked with Harness(p5=True):
+# the deliberately weak two-episode title (its rubric holds G5 until the named actors fix it), the Giant and bn+en
+P5_GOLDENS = {"weak-giant": {"slug": "weak-giant", "langs": ["en"], "faults": WEAK},
+              "giant-p5": {"slug": "the-selfish-giant", "langs": ["en"], "faults": ()},
+              "thakurda-bnen-p5": {"slug": BNEN, "langs": ["bn", "en"], "faults": ()}}
 ROOT_TOKEN, SHA_TOKEN, TMP_TOKEN = "@@ROOT@@", "@@SHA@@", "@@TMP@@"
 # the owner's waits, in design section 4.7 order (see test below): P3 first has the owner confirm the treatment with its
 # style pack, the cast and the score arc (three steps, R7), each a wait with no gate, then the quote and the rest as in P2
@@ -76,12 +82,29 @@ def golden_path(slug) -> Path:
     return FIXTURES / slug / "golden.json"
 
 
+def frozen_goldens() -> dict:
+    """The five goldens P5 must not change ({slug: their pinned sha256, rows, patterns}), from fixtures/p5/frozen.json."""
+    from tests.test_p5_characterization import frozen
+    return frozen()["goldens"]
+
+
+def write_golden(name, doc) -> None:
+    """The update helper (EAV_UPDATE_GOLDENS=1 only): writes the golden of `name`, and refuses the five P5 froze."""
+    if name in frozen_goldens():
+        pytest.fail(f"{name} is one of the five goldens P5 froze (fixtures/p5/frozen.json): it is never rewritten")
+    golden_path(name).parent.mkdir(exist_ok=True)
+    golden_path(name).write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def load_golden(slug) -> dict:
     return json.loads(golden_path(slug).read_text(encoding="utf-8"))
 
 
 def walk(tmp_path, slug):
-    """The harness walked from the first make run to the owner's G6 wait (bn+en: the source, then the en lane)."""
+    """The harness walked from the first make run to the owner's G6 wait (bn+en: the source, then the en lane); a P5
+    golden (P5_GOLDENS) as a P5-aware title (walk_p5)."""
+    if slug in P5_GOLDENS:
+        return walk_p5(tmp_path, slug)[:2]
     h = Harness(tmp_path, slug, GOLDENS[slug], source_kind=KINDS[slug])
     return h, h.drive(until_gate="G6", max_runs=80)
 
@@ -99,8 +122,8 @@ def walked(tmp_path_factory):
     return get
 
 
-def assert_matches_golden(h, rows):
-    g = load_golden(h.slug)
+def assert_matches_golden(h, rows, name=None):
+    g = load_golden(name or h.slug)
     assert [r["stage"] for r in rows] == [t["stage"] for t in g["transcript"]]
     for n, (r, t) in enumerate(zip(rows, g["transcript"]), 1):
         assert (r["stage"], r["gate"], r["waiting_on"]) == (t["stage"], t["gate"], t["waiting_on"]), f"row {n}"
@@ -117,6 +140,9 @@ def expected_owner_order(slug) -> list:
     derived language (bn+en) adds its own G3 and G5 after the source's G5, before G6 (no standing approval)."""
     if slug == BNEN:
         return OWNER_ORDER[:-1] + ["G3", "G5"] + OWNER_ORDER[-1:]
+    if slug in P5_GOLDENS:   # P5: the owner reviews each language's promo drafts (bn, then en) before G6
+        return expected_owner_order(P5_GOLDENS[slug]["slug"] if slug != "weak-giant" else "the-selfish-giant")[:-1] + [
+            "promo"] * len(P5_GOLDENS[slug]["langs"]) + ["G6"]
     return (["G1"] if slug in ADAPTERS else []) + OWNER_ORDER
 
 
@@ -126,7 +152,8 @@ def owner_waits(h, rows) -> list:
     for r in rows:
         if r["waiting_on"] == "owner":
             out.append(r["gate"] or ("confirm" if "make-confirm --root" in r["next"] else
-                                     "pick" if "eav.cli pick" in r["next"] else "estimate"))
+                                     "pick" if "eav.cli pick" in r["next"] else
+                                     "promo" if "--slot promo" in r["next"] else "estimate"))
     return out
 
 
@@ -134,9 +161,8 @@ def owner_waits(h, rows) -> list:
 def test_goldens_are_written_only_on_request(walked, slug):
     """The one place a golden is rewritten: EAV_UPDATE_GOLDENS=1, never under CI. Without it this test compares."""
     h, rows = walked(slug)
-    if update_requested():
-        golden_path(slug).write_text(json.dumps(golden_doc(h, rows), indent=1, ensure_ascii=False) + "\n",
-                                     encoding="utf-8")
+    if update_requested() and slug not in frozen_goldens():   # P5 froze all five: compared only, never rewritten
+        write_golden(slug, golden_doc(h, rows))
     assert_matches_golden(h, rows)
 
 
@@ -198,14 +224,20 @@ def test_thakurda_transcript_matches_golden(walked):
     assert owner_waits(h, rows) == OWNER_ORDER
 
 
-@pytest.mark.parametrize("slug", sorted(GOLDENS))
+@pytest.mark.parametrize("slug", sorted(GOLDENS) + sorted(P5_GOLDENS))
 def test_every_owner_wait_is_reached_by_make_not_skipped(walked, slug):
     h, rows = walked(slug)
     want = expected_owner_order(slug)
     assert owner_waits(h, rows) == want   # none skipped, none reordered: the rights, the quote, the listen, ...
-    # per language: the derived language's G3 and G5 are its own waits, met by the owner in its own root
+    # per language: the derived language's G3 and G5 are its own waits, met by the owner in its own root (P5: and its
+    # own review of its promo drafts, a wait with no gate)
     lang_waits = [(r["gate"], r["lang"]) for r in rows if r["waiting_on"] == "owner" and r.get("lang")]
-    assert lang_waits == ([("G3", "en"), ("G5", "en")] if slug == BNEN else [])
+    derived = slug == BNEN or (slug in P5_GOLDENS and len(P5_GOLDENS[slug]["langs"]) > 1)
+    assert lang_waits == ([("G3", "en"), ("G5", "en")] + ([(None, "en")] if slug in P5_GOLDENS else [])
+                          if derived else [])
+    if slug in P5_GOLDENS:
+        assert_p5_owner_waits(h, rows)
+        lang_waits = [(g or "promo", lang) for g, lang in lang_waits]
     assert [x["what"] for x in h.log if x["actor"] == "owner" and len(x["what"].split()) == 2
             and x["what"].split()[1] in h.langs[1:]] == [f"{g} {lang}" for g, lang in lang_waits]
     owner_acts = [x for x in h.log if x["actor"] == "owner"]
@@ -236,12 +268,15 @@ def test_every_owner_wait_is_reached_by_make_not_skipped(walked, slug):
     inputs = [e for e in events if (e["stage"], e["result"]) == make.INPUT_EVENT]   # the owner's three confirmations
     assert len(inputs) == 3 and all(e["detail"]["by"] == OWNER for e in inputs)
     assert not [e for e in events if e["stage"] == "make" and e["result"] not in ("quote_decided", "input_confirmed")
-                and "by" in e["detail"]]
+                and (e["stage"], e["result"]) != makereview.PROMO_EVENT and "by" in e["detail"]]
+    assert all(e["detail"]["by"] == OWNER for e in events if (e["stage"], e["result"]) == makereview.PROMO_EVENT)
     st = makestate.load(h.root)
     assert st["gates"]["G2"]["status"] == st["gates"]["G3"]["status"] == st["gates"]["G5"]["status"] == "passed"
     if slug in ADAPTERS:   # G1 was passed by the rights file the scripted owner wrote, never by make
         assert st["gates"]["G1"]["status"] == "passed" and st["source"]["kind"] == KINDS[slug]
     assert st["gates"]["G6"]["status"] == "waiting"
+    if slug not in P5_GOLDENS:   # a title from before P5: no rubric, no draft, no review anywhere
+        assert "review" not in st and not (h.root / "make" / "review").exists() and not (h.root / "make" / "promo").exists()
 
 
 class Interrupt(StubRunner):
@@ -770,3 +805,269 @@ def test_redo_loop_in_golden_drive(tmp_path):
         assert sum(r["chars"] for r in led if r["order_sha256"] == shas[o["n"]]) <= o["max_credits"]
     assert [x["what"] for x in h.log if x["actor"] == "root" and x["what"].startswith("order")] == ["order en 1",
                                                                                                     "order en 2"]
+
+
+# ------------------------------------------------------------------------------------------------ P5 Task 12: P5 goldens
+# Three P5-aware drives (Harness(p5=True)), each a golden of its own: the deliberately weak two-episode title (one shot
+# scored 60, the film 2.5 LU too quiet, no recap on episode 2), whose rubric holds G5 until the operator and root fix
+# what it names; the Giant; and bn+en, a rubric report and a promo review per language (en labelled). Nothing is spent,
+# uploaded or published, and the five goldens P5 froze are never rewritten.
+HOLD = ("watch", None, "root")
+WEAK_ITEMS = ["picture.shot_scores", "sound.loudness", "story.hook_recap"]
+LABEL = makestate.AI_LABEL
+
+
+def p5_golden_doc(name, h, rows) -> dict:
+    return {"golden": name, "p5": True, "faults": list(P5_GOLDENS[name]["faults"]), **golden_doc(h, rows)}
+
+
+def real_fingerprint() -> dict:
+    """The real files a no-spend drive must leave as they are: the ElevenLabs ledger, rates, title caps and allowance
+    ledger (sha256), modal-requests/ and contracts/ (every file's sha256), every real title's maison/ (each file's size
+    and mtime: large media), and the absence of make/promo and make/review under every real title."""
+    from tests.test_make import REPO_AV
+    repo = REPO_AV.parents[1]
+    out = {str(p): tree_hashes(p) for p in [REPO_AV / n for n in ("elevenlabs-ledger.json", "rates.json", "title-caps.json",
+                                                                   "allowance-ledger.json")]
+           + [REPO_AV / "modal-requests", repo / "contracts"]}
+    for m in sorted(REPO_AV.glob("*/maison")):
+        out[str(m)] = {str(p): (p.stat().st_size, p.stat().st_mtime_ns) for p in sorted(m.rglob("*")) if p.is_file()}
+    out["make dirs"] = sorted(str(p) for k in ("promo", "review") for p in REPO_AV.glob(f"*/make/{k}"))
+    return out
+
+
+def walk_p5(tmp_path, name):
+    """The P5 golden `name` walked to the owner's G6 wait, with what the no-spend test reads kept on the harness
+    (h.p5_drive): the real files before and after, the sockets opened, and each root's jobs at its G5 and at the end."""
+    cfg = P5_GOLDENS[name]
+    before = real_fingerprint()
+    h = Harness(tmp_path, cfg["slug"], cfg["langs"], p5=True, p5_faults=cfg["faults"])
+    opened, at_g5 = [], {}
+    real_init, real_step = socket.socket.__init__, h.step
+
+    def counted(self, *a, **k):
+        opened.append(a)
+        return real_init(self, *a, **k)
+
+    def jobs(lang):
+        return sorted(j["job_id"] for j in cli._jobs(Record.load(h.root_of(lang))))
+
+    def step():
+        row = real_step()
+        if row["gate"] == "G5" and row["waiting_on"] == "owner":
+            at_g5[row.get("lang")] = jobs(row.get("lang"))
+        return row
+    h.step = step
+    with mock.patch.object(socket.socket, "__init__", counted):
+        rows = h.drive(until_gate="G6", max_runs=80)
+    h.p5_drive = {"before": before, "after": real_fingerprint(), "sockets": len(opened), "jobs_at_g5": at_g5,
+                  "jobs_end": {k: jobs(k) for k in at_g5}}
+    return h, rows, h.p5_drive
+
+
+def assert_p5_owner_waits(h, rows):
+    """A P5 drive's own waits: each G5 carries its rubric report as a proposal; each language's promo review is the
+    owner's own wait, after that language's G5 and in --langs order, met by the owner's make-review on exactly the
+    current manifest, in that language's root; G6 waits last; the rubric's waiver is offered, never taken by make."""
+    g5 = [i for i, r in enumerate(rows) if r["gate"] == "G5" and r["waiting_on"] == "owner"]
+    for i in g5:
+        assert "is attached: a proposal, not an approval" in rows[i]["next"]
+    promos = [i for i, r in enumerate(rows) if r["waiting_on"] == "owner" and r["gate"] is None
+              and "--slot promo" in r["next"]]
+    assert [rows[i].get("lang") for i in promos] == [None] + h.langs[1:]   # the source's, then each derived language's
+    assert len(promos) == len(g5) and all(a < b for a, b in zip(g5, promos)) and promos[-1] < len(rows) - 1
+    assert (rows[-1]["gate"], rows[-1]["waiting_on"]) == ("G6", "owner")
+    for i, lang in zip(promos, h.langs):
+        root = h.root_of(lang)
+        doc, sha = promo.current(root, lang)
+        assert doc["status"] == "draft" and sha in rows[i]["next"] and "nothing is uploaded, staged or published" in rows[i]["next"]
+        assert [x["what"] for x in h.log if x["after_run"] == rows[i]["run"]] == [f"promo {lang}"]
+        reviews = [e["detail"] for e in Record.load(root).data["events"] if (e["stage"], e["result"]) == makereview.PROMO_EVENT]
+        assert [(d["lang"], d["manifest_sha256"], d["by"]) for d in reviews] == [(lang, sha, OWNER)]
+    for lang in h.langs:
+        assert not [e for e in Record.load(h.root_of(lang)).data["events"]
+                    if (e["stage"], e["result"]) == makereview.WAIVE_EVENT]   # no waiver: the weak title was fixed
+    for r in rows:
+        if (r["stage"], r["gate"], r["waiting_on"]) == HOLD:   # the waiver is offered to the owner, who did not take it
+            assert f"make-review --root {h.root} --slot rubric --target film-01" in r["next"]
+            assert not [x for x in h.log if x["after_run"] == r["run"] and x["actor"] == "owner"]
+
+
+@pytest.mark.parametrize("name", sorted(P5_GOLDENS))
+def test_p5_goldens_are_written_only_on_request(walked, name):
+    h, rows = walked(name)
+    if update_requested():
+        write_golden(name, p5_golden_doc(name, h, rows))
+    assert_matches_golden(h, rows, name)
+    g = load_golden(name)
+    assert (g["golden"], g["p5"], g["faults"]) == (name, True, list(P5_GOLDENS[name]["faults"]))
+
+
+def test_update_helper_refuses_the_five_frozen_goldens(tmp_path):
+    assert sorted(frozen_goldens()) == sorted(GOLDENS) and not set(P5_GOLDENS) & set(GOLDENS)
+    for slug in frozen_goldens():
+        before = golden_path(slug).read_bytes()
+        with pytest.raises(pytest.fail.Exception, match="never rewritten"):
+            write_golden(slug, {"slug": slug})
+        assert golden_path(slug).read_bytes() == before
+
+
+@pytest.mark.parametrize("slug", sorted(GOLDENS))
+def test_existing_goldens_unchanged_by_p5(walked, slug):
+    """The five committed goldens are the bytes Task 1 froze, and walking each again as a title from before P5
+    (p5=False) gives them row for row, with no P5 marker, rubric report or draft in its record."""
+    want = frozen_goldens()[slug]
+    assert hashlib.sha256(golden_path(slug).read_bytes()).hexdigest() == want["sha256"]
+    h, rows = walked(slug)
+    assert h.p5 is False
+    assert_matches_golden(h, rows)
+    assert [[r["stage"], r["gate"], r["waiting_on"], r.get("lang")] for r in rows] == want["rows"]
+    roots = [h.root_of(lang) for lang in h.langs if (h.root_of(lang) / "record.json").is_file()]
+    events = [(e["stage"], e["result"]) for root in roots for e in Record.load(root).data["events"]]
+    assert not set(events) & {make.P5_AWARE_EVENT, make.RUBRIC_EVENT, make.PROMO_DRAFTED_EVENT, makereview.PROMO_EVENT}
+
+
+def test_rubric_blocks_weak_fixture(walked):
+    """Design section 5, P5 "done when": the weak title never reaches the owner's G5 while a blocking item fails. Its
+    one hold row (watch, no gate, root) attaches the blocked report and names each failing item with its fix; the
+    operator and root fix them; only then does the owner's G5 come, with the ready report attached."""
+    h, rows = walked("weak-giant")
+    proj = [(r["stage"], r["gate"], r["waiting_on"]) for r in rows]
+    assert proj.count(HOLD) == 1
+    hold = proj.index(HOLD)
+    g5 = [i for i, r in enumerate(rows) if r["gate"] == "G5"]
+    assert g5 and min(g5) == hold + 1 and [rows[i]["waiting_on"] for i in g5] == ["owner"]
+    assert not [r for r in rows[:hold] if r["stage"] in ("watch", "publish")]
+    plan = json.loads((h.root / "film" / "film-01" / "episodes.plan.json").read_text(encoding="utf-8"))
+    assert len(plan["episodes"]) == 2   # the weak title has the second episode whose recap it drops
+    events = [e["detail"] for e in Record.load(h.root).data["events"] if (e["stage"], e["result"]) == make.RUBRIC_EVENT]
+    blocked, ready = events[0], events[-1]
+    assert (blocked["verdict"], blocked["blocking_fails"]) == ("blocked", WEAK_ITEMS)
+    assert (ready["verdict"], ready["blocking_fails"]) == ("ready_for_owner", [])
+    nxt = rows[hold]["next"]
+    assert nxt.startswith("The quality rubric holds film-01 before the owner's watch: 3 blocking item(s) are not met")
+    assert f"report {rubric.report_path(h.root, 'film-01')}, sha256 {blocked['sha256']}" in nxt   # the report attached
+    assert "never passes G5" in nxt
+    rub = {i["id"]: i for i in rubric.load()["items"]}
+    for item in WEAK_ITEMS:   # each named, with its fix and who acts
+        m = re.search(rf"\[{re.escape(item)}\] [^\[]*?; fix \((\w+)\): ([^\[]*)", nxt)
+        assert m and m.group(1) == rub[item]["fix"]["who"], item
+        assert rub[item]["fix"]["text"].split("{")[0] in m.group(2), item
+    assert [(x["actor"], x["what"]) for x in h.log if x["after_run"] == rows[hold]["run"]] == [
+        ("operator", "fix story.hook_recap"), ("root", "fix picture.shot_scores"), ("root", "fix sound.loudness"),
+        ("root", "film")]
+    assert blocked["sha256"] not in rows[g5[0]]["next"] and ready["sha256"] in rows[g5[0]]["next"]
+    report, sha, _ = rubric.read_report(h.root, "film-01")
+    assert sha == ready["sha256"] and report["verdict"] == "ready_for_owner"
+    cue = json.loads((h.root / "film" / "film-01" / "film.episodes.json").read_text(encoding="utf-8"))
+    assert cue["episodes"][1]["recap"] is not None   # the recap is back, in the film the owner watched
+    assert not h.p5_faults
+
+
+def test_owner_waiver_path_never_lifts_a_label_or_licence_item(tmp_path):
+    """The rubric's waiver path, scripted: at a hold on one low shot and a film without its AI disclosure, the owner's
+    make-review refuses a waiver of the failing label item (not waivable, alone or beside a waivable one) and of any
+    other label or licence item (nothing recorded); the owner's waiver of the shot item, bound to that report, is
+    recorded, and make still holds the film on the label item alone: G5 waits. make never writes the waiver."""
+    h = Harness(tmp_path, "the-selfish-giant", p5=True, p5_faults=("shot", "disclosure"))
+    rows = h.drive(until_gate="G5", stop=lambda r: (r["stage"], r["gate"]) == HOLD[:2])
+    held = rows[-1]["next"]
+    assert (rows[-1]["stage"], rows[-1]["gate"]) == HOLD[:2] and "[picture.shot_scores]" in held and "[label.disclosure]" in held
+    waived = lambda: [e["detail"] for e in Record.load(h.root).data["events"]   # noqa: E731
+                      if (e["stage"], e["result"]) == makereview.WAIVE_EVENT]
+    for items in (["label.disclosure"], ["picture.shot_scores", "label.disclosure"]):   # failing, and still not waivable
+        with pytest.raises(AssertionError, match="label.disclosure.*not waivable|not waivable.*label.disclosure"):
+            h.actors.owner_waives(items)
+    for item in ("label.licences", "label.ai_translation"):
+        with pytest.raises(AssertionError, match="make-review exited"):
+            h.actors.owner_waives([item])
+        with pytest.raises(AssertionError, match="make-review exited"):
+            h.actors.owner_waives(["picture.shot_scores", item])   # not even beside a waivable one
+    assert waived() == [] and not [x for x in h.log if x["what"].startswith("waive")]
+    _, sha, _ = rubric.read_report(h.root, "film-01")
+    h.actors.owner_waives(["picture.shot_scores"])
+    assert [(d["items"], d["report_sha256"], d["by"], d["reason"]) for d in waived()] == [
+        (["picture.shot_scores"], sha, OWNER, "stub: true")]
+    row = h.step()
+    assert (row["stage"], row["gate"]) == HOLD[:2] and row["waiting_on"] != "owner"   # still held, on the label alone
+    assert "1 blocking item(s)" in row["next"] and "[label.disclosure]" in row["next"]
+    assert "[picture.shot_scores]" not in row["next"]
+    st = makestate.load(h.root)
+    assert st["gates"]["G5"]["status"] == "waiting" and len(waived()) == 1
+    assert [x["what"] for x in h.log if x["actor"] == "owner" and x["what"].startswith("waive")] == ["waive picture.shot_scores"]
+
+
+@pytest.mark.parametrize("name", sorted(P5_GOLDENS))
+def test_p5_goldens_deterministic(walked, tmp_path, name):
+    """Two drives of each P5 golden give the same transcript, and the same promo manifests' asset hashes."""
+    h1, rows1 = walked(name)
+    h2, rows2, _ = walk_p5(tmp_path, name)
+    assert golden_doc(h1, rows1) == golden_doc(h2, rows2)
+    for lang in h1.langs:
+        a, b = (promo.current(h.root_of(lang), lang)[0] for h in (h1, h2))
+        assert {k: v["sha256"] for k, v in a["assets"].items()} == {k: v["sha256"] for k, v in b["assets"].items()}
+
+
+def test_label_on_every_derived_asset(walked):
+    """thakurda-bnen-p5: the AI-translation label on the en rubric report, the en manifest, the trailer and reel END
+    cards, the reel's VTT NOTE and post text, and thumbnail.json; on no bn surface."""
+    from eav import film as film_mod, filmreel, trailer
+    h, _ = walked("thakurda-bnen-p5")
+    for lang, label in (("bn", None), ("en", LABEL)):
+        root = h.root_of(lang)
+        line = film_mod.label_line(LABEL, "en")
+        report, _, _ = rubric.read_report(root, "film-01")
+        assert (report["lang"], report["label"]) == (lang, label)
+        doc, _ = promo.current(root, lang)
+        assert doc["label"] == label and doc["role"] == ("source" if label is None else "translation")
+        assert [a.get("label") for a in doc["assets"].values()] == [label] * len(promo.KINDS)
+        d = root / "make" / "promo" / lang / f"draft-{doc['n']:03d}"
+        mp4 = promo.film_source(Record.load(root), root, "film-01")["mp4"]
+        for mod, kind in ((trailer, "trailer"), (filmreel, "reel")):   # the END card of each cut
+            segs = [{k: s[k] for k in ("t0", "t1")} for s in doc["assets"][kind]["segments"]]
+            g = mod.graph(mp4, segs, d / "cards", label=label, language=lang, role=doc["role"])
+            assert (line in g["video"]) is (label is not None), kind
+        vtt = (d / "reel.vtt").read_text(encoding="utf-8")
+        post = (d / "reel-post.txt").read_text(encoding="utf-8")
+        th = json.loads((d / "thumbnail.json").read_text(encoding="utf-8"))
+        if label:
+            assert vtt.split("\n")[2] == f"NOTE {line}" and post.rstrip("\n").endswith(line) and th["label"] == line
+        else:
+            assert "NOTE" not in vtt and LABEL not in post and th["label"] is None
+            assert LABEL not in json.dumps(doc) and LABEL not in json.dumps(report)
+
+
+@pytest.mark.parametrize("name", sorted(P5_GOLDENS))
+def test_promo_drive_touches_no_real_file(walked, name):
+    """Extends test_harness_spends_nothing...: a P5 drive (the rubric, its fixes, the drafts cut and reviewed) leaves
+    the real ElevenLabs ledger, rates, title caps, allowance ledger, modal-requests/, contracts/ and every title's maison/
+    as they were, adds no job to any tmp record after its G5, opens no socket, and runs nothing that bundles, uploads,
+    posts or publishes."""
+    from tests.test_make import REPO_AV
+    h, rows = walked(name)
+    x = h.p5_drive
+    assert x["after"] == x["before"]
+    assert x["before"][str(REPO_AV / "rates.json")] and x["before"][str(REPO_AV.parents[1] / "contracts")]
+    assert x["sockets"] == 0
+    assert set(x["jobs_at_g5"]) == {None, *h.langs[1:]} and x["jobs_end"] == x["jobs_at_g5"]
+    refused = ("bundle-film", "social", "r2-upload", "r2-probe", "make-review", "promo", "publish")
+    assert not [c for c in h.runner.calls if c[0] in refused or "--record" in c or "--waive" in c]
+    for lang in h.langs:   # the drafts stay in make/promo/<lang>; nothing is bundled or staged
+        root = h.root_of(lang)
+        assert not (root / "maison" / "bundle").exists() and not list(root.glob("**/film-bundle*"))
+        assert sorted(p.name for p in (root / "make" / "promo").iterdir()) == [lang]
+        assert not [e for e in Record.load(root).data["events"] if e["stage"] in ("social", "r2", "publish", "upload")]
+
+
+def test_promo_drafts_are_cut_from_the_first_film_only(walked):
+    """Pinned as built (Task 11; open for root): a title's drafts are cut from its first film only, one draft set per
+    language under make/promo/<lang>/, so a title of several films gets drafts of film-01. A per-film layout would
+    change this pin."""
+    h, _ = walked("thakurda-bnen-p5")
+    for lang in h.langs:
+        root = h.root_of(lang)
+        rec = Record.load(root)
+        assert make._promo_target(rec) == cli._film_target(1) == "film-01"
+        doc, _ = promo.current(root, lang)
+        assert doc["film"]["target"] == "film-01" and doc["rubric"]["path"] == "make/review/rubric-film-01.json"
+        assert [p.name for p in promo.lang_dir(root, lang).iterdir() if p.is_dir()] == ["draft-001"]

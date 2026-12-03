@@ -1,0 +1,213 @@
+{
+ "golden": "weak-giant",
+ "p5": true,
+ "faults": [
+  "shot",
+  "lufs",
+  "recap"
+ ],
+ "slug": "weak-giant",
+ "source_kind": "maison_export",
+ "langs": [
+  "en"
+ ],
+ "quote": {
+  "credits": 2022,
+  "complete": false,
+  "basis": "provisional"
+ },
+ "transcript": [
+  {
+   "stage": "quote",
+   "gate": null,
+   "waiting_on": "owner",
+   "next_pattern": "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ the\\ style\\ pack\\ classic\\-literature\\ for\\ this\\ source\\ \\(genre\\ Classic\\ literature,\\ period\\ unstated\\);\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\""
+  },
+  {
+   "stage": "quote",
+   "gate": null,
+   "waiting_on": "owner",
+   "next_pattern": "The\\ owner\\ confirms\\ the\\ cast:\\ make\\ proposes\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\""
+  },
+  {
+   "stage": "quote",
+   "gate": null,
+   "waiting_on": "owner",
+   "next_pattern": "The\\ owner\\ confirms\\ the\\ score\\ arc:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 3040205057,\\ 4\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\""
+  },
+  {
+   "stage": "quote",
+   "gate": "G2",
+   "waiting_on": "owner",
+   "next_pattern": "The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\""
+  },
+  {
+   "stage": "narration",
+   "gate": null,
+   "waiting_on": "root",
+   "next_pattern": "Root\\ \\(the\\ integration\\ line\\)\\ generates\\ and\\ imports\\ the\\ narration\\ of\\ film\\-01\\ against\\ the\\ ElevenLabs\\ ledger\\ production/audiovisual/elevenlabs\\-ledger\\.json;\\ make\\ never\\ reserves,\\ issues\\ or\\ settles\\ ElevenLabs\\ credits"
+  },
+  {
+   "stage": "voice_listen",
+   "gate": "G3",
+   "waiting_on": "owner",
+   "next_pattern": "The\\ owner\\ listens\\ to\\ the\\ narration\\ takes\\ of\\ narration\\-weak\\-giant\\-stub\\ and\\ records\\ the\\ approval\\ of\\ exactly\\ those\\ takes\\ \\(job\\ id\\ and\\ takes\\ digest\\ in\\ docs/OWNER_TASKS\\.md,\\ or\\ maison/narration\\-only\\-approval\\.json\\)"
+  },
+  {
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "next_pattern": "Write\\ the\\ paper\\ edit\\ of\\ scene\\ f01s001\\ into\\ <ROOT>/film/film\\-01/shots/f01s001\\.input\\.json\\ \\(Claude\\ with\\ an\\ independent\\ reviewer;\\ python3\\ \\-m\\ eav\\.cli\\ \\-\\-help,\\ plan\\-shots;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001"
+  },
+  {
+   "stage": "quote",
+   "gate": "G2",
+   "waiting_on": "owner",
+   "next_pattern": "The\\ quote\\ changed\\ since\\ the\\ owner\\ decided\\ it\\ \\(film\\ 1\\ figure_usd\\ 3\\.8927\\ exceeds\\ the\\ decided\\ quote,\\ which\\ did\\ not\\ price\\ film\\ 1\\ \\(not\\ priced\\ until\\ timing\\ is\\ measured\\);\\ film\\ 1\\ figure_cu\\ 3\\.284\\ exceeds\\ the\\ decided\\ quote,\\ which\\ did\\ not\\ price\\ film\\ 1\\ \\(not\\ priced\\ until\\ timing\\ is\\ measured\\)\\);\\ The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\""
+  },
+  {
+   "stage": "film",
+   "gate": "G4",
+   "waiting_on": "reviewer",
+   "next_pattern": "python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>"
+  },
+  {
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "next_pattern": "Write\\ the\\ paper\\ edit\\ of\\ scene\\ f01s002\\ into\\ <ROOT>/film/film\\-01/shots/f01s002\\.input\\.json\\ \\(Claude\\ with\\ an\\ independent\\ reviewer;\\ python3\\ \\-m\\ eav\\.cli\\ \\-\\-help,\\ plan\\-shots;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002"
+  },
+  {
+   "stage": "film",
+   "gate": "G4",
+   "waiting_on": "reviewer",
+   "next_pattern": "python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>"
+  },
+  {
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "next_pattern": "Write\\ the\\ paper\\ edit\\ of\\ scene\\ f01s003\\ into\\ <ROOT>/film/film\\-01/shots/f01s003\\.input\\.json\\ \\(Claude\\ with\\ an\\ independent\\ reviewer;\\ python3\\ \\-m\\ eav\\.cli\\ \\-\\-help,\\ plan\\-shots;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s003"
+  },
+  {
+   "stage": "film",
+   "gate": "G4",
+   "waiting_on": "reviewer",
+   "next_pattern": "python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s003;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>"
+  },
+  {
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "next_pattern": "Write\\ the\\ paper\\ edit\\ of\\ scene\\ f01s004\\ into\\ <ROOT>/film/film\\-01/shots/f01s004\\.input\\.json\\ \\(Claude\\ with\\ an\\ independent\\ reviewer;\\ python3\\ \\-m\\ eav\\.cli\\ \\-\\-help,\\ plan\\-shots;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s004"
+  },
+  {
+   "stage": "film",
+   "gate": "G4",
+   "waiting_on": "reviewer",
+   "next_pattern": "python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s004;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>"
+  },
+  {
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "next_pattern": "Write\\ specs/<scene>\\.stills\\.json\\ for\\ scene\\(s\\)\\ f01s001,\\ f01s002,\\ f01s003,\\ f01s004\\ \\(the\\ operator's\\ creative\\ input\\);\\ the\\ film's\\ one\\ stills\\ job\\ weak\\-giant\\-stills\\-f01\\ is\\ built\\ from\\ every\\ scene's\\ spec\\.\\ Write\\ stills\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\";\\ one\\ item\\ per\\ glide/static\\ shot,\\ key\\ f01s001\\-<n>,\\ \"candidates\":\\ 1;\\ references/film\\-recipe\\.md\\)\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22,\\ f01s001\\-23,\\ f01s001\\-24,\\ f01s001\\-25,\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ stills\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ stills\\.json\\ \\-\\-candidates\\ 1\\ \\(media\\ the\\ owner\\ already\\ picked:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json\\ instead,\\ 0\\ CU\\)"
+  },
+  {
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "compute",
+   "next_pattern": "Modal\\ request\\ production/audiovisual/modal\\-requests/weak\\-giant\\-stills\\-f01\\.json\\ is\\ requested\\ \\(the\\ modal\\-jobs\\ workflow\\ runs\\ it\\ from\\ a\\ push\\ to\\ the\\ integration\\ line\\)"
+  },
+  {
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "root",
+   "next_pattern": "film\\-01:\\ root\\ reviews\\ 3\\ batch\\(es\\)\\ of\\ weak\\-giant\\-stills\\-f01\\ \\(1,\\ 2,\\ 3;\\ up\\ to\\ 36\\ shots\\ each\\)\\ and\\ writes\\ quality/shots/review\\-weak\\-giant\\-stills\\-f01\\-<k>\\.json;\\ nothing\\ of\\ weak\\-giant\\-stills\\-f01\\ is\\ scored\\ or\\ fixed\\ until\\ then"
+  },
+  {
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "owner",
+   "next_pattern": "pick\\ the\\ stills\\ of\\ scene\\ f01s001\\ \\(contact\\ sheets\\ stills/weak\\-giant\\-stills\\-f01/\\)\\.\\ Review\\ the\\ candidates\\ of\\ weak\\-giant\\-stills\\-f01\\ \\(contact\\ sheets;\\ the\\ gate's\\ verdicts\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ pick\\ \\-\\-root\\ <ROOT>\\ \\-\\-job\\ weak\\-giant\\-stills\\-f01\\ \\-\\-choices\\ <\\{\"f01s001\\-<n>\":\\ N\\}\\ json>\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22,\\ f01s001\\-23,\\ f01s001\\-24,\\ f01s001\\-25"
+  },
+  {
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "next_pattern": "Write\\ specs/<scene>\\.film_clips\\.json\\ for\\ scene\\(s\\)\\ f01s001,\\ f01s002,\\ f01s003,\\ f01s004\\ \\(the\\ operator's\\ creative\\ input\\);\\ the\\ film's\\ one\\ film_clips\\ job\\ weak\\-giant\\-film\\-clips\\-f01\\ is\\ built\\ from\\ every\\ scene's\\ spec\\.\\ Write\\ clips\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\",\\ art_dir,\\ items\\ \\{key\\ f01s001\\-<n>\\.\\.\\.,\\ shot,\\ image,\\ width,\\ height,\\ seed,\\ prompt,\\ continue_from\\}\\};\\ references/film\\-recipe\\.md\\)\\ for\\ Wan\\ shot\\(s\\)\\ 1\\ \\(each\\ take\\ chained\\ to\\ cover\\ its\\ shot\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ film_clips\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ clips\\.json\\ \\(depth\\ stills\\ are\\ filled\\ in\\ from\\ the\\ picks;\\ split\\ per\\ 70\\-minute\\ session;\\ takes\\ and\\ depth\\ maps\\ that\\ already\\ exist:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json,\\ 0\\ CU\\)"
+  },
+  {
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "compute",
+   "next_pattern": "Modal\\ request\\ production/audiovisual/modal\\-requests/weak\\-giant\\-film\\-clips\\-f01\\-1\\.json\\ is\\ requested\\ \\(the\\ modal\\-jobs\\ workflow\\ runs\\ it\\ from\\ a\\ push\\ to\\ the\\ integration\\ line\\)"
+  },
+  {
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "next_pattern": "Write\\ specs/f01s001\\.music\\.json\\ \\(the\\ operator's\\ creative\\ input\\)\\.\\ The\\ owner\\ confirmed\\ a\\ score\\ arc\\ \\(route\\ vcsl\\):\\ python3\\ \\-m\\ eav\\.cli\\ score\\-arc\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-write\\-specs\\ writes\\ scene\\ f01s001's\\ music,\\ cue\\ and\\ fx\\ specs\\ where\\ absent;\\ then\\ Write\\ music\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\",\\ stems\\ with\\ \"role\"\\ drone,\\ solo\\ or\\ phrase,\\ three\\ seeds\\ each;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ music\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ music\\.json\\ \\(stems\\ already\\ made\\ for\\ this\\ scene:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json,\\ 0\\ CU\\)"
+  },
+  {
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "root",
+   "next_pattern": "film\\-01:\\ root\\ reviews\\ 1\\ batch\\(es\\)\\ of\\ weak\\-giant\\-film\\-clips\\-f01\\ \\(1;\\ up\\ to\\ 36\\ shots\\ each\\)\\ and\\ writes\\ quality/shots/review\\-weak\\-giant\\-film\\-clips\\-f01\\-<k>\\.json;\\ nothing\\ of\\ weak\\-giant\\-film\\-clips\\-f01\\ is\\ scored\\ or\\ fixed\\ until\\ then"
+  },
+  {
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "next_pattern": "weak\\-giant\\-music\\-f01s001\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ weak\\-giant\\-music\\-f01s001\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/weak\\-giant\\-music\\-f01s001/outputs\\);\\ orchestrate\\ never\\ imports"
+  },
+  {
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "next_pattern": "weak\\-giant\\-music\\-f01s002\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ weak\\-giant\\-music\\-f01s002\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/weak\\-giant\\-music\\-f01s002/outputs\\);\\ orchestrate\\ never\\ imports"
+  },
+  {
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "next_pattern": "weak\\-giant\\-music\\-f01s003\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ weak\\-giant\\-music\\-f01s003\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/weak\\-giant\\-music\\-f01s003/outputs\\);\\ orchestrate\\ never\\ imports"
+  },
+  {
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "next_pattern": "weak\\-giant\\-music\\-f01s004\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ weak\\-giant\\-music\\-f01s004\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/weak\\-giant\\-music\\-f01s004/outputs\\);\\ orchestrate\\ never\\ imports"
+  },
+  {
+   "stage": "watch",
+   "gate": null,
+   "waiting_on": "root",
+   "next_pattern": "The\\ quality\\ rubric\\ holds\\ film\\-01\\ before\\ the\\ owner's\\ watch:\\ 3\\ blocking\\ item\\(s\\)\\ are\\ not\\ met\\ \\(report\\ <ROOT>/make/review/rubric\\-film\\-01\\.json,\\ sha256\\ [0-9a-f]{64};\\ a\\ proposal,\\ never\\ an\\ approval,\\ and\\ it\\ never\\ passes\\ G5\\)\\.\\ \\[picture\\.shot_scores\\]\\ 1\\ of\\ 94\\ shot\\(s\\)\\ below\\ 75\\ or\\ blocked:\\ f01s001\\-1\\ 60;\\ fix\\ \\(root\\):\\ fix\\ the\\ failing\\ shots\\ \\(a\\ fix\\ round\\ or\\ the\\ owner's\\ pick\\):\\ python3\\ \\-m\\ eav\\.cli\\ orchestrate\\ \\-\\-root\\ <ROOT>\\.\\ \\[sound\\.loudness\\]\\ \\-18\\.5\\ LUFS;\\ fix\\ \\(root\\):\\ re\\-balance\\ the\\ scene\\ mixes\\ \\(cue\\)\\ and\\ rerun\\ film:\\ python3\\ \\-m\\ eav\\.cli\\ film\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-shots\\.\\ \\[story\\.hook_recap\\]\\ episode\\ 2\\ has\\ no\\ recap;\\ fix\\ \\(operator\\):\\ plan\\ the\\ episodes\\ with\\ a\\ recap\\ on\\ every\\ episode\\ after\\ the\\ first:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-plan\\.\\ The\\ owner\\ may\\ waive\\ a\\ waivable\\ item\\ on\\ this\\ exact\\ report:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-review\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ rubric\\ \\-\\-target\\ film\\-01"
+  },
+  {
+   "stage": "watch",
+   "gate": "G5",
+   "waiting_on": "owner",
+   "next_pattern": "film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 80\\.36/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\.\\ The\\ rubric\\ report\\ <ROOT>/make/review/rubric\\-film\\-01\\.json\\ \\(sha\\ [0-9a-f]{64}\\)\\ is\\ attached:\\ a\\ proposal,\\ not\\ an\\ approval\\."
+  },
+  {
+   "stage": "publish",
+   "gate": null,
+   "waiting_on": "owner",
+   "next_pattern": "The\\ owner\\ reviews\\ the\\ drafts\\ in\\ <ROOT>/make/promo/en/draft\\-001\\ \\(nothing\\ is\\ uploaded,\\ staged\\ or\\ published\\):\\ `python3\\ \\-m\\ eav\\.cli\\ make\\-review\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ promo\\ \\-\\-lang\\ en\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"`"
+  },
+  {
+   "stage": "publish",
+   "gate": "G6",
+   "waiting_on": "operator",
+   "next_pattern": "Every\\ scene\\ is\\ accepted:\\ the\\ operator\\ bundles\\ the\\ audio\\ \\(python3\\ \\-m\\ eav\\.cli\\ bundle\\-audio\\ \\-\\-root\\ <ROOT>\\ \\-\\-out\\ <ROOT>/maison/bundle\\ \\.\\.\\.;\\ references/publishing\\.md\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make"
+  },
+  {
+   "stage": "publish",
+   "gate": "G6",
+   "waiting_on": "owner",
+   "next_pattern": "The\\ owner\\ completes\\ and\\ approves\\ maison/audiovisual\\-clearance\\-evidence\\.draft\\.json\\ \\(territories,\\ terms,\\ text\\ and\\ cover\\ licences\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make"
+  }
+ ]
+}

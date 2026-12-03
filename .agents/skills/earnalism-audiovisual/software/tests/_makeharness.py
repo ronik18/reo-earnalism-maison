@@ -45,6 +45,9 @@ OWNER = "the-owner"
 ADAPTER_RIGHTS = {"text": ("rights.json", "rights.json"), "series": ("signoff.json", "signoff.json")}   # (fixture, file)
 FRAMES = {"title": "The Selfish Giant", "author": "Oscar Wilde"}
 _REAL_EVALUATE = rubric.evaluate   # the harness patches rubric.evaluate for a P5 drive; this is the real one
+# the deliberately weak title's media (P5 Task 12, `Harness(p5_faults=WEAK)`): one shot scored 60, the film 2.5 LU too
+# quiet, and no recap on its second episode. Each is fixed by the actor the rubric names (Actors.fixes_rubric).
+WEAK = ("shot", "lufs", "recap")
 
 
 # ------------------------------------------------------------------------------------------------ no network, no spend
@@ -204,7 +207,11 @@ class StubRunner:
         rec.add_artifact("film", out, meta)
         rec.event("film", "assembled", {"target": t, "duration": plan["head_s"] + sum(frames) / film_mod.SHOT_FPS
                                         + plan["tail_s"], "mode": "shots", "stub": True})
-        verdict = cli._write_film_episodes(rec, t, n, fdir, out, scenes, starts, timing)
+        # the "recap" fault: the cue list is written with no recap span on any episode after the first (as the real
+        # writer leaves it when no span fits: recap null)
+        with mock.patch.object(episodes_mod, "snap_recaps", lambda *a, **k: {}) if p5 and "recap" in faults \
+                else nullcontext():
+            verdict = cli._write_film_episodes(rec, t, n, fdir, out, scenes, starts, timing)
         assert verdict == "written", f"the cue list of the stub film: {verdict}"
 
     def _p5_evidence(self, root, rec, t, fdir, units, timing, faults) -> dict:
@@ -694,6 +701,71 @@ class Actors:
             "owner_listen": {"listened_in_full": True}}), encoding="utf-8")
         return digest
 
+    def owner_reviews_promo(self, lang=None, text=None):
+        """The owner's `make-review --record` of the promo drafts of `lang` (None: the source language), on exactly the
+        manifest sha the wait `text` prints (or, with no text, the sha `make-review` prints read-only first, as the owner
+        reads it). The real command, the harness's --by and --quote; make never runs it."""
+        if text is not None:
+            m = re.search(r"make-review --root (\S+) --slot promo --lang (\S+) --record --sha ([0-9a-f]{64}) ", text)
+            assert m, f"no make-review promo command in {text!r}"
+            root, code, sha = m.groups()
+        else:
+            code = lang or self.h.langs[0]
+            root = self.h.root_of(lang)
+            read = self._cli("make-review", "--root", root, "--slot", "promo", "--lang", code)
+            sha = re.search(r"manifest sha256 ([0-9a-f]{64})", read).group(1)
+        self._note("owner", f"promo {code}")
+        return self._cli("make-review", "--root", root, "--slot", "promo", "--lang", code, "--record", "--sha", sha,
+                         "--by", OWNER, "--quote", "watched the drafts (scripted)")
+
+    def owner_waives(self, items, target="film-01", lang=None):
+        """The owner's `make-review --slot rubric --record --waive` of `items` on the report make-review prints for
+        `target` in `lang`'s root: the real command, which refuses a label or licence item (AssertionError here, as
+        any refused owner command). Only a test that scripts a waiver calls this; `make` and `drive` never do. The
+        stub marker is in the reason (the note) only."""
+        root = self.h.root_of(lang)
+        read = self._cli("make-review", "--root", root, "--slot", "rubric", "--target", target)
+        sha = re.search(r"the report of \S+ \(\S+\) sha256 ([0-9a-f]{64})", read).group(1)
+        items = [items] if isinstance(items, str) else list(items)
+        out = self._cli("make-review", "--root", root, "--slot", "rubric", "--target", target, "--record", "--sha", sha,
+                        "--waive", ",".join(items), "--by", OWNER, "--quote", "waived (scripted)",
+                        "--reason", "stub: true")
+        self._note("owner", f"waive {','.join(items)}")   # logged once recorded: a refused waiver is no owner act
+        return out
+
+    # the rubric's fixes (P5 drives): who the report names fixes each open item, through the real commands -----------
+    def fixes_rubric(self, text, lang=None) -> bool:
+        """At a rubric hold, each open blocking item the harness's weak media caused is fixed by the actor its fix names:
+        the operator plans the episodes again (story.hook_recap), root scores the shots again (picture.shot_scores) and
+        re-assembles the film (sound.loudness, and the cue list with the recap). Each lifts its scripted fault first.
+        False when the hold names an item no script covers (the drive stops there)."""
+        h = self.h
+        items = set(re.findall(r"\[([a-z_]+\.[a-z_]+)\] ", text))
+        covered = {"story.hook_recap", "picture.shot_scores", "sound.loudness"}
+        if not items or not items <= covered:
+            return False
+        root = h.root_of(lang)
+        refilm = False
+        if "story.hook_recap" in items:
+            self._note("operator", "fix story.hook_recap")
+            h.p5_faults.discard("recap")
+            self._cli("episodes", "--root", root, "--film", 1, "--plan")
+            refilm = True
+        if "picture.shot_scores" in items:
+            self._note("root", "fix picture.shot_scores")
+            h.p5_faults.discard("shot")
+            self._cli("shot-score", "--root", root, "--film", 1)
+        if "sound.loudness" in items:
+            self._note("root", "fix sound.loudness")
+            h.p5_faults.discard("lufs")
+            refilm = True
+        if refilm:   # root assembles the whole film again (the command the fix names), with the stub assembly
+            self._note("root", "film")
+            argv = [c for c in h.runner.calls if c[0] == "film" and "--scene" not in c
+                    and Path(c[c.index("--root") + 1]) == root][-1]
+            h.runner(argv)
+        return True
+
     # reviewer / root / operator: the scripts the film stages need (see Harness.drive for which are used) ---------
     def _reviewer(self, scene, reviewer="reviewer", lang=None):
         """The reviewer's approval of a scene's shot plan (G4), in `lang`'s root (a derived language's scenes too)."""
@@ -708,8 +780,12 @@ class Actors:
         if not m:
             return False
         self._note("root", f"review {m.group(1)}")
-        for k in [int(x) for x in m.group(2).split(",")]:   # the opening shot of the film is marked a hook (E1)
-            write_review(self.h.root, m.group(1), k, per_key={"f01s001-1": {"hook": True}})
+        hooks = {"f01s001-1": {"hook": True}}   # the opening shot of the film is marked a hook (E1)
+        plan = episodes_mod.read_plan(self.h.root / "film" / "film-01") if self.h.p5 else None
+        if plan is not None:   # P5 drives: the opening shot of every episode (a film of two or more episodes)
+            hooks.update({f"{e['scenes'][0]}-1": {"hook": True} for e in plan["episodes"]})
+        for k in [int(x) for x in m.group(2).split(",")]:
+            write_review(self.h.root, m.group(1), k, per_key=hooks)
         self._episode_review()
         return True
 
@@ -925,7 +1001,8 @@ class Harness:
         # p5=False: the title is walked as one that existed before P5 (its make never wrote make/p5_aware), so its G5 is
         # the owner's alone, as every committed golden pins it. p5=True: the P5-aware make marks the title, its stub films
         # carry the evidence the quality rubric reads, and a clean drive reaches the owner's G5 with the report attached;
-        # `p5_faults` ("shot", "lufs", "disclosure", "label") script weak media, so the rubric holds the film.
+        # `p5_faults` ("shot", "lufs", "recap", "disclosure", "label"; WEAK) script weak media, so the rubric holds the
+        # film; drive() has the named actors fix "shot", "lufs" and "recap" (Actors.fixes_rubric), never the others.
         self.p5, self.p5_faults = p5, set(p5_faults)
         self.slug, self.langs = golden_slug, list(langs)
         self.now = now
@@ -1118,13 +1195,8 @@ class Harness:
                     rec.add_artifact(j["kind"], p, meta)
 
     def owner_reviews_promo(self, text, lang=None):
-        """The owner's `make-review --record` of the promo drafts a wait names, on exactly the manifest sha it prints."""
-        m = re.search(r"make-review --root (\S+) --slot promo --lang (\S+) --record --sha ([0-9a-f]{64}) ", text)
-        assert m, f"no make-review promo command in {text!r}"
-        root, code, sha = m.groups()
-        self.actors._note("owner", f"promo {code}")
-        return self.actors._cli("make-review", "--root", root, "--slot", "promo", "--lang", code, "--record", "--sha",
-                                sha, "--by", OWNER, "--quote", "watched the drafts (scripted)")
+        """The owner's `make-review --record` of the promo drafts a wait names (Actors.owner_reviews_promo)."""
+        return self.actors.owner_reviews_promo(lang, text=text)
 
     def lane_acts(self, row) -> bool:
         """The actor or provider a derived language's wait (`row["lang"]`) names, in its child root; False when no
@@ -1224,6 +1296,10 @@ class Harness:
                 self.actors.owner_confirms_input(row["next"])
             elif on == "owner" and gate is None and "--slot promo" in row["next"] and "--record" in row["next"]:
                 self.owner_reviews_promo(row["next"])
+            elif row["stage"] == "watch" and gate is None and on in ("root", "operator") \
+                    and row["next"].startswith("The quality rubric holds"):
+                if not self.actors.fixes_rubric(row["next"]):
+                    break   # an item no script fixes (a label, the disclosure): the drive stops at the hold
             elif on == "owner" and gate in ("G2", "G3", "G5"):
                 self.actors.owner(gate)
             elif on == "owner" and gate is None and "film-estimate --root" in row["next"] and "--record" in row["next"]:
