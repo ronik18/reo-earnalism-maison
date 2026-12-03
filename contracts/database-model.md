@@ -233,3 +233,7 @@ Financial series identity follows the actual issuer, document kind, fiscal year 
 
 
 Free-access follow-up,20November2026: mixed intrinsic-free and rollout-free formats share the existing unique free entitlement per user/revision. Historic free:/platform-free: grant keys remain provenance; when the free flag is off, only a source=free row whose exact immutable revision explicitly marks the requested format free can authorize that format. Existing paid grants retain their independent authority. No additional financial record or schema is needed.
+
+## maison_funnel_daily_count
+
+Daily aggregate counters for the funnel beacon. Columns: `day` (UTC date of receipt), `event`, `title` (plain Edition UUID, not a foreign key, so history outlives a withdrawn edition), `format` (`''`, `read`, `listen`, `watch`), `region` (two letters, `ZZ` when outside the service territories), `count` (at least 1). Unique on `(day, event, title, format, region)` with `NULLS NOT DISTINCT` (PostgreSQL 15 or later). The check `maison_funnel_event_fields` encodes the field rule of each event. There is no column for an IP address, user agent, user, device, session, URL or finer timestamp, and no raw event table.
