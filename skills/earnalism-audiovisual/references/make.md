@@ -269,10 +269,12 @@ How a P5-aware title differs, in one place. The items and their thresholds are i
   gate `None`, `waiting.review: "rubric"`, on the first failing item's fixer, the text naming the report, its sha256 and every open item's fix.
   The owner's `make-review --slot rubric --waive` of a waivable item (bound to that report's sha256) lifts only that item; label items are never
   waivable. A clean report adds "a proposal, not an approval" to the usual G5 wait.
-- **The promo stage.** After a language's G5, `make` cuts the trailer, the film-cut reel and the thumbnail in-process
-  (`make/promo_drafted`), then waits on the owner: `waiting.review: "promo"`, gate `None`, text "The owner reviews the drafts in `<dir>` (nothing is
+- **The promo stage.** After a language's G5, `make` cuts the trailer, the film-cut reel and the thumbnail of every film in-process, one
+  draft set per film named by film index (one film: the set at the draft's top, as before; several: `film-NN/` inside the one draft) and one
+  manifest per language (`make/promo_drafted`), then waits on the owner: `waiting.review: "promo"`, gate `None`, text "The owner reviews the drafts in `<dir>` (nothing is
   uploaded, staged or published): `make-review --root R --slot promo --lang L --record --sha S --by OWNER --quote "..."`". A blocked manifest waits on
-  root and names its problems. One owner review per language blocks G6 and is never inherited; the G6 rows then read as before.
+  root and names its problems. One owner review per language (covering every film's set, bound to the manifest's sha256) blocks G6 and is
+  never inherited; the G6 rows then read as before.
 - **State.** `waiting.review` (absent, `null`, `"rubric"` or `"promo"`) and a `review` block `{lang: {rubric: {path, sha256, verdict}, promo:
   {path, sha256, status}}}`; both are informational and never read for a gate (the record's events are).
 - **The command.** `make-review` is in the command table above and is **owner only** to record: its `--by` and `--quote` text is the owner's, not a

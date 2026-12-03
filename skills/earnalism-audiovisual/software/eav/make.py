@@ -893,17 +893,20 @@ def _rubric_attach(view) -> str:
             f"{waived}.")
 
 
-def _promo_target(rec) -> str:
-    """The film a title's promo drafts are cut from: its first film (one draft set per language)."""
-    return cli._film_target(1)
+def _promo_targets(rec) -> list:
+    """The films a title's promo drafts are cut from: every film of its plan, one draft set per film, named by film
+    index, all in one draft (one manifest) per language; a title of one film keeps its one set at the draft's top."""
+    return promo.targets(rec)
 
 
 def _promo_view(lane_root, lrec, lang, root, cmd):
     """The promo drafts of `lang` in `lane_root` once that root's G5 is passed, read and never written (pure): None when
     the owner reviewed the current drafts (that root's G6 rows follow, unchanged), else {on, text, block}. No current,
     non-stale manifest: make cuts the drafts next (nobody). A blocked one: root fixes what it names. A draft: the owner
-    reviews it with make-review, which make never runs; the review binds that manifest's sha256 in that root only."""
-    t = _promo_target(lrec)
+    reviews it with make-review, which make never runs; the review binds that manifest's sha256 in that root only, and
+    so every film's draft set in it (one review per language, whatever the number of films)."""
+    films = _promo_targets(lrec)
+    t = promo.names(films)
     base = promo.lang_dir(lane_root, lang)
     why = []
     try:
@@ -913,11 +916,12 @@ def _promo_view(lane_root, lrec, lang, root, cmd):
     if got is not None:
         doc, sha = got
         why = promo.stale(lane_root, lang, lrec)
-        if doc.get("film", {}).get("target") != t:
-            why.append(f"film: the drafts are of {doc.get('film', {}).get('target')}, not {t}")
+        have = promo.targets_of(doc)
+        if have != films:
+            why.append(f"film: the drafts are of {promo.names(map(str, have))}, not {t}")
         if not why and doc.get("status") == "blocked":
-            had = [x for x in doc.get("problems") or [] if not str(x).startswith(promo.CUT_PROBLEM)]
-            if promo.recheck(lrec, lane_root, t, lang) != had:
+            had = [x for x in doc.get("problems") or [] if not promo.cut_problem(x)]
+            if promo.recheck(lrec, lane_root, films, lang) != had:
                 why.append("sources: the licence re-check now reads otherwise than the blocked draft's")
     if got is None or why:
         reason = f" (the newest drafts are stale: {'; '.join(why)})" if why else ""
@@ -1885,7 +1889,7 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
                 journal.emit("stage_started", {"stage": st["stage"], "argv": ["promo", plang], "run_id": run_id})
                 try:
                     prec = Record.load(proot)
-                    _, psha = promo.build(prec, proot, plang, _promo_target(prec))
+                    _, psha = promo.build(prec, proot, plang, _promo_targets(prec))
                     pdoc, _ = promo.current(proot, plang)
                 except Exception as e:   # nothing is retried past a failure: the owner or root looks at it
                     journal.emit("stage_finished", {"stage": st["stage"], "exit": 1, "run_id": run_id})
