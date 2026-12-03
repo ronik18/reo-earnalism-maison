@@ -355,7 +355,8 @@ def test_score_arc_confirm_and_route_choice(root, roster_path):
     ready_cast(root, roster_path)
     confirm_cast(root)
     plan = _json(root / "plan.json")
-    arc = scorearc.propose(root, stylepacks.load("fable"), plan, None, "ed1")
+    cast = eleven._cast(root, rec(root).data, plan)[0]       # the cast file the proposer binds (make._proposal_for)
+    arc = scorearc.propose(root, stylepacks.load("fable"), plan, cast, "ed1")
     makeinputs.write_proposal(root, "score_arc", arc)
     with pytest.raises(ValueError, match="not a score route"):
         makeinputs.record_confirmation(rec(root), root, "score_arc", sha(root, "score_arc"), BY, WORDS, choose="suno")
@@ -555,3 +556,65 @@ def test_cli_record_end_to_end(root, roster_path):
 def test_cli_no_proposal_yet(root):
     code, out = run("make-confirm", "--root", root, "--slot", "cast")
     assert code == 2 and "no cast proposal" in out
+
+
+# ------------------------------------------------------------------------------------------------ a confirmation is bound to everything its proposal was
+def _confirmed_chain(root, roster_path):
+    """treatment+style pack, cast and score arc all proposed from the current inputs and confirmed."""
+    ready_cast(root, roster_path)
+    confirm_cast(root)
+    arc = make._proposal_for(root, "score_arc", rec(root), ["bn"])
+    makeinputs.write_proposal(root, "score_arc", arc)
+    makeinputs.record_confirmation(rec(root), root, "score_arc", sha(root, "score_arc"), BY, WORDS)
+    for slot in ("treatment", "style_pack", "cast", "score_arc"):
+        assert makeinputs.confirmation(rec(root), root, slot) is not None, slot
+
+
+def _confirm_other_pack(root, pack):
+    """The owner re-confirms the treatment step with another style pack (--choose), proposals unchanged."""
+    makeinputs.record_confirmation(rec(root), root, "treatment", sha(root, "treatment"), BY, WORDS, choose=pack)
+
+
+def test_unchanged_inputs_keep_confirmations(root, roster_path):
+    _confirmed_chain(root, roster_path)
+    again = rec(root)
+    assert [makeinputs.confirmation(again, root, s) is not None for s in makeinputs.FILES] == [True] * 4
+    assert makeinputs.binding_changes(again, root, "cast") == []
+    assert makeinputs.binding_changes(again, root, "score_arc") == []
+
+
+def test_reconfirming_pack_invalidates_cast_and_arc_confirmations(root, roster_path):
+    _confirmed_chain(root, roster_path)
+    other = next(p for p in stylepacks.ids() if p != "fable")
+    _confirm_other_pack(root, other)
+    now = rec(root)
+    assert makeinputs.confirmation(now, root, "treatment") is not None
+    assert makeinputs.confirmation(now, root, "cast") is None
+    assert makeinputs.confirmation(now, root, "score_arc") is None
+    for slot in ("cast", "score_arc"):
+        with pytest.raises(makeinputs.Unconfirmed, match="style_pack") as e:
+            makeinputs.require(now, root, slot)
+        assert "make-confirm" in e.value.command and f"--slot {makeinputs.STEP_ARG[slot]}" in e.value.command
+
+
+def test_plan_change_invalidates_confirmations(root, roster_path):
+    _confirmed_chain(root, roster_path)
+    plan = _json(root / "plan.json")
+    plan["a_plan_change"] = True
+    _put(root / "plan.json", plan)
+    now = rec(root)
+    assert makeinputs.confirmation(now, root, "cast") is None
+    assert makeinputs.confirmation(now, root, "score_arc") is None
+    with pytest.raises(makeinputs.Unconfirmed, match="plan"):
+        makeinputs.require(now, root, "score_arc")
+
+
+def test_cast_file_edit_invalidates_arc_confirmation(root, roster_path):
+    _confirmed_chain(root, roster_path)
+    cast = _json(root / "specs" / "cast.json")
+    cast["an_edit"] = "x"
+    _put(root / "specs" / "cast.json", cast)
+    now = rec(root)
+    assert makeinputs.confirmation(now, root, "score_arc") is None
+    assert makeinputs.confirmation(now, root, "cast") is None
+    assert "cast" in makeinputs.binding_changes(now, root, "score_arc")

@@ -188,8 +188,48 @@ def confirmation(rec, root, slot, packs_dir=None):
                 except (OSError, ValueError, TypeError):
                     pass
         elif d.get("proposal_sha256") == read_proposal(root, step)[1] is not None:
-            return dict(d)
+            if not binding_changes(rec, root, step, packs_dir, d.get("roster_path")):
+                return dict(d)
     return None
+
+
+def _bound_now(rec, root, slot, packs_dir, roster_path=None) -> dict:
+    """What the proposer of the cast or score arc would bind to the CURRENT inputs: the confirmed style pack, the
+    plan, the cast file and (cast) the roster. ValueError / OSError when an input cannot be read."""
+    root = Path(root)
+    if slot == "cast":
+        doc = read_proposal(root, "cast")[0] or {}
+        body = doc.get("proposed")
+        if isinstance(body, dict) and body.get("source") == "existing":
+            return {"cast_voices": autocast._file_sha(root / "specs" / "cast-voices.json")}
+    conf = confirmation(rec, root, "style_pack", packs_dir)
+    if conf is None:
+        raise ValueError("the style pack is not confirmed")
+    pack = _canon_pack(conf["pack"], packs_dir or stylepacks.DIR)
+    plan = cli._json(root / "plan.json")
+    cast, cast_sha = eleven._cast(root, rec.data, plan)
+    if slot == "cast":
+        return {"roster": autocast._load_roster(roster_path or eleven.ROSTER)[1], "cast": cast_sha, "style_pack": pack,
+                "plan": autocast._file_sha(root / "plan.json")}
+    return {"style_pack": pack, "plan": _canon(plan), "cast": _canon(cast) if cast is not None else None}
+
+
+def binding_changes(rec, root, slot, packs_dir=None, roster_path=None) -> list:
+    """The names of the bindings a cast or score arc proposal was made against that are not the current inputs any
+    more (style_pack, plan, cast, roster, cast_voices); empty for the treatment step and for an unchanged proposal.
+    A binding that cannot be recomputed counts as changed. The score arc is compared on `bound` alone (scenes scored
+    during the film never reopen it)."""
+    if slot not in ("cast", "score_arc"):
+        return []
+    doc = read_proposal(root, slot)[0]
+    if not isinstance(doc, dict):
+        return []
+    have = doc.get("bound") or {}
+    try:
+        now = _bound_now(rec, root, slot, packs_dir, roster_path)
+    except (OSError, ValueError, KeyError, TypeError):
+        return sorted(have) or ["inputs"]
+    return sorted(k for k in set(have) | set(now) if have.get(k) != now.get(k))
 
 
 def _proposed(slot, doc) -> dict:
@@ -267,6 +307,12 @@ def require(rec, root, slot, packs_dir=None, *, needed=False, whole=False):
         return got
     step = STEP[slot]
     read, record_cmd, need = confirm_commands(root, step)
+    last = (_events(rec, step) or [{}])[0]
+    changed = binding_changes(rec, root, step, packs_dir, last.get("roster_path"))
+    if changed:
+        raise Unconfirmed(slot, f"the {slot} proposal was bound to a {'/'.join(changed)} that has changed since, so "
+                          f"the owner's confirmation no longer holds (make proposes it again); the owner reads it "
+                          f"with: {read}", f"{record_cmd}{need}")
     raise Unconfirmed(slot, f"the {slot} is proposed but the owner has not confirmed it (a proposal is never used); "
                       f"the owner reads it with: {read}", f"{record_cmd}{need}")
 
@@ -401,7 +447,13 @@ def record_confirmation(rec, root, slot, sha, by, quote, choose=None, roster_pat
             chosen = _cast_checks(doc, choose, roster_path, root)
         elif choose is not None:
             chosen = parse_choose("score_arc", choose, doc)
+        changed = binding_changes(rec, root, step, packs_dir, roster_path)
+        if changed:
+            raise ValueError(f"the {step} proposal was bound to a {'/'.join(changed)} that has changed since; make "
+                             "proposes it again, then the owner confirms the new proposal")
         detail = {"slot": step, "proposal_sha256": psha, "chosen": chosen}
+        if step == "cast":
+            detail["roster_path"] = str(roster_path or eleven.ROSTER)
     detail.update({"by": by, "quote": quote})
     rec.event(*EVENT, detail)
     _mark_confirmed(root, ("treatment", "style_pack") if step == "treatment" else (step,))
