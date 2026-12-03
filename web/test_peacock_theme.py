@@ -110,6 +110,11 @@ class BfShellTests(SimpleTestCase):
     """Concept B+F shell (owner constraint: header height does not grow, the logo is zoomed instead)."""
     css=(Path(settings.BASE_DIR)/'static/maison/bf/bf.css').read_text()
 
+    def test_ivory_pages_ignore_the_dark_app_themes(self):
+        # B+F has no dark mock: dark and true-black app themes must not turn the ivory pages into dark ink on black.
+        self.assertIn('body.room.bf.theme-dark:not(.room-focused),body.room.bf.theme-true_black:not(.room-focused){',self.css)
+        self.assertIn('color-scheme:light;background:var(--bf-noise),var(--bf-paper)}',self.css)
+
     def test_header_height_is_fixed_and_the_logo_is_zoomed(self):
         self.assertIn('.bf-head-in{display:flex;align-items:center;gap:8px;min-height:76px}',self.css)
         self.assertIn('@media (max-width:600px){\n  .bf-logo{--h:86px}\n  .bf-head-in{min-height:64px}',self.css)

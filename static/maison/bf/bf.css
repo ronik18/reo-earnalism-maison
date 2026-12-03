@@ -50,8 +50,8 @@
 
 /* paper: laid grain on the page and a fixed fibre overlay (light themes only; reader/dark pages keep their own ground).
    The overlay sits at z-index 25: under the header and its menu panel (30), the connection banner (35) and the skip link (100). */
-body.bf.theme-light:not(.room-focused){background:var(--bf-noise),var(--bf-paper)}
-body.bf.theme-light:not(.room-focused)::before{content:"";position:fixed;inset:0;z-index:25;pointer-events:none;mix-blend-mode:multiply;opacity:.9;background-image:var(--bf-fibre)}
+body.bf:not(.room-focused){background:var(--bf-noise),var(--bf-paper)}
+body.bf:not(.room-focused)::before{content:"";position:fixed;inset:0;z-index:25;pointer-events:none;mix-blend-mode:multiply;opacity:.9;background-image:var(--bf-fibre)}
 /* the header and its menu panel sit above the overlay, so they carry the same fibre themselves */
 .bf-head::before,.bf-nav.open::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:multiply;opacity:.9;background-image:var(--bf-fibre)}
 
@@ -145,3 +145,7 @@ footer.bf-foot{display:block;max-width:none;margin:0;padding:64px 0 40px;border-
 /* Read, Listen and Watch (body.bf-stage): the site header (.bf-head) sits above the page's own bar (the focused
    header, .room-top), as in the B+F mock; the brand is in the site header, so the bar drops its mini logo */
 body.bf-stage:not([data-route=reader]) .room-top .room-logo-mini,body.bf-stage.rd-view-book .room-top .room-logo-mini{display:none}
+
+/* B+F is an ivory design with no dark mock: the app's dark and true-black themes keep the same light page tokens here.
+   Reading themes (sepia, dark, true black) belong to the reader itself and are untouched. */
+body.room.bf.theme-dark:not(.room-focused),body.room.bf.theme-true_black:not(.room-focused){--canvas:transparent;--surface:#FFFDF8;--raised:#F3E8D4;--ink:#24161A;--muted:#5C4A4E;--gold:#7A5A1E;--line:#DCCAA8;--accent:#4A1C27;color-scheme:light;background:var(--bf-noise),var(--bf-paper)}
