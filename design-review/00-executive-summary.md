@@ -12,9 +12,9 @@ Updated 2026-12-03. Scope: audit of production plus four concepts (A to D) built
 
 ## Chosen direction: Concept B+F (owner choice, 2026-12-03)
 
-Screens built: Home, Library with filters, Reader (3D paperback with drag, swipe, tap and keyboard; plus a plain scroll view), Listener, Video. Approved palette only; paper texture on pages; no jewel colours or marbling. Files: `prototypes/concept-bf/`; mocks in `screenshots/concept-bf/` (`reader3d-*.png` are the 3D reader).
+Screens built: Home, Library with filters, Book, Pass, Reader (3D paperback with drag, swipe, tap and keyboard; plus a plain scroll view), Listener, Video. Approved palette only; paper texture on pages; no jewel colours or marbling. Files: `prototypes/concept-bf/`; mocks in `screenshots/concept-bf/` (`reader3d-*.png` are the 3D reader).
 
-**Rubric score: 79.5 out of 100** (B 80.2, C 81.0, A 79.0, D 76.8, production 58.5). This is an expert judgement by the same judge on the same weights, not a user-test result, and it is not independent of the builder. B+F scores slightly below B because the 3D reader is less comfortable for long reading, the 3D stage is hidden from assistive technology and was not screen-reader tested, and the Book and Pass pages were not rebuilt so the conversion path is not shown. It scores higher on visual sophistication and brand. The category breakdown and reasons are in `06-design-concept-comparison.md`. **It does not reach 90, and the evidence does not support claiming it.**
+**Rubric score: 80.5 out of 100** (B 80.2, C 81.0, A 79.0, D 76.8, production 58.5). This is an expert judgement by the same judge on the same weights, not a user-test result, and it is not independent of the builder. B+F is level with B (80.2) within the noise of an expert judgement. It scores higher on visual sophistication and brand, and lower on reading and accessibility because the 3D reader is less comfortable for long reading and its stage is hidden from assistive technology and was not screen-reader tested. Its trust and conversion score was 7.5 until the Book and Pass pages were rebuilt in B+F, and is now 8.5. The category breakdown and reasons are in `06-design-concept-comparison.md`. **It does not reach 90, and the evidence does not support claiming it.**
 
 Measured on B+F (local lab; Lighthouse simulated mobile; not field data):
 
@@ -26,7 +26,10 @@ Measured on B+F (local lab; Lighthouse simulated mobile; not field data):
 | Reader (scroll) | 0.97 | 1.00 | 0.96 | 2.6 s | 0 |
 | Listen | 0.92 | 1.00 | 0.96 | 3.2 s | 0 |
 | Watch | 0.99 | 1.00 | 0.96 | 2.2 s | 0.005 |
+| Book | 0.96 | n/a | n/a | 2.63 s | n/a |
+| Pass | 1.00 | n/a | n/a | 1.73 s | n/a |
 
+- Book and Pass were measured later with a median of 3 runs on the gzip server; their Lighthouse accessibility, best-practices and CLS were not run, but the axe and layout audit of all eight B+F pages found no issues. Book LCP is 2.63 s (runs 2.33, 2.63, 2.63), just over the 2.5 s target.
 - Home (4.8 s before, 3.0 s now) and library (4.2 s before, 3.16 s now) LCP improved but are still over the 2.5 s target. Home and library figures are medians of 3 runs on a gzip server; the other rows are single earlier runs on an uncompressed server, so they are not directly comparable. See `08-performance-review.md`.
 - axe-core audit of B+F pages found no violations at 1440, 390 and 320 px (it did flag a missing `h1` on the reader, now fixed).
 - Page-turn smoothness, 4x CPU throttle, 4 turns: desktop 8 of 294 frames over 33 ms (was 69 of 233 before optimization); mobile 1 of 300; home scroll 0. Details, causes and the backend review are in `08-performance-review.md`. An earlier figure of 5 of 296 was invalid and has been corrected there.
