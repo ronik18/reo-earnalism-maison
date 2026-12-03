@@ -26,3 +26,31 @@ class AuditPolishTests(SimpleTestCase):
         self.assertIn('env(safe-area-inset-bottom)', css)
         self.assertNotIn('.pl-rnd{width:36px;height:36px', css)
         self.assertIn('body:has(.player-mini)', css)
+
+
+class LibraryHomePolishTests(SimpleTestCase):
+    def css(self, name):
+        return (BF / name).read_text()
+
+    def test_selects_keep_their_chevron_and_the_count_row_wraps(self):
+        css = self.css('library.css')
+        self.assertIn('background-color:var(--bf-paper', css)
+        self.assertIn('.lib select{padding-right:42px}', css)
+        self.assertIn('.lib-count .lib-acts{margin:0;flex-wrap:wrap', css)
+        self.assertNotIn('flex-wrap:nowrap', css)
+
+    def test_empty_state_and_more_filters_do_not_inherit_legacy_box(self):
+        css = self.css('library.css')
+        self.assertIn('.lib-empty::before{display:none}', css)
+        self.assertIn('.lib-more{margin-top:16px;border:0', css)
+
+    def test_menu_button_and_home_hero_spacing(self):
+        self.assertIn('.bf-head .bf-menu-btn{font:600 .9375rem', self.css('bf.css'))
+        self.assertIn('.bfh .bfh-eyebrow,.bfh .bfh-lede,.bfh .bfh-k{margin-bottom:0}', self.css('home.css'))
+
+    def test_home_ways_open_the_matching_shelf_and_explore_clears_to_explore(self):
+        root = Path(settings.BASE_DIR) / 'templates/web'
+        home = (root / 'home.html').read_text()
+        self.assertIn("?format=reader\">Open a classic", home)
+        self.assertIn("?format=audio\">Enter the listening room", home)
+        self.assertIn("url_name == 'explore'", (root / 'search.html').read_text())

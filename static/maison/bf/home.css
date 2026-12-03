@@ -175,3 +175,5 @@
 }
 @media (max-width:359px){.bfh .bfh-h1{font-size:2.5rem}}
 @media (prefers-reduced-motion:reduce){.bfh *{transition:none!important}}
+
+.bfh .bfh-eyebrow,.bfh .bfh-lede,.bfh .bfh-k{margin-bottom:0}
