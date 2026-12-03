@@ -9,7 +9,7 @@
 @font-face{font-family:'Noto Sans Bengali';font-style:normal;font-weight:500;font-display:swap;src:url('noto-sans-bengali-bengali-500-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1;}
 @font-face{font-family:'Noto Sans Bengali';font-style:normal;font-weight:600;font-display:swap;src:url('noto-sans-bengali-bengali-600-normal.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1;}
 
-.maison, .bottom-sheet, .sheet-content {
+.maison {
  --font-display: 'Cormorant Garamond', 'Noto Serif Bengali', Georgia, serif;
  --font-reading: 'Source Serif 4', 'Noto Serif Bengali', Georgia, serif;
  --font-ui: 'DM Sans', 'Noto Sans Bengali', system-ui, sans-serif;
@@ -30,18 +30,18 @@
  font-size: var(--type-ui-body);
  font-weight: var(--type-ui-weight);
 }
-.maison[lang='bn'], .sheet-content[lang='bn'] {
+.maison[lang='bn'] {
  --font-display: var(--font-display-bn);
  --font-reading: var(--font-reading-bn);
  --font-ui: var(--font-ui-bn);
 }
-.maison h1,.maison h2,.maison h3,.maison .book-row strong,.maison .daily strong,.maison .daily b,.maison .offer strong,.maison .plan strong,.maison .bookplate h1,.sheet-content h1,.sheet-content h2,.sheet-content h3 {
+.maison h1,.maison h2,.maison h3,.maison .book-row strong,.maison .daily strong,.maison .daily b,.maison .offer strong,.maison .plan strong {
  font-family:var(--font-display);
  font-weight:var(--type-display-weight);
  font-optical-sizing:auto;
  font-variation-settings:normal;
 }
-.maison .reading-text,.maison blockquote,.sheet-content blockquote {
+.maison .reading-text,.maison blockquote {
  font-family:var(--font-reading);
  font-weight:400;
  line-height:var(--type-reading-leading);
@@ -59,19 +59,10 @@
  font-variation-settings:normal;
  line-height:1.45;
 }
-.maison[lang='bn'] .home-headline h1 {line-height:1.45;font-size:33px}
-.maison .m-button.secondary {font-family:var(--font-ui);font-weight:500;font-size:15px}
-.maison .practice-clock {font-family:var(--font-display)}
-.maison .practice-clock small {font-family:var(--font-ui)}
-.maison .hero-copy h2 {white-space:normal;font-size:29px;line-height:1.2}
-.maison .home-headline h1 {font-weight:500;letter-spacing:-.35px}
-.maison[lang='bn'] .home-headline h1 {letter-spacing:normal}
 .maison .reader .reading-text {font-size:var(--type-reading-body)}
 
-.bottom-sheet .sheet-title {font-family:var(--font-display);font-size:23px;font-weight:500;font-variation-settings:normal}
-.bottom-sheet .sheet-description {font-family:var(--font-ui);font-size:14px;font-weight:450}
 /* Paragraphs inherit the selected Reader size and its language-specific leading. */
 .maison .reading-text p{font-size:inherit!important;line-height:inherit!important;font-family:inherit;font-weight:inherit}
 
 /* Accent labels stay in the clean UI family; display is reserved for hierarchy. */
-.maison .eyebrow,.maison .reader-meta,.maison .language,.maison .bottom-nav,.maison .m-button,.maison .chips,.maison .fine {font-family:var(--font-ui)}
+.maison .eyebrow,.maison .reader-meta,.maison .language,.maison .fine {font-family:var(--font-ui)}

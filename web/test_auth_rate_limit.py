@@ -80,5 +80,5 @@ class SimplifiedSignInTests(TestCase):
         html = self.page(google_error='identity_link_required')
         self.assertIn('data-busy-label="Signing in…"', html)
         self.assertIn('class="error-notice" role="alert" tabindex="-1" autofocus', html)
-        self.assertNotIn('class="room-cta"', html)
-        self.assertIn('class="room-cta"', self.client.get('/en/explore/').content.decode())
+        self.assertNotIn('class="bf-btn" href="/en/sign-up/', html)
+        self.assertIn('class="bf-btn" href="/en/sign-up/', self.client.get('/en/explore/').content.decode())

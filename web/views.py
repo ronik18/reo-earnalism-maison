@@ -229,6 +229,8 @@ def title(request, locale, identifier):
             pass
     other_locale = "bn" if edition["locale"] == "en" else "en"
     paired = [card for card in catalog_cards(locale=other_locale, territory=trusted_territory(request)) if card["work_id"] == edition["work_id"]]
+    # "More on the shelf": the same published, territory-filtered catalogue as Home, minus this edition (max 6).
+    more_titles = [card for card in catalog_cards(locale=None, territory=trusted_territory(request)) if card["edition_id"] != str(edition["edition_id"])][:6]
     back_cover=None
     if not edition['published_at']:
         from library.models import Revision
@@ -257,7 +259,7 @@ def title(request, locale, identifier):
     creators = edition_creators(edition["edition_id"])
     # A one-part story whose only unit is named after the book needs no Contents list.
     single_unit_is_book = len(units) == 1 and " ".join(str(units[0].get("title") or "").split()).casefold() == " ".join(str(edition["title"]).split()).casefold()
-    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, text_source=_text_source(edition["edition_revision_id"]),  creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready, play_url=play_url, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
+    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, text_source=_text_source(edition["edition_revision_id"]),  creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, more_titles=more_titles, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready, play_url=play_url, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
 
 
 READ_CHARS_PER_MINUTE = 900  # The one Python estimate: title length, preview ending. The reader toolbar's own copy is client/state.ts minutesRemaining.
@@ -418,7 +420,7 @@ def reader(request, locale, edition_id, unit_id=None):
         before, _, after = ui_text("preview_signin_finish").partition("{title}")
         preview_copy = {"before": before, "after": after, "minutes": bootstrap.get("remaining_minutes")}
     pair = None if document.get("preview") or not request.user.is_authenticated else parallel_rows(document, parallel_companion(request.user, edition_id, unit_id, territory=trusted_territory(request)))
-    return page(request, locale, "web/reader.html", document=document, preview_copy=preview_copy, preview_bootstrap=bootstrap, format_switch=format_switch, edition=edition, creators=edition_creators(edition["edition_id"]), translation=edition_translation(edition["edition_id"]), pair=pair, bootstrap=bootstrap, focused=True, active_nav="explore", return_to=destination, reader_theme=saved_theme, has_chapters=any(p.get("kind") == "heading" for p in document.get("paragraphs", [])))
+    return page(request, locale, "web/reader.html", document=document, preview_copy=preview_copy, preview_bootstrap=bootstrap, format_switch=format_switch, edition=edition, creators=edition_creators(edition["edition_id"]), translation=edition_translation(edition["edition_id"]), pair=pair, bootstrap=bootstrap, focused=True, site_header=True, stage_nav="reader", active_nav="explore", return_to=destination, reader_theme=saved_theme, has_chapters=any(p.get("kind") == "heading" for p in document.get("paragraphs", [])))
 
 
 def parallel_rows(document, companion):
@@ -1291,7 +1293,7 @@ def audio_preview(request, locale, edition_id):
                  "title_url": reverse("web:title", args=[locale, edition_id]),
                  "sign_in_url": reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": full_player_url}),
                  "pass_url": reverse("web:pass", args=[locale]) + "?" + urlencode({"return_to": full_player_url})}
-    return page(request, locale, "web/player.html", edition=edition, bootstrap=bootstrap, active_nav="explore", focused=True)
+    return page(request, locale, "web/player.html", edition=edition, bootstrap=bootstrap, active_nav="explore", focused=True, site_header=True, site_footer=True, stage_nav="audio")
 
 
 def _audio_bootstrap(request, locale, edition, unit_id=None):
@@ -1378,7 +1380,7 @@ def play(request, locale, edition_id, unit_id=None):
     next_cursor=film.pop("next_cursor",None) if film else None
     pass_panel={"message":text("play_part_of_pass",locale),"pass_url":pass_url,"reader_url":reader_url} if not any_entitled else None
     return page(request,locale,"web/play.html",edition=edition,text_source=_text_source(edition["edition_revision_id"]),bootstrap=bootstrap,next_cursor=next_cursor,pass_panel=pass_panel,pass_url=pass_url,
-                play_part_of_pass=text("play_part_of_pass",locale),active_nav="explore",focused=True)
+                play_part_of_pass=text("play_part_of_pass",locale),active_nav="explore",focused=True,site_header=True,site_footer=True,stage_nav="video" if initial=="film" else "audio")
 
 
 def _redirect_to_play(request, locale, edition_id, unit_id=None, mode=None, preview=False, permanent=False):

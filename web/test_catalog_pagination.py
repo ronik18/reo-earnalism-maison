@@ -60,3 +60,15 @@ class CatalogPaginationScreensTests(TestCase):
         self.assertContains(response, 'max="3650"')
         self.assertEqual(self.client.get('/en/search/?limit=51').status_code, 422)
         self.assertEqual(self.client.get('/en/explore/?limit=51').status_code, 200)
+
+    def test_bf_library_page_structure_and_hooks(self):
+        response = self.client.get('/en/search/', {'content_locale': 'en'}, follow=True)
+        html = response.content.decode()
+        for needle in ('class="search-form lib-finder"', 'role="search"', 'name="q"', 'name="content_locale"', 'name="format"', 'name="author"',
+                       'name="house"', 'name="level"', 'name="access"', 'name="topic"', 'name="duration_min"', 'name="duration_max"', 'name="recency_days"',
+                       'class="lib-more filters"', 'class="lib-shelf"', 'maison/bf/library.css', 'data-edition-id='):
+            self.assertIn(needle, html)
+        self.assertIn('/en/titles/', html)
+        empty = self.client.get('/en/search/', {'content_locale': 'en', 'q': 'zzzzqqxx'}, follow=True)
+        self.assertContains(empty, 'lib-empty')
+        self.assertNotContains(empty, 'lib-shelf')

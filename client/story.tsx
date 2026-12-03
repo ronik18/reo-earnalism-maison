@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { mountIsland, closePlayer } from "./lifecycle";
 import { api, readBootstrap, t } from "./api";
-import { clockLabel, type ListenSwitchResult } from "./state";
+import { clockLabel, validReturnPath, type ListenSwitchResult } from "./state";
 import { AudioPlayer } from "./player";
 import { FilmPlayer } from "./video";
+import { lbl } from "./player-ui";
+import { ensureStylesheet } from "./player-ui-state";
 import {
   startMode,
   shouldRemember,
@@ -229,40 +231,46 @@ function Story({ boot, initial, host, anchor }: { boot: StoryBoot; initial: Mode
     if (!was || (was.isConnected && !was.closest("[hidden]"))) return;
     const active = document.activeElement;
     if (active && active !== document.body && active !== was) return;
-    host.querySelector<HTMLElement>(".player-panel > header > button")?.focus();
+    host.querySelector<HTMLElement>(".player-panel [data-pl-toggle]")?.focus();
   }, [view.compact, view.modeSwitch, view.close]);
   const options = switchModel(modes, mode, t);
   const register = (h: PlaceHandle) => { handle.current = h; };
+  /** The mock's order: Listen (Audio only) before Watch (Film). The reader link leads when the title has a reader. */
+  const ordered = [...options].sort((a, b) => (a.mode === b.mode ? 0 : a.mode === "audio" ? -1 : 1));
+  const heading = <h1 id="play-story-title" lang={boot.locale} hidden={!view.heading}>{boot.title}</h1>;
   return (
-    <section className={"play-story" + (view.compact ? " play-story-docked" : "")} aria-labelledby="play-story-title">
-      {away ? null : <p className="eyebrow">{t("play_story")}</p>}
+    <section className={"play-story pl pl-story" + (view.compact ? " play-story-docked" : " pl-full")} aria-labelledby="play-story-title">
+      {away ? null : <p className="eyebrow pl-eyebrow">{lbl("same_story_three_ways", "Same story, three ways")}</p>}
       {/* Docked and minimized, the heading leaves the page and the accessibility tree; it still names the region, and the
           player's bar shows the story and part titles as compact text. */}
-      <h1 id="play-story-title" lang={boot.locale} hidden={!view.heading}>{boot.title}</h1>
-      <div role="group" aria-label={t("play_mode")} className="play-mode" hidden={!view.modeSwitch}>
-        {options.map((o) => (
-          <span key={o.mode} className="play-mode-option">
-            <button
-              type="button"
-              ref={(el) => { buttons.current[o.mode] = el; }}
-              aria-pressed={o.pressed}
-              aria-disabled={o.disabled ? "true" : undefined}
-              aria-describedby={o.reasonKey ? `play-mode-${o.mode}-reason` : undefined}
-              onClick={() => { if (!o.disabled && !o.pressed && !busy) void handover(o.mode, "manual"); }}
-            >
-              {o.label}
-            </button>
-            {o.reasonKey ? <span id={`play-mode-${o.mode}-reason`} className="fine">{t(o.reasonKey)}</span> : null}
-          </span>
-        ))}
+      <div className="pl-modes" hidden={!view.modeSwitch}>
+        {boot.reader_url ? <a className="pl-read" href={validReturnPath(boot.reader_url)}>{t("reader")}</a> : null}
+        <div role="group" aria-label={t("play_mode")} className="play-mode" hidden={!view.modeSwitch}>
+          {ordered.map((o) => (
+            <span key={o.mode} className="play-mode-option">
+              <button
+                type="button"
+                className={o.mode === "audio" ? "l" : "w"}
+                ref={(el) => { buttons.current[o.mode] = el; }}
+                aria-pressed={o.pressed}
+                aria-disabled={o.disabled ? "true" : undefined}
+                aria-describedby={o.reasonKey ? `play-mode-${o.mode}-reason` : undefined}
+                onClick={() => { if (!o.disabled && !o.pressed && !busy) void handover(o.mode, "manual"); }}
+              >
+                {o.label}
+              </button>
+              {o.reasonKey ? <span id={`play-mode-${o.mode}-reason`} className="fine">{t(o.reasonKey)}</span> : null}
+            </span>
+          ))}
+        </div>
       </div>
       {notice && !view.compact ? <p className="notice">{notice}</p> : null}
       <p role="status" aria-live="polite" className="play-mode-status">{announcement}</p>
       {mode === "audio" && boot.audio ? (
-        <AudioPlayer key={`audio-${start.key}`} boot={boot.audio} start={start.at} primedAudio={primed} onPlace={register} embedded barTitle={view.barTitle} partLine={view.partLine} close={view.close} onMini={setPlayerMini} />
+        <AudioPlayer key={`audio-${start.key}`} boot={boot.audio} start={start.at} primedAudio={primed} onPlace={register} embedded heading={heading} barTitle={view.barTitle} partLine={view.partLine} close={view.close} onMini={setPlayerMini} />
       ) : mode === "film" && boot.film ? (
-        <FilmPlayer key={`film-${start.key}`} boot={boot.film} start={start.at} onPlace={register} embedded />
-      ) : null}
+        <FilmPlayer key={`film-${start.key}`} boot={boot.film} start={start.at} onPlace={register} embedded heading={heading} cover={boot.audio?.cover_url ? { url: boot.audio.cover_url, width: boot.audio.cover_width, height: boot.audio.cover_height } : undefined} />
+      ) : heading}
     </section>
   );
 }
@@ -286,6 +294,7 @@ export function mount() {
   // A different story (or a sample) keeps no mini player once this story opens, in either mode.
   if (current) closePlayer();
   mounted.add(host);
+  ensureStylesheet(document, document.querySelector("link.pl-css")?.getAttribute("href"));
   const anchor = document.createComment("story-island");
   host.before(anchor);
   if (action === "release") releasePlayer(host, anchor);

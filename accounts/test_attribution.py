@@ -65,10 +65,10 @@ class SignupCaptureTests(TestCase):
         edition, _ = make_book(units=1)
         title = self.client.get(f'/en/titles/{edition.pk}/', {'utm_source': 'youtube', 'utm_campaign': 'selfish-giant', 'utm_content': 'reel-1'})
         self.assertEqual(title.status_code, 200)
-        header_cta = html.unescape(re.search(r'class="room-cta" href="([^"]+)"', title.content.decode())[1])
+        header_cta = html.unescape(re.search(r'class="bf-btn" href="([^"]+)"', title.content.decode())[1])
         self.assertIn('utm_source%3Dyoutube', header_cta)
         untagged = self.client.get(f'/en/titles/{edition.pk}/').content.decode()
-        self.assertIn('class="room-cta" href="/en/sign-up/?return_to=/en/explore/"', untagged)
+        self.assertIn('class="bf-btn" href="/en/sign-up/?return_to=/en/explore/"', untagged)
         sign_in = html.unescape(re.search(r'href="(/en/sign-in/\?return_to=[^"]+)"', title.content.decode())[1])
         auth = self.client.get(sign_in)
         # The in-form "Sign up" link keeps return_to; the header CTA always points at Explore.

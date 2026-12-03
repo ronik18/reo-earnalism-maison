@@ -43,16 +43,12 @@ class GoldContrastTests(TestCase):
                 self.assertGreaterEqual(contrast(text, surface), 4.5, (text, surface))
 
     def test_labels_on_gold_fills_reach_4_5_at_every_gradient_stop(self):
+        # Final review (Dec 2026): the dead .room-btn-gold, .room-cta and .room-nav fills were removed from room.css;
+        # the approved fill token still carries a 4.5:1 label and body.room never redefines it.
         label = token(":root", "--burgundy-deep")
-        fills = {".room-btn-gold": rule(".room-btn-gold"), ".room-cta": rule(".room-cta"),
-                 ".room-nav a[aria-current=page]": rule(".room-nav a[aria-current=page]")}
-        for selector, body in fills.items():
-            background = re.search(r"background:([^;]*)", body).group(1)
-            # body.room redefines --gold as the darker text gold, so a fill must not resolve through it.
-            self.assertNotIn("var(--gold)", background, selector)
-            self.assertIn("var(--gold-fill)", background, selector)
-            for stop in re.findall(r"#[0-9A-Fa-f]{6}", background):
-                self.assertGreaterEqual(contrast(label, stop), 4.5, (selector, stop))
+        self.assertGreaterEqual(contrast(label, token(":root", "--gold-fill")), 4.5)
+        self.assertNotRegex(CSS, r"body\.room\{[^}]*--gold-fill:")
+        self.assertNotRegex(CSS, r"background:[^;}]*linear-gradient\([^;}]*var\(--gold\)")
 
     def test_gold_accents_and_dark_band_text_keep_their_approved_values(self):
         self.assertEqual(token(":root", "--gold"), "#D8B25E")
@@ -60,12 +56,8 @@ class GoldContrastTests(TestCase):
         self.assertEqual(token(":root", "--gold-deep"), "#B8913F")
         self.assertEqual(token(":root", "--gold-text"), "#7A5A1E")
         self.assertEqual(token(":root", "--gold-on-dark"), "#E6C987")
-        # The approved design (docs/design/final/index.html) fills the pressed pause button with the approved
-        # gold #D8B25E; --gold-fill carries that value and is not redefined by body.room.
-        pause = rule(".turn-pause[aria-pressed=true]")
-        self.assertIn("linear-gradient(180deg,#E8C676,var(--gold-fill))", pause)
-        for stop in re.findall(r"#[0-9A-Fa-f]{6}", pause) + [token(":root", "--gold-fill")]:
-            self.assertGreaterEqual(contrast(token(":root", "--burgundy-deep"), stop), 4.5, stop)
+        # The dead .turn-pause carousel rule was removed (final review, Dec 2026); the fill token keeps its contrast.
+        self.assertGreaterEqual(contrast(token(":root", "--burgundy-deep"), token(":root", "--gold-fill")), 4.5)
 
 
 class SingleBackLinkTests(TestCase):

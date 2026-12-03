@@ -527,7 +527,9 @@ class TitleAudioOnlyTests(TitlePlayStoryMixin, PlayFixture, TestCase):
         self.assertEqual(links[0][1], '<span aria-hidden="true">▶</span> Play story')
         self.assertEqual(re.sub(r'<span aria-hidden="true">.*?</span>', '', links[0][1]).strip(), 'Play story')
         self.assertRegex(actions, r'<a class="button" href="/en/read/[^"]+">')
-        text = htmllib.unescape(re.sub(r'<script\b.*?</script>', '', html, flags=re.S))  # the UI string catalogue still ships old keys
+        # The page's own content: the shared header nav carries Read/Listen/Watch links, so the old-action check reads <main> only.
+        main = html.split('<main', 1)[1].split('</main>', 1)[0]
+        text = htmllib.unescape(re.sub(r'<script\b.*?</script>', '', main, flags=re.S))  # the UI string catalogue still ships old keys
         for gone in ('Listen to this edition', 'Listen to the free sample', '>Watch<'):
             self.assertNotIn(gone, text)
         self.assertNotIn(f'/en/listen/{self.edition.pk}/', html)
