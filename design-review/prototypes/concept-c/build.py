@@ -160,7 +160,7 @@ def reader(is_bn):
 <p style="margin:12px 0">{'23' if is_bn else '10'} min · free preview<br>Read so far: <span id="pct">0%</span></p>
 <details class="nd"><summary>Margin note</summary><div class="nform"><label for="nsel" class="vh">Paragraph</label><select id="nsel" style="min-height:44px;width:100%;border:1px solid var(--line);background:var(--paper-3);color:var(--ink);padding:0 8px"></select>
 <label for="ntext" class="vh">Note text</label><textarea id="ntext" placeholder="Write a note for this paragraph"></textarea><button class="btn" type="button" id="nadd">Pin note</button>
-<span class="proto">Prototype: notes stay on this page only and are lost on reload.</span></div></details><script>if(innerWidth>1100){var n=document.currentScript.previousElementSibling;if(n&&n.classList.contains('nd'))n.setAttribute('open','')}</script></aside>
+<span class="proto">Prototype: notes stay on this page only and are lost on reload.</span></div></details><script>if(innerWidth>1100){{var n=document.currentScript.previousElementSibling;if(n&&n.classList.contains('nd'))n.setAttribute('open','')}}</script></aside>
 <article class="rtext" lang="{lang}" aria-label="{E(title)}">{''.join(body)}</article><div class="rcol3"><p class="proto mhint">Margin: a note you pin appears beside its paragraph.</p></div></div>
 <section class="gate" aria-labelledby="gt"><h2 id="gt" lang="en">You have reached the end of the free preview.</h2>
 <p>Sign in free to finish <span lang="{lang}">{E(title)}</span> — your place is kept</p><p class="left">{left}</p><a class="btn" href="#" data-signin>Sign in free</a></section></div></main>''' + foot()

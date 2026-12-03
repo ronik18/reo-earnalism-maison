@@ -32,7 +32,7 @@ Local lab, loopback server, no compression, Lighthouse simulated slow-4G mobile.
 | Pass | 1.9 | 1.8 | 2.4 | 2.0 |
 | Reader | 2.6 / 2.9 (bn) | 2.6 / 3.8 (bn) | 2.4 (en) / 2.9 (bn) | 2.4 / 3.3 (bn) |
 
-Open issue from this run: C's English reader shows CLS 0.285 (above the 0.1 target) in one run, up from 0.00; it needs a re-measure and a fix before any claim about C's layout stability.
+Resolved: C's reader layout shift (0.285 in one Lighthouse run) came from a script collapsing the notes drawer after first paint on mobile. The drawer state is now set during parsing; Lighthouse CLS is 0 on both readers and a throttled-browser measurement gives 0.006 (English) and 0.013 (Bengali) on mobile.
 
 Cover optimisation, CSS inlining and the approved 560 px logo rendition (36 KB instead of 138 KB, applied to all concepts) each moved LCP by roughly 0 to 0.5 s, which is inside the noise: repeated Lighthouse runs on the same unchanged A home page gave 3.8 s and 3.2 s (an earlier single run of 2.1 s was not reproducible and should be disregarded). Treat any single LCP figure here as plus or minus about 0.7 s; a proper comparison needs the median of several runs and field data.
 The remaining weight on content pages is fonts on the critical path: A's home loads about 330 KB of fonts (Source Serif 4 120 KB, Noto Serif Bengali 68 KB, Noto Sans Bengali 46 KB, DM Sans 61 KB, Cormorant 37 KB) because it shows both English and Bengali text.
