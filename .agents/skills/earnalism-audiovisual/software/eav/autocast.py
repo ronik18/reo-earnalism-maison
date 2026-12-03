@@ -160,6 +160,13 @@ def _characters(roster, lang, pack, facts, near, narrator_id):
                 lack.append(f"{label} is the narrator's voice")
             else:
                 fits.append((label, v))
+        if f["age"] == "elder":     # an elder character qualifies only for an elder voice; never the nearest band
+            elders = [(label, v) for label, v in fits if v["traits"]["age"] == "elder"]
+            if fits and not elders:
+                speakers[who] = _none("age elder")
+                missing.append({"lang": lang, "speaker": who, "gender": gender, "missing": "age elder"})
+                continue
+            fits = elders
         banned = {taken[n]["label"] for n in near.get(who, ()) if n in taken}
         free = [(label, v) for label, v in fits if label not in banned]
         if not free:

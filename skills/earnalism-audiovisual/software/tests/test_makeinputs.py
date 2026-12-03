@@ -316,6 +316,21 @@ def test_choose_fills_the_missing_speaker_with_an_eligible_voice(root, roster_pa
     assert _json(makeinputs.path(root, "cast"))["decision"] is None
 
 
+def test_owner_can_still_choose_a_voice_for_an_elder_speaker(root, roster_path):
+    roster = _json(roster_path)
+    roster["bn"]["male"][1]["traits"]["age"] = "adult"        # no elder voice: the proposal refuses The Elder
+    _put(roster_path, roster)
+    ready_cast(root, roster_path)
+    doc = _json(makeinputs.path(root, "cast"))
+    assert doc["proposed"]["bn"]["speakers"]["The Elder"]["why"] == "no qualifying voice: age elder"
+    d = confirm_cast(root, choose="The Elder=male-3")        # male-3 is a young voice: the owner's explicit choice
+    assert d["chosen"]["bn"]["The Elder"]["label"] == "male-3"
+    whole = makeinputs.resolved_doc(rec(root), root, "cast")
+    assert whole["complete"] is True
+    assert whole["proposed"]["bn"]["speakers"]["The Elder"]["label"] == "male-3"
+    assert _json(makeinputs.path(root, "cast"))["proposed"]["bn"]["speakers"]["The Elder"]["voice_id"] is None
+
+
 def test_choose_on_a_complete_cast_is_refused(root, roster_path):
     ready_cast(root, roster_path)
     with pytest.raises(ValueError, match="complete"):

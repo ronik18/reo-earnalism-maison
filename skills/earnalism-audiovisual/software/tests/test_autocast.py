@@ -134,6 +134,41 @@ def test_age_and_role_drive_the_choice(root, pack, roster_path):
     assert q["bound"]["style_pack"] != p["bound"]["style_pack"]
 
 
+def _no_elder_roster(roster_path):
+    roster = _roster(roster_path)
+    roster["bn"]["male"][1]["traits"]["age"] = "adult"        # male-2 was the only elder voice
+    _put(roster_path, roster)
+
+
+def test_elder_character_without_elder_voice_gets_no_qualifying_voice(root, pack, roster_path):
+    _no_elder_roster(roster_path)
+    p = autocast.propose(root, ["bn"], pack, roster_path)
+    elder = p["proposed"]["bn"]["speakers"]["The Elder"]
+    assert elder["voice_id"] is None and elder["label"] is None and elder["rights"] is None
+    assert elder["why"] == "no qualifying voice: age elder"
+    assert p["complete"] is False
+    assert {"lang": "bn", "speaker": "The Elder", "gender": "male", "missing": "age elder"} in p["missing"]
+    assert "bn The Elder: no qualifying voice: age elder" in p["reasons"]
+    assert not any(a["speaker"] == "The Elder" for a in p["alternatives"])
+
+
+def test_elder_character_with_elder_voice_is_proposed_it(root, pack, roster_path):
+    p = autocast.propose(root, ["bn"], pack, roster_path)
+    elder = p["proposed"]["bn"]["speakers"]["The Elder"]
+    assert elder["label"] == "male-2" and "elder voice" in elder["why"] and p["complete"] is True
+
+
+def test_young_and_adult_ranking_unchanged(root, pack, roster_path):
+    base = autocast.propose(root, ["bn"], pack, roster_path)
+    _no_elder_roster(roster_path)
+    q = autocast.propose(root, ["bn"], pack, roster_path)
+    for who in ("The Boy", "The Rival", "The Mother"):      # young and adult characters: same proposal as before
+        assert q["proposed"]["bn"]["speakers"][who] == base["proposed"]["bn"]["speakers"][who]
+    assert _label_of(q, "The Boy") == "male-3" and _label_of(q, "The Rival") == "male-1"
+    assert _label_of(q, "The Mother") == "female-1"
+    assert q["proposed"]["bn"]["narrator"] == base["proposed"]["bn"]["narrator"]
+
+
 def test_never_the_narrators_voice(root, pack, roster_path):
     p = autocast.propose(root, ["bn", "en"], pack, roster_path)
     for lang, block in p["proposed"].items():

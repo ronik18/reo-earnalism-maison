@@ -77,7 +77,8 @@ def test_autocast_proposes_for_a_young_narrator_and_reports_no_elder(tmp_path):
     assert block["narrator"]["voice_id"] and set(block["narrator"]["rights"]) == set(eleven.RIGHTS_KEYS)
     for who in ("The Mother", "The Rival", "The Boy"):    # adult and young characters get a proposal
         assert block["speakers"][who]["voice_id"], who
-    # the roster has no elder voice and autocast never withholds a voice for an age mismatch: an elder character takes
-    # the nearest band and the proposal's `why` says so, for the owner to see when confirming
+    # the roster has no elder voice: an elder character is refused, never given a young voice
     elder = block["speakers"]["The Elder"]
-    assert elder["voice_id"] and "elder male" in elder["why"] and "-> young voice" in elder["why"]
+    assert elder["voice_id"] is None and elder["why"] == "no qualifying voice: age elder"
+    assert p["complete"] is False
+    assert {"lang": "bn", "speaker": "The Elder", "gender": "male", "missing": "age elder"} in p["missing"]
