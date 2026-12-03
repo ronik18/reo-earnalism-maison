@@ -49,7 +49,7 @@ Stages (`makestate.STAGES`) run in order; a gate is passed only by the owner eve
 | `source` | G1 | owner (book production clears a Maison export); for `text` and `series` the owner, and for a series' fact-check the reviewer first | a Maison export: its clearance evidence (`public_domain_evidence`); an uncleared source stops at exit 2 and names `earnalism-book-production`. `text`/`series`: the owner's `eav.source-rights/1` file bound to the input sha and every active region (series: the reviewer's `factcheck.json`, then the owner's `owned_original` sign-off). make never writes either; a changed text reopens G1 and needs the owner's `rebase-source` ([sources](sources.md)) |
 | `init`, `plan` | | make | `init` and `plan` themselves |
 | `quote` | G2 | owner | the three creative-input confirms (below) first, then `make-quote --record` on the current quote sha; passes again if `makequote.drift` is empty |
-| `narration` | | root (integration line, ElevenLabs ledger) | make never generates narration |
+| `narration` | | make (split, order, score), then root (integration line: reserve, issue, settle, import against the order) | make never generates narration, never reserves, issues, settles or imports (below) |
 | `voice_listen` | G3 | owner | `_approved_voice`: the owner's approval of the current takes |
 | `film` | G4 | reviewer (plan-shots), then operator/compute/root | the reviewer's `plan-shots --approve`; `standing` is reserved and never set by make |
 | `watch` | G5 | owner | `episodes --approve` (`episodes.approval_in_force`) |
@@ -60,6 +60,24 @@ outranks a runnable step. **Idle rows:** a step with no argv, no one named and n
 (`make.is_idle`, for example a scene already cut and passed qc). It is chosen only when nothing else is open and is never
 printed as a wait. `run` loops the orchestrate hand-over until a derived wait, a cap, a stall (orchestrate ran nothing and
 no one waits: an operator row asking to report it) or `MAX_STEPS`. No idle operator row shows in `Next:` or the goldens.
+
+### The narration loop (P4) and the titles it leaves alone
+
+For a P4-aware title `make` runs the loop of `narrloop.next_action`: it runs `split-takes <film> --root R --out
+R/make/narration/takes-<film>` (with `--title`/`--author` from `orchestrate.json` when it names them and `--closing`
+always; with no `"closing"` there the operator writes the exact spoken closing words first), writes the narration order
+in-process (`narrorder.write`, journalled `make/narration_ordered` with `lang, n, sha256, kind, takes, max_credits`),
+waits on root with the order's path, runs `score <job> --root R` once the order is imported, and writes a redo order
+only within the owner-approved redo share and the take cap. It stops at the owner: G3 at `voice_listen` (the same
+sentence as before), or, below the gate with nothing left, the owner's `bundle-audio --review` and
+`--accept-score <the exact score>` (`voice_listen`, no gate), or a raised quote (`make-quote --record`). `make` never
+runs `eleven`, `import-take`, `bundle-audio` or `--redo`, and G3 is passed only by `_approved_voice` (the owner's
+approval of the current takes), never by a `quality/accepted` event or `make/state.json`.
+
+**What marks a title as P4-aware.** `make` writes the `make/p4_aware` journal event on its first run of a title (no
+earlier make run) while the title has no narration (no narration job, no ElevenLabs ledger row of its title and edition);
+for a new title it is journalled before the record exists and replayed at init. A title an earlier make ran, or one whose
+narration root already started, has no marker and keeps its pre-P4 waits exactly: root generates and imports, then G3.
 
 ### Current behaviour flagged for root's review: G2 reopens once per title
 

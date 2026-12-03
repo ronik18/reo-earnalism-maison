@@ -712,8 +712,12 @@ class Harness:
     ElevenLabs ledger and title-caps.json) and a dry-run title root marked make/DRY_RUN before anything else."""
 
     def __init__(self, tmp_path, golden_slug="the-selfish-giant", langs=("en",), now=None, *,
-                 source_kind="maison_export"):
+                 source_kind="maison_export", p4=False):
         self.d = Path(tmp_path)
+        # p4=False: the title is walked as one that existed before P4 (its make never wrote make/p4_aware), so its
+        # narration waits are root's import and the owner's G3, as every committed golden pins them. p4=True: the
+        # P4-aware make marks the title and its narration runs through the loop (tests/test_make_narration_flow.py).
+        self.p4 = p4
         self.slug, self.langs = golden_slug, list(langs)
         self.now = now
         self.kind = source_kind
@@ -799,6 +803,8 @@ class Harness:
         try:
             with mock.patch.object(eleven, "ROSTER", self.roster), \
                     mock.patch.object(sourcerights, "POLICY", self.policy) if self.kind != "maison_export" \
+                    else nullcontext(), \
+                    mock.patch.object(make, "_mark_p4_aware", lambda *a, **k: None) if not self.p4 \
                     else nullcontext():   # the fake checkout's policy copy; the real one is never read or written
                 res = make.run(self.root, self._spec(), self.langs, rates_path=self.rates, runner=self.runner,
                                mode="dry_run", now=self.now or orchestrate.utcnow)

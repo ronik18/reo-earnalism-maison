@@ -10,7 +10,8 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import cli, eleven, episodes, makeinputs, makequote, makestate, orchestrate, scorearc, sourcerights, stylepacks, treatment
+from . import (cli, eleven, episodes, makeinputs, makequote, makestate, narrloop, narrorder, orchestrate, scorearc,
+               sourcerights, stylepacks, treatment)
 from .orchestrate import COMPUTE, OPERATOR, OWNER, REVIEWER, ROOT
 from .record import Record, sha256_file
 
@@ -20,9 +21,14 @@ INPUT_EVENT = makeinputs.EVENT   # the owner's confirmation event: written only 
 PROPOSED_EVENT = ("make", "input_proposed")   # {slot, sha256, bound}: journalled each time a new proposal file is written
 STEP_SLOTS = {"treatment": ("treatment", "style_pack"), "cast": ("cast",), "score_arc": ("score_arc",)}   # one owner step each
 # make-quote --record, every film-estimate decision and make-confirm are the owner's, never make's. Proposals are built
-# in-process (makeinputs.write_proposal), never through a command.
-MAKE_ALLOWED = ("init", "plan")
-MAKE_REFUSED = orchestrate.REFUSED_FLAGS + ("--choose", "make-confirm", "--record", "--quote")   # make-confirm is the owner's
+# in-process (makeinputs.write_proposal), never through a command. Narration orders are written in-process too
+# (narrorder.write); ElevenLabs reserve, issue, settle and import-take stay root's provider step, so `eleven`,
+# `import-take`, `bundle-audio` and `--redo` are refused like every owner flag.
+MAKE_ALLOWED = ("init", "plan", "split-takes", "score", "lang-root", "adopt")
+MAKE_REFUSED = orchestrate.REFUSED_FLAGS + ("--choose", "make-confirm",   # make-confirm is the owner's
+                                            "--redo", "import-take", "eleven", "bundle-audio", "--record", "--quote")
+ORDER_EVENT = ("make", "narration_ordered")   # {lang, n, sha256, kind, takes, max_credits}: journalled per order written
+P4_AWARE_EVENT = ("make", "p4_aware")         # the title's narration runs through the loop (see _p4_applies)
 LOCK_NAME = ".make.lock"
 JOURNAL_STAGE = "make"
 JOURNAL_FILE = "journal.jsonl"   # <root>/make/: events written before the record exists, replayed into it after init
@@ -38,9 +44,16 @@ STEP_STAGE = {"plan_review": ("film", "G4"), "episodes_approve": ("watch", "G5")
               "rights_clearance": ("publish", "G6"), "bundle": ("publish", "G6")}
 
 
-def check_argv(argv) -> None:
-    """ValueError unless argv is a command make itself runs (init, plan) without a refused flag or a unique prefix of
-    one (argparse takes a prefix as the flag)."""
+def _is_flag(given, flag) -> bool:
+    """`given` is `flag` or a unique prefix argparse would take for it (more than `--x`)."""
+    g = given.split("=")[0]
+    return g == flag or (len(g) > 3 and g.startswith("--") and flag.startswith(g))
+
+
+def check_argv(argv, confirmed_cast=False) -> None:
+    """ValueError unless argv is a command make itself runs (MAKE_ALLOWED) without a refused flag or a unique prefix of
+    one (argparse takes a prefix as the flag). `score` takes no flag but --root (never --redo or --rates);
+    `split-takes --assign-voices` only when the caller says the owner confirmed the cast; `adopt` never takes --reason."""
     argv = [str(a) for a in argv]
     if not argv or argv[0] not in MAKE_ALLOWED:
         raise ValueError(f"make never runs {argv[:1]}: it runs only {', '.join(MAKE_ALLOWED)} (and orchestrate)")
@@ -49,6 +62,14 @@ def check_argv(argv) -> None:
                                                                   + orchestrate.REFUSED_PREFIXES))]
     if bad:
         raise ValueError(f"make never passes {', '.join(bad)} (an owner decision)")
+    flags = [a for a in argv[1:] if a.startswith("-")]
+    if argv[0] == "score" and any(not _is_flag(a, "--root") for a in flags):
+        raise ValueError(f"make runs score only as `score <job> --root R`, never with "
+                         f"{', '.join(a for a in flags if not _is_flag(a, '--root'))}")
+    if argv[0] == "split-takes" and not confirmed_cast and any(_is_flag(a, "--assign-voices") for a in flags):
+        raise ValueError("make runs split-takes --assign-voices only on a cast the owner confirmed")
+    if argv[0] == "adopt" and any(_is_flag(a, "--reason") for a in flags):
+        raise ValueError("make never passes --reason to adopt (an owner decision)")
 
 
 # ------------------------------------------------------------------------------------------------ the one next step
@@ -420,6 +441,118 @@ def _mark_p3_aware(root, journal=None) -> None:
     journal.emit(P3_AWARE_EVENT[1], {})
 
 
+def _p4_applies(rec) -> bool:
+    """The narration loop (narrloop.next_action) drives this title's narration only when a P4-aware make marked it
+    (`make/p4_aware`) before it had any narration. A title without the marker keeps the narration waits it had before
+    P4: root generates and imports, then the owner listens (G3)."""
+    return rec is not None and any((e["stage"], e["result"]) == P4_AWARE_EVENT for e in rec.data["events"])
+
+
+def _eleven_ledger(rec) -> Path:
+    """The ElevenLabs ledger beside the title's pinned allowance ledger (as the quote reads it)."""
+    return cli._estimate_ledger(rec).path.parent / "elevenlabs-ledger.json"
+
+
+def _mark_p4_aware(root, journal=None, run_id=None) -> None:
+    """Record, once, that a P4-aware `make` handles this title's narration through the loop: only on make's first run
+    of the title (no earlier make run on its journal or record; `run_id` is this run's) and only while it has no
+    narration (no narration job on its record and no row of its title and edition on the ElevenLabs ledger). Written
+    through the make journal, so a title `make` initialises gets it with its first record (replayed at init). A title an
+    earlier make ran, or one with narration, is never marked: it keeps its pre-P4 narration waits."""
+    root = Path(root)
+    journal = journal or Journal(root)
+    events = journal.events()
+    if any((e["stage"], e["result"]) == P4_AWARE_EVENT for e in events) or any(
+            e["result"] == "run_started" and e["detail"].get("run_id") != run_id for e in events):
+        return
+    if (root / "record.json").is_file():
+        try:
+            rec = Record.load(root)
+            if (root / "plan.json").is_file() and any(
+                    cli._latest_job(rec, "narration", cli._film_target(i), imported=False) is not None
+                    for i in range(1, len(cli._plan(rec)["plan"]["films"]) + 1)):
+                return
+            if any(j["kind"] == "narration" for j in cli._jobs(rec)) or any(
+                    e["stage"] == "cli" and e["result"] == "job_target" and e["detail"].get("kind") == "narration"
+                    for e in rec.data["events"]):
+                return
+            mine = (rec.data["title_slug"], rec.data["source"].get("edition_id"))
+            if any((r.get("title"), r.get("edition_id")) == mine for r in eleven._load(_eleven_ledger(rec))["rows"]):
+                return
+        except (OSError, ValueError, KeyError, TypeError, cli.Stop):
+            return   # a record or ledger make cannot read: nothing is marked, the title keeps its waits
+    journal.emit(P4_AWARE_EVENT[1], {})
+
+
+def _rates_doc(path) -> dict:
+    """rates.json as a dict ({} when unreadable: no `asr` rate, so the words check is NOT RUN, never a pass)."""
+    try:
+        doc = json.loads(Path(path).read_text(encoding="utf-8")) if path else {}
+    except (OSError, ValueError):
+        return {}
+    return doc if isinstance(doc, dict) else {}
+
+
+def _loop_action(root, rec, lang, config, rates_path=None, monthly=None):
+    """(target, narrloop.Action) of the first film whose narration is not approved, else None (every film's takes
+    approved by the owner). Pure: it reads the record, the takes plans, the orders, the ledger and the decided quote."""
+    films = cli._plan(rec)["plan"]["films"]
+    rates = _rates_doc(rates_path or (config or {}).get("rates"))
+    ledger = _eleven_ledger(rec)
+    for i in range(1, len(films) + 1):
+        t = cli._film_target(i)
+        a = narrloop.next_action(root, lang, rec=rec, target=t, ledger_path=ledger, rates=rates, monthly=monthly)
+        if a is not None:
+            return t, a
+    return None
+
+
+FRAME_KEYS = ("title", "author", "closing")   # orchestrate.json: the spoken frames make passes to split-takes
+
+
+def _split_argv(argv, config) -> list:
+    """make's split-takes argv with the spoken frames from orchestrate.json: --title and --author when it names them
+    (else split-takes reads the source), --closing always (split-takes never defaults it)."""
+    if not argv or argv[0] != "split-takes" or "--assign-voices" in argv:
+        return list(argv or [])
+    extra = []
+    for k in FRAME_KEYS:
+        if str((config or {}).get(k) or "").strip():
+            extra += [f"--{k}", str(config[k])]
+    return list(argv) + extra
+
+
+def _frames_wait(root, a, config):
+    """The operator's wait when make would split the takes but orchestrate.json names no spoken closing words."""
+    if a.kind != "split" or not a.argv or "--assign-voices" in a.argv or str((config or {}).get("closing") or "").strip():
+        return None
+    where = (config or {}).get("_path") or Path(root) / orchestrate.CONFIG_NAME
+    return (f"The operator writes the spoken closing words, exactly as the narrator says them, as \"closing\" in {where} "
+            "(split-takes never invents them; \"title\" and \"author\" there too when the source does not name them), "
+            f"then make splits the takes of {a.detail.get('target')}")
+
+
+def _loop_wait(a) -> tuple:
+    """(stage, status, waiting_on, gate) of a loop action: make's own steps are pending on nobody; the listen is the
+    owner's G3 at voice_listen; the owner's accept (a score below the gate with nothing left) waits at voice_listen
+    with no gate; every other wait (root's provider step, the operator's words cell, a raised quote) at narration."""
+    if a.kind == "listen":
+        return "voice_listen", "waiting", OWNER, "G3"
+    if a.kind == "accept":
+        return "voice_listen", "waiting", OWNER, None
+    on = a.on if a.on in makestate.WAIT_ON else OWNER
+    return "narration", "pending" if on == "nobody" else "waiting", on, None
+
+
+def _narration_block(root, a) -> dict:
+    """The informational state block of the language's narration (never read for a gate)."""
+    orders = narrorder.read_all(root)
+    last = orders[-1][0] if orders else None
+    return {"action": a.kind if a is not None else None, "job": (a.detail.get("job") if a is not None else None),
+            "score": (a.detail.get("score") if a is not None else None), "order": last["n"] if last else None,
+            "round": max(t["round"] for t in last["takes"]) if last else None}
+
+
 def _inputs_projection(root, rec) -> dict:
     """{slot: entry} for every proposal file on disk, its status read from the record (proposed or confirmed). The
     state file is never read."""
@@ -440,10 +573,11 @@ def _inputs_projection(root, rec) -> dict:
     return out
 
 # ------------------------------------------------------------------------------------------------ derive
-def derive(root, source, langs, config, now=None) -> dict:
+def derive(root, source, langs, config, now=None, *, rates_path=None, monthly_credits=None) -> dict:
     """A makestate document for this title, every stage and gate read from the record. Pure: it writes nothing and
     runs nothing. `waiting` says who acts next and `waiting["next"]` is the one sentence for them. `source` is a
-    SourceSpec (see source_spec) or, as in P1, the path of a Maison export."""
+    SourceSpec (see source_spec) or, as in P1, the path of a Maison export. `rates_path` (else the config's rates) and
+    `monthly_credits` are read only by the narration loop of a P4-aware title (_p4_applies)."""
     root, spec = Path(root), _as_spec(source)
     source_path = Path(spec["path"])
     cmd = f"{cli.PROG} make {source_path} --root {root} --langs {','.join(langs)}"
@@ -588,6 +722,21 @@ def derive(root, source, langs, config, now=None) -> dict:
     # --- narration (root) and G3 (the owner listens)
     films = cli._plan(rec)["plan"]["films"]
     targets = [cli._film_target(i) for i in range(1, len(films) + 1)]
+    if _p4_applies(rec):   # the loop: split, order, root's provider step, score, redo within the room, the owner
+        try:
+            got = _loop_action(root, rec, lang, config, rates_path, monthly_credits)
+        except (ValueError, OSError, KeyError, TypeError, cli.Stop) as e:
+            return finish("narration", "error", OWNER, None,
+                          f"The owner looks at why the narration loop cannot decide ({type(e).__name__}: "
+                          f"{_one_line(e)}): {cli.PROG} status --root {root}")
+        a = got[1] if got else None
+        doc["narration"] = makestate.set_narration(doc, lang, **_narration_block(root, a))["narration"]
+        frames = _frames_wait(root, a, config) if a is not None else None
+        if frames:
+            return finish("narration", "waiting", OPERATOR, None, frames)
+        if a is not None:
+            stage, status, on, gate = _loop_wait(a)
+            return finish(stage, status, on, gate, f"Run {cmd}: {a.text}" if on == "nobody" else a.text)
     missing = [t for t in targets if cli._latest_job(rec, "narration", t) is None]
     if missing:
         return finish("narration", "waiting", ROOT, None,
@@ -727,9 +876,9 @@ def open_starts(events) -> dict:
     return {k: v for k, v in opened.items() if v}
 
 
-def _call(argv, runner) -> tuple:
+def _call(argv, runner, confirmed_cast=False) -> tuple:
     """The only way make runs a command: checked against MAKE_ALLOWED / MAKE_REFUSED before any process starts."""
-    check_argv(argv)
+    check_argv(argv, confirmed_cast=confirmed_cast)
     out = runner([str(a) for a in argv])
     return (out, "") if isinstance(out, int) else (int(out[0]), str(out[1] or ""))
 
@@ -989,7 +1138,7 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
     try:
         run_id = uuid.uuid4().hex[:12]
         journal = Journal(root)
-        ran, orch, cap, exit_code = [], None, False, 0
+        ran, orch, cap, exit_code, ordered = [], None, False, 0, []
         cmd = f"{cli.PROG} make {source_path} --root {root} --langs {','.join(langs)}"
         cfg_err = None
         try:
@@ -1000,7 +1149,7 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
             config, par, cfg_err = {}, None, str(e)
 
         def derived():
-            return derive(root, spec, langs, config, now)
+            return derive(root, spec, langs, config, now, rates_path=rates_path, monthly_credits=monthly_credits)
 
         if _orchestrate_running(root):
             st = derived()
@@ -1009,6 +1158,7 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
             return {"state": st, "ran": [], "orchestrate": None, "exit": 2}
         journal.emit("run_started", {"run_id": run_id, "mode": mode})
         _mark_p3_aware(root, journal)
+        _mark_p4_aware(root, journal, run_id)
         _stage_rewrite(root, spec)
         st = derived()
         steps, last_sig = 0, None
@@ -1051,7 +1201,49 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
                     exit_code = 2
                     break
                 continue
-            mine = _argv_for(st, spec, root)
+            mine, cast_ok = _argv_for(st, spec, root), False
+            if st["stage"] == "narration":   # only a P4-aware title is ever runnable at narration
+                rec_now = Record.load(root)
+                got = _loop_action(root, rec_now, st["source"]["language"], config, rates_path, monthly_credits)
+                a = got[1] if got else None
+                if a is None or a.on != "nobody" or not (a.order or a.argv):
+                    _hold(st, "narration", "error", OWNER, f"The narration step changed while make ran; run {cmd} again "
+                          f"({cli.PROG} status --root {root})")
+                    exit_code = 2
+                    break
+                if a.order is not None:   # an order or a redo order: written in-process, once per round
+                    if ordered:
+                        _hold(st, "narration", "error", OWNER, f"make would write a second narration order in one run "
+                              f"(after order {ordered[-1]}); the owner or root looks at {root}/{narrorder.DIR}")
+                        exit_code = 2
+                        break
+                    steps += 1
+                    journal.emit("stage_started", {"stage": "narration", "argv": ["order", got[0], a.kind],
+                                                   "run_id": run_id})
+                    try:
+                        path, sha = narrorder.write(root, a.order)
+                        written, _ = narrorder.load(path)
+                    except (ValueError, OSError) as e:
+                        journal.emit("stage_finished", {"stage": "narration", "exit": 1, "run_id": run_id})
+                        _hold(st, "narration", "error", OWNER, f"The narration order of {got[0]} cannot be written "
+                              f"({_one_line(e)}); the owner or root looks at {root}/{narrorder.DIR}, then run {cmd}")
+                        exit_code = 2
+                        break
+                    journal.emit(ORDER_EVENT[1], {"lang": written["lang"], "n": written["n"], "sha256": sha,
+                                                  "kind": written["kind"],
+                                                  "takes": [t["take_id"] for t in written["takes"]],
+                                                  "max_credits": written["max_credits"]})
+                    journal.emit("stage_finished", {"stage": "narration", "exit": 0, "run_id": run_id})
+                    ordered.append(written["n"])
+                    st = derived()
+                    continue
+                if _split_argv(a.argv, config) in ran:   # it ran in this run and the loop asks for it again: a stall
+                    _hold(st, "narration", "error", OWNER, f"{cli.PROG} {' '.join(a.argv)} ran and the narration step "
+                          f"did not move on; the owner looks at it ({cli.PROG} status --root {root})")
+                    exit_code = 2
+                    break
+                mine = ("narration", _split_argv(a.argv, config))
+                cast_ok = "--assign-voices" in a.argv and narrloop._confirmed_cast(rec_now, root)
             if mine is None:
                 steps += 1
                 journal.emit("stage_started", {"stage": st["stage"], "argv": ["orchestrate"], "run_id": run_id})
@@ -1101,7 +1293,7 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
                 detail["rerun_of"] = starts[-1]["detail"].get("run_id")
             journal.emit("stage_started", detail)
             try:
-                code, out = _call(argv, runner)
+                code, out = _call(argv, runner, confirmed_cast=cast_ok)
             except Exception as e:   # the runner itself failed: journalled, never left as an open start
                 code, out = -1, f"{type(e).__name__}: {e}"
             journal.emit("stage_finished", {"stage": stage, "exit": code, "run_id": run_id})
@@ -1191,7 +1383,7 @@ def quote_only(root, source, langs, *, rates_path, config, monthly_credits=None,
     nothing is written and the next step is the make run itself. Returns {"state", "exit"}."""
     root = Path(root)
     check_mode(root, rates_path, None, mode)
-    st = derive(root, source, langs, config, now)
+    st = derive(root, source, langs, config, now, rates_path=rates_path, monthly_credits=monthly_credits)
     if makestate.STAGES.index(st["stage"]) < makestate.STAGES.index("quote"):
         bad = st["stages"][st["stage"]]["status"] == "error" or st["stage"] == "source"
         return {"state": st, "exit": 2 if bad else 0}
@@ -1200,7 +1392,7 @@ def quote_only(root, source, langs, *, rates_path, config, monthly_credits=None,
         _hold(st, "quote", "error", OWNER, f"The whole-run quote cannot be built ({err}); the owner looks at it: "
               f"{cli.PROG} make-quote --root {root}")
         return {"state": st, "exit": 2}
-    st = derive(root, source, langs, config, now)
+    st = derive(root, source, langs, config, now, rates_path=rates_path, monthly_credits=monthly_credits)
     try:
         old = makestate.load(root)
     except ValueError:

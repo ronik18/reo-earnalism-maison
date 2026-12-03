@@ -238,7 +238,7 @@ def test_nothing_but_the_owner_actor_writes_rights(tmp_path, no_network):
 def test_make_never_runs_rebase_source():
     with pytest.raises(ValueError):
         make.check_argv(["rebase-source", "x"])
-    assert "rebase-source" not in make.MAKE_ALLOWED and make.MAKE_ALLOWED == ("init", "plan")
+    assert "rebase-source" not in make.MAKE_ALLOWED and make.MAKE_ALLOWED == ("init", "plan", "split-takes", "score", "lang-root", "adopt")   # P4 Task 7
     with pytest.raises(ValueError):
         make.check_argv(["init", "x", "--root", "r", "--slug", "s", "--approve"])
     make.check_argv(["init", "x", "--root", "r", "--slug", "s"])
