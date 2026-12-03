@@ -25,8 +25,11 @@ FRAMES = {"title": "The Garden", "author": "An Author", "closing": "Thus ends th
 
 
 def rates_copy(**over):
+    """The production rates as a temp copy with the redo keys REMOVED: the no-`eleven_redo_share` case the P3/P4 quote
+    contract is written for. A test that wants the owner's share passes it explicitly (eleven_redo_share=...)."""
     r = json.loads(REAL_RATES.read_text(encoding="utf-8"))
     r.pop("modal_title_cap_usd_overrides", None)   # the real override slugs have no folder in a tmp checkout
+    r.pop(makequote.REDO_SHARE_KEY, None)          # production now carries the share; these tests state their own
     r.update(over)
     return r
 
@@ -242,15 +245,25 @@ def test_no_literal_caps_in_make_modules():
                 assert v not in ban, f"{name}:{tok.start[0]} has the literal {tok.string}"
 
 
-def test_redo_reserve_in_the_quote_only_with_the_owners_share(t, eled):
+def test_quote_without_redo_share_key_is_unchanged(t, eled):
+    """No `eleven_redo_share` in the rates: no reserve anywhere in the quote (the P4 Task 3 byte-identical contract)."""
     t.config(closing=FRAMES["closing"])
+    assert makequote.REDO_SHARE_KEY not in json.loads(t.rates.read_text(encoding="utf-8"))
     base = q(t, eled)
     assert "reserve" not in base["eleven"] and "with_reserve" not in base["eleven"]
     assert all("reserve" not in r for r in base["langs"])
-    t.rates.write_text(json.dumps(rates_copy(eleven_redo_share=0.25)), encoding="utf-8")
+    assert not any("redo reserve" in l for l in makequote.text_lines(base))
+    assert base["eleven"]["fits"] == (base["eleven"]["credits"] <= base["eleven"]["available"])
+
+
+def test_quote_with_redo_share_adds_reserve(t, eled):
+    """The owner's 0.15 share in the rates file: reserve = ceil(0.15 x first-pass credits) per priced language."""
+    t.config(closing=FRAMES["closing"])
+    base = q(t, eled)
+    t.rates.write_text(json.dumps(rates_copy(eleven_redo_share=0.15)), encoding="utf-8")
     got = q(t, eled, langs=("en", "bn"))
     en, bn = got["langs"]
-    assert en["reserve"] == -(-en["credits"] // 4) and "reserve" not in bn   # the unpriced translation has no credits
+    assert en["reserve"] == -(-en["credits"] * 15 // 100) and "reserve" not in bn   # the unpriced translation has no credits
     e = got["eleven"]
     assert e["reserve"] == en["reserve"] and e["with_reserve"] == e["credits"] + e["reserve"]
     assert e["fits"] == (e["with_reserve"] <= e["available"])
@@ -259,6 +272,19 @@ def test_redo_reserve_in_the_quote_only_with_the_owners_share(t, eled):
     # a share that leaves less than first pass + reserve available no longer fits
     tight = q(t, eled, monthly_credits=eleven.FLOOR + e["credits"] + 1)
     assert tight["eleven"]["credits"] <= tight["eleven"]["available"] and tight["eleven"]["fits"] is False
+
+
+def test_redo_share_added_after_a_decision_reopens_g2(t, eled):
+    t.config(closing=FRAMES["closing"])
+    before = q(t, eled)
+    dec = decide(before)
+    assert makequote.drift(dec, before) == []
+    t.rates.write_text(json.dumps(rates_copy(eleven_redo_share=0.15)), encoding="utf-8")
+    after = q(t, eled)
+    assert any("redo reserve" in r for r in makequote.drift(dec, after))
+
+
+def test_invalid_redo_share_fails_closed(t, eled):
     t.rates.write_text(json.dumps(rates_copy(eleven_redo_share=1.5)), encoding="utf-8")
     with pytest.raises(ValueError, match="rates.json"):
         q(t, eled)
