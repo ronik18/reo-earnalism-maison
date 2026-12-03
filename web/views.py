@@ -185,9 +185,10 @@ def carousel_links(cards, locale, authenticated):
 @require_GET
 @domain_view
 def home(request, locale):
-    from library.services import catalog_cards
+    from library.services import catalog_cards, translation_marks
     from .legal import active_countries
     cards = catalog_cards(locale=request.GET.get("content_locale") or None, territory=trusted_territory(request))
+    cards = translation_marks(cards, territory=trusted_territory(request))
     featured = cards[0] if cards else None
     sample = public_preview_data(request, featured) if featured else {}
     countries = active_countries()
@@ -217,6 +218,7 @@ def search(request, locale):
     selected = {key: request.GET.get(key, "") for key in ("q", "format", "house", "author", "duration_min", "duration_max", "level", "topic", "access", "recency_days")}
     content_locale = request.GET.get("content_locale", "")
     from library.views import catalog, collections as collection_index
+    from library.services import translation_marks
     api_path = "/api/v1/catalog" if request.path.endswith("/explore/") else "/api/v1/search"
     data = catalog_payload(request, content_locale, catalog, api_path=api_path)
     # Catalog and collection cursors have separate scopes. A result-page cursor
@@ -226,7 +228,8 @@ def search(request, locale):
     shelf_request.GET.pop("cursor", None)
     shelf_request.GET.pop("limit", None)
     shelves = catalog_payload(shelf_request, content_locale, collection_index)["items"]
-    return page(request, locale, "web/search.html", collections=shelves, cards=data["items"], next_cursor=data["next_cursor"], selected=selected, content_locale=content_locale, content_languages=content_languages(request), active_nav="explore",
+    cards = translation_marks(data["items"], territory=trusted_territory(request))
+    return page(request, locale, "web/search.html", collections=shelves, cards=cards, next_cursor=data["next_cursor"], selected=selected, content_locale=content_locale, content_languages=content_languages(request), active_nav="explore",
                 # The unfiltered Explore hub links to every title, so search engines may index it; filtered and search results stay out.
                 allow_index=not django_settings.LOCAL and request.path.endswith("/explore/") and not request.GET)
 
@@ -1128,7 +1131,8 @@ def public_preview_data(request, edition, *, required=False):
 def collection(request, locale, collection_id):
     from library.views import collection as endpoint
     data=catalog_payload(request,request.GET.get("content_locale"),endpoint,collection_id=collection_id)
-    return page(request,locale,"web/collection.html",collection=data,cards=data["items"],content_locale=request.GET.get("content_locale", ""),active_nav="explore")
+    from library.services import translation_marks
+    return page(request,locale,"web/collection.html",collection=data,cards=translation_marks(data["items"],territory=trusted_territory(request)),content_locale=request.GET.get("content_locale", ""),active_nav="explore")
 
 
 @require_GET

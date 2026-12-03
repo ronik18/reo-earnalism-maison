@@ -418,6 +418,39 @@ def _edition_detail(edition, territory='IN', user=None):
             'published_at':iso(revision.published_at),'version':edition.version}
 
 
+def translation_marks(cards, territory='IN'):
+    """Copies of catalog cards with `translation_mark` (the card payload itself stays the public API shape).
+
+    A translated edition is marked {'kind': 'translation', 'method', 'credit'}; an original whose translation is live
+    and available in the visitor's territory is marked {'kind': 'also', 'locale'}. Anything else is left unmarked.
+    """
+    cards = list(cards)
+    ids = [card['edition_id'] for card in cards]
+    if not ids:
+        return cards
+    translated = {str(row['pk']): row for row in Edition.objects.filter(pk__in=ids, translated_from__isnull=False)
+                  .values('pk', 'translation_method', 'translation_credit')}
+    companions = list(Edition.objects.filter(translated_from_id__in=ids, live_revision__isnull=False)
+                      .select_related('live_revision', 'work'))
+    available = catalog_cards_for(companions, territory=territory) if companions else {}
+    also = {}
+    for edition in companions:
+        if available.get(edition.pk):
+            also.setdefault(str(edition.translated_from_id), edition.locale)
+    marked = []
+    for card in cards:
+        key = str(card['edition_id'])
+        if key in translated:
+            row = translated[key]
+            mark = {'kind': 'translation', 'method': row['translation_method'], 'credit': row['translation_credit']}
+        elif key in also:
+            mark = {'kind': 'also', 'locale': also[key]}
+        else:
+            marked.append(card); continue
+        marked.append({**card, 'translation_mark': mark})
+    return marked
+
+
 def edition_translation(edition_id):
     """Translation label data for pages; kept out of edition_detail because the Edition API shape is closed."""
     row=Edition.objects.filter(pk=edition_id,translated_from__isnull=False).values('translation_method','translation_credit').first()
