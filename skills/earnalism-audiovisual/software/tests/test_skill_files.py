@@ -391,6 +391,12 @@ class MakeDocsTests(unittest.TestCase):
             self.assertIn(phrase, ref, phrase)
 
 
+    def test_closing_key_of_orchestrate_json_is_documented(self):
+        ref = " ".join((CANONICAL / "references" / "make.md").read_text(encoding="utf-8").split())
+        self.assertIn('### The `"closing"` key of `orchestrate.json`', ref)
+        for phrase in ('"closing"', "split-takes", "never invents", "--closing"):
+            self.assertIn(phrase, ref, phrase)
+
 class SourceDocsTests(unittest.TestCase):
     def test_sources_are_documented(self):
         skill = (CANONICAL / "SKILL.md").read_text(encoding="utf-8")

@@ -79,9 +79,20 @@ on its child root, [languages](languages.md)). **Who acts on each action:**
 | `requote` | owner | the decided allowance cannot cover the first pass: `make-quote --record` |
 | `held` | root | the takes plan is unreadable, the translation is unlabelled, or the plan is of another language |
 
-`closing`: `split-takes` needs the exact spoken closing words, which `make` never invents. `orchestrate.json` takes an
-optional `"closing"` key; without it the operator writes the closing first (a frames wait). The quote prices those frames
-only once the key exists.
+### The `"closing"` key of `orchestrate.json`
+
+`split-takes` needs the exact spoken closing words (its `--closing` is required and never defaulted), and `make` never
+invents them. `orchestrate.json` takes an optional top-level `"closing"` key: a plain string, the words exactly as the
+narrator says them. It is one string for the title's source language, not a per-language map.
+
+- **Present (non-blank):** `make` appends `--closing <the string>` to its `split-takes` argv. `"title"` and `"author"` in
+  the same file are passed the same way as `--title` and `--author` when present; when absent `split-takes` reads them from
+  the source.
+- **Absent or blank:** make waits on the operator, who writes `"closing"` in `orchestrate.json` (a frames wait); then make
+  splits. It never invents one. The quote prices those frames only once the key exists.
+- **A derived language** has no `"closing"` here: its title, author and closing come only from `translations[lang]` of the
+  corrected export (the child root's `source.json`), and a missing one is a wait naming the field and `translations[lang]`.
+  The source language's `orchestrate.json` values are not reused for it.
 
 **Redo only within the reserve.** A redo order needs a decided reserve above 0 in the owner's quote: the optional
 `rates.json` `eleven_redo_share` (production `rates.json` carries `eleven_redo_share` 0.15, from the owner's approval of 3 Dec
