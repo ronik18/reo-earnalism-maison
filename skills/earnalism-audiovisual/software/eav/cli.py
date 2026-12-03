@@ -9722,6 +9722,22 @@ def _pace_notes(rec, sp) -> list:
     return stylepacks.pace_advice(sp, pk["definition"]) if pk else []
 
 
+def _shared_media(rec, film_no, sid):
+    """None in a source root. In a derived language's child root (its source.json names `derived_from`), the media the
+    source language picked for the scene (langedit.parent_media), which R13 checks the derived timing against."""
+    src = rec.root / "source.json"
+    derived = _json(src).get("derived_from") if src.is_file() else None
+    if not derived:
+        return None
+    from . import langedit
+    try:
+        return langedit.parent_media(_record((rec.root / derived["root"]).resolve()), film_no, sid)
+    except (ValueError, KeyError, OSError) as e:
+        raise Stop(f"R13 cannot be checked: the source language has no usable media for scene {sid} ({e})",
+                   f"Finish the source language's film first (its stills picked, its clips imported), then rerun "
+                   f"{PROG} plan-shots --root {rec.root} --film {film_no} --scene {sid}") from None
+
+
 def cmd_plan_shots(args):
     rec = _record(args.root)
     if args.approve and not (args.by and args.reviewer):
@@ -9766,16 +9782,17 @@ def cmd_plan_shots(args):
         inp = {**inp, "timing": measured["timing"], **({} if "length_s" in inp else {"length_s": measured["length_s"]})}
         timing_sha = shotplan.input_sha256(tf)
     sp = shotplan.plan({**inp, "scene_id": args.scene, "text": scene["text"]}, inp.get("timing") or [], _json(bible))
+    shared = _shared_media(rec, args.film, args.scene)   # R13: a derived language's pictures are the source's
     if args.approve:
         try:
             sp = shotplan.approve(sp, args.by, args.reviewer, input_sha256=shotplan.input_sha256(paths["input"]),
                                   timing_sha256=timing_sha, wan_limit=limit, allow_wan_over=args.allow_wan_over,
-                                  reason=args.reason)
+                                  reason=args.reason, shared=shared)
         except ValueError as e:
             raise Stop(f"not approved: {e}", f"Fix {paths['input']} and rerun plan-shots without --approve")
     shotplan.write(film_dir, sp)
     over = (sp.get("approved") or {}).get("wan_over")
-    found = shotplan.check(sp, wan_limit=over["allowed"] if over else limit)
+    found = shotplan.check(sp, wan_limit=over["allowed"] if over else limit, shared=shared)
     for code, msg in found:
         print(f"{code}: {msg}")
     _print_forced_stretches(sp, inp.get("timing") or [], limit)
