@@ -1008,7 +1008,7 @@ class Harness:
     ElevenLabs ledger and title-caps.json) and a dry-run title root marked make/DRY_RUN before anything else."""
 
     def __init__(self, tmp_path, golden_slug="the-selfish-giant", langs=("en",), now=None, *,
-                 source_kind="maison_export", p4=False, p5=False, p5_faults=(), frames=None, real_caps=False):
+                 source_kind="maison_export", p4=False, p5=False, p5_faults=(), frames=None, real_caps=False, p6=False):
         self.d = Path(tmp_path)
         # p4=False: the title is walked as one that existed before P4 (its make never wrote make/p4_aware), so its
         # narration waits are root's import and the owner's G3, as every committed golden pins them. p4=True: the
@@ -1020,6 +1020,10 @@ class Harness:
         # `p5_faults` ("shot", "lufs", "recap", "disclosure", "label"; WEAK) script weak media, so the rubric holds the
         # film; drive() has the named actors fix "shot", "lufs" and "recap" (Actors.fixes_rubric), never the others.
         self.p5, self.p5_faults = p5, set(p5_faults)
+        # p6=False: the title is walked as one that existed before P6 (its make never wrote make/p6_aware), so the
+        # operator's frames wait comes after G2, as every committed golden pins it. p6=True: the P6-aware make marks the
+        # title and asks for the spoken closing before the owner's first quote decision (tests/test_make_p6_closing.py).
+        self.p6 = p6
         self.slug, self.langs = golden_slug, list(langs)
         # frames=None keeps FRAMES (every committed golden); a dict replaces the title/author of orchestrate.json and
         # never writes "closing" (the operator's frames wait). real_caps=True reads the Modal caps and the redo share
@@ -1155,6 +1159,8 @@ class Harness:
                     mock.patch.object(make, "_mark_p4_aware", lambda *a, **k: None) if not self.p4 \
                     else nullcontext(), \
                     mock.patch.object(make, "_mark_p5_aware", lambda *a, **k: None) if not self.p5 \
+                    else nullcontext(), \
+                    mock.patch.object(make, "_mark_p6_aware", lambda *a, **k: None) if not self.p6 \
                     else nullcontext(), \
                     mock.patch.object(rubric, "evaluate", self._scripted_rubric) if self.p5 else nullcontext(), \
                     mock.patch.object(eleven, "uuid", self._uuid):
