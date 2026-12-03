@@ -1,4 +1,4 @@
-{% extends 'web/base.html' %}{% load static maison %}{% block scripts %}<link rel="stylesheet" href="{% static 'maison/bf/pass.css' %}?v={% asset_version 'maison/bf/pass.css' %}">{% endblock %}{% block content %}<div class="ps">
+{% extends 'web/base.html' %}{% load static maison %}{% block scripts %}<link rel="stylesheet" href="{% static 'maison/bf/pass.css' %}?v={% asset_version 'maison/bf/pass.css' %}">{% endblock %}{% block main_class %}room-page ps-page{% endblock %}{% block content %}<div class="ps">
 {% if market_state == 'free' %}
 <section class="pass-free narrow ps-hero" aria-labelledby="pass-title"><div class="ps-wrap ps-grid{% if not free_access_available %} ps-solo{% endif %}"><div class="ps-main">
 <p class="eyebrow">{% ui 'pass' %}</p><h1 id="pass-title">{% ui 'free_pass_title' %}</h1><span class="ps-matra" aria-hidden="true"></span>

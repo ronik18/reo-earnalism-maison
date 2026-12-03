@@ -1,0 +1,265 @@
+/* Earnalism Concept B+F: remaining pages (sign in/up, account, vault, learn, legal, status, checkout, staff).
+   No mock exists for these pages. They reuse the mock's vocabulary from design-review/prototypes/concept-bf
+   (finder fields, gold hairline rows, burgundy primary button, Cormorant headings, DM Sans UI) and /DESIGN.md tokens only.
+
+   Scope: every rule lives under .bfp (a wrapper each template adds inside <main>) so nothing leaks to other pages.
+   Tokens chain to Task 1's --bf-* tokens, then the legacy names, then the literal DESIGN.md value, so this file works
+   with or without the shared stylesheet. React islands (account, auth, billing, commerce, downloads, quiz,
+   support, onboarding, guardian) keep their class names (button, notice, narrow, fine, check-label, actions...) and are
+   restyled here, not in TSX. Doubled .bfp.bfp beats the older .room-page rules without !important. */
+
+.bfp{
+  --p-paper:var(--bf-paper,var(--paper,#FBF6EC));
+  --p-paper-deep:var(--bf-paper-deep,var(--paper-deep,#F1E6D2));
+  --p-binding:var(--bf-binding,var(--binding,#5A1426));
+  --p-binding-deep:var(--bf-binding-deep,var(--binding-deep,#3A0C18));
+  --p-ink:var(--bf-ink,var(--ink,#2A0B14));
+  --p-soft:var(--bf-ink-soft,var(--ink-soft,#5E4148));
+  --p-gold:var(--bf-gold-text,var(--gold-text,#7A5A1E));
+  --p-line:var(--bf-gold-line,var(--gold-line,#B58D3F));
+  --p-gutter:var(--bf-gutter,var(--gutter,clamp(16px,4vw,40px)));
+  --p-display:var(--bf-f-display,var(--f-display,'Cormorant Garamond','Noto Serif Bengali',Georgia,serif));
+  --p-ui:var(--bf-f-ui,var(--f-ui,'DM Sans','Noto Sans Bengali',system-ui,sans-serif));
+  --p-read:var(--bf-f-read,var(--f-read,'Source Serif 4','Noto Serif Bengali',Georgia,serif));
+  --p-shadow:0 18px 40px -24px rgba(42,11,20,.45);
+  --p-field:#FFFDF8;
+  max-width:1180px;margin:0 auto;padding:56px var(--p-gutter) 96px;
+  color:var(--p-ink);font-family:var(--p-ui);font-size:1.0625rem;line-height:1.65;box-sizing:border-box;
+}
+.bfp *,.bfp *::before,.bfp *::after{box-sizing:border-box}
+
+/* ---------- headings, eyebrow, gold rule ---------- */
+.bfp.bfp h1,.bfp.bfp h2,.bfp.bfp h3{font-family:var(--p-display);font-weight:500;letter-spacing:-.01em;line-height:1.1;color:var(--p-ink);margin:0}
+.bfp.bfp [lang=bn] h1,.bfp.bfp h1[lang=bn],.bfp.bfp h2[lang=bn],.bfp.bfp h3[lang=bn]{letter-spacing:normal;line-height:1.4}
+.bfp.bfp h1{font-size:clamp(2.5rem,5vw,4rem)}
+.bfp.bfp h2{font-size:clamp(1.5rem,2.4vw,1.875rem)}
+.bfp.bfp h3{font-size:1.25rem}
+.bfp.bfp .eyebrow{font:italic 500 1.1875rem/1.3 var(--p-display);letter-spacing:.01em;text-transform:none;color:var(--p-gold);margin:0 0 8px}
+.bfp.bfp .lead{font-size:1.1875rem;max-width:56ch;color:var(--p-ink);margin:16px 0 0}
+.bfp.bfp .fine,.bfp.bfp .muted{font-size:.9375rem;color:var(--p-soft);line-height:1.55}
+.bfp.bfp p{margin:0 0 14px}
+.bfp.bfp a{color:var(--p-binding);text-underline-offset:4px;text-decoration-thickness:1px}
+.bfp.bfp a:hover{text-decoration-thickness:2px}
+.bfp.bfp a.button,.bfp.bfp .actions>a:not(.button)::after{text-decoration:none}
+.bfp.bfp .actions>a:not(.button)::after,.bfp.bfp .unit-list a::after{display:none}
+.bfp.bfp .text-link{font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.bfp.bfp code{font:500 .9em var(--p-ui);background:var(--p-paper-deep);padding:1px 6px;border-radius:2px}
+.bfp.bfp :focus-visible{outline:3px solid var(--p-binding);outline-offset:2px;border-radius:2px}
+
+/* page head: eyebrow, display title, gold matra (short thick start + hairline) */
+.bfp.bfp .page-title,.bfp.bfp .collection-header{min-height:0;padding:0 0 28px;margin:0 0 40px;border:0;position:relative}
+.bfp.bfp .page-title::after,.bfp.bfp .collection-header::after{content:"";display:block;position:static;width:auto;height:3px;max-width:100%;margin:24px 0 0;opacity:1;background:linear-gradient(var(--p-line),var(--p-line)) 0 1px/100% 1px no-repeat,linear-gradient(var(--p-line),var(--p-line)) 0 0/56px 3px no-repeat}
+.bfp.bfp .page-title,.bfp.bfp .collection-header{padding-right:0}
+.bfp>h1:first-child{margin-bottom:12px}
+.bfp>h1:first-child+p{color:var(--p-soft);max-width:60ch}
+
+/* ---------- buttons ---------- */
+.bfp.bfp .button,.bfp.bfp button:not(.turn-btn):not(.turn-dot),.bfp.bfp input[type=submit]{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:2px;
+  border:1.5px solid var(--p-ink);background:transparent;color:var(--p-ink);font:600 1rem/1.1 var(--p-ui);text-decoration:none;cursor:pointer;
+}
+.bfp.bfp .button:hover,.bfp.bfp button:not(.turn-btn):not(.turn-dot):hover{background:var(--p-paper-deep);color:var(--p-ink)}
+.bfp.bfp .button:not(.secondary),.bfp.bfp [data-auth-form] button[type=submit],.bfp.bfp form button[type=submit].button{background:var(--p-binding);border-color:var(--p-binding);color:var(--p-paper)}
+.bfp.bfp .button:not(.secondary):hover{background:var(--p-binding-deep);border-color:var(--p-binding-deep);color:var(--p-paper)}
+.bfp.bfp .button.secondary{background:transparent;color:var(--p-ink);border-color:var(--p-ink)}
+.bfp.bfp .button.secondary:hover{background:var(--p-paper-deep)}
+.bfp.bfp button:disabled,.bfp.bfp .button[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.bfp.bfp button:disabled:hover{background:transparent}
+.bfp.bfp .button:not(.secondary):disabled:hover{background:var(--p-binding)}
+/* quiet buttons that are links */
+.bfp.bfp button.text-link:not(.turn-btn):not(.turn-dot),.bfp.bfp button[data-password-toggle]:not(.turn-btn):not(.turn-dot){border:0;background:none;padding:0 4px;min-height:44px;color:var(--p-binding);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;font-weight:600}
+.bfp.bfp button.text-link:not(.turn-btn):not(.turn-dot):hover,.bfp.bfp button[data-password-toggle]:not(.turn-btn):not(.turn-dot):hover{background:none;text-decoration-thickness:2px}
+.bfp.bfp .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0}
+
+/* ---------- fields (same as the mock's finder: ivory field, ink-soft hairline, 2px radius, 48px) ---------- */
+.bfp.bfp label{display:block;font:600 .875rem/1.4 var(--p-ui);margin:20px 0 6px;color:var(--p-ink)}
+.bfp.bfp input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]),.bfp.bfp select,.bfp.bfp textarea{
+  width:100%;min-height:48px;font:450 1rem var(--p-ui);color:var(--p-ink);background:var(--p-field);border:1px solid var(--p-soft);border-radius:2px;padding:0 12px;
+}
+.bfp.bfp textarea{padding:12px;min-height:140px;line-height:1.55}
+.bfp.bfp input:not([type=checkbox]):not([type=radio]):focus-visible,.bfp.bfp select:focus-visible,.bfp.bfp textarea:focus-visible{outline:3px solid var(--p-binding);outline-offset:2px}
+.bfp.bfp input[aria-invalid=true],.bfp.bfp select[aria-invalid=true],.bfp.bfp textarea[aria-invalid=true]{border-color:var(--p-binding);box-shadow:inset 3px 0 var(--p-binding)}
+.bfp.bfp input[type=checkbox],.bfp.bfp input[type=radio]{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--p-binding)}
+.bfp.bfp label.check-label,.bfp.bfp label.answer{display:flex;flex-wrap:nowrap;gap:12px;align-items:flex-start;font:450 1rem/1.5 var(--p-ui);margin:16px 0}
+.bfp.bfp fieldset{border:0;border-top:1px solid var(--p-line);margin:28px 0 0;padding:20px 0 0;min-width:0}
+.bfp.bfp legend{font:600 1.0625rem var(--p-ui);padding:0 12px 0 0;margin:0}
+.bfp.bfp .password-purpose{border-top:1px solid var(--p-line);margin:24px 0 8px;padding-top:4px}
+.bfp.bfp form p#auth-form-status:empty{display:none}
+.bfp.bfp .inline-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:24px}
+.bfp.bfp .inline-form label{margin:0;flex:1 1 240px}
+.bfp.bfp .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+
+/* ---------- notices ---------- */
+.bfp.bfp .notice,.bfp.bfp .error-notice{margin:16px 0;padding:14px 18px;background:var(--p-paper-deep);border:0;border-left:3px solid var(--p-line);border-radius:2px;color:var(--p-ink);font-size:1rem}
+.bfp.bfp .error-notice{border-left-color:var(--p-binding);font-weight:600}
+.bfp.bfp .notice p:last-child,.bfp.bfp .error-notice p:last-child{margin-bottom:0}
+.bfp.bfp .empty-state{padding:32px 0;border-top:1px solid var(--p-line);border-bottom:1px solid var(--p-line);color:var(--p-soft)}
+
+/* ---------- gold-hairline rows (mock's .way / .rule rows) ---------- */
+.bfp.bfp .unit-list{list-style:none;margin:20px 0 40px;padding:0;border-top:1px solid var(--p-line);counter-reset:u}
+.bfp.bfp .unit-list li{counter-increment:u;display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:16px;min-height:64px;padding:8px 4px;border-bottom:1px solid rgba(181,141,63,.55);font:500 1.125rem var(--p-ui)}
+.bfp.bfp .unit-list li::before{content:counter(u);font:500 1.75rem var(--p-display);color:var(--p-gold)}
+.bfp.bfp .unit-list a{text-decoration:none;font-weight:500;color:var(--p-ink);display:flex;min-height:44px;align-items:center}
+.bfp.bfp .unit-list a:hover{text-decoration:underline}
+.bfp.bfp .unit-list li:not(:has(a))::before{content:""}
+.bfp.bfp .unit-list li:not(:has(a)){grid-template-columns:minmax(0,1fr)}
+.bfp.bfp .stack{display:grid;gap:0;border-top:1px solid var(--p-line)}
+.bfp.bfp .stack>*{padding:18px 4px;border-bottom:1px solid rgba(181,141,63,.55)}
+
+/* ---------- auth slip ---------- */
+.bfp-auth{padding-top:48px}
+.bfp-auth .auth-panel,.bfp-auth>.narrow{max-width:560px;margin:0 auto;background:var(--p-paper-deep);border:1px solid var(--p-line);border-radius:2px;box-shadow:var(--p-shadow);padding:40px clamp(20px,5vw,48px) 36px;position:relative}
+.bfp-auth .auth-panel::before{content:"";position:absolute;inset:6px;border:1px solid rgba(181,141,63,.45);pointer-events:none;border-radius:1px}
+.bfp-auth .auth-panel>*{position:relative}
+.bfp-auth h1{font-size:clamp(2.25rem,5vw,3rem);margin-bottom:8px}
+.bfp-auth h1::after{content:"";display:block;height:3px;margin:20px 0 4px;background:linear-gradient(var(--p-line),var(--p-line)) 0 1px/100% 1px no-repeat,linear-gradient(var(--p-line),var(--p-line)) 0 0/56px 3px no-repeat}
+.bfp-auth [data-auth-form] button[type=submit]{width:100%;margin-top:20px}
+.bfp-auth .auth-links{margin-top:24px;padding-top:16px;border-top:1px solid var(--p-line);display:flex;flex-wrap:wrap;gap:4px 24px}
+.bfp-auth .auth-links p{margin:0 0 8px}
+.bfp-auth .choice-grid{display:grid;gap:12px;margin:16px 0}
+.bfp.bfp .choice-card{display:block;padding:20px 22px;background:var(--p-field);border:1px solid var(--p-line);border-radius:2px;color:var(--p-ink);text-decoration:none;box-shadow:var(--p-shadow)}
+.bfp.bfp .choice-card:hover{border-color:var(--p-binding)}
+.bfp.bfp details{margin:12px 0}
+.bfp.bfp details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--p-binding);text-underline-offset:4px}
+.bfp.bfp details[open] summary{margin-bottom:8px}
+.bfp-auth .account-google-choice{background:var(--p-field);border:1px solid var(--p-line);border-radius:2px;padding:0 16px}
+.bfp-auth .auth-assistance{margin-top:16px}
+
+/* ---------- account / settings: a ledger, heading left, content right ---------- */
+.bfp-settings #account-island>section,.bfp-settings>section{padding:36px 0;border-top:1px solid var(--p-line)}
+.bfp-settings #account-island>section:first-of-type{border-top:0;padding-top:8px}
+.bfp-settings #account-island{margin-top:8px}
+.bfp-settings #account-island>section h2,.bfp-settings>section h2{margin-bottom:12px}
+.bfp-settings #account-status:empty{display:none}
+.bfp-settings .narrow{max-width:520px}
+.bfp-settings article{padding:14px 0;border-top:1px solid rgba(181,141,63,.45)}
+.bfp-settings article:first-of-type{border-top:0}
+.bfp-settings article p{margin:0 0 10px}
+.bfp-settings form[data-sign-out]{margin:8px 0 40px;padding-top:28px;border-top:1px solid var(--p-line)}
+body[data-route=settings] .account-legal-links{display:flex;flex-wrap:wrap;gap:4px 24px;max-width:1180px;margin:-48px auto 0;padding:0 var(--bf-gutter,var(--gutter,clamp(16px,4vw,40px))) 64px;font:600 .9375rem var(--bf-f-ui,'DM Sans',system-ui,sans-serif)}
+body[data-route=settings] .account-legal-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--bf-binding,#5A1426)}
+@media (min-width:900px){
+  .bfp-settings #account-island>section,.bfp-settings>section{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);column-gap:56px;align-items:start}
+  .bfp-settings #account-island>section>h2,.bfp-settings>section>h2{grid-column:1;grid-row:1/span 40;position:sticky;top:24px;margin:0}
+  .bfp-settings #account-island>section>:not(h2),.bfp-settings>section>:not(h2){grid-column:2}
+  .bfp-settings #account-island>section>h2+*{margin-top:0}
+}
+
+#account-island>form#account-settings-form{display:block}
+.bfp-settings #account-island>form#account-settings-form{padding:36px 0;border-top:1px solid var(--p-line);max-width:none}
+
+/* ---------- vault: underline tabs like the header nav ---------- */
+.bfp.bfp .tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 32px;border-bottom:1px solid var(--p-line)}
+.bfp.bfp .tabs a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;text-decoration:none;font-weight:500;color:var(--p-ink);border-bottom:2px solid transparent;margin-bottom:-1px}
+.bfp.bfp .tabs a:hover{border-bottom-color:var(--p-line);text-decoration:none}
+.bfp.bfp .tabs a[aria-current=page]{border-bottom-color:var(--p-binding);font-weight:600}
+.bfp-vault #vault-content{min-height:240px}
+.bfp-vault #vault-status:empty{display:none}
+.bfp-vault #vault-items>*{display:block}
+.bfp-vault #vault-items a{font:500 1.375rem/1.25 var(--p-display);color:var(--p-ink);text-decoration:none}
+.bfp-vault #vault-items a:hover{text-decoration:underline}
+.bfp-vault #vault-more,.bfp-vault #vault-retry{margin-top:24px}
+
+/* ---------- learn: tracks as ruled rows ---------- */
+.bfp-learn .book-grid{list-style:none;margin:32px 0 0;padding:0;display:block;border-top:1px solid var(--p-line)}
+.bfp-learn .content-card{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) auto;gap:8px 32px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--p-line);background:none;box-shadow:none;border-radius:0}
+.bfp-learn .content-card h2{font-size:clamp(1.75rem,3vw,2.5rem);color:var(--p-binding)}
+.bfp-learn .content-card p{margin:0;max-width:52ch;color:var(--p-ink)}
+.bfp-learn .content-card .button{justify-self:end;white-space:nowrap}
+.bfp-learn .book-grid>p{padding:32px 0}
+.bfp-learn>a.button,.bfp-learn>.page-title+a.button{margin:0 0 8px}
+.bfp-learn>a.button.secondary:last-child{margin-top:32px}
+.bfp-track>a:first-child,.bfp-lesson>a:first-child,.bfp-certificate>a:first-child,.bfp-question .narrow>a:first-child{display:inline-flex;align-items:center;min-height:44px;font-weight:600;margin-bottom:12px}
+.bfp-track h2,.bfp-certificate h2{margin:40px 0 4px}
+.bfp-track .collection-header{margin-bottom:24px}
+
+/* ---------- lesson, question, quiz: reading measure ---------- */
+.bfp-lesson>*,.bfp-question .narrow{max-width:720px}
+.bfp-lesson .lesson-copy,.bfp-lesson .reading-text{font:400 1.125rem/1.75 var(--p-read);max-width:66ch;color:var(--p-ink)}
+.bfp-lesson .lesson-copy p{font:inherit;margin:0 0 1.1em}
+.bfp-lesson .quiz{margin-top:48px;padding-top:32px;border-top:1px solid var(--p-line)}
+.bfp-lesson .quiz h2{margin-bottom:8px}
+.bfp-lesson .answer{padding:12px 16px;background:var(--p-field);border:1px solid rgba(181,141,63,.6);border-radius:2px;margin:8px 0}
+.bfp-lesson .answer:has(input:checked){border-color:var(--p-binding);box-shadow:inset 3px 0 var(--p-binding)}
+.bfp-lesson #quiz-result{margin-top:16px}
+.bfp-lesson #quiz-result:focus-visible{outline:3px solid var(--p-binding);outline-offset:2px}
+.bfp-question .model-answer{margin:24px 0;border-top:1px solid var(--p-line);border-bottom:1px solid var(--p-line);padding:0 4px}
+.bfp-question .long-copy{font:400 1.125rem/1.75 var(--p-read);max-width:62ch}
+.bfp-question section article{padding:14px 0;border-top:1px solid rgba(181,141,63,.45)}
+.bfp-question h1{font-size:clamp(2rem,4vw,3rem)}
+
+/* certificate: a framed slip */
+.bfp-certificate>header{max-width:760px;margin:24px auto 0;padding:56px clamp(20px,6vw,64px) 40px;text-align:center;background:var(--p-paper-deep);border:1px solid var(--p-line);outline:1px solid rgba(181,141,63,.5);outline-offset:-10px;box-shadow:var(--p-shadow);border-radius:2px}
+.bfp-certificate>header::after{display:none}
+.bfp-certificate>header .lead{margin-inline:auto}
+.bfp-certificate>p,.bfp-certificate>.actions{max-width:760px;margin-inline:auto;text-align:center;justify-content:center}
+.bfp-certificate>a:first-child{max-width:760px;display:flex;margin-inline:auto}
+
+/* ---------- legal and long-form (privacy, terms, contact, guardian): readable measure ---------- */
+.bfp-legal .narrow,.bfp-legal .ornamental-panel{max-width:720px;margin:0;background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+.bfp-legal .ornamental-panel::before,.bfp-legal .ornamental-panel::after{display:none}
+.bfp-legal h1{font-size:clamp(2.5rem,5.4vw,4rem);margin:0 0 8px}
+.bfp-legal h1::after{content:"";display:block;height:3px;margin:24px 0 8px;max-width:720px;background:linear-gradient(var(--p-line),var(--p-line)) 0 1px/100% 1px no-repeat,linear-gradient(var(--p-line),var(--p-line)) 0 0/56px 3px no-repeat}
+.bfp-legal .lead{font-size:1.1875rem;color:var(--p-soft)}
+.bfp-legal section{margin-top:40px;padding-top:28px;border-top:1px solid rgba(181,141,63,.55)}
+.bfp-legal section h2{margin-bottom:12px}
+.bfp-legal section p{max-width:66ch}
+.bfp-legal p{max-width:66ch}
+.bfp-legal .notice{max-width:66ch}
+.bfp-legal .support-form{margin-top:24px}
+
+/* ---------- status, welcome, checkout, downloads ---------- */
+.bfp-status .status-panel,.bfp-checkout .narrow,.bfp-welcome .narrow{max-width:640px;margin:0;background:none;border:0;box-shadow:none;padding:0}
+.bfp-status{padding-top:80px}
+.bfp-status h1{font-size:clamp(2.75rem,6vw,4.5rem);margin-bottom:8px}
+.bfp-status .status-panel::before,.bfp-status .status-panel::after{display:none}
+.bfp-status .status-panel h1::after{content:"";display:block;height:3px;margin:24px 0 8px;background:linear-gradient(var(--p-line),var(--p-line)) 0 1px/100% 1px no-repeat,linear-gradient(var(--p-line),var(--p-line)) 0 0/56px 3px no-repeat}
+.bfp-status .actions{margin-top:24px}
+.bfp-status #support-island{margin-top:32px}
+.bfp-checkout h1,.bfp-welcome h1{font-size:clamp(2.5rem,5vw,3.75rem);margin-bottom:8px}
+.bfp-checkout #commerce-island{margin-top:32px;padding-top:24px;border-top:1px solid var(--p-line)}
+.bfp.bfp .offer-card{padding:24px;background:var(--p-paper-deep);border:1px solid var(--p-line);border-radius:2px;box-shadow:var(--p-shadow);margin:20px 0}
+.bfp.bfp .offer-card h2{font-size:1.75rem;margin-bottom:8px}
+.bfp.bfp .offer-price{font:500 1.75rem var(--p-display);color:var(--p-binding);margin:0 0 12px}
+.bfp-downloads .downloads-panel,.bfp-downloads .player-panel{margin-top:24px}
+.bfp-downloads #downloads-island{margin-top:24px;padding-top:8px;border-top:1px solid var(--p-line)}
+.bfp-downloads>h1+p{color:var(--p-soft)}
+.bfp.bfp .onboarding-panel{padding:28px;background:var(--p-paper-deep);border:1px solid var(--p-line);border-radius:2px;box-shadow:var(--p-shadow)}
+.bfp.bfp .onboarding-steps{list-style:none;padding:0;margin:16px 0;border-top:1px solid var(--p-line)}
+.bfp.bfp .onboarding-steps li{padding:12px 4px;border-bottom:1px solid rgba(181,141,63,.55)}
+
+/* ---------- staff review ---------- */
+.bfp-review .review-item{padding:16px 0;border-top:1px solid rgba(181,141,63,.45)}
+.bfp-review .review-facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 24px;margin:12px 0}
+.bfp-review .review-facts dt{color:var(--p-soft);font-size:.9375rem}
+.bfp-review .review-facts dd{margin:0;font-weight:500}
+.bfp-review .review-covers{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
+.bfp-review .review-covers img{display:block;max-width:100%;height:auto;box-shadow:var(--p-shadow)}
+
+/* ---------- standalone region page (no shared header) ---------- */
+body.launch-unavailable{background:var(--bf-paper,#FBF6EC);color:var(--bf-ink,#2A0B14)}
+.launch-unavailable .room-top{background:var(--bf-paper,#FBF6EC);border-bottom:1px solid rgba(181,141,63,.45);height:76px;overflow:hidden}
+.launch-unavailable .room-wrap{display:flex;align-items:center;max-width:1180px;margin:0 auto;padding:0 var(--bf-gutter,clamp(16px,4vw,40px));height:76px}
+.launch-unavailable .room-logo{display:block;flex:none}
+.launch-unavailable .room-logo img{display:block;width:auto;height:114px;margin:-23px 0 -27px -7px}
+.launch-unavailable .room-page{display:block}
+.bfp-region .ornamental-panel{max-width:720px;background:none;border:0;box-shadow:none;padding:0}
+.bfp-region h1{font-size:clamp(2.75rem,6vw,4.5rem)}
+.bfp-region h1::after{content:"";display:block;height:3px;margin:24px 0 8px;background:linear-gradient(var(--p-line),var(--p-line)) 0 1px/100% 1px no-repeat,linear-gradient(var(--p-line),var(--p-line)) 0 0/56px 3px no-repeat}
+.bfp-region .actions{gap:8px 24px}
+.bfp-region .actions a{display:inline-flex;align-items:center;min-height:44px}
+
+/* ---------- small screens ---------- */
+@media (max-width:900px){
+  .bfp{padding-top:36px;padding-bottom:72px}
+  .bfp-learn .content-card{grid-template-columns:minmax(0,1fr);gap:8px}
+  .bfp-learn .content-card .button{justify-self:start;margin-top:8px}
+  .bfp.bfp .form-grid{grid-template-columns:minmax(0,1fr)}
+  .bfp-status{padding-top:48px}
+}
+@media (max-width:600px){
+  .bfp-auth .auth-panel,.bfp-auth>.narrow{box-shadow:none}
+  .bfp.bfp .tabs a{padding:0 12px}
+  body[data-route=settings] .account-legal-links{margin-top:-32px}
+}
+@media (prefers-reduced-motion:reduce){.bfp *{transition:none!important;animation:none!important}}

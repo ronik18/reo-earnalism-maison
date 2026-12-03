@@ -11,7 +11,7 @@
 .bk .notice{margin:16px auto 0}
 
 /* The book: gilt-framed cover beside the title block, foil rule below */
-.bk .bk-book{padding:56px 0 88px;border-bottom:3px solid transparent;border-image:var(--k-foil) 1}
+.bk .bk-book{border-bottom:3px solid transparent;border-image:var(--k-foil) 1}
 .bk .bk-book>.bk-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;align-items:center}
 .bk .bk-cover{padding:10px;min-width:0}
 .bk .bk-art{margin:0}
@@ -23,7 +23,7 @@
 .bk .eyebrow{font:italic 500 1.1875rem/1.3 var(--k-display);letter-spacing:.01em;text-transform:none;color:var(--k-gold-text);margin:0}
 .bk h1{font-family:var(--k-display);font-weight:500;letter-spacing:-.01em;line-height:1.05;font-size:clamp(2.5rem,6vw,5rem);margin:16px 0 8px;color:var(--k-ink);text-wrap:balance}
 .bk h1[lang=bn]{line-height:1.4;font-size:clamp(2.25rem,5vw,4rem)}
-.bk .bk-by{font-size:1.1875rem;color:var(--k-soft);margin:0}
+.bk h1+p{font-size:1.1875rem;color:var(--k-soft);margin:0}
 .bk .bk-sum{font:400 1.375rem/1.55 var(--k-display);margin:28px 0 8px;max-width:34ch;color:var(--k-ink)}
 .bk .bk-sum[lang=bn]{font-family:var(--bf-f-bn,'Noto Serif Bengali',serif);line-height:1.8;font-size:1.25rem}
 .bk .fine{font:400 .9375rem/1.5 var(--k-ui);color:var(--k-soft);margin:8px 0 0}
@@ -41,12 +41,11 @@
 
 /* Actions: Read / Play story as buttons; save and share are quiet */
 .bk .bk-acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 0}
-.bk .button,.bk .bk-acts button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:2px;border:1px solid var(--k-binding);background:var(--k-binding);color:var(--k-paper);font:600 1rem/1 var(--k-ui);text-decoration:none;cursor:pointer}
+.bk .button,.bk .bk-acts>button:not(.turn-btn):not(.turn-dot){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:2px;border:1px solid var(--k-binding);background:var(--k-binding);color:var(--k-paper);font:600 1rem/1 var(--k-ui);text-decoration:none;cursor:pointer}
 .bk .button:hover{background:var(--k-binding-deep);border-color:var(--k-binding-deep)}
-.bk .button.secondary,.bk .bk-acts button,.bk .bk-acts>a:not(.button){background:transparent;color:var(--k-ink);border-color:var(--k-ink)}
-.bk .button.secondary:hover,.bk .bk-acts button:hover{background:var(--k-deep)}
-.bk .bk-acts>a:not(.button){display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid var(--k-ink);border-radius:2px;font-weight:600;text-decoration:none}
-.bk .bk-acts>a:not(.button):hover{background:var(--k-deep)}
+.bk .button.secondary,.bk .bk-acts>button:not(.turn-btn):not(.turn-dot){background:transparent;color:var(--k-ink);border-color:var(--k-ink)}
+.bk .button.secondary:hover,.bk .bk-acts>button:not(.turn-btn):not(.turn-dot):hover{background:var(--k-deep)}
+.bk .title-layout .bk-acts>a:not(.button):not(.text-link){display:inline-flex;align-items:center;color:var(--k-binding);font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:9px 0;margin:-9px 0}
 .bk [role=status]{margin:8px 0 0;font-size:.9375rem;color:var(--k-soft)}
 .bk [role=status]:empty{display:none}
 .bk :is(a,button,summary):focus-visible{outline:3px solid var(--k-binding);outline-offset:2px}
@@ -85,3 +84,9 @@
   .bk .unit-list a,.bk .unit-list span:not(.fine){font-size:1.25rem}
 }
 @media (prefers-reduced-motion:reduce){.bk *{transition:none!important;animation:none!important}}
+
+/* Full-bleed page: main drops the room's 1200px box so the bands run edge to edge */
+main.bk-main{max-width:none;margin:0;padding:0;min-height:0}
+.bk .title-layout{display:block;gap:0;margin:0;padding:56px 0 88px}
+.bk .bk-book>.bk-wrap{padding-block:0}
+@media (max-width:900px){.bk .title-layout{padding:32px 0 56px}}
