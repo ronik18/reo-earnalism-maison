@@ -81,12 +81,18 @@ def _script_path(outline_path, e) -> Path:
 
 
 def scripts_sha256(outline_path) -> str:
-    """sha256 over the outline bytes, then each episode script's bytes in episode order: what the sign-off binds."""
+    """What the sign-off binds: sha256 over one framed record per file, the outline then each episode script in episode
+    order. A record is `<label>\\0<byte length>\\0<sha256 of the bytes>\\n` where the label is `outline` or the script's path
+    inside the outline's folder, so moving bytes from one script to another (or renaming a script) changes the hash."""
     d = parse_outline(outline_path)
     h = hashlib.sha256()
-    h.update(Path(outline_path).read_bytes())
+
+    def frame(label: str, data: bytes) -> None:
+        h.update(f"{label}\0{len(data)}\0{hashlib.sha256(data).hexdigest()}\n".encode("utf-8"))
+
+    frame("outline", Path(outline_path).read_bytes())
     for e in d["episodes"]:
-        h.update(_script_path(outline_path, e).read_bytes())
+        frame(Path(e["script"]).as_posix(), _script_path(outline_path, e).read_bytes())
     return h.hexdigest()
 
 
@@ -117,9 +123,12 @@ def parse_script(text: str, sources_by_n: dict, name: str = "script") -> tuple[l
             "\n".join(" ".join(MARKER.sub("", ln).split()) for ln in b["text"].split("\n"))
         if ns:
             cites[i] = [{"n": n, "ref": sources_by_n[n]} for n in dict.fromkeys(ns)]
-        elif b["kind"] == "paragraph" and i not in story_blocks:
+        elif i not in story_blocks:
+            # paragraphs, verse blocks (`>`) and headings are all spoken or titled text that can carry a claim: none may
+            # go uncited unless the owner marks it narrative framing
+            what = {"paragraph": "a paragraph", "verse": "a verse block", "heading": "a heading"}[b["kind"]]
             words = " ".join(b["text"].split()[:6])
-            raise ValueError(f"{name} line {b['line']}: a paragraph with no citation (\"{words}...\"); cite a source "
+            raise ValueError(f"{name} line {b['line']}: {what} with no citation (\"{words}...\"); cite a source "
                              "[n] or mark narrative framing with <!-- story --> above it")
     return blocks, cites
 

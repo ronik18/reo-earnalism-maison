@@ -213,3 +213,46 @@ def test_no_title_literals_in_series():
     src = Path(series.__file__).read_text(encoding="utf-8").lower()
     for word in ("giant", "selfish", "wilde", "thakurda", "tides"):
         assert word not in src
+
+
+def test_scripts_sha_changes_when_bytes_move_between_scripts(work):
+    before = series.scripts_sha256(work / "outline.md")
+    a, b = work / "episodes" / "01.md", work / "episodes" / "02.md"
+    ta, tb = a.read_bytes(), b.read_bytes()
+    cut = len(ta) - 5
+    a.write_bytes(ta[:cut])
+    b.write_bytes(ta[cut:] + tb)           # the concatenation of the two scripts is byte-identical
+    assert a.read_bytes() + b.read_bytes() == ta + tb
+    assert series.scripts_sha256(work / "outline.md") != before
+
+
+def test_scripts_sha_is_path_independent_of_the_folder(work, tmp_path):
+    other = tmp_path / "elsewhere"
+    shutil.copytree(work, other)
+    assert series.scripts_sha256(work / "outline.md") == series.scripts_sha256(other / "outline.md")
+
+
+def test_verse_block_without_citation_refused(work):
+    p = work / "episodes" / "01.md"
+    p.write_text(p.read_text(encoding="utf-8") + "\n> The sea comes in\n> and the sea goes out\n", encoding="utf-8")
+    with pytest.raises(ValueError) as e:
+        _build(work)
+    assert "episodes/01.md" in str(e.value) and "line 13" in str(e.value) and "verse" in str(e.value)
+
+
+def test_verse_block_with_citation_or_story_is_accepted(work):
+    p = work / "episodes" / "01.md"
+    p.write_text(p.read_text(encoding="utf-8") + "\n> The sea comes in [2]\n> and the sea goes out\n", encoding="utf-8")
+    assert _build(work)["doc"]["units"]
+    p.write_text(p.read_text(encoding="utf-8") + "\n<!-- story -->\n> a refrain\n", encoding="utf-8")
+    assert _build(work)["doc"]["units"]
+
+
+def test_heading_with_claim_without_citation_refused(work):
+    p = work / "episodes" / "02.md"
+    p.write_text("## The moon causes two tides a day\n\n" + p.read_text(encoding="utf-8"), encoding="utf-8")
+    with pytest.raises(ValueError) as e:
+        _build(work)
+    assert "episodes/02.md" in str(e.value) and "line 1" in str(e.value) and "heading" in str(e.value)
+    p.write_text(p.read_text(encoding="utf-8").replace("## The moon causes two tides a day", "## The moon causes two tides a day [2]", 1), encoding="utf-8")
+    assert _build(work)["doc"]["units"]
