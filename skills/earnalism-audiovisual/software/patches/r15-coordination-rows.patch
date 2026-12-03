@@ -1,0 +1,15 @@
+diff --git a/docs/COORDINATION.md b/docs/COORDINATION.md
+index a4c63e0..0d5f494 100644
+--- a/docs/COORDINATION.md
++++ b/docs/COORDINATION.md
+@@ -115,3 +115,10 @@ Recorded 1 Dec 2026 (episodic films design §9, `docs/superpowers/specs/2026-11-
+   branches' normal merge, and root tells the audiovisual lane when a review has landed.
+ - **The episode cue list contract** is `contracts/film-episodes.schema.json` (`earnalism.audiovisual-film-episodes.v1`)
+   with its golden example and cases beside it. Root owns it; eav writes to it, library validates it, the player reads it.
++
++## Audiovisual make P5 hand-offs (owner requests R15, R16)
++
++- **Rubric report and promo drafts: the audiovisual lane's.** `make/review/rubric-<film>.json` and `make/promo/<lang>/draft-NNN/` are written by `eav make`; the lane edits `eav/rubric.py`, `eav/promo.py` and `eav/makereview.py`. The rubric is a proposal: the owner sees its items (R16) before it binds a real title.
++- **Waiver: owner only.** `eav make-review --slot rubric` records `make/rubric_waived` for a waivable item of exactly one report sha256; `make` never runs it or writes its events. A `label.*` item is never waivable.
++- **Promo review: per language.** `eav make-review --slot promo --lang L` records `make/promo_reviewed` bound to that draft manifest; one owner review per language blocks G6 and is not inherited.
++- **Drafts stay local.** Contract: `contracts/promo-draft.md` (R14). One draft set per film (`film-01`) is pending for multi-film titles. Any upload, staging or post of a draft is root's provider step after G6.
