@@ -2,7 +2,7 @@
 {% block main_class %}room-home{% endblock %}
 {% block content %}
 {% if request.user.is_authenticated %}
-<section class="room-band room-member" aria-label="Your reading">
+<section class="room-band room-member" aria-label="Your reading" hidden>
   <div class="room-wrap"><p class="room-kicker">Welcome back</p><h1 class="room-h1 room-h1-sm">Your evening, a little deeper.</h1>
     <div id="home-island"><p role="status">{% ui 'loading' %}</p><a href="{% url 'web:vault' ui_locale %}">{% ui 'vault' %}</a></div></div>
 </section>

@@ -86,6 +86,8 @@ class RoomHomeTests(TestCase):
         page = self.html()
         self.assertIn("home-island", page)
         self.assertNotIn("Start reading free", page)
+        # The band ships hidden; the client reveals it only when there is something to resume.
+        self.assertRegex(page, r'<section class="room-band room-member"[^>]*\shidden>')
 
     def test_every_room_asset_is_in_the_static_tree(self):
         page = self.html()

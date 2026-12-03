@@ -120,6 +120,7 @@ body.room .room-page a.room-btn-gold{color:var(--burgundy-deep)}
 
 /* member continue island */
 .room-member{padding-bottom:24px}
+.room-member[hidden]{display:none}
 .room-member .member-home{background:var(--paper),#FFFDF8;border:1px solid rgba(184,145,63,.28);border-radius:8px;padding:28px;box-shadow:var(--card-shadow)}
 .room-member .section-heading h2{font-size:1.8rem}
 .room-member .eyebrow{font-size:.8125rem;font-weight:600;color:var(--gold-text);margin:0 0 6px}
