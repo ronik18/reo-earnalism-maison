@@ -7,7 +7,8 @@ from .services import bind_device
 def on_login(sender,request,user,**kwargs):
     bind_device(request,user)
     from core.funnel import count_auth_completed
-    count_auth_completed(request,user)
+    if not (user.is_staff or user.is_superuser):  # the funnel counts member sign-ins, not operator ones
+        count_auth_completed(request,user)
     evidence=getattr(request,'_maison_admin_password_consent',None)
     if evidence is not None:
         from .password_consent import record_password_purpose_consent

@@ -56,15 +56,31 @@ class PassInterestApiTests(TestCase):
         self.assertIn(self.put({"choice": "audio", "notify": True, "email": "x@y.z"}).status_code, (400, 422))
 
     def test_account_deletion_removes_pass_interest(self):
-        from accounts import privacy
-        import inspect
-        PassInterest.objects.create(user=self.user, choice="audio", notify=False)
-        self.assertIn("PassInterest", inspect.getsource(privacy.delete_account))
+        """Runs the real deletion job, not a read of its source."""
+        from django.utils import timezone
+        from accounts.privacy import delete_account
+        from core.models import OutboxJob
+        PassInterest.objects.create(user=self.user, choice="audio", notify=True)
+        other = User.objects.create_user("other@example.com", PASS, is_verified=True)
+        PassInterest.objects.create(user=other, choice="both", notify=False)
+        job = OutboxJob.objects.create(kind="privacy_delete", actor=self.user, dedupe_key=uuid.uuid4().hex, payload={},
+                                       not_before=timezone.now())
+        self.assertEqual(delete_account(job)["status"], "anonymised")
+        self.assertFalse(PassInterest.objects.filter(user=self.user).exists())
+        self.assertTrue(PassInterest.objects.filter(user=other).exists())
 
     def test_export_includes_pass_interest(self):
-        from accounts import privacy
-        import inspect
-        self.assertIn("pass_interest", inspect.getsource(privacy._write_export))
+        """Runs the real export writer and reads the file back."""
+        import tempfile
+        import time
+        from accounts.privacy import _write_export
+        PassInterest.objects.create(user=self.user, choice="parts", notify=True)
+        other = User.objects.create_user("other@example.com", PASS, is_verified=True)
+        PassInterest.objects.create(user=other, choice="neither", notify=False)
+        with tempfile.TemporaryFile() as handle:
+            _write_export(self.user, handle, time.monotonic() + 30)
+            exported = json.loads(handle.read())
+        self.assertEqual([(r["choice"], r["notify"]) for r in exported["pass_interest"]], [("parts", True)])
 
 
 class PassEventWhitelistTests(TestCase):
