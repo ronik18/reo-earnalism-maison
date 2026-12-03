@@ -287,9 +287,9 @@ def _voices_of_existing(root, lang) -> dict:
 def credits_by_voice(root, proposal, langs) -> list:
     """[{lang, label, voice_id, credits}]: the characters each voice speaks, from eleven.scene_text and the cast's
     segments (a character segment is its speaker's, every other character is the narrator's), plus the spoken frames
-    and the translated text, which the narrator reads. Their sum is makequote's ElevenLabs credits for the priced
-    languages. An incomplete proposal cannot be priced."""
-    from . import cli, makequote
+    and a derived language's first pass (makequote.derived_first_pass), which the narrator reads. Their sum is
+    makequote's ElevenLabs credits for the priced languages. An incomplete proposal cannot be priced."""
+    from . import cli, langtext, makequote
     root = Path(root)
     rec, plan, source = eleven._root_inputs(root)
     src = plan["language"]
@@ -331,11 +331,13 @@ def credits_by_voice(root, proposal, langs) -> list:
                 add(lang, nlabel, nid, len(text) - spoken)
             frames, _ = makequote._frames(source, cfg, lang)
         else:
-            doc = (source.get("translations") or {}).get(lang)
-            if not (isinstance(doc, dict) and makequote._translation_chars(doc)):
+            if langtext.translation(source, lang) is None:
                 continue
-            add(lang, nlabel, nid, makequote._translation_chars(doc))
-            frames, _ = makequote._frames(doc, {}, lang)
+            try:   # the derived row of the quote: the child's first pass (the narrator's: a child has no cast)
+                add(lang, nlabel, nid, makequote.derived_first_pass(source, plan, lang))
+            except langtext.Unaligned:
+                pass
+            continue
         add(lang, nlabel, nid, sum(len(v) for v in frames.values()))
     return [{"lang": lang, "label": label, "voice_id": vid, "credits": n}
             for (lang, label, vid), n in sorted(totals.items(), key=lambda kv: (kv[0][0], str(kv[0][1])))]

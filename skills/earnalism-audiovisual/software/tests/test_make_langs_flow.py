@@ -18,8 +18,8 @@ from unittest import mock
 import numpy as np
 import pytest
 
-from eav import (cli, eleven, episodes as episodes_mod, langtext, make, makestate, narration_bundle, narrorder,
-                 orchestrate, quality, shotplan, text as text_mod)
+from eav import (cli, eleven, episodes as episodes_mod, langtext, make, makequote, makestate, narration_bundle,
+                 narrorder, orchestrate, quality, shotplan, text as text_mod)
 from eav.record import Record, sha256_file
 
 from tests._makeharness import OWNER, Harness, _in_process, network_blocked, no_network  # noqa: F401
@@ -28,7 +28,7 @@ from tests.test_p4_characterization import frozen
 
 EN = "en"
 CLEAN = 92.0
-REDO_SHARE = 0.15   # as production rates.json; the en row's first pass needs a few characters more than it prices
+REDO_SHARE = 0.15   # as production rates.json (the tests state it; the en first pass fits the quote without it)
 WORDS = ("the old man walked along a quiet river bank under evening light while children played near his "
          "house").split()
 
@@ -218,14 +218,16 @@ def lang_of(h):
     return (makestate.load(h.root)["waiting"] or {}).get("lang")
 
 
-def source_to_g5(tmp_path, source=bnen):
-    """The thakurda title (bn source, en derived) walked to the owner's G5 of the source, as the goldens walk it."""
+def source_to_g5(tmp_path, source=bnen, share=REDO_SHARE):
+    """The thakurda title (bn source, en derived) walked to the owner's G5 of the source, as the goldens walk it.
+    `share`: the owner's redo share in the tmp rates.json (decided with the quote at G2); None leaves it out."""
     h = Harness(tmp_path, "thakurda", ["bn", EN])
     if source is not None:
         h.source.write_text(json.dumps(source(json.loads(h.source.read_text(encoding="utf-8"))), ensure_ascii=False),
                             encoding="utf-8")
-    rates = json.loads(h.rates.read_text(encoding="utf-8"))   # the owner's redo share, decided with the quote at G2
-    h.rates.write_text(json.dumps({**rates, "eleven_redo_share": REDO_SHARE}), encoding="utf-8")
+    if share is not None:
+        rates = json.loads(h.rates.read_text(encoding="utf-8"))
+        h.rates.write_text(json.dumps({**rates, "eleven_redo_share": share}), encoding="utf-8")
     rows = h.drive(until_gate="G5", max_runs=60)
     assert (rows[-1]["stage"], rows[-1]["gate"], rows[-1]["waiting_on"]) == ("watch", "G5", "owner"), rows[-1]
     as_imported(h)
@@ -581,3 +583,29 @@ def test_unaligned_text_is_roots_wait_and_never_guessed(tmp_path, no_network):
     assert not (h.root / langtext.CHILD_DIR).exists()
     held = make._lane(h.root, rec, "xx", {}, None, h.rates, None, "CMD")
     assert (held.status, held.stage, held.act) == ("held_no_text", None, None)
+
+
+def test_quote_credits_equal_first_pass_order_chars_for_derived_language(walked):
+    """The en row the owner decided is exactly what the child's first-pass order carries: every take and frame of the
+    child's own takes plan, none more (so the first pass always fits the approved allowance)."""
+    h, croot = walked["h"], walked["croot"]
+    q = json.loads((h.root / "make" / "quote.json").read_text(encoding="utf-8"))
+    en_row = next(r for r in q["langs"] if r["lang"] == EN)
+    first = [d for d, _ in narrorder.read_all(croot.child) if d["kind"] == "first"]
+    assert len(first) == 1
+    assert sum(t["chars_untagged"] for t in first[0]["takes"]) == en_row["credits"]
+    _, plan = croot.plan()
+    assert sum(e["chars"] for e in list(plan["takes"]) + list(plan["frames"])) == en_row["credits"]
+
+
+def test_derived_first_pass_fits_the_quote_without_a_redo_share(tmp_path, no_network):
+    """No eleven_redo_share at all: the en first pass is still ordered (never a requote), within the decided row."""
+    h, _ = source_to_g5(tmp_path, share=None)
+    assert makequote.REDO_SHARE_KEY not in json.loads(h.rates.read_text(encoding="utf-8"))
+    h.actors.owner("G5")
+    croot = ChildRoot(h)
+    row = lane_walk(h, croot, stop=lambda r: True)[0]
+    assert (row["stage"], row["gate"], row["waiting_on"], row["lang"]) == ("narration", None, "root", EN), row["next"]
+    assert "voices order make/narration/order-001.json" in row["next"]
+    [order] = [d for d, _ in narrorder.read_all(croot.child)]
+    assert sum(t["chars_untagged"] for t in order["takes"]) <= order["max_credits"] == order["room"]["allowance"]

@@ -22,7 +22,7 @@ import math
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import autocast, budget, cli, eleven, filmestimate, makeinputs, makestate, scorearc, text
+from . import autocast, budget, cli, eleven, filmestimate, langtext, makeinputs, makestate, scorearc, text
 from .record import Record, sha256_file
 
 SCHEMA = "eav.make-quote/1"
@@ -91,8 +91,37 @@ def _frames(doc: dict, config: dict, label: str):
     return out, [f"{label} {k}" for k in eleven.FRAME_UNITS if k not in out]
 
 
-def _translation_chars(doc: dict) -> int:
-    return sum(len(_norm(p.get("text"))) for u in doc.get("units") or [] for p in u.get("paragraphs") or [])
+def _first_pass_frames(tr: dict) -> dict:
+    """The spoken frames of a derived language exactly as its child's split-takes voices them: the title and author of
+    translations[lang] (else its first unit's), the closing only as translations[lang] gives it (make._child_config
+    passes nothing else), each as given (no normalisation: split-takes bills them so)."""
+    units = tr.get("units") or []
+    first = units[0] if units and isinstance(units[0], dict) else {}
+    got = {"title": tr.get("title") or first.get("title"), "author": tr.get("author") or first.get("author"),
+           "closing": tr.get("closing")}
+    return {k: str(v) for k, v in got.items() if str(v or "").strip()}
+
+
+def derived_first_pass(source: dict, plan: dict, lang: str) -> int:
+    """The characters the first-pass orders of derived language `lang` carry, summed over the films: the takes
+    eleven.scene_takes cuts from langtext.derived_plan (the plan lang-root writes; whole takes, block joins inside a take
+    counted and the whitespace between two takes not, as narrorder orders them) at the narrator's measured cps, plus the
+    spoken frames each film's takes plan repeats. Without a measured cps the scene text is counted whole (never fewer
+    characters than any cut). langtext.Unaligned when the text cannot be laid onto the plan; no cast in a child root."""
+    tr = langtext.translation(source, lang)
+    dplan = langtext.derived_plan(plan, tr, lang)
+    frames = sum(len(v) for v in _first_pass_frames(tr).values())
+    try:
+        cps = eleven.narrator_cps(lang)
+    except ValueError:
+        cps = None
+    total = 0
+    for f in dplan["plan"]["films"]:
+        for sc in f["scenes"]:
+            total += (len(eleven.scene_text(sc, lang)[0]) if cps is None else
+                      sum(t["chars"] for t in eleven.scene_takes(sc, lang, {}, lambda p: "narrator", cps)))
+        total += frames
+    return total
 
 
 def _langs(codes, source_lang) -> list:
@@ -199,15 +228,20 @@ def quote(root, langs, rates_path, *, eleven_ledger, monthly_credits=None, confi
             rows.append({"lang": lang, "role": "source", "ai_translation": False, "label": None,
                          "credits": source_credits})
             continue
-        doc = (source.get("translations") or {}).get(lang)
+        doc = langtext.translation(source, lang)
         row = {"lang": lang, "role": "translation", "ai_translation": True, "label": AI_LABEL}
-        if isinstance(doc, dict) and _translation_chars(doc):
-            tf, tgone = _frames(doc, {}, lang)
-            row["credits"] = _translation_chars(doc) + sum(len(v) for v in tf.values())
-            missing += [f"the spoken {m}" for m in tgone]
-        else:
+        if doc is None:
             row.update(credits=None, status=PENDING)
             missing.append(f"the {lang} text (the AI translation, P4): its credits are not quoted")
+            rows.append(row)
+            continue
+        try:   # exactly what the child's first-pass orders will carry (one visual set: no picture is priced here)
+            row["credits"] = derived_first_pass(source, plan, lang)
+        except langtext.Unaligned as e:
+            row.update(credits=None, status="unaligned")
+            missing.append(f"the {lang} text cannot be laid onto the source plan ({e}): its credits are not quoted")
+        else:
+            missing += [f"the spoken {m}" for m in _frames(doc, {}, lang)[1]]
         rows.append(row)
     credits = sum(r["credits"] for r in rows if r["credits"] is not None)
     for r in rows:   # the owner's redo share (rates.json), only when it has one: no key, no change to the quote

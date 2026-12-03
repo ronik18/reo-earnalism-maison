@@ -427,6 +427,28 @@ def _balanced(run_text: str, cps: float, min_s: float, max_s: float) -> list:
     return out
 
 
+def scene_takes(sc: dict, lang: str, cast_units: dict, voice_of, cps: float, min_s=MIN_S, max_s=MAX_S) -> list:
+    """The takes of one scene exactly as split_takes writes them (pure): each take's text, its `join_before` (the
+    whitespace between two takes, never voiced) and its `chars` (the characters an order bills). `voice_of(piece)` is
+    the voice label of a piece (narrator for every piece without a cast)."""
+    text, pieces = _pieces(sc, lang, cast_units)
+    takes, prev_end, n = [], 0, 0
+    for run in _runs(pieces, voice_of):
+        groups = _cut_run(text, run, cps, min_s, max_s) if run["voice"] == "narrator" else [run["pieces"]]
+        for g in groups:
+            n += 1
+            a, b = g[0]["start"], g[-1]["end"]
+            takes.append({"take_id": f"{sc['scene_id']}-t{n:02d}", "scene": sc["scene_id"],
+                          "voice": run["voice"], "role": run["role"], "speaker": run["speaker"],
+                          "spans": [{"unit_key": p["unit_key"], "segment": p["segment"]} for p in g],
+                          "join_before": text[prev_end:a], "text": text[a:b], "chars": b - a,
+                          "est_s": round((b - a) / cps, 1)})
+            prev_end = b
+    if "".join(t["join_before"] + t["text"] for t in takes) + text[prev_end:] != text:
+        raise ValueError(f"the takes of {sc['scene_id']} do not join back to its text")
+    return takes
+
+
 def split_takes(root, target: str, out, min_s=MIN_S, max_s=MAX_S, cps=None, title=None, author=None,
                 closing=None) -> dict:
     """Write <out>/<take_id>.txt, <out>/frames/{title,author,closing}.txt and <out>/takes-plan.json (refused when
@@ -461,22 +483,7 @@ def split_takes(root, target: str, out, min_s=MIN_S, max_s=MAX_S, cps=None, titl
 
     takes = []
     for sc in scenes:
-        text, pieces = _pieces(sc, lang, (cast or {}).get("units") or {})
-        prev_end, n = 0, 0
-        for run in _runs(pieces, voice_of):
-            groups = _cut_run(text, run, cps, min_s, max_s) if run["voice"] == "narrator" else [run["pieces"]]
-            for g in groups:
-                n += 1
-                a, b = g[0]["start"], g[-1]["end"]
-                takes.append({"take_id": f"{sc['scene_id']}-t{n:02d}", "scene": sc["scene_id"],
-                              "voice": run["voice"], "role": run["role"], "speaker": run["speaker"],
-                              "spans": [{"unit_key": p["unit_key"], "segment": p["segment"]} for p in g],
-                              "join_before": text[prev_end:a], "text": text[a:b], "chars": b - a,
-                              "est_s": round((b - a) / cps, 1)})
-                prev_end = b
-        mine = [t for t in takes if t["scene"] == sc["scene_id"]]
-        if "".join(t["join_before"] + t["text"] for t in mine) + text[prev_end:] != text:
-            raise ValueError(f"the takes of {sc['scene_id']} do not join back to its text")
+        takes += scene_takes(sc, lang, (cast or {}).get("units") or {}, voice_of, cps, min_s, max_s)
     labels = ["narrator"] + sorted({t["voice"] for t in takes} - {"narrator"})
     voices = {label: _roster_voice(roster, lang, label) for label in labels}
     frames = _frames(root, source, lang, title, author, closing)

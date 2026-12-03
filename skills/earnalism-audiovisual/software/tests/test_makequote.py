@@ -189,18 +189,82 @@ def test_translation_lang_makes_quote_incomplete(t, eled):
     assert got["eleven"]["credits"] == got["langs"][1]["credits"] and got["langs"][1]["role"] == "source"
 
 
-def test_translation_text_in_the_export_is_counted(t, eled):
+BN_TR = {"title": "বাগান", "author": "লেখক", "closing": "শেষ।"}
+
+
+def _bn_placeholder(text):
+    """A Bengali placeholder of an English paragraph: every letter a Bengali letter, every space and mark kept (a full
+    stop becomes a danda), so the sentences and blocks fall where the source's do."""
+    import re
+    return re.sub(r"[A-Za-z]", "ক", text).replace(".", "।")
+
+
+def with_bn_translation(t, repeat=1, **over):
+    """The Title's source.json with a cleared translations.bn whose paragraphs keep the source's units and anchors
+    (`repeat`: each prose paragraph's sentences said that many times, so a scene is cut into several takes)."""
     src = json.loads((t.root / "source.json").read_text())
-    src["translations"] = {"bn": {"title": "T", "author": "A", "closing": "C",
-                                   "units": [{"paragraphs": [{"text": "abc def"}, {"text": "gh"}]}]}}
-    (t.root / "source.json").write_text(json.dumps(src), encoding="utf-8")
+
+    def text(p):
+        one = _bn_placeholder(p["text"])
+        return one if p["kind"] == "heading" else " ".join([one] * repeat)
+    src["translations"] = {"bn": {**BN_TR, **over, "units": [
+        {"unit_id": u["unit_id"], "paragraphs": [{"anchor_id": p["anchor_id"], "kind": p["kind"], "text": text(p)}
+                                                 for p in u["paragraphs"]]}
+        for u in src["units"]]}}
+    (t.root / "source.json").write_text(json.dumps(src, ensure_ascii=False), encoding="utf-8")
+    return src
+
+
+def first_pass_of_child(t, lang="bn"):
+    """The characters the derived language's first-pass order carries, from the real lang-root and the real split-takes
+    on the child root (the frames as make passes them from the child's source.json): every take and frame of every
+    film, as narrloop orders them."""
+    assert run("lang-root", "--root", t.root, "--lang", lang)[0] == 0
+    child = t.root / "langs" / lang
+    src = json.loads((child / "source.json").read_text(encoding="utf-8"))
+    total = 0
+    for i, _ in enumerate(cli._plan(Record.load(child))["plan"]["films"], 1):
+        plan = eleven.split_takes(child, cli._film_target(i), t.d / f"takes-{lang}-{i}",
+                                  **{k: str(src[k]) for k in ("title", "author", "closing")})
+        total += sum(e["chars"] for e in list(plan["takes"]) + list(plan["frames"]))
+    return total
+
+
+def test_translation_text_in_the_export_is_counted(t, eled):
+    src = with_bn_translation(t)
     for sid in t.sids:
         t.timing(sid)
     got = q(t, eled, langs=("en", "bn"))
     bn = got["langs"][1]
-    assert bn["credits"] == len("abc def") + len("gh") + 3 and "status" not in bn and bn["label"] == "AI translation"
+    joined = sum(len(p["text"]) for u in src["translations"]["bn"]["units"] for p in u["paragraphs"])
+    assert bn["credits"] > joined + sum(len(v) for v in BN_TR.values())   # the block joins the takes carry count too
+    assert "status" not in bn and bn["label"] == "AI translation"
     assert got["eleven"]["credits"] == got["langs"][0]["credits"] + bn["credits"] and got["complete"] is True
     assert any("AI translation" in line for line in makequote.text_lines(got))
+
+
+def test_quote_credits_equal_first_pass_order_chars_for_derived_language(t, eled):
+    """The derived row is exactly what the child's first-pass order will carry: the takes split-takes cuts from the
+    child's plan (block joins inside a take counted, the joins between takes not) plus the spoken frames."""
+    with_bn_translation(t, repeat=12)
+    got = q(t, eled, langs=("en", "bn"))
+    bn = next(r for r in got["langs"] if r["lang"] == "bn")
+    assert bn["credits"] == first_pass_of_child(t)
+    plan = json.loads(next((t.d).glob("takes-bn-1/takes-plan.json")).read_text(encoding="utf-8"))
+    assert any(e["join_before"] for e in plan["takes"])   # several takes in a scene: the joins between them are not billed
+
+
+def test_unaligned_translation_is_not_quoted(t, eled):
+    """A translation that cannot be laid onto the source plan prices nothing (it can never be voiced as it stands);
+    the quote names it, never a guess."""
+    src = with_bn_translation(t)
+    src["translations"]["bn"]["units"][0]["paragraphs"][1]["anchor_id"] = "elsewhere"
+    (t.root / "source.json").write_text(json.dumps(src, ensure_ascii=False), encoding="utf-8")
+    got = q(t, eled, langs=("en", "bn"))
+    bn = next(r for r in got["langs"] if r["lang"] == "bn")
+    assert bn["credits"] is None and bn["status"] == "unaligned" and got["complete"] is False
+    assert any(m.startswith("the bn text cannot be laid onto the source plan") for m in got["missing"])
+    assert got["eleven"]["credits"] == got["langs"][0]["credits"]
 
 
 def test_sha_changes_with_any_figure(t, eled):
