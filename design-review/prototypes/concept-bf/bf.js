@@ -1,38 +1,5 @@
 (function(){
-var B=window.BOOKS||[],EXTRA={0:['r','l','w'],4:['r','w'],10:['r','l']};
-function cset(n){n=('0'+n).slice(-2);var b='../shared/covers-opt/c'+n+'-';return b+'160.webp 160w, '+b+'240.webp 240w, '+b+'320.webp 320w'}
 function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
-var NAMES={r:'Read',l:'Listen',w:'Watch'};
-function card(b){var m=EXTRA[b.id]||['r'];
-return '<a class="bk" href="reader.html"><span class="cv"><img src="../shared/covers-opt/c'+('0'+b.id).slice(-2)+'-240.webp" srcset="'+cset(b.id)+'" sizes="(max-width:760px) 45vw,220px" width="240" height="360" loading="lazy" alt=""><span class="pips" aria-hidden="true">'+m.map(function(k){return '<i class="'+k+'"></i>'}).join('')+'</span></span><b class="'+(b.lang=='bn'?'bn':'')+'" lang="'+b.lang+'">'+b.title+'</b><small>'+b.author+'<span class="sr" style="position:absolute;left:-999px"> Available to '+m.map(function(k){return NAMES[k].toLowerCase()}).join(', ')+'</span></small></a>'}
-/* library */
-var g=$('#grid');
-if(g){var st={q:'',fmt:'all',lang:'all',author:'all',sort:'featured'};
-var authors=[];B.forEach(function(b){if(authors.indexOf(b.author)<0)authors.push(b.author)});
-$('#author').innerHTML='<option value="all">All authors</option>'+authors.map(function(a){return '<option>'+a+'</option>'}).join('');
-function match(b){var m=EXTRA[b.id]||['r'];
-if(st.q&&(b.title+' '+b.author).toLowerCase().indexOf(st.q.toLowerCase())<0)return false;
-if(st.fmt!='all'&&m.indexOf(st.fmt)<0)return false;if(st.lang!='all'&&b.lang!=st.lang)return false;
-if(st.author!='all'&&b.author!=st.author)return false;return true}
-function render(){var r=B.filter(match);
-if(st.sort=='title')r.sort(function(a,b){return a.title.localeCompare(b.title,a.lang=='bn'&&b.lang=='bn'?'bn':'en')});
-if(st.sort=='author')r.sort(function(a,b){return a.author.localeCompare(b.author,'en')||a.id-b.id});
-g.innerHTML=r.length?r.map(card).join(''):'<div class="empty"><h2>No titles match</h2><p>Try a shorter search, or clear a filter.</p><button class="btn" id="clr2" type="button">Clear all filters</button></div>';
-$('#count').textContent=r.length+(r.length==1?' title':' titles');
-var ch=[];if(st.q)ch.push(['q','Search: '+st.q]);if(st.fmt!='all')ch.push(['fmt',NAMES[st.fmt]]);if(st.lang!='all')ch.push(['lang',st.lang=='bn'?'বাংলা':'English']);if(st.author!='all')ch.push(['author',st.author]);
-$('#chips').innerHTML=ch.map(function(c){return '<button class="chip" data-k="'+c[0]+'" type="button" aria-label="Remove filter '+c[1]+'">'+c[1]+' <span aria-hidden="true">×</span></button>'}).join('')+(ch.length?'<button class="more" id="clr" type="button">Clear all</button>':'');}
-function reset(){st.q='';st.fmt='all';st.lang='all';st.author='all';$('#q').value='';$('#author').value='all';sync();render()}
-function sync(){$$('[data-fmt]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.fmt==st.fmt)});$$('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang==st.lang)})}
-$('#q').addEventListener('input',function(e){st.q=e.target.value.trim();render()});
-$$('[data-fmt]').forEach(function(b){b.onclick=function(){st.fmt=b.dataset.fmt;sync();render()}});
-$$('[data-lang]').forEach(function(b){b.onclick=function(){st.lang=b.dataset.lang;sync();render()}});
-$('#author').onchange=function(e){st.author=e.target.value;render()};$('#sort').onchange=function(e){st.sort=e.target.value;render()};
-$('#morebtn').onclick=function(){var p=$('#extra');p.hidden=!p.hidden;this.setAttribute('aria-expanded',!p.hidden)};
-document.addEventListener('click',function(e){var c=e.target.closest('.chip');if(c){var k=c.dataset.k;if(k=='q'){st.q='';$('#q').value=''}else if(k=='author'){st.author='all';$('#author').value='all'}else st[k]='all';sync();render()}
-if(e.target.id=='clr'||e.target.id=='clr2')reset()});
-var p=new URLSearchParams(location.search);if(p.get('fmt')){st.fmt=p.get('fmt');}if(p.get('lang'))st.lang=p.get('lang');if(p.get('q')){st.q=p.get('q');$('#q').value=st.q}
-sync();render()}
-/* reader */
 var rd=$('#reader');
 if(rd){var fs=1.25,theme='paper',bar=$('.rbar'),last=0;
 function setfs(v){fs=Math.max(1.05,Math.min(1.7,v));document.body.style.setProperty('--fs',fs+'rem');$('#fsv').textContent=Math.round(fs/1.25*100)+'%'}
