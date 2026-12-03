@@ -288,3 +288,82 @@ def test_p2_example_still_valid():
     d = _doc()
     d["inputs"]["cast"] = _slot("cast")  # a slot without status (P2 shape) stays valid
     assert ms.validate(d) == []
+
+
+# ---- P4 task 2: language status, per-language narration, waiting.lang (state shape only) ----
+BN_EN = [{"lang": "bn", "role": "source", "ai_translation": False, "label": None},
+         {"lang": "en", "role": "translation", "ai_translation": True, "label": ms.AI_LABEL}]
+
+
+def _two():
+    return ms.new("the-selfish-giant", "e-1", "real", SRC, copy.deepcopy(BN_EN))
+
+
+def test_lang_status_enum():
+    d = _two()
+    d["langs"][1]["status"] = "translated"
+    errs = ms.validate(d)
+    assert any("LANG_STATUS" in e for e in errs)
+    d["langs"][1]["status"] = "pending_p4"
+    assert ms.validate(d) == []
+    assert ms.LANG_STATUS == ("pending_p4", "held_no_text", "unaligned", "active", "done")
+
+
+@pytest.mark.parametrize("patch", [{"label": None}, {"ai_translation": False}, {"label": "Translation"}])
+def test_derived_lang_must_carry_label(patch):
+    d = _two()
+    d["langs"][1].update(patch)
+    assert any("AI translation" in e for e in ms.validate(d))
+
+
+def test_waiting_lang_must_be_a_run_language():
+    d = _two()
+    d["waiting"] = {"on": "root", "gate": None, "stage": "narration", "lang": "hi"}
+    assert any("waiting.lang" in e for e in ms.validate(d))
+    d["waiting"]["lang"] = "en"
+    assert ms.validate(d) == []
+    d["waiting"].pop("lang")
+    assert ms.validate(d) == []
+
+
+def test_narration_block_is_informational():
+    d = _two()
+    d["narration"] = {"en": {"round": 1, "order": "make/narration/order-001.json", "job": None, "score": None,
+                             "action": "listen"}}
+    assert ms.validate(d) == []
+    d["narration"]["en"]["action"] = "approve"
+    assert any("NARRATION_ACTIONS" in e for e in ms.validate(d))
+    d["narration"] = {"hi": {"action": "listen"}}
+    assert any("narration.hi" in e for e in ms.validate(d))
+
+
+def test_set_narration_is_pure_and_informational():
+    d = _two()
+    before = copy.deepcopy(d)
+    out = ms.set_narration(d, "en", round=2, action="await")
+    assert d == before
+    assert out["narration"]["en"] == {"round": 2, "action": "await"}
+    assert ms.validate(out) == []
+    assert out["gates"] == d["gates"] and out["stage"] == d["stage"]
+    with pytest.raises(ValueError):
+        ms.set_narration(d, "en", approved=True)
+    with pytest.raises(ValueError):
+        ms.set_narration(d, "hi", action="listen")
+
+
+def test_narration_actions_match_loop():
+    narrloop = pytest.importorskip("eav.narrloop")
+    assert tuple(narrloop.ACTIONS) == ms.NARRATION_ACTIONS
+
+
+@pytest.mark.parametrize("bad", ["/tmp/x", "../x", "langs/../x", "x/en", "langs", "langs\\en", ""])
+def test_child_root_path_is_relative_under_langs(bad):
+    d = _two()
+    d["langs"][1]["root"] = bad
+    assert any("langs[1].root" in e for e in ms.validate(d))
+    d["langs"][1]["root"] = "langs/en"
+    assert ms.validate(d) == []
+
+
+def test_p3_example_still_valid():
+    assert ms.validate(json.loads(FIXTURE.read_text(encoding="utf-8"))) == []
