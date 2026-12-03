@@ -15,6 +15,8 @@
 .bk .bk-book>.bk-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;align-items:center}
 .bk .bk-cover{padding:10px;min-width:0}
 .bk .bk-art{margin:0}
+.bk .bk-art.title-art{max-width:none;max-height:none;height:auto;padding:0;margin:0;background:none;border:0;text-align:initial}
+.bk .bk-art.title-art img{max-height:none;width:100%;max-width:440px;height:auto;display:block}
 .bk .bk-art img{display:block;width:100%;max-width:440px;height:auto;aspect-ratio:2/3;object-fit:cover;box-shadow:var(--k-shadow);margin-inline:auto;outline:1px solid var(--k-line);outline-offset:6px}
 .bk .bk-back{margin-top:28px;max-width:440px;margin-inline:auto}
 .bk .bk-back summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--k-soft);font-size:.9375rem}
@@ -96,6 +98,7 @@ main.bk-main{max-width:none;margin:0;padding:0;min-height:0}
 .bk .bk-dl dt{color:var(--k-soft);font-size:.9375rem}
 .bk .bk-dl dd{margin:0;font-weight:500;color:var(--k-ink);padding:0}
 .bk .bk-facts .bk-dl .title-length{margin:0;padding:0}
+@media (max-width:600px){.bk .bk-dl{grid-template-columns:1fr;gap:2px 0}.bk .bk-dl dd{margin-bottom:8px}}
 
 /* More on the shelf */
 .bk .bk-shelf{padding:80px 0 96px}
