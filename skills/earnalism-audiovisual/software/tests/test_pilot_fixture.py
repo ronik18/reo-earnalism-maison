@@ -3,7 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from eav import cli, langtext, make, scenes, sources
+from eav import cli, eleven, langtext, make, makequote, scenes, sources
 from eav import text as text_mod
 
 PILOT = "pilot-lantern-ferry"
@@ -59,6 +59,22 @@ def test_pilot_bn_aligns_to_the_en_plan():
             assert len(text_mod.sentences(tp["text"])) == len(text_mod.sentences(p["text"]))
     letters = [c for p in tu["paragraphs"] for c in p["text"] if c.isalpha()]
     assert sum("ঀ" <= c <= "৿" for c in letters) / len(letters) > 0.9   # Bengali script
+
+
+def test_pilot_redo_reserve_covers_the_shortest_narrator_take():
+    """The plan's precondition for the narration loop's scripted fault (P6 Task 3, finding F1): the shortest en narrator
+    take of order 1 fits the redo reserve, ceil(first pass x eleven_redo_share), with production's share read
+    read-only; with margin, so the walk does not rest on a few characters. The share is never changed for this."""
+    src = cli._validate_export(FX / "source.json")
+    cps = eleven.narrator_cps("en")
+    takes = [t["chars"] for f in scenes.plan_film(src, wpm=120)["films"] for sc in f["scenes"]
+             for t in eleven.scene_takes(sc, "en", {}, lambda p: "narrator", cps)]
+    frames = json.loads((FX / "frames.json").read_text(encoding="utf-8"))
+    first_pass = sum(takes) + sum(len(frames[k]) for k in ("title", "author", "closing"))
+    rates = json.loads((REPO / "production" / "audiovisual" / "rates.json").read_text(encoding="utf-8"))
+    reserve = makequote.redo_reserve(first_pass, rates)
+    assert reserve is not None and min(takes) <= 0.8 * reserve, (takes, first_pass, reserve)
+    assert (sorted(takes), first_pass) == ([124, 296, 325, 399], 1186)   # the text this was measured on
 
 
 def test_pilot_text_leg_is_the_same_text():

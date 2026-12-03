@@ -62,8 +62,8 @@ G6_END = ("publish", "G6", "owner", None)   # the staged bundle awaiting the own
 # the provisional quote, G3, G2 again on the measured quote, the stills pick, G5; then bn's own G3 and G5 (no standing
 # approval); then G6. Hard-coded here, never read from a golden.
 # FINDING (P6 Task 3, observed in the real walk, runs 7-11): the operator's spoken-closing wait comes after the first
-# G2, and the closing's characters raise the quote (ElevenLabs credits 2330 over the decided 2322, redo reserve 351 over
-# 350), so G2 reopens before order 1: an extra owner quote round the plan's order did not list. Kept as observed (the
+# G2, and the closing's characters raise the quote (ElevenLabs credits 2259 over the decided 2251, redo reserve 340 over
+# 338 with the Task 3b fixture text), so G2 reopens before order 1: an extra owner quote round the plan's order did not list. Kept as observed (the
 # second "G2"), not hidden; whether make should ask for the closing before the first quote is root's call.
 DESIGNED_OWNER_ORDER = ["confirm", "confirm", "confirm", "G2", "G2", "G3", "G2", "pick", "G5", "G3 bn", "G5 bn", "G6"]
 OWNER_EVENTS = (make.QUOTE_EVENT, make.INPUT_EVENT, ("episodes", "owner_approved"), ("film_estimate", "owner_decided"))
@@ -206,9 +206,19 @@ def piloted(leg_b):
     return leg_b
 
 
-# P6 Task 3 findings (task-3 report): the walk's first blocking row, pinned so it cannot change unnoticed. When the
-# fixture is fixed (Task 1) this test fails: delete the entry (and this pin) and the leg B tests run for real.
-KNOWN_BLOCKER = {"run": 12, "proj": ("narration", None, "root", None), "why": PRECONDITION}
+# The walk's first blocking row, pinned so it cannot change unnoticed. When the blocker is removed this test fails:
+# delete the entry (and this pin) and the leg B tests run for real.
+# Fixed in the fixture (P6 Task 3b): F1, run 12, the shortest en narrator take (213 characters) over the redo reserve
+# (186 at production's 0.15 share); F3, run 27/28, scene 2's Wan beat needing a two-clip chain, so film_clips split
+# into two Colab sessions whose worst case passed the US$6 title cap and the second went to an owner Colab batch.
+# F5 (P6 Task 3b, open; the fixture's bn translation, Task 1): the bn lane's shot adoption. The scripted paper edit
+# gives every en beat a shot, and several bn sentences have fewer beats than their en sentence (scene f01s001
+# sentence 1: 6 en, 4 bn; scene f01s002 sentences 1, 5, 6, 7), so langedit.derive_input collapses shots (f01s001
+# shots 2 and 5) and make waits on root ("root decides (a corrected export ... or a new source shot plan)"), a wait
+# no script covers. The fix is the fixture's bn text (at least as many beats per sentence as the en sentence), not
+# a new actor.
+KNOWN_BLOCKER = {"run": 38, "proj": ("film", None, "root", "bn"), "why": "no script covers this wait",
+                 "next_has": "the source's approved shots cannot be laid on the bn timing"}
 
 
 def test_leg_b_blocked_only_at_the_reported_finding(leg_b):
@@ -216,11 +226,15 @@ def test_leg_b_blocked_only_at_the_reported_finding(leg_b):
     assert b is not None, "leg B reached G6: remove KNOWN_BLOCKER and this pin"
     assert (b["run"], proj(b["row"])[:4], b["why"].split(":")[0]) == \
         (KNOWN_BLOCKER["run"], KNOWN_BLOCKER["proj"], KNOWN_BLOCKER["why"]), b
+    assert KNOWN_BLOCKER["next_has"] in b["row"]["next"], b["row"]["next"]
     # up to the block every owner wait was re-checked, identical, with no owner write, and nothing real was touched
     assert leg_b["rechecked"] == len([r for r in leg_b["rows"] if r["waiting_on"] == "owner"])
     assert leg_b["after"] == leg_b["before"]
     # the owner's waits up to the block are the observed order's head, the extra G2 (closing drift) included
-    assert pilot_owner_waits(leg_b["rows"]) == DESIGNED_OWNER_ORDER[:5]
+    assert pilot_owner_waits(leg_b["rows"]) == DESIGNED_OWNER_ORDER[:10]
+    # past F1 and F3: the source's narration redo ran inside the reserve and no job went to an owner Colab batch
+    assert leg_b["fault_take"] and [d["kind"] for d, _ in narrorder.read_all(leg_b["h"].root)] == ["first", "redo"]
+    assert not [r for r in leg_b["rows"] if "Colab batch" in r["next"]]
 
 
 # the leg B tests
