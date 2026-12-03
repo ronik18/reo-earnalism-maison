@@ -94,7 +94,7 @@ def context(request, locale, **extra):
         "next_page_url":None,
         # A visitor who arrived on a tagged campaign link returns to that page after signing up,
         # which also carries the first-party attribution tags (docs/CAMPAIGN_LINKS.md).
-        "signup_return_to": safe_return(request.get_full_path(), locale) if request.method == "GET" and request.GET.get("utm_source") else reverse("web:explore", args=["en"]),
+        "signup_return_to": safe_return(request.get_full_path(), locale) if request.method == "GET" and (request.GET.get("utm_source") or getattr(request.resolver_match, "url_name", "") in {"title", "reader", "pass"}) else reverse("web:explore", args=["en"]),
         "safe_request_id":str(getattr(request,"request_id","")), "retry_url":safe_return(request.get_full_path(),locale) if request.method=="GET" else "",
         "funnel_on": funnel_on, "funnel_page": {"events": funnel_events} if funnel_on and funnel_events else None,
         "free_access":getattr(django_settings,"FREE_ACCESS_ENABLED",False),
@@ -229,7 +229,11 @@ def search(request, locale):
     shelf_request.GET.pop("limit", None)
     shelves = catalog_payload(shelf_request, content_locale, collection_index)["items"]
     cards = translation_marks(data["items"], territory=trusted_territory(request))
-    return page(request, locale, "web/search.html", collections=shelves, cards=cards, next_cursor=data["next_cursor"], selected=selected, content_locale=content_locale, content_languages=content_languages(request), active_nav="explore",
+    from library.models import Edition
+    open_houses = set(Edition.objects.filter(live_revision__state="live").values_list("work__house", flat=True).distinct())
+    if shelves:
+        open_houses.add("collections")
+    return page(request, locale, "web/search.html", open_houses=open_houses, collections=shelves, cards=cards, next_cursor=data["next_cursor"], selected=selected, content_locale=content_locale, content_languages=content_languages(request), active_nav="explore",
                 # The unfiltered Explore hub links to every title, so search engines may index it; filtered and search results stay out.
                 allow_index=not django_settings.LOCAL and request.path.endswith("/explore/") and not request.GET)
 

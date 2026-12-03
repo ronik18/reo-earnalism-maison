@@ -245,6 +245,7 @@ STRINGS = {
     "browse": ("Browse the library", "বইয়ের সংগ্রহ দেখুন"),
     "your_place": ("Your place is waiting.", "আপনার পড়ার জায়গা অপেক্ষায়।"),
     "new_titles": ("Find your next chapter", "পরের অধ্যায় খুঁজুন"),
+    "search_min_hint": ("Try at least three letters of a title or author.", "শিরোনাম বা লেখকের অন্তত তিনটি অক্ষর লিখে দেখুন।"),
     "empty_catalog": ("No edition is available for these choices.", "এই পছন্দে কোনো বই পাওয়া যাচ্ছে না।"),
     "empty_help": ("Clear the filters or choose another content language.", "বাছাই মুছুন অথবা বইয়ের অন্য ভাষা বেছে নিন।"),
     "draft_review_notice": ("Staff draft review · not published · customer access remains blocked", "কর্মীদের খসড়া পর্যালোচনা · প্রকাশিত নয় · পাঠকের প্রবেশ বন্ধ রয়েছে"),

@@ -54,3 +54,30 @@ class LibraryHomePolishTests(SimpleTestCase):
         self.assertIn("?format=reader\">Open a classic", home)
         self.assertIn("?format=audio\">Enter the listening room", home)
         self.assertIn("url_name == 'explore'", (root / 'search.html').read_text())
+
+
+from django.test import TestCase, override_settings
+
+
+@override_settings(LOCAL=True, MAISON_LOCAL_FIXTURES=True, FREE_ACCESS_ENABLED=True)
+class SignupReturnTests(TestCase):
+    def test_pass_page_signup_returns_to_the_pass_page(self):
+        html = self.client.get('/en/pass/').content.decode()
+        self.assertIn('/en/sign-up/?return_to=/en/pass/', html)
+
+    def test_explore_signup_still_returns_to_explore(self):
+        html = self.client.get('/en/explore/').content.decode()
+        self.assertIn('/en/sign-up/?return_to=/en/explore/', html)
+
+    def test_unavailable_houses_are_labelled_not_linked(self):
+        html = self.client.get('/en/explore/').content.decode()
+        self.assertIn('lib-houses', html)
+        self.assertNotIn('?house=interview', html)
+        self.assertIn('lib-house-soon', html)
+
+
+@override_settings(LOCAL=True, MAISON_LOCAL_FIXTURES=True, FREE_ACCESS_ENABLED=True)
+class ShortSearchHintTests(TestCase):
+    def test_two_letter_search_says_why_nothing_matched(self):
+        html = self.client.get('/en/search/?q=zq').content.decode()
+        self.assertIn('Try at least three letters', html)
