@@ -418,3 +418,17 @@ class StylePackDocsTests(unittest.TestCase):
         mk = (CANONICAL / "references" / "make.md").read_text(encoding="utf-8")
         for phrase in ("input_confirmed", "waiting.input", "make-confirm"):
             self.assertIn(phrase, mk, phrase)
+
+
+class LanguagesDocsTests(unittest.TestCase):
+    def test_languages_documented(self):
+        skill = (CANONICAL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("references/languages.md", skill)
+        self.assertLess(len(skill.splitlines()), 260)
+        doc = (CANONICAL / "references" / "languages.md").read_text(encoding="utf-8")
+        for phrase in ("translations[lang]", "AI translation", "R13", "adopt", "never translated"):
+            self.assertIn(phrase, doc, phrase)
+        mk = (CANONICAL / "references" / "make.md").read_text(encoding="utf-8")
+        for phrase in ("eav.narration-order/1", "eleven reserve --order", "--accept-score", "waiting.lang",
+                       "held_no_text"):
+            self.assertIn(phrase, mk, phrase)

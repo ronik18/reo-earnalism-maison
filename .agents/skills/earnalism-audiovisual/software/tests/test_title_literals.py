@@ -177,6 +177,11 @@ def test_scan_root_excludes_only_tests():
     assert SOFTWARE / "tests" not in EAV.parents and EAV not in (SOFTWARE / "tests").parents
 
 
+def test_new_modules_in_guard_scope():
+    names = {p.relative_to(EAV).as_posix() for p in scan_files(EAV)}
+    assert {"narrloop.py", "narrorder.py", "narrbudget.py", "langtext.py", "langedit.py"} <= names
+
+
 def test_no_title_literals_in_eav():
     actual = scan(EAV, forbidden())
     pending = _pending()

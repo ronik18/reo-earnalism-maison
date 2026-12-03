@@ -6,12 +6,12 @@ to `orchestrate` until something waits on someone. The output ends with exactly 
 whoever was named has acted; there is nothing else to remember (resume is derived from `record.json`, never from the
 state file).
 
-**make never approves, spends past a cap, or publishes.** It runs only `init`, `plan` and `orchestrate.run`
-(`make.MAKE_ALLOWED`). It never runs or passes `pick`, `--approve`, `review`, `close`, `supersede`, `bundle-audio`,
-`bundle-film`, `film-estimate --record`, `make-quote --record`, `make-confirm`, `--choose`, `episodes --approve`, `--by`, `--quote`, `--accept*` or
+**make never approves, spends past a cap, or publishes.** It runs only `init`, `plan`, `split-takes`, `score`, `lang-root`, `adopt` and `orchestrate.run`
+(`make.MAKE_ALLOWED`). It never runs or passes `pick`, `--approve`, `review`, `close`, `supersede`, `bundle-audio` (including `--review`),
+`bundle-film`, `film-estimate --record`, `make-quote --record`, `make-confirm`, `--choose`, `episodes --approve`, `--by`, `--quote`, `--accept*` (`--accept-score` is the owner's), `--redo`, `import-take`, `eleven` or
 `--override*` (`make.MAKE_REFUSED`, checked before any process starts). It reaches Modal only through orchestrate's
-`modal-request` (a request file; never `modal-run`), never calls `eleven reserve|issue|settle` or any provider (its
-narration stage waits on the integration line) and stages nothing on Maison. Gates are read from owner-written record
+`modal-request` (a request file; never `modal-run`), never calls `eleven` (reserve, issue, settle) or any provider (root's step
+in the narration loop below) and stages nothing on Maison. Gates are read from owner-written record
 events; a hand-edited `make/state.json` cannot pass one.
 
 ## The command
@@ -63,21 +63,70 @@ no one waits: an operator row asking to report it) or `MAX_STEPS`. No idle opera
 
 ### The narration loop (P4) and the titles it leaves alone
 
-For a P4-aware title `make` runs the loop of `narrloop.next_action`: it runs `split-takes <film> --root R --out
-R/make/narration/takes-<film>` (with `--title`/`--author` from `orchestrate.json` when it names them and `--closing`
-always; with no `"closing"` there the operator writes the exact spoken closing words first), writes the narration order
-in-process (`narrorder.write`, journalled `make/narration_ordered` with `lang, n, sha256, kind, takes, max_credits`),
-waits on root with the order's path, runs `score <job> --root R` once the order is imported, and writes a redo order
-only within the owner-approved redo share and the take cap. It stops at the owner: G3 at `voice_listen` (the same
-sentence as before), or, below the gate with nothing left, the owner's `bundle-audio --review` and
-`--accept-score <the exact score>` (`voice_listen`, no gate), or a raised quote (`make-quote --record`). `make` never
-runs `eleven`, `import-take`, `bundle-audio` or `--redo`, and G3 is passed only by `_approved_voice` (the owner's
-approval of the current takes), never by a `quality/accepted` event or `make/state.json`.
+For a P4-aware title `make` runs the loop of `narrloop.next_action`, one pure decision per film (and per derived language
+on its child root, [languages](languages.md)). **Who acts on each action:**
+
+| Action (`narration.<lang>.action`) | Who acts | What happens |
+|---|---|---|
+| `split` | make (or root when the cast needs voices) | `split-takes <film> --root R --out R/make/narration/takes-<film>` (`--title`/`--author` from `orchestrate.json`, `--closing` from its `"closing"`); `--assign-voices` only once the owner confirmed the cast, else root's wait |
+| `order` | make writes, root acts | writes `make/narration/order-NNN.json` in-process (`narrorder.write`, journalled `make/narration_ordered`: `lang, n, sha256, kind, takes, max_credits`); the first order carries every take and frame |
+| `await` | root | one open order blocks the whole root. Root runs `eleven reserve --order`, issue, generate, settle and `import-take --manifest` (`--redo-of` for a redo). An unreadable order, or an order sidecar `order-NNN.sha256` with no order, is also root's wait |
+| `score` | make | `score <job> --root R` once the order is imported |
+| `words` | operator | only when `rates.json` names an `asr` rate; no rate exists, so it never runs (P4 ships without ASR) |
+| `redo` | make writes, root acts | a redo order for a failed line, only with a decided reserve above 0 and never past the 3-take cap (`eleven.MAX_ROUND`) |
+| `listen` | owner | G3 at `voice_listen` |
+| `accept` | owner | below the gate with nothing left to order: `bundle-audio --review` and `--accept-score <the exact score>` |
+| `requote` | owner | the decided allowance cannot cover the first pass: `make-quote --record` |
+| `held` | root | the takes plan is unreadable, the translation is unlabelled, or the plan is of another language |
+
+`closing`: `split-takes` needs the exact spoken closing words, which `make` never invents. `orchestrate.json` takes an
+optional `"closing"` key; without it the operator writes the closing first (a frames wait). The quote prices those frames
+only once the key exists.
+
+**Redo only within the reserve.** A redo order needs a decided reserve above 0 in the owner's quote: the optional
+`rates.json` `eleven_redo_share` (production `rates.json` carries `eleven_redo_share` 0.15, from the owner's approval of 3 Dec
+2026), priced as `ceil(first-pass credits x share)`. Without the key every redo goes to the owner's listen (`accept`).
+First-pass leftovers are never used for redo, and a take is never voiced past 3 takes.
+
+**The order.** `eav.narration-order/1` (`narrorder`): `n`, `title_slug`, `edition_id`, `lang`, `role`, `label` (**AI
+translation** on a translation), `target`, `kind` (`first` or `redo`), `takes_plan` (`path`, `sha256`, `job_draft`),
+`redo_of`, `takes` (`take_id`, `round`, `reason`), `max_credits`, `room`, `pauses` (a guide only) and `quote_sha256`. It is
+not an approval: no `by`, `quote`, `approved` or `decision` key at any depth, and no reason beginning `owner:`.
+`order-NNN.sha256` beside it holds the sha256 of its bytes. `narrorder.build` refuses an order over the room, a round over
+`eleven.MAX_ROUND`, or an unlabelled translation.
+
+**The allowance** (`narrbudget`, read only): `approved` is the owner's decided `make/quote_decided` for that language (None
+for a hand-edited or drifted quote); `spent` and `room` count this language's ledger rows; the room is the smaller of what
+the decision leaves and what the account's ledger leaves (`eleven.reserve`'s own rule, with `eleven.FLOOR`). An order never
+names more characters than the room.
+
+**Root's step.** `eleven reserve --order PATH` reads only a make-written, sha-checked order. It refuses on any mismatch (a
+missing sha, a stale takes plan, another title, edition, job draft or language, a take the order does not name, a different
+round or `--redo`, a row already reserved outside the order, or tagged characters over `max_credits`) and writes nothing then.
+It spends nothing by itself: it writes only the ledger row `reserve` always wrote; `--redo` may be omitted (the order's
+reasons apply). Reserve, issue, settle and import stay with root: ElevenLabs is the integration line's.
+
+**Words check (R9).** `narrloop.words_flags` is built (pure, over operator-supplied transcripts at
+`make/narration/transcripts-<job>.json`, a take with no matching transcript is `not_run`, never a pass), but with no `asr`
+rate the loop never waits on it: P4 ships without ASR, and those lines go to the owner's listen.
+
+**make never approves narration.** G3, `bundle-audio --review`, `--accept-score <exact score>` and every owner command
+stay the owner's. `MAKE_ALLOWED` is `init`, `plan`, `split-takes`, `score`, `lang-root`, `adopt`. `MAKE_REFUSED` adds
+`--redo`, `import-take`, `eleven` and `bundle-audio` to the older refusals (`--choose`, `make-confirm`, `--record`, `--quote`
+and orchestrate's refused flags and prefixes), checked before any process starts; `score` takes only `--root`, `adopt` never
+`--reason`. G3 is passed only by `_approved_voice`, the owner's approval of the current takes. A forged `quality/accepted`
+event can move the wait (from the owner's accept to G3) but never passes G3; `make/state.json` is never read for a gate.
 
 **What marks a title as P4-aware.** `make` writes the `make/p4_aware` journal event on its first run of a title (no
 earlier make run) while the title has no narration (no narration job, no ElevenLabs ledger row of its title and edition);
-for a new title it is journalled before the record exists and replayed at init. A title an earlier make ran, or one whose
-narration root already started, has no marker and keeps its pre-P4 waits exactly: root generates and imports, then G3.
+for a new title it is journalled before the record exists and replayed at init. A title without it keeps its pre-P4 narration
+wait and G3 exactly: root generates and imports, then G3, and make never splits, orders or scores it. A title an earlier
+make ran, or whose narration root already started, has no marker. The four committed goldens stay on that path.
+
+**In `make/state.json`:** `waiting.lang` names the derived language a wait belongs to (the wait text starts `<lang> (AI
+translation): `); `langs[].status` is `pending_p4`, `held_no_text`, `unaligned`, `active` or `done` ([languages](languages.md));
+`narration.<lang>` holds `round`, `order`, `job`, `score` and `action` (one of `split, order, await, score, words, redo,
+listen, accept, requote, held`).
 
 ### Current behaviour flagged for root's review: G2 reopens once per title
 
@@ -167,7 +216,7 @@ Cap sources (never typed into make code; a test greps `eav/make*.py` for the lit
 Completeness. Real Maison exports carry no spoken closing, so a real quote is incomplete until a closing is in
 `orchestrate.json` (`closing`) or the export; make never invents one (the missing line reads "the spoken en closing"). A
 bn+en quote prices English credits from the English text characters (`translations.en`) when the export carries them,
-else the row is `pending (P4)` with `credits: null` and its text is listed in `missing`. The English row keeps the label
+else the row is `pending (P4)` with `credits: null` and its text is listed in `missing`. With `translations[lang]` the row is priced at exactly the characters its first-pass order carries ([languages](languages.md)); the visuals are priced once. The English row keeps the label
 **AI translation** (standing rule) in the quote, the state and the lines. A title with no plan meeting R1-R3 on
 provisional timing is also incomplete and says so.
 
