@@ -1,7 +1,8 @@
 """Default Django administration with the approved password-purpose forms."""
 from django.contrib.admin import AdminSite
 from django.contrib.auth.views import PasswordChangeView
-from django.urls import reverse
+from django.urls import path, reverse
+from django.template.response import TemplateResponse
 from django.db import transaction
 from django.db.models import F
 from django.utils import timezone
@@ -47,3 +48,17 @@ class PasswordPurposeAdminSite(AdminSite):
         if self.password_change_template is not None:
             options['template_name'] = self.password_change_template
         return BoundPasswordChangeView.as_view(**options)(request)
+
+    def get_urls(self):
+        return [path('funnel/', self.admin_view(self.funnel_view), name='funnel')] + super().get_urls()
+
+    def funnel_view(self, request):
+        if not request.user.is_staff:
+            raise PermissionDenied
+        from core.funnel import EVENTS
+        from core.funnel_report import report
+        data = report(days=30)
+        events = sorted(EVENTS)
+        rows = [(title, [counts.get(e, 0) for e in events]) for title, counts in sorted(data['titles'].items())]
+        context = {**self.each_context(request), 'report': data, 'events': events, 'rows': rows, 'title': 'Funnel'}
+        return TemplateResponse(request, 'admin/funnel.html', context)

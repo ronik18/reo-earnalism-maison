@@ -1,0 +1,12 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<h1>Funnel, last {{ report.days }} days</h1>
+<p>Counts of events, once per page load; not people. Aggregates only.</p>
+<table>
+<thead><tr><th>Title</th>{% for e in events %}<th>{{ e }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for title, counts in rows %}<tr><td>{{ title }}</td>{% for c in counts %}<td>{{ c }}</td>{% endfor %}</tr>{% empty %}<tr><td colspan="9">No counts yet.</td></tr>{% endfor %}
+</tbody></table>
+<h2>Title views by region</h2>
+<ul>{% for region, n in report.regions.items %}<li>{{ region }}: {{ n }}</li>{% empty %}<li>None yet.</li>{% endfor %}</ul>
+{% endblock %}
