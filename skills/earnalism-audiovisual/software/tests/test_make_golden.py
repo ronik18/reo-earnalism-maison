@@ -16,14 +16,17 @@ from unittest import mock
 
 import pytest
 
-from eav import cli, eleven, make, makeinputs, makequote, makestate, orchestrate, record as record_mod, scenes, sources, stylepacks
+from eav import (cli, eleven, make, makeinputs, makequote, makestate, narrorder, orchestrate, record as record_mod, scenes,
+                 sources, stylepacks)
 from eav.record import Record
 
 from tests._makeharness import FIXTURES, OWNER, Harness, StubRunner
 
 CASES = {"the-selfish-giant": ["en"], "thakurda": ["bn", "en"], "text-giant": ["en"], "series-tides": ["en"]}
+BNEN = "thakurda-bnen"   # P4: thakurda with a cleared translations.en, so en is a derived language with its own lane
+GOLDENS = {**CASES, BNEN: ["bn", "en"]}
 KINDS = {"the-selfish-giant": "maison_export", "thakurda": "maison_export", "text-giant": "text",
-         "series-tides": "series"}
+         "series-tides": "series", BNEN: "maison_export"}
 ADAPTERS = ("text-giant", "series-tides")
 ROOT_TOKEN, SHA_TOKEN, TMP_TOKEN = "@@ROOT@@", "@@SHA@@", "@@TMP@@"
 # the owner's waits, in design section 4.7 order (see test below): P3 first has the owner confirm the treatment with its
@@ -65,6 +68,7 @@ def golden_doc(h, rows) -> dict:
             "quote": {"credits": q["eleven"]["credits"], "complete": q["complete"],
                       "basis": make._quote_block(q)["basis"]},
             "transcript": [{"stage": r["stage"], "gate": r["gate"], "waiting_on": r["waiting_on"],
+                            **({"lang": r["lang"]} if r.get("lang") else {}),
                             "next_pattern": pattern_of(r["next"], h.root, h.d)} for r in rows]}
 
 
@@ -77,9 +81,9 @@ def load_golden(slug) -> dict:
 
 
 def walk(tmp_path, slug):
-    """The harness walked from the first make run to the owner's G6 wait."""
-    h = Harness(tmp_path, slug, CASES[slug], source_kind=KINDS[slug])
-    return h, h.drive(until_gate="G6")
+    """The harness walked from the first make run to the owner's G6 wait (bn+en: the source, then the en lane)."""
+    h = Harness(tmp_path, slug, GOLDENS[slug], source_kind=KINDS[slug])
+    return h, h.drive(until_gate="G6", max_runs=80)
 
 
 @pytest.fixture(scope="module")
@@ -100,6 +104,7 @@ def assert_matches_golden(h, rows):
     assert [r["stage"] for r in rows] == [t["stage"] for t in g["transcript"]]
     for n, (r, t) in enumerate(zip(rows, g["transcript"]), 1):
         assert (r["stage"], r["gate"], r["waiting_on"]) == (t["stage"], t["gate"], t["waiting_on"]), f"row {n}"
+        assert r.get("lang") == t.get("lang"), f"row {n}"
         assert matches(t["next_pattern"], r["next"], h.root, h.d), f"row {n}: {r['next']!r} vs {t['next_pattern']!r}"
     assert len(rows) == len(g["transcript"])
     doc = golden_doc(h, rows)
@@ -108,7 +113,10 @@ def assert_matches_golden(h, rows):
 
 
 def expected_owner_order(slug) -> list:
-    """The owner's waits for a title: G1 first (the rights evidence or the script sign-off) for an adapter source."""
+    """The owner's waits for a title: G1 first (the rights evidence or the script sign-off) for an adapter source; a
+    derived language (bn+en) adds its own G3 and G5 after the source's G5, before G6 (no standing approval)."""
+    if slug == BNEN:
+        return OWNER_ORDER[:-1] + ["G3", "G5"] + OWNER_ORDER[-1:]
     return (["G1"] if slug in ADAPTERS else []) + OWNER_ORDER
 
 
@@ -122,7 +130,7 @@ def owner_waits(h, rows) -> list:
     return out
 
 
-@pytest.mark.parametrize("slug", sorted(CASES))
+@pytest.mark.parametrize("slug", sorted(GOLDENS))
 def test_goldens_are_written_only_on_request(walked, slug):
     """The one place a golden is rewritten: EAV_UPDATE_GOLDENS=1, never under CI. Without it this test compares."""
     h, rows = walked(slug)
@@ -190,11 +198,16 @@ def test_thakurda_transcript_matches_golden(walked):
     assert owner_waits(h, rows) == OWNER_ORDER
 
 
-@pytest.mark.parametrize("slug", sorted(CASES))
+@pytest.mark.parametrize("slug", sorted(GOLDENS))
 def test_every_owner_wait_is_reached_by_make_not_skipped(walked, slug):
     h, rows = walked(slug)
     want = expected_owner_order(slug)
     assert owner_waits(h, rows) == want   # none skipped, none reordered: the rights, the quote, the listen, ...
+    # per language: the derived language's G3 and G5 are its own waits, met by the owner in its own root
+    lang_waits = [(r["gate"], r["lang"]) for r in rows if r["waiting_on"] == "owner" and r.get("lang")]
+    assert lang_waits == ([("G3", "en"), ("G5", "en")] if slug == BNEN else [])
+    assert [x["what"] for x in h.log if x["actor"] == "owner" and len(x["what"].split()) == 2
+            and x["what"].split()[1] in h.langs[1:]] == [f"{g} {lang}" for g, lang in lang_waits]
     owner_acts = [x for x in h.log if x["actor"] == "owner"]
     assert [x["what"].split()[0] for x in owner_acts] == [g for g in want if g != "G6"]
     for i, r in enumerate(rows):
@@ -304,7 +317,7 @@ P1_WAITS = [("quote", "G2", "owner"), ("narration", None, "root"), ("voice_liste
             ("film", None, "root"), ("film", None, "compute"), ("watch", "G5", "owner"), ("publish", "G6", "owner")]
 
 
-@pytest.mark.parametrize("slug", sorted(CASES))
+@pytest.mark.parametrize("slug", sorted(GOLDENS))
 def test_no_golden_row_is_idle(slug):
     for n, r in enumerate(load_golden(slug)["transcript"]):
         assert r["waiting_on"] != "nobody", f"row {n}"
@@ -573,20 +586,187 @@ def tree_hashes(root) -> dict:
     return {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
 
 
-@pytest.mark.parametrize("slug", ["the-selfish-giant", "series-tides"])
+@pytest.mark.parametrize("slug", ["the-selfish-giant", "series-tides", BNEN])
 def test_harness_spends_nothing_and_touches_no_real_file(tmp_path, slug):
-    """A full drive (every P3 confirm, the local composition, the whole film) leaves the real roster, ledgers, modal
-    requests, publication policy and the VCSL kit byte-identical: the drive uses tmp_path copies of the roster, rates and
-    policy, and the kit is read in place."""
+    """A full drive (every P3 confirm, the local composition, the whole film; bn+en: the en lane's narration orders,
+    root's ElevenLabs step on the child's tmp ledger and the adoption) leaves the real roster, ElevenLabs ledger, rates,
+    allowance ledger, modal requests, contracts and the VCSL kit byte-identical: the drive uses tmp_path copies of the
+    roster, rates, ledgers and policy, and the kit is read in place."""
     from eav import compose
     from tests.test_make import REPO_AV
     repo = REPO_AV.parents[1]
     watched = [Path(eleven.ROSTER), REPO_AV / "allowance-ledger.json", REPO_AV / "elevenlabs-ledger.json",
-               REPO_AV / "modal-requests", repo / "contracts" / "publication-policy.json", Path(compose.KIT)]
+               REPO_AV / "rates.json", REPO_AV / "modal-requests", repo / "contracts", Path(compose.KIT)]
     before = {str(w): tree_hashes(w) for w in watched}
-    h = Harness(tmp_path, slug, CASES[slug], source_kind=KINDS[slug])
+    h = Harness(tmp_path, slug, GOLDENS[slug], source_kind=KINDS[slug])
     assert h.roster != Path(eleven.ROSTER)   # the drive's roster is the tmp copy of the fixture, never the real one
-    rows = h.drive(until_gate="G6")
+    rows = h.drive(until_gate="G6", max_runs=80)
     assert rows[-1]["gate"] == "G6"
     assert {str(w): tree_hashes(w) for w in watched} == before
     assert before[str(watched[0])] and before[str(watched[-1])]   # (the real roster and the kit exist: the comparison bites)
+    assert before[str(REPO_AV / "rates.json")] and before[str(repo / "contracts")]
+    if slug == BNEN:   # the en lane spent only on the child's tmp ledger, at zero real credits
+        child_ledger = make._eleven_ledger(Record.load(h.root_of("en")))
+        assert Path(child_ledger).is_relative_to(tmp_path) and eleven._load(child_ledger)["rows"]
+
+
+# ------------------------------------------------------------------------------------------------ P4 Task 12: bn+en
+NARRATION_ROOT = ("narration", None, "root")
+
+
+def p4_frozen() -> dict:
+    from tests.test_p4_characterization import frozen
+    return frozen()
+
+
+@pytest.mark.parametrize("slug", sorted(CASES))
+def test_goldens_keep_every_wait_of_p3(slug):
+    """Each of the four goldens keeps Task 1's frozen waits row for row; the only row whose next text may differ is the
+    narration root row (found by its index). The four titles have no translations[lang], so no row is a derived
+    language's."""
+    want = p4_frozen()["waits"][slug]
+    got = load_golden(slug)["transcript"]
+    assert [(t["stage"], t["gate"], t["waiting_on"]) for t in got] == [tuple(w[:3]) for w in want]
+    nar = [i for i, w in enumerate(want) if tuple(w[:3]) == NARRATION_ROOT]
+    assert len(nar) == 1
+    differ = [i for i, (t, w) in enumerate(zip(got, want)) if t["next_pattern"] != w[3]]
+    assert set(differ) <= set(nar), differ
+    assert not [t for t in got if "lang" in t]
+
+
+@pytest.mark.parametrize("slug", sorted(CASES))
+def test_golden_quote_shas_unchanged(tmp_path, slug):
+    """The quote each golden title's owner first reads (at its first G2 wait) is Task 1's: the same sha256 (the two
+    Maison exports; an adapter source's quote embeds its tmp source path, so there every other frozen figure is
+    compared), and the golden's own quote block carries the same credits and completeness."""
+    from tests.test_p4_characterization import quote_block
+    got, want = quote_block(tmp_path, slug), p4_frozen()["quote"][slug]
+    if want["sha256"]:
+        assert got["sha256"] == want["sha256"]
+    assert {k: v for k, v in got.items() if k != "sha256"} == {k: v for k, v in want.items() if k != "sha256"}
+    g = load_golden(slug)["quote"]
+    assert (g["credits"], g["complete"]) == (want["credits"], want["complete"])
+
+
+def test_bnen_golden_is_thakurda_then_the_en_lane(walked):
+    """bn+en: the source's waits are thakurda's to its G5; then the en narration order (root's), en's own G3, the
+    reviewer's en G4 rows, the operator's en episodes (no compute row: the pictures are adopted), en's own G5, then G6."""
+    h, rows = walked(BNEN)
+    assert_matches_golden(h, rows)
+    thak = [(t["stage"], t["gate"], t["waiting_on"]) for t in load_golden("thakurda")["transcript"]]
+    g5 = next(i for i, r in enumerate(rows) if r["gate"] == "G5")
+    src_g5 = thak.index(("watch", "G5", "owner"))
+    assert [(r["stage"], r["gate"], r["waiting_on"]) for r in rows[:g5 + 1]] == thak[:src_g5 + 1]
+    assert not [r for r in rows[:g5 + 1] if r.get("lang")]
+    lane = [(r["stage"], r["gate"], r["waiting_on"], r.get("lang")) for r in rows[g5 + 1:]]
+    assert lane == [("narration", None, "root", "en"), ("voice_listen", "G3", "owner", "en"),
+                    ("film", "G4", "reviewer", "en"), ("film", "G4", "reviewer", "en"), ("film", None, "operator", "en"),
+                    ("watch", "G5", "owner", "en"), ("publish", "G6", "operator", None),
+                    ("publish", "G6", "operator", "en"), ("publish", "G6", "owner", None)]
+    assert "voices order make/narration/order-001.json" in rows[g5 + 1]["next"]
+    assert all(r["next"].startswith("en (AI translation): ") for r in rows[g5 + 1:] if r.get("lang"))
+
+
+def _quote(h, langs):
+    from datetime import datetime, timezone
+    with mock.patch.object(eleven, "ROSTER", h.roster):
+        return makequote.quote(h.root, langs, h.rates, eleven_ledger=h.eleven_ledger,
+                               now=datetime(2026, 12, 3, tzinfo=timezone.utc))
+
+
+def test_bn_en_quote_prices_visuals_once(walked):
+    """One visual set: the bn+en quote's films, Modal and Colab are a bn-only quote's of the same root; the credits are
+    bn's plus en's, and en's are its first pass (the derived row prices no picture)."""
+    h, _ = walked(BNEN)
+    both, bn = _quote(h, ["bn", "en"]), _quote(h, ["bn"])
+    for part in ("films", "modal", "colab"):
+        assert both[part] == bn[part], part
+    en = next(r for r in both["langs"] if r["lang"] == "en")
+    assert both["eleven"]["credits"] == bn["eleven"]["credits"] + en["credits"]
+    src = json.loads((h.root / "source.json").read_text(encoding="utf-8"))
+    with mock.patch.object(eleven, "ROSTER", h.roster):
+        assert en["credits"] == makequote.derived_first_pass(src, cli._plan(Record.load(h.root)), "en")
+    first = next(r for r in h.first_quote["langs"] if r["lang"] == "en")
+    assert first["credits"] == en["credits"] and "status" not in first
+    line = next(x for x in makequote.text_lines(h.first_quote) if x.startswith("ElevenLabs en "))
+    assert "(AI translation)" in line and "pictures shared with bn: it adds US$0.00 and 0.0 CU" in line
+    assert not [x for x in makequote.text_lines(h.first_quote) if x.startswith("ElevenLabs bn") and "shared" in x]
+
+
+def test_one_visual_set_two_voice_sets(walked):
+    """Design section 5, P4 "done when": one stills job and one film_clips job, imported in the source root; the child
+    holds only adopted pictures (and adopted music); two narration chains, bn (the source root's) and en (the child's,
+    from its own orders), with no order or take in common."""
+    h, rows = walked(BNEN)
+    child = h.root_of("en")
+    src, crec = Record.load(h.root), Record.load(child)
+    built = [j for j in cli._jobs(src) if j["kind"] in ("stills", "film_clips") and j["imported"]]
+    assert sorted(j["kind"] for j in built) == ["film_clips", "stills"] and not [j for j in built if j["adopted"]]
+    assert not [j for j in cli._jobs(crec) if j["kind"] in ("stills", "film_clips", "music") and not j["adopted"]]
+    assert {j["kind"] for j in cli._jobs(crec) if j["adopted"]} == {"stills", "film_clips", "music"}
+    pictures = [a for a in crec.data["artifacts"] if a["kind"] in ("stills", "film_clips")]
+    assert pictures and all(a["meta"].get("adopted") is True for a in pictures)
+    bn_job, en_job = (cli._latest_job(r, "narration", "film-01") for r in (src, crec))
+    assert bn_job and en_job and bn_job["job_id"] != en_job["job_id"]
+    en_orders = [d for d, _ in narrorder.read_all(child)]
+    assert en_orders and {(o["lang"], o["role"]) for o in en_orders} == {("en", "translation")}
+    assert [d for d, _ in narrorder.read_all(h.root)] == []   # bn's chain is the source root's own (root's import)
+    drafts = {o["takes_plan"]["job_draft"] for o in en_orders}
+    assert not [r for r in eleven._load(h.eleven_ledger)["rows"] if r.get("job_draft") in drafts]
+    assert eleven._load(make._eleven_ledger(crec))["rows"]
+
+
+def test_label_on_every_surface(walked):
+    """The AI-translation label on every en surface (state, quote row and line, each order, the child record, the
+    film's end card), and on no bn one."""
+    from eav import film as film_mod
+    h, _ = walked(BNEN)
+    child = h.root_of("en")
+    st = makestate.load(h.root)
+    bn, en = (next(x for x in st["langs"] if x["lang"] == c) for c in ("bn", "en"))
+    assert (en["label"], en["ai_translation"]) == (makestate.AI_LABEL, True) and bn["label"] is None
+    q = {r["lang"]: r for r in h.first_quote["langs"]}
+    assert q["en"]["label"] == makestate.AI_LABEL and q["bn"]["label"] is None
+    lines = makequote.text_lines(h.first_quote)
+    assert makestate.AI_LABEL in next(x for x in lines if x.startswith("ElevenLabs en "))
+    assert makestate.AI_LABEL not in next(x for x in lines if x.startswith("ElevenLabs bn"))
+    orders = [d for d, _ in narrorder.read_all(child)]
+    assert orders and all(o["label"] == makestate.AI_LABEL for o in orders)
+    crec, src = Record.load(child), Record.load(h.root)
+    assert (crec.data["source"]["label"], crec.data["source"]["ai_translation"]) == (makestate.AI_LABEL, True)
+    assert "label" not in src.data["source"]
+    label = cli._film_label(crec)
+    assert label == makestate.AI_LABEL and cli._film_label(src) is None
+    card = film_mod._label_filter(label, "en", (1920, 1080))
+    assert film_mod.label_line(label, "en") in card and film_mod._label_filter(None, "bn", (1920, 1080)) == ""
+    assert any(a["kind"] == "film" for a in crec.data["artifacts"])   # the en film was cut (its card carries the label)
+
+
+def test_redo_loop_in_golden_drive(tmp_path):
+    """The en lane with a scripted truncation on its first narrator take in round 1 and the owner's redo share stated:
+    make orders one redo of that take (auto:score-...), root voices it, then en's own G3. No ledger row of an order
+    exceeds that order's max_credits."""
+    h = Harness(tmp_path, BNEN, GOLDENS[BNEN])
+    rates = json.loads(h.rates.read_text(encoding="utf-8"))
+    # the test's own share (the en first pass is 1433 credits; 0.25 sets aside 359, enough for the 312-character take
+    # f01s001-t01 once; 0.15 would leave 215 and the loop stops at the owner's accept instead, as it must)
+    h.rates.write_text(json.dumps({**rates, makequote.REDO_SHARE_KEY: 0.25}), encoding="utf-8")
+    first = "f01s001-t01"
+    h.providers.faults = {first: "truncate"}
+    rows = h.drive(until_gate="G6", max_runs=80, stop=lambda r: r.get("lang") == "en" and r["gate"] == "G3")
+    lane = [(r["stage"], r["gate"], r["waiting_on"], r.get("lang")) for r in rows if r.get("lang")]
+    assert lane == [("narration", None, "root", "en"), ("narration", None, "root", "en"),
+                    ("voice_listen", "G3", "owner", "en")]
+    child = h.root_of("en")
+    orders = [d for d, _ in narrorder.read_all(child)]
+    assert [o["kind"] for o in orders] == ["first", "redo"]
+    assert [(t["take_id"], t["round"]) for t in orders[1]["takes"]] == [(first, 2)]
+    assert orders[1]["takes"][0]["reason"].startswith("auto:score-")
+    assert "voices order make/narration/order-002.json" in [r for r in rows if r.get("lang")][1]["next"]
+    led = eleven._load(make._eleven_ledger(Record.load(child)))["rows"]
+    shas = {o["n"]: sha for o, sha in narrorder.read_all(child)}
+    assert led and all(r.get("order_sha256") in shas.values() for r in led)
+    for o in orders:
+        assert sum(r["chars"] for r in led if r["order_sha256"] == shas[o["n"]]) <= o["max_credits"]
+    assert [x["what"] for x in h.log if x["actor"] == "root" and x["what"].startswith("order")] == ["order en 1",
+                                                                                                    "order en 2"]

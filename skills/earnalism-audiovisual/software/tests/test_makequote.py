@@ -254,6 +254,21 @@ def test_quote_credits_equal_first_pass_order_chars_for_derived_language(t, eled
     assert any(e["join_before"] for e in plan["takes"])   # several takes in a scene: the joins between them are not billed
 
 
+def test_derived_row_prices_no_picture_and_says_so(t, eled):
+    """One visual set: adding the derived language moves no film, Modal or Colab figure; its printed line says the
+    pictures are shared with the source language at US$0 and 0 CU, the source's line does not."""
+    with_bn_translation(t)
+    one, both = q(t, eled, langs=("en",)), q(t, eled, langs=("en", "bn"))
+    assert [both[k] for k in ("films", "modal", "colab")] == [one[k] for k in ("films", "modal", "colab")]
+    lines = makequote.text_lines(both)
+    bn = next(x for x in lines if x.startswith("ElevenLabs bn"))
+    assert bn.startswith("ElevenLabs bn (AI translation): ") and bn.endswith(
+        "pictures shared with en: it adds US$0.00 and 0.0 CU")
+    assert not [x for x in lines if x.startswith("ElevenLabs en") and "shared" in x]
+    assert next(x for x in lines if x.startswith("ElevenLabs en:")) == next(
+        x for x in makequote.text_lines(one) if x.startswith("ElevenLabs en:"))   # the source's line as before
+
+
 def test_unaligned_translation_is_not_quoted(t, eled):
     """A translation that cannot be laid onto the source plan prices nothing (it can never be voiced as it stands);
     the quote names it, never a guess."""
@@ -265,6 +280,8 @@ def test_unaligned_translation_is_not_quoted(t, eled):
     assert bn["credits"] is None and bn["status"] == "unaligned" and got["complete"] is False
     assert any(m.startswith("the bn text cannot be laid onto the source plan") for m in got["missing"])
     assert got["eleven"]["credits"] == got["langs"][0]["credits"]
+    assert "ElevenLabs bn: credits not quoted: AI translation, its text cannot be laid onto the source plan (see " \
+           "INCOMPLETE)" in makequote.text_lines(got)
 
 
 def test_sha_changes_with_any_figure(t, eled):

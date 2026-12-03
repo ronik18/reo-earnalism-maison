@@ -11,20 +11,23 @@ import shlex
 import shutil
 import socket
 import subprocess
+import itertools
 import threading
+import uuid
 import urllib.request
 from contextlib import contextmanager, nullcontext, redirect_stderr, redirect_stdout
 from datetime import datetime, timezone
 from io import StringIO
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 import pytest
 
 import numpy as np
 
-from eav import (cli, eleven, episodes as episodes_mod, film as film_mod, make, makestate, modal_requests,
-                 narration_bundle, orchestrate, retime, scenevoice, shotplan, sourcerights)
+from eav import (cli, eleven, episodes as episodes_mod, film as film_mod, langtext, make, makestate, modal_requests,
+                 narration_bundle, narrorder, orchestrate, quality, retime, scenevoice, shotplan, sourcerights)
 from eav.record import Record, sha256_file
 
 from tests._media import sine_wav
@@ -109,8 +112,8 @@ class StubRunner:
     def __init__(self, harness=None, effects=None):
         self.h = harness
         self.calls = []
-        self.effects = {"cue": self._cue, "film": self._film,
-                        "qc": self._qc, "film-score": self._film_score, "scene-voice": self._scene_voice}
+        self.effects = {"cue": self._cue, "film": self._film, "qc": self._qc, "film-score": self._film_score,
+                        "scene-voice": self._scene_voice, "score": self._score}
         self.effects.update(effects or {})
 
     def __call__(self, argv):
@@ -185,6 +188,16 @@ class StubRunner:
 
     def _qc(self, argv):
         _stub_event(Record.load(self._root(argv)), "qc", "pass", {"failed": []})
+
+    def _score(self, argv):
+        """make's `score <job> --root R`: the real command, its measurement scripted (StubProviders.scripted_score: a
+        truncation on the takes the providers' `faults` name, on the rounds they name, else a clean score)."""
+        assert argv[0] == "score" and [a for a in argv if a.startswith("--")] == ["--root"], argv
+        root = self._root(argv)
+        score = lambda *a, **k: self.h.providers.scripted_score(root, *a, **k)   # noqa: E731
+        with mock.patch.object(quality, "score_narration", score), mock.patch.object(eleven, "ROSTER", self.h.roster):
+            code, out = _in_process(argv)
+        assert code == 0, out
 
     def _film_score(self, argv):
         """film-score film-NN: the quality score event of the whole film, bound to the cut's sha256."""
@@ -283,11 +296,108 @@ def speech_samples(text, lead=0.5, tail=0.5):
 
 
 # ------------------------------------------------------------------------------------------------ the stub providers
+CLEAN_SCORE, FAULTY_SCORE = 92.0, 62.0   # the scripted measurement: above and below quality.QUALITY_MIN
+
+
 class StubProviders:
-    """What root's lanes do at a provider wait, as files and events only: no network, no credit, no real ledger."""
+    """What root's lanes do at a provider wait, as files and events only: no network, no credit, no real ledger.
+    `faults` ({take_id: rounds}) makes the scripted score flag a truncation on that take while the take's current
+    round (its generated ledger rows) is one of `rounds` (an int n means rounds 1..n, "truncate" round 1)."""
 
     def __init__(self, harness):
         self.h = harness
+        self.faults = {}
+        self.used = {}     # ledger path -> credits settled so far (the usage_after root reports)
+        self.orders = []   # (root, order n, kind) of every order root voiced
+
+    # -- root's ElevenLabs step on make's order (P4) ----------------------------------------------------------------
+    def eleven_order(self, order_path=None, faults=None, root=None):
+        """Acts as root on an `await` row: the open order make wrote under `root` (the title root, or a derived
+        language's child root), with the real eleven.reserve(order=), issue and settle on that root's tmp ElevenLabs
+        ledger (credits = the billed characters, zero real credits), tiny take audio, and the real in-process
+        `import-take --manifest` (with --redo-of for a redo order). Returns the order number."""
+        from tests.test_eleven_import import CPS, RATE, _floor, _voiced, write_wav
+        h = self.h
+        if faults is not None:
+            self.faults.update(faults)
+        root = Path(root or h.root)
+        rec = Record.load(root)
+        ledger = make._eleven_ledger(rec)
+        op = narrorder.open_order(root, eleven._load(ledger)["rows"], rec)
+        assert op is not None, "root acts only on an open order make wrote"
+        if order_path is not None:
+            assert Path(order_path).resolve() == Path(op["order_path"]).resolve(), (order_path, op["order_path"])
+        h.log.append({"after_run": h.runs, "actor": "root", "what": f"order {op['lang']} {op['n']}"})
+        plan_path = root / op["takes_plan"]["path"]
+        plan = json.loads(plan_path.read_text(encoding="utf-8"))
+        batch = h.d / f"scripts-{op['lang']}-{op['n']:03d}"   # the order's takes only: reserve --order refuses others
+        for t in op["takes"]:
+            rel = f"frames/{t['take_id'][6:]}.txt" if t["take_id"].startswith("frame-") else f"{t['take_id']}.txt"
+            (batch / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(plan_path.parent / rel, batch / rel)
+        used = self.used.get(str(ledger), 0)
+        with mock.patch.object(eleven, "ROSTER", h.roster):
+            r = eleven.reserve(ledger, plan_path, batch, eleven.MONTHLY_CREDITS - used, order=Path(op["order_path"]))
+        for tid, sha in r["new"]:
+            row = next(x for x in eleven._load(ledger)["rows"] if x["take_id"] == tid and x["script_sha256"] == sha
+                       and x["status"] == "reserved")
+            eleven.issue(ledger, tid, sha=sha)
+            used += row["chars"]
+            eleven.settle(ledger, tid, f"gen-{tid}-{row['round']}", "flow-1", "session-1", row["chars"], used, sha=sha)
+        self.used[str(ledger)] = used
+        audio = h.d / f"eleven-audio-{op['lang']}"
+        audio.mkdir(exist_ok=True)
+        lang_plan = json.loads((root / "plan.json").read_text(encoding="utf-8"))
+        entries = {e["take_id"]: e for e in list(plan["takes"]) + list(plan["frames"])}
+        seed = 7 * op["n"]
+        for t in op["takes"]:   # one voiced tone per piece with breaths between (a frame: one tone)
+            e = entries[t["take_id"]]
+            if e["take_id"].startswith("frame-"):
+                parts = [_voiced(max(len(e["text"]) / CPS, 0.6), 190.0, seed + 4)]
+            else:
+                sc = next(x for f in lang_plan["plan"]["films"] for x in f["scenes"] if x["scene_id"] == e["scene"])
+                text, ps = eleven._pieces(sc, lang_plan["language"], {})
+                at = {(p["unit_key"], p["segment"]): text[p["start"]:p["end"]] for p in ps}
+                parts = []
+                for i, sp in enumerate(e["spans"]):
+                    if i:
+                        parts.append(_floor(int(0.35 * RATE), seed + 10 + i))
+                    parts.append(_voiced(len(at[(sp["unit_key"], sp["segment"])].strip()) / CPS, 190.0,
+                                         seed + 20 + i))
+            x = np.concatenate([_floor(int(0.12 * RATE), seed + 1), *parts, _floor(int(0.12 * RATE), seed + 2)])
+            write_wav(audio / f"{e['take_id']}.wav", x)
+        extra = ["--redo-of", op["redo_of"]] if op.get("redo_of") else []
+        h.actors._cli("import-take", op["target"], "--root", root, "--manifest", plan_path, "--scripts",
+                      plan_path.parent, "--audio", audio, "--engine", "elevenlabs", "--model", "eleven_v3",
+                      "--eleven-ledger", ledger, *extra)
+        self.orders.append((str(root), op["n"], op["kind"]))
+        return op["n"]
+
+    def _rounds(self, take_id):
+        f = self.faults.get(take_id)
+        if f is None:
+            return set()
+        if f == "truncate":
+            return {1}
+        return set(range(1, f + 1)) if isinstance(f, int) else set(f)
+
+    def scripted_score(self, root, units, wav_dir, voices, expressive, engine="parler", pause_units=()):
+        """quality.score_narration's result shape for the takes of `root`: a truncation on every unit of a faulty take
+        in a faulty round (the take's generated rows in that root's ledger), else clean."""
+        rows = eleven._load(make._eleven_ledger(Record.load(root)))["rows"]
+
+        def made(tid):
+            return sum(r["take_id"] == tid and r["status"] == "generated" for r in rows)
+        bad = [u for u in units if any(made(sg.get("take_id")) in self._rounds(sg.get("take_id"))
+                                       for sg in u.get("segments") or [])]
+        return {"schema": quality.SCHEMA, "score": FAULTY_SCORE if bad else CLEAN_SCORE,
+                "categories": {c: float(w) for c, w in quality.WEIGHTS.items()}, "flagged_per_category": {},
+                "lines": len(units), "minutes": 1.0, "expressive": bool(expressive),
+                "quality_min": quality.QUALITY_MIN, "voice_medians": {}, "flagged": [
+                    {"unit_key": u["unit_key"], "voice": u.get("voice"), "chars": len(u.get("text") or ""),
+                     "rate": 20.0, "flags": [{"category": "truncation", "detail": "speech 1.9x the voice's median "
+                                                                                    "(scripted fault)"}],
+                     "action": "redo"} for u in bad]}
 
     def eleven(self, h=None):
         """Acts as root on a narration wait: tiny takes, the narration job's import events, zero credits."""
@@ -432,8 +542,18 @@ class Actors:
         self.h.log.append({"after_run": self.h.runs, "actor": actor, "what": what})
 
     # owner ----------------------------------------------------------------------------------------------------
-    def _owner(self, gate):
+    def _owner(self, gate, lang=None):
+        """The owner's act at `gate`; `lang` a derived language: its own G3 or G5, in its child root (a G3 and a G5
+        per language: the source's approvals never stand for it)."""
         h = self.h
+        if lang is not None and lang != h.langs[0]:
+            self._note("owner", f"{gate} {lang}")
+            if gate == "G3":
+                return self.owner_approves_narration(lang)
+            if gate == "G5":
+                return self._cli("episodes", "--root", h.root_of(lang), "--film", 1, "--approve", "--by", OWNER,
+                                 "--quote", "watched, approved (scripted)")
+            raise AssertionError(f"the scripted owner has no script for {gate} of {lang}")
         if gate == "G1":
             return self.write_rights()
         self._note("owner", gate)
@@ -482,10 +602,12 @@ class Actors:
         path.write_text(json.dumps(choices), encoding="utf-8")
         return self._cli("pick", "--root", self.h.root, "--job", job_id, "--choices", path)
 
-    def owner_approves_narration(self):
-        """The owner's approval of exactly the current takes: a line in the owner's record and the v2 approval file."""
+    def owner_approves_narration(self, lang=None):
+        """The owner's approval of exactly the current takes (of `lang`'s root): a line in the owner's record and the v2
+        approval file."""
         h = self.h
-        rec = Record.load(h.root)
+        root = h.root_of(lang)
+        rec = Record.load(root)
         job = cli._latest_job(rec, "narration", cli._film_target(1))
         rows, _ = cli._job_units(rec, job)
         digest = cli._takes_digest(cli._takes_sha256(rec, job, list(rows)))
@@ -493,17 +615,18 @@ class Actors:
         owner_file.parent.mkdir(parents=True, exist_ok=True)
         with open(owner_file, "a", encoding="utf-8") as f:
             f.write(f"- {OWNER}: approved narration {job['job_id']} takes {digest[:12]}\n")
-        (h.root / "maison").mkdir(exist_ok=True)
-        (h.root / "maison" / narration_bundle.APPROVAL_FILE).write_text(json.dumps({
+        (root / "maison").mkdir(exist_ok=True)
+        (root / "maison" / narration_bundle.APPROVAL_FILE).write_text(json.dumps({
             "schema": narration_bundle.APPROVAL_SCHEMA_V2, "edition_slug": h.slug,
             "jobs": [{"job_id": job["job_id"], "takes_set_sha256": digest}],
             "owner_listen": {"listened_in_full": True}}), encoding="utf-8")
         return digest
 
     # reviewer / root / operator: the scripts the film stages need (see Harness.drive for which are used) ---------
-    def _reviewer(self, scene, reviewer="reviewer"):
-        self._note("reviewer", f"approve {scene}")
-        return self._cli("plan-shots", "--root", self.h.root, "--film", 1, "--scene", scene, "--approve",
+    def _reviewer(self, scene, reviewer="reviewer", lang=None):
+        """The reviewer's approval of a scene's shot plan (G4), in `lang`'s root (a derived language's scenes too)."""
+        self._note("reviewer", f"approve {scene}" if lang in (None, self.h.langs[0]) else f"approve {lang} {scene}")
+        return self._cli("plan-shots", "--root", self.h.root_of(lang), "--film", 1, "--scene", scene, "--approve",
                          "--by", "claude", "--reviewer", reviewer)
 
     def root_reviews(self, text) -> bool:
@@ -518,12 +641,12 @@ class Actors:
         self._episode_review()
         return True
 
-    def _episode_review(self):
+    def _episode_review(self, root=None):
         """root's turn review of the episodes (E3): written once the episodes are planned, from the approved shot plans
         (the request asks only what the plans show: the shots after each peak, the last line)."""
-        h = self.h
-        path = episodes_mod.review_path(h.root, 1)
-        plan = episodes_mod.read_plan(h.root / "film" / "film-01")
+        root = Path(root or self.h.root)
+        path = episodes_mod.review_path(root, 1)
+        plan = episodes_mod.read_plan(root / "film" / "film-01")
         if plan is None or path.is_file():
             return
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -623,38 +746,47 @@ class Actors:
         (self.h.root / "specs").mkdir(exist_ok=True)
         (self.h.root / "specs" / f"{scene}.cue.json").write_text(json.dumps({"tonic": "D"}), encoding="utf-8")
 
-    def operator_bundles(self):
+    def operator_bundles(self, lang=None):
         """The operator's `bundle-audio`, as a record only: the draft evidence file it opens for the owner's rights
         review (status DRAFT_NOT_APPROVED, as the real draft says) and its artifact. No audio is bundled and nothing
         is staged or published."""
         h = self.h
-        rec = Record.load(h.root)
-        draft = h.root / "maison" / cli.EVIDENCE_DRAFT
+        root = h.root_of(lang)
+        rec = Record.load(root)
+        draft = root / "maison" / cli.EVIDENCE_DRAFT
         draft.parent.mkdir(exist_ok=True)
         draft.write_text(json.dumps({"schema": cli.EVIDENCE_SCHEMA, "edition_slug": h.slug, "stub": True,
                                      "status": "DRAFT_NOT_APPROVED: dry-run stub; this CLI never marks clearance"}),
                          encoding="utf-8")
-        rec.add_artifact("evidence_draft", draft, {"bundle": str(h.root / "maison" / "bundle"), "stub": True})
+        rec.add_artifact("evidence_draft", draft, {"bundle": str(root / "maison" / "bundle"), "stub": True})
 
-    def plan_episodes(self):
+    def plan_episodes(self, lang=None):
         """The operator plans the film's episodes (a real command), once, when the film has no plan; and root, who
         names the episodes before the whole film is assembled (film/film-NN/episode-names.json), gives each a
-        phrase in the title's language."""
-        film_dir = self.h.root / "film" / "film-01"
+        phrase in the title's language. A derived language's film (`lang`) is planned on its own timing in its child
+        root, and root's turn review of its episodes is written there too (as for the source film)."""
+        root = self.h.root_of(lang)
+        film_dir = root / "film" / "film-01"
         if not (film_dir / "episodes.plan.json").is_file():
-            self._cli("episodes", "--root", self.h.root, "--film", 1, "--plan")
+            self._cli("episodes", "--root", root, "--film", 1, "--plan")
             plan = json.loads((film_dir / "episodes.plan.json").read_text(encoding="utf-8"))
-            word = {"en": "The first part", "bn": "প্রথম পর্ব"}[json.loads((self.h.root / "plan.json").read_text(
+            word = {"en": "The first part", "bn": "প্রথম পর্ব"}[json.loads((root / "plan.json").read_text(
                 encoding="utf-8"))["language"]]
             (film_dir / "episode-names.json").write_text(json.dumps(
                 {str(e["n"]): word if e["n"] == 1 else f"{word} {e['n']}" for e in plan["episodes"]},
                 ensure_ascii=False), encoding="utf-8")
+            if root != self.h.root:
+                self._episode_review(root)
 
-    def operator_acts(self, text) -> bool:
-        """Do what the operator wait `text` asks for, if the script covers it; False when it does not."""
+    def operator_acts(self, text, lang=None) -> bool:
+        """Do what the operator wait `text` asks for, if the script covers it; False when it does not. `lang`: the
+        derived language whose wait it is (its child root)."""
         self._note("operator", text[:60])
         if "the operator bundles the audio" in text:
-            self.operator_bundles()
+            self.operator_bundles(lang)
+            return True
+        if lang is not None and f"plans the {lang} film's episodes" in text:
+            self.plan_episodes(lang)
             return True
         m = re.search(r"Write the paper edit of scene (\S+)", text)
         if m:
@@ -764,6 +896,8 @@ class Harness:
         self.runs = 0
         self.log = []
         self.first_quote = None   # the whole-run quote make first wrote (what the owner first reads at G2)
+        drafts = itertools.count(1)
+        self._uuid = SimpleNamespace(uuid4=lambda: uuid.UUID(int=next(drafts)))   # eleven's job_draft, deterministic
 
     def _place_adapter_input(self):
         """The fixture input in the owner's folder and the policy in the fake checkout's contracts/."""
@@ -800,12 +934,14 @@ class Harness:
     def step(self) -> dict:
         """One `make.run(mode="dry_run", runner=StubRunner)`; the transcript row {run, stage, gate, waiting_on, next}."""
         self.runs += 1
-        try:
+        try:   # the fake checkout's policy copy (the real one is never read or written); split-takes' job draft ids
+            # numbered per harness, so a transcript is the same on every walk
             with mock.patch.object(eleven, "ROSTER", self.roster), \
                     mock.patch.object(sourcerights, "POLICY", self.policy) if self.kind != "maison_export" \
                     else nullcontext(), \
                     mock.patch.object(make, "_mark_p4_aware", lambda *a, **k: None) if not self.p4 \
-                    else nullcontext():   # the fake checkout's policy copy; the real one is never read or written
+                    else nullcontext(), \
+                    mock.patch.object(eleven, "uuid", self._uuid):
                 res = make.run(self.root, self._spec(), self.langs, rates_path=self.rates, runner=self.runner,
                                mode="dry_run", now=self.now or orchestrate.utcnow)
         except make.Busy as e:   # what the CLI does with it: one Next line, nothing written, the operator waits
@@ -819,8 +955,74 @@ class Harness:
         w = st["waiting"]
         if self.first_quote is None and (self.root / "make" / "quote.json").is_file():
             self.first_quote = json.loads((self.root / "make" / "quote.json").read_text(encoding="utf-8"))
-        return {"run": self.runs, "stage": st["stage"], "gate": w.get("gate"), "waiting_on": w["on"],
-                "next": make.next_text(st)}
+        row = {"run": self.runs, "stage": st["stage"], "gate": w.get("gate"), "waiting_on": w["on"],
+               "next": make.next_text(st)}
+        if w.get("lang"):   # a derived language's wait (P4): the source's own waits carry no lang
+            row["lang"] = w["lang"]
+        return row
+
+    # -- derived languages (P4) ------------------------------------------------------------------------------
+    def root_of(self, lang=None) -> Path:
+        """The title root of `lang`: the source language's own root, or a derived language's child root."""
+        return self.root if lang in (None, self.langs[0]) else langtext.child_root(self.root, lang)
+
+    def derived(self) -> list:
+        """The languages of the run after the source whose text the source.json carries (translations[lang])."""
+        try:
+            src = json.loads((self.root / "source.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return []
+        return [lang for lang in self.langs[1:] if langtext.translation(src, lang) is not None]
+
+    def as_imported(self):
+        """The stub compute leaves tiny files and no output artifacts. The real import records each output's sha256,
+        its model and each Wan take's motion verdict, and a Wan take is CLIP_FRAMES at the shot's wan_res: that is
+        done here for the source's imported stills and film_clips jobs, so its picks can be adopted by a derived
+        language as the real ones would be (idempotent)."""
+        from eav.colab_jobs import FILM_REPO, STILLS_REPO
+        rec = Record.load(self.root)
+        have = {a["path"] for a in rec.data["artifacts"]}
+        for j in cli._jobs(rec):
+            if not j["imported"] or j["adopted"] or j["kind"] not in ("stills", "film_clips"):
+                continue
+            meta = {"job_id": j["job_id"], "job_kind": j["kind"], "stub": True,
+                    "model": {"repo": STILLS_REPO if j["kind"] == "stills" else FILM_REPO}}
+            base = self.root / j["kind"] / j["job_id"]
+            items = {i["key"]: i for i in cli._job_json(j).get("items") or []}
+            for p in sorted(base.rglob("*")):
+                rel = p.relative_to(self.root).as_posix()
+                if not p.is_file() or rel in have or p.suffix not in (".png", ".json", ".mp4") or p.name.endswith(
+                        ".motion.json"):
+                    continue
+                if p.suffix == ".mp4":
+                    it = items[p.stem]
+                    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+                                    f"testsrc2=s={it['width']}x{it['height']}:r=24:d={shotplan.CLIP_FRAMES / 24}",
+                                    "-frames:v", str(shotplan.CLIP_FRAMES), "-preset", "ultrafast", "-pix_fmt",
+                                    "yuv420p", str(p)], check=True)
+                    mj = p.with_name(f"{p.stem}.motion.json")
+                    mj.write_text(json.dumps({"pass": True, "needs_review": False, "notes": [], "stub": True}),
+                                  encoding="utf-8")
+                    rec.add_artifact("motion_gate", mj, {**meta, "clip": p.name})
+                rec.add_artifact(j["kind"], p, meta)
+
+    def lane_acts(self, row) -> bool:
+        """The actor or provider a derived language's wait (`row["lang"]`) names, in its child root; False when no
+        script covers it."""
+        lang, gate, on, nxt = row["lang"], row["gate"], row["waiting_on"], row["next"]
+        if row["stage"] == "narration" and on == "root" and "voices order" in nxt:
+            self.providers.eleven_order(root=self.root_of(lang))
+        elif on == "owner" and gate in ("G3", "G5"):
+            self.actors.owner(gate, lang)
+        elif gate == "G4" and on == "reviewer" and "--scene " in nxt:
+            self.actors.reviewer(nxt.split("--scene ")[1].split()[0].rstrip(";"), lang=lang)
+        elif on == "operator" and self.actors.operator_acts(nxt, lang):
+            pass
+        elif on == "operator" and ("nobody waits on it" in nxt or "This run stopped after" in nxt):
+            pass
+        else:
+            return False
+        return True
 
     def start_before_p3(self) -> list:
         """A title as it stood before P3: the quote decided by the scripted owner while no proposal file and no input
@@ -870,9 +1072,11 @@ class Harness:
         assert not (self.root / "make" / "inputs").exists()
         return rows
 
-    def drive(self, until_gate="G6", max_runs=40) -> list:
+    def drive(self, until_gate="G6", max_runs=40, stop=None) -> list:
         """Alternate step() with the actor or provider the row waits on, until the title waits at `until_gate`
-        (or a wait no script covers), or max_runs. Returns the transcript rows."""
+        (or `stop(row)`, or a wait no script covers), or max_runs. A derived language's row (P4, `lang`) is met in
+        its child root (lane_acts); the source's G5 first records the source's media as the real import does, so a
+        derived language can adopt them (as_imported). Returns the transcript rows."""
         rows = []
         for _ in range(max_runs):
             row = self.step()
@@ -880,6 +1084,14 @@ class Harness:
             gate, on = row["gate"], row["waiting_on"]
             if gate == until_gate and (on == "owner" or until_gate != "G6"):   # G6: past the operator's bundle step
                 break
+            if stop is not None and stop(row):
+                break
+            if row.get("lang"):
+                if not self.lane_acts(row):
+                    break
+                continue
+            if gate == "G5" and on == "owner" and self.derived():
+                self.as_imported()
             if gate == "G1" and on == "owner":   # the rights evidence or script sign-off, written by the scripted owner
                 self.actors.owner("G1")
             elif gate == "G1" and on == "reviewer":   # the series fact-check, by the scripted reviewer

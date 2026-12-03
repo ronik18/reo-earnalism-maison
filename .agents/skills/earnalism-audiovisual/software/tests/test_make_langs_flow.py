@@ -11,7 +11,6 @@ the loop with a stand-in for root's ElevenLabs step on the child's own ledger (z
 import json
 import re
 import shutil
-import subprocess
 from pathlib import Path
 from unittest import mock
 
@@ -180,39 +179,6 @@ def operator_plans_child_episodes(h, child):
                      for e in plan["episodes"]}}), encoding="utf-8")
 
 
-# ------------------------------------------------------------------------------------------------ the source's media
-def as_imported(h):
-    """The stub compute leaves tiny files and no output artifacts. The real import records each output's sha256, its
-    model and each Wan take's motion verdict, and a Wan take is CLIP_FRAMES at the shot's wan_res: that is done here
-    for the source's imported stills and film_clips jobs, so its picks can be adopted as the real ones would be."""
-    from eav.colab_jobs import FILM_REPO, STILLS_REPO
-    rec = Record.load(h.root)
-    have = {a["path"] for a in rec.data["artifacts"]}
-    for j in cli._jobs(rec):
-        if not j["imported"] or j["adopted"] or j["kind"] not in ("stills", "film_clips"):
-            continue
-        meta = {"job_id": j["job_id"], "job_kind": j["kind"], "stub": True,
-                "model": {"repo": STILLS_REPO if j["kind"] == "stills" else FILM_REPO}}
-        base = h.root / j["kind"] / j["job_id"]
-        items = {i["key"]: i for i in cli._job_json(j).get("items") or []}
-        for p in sorted(base.rglob("*")):
-            rel = p.relative_to(h.root).as_posix()
-            if not p.is_file() or rel in have or p.suffix not in (".png", ".json", ".mp4") or p.name.endswith(
-                    ".motion.json"):
-                continue
-            if p.suffix == ".mp4":
-                it = items[p.stem]
-                subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
-                                f"testsrc2=s={it['width']}x{it['height']}:r=24:d={shotplan.CLIP_FRAMES / 24}",
-                                "-frames:v", str(shotplan.CLIP_FRAMES), "-preset", "ultrafast", "-pix_fmt", "yuv420p",
-                                str(p)], check=True)
-                mj = p.with_name(f"{p.stem}.motion.json")
-                mj.write_text(json.dumps({"pass": True, "needs_review": False, "notes": [], "stub": True}),
-                              encoding="utf-8")
-                rec.add_artifact("motion_gate", mj, {**meta, "clip": p.name})
-            rec.add_artifact(j["kind"], p, meta)
-
-
 # ------------------------------------------------------------------------------------------------ the walk
 def lang_of(h):
     return (makestate.load(h.root)["waiting"] or {}).get("lang")
@@ -230,7 +196,7 @@ def source_to_g5(tmp_path, source=bnen, share=REDO_SHARE):
         h.rates.write_text(json.dumps({**rates, "eleven_redo_share": share}), encoding="utf-8")
     rows = h.drive(until_gate="G5", max_runs=60)
     assert (rows[-1]["stage"], rows[-1]["gate"], rows[-1]["waiting_on"]) == ("watch", "G5", "owner"), rows[-1]
-    as_imported(h)
+    h.as_imported()   # the source's media recorded as the real import records them (the harness)
     for r in rows:
         r["lang"] = None
     return h, rows

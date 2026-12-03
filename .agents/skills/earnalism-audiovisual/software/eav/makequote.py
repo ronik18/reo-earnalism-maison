@@ -449,12 +449,19 @@ def text_lines(q: dict) -> list:
     ok = lambda fits: "fits" if fits else "OVER"   # noqa: E731
     out = [f"Whole-run quote for {q['title_slug']} (edition {q['edition_id']}, source {q['source_sha256'][:12]}), "
            f"{q['month']} caps and spend"]
+    src = next((r["lang"] for r in q["langs"] if r.get("role") == "source"), None)
     for r in q["langs"]:
-        if r["credits"] is None:
+        if r["credits"] is None and r.get("status") == "unaligned":
+            out.append(f"ElevenLabs {r['lang']}: credits not quoted: {r['label']}, its text cannot be laid onto the "
+                       "source plan (see INCOMPLETE)")
+        elif r["credits"] is None:
             out.append(f"ElevenLabs {r['lang']}: credits pending (P4): {r['label']}, no {r['lang']} text exists yet")
+        elif r["ai_translation"]:   # one visual set: a derived language's row is its own narration only
+            out.append(f"ElevenLabs {r['lang']} ({r['label']}): {r['credits']} credits (the takes and spoken frames of "
+                       f"its first pass, as its child root splits them); pictures shared with {src}: it adds US$0.00 "
+                       "and 0.0 CU")
         else:
-            tag = f" ({r['label']})" if r["ai_translation"] else ""
-            out.append(f"ElevenLabs {r['lang']}{tag}: {r['credits']} credits (untagged characters of every scene plus "
+            out.append(f"ElevenLabs {r['lang']}: {r['credits']} credits (untagged characters of every scene plus "
                        "the spoken title, author and closing)")
     if "reserve" in e:
         out.append(f"ElevenLabs redo reserve: {e['reserve']} credits ({REDO_SHARE_KEY} in rates.json), {e['with_reserve']} "
