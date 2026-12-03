@@ -125,10 +125,11 @@ def test_accept_score_never_waives_a_failed_voicecheck(root):
 def test_words_not_run_listed_never_pass(root):
     fx.build(root)
     it = fx.item(fx.evaluate(root, narr=fx.narr_state(takes=3, words_not_run=("t1", "t3"))), "sound.narration")
-    assert it["status"] == "not_run" and it["status"] != "pass"
+    assert it["status"] == "advisory" and it["status"] != "pass"   # listed, never a pass; it does not hold the film
     assert "NOT RUN on t1, t3" in it["measured"] and "1 of 3" in it["measured"]
+    assert "sound.narration" not in fx.evaluate(root, narr=fx.narr_state(takes=3, words_not_run=("t1", "t3")))["blocking_fails"]
     none = fx.item(fx.evaluate(root, narr=fx.narr_state(takes=0)), "sound.narration")
-    assert none["status"] == "not_run" and "no per-take word check" in none["measured"]
+    assert none["status"] == "advisory" and "no per-take word check" in none["measured"]
     ok = fx.item(fx.evaluate(root, narr=fx.narr_state(takes=3)), "sound.narration")
     assert ok["status"] == "pass" and "3 of 3" in ok["measured"]
 
@@ -362,9 +363,10 @@ def test_missing_recap_fails_story(root):
 
 
 def test_hook_missing_fails_and_no_cue_list_is_not_run(root):
-    fx.build(root, episodes_doc="nohook")
+    fx.build(root, hook=False)
     it = fx.item(fx.evaluate(root), "story.hook_recap")
-    assert it["status"] == "fail" and "not marked a hook" in it["measured"]
+    assert it["status"] == "fail" and "episode 1, 2 is not marked a hook" in it["measured"]
+    assert it["fix"]["who"] == "root" and "shot-score" in it["fix"]["text"]
     gone = root.parent / "gone"
     rec = fx.build(gone)
     (gone / "film" / fx.TARGET / "film.episodes.json").unlink()
@@ -581,3 +583,27 @@ def test_the_ready_film_is_ready_for_the_owner_and_nothing_more(root):
     assert all(rep["dimensions"][d]["score"] == 100 for d in rubric.DIMENSIONS)
     assert not set(keys_of(rep)) & set(OWNER_KEYS)
     assert "approved" not in set(values_of(rep)) and "passed" not in set(values_of(rep))
+
+
+def test_derived_film_reads_the_source_roots_pictures(tmp_path):
+    src = tmp_path / "src"
+    fx.build(src, scores={**fx.GOOD_SCORES, "s1-2": shotscore.THRESHOLD - 1})
+    child = src / "langs" / "bn"
+    rec = fx.build(child, translation=True, language="bn", scores={}, derived_from="../..")
+    rep = fx.evaluate(child, rec)
+    it = fx.item(rep, "picture.shot_scores")
+    assert it["status"] == "fail" and "s1-2" in it["measured"] and "the source's pictures" in it["measured"]
+    good = tmp_path / "good"
+    fx.build(good)
+    child2 = good / "langs" / "bn"
+    rec2 = fx.build(child2, translation=True, language="bn", scores={}, derived_from="../..")
+    rep2 = fx.evaluate(child2, rec2)
+    assert fx.item(rep2, "picture.shot_scores")["status"] == "pass" and "shot_scores" in rep2["evidence"]
+    assert fx.item(rep2, "story.hook_recap")["status"] == "pass"        # the opening shots' hook marks are the source's
+    # a source film (not derived) with no scores of its own is not run, never borrowed
+    lone = tmp_path / "lone"
+    assert fx.item(fx.evaluate(lone, fx.build(lone, scores={})), "picture.shot_scores")["status"] == "not_run"
+    # a derived film with no source root to read is not run
+    orphan = tmp_path / "orphan"
+    assert fx.item(fx.evaluate(orphan, fx.build(orphan, translation=True, language="bn", scores={})),
+                   "picture.shot_scores")["status"] == "not_run"

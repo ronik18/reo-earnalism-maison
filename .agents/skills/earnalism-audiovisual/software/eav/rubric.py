@@ -340,21 +340,31 @@ def _need_film(c, d):
 
 
 # ------------------------------------------------------------------------------------------------ picture
+def _scores(c):
+    """({shot key: score}, the root they are read from): the film's own, else (a derived language's child root) the source
+    root's, because a derived film only adopts the source's pictures and makes no shot of its own."""
+    own = shotscore.read_scores(c.root, c.film)
+    src = None if own or not c.translation else _source_root(c)
+    return (shotscore.read_scores(src, c.film), src) if src is not None else (own, c.root)
+
+
 def _r_shot_scores(c, d):
     thr = min_of(d, pack=c.pack, lang=c.lang)
-    scores = shotscore.read_scores(c.root, c.film)
+    scores, home = _scores(c)
     if not scores:
         return c.item(d, "not_run", f"no shot score files of {c.target} under quality/shots", f"every shot >= {thr:g}",
                       fix={"who": "root", "text": "score the shots: {cli} shot-score --root {root} --film {film}"})
-    c.evidence["shot_scores"] = episodes.shot_report_sha256(c.root, c.film)
+    c.evidence["shot_scores"] = episodes.shot_report_sha256(home, c.film)
+    own = "" if home == c.root else f" (the source's pictures, {home})"
     rows = {k: (s.get("total") if _num(s.get("total")) else None) for k, s in scores.items()}
     low = [(k, t) for k, t in sorted(rows.items(), key=lambda kv: (kv[1] is None, kv[1] or 0, kv[0]))
            if t is None or t < thr or scores[k].get("status") == "blocked"]
     if low:
         return c.item(d, "fail", f"{len(low)} of {len(rows)} shot(s) below {thr:g} or blocked: "
-                      + _some(f"{k} {'unscored' if t is None else format(t, 'g')}" for k, t in low), f"every shot >= {thr:g}")
+                      + _some(f"{k} {'unscored' if t is None else format(t, 'g')}" for k, t in low) + own,
+                      f"every shot >= {thr:g}")
     k, t = min(rows.items(), key=lambda kv: (kv[1], kv[0]))
-    return c.item(d, "pass", f"{len(rows)} shot(s), the lowest {k} at {t:g}", f"every shot >= {thr:g}")
+    return c.item(d, "pass", f"{len(rows)} shot(s), the lowest {k} at {t:g}" + own, f"every shot >= {thr:g}")
 
 
 def _r_film_score(c, d):
@@ -399,7 +409,7 @@ def _r_shot_span(c, d):
 
 
 def _r_clips_gate(c, d):
-    scores = shotscore.read_scores(c.root, c.film)
+    scores, _ = _scores(c)
     takes = {k: s for k, s in scores.items() if s.get("kind") == "film_clips"}
     wan = [s for s in c.meta.get("shot_spans") or [] if s.get("motion") == "wan"]
     if not takes:
@@ -465,9 +475,11 @@ def _r_narration(c, d):
             return c.item(d, "fail", seen, want, cites)
     if failed:   # --accept-score never waives a take's failed voicecheck
         return c.item(d, "fail", seen, want, cites)
-    if unrun or not vc.get("takes"):
-        return c.item(d, "not_run", seen, want, cites,
-                      fix={"who": "operator", "text": "run the word check of the narration takes: {cli} orchestrate --root {root}"})
+    if unrun or not vc.get("takes"):   # listed and never a pass; no ASR rate ships with P4, so it does not block the film
+        return c.item(d, "advisory", seen, want, _cite(accepted) if accepted is not None else cites,
+                      fix={"who": "operator", "text": "run the word check of the narration takes when an ASR rate is "
+                                                      "measured: {cli} orchestrate --root {root}; until then the owner "
+                                                      "listens to the lines it would have checked"})
     if accepted is not None:
         return c.item(d, "owner_accepted", seen, want, _cite(accepted))
     return c.item(d, "pass", seen, want, cites)
@@ -598,17 +610,26 @@ def _r_hook_recap(c, d):
             off.append(f"episode {e.get('n')} recap runs {secs:.1f} s")
     if off:
         return c.item(d, "fail", "; ".join(off), want, "film.episodes.json")
-    doc, _, why = _score_doc(c)
-    if doc is None:
-        return c.item(d, "not_run", f"every recap is in place; the hook cannot be read: {why}", want, "film.episodes.json",
-                      fix={"who": "root", "text": "{cli} episodes --root {root} --film {film} --score"})
-    no_hook = [e.get("n") for e in doc.get("episodes") or []
-               if ((((e.get("E1") or {}).get("checks") or {}).get("hook") or {}).get("points") or 0)
-               < ((((e.get("E1") or {}).get("checks") or {}).get("hook") or {}).get("max") or 0)]
+    plan, (scores, _) = episodes.read_plan(c.film_dir), _scores(c)
+    if plan is None or not scores:
+        return c.item(d, "not_run", "every recap is in place; the hook cannot be read: " + (
+            f"{c.target} has no episodes.plan.json" if plan is None else "no shot score of the film"), want, "film.episodes.json",
+            fix={"who": "root", "text": "{cli} episodes --root {root} --film {film} --plan, then {cli} shot-score --root {root} --film {film}"})
+    no_hook, unscored = [], []
+    for e in plan["episodes"]:
+        rows = [r for r in scores.values() if r.get("scene") == e["scenes"][0] and _num(r.get("shot"))]
+        if not rows:
+            unscored.append(e["n"])
+        elif min(rows, key=lambda r: r["shot"]).get("hook") is not True:
+            no_hook.append(e["n"])
     if no_hook:
         return c.item(d, "fail", "the opening shot of episode " + ", ".join(map(str, no_hook)) + " is not marked a hook",
-                      want, "the episode score's E1", fix={"who": "root", "text": "root's adherence review marks the opening shot (a hook) in the shot score, then "
-                                                        "{cli} episodes --root {root} --film {film} --score"})
+                      want, "the shot scores' hook marks",
+                      fix={"who": "root", "text": "root's adherence review marks the opening shot (a hook) in the shot score: "
+                                                  "{cli} shot-score --root {root} --film {film} --request"})
+    if unscored:
+        return c.item(d, "not_run", "the opening shot of episode " + ", ".join(map(str, unscored)) + " has no shot score",
+                      want, "the shot scores' hook marks")
     return c.item(d, "pass", f"{len(cue['episodes'])} episode(s): every recap in place, every opening a hook", want,
                   "film.episodes.json")
 

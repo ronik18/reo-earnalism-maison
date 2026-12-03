@@ -27,7 +27,8 @@ import pytest
 import numpy as np
 
 from eav import (cli, eleven, episodes as episodes_mod, film as film_mod, langtext, make, makestate, modal_requests,
-                 narration_bundle, narrorder, orchestrate, quality, retime, scenevoice, shotplan, sourcerights)
+                 narration_bundle, narrorder, orchestrate, quality, retime, rubric, scenevoice, shotplan, shotscore,
+                 sourcerights)
 from eav.record import Record, sha256_file
 
 from tests._media import sine_wav
@@ -43,6 +44,7 @@ FORBIDDEN_PROGRAMS = ("modal", "gh", "curl")
 OWNER = "the-owner"
 ADAPTER_RIGHTS = {"text": ("rights.json", "rights.json"), "series": ("signoff.json", "signoff.json")}   # (fixture, file)
 FRAMES = {"title": "The Selfish Giant", "author": "Oscar Wilde"}
+_REAL_EVALUATE = rubric.evaluate   # the harness patches rubric.evaluate for a P5 drive; this is the real one
 
 
 # ------------------------------------------------------------------------------------------------ no network, no spend
@@ -172,22 +174,59 @@ class StubRunner:
             return
         frames = film_mod.scene_frames([sp["seconds"] for _, sp, _ in scenes])
         starts = [sum(frames[:k]) / film_mod.SHOT_FPS for k in range(len(scenes))]
-        timing = []
+        timing, units = [], []
         for (sid, _, _), at in zip(scenes, starts):
             for i, c in enumerate(cli._scene_clauses(fdir, sid), 1):
                 timing.append({"unit_key": f"{sid}-{i:03d}", "start": round(at + c["start"], 3), "end": round(at + c["end"], 3)})
+                units.append({"unit_key": f"{sid}-{i:03d}", "text": c["text"]})
         plan = episodes_mod.read_plan(fdir)
         out = fdir / f"{t}.mp4"
-        tiny_video(out, plan["head_s"] + sum(frames) / film_mod.SHOT_FPS + plan["tail_s"])
-        rec.add_artifact("film", out, {"target": t, "mode": "shots", "lufs": -16.0, "true_peak": -3.0, "stub": True,
-                                       "scenes": [sid for sid, _, _ in scenes]})
+        p5 = getattr(self.h, "p5", False)
+        faults = getattr(self.h, "p5_faults", set())
+        tiny_video(out, plan["head_s"] + sum(frames) / film_mod.SHOT_FPS + plan["tail_s"],
+                   disclosed=p5 and "disclosure" not in faults)
+        meta = {"target": t, "mode": "shots", "lufs": -18.5 if "lufs" in faults else -16.0, "true_peak": -3.0,
+                "stub": True, "scenes": [sid for sid, _, _ in scenes]}
+        if p5:
+            meta.update(self._p5_evidence(root, rec, t, fdir, units, timing, faults))
+        rec.add_artifact("film", out, meta)
         rec.event("film", "assembled", {"target": t, "duration": plan["head_s"] + sum(frames) / film_mod.SHOT_FPS
                                         + plan["tail_s"], "mode": "shots", "stub": True})
         verdict = cli._write_film_episodes(rec, t, n, fdir, out, scenes, starts, timing)
         assert verdict == "written", f"the cue list of the stub film: {verdict}"
 
+    def _p5_evidence(self, root, rec, t, fdir, units, timing, faults) -> dict:
+        """What a real film leaves that the quality rubric reads, for a P5 drive: its captions (the real caption writer on
+        the stub timing), its cards (the title and author, and a derived language's label line), a shot score lowered
+        by a fault. Returns the artifact meta it adds (the cards' sha256). Faults ("shot", "lufs", "disclosure",
+        "label") are the harness's scripted weak media; a drive without them leaves a film the rubric accepts."""
+        lang = cli._plan(rec)["language"]
+        (fdir / f"{t}.vtt").write_text(film_mod.captions(timing, units, lang, offset=film_mod.TITLE_S), encoding="utf-8")
+        label = None if "label" in faults else cli._film_label(rec)
+        cards = fdir / "cards" / "cards.json"
+        cards.parent.mkdir(parents=True, exist_ok=True)
+        cards.write_text(json.dumps({"title": FRAMES["title"], "author": FRAMES["author"], "stub": True,
+                                     **({"label": film_mod.label_line(label, lang)} if label else {})}), encoding="utf-8")
+        if "shot" in faults:
+            first = shotscore.film_scenes(root, int(t.split("-")[1]))[0]
+            doc = shotscore.read_scene(root, first)
+            key = sorted(doc["shots"])[0]
+            doc["shots"][key]["total"] = 60.0
+            shotscore.scene_path(root, first).write_text(json.dumps(doc), encoding="utf-8")
+        return {"cards_sha256": sha256_file(cards)}
+
     def _qc(self, argv):
-        _stub_event(Record.load(self._root(argv)), "qc", "pass", {"failed": []})
+        root = self._root(argv)
+        rec = Record.load(root)
+        _stub_event(rec, "qc", "pass", {"failed": []})
+        if getattr(self.h, "p5", False):   # the report the rubric reads: the whole film's mix margin, scene by scene
+            for a in [a for a in rec.data["artifacts"] if a["kind"] == "film"][-1:]:
+                t = a["meta"]["target"]
+                (root / "qc").mkdir(exist_ok=True)
+                (root / "qc" / "report.json").write_text(json.dumps({"items": {t: {
+                    "sha256": a["sha256"], "lufs": a["meta"]["lufs"], "true_peak": a["meta"]["true_peak"],
+                    "gates": {"margin": {s: {"music_db": 17.0, "residual_db": 20.0, "music_ok": True, "residual_ok": True}
+                                         for s in a["meta"]["scenes"]}}, "not_run": {}}}, "stub": True}), encoding="utf-8")
 
     def _score(self, argv):
         """make's `score <job> --root R`: the real command, its measurement scripted (StubProviders.scripted_score: a
@@ -205,7 +244,14 @@ class StubRunner:
         rec = Record.load(root)
         t = argv[1]
         art = cli._shots_film_art(rec, t)
-        _stub_event(rec, "quality", "film_scored", {"target": t, "film_sha256": art["sha256"], "score": 91.0})
+        extra = {}
+        if getattr(self.h, "p5", False):   # the score file the rubric reads for the cue sync: every cue on its unit
+            (root / "quality").mkdir(exist_ok=True)
+            (root / "quality" / f"{t}.json").write_text(json.dumps({"checks": {"sync": {"cues": {
+                "loss": 0.0, "value": {"cues": 1, "units": 1, "off": 0}}}}, "stub": True}), encoding="utf-8")
+            extra = {"path": f"quality/{t}.json", "json_sha256": sha256_file(root / "quality" / f"{t}.json"),
+                     "categories": {"picture": 22.0}}
+        _stub_event(rec, "quality", "film_scored", {"target": t, "film_sha256": art["sha256"], "score": 91.0, **extra})
 
     def _scene_voice(self, argv):
         """scene-voice <job> --film N: the scene voices and their manifests as the real command leaves them (the unit
@@ -267,11 +313,12 @@ def chunk_words(clause, limit=CHUNK_CHARS) -> list:
     return out
 
 
-def tiny_video(path, seconds):
-    """A tiny real mp4 of that length (2 fps, 64x36): what a stub assembly leaves in place of a film."""
+def tiny_video(path, seconds, disclosed=False):
+    """A tiny real mp4 of that length (2 fps, 64x36): what a stub assembly leaves in place of a film. `disclosed` puts the
+    AI disclosure in its container metadata, as the real assembly does (P5 drives only: the quality rubric reads it)."""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"testsrc2=s=64x36:r=2:d={seconds}",
-                    "-pix_fmt", "yuv420p", str(path)], check=True)
+                    "-pix_fmt", "yuv420p", *(film_mod.disclosure_metadata() if disclosed else []), str(path)], check=True)
 
 
 def speech_samples(text, lead=0.5, tail=0.5):
@@ -844,12 +891,17 @@ class Harness:
     ElevenLabs ledger and title-caps.json) and a dry-run title root marked make/DRY_RUN before anything else."""
 
     def __init__(self, tmp_path, golden_slug="the-selfish-giant", langs=("en",), now=None, *,
-                 source_kind="maison_export", p4=False):
+                 source_kind="maison_export", p4=False, p5=False, p5_faults=()):
         self.d = Path(tmp_path)
         # p4=False: the title is walked as one that existed before P4 (its make never wrote make/p4_aware), so its
         # narration waits are root's import and the owner's G3, as every committed golden pins them. p4=True: the
         # P4-aware make marks the title and its narration runs through the loop (tests/test_make_narration_flow.py).
         self.p4 = p4
+        # p5=False: the title is walked as one that existed before P5 (its make never wrote make/p5_aware), so its G5 is
+        # the owner's alone, as every committed golden pins it. p5=True: the P5-aware make marks the title, its stub films
+        # carry the evidence the quality rubric reads, and a clean drive reaches the owner's G5 with the report attached;
+        # `p5_faults` ("shot", "lufs", "disclosure", "label") script weak media, so the rubric holds the film.
+        self.p5, self.p5_faults = p5, set(p5_faults)
         self.slug, self.langs = golden_slug, list(langs)
         self.now = now
         self.kind = source_kind
@@ -941,6 +993,9 @@ class Harness:
                     else nullcontext(), \
                     mock.patch.object(make, "_mark_p4_aware", lambda *a, **k: None) if not self.p4 \
                     else nullcontext(), \
+                    mock.patch.object(make, "_mark_p5_aware", lambda *a, **k: None) if not self.p5 \
+                    else nullcontext(), \
+                    mock.patch.object(rubric, "evaluate", self._scripted_rubric) if self.p5 else nullcontext(), \
                     mock.patch.object(eleven, "uuid", self._uuid):
                 res = make.run(self.root, self._spec(), self.langs, rates_path=self.rates, runner=self.runner,
                                mode="dry_run", now=self.now or orchestrate.utcnow)
@@ -960,6 +1015,22 @@ class Harness:
         if w.get("lang"):   # a derived language's wait (P4): the source's own waits carry no lang
             row["lang"] = w["lang"]
         return row
+
+    def _scripted_rubric(self, root, target, **kw):
+        """rubric.evaluate with the narration's quality measured as the stub providers would leave it: a fresh clean
+        score and a word check run on every take (the stub narration jobs record neither), unless the narration job
+        already has a fresh real state. Everything else the rubric reads is the files and events of the root."""
+        real = _REAL_EVALUATE
+        wanted = {"event": {"path": "quality/stub.json", "json_sha256": "0" * 64, "takes_set_sha256": "0" * 64},
+                  "digest": "0" * 64, "fresh": True, "score": 92.0, "result": None, "accepted": False, "passed": True,
+                  "voicecheck": {"takes": 3, "failed": [], "ran": ["words"], "words_not_run": []}}
+        have = cli._quality_state
+        def scripted(rec, job, actual=False):
+            got = have(rec, job, actual)
+            return got if got and got.get("fresh") else wanted
+
+        with mock.patch.object(cli, "_quality_state", scripted):
+            return real(root, target, **kw)
 
     # -- derived languages (P4) ------------------------------------------------------------------------------
     def root_of(self, lang=None) -> Path:

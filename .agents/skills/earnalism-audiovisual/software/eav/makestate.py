@@ -19,6 +19,7 @@ INPUT_SLOTS = ("treatment", "style_pack", "cast", "score_arc")
 INPUT_SCHEMAS = {"treatment": "eav.treatment/1", "style_pack": "eav.style-pack-choice/1",
                  "cast": "eav.cast-proposal/1", "score_arc": "eav.score-arc/1"}
 INPUT_STATUS = ("proposed", "confirmed")   # informational only: never read for a gate
+REVIEW_KINDS = ("rubric", "promo")   # what a P5 wait holds the film or the drafts for (waiting.review); informational
 CONFIRM_ORDER = INPUT_SLOTS
 SOURCE_KINDS = ("maison_export", "text", "series")
 ADAPTER_KEYS = ("id", "version", "input_path", "input_sha256", "evidence_path")
@@ -36,7 +37,9 @@ NARRATION_ACTIONS = ("split", "order", "await", "score", "words", "redo", "liste
 NARRATION_KEYS = ("round", "order", "job", "score", "action")
 
 TOP_KEYS = ("schema", "title_slug", "edition_id", "mode", "source", "langs", "stage", "stages", "gates",
-            "waiting", "quote", "inputs", "narration", "run_id", "updated_at")
+            "waiting", "quote", "inputs", "narration", "review", "run_id", "updated_at")
+REVIEW_KEYS = {"rubric": ("path", "sha256", "verdict"), "promo": ("path", "sha256", "status")}   # review.<lang>.<kind>
+REVIEW_VALUES = {"verdict": ("ready_for_owner", "blocked"), "status": ("draft", "blocked")}
 _REQUIRED = ("schema", "title_slug", "edition_id", "mode", "source", "langs", "stage", "stages", "gates", "inputs")
 
 
@@ -110,6 +113,35 @@ def _check_source(src) -> list:
         errs.append("source.rights.public_domain_evidence: true needs basis public_domain")
     if kind == "series" and basis not in (None, "owned_original"):
         errs.append("source.rights.basis: a series source is owned_original (or null), never " + repr(basis))
+    return errs
+
+
+def _check_review(rev, langs) -> list:
+    """The informational review block {lang: {kind: {path, sha256, verdict|status}}}: never read for a gate."""
+    codes = [lg.get("lang") for lg in langs if isinstance(lg, dict)] if isinstance(langs, list) else []
+    if not isinstance(rev, dict):
+        return ["review: must be an object keyed by language"]
+    errs = []
+    for lang, kinds in rev.items():
+        if lang not in codes:
+            errs.append(f"review.{lang}: not one of the run's languages {codes}")
+        elif not isinstance(kinds, dict):
+            errs.append(f"review.{lang}: must be an object keyed by REVIEW_KINDS")
+        else:
+            for kind, blk in kinds.items():
+                at = f"review.{lang}.{kind}"
+                if kind not in REVIEW_KINDS:
+                    errs.append(f"{at}: kind must be one of REVIEW_KINDS {REVIEW_KINDS}")
+                elif not isinstance(blk, dict) or set(blk) != set(REVIEW_KEYS[kind]):
+                    errs.append(f"{at}: must be an object with exactly {REVIEW_KEYS[kind]}")
+                else:
+                    if not (isinstance(blk["path"], str) and blk["path"]):
+                        errs.append(f"{at}.path: must be a non-empty string")
+                    if not (isinstance(blk["sha256"], str) and _HEX64.fullmatch(blk["sha256"])):
+                        errs.append(f"{at}.sha256: must be a 64-hex string")
+                    val = REVIEW_KEYS[kind][2]
+                    if blk[val] not in REVIEW_VALUES[val]:
+                        errs.append(f"{at}.{val}: must be one of {REVIEW_VALUES[val]}")
     return errs
 
 
@@ -192,10 +224,13 @@ def validate(doc) -> list:
                     errs.append("waiting.input: needs waiting.on owner or nobody")
                 if w.get("gate") is not None:
                     errs.append("waiting.input: an input wait is never a gate (waiting.gate must be null)")
+    if isinstance(w, dict) and w.get("review") is not None and w["review"] not in REVIEW_KINDS:
+        errs.append(f"waiting.review: must be absent, null or one of REVIEW_KINDS {REVIEW_KINDS}")
     if isinstance(w, dict) and w.get("lang") is not None:
         codes = [lg.get("lang") for lg in langs if isinstance(lg, dict)] if isinstance(langs, list) else []
         if w["lang"] not in codes:
             errs.append(f"waiting.lang: must be one of the run's languages {codes}")
+    errs += _check_review(doc.get("review"), langs) if "review" in doc and doc["review"] is not None else []
     nar = doc.get("narration")
     if "narration" in doc and nar is not None:
         codes = [lg.get("lang") for lg in langs if isinstance(lg, dict)] if isinstance(langs, list) else []

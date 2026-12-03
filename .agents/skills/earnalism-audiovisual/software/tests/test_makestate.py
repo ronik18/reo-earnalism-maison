@@ -367,3 +367,50 @@ def test_child_root_path_is_relative_under_langs(bad):
 
 def test_p3_example_still_valid():
     assert ms.validate(json.loads(FIXTURE.read_text(encoding="utf-8"))) == []
+
+
+# ------------------------------------------------------------------------------------------------ P5: the review block
+def test_p4_example_still_valid():
+    doc = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    assert ms.validate(doc) == [] and "review" not in doc and "review" not in (doc["waiting"] or {})
+    assert "review" not in _doc()
+
+
+RUBRIC_BLOCK = {"path": "make/review/rubric-film-01.json", "sha256": "a" * 64, "verdict": "blocked"}
+PROMO_BLOCK = {"path": "make/promo/en/draft-001/promo.json", "sha256": "b" * 64, "status": "draft"}
+
+
+def test_review_kind_enum():
+    assert ms.REVIEW_KINDS == ("rubric", "promo")
+    d = _doc()
+    d["waiting"] = {"on": "root", "gate": None, "stage": "watch", "next": "x"}
+    for kind in ms.REVIEW_KINDS:
+        d["waiting"]["review"] = kind
+        assert ms.validate(d) == []
+    d["waiting"]["review"] = None
+    assert ms.validate(d) == []
+    d["waiting"]["review"] = "tasting"
+    assert any("waiting.review" in e and "REVIEW_KINDS" in e for e in ms.validate(d))
+
+
+def test_review_block_is_informational_and_checked():
+    d = _doc()
+    d["review"] = {"en": {"rubric": dict(RUBRIC_BLOCK), "promo": dict(PROMO_BLOCK)}}
+    assert ms.validate(d) == []
+    d["review"]["en"]["rubric"]["verdict"] = "ready_for_owner"
+    assert ms.validate(d) == []
+    for bad in ({"en": {"approval": dict(RUBRIC_BLOCK)}}, {"bn": {"rubric": dict(RUBRIC_BLOCK)}},
+                {"en": {"rubric": {**RUBRIC_BLOCK, "verdict": "approved"}}}, {"en": {"rubric": {**RUBRIC_BLOCK, "sha256": "x"}}},
+                {"en": {"rubric": {**RUBRIC_BLOCK, "by": "owner"}}}, {"en": {"promo": {**PROMO_BLOCK, "status": "passed"}}},
+                {"en": {"rubric": {"path": "", "sha256": "a" * 64, "verdict": "blocked"}}}, {"en": []}, []):
+        d = _doc()
+        d["review"] = bad
+        assert ms.validate(d) != [], bad
+
+
+def test_review_never_passes_a_gate():
+    d = _doc()
+    d["review"] = {"en": {"rubric": {**RUBRIC_BLOCK, "verdict": "ready_for_owner"}}}
+    assert ms.validate(d) == [] and d["gates"]["G5"] == {"status": "open", "evidence": None, "standing": False}
+    d["gates"]["G5"]["status"] = "passed"
+    assert any("G5" in e and "evidence" in e for e in ms.validate(d))   # a passed gate still needs its owner evidence

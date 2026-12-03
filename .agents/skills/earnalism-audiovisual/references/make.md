@@ -8,7 +8,7 @@ state file).
 
 **make never approves, spends past a cap, or publishes.** It runs only `init`, `plan`, `split-takes`, `score`, `lang-root`, `adopt` and `orchestrate.run`
 (`make.MAKE_ALLOWED`). It never runs or passes `pick`, `--approve`, `review`, `close`, `supersede`, `bundle-audio` (including `--review`),
-`bundle-film`, `film-estimate --record`, `make-quote --record`, `make-confirm`, `--choose`, `episodes --approve`, `--by`, `--quote`, `--accept*` (`--accept-score` is the owner's), `--redo`, `import-take`, `eleven` or
+`bundle-film`, `film-estimate --record`, `make-quote --record`, `make-confirm`, `make-review`, `--choose`, `episodes --approve`, `--by`, `--quote`, `--accept*` (`--accept-score` is the owner's), `--redo`, `import-take`, `eleven` or
 `--override*` (`make.MAKE_REFUSED`, checked before any process starts). It reaches Modal only through orchestrate's
 `modal-request` (a request file; never `modal-run`), never calls `eleven` (reserve, issue, settle) or any provider (root's step
 in the narration loop below) and stages nothing on Maison. Gates are read from owner-written record
@@ -24,6 +24,7 @@ events; a hand-edited `make/state.json` cannot pass one.
 | `make-quote --root R` | Prints the quote (read-only). |
 | `make-quote --root R --record --sha S --by OWNER --quote "words" [--accept-incomplete]` | **Owner only.** Records the owner's decision (see below). |
 | `make-confirm --root R --slot treatment+style_pack\|cast\|score_arc [--record --sha S --by OWNER --quote "words" [--choose ...]]` | **Owner only** to record; read-only without `--record`. Confirms a creative proposal (see [The owner's creative inputs](#the-owners-creative-inputs-p3)). |
+| `make-review --root R --slot rubric --target film-NN [--record --sha S --waive ITEM[,ITEM] --by OWNER --quote "words" [--reason "why"]]` | **Owner only** to record; read-only without `--record`. Prints the rubric report and its sha256, and records the owner's waiver of a blocking, waivable item of exactly that report (see [The quality rubric](#the-quality-rubric-p5)). `--slot promo --lang L` reads and records the review of a promo draft. |
 
 Options: `--rates` (default: the `rates` named in `orchestrate.json`), `--config`, `--parallel N` (Modal requests at once,
 1-4), `--monthly-credits N` (default `eleven.MONTHLY_CREDITS`). There is no dry-run flag: `make` always runs real.
@@ -123,7 +124,7 @@ rate the loop never waits on it: P4 ships without ASR, and those lines go to the
 
 **make never approves narration.** G3, `bundle-audio --review`, `--accept-score <exact score>` and every owner command
 stay the owner's. `MAKE_ALLOWED` is `init`, `plan`, `split-takes`, `score`, `lang-root`, `adopt`. `MAKE_REFUSED` adds
-`--redo`, `import-take`, `eleven` and `bundle-audio` to the older refusals (`--choose`, `make-confirm`, `--record`, `--quote`
+`--redo`, `import-take`, `eleven` and `bundle-audio` to the older refusals (`--choose`, `make-confirm`, `make-review`, `--record`, `--quote`
 and orchestrate's refused flags and prefixes), checked before any process starts; `score` takes only `--root`, `adopt` never
 `--reason`. G3 is passed only by `_approved_voice`, the owner's approval of the current takes. A forged `quality/accepted`
 event can move the wait (from the owner's accept to G3) but never passes G3; `make/state.json` is never read for a gate.
@@ -195,6 +196,59 @@ marker is written only by `make`. A title started by hand with `eav init` and `p
 `make` are covered; `eav init` is deliberately unchanged. Related: when the whole-run quote cannot be built, `make` writes
 `make/quote-error.json` and G2 waits (never passes on a stale `quote.json`), and a paid music job is refused under a
 confirmed local (VCSL) route.
+
+## The quality rubric (P5)
+
+Before the owner watches a finished film (G5), a **P5-aware** `make` evaluates it against the rubric in
+[`references/quality-rubric.json`](quality-rubric.json) (schema `eav.quality-rubric/1`, design §4.8) and attaches the report to the owner's
+watch. The rubric is a **proposal**. It reads reports the toolkit already writes (shot scores, the film score, the qc report, the episode
+score, the narration score, the caption check, the licence records, the label), it never approves, waives or publishes, and its words are
+`ready_for_owner` or `blocked`, never `passed` or `approved`. A failing blocking item **holds** G5 and names the fix and who acts; a
+clean report still waits for the owner's `episodes --approve`, and a hand-written report or a hand-edited `make/state.json` moves nothing
+(make evaluates again on every run).
+
+- **Which titles.** A title is P5-aware only when `make` wrote the `make/p5_aware` journal event on its first run, before it had a film
+  (the same rule as `make/p4_aware`). Any other title keeps its G5 word for word.
+- **The report.** `make/review/rubric-<film>.json` (schema `eav.rubric-report/1`) with `rubric-<film>.sha256` beside it, written in-process
+  by make (the child root's own `make/review` for a derived language, which is held to its own rubric at its own G5) and journalled as
+  `make/rubric_written` when its sha256 changes. The same inputs give the same bytes. Each item has a status: `pass`, `fail`, `not_run`
+  (never a pass: on a blocking item it blocks), `owner_accepted` (only where an existing owner event names exactly the measured value) or
+  `advisory`.
+- **The wait.** Blocked: `stage watch`, no gate, `waiting.review: "rubric"`, on the first failing item's fixer; the text names the report
+  and every failing item's fix; G5 stays `waiting`. Ready: the usual G5 owner wait, plus "the rubric report ... is attached: a proposal,
+  not an approval".
+- **Thresholds are references, not numbers.** An item names the gate it reads (`shotscore.THRESHOLD`, `quality.QUALITY_MIN`,
+  `film_quality.FILM_QUALITY_MIN`, `film_quality.DELIVERY_LUFS` and `LUFS_TOL`, `film.SHOT_TP_MAX`, `qc.MARGIN_RANGE`, `episodes.GATE`,
+  `episodes.RECAP_S`, `languages.caption_cps`, a path into the confirmed style pack), so a gate that moves moves the rubric with it. A
+  style pack may only **tighten** an item (a raised `min_add`, or `blocking: true` on an advisory item), in the rubric file under
+  `packs.<id>@<version>`; the pack files are never edited.
+- **The owner's waiver.** `make-review --root R --slot rubric --target film-NN` prints the report, its sha256 and the exact owner command;
+  `... --record --sha S --waive ITEM[,ITEM] --by OWNER --quote "words" [--reason "why"]` records `make/rubric_waived` for exactly that
+  report. It is refused (exit 2, nothing recorded) for a stale sha, an item that is not a blocking `fail` or `not_run` of that report, a
+  blank `--by` or `--quote`, and any item that is **never waivable**: every `label.*` item (the AI-translation label, the disclosure, the
+  licences, the period check, the fact check). A waiver binds the report's sha256, which names the rubric's and the film's: if either
+  changes the report changes and the waiver lapses. `make` never runs `make-review` (`make.MAKE_REFUSED`) and never writes its events.
+
+The items (blocking unless marked; every item is shown to the owner before the rubric binds a real title):
+
+| Item | Reads | Needs |
+|---|---|---|
+| `picture.shot_scores` | `shot-score` files | every shot at least `shotscore.THRESHOLD` |
+| `picture.film_score` | the film's `film_scored` event | at least `film_quality.FILM_QUALITY_MIN` for this exact cut (the owner's `--accept-film-score` of exactly that score is cited) |
+| `motion.shot_span` (advisory unless the pack makes it blocking; only with a confirmed pack) | the cut's recorded shot spans | each cut within the pack's `pacing.shot_seconds_hint` |
+| `motion.clips_gate` | the motion gate state of each Wan take | none `fail` or `not_run`; `review` is advisory |
+| `sound.narration` | the narration job's score and word check | at least `quality.QUALITY_MIN`, a word check run on every take (`not_run` is listed, never a pass), no failed voicecheck (`--accept-score` of exactly the score is cited and never waives a failed voicecheck) |
+| `sound.loudness`, `sound.true_peak` | the film's recorded measures | within `film_quality.LUFS_TOL` of `film_quality.DELIVERY_LUFS`; at most `film.SHOT_TP_MAX` |
+| `sound.voice_margin` | `qc/report.json` of this exact cut | voice over music within `qc.MARGIN_RANGE` in every scene |
+| `story.episodes` | the episode score of this cut | every episode at least `episodes.GATE` (the owner's `--accept-episode-score` is cited) |
+| `story.hook_recap` | `film.episodes.json` and the episode score | a recap inside `episodes.RECAP_S` on every episode after the first; a hook on every opening |
+| `story.score_arc` | the confirmed score arc | every edge cue is in the scene's music spec (nothing to check without a confirmed arc) |
+| `captions.accuracy`, `captions.cps` | the film's WebVTT and film-score's cue sync | `qc.check_captions` clean and every cue on its unit; at most `languages.caption_cps` for the language |
+| `label.ai_translation` | the film's `cards.json` | a derived language's cards carry `film.label_line` of the AI translation label; a source film is never asked for one |
+| `label.disclosure` | the film's container metadata | the AI disclosure in `comment` and `description` |
+| `label.licences` | the cue mixes, the stems' `licences.json`, the stills' release blockers | a verified licence record for every stem, sound and still |
+| `label.period` | the world bible and `picks/gate-overrides.json` | no period-wrong term, or the owner's recorded `period:<term>` reason (cited) |
+| `label.factcheck` (a series only) | `factcheck.json` beside the outline | the reviewer's, bound to the current scripts, every claim supported |
 
 ## The quote
 

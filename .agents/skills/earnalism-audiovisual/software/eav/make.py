@@ -4,14 +4,16 @@
 owner file the record names (make/quote_decided, the approved narration, episodes/owner_approved); a hand-edited
 make/state.json is never read for a gate. Owner waits are never skipped: `pick_next` ranks them above any runnable step."""
 import fcntl
+import hashlib
 import json
 import os
+import re
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import (cli, compose, eleven, episodes, langedit, langtext, makeinputs, makequote, makestate, narrloop, narrorder,
-               orchestrate, scorearc, shotplan, sourcerights, stylepacks, treatment)
+from . import (cli, compose, eleven, episodes, langedit, langtext, makeinputs, makequote, makereview, makestate, narrloop,
+               narrorder, orchestrate, rubric, scorearc, shotplan, sourcerights, stylepacks, treatment)
 from .orchestrate import COMPUTE, OPERATOR, OWNER, REVIEWER, ROOT
 from .record import Record, sha256_file
 
@@ -25,10 +27,13 @@ STEP_SLOTS = {"treatment": ("treatment", "style_pack"), "cast": ("cast",), "scor
 # (narrorder.write); ElevenLabs reserve, issue, settle and import-take stay root's provider step, so `eleven`,
 # `import-take`, `bundle-audio` and `--redo` are refused like every owner flag.
 MAKE_ALLOWED = ("init", "plan", "split-takes", "score", "lang-root", "adopt")
-MAKE_REFUSED = orchestrate.REFUSED_FLAGS + ("--choose", "make-confirm",   # make-confirm is the owner's
-                                            "--redo", "import-take", "eleven", "bundle-audio", "--record", "--quote")
+MAKE_REFUSED = orchestrate.REFUSED_FLAGS + ("--choose", "make-confirm",   # make-confirm and make-review are the owner's
+                                            "make-review", "--redo", "import-take", "eleven", "bundle-audio", "--record",
+                                            "--quote")
 ORDER_EVENT = ("make", "narration_ordered")   # {lang, n, sha256, kind, takes, max_credits}: journalled per order written
 P4_AWARE_EVENT = ("make", "p4_aware")         # the title's narration runs through the loop (see _p4_applies)
+P5_AWARE_EVENT = ("make", "p5_aware")         # the title's G5 carries the quality rubric report (see _p5_applies)
+RUBRIC_EVENT = ("make", "rubric_written")     # {target, lang, sha256, verdict, blocking_fails}: journalled when the report's sha changes
 # A derived language's lane (P4, shared visuals): make writes these in-process in the child root and journals them there
 INPUT_EVENT_LANG = ("make", "derived_input_written")   # {lang, scene, path, sha256}: a proposal, never an approval
 ADOPT_SPEC_EVENT = ("make", "adopt_spec_written")       # {lang, scene, path, sha256}: the record-source spec adopt reads
@@ -452,6 +457,14 @@ def _p4_applies(rec) -> bool:
     return rec is not None and any((e["stage"], e["result"]) == P4_AWARE_EVENT for e in rec.data["events"])
 
 
+def _p5_applies(rec) -> bool:
+    """The quality rubric (rubric.py) is attached to this title's G5 and holds it on a failing item only when a P5-aware
+    make marked the title (`make/p5_aware`) on its first run, before it had a film. A title without the marker keeps the
+    G5 wait it had before P5, word for word. The rubric proposes and never approves: only the owner's `episodes
+    --approve` passes G5."""
+    return rec is not None and any((e["stage"], e["result"]) == P5_AWARE_EVENT for e in rec.data["events"])
+
+
 def _eleven_ledger(rec) -> Path:
     """The ElevenLabs ledger beside the title's pinned allowance ledger (as the quote reads it)."""
     return cli._estimate_ledger(rec).path.parent / "elevenlabs-ledger.json"
@@ -486,6 +499,26 @@ def _mark_p4_aware(root, journal=None, run_id=None) -> None:
         except (OSError, ValueError, KeyError, TypeError, cli.Stop):
             return   # a record or ledger make cannot read: nothing is marked, the title keeps its waits
     journal.emit(P4_AWARE_EVENT[1], {})
+
+
+def _mark_p5_aware(root, journal=None, run_id=None) -> None:
+    """Record, once, that this title's G5 carries the quality rubric: only on make's first run of the title (no earlier
+    make run on its journal or record; `run_id` is this run's) and only while it has no film (no film artifact on its
+    record). Written through the make journal, so a title `make` initialises gets it with its first record. A title an
+    earlier make ran, or one with a film, is never marked: it keeps its pre-P5 G5."""
+    root = Path(root)
+    journal = journal or Journal(root)
+    events = journal.events()
+    if any((e["stage"], e["result"]) == P5_AWARE_EVENT for e in events) or any(
+            e["result"] == "run_started" and e["detail"].get("run_id") != run_id for e in events):
+        return
+    if (root / "record.json").is_file():
+        try:
+            if any(a["kind"] in ("film", "scene_film") for a in Record.load(root).data["artifacts"]):
+                return
+        except (OSError, ValueError, KeyError, TypeError):
+            return   # a record make cannot read: nothing is marked, the title keeps its waits
+    journal.emit(P5_AWARE_EVENT[1], {})
 
 
 def _rates_doc(path) -> dict:
@@ -587,9 +620,11 @@ class Lane:
     itself does for a step nobody waits on: ("argv", stage, argv), ("order", target, action), ("input", film dir, sid,
     doc), ("adopt", spec path, spec, argv), ("specs", {path: doc}) or ("orchestrate", config)."""
 
-    def __init__(self, lang, status, child=None, stage=None, on=None, gate=None, text=None, act=None, narration=None):
+    def __init__(self, lang, status, child=None, stage=None, on=None, gate=None, text=None, act=None, narration=None,
+                 review=None, hold=None):
         self.lang, self.status, self.child = lang, status, child
         self.stage, self.on, self.gate, self.text, self.act, self.narration = stage, on, gate, text, act, narration
+        self.review, self.hold = review, hold   # the informational review block of the lane; the kind it holds for
 
 
 def _lane_text(lang, text) -> str:
@@ -781,6 +816,46 @@ def _episodes_wait(root, child, crec, lang, i):
         None, None)
 
 
+def _step_film(step) -> str:
+    """The film target an orchestrate step's text starts with (`film-01: ...`)."""
+    m = re.match(r"(film-\d+):", step.text or "")
+    return m.group(1) if m else cli._film_target(1)
+
+
+def _rubric_view(lane_root, lrec, lang, t, root) -> dict:
+    """The quality rubric of film `t` as it stands now, computed and never read back: pure (nothing is written here),
+    so a hand-written report or a hand-edited make/state.json moves nothing. `open` is the blocking items the owner
+    has not waived for exactly this report (its sha256, which names the rubric and the film)."""
+    report = rubric.evaluate(lane_root, t, lang=lang, rec=lrec)
+    sha = hashlib.sha256(rubric.dump(report).encode("utf-8")).hexdigest()
+    path = rubric.report_path(lane_root, t)
+    open_ = makereview.unwaived_fails(lrec, report, sha)
+    return {"report": report, "path": path, "sha256": sha, "open": open_, "lane_root": Path(lane_root), "target": t,
+            "waived": sorted(set(report["blocking_fails"]) - set(open_)),
+            "block": {"rubric": {"path": path.relative_to(root).as_posix(), "sha256": sha,
+                                 "verdict": "blocked" if open_ else "ready_for_owner"}}}
+
+
+def _rubric_hold(view) -> tuple:
+    """(who waits, the one sentence) of a G5 the rubric holds: the report and every blocking item's fix, first failing
+    item's fixer first. The owner's waiver is named, never made."""
+    rep, t = view["report"], view["target"]
+    rows = [i for i in rep["items"] if i["id"] in view["open"]]
+    who = rows[0]["fix"]["who"]
+    who = who if who in makestate.WAIT_ON and who != "nobody" else ROOT
+    fixes = " ".join(f"[{i['id']}] {i['measured']}; fix ({i['fix']['who']}): {i['fix']['text']}." for i in rows)
+    return who, (f"The quality rubric holds {t} before the owner's watch: {len(rows)} blocking item(s) are not met "
+                 f"(report {view['path']}, sha256 {view['sha256']}; a proposal, never an approval, and it never passes G5). "
+                 f"{fixes} The owner may waive a waivable item on this exact report: {cli.PROG} make-review "
+                 f"--root {view['lane_root']} --slot rubric --target {t}")
+
+
+def _rubric_attach(view) -> str:
+    waived = f"; waived by the owner for this report: {', '.join(view['waived'])}" if view["waived"] else ""
+    return (f"The rubric report {view['path']} (sha {view['sha256']}) is attached: a proposal, not an approval"
+            f"{waived}.")
+
+
 def _lane(root, rec, lang, config, now, rates_path, monthly, cmd) -> Lane:
     """The derived language `lang`'s next wait or step, read from the source root and its child root (pure). The text
     comes from source.json translations[lang] only: none is held (held_no_text, no wait), one that does not fit the
@@ -882,6 +957,13 @@ def _lane(root, rec, lang, config, now, rates_path, monthly, cmd) -> Lane:
         return Lane(lang, status, child, stage, on, gate, _lane_text(lang, f"Run {cmd}: {what} (in {child})"),
                     ("orchestrate", cfg))
     text = step.text
+    if step.state == "episodes_approve" and _p5_applies(rec):   # the derived film's own rubric, before its own G5
+        view = _rubric_view(child, crec, lang, _step_film(step), root)
+        if view["open"]:
+            who, held = _rubric_hold(view)
+            return Lane(lang, status, child, "watch", who, None, _lane_text(lang, held), None, None, view["block"], "rubric")
+        return Lane(lang, status, child, stage, on, gate, _lane_text(lang, f"{text} {_rubric_attach(view)}"), None, None,
+                    view["block"])
     if gate == "G6":
         text = f"{text}; nothing is staged or published by make"
     return Lane(lang, status, child, stage, on, gate, _lane_text(lang, text))
@@ -963,6 +1045,8 @@ def derive(root, source, langs, config, now=None, *, rates_path=None, monthly_cr
         for k, s_ in enumerate(makestate.STAGES):
             doc["stages"][s_]["status"] = "done" if k < i else (st if k == i else "pending")
         doc["waiting"] = {"on": lw.on, "gate": lw.gate, "stage": lw.stage, "next": _one_line(lw.text), "lang": lw.lang}
+        if lw.hold:
+            doc["waiting"]["review"] = lw.hold
         return doc
 
     # --- source / init / plan
@@ -1103,6 +1187,8 @@ def derive(root, source, langs, config, now=None, *, rates_path=None, monthly_cr
                     f"the owner looks at why the {lg['lang']} lane cannot be read ({type(e).__name__}: {_one_line(e)}): "
                     f"{cli.PROG} status --root {langtext.child_root(root, lg['lang'])}")), "error"))
             lg["status"] = lw.status
+            if lw.review:
+                doc.setdefault("review", {})[lg["lang"]] = lw.review
             if lw.child is not None:
                 lg["root"] = f"{langtext.CHILD_DIR}/{lg['lang']}"
             if lw.narration is not None:
@@ -1138,6 +1224,22 @@ def derive(root, source, langs, config, now=None, *, rates_path=None, monthly_cr
                 f"make-quote --record on the identical figure, decides it)")
     else:
         text = step.text
+    if step.state == "episodes_approve" and _p5_applies(rec):   # P5: the rubric is attached to G5 and may hold it
+        t = _step_film(step)
+        try:
+            view = _rubric_view(root, rec, lang, t, root)
+        except Exception as e:   # the rubric could not be read: an owner-visible error, never a skipped wait
+            return finish("watch", "error", OWNER, None,
+                          f"The owner looks at why the quality rubric of {t} cannot be read ({type(e).__name__}: "
+                          f"{_one_line(e)}): {cli.PROG} status --root {root}")
+        doc["review"] = {lang: view["block"]}
+        if view["open"]:
+            who, held = _rubric_hold(view)
+            finish("watch", "waiting", who, None, held)
+            gates["G5"].update(status="waiting", evidence=None)   # the hold is not a pass: G5 still waits
+            doc["waiting"]["review"] = "rubric"
+            return doc
+        text = f"{text} {_rubric_attach(view)}"
     return finish(stage, "waiting" if on != "nobody" else "pending", on, gate, text)
 
 
@@ -1480,6 +1582,29 @@ def check_mode(root, rates_path, runner, mode) -> None:
         raise ValueError(f"dry-run mode refuses {root}: its record predates the dry-run marker (a real record)")
 
 
+def _write_rubrics(root, st) -> None:
+    """The rubric report of every film the state waits at (st["review"]), written in-process under make/review of the
+    root that holds the film (the source's, or a derived language's child root) and journalled there when its sha256
+    changes. The same evaluation derive made, so the state's sha256 is the file's. Nothing here passes G5 or waives."""
+    for lang, blk in ((st.get("review") or {}).items()):
+        row = (blk or {}).get("rubric")
+        if not row:
+            continue
+        rel = Path(row["path"])
+        lane_root, target = Path(root) / rel.parents[2], rel.name[len("rubric-"):-len(".json")]
+        try:
+            report = rubric.evaluate(lane_root, target, lang=lang, rec=Record.load(lane_root))
+            _, sha = rubric.write(lane_root, report)
+        except (OSError, ValueError, KeyError, TypeError, cli.Stop):
+            continue   # the state already says what could not be read
+        lj = Journal(lane_root)
+        seen = [e["detail"] for e in lj.events() if (e["stage"], e["result"]) == RUBRIC_EVENT
+                and e["detail"].get("target") == target and e["detail"].get("lang") == lang]
+        if not seen or seen[-1].get("sha256") != sha:
+            lj.emit(RUBRIC_EVENT[1], {"target": target, "lang": lang, "sha256": sha, "verdict": report["verdict"],
+                                      "blocking_fails": report["blocking_fails"]})
+
+
 def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
         runner=orchestrate.subprocess_runner, now=orchestrate.utcnow, mode="real", monthly_credits=None) -> dict:
     """One resumable pass over the title: init and plan when they are next, then the film stages through orchestrate,
@@ -1567,6 +1692,7 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
         journal.emit("run_started", {"run_id": run_id, "mode": mode})
         _mark_p3_aware(root, journal)
         _mark_p4_aware(root, journal, run_id)
+        _mark_p5_aware(root, journal, run_id)
         _stage_rewrite(root, spec)
         st = derived()
         steps, last_sig = 0, None
@@ -1758,6 +1884,7 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
             exit_code = 3
         elif st["stages"][st["stage"]]["status"] == "error":
             exit_code = exit_code or 2
+        _write_rubrics(root, st)
         journal.emit("run_finished", {"stage": st["stage"], "waiting_on": st["waiting"]["on"], "run_id": run_id})
         try:
             old = makestate.load(root)

@@ -17,11 +17,11 @@ JOB = "narration-film-01"
 DIGEST = "d" * 64
 
 
-def shot(key, total, kind="stills", motion="pass", status="pass"):
+def shot(key, total, kind="stills", motion="pass", status="pass", hook=True):
     sid, _, n = key.rpartition("-")
     comps = {"anatomy": {"checks": {"motion": {"state": motion}}}} if kind == "film_clips" else {}
     return {"key": key, "kind": kind, "job_id": f"{kind}-1", "total": total, "status": status, "verdict": "pass",
-            "components": comps, "scene": sid, "shot": int(n)}
+            "components": comps, "scene": sid, "shot": int(n), "hook": hook and n == "1"}
 
 
 GOOD_SCORES = {"s1-1": 92.0, "s1-2": 88.0, "s2-1": 90.0, "s2-2": 86.0}
@@ -53,9 +53,8 @@ def tiny_mp4(path, disclosed=True):
                     "anullsrc=r=16000:cl=mono", "-t", "1", "-c:v", "libx264", "-c:a", "aac", *meta, str(path)], check=True)
 
 
-def episode_score(totals=(90.0, 88.0), hook=True):
-    eps = [{"n": i + 1, "total": t, "E1": {"checks": {"hook": {"points": 10.0 if hook else 0.0, "max": 10}}}}
-           for i, t in enumerate(totals)]
+def episode_score(totals=(90.0, 88.0)):
+    eps = [{"n": i + 1, "total": t} for i, t in enumerate(totals)]
     return {"schema": "earnalism.audiovisual-episode-score.v1", "episodes": eps,
             "score": min(totals), "worst_episode": 1}
 
@@ -63,13 +62,14 @@ def episode_score(totals=(90.0, 88.0), hook=True):
 def build(root, *, scores=None, lufs=-16.0, true_peak=-3.0, film_score=88.0, span_rows=None, qc=True,
           translation=False, language="en", motion_wan="pass", margin_db=17.0, extra_meta=None, mp4="fake",
           vtt=GOOD_VTT, sync_off=0, cards=True, episodes_doc="good", recap_s=12.0, stems=True, bible=None,
-          overrides=None, series=False) -> Record:
+          overrides=None, series=False, hook=True, derived_from=None) -> Record:
     """A root holding the plan, the shot scores, the assembled film, its film-score event, a qc report, its captions,
     cards, cue mixes with licensed stems and its episode score and cue list (each switched off or bent by an option)."""
     root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
     src = {"language": language, **({"ai_translation": True} if translation else {}),
-           **({"adapter": {"id": "series", "input_path": str(root / "outline.md"), "input_sha256": "5" * 64}} if series else {})}
+           **({"adapter": {"id": "series", "input_path": str(root / "outline.md"), "input_sha256": "5" * 64}} if series else {}),
+           **({"derived_from": {"root": derived_from}} if derived_from else {})}
     rec = Record.create(root, "stub", src)
     (root / "plan.json").write_text(json.dumps(
         {"language": language, "plan": {"films": [{"scenes": [{"scene_id": s} for s in SCENES]}]}}), encoding="utf-8")
@@ -77,7 +77,7 @@ def build(root, *, scores=None, lufs=-16.0, true_peak=-3.0, film_score=88.0, spa
     by_scene = {}
     for key, total in scores.items():
         kind = "film_clips" if key == "s2-2" else "stills"
-        by_scene.setdefault(key.rpartition("-")[0], {})[key] = shot(key, total, kind, motion_wan)
+        by_scene.setdefault(key.rpartition("-")[0], {})[key] = shot(key, total, kind, motion_wan, hook=hook)
     for sid in SCENES:
         if sid in by_scene:
             shotscore.write_scene(root, sid, by_scene[sid], 1)
@@ -112,8 +112,9 @@ def build(root, *, scores=None, lufs=-16.0, true_peak=-3.0, film_score=88.0, spa
             "sha256": art["sha256"], "lufs": lufs, "true_peak": true_peak,
             "gates": {"margin": margin(margin_db)}, "not_run": {}}}}), encoding="utf-8")
     if episodes_doc:
-        doc = episode_score(*(() if episodes_doc == "good" else ((60.0, 88.0),))) if episodes_doc != "nohook" else \
-            episode_score(hook=False)
+        doc = episode_score(*(() if episodes_doc == "good" else ((60.0, 88.0),)))
+        (folder / "episodes.plan.json").write_text(json.dumps({"episodes": [
+            {"n": 1, "scenes": ["s1"]}, {"n": 2, "scenes": ["s2"]}]}), encoding="utf-8")
         sf = root / "quality" / "episodes-01.json"
         sf.write_text(json.dumps(doc), encoding="utf-8")
         rec.event("episodes", "scored", {"target": TARGET, "film": 1, "score": doc["score"], "passed": doc["score"] >= 80,

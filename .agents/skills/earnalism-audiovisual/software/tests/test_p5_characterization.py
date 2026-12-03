@@ -27,7 +27,7 @@ from tests.test_reel import _script
 
 HERE = Path(__file__).resolve().parent
 FROZEN = HERE / "fixtures" / "p5" / "frozen.json"
-FROZEN_SHA256 = "5948f0b81afa426686132a620d7569d24fe6d384b96cce5dd4a91d0441090b19"   # the sha256 of fixtures/p5/frozen.json as committed (test_frozen_file_is_unchanged)
+FROZEN_SHA256 = "b3e331bb35752765b1f8725adaef7b1b86f72ddc055028998ea924796a1a287c"   # the sha256 of fixtures/p5/frozen.json as committed (test_frozen_file_is_unchanged)
 SLUGS = sorted(GOLDENS)
 GIANT, BNEN = "the-selfish-giant", "thakurda-bnen"
 EXPORTS = ("the-selfish-giant", "thakurda", "thakurda-bnen")   # their quote sha256 does not depend on the temp dir
@@ -326,7 +326,7 @@ def test_make_lists_frozen():
     for key in ("make_allowed", "orchestrate_allowed", "waits", "step_stage", "ai_label"):
         assert got[key] == want[key], key
     assert got["make_refused"] == want["make_refused"]
-    assert "make-review" not in got["make_refused"]   # added by Task 11, then this assertion is updated with the list
+    assert "make-review" in got["make_refused"]   # added with make-review (P5 Task 6), the list and this assertion together
 
 
 def test_byte_pin_skips_on_other_toolchain(monkeypatch):
