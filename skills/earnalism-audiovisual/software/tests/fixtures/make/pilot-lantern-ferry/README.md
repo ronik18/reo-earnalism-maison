@@ -1,0 +1,1 @@
+Synthetic fixture text, CC0, written for tests (the eav make P6 pilot). Not a real work; no third-party text. The English text and the Bengali translations[bn] were written for this fixture. The title appears only under tests/.
