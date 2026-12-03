@@ -251,6 +251,15 @@ body:has(#persistent-media .pl-full)>footer{order:3}
   .pl.pl .pl-deck .pl-play{width:80px;height:80px}
   .pl .pl-deck{gap:16px}
   #persistent-media:has(.pl-audio):not(:has(.pl-full)){inset:auto 8px 8px}
+  .pl.pl.pl-audio.player-mini .pl-cloth{padding:8px 12px}
+  .pl.pl.pl-audio.player-mini .pl-main{gap:2px 10px}
+  .pl.pl.pl-audio.player-mini .pl-head{flex:1 1 0}
+  .pl.pl.pl-audio.player-mini .pl-deck{gap:6px;flex:0 0 auto}
+  .pl.pl.pl-audio.player-mini .pl-deck .pl-rnd{width:36px;height:36px;font-size:.75rem}
+  .pl.pl.pl-audio.player-mini .pl-deck .pl-play{width:44px;height:44px}
+  .pl.pl.pl-audio.player-mini .pl-deck .pl-play svg{width:22px;height:22px}
+  .pl.pl.pl-audio.player-mini .pl-tools{display:flex;gap:16px;order:4;flex:1 0 100%}
+  .pl.pl.pl-audio.player-mini .pl-wave{height:22px}
 }
 @media (max-width:400px){
   .pl .pl-wave{gap:1px;overflow:hidden}

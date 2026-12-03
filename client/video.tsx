@@ -204,7 +204,7 @@ export function FilmPlayer({boot, start, onPlace, embedded = false, heading, cov
           {!online || !boot.enabled ? <div className="media-unavailable"><h2>{t(!online?"video_offline_title":"video_unavailable_title")}</h2><p>{t(!online?"video_offline_help":"video_unavailable_help")}</p></div> : <p className="pl-still-title" lang={boot.locale} aria-hidden="true">{chapter?.title || boot.title}</p>}
           {coverOK ? <img src={cover!.url} width={cover!.width || 240} height={cover!.height || 360} alt="" decoding="async" /> : null}
         </div>}
-        {canStart && !showing ? <button type="button" className="bigplay" disabled={busy||conflict} onClick={()=>void load(active.current,progress.current?point().position_ms:undefined,playing.current,true)}><PlayGlyph paused size={40} /><span className="pl-sr">{t(filmActionKey(failed))}</span></button> : null}
+        {canStart && !showing ? <button type="button" className="bigplay" disabled={busy||conflict} onClick={()=>{playing.current=true;void load(active.current,progress.current?point().position_ms:undefined,true,true);}}><PlayGlyph paused size={40} /><span className="pl-sr">{t(filmActionKey(failed))}</span></button> : null}
       </div>
     </div>
     <div className="pl-watchgrid">

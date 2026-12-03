@@ -149,6 +149,7 @@ export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = fals
     endPart.current = value === "part";
     const minutes = Number(value);
     sleepTimer.current = Number.isFinite(minutes) && minutes > 0 ? { setAt: played.current, ms: minutes * 60000 } : undefined;
+    setStatus(value === "part" ? lbl("sleep_at_end_of_part", "Sleep at the end of this part") : minutes > 0 ? `${lbl("sleep_in", "Sleep in")} ${minutes} ${lbl("minutes", "min")}` : "");
   }
   /** Name where the server and this device each are, so the listener can choose knowingly. */
   async function describePositions() {
