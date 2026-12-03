@@ -217,3 +217,30 @@ def test_real_policy_whitelist_is_read_not_typed():
         if tok.type == tokenize.STRING:
             assert tok.string.strip("'\"") not in codes, tok
     assert sourcerights.TEMPLATE_FIELDS and "basis" in sourcerights.TEMPLATE_FIELDS
+
+
+def test_evidence_path_is_stored_resolved(src, tmp_path):
+    link_dir = tmp_path / "linkdir"
+    link_dir.symlink_to(src)
+    res = sourcerights.check(link_dir / "rights-pd.json", INPUT, policy_path=src / "policy.json")
+    assert res["ok"], res["reasons"]
+    c = res["clearance"]
+    assert c["evidence_path"] == str((src / "rights-pd.json").resolve())
+    assert "linkdir" not in c["evidence_path"]
+    assert c["evidence_sha256"] == sha256_file(src / "rights-pd.json")
+
+
+def test_evidence_symlink_escape_refused(src, tmp_path):
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    shutil.copy(src / "rights-pd.json", outside / "rights-pd.json")
+    folder = tmp_path / "evidence-folder"
+    folder.mkdir()
+    for f in src.iterdir():
+        if f.is_file():
+            shutil.copy(f, folder / f.name)
+    (folder / "rights-pd.json").unlink()
+    (folder / "rights-pd.json").symlink_to(outside / "rights-pd.json")
+    res = sourcerights.check(folder / "rights-pd.json", INPUT, policy_path=src / "policy.json")
+    assert not res["ok"] and res["clearance"] is None
+    assert _said(res, "symlink") and _said(res, "rights-pd.json")

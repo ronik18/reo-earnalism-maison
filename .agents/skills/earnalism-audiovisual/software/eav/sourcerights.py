@@ -57,6 +57,16 @@ def check(evidence_path, input_sha256: str, *, policy_path=POLICY, basis_require
     reasons: list[str] = []
     ep = Path(evidence_path)
     regions, policy_sha = active_regions(policy_path)
+    if ep.is_symlink():
+        try:
+            target = ep.resolve(strict=True)
+        except (OSError, RuntimeError) as e:
+            return {"ok": False, "reasons": [f"evidence {ep} is a symlink that does not resolve: {e}"], "clearance": None}
+        if target.parent != ep.parent.resolve():
+            return {"ok": False, "clearance": None,
+                    "reasons": [f"evidence {ep} is a symlink to {target}, outside the evidence folder "
+                                f"{ep.parent.resolve()}; copy the evidence file into the folder"]}
+    ep = ep.resolve()   # the verified path is the resolved one: a later symlink swap cannot change what was hashed
     try:
         raw = ep.read_text(encoding="utf-8")
         d = json.loads(raw)
