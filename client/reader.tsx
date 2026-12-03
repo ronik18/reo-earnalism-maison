@@ -1,5 +1,6 @@
 import { PreviewBoundary, PreviewEnding, FormatSwitch, MediaSheet } from "./media-sheets";
 import { QueueRecovery } from "./recovery";
+import { finishEvent } from "./funnel";
 import { enqueue, queued, discardQueuedProgress } from "./queue";
 import { setIdentity } from "./offline";
 import {
@@ -96,6 +97,7 @@ interface Boot {
   formats?: { play?: boolean };
   /** The public sample where one exists, otherwise sign-in back to /play/ (owner Q4; web/views.py preview_ending). */
   play_sign_in_url?: string;
+  play_funnel_format?: "listen" | "watch";
   /** Per anchor, the stored index of each CR that starts a CRLF (web/views.py crlf_indexes); see sentences.ts domOffset. */
   crlf?: Record<string, number[]>;
 }
@@ -505,6 +507,25 @@ function Reader({ boot }: { boot: Boot }) {
       window.removeEventListener("maison:queue-change", refresh);
       window.removeEventListener("maison:sync", synced);
     };
+  }, []);
+  // Visit counting: a preview finishes when its ending scrolls into view, a full unit when its last paragraph does.
+  // Sent once per page view (funnel.ts de-duplicates); the call never throws and is dropped under GPC, DNT or opt-out.
+  useEffect(() => {
+    const target: Element | null | undefined = boot.preview
+      ? document.querySelector(".preview-boundary") || document.querySelector("[data-preview-fallback]")
+      : paragraphs.current[paragraphs.current.length - 1]?.node;
+    if (!target || typeof IntersectionObserver === "undefined") return;
+    const finished = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      finished.disconnect();
+      try {
+        window.maisonCount?.(finishEvent(boot));
+      } catch {
+        /* Counting never affects reading. */
+      }
+    });
+    finished.observe(target);
+    return () => finished.disconnect();
   }, []);
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -1513,6 +1534,7 @@ function Reader({ boot }: { boot: Boot }) {
                 `/${document.documentElement.dataset.uiLocale || "en"}/sign-in/?return_to=${encodeURIComponent(location.pathname + location.search)}`
               }
               playUrl={boot.play_sign_in_url}
+              funnel={boot.play_funnel_format ? { title: boot.edition_id, format: boot.play_funnel_format } : undefined}
             />
           ) : (
             <button onClick={() => setBoundaryOpen(true)}>

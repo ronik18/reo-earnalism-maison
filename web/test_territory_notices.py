@@ -29,9 +29,9 @@ class TerritoryNoticeConfigTests(TestCase):
 
     def test_shipped_notice_versions(self):
         versions = {code: row['version'] for code, row in self.shipped().items()}
-        # 29 Nov 2026: IN and US rows changed for adult-only accounts (v3); GB keeps its Paddle v2 row.
+        # 29 Nov 2026: IN and US rows changed for adult-only accounts (v3); GB gains the visit-counting section (v3, 3 Dec 2026).
         self.assertEqual({c: versions[c] for c in ('US', 'IN')}, {c: f'{c}-notice-2026-11-29-v3' for c in ('US', 'IN')})
-        self.assertEqual(versions['GB'], 'GB-notice-2026-11-28-v2')
+        self.assertEqual(versions['GB'], 'GB-notice-2026-12-03-v3')
         self.assertTrue(all(versions[c] == f'{c}-notice-2026-11-28-v1' for c in ('SG', 'PH', 'TH')))
         self.assertEqual(set(versions), {'IN', 'US', 'GB', 'SG', 'PH', 'TH'})
 

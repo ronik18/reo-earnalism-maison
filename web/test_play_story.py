@@ -502,7 +502,7 @@ def format_row(html):
 
 def play_story_links(html):
     """The title page's ▶ Play story actions: (href, inner HTML)."""
-    return re.findall(r'<a class="button secondary" href="([^"]*)">((?:(?!</a>).)*Play story(?:(?!</a>).)*)</a>', actions_row(html))
+    return re.findall(r'<a class="button secondary" href="([^"]*)"(?: data-funnel-[a-z]+="[^"]*")*>((?:(?!</a>).)*Play story(?:(?!</a>).)*)</a>', actions_row(html))
 
 
 class TitlePlayStoryMixin:

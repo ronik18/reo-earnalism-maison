@@ -5,6 +5,7 @@ import { clockLabel, validReturnPath, type ListenSwitchResult } from "./state";
 import { AudioPlayer } from "./player";
 import { FilmPlayer } from "./video";
 import { lbl } from "./player-ui";
+import { modeChangeEvent } from "./funnel";
 import { ensureStylesheet } from "./player-ui-state";
 import {
   startMode,
@@ -149,6 +150,13 @@ function Story({ boot, initial, host, anchor }: { boot: StoryBoot; initial: Mode
       setNotice("");
       setStart((s) => ({ key: s.key + 1, at: next }));
       setMode(target);
+      if (trigger === "manual") {
+        try {
+          window.maisonCount?.(modeChangeEvent(boot, target)); // counted once per page view; automatic switches are not counted
+        } catch {
+          /* Counting never affects playing. */
+        }
+      }
       if (trigger === "screen_off") screenOff.current = true;
       else if (message) say(message);
       if (trigger === "manual" && shouldRemember("manual", both))

@@ -658,6 +658,8 @@ STRINGS.update({
 # Play story (Film | Audio only), docs/superpowers/specs/2026-11-30-play-story-design.md.
 STRINGS.update({
     "play_story": ("Play story", "Play story"),
+    "install_app": ("Install the app", "Install the app"),
+    "install_ios_hint": ("On iPhone, tap Share, then Add to Home Screen.", "On iPhone, tap Share, then Add to Home Screen."),
     "play_mode": ("Playback mode", "Playback mode"),
     "mode_film": ("Film", "Film"),
     "mode_audio": ("Audio only", "Audio only"),
