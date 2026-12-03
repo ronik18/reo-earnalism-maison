@@ -109,7 +109,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .head .wrap{flex-wrap:wrap}
 .nav{flex-wrap:wrap}
 /* seven nav links no longer fit in one row at 861 to 1040 px: use the menu button there too */
-@media (min-width:861px) and (max-width:1040px){.nav,.head-end .signin{display:none}.menu-btn{display:inline-flex;align-items:center}.head .wrap{gap:12px}.head-end .btn{padding:0 14px;font-size:.9375rem}.nav.open{display:flex;position:absolute;left:0;right:0;top:76px;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--gold-line);padding:8px var(--gutter) 16px;z-index:30;margin:0}.nav.open a{min-height:48px;border-bottom:1px solid rgba(181,141,63,.35)}.head{position:relative}}
+@media (min-width:861px) and (max-width:1199px){.nav,.head-end .signin{display:none}.menu-btn{display:inline-flex;align-items:center}.head .wrap{gap:12px}.head-end .btn{padding:0 14px;font-size:.9375rem}.nav.open{display:flex;position:absolute;left:0;right:0;top:76px;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--gold-line);padding:8px var(--gutter) 16px;z-index:30;margin:0}.nav.open a{min-height:48px;border-bottom:1px solid rgba(181,141,63,.35)}.head{position:relative}}
 @media (max-width:900px){.cloth{padding:36px 20px}.listen{grid-template-columns:minmax(0,1fr);gap:36px}.listen>div:first-child{max-width:260px;margin:0 auto}.watchgrid{grid-template-columns:minmax(0,1fr)}.screen{aspect-ratio:4/3}.screen .still{grid-template-columns:1fr;justify-items:center;padding:0 6%}.screen .still h2{display:none}.screen .still img{justify-self:center;height:56%;margin-top:6%}.cc{left:50%;max-width:90%;bottom:74px;font-size:.9375rem}.wave{gap:2px}.wave i{min-width:1px}.deck{gap:12px}.rule li button{grid-template-columns:32px minmax(0,1fr) auto}}
 @media (max-width:900px){.cloth[style*='padding:40px']{padding:20px!important}.screen{aspect-ratio:1/1}.screen .still img{height:46%;margin-top:7%}.bigplay{top:34%;width:64px;height:64px}.cc{bottom:84px}}
 @media (max-width:900px){.screen .still img{display:none}.screen .still h2{display:block;font-size:1.75rem;text-align:center;margin:-34% 0 0;max-width:none}.bigplay{top:46%}}
@@ -131,7 +131,14 @@ background-image:
 @media (max-width:860px){.head .wrap{min-height:84px}.logo{min-height:60px}.logo img{height:60px}}
 @media (max-width:600px){.head .wrap{min-height:76px}.logo img{height:52px}}
 @media (max-width:359px){.logo img{height:46px}}
-@media (min-width:1041px){.head .wrap{gap:12px;flex-wrap:nowrap}.nav{margin-left:0;gap:0;flex-wrap:nowrap}.nav a{padding:0 12px}.head-end .signin{padding:0 8px}.head-end .btn{padding:0 16px}}
+@media (min-width:1200px){.head .wrap{gap:12px;flex-wrap:nowrap}.nav{margin-left:0;gap:0;flex-wrap:nowrap}.nav a{padding:0 12px}.head-end .signin{padding:0 8px}.head-end .btn{padding:0 16px}}
 @media (min-width:861px){.head .wrap{min-height:128px}.logo{min-height:100px}.logo img{height:100px}}
 @media (max-width:860px){.logo img{height:68px}.logo{min-height:68px}.head .wrap{min-height:92px}}
 @media (max-width:600px){.logo img{height:58px}.logo{min-height:58px}.head .wrap{min-height:80px}}
+/* Logo scaled so the artwork itself (not the transparent margin of the 560x200 master) reads large */
+.logo img{margin-block:-24px;margin-left:-20px}
+@media (min-width:861px){.head .wrap{min-height:112px}.logo{min-height:76px}.logo img{height:128px}}
+@media (max-width:860px){.logo img{height:96px;margin-block:-18px;margin-left:-15px}.logo{min-height:58px}.head .wrap{min-height:84px}}
+@media (max-width:600px){.logo img{height:84px;margin-block:-16px;margin-left:-13px}.logo{min-height:52px}.head .wrap{min-height:76px}}
+@media (max-width:359px){.logo img{height:70px;margin-block:-13px}}
+@media (min-width:1200px){.head-end,.head-end .btn,.head-end .signin{white-space:nowrap}.nav a{padding:0 9px;font-size:.9375rem}.head-end{gap:4px}.head-end .signin{padding:0 6px}.head-end .btn{padding:0 14px}.head .wrap{gap:8px}.logo{flex:none}}
