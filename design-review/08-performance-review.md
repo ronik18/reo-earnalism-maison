@@ -9,17 +9,19 @@ Chromium (Playwright), CPU throttled 4x, frame times from `requestAnimationFrame
 
 | Test | Before | After |
 |---|---|---|
-| Desktop reader, 4 page turns: frames over 33 ms | 69 of 233 (30%) | 5 of 296 (2%) |
+| Desktop reader, 4 page turns: frames over 33 ms | 69 of 233 (30%) | 8 of 294 (3%) |
 | Desktop reader: 95th-percentile frame | 33.4 ms | 16.8 ms |
 | Desktop reader: style recalculation | 303 ms | 47 ms |
 | Mobile reader, 4 page turns: frames over 33 ms | 1 of 300 | 1 of 300 |
 | Home scroll (desktop, mobile): frames over 33 ms | 0 | 0 |
 
+> **Correction:** an earlier pass of this document reported 5 of 296 slow frames. That run was measured while a `contain:strict` rule had collapsed the page text to nothing, so it was invalid. The rule was fixed and every number here was re-measured with text visible.
+
 ## What caused the jank and what changed
 1. **Page turn animated a registered custom property (`@property --a`).** That runs on the main thread and recalculated style on every frame. Now the leaf uses a `transform` transition, which the compositor handles. Shading uses an opacity animation, and during a drag the angle and shade are set directly from the pointer.
 2. **The site-wide paper-texture overlay** (multiply blend, above the 3D scene) was the largest remaining cost. Removing it alone took the run from 73 slow frames to about 6. It is now off on the reader, which has its own paper and desk textures. Other pages keep it; it cost nothing on scroll, and four variants (multiply, normal, none, WebP tile) were indistinguishable there.
 3. **Pre-rendered WebP texture tiles** (95 KB) gave no benefit over the inline SVG and were deleted.
-4. **Virtualised pages.** Each page face used to hold a full copy of the text flow. Now only leaves within two of the current position hold text, and the rest are emptied. This excerpt has only 5 leaves, so the saving here is small (the DOM is 651 nodes against 547 before, because of the added shade and containment elements). It matters for full-length books, which I have not measured.
+4. **Virtualised pages.** Each page face used to hold a full copy of the text flow. Now only leaves within two of the current position hold text, and the rest are emptied. This excerpt has only 5 leaves, so the saving here is small (the DOM is 596 nodes against 547 before, because of the added shade and page-shell elements). It matters for full-length books, which I have not measured.
 5. **Less script and fewer font preloads.** `bf.js` went from 10.3 KB to 6.4 KB by removing library and reader code that Listen and Watch never ran. Each page now preloads only the fonts it shows above the fold.
 6. **Accessibility fix found by the audit:** the reader page had no `h1`. It now has one.
 
