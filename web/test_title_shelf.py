@@ -6,7 +6,9 @@ import tempfile
 from django.core.management import call_command
 from django.test import TestCase, override_settings
 
-from library.models import Edition
+from unittest import mock
+
+from library.models import Edition, Rights
 
 EN = "20000000-0000-4000-8000-000000000001"
 BN = "20000000-0000-4000-8000-000000000002"
@@ -60,3 +62,11 @@ class TitleShelfTests(TestCase):
         html = self.page(EN)
         self.assertRegex(html, r"<dt>Length</dt><dd class=\"fine title-length\">\d+ min · \d+ parts?</dd>")
         self.assertIn("<dt>Edition language</dt>", html)
+
+    def test_title_not_cleared_for_the_territory_is_absent_and_present_where_cleared(self):
+        Rights.objects.filter(revision__edition__pk=EN).update(territories=["*"])
+        Rights.objects.filter(revision__edition__pk=BN).update(territories=["SG"])
+        with mock.patch("web.views.trusted_territory", return_value="IN"):
+            self.assertNotIn(f"/en/titles/{BN}/", self.page(EN))
+        with mock.patch("web.views.trusted_territory", return_value="SG"):
+            self.assertIn(f"/en/titles/{BN}/", self.shelf(self.page(EN)))
