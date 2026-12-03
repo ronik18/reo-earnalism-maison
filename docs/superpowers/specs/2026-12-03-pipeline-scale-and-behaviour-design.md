@@ -1,6 +1,6 @@
 # Scalable content pipeline and data-first app behaviour: design
 
-Status: **proposal, revision 2 (3 Dec 2026), re-checked against public data and the live ElevenLabs account (section 10). Not approved; nothing is built.** Section 10 supersedes any conflicting figure above.
+Status: **proposal, revision 2 (3 Dec 2026), re-checked against public data and the live ElevenLabs account (section 10). Not approved; nothing is built.** Sections 10 and 11 supersede any conflicting figure above.
 Nothing here ends free access, publishes a title, spends money or changes the approved architecture. Every spending item still needs the owner's authority (AGENTS.md).
 
 ## 1. Intent
@@ -123,3 +123,37 @@ Method: web search of public pages plus a read-only call to the live ElevenLabs 
 ### 10.4 Still unknown (cannot be settled from public data)
 
 Our own demand and conversion; Bengali willingness to pay; the ElevenLabs plan price; hosting and database cost; current Rs per US$; Razorpay activation date; Apple and Google fee terms for our programmes; Android TWA and Play billing behaviour; US and UK iOS share (not searched). The first 30 days of funnel data replace these assumptions.
+
+## 11. Revision 3: lessons from competitors (3 Dec 2026)
+
+Method: SCOUT on public data; baseline in `docs/competitor-intel/2026-12-03-baseline.md` (sources, confidence, re-run monthly). Findings are observations of public pages; the interpretations are mine and marked.
+
+### 11.1 What the competitors show
+
+1. **The money is in serial episodes, not flat access.** Kuku FM gives the first episodes free, 50 free coins and 20 daily coins, then sells coins; Pocket FM earns about 83% of its reported revenue from per-episode unlocks; Pratilipi reports about 17% of monthly users paying. *Interpretation:* paywalls sit on the next episode, so a habit forms before the ask. Our approved Pass gates a format (audio), not the next episode.
+2. **Our planned prices sit at the floor.** Rs 99 a month equals Kuku's monthly; hoichoi is Rs 199, Spotify's add-on Rs 199, Pratilipi Rs 150, Storytel Rs 149-299. Rs 999 a year equals hoichoi's annual and is above Kuku's Rs 899 (a smaller discount than Kuku's, 16% against 24% on the monthly price). *Interpretation:* price is not our weakness; catalogue size is (a handful of titles against thousands).
+3. **A big competitor just arrived.** Spotify Audiobooks+ launched in India on 12 Nov 2026 at Rs 199 a month with about 7,000 Indian-language titles, Bengali included. *Interpretation:* generic Bengali audio will be bundled; our edge must be what a bundle does not offer.
+4. **English public-domain audio is free everywhere.** Project Gutenberg's 5,000 AI audiobooks and LibriVox cost nothing. *Interpretation:* charging US/GB listeners for English Aesop narration is the weakest paid product we have.
+5. **YouTube may pay before the Pass does.** A 173,000-subscriber Bengali story channel is estimated at US$1.5-4.5 thousand a month (third-party, unreliable), more than our US$65 a month burn and more than net Pass revenue at the early thresholds in section 10.2. YouTube monetisation rules for AI-voiced or AI-illustrated films are not verified here.
+6. **AI narration is labelled, and listeners accept it when it is.** Audible labels Virtual Voice; our films already credit AI voice and images. *Interpretation:* disclosure is table stakes and can be a trust feature.
+7. **Coin economies draw complaints** (rising unlock costs, auto-unlock) in reviews. Anti-goal for a literary, adults-only brand.
+
+### 11.2 White space (as seen by my searches, not proof)
+
+Bengali classics treated as short, high-quality audio and film pieces, rights-cleared, with a bilingual edition for the diaspora and no ads, sold without a coin economy. My searches did not find a product combining those; they found large free Bengali channels, a bundled Spotify catalogue and Bengali video originals.
+
+### 11.3 Revised decisions (replace the matching rows above)
+
+| # | Revision |
+|---|---|
+| B8 (replaces) | **First paid test targets Bengali-diaspora listeners in US/GB with Bengali and bilingual editions of the classics. English Aesop audio stays free** as top-of-funnel for US, GB, SG, PH and TH. Diaspora size in US/GB was not searched; the first 30 days of funnel data must show it before any paid push. |
+| B9 (new, needs owner approval) | **Release serially.** Publish each title's audio and film as weekly parts (the player already lists parts) so a habit forms before the Pass ask. This is a release schedule, not a design change. |
+| B10 (new, needs owner approval) | **Test the gate, not only the price.** Extend the waitlist prompt (B7) to learn whether visitors prefer "audio is the Pass" or "later parts are the Pass". Any switch to part-gating deviates from the approved design and needs your explicit approval after the data. |
+| B11 (new, needs owner approval) | **Evaluate YouTube as acquisition and revenue:** publish films and Shorts on an Earnalism channel with UTM links. Before any posting: verify YouTube Partner Programme thresholds and its policy for AI-generated content, and get your authority (no social posting without it). |
+| B12 (new) | **Keep AI disclosure prominent** on every title, and keep Pass copy free of coin-style mechanics. |
+| A6 (amended) | Queue order: complete Bengali classics as serial parts first; Aesop volumes after, as free reach content. |
+| B3 (unchanged) | Economic switch-on rule from section 10 stays; competitor figures such as Pratilipi's 17% are self-reported and are not used as our base case. They are an upside scenario if serial habit forms. |
+
+### 11.4 Monitoring
+
+Monthly re-run of the baseline file: the six prices, Spotify's Bengali title count, Pratilipi and Kuku revenue disclosures, hoichoi pricing, and a count of new Bengali story channels. Diff against the prior file; record changes with source and date. Needs no tooling beyond web search until the Hyper MCP is connected.
