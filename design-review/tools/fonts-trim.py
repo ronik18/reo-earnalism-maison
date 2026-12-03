@@ -6,8 +6,11 @@ SEL={'a':'.ex[lang=en],.card input[type=search],.blurb,.dropcap,.dropcap + p',
      'b':'.excerpt',
      'c':'.recto .blurb[lang="en"]',
      'd':'.excerpt,.reading'}
+STACKV="'Cormorant Garamond','Cormorant Fallback','Noto Serif Bengali',Georgia,serif"
 VARS={'a':'--f-read','b':'--f-read','c':'--f-read','d':'--font-read'}
-EXTRA={'d':"--font-bn:'Noto Serif Bengali','Cormorant Garamond',serif;"}
+BN="'Noto Serif Bengali','Cormorant Garamond',serif"
+COMMON=f"--font-reading:{STACKV};--font-reading-bn:{BN};"
+EXTRA={'d':f"--font-bn:{BN};"}
 STACK="'Cormorant Garamond','Cormorant Fallback','Noto Serif Bengali',Georgia,serif"
 n=0
 for c,sel in SEL.items():
@@ -17,7 +20,7 @@ for c,sel in SEL.items():
         if '<style data-inlined>' not in h: continue
         import re
         h=re.sub(r'<style data-fonttrim>.*?</style>','',h,flags=re.S)
-        css=f"<style data-fonttrim>:root{{{VARS[c]}:{STACK};{EXTRA.get(c,'')}}}{sel}{{font-family:{STACK};font-weight:500;font-size-adjust:.475}}</style>"
+        css=f"<style data-fonttrim>:root{{{VARS[c]}:{STACK};{COMMON}{EXTRA.get(c,'')}}}{sel}{{font-family:{STACK};font-weight:500;font-size-adjust:.475}}</style>"
         i=h.index('</style>',h.index('<style data-inlined>'))+len('</style>')
         h=h[:i]+css+h[i:];open(f,'w').write(h);n+=1
 print('trimmed',n,'pages')
