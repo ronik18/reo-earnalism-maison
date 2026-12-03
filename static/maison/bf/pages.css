@@ -147,6 +147,18 @@ body[data-route=settings] .account-legal-links a{display:inline-flex;align-items
 
 #account-island>form#account-settings-form{display:block}
 .bfp-settings #account-island>form#account-settings-form{padding:36px 0;border-top:1px solid var(--p-line);max-width:none}
+.bfp-settings #account-island>#account-status+button{margin:0 0 28px}
+.bfp-settings #account-island>#account-status{margin:0 0 12px}
+.bfp-settings #account-island>#account-status+button+*{margin-top:0}
+.bfp-settings #account-island>section:first-of-type{padding-top:20px}
+@media (min-width:900px){
+  .bfp-settings #account-island>form#account-settings-form{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);column-gap:56px}
+  .bfp-settings #account-island>form#account-settings-form>*{grid-column:2;max-width:520px}
+}
+/* classroom: reading page keeps its own reader styles; the wrapper only sets the measure */
+.bfp-classroom{max-width:860px;padding-top:24px}
+.bfp-classroom .focus-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--p-line);margin-bottom:24px}
+.bfp-classroom .reader-actions,.bfp-classroom .reader-page-controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:24px 0}
 
 /* ---------- vault: underline tabs like the header nav ---------- */
 .bfp.bfp .tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 32px;border-bottom:1px solid var(--p-line)}
