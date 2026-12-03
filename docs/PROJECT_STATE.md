@@ -63,3 +63,11 @@ stay in production/audiovisual/*ledger*.json; this mandate adds none).
 
 ## 6. Next actions
 (1) Owner approves or edits the baseline in REVENUE_STRATEGY.md. (2) ঠাকুর্দ্দা narration finish (roadmap #2). (3) Continue `eav make` P1 plan via the lane.
+
+## 7. Static release rule (3 Dec 2026, after a site-wide JS outage)
+Production served `shell-X5W4ATGK.js`, `auth-WISHIZPF.js` and every other island from R2 release 5b7c8d45…, which held differently named files, so
+every island (Welcome-back band, sign-in help, reader, player, etc.) 404ed and stayed on its server placeholder. Cause: those releases were built in a
+worktree whose `node_modules` was a symlink; esbuild's content hashes then differ from the Docker image's (`npm ci` in a plain checkout).
+Rule: build the release ONLY in a clean checkout (`git archive origin/main`, real `npm ci`, `npm run build`, `manage.py prepare_public_assets`),
+upload it, run `verify_release.py`, set `STATIC_RELEASE_ID`, deploy, then load a page in a browser and require zero 404s. Never build releases from a symlinked
+`node_modules`. Fixed live: release 2d244e3c…, deploy dep-dc8fjqfavr4c73bjpn1g; verified `/en/sign-in/` loads shell and auth with no 404s.
