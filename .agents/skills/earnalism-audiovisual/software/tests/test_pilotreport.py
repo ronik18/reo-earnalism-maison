@@ -1,0 +1,196 @@
+"""The pilot report's static tables, on synthetic trees and rows (no walk)."""
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from tests import _pilotreport as pr
+
+FIX = Path(__file__).resolve().parent / "fixtures"
+
+
+# ---------------------------------------------------------------- snapshot / diff
+def test_snapshot_and_diff(tmp_path):
+    (tmp_path / "a").mkdir()
+    (tmp_path / "a" / "x.json").write_text("1")
+    (tmp_path / "__pycache__").mkdir()
+    (tmp_path / "__pycache__" / "m.pyc").write_text("z")
+    s1 = pr.snapshot(tmp_path)
+    assert list(s1) == ["a/x.json"] and len(s1["a/x.json"]) == 64
+    (tmp_path / "a" / "x.json").write_text("2")
+    (tmp_path / "b.txt").write_text("n")
+    (tmp_path / "__pycache__" / "m2.pyc").write_text("z")
+    s2 = pr.snapshot(tmp_path)
+    assert pr.diff(s1, s2) == ["a/x.json", "b.txt"]
+    assert pr.diff(s2, s2) == []
+    (tmp_path / "b.txt").unlink()
+    assert pr.diff(s2, pr.snapshot(tmp_path)) == []   # a removal is not a write
+
+
+# ---------------------------------------------------------------- ROLE_OF / VIA
+ROLE_SAMPLES = [
+    ("owner/rights.json", "owner"), ("root/maison/narration-only-approval.json", "owner"),
+    ("docs/OWNER_TASKS.md", "owner"), ("choices-stills.json", "owner"),
+    ("root/film/film-01/shots/s01.approved.json", "reviewer"),
+    ("root/quality/shots/review-stills-1.json", "root"), ("root/quality/episode-review-01.json", "root"),
+    ("root/film/film-01/episode-names.json", "root"), ("production/audiovisual/elevenlabs-ledger.json", "root"),
+    ("root/eleven-audio-1/t1.mp3", "root"), ("root/scripts-1/t1.txt", "root"),
+    ("root/specs/s01.stills.json", "operator"), ("root/specs/art/s01-2.png", "operator"),
+    ("root/film/film-01/shots/s01.input.json", "operator"), ("orchestrate.json", "operator"),
+    ("root/maison/audiovisual-clearance-evidence.draft.json", "operator"),
+    ("root/stills/s01-1.png", "compute"), ("root/film_clips/s01-2a.mp4", "compute"),
+    ("root/music/s01-drone-1.wav", "compute"), ("root/modal-requests/j1.json", "compute"),
+    ("root/record.json", "make"), ("root/make/quote.json", "make"),
+]
+
+
+@pytest.mark.parametrize("path,role", ROLE_SAMPLES)
+def test_role_of(path, role):
+    assert pr.role_of(path) == role
+
+
+def test_every_role_pattern_is_exercised():
+    for rx, role in pr.ROLE_OF:
+        assert any(re.search(rx, p) and r == role for p, r in ROLE_SAMPLES), rx
+
+
+VIA_SAMPLES = [
+    ("G1", "file"), ("factcheck", "file"), ("G3", "file"), ("G3 bn", "file"), ("G2", "cli"), ("G5", "cli"),
+    ("G5 bn", "cli"), ("ESTIMATE", "cli"), ("confirm style", "cli"), ("pick job-7", "cli"), ("promo bn", "cli"),
+    ("waive film-01,x", "cli"), ("fix story.hook_recap", "cli"), ("fix sound.loudness", "cli"), ("film", "cli"),
+    ("approve s01", "cli"), ("approve bn s01", "cli"), ("review stills", "file"), ("order en 1", "stub"),
+    ("narration", "stub"), ("Write the paper edit of scene s01 (shots first)", "file"),
+    ("Write specs/<scene>.stills.json for scene(s) s01, s02 (", "file"),
+    ("The owner confirmed a score arc; write specs", "cli"),
+    ("s01 was composed locally and the operator imports it (eav.cli", "cli"),
+    ("the operator plans the bn film's episodes on its own timing", "cli"),
+    ("the operator bundles the audio", "stub"), ("stills-job-3", "stub"),
+]
+
+
+@pytest.mark.parametrize("what,via", VIA_SAMPLES)
+def test_via_of(what, via):
+    assert pr.via_of(what) == via
+
+
+def test_via_unknown_is_none_and_every_pattern_used():
+    assert pr.via_of("something nobody scripted") is None
+    for rx, via in pr.VIA:
+        assert any(re.search(rx, w) and v == via for w, v in VIA_SAMPLES), rx
+    assert {v for _, v in pr.VIA} == {"cli", "file", "stub"}
+
+
+# ---------------------------------------------------------------- classify / category
+def row(on, gate=None, nxt="", acts=(), **kw):
+    return {"stage": "x", "gate": gate, "waiting_on": on, "next": nxt, "acts": [dict(a) for a in acts], **kw}
+
+
+def act(actor, what):
+    return {"actor": actor, "what": what, "via": pr.via_of(what), "wrote": []}
+
+
+@pytest.mark.parametrize("r", [
+    *[row("owner", g, acts=[act("owner", g)]) for g in ("G1", "G2", "G3", "G5", "G6")],
+    row("owner", None, "make-confirm --root r --slot style --record --sha " + "a" * 64, [act("owner", "confirm style")]),
+    row("owner", None, "film-estimate --root r --record", [act("owner", "ESTIMATE")]),
+    row("reviewer", "G4", "plan-shots --scene s01 --approve", [act("reviewer", "approve s01")]),
+    row("reviewer", "G1", "fact-check", [act("reviewer", "factcheck")]),
+])
+def test_designed(r):
+    assert pr.classify(r) == "designed-gate" and pr.category(r) is None
+
+
+def test_handoffs():
+    assert pr.classify(row("root", None, "root voices order 1", [act("root", "order en 1")])) == "handoff-root"
+    assert pr.classify(row("root", None, "root reviews 2 batch(es) of stills (1, 2;")) == "handoff-root"
+    assert pr.classify(row("compute", None, "waiting on modal")) == "handoff-compute"
+    assert pr.category(row("compute")) is None
+
+
+def test_hitm_pick_is_owner_but_not_designed():
+    r = row("owner", None, "eav.cli pick --root r --job j", [act("owner", "pick j")])
+    assert pr.classify(r) == "hitm" and pr.category(r) == "owner:pick"
+
+
+HITM = [
+    ("Write the paper edit of scene s01 from timing", "paper-edit"),
+    ("Write specs/<scene>.stills.json for scene(s) s01 (", "specs:stills"),
+    ("Write specs/<scene>.film_clips.json for scene(s) s01 (", "specs:film_clips"),
+    ("Write specs/s01.music.json", "specs:music"),
+    ("s01 was composed locally here; operator imports it (eav.cli import j --root r --from f)", "import:local-music"),
+    ("the operator plans the bn film's episodes on its own timing (eav.cli episodes --root c --film 1 --plan)",
+     "episodes:plan"),
+    ("the operator bundles the audio", "bundle-audio"),
+]
+
+
+@pytest.mark.parametrize("text,cat", HITM)
+def test_hitm_categories(text, cat):
+    r = row("operator", None, text, [act("operator", text[:60])])
+    assert pr.classify(r) == "hitm" and pr.category(r) == cat
+    assert cat in pr.HITM_CATEGORIES
+
+
+@pytest.mark.parametrize("text", ["step done; nobody waits on it", "This run stopped after 12 stages; run eav make again"])
+def test_rerun(text):
+    r = row("operator", None, text)
+    assert pr.classify(r) == "rerun" and pr.category(r) == "rerun"
+
+
+def test_operator_act_on_rerun_text_is_hitm():
+    r = row("operator", None, "nobody waits on it", [act("operator", "Write the paper edit of scene s01")])
+    assert pr.classify(r) == "hitm"
+
+
+def test_setup():
+    for cat in ("setup:orchestrate", "setup:title-caps"):
+        r = row("operator", setup=cat)
+        assert pr.classify(r) == "setup" and pr.category(r) == cat
+    assert pr.classify(row("root", setup="setup:title-caps")) == "setup"
+
+
+def test_unknown_waiter_fails_loudly():
+    with pytest.raises(ValueError):
+        pr.classify(row("nobody"))
+
+
+def test_every_class_is_reachable():
+    got = {pr.classify(r) for r in [row("owner", "G1"), row("root"), row("compute"), row("operator", None, "x"),
+                                    row("operator", None, "nobody waits on it"), row("operator", setup="setup:orchestrate")]}
+    assert got == set(pr.CLASSES)
+
+
+# ---------------------------------------------------------------- the tables
+def test_gaps_keys_are_the_category_set():
+    assert set(pr.GAPS) == set(pr.HITM_CATEGORIES) and len(pr.HITM_CATEGORIES) == len(set(pr.HITM_CATEGORIES))
+
+
+def test_standins_keys_match_the_plan():
+    assert set(pr.STANDINS) == {"runner:cue", "runner:film", "runner:qc", "runner:film-score", "runner:scene-voice",
+                                "runner:score", "providers:eleven_order", "providers:compute", "harness:as_imported",
+                                "actors:operator_bundles"}
+
+
+def test_cannot_prove_is_the_plan_list():
+    assert len(pr.CANNOT_PROVE) == 8 and len(set(pr.CANNOT_PROVE)) == 8
+
+
+def _texts():
+    yield from pr.GAPS.values()
+    yield from pr.STANDINS.values()
+    yield from pr.CANNOT_PROVE
+
+
+def test_texts_are_non_empty():
+    assert all(isinstance(t, str) and t.strip() for t in _texts())
+
+
+def test_texts_carry_no_date_path_sha_or_title():
+    seed = json.loads((FIX / "title_literals_pending.json").read_text("utf-8"))["seed"]
+    forbidden = [s.casefold() for s in seed] + ["lantern", "ferry"]
+    for t in _texts():
+        assert not re.search(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{4}", t), t
+        assert not re.search(r"(?<![\w`.])/[\w.-]+/|[A-Za-z]:\\|~/", t), t
+        assert not re.search(r"\b[0-9a-f]{40,}\b", t), t
+        assert not [f for f in forbidden if f in t.casefold()], t
