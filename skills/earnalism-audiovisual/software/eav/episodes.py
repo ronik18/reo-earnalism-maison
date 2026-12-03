@@ -466,9 +466,13 @@ def _e1(ep, cut, scores, timing, finds) -> dict:
     first = shots[0]["n"] if shots else None
     row = scores.get(f"{sid}-{first}") if first is not None else None
     hook = bool(row and row.get("hook") is True)
+    why = row.get("unscored") if isinstance(row, dict) else None   # an adopted shot no source score binds (F7)
     c3 = _check(10 if hook else 0, 10, "the opening shot's adherence review marks it a hook" if hook else
-                "the opening shot is not marked a hook by the adherence review" if row else "the opening shot has no score or review")
-    if not hook:
+                "the opening shot is not marked a hook by the adherence review" if row and not why else
+                "the opening shot has no score or review")
+    if why:
+        finds.append(f"E1: the opening shot {sid}-{first} has no score or review: {why}")
+    elif not hook:
         finds.append(f"E1: the opening shot {sid}-{first} is not marked a hook by the adherence review")
     return _group({"onset": c1, "first_cuts": c2, "hook": c3}, WEIGHTS["E1"])
 
@@ -500,7 +504,9 @@ def _e2(ep, cut, scores, head_s, finds) -> dict:
     row = scores.get(f"{sid}-{shot}")
     total = float(row["total"]) if isinstance(row, dict) and _num(row.get("total")) else None
     if total is None:
-        finds.append(f"E2: the main peak shot {sid}-{shot} has no shot score, so its strength scores 0")
+        why = row.get("unscored") if isinstance(row, dict) else None   # an adopted shot no source score binds (F7)
+        finds.append(f"E2: the main peak shot {sid}-{shot} has no shot score, so its strength scores 0"
+                     + (f" ({why})" if why else ""))
         strength, why = 0, "the peak shot is not scored"
     else:
         strength = 10 if total >= STRONG else 5 if total >= OK_STRONG else 0
@@ -671,7 +677,73 @@ def gather(root, film_no: int, plan: dict) -> tuple:
             rows = None
         timing[sid] = [c for c in rows or [] if isinstance(c, dict)]
     cut = {"scenes": scenes, "ends_with_credits": False}
-    return cut, shotscore.read_scores(root, film_no), read_review(root, film_no), timing
+    rows, _ = adopted_scores(root, film_no)
+    return cut, {**rows, **shotscore.read_scores(root, film_no)}, read_review(root, film_no), timing
+
+
+def _chain_sha(shas: list):
+    """The sha256 shot-score binds a Wan take to (shotscore.takes_of_shot): the clip's own, or one over the chain's."""
+    if not shas or not all(isinstance(x, str) for x in shas):
+        return None
+    return shas[0] if len(shas) == 1 else hashlib.sha256("\n".join(shas).encode("utf-8")).hexdigest()
+
+
+def adopted_scores(root, film_no: int) -> tuple:
+    """({shot key: score row}, binding) of the shots a derived language's child root adopted from its source root (F7).
+    A derived film makes no shot of its own: each adopted picture (its adoption binding's sha256) takes the source root's
+    shot score and hook mark only when the source scored exactly that picture (the score's inputs_sha256.media); any other
+    adopted shot gets a row {"unscored": why}, never a borrowed figure. The source root is only read. ({}, {}) for a source
+    root, or when the title was not marked by a P6-aware make (`make/p6_aware`): it keeps its unscored derived shots.
+    binding {"adopted_shot_scores_sha256"} digests what was read (the source's shot score files, the adopted sha256s)."""
+    from . import cli, make, shotscore
+    from .record import Record
+    try:
+        rec = Record.load(root)
+        d = (rec.data.get("source") or {}).get("derived_from")
+        if not (isinstance(d, dict) and d.get("root")):
+            return {}, {}
+        src_root = (Path(root) / d["root"]).resolve()
+        if not make._p6_applies(Record.load(src_root)):
+            return {}, {}
+        jobs = sorted((j for j in cli._jobs(rec) if j["adopted"] and not cli._ended(j) and j["kind"] in
+                       ("stills", "film_clips") and j["target"] == cli._film_target(film_no)), key=lambda j: j["order"])
+        pics = {}
+        for j in jobs:
+            doc = json.loads(Path(j["adoption"]).read_text(encoding="utf-8"))
+            b = doc.get("binding") or {}
+            for key, e in (b.get("stills") or {}).items():
+                pics[key] = (e.get("source") or {}).get("sha256") if isinstance(e, dict) else None
+            for n, e in (b.get("clips") or {}).items():
+                takes = (e or {}).get("takes") or [] if isinstance(e, dict) else []
+                pics[f"{doc.get('scene')}-{n}"] = _chain_sha([t.get("sha256") for t in takes if isinstance(t, dict)])
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return {}, {}
+    src = shotscore.read_scores(src_root, film_no)
+    rows, read = {}, {}
+    for key, sha in sorted(pics.items()):
+        row = src.get(key)
+        media = ((row or {}).get("inputs_sha256") or {}).get("media") if isinstance(row, dict) else None
+        if sha is None:
+            why = "its adoption binds no source picture by sha256 (a hand copy), so no source score applies"
+        elif row is None:
+            why = f"the source root has no shot score of {key}"
+        elif media != sha:
+            why = (f"its adopted picture (sha256 {sha[:12]}...) is not the picture the source scored "
+                   f"({(media or 'none')[:12]}...)")
+        else:
+            rows[key] = {**row, "adopted": {"root": d["root"], "sha256": sha}}
+            read[key] = sha
+            continue
+        rows[key] = {"unscored": why}
+        read[key] = None
+    digest = hashlib.sha256(json.dumps({"source_shot_score_report_sha256": shot_report_sha256(src_root, film_no),
+                                        "adopted": read}, sort_keys=True).encode("utf-8")).hexdigest()
+    return rows, {"adopted_shot_scores_sha256": digest}
+
+
+def adopted_binding(root, film_no: int) -> dict:
+    """{"adopted_shot_scores_sha256": ...} of a P6-aware derived root (what its episode score is bound to), else {}."""
+    return adopted_scores(root, film_no)[1]
 
 
 def write_request(root, film_no: int, plan: dict, cut: dict) -> Path:

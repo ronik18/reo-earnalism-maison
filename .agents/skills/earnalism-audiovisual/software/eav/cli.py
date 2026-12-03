@@ -7039,7 +7039,7 @@ def _episodes_inputs(rec, film_n, t, actual):
            "episodes_sha256": sha256_file(cue_file) if actual else cue["sha256"],
            "shot_score_report_sha256": episodes.shot_report_sha256(rec.root, film_n),
            "review_sha256": episodes._sha(episodes.review_path(rec.root, film_n)),
-           "plan_sha256": episodes.plan_sha256(film_dir)}
+           "plan_sha256": episodes.plan_sha256(film_dir), **episodes.adopted_binding(rec.root, film_n)}
     return plan, art, cue, cur
 
 
@@ -7142,7 +7142,7 @@ def _episodes_approve(rec, args, t):
         "mp4_sha256": cur["mp4_sha256"], "episodes_sha256": cur["episodes_sha256"],
         "shot_score_report_sha256": cur["shot_score_report_sha256"],
         "episode_score_sha256": ev["json_sha256"], "review_sha256": cur["review_sha256"], "plan_sha256": cur["plan_sha256"],
-        "spend": spend})
+        **{k: cur[k] for k in ("adopted_shot_scores_sha256",) if k in cur}, "spend": spend})
     print(f"Recorded the owner's approval of {t} ({args.by.strip()}): the film {cur['mp4_sha256'][:12]}, its "
           f"{len(plan['episodes'])} episodes, the shot score report and the episode score {doc['score']:.1f}"
           + (" (accepted below the gate)" if accepted is not None else "")

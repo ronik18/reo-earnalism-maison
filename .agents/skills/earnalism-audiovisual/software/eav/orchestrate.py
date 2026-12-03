@@ -999,7 +999,7 @@ def _title_steps(rec, root, config, i, t, states) -> list:
         cur = {"mp4_sha256": whole["sha256"], "episodes_sha256": cue[-1]["sha256"] if cue else None,
                "shot_score_report_sha256": episodes.shot_report_sha256(root, i),
                "review_sha256": episodes._sha(episodes.review_path(root, i)),
-               "plan_sha256": episodes.plan_sha256(Path(root) / "film" / t)}
+               "plan_sha256": episodes.plan_sha256(Path(root) / "film" / t), **episodes.adopted_binding(root, i)}
     except OSError:
         cur = {}
     score_file = episodes.score_path(root, i)
