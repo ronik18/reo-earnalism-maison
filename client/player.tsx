@@ -700,7 +700,7 @@ export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = fals
   const unknownLabel = (key: string, fallback: string) => lbl(key, fallback);
   return (
     <section
-      className={"player-panel pl pl-audio" + (mini ? " player-mini" : "") + (embedded ? "" : " pl-solo pl-full")}
+      className={"player-panel pl pl-audio" + (mini ? " player-mini" : "") + (embedded ? "" : mini ? " pl-solo" : " pl-solo pl-full")}
       aria-label={t("audio")}
     >
       <div className="pl-cloth">
@@ -719,12 +719,12 @@ export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = fals
             </header>
             <div className="pl-scrub">
               <WaveScrubber position={position} duration={duration} label={unknownLabel("playback_position", "Playback position")} disabled={transport} onSeek={seekTo} />
-              <div className="times pl-times"><span>{mmss(position)}</span><span>{timeLeft(position, duration)}</span></div>
+              <div className="pl-times"><span>{mmss(position)}</span><span>{timeLeft(position, duration)}</span></div>
             </div>
             <div className="player-skip pl-deck" ref={skipRow}>
-              <button type="button" className="rnd" aria-label={t("back_15_seconds")} disabled={transport} onClick={() => skip(-15)}>{"−15"}</button>
-              <button type="button" className="play" aria-label={playing ? unknownLabel("pause", "Pause") : unknownLabel("play", "Play")} disabled={transport} onClick={togglePlay}><PlayGlyph paused={!playing} size={34} /></button>
-              <button type="button" className="rnd" aria-label={t("forward_30_seconds")} disabled={transport} onClick={() => skip(30)}>+30</button>
+              <button type="button" className="pl-rnd" aria-label={t("back_15_seconds")} disabled={transport} onClick={() => skip(-15)}>{"−15"}</button>
+              <button type="button" className="pl-play" aria-label={playing ? unknownLabel("pause", "Pause") : unknownLabel("play", "Play")} disabled={transport} onClick={togglePlay}><PlayGlyph paused={!playing} size={34} /></button>
+              <button type="button" className="pl-rnd" aria-label={t("forward_30_seconds")} disabled={transport} onClick={() => skip(30)}>+30</button>
             </div>
             <p role="status" aria-live="polite" className="pl-status">
               {buffering ? t("buffering") : status}
@@ -748,7 +748,7 @@ export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = fals
                 </button>
               </div>
             ) : null}
-            <div className="player-options opts pl-opts" hidden={mini}>
+            <div className="player-options pl-opts" hidden={mini}>
               {!boot.preview && (chapter.renditions?.length ?? 0) > 1 ? <label className="pl-select"><span className="pl-label">{t("audio_quality")}</span><select value={chapter.quality_kbps} disabled={busy} onChange={e => void chooseQuality(Number(e.target.value))}>{chapter.renditions!.map(candidate => <option key={candidate.asset_id} value={candidate.quality_kbps}>{candidate.quality_kbps} kbps</option>)}</select></label> : null}
               {completion && !boot.preview ? <button type="button" disabled={busy} aria-pressed={completion.is_complete} onClick={() => void toggleCompletion()}>{t(completion.is_complete ? "uncomplete" : "complete")}</button> : null}
               <label className="pl-select">

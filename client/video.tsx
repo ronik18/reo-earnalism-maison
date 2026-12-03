@@ -217,7 +217,7 @@ export function FilmPlayer({boot, start, onPlace, embedded = false, heading, cov
         {boot.authenticated===false && boot.sign_in_url ? <a className="button" href={validReturnPath(boot.sign_in_url)}>{t("sign_in")}</a>:null}
         {conflict?<div className="notice pl-conflict"><p>{t("conflict")}</p><button disabled={busy} onClick={()=>void resolve(false)}>{t("use_server")}</button><button disabled={busy} onClick={()=>void resolve(true)}>{t("resolve_keep_local")}</button></div>:null}
         <p className="pl-help">{t("video_pip_help")}</p>
-        <div className="actions opts on-paper">{boot.reader_url?<a className="button secondary" href={validReturnPath(boot.reader_url)} onClick={boot.reader_unit_url?e=>void readHere(e):undefined}>{t("reader")}</a>:null}</div>
+        <div className="actions pl-opts">{boot.reader_url?<a className="button secondary" href={validReturnPath(boot.reader_url)} onClick={boot.reader_unit_url?e=>void readHere(e):undefined}>{t("reader")}</a>:null}</div>
       </div>
       {chapters.length>1?<div className="pl-scenes"><h2 className="pl-h2">{lbl("scenes","Scenes")}</h2><ol className="unit-list pl-rule">{chapters.map((c,i)=><li key={c.asset_id}><button type="button" disabled={busy||conflict} aria-current={i===index?"true":undefined} onClick={()=>void choose(i)}><span className="t" lang={boot.locale}>{c.title}</span><small className="pl-dur">{mmss(c.duration_ms/1000)}</small></button></li>)}</ol></div>:null}
     </div>

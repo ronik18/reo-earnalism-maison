@@ -26,7 +26,7 @@ export function WaveScrubber({ position, duration, label, disabled, onSeek }: { 
   return (
     <div
       ref={track}
-      className="wave pl-wave"
+      className="pl-wave"
       role="slider"
       tabIndex={disabled ? -1 : 0}
       aria-label={label}
