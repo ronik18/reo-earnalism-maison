@@ -75,7 +75,7 @@
 .ps #commerce-island button{min-height:48px;padding:0 24px;border-radius:2px;border:1px solid var(--p-binding);background:var(--p-binding);color:var(--p-paper);font:600 1rem var(--p-ui);cursor:pointer}
 .ps #commerce-island button:disabled{opacity:1;background:var(--p-deep);color:var(--p-soft);border-color:var(--p-line);cursor:not-allowed}
 .ps .free-billing-link{margin:24px 0 4px}
-.ps .empty-state{padding:0}
+.ps .empty-state{padding:28px clamp(20px,3vw,32px)}
 
 @media (max-width:900px){
   .ps .ps-hero{padding:40px 0 56px}
