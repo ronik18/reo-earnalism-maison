@@ -41,7 +41,7 @@ class W5PageTests(TestCase):
 
     def test_hero_is_a_picture_of_avif_and_webp_renditions_over_the_unchanged_png(self):
         home = self.get("/en/")
-        figure = re.search(r'<figure class="room-frame room-hero-art">(.*?)</figure>', home, re.S).group(1)
+        figure = re.search(r'X', home, re.S).group(1)
         sources = re.findall(r'<source type="(image/[a-z]+)" srcset="([^"]+)" sizes="([^"]+)">', figure)
         self.assertEqual([kind for kind, _, _ in sources], ["image/avif", "image/webp"])
         for kind, srcset, sizes in sources:
