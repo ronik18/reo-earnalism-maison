@@ -34,6 +34,7 @@ MAKE_REFUSED = orchestrate.REFUSED_FLAGS + ("--choose", "make-confirm",   # make
 ORDER_EVENT = ("make", "narration_ordered")   # {lang, n, sha256, kind, takes, max_credits}: journalled per order written
 P4_AWARE_EVENT = ("make", "p4_aware")         # the title's narration runs through the loop (see _p4_applies)
 P5_AWARE_EVENT = ("make", "p5_aware")         # the title's G5 carries the quality rubric report (see _p5_applies)
+P6_AWARE_EVENT = ("make", "p6_aware")         # the spoken closing is asked for before the first G2 (see _p6_applies)
 RUBRIC_EVENT = ("make", "rubric_written")     # {target, lang, sha256, verdict, blocking_fails}: journalled when the report's sha changes
 PROMO_DRAFTED_EVENT = ("make", "promo_drafted")   # {lang, n, sha256, status, problems}: journalled per draft make cuts
 # A derived language's lane (P4, shared visuals): make writes these in-process in the child root and journals them there
@@ -467,6 +468,14 @@ def _p5_applies(rec) -> bool:
     return rec is not None and any((e["stage"], e["result"]) == P5_AWARE_EVENT for e in rec.data["events"])
 
 
+def _p6_applies(rec) -> bool:
+    """The operator's spoken-closing wait comes before the owner's first quote decision (G2), so the first quote prices
+    the closing's characters and G2 never reopens for them, only when a P6-aware make marked the title (`make/p6_aware`)
+    on its first run, before any quote decision. A title without the marker keeps its frames wait after G2, word for
+    word."""
+    return rec is not None and any((e["stage"], e["result"]) == P6_AWARE_EVENT for e in rec.data["events"])
+
+
 def _eleven_ledger(rec) -> Path:
     """The ElevenLabs ledger beside the title's pinned allowance ledger (as the quote reads it)."""
     return cli._estimate_ledger(rec).path.parent / "elevenlabs-ledger.json"
@@ -523,6 +532,20 @@ def _mark_p5_aware(root, journal=None, run_id=None) -> None:
     journal.emit(P5_AWARE_EVENT[1], {})
 
 
+def _mark_p6_aware(root, journal=None, run_id=None) -> None:
+    """Record, once, that this title's spoken closing is asked for before its first quote decision: only on make's first
+    run of the title (no earlier make run on its journal or record; `run_id` is this run's) and only while no quote is
+    decided (no make/quote_decided event). Written through the make journal, so a title `make` initialises gets it with
+    its first record. A title an earlier make ran, or one with a decided quote, is never marked: it keeps its pre-P6
+    frames wait after G2."""
+    journal = journal or Journal(root)
+    events = journal.events()
+    if any((e["stage"], e["result"]) in (P6_AWARE_EVENT, QUOTE_EVENT) for e in events) or any(
+            e["result"] == "run_started" and e["detail"].get("run_id") != run_id for e in events):
+        return
+    journal.emit(P6_AWARE_EVENT[1], {})
+
+
 def _rates_doc(path) -> dict:
     """rates.json as a dict ({} when unreadable: no `asr` rate, so the words check is NOT RUN, never a pass)."""
     try:
@@ -569,6 +592,18 @@ def _frames_wait(root, a, config):
     return (f"The operator writes the spoken closing words, exactly as the narrator says them, as \"closing\" in {where} "
             "(split-takes never invents them; \"title\" and \"author\" there too when the source does not name them), "
             f"then make splits the takes of {a.detail.get('target')}")
+
+
+def _closing_wait(root, rec, ev, config):
+    """P6: the operator's wait for the spoken closing words before the owner's first quote decision, on a P6-aware title
+    whose narration runs through the loop and whose orchestrate.json names no "closing" (the same key the frames wait
+    reads, so that wait never comes after G2 for it), else None."""
+    if ev is not None or not (_p6_applies(rec) and _p4_applies(rec)) or str((config or {}).get("closing") or "").strip():
+        return None
+    where = (config or {}).get("_path") or Path(root) / orchestrate.CONFIG_NAME
+    return (f"The operator writes the spoken closing words, exactly as the narrator says them, as \"closing\" in {where} "
+            "(split-takes never invents them; \"title\" and \"author\" there too when the source does not name them), "
+            "so the whole-run quote prices them before the owner decides it (G2)")
 
 
 def _loop_wait(a) -> tuple:
@@ -1153,6 +1188,11 @@ def derive(root, source, langs, config, now=None, *, rates_path=None, monthly_cr
                    None, text)
             doc["waiting"]["input"] = step
             return doc
+
+    # --- P6: the spoken closing before the first G2, so the quote the owner decides already prices it
+    closing = _closing_wait(root, rec, ev, config)
+    if closing:
+        return finish("quote", "waiting", OPERATOR, None, closing)
 
     # --- G2: the owner's decision on the whole-run quote, bound by sha
     decided = ev["detail"].get("sha256") if ev else None
@@ -1795,6 +1835,7 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
         _mark_p3_aware(root, journal)
         _mark_p4_aware(root, journal, run_id)
         _mark_p5_aware(root, journal, run_id)
+        _mark_p6_aware(root, journal, run_id)
         _stage_rewrite(root, spec)
         st = derived()
         steps, last_sig = 0, None

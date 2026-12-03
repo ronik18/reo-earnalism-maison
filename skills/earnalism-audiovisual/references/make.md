@@ -91,6 +91,12 @@ narrator says them. It is one string for the title's source language, not a per-
   the source.
 - **Absent or blank:** make waits on the operator, who writes `"closing"` in `orchestrate.json` (a frames wait); then make
   splits. It never invents one. The quote prices those frames only once the key exists.
+- **Before the first quote (P6).** On a title marked `make/p6_aware` (journalled on make's first run of the title, before
+  any `make/quote_decided`; the same first-run rule as `make/p4_aware`) whose narration runs through the loop, this
+  operator wait comes at stage `quote`, after the owner's input confirmations and before the owner's first G2: the first
+  quote the owner decides already prices the closing's characters, so G2 never reopens for them. The wait text names the
+  same `"closing"` key and ends "so the whole-run quote prices them before the owner decides it (G2)". A title without
+  the marker (every committed golden) keeps the frames wait after G2 at `narration`, word for word.
 - **A derived language** has no `"closing"` here: its title, author and closing come only from `translations[lang]` of the
   corrected export (the child root's `source.json`), and a missing one is a wait naming the field and `translations[lang]`.
   The source language's `orchestrate.json` values are not reused for it.
