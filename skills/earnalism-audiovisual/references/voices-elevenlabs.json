@@ -11,35 +11,95 @@
       "voice_id": "j5PhP1QJv2DvlhRv3mEv",
       "voice_name": "Subhajit – Grounded Bengali Storyteller",
       "settings": {},
-      "cps": 10.6
+      "cps": 10.6,
+      "traits": {
+        "age": "young",
+        "register": "warm, unhurried folk-tale storyteller"
+      },
+      "rights": {
+        "basis": "ElevenLabs Voice Library professional voice, selected and approved by the owner; owner confirmed 3 Dec 2026",
+        "licence": "ElevenLabs Voice Library terms; commercial use allowed on the owner's Creator plan (owner-confirmed 3 Dec 2026)",
+        "consent": "Voice owner's consent for commercial use is given through the ElevenLabs Voice Library terms (owner-confirmed 3 Dec 2026)",
+        "recorded_by": "ElevenLabs Voice Library workspace ed9b05e6324c457685490352e9a1ec90, voice Subhajit"
+      }
     },
     "male": [
       {
         "voice_id": "2jEx4hVYePE2ZcBrZfqj",
         "voice_name": "Rahat",
-        "settings": {}
+        "settings": {},
+        "traits": {
+          "age": "young",
+          "register": "deep, confident, cinematic"
+        },
+        "rights": {
+          "basis": "ElevenLabs Voice Library professional voice, selected and approved by the owner; owner confirmed 3 Dec 2026",
+          "licence": "ElevenLabs Voice Library terms; commercial use allowed on the owner's Creator plan (owner-confirmed 3 Dec 2026)",
+          "consent": "Voice owner's consent for commercial use is given through the ElevenLabs Voice Library terms (owner-confirmed 3 Dec 2026)",
+          "recorded_by": "ElevenLabs Voice Library workspace 01782f765afd4db4bb29544f375a2880, voice Rahat"
+        }
       },
       {
         "voice_id": "713Bv3p3NNV0DJn7YgBo",
         "voice_name": "VALF - Natural Bengali Story Narrator",
-        "settings": {}
+        "settings": {},
+        "traits": {
+          "age": "young",
+          "register": "warm, natural conversational"
+        },
+        "rights": {
+          "basis": "ElevenLabs Voice Library professional voice, selected and approved by the owner; owner confirmed 3 Dec 2026",
+          "licence": "ElevenLabs Voice Library terms; commercial use allowed on the owner's Creator plan (owner-confirmed 3 Dec 2026)",
+          "consent": "Voice owner's consent for commercial use is given through the ElevenLabs Voice Library terms (owner-confirmed 3 Dec 2026)",
+          "recorded_by": "ElevenLabs Voice Library workspace 06507e49a2544c218914404c8e1f2c81, voice VALF"
+        }
       }
     ],
     "female": [
       {
         "voice_id": "bAflOx3qWJ0dSskWpOUH",
         "voice_name": "Israt - Female Bangla Storyteller",
-        "settings": {}
+        "settings": {},
+        "traits": {
+          "age": "young",
+          "register": "warm, calm, expressive"
+        },
+        "rights": {
+          "basis": "ElevenLabs Voice Library professional voice, selected and approved by the owner; owner confirmed 3 Dec 2026",
+          "licence": "ElevenLabs Voice Library terms; commercial use allowed on the owner's Creator plan (owner-confirmed 3 Dec 2026)",
+          "consent": "Voice owner's consent for commercial use is given through the ElevenLabs Voice Library terms (owner-confirmed 3 Dec 2026)",
+          "recorded_by": "ElevenLabs Voice Library workspace d051b2b77ff34ed88856553d72cef0ad, voice Israt"
+        }
       },
       {
         "voice_id": "3DF5lO2rtqNp6A9emuj0",
         "voice_name": "Girija - Captivating, Dramatic Narrator",
-        "settings": {}
+        "settings": {},
+        "traits": {
+          "age": "young",
+          "register": "dramatic, emotionally deep"
+        },
+        "rights": {
+          "basis": "ElevenLabs Voice Library professional voice, selected and approved by the owner; owner confirmed 3 Dec 2026",
+          "licence": "ElevenLabs Voice Library terms; commercial use allowed on the owner's Creator plan (owner-confirmed 3 Dec 2026)",
+          "consent": "Voice owner's consent for commercial use is given through the ElevenLabs Voice Library terms (owner-confirmed 3 Dec 2026)",
+          "recorded_by": "ElevenLabs Voice Library workspace ed9b05e6324c457685490352e9a1ec90, voice Girija"
+        }
       },
       {
         "voice_id": "N6PAsaEqAXM8EIxJn9g3",
         "voice_name": "Indrani K - Energetic & Animated",
-        "settings": {}
+        "settings": {},
+        "traits": {
+          "age": "adult",
+          "register": "energetic, animated, over-the-top; pronunciation of \"patri\" must be fixed and re-tested before use"
+        },
+        "rights": {
+          "basis": "ElevenLabs Voice Library professional voice, selected and approved by the owner; owner confirmed 3 Dec 2026",
+          "licence": "ElevenLabs Voice Library terms; commercial use allowed on the owner's Creator plan (owner-confirmed 3 Dec 2026)",
+          "consent": "Voice owner's consent for commercial use is given through the ElevenLabs Voice Library terms (owner-confirmed 3 Dec 2026)",
+          "recorded_by": "ElevenLabs Voice Library workspace ed9b05e6324c457685490352e9a1ec90, voice Indrani K"
+        }
       }
     ]
   },
@@ -51,7 +111,17 @@
       "post": {
         "atempo": 1.08
       },
-      "cps": 10.4
+      "cps": 10.4,
+      "traits": {
+        "age": "young",
+        "register": "gentle, soothing bedtime storyteller"
+      },
+      "rights": {
+        "basis": "ElevenLabs Voice Library professional voice, selected and approved by the owner; owner confirmed 3 Dec 2026",
+        "licence": "ElevenLabs Voice Library terms; commercial use allowed on the owner's Creator plan (owner-confirmed 3 Dec 2026)",
+        "consent": "Voice owner's consent for commercial use is given through the ElevenLabs Voice Library terms (owner-confirmed 3 Dec 2026)",
+        "recorded_by": "ElevenLabs Voice Library workspace ed9b05e6324c457685490352e9a1ec90, voice Sakshi"
+      }
     },
     "male": [],
     "female": []
