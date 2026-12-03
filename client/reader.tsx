@@ -812,6 +812,7 @@ function Reader({ boot }: { boot: Boot }) {
       fragment.append(document.createTextNode(chars.slice(cursor).join("")));
       p.node.replaceChildren(fragment);
     });
+    book.current?.refresh(); // the pages copy the text: lay them out again with the highlights
   }, [notes]);
   /** Follow-along: the sentence (or paragraph) the persistent player is narrating, drawn without changing the text. */
   const [follow, setFollow] = useState<{
@@ -820,6 +821,8 @@ function Reader({ boot }: { boot: Boot }) {
     playing: boolean;
   }>();
   const followNow = useRef(follow);
+  /** Narration switched the book to the scroll view once already (see the follow effect). */
+  const followSwitched = useRef(false);
   /** Maps by the asset actually playing; null once the server said that rendition has none. */
   const followMaps = useRef<Map<string, MapEntry>>(new Map());
   const [followUnavailable, setFollowUnavailable] = useState(false);
@@ -930,13 +933,9 @@ function Reader({ boot }: { boot: Boot }) {
     const chars = paragraphs.current.reduce((n, p) => n + p.text.length, 0);
     let lastTop = window.scrollY;
     const measureProgress = () => {
-      const paged = reader.dataset.layout === "paginated";
+      const paged = book.current?.active;
       const fraction = paged
-        ? progressFraction(
-            reading.scrollLeft,
-            reading.scrollWidth,
-            reading.clientWidth,
-          )
+        ? book.current!.fraction()
         : progressFraction(
             Math.max(0, window.scrollY - reading.offsetTop),
             reading.offsetHeight,
@@ -988,17 +987,17 @@ function Reader({ boot }: { boot: Boot }) {
     };
     const openChapters = () => setChaptersOpen(true);
     if (chapters) chapters.hidden = headings.length === 0;
+    redrawProgress.current = measureProgress;
     measureProgress();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", measureProgress);
-    reading.addEventListener("scroll", measureProgress, { passive: true });
     reader.addEventListener("click", onTap);
     bar?.addEventListener("focusin", onFocus);
     chapters?.addEventListener("click", openChapters);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", measureProgress);
-      reading.removeEventListener("scroll", measureProgress);
+      redrawProgress.current = () => {};
       reader.removeEventListener("click", onTap);
       bar?.removeEventListener("focusin", onFocus);
       chapters?.removeEventListener("click", openChapters);
@@ -1008,14 +1007,33 @@ function Reader({ boot }: { boot: Boot }) {
   function jumpToChapter(id: string) {
     noteUserScroll("page-button"); // a chapter jump is the reader's own choice: follow-along pauses 5 s
     setChaptersOpen(false);
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: "instant", block: "start", inline: "start" });
+    const heading = document.getElementById(id);
+    if (book.current?.active && heading?.dataset.anchor) {
+      position.current = { format: "reader", unit_id: boot.unit_id, anchor_id: heading.dataset.anchor, offset_chars: 0 };
+      interacted.current = true;
+      book.current.goToAnchor(heading.dataset.anchor);
+      return;
+    }
+    heading?.scrollIntoView({ behavior: "instant", block: "start", inline: "start" });
   }
   useEffect(() => {
-    if (!follow) return clearFollow(reading);
+    if (!follow) {
+      followSwitched.current = false;
+      return clearFollow(reading);
+    }
     const p = paragraphs.current.find((item) => item.anchor === follow.anchor);
     if (!p) return;
+    if (viewRef.current === "book" && follow.playing) {
+      // The highlight is drawn in the text: narration opens the scroll view once; a reader who goes back to the
+      // book keeps it, and the book then follows by page.
+      if (!followSwitched.current) {
+        followSwitched.current = true;
+        setView("scroll", false);
+        return;
+      }
+      if (autoscrollAllowed(Date.now(), lastUserScroll.current)) book.current?.goToAnchor(follow.anchor);
+      return;
+    }
     const rect = drawFollow(p.node, follow.range, boot.crlf?.[follow.anchor]);
     if (
       !follow.playing ||
@@ -1024,20 +1042,7 @@ function Reader({ boot }: { boot: Boot }) {
     )
       return;
     const box = rect();
-    if (preferences.reader_layout === "paginated") {
-      const page = reading.clientWidth + 50;
-      const left =
-        Math.floor(
-          (box.left -
-            reading.getBoundingClientRect().left +
-            reading.scrollLeft) /
-            page,
-        ) * page;
-      if (Math.abs(left - reading.scrollLeft) > 1) {
-        ownScroll();
-        reading.scrollTo({ left, behavior: "instant" });
-      }
-    } else {
+    {
       // The visible band: below the toolbar (while shown) and above the docked persistent player.
       const bar = document.querySelector<HTMLElement>(".reader-toolbar");
       const barBottom = bar && !bar.classList.contains("is-hidden") ? bar.getBoundingClientRect().bottom : 0;
@@ -1054,7 +1059,7 @@ function Reader({ boot }: { boot: Boot }) {
         window.scrollBy({ top: delta, behavior: "instant" });
       }
     }
-  }, [follow, notes, preferences.reader_font_size, preferences.reader_margins, preferences.reader_layout, preferences.reader_typeface, preferences.reader_alignment, preferences.reader_line_height]);
+  }, [follow, notes, view, preferences.reader_font_size, preferences.reader_margins, preferences.reader_layout, preferences.reader_typeface, preferences.reader_alignment, preferences.reader_line_height]);
   function selectParagraph(anchor: string) {
     const p =
       paragraphs.current.find((p) => p.anchor === anchor) ||
@@ -1299,7 +1304,6 @@ function Reader({ boot }: { boot: Boot }) {
       offPlay?.();
     };
   }, []);
-  const paginated = preferences.reader_layout === "paginated";
   return (
     <>
       <nav className="unit-navigation" aria-label={t("contents")}>
@@ -1324,41 +1328,6 @@ function Reader({ boot }: { boot: Boot }) {
           </a>
         ) : null}
       </nav>
-      <div
-        className="reader-page-controls"
-        id="reader-page-controls"
-        hidden={!paginated}
-      >
-        <button
-          id="previous-reading-page"
-          disabled={pages.current <= 1}
-          onClick={() => {
-            noteUserScroll("page-button");
-            reading.scrollBy({
-              left: -(reading.clientWidth + 50),
-              behavior: "instant",
-            });
-          }}
-        >
-          {t("back")}
-        </button>
-        <output id="reading-page-status">
-          {t("page")} {pages.current} / {pages.total}
-        </output>
-        <button
-          id="next-reading-page"
-          disabled={pages.current >= pages.total}
-          onClick={() => {
-            noteUserScroll("page-button");
-            reading.scrollBy({
-              left: reading.clientWidth + 50,
-              behavior: "instant",
-            });
-          }}
-        >
-          {t("continue")}
-        </button>
-      </div>
       {fullReader ? (
         <>
           <div className="reader-actions">
@@ -1597,7 +1566,7 @@ function Reader({ boot }: { boot: Boot }) {
         open={comfortOpen}
         title={t("reader_settings")}
         onClose={() => setComfortOpen(false)}
-        className="media-sheet--bottom"
+        className="media-sheet--bottom rd-comfort"
       >
         <div className="comfort" id="reading-settings">
           <div className="comfort-row" role="group" aria-labelledby="comfort-size">
@@ -1713,9 +1682,17 @@ function Reader({ boot }: { boot: Boot }) {
             <RadioGroup
               labelledBy="comfort-layout"
               className="comfort-segments"
-              value={preferences.reader_layout || "scroll"}
-              onSelect={(v) => pref("reader_layout", v)}
-              options={(["scroll", "paginated"] as const).map((value) => ({ value, className: "comfort-segment", content: t(value) }))}
+              value={view === "book" ? "paginated" : "scroll"}
+              onSelect={(v) => {
+                // "paginated" is the account's name for the book view; this device remembers its own choice too.
+                setView(v === "paginated" ? "book" : "scroll", true);
+                pref("reader_layout", v);
+              }}
+              options={(["paginated", "scroll"] as const).map((value) => ({
+                value,
+                className: "comfort-segment",
+                content: value === "paginated" ? label("reader_book", "Book", "বই") : t("scroll"),
+              }))}
             />
           </div>
           <p className="fine" id="preference-ownership">

@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { mountIsland, closePlayer } from "./lifecycle";
 import { api, readBootstrap, t } from "./api";
-import { clockLabel, type ListenSwitchResult } from "./state";
+import { clockLabel, validReturnPath, type ListenSwitchResult } from "./state";
 import { AudioPlayer } from "./player";
 import { FilmPlayer } from "./video";
 import { lbl } from "./player-ui";
 import { ensureStylesheet } from "./player-ui-state";
-import { validReturnPath } from "./state";
 import {
   startMode,
   shouldRemember,
@@ -244,31 +243,33 @@ function Story({ boot, initial, host, anchor }: { boot: StoryBoot; initial: Mode
       {away ? null : <p className="eyebrow pl-eyebrow">{lbl("same_story_three_ways", "Same story, three ways")}</p>}
       {/* Docked and minimized, the heading leaves the page and the accessibility tree; it still names the region, and the
           player's bar shows the story and part titles as compact text. */}
-      <div role="group" aria-label={t("play_mode")} className="play-mode modes" hidden={!view.modeSwitch}>
-        {boot.reader_url ? <span className="play-mode-option"><a className="r pl-read" href={validReturnPath(boot.reader_url)}>{t("reader")}</a></span> : null}
-        {ordered.map((o) => (
-          <span key={o.mode} className="play-mode-option">
-            <button
-              type="button"
-              className={o.mode === "audio" ? "l" : "w"}
-              ref={(el) => { buttons.current[o.mode] = el; }}
-              aria-pressed={o.pressed}
-              aria-disabled={o.disabled ? "true" : undefined}
-              aria-describedby={o.reasonKey ? `play-mode-${o.mode}-reason` : undefined}
-              onClick={() => { if (!o.disabled && !o.pressed && !busy) void handover(o.mode, "manual"); }}
-            >
-              {o.label}
-            </button>
-            {o.reasonKey ? <span id={`play-mode-${o.mode}-reason`} className="fine">{t(o.reasonKey)}</span> : null}
-          </span>
-        ))}
+      <div className="pl-modes" hidden={!view.modeSwitch}>
+        {boot.reader_url ? <a className="pl-read" href={validReturnPath(boot.reader_url)}>{t("reader")}</a> : null}
+        <div role="group" aria-label={t("play_mode")} className="play-mode" hidden={!view.modeSwitch}>
+          {ordered.map((o) => (
+            <span key={o.mode} className="play-mode-option">
+              <button
+                type="button"
+                className={o.mode === "audio" ? "l" : "w"}
+                ref={(el) => { buttons.current[o.mode] = el; }}
+                aria-pressed={o.pressed}
+                aria-disabled={o.disabled ? "true" : undefined}
+                aria-describedby={o.reasonKey ? `play-mode-${o.mode}-reason` : undefined}
+                onClick={() => { if (!o.disabled && !o.pressed && !busy) void handover(o.mode, "manual"); }}
+              >
+                {o.label}
+              </button>
+              {o.reasonKey ? <span id={`play-mode-${o.mode}-reason`} className="fine">{t(o.reasonKey)}</span> : null}
+            </span>
+          ))}
+        </div>
       </div>
       {notice && !view.compact ? <p className="notice">{notice}</p> : null}
       <p role="status" aria-live="polite" className="play-mode-status">{announcement}</p>
       {mode === "audio" && boot.audio ? (
         <AudioPlayer key={`audio-${start.key}`} boot={boot.audio} start={start.at} primedAudio={primed} onPlace={register} embedded heading={heading} barTitle={view.barTitle} partLine={view.partLine} close={view.close} onMini={setPlayerMini} />
       ) : mode === "film" && boot.film ? (
-        <FilmPlayer key={`film-${start.key}`} boot={boot.film} start={start.at} onPlace={register} embedded heading={heading} />
+        <FilmPlayer key={`film-${start.key}`} boot={boot.film} start={start.at} onPlace={register} embedded heading={heading} cover={boot.audio?.cover_url ? { url: boot.audio.cover_url, width: boot.audio.cover_width, height: boot.audio.cover_height } : undefined} />
       ) : heading}
     </section>
   );

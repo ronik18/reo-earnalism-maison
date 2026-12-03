@@ -40,12 +40,12 @@
 .bk .format-sep{color:var(--k-gold-text)}
 
 /* Actions: Read / Play story as buttons; save and share are quiet */
-.bk .bk-acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 0}
-.bk .button,.bk .bk-acts>button:not(.turn-btn):not(.turn-dot){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:2px;border:1px solid var(--k-binding);background:var(--k-binding);color:var(--k-paper);font:600 1rem/1 var(--k-ui);text-decoration:none;cursor:pointer}
+.bk .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 0}
+.bk .button,.bk .actions>button:not(.turn-btn):not(.turn-dot){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:2px;border:1px solid var(--k-binding);background:var(--k-binding);color:var(--k-paper);font:600 1rem/1 var(--k-ui);text-decoration:none;cursor:pointer}
 .bk .button:hover{background:var(--k-binding-deep);border-color:var(--k-binding-deep)}
-.bk .button.secondary,.bk .bk-acts>button:not(.turn-btn):not(.turn-dot){background:transparent;color:var(--k-ink);border-color:var(--k-ink)}
-.bk .button.secondary:hover,.bk .bk-acts>button:not(.turn-btn):not(.turn-dot):hover{background:var(--k-deep)}
-.bk .title-layout .bk-acts>a:not(.button):not(.text-link){display:inline-flex;align-items:center;color:var(--k-binding);font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:9px 0;margin:-9px 0}
+.bk .button.secondary,.bk .actions>button:not(.turn-btn):not(.turn-dot){background:transparent;color:var(--k-ink);border-color:var(--k-ink)}
+.bk .button.secondary:hover,.bk .actions>button:not(.turn-btn):not(.turn-dot):hover{background:var(--k-deep)}
+.bk .title-layout .actions>a:not(.button):not(.text-link){display:inline-flex;align-items:center;color:var(--k-binding);font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:9px 0;margin:-9px 0}
 .bk [role=status]{margin:8px 0 0;font-size:.9375rem;color:var(--k-soft)}
 .bk [role=status]:empty{display:none}
 .bk :is(a,button,summary):focus-visible{outline:3px solid var(--k-binding);outline-offset:2px}
@@ -80,7 +80,7 @@
   .bk .bk-contents h2{grid-column:1;border-right:0;padding-right:0;margin:0}
 }
 @media (max-width:520px){
-  .bk .bk-acts>*{flex:1 1 100%}
+  .bk .actions>*{flex:1 1 100%}
   .bk .unit-list a,.bk .unit-list span:not(.fine){font-size:1.25rem}
 }
 @media (prefers-reduced-motion:reduce){.bk *{transition:none!important;animation:none!important}}

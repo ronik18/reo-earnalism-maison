@@ -150,9 +150,9 @@ body[data-route=settings] .account-legal-links a{display:inline-flex;align-items
 
 /* ---------- vault: underline tabs like the header nav ---------- */
 .bfp.bfp .tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 32px;border-bottom:1px solid var(--p-line)}
-.bfp.bfp .tabs a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;text-decoration:none;font-weight:500;color:var(--p-ink);border-bottom:2px solid transparent;margin-bottom:-1px}
-.bfp.bfp .tabs a:hover{border-bottom-color:var(--p-line);text-decoration:none}
-.bfp.bfp .tabs a[aria-current=page]{border-bottom-color:var(--p-binding);font-weight:600}
+.bfp.bfp .tabs a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;text-decoration:none;font-weight:500;color:var(--p-ink);background:none;border:0;border-radius:0;box-shadow:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+.bfp.bfp .tabs a:hover{background:none;border-bottom-color:var(--p-line);text-decoration:none}
+.bfp.bfp .tabs a[aria-current=page]{background:none;border-bottom-color:var(--p-binding);font-weight:600}
 .bfp-vault #vault-content{min-height:240px}
 .bfp-vault #vault-status:empty{display:none}
 .bfp-vault #vault-items>*{display:block}

@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { mountIsland } from "./lifecycle";
 import { api, ApiError, errorText, readBootstrap, session, t } from "./api";
 import { validReturnPath, runReadSwitch, type ListenSwitchResult } from "./state";
 import { approvedFilmURL, approvedStreamURL, renewExpiredFilm, captionsNoticeKey, filmActionKey, type FilmGrant, type StreamGrant } from "./media-state";
 import type { PlaceHandle, StoryStart } from "./story-state";
 import { loadStreamSDK, type StreamPlayerAPI, type StreamFactory } from "./stream-sdk";
+import { PlayGlyph, lbl } from "./player-ui";
+import { ensureStylesheet, mmss } from "./player-ui-state";
 
 interface Chapter { asset_id: string; unit_id: string; duration_ms: number; title: string; provider?: "r2" | "stream"; sha256?: string | null; captions_url?: string | null }
 interface Boot {
@@ -31,9 +33,10 @@ export function streamRestoration(sdk:StreamPlayerAPI, at:number, resume:boolean
 }
 /**
  * The film player with every control (native controls, captions, parts, grant renewal, Read here, conflicts). The Play
- * story island passes `start` (a handed-over place: the film loads there at once), `onPlace` and `embedded`.
+ * story island passes `start` (a handed-over place: the film loads there at once), `onPlace`, `embedded`, its own `<h1>`
+ * as `heading` and, when it has one, the title's `cover` for the still.
  */
-export function FilmPlayer({boot, start, onPlace, embedded = false}: {boot: Boot; start?: StoryStart; onPlace?: (handle: PlaceHandle) => void; embedded?: boolean}) {
+export function FilmPlayer({boot, start, onPlace, embedded = false, heading, cover}: {boot: Boot; start?: StoryStart; onPlace?: (handle: PlaceHandle) => void; embedded?: boolean; heading?: ReactNode; cover?: {url: string; width?: number; height?: number}}) {
   const chapters = boot.chapters || (boot.asset_id && boot.unit_id && boot.duration_ms ? [{asset_id:boot.asset_id,unit_id:boot.unit_id,duration_ms:boot.duration_ms,title:boot.title}] : []);
   const [online, setOnline] = useState(navigator.onLine), [status, setStatus] = useState(""), [busy, setBusy] = useState(false), [failed, setFailed] = useState(false), [captionsFailed, setCaptionsFailed] = useState(false);
   const fail = (message: string) => {setFailed(true);setStatus(message);};
@@ -191,19 +194,34 @@ export function FilmPlayer({boot, start, onPlace, embedded = false}: {boot: Boot
     }catch(error){setStatus(errorText(error));}finally{setBusy(false);}
   }
   const uncaptioned = !!chapter && chapter.provider !== "stream" && !chapter.captions_url;
-  return <section className="video-room" aria-labelledby={embedded?undefined:"video-title"} aria-label={embedded?t("mode_film"):undefined}>
-    {embedded?null:<><p className="eyebrow">{t("video")}</p><h1 id="video-title" lang={boot.locale}>{boot.title}</h1></>}
-    {boot.enabled?<p className="fine ai-disclosure">{t("ai_disclosure_film")}</p>:null}
-    {source && online ? source.film ? <video ref={video} className="stream-frame" title={chapter?.title || boot.title} controls playsInline preload="metadata" src={source.url}>{source.chapter.captions_url && captionsPath.test(source.chapter.captions_url) ? <track kind="subtitles" default srcLang={boot.locale} src={source.chapter.captions_url} onError={()=>setCaptionsFailed(true)} /> : null}</video> : <iframe ref={iframe} title={chapter?.title || boot.title} src={source.url} referrerPolicy="no-referrer" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="stream-frame" /> : <div className="media-unavailable"><h2>{t(!online?"video_offline_title":"video_unavailable_title")}</h2><p>{t(!online?"video_offline_help":"video_unavailable_help")}</p></div>}
-    {boot.enabled && captionsNoticeKey(uncaptioned, captionsFailed) ? <p className="notice">{t(captionsNoticeKey(uncaptioned, captionsFailed)!)}</p> : null}
-    <p role="status" aria-live="polite">{busy?t("loading"):status}</p>
-    {boot.enabled && chapter && online && (!source || failed) ? <button disabled={busy||conflict} onClick={()=>void load(active.current,progress.current?point().position_ms:undefined,playing.current,true)}>{t(filmActionKey(failed))}</button> : null}
-    {boot.authenticated===false && boot.sign_in_url ? <a className="button" href={validReturnPath(boot.sign_in_url)}>{t("sign_in")}</a>:null}
-    {conflict?<div className="notice"><p>{t("conflict")}</p><button disabled={busy} onClick={()=>void resolve(false)}>{t("use_server")}</button><button disabled={busy} onClick={()=>void resolve(true)}>{t("resolve_keep_local")}</button></div>:null}
-    {chapters.length>1?<ol className="unit-list">{chapters.map((c,i)=><li key={c.asset_id}><button disabled={busy||conflict} aria-current={i===index?"true":undefined} onClick={()=>void choose(i)}>{c.title}</button></li>)}</ol>:null}
-    <p>{t("video_pip_help")}</p>
-    <div className="actions">{boot.reader_url?<a className="button secondary" href={validReturnPath(boot.reader_url)} onClick={boot.reader_unit_url?e=>void readHere(e):undefined}>{t("reader")}</a>:null}</div>
+  const showing = !!source && online;
+  const canStart = boot.enabled && !!chapter && online && (!source || failed);
+  const coverOK = (() => { try { return !!cover?.url && new URL(cover.url, location.href).origin === location.origin; } catch { return false; } })();
+  return <section className={"video-room pl pl-film" + (embedded ? "" : " pl-solo pl-full")} aria-labelledby={embedded?undefined:"video-title"} aria-label={embedded?t("mode_film"):undefined}>
+    <div className="pl-cloth pl-cloth-film">
+      <div className="pl-screen" role="group" aria-label={t("mode_film")}>
+        {showing ? source.film ? <video ref={video} className="stream-frame" title={chapter?.title || boot.title} controls playsInline preload="metadata" src={source.url}>{source.chapter.captions_url && captionsPath.test(source.chapter.captions_url) ? <track kind="subtitles" default srcLang={boot.locale} src={source.chapter.captions_url} onError={()=>setCaptionsFailed(true)} /> : null}</video> : <iframe ref={iframe} title={chapter?.title || boot.title} src={source.url} referrerPolicy="no-referrer" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="stream-frame" /> : <div className="pl-still">
+          {!online || !boot.enabled ? <div className="media-unavailable"><h2>{t(!online?"video_offline_title":"video_unavailable_title")}</h2><p>{t(!online?"video_offline_help":"video_unavailable_help")}</p></div> : <p className="pl-still-title" lang={boot.locale} aria-hidden="true">{chapter?.title || boot.title}</p>}
+          {coverOK ? <img src={cover!.url} width={cover!.width || 240} height={cover!.height || 360} alt="" decoding="async" /> : null}
+        </div>}
+        {canStart && !showing ? <button type="button" className="bigplay" disabled={busy||conflict} onClick={()=>void load(active.current,progress.current?point().position_ms:undefined,playing.current,true)}><PlayGlyph paused size={40} /><span className="pl-sr">{t(filmActionKey(failed))}</span></button> : null}
+      </div>
+    </div>
+    <div className="pl-watchgrid">
+      <div className="pl-watch-info">
+        {embedded ? heading ?? null : <><p className="eyebrow">{t("video")}</p><h1 id="video-title" lang={boot.locale}>{boot.title}</h1></>}
+        {chapter && boot.enabled ? <p className="pl-part" lang={boot.locale}>{chapter.title}</p> : null}
+        {boot.enabled?<p className="fine ai-disclosure">{t("ai_disclosure_film")}</p>:null}
+        {boot.enabled && captionsNoticeKey(uncaptioned, captionsFailed) ? <p className="notice">{t(captionsNoticeKey(uncaptioned, captionsFailed)!)}</p> : null}
+        <p role="status" aria-live="polite" className="pl-status">{busy?t("loading"):status}</p>
+        {boot.authenticated===false && boot.sign_in_url ? <a className="button" href={validReturnPath(boot.sign_in_url)}>{t("sign_in")}</a>:null}
+        {conflict?<div className="notice pl-conflict"><p>{t("conflict")}</p><button disabled={busy} onClick={()=>void resolve(false)}>{t("use_server")}</button><button disabled={busy} onClick={()=>void resolve(true)}>{t("resolve_keep_local")}</button></div>:null}
+        <p className="pl-help">{t("video_pip_help")}</p>
+        <div className="actions opts on-paper">{boot.reader_url?<a className="button secondary" href={validReturnPath(boot.reader_url)} onClick={boot.reader_unit_url?e=>void readHere(e):undefined}>{t("reader")}</a>:null}</div>
+      </div>
+      {chapters.length>1?<div className="pl-scenes"><h2 className="pl-h2">{lbl("scenes","Scenes")}</h2><ol className="unit-list pl-rule">{chapters.map((c,i)=><li key={c.asset_id}><button type="button" disabled={busy||conflict} aria-current={i===index?"true":undefined} onClick={()=>void choose(i)}><span className="t" lang={boot.locale}>{c.title}</span><small className="pl-dur">{mmss(c.duration_ms/1000)}</small></button></li>)}</ol></div>:null}
+    </div>
   </section>;
 }
-export function mount(){const host=document.getElementById("video-island");if(host)mountIsland(host,()=> <FilmPlayer boot={readBootstrap<Boot>("video-bootstrap")} />);}
+export function mount(){const host=document.getElementById("video-island");if(host){ensureStylesheet(document,document.querySelector("link.pl-css")?.getAttribute("href"));mountIsland(host,()=> <FilmPlayer boot={readBootstrap<Boot>("video-bootstrap")} />);}}
 mount();
