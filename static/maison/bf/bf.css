@@ -97,7 +97,10 @@ body.bf .connection-status{position:relative;z-index:35;background:var(--bf-bind
 .bf-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:48px;padding:0 9px;text-decoration:none;font:500 .9375rem/1.2 var(--bf-f-ui);color:var(--bf-ink);border-bottom:2px solid transparent;white-space:nowrap}
 .bf-nav a:hover{border-color:var(--bf-gold-line)}
 .bf-nav a[aria-current=page]{border-color:var(--bf-binding);font-weight:600}
-.bf-nav a[data-m]::before{content:"";width:9px;height:15px;margin-right:8px;background:var(--bf-foil);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.bf-nav a[data-m]::before{content:"";width:17px;height:17px;margin-right:8px;background:var(--bf-foil);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.bf-nav a[data-m=read]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.8C10 5.2 7 4.7 3.5 5.2v13.3c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5.2C17 4.7 14 5.2 12 6.8z'/%3E%3Cpath d='M12 6.8V20'/%3E%3C/svg%3E")}
+.bf-nav a[data-m=listen]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15v-3a8 8 0 0 1 16 0v3'/%3E%3Crect x='3' y='14' width='4.5' height='6.5' rx='1.6'/%3E%3Crect x='16.5' y='14' width='4.5' height='6.5' rx='1.6'/%3E%3C/svg%3E")}
+.bf-nav a[data-m=watch]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='M10.2 9.2v5.6l4.8-2.8z'/%3E%3C/svg%3E")}
 .bf-nav .bf-nav-extra{display:none}
 .bf-head-end{margin-left:auto;display:flex;align-items:center;gap:4px;white-space:nowrap}
 .bf-signin{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;text-decoration:none;font:500 1.0625rem/1.2 var(--bf-f-ui);color:var(--bf-ink)}
@@ -153,3 +156,5 @@ body.bf-stage:not([data-route=reader]) .room-top .room-logo-mini,body.bf-stage.r
 /* B+F is an ivory design with no dark mock: the app's dark and true-black themes keep the same light page tokens here.
    Reading themes (sepia, dark, true black) belong to the reader itself and are untouched. */
 body.room.bf.theme-dark:not(.room-focused),body.room.bf.theme-true_black:not(.room-focused){--canvas:transparent;--surface:#FFFDF8;--raised:#F3E8D4;--ink:#24161A;--muted:#5C4A4E;--gold:#7A5A1E;--line:#DCCAA8;--accent:#4A1C27;color-scheme:light;background:var(--bf-noise),var(--bf-paper)}
+
+.bf-head .bf-menu-btn{font:600 .9375rem var(--bf-f-ui)}

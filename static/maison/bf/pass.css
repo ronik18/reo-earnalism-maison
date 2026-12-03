@@ -19,6 +19,7 @@
 .ps .ps-matra{display:block;height:3px;margin:20px 0 28px;width:min(240px,100%);background:linear-gradient(var(--p-line),var(--p-line)) 0 1px/100% 1px no-repeat,linear-gradient(var(--p-line),var(--p-line)) 0 0/56px 3px no-repeat}
 .ps .lead{font:400 1.5rem/1.45 var(--p-display);max-width:32ch;color:var(--p-ink);margin:0 0 20px}
 .ps .ps-main p{color:var(--p-ink);line-height:1.6}
+.ps .ps-main p.eyebrow{color:var(--p-gold-text)}
 .ps .fine{font-size:.9375rem;color:var(--p-soft)}
 .ps .text-link,.ps .fine a{color:var(--p-binding);text-underline-offset:4px}
 .ps .text-link{display:inline-flex;align-items:center;min-height:44px}
@@ -75,7 +76,7 @@
 .ps #commerce-island button{min-height:48px;padding:0 24px;border-radius:2px;border:1px solid var(--p-binding);background:var(--p-binding);color:var(--p-paper);font:600 1rem var(--p-ui);cursor:pointer}
 .ps #commerce-island button:disabled{opacity:1;background:var(--p-deep);color:var(--p-soft);border-color:var(--p-line);cursor:not-allowed}
 .ps .free-billing-link{margin:24px 0 4px}
-.ps .empty-state{padding:0}
+.ps .empty-state{padding:28px clamp(20px,3vw,32px)}
 
 @media (max-width:900px){
   .ps .ps-hero{padding:40px 0 56px}

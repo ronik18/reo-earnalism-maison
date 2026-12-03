@@ -7,6 +7,8 @@
 export type ReaderView = "book" | "scroll";
 export const VIEW_KEY = "maison.reader.view";
 
+const COVER_RATIO = 1.5; // the covers are 2:3, so a page of this ratio shows the whole cover with no crop
+
 /** Which view opens: this device's own choice wins; else an account that chose pages; else the device default. */
 export function initialView(stored: string | null | undefined, layout: string | null | undefined, wide: boolean, reduce: boolean): ReaderView {
   if (stored === "book" || stored === "scroll") return stored;
@@ -146,10 +148,11 @@ export function createBook(o: BookOptions) {
     if (single) {
       pw = Math.min(vw - 28, 440);
       ph = Math.min(availH, pw * 1.55);
-      pw = Math.min(pw, ph / 1.25);
+      pw = Math.min(pw, ph / COVER_RATIO);
+      ph = pw * COVER_RATIO;
     } else {
-      pw = Math.min((vw - 140) / 2, availH / 1.42, 520);
-      ph = pw * 1.42;
+      pw = Math.min((vw - 140) / 2, availH / COVER_RATIO, 520);
+      ph = pw * COVER_RATIO;
     }
     S.single = single;
     S.pw = Math.round(pw);

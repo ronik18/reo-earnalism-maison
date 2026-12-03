@@ -102,6 +102,14 @@ class SearchContractTests(TestCase):
         self.assertEqual([e.pk for e in self.results('Bi-Char ak', 'bn')], [target.pk])
         self.assertEqual([e.pk for e in self.results('bicharak')], [])  # English locale scope
 
+    def test_english_creator_spelling_finds_a_bengali_credited_title(self):
+        stone, _ = self.edition('The Hungry Stone', creators=['রবীন্দ্রনাথ ঠাকুর'])
+        other, _ = self.edition('A Different Book', creators=['Someone Else'])
+        draft, _ = self.edition('Unpublished Tagore Draft', creators=['রবীন্দ্রনাথ ঠাকুর'], live=False)
+        for query in ('Tagore', 'tagore', 'Rabindranath', 'thakur'):
+            self.assertEqual([e.pk for e in self.results(query)], [stone.pk], query)
+        self.assertNotIn(draft.pk, [e.pk for e in self.results('tagore')])
+
     def test_bicharok_also_matches(self):
         target, _ = self.edition('বিচারক', locale='bn')
         self.assertEqual([e.pk for e in self.results('bicharok', 'bn')], [target.pk])
