@@ -39,7 +39,8 @@ class ValidateBatchTest(TestCase):
 
     def test_event_sets(self):
         self.assertNotIn('auth_completed', CLIENT_EVENTS)
-        self.assertEqual(EVENTS, CLIENT_EVENTS | {'auth_completed'})
+        self.assertEqual(EVENTS, CLIENT_EVENTS | {'pass_prompt_shown', 'pass_prompt_answered', 'auth_completed'})
+        self.assertNotIn('pass_prompt_shown', CLIENT_EVENTS)
 
     def test_unknown_event_rejected(self):
         self.reject({'events': [{'event': 'carousel_card_viewed'}]})

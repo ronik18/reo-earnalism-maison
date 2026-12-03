@@ -19,10 +19,14 @@ export type ClientEvent =
   | "preview_finished"
   | "chapter_finished"
   | "format_switched"
-  | "play_mode_changed";
+  | "play_mode_changed"
+  | "pass_prompt_shown"
+  | "pass_prompt_answered";
 export type FunnelFormat = "read" | "listen" | "watch";
 /** `listen` means Play story in Audio only and `watch` means Play story in Film (spec amendment, 30 Nov 2026). */
-export type FunnelEvent = { event: ClientEvent; title: string; format?: FunnelFormat };
+export type FunnelEvent = { event: ClientEvent; title?: string; format?: FunnelFormat };
+/** The two Pass-question events carry no title and need format listen (core/funnel.py PASS_EVENTS). */
+const UNTITLED = new Set<string>(["pass_prompt_shown", "pass_prompt_answered"]);
 
 /** Mirrors core/funnel.py _FORMATS: the formats each client event may carry ("" means none). */
 const FORMATS: Record<ClientEvent, readonly string[]> = {
@@ -33,6 +37,8 @@ const FORMATS: Record<ClientEvent, readonly string[]> = {
   chapter_finished: ["read"],
   format_switched: ["listen", "watch"],
   play_mode_changed: ["listen", "watch"],
+  pass_prompt_shown: ["listen"],
+  pass_prompt_answered: ["listen"],
 };
 const UUID4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
@@ -42,7 +48,9 @@ export function validEvent(value: unknown): value is FunnelEvent {
   const e = value as Record<string, unknown>;
   if (Object.keys(e).some((key) => key !== "event" && key !== "title" && key !== "format")) return false;
   if (typeof e.event !== "string" || !Object.prototype.hasOwnProperty.call(FORMATS, e.event)) return false;
-  if (typeof e.title !== "string" || !UUID4.test(e.title)) return false;
+  if (UNTITLED.has(e.event)) {
+    if (e.title !== undefined || e.format !== "listen") return false;
+  } else if (typeof e.title !== "string" || !UUID4.test(e.title)) return false;
   const format = e.format === undefined ? "" : e.format;
   return typeof format === "string" && FORMATS[e.event as ClientEvent].includes(format);
 }
@@ -76,7 +84,7 @@ export function modeChangeEvent(boot: { edition_id: string }, mode: "film" | "au
   return { event: "play_mode_changed", title: boot.edition_id, format: mode === "film" ? "watch" : "listen" };
 }
 
-const keyOf = (e: FunnelEvent) => `${e.event}|${e.title}|${e.format ?? ""}`;
+const keyOf = (e: FunnelEvent) => `${e.event}|${e.title ?? ""}|${e.format ?? ""}`;
 
 export class FunnelQueue {
   private seen = new Set<string>();
@@ -112,7 +120,10 @@ export class FunnelQueue {
 }
 
 function format(e: FunnelEvent): FunnelEvent {
-  return e.format === undefined ? { event: e.event, title: e.title } : { event: e.event, title: e.title, format: e.format };
+  const out: FunnelEvent = { event: e.event };
+  if (e.title !== undefined) out.title = e.title;
+  if (e.format !== undefined) out.format = e.format;
+  return out;
 }
 
 type FunnelNavigator = {

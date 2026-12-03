@@ -1,6 +1,7 @@
 import "./navigation";
 import { installFunnel } from "./funnel";
 import { installApp } from "./install";
+import { installPassInterest } from "./pass-interest";
 import { downloadLicensePages } from "./download-pages";
 import { flushQueue } from "./queue";
 import { api, session } from "./api";
@@ -75,3 +76,4 @@ window.addEventListener("maison:navigated", localAppearance);
 // First-party visit counting (no cookie, no identifier) and the install button; both are best effort and never throw.
 installFunnel(window, document);
 installApp(window, document);
+installPassInterest(window, document);
