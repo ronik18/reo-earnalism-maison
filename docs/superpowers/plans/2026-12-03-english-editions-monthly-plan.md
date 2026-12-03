@@ -64,6 +64,6 @@ Library, search, collection and home cards now say "AI translation" on a transla
 3. Cover design for English editions: keep the existing instruction (design them like the present covers), or approve a different approach?
 4. English narration voice: reuse the Hungry Stone voice, or choose another?
 
-## Pilot (বিচারক)
+## Pilot and December batch: result
 
-In progress at the time of writing; the result is recorded in the status document when the packet and its checks are done.
+All five December packets are built, structurally checked and committed as drafts: বিচারক, ঠাকুর্দ্দা, শাস্তি, দিদি, আপদ. The pilot found one pipeline gap (the command could not find a clearance listed inside a combined record) and it is fixed and tested. See [ENGLISH_EDITIONS_STATUS.md](../../ENGLISH_EDITIONS_STATUS.md) for titles, paragraph counts and the paragraphs a human should read first.
