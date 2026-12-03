@@ -1,4 +1,5 @@
 """The quality rubric as data (P5 Task 2): valid, thresholds by reference to the gates, packs may only tighten."""
+import ast
 import copy
 import io
 import json
@@ -69,7 +70,7 @@ def test_rubric_thresholds_are_references(doc):
     seen = []
     for tok in tokenize.generate_tokens(io.StringIO(Path(rubric.__file__).read_text(encoding="utf-8")).readline):
         if tok.type == tokenize.NUMBER:
-            v = float(tok.string.replace("_", ""))
+            v = float(ast.literal_eval(tok.string))
             if v in gates and (v != 1.0 or "." in tok.string):
                 seen.append((tok.start[0], tok.string))
     assert seen == []
