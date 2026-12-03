@@ -51,7 +51,8 @@ export function installApp(win: InstallWindow, doc: InstallDocument): void {
         }
         const hint = doc.querySelector<HTMLElement>("[data-install-ios]");
         if (hint) {
-          hint.hidden = installed || !iosHintVisible({ ...win.navigator, standalone: standalone() });
+          const nav = win.navigator; // read each field: in a browser they are prototype getters that {...navigator} would not copy
+          hint.hidden = installed || !iosHintVisible({ userAgent: nav?.userAgent, platform: nav?.platform, maxTouchPoints: nav?.maxTouchPoints, standalone: standalone() });
           hint.textContent = INSTALL_IOS_TEXT;
         }
       } catch {

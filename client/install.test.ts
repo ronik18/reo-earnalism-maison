@@ -159,3 +159,16 @@ test("install: a soft navigation re-syncs the new footer", () => {
   win.fire("maison:navigated");
   assert.equal(button.hidden, false);
 });
+
+test("install: ios hint reads a real navigator whose fields are prototype getters", () => {
+  // In a browser userAgent, platform and maxTouchPoints live on Navigator.prototype, so {...navigator} copies none of them.
+  class RealNavigator {
+    get userAgent() { return SAFARI_IPHONE; }
+    get platform() { return "iPhone"; }
+    get maxTouchPoints() { return 5; }
+  }
+  const { win, doc, hint } = env();
+  (win as { navigator: unknown }).navigator = new RealNavigator();
+  installApp(win as never, doc as never);
+  assert.equal(hint.hidden, false);
+});
