@@ -2875,12 +2875,17 @@ def _validate_export(src_path: Path) -> dict:
     if not isinstance(src.get("edition_id"), str) or not src["edition_id"].strip():
         raise Stop("no cleared source: the export has no edition_id (the allowance is keyed by it)",
                    "Re-export it on the server: python manage.py export_audiovisual_source <slug> --out <path>")
+    if src.get("derived_from") is not None:   # a lang-root child: its text is the parent's translations[lang]
+        from . import langtext
+        bad = langtext.derived_problems(src, src_path)
+        if bad:
+            raise Stop("no cleared source: " + "; ".join(bad), f"Rebuild it with {PROG} lang-root, never by hand")
     if "clearance" in src:
         reasons = _clearance_problems(src)
         if reasons:
             raise Stop("no cleared source: " + "; ".join(reasons),
                        "The owner writes the rights evidence (references/sources.md), then re-run make")
-        if isinstance(src.get("adapter"), dict):
+        if isinstance(src.get("adapter"), dict) and src.get("derived_from") is None:
             _adapter_text_problem(src)
     elif src.get("public_domain_evidence") is not True:
         raise Stop("the revision carries no passing public-domain publication clearance; "
@@ -11214,12 +11219,19 @@ def cmd_make(args):
     return make.cmd_make(args)
 
 
+def cmd_lang_root(args):
+    """The derived language's child title root: text from the export's translations only, never a translation."""
+    from . import langtext
+    return langtext.build_child(args.root, args.lang)
+
+
 SELF_NEXT = ("make", "make-quote", "make-confirm")   # these print their own single Next: line (main adds none)
 
 COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
             "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven,
+            "lang-root": cmd_lang_root,
             "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
             "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing, "episodes": cmd_episodes, "shot-score": cmd_shot_score,
             "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate, "make-quote": cmd_make_quote, "make-confirm": cmd_make_confirm, "score-arc": cmd_score_arc,
@@ -11253,6 +11265,10 @@ def _parser():
     s.add_argument("--title-caps", help="the owner's title-caps.json to pin (default: the one beside the ledger, "
                                         "else the nearest one above it)")
     add("plan").add_argument("--wpm", type=float, default=120)
+    s = sub.add_parser("lang-root", help="a derived language's labelled child title root <root>/langs/<lang>/ from the "
+                                         "export's translations[lang] text; never translates, never overwrites")
+    s.add_argument("--root", required=True)
+    s.add_argument("--lang", required=True)
     s = add("rebase-source")
     s.add_argument("source", help="the corrected export of the same edition")
     s.add_argument("--reason", required=True, help="why the text was corrected (owner approval)")
