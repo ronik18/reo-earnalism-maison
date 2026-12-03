@@ -598,16 +598,33 @@ def _lane_text(lang, text) -> str:
 
 def _child_config(child, config) -> dict:
     """The orchestrate settings of a derived language's root: the source's, with the spoken frames (title, author,
-    closing) of the child's own text (its source.json, which lang-root copied from translations[lang]) and none other."""
+    closing) of the child's own text (its source.json, which lang-root copied from translations[lang]) and none other:
+    the title and author as split-takes reads them (the document's, else its first unit's), the closing only as given."""
     try:
         src = cli._json(Path(child) / "source.json")
     except (OSError, ValueError):
         src = {}
+    units = src.get("units") or []
+    first = units[0] if units and isinstance(units[0], dict) else {}
     out = {k: v for k, v in (config or {}).items() if k not in FRAME_KEYS}
     for k in FRAME_KEYS:
-        if str(src.get(k) or "").strip():
-            out[k] = str(src[k])
+        v = src.get(k) or (first.get(k) if k != "closing" else None)
+        if str(v or "").strip():
+            out[k] = str(v)
     return out
+
+
+def _frames_missing(cfg) -> list:
+    """The spoken frames (FRAME_KEYS order) a derived language's config does not name."""
+    return [k for k in FRAME_KEYS if not str((cfg or {}).get(k) or "").strip()]
+
+
+def _frames_text(lang, missing, what) -> str:
+    """A derived language's wait for spoken frames its translation does not name: the fields and their one source."""
+    return (f"translations[{lang}] has no spoken {' or '.join(chr(34) + k + chr(34) for k in missing)}, so make cannot "
+            f"{what}: it comes only from translations[{lang}] in a corrected export through book production and the "
+            "owner's rebase-source (the source language's title and author never stand in for it); make never "
+            "invents it")
 
 
 def _adopted(crec, t, sid) -> list:
@@ -806,11 +823,9 @@ def _lane(root, rec, lang, config, now, rates_path, monthly, cmd) -> Lane:
         if a is None:
             continue
         nar = _narration_block(child, a)
-        if a.kind == "split" and a.argv and "--assign-voices" not in a.argv and not cfg.get("closing"):
-            return Lane(lang, "active", child, "narration", ROOT, None, _lane_text(lang, (
-                f"translations[{lang}] has no spoken \"closing\", so make cannot split the takes of {t}: it comes only "
-                "from a corrected export through book production and the owner's rebase-source; make never invents "
-                "it")), None, nar)
+        if a.kind == "split" and a.argv and "--assign-voices" not in a.argv and _frames_missing(cfg):
+            return Lane(lang, "active", child, "narration", ROOT, None, _lane_text(lang, _frames_text(
+                lang, _frames_missing(cfg), f"split the takes of {t}")), None, nar)
         stage, _, on, gate = _loop_wait(a)
         text = a.text.replace(f"make-quote --root {child}", f"make-quote --root {root}")   # the decision is the source's
         act = None
@@ -835,9 +850,13 @@ def _lane(root, rec, lang, config, now, rates_path, monthly, cmd) -> Lane:
         ew = _episodes_wait(root, child, crec, lang, i)
         if ew is not None:
             out.append(ew)
+    end_card = [k for k in _frames_missing(cfg) if k != "closing"]
     for s in steps:
         if s.scene in preps or (s.scene is None and s.state in orchestrate.BUILD and not s.argv):
             continue   # make's own step stands for the scene; a film-wide spec wait builds nothing in a derived root
+        if end_card and s.waiting_on == OPERATOR and s.text.startswith("orchestrate.json needs"):
+            s = orchestrate.Step(s.scene, "lane_held", ROOT, _frames_text(lang, end_card, f"cut the {lang} film's end "
+                                                                          "card"), None, None)
         if s.state in orchestrate.BUILD and s.argv:   # a derived language builds no picture or music job of its own
             s = orchestrate.Step(s.scene, "lane_held", ROOT, _lane_text(lang, (
                 f"the {lang} root would build {' '.join(s.argv[:2])}; a derived language only adopts the source's "

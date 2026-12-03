@@ -616,3 +616,41 @@ def test_derived_first_pass_fits_the_quote_without_a_redo_share(tmp_path, no_net
     assert "voices order make/narration/order-001.json" in row["next"]
     [order] = [d for d, _ in narrorder.read_all(croot.child)]
     assert sum(t["chars_untagged"] for t in order["takes"]) <= order["max_credits"] == order["room"]["allowance"]
+
+
+def _untitled(src):
+    """bnen with translations.en naming no title and no author (its closing kept)."""
+    doc = bnen(src)
+    for k in ("title", "author"):
+        doc["translations"][EN].pop(k)
+    return doc
+
+
+def test_untitled_translation_names_the_missing_field_and_its_source(tmp_path, no_network):
+    """translations[en] names no title or author: the en wait names those fields and where they come from (the cleared
+    export's translations[en]), never orchestrate.json, whose title and author are the source language's."""
+    h, _ = source_to_g5(tmp_path, source=_untitled)
+    h.actors.owner("G5")
+    croot = ChildRoot(h)
+    row = lane_walk(h, croot, stop=lambda r: True)[0]
+    assert (row["stage"], row["gate"], row["waiting_on"], row["lang"]) == ("narration", None, "root", EN), row["next"]
+    assert 'translations[en] has no spoken "title" or "author"' in row["next"], row["next"]
+    assert "orchestrate.json" not in row["next"] and "rebase-source" in row["next"]
+    assert not (croot.child / narrorder.DIR).exists()   # nothing split, nothing ordered
+
+
+def test_child_config_takes_the_frames_as_split_takes_reads_them(tmp_path):
+    """The child's title and author come from its source.json, else its first unit's (as split-takes and the quote read
+    them), never from the source language's orchestrate.json; a field none names is left out (the wait names it)."""
+    child = tmp_path / "child"
+    child.mkdir()
+    (child / "source.json").write_text(json.dumps({"closing": "The end.", "units": [
+        {"unit_id": "u1", "title": "A unit title", "author": "A unit author", "paragraphs": []}]}), encoding="utf-8")
+    cfg = make._child_config(child, {"title": "Source title", "author": "Source author", "closing": "x", "logo": "l"})
+    assert (cfg["title"], cfg["author"], cfg["closing"], cfg["logo"]) == ("A unit title", "A unit author", "The end.",
+                                                                           "l")
+    (child / "source.json").write_text(json.dumps({"closing": "The end.", "units": [{"unit_id": "u1"}]}),
+                                       encoding="utf-8")
+    cfg = make._child_config(child, {"title": "Source title", "author": "Source author", "logo": "l"})
+    assert "title" not in cfg and "author" not in cfg
+    assert make._frames_missing(cfg) == ["title", "author"]
