@@ -132,7 +132,7 @@ def classify(row) -> str:
 
 
 # The pinned human-in-the-middle categories (the test module's KNOWN_HITM counts occurrences of these).
-HITM_CATEGORIES = ["setup:orchestrate", "setup:title-caps", "frames:closing", "paper-edit", "specs:stills",
+HITM_CATEGORIES = ["setup:orchestrate", "setup:title-caps", "setup:rates", "setup:roster", "frames:closing", "paper-edit", "specs:stills",
                    "specs:film_clips", "specs:music", "import:local-music", "episodes:plan", "bundle-audio",
                    "owner:pick", "rerun", "words"]
 
@@ -175,6 +175,12 @@ GAPS = {
                          "title; no `make` step proposes it from the source and the house defaults",
     "setup:title-caps": "the Colab per-title cap entry is root's config; the default applies when absent (no action "
                         "needed if root accepts the default)",
+    # reconciled with the real walk (P6 Task 5): the harness places these two as root's config before run 1
+    "setup:rates": "the measured rates and caps file is root's config, shared by every title (production's Modal caps "
+                   "and redo share are read from it, never typed); no `make` step writes it and a title needing its own "
+                   "cap needs root's override entry",
+    "setup:roster": "the ElevenLabs voice roster (voices and their rights notes) is root's config, shared by every "
+                    "title; `make` proposes the cast only from voices already in it and cannot add one",
     "frames:closing": "no source field carries the spoken closing (exports have none); a `closing` in the export (book "
                       "production) or the adapter would remove the wait",
     "paper-edit": "no paper-edit proposer from the measured timing and the style pack (design §4.4 \"plan-shots "
@@ -190,6 +196,66 @@ GAPS = {
     "rerun": "`make` stops after one orchestrate hand-over (\"nobody waits on it\"); someone must invoke it again",
     "words": "the words cell's transcripts are an operator Colab step; no `asr` rate exists (R9)",
 }
+
+# ---------------------------------------------------------------- setup rows
+# (regex over a Harness.setup path, category) for the files the harness places as a person's (operator or root); the
+# harness's own placements (empty ledgers, the export or the owner's text, the dry-run marker, the policy copy) are
+# fixture plumbing, not anyone's step. First match wins; an operator or root file no pattern matches fails loudly.
+SETUP_CATEGORY = [
+    (r"(^|/)orchestrate\.json$|(^|/)logo\.png$|(^|/)end\.png$", "setup:orchestrate"),   # the frames file and the two
+    (r"(^|/)title-caps\.json$", "setup:title-caps"),                                    # images it names
+    (r"(^|/)rates\.json$", "setup:rates"),
+    (r"(^|/)voices-elevenlabs\.json$", "setup:roster"),
+]
+_SETUP_RX = [(re.compile(rx), cat) for rx, cat in SETUP_CATEGORY]
+SETUP_ROLES = ("operator", "root")
+
+
+def setup_rows(setup, leg) -> list:
+    """One transcript row (run 0, class `setup`) per file a Harness placed as the operator's or root's
+    (Harness.setup entries {path, role, why}), in placement order; `next` is the harness's why."""
+    out = []
+    for s in setup:
+        if s["role"] not in SETUP_ROLES:
+            continue
+        cat = next((c for rx, c in _SETUP_RX if rx.search(s["path"])), None)
+        if cat is None:
+            raise ValueError(f"no setup category for {s['role']}'s {s['path']!r}")
+        out.append({"leg": leg, "run": 0, "stage": "setup", "gate": None, "waiting_on": s["role"], "lang": None,
+                    "next": s["why"], "setup": cat, "acts": []})
+    return out
+
+
+# ---------------------------------------------------------------- human touches
+TOUCH_BUCKETS = ("owner designed", "owner hitm", "reviewer", "root", "compute", "operator", "rerun", "setup", "hidden")
+PERSONS = ("owner", "reviewer", "root", "operator")
+
+
+def _bucket(r) -> str:
+    kind = classify(r)
+    if kind == "designed-gate":
+        return "owner designed" if r["waiting_on"] == "owner" else "reviewer"
+    if kind == "hitm":
+        return "owner hitm" if r["waiting_on"] == "owner" else r["waiting_on"]
+    return {"handoff-root": "root", "handoff-compute": "compute"}.get(kind, kind)
+
+
+def human_touches(rows) -> dict:
+    """How many times each actor must act for the rows of one title (one leg): one touch per wait, the same wait
+    printed again by the next run (a re-check, identical stage, gate, waiting_on, lang and next) being the same touch.
+    `hidden` counts, once per act, a person other than the actor whose file the act wrote (hidden_acts: e.g. root's
+    episode names inside the operator's act); compute's media and make's own files are no person's."""
+    out = dict.fromkeys(TOUCH_BUCKETS, 0)
+    prev = None
+    for r in rows:
+        key = (r.get("leg"), r["stage"], r.get("gate"), r["waiting_on"], r.get("lang"), r["next"], r.get("setup"))
+        if key != prev or r.get("setup"):
+            out[_bucket(r)] += 1
+        prev = key
+        for a in r.get("acts", ()):
+            out["hidden"] += len({role_of(p) for p in a.get("wrote", ())} & set(PERSONS) - {a["actor"]})
+    return out
+
 
 # stand-in -> what the real provider or command does that the dry run cannot show
 STANDINS = {

@@ -5,6 +5,7 @@ export with translations[bn] from the first make run to the owner's G6 (pilot_wa
 audit, the classification, leg A and the report are later tasks. No spend, no network (tests/conftest.py blocks the network for every test_make* module)."""
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -13,7 +14,9 @@ from eav import budget, cli, compose, eleven, make, makequote, makestate, narror
 from eav.record import Record
 
 from tests._makeharness import FIXTURES, OWNER, REPO, REPO_AV, Harness, network_blocked
-from tests._pilotreport import diff, hidden_acts, role_of, snapshot, via_of
+from tests._pilotlegs import leg_a, pilot_harness, words_variant
+from tests._pilotreport import (CLASSES, GAPS, HITM_CATEGORIES, STANDINS, category, classify, diff, hidden_acts,
+                                human_touches, role_of, setup_rows, snapshot, via_of)
 from tests.test_make_golden import assert_matches_golden, tree_hashes
 
 PILOT = "pilot-lantern-ferry"
@@ -309,17 +312,28 @@ def leg_b(tmp_path_factory):
     with network_blocked():
         out = pilot_walk(tmp_path_factory.mktemp("pilot-legb"))
     out["before"], out["after"] = before, {str(w): tree_hashes(w) for w in watched_real()}
-    out["all_rows"] = list(out["rows"])
+    out["all_rows"] = [*setup_rows(out["h"].setup, LEG_B), *out["rows"]]
     return out
 
 
 @pytest.fixture(scope="module")
-def piloted(leg_b):
+def other_legs(tmp_path_factory):
+    """Leg A (the text front door, "text", with its harness's setup rows) and the words variant ("asr"), walked once for
+    the module (a few seconds; tests/_pilotlegs.py). The asr variant is leg B's title with an asr rate: no setup rows."""
+    with network_blocked():
+        text = leg_a(tmp_path_factory.mktemp("pilot-lega"))
+        asr = words_variant(tmp_path_factory.mktemp("pilot-asr"))
+    placed = pilot_harness(tmp_path_factory.mktemp("pilot-lega-setup"), "text").setup
+    return [*setup_rows(placed, "text"), *text, *asr]
+
+
+@pytest.fixture(scope="module")
+def piloted(leg_b, other_legs):
     """The walk the leg B tests read: a walk that reached the owner's G6. A blocking row fails every leg B test with
     its run, row and reason (no xfail: the walk is unblocked since P6 Task 3c)."""
     b = leg_b["blocked"]
     assert b is None, f"leg B blocked at run {b['run']} ({proj(b['row'])[:4]}): {b['why']}\n{b['row']['next']}"
-    return leg_b
+    return {**leg_b, "all_rows": [*leg_b["all_rows"], *other_legs]}
 
 
 # Findings the walk met and the fixture fixed, so leg B reaches G6 (each pinned by a test so it cannot come back):
@@ -419,7 +433,8 @@ def test_pilot_spends_nothing_and_touches_no_real_file(piloted):
 
 
 def test_all_rows_carry_leg_b(piloted):
-    assert piloted["all_rows"] == piloted["rows"] and {r["leg"] for r in piloted["all_rows"]} == {LEG_B}
+    assert [r for r in piloted["all_rows"] if r["leg"] == LEG_B and not r.get("setup")] == piloted["rows"]
+    assert {r["leg"] for r in piloted["rows"]} == {LEG_B}
     # every row was acted on but the last: the owner's G6 wait, where the walk stops (nothing past it runs)
     assert set(piloted["acts"]) == {r["run"] for r in piloted["rows"][:-1]}
 
@@ -561,3 +576,118 @@ EXPECTED_HIDDEN = [
     (38, "operator", "production/audiovisual/<SLUG>/langs/bn/film/film-01/episode-names.json", "root"),
     (38, "operator", "production/audiovisual/<SLUG>/langs/bn/quality/episode-review-01.json", "root"),
 ]
+
+
+# ------------------------------------------------------------------------------------------------ Task 5: the classes
+# Every row of every leg (leg B "mx", leg A "text", the words variant "asr", and each harness's setup rows, run 0)
+# classifies to one class (_pilotreport.classify); every human-in-the-middle, re-run and setup row maps to a category
+# with its gap (GAPS). KNOWN_HITM is the walk's count of each (leg, category, lang), reconciled with the real walk
+# (P6 Task 5); it is hard-coded here (never read from a golden), so a new human step needs a reviewed test edit.
+# Differences from the plan's expected table, each a finding in the task report:
+# - setup:rates and setup:roster: root's rates/caps file and the ElevenLabs roster are placed by the harness as root's
+#   config (Harness.setup); the plan's table names only orchestrate.json and title-caps. setup:orchestrate counts its
+#   three operator files (orchestrate.json, the logo and the end card it names).
+# - episodes:plan en is 0: the scripted operator plans the en episodes inside its stills-specs act (run 20, the hidden
+#   act EXPECTED_HIDDEN pins), so make never waits on it in en; bn waits once (run 38).
+# - rerun is 0: no leg B row stops after an orchestrate hand-over ("nobody waits on it") in this walk.
+# - words appears only in the asr variant (leg "asr"), once, as planned; leg A ("text") meets no operator wait before
+#   its first confirm.
+KNOWN_HITM = {
+    ("mx", "setup:orchestrate", None): 3, ("mx", "setup:title-caps", None): 1, ("mx", "setup:rates", None): 1,
+    ("mx", "setup:roster", None): 1,
+    ("mx", "frames:closing", None): 1,
+    ("mx", "paper-edit", None): 2,
+    ("mx", "specs:stills", None): 1, ("mx", "specs:film_clips", None): 1, ("mx", "specs:music", None): 1,
+    ("mx", "owner:pick", None): 1,
+    ("mx", "import:local-music", None): 2,
+    ("mx", "episodes:plan", "bn"): 1,
+    ("mx", "bundle-audio", None): 1, ("mx", "bundle-audio", "bn"): 1,
+    ("text", "setup:orchestrate", None): 3, ("text", "setup:title-caps", None): 1, ("text", "setup:rates", None): 1,
+    ("text", "setup:roster", None): 1,
+    ("asr", "frames:closing", None): 1, ("asr", "words", None): 1,
+}
+# the human touches per title (_pilotreport.human_touches; the task report and the P6 report read them)
+TOUCHES = {
+    "mx": {"owner designed": 10, "owner hitm": 1, "reviewer": 4, "root": 5, "compute": 2, "operator": 11,
+           "rerun": 0, "setup": 6, "hidden": 2},
+    "text": {"owner designed": 2, "owner hitm": 0, "reviewer": 0, "root": 0, "compute": 0, "operator": 0,
+             "rerun": 0, "setup": 6, "hidden": 0},
+}
+
+
+def test_all_rows_hold_every_leg(piloted):
+    rows = piloted["all_rows"]
+    assert [r for r in rows if r["leg"] == LEG_B and not r.get("setup")] == piloted["rows"]
+    assert {r["leg"] for r in rows} == {LEG_B, "text", "asr"}
+    assert {r["leg"] for r in rows if r.get("setup")} == {LEG_B, "text"}   # the asr variant is leg B's title
+
+
+def test_every_row_has_exactly_one_class(piloted):
+    for r in piloted["all_rows"]:
+        assert classify(r) in CLASSES, (r["leg"], r["run"])
+
+
+def test_every_operator_row_is_reported(piloted):
+    for r in piloted["all_rows"]:
+        if r["waiting_on"] == "operator":
+            assert classify(r) in ("hitm", "rerun", "setup") and category(r), (r["leg"], r["run"], r["next"][:80])
+
+
+def test_every_hitm_rerun_setup_row_has_a_category_with_a_gap(piloted):
+    for r in piloted["all_rows"]:
+        if classify(r) in ("hitm", "rerun", "setup"):
+            assert category(r) in HITM_CATEGORIES and GAPS[category(r)].strip(), (r["leg"], r["run"])
+
+
+def test_hitm_set_is_pinned(piloted):
+    got = Counter((r["leg"], category(r), r["lang"]) for r in piloted["all_rows"]
+                  if classify(r) in ("hitm", "rerun", "setup"))
+    assert got == Counter(KNOWN_HITM)
+
+
+def test_every_category_names_its_gap():
+    assert {c for _, c, _ in KNOWN_HITM} <= set(GAPS) and all(GAPS[c].strip() for c in GAPS)
+
+
+def test_designed_rows_are_only_owner_and_reviewer(piloted):
+    """A designed gate waits on the owner or the reviewer, and only that person acts on it; the one other act the
+    walk shows on a designed row is the harness's as_imported stand-in at the source's G5 (STANDINS), no person."""
+    for r in piloted["all_rows"]:
+        if classify(r) == "designed-gate":
+            assert r["waiting_on"] in ("owner", "reviewer")
+            assert all(a["actor"] == r["waiting_on"] or (a["actor"], a["what"]) == ("harness", "as_imported")
+                       for a in r.get("acts", ())), (r["leg"], r["run"], r["acts"])
+
+
+def test_handoff_rows_are_acted_on_by_their_role(piloted):
+    for r in piloted["rows"][:-1]:
+        kind = classify(r)
+        if kind.startswith("handoff-"):
+            assert [a["actor"] for a in r["acts"]] == [kind.split("-", 1)[1]], (r["run"], r["acts"])
+
+
+def test_every_stub_is_declared(tmp_path):
+    h = Harness(tmp_path, PILOT, ["en", "bn"], frames=FRAMES_PILOT)
+    declared = set(STANDINS)
+    assert {f"runner:{k}" for k in h.runner.effects} | {"providers:eleven_order", "providers:compute",
+            "harness:as_imported", "actors:operator_bundles"} == declared
+
+
+STANDINS_NOT_REACHED = set()   # every declared stand-in runs in leg B
+
+
+def test_the_walk_uses_only_declared_standins(piloted):
+    """Every stand-in the leg B walk actually ran is in STANDINS, and every STANDINS entry the walk can reach ran."""
+    h, acts = piloted["h"], [a for r in piloted["rows"] for a in r["acts"]]
+    used = {f"runner:{c[0]}" for c in h.runner.calls if c[0] in h.runner.effects}
+    used |= {"providers:eleven_order" for a in acts if a["actor"] == "root" and a["what"].startswith("order ")}
+    used |= {"providers:compute" for a in acts if a["actor"] == "compute"}
+    used |= {"harness:as_imported" for a in acts if a["actor"] == "harness"}
+    used |= {"actors:operator_bundles" for a in acts if a["actor"] == "operator" and "bundles the audio" in a["what"]}
+    assert used <= set(STANDINS)
+    assert set(STANDINS) - used == STANDINS_NOT_REACHED
+
+
+def test_human_touches_per_title(piloted):
+    for leg, want in TOUCHES.items():
+        assert human_touches([r for r in piloted["all_rows"] if r["leg"] == leg]) == want, leg

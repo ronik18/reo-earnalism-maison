@@ -215,6 +215,8 @@ def test_every_class_is_reachable():
 # ---------------------------------------------------------------- the tables
 def test_gaps_keys_are_the_category_set():
     assert set(pr.GAPS) == set(pr.HITM_CATEGORIES) and len(pr.HITM_CATEGORIES) == len(set(pr.HITM_CATEGORIES))
+    # the two root setup categories the real walk shows beyond the plan's table (P6 Task 5 findings)
+    assert {"setup:rates", "setup:roster"} <= set(pr.HITM_CATEGORIES)
 
 
 def test_standins_keys_match_the_plan():
@@ -245,3 +247,61 @@ def test_texts_carry_no_date_path_sha_or_title():
         assert not re.search(r"(?<![\w`.])/[\w.-]+/|[A-Za-z]:\\|~/", t), t
         assert not re.search(r"\b[0-9a-f]{40,}\b", t), t
         assert not [f for f in forbidden if f in t.casefold()], t
+
+
+# ---------------------------------------------------------------- setup rows (Task 5, reconciled with the real walk)
+SETUP = [
+    {"path": "production/audiovisual/rates.json", "role": "root", "why": "rates"},
+    {"path": "production/audiovisual/allowance-ledger.json", "role": "harness", "why": "ledger"},
+    {"path": "production/audiovisual/title-caps.json", "role": "root", "why": "caps"},
+    {"path": "the-slug.json", "role": "harness", "why": "export"},
+    {"path": "logo.png", "role": "operator", "why": "logo"},
+    {"path": "end.png", "role": "operator", "why": "end card"},
+    {"path": "production/audiovisual/the-slug/orchestrate.json", "role": "operator", "why": "frames"},
+    {"path": "voices-elevenlabs.json", "role": "root", "why": "roster"},
+]
+
+
+def test_setup_rows_are_the_operator_and_root_placements():
+    rows = pr.setup_rows(SETUP, "mx")
+    assert [(r["leg"], r["run"], r["waiting_on"], r["setup"], r["lang"]) for r in rows] == [
+        ("mx", 0, "root", "setup:rates", None), ("mx", 0, "root", "setup:title-caps", None),
+        ("mx", 0, "operator", "setup:orchestrate", None), ("mx", 0, "operator", "setup:orchestrate", None),
+        ("mx", 0, "operator", "setup:orchestrate", None), ("mx", 0, "root", "setup:roster", None)]
+    assert all(pr.classify(r) == "setup" and pr.category(r) == r["setup"] and r["acts"] == [] for r in rows)
+    assert [r["next"] for r in rows][:2] == ["rates", "caps"]
+
+
+def test_setup_category_of_an_unknown_operator_file_fails_loudly():
+    with pytest.raises(ValueError):
+        pr.setup_rows([{"path": "something-new.json", "role": "operator", "why": "?"}], "mx")
+
+
+# ---------------------------------------------------------------- human touches per title
+def test_human_touches_counts_each_actor_once_per_wait():
+    rows = [
+        *pr.setup_rows(SETUP, "mx"),
+        row("owner", "G1", "evidence", [act("owner", "G1")], run=1),
+        row("owner", "G1", "evidence", [], run=2),                    # the same wait printed again: one touch
+        row("owner", None, "make-confirm --root r --slot style --record", [act("owner", "confirm style")], run=3),
+        row("operator", None, "The operator writes the spoken closing words", [act("operator", "closing")], run=4),
+        row("reviewer", "G4", "plan-shots --scene s01 --approve", [act("reviewer", "approve s01")], run=5),
+        row("root", None, "root voices order 1", [act("root", "order en 1")], run=6),
+        row("compute", None, "Modal request", [act("compute", "job-1")], run=7),
+        row("owner", None, "eav.cli pick --root r --job j", [act("owner", "pick j")], run=8),
+        row("operator", None, "step done; nobody waits on it", [], run=9),
+        row("operator", None, "Write specs/<scene>.stills.json for scene(s) s01 (", [
+            {**act("operator", "Write specs/<scene>.stills.json for scene(s) s01 ("),
+             "wrote": ["p/film/film-01/episode-names.json", "p/specs/s01.stills.json"]}], run=10),
+        row("owner", "G1", "evidence", [act("owner", "G1")], run=11),  # not consecutive with run 2: a new touch
+    ]
+    assert pr.human_touches(rows) == {"owner designed": 3, "owner hitm": 1, "reviewer": 1, "root": 1, "compute": 1,
+                                      "operator": 2, "rerun": 1, "setup": 6, "hidden": 1}
+    assert pr.human_touches([]) == dict.fromkeys(pr.TOUCH_BUCKETS, 0)
+
+
+def test_human_touches_hidden_counts_a_person_once_per_act():
+    r = row("operator", None, "the operator plans the bn film's episodes", [
+        {**act("operator", "x"), "wrote": ["p/episode-names.json", "p/quality/episode-review-01.json",
+                                            "p/music/j/a.wav"]}], run=38)
+    assert pr.human_touches([r])["hidden"] == 1   # root's names and turn review in one act; compute media is no person
