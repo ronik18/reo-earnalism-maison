@@ -5,6 +5,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date
 
+from django.conf import settings
 from django.db import connection
 
 from .api import DomainError
@@ -85,3 +86,32 @@ def record(events: Iterable[FunnelEvent], *, region: str, day: date) -> int:
     with connection.cursor() as cursor:
         cursor.execute(sql, [value for row in rows for value in row])
     return len(rows)
+
+
+def same_origin(request) -> bool:
+    """A browser beacon from this site: Origin matches the host, or (no Origin) Sec-Fetch-Site says same-origin."""
+    origin = request.headers.get('Origin')
+    if origin:
+        return origin == f'{request.scheme}://{request.get_host()}' or origin == getattr(settings, 'PUBLIC_BASE_URL', None)
+    return request.headers.get('Sec-Fetch-Site') == 'same-origin'
+
+
+def region_for(request) -> str:
+    """Counting region: the trusted territory when it is a served one, otherwise ZZ."""
+    territory = getattr(request, 'territory', 'ZZ')
+    return territory if territory in settings.MAISON_SERVICE_TERRITORIES else 'ZZ'
+
+
+def may_count(request, region: str) -> bool:
+    """False when the browser signals GPC or DNT, or the region's counting is paused."""
+    if request.headers.get('Sec-GPC') == '1' or request.headers.get('DNT') == '1':
+        return False
+    return region not in settings.MAISON_FUNNEL_PAUSED_TERRITORIES
+
+
+def published_titles(events):
+    """Keep only events whose edition is live; counters never hold a draft or unknown title."""
+    from library.models import Edition
+    ids = {e.title for e in events}
+    live = set(Edition.objects.filter(pk__in=ids, live_revision__isnull=False).values_list('pk', flat=True))
+    return [e for e in events if e.title in live]
