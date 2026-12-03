@@ -9109,7 +9109,11 @@ def cmd_bundle_film(args):
         raise Stop(f"{t} has an episode plan but no film.episodes.json from its last assembly (film --shots writes it "
                    "only for a valid list)", f"Fix the cause it printed, then rerun {PROG} film --root {rec.root} --shots ...")
     narration = _film_narration(rec, t)   # refuses scene voices of different takes before anything is written
-    manifest = film_bundle.build(mp4, srt, args.unit_id, bundle, episodes=eps_path, label=_film_label(rec))
+    label = _film_label(rec)
+    lang = rec.data["source"].get("language") if label else None   # the child record's language
+    if label and not lang:
+        raise Stop("the translated film's record names no language", "Record the child's language, then rerun")
+    manifest = film_bundle.build(mp4, srt, args.unit_id, bundle, episodes=eps_path, label=label, language=lang)
     u = manifest["units"][0]
     if narration:
         draft_path = rec.root / "maison" / EVIDENCE_DRAFT

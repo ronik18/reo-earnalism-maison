@@ -90,11 +90,11 @@ narration order (`label`), the child's `source.json`, and the film itself. `film
 draw the label line ("AI translation (<language name>)"); `cli._film_label` reads it from the child's record and there is
 no flag that drops it.
 
-R10 is pending (root's request): `contracts/earnalism.audiovisual-film-bundle.v1` has no label field yet, so
-`film_bundle.build` **refuses a derived-language film** until it lands (it never bundles a film without its label). The
-contract change is a patch for root at `.superpowers/sdd/2026-12-02-eav-make-p4/r10-contract.patch` (an optional
-`language` and `ai_translation_label` pair on a unit row, in `contracts/api-contracts.md` and
-`attach_audiovisual_film.py`); root applies it. Until then a derived language stops at its bundle step.
+R10 is applied (root): a unit of `contracts/earnalism.audiovisual-film-bundle.v1` may carry the optional both-or-neither
+`language` and `ai_translation_label`. `bundle-film` writes them on a derived-language film's unit (the label from
+`cli._film_label`, the language from the child's record) and nothing on a source-language film, whose bundle is
+unchanged; the label must be exactly "AI translation" and the importer refuses any other string, a malformed language,
+or the label on a film whose language is the edition's own locale. The label cannot be dropped.
 
 ## The quote
 
