@@ -249,6 +249,8 @@ class ReadListenBrowserTests(DrainingLiveServerTestCase):
         context = self.browser.new_context(base_url=self.live_server_url, viewport={'width': width, 'height': height},
                                            device_scale_factor=1, **extra)
         self.addCleanup(context.close)
+        # B+F opens the 3D book view on wide screens; these journeys drive the scroll view (the no-JS and phone default).
+        context.add_init_script('try { if (!localStorage.getItem("maison.reader.view")) localStorage.setItem("maison.reader.view", "scroll"); } catch (e) {}')
         if init:
             context.add_init_script(init)
         blocked = []
