@@ -455,7 +455,9 @@ while the whole job fits what is left; past it, it stops with a `cap` hold and t
 id still needs the owner. After `film --shots`, `qc` and `film-score`, `episodes --score` writes
 `quality/episode-review-request-NN.json`; root reads it and writes `quality/episode-review-NN.json`
 (schema `earnalism.audiovisual-episode-review.v1`), then reruns `episodes --score`: E1-E4 per episode, gate 80 (the lowest
-episode counts). The owner approves the whole title once: `episodes --approve --by <owner> --quote "<words>"`
+episode counts). In a derived language's child root of a P6-aware title, an adopted shot takes the source root's shot
+score and hook mark only when its adoption binding's sha256 is the picture the source scored; any other stays unscored
+and its finding says why. The owner approves the whole title once: `episodes --approve --by <owner> --quote "<words>"`
 (add `--accept-episode-score <n>` only after the owner reviewed a below-80 score). It is bound to the mp4,
 `film.episodes.json`, the shot score report, the episode score and the spend; any change voids it, and only
 `--supersede` withdraws it. `orchestrate` never runs it. Older films keep the per-scene owner `review`.
