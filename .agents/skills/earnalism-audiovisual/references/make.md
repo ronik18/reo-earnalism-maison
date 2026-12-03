@@ -109,6 +109,15 @@ version and sha), `eleven split-takes --assign-voices` uses the confirmed cast, 
 use the confirmed route, and `plan-shots` prints soft `P?:` pace lines. `make` never runs `make-confirm` or passes
 `--choose`; the owner does.
 
+**What marks a title as pre-P3.** A title that `make` started or ran while its quote was still undecided carries the
+`make/p3_aware` journal event, so it can never later be treated as pre-P3: its three confirms are required, and they hold
+only while the inputs they are bound to are unchanged (a changed source, pack, roster, plan or earlier slot reopens the wait). The
+marker is written only by `make`. A title started by hand with `eav init` and `plan`, and given only `make --quote` and
+`make-quote --record`, has no marker and stays pre-P3: its P3 confirmations are not required. Titles started or run through
+`make` are covered; `eav init` is deliberately unchanged. Related: when the whole-run quote cannot be built, `make` writes
+`make/quote-error.json` and G2 waits (never passes on a stale `quote.json`), and a paid music job is refused under a
+confirmed local (VCSL) route.
+
 ## The quote
 
 `make/quote.json`, schema `eav.make-quote/1`, rebuilt every run from the quote stage on (so drift can be seen); `sha256`
@@ -143,6 +152,15 @@ bn+en quote prices English credits from the English text characters (`translatio
 else the row is `pending (P4)` with `credits: null` and its text is listed in `missing`. The English row keeps the label
 **AI translation** (standing rule) in the quote, the state and the lines. A title with no plan meeting R1-R3 on
 provisional timing is also incomplete and says so.
+
+### "Owner only" means the `--by` and `--quote` text
+
+The commands marked owner-only (`make-quote --record`, `make-confirm --record`, `film-estimate --record`, `--choose`,
+`episodes --approve`, `--accept*` and the other owner commands) rest on the `--by` and `--quote` text passed on the
+command line. They do **not** check a verified identity: the code records whatever name and words are passed, and cannot
+tell the owner from anyone else who typed them. The controls are who is able to run commands on the machine and the audit
+trail (the journal events and the record keep the `by`, the `quote`, the bound sha and the time). Treat a recorded
+decision as the owner's only because the owner's own session ran it.
 
 ### The owner's `make-quote --record`
 
