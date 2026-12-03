@@ -1,6 +1,6 @@
 # Executive summary
 
-Updated 2026-12-03. Scope: audit of production plus four concepts (A to D) built around the approved DESIGN.md baseline. Production was only read; nothing was changed or deployed.
+Updated 2026-12-03. Scope: audit of production plus four concepts (A to D) built around the approved DESIGN.md baseline, then the owner's chosen direction **B+F** (structure of B, quiet-luxury finish of F) with a 3D paperback reader. Production was only read; nothing was changed or deployed.
 
 ## Final scores (expert judgement on the brief's weights, informed by measurements; not user-test results)
 
@@ -10,7 +10,29 @@ Updated 2026-12-03. Scope: audit of production plus four concepts (A to D) built
 
 **No concept reaches 90, and the evidence does not support claiming it.** Scores were not raised after the font fix: lab LCP improved a little, but single runs carry about +/-0.7 s noise and performance is only 10% of the total. Category breakdown and reasons are in `06-design-concept-comparison.md`.
 
-## Measured (local lab, Lighthouse simulated slow 4G; not field data)
+## Chosen direction: Concept B+F (owner choice, 2026-12-03)
+
+Screens built: Home, Library with filters, Reader (3D paperback with drag, swipe, tap and keyboard; plus a plain scroll view), Listener, Video. Approved palette only; paper texture on pages; no jewel colours or marbling. Files: `prototypes/concept-bf/`; mocks in `screenshots/concept-bf/` (`reader3d-*.png` are the 3D reader).
+
+**Rubric score: not assigned.** B+F has not been scored on the weighted categories above, and I will not carry B's 80.2 over, because the finish, the new reader and the new Listener and Video screens all changed. B's 80.2 is the starting point only. Scoring it needs a fresh judgement against the same table.
+
+Measured on B+F (local lab; Lighthouse simulated mobile; not field data):
+
+| Page | Perf | A11y | Best practices | LCP | CLS |
+|---|---|---|---|---|---|
+| Home | 0.81 | 1.00 | 0.96 | 4.8 s | 0 |
+| Library | 0.84 | 1.00 | 0.96 | 4.2 s | 0 |
+| Reader (3D) | 0.94 | 1.00 | 0.96 | 3.1 s | 0.009 |
+| Reader (scroll) | 0.97 | 1.00 | 0.96 | 2.6 s | 0 |
+| Listen | 0.92 | 1.00 | 0.96 | 3.2 s | 0 |
+| Watch | 0.99 | 1.00 | 0.96 | 2.2 s | 0.005 |
+
+- Home (4.8 s) and library (4.2 s) LCP are still over the 2.5 s target. This is the slowest part of B+F and it is not fixed. Runs carry about +/-0.7 s noise.
+- axe-core audit of B+F pages found no violations at 1440, 390 and 320 px (it did flag a missing `h1` on the reader, now fixed).
+- Page-turn smoothness, 4x CPU throttle, 4 turns: desktop 8 of 294 frames over 33 ms (was 69 of 233 before optimization); mobile 1 of 300; home scroll 0. Details, causes and the backend review are in `08-performance-review.md`. An earlier figure of 5 of 296 was invalid and has been corrected there.
+- Listen and Watch playback is simulated. Reader text is an excerpt typed from memory.
+
+## Measured for A to D (local lab, Lighthouse simulated slow 4G; not field data)
 
 - axe-core WCAG 2.2 A/AA: 0 violations on every page of all four concepts at 1440, 390 and 320 px. Lighthouse accessibility 1.00 everywhere. No overflow, no console errors, no failed image loads.
 - LCP (target 2.5 s): single runs range 1.9 to 4.7 s. Only D's book page (2.3 s) and the Pass pages are clearly under; several readers sit within noise of the line. B's home (4.7 s) and library (4.0 s) are weakest and uninvestigated.
@@ -20,14 +42,16 @@ Updated 2026-12-03. Scope: audit of production plus four concepts (A to D) built
 
 - Audit: `01-production-ui-audit.md` (70 captures, 11 findings; partly visual review, partial measurements).
 - Concepts: `prototypes/concept-{a,b,c,d}/`, each with pages at desktop and mobile and a `NOTES.md`; screens in `screenshots/`; gallery `comparison-gallery/index.html`; evidence in `evidence/`; tooling in `tools/` (see its README).
-- Comparison and recommendation: `06-design-concept-comparison.md`.
+- Comparison and recommendation: `06-design-concept-comparison.md` (covers A to D only; E, F, G and B+F are not yet added to its table).
+- Performance and backend review: `08-performance-review.md`.
 
 ## Recommendation
 
-Use **B as the base**: no identity change, best trust and usability. Borrow from C the Bengali-first titles and margin-notes reader, and from D "today's quiet page" and fading reader chrome. A, C and the rest of D need an owner decision on rebrand (they depart from the Ivory/Burgundy/Gold identity). First fix B's slow home and library pages.
+The owner has chosen **B+F**. Before implementation: fix the home and library LCP, score B+F on the rubric, and get owner approval for the deviations from DESIGN.md listed below. For reference, the earlier recommendation was to use **B as the base**: no identity change, best trust and usability. Borrow from C the Bengali-first titles and margin-notes reader, and from D "today's quiet page" and fading reader chrome. A, C and the rest of D need an owner decision on rebrand (they depart from the Ivory/Burgundy/Gold identity). First fix B's slow home and library pages.
 
 ## Not done / needs owner or outside evidence
 
+- B+F: native-speaker review of Bengali labels; Bengali text in the 3D reader; real-device and real-GPU testing of the 3D reader; full-length books (page virtualization is only exercised on a 5-leaf excerpt); screen-reader testing; the owner's approval of any departure from DESIGN.md (bookcloth texture, 3D reader, foil details).
 - Native-speaker review of C's Bengali labels; screen-reader, real-device, non-Chromium and 400% zoom testing; a small real-user test; field performance data; median-of-three Lighthouse runs.
 - Documents 02-05 and 07-11 and formal design-token files were out of the agreed scope.
 - A full regeneration of pages from `build.py`/`build.mjs` with the post-processing pipeline has not been tested end to end.
