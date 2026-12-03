@@ -19,7 +19,7 @@ def head(active, title):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><link rel="stylesheet" href="../shared/fonts/typography.css"><link rel="preload" as="font" type="font/woff2" crossorigin href="../shared/fonts/dm-sans-latin-standard-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="../shared/fonts/cormorant-garamond-latin-wght-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="../shared/fonts/noto-serif-bengali-bengali-400-normal.woff2"><link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="head"><a class="logo" href="index.html" aria-label="Earnalism, home"><img src="../shared/logo.png" alt="Earnalism" width="145" height="52"></a>
+<header class="head"><a class="logo" href="index.html" aria-label="Earnalism, home"><img src="../shared/logo-560.webp" alt="Earnalism" width="145" height="52"></a>
 <nav class="nav" aria-label="Primary">{links}</nav>
 <div class="tools"><div class="langtoggle" role="group" aria-label="Interface language (prototype)"><button type="button" data-l="en" aria-pressed="true" aria-label="English interface">EN</button><button type="button" data-l="bn" aria-pressed="false" lang="bn" aria-label="বাংলা ইন্টারফেস">বাং</button></div>
 <a class="link" href="#" data-signin>{i('signin', 'Sign in')}</a><a class="btn" href="#" data-signin>{i('start', 'Start reading free')}</a></div></header>'''

@@ -60,13 +60,13 @@ const shell = (active, body, title, extra = '', scripts = '') => `${head(title, 
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
   <aside class="rail"><div class="rail-in">
-    <div class="mast"><a href="index.html" aria-label="Earnalism home"><img src="../shared/logo.png" alt="Earnalism — Where Learning Becomes Earning" width="1400" height="500"></a></div>
+    <div class="mast"><a href="index.html" aria-label="Earnalism home"><img src="../shared/logo-560.webp" alt="Earnalism — Where Learning Becomes Earning" width="1400" height="500"></a></div>
     <nav aria-label="Primary"><ul class="nav">
       ${nav(active)}
     </ul></nav>
     <div class="rail-foot"><p>Reading stays free.</p><a class="link" href="library.html#q">Search the library</a></div>
   </div></aside>
-  <div class="topbar mast"><a href="index.html" aria-label="Earnalism home"><img src="../shared/logo.png" alt="Earnalism — Where Learning Becomes Earning" width="1400" height="500"></a><a class="link" href="signin.html">Sign in</a></div>
+  <div class="topbar mast"><a href="index.html" aria-label="Earnalism home"><img src="../shared/logo-560.webp" alt="Earnalism — Where Learning Becomes Earning" width="1400" height="500"></a><a class="link" href="signin.html">Sign in</a></div>
   <main id="main"><div class="wrap">
 ${body}
 ${footer}

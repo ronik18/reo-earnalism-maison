@@ -70,7 +70,7 @@ def header(cur):
     items = ''.join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == cur else ""}>{t}</a></li>' for h, t in NAV)
     items += '<li><a href="#" data-proto>Sign in</a></li>'
     return f'''<header class="top dark"><div class="wrap bar">
-<a class="plate" href="index.html" aria-label="Earnalism, home"><img src="../shared/logo.png" alt="Earnalism" width="132" height="47"></a>
+<a class="plate" href="index.html" aria-label="Earnalism, home"><img src="../shared/logo-560.webp" alt="Earnalism" width="132" height="47"></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav" aria-label="Primary"><ul>{items}</ul></nav></div></header>
 '''
