@@ -25,6 +25,8 @@ def eligible(user,offer,territory,allow_existing=False):
     """Gate, then market (C1: declared residence == edge == offer market), then provider-specific checks."""
     if not allow_existing:purchase_gate(user,offer)
     if not user.is_active or not user.is_verified:raise DomainError('verification_required','An active verified member is required.',403)
+    # Adults only (owner instruction, 29 Nov 2026): a guardian-managed (child-flagged) account never buys, at checkout or at worker time.
+    if getattr(user,'guardian_managed',False):raise DomainError('adult_account_required','Purchases are available to adult (18+) accounts only.',403)
     market=resolve_market(user,territory)
     if market is None or market.code!=offer.market or (market.provider,market.currency)!=(offer.provider,offer.currency):
         raise DomainError('region_unavailable','This offer is not available for your country of residence.',403)
