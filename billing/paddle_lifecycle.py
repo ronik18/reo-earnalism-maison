@@ -244,6 +244,7 @@ def apply_transaction(txn: dict, *, event_id: 'str | None', event_hash: 'str | N
                     'formats': order.offer_snapshot.get('formats') or order.offer.formats, 'valid_from': start, 'valid_until': end})
                 _wake_subscription_events(sub_id)
                 granted = True
+        _wake_waiting_resources(txn_id)
         if not granted:
             _orphan(order, payment, sub_id, txn, mode)
         order.save()
@@ -295,6 +296,7 @@ def _apply_orphan_renewal(txn, txn_id, sub_id, facts, mode, event_id, event_hash
         _link(event, payment)
         _review_job(order, payment, 'unbound_subscription_renewal')
         _orphan(order, payment, sub_id, txn, mode)
+        _wake_waiting_resources(txn_id)
         audit(order.user, 'payment.unbound_renewal_recorded', order, {'source': _source(mode)})
         return _result(order, payment, applied=True, unbound=True)
 
@@ -378,6 +380,7 @@ def _apply_renewal(txn, txn_id, facts, mode, event_id, event_hash):
             if sub.status in ('pending', 'past_due'):
                 sub.status = 'active'
             sub.version += 1; sub.save()
+        _wake_waiting_resources(txn_id)
         audit(sub.user, 'payment.renewal_applied', order, {'source': _source(mode), 'fulfillment': order.fulfillment_status})
         return _result(order, payment, applied=True)
 
@@ -388,6 +391,20 @@ def _wake_subscription_events(sub_id):
     OutboxJob.objects.filter(kind='payment_event_reconcile', status='blocked', error_code='awaiting_resolution',
                              payload__provider='paddle', payload__resource_id=sub_id).update(
         status='pending', error_code='', attempts=0, not_before=timezone.now())
+
+
+def _wake_waiting_resources(txn_id):
+    """Adjustment and transaction receipts that arrived before Maison recorded the payment they name wait blocked as
+    `awaiting_resolution` (a chargeback or refund that overtakes `transaction.completed`; a renewal that overtakes its
+    first payment). Their payload names only the adjustment or transaction id, not the payment, so every such waiting
+    receipt is made due once a payment is recorded: each re-reads Paddle's API (GET only) and either applies or blocks
+    again. The set is bounded by the receipts actually waiting."""
+    waiting = OutboxJob.objects.filter(kind='payment_event_reconcile', status='blocked', error_code='awaiting_resolution',
+                                       payload__provider='paddle').exclude(payload__resource_id=txn_id)
+    ids = [pk for pk, kind in waiting.values_list('pk', 'payload__event_type')
+           if isinstance(kind, str) and kind.startswith(('adjustment.', 'transaction.'))]
+    if ids:
+        OutboxJob.objects.filter(pk__in=ids, status='blocked').update(status='pending', error_code='', attempts=0, not_before=timezone.now())
 
 
 def apply_subscription(sub: dict) -> dict:
