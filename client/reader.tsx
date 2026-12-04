@@ -1609,7 +1609,7 @@ function Reader({ boot }: { boot: Boot }) {
               >
                 <span aria-hidden="true">A−</span>
               </button>
-              <output className="comfort-value" aria-live="polite">{Number(preferences.reader_font_size) || 20}</output>
+              <output className="comfort-value" aria-live="polite">{`${Math.round(((Number(preferences.reader_font_size) || 20) / 20) * 100)}%`}</output>
               <button
                 type="button"
                 className="comfort-step"
@@ -1700,8 +1700,8 @@ function Reader({ boot }: { boot: Boot }) {
                 className: "comfort-segment",
                 content:
                   value === "serif"
-                    ? boot.content_locale === "bn" ? "Noto Serif Bengali" : "Source Serif 4"
-                    : boot.content_locale === "bn" ? "Noto Sans Bengali" : "DM Sans",
+                    ? label("face_serif", "Serif", "সেরিফ")
+                    : label("face_sans", "Sans", "স্যান্স"),
               }))}
             />
           </div>
