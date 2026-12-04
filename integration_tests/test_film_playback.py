@@ -435,6 +435,9 @@ class EpisodeBrowserTests(DrainingLiveServerTestCase):
         self.assertEqual(rail.all_inner_texts(), ['Episode 1 · as they were coming from school · 2:30', 'Episode 2 · it was still winter · 2:30'])
         self.assertEqual(rail.nth(0).get_attribute('aria-current'), 'true')
         self.assertIsNone(page.query_selector('.unit-list'), 'the rail replaces the part list')
+        self.assertFalse(page.evaluate("() => document.querySelector('video').hasAttribute('controls')"),
+                         'the film draws its own transport, so the element carries no native controls')
+        self.assertEqual(page.locator('.pl-filmbar').count(), 1)
         self.assertEqual(page.locator('.video-room .ai-disclosure').count(), 1)
         self.assertFalse(re.search(r'\bAI\b', page.locator('.episode-rail').inner_text()))
 
