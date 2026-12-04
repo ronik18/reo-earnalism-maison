@@ -21,7 +21,7 @@ glide over a still, cut at least every 6 s.
 
 | Resource | Cap | Notes |
 |---|---|---|
-| Modal | US$42.50 a month for all sessions; US$6 a title | only through the `modal-jobs` workflow; asks the owner above the cap |
+| Modal | US$42.50 a month for all sessions; US$10 a title | only through the `modal-jobs` workflow; asks the owner above the cap |
 | Colab | 100 CU a month, 60 CU a title unless raised | free allowance; ledger `production/audiovisual/allowance-ledger.json` |
 | ElevenLabs | the monthly credits in `rates.json` | one narration per title serves Listen and the film; no second voice |
 
