@@ -9099,7 +9099,7 @@ def _status_cast(rec):
               f"{len(data['characters'])} character(s), {len(data['units'])} segmented unit(s); "
               f"{e}")
         return
-    if not built or built[2]["cast_sha256"] != c["cast_sha256"]:
+    if not built or built[2].get("cast_sha256") != c["cast_sha256"]:   # an ElevenLabs summary has none
         print(f"  cast file {path} (next film narration): narrator {c['narrator']['speaker']} "
               f"({c['narrator']['gender']}, {c['narrator']['slot']}); characters "
               + ", ".join(f"{k} {v['speaker']}" for k, v in c["characters"].items())
