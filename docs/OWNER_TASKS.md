@@ -155,3 +155,12 @@ Design and plan: `docs/superpowers/specs/2026-12-02-eav-make-design.md`. Owner a
 
 - [x] **Growth-engine rubric items approved** (4 Dec 2026): owner's words, "Four growth items => Approved. No blocking." `picture.packaging`, `story.rehook_spacing`, `story.chapter_cards` and `story.benchmark` stay advisory; none is blocking.
 - [x] **ঠাকুর্দ্দা is a Bengali original** (4 Dec 2026): owner's words, "ঠাকুর্দ্দা is a Bengali original." Bengali is the source language of the first real run; English is the derived language and carries the AI translation label.
+
+## Payments owner preparation (4 December 2026; sign-off pending)
+
+- [ ] Section 0 — decisions: complete the private [owner worksheet](payments/OWNER_WORKSHEET.md#0-decisions).
+- [ ] Section 1 — Razorpay: complete the private [owner worksheet](payments/OWNER_WORKSHEET.md#1-razorpay--in).
+- [ ] Section 2 — Paddle: complete the private [owner worksheet](payments/OWNER_WORKSHEET.md#2-paddle--us-and-gb-only) after resolving the subscription/prepaid mismatch.
+- [ ] Section 3 — Xendit SG/PH/TH: complete the private [owner worksheet](payments/OWNER_WORKSHEET.md#3-xendit--sg-ph-th) and accountant requirements.
+- [ ] Section 4 — legal/finance: complete the private [owner worksheet](payments/OWNER_WORKSHEET.md#4-legal-and-finance).
+- [ ] Section 5 — held sign-off: review the [owner worksheet](payments/OWNER_WORKSHEET.md#5-sign-off-held), runbook and switch-on log; no live changes authorized by this preparation.
