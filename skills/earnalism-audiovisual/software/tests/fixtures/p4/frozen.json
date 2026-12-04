@@ -222,7 +222,7 @@
    2,
    3
   ],
-  "stale_remaining": "--remaining 400000 is above the 391650 the last settle left (441650 monthly credits less usage 50000): stale input. Read account_get_usage again; after the monthly reset (about 23 Dec) pass --reset-confirmed (a settle from an earlier month needs neither); on another plan pass --monthly-credits"
+  "stale_remaining": "--remaining 400000 is above the 391650 the last settle left (441650 monthly credits less usage 50000): stale input. Read account_get_usage again; after the monthly reset (the date account_get_usage shows) pass --reset-confirmed (a settle from an earlier month needs neither)"
  },
  "waits": {
   "series-tides": [
