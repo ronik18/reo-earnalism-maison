@@ -109,17 +109,25 @@ def place(bus, clip, at, gain=1.0, fin=1.0, fout=1.0):
 
 
 def _seg(x, start_s, length_s):
-    """length_s of x from start_s, wrapping round the stem when it is shorter than asked. Each wrap is a 1.5 s
-    raised-cosine crossfade (the stem's tail into its head), never a hard join."""
+    """length_s of x from start_s. When the stem is shorter than asked it loops: each wrap is an equal-power
+    crossfade of min(1.5 s, a quarter of the stem) from its tail into its head, never a hard join, and the position
+    is the stem time asked for (so "from 10 s" or "from 30 s" means that second of the stem)."""
     n = max(0, int(round(length_s * SR)))
-    start = int(start_s * SR)
-    if n <= len(x) - start % len(x) or len(x) < 4 * SR:
+    start = int(start_s * SR) % len(x)
+    if n <= len(x) - start or len(x) < SR // 5:
         return x[(start + np.arange(n)) % len(x)]
     xf = min(int(1.5 * SR), len(x) // 4)
-    ramp = (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, xf)))[:, None] if x.ndim == 2 else 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, xf))
-    loop = np.concatenate([x[xf:len(x) - xf],
-                           x[len(x) - xf:] * (1 - ramp) + x[:xf] * ramp])   # head-to-tail seamless loop
-    return loop[(start % len(loop) + np.arange(n)) % len(loop)]
+    th = np.linspace(0, np.pi / 2, xf)
+    up, down = np.sin(th), np.cos(th)
+    if x.ndim == 2:
+        up, down = up[:, None], down[:, None]
+    # loop[k] is stem time k + xf; its last xf samples blend the tail into the head
+    loop = np.concatenate([x[xf:len(x) - xf], x[len(x) - xf:] * down + x[:xf] * up])
+    first = x[start:xf] if start < xf else x[:0]               # a start inside the head plays it raw once
+    pos = max(0, start - xf)
+    body = loop[(pos + np.arange(n)) % len(loop)] if len(first) == 0 else \
+        loop[np.arange(max(0, n - len(first))) % len(loop)]
+    return np.concatenate([first, body])[:n]
 
 
 def _active(voice, hop):
@@ -128,7 +136,7 @@ def _active(voice, hop):
     return lvl, (lvl > np.percentile(lvl, 95) * db(-30)) if frames else lvl.astype(bool)
 
 
-DUCK_BRIDGE_S = 1.0       # a pause shorter than this inside a speech run keeps the score down: no swell between words
+DUCK_BRIDGE_S = 1.7       # a pause shorter than attack + release keeps the score down: it could not recover and re-dip
 DUCK_ATTACK_S = 0.25      # the score falls over this long, ending exactly at the voice onset (it looks ahead)
 DUCK_RELEASE_S = 1.4      # and rises over this long after the last word of a run; both are raised-cosine curves
 
@@ -159,12 +167,14 @@ def duck_env(voice_mono, depth_db=DUCK_DB):
     idx = np.flatnonzero(active)
     if len(idx):   # bridge short gaps between speech frames
         for k in np.flatnonzero(np.diff(idx) > 1):
-            if (idx[k + 1] - idx[k]) * hop / SR < DUCK_BRIDGE_S:
+            if (idx[k + 1] - idx[k] - 1) * hop / SR < DUCK_BRIDGE_S:
                 held[idx[k]:idx[k + 1]] = True
     fall = _cos_ramp(held, int(DUCK_ATTACK_S * 100), True)
     rise = _cos_ramp(held, int(DUCK_RELEASE_S * 100), False)
     depth = np.where(held, 1.0, np.maximum(fall, rise))
-    return np.repeat(10 ** (-depth_db * depth / 20), hop)
+    centres = np.arange(len(depth)) * hop + hop / 2   # interpolated to samples: no 10 ms staircase
+    pos = np.arange(len(depth) * hop)
+    return 10 ** (-depth_db * np.interp(pos, centres, depth) / 20)
 
 
 def music_bus(stems: dict, cuts: list, peak_at: float, total: float, gain_db: dict = None,
@@ -292,7 +302,7 @@ def scene_mix(voice: Path, cuts: list, peak_at: float, stems: dict, ambience: li
     dec = {r: rms_norm(read(stems[r], af=HIGHPASS), STEM_DB[r]) for r in ("drone", "solo", "phrase")}
     music = music_bus(dec, cuts, peak_at, total, steer.stem_gain_db, steer.silences)
     g = duck_env(v)
-    g = np.pad(g, (0, n - len(g)), constant_values=1.0)[:n, None]
+    g = np.pad(g, (0, max(0, n - len(g))), mode="edge")[:n, None]
     _, act = _active(v, SR // 100)
     sp = np.repeat(act, SR // 100)
     sp = np.pad(sp, (0, n - len(sp)))[:n]

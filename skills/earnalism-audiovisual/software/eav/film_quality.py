@@ -90,7 +90,7 @@ def join_steps(power, join_times_s) -> list:
 
 
 PUMP_RISE_DB = 3.0      # the music rising this much in a gap under PUMP_GAP_S, then falling again, is a pump
-PUMP_GAP_S = 1.2
+PUMP_GAP_S = 1.6      # the duck bridges every pause up to this (cue.DUCK_BRIDGE_S)
 
 
 def pumping_events(music_p, narr_p) -> list:
@@ -110,8 +110,11 @@ def pumping_events(music_p, narr_p) -> list:
             j += 1
         if 0 < i and j < n and (j - i) <= gap_max:   # a short gap with speech on both sides
             before = float(np.median(lvl[max(0, i - 30):i]))
+            after = float(np.median(lvl[j:j + 30]))
             peak = float(lvl[i:j].max())
-            if peak - before >= PUMP_RISE_DB:
+            # a swell that falls back when speech resumes; a score that merely enters in a pause, or returns after
+            # the peak silence (the level before is the floor), is not a pump
+            if before > -100.0 and peak - before >= PUMP_RISE_DB and peak - after >= PUMP_RISE_DB / 2:
                 events.append(round(i / 100, 2))
         i = j
     return events
@@ -526,6 +529,9 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
                  "min_speech_over_music_db": round(worst, 1)})
         else:
             skip("mix", "intelligibility", "no voiced narration found")
+        for t, st in join_steps(music_p, [c for _, c in cuts])[:3]:   # the bed alone, not the voice: advice only
+            find("mix", t, f"the score/ambience steps {st:+.1f} dB across the scene join at {t:.1f} s: "
+                           "carry the score or ambience through the join", "listen")
         pumps = pumping_events(music_p, narr_p)
         if pumps:   # a warning, not scored: the owner's ear decides
             find("mix", pumps[0], f"the score swells and drops in {len(pumps)} short pauses between words "
@@ -546,9 +552,6 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
             at_s = lead + (k + 1) * JUMP_WINDOW_S
             find("mix", at_s, f"mix level jumps {levels[k + 1] - levels[k]:+.1f} dB at {at_s:.1f} s "
                               "(no scene change)", "remix")
-    for t, st in join_steps(p, [c - lead for _, c in cuts])[:3]:   # advice: the owner's ear decides
-        find("mix", t + lead, f"the bed steps {st:+.1f} dB across the scene join at {t + lead:.1f} s: "
-                              "carry the score or ambience through the join", "listen")
     put("mix", "jumps", _loss(jumps / pairs, JUMP_ZERO_SHARE) if pairs else 0.0,
         {"pairs": pairs, "jumps": jumps, "source": "mix.wav" if mix is not None else "film audio"})
     loud = loud_job.result()

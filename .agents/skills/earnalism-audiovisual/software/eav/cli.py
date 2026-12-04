@@ -6872,7 +6872,7 @@ def _film_shots(args, rec, plan, t, scs):
         except ValueError as e:
             raise Stop(f"scene {shot['scene_id']} shot {shot['n']}: {e}", "Fix the shot plan's camera or the inputs")
     mixed = film_dir / "audio" / (f"{stem}.film-mix.wav" if only else "film.mix.wav")
-    film.join_scene_mixes(mixes, scene_fr, mixed)   # each mix held to its frame-aligned scene length
+    film.join_scene_mixes(mixes, scene_fr, mixed, fade=True)   # each mix held to its frame-aligned scene length
     scored = {}   # what film-score reads of a whole film: its clause timing and its narration on the film's timeline
     if not only:
         scored = _write_score_inputs(film_dir, scenes, scene_fr, timing)
