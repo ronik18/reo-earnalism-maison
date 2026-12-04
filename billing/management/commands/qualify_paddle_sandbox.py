@@ -472,8 +472,26 @@ class Command(BaseCommand):
             raise StepFailed(error_code='stored_totals_differ', **facts)
         if facts['billing_country'] != self.market or payment.billing_country != self.market:
             raise StepFailed(error_code='billing_country_mismatch', **facts)
+        facts.update(self._tax_mode_facts(txn, facts, order))
+        if not facts['tax_mode_holds']:
+            raise StepFailed(error_code='tax_mode_mismatch', **facts)
         self.state['txn'] = txn
         return facts
+
+    def _tax_mode_facts(self, txn, facts, order):
+        """The buyer-facing tax line must be true of what Paddle charged: US prices are tax-exclusive ("plus applicable
+        sales tax": subtotal is the price and the total adds tax), GB prices VAT-inclusive (the total is the price). The
+        price's own `tax_mode` is read from Paddle now and compared with the mode the market requires."""
+        from billing import paddle
+        expected = paddle.REQUIRED_TAX_MODE[self.market]
+        price = self._client().get_price(self.state['plan'].provider_plan_id)
+        observed = price.get('tax_mode') if isinstance(price, dict) and isinstance(price.get('tax_mode'), str) else None
+        if expected == 'external':
+            amount_ok = facts['subtotal_minor'] == order.total_minor and facts['total_minor'] == facts['subtotal_minor'] + facts['tax_minor']
+        else:
+            amount_ok = facts['total_minor'] == order.total_minor
+        return {'expected_tax_mode': expected, 'price_tax_mode': observed, 'tax_display': 'plus_tax' if expected == 'external' else 'tax_included',
+                'amount_matches_tax_mode': amount_ok, 'tax_mode_holds': observed == expected and amount_ok}
 
     def step_subscription_active(self):
         from billing.subscription_models import Subscription
