@@ -1,13 +1,57 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 1150288,
+      "path": "f01s017-3--c1.png",
+      "sha256": "d57922558ec28e335376b361bf85cec6e02050c355199aaa49d6015409fa384e"
+    },
+    {
+      "bytes": 1183069,
+      "path": "f01s017-4--c1.png",
+      "sha256": "f558ed6b3c4b335988067ed80d0e3324046da3f8955197b703891bba69e6427c"
+    },
+    {
+      "bytes": 2402,
+      "path": "inputs.zip",
+      "sha256": "47a504de1a86af48807223c7f92afb0289d0b07d34f772186f746ea2c4aa2d0d"
+    },
+    {
+      "bytes": 2350,
+      "path": "manifest.json",
+      "sha256": "d47b94c7264cc933c757c569ed2739140152d7ff8dde3a3766642378401682c4"
+    },
+    {
+      "bytes": 444,
+      "path": "progress.jsonl",
+      "sha256": "c7bc5a0a9e281fe926962818577b9e4513f630ba0a32e533baad5517597fd796"
+    },
+    {
+      "bytes": 293,
+      "path": "sessions.jsonl",
+      "sha256": "d5f0292428b0efb23423b19af758d889082971b73c98bf086cc88122c826a870"
+    }
+  ],
+  "finished_at": "2026-12-04T15:12:52+00:00",
   "gpu": "L40S",
   "job_id": "stills-91127077",
+  "modal_contacted_at": "2026-12-04T15:11:35+00:00",
   "pending_run_id": "stills-91127077#1",
   "r2_prefix": "gpu-jobs/thakurda/stills-91127077/run-1/",
   "requested_at": "2026-12-04T15:03:03+00:00",
+  "run": {
+    "error": null,
+    "run_id": "stills-91127077#1",
+    "seconds": 63.51376987200001,
+    "status": "ok",
+    "usd": 0.04303057908828001
+  },
   "running_at": "2026-12-04T15:11:29+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 63.51376987200001,
+  "status": "done",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 0.04303057908828001,
   "worst_case_usd": 1.63413
 }
