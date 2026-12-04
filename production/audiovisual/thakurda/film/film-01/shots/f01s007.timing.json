@@ -1,0 +1,180 @@
+{
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "scene": "f01s007",
+  "source": "scene_voice",
+  "timing": [
+    {
+      "start": 0.85,
+      "end": 7.467,
+      "text": "ভৃত্যাভাবে অনেক সময় ঘরের দ্বার রুদ্ধ করিয়া তিনি নিজের হস্তে অতিশয় পরিপাটি",
+      "split": "pause",
+      "unit_key": "f01s007-001"
+    },
+    {
+      "start": 7.625,
+      "end": 8.767,
+      "text": "করিয়া ধুতি",
+      "split": "position",
+      "unit_key": "f01s007-001"
+    },
+    {
+      "start": 9.273,
+      "end": 13.684,
+      "text": "কোঁচাইতেন এবং চাদর ও জামার আস্তিন বহুযত্নে ও পরিশ্রমে “গিলে”",
+      "split": "position",
+      "unit_key": "f01s007-001"
+    },
+    {
+      "start": 13.936,
+      "end": 15.33,
+      "text": "করিয়া রাখিতেন।",
+      "split": "position",
+      "unit_key": "f01s007-001"
+    },
+    {
+      "start": 16.18,
+      "end": 20.578,
+      "text": "তাঁহার বড় বড় জমিদারী ও বহুমূল্যের বিষয়সম্পত্তি লোপ পাইয়াছে,",
+      "split": "pause",
+      "unit_key": "f01s007-002"
+    },
+    {
+      "start": 21.098,
+      "end": 26.139,
+      "text": "কিন্তু একটি বহুমূল্য গোলাপপাশ, আতরদান, একটি সোনার রেকাবী,",
+      "split": "pause",
+      "unit_key": "f01s007-002"
+    },
+    {
+      "start": 26.139,
+      "end": 27.835,
+      "text": "একটি রূপার আল্‌বোলা,",
+      "split": "pause",
+      "unit_key": "f01s007-003"
+    },
+    {
+      "start": 28.038,
+      "end": 32.166,
+      "text": "একটি বহুমূল্য শাল ও সেকেলে জামাযোড়া ও পাগড়ী",
+      "split": "pause",
+      "unit_key": "f01s007-003"
+    },
+    {
+      "start": 32.411,
+      "end": 34.957,
+      "text": "দারিদ্র্যের গ্রাস হইতে বহুচেষ্টায়",
+      "split": "position",
+      "unit_key": "f01s007-003"
+    },
+    {
+      "start": 35.166,
+      "end": 36.439,
+      "text": "তিনি রক্ষা",
+      "split": "position",
+      "unit_key": "f01s007-003"
+    },
+    {
+      "start": 37.081,
+      "end": 37.489,
+      "text": "করিয়াছিলেন।",
+      "split": "position",
+      "unit_key": "f01s007-003"
+    },
+    {
+      "start": 37.489,
+      "end": 39.539,
+      "text": "কোন একটা উপলক্ষ উপস্থিত হইলে",
+      "split": "pause",
+      "unit_key": "f01s007-004"
+    },
+    {
+      "start": 39.848,
+      "end": 41.136,
+      "text": "এই গুলি বাহির হইত",
+      "split": "position",
+      "unit_key": "f01s007-004"
+    },
+    {
+      "start": 41.352,
+      "end": 45.589,
+      "text": "এবং নয়নজোড়ের জগদ্বিখ্যাত বাবুদের গৌরব রক্ষা হইত।",
+      "split": "position",
+      "unit_key": "f01s007-004"
+    }
+  ],
+  "breaths": [
+    {
+      "start": 7.467,
+      "end": 7.625,
+      "unit_key": "f01s007-001"
+    },
+    {
+      "start": 8.767,
+      "end": 9.273,
+      "unit_key": "f01s007-001"
+    },
+    {
+      "start": 13.684,
+      "end": 13.936,
+      "unit_key": "f01s007-001"
+    },
+    {
+      "start": 32.166,
+      "end": 32.411,
+      "unit_key": "f01s007-003"
+    },
+    {
+      "start": 34.957,
+      "end": 35.166,
+      "unit_key": "f01s007-003"
+    },
+    {
+      "start": 36.439,
+      "end": 37.081,
+      "unit_key": "f01s007-003"
+    },
+    {
+      "start": 39.539,
+      "end": 39.848,
+      "unit_key": "f01s007-004"
+    },
+    {
+      "start": 41.136,
+      "end": 41.352,
+      "unit_key": "f01s007-004"
+    }
+  ],
+  "boundaries": [
+    {
+      "unit_key": "f01s007-001",
+      "start": 0.85,
+      "end": 15.33
+    },
+    {
+      "unit_key": "f01s007-002",
+      "start": 16.18,
+      "end": 26.139
+    },
+    {
+      "unit_key": "f01s007-003",
+      "start": 26.139,
+      "end": 37.489
+    },
+    {
+      "unit_key": "f01s007-004",
+      "start": 37.489,
+      "end": 45.589
+    }
+  ],
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "length_s": 47.589,
+  "speech_start": 0.85,
+  "speech_end": 45.589,
+  "lead_in_s": 0.85,
+  "tail_s": 2.0,
+  "r9_lead_in_ok": true,
+  "voice_sha256": "a114cbf18246509df5b3c17c4d57c35271c6845e618a35e2bb86776e8b4080d0",
+  "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
+  "threshold_db": -38.0,
+  "min_pause_s": 0.15
+}

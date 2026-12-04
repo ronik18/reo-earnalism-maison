@@ -1,0 +1,204 @@
+{
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "scene": "f01s022",
+  "source": "scene_voice",
+  "timing": [
+    {
+      "start": 0.85,
+      "end": 5.692,
+      "text": "আমার বন্ধু দীর্ঘ হ্যাট্‌ সমেত অত্যন্ত গম্ভীরভাবে মাথা নাড়িতে",
+      "split": "pause",
+      "unit_key": "f01s022-001"
+    },
+    {
+      "start": 6.258,
+      "end": 6.61,
+      "text": "লাগিলেন।",
+      "split": "position",
+      "unit_key": "f01s022-001"
+    },
+    {
+      "start": 6.61,
+      "end": 8.592,
+      "text": "ইংরাজ কায়দা-অনুসারে এরূপ",
+      "split": "pause",
+      "unit_key": "f01s022-002"
+    },
+    {
+      "start": 8.761,
+      "end": 16.504,
+      "text": "স্থলে মাথায় টুপি না থাকিবার কথা কিন্তু আমার বন্ধু ধরা পড়িবার ভয়ে যথাসম্ভব আচ্ছন্ন থাকিবার চেষ্টায়",
+      "split": "position",
+      "unit_key": "f01s022-002"
+    },
+    {
+      "start": 16.665,
+      "end": 17.95,
+      "text": "টুপি খোলেন নাই।",
+      "split": "position",
+      "unit_key": "f01s022-002"
+    },
+    {
+      "start": 17.95,
+      "end": 18.502,
+      "text": "কৈলাসবাবু",
+      "split": "pause",
+      "unit_key": "f01s022-003"
+    },
+    {
+      "start": 18.734,
+      "end": 26.77,
+      "text": "এবং তাঁহার গর্ব্বান্ধ প্রাচীন ভৃত্যটি ছাড়া আর সকলেই মুহূর্ত্তের মধ্যেই বাঙ্গালীর এই ছদ্মবেশ ধরিতে পারিত।",
+      "split": "position",
+      "unit_key": "f01s022-003"
+    },
+    {
+      "start": 27.683,
+      "end": 31.521,
+      "text": "দশমিনিট কাল ঘাড় নাড়িয়া আমার বন্ধু গাত্রোত্থান করিলেন",
+      "split": "pause",
+      "unit_key": "f01s022-004"
+    },
+    {
+      "start": 31.735,
+      "end": 36.613,
+      "text": "এবং পূর্ব্বশিক্ষামত চাপ্‌রাসিগণ সোনার রেকাবীসুদ্ধ আসরফির মালা,",
+      "split": "position",
+      "unit_key": "f01s022-004"
+    },
+    {
+      "start": 36.924,
+      "end": 38.348,
+      "text": "চৌকি হইতে সেই শাল,",
+      "split": "pause",
+      "unit_key": "f01s022-004"
+    },
+    {
+      "start": 38.348,
+      "end": 45.326,
+      "text": "এবং ভৃত্যের হাত হইতে গোলাপপাশ এবং আতরদান সংগ্রহ করিয়া ছদ্মবেশীর গাড়িতে তুলিয়া দিল—",
+      "split": "pause",
+      "unit_key": "f01s022-005"
+    },
+    {
+      "start": 45.758,
+      "end": 45.983,
+      "text": "কৈলাস",
+      "split": "pause",
+      "unit_key": "f01s022-005"
+    },
+    {
+      "start": 46.171,
+      "end": 47.328,
+      "text": "বাবু বুঝিলেন",
+      "split": "position",
+      "unit_key": "f01s022-005"
+    },
+    {
+      "start": 47.631,
+      "end": 49.463,
+      "text": "ইহাই ছোটলাটের প্রথা।",
+      "split": "position",
+      "unit_key": "f01s022-005"
+    },
+    {
+      "start": 49.463,
+      "end": 53.257,
+      "text": "আমি গোপনে এক পাশের ঘরে লুকাইয়া দেখিতেছিলাম",
+      "split": "pause",
+      "unit_key": "f01s022-006"
+    },
+    {
+      "start": 53.475,
+      "end": 58.963,
+      "text": "এবং রুদ্ধ হাস্যবেগে আমার পঞ্জর বিদীর্ণ হইবার উপক্রম হইতেছিল।",
+      "split": "position",
+      "unit_key": "f01s022-006"
+    }
+  ],
+  "breaths": [
+    {
+      "start": 5.692,
+      "end": 6.258,
+      "unit_key": "f01s022-001"
+    },
+    {
+      "start": 8.592,
+      "end": 8.761,
+      "unit_key": "f01s022-002"
+    },
+    {
+      "start": 16.504,
+      "end": 16.665,
+      "unit_key": "f01s022-002"
+    },
+    {
+      "start": 18.502,
+      "end": 18.734,
+      "unit_key": "f01s022-003"
+    },
+    {
+      "start": 31.521,
+      "end": 31.735,
+      "unit_key": "f01s022-004"
+    },
+    {
+      "start": 45.983,
+      "end": 46.171,
+      "unit_key": "f01s022-005"
+    },
+    {
+      "start": 47.328,
+      "end": 47.631,
+      "unit_key": "f01s022-005"
+    },
+    {
+      "start": 53.257,
+      "end": 53.475,
+      "unit_key": "f01s022-006"
+    }
+  ],
+  "boundaries": [
+    {
+      "unit_key": "f01s022-001",
+      "start": 0.85,
+      "end": 6.61
+    },
+    {
+      "unit_key": "f01s022-002",
+      "start": 6.61,
+      "end": 17.95
+    },
+    {
+      "unit_key": "f01s022-003",
+      "start": 17.95,
+      "end": 26.77
+    },
+    {
+      "unit_key": "f01s022-004",
+      "start": 27.683,
+      "end": 38.348
+    },
+    {
+      "unit_key": "f01s022-005",
+      "start": 38.348,
+      "end": 49.463
+    },
+    {
+      "unit_key": "f01s022-006",
+      "start": 49.463,
+      "end": 58.963
+    }
+  ],
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "length_s": 60.963,
+  "speech_start": 0.85,
+  "speech_end": 58.963,
+  "lead_in_s": 0.85,
+  "tail_s": 2.0,
+  "r9_lead_in_ok": true,
+  "voice_sha256": "5be4d938372eb438e24b2e4394f0f5a6b99814c94d0c48c0f2c9b31c6cd02d37",
+  "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
+  "threshold_db": -38.0,
+  "min_pause_s": 0.15
+}

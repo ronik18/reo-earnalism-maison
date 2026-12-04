@@ -1,0 +1,156 @@
+{
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "scene": "f01s014",
+  "source": "scene_voice",
+  "timing": [
+    {
+      "start": 0.85,
+      "end": 5.544,
+      "text": "অতএব বাঙ্গলা দেশে ঘট্‌কালির হাটে আমার দাম যে অত্যন্ত বেশী",
+      "split": "pause",
+      "unit_key": "f01s014-001"
+    },
+    {
+      "start": 6.168,
+      "end": 7.243,
+      "text": "তাহাতে আর সন্দেহ",
+      "split": "position",
+      "unit_key": "f01s014-001"
+    },
+    {
+      "start": 7.724,
+      "end": 8.015,
+      "text": "নাই-এই",
+      "split": "position",
+      "unit_key": "f01s014-001"
+    },
+    {
+      "start": 8.17,
+      "end": 11.818,
+      "text": "হাটে আমার সেই দাম আমি পুরা আদায় করিয়া লইব,",
+      "split": "position",
+      "unit_key": "f01s014-001"
+    },
+    {
+      "start": 12.551,
+      "end": 15.18,
+      "text": "এইরূপ দৃঢ়প্রতিজ্ঞা করিয়াছিলাম।",
+      "split": "pause",
+      "unit_key": "f01s014-001"
+    },
+    {
+      "start": 15.18,
+      "end": 17.756,
+      "text": "ধনী পিতার পরম রূপবতী একমাত্র",
+      "split": "pause",
+      "unit_key": "f01s014-002"
+    },
+    {
+      "start": 17.988,
+      "end": 19.776,
+      "text": "বিদূষী কন্যা আমার",
+      "split": "position",
+      "unit_key": "f01s014-002"
+    },
+    {
+      "start": 19.973,
+      "end": 23.25,
+      "text": "কল্পনায় আদর্শরূপে বিরাজ করিতেছিল।",
+      "split": "position",
+      "unit_key": "f01s014-002"
+    },
+    {
+      "start": 24.246,
+      "end": 30.936,
+      "text": "দশ হাজার বিশ হাজার টাকা পণের প্রস্তাব করিয়া দেশ বিদেশ হইতে আমার সম্বন্ধ আসিতে লাগিল।",
+      "split": "pause",
+      "unit_key": "f01s014-003"
+    },
+    {
+      "start": 30.936,
+      "end": 36.752,
+      "text": "আমি অবিচলিতচিত্তে নিক্তি ধরিয়া তাহাদের যোগ্যতাযোগ্যতা ওজন করিয়া লইতেছিলাম,",
+      "split": "pause",
+      "unit_key": "f01s014-004"
+    },
+    {
+      "start": 37.433,
+      "end": 40.206,
+      "text": "কোনটাই আমার সমযোগ্য বোধ হয় নাই।",
+      "split": "pause",
+      "unit_key": "f01s014-004"
+    },
+    {
+      "start": 40.206,
+      "end": 45.206,
+      "text": "অবশেষে ভবভূতির ন্যায় আমার ধারণা হইয়াছিল যে,—",
+      "split": "pause",
+      "unit_key": "f01s014-005"
+    }
+  ],
+  "breaths": [
+    {
+      "start": 5.544,
+      "end": 6.168,
+      "unit_key": "f01s014-001"
+    },
+    {
+      "start": 7.243,
+      "end": 7.724,
+      "unit_key": "f01s014-001"
+    },
+    {
+      "start": 8.015,
+      "end": 8.17,
+      "unit_key": "f01s014-001"
+    },
+    {
+      "start": 17.756,
+      "end": 17.988,
+      "unit_key": "f01s014-002"
+    },
+    {
+      "start": 19.776,
+      "end": 19.973,
+      "unit_key": "f01s014-002"
+    }
+  ],
+  "boundaries": [
+    {
+      "unit_key": "f01s014-001",
+      "start": 0.85,
+      "end": 15.18
+    },
+    {
+      "unit_key": "f01s014-002",
+      "start": 15.18,
+      "end": 23.25
+    },
+    {
+      "unit_key": "f01s014-003",
+      "start": 24.246,
+      "end": 30.936
+    },
+    {
+      "unit_key": "f01s014-004",
+      "start": 30.936,
+      "end": 40.206
+    },
+    {
+      "unit_key": "f01s014-005",
+      "start": 40.206,
+      "end": 45.206
+    }
+  ],
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "length_s": 47.206,
+  "speech_start": 0.85,
+  "speech_end": 45.206,
+  "lead_in_s": 0.85,
+  "tail_s": 2.0,
+  "r9_lead_in_ok": true,
+  "voice_sha256": "9f78ed979b44cf0855fbd62afec3d226926f5516546d7205f53c1a95d6effac4",
+  "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
+  "threshold_db": -38.0,
+  "min_pause_s": 0.15
+}

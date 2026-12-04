@@ -1,0 +1,225 @@
+{
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "scene": "f01s013",
+  "source": "scene_voice",
+  "timing": [
+    {
+      "start": 0.85,
+      "end": 2.687,
+      "text": "দ্বিতীয় পরিচ্ছেদ।",
+      "split": "pause",
+      "unit_key": "f01s013-001"
+    },
+    {
+      "start": 2.687,
+      "end": 3.069,
+      "text": "নিজের",
+      "split": "pause",
+      "unit_key": "f01s013-002"
+    },
+    {
+      "start": 3.258,
+      "end": 5.442,
+      "text": "অতীত মনোভাব বিশ্লেষণ করিয়া",
+      "split": "position",
+      "unit_key": "f01s013-002"
+    },
+    {
+      "start": 5.599,
+      "end": 6.961,
+      "text": "যতটা মনে পড়ে তাহাতে",
+      "split": "position",
+      "unit_key": "f01s013-002"
+    },
+    {
+      "start": 7.453,
+      "end": 8.279,
+      "text": "মনে হয়,",
+      "split": "position",
+      "unit_key": "f01s013-002"
+    },
+    {
+      "start": 8.437,
+      "end": 11.118,
+      "text": "কৈলাস বাবুর প্রতি আমার আন্তরিক বিদ্বেষের",
+      "split": "pause",
+      "unit_key": "f01s013-002"
+    },
+    {
+      "start": 11.398,
+      "end": 13.397,
+      "text": "আর একটি গূঢ় কারণ ছিল।",
+      "split": "position",
+      "unit_key": "f01s013-002"
+    },
+    {
+      "start": 13.397,
+      "end": 14.044,
+      "text": "তাহা একটু",
+      "split": "pause",
+      "unit_key": "f01s013-003"
+    },
+    {
+      "start": 14.22,
+      "end": 16.437,
+      "text": "বিবৃত করিয়া বলা আবশ্যক।",
+      "split": "position",
+      "unit_key": "f01s013-003"
+    },
+    {
+      "start": 17.461,
+      "end": 20.323,
+      "text": "আমি বড়মানুষের ছেলে হইয়াও যথাকালে এম্‌,",
+      "split": "pause",
+      "unit_key": "f01s013-004"
+    },
+    {
+      "start": 20.475,
+      "end": 20.863,
+      "text": "এ,",
+      "split": "pause",
+      "unit_key": "f01s013-004"
+    },
+    {
+      "start": 21.016,
+      "end": 22.093,
+      "text": "পাস্‌ করিয়াছি,",
+      "split": "pause",
+      "unit_key": "f01s013-004"
+    },
+    {
+      "start": 22.75,
+      "end": 24.109,
+      "text": "যৌবন সত্ত্বেও কোন",
+      "split": "pause",
+      "unit_key": "f01s013-004"
+    },
+    {
+      "start": 24.301,
+      "end": 27.556,
+      "text": "প্রকার কুসংসর্গ কুৎসিত আমোদে যোগ দিই নাই,",
+      "split": "position",
+      "unit_key": "f01s013-004"
+    },
+    {
+      "start": 27.556,
+      "end": 34.976,
+      "text": "এবং অভিভাবকের মৃত্যুর পরে স্বয়ং কর্ত্তা হইয়াও আমার স্বভাবের কোন প্রকার বিকৃতি উপস্থিত হয় নাই।",
+      "split": "pause",
+      "unit_key": "f01s013-005"
+    },
+    {
+      "start": 34.976,
+      "end": 35.603,
+      "text": "তাহা ছাড়া",
+      "split": "pause",
+      "unit_key": "f01s013-006"
+    },
+    {
+      "start": 35.801,
+      "end": 37.485,
+      "text": "চেহারাটা এমন যে,",
+      "split": "position",
+      "unit_key": "f01s013-006"
+    },
+    {
+      "start": 37.688,
+      "end": 41.588,
+      "text": "তাহাকে আমি নিজ মুখে সুশ্রী বলিলে অহঙ্কার হইতে পারে কিন্তু",
+      "split": "pause",
+      "unit_key": "f01s013-006"
+    },
+    {
+      "start": 42.172,
+      "end": 43.541,
+      "text": "মিথ্যাবাদ হয় না।",
+      "split": "position",
+      "unit_key": "f01s013-006"
+    }
+  ],
+  "breaths": [
+    {
+      "start": 3.069,
+      "end": 3.258,
+      "unit_key": "f01s013-002"
+    },
+    {
+      "start": 5.442,
+      "end": 5.599,
+      "unit_key": "f01s013-002"
+    },
+    {
+      "start": 6.961,
+      "end": 7.453,
+      "unit_key": "f01s013-002"
+    },
+    {
+      "start": 11.118,
+      "end": 11.398,
+      "unit_key": "f01s013-002"
+    },
+    {
+      "start": 14.044,
+      "end": 14.22,
+      "unit_key": "f01s013-003"
+    },
+    {
+      "start": 24.109,
+      "end": 24.301,
+      "unit_key": "f01s013-004"
+    },
+    {
+      "start": 35.603,
+      "end": 35.801,
+      "unit_key": "f01s013-006"
+    },
+    {
+      "start": 41.588,
+      "end": 42.172,
+      "unit_key": "f01s013-006"
+    }
+  ],
+  "boundaries": [
+    {
+      "unit_key": "f01s013-001",
+      "start": 0.85,
+      "end": 2.687
+    },
+    {
+      "unit_key": "f01s013-002",
+      "start": 2.687,
+      "end": 13.397
+    },
+    {
+      "unit_key": "f01s013-003",
+      "start": 13.397,
+      "end": 16.437
+    },
+    {
+      "unit_key": "f01s013-004",
+      "start": 17.461,
+      "end": 27.556
+    },
+    {
+      "unit_key": "f01s013-005",
+      "start": 27.556,
+      "end": 34.976
+    },
+    {
+      "unit_key": "f01s013-006",
+      "start": 34.976,
+      "end": 43.541
+    }
+  ],
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "length_s": 45.541,
+  "speech_start": 0.85,
+  "speech_end": 43.541,
+  "lead_in_s": 0.85,
+  "tail_s": 2.0,
+  "r9_lead_in_ok": true,
+  "voice_sha256": "8db7da08d086feef1142cfd79bfa0b79df4e3e79e1324d2366382fc9e729e6de",
+  "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
+  "threshold_db": -38.0,
+  "min_pause_s": 0.15
+}

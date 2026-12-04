@@ -1,0 +1,84 @@
+{
+  "schema": "earnalism.audiovisual-scene-voice.v1",
+  "scene": "f01s001",
+  "target": "film-01",
+  "job_id": "narration-elevenlabs-4c5a4e84",
+  "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+  "quality_score": 74.1,
+  "units": [
+    {
+      "unit_key": "f01s001-001",
+      "source_job_id": "narration-elevenlabs-4c5a4e84",
+      "wav_sha256": "ae5c5c89125c31687a8c7d4ab3c632bbae4b1f4f4c5d83104bade3dd93b3c0ca",
+      "text_sha256": "5e38e0782aff40d373234febad5ecb7490de11d896ae083f8a0ff73b74f77fe6",
+      "start": 0.85,
+      "end": 2.390687,
+      "replaced": false
+    },
+    {
+      "unit_key": "f01s001-002",
+      "source_job_id": "narration-elevenlabs-4c5a4e84",
+      "wav_sha256": "0175674d4b3b2231ae42d1287566a238d816871cd67048a21ec8ba8e85f800b1",
+      "text_sha256": "af0e03670b8c864c2208aa1c16f5a9b7fd2c7365f716e994ccabcf7f27171562",
+      "start": 2.390687,
+      "end": 8.345708,
+      "replaced": false
+    },
+    {
+      "unit_key": "f01s001-003",
+      "source_job_id": "narration-elevenlabs-4c5a4e84",
+      "wav_sha256": "fc79e0c6603b442f8f2f715661b34ac8e2c2283f0cd9c8f28b7c960c7ad9ef57",
+      "text_sha256": "cd6fce9e93568f7d0eb721a33432d4c0206e43369bcf33fc6cd04e69f6dd7014",
+      "start": 8.345708,
+      "end": 12.480708,
+      "replaced": false
+    },
+    {
+      "unit_key": "f01s001-004",
+      "source_job_id": "narration-elevenlabs-4c5a4e84",
+      "wav_sha256": "d4bf97285ea9883282317c7f06988545865e85a9a56b42dde64e6e64e2841645",
+      "text_sha256": "3e946514cc1e3668a8edf4fdd7ee89b8fa045feb2edd94d9ee8140eae328ce70",
+      "start": 12.480708,
+      "end": 28.345729,
+      "replaced": false
+    },
+    {
+      "unit_key": "f01s001-005",
+      "source_job_id": "narration-elevenlabs-4c5a4e84",
+      "wav_sha256": "83e53e6d2d7cb40d7d6b66528fa6768492f10381de94f96e56f79aec4480af46",
+      "text_sha256": "c8fd3fe57ba16daf4a3f8ace45ad5b092cd983d570a345c6d5c2db2ce05925f4",
+      "start": 29.127729,
+      "end": 40.322729,
+      "replaced": false
+    },
+    {
+      "unit_key": "f01s001-006",
+      "source_job_id": "narration-elevenlabs-4c5a4e84",
+      "wav_sha256": "d8df3e435d74f286e224a04f81f79d3a8afbc93b8e2317ce388e36f679665617",
+      "text_sha256": "58cb39fee1ddb8ae6d1c65fd879f4863166ce84a896c3828a54ad2974c5f98a6",
+      "start": 40.322729,
+      "end": 46.17775,
+      "replaced": false
+    },
+    {
+      "unit_key": "f01s001-007",
+      "source_job_id": "narration-elevenlabs-4c5a4e84",
+      "wav_sha256": "fbe27c19a1c4b65e57cf7ffeaf8a5e0aebd2663a73418400676507fdf13a5802",
+      "text_sha256": "afce09933e84a0dd9239915ae012dcd68699056f4e439b89e4abac6d93c65be2",
+      "start": 46.17775,
+      "end": 59.641625,
+      "replaced": false
+    }
+  ],
+  "lead_in_s": 0.85,
+  "tail_s": 2.0,
+  "rate": 48000,
+  "room_tone": {
+    "dbfs": -61.74,
+    "fade_ms": 10,
+    "smooth_ms": 0.5
+  },
+  "track_sha256": "f677ad534ba2eff21bfb44742fdf855141083eb28baaba94dd02d64bc4b25fbc",
+  "wav_sha256": "d824ab2d3c1324043b99b7d31988e63c0b9765d0539319c2d7d10fb95171d3ef",
+  "method": "eav.cli scene-voice: cli._measured_track sliced at unit edges (scenevoice.slice_scene)"
+}

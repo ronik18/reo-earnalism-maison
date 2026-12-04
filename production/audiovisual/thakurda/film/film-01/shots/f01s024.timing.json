@@ -1,0 +1,168 @@
+{
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "scene": "f01s024",
+  "source": "scene_voice",
+  "timing": [
+    {
+      "start": 0.85,
+      "end": 3.157,
+      "text": "কোথায় গেল আমার হাস্যাবেগ!",
+      "split": "pause",
+      "unit_key": "f01s024-001"
+    },
+    {
+      "start": 3.157,
+      "end": 5.243,
+      "text": "আমি যে কাজটি করিয়াছি তাহার",
+      "split": "pause",
+      "unit_key": "f01s024-002"
+    },
+    {
+      "start": 5.616,
+      "end": 8.051,
+      "text": "মধ্যে কৌতুক ছাড়া আর যে কিছু ছিল এতক্ষণ",
+      "split": "position",
+      "unit_key": "f01s024-002"
+    },
+    {
+      "start": 8.956,
+      "end": 10.851,
+      "text": "তাহা আমার মাথায় আসে নাই—",
+      "split": "position",
+      "unit_key": "f01s024-002"
+    },
+    {
+      "start": 11.879,
+      "end": 18.057,
+      "text": "হঠাৎ দেখিলাম অত্যন্ত কোমল স্থানে অত্যন্ত কঠিন আঘাত করিয়াছি;",
+      "split": "pause",
+      "unit_key": "f01s024-002"
+    },
+    {
+      "start": 18.057,
+      "end": 24.502,
+      "text": "হঠাৎ আমার কৃত কার্য্যের বীভৎস নিষ্ঠুরতা আমার সম্মুখে দেদীপ্যমান হইয়া উঠিল—",
+      "split": "pause",
+      "unit_key": "f01s024-003"
+    },
+    {
+      "start": 25.112,
+      "end": 25.255,
+      "text": "লজ্জায়",
+      "split": "pause",
+      "unit_key": "f01s024-003"
+    },
+    {
+      "start": 25.422,
+      "end": 28.793,
+      "text": "এবং অনুতাপে পদাহত কুক্কুরের ন্যায় ঘর",
+      "split": "position",
+      "unit_key": "f01s024-003"
+    },
+    {
+      "start": 29.087,
+      "end": 32.202,
+      "text": "হইতে নিঃশব্দে বাহির হইয়া গেলাম।",
+      "split": "position",
+      "unit_key": "f01s024-003"
+    },
+    {
+      "start": 32.202,
+      "end": 35.557,
+      "text": "বৃদ্ধ আমার কাছে কি দোষ করিয়াছিল?",
+      "split": "pause",
+      "unit_key": "f01s024-004"
+    },
+    {
+      "start": 35.557,
+      "end": 36.201,
+      "text": "তাহার",
+      "split": "pause",
+      "unit_key": "f01s024-005"
+    },
+    {
+      "start": 36.372,
+      "end": 40.572,
+      "text": "নিরীহ অহঙ্কার ত কখন কোন প্রাণীকে আঘাত করে নাই।",
+      "split": "position",
+      "unit_key": "f01s024-005"
+    },
+    {
+      "start": 40.572,
+      "end": 44.572,
+      "text": "আমার অহঙ্কার কেন এমন হিংস্রমুর্ত্তি ধারণ করিল?",
+      "split": "pause",
+      "unit_key": "f01s024-006"
+    }
+  ],
+  "breaths": [
+    {
+      "start": 5.243,
+      "end": 5.616,
+      "unit_key": "f01s024-002"
+    },
+    {
+      "start": 8.051,
+      "end": 8.956,
+      "unit_key": "f01s024-002"
+    },
+    {
+      "start": 25.255,
+      "end": 25.422,
+      "unit_key": "f01s024-003"
+    },
+    {
+      "start": 28.793,
+      "end": 29.087,
+      "unit_key": "f01s024-003"
+    },
+    {
+      "start": 36.201,
+      "end": 36.372,
+      "unit_key": "f01s024-005"
+    }
+  ],
+  "boundaries": [
+    {
+      "unit_key": "f01s024-001",
+      "start": 0.85,
+      "end": 3.157
+    },
+    {
+      "unit_key": "f01s024-002",
+      "start": 3.157,
+      "end": 18.057
+    },
+    {
+      "unit_key": "f01s024-003",
+      "start": 18.057,
+      "end": 32.202
+    },
+    {
+      "unit_key": "f01s024-004",
+      "start": 32.202,
+      "end": 35.557
+    },
+    {
+      "unit_key": "f01s024-005",
+      "start": 35.557,
+      "end": 40.572
+    },
+    {
+      "unit_key": "f01s024-006",
+      "start": 40.572,
+      "end": 44.572
+    }
+  ],
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "length_s": 46.572,
+  "speech_start": 0.85,
+  "speech_end": 44.572,
+  "lead_in_s": 0.85,
+  "tail_s": 2.0,
+  "r9_lead_in_ok": true,
+  "voice_sha256": "d51a5371811787fb3bcc03e5470e2671d546064e4757595da88ed3e391de1c71",
+  "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
+  "threshold_db": -38.0,
+  "min_pause_s": 0.15
+}

@@ -247,6 +247,37 @@ class SceneVoiceElevenTest(_Gate):
             e = ex
         self.assertIn("current narration", str(e))
 
+    def test_scene_voice_accept_score_is_the_owners_exact_score_only(self):
+        """Owner amendment, 4 Dec 2026: scene-voice honours --accept-score for the exact current score of these takes,
+        records it for film-estimate, and never waives a failed voicecheck."""
+        rec, job, job_id, man = self.v2()
+        digest = self.approve(job_id)
+        self.v2_file(job_id, digest)
+        path = self.root / "record.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for e_ in data["events"]:
+            if (e_["stage"], e_["result"]) == ("quality", "scored"):
+                e_["detail"]["score"] = 79.0
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        gate = lambda **kw: cli._approved_take_set(Record.load(self.root), job_id, 1, **kw)
+        with self.assertRaises(cli.Stop) as e:
+            gate()
+        self.assertEqual(e.exception.code, 5)
+        self.assertIn("--accept-score 79.0", e.exception.next_action)
+        with self.assertRaises(cli.Stop) as e:
+            gate(accept_score=78.0)          # not the current score
+        self.assertIn("is not the current score", str(e.exception))
+        self.assertEqual(gate(accept_score=79.0)["digest"], digest)
+        ev = [x for x in Record.load(self.root).data["events"]
+              if (x["stage"], x["result"]) == ("quality", "accepted")][-1]["detail"]
+        self.assertEqual((ev["command"], ev["score"], ev["takes_set_sha256"]), ("scene-voice film-01", 79.0, digest))
+        self.assertEqual(gate()["digest"], digest)   # film-estimate reads the recorded acceptance, no flag
+        # other takes than the accepted ones: the acceptance does not carry over
+        wav = sorted((self.root / "narration" / job_id).glob("*.wav"))[0]
+        wav.write_bytes(wav.read_bytes()[:-200] + b"\0" * 200)
+        with self.assertRaises(cli.Stop):
+            gate()
+
     def test_eleven_job_needs_the_v2_approval_with_a_full_listen(self):
         """I2 (review of Tasks 3-4; design §10): an ElevenLabs job is cut only on the owner's v2 approval file with
         listened_in_full true naming this job and the full digest; an OWNER_TASKS line alone, a v1 file or a v2

@@ -1,0 +1,113 @@
+{
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "scene": "f01s017",
+  "source": "scene_voice",
+  "timing": [
+    {
+      "start": 0.85,
+      "end": 3.62,
+      "text": "শুনিয়া আমার বড় রাগ হইল।",
+      "split": "pause",
+      "unit_key": "f01s017-001"
+    },
+    {
+      "start": 3.62,
+      "end": 7.68,
+      "text": "সে রাগ অনেক দিন পর্যন্ত আমার মনের মধ্যে ছিল— কেবল ভাল ছেলে",
+      "split": "pause",
+      "unit_key": "f01s017-002"
+    },
+    {
+      "start": 8.209,
+      "end": 10.23,
+      "text": "বলিয়াই চুপচাপ করিয়াছিলাম।",
+      "split": "position",
+      "unit_key": "f01s017-002"
+    },
+    {
+      "start": 10.23,
+      "end": 11.643,
+      "text": "যেমন বজ্রের সঙ্গে বিদ্যুৎ",
+      "split": "pause",
+      "unit_key": "f01s017-003"
+    },
+    {
+      "start": 12.443,
+      "end": 18.665,
+      "text": "থাকে, তেমনি আমার চরিত্রে রাগের সঙ্গে সঙ্গে একটা কৌতুকপ্রিয়তা জড়িত ছিল।",
+      "split": "position",
+      "unit_key": "f01s017-003"
+    },
+    {
+      "start": 18.665,
+      "end": 20.388,
+      "text": "বৃদ্ধকে শুদ্ধমাত্র",
+      "split": "pause",
+      "unit_key": "f01s017-004"
+    },
+    {
+      "start": 21.388,
+      "end": 25.375,
+      "text": "নিপীড়ন করা আমার দ্বারা সম্ভব হইত না—",
+      "split": "position",
+      "unit_key": "f01s017-004"
+    },
+    {
+      "start": 25.969,
+      "end": 35.25,
+      "text": "কিন্তু একদিন হঠাৎ এমন একটা কৌতুকাবহ প্ল্যান্ মাথায় উদয় হইল, যে, সেটা কাজে খাটাইবার প্রলোভন সম্বরণ করিতে পারিলাম না।",
+      "split": "pause",
+      "unit_key": "f01s017-004"
+    }
+  ],
+  "breaths": [
+    {
+      "start": 7.68,
+      "end": 8.209,
+      "unit_key": "f01s017-002"
+    },
+    {
+      "start": 11.643,
+      "end": 12.443,
+      "unit_key": "f01s017-003"
+    },
+    {
+      "start": 20.388,
+      "end": 21.388,
+      "unit_key": "f01s017-004"
+    }
+  ],
+  "boundaries": [
+    {
+      "unit_key": "f01s017-001",
+      "start": 0.85,
+      "end": 3.62
+    },
+    {
+      "unit_key": "f01s017-002",
+      "start": 3.62,
+      "end": 10.23
+    },
+    {
+      "unit_key": "f01s017-003",
+      "start": 10.23,
+      "end": 18.665
+    },
+    {
+      "unit_key": "f01s017-004",
+      "start": 18.665,
+      "end": 35.25
+    }
+  ],
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "length_s": 37.25,
+  "speech_start": 0.85,
+  "speech_end": 35.25,
+  "lead_in_s": 0.85,
+  "tail_s": 2.0,
+  "r9_lead_in_ok": true,
+  "voice_sha256": "76707b1e50c2912808e169edf466d61b079b08a2ecb7fab0c04b69278bac45ba",
+  "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
+  "threshold_db": -38.0,
+  "min_pause_s": 0.15
+}

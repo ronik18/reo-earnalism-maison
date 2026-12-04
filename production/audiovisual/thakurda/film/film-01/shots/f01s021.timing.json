@@ -1,0 +1,180 @@
+{
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "scene": "f01s021",
+  "source": "scene_voice",
+  "timing": [
+    {
+      "start": 0.85,
+      "end": 6.069,
+      "text": "সেখানে চৌকির উপরে তাঁহার একমাত্র বহুমূল্য শালটি পাতিয়া রাখিয়াছিলেন",
+      "split": "pause",
+      "unit_key": "f01s021-001"
+    },
+    {
+      "start": 6.732,
+      "end": 13.87,
+      "text": "তাহারই উপর কৃত্রিম ছোটলাটকে বসাইয়া উর্দ্দুভাষায় এক অতি বিনীত সুদীর্ঘ বক্তৃতা পাঠ করিলেন,",
+      "split": "position",
+      "unit_key": "f01s021-001"
+    },
+    {
+      "start": 13.87,
+      "end": 19.006,
+      "text": "এবং নজরের স্বরূপে স্বর্ণ রেকাবীতে তাঁহাদের বহুকষ্টরক্ষিত",
+      "split": "pause",
+      "unit_key": "f01s021-002"
+    },
+    {
+      "start": 19.172,
+      "end": 22.605,
+      "text": "কুলক্রমাগত এক আস্‌রফির মালা ধরিলেন।",
+      "split": "position",
+      "unit_key": "f01s021-002"
+    },
+    {
+      "start": 22.605,
+      "end": 26.981,
+      "text": "প্রাচীন ভৃত্য গণেশ গোলাপপাশ এবং আতরদান লইয়া",
+      "split": "pause",
+      "unit_key": "f01s021-003"
+    },
+    {
+      "start": 27.278,
+      "end": 28.13,
+      "text": "উপস্থিত ছিল।",
+      "split": "position",
+      "unit_key": "f01s021-003"
+    },
+    {
+      "start": 29.044,
+      "end": 33.476,
+      "text": "কৈলাস বাবু বারম্বার আক্ষেপ করিতে লাগিলেন যে, তাঁহাদের নয়নজাড়ের",
+      "split": "pause",
+      "unit_key": "f01s021-004"
+    },
+    {
+      "start": 33.782,
+      "end": 36.011,
+      "text": "বাড়িতে হজুর বাহাদুরের পদধূলি",
+      "split": "position",
+      "unit_key": "f01s021-004"
+    },
+    {
+      "start": 36.163,
+      "end": 37.513,
+      "text": "পড়িলে তাঁহাদের",
+      "split": "position",
+      "unit_key": "f01s021-004"
+    },
+    {
+      "start": 37.825,
+      "end": 40.244,
+      "text": "যথাসাধ্য যথোচিত আতিথ্যের আয়োজন করিতে",
+      "split": "position",
+      "unit_key": "f01s021-004"
+    },
+    {
+      "start": 40.619,
+      "end": 41.0,
+      "text": "পারিতেন—",
+      "split": "position",
+      "unit_key": "f01s021-004"
+    },
+    {
+      "start": 41.0,
+      "end": 42.448,
+      "text": "কলিকাতায় তিনি প্রবাসী—",
+      "split": "pause",
+      "unit_key": "f01s021-005"
+    },
+    {
+      "start": 43.209,
+      "end": 47.088,
+      "text": "এখানে তিনি জলহীন মীনের ন্যায় সর্ব্ব বিষয়েই অক্ষম—",
+      "split": "pause",
+      "unit_key": "f01s021-005"
+    },
+    {
+      "start": 47.8,
+      "end": 48.285,
+      "text": "ইত্যাদি।",
+      "split": "pause",
+      "unit_key": "f01s021-005"
+    }
+  ],
+  "breaths": [
+    {
+      "start": 6.069,
+      "end": 6.732,
+      "unit_key": "f01s021-001"
+    },
+    {
+      "start": 19.006,
+      "end": 19.172,
+      "unit_key": "f01s021-002"
+    },
+    {
+      "start": 26.981,
+      "end": 27.278,
+      "unit_key": "f01s021-003"
+    },
+    {
+      "start": 33.476,
+      "end": 33.782,
+      "unit_key": "f01s021-004"
+    },
+    {
+      "start": 36.011,
+      "end": 36.163,
+      "unit_key": "f01s021-004"
+    },
+    {
+      "start": 37.513,
+      "end": 37.825,
+      "unit_key": "f01s021-004"
+    },
+    {
+      "start": 40.244,
+      "end": 40.619,
+      "unit_key": "f01s021-004"
+    }
+  ],
+  "boundaries": [
+    {
+      "unit_key": "f01s021-001",
+      "start": 0.85,
+      "end": 13.87
+    },
+    {
+      "unit_key": "f01s021-002",
+      "start": 13.87,
+      "end": 22.605
+    },
+    {
+      "unit_key": "f01s021-003",
+      "start": 22.605,
+      "end": 28.13
+    },
+    {
+      "unit_key": "f01s021-004",
+      "start": 29.044,
+      "end": 41.0
+    },
+    {
+      "unit_key": "f01s021-005",
+      "start": 41.0,
+      "end": 48.285
+    }
+  ],
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "length_s": 50.285,
+  "speech_start": 0.85,
+  "speech_end": 48.285,
+  "lead_in_s": 0.85,
+  "tail_s": 2.0,
+  "r9_lead_in_ok": true,
+  "voice_sha256": "fdea9c1ea20c01c097bf7a1dd7002a44503238376dafe870e6e343168a2b3754",
+  "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
+  "threshold_db": -38.0,
+  "min_pause_s": 0.15
+}

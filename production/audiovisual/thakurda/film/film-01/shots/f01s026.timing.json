@@ -1,0 +1,168 @@
+{
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "scene": "f01s026",
+  "source": "scene_voice",
+  "timing": [
+    {
+      "start": 0.85,
+      "end": 3.25,
+      "text": "সমস্ত রাত্রি নিদ্রা হইল না।",
+      "split": "pause",
+      "unit_key": "f01s026-001"
+    },
+    {
+      "start": 3.25,
+      "end": 12.574,
+      "text": "পরদিন প্রত্যুষে বৃদ্ধের সমস্ত অপহৃত বহুমূল্য দ্রব্যগুলি লইয়া চোরের ন্যায় চুপি চুপি ঠাকুর্দ্দার বাসায় গিয়া",
+      "split": "pause",
+      "unit_key": "f01s026-002"
+    },
+    {
+      "start": 13.313,
+      "end": 14.447,
+      "text": "প্রবেশ করিলাম-ইচ্ছা",
+      "split": "position",
+      "unit_key": "f01s026-002"
+    },
+    {
+      "start": 14.614,
+      "end": 20.025,
+      "text": "ছিল কাহাকেও কিছু না বলিয়া গোপনে চাকরের হাতে সমস্ত দিয়া আসিব।",
+      "split": "position",
+      "unit_key": "f01s026-002"
+    },
+    {
+      "start": 20.025,
+      "end": 24.527,
+      "text": "চাকরকে দেখিতে না পাইয়া ইতস্ততঃ করিতেছি এমন সময়",
+      "split": "pause",
+      "unit_key": "f01s026-003"
+    },
+    {
+      "start": 24.811,
+      "end": 30.22,
+      "text": "অদূরবর্ত্তী ঘরে বৃদ্ধের সহিত বালিকার কথোপকথন শুনিতে পাইলাম।",
+      "split": "position",
+      "unit_key": "f01s026-003"
+    },
+    {
+      "start": 30.22,
+      "end": 34.285,
+      "text": "বালিকা সুমিষ্ট সস্নেহ স্বরে জিজ্ঞাসা করিতেছিল,",
+      "split": "pause",
+      "unit_key": "f01s026-004"
+    },
+    {
+      "start": 34.881,
+      "end": 35.746,
+      "text": "দাদা মশায়,",
+      "split": "pause",
+      "unit_key": "f01s026-004"
+    },
+    {
+      "start": 36.019,
+      "end": 38.224,
+      "text": "কাল লাট সাহেব তোমাকে কি বল্লেন?",
+      "split": "pause",
+      "unit_key": "f01s026-004"
+    },
+    {
+      "start": 38.963,
+      "end": 39.662,
+      "text": "ঠাকুর্দ্দা",
+      "split": "pause",
+      "unit_key": "f01s026-005"
+    },
+    {
+      "start": 39.817,
+      "end": 46.954,
+      "text": "অত্যন্ত হর্ষিত চিত্তে লাট সাহেবের মুখে প্রাচীন নয়নজোড় বংশের বিস্তর কাল্পনিক",
+      "split": "position",
+      "unit_key": "f01s026-005"
+    },
+    {
+      "start": 47.135,
+      "end": 49.258,
+      "text": "গুণানুবাদ বসাইতেছিলেন।",
+      "split": "position",
+      "unit_key": "f01s026-005"
+    },
+    {
+      "start": 49.258,
+      "end": 53.603,
+      "text": "বালিকা তাহাই শুনিয়া মহোৎসাহ প্রকাশ করিতেছিল।",
+      "split": "pause",
+      "unit_key": "f01s026-006"
+    }
+  ],
+  "breaths": [
+    {
+      "start": 12.574,
+      "end": 13.313,
+      "unit_key": "f01s026-002"
+    },
+    {
+      "start": 14.447,
+      "end": 14.614,
+      "unit_key": "f01s026-002"
+    },
+    {
+      "start": 24.527,
+      "end": 24.811,
+      "unit_key": "f01s026-003"
+    },
+    {
+      "start": 39.662,
+      "end": 39.817,
+      "unit_key": "f01s026-005"
+    },
+    {
+      "start": 46.954,
+      "end": 47.135,
+      "unit_key": "f01s026-005"
+    }
+  ],
+  "boundaries": [
+    {
+      "unit_key": "f01s026-001",
+      "start": 0.85,
+      "end": 3.25
+    },
+    {
+      "unit_key": "f01s026-002",
+      "start": 3.25,
+      "end": 20.025
+    },
+    {
+      "unit_key": "f01s026-003",
+      "start": 20.025,
+      "end": 30.22
+    },
+    {
+      "unit_key": "f01s026-004",
+      "start": 30.22,
+      "end": 38.224
+    },
+    {
+      "unit_key": "f01s026-005",
+      "start": 38.963,
+      "end": 49.258
+    },
+    {
+      "unit_key": "f01s026-006",
+      "start": 49.258,
+      "end": 53.603
+    }
+  ],
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "length_s": 55.603,
+  "speech_start": 0.85,
+  "speech_end": 53.603,
+  "lead_in_s": 0.85,
+  "tail_s": 2.0,
+  "r9_lead_in_ok": true,
+  "voice_sha256": "326538da1a4f66ebb4c9efd719cb3a0da5f9406411205f4c429ddfa1cb91eb77",
+  "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
+  "threshold_db": -38.0,
+  "min_pause_s": 0.15
+}

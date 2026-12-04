@@ -17072,6 +17072,678 @@
       },
       "path": "maison/audiovisual-clearance-evidence.draft.json",
       "sha256": "876a9102d0095476e4c5af44b4c23458802f97b4476ecd09c38055ac6011cd8e"
+    },
+    {
+      "bytes": 5917674,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s001",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s001.wav",
+      "sha256": "d824ab2d3c1324043b99b7d31988e63c0b9765d0539319c2d7d10fb95171d3ef"
+    },
+    {
+      "bytes": 6478,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s001",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s001.timing.json",
+      "sha256": "661af9c46e21c473e559c37c981564d4623ed55647a2cf7f4f6d921ff8fe48aa"
+    },
+    {
+      "bytes": 5160270,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s002",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s002.wav",
+      "sha256": "f9c787584b6e7ebc51c4f8aaf4d94a8b92d9ff912ee6a42535f68b434121ef7d"
+    },
+    {
+      "bytes": 5537,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s002",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s002.timing.json",
+      "sha256": "2851b80a2d7bdff6a9dc8a18023a4c66f04e34a8798d99940199bf734bf6bb82"
+    },
+    {
+      "bytes": 6686288,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s003",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s003.wav",
+      "sha256": "aa1ed282598ac546036cef7062ef481c092701ca9081e95e224b2b4e5b3bf2ee"
+    },
+    {
+      "bytes": 8310,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s003",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s003.timing.json",
+      "sha256": "2adf55a738b5bfe86b7dc0fbd2da376bee4e1ca5c15ac0585d1d301db135847e"
+    },
+    {
+      "bytes": 6120184,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s004",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s004.wav",
+      "sha256": "0fbf3eb7c8525f9b16e5dee56f253c9045e243ba14a2017e656f06c9af74a561"
+    },
+    {
+      "bytes": 5532,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s004",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s004.timing.json",
+      "sha256": "459123b612dd3b43ae0a0c6f8adeebc4c1329b334f360bf731e877ea72c1326b"
+    },
+    {
+      "bytes": 8696590,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s005",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s005.wav",
+      "sha256": "10b4826a2a060e9943b82dc27a55de091b6c28e6bc670e8885188719d2dd1354"
+    },
+    {
+      "bytes": 10053,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s005",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s005.timing.json",
+      "sha256": "c98e2f99601b188d664d2662a092fe2721170d16fa10dd1ce646d26b06653ab6"
+    },
+    {
+      "bytes": 4013840,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s006",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s006.wav",
+      "sha256": "2074af523cb7b2bfa39914c44bb58310b2b6813cba09178d608aff12e5b3a30b"
+    },
+    {
+      "bytes": 4659,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s006",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s006.timing.json",
+      "sha256": "f50fb5934d986aec41fe4e7967b9ba9e63cb0ccdb11fe2d1a20ce4da63501e1e"
+    },
+    {
+      "bytes": 4568640,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s007",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s007.wav",
+      "sha256": "a114cbf18246509df5b3c17c4d57c35271c6845e618a35e2bb86776e8b4080d0"
+    },
+    {
+      "bytes": 5193,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s007",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s007.timing.json",
+      "sha256": "5f6a59afc5c4f515786b0df72cd3179a3e307f695090efe4ed8e279d525a3c07"
+    },
+    {
+      "bytes": 4167600,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s008",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s008.wav",
+      "sha256": "ba859b15cdbdcc88723fdd66e491ccd80bc39aa078883e4bbc64a529b0f358cb"
+    },
+    {
+      "bytes": 4531,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s008",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s008.timing.json",
+      "sha256": "db7cf28bccff5cd215cec4688ec5fc525f45e61bb93cab6058693ab712e2003b"
+    },
+    {
+      "bytes": 5051810,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s009",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s009.wav",
+      "sha256": "564ea17226db50d1d14e9739a824638c043aec9d7994c543cc4f0c86bd622868"
+    },
+    {
+      "bytes": 5524,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s009",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s009.timing.json",
+      "sha256": "bac49d4b30c74cf70cedec538467bafc71a91071c6be0da36f7d7b24dd6702cf"
+    },
+    {
+      "bytes": 7966382,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s010",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s010.wav",
+      "sha256": "b6b756fe6244d869f15579dbc3cf71cb3da501c2e6595ac2bbff8cc20789bab6"
+    },
+    {
+      "bytes": 8724,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s010",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s010.timing.json",
+      "sha256": "c20807784a9d7b118617c87ead083a90fe6644f058be73d7f87183613506e7da"
+    },
+    {
+      "bytes": 8107766,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s011",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s011.wav",
+      "sha256": "fe42eba2d391ba3e5f1c4ea815a1df54b5406d10cb3f9529204646cdee082be8"
+    },
+    {
+      "bytes": 8612,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s011",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s011.timing.json",
+      "sha256": "7328f6346e261eb10abb79cd6ac3c810f50190c0e2b39ba3f230610636d2fc04"
+    },
+    {
+      "bytes": 6763236,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s012",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s012.wav",
+      "sha256": "7f582bf6ac973dad6be4863f7baebd88e96409a33148a790fb5e6b21b21fb074"
+    },
+    {
+      "bytes": 6622,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s012",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s012.timing.json",
+      "sha256": "a59c3a027a51fc057b294b692bd29dce2eb1ac2daf07ba1e178ab0bda54798f8"
+    },
+    {
+      "bytes": 4372036,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s013",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s013.wav",
+      "sha256": "8db7da08d086feef1142cfd79bfa0b79df4e3e79e1324d2366382fc9e729e6de"
+    },
+    {
+      "bytes": 5973,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s013",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s013.timing.json",
+      "sha256": "068dd14259868aeb6daa891537f01fe7e1e0fd30af47d021309f8653fc7f40a4"
+    },
+    {
+      "bytes": 4531854,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s014",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s014.wav",
+      "sha256": "9f78ed979b44cf0855fbd62afec3d226926f5516546d7205f53c1a95d6effac4"
+    },
+    {
+      "bytes": 4663,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s014",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s014.timing.json",
+      "sha256": "e6eb5aa331024d3f952e9bdd7b4d19d52fe05f7302ed5016602a2d0d8aa17a1a"
+    },
+    {
+      "bytes": 5020182,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s015",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s015.wav",
+      "sha256": "2a188b6f56d8da203980fb12b56abb2a990dcc9c7ea80d48ea0b4befa6096c01"
+    },
+    {
+      "bytes": 6377,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s015",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s015.timing.json",
+      "sha256": "16224a186fe3e1d7a0c0e77c07fc047b1c8d7f361f5fd8d26b7c8597c28bef1a"
+    },
+    {
+      "bytes": 4668944,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s016",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s016.wav",
+      "sha256": "61ad0a17620d8e6d9759e5bd7152fcef515c8b580a1a123a25d5605fdd729469"
+    },
+    {
+      "bytes": 6191,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s016",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s016.timing.json",
+      "sha256": "d00e05638a15260531bcbe9f0b8de3256e382d5d6aff2f508e9ee2a750fa932f"
+    },
+    {
+      "bytes": 3576080,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s017",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s017.wav",
+      "sha256": "76707b1e50c2912808e169edf466d61b079b08a2ecb7fab0c04b69278bac45ba"
+    },
+    {
+      "bytes": 3600,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s017",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s017.timing.json",
+      "sha256": "46ff68d1d5af292a55da43d08aaf2662ca78eb6ca37a23dddf6f5623761bbcce"
+    },
+    {
+      "bytes": 6353534,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s018",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s018.wav",
+      "sha256": "b557c8a1b2850f5409c4fac26fa76371d29d7aa1052c6413044c3529c541b5b4"
+    },
+    {
+      "bytes": 7413,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s018",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s018.timing.json",
+      "sha256": "bb9753672f477497b54396b684411e1d6af06d660673498b089eec5c824ade54"
+    },
+    {
+      "bytes": 6845788,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s019",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s019.wav",
+      "sha256": "28c212b7f84640fe3eb96c74ab9caf3bb876444ee3f6b27086d41f8910d8bece"
+    },
+    {
+      "bytes": 8559,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s019",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s019.timing.json",
+      "sha256": "6b318cc83aada3e9b4e52f91d160cc9aa4a6a91d428a7ab5c6ad01eaf5c8ee9d"
+    },
+    {
+      "bytes": 6176354,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s020",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s020.wav",
+      "sha256": "52da64ba685b9693ef1cc6aa3a71e41f0d53084df680d66d17d3c0931f596d2a"
+    },
+    {
+      "bytes": 5856,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s020",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s020.timing.json",
+      "sha256": "c20036b137cddf05843129a1b17f62bbcec68caad5ac38b458f62e22c8d058e2"
+    },
+    {
+      "bytes": 4827446,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s021",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s021.wav",
+      "sha256": "fdea9c1ea20c01c097bf7a1dd7002a44503238376dafe870e6e343168a2b3754"
+    },
+    {
+      "bytes": 5316,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s021",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s021.timing.json",
+      "sha256": "bebfdc2b9d3788881fa15ac4baa3949b07c6fb8c5ffb4f2339673b89f12ed28e"
+    },
+    {
+      "bytes": 5852528,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s022",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s022.wav",
+      "sha256": "5be4d938372eb438e24b2e4394f0f5a6b99814c94d0c48c0f2c9b31c6cd02d37"
+    },
+    {
+      "bytes": 6139,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s022",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s022.timing.json",
+      "sha256": "60164d6a99f935e79341abd55197c739d34ab6155a68bc373d84929810f2443e"
+    },
+    {
+      "bytes": 5034716,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s023",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s023.wav",
+      "sha256": "bece317db08502295a9ced38310d5613b55c659fccfc295b2e8f61a1ea22aabe"
+    },
+    {
+      "bytes": 5906,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s023",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s023.timing.json",
+      "sha256": "be3ff8be5be86121ed4151f85963bad05891127ac0ea9c6bd6bf1d1045b7b587"
+    },
+    {
+      "bytes": 4470998,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s024",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s024.wav",
+      "sha256": "d51a5371811787fb3bcc03e5470e2671d546064e4757595da88ed3e391de1c71"
+    },
+    {
+      "bytes": 4844,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s024",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s024.timing.json",
+      "sha256": "38cc5d92fddd1ed56135c60395d0aee3f3c44ee148c4f306990093352272804a"
+    },
+    {
+      "bytes": 5362304,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s025",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s025.wav",
+      "sha256": "52f0df76ded866589b7a56a0a805e70906a1a24bb9891e40e7041c55f813a5c2"
+    },
+    {
+      "bytes": 6175,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s025",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s025.timing.json",
+      "sha256": "bad1e83db8afd1367cb1f1822cfa1fd514f60eb78de7712c0015fe7a7f7b180b"
+    },
+    {
+      "bytes": 5337980,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s026",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s026.wav",
+      "sha256": "326538da1a4f66ebb4c9efd719cb3a0da5f9406411205f4c429ddfa1cb91eb77"
+    },
+    {
+      "bytes": 5156,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s026",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s026.timing.json",
+      "sha256": "c99c4d8c702a684da2bd62b34afd8e335b918fc21f4723bc355774944882343c"
+    },
+    {
+      "bytes": 6870186,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s027",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s027.wav",
+      "sha256": "1b750f13121ff0732fb6baa703b7383a2334589ad7239d740aec456388f09771"
+    },
+    {
+      "bytes": 7241,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s027",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s027.timing.json",
+      "sha256": "c7e601af2463fbb0ed5eef443b040234ae2eded283cbb2aa72824f348d535ea3"
+    },
+    {
+      "bytes": 6681776,
+      "kind": "scene_voice",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s028",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/voice/f01s028.wav",
+      "sha256": "745caa85891c263e357378802d1bb99c33b282684f438524619d55cca851f23d"
+    },
+    {
+      "bytes": 8000,
+      "kind": "scene_timing",
+      "meta": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "scene": "f01s028",
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01"
+      },
+      "path": "film/film-01/shots/f01s028.timing.json",
+      "sha256": "e8001135cee373304198d27127878e372c7ec3bb413e2cd916634aa7e7d0b012"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -21578,6 +22250,65 @@
       },
       "result": "input_confirmed",
       "stage": "make"
+    },
+    {
+      "at": "2026-12-04T12:56:00.513514+00:00",
+      "detail": {
+        "by": "owner (--accept-score)",
+        "command": "scene-voice film-01",
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "score": 74.1,
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d"
+      },
+      "result": "accepted",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-04T12:56:50.376722+00:00",
+      "detail": {
+        "job_id": "narration-elevenlabs-4c5a4e84",
+        "qc_accepted": [
+          "f01s004-004",
+          "f01s004-006",
+          "f01s004-007"
+        ],
+        "scenes": [
+          "f01s001",
+          "f01s002",
+          "f01s003",
+          "f01s004",
+          "f01s005",
+          "f01s006",
+          "f01s007",
+          "f01s008",
+          "f01s009",
+          "f01s010",
+          "f01s011",
+          "f01s012",
+          "f01s013",
+          "f01s014",
+          "f01s015",
+          "f01s016",
+          "f01s017",
+          "f01s018",
+          "f01s019",
+          "f01s020",
+          "f01s021",
+          "f01s022",
+          "f01s023",
+          "f01s024",
+          "f01s025",
+          "f01s026",
+          "f01s027",
+          "f01s028"
+        ],
+        "score": 74.1,
+        "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+        "target": "film-01",
+        "track_sha256": "f677ad534ba2eff21bfb44742fdf855141083eb28baaba94dd02d64bc4b25fbc"
+      },
+      "result": "built",
+      "stage": "scene_voice"
     }
   ],
   "ledger": "../allowance-ledger.json",

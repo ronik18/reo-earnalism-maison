@@ -1,0 +1,173 @@
+{
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "scene": "f01s004",
+  "source": "scene_voice",
+  "timing": [
+    {
+      "start": 0.85,
+      "end": 2.533,
+      "text": "বোধ করি সেই কারণেই,",
+      "split": "pause",
+      "unit_key": "f01s004-001"
+    },
+    {
+      "start": 2.711,
+      "end": 8.564,
+      "text": "কৈলাসবাবু তাঁহাদের পূর্ব্বগৌরবের ফেল্‌-করা ব্যাঙ্কের উপর যখন দেদার লম্বাচৌড়া চেক্",
+      "split": "pause",
+      "unit_key": "f01s004-001"
+    },
+    {
+      "start": 8.779,
+      "end": 11.545,
+      "text": "চালাইতেন তখন তাহা আমার এত অসহ্য ঠেকিত।",
+      "split": "position",
+      "unit_key": "f01s004-001"
+    },
+    {
+      "start": 11.545,
+      "end": 17.327,
+      "text": "আমার মনে হইত, আমার পিতা স্বহস্তে অর্থ উপার্জ্জন করিয়াছেন",
+      "split": "pause",
+      "unit_key": "f01s004-002"
+    },
+    {
+      "start": 17.51,
+      "end": 20.416,
+      "text": "বলিয়া কৈলাসবাবু বুঝি মনে মনে",
+      "split": "position",
+      "unit_key": "f01s004-002"
+    },
+    {
+      "start": 20.681,
+      "end": 22.238,
+      "text": "আমাদের প্রতি অবজ্ঞা",
+      "split": "position",
+      "unit_key": "f01s004-002"
+    },
+    {
+      "start": 23.306,
+      "end": 24.72,
+      "text": "অনুভব করিতেছেন।",
+      "split": "position",
+      "unit_key": "f01s004-002"
+    },
+    {
+      "start": 24.72,
+      "end": 25.89,
+      "text": "আমি রাগ করিতাম এবং",
+      "split": "pause",
+      "unit_key": "f01s004-003"
+    },
+    {
+      "start": 26.109,
+      "end": 27.81,
+      "text": "ভাবিতাম অবজ্ঞার যোগ্য কে?",
+      "split": "position",
+      "unit_key": "f01s004-003"
+    },
+    {
+      "start": 28.646,
+      "end": 29.711,
+      "text": "যে লোক সমস্ত জীবন কঠোর ত্যাগস্বীকার করিয়া, নানা প্রলোভন অতিক্রম করিয়া, লোকমুখের তুচ্ছ খ্যাতি অবহেলা করিয়া,",
+      "split": "pause",
+      "unit_key": "f01s004-004"
+    },
+    {
+      "start": 29.711,
+      "end": 56.356,
+      "text": "অশ্রান্ত এবং সতর্ক বুদ্ধিকৌশলে সমস্ত প্রতিকূল বাধা প্রতিহত করিয়া সমস্ত অনুকূল অবসরগুলিকে আপনার আয়ত্তগত",
+      "split": "pause",
+      "unit_key": "f01s004-005"
+    },
+    {
+      "start": 56.356,
+      "end": 59.516,
+      "text": "করিয়া একটি একটি রৌপ্যের স্তরে সম্পদের একটি সমুচ্চ পিরামি্ড্‌ একাকী স্বহস্তে নির্মাণ করিয়া গিয়াছেন,",
+      "split": "pause",
+      "unit_key": "f01s004-006"
+    },
+    {
+      "start": 59.516,
+      "end": 61.751,
+      "text": "তিনি হাঁটুর নীচে কাপড় পরিতেন না বলিয়া যে কম লোক ছিলেন তাহা নয়!",
+      "split": "pause",
+      "unit_key": "f01s004-007"
+    }
+  ],
+  "breaths": [
+    {
+      "start": 8.564,
+      "end": 8.779,
+      "unit_key": "f01s004-001"
+    },
+    {
+      "start": 17.327,
+      "end": 17.51,
+      "unit_key": "f01s004-002"
+    },
+    {
+      "start": 20.416,
+      "end": 20.681,
+      "unit_key": "f01s004-002"
+    },
+    {
+      "start": 22.238,
+      "end": 23.306,
+      "unit_key": "f01s004-002"
+    },
+    {
+      "start": 25.89,
+      "end": 26.109,
+      "unit_key": "f01s004-003"
+    }
+  ],
+  "boundaries": [
+    {
+      "unit_key": "f01s004-001",
+      "start": 0.85,
+      "end": 11.545
+    },
+    {
+      "unit_key": "f01s004-002",
+      "start": 11.545,
+      "end": 24.72
+    },
+    {
+      "unit_key": "f01s004-003",
+      "start": 24.72,
+      "end": 27.81
+    },
+    {
+      "unit_key": "f01s004-004",
+      "start": 28.646,
+      "end": 29.711
+    },
+    {
+      "unit_key": "f01s004-005",
+      "start": 29.711,
+      "end": 56.356
+    },
+    {
+      "unit_key": "f01s004-006",
+      "start": 56.356,
+      "end": 59.516
+    },
+    {
+      "unit_key": "f01s004-007",
+      "start": 59.516,
+      "end": 61.751
+    }
+  ],
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "length_s": 63.751,
+  "speech_start": 0.85,
+  "speech_end": 61.751,
+  "lead_in_s": 0.85,
+  "tail_s": 2.0,
+  "r9_lead_in_ok": true,
+  "voice_sha256": "0fbf3eb7c8525f9b16e5dee56f253c9045e243ba14a2017e656f06c9af74a561",
+  "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
+  "threshold_db": -38.0,
+  "min_pause_s": 0.15
+}

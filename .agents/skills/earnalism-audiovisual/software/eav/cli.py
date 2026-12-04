@@ -1567,7 +1567,7 @@ def _voicecheck_refusal(cmd, job, st, r) -> None:
 # command that ran it) and `by`. Only an event with one of these commands and exactly this `by` counts as the owner's
 # acceptance; any other event of that name (planted, hand-edited, from another tool) is ignored.
 QUALITY_ACCEPT_BY = "owner (--accept-score)"
-QUALITY_ACCEPT_COMMANDS = re.compile(r"film film-\d+|bundle-audio|preview|bundle-audio --narration-only(?: --review)?")
+QUALITY_ACCEPT_COMMANDS = re.compile(r"film film-\d+|bundle-audio|preview|bundle-audio --narration-only(?: --review)?|scene-voice film-\d+")
 
 
 def _owner_accept_event(e) -> bool:
@@ -1695,7 +1695,15 @@ def _require_v2_listen(rec, cmd: str, job_id: str, digest: str) -> None:
         raise Stop(f"{cmd}: {rel} names {job_id} with takes {named or None}, not the current takes {digest}", fix)
 
 
-def _approved_take_set(rec, job_id: str, film: int, accept_qc=None) -> dict:
+def _scene_voice_accepted(rec, job_id: str, st) -> bool:
+    """True when the owner already recorded --accept-score on scene-voice for exactly this score and these takes."""
+    return any(e["stage"] == "quality" and e["result"] == "accepted" and _owner_accept_event(e)
+               and re.fullmatch(r"scene-voice film-\d+", str(e["detail"].get("command")))
+               and e["detail"].get("job_id") == job_id and e["detail"].get("takes_set_sha256") == st["digest"]
+               and e["detail"].get("score") == st["score"] for e in rec.data["events"])
+
+
+def _approved_take_set(rec, job_id: str, film: int, accept_qc=None, accept_score=None) -> dict:
     """The owner-approved take set a film's scene voices are cut from (scene-voice, owner decision C, 30 Nov 2026;
     any engine whose narration the quality gate holds: Parler's expressive layer or ElevenLabs takes): {job, digest,
     score, quality_path}. Refuses (exit 2, or 5 for a score below the gate or a failed voicecheck) unless job_id is
@@ -1726,8 +1734,28 @@ def _approved_take_set(rec, job_id: str, film: int, accept_qc=None) -> dict:
                    _score_hint(job, r))
     _voicecheck_refusal(cmd, job, st, r)
     if not st["passed"]:
-        raise Stop(f"QC failure: {cmd}: narration quality {st['score']:.1f}/100 of {job_id} is below "
-                   f"{quality.QUALITY_MIN:g}", _score_hint(job, r), code=5)
+        # The owner's own recorded acceptance of exactly this score on exactly these takes (owner amendment, 4 Dec
+        # 2026: scene-voice honours --accept-score as film, bundle-audio and preview do). It never waives a failed
+        # voicecheck (refused above), a stale score or any later gate; film-estimate reads the recorded event.
+        if st["fresh"] and not st["voicecheck"]["failed"]:
+            if _scene_voice_accepted(rec, job_id, st):
+                pass
+            elif accept_score is not None and round(float(accept_score), 1) == round(float(st["score"]), 1):
+                rec.event("quality", "accepted", {"job_id": job_id, "score": st["score"],
+                                                  "takes_set_sha256": st["digest"],
+                                                  "command": f"scene-voice film-{film:02d}",
+                                                  "by": QUALITY_ACCEPT_BY})
+                print(f"{cmd}: quality {st['score']:.1f}/100 below {quality.QUALITY_MIN:g} accepted by the owner "
+                      "(--accept-score, recorded).")
+            else:
+                raise Stop(f"QC failure: {cmd}: narration quality {st['score']:.1f}/100 of {job_id} is below "
+                           f"{quality.QUALITY_MIN:g}" + (f" (--accept-score {accept_score} is not the current score)"
+                                                         if accept_score is not None else ""),
+                           _score_hint(job, r) + f" (or the owner names the exact score: {cmd} --accept-score "
+                           f"{st['score']:.1f})", code=5)
+        else:
+            raise Stop(f"QC failure: {cmd}: narration quality {st['score']:.1f}/100 of {job_id} is below "
+                       f"{quality.QUALITY_MIN:g}", _score_hint(job, r), code=5)
     digest = st["digest"]
     qpath = rec.root / "quality" / f"{job_id}.json"
     try:
@@ -10233,7 +10261,8 @@ def cmd_scene_voice(args):
         raise Stop(f"film {args.film} is not in the plan ({len(films)} films)", f"{PROG} status --root {rec.root}")
     t = _film_target(args.film)
     ok = _approved_take_set(rec, args.job, args.film,
-                            [k.strip() for k in (getattr(args, "accept_qc", None) or "").split(",") if k.strip()])
+                            [k.strip() for k in (getattr(args, "accept_qc", None) or "").split(",") if k.strip()],
+                            getattr(args, "accept_score", None))
     job, digest = ok["job"], ok["digest"]
     film_dir = rec.root / "film" / t
     with tempfile.TemporaryDirectory() as td:
@@ -11728,6 +11757,9 @@ def _parser():
     s.add_argument("--rates", help="the measured rates.json: also print the film estimate (film-estimate)")
     s.add_argument("--accept-qc", help="unit keys the owner heard and accepted (a line the score flags truncation, "
                    "or a suspect_truncated unit); recorded for these takes")
+    s.add_argument("--accept-score", type=float, metavar="SCORE",
+                   help="the owner names the exact current score of a below-80 narration to cut scene voices from "
+                        "it anyway (recorded; never waives a failed voicecheck)")
     s = add("film-estimate", help="the film's batched GPU figure (R1-minimum plan) against the title's Modal cap, "
                                   "the rest in Colab CU; read-only unless the owner's --record")
     s.add_argument("--film", type=int, required=True)

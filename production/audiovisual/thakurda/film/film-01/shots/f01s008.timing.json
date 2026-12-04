@@ -1,0 +1,149 @@
+{
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "scene": "f01s008",
+  "source": "scene_voice",
+  "timing": [
+    {
+      "start": 0.85,
+      "end": 4.351,
+      "text": "এদিকে কৈলাসবাবু মাটির মানুষ হইলেও কথায় যে",
+      "split": "pause",
+      "unit_key": "f01s008-001"
+    },
+    {
+      "start": 4.507,
+      "end": 7.316,
+      "text": "অহঙ্কার করিতেন সেটা যেন পূর্ব্বপুরুষদের",
+      "split": "position",
+      "unit_key": "f01s008-001"
+    },
+    {
+      "start": 7.477,
+      "end": 9.925,
+      "text": "প্রতি কর্ত্তব্য বোধে করিতেন;",
+      "split": "position",
+      "unit_key": "f01s008-001"
+    },
+    {
+      "start": 10.38,
+      "end": 13.036,
+      "text": "সকল লোকেই তাহাতে প্রশ্রয় দিত",
+      "split": "pause",
+      "unit_key": "f01s008-001"
+    },
+    {
+      "start": 13.454,
+      "end": 15.812,
+      "text": "এবং বিশেষ আমোদ বোধ করিত।",
+      "split": "position",
+      "unit_key": "f01s008-001"
+    },
+    {
+      "start": 15.812,
+      "end": 16.424,
+      "text": "পাড়ার",
+      "split": "pause",
+      "unit_key": "f01s008-002"
+    },
+    {
+      "start": 16.655,
+      "end": 19.398,
+      "text": "লোকে তাঁহাকে ঠাকুর্দ্দামশাই বলিত",
+      "split": "position",
+      "unit_key": "f01s008-002"
+    },
+    {
+      "start": 19.937,
+      "end": 24.272,
+      "text": "এবং তাঁহার ওখানে সর্ব্বদা বিস্তর লোক সমাগম হইত;",
+      "split": "position",
+      "unit_key": "f01s008-002"
+    },
+    {
+      "start": 24.272,
+      "end": 29.588,
+      "text": "কিন্তু দৈন্যাবস্থায় পাছে তাঁহার তামাকের খরচটা গুরুতর হইয়া উঠে এই জন্য",
+      "split": "pause",
+      "unit_key": "f01s008-003"
+    },
+    {
+      "start": 30.204,
+      "end": 36.117,
+      "text": "প্রায়ই পাড়ার কেহ না কেহ দুই এক সের তামাক কিনিয়া লইয়া গিয়া তাঁহাকে বলিত,",
+      "split": "position",
+      "unit_key": "f01s008-003"
+    },
+    {
+      "start": 36.612,
+      "end": 41.412,
+      "text": "ঠাকুর্দ্দামশায় একবার পরীক্ষা করিয়া দেখ দেখি, ভাল গয়ার তামাক পাওয়া গেছে।",
+      "split": "pause",
+      "unit_key": "f01s008-004"
+    }
+  ],
+  "breaths": [
+    {
+      "start": 4.351,
+      "end": 4.507,
+      "unit_key": "f01s008-001"
+    },
+    {
+      "start": 7.316,
+      "end": 7.477,
+      "unit_key": "f01s008-001"
+    },
+    {
+      "start": 13.036,
+      "end": 13.454,
+      "unit_key": "f01s008-001"
+    },
+    {
+      "start": 16.424,
+      "end": 16.655,
+      "unit_key": "f01s008-002"
+    },
+    {
+      "start": 19.398,
+      "end": 19.937,
+      "unit_key": "f01s008-002"
+    },
+    {
+      "start": 29.588,
+      "end": 30.204,
+      "unit_key": "f01s008-003"
+    }
+  ],
+  "boundaries": [
+    {
+      "unit_key": "f01s008-001",
+      "start": 0.85,
+      "end": 15.812
+    },
+    {
+      "unit_key": "f01s008-002",
+      "start": 15.812,
+      "end": 24.272
+    },
+    {
+      "unit_key": "f01s008-003",
+      "start": 24.272,
+      "end": 36.117
+    },
+    {
+      "unit_key": "f01s008-004",
+      "start": 36.612,
+      "end": 41.412
+    }
+  ],
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "length_s": 43.412,
+  "speech_start": 0.85,
+  "speech_end": 41.412,
+  "lead_in_s": 0.85,
+  "tail_s": 2.0,
+  "r9_lead_in_ok": true,
+  "voice_sha256": "ba859b15cdbdcc88723fdd66e491ccd80bc39aa078883e4bbc64a529b0f358cb",
+  "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
+  "threshold_db": -38.0,
+  "min_pause_s": 0.15
+}

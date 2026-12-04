@@ -1,0 +1,66 @@
+{
+  "schema": "earnalism.audiovisual-scene-voice.v1",
+  "scene": "f01s009",
+  "target": "film-01",
+  "job_id": "narration-elevenlabs-4c5a4e84",
+  "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+  "quality_score": 74.1,
+  "units": [
+    {
+      "unit_key": "f01s009-001",
+      "source_job_id": "narration-elevenlabs-4c5a4e84",
+      "wav_sha256": "72b65feb40cf586bd657f64d12858abe5a2cb31ec733d1ffca155796750b2af4",
+      "text_sha256": "a0570ac827035812d6aca5ad00187185be54203a49cfdf5e915ab1d2c881cc64",
+      "start": 0.85,
+      "end": 6.502,
+      "replaced": false
+    },
+    {
+      "unit_key": "f01s009-002",
+      "source_job_id": "narration-elevenlabs-4c5a4e84",
+      "wav_sha256": "ac7b74c9da75ea7d5ab353c06a8413e1db66349b543ae2ec93ef16a7a8bc85dd",
+      "text_sha256": "47bbba56c661ab4abc6407ab8024bc9bd76539e139800a25ddffee6cc5643d9f",
+      "start": 7.444999,
+      "end": 18.181479,
+      "replaced": false
+    },
+    {
+      "unit_key": "f01s009-003",
+      "source_job_id": "narration-elevenlabs-4c5a4e84",
+      "wav_sha256": "72d7f4d59eba7cb092b6dd18de71b6befbfc5bb8ddb1aeff872208232ed0565c",
+      "text_sha256": "8edd7b6e4d354398800ea26cbf25d5159b5f6222bb3af6c8cd32e140aceb4f45",
+      "start": 18.181479,
+      "end": 35.856479,
+      "replaced": false
+    },
+    {
+      "unit_key": "f01s009-004",
+      "source_job_id": "narration-elevenlabs-4c5a4e84",
+      "wav_sha256": "a90ba5d5c991194b04d86324846b6b9f4b114a79a9ffdfdc40c7f6a94e5679cd",
+      "text_sha256": "6939df9bcebe9c66a665bde7d0f4083c951be66eb1e6ed40025ffda1c1093771",
+      "start": 35.856479,
+      "end": 40.866479,
+      "replaced": false
+    },
+    {
+      "unit_key": "f01s009-005",
+      "source_job_id": "narration-elevenlabs-4c5a4e84-u2",
+      "wav_sha256": "5d9c72a02b5c8fab3b907bab68053aa64066a9d14903b6c6b15b29855dd562f8",
+      "text_sha256": "fa17a81d7857a08a684e3ca2e249b114d7222a9e06b640683def27c58cb46572",
+      "start": 40.866479,
+      "end": 50.622208,
+      "replaced": true
+    }
+  ],
+  "lead_in_s": 0.85,
+  "tail_s": 2.0,
+  "rate": 48000,
+  "room_tone": {
+    "dbfs": -61.74,
+    "fade_ms": 10,
+    "smooth_ms": 0.5
+  },
+  "track_sha256": "f677ad534ba2eff21bfb44742fdf855141083eb28baaba94dd02d64bc4b25fbc",
+  "wav_sha256": "564ea17226db50d1d14e9739a824638c043aec9d7994c543cc4f0c86bd622868",
+  "method": "eav.cli scene-voice: cli._measured_track sliced at unit edges (scenevoice.slice_scene)"
+}

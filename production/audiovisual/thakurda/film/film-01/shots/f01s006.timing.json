@@ -1,0 +1,161 @@
+{
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "scene": "f01s006",
+  "source": "scene_voice",
+  "timing": [
+    {
+      "start": 0.85,
+      "end": 3.275,
+      "text": "লোকটি ভারি পরিষ্কার পরিচ্ছন্ন।",
+      "split": "pause",
+      "unit_key": "f01s006-001"
+    },
+    {
+      "start": 3.275,
+      "end": 5.098,
+      "text": "কাপড় চোপড় অধিক ছিল না,",
+      "split": "pause",
+      "unit_key": "f01s006-002"
+    },
+    {
+      "start": 5.448,
+      "end": 11.442,
+      "text": "কিন্তু মেরজাইটি চাদরটি জামাটি, এমন কি, বিছানায় পাতিবার একটি",
+      "split": "pause",
+      "unit_key": "f01s006-002"
+    },
+    {
+      "start": 11.807,
+      "end": 15.025,
+      "text": "পুরাতন র‍্যাপার, বালিশের ওয়াড়,",
+      "split": "position",
+      "unit_key": "f01s006-002"
+    },
+    {
+      "start": 15.025,
+      "end": 19.63,
+      "text": "একটি ক্ষুদ্র সতরঞ্চ সমস্ত স্বহস্তে রৌদ্রে দিয়া ঝাড়িয়া",
+      "split": "pause",
+      "unit_key": "f01s006-003"
+    },
+    {
+      "start": 19.788,
+      "end": 22.472,
+      "text": "দড়িতে খাটাইয়া ভাঁজ করিয়া আলনায়",
+      "split": "position",
+      "unit_key": "f01s006-003"
+    },
+    {
+      "start": 23.214,
+      "end": 23.407,
+      "text": "তুলিয়া",
+      "split": "position",
+      "unit_key": "f01s006-003"
+    },
+    {
+      "start": 23.585,
+      "end": 25.255,
+      "text": "পরিপাটি করিয়া রাখিতেন।",
+      "split": "position",
+      "unit_key": "f01s006-003"
+    },
+    {
+      "start": 25.255,
+      "end": 25.577,
+      "text": "যখন",
+      "split": "pause",
+      "unit_key": "f01s006-004"
+    },
+    {
+      "start": 25.754,
+      "end": 30.495,
+      "text": "তাঁহাকে দেখা যাইত তখনি মনে হইত যেন তিনি সুসজ্জিত প্রস্তুত হইয়া আছেন।",
+      "split": "position",
+      "unit_key": "f01s006-004"
+    },
+    {
+      "start": 30.495,
+      "end": 36.19,
+      "text": "অল্পস্বল্প সামান্য আস্‌বাবেও তাঁহার ঘরদ্বার সমুজ্জ্বল হইয়া থাকিত।",
+      "split": "pause",
+      "unit_key": "f01s006-005"
+    },
+    {
+      "start": 36.19,
+      "end": 39.81,
+      "text": "মনে হইত যেন তাঁহার আরও অনেক আছে।",
+      "split": "pause",
+      "unit_key": "f01s006-006"
+    }
+  ],
+  "breaths": [
+    {
+      "start": 11.442,
+      "end": 11.807,
+      "unit_key": "f01s006-002"
+    },
+    {
+      "start": 19.63,
+      "end": 19.788,
+      "unit_key": "f01s006-003"
+    },
+    {
+      "start": 22.472,
+      "end": 23.214,
+      "unit_key": "f01s006-003"
+    },
+    {
+      "start": 23.407,
+      "end": 23.585,
+      "unit_key": "f01s006-003"
+    },
+    {
+      "start": 25.577,
+      "end": 25.754,
+      "unit_key": "f01s006-004"
+    }
+  ],
+  "boundaries": [
+    {
+      "unit_key": "f01s006-001",
+      "start": 0.85,
+      "end": 3.275
+    },
+    {
+      "unit_key": "f01s006-002",
+      "start": 3.275,
+      "end": 15.025
+    },
+    {
+      "unit_key": "f01s006-003",
+      "start": 15.025,
+      "end": 25.255
+    },
+    {
+      "unit_key": "f01s006-004",
+      "start": 25.255,
+      "end": 30.495
+    },
+    {
+      "unit_key": "f01s006-005",
+      "start": 30.495,
+      "end": 36.19
+    },
+    {
+      "unit_key": "f01s006-006",
+      "start": 36.19,
+      "end": 39.81
+    }
+  ],
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "length_s": 41.81,
+  "speech_start": 0.85,
+  "speech_end": 39.81,
+  "lead_in_s": 0.85,
+  "tail_s": 2.0,
+  "r9_lead_in_ok": true,
+  "voice_sha256": "2074af523cb7b2bfa39914c44bb58310b2b6813cba09178d608aff12e5b3a30b",
+  "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
+  "threshold_db": -38.0,
+  "min_pause_s": 0.15
+}

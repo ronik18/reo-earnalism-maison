@@ -1,0 +1,192 @@
+{
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "scene": "f01s002",
+  "source": "scene_voice",
+  "timing": [
+    {
+      "start": 0.85,
+      "end": 6.431,
+      "text": "ইহা হইতেই সকলে বুঝিবেন সেকালে বাবুদের বাবুয়ানা বংশানুক্রমে স্থায়ী",
+      "split": "pause",
+      "unit_key": "f01s002-001"
+    },
+    {
+      "start": 6.671,
+      "end": 8.15,
+      "text": "হইতে পারিত না।",
+      "split": "position",
+      "unit_key": "f01s002-001"
+    },
+    {
+      "start": 8.15,
+      "end": 13.03,
+      "text": "বহু-বর্ত্তিকা-বিশিষ্ট প্রদীপের মত নিজের তৈল নিজে",
+      "split": "pause",
+      "unit_key": "f01s002-002"
+    },
+    {
+      "start": 13.202,
+      "end": 14.676,
+      "text": "অল্পকালে ধুমধামেই",
+      "split": "position",
+      "unit_key": "f01s002-002"
+    },
+    {
+      "start": 14.864,
+      "end": 16.3,
+      "text": "নিঃশেষ করিয়া দিত।",
+      "split": "position",
+      "unit_key": "f01s002-002"
+    },
+    {
+      "start": 16.3,
+      "end": 18.982,
+      "text": "আমাদের কৈলাসচন্দ্র রায় চৌধুরী সেই",
+      "split": "pause",
+      "unit_key": "f01s002-003"
+    },
+    {
+      "start": 19.288,
+      "end": 22.93,
+      "text": "প্রখ্যাতযশ নয়নজোড়ের একটি নির্ব্বাপিত বাবু।",
+      "split": "position",
+      "unit_key": "f01s002-003"
+    },
+    {
+      "start": 23.832,
+      "end": 26.315,
+      "text": "ইনি যখন জন্মগ্রহণ করিয়াছিলেন তৈল তখন",
+      "split": "pause",
+      "unit_key": "f01s002-004"
+    },
+    {
+      "start": 26.576,
+      "end": 29.26,
+      "text": "প্রদীপের তলদেশে আসিয়া ঠেকিয়াছিল;—",
+      "split": "position",
+      "unit_key": "f01s002-004"
+    },
+    {
+      "start": 30.001,
+      "end": 39.424,
+      "text": "ইহার পিতার মৃত্যু হইলে পর নয়নজোড়ের বাবুয়ানা গোটাকতক অসাধারণ শ্রাদ্ধশান্তিতে অন্তিম দীপ্তি প্রকাশ করিয়া",
+      "split": "pause",
+      "unit_key": "f01s002-004"
+    },
+    {
+      "start": 39.609,
+      "end": 40.932,
+      "text": "হঠাৎ নিবিয়া গেল।",
+      "split": "position",
+      "unit_key": "f01s002-004"
+    },
+    {
+      "start": 40.932,
+      "end": 45.13,
+      "text": "সমস্ত বিষয় আশয় ঋণের দায়ে বিক্রয় হইল—",
+      "split": "pause",
+      "unit_key": "f01s002-005"
+    },
+    {
+      "start": 45.721,
+      "end": 47.883,
+      "text": "যে অল্প অবশিষ্ট রহিল তাহাতে",
+      "split": "pause",
+      "unit_key": "f01s002-005"
+    },
+    {
+      "start": 48.126,
+      "end": 49.882,
+      "text": "পূর্ব্বপুরুষের খ্যাতি",
+      "split": "position",
+      "unit_key": "f01s002-005"
+    },
+    {
+      "start": 50.128,
+      "end": 51.752,
+      "text": "রক্ষা করা অসম্ভব।",
+      "split": "position",
+      "unit_key": "f01s002-005"
+    }
+  ],
+  "breaths": [
+    {
+      "start": 6.431,
+      "end": 6.671,
+      "unit_key": "f01s002-001"
+    },
+    {
+      "start": 13.03,
+      "end": 13.202,
+      "unit_key": "f01s002-002"
+    },
+    {
+      "start": 14.676,
+      "end": 14.864,
+      "unit_key": "f01s002-002"
+    },
+    {
+      "start": 18.982,
+      "end": 19.288,
+      "unit_key": "f01s002-003"
+    },
+    {
+      "start": 26.315,
+      "end": 26.576,
+      "unit_key": "f01s002-004"
+    },
+    {
+      "start": 39.424,
+      "end": 39.609,
+      "unit_key": "f01s002-004"
+    },
+    {
+      "start": 47.883,
+      "end": 48.126,
+      "unit_key": "f01s002-005"
+    },
+    {
+      "start": 49.882,
+      "end": 50.128,
+      "unit_key": "f01s002-005"
+    }
+  ],
+  "boundaries": [
+    {
+      "unit_key": "f01s002-001",
+      "start": 0.85,
+      "end": 8.15
+    },
+    {
+      "unit_key": "f01s002-002",
+      "start": 8.15,
+      "end": 16.3
+    },
+    {
+      "unit_key": "f01s002-003",
+      "start": 16.3,
+      "end": 22.93
+    },
+    {
+      "unit_key": "f01s002-004",
+      "start": 23.832,
+      "end": 40.932
+    },
+    {
+      "unit_key": "f01s002-005",
+      "start": 40.932,
+      "end": 51.752
+    }
+  ],
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "length_s": 53.752,
+  "speech_start": 0.85,
+  "speech_end": 51.752,
+  "lead_in_s": 0.85,
+  "tail_s": 2.0,
+  "r9_lead_in_ok": true,
+  "voice_sha256": "f9c787584b6e7ebc51c4f8aaf4d94a8b92d9ff912ee6a42535f68b434121ef7d",
+  "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
+  "threshold_db": -38.0,
+  "min_pause_s": 0.15
+}

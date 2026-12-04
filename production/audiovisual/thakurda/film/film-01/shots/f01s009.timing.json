@@ -1,0 +1,196 @@
+{
+  "schema": "earnalism.audiovisual-scene-timing.v1",
+  "scene": "f01s009",
+  "source": "scene_voice",
+  "timing": [
+    {
+      "start": 0.85,
+      "end": 3.564,
+      "text": "ঠাকুর্দ্দামশায় দুই এক টান টানিয়া বলিতেন,",
+      "split": "pause",
+      "unit_key": "f01s009-001"
+    },
+    {
+      "start": 4.162,
+      "end": 5.584,
+      "text": "বেশ ভাই,",
+      "split": "pause",
+      "unit_key": "f01s009-001"
+    },
+    {
+      "start": 5.968,
+      "end": 6.502,
+      "text": "বেশ তামাক।",
+      "split": "pause",
+      "unit_key": "f01s009-001"
+    },
+    {
+      "start": 7.445,
+      "end": 12.573,
+      "text": "অমনি সেই উপলক্ষে ষাট পঁয়ষট্টি টাকা ভরির তামাকের গল্প পাড়িতেন;",
+      "split": "pause",
+      "unit_key": "f01s009-002"
+    },
+    {
+      "start": 12.968,
+      "end": 18.181,
+      "text": "এবং জিজ্ঞাসা করিতেন সে তামাক কাহারও আস্বাদ করিয়া দেখিবার ইচ্ছা আছে কি না?",
+      "split": "pause",
+      "unit_key": "f01s009-002"
+    },
+    {
+      "start": 18.181,
+      "end": 22.279,
+      "text": "সকলেই জানিত যে যদি কেহ ইচ্ছা প্রকাশ করে তবে",
+      "split": "pause",
+      "unit_key": "f01s009-003"
+    },
+    {
+      "start": 22.494,
+      "end": 25.43,
+      "text": "নিশ্চয় চাবির সন্ধান পাওয়া যাইবে",
+      "split": "position",
+      "unit_key": "f01s009-003"
+    },
+    {
+      "start": 25.869,
+      "end": 28.772,
+      "text": "না অথবা অনেক অন্বেষণের পর প্রকাশ",
+      "split": "position",
+      "unit_key": "f01s009-003"
+    },
+    {
+      "start": 29.05,
+      "end": 30.423,
+      "text": "পাইবে যে পুরাতন",
+      "split": "position",
+      "unit_key": "f01s009-003"
+    },
+    {
+      "start": 30.591,
+      "end": 32.21,
+      "text": "ভৃত্য গণেশ বেটা কোথায়",
+      "split": "position",
+      "unit_key": "f01s009-003"
+    },
+    {
+      "start": 32.639,
+      "end": 33.983,
+      "text": "যে কি রাখে তাহার",
+      "split": "position",
+      "unit_key": "f01s009-003"
+    },
+    {
+      "start": 34.427,
+      "end": 35.856,
+      "text": "আর ঠিকানা নাই—",
+      "split": "position",
+      "unit_key": "f01s009-003"
+    },
+    {
+      "start": 35.856,
+      "end": 40.866,
+      "text": "গণেশও বিনা প্রতিবাদে সমস্ত অপবাদ স্বীকার করিয়া লইবে।",
+      "split": "pause",
+      "unit_key": "f01s009-004"
+    },
+    {
+      "start": 40.866,
+      "end": 44.041,
+      "text": "এই জন্য সকলেই একবাক্যে বলিত,",
+      "split": "pause",
+      "unit_key": "f01s009-005"
+    },
+    {
+      "start": 44.551,
+      "end": 45.868,
+      "text": "ঠাকুর্দ্দামশায় কাজ নেই,",
+      "split": "pause",
+      "unit_key": "f01s009-005"
+    },
+    {
+      "start": 46.137,
+      "end": 48.099,
+      "text": "সে তামাক আমাদের সহ্য হবে না,",
+      "split": "pause",
+      "unit_key": "f01s009-005"
+    },
+    {
+      "start": 48.462,
+      "end": 50.622,
+      "text": "আমাদের এই ভাল।",
+      "split": "pause",
+      "unit_key": "f01s009-005"
+    }
+  ],
+  "breaths": [
+    {
+      "start": 22.279,
+      "end": 22.494,
+      "unit_key": "f01s009-003"
+    },
+    {
+      "start": 25.43,
+      "end": 25.869,
+      "unit_key": "f01s009-003"
+    },
+    {
+      "start": 28.772,
+      "end": 29.05,
+      "unit_key": "f01s009-003"
+    },
+    {
+      "start": 30.423,
+      "end": 30.591,
+      "unit_key": "f01s009-003"
+    },
+    {
+      "start": 32.21,
+      "end": 32.639,
+      "unit_key": "f01s009-003"
+    },
+    {
+      "start": 33.983,
+      "end": 34.427,
+      "unit_key": "f01s009-003"
+    }
+  ],
+  "boundaries": [
+    {
+      "unit_key": "f01s009-001",
+      "start": 0.85,
+      "end": 6.502
+    },
+    {
+      "unit_key": "f01s009-002",
+      "start": 7.445,
+      "end": 18.181
+    },
+    {
+      "unit_key": "f01s009-003",
+      "start": 18.181,
+      "end": 35.856
+    },
+    {
+      "unit_key": "f01s009-004",
+      "start": 35.856,
+      "end": 40.866
+    },
+    {
+      "unit_key": "f01s009-005",
+      "start": 40.866,
+      "end": 50.622
+    }
+  ],
+  "position_tolerance": "each clause boundary's pause within 10 characters at the local speaking rate of its local estimate, 0.3-0.6 s (a pause already as long as its punctuation pause adds 0.5 x its length, up to 1.2 s); see each boundary's tol_s",
+  "length_s": 52.622,
+  "speech_start": 0.85,
+  "speech_end": 50.622,
+  "lead_in_s": 0.85,
+  "tail_s": 2.0,
+  "r9_lead_in_ok": true,
+  "voice_sha256": "564ea17226db50d1d14e9739a824638c043aec9d7994c543cc4f0c86bd622868",
+  "method": "eav.cli scene-voice: unit edges from the film track; inside a unit, punctuation matched by position to measured pauses (retime.match_pauses), every other pause of at least 0.15 s a breath split by position (scenevoice.unit_rows)",
+  "threshold_db": -38.0,
+  "min_pause_s": 0.15
+}
