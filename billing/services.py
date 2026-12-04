@@ -277,7 +277,7 @@ def verify_checkout_signature(stored_order_id,payment_id,callback_order_id,signa
     if not secret or stored_order_id!=callback_order_id:
         raise DomainError('invalid_payment_signature','Payment callback identity failed verification.',400)
     expected=hmac.new(secret.encode(),f'{stored_order_id}|{payment_id}'.encode(),hashlib.sha256).hexdigest()
-    if not isinstance(signature,str) or not hmac.compare_digest(expected,signature):
+    if not isinstance(signature,str) or not hmac.compare_digest(expected.encode(),signature.encode('utf-8','surrogatepass')):
         raise DomainError('invalid_payment_signature','Payment callback signature failed verification.',400)
 
 
@@ -287,7 +287,9 @@ def verify_webhook_signature(raw_body,signature,secrets):
         raise DomainError('invalid_webhook','Invalid webhook body or signature.',400)
     if not secrets or len(secrets)>2 or any(not isinstance(secret,str) or not secret for secret in secrets):
         raise DomainError('provider_not_enabled','Webhook verification is not configured.',503)
-    valid=any(hmac.compare_digest(hmac.new(secret.encode(),raw_body,hashlib.sha256).hexdigest(),signature) for secret in secrets)
+    # Compare bytes: compare_digest raises TypeError (a 500) for a non-ASCII str header.
+    received=signature.encode('utf-8','surrogatepass')
+    valid=any(hmac.compare_digest(hmac.new(secret.encode(),raw_body,hashlib.sha256).hexdigest().encode(),received) for secret in secrets)
     if not valid:raise DomainError('invalid_webhook_signature','Webhook authentication failed.',400)
 
 
