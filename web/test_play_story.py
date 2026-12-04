@@ -521,7 +521,7 @@ def format_row(html):
 
 def play_story_links(html):
     """The title page's ▶ Play story actions: (href, inner HTML)."""
-    return re.findall(r'<a class="button secondary" href="([^"]*)">((?:(?!</a>).)*Play story(?:(?!</a>).)*)</a>', actions_row(html))
+    return re.findall(r'<a class="button secondary" href="([^"]*)"(?: data-funnel-[a-z]+="[^"]*")*>((?:(?!</a>).)*Play story(?:(?!</a>).)*)</a>', actions_row(html))
 
 
 class TitlePlayStoryMixin:
@@ -546,7 +546,9 @@ class TitleAudioOnlyTests(TitlePlayStoryMixin, PlayFixture, TestCase):
         self.assertEqual(links[0][1], '<span aria-hidden="true">▶</span> Play story')
         self.assertEqual(re.sub(r'<span aria-hidden="true">.*?</span>', '', links[0][1]).strip(), 'Play story')
         self.assertRegex(actions, r'<a class="button" href="/en/read/[^"]+">')
-        text = htmllib.unescape(re.sub(r'<script\b.*?</script>', '', html, flags=re.S))  # the UI string catalogue still ships old keys
+        # The page's own content: the shared header nav carries Read/Listen/Watch links, so the old-action check reads <main> only.
+        main = html.split('<main', 1)[1].split('</main>', 1)[0]
+        text = htmllib.unescape(re.sub(r'<script\b.*?</script>', '', main, flags=re.S))  # the UI string catalogue still ships old keys
         for gone in ('Listen to this edition', 'Listen to the free sample', '>Watch<'):
             self.assertNotIn(gone, text)
         self.assertNotIn(f'/en/listen/{self.edition.pk}/', html)
@@ -890,3 +892,74 @@ class LowDataSettingsTests(PlayFixture, TestCase):
         self.assertEqual(boot['initial_mode'], 'audio')
         self.assertEqual(boot['audio']['chapters'][0]['quality_kbps'], 48)
         self.assertEqual(boot['audio']['chapters'][0]['asset_id'], str(self.low.id))
+
+
+CREDIT = {'license': 'CC-BY-SA-4.0', 'license_url': 'https://creativecommons.org/licenses/by-sa/4.0/',
+          'attribution': 'Fixture story by Fixture Author; Bengali Wikisource transcription and its contributors.',
+          'contributors_url': 'https://bn.wikisource.org/w/index.php?title=Fixture&action=history'}
+
+
+class _CreditBase(TitlePlayStoryMixin, PlayFixture):
+    """The text-source credit (CC BY-SA: creator credit, licence link, note of changes) on the title and Play story pages."""
+    credit = CREDIT
+
+    def before_publish(self):
+        if self.credit is not None:
+            self.revision.validation_evidence = {**self.revision.validation_evidence, 'text_source': dict(self.credit)}
+
+    def pages(self):
+        return [self.title_html(), self.client.get(self.path).content.decode()]
+
+    @staticmethod
+    def credit_lines(html):
+        return re.findall(r'<p class="fine text-source">(.*?)</p>', html, re.S)
+
+
+class TextSourceShownTests(_CreditBase, TestCase):
+    def test_title_and_play_pages_show_the_credit_with_the_licence_link_and_a_note_of_changes(self):
+        import html as htmllib
+        for page in self.pages():
+            lines = self.credit_lines(page)
+            self.assertEqual(len(lines), 1)
+            text = htmllib.unescape(lines[0])
+            for part in ('Text source:', 'Fixture story by Fixture Author', 'CC BY-SA 4.0', 'Contributors',
+                         'Adapted for reading and listening.'):
+                self.assertIn(part, text)
+            self.assertIn('href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener"', lines[0])
+            self.assertIn('href="https://bn.wikisource.org/w/index.php?title=Fixture&amp;action=history" rel="noopener"', lines[0])
+
+
+class NoTextSourceTests(_CreditBase, TestCase):
+    credit = None
+
+    def test_a_revision_without_a_credit_shows_no_credit_line(self):
+        for page in self.pages():
+            self.assertEqual(self.credit_lines(page), [])
+
+
+class UnsafeTextSourceTests(_CreditBase, TestCase):
+    credit = {**CREDIT, 'license_url': 'javascript:alert(1)'}
+
+    def test_a_credit_whose_licence_link_is_not_https_shows_nothing(self):
+        for page in self.pages():
+            self.assertEqual(self.credit_lines(page), [])
+
+
+class InsecureContributorsLinkTests(_CreditBase, TestCase):
+    credit = {**CREDIT, 'contributors_url': 'http://insecure.example/'}
+
+    def test_a_non_https_contributors_link_is_dropped_but_the_credit_stays(self):
+        for page in self.pages():
+            lines = self.credit_lines(page)
+            self.assertEqual(len(lines), 1)
+            self.assertNotIn('insecure.example', lines[0])
+            self.assertIn('rel="license noopener"', lines[0])
+
+
+class CreditOutsideIslandTests(_CreditBase, TestCase):
+    def test_play_credit_sits_outside_the_hydrated_story_island(self):
+        html = self.client.get(self.path).content.decode()
+        island = html[html.index('<div id="story-island">'):]
+        island = island[:island.index('</div>')]
+        self.assertNotIn('text-source', island)
+        self.assertEqual(len(self.credit_lines(html)), 1)

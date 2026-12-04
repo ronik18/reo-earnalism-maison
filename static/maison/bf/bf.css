@@ -1,0 +1,160 @@
+/* Earnalism Concept B+F: shared shell (tokens, header, menu, footer, buttons, bands).
+   Source of truth: design-review/prototypes/concept-bf/luxe.css and /DESIGN.md (Ivory, Burgundy, Gold only).
+
+   Every token and class here is prefixed bf- so it cannot collide with app.css / room.css while pages migrate.
+
+   TOKENS (custom properties on :root)
+     colour   --bf-paper --bf-paper-deep --bf-binding --bf-binding-deep --bf-ink --bf-ink-soft
+              --bf-gold-text (gold on paper) --bf-gold-on-binding (gold on burgundy) --bf-gold-line (hairlines)
+              --bf-foil (decorative only, never behind text) --bf-read --bf-listen --bf-watch (mode colours)
+     texture  --bf-cloth (burgundy bookcloth) --bf-noise (paper grain)
+     type     --bf-f-display --bf-f-ui --bf-f-read --bf-f-bn
+     layout   --bf-gutter --bf-wrap --bf-shadow
+
+   REUSABLE CLASSES
+     .bf-wrap     centred 1180px column with the responsive gutter
+     .bf-eyebrow  italic display label (gold on paper, pale gold on .bf-band / .bf-foot)
+     .bf-band     burgundy bookcloth section with the inset gold double rule; put a .bf-wrap inside
+     .bf-matra    gold rule with a short thick start (set a width, e.g. style="width:220px")
+     .bf-link     burgundy underlined text link (pale gold on .bf-band)
+     .bf-btn      button, 48px: default burgundy; modifiers .bf-btn-ghost .bf-btn-light .bf-btn-gold
+                  and .bf-btn--block (full width at <=600px, opt-in; the shell itself does not need it)
+     .bf-display  display heading face (Cormorant Garamond 500)
+
+   The header and footer ship from templates/web/base.html (.bf-head .bf-foot). The reader and player
+   pages keep their own top bar (room-top room-evening) until Tasks 5 and 6 replace it. */
+
+:root{
+  --bf-paper:#FBF6EC;--bf-paper-deep:#F1E6D2;
+  --bf-binding:#5A1426;--bf-binding-deep:#3A0C18;
+  --bf-ink:#2A0B14;--bf-ink-soft:#5E4148;
+  --bf-gold-text:#7A5A1E;--bf-gold-on-binding:#E9D29A;--bf-gold-line:#B58D3F;
+  --bf-foil:linear-gradient(115deg,#8C6A2A,#E8CF8A 38%,#B58D3F 62%,#F3E2B0 80%,#9A7631);
+  --bf-read:#5A1426;--bf-listen:#7A5A1E;--bf-watch:#2A0B14;
+  --bf-cloth:repeating-linear-gradient(90deg,rgba(233,210,154,.07) 0 1px,transparent 1px 5px),repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 4px),linear-gradient(160deg,#6A1A30,#4A1020 60%,#3A0C18);
+  --bf-noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --bf-f-display:'Cormorant Garamond','Noto Serif Bengali',Georgia,serif;
+  --bf-f-ui:'DM Sans','Noto Sans Bengali',system-ui,sans-serif;
+  --bf-f-read:'Source Serif 4','Noto Serif Bengali',Georgia,serif;
+  --bf-f-bn:'Noto Serif Bengali','Cormorant Garamond',serif;
+  --bf-fibre:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .6' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .30 0 0 0 0 .16 0 0 0 .34 -.06'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E"),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E"),
+  repeating-linear-gradient(0deg,rgba(122,90,30,.07) 0 1px,transparent 1px 5px),
+  repeating-linear-gradient(90deg,rgba(122,90,30,.035) 0 1px,transparent 1px 34px),
+  radial-gradient(ellipse at 50% 0,transparent 55%,rgba(122,90,30,.10) 100%);
+  --bf-gutter:clamp(16px,4vw,40px);--bf-wrap:1180px;
+  --bf-shadow:0 18px 40px -24px rgba(42,11,20,.45)
+}
+:lang(bn){--bf-f-ui:'Noto Sans Bengali','DM Sans',system-ui,sans-serif;--bf-f-display:'Noto Serif Bengali','Cormorant Garamond',serif}
+
+/* paper: laid grain on the page and a fixed fibre overlay (light themes only; reader/dark pages keep their own ground).
+   The overlay sits at z-index 25: under the header and its menu panel (30), the connection banner (35) and the skip link (100). */
+body.bf:not(.room-focused){background:var(--bf-noise),var(--bf-paper)}
+body.bf:not(.room-focused)::before{content:"";position:fixed;inset:0;z-index:25;pointer-events:none;mix-blend-mode:multiply;opacity:.9;background-image:var(--bf-fibre)}
+/* the header and its menu panel sit above the overlay, so they carry the same fibre themselves */
+.bf-head::before,.bf-nav.open::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:multiply;opacity:.9;background-image:var(--bf-fibre)}
+
+/* skip link and focus (rings are scoped to B+F parts so unmigrated pages keep theirs) */
+body.bf .skip-link{position:absolute;left:-999px;top:8px;z-index:100;background:var(--bf-binding);color:var(--bf-paper);padding:12px 16px;transform:none}
+body.bf .skip-link:focus{left:8px}
+.bf-head :focus-visible,.bf-btn:focus-visible,.bf-link:focus-visible{outline:3px solid var(--bf-binding);outline-offset:2px;border-radius:2px}
+.bf-band :focus-visible,.bf-foot :focus-visible{outline-color:var(--bf-gold-on-binding)}
+
+.bf-wrap{max-width:var(--bf-wrap);margin-inline:auto;padding-inline:var(--bf-gutter)}
+.bf-display{font-family:var(--bf-f-display);font-weight:500;letter-spacing:-.01em;line-height:1.05}
+:lang(bn) .bf-display{letter-spacing:normal;line-height:1.4}
+.bf-eyebrow{margin:0;font:italic 500 1.1875rem/1.3 var(--bf-f-display);letter-spacing:.01em;text-transform:none;color:var(--bf-gold-text)}
+.bf-band .bf-eyebrow,.bf-foot .bf-eyebrow{color:var(--bf-gold-on-binding)}
+.bf-matra{display:block;height:3px;margin:20px 0 0;max-width:100%;background:linear-gradient(var(--bf-gold-line),var(--bf-gold-line)) 0 1px/100% 1px no-repeat,linear-gradient(var(--bf-gold-line),var(--bf-gold-line)) 0 0/56px 3px no-repeat}
+.bf-link{color:var(--bf-binding);font-weight:600;text-underline-offset:4px;text-decoration-thickness:1px}
+.bf-link:hover{text-decoration-thickness:2px}
+.bf-band .bf-link{color:var(--bf-gold-on-binding)}
+.bf-band{position:relative;background:var(--bf-cloth);color:var(--bf-paper)}
+.bf-band::before{content:"";position:absolute;inset:18px;border:1px solid rgba(233,210,154,.45);outline:1px solid rgba(233,210,154,.2);outline-offset:4px;pointer-events:none}
+.bf-band>.bf-wrap{position:relative}
+
+.bf-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:2px;border:1px solid var(--bf-binding);background:var(--bf-binding);color:var(--bf-paper);font:600 1rem/1 var(--bf-f-ui);text-decoration:none;cursor:pointer}
+.bf-btn:hover{background:var(--bf-binding-deep);border-color:var(--bf-binding-deep)}
+.bf-btn-ghost{background:transparent;color:var(--bf-ink);border-color:var(--bf-ink)}
+.bf-btn-ghost:hover{background:var(--bf-paper-deep);border-color:var(--bf-ink)}
+.bf-btn-light{background:var(--bf-paper);color:var(--bf-binding);border-color:var(--bf-paper)}
+.bf-btn-light:hover{background:var(--bf-paper-deep);border-color:var(--bf-paper-deep)}
+.bf-btn-gold{background:transparent;color:var(--bf-gold-on-binding);border-color:var(--bf-gold-on-binding)}
+.bf-btn-gold:hover{background:rgba(233,210,154,.12);border-color:var(--bf-gold-on-binding)}
+
+/* connection status (node and id are owned by app.js) */
+body.bf .connection-status{position:relative;z-index:35;background:var(--bf-binding-deep);color:var(--bf-paper);border:0;border-bottom:1px solid var(--bf-gold-line);font:500 .9375rem/1.4 var(--bf-f-ui);text-align:center;padding:8px var(--bf-gutter);margin:0}
+
+/* header: 76px desktop and tablet, 64px phone, plus the 1px rule. The logo is zoomed, never the bar. */
+.bf-head{position:relative;z-index:30;background:var(--bf-noise),var(--bf-paper);border-bottom:1px solid rgba(181,141,63,.45)}
+.bf-head-in{display:flex;align-items:center;gap:8px;min-height:76px}
+/* logo.png is 1400x500 with transparent margin; the artwork box is x83-1197, y102-383 (2.228h by .562h).
+   The anchor is exactly that box and clips the margin, so nothing invisible overlaps the nav. */
+.bf-logo{--h:114px;display:block;flex:none;overflow:hidden;width:calc(var(--h)*2.228);height:calc(var(--h)*.562)}
+.bf-head .bf-logo img{display:block;max-width:none;width:calc(var(--h)*2.8);height:var(--h);margin:calc(var(--h)*-.204) 0 0 calc(var(--h)*-.166)}
+.bf-nav{display:flex;align-items:center;gap:0}
+.bf-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:48px;padding:0 9px;text-decoration:none;font:500 .9375rem/1.2 var(--bf-f-ui);color:var(--bf-ink);border-bottom:2px solid transparent;white-space:nowrap}
+.bf-nav a:hover{border-color:var(--bf-gold-line)}
+.bf-nav a[aria-current=page]{border-color:var(--bf-binding);font-weight:600}
+.bf-nav a[data-m]::before{content:"";width:17px;height:17px;margin-right:8px;background:var(--bf-foil);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.bf-nav a[data-m=read]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.8C10 5.2 7 4.7 3.5 5.2v13.3c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5.2C17 4.7 14 5.2 12 6.8z'/%3E%3Cpath d='M12 6.8V20'/%3E%3C/svg%3E")}
+.bf-nav a[data-m=listen]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15v-3a8 8 0 0 1 16 0v3'/%3E%3Crect x='3' y='14' width='4.5' height='6.5' rx='1.6'/%3E%3Crect x='16.5' y='14' width='4.5' height='6.5' rx='1.6'/%3E%3C/svg%3E")}
+.bf-nav a[data-m=watch]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='M10.2 9.2v5.6l4.8-2.8z'/%3E%3C/svg%3E")}
+.bf-nav .bf-nav-extra{display:none}
+.bf-head-end{margin-left:auto;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.bf-signin{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;text-decoration:none;font:500 1.0625rem/1.2 var(--bf-f-ui);color:var(--bf-ink)}
+.bf-signin:hover{text-decoration:underline;text-underline-offset:4px}
+.bf-head-end .bf-btn{min-height:44px;padding:0 14px}
+.bf-menu-btn{display:none;align-items:center;min-height:44px;min-width:44px;border:1px solid var(--bf-ink);background:transparent;color:var(--bf-ink);border-radius:2px;font:600 .9375rem var(--bf-f-ui);padding:0 14px;cursor:pointer}
+.bf-menu-btn[aria-expanded=true]{background:var(--bf-ink);color:var(--bf-paper)}
+
+/* seven links plus Sign in and the button do not fit below 1200px: Menu takes over */
+@media (min-width:1200px){.bf-logo{margin-right:calc(var(--h)*.316)}}
+@media (max-width:1199px){
+  .bf-signin,.bf-head-end .bf-btn{font-size:.9375rem}
+  .bf-nav,.bf-head-end .bf-signin{display:none}
+  .bf-menu-btn{display:inline-flex}
+  .bf-nav.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--bf-paper);border-bottom:1px solid var(--bf-gold-line);padding:8px var(--bf-gutter) 16px;z-index:30;box-shadow:var(--bf-shadow)}
+  .bf-nav.open a{justify-content:flex-start;min-height:48px;border-bottom:1px solid rgba(181,141,63,.35)}
+  .bf-nav.open .bf-nav-signin{display:inline-flex}
+}
+@media (max-width:860px){.bf-logo{--h:100px}}
+@media (max-width:600px){
+  .bf-logo{--h:86px}
+  .bf-head-in{min-height:64px}
+  .bf-head-end .bf-btn{display:none}
+  .bf-nav.open .bf-nav-cta{display:inline-flex;justify-content:center;width:100%;margin-top:12px;border:1px solid var(--bf-binding);background:var(--bf-binding);color:var(--bf-paper);font-weight:600}
+  .bf-btn--block{width:100%}
+}
+
+/* footer: burgundy bookcloth (app.css styles bare footer elements, so reset them here) */
+footer.bf-foot{display:block;max-width:none;margin:0;padding:64px 0 40px;border-top:0;position:relative;background:linear-gradient(0deg,rgba(0,0,0,.25),transparent),var(--bf-cloth);color:var(--bf-paper);font-size:1rem}
+.bf-foot .bf-cols{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:32px}
+.bf-foot h2{margin:0 0 12px;font:600 1.25rem/1.2 var(--bf-f-display);letter-spacing:0;text-transform:none;color:var(--bf-gold-on-binding)}
+.bf-foot ul{list-style:none;margin:0;padding:0}
+.bf-foot p{margin:0;color:inherit;max-width:none}
+.bf-foot a{display:inline-block;min-height:44px;min-width:44px;margin:0;line-height:44px;text-decoration:none;color:var(--bf-paper)}
+.bf-foot a:hover{text-decoration:underline}
+.bf-foot .bf-brand{font:500 1.5rem var(--bf-f-display)}
+.bf-foot .bf-brand-sub{color:rgba(251,246,236,.85);max-width:30ch;font-size:.9375rem}
+.bf-foot .bf-fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(233,210,154,.3);font-size:.875rem;color:rgba(251,246,236,.85);max-width:none}
+.bf-foot .bf-install{margin-top:32px}
+.bf-foot .bf-install .bf-btn{min-height:48px}
+.bf-foot .bf-install-hint{max-width:34ch;font-size:.9375rem;color:rgba(251,246,236,.85)}
+.bf-btn-ghost[aria-pressed="true"]{background:var(--bf-paper-deep);border-color:var(--bf-ink)}
+@media (max-width:860px){.bf-foot .bf-cols{grid-template-columns:repeat(3,minmax(0,1fr))}.bf-foot .bf-cols>div:first-child{grid-column:1/-1}}
+@media (max-width:600px){.bf-foot .bf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* focused header (Read, Listen, Watch) on narrow phones: a compact logo (the same artwork, cropped and scaled by --s;
+   the pixels are not altered) so row one stays one control high */
+@media (max-width:479px){body.bf.room-focused .room-top .room-logo-mini{--s:.1}}
+/* Read, Listen and Watch (body.bf-stage): the site header (.bf-head) sits above the page's own bar (the focused
+   header, .room-top), as in the B+F mock; the brand is in the site header, so the bar drops its mini logo */
+body.bf-stage:not([data-route=reader]) .room-top .room-logo-mini,body.bf-stage.rd-view-book .room-top .room-logo-mini{display:none}
+
+/* B+F is an ivory design with no dark mock: the app's dark and true-black themes keep the same light page tokens here.
+   Reading themes (sepia, dark, true black) belong to the reader itself and are untouched. */
+body.room.bf.theme-dark:not(.room-focused),body.room.bf.theme-true_black:not(.room-focused){--canvas:transparent;--surface:#FFFDF8;--raised:#F3E8D4;--ink:#24161A;--muted:#5C4A4E;--gold:#7A5A1E;--line:#DCCAA8;--accent:#4A1C27;color-scheme:light;background:var(--bf-noise),var(--bf-paper)}
+
+.bf-head .bf-menu-btn{font:600 .9375rem var(--bf-f-ui)}

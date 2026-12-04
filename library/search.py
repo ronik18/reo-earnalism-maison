@@ -39,6 +39,40 @@ def romanized_revision_ids(query):
     return [pk for pk, title in rows if any(form.startswith(key) for form in romanize_bn(title))]
 
 
+# Reviewed English spellings of Bengali creator names. A Latin query such as "tagore" cannot be romanized from
+# "ঠাকুর" (Thakur), so the common anglicised forms are listed here; each maps to the creator string stored on Work.
+CREATOR_ALIASES = {
+    'tagore': ['রবীন্দ্রনাথ ঠাকুর'],
+    'rabindranath': ['রবীন্দ্রনাথ ঠাকুর'],
+    'rabindranathtagore': ['রবীন্দ্রনাথ ঠাকুর'],
+    'thakur': ['রবীন্দ্রনাথ ঠাকুর'],
+    'robindronath': ['রবীন্দ্রনাথ ঠাকুর'],
+    'bankim': ['বঙ্কিমচন্দ্র চট্টোপাধ্যায়'],
+    'bankimchandra': ['বঙ্কিমচন্দ্র চট্টোপাধ্যায়'],
+    'chatterjee': ['বঙ্কিমচন্দ্র চট্টোপাধ্যায়', 'শরৎচন্দ্র চট্টোপাধ্যায়'],
+    'sarat': ['শরৎচন্দ্র চট্টোপাধ্যায়'],
+    'saratchandra': ['শরৎচন্দ্র চট্টোপাধ্যায়'],
+    'nazrul': ['কাজী নজরুল ইসলাম'],
+}
+
+
+def creator_revision_ids(query):
+    """Live revision ids whose indexed metadata credits a creator that reads as the Latin query.
+
+    Reads only search documents (like romanized_revision_ids), never maison_edition, so the catalogue page query
+    stays the only edition read. A reviewed English spelling (CREATOR_ALIASES) matches the stored Bengali name;
+    No other word is romanized: the metadata also holds titles and descriptions, and a title match must stay governed by the title rules above. It only widens a candidate set: the page
+    query still applies its published, locale- and territory-scoped filters.
+    """
+    key = normalize_latin_query(query)
+    if len(key) < 3:
+        return []
+    names = [normalize_search_text(name) for name in CREATOR_ALIASES.get(key, [])]
+    rows = SearchDocument.objects.filter(revision__state='live', text_normalized__regex='[\u0980-\u09ff]').values_list(
+        'revision_id', 'text_normalized').iterator()
+    return [pk for pk, text in rows if any(name in text for name in names)]
+
+
 def normalize_search_text(value):
     if not isinstance(value, str):
         raise DomainError('invalid_query', 'Search query must be text.', 422)
@@ -106,7 +140,7 @@ def search_editions(queryset, query, locale=None):
     aliases=SearchAlias.objects.filter(active=True,reviewed_at__lte=timezone.now(),alias_normalized__in=alias_keys)
     if locale is not None:aliases=aliases.filter(locale=locale)
     targets=list(aliases.order_by('locale','alias_normalized').values_list('locale','target_normalized')[:16])
-    romanized_match=Q(live_revision_id__in=romanized_revision_ids(query))
+    romanized_match=Q(live_revision_id__in=romanized_revision_ids(query)) | Q(live_revision_id__in=creator_revision_ids(query))
     simple_query=SearchQuery(query,config='simple',search_type='plain')
     languages={locale} if locale is not None else {'en'}
     languages.update(language for language,_ in targets)

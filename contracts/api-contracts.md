@@ -302,6 +302,10 @@ All paths below have the `/api/v1` prefix. The OpenAPI file contains exact statu
 | securitySummary | GET | `/health/security` | P0 |
 
 
+## Funnel counting
+
+`POST /funnel/events` (`recordFunnelEvents`) counts seven client steps as daily aggregates in `maison_funnel_daily_count`: `title_viewed`, `preview_started`, `chapter_started`, `preview_finished`, `chapter_finished`, `format_switched` and `play_mode_changed`. A server-only eighth step, `auth_completed`, is written from the sign-in signal and is rejected from clients. Owner decision of 29 Nov 2026: the route is CSRF-exempt, accepts only same-origin requests, and never reads the session, the user or any cookie; it sets no cookie. Fields are `event`, optional `title` (a published Edition UUID4) and optional `format` (`read`, `listen`, `watch`); nothing else is accepted. Batches hold 1 to 20 events and at most 4096 bytes; validation is atomic. The rate policy is 60 requests per 60 seconds per IP HMAC. Global Privacy Control, Do Not Track, a paused region and an unpublished title all answer 204 and count nothing. Counts are events, once per page load, not people.
+
 ## Contract verification and limits
 
 Validate OpenAPI 3.1 structure, resolve every local schema reference, validate included request/response examples against their schemas, ensure every screen operation ID exists, and audit every unsafe operation's security requirements. These checks verify the design artifact, not Django behavior, provider credentials, commercial rights, migration readiness or live load. Implementation still needs cross-account/CSRF tests, real database CAS/idempotency concurrency, provider sandbox duplicate/out-of-order events, cache isolation, token refresh, offline device testing and a restore exercise.

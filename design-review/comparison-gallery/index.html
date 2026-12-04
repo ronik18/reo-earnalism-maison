@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Earnalism design comparison</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:24px;background:#faf6ee;color:#2a0b14}h1{font-size:1.5rem}h2{margin-top:2.5rem;font-size:1.1rem;border-top:1px solid #c9b78f;padding-top:1rem}
+.row{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}figure{margin:0}figcaption{font-size:.85rem;margin-bottom:6px;font-weight:600}figure.pick figcaption{color:#5a1426}figure.pick img{border:2px solid #b58d3f}img{width:100%;height:auto;max-height:640px;object-fit:cover;object-position:top;border:1px solid #c9b78f;background:#fff}
+a{color:#5a1426}@media(max-width:1000px){.row{grid-template-columns:1fr}}</style></head><body>
+<h1>Production vs Concepts A, B, C, D and the chosen B+F</h1><p>Proposals only; B+F is the owner's chosen direction (2026-12-03). Click an image for the full page. Open live prototypes: run <code>python3 -m http.server 8765 --bind 127.0.0.1</code> in <code>design-review/prototypes</code>, then <code>/concept-a/</code> to <code>/concept-d/</code> or <code>/concept-bf/</code> + <code>index.html</code> (B+F also has <code>library</code>, <code>book</code>, <code>pass</code>, <code>reader</code>, <code>reader-scroll</code>, <code>listen</code> and <code>watch</code>). Scores and recommendation: <a href="../06-design-concept-comparison.md">06-design-concept-comparison.md</a>. Listen and Watch exist only in B+F, and their playback is simulated.</p>
+<script>
+/* each row: label, then a path per column; null means that concept has no such page */
+const L=["Production","A Athenaeum","B Editorial","C Bengal","D Sanctuary","B+F (chosen)"];
+const std=[["Home 1440","home-1440","index-1440"],["Home 390","home-390","index-390"],["Library 1440","explore-1440","library-1440"],["Library 390","explore-390","library-390"],["Book 1440","title-1440","book-1440"],["Book 390","title-390","book-390"],["Reader 1440","read-1440","reader-1440"],["Reader 390","read-390","reader-390"],["Pass 1440","pass-1440","pass-1440"],["Pass 390","pass-390","pass-390"]]
+.map(r=>[r[0],"production/"+r[1],"concept-a/"+r[2],"concept-b/"+r[2],"concept-c/"+r[2],"concept-d/"+r[2],"concept-bf/"+r[2]]);
+/* B+F reader is the 3D paperback; the plain scroll view is reader-scroll.html */
+const bfReader={"Reader 1440":"concept-bf/reader3d-2-spread-1440","Reader 390":"concept-bf/reader3d-5-page-390"};
+std.forEach(r=>{if(bfReader[r[0]])r[6]=bfReader[r[0]]});
+const extra=[["Book 1440, Bengali title",null,null,null,null,null,"concept-bf/book-bengali-1440"],["Reader 1440, page mid-turn",null,null,null,null,null,"concept-bf/reader3d-3-midturn-1440"],["Reader 390, cover",null,null,null,null,null,"concept-bf/reader3d-4-cover-390"],["Listen 1440",null,null,null,null,null,"concept-bf/listen-1440"],["Listen 390",null,null,null,null,null,"concept-bf/listen-390"],["Watch 1440",null,null,null,null,null,"concept-bf/watch-1440"],["Watch 390",null,null,null,null,null,"concept-bf/watch-390"]];
+const rows=std.concat(extra);
+document.body.insertAdjacentHTML('beforeend',rows.map(r=>`<h2>${r[0]}</h2><div class="row">`+r.slice(1).map((p,i)=>p?`<figure${i==5?' class="pick"':''}><figcaption>${L[i]}</figcaption><a href="../screenshots/${p}.png"><img loading="lazy" alt="${L[i]} ${r[0]}" src="../screenshots/${p}.png"></a></figure>`:'<figure></figure>').join('')+`</div>`).join(''));
+</script></body></html>

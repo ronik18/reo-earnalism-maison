@@ -30,12 +30,14 @@ function Home() {
     const online=()=>setReload(x=>x+1);window.addEventListener("online",online);
     return()=>{current=false;window.removeEventListener("online",online);};
   },[reload]);
+  // The band stays hidden (server markup) until there is a saved place or a ready download to resume.
+  const hasSomething = downloaded.length>0 || continuing.length>0;
+  useEffect(()=>{ const band=document.getElementById("home-island")?.closest<HTMLElement>(".room-member"); if(band) band.hidden=!hasSomething; },[hasSomething]);
   return <section className="member-home" aria-labelledby="member-home-heading" aria-busy={loading}>
     <div className="section-heading"><div><p className="eyebrow">{say("A little space, just for you", "শুধু আপনার জন্য একটু জায়গা")}</p><h2 id="member-home-heading">{t("your_place")}</h2></div><a href={`/${locale}/vault/`}>{t("vault")}</a></div>
     {downloaded.length>0 && <section className="downloaded-first"><h3>{say("Ready on this device", "এই যন্ত্রে প্রস্তুত")}</h3><p>{say("Local licenses are checked again when you open a download.", "ডাউনলোড খুললে স্থানীয় অনুমতি আবার যাচাই করা হবে।")}</p><ul>{downloaded.map(book=><li key={book.key}><a href={`/${locale}/vault/downloads/`}>{book.title} · {t(book.license.format)}</a></li>)}</ul></section>}
     {loading && <p role="status">{t("loading")}</p>}
     {status && <div className="notice" role="status"><p>{status}</p><button onClick={()=>setReload(x=>x+1)}>{t("retry")}</button></div>}
-    {!loading && !status && continuing.length===0 && <div className="empty-state"><h3>{say("Begin anywhere. Return here.", "যেখানেই শুরু করুন, এখানেই ফিরুন।")}</h3><p>{say("Your saved reading or listening place will appear here. Discover a title below to begin.", "পড়া বা শোনার সংরক্ষিত জায়গা এখানে দেখা যাবে। শুরু করতে নিচে বই খুঁজুন।")}</p></div>}
     <div className="book-grid">{continuing.map(item=><article className="book-row" key={item.card.edition_id+item.progress.format}>{item.card.cover && <img src={item.card.cover.url} alt={item.card.cover.alt} width="100" height="150" loading="lazy"/>}<div><p className="eyebrow">{t(item.progress.format)}</p><h3 lang={item.card.locale}><a href={resumeURL(item)}>{item.card.title}</a></h3><p>{item.card.creators.join(", ")}</p>{item.card.formats.includes(item.progress.format)?<a className="button secondary" href={resumeURL(item)}>{t("continue")}</a>:<p>{t("unreleased_format")}</p>}</div></article>)}</div>
   </section>;
 }

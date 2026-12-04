@@ -10,7 +10,7 @@ from core.api import DomainError,problem,json_body
 MEMBER_POLICIES={'member_read','member_write','progress','sync','media_grant','checkout'}
 PUBLIC_AUTH_POLICIES={'authentication','registration','email_action'}
 # Anonymous-capable reads, keyed by the trusted client IP (plus member for search when signed in).
-PUBLIC_POLICIES={'public_read','search'}
+PUBLIC_POLICIES={'public_read','search','funnel_event'}
 
 
 @lru_cache(maxsize=1)

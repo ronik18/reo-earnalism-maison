@@ -1,7 +1,7 @@
 {% load static maison %}<!doctype html>
 <html lang="en" data-ui-locale="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="{% if allow_index %}index,follow{% else %}noindex,nofollow{% endif %}"><title>{% block title %}{{ meta.title|default:ui.site_name }}{% endblock %}</title>
+<meta name="maison-funnel" content="{% if funnel_on %}on{% else %}off{% endif %}"><meta name="robots" content="{% if allow_index %}index,follow{% else %}noindex,nofollow{% endif %}"><title>{% block title %}{{ meta.title|default:ui.site_name }}{% endblock %}</title>
 <meta name="description" content="{% block description %}{{ meta.description }}{% endblock %}">
 <link rel="icon" href="{% static 'maison/icons/favicon.ico' %}" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" href="{% static 'maison/icons/icon-192.png' %}" sizes="192x192"><link rel="icon" type="image/png" href="{% static 'maison/icons/icon-512.png' %}" sizes="512x512">
@@ -12,12 +12,14 @@
 <meta property="og:title" content="{{ meta.title }}"><meta property="og:description" content="{{ meta.description }}"><meta property="og:url" content="{{ meta.canonical }}">
 <meta property="og:image" content="{{ meta.image }}"><meta property="og:image:alt" content="{{ meta.image_alt }}"><meta property="og:image:width" content="{{ meta.image_width }}"><meta property="og:image:height" content="{{ meta.image_height }}">
 <meta name="twitter:card" content="{{ meta.card }}"><meta name="twitter:title" content="{{ meta.title }}"><meta name="twitter:description" content="{{ meta.description }}"><meta name="twitter:image" content="{{ meta.image }}"><meta name="twitter:image:alt" content="{{ meta.image_alt }}">
-{% endif %}<link rel="stylesheet" href="{% static 'maison/fonts/typography.css' %}">
+{% endif %}<link rel="preload" href="{% static 'maison/fonts/cormorant-garamond-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'maison/fonts/typography.css' %}">
 <link rel="stylesheet" href="{% static 'maison/app.css' %}?v={% asset_version 'maison/app.css' %}">
 <link rel="stylesheet" href="{% static 'maison/room/room.css' %}?v={% asset_version 'maison/room/room.css' %}">
+<link rel="stylesheet" href="{% static 'maison/bf/bf.css' %}?v={% asset_version 'maison/bf/bf.css' %}">
 <script src="{% static 'maison/app.js' %}?v={% asset_version 'maison/app.js' %}" defer></script>
-<script src="{% static 'maison/room/room.js' %}?v={% asset_version 'maison/room/room.js' %}" defer></script>{% block scripts %}{% endblock %}</head>
-<body data-route="{{ request.resolver_match.url_name }}" data-member-id="{{ request.user.public_id|default:'' }}" data-member="{{ request.user.is_authenticated|yesno:'true,false' }}" data-offline-enabled="{{ offline_enabled|yesno:'true,false' }}" class="room maison theme-{{ app_theme }}{% if focused %} room-focused{% endif %}{% if reduced_motion %} reduced-motion{% endif %}{% if reader_theme %} reader-theme-{{ reader_theme }}{% endif %}"{% if reader_theme %} data-reader-theme-saved="{{ reader_theme }}"{% endif %} lang="en">{% block early_theme %}{% endblock %}
+<script src="{% static 'maison/bf/bf.js' %}?v={% asset_version 'maison/bf/bf.js' %}" defer></script>{% block scripts %}{% endblock %}</head>
+<body data-route="{{ request.resolver_match.url_name }}" data-member-id="{{ request.user.public_id|default:'' }}" data-member="{{ request.user.is_authenticated|yesno:'true,false' }}" data-offline-enabled="{{ offline_enabled|yesno:'true,false' }}" class="room maison bf theme-{{ app_theme }}{% if focused %} room-focused{% endif %}{% if site_header %} bf-stage{% endif %}{% block body_class %}{% endblock %}{% if reduced_motion %} reduced-motion{% endif %}{% if reader_theme %} reader-theme-{{ reader_theme }}{% endif %}"{% if reader_theme %} data-reader-theme-saved="{{ reader_theme }}"{% endif %} lang="en">{% block early_theme %}{% endblock %}
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1V19c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.5V20" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-head" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="14" width="4.5" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="16.5" y="14" width="4.5" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
@@ -37,34 +39,37 @@
   <symbol id="i-tri" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
 </svg>
 <a class="skip-link" href="#main">{% ui 'skip_content' %}</a>
-{% if focused %}<header class="room-top room-evening{% block header_class %}{% endblock %}"><div class="room-wrap">
+{% if not focused or site_header %}<header class="bf-head"><div class="bf-wrap bf-head-in">
+  <a class="bf-logo" href="{% url 'web:home' ui_locale %}" aria-label="{% ui 'nav_home_label' %}"><img src="{% static 'maison/logo.png' %}" alt="Earnalism — Where Learning Becomes Earning — A Reo Enterprise venture" width="1400" height="500"></a>
+  <nav class="bf-nav" id="bf-nav" aria-label="{% ui 'nav_main' %}">
+    <a href="{% url 'web:home' ui_locale %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>{% ui 'home' %}</a><a href="{% url 'web:explore' ui_locale %}"{% if active_nav == 'explore' and not request.GET.format and not stage_nav %} aria-current="page"{% endif %}>{% ui 'nav_library' %}</a><a href="{% url 'web:explore' ui_locale %}?format=reader" data-m="read"{% if stage_nav == 'reader' or active_nav == 'explore' and request.GET.format == 'reader' and not stage_nav %} aria-current="page"{% endif %}>{% ui 'nav_read' %}</a><a href="{% url 'web:explore' ui_locale %}?format=audio" data-m="listen"{% if stage_nav == 'audio' or active_nav == 'explore' and request.GET.format == 'audio' and not stage_nav %} aria-current="page"{% endif %}>{% ui 'nav_listen' %}</a><a href="{% url 'web:explore' ui_locale %}?format=video" data-m="watch"{% if stage_nav == 'video' or active_nav == 'explore' and request.GET.format == 'video' and not stage_nav %} aria-current="page"{% endif %}>{% ui 'nav_watch' %}</a><a href="{% url 'web:pass' ui_locale %}"{% if active_nav == 'pass' %} aria-current="page"{% endif %}>{% ui 'nav_pass' %}</a><a href="{% url 'web:learn' ui_locale %}"{% if active_nav == 'learn' %} aria-current="page"{% endif %}>{% ui 'learn' %}</a>
+    {% if request.user.is_authenticated %}<a class="bf-nav-extra bf-nav-signin" href="{% url 'web:settings' ui_locale %}">{% ui 'nav_account' %}</a>{% else %}<a class="bf-nav-extra bf-nav-signin" href="{% url 'web:sign-in' ui_locale %}?return_to={{ return_to|urlencode }}">{% ui 'sign_in' %}</a>{% if not auth_mode %}<a class="bf-nav-extra bf-nav-cta" href="{% url 'web:sign-up' ui_locale %}?return_to={{ signup_return_to|urlencode }}">{% ui 'start_reading_free' %}</a>{% endif %}{% endif %}
+  </nav>
+  <div class="bf-head-end">
+    {% if request.user.is_authenticated %}<a class="bf-signin" href="{% url 'web:settings' ui_locale %}">{% ui 'nav_account' %}</a>
+    {% else %}<a class="bf-signin" href="{% url 'web:sign-in' ui_locale %}?return_to={{ return_to|urlencode }}">{% ui 'sign_in' %}</a>
+    {% if not auth_mode %}<a class="bf-btn" href="{% url 'web:sign-up' ui_locale %}?return_to={{ signup_return_to|urlencode }}">{% ui 'start_reading_free' %}</a>{% endif %}{% endif %}
+    <button class="bf-menu-btn" type="button" aria-expanded="false" aria-controls="bf-nav">{% ui 'nav_menu' %}</button>
+  </div>
+</div></header>{% endif %}
+{% if focused %}{% if site_header %}<section{% else %}<header{% endif %} class="room-top room-evening{% block header_class %}{% endblock %}"{% if site_header %} aria-label="{{ edition.title|default:ui.site_name }}"{% endif %}><div class="room-wrap">
   <a class="room-back" href="{% if edition.edition_id %}{% url 'web:title' ui_locale edition.edition_id %}{% else %}{% url 'web:home' ui_locale %}{% endif %}"><svg aria-hidden="true"><use href="#i-back"/></svg><span>{% ui 'back' %}</span></a>
   <span class="room-evening-title"{% if edition.locale %} lang="{{ edition.locale }}"{% endif %}>{{ edition.title|default:ui.site_name }}</span>
   {% block header_tools %}{% endblock %}
   <a class="room-logo room-logo-mini" href="{% url 'web:home' ui_locale %}" aria-label="Earnalism home"><img src="{% static 'maison/logo.png' %}" alt="" width="1400" height="500"></a>
-</div></header>{% block header_after %}{% endblock %}{% else %}<header class="room-top"><div class="room-wrap">
-  <a class="room-logo" href="{% url 'web:home' ui_locale %}" aria-label="Earnalism home"><img src="{% static 'maison/logo.png' %}" alt="Earnalism — Where Learning Becomes Earning — A Reo Enterprise venture" width="1400" height="500"></a>
-  <nav class="room-nav" aria-label="Main">
-    <a href="{% url 'web:home' ui_locale %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>Home</a><a href="{% url 'web:explore' ui_locale %}"{% if active_nav == 'explore' %} aria-current="page"{% endif %}>Explore</a><a href="{% url 'web:learn' ui_locale %}"{% if active_nav == 'learn' %} aria-current="page"{% endif %}>Learn</a><a href="{% url 'web:series' ui_locale %}"{% if active_nav == 'series' %} aria-current="page"{% endif %}>Series</a><a href="{% url 'web:vault' ui_locale %}"{% if active_nav == 'vault' %} aria-current="page"{% endif %}>Vault</a>
-  </nav>
-  <div class="room-tools">
-    <a class="room-search" href="{% url 'web:search' ui_locale %}" aria-label="Search books, authors and lessons"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Search books, authors</span></a>
-    {% if request.user.is_authenticated %}<a class="room-who" href="{% url 'web:settings' ui_locale %}"><svg aria-hidden="true"><use href="#i-user"/></svg><span>Your account</span></a>
-    {% else %}<a class="room-who" href="{% url 'web:sign-in' ui_locale %}?return_to={{ return_to|urlencode }}"><svg aria-hidden="true"><use href="#i-user"/></svg><span>{% ui 'sign_in' %}</span></a>
-    {% if not auth_mode %}<a class="room-cta" href="{% url 'web:sign-up' ui_locale %}?return_to={{ signup_return_to|urlencode }}">Start reading free</a>{% endif %}{% endif %}
-  </div>
-</div></header>{% endif %}
+</div>{% block header_after %}{% endblock %}{% if site_header %}</section>{% else %}</header>{% endif %}{% endif %}
 <div id="connection-status" class="connection-status" role="status" hidden>{% ui 'offline' %}</div>
 <main id="main" tabindex="-1" class="{% block main_class %}room-page{% endblock %}">{% block content %}{% endblock %}{% if request.resolver_match.url_name == 'settings' %}<nav class="account-legal-links footer-links" aria-label="{% ui 'footer_links' %}"><a href="{% url 'web:privacy' ui_locale %}">{% ui 'privacy_notice' %}</a><a href="{% url 'web:terms' ui_locale %}">{% ui 'service_terms' %}</a><a href="{% url 'web:contact' ui_locale %}">{% ui 'contact' %}</a></nav>{% endif %}</main>
-{% if not focused %}<footer class="room-footer"><div class="room-wrap">
-  <div class="room-footer-cols">
-    <div><p class="room-footer-brand">Earnalism</p><p>Good books. Wider horizons. A Reo Enterprise venture.</p></div>
-    <div><h2>Library</h2><ul><li><a href="{% url 'web:explore' ui_locale %}">Explore</a></li><li><a href="{% url 'web:learn' ui_locale %}">Learn</a></li><li><a href="{% url 'web:series' ui_locale %}">Series</a></li></ul></div>
-    <div><h2>Your account</h2><ul>{% if request.user.is_authenticated %}<li><a href="{% url 'web:vault' ui_locale %}">Vault</a></li>{% else %}<li><a href="{% url 'web:sign-up' ui_locale %}?return_to={{ signup_return_to|urlencode }}">Start reading free</a></li>{% endif %}<li><a href="{% url 'web:pass' ui_locale %}">{% ui 'pass' %}</a></li><li><a href="{% url 'web:settings' ui_locale %}">{% ui 'settings' %}</a></li></ul></div>
-    <div><h2>Help</h2><ul><li><a href="{% url 'web:contact' ui_locale %}">{% ui 'contact' %}</a></li><li><a href="{% url 'web:privacy' ui_locale %}">{% ui 'privacy_notice' %}</a></li><li><a href="{% url 'web:terms' ui_locale %}">{% ui 'service_terms' %}</a></li></ul></div>
+{% if not focused or site_footer %}<footer class="bf-foot"><div class="bf-wrap">
+  <div class="bf-cols">
+    <div><p class="bf-brand">Earnalism</p><p class="bf-brand-sub">{% ui 'footer_tagline' %}</p></div>
+    <div><h2>{% ui 'nav_library' %}</h2><ul><li><a href="{% url 'web:explore' ui_locale %}">{% ui 'explore' %}</a></li><li><a href="{% url 'web:learn' ui_locale %}">{% ui 'learn' %}</a></li><li><a href="{% url 'web:series' ui_locale %}">{% ui 'series' %}</a></li></ul></div>
+    <div><h2>{% ui 'nav_account' %}</h2><ul>{% if request.user.is_authenticated %}<li><a href="{% url 'web:vault' ui_locale %}">{% ui 'vault' %}</a></li>{% else %}<li><a href="{% url 'web:sign-up' ui_locale %}?return_to={{ signup_return_to|urlencode }}">{% ui 'start_reading_free' %}</a></li>{% endif %}<li><a href="{% url 'web:pass' ui_locale %}">{% ui 'pass' %}</a></li><li><a href="{% url 'web:settings' ui_locale %}">{% ui 'settings' %}</a></li></ul></div>
+    <div><h2>{% ui 'nav_help' %}</h2><ul><li><a href="{% url 'web:contact' ui_locale %}">{% ui 'contact' %}</a></li><li><a href="{% url 'web:privacy' ui_locale %}">{% ui 'privacy_notice' %}</a></li><li><a href="{% url 'web:terms' ui_locale %}">{% ui 'service_terms' %}</a></li></ul></div>
   </div>
-  <p class="room-legal">{% if local_build %}{% ui 'local_notice' %}{% elif india_first_launch %}Earnalism · Free access in India · A Reo Enterprise Venture{% else %}© 2026 Earnalism · operated by Reo Enterprise. Public-domain works and licensed editions keep their own terms.{% endif %}</p>
+  <div class="bf-install"><button type="button" class="bf-btn bf-btn-gold" data-install-app hidden>{% ui 'install_app' %}</button><p class="bf-install-hint" data-install-ios hidden>{% ui 'install_ios_hint' %}</p></div>
+  <p class="bf-fine">{% if local_build %}{% ui 'local_notice' %}{% elif india_first_launch %}Earnalism · Free access in India · A Reo Enterprise Venture{% else %}© 2026 Earnalism · operated by Reo Enterprise. Public-domain works and licensed editions keep their own terms.{% endif %}</p>
 </div></footer>{% endif %}
 <div id="persistent-media"></div>
-{{ ui|json_script:'ui-catalogue' }}{% island_script 'shell' %}{% block bootstrap %}{% endblock %}
+{% if funnel_page %}{{ funnel_page|json_script:'funnel-page' }}{% endif %}{{ ui|json_script:'ui-catalogue' }}{% island_script 'shell' %}{% block bootstrap %}{% endblock %}
 </body></html>

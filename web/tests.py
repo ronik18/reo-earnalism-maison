@@ -358,7 +358,7 @@ class ExperienceTests(TestCase):
         body = re.search(r"<body[^>]*>", html).group(0)
         self.assertIn("reader-theme-sepia", body)
         self.assertIn('data-reader-theme-saved="sepia"', body)
-        self.assertIn("room-logo-mini", html.split("<header", 1)[1].split("</header>", 1)[0])
+        self.assertIn("room-logo-mini", re.split(r'<(?:header|section) class="room-top', html, maxsplit=1)[1].split('<main', 1)[0])
         self.assertNotIn("reader-theme.js", html)
         self.assertIsNone(re.search(r"<script(?![^>]*\bsrc=)[^>]*>\s*\S", html.split("<main", 1)[0], re.I))
 
@@ -378,11 +378,11 @@ class ExperienceTests(TestCase):
         self.assertEqual(html.count(f">{title}<"), 1)
         self.assertEqual(len(re.findall(r">\s*Back\s*<", html.split("<main", 1)[0])), 1)
         self.assertIn("maison/logo.png", html)
-        self.assertIn("room-logo-mini", html.split("<header", 1)[1].split("</header>", 1)[0])
+        self.assertIn("room-logo-mini", re.split(r'<(?:header|section) class="room-top', html, maxsplit=1)[1].split('<main', 1)[0])
 
     def test_toolbar_hides_on_scroll_down_shows_on_up_or_tap(self):
         html = self._reader_html()
-        header = html.split("<header", 1)[1].split("</header>", 1)[0]
+        header = re.split(r'<(?:header|section) class="room-top', html, maxsplit=1)[1].split('<main', 1)[0]
         self.assertIn("reader-toolbar", header.split(">", 1)[0])
         root = Path(settings.BASE_DIR)
         css = (root / "static/maison/room/room.css").read_text()

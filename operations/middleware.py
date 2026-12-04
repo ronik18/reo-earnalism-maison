@@ -128,6 +128,18 @@ def content_security_policy():
     return '; '.join(name+' '+' '.join(values) for name,values in directives.items())
 
 
+class CookielessBeaconMiddleware:
+    """The visit-counting beacon never sees a cookie, so it cannot read, change or clear a session (funnel spec 3).
+
+    Runs before the session middleware: with no Cookie header the request is anonymous and nothing sets a cookie.
+    """
+    PATH='/api/v1/funnel/events'
+    def __init__(self,get_response):self.get_response=get_response
+    def __call__(self,request):
+        if request.path==self.PATH:request.META.pop('HTTP_COOKIE',None)
+        return self.get_response(request)
+
+
 class RequestContextMiddleware:
     def __init__(self,get_response):self.get_response=get_response
     def __call__(self,request):

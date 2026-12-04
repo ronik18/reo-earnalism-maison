@@ -521,6 +521,7 @@ test("Checkout reflects server terminal states without granting pending or refun
 
 // Media capabilities remain bound to their actual format and exact edition revision.
 import "./media-state.test.ts";
+import "./player-ui-state.test.ts";
 import "./story-state.test.ts";
 import "./episodes.test.ts";
 

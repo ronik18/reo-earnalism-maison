@@ -150,6 +150,7 @@ class Ledger:
 
     def reserve(self, tag, remaining=300000, **kw):
         plan, d = self.plan(tag)
+        kw.setdefault("monthly_credits", 441650)
         return eleven.reserve(self.path, plan, d, remaining, **kw)
 
     def generate(self, tag, n, redo=None):

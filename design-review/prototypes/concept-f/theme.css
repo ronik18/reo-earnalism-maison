@@ -1,0 +1,11 @@
+/* Concept F · Quiet luxury: approved palette only; bookcloth texture, gold detail */
+:root{--read:#5A1426;--listen:#7A5A1E;--watch:#2A0B14;
+--marble:repeating-linear-gradient(90deg,rgba(233,210,154,.07) 0 1px,transparent 1px 5px),repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 4px),linear-gradient(160deg,#6A1A30,#4A1020 60%,#3A0C18)}
+.arch.r .ic,.arch.l .ic,.arch.w .ic{background:var(--binding);color:var(--gold-on);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--gold)}
+.chooser a::before,.pip,.bk .pips i{background:linear-gradient(115deg,#8C6A2A,#E8CF8A 45%,#B58D3F)!important}
+.modes .r,.modes .l,.modes .w{color:var(--binding)}
+.modes .r[aria-current],.modes .l[aria-current],.modes .w[aria-current]{background:var(--binding);border-color:var(--binding)}
+.band::before{background:rgba(42,8,18,.25)}
+.room::before{opacity:.55}
+.doodle{display:none}
+.hero h1 em{color:var(--gold-text)}

@@ -1,0 +1,44 @@
+{
+ "schema": "earnalism.cover-provenance.v2",
+ "slug": "apad-en",
+ "status": "OWNER_APPROVED_DESIGN",
+ "owner_statement": {
+  "date": "2026-12-03",
+  "text": "Owner, 3 Dec 2026: \"approve the covers.\" (after seeing the five draft fronts; instruction of 25 Nov 2026: design them consistently like the present covers)"
+ },
+ "basis": "Designed by Claude for the English AI-translation edition, matching the existing Earnalism English-title covers. Front: Krea 3 painted illustration (no text; 2:3, 1K, flow MmQ6FCozlmknR88UbIoE, generation nap9cpVU8KJXzfMNGhby) generated on the owner ElevenLabs Creator plan, with lettering set in Cormorant Garamond and Source Serif 4 (SIL OFL). Back: textured teal field, geometric motif drawn in code, a line of the translation, its summary and the first-publication year. Not uploaded to Cloudinary; delivered files are local to this packet.",
+ "scope": "Cover display only; grants no text, audio or publication authorization.",
+ "sides": {
+  "front": {
+   "original": {
+    "source": "krea-3 generation eMS0b6n6AhDnZwtS995O/nap9cpVU8KJXzfMNGhby",
+    "width": 832,
+    "height": 1248,
+    "note": "illustration without lettering; the master PNG is held in the ElevenLabs workspace"
+   },
+   "delivery": {
+    "path": "front.jpg",
+    "width": 800,
+    "height": 1200,
+    "format": "JPEG",
+    "bytes": 207366,
+    "sha256": "ec174dc6e6a82fda2098548c33cd90b2b238676655de20ea6a381303616be866",
+    "derivation": "Pillow LANCZOS resize 832x1248 to 800x1200, lettering composited, JPEG quality 90, metadata not copied"
+   }
+  },
+  "back": {
+   "original": {
+    "source": "generated in code (Pillow)"
+   },
+   "delivery": {
+    "path": "back.jpg",
+    "width": 800,
+    "height": 1200,
+    "format": "JPEG",
+    "bytes": 205185,
+    "sha256": "b958d566119f0f12e61de2c384722d4cc5d8560c95ff0381b71ef8988a55d690",
+    "derivation": "Pillow render at 800x1200, JPEG quality 90"
+   }
+  }
+ }
+}

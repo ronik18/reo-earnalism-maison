@@ -941,6 +941,10 @@
     {
       "json_pointer": "/player_chapter_markers/bootstrap_chapter/markers/1",
       "schema": "AudioChapter"
+    },
+    {
+      "json_pointer": "/funnel_events_batch/request/body",
+      "schema": "FunnelEventBatch"
     }
   ],
   "private_object_request": {
@@ -1059,6 +1063,67 @@
           "start_ms": 1400
         }
       ]
+    }
+  },
+  "funnel_events_batch": {
+    "request": {
+      "body": {
+        "events": [
+          {
+            "event": "title_viewed",
+            "title": "9f1c2a3e-5b4d-4c6e-8a7b-1d2e3f4a5b6c"
+          },
+          {
+            "event": "preview_started",
+            "title": "9f1c2a3e-5b4d-4c6e-8a7b-1d2e3f4a5b6c",
+            "format": "read"
+          },
+          {
+            "event": "preview_finished",
+            "title": "9f1c2a3e-5b4d-4c6e-8a7b-1d2e3f4a5b6c",
+            "format": "read"
+          },
+          {
+            "event": "chapter_started",
+            "title": "9f1c2a3e-5b4d-4c6e-8a7b-1d2e3f4a5b6c",
+            "format": "read"
+          },
+          {
+            "event": "chapter_finished",
+            "title": "9f1c2a3e-5b4d-4c6e-8a7b-1d2e3f4a5b6c",
+            "format": "read"
+          },
+          {
+            "event": "format_switched",
+            "title": "9f1c2a3e-5b4d-4c6e-8a7b-1d2e3f4a5b6c",
+            "format": "listen"
+          },
+          {
+            "event": "play_mode_changed",
+            "title": "9f1c2a3e-5b4d-4c6e-8a7b-1d2e3f4a5b6c",
+            "format": "watch"
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 204
+    }
+  },
+  "funnel_events_rejected_auth": {
+    "request": {
+      "body": {
+        "events": [
+          {
+            "event": "auth_completed",
+            "title": "9f1c2a3e-5b4d-4c6e-8a7b-1d2e3f4a5b6c"
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 422,
+      "code": "validation_error"
     }
   }
 }

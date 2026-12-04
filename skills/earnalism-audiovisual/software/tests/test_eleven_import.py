@@ -177,7 +177,7 @@ class _Title(unittest.TestCase):
                     shutil.copy(self.scripts / "frames" / f"{tid[6:]}.txt", scripts / "frames" / f"{tid[6:]}.txt")
                 else:
                     shutil.copy(self.scripts / f"{tid}.txt", scripts / f"{tid}.txt")
-        r = eleven.reserve(self.ledger, self.plan_path, scripts, 300000, redo=redo)
+        r = eleven.reserve(self.ledger, self.plan_path, scripts, 300000, redo=redo, monthly_credits=441650)
         for tid, sha in r["new"]:
             row = next(x for x in json.loads(self.ledger.read_text())["rows"]
                        if x["take_id"] == tid and x["script_sha256"] == sha and x["status"] == "reserved")

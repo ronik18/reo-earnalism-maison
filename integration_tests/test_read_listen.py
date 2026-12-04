@@ -249,6 +249,8 @@ class ReadListenBrowserTests(DrainingLiveServerTestCase):
         context = self.browser.new_context(base_url=self.live_server_url, viewport={'width': width, 'height': height},
                                            device_scale_factor=1, **extra)
         self.addCleanup(context.close)
+        # B+F opens the 3D book view on wide screens; these journeys drive the scroll view (the no-JS and phone default).
+        context.add_init_script('try { if (!localStorage.getItem("maison.reader.view")) localStorage.setItem("maison.reader.view", "scroll"); } catch (e) {}')
         if init:
             context.add_init_script(init)
         blocked = []
@@ -403,7 +405,8 @@ class ReadListenBrowserTests(DrainingLiveServerTestCase):
         self.shot(page, 'journey-02-preview-end-1280')
         page.wait_for_timeout(1000)
         self.shot(page, 'journey-02b-preview-end-settled-1280')
-        buttons = page.evaluate("""() => { const paper = getComputedStyle(document.getElementById('reader')).backgroundColor;
+        buttons = page.evaluate("""() => { const paperOf = el => { for (; el; el = el.parentElement) { const b = getComputedStyle(el).backgroundColor; if (b !== 'rgba(0, 0, 0, 0)' && b !== 'transparent') return b; } return 'rgb(251, 246, 236)'; };
+            const paper = paperOf(document.getElementById('reader'));
             return [...document.querySelectorAll('.preview-boundary a.button')].filter(a => a.offsetParent).map(a => { const c = getComputedStyle(a);
               return {text: a.textContent, color: c.color, background: c.backgroundColor === 'rgba(0, 0, 0, 0)' ? paper : c.backgroundColor}; }); }""")
         print('\nPREVIEW BUTTONS ' + json.dumps(buttons))
@@ -495,12 +498,12 @@ class ReadListenBrowserTests(DrainingLiveServerTestCase):
         self.shot(page, 'journey-04-player-1280', full_page=True)
 
         # Sleep timer "End of part": part one ends and playback stops instead of moving to part two.
-        page.get_by_label('Sleep timer').select_option(label='End of part')
+        page.get_by_label('Sleep timer').select_option(label='Sleep timer: End of part')
         duration = self.unit1.duration_ms / 1000
         page.evaluate("(t) => { const a = document.querySelector('audio'); a.muted = true; a.currentTime = t; return a.play(); }", duration - 1.5)
         self.wait(page, "() => document.body.innerText.includes('The sleep timer paused playback.')", timeout=20,
                   message='End of part must stop at the end of part one')
-        state = page.evaluate("() => { const a = document.querySelector('audio'); return {paused: a.paused, current: document.querySelector('.parts-list > li > button[aria-current]').textContent}; }")
+        state = page.evaluate("() => { const a = document.querySelector('audio'); return {paused: a.paused, current: document.querySelector('.parts-list > li > button[aria-current] .t').textContent}; }")
         self.assertTrue(state['paused'], state)
         self.assertEqual(state['current'], 'Part One', state)
 

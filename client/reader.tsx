@@ -1,5 +1,6 @@
 import { PreviewBoundary, PreviewEnding, FormatSwitch, MediaSheet } from "./media-sheets";
 import { QueueRecovery } from "./recovery";
+import { finishEvent } from "./funnel";
 import { enqueue, queued, discardQueuedProgress } from "./queue";
 import { setIdentity } from "./offline";
 import {
@@ -30,12 +31,14 @@ import {
   storedOffset,
 } from "./sentences";
 import { setupParallel } from "./parallel";
+import { createBook, initialView, VIEW_KEY, type Book, type ReaderView } from "./reader-book";
 import {
   api,
   ApiError,
   errorText,
   readBootstrap,
   t,
+  ui,
   type Preferences,
 } from "./api";
 import { startMode, type Mode } from "./story-state";
@@ -45,7 +48,6 @@ import {
   meaningfulSelection,
   samePosition,
   observedPosition,
-  pageCount,
   type Position,
   runListenSwitch,
   runWatchSwitch,
@@ -95,6 +97,7 @@ interface Boot {
   formats?: { play?: boolean };
   /** The public sample where one exists, otherwise sign-in back to /play/ (owner Q4; web/views.py preview_ending). */
   play_sign_in_url?: string;
+  play_funnel_format?: "listen" | "watch";
   /** Per anchor, the stored index of each CR that starts a CRLF (web/views.py crlf_indexes); see sentences.ts domOffset. */
   crlf?: Record<string, number[]>;
 }
@@ -128,6 +131,17 @@ interface Annotation {
 function prefersDark(): boolean {
   try {
     return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  } catch {
+    return false;
+  }
+}
+/** A UI string that may not be in the catalogue yet: the catalogue wins, else the built-in English or Bengali. */
+function label(key: string, en: string, bn: string): string {
+  return ui[key] || (document.documentElement.dataset.uiLocale === "bn" ? bn : en);
+}
+function reducedMotion(): boolean {
+  try {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("reduced-motion");
   } catch {
     return false;
   }
@@ -267,7 +281,28 @@ function Reader({ boot }: { boot: Boot }) {
   const [passage, setPassage] = useState(paragraphs.current[0]?.anchor || "");
   const [noteStatus, setNoteStatus] = useState("");
   const pendingNote = useRef<string | undefined>(undefined);
-  const [pages, setPages] = useState({ current: 1, total: 1 });
+  /** Book (3D paperback) or Scroll view. The scroll text is always the source of the position and the annotations. */
+  const [view, setViewState] = useState<ReaderView>(() => {
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem(VIEW_KEY);
+    } catch {}
+    if (reader.dataset.parallel === "on") return "scroll";
+    const wide = window.matchMedia("(min-width: 640px)").matches;
+    return initialView(stored, preferences.reader_layout, wide, reducedMotion());
+  });
+  const viewRef = useRef(view);
+  viewRef.current = view;
+  const book = useRef<Book | undefined>(undefined);
+  /** Set by the toolbar effect: redraws the progress hairline and the minutes left. */
+  const redrawProgress = useRef<() => void>(() => {});
+  function setView(next: ReaderView, remember: boolean) {
+    if (remember)
+      try {
+        localStorage.setItem(VIEW_KEY, next);
+      } catch {}
+    setViewState(next);
+  }
   const progressPath = `/me/progress/${boot.edition_id}/reader`;
   const completePath = `/me/completion/${boot.edition_id}/reader`;
   /** An exact place set by jump() stays as it is until the reader scrolls by hand (see observedPosition). */
@@ -278,6 +313,10 @@ function Reader({ boot }: { boot: Boot }) {
     if (item) {
       position.current = p;
       heldPosition.current = true;
+      if (book.current?.active) {
+        book.current.goToAnchor(item.anchor); // the book opens the page that holds the paragraph
+        return;
+      }
       ownScrollUntil.current = Date.now() + OWN_SCROLL_MS; // the scroll event this jump causes is not the reader's
       item.node.scrollIntoView({ block: "start", behavior: "instant" });
     }
@@ -469,6 +508,25 @@ function Reader({ boot }: { boot: Boot }) {
       window.removeEventListener("maison:sync", synced);
     };
   }, []);
+  // Visit counting: a preview finishes when its ending scrolls into view, a full unit when its last paragraph does.
+  // Sent once per page view (funnel.ts de-duplicates); the call never throws and is dropped under GPC, DNT or opt-out.
+  useEffect(() => {
+    const target: Element | null | undefined = boot.preview
+      ? document.querySelector(".preview-boundary") || document.querySelector("[data-preview-fallback]")
+      : paragraphs.current[paragraphs.current.length - 1]?.node;
+    if (!target || typeof IntersectionObserver === "undefined") return;
+    const finished = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      finished.disconnect();
+      try {
+        window.maisonCount?.(finishEvent(boot));
+      } catch {
+        /* Counting never affects reading. */
+      }
+    });
+    finished.observe(target);
+    return () => finished.disconnect();
+  }, []);
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -476,7 +534,8 @@ function Reader({ boot }: { boot: Boot }) {
           .filter((e) => e.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         const first = visible[0]?.target as HTMLElement | undefined;
-        if (first)
+        // In the book view the scroll text is off screen: the book reports the position (onTurn) instead.
+        if (first && viewRef.current === "scroll")
           position.current = observedPosition(
             position.current,
             boot.unit_id,
@@ -495,15 +554,6 @@ function Reader({ boot }: { boot: Boot }) {
       window.addEventListener(type, release, { passive: true });
     window.addEventListener("scroll", release, { passive: true, capture: true });
     paragraphs.current.forEach((p) => observer.observe(p.node));
-    const measure = () =>
-      setPages({
-        current:
-          Math.floor(reading.scrollLeft / (reading.clientWidth + 50)) + 1,
-        total: pageCount(reading.scrollWidth, reading.clientWidth),
-      });
-    const resize = new ResizeObserver(measure);
-    resize.observe(reading);
-    reading.addEventListener("scroll", measure, { passive: true });
     if (boot.anchor)
       jump({
         ...position.current,
@@ -578,9 +628,7 @@ function Reader({ boot }: { boot: Boot }) {
       for (const type of ["wheel", "touchmove", "keydown"])
         window.removeEventListener(type, release);
       window.removeEventListener("scroll", release, { capture: true });
-      resize.disconnect();
       clearInterval(timer);
-      reading.removeEventListener("scroll", measure);
       for (const event of ["wheel", "touchmove", "keydown"])
         reading.removeEventListener(event, interaction);
       document.removeEventListener("visibilitychange", visibility);
@@ -613,8 +661,145 @@ function Reader({ boot }: { boot: Boot }) {
       document.body.classList.remove("reader-theme-" + name);
     document.body.classList.add("reader-theme-" + theme);
     reader.classList.toggle("sans", preferences.reader_typeface === "sans");
-    reader.dataset.layout = preferences.reader_layout || "scroll";
+    const desk = document.getElementById("rd-desk");
+    if (desk) desk.dataset.theme = theme;
+    book.current?.setStyle({
+      size: Number(preferences.reader_font_size) || 20,
+      leading,
+      sans: preferences.reader_typeface === "sans",
+      justify: effectiveAlignment(preferences.reader_alignment, boot.content_locale) === "justify",
+      margins: String(preferences.reader_margins || "comfortable"),
+    });
   }, [preferences]);
+  // The book: created once; opened and closed as the view changes. Its pages are a copy of the scroll text.
+  useEffect(() => {
+    const desk = document.getElementById("rd-desk");
+    if (!desk || !document.getElementById("rd-book")) return;
+    const hint = document.getElementById("rd-hint");
+    if (hint)
+      hint.textContent = label(
+        "reader_book_hint",
+        "Drag a page, swipe, tap the page edge, or use the arrow keys. Tap the middle to hide the controls.",
+        "পাতা টানুন বা সোয়াইপ করুন, পাতার কিনারায় চাপুন, অথবা তীর-চাবি ব্যবহার করুন। নিয়ন্ত্রণ লুকাতে মাঝখানে চাপুন।",
+      );
+    // The open page sits under the title in the top bar (decorative: the slider below carries it for assistive tech).
+    let where = document.querySelector<HTMLElement>(".rd-where");
+    const title = document.querySelector(".reader-toolbar .room-evening-title");
+    if (!where && title) {
+      where = document.createElement("span");
+      where.className = "rd-where";
+      where.setAttribute("aria-hidden", "true");
+      title.after(where);
+    }
+    const created = createBook({
+      desk,
+      source: reading,
+      locale: boot.content_locale,
+      title: desk.dataset.title || "",
+      bookTitle: desk.dataset.bookTitle || desk.dataset.title || "",
+      byline: desk.dataset.byline || "",
+      cover: desk.dataset.cover ? { src: desk.dataset.cover, srcset: desk.dataset.coverSrcset || "" } : null,
+      brand: desk.dataset.brand || "Earnalism",
+      endText: desk.dataset.end || t("end_of_chapter"),
+      words: {
+        cover: desk.dataset.front || t("review_front"),
+        page: desk.dataset.page || t("page"),
+        pages: label("reader_pages", "Pages", "পৃষ্ঠা"),
+        of: label("reader_of", "of", "/"),
+        end: t("end_of_chapter"),
+      },
+      onTurn: (anchor) => {
+        interacted.current = true;
+        heldPosition.current = false;
+        if (anchor)
+          position.current = { format: "reader", unit_id: boot.unit_id, anchor_id: anchor, offset_chars: 0 };
+      },
+      onSettle: (_fraction, text) => {
+        if (where) where.textContent = text;
+        redrawProgress.current();
+      },
+      onMiddle: () => {
+        const immersive = desk.classList.toggle("is-immersive");
+        document.querySelector(".reader-toolbar")?.classList.toggle("is-hidden", immersive);
+      },
+    });
+    book.current = created;
+    const leading = Math.max(Number(latestPreferences.current.reader_line_height) || 1.65, boot.content_locale === "bn" ? 1.8 : 1.5);
+    created.setStyle({
+      size: Number(latestPreferences.current.reader_font_size) || 20,
+      leading,
+      sans: latestPreferences.current.reader_typeface === "sans",
+      justify: effectiveAlignment(latestPreferences.current.reader_alignment, boot.content_locale) === "justify",
+      margins: String(latestPreferences.current.reader_margins || "comfortable"),
+    });
+    return () => {
+      created.close();
+      created.destroy();
+      book.current = undefined;
+    };
+  }, []);
+  useEffect(() => {
+    const body = document.body;
+    body.classList.toggle("rd-view-book", view === "book");
+    body.classList.toggle("rd-view-scroll", view === "scroll");
+    reader.dataset.layout = view;
+    const toggle = document.getElementById("reader-view-toggle");
+    if (toggle) {
+      toggle.hidden = !book.current;
+      toggle.textContent =
+        view === "book"
+          ? label("reader_scroll_view", "Scroll view", "স্ক্রল করে পড়ুন")
+          : label("reader_book_view", "Book view", "বই আকারে পড়ুন");
+    }
+    const b = book.current;
+    if (!b) return;
+    const desk = document.getElementById("rd-desk");
+    if (view === "book") {
+      const first = paragraphs.current[0]?.anchor;
+      const placed = heldPosition.current || interacted.current || position.current.anchor_id !== first || position.current.offset_chars > 0;
+      let run = true;
+      // Fonts change the page breaks: lay the pages out once they are ready.
+      void (document.fonts?.ready ?? Promise.resolve()).then(() => {
+        if (!run || viewRef.current !== "book") return;
+        b.open(position.current.anchor_id || null, { cover: !placed });
+        redrawProgress.current();
+      });
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return () => {
+        run = false;
+      };
+    }
+    if (b.active) {
+      const anchor = b.anchor();
+      const atCover = b.fraction() === 0;
+      b.close();
+      desk?.classList.remove("is-immersive");
+      document.querySelector(".reader-toolbar")?.classList.remove("is-hidden");
+      if (anchor && !atCover) jump({ ...position.current, anchor_id: position.current.anchor_id || anchor });
+      else window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    redrawProgress.current();
+    return undefined;
+  }, [view]);
+  useEffect(() => {
+    // Side by side needs the scroll view: the book shows one language. Turning it on there switches views.
+    const toggle = document.getElementById("parallel-toggle");
+    const onToggle = () => {
+      if (reader.dataset.parallel === "on" && viewRef.current === "book") setView("scroll", false);
+    };
+    toggle?.addEventListener("click", onToggle);
+    const viewToggle = document.getElementById("reader-view-toggle");
+    const onView = () => {
+      const next = viewRef.current === "book" ? "scroll" : "book";
+      setView(next, true);
+      pref("reader_layout", next === "book" ? "paginated" : "scroll");
+    };
+    viewToggle?.addEventListener("click", onView);
+    return () => {
+      toggle?.removeEventListener("click", onToggle);
+      viewToggle?.removeEventListener("click", onView);
+    };
+  }, []);
   useEffect(() => {
     paragraphs.current.forEach((p) => {
       const chars = Array.from(p.text);
@@ -654,6 +839,7 @@ function Reader({ boot }: { boot: Boot }) {
       fragment.append(document.createTextNode(chars.slice(cursor).join("")));
       p.node.replaceChildren(fragment);
     });
+    book.current?.refresh(); // the pages copy the text: lay them out again with the highlights
   }, [notes]);
   /** Follow-along: the sentence (or paragraph) the persistent player is narrating, drawn without changing the text. */
   const [follow, setFollow] = useState<{
@@ -662,6 +848,8 @@ function Reader({ boot }: { boot: Boot }) {
     playing: boolean;
   }>();
   const followNow = useRef(follow);
+  /** Narration switched the book to the scroll view once already (see the follow effect). */
+  const followSwitched = useRef(false);
   /** Maps by the asset actually playing; null once the server said that rendition has none. */
   const followMaps = useRef<Map<string, MapEntry>>(new Map());
   const [followUnavailable, setFollowUnavailable] = useState(false);
@@ -772,13 +960,9 @@ function Reader({ boot }: { boot: Boot }) {
     const chars = paragraphs.current.reduce((n, p) => n + p.text.length, 0);
     let lastTop = window.scrollY;
     const measureProgress = () => {
-      const paged = reader.dataset.layout === "paginated";
+      const paged = book.current?.active;
       const fraction = paged
-        ? progressFraction(
-            reading.scrollLeft,
-            reading.scrollWidth,
-            reading.clientWidth,
-          )
+        ? book.current!.fraction()
         : progressFraction(
             Math.max(0, window.scrollY - reading.offsetTop),
             reading.offsetHeight,
@@ -830,17 +1014,17 @@ function Reader({ boot }: { boot: Boot }) {
     };
     const openChapters = () => setChaptersOpen(true);
     if (chapters) chapters.hidden = headings.length === 0;
+    redrawProgress.current = measureProgress;
     measureProgress();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", measureProgress);
-    reading.addEventListener("scroll", measureProgress, { passive: true });
     reader.addEventListener("click", onTap);
     bar?.addEventListener("focusin", onFocus);
     chapters?.addEventListener("click", openChapters);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", measureProgress);
-      reading.removeEventListener("scroll", measureProgress);
+      redrawProgress.current = () => {};
       reader.removeEventListener("click", onTap);
       bar?.removeEventListener("focusin", onFocus);
       chapters?.removeEventListener("click", openChapters);
@@ -850,14 +1034,33 @@ function Reader({ boot }: { boot: Boot }) {
   function jumpToChapter(id: string) {
     noteUserScroll("page-button"); // a chapter jump is the reader's own choice: follow-along pauses 5 s
     setChaptersOpen(false);
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: "instant", block: "start", inline: "start" });
+    const heading = document.getElementById(id);
+    if (book.current?.active && heading?.dataset.anchor) {
+      position.current = { format: "reader", unit_id: boot.unit_id, anchor_id: heading.dataset.anchor, offset_chars: 0 };
+      interacted.current = true;
+      book.current.goToAnchor(heading.dataset.anchor);
+      return;
+    }
+    heading?.scrollIntoView({ behavior: "instant", block: "start", inline: "start" });
   }
   useEffect(() => {
-    if (!follow) return clearFollow(reading);
+    if (!follow) {
+      followSwitched.current = false;
+      return clearFollow(reading);
+    }
     const p = paragraphs.current.find((item) => item.anchor === follow.anchor);
     if (!p) return;
+    if (viewRef.current === "book" && follow.playing) {
+      // The highlight is drawn in the text: narration opens the scroll view once; a reader who goes back to the
+      // book keeps it, and the book then follows by page.
+      if (!followSwitched.current) {
+        followSwitched.current = true;
+        setView("scroll", false);
+        return;
+      }
+      if (autoscrollAllowed(Date.now(), lastUserScroll.current)) book.current?.goToAnchor(follow.anchor);
+      return;
+    }
     const rect = drawFollow(p.node, follow.range, boot.crlf?.[follow.anchor]);
     if (
       !follow.playing ||
@@ -866,20 +1069,7 @@ function Reader({ boot }: { boot: Boot }) {
     )
       return;
     const box = rect();
-    if (preferences.reader_layout === "paginated") {
-      const page = reading.clientWidth + 50;
-      const left =
-        Math.floor(
-          (box.left -
-            reading.getBoundingClientRect().left +
-            reading.scrollLeft) /
-            page,
-        ) * page;
-      if (Math.abs(left - reading.scrollLeft) > 1) {
-        ownScroll();
-        reading.scrollTo({ left, behavior: "instant" });
-      }
-    } else {
+    {
       // The visible band: below the toolbar (while shown) and above the docked persistent player.
       const bar = document.querySelector<HTMLElement>(".reader-toolbar");
       const barBottom = bar && !bar.classList.contains("is-hidden") ? bar.getBoundingClientRect().bottom : 0;
@@ -896,7 +1086,7 @@ function Reader({ boot }: { boot: Boot }) {
         window.scrollBy({ top: delta, behavior: "instant" });
       }
     }
-  }, [follow, notes, preferences.reader_font_size, preferences.reader_margins, preferences.reader_layout, preferences.reader_typeface, preferences.reader_alignment, preferences.reader_line_height]);
+  }, [follow, notes, view, preferences.reader_font_size, preferences.reader_margins, preferences.reader_layout, preferences.reader_typeface, preferences.reader_alignment, preferences.reader_line_height]);
   function selectParagraph(anchor: string) {
     const p =
       paragraphs.current.find((p) => p.anchor === anchor) ||
@@ -1141,7 +1331,6 @@ function Reader({ boot }: { boot: Boot }) {
       offPlay?.();
     };
   }, []);
-  const paginated = preferences.reader_layout === "paginated";
   return (
     <>
       <nav className="unit-navigation" aria-label={t("contents")}>
@@ -1166,41 +1355,6 @@ function Reader({ boot }: { boot: Boot }) {
           </a>
         ) : null}
       </nav>
-      <div
-        className="reader-page-controls"
-        id="reader-page-controls"
-        hidden={!paginated}
-      >
-        <button
-          id="previous-reading-page"
-          disabled={pages.current <= 1}
-          onClick={() => {
-            noteUserScroll("page-button");
-            reading.scrollBy({
-              left: -(reading.clientWidth + 50),
-              behavior: "instant",
-            });
-          }}
-        >
-          {t("back")}
-        </button>
-        <output id="reading-page-status">
-          {t("page")} {pages.current} / {pages.total}
-        </output>
-        <button
-          id="next-reading-page"
-          disabled={pages.current >= pages.total}
-          onClick={() => {
-            noteUserScroll("page-button");
-            reading.scrollBy({
-              left: reading.clientWidth + 50,
-              behavior: "instant",
-            });
-          }}
-        >
-          {t("continue")}
-        </button>
-      </div>
       {fullReader ? (
         <>
           <div className="reader-actions">
@@ -1380,6 +1534,7 @@ function Reader({ boot }: { boot: Boot }) {
                 `/${document.documentElement.dataset.uiLocale || "en"}/sign-in/?return_to=${encodeURIComponent(location.pathname + location.search)}`
               }
               playUrl={boot.play_sign_in_url}
+              funnel={boot.play_funnel_format ? { title: boot.edition_id, format: boot.play_funnel_format } : undefined}
             />
           ) : (
             <button onClick={() => setBoundaryOpen(true)}>
@@ -1439,7 +1594,7 @@ function Reader({ boot }: { boot: Boot }) {
         open={comfortOpen}
         title={t("reader_settings")}
         onClose={() => setComfortOpen(false)}
-        className="media-sheet--bottom"
+        className="media-sheet--bottom rd-comfort"
       >
         <div className="comfort" id="reading-settings">
           <div className="comfort-row" role="group" aria-labelledby="comfort-size">
@@ -1555,9 +1710,17 @@ function Reader({ boot }: { boot: Boot }) {
             <RadioGroup
               labelledBy="comfort-layout"
               className="comfort-segments"
-              value={preferences.reader_layout || "scroll"}
-              onSelect={(v) => pref("reader_layout", v)}
-              options={(["scroll", "paginated"] as const).map((value) => ({ value, className: "comfort-segment", content: t(value) }))}
+              value={view === "book" ? "paginated" : "scroll"}
+              onSelect={(v) => {
+                // "paginated" is the account's name for the book view; this device remembers its own choice too.
+                setView(v === "paginated" ? "book" : "scroll", true);
+                pref("reader_layout", v);
+              }}
+              options={(["paginated", "scroll"] as const).map((value) => ({
+                value,
+                className: "comfort-segment",
+                content: value === "paginated" ? label("reader_book", "Book", "বই") : t("scroll"),
+              }))}
             />
           </div>
           <p className="fine" id="preference-ownership">

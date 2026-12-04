@@ -98,6 +98,8 @@ def _write_export(user,file,deadline,allowed_sections=None):
     arrays['certificates']=Certificate.objects.filter(user=user).values('id','track_id','display_name','lessons_completed','issued_at')
     from .models import SignupAttribution
     arrays['signup_attribution']=SignupAttribution.objects.filter(user=user).values('source','campaign','content','landing_path','created_at')
+    from core.models import PassInterest
+    arrays['pass_interest']=PassInterest.objects.filter(user=user).values('choice','notify','created_at','updated_at')
     from .models import BillingResidence
     arrays['billing_residence']=BillingResidence.objects.filter(user=user).values('country','edge_country','declared_at','notice_version','version')
     from .models import GuardianAuthorization
@@ -237,6 +239,8 @@ def delete_account(job):
             SocialAccount.objects.filter(user=user).delete();EmailAddress.objects.filter(user=user).delete()
         from .models import SignupAttribution
         SignupAttribution.objects.filter(user=user).delete()
+        from core.models import PassInterest
+        PassInterest.objects.filter(user=user).delete()
         # The account is already inactive here, so maison_residence_lock_guard allows the removal; orders keep their market.
         from .models import BillingResidence
         BillingResidence.objects.filter(user=user).delete()

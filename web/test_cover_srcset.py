@@ -31,7 +31,8 @@ class CoverSrcsetTests(TestCase):
         for tag in tags:
             self.assertRegex(tag, 'src="[^"]*' + re.escape(self.prefix) + r'w160\.jpg"')
             self.assertRegex(tag, r'srcset="[^"]*w160\.jpg 160w, [^"]*w320\.jpg 320w"')
-            self.assertIn('sizes="64px"', tag)
+            self.assertIn('sizes="(max-width: 700px) 171px, 251px"', tag)
+            self.assertIn('width="320"', tag); self.assertIn('height="480"', tag)
             self.assertNotIn('w800.jpg', tag)
 
     def test_home_shelf_uses_small_widths(self):

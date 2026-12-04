@@ -9,6 +9,7 @@ urlpatterns = [
     path('api/v1/', include('reader.urls')),
     path('api/v1/', include('billing.urls')),
     path('api/v1/', include('learning.urls')),
+    path('api/v1/', include('core.urls')),
     path('', include('web.urls')),
 ]
 
