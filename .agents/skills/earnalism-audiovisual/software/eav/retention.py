@@ -178,6 +178,30 @@ def read(root, target):
     return doc if isinstance(doc, dict) and doc.get("schema") == SCHEMA else None
 
 
+PARALLAX_MIN_SHARE = 0.6   # house target (reference benchmark SoRVrgoNmwM moves every still): a warning, not a gate
+
+
+def parallax_share(shot_plans) -> dict:
+    """How much of the picture moves in depth. Over the film's still shots (motion glide or static; Wan clips move on
+    their own): `layered` are glides with a depth map (camera.flat not set), `flat` are single-layer glides (faces,
+    close-ups) and `static` do not move. `share` is layered / still shots; `ok` when it reaches PARALLAX_MIN_SHARE."""
+    layered = flat = static = 0
+    for sp in shot_plans:
+        for s in sp.get("shots") or []:
+            m = s.get("motion")
+            if m == "glide":
+                if (s.get("camera") or {}).get("flat"):
+                    flat += 1
+                else:
+                    layered += 1
+            elif m == "static":
+                static += 1
+    n = layered + flat + static
+    share = round(layered / n, 3) if n else None
+    return {"still_shots": n, "layered": layered, "flat": flat, "static": static, "share": share,
+            "ok": share is None or share >= PARALLAX_MIN_SHARE}
+
+
 def cmd_retention(args):
     from .packaging import film_id
     target = film_id(args.film)
@@ -186,8 +210,13 @@ def cmd_retention(args):
         raise ValueError(f"the input is for {inp.get('film')}, not {target}")
     inp["film"] = target
     shots_dir = Path(args.shots_dir) if args.shots_dir else Path(args.root) / "film" / target / "shots"
-    doc = plan(inp, load_shot_plans(shots_dir), loop_reuse_max=args.loop_reuse_max)
+    plans = load_shot_plans(shots_dir)
+    doc = plan(inp, plans, loop_reuse_max=args.loop_reuse_max)
     p = write(args.root, doc)
+    px = parallax_share(plans)
+    if not px["ok"]:   # advice only: the depth move is a house target, not a fail
+        print(f"warn  parallax: {px['layered']} of {px['still_shots']} still shots move in depth "
+              f"({px['share']:.0%}; target {PARALLAX_MIN_SHARE:.0%}): add layered glides with depth maps")
     for f in doc["findings"]:
         print(f"{f['status']:4}  {f['rule']}: {f['detail']}")
     print(f"Wrote {p} ({len(doc['beats'])} beats over {doc['duration_s']:g} s).")

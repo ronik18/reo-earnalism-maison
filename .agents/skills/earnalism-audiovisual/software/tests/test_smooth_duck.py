@@ -57,3 +57,13 @@ def test_pumping_events_flag_a_swell_in_a_short_pause_and_not_a_smooth_bed():
     assert fq.pumping_events(flat, narr) == []
     ev = fq.pumping_events(swell, narr)
     assert len(ev) == 1 and abs(ev[0] - 3.0) < 0.05
+
+
+def test_parallax_share_counts_layered_glides_over_all_still_shots():
+    from eav import retention
+    plans = [{"shots": [{"motion": "glide", "camera": {}}, {"motion": "glide", "camera": {"flat": True}},
+                        {"motion": "static"}, {"motion": "wan"}, {"motion": "glide"}]}]
+    r = retention.parallax_share(plans)
+    assert (r["still_shots"], r["layered"], r["flat"], r["static"]) == (4, 2, 1, 1)
+    assert r["share"] == 0.5 and r["ok"] is False
+    assert retention.parallax_share([])["ok"] is True
