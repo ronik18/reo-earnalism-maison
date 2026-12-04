@@ -17,7 +17,7 @@ from . import retention
 SCHEMA = "eav.reference-benchmark/1"
 REPORT_SCHEMA = "eav.benchmark-report/1"
 PATH = Path(__file__).resolve().parents[2] / "references" / "reference-benchmark.json"
-KINDS = ("median_in_band", "all_in_band", "max", "true")
+KINDS = ("median_in_band", "all_in_band", "max", "min", "true")
 
 
 def load(path=PATH) -> dict:
@@ -45,6 +45,8 @@ def validate(doc) -> list:
             errs.append(f"{tid}: band must be [lo, hi]")
         if t.get("kind") == "max" and not isinstance(t.get("max"), (int, float)):
             errs.append(f"{tid}: max must be a number")
+        if t.get("kind") == "min" and not isinstance(t.get("min"), (int, float)):
+            errs.append(f"{tid}: min must be a number")
     if not seen:
         errs.append("targets must not be empty")
     return errs
@@ -52,7 +54,7 @@ def validate(doc) -> list:
 
 def _row(t, status, measured) -> dict:
     return {"id": t["id"], "metric": t["metric"], "status": status, "measured": measured,
-            "target": t.get("band", t.get("max", True)), "source": t["source"], "proven": t["proven"]}
+            "target": t.get("band", t.get("max", t.get("min", True))), "source": t["source"], "proven": t["proven"]}
 
 
 def compare(bench, metrics) -> list:
@@ -74,15 +76,31 @@ def compare(bench, metrics) -> list:
             out.append(_row(t, "fail" if off else "pass", f"{len(v)} value(s), {len(off)} outside: {off}" if off else f"{v}"))
         elif k == "max":
             out.append(_row(t, "pass" if v <= t["max"] else "fail", v))
+        elif k == "min":
+            out.append(_row(t, "pass" if v >= t["min"] else "fail", v))
         else:
             out.append(_row(t, "pass" if v is True else "fail", v))
     return out
 
 
+def _ambience_share(audio_dir):
+    """The scenes' mean ambience coverage from their <scene>.mix.json (None when there is none or a sound file is gone)."""
+    from . import cue
+    shares = []
+    for p in sorted(Path(audio_dir).glob("*.mix.json")) if Path(audio_dir).is_dir() else []:
+        try:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+            shares.append(cue.ambience_share((doc.get("fx") or {}).get("ambience") or [], doc["seconds"])["share"])
+        except (OSError, ValueError, KeyError):
+            return None
+    return round(sum(shares) / len(shares), 3) if shares else None
+
+
 def measure(root, target, extra=None) -> dict:
     """{metric: value or None} from the film's retention plan and qc report; `extra` overrides (measured elsewhere)."""
     m = {k: None for k in ("shot_seconds", "music_ducks_under_voice", "concepts_without_device", "chapter_gaps_s",
-                           "cold_open_at_s", "promise_at_s", "longest_beat_gap_s", "next_episode_pointer")}
+                           "cold_open_at_s", "promise_at_s", "longest_beat_gap_s", "next_episode_pointer",
+                           "parallax_share", "ambience_share")}
     doc = retention.read(root, target)
     if doc:
         m["shot_seconds"] = [round(s["end"] - s["start"], 3) for s in doc["shots"]] or None
@@ -93,6 +111,9 @@ def measure(root, target, extra=None) -> dict:
         m["chapter_gaps_s"] = retention.chapter_gaps(doc) or None
         m["concepts_without_device"] = sum(1 for c in doc["concepts"] if c["device"] == "none") if doc["concepts"] else None
         m["next_episode_pointer"] = next(f["status"] == "pass" for f in retention.check(doc) if f["rule"] == "end_line")
+    m["parallax_share"] = retention.parallax_share(
+        retention.load_shot_plans(Path(root) / "film" / target / "shots"))["share"]
+    m["ambience_share"] = _ambience_share(Path(root) / "film" / target / "audio")
     try:
         qc = json.loads((Path(root) / "qc" / "report.json").read_text(encoding="utf-8"))
         margin = ((qc.get("items") or {}).get(target) or {}).get("gates", {}).get("margin")

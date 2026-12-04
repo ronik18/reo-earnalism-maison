@@ -22,7 +22,7 @@ def test_reference_file_valid_observed_and_unproven():
     assert all(t["source"] == "observed" and t["proven"] is False for t in doc["targets"])
     assert {t["id"] for t in doc["targets"]} == {"shot_length", "music_ducks_under_voice", "device_per_concept",
                                                  "chapter_interval", "cold_open", "stated_promise", "rehook_spacing",
-                                                 "next_episode_pointer"}
+                                                 "next_episode_pointer", "parallax_depth", "ambience_bed"}
     t = {t["id"]: t for t in doc["targets"]}
     assert t["shot_length"]["band"] == [2, 6] and t["chapter_interval"]["band"] == [180, 360]
     assert t["cold_open"]["max"] == 15 and t["stated_promise"]["max"] == 50 and t["rehook_spacing"]["max"] == 180
@@ -38,7 +38,8 @@ def test_compare_pass_fail_not_run():
         "chapter_gaps_s": [240.0, 100.0], "longest_beat_gap_s": 170.0})}
     assert rows == {"shot_length": "pass", "music_ducks_under_voice": "fail", "device_per_concept": "not_run",
                     "chapter_interval": "fail", "cold_open": "pass", "stated_promise": "not_run",
-                    "rehook_spacing": "pass", "next_episode_pointer": "not_run"}
+                    "rehook_spacing": "pass", "next_episode_pointer": "not_run",
+                    "parallax_depth": "not_run", "ambience_bed": "not_run"}
 
 
 def test_measure_reads_the_retention_plan_and_qc(tmp_path):
@@ -64,9 +65,16 @@ def test_cli_smoke(tmp_path):
     root = tmp_path / "root"
     retention.write(root, retention.plan(good_input(), plans()))
     metrics = tmp_path / "m.json"
-    metrics.write_text(json.dumps({"shot_seconds": [3, 4, 5], "music_ducks_under_voice": True}))
+    metrics.write_text(json.dumps({"shot_seconds": [3, 4, 5], "music_ducks_under_voice": True,
+                                   "parallax_share": 0.8, "ambience_share": 1.0}))
     code, out = run("benchmark", "--root", root, "--film", "film-01", "--metrics", metrics)
     assert code == 0, out
     assert "observed, not proven" in out
     rep = json.loads((root / "make" / "benchmark" / "film-01.json").read_text())
     assert rep["summary"]["fail"] == 0 and rep["summary"]["not_run"] == 0
+
+
+def test_min_targets_pass_and_fail():
+    bench = benchmark.load()
+    rows = {r["id"]: r["status"] for r in benchmark.compare(bench, {"parallax_share": 0.75, "ambience_share": 0.5})}
+    assert rows["parallax_depth"] == "pass" and rows["ambience_bed"] == "fail"
