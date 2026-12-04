@@ -21,6 +21,9 @@ def process_refund_job(job):
     if not refund_id:
         raise DomainError('refund_review_required','A reviewed bounded refund proposal is required.',409)
     if Refund.objects.filter(pk=refund_id,payment__provider='paddle').exists():return paddle_refund(job,refund_id)
+    if Refund.objects.filter(pk=refund_id,payment__provider='xendit').exists():
+        from .xendit_refunds import xendit_refund
+        return xendit_refund(job,refund_id)
     mode,_,_=qualified_mode()
     with transaction.atomic():
         order,payment,row=_locked(refund_id)
