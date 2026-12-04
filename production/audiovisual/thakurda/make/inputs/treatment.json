@@ -1,0 +1,54 @@
+{
+  "alternatives": [
+    "fable",
+    "classic-literature",
+    "interview-prep",
+    "science-explainer",
+    "history"
+  ],
+  "bound": {
+    "packs": {
+      "classic-literature": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+      "fable": "882d5924acd7415503e3fdd8786a4fb0462e3d43bfbd00ef5b628068db88b12b",
+      "history": "583996eed76c4edc1f3fe65e8777f4dd6d508f3cc0a63c905aea7d03e58ca6b8",
+      "interview-prep": "a03de4747c2c98c3c72412aaa3f29854e0f09733918190dcfc607526bf761865",
+      "science-explainer": "6571e5640730a191d65eb9233dababb8cb3cd6c22127cf3188828de9124ad807"
+    },
+    "source": "d5feb9eb53d359a74057e5de9a39a4d6b757bdab8b67a87f2f53954bf1702350"
+  },
+  "decision": null,
+  "features": {
+    "citations": 0,
+    "cue_hits": {
+      "classic-literature": 33,
+      "fable": 2,
+      "history": 0,
+      "interview-prep": 0,
+      "science-explainer": 1
+    },
+    "dialogue_share": 0.0121,
+    "question_share": 0.1275,
+    "year_mentions": 0
+  },
+  "proposed": {
+    "audience": "adult",
+    "genre": null,
+    "pack": null,
+    "period": "unstated",
+    "scores": {
+      "classic-literature": 0.3939,
+      "fable": 0.4545,
+      "history": 0.0,
+      "interview-prep": 0.2346,
+      "science-explainer": 0.1583
+    },
+    "setting": "unstated",
+    "tone": "unstated"
+  },
+  "reasons": [
+    "no clear pack; the owner chooses (top 'fable' 0.4545 leads by 0.0606, under MIN_MARGIN 0.1)"
+  ],
+  "schema": "eav.treatment/1",
+  "status": "proposal",
+  "version": "1"
+}

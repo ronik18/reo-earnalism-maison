@@ -578,7 +578,7 @@ def test_the_ready_film_is_ready_for_the_owner_and_nothing_more(root):
     rep = fx.evaluate(root)
     assert rep["verdict"] == "ready_for_owner" and rep["blocking_fails"] == []
     assert {i["id"] for i in rep["items"]} == {i["id"] for i in rubric.load()["items"]
-                                               if i.get("when") not in ("pack", "series", "growth")}
+                                               if i.get("when") not in ("pack", "series", "growth", "critique")}
     assert {i["status"] for i in rep["items"]} == {"pass"}
     assert all(rep["dimensions"][d]["score"] == 100 for d in rubric.DIMENSIONS)
     assert not set(keys_of(rep)) & set(OWNER_KEYS)

@@ -21388,6 +21388,109 @@
       },
       "result": "narration_only",
       "stage": "bundle_audio"
+    },
+    {
+      "at": "2026-12-04T10:47:14.689439+00:00",
+      "detail": {
+        "jid": "1633607a838e4384aff751470c40bd50",
+        "mode": "real",
+        "run_id": "c3ef868f60c8"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-04T10:47:14.720292+00:00",
+      "detail": {
+        "jid": "db317dfa2b5f477a88e3681df9d135f2"
+      },
+      "result": "p3_aware",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-04T10:47:14.764359+00:00",
+      "detail": {
+        "jid": "7919e5c255cc42a7b527e24bb943c5ab"
+      },
+      "result": "p5_aware",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-04T10:47:14.799028+00:00",
+      "detail": {
+        "jid": "00ec9d514047465783465c3b71fdec7f"
+      },
+      "result": "p6_aware",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-04T10:47:15.045903+00:00",
+      "detail": {
+        "argv": [
+          "propose",
+          "treatment"
+        ],
+        "jid": "5991ba54eb9e4068aed4c1ef64a6eb1d",
+        "run_id": "c3ef868f60c8",
+        "stage": "quote"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-04T10:47:15.115271+00:00",
+      "detail": {
+        "bound": {
+          "packs": {
+            "classic-literature": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+            "fable": "882d5924acd7415503e3fdd8786a4fb0462e3d43bfbd00ef5b628068db88b12b",
+            "history": "583996eed76c4edc1f3fe65e8777f4dd6d508f3cc0a63c905aea7d03e58ca6b8",
+            "interview-prep": "a03de4747c2c98c3c72412aaa3f29854e0f09733918190dcfc607526bf761865",
+            "science-explainer": "6571e5640730a191d65eb9233dababb8cb3cd6c22127cf3188828de9124ad807"
+          },
+          "source": "d5feb9eb53d359a74057e5de9a39a4d6b757bdab8b67a87f2f53954bf1702350"
+        },
+        "jid": "2477c322e8a447b2b967315fc9135fbd",
+        "sha256": "8264ab2510e4e38218bc7c6b1028b0f0c4a13e27a6c33257286a53706dde1de1",
+        "slot": "treatment"
+      },
+      "result": "input_proposed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-04T10:47:15.160242+00:00",
+      "detail": {
+        "bound": {
+          "treatment": "8264ab2510e4e38218bc7c6b1028b0f0c4a13e27a6c33257286a53706dde1de1"
+        },
+        "jid": "bbeed752466c4f2dba0f885e22dae2d2",
+        "sha256": "15022bcc9fb009cf4e207a64fc84a51d8916ae20f79a98d7a9ac47013ea345e3",
+        "slot": "style_pack"
+      },
+      "result": "input_proposed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-04T10:47:15.193455+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "00550c87395744e69127f07f00dda596",
+        "run_id": "c3ef868f60c8",
+        "stage": "quote"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-04T10:47:15.401263+00:00",
+      "detail": {
+        "jid": "4a62867c436f4091b0dbc3c35642d668",
+        "run_id": "c3ef868f60c8",
+        "stage": "quote",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
     }
   ],
   "ledger": "../allowance-ledger.json",

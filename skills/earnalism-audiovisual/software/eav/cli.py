@@ -11325,7 +11325,7 @@ def cmd_lang_root(args):
 
 
 SELF_NEXT = ("make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention",
-             "benchmark", "season", "analytics")   # these print their own single Next: line (main adds none)
+             "benchmark", "season", "analytics", "critique", "critique-loop")   # these print their own single Next: line (main adds none)
 
 COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
@@ -11352,7 +11352,9 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "retention": lambda a: _growth("retention", "cmd_retention", a),
             "benchmark": lambda a: _growth("benchmark", "cmd_benchmark", a),
             "season": lambda a: _growth("season", "cmd_season", a),
-            "analytics": lambda a: _growth("analytics", "cmd_analytics", a)}
+            "analytics": lambda a: _growth("analytics", "cmd_analytics", a),
+            "critique": lambda a: _growth("critique", "cmd_critique", a),
+            "critique-loop": lambda a: _growth("critique", "cmd_critique", a)}
 
 
 def _growth(module, name, args):
@@ -11946,6 +11948,8 @@ def _parser():
     s.add_argument("--signups", help="JSON {video id or title: signups} from funnel_report")
     s.add_argument("--week", help="e.g. 2026-W49")
     s.add_argument("--out")
+    from . import critique   # the critique step (critique, critique-loop): its own command, never run by make
+    critique.add_parsers(add)
     return p
 
 

@@ -5,7 +5,7 @@ findings", "Watched findings"), which the owner treats as approved for the build
 only under the title root's `make/`, never posts, uploads, schedules, spends or calls a provider, and `make` never runs any of them. Each
 output is schema-versioned JSON with no clock in it (the same inputs give the same bytes). Every number below is a house target from the
 design, observed in the owner's reference videos or set as a proposal; none is proven to cause success. The rubric items that read these
-files are advisory and a **proposal awaiting owner approval** ([quality rubric](quality-rubric.md), "Growth engine advisories").
+files are advisory and **owner-approved (4 Dec 2026), kept advisory, none blocking** ([quality rubric](quality-rubric.md), "Growth engine advisories").
 
 ## Packaging (`eav packaging`, `eav packaging-pick`)
 

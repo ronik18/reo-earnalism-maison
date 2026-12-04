@@ -30,7 +30,7 @@ STATUS = ("pass", "fail", "not_run", "owner_accepted", "advisory")
 VERDICTS = ("ready_for_owner", "blocked")
 NOT_WAIVABLE_DIMENSIONS = ("label",)
 WHO = ("root", "reviewer", "operator", "owner")
-WHEN = ("pack", "series", "growth")
+WHEN = ("pack", "series", "growth", "critique")
 GROWTH_DIRS = ("packaging", "retention", "season")   # a title in the growth engine has one of make/<these>
 REF_KEYS = ("min", "max", "range", "target", "tol")   # the item fields that hold a gate by reference
 OVERRIDE_KEYS = ("min_add", "blocking")
@@ -38,7 +38,7 @@ _ITEM_KEYS = ("id", "dimension", "blocking", "waivable", "reads", "fix", "when")
 # the closed set of readers (rubric.py implements each; a rubric item names one of these and nothing else)
 READS = ("shot_scores", "film_score", "shot_span", "clips_gate", "narration", "loudness", "true_peak", "voice_margin",
          "episodes", "hook_recap", "score_arc", "caption_accuracy", "caption_cps", "film_label", "disclosure",
-         "licences", "period", "factcheck", "retention", "packaging", "benchmark")
+         "licences", "period", "factcheck", "retention", "packaging", "benchmark", "critique")
 
 # the closed set of referable gates: reference -> (module, attribute). A reference is resolved when it is read, so a
 # gate that moves moves the rubric with it.
@@ -944,6 +944,59 @@ def _r_benchmark(c, d):
 READERS.update({"retention": _r_retention, "packaging": _r_packaging, "benchmark": _r_benchmark})
 
 
+# ------------------------------------------------------------------------------------------------ critique (advisory)
+CRITIQUE_REPORT = Path("make") / "critique" / "report.json"
+CRITIQUE_SCHEMA = "eav.critique-report/1"
+
+
+def _not_run(node) -> list:
+    """The ids of every check or judged item inside `node` whose status is not_run."""
+    found = []
+    if isinstance(node, dict):
+        if node.get("status") == "not_run":
+            found.append(str(node.get("id") or node.get("check") or "?"))
+        for v in node.values():
+            found += _not_run(v)
+    elif isinstance(node, list):
+        for v in node:
+            found += _not_run(v)
+    return found
+
+
+def _stop_reason(doc) -> str:
+    stops = doc.get("stops")
+    if isinstance(stops, dict):
+        stops = stops.get("reason")
+    elif isinstance(stops, list):
+        stops = next((s.get("reason") if isinstance(s, dict) else s for s in stops if s), None)
+    return str(stops or "none recorded")
+
+
+def _r_critique(c, d):
+    """The critique loop's last report (eav.critique-report/1) is a pass only when its final verdict is `met` and no
+    judged item is still not_run. Anything else is advice; `met` is a proposal for the owner's G5 watch, not an approval."""
+    want = "the critique loop's final verdict `met`, with no judged item not_run"
+    try:
+        doc = json.loads((c.root / CRITIQUE_REPORT).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        doc = None
+    if not isinstance(doc, dict) or doc.get("schema") != CRITIQUE_SCHEMA:
+        return c.item(d, _soft(c, d, "not_run"), f"no readable {CRITIQUE_SCHEMA} at {CRITIQUE_REPORT.as_posix()}", want)
+    verdict, why = doc.get("verdict"), _stop_reason(doc)
+    rounds = doc.get("rounds") if isinstance(doc.get("rounds"), list) else []
+    final = {k: v for k, v in doc.items() if k != "rounds"}
+    open_ids = _not_run([final, rounds[-1] if rounds else None])
+    if verdict == "met" and not open_ids:
+        return c.item(d, _soft(c, d, "pass"), f"verdict met after {len(rounds)} round(s), no judged item not_run", want,
+                      CRITIQUE_REPORT.as_posix())
+    seen = (f"verdict {verdict!r} (stop: {why}) after {len(rounds)} round(s)"
+            + (f"; not_run: {_some(sorted(set(open_ids)))}" if open_ids else ""))
+    return c.item(d, _soft(c, d, "fail"), seen, want, CRITIQUE_REPORT.as_posix())
+
+
+READERS.update({"critique": _r_critique})
+
+
 def _applies(c, d) -> bool:
     when = d.get("when")
     if when == "pack":
@@ -952,6 +1005,8 @@ def _applies(c, d) -> bool:
         return ((c.rec.data.get("source") or {}).get("adapter") or {}).get("id") == "series"
     if when == "growth":   # only a title the growth engine planned: every other report stays as it was
         return any((c.root / "make" / name).is_dir() for name in GROWTH_DIRS)
+    if when == "critique":   # only a title the critique loop has run on (make/critique exists)
+        return (c.root / "make" / "critique").is_dir()
     return True
 
 

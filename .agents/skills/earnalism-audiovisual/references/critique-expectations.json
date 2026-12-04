@@ -1,0 +1,65 @@
+{
+  "schema": "eav.critique-expectations/1",
+  "version": "1",
+  "source": "the owner's end goal for a finished film (4 Dec 2026): \"Build the critique step for iterative evaluation of the outcome and stop not until the critique's all expectations are met.\" An expressive, textured storyteller voiceover; a score fitted to the content theme; smooth scene-by-scene transitions in picture and in score/voiceover; a premium professional audiovisual standard; strong audience retention; optimised titles and thumbnails; short and long form continuity; legible captions and correct Bengali glyphs; honest AI and licence labels.",
+  "note": "Thresholds are named by reference (\"module.CONSTANT\") to the gate that owns them, never typed as numbers here. A judged item (check id judged:<name>) is answered only by root's critique-review; without that review it is not_run, never a pass. Label items are blocking, never waivable and never auto-fixed. `met` is a proposal for the owner's G5 watch, never an approval.",
+  "expectations": [
+    {"id": "voice.expressive", "dimension": "voice", "how": "judged", "checks": ["judged:voice_expressiveness"],
+     "label": false, "blocking": true,
+     "ask": "Listen to the opening, the closing and every scene change: is the storyteller voiceover expressive and textured (varied pace, pauses that serve the meaning, emotion that follows the text), never flat, rushed or sing-song?"},
+    {"id": "voice.audible_over_music", "dimension": "voice", "how": "machine", "checks": ["voice_music_margin"],
+     "label": false, "blocking": true, "thresholds": {"range": "qc.MARGIN_RANGE"}},
+
+    {"id": "score.theme_fit", "dimension": "score", "how": "judged", "checks": ["judged:score_theme_fit"],
+     "label": false, "blocking": true,
+     "ask": "Does the background score fit the content theme and the mood of each scene, and does it change with the story rather than loop one bed?"},
+    {"id": "score.loudness", "dimension": "score", "how": "machine", "checks": ["rubric_report"],
+     "label": false, "blocking": true,
+     "thresholds": {"target": "film_quality.DELIVERY_LUFS", "tol": "film_quality.LUFS_TOL", "true_peak_max": "film.SHOT_TP_MAX"}},
+
+    {"id": "transitions.picture", "dimension": "transitions", "how": "machine", "checks": ["transition_gaps"],
+     "label": false, "blocking": true},
+    {"id": "transitions.audio", "dimension": "transitions", "how": "judged", "checks": ["judged:transition_smoothness"],
+     "label": false, "blocking": true,
+     "ask": "At each scene change, do the picture, the score and the voiceover move together smoothly (no cut-off words, no score jump, no dead air or abrupt level change)?"},
+
+    {"id": "picture.pacing", "dimension": "picture", "how": "machine", "checks": ["shot_length_band", "loop_reuse"],
+     "label": false, "blocking": true, "thresholds": {"loop_reuse_max": "retention.LOOP_REUSE_MAX"}},
+    {"id": "picture.quality", "dimension": "picture", "how": "machine", "checks": ["rubric_report", "benchmark_targets"],
+     "label": false, "blocking": true,
+     "thresholds": {"shot_min": "shotscore.THRESHOLD", "film_min": "film_quality.FILM_QUALITY_MIN"}},
+    {"id": "picture.premium", "dimension": "picture", "how": "judged", "checks": ["judged:premium_picture"],
+     "label": false, "blocking": true,
+     "ask": "Judged against the benchmark, does the picture read as a premium professional production (consistent style, no artefacts, intentional framing and motion)?"},
+
+    {"id": "retention.cold_open", "dimension": "retention", "how": "machine", "checks": ["hook_first_30s"],
+     "label": false, "blocking": true, "thresholds": {"cold_open_max_s": "retention.COLD_OPEN_MAX_S"}},
+    {"id": "retention.rehooks_chapters", "dimension": "retention", "how": "machine", "checks": ["retention_plan"],
+     "label": false, "blocking": true,
+     "thresholds": {"rehook_max_s": "retention.REHOOK_MAX_S", "chapter_s": "retention.CHAPTER_S"}},
+    {"id": "retention.end_line", "dimension": "retention", "how": "machine", "checks": ["ending_line"],
+     "label": false, "blocking": true},
+
+    {"id": "packaging.titles_thumbnails", "dimension": "packaging", "how": "machine", "checks": ["rubric_report"],
+     "label": false, "blocking": false},
+    {"id": "packaging.click_appeal", "dimension": "packaging", "how": "judged", "checks": ["judged:title_thumbnail_appeal"],
+     "label": false, "blocking": false,
+     "ask": "Are the title and thumbnail optimised together: a clear promise, legible at phone size, honest to the film?"},
+
+    {"id": "continuity.season", "dimension": "continuity", "how": "machine", "checks": ["rubric_report"],
+     "label": false, "blocking": true,
+     "thresholds": {"gate": "episodes.GATE", "recap_s": "episodes.RECAP_S"}},
+    {"id": "continuity.shorts_close_loop", "dimension": "continuity", "how": "judged", "checks": ["judged:shorts_close_loop"],
+     "label": false, "blocking": false,
+     "ask": "Do the Shorts close the loop back to the long form, and does the season plan carry the viewer from this film to the next?"},
+
+    {"id": "captions.legible", "dimension": "captions", "how": "machine", "checks": ["caption_cps"],
+     "label": false, "blocking": true, "thresholds": {"cps": "languages.caption_cps"}},
+    {"id": "captions.bengali_glyphs", "dimension": "captions", "how": "judged", "checks": ["judged:bengali_glyph_rendering"],
+     "label": false, "blocking": true,
+     "ask": "In the rendered captions, are Bengali conjuncts, vowel signs and reph shaped correctly (no broken glyphs, no tofu boxes)?"},
+
+    {"id": "labels.ai_licence", "dimension": "labels", "how": "machine", "checks": ["rubric_report"],
+     "label": true, "blocking": true}
+  ]
+}

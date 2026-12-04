@@ -152,3 +152,6 @@ Design and plan: `docs/superpowers/specs/2026-12-02-eav-make-design.md`. Owner a
 - [ ] **Tax (Maison is the seller)**: GST registration (SG), VAT registration (PH, TH), the rate and whether prices include tax, per market (`XENDIT_TAX`: mode `inclusive`, `rate_bps`, registration number). Registration, filing and remittance are yours and your accountant's; code only displays and records what you configure. Tax-exclusive pricing needs a further decision.
 - [ ] **Attended sandbox run** per market (cards; plus PayNow/GCash/Maya/PromptPay where Xendit offers them): pay, refund, expiry; record each as passed, failed, needs_owner or not_observed. Every `VERIFY` line of `billing/xendit_fields.py` is confirmed or corrected here.
 - [ ] **Live decision** (later): `XENDIT_LIVE_APPROVED`, and the per-market tax invoice policy that live checkout still needs.
+
+- [x] **Growth-engine rubric items approved** (4 Dec 2026): owner's words, "Four growth items => Approved. No blocking." `picture.packaging`, `story.rehook_spacing`, `story.chapter_cards` and `story.benchmark` stay advisory; none is blocking.
+- [x] **ঠাকুর্দ্দা is a Bengali original** (4 Dec 2026): owner's words, "ঠাকুর্দ্দা is a Bengali original." Bengali is the source language of the first real run; English is the derived language and carries the AI translation label.

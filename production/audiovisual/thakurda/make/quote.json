@@ -1,0 +1,97 @@
+{
+  "colab": {
+    "cu": 0.0,
+    "fits": true,
+    "month_cap": 100.0,
+    "month_used": 0.0,
+    "title_cap": 60.0,
+    "title_used": 0.0
+  },
+  "complete": false,
+  "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+  "eleven": {
+    "available": 394932.0,
+    "basis": "untagged_chars",
+    "credits": 17957,
+    "fits": true,
+    "floor": 15000,
+    "monthly": 441650,
+    "open": 0,
+    "reserve": 2694,
+    "used_known": true,
+    "used_this_month": 31718.0,
+    "with_reserve": 20651
+  },
+  "films": [
+    {
+      "basis": "provisional",
+      "cps": 10.6,
+      "cps_source": "voices-elevenlabs.json bn narrator cps",
+      "estimate_sha256": "7d60e648aff0288e4ed4d1ee5e726c502227646825c927f7ec6adfecfc1c660e",
+      "figure_cu": 0.0,
+      "figure_usd": 0.0,
+      "film": 1,
+      "priced": false,
+      "split": {
+        "colab_cu": 0.0,
+        "colab_jobs": 0,
+        "modal_jobs": 0,
+        "modal_usd": 0.0,
+        "reserve_on_modal_usd": 0.0
+      },
+      "worst_usd": 0.0
+    }
+  ],
+  "inputs": {
+    "cast": null,
+    "score": null,
+    "style_pack": {
+      "confirmed": false,
+      "id": null,
+      "sha256": null,
+      "version": null
+    }
+  },
+  "langs": [
+    {
+      "ai_translation": false,
+      "credits": 17957,
+      "label": null,
+      "lang": "bn",
+      "reserve": 2694,
+      "role": "source"
+    },
+    {
+      "ai_translation": true,
+      "credits": null,
+      "label": "AI translation",
+      "lang": "en",
+      "role": "translation",
+      "status": "pending_p4"
+    }
+  ],
+  "missing": [
+    "the spoken bn author",
+    "the spoken bn closing",
+    "the en text (the AI translation, P4): its credits are not quoted",
+    "film figure: not priced until timing is measured (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002, f01s003, f01s004, f01s005, f01s006, f01s007, f01s008, f01s009, f01s010, f01s011, f01s012, f01s013, f01s014, f01s015, f01s016, f01s017, f01s018, f01s019, f01s020, f01s021, f01s022, f01s023, f01s024, f01s025, f01s026, f01s027, f01s028; their GPU cost is not counted)",
+    "cast not confirmed: ElevenLabs credits for the cast are not priced"
+  ],
+  "modal": {
+    "fits": true,
+    "minimum_usd": 0.0,
+    "month_cap": 42.5,
+    "month_spent": 0.1754,
+    "own_spent": 0.1754,
+    "title_cap": 6.0,
+    "title_spent": 0.8362,
+    "usd": 0.0,
+    "worst_usd": 0.0
+  },
+  "month": "2026-12",
+  "schema": "eav.make-quote/1",
+  "sha256": "0af74d88bf330f5906636eefa6db2b8b8809084a3577d25cb59a9f7299c8ee4f",
+  "source_sha256": "16b9e37bb6c12aa4825b3acbdb48ca3c174d42cb851a503e56bfea61e40b44ac",
+  "title_slug": "thakurda",
+  "wall_hours": 0.47
+}
