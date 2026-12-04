@@ -293,7 +293,7 @@ is the sha256 of the quote without its own `sha256`, so the same inputs give the
 | `langs[]` | one row per language: `lang`, `role` (`source`/`translation`), `ai_translation`, `label`, `credits` (or `null` with `status: "pending_p4"`) |
 | `month` | the calendar month the quote was read in; it is in the sha, so a quote read in one month does not match `--sha` in the next (recompute and read again) |
 | `eleven` | `credits` (sum of the known ones), `monthly`, `used_this_month`, `open`, `floor`, `available`, `fits` |
-| `films[]` | per film: `basis` (`provisional` or `measured`), `estimate_sha256`, `figure_usd`, `figure_cu`, `split` (Modal/Colab); the same `cli._film_estimate` the film-estimate hold uses, not a parallel calculation; on a P6-aware title also `worst_usd` (below) |
+| `films[]` | per film: `basis` (`provisional` or `measured`), `estimate_sha256`, `figure_usd`, `figure_cu`, `split` (Modal/Colab); the same `cli._film_estimate` the film-estimate hold uses, not a parallel calculation; on a P6-aware title also `worst_usd` and, once every shot plan is approved, `shotplan` (below) |
 | `modal` | `usd`, `title_cap`, `title_spent`, `month_cap`, `month_spent`, `fits`; on a P6-aware title also `worst_usd`, `own_spent`, `minimum_usd` (below) |
 | `colab` | `cu`, `title_cap`, `title_used`, `month_cap`, `month_used`, `fits` |
 | `inputs` | present only when the title has a creative-input proposal: `style_pack` (`id`, `version`, `sha256`, `confirmed`), `cast` (`sha256`, `confirmed`, `voices`: ElevenLabs credits per voice from `autocast.credits_by_voice`; `[]` until confirmed) and `score` (`sha256`, `confirmed`, `route`, `jobs`, `usd`, `cu`, `basis`, `split`). A title with no proposal has no `inputs` key, so its quote and sha are as before P3 |
@@ -312,9 +312,21 @@ The cap check (`fits`) is against the worst case. A quote taken after spending t
 (`cli._film_modal_usd`: pending at their worst case, settled at what they cost) out of the title's spend before the
 split and out of the figure after it: `modal.usd` is the worst case less `own_spent`, never below 0, so `title_spent` plus
 `usd` is the decided figure and nothing is counted twice. `drift` reopens G2 when a film's `worst_usd` rises above the
-decided one. The bound is for the planned jobs; an approved shot plan larger than the R1-minimum plan builds larger
-jobs, which the router still admits only inside the caps. A title without the marker keeps its pre-P6 numbers, quote
-and sha256.
+decided one. The bound is for the planned jobs; the quote says in words (from the caps it read) that later paid jobs
+are bounded by the hard title and month caps and are re-priced on the approved shot plans. A title without the marker
+keeps its pre-P6 numbers, quote and sha256.
+
+**The re-price at the shot-plan approval point (P6, F6 second half).** Once the reviewer has approved every scene's
+shot plan of a film (`shotplan.require_approved`), the quote adds `films[].shotplan`: the jobs those plans build
+(`filmestimate.estimate` over the approved plans, the build's candidates, each Wan shot at its own `wan_res` and the
+decided first pass's takes), each at `router_worst_usd`, plus the decided reserve (`worst_usd`), routed as the router
+routes them (`split`: Modal while a job's worst case fits the title's room, the rest on Colab), with `fits` (Modal month
+room, Colab title and month CU) and `cut`. Within the decided figure (the film's `worst_usd`, or an earlier re-price the
+owner decided) nothing reopens and `make` prints one status line beside the decided figure; above it, `drift` reopens G2
+(`the approved shot plans' worst case ... exceeds the decided ...`) and the owner's re-decision records `shotplan`; when
+`fits` is false, `make` builds no paid job: the owner waits at stage `film` on `Make builds no paid job: ...; cut: ...`
+(the Wan clips to drop, most clips first, then how many shots fewer), exit 3. `film-estimate` on such a title prints the
+worst case first, the minimum plan's figure for information.
 
 Cap sources (never typed into make code; a test greps `eav/make*.py` for the literals):
 

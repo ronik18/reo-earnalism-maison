@@ -19,8 +19,11 @@ owner decides G2. Every figure is read from an existing estimator or cap file; n
   carries `worst_usd` (its jobs' worst case plus the reserve) beside its R1-minimum figure (kept for information, with
   the sha film-estimate binds), the cap check is against the worst case, and the films' own Modal rows so far
   (cli._film_modal_usd: pending and settled) are taken out of the title's spend before the split and out of the figure
-  after it, so a quote taken after spending never counts them twice and never goes below 0. A title without the marker
-  keeps its pre-P6 numbers, so its quote and sha256 are byte-identical.
+  after it, so a quote taken after spending never counts them twice and never goes below 0. Once every scene's shot plan
+  of a film is approved, the film carries `shotplan`: its paid jobs re-priced on the approved plans at the router's
+  worst case, routed, with `fits` and what to `cut` (drift reopens G2 above the decided figure; `refusal` names the cuts
+  when they do not fit the caps). A title without the marker keeps its pre-P6 numbers, so its quote and sha256 are
+  byte-identical.
 
 `quote` reads and never writes; only `write` writes. The quote carries no clock reading, so the same record, rates and
 ledgers give the same `sha256` (the digest the owner records with `make-quote --record`)."""
@@ -30,7 +33,7 @@ import math
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import autocast, budget, cli, eleven, filmestimate, langtext, makeinputs, makestate, scorearc, text
+from . import autocast, budget, cli, eleven, filmestimate, langtext, makeinputs, makestate, scorearc, shotplan, text
 from .record import Record, sha256_file
 
 SCHEMA = "eav.make-quote/1"
@@ -81,6 +84,78 @@ def _own_spent(rec, ledger, films: int, title_spent: float) -> float:
     pending at their worst case and settled at what they cost), never more than the title's spend that holds them."""
     own = sum(cli._film_modal_usd(rec, ledger, cli._film_target(i)) for i in range(1, films + 1))
     return max(min(own, title_spent), 0.0)
+
+
+def approved_plans(rec, film_no: int):
+    """{scene: approved shot plan} of film `film_no` once the reviewer has approved every scene's shot plan
+    (shotplan.require_approved, the R11 refusal the build calls), else None (the shot-plan approval point not reached)."""
+    film_dir = rec.root / "film" / cli._film_target(film_no)
+    plans = {}
+    for sc in cli._plan(rec)["plan"]["films"][film_no - 1]["scenes"]:
+        try:
+            plans[sc["scene_id"]] = shotplan.require_approved(film_dir, sc["scene_id"])
+        except (shotplan.NotApproved, OSError, ValueError, KeyError, TypeError):
+            return None
+    return plans
+
+
+def _plans_estimate(rec, film_no, plans, rates, cfg, takes):
+    return filmestimate.estimate(plans, rates, cli.stills_candidates(rec.root, cfg), cli.FILM_ESTIMATE_WAN_RES,
+                                 takes, film=film_no, slug=rec.data["title_slug"], worst=True)
+
+
+def shotplan_estimate(rec, film_no: int, rates: dict, cfg: dict, takes: int = filmestimate.WAN_TAKES):
+    """The film's paid jobs as the approved shot plans would build them (filmestimate.estimate over the approved plans,
+    the build's candidates per shot, each Wan shot at its own wan_res and `takes` full chains: the decided first pass's
+    takes), each job at its router worst case (worst=True), or None before every scene's shot plan is approved.
+    ValueError as estimate raises it (a Wan chain alone overruns a session: the build refuses it too)."""
+    plans = approved_plans(rec, film_no)
+    if plans is None:
+        return None
+    return _plans_estimate(rec, film_no, plans, rates, cfg, takes)
+
+
+def _routed(est, reserve, room):
+    """filmestimate.split of `est`'s jobs at their worst case and `reserve`, against `room` US$ of Modal: the route the
+    router takes (a job on Modal while its worst case fits, the rest on Colab; owner, 30 Nov: "Keep the caps; rest on
+    Colab")."""
+    return filmestimate.split({"jobs": [{**j, "usd": j["worst_usd"]} for j in est["jobs"]], "reserve": reserve}, room)
+
+
+def _cuts(rec, film_no, plans, rates, cfg, takes, fits) -> list:
+    """What to cut from the approved plans so the film's paid jobs fit the caps (`fits(estimate) -> bool`): the Wan
+    clips first, the shot with the most clips first (its still is kept), then, if that is not enough, the last shots
+    of the longest scenes. Short and concrete; the reviewer re-approves whatever plan the owner keeps."""
+    plans = {sid: {**sp, "shots": [dict(s) for s in sp["shots"]]} for sid, sp in plans.items()}
+    clips = {sid: shotplan.wan_clips_needed(sp) for sid, sp in plans.items()}
+    wan = sorted(((clips[sid].get(s["n"], 0), sid, s) for sid, sp in plans.items() for s in sp["shots"]
+                  if s["motion"] == "wan"), key=lambda x: (-x[0], x[1], x[2]["n"]))
+    out, dropped = [], []
+
+    def ok():
+        try:
+            return fits(_plans_estimate(rec, film_no, plans, rates, cfg, takes))
+        except ValueError:
+            return False
+    for _, sid, s in wan:
+        if ok():
+            break
+        s["motion"], s["wan_res"] = "static", None
+        dropped.append(f"{sid}-{s['n']}")
+    if dropped:
+        out.append(f"drop the Wan clip of shot(s) {', '.join(dropped)} (each keeps its still)")
+    cut = 0
+    while not ok():
+        sid = max(plans, key=lambda k: (len(plans[k]["shots"]), k))
+        if len(plans[sid]["shots"]) <= 1:
+            out.append("the stills alone do not fit: no cut of the approved plans makes them fit")
+            return out
+        plans[sid]["shots"].pop()
+        cut += 1
+    if cut:
+        total = sum(len(sp["shots"]) for sp in plans.values()) + cut
+        out.append(f"plan at least {cut} fewer shot(s) ({total} approved; the longest scenes first)")
+    return out
 
 
 def _month(now) -> str:
@@ -301,7 +376,9 @@ def quote(root, langs, rates_path, *, eleven_ledger, monthly_credits=None, confi
     left = max(caps["title"] - (title_spent - own), 0.0)   # P6: the films' own rows are re-priced below, not counted twice
     left_min, minimum = left, 0.0
     films, ests, splits, modal_usd = [], [], [], 0.0
+    approved = []   # P6: (row, approved estimate or the reason it cannot be priced, the film's Modal room, its reserve)
     for i, f in enumerate(plan["plan"]["films"], 1):
+        room = left
         film_dir = rec.root / "film" / cli._film_target(i)
         docs = {sc["scene_id"]: provisional_timing(eleven.scene_text(sc, src_lang)[0], cps)
                 for sc in f["scenes"] if not cli._timing_path(film_dir, sc["scene_id"]).is_file()}
@@ -327,6 +404,13 @@ def quote(root, langs, rates_path, *, eleven_ledger, monthly_credits=None, confi
                "figure_cu": est["figure_cu"], "split": sp}
         if p6:
             row["worst_usd"] = round(full["worst_usd"] + est["reserve"]["usd"], 4)
+            if not docs and not est["infeasible"]:   # the shot-plan approval point: re-price on the approved plans
+                try:
+                    ap = shotplan_estimate(rec, i, rates, cfg, est["takes"])
+                except ValueError as e:
+                    ap = str(e)
+                if ap is not None:
+                    approved.append((row, ap, room, est))
         if docs:
             row.update(cps=cps, cps_source=cps_source)
         films.append(row)
@@ -360,6 +444,26 @@ def quote(root, langs, rates_path, *, eleven_ledger, monthly_credits=None, confi
                         t_cap - t_used, budget.MONTH_CAP - m_used)
     colab = {"cu": colab_cu, "title_cap": t_cap, "title_used": round(t_used, 3), "month_cap": budget.MONTH_CAP,
              "month_used": round(m_used, 3), "fits": not over}
+    for row, ap, room, est in approved:   # P6: the re-price at the shot-plan approval point, beside the decided figure
+        own_film = cli._film_modal_usd(rec, ledger, cli._film_target(row["film"]))
+
+        def fits(a, room=room, est=est, own_film=own_film):
+            sp = _routed(a, est["reserve"], room)
+            over_cu = cli._cu_over({"figure_cu": a["cu"] + est["reserve"]["cu"]}, sp, t_cap - t_used,
+                                   budget.MONTH_CAP - m_used)
+            modal_part = sp["modal_usd"] + sp["reserve_on_modal_usd"]
+            return not over_cu and month_spent + max(modal_part - own_film, 0.0) <= caps["month"] + 1e-9
+        if isinstance(ap, str):   # a Wan chain the build would refuse: nothing is priced and nothing fits
+            row["shotplan"] = {"priced": False, "why": ap, "fits": False, "cut": [ap]}
+            continue
+        sp = _routed(ap, est["reserve"], room)
+        ok = fits(ap)
+        row["shotplan"] = {
+            "priced": True, "worst_usd": round(ap["worst_usd"] + est["reserve"]["usd"], 4),
+            "jobs_worst_usd": ap["worst_usd"], "reserve_usd": est["reserve"]["usd"], "shots": ap["shots"],
+            "wan_shots": ap["wan_shots"], "wan_clips": ap["wan_clips"], "takes": ap["takes"],
+            "estimate_sha256": filmestimate.sha256(filmestimate.without_worst(ap)), "split": sp, "fits": ok,
+            "cut": [] if ok else _cuts(rec, row["film"], approved_plans(rec, row["film"]), rates, cfg, ap["takes"], fits)}
     gpu_s = sum(j["seconds"] for e in ests for j in e["jobs"]) + (music["seconds"] if inputs is not None else 0.0)
     q = {"schema": SCHEMA, "title_slug": slug, "edition_id": edition,
          "source_sha256": rec.data["source"].get("export_sha256") or sha256_file(root / "source.json"),
@@ -407,10 +511,83 @@ def film_line(f: dict) -> str:
                 f"reserve for the planned jobs: the figure the owner decides), {how}; minimum plan "
                 f"US${f['figure_usd']:.2f} / {f['figure_cu']:.1f} CU incl. reserve, for information; Modal "
                 f"US${sp['modal_usd']:.2f}, Colab {sp['colab_cu']:.1f} CU at the worst case "
-                f"(estimate {f['estimate_sha256'][:12]})")
+                f"(estimate {f['estimate_sha256'][:12]})" + shotplan_text(f))
     return (f"Film {f['film']}: figure US${f['figure_usd']:.2f} / {f['figure_cu']:.1f} CU incl. reserve, "
             f"{how}; Modal US${sp['modal_usd']:.2f}, Colab {sp['colab_cu']:.1f} CU "
             f"(estimate {f['estimate_sha256'][:12]})")
+
+
+def shotplan_text(f: dict) -> str:
+    """P6, at the shot-plan approval point: the re-price of the film's paid jobs on the approved shot plans, beside the
+    decided figure (empty before every scene's plan is approved)."""
+    sp = f.get("shotplan")
+    if not isinstance(sp, dict):
+        return ""
+    if not sp.get("priced"):
+        return f"; approved shot plans: not priced ({_norm(sp.get('why'))}): no paid job is built"
+    s = sp["split"]
+    return (f"; approved shot plans re-priced at the router's worst case: US${sp['worst_usd']:.2f} incl. reserve "
+            f"({sp['shots']} shots, {sp['wan_shots']} Wan shot(s) / {sp['wan_clips']} clip(s) at {sp['takes']} take(s); "
+            f"Modal US${s['modal_usd'] + s['reserve_on_modal_usd']:.2f}, Colab {s['colab_cu']:.1f} CU)"
+            + ("" if sp["fits"] else ": over the caps, no paid job is built"))
+
+
+def caps_words(q: dict) -> str:
+    """P6: the hard caps that bound every later paid job, in words, with the numbers the quote read from rates.json."""
+    m = q["modal"]
+    return (f"Later paid jobs are bounded by the hard caps of US${m['title_cap']:.2f} per title (rates.json "
+            f"modal_title_cap_usd and overrides) and US${m['month_cap']:.2f} per month (rates.json modal_month_cap_usd), "
+            "whatever this quote says; they are re-priced at the router's worst case on the approved shot plans, and G2 "
+            "reopens only if that is above the figure decided here (over the caps, make builds no paid job and names "
+            "what to cut)")
+
+
+def reprice_lines(q: dict, decided: dict | None) -> list:
+    """P6: one status line per re-priced film, its approved shot plans' worst case beside the figure the owner decided
+    (never a Next line; nothing before the shot-plan approval point)."""
+    was = {f.get("film"): f for f in (decided or {}).get("films") or [] if isinstance(f, dict)}
+    out = []
+    for f in q.get("films") or []:
+        sp = f.get("shotplan")
+        if not isinstance(sp, dict) or not sp.get("priced"):
+            continue
+        w = was.get(f["film"]) or {}
+        nums = [x for x in (w.get("worst_usd"), (w.get("shotplan") or {}).get("worst_usd"))
+                if isinstance(x, (int, float)) and not isinstance(x, bool)]
+        bound = max(nums) if nums else None
+        how = ("over the caps: no paid job is built" if not sp["fits"] else "no decided figure yet" if bound is None
+               else "within it" if sp["worst_usd"] <= bound + 1e-9 else "above it: G2 reopens")
+        out.append(f"Film {f['film']} approved shot plans re-priced at the router's worst case: US${sp['worst_usd']:.2f} "
+                   f"incl. reserve" + (f", decided US${bound:.2f}" if bound is not None else "") + f" ({how})")
+    return out
+
+
+REFUSED = "Make builds no paid job"
+
+
+def refusal(q: dict):
+    """P6: the one-line refusal when a film's approved shot plans do not fit the caps at the router's worst case (the
+    jobs on Modal while they fit its title and month room, the rest on Colab within its CU caps), naming what to cut;
+    None when every re-priced film fits (or none is re-priced yet)."""
+    bad = [f for f in q.get("films") or [] if isinstance(f.get("shotplan"), dict) and not f["shotplan"].get("fits")]
+    if not bad:
+        return None
+    parts = []
+    for f in bad:
+        sp, t = f["shotplan"], cli._film_target(f["film"])
+        if sp.get("priced"):
+            s = sp["split"]
+            what = (f"{t}: its approved shot plans would reserve up to US${sp['worst_usd']:.2f} at the router's worst "
+                    f"case (Modal US${s['modal_usd'] + s['reserve_on_modal_usd']:.2f}, Colab {s['colab_cu']:.1f} CU), "
+                    "more than the caps hold")
+        else:
+            what = f"{t}: its approved shot plans cannot be priced ({_norm(sp.get('why'))})"
+        parts.append(f"{what}; cut: {'; '.join(_norm(c) for c in sp['cut'])}")
+    m, c = q["modal"], q["colab"]
+    return (f"{REFUSED}: " + " | ".join(parts) + f" (Modal title cap US${m['title_cap']:.2f}, rates.json "
+            f"modal_title_cap_usd; month cap US${m['month_cap']:.2f}, rates.json modal_month_cap_usd; Colab "
+            f"{c['title_cap']:g} CU title, {c['month_cap']:g} CU month). The owner decides the cuts and the reviewer "
+            "re-approves the shot plans (plan-shots --approve); make then re-prices them")
 
 
 def _films(n: list) -> str:
@@ -540,6 +717,8 @@ def text_lines(q: dict) -> list:
     for f in q["films"]:
         out.append(film_line(f))
     out.append(modal_total(q))
+    if "worst_usd" in q["modal"]:   # P6: the caps bound the later paid jobs, said in words
+        out.append(caps_words(q))
     out.append(colab_total(q))
     out += input_lines(q)
     out.append(f"Compute time about {q['wall_hours']:g} hours (GPU job seconds plus narration at the narrator's pace); "
@@ -631,6 +810,15 @@ def drift(decided: dict, q: dict) -> list:
             elif was.get("priced") is not False and f["worst_usd"] > was["worst_usd"] + 1e-9:
                 out.append(f"film {f['film']} worst_usd {f['worst_usd']:g} exceeds the decided {was['worst_usd']:g} "
                            "(the router's worst case for the planned jobs)")
+        sp = f.get("shotplan")
+        if isinstance(sp, dict) and sp.get("priced") and sp.get("fits"):   # P6: the re-price at the shot-plan approval
+            nums = [x for x in (was.get("worst_usd"), (was.get("shotplan") or {}).get("worst_usd"))
+                    if isinstance(x, (int, float)) and not isinstance(x, bool)]
+            bound = max(nums) if nums else 0.0
+            if sp["worst_usd"] > bound + 1e-9:
+                out.append(f"film {f['film']}: the approved shot plans' worst case US${sp['worst_usd']:g} exceeds the "
+                           f"decided US${bound:g} (re-priced at the router's worst case at the shot-plan approval; the "
+                           "decided figure no longer bounds the spend)")
     if "accepted_incomplete" in d:   # every recorded decision says it; a hand-built one that does not says nothing here
         accepted = set(d.get("accepted_missing") or [])
         for line in q.get("missing") or []:
@@ -711,8 +899,8 @@ def cmd_make_quote(args) -> int:
         "figure_cu": round(sum(f["figure_cu"] for f in q["films"]), 3), "modal_usd": q["modal"]["usd"],
         "colab_cu": q["colab"]["cu"], "langs": _priced_langs(q),
         **({"reserve": q["eleven"]["reserve"]} if "reserve" in q["eleven"] else {}),
-        "films": [{k: f[k] for k in ("film", "basis", "priced", "estimate_sha256", "figure_usd", "figure_cu", "worst_usd")
-                   if k in f} for f in q["films"]],
+        "films": [{k: f[k] for k in ("film", "basis", "priced", "estimate_sha256", "figure_usd", "figure_cu", "worst_usd",
+                                         "shotplan") if k in f} for f in q["films"]],
         **({"inputs": q["inputs"]} if "inputs" in q else {}),
         "fits": {part: q[part]["fits"] for part in ("eleven", "modal", "colab")},
         "by": by, "quote": words, "accepted_incomplete": accepted, "accepted_missing": list(q["missing"]) if accepted else []})
