@@ -230,6 +230,27 @@ def _fx_bus(items: list, n: int) -> np.ndarray:
     return bus
 
 
+AMBIENCE_MIN_SHARE = 0.8   # house target (reference benchmark SoRVrgoNmwM never goes silent): a warning, not a gate
+
+
+def ambience_share(ambience: list, seconds: float) -> dict:
+    """How much of the scene has an ambience bed under it: the union of the ambience entries' [at, at + length)
+    spans over `seconds`. `ok` when it reaches AMBIENCE_MIN_SHARE. Foley is not ambience and is not counted."""
+    spans = []
+    for it in ambience:
+        n = len(read(it["path"], it.get("start", 0.0), it.get("dur")))
+        spans.append((max(0.0, it["at"]), min(seconds, it["at"] + n / SR)))
+    spans.sort()
+    covered, end = 0.0, 0.0
+    for a, b in spans:
+        a = max(a, end)
+        if b > a:
+            covered += b - a
+            end = b
+    share = round(covered / seconds, 3) if seconds > 0 else 0.0
+    return {"share": share, "ok": share >= AMBIENCE_MIN_SHARE}
+
+
 def sha256_file(path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:

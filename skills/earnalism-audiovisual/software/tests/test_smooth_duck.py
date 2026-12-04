@@ -166,3 +166,16 @@ def test_carried_tail_is_laid_ducked_over_the_next_scene_and_the_length_is_uncha
     quiet, speaking = np.abs(y[2 * SR + 1000:2 * SR + SR // 4, 0]).mean(), np.abs(y[2 * SR + int(0.9 * SR):3 * SR - 100, 0]).mean()
     assert quiet > 0.1 and speaking < quiet * 0.6    # carried in the pause, ducked once the next scene speaks
     assert np.abs(y[:2 * SR]).max() < 1e-3           # nothing leaks into the scene that owns the tail
+
+
+def test_ambience_share_is_the_union_of_the_beds(tmp_path):
+    """The ambience check counts covered seconds once, ignores spans past the scene and flags a mostly bare scene."""
+    import numpy as np
+    from eav import cue
+    wav = tmp_path / "room.wav"
+    cue.write_bed(np.zeros((cue.SR * 4, 2), np.float32), wav)   # a 4 s clip
+    two = [{"path": str(wav), "at": 0.0}, {"path": str(wav), "at": 2.0}]   # 0-4 and 2-6: 6 s of 10 s
+    assert cue.ambience_share(two, 10.0) == {"share": 0.6, "ok": False}
+    full = two + [{"path": str(wav), "at": 6.0}]                     # 6-10: the whole scene
+    assert cue.ambience_share(full, 10.0) == {"share": 1.0, "ok": True}
+    assert cue.ambience_share([], 10.0) == {"share": 0.0, "ok": False}

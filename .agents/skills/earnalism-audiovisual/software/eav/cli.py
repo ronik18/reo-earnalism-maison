@@ -9630,6 +9630,10 @@ def cmd_cue(args):
                                f"KEEPs: {PROG} cue --root {rec.root} --film {args.film} --scene {args.scene} --stems "
                                f"{args.stems} --void-keeps --by <owner> --reason <why>")
         raise Stop(str(e), "Fix the cue input it names and rerun; no mix was written")
+    amb = cue.ambience_share(items["ambience"], sp["seconds"])
+    if not amb["ok"]:   # a warning, not a gate: the references keep a room bed under every scene
+        print(f"warning: ambience covers {amb['share']:.0%} of scene {args.scene} (house target "
+              f"{cue.AMBIENCE_MIN_SHARE:.0%}): add an ambience bed in fx.json")
     _write_json(out.with_suffix(".json"), {"scene": args.scene, "stems_job": args.stems, "stems": roles,
                                       "peak_at": sp["peak"]["at"], "voice": str(voice.resolve()),
                                       "fx": {k: [{**e, "path": str(Path(e["path"]).resolve()),
