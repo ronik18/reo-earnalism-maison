@@ -34,8 +34,8 @@ class SharedCapTests(unittest.TestCase):
     def test_the_caps_come_from_rates_json_and_fail_closed(self):
         rates = json.loads((REPO / "production" / "audiovisual" / "rates.json").read_text(encoding="utf-8"))
         known = budget.known_title_slugs(REPO / "production" / "audiovisual")
-        self.assertEqual(budget.modal_caps(rates, "apad", known), {"month": 42.5, "title": 6.0})
-        self.assertEqual(budget.modal_title_cap(rates, "apad", known), 6.0)
+        self.assertEqual(budget.modal_caps(rates, "apad", known), {"month": 100.0, "title": 35.0})
+        self.assertEqual(budget.modal_title_cap(rates, "apad", known), 35.0)
         good = {"modal_month_cap_usd": 42.5, "modal_title_cap_usd": 6}
         for bad in ({}, {"modal_month_cap_usd": 42.5}, {"modal_title_cap_usd": 6},
                     {**good, "modal_month_cap_usd": 0}, {**good, "modal_month_cap_usd": -1},

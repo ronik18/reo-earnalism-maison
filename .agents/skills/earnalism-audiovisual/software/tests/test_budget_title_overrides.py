@@ -26,11 +26,13 @@ class OverrideCapTests(unittest.TestCase):
     def test_the_production_rates_json_carries_the_owner_override_for_existing_titles(self):
         av = REPO / "production" / "audiovisual"
         rates = json.loads((av / "rates.json").read_text(encoding="utf-8"))
-        self.assertEqual(rates["modal_title_cap_usd_overrides"], OVERRIDES)
+        # owner, 4 Dec 2026: title cap raised to US$35; the three overrides were raised to equal it (an override
+        # below the title cap refuses every request)
+        self.assertEqual(rates["modal_title_cap_usd_overrides"], {slug: 35 for slug in OVERRIDES})
         known = budget.known_title_slugs(av)
         for slug in OVERRIDES:
-            self.assertEqual(budget.modal_title_cap(rates, slug, known), 7.0)
-        self.assertEqual(budget.modal_title_cap(rates, "apad", known), 6.0)
+            self.assertEqual(budget.modal_title_cap(rates, slug, known), 35.0)
+        self.assertEqual(budget.modal_title_cap(rates, "apad", known), 35.0)
         self.assertNotIn("modal-requests", known)   # a folder without record.json is not a title
 
     def test_no_overrides_key_leaves_the_cap_unchanged(self):
