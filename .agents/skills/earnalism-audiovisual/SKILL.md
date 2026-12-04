@@ -11,8 +11,8 @@ animation where the text names an action, Earnalism Voice (Eleven v4, or the own
 scene, captions) and **one or two Squint-grade story reels** (1080×1920,
 60 s or 120 s). Claude plans, assembles and checks; each GPU job runs in the existing Colab Pro account (the
 owner runs it), or on Modal through the one Modal route, `modal-request` and the `modal-jobs` workflow (narration,
-stills, music, film_clips, retouch and edit; US$100 a month shared by all titles (`modal_month_cap_usd` in rates.json) and US$35 per title
-(`modal_title_cap_usd`, owner, 4 Dec 2026; atithi, samapti and megh-o-roudra carry the same US$35 in `modal_title_cap_usd_overrides`); [Modal route](references/modal-route.md); reel clips run only in Colab). No other spend.
+stills, music, film_clips, retouch and edit; US$42.50 a month shared by all titles (`modal_month_cap_usd` in rates.json) and US$10 per title
+(`modal_title_cap_usd`, owner, 5 Dec 2026; atithi, samapti and megh-o-roudra carry the same US$10 in `modal_title_cap_usd_overrides`); [Modal route](references/modal-route.md); reel clips run only in Colab). No other spend.
 
 **Core principle:** this skill *conducts*; it does not replace. Every stage is owned by
 an existing Earnalism skill, every gate is enforced by the `eav` CLI, and the CLI's
@@ -183,14 +183,14 @@ superseded, imported film narration marked stale; stills and music kept), then `
   credits): not for "just one test" either. The one exception is ElevenLabs narration (the owner chose Eleven v4 on 26 Nov; the CLI imports it with the model id of the title's `voice.json`, and `eleven_v3`) within the plan's included credits (owner decision 24 Nov 2026,
   `references/earnalism-voice.md`). Otherwise the only money Claude may spend is Modal GPU time, inside the caps below.
 - **Modal (`modal-request` / `modal-run`, the only route).** Paid compute (owner approval 29 Nov 2026, approved
-  US$100; capped at US$100 a month and US$35 a title; Modal's own workspace limit, US$42.50, is a separate hard stop): narration, stills, music, and film_clips, retouch and edit on the
+  US$100; capped at US$42.50 a month, Modal's own workspace limit and maximum, and US$10 a title): narration, stills, music, and film_clips, retouch and edit on the
   GPU their build manifest prefers (A100 first, its L4 fallback; refused past 3 hours), on the same built notebook. `modal-run` itself runs only inside the `modal-jobs` workflow (`--request` and `GITHUB_ACTIONS=true`, else it exits 3
   before anything is read or contacted); always `modal-request <job_id> --root <dir> --colab-units <CU>` (the checks; writes
   `production/audiovisual/modal-requests/<job_id>.json`; root commits and pushes it) → the `modal-jobs` GitHub Actions
   workflow re-checks the caps, runs `modal-run --request` and uploads to the private R2 bucket → `modal-fetch <job_id>
   --root <dir>` (sha256 verified) → `import`. Capped in dollars only, both read from rates.json and never defaulted:
-  **US$100 per UTC month** (`modal_month_cap_usd`), shared by every Modal job of every title, and **US$35 per title
-  over its whole life** (`modal_title_cap_usd`), with the same US$35 for atithi, samapti and megh-o-roudra
+  **US$42.50 per UTC month** (`modal_month_cap_usd`), shared by every Modal job of every title, and **US$10 per title
+  over its whole life** (`modal_title_cap_usd`), with the same US$10 for atithi, samapti and megh-o-roudra
   (`modal_title_cap_usd_overrides`; US$7 by the owner on 29 Nov 2026, raised to the title cap on 4 Dec 2026; keyed by title slug; an override that is not a mapping, names a slug with no
   `production/audiovisual/<slug>` folder, or holds a bool, a non-number, ≤ 0 or less than the title cap refuses every request). A month's spend is the owner's latest bill (`modal-reconcile`) plus
   every estimate settled after it plus every open forecast; an unreadable bills file refuses. The worst case is checked
@@ -198,7 +198,7 @@ superseded, imported film narration marked stale; stills and music kept), then `
   contacted, then replaced by an estimate, and settled from the Modal usage page with
   `modal-settle <job_id> --usd <billed> [--run <run_id>]` (also for a run that died). A job id settled, imported or
   collected is refused, and `-r1` means a fix. **The owner keeps the Modal workspace spend limit at the month cap or
-  less** (US$42.50 today, until the owner raises it on Modal). `--colab-units` (required: the CU Colab already showed, 0 if none) stay on the CU
+  less** (US$42.50, Modal's maximum). `--colab-units` (required: the CU Colab already showed, 0 if none) stay on the CU
   caps, which count Colab work only; `import`/`close` settle the Modal rows in USD plus those CU and `--units` for any
   Colab run after the move. The gated narration model needs the GitHub secret `HF_TOKEN` (without it `modal-run`
   exits 3). Never raise, split around or skip a cap or the pending row; reel clips (Wan 2.2) never run on Modal.
@@ -254,6 +254,6 @@ superseded, imported film narration marked stale; stills and music kept), then `
 | "Reader is already cleared, audio is the same text." | Audio is a separate offered format with its own evidence and rights rows. |
 | "I'll reserve later, the forecast is rough." | Forecast first from measured rates; the ledger reserves before anything is written. |
 | "The Drive folder is empty, so the job never ran." | The ledger and `record.json` are our own records: a settled or imported job is done, whatever Drive shows. A re-run is a new fix id the owner approved. |
-| "Modal is only a few dollars." | Dollars are capped: US$100 per UTC month across all titles and US$35 per title for its whole life. |
+| "Modal is only a few dollars." | Dollars are capped: US$42.50 per UTC month across all titles and US$10 per title for its whole life. |
 | "Retrying the failed clip once is fine." | A retry past the forecast is spend the owner did not approve. Cut or hold. |
 | "The waveform looks fine, call it reviewed." | Measurement is not listening. Mark unassessed. |

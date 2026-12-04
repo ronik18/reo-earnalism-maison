@@ -330,8 +330,8 @@ worst case first, the minimum plan's figure for information.
 
 Cap sources (never typed into make code; a test greps `eav/make*.py` for the literals):
 
-- Modal: `budget.modal_caps(rates, slug, known_title_slugs)` over `rates.json`: `modal_month_cap_usd` (US$100) and
-  `modal_title_cap_usd` (US$35, with `modal_title_cap_usd_overrides` per title). Spend from the shared ledger
+- Modal: `budget.modal_caps(rates, slug, known_title_slugs)` over `rates.json`: `modal_month_cap_usd` (US$42.50) and
+  `modal_title_cap_usd` (US$10, with `modal_title_cap_usd_overrides` per title). Spend from the shared ledger
   (`modal_spent`, `modal_title_usd`).
 - Colab: `budget.MONTH_CAP` per month and `budget.title_cap(ledger, slug, title_caps)`, i.e. `title-caps.json` beside the
   ledger, else `budget.TITLE_CAP`.
@@ -409,5 +409,5 @@ with a truthy `stub`, a root holding the marker, and any record event with `deta
 `git push` subprocesses, uses a pinned `tests/fixtures/make/rates.json`, and scripts the owner, reviewer, operator and
 root as separate actors who act only when a test says so. Every stand-in writes events with `stub: true`. Goldens:
 `tests/fixtures/make/{the-selfish-giant,thakurda,text-giant,series-tides}/golden.json` (24 to 26 rows each, with three creative-input confirm waits before G2; stage, gate, waiting on, next pattern per run;
-`EAV_UPDATE_GOLDENS=1` rewrites, and fails under `CI`). The goldens use the pinned US$12 Modal title cap; the real US$35 cap overflowing music to an owner Colab batch is not
+`EAV_UPDATE_GOLDENS=1` rewrites, and fails under `CI`). The goldens use the pinned US$12 Modal title cap; the real US$10 cap overflowing music to an owner Colab batch is not
 scripted. A dry run certifies the order of waits, not real providers. The P6 pilot (`tests/test_make_pilot.py`) walks one synthetic title in en and bn through this harness to the owner's G6 and generates a report of who acts where: [pilot.md](pilot.md).

@@ -1,6 +1,6 @@
 # Free stack: models, licences, where they run
 
-Zero additional spend beyond Modal's caps of US$100 per UTC month, shared by all titles, and US$35 per title
+Zero additional spend beyond Modal's caps of US$42.50 per UTC month, shared by all titles, and US$10 per title
 (owner decisions of 29 November and 4 December 2026; `modal_month_cap_usd` and `modal_title_cap_usd` in rates.json). Heavy jobs run in the owner's existing Colab Pro account, started by the owner, or
 (narration, stills, music only) on Modal via the `modal-jobs` workflow (`eav modal-request`, then `modal-run --request` inside Actions), executing the same built notebook
 with the same pinned models, voices and licences; Wan reel clips run only in Colab. Everything
@@ -38,7 +38,7 @@ else runs in Claude's container (CPU, ffmpeg).
 - **Paid generators and credit-spending connectors**: Kling, ElevenLabs music, ElevenLabs voice beyond
   the owner-approved narration route (below),
   Suno, Runway, Adobe/Canva generative credits, Veo, Luma, HeyGen and the like. Not for a
-  test, not "just the hook". The one permitted spend is Modal GPU time inside its US$100 UTC-month and US$35 per-title caps.
+  test, not "just the hook". The one permitted spend is Modal GPU time inside its US$42.50 UTC-month and US$10 per-title caps.
 
 The one exception is ElevenLabs narration (Eleven v4, previously v3) within the Creator plan's
 included credits (owner decisions 24 and 26 Nov 2026, `references/earnalism-voice.md`). Excluded

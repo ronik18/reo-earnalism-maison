@@ -52,7 +52,7 @@ class ModalCapDocsTests(unittest.TestCase):
     def test_docs_name_the_configured_cap(self):
         for rel in ("SKILL.md", "references/modal-route.md", "references/new-title-runbook.md"):
             text = " ".join((CANONICAL / rel).read_text(encoding="utf-8").split())
-            self.assertIn("US$100", text, rel)
+            self.assertIn("US$42.50", text, rel)
             self.assertIn("modal_month_cap_usd", text, rel)
             for old in ("refuses past US$100", "hard cap US$100", "US$100 a month)"):
                 self.assertNotIn(old, text, f"{rel}: {old}")

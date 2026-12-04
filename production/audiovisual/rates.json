@@ -75,16 +75,16 @@
   "film_max_wan_shots_per_scene_source": "owner, 29 Nov 2026 (\"Go with C plus B\"): films are mostly slow camera glides over stills with a Wan clip only for a scene's key beat, about US$1-2 a scene; plan-shots refuses a plan with more motion \"wan\" shots (R12) unless the owner overrides at that scene's approval (--allow-wan-over N --by --reason); a title's orchestrate.json max_wan_shots_per_scene may only lower this limit",
   "elevenlabs_monthly_credits": 441650,
   "elevenlabs_monthly_credits_source": "account_get_usage on 3 Dec 2026: tier creator, character_limit 441650, character_count 31718, annual billing, monthly refresh; supersedes docs/OWNER_TASKS.md 363,000",
-  "modal_month_cap_usd": 100,
-  "modal_month_cap_usd_source": "owner, 4 Dec 2026: \"Option A, title US$35, month US$100\" (the 29 Nov approval was already US$100; the Modal Starter workspace limit of US$42.50 is a separate hard stop the owner must raise on Modal before spend can pass it)",
-  "modal_title_cap_usd": 35,
-  "modal_title_cap_usd_source": "owner, 4 Dec 2026: \"Option A, title US$35, month US$100\": US$35 per title over its whole life (the whole-film worst case is US$30.82 plus music and redo room), within the shared monthly cap",
+  "modal_month_cap_usd": 42.5,
+  "modal_month_cap_usd_source": "owner, 5 Dec 2026: Modal's workspace limit of US$42.50 is the maximum and cannot be raised, so the month cap is US$42.50 (the approved ceiling stays US$100)",
+  "modal_title_cap_usd": 10,
+  "modal_title_cap_usd_source": "owner, 5 Dec 2026: US$10 per title over its whole life, inside the US$42.50 month cap (the whole-film worst case of US$30.82 does not fit: a title's Modal work holds at US$10 and the rest runs on Colab or waits for the owner)",
   "modal_title_cap_usd_overrides": {
-    "atithi": 35,
-    "samapti": 35,
-    "megh-o-roudra": 35
+    "atithi": 10,
+    "samapti": 10,
+    "megh-o-roudra": 10
   },
-  "modal_title_cap_usd_overrides_source": "owner, 29 Nov 2026 allowed US$7 for atithi, samapti and megh-o-roudra; raised to equal the new title cap (US$35, owner 4 Dec 2026) because an override below modal_title_cap_usd refuses every Modal request. Keys are title slugs",
+  "modal_title_cap_usd_overrides_source": "owner, 29 Nov 2026 allowed US$7 for atithi, samapti and megh-o-roudra; set to equal the title cap (US$10, owner 5 Dec 2026) because an override below modal_title_cap_usd refuses every Modal request. Keys are title slugs",
   "modal_usd_per_hour": {
     "L4": {
       "usd_per_hour": 0.8,
