@@ -237,3 +237,7 @@ Free-access follow-up,20November2026: mixed intrinsic-free and rollout-free form
 ## maison_funnel_daily_count
 
 Daily aggregate counters for the funnel beacon. Columns: `day` (UTC date of receipt), `event`, `title` (plain Edition UUID, not a foreign key, so history outlives a withdrawn edition), `format` (`''`, `read`, `listen`, `watch`), `region` (two letters, `ZZ` when outside the service territories), `count` (at least 1). Unique on `(day, event, title, format, region)` with `NULLS NOT DISTINCT` (PostgreSQL 15 or later). The check `maison_funnel_event_fields` encodes the field rule of each event. There is no column for an IP address, user agent, user, device, session, URL or finer timestamp, and no raw event table.
+
+## Xendit markets (SG, PH, TH), migration 0024
+
+`maison_offer_market_provider` and `maison_order_market_currency` accept exactly the rows of `billing.markets.MARKETS`: IN/INR/razorpay, US/USD/paddle, GB/GBP/paddle, SG/SGD/xendit, PH/PHP/xendit, TH/THB/xendit. `maison_order_provider` adds `xendit`. `maison_payment_verification_source` adds `xendit_api_test` and `xendit_api_live` for provider `xendit`. `maison_paid_entitlement_guard` accepts a `xendit_api_test` payment only for a test-only order and a `xendit_api_live` payment only for a live order. Xendit payments carry no Paddle tax/fee/earnings columns (they stay NULL); the tax shown to the buyer is frozen in `maison_order.offer_snapshot.tax` and copied to the invoice line snapshot. No new table.

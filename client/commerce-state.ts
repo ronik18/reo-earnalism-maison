@@ -19,7 +19,28 @@ export interface PaddleCheckout {
   transaction_id: string;
   amount: Money;
 }
-export type Checkout = RazorpayCheckout | PaddleCheckout;
+/** Xendit hosted invoice (SG/PH/TH, sandbox only): the browser is sent to Xendit's fixed checkout host; nothing else. */
+export interface XenditCheckout {
+  provider: "xendit";
+  mode: "test";
+  checkout_url: string;
+  amount: Money;
+}
+export type Checkout = RazorpayCheckout | PaddleCheckout | XenditCheckout;
+/** Minor-unit exponent of each market currency (ISO 4217; all two decimals today). Unknown currencies fail closed. */
+export const CURRENCY_EXPONENT: Record<string, number> = { INR: 2, USD: 2, GBP: 2, SGD: 2, PHP: 2, THB: 2 };
+/** Major-unit amount of a minor-unit Money; NaN for an unknown currency so nothing is ever shown with a wrong scale. */
+export function majorAmount(money: Money): number {
+  const exponent = CURRENCY_EXPONENT[money.currency];
+  return exponent === undefined ? NaN : money.amount_minor / 10 ** exponent;
+}
+/** Currency-formatted price/amount through Intl, scaled by the currency's own exponent (never a hard-coded /100). */
+export function formatMoney(money: Money, locale: string, options: Intl.NumberFormatOptions = {}): string {
+  const value = majorAmount(money);
+  if (Number.isNaN(value)) return "";
+  return new Intl.NumberFormat(locale, { style: "currency", currency: money.currency, ...options }).format(value);
+}
+const XENDIT_URL = /^https:\/\/checkout\.xendit\.co\/web\/[A-Za-z0-9_-]{8,64}$/;
 // Paddle client-side tokens: test_ (sandbox) and live_ (production); transaction ids txn_ + 26 lowercase characters.
 const PADDLE_TOKEN = { sandbox: /^test_[A-Za-z0-9]+$/, production: /^live_[A-Za-z0-9]+$/ } as const;
 function sameAmount(checkout: { amount?: Money }, amount: Money): boolean {
@@ -47,6 +68,12 @@ export function validCheckout(
       PADDLE_TOKEN[checkout.environment].test(checkout.client_token) &&
       /^txn_[a-z0-9]{26}$/.test(checkout.transaction_id) &&
       ["USD", "GBP"].includes(checkout.amount.currency)
+    );
+  if (checkout.provider === "xendit")
+    return (
+      checkout.mode === "test" &&
+      XENDIT_URL.test(checkout.checkout_url) &&
+      ["SGD", "PHP", "THB"].includes(checkout.amount.currency)
     );
   return false;
 }

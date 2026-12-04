@@ -90,10 +90,13 @@ def checkout_data(row):
     try:purchase_gate(row.user,row.offer)
     except DomainError:return None
     if not row.provider_order_id or row.status not in ['created','pending'] or row.expires_at<=timezone.now():return None
-    if row.provider not in ('razorpay','paddle') or row.kind!='checkout' or not order_market_holds(row):return None
+    if row.provider not in ('razorpay','paddle','xendit') or row.kind!='checkout' or not order_market_holds(row):return None
     if row.provider=='paddle':
         from .paddle_checkout import checkout_data as paddle_checkout
         return paddle_checkout(row)
+    if row.provider=='xendit':
+        from .xendit_checkout import checkout_data as xendit_checkout
+        return xendit_checkout(row)
     from .checkout import qualified_mode
     try:mode,key,secret=qualified_mode()
     except DomainError:return None
@@ -139,6 +142,9 @@ def apply_capture(order_id,facts,event_id=None,territory='IN'):
         mode,_,_=qualified_mode()
         if facts.verification_source!='razorpay_api_'+mode:raise DomainError('provider_mode_mismatch','Payment verifier mode does not match merchant mode.',409)
         if facts.provider!='razorpay':raise DomainError('invalid_payment_facts','Invalid verifier/provider binding.',422)
+    elif facts.verification_source=='xendit_api_test':
+        from .xendit import configuration as xendit_configuration
+        if xendit_configuration()[0]!='test' or facts.provider!='xendit':raise DomainError('provider_mode_mismatch','Payment verifier does not match the Xendit test configuration.',409)
     elif facts.verification_source!='synthetic_test':raise DomainError('provider_not_enabled','No live merchant verifier has been qualified.',409)
     if facts.verification_source=='synthetic_test' and not getattr(settings,'MAISON_LOCAL_FIXTURES',False):raise DomainError('synthetic_payment_forbidden','Synthetic payment facts are local-test only.',403)
     if (type(facts.amount_minor)!=int or facts.amount_minor<=0 or len(facts.evidence_sha256)!=64
@@ -148,6 +154,7 @@ def apply_capture(order_id,facts,event_id=None,territory='IN'):
     with transaction.atomic():
         order=Order.objects.select_for_update(of=('self',)).select_related('offer','user','offer__edition__live_revision').get(pk=order_id)
         if facts.verification_source=='synthetic_test' and not order.test_only:raise DomainError('synthetic_payment_forbidden','A synthetic event cannot change a real order.',403)
+        if facts.verification_source=='xendit_api_test' and (not order.test_only or order.provider!='xendit'):raise DomainError('provider_mode_mismatch','Payment and order merchant modes differ.',409)
         if facts.verification_source.startswith('razorpay_api_') and order.test_only!=(mode=='test'):raise DomainError('provider_mode_mismatch','Payment and order merchant modes differ.',409)
         if event_id:
             event=PaymentEvent.objects.select_for_update().filter(provider=facts.provider,provider_event_id=event_id).first()
@@ -207,8 +214,9 @@ def apply_capture(order_id,facts,event_id=None,territory='IN'):
                     'edition_id':None if platform else edition_id,'formats':order.offer_snapshot['formats'],
                     'valid_from':now,'valid_until':now+timedelta(seconds=order.offer_snapshot['duration_seconds'])})
                 order.fulfillment_status='granted'
-                snapshot={'order_id':str(order.id),'amount_minor':order.total_minor,'currency':order.currency,'local_test_document':True,'sandbox':facts.verification_source=='razorpay_api_test'}
-                number=f"{'SANDBOX' if facts.verification_source=='razorpay_api_test' else 'LOCAL-TEST'}-{order.id}"
+                snapshot={'order_id':str(order.id),'amount_minor':order.total_minor,'currency':order.currency,'local_test_document':True,'sandbox':facts.verification_source in ('razorpay_api_test','xendit_api_test')}
+                if order.offer_snapshot.get('tax') and facts.provider=='xendit':snapshot['tax']=order.offer_snapshot['tax']
+                number=f"{'SANDBOX' if facts.verification_source in ('razorpay_api_test','xendit_api_test') else 'LOCAL-TEST'}-{order.id}"
                 if live_invoice:
                     snapshot,number=live_invoice
                     from .numbering import reserve
@@ -277,7 +285,7 @@ def verify_checkout_signature(stored_order_id,payment_id,callback_order_id,signa
     if not secret or stored_order_id!=callback_order_id:
         raise DomainError('invalid_payment_signature','Payment callback identity failed verification.',400)
     expected=hmac.new(secret.encode(),f'{stored_order_id}|{payment_id}'.encode(),hashlib.sha256).hexdigest()
-    if not isinstance(signature,str) or not hmac.compare_digest(expected,signature):
+    if not isinstance(signature,str) or not hmac.compare_digest(expected.encode(),signature.encode('utf-8','surrogatepass')):
         raise DomainError('invalid_payment_signature','Payment callback signature failed verification.',400)
 
 
@@ -287,7 +295,9 @@ def verify_webhook_signature(raw_body,signature,secrets):
         raise DomainError('invalid_webhook','Invalid webhook body or signature.',400)
     if not secrets or len(secrets)>2 or any(not isinstance(secret,str) or not secret for secret in secrets):
         raise DomainError('provider_not_enabled','Webhook verification is not configured.',503)
-    valid=any(hmac.compare_digest(hmac.new(secret.encode(),raw_body,hashlib.sha256).hexdigest(),signature) for secret in secrets)
+    # Compare bytes: compare_digest raises TypeError (a 500) for a non-ASCII str header.
+    received=signature.encode('utf-8','surrogatepass')
+    valid=any(hmac.compare_digest(hmac.new(secret.encode(),raw_body,hashlib.sha256).hexdigest().encode(),received) for secret in secrets)
     if not valid:raise DomainError('invalid_webhook_signature','Webhook authentication failed.',400)
 
 

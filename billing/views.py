@@ -110,6 +110,21 @@ def paddle_webhook(request):
     return api_response(receive_event(data,hashlib.sha256(raw).hexdigest()))
 
 
+@csrf_exempt
+@json_endpoint(('POST',),auth=False)
+def xendit_webhook(request):
+    """Configuration, then the constant-time callback token over the headers, then JSON. Acknowledgement is never purchase success."""
+    import json
+    from . import xendit,xendit_fields
+    from .xendit_checkout import receive_event
+    _,_,tokens=xendit.configuration();raw=request.body
+    if len(raw)>xendit.MAX_BODY_BYTES:raise DomainError('invalid_webhook','Invalid webhook body or token.',400)
+    xendit.verify_callback_token(request.headers.get(xendit_fields.WEBHOOK_TOKEN_HEADER),tokens)
+    try:data=json.loads(raw)
+    except (ValueError,UnicodeDecodeError):raise DomainError('invalid_webhook','Invalid event JSON.',400)
+    return api_response(receive_event(data,request.headers.get(xendit_fields.WEBHOOK_ID_HEADER)))
+
+
 @json_endpoint(('POST',))
 def verify_payment(request,order_id):
     from .checkout import qualified_mode,reconcile_payment
@@ -121,6 +136,12 @@ def verify_payment(request,order_id):
         from .paddle_checkout import queue_verification
         if request.body:validated_body(request,'PaddleVerificationInput')
         queue_verification(request.user,row)
+        return api_response(order_data(row),version=row.version)
+    if row is not None and row.provider=='xendit':
+        # Hosted-page return: an empty body; only queue the GET-only reconciliation (the worker re-reads the invoice).
+        from .xendit_checkout import queue_verification as queue_xendit_verification
+        if request.body:validated_body(request,'PaddleVerificationInput')
+        queue_xendit_verification(request.user,row)
         return api_response(order_data(row),version=row.version)
     mode,key,secret=qualified_mode();data=validated_body(request,'PaymentVerificationInput')
     if not row:raise DomainError('not_found','Order not found.',404)

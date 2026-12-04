@@ -815,7 +815,7 @@ def pass_market(request):
     edge = trusted_territory(request)
     free = getattr(django_settings, "FREE_ACCESS_ENABLED", False)
     qualifier = _listed_qualifier(user)
-    paid = [code for code in ("IN", "US", "GB") if code in django_settings.MAISON_PAID_MARKETS
+    paid = [code for code in MARKETS if code in django_settings.MAISON_PAID_MARKETS
             and code in django_settings.MAISON_SERVICE_TERRITORIES and code in MARKETS]
     result = {"market": None, "market_state": "free", "market_prices": None, "qualifier": qualifier, "residence": None,
               "residence_options": [{"code": code, "key": f"residence_option_{code}"} for code in paid], "subscription_running": False}
@@ -862,6 +862,17 @@ def _offer_card_terms():
     tax = {"IN": "pass_in_once", "US": "pass_us_tax", "GB": "pass_gb_tax"}
     terms = {}
     for code, (provider, currency) in MARKETS.items():
+        if provider == "xendit":
+            # Maison is the seller: the line states exactly the owner-configured tax (never a default); no configuration,
+            # no line, and the card is then not buyable (the client fails closed).
+            from billing.xendit import tax_config
+            try:
+                configured = tax_config(code)
+            except DomainError:
+                continue
+            name = "GST" if code == "SG" else "VAT"
+            terms[currency] = {"tax": text("pass_xendit_tax").format(name=name, rate=f"{configured['rate_bps'] / 100:g}%"), "lock": text("price_lock")}
+            continue
         lines = {"tax": text(tax[code]), "lock": text("price_lock")}
         if provider == "paddle":
             lines["seller"] = text("paddle_seller")

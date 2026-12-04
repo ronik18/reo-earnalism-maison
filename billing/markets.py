@@ -6,7 +6,16 @@ reads MARKETS to validate MAISON_PAID_MARKETS.
 """
 from typing import NamedTuple
 
-MARKETS: dict[str, tuple[str, str]] = {'IN': ('razorpay', 'INR'), 'US': ('paddle', 'USD'), 'GB': ('paddle', 'GBP')}
+MARKETS: dict[str, tuple[str, str]] = {'IN': ('razorpay', 'INR'), 'US': ('paddle', 'USD'), 'GB': ('paddle', 'GBP'),
+                                       'SG': ('xendit', 'SGD'), 'PH': ('xendit', 'PHP'), 'TH': ('xendit', 'THB')}
+
+# ISO 4217 minor-unit exponents of every market currency (all two decimals today). Amounts are stored and compared in
+# minor units; a provider that speaks major units converts only through `to_major` / `from_major`.
+CURRENCY_EXPONENT: dict[str, int] = {'INR': 2, 'USD': 2, 'GBP': 2, 'SGD': 2, 'PHP': 2, 'THB': 2}
+
+# Offer codes each Xendit market sells: one prepaid one-time Pass per market (no renewal, no mandate). Price and tax
+# come from owner-supplied configuration (settings.XENDIT_PASS_PRICES / XENDIT_TAX) and fail closed when absent.
+XENDIT_PASS_CODES: dict[str, str] = {'SG': 'pass-sg-30d', 'PH': 'pass-ph-30d', 'TH': 'pass-th-30d'}
 
 # Provisional: Paddle id shapes taken from Paddle's published examples (e.g. sub_01h04vsc0qhwtsbsxh3422wjs4). They are
 # built into database checks (migration 0016); Task 8.6 confirms them on the first sandbox records, alongside
@@ -45,3 +54,25 @@ def resolve_market(user, edge_territory: str) -> 'Market | None':
     if code not in settings.MAISON_PAID_MARKETS or code not in settings.MAISON_SERVICE_TERRITORIES or code not in MARKETS:
         return None
     return Market(code, *MARKETS[code])
+
+
+def to_major(amount_minor: int, currency: str) -> str:
+    """Exact decimal string of `amount_minor` in major units ('12.34'); an unknown currency fails closed."""
+    exponent = CURRENCY_EXPONENT[currency]
+    if type(amount_minor) is not int or amount_minor < 0:
+        raise ValueError('amount_minor must be a non-negative int')
+    whole, fraction = divmod(amount_minor, 10 ** exponent)
+    return f'{whole}.{fraction:0{exponent}d}' if exponent else str(whole)
+
+
+def from_major(value, currency: str) -> int:
+    """Minor units of a provider's major-unit amount (int, float or decimal string) without float error; refuses
+    a value with more decimals than the currency's exponent."""
+    from decimal import Decimal, InvalidOperation
+    try:
+        scaled = Decimal(str(value)) * (10 ** CURRENCY_EXPONENT[currency])
+    except (InvalidOperation, KeyError) as exc:
+        raise ValueError('invalid amount') from exc
+    if scaled != scaled.to_integral_value() or scaled < 0:
+        raise ValueError('amount has more decimals than the currency allows')
+    return int(scaled)
