@@ -11,7 +11,7 @@ from core.api import DomainError
 from .markets import MARKETS, resolve_market
 
 # provider -> (sandbox/test mode name, live mode name); BillingCustomer.mode stores these values (preflight F8).
-_MODES = {'razorpay': ('test', 'live'), 'paddle': ('sandbox', 'live')}
+_MODES = {'razorpay': ('test', 'live'), 'paddle': ('sandbox', 'live'), 'xendit': ('test', 'live')}
 
 
 def provider_mode(provider: str) -> str:
@@ -23,6 +23,8 @@ def provider_mode(provider: str) -> str:
         mode = getattr(settings, 'RAZORPAY_MODE', 'test')
     elif provider == 'paddle':
         mode = getattr(settings, 'PADDLE_ENV', 'sandbox')
+    elif provider == 'xendit':
+        mode = getattr(settings, 'XENDIT_MODE', 'test')
     else:
         raise DomainError('provider_not_enabled', 'This payment provider is not configured.', 503)
     if mode not in _MODES[provider]:

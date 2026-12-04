@@ -1,14 +1,16 @@
 """Reconciled Lane A state-machine schema, extended with explicit free grant scope."""
 import uuid
+from functools import reduce
+from operator import or_
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q,F
-from .markets import PADDLE_TXN_ID,PADDLE_CUSTOMER_ID
+from .markets import MARKETS,PADDLE_TXN_ID,PADDLE_CUSTOMER_ID
 
 # One provider and currency per market (billing.markets.MARKETS); offers and paid orders must match a row.
-MARKET_PAIRS=Q(market='IN',currency='INR',provider='razorpay')|Q(market='US',currency='USD',provider='paddle')|Q(market='GB',currency='GBP',provider='paddle')
-PROVIDER_VERIFIERS=Q(verification_source='synthetic_test')|Q(provider='razorpay',verification_source__in=['razorpay_api_test','razorpay_api_live'])|Q(provider='paddle',verification_source__in=['paddle_api_sandbox','paddle_api_live'])
+MARKET_PAIRS=reduce(or_,(Q(market=code,currency=currency,provider=provider) for code,(provider,currency) in MARKETS.items()))
+PROVIDER_VERIFIERS=Q(verification_source='synthetic_test')|Q(provider='razorpay',verification_source__in=['razorpay_api_test','razorpay_api_live'])|Q(provider='paddle',verification_source__in=['paddle_api_sandbox','paddle_api_live'])|Q(provider='xendit',verification_source__in=['xendit_api_test','xendit_api_live'])
 
 class Offer(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
@@ -72,7 +74,7 @@ class Order(models.Model):
         constraints=[models.UniqueConstraint(fields=['user','operation_id'],name='maison_order_operation_uq'),
                      models.CheckConstraint(condition=Q(total_minor__gt=0),name='maison_order_positive'),
                      models.CheckConstraint(condition=Q(status__in=['creating','created','pending','paid','failed','expired','cancelled']),name='maison_order_state'),
-                     models.CheckConstraint(condition=Q(provider__in=['unconfigured','razorpay','paddle']),name='maison_order_provider'),
+                     models.CheckConstraint(condition=Q(provider__in=['unconfigured','razorpay','paddle','xendit']),name='maison_order_provider'),
                      models.CheckConstraint(condition=Q(provider='unconfigured')|MARKET_PAIRS,name='maison_order_market_currency'),
                      models.CheckConstraint(condition=~Q(provider='paddle')|Q(provider_order_id__isnull=True)|Q(provider_order_id__regex=PADDLE_TXN_ID),name='maison_order_paddle_txn'),
                      models.CheckConstraint(condition=Q(kind__in=['checkout','renewal']),name='maison_order_kind'),
