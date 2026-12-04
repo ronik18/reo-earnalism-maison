@@ -70,7 +70,7 @@ class Root:
             shutil.copyfile(plan_path.parent / rel, batch / rel)
         with mock.patch.object(eleven, "ROSTER", h.roster):
             r = eleven.reserve(h.eleven_ledger, plan_path, batch, eleven.MONTHLY_CREDITS - self.used,
-                               order=Path(op["order_path"]))
+                               order=Path(op["order_path"]), monthly_credits=eleven.MONTHLY_CREDITS)
         for tid, sha in r["new"]:
             row = next(x for x in eleven._load(h.eleven_ledger)["rows"] if x["take_id"] == tid
                        and x["script_sha256"] == sha and x["status"] == "reserved")

@@ -436,7 +436,7 @@ class StubProviders:
             shutil.copyfile(plan_path.parent / rel, batch / rel)
         used = self.used.get(str(ledger), 0)
         with mock.patch.object(eleven, "ROSTER", h.roster):
-            r = eleven.reserve(ledger, plan_path, batch, eleven.MONTHLY_CREDITS - used, order=Path(op["order_path"]))
+            r = eleven.reserve(ledger, plan_path, batch, eleven.MONTHLY_CREDITS - used, order=Path(op["order_path"]), monthly_credits=eleven.MONTHLY_CREDITS)
         for tid, sha in r["new"]:
             row = next(x for x in eleven._load(ledger)["rows"] if x["take_id"] == tid and x["script_sha256"] == sha
                        and x["status"] == "reserved")
