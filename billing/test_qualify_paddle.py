@@ -64,7 +64,10 @@ class FakePaddle:
 
     def get_price(self, price_id):
         self.calls.append('get_price')
-        return price_for(next(code for code, value in PRICE_IDS.items() if value == price_id))
+        price = price_for(next(code for code, value in PRICE_IDS.items() if value == price_id))
+        if self.paid and getattr(self.test, 'paid_price_tax_mode', None):
+            price['tax_mode'] = self.test.paid_price_tax_mode  # the dashboard mode flipped after the preflight read
+        return price
 
     def list_customers(self, email):
         return []
@@ -396,6 +399,25 @@ class QualifyPaddleSandboxTests(TestCase):
                          '--evidence', str(self.path), stdout=io.StringIO())
         self.assertEqual(self.path.read_text(), '{}')
         self.assertFalse(Order.objects.exists())
+
+    def test_tax_mode_is_recorded_and_matches_what_the_buyer_was_shown(self):
+        code, evidence, steps, out = self.run_command()
+        self.assertEqual(code, 0, out)
+        tax = steps['tax_recorded']['facts']
+        expected = {'US': ('external', 'plus_tax'), 'GB': ('internal', 'tax_included')}[self.market]
+        self.assertEqual((tax['expected_tax_mode'], tax['price_tax_mode'], tax['tax_display']), (expected[0], expected[0], expected[1]))
+        self.assertTrue(tax['amount_matches_tax_mode'])
+        self.assertTrue(tax['tax_mode_holds'])
+
+    def test_a_tax_mode_that_differs_from_the_displayed_one_fails_the_run(self):
+        self.paid_price_tax_mode = 'internal' if self.market == 'US' else 'external'
+        code, evidence, steps, out = self.run_command()
+        self.assertEqual(code, 1)
+        self.assertEqual((steps['tax_recorded']['status'], steps['tax_recorded']['facts']['error_code']), ('failed', 'tax_mode_mismatch'))
+        self.assertFalse(steps['tax_recorded']['facts']['tax_mode_holds'])
+        self.assertNotEqual(steps['tax_recorded']['facts']['price_tax_mode'], steps['tax_recorded']['facts']['expected_tax_mode'])
+        self.assertEqual(self.fake.calls.count('create_refund'), 0)  # nothing after the failed step ran
+        self.assert_safe(self.path.read_text())
 
 
 class QualifyPaddleSandboxGBTests(QualifyPaddleSandboxTests):
