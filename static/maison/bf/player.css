@@ -280,3 +280,11 @@ body.bf-stage:not([data-route=reader]) .room-top .room-evening-title{color:var(-
 body.bf-stage:not([data-route=reader]) .room-top :focus-visible{outline:3px solid var(--bf-binding,#5A1426);outline-offset:2px}
 
 body:has(.player-mini){padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+/* Film transport: drawn by the room, never the browser's native bar. */
+.pl .pl-filmbar{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-top:14px;color:var(--pl-paper)}
+.pl .pl-filmbar .pl-scrub{flex:1 1 220px;min-width:0;margin:0}
+.pl .pl-filmbar .pl-play{width:44px;height:44px;flex:none}
+.pl .pl-filmbar .pl-cc,.pl .pl-filmbar .pl-full{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--pl-gold-on);background:transparent;color:inherit;font:600 .875rem var(--bf-f-ui,system-ui);border-radius:2px;cursor:pointer}
+.pl .pl-filmbar .pl-cc[aria-pressed="true"]{background:var(--pl-gold-on);color:var(--pl-binding)}
+.pl .pl-filmbar select{min-height:44px}
+.pl .pl-filmbar button:focus-visible,.pl .pl-filmbar select:focus-visible{outline:3px solid var(--pl-gold-on);outline-offset:3px}

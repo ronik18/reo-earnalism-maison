@@ -79,3 +79,10 @@ class ChapterNumeralHelperTests(TestCase):
         self.assertEqual([chapter_numeral_for(n) for n in (1, 4, 9, 14, 40)], ["I", "IV", "IX", "XIV", "XL"])
         self.assertEqual(chapter_numeral_for(12, "bn"), "১২")
         self.assertEqual(chapter_numeral_for(0), "")
+
+
+class FilmControlsStyleTests(TestCase):
+    def test_film_transport_is_styled_and_touch_sized(self):
+        css = open("static/maison/bf/player.css", encoding="utf-8").read()
+        self.assertIn(".pl .pl-filmbar", css)
+        self.assertIn("min-height:44px", css.split(".pl .pl-filmbar .pl-cc")[1].split("}")[0])

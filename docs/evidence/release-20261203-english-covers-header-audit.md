@@ -38,3 +38,11 @@
   - `/en/search/?q=tagore` returns 15 titles; `/en/search/?q=zq` shows the three-letter hint; four house links read "Coming soon".
 - **Not certified here:** signed-in Listen and Watch players, the member view of Pass, and real-device iOS behaviour. No production test account exists, and signing in was not attempted.
 - **Decisions of record** (made on the owner's instruction to decide; the owner may overturn them) are written in `design-review/prototypes/concept-bf/NOTES.md`.
+
+## #108 — reader redesign pass (2026-12-04)
+
+- Merge: squash `ef27a204f7899ef09bd05836a7cc81e3f8c23f88` (head 4e2986cd; CI `eav-skill-tests` and `postgres-acceptance` green; the earlier head df5126b3 failed one stale 1280 px browser assertion on the comfort sheet, fixed to the top-right popover).
+- Static release: `99b1a8c64875e86fb74568937211dcc7d1a7b1474f9b91352fc34a14b6eaff7f` (244 files uploaded, each verified over the CDN by sha256 and immutable cache header).
+- Deploy: `dep-dc93j4mq1p3s73cctjm0`, live; no migrations.
+- Live check (theearnalism.com, 1280 px): reader eyebrow present; comfort panel opens at left 896, right 1256, top 84, width 360.
+- Rollback: set `STATIC_RELEASE_ID` to `cb5e3f0321e00d5cb21bded70cb0a87fa86fd32582ab49cf0082c8bf8992d43a` and redeploy.
