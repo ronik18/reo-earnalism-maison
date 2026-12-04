@@ -262,3 +262,5 @@ body[data-route=reader] .reader-toolbar>.reader-progress{position:absolute;top:1
 /* Scroll view opens with who wrote it and whether it is the free preview */
 .rd-eyebrow{font:italic 500 1.1875rem/1.3 var(--bf-f-display,'Cormorant Garamond','Noto Serif Bengali',Georgia,serif);letter-spacing:.01em;color:var(--bf-gold-text,#7A5A1E);margin:0 0 8px;text-align:center}
 body.rd-view-book .rd-eyebrow{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+.rd-numeral{font:500 clamp(4rem,12vw,7.5rem)/1 var(--bf-f-display,'Cormorant Garamond','Noto Serif Bengali',Georgia,serif);color:var(--bf-gold,#B58D3F);text-align:center;margin:8px 0 0;letter-spacing:.02em}
+body.rd-view-book .rd-numeral{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
