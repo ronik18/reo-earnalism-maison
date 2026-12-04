@@ -1,0 +1,19 @@
+{
+  "alternatives": [],
+  "bound": {
+    "treatment": "8264ab2510e4e38218bc7c6b1028b0f0c4a13e27a6c33257286a53706dde1de1"
+  },
+  "decision": null,
+  "proposed": {
+    "definition": null,
+    "pack": null,
+    "path": null,
+    "sha256": null
+  },
+  "reasons": [
+    "no pack is proposed: the owner chooses one with make-confirm --choose at the treatment step"
+  ],
+  "schema": "eav.style-pack-choice/1",
+  "status": "proposal",
+  "version": "1"
+}
