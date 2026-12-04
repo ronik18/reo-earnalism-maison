@@ -504,16 +504,16 @@
   }
  },
  "scene_mix": {
-  "bed_wav_sha256": "9d48e1f84dbb5bb6eae7d050b1a839feecc4bb7d20d7b5050ffc50e75ca517ce",
+  "bed_wav_sha256": "9eea3b370fdee6056cf474609c92f6514707c292d1cb7583fe8eded2110f2745",
   "mix": {
-   "bed_sha256": "9d48e1f84dbb5bb6eae7d050b1a839feecc4bb7d20d7b5050ffc50e75ca517ce",
+   "bed_sha256": "9eea3b370fdee6056cf474609c92f6514707c292d1cb7583fe8eded2110f2745",
    "lufs": -16.0,
    "music_bus_peak_rms_db": -200.0,
-   "true_peak": -11.5,
+   "true_peak": -12.6,
    "voice_over_music_db": 17.0,
    "voice_sha256": "44701c3d22a10f34a16904926db5ab8073b3eb58566da4b18c5746fa234b965e"
   },
-  "mix_wav_sha256": "455dbf5736cb29d8033bc249f990e1b3c21b57904112fc5ec4368c891d123892",
+  "mix_wav_sha256": "6c02d919339c5f550126ee2137729fa4d6837ecb2dfe5981eae1c3d947965c6e",
   "toolchain": {
    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
    "numpy": "2.5.3",

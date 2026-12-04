@@ -123,3 +123,46 @@ def test_join_fades_apply_only_when_asked_and_keep_the_length(tmp_path):
     assert len(a) == len(b) == 4 * 48000                           # the length guarantee holds either way
     assert abs(a[2 * 48000 - 5, 0]) > 0.3 and abs(b[2 * 48000 - 5, 0]) < 0.05   # the join is faded
     assert abs(b[0, 0]) > 0.3 and abs(b[-1, 0]) > 0.3              # the film's first and last samples are not
+
+
+def _stems(sec=30.0):
+    rng = np.random.default_rng(5)
+    return {r: (0.1 * rng.standard_normal((int(sec * SR), 2))).astype(np.float32) for r in ("drone", "solo", "phrase")}
+
+
+def test_music_bus_carry_keeps_the_scene_end_open_and_puts_the_fade_in_the_tail():
+    total, carry = 20.0, 2.5
+    plain = cue.music_bus(_stems(), [0.0, 6.0, 12.0], 12.0, total)
+    full = cue.music_bus(_stems(), [0.0, 6.0, 12.0], 12.0, total, carry_s=carry)
+    assert len(plain) == int(total * SR) and len(full) == int((total + carry) * SR)
+    rms = lambda a: float(np.sqrt(np.mean(a.astype(np.float64) ** 2)))
+    last = slice(int((total - 0.5) * SR), int(total * SR))
+    assert rms(plain[last]) < 0.5 * rms(plain[int(15 * SR):int(16 * SR)])       # old: faded out at the scene end
+    assert rms(full[last]) > 0.8 * rms(full[int(15 * SR):int(16 * SR)])         # carried: still playing at the end
+    assert rms(full[-int(0.1 * SR):]) < 0.1 * rms(full[last])                   # and the tail fades to silence
+
+
+def test_carried_tail_is_laid_ducked_over_the_next_scene_and_the_length_is_unchanged(tmp_path):
+    import wave
+    from eav import film
+
+    def wav(path, arr):
+        with wave.open(str(path), "wb") as w:
+            w.setnchannels(arr.shape[1]), w.setsampwidth(2), w.setframerate(SR)
+            w.writeframes((np.clip(arr, -1, 1) * 32000).astype(np.int16).tobytes())
+    silent = np.zeros((2 * SR, 2))
+    m0, m1 = tmp_path / "m0.wav", tmp_path / "m1.wav"
+    wav(m0, silent), wav(m1, silent)
+    tail = tmp_path / "t0.wav"
+    wav(tail, np.full((SR, 2), 0.2))                                          # 1 s of tail
+    v1 = tmp_path / "v1.wav"                                                   # next scene: silent first 0.5 s, speech after
+    v = np.zeros((2 * SR, 2))
+    v[SR // 2:] = 0.3 * np.random.default_rng(2).standard_normal((2 * SR - SR // 2, 2))
+    wav(v1, v)
+    out = tmp_path / "out.wav"
+    film.join_scene_mixes([m0, m1], [48, 48], out, 24, tails=[tail, None], voices=[None, v1])
+    y = cue.read(out)
+    assert len(y) == 4 * SR
+    quiet, speaking = np.abs(y[2 * SR + 1000:2 * SR + SR // 4, 0]).mean(), np.abs(y[2 * SR + int(0.9 * SR):3 * SR - 100, 0]).mean()
+    assert quiet > 0.1 and speaking < quiet * 0.6    # carried in the pause, ducked once the next scene speaks
+    assert np.abs(y[:2 * SR]).max() < 1e-3           # nothing leaks into the scene that owns the tail

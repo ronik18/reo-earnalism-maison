@@ -177,11 +177,16 @@ def duck_env(voice_mono, depth_db=DUCK_DB):
     return 10 ** (-depth_db * np.interp(pos, centres, depth) / 20)
 
 
+CARRY_S = 2.5     # the score runs this long past the scene's end into the next scene (see scene_mix `carry_s`)
+
+
 def music_bus(stems: dict, cuts: list, peak_at: float, total: float, gain_db: dict = None,
-              silences=()) -> np.ndarray:
+              silences=(), carry_s: float = 0.0) -> np.ndarray:
     """The music-only bus, (n, 2) float32, from decoded and normalised stems {"drone", "solo", "phrase"}.
     `gain_db` ({role: dB}) offsets a stem's level (score feedback); `silences` [(start_s, end_s)] are exact zeros
     with NO_MUSIC_FADE_S sin^2 fades just outside them."""
+    scene_total = total
+    total = total + carry_s     # the bus runs carry_s past the scene; its fade-out is that tail, not the scene's end
     n = int(round(total * SR))
     bus = np.zeros((n, 2), np.float32)
     stems = {r: x * db(gain_db[r]) if (gain_db or {}).get(r) else x for r, x in stems.items()}
@@ -200,7 +205,7 @@ def music_bus(stems: dict, cuts: list, peak_at: float, total: float, gain_db: di
     start = max([c for c in cuts if c < peak_at - 0.5], default=0.0)
     if pre - start > 0.1:
         place(bus, _seg(phrase, 1.0, pre - start), start, db(-2), fin=2.0, fout=0.05)
-    if resume < total:
+    if resume < scene_total:
         place(bus, _seg(drone, 10.0, total - resume), resume, db(-3), fin=1.6, fout=2.5)
         place(bus, _seg(solo, 30.0, total - resume), resume, db(-2), fin=1.2, fout=2.4)
     bus[int(round(peak_at * SR)):int(round(resume * SR))] = 0.0   # slices clip at the scene end
@@ -274,7 +279,7 @@ NARRATION_CHANGED = "narration changed: earlier KEEP spans are void; review the 
 
 
 def scene_mix(voice: Path, cuts: list, peak_at: float, stems: dict, ambience: list, foley: list,
-              out: Path, total: float, steer: "Steer | None" = None) -> dict:
+              out: Path, total: float, steer: "Steer | None" = None, carry_s: float = 0.0) -> dict:
     """Mix one scene. `stems` maps drone/solo/phrase to audio files; `steer` (score feedback, default none) offsets
     stem levels, moves the margin target, silences spans and splices KEEP spans of earlier beds. Writes `out` and
     its pre-master bed (audio/<scene>.bed.<sha12>.wav) only when every gate passes. Returns the measured
@@ -300,7 +305,9 @@ def scene_mix(voice: Path, cuts: list, peak_at: float, stems: dict, ambience: li
                          f"(more than {MAX_VOICE_DRIFT_S * 1000:.0f} ms apart); use the re-timed narration of this plan")
     v = np.pad(v[:n], (0, max(0, n - len(v))))
     dec = {r: rms_norm(read(stems[r], af=HIGHPASS), STEM_DB[r]) for r in ("drone", "solo", "phrase")}
-    music = music_bus(dec, cuts, peak_at, total, steer.stem_gain_db, steer.silences)
+    music = music_bus(dec, cuts, peak_at, total, steer.stem_gain_db, steer.silences, carry_s)
+    tail = music[n:]                  # the score's continuation into the next scene (empty without carry_s)
+    music = music[:n]
     g = duck_env(v)
     g = np.pad(g, (0, max(0, n - len(g))), mode="edge")[:n, None]
     _, act = _active(v, SR // 100)
@@ -310,7 +317,8 @@ def scene_mix(voice: Path, cuts: list, peak_at: float, stems: dict, ambience: li
         raise ValueError(f"voice {voice} has no speech to measure the music margin against")
     vrms = np.sqrt(np.mean(v[sp] ** 2) + 1e-18)
     # keep the stems' relative levels; scale the whole bus so the ducked music sits margin_db under the speech
-    music = music * db(20 * np.log10(vrms / (np.sqrt(np.mean((music * g)[sp] ** 2)) + 1e-9)) - steer.margin_db)
+    scale = db(20 * np.log10(vrms / (np.sqrt(np.mean((music * g)[sp] ** 2)) + 1e-9)) - steer.margin_db)
+    music, tail = music * scale, tail * scale
     ducked = music * g
     amb = _fx_bus(list(ambience) + list(foley), n)
     room = amb * (0.5 + 0.5 * g)
@@ -347,13 +355,21 @@ def scene_mix(voice: Path, cuts: list, peak_at: float, stems: dict, ambience: li
             raise ValueError(f"scene true peak {res['true_peak']:.1f} dBTP is above {TRUE_PEAK_MAX} dBTP")
         if not MARGIN_RANGE[0] <= vm <= MARGIN_RANGE[1]:
             raise ValueError(f"voice over music is {vm:.1f} dB, outside {MARGIN_RANGE[0]}-{MARGIN_RANGE[1]} dB")
+        tail_out = None
+        if len(tail) and float(np.abs(tail).max()) > 1e-6:   # the carried tail, at the scene master's own gain
+            tail_out = out.with_name(scene_name(out) + ".tail.wav")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-",
+                            "-c:a", "pcm_f32le", str(tail_out)],
+                           input=(tail * gain).astype(np.float32).tobytes(), check=True)
+        if tail_out is None:   # no stale tail from an earlier mix of this scene
+            out.with_name(scene_name(out) + ".tail.wav").unlink(missing_ok=True)
         bed_sha = write_bed(bed, tmp_bed)
         bed_out = bed_path(out, bed_sha)
         shutil.move(str(tmp_bed), str(bed_out))
         shutil.move(str(tmp_out), str(out))
     return {"voice_over_music_db": round(float(vm), 1), "lufs": res["lufs"], "true_peak": res["true_peak"],
             "music_bus_peak_rms_db": round(float(peak_rms_db), 1), "bed": str(bed_out), "bed_sha256": bed_sha,
-            "voice_sha256": voice_sha}
+            "voice_sha256": voice_sha, **({"tail": tail_out.name} if tail_out else {})}
 
 
 # ------------------------------------------------------------------ score feedback (bound to the reviewed mix)

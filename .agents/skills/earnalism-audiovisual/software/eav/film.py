@@ -1213,7 +1213,8 @@ def check_shot_coverage(scene_id: str, shots: list, seconds: float, tol: float =
 JOIN_FADE_S = 0.03
 
 
-def join_scene_mixes(mixes: list, frames: list, out: Path, fps: int = SHOT_FPS, fade: bool = False) -> Path:
+def join_scene_mixes(mixes: list, frames: list, out: Path, fps: int = SHOT_FPS, fade: bool = False,
+                     tails: list = None, voices: list = None) -> Path:
     """Scene mixes joined into the film's mix, each held exactly to its frame-aligned scene length (cut or
     padded with silence), so audio and picture cannot drift apart however many scenes there are."""
     if len(mixes) != len(frames) or not mixes:
@@ -1234,7 +1235,32 @@ def join_scene_mixes(mixes: list, frames: list, out: Path, fps: int = SHOT_FPS, 
     graph = ";".join(parts) + ";" + "".join(f"[a{i}]" for i in range(len(mixes))) + \
         f"concat=n={len(mixes)}:v=0:a=1[o]"
     _ffmpeg([*args, "-filter_complex", graph, "-map", "[o]", "-c:a", "pcm_f32le", str(out)])
+    if tails and voices:
+        _carry_tails(Path(out), frames, fps, tails, voices)
     return Path(out)
+
+
+def _carry_tails(out: Path, frames: list, fps: int, tails: list, voices: list) -> None:
+    """Carry the score across scene joins. `tails[i]` is the continuation of scene i's score past its end (cue
+    carry_s, already at the scene master's gain); it is laid over the start of scene i+1, shaped by that scene's own
+    speech duck (cue.duck_env of voices[i+1]), so the outgoing score crosses into the incoming one instead of
+    dipping to silence between them. A missing tail or voice leaves that join as it was. Length is unchanged."""
+    import numpy as np
+    from . import cue
+    y = cue.read(out).astype(np.float32)
+    edges = np.cumsum([0] + [int(round(f / fps * cue.SR)) for f in frames])
+    for i in range(len(frames) - 1):
+        t, v = tails[i], voices[i + 1]
+        if not t or not v or not Path(t).is_file() or not Path(v).is_file():
+            continue
+        tail = cue.read(Path(t)).astype(np.float32)
+        g = cue.duck_env(cue.read(Path(v), ch=1)[:, 0])
+        n = min(len(tail), len(g), len(y) - edges[i + 1])
+        if n > 0:
+            y[edges[i + 1]:edges[i + 1] + n] += tail[:n] * g[:n, None].astype(np.float32)
+    import subprocess
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(cue.SR), "-ac", "2", "-i", "-",
+                    "-c:a", "pcm_f32le", str(out)], input=y.astype(np.float32).tobytes(), check=True)
 
 
 # ====================================================================== title and credit cards
