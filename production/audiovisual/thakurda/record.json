@@ -21565,6 +21565,19 @@
       },
       "result": "run_finished",
       "stage": "make"
+    },
+    {
+      "at": "2026-12-04T12:24:20.754608+00:00",
+      "detail": {
+        "by": "owner",
+        "chosen": null,
+        "proposal_sha256": "c2dc98b77df5e65773cbfeb5dcfae9e07470221d5c76bcae75668772ac6724e3",
+        "quote": "Cast approved, pilot copy.",
+        "roster_path": "/home/user/reo-earnalism-maison/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+        "slot": "cast"
+      },
+      "result": "input_confirmed",
+      "stage": "make"
     }
   ],
   "ledger": "../allowance-ledger.json",
