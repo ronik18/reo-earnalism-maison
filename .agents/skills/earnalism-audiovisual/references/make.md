@@ -410,4 +410,4 @@ with a truthy `stub`, a root holding the marker, and any record event with `deta
 root as separate actors who act only when a test says so. Every stand-in writes events with `stub: true`. Goldens:
 `tests/fixtures/make/{the-selfish-giant,thakurda,text-giant,series-tides}/golden.json` (24 to 26 rows each, with three creative-input confirm waits before G2; stage, gate, waiting on, next pattern per run;
 `EAV_UPDATE_GOLDENS=1` rewrites, and fails under `CI`). The goldens use the pinned US$12 Modal title cap; the real US$6 cap overflowing music to an owner Colab batch is not
-scripted. A dry run certifies the order of waits, not real providers.
+scripted. A dry run certifies the order of waits, not real providers. The P6 pilot (`tests/test_make_pilot.py`) walks one synthetic title in en and bn through this harness to the owner's G6 and generates a report of who acts where: [pilot.md](pilot.md).

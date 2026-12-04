@@ -976,3 +976,14 @@ def test_update_writes_only_the_pilot_golden_and_the_report():
     src = inspect.getsource(test_pilot_golden_and_report_written_only_on_request)
     assert re.findall(r"(\w+)\.write_text", src) == ["GOLDEN", "REPORT"]
     assert GOLDEN.parent.name == PILOT and REPORT.name == "pilot-report.md"
+
+
+# ------------------------------------------------------------------------------------------------ Task 8: docs
+def test_pilot_doc_is_linked_and_skill_md_unchanged_in_length():
+    make_md = (SKILL / "references" / "make.md").read_text(encoding="utf-8")
+    assert "references/pilot.md" in make_md or "pilot.md" in make_md
+    assert (SKILL / "references" / "pilot.md").is_file()
+    assert len((SKILL / "SKILL.md").read_text(encoding="utf-8").splitlines()) == 259
+    pilot = (SKILL / "references" / "pilot.md").read_text(encoding="utf-8")
+    assert "pilot/pilot-report.md" in pilot and "EAV_UPDATE_GOLDENS=1" in pilot and PILOT not in pilot
+    assert json.loads((FX / "frames.json").read_text(encoding="utf-8"))["title"] not in pilot
