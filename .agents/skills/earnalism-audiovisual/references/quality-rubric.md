@@ -48,6 +48,7 @@ Blocking items hold G5 on a `fail` or `not_run`. Advisory items are listed and n
 | `story.rehook_spacing` | `make/retention/<film>.json` (growth engine; owner-approved 4 Dec 2026, advisory) | no stretch over `retention.REHOOK_MAX_S` without a new beat | advisory | waivable | operator |
 | `story.chapter_cards` | `make/retention/<film>.json` (growth engine; owner-approved 4 Dec 2026, advisory) | a chapter card every `retention.CHAPTER_S` on a film longer than its upper bound | advisory | waivable | operator |
 | `story.benchmark` | the retention plan and `qc/report.json`, compared with `reference-benchmark.json` (growth engine; owner-approved 4 Dec 2026, advisory) | every measured observed target met (observed in the references, not proven) | advisory | waivable | operator |
+| `story.critique_expectations` | `make/critique/report.json` (`eav.critique-report/1`; listed only when `make/critique` exists; advisory) | the loop's final verdict is `met` with no judged item `not_run` | advisory | waivable | root |
 | `captions.accuracy` | the film's WebVTT (`qc.check_captions`) and film-score's cue sync | clean, and every cue on its unit; an unmeasured cue sync is `not_run` | blocking | waivable | root |
 | `captions.cps` | the film's WebVTT | at most `languages.caption_cps` for the film's language | blocking | waivable | root |
 | `label.ai_translation` | the film's own `cards.json` | a derived language's cards carry `film.label_line` of the AI translation label; a source film is never asked for one | blocking | never waivable | root |
@@ -70,6 +71,11 @@ title the growth engine planned (it has a `make/packaging`, `make/retention` or 
 unchanged. Anything short of a pass shows as `advisory` (a missing plan or pick included), so they never hold G5 and never move a dimension
 score down; a pack may still only tighten them (`blocking: true`). The benchmark item passes only when every target was measured and met. The benchmark targets were observed in the owner's
 reference videos and are `proven: false` ([packaging, retention, benchmark, season and analytics](growth-engine.md)).
+
+`story.critique_expectations` (the id follows the rubric's `<dimension>.<name>` rule, so it sits in `story`) reads the critique loop's last
+report ([critique](critique.md)). It carries `"when": "critique"` (listed only when `make/critique` exists), is advisory and waivable, and
+passes only when the final verdict is `met` with no judged item `not_run`; anything else shows as `advisory`. `met` is a proposal for the
+owner's G5 watch, never an approval, and a pack may still only tighten it.
 
 ## Per-pack tightening
 
