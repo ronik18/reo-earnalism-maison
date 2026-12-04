@@ -331,6 +331,16 @@ CHUNK_CHARS = 30   # a stand-in narrator draws a breath inside a clause longer t
 SPEECH_S_PER_CHAR, BREATH_S, CLAUSE_GAP_S = 0.15, 0.35, 0.6
 
 
+def imported_take(path, item):
+    """A Wan take as the real import leaves it: CLIP_FRAMES frames at the item's width and height (a test pattern)."""
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+                    f"testsrc2=s={item['width']}x{item['height']}:r=24:d={shotplan.CLIP_FRAMES / 24}",
+                    "-frames:v", str(shotplan.CLIP_FRAMES), "-preset", "ultrafast", "-pix_fmt", "yuv420p", str(path)],
+                   check=True)
+    return Path(path)
+
+
 def chunk_words(clause, limit=CHUNK_CHARS) -> list:
     """The clause cut at word boundaries into pieces of about equal length, none over `limit` characters: where the
     stand-in narrator breathes, and where the operator's paper edit may cut."""
@@ -560,9 +570,14 @@ class StubProviders:
                         {"eyes": 0, "hands_detached": False, "anachronisms": [], "anchor_similarity": None, "pass": True,
                          "needs_review": False, "notes": [], "stub": True}), encoding="utf-8")
             elif kind == "film_clips":
+                # a P6-aware title (Harness(p6=True)) gets each take in the form the real import leaves it
+                # (imported_take), so the source's shot-score scores the very picture a derived language adopts; the
+                # other walks keep the tiny clip, as every committed golden pins them
+                items = {i["key"]: i for i in cli._job_json(job).get("items") or []} if self.h.p6 else {}
                 for n, clips in shotplan.wan_clips_needed(sp).items():
                     for c in range(clips):
-                        tiny_clip(root / "film_clips" / jid / "clips" / f"{sid}-{n}{'abcdefgh'[c]}.mp4")
+                        clip = root / "film_clips" / jid / "clips" / f"{sid}-{n}{'abcdefgh'[c]}.mp4"
+                        imported_take(clip, items[clip.stem]) if self.h.p6 else tiny_clip(clip)
             elif kind == "music":
                 (root / "music" / jid).mkdir(parents=True, exist_ok=True)
                 for role in ("drone", "solo", "phrase"):
@@ -1225,7 +1240,9 @@ class Harness:
         """The stub compute leaves tiny files and no output artifacts. The real import records each output's sha256,
         its model and each Wan take's motion verdict, and a Wan take is CLIP_FRAMES at the shot's wan_res: that is
         done here for the source's imported stills and film_clips jobs, so its picks can be adopted by a derived
-        language as the real ones would be (idempotent)."""
+        language as the real ones would be (idempotent). A P6-aware title's takes already have that form from the
+        stub compute (before the source's shot-score ran), so here they are only recorded, never re-rendered: the
+        picture a derived language adopts is the one the source scored."""
         from eav.colab_jobs import FILM_REPO, STILLS_REPO
         rec = Record.load(self.root)
         have = {a["path"] for a in rec.data["artifacts"]}
@@ -1242,11 +1259,8 @@ class Harness:
                         ".motion.json"):
                     continue
                 if p.suffix == ".mp4":
-                    it = items[p.stem]
-                    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
-                                    f"testsrc2=s={it['width']}x{it['height']}:r=24:d={shotplan.CLIP_FRAMES / 24}",
-                                    "-frames:v", str(shotplan.CLIP_FRAMES), "-preset", "ultrafast", "-pix_fmt",
-                                    "yuv420p", str(p)], check=True)
+                    if not self.p6:   # a P6-aware title's take is already in its imported form (StubProviders._media)
+                        imported_take(p, items[p.stem])
                     mj = p.with_name(f"{p.stem}.motion.json")
                     mj.write_text(json.dumps({"pass": True, "needs_review": False, "notes": [], "stub": True}),
                                   encoding="utf-8")

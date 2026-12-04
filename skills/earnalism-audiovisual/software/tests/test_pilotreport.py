@@ -233,6 +233,9 @@ def _texts():
     yield from pr.GAPS.values()
     yield from pr.STANDINS.values()
     yield from pr.CANNOT_PROVE
+    yield from (why for _, why in pr.AUTOMATION.values())
+    yield from (why for _, why in pr.DESIGNED_TOUCHES.values())
+    yield from (what for _, what, _, _, _ in pr.FINDINGS)
 
 
 def test_texts_are_non_empty():
@@ -305,3 +308,21 @@ def test_human_touches_hidden_counts_a_person_once_per_act():
         {**act("operator", "x"), "wrote": ["p/episode-names.json", "p/quality/episode-review-01.json",
                                             "p/music/j/a.wav"]}], run=38)
     assert pr.human_touches([r])["hidden"] == 1   # root's names and turn review in one act; compute media is no person
+
+
+# ---------------------------------------------------------------- automation verdicts and findings (Task 7)
+def test_every_category_has_an_automation_verdict():
+    assert set(pr.AUTOMATION) == set(pr.HITM_CATEGORIES)
+    assert {v for v, _ in [*pr.AUTOMATION.values(), *pr.DESIGNED_TOUCHES.values()]} <= set(pr.VERDICTS)
+    assert set(pr.DESIGNED_TOUCHES) <= set(pr.TOUCH_BUCKETS)
+
+
+def test_findings_ids_are_unique_and_statused():
+    ids = [f[0] for f in pr.FINDINGS]
+    assert len(ids) == len(set(ids))
+    assert all(f[4].startswith((pr.FIXED_EAV, pr.FIXED_FIXTURE, pr.OPEN)) for f in pr.FINDINGS)
+
+
+def test_shows_marks_an_unexpected_observation():
+    assert pr._shows(True, True) == "yes" and pr._shows(False, False) == "no" and pr._shows(3, None) == "3"
+    assert "NOT as expected" in pr._shows(False, True)
