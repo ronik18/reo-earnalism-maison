@@ -152,3 +152,12 @@ Design and plan: `docs/superpowers/specs/2026-12-02-eav-make-design.md`. Owner a
 - [ ] **Tax (Maison is the seller)**: GST registration (SG), VAT registration (PH, TH), the rate and whether prices include tax, per market (`XENDIT_TAX`: mode `inclusive`, `rate_bps`, registration number). Registration, filing and remittance are yours and your accountant's; code only displays and records what you configure. Tax-exclusive pricing needs a further decision.
 - [ ] **Attended sandbox run** per market (cards; plus PayNow/GCash/Maya/PromptPay where Xendit offers them): pay, refund, expiry; record each as passed, failed, needs_owner or not_observed. Every `VERIFY` line of `billing/xendit_fields.py` is confirmed or corrected here.
 - [ ] **Live decision** (later): `XENDIT_LIVE_APPROVED`, and the per-market tax invoice policy that live checkout still needs.
+
+## Payments owner preparation (4 December 2026; sign-off pending)
+
+- [ ] Section 0 — decisions: complete the private [owner worksheet](payments/OWNER_WORKSHEET.md#0-decisions).
+- [ ] Section 1 — Razorpay: complete the private [owner worksheet](payments/OWNER_WORKSHEET.md#1-razorpay--in).
+- [ ] Section 2 — Paddle: complete the private [owner worksheet](payments/OWNER_WORKSHEET.md#2-paddle--us-and-gb-only) after resolving the subscription/prepaid mismatch.
+- [ ] Section 3 — Xendit SG/PH/TH: complete the private [owner worksheet](payments/OWNER_WORKSHEET.md#3-xendit--sg-ph-th) and accountant requirements.
+- [ ] Section 4 — legal/finance: complete the private [owner worksheet](payments/OWNER_WORKSHEET.md#4-legal-and-finance).
+- [ ] Section 5 — held sign-off: review the [owner worksheet](payments/OWNER_WORKSHEET.md#5-sign-off-held), runbook and switch-on log; no live changes authorized by this preparation.
