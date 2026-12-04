@@ -1,0 +1,20 @@
+{
+  "alternatives": [],
+  "bound": {
+    "cast_voices": "841a73febb651431ba157bb682e8fcb0ffd97ebaae27e8d4e3c785b6257aa827"
+  },
+  "complete": true,
+  "decision": null,
+  "missing": [],
+  "proposed": {
+    "path": "specs/cast-voices.json",
+    "sha256": "841a73febb651431ba157bb682e8fcb0ffd97ebaae27e8d4e3c785b6257aa827",
+    "source": "existing"
+  },
+  "reasons": [
+    "specs/cast-voices.json already exists and is proposed unchanged"
+  ],
+  "schema": "eav.cast-proposal/1",
+  "status": "proposal",
+  "version": "1"
+}

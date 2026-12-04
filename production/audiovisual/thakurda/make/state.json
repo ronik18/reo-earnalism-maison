@@ -37,20 +37,26 @@
     }
   },
   "inputs": {
-    "cast": null,
+    "cast": {
+      "path": "make/inputs/cast.json",
+      "schema": "eav.cast-proposal/1",
+      "sha256": "c2dc98b77df5e65773cbfeb5dcfae9e07470221d5c76bcae75668772ac6724e3",
+      "status": "proposed",
+      "version": "1"
+    },
     "score_arc": null,
     "style_pack": {
       "path": "make/inputs/style-pack.json",
       "schema": "eav.style-pack-choice/1",
       "sha256": "15022bcc9fb009cf4e207a64fc84a51d8916ae20f79a98d7a9ac47013ea345e3",
-      "status": "proposed",
+      "status": "confirmed",
       "version": "1"
     },
     "treatment": {
       "path": "make/inputs/treatment.json",
       "schema": "eav.treatment/1",
       "sha256": "8264ab2510e4e38218bc7c6b1028b0f0c4a13e27a6c33257286a53706dde1de1",
-      "status": "proposed",
+      "status": "confirmed",
       "version": "1"
     }
   },
@@ -60,13 +66,6 @@
       "label": null,
       "lang": "bn",
       "role": "source"
-    },
-    {
-      "ai_translation": true,
-      "label": "AI translation",
-      "lang": "en",
-      "role": "translation",
-      "status": "pending_p4"
     }
   ],
   "mode": "real",
@@ -75,9 +74,9 @@
     "complete": false,
     "decided_sha256": null,
     "path": "make/quote.json",
-    "sha256": "0af74d88bf330f5906636eefa6db2b8b8809084a3577d25cb59a9f7299c8ee4f"
+    "sha256": "59b29fb4adf6314c16f00373cb5766314c55d95d9175af096a5561c22760d83c"
   },
-  "run_id": "c3ef868f60c8",
+  "run_id": "33a47f36739a",
   "schema": "eav.make-state/1",
   "source": {
     "adapter": null,
@@ -122,9 +121,9 @@
       "status": "pending"
     },
     "quote": {
-      "at": "2026-12-04T10:47:15.193455+00:00",
-      "attempts": 1,
-      "run_id": "c3ef868f60c8",
+      "at": "2026-12-04T12:22:02.149757+00:00",
+      "attempts": 2,
+      "run_id": "33a47f36739a",
       "status": "waiting"
     },
     "source": {
@@ -147,11 +146,11 @@
     }
   },
   "title_slug": "thakurda",
-  "updated_at": "2026-12-04T10:47:15.381522+00:00",
+  "updated_at": "2026-12-04T12:22:02.315978+00:00",
   "waiting": {
     "gate": null,
-    "input": "treatment",
-    "next": "The owner confirms the treatment and its style pack in one step: make proposes no style pack (none cleared the margin), so the owner chooses one; it is a proposal, not a decision. The owner reads it with python3 -m eav.cli make-confirm --root ../../../production/audiovisual/thakurda --slot treatment+style_pack, then owner runs: python3 -m eav.cli make-confirm --root ../../../production/audiovisual/thakurda --slot treatment+style_pack --record --sha 85e6261c026d1de30a6c028440364f9c2bd30b9159bc262c867a811948f60759 --by <owner> --quote \"<the owner's words>\" --choose <classic-literature|fable|history|interview-prep|science-explainer>",
+    "input": "cast",
+    "next": "The owner confirms the cast: make proposes the existing specs/cast-voices.json unchanged; it is a proposal, not a decision. The owner reads it with python3 -m eav.cli make-confirm --root ../../../production/audiovisual/thakurda --slot cast, then owner runs: python3 -m eav.cli make-confirm --root ../../../production/audiovisual/thakurda --slot cast --record --sha c2dc98b77df5e65773cbfeb5dcfae9e07470221d5c76bcae75668772ac6724e3 --by <owner> --quote \"<the owner's words>\"",
     "on": "owner",
     "stage": "quote"
   }

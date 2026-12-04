@@ -21491,6 +21491,80 @@
       },
       "result": "run_finished",
       "stage": "make"
+    },
+    {
+      "at": "2026-12-04T12:21:59.107755+00:00",
+      "detail": {
+        "by": "owner",
+        "chosen": "classic-literature",
+        "pack": "classic-literature",
+        "pack_sha256": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+        "proposal_sha256": "8264ab2510e4e38218bc7c6b1028b0f0c4a13e27a6c33257286a53706dde1de1",
+        "quote": "Go with classic-literature, one scene sample.",
+        "slot": "treatment",
+        "style_pack_sha256": "15022bcc9fb009cf4e207a64fc84a51d8916ae20f79a98d7a9ac47013ea345e3"
+      },
+      "result": "input_confirmed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-04T12:22:01.645515+00:00",
+      "detail": {
+        "jid": "8bd15e7095eb44858df53a120f9765ea",
+        "mode": "real",
+        "run_id": "33a47f36739a"
+      },
+      "result": "run_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-04T12:22:02.081029+00:00",
+      "detail": {
+        "argv": [
+          "propose",
+          "cast"
+        ],
+        "jid": "399fdf691f834af983a827e0d07d11d3",
+        "run_id": "33a47f36739a",
+        "stage": "quote"
+      },
+      "result": "stage_started",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-04T12:22:02.116394+00:00",
+      "detail": {
+        "bound": {
+          "cast_voices": "841a73febb651431ba157bb682e8fcb0ffd97ebaae27e8d4e3c785b6257aa827"
+        },
+        "jid": "0ddf53e357f94ce990e6159999096939",
+        "sha256": "c2dc98b77df5e65773cbfeb5dcfae9e07470221d5c76bcae75668772ac6724e3",
+        "slot": "cast"
+      },
+      "result": "input_proposed",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-04T12:22:02.149757+00:00",
+      "detail": {
+        "exit": 0,
+        "jid": "4af604721f014fc5a866d1478666cc2c",
+        "run_id": "33a47f36739a",
+        "stage": "quote"
+      },
+      "result": "stage_finished",
+      "stage": "make"
+    },
+    {
+      "at": "2026-12-04T12:22:02.332695+00:00",
+      "detail": {
+        "jid": "62937a2f748041aaa3545ebe4cb7def2",
+        "run_id": "33a47f36739a",
+        "stage": "quote",
+        "waiting_on": "owner"
+      },
+      "result": "run_finished",
+      "stage": "make"
     }
   ],
   "ledger": "../allowance-ledger.json",
