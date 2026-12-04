@@ -40,7 +40,7 @@ SCHEMA_VERSION = 1
 _UNSAFE_KEY = re.compile(r'secret|key|token|password|passwd|authorization|credential|cookie|session', re.IGNORECASE)
 # Whole-word key names: a word is a run of letters/digits; `_`, `-`, `.` and a camelCase hump separate words.
 _UNSAFE_KEY_WORD = re.compile(r'(?<![a-z0-9])(?:pwd|passphrase|auth)(?![a-z0-9])', re.IGNORECASE)
-_UNSAFE_TEXT = re.compile(r'@|rzp_(?:test|live)_|whsec_|pdl_(?:sdbx|live|ntfset)_|sk_(?:live|test)_'
+_UNSAFE_TEXT = re.compile(r'@|rzp_(?:test|live)_|whsec_|pdl_(?:sdbx|live|ntfset)_|sk_(?:live|test)_|xnd_(?:development|production|public)_'
                           r'|\b(?:bearer|basic)\s+[A-Za-z0-9+/=_.~-]{16,}'
                           r'|eyJ[A-Za-z0-9_-]{2,}\.[A-Za-z0-9_-]{2,}\.', re.IGNORECASE)
 # Invisible marks stripped before checks: every Unicode format character (category Cf: soft hyphen, zero-width
