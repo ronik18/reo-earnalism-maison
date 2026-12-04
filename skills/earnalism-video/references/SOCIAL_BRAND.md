@@ -5,9 +5,11 @@ Use this standard automatically for new Earnalism video briefs, social packaging
 - Display name: **theearnalism** (lowercase, no @ and no .com).
 - Handle: **@theearnalism**; LinkedIn uses the company URL slug `theearnalism`.
 - Website: **https://theearnalism.com/**. The website remains the domain; do not remove `.com` from links or alter spoken pronunciation merely to match a profile name.
-- Shared bio/tagline, exactly 120 characters:
+- Shared bio/tagline (owner revamp, 4 Dec 2026; replaces the 12 Nov bio):
 
-> Bengali & English books, selected audiobooks & visual stories, science & facts. A library to carry. A world to discover.
+> Bengali & English classic stories to read free, hear and learn from. গল্পে শেখা, শেখায় গল্প।
+
+Per-platform names, bios, About text, links, categories and banners are in [the profile kit](../../earnalism-social-media/references/profiles.md); it wins over the shared line where a platform allows more.
 
 Use that wording for profile bios and LinkedIn's header tagline. Existing factual expanded About/Overview text may remain unless explicitly being revised. Do not replace individual video descriptions, source credits, disclosures, brand hashtags or lesson copy with the generic bio.
 
