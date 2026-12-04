@@ -140,8 +140,10 @@ continuations) have no such record and are not re-judged: the limit applies at t
 any `plan-shots` run, refused or not, rewrites `<scene>.json` and so drops an existing approval (a plan, once
 approved, is re-run only to be changed); a re-plan of scene 14 needs the override or a lower count.
 
-Layer grades (present, memory and imagined each with its own grade) are **not built**: nothing grades by
-layer and Wan shots are not graded; the reviewer checks the light. The `?`-suffixed codes (`R7?`, `R8?`) are
+Layer grades: each shot is colour-graded by its `layer` after it is rendered (`film.render_shot`, filters in
+`references/layer-grades.json`): present is the house look and is left alone, memory is muted and warm, imagined is
+cooler and lifted. The looks are the implementer's defaults, not yet reviewed by the owner; changing a filter
+re-renders that layer's cached shots. The grade applies to still, glide and Wan shots alike; the reviewer still checks the light. The `?`-suffixed codes (`R7?`, `R8?`) are
 reviewer flags, never refusals. Every enforced rule is a refusal: do not rewrite the plan's numbers to pass,
 change the shot.
 

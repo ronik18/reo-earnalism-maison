@@ -494,6 +494,30 @@ def _sha256(path) -> str:
     return h.hexdigest()
 
 
+LAYER_GRADES_PATH = Path(__file__).resolve().parents[2] / "references" / "layer-grades.json"
+
+
+def layer_grades(path: Path = LAYER_GRADES_PATH) -> dict:
+    """{layer: ffmpeg filter} from references/layer-grades.json (schema eav.layer-grades/1); '' leaves a layer as shot.
+    Every layer the shot planner allows must have an entry, and the three looks must differ."""
+    from .shotplan import LAYERS
+    doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    if doc.get("schema") != "eav.layer-grades/1":
+        raise ValueError(f"{path}: schema {doc.get('schema')!r}, expected 'eav.layer-grades/1'")
+    grades = {k: str((v or {}).get("filter", "")) for k, v in (doc.get("grades") or {}).items()}
+    missing = [k for k in LAYERS if k not in grades]
+    if missing:
+        raise ValueError(f"{path}: no grade for layer(s) {missing}")
+    if len(set(grades[k] for k in LAYERS)) != len(LAYERS):
+        raise ValueError(f"{path}: the layers {list(LAYERS)} must each have a different grade")
+    return {k: grades[k] for k in LAYERS}
+
+
+def _grade_clip(src: Path, flt: str, out: Path, fps: int):
+    _ffmpeg(["-i", str(src), "-vf", f"{flt},format=yuv420p", "-c:v", "libx264", "-preset", ENCODE_PRESET,
+             "-crf", "15", "-pix_fmt", "yuv420p", "-r", str(fps), str(out)])
+
+
 def _frames(seconds: float, fps: int) -> int:
     return int(round(seconds * fps))
 
@@ -524,7 +548,11 @@ def _shot_key(shot: dict, assets: dict, fps: int) -> str:
             if p is None or not Path(p).is_file():
                 raise ValueError(f"shot input {name!r} is not a file: {p}")
         files[name] = [_sha256(p) for p in listed]
-    blob = json.dumps({"shot": shot, "inputs": files, "code": CODE_VERSION, "fps": fps},
+    key = {"shot": shot, "inputs": files, "code": CODE_VERSION, "fps": fps}
+    grade = layer_grades().get(shot.get("layer"), "")
+    if grade:   # an ungraded (present) shot keeps its earlier cache key
+        key["grade"] = grade
+    blob = json.dumps(key,
                       sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
@@ -610,6 +638,14 @@ def render_shot(shot: dict, assets: dict, cache_dir: Path, fps: int = SHOT_FPS) 
             _encode_still(Path(assets["image"]), n, tmp, fps)
         else:
             _encode_wan([Path(c) for c in assets["clips"]], n, tmp, fps)
+        grade = layer_grades().get(shot.get("layer"), "")
+        if grade:   # the layer's colour grade (references/layer-grades.json), after the shot is rendered
+            graded = out.with_name(out.stem + ".graded.mp4")
+            try:
+                _grade_clip(tmp, grade, graded, fps)
+                graded.replace(tmp)
+            finally:
+                graded.unlink(missing_ok=True)
         tmp.rename(out)
     finally:
         tmp.unlink(missing_ok=True)

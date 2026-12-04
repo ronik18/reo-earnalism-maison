@@ -1,0 +1,9 @@
+{
+  "schema": "eav.layer-grades/1",
+  "note": "Colour grade per time layer (design 2026-11-27, section Layers of time: present, memory and imagined each get a grade). The present layer is the house look and is left alone. These two looks are the implementer's defaults, never reviewed by the owner: tune the numbers by eye on the pilot, keep the three layers visibly distinct. A change here changes every cached shot of that layer (the filter is part of the shot cache key). Applied to every motion kind (still, glide and Wan) after the shot is rendered.",
+  "grades": {
+    "present": {"filter": ""},
+    "memory": {"filter": "eq=saturation=0.78:contrast=0.95,colorbalance=rs=0.05:gs=0.01:bs=-0.05:rm=0.04:bm=-0.04"},
+    "imagined": {"filter": "eq=saturation=0.88:brightness=0.02,colorbalance=rs=-0.04:bs=0.06:rm=-0.03:bm=0.05"}
+  }
+}
