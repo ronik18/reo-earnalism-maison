@@ -22,7 +22,7 @@ from eav import eleven, film, film_bundle, make, makequote, makestate, orchestra
 from tests import _media
 from tests._makeharness import FIXTURES, Harness, network_blocked
 from tests._media import skip_unless_recorded_toolchain
-from tests.test_make_golden import GOLDENS, KINDS, load_golden, pattern_of
+from tests.test_make_golden import GOLDENS, KINDS, load_golden, mask_measured_tree, pattern_of
 from tests.test_reel import _script
 
 HERE = Path(__file__).resolve().parent
@@ -248,10 +248,14 @@ def test_quote_shas_frozen(tmp_path, slug):
 
 def test_g5_and_g6_text_frozen(waited):
     """make.derive's waiting block (and make.next_text) at the Giant's G5 and G6 waits and at thakurda-bnen's source G5,
-    its en G5 and each G6 row (the operator's bundle rows and the owner's rights_clearance)."""
+    its en G5 and each G6 row (the operator's bundle rows and the owner's rights_clearance). The G5 texts carry the
+    episode score, measured on the synthetic media: pinned exactly on the toolchain this frozen file records (its
+    cards' numpy/ffmpeg/Python), masked on another build (test_make_golden.mask_measured)."""
     want = frozen()["waiting"]
     giant, bnen = waited(GIANT), waited(BNEN)
-    assert giant == want[GIANT] and bnen == want[BNEN]
+    recorded = {k: v for k, v in frozen()["cards"]["toolchain"].items() if k != "pillow"}
+    pin = (lambda x: x) if _media.on_recorded_toolchain(recorded) else mask_measured_tree
+    assert pin(giant) == pin(want[GIANT]) and pin(bnen) == pin(want[BNEN])
     assert [(r["gate"], r["waiting_on"], r["lang"]) for r in giant] == [("G5", "owner", None), ("G6", "operator", None),
                                                                         ("G6", "owner", None)]
     assert [(r["gate"], r["waiting_on"], r["lang"]) for r in bnen] == [
@@ -259,6 +263,15 @@ def test_g5_and_g6_text_frozen(waited):
         ("G6", "owner", None)]
     assert giant[0]["waiting"]["stage"] == "watch" and giant[-1]["waiting"]["stage"] == "publish"
     assert "audiovisual-clearance-evidence.draft.json" in giant[-1]["waiting"]["next"]   # the owner's rights_clearance step
+
+
+def test_g5_and_g6_text_hold_on_another_build(waited, monkeypatch):
+    """Off the recorded toolchain the same pin compares the G5/G6 texts with the episode score masked: this build's
+    walks pass it too."""
+    other = {**{k: v for k, v in frozen()["cards"]["toolchain"].items() if k != "pillow"},
+             "ffmpeg": "ffmpeg version 0.0-another-build"}
+    monkeypatch.setattr(_media, "toolchain_fingerprint", lambda: other)
+    test_g5_and_g6_text_frozen(waited)
 
 
 def test_cards_structure_frozen(tmp_path):

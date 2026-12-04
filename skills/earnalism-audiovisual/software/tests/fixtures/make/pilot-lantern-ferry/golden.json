@@ -5,6 +5,11 @@
   "en",
   "bn"
  ],
+ "toolchain": {
+  "numpy": "2.5.3",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "python": "3.13"
+ },
  "legs": [
   {
    "leg": "mx",
@@ -1677,11 +1682,6 @@
   "bn_shot_plans_approved": true
  },
  "figures": {
-  "toolchain": {
-   "numpy": "2.5.3",
-   "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
-   "python": "3.13"
-  },
   "credits_en": 1310,
   "credits_bn": 1117,
   "modal_usd_measured": [

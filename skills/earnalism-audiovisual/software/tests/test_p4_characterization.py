@@ -18,7 +18,8 @@ from eav.record import Record
 
 from tests._makeharness import FIXTURES, Harness, network_blocked
 from tests.test_eleven import ROSTER, _plan, _sentences
-from tests.test_make_golden import CASES, KINDS, load_golden, pattern_of
+from tests import _media
+from tests.test_make_golden import CASES, GOLDENS_TOOLCHAIN, KINDS, load_golden, mask_measured_tree, pattern_of
 
 HERE = Path(__file__).resolve().parent
 FROZEN = HERE / "fixtures" / "p4" / "frozen.json"
@@ -216,12 +217,26 @@ def test_frozen_file_is_unchanged():
 
 @pytest.mark.parametrize("slug", SLUGS)
 def test_p3_waits_frozen(walked, slug):
-    """The (stage, gate, waiting_on) and the next text (a pattern: paths and shas made tags) of every row."""
+    """The (stage, gate, waiting_on) and the next text (a pattern: paths and shas made tags) of every row. The texts
+    carry figures measured on the synthetic media (the measured quote, the episode score): pinned exactly on the
+    goldens' recorded toolchain, masked on another numpy/ffmpeg build (test_make_golden.mask_measured)."""
     got = walked(slug)["waits"]
-    assert got == frozen()["waits"][slug]
+    pin = (lambda x: x) if _media.on_recorded_toolchain(GOLDENS_TOOLCHAIN) else mask_measured_tree
+    assert pin(got) == pin(frozen()["waits"][slug])
     assert [r[:3] for r in got] == [[t["stage"], t["gate"], t["waiting_on"]] for t in load_golden(slug)["transcript"]]
-    assert [r[3] for r in got] == [t["next_pattern"] for t in load_golden(slug)["transcript"]]   # the committed golden
+    assert pin([r[3] for r in got]) == pin([t["next_pattern"] for t in load_golden(slug)["transcript"]])   # the golden
+    assert [r[3] for r in frozen()["waits"][slug]] == [t["next_pattern"] for t in load_golden(slug)["transcript"]]
     assert len(got) == len(frozen()["waits"][slug]) > 8   # never an empty pin
+
+
+@pytest.mark.parametrize("slug", SLUGS)
+def test_p3_waits_hold_on_another_build(walked, slug, monkeypatch):
+    """Off the recorded toolchain the same pin compares the waits with their measured figures masked: this build's
+    walk passes it too (the masks hide only those figures)."""
+    from tests.test_make_golden import OTHER_BUILD
+    monkeypatch.setattr(_media, "toolchain_fingerprint", lambda: OTHER_BUILD)
+    assert not _media.on_recorded_toolchain(GOLDENS_TOOLCHAIN)
+    test_p3_waits_frozen(walked, slug)
 
 
 @pytest.mark.parametrize("slug", SLUGS)

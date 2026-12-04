@@ -13,13 +13,15 @@ import pytest
 from eav import budget, cli, compose, eleven, langtext, make, makequote, makestate, narrorder
 from eav.record import Record
 
+from tests import _media
 from tests._makeharness import FIXTURES, OWNER, REPO, REPO_AV, Harness, network_blocked
 from tests._pilotlegs import leg_a_walk, pilot_harness, words_walk
 from tests._media import skip_unless_recorded_toolchain, toolchain_fingerprint
 from tests._pilotreport import (AUTOMATION, CANNOT_PROVE, CLASSES, DESIGNED_TOUCHES, FINDINGS, GAPS, HITM_CATEGORIES,
                                 STANDINS, VERDICTS, category, classify, diff, hidden_acts, human_touches, render,
                                 role_of, setup_rows, snapshot, via_of)
-from tests.test_make_golden import assert_matches_golden, pattern_of, tree_hashes, update_requested
+from tests.test_make_golden import (MEASURED, OTHER_BUILD, assert_matches_golden, mask_measured, pattern_of,
+                                    tree_hashes, update_requested)
 
 PILOT = "pilot-lantern-ferry"
 FRAMES_PILOT = {k: v for k, v in json.loads((FIXTURES / PILOT / "frames.json").read_text(encoding="utf-8")).items()
@@ -746,7 +748,9 @@ def test_derived_episode_score_equals_the_source_score(piloted):
 # The pilot golden (schema eav.make-pilot/1) and the generated report. Both are written only by
 # EAV_UPDATE_GOLDENS=1 (refused under CI, test_make_golden.update_requested) and compared byte for byte otherwise. The
 # golden's `figures` (credits, the measured Modal figure, the films' seconds) depend on the generated media, so they
-# are compared only on the toolchain that recorded them; the report holds none of them.
+# are compared only on the toolchain that recorded them (the golden's top-level `toolchain`); the report holds none of
+# them. The same holds for the measured quote and score figures the transcript's waits print (root's ruling,
+# compare_pilot_doc): exact on the recorded toolchain, masked on another build, every other field exact.
 FX = FIXTURES / PILOT
 GOLDEN = FX / "golden.json"
 SKILL = Path(__file__).resolve().parents[2]
@@ -873,6 +877,7 @@ def pilot_doc(piloted) -> dict:
     mask_b = masks[LEG_B][0]
     return {
         "schema": "eav.make-pilot/1", "slug": "<SLUG>", "langs": list(h.langs),
+        "toolchain": toolchain_fingerprint(),   # what the measured figures below depend on (compare_pilot_doc)
         "legs": [{"leg": lg, "rows": len([r for r in piloted["all_rows"] if r["leg"] == lg and not r.get("setup")])}
                  for lg in LEGS],
         "transcript": transcript,
@@ -894,7 +899,7 @@ def pilot_doc(piloted) -> dict:
                       "act": "; ".join(mask_b(a["what"]) for a in r["acts"])}
                      for r in rows if classify(r).startswith("handoff-")],
         "observed": _observed(piloted),
-        "figures": {"toolchain": toolchain_fingerprint(), "credits_en": _credits(h, "en"),
+        "figures": {"credits_en": _credits(h, "en"),
                     "credits_bn": _credits(h, "bn"),
                     "modal_usd_measured": [d["modal_usd"] for d in
                                            [e["detail"] for e in Record.load(h.root).data["events"]
@@ -906,13 +911,35 @@ def pilot_doc(piloted) -> dict:
     }
 
 
-def assert_matches_pilot_golden(piloted, golden):
-    """The walk's pilot_doc equals the golden in everything but the toolchain-gated figures."""
-    doc = pilot_doc(piloted)
+def _masked_transcript(transcript) -> list:
+    return [{**t, "next_pattern": mask_measured(t["next_pattern"])} for t in transcript]
+
+
+def compare_pilot_doc(doc, golden):
+    """A pilot_doc against the golden in everything but the toolchain-gated `figures`. On the toolchain that recorded
+    the golden (its top-level `toolchain`) every key is compared exactly, the transcript's measured quote and score
+    figures included; on another numpy/ffmpeg build those figures (test_make_golden.MEASURED) are masked on both sides
+    and everything else (every stage, gate, wait, lang, class, category, act and every other figure) stays exact."""
     assert golden["schema"] == doc["schema"]
+    assert set(doc) == set(golden)
+    exact = _media.on_recorded_toolchain(golden["toolchain"])
     for k in doc:
-        if k != "figures":
+        if k in ("figures", "toolchain"):
+            continue
+        if k == "transcript" and not exact:
+            assert _masked_transcript(doc[k]) == _masked_transcript(golden[k]), k
+        else:
             assert doc[k] == golden[k], k
+
+
+def assert_matches_pilot_golden(piloted, golden):
+    """The walk's pilot_doc against the golden (compare_pilot_doc). Off the recorded toolchain the walk's measured
+    figures are not pinned, so the doc must also come out identical when built again from the walk (determinism; the
+    report, which carries no figure, is compared byte for byte by its own test)."""
+    doc = pilot_doc(piloted)
+    compare_pilot_doc(doc, golden)
+    if not _media.on_recorded_toolchain(golden["toolchain"]):
+        assert pilot_doc(piloted) == doc
 
 
 def test_pilot_golden_and_report_written_only_on_request(piloted):
@@ -923,14 +950,69 @@ def test_pilot_golden_and_report_written_only_on_request(piloted):
         REPORT.parent.mkdir(exist_ok=True)
         REPORT.write_text(text, encoding="utf-8")
     assert text == REPORT.read_text(encoding="utf-8")
-    assert_matches_pilot_golden(piloted, json.loads(GOLDEN.read_text(encoding="utf-8")))   # figures excluded
+    assert_matches_pilot_golden(piloted, json.loads(GOLDEN.read_text(encoding="utf-8")))   # figures gated
+
+
+def _perturb_measured(golden) -> dict:
+    """A copy of the golden with every measured figure of its transcript another number (another build's walk)."""
+    out = json.loads(json.dumps(golden))
+    for t in out["transcript"]:
+        t["next_pattern"] = MEASURED.sub(lambda m: m.group(1) + r"97\.125", t["next_pattern"])
+    return out
+
+
+def test_pilot_measured_figures_pinned_only_on_the_recorded_toolchain(monkeypatch):
+    """The root ruling: on the toolchain that recorded the pilot golden its measured quote figures are pinned exactly;
+    on another numpy/ffmpeg build they may differ, and everything else (every gate, wait, owner order, act and any
+    figure not measured) is still compared exactly."""
+    g = json.loads(GOLDEN.read_text(encoding="utf-8"))
+    recorded = g["toolchain"]
+    other = _perturb_measured(g)
+    changed = [n for n, (a, b) in enumerate(zip(g["transcript"], other["transcript"])) if a != b]
+    assert changed == [15, 19, 30, 36]
+    monkeypatch.setattr(_media, "toolchain_fingerprint", lambda: dict(recorded))
+    with pytest.raises(AssertionError):
+        compare_pilot_doc(g, other)          # the recorded toolchain: the figures are pinned
+    compare_pilot_doc(g, g)
+    monkeypatch.setattr(_media, "toolchain_fingerprint", lambda: dict(OTHER_BUILD))
+    compare_pilot_doc(g, other)              # another build: only the measured figures may differ
+    breaks = {
+        "an owner wait order": lambda d: d["owner_order"].__setitem__(4, "G2"),
+        "a gate": lambda d: d["transcript"][19].__setitem__("gate", "G3"),
+        "who is waited on": lambda d: d["transcript"][19].__setitem__("waiting_on", "operator"),
+        "a credit count": lambda d: d["transcript"][11].__setitem__(
+            "next_pattern", d["transcript"][11]["next_pattern"].replace("1368", "1369")),
+        "the words of a quote wait": lambda d: d["transcript"][19].__setitem__(
+            "next_pattern", d["transcript"][19]["next_pattern"].replace("worst", "best")),
+        "an act": lambda d: d["transcript"][13]["acts"][0].__setitem__("actor", "operator"),
+        "a class": lambda d: d["transcript"][15].__setitem__("class", "hitm"),
+        "a count": lambda d: d["counts"].__setitem__("owner", d["counts"]["owner"] + 1),
+    }
+    for what, brk in breaks.items():
+        bad = json.loads(json.dumps(other))
+        brk(bad)
+        assert bad != other, what
+        with pytest.raises(AssertionError):
+            compare_pilot_doc(g, bad)
+            pytest.fail(f"structural mode let {what} through")   # (never reached when the comparison bites)
+
+
+def test_pilot_golden_holds_in_structural_mode_on_this_walk(piloted, monkeypatch):
+    """This build's walk also passes the structural comparison (the masks hide only measured figures), and the
+    walk's doc is the same when built twice (determinism; a second ~2-minute walk is not run for it)."""
+    monkeypatch.setattr(_media, "toolchain_fingerprint", lambda: dict(OTHER_BUILD))
+    assert_matches_pilot_golden(piloted, json.loads(GOLDEN.read_text(encoding="utf-8")))
+
+
+def test_pilot_golden_records_its_toolchain_at_the_top():
+    g = json.loads(GOLDEN.read_text(encoding="utf-8"))
+    assert set(g["toolchain"]) == set(toolchain_fingerprint()) and "toolchain" not in g["figures"]
 
 
 def test_pilot_figures_pin_is_toolchain_gated(piloted):
-    g = json.loads(GOLDEN.read_text(encoding="utf-8"))["figures"]
+    g = json.loads(GOLDEN.read_text(encoding="utf-8"))
     skip_unless_recorded_toolchain(g["toolchain"])
-    assert {k: v for k, v in pilot_doc(piloted)["figures"].items() if k != "toolchain"} == \
-        {k: v for k, v in g.items() if k != "toolchain"}
+    assert pilot_doc(piloted)["figures"] == g["figures"]
 
 
 def test_report_has_no_title_path_sha_or_date():
