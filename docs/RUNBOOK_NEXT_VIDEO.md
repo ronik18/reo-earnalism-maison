@@ -42,7 +42,7 @@ glide over a still, cut at least every 6 s.
    A failed or incomplete run is `close`d with its CU, never rebuilt to get past a hold.
 7. **Rubric report + watch (you, G5).** `make` attaches the rubric report. Read it, watch the film against your reference videos,
    then `episodes --approve`. Waive only a blocking, waivable item, with `make-review --waive`; `label.*` items cannot be waived.
-8. **Second language** repeats from step 3 as its own run, with its own quote and G5. Open question for you: ঠাকুর্দ্দা is a Bengali original, but the pilot walk treated English as the source and Bengali as the labelled AI translation. Confirm which is the source before step 1, because the labelling rule follows it.
+8. **Second language (English)** repeats from step 3 as its own run, with its own quote and G5. Owner, 4 Dec 2026: ঠাকুর্দ্দা is a Bengali original, so Bengali is the source and English is the derived language, labelled AI translation. Check at step 1 that `make` accepts a Bengali source with an English translation; the pilot walk only covered English as the source.
 9. **Packaging and Shorts (growth engine, new, advisory).** `eav packaging`, `eav retention`, `eav season`; you pick the title and
    thumbnail. Posting is a separate step after G6 and needs your instruction.
 10. **Record the figures** after the run: measured Modal US$, ElevenLabs credits, Colab CU, hours per finished minute.

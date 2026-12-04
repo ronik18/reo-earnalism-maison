@@ -1,4 +1,4 @@
-# Earnalism growth engine: design (proposal, awaiting owner approval)
+# Earnalism growth engine: design (owner-approved for the skill build, 4 Dec 2026; the four rubric items approved as advisory, none blocking)
 
 Status: PROPOSAL. Nothing here is built, approved or promised. Written 4 Dec 2026 from the owner's request to work backward
 from proven channels. It binds nothing until the owner approves it; the lane that owns `skills/earnalism-audiovisual` builds it.

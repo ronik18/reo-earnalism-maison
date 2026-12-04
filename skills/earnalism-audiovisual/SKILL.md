@@ -96,7 +96,7 @@ Recipes: [film](references/film-recipe.md), [house visual style](references/visu
 
 `packaging` (3 titles and 3 thumbnails with reasons; checks: title length, one subject, ≤ 4 words, legible at 168 px, Bengali conjuncts and no tofu, no logo; `make/packaging/<film>/options.json`) and `packaging-pick` (OWNER ONLY, bound to the options sha256; `make` never picks),
 `retention` (cold open ≤ 30 s, a re-hook before any 180 s stretch, chapter cards every 3-6 min, the loop-reuse limit, an end line naming the next episode; `make/retention/<film>.json`), `benchmark` (the design's observed reference targets, `references/reference-benchmark.json`, each `proven: false`: pass, fail or not_run),
-`season` (numbered episodes, a playlist and a weekly slot per language, two native vertical Shorts per episode on the `reel` route ending on an open loop or the next episode; `make/season/season.json`) and `analytics` (a YouTube Studio CSV into the weekly report: vanity fingerprints, the under-10-videos noise caution, one keep / repackage / stop decision). None posts, schedules, spends or calls a provider; their rubric items are advisory and a proposal awaiting owner approval.
+`season` (numbered episodes, a playlist and a weekly slot per language, two native vertical Shorts per episode on the `reel` route ending on an open loop or the next episode; `make/season/season.json`) and `analytics` (a YouTube Studio CSV into the weekly report: vanity fingerprints, the under-10-videos noise caution, one keep / repackage / stop decision). None posts, schedules, spends or calls a provider; their rubric items are advisory and owner-approved (4 Dec 2026), kept advisory, none blocking.
 
 ## Minute anomaly review (before any cut is sent)
 
