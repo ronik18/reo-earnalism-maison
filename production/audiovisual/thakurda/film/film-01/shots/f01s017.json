@@ -110,14 +110,13 @@
       "end": 18.665,
       "framing": "close-up",
       "camera": {
-        "move": "push_in",
-        "zoom": 0.05,
+        "move": "none",
+        "zoom": 0.0,
         "pan_x": 0.0,
-        "ease": "both",
-        "flat": true
+        "ease": "none"
       },
-      "motion": "glide",
-      "wan_res": null,
+      "motion": "wan",
+      "wan_res": "896x512",
       "subject": "the narrator's face half in lamplight, a sly sparkle of mischief rising in his eyes",
       "bible_refs": [
         "narrator"
@@ -128,7 +127,11 @@
         "music": "solo"
       },
       "layer": "present",
-      "transition_in": "dissolve"
+      "transition_in": "dissolve",
+      "actions": [
+        "his eyes slide from the barred window to the lamp and the sparkle of mischief rises",
+        "the corner of his mouth curls as the lightning-bright idea crosses his face"
+      ]
     },
     {
       "n": 6,
@@ -213,8 +216,8 @@
     }
   ],
   "peak": {
-    "shot": 7,
-    "at": 24.6
+    "shot": 8,
+    "at": 28.0
   },
   "motifs": [
     "the lit window of Kailas babu's lodging seen from the narrator's house (planted in f01s011's watching, changed: now he schemes)",
@@ -224,8 +227,8 @@
   "speech_end": 35.25,
   "compute": {
     "stills": 8,
-    "wan_shots": 0,
-    "wan_clips": 0,
-    "cu": 0
+    "wan_shots": 1,
+    "wan_clips": 2,
+    "cu": 0.611
   }
 }
