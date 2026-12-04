@@ -11324,7 +11324,8 @@ def cmd_lang_root(args):
     return langtext.build_child(args.root, args.lang)
 
 
-SELF_NEXT = ("make", "make-quote", "make-confirm", "make-review", "promo")   # these print their own single Next: line (main adds none)
+SELF_NEXT = ("make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention",
+             "benchmark", "season", "analytics")   # these print their own single Next: line (main adds none)
 
 COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
@@ -11345,7 +11346,20 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "bundle-audio": cmd_bundle_audio,
             "bundle-film": cmd_bundle_film, "adopt": cmd_adopt, "preview": cmd_preview, "social": cmd_social,
             "score": cmd_score, "film-score": cmd_film_score, "review": cmd_review,
-            "orchestrate": cmd_orchestrate}
+            "orchestrate": cmd_orchestrate,
+            "packaging": lambda a: _growth("packaging", "cmd_packaging", a),
+            "packaging-pick": lambda a: _growth("packaging", "cmd_packaging_pick", a),
+            "retention": lambda a: _growth("retention", "cmd_retention", a),
+            "benchmark": lambda a: _growth("benchmark", "cmd_benchmark", a),
+            "season": lambda a: _growth("season", "cmd_season", a),
+            "analytics": lambda a: _growth("analytics", "cmd_analytics", a)}
+
+
+def _growth(module, name, args):
+    """The growth engine commands (packaging, retention, benchmark, season, analytics): pure planners and checks that
+    write only under make/ and never post, publish, spend or call a provider."""
+    import importlib
+    return getattr(importlib.import_module(f"eav.{module}"), name)(args)
 
 
 def _parser():
@@ -11899,6 +11913,39 @@ def _parser():
     s.add_argument("--author", required=True)
     s.add_argument("--quote", action="append", help="exact words from the book; one card each")
     s.add_argument("--background", help="an imported still to darken behind quote cards")
+    # growth engine (design 2026-12-04): plans and checks only, nothing is posted
+    s = add("packaging", help="3 title options and 3 thumbnail variants with reasons and checks (make/packaging/<film>)")
+    s.add_argument("--film", required=True)
+    s.add_argument("--lang", required=True)
+    s.add_argument("--title", required=True, help="the film's title, exactly as the export gives it")
+    s.add_argument("--hook", required=True, help="the film's hook line")
+    s.add_argument("--still", action="append", help="a chosen still (repeat)")
+    s.add_argument("--subject", action="append", help="the one subject of each --still, in the same order")
+    s.add_argument("--options", help="an authored eav.packaging-input/1 file (3 titles, 3 thumbnails, reasons)")
+    s.add_argument("--fonts-dir")
+    s = add("packaging-pick", help="OWNER ONLY: record the owner's title and thumbnail pick (make never runs it)")
+    s.add_argument("--film", required=True)
+    s.add_argument("--title", type=int, required=True)
+    s.add_argument("--thumbnail", type=int, required=True)
+    s.add_argument("--by", required=True)
+    s.add_argument("--quote", required=True)
+    s.add_argument("--sha", required=True, help="the sha256 of the options.json the owner picked on")
+    s = add("retention", help="the retention plan of one film (make/retention/<film>.json)")
+    s.add_argument("--film", required=True)
+    s.add_argument("--input", required=True, help="the eav.retention-input/1 file")
+    s.add_argument("--shots-dir", help="default <root>/film/film-NN/shots")
+    s.add_argument("--loop-reuse-max", type=int, default=2, help="times one motion asset may appear (default 2)")
+    s = add("benchmark", help="compare a film with the observed reference targets (never proven)")
+    s.add_argument("--film", required=True)
+    s.add_argument("--metrics", help="a JSON of metrics measured elsewhere")
+    s = add("season", help="episodes, playlists, weekly slots and Shorts slots (make/season/season.json); a plan only")
+    s.add_argument("--input", required=True, help="the eav.season-input/1 file")
+    s.add_argument("--outline", help="take the episodes from a series outline")
+    s = add("analytics", help="a YouTube Studio CSV export into the weekly report and one decision")
+    s.add_argument("--csv", required=True)
+    s.add_argument("--signups", help="JSON {video id or title: signups} from funnel_report")
+    s.add_argument("--week", help="e.g. 2026-W49")
+    s.add_argument("--out")
     return p
 
 

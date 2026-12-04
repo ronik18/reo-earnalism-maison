@@ -20,8 +20,8 @@ import tempfile
 from collections import namedtuple
 from pathlib import Path
 
-from . import (episodes, film, film_quality, languages, makestate, periodcheck, qc, quality, shotscore,
-               stylepacks)
+from . import (benchmark, episodes, film, film_quality, languages, makestate, packaging, periodcheck, qc, quality,
+               retention, shotscore, stylepacks)
 
 SCHEMA = "eav.quality-rubric/1"
 PATH = Path(__file__).resolve().parents[2] / "references" / "quality-rubric.json"
@@ -30,14 +30,15 @@ STATUS = ("pass", "fail", "not_run", "owner_accepted", "advisory")
 VERDICTS = ("ready_for_owner", "blocked")
 NOT_WAIVABLE_DIMENSIONS = ("label",)
 WHO = ("root", "reviewer", "operator", "owner")
-WHEN = ("pack", "series")
+WHEN = ("pack", "series", "growth")
+GROWTH_DIRS = ("packaging", "retention", "season")   # a title in the growth engine has one of make/<these>
 REF_KEYS = ("min", "max", "range", "target", "tol")   # the item fields that hold a gate by reference
 OVERRIDE_KEYS = ("min_add", "blocking")
 _ITEM_KEYS = ("id", "dimension", "blocking", "waivable", "reads", "fix", "when") + REF_KEYS
 # the closed set of readers (rubric.py implements each; a rubric item names one of these and nothing else)
 READS = ("shot_scores", "film_score", "shot_span", "clips_gate", "narration", "loudness", "true_peak", "voice_margin",
          "episodes", "hook_recap", "score_arc", "caption_accuracy", "caption_cps", "film_label", "disclosure",
-         "licences", "period", "factcheck")
+         "licences", "period", "factcheck", "retention", "packaging", "benchmark")
 
 # the closed set of referable gates: reference -> (module, attribute). A reference is resolved when it is read, so a
 # gate that moves moves the rubric with it.
@@ -49,7 +50,9 @@ REFS = {"shotscore.THRESHOLD": (shotscore, "THRESHOLD"),
         "film.SHOT_TP_MAX": (film, "SHOT_TP_MAX"),
         "qc.MARGIN_RANGE": (qc, "MARGIN_RANGE"),
         "episodes.GATE": (episodes, "GATE"),
-        "episodes.RECAP_S": (episodes, "RECAP_S")}
+        "episodes.RECAP_S": (episodes, "RECAP_S"),
+        "retention.REHOOK_MAX_S": (retention, "REHOOK_MAX_S"),
+        "retention.CHAPTER_S": (retention, "CHAPTER_S")}
 CAPTION_CPS_REF = "languages.caption_cps"
 PACK_PREFIX = "pack."
 
@@ -896,12 +899,59 @@ READERS.update({"episodes": _r_episodes, "hook_recap": _r_hook_recap, "score_arc
                 "disclosure": _r_disclosure, "licences": _r_licences, "period": _r_period, "factcheck": _r_factcheck})
 
 
+# ------------------------------------------------------------------------------------------------ growth (advisory)
+def _soft(c, d, status):
+    """An advisory item never fails a film: anything but a pass is `advisory`, unless a pack made it blocking."""
+    return status if status == "pass" or d["blocking"] else "advisory"
+
+
+_RETENTION_RULE = {"story.rehook_spacing": "rehook_spacing", "story.chapter_cards": "chapter_cards"}
+
+
+def _r_retention(c, d):
+    doc = retention.read(c.root, c.target)
+    rule = _RETENTION_RULE.get(d["id"], d["id"].partition(".")[2])
+    want = (f"no stretch over {resolve_ref(d['max']):g} s without a new beat" if "max" in d else
+            "a chapter card every {:g}-{:g} s".format(*resolve_ref(d["range"])) if "range" in d else rule)
+    if doc is None:
+        return c.item(d, _soft(c, d, "not_run"), f"no retention plan make/retention/{c.target}.json", want)
+    kw = {"rehook_max_s": resolve_ref(d["max"])} if "max" in d else {"chapter_s": tuple(resolve_ref(d["range"]))} if "range" in d else {}
+    row = next((f for f in retention.check(doc, **kw) if f["rule"] == rule), None)
+    if row is None:
+        return c.item(d, _soft(c, d, "not_run"), f"the retention plan has no rule {rule}", want)
+    return c.item(d, _soft(c, d, row["status"]), row["detail"], want, f"make/retention/{c.target}.json")
+
+
+def _r_packaging(c, d):
+    st = packaging.status(c.root, c.target)
+    want = "3 titles and 3 thumbnails with their checks, and the owner's pick"
+    if not st["present"]:
+        return c.item(d, _soft(c, d, "not_run"), st["detail"], want)
+    ok = st["picked"] and st["fails"] == 0
+    return c.item(d, _soft(c, d, "pass" if ok else "fail"), st["detail"], want, f"make/packaging/{c.target}/options.json")
+
+
+def _r_benchmark(c, d):
+    rows = benchmark.report(c.root, c.target)["targets"]
+    ran = [r for r in rows if r["status"] != "not_run"]
+    bad = [r["id"] for r in ran if r["status"] == "fail"]
+    seen = (f"{len(ran)} of {len(rows)} observed target(s) measured, {len(bad)} off: {_some(bad) or 'none'} "
+            "(observed in the references, not proven)")
+    status = "fail" if bad else "pass" if len(ran) == len(rows) else "not_run"   # a target not measured is never a pass
+    return c.item(d, _soft(c, d, status), seen, "the reference benchmark's targets", "references/reference-benchmark.json")
+
+
+READERS.update({"retention": _r_retention, "packaging": _r_packaging, "benchmark": _r_benchmark})
+
+
 def _applies(c, d) -> bool:
     when = d.get("when")
     if when == "pack":
         return c.pack is not None
     if when == "series":
         return ((c.rec.data.get("source") or {}).get("adapter") or {}).get("id") == "series"
+    if when == "growth":   # only a title the growth engine planned: every other report stays as it was
+        return any((c.root / "make" / name).is_dir() for name in GROWTH_DIRS)
     return True
 
 
