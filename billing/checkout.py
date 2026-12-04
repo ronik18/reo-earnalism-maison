@@ -32,6 +32,9 @@ def eligible(user,offer,territory,allow_existing=False):
         raise DomainError('region_unavailable','This offer is not available for your country of residence.',403)
     # Paddle checkout (US/GB) is branched here, before any Razorpay configuration is read (preflight row 21).
     if offer.provider=='paddle':return _eligible_paddle(user,offer)
+    if offer.provider=='xendit':
+        from .xendit_checkout import eligible as eligible_xendit
+        return eligible_xendit(user,offer)
     if offer.provider!='razorpay':raise DomainError('provider_not_enabled','Checkout for this provider is not enabled.',409)
     mode,_,_=qualified_mode()
     if offer.test_only!=(mode=='test') or not offer.active or not offer.approved or offer.kind not in ('edition_purchase','one_time_pass'):raise DomainError('offer_unavailable','This offer is not qualified.',409)
@@ -73,8 +76,17 @@ def _order_mode(offer):
         from .paddle import configuration
         env,_,_=configuration()
         return env=='sandbox',False
+    if offer.provider=='xendit':
+        from .xendit import configuration as xendit_configuration
+        return xendit_configuration()[0]=='test',False
     mode,_,_=qualified_mode()
     return mode=='test',mode=='live'
+
+
+def _xendit_snapshot(offer):
+    if offer.provider!='xendit':return {}
+    from .xendit_checkout import order_snapshot_extra
+    return order_snapshot_extra(offer)
 
 
 def offer_data(offer):
@@ -82,7 +94,16 @@ def offer_data(offer):
         'price':{'amount_minor':offer.price_minor,'currency':offer.currency},'access_duration_seconds':offer.duration_seconds,
         'edition_id':str(offer.edition_id) if offer.edition_id else None,'track_id':str(offer.track_id) if offer.track_id else None,
         'formats':offer.formats,'terms_version':offer.terms_version,'terms_summary':offer.terms_summary,
-        'expires_at':offer.expires_at.isoformat().replace('+00:00','Z') if offer.expires_at else None,'auto_renews':offer.kind=='pass_subscription'}
+        'expires_at':offer.expires_at.isoformat().replace('+00:00','Z') if offer.expires_at else None,'auto_renews':offer.kind=='pass_subscription',**_offer_tax(offer)}
+
+
+def _offer_tax(offer):
+    """Xendit offers show the owner-configured tax mode and rate (Maison is the seller); absent configuration shows none."""
+    if offer.provider!='xendit':return {}
+    from .xendit import tax_config
+    try:tax=tax_config(offer.market)
+    except DomainError:return {}
+    return {'tax':{'mode':tax['mode'],'rate_bps':tax['rate_bps']}}
 
 
 def create_order(user,data,operation_id,territory):
@@ -106,7 +127,8 @@ def create_order(user,data,operation_id,territory):
             total_minor=offer.price_minor,currency=offer.currency,provider=offer.provider,market=offer.market,test_only=test_only,status='creating',return_path=payload['return_path'],
             expires_at=timezone.now()+timedelta(minutes=30),offer_snapshot={'kind':offer.kind,'market':offer.market,'edition_id':str(offer.edition_id) if offer.edition_id else None,'formats':offer.formats,
                 'duration_seconds':offer.duration_seconds,'terms_version':offer.terms_version,'offer_version':offer.version,'test_only':test_only,
-                'merchant_config':settings.MERCHANT_ENTITY_CONFIG_VERSION,'territory':territory,**({'finance':finance} if finance else {})})
+                'merchant_config':settings.MERCHANT_ENTITY_CONFIG_VERSION,'territory':territory,**({'finance':finance} if finance else {}),
+                **_xendit_snapshot(offer)})
         OutboxJob.objects.create(kind='checkout_reconcile',dedupe_key=f'checkout:{row.id}',actor=user,payload={'order_id':str(row.id)},not_before=timezone.now())
         return 202,order_data(row),row.version
     return apply_operation(user,operation_id,'order.create',payload,mutate)
@@ -117,6 +139,9 @@ def process_checkout(job):
     if Order.objects.filter(pk=job.payload['order_id'],provider='paddle').exists():
         from .paddle_checkout import prepare_transaction
         return prepare_transaction(job)
+    if Order.objects.filter(pk=job.payload['order_id'],provider='xendit').exists():
+        from .xendit_checkout import prepare_invoice
+        return prepare_invoice(job)
     with transaction.atomic():
         current=OutboxJob.objects.select_for_update().get(pk=job.pk)
         order=Order.objects.select_for_update(of=('self',)).select_related('offer','user','offer__edition__live_revision').get(pk=current.payload['order_id'])
@@ -165,6 +190,9 @@ def process_payment_event(job):
     if provider=='paddle':
         from .paddle_lifecycle import process_event
         return process_event(job)
+    if provider=='xendit':
+        from .xendit_checkout import process_event as process_xendit_event
+        return process_xendit_event(job)
     if provider!='razorpay':
         raise DomainError('handler_not_enabled','This provider event requires its qualified reconciliation handler.',409)
     event=PaymentEvent.objects.get(pk=job.payload['event_id'],provider='razorpay')
@@ -203,6 +231,10 @@ def process_order_reconcile(job):
     if paddle_order:
         from .paddle_lifecycle import reconcile_order
         return reconcile_order(paddle_order)
+    xendit_order=Order.objects.filter(pk=job.payload['order_id'],provider='xendit').select_related('offer').first()
+    if xendit_order:
+        from .xendit_checkout import reconcile_order as reconcile_xendit_order
+        return reconcile_xendit_order(xendit_order)
     mode,_,_=qualified_mode()
     row=Order.objects.filter(pk=job.payload['order_id'],provider='razorpay',test_only=(mode=='test')).select_related('offer').first()
     if not row:raise DomainError('order_reconciliation_unavailable','Only orders matching the configured merchant mode can be reconciled.',409)

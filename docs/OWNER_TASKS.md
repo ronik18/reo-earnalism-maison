@@ -115,3 +115,12 @@ Last updated: 28 Nov 2026.
 - [x] D11 footnote style in the reader for মেঘ ও রৌদ্র (25 Nov 2026).
 - [x] Monday-page approval of the 12 pipeline titles (clearance and cover) and The Hungry Stone (clearance, cover, AI-translation label), 26 Nov 2026; all 13 published the same day.
 - [x] D8 Monday-page approval unlocks publishing; D9 two-click cancel; D10 public podcast previews.
+
+## Xendit for SG, PH, TH (processor; sandbox build, 4 Dec 2026)
+
+- [ ] **Xendit merchant account** for the Maison entity with SG, PH and TH enabled; confirm which channels each market offers (cards everywhere; PayNow for SG, GCash/Maya for PH, PromptPay for TH are not assumed). Stop and tell Claude if a market cannot be onboarded (alternatives: HitPay or Stripe for SG, 2C2P or Omise for TH, PayMongo for PH).
+- [ ] **Sandbox credentials**: `XENDIT_SECRET_KEY` (xnd_development_...), `XENDIT_PUBLIC_KEY`, callback token (`XENDIT_CALLBACK_TOKEN`) and the callback URL `/api/v1/webhooks/xendit` for the invoice events, entered as secrets (never in the repository).
+- [ ] **Prices**: one 30-day Pass price per market in SGD, PHP and THB (`XENDIT_PASS_PRICES`, JSON of `pass-sg-30d`, `pass-ph-30d`, `pass-th-30d` to minor units). No default exists.
+- [ ] **Tax (Maison is the seller)**: GST registration (SG), VAT registration (PH, TH), the rate and whether prices include tax, per market (`XENDIT_TAX`: mode `inclusive`, `rate_bps`, registration number). Registration, filing and remittance are yours and your accountant's; code only displays and records what you configure. Tax-exclusive pricing needs a further decision.
+- [ ] **Attended sandbox run** per market (cards; plus PayNow/GCash/Maya/PromptPay where Xendit offers them): pay, refund, expiry; record each as passed, failed, needs_owner or not_observed. Every `VERIFY` line of `billing/xendit_fields.py` is confirmed or corrected here.
+- [ ] **Live decision** (later): `XENDIT_LIVE_APPROVED`, and the per-market tax invoice policy that live checkout still needs.

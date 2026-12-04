@@ -3,7 +3,7 @@ from . import views,invoices,subscriptions,documents
 urlpatterns=[path('commerce/offers',views.offers),path('commerce/orders',views.orders),path('commerce/orders/<uuid:order_id>',views.order),
  path('commerce/orders/<uuid:order_id>/verify',views.verify_payment),path('me/entitlements',views.entitlements),
  path('commerce/refunds',views.refunds),path('commerce/refunds/<uuid:refund_id>',views.refund),path('staff/refunds/<uuid:refund_id>/approve',views.approve),
- path('commerce/plans',views.disabled),path('commerce/subscriptions',subscriptions.subscriptions),path('commerce/mandates',subscriptions.mandates),path('commerce/invoices',invoices.list_invoices),path('webhooks/razorpay',views.webhook),path('webhooks/paddle',views.paddle_webhook)]
+ path('commerce/plans',views.disabled),path('commerce/subscriptions',subscriptions.subscriptions),path('commerce/mandates',subscriptions.mandates),path('commerce/invoices',invoices.list_invoices),path('webhooks/razorpay',views.webhook),path('webhooks/paddle',views.paddle_webhook),path('webhooks/xendit',views.xendit_webhook)]
 
 urlpatterns += [
  path('staff/mandates/<uuid:mandate_id>/provider-identity',subscriptions.provider_identity),

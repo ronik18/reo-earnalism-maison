@@ -17239,6 +17239,110 @@
           }
         }
       }
+    },
+    "/webhooks/xendit": {
+      "post": {
+        "operationId": "receiveXenditWebhook",
+        "summary": "Persist verified Xendit invoice callback (SG/PH/TH, processor)",
+        "tags": [
+          "Webhooks"
+        ],
+        "security": [
+          {
+            "xenditCallbackToken": []
+          }
+        ],
+        "description": "CSRF-exempt, no session. Owner decision Xendit for SG, PH and TH (processor; Maison is the seller), test mode only; disabled (503 provider_not_enabled) unless XENDIT_ENABLED with complete configuration. The x-callback-token header is compared in constant time with each of at most two configured callback tokens before the body is parsed (missing or wrong: 400). Body at most 64 KiB. Dedupe on the Webhook-Id header (else invoice id + status): same content is 200 duplicate:true with no new job, different content for one event id is 409 event_payload_mismatch. Stores ids and a stable content hash only, then one payment_event_reconcile job {provider:xendit, resource_id = invoice id}; PAID/SETTLED/EXPIRED are handled, other statuses are recorded event_not_supported without effect. Ack alone is not purchase success: the worker re-reads the invoice from the Xendit API before any grant. Field names are assumptions to verify against Xendit docs/sandbox (billing/xendit_fields.py).",
+        "x-phase": "P0",
+        "x-cache-policy": "private_no_store",
+        "x-rate-limit": {
+          "policy": "provider_webhook",
+          "max_body_bytes": 65536,
+          "note": "Do not apply login/IP challenge rules; durable intake,signature verification and boundedqueue. Overload503 for provider retry."
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "description": "Opaque correlation UUID; safe to show support."
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "maxLength": 180
+                },
+                "description": "private,no-store unless endpoint explicitly public."
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": "Seconds until applicable window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "422": {
+            "$ref": "#/components/responses/422"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/XenditWebhook"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -22170,6 +22274,28 @@
           "auto_renews": {
             "type": "boolean",
             "description": "True only for a pass_subscription (US/GB Paddle Pass), which renews until cancelled; every other offer is false."
+          },
+          "tax": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "inclusive"
+                ]
+              },
+              "rate_bps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5000
+              }
+            },
+            "required": [
+              "mode",
+              "rate_bps"
+            ],
+            "description": "SG, PH, TH offers only: the owner-configured tax mode and rate (basis points) shown to the buyer exactly as configured; Maison is the seller and invents none. Absent when no tax configuration exists (the offer is then not purchasable)."
           }
         },
         "required": [
@@ -22397,6 +22523,9 @@
               },
               {
                 "$ref": "#/components/schemas/PaddleCheckout"
+              },
+              {
+                "$ref": "#/components/schemas/XenditCheckout"
               },
               {
                 "type": "null"
@@ -27618,6 +27747,71 @@
             "type": "boolean"
           }
         }
+      },
+      "XenditCheckout": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "const": "xendit"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "test"
+            ]
+          },
+          "checkout_url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 256,
+            "pattern": "^https://checkout\\.xendit\\.co/web/[A-Za-z0-9_-]{8,64}$"
+          },
+          "amount": {
+            "$ref": "#/components/schemas/Money"
+          }
+        },
+        "required": [
+          "provider",
+          "mode",
+          "checkout_url",
+          "amount"
+        ],
+        "description": "Xendit hosted-invoice checkout (SG, PH, TH; Xendit is a processor, Maison is the seller). The browser is sent to the fixed Xendit host only; the page never grants access: a token-authenticated webhook or the order verify call queues a worker that re-reads the invoice from Xendit. Test mode only until the owner approves live (the live mode is refused)."
+      },
+      "XenditWebhook": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "external_id": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "amount": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "payment_id": {
+            "type": "string",
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ],
+        "description": "Invoice callback; extensible. Only the invoice id and status are used as a trigger, everything else is re-read from the Xendit API. Field names to verify against Xendit docs/sandbox."
       }
     },
     "parameters": {
@@ -28454,6 +28648,12 @@
         "in": "header",
         "name": "X-Health-Probe",
         "description": "Dedicatedrotatableinfrastructureprobesecret,neverbrowser/appauth token."
+      },
+      "xenditCallbackToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Callback-Token",
+        "description": "Static callback token from the Xendit dashboard, compared in constant time (current or previous); independent of session+CSRF. Only for /webhooks/xendit."
       }
     }
   },

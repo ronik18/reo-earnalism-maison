@@ -12,6 +12,8 @@ import {
   type Money,
   type Checkout,
   type PaddleCheckout,
+  type XenditCheckout,
+  formatMoney,
   type RazorpayCheckout,
 } from "./commerce-state";
 interface Offer {
@@ -164,6 +166,11 @@ function Commerce() {
         void api<Order>("/commerce/orders/" + pending)
           .then((value) => {
             if (active.current) setOrder(value);
+            // Back from Xendit's hosted page: only queue the server's own reading of the invoice (it grants, this does not).
+            if (value.checkout?.provider === "xendit" && !accessGranted(value) && new URLSearchParams(window.location.search).get("xendit_return") === "1")
+              void api<Order>(`/commerce/orders/${value.order_id}/verify`, { method: "POST", key: crypto.randomUUID(), body: {} })
+                .then((result) => { if (active.current) { setOrder(result); setPollEpoch((n) => n + 1); } })
+                .catch((error) => { if (active.current) setStatus(errorText(error)); });
           })
           .catch((error) => {
             if (
@@ -262,11 +269,17 @@ function Commerce() {
     setBusy(true);
     try {
       if (order.checkout.provider === "paddle") await payPaddle(order, order.checkout);
+      else if (order.checkout.provider === "xendit") payXendit(order.checkout);
       else await payRazorpay(order, order.checkout);
     } catch (error) {
       setStatus(errorText(error));
       setBusy(false);
     }
+  }
+  /** Xendit's hosted page (fixed host, checked by validCheckout). Access is never granted on return: the server re-reads the invoice. */
+  function payXendit(checkout: XenditCheckout) {
+    setStatus(t("pass_payment_completed"));
+    window.location.assign(checkout.checkout_url);
   }
   async function payPaddle(current: Order, checkout: PaddleCheckout) {
     let completed = false;
@@ -345,12 +358,10 @@ function Commerce() {
             <p>{offer.terms_summary}</p>
             {offer.price ? (
               <p className="offer-price">
-                {new Intl.NumberFormat(locale, {
-                  style: "currency",
-                  currency: offer.price.currency,
+                {formatMoney(offer.price, locale, {
                   currencyDisplay: "code",
                   trailingZeroDisplay: "stripIfInteger",
-                } as Intl.NumberFormatOptions).format(offer.price.amount_minor / 100)}
+                } as Intl.NumberFormatOptions)}
               </p>
             ) : null}
             {card.lines.length ? <p className="fine">{card.lines[0]} {card.lines[1]}</p> : null}
@@ -376,7 +387,7 @@ function Commerce() {
         <section>
           <h2>{t("order_status")}</h2>
           <p role="status">{t(orderStatusKey(order))}</p>
-          <p>{new Intl.NumberFormat(locale, {style:"currency", currency:order.amount.currency}).format(order.amount.amount_minor / 100)}</p>
+          <p>{formatMoney(order.amount, locale)}</p>
           {accessGranted(order) ? <a className="button" href={checkoutReturnPath(order.return_path,locale)}>{t("return_to_content")}</a> : null}
           <p>
             {t("order_reference")}: {order.order_id}
