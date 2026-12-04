@@ -86,7 +86,7 @@ Contact sheets identified the content.
 
 ### Aranyak opening, 0.5 s RMS (dBFS, mono)
 
-- 0 to 2.5 s: near silence (-50 to -57). The score enters at 2.5 s at about -16.
+- 0 to 2.5 s: near silence (-50 to -57). Owner: this is a recording artifact (the owner started playback by hand), so it is ignored. Timings below are from the clip start, so subtract about 2.5 s for the video's own timeline.
 - 3 to 11 s: steady at -15 to -18 (a spread of about 3 dB).
 - 12.5 to 13.5 s and 17.5 to 18 s: dips of 5 to 7 dB, each recovering within 1 s. 23.5 to 24 s: a dip to -25, then a swell to -13 at 24.5 to 25.5 s, then a fade to -27 at the end.
 - No hard cut for the whole 26.7 s; the title overlays fade over a slowly moving plate. This matches the earlier silent recording.
@@ -94,6 +94,6 @@ Contact sheets identified the content.
 ### What this shows and what it cannot
 
 - The Aranyak master is quieter (-17.2 LUFS) than the essay (-14.7), and close to our -16 LUFS. Its true peak is -7.4 dBFS, so it carries far more headroom than the -1.5 dBTP our film master allows. This is a screen recording of a player, so the figures include the player's own processing; they are a guide, not the uploaded master.
-- The 2.5 s of near silence, then a score entry, then a swell at the end of the clip, support the skill's shape: a short quiet lead, a bed that stays within a few dB, a swell on the beat. The dips of 5 to 7 dB for about 1 s are consistent with voice or event ducking, but the recording does not let us separate narration from score, so no duck depth, release time or voice margin is claimed.
+- The bed holding within a few dB and a swell at the end of the clip support the skill's shape. The opening silence is not evidence of anything. The dips of 5 to 7 dB for about 1 s are consistent with voice or event ducking, but the recording does not let us separate narration from score, so no duck depth, release time or voice margin is claimed.
 - The essay clip repeats the earlier essay finding (-14.7 LUFS, LRA about 2). The two references disagree by 2.5 LU, so there is no single "reference loudness"; the choice of -16 LUFS sits between them. No change is made to R10.
 - Still unobserved: f40hldi5luo and TIbLlxwr1cY, unless these clips come from them (the contact sheets show only the Soul essay and Aranyak).
