@@ -25,7 +25,7 @@ def test_items_are_advisory_waivable_and_by_reference():
     assert rubric.resolve_ref("retention.REHOOK_MAX_S") == retention.REHOOK_MAX_S
     assert rubric.resolve_ref("retention.CHAPTER_S") == retention.CHAPTER_S
     # the earlier items are unchanged in kind: still 18 of them, 17 blocking, the label items never waivable
-    old = [i for i in doc["items"] if i["id"] not in GROWTH]
+    old = [i for i in doc["items"] if i["id"] not in GROWTH and i.get("when") != "critique"]
     assert len(old) == 18 and sum(i["blocking"] for i in old) == 17
     assert all(by_id[i]["when"] == "growth" for i in GROWTH)
     assert all(i["waivable"] is False for i in old if i["dimension"] == "label")
