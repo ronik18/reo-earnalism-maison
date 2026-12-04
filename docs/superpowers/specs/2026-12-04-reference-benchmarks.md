@@ -27,3 +27,27 @@
 4. Add an ambience-bed check per scene.
 
 Items 1-4 touch the eav lane's code and tests, so they go to the eav lane as a request, not a direct edit. A single reference does not justify tightening any hard gate; they ship as warnings until more references are observed.
+
+
+## Measured from the owner's screen recordings (4 Dec 2026)
+
+Two owner-supplied screen recordings (2940x1912, 60 fps, H.264, no audio track). Cuts were found with ffmpeg scene
+detection on 480 px frames at 10 fps (score above 0.18; detections within 0.35 s merged), so cuts shorter than about
+0.3 s are not resolved. Each clip also shows the YouTube player chrome, which is ignored here.
+
+| Clip | What it is | Length | Measured |
+|---|---|---|---|
+| "Youtube Sampl 2" | The first 46.8 s of Aranyak Part 2 (SoRVrgoNmwM), the same video vidIQ described | 46.8 s | One hard cut only, at 40.3 s (wide valley to the protagonist). Before it, 40 s of continuous slow drift and dissolves: flowers to forest, title overlays fading, egrets in flight from about 20 s (animated particles). Frame-to-frame change is small throughout (median 0.004 per 100 ms) |
+| "Youtube Sample Click - Animation" | The first 197.2 s of a video essay on the character design of a feature film, built from film clips (not illustration) | 197.2 s | 40 cuts, 41 shots. Mean 4.8 s, median 2.8 s, min 0.9 s, max 19.1 s. Under 2 s: 10 shots; 2-4 s: 15; 4-8 s: 9; over 8 s: 7 |
+
+### What this corrects
+
+- vidIQ's description said Aranyak's first cut is at 0:03 and shots run 4-7 s. Measured: no hard cut for the first 40 s. The title text fades over a slowly moving plate. The vidIQ shot-length figures are not supported for this stretch.
+- Confirmed by the frames: the golden-hour flower opening, the title card at about 12-20 s, the banyan tree and white egrets from about 20 s, and the protagonist in a white kurta and brown vest at about 44 s.
+
+### What this does and does not show
+
+- Aranyak's opening is a long-dwell style: slow drift, dissolves and particle motion carry 40 s without a cut. The skill's glide-plus-dissolve shots fit that style; no gate needs to change.
+- The essay clip is a different genre (fast, 2.8 s median) and says little about narrated illustrated stories.
+- Neither clip has audio, so nothing here measures the score, ducking or loudness. Peak placement cannot be measured from the first 47 s or 197 s of a longer video.
+- The third reference (f40hldi5luo) and the fourth (TIbLlxwr1cY) are still unobserved.
