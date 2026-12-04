@@ -38,9 +38,7 @@ verified by sha256, 0 CU), `supersede` (never ran), `close` (ran, not imported: 
 Coordinator: `make` (the front door for any source: a Maison export, a text file or folder, or `--series` outline, with the owner's rights evidence ([sources](references/sources.md)); init, plan, the whole-run quote, then film stages to the next wait, drives each language's narration loop to the owner's listen and reuses the pictures across `--langs` ([languages](references/languages.md)); one `Next:`, resumes, `--quote` prices only; the owner's `make-quote --record` decides the quote; proposes the style pack, cast and score arc for the owner's `make-confirm` ([style packs](references/style-packs.md)); attaches a quality rubric report before the owner's watch ([rubric](references/quality-rubric.md)) and drafts a trailer, reel and thumbnail for the owner's review ([promo](references/promo.md)); never approves, spends past a cap or publishes: [make](references/make.md)) and `orchestrate` (`--root R`: each scene's state, who it waits on, and the caps; `--run [--parallel N]`: advances every scene until it waits on someone; [runbook](references/new-title-runbook.md), Autonomous run); the owner's `review` (`--film N --scene S --verdict accept|changes --by <owner> --notes "..."`) is bound to the film sha256 and run only on the owner's stated verdict, as `pick` is.
 Also: `rebase-source` (a corrected revision of the same edition), `job` (`--replace-chunk`, `--redo-units`), `audition`, `modal-run`, `modal-request`, `modal-fetch`, `modal-settle`, `modal-replay`, `r2-probe`, `r2-upload` (the workflow Modal route), `supersede` (a chunk only with `--group`), `retire` (a job or chunk group a newer build replaced: kept on record, never used as current), `retouch` / `retouch-undo` (small local defects, $0), `film` (scores itself; `--shots` cuts run `film-score`), `film-score` (film quality score, gate ≥ 80), `episodes` (`--plan`, `--score` E1-E4 gate 80; the owner's one approval per title is `--approve --by <owner> --quote "..."`, withdrawn only by `--supersede`; never run by `orchestrate`), `score` (narration quality score, gate ≥ 80), `preview` (public ≤120 s preview clip of chapter 1),
 `social` (posting kit; see [publishing](references/publishing.md)). The workflow route above is the only Modal route (the HTTPS route was retired and deleted: [Modal route](references/modal-route.md)).
-(usage in `eav/cli.py`; `--help`). Exit codes: 0 ok, 2 stop, 3 budget exceeded, 4 import held,
-5 QC failure. A non-zero exit is a decision, not a glitch: never re-run it with edited
-inputs to get past it.
+(usage in `eav/cli.py`; `--help`). Exit codes: 0 ok, 2 stop, 3 budget exceeded, 4 import held, 5 QC failure. A non-zero exit is a decision, not a glitch: never re-run it with edited inputs to get past it.
 
 ## Stage order and who owns each stage
 
@@ -92,11 +90,13 @@ with OpenCV (fill along a direction, or inpaint; no model, 0 CU) into a NEW clip
 reason and the sha256 of source and output, and the motion gate runs on the touched clip → look at
 `<key>.before/after/mask.png` → `adopt` with `"clips": {"<n>": {"job": "<ID>", "takes": ["<key>"]}}`.
 
-Recipes: [film](references/film-recipe.md), [house visual style](references/visual-style.md), [reels](references/reel-recipe.md),
-[voice](references/earnalism-voice.md), [free stack](references/free-stack.md),
-[budget](references/compute-budget.md), [record](references/production-record.md),
-[publishing](references/publishing.md), [Colab R2 exchange](references/colab-exchange.md), [Modal route](references/modal-route.md), [new-title runbook](references/new-title-runbook.md). Pressure scenarios this skill must pass:
-[references/pressure-tests.md](references/pressure-tests.md).
+Recipes: [film](references/film-recipe.md), [house visual style](references/visual-style.md), [reels](references/reel-recipe.md), [voice](references/earnalism-voice.md), [free stack](references/free-stack.md), [budget](references/compute-budget.md), [record](references/production-record.md), [publishing](references/publishing.md), [Colab R2 exchange](references/colab-exchange.md), [Modal route](references/modal-route.md), [new-title runbook](references/new-title-runbook.md). Pressure scenarios this skill must pass: [references/pressure-tests.md](references/pressure-tests.md).
+
+## Growth engine (plans and checks only; [growth engine](references/growth-engine.md))
+
+`packaging` (3 titles and 3 thumbnails with reasons; checks: title length, one subject, ≤ 4 words, legible at 168 px, Bengali conjuncts and no tofu, no logo; `make/packaging/<film>/options.json`) and `packaging-pick` (OWNER ONLY, bound to the options sha256; `make` never picks),
+`retention` (cold open ≤ 30 s, a re-hook before any 180 s stretch, chapter cards every 3-6 min, the loop-reuse limit, an end line naming the next episode; `make/retention/<film>.json`), `benchmark` (the design's observed reference targets, `references/reference-benchmark.json`, each `proven: false`: pass, fail or not_run),
+`season` (numbered episodes, a playlist and a weekly slot per language, two native vertical Shorts per episode on the `reel` route ending on an open loop or the next episode; `make/season/season.json`) and `analytics` (a YouTube Studio CSV into the weekly report: vanity fingerprints, the under-10-videos noise caution, one keep / repackage / stop decision). None posts, schedules, spends or calls a provider; their rubric items are advisory and a proposal awaiting owner approval.
 
 ## Minute anomaly review (before any cut is sent)
 

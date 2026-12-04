@@ -34,6 +34,7 @@ Blocking items hold G5 on a `fail` or `not_run`. Advisory items are listed and n
 | Item | Reads | Threshold (by reference) | Kind | Waiver | Fix by |
 |---|---|---|---|---|---|
 | `picture.shot_scores` | the shot-score files of the film's shots (a derived language reads its source's) | every shot at least `shotscore.THRESHOLD` | blocking | waivable | root |
+| `picture.packaging` | `make/packaging/<film>/options.json` and the owner's `pick.json` (growth engine; PROPOSAL awaiting owner approval) | no failed packaging check, and the owner's pick bound to the current options | advisory | waivable | owner |
 | `picture.film_score` | the film's `film_scored` event for this exact cut | at least `film_quality.FILM_QUALITY_MIN` (the owner's `--accept-film-score` of exactly that score is cited) | blocking | waivable | root |
 | `motion.shot_span` | the cut's recorded shot spans (only with a confirmed pack) | each cut within `pack.pacing.shot_seconds_hint` | advisory | waivable | root |
 | `motion.clips_gate` | the motion gate state of each Wan take | no take `fail` or `not_run` (`review` is advisory) | blocking | waivable | root |
@@ -44,6 +45,9 @@ Blocking items hold G5 on a `fail` or `not_run`. Advisory items are listed and n
 | `story.episodes` | the episode score of this cut | every episode at least `episodes.GATE` (the owner's `--accept-episode-score` is cited once the title was approved on that score) | blocking | waivable | root |
 | `story.hook_recap` | `film.episodes.json` and the shot scores | a recap inside `episodes.RECAP_S` on every episode after the first; a hook on every episode's opening | blocking | waivable | operator |
 | `story.score_arc` | the confirmed score arc | every edge cue is in the scene's music spec (nothing is promised, so nothing is checked, without a confirmed arc) | blocking | waivable | root |
+| `story.rehook_spacing` | `make/retention/<film>.json` (growth engine; PROPOSAL awaiting owner approval) | no stretch over `retention.REHOOK_MAX_S` without a new beat | advisory | waivable | operator |
+| `story.chapter_cards` | `make/retention/<film>.json` (growth engine; PROPOSAL awaiting owner approval) | a chapter card every `retention.CHAPTER_S` on a film longer than its upper bound | advisory | waivable | operator |
+| `story.benchmark` | the retention plan and `qc/report.json`, compared with `reference-benchmark.json` (growth engine; PROPOSAL awaiting owner approval) | every measured observed target met (observed in the references, not proven) | advisory | waivable | operator |
 | `captions.accuracy` | the film's WebVTT (`qc.check_captions`) and film-score's cue sync | clean, and every cue on its unit; an unmeasured cue sync is `not_run` | blocking | waivable | root |
 | `captions.cps` | the film's WebVTT | at most `languages.caption_cps` for the film's language | blocking | waivable | root |
 | `label.ai_translation` | the film's own `cards.json` | a derived language's cards carry `film.label_line` of the AI translation label; a source film is never asked for one | blocking | never waivable | root |
@@ -56,6 +60,16 @@ Label, licence, rights/clearance, region and cost-cap items can **never** be wai
 disclosure, the licences, the period check, the fact check) is **never waivable** in the data. The rights/clearance, region and cost-cap checks
 are not rubric items at all: they are the quote, `make-quote` and the publication policy, and nothing in this file can lift them. A derived
 language is held to its own rubric at its own G5, never to its source's.
+
+## Growth engine advisories (a proposal awaiting owner approval)
+
+`picture.packaging`, `story.rehook_spacing`, `story.chapter_cards` and `story.benchmark` come from the growth engine design
+(`docs/superpowers/specs/2026-12-04-earnalism-growth-engine-design.md`). They are **a proposal awaiting owner approval**: advisory, never
+blocking, and they change no existing item (its blocking, waiver or threshold). They carry `"when": "growth"`: they are listed only for a
+title the growth engine planned (it has a `make/packaging`, `make/retention` or `make/season` folder), so every other title's report is
+unchanged. Anything short of a pass shows as `advisory` (a missing plan or pick included), so they never hold G5 and never move a dimension
+score down; a pack may still only tighten them (`blocking: true`). The benchmark item passes only when every target was measured and met. The benchmark targets were observed in the owner's
+reference videos and are `proven: false` ([packaging, retention, benchmark, season and analytics](growth-engine.md)).
 
 ## Per-pack tightening
 
