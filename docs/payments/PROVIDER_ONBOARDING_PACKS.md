@@ -28,13 +28,49 @@ Public references below were opened 4 December 2026. These are preparation lists
 ## Xendit — SG, PH, TH
 
 - [ ] Establish entity eligibility by incorporation country, business model, settlement country and channels. Public verification is country-specific; it does not establish three separately approved accounts or guarantee this entity can sell in all three markets. [XVERIFY](https://docs.xendit.co/docs/verifying-your-account)
-- [ ] Prepare incorporation/registration, ownership, director or authorized representative identity and authority documents in a private pack. Exact country document tables did not render in the fetched pages: UNVERIFIED (U05). [XSG](https://docs.xendit.co/v1/docs/singapore-and-others-business-documents) [XPH](https://docs.xendit.co/v1/docs/philippines-business-documents) [XTH](https://docs.xendit.co/v1/docs/thailand-business-documents)
+- [ ] Prepare incorporation/registration, ownership, director or authorized representative identity and authority documents in a private pack. The embedded country document tables were verified with browser automation on 4 December 2026; see the country packs below. Actual applicability to Maison remains owner-only. [XSG](https://docs.xendit.co/v1/docs/singapore-and-others-business-documents) [XPH](https://docs.xendit.co/v1/docs/philippines-business-documents) [XTH](https://docs.xendit.co/v1/docs/thailand-business-documents)
 - [ ] SG: owner confirms permitted seller entity, SGD settlement and actual hosted-invoice channels. Eligibility/channel support: UNVERIFIED (U02). [XSG](https://docs.xendit.co/v1/docs/singapore-and-others-business-documents)
-- [ ] PH: owner confirms permitted entity and PHP settlement. The fetched page says individuals/sole proprietors are limited to sub-accounts; applicability to Maison remains UNVERIFIED (U02). [XPH](https://docs.xendit.co/v1/docs/philippines-business-documents)
-- [ ] TH: owner confirms permitted entity and THB settlement. The fetched page says individuals are limited to sub-accounts; applicability remains UNVERIFIED (U02). [XTH](https://docs.xendit.co/v1/docs/thailand-business-documents)
-- [ ] Prepare address and settlement-bank proof, website/policy URLs, product description and expected sales/volumes. Exact entity-specific accepted evidence and mandatory fields: UNVERIFIED (U05).
+- [ ] PH: owner confirms permitted entity and PHP settlement. The rendered page, updated 4 December 2026, now says individual and sole-proprietor applications are not accepted; this supersedes the older fetched sub-account wording. Maison entity eligibility remains UNVERIFIED (U02). [XPH](https://docs.xendit.co/v1/docs/philippines-business-documents)
+- [ ] TH: owner confirms permitted entity and THB settlement. The rendered page, updated 4 December 2026, now says individual applications are not accepted; this supersedes the older fetched sub-account wording. Maison entity eligibility remains UNVERIFIED (U02). [XTH](https://docs.xendit.co/v1/docs/thailand-business-documents)
+- [ ] Prepare address and settlement-bank proof, website/policy URLs, product description and expected sales/volumes. Country address-document requirements are now listed below. Exact settlement-bank, policy, product and volume fields for this entity remain UNVERIFIED (U05).
 - [ ] Owner confirms each requested channel in Payment Channels. Test availability can have partner/regional constraints; do not promise cards, PayNow, GCash, Maya or PromptPay for these hosted invoices. [XSETUP](https://docs.xendit.co/docs/payments-integration-setup)
 - [ ] Provide accountant-confirmed tax facts privately; finish [live blocker](XENDIT_LIVE_BLOCKER.md) before any later live qualification.
+
+## Browser-verified Xendit document packs — 4 December 2026
+
+These public document tables were read inside their rendered embedded frames. They describe incorporation categories, not proof that Maison is accepted. The owner alone supplies and submits documents; every checkbox remains blank.
+
+### SG-incorporated company
+
+- [ ] Prepare a recent ACRA profile (within three months), director/officer particulars, authorized-person ID and liveness verification, and business proof.
+- [ ] Prepare ownership structure and beneficial-owner ID/residency evidence. The published table uses a greater-than-20-percent corporate-owner chart threshold and a 20-percent-or-more beneficial-owner ID threshold; do not silently substitute another country's threshold.
+- [ ] Prepare recent residency evidence where the ID omits an address, following the applicable person's row.
+
+[Public SG and foreign-incorporation document tables](https://docs.xendit.co/v1/docs/singapore-and-others-business-documents).
+
+### Other country of incorporation
+
+- [ ] Prepare corporate registration, current directors/officers/owners documentation, representative authority, corporate-purpose/incorporator documents and an ownership chart. The foreign table identifies beneficial owners at 25 percent or more.
+- [ ] Prepare owner/signatory ID and residency evidence, liveness verification, and any applicable business licence. Owner confirms which incorporation category Xendit actually applies.
+
+[Public foreign-incorporation table](https://docs.xendit.co/v1/docs/singapore-and-others-business-documents). Do not assume an India-incorporated seller must supply an ACRA profile merely because its customers are in SG.
+
+### PH-incorporated company
+
+- [ ] Prepare articles of incorporation, SEC certificate, current or previous-year GIS with beneficial-owner information (or the listed SEC ownership alternative), and BIR Form 2303.
+- [ ] Prepare notarized corporate authority for the representative, unexpired accepted ID and liveness verification.
+- [ ] Prepare business-address evidence when the operating address differs from registration, and representative-address evidence where the ID lacks it. The business-address table specifies evidence within three months.
+- [ ] Confirm entity eligibility first: individual and sole-proprietor applications are currently excluded by the page's 4 December update.
+
+[Public PH document table](https://docs.xendit.co/v1/docs/philippines-business-documents). This is preparation for the applicable company category, not a claim that Maison is PH-incorporated.
+
+### TH-incorporated company
+
+- [ ] Prepare a recent DBD/company registration document and shareholder list (BOJ5/HS2), using the prescribed director signatures, certified copies and company-seal conditions. The table specifies documents within three months and at least three months of business operation.
+- [ ] Prepare authorized-person/director IDs, applicable recent residence evidence and liveness verification; prepare business-address evidence if operating and registered addresses differ.
+- [ ] Confirm eligibility first: individual applications are currently excluded by the page's 4 December update.
+
+[Public TH document table](https://docs.xendit.co/v1/docs/thailand-business-documents). Requirements are category-specific; owner confirms the actual accepted documents without submitting anything through this PR.
 
 ## Draft product description — owner review only
 
