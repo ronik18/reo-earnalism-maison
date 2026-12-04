@@ -69,6 +69,26 @@ LUFS_TOL = 1.0          # integrated loudness within this of the delivery target
 LUFS_ZERO_DEV = 3.0     # loudness loses all its points this far off the target
 ANALYSIS_WIDTH = 480    # frames are downscaled to this width for black/freeze detection
 
+JOIN_STEP_DB = 6.0      # the bed (score + ambience) changing more than this across a scene join is audible
+JOIN_WINDOW_S = 0.4
+
+
+def join_steps(power, join_times_s) -> list:
+    """[(time_s, dB step)] where the film's level 0.4 s after a scene join differs from 0.4 s before it by more than
+    JOIN_STEP_DB. `power` is 10 ms frame power from the film's start; a warning only: not scored."""
+    import numpy as np
+    w, out = int(JOIN_WINDOW_S * 100), []
+    for t in join_times_s:
+        i = int(round(t * 100))
+        if i - w < 0 or i + w > len(power):
+            continue
+        before, after = float(np.mean(power[i - w:i])), float(np.mean(power[i:i + w]))
+        step = float(10 * np.log10(max(after, 1e-12) / max(before, 1e-12)))
+        if abs(step) > JOIN_STEP_DB:
+            out.append((round(t, 2), round(step, 1)))
+    return out
+
+
 PUMP_RISE_DB = 3.0      # the music rising this much in a gap under PUMP_GAP_S, then falling again, is a pump
 PUMP_GAP_S = 1.2
 
@@ -526,6 +546,9 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
             at_s = lead + (k + 1) * JUMP_WINDOW_S
             find("mix", at_s, f"mix level jumps {levels[k + 1] - levels[k]:+.1f} dB at {at_s:.1f} s "
                               "(no scene change)", "remix")
+    for t, st in join_steps(p, [c - lead for _, c in cuts])[:3]:   # advice: the owner's ear decides
+        find("mix", t + lead, f"the bed steps {st:+.1f} dB across the scene join at {t + lead:.1f} s: "
+                              "carry the score or ambience through the join", "listen")
     put("mix", "jumps", _loss(jumps / pairs, JUMP_ZERO_SHARE) if pairs else 0.0,
         {"pairs": pairs, "jumps": jumps, "source": "mix.wav" if mix is not None else "film audio"})
     loud = loud_job.result()

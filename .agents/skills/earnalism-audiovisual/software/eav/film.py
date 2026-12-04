@@ -1210,6 +1210,9 @@ def check_shot_coverage(scene_id: str, shots: list, seconds: float, tol: float =
         raise ValueError(f"scene {scene_id}'s shots end at {at:g} s but the scene is {seconds:g} s")
 
 
+JOIN_FADE_S = 0.03
+
+
 def join_scene_mixes(mixes: list, frames: list, out: Path, fps: int = SHOT_FPS) -> Path:
     """Scene mixes joined into the film's mix, each held exactly to its frame-aligned scene length (cut or
     padded with silence), so audio and picture cannot drift apart however many scenes there are."""
@@ -1219,8 +1222,15 @@ def join_scene_mixes(mixes: list, frames: list, out: Path, fps: int = SHOT_FPS) 
     for i, (m_, f) in enumerate(zip(mixes, frames)):
         length = f / fps
         args += ["-i", str(m_)]
-        parts.append(f"[{i}:a]aresample={RATE},aformat=channel_layouts=stereo,"
-                     f"apad=whole_dur={length:.6f},atrim=0:{length:.6f},asetpts=PTS-STARTPTS[a{i}]")
+        f = (f"[{i}:a]aresample={RATE},aformat=channel_layouts=stereo,"
+             f"apad=whole_dur={length:.6f},atrim=0:{length:.6f},asetpts=PTS-STARTPTS")
+        # JOIN_FADE_S half-sine micro-fades at every join (length-preserving): ambience and score are never cut
+        # mid-wave, so a join cannot click
+        if i > 0:
+            f += f",afade=t=in:d={JOIN_FADE_S}:curve=hsin"
+        if i < len(mixes) - 1:
+            f += f",afade=t=out:st={length - JOIN_FADE_S:.6f}:d={JOIN_FADE_S}:curve=hsin"
+        parts.append(f + f"[a{i}]")
     graph = ";".join(parts) + ";" + "".join(f"[a{i}]" for i in range(len(mixes))) + \
         f"concat=n={len(mixes)}:v=0:a=1[o]"
     _ffmpeg([*args, "-filter_complex", graph, "-map", "[o]", "-c:a", "pcm_f32le", str(out)])

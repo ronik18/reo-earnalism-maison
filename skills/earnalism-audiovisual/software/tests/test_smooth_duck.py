@@ -67,3 +67,12 @@ def test_parallax_share_counts_layered_glides_over_all_still_shots():
     assert (r["still_shots"], r["layered"], r["flat"], r["static"]) == (4, 2, 1, 1)
     assert r["share"] == 0.5 and r["ok"] is False
     assert retention.parallax_share([])["ok"] is True
+
+
+def test_join_steps_flag_a_level_step_at_a_scene_join_only():
+    from eav import film_quality as fq
+    p = np.full(2000, 1e-5)
+    p[1000:] *= 10 ** (9 / 10)            # +9 dB from 10 s
+    assert fq.join_steps(p, [5.0, 10.0]) == [(10.0, 9.0)]
+    assert fq.join_steps(np.full(2000, 1e-5), [10.0]) == []
+    assert fq.join_steps(p, [0.1, 19.9]) == []   # too close to the ends to measure
