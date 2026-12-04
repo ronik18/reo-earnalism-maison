@@ -19,7 +19,7 @@ Levels: the stems are high-passed at 90 Hz (two cascaded 2-pole ffmpeg stages) a
 -22 / -19 / -20 dBFS (drone / solo / phrase) for their relative balance; after ducking the whole music bus is scaled
 so the in-speech margin is 17 dB whatever the voice level, and scene_mix raises unless it is 16-18 dB, the written
 master is one linear gain (so the margin holds) and the true peak is <= -1.5 dBTP. The voice must match `total`
-within 50 ms. No fade is applied to voice or ambience (the film's last scene fades, in assembly). Ducking: 80 ms attack, 400 ms hold, 800 ms release. The ambience bus ducks half-depth.
+within 50 ms. No fade is applied to voice or ambience (the film's last scene fades, in assembly). Ducking: look-ahead, 0.25 s raised-cosine fall to the word, held across pauses under 1 s, 1.4 s release. The ambience bus ducks half-depth.
 
 Score feedback (`validate_feedback`, `steer_from`): the owner's notes, bound to the reviewed mix's sha256, steer
 the next mix (`Steer`: stem offsets, margin target, music silences, excluded stem keys) and KEEP spans copy the

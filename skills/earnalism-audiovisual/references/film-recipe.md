@@ -286,8 +286,9 @@ nothing is guessed.
   family (tonic, onset rate, pulse, low end; a stem's role is its item's `role`, else the word in its key);
   then `cue --film N --scene <id> --stems <job> --fx fx.json` writes `audio/<scene>.mix.wav` and `.mix.json`.
 - The cue places stems at the plan's cut times, high-passed at 90 Hz, **music silent for 0.4 s on the
-  peak** (recorded; `qc` requires the music bus below −80 dBFS there), ducked 80 ms attack / 400 ms
-  hold / 800 ms release, scaled so voice sits **17 dB over the music** in speech (refused outside
+  peak** (recorded; `qc` requires the music bus below −80 dBFS there), ducked **smoothly** (it looks ahead: the score is
+  fully down as a word starts after a 0.25 s raised-cosine fall, stays down across pauses under 1 s, and recovers over
+  1.4 s; looped stems crossfade 1.5 s at the wrap; `film-quality` warns, unscored, when the score swells in a short pause), scaled so voice sits **17 dB over the music** in speech (refused outside
   16–18 dB), stereo throughout, −16 LUFS, ≤ −1.5 dBTP. No fade on the scene's end: the film's last
   scene fades in assembly. **Never borrow another scene's cue or slice a stem to fill a gap**: a scene
   without its own cue is not mixed.

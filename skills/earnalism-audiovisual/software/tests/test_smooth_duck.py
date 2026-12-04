@@ -43,3 +43,17 @@ def test_looped_stem_has_no_hard_seam():
     y = cue._seg(x, 0.0, 17.0)
     assert len(y) == int(17 * SR)
     assert np.abs(np.diff(y, axis=0)).max() < 0.1     # a hard wrap of a 220 Hz sine would jump
+
+
+def test_pumping_events_flag_a_swell_in_a_short_pause_and_not_a_smooth_bed():
+    from eav import film_quality as fq
+    n = 1000
+    narr = np.full(n, 1e-8)
+    for a, b in ((100, 300), (360, 600), (660, 900)):   # 0.6 s gaps between words
+        narr[a:b] = 0.05
+    flat = np.full(n, 1e-5)
+    swell = flat.copy()
+    swell[300:360] *= 10 ** (8 / 10)                     # +8 dB in the first gap only
+    assert fq.pumping_events(flat, narr) == []
+    ev = fq.pumping_events(swell, narr)
+    assert len(ev) == 1 and abs(ev[0] - 3.0) < 0.05

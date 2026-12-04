@@ -68,6 +68,34 @@ TP_ZERO_DB = 0.0        # true peak loses all its points at 0 dBTP (linear from 
 LUFS_TOL = 1.0          # integrated loudness within this of the delivery target (cli LUFS_TOL)
 LUFS_ZERO_DEV = 3.0     # loudness loses all its points this far off the target
 ANALYSIS_WIDTH = 480    # frames are downscaled to this width for black/freeze detection
+
+PUMP_RISE_DB = 3.0      # the music rising this much in a gap under PUMP_GAP_S, then falling again, is a pump
+PUMP_GAP_S = 1.2
+
+
+def pumping_events(music_p, narr_p) -> list:
+    """Times (s) where the music bus swells in a short pause between words and drops again when speech resumes: the
+    breathing a smooth mix does not have. Inputs are 10 ms frame powers. A warning only: not scored."""
+    import numpy as np
+    n = min(len(music_p), len(narr_p))
+    voiced = _db(narr_p[:n]) > VOICED_DB
+    lvl = _db(np.convolve(music_p[:n], np.ones(10) / 10, mode="same"))   # 100 ms smoothing
+    events, i, gap_max = [], 0, int(PUMP_GAP_S * 100)
+    while i < n:
+        if voiced[i]:
+            i += 1
+            continue
+        j = i
+        while j < n and not voiced[j]:
+            j += 1
+        if 0 < i and j < n and (j - i) <= gap_max:   # a short gap with speech on both sides
+            before = float(np.median(lvl[max(0, i - 30):i]))
+            peak = float(lvl[i:j].max())
+            if peak - before >= PUMP_RISE_DB:
+                events.append(round(i / 100, 2))
+        i = j
+    return events
+
 BLACK_MIN_S = 0.25      # black frames lasting this long (ffmpeg blackdetect d)
 BLACK_PIX_TH = 0.10     # blackdetect pixel threshold (ffmpeg default)
 FREEZE_NOISE = 0.001    # freezedetect noise (n): zoompan stills always move, so a freeze is a defect
@@ -478,6 +506,10 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
                  "min_speech_over_music_db": round(worst, 1)})
         else:
             skip("mix", "intelligibility", "no voiced narration found")
+        pumps = pumping_events(music_p, narr_p)
+        if pumps:   # a warning, not scored: the owner's ear decides
+            find("mix", pumps[0], f"the score swells and drops in {len(pumps)} short pauses between words "
+                                  f"(first at {pumps[0]:.1f} s): smooth the duck", "listen")
     # level jumps are measured on the picture (after the title card, before the credits)
     jump_src = mix_raw if mix_raw is not None else _pcm(film_mp4)[int(lead * SR): int(total * SR)]
     p = _frame_power(jump_src)
