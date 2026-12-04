@@ -169,6 +169,141 @@ class BundleTests(unittest.TestCase):
             self.assertIn("bytes", out)
 
 
+def set_source(root, **kw):
+    path = Path(root) / "record.json"
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    doc["source"].update(kw)
+    path.write_text(json.dumps(doc), encoding="utf-8")
+
+
+def load_importer():
+    """Root's real importer (operations/, a Django management command), read-only: the repo root goes on sys.path and
+    Django is configured from config/settings.py. The skill is also used outside the repo, so a missing Django or
+    checkout skips the test with the reason."""
+    import os
+    import sys
+    repo = Path(__file__).resolve().parents[4]
+    if not (repo / "operations" / "management" / "commands" / "attach_audiovisual_film.py").is_file():
+        raise unittest.SkipTest("the Maison checkout (operations/) is not beside this skill")
+    if str(repo) not in sys.path:
+        sys.path.insert(0, str(repo))
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+    try:
+        import django
+        django.setup()
+        from operations.management.commands import attach_audiovisual_film as importer
+    except Exception as e:  # noqa: BLE001 - any import failure means the importer cannot run here
+        raise unittest.SkipTest(f"root's importer cannot be imported offline: {e!r}") from None
+    return importer
+
+
+class DerivedLanguageBundleTests(unittest.TestCase):
+    """R10 applied by root: a derived language's film bundle carries its language and the AI-translation label on the
+    unit; a source-language bundle is byte-for-byte what it was."""
+
+    def derived_root(self, t, lang="bn", **source):
+        root = make_root(t)
+        set_source(root, ai_translation=True, label="AI translation", **source)
+        return root
+
+    def bundle(self, root, name="b"):
+        b = Path(root).parent / name
+        code, out = run("bundle-film", "--root", str(root), "--film", "film-01", "--unit-id", UNIT, "--out", str(b))
+        self.assertEqual(code, 0, out)
+        return b, json.loads((b / "film.json").read_text(encoding="utf-8"))
+
+    def test_derived_language_bundle_carries_language_and_label(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = self.derived_root(t)
+            _, manifest = self.bundle(root)
+            u = manifest["units"][0]
+            self.assertEqual(u["language"], "en")   # the child record's language (make_root records "en")
+            self.assertEqual(u["ai_translation_label"], "AI translation")
+            self.assertEqual(sorted(u), ["ai_translation_label", "bytes", "duration_ms", "language", "mp4",
+                                         "mp4_sha256", "unit_id", "vtt", "vtt_sha256"])
+
+    def test_source_language_bundle_unchanged_bytes(self):
+        with tempfile.TemporaryDirectory() as t:
+            mp4, srt = Path(t) / "f.mp4", Path(t) / "f.srt"
+            make_mp4(mp4)
+            srt.write_text(SRT, encoding="utf-8")
+            plain = film_bundle.build(mp4, srt, UNIT, Path(t) / "y")
+            none = film_bundle.build(mp4, srt, UNIT, Path(t) / "z", label=None)
+            self.assertEqual(plain, none)
+            self.assertEqual(sorted(plain["units"][0]), ["bytes", "duration_ms", "mp4", "mp4_sha256", "unit_id",
+                                                         "vtt", "vtt_sha256"])
+            self.assertEqual((Path(t) / "y" / "film.json").read_bytes(), (Path(t) / "z" / "film.json").read_bytes())
+            self.assertEqual(json.dumps(plain, indent=2, sort_keys=True) + "\n",
+                             (Path(t) / "y" / "film.json").read_text(encoding="utf-8"))
+            # and through the CLI for an untranslated record: neither key
+            root = make_root(t)
+            set_source(root, ai_translation=False)
+            _, manifest = self.bundle(root, "cli")
+            self.assertNotIn("language", manifest["units"][0])
+            self.assertNotIn("ai_translation_label", manifest["units"][0])
+
+    def test_bundle_label_exactly_ai_translation(self):
+        with tempfile.TemporaryDirectory() as t:
+            mp4, srt = Path(t) / "f.mp4", Path(t) / "f.srt"
+            make_mp4(mp4)
+            srt.write_text(SRT, encoding="utf-8")
+            m = film_bundle.build(mp4, srt, UNIT, Path(t) / "ok", label="AI translation", language="bn")
+            self.assertEqual(m["units"][0]["ai_translation_label"], "AI translation")
+            self.assertEqual(film_bundle.AI_TRANSLATION_LABEL, "AI translation")
+            for i, (label, lang) in enumerate((("ai translation", "bn"), ("Machine translated", "bn"),
+                                               ("AI translation", None), ("AI translation", ""), ("AI translation", 7),
+                                               ("AI translation", "Bengali!"))):
+                with self.subTest(label=label, lang=lang):
+                    with self.assertRaises(ValueError):
+                        film_bundle.build(mp4, srt, UNIT, Path(t) / f"bad{i}", label=label, language=lang)
+                    self.assertFalse((Path(t) / f"bad{i}").exists())
+            with self.assertRaises(ValueError):   # a language without its label is never emitted either
+                film_bundle.build(mp4, srt, UNIT, Path(t) / "lonely", language="bn")
+
+    def test_bundler_output_is_accepted_by_the_importer(self):
+        importer = load_importer()
+        from django.core.management.base import CommandError
+        with tempfile.TemporaryDirectory() as t:
+            root = self.derived_root(t)
+            folder, manifest = self.bundle(root)
+            self.assertEqual(manifest["units"][0]["ai_translation_label"], "AI translation")
+            bundle = importer.read_film_bundle(folder)   # accepted, not raised
+            item = bundle["units"][0]
+            self.assertEqual((item["language"], item["ai_translation_label"]), ("en", "AI translation"))
+            # a source-language bundle (no keys) is accepted too and records none
+            src = make_root(Path(t) / "s")
+            _, _ = self.bundle(src, "sb")
+            plain = importer.read_film_bundle(Path(t) / "s" / "sb")
+            self.assertFalse(plain["units"][0]["language"])
+            # (a) the label on a film whose language is the edition's own locale is refused (preflight)
+            live = mock.Mock()
+            live.edition.locale = "en"
+            live.units.all.return_value = [mock.Mock(id=UNIT, ordinal=1)]
+            with self.assertRaises(CommandError):
+                importer.Command().preflight(live, bundle)
+            live.edition.locale = "bn"   # a different source locale: the label is not refused for this reason
+            try:
+                importer.Command().preflight(live, bundle)
+            except CommandError as e:
+                self.assertNotIn("source language", str(e))
+            except Exception:  # noqa: BLE001 - later stages need a database; only the locale check matters here
+                pass
+            # (b) a wrong label string is refused by the reader
+            doc = json.loads((folder / "film.json").read_text(encoding="utf-8"))
+            doc["units"][0]["ai_translation_label"] = "AI Translation"
+            (folder / "film.json").write_text(json.dumps(doc), encoding="utf-8")
+            with self.assertRaises(CommandError):
+                importer.read_film_bundle(folder)
+
+    def test_an_untranslated_source_record_still_bundles(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = make_root(t)
+            set_source(root, ai_translation=False)
+            code, out = run("bundle-film", "--root", str(root), "--film", "film-01", "--unit-id", UNIT,
+                            "--out", str(Path(t) / "b"))
+            self.assertEqual(code, 0, out)
+
+
 if __name__ == "__main__":
     unittest.main()
 

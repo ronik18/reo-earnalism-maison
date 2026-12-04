@@ -13,7 +13,7 @@ These CU caps apply to Colab work only.
 Modal runs are capped in dollars only, from rates.json (never a default; a missing or invalid value refuses):
 modal_month_cap_usd per UTC month (US$42.50), shared by every Modal job of every title, and
 modal_title_cap_usd per title (US$6) over the title's whole life, or the title's entry in
-modal_title_cap_usd_overrides (owner, 29 Nov 2026: "Allow up to US$7" for atithi, samapti and megh-o-roudra). A month's Modal spend is fail closed
+modal_title_cap_usd_overrides (the titles named there carry an owner-set cap). A month's Modal spend is fail closed
 (Ledger.modal_spent): the owner's latest bill for it (`eav modal-reconcile`), plus every estimate or billed
 amount settled after that bill, plus every open forecast (a pending row at its worst case). A job is reserved in CU at build time; when it is run on Modal its
 reservation entry is marked `runner: "modal"`; the CU Colab already used on it (`colab_units`,
@@ -53,8 +53,9 @@ ROUTE_MODAL = "modal"
 USD_PER_CU = 0.10  # information only (cu_equivalent); Modal spend never counts against CU caps
 # "restarted": Modal started the run's container again and the run marker stopped it (modal_run.RUN_MARKER)
 MODAL_STATUSES = ("ok", "failed", "hard_stopped", "restarted", "pending", "settled")
-# An archived, superseded record kept on the ledger under its original id plus this suffix (owner decision of
-# 29 Nov 2026 on the bicharak film-01 Colab line): its spend is counted; it is never a job again.
+# An archived, superseded record kept on the ledger under its original id plus this suffix: its spend is
+# counted; it is never a job again.
+# calibration: references/calibration/provenance.json "budget.ARCHIVED_SEP"
 ARCHIVED_SEP = "~archived-"
 _HELD = {}   # ledger lock depth per lock path in this process (Ledger.locked is re-entrant)
 
@@ -172,7 +173,7 @@ def _cap_number(v) -> bool:
 
 def modal_title_cap(rates: dict, slug, known_slugs=None) -> float:
     """US$ the title `slug` may spend on Modal over its whole life: its entry in modal_title_cap_usd_overrides of
-    rates.json if it has one (owner, 29 Nov 2026: "Allow up to US$7" for atithi, samapti and megh-o-roudra), else the
+    rates.json if it has one (the titles named in rates.json modal_title_cap_usd_overrides), else the
     top-level modal_title_cap_usd (US$6, the dollar value of the 60 CU title cap at 0.10/CU); above 0 and at most the
     month cap. Never defaulted. An overrides value that is not a dict, names a slug outside known_slugs (the title
     folders of production/audiovisual, known_title_slugs; None means they cannot be checked) or holds a cap that is not
@@ -1092,7 +1093,7 @@ FIX_ROUNDS = {"stills": 2, "film_clips": 1}
 
 
 def film_job_id(slug: str, kind: str, film: int) -> str:
-    """The id of film `film`'s one job of `kind` (stills or film_clips): thakurda-stills-f01, thakurda-film-clips-f01."""
+    """The id of film `film`'s one job of `kind` (stills or film_clips): <slug>-stills-f01, <slug>-film-clips-f01."""
     return f"{slug}-{kind.replace('_', '-')}-f{int(film):02d}"
 
 

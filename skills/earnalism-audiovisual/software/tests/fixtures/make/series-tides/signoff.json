@@ -1,0 +1,35 @@
+{
+  "schema": "eav.source-rights/1",
+  "basis": "owned_original",
+  "by": "the-fixture-owner",
+  "quote": "I have read these scripts and sign them off as my own original work for every active region.",
+  "at": "2026-12-02T09:30:00+00:00",
+  "input_sha256": "69e7ad49372d70740cad075f2f08057cb1f5576cb92868ced4682e28884456e2",
+  "regions": {
+    "IN": {
+      "status": "owned"
+    },
+    "US": {
+      "status": "owned"
+    },
+    "GB": {
+      "status": "owned"
+    },
+    "SG": {
+      "status": "owned"
+    },
+    "PH": {
+      "status": "owned"
+    },
+    "TH": {
+      "status": "owned"
+    }
+  },
+  "evidence": [
+    {
+      "path": "signoff-evidence.txt",
+      "sha256": "cdb24e4177fea5232ad6f90bee0c294f2d7350aeb29061eb69108272feb1fb2d",
+      "ref": "fixture note"
+    }
+  ]
+}

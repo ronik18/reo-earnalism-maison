@@ -322,8 +322,8 @@ def _job_id(slug, kind, sid) -> str:
 
 
 def _film_job_id(slug, kind, film) -> str:
-    """The film-wide job's id, <slug>-<kind>-fNN (stills -> "thakurda-stills-f01", film_clips ->
-    "thakurda-film-clips-f01"): the id filmestimate prices (chunks -c<i>of<n>, sessions -<k>, fixes -rN follow it).
+    """The film-wide job's id, <slug>-<kind>-fNN (stills -> "<slug>-stills-f01", film_clips ->
+    "<slug>-film-clips-f01"): the id filmestimate prices (chunks -c<i>of<n>, sessions -<k>, fixes -rN follow it).
     It never equals a per-scene id (<slug>-<kind>-<scene>: f01s001), so an older film's jobs do not clash."""
     return budget.film_job_id(slug, kind, film)
 
@@ -472,6 +472,11 @@ def _run_steps(rec, root, config, i, t, sid, state, text, ledger, rates, month) 
                             "supersede it yourself (orchestrate never files it for Modal nor puts it in a Colab "
                             "prompt)", None, jid))
             continue
+        if cli._build_route(j) == "local":   # composed on this machine: no Colab batch, no Modal request, 0 CU
+            out.append(Step(sid, state, OPERATOR, f"{jid} was composed locally from the CC0 VCSL samples (0 CU, 0 US$): "
+                            f"the operator imports it ({cli.PROG} import {jid} --root {root} --from "
+                            f"{Path(root) / 'jobs' / jid / 'outputs'}); orchestrate never imports", None, jid, "local"))
+            continue
         req_path = modal_requests.request_path(root, jid)
         req = modal_requests.read_request(req_path) if req_path.is_file() else None
         if req is not None and req["status"] in modal_requests.OPEN:
@@ -560,6 +565,9 @@ def _scene_steps(rec, root, config, i, t, sid, ledger, rates, month, held, st=No
         if not config.get("rates"):
             return [Step(sid, state, OPERATOR, "orchestrate.json names no rates.json", None, jid)]
         argv = ["job", kind, *r, "--film", str(i), "--rates", config["rates"], "--spec", str(spec), "--job-id", jid]
+        if kind == "music" and (arc := cli._arc_if_confirmed(rec, root)) and cli._arc_scene_open(arc, sid) \
+                and arc.get("route") == "vcsl":   # the owner's confirmed local route: composed here, 0 CU
+            argv += ["--local"]
         if kind == "stills" and cli.stills_candidates_set(root, config):   # owner, 30 Nov: "1 candidate per shot"
             argv += ["--candidates", str(cli.stills_candidates(root, config))]
         if json.dumps(argv) in held:
@@ -991,7 +999,7 @@ def _title_steps(rec, root, config, i, t, states) -> list:
         cur = {"mp4_sha256": whole["sha256"], "episodes_sha256": cue[-1]["sha256"] if cue else None,
                "shot_score_report_sha256": episodes.shot_report_sha256(root, i),
                "review_sha256": episodes._sha(episodes.review_path(root, i)),
-               "plan_sha256": episodes.plan_sha256(Path(root) / "film" / t)}
+               "plan_sha256": episodes.plan_sha256(Path(root) / "film" / t), **episodes.adopted_binding(root, i)}
     except OSError:
         cur = {}
     score_file = episodes.score_path(root, i)

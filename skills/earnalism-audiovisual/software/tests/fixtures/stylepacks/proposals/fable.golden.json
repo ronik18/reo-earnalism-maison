@@ -1,0 +1,314 @@
+{
+ "cast": {
+  "alternatives": [],
+  "bound": {
+   "cast": "79c69446042216e5eeecb042a55955c804341dcc68395defbc8f45ca84f42d17",
+   "plan": "432fd76c3d73b337a7738469516121871f2eb795eeebd2bf5a79e4ca9668f432",
+   "roster": "8528ca724eece24c013e08fcd6545ced8856733f887d462842954acefc06dc42",
+   "style_pack": "7eca6f009350f6afb47b17d7c84d81e455192dae10b7323879ff6440ce36117e"
+  },
+  "complete": true,
+  "decision": null,
+  "missing": [],
+  "proposed": {
+   "en": {
+    "label": "AI translation",
+    "narrator": {
+     "label": "narrator",
+     "rights": {
+      "basis": "fixture basis",
+      "consent": "fixture consent",
+      "licence": "fixture licence",
+      "recorded_by": "fixture recorder"
+     },
+     "voice_id": "FixtureEnglish0001",
+     "voice_name": "Fixture English narrator",
+     "why": "the en narrator; archetypes storyteller, warm"
+    },
+    "reasons": [
+     "narrator-only: en is an AI translation, read by its narrator; the cast belongs to bn"
+    ],
+    "speakers": {}
+   }
+  },
+  "reasons": [
+   "en: narrator-only: en is an AI translation, read by its narrator; the cast belongs to bn"
+  ],
+  "schema": "eav.cast-proposal/1",
+  "status": "proposal",
+  "version": "1"
+ },
+ "score_arc": {
+  "bound": {
+   "cast": "e12a9d639c30265660c415ce0bcc086f4311e9c79979b1cec3e6fa089c5b789d",
+   "plan": "a52f5dd81fe00e63146a5d562617c1824a3d34110b745b12250942ddacb557ba",
+   "style_pack": "7eca6f009350f6afb47b17d7c84d81e455192dae10b7323879ff6440ce36117e"
+  },
+  "decision": null,
+  "edges": {
+   "cliffhanger_sting_s": 2.5,
+   "end_sting_s": 4.0,
+   "recap_bed_s": 12.0
+  },
+  "motif": {
+   "degrees": [
+    1,
+    2,
+    1,
+    2,
+    4,
+    7
+   ],
+   "mode": "locrian",
+   "seed": 257869266,
+   "tempo_bpm": 60,
+   "tonic": "B"
+  },
+  "prompt_anchor": "gentle piano and harp, village warmth, a small recurring motif",
+  "route": "vcsl",
+  "scenes": {
+   "f01s001": {
+    "mood": "calm",
+    "palette": {
+     "instrumentation": "solo harp over soft piano drone",
+     "mode": "dorian",
+     "tempo_bpm": 64,
+     "tonic": "D"
+    }
+   },
+   "f01s002": {
+    "mood": "calm",
+    "palette": {
+     "instrumentation": "solo harp over soft piano drone",
+     "mode": "dorian",
+     "tempo_bpm": 64,
+     "tonic": "D"
+    }
+   }
+  },
+  "schema": "eav.score-arc/1",
+  "skip_scenes": [],
+  "status": "proposal",
+  "version": "1"
+ },
+ "style_pack": {
+  "alternatives": [],
+  "bound": {
+   "treatment": "4745671be1cfc23925421698f4c2a754b82480c9bcb8050ecfd2fad3de71ee20"
+  },
+  "decision": null,
+  "proposed": {
+   "definition": {
+    "classifier": {
+     "cues": {
+      "bn": [
+       "শিয়াল",
+       "কাক",
+       "বাঘ",
+       "খরগোশ",
+       "রাজা",
+       "শিক্ষা",
+       "গল্পের শিক্ষা"
+      ],
+      "en": [
+       "fox",
+       "crow",
+       "lion",
+       "rabbit",
+       "once upon a time",
+       "moral",
+       "the king",
+       "the villagers"
+      ]
+     },
+     "features": {
+      "citations": 0.0,
+      "cue_hits": 2.0,
+      "dialogue_share": 1.0,
+      "question_share": 0.0,
+      "year_mentions": 0.0
+     },
+     "source_kinds": [
+      "maison_export",
+      "text",
+      "series"
+     ]
+    },
+    "id": "fable",
+    "label": "Fable and folk tale",
+    "pacing": {
+     "pauses": {
+      "comma": 0.28,
+      "paragraph": 1.1,
+      "sentence": 0.55
+     },
+     "shot_seconds_hint": [
+      3.0,
+      5.5
+     ],
+     "transitions": [
+      "cut",
+      "dissolve"
+     ]
+    },
+    "schema": "eav.style-pack/1",
+    "score": {
+     "anchor": "gentle piano and harp, village warmth, a small recurring motif",
+     "edges": {
+      "cliffhanger_sting_s": 2.5,
+      "end_sting_s": 4.0,
+      "recap_bed_s": 12.0
+     },
+     "palette": {
+      "anger": {
+       "instrumentation": "low piano pulse and harp",
+       "mode": "phrygian",
+       "tempo_bpm": 84,
+       "tonic": "E"
+      },
+      "calm": {
+       "instrumentation": "solo harp over soft piano drone",
+       "mode": "dorian",
+       "tempo_bpm": 64,
+       "tonic": "D"
+      },
+      "disgust": {
+       "instrumentation": "muted piano and harp",
+       "mode": "phrygian",
+       "tempo_bpm": 72,
+       "tonic": "D"
+      },
+      "fear": {
+       "instrumentation": "sparse harp over held drone",
+       "mode": "locrian",
+       "tempo_bpm": 60,
+       "tonic": "B"
+      },
+      "happy": {
+       "instrumentation": "light piano phrases with harp",
+       "mode": "ionian",
+       "tempo_bpm": 92,
+       "tonic": "G"
+      },
+      "sad": {
+       "instrumentation": "slow piano with low harp",
+       "mode": "aeolian",
+       "tempo_bpm": 58,
+       "tonic": "A"
+      },
+      "surprise": {
+       "instrumentation": "bright piano phrase",
+       "mode": "lydian",
+       "tempo_bpm": 100,
+       "tonic": "F"
+      }
+     },
+     "route": "vcsl"
+    },
+    "version": "1",
+    "visual": {
+     "anchors": {
+      "framing": "wide and friendly, characters at eye level",
+      "light": "warm low afternoon sun",
+      "palette": "honey gold, moss green, terracotta",
+      "texture": "soft paper grain"
+     },
+     "prompt_prefix": "Storybook village and forest, warm honey-gold light, soft green and terracotta palette, gentle rounded shapes, wide friendly framing, textured paper grain."
+    },
+    "voices": {
+     "narrator": {
+      "bn": [
+       "storyteller",
+       "warm",
+       "elder"
+      ],
+      "en": [
+       "storyteller",
+       "warm",
+       "elder"
+      ]
+     },
+     "roles": {
+      "antagonist": [
+       "sly",
+       "low"
+      ],
+      "child": [
+       "young"
+      ],
+      "elder": [
+       "warm elder"
+      ],
+      "protagonist": [
+       "bright",
+       "young adult"
+      ]
+     }
+    }
+   },
+   "pack": "fable",
+   "path": "references/style-packs/fable.json",
+   "sha256": "882d5924acd7415503e3fdd8786a4fb0462e3d43bfbd00ef5b628068db88b12b"
+  },
+  "reasons": [
+   "the style pack follows the proposed treatment (fable); the owner confirms both in one step"
+  ],
+  "schema": "eav.style-pack-choice/1",
+  "status": "proposal",
+  "version": "1"
+ },
+ "treatment": {
+  "alternatives": [
+   "fable",
+   "classic-literature",
+   "interview-prep",
+   "science-explainer",
+   "history"
+  ],
+  "bound": {
+   "packs": {
+    "classic-literature": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+    "fable": "882d5924acd7415503e3fdd8786a4fb0462e3d43bfbd00ef5b628068db88b12b",
+    "history": "583996eed76c4edc1f3fe65e8777f4dd6d508f3cc0a63c905aea7d03e58ca6b8",
+    "interview-prep": "a03de4747c2c98c3c72412aaa3f29854e0f09733918190dcfc607526bf761865",
+    "science-explainer": "6571e5640730a191d65eb9233dababb8cb3cd6c22127cf3188828de9124ad807"
+   },
+   "source": "59d5148869970fcc10db627e537706e5134f7007be6f68d578a744ac4b613837"
+  },
+  "decision": null,
+  "features": {
+   "citations": 0,
+   "cue_hits": {
+    "classic-literature": 0,
+    "fable": 14,
+    "history": 0,
+    "interview-prep": 0,
+    "science-explainer": 0
+   },
+   "dialogue_share": 0.3333,
+   "question_share": 0.1538,
+   "year_mentions": 0
+  },
+  "proposed": {
+   "audience": "adult",
+   "genre": "Fable and folk tale",
+   "pack": "fable",
+   "period": "unstated",
+   "scores": {
+    "classic-literature": 0.5208,
+    "fable": 0.9444,
+    "history": 0.0,
+    "interview-prep": 0.3554,
+    "science-explainer": 0.057
+   },
+   "setting": "unstated",
+   "tone": "unstated"
+  },
+  "reasons": [
+   "'fable' scores 0.9444, 0.4236 above the next pack (MIN_MARGIN 0.1); this is a proposal and the owner confirms or chooses"
+  ],
+  "schema": "eav.treatment/1",
+  "status": "proposal",
+  "version": "1"
+ }
+}

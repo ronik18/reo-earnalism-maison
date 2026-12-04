@@ -88,10 +88,28 @@ def _episodes_doc(episodes_path: Path, unit_id: str, mp4_sha: str, duration_ms: 
     return {**doc, "unit_id": unit_id}
 
 
-def build(mp4: Path, srt: Path, unit_id: str, out: Path, episodes: Path = None) -> dict:
+AI_TRANSLATION_LABEL = "AI translation"   # the contract's exact string (R10, applied by root)
+_LANGUAGE = re.compile(r"[a-z]{2,3}(-[A-Za-z0-9]{2,8})*")
+
+
+def _label_keys(label, language) -> dict:
+    """The unit's optional both-or-neither {language, ai_translation_label}; ValueError for anything the importer refuses."""
+    if label is None and language is None:
+        return {}
+    if label != AI_TRANSLATION_LABEL:
+        raise ValueError(f"the film's label must be exactly {AI_TRANSLATION_LABEL!r}, not {label!r}")
+    if not isinstance(language, str) or not _LANGUAGE.fullmatch(language):
+        raise ValueError(f"a labelled film names its language as a code such as 'bn', not {language!r}")
+    return {"language": language, "ai_translation_label": label}
+
+
+def build(mp4: Path, srt: Path, unit_id: str, out: Path, episodes: Path = None, label=None, language=None) -> dict:
     """Validate the MP4 and write film.mp4, film.vtt and film.json under `out`. With `episodes` (the cue list
     film.episodes.json of eav film --shots) it is checked and copied as film.episodes.json, and the unit row gains
-    "episodes" and "episodes_sha256"; the last episode must end at the film's duration."""
+    "episodes" and "episodes_sha256"; the last episode must end at the film's duration.
+    `label` and `language` are a derived language's AI-translation label and its code, both or neither: the unit row
+    gains {"language", "ai_translation_label"}. A source-language film passes neither and its bundle is unchanged."""
+    keys = _label_keys(label, language)
     size = Path(mp4).stat().st_size
     if size > MAX_BYTES:
         raise ValueError(f"the film is {size} bytes, over the 1 073 741 824 byte limit")
@@ -112,6 +130,7 @@ def build(mp4: Path, srt: Path, unit_id: str, out: Path, episodes: Path = None) 
     unit = {"unit_id": unit_id, "mp4": "film.mp4", "vtt": "film.vtt",
             "mp4_sha256": sha256_file(out / "film.mp4"), "vtt_sha256": sha256_file(out / "film.vtt"),
             "duration_ms": duration_ms, "bytes": size}
+    unit.update(keys)
     if cues is not None:
         (out / "film.episodes.json").write_text(json.dumps(cues, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         unit["episodes"] = "film.episodes.json"

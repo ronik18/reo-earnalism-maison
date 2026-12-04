@@ -1,0 +1,24 @@
+{
+  "schema": "eav.languages/1",
+  "note": "Per-language constants copied from the code they replaced (no value changed). passage_cps_estimate for en is the former fallback (the Bengali estimate), an ESTIMATE to re-measure on the first English takes. Narrator cps lives in voices-elevenlabs.json (<lang>.narrator.cps); voicecheck limits in calibration/voicecheck-limits.json.",
+  "languages": {
+    "en": {
+      "story_profile": "en_tisha",
+      "caption_cps": 20.0,
+      "passage_cps_estimate": 13.0,
+      "script_range": null,
+      "script_name": null
+    },
+    "bn": {
+      "story_profile": "bn_arnav",
+      "caption_cps": 15.0,
+      "passage_cps_estimate": 13.0,
+      "script_range": [
+        "ঀ",
+        "৿"
+      ],
+      "script_name": "Bengali"
+    }
+  },
+  "default_caption_cps": 20.0
+}

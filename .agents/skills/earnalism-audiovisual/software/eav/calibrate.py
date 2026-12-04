@@ -301,6 +301,12 @@ def record(gate: str, labels_path, thresholds: dict = None, base=None, out=None)
                                                           for r in res["items"]],
            "scope": "the labelled evidence only; nothing beyond it is calibrated"}
     out = Path(out) if out else record_path(gate)
+    try:   # the evidence note facegate.calibration_note() needs is owner-written text: carry it over, never drop it
+        old = json.loads(out.read_text(encoding="utf-8")).get("provenance")
+    except (OSError, ValueError, AttributeError):
+        old = None
+    if old is not None:
+        doc["provenance"] = old
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return doc

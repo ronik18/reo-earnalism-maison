@@ -13,7 +13,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from . import cue, motiongate
+from . import compose, cue, motiongate
 from .budget import _check_units
 from .colab_jobs import _load_wan_batch
 from .record import sha256_file
@@ -69,7 +69,12 @@ def import_job(record, job: dict, downloaded_dir, ledger, actual_units: float,
     kind = _kind(job, build)
     if build.get("job_id", job_id) != job_id:
         raise ImportHeld("build manifest belongs to a different job")
-    _preflight_ledger(ledger, job_id, actual_units)
+    local = build.get("route") == "local"      # composed on this machine: no reservation, nothing to settle
+    if local:
+        if actual_units not in (0, 0.0):
+            raise ImportHeld(f"a local job used no CU; {actual_units!r} was given")
+    else:
+        _preflight_ledger(ledger, job_id, actual_units)
     if kind not in ("narration", "stills", "music", "retouch", "edit", "reel_clips", "film_clips", "sfx"):
         raise ImportHeld(f"unknown job kind: {kind!r}")
     dest = record.root / kind / job_id
@@ -86,7 +91,8 @@ def import_job(record, job: dict, downloaded_dir, ledger, actual_units: float,
         record.event("import", "accepted", {"job_id": job_id, "kind": kind,
                                             "actual_units": actual_units,
                                             "files": [a["path"] for a in artifacts], **detail})
-        ledger.settle(job_id, actual_units, **({"modal": modal} if modal is not None else {}))
+        if not local:
+            ledger.settle(job_id, actual_units, **({"modal": modal} if modal is not None else {}))
     except BaseException:
         try:
             record.rollback(snapshot)
@@ -178,6 +184,9 @@ def _sfx_check(present: dict, requested: dict) -> dict:
         name = _SFX_JOB.fullmatch(n).group(1)
         if name not in requested:
             raise ImportHeld(f"{n} is a sound nobody asked for (the job's sounds: {', '.join(sorted(requested))})")
+        if cue._owned_claim(records[n]):
+            raise ImportHeld(f"{n} claims the owned-composition licence, which is accepted only for a locally composed "
+                             "music job (job music --local), never for an sfx sound: refused")
         if cue.licence_ok(records[n]) is None:
             lic = records[n].get("licence") if isinstance(records[n], dict) else records[n]
             raise ImportHeld(f"{n} has no CC0 or author-released public-domain licence record (its record says "
@@ -196,6 +205,45 @@ def _flat_name(kind: str, name: str) -> str:
 
 def _film_sub(name: str) -> str:
     return _film_place(name)[0]
+
+
+def _check_composer(kind, build, model):
+    """compose.COMPOSER's outputs are accepted only for a music job built with route "local", and such a job's only
+    for COMPOSER; the samples its manifest and licence records name must be the verified kit's, byte for byte."""
+    local = build.get("route") == "local"
+    composer = model.get("model") == compose.COMPOSER
+    if composer and not (kind == "music" and local):
+        raise ImportHeld(f"outputs from {compose.COMPOSER} are accepted only for a music job built with route "
+                         "\"local\" (job music --local); this job was not")
+    if not local:
+        return None
+    if kind != "music" or not composer:
+        raise ImportHeld(f"a local job's outputs must come from {compose.COMPOSER}, not {model.get('model')!r}")
+    errs = compose.check_kit()
+    if errs:
+        raise ImportHeld("the VCSL sample kit does not verify: " + "; ".join(errs))
+    kit = {s["file"]: s["sha256"] for s in json.loads((compose.KIT / "manifest.json").read_text(encoding="utf-8"))["samples"]}
+    return kit
+
+
+def _check_composition(manifest, present, kit) -> None:
+    samples = manifest.get("samples")
+    if not isinstance(samples, list) or not samples:
+        raise ImportHeld("manifest.json names no samples (a composition lists the kit samples it used)")
+    for s in samples:
+        if not isinstance(s, dict) or kit.get(s.get("file")) != s.get("sha256"):
+            raise ImportHeld(f"sample {s.get('file') if isinstance(s, dict) else s!r} is not the verified kit's "
+                             "(its sha256 differs or it is not in the kit)")
+    lic = present.get("licences.json")
+    records = _read_json(lic, "licences.json") if lic is not None else {}
+    for name in sorted(n for n in present if n.endswith(".wav")):
+        rec = records.get(name)
+        missing = cue.owned_composition_missing(rec)
+        if cue.licence_ok(rec, local_music=True) != cue.OWNED_RULE:
+            raise ImportHeld(f"{name} has no owned-composition licence record cue accepts: lacks " + ", ".join(missing))
+        for s in rec["basis"]["samples"]:
+            if kit.get(s["file"]) != s["sha256"]:
+                raise ImportHeld(f"{name}: sample {s['file']} is not the verified kit's (sha256 differs)")
 
 
 def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path):
@@ -239,6 +287,9 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
     model = manifest.get("model")
     if not isinstance(model, dict) or not model:
         raise ImportHeld("manifest.json has no MODEL_INFO (model)")
+    kit = _check_composer(kind, build, model)
+    if kit is not None:
+        _check_composition(manifest, present, kit)
     packages = manifest.get("packages")
     if kind == "sfx":   # no Python package runs in the sound job (the WAV conversion is ffmpeg, in MODEL_INFO)
         packages = packages if isinstance(packages, dict) else {}

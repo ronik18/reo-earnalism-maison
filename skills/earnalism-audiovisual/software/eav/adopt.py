@@ -18,6 +18,7 @@ import re
 import zipfile
 from pathlib import Path
 
+from . import compose, cue
 from .colab_jobs import (EDIT_REPO, FILM_DEPTH_REPO, FILM_REPO, MUSIC_REPO, RETOUCH_REPO, STILLS_REPO)
 from .importer import OUTPUTS_SCHEMA
 from .record import sha256_file
@@ -82,6 +83,14 @@ class Source:
     def licence(self, what: str) -> dict:
         """{"model", "licence"} of an output of this job: "depth" (Depth Anything V2 Small only) or its main model."""
         repo = self.depth_model if what == "depth" else self.model_repo()
+        model = self.prov.get("model") or {}
+        if what == "music" and repo is None and model.get("model") == compose.COMPOSER and model.get("route") == "local" \
+                and (model.get("kit") or {}).get("licence") == compose.CC0:   # stems composed here from the CC0 kit
+            why = composed_licence_problems(self)   # R6: only with its owned-composition records, re-verified now
+            if why:
+                raise Refused(f"{self.job_id}: its locally composed stems are adopted only with a matching "
+                              f"owned-composition licences.json re-verified against the CC0 kit: {'; '.join(why)}")
+            return {"model": compose.COMPOSER, "licence": compose.CC0}
         if what == "depth" and repo != FILM_DEPTH_REPO:
             raise Refused(f"{self.job_id}: the depth model of its depth maps is {repo or 'not recorded'}, not "
                           f"{FILM_DEPTH_REPO} (Base and Large are non-commercial); its depth maps are not adopted")
@@ -99,6 +108,43 @@ class Source:
             if name.rsplit(".", 1)[0] == stem:
                 return sha
         return next((sha for name, sha in self.images.items() if name.rsplit(".", 1)[0] == stem), None)
+
+
+LICENCES = "licences.json"   # the owned-composition records beside a composed job's stems (compose.render, R6)
+
+
+def stems(src) -> list:
+    """The stem file names of a music job's recorded outputs."""
+    return sorted(n for n in src.files if Path(n).suffix.lower() in cue.STEM_EXTS)
+
+
+def composed_licence_problems(src) -> list:
+    """Why the locally composed stems of `src` may not be adopted ([] when they may): its licences.json must be the
+    file its import recorded (sha256), hold an owned-composition record for every stem, and every record's samples must
+    be the verified kit's (compose.check_kit() and the kit manifest's sha256s, read now, as `cue` re-verifies them)."""
+    if LICENCES not in src.files:
+        return [f"{LICENCES} is not among its recorded outputs (one owned-composition record per stem)"]
+    try:
+        path, _ = src.file(LICENCES)
+        records = json.loads(Path(path).read_text(encoding="utf-8"))
+    except Refused as e:
+        return [str(e)]
+    except (OSError, ValueError) as e:
+        return [f"{LICENCES} is unreadable ({e})"]
+    records = records if isinstance(records, dict) else {}
+    kit, kit_err = cue._kit_hashes()
+    out = [] if stems(src) else ["it has no stems on record"]
+    for name in stems(src):
+        rec = records.get(name)
+        if not isinstance(rec, dict):
+            out.append(f"{name}: no licence record in {LICENCES}")
+        elif cue.licence_ok(rec, local_music=True) != cue.OWNED_RULE:
+            out.append(f"{name}: the record lacks " + ", ".join(cue.owned_composition_missing(rec)))
+        else:
+            why = cue._composition_sample_problems(rec, kit_err, kit)
+            if why:
+                out.append(f"{name}: {why}")
+    return out
 
 
 def record_source(src_root: Path, job_row: dict, artifacts: list, job_json: dict, label: str) -> Source:

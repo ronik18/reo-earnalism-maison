@@ -1,14 +1,14 @@
 """ElevenLabs narration: take planning (`split-takes`) and the credit ledger (`eleven reserve|settle|status`).
 
-Owner decisions of 30 Nov 2026 (docs/superpowers/specs/2026-11-30-elevenlabs-narration-design.md): Subhajit narrates
-the Bengali titles and auditioned ElevenLabs voices speak the dialogue (§5.2); Sakshi alone, a little faster, the
-English ones; everything within the Creator plan's monthly credits, with no overage and a floor of 15,000 credits
+Owner decisions of 30 Nov 2026 (docs/superpowers/specs/2026-11-30-elevenlabs-narration-design.md): the roster's
+Bengali narrator narrates the Bengali titles and auditioned ElevenLabs voices speak the dialogue (§5.2); the English
+narrator alone, a little faster, the English ones; everything within the Creator plan's monthly credits, with no overage and a floor of 15,000 credits
 that is never spent (§6). Only the integration (root) session calls ElevenLabs; this module never does, and makes
 no network call at all.
 
 split-takes (§7): a scene is cut into takes, each a contiguous run of one voice and one speaker. A narrator run is
 cut at sentence or paragraph ends by `cut_narration` (passages.split_passages, rebalanced over the same ends): takes
-of min_s..max_s (20-45 s) at `cps` (10.6 measured characters per second for Subhajit), max_s hard, a shorter take
+of min_s..max_s (20-45 s) at `cps` (the narrator's measured characters per second, narrator_cps), max_s hard, a shorter take
 only where no cut keeps every part in range, never a piece under 8 s split off (joined up to 50 s). A dialogue run
 is one take, however short. A take never crosses a speaker change or a scene. Each take's text is the scene text
 exactly, so the takes joined with their `join_before` whitespace give the scene text back. Voices come from
@@ -58,7 +58,24 @@ PLAN_SCHEMA = "eav.takes-plan/1"
 CAST_VOICES_SCHEMA = "eav.cast-voices/1"
 LEDGER_SCHEMA = "eav.eleven-ledger/1"
 MODEL = "eleven_v3"
-MIN_S, MAX_S, CPS = 20.0, 45.0, 10.6     # design §7; 10.6 = Subhajit measured (§2.2); English: --cps 10.4
+MIN_S, MAX_S = 20.0, 45.0                 # design §7
+
+
+def narrator_cps(lang: str = "bn") -> float:
+    """The narrator's measured characters per second, read from the roster (<lang>.narrator.cps; design §2.2). A roster
+    without a positive number there is an error naming the file, never a typed default."""
+    try:
+        data = json.loads(Path(ROSTER).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise ValueError(f"cannot read the narrator cps from the roster {ROSTER} ({e})") from e
+    v = ((data.get(lang) or {}).get("narrator") or {}).get("cps") if isinstance(data, dict) else None
+    if not isinstance(v, (int, float)) or isinstance(v, bool) or not v > 0:
+        raise ValueError(f"{ROSTER} has no positive {lang} narrator cps (characters per second measured on the owner's "
+                         f"narrator takes); add \"cps\" to the {lang} narrator entry")
+    return float(v)
+
+
+CPS = narrator_cps("bn")                  # kept for callers; English reads narrator_cps("en")
 FLOOR = 15000                             # credits never spent (§6)
 MISMATCH = 0.02                           # settled credits vs billed characters (§6)
 MAX_ROUND = 3                             # at most three takes, then the owner (earnalism-voice.md:52-58)
@@ -162,12 +179,49 @@ def _cast(root, rec, plan):
     return data, _sha_file(path)
 
 
+AGE_BANDS = ("young", "adult", "elder")    # a roster voice's age band; there is no child voice (a child takes a young one)
+RIGHTS_KEYS = ("basis", "licence", "consent", "recorded_by")
+
+
+def _voice_entries(data: dict):
+    """(where, entry) of every narrator and gender slot of every language in a roster document."""
+    for lang, block in data.items():
+        if not isinstance(block, dict):
+            continue
+        if isinstance(block.get("narrator"), dict):
+            yield f"{lang}.narrator", block["narrator"]
+        for gender in cast_mod.GENDERS:
+            for i, v in enumerate(block.get(gender) or []):
+                if isinstance(v, dict):
+                    yield f"{lang}.{gender}[{i}]", v
+
+
+def check_roster_fields(data: dict, where=None) -> None:
+    """The optional traits, archetypes and rights of roster entries: a type error names the entry. A roster without
+    them is valid (nothing is required here; auto-cast alone decides what it can propose)."""
+    where = where or ROSTER
+    for at, v in _voice_entries(data):
+        if "traits" in v:
+            t = v["traits"]
+            if not isinstance(t, dict) or t.get("age") not in AGE_BANDS or not isinstance(t.get("register"), str):
+                raise ValueError(f"{where} {at}.traits must be {{age: one of {AGE_BANDS}, register: text}}")
+        if "archetypes" in v:
+            a = v["archetypes"]
+            if not isinstance(a, list) or not all(isinstance(x, str) and x.strip() for x in a):
+                raise ValueError(f"{where} {at}.archetypes must be a list of words")
+        if "rights" in v:
+            r = v["rights"]
+            if not isinstance(r, dict) or not all(isinstance(r.get(k), str) for k in RIGHTS_KEYS):
+                raise ValueError(f"{where} {at}.rights must give text for {', '.join(RIGHTS_KEYS)}")
+
+
 def _roster():
     if not Path(ROSTER).is_file():
         raise ValueError(f"the ElevenLabs voice roster {ROSTER} is missing (design §5.2, plan Task 5)")
     data = _read(ROSTER)
     if data.get("schema") != "eav.voices/2" or data.get("engine") != "elevenlabs":
         raise ValueError(f"{ROSTER} is not an eav.voices/2 ElevenLabs roster")
+    check_roster_fields(data)
     return data, _sha_file(ROSTER)
 
 
@@ -236,8 +290,10 @@ def assign_speakers(lines: list) -> dict:
     return out
 
 
-def assign_voices(root) -> dict:
-    """Write <root>/specs/cast-voices.json once (refused when it exists) and return it."""
+def assign_voices(root, confirmed=None) -> dict:
+    """Write <root>/specs/cast-voices.json once (refused when it exists) and return it. With `confirmed` (the owner's
+    confirmed cast proposal, resolved by the integration line) the speakers are the confirmed labels and the file
+    records the proposal's sha256; without it the speakers come from assign_speakers, as before."""
     root = Path(root)
     rec, plan, _ = _root_inputs(root)
     out = root / "specs" / "cast-voices.json"
@@ -248,10 +304,15 @@ def assign_voices(root) -> dict:
     if cast is None:
         raise ValueError(f"{cast_mod.cast_path(root)} is missing: a title without a cast is narrated by the "
                          "narrator voice alone and needs no cast-voices.json")
-    _, roster_sha = _roster()
+    roster, roster_sha = _roster()
+    lines = _character_lines(plan, cast)
     data = {"schema": CAST_VOICES_SCHEMA, "title_slug": rec["title_slug"],
-            "speakers": assign_speakers(_character_lines(plan, cast)),
-            "cast_sha256": cast_sha, "roster_sha256": roster_sha}
+            "speakers": assign_speakers(lines), "cast_sha256": cast_sha, "roster_sha256": roster_sha}
+    if confirmed is not None:
+        from . import autocast
+        data["speakers"] = autocast.confirmed_labels(confirmed, plan["language"], roster, roster_sha,
+                                                     {who for _, who, _, _ in lines})
+        data["cast_proposal_sha256"] = autocast.sha256(confirmed)
     _atomic_write(out, _dump(data))
     return data
 
@@ -366,15 +427,39 @@ def _balanced(run_text: str, cps: float, min_s: float, max_s: float) -> list:
     return out
 
 
-def split_takes(root, target: str, out, min_s=MIN_S, max_s=MAX_S, cps=CPS, title=None, author=None,
+def scene_takes(sc: dict, lang: str, cast_units: dict, voice_of, cps: float, min_s=MIN_S, max_s=MAX_S) -> list:
+    """The takes of one scene exactly as split_takes writes them (pure): each take's text, its `join_before` (the
+    whitespace between two takes, never voiced) and its `chars` (the characters an order bills). `voice_of(piece)` is
+    the voice label of a piece (narrator for every piece without a cast)."""
+    text, pieces = _pieces(sc, lang, cast_units)
+    takes, prev_end, n = [], 0, 0
+    for run in _runs(pieces, voice_of):
+        groups = _cut_run(text, run, cps, min_s, max_s) if run["voice"] == "narrator" else [run["pieces"]]
+        for g in groups:
+            n += 1
+            a, b = g[0]["start"], g[-1]["end"]
+            takes.append({"take_id": f"{sc['scene_id']}-t{n:02d}", "scene": sc["scene_id"],
+                          "voice": run["voice"], "role": run["role"], "speaker": run["speaker"],
+                          "spans": [{"unit_key": p["unit_key"], "segment": p["segment"]} for p in g],
+                          "join_before": text[prev_end:a], "text": text[a:b], "chars": b - a,
+                          "est_s": round((b - a) / cps, 1)})
+            prev_end = b
+    if "".join(t["join_before"] + t["text"] for t in takes) + text[prev_end:] != text:
+        raise ValueError(f"the takes of {sc['scene_id']} do not join back to its text")
+    return takes
+
+
+def split_takes(root, target: str, out, min_s=MIN_S, max_s=MAX_S, cps=None, title=None, author=None,
                 closing=None) -> dict:
     """Write <out>/<take_id>.txt, <out>/frames/{title,author,closing}.txt and <out>/takes-plan.json (refused when
     any of them exists) and return the plan."""
     root, out = Path(root), Path(out)
-    if not (0 < min_s <= max_s) or not cps > 0:
-        raise ValueError("--min-s, --max-s and --cps must be positive with min <= max")
     rec, plan, source = _root_inputs(root)
     lang = plan["language"]
+    if cps is None:                      # the narrator's measured rate for this title's language (roster)
+        cps = narrator_cps(lang)
+    if not (0 < min_s <= max_s) or not cps > 0:
+        raise ValueError("--min-s, --max-s and --cps must be positive with min <= max")
     scenes = _film_scenes(plan, target)
     cast, cast_sha = _cast(root, rec, plan)
     roster, roster_sha = _roster()
@@ -398,22 +483,7 @@ def split_takes(root, target: str, out, min_s=MIN_S, max_s=MAX_S, cps=CPS, title
 
     takes = []
     for sc in scenes:
-        text, pieces = _pieces(sc, lang, (cast or {}).get("units") or {})
-        prev_end, n = 0, 0
-        for run in _runs(pieces, voice_of):
-            groups = _cut_run(text, run, cps, min_s, max_s) if run["voice"] == "narrator" else [run["pieces"]]
-            for g in groups:
-                n += 1
-                a, b = g[0]["start"], g[-1]["end"]
-                takes.append({"take_id": f"{sc['scene_id']}-t{n:02d}", "scene": sc["scene_id"],
-                              "voice": run["voice"], "role": run["role"], "speaker": run["speaker"],
-                              "spans": [{"unit_key": p["unit_key"], "segment": p["segment"]} for p in g],
-                              "join_before": text[prev_end:a], "text": text[a:b], "chars": b - a,
-                              "est_s": round((b - a) / cps, 1)})
-                prev_end = b
-        mine = [t for t in takes if t["scene"] == sc["scene_id"]]
-        if "".join(t["join_before"] + t["text"] for t in mine) + text[prev_end:] != text:
-            raise ValueError(f"the takes of {sc['scene_id']} do not join back to its text")
+        takes += scene_takes(sc, lang, (cast or {}).get("units") or {}, voice_of, cps, min_s, max_s)
     labels = ["narrator"] + sorted({t["voice"] for t in takes} - {"narrator"})
     voices = {label: _roster_voice(roster, lang, label) for label in labels}
     frames = _frames(root, source, lang, title, author, closing)
@@ -595,10 +665,45 @@ def _this_month_usage(rows) -> float | None:
     return last["usage_after"] if last and str(last["settled_at"])[:7] == _now()[:7] else None
 
 
+def _bind_order(order, plan, plan_sha, plan_path, redo, found):
+    """(order document, its sha256, the --redo map to use) for `reserve(..., order=)`; ValueError, nothing written, for an
+    order make did not write (narrorder.load), another plan, title, edition, job draft or language, a script of a take
+    the order does not name, or a --redo that differs from the order's reasons. It only reads."""
+    from . import narrorder   # only an order-bound reserve imports it (narrorder imports this module)
+    doc, osha = narrorder.load(order)
+    tag = f"order {Path(order).name} ({osha[:12]})"
+    tp = doc["takes_plan"]
+    if tp["sha256"] != plan_sha:
+        raise ValueError(f"{tag} was made for takes plan {tp['sha256'][:12]}, but {plan_path} is {plan_sha[:12]}: the plan "
+                         "changed after the order; make writes a new order")
+    for k, want in (("title_slug", plan["title_slug"]), ("edition_id", plan["edition_id"]), ("job_draft", plan["job_draft"])):
+        have = tp["job_draft"] if k == "job_draft" else doc[k]
+        if have != want:
+            raise ValueError(f"{tag} is for {k} {have!r}, not {want!r}")
+    if plan.get("language") and plan["language"] != doc["lang"]:
+        raise ValueError(f"{tag} is for language {doc['lang']!r}, not {plan['language']!r}")
+    named = {t["take_id"]: t for t in doc["takes"]}
+    stray = sorted(e["take_id"] for e, _ in found if e["take_id"] not in named)
+    if stray:
+        raise ValueError(f"{tag} does not name {', '.join(stray)}, which has a tagged script: a take outside the order "
+                         "is never reserved")
+    want = {tid: t["reason"] for tid, t in named.items() if t["reason"] != "first"}
+    if redo and dict(redo) != want:
+        raise ValueError(f"--redo {dict(redo)} differs from the reasons of {tag} ({want}); leave --redo out and the "
+                         "order's reasons apply")
+    return doc, osha, want
+
+
 def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None, reset_confirmed=False,
-            monthly=None) -> dict:
+            monthly=None, order=None) -> dict:
     """Reserve one row per tagged script not yet generated; refused (ValueError, nothing written) as the module
-    docstring lists. Returns {"batch", "chars", "rows", "kept", "open", "remaining", "new"}."""
+    docstring lists. Returns {"batch", "chars", "rows", "kept", "open", "remaining", "new"}.
+
+    `order`: the path of a narration order make wrote (narrorder). It only narrows the reserve: the order's sha256 must be
+    the one recorded when it was written, its plan, title, edition and job draft this plan's, every take with a script one
+    it names at the round it names, the --redo reasons its own (omitted: the order's apply), and the batch's tagged
+    characters plus the order's rows still open at most its `max_credits`. Each new row carries `order_sha256`. Nothing is
+    issued or generated by it; without it this function is unchanged."""
     plan_bytes = Path(plan_path).read_bytes()
     plan = json.loads(plan_bytes)
     if plan.get("schema") != PLAN_SCHEMA:
@@ -611,6 +716,11 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None,
     redo = dict(redo or {})
     found = _scripts(plan, scripts)
     check_scripts(plan, found)
+    order_doc = order_sha = order_takes = None
+    if order is not None:
+        plan_sha0 = hashlib.sha256(plan_bytes).hexdigest()
+        order_doc, order_sha, redo = _bind_order(order, plan, plan_sha0, plan_path, redo, found)
+        order_takes = {t["take_id"]: t for t in order_doc["takes"]}
     model = plan.get("model") or MODEL
     want = []
     for entry, script in found:
@@ -651,6 +761,11 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None,
                                "ElevenLabs history, or release with --reason")
                 continue
             if any(r["key"] == key and r["status"] == "reserved" for r in same):
+                if order_doc and not any(r["key"] == key and r["status"] == "reserved" and r.get("order_sha256") == order_sha
+                                         for r in same):
+                    refused.append(f"{tid} is already reserved outside this order: release it before reserving it under "
+                                   f"order {Path(order).name}")
+                    continue
                 kept.append(tid)
                 continue
             done = [r for r in same if r["status"] == "generated"]
@@ -680,6 +795,10 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None,
                 continue
             else:
                 reason = "first"
+            if order_doc and rnd != order_takes[tid]["round"]:
+                refused.append(f"{tid} would be round {rnd}, but order {Path(order).name} names round "
+                               f"{order_takes[tid]['round']}")
+                continue
             released += [r for r in same if r["status"] == "reserved"]   # an edited script replaces its reservation
             new.append({"key": key, "title": plan["title_slug"], "edition_id": plan["edition_id"],
                         "source_revision": plan.get("source_revision"), "source_sha256": plan.get("source_sha256"),
@@ -700,6 +819,15 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None,
             raise ValueError(f"open reservations would be {open_now} credits, above the {remaining} remaining less "
                              f"the {FLOOR} floor ({remaining - FLOOR}); nothing was reserved. Reserve a smaller "
                              "batch, or wait for the monthly reset")
+        if order_doc:
+            held = sum(r["chars"] for r in rows if r.get("order_sha256") == order_sha and r["status"] in OPEN
+                       and id(r) not in gone)
+            if held + chars > order_doc["max_credits"]:
+                raise ValueError(f"order {Path(order).name} allows {order_doc['max_credits']} credits; this batch's {chars} "
+                                 f"tagged characters on top of the order's {held} already open would be {held + chars}: "
+                                 "nothing was reserved. Shorten the tags or ask make for a new order")
+            for r in new:
+                r["order_sha256"] = order_sha
         for b in blocked:
             b.update(status="explained", explanation=explain.strip(), explained_at=_now())
         n = max((b["batch"] for b in batches), default=0) + 1
@@ -814,9 +942,22 @@ def status(ledger) -> dict:
 
 
 # ------------------------------------------------------------------ CLI (cli.py holds only the parsers)
+def _confirmed_cast(root):
+    """The owner's confirmed cast proposal (the whole document, `chosen` applied) when the title has one, None when it
+    has no cast proposal (the speakers then come from assign_speakers, as before, or from an existing cast). A cast
+    that is only proposed is refused naming the owner's command: a proposal never casts anyone."""
+    from . import cli, makeinputs
+    rec = cli._record(root)
+    try:
+        doc = makeinputs.require(rec, rec.root, "cast", whole=True)
+    except makeinputs.Unconfirmed as e:
+        raise ValueError(f"{e}; owner runs: {e.command}") from None
+    return None if doc is None or (doc.get("proposed") or {}).get("source") == "existing" else doc
+
+
 def cmd_split_takes(args):
     if args.assign_voices:
-        data = assign_voices(args.root)
+        data = assign_voices(args.root, confirmed=_confirmed_cast(args.root))
         print(f"Wrote {Path(args.root) / 'specs' / 'cast-voices.json'}: "
               + ", ".join(f"{k} {v}" for k, v in sorted(data["speakers"].items(), key=lambda kv: kv[1])))
         return
@@ -835,7 +976,7 @@ def cmd_eleven(args):
     c = args.eleven_command
     if c == "reserve":
         r = reserve(args.ledger, args.plan, args.scripts, args.remaining, _redo(args.redo), args.explain,
-                    args.reset_confirmed, getattr(args, "monthly_credits", None))
+                    args.reset_confirmed, getattr(args, "monthly_credits", None), getattr(args, "order", None))
         kept = f"; {len(r['kept'])} reserved earlier and not issued, kept" if r["kept"] else ""
         print(f"Reserved {r['rows']} take(s) in batch {r['batch']}: {r['chars']} billed characters{kept}. Open "
               f"reservations {r['open']} of the {r['remaining']} remaining less the {FLOOR} floor.")

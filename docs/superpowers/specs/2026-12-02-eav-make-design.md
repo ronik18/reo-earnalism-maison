@@ -99,7 +99,7 @@ explainer) proves "any".
 | P3 | Style packs, auto-cast, score palette and arc | two packs produce different visual, voice and score plans for the same stub text |
 | P4 | Automatic narration quality loop (ASR, budgeted redo); shared visuals across `--langs` | a bn+en dry run shows one visual set and two voice sets |
 | P5 | Quality rubric review, trailer, reel and thumbnail derivation, Play-story bundle | the rubric report blocks a deliberately weak fixture |
-| P6 | Real pilots, owner-gated: ঠাকুর্দ্দা via `make` (bn, then en), then one non-book series | measured credits, CU, hours per finished minute recorded; fixes folded back |
+| P6 | Real pilots, owner-gated: ঠাকুর্দ্দা via `make` (bn, then en), then one non-book series. First a dry offline rehearsal (no provider calls); real-provider pilots are separate and need the owner's spend approval. | measured credits, CU, hours per finished minute recorded; fixes folded back |
 
 Sizing: P1 to P3 are about the size of the episodic Tasks 2 to 5 combined; P4 to P5 about half again; P6 depends on owner gates.
 Parallel work: P2 and P3 do not share files and can run as two builders; P1 first, because both depend on its state shape.

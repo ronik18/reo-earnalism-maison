@@ -3330,3 +3330,189 @@ def test_cue_feedback_command_records_immutably(tmp_path):
     assert code == 2 and "never changes narration" in out
     assert sorted(p.name for p in (audio / "feedback").iterdir()) == sorted([first.name, second.name])
     assert {p.name: sha256_file(p) for p in audio.iterdir() if p.is_file()} == before    # no mix written
+
+
+# ------------------------------------------------------------ Task 6: owner-verified `clearance` on init
+import glob as _glob
+import pytest as _pytest
+
+_REPO = Path(__file__).resolve().parents[4]
+_SRC_FIX = Path(__file__).resolve().parent / "fixtures" / "sources"
+_MAISON_SOURCES = sorted(_glob.glob(str(_REPO / "production" / "audiovisual" / "*" / "source.json"))
+                         + _glob.glob(str(Path(__file__).resolve().parent / "fixtures" / "make" / "*" / "source.json")))
+# frozen: today every Maison export on disk passes _validate_export
+_MAISON_EXPECT = {Path(f).parent.name: "pass" for f in _MAISON_SOURCES}
+_UNCLEARED_STOP = ("the revision carries no passing public-domain publication clearance; "
+                   "non-public-domain titles are out of scope for this skill",
+                   "Hold the title. Clear the Reader edition first (`earnalism-book-production`)")
+
+
+def test_maison_export_validation_unchanged():
+    assert len(_MAISON_SOURCES) >= 17
+    for f in _MAISON_SOURCES:
+        try:
+            got = cli._validate_export(Path(f))
+            outcome = "pass"
+        except cli.Stop as e:
+            got, outcome = None, f"stop: {e}"
+        assert outcome == _MAISON_EXPECT[Path(f).parent.name], f
+        assert got == json.loads(Path(f).read_text(encoding="utf-8"))
+
+
+def test_uncleared_maison_export_stop_text_unchanged(tmp_path):
+    src = tmp_path / "s.json"
+    src.write_text(json.dumps({**SOURCE, "public_domain_evidence": False}), encoding="utf-8")
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(src)
+    assert (e.value.args[0], e.value.next_action) == _UNCLEARED_STOP
+    src.write_text(json.dumps({k: v for k, v in SOURCE.items() if k != "public_domain_evidence"}), encoding="utf-8")
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(src)
+    assert (e.value.args[0], e.value.next_action) == _UNCLEARED_STOP
+
+
+@_pytest.fixture
+def cleared(tmp_path, monkeypatch):
+    """A text-adapter src.json whose clearance is verified against the fixture policy (copies in tmp)."""
+    import shutil
+    from eav import sourcerights, sources
+    d = tmp_path / "work"
+    shutil.copytree(_SRC_FIX, d)
+    monkeypatch.setattr(sourcerights, "POLICY", d / "policy.json")
+
+    def make(rights="rights-licence.json", edit=None):
+        p = d / rights
+        data = json.loads(p.read_text())
+        data["input_sha256"] = sources.input_sha256(d / "giant.md")
+        if edit:
+            edit(data)
+        p.write_text(json.dumps(data))
+        r = sources.build_text(d / "giant.md", slug="the-giant", language="en", rights_path=p,
+                               policy_path=d / "policy.json")
+        assert r["gate"]["status"] == "passed", r["gate"]
+        return sources.write_src(tmp_path / "root", r["doc"]), r["doc"], d
+    return make
+
+
+def test_clearance_owner_licence_accepted(cleared):
+    out, doc, _ = cleared()
+    assert doc["public_domain_evidence"] is False and doc["clearance"]["basis"] == "owner_licence"
+    assert cli._validate_export(out)["clearance"]["basis"] == "owner_licence"
+
+
+def test_clearance_tampered_refused(cleared):
+    out, doc, d = cleared()
+    ev = d / "rights-licence.json"
+    ev.write_text(ev.read_text().replace("fixture-owner", "someone-else"))   # the owner's file edited after build
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(out)
+    assert "evidence_sha256" in e.value.args[0] and e.value.args[0].startswith("no cleared source: ")
+    assert "references/sources.md" in e.value.next_action
+    ev.write_text(ev.read_text().replace("someone-else", "the-fixture-owner"))
+    (d / "evidence-pd.txt").write_text("a referenced file changed after the owner signed")
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(out)
+    assert "sha256" in e.value.args[0]
+
+
+def test_clearance_missing_region_refused(cleared, tmp_path):
+    out, doc, d = cleared()
+    doc["clearance"]["regions"] = doc["clearance"]["regions"][:-1]
+    out.write_text(json.dumps(doc), encoding="utf-8")
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(out)
+    assert "regions" in e.value.args[0]
+    # the owner's evidence itself missing a region is refused by the verifier too
+    pol = json.loads((d / "policy.json").read_text())
+    pol["whitelist"].append("BR")
+    (d / "policy.json").write_text(json.dumps(pol))
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(out)
+    assert "BR" in e.value.args[0]
+
+
+def test_pd_flag_without_pd_basis_refused(cleared):
+    out, doc, _ = cleared()
+    doc["public_domain_evidence"] = True
+    out.write_text(json.dumps(doc), encoding="utf-8")
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(out)
+    assert "does not match clearance basis" in e.value.args[0]
+
+
+def test_pd_basis_without_pd_flag_refused(cleared):
+    out, doc, _ = cleared("rights-pd.json")
+    assert doc["public_domain_evidence"] is True
+    doc["public_domain_evidence"] = False
+    out.write_text(json.dumps(doc), encoding="utf-8")
+    with _pytest.raises(cli.Stop):
+        cli._validate_export(out)
+
+
+def test_forged_clearance_refused(cleared):
+    out, doc, _ = cleared()
+    doc["clearance"]["basis"] = "owned_original"      # a forged basis the evidence does not carry
+    out.write_text(json.dumps(doc), encoding="utf-8")
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(out)
+    assert "owned_original" in e.value.args[0]
+    doc["clearance"] = {"schema": "eav.source-clearance/1", "basis": "public_domain"}
+    out.write_text(json.dumps(doc), encoding="utf-8")
+    with _pytest.raises(cli.Stop):
+        cli._validate_export(out)
+
+
+def test_clearance_sha_not_matching_input_refused(cleared):
+    out, doc, _ = cleared()
+    doc["adapter"]["input_sha256"] = "0" * 64
+    out.write_text(json.dumps(doc), encoding="utf-8")
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(out)
+    assert "adapter.input_sha256" in e.value.args[0]
+    doc["adapter"].pop("input_sha256")
+    out.write_text(json.dumps(doc), encoding="utf-8")
+    with _pytest.raises(cli.Stop):
+        cli._validate_export(out)
+    del doc["adapter"]
+    out.write_text(json.dumps(doc), encoding="utf-8")
+    with _pytest.raises(cli.Stop):
+        cli._validate_export(out)
+
+
+def test_clearance_with_unreadable_policy_refused(cleared, monkeypatch):
+    from eav import sourcerights
+    out, doc, d = cleared()
+    monkeypatch.setattr(sourcerights, "POLICY", d / "gone.json")
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(out)
+    assert "policy" in e.value.args[0]
+
+
+def test_init_records_clearance_and_kind(cleared, tmp_path):
+    out, doc, _ = cleared()
+    root = tmp_path / "title"
+    code, text = run("init", out, "--root", root, "--slug", "the-giant")
+    assert code == 0, text
+    rec = Record.load(root)
+    assert rec.data["title_slug"] == "the-giant"
+    s = rec.data["source"]
+    assert s["clearance"]["basis"] == "owner_licence" and s["adapter"]["id"] == "text"
+    assert s["public_domain_evidence"] is False
+    ev = [e for e in rec.data["events"] if e.get("stage", e.get("kind")) == "init" or "source_kind" in json.dumps(e)]
+    assert any("\"source_kind\": \"text\"" in json.dumps(e) for e in ev)
+
+
+def test_init_maison_record_unchanged(tmp_path):
+    src = Path(__file__).resolve().parent / "fixtures" / "make" / "the-selfish-giant" / "source.json"
+    root = tmp_path / "title"
+    code, text = run("init", src, "--root", root)
+    assert code == 0, text
+    rec = Record.load(root)
+    s = rec.data["source"]
+    exp = json.loads(src.read_text(encoding="utf-8"))
+    assert set(s) == {"edition_id", "revision_id", "content_sha256", "language", "rights",
+                      "public_domain_evidence", "state", "export_sha256"}
+    assert s["public_domain_evidence"] is True and s["export_sha256"] == sha256_file(src)
+    assert (s["edition_id"], s["revision_id"], s["content_sha256"]) == (
+        exp["edition_id"], exp["revision_id"], exp["content_sha256"])
+    assert any("\"source_kind\": \"maison_export\"" in json.dumps(e) for e in rec.data["events"])

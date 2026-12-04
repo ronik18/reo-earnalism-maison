@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import retime
+from . import languages, retime
 from .retime import SR
 from .take import TAG, strip_tags
 from .text import sentences
@@ -26,7 +26,7 @@ from .text import sentences
 # Narration rate, characters per second (spaces counted, tags not): about 120 words/min (the plan's default
 # narration rate) at ~6.5 characters per Bengali word with its space. A documented estimate, not a measurement:
 # no measured v4 take exists in the record yet; pass `cps` (CLI `--cps`) from the first real takes.
-CPS_BN = 13.0
+CPS_BN = languages.passage_cps("bn")
 MIN_S, MAX_S = 15.0, 30.0
 SEAM_S = 0.9            # room tone between two passages: the middle of the sentence pause (0.8-1.0 s)
 XF_S = 0.040            # crossfade at each join: the binding 30-50 ms (spec section 9, global constraints)

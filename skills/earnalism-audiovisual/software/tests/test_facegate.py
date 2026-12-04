@@ -539,5 +539,37 @@ class SceneFourteenEvidenceTests(unittest.TestCase):
         self.assertFalse([f for f in r["findings"] if f["kind"] == "double_pupil"])
 
 
+# ---- Task 12: the calibration note moved to references/calibration/face-thresholds.json "provenance"
+FROZEN_CALIBRATION = (
+    '28 Nov 2026, scene 14 v7: take f01s014-9p (the veiled mother, two pupils in her left eye) fails '
+    "in 53 of 61 sampled frames (0-106, the owner's 0:51 is about frame 55); its start still "
+    'pilot/v6/art/f01s014-9.png has the same double pupil (FLUX drew it, Wan kept it) and fails too; '
+    "takes 12a, 13s, 13t, 14x and the scene's other picked stills raise nothing; the pale cyan LED of "
+    'the original take 12a and of anchor-hem.png is a glow. False-positive sweep over 406 other '
+    'stills and pilot takes of both titles (r9 candidates, pilot clips): see '
+    'references/film-recipe.md. 28 Nov 2026 (hardening): the labelled scene 14 set '
+    'references/calibration/scene14-labels.json (9p, 9q, start still 9 and Selfish Giant '
+    'f01s002-2--c1 fail; the one-pupil still, 14y frames 66-70 and 9r frames 78-120 pass) is caught '
+    'with no false alarm by these thresholds (eav calibrate, '
+    'references/calibration/face-thresholds.json). Uncalibrated beyond that evidence.')
+
+
+class CalibrationNoteTest(unittest.TestCase):
+    def test_facegate_note_byte_identical(self):
+        self.assertEqual(facegate.calibration_note(), FROZEN_CALIBRATION)
+
+    def test_note_is_what_a_check_records(self):
+        with mock.patch.object(facegate, "_read_still", return_value=np.zeros((20, 20, 3), np.uint8)), \
+                tempfile.TemporaryDirectory() as t:
+            p = Path(t) / "x.png"
+            Image.new("RGB", (20, 20)).save(p)
+            self.assertEqual(facegate.check(p)["calibration"], FROZEN_CALIBRATION)
+
+    def test_calibration_record_still_matches_the_gate_code(self):
+        """The recorded code_sha256 follows facegate.py: an edit to the module must refresh the record."""
+        st = calibrate.status("face", dict(facegate.THRESHOLDS))
+        self.assertTrue(st["thresholds_calibrated"], st)
+
+
 if __name__ == "__main__":
     unittest.main()

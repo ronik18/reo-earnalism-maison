@@ -425,6 +425,48 @@ class GateTests(unittest.TestCase):
         self.assertIn("film --root", nxt)
         self.assertIn("--accept-score 71.0", nxt)
 
+    def low(self):
+        keys, _ = self.imported(score_on_import=False)
+        with mock.patch.object(quality, "score_narration", side_effect=lambda *a, **k: low_result(keys)):
+            self.assertEqual(run("score", "narration-x1", "--root", self.root)[0], 0)
+
+    def state(self):
+        rec = Record.load(self.root)
+        return rec, cli._quality_state(rec, cli._find(rec, "narration-x1"))
+
+    def test_planted_quality_accepted_event_is_ignored(self):
+        """Only an event the owner's --accept-score command wrote counts: no command or by, another by, an unknown
+        command, or a non-dict detail never accept a score."""
+        self.low()
+        rec, st = self.state()
+        self.assertFalse(st["accepted"])
+        base = {"job_id": "narration-x1", "score": st["score"], "takes_set_sha256": st["digest"]}
+        for extra in ({}, {"command": "film film-01"}, {"by": cli.QUALITY_ACCEPT_BY},
+                      {"command": "film film-01", "by": "owner"},
+                      {"command": "film film-01", "by": "make"},
+                      {"command": "score", "by": cli.QUALITY_ACCEPT_BY},
+                      {"command": "film film-01 --x", "by": cli.QUALITY_ACCEPT_BY},
+                      {"command": None, "by": None}, {"command": 7, "by": cli.QUALITY_ACCEPT_BY}):
+            rec.event("quality", "accepted", {**base, **extra})
+            rec, st = self.state()
+            self.assertFalse(st["accepted"], extra)
+
+    def test_real_accept_score_event_still_counts(self):
+        """Each command that writes the event through cli._quality_gate still counts, and records the by it checks."""
+        for command in ("film film-01", "bundle-audio", "preview", "bundle-audio --narration-only",
+                        "bundle-audio --narration-only --review"):
+            with self.subTest(command=command):
+                self.setUp()
+                self.low()
+                rec = Record.load(self.root)
+                job = cli._find(rec, "narration-x1")
+                self.assertFalse(cli._quality_state(rec, job)["accepted"])
+                cli._quality_gate(rec, job, argparse.Namespace(accept_score=62.5), command)
+                rec, st = self.state()
+                self.assertTrue(st["accepted"])
+                ev = [e for e in rec.data["events"] if (e["stage"], e["result"]) == ("quality", "accepted")][-1]
+                self.assertEqual((ev["detail"]["command"], ev["detail"]["by"]), (command, cli.QUALITY_ACCEPT_BY))
+
     def test_title_without_the_expressive_layer_is_never_gated(self):
         units = self.init_and_plan()
         self.write_cast(self.cast_doc(units, tone=False))

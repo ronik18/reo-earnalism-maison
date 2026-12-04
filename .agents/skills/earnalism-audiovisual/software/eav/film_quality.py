@@ -77,12 +77,12 @@ MERGE_GAP_S = 0.2       # events this close across analysis chunks are one event
 SOFT_RATIO = 0.35       # a still whose Laplacian variance is below this x the film's median is soft
 DARK_LUMA = 0.18        # a still darker than this (mean luminance 0-1) is a night shot: smooth, not soft;
                         # it is left out of the soft check (and its median) and a low one is a `listen`
-                        # (orchestrator ruling: f01s019-2 of bicharak was a false positive)
+                        # # calibration: references/calibration/provenance.json "film_quality.DARK_LUMA"
 STILL_MAX_UPSCALE = 1.5  # a still enlarged more than this to cover the film frame is flagged (calibrated: the stills spec is 1344x768, 1.41x for 1080p)
 CROP_MAX_LOSS = 0.30    # a still losing more than this share of its area to the aspect crop
 STILL_ZERO_SHARE = 0.10  # still checks lose all their points at 10% of the stills flagged
-SPAN_MAX_S = 20.0       # a still on screen longer than this needs another keyframe (orchestrator ruling:
-                        # the owner approved bicharak with stills of 13.6-19.3 s, median 16.2 s)
+SPAN_MAX_S = 20.0       # a still on screen longer than this needs another keyframe
+                        # # calibration: references/calibration/provenance.json "film_quality.SPAN_MAX_S"
 SPAN_MIN_S = 2.5        # a still on screen shorter than this flickers past
 SCENE_STATIC_MAX_S = 26.0  # a scene with no still change for longer than this
 PACING_ZERO_SHARE = 0.20   # pacing checks lose all their points at 20% of stills (or scenes)

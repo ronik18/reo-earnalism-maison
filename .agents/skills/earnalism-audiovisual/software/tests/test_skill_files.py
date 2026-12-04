@@ -377,3 +377,110 @@ class FinalFixWaveDocsTests(unittest.TestCase):
                        "film-score", "qc", "private review copy", "stage nothing on Maison", "video clearance",
                        "Yes, on Watch", "Cloudflare Stream", "full film", "public", "unsigned or long-lived R2 URL"):
             self.assertIn(phrase, row, phrase)
+
+
+class MakeDocsTests(unittest.TestCase):
+    def test_make_is_documented(self):
+        skill = (CANONICAL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("`make`", skill)
+        self.assertIn("(references/make.md)", skill)
+        self.assertLess(len(skill.splitlines()), 260)
+        ref = (CANONICAL / "references" / "make.md").read_text(encoding="utf-8")
+        for phrase in ("eav.make-state/1", "make-quote --record", "AI translation", "modal_title_cap_usd",
+                       "title-caps.json", "MONTHLY_CREDITS"):
+            self.assertIn(phrase, ref, phrase)
+
+
+    def test_closing_key_of_orchestrate_json_is_documented(self):
+        ref = " ".join((CANONICAL / "references" / "make.md").read_text(encoding="utf-8").split())
+        self.assertIn('### The `"closing"` key of `orchestrate.json`', ref)
+        for phrase in ('"closing"', "split-takes", "never invents", "--closing"):
+            self.assertIn(phrase, ref, phrase)
+
+class SourceDocsTests(unittest.TestCase):
+    def test_sources_are_documented(self):
+        skill = (CANONICAL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("references/sources.md", skill)
+        self.assertLess(len(skill.splitlines()), 260)
+        src = (CANONICAL / "references" / "sources.md").read_text(encoding="utf-8")
+        for phrase in ("eav.source-rights/1", "public_domain", "owner_licence", "owned_original",
+                       "contracts/publication-policy.json", "a URL is never a source", "rebase-source",
+                       "AI translation"):
+            self.assertIn(phrase, src, phrase)
+        mk = (CANONICAL / "references" / "make.md").read_text(encoding="utf-8")
+        for phrase in ('"text"', '"series"', "is_idle"):
+            self.assertIn(phrase, mk, phrase)
+
+
+class StylePackDocsTests(unittest.TestCase):
+    def test_style_packs_are_documented(self):
+        skill = (CANONICAL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("references/style-packs.md", skill)
+        self.assertLess(len(skill.splitlines()), 260)
+        doc = (CANONICAL / "references" / "style-packs.md").read_text(encoding="utf-8")
+        for phrase in ("eav.style-pack/1", "make-confirm", "a proposal is never a decision", "rights",
+                       "owned-composition", "AI translation"):
+            self.assertIn(phrase, doc, phrase)
+        mk = (CANONICAL / "references" / "make.md").read_text(encoding="utf-8")
+        for phrase in ("input_confirmed", "waiting.input", "make-confirm"):
+            self.assertIn(phrase, mk, phrase)
+
+
+class LanguagesDocsTests(unittest.TestCase):
+    def test_languages_documented(self):
+        skill = (CANONICAL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("references/languages.md", skill)
+        self.assertLess(len(skill.splitlines()), 260)
+        doc = (CANONICAL / "references" / "languages.md").read_text(encoding="utf-8")
+        for phrase in ("translations[lang]", "AI translation", "R13", "adopt", "never translated"):
+            self.assertIn(phrase, doc, phrase)
+        mk = (CANONICAL / "references" / "make.md").read_text(encoding="utf-8")
+        for phrase in ("eav.narration-order/1", "eleven reserve --order", "--accept-score", "waiting.lang",
+                       "held_no_text"):
+            self.assertIn(phrase, mk, phrase)
+
+
+class RubricAndPromoDocsTests(unittest.TestCase):
+    def _read(self, *parts):
+        return (CANONICAL.joinpath(*parts)).read_text(encoding="utf-8")
+
+    def test_rubric_and_promo_documented(self):
+        skill = self._read("SKILL.md")
+        self.assertIn("references/quality-rubric.md", skill)
+        self.assertIn("references/promo.md", skill)
+        self.assertLess(len(skill.splitlines()), 260)
+        rubric = " ".join(self._read("references", "quality-rubric.md").split())
+        for phrase in ("eav.rubric-report/1", "not_run", "make-review", "never waivable", "a proposal"):
+            self.assertIn(phrase, rubric, phrase)
+        promo = " ".join(self._read("references", "promo.md").split())
+        for phrase in ("eav.promo-draft/1", "AI translation", "soft", "nothing is uploaded", "R14"):
+            self.assertIn(phrase, promo, phrase)
+        make = " ".join(self._read("references", "make.md").split())
+        for phrase in ("waiting.review", "make/p5_aware", "make-review",
+                       "## The rubric and the promotional drafts (P5)"):
+            self.assertIn(phrase, make, phrase)
+
+    def test_every_rubric_item_is_listed_with_its_status(self):
+        import json
+        doc = json.loads(self._read("references", "quality-rubric.json"))
+        text = self._read("references", "quality-rubric.md")
+        rows = {}
+        for line in text.splitlines():
+            m = re.match(r"\| `([a-z_]+\.[a-z_]+)` \|", line)
+            if m:
+                rows[m.group(1)] = line
+        self.assertEqual(sorted(rows), sorted(i["id"] for i in doc["items"]))
+        for item in doc["items"]:
+            line = rows[item["id"]]
+            self.assertIn("blocking" if item["blocking"] else "advisory", line, item["id"])
+            self.assertIn("waivable" if item["waivable"] else "never waivable", line, item["id"])
+            for key in ("min", "max", "range", "target"):
+                if key in item:
+                    self.assertIn(item[key], line, item["id"])
+
+    def test_promo_docs_state_the_rules(self):
+        promo = " ".join(self._read("references", "promo.md").split())
+        for phrase in ("LETTERBOXED", "never burned in", "never cropped", "film-01", "G5", "G6", "never invents",
+                       "a hook only", "make-review --root R --slot promo", "blocked"):
+            self.assertIn(phrase, promo, phrase)
+

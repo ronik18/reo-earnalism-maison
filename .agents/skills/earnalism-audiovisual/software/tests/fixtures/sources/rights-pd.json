@@ -1,0 +1,35 @@
+{
+  "schema": "eav.source-rights/1",
+  "basis": "public_domain",
+  "by": "the-fixture-owner",
+  "quote": "I cleared this text as public domain in every active region.",
+  "at": "2026-12-02T09:00:00+00:00",
+  "input_sha256": "c905f2d1a77abbcbc29c399114a2ebdfe6113cd411bd35d9f18c1a6fd7944534",
+  "regions": {
+    "IN": {
+      "status": "public_domain"
+    },
+    "US": {
+      "status": "public_domain"
+    },
+    "GB": {
+      "status": "public_domain"
+    },
+    "SG": {
+      "status": "public_domain"
+    },
+    "PH": {
+      "status": "public_domain"
+    },
+    "TH": {
+      "status": "public_domain"
+    }
+  },
+  "evidence": [
+    {
+      "path": "evidence-pd.txt",
+      "sha256": "5b850b55f3f989bf4df8209883c5509c8101731783d4a3fef9f9f1f0d387e564",
+      "ref": "https://example.org/wilde-1888"
+    }
+  ]
+}

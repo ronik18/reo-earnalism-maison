@@ -3,6 +3,7 @@ bundle's episodes pair. Code only: nothing here calls a provider or the network.
 import copy
 import hashlib
 import json
+import os
 import subprocess
 from pathlib import Path
 from unittest import mock
@@ -1231,3 +1232,112 @@ def test_heading_refusal_with_jobs_built_names_rebase_source_and_its_exact_usage
     assert (f'python3 -m eav.cli rebase-source <corrected export.json> --root {root} '
             f'--reason "<why the text was corrected>"') in out
     assert f"eav.cli plan --root {root}" not in out
+
+
+# ------------------------------------------------------------------------------------------- F7: a derived lane's score
+def _tree(root):
+    return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(Path(root).rglob("*")) if p.is_file() and p.name != ".record.lock"}
+
+
+def _derived_pair(tmp_path, p6=True, wrong=lambda plan: ()):
+    """A source title (its shots scored, each row bound to its picture's sha256 and the opening shots marked hooks) and a
+    derived child root that adopted those pictures by sha256 and made no shot score of its own; `wrong` lists the keys
+    (a function of the child's episode plan) whose adopted picture is NOT the one the source scored."""
+    from eav import shotscore
+    for d in ("src", "child"):
+        (tmp_path / d).mkdir(parents=True)
+    s = _ep_title(tmp_path / "src")
+    src = s["root"]
+    pics = {}
+    for sid in s["sids"]:
+        doc = shotscore.read_scene(src, sid)
+        for key, row in doc["shots"].items():
+            pics[key] = hashlib.sha256(f"the picture of {key}".encode()).hexdigest()
+            row["inputs_sha256"] = {"media": pics[key]}
+        shotscore.write_scene(src, sid, doc["shots"], 1)
+    if p6:
+        Record.load(src).event("make", "p6_aware", {})
+    c = _ep_title(tmp_path / "child")
+    child = c["root"]
+    import shutil
+    shutil.rmtree(child / "quality" / "shots")   # a derived film makes no shot of its own
+    raw = json.loads((child / "record.json").read_text(encoding="utf-8"))
+    raw["source"]["derived_from"] = {"root": os.path.relpath(src, child)}
+    (child / "record.json").write_text(json.dumps(raw), encoding="utf-8")
+    rec = Record.load(child)
+    wrong = set(wrong(c["plan"]))
+    for sid in c["sids"]:
+        files, binding = [], {}
+        for n in (1, 2, 3):
+            key = f"{sid}-{n}"
+            f = tmp_path / "media" / f"{key}.png"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(f"the picture of {key}".encode() if key not in wrong else b"another picture")
+            sha = hashlib.sha256(f.read_bytes()).hexdigest()
+            files.append((f, f"{key}--c1.png", sha, key, None))
+            binding[key] = {"source": {"origin": "record", "job_id": "src-stills", "file": f.name, "sha256": sha}}
+        jid = f"adopt-{sid}-stills-0"
+        cli._adopt_write(rec, "film-01", sid, jid, "stills", {"schema": "earnalism.audiovisual-adoption.v1",
+                         "job_id": jid, "kind": "stills", "target": "film-01", "scene": sid,
+                         "binding": {"stills": binding}}, files, {})
+    return s, c
+
+
+def test_a_derived_lane_scores_the_adopted_shots_from_the_source_scores(tmp_path):
+    s, c = _derived_pair(tmp_path)
+    src_doc = _scored(s)
+    before = _tree(s["root"])
+    doc = _scored(c)
+    assert _tree(s["root"]) == before   # the source root is read, never written
+    for mine, theirs in zip(doc["episodes"], src_doc["episodes"]):
+        assert mine["E1"]["checks"]["hook"]["points"] == 10 and mine["E2"]["checks"]["strength"]["points"] == 10
+        assert mine["total"] == theirs["total"]
+    assert doc["score"] == src_doc["score"] and doc["passed"]
+    assert doc["shot_score_report_sha256"] is None   # the child has no shot score file of its own
+    assert len(doc["adopted_shot_scores_sha256"]) == 64
+    again = episodes.score_path(c["root"], 1).read_bytes()
+    _scored(c)
+    assert episodes.score_path(c["root"], 1).read_bytes() == again   # deterministic
+
+
+def test_a_derived_lane_never_borrows_a_score_of_another_picture(tmp_path):
+    keys = lambda plan: (f"{plan['episodes'][0]['scenes'][0]}-1", f"{plan['episodes'][1]['scenes'][-1]}-3")
+    s, c = _derived_pair(tmp_path, wrong=keys)
+    first, peak = keys(c["plan"])
+    doc = _scored(c)
+    e1, e2 = doc["episodes"][0], doc["episodes"][1]
+    assert e1["E1"]["checks"]["hook"]["points"] == 0
+    assert any(first in f and "not the picture the source scored" in f for f in e1["findings"])
+    assert e2["E2"]["checks"]["strength"]["points"] == 0
+    assert any(peak in f and "not the picture the source scored" in f for f in e2["findings"])
+    assert doc["episodes"][2]["E1"]["checks"]["hook"]["points"] == 10   # the matched shots keep their source score
+
+
+def test_a_derived_lane_of_a_title_before_p6_keeps_its_unscored_shots(tmp_path):
+    s, c = _derived_pair(tmp_path, p6=False)
+    doc = _scored(c)
+    for e in doc["episodes"]:
+        assert e["E1"]["checks"]["hook"]["points"] == 0 and e["E2"]["checks"]["strength"]["points"] == 0
+        assert e["E1"]["checks"]["hook"]["detail"] == "the opening shot has no score or review"
+    assert "adopted_shot_scores_sha256" not in doc
+
+
+def test_a_changed_source_score_makes_the_derived_episode_score_stale(tmp_path):
+    from eav import shotscore
+    s, c = _derived_pair(tmp_path)
+    _scored(c)
+    sid = s["sids"][0]
+    doc = shotscore.read_scene(s["root"], sid)
+    doc["shots"][f"{sid}-1"]["hook"] = False
+    shotscore.write_scene(s["root"], sid, doc["shots"], 1)
+    code, out = _approve(c)
+    assert code == 2 and "stale" in out and "adopted_shot_scores_sha256" in out
+
+
+def test_an_adopted_wan_chain_is_matched_as_shot_score_binds_a_take():
+    from eav import shotscore
+    a, b = "a" * 64, "b" * 64
+    assert episodes._chain_sha([a]) == a
+    assert episodes._chain_sha([a, b]) == shotscore._sha_text(f"{a}\n{b}")
+    assert episodes._chain_sha([]) is None and episodes._chain_sha([a, None]) is None

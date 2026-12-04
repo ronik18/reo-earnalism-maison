@@ -972,3 +972,52 @@ def test_status_names_a_bad_stills_candidates_value(tmp_path):
     (root / "orchestrate.json").write_text(json.dumps({**cfg, "stills_candidates": 9}), encoding="utf-8")
     state, text = cli.scene_state(cli.Record.load(root), root, 1, "f01s014")
     assert state == "stills_build" and "stills_candidates" in text and "not 9" in text, text
+
+
+# R13 (Task 9): a derived language's media coverage check; absent unless `shared` is given
+def test_check_without_shared_is_what_it_was():
+    sp = _plan()
+    assert shotplan.check(sp, shared=None) == shotplan.check(sp)
+    assert shotplan.check(sp, for_job=True, wan_limit=1, shared=None) == shotplan.check(sp, for_job=True, wan_limit=1)
+    assert all(c != "R13" for c, _ in shotplan.check(sp))
+    assert "R13" not in shotplan.validate(sp)
+
+
+def test_plan_shots_passes_shared_only_in_a_derived_root(tmp_path, monkeypatch):
+    import types
+    from eav import langedit
+    rec = types.SimpleNamespace(root=tmp_path / "title" / "langs" / "en")
+    rec.root.mkdir(parents=True)
+    assert cli._shared_media(rec, 1, "s1") is None                       # no source.json: a source root
+    (rec.root / "source.json").write_text(json.dumps({"edition_id": "e"}), encoding="utf-8")
+    assert cli._shared_media(rec, 1, "s1") is None                       # a source root's export names no parent
+    (rec.root / "source.json").write_text(json.dumps({"derived_from": {"root": "../.."}}), encoding="utf-8")
+    seen = []
+    monkeypatch.setattr(cli, "_record", lambda root: seen.append(Path(root)) or types.SimpleNamespace(root=Path(root)))
+    monkeypatch.setattr(langedit, "parent_media", lambda r, film, sid: {"film": film, "sid": sid, "root": r.root})
+    got = cli._shared_media(rec, 2, "s1")
+    assert got == {"film": 2, "sid": "s1", "root": (tmp_path / "title").resolve()}
+    monkeypatch.setattr(langedit, "parent_media", lambda *a: (_ for _ in ()).throw(langedit.MissingMedia("no still")))
+    with pytest.raises(cli.Stop, match="R13 cannot be checked"):
+        cli._shared_media(rec, 2, "s1")
+
+
+def test_plan_shots_cli_in_a_derived_root_refuses_to_approve_uncovered_shots(tmp_path, monkeypatch):
+    root, run = _title(tmp_path)
+    sp = _plan()
+    need = shotplan.render_frames(sp["shots"])
+    wans = shotplan.wan_shots(sp)
+    media = lambda frames: {s["n"]: {"motion": s["motion"], "still": None if s["motion"] == "wan" else {"sha256": "1" * 64},
+                                     "depth": {"sha256": "2" * 64}, "clip": {"frames": frames(s["n"])} if s["motion"] == "wan" else None}
+                            for s in sp["shots"]}
+    monkeypatch.setattr(cli, "_shared_media", lambda rec, film, sid: media(lambda n: need[n] - 24))   # one second short
+    code, out = run("plan-shots", "--root", root, "--film", 1, "--scene", "f01s014", "--approve", "--by", "claude",
+                    "--reviewer", "rev")
+    assert code != 0 and "R13" in out and f"wan shot {wans[0]}" in out, out
+    assert "approved" not in json.loads((root / "film" / "film-01" / "shots" / "f01s014.json").read_text(encoding="utf-8")) \
+        if (root / "film" / "film-01" / "shots" / "f01s014.json").is_file() else True
+    monkeypatch.setattr(cli, "_shared_media", lambda rec, film, sid: media(lambda n: need[n] + shotplan.CHAIN_MARGIN))
+    code, out = run("plan-shots", "--root", root, "--film", 1, "--scene", "f01s014", "--approve", "--by", "claude",
+                    "--reviewer", "rev")
+    assert code == 0 and "R13" not in out, out
+    assert "approved" in json.loads((root / "film" / "film-01" / "shots" / "f01s014.json").read_text(encoding="utf-8"))

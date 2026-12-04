@@ -49,7 +49,8 @@ MAX_REGIONS = 6
 STRENGTH_RANGE = (0.5, 1.0)
 # Edit (owner 2026-11-25, free test on Colab Pro): an instruction-following image editor repairs
 # held shots the open text-to-image models drew wrong (a child widow given a bindi or looking too
-# young, a judge with a beard, the Giant at the wrong scale, snow inside rooms). Qwen-Image-Edit-2511
+# young, a beard on a character who has none, a figure at the wrong scale, snow inside rooms;
+# calibration: references/calibration/provenance.json "colab_jobs.EDIT_EXAMPLES"). Qwen-Image-Edit-2511
 # (Hub card `license: apache-2.0`, ~20.4B params, diffusers QwenImageEditPlusPipeline) takes the
 # still to edit first, then up to two reference images, and has a real negative prompt with
 # true_cfg_scale. Its revision is resolved and recorded at run time; the notebook re-reads the card
@@ -130,8 +131,9 @@ FILM_NEGATIVE = ("photorealistic, 3D render, CGI, text, logo, watermark, extra f
                  "pan, flicker")
 
 # Owner 2026-11-24: one look for every book's stills, the 2D animated feature-film illustration
-# of the বিচারক stills he chose. Appended to every stills prompt by the job builder (prompts carry
-# content, period, palette and light only); a prompt asking for another look is refused.
+# the owner chose. Appended to every stills prompt by the job builder (prompts carry content, period,
+# palette and light only); a prompt asking for another look is refused.
+# calibration: references/calibration/provenance.json "colab_jobs.HOUSE_STYLE"
 HOUSE_STYLE = ("Earnalism house style: 2D animated feature-film illustration, clean confident line art, "
                "soft cel shading with gentle painterly gradients, expressive faces with eyes proportioned "
                "to age, consistent character designs, cinematic composition, clean image edges and plain "
@@ -1004,10 +1006,8 @@ def narration_units(spec: dict) -> list:
 
 
 T5_MAX = 256  # FLUX.1-schnell's T5 limit: tokens past it are cut (the stills template says the same)
-# Refuse above this estimate, well under T5_MAX: calibrated on the six recorded truncated stills jobs
-# (bicharak r8-house, r9, r10, pilot2, pilot4, pilot5), whose truncated prompts all estimate 188 or more
-# with estimate_t5_tokens, against the clean pilot6 prompt at 178. Some clean prompts (up to ~207 on the
-# older estimate) must now be shortened; that is the intended cost.
+# Refuse above this estimate, well under T5_MAX: calibrated on recorded truncated and clean stills jobs.
+# calibration: references/calibration/provenance.json "colab_jobs.T5_ESTIMATE_LIMIT"
 T5_ESTIMATE_LIMIT = 180
 
 
@@ -1052,6 +1052,25 @@ def job_items(kind: str, spec: dict) -> int:
     if kind == "sfx":          # one search per sound name
         return len(_film_sfx(spec))
     return len(spec.get("shots" if kind == "reel_clips" else "items") or [])
+
+
+def _confirmed_pack(record):
+    """{id, version, sha256, prefix} of the style pack the owner confirmed for this title, None when the title has
+    no style pack proposal. ValueError (naming the owner's make-confirm command) when a pack is proposed and not
+    confirmed: a proposal is never used. The makeinputs import is local (it imports the cli, which imports this)."""
+    root = getattr(record, "root", None)
+    if root is None:
+        return None
+    from . import makeinputs
+    try:
+        doc = makeinputs.require(record, root, "style_pack")
+    except makeinputs.Unconfirmed as e:
+        raise ValueError(f"{e}; owner runs: {e.command}") from None
+    if doc is None:
+        return None
+    d = doc["definition"]
+    return {"id": doc["pack"], "version": d["version"], "sha256": doc["sha256"],
+            "prefix": d["visual"]["prompt_prefix"]}
 
 
 def _check_prompt(kind: str, key, prompt) -> None:
@@ -1551,7 +1570,7 @@ def _period_check(record, spec: dict) -> dict:
     bible_path = record.root / "specs" / "world-bible.json"
     bible = json.loads(bible_path.read_text(encoding="utf-8")) if bible_path.is_file() else {}
     period = periodcheck.period_of(bible, lexicon)
-    texts = periodcheck.bible_texts(bible)
+    texts = periodcheck.bible_texts(bible, lexicon)
     texts.update({f"prompt:{s['key']}": s["prompt"] for s in spec["items"]})
     findings = periodcheck.check(texts, lexicon, period)
     open_ = periodcheck.refuse_unless_overridden(findings, record.root)
@@ -1666,6 +1685,7 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
     if kind == "stills":
         _check_model(kind, spec, STILLS_REPO)
         items, files = [], {}
+        pack = _confirmed_pack(record)      # None for a title with no style pack proposal: the prompts are as before
         for s in spec["items"]:
             clash = [w for w in STYLE_CONFLICTS if w in s["prompt"].lower()]
             if clash:
@@ -1675,6 +1695,8 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
                 raise ValueError(f"stills key {s['key']!r} ends like a candidate file (--cN); "
                                  "use candidates instead")
             prompt = s["prompt"].rstrip() + " " + HOUSE_STYLE
+            if pack:     # the owner's confirmed pack: prefix, then the content, then the house style
+                prompt = pack["prefix"] + " " + prompt
             tokens = estimate_t5_tokens(prompt)  # look_first reorders the same tokens
             if tokens > T5_ESTIMATE_LIMIT:
                 raise ValueError(f"stills prompt {s['key']!r} (with the house style) is about {tokens} tokens "
@@ -1701,7 +1723,9 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
         if not items:
             raise ValueError("no stills requested")
         period_check = _period_check(record, spec)
-        return {"payload": {"items": items, **_scenes_payload(spec)}, "files": files, "repo": STILLS_REPO,
+        return {"payload": {"items": items, **_scenes_payload(spec),
+                            **({"style_pack": {k: pack[k] for k in ("id", "version", "sha256")}} if pack else {})},
+                "files": files, "repo": STILLS_REPO,
                 "revision": "resolved-at-run-time", "steps": STILLS_STEPS, "compute": compute,
                 "period_check": period_check}
     if kind == "music":
@@ -1942,6 +1966,10 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
     """
     if kind not in KINDS:
         raise ValueError(f"unknown job kind: {kind!r}")
+    if kind == "music" and spec.get("route") == "local":     # composed on this machine: no reservation, no notebook
+        if chunk is not None or replace is not None or redo is not None:
+            raise ValueError("a local music job is never chunked, replaced or redone")
+        return _build_local_music(record, spec, Path(out))
     if (chunk is not None or replace is not None) and kind not in CHUNKED_KINDS:
         raise ValueError(f"{kind} jobs are never chunked")
     title = record.data["title_slug"]
@@ -2032,6 +2060,57 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
     return {"job_id": job_id, "notebook": result["notebook"],
             "inputs_zip": result["inputs_zip"], "manifest": result["manifest"],
             "forecast_units": units}
+
+
+def _build_local_music(record, spec: dict, out: Path) -> dict:
+    """The inert bundle of a locally composed music job (compose.COMPOSER, route "local"): inputs.zip with job.json
+    (the arc and the scene, so the inputs hash binds them) and build-manifest.json, no notebook and no ledger entry
+    (0 CU, 0 gpu seconds). The record's colab_job artifact is the build manifest. compose.render writes the outputs."""
+    from . import compose
+    title = record.data["title_slug"]
+    job_id = spec.get("job_id") or new_job_id("music")
+    if not _SAFE.fullmatch(job_id) or not _SAFE.fullmatch(title):
+        raise ValueError("job_id and title slug must be lowercase letters, digits and hyphens")
+    try:
+        out.resolve().relative_to(record.root.resolve())
+    except ValueError:
+        raise ValueError("out must be inside the record root") from None
+    sid, seconds, arc = spec.get("scene"), spec.get("seconds"), spec.get("arc")
+    compose.check_arc(arc, sid, seconds)
+    job_dir = out / job_id
+    if job_dir.exists():
+        raise FileExistsError(f"bundle already exists: {job_dir}")
+    items = [{"key": key, "role": role, "seed": int(arc["motif"]["seed"]) + k, "duration_s": float(seconds)}
+             for k, (role, key) in enumerate(compose.stem_keys(arc, sid).items())]
+    compute = {"cu": 0, "gpu_seconds": 0}
+    kit_sha = hashlib.sha256((compose.KIT / "manifest.json").read_bytes()).hexdigest()
+    job_json = {"schema": JOB_SCHEMA, "kind": "music", "job_id": job_id, "title": title, "model": compose.COMPOSER,
+                "repo": compose.COMPOSER, "route": "local", "runner": "local", "compute": compute, "scene": sid,
+                "seconds": float(seconds), "items": items, "arc": arc, "edges": list(spec.get("edges") or []),
+                "kit": {"manifest_sha256": kit_sha}}
+    archive = _zip_bytes({"job.json": (json.dumps(job_json, indent=2, sort_keys=True) + "\n").encode("utf-8")})
+    zip_sha = hashlib.sha256(archive).hexdigest()
+    manifest = {"schema": "earnalism.audiovisual-build.v1", "job_id": job_id, "kind": "music", "title": title,
+                "inputs_sha256": zip_sha, "model": {"repo": compose.COMPOSER, "revision": f"kit:{kit_sha}"},
+                "route": "local", "runner": "local", "compute": compute, "authority_created": False}
+    job_dir.mkdir(parents=True)
+    paths = {"inputs_zip": job_dir / "inputs.zip", "manifest": job_dir / "build-manifest.json"}
+    paths["inputs_zip"].write_bytes(archive)
+    paths["manifest"].write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    artifacts = list(record.data["artifacts"])
+    try:
+        record.add_artifact("colab_job", paths["manifest"], {
+            "job_id": job_id, "job_kind": "music", "forecast_units": 0.0, "route": "local",
+            "month": datetime.now(timezone.utc).strftime("%Y-%m"),
+            "inputs_zip": paths["inputs_zip"].resolve().relative_to(record.root.resolve()).as_posix(),
+            "manifest": paths["manifest"].resolve().relative_to(record.root.resolve()).as_posix()})
+    except BaseException:
+        shutil.rmtree(job_dir, ignore_errors=True)
+        record.data["artifacts"] = artifacts
+        raise
+    record.event("job", "built", {"job_id": job_id, "kind": "music", "forecast_units": 0.0, "route": "local"})
+    return {"job_id": job_id, "notebook": str(paths["manifest"]), "inputs_zip": str(paths["inputs_zip"]),
+            "manifest": str(paths["manifest"]), "forecast_units": 0.0}
 
 
 def resume_notebook(notebook: Path, out: Path, deadline_s: float, resume_id: str, keys: list,
