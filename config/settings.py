@@ -442,7 +442,7 @@ def _paid_markets(raw):
         if not code:
             continue
         if code not in _MARKET_TABLE:
-            raise ImproperlyConfigured(f'MAISON_PAID_MARKETS lists {code!r}, which has no paid market (IN, US, GB)')
+            raise ImproperlyConfigured(f'MAISON_PAID_MARKETS lists {code!r}, which has no paid market (' + ', '.join(_MARKET_TABLE) + ')')
         if code not in codes:
             codes.append(code)
     return tuple(codes)
@@ -450,7 +450,7 @@ MAISON_PAID_MARKETS = _paid_markets(os.getenv('MAISON_PAID_MARKETS', 'IN,US,GB')
 # Paddle (spec 4.1, 7): merchant of record for US/GB only, sandbox until a later owner instruction. Disabled by default;
 # config.payments refuses startup for a typo in PADDLE_ENV, live without approval, or an enabled but incomplete setup.
 from billing.markets import PADDLE_PASS_CODES as _PADDLE_PASS_CODES
-from .payments import validate_paddle, validate_qualifiers
+from .payments import validate_paddle, validate_qualifiers, validate_xendit
 PADDLE_ENABLED = bool_setting('PADDLE_ENABLED', False)
 PADDLE_ENV = os.getenv('PADDLE_ENV', 'sandbox')
 PADDLE_API_KEY = os.getenv('PADDLE_API_KEY', '')
@@ -463,8 +463,24 @@ except (TypeError, ValueError) as exc:
     raise ImproperlyConfigured('PADDLE_PRICE_IDS must be a JSON object of offer code to Paddle price id') from exc
 validate_paddle(PADDLE_ENABLED, PADDLE_ENV, PADDLE_API_KEY, PADDLE_CLIENT_TOKEN, PADDLE_WEBHOOK_SECRETS, PADDLE_PRICE_IDS,
                 PADDLE_LIVE_APPROVED, [code for market in MAISON_PAID_MARKETS for code in _PADDLE_PASS_CODES.get(market, ())])
+# Xendit (SG/PH/TH; owner decision, processor not merchant of record): disabled by default, sandbox ("test") until the
+# owner approves live. Prices and per-market tax are owner-supplied JSON and are never defaulted; config.payments refuses
+# startup for a typo, live without approval, a listed market without them, or an enabled but incomplete setup.
+XENDIT_ENABLED = bool_setting('XENDIT_ENABLED', False)
+XENDIT_MODE = os.getenv('XENDIT_MODE', 'test')
+XENDIT_SECRET_KEY = os.getenv('XENDIT_SECRET_KEY', '')
+XENDIT_PUBLIC_KEY = os.getenv('XENDIT_PUBLIC_KEY', '')
+XENDIT_CALLBACK_TOKENS = tuple(v for v in [os.getenv('XENDIT_CALLBACK_TOKEN', ''), os.getenv('XENDIT_PREVIOUS_CALLBACK_TOKEN', '')] if v)
+XENDIT_LIVE_APPROVED = bool_setting('XENDIT_LIVE_APPROVED', False)
+try:
+    XENDIT_PASS_PRICES = json.loads(os.getenv('XENDIT_PASS_PRICES', '{}'))
+    XENDIT_TAX = json.loads(os.getenv('XENDIT_TAX', '{}'))
+except (TypeError, ValueError) as exc:
+    raise ImproperlyConfigured('XENDIT_PASS_PRICES and XENDIT_TAX must be JSON objects') from exc
+validate_xendit(XENDIT_ENABLED, XENDIT_MODE, XENDIT_SECRET_KEY, XENDIT_PUBLIC_KEY, XENDIT_CALLBACK_TOKENS, XENDIT_LIVE_APPROVED,
+                XENDIT_PASS_PRICES, XENDIT_TAX, MAISON_PAID_MARKETS)
 # Staff qualifier accounts for the sandbox runs only (spec 6, C9; owner answer O3): casefolded emails, refused in live mode.
-MAISON_SANDBOX_QUALIFIERS = validate_qualifiers(os.getenv('MAISON_SANDBOX_QUALIFIERS', ''), PADDLE_ENV, RAZORPAY_MODE)
+MAISON_SANDBOX_QUALIFIERS = validate_qualifiers(os.getenv('MAISON_SANDBOX_QUALIFIERS', ''), PADDLE_ENV, RAZORPAY_MODE, XENDIT_MODE)
 if RAZORPAY_ENABLED:
     if not RAZORPAY_KEY_ID.startswith('rzp_'+RAZORPAY_MODE+'_') or not RAZORPAY_KEY_SECRET or not RAZORPAY_WEBHOOK_SECRETS or not MERCHANT_ENTITY_CONFIG_VERSION:
         raise ImproperlyConfigured('Enabled Razorpay requires matching keys, webhook secret and merchant configuration')
