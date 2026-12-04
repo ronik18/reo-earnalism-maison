@@ -66,3 +66,12 @@ Structure patterns seen in the transcripts (evidence, not proven causes of succe
 7. Sponsor/merch placed as a story beat or after the payoff; Pass CTA should follow the same rule.
 Risk: Kurzgesagt's newest video attacks AI-made "slop"; Earnalism films are AI-assisted. Position as human-directed, researched,
 credited and honestly labelled; never as fast or automatic.
+
+## Interactivity (owner, 4 Dec 2026: "the interactiveness in the video content also matters a lot") - PROPOSAL, scope not yet approved
+Two surfaces, different tools:
+- YouTube (no custom player): chapters, a predict-then-reveal question at the hook ("where do YOU think the photons go?", seen in the
+  Carter Studios reference), a pinned comment prompt per video, cards and end screens to the next episode, polls on the Community tab.
+- Maison site player (owned, no algorithm; already has the episode rail, countdown, recap, Watch/Listen/Read handover that keeps the
+  place): add checkpoint questions in tutorials, tap-a-word glossary and meaning in Bengali/English, a chapter map, speed and
+  caption controls, "continue where I stopped", and a "read this scene" jump. Anything that changes player behaviour is a design
+  change and needs owner approval first; interactive extras are candidate Pass benefits, not promised.
