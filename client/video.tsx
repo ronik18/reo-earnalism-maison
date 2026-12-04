@@ -200,7 +200,7 @@ export function FilmPlayer({boot, start, onPlace, embedded = false, heading, cov
     if (!source) return;
     const sdk: StreamPlayerAPI | undefined = source.film ? video.current || undefined : iframe.current && factory.current ? factory.current(iframe.current) : undefined;
     if (!sdk) return;
-    player.current = sdk; sdk.controls = true; swapping.current = false;
+    player.current = sdk; sdk.controls = !source.film; swapping.current = false;
     restorationPending.current=true;
     const restoration=streamRestoration(sdk,source.at,source.resume,
       ()=>mounted.current && generation.current===source.generation,
