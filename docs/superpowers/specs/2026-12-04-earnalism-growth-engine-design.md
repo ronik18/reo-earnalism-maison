@@ -51,3 +51,18 @@ from proven channels. It binds nothing until the owner approves it; the lane tha
 ## Gates
 Owner approves this design; owner picks reference videos; first real run is ঠাকুর্দ্দা, judged against the pack. Spending still
 goes through the Modal/ElevenLabs/Colab routes and caps already recorded.
+
+## Reference findings (owner's 8 picks; transcripts + metadata via vidIQ, 4 Dec 2026)
+Read: transcripts of Kurzgesagt x3, Lessons from the Screenplay (Soul), Carter Studios (photons), LEMMiNO; metadata and thumbnails
+of all. NOT assessed: animation, visual UX, music and mix (no video or audio was watched); Aranyak (no captions, not analysed).
+Structure patterns seen in the transcripts (evidence, not proven causes of success):
+1. Cold open on the strongest fact or a relatable moment in the first 10-15 s, then a stated promise and stakes by ~0:35-0:50.
+2. One recurring explanatory device per concept: an analogy (tap and bucket, water tower, King Midas) plus one concrete number.
+3. Named chapters or act cards every 3-6 min (AI video: 5 cards; LEMMiNO: 22 chapters), with a re-hook at each ("Two very different
+   versions of Neptune are possible now").
+4. Second-person immersion and explicit sound cues ("Listen...") in the narration script.
+5. Honesty notes inside the script ("we are simplifying; see sources"); sources link, credits and a support CTA in every description.
+6. Callbacks to earlier videos ("as we saw in our video on...") and an end line that points to the next video.
+7. Sponsor/merch placed as a story beat or after the payoff; Pass CTA should follow the same rule.
+Risk: Kurzgesagt's newest video attacks AI-made "slop"; Earnalism films are AI-assisted. Position as human-directed, researched,
+credited and honestly labelled; never as fast or automatic.
