@@ -51,3 +51,24 @@ detection on 480 px frames at 10 fps (score above 0.18; detections within 0.35 s
 - The essay clip is a different genre (fast, 2.8 s median) and says little about narrated illustrated stories.
 - Neither clip has audio, so nothing here measures the score, ducking or loudness. Peak placement cannot be measured from the first 47 s or 197 s of a longer video.
 - The third reference (f40hldi5luo) and the fourth (TIbLlxwr1cY) are still unobserved.
+
+
+## Measured from the owner's recording with audio (5 Dec 2026)
+
+`VID_20261205_010252.mp4`: a 49.7 s screen recording, with AAC stereo 44.1 kHz audio, of the first 50 s of the same video
+essay as "Youtube Sample Click - Animation" (the character-design essay built from film clips and narration). Measured
+with ffmpeg ebur128 on the decoded audio:
+
+| Measure | Reference | The skill's film master (R10) |
+|---|---|---|
+| Integrated loudness | -14.6 LUFS | -16 LUFS +-1 |
+| Loudness range (LRA) | 2.2 LU (a very even, compressed master) | not yet measured on a finished film |
+| True peak | -1.3 dBTP | at most -1.5 dBTP (film), -1.0 (gate) |
+| 3 s RMS spread over the 50 s | 5.9 dB (-19.1 to -13.2 dBFS) | not yet measured |
+| Silence | no gap longer than 0.4 s below -12 dB of the median level | the skill keeps room tone, never digital silence |
+
+### What this shows and what it cannot
+
+- The reference is mastered about 1.4 LU louder than our -16 LUFS film master and holds a narrow 2.2 LU range. YouTube only turns louder files down, so a -16 LUFS film plays about 1.4 LU quieter than this reference. R10's -16 LUFS is an approved figure; raising it is the owner's decision. Nothing was changed.
+- The recording mixes narration over the film clips' own dialogue and music. The narration and the score cannot be separated, so the duck depth, release time and voice-over-music margin of this reference are not measured. Band-level step statistics on the mix were computed but are dominated by the clips' own audio, so no duck figure is claimed.
+- This is a different genre from narrated illustrated Bengali stories. Only the mastering figures (loudness, range, peak) transfer.
