@@ -67,7 +67,8 @@ class MarketSchemaTests(TestCase):
             make()
 
     def test_markets_table(self):
-        self.assertEqual(MARKETS, {'IN': ('razorpay', 'INR'), 'US': ('paddle', 'USD'), 'GB': ('paddle', 'GBP')})
+        self.assertEqual(MARKETS, {'IN': ('razorpay', 'INR'), 'US': ('paddle', 'USD'), 'GB': ('paddle', 'GBP'),
+                                   'SG': ('xendit', 'SGD'), 'PH': ('xendit', 'PHP'), 'TH': ('xendit', 'THB')})
 
     def test_offer_market_provider_currency_pairs(self):
         self.us_offer()
