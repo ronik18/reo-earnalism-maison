@@ -17,7 +17,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrator's face hardening with anger as he hears the old man's words",
+      "subject": "the narrator's face hardening with anger as he recalls the old man's refusal",
       "bible_refs": [
         "narrator"
       ],
@@ -42,7 +42,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrator alone at his barred window at dusk, looking across at the lamp-lit window of Kailas babu's lodging",
+      "subject": "the narrator alone at his barred window at dusk, looking next door at the lamp-lit window of Kailas babu's lodging",
       "bible_refs": [
         "narrator"
       ],
@@ -146,7 +146,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kailas babu at his arched doorway across the lane, small and gentle, greeting a neighbour with folded hands",
+      "subject": "Kailas babu at his arched doorway next door, small and gentle, greeting a neighbour with folded hands",
       "bible_refs": [
         "kailas"
       ],
@@ -172,7 +172,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrator's face breaking into a slow mischievous grin as the plan strikes him",
+      "subject": "the narrator's face still, a restrained half-smile as he reflects he could never merely torment the old man",
       "bible_refs": [
         "narrator"
       ],
@@ -200,7 +200,7 @@
       },
       "motion": "wan",
       "wan_res": "896x512",
-      "subject": "the narrator at his teak desk by lamplight, dipping a pen, beginning to write out his plan",
+      "subject": "the narrator at his teak desk by lamplight, a sly grin dawning as he dips a pen and begins to write out his plan",
       "bible_refs": [
         "narrator"
       ],
@@ -237,5 +237,24 @@
     "wan_shots": 2,
     "wan_clips": 5,
     "cu": 1.527
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-04T13:00:19+00:00",
+    "reviewer": "independent review agent",
+    "plan_sha256": "e011c0af693d36c2d48c592f63f5e880d6ba0b048a77008b9a6c71ffa49a749f",
+    "input_sha256": "9f6183dfa52eb42e67fccb5dd8956aca22f381e082550148c5b7918e1114679a",
+    "timing_sha256": "46ff68d1d5af292a55da43d08aaf2662ca78eb6ca37a23dddf6f5623761bbcce",
+    "wan_shots": [
+      5,
+      8
+    ],
+    "wan_over": {
+      "limit": 1,
+      "allowed": 2,
+      "wan_shots": 2,
+      "by": "Claude",
+      "reason": "Owner approved two Wan clips for the scene 17 pilot sample (4 Dec 2026): shot 5 (6.6 s clause) and shot 8 (11.6 s performed action) have no legal cut"
+    }
   }
 }
