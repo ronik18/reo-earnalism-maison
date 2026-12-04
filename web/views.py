@@ -458,7 +458,22 @@ def reader(request, locale, edition_id, unit_id=None):
         before, _, after = ui_text("preview_signin_finish").partition("{title}")
         preview_copy = {"before": before, "after": after, "minutes": bootstrap.get("remaining_minutes")}
     pair = None if document.get("preview") or not request.user.is_authenticated else parallel_rows(document, parallel_companion(request.user, edition_id, unit_id, territory=trusted_territory(request)))
-    return page(request, locale, "web/reader.html", document=document, preview_copy=preview_copy, preview_bootstrap=bootstrap, format_switch=format_switch, edition=edition, creators=edition_creators(edition["edition_id"]), translation=edition_translation(edition["edition_id"]), pair=pair, bootstrap=bootstrap, focused=True, site_header=True, stage_nav="reader", active_nav="explore", return_to=destination, reader_theme=saved_theme, funnel_events=[funnel_event("preview_started" if document.get("preview") else "chapter_started", edition_id, "read")] if edition.get("published_at") else None, has_chapters=any(p.get("kind") == "heading" for p in document.get("paragraphs", [])))
+    chapter_numeral = chapter_numeral_for(index + 1, locale=edition["locale"]) if len(units) > 1 else ""
+    return page(request, locale, "web/reader.html", chapter_numeral=chapter_numeral, document=document, preview_copy=preview_copy, preview_bootstrap=bootstrap, format_switch=format_switch, edition=edition, creators=edition_creators(edition["edition_id"]), translation=edition_translation(edition["edition_id"]), pair=pair, bootstrap=bootstrap, focused=True, site_header=True, stage_nav="reader", active_nav="explore", return_to=destination, reader_theme=saved_theme, funnel_events=[funnel_event("preview_started" if document.get("preview") else "chapter_started", edition_id, "read")] if edition.get("published_at") else None, has_chapters=any(p.get("kind") == "heading" for p in document.get("paragraphs", [])))
+
+
+def chapter_numeral_for(number, locale="en"):
+    """Roman numeral for English editions, Bengali digits for Bengali ones; empty outside 1..3999."""
+    if not 0 < number < 4000:
+        return ""
+    if locale == "bn":
+        return "".join("০১২৩৪৫৬৭৮৯"[int(d)] for d in str(number))
+    out = ""
+    for value, glyph in ((1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"), (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        while number >= value:
+            out += glyph
+            number -= value
+    return out
 
 
 def parallel_rows(document, companion):
