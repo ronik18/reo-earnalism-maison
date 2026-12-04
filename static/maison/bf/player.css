@@ -290,3 +290,7 @@ body:has(.player-mini){padding-bottom:calc(120px + env(safe-area-inset-bottom,0p
 .pl .pl-filmbar .pl-cc[aria-pressed="true"]{background:var(--pl-gold-on);color:var(--pl-binding)}
 .pl .pl-filmbar select{min-height:44px}
 .pl .pl-filmbar button:focus-visible,.pl .pl-filmbar select:focus-visible{outline:3px solid var(--pl-gold-on);outline-offset:3px}
+
+/* Watch: film-bar speed select matches the options-row select (border, chevron, no bare box) */
+.pl .pl-filmbar .pl-select select{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 34px 0 14px;border:1px solid var(--pl-gold-on);border-radius:2px;background-color:transparent;color:inherit;font:600 .875rem var(--bf-f-ui,system-ui);cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23E9D29A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.pl .pl-filmbar .pl-select option{color:#000;background:#fff}
