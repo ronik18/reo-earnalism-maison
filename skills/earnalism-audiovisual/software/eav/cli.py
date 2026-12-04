@@ -7039,7 +7039,7 @@ def _episodes_inputs(rec, film_n, t, actual):
            "episodes_sha256": sha256_file(cue_file) if actual else cue["sha256"],
            "shot_score_report_sha256": episodes.shot_report_sha256(rec.root, film_n),
            "review_sha256": episodes._sha(episodes.review_path(rec.root, film_n)),
-           "plan_sha256": episodes.plan_sha256(film_dir)}
+           "plan_sha256": episodes.plan_sha256(film_dir), **episodes.adopted_binding(rec.root, film_n)}
     return plan, art, cue, cur
 
 
@@ -7142,7 +7142,7 @@ def _episodes_approve(rec, args, t):
         "mp4_sha256": cur["mp4_sha256"], "episodes_sha256": cur["episodes_sha256"],
         "shot_score_report_sha256": cur["shot_score_report_sha256"],
         "episode_score_sha256": ev["json_sha256"], "review_sha256": cur["review_sha256"], "plan_sha256": cur["plan_sha256"],
-        "spend": spend})
+        **{k: cur[k] for k in ("adopted_shot_scores_sha256",) if k in cur}, "spend": spend})
     print(f"Recorded the owner's approval of {t} ({args.by.strip()}): the film {cur['mp4_sha256'][:12]}, its "
           f"{len(plan['episodes'])} episodes, the shot score report and the episode score {doc['score']:.1f}"
           + (" (accepted below the gate)" if accepted is not None else "")
@@ -10417,6 +10417,13 @@ def cmd_film_estimate(args):
         raise Stop(f"film-estimate: {e}", f"Fix the input it names: the measured rates.json, or "
                    f"{rec.root / 'orchestrate.json'} ({STILLS_CANDIDATES_KEY} 1 to 3, the Wan limit)") from None
     try:
+        if any((e["stage"], e["result"]) == ("make", "p6_aware") for e in rec.data["events"]):   # P6 (root ruling F6)
+            full = _film_estimate(rec, args.film, rates, args.candidates, args.wan_res, docs, worst=True)
+            print(f"{_film_target(args.film)} worst case US${full['worst_usd'] + full['reserve']['usd']:.2f} incl. "
+                  f"reserve (the router's worst case for the planned jobs, the most modal-request may reserve for them: "
+                  f"the figure the owner decides; the later paid jobs are re-priced on the approved shot plans); "
+                  f"the minimum plan's figure US${est['figure_usd']:.2f} / {est['figure_cu']:.1f} CU below is for "
+                  "information")
         print(_film_estimate_text(rec, est, rates, _estimate_ledger(rec)))
     except ValueError as e:
         raise Stop(f"film-estimate: {e}", "Fix rates.json (the Modal caps)") from None

@@ -71,7 +71,15 @@ G6_END = ("publish", "G6", "owner", None)   # the staged bundle awaiting the own
 # (Harness(p6=True), make/p6_aware) now waits on the operator for the closing after the three confirms and before the
 # first G2, at stage "quote", so the first quote prices it and G2 is decided once before order 1
 # (test_leg_b_g2_does_not_reopen_for_the_closing).
-DESIGNED_OWNER_ORDER = ["confirm", "confirm", "confirm", "G2", "G3", "G2", "pick", "G5", "G3 bn", "G5 bn", "G6"]
+# F6b (root's F6 ruling, second half, NAMED FINDING for root): at the shot-plan approval point make re-prices the film's
+# paid jobs on the approved shot plans at the router's worst case. The pilot's approved plans (52 shots, one HD Wan
+# shot per scene at the decided 2 takes) come to US$8.06 incl. reserve against the US$4.40 decided at the measured G2
+# (the R1-minimum plan, no Wan clip), so G2 reopens once more by the drift rule (the third "G2" below) before any paid
+# job is built. It cannot be avoided honestly: no bound knowable at G2 from the timing and the planning rules stays
+# under the US$6 title cap (task-f6b-report.md), and the decided figure is never padded.
+# Pinned by test_g2_reopens_once_at_the_shot_plan_approval.
+DESIGNED_OWNER_ORDER = ["confirm", "confirm", "confirm", "G2", "G3", "G2", "G2", "pick", "G5", "G3 bn", "G5 bn", "G6"]
+REPRICE_REOPEN = "the approved shot plans' worst case"
 CLOSING_WAIT = "The operator writes the spoken closing words"
 OWNER_EVENTS = (make.QUOTE_EVENT, make.INPUT_EVENT, ("episodes", "owner_approved"), ("film_estimate", "owner_decided"))
 
@@ -382,6 +390,27 @@ def test_owner_waits_in_design_order(piloted):
     assert pilot_owner_waits(piloted["rows"]) == DESIGNED_OWNER_ORDER
 
 
+def test_g2_reopens_once_at_the_shot_plan_approval(piloted):
+    """F6b: the third G2 is the drift reopen of the re-price, right after the reviewer's approval of the last shot plan
+    and before the first paid job; its one Next line names the re-priced worst case beside the decided figure, and the
+    owner's re-decision binds it (nothing reopens after)."""
+    rows = piloted["rows"]
+    g2 = [i for i, r in enumerate(rows) if r["gate"] == "G2" and r["waiting_on"] == "owner" and r["lang"] is None]
+    assert len(g2) == 3
+    r = rows[g2[2]]
+    assert r["stage"] == "quote" and REPRICE_REOPEN in r["next"]
+    assert "The quote changed since the owner decided it" in r["next"]
+    assert not [x for x in rows if REPRICE_REOPEN in x["next"] and x is not r]
+    before = rows[:g2[2]]
+    assert any(a["actor"] == "reviewer" for x in before for a in x["acts"])   # the reviewer approved the shot plans
+    assert not [a for x in before for a in x["acts"] if a["actor"] == "compute"]   # no paid job ran before it
+    d = [e["detail"] for e in Record.load(piloted["h"].root).data["events"]
+         if (e["stage"], e["result"]) == make.QUOTE_EVENT]
+    sp = d[-1]["films"][0]["shotplan"]
+    assert sp["fits"] and sp["worst_usd"] > d[-2]["films"][0]["worst_usd"]
+    assert f"US${sp['worst_usd']:g}" in r["next"] and f"US${d[-2]['films'][0]['worst_usd']:g}" in r["next"]
+
+
 def test_owner_wait_does_not_move_without_the_owner(piloted):
     assert piloted["rechecked"] == len([r for r in piloted["rows"] if r["waiting_on"] == "owner"]) - 1   # all but G6
 
@@ -396,8 +425,8 @@ def test_quote_provisional_then_measured_within_real_caps(piloted):
     h = piloted["h"]
     assert make._quote_block(h.first_quote)["basis"] == "provisional"
     decided = [e["detail"] for e in Record.load(h.root).data["events"] if (e["stage"], e["result"]) == make.QUOTE_EVENT]
-    assert len(decided) == 2
-    assert [quote_basis(d) for d in decided] == ["provisional", "measured"]
+    assert len(decided) == 3   # F6b: the third is the re-decision on the shot plans' re-price
+    assert [quote_basis(d) for d in decided] == ["provisional", "measured", "measured"]
     rates = json.loads(h.rates.read_text())
     q = json.loads((h.root / "make" / "quote.json").read_text())
     cap = budget.modal_title_cap(rates, h.slug, budget.known_title_slugs(h.av))
@@ -461,16 +490,17 @@ def test_no_unlogged_writes(piloted):
         assert not r["unlogged_events"], (r["run"], r["unlogged_events"])
 
 
-# the files of a person's role make writes in its own window, reconciled with the real walk (P6 Task 4): the derived
+# the files of a person's role make writes in its own window, reconciled with the real walk (P6 Task 4; run numbers +2
+# since F6b, the re-price G2 wait and its re-check): the derived
 # lane derives bn's paper edits and world bible from the source's (langedit.derive_input) and copies the source's
 # cue and fx specs, so no operator act writes them in bn. Pinned: a new one needs a reviewed test edit.
 MAKE_WRITES_FOR_A_PERSON = [
-    (36, "production/audiovisual/<SLUG>/langs/bn/film/film-01/shots/f01s001.input.json", "operator"),
-    (36, "production/audiovisual/<SLUG>/langs/bn/specs/world-bible.json", "operator"),
-    (37, "production/audiovisual/<SLUG>/langs/bn/film/film-01/shots/f01s002.input.json", "operator"),
-    (39, "production/audiovisual/<SLUG>/langs/bn/specs/f01s001.cue.json", "operator"),
-    (39, "production/audiovisual/<SLUG>/langs/bn/specs/f01s002.cue.json", "operator"),
-    (39, "production/audiovisual/<SLUG>/langs/bn/specs/f01s002.fx.json", "operator"),
+    (38, "production/audiovisual/<SLUG>/langs/bn/film/film-01/shots/f01s001.input.json", "operator"),
+    (38, "production/audiovisual/<SLUG>/langs/bn/specs/world-bible.json", "operator"),
+    (39, "production/audiovisual/<SLUG>/langs/bn/film/film-01/shots/f01s002.input.json", "operator"),
+    (41, "production/audiovisual/<SLUG>/langs/bn/specs/f01s001.cue.json", "operator"),
+    (41, "production/audiovisual/<SLUG>/langs/bn/specs/f01s002.cue.json", "operator"),
+    (41, "production/audiovisual/<SLUG>/langs/bn/specs/f01s002.fx.json", "operator"),
 ]
 
 
@@ -554,27 +584,27 @@ def test_role_of_every_written_file(piloted):
     """A file one role authors, written inside another role's act, is a hidden act (reported, pinned)."""
     assert hidden_acts(piloted["rows"], piloted["h"].slug) == EXPECTED_HIDDEN
 # The hidden acts of the walk (a file one role authors, written inside another role's act), reconciled with the real
-# walk (P6 Task 4); each is printed in the report. The plan expected root's episode names and turn review inside the
-# operator's episodes act: in en the names come with the operator's stills-specs act (Actors.write_specs plans the
+# walk (P6 Task 4; run numbers +2 since F6b); each is printed in the report. The plan expected root's episode names
+# and turn review inside the operator's episodes act: in en the names come with the operator's stills-specs act (Actors.write_specs plans the
 # episodes first) and root's turn review with root's own adherence review (not hidden); in bn both come with the
 # operator's episodes act. Also: the operator's zero-spend import copies the music make composed locally (from the
 # VCSL samples) into music/<job>/, and the harness's as_imported stand-in rewrites the source's Wan takes at the G5
 # (what the real import leaves, so bn can adopt them).
 EXPECTED_HIDDEN = [
-    (20, "operator", "production/audiovisual/<SLUG>/film/film-01/episode-names.json", "root"),
-    (29, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-drone-2721894598.wav", "compute"),
-    (29, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-phrase-2721894600.wav", "compute"),
-    (29, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-solo-2721894599.wav", "compute"),
-    (29, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/licences.json", "compute"),
-    (30, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-drone-2721894598.wav", "compute"),
-    (30, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-end_sting.wav", "compute"),
-    (30, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-phrase-2721894600.wav", "compute"),
-    (30, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-solo-2721894599.wav", "compute"),
-    (30, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/licences.json", "compute"),
-    (31, "harness", "production/audiovisual/<SLUG>/film_clips/<SLUG>-film-clips-f01/clips/f01s001-1a.mp4", "compute"),
-    (31, "harness", "production/audiovisual/<SLUG>/film_clips/<SLUG>-film-clips-f01/clips/f01s002-2a.mp4", "compute"),
-    (38, "operator", "production/audiovisual/<SLUG>/langs/bn/film/film-01/episode-names.json", "root"),
-    (38, "operator", "production/audiovisual/<SLUG>/langs/bn/quality/episode-review-01.json", "root"),
+    (22, "operator", "production/audiovisual/<SLUG>/film/film-01/episode-names.json", "root"),
+    (31, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-drone-2721894598.wav", "compute"),
+    (31, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-phrase-2721894600.wav", "compute"),
+    (31, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-solo-2721894599.wav", "compute"),
+    (31, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/licences.json", "compute"),
+    (32, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-drone-2721894598.wav", "compute"),
+    (32, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-end_sting.wav", "compute"),
+    (32, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-phrase-2721894600.wav", "compute"),
+    (32, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-solo-2721894599.wav", "compute"),
+    (32, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/licences.json", "compute"),
+    (33, "harness", "production/audiovisual/<SLUG>/film_clips/<SLUG>-film-clips-f01/clips/f01s001-1a.mp4", "compute"),
+    (33, "harness", "production/audiovisual/<SLUG>/film_clips/<SLUG>-film-clips-f01/clips/f01s002-2a.mp4", "compute"),
+    (40, "operator", "production/audiovisual/<SLUG>/langs/bn/film/film-01/episode-names.json", "root"),
+    (40, "operator", "production/audiovisual/<SLUG>/langs/bn/quality/episode-review-01.json", "root"),
 ]
 
 
@@ -608,7 +638,7 @@ KNOWN_HITM = {
 }
 # the human touches per title (_pilotreport.human_touches; the task report and the P6 report read them)
 TOUCHES = {
-    "mx": {"owner designed": 10, "owner hitm": 1, "reviewer": 4, "root": 5, "compute": 2, "operator": 11,
+    "mx": {"owner designed": 11, "owner hitm": 1, "reviewer": 4, "root": 5, "compute": 2, "operator": 11,
            "rerun": 0, "setup": 6, "hidden": 2},
     "text": {"owner designed": 2, "owner hitm": 0, "reviewer": 0, "root": 0, "compute": 0, "operator": 0,
              "rerun": 0, "setup": 6, "hidden": 0},
