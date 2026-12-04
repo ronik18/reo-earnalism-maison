@@ -18404,6 +18404,38 @@
       },
       "path": "stills/stills-91127077/f01s017-4--c1.png",
       "sha256": "f558ed6b3c4b335988067ed80d0e3324046da3f8955197b703891bba69e6427c"
+    },
+    {
+      "bytes": 809,
+      "kind": "stills_pick",
+      "meta": {
+        "advisories": {
+          "f01s017-3": {
+            "candidate": 1,
+            "why": "no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+          },
+          "f01s017-4": {
+            "candidate": 1,
+            "why": "no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+          }
+        },
+        "choices": {
+          "f01s017-3": {
+            "candidate": 1,
+            "file": "stills/stills-91127077/f01s017-3--c1.png",
+            "sha256": "d57922558ec28e335376b361bf85cec6e02050c355199aaa49d6015409fa384e"
+          },
+          "f01s017-4": {
+            "candidate": 1,
+            "file": "stills/stills-91127077/f01s017-4--c1.png",
+            "sha256": "f558ed6b3c4b335988067ed80d0e3324046da3f8955197b703891bba69e6427c"
+          }
+        },
+        "job_id": "stills-91127077",
+        "version": 1
+      },
+      "path": "picks/stills-91127077.pick-1.json",
+      "sha256": "608ad52aca16419eef803e1dfc94389f4aa4fe402d0c5c54e3e652d5ba80d8b8"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -23179,6 +23211,23 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-04T20:13:44.118831+00:00",
+      "detail": {
+        "advisories": {
+          "f01s017-3": "no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)",
+          "f01s017-4": "no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+        },
+        "choices": {
+          "f01s017-3": 1,
+          "f01s017-4": 1
+        },
+        "job_id": "stills-91127077",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
     }
   ],
   "ledger": "../allowance-ledger.json",
