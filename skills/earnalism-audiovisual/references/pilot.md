@@ -28,7 +28,9 @@ From the skill's `software` folder:
   `CI`. Read the new report against the plan's expected human-in-the-middle set before keeping it; a surprising row is
   a finding for root, never edited away.
 - The golden's `figures` (credits, the measured Modal figure, the films' seconds) depend on the generated media and are
-  compared only on the toolchain that recorded them; the report carries none of them.
+  compared only on the toolchain that recorded them (the golden's top-level `toolchain`); the report carries none of
+  them. The quote and episode-score figures the waits print are measured too: on another numpy/ffmpeg build they are
+  masked and only the structure, every other figure and the walk's determinism are compared.
 
 The module takes about 115 seconds on two workers (pytest-xdist `-n 2`).
 

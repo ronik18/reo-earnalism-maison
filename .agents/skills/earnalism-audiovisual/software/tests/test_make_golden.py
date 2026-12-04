@@ -11,6 +11,7 @@ import os
 import re
 import shutil
 import socket
+import sys
 import threading
 from pathlib import Path
 from unittest import mock
@@ -21,6 +22,7 @@ from eav import (cli, eleven, make, makeinputs, makequote, makereview, makestate
                  record as record_mod, rubric, scenes, sources, stylepacks)
 from eav.record import Record
 
+from tests import _media
 from tests._makeharness import FIXTURES, OWNER, WEAK, Harness, StubRunner
 
 CASES = {"the-selfish-giant": ["en"], "thakurda": ["bn", "en"], "text-giant": ["en"], "series-tides": ["en"]}
@@ -66,6 +68,48 @@ def matches(pattern, text, root, base=None) -> bool:
     if base is not None:
         pattern = pattern.replace("<TMP>", re.escape(str(base)))
     return re.fullmatch(pattern, text) is not None
+
+
+# The toolchain the committed make goldens (and the P4/P5 pins of their waits) match exactly on: the numpy/ffmpeg/Python
+# block fixtures/p3/frozen.json (scene_mix) and fixtures/p5/frozen.json (cards) record, the pilot golden's too
+# (test_goldens_toolchain_is_the_recorded_one). The goldens carry figures make measures on the harness's synthetic
+# media (mask_measured); those are compared exactly only on this toolchain.
+GOLDENS_TOOLCHAIN = {"numpy": "2.5.3",
+                     "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+                     "python": "3.13"}
+_NUM = r"\d+(?:\\?\.\d+)?"   # a figure, plain or as pattern_of escapes it ("3.3111" or "3\.3111")
+# The figures a wait text carries that come from the timing measured on the synthetic narration and media (numpy
+# tones, ffmpeg renders), not from the fixture text or the script: a film's measured quote figure and its CU, any US$
+# amount (the measured quote and the shot plans' re-priced worst case) and the episode score. Credit counts ("at most N
+# credits"), shot counts and keys, seeds, scene and film numbers are text or script derived and stay exact.
+MEASURED = re.compile(r"(figure_(?:usd|cu)\\? |US\\?\$|episode\\? score\\? )" + _NUM)
+
+
+def mask_measured(text) -> str:
+    """A wait text or next_pattern with each measured figure (MEASURED) made <N>; everything else is kept."""
+    return MEASURED.sub(lambda m: m.group(1) + "<N>", str(text))
+
+
+def mask_measured_tree(obj):
+    """mask_measured over every string of a JSON-able value."""
+    if isinstance(obj, str):
+        return mask_measured(obj)
+    if isinstance(obj, dict):
+        return {k: mask_measured_tree(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [mask_measured_tree(v) for v in obj]
+    return obj
+
+
+def next_matches(pattern, text, root, base=None, exact=True) -> bool:
+    """A golden's next_pattern against a live `next` text: exactly on the goldens' recorded toolchain (`exact`), else
+    equal once the measured figures are masked on both sides (the structure, every other figure and word exact)."""
+    if exact:
+        return matches(pattern, text, root, base)
+    return mask_measured(pattern_of(text, root, base)) == mask_measured(pattern)
+
+
+_LIVE_PATTERNS = {}   # golden name -> the first live walk's patterns this process compared off the recorded toolchain
 
 
 def golden_doc(h, rows) -> dict:
@@ -123,13 +167,21 @@ def walked(tmp_path_factory):
 
 
 def assert_matches_golden(h, rows, name=None):
+    """The walk against the committed golden: row for row, each next text matching its pattern exactly on the goldens'
+    recorded toolchain; on another numpy/ffmpeg build the measured figures are masked (next_matches) and, when this
+    process walks the same golden again, the two walks' patterns must be identical figures and all (determinism)."""
     g = load_golden(name or h.slug)
+    exact = _media.on_recorded_toolchain(GOLDENS_TOOLCHAIN)
     assert [r["stage"] for r in rows] == [t["stage"] for t in g["transcript"]]
     for n, (r, t) in enumerate(zip(rows, g["transcript"]), 1):
         assert (r["stage"], r["gate"], r["waiting_on"]) == (t["stage"], t["gate"], t["waiting_on"]), f"row {n}"
         assert r.get("lang") == t.get("lang"), f"row {n}"
-        assert matches(t["next_pattern"], r["next"], h.root, h.d), f"row {n}: {r['next']!r} vs {t['next_pattern']!r}"
+        assert next_matches(t["next_pattern"], r["next"], h.root, h.d, exact), \
+            f"row {n}: {r['next']!r} vs {t['next_pattern']!r}"
     assert len(rows) == len(g["transcript"])
+    if not exact:
+        live = [pattern_of(r["next"], h.root, h.d) for r in rows]
+        assert _LIVE_PATTERNS.setdefault(name or h.slug, live) == live, "two walks measured different figures"
     doc = golden_doc(h, rows)
     assert (doc["slug"], doc["langs"], doc["quote"]) == (g["slug"], g["langs"], g["quote"])
     assert doc["source_kind"] == g.get("source_kind", "maison_export")
@@ -175,6 +227,117 @@ def test_update_is_refused_under_ci(monkeypatch):
     assert update_requested() is True
     monkeypatch.delenv("EAV_UPDATE_GOLDENS")
     assert update_requested() is False
+
+
+# ------------------------------------------------------------------------------------------------ measured figures
+# Which committed goldens carry a measured figure (MEASURED), row by row (0-based) and of which kind: each title's
+# measured G2 reopen (figure_usd, figure_cu), each G5 (the episode score) and the pilot's shot-plan re-price (US$).
+# Pinned so a new measured figure in a golden is seen, and masked off the recorded toolchain, never missed.
+OTHER_BUILD = {**GOLDENS_TOOLCHAIN, "ffmpeg": "ffmpeg version 0.0-another-build"}
+_KINDS = (("figure_usd", "figure_usd"), ("figure_cu", "figure_cu"), ("US", "US$"), ("episode", "episode score"))
+MEASURED_IN_GOLDENS = {
+    **{s: [(7, "figure_usd"), (7, "figure_cu"), (21, "episode score")]
+       for s in ("the-selfish-giant", "thakurda", "giant-p5")},
+    "text-giant": [(8, "figure_usd"), (8, "figure_cu"), (22, "episode score")],
+    "series-tides": [(9, "figure_usd"), (9, "figure_cu"), (23, "episode score")],
+    **{s: [(7, "figure_usd"), (7, "figure_cu"), (21, "episode score"), (27, "episode score")]
+       for s in (BNEN, "thakurda-bnen-p5")},
+    "weak-giant": [(7, "figure_usd"), (7, "figure_cu"), (28, "episode score")],
+    "pilot-lantern-ferry": [(15, "figure_usd"), (15, "figure_cu"), (19, "US$"), (19, "US$"), (30, "episode score"),
+                            (36, "episode score")],
+}
+
+
+def _measured_rows(transcript) -> list:
+    return [(n, next(k for p, k in _KINDS if m.group(1).startswith(p)))
+            for n, t in enumerate(transcript) for m in MEASURED.finditer(t["next_pattern"])]
+
+
+def _text_of(pattern, root, base) -> str:
+    """A next text a pattern matches (shas a fixed hex, the escapes undone, the tokens made the given paths)."""
+    t = re.sub(r"\\(.)", r"\1", pattern.replace("[0-9a-f]{64}", "ab" * 32), flags=re.S)
+    return t.replace("<ROOT>", root).replace("<TMP>", base)
+
+
+def _perturbed(text) -> str:
+    """The same text with every measured figure another number (what another numpy/ffmpeg build may print)."""
+    return MEASURED.sub(lambda m: m.group(1) + "97.125", text)
+
+
+def test_goldens_toolchain_is_the_recorded_one():
+    from tests.test_p5_characterization import frozen as p5_frozen
+    p3 = json.loads((Path(__file__).resolve().parent / "fixtures" / "p3" / "frozen.json").read_text(encoding="utf-8"))
+    assert GOLDENS_TOOLCHAIN == p3["scene_mix"]["toolchain"]
+    assert GOLDENS_TOOLCHAIN == {k: v for k, v in p5_frozen()["cards"]["toolchain"].items() if k != "pillow"}
+    assert GOLDENS_TOOLCHAIN == json.loads(golden_path("pilot-lantern-ferry").read_text(encoding="utf-8"))["toolchain"]
+    assert set(GOLDENS_TOOLCHAIN) == set(_media.toolchain_fingerprint())
+
+
+def test_which_goldens_carry_measured_figures():
+    got = {p.parent.name: _measured_rows(json.loads(p.read_text(encoding="utf-8"))["transcript"])
+           for p in sorted(FIXTURES.glob("*/golden.json"))}
+    assert got == MEASURED_IN_GOLDENS
+
+
+@pytest.mark.parametrize("name", sorted(MEASURED_IN_GOLDENS))
+def test_measured_figures_pinned_on_the_recorded_toolchain_masked_on_another(name):
+    """On the recorded toolchain a measured figure is pinned exactly; on another build only it may differ: a changed
+    word, gate text or any other figure (a credit count, a film number, a shot key) still fails."""
+    root, base = "/x/R00T/production/audiovisual/t", "/x/B4SE"
+    pats = [t["next_pattern"] for t in load_golden(name)["transcript"]]
+    for n, p in enumerate(pats):
+        text = _text_of(p, root, base)
+        assert pattern_of(text, root, base) == p, (name, n)   # the text is the one the pattern was made from
+        assert next_matches(p, text, root, base, exact=True) and next_matches(p, text, root, base, exact=False)
+        other = _perturbed(text)
+        if other != text:
+            assert not next_matches(p, other, root, base, exact=True), (name, n)
+            assert next_matches(p, other, root, base, exact=False), (name, n)
+        broken = re.sub(r"\b(film|at most|order-00)(\s?)(\d)", lambda m: m.group(1) + m.group(2) + "9", other, count=1)
+        broken = broken if broken != other else other + " (and one more word)"
+        assert not next_matches(p, broken, root, base, exact=False), (name, n, broken[:120])
+
+
+def test_another_build_compares_structure_not_measured_figures(monkeypatch):
+    """assert_matches_golden off the recorded toolchain: perturbed measured figures pass, a changed row fails."""
+    name = "the-selfish-giant"
+    g = load_golden(name)
+    root, base = Path("/x/B4SE/production/audiovisual/t"), Path("/x/B4SE")
+    rows = [{"stage": t["stage"], "gate": t["gate"], "waiting_on": t["waiting_on"], "lang": t.get("lang"),
+             "next": _perturbed(_text_of(t["next_pattern"], str(root), str(base)))} for t in g["transcript"]]
+    h = mock.Mock(slug=name, root=root, d=base, kind=g["source_kind"], langs=g["langs"],
+                  first_quote={"eleven": {"credits": g["quote"]["credits"]}, "complete": g["quote"]["complete"]})
+    monkeypatch.setattr(make, "_quote_block", lambda q: {"basis": g["quote"]["basis"]})
+    monkeypatch.setattr(_media, "toolchain_fingerprint", lambda: GOLDENS_TOOLCHAIN)
+    with pytest.raises(AssertionError):
+        assert_matches_golden(h, rows)   # the recorded toolchain pins the figures
+    monkeypatch.setattr(_media, "toolchain_fingerprint", lambda: OTHER_BUILD)
+    monkeypatch.setattr(sys.modules[__name__], "_LIVE_PATTERNS", {})
+    assert_matches_golden(h, rows)
+    again = [dict(r) for r in rows]
+    again[7]["next"] = again[7]["next"].replace("97.125", "12.5", 1)
+    with pytest.raises(AssertionError, match="two walks measured different figures"):
+        assert_matches_golden(h, again)   # a second walk of the same golden must measure the same figures
+    monkeypatch.setattr(sys.modules[__name__], "_LIVE_PATTERNS", {})
+    for k, bad in (("gate", "G4"), ("waiting_on", "operator"), ("lang", "bn")):
+        broken = [dict(r) for r in rows]
+        broken[7][k] = bad
+        with pytest.raises(AssertionError):
+            assert_matches_golden(h, broken)
+    broken = [dict(r) for r in rows]
+    broken[4]["next"] = broken[4]["next"].replace("ElevenLabs ledger", "Modal ledger")
+    assert broken[4]["next"] != rows[4]["next"]
+    with pytest.raises(AssertionError):
+        assert_matches_golden(h, broken)
+
+
+@pytest.mark.parametrize("name", sorted(GOLDENS) + sorted(P5_GOLDENS))
+def test_live_walk_holds_in_structural_mode(walked, name, monkeypatch):
+    """This build's walk passes the structural comparison too (the masks hide only the measured figures)."""
+    h, rows = walked(name)
+    monkeypatch.setattr(_media, "toolchain_fingerprint", lambda: OTHER_BUILD)
+    monkeypatch.setattr(sys.modules[__name__], "_LIVE_PATTERNS", {})
+    assert_matches_golden(h, rows, name)
 
 
 # ------------------------------------------------------------------------------------------------ the required tests

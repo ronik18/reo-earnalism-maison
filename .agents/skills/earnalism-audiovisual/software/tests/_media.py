@@ -49,6 +49,12 @@ def toolchain_fingerprint() -> dict:
             "python": ".".join(platform.python_version_tuple()[:2])}
 
 
+def on_recorded_toolchain(recorded: dict) -> bool:
+    """True when this run's toolchain is the one that recorded a pin. A pin of figures measured on generated media
+    compares them exactly only then; on another build it compares the structure around them (and their determinism)."""
+    return toolchain_fingerprint() == dict(recorded)
+
+
 def skip_unless_recorded_toolchain(recorded: dict):
     """Skip (never silently pass) a byte pin of audio computed on another toolchain than the one that froze it."""
     now = toolchain_fingerprint()
