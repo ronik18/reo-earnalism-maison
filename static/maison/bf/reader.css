@@ -136,7 +136,7 @@ body.rd-view-book #reader :is(.notice,.fine,p):not(dialog *){color:var(--rd-desk
 body.rd-view-book #reader .preview-ending,body.rd-view-book #reader .preview-boundary{border-top:1px solid rgba(233,210,154,.55)}
 body.rd-view-book #reader .preview-boundary>p:first-child,body.rd-view-book #reader .preview-ending>.notice{font:500 clamp(1.6rem,3vw,2.1rem)/1.2 var(--bf-f-display,'Cormorant Garamond','Noto Serif Bengali',Georgia,serif);color:#FBF6EC;padding:0;border:0}
 body.rd-view-book #reader button:focus-visible,body.rd-view-book #reader a:focus-visible{outline-color:#E9D29A}
-body.rd-view-book .reader-toolbar.room-evening{background:var(--bf-cloth,linear-gradient(160deg,#6A1A30,#4A1020 60%,#3A0C18));border-bottom:1px solid rgba(181,141,63,.45);color:#FBF6EC}
+body.rd-view-book .reader-toolbar.room-evening{background:transparent;border-bottom:0;box-shadow:none;color:#FBF6EC}
 body.rd-view-book .reader-toolbar .room-back,body.rd-view-book .reader-toolbar .reader-tool,body.rd-view-book .reader-toolbar .format-switch-item,body.rd-view-book .reader-toolbar #parallel-toggle{min-height:44px;border:1.5px solid rgba(233,210,154,.7);background:rgba(251,246,236,.06);color:#FBF6EC;padding:0 14px;font:600 1rem var(--bf-f-ui,'DM Sans','Noto Sans Bengali',system-ui,sans-serif);text-decoration:none}
 body.rd-view-book .reader-toolbar .format-switch-item[aria-current]{background:rgba(233,210,154,.2)}
 body.rd-view-book .reader-toolbar :is(.room-back,.reader-tool,.format-switch-item,#parallel-toggle):hover{background:rgba(251,246,236,.16)}
@@ -253,3 +253,14 @@ body.rd-view-book.bf-stage .reader-toolbar.room-evening{border-bottom-color:tran
 /* the reading-progress hairline lives in the reader bar (its landmark) and runs along the bar's lower edge; when the
    bar slides away on scroll it stays at the top of the window */
 body[data-route=reader] .reader-toolbar>.reader-progress{position:absolute;top:100%;bottom:auto}
+
+/* Reading comfort sits beside the page on wide screens so size, theme and spacing can be judged while changing them */
+@media (min-width:768px){
+  :is(#reader,body) dialog.rd-comfort{inset:84px 24px auto auto;margin:0;width:360px;max-width:calc(100vw - 48px);max-height:calc(100dvh - 108px);overflow:auto}
+  dialog.rd-comfort::backdrop{background:transparent}
+}
+/* Scroll view opens with who wrote it and whether it is the free preview */
+.rd-eyebrow{font:italic 500 1.1875rem/1.3 var(--bf-f-display,'Cormorant Garamond','Noto Serif Bengali',Georgia,serif);letter-spacing:.01em;color:var(--bf-gold-text,#7A5A1E);margin:0 0 8px;text-align:center}
+body.rd-view-book .rd-eyebrow{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+.rd-numeral{font:500 clamp(4rem,12vw,7.5rem)/1 var(--bf-f-display,'Cormorant Garamond','Noto Serif Bengali',Georgia,serif);color:var(--bf-gold,#B58D3F);text-align:center;margin:8px 0 0;letter-spacing:.02em}
+body.rd-view-book .rd-numeral{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}

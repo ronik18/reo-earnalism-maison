@@ -8,6 +8,7 @@ const bundles = {
   "client/funnel.test.ts": ".local/funnel-tests.cjs",
   "client/install.test.ts": ".local/install-tests.cjs",
   "client/pass-interest.test.ts": ".local/pass-interest-tests.cjs",
+  "client/film-controls.test.ts": ".local/film-controls-tests.cjs",
 };
 for (const [entry, outfile] of Object.entries(bundles))
   await build({

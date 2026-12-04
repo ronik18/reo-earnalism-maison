@@ -721,7 +721,7 @@ class ReadListenBrowserTests(DrainingLiveServerTestCase):
 
     def test_reading_comfort_sheet_layout_keyboard_and_follow_recentres(self):
         geometry = {}
-        for width, height, name in ((375, 812, 'bottom'), (1280, 900, 'centred')):
+        for width, height, name in ((375, 812, 'bottom'), (1280, 900, 'popover')):
             page = self.context(width, height)
             self.sign_in(page)
             page.goto(f'/en/read/{self.edition.pk}/{self.unit1.pk}/')
@@ -738,7 +738,8 @@ class ReadListenBrowserTests(DrainingLiveServerTestCase):
                 self.assertAlmostEqual(box['bottom'], height, delta=2, msg=f'375 px: the sheet sits on the bottom edge: {box}')
                 self.assertGreaterEqual(box['width'], width - 2, f'375 px: full-width bottom sheet: {box}')
             else:
-                self.assertAlmostEqual(box['left'], width - box['right'], delta=2, msg=f'1280 px: horizontally centred: {box}')
+                self.assertAlmostEqual(width - box['right'], 24, delta=2, msg=f'1280 px: anchored top-right under the toolbar: {box}')
+                self.assertGreater(box['left'], width / 2, f'1280 px: sits in the right half, not centred: {box}')
                 self.assertLess(box['width'], width * 0.8, box)
             self.comfort_keyboard(page)
         print('\nCOMFORT SHEET ' + json.dumps(geometry))

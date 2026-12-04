@@ -253,6 +253,7 @@ STRINGS = {
     "draft_edition": ("Reader · draft edition", "পাঠকক্ষ · খসড়া সংস্করণ"),
     "local_edition": ("Earnalism edition", "আর্নালিজম সংস্করণ"),
     "read": ("Read", "পড়ুন"), "listen": ("Listen", "শুনুন"), "watch": ("Watch", "দেখুন"),
+    "free_preview": ("Free preview", "বিনামূল্যে নমুনা"),
     "preview": ("Read the free preview", "বিনামূল্যে নমুনা পড়ুন"),
     "read_edition": ("Open this edition", "এই সংস্করণ খুলুন"),
     "contents": ("Contents", "সূচি"), "chapter": ("Chapter", "অধ্যায়"),

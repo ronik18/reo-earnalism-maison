@@ -54,7 +54,8 @@ goes through the Modal/ElevenLabs/Colab routes and caps already recorded.
 
 ## Reference findings (owner's 8 picks; transcripts + metadata via vidIQ, 4 Dec 2026)
 Read: transcripts of Kurzgesagt x3, Lessons from the Screenplay (Soul), Carter Studios (photons), LEMMiNO; metadata and thumbnails
-of all. NOT assessed: animation, visual UX, music and mix (no video or audio was watched); Aranyak (no captions, not analysed).
+of all. Watched by vidIQ's video model (a machine description of picture and sound, not a human judgment): Aranyak, Neptune,
+photons. NOT watched: the other five picks (their animation and mix are still unassessed).
 Structure patterns seen in the transcripts (evidence, not proven causes of success):
 1. Cold open on the strongest fact or a relatable moment in the first 10-15 s, then a stated promise and stakes by ~0:35-0:50.
 2. One recurring explanatory device per concept: an analogy (tap and bucket, water tower, King Midas) plus one concrete number.
@@ -66,6 +67,32 @@ Structure patterns seen in the transcripts (evidence, not proven causes of succe
 7. Sponsor/merch placed as a story beat or after the payoff; Pass CTA should follow the same rule.
 Risk: Kurzgesagt's newest video attacks AI-made "slop"; Earnalism films are AI-assisted. Position as human-directed, researched,
 credited and honestly labelled; never as fast or automatic.
+
+### Watched findings (vidIQ video analysis, 4 Dec 2026; machine-described, treat as strong hints)
+- **Aranyak (Bengali, Bong Anime Studio, ~18 min): the closest match to our route.** 2D painted anime look; mostly still background
+  art with camera moves (pan, slow zoom, tracking) plus layered life (falling leaves, flickering lamp, rippling water); character
+  animation minimal (blinks, head tilts, two-frame mouth flaps). Opens on atmosphere: aerial Calcutta, tram, lamp at sunset, lone
+  man under a banyan, with city sound, wind chimes and sitar. One first-person narrator plus separate dialogue actors; measured,
+  melancholic cadence with pauses. Sitar, tabla, harmonium, flute and place sounds (train whistle, cicadas, river); music ducks
+  cleanly under voice; cross-faded ambience carries scene changes. No captions, no CTA, ends on a quiet next-journey beat.
+  Weaknesses seen: attention dip in a 3-minute retrospective montage; repeated motion loops (deer, buffalo); basic lip-sync.
+  Meaning for us: stills plus camera glides plus one animated clip per scene is a *proven acceptable* Bengali look, so our film
+  budget route is not the weakness; the gaps to beat are the sagging middle, loop repetition and no listener hook or ending.
+- **Neptune (Kurzgesagt-style, ~14 min): the animation and UX the owner likes.** Shots 3-5 s; camera zooms and parallax layers
+  give depth; a recurring astronaut and robot give personality; every concept gets an analogy shot (winds vs a bullet train, ink
+  in water); chapter cards and sparing stat labels; music changes mood on the cut and ducks hard under voice; deliberate silence
+  before reveals; rich effects. Sponsor placed as a story beat at ~4:46; end CTA after the payoff.
+- **Photons (Carter Studios, tutorial template): the learning-video pattern.** Wireframe room as a recurring anchor shape; one
+  device per concept; neon label colours with meaning (yellow concept, blue data, pink question); concrete numbers; a rhetorical
+  question on screen and in voice ("Where did they go?") before each reveal; zoom-through scale changes as transitions; calm
+  voice, low ambient drone; ends with a pointer to the companion video. Weakness: sterile and repetitive assets.
+- **Validation of the owner's likes:** the owner's choices match: animation + UX (Neptune: analogy shots, parallax, chapter cards,
+  sound design), Bengali feel (Aranyak: painted stills, instruments, ambience, cross-faded sound), tutorial feel (photons:
+  predict-then-reveal, labelled numbers, recurring anchor). None of the three is a cast-voice audio drama; that part of our wedge
+  is not tested by these references.
+- **Rubric implications (proposal to the lane, nothing edited):** measure shot length (2-6 s band), music duck depth under voice,
+  one analogy or numeric label per concept, a chapter card every 3-6 min, a re-hook before any 3-minute stretch without a new
+  beat, a loop-repetition limit, and a stated next-episode line at the end.
 
 ## Interactivity (owner, 4 Dec 2026: "the interactiveness in the video content also matters a lot") - PROPOSAL, scope not yet approved
 Two surfaces, different tools:

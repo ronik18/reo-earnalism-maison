@@ -6,8 +6,10 @@ import { approvedFilmURL, approvedStreamURL, renewExpiredFilm, captionsNoticeKey
 import type { PlaceHandle, StoryStart } from "./story-state";
 import { loadStreamSDK, type StreamPlayerAPI, type StreamFactory } from "./stream-sdk";
 import { episodeAt, countdownStep, crossedMarker, cancelApplies, markerAction, recapPlan, endCardActions, episodeName, lengthLabel, MARKER_TITLE_MS, type Act, type Episode } from "./episodes";
-import { PlayGlyph, lbl } from "./player-ui";
-import { ensureStylesheet, mmss } from "./player-ui-state";
+import { PlayGlyph, WaveScrubber, lbl } from "./player-ui";
+import { ensureStylesheet, mmss, SPEEDS } from "./player-ui-state";
+import { recallSpeed, rememberSpeed } from "./state";
+import { applyFilmSpeed, captionsShowing, filmKey, setCaptions } from "./film-controls";
 
 /** `episodes`/`acts`: the part's episode cue list (contracts/film-episodes.schema.json), or null: then no rail. */
 interface Chapter { asset_id: string; unit_id: string; duration_ms: number; title: string; provider?: "r2" | "stream"; sha256?: string | null; captions_url?: string | null; episodes?: Episode[] | null; acts?: Act[] | null }
@@ -36,6 +38,34 @@ export function streamRestoration(sdk:StreamPlayerAPI, at:number, resume:boolean
     },
     prime:()=>{if(resume && current())void sdk.play().catch(()=>{if(current())failed();});},
   };
+}
+/** The film transport the room draws itself: play, scrubber, captions, speed, full screen. The element carries no native controls. */
+function FilmBar({video, captioned}: {video: {current: HTMLVideoElement | null}; captioned: boolean}) {
+  const [playing, setPlaying] = useState(false);
+  const [position, setPosition] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [cc, setCc] = useState(false);
+  const [speed, setSpeed] = useState(recallSpeed);
+  useEffect(() => {
+    const el = video.current;
+    if (!el) return;
+    const sync = () => {setPlaying(!el.paused);setPosition(el.currentTime||0);setDuration(Number.isFinite(el.duration)?el.duration:0);setCc(captionsShowing(el));};
+    const events = ["play","pause","ended","timeupdate","durationchange","loadedmetadata"];
+    for (const e of events) el.addEventListener(e, sync);
+    applyFilmSpeed(el, speed);
+    sync();
+    return () => {for (const e of events) el.removeEventListener(e, sync);};
+  }, [video.current]);
+  const toggle = () => {const el = video.current; if (!el) return; if (el.paused) void el.play().catch(()=>{}); else el.pause();};
+  const captions = () => {const el = video.current; if (el) setCc(setCaptions(el, !cc));};
+  const full = () => {const el = video.current; if (el) void (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen?.())?.catch?.(()=>{});};
+  return <div className="pl-filmbar" role="group" aria-label={t("mode_film")} onKeyDown={e=>{const a=filmKey(e.key);if(!a||(e.target as HTMLElement).tagName==="SELECT"||(e.target as HTMLElement).tagName==="BUTTON"&&a==="toggle")return;e.preventDefault();if(a==="toggle")toggle();else if(a==="captions"&&captioned)captions();else if(a==="fullscreen")full();}}>
+    <button type="button" className="pl-play" aria-label={playing ? lbl("pause","Pause") : lbl("play","Play")} onClick={toggle}><PlayGlyph paused={!playing} size={20} /></button>
+    <div className="pl-scrub"><WaveScrubber position={position} duration={duration} label={lbl("playback_position","Playback position")} disabled={!duration} onSeek={s=>{if(video.current)video.current.currentTime=s;}} /><div className="pl-times"><span>{mmss(position)}</span><span>{mmss(duration)}</span></div></div>
+    {captioned ? <button type="button" className="pl-cc" aria-pressed={cc} onClick={captions}>{lbl("captions_short","CC")}<span className="pl-sr"> {lbl("captions","Captions")}</span></button> : null}
+    <label className="pl-select"><span className="pl-sr">{t("playback_speed")}</span><select value={speed} onChange={e=>{const r=applyFilmSpeed(video.current!,Number(e.target.value));setSpeed(r);rememberSpeed(r);}}>{SPEEDS.map(r=><option key={r} value={r}>{r}×</option>)}</select></label>
+    <button type="button" className="pl-full" onClick={full}>{lbl("fullscreen","Full screen")}</button>
+  </div>;
 }
 /**
  * The film player with every control (native controls, captions, parts, grant renewal, Read here, conflicts). The Play
@@ -283,7 +313,7 @@ export function FilmPlayer({boot, start, onPlace, embedded = false, heading, cov
   const canStart = boot.enabled && !!chapter && online && (!source || failed);
   const coverOK = (() => { try { return !!cover?.url && new URL(cover.url, location.href).origin === location.origin; } catch { return false; } })();
   function frame(current: Source) {
-    return current.film ? <video ref={video} className="stream-frame" title={chapter?.title || boot.title} controls playsInline preload="metadata" src={current.url}>{captionsTrackURL(current.chapter.captions_url) ? <track kind="subtitles" default srcLang={boot.locale} src={captionsTrackURL(current.chapter.captions_url)} onError={()=>setCaptionsFailed(true)} /> : null}</video> : <iframe ref={iframe} title={chapter?.title || boot.title} src={current.url} referrerPolicy="no-referrer" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="stream-frame" />;
+    return current.film ? <video ref={video} className="stream-frame" title={chapter?.title || boot.title} playsInline preload="metadata" src={current.url}>{captionsTrackURL(current.chapter.captions_url) ? <track kind="subtitles" default srcLang={boot.locale} src={captionsTrackURL(current.chapter.captions_url)} onError={()=>setCaptionsFailed(true)} /> : null}</video> : <iframe ref={iframe} title={chapter?.title || boot.title} src={current.url} referrerPolicy="no-referrer" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="stream-frame" />;
   }
   /** Overlays sit top-left in the safe area, never over captions. None takes focus, none traps it, none carries AI text. */
   function overlays() {
@@ -321,6 +351,7 @@ export function FilmPlayer({boot, start, onPlace, embedded = false, heading, cov
         </div>}
         {canStart && !hasFilm ? <button type="button" className="bigplay" disabled={busy||conflict} onClick={()=>{playing.current=true;void load(active.current,progress.current?point().position_ms:undefined,true,true);}}><PlayGlyph paused size={40} /><span className="pl-sr">{t(filmActionKey(failed))}</span></button> : null}
       </div>
+      {source && online && source.film ? <FilmBar key={source.url} video={video} captioned={!!captionsTrackURL(source.chapter.captions_url) && !captionsFailed} /> : null}
     </div>
     <div className="pl-watchgrid">
       <div className="pl-watch-info">
