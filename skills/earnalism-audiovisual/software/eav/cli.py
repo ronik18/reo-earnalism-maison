@@ -10417,6 +10417,13 @@ def cmd_film_estimate(args):
         raise Stop(f"film-estimate: {e}", f"Fix the input it names: the measured rates.json, or "
                    f"{rec.root / 'orchestrate.json'} ({STILLS_CANDIDATES_KEY} 1 to 3, the Wan limit)") from None
     try:
+        if any((e["stage"], e["result"]) == ("make", "p6_aware") for e in rec.data["events"]):   # P6 (root ruling F6)
+            full = _film_estimate(rec, args.film, rates, args.candidates, args.wan_res, docs, worst=True)
+            print(f"{_film_target(args.film)} worst case US${full['worst_usd'] + full['reserve']['usd']:.2f} incl. "
+                  f"reserve (the router's worst case for the planned jobs, the most modal-request may reserve for them: "
+                  f"the figure the owner decides; the later paid jobs are re-priced on the approved shot plans); "
+                  f"the minimum plan's figure US${est['figure_usd']:.2f} / {est['figure_cu']:.1f} CU below is for "
+                  "information")
         print(_film_estimate_text(rec, est, rates, _estimate_ledger(rec)))
     except ValueError as e:
         raise Stop(f"film-estimate: {e}", "Fix rates.json (the Modal caps)") from None

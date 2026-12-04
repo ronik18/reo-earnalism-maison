@@ -1258,6 +1258,11 @@ def derive(root, source, langs, config, now=None, *, rates_path=None, monthly_cr
     gates["G3"].update(status="passed", evidence={"stage": "voice_listen", "result": "owner_approved",
                                                   "at": _owner_file_at(root, first["job_id"])})
 
+    # --- P6 (root ruling F6): the re-price at the shot-plan approval point; approved plans over the caps build nothing
+    refused = makequote.refusal(q) if _p6_applies(rec) and q else None
+    if refused:
+        return finish("film", "waiting", OWNER, None, f"{refused}, then run {cmd}")
+
     # --- film: orchestrate's own next step decides who waits
     try:
         step = pick_next(orchestrate.scan(root, config, now if isinstance(now, datetime) else None))
@@ -2053,6 +2058,8 @@ def run(root, source, langs, *, rates_path, config_path=None, parallel=None,
             exit_code = 2
         if st["waiting"]["on"] == "nobody" and exit_code == 0:   # the step budget ran out with work left
             _hold(st, st["stage"], "waiting", OPERATOR, f"This run stopped after {MAX_STEPS} stages; run {cmd} again")
+        if exit_code == 0 and st["waiting"]["on"] == OWNER and st["waiting"]["next"].startswith(makequote.REFUSED):
+            exit_code = 3   # P6: the approved shot plans do not fit the caps; nothing paid was built (a cap stop)
         if cap and exit_code == 0:
             exit_code = 3
         elif st["stages"][st["stage"]]["status"] == "error":
@@ -2238,6 +2245,11 @@ def cmd_make(args) -> int:
     q = _read_quote(root)
     if q is not None and st["stage"] == "quote":
         lines += quote_lines(q)
+    if q is not None and st["stage"] != "quote":   # P6: the shot plans' re-price beside the decided figure
+        try:
+            lines += makequote.reprice_lines(q, makequote.decided(Record.load(root)))
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
     if orch:
         lines += orchestrate.status_lines(orch.get("steps") or [])
         try:

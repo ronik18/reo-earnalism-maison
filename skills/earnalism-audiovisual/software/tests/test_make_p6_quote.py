@@ -211,8 +211,11 @@ def test_p6_requote_after_spend_subtracts_the_films_own_jobs(t, eled, status):
     assert m["title_spent"] + m["usd"] == pytest.approx(w, abs=1e-4)   # never counted twice
     assert after["films"][0]["split"] == before["films"][0]["split"]   # the jobs that ran on Modal are not re-routed
     assert after["films"][0]["worst_usd"] == before["films"][0]["worst_usd"] and m["fits"]
+    # the owner decided this quote, the re-price of the approved shot plans included (F6 second half: make-quote --record
+    # binds `shotplan` too); spending on the film's own jobs then changes no film figure
     d = {"films": [{k: f[k] for k in ("film", "basis", "priced", "estimate_sha256", "figure_usd", "figure_cu",
-                                      "worst_usd")} for f in before["films"]]}
+                                      "worst_usd", "shotplan") if k in f} for f in before["films"]]}
+    assert after["films"][0]["shotplan"]["worst_usd"] == before["films"][0]["shotplan"]["worst_usd"]
     assert not [r for r in makequote.drift(d, after) if "film" in r]
 
 
