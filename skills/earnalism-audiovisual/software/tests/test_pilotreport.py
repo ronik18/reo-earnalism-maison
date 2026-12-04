@@ -320,7 +320,7 @@ def test_every_category_has_an_automation_verdict():
 def test_findings_ids_are_unique_and_statused():
     ids = [f[0] for f in pr.FINDINGS]
     assert len(ids) == len(set(ids))
-    assert all(f[4].startswith((pr.FIXED_EAV, pr.FIXED_FIXTURE, pr.OPEN)) for f in pr.FINDINGS)
+    assert all(f[4].startswith((pr.FIXED_EAV, pr.FIXED_FIXTURE, pr.OPEN, pr.RULED)) for f in pr.FINDINGS)
 
 
 def test_shows_marks_an_unexpected_observation():

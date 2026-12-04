@@ -361,6 +361,7 @@ DESIGNED_TOUCHES = {
 # (id, what, observed key, expected value or None, status). The report prints what the walk shows for the key (from
 # pilot_doc's `observed`); a boolean that differs from its expectation prints as not as expected (re-open it).
 FIXED_EAV, FIXED_FIXTURE, OPEN = "fixed in eav", "fixed in the fixture", "open for root"
+RULED = "ruled by root"
 FINDINGS = [
     ("F2", "The spoken closing is asked before the first quote, so G2 is decided once before the first order (no "
            "extra G2 round for the closing's characters)", "closing_before_first_g2", True, FIXED_EAV),
@@ -371,9 +372,9 @@ FINDINGS = [
            "source scored", "derived_episode_score_equals_source", True, FIXED_EAV + " (and in the harness)"),
     ("F6b", "The re-price at the shot-plan approval point reopens G2 once in the pilot: the approved shot plans' worst "
             "case exceeds the figure the owner decided at the measured quote", "shotplan_reprice_reopens", None, OPEN),
-    ("F6b-cap", "Whether \"exceeds the title cap\" means the Modal share or the total: the re-priced total is over the "
-                "title cap while its Modal share fits (the rest is routed to Colab); under the total reading this "
-                "pilot would be refused", "shotplan_total_over_cap_modal_share_within", True, OPEN),
+    ("F6b-cap", "Whether \"exceeds the title cap\" means the Modal share or the total: root ruled the Modal share "
+                "against the title cap; at the current title cap the re-priced total also fits, so the two readings "
+                "agree on this pilot", "shotplan_total_over_cap_modal_share_within", False, RULED),
     ("Q1", "A text-only source cannot reach a derived bn language: the text adapter carries no translations[bn] (the "
            "walk shows whether leg A's source carries one), so bn would be held for want of text when the derived lane "
            "starts; leg A stops before that (Open question 1)", "text_source_carries_bn", False, OPEN),
