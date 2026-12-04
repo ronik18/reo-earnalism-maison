@@ -109,9 +109,17 @@ def place(bus, clip, at, gain=1.0, fin=1.0, fout=1.0):
 
 
 def _seg(x, start_s, length_s):
-    """length_s of x from start_s, wrapping round the stem when it is shorter than asked."""
+    """length_s of x from start_s, wrapping round the stem when it is shorter than asked. Each wrap is a 1.5 s
+    raised-cosine crossfade (the stem's tail into its head), never a hard join."""
     n = max(0, int(round(length_s * SR)))
-    return x[(int(start_s * SR) + np.arange(n)) % len(x)]
+    start = int(start_s * SR)
+    if n <= len(x) - start % len(x) or len(x) < 4 * SR:
+        return x[(start + np.arange(n)) % len(x)]
+    xf = min(int(1.5 * SR), len(x) // 4)
+    ramp = (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, xf)))[:, None] if x.ndim == 2 else 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, xf))
+    loop = np.concatenate([x[xf:len(x) - xf],
+                           x[len(x) - xf:] * (1 - ramp) + x[:xf] * ramp])   # head-to-tail seamless loop
+    return loop[(start % len(loop) + np.arange(n)) % len(loop)]
 
 
 def _active(voice, hop):
@@ -120,23 +128,43 @@ def _active(voice, hop):
     return lvl, (lvl > np.percentile(lvl, 95) * db(-30)) if frames else lvl.astype(bool)
 
 
+DUCK_BRIDGE_S = 1.0       # a pause shorter than this inside a speech run keeps the score down: no swell between words
+DUCK_ATTACK_S = 0.25      # the score falls over this long, ending exactly at the voice onset (it looks ahead)
+DUCK_RELEASE_S = 1.4      # and rises over this long after the last word of a run; both are raised-cosine curves
+
+
+def _cos_ramp(held: np.ndarray, n: int, ahead: bool) -> np.ndarray:
+    """1 on held frames, falling on a raised cosine to 0 over the n frames before the next held frame (ahead) or
+    after the last one (behind)."""
+    i = np.arange(len(held))
+    if ahead:   # distance forward to the next held frame
+        nxt = np.minimum.accumulate(np.where(held, i, 10 ** 9)[::-1])[::-1]
+        d = nxt - i
+    else:       # distance back to the previous held frame
+        d = i - np.maximum.accumulate(np.where(held, i, -10 ** 9))
+    d = np.clip(d, 0, n)
+    return 0.5 + 0.5 * np.cos(np.pi * d / n)
+
+
 def duck_env(voice_mono, depth_db=DUCK_DB):
-    """Smooth sidechain gain (linear, per sample): attack 80 ms, hold 400 ms, release 800 ms."""
+    """Smooth sidechain gain (linear, per sample), computed offline so it can look ahead. The score reaches full
+    depth exactly as a word starts, stays down across pauses shorter than DUCK_BRIDGE_S (no swell and re-dip between
+    words), and recovers over DUCK_RELEASE_S on raised-cosine curves: no corners, so no pumping. Wherever the voice
+    is active the gain is the full depth."""
     hop = SR // 100
     lvl, active = _active(voice_mono, hop)
-    g = np.ones(len(lvl))
-    target, hold, cur = 1.0, 0, 1.0
-    att, rel = 1 - np.exp(-1 / 8), 1 - np.exp(-1 / 80)
-    for i in range(len(lvl)):
-        if active[i]:
-            target, hold = db(-depth_db), 40
-        elif hold > 0:
-            hold -= 1
-        else:
-            target = 1.0
-        cur += (target - cur) * (att if target < cur else rel)
-        g[i] = cur
-    return np.repeat(g, hop)
+    if not len(lvl):
+        return np.ones(0)
+    held = active.copy()
+    idx = np.flatnonzero(active)
+    if len(idx):   # bridge short gaps between speech frames
+        for k in np.flatnonzero(np.diff(idx) > 1):
+            if (idx[k + 1] - idx[k]) * hop / SR < DUCK_BRIDGE_S:
+                held[idx[k]:idx[k + 1]] = True
+    fall = _cos_ramp(held, int(DUCK_ATTACK_S * 100), True)
+    rise = _cos_ramp(held, int(DUCK_RELEASE_S * 100), False)
+    depth = np.where(held, 1.0, np.maximum(fall, rise))
+    return np.repeat(10 ** (-depth_db * depth / 20), hop)
 
 
 def music_bus(stems: dict, cuts: list, peak_at: float, total: float, gain_db: dict = None,
