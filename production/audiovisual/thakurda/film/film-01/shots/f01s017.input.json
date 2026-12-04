@@ -185,13 +185,7 @@
    ],
    "subject": "the narrator at his teak desk by lamplight, dipping a pen, beginning to write out his plan",
    "framing": "medium shot",
-   "motion": "glide",
-   "camera": {
-    "move": "push_in",
-    "zoom": 0.04,
-    "pan_x": 0.02,
-    "ease": "both"
-   },
+   "motion": "wan",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [
@@ -202,7 +196,15 @@
      "pen scratching"
     ],
     "music": "phrase"
-   }
+   },
+   "wan_res": "896x512",
+   "actions": [
+    "he dips the pen in the inkwell and begins to write, lamplight on his sly smile",
+    "he pauses, reads the line back, and writes on with a flourish as the plan takes shape"
+   ],
+   "plants": [
+    7
+   ]
   }
  ],
  "peak": {
