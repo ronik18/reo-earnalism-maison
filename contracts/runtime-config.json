@@ -288,6 +288,17 @@
       "R2_PUBLIC_BUCKET",
       "R2_PUBLIC_UPLOAD_KEY_ID",
       "R2_PUBLIC_UPLOAD_SECRET"
+    ],
+    "xendit": [
+      "XENDIT_ENABLED",
+      "XENDIT_MODE",
+      "XENDIT_SECRET_KEY",
+      "XENDIT_PUBLIC_KEY",
+      "XENDIT_CALLBACK_TOKEN",
+      "XENDIT_PREVIOUS_CALLBACK_TOKEN",
+      "XENDIT_LIVE_APPROVED",
+      "XENDIT_PASS_PRICES",
+      "XENDIT_TAX"
     ]
   },
   "release_checks": [
