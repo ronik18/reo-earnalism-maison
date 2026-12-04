@@ -97,3 +97,8 @@ Contact sheets identified the content.
 - The bed holding within a few dB and a swell at the end of the clip support the skill's shape. The opening silence is not evidence of anything. The dips of 5 to 7 dB for about 1 s are consistent with voice or event ducking, but the recording does not let us separate narration from score, so no duck depth, release time or voice margin is claimed.
 - The essay clip repeats the earlier essay finding (-14.7 LUFS, LRA about 2). The two references disagree by 2.5 LU, so there is no single "reference loudness"; the choice of -16 LUFS sits between them. No change is made to R10.
 - Still unobserved: f40hldi5luo and TIbLlxwr1cY, unless these clips come from them (the contact sheets show only the Soul essay and Aranyak).
+
+
+## Owner decision, 5 Dec 2026
+
+Film master stays at -16 LUFS (R10 unchanged; true peak at most -1.5 dBTP). The references (-14.7 and -17.2 LUFS) are context only, not a target.
