@@ -359,7 +359,7 @@ export function FilmPlayer({boot, start, onPlace, embedded = false, heading, cov
         {chapter && boot.enabled ? <p className="pl-part" lang={boot.locale}>{chapter.title}</p> : null}
         {boot.enabled?<p className="fine ai-disclosure">{t("ai_disclosure_film")}</p>:null}
         {boot.enabled && captionsNoticeKey(uncaptioned, captionsFailed) ? <p className="notice">{t(captionsNoticeKey(uncaptioned, captionsFailed)!)}</p> : null}
-        <p role="status" aria-live="polite" className="pl-status">{busy?t("loading"):status}</p>
+        <p role="status" aria-live="polite" className={countdownView?"pl-status pl-sr":"pl-status"}>{busy?t("loading"):status}</p>
         {boot.authenticated===false && boot.sign_in_url ? <a className="button" href={validReturnPath(boot.sign_in_url)}>{t("sign_in")}</a>:null}
         {conflict?<div className="notice pl-conflict"><p>{t("conflict")}</p><button disabled={busy} onClick={()=>void resolve(false)}>{t("use_server")}</button><button disabled={busy} onClick={()=>void resolve(true)}>{t("resolve_keep_local")}</button></div>:null}
         <p className="pl-help">{t("video_pip_help")}</p>
