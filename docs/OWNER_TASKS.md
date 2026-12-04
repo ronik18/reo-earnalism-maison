@@ -98,6 +98,23 @@ Last updated: 28 Nov 2026.
     - "Raise their caps": the title CU caps are now সমাপ্তি 65 and মেঘ ও রৌদ্র 85 (`production/audiovisual/title-caps.json`). Every other title keeps its cap.
     - "Start again": a new published revision starts readers and listeners from the beginning. Places do not carry over, as today.
     - "Number + phrase": episodes are named "Episode N · <phrase from the text>". The names are proposed by root and approved by the owner with each title.
+  - **Episodic films, recorded 1 Dec 2026 (no owner action needed now):**
+    - **Paused:** paid film runs under `docs/superpowers/plans/2026-11-29-films-for-live-titles.md` (owner: "Switch now"). That plan is marked superseded for films; its reusable inputs (world bibles, look-books, anchors, peaks, music briefs, picked stills) carry over at 0 CU where they fit.
+    - The pause holds until you approve the episodic films pilot (plan `docs/superpowers/plans/2026-12-01-episodic-films.md`, Task 21). No title starts paid film stages before then, and none without your `film-estimate --record` on its figure (first pass plus the 25% reserve).
+    - Spend to date per title is recorded in the design (`docs/superpowers/specs/2026-11-30-episodic-films-design.md`, answer 2).
+    - The episode cue list contract is in `contracts/film-episodes.schema.json`.
+  - **Sakshi tempo (owner, 1 Dec 2026):** "Go with Sakshi's tempo as 1.08." English narration (The Selfish Giant, The Hungry Stone) is slowed-up by `atempo` 1.08 after recording, applied once before slicing (`en.narrator.post.atempo = 1.08`); no ElevenLabs speed setting is used.
+  - **Bengali character-voice audition (1 Dec 2026):** six library voices read real dialogue (ঠাকুর্দ্দা, সমাপ্তি, শাস্তি). 593 ElevenLabs credits (account 41,401 to 41,994 used), recorded in `production/audiovisual/elevenlabs-audition-20261201/audition.json`. **Awaiting the owner's pick:** two male and two female character voices. Subhajit stays the narrator.
+  - **Owner answers on the audition (2 Dec 2026):**
+    - Credit order: "সমাপ্তি waits". বিচারক is narrated this cycle (full new v2 job, about 17,000 credits); সমাপ্তি moves to after the ~23 Dec reset.
+    - Dr Mahmood: rejected ("Pause & Punctuation Issue"). Amaresh Kumar: rejected ("Too fast and lack naturalness").
+    - Rahat (Chhidam), Israt, Girija, Indrani: "Fits their respective roles, but need to be accurately validated with the text and corresponding speech for accuracy." Accepted conditionally on a word-by-word check of speech against the text.
+    - So the female voices are Israt, Girija, Indrani (young, adult, older). One male voice (Rahat) is accepted; replacement male voices (an older man for Kailash Babu, a young man for Apurba) are being auditioned.
+    - **Round 2 (2 Dec):** replacement male clips (Syed, Mazed Talukdar-03, VALF, Rahat on a neutral line) and an independent word-by-word check of all clips. Rahat, Israt and Girija pass; **Indrani mispronounces "পাত্রী"** (heard as "পাতা থ্রি"). Awaiting the owner's pick: a second male voice, who voices Kailash Babu, and the Indrani fix. Total audition about 1,370 credits (593 + about 777 generation and checking).
+    - **Account (2 Dec):** the owner upgraded the ElevenLabs plan: limit 441,650 credits (was 363,000); the counter reset. The credit order must be re-worked on the new allowance (the "সমাপ্তি waits" ruling was made on the old one).
+  - **Voices and first title (owner, 2 Dec 2026):** "Rahat for Kailash Babu, VALF second male, fix Indrani. Start with only 1 title first - Audio + Video - complete GO LIVE ready."
+    - Roster `references/voices-elevenlabs.json`: male-1 Rahat, male-2 VALF; female-1 Israt, female-2 Girija, female-3 Indrani K (pronunciation of "পাত্রী" to be fixed first).
+    - First title: **ঠাকুর্দ্দা** (Kailash Babu is its main character), audio and film, every gate, owner approvals, then publish.
   - **Plan status:** ElevenLabs Creator plan, 441,650 credits a month (live account read 3 Dec 2026: 31,718 used; the allowance is `elevenlabs_monthly_credits` in `production/audiovisual/rates.json`, and the live account is the source of truth for usage and reset date). বিচারক used 14,956 credits for 21 minutes.
 - [ ] **Import further approved titles as unpublished drafts** (nothing visible to readers) for their narration jobs: say so per title after you approve it on the Monday page.
 - [x] **Founding member trigger for US/UK accounts** (27 Nov 2026): **10** paying Indian Pass members starts the US/UK accounts design (Phase 9, T15). **Withdrawn 28 Nov 2026** (see next item).
@@ -115,6 +132,17 @@ Last updated: 28 Nov 2026.
 - [x] D11 footnote style in the reader for মেঘ ও রৌদ্র (25 Nov 2026).
 - [x] Monday-page approval of the 12 pipeline titles (clearance and cover) and The Hungry Stone (clearance, cover, AI-translation label), 26 Nov 2026; all 13 published the same day.
 - [x] D8 Monday-page approval unlocks publishing; D9 two-click cancel; D10 public podcast previews.
+
+## 2 Dec 2026: one-command audiovisual skill (`eav make`)
+Design and plan: `docs/superpowers/specs/2026-12-02-eav-make-design.md`. Owner answers: books/owned texts first then knowledge series; `bn` and `en` together; pre-approval of the shot plan (G4) allowed for styles the owner has listened to, inside an approved quote. The owner still approves the quote, the first listen per style pack and language, watching the first package, and publishing.
+
+- [x] **ঠাকুর্দ্দা ElevenLabs narration approved** (2 Dec 2026): "Narration approved, proceed with frames." after the owner listened to the full review mix (`production/audiovisual/thakurda/maison/review/review-mix.mp3`, sha256 `134a00fb09275342e638677ce34a4895c338449275032570e449934c339d5b2d`, 27 min 13 s). Job narration-elevenlabs-4c5a4e84 (takes digest 148e3eb40c96, quality 74.1; the six flagged takes accepted by the owner on 2 Dec 2026, see `quality/owner-listen-20261202/OWNER_DECISION.md`). "Proceed with frames" confirms the proposed spoken frames: title "ঠাকুর্দ্দা", author "রবীন্দ্রনাথ ঠাকুর", closing "সমাপ্ত।". Next, only on the owner's word: bundle, clearance evidence, staging, browser check, publish.
+
+- [x] **ঠাকুর্দ্দা themed scored audiobook approved** (2 Dec 2026): "Themed mix approved, build the bundle." after the owner listened to the full themed scored review mix (`production/audiovisual/thakurda/maison/review-themed/review-mix.mp3`, sha256 `93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85`, 27 min 13 s: narration, spoken frames, and the ACE-Step Bengali chamber score `music-8e657e0c` arranged across the story). Job narration-elevenlabs-4c5a4e84 (takes digest 148e3eb40c96, quality 74.1 accepted by the owner for the six listened takes). Supersedes the piano/harp (VCSL) review mix, which the owner did not approve. Next, only on the owner's word: clearance evidence, staging, browser check, publish.
+
+- [x] **ElevenLabs roster voices cleared for commercial use** (3 Dec 2026): owner's words, "All seven voices confirmed, commercial use allowed on Creator plan." Voices: Subhajit (bn narrator), Rahat, VALF (bn male), Israt, Girija, Indrani K (bn female), Sakshi (en narrator). The rights notes in `skills/earnalism-audiovisual/references/voices-elevenlabs.json` cite this confirmation and the library workspace ids only. Indrani K still needs her "patri" pronunciation fixed and re-tested before use. The roster has no elder voice.
+
+- [x] **Standing Modal authority per title** (4 Dec 2026): owner's words, "Confirmed, record it." to the question put in the root session. Modal spend up to US$6 per title (the existing per-title cap), each time bounded by the quote the owner decides at G2; the US$42.50 month cap stays the hard backstop across all sessions; anything over the decided figure reopens G2 instead of spending. The first pilot title (Bengali, then its English derived language) and the second pilot (a non-book series) each get their own US$6. The title cap is read as the Modal share, not the total. Not covered: ElevenLabs credits, Colab compute units, rights and device acceptance. The real title needs its own measured quote at G2 (the US$8.06 worst case came from the synthetic pilot fixture). Real-provider pilots run only through the modal-jobs workflow.
 
 ## Xendit for SG, PH, TH (processor; sandbox build, 4 Dec 2026)
 

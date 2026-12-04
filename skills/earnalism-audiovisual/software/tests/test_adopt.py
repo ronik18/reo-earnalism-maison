@@ -585,5 +585,98 @@ class AdoptTests(unittest.TestCase):
         self.assertEqual(cli._scene_faces(Record.load(self.root), "film-01", s, [still])["fails"], [])
 
 
+class ComposedMusicAdoptTests(unittest.TestCase):
+    """Stems composed locally from the CC0 VCSL kit (compose.render, imported with the sha256 of every output) are
+    adopted only with their owned-composition licences.json, re-verified at adoption against compose.check_kit() and
+    the kit manifest (R6), and that record travels with the stems so a later `cue` re-verifies it in the new root."""
+    setUp0, init_and_plan = AdoptTests.setUp0, AdoptTests.init_and_plan
+    setUp, approve, imported = AdoptTests.setUp, AdoptTests.approve, AdoptTests.imported
+    pilot_folder = AdoptTests.pilot_folder
+    write_spec, adopt, adopted_jobs = AdoptTests.write_spec, AdoptTests.adopt, AdoptTests.adopted_jobs
+
+    def composed(self, mutate=None, drop=()):
+        """A locally composed music job of this scene, imported: its stems and licences.json with the recorded sha256
+        and the composer's model block. `mutate(records)` edits licences.json before the import records it; `drop`
+        names outputs the import did not record."""
+        from eav import compose, scorearc, stylepacks
+        plan = {"plan": {"films": [{"scenes": [{"scene_id": self.sid, "seconds": 4.0}]}]}}
+        arc = scorearc.propose(self.d, stylepacks.load("fable"), plan, None, "ed1")
+        out = self.d / f"composed-{len(list(self.d.glob('composed-*')))}"
+        compose.render(arc, self.sid, 4.0, out)
+        model = json.loads((out / "manifest.json").read_text(encoding="utf-8"))["model"]
+        if mutate:
+            lic = out / "licences.json"
+            records = json.loads(lic.read_text(encoding="utf-8"))
+            mutate(records)
+            lic.write_text(json.dumps(records, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        files = {p.name: p.read_bytes() for p in sorted(out.iterdir()) if p.name != "manifest.json" and p.name not in drop}
+        return self.imported("music", files, {"items": [], "route": "local"}, model=model)
+
+    def adopt_music(self, job):
+        self.write_spec(music={"job": job})
+        return self.adopt()
+
+    def refused(self, job, *words):
+        before = (self.root / "record.json").read_bytes()
+        code, out = self.adopt_music(job)
+        self.assertEqual(code, 2, out)
+        for w in words:
+            self.assertIn(w, out)
+        self.assertEqual((self.root / "record.json").read_bytes(), before)
+        self.assertFalse(self.adopted_jobs())
+        self.assertFalse([p for p in (self.root / "music").iterdir() if p.name.startswith("adopt-")])
+
+    def test_adopt_composed_stems_require_matching_licence_record(self):
+        def no_record(records):
+            del records[sorted(records)[0]]
+        self.refused(self.composed(mutate=no_record), "no licence record")
+        self.refused(self.composed(drop=("licences.json",)), "licences.json")
+
+        def not_owned(records):
+            first = records[sorted(records)[0]]
+            first["basis"].pop("rule")
+            first["licence"] = "CC-BY-4.0"
+        self.refused(self.composed(mutate=not_owned), "the record lacks")
+        job = self.composed()   # the job as compose and the importer leave it: adopted
+        lic = self.root / "music" / job / "licences.json"
+        lic.write_bytes(lic.read_bytes() + b" ")   # a licences.json edited after the import is not the recorded one
+        self.refused(job, "licences.json", "not the file the job made")
+        code, out = self.adopt_music(self.composed())
+        self.assertEqual(code, 0, out)
+
+    def test_adopt_refuses_composed_stems_with_altered_sample_hash(self):
+        def other_sample(records):
+            records[sorted(records)[-1]]["basis"]["samples"][0]["sha256"] = "0" * 64
+        self.refused(self.composed(mutate=other_sample), "not the verified kit's")
+        from unittest import mock
+        from eav import compose
+        job = self.composed()
+        with mock.patch.object(compose, "check_kit", return_value=["a sample's sha256 differs from the manifest"]):
+            self.refused(job, "does not verify")
+
+    def test_adopted_composed_stems_carry_their_licence_record_into_the_child(self):
+        from eav import compose, cue
+        job = self.composed()
+        code, out = self.adopt_music(job)
+        self.assertEqual(code, 0, out)
+        [adopted] = [j for j in self.adopted_jobs() if j["kind"] == "music"]
+        dest = self.root / "music" / adopted["job_id"]
+        src_lic = self.root / "music" / job / "licences.json"
+        self.assertEqual((dest / "licences.json").read_bytes(), src_lic.read_bytes())
+        doc = json.loads((self.root / "jobs" / adopted["job_id"] / "adoption.json").read_text(encoding="utf-8"))
+        self.assertEqual(doc["files"]["licences.json"], sha(src_lic))
+        self.assertEqual(doc["binding"]["music"]["licence"], {"model": compose.COMPOSER, "licence": compose.CC0})
+        jj = cli._job_json(adopted)   # what `cue` reads: a composed job, so its records are re-verified there
+        self.assertTrue(jj.get("route") == "local" and jj.get("model") == compose.COMPOSER)
+        self.assertEqual(cue.stem_licence_problems(dest, composed=True), [])
+        code, out = run("cue", "--root", self.root, "--film", 1, "--scene", self.sid, "--stems", adopted["job_id"],
+                        "--pick", "--tonic", "D")
+        self.assertEqual(code, 0, out)
+        (dest / "licences.json").write_text("{}", encoding="utf-8")   # the record gone: the adopted cue refuses
+        code, out = run("cue", "--root", self.root, "--film", 1, "--scene", self.sid, "--stems", adopted["job_id"])
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("no licence record", out)
+
+
 if __name__ == "__main__":
     unittest.main()

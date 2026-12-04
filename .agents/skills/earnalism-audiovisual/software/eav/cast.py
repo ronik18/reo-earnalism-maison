@@ -29,11 +29,20 @@ VOICES_EN = Path(__file__).resolve().parents[2] / "references" / "voices-en.json
 LANGUAGES = ("bn", "en")
 GENDERS = ("male", "female")
 SLOTS = ("primary", "secondary")
-# Indic Parler-TTS named speakers per language (ai4bharat/indic-parler-tts model card). The card
-# states no English genders: Thoma, Raghav, Kabir / Mary, Tisha, Priya are assumed (spec risk R4)
-# and confirmed by listening to the audition.
-SPEAKERS = {"bn": {"male": ("Arjun", "Tapan", "Arnav"), "female": ("Aditi", "Rashmi", "Riya")},
-            "en": {"male": ("Thoma", "Raghav", "Kabir"), "female": ("Mary", "Tisha", "Priya")}}
+SPEAKERS_PATH = Path(__file__).resolve().parents[2] / "references" / "parler-speakers.json"
+SPEAKERS_SCHEMA = "eav.parler-speakers/1"
+
+
+def load_speakers(path: Path = SPEAKERS_PATH) -> dict:
+    """The Indic Parler-TTS named speakers per language and gender (references/parler-speakers.json,
+    schema eav.parler-speakers/1): {language: {gender: (name, ...)}}."""
+    doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    if doc.get("schema") != SPEAKERS_SCHEMA:
+        raise ValueError(f"{path}: schema {doc.get('schema')!r}, expected {SPEAKERS_SCHEMA!r}")
+    return {lang: {g: tuple(names[g]) for g in GENDERS} for lang, names in doc["speakers"].items()}
+
+
+SPEAKERS = load_speakers()
 NOT_CHOSEN = "voices not chosen yet — run the audition"
 
 
@@ -136,7 +145,7 @@ def validate(cast: dict, title: str, revision: str, sha256: str, units: list) ->
 
 def load_voices(path=None, language: str = "bn") -> dict:
     """The voices file of `language` (default Bengali, as before); its language and speaker list
-    must be that language's (an Arjun in the English file is refused)."""
+    must be that language's (a Bengali speaker in the English file is refused)."""
     path = path or voices_path(language)
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if data.get("schema") != VOICES_SCHEMA:
@@ -327,7 +336,7 @@ def audition_passages(cast: dict, units: list) -> list:
 
 
 def audition_units(voices: dict, passages: list) -> list:
-    """Every speaker of the voices file reads every passage: unit <speaker>-<passage> (e.g. arjun-male-line),
+    """Every speaker of the voices file reads every passage: unit <speaker>-<passage> (e.g. <name>-male-line),
     each with the template description of that speaker."""
     rows = []
     for g in GENDERS:

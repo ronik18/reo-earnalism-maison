@@ -202,5 +202,71 @@ class LookbookCheckCommandTests(unittest.TestCase):
         self.assertEqual(self.run_cmd()[0], 1)
 
 
+# ---- Task 12: the bible fields moved to period-lexicons.json "bible_fields"
+FROZEN_FIELDS = ("period_and_place", "clean_frame", "palette_and_light", "light_by_time", "judge_attire")
+PRODUCTION_BIBLES = sorted((REPO / "production" / "audiovisual").glob("*/specs/world-bible.json"))
+
+
+def frozen_texts(bible):
+    """What bible_texts returned before the move: the frozen tuple inlined, then the character lines."""
+    out = {f: bible[f] for f in FROZEN_FIELDS if isinstance(bible.get(f), str)}
+    chars = bible.get("characters")
+    for name, c in (chars.items() if isinstance(chars, dict) else ()):
+        for field in ("description", "appearance"):
+            if isinstance(c, dict) and isinstance(c.get(field), str):
+                out[f"characters.{name}.{field}"] = c[field]
+    return out
+
+
+class BibleFieldsFromLexiconTest(unittest.TestCase):
+    @unittest.skipUnless(PRODUCTION_BIBLES, "no production world bible in this checkout")
+    def test_period_findings_unchanged_on_production_bibles(self):
+        for path in PRODUCTION_BIBLES:
+            bible = json.loads(path.read_text(encoding="utf-8"))
+            new = periodcheck.bible_texts(bible)
+            self.assertEqual(new, frozen_texts(bible), path.parent.parent.name)
+            self.assertEqual(periodcheck.check(new, LEXICON), periodcheck.check(frozen_texts(bible), LEXICON))
+
+    def test_old_bible_findings_unchanged(self):
+        bible = {**OLD_BIBLE, "judge_attire": "a coat with an electric torch"}
+        self.assertEqual(periodcheck.check(periodcheck.bible_texts(bible), LEXICON),
+                         periodcheck.check(frozen_texts(bible), LEXICON))
+        self.assertIn("electric", terms(periodcheck.check(periodcheck.bible_texts(bible), LEXICON)))
+
+    def test_bible_fields_from_lexicon(self):
+        self.assertEqual(periodcheck.bible_fields(LEXICON), FROZEN_FIELDS)
+        self.assertIsInstance(periodcheck.bible_fields(LEXICON), tuple)
+
+    def test_a_bible_adds_fields_and_never_drops_one(self):
+        bible = {"costume": "a gas lamp coat", "period_and_place": "a chimney", "period_check_fields": ["costume"]}
+        texts = periodcheck.bible_texts(bible, LEXICON)
+        self.assertEqual(texts, {"period_and_place": "a chimney", "costume": "a gas lamp coat"})
+        self.assertEqual(periodcheck.bible_fields(LEXICON, bible), FROZEN_FIELDS + ("costume",))
+        none = {"period_and_place": "a chimney", "period_check_fields": []}
+        self.assertEqual(periodcheck.bible_texts(none, LEXICON), {"period_and_place": "a chimney"})
+        self.assertEqual(periodcheck.bible_fields(LEXICON, {"period_check_fields": ["clean_frame", "costume"]}),
+                         FROZEN_FIELDS + ("costume",))
+
+    def test_fields_come_from_the_lexicon_not_the_code(self):
+        lex = {**LEXICON, "bible_fields": ["clean_frame", "mood"]}
+        self.assertEqual(periodcheck.bible_fields(lex), ("clean_frame", "mood"))
+        self.assertEqual(periodcheck.bible_texts({"clean_frame": "a", "mood": "b", "period_and_place": "c"}, lex),
+                         {"clean_frame": "a", "mood": "b"})
+
+    def test_bible_fields_is_not_a_period(self):
+        self.assertEqual(periodcheck.period_of({}, LEXICON), "bengal-1880s")
+        self.assertEqual(periodcheck.check({"p": "a chimney"}, LEXICON), periodcheck.check({"p": "a chimney"}, LEXICON, "bengal-1880s"))
+        with self.assertRaises(ValueError) as cm:
+            periodcheck.period_of({"period": "bible_fields"}, LEXICON)
+        self.assertNotIn("bible_fields", str(cm.exception).split("(")[1])
+
+    def test_a_malformed_field_list_is_refused(self):
+        for bad in ("period_and_place", [], [1], None):
+            with self.assertRaises(ValueError):
+                periodcheck.bible_fields({**LEXICON, "bible_fields": bad})
+        with self.assertRaises(ValueError):
+            periodcheck.bible_fields({k: v for k, v in LEXICON.items() if k != "bible_fields"})
+
+
 if __name__ == "__main__":
     unittest.main()

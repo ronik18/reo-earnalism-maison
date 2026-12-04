@@ -1,0 +1,31 @@
+{
+ "purpose": "Indrani K mispronounced পাত্রী as 'পাতা থ্রি'; respelling test for সমাপ্তি (not ঠাকুর্দ্দা)",
+ "voice_id": "N6PAsaEqAXM8EIxJn9g3",
+ "model": "eleven_v3",
+ "flow_id": "dJ1tiK67IvmUoigWrKOp",
+ "date": "2026-12-02",
+ "line": "কেমন রে অপু, মেয়ে কেমন দেখ্‌লি? পাত্রী দেখা হইয়াছে, সে জন্য তোকে ভাবিতে হইবে না।",
+ "tests": [
+  {
+   "file": "a-hasanta.mp3",
+   "sha256": "808dab6eaeb102504594d48b5ddb8847040af7427f9d127ca9c1dfb61833ddf8",
+   "respelling": "পাত্‌রী (hasanta + ZWNJ)",
+   "generation_id": "pit0vW9vFQskJByoUf6F",
+   "credits": 83,
+   "stt_credits": 38,
+   "transcript": "কেমন রে অপু? মেয়ে কেমন দেখলি? পাত্রী দেখা হইয়াছে সেজন্য তোকে ভাবিতে হইবে না না",
+   "result": "পাত্রী heard correctly; an extra 'না' at the end (repeat)"
+  },
+  {
+   "file": "b-patri.mp3",
+   "sha256": "ae63f8fae6a91ec909eeb01fbe665df68009579c1ab02ce31be4c3234893bcb3",
+   "respelling": "পাত্রি (short i)",
+   "generation_id": "5LEk8E9byrS4IfFLaF1r",
+   "credits": 82,
+   "stt_credits": 38,
+   "transcript": "কেমন রে অপু? মেয়ে কেমন দেখলি? পাত্রী দেখা হইয়াছে সেজন্য তোকে ভাবিতে হইবে না",
+   "result": "pass: every word matches"
+  }
+ ],
+ "note": "A respelling changes the book's words, so import-take's exact-text check will refuse it in a production take; using it needs a ruling (e.g. a pronunciation substitution the gate allows)."
+}

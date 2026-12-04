@@ -10,7 +10,7 @@ import numpy as np
 from . import retime
 
 RATE = 48000
-TRUE_PEAK_LIMIT = -2.0   # loudnorm ceiling: AAC encoding adds ~0.6 dB on peaks, so -1.5 measured -0.9 in the bicharak film; -2.0 keeps the encoded film under the -1.0 dBTP gate
+TRUE_PEAK_LIMIT = -2.0   # loudnorm ceiling: AAC encoding adds to the peaks, so this keeps the encoded film under the -1.0 dBTP gate; # calibration: references/calibration/provenance.json "mix.TRUE_PEAK_LIMIT"
 SCORE_GAIN_DB = -12.0    # score sits this far under speech before ducking
 CROSSFADE_S = 1.0
 
@@ -111,7 +111,8 @@ def _gain_for(start: int, n: int, frame_db: np.ndarray) -> np.ndarray:
 
     The sample index and frame centres are float64: float32 holds integers exactly only up to
     2**24 (~350 s at 48 kHz), past which np.arange(start, ..., dtype=float32) stops advancing and
-    a whole 30 s chunk took the gain of its first sample (the un-ducked spans of bicharak film-01)."""
+    a whole 30 s chunk took the gain of its first sample (un-ducked spans in a long film)."""
+    # calibration: references/calibration/provenance.json "mix._gain_for"
     if not len(frame_db):
         return np.ones(n, dtype=np.float32)
     centers = np.arange(len(frame_db), dtype=np.float64) * FRAME + FRAME / 2
@@ -229,6 +230,8 @@ BED_ACTIVE_DB = -50.0           # voice frames above this duck the bed (room ton
 OPEN_LEAD_S, OPEN_GAP_S, BODY_LEAD_S = 1.0, 0.8, 1.5   # room tone before/between title+author, before the body
 CLOSE_GAP_S, TAIL_S, PART_TAIL_S = 3.0, 1.5, 0.5       # room tone before the closing word, after it (book end), after a part
 INTRO_BED_AFTER_S, PART_BED_AFTER_S, OUTRO_BED_BEFORE_S = 4.0, 6.0, 2.0
+# The outro bed is the bed played from its head, OUTRO_BED_BEFORE_S before the closing word: the opening motif returns
+# quietly under the closing word, a deliberate bookend of the opening (root, 2 Dec 2026), not a replay defect.
 
 
 def _bed_gain_db(active: np.ndarray, frame_s: float = 0.01) -> np.ndarray:
@@ -331,6 +334,41 @@ class _Chain:
         return self.written
 
 
+class _LoopBed:
+    """The continuous bed under the voice (owner Q1 = b, 30 Nov 2026), made on demand: samples [lo, hi) of a window
+    that starts at sample a0 and is n samples long, read from the bed's sample `start` on (the master's own sample
+    a0 when the bed goes on from the intro/part bed, so the opening is never played twice), faded in and out, at
+    `gain`. master_audiobook never lets it wrap (a bed too short is refused). Nothing the length of the chapter is ever held in memory (only the bed itself)."""
+
+    def __init__(self, y, a0: int, n: int, gain: float, fade_in_s: float, fade_out_s: float, start: int = 0):
+        self.y, self.a0, self.n, self.gain, self.start = y, a0, n, np.float32(gain), start
+        self.fi, self.fo = min(int(fade_in_s * RATE), n // 2), min(int(fade_out_s * RATE), n // 2)
+
+    def slice(self, lo: int, hi: int):
+        """(offset into [lo, hi), samples) of the part of the window inside it, or None."""
+        a, b = max(lo, self.a0), min(hi, self.a0 + self.n)
+        if b <= a:
+            return None
+        i = np.arange(a - self.a0, b - self.a0)
+        x = self.y[(i + self.start) % len(self.y)] * self.gain
+        if self.fi and i[0] < self.fi:
+            x = x * np.minimum(i / self.fi, 1.0).astype(np.float32)
+        if self.fo and i[-1] >= self.n - self.fo:
+            x = x * np.minimum((self.n - i) / self.fo, 1.0).astype(np.float32)
+        return a - lo, x.astype(np.float32)
+
+
+def _looped_lufs(bed: Path, seconds: float) -> float:
+    """Integrated loudness of `bed` looped to `seconds` (ffmpeg streams it: no array of that length is built)."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-stream_loop", "-1", "-i", str(bed),
+                        "-t", f"{seconds:.3f}", "-af", "ebur128=peak=true", "-f", "null", "-"],
+                       check=True, capture_output=True, text=True)
+    m = re.search(r"I:\s+(-?[\d.]+|-inf)\s+LUFS", r.stderr.rsplit("Summary:", 1)[-1])
+    if not m or m.group(1) == "-inf":
+        raise ValueError(f"empty score bed {bed}")
+    return float(m.group(1))
+
+
 def master_audiobook(narration: Path, cues: dict, out: Path) -> dict:
     """The audiobook master of one part: mono 64 kbps MP3 encoded once from PCM at -18 LUFS +-1, true peak
     <= -2 dBTP and LRA 4-8 LU, all measured on the encoded file (ValueError when a gate is missed).
@@ -338,7 +376,14 @@ def master_audiobook(narration: Path, cues: dict, out: Path) -> dict:
     narration is the part's narration track (mono WAV). cues, all optional:
       opening   [title.wav, author.wav]  spoken before the body (room tone between)
       closing   the closing word's WAV: CLOSE_GAP_S of room tone, the word, then TAIL_S of room tone
-      intro / part / outro   score bed WAVs: the only places music plays (opening, part start, closing)
+      intro / part / outro   score bed WAVs: music at the opening, at the part start, at the closing
+      under     a score bed WAV that plays quietly THROUGHOUT the narration (owner Q1 = b, 30 Nov 2026), looped to
+                fit, from the first spoken word of the body to its end: never under the title or author, and
+                handed over to the intro/part/outro beds where they overlap.
+                With an intro or part bed it CONTINUES that bed (the same file, from where the intro window ends, never
+                from its first sample again: the opening chord plays once), so it must be at least intro window +
+                narration long (a shorter bed is refused naming that length). The outro bed is the one deliberate
+                return: a quiet BOOKEND, the bed's head again under the closing word (see OUTRO_BED_BEFORE_S)
     Beds are loudness-matched BED_UNDER_VOICE_LU under the voice, ducked BED_DUCK_DB under speech with a
     BED_RELEASE_S release. Everything runs in 10 s chunks, so memory does not grow with the part's length.
     Returns the measured numbers, where the narration starts in the master (voice_offset_s, to be added to
@@ -392,14 +437,48 @@ def master_audiobook(narration: Path, cues: dict, out: Path) -> dict:
         if cues.get("outro") and closing_start is not None:
             spans.append((cues["outro"], max(closing_start - int(OUTRO_BED_BEFORE_S * RATE), voice_end), n))
         nominal = []
+        head_end = outro_a = None   # where the head bed ends / the outro bed starts (the under bed hands over)
         for path, a, b in spans:
             b = min(b, n)
             if b - a < 3 * RATE:
                 continue
+            head_end, outro_a = (b, outro_a) if a == 0 else (head_end, a)
             win = _bed_window(path, b - a, BED_RELEASE_S)
             win *= np.float32(10 ** ((voice_lufs - BED_UNDER_VOICE_LU - _lufs(win, td, "bed.wav")) / 20))
             nominal.append(_lufs(win, td, "bednom.wav"))
             windows.append((a, win))
+        lazy, under_span = [], None
+        if cues.get("under"):
+            a = voice_start if head_end is None else max(voice_start, head_end - int(BED_RELEASE_S * RATE))
+            b = voice_end if outro_a is None else outro_a + int(BED_FADE_IN_S * RATE)   # hand over to the outro bed
+            if b - a >= 3 * RATE:
+                y = retime.read(Path(cues["under"]))
+                if not len(y):
+                    raise ValueError(f"empty score bed {cues['under']}")
+                # With an intro/part bed the under bed CONTINUES it (bed sample = master sample: the opening chord
+                # plays once, never again at the narration), so it must reach the end of the span; without one it
+                # starts at its own sample 0 where the narration starts. A bed that is too short would loop with a
+                # hard seam: refused, never crossfaded (root, 1 Dec 2026).
+                cont = head_end is not None
+                need = b if cont else b - a
+                if len(y) < need:
+                    if cont:
+                        raise ValueError(
+                            f"score bed {Path(cues['under']).name} is {len(y) / RATE:.1f} s: with the opening bed it "
+                            f"continues from, it must be at least {need / RATE:.1f} s (the {head_end / RATE:.1f} s "
+                            f"intro window + {(need - head_end) / RATE:.1f} s of narration after it); give this "
+                            "chapter a score at least that long")
+                    raise ValueError(
+                        f"score bed {Path(cues['under']).name} is {len(y) / RATE:.1f} s, shorter than the "
+                        f"{(b - a) / RATE:.1f} s of narration it runs under: it would loop with a hard seam; "
+                        "give this chapter a score at least that long")
+                level = _looped_lufs(Path(cues["under"]), (b - a) / RATE)
+                lazy.append(_LoopBed(y, a, b - a, 10 ** ((voice_lufs - BED_UNDER_VOICE_LU - level) / 20),
+                                     BED_RELEASE_S if head_end is not None and a < head_end else BED_FADE_IN_S,
+                                     BED_FADE_IN_S if outro_a is not None else BED_RELEASE_S,
+                                     start=a if cont else 0))
+                nominal.append(voice_lufs - BED_UNDER_VOICE_LU)
+                under_span = (a, b)
         bed_under = round(voice_lufs - max(nominal), 2) if nominal else None
         if nominal and bed_under < BED_UNDER_VOICE_LU - 0.05:
             raise ValueError(f"master misses gate: bed only {bed_under} LU under the voice")
@@ -415,6 +494,10 @@ def master_audiobook(narration: Path, cues: dict, out: Path) -> dict:
                         lo, hi = max(a0, pos), min(a0 + len(win), pos + len(c))
                         if hi > lo:
                             b[lo - pos:hi - pos] += win[lo - a0:hi - a0]
+                    for lb in lazy:
+                        got = lb.slice(pos, pos + len(c))
+                        if got is not None:
+                            b[got[0]:got[0] + len(got[1])] += got[1]
                     b *= _gain_for(pos, len(c), frame_db)
                     wm.stdin.write(np.clip((c + b) * g, -1.0, 1.0).astype(np.float32).tobytes())
                     ws.stdin.write((b * g).astype(np.float32).tobytes())
@@ -444,6 +527,9 @@ def master_audiobook(narration: Path, cues: dict, out: Path) -> dict:
     res.update({"voice_lufs": round(voice_lufs + gain_db, 2), "bed_under_voice_lu": bed_under,
                 "duck_db": BED_DUCK_DB, "release_s": BED_RELEASE_S, "bed_stem": str(stem),
                 "voice_offset_s": round(voice_start / RATE, 3),
+                "bed_throughout": under_span is not None,
+                "under_bed_s": None if under_span is None else [round(under_span[0] / RATE, 3),
+                                                                round(under_span[1] / RATE, 3)],
                 "closing_start_s": None if closing_start is None else round(closing_start / RATE, 3),
                 "duration_s": round(total / RATE, 3), "encoder": f"libmp3lame {AUDIOBOOK_KBPS} kbps CBR mono"})
     return res

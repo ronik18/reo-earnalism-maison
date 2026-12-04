@@ -13,7 +13,7 @@ These CU caps apply to Colab work only.
 Modal runs are capped in dollars only, from rates.json (never a default; a missing or invalid value refuses):
 modal_month_cap_usd per UTC month (US$42.50), shared by every Modal job of every title, and
 modal_title_cap_usd per title (US$6) over the title's whole life, or the title's entry in
-modal_title_cap_usd_overrides (owner, 29 Nov 2026: "Allow up to US$7" for atithi, samapti and megh-o-roudra). A month's Modal spend is fail closed
+modal_title_cap_usd_overrides (the titles named there carry an owner-set cap). A month's Modal spend is fail closed
 (Ledger.modal_spent): the owner's latest bill for it (`eav modal-reconcile`), plus every estimate or billed
 amount settled after that bill, plus every open forecast (a pending row at its worst case). A job is reserved in CU at build time; when it is run on Modal its
 reservation entry is marked `runner: "modal"`; the CU Colab already used on it (`colab_units`,
@@ -53,8 +53,9 @@ ROUTE_MODAL = "modal"
 USD_PER_CU = 0.10  # information only (cu_equivalent); Modal spend never counts against CU caps
 # "restarted": Modal started the run's container again and the run marker stopped it (modal_run.RUN_MARKER)
 MODAL_STATUSES = ("ok", "failed", "hard_stopped", "restarted", "pending", "settled")
-# An archived, superseded record kept on the ledger under its original id plus this suffix (owner decision of
-# 29 Nov 2026 on the bicharak film-01 Colab line): its spend is counted; it is never a job again.
+# An archived, superseded record kept on the ledger under its original id plus this suffix: its spend is
+# counted; it is never a job again.
+# calibration: references/calibration/provenance.json "budget.ARCHIVED_SEP"
 ARCHIVED_SEP = "~archived-"
 _HELD = {}   # ledger lock depth per lock path in this process (Ledger.locked is re-entrant)
 
@@ -172,7 +173,7 @@ def _cap_number(v) -> bool:
 
 def modal_title_cap(rates: dict, slug, known_slugs=None) -> float:
     """US$ the title `slug` may spend on Modal over its whole life: its entry in modal_title_cap_usd_overrides of
-    rates.json if it has one (owner, 29 Nov 2026: "Allow up to US$7" for atithi, samapti and megh-o-roudra), else the
+    rates.json if it has one (the titles named in rates.json modal_title_cap_usd_overrides), else the
     top-level modal_title_cap_usd (US$6, the dollar value of the 60 CU title cap at 0.10/CU); above 0 and at most the
     month cap. Never defaulted. An overrides value that is not a dict, names a slug outside known_slugs (the title
     folders of production/audiovisual, known_title_slugs; None means they cannot be checked) or holds a cap that is not
@@ -1082,6 +1083,76 @@ def next_fix_id(job_id: str) -> str:
         return f"{job_id}-r1"
     m = _FIX.search(job_id)
     return f"{job_id[:m.start()]}-r{lineage[1] + 1}{job_id[m.end():]}"
+
+
+# Film-level fix lineage (episodic films plan Task 3, owner answer 3 of 30 Nov 2026, "Yes, within reserve"): a film's
+# one stills job is <slug>-stills-fNN and its one film_clips job <slug>-film-clips-fNN; fix round N of either is that id
+# plus -rN (chunks -cIofN and sessions -K follow). Only these ids are named by orchestrate, only up to FIX_ROUNDS, and
+# only inside the reserve the owner recorded with the film's figure.
+FIX_ROUNDS = {"stills": 2, "film_clips": 1}
+
+
+def film_job_id(slug: str, kind: str, film: int) -> str:
+    """The id of film `film`'s one job of `kind` (stills or film_clips): <slug>-stills-f01, <slug>-film-clips-f01."""
+    return f"{slug}-{kind.replace('_', '-')}-f{int(film):02d}"
+
+
+def film_job_ids(slug: str, film: int) -> frozenset:
+    return frozenset(film_job_id(slug, k, film) for k in FIX_ROUNDS)
+
+
+def reserve_used(ledger, title: str, film_ids=None, record_forecasts=None) -> dict:
+    """{"cu", "usd", "modal_usd"}: what the fix jobs of a film (every job whose id has the -rN lineage of one of
+    `film_ids`: the fix itself, its chunks -cIofN, its sessions -K and its resumes; None = every fix lineage of
+    `title`) have used of the film's reserve. Fail closed, from the ledger first:
+    - cu: a Colab job counts its units (the forecast while it is open, never below the forecast it was reserved with,
+      what was settled after); a job that ran on Modal counts the larger of its units and its reserved_units (the CU
+      forecast it was built with), so a Modal job
+      is never cheaper in CU than the figure priced it; a Modal row with no reservation entry counts at USD_PER_CU.
+    - modal_usd: every Modal row of those jobs (a pending row at its worst case, a finished one at what it cost) and
+      an older HTTPS-route entry's estimate.
+    - usd: modal_usd plus the Colab CU at USD_PER_CU (information; the guard compares cu and modal_usd).
+    `record_forecasts` {job_id: forecast_units} of the record's own job rows: a fix job the record built that has no
+    entry on the ledger (a hand-edited ledger) counts at its recorded forecast. An entry of another title whose id is
+    in the lineage counts too. Never negative."""
+    ids = None if film_ids is None else frozenset(film_ids)
+
+    def mine(job_id, entry_title=None) -> bool:
+        lineage = fix_lineage(str(job_id))
+        if lineage is None:
+            return False
+        return (lineage[0] in ids) if ids is not None else entry_title == title
+
+    cu = colab_cu = modal_usd = 0.0
+    on_ledger = set()
+    for e in ledger._load():
+        if not (mine(e["job_id"], e.get("title")) or mine(e.get("resume_of") or "", e.get("title"))):
+            continue
+        on_ledger.add(original_id(e["job_id"]))
+        units = float(e["units"])
+        recorded = float((record_forecasts or {}).get(e["job_id"]) or 0.0)
+        if e.get("runner") == "modal":
+            units = max(units, float(e.get("reserved_units") or 0.0), float(e.get("forecast_units") or 0.0))
+        elif e.get("state") != "settled":   # open: never below what was reserved or what the record built it for
+            units = max(units, float(e.get("forecast_units") or 0.0), recorded)
+            colab_cu += units
+        else:
+            colab_cu += units
+        cu += units
+        if e.get("modal"):
+            modal_usd += ledger._modal_usd(e)
+    for r in ledger.modal_rows():
+        if not mine(r["job_id"], title):
+            continue
+        modal_usd += float(r["usd"])
+        if original_id(r["job_id"]) not in on_ledger:   # a row with no reservation: its dollars as CU
+            cu += float(r["usd"]) / USD_PER_CU
+    for jid, forecast in (record_forecasts or {}).items():
+        if mine(jid, title) and original_id(jid) not in on_ledger:
+            cu += float(forecast)
+            colab_cu += float(forecast)
+    return {"cu": round(max(cu, 0.0), 6), "usd": round(modal_usd + colab_cu * USD_PER_CU, 6),
+            "modal_usd": round(max(modal_usd, 0.0), 6)}
 
 
 def _kind(job_id: str, title: str) -> str:

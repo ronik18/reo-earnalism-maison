@@ -696,5 +696,32 @@ class EnglishVoicesTests(unittest.TestCase):
             cast.load_voices(language="hi")
 
 
+class ParlerSpeakersFileTests(unittest.TestCase):
+    """references/parler-speakers.json (R1): the speaker names are data, cast.SPEAKERS reads them."""
+
+    def test_speakers_come_from_the_reference_file(self):
+        doc = json.loads(cast.SPEAKERS_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(cast.SPEAKERS_PATH.name, "parler-speakers.json")
+        self.assertEqual(doc["schema"], "eav.parler-speakers/1")
+        self.assertTrue(doc["source"].strip())
+        self.assertIn("English genders assumed (spec risk R4), confirmed by the audition", doc["caveat"])
+        self.assertEqual(set(doc["speakers"]), set(cast.LANGUAGES))
+        for lang in cast.LANGUAGES:
+            self.assertEqual(set(doc["speakers"][lang]), set(cast.GENDERS), lang)
+        self.assertEqual(cast.SPEAKERS, {lang: {g: tuple(doc["speakers"][lang][g]) for g in cast.GENDERS}
+                                         for lang in doc["speakers"]})
+
+    def test_speakers_value_is_unchanged(self):
+        self.assertEqual(cast.SPEAKERS["bn"], {"male": ("Arjun", "Tapan", "Arnav"),
+                                               "female": ("Aditi", "Rashmi", "Riya")})
+
+    def test_wrong_schema_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "s.json"
+            p.write_text(json.dumps({"schema": "x/1", "speakers": {}}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                cast.load_speakers(p)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,5 +1,7 @@
 # Test-only dependencies for the eav suite (CI: .github/workflows/checks.yml). Every package is pinned.
 -r requirements-touchup.txt
 numpy==2.5.3
+execnet==2.1.2
 pytest==9.1.1
+pytest-xdist==3.8.0
 pyyaml==6.0.3

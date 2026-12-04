@@ -477,7 +477,7 @@ class IdentityQcTests(unittest.TestCase):
         import hashlib
         import tempfile as _tf
         from unittest import mock
-        from eav import identitygate
+        from eav import cli, identitygate
         tmp = _tf.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.d = Path(tmp.name)
@@ -487,6 +487,9 @@ class IdentityQcTests(unittest.TestCase):
         self.factory = mock.patch.object(identitygate, "BACKEND_FACTORY", lambda: idt.FakeBackend())
         self.factory.start()
         self.addCleanup(self.factory.stop)
+        self.score_gate = mock.patch.object(cli, "_film_score_gate", return_value={})   # film-score has its own tests
+        self.score_gate.start()
+        self.addCleanup(self.score_gate.stop)
         anchor = self.d / "anchor.png"
         idt.cv2.imwrite(str(anchor), idt.picture({"r": 3}))
         self.bible = {"characters": {"hem_mother": {"anchor_file": {

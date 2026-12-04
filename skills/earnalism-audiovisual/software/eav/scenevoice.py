@@ -1,4 +1,5 @@
-"""Scene voices for cinematic films, cut from the owner-approved Parler narration (owner decision C, 30 Nov 2026).
+"""Scene voices for cinematic films, cut from the owner-approved narration, Parler or ElevenLabs
+(owner decision C, 30 Nov 2026).
 
 The whole film track is rendered once by the same function Listen's bundle-audio uses (cli._measured_track), so
 tidy, room tone and the pauses between units are identical to Listen; levelling is identical per chapter (Listen

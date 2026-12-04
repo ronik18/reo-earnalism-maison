@@ -83,6 +83,8 @@ R1–R3 as written stay. R1: no stretch over 6 s without a new subject, action o
 
 ## C. Cost for thakurda
 
+> **Amended 1 Dec 2026 (episodic films design §9).** The thakurda figure in this section (the first US$17.61 / 16.8 CU, and the corrected US$66.91 / 53.6 CU of one job per scene) is **superseded** by `docs/superpowers/specs/2026-11-30-episodic-films-design.md` §7.2.3: film-wide batched jobs, 2 takes per Wan shot and a 25 % reserve inside the hashed figure, US$31.68 / 31.4 CU on the measured 345-shot plan, re-made on thakurda's ElevenLabs timing before the owner records it. The cost of `scene-voice` and the R1-minimum search are unchanged. The text below is kept as the record.
+
 All figures are stills plus film_clips at the rates in `production/audiovisual/rates.json`, priced with the forecast functions the `job` build uses (`derive_compute`, `budget.forecast`, `gpu_seconds`, `usd_estimate`). orchestrate builds one job per scene and kind (`<slug>-<kind>-<scene>`), so each scene's stills job (cut into chunks of at most 3,600 s only where one scene needs it) and its film_clips job (sessions of at most 70 minutes, a depth-only job for a scene of glides) is priced with its own set-up: decode, export, the stills gate and the depth model, about 0.7 CU on an L4 per job. Nothing is batched across scenes.
 
 | Plan (345 shots, 9 Wan shots / 18 clips) | Modal US$ | Colab CU |

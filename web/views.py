@@ -281,22 +281,28 @@ def title(request, locale, identifier):
     read_needs_sign_in = reader_ready and not (reader_access or edition["preview_available"]) and not request.user.is_authenticated
     if read_needs_sign_in:
         reader_url = reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": reader_url})
-    play_ready = audio_ready or film_ready
-    play_url = play_story_url(request, locale, edition["edition_id"], sample) if play_ready else None
+    # Spec 3.2 "Staff reviewing a draft": a reviewer's draft film opens only with an explicit ?mode=film. It never counts
+    # as film ready (story_modes_ready), so the Play story link names the mode instead of showing "Coming soon".
+    draft_film = (not film_ready and not edition.get("published_at") and media_formats_ready(edition)[1]
+                  and _reviewing_draft(request.user, edition))
+    play_ready = audio_ready or film_ready or draft_film
+    play_url = (staff_draft_film_url(locale, edition["edition_id"]) if draft_film
+                else play_story_url(request, locale, edition["edition_id"], sample) if play_ready else None)
     play_format = play_funnel_format(request, audio_ready, film_ready, bool(sample and sample.get("audio"))) if play_ready else ""
     title_formats = [{"kind": "read", "available": reader_ready, "url": reader_url, "needs_sign_in": read_needs_sign_in}]
     if play_ready or MEDIA_FORMATS & set(edition["formats"]):
-        # Offered but not ready (switched off, or a staff draft's film): "Play story · Coming soon"; no media offered: no item.
+        # Offered but not ready (switched off): "Play story · Coming soon"; no media offered: no item.
         media_label = "format_film_and_audio" if audio_ready and film_ready else "format_audio" if audio_ready else "film"
         title_formats.append({"kind": "play", "available": play_ready, "url": play_url, "media_label": media_label})
     if play_ready:
-        units = [{**unit, "play_url": play_story_url(request, locale, edition["edition_id"], sample, unit["unit_id"])} for unit in units]
+        units = [{**unit, "play_url": staff_draft_film_url(locale, edition["edition_id"], unit["unit_id"]) if draft_film
+                  else play_story_url(request, locale, edition["edition_id"], sample, unit["unit_id"])} for unit in units]
     length = {"minutes": read_minutes(total_read_chars(edition["edition_revision_id"])), "parts": len(units)}
     from learning.classroom import is_teacher
     creators = edition_creators(edition["edition_id"])
     # A one-part story whose only unit is named after the book needs no Contents list.
     single_unit_is_book = len(units) == 1 and " ".join(str(units[0].get("title") or "").split()).casefold() == " ".join(str(edition["title"]).split()).casefold()
-    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, text_source=_text_source(edition["edition_revision_id"]),  creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, more_titles=more_titles, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready, play_url=play_url, play_funnel_format=play_format, funnel_events=[funnel_event("title_viewed", edition["edition_id"])] if edition["published_at"] else None, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
+    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, text_source=_text_source(edition["edition_revision_id"]),  creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, more_titles=more_titles, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready or draft_film, play_url=play_url, play_funnel_format=play_format, funnel_events=[funnel_event("title_viewed", edition["edition_id"])] if edition["published_at"] else None, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
 
 
 READ_CHARS_PER_MINUTE = 900  # The one Python estimate: title length, preview ending. The reader toolbar's own copy is client/state.ts minutesRemaining.
@@ -348,6 +354,12 @@ def play_story_url(request, locale, edition_id, sample, unit_id=None):
     if sample and sample.get("audio"):
         return reverse("web:play-preview", args=[locale, edition_id])
     return reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": play})
+
+
+def staff_draft_film_url(locale, edition_id, unit_id=None):
+    """A draft reviewer's Play story link: /play/ with an explicit mode=film (spec 3.2), the only way a draft film opens."""
+    query = ({"unit_id": unit_id} if unit_id else {}) | {"mode": "film"}
+    return reverse("web:play", args=[locale, edition_id]) + "?" + urlencode(query)
 
 
 def total_read_chars(revision_id):
@@ -1275,9 +1287,14 @@ def _film_bootstrap(request, locale, edition, unit_id=None):
         if selected is not None and all(asset.id != selected.id for asset in assets):
             assets = [selected, *assets]
         captioned = set(Asset.objects.filter(revision=revision, kind="video_captions", state="ready", unit_id__in=[asset.unit_id for asset in assets]).values_list("unit_id", flat=True))
+        # The episode cue list (contracts/film-episodes.schema.json) passes through unchanged, or both keys are null:
+        # a film without one, or whose stored list no longer fits the asset, plays exactly as before (episodic films §7.4).
+        from library.film_episodes import episodes_for
+        cues = {asset.id: episodes_for(asset) or {} for asset in assets}
         chapters = [{"asset_id":str(asset.id), "unit_id":str(asset.unit_id), "duration_ms":asset.duration_ms, "title":asset.unit.title, "provider":asset.provider,
                      "sha256":asset.sha256 if asset.provider == "r2" else None,
-                     "captions_url":f"/api/v1/content/video-captions/{asset.id}" if asset.provider == "r2" and asset.unit_id in captioned else None} for asset in assets]
+                     "captions_url":f"/api/v1/content/video-captions/{asset.id}" if asset.provider == "r2" and asset.unit_id in captioned else None,
+                     "episodes":cues[asset.id].get("episodes"), "acts":cues[asset.id].get("acts")} for asset in assets]
         boot["next_cursor"] = chapter_page["next_cursor"]
         if chapters:
             boot.update(enabled=True, chapters=chapters, asset_id=chapters[0]["asset_id"], unit_id=chapters[0]["unit_id"], duration_ms=chapters[0]["duration_ms"])
@@ -1446,6 +1463,9 @@ def play(request, locale, edition_id, unit_id=None):
                "modes":modes,"audio":audio if audio and audio["entitled"] else None,"film":film if film and film["entitled"] else None,
                "reader_url":reader_url,"title_url":reverse("web:title",args=[locale,edition_id]),"pass_url":pass_url,"preferences_version":prefs.version}
     next_cursor=film.pop("next_cursor",None) if film else None
+    # Checkout is on (the film end card's "Hear the full narration"): free access off and the Pass page can sell to this
+    # member, by the same market rule the Pass page uses (episodic films §7.3; no new rule).
+    bootstrap["checkout_on"]=not getattr(django_settings,"FREE_ACCESS_ENABLED",False) and pass_market(request)["market_state"]=="open"
     pass_panel={"message":text("play_part_of_pass",locale),"pass_url":pass_url,"reader_url":reader_url} if not any_entitled else None
     return page(request,locale,"web/play.html",edition=edition,text_source=_text_source(edition["edition_revision_id"]),bootstrap=bootstrap,next_cursor=next_cursor,pass_panel=pass_panel,pass_url=pass_url,
                 play_part_of_pass=text("play_part_of_pass",locale),active_nav="explore",focused=True,site_header=True,site_footer=True,stage_nav="video" if initial=="film" else "audio")

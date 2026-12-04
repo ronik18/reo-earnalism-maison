@@ -1,0 +1,32 @@
+{
+  "schema": "eav.reference-benchmark/1",
+  "version": "1",
+  "source": "docs/superpowers/specs/2026-12-04-earnalism-growth-engine-design.md: Reference findings and Watched findings (owner's 8 picks; transcripts and metadata via vidIQ, three watched by vidIQ's video model, 4 Dec 2026)",
+  "note": "Observed in the owner's reference videos, never measured on our own audience and never proven to cause success. Recalibrate on the first 10 published videos' YouTube retention curves.",
+  "targets": [
+    {"id": "shot_length", "metric": "shot_seconds", "kind": "median_in_band", "band": [2, 6], "unit": "s",
+     "source": "observed", "proven": false,
+     "seen": "Neptune shots 3-5 s; rubric implication: shot length in a 2-6 s band"},
+    {"id": "music_ducks_under_voice", "metric": "music_ducks_under_voice", "kind": "true",
+     "source": "observed", "proven": false,
+     "seen": "Aranyak: music ducks cleanly under voice; Neptune: ducks hard under voice"},
+    {"id": "device_per_concept", "metric": "concepts_without_device", "kind": "max", "max": 0, "unit": "concepts",
+     "source": "observed", "proven": false,
+     "seen": "one analogy or concrete number per concept (Kurzgesagt, Neptune analogy shots, photons labelled numbers)"},
+    {"id": "chapter_interval", "metric": "chapter_gaps_s", "kind": "all_in_band", "band": [180, 360], "unit": "s",
+     "source": "observed", "proven": false,
+     "seen": "named chapters or act cards every 3-6 min (AI video: 5 cards; LEMMiNO: 22 chapters)"},
+    {"id": "cold_open", "metric": "cold_open_at_s", "kind": "max", "max": 15, "unit": "s",
+     "source": "observed", "proven": false,
+     "seen": "cold open on the strongest fact or a relatable moment in the first 10-15 s"},
+    {"id": "stated_promise", "metric": "promise_at_s", "kind": "max", "max": 50, "unit": "s",
+     "source": "observed", "proven": false,
+     "seen": "a stated promise and stakes by about 0:35-0:50"},
+    {"id": "rehook_spacing", "metric": "longest_beat_gap_s", "kind": "max", "max": 180, "unit": "s",
+     "source": "observed", "proven": false,
+     "seen": "Aranyak's attention dip in a 3-minute montage; rubric implication: a re-hook before any 3-minute stretch"},
+    {"id": "next_episode_pointer", "metric": "next_episode_pointer", "kind": "true",
+     "source": "observed", "proven": false,
+     "seen": "an end line that points to the next video (Kurzgesagt, photons companion pointer)"}
+  ]
+}

@@ -65,6 +65,14 @@ def read(path, start=0.0, dur=None, ch=2, af=None):
     return np.frombuffer(raw, np.float32).reshape(-1, ch).copy()
 
 
+def read_bytes(data: bytes, ch=2):
+    """`read` for audio already in memory (ffmpeg reads it from stdin), so the bytes decoded are the bytes the caller
+    hashed and the file is never opened a second time."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-ac", str(ch), "-ar", str(SR), "-f", "f32le", "-"],
+                         input=data, capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, ch).copy()
+
+
 def stem_path(stems_dir, key) -> Path:
     for ext in STEM_EXTS:
         p = Path(stems_dir) / (key + ext)
@@ -534,10 +542,13 @@ def stem_role(key: str, declared: str = None):
     return found[0] if len(found) == 1 else None
 
 
-def licence_ok(record) -> str | None:
+def licence_ok(record, *, local_music=False) -> str | None:
     """The basis a sound's licence record gives for using it (the sfx licence format: {title, page, licence,
     author, basis}), or None. Only CC0 (a recording, or original synthesis dedicated to CC0) and public domain by
-    the author's own worldwide release (basis.rule "author-release") pass; anything else fails closed."""
+    the author's own worldwide release (basis.rule "author-release") pass; anything else fails closed. The
+    "owned-composition" rule passes only with local_music=True, which only the locally composed music job's own
+    checks (importer._check_composition, stem_licence_problems of a composed job) pass: an sfx, foley, ambience
+    or any other record that claims it is refused."""
     if not isinstance(record, dict):
         return None
     lic = str(record.get("licence") or "").strip()
@@ -546,7 +557,95 @@ def licence_ok(record) -> str | None:
         return "cc0-synthesis" if rule == "cc0-synthesis" else "cc0"
     if _PD.fullmatch(lic) and rule == "author-release":
         return "author-release"
+    if local_music and rule == OWNED_RULE and not owned_composition_missing(record):
+        return OWNED_RULE
     return None
+
+
+OWNED_LICENCE = "Earnalism original composition"
+OWNED_RULE = "owned-composition"
+_SHA64 = re.compile(r"[0-9a-f]{64}")
+
+
+def owned_composition_missing(record) -> list:
+    """What a locally composed cue's licence record lacks (R6), [] when it is complete. An Earnalism composition
+    rendered from CC0 samples is accepted only when the record carries the sample set, the CC0 source of those
+    samples and every sample's sha256 and CC0-1.0 licence: {"licence": OWNED_LICENCE, "basis": {"rule":
+    "owned-composition", "samples": [{file, sha256, licence}], "source": {collection, licence}}}."""
+    if not isinstance(record, dict):
+        return ["a licence record"]
+    basis = record.get("basis") if isinstance(record.get("basis"), dict) else {}
+    miss = []
+    if str(record.get("licence") or "").strip() != OWNED_LICENCE:
+        miss.append(f'licence "{OWNED_LICENCE}" (it says {record.get("licence")!r})')
+    if basis.get("rule") != OWNED_RULE:
+        miss.append(f'basis.rule "{OWNED_RULE}"')
+    samples = basis.get("samples")
+    if not isinstance(samples, list) or not samples:
+        miss.append("the sample set (basis.samples)")
+    else:
+        for i, s in enumerate(samples, 1):
+            s = s if isinstance(s, dict) else {}
+            name = s.get("file") if isinstance(s.get("file"), str) and s.get("file") else None
+            label = name or f"sample {i}"
+            if name is None:
+                miss.append(f"the file name of sample {i}")
+            if not isinstance(s.get("sha256"), str) or not _SHA64.fullmatch(s["sha256"]):
+                miss.append(f"the sha256 of {label}")
+            if s.get("licence") != "CC0-1.0":
+                miss.append(f"the CC0-1.0 licence of {label} (it says {s.get('licence')!r})")
+    src = basis.get("source")
+    if not isinstance(src, dict) or not str(src.get("collection") or "").strip():
+        miss.append("its CC0 source (basis.source.collection)")
+    elif src.get("licence") != "CC0-1.0":
+        miss.append(f"the CC0-1.0 licence of its source (basis.source.licence says {src.get('licence')!r})")
+    return miss
+
+
+def _owned_claim(rec) -> bool:
+    return isinstance(rec, dict) and (rec.get("licence") == OWNED_LICENCE or (
+        isinstance(rec.get("basis"), dict) and rec["basis"].get("rule") == OWNED_RULE))
+
+
+def stem_licence_problems(stems_dir, composed=False) -> list:
+    """One problem per stem of an imported music folder whose licence record is missing or not accepted, naming what
+    is missing. `composed` is True for a job built with route "local" and composed by compose.COMPOSER: its stems
+    must each carry an owned-composition record in licences.json (a missing licences.json is a refusal, not a pass),
+    and every record's samples are re-verified against compose.check_kit() and the kit manifest's sha256s here, where
+    the composition is used. For any other job the owned-composition licence is refused outright; a folder of such a
+    job without licences.json (an ACE-Step job) is [], unchanged."""
+    lic = Path(stems_dir) / "licences.json"
+    if not lic.is_file():
+        return ["licences.json is missing: a locally composed job carries one owned-composition record per stem "
+                "(rule \"owned-composition\")"] if composed else []
+    try:
+        records = json.loads(lic.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return [f"licences.json is unreadable ({e})"]
+    records = records if isinstance(records, dict) else {}
+    kit, kit_err = _kit_hashes() if composed else (None, None)
+    out = []
+    for p in sorted(Path(stems_dir).iterdir()):
+        if not p.is_file() or p.suffix.lower() not in STEM_EXTS or p.stem.endswith(".raw"):
+            continue
+        rec = records.get(p.name)
+        if not composed:
+            if _owned_claim(rec):
+                out.append(f"{p.name}: the owned-composition licence is accepted only for a music job composed "
+                           "locally (job music --local, composed by eav-compose-vcsl); this job is not")
+            elif licence_ok(rec) is None:
+                out.append(f"{p.name}: no licence record" if not isinstance(rec, dict)
+                           else f"{p.name}: licence {rec.get('licence')!r} is not accepted")
+            continue
+        if not isinstance(rec, dict):
+            out.append(f"{p.name}: no licence record")
+        elif licence_ok(rec, local_music=True) != OWNED_RULE:
+            out.append(f"{p.name}: the record lacks " + ", ".join(owned_composition_missing(rec)))
+        else:
+            why = _composition_sample_problems(rec, kit_err, kit)
+            if why:
+                out.append(f"{p.name}: {why}")
+    return out
 
 
 _SFX_STOP = {"the", "and", "for", "with", "of", "a", "an", "in", "on", "at", "to", "sound", "audio", "filetype"}
@@ -565,10 +664,31 @@ def sfx_matches_query(record, query) -> bool:
     return any(k in text or k + "s" in text or k + "es" in text for k in keys)
 
 
-def sound_licence(path) -> dict:
+def _composition_sample_problems(rec, kit_err, kit) -> str | None:
+    """Why a composed record's samples do not match the verified kit (None when they do)."""
+    if kit_err:
+        return kit_err
+    bad = [s["file"] for s in rec["basis"]["samples"] if kit.get(s["file"]) != s["sha256"]]
+    return (f"sample {', '.join(bad)} is not the verified kit's (sha256 differs or it is not in the kit)"
+            if bad else None)
+
+
+def _kit_hashes():
+    """({file: sha256} of the verified kit, None) or (None, why the kit does not verify)."""
+    from . import compose   # compose imports this module
+    errs = compose.check_kit()
+    if errs:
+        return None, "the VCSL sample kit does not verify: " + "; ".join(errs)
+    doc, _ = compose._kit_manifest(compose.KIT)
+    return {s["file"]: s["sha256"] for s in doc["samples"]}, None
+
+
+def sound_licence(path, composed_dirs=()) -> dict:
     """The licence record of one ambience or foley file: the licences.json beside it (imported film_clips
     sfx/licences.json keys files as sfx-<name>-<n>.<ext>; a synthesis folder keys them by file name). Raises
-    ValueError when there is none or it is not CC0 / author-released public domain."""
+    ValueError when there is none or it is not CC0 / author-released public domain. The owned-composition licence
+    is accepted only for a file inside one of `composed_dirs` (the imported folder of a locally composed music job:
+    a composed edge sting), and then only with its samples re-verified against the kit; never otherwise."""
     path = Path(path)
     lic = path.parent / "licences.json"
     try:
@@ -576,7 +696,18 @@ def sound_licence(path) -> dict:
     except (OSError, ValueError):
         raise ValueError(f"{path.name} has no readable licence record ({lic} is missing or not JSON)") from None
     rec = (records.get(path.name) or records.get("sfx-" + path.name)) if isinstance(records, dict) else None
-    basis = licence_ok(rec)
+    local = _owned_claim(rec) and path.parent.resolve() in {Path(d).resolve() for d in composed_dirs}
+    if _owned_claim(rec) and not local:
+        raise ValueError(f"{path.name}: the owned-composition licence is accepted only for a locally composed music "
+                         "job's own folder, never for an ambience or foley sound")
+    if local:
+        kit, kit_err = _kit_hashes()
+        why = None if licence_ok(rec, local_music=True) == OWNED_RULE else \
+            "the record lacks " + ", ".join(owned_composition_missing(rec))
+        why = why or _composition_sample_problems(rec, kit_err, kit)
+        if why:
+            raise ValueError(f"{path.name}: {why}")
+    basis = licence_ok(rec, local_music=local)
     if basis is None:
         raise ValueError(f"{path.name} has no CC0 or author-released public-domain licence record in {lic}"
                          + (f" (it says {rec.get('licence')!r})" if isinstance(rec, dict) else ""))

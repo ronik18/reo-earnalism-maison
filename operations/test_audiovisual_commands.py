@@ -932,6 +932,56 @@ class FilmCommandTests(AudiovisualFixture):
         self.assertEqual(set(json.loads((folder / "film.json").read_text())["units"][0]), {"unit_id", "mp4", "vtt", "mp4_sha256",
                                                                                               "vtt_sha256", "duration_ms", "bytes"})
 
+    def derived_label_bundle(self, **override):
+        old = self.publish_bicharak()
+        source = self.export()
+        locale = Edition.objects.get(slug="bicharak").locale
+        other = "en" if locale != "en" else "bn"
+        folder, unit = self.film_bundle(source["units"][0]["unit_id"], **{"language": other, "ai_translation_label": "AI translation", **override})
+        return old, source, folder, unit, locale, other
+
+    def test_derived_language_film_records_its_language_and_label(self):
+        old, source, folder, unit, _, other = self.derived_label_bundle()
+        staged = self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]]))
+        draft = Revision.objects.get(pk=staged["revision_id"])
+        proof = draft.validation_evidence["media_assets"][str(Asset.objects.get(revision=draft, kind="video").id)]
+        self.assertEqual((proof["language"], proof["ai_translation_label"]), (other, "AI translation"))
+
+    def test_a_film_without_label_keys_records_none(self):
+        _, _, _, _, _, staged = self.staged_film()
+        draft = Revision.objects.get(pk=staged["revision_id"])
+        proof = draft.validation_evidence["media_assets"][str(Asset.objects.get(revision=draft, kind="video").id)]
+        self.assertNotIn("language", proof)
+        self.assertNotIn("ai_translation_label", proof)
+
+    def test_label_contract_refusals(self):
+        from django.core.management.base import CommandError
+        old, source, folder, unit, _, _ = self.derived_label_bundle()
+        base = json.loads((folder / "film.json").read_text())
+        evidence = self.film_evidence(source, [unit["mp4_sha256"]])
+        for name, change in (("only language", {"ai_translation_label": None}), ("only label", {"language": None}),
+                             ("wrong label", {"ai_translation_label": "Machine translated"}),
+                             ("label in lower case", {"ai_translation_label": "ai translation"}),
+                             ("non-string language", {"language": 7})):
+            with self.subTest(name):
+                doc = json.loads(json.dumps(base))
+                for key, value in change.items():
+                    doc["units"][0].pop(key) if value is None else doc["units"][0].__setitem__(key, value)
+                (folder / "film.json").write_text(json.dumps(doc))
+                with self.assertRaises(CommandError):
+                    self.stage_film(folder, evidence)
+                self.assert_nothing_staged(old)
+
+    def test_label_with_the_source_language_is_refused(self):
+        from django.core.management.base import CommandError
+        old = self.publish_bicharak()
+        source = self.export()
+        locale = Edition.objects.get(slug="bicharak").locale
+        folder, unit = self.film_bundle(source["units"][0]["unit_id"], language=locale, ai_translation_label="AI translation")
+        with self.assertRaises(CommandError):
+            self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]]))
+        self.assert_nothing_staged(old)
+
     def test_film_upload_budget_scales_with_size(self):
         from operations.management.commands.attach_audiovisual_film import film_upload_seconds
         self.assertEqual(film_upload_seconds(1), 300)

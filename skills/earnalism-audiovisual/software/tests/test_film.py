@@ -1058,5 +1058,185 @@ class IdentityFilmTests(unittest.TestCase):
         self.assertTrue(self.cut().is_file())
 
 
+class DerivedLabelTests(unittest.TestCase):
+    """Task 11 (P4): a derived language's film carries the AI translation label on its end card and cards, and a
+    film with no label is byte-identical to today's."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.d = Path(self.tmp.name)
+        self.wavs = self.d / "wavs"
+        self.wavs.mkdir()
+        for u in UNITS:
+            m.sine_wav(self.wavs / f"{u['unit_key']}.wav", 1.5)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _inputs(self):
+        t = film.narration_track(UNITS, self.wavs, self.d / "n.wav")
+        stills = self.d / "stills"
+        stills.mkdir(exist_ok=True)
+        for name in ("s1", "s2"):
+            Image.new("RGB", (64, 36), "red").save(stills / f"{name}.png")
+        logo, end = self.d / "logo.png", self.d / "end.png"
+        Image.new("RGBA", (16, 16), (255, 255, 255, 255)).save(logo)
+        Image.new("RGB", (320, 180), "black").save(end)
+        return t, stills, logo, end
+
+    def _assemble(self, name, **kw):
+        """assemble() with ffmpeg spied: (graph text, argv with temp folders made tags, the mp4)."""
+        import re
+        from unittest import mock
+        t, stills, logo, end = self._inputs()
+        seen = {}
+        real = film._ffmpeg
+        out = self.d / f"{name}.mp4"
+
+        def spy(args):
+            args = [str(a) for a in args]
+            if "-filter_complex_script" not in args:   # the true-peak probe encode
+                return real(args)
+            seen["graph"] = Path(args[args.index("-filter_complex_script") + 1]).read_text()
+            seen["argv"] = [re.sub(r"\S*/(logo-glow\.png|graph\.txt)", r"<TMP>/\1", a).replace(str(out), "<OUT>")
+                            for a in args]
+            return real(args)
+        with mock.patch.object(film, "_ffmpeg", spy):
+            film.assemble(PLAN, t, stills, self.d / "n.wav", logo, end, out, size=(320, 180), **kw)
+        return seen["graph"], seen["argv"], out
+
+    def _end_frame(self, mp4):
+        """The mean red channel of the END card's last second (a black card unless a label is drawn on it)."""
+        png = self.d / (mp4.stem + "-end.png")
+        dur = float(probe(mp4, "v:0", "duration"))
+        m.ff("-ss", f"{dur - 0.6:.2f}", "-i", str(mp4), "-frames:v", "1", str(png))
+        return Image.open(png).convert("RGB")
+
+    def test_end_card_label_on_derived_film_only(self):
+        src_graph, src_argv, src_mp4 = self._assemble("source")
+        none_graph, none_argv, _ = self._assemble("none", label=None)
+        self.assertNotIn("drawtext", src_graph)
+        self.assertNotIn("AI translation", src_graph)
+        self.assertEqual((none_graph, none_argv), (src_graph, src_argv))   # label None: every byte unchanged
+        graph, argv, mp4 = self._assemble("derived", label="AI translation", language="en")
+        self.assertIn("drawtext", graph)
+        self.assertIn("AI translation (en)", graph)
+        self.assertEqual(graph.replace(film._label_filter("AI translation", "en", (320, 180)), ""), src_graph)
+        self.assertEqual(argv, src_argv)   # the same inputs and options: only the graph script differs
+
+        def lit(img):
+            import numpy as np
+            return int((np.asarray(img)[..., 0] > 100).sum())
+        self.assertEqual(lit(self._end_frame(src_mp4)), 0)
+        self.assertGreater(lit(self._end_frame(mp4)), 20)   # the line is really drawn on the END card
+
+    def test_label_line_refuses_text_a_filter_cannot_carry(self):
+        self.assertEqual(film.label_line("AI translation", "bn"), "AI translation (bn)")
+        self.assertEqual(film.label_line("AI translation"), "AI translation")
+        with self.assertRaises(ValueError):
+            film.label_line("AI: translation';x")
+
+    def test_cards_carry_the_label_only_when_set(self):
+        plain = film.cards("A title", "An author", self.d / "p")
+        again = film.cards("A title", "An author", self.d / "p2")
+        self.assertNotIn("label", plain)
+        for k in ("title", "credits"):
+            self.assertEqual((self.d / "p" / f"{k}.png").read_bytes(), (self.d / "p2" / f"{k}.png").read_bytes())
+        lab = film.cards("A title", "An author", self.d / "l", label="AI translation", language="en")
+        self.assertEqual(lab["label"], "AI translation (en)")
+        for k in ("title", "credits"):
+            a, b = Image.open(self.d / "p" / f"{k}.png"), Image.open(self.d / "l" / f"{k}.png")
+            self.assertNotEqual(a.tobytes(), b.tobytes())
+        self.assertEqual(again["credits_lines"], lab["credits_lines"])   # the credited name is unchanged
+
+    def test_assemble_shots_end_card_label(self):
+        from unittest import mock
+        clips = []
+        for i in range(2):
+            p = self.d / f"c{i}.mp4"
+            lavfi_clip(p, 1, color=str(i))
+            clips.append(p)
+        audio, logo, end = self.d / "a.wav", self.d / "logo.png", self.d / "end.png"
+        m.sine_wav(audio, 2.0)
+        Image.new("RGBA", (64, 64), (255, 255, 255, 255)).save(logo)
+        Image.new("RGB", (320, 180), "black").save(end)
+        graphs = {}
+        real = film._ffmpeg
+
+        def spy(args):
+            args = [str(a) for a in args]
+            if "-filter_complex_script" not in args:
+                return real(args)
+            graphs["g"] = Path(args[args.index("-filter_complex_script") + 1]).read_text()
+            return real(args)
+        for name, kw in (("none", {}), ("derived", {"label": "AI translation", "label_lang": "en"})):
+            with mock.patch.object(film, "_ffmpeg", spy):
+                film.assemble_shots(clips, [1.0, 1.0], [0.0], audio, self.d / f"{name}.mp4", logo=logo,
+                                    end_card=end, **kw)
+            graphs[name] = graphs["g"]
+        self.assertNotIn("drawtext", graphs["none"])
+        self.assertIn("AI translation (en)", graphs["derived"])
+
+    def test_derived_captions_are_translation_words(self):
+        """film.subtitles reads the child's own units: its cues are the translation's words, in order."""
+        source = {"s1-001": "One day the giant came home.", "s1-002": "The garden was cold."}
+        translation = {"s1-001": "Ekdin boro lok bari elo.", "s1-002": "Bagan thanda chilo."}
+        timing = [{"unit_key": "s1-001", "start": 0.0, "end": 2.0}, {"unit_key": "s1-002", "start": 2.4, "end": 4.0}]
+        units = [{"unit_key": k, "text": v} for k, v in translation.items()]
+        srt = film.subtitles(timing, units)
+        words = [w for block in srt.strip().split("\n\n") for w in block.split("\n")[2].split()]
+        self.assertEqual(words, " ".join(translation.values()).split())
+        self.assertFalse(set(words) & set(" ".join(source.values()).split()))
+
+
+class FilmLabelCliTests(unittest.TestCase):
+    """Task 11 (P4): `eav film` reads the label from the child record and nothing can drop it."""
+
+    def rec(self, **source):
+        from eav.record import Record
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        return Record.create(Path(t.name) / "r", "slug", {"language": "en", **source})
+
+    def test_label_is_the_constant_for_a_derived_record_only(self):
+        from eav import cli, makestate
+        self.assertEqual(cli._film_label(self.rec(ai_translation=True, label="x")), makestate.AI_LABEL)
+        self.assertIsNone(cli._film_label(self.rec()))
+        self.assertIsNone(cli._film_label(self.rec(ai_translation=False)))
+
+    def test_label_cannot_be_dropped(self):
+        """No film flag names the label, and every film call site passes the record's label (never None)."""
+        import ast
+        import inspect
+        from eav import cli
+        sub = next(a for a in cli._parser()._actions if getattr(a, "choices", None) and "film" in a.choices)
+        flags = [o for a in sub.choices["film"]._actions for o in a.option_strings]
+        self.assertFalse([f for f in flags if "label" in f], flags)
+        tree = ast.parse(inspect.getsource(cli))
+        calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+                 and isinstance(n.func.value, ast.Name) and n.func.value.id == "film"
+                 and n.func.attr in ("assemble", "assemble_shots", "cards")]
+        kinds = {c.func.attr for c in calls}
+        self.assertEqual(kinds, {"assemble", "assemble_shots", "cards"})
+        for fn in ("cmd_film", "_film_shots"):
+            node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == fn)
+            for n in ast.walk(node):
+                if isinstance(n, ast.Assign) and any(getattr(t, "id", None) == "label" for t in n.targets):
+                    self.assertIn("_film_label", ast.dump(n.value))
+        shots = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "_film_shots")
+        dicts = [n for n in ast.walk(shots) if isinstance(n, ast.Call) and getattr(n.func, "id", "") == "dict"
+                 and any(k.arg == "label" for k in n.keywords)]
+        self.assertTrue(dicts)
+        for c in calls:
+            for k in c.keywords:
+                if k.arg == "label":
+                    self.assertNotIsInstance(k.value, ast.Constant)
+                    self.assertTrue(isinstance(k.value, ast.Name) and k.value.id == "label"
+                                    or "_film_label" in ast.dump(k.value), ast.dump(k.value))
+        body = inspect.getsource(cli._film_label)
+        self.assertIn("AI_LABEL", body)
+        self.assertNotIn("args", body)
+
+
 if __name__ == "__main__":
     unittest.main()

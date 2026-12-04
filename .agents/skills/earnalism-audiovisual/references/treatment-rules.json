@@ -1,0 +1,36 @@
+{
+  "schema": "eav.treatment-rules/1",
+  "min_margin": 0.1,
+  "min_score": 0.3,
+  "saturation": {
+    "dialogue_share": 0.4,
+    "year_mentions": 4,
+    "question_share": 0.3,
+    "citations": 4,
+    "cue_hits": 3
+  },
+  "year_range": [
+    1000,
+    2100
+  ],
+  "quote_pairs": [
+    [
+      "“",
+      "”"
+    ],
+    [
+      "\"",
+      "\""
+    ],
+    [
+      "‘",
+      "’"
+    ]
+  ],
+  "sentence_enders": [
+    "?",
+    ";"
+  ],
+  "audience": "adult",
+  "unstated": "unstated"
+}

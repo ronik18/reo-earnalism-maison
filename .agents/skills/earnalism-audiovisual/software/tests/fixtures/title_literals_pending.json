@@ -1,0 +1,27 @@
+{
+ "schema": "eav.title-literals-pending/1",
+ "note": "Tests and fixtures are the only places allowed to name a title. This file is the guard's seed and its pending list: the title, slug, voice and language literals still in eav/ that Tasks 11-12 (and root requests R1/R2) remove. The guard asserts the actual hits equal this list, count for count; Tasks 11-12 shrink it to empty.",
+ "seed": [
+  "thakurda",
+  "\u09a0\u09be\u0995\u09c1\u09b0\u09cd\u09a6\u09cd\u09a6\u09be",
+  "bicharak",
+  "\u09ac\u09bf\u099a\u09be\u09b0\u0995",
+  "selfish giant",
+  "selfish-giant",
+  "subhajit",
+  "sakshi",
+  "judge_attire",
+  "en_tisha",
+  "bn_arnav",
+  "giant"
+ ],
+ "non_title_dirs": [
+  "modal-requests",
+  "models",
+  "codex-prompts"
+ ],
+ "non_title_dir_prefixes": [
+  "elevenlabs-audition"
+ ],
+ "pending": []
+}

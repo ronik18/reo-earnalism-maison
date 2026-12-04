@@ -798,7 +798,7 @@ def fake_runner(usd, status="ok", seconds=100.0, calls=None, run_ids=None):
 
 class ModalCapTests(unittest.TestCase):
     """B2: the 30 USD UTC-month Modal cap, spend rows on the ledger, units from Modal rows."""
-    MONTH = "2026-11"
+    MONTH = time.strftime("%Y-%m", time.gmtime())  # the code reads the current UTC month
 
     modal_patch = ModalRunCliTests.modal_patch
 

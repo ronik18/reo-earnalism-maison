@@ -1,0 +1,42 @@
+{
+  "schema": "eav.voicecheck-limits/1",
+  "provenance": {
+    "limits": "Parler's limits (engine parler, the default): fixed numbers from the 26 Nov 2026 voice review; pitch_spread, monotone, no_breath, tail and clicks are uncalibrated and only warn until a profile carries calibrated_limits (owner ruling, final review I4).",
+    "jump_floor": "a jump-free profile (rate 0) would make '1.5x the profile' fail every later take; controller ruling R-a keeps this floor",
+    "eleven_limits": "ElevenLabs hard blocks, chosen (owner ruling 2 Dec 2026) from the distribution over the 74 real thakurda takes, its 3 spoken frames and the 10 audition clips of 1 Dec 2026 (table in .superpowers/sdd/2026-12-02-voicecheck-report.md), each with its margin. pitch_gross_st: |take median - the voice's profile median| in semitones; real takes max 4.45 (p99 3.9), frames max 6.23 (a one-word closing), clips of a voice against its takes max 4.0; 8.0 is 1.8 st above the worst real case and under an octave (12): an octave-wrong or opposite-sex voice (the audition's other voices read -6.3 to +13.2 st against the narrator, the two women furthest off at 8.3 and 13.2; closer voices are the owner's ear, shown as a flag). duration_*: blocked when seconds > 2.0 x expected + 4 s (real takes: at most 2.0 x + 1.0 s) or < 0.55 x expected and >= 1 s short (real minimum 0.745 x): truncation or a runaway, not a tag's pause (Parler: 12 percent). zero_run_s: digital zero inside a take (a dropout): real takes and clips 0.000 s; the limit is Parler's 0.05 s. clip_samples: samples at full scale (|x| >= clip_level): real takes and clips 0 (peak 0.979); more than 8 is clipping (Parler's true-peak rule, -0.1 dB, sits 0.08 dB above the real maximum -0.18 and is not used). silent_*: the take's 95th-percentile frame level below -45 dBFS (real min -25.0) or under 0.3 s of speech (real min 0.61 s): nothing was spoken. A corrupt file fails to decode.",
+    "words": "Word check: CER is the Whisper-vs-source edit distance over normalised characters / source length. words_margin is an absolute CER added to the accepted takes' median (ESTIMATE: 0.05, five characters per hundred; re-tune from the first accepted takes). words_ceiling is the provisional absolute limit used until words_min_takes accepted takes give a median: a dropped sentence of a 20-30 s passage is ~15-25% of its characters, Whisper's own Bengali misreads are well below that (ESTIMATE, uncalibrated)."
+  },
+  "limits": {
+    "duration_pct": 0.12,
+    "pitch_median_st": 1.5,
+    "pitch_spread_st": 3.0,
+    "monotone_st": 1.5,
+    "monotone_frac": 0.2,
+    "max_run_s": 9.0,
+    "pause_s": 0.15,
+    "tail_db": -50.0,
+    "brightness_db": 2.0,
+    "jump_ratio": 1.5,
+    "clicks_per_s": 0.2,
+    "zero_run_s": 0.05,
+    "join_lu": 1.5,
+    "join_st": 1.5,
+    "true_peak_db": -0.1
+  },
+  "eleven_limits": {
+    "pitch_gross_st": 8.0,
+    "duration_long_ratio": 2.0,
+    "duration_long_s": 4.0,
+    "duration_short_ratio": 0.55,
+    "duration_short_s": 1.0,
+    "zero_run_s": 0.05,
+    "clip_level": 0.999,
+    "clip_samples": 8,
+    "silent_level_db": -45.0,
+    "silent_speech_s": 0.3
+  },
+  "words_margin": 0.05,
+  "words_ceiling": 0.15,
+  "words_min_takes": 3,
+  "jump_floor": 0.1
+}

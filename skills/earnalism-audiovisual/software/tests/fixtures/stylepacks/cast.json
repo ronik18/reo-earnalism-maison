@@ -1,0 +1,69 @@
+{
+  "characters": {
+    "The Boy": {
+      "age": "child",
+      "gender": "male",
+      "role": "protagonist"
+    },
+    "The Elder": {
+      "age": "elder",
+      "gender": "male",
+      "role": "mentor"
+    },
+    "The Mother": {
+      "age": "adult",
+      "gender": "female",
+      "role": "protagonist"
+    },
+    "The Rival": {
+      "age": "adult",
+      "gender": "male",
+      "role": "antagonist"
+    }
+  },
+  "narrator": {
+    "gender": "female",
+    "rationale": "fixture"
+  },
+  "schema": "eav.cast/1",
+  "source_revision": "rev1",
+  "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "title": "fixture-title",
+  "units": {
+    "f01s001-002": [
+      {
+        "role": "character",
+        "speaker": "The Boy",
+        "text": "Come in and sit by the fire, said the boy।"
+      }
+    ],
+    "f01s001-003": [
+      {
+        "role": "character",
+        "speaker": "The Elder",
+        "text": "Not yet, the old one answered, the road is long।"
+      }
+    ],
+    "f01s001-004": [
+      {
+        "role": "character",
+        "speaker": "The Rival",
+        "text": "I will carry the lamp, said the rival।"
+      }
+    ],
+    "f01s002-002": [
+      {
+        "role": "character",
+        "speaker": "The Mother",
+        "text": "Welcome home, said the mother।"
+      }
+    ],
+    "f01s002-003": [
+      {
+        "role": "character",
+        "speaker": "The Elder",
+        "text": "Rest here, said the old one।"
+      }
+    ]
+  }
+}

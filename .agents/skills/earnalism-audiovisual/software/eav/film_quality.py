@@ -19,6 +19,7 @@ The score sees no meaning: it cannot tell a still that contradicts the text, a w
 word, so the owner's review stays the final approval.
 """
 import json
+import math
 import os
 import re
 import statistics
@@ -28,6 +29,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from . import film as _film
+from . import shotplan as _shotplan
 from .mix import measure
 
 SCHEMA = "eav.film_quality/1"
@@ -75,12 +77,12 @@ MERGE_GAP_S = 0.2       # events this close across analysis chunks are one event
 SOFT_RATIO = 0.35       # a still whose Laplacian variance is below this x the film's median is soft
 DARK_LUMA = 0.18        # a still darker than this (mean luminance 0-1) is a night shot: smooth, not soft;
                         # it is left out of the soft check (and its median) and a low one is a `listen`
-                        # (orchestrator ruling: f01s019-2 of bicharak was a false positive)
+                        # # calibration: references/calibration/provenance.json "film_quality.DARK_LUMA"
 STILL_MAX_UPSCALE = 1.5  # a still enlarged more than this to cover the film frame is flagged (calibrated: the stills spec is 1344x768, 1.41x for 1080p)
 CROP_MAX_LOSS = 0.30    # a still losing more than this share of its area to the aspect crop
 STILL_ZERO_SHARE = 0.10  # still checks lose all their points at 10% of the stills flagged
-SPAN_MAX_S = 20.0       # a still on screen longer than this needs another keyframe (orchestrator ruling:
-                        # the owner approved bicharak with stills of 13.6-19.3 s, median 16.2 s)
+SPAN_MAX_S = 20.0       # a still on screen longer than this needs another keyframe
+                        # # calibration: references/calibration/provenance.json "film_quality.SPAN_MAX_S"
 SPAN_MIN_S = 2.5        # a still on screen shorter than this flickers past
 SCENE_STATIC_MAX_S = 26.0  # a scene with no still change for longer than this
 PACING_ZERO_SHARE = 0.20   # pacing checks lose all their points at 20% of stills (or scenes)
@@ -90,6 +92,7 @@ DRIFT_ZERO_SHARE = 0.30  # drift loses all its points at 30% of pairs (advisory-
 DURATION_TOL_S = 0.5    # film length within this of narration end + END card
 DURATION_ZERO_S = 2.0   # duration loses all its points this far off
 FORMAT_ZERO_FAILS = 2   # format loses all its points at this many wrong properties
+STATIC_EXEMPT_TOL_S = 0.1  # shots mode: a freeze wholly inside a static shot's span (D6) is exempt, within this
 WORKERS = max(1, min(4, os.cpu_count() or 1))  # parallel ffmpeg decodes of the film
 
 
@@ -281,19 +284,48 @@ def _still_stats(path, size):
             "sharpness": float(lap.var()), "luma": float(a.mean()) / 255.0, "lab": lab}
 
 
+def _shot_limit(motion) -> float:
+    """Longest a shot may run (shotplan R1/R2): a Wan shot up to SHOT_HARD_S, any other (glide, static) only
+    GAP_S (R1: never more than 6 s with no new shot or Wan beat; R2's 8 s needs a Wan beat, so it never
+    loosens that)."""
+    return _shotplan.SHOT_HARD_S if motion == "wan" else min(_shotplan.GAP_S, _shotplan.SHOT_MAX_S)
+
+
+def _covered(cues, a, b, tol) -> bool:
+    """Whether a subtitle cue is on screen at both the start and the end of the span a..b (within tol)."""
+    return (any(c0 <= a + tol and c1 >= a for c0, c1 in cues)
+            and any(c1 >= b - tol and c0 <= b for c0, c1 in cues))
+
+
 def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, narration_wav=None,
-               srt=None, delivery="youtube", size=(1920, 1080)) -> dict:
+               srt=None, delivery="youtube", size=(1920, 1080), mode="stills", shots=None) -> dict:
     """Score an assembled film 0-100 with fixable findings (see the module docstring).
 
     film_mp4, timing_json (path or its dict/list) and plan_scenes (the film's scene list, or a
     one-film plan dict) are required; stills_dir is what film.assemble took (a folder, a chunk
     group's folders, or key -> path: see stills_map). mix_wav, narration_wav and srt are optional:
     the checks that need a missing one are unmeasured (no points, listed, a `listen` finding).
-    size is the requested film size (film.assemble's default)."""
+    size is the requested film size (film.assemble's default).
+
+    mode "shots" scores a `film --shots` cut: timing_json is the film-timeline clause timing (offset
+    film.TITLE_S, after the title card), mix_wav and narration_wav start at the first scene (the scores
+    place them after the title card), stills_dir maps the key of each glide/static shot to the still in
+    the cut, and `shots` is [{scene_id, n, start, end, motion, key}] on the film timeline. Delivery is
+    film.SHOT_FPS; pacing holds each shot to shotplan's R1/R2 limit (_shot_limit) and each scene to its
+    minimum shot count; a freeze wholly inside a static shot is exempt (D6), a glide's still counts;
+    the film lasts the picture end + the credits card + the END card."""
     import numpy as np
     t0 = time.monotonic()
     if delivery not in DELIVERY_LUFS:
         raise ValueError(f"unknown delivery {delivery!r}: one of {sorted(DELIVERY_LUFS)}")
+    if mode not in ("stills", "shots"):
+        raise ValueError(f"unknown mode {mode!r}: stills or shots")
+    shots_mode = mode == "shots"
+    if shots_mode and not shots:
+        raise ValueError("mode shots needs the cut's shots")
+    fps = _film.SHOT_FPS if shots_mode else _film.FPS
+    lead = _film.TITLE_S if shots_mode else 0.0      # the title card before the first scene
+    tail = _film.CREDITS_S + _film.END_CARD_S if shots_mode else _film.END_CARD_S
     film_mp4 = Path(film_mp4)
     W, H = size
     units = _timing_units(timing_json)
@@ -304,7 +336,10 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
     probe = _probe(film_mp4)
     film_dur = float(probe["format"]["duration"])
     mix_dur = _film._duration(mix_wav) if mix_wav else None
-    total = max(narr_end, mix_dur) if mix_dur else max(narr_end, film_dur - _film.END_CARD_S)
+    if shots_mode:   # the picture ends where the credits card begins
+        total = film_dur - tail
+    else:
+        total = max(narr_end, mix_dur) if mix_dur else max(narr_end, film_dur - _film.END_CARD_S)
 
     starts = []
     for sc in scenes:
@@ -313,7 +348,7 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
             raise ValueError(f"no narration timing for scene {sc['scene_id']!r}")
         starts.append(float(mine[0]["start"]))
     cuts = [(sc["scene_id"], s) for sc, s in zip(scenes[1:], starts[1:])]
-    starts[0] = 0.0
+    starts[0] = lead
     ends = starts[1:] + [total]
 
     results, findings, unmeasured = {}, [], []
@@ -338,7 +373,10 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
     loud_job = pool.submit(measure, film_mp4)
 
     # --- sync -----------------------------------------------------------------------------
-    narr = _pcm(narration_wav) if narration_wav else None
+    def at_film_start(x):   # the scene-timeline audio of a shots cut sits after the title card
+        return np.concatenate([np.zeros(int(round(lead * SR)), np.float32), x]) if lead else x
+
+    narr = at_film_start(_pcm(narration_wav)) if narration_wav else None
     narr_p = _frame_power(narr) if narr is not None else None
     if narr_p is None:
         skip("sync", "cuts", "no narration.wav")
@@ -373,25 +411,34 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
         skip("sync", "cues", "no subtitles file")
     else:
         cues = _srt_cues(srt)
-        off = abs(len(cues) - len(units))
-        for k, (u, (a, b)) in enumerate(zip(units, cues), 1):
-            if abs(a - u["start"]) > CUE_TOL_S or abs(b - u["end"]) > CUE_TOL_S:
-                off += 1
-                find("sync", a, f"subtitle cue {k} ({a:.2f}-{b:.2f} s) is off unit {u['unit_key']} "
-                                f"({u['start']:.2f}-{u['end']:.2f} s)", "retime")
-        if len(cues) != len(units):
-            find("sync", None, f"{len(cues)} subtitle cues for {len(units)} timed units", "retime")
+        if shots_mode:   # captions() splits, holds and merges clauses: each clause must be on screen while spoken
+            off = 0
+            for u in units:
+                if not _covered(cues, float(u["start"]), float(u["end"]), CUE_TOL_S):
+                    off += 1
+                    find("sync", u["start"], f"no subtitle cue is on screen for unit {u['unit_key']} "
+                                             f"({u['start']:.2f}-{u['end']:.2f} s)", "retime")
+        else:
+            off = abs(len(cues) - len(units))
+            for k, (u, (a, b)) in enumerate(zip(units, cues), 1):
+                if abs(a - u["start"]) > CUE_TOL_S or abs(b - u["end"]) > CUE_TOL_S:
+                    off += 1
+                    find("sync", a, f"subtitle cue {k} ({a:.2f}-{b:.2f} s) is off unit {u['unit_key']} "
+                                    f"({u['start']:.2f}-{u['end']:.2f} s)", "retime")
+            if len(cues) != len(units):
+                find("sync", None, f"{len(cues)} subtitle cues for {len(units)} timed units", "retime")
         put("sync", "cues", _loss(off / max(1, len(units)), SYNC_ZERO_SHARE),
             {"cues": len(cues), "units": len(units), "off": off})
 
     # --- mix ------------------------------------------------------------------------------
-    mix = _pcm(mix_wav) if mix_wav else None
+    mix_raw = _pcm(mix_wav) if mix_wav else None
+    mix = at_film_start(mix_raw) if mix_raw is not None else None
     stem = Path(mix_wav).with_name(Path(mix_wav).stem + ".score-ducked.wav") if mix_wav else None
     if narr_p is None or mix is None:
         skip("mix", "intelligibility", "needs narration.wav and mix.wav")
     else:
         if stem is not None and stem.is_file():  # the ducked score as mixed (same gain as narration)
-            music_p, method = _frame_power(_pcm(stem)), "score stem"
+            music_p, method = _frame_power(at_film_start(_pcm(stem))), "score stem"
             speech_p = narr_p
         else:  # mix = gain x (narration + score): the residual after the fitted narration is music
             n = min(len(narr), len(mix))
@@ -431,21 +478,22 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
                  "min_speech_over_music_db": round(worst, 1)})
         else:
             skip("mix", "intelligibility", "no voiced narration found")
-    jump_src = mix if mix is not None else _pcm(film_mp4)[: int(total * SR)]
+    # level jumps are measured on the picture (after the title card, before the credits)
+    jump_src = mix_raw if mix_raw is not None else _pcm(film_mp4)[int(lead * SR): int(total * SR)]
     p = _frame_power(jump_src)
     win = int(JUMP_WINDOW_S * 100)
     levels = [float(_db(p[a:a + win].mean())) for a in range(0, len(p) - win + 1, win)]
     pairs, jumps = 0, 0
     for k in range(len(levels) - 1):
-        a_s, b_s = k * JUMP_WINDOW_S, (k + 2) * JUMP_WINDOW_S
+        a_s, b_s = lead + k * JUMP_WINDOW_S, lead + (k + 2) * JUMP_WINDOW_S
         if any(a_s <= c <= b_s for _, c in cuts):
             continue
         pairs += 1
         if abs(levels[k + 1] - levels[k]) > JUMP_DB:
             jumps += 1
-            find("mix", (k + 1) * JUMP_WINDOW_S, f"mix level jumps {levels[k + 1] - levels[k]:+.1f} dB "
-                                                 f"at {(k + 1) * JUMP_WINDOW_S:.1f} s (no scene change)",
-                 "remix")
+            at_s = lead + (k + 1) * JUMP_WINDOW_S
+            find("mix", at_s, f"mix level jumps {levels[k + 1] - levels[k]:+.1f} dB at {at_s:.1f} s "
+                              "(no scene change)", "remix")
     put("mix", "jumps", _loss(jumps / pairs, JUMP_ZERO_SHARE) if pairs else 0.0,
         {"pairs": pairs, "jumps": jumps, "source": "mix.wav" if mix is not None else "film audio"})
     loud = loud_job.result()
@@ -463,44 +511,87 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
 
     # --- stills: pacing, picture (stills), consistency ------------------------------------------
     clips = []  # (scene_id, key, path, start_s, span_s)
-    have_stills = stills_dir is not None
-    if have_stills:
-        for sc, a, b in zip(scenes, starts, ends):
-            items = _still_items(stills_dir, sc["scene_id"])
-            span = (b - a) / len(items)
-            clips += [(sc["scene_id"], k, p, a + i * span, span) for i, (k, p) in enumerate(items)]
+    if shots_mode:   # the stills of the glide/static shots, as the cut recorded them
+        keyed = {k: Path(p) for k, p in (stills_dir or {}).items()}
+        for sh in shots:
+            if sh.get("key") is None:
+                continue
+            if sh["key"] not in keyed:
+                raise ValueError(f"no still for shot {sh['key']!r} in the stills map")
+            clips.append((sh["scene_id"], sh["key"], keyed[sh["key"]], float(sh["start"]),
+                          float(sh["end"]) - float(sh["start"])))
+        have_stills = True
+    else:
+        have_stills = stills_dir is not None
+        if have_stills:
+            for sc, a, b in zip(scenes, starts, ends):
+                items = _still_items(stills_dir, sc["scene_id"])
+                span = (b - a) / len(items)
+                clips += [(sc["scene_id"], k, p, a + i * span, span) for i, (k, p) in enumerate(items)]
+    if shots_mode:   # pacing by the shot plan's own limits: R1/R2 per shot, R2's shot count per scene
+        bad = 0
+        for sh in shots:
+            span = float(sh["end"]) - float(sh["start"])
+            limit = _shot_limit(sh.get("motion"))
+            if span > limit + 1e-9:
+                bad += 1
+                find("pacing", sh["start"], f"scene {sh['scene_id']} shot {sh['n']} ({sh.get('motion')}) holds "
+                                            f"{span:.1f} s (> {limit:g} s): split it in the shot plan "
+                                            "(plan-shots), then re-assemble", "retime")
+        put("pacing", "still_span", _loss(bad / len(shots), PACING_ZERO_SHARE),
+            {"shots": len(shots), "flagged": bad,
+             "span_s": {"min": round(min(float(s_["end"]) - float(s_["start"]) for s_ in shots), 1),
+                        "median": round(statistics.median(float(s_["end"]) - float(s_["start"]) for s_ in shots), 1),
+                        "max": round(max(float(s_["end"]) - float(s_["start"]) for s_ in shots), 1)}})
+        few = 0
+        for sc in scenes:
+            mine = [s_ for s_ in shots if s_["scene_id"] == sc["scene_id"]]
+            secs = sum(float(s_["end"]) - float(s_["start"]) for s_ in mine)
+            need = math.ceil(round(secs, 6) / _shotplan.GAP_S)
+            if len(mine) < need:
+                few += 1
+                find("pacing", min((float(s_["start"]) for s_ in mine), default=None),
+                     f"scene {sc['scene_id']} has {len(mine)} shot(s) for {secs:.1f} s; at least {need} "
+                     f"(one per {_shotplan.GAP_S:g} s)", "retime")
+        put("pacing", "scene_change", _loss(few / len(scenes), PACING_ZERO_SHARE),
+            {"scenes": len(scenes), "flagged": few})
     if not have_stills:
         for c in ("still_span", "scene_change"):
             skip("pacing", c, "no stills given")
         for c in ("sharpness", "resolution", "crop"):
             skip("picture", c, "no stills given")
         skip("consistency", "drift", "no stills given")
+    elif shots_mode and not clips:   # every shot is a Wan clip: no still to measure
+        for c in ("sharpness", "resolution", "crop"):
+            put("picture", c, 0.0, {"stills": 0})
+        put("consistency", "drift", 0.0, {"pairs": 0})
     else:
-        bad = 0
-        for sid, key, _, st, span in clips:
-            if span > SPAN_MAX_S:
-                bad += 1
-                n_sc = sum(1 for c in clips if c[0] == sid)
-                find("pacing", st, f"still {key} stays {span:.1f} s (> {SPAN_MAX_S:.0f} s): scene {sid} "
-                                   f"needs keyframe {n_sc + 1}", f"regenerate_still:{sid}-{n_sc + 1}")
-            elif span < SPAN_MIN_S:
-                bad += 1
-                find("pacing", st, f"still {key} lasts only {span:.1f} s (< {SPAN_MIN_S} s)", "retime")
-        put("pacing", "still_span", _loss(bad / len(clips), PACING_ZERO_SHARE),
-            {"stills": len(clips), "flagged": bad,
-             "span_s": {"min": round(min(c[4] for c in clips), 1),
-                        "median": round(statistics.median(c[4] for c in clips), 1),
-                        "max": round(max(c[4] for c in clips), 1)}})
-        static = 0
-        for sc, a in zip(scenes, starts):
-            mine = [c for c in clips if c[0] == sc["scene_id"]]
-            if mine[0][4] > SCENE_STATIC_MAX_S:
-                static += 1
-                find("pacing", a, f"scene {sc['scene_id']} holds each still {mine[0][4]:.1f} s "
-                                  f"(> {SCENE_STATIC_MAX_S:.0f} s without a change)",
-                     f"regenerate_still:{sc['scene_id']}-{len(mine) + 1}")
-        put("pacing", "scene_change", _loss(static / len(scenes), PACING_ZERO_SHARE),
-            {"scenes": len(scenes), "flagged": static})
+        if not shots_mode:
+            bad = 0
+            for sid, key, _, st, span in clips:
+                if span > SPAN_MAX_S:
+                    bad += 1
+                    n_sc = sum(1 for c in clips if c[0] == sid)
+                    find("pacing", st, f"still {key} stays {span:.1f} s (> {SPAN_MAX_S:.0f} s): scene {sid} "
+                                       f"needs keyframe {n_sc + 1}", f"regenerate_still:{sid}-{n_sc + 1}")
+                elif span < SPAN_MIN_S:
+                    bad += 1
+                    find("pacing", st, f"still {key} lasts only {span:.1f} s (< {SPAN_MIN_S} s)", "retime")
+            put("pacing", "still_span", _loss(bad / len(clips), PACING_ZERO_SHARE),
+                {"stills": len(clips), "flagged": bad,
+                 "span_s": {"min": round(min(c[4] for c in clips), 1),
+                            "median": round(statistics.median(c[4] for c in clips), 1),
+                            "max": round(max(c[4] for c in clips), 1)}})
+            static = 0
+            for sc, a in zip(scenes, starts):
+                mine = [c for c in clips if c[0] == sc["scene_id"]]
+                if mine[0][4] > SCENE_STATIC_MAX_S:
+                    static += 1
+                    find("pacing", a, f"scene {sc['scene_id']} holds each still {mine[0][4]:.1f} s "
+                                      f"(> {SCENE_STATIC_MAX_S:.0f} s without a change)",
+                         f"regenerate_still:{sc['scene_id']}-{len(mine) + 1}")
+            put("pacing", "scene_change", _loss(static / len(scenes), PACING_ZERO_SHARE),
+                {"scenes": len(scenes), "flagged": static})
 
         stats = {c[1]: _still_stats(c[2], size) for c in clips}
         lit = [s["sharpness"] for s in stats.values() if s["luma"] >= DARK_LUMA]
@@ -560,38 +651,50 @@ def score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav=None, nar
     black, freeze = video_job.result()
     pool.shutdown()
     nb = nf = 0
+    static_spans = [(float(sh["start"]), float(sh["end"])) for sh in shots or []
+                    if sh.get("motion") == "static"]
+    pic_end = total - (_film.FADE_OUT_S if shots_mode else 0.0)   # the cut's picture fades to black at its end
     for a, b in black:
-        b = min(b, total)  # the planned END card is excluded
+        a, b = max(a, lead), min(b, pic_end)  # the title card, the credits and the END card are excluded
         if b - a >= BLACK_MIN_S:
             nb += 1
             find("picture", a, f"black frames {a:.2f}-{b:.2f} s ({b - a:.2f} s)", "rerender")
+    exempt = 0
     for a, b in freeze:
-        b = min(b, total)
+        a, b = max(a, lead), min(b, pic_end)
         if b - a >= FREEZE_MIN_S:
+            if any(s0 - STATIC_EXEMPT_TOL_S <= a and b <= s1 + STATIC_EXEMPT_TOL_S for s0, s1 in static_spans):
+                exempt += 1   # D6: a static shot is meant to hold still
+                continue
             nf += 1
             find("picture", a, f"frozen video {a:.2f}-{b:.2f} s ({b - a:.2f} s; stills always move)",
                  "rerender")
     put("picture", "black", _loss(nb, FRAME_ZERO_EVENTS), {"events": nb})
-    put("picture", "freeze", _loss(nf, FRAME_ZERO_EVENTS), {"events": nf})
+    put("picture", "freeze", _loss(nf, FRAME_ZERO_EVENTS),
+        {"events": nf, **({"exempt_static": exempt} if shots_mode else {})})
 
     # --- delivery -------------------------------------------------------------------------
     v = next((s for s in probe["streams"] if s.get("codec_type") == "video"), {})
     a = next((s for s in probe["streams"] if s.get("codec_type") == "audio"), {})
     want = {"video codec": (v.get("codec_name"), "h264"), "pixel format": (v.get("pix_fmt"), "yuv420p"),
-            "fps": (v.get("r_frame_rate"), f"{_film.FPS}/1"),
+            "fps": (v.get("r_frame_rate"), f"{fps}/1"),
             "size": ((v.get("width"), v.get("height")), (W, H)),
             "audio codec": (a.get("codec_name"), "aac"), "audio rate": (a.get("sample_rate"), "48000")}
     fails = [k for k, (have, need) in want.items() if have != need]
     for k in fails:
         find("delivery", None, f"{k} is {want[k][0]}, delivery needs {want[k][1]}", "rerender")
     put("delivery", "format", _loss(len(fails), FORMAT_ZERO_FAILS), {"wrong": fails})
-    expect = narr_end + _film.END_CARD_S
+    if shots_mode:   # narration end (film timeline: title card + scenes, and their tail) + credits + END
+        expect = max(narr_end, max(float(sh["end"]) for sh in shots)) + tail
+    else:
+        expect = narr_end + _film.END_CARD_S
     off = abs(film_dur - expect)
     put("delivery", "duration", _loss(max(0.0, off - DURATION_TOL_S), DURATION_ZERO_S - DURATION_TOL_S),
         {"film_s": round(film_dur, 3), "expected_s": round(expect, 3)})
     if off > DURATION_TOL_S:
-        find("delivery", None, f"film is {film_dur:.2f} s, narration end + END card is {expect:.2f} s",
-             "rerender")
+        find("delivery", None, f"film is {film_dur:.2f} s, "
+                               + ("narration end + title, credits and END cards" if shots_mode
+                                  else "narration end + END card") + f" is {expect:.2f} s", "rerender")
     fast = _moov_before_mdat(film_mp4)
     put("delivery", "faststart", 0.0 if fast else 1.0, fast)
     if not fast:

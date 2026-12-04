@@ -700,6 +700,11 @@ STRINGS.update({
     "format_audio": ("Audio", "Audio"),
 })
 
+# Episodic films (design §7.3, plan Task 14): the Play story film's episode rail, countdown, recap and end card.
+STRINGS.update({"episode":("Episode","Episode"),"next_episode_in":("Next episode in {s} s","Next episode in {s} s"),
+                "cancel_autoplay":("Cancel","Cancel"),"previously":("Previously","Previously"),"skip_recap":("Skip recap","Skip recap"),
+                "watched":("Watched","Watched"),"read_the_story":("Read the story","Read the story"),
+                "hear_full_narration":("Hear the full narration","Hear the full narration"),"play_episode":("Play","Play")})
 # The B+F site header and footer (templates/web/base.html) and the home shelf label.
 STRINGS.update({
     "nav_main": ("Main", "প্রধান"),

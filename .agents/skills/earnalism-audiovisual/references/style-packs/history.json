@@ -1,0 +1,146 @@
+{
+  "schema": "eav.style-pack/1",
+  "id": "history",
+  "version": "1",
+  "label": "History",
+  "classifier": {
+    "source_kinds": [
+      "maison_export",
+      "text",
+      "series"
+    ],
+    "cues": {
+      "bn": [
+        "শতাব্দী",
+        "সাম্রাজ্য",
+        "যুদ্ধ",
+        "সালে",
+        "নবাব",
+        "ব্রিটিশ"
+      ],
+      "en": [
+        "century",
+        "empire",
+        "war",
+        "dynasty",
+        "in the year",
+        "kingdom",
+        "treaty"
+      ]
+    },
+    "features": {
+      "dialogue_share": 0.0,
+      "year_mentions": 2.5,
+      "question_share": 0.0,
+      "citations": 0.5,
+      "cue_hits": 1.5
+    }
+  },
+  "visual": {
+    "prompt_prefix": "Sweeping period landscapes and courts, dusty gold light, ochre and indigo palette, wide establishing framing, worn stone and woven cloth texture.",
+    "anchors": {
+      "palette": "ochre, indigo, dusty gold",
+      "light": "low dusty sunlight",
+      "framing": "wide establishing shots, maps and horizons",
+      "texture": "worn stone and woven cloth"
+    }
+  },
+  "pacing": {
+    "shot_seconds_hint": [
+      4.0,
+      6.0
+    ],
+    "transitions": [
+      "cut",
+      "dissolve"
+    ],
+    "pauses": {
+      "sentence": 0.6,
+      "comma": 0.3,
+      "paragraph": 1.3
+    }
+  },
+  "voices": {
+    "narrator": {
+      "bn": [
+        "documentary",
+        "authoritative",
+        "clear"
+      ],
+      "en": [
+        "documentary",
+        "authoritative",
+        "clear"
+      ]
+    },
+    "roles": {
+      "protagonist": [
+        "resolute",
+        "adult"
+      ],
+      "elder": [
+        "measured elder"
+      ],
+      "child": [
+        "young"
+      ],
+      "antagonist": [
+        "stern",
+        "low"
+      ]
+    }
+  },
+  "score": {
+    "palette": {
+      "calm": {
+        "instrumentation": "low piano with held drone",
+        "tempo_bpm": 62,
+        "mode": "dorian",
+        "tonic": "D"
+      },
+      "happy": {
+        "instrumentation": "piano and harp, steady",
+        "tempo_bpm": 90,
+        "mode": "mixolydian",
+        "tonic": "G"
+      },
+      "sad": {
+        "instrumentation": "slow solo piano",
+        "tempo_bpm": 52,
+        "mode": "aeolian",
+        "tonic": "D"
+      },
+      "anger": {
+        "instrumentation": "low pulse and drone",
+        "tempo_bpm": 82,
+        "mode": "phrygian",
+        "tonic": "E"
+      },
+      "fear": {
+        "instrumentation": "sparse drone",
+        "tempo_bpm": 58,
+        "mode": "locrian",
+        "tonic": "B"
+      },
+      "surprise": {
+        "instrumentation": "rising piano phrase",
+        "tempo_bpm": 98,
+        "mode": "lydian",
+        "tonic": "F"
+      },
+      "disgust": {
+        "instrumentation": "muted low piano",
+        "tempo_bpm": 68,
+        "mode": "phrygian",
+        "tonic": "A"
+      }
+    },
+    "anchor": "steady piano and low drone, broad and solemn, one recurring motif",
+    "edges": {
+      "recap_bed_s": 13.0,
+      "cliffhanger_sting_s": 3.0,
+      "end_sting_s": 5.0
+    },
+    "route": "vcsl"
+  }
+}

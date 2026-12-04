@@ -21,8 +21,14 @@ voice comes first.
 - Scenes of 30–90 s at natural boundaries (paragraph ends; a heading opens a scene). A paragraph
   longer than 90 s splits at sentence boundaries; a single sentence longer than 90 s stays one scene
   and is flagged `over_90s_sentence`.
-- Narration over about 40 minutes: a chapter-by-chapter **series**, one film per unit, sharing one
-  world bible, voice and score palette.
+- A chapter heading closes the scene before it and opens the next (a heading is always a scene's first line).
+  If one sits inside a scene where jobs already exist, `plan` refuses; `episodes --plan` names the scene and the
+  route is `rebase-source` (the owner decides how the scene is split).
+- **Episodes for every title** (not only long ones): `episodes --root R --film N --plan` partitions the measured
+  scenes into 3-5 minute episodes of whole scenes, with acts from chapter headings, into
+  `film/film-NN/episodes.plan.json` (each scene gets `episode_end`: true on an episode's last scene). Run it after
+  `scene-timing` and before `plan-shots`; it is refused once the owner has approved the title (only the owner's
+  `episodes --supersede --by --reason` withdraws that). A long chapter-by-chapter series is not a separate route.
 - Read the flags `plan` prints. A flagged scene is reviewed, not silently re-split.
 - The old "one keyframe per 8–15 s" is gone: the shot plan decides the picture count (R2, below).
 
@@ -258,7 +264,8 @@ nothing is guessed.
 - **Prompt rules for clips.** One concrete physical action; "static locked-off camera" (camera moves
   come from the glide); the builder's negative prompt lists detached or extra hands, floating objects,
   blink, closed eyes, morphing eyelids, transparent cloth and camera movement. Emotional close-ups of
-  faces get the glide unless an HD take passes the face gate. Budget 2–3 seeds per action shot.
+  faces get the glide unless an HD take passes the face gate. The first pass is **2 takes per Wan shot**; a third take (and any redo) comes only from the 25 % reserve
+  recorded by `film-estimate --record`.
 - **One session per job, resume reserved first.** A job's forecast must fit one Colab session (4200 s, the
   notebook's own hard stop): `job film_clips` splits a longer spec into several jobs (a chain stays in one
   job; the depth stills and the sound fetch ride in the first), each reserved within the caps. `done.json`
@@ -402,7 +409,9 @@ Every scene needs its **approved** plan (`film/film-NN/shots/<scene>.json`) and 
 shot renders by `eav.film.render_shot` (glide from its picked still `<scene>-<n>` and the depth map made of
 exactly that still, the imported Wan clip chain, or a static still) into `film/film-NN/shots-cache`, keyed by the sha256 of the
 shot, its input files and the code version, so a rerun re-renders only what changed (never a whole
-film for one shot). A Wan shot with several takes needs `film/film-NN/clip-picks.json`
+film for one shot). The cut also writes `timing.json` (clause timing on the film's timeline, as section 14) and
+`film.episodes.json` (each episode's names, start/end markers and recap, measured on the cut; `bundle-film`
+carries it, checked against `contracts/film-episodes.schema.json`). A Wan shot with several takes needs `film/film-NN/clip-picks.json`
 (`{"<scene>/<n>": "<take's last key>"}`). A still whose `gate.json` is a certain fail is refused
 unless a pick/override records a reason.
 
@@ -435,8 +444,23 @@ loudness and true peak, black bars, hold hashes, one-frame hitches inside dissol
 voice-over-music margin (16–18 dB music-only, ≥ 15 dB over everything that is not voice), digital
 zero on the **delivered** film (only the last 1.6 s fade tail is exempt) and silence at peaks.
 It writes a contact sheet: look at it. Then the candidate-bound review, frame by frame (picture,
-motion, sound): opening, every join, the climax and the full ending. The owner approves each finished
-film; anything not reviewed stays `unassessed`.
+motion, sound): opening, every join, the climax and the full ending. Anything not reviewed stays `unassessed`.
+
+**Scores, review hand-off, approval (episodic films).** `shot-score --root R --film N [--scene ID]` scores every
+still and take 0-100 (pass 75; identity, period, anatomy, technical, adherence). Root reads the request it writes
+(`--request --kind stills|film_clips`) and records the adherence/period/hands review before the score counts; a
+`regenerate` verdict (below 75 or a certain fail) is a fix. Inside the 25 % reserve of the recorded
+`film-estimate`, `orchestrate` builds those fixes itself (`<slug>-stills-fNN-r1/-r2`, `<slug>-film-clips-fNN-r1`)
+while the whole job fits what is left; past it, it stops with a `cap` hold and the owner decides. Any other fix
+id still needs the owner. After `film --shots`, `qc` and `film-score`, `episodes --score` writes
+`quality/episode-review-request-NN.json`; root reads it and writes `quality/episode-review-NN.json`
+(schema `earnalism.audiovisual-episode-review.v1`), then reruns `episodes --score`: E1-E4 per episode, gate 80 (the lowest
+episode counts). In a derived language's child root of a P6-aware title, an adopted shot takes the source root's shot
+score and hook mark only when its adoption binding's sha256 is the picture the source scored; any other stays unscored
+and its finding says why. The owner approves the whole title once: `episodes --approve --by <owner> --quote "<words>"`
+(add `--accept-episode-score <n>` only after the owner reviewed a below-80 score). It is bound to the mp4,
+`film.episodes.json`, the shot score report, the episode score and the spend; any change voids it, and only
+`--supersede` withdraws it. `orchestrate` never runs it. Older films keep the per-scene owner `review`.
 
 **Per-clip motion gate (built: `eav/motiongate.py`, `motiongate` command).** Every imported `film_clips` take is
 gated at import: periodic near-duplicate frames (stutter) and isolated difference spikes (an outlier frame or a
@@ -674,10 +698,10 @@ What the CLI does, in order:
 candidate-bound review: opening, every join, the climax and the full ending. No AI notice is
 shown on screen (R9): the disclosure is in each media file's metadata and on Maison.
 
-## 14. Film score (gate ≥ 80, pre-cinematic films)
+## 14. Film score (gate ≥ 80, every film)
 
 `eav.film_quality.score_film(film_mp4, timing_json, plan_scenes, stills_dir, mix_wav, narration_wav,
-srt, delivery="youtube")` scores an assembled film 0–100 before the owner sees it; the gate is
+srt, delivery="youtube", size, mode="stills"|"shots", shots=None)` scores an assembled film 0–100 before the owner sees it; the gate is
 `FILM_QUALITY_MIN = 80`. It reads what `film` wrote (`film-NN.mp4`, `timing.json`, `film-NN.srt`,
 `mix.wav` with its `mix.score-ducked.wav` stem, `narration.wav`), the film's scenes and the exact
 stills it used (`stills_map(root, <film artifact>.stills_by_key)`). Six categories, each split
@@ -698,8 +722,15 @@ signal-level: it cannot see a still that contradicts the text or hear a wrong wo
 review stays the approval.
 
 **CLI.** `film` (without `--shots`) scores the film it just assembled and prints the score (advisory:
-the film stands). A `film --shots` cut writes no film `timing.json`, so it is not scored: qc's film gates (section 10)
-gate it, and the gate below leaves it out. `film-score <film_id> --root <dir>` (`1`, `01` or `film-01`) scores the latest assembled
+the film stands). A `film --shots` cut does not score itself: it writes `film/film-NN/timing.json` (the clause timing
+on the film's timeline, offset by the 4 s title card) and `narration.wav` (the scenes' `voice/<scene>.wav` joined on the same
+frame-aligned starts as the scene mixes; not written, and the sync and intelligibility checks then unmeasured, while a
+scene's voice file is absent), records every shot's span in the cut, and `film-score` scores it with `mode="shots"`: 24 fps
+delivery; pacing by shotplan's own limits (a glide or static shot at most 6 s, a Wan shot at most 12 s, at least one shot
+per 6 s of a scene); the duration rule is the picture end + the credits card + the END card; the closing fade, title, credits and
+END cards are not picture defects; a freeze wholly inside a `static` shot is exempt (D6), a frozen glide counts; subtitle cues
+must be on screen for each spoken clause (the captions hold and merge cues). qc's film gates (section 10) still apply on top.
+`film-score <film_id> --root <dir>` (`1`, `01` or `film-01`; it covers the `--shots` cut, as `qc` and `social` require) scores the latest assembled
 cut again: it writes `quality/film-NN.json` (the result plus `film_sha256`), records the event
 `quality/film_scored` (score, categories, mp4 sha256, findings per fix) and prints the score, the
 categories and the findings grouped by fix; `Next:` names the fixes or the next step. Fix the
@@ -707,7 +738,7 @@ findings (a stills job for each `regenerate_still:<key>`, remix, retime, rerende
 again and it scores the new cut.
 
 **Gate.** `qc` (which hands the package to the owner's review) and `social` (the YouTube film
-description, the hand-off to posting) refuse while the latest pre-cinematic film of any target has no film score
+description, the hand-off to posting) refuse while the latest film (also a `--shots` cut) of any target has no film score
 (exit 2), a score of another cut (the mp4's sha256 differs: exit 2) or a score below 80 (exit 5).
 After the owner has reviewed the findings, `--accept-film-score <score>` (the exact current score,
 repeatable per film) lets that command through and is recorded as `quality/film_accepted`; a value

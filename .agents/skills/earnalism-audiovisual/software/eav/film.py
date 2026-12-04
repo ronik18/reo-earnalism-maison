@@ -2,12 +2,14 @@
 film assembly (render_shot, assemble_shots), WebVTT captions and title/credit cards for the cinematic film."""
 import json
 import math
+import re
 import shutil
 import subprocess
 import tempfile
 import unicodedata
 from pathlib import Path
 
+from . import languages
 from .voice import voice_units
 
 RATE = 48000
@@ -263,11 +265,43 @@ def _stills(stills_dir, scene_id: str) -> list:
     return found
 
 
+_LABEL_SAFE = re.compile(r"[A-Za-z0-9 .()\-]+")
+
+
+def label_line(label, language=None) -> str:
+    """The on-screen line of a derived language's label: the exact label and the language's name (the `name` of
+    its references/languages.json row when it has one, else its code). Plain letters only, so it can sit in a
+    drawtext filter without escaping."""
+    if language:
+        try:
+            name = languages.get(language).get("name") or language
+        except ValueError:
+            name = language
+        line = f"{label} ({name})"
+    else:
+        line = str(label)
+    if not _LABEL_SAFE.fullmatch(line):
+        raise ValueError(f"the label line {line!r} has characters a film filter cannot carry")
+    return line
+
+
+def _label_filter(label, language, size) -> str:
+    """',drawtext=...' for the END card, or '' when there is no label (the graph is then byte-identical)."""
+    if label is None:
+        return ""
+    W, H = size
+    font = _default_fonts_dir() / FONT_FILES["latin_text"]
+    return (f",drawtext=fontfile={font}:text={label_line(label, language)}:fontcolor=0xFAF2E4"
+            f":fontsize={max(8, int(H * 0.04))}:x=(w-text_w)/2:y={int(H * 0.88)}")
+
+
 def assemble(plan, timing, stills_dir, mixed_audio, logo: Path, end_card: Path,
-             out: Path, size=(1920, 1080), film=None, language: str = "en", style=None) -> dict:
+             out: Path, size=(1920, 1080), film=None, language: str = "en", style=None, label=None) -> dict:
     """Zoompan-pushed stills joined by xfade on narration boundaries, logo top-right,
     END card appended once; exactly one film per call (film=index for a series plan);
-    timing must match the plan's voice units exactly; audio is the mixed track (padded under the end card)."""
+    timing must match the plan's voice units exactly; audio is the mixed track (padded under the end card).
+    label: a derived language's label (the AI translation): the END card then carries one drawtext line with the
+    exact label and the language's name. None leaves every byte of the graph and the arguments unchanged."""
     W, H = size
     scenes = _scenes(plan, film)
     if not scenes:
@@ -341,7 +375,8 @@ def assemble(plan, timing, stills_dir, mixed_audio, logo: Path, end_card: Path,
                  f"trim=0:{total:.3f},setpts=PTS-STARTPTS[main]")
     graph.append(f"[{base + 1}:v]trim=0:{END_CARD_S:.3f},setpts=PTS-STARTPTS,"
                  f"scale={W}:{H}:force_original_aspect_ratio=decrease,"
-                 f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps={FPS},format=yuv420p,setsar=1[end]")
+                 f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps={FPS},format=yuv420p,setsar=1"
+                 f"{_label_filter(label, language, (W, H))}[end]")
     graph.append("[main]format=yuv420p[mainf]")
     graph.append("[mainf][end]concat=n=2:v=1:a=0[v]")
     full = total + end_s
@@ -404,11 +439,12 @@ def _audio_graph(mixed_idx, end_idx, total, end_s, ceiling_db=None, gain_db=0.0,
 
 
 def _body_ceiling_for_true_peak(mixed_audio, end_video, total, end_s, tries=4, shape=None, tp_max=TP_MAX) -> dict:
-    """AAC encoding raises inter-sample peaks (বিচারক film-01: -1.5 dBTP mix, -0.9 encoded), and
+    """AAC encoding raises inter-sample peaks (a -1.5 dBTP mix measured -0.9 once encoded), and
     peaky narration used to force a broadband gain cut that dropped the film below the loudness
     target. Encode the audio alone, measure it, and lower the body's limiter ceiling (not its
     gain) until the encoded track meets tp_max; the END's own sound is never changed. Only if the
     limiter cannot get there is a gain cut applied. Returns {"ceiling_db", "gain_db", "fallback"}."""
+    # calibration: references/calibration/provenance.json "film._body_ceiling_for_true_peak"
     from .mix import measure
     ceiling, gain = tp_max - LIMITER_START_MARGIN, 0.0
     with tempfile.TemporaryDirectory() as td:
@@ -769,7 +805,8 @@ def assemble_shots(shot_clips: list, lens: list, transitions: list, audio: Path,
                    fps: int = SHOT_FPS, *, logo: Path = None, end_card: Path = None, title_card: Path = None,
                    credits_card: Path = None, title_s: float = TITLE_S, credits_s: float = CREDITS_S,
                    captions_vtt: Path = None, burn: bool = False, fade_out_s: float = FADE_OUT_S,
-                   fonts_dir: Path = None, caption_lang: str = "ben", caption_top: list = None) -> dict:
+                   fonts_dir: Path = None, caption_lang: str = "ben", caption_top: list = None,
+                   label=None, label_lang: str = None) -> dict:
     """Join rendered shots into the film at `fps`: one xfade per transition (a 1-frame xfade is a hard cut), so
     the picture has sum(frames of lens) - sum(overlap frames) frames exactly (edit_lengths builds both lists).
 
@@ -781,7 +818,9 @@ def assemble_shots(shot_clips: list, lens: list, transitions: list, audio: Path,
     captions_vtt  on the film's timeline (captions(..., offset=title_s)); muxed as a mov_text track, or burned in
                 with burn=True (no soft track)
     caption_top   [(start, end)] seconds of the film timeline whose burned cues sit at the top of the frame (shots
-                with "caption": "top" in their plan); the soft track carries no position."""
+                with "caption": "top" in their plan); the soft track carries no position.
+    label / label_lang  a derived language's label and its language code: the END card carries one drawtext line
+                (the label and the language's name). None leaves the graph unchanged."""
     n = len(shot_clips)
     if n < 1 or len(lens) != n or len(transitions) != n - 1:
         raise ValueError("assemble_shots needs one length per clip and one transition between each pair")
@@ -879,7 +918,8 @@ def assemble_shots(shot_clips: list, lens: list, transitions: list, audio: Path,
         end_idx = nxt
         nxt += 1
         graph.append(f"[{end_idx}:v]scale={W}:{H}:force_original_aspect_ratio=decrease,"
-                     f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps={fps},format=yuv420p,setsar=1[end]")
+                     f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps={fps},format=yuv420p,setsar=1"
+                     f"{_label_filter(label, label_lang, (W, H))}[end]")
         graph.append("[body][end]concat=n=2:v=1:a=0[vv]")
     else:
         graph.append("[body]null[vv]")
@@ -933,8 +973,6 @@ def assemble_shots(shot_clips: list, lens: list, transitions: list, audio: Path,
 # ====================================================================== captions (WebVTT)
 CAP_LINES, CAP_LINE_CHARS = 2, 42
 CAP_MIN_S, CAP_MAX_S = 1.0, 7.0
-CAP_CPS = {"bn": 15.0}          # characters per second; other languages 20
-CAP_CPS_DEFAULT = 20.0
 _JOINERS = "‌‍"
 _SPLIT_AFTER = ",;:!?।॥—–…-"   # punctuation after which a line may break
 _VIRAMA = "্"
@@ -1075,7 +1113,7 @@ def _place(key, text, start, end, prev_end, next_start, cps, single, hold=CAP_HO
 
 def _caption_cues(timing: list, units: list, lang: str, offset: float) -> list:
     text = {u["unit_key"]: u["text"] for u in units}
-    cps = CAP_CPS.get(lang, CAP_CPS_DEFAULT)
+    cps = languages.caption_cps(lang)       # characters per second, from references/languages.json
     order = sorted(timing, key=lambda t: t["start"])
     for i, t in enumerate(order):
         if t["unit_key"] not in text:
@@ -1261,10 +1299,20 @@ def _fit(text, make_fonts, size, max_w):
     return make_fonts(size), size
 
 
-def cards(title: str, author: str, out_dir: Path, fonts_dir: Path = None) -> dict:
+def _label_on_card(draw, label, language, files, W, H):
+    """One quiet line of the derived language's label under the card's rule; nothing when there is no label."""
+    if label is None:
+        return
+    from PIL import ImageFont
+    font = ImageFont.truetype(str(files["latin_text"]), max(12, int(H * 0.03)), layout_engine=ImageFont.Layout.RAQM)
+    _draw_line(draw, label_line(label, language), H * 0.66, {"latin": font, "bn": font}, CARD_GOLD, W)
+
+
+def cards(title: str, author: str, out_dir: Path, fonts_dir: Path = None, label=None, language=None) -> dict:
     """The title card ("<title> — <author>") and the credits card (the author only: no narration-voice credit and no
     AI notice, R9 as amended 28 Nov 2026; the disclosure is in the file metadata) as 1920x1080 PNGs in the Maison fonts, shaped with Pillow's raqm engine
-    (Bengali conjuncts need it: without it the cards are refused). Writes cards.json beside them with the strings,
+    (Bengali conjuncts need it: without it the cards are refused). A derived language passes `label` (and its code): both cards then carry one
+    line with the exact label and the language's name. Writes cards.json beside them with the strings,
     the font files and their sha256 and returns it."""
     import hashlib
     from PIL import Image, ImageDraw, ImageFont
@@ -1300,6 +1348,7 @@ def cards(title: str, author: str, out_dir: Path, fonts_dir: Path = None) -> dic
     fonts, _ = _fit(title_line, display, 96, W * 0.8)
     _draw_line(d, title_line, H * 0.52, fonts, CARD_INK, W)
     d.line([(W * 0.44, H * 0.58), (W * 0.56, H * 0.58)], fill=CARD_GOLD, width=2)
+    _label_on_card(d, label, language, files, W, H)
     title_png = out_dir / "title.png"
     img.save(title_png)
 
@@ -1307,6 +1356,7 @@ def cards(title: str, author: str, out_dir: Path, fonts_dir: Path = None) -> dic
     fonts, _ = _fit(author, display, 80, W * 0.8)
     _draw_line(d, author, H * 0.52, fonts, CARD_INK, W)
     d.line([(W * 0.44, H * 0.58), (W * 0.56, H * 0.58)], fill=CARD_GOLD, width=2)
+    _label_on_card(d, label, language, files, W, H)
     credits_png = out_dir / "credits.png"
     img.save(credits_png)
 
@@ -1315,6 +1365,6 @@ def cards(title: str, author: str, out_dir: Path, fonts_dir: Path = None) -> dic
             "fonts": {role: {"file": str(p), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
                       for role, p in files.items()},
             "cards": {"title": str(title_png), "credits": str(credits_png)}, "size": [W, H],
-            "engine": "pillow-raqm"}
+            "engine": "pillow-raqm", **({"label": label_line(label, language)} if label is not None else {})}
     (out_dir / "cards.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return meta

@@ -621,6 +621,58 @@ class RoundTwo:
         prov = json.loads((bundle / "timing.json").read_text())["provenance"]
         self.assertTrue(all(u["mastered_with"] == "eav.mix.master" for u in prov["units"].values()))
 
+    # --- bundle-audio keeps what bundle-film wrote into the evidence draft ------------------------
+    D1 = "a" * 64
+
+    def seed_draft(self, narration=None, **extra):
+        path = self.root / "maison" / cli.EVIDENCE_DRAFT
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"narration": narration or {"job_id": "narration-x1", "takes_set_sha256": self.D1},
+                                    "custom_owner_note": {"keep": "me"}, **extra}), encoding="utf-8")
+        return path
+
+    def test_bundle_audio_keeps_existing_narration_key(self):
+        self.reviewed()
+        path = self.seed_draft()
+        code, out = run("bundle-audio", "--profile", "film", "--root", self.root, "--out", self.d / "b", "--dry")
+        self.assertEqual(code, 0, out)
+        draft = json.loads(path.read_text())
+        self.assertEqual(draft["narration"], {"job_id": "narration-x1", "takes_set_sha256": self.D1})
+        self.assertEqual(draft["custom_owner_note"], {"keep": "me"})   # a key bundle-audio does not own
+        self.assertEqual(draft["schema"], cli.EVIDENCE_SCHEMA)         # the keys it owns are still written
+        self.assertTrue(draft["audio_sha256"])
+
+    def test_bundle_audio_after_bundle_film_roundtrip(self):
+        from tests.test_film_bundle import SRT, UNIT, make_mp4
+        self.reviewed()
+        film = self.root / "film" / "film-01"
+        make_mp4(film / "film-01.mp4")
+        (film / "film-01.srt").write_text(SRT, encoding="utf-8")
+        (film / "voice").mkdir()
+        (film / "voice" / "s1.scene-voice.json").write_text(json.dumps(
+            {"schema": cli.SCENE_VOICE_SCHEMA, "scene": "s1", "target": "film-01", "job_id": "narration-x1",
+             "takes_set_sha256": self.D1}), encoding="utf-8")
+        rec = Record.load(self.root)
+        rec.add_artifact("subtitles", film / "film-01.srt", {"target": "film-01"})
+        rec.add_artifact("film", film / "film-01.mp4", {"target": "film-01"})
+        report = self.root / "qc" / "report.json"
+        report.parent.mkdir()
+        report.write_text(json.dumps({"result": "pass", "items": {"film-01": {
+            "sha256": sha256_file(film / "film-01.mp4"), "checks": {"loudness": "pass"}}}}), encoding="utf-8")
+        rec.add_artifact("qc_report", report, {"failed": []})
+        rec.event("qc", "pass", {"failed": []})
+        code, out = run("bundle-film", "--root", self.root, "--film", "film-01", "--unit-id", UNIT,
+                        "--out", self.d / "bf")
+        self.assertEqual(code, 0, out)
+        path = self.root / "maison" / cli.EVIDENCE_DRAFT
+        self.assertEqual(json.loads(path.read_text())["narration"],
+                         {"job_id": "narration-x1", "takes_set_sha256": self.D1})
+        code, out = run("bundle-audio", "--profile", "film", "--root", self.root, "--out", self.d / "ba", "--dry")
+        self.assertEqual(code, 0, out)
+        draft = json.loads(path.read_text())
+        self.assertEqual(draft["narration"], {"job_id": "narration-x1", "takes_set_sha256": self.D1})
+        self.assertTrue(draft["audio_sha256"])
+
     def test_bundle_audio_dry_gate_miss_exits_with_gate_error(self):
         self.reviewed()
         bundle = self.d / "bundle"
@@ -692,6 +744,34 @@ class RoundTwo:
     def test_film_shots_assembles_approved_scenes_end_to_end(self):
         """Two approved scenes of static shots, their scene mixes, cards, captions: one 24 fps film."""
         self.shots_end_to_end()
+
+    def test_film_shots_writes_the_episode_list_for_the_whole_film_only_when_it_has_a_plan(self):
+        """Episodic films Task 4: the whole-film cut calls the writer once with the cut's own scenes; no episodes plan
+        writes nothing; a plan for this film's scenes that does not fit a 23 s cut is reported, never fatal."""
+        calls, results = [], []
+        real = cli._write_film_episodes
+
+        def spy(rec, t, film_n, film_dir, out, shot_scenes, starts, timing):
+            ids = [sid for sid, _, _ in shot_scenes]
+            if not calls:
+                self.assertEqual(real(rec, t, film_n, film_dir, out, shot_scenes, starts, timing), "no plan")
+                plan = {"schema": "eav.episodes-plan/1", "film": 1, "head_s": 4.0, "tail_s": 8.0, "acts": [],
+                        "episodes": [{"n": 1, "act": None, "scenes": ids, "seconds": 35.0}],
+                        "scenes": {sid: {"episode": 1, "episode_end": sid == ids[-1]} for sid in ids}}
+                (film_dir / "episodes.plan.json").write_text(json.dumps(plan), encoding="utf-8")
+            calls.append((t, film_n, ids, [round(x, 3) for x in starts], len(timing)))
+            results.append(real(rec, t, film_n, film_dir, out, shot_scenes, starts, timing))
+            return results[-1]
+        with mock.patch.object(cli, "_write_film_episodes", spy):
+            self.shots_end_to_end()
+        self.assertEqual(len(calls), 1)
+        t, film_n, ids, starts, n_clauses = calls[0]
+        self.assertEqual((t, film_n, starts), ("film-01", 1, [0.0, 11.5]))
+        self.assertEqual(len(ids), 2)
+        self.assertGreater(n_clauses, 0)
+        self.assertTrue(results[0].startswith("not written") and "E-LENGTH" in results[0], results)
+        self.assertFalse((self.root / "film" / "film-01" / "film.episodes.json").exists())   # E-LENGTH: a 23 s film
+        self.assertEqual([a for a in Record.load(self.root).data["artifacts"] if a["kind"] == "film_episodes"], [])
 
     FILM_RATES = {"film_clips": {"clip_s_hd": 900, "clip_s_hd_a100": 215, "clip_s_sd": 435, "units_per_hour_l4": 2.4,
                                  "units_per_hour_a100": 4.5, "decode_s": 300, "export_s": 60}}
@@ -877,8 +957,10 @@ class RoundTwo:
         from eav import glide
         with mock.patch.object(cli.film, "ENCODE_PRESET", "ultrafast"), \
                 mock.patch.object(cli.film, "FRAME", (640, 360)), \
-                mock.patch.object(glide, "W", 640), mock.patch.object(glide, "H", 360):
+                mock.patch.object(glide, "W", 640), mock.patch.object(glide, "H", 360), \
+                mock.patch.object(cli, "_write_film_episodes") as episodes_writer:
             code, out = run(*args)
+        episodes_writer.assert_not_called()      # a scene's own cut never writes the film's episode list
         self.assertEqual(code, 0, out)
         fdir = self.root / "film" / "film-01"
         rec = Record.load(self.root)
@@ -891,7 +973,8 @@ class RoundTwo:
         self.assertIn(f"{cli.PROG} qc --root {self.root}", out.split("Next:")[-1])
         self.assertNotIn("--scene", cli.next_action(self.root))            # the whole film keeps its own route
         # C1: qc checks the scene cut and the whole film side by side, each with its own flat output paths
-        code, out = run("qc", "--root", self.root)
+        with mock.patch.object(cli, "_film_score_gate", return_value={}):   # film-score has its own tests
+            code, out = run("qc", "--root", self.root)
         self.assertIn(code, (0, 5), out)                                     # a gate may fail; qc never stops
         report = json.loads((self.root / "qc" / "report.json").read_text())
         self.assertEqual(sorted(report["items"]), ["film-01", f"film-01/{s2}"])
@@ -903,7 +986,8 @@ class RoundTwo:
                 mock.patch.object(glide, "W", 640), mock.patch.object(glide, "H", 360):
             code, out = run(*[a for a in args if a not in ("--scene", s2)])  # then the whole film again
         self.assertEqual(code, 0, out)
-        code, out = run("qc", "--root", self.root)
+        with mock.patch.object(cli, "_film_score_gate", return_value={}):
+            code, out = run("qc", "--root", self.root)
         self.assertIn(code, (0, 5), out)
         self.assertEqual(sorted(json.loads((self.root / "qc" / "report.json").read_text())["items"]),
                          ["film-01", f"film-01/{s2}"])
@@ -1487,6 +1571,15 @@ class CliTests(RoundTwo, unittest.TestCase):
         self.assertEqual(run("init", self.src, "--root", self.root)[0], 0)
         self.assertEqual(run("plan", "--root", self.root)[0], 0)
 
+    def test_plan_refusal_with_jobs_names_rebase_source_with_its_exact_usage(self):
+        self.init_and_plan()
+        self.fake_job("stills", "film-01", lambda rec, jid, jd, out: None)
+        code, out = run("plan", "--root", self.root)
+        self.assertNotEqual(code, 0)
+        self.assertIn(f'python3 -m eav.cli rebase-source <corrected export.json> --root {self.root} '
+                      f'--reason "<why the text was corrected>"', out)
+        self.assertNotIn("cli plan", out)
+
     def test_cli_status_on_empty_root_says_init(self):
         code, out = run("status", "--root", self.root)
         self.assertEqual(code, 0)
@@ -1874,7 +1967,8 @@ class CliTests(RoundTwo, unittest.TestCase):
         (fd / "shots" / "s1.json").write_text(json.dumps({"scene_id": "s1", "seconds": 4.0, "shots": [
             {"n": 1, "motion": "glide", "start": 0.0, "end": 4.0, "sound": {"sfx": []}}]}))
         Record.load(self.root).add_artifact("film", video, {"target": "film-01", "mode": "shots", "scenes": ["s1"]})
-        code, _ = run("qc", "--root", self.root)
+        with mock.patch.object(cli, "_film_score_gate", return_value={}):   # film-score has its own tests
+            code, _ = run("qc", "--root", self.root)
         report = json.loads((self.root / "qc" / "report.json").read_text())
         item = report["items"]["film-01"]
         for gate in ("new_info", "holds", "black_bars", "hitches", "flashes"):
@@ -2361,8 +2455,18 @@ class ImportTakeCliTests(unittest.TestCase):
         Image.new("RGB", (320, 180), (0, 0, 0)).save(self.d / "end.png")
         bed = self.d / "bed.wav"
         self.noise(bed, 30)
-        code, out = run("film", "--root", self.root, "--logo", self.d / "logo.png", "--end-card",
-                        self.d / "end.png", "--score", bed, "--score-route", "vcsl")
+        film = ("film", "--root", self.root, "--logo", self.d / "logo.png", "--end-card", self.d / "end.png",
+                "--score", bed, "--score-route", "vcsl")
+        # ElevenLabs plan Task 3: a v1 ElevenLabs job is held by the narration score gate like a gated Parler one
+        code, out = run(*film)
+        self.assertEqual(code, 2, out)
+        self.assertIn("no quality score", out)
+        self.assertIn(f"score {job_id} --root", out)
+        code, out = run("score", job_id, "--root", self.root)
+        self.assertEqual(code, 0, out)
+        self.assertIn("raw takes", out)
+        score = json.loads((self.root / "quality" / f"{job_id}.json").read_text())["score"]
+        code, out = run(*film, *(() if score >= 80 else ("--accept-score", f"{score:.1f}")))
         self.assertEqual(code, 0, out)
         timing = json.loads((self.root / "film" / "film-01" / "timing.json").read_text())["units"]
         self.assertEqual([t["unit_key"] for t in timing], [u["unit_key"] for u in units])
@@ -3226,3 +3330,189 @@ def test_cue_feedback_command_records_immutably(tmp_path):
     assert code == 2 and "never changes narration" in out
     assert sorted(p.name for p in (audio / "feedback").iterdir()) == sorted([first.name, second.name])
     assert {p.name: sha256_file(p) for p in audio.iterdir() if p.is_file()} == before    # no mix written
+
+
+# ------------------------------------------------------------ Task 6: owner-verified `clearance` on init
+import glob as _glob
+import pytest as _pytest
+
+_REPO = Path(__file__).resolve().parents[4]
+_SRC_FIX = Path(__file__).resolve().parent / "fixtures" / "sources"
+_MAISON_SOURCES = sorted(_glob.glob(str(_REPO / "production" / "audiovisual" / "*" / "source.json"))
+                         + _glob.glob(str(Path(__file__).resolve().parent / "fixtures" / "make" / "*" / "source.json")))
+# frozen: today every Maison export on disk passes _validate_export
+_MAISON_EXPECT = {Path(f).parent.name: "pass" for f in _MAISON_SOURCES}
+_UNCLEARED_STOP = ("the revision carries no passing public-domain publication clearance; "
+                   "non-public-domain titles are out of scope for this skill",
+                   "Hold the title. Clear the Reader edition first (`earnalism-book-production`)")
+
+
+def test_maison_export_validation_unchanged():
+    assert len(_MAISON_SOURCES) >= 17
+    for f in _MAISON_SOURCES:
+        try:
+            got = cli._validate_export(Path(f))
+            outcome = "pass"
+        except cli.Stop as e:
+            got, outcome = None, f"stop: {e}"
+        assert outcome == _MAISON_EXPECT[Path(f).parent.name], f
+        assert got == json.loads(Path(f).read_text(encoding="utf-8"))
+
+
+def test_uncleared_maison_export_stop_text_unchanged(tmp_path):
+    src = tmp_path / "s.json"
+    src.write_text(json.dumps({**SOURCE, "public_domain_evidence": False}), encoding="utf-8")
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(src)
+    assert (e.value.args[0], e.value.next_action) == _UNCLEARED_STOP
+    src.write_text(json.dumps({k: v for k, v in SOURCE.items() if k != "public_domain_evidence"}), encoding="utf-8")
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(src)
+    assert (e.value.args[0], e.value.next_action) == _UNCLEARED_STOP
+
+
+@_pytest.fixture
+def cleared(tmp_path, monkeypatch):
+    """A text-adapter src.json whose clearance is verified against the fixture policy (copies in tmp)."""
+    import shutil
+    from eav import sourcerights, sources
+    d = tmp_path / "work"
+    shutil.copytree(_SRC_FIX, d)
+    monkeypatch.setattr(sourcerights, "POLICY", d / "policy.json")
+
+    def make(rights="rights-licence.json", edit=None):
+        p = d / rights
+        data = json.loads(p.read_text())
+        data["input_sha256"] = sources.input_sha256(d / "giant.md")
+        if edit:
+            edit(data)
+        p.write_text(json.dumps(data))
+        r = sources.build_text(d / "giant.md", slug="the-giant", language="en", rights_path=p,
+                               policy_path=d / "policy.json")
+        assert r["gate"]["status"] == "passed", r["gate"]
+        return sources.write_src(tmp_path / "root", r["doc"]), r["doc"], d
+    return make
+
+
+def test_clearance_owner_licence_accepted(cleared):
+    out, doc, _ = cleared()
+    assert doc["public_domain_evidence"] is False and doc["clearance"]["basis"] == "owner_licence"
+    assert cli._validate_export(out)["clearance"]["basis"] == "owner_licence"
+
+
+def test_clearance_tampered_refused(cleared):
+    out, doc, d = cleared()
+    ev = d / "rights-licence.json"
+    ev.write_text(ev.read_text().replace("fixture-owner", "someone-else"))   # the owner's file edited after build
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(out)
+    assert "evidence_sha256" in e.value.args[0] and e.value.args[0].startswith("no cleared source: ")
+    assert "references/sources.md" in e.value.next_action
+    ev.write_text(ev.read_text().replace("someone-else", "the-fixture-owner"))
+    (d / "evidence-pd.txt").write_text("a referenced file changed after the owner signed")
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(out)
+    assert "sha256" in e.value.args[0]
+
+
+def test_clearance_missing_region_refused(cleared, tmp_path):
+    out, doc, d = cleared()
+    doc["clearance"]["regions"] = doc["clearance"]["regions"][:-1]
+    out.write_text(json.dumps(doc), encoding="utf-8")
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(out)
+    assert "regions" in e.value.args[0]
+    # the owner's evidence itself missing a region is refused by the verifier too
+    pol = json.loads((d / "policy.json").read_text())
+    pol["whitelist"].append("BR")
+    (d / "policy.json").write_text(json.dumps(pol))
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(out)
+    assert "BR" in e.value.args[0]
+
+
+def test_pd_flag_without_pd_basis_refused(cleared):
+    out, doc, _ = cleared()
+    doc["public_domain_evidence"] = True
+    out.write_text(json.dumps(doc), encoding="utf-8")
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(out)
+    assert "does not match clearance basis" in e.value.args[0]
+
+
+def test_pd_basis_without_pd_flag_refused(cleared):
+    out, doc, _ = cleared("rights-pd.json")
+    assert doc["public_domain_evidence"] is True
+    doc["public_domain_evidence"] = False
+    out.write_text(json.dumps(doc), encoding="utf-8")
+    with _pytest.raises(cli.Stop):
+        cli._validate_export(out)
+
+
+def test_forged_clearance_refused(cleared):
+    out, doc, _ = cleared()
+    doc["clearance"]["basis"] = "owned_original"      # a forged basis the evidence does not carry
+    out.write_text(json.dumps(doc), encoding="utf-8")
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(out)
+    assert "owned_original" in e.value.args[0]
+    doc["clearance"] = {"schema": "eav.source-clearance/1", "basis": "public_domain"}
+    out.write_text(json.dumps(doc), encoding="utf-8")
+    with _pytest.raises(cli.Stop):
+        cli._validate_export(out)
+
+
+def test_clearance_sha_not_matching_input_refused(cleared):
+    out, doc, _ = cleared()
+    doc["adapter"]["input_sha256"] = "0" * 64
+    out.write_text(json.dumps(doc), encoding="utf-8")
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(out)
+    assert "adapter.input_sha256" in e.value.args[0]
+    doc["adapter"].pop("input_sha256")
+    out.write_text(json.dumps(doc), encoding="utf-8")
+    with _pytest.raises(cli.Stop):
+        cli._validate_export(out)
+    del doc["adapter"]
+    out.write_text(json.dumps(doc), encoding="utf-8")
+    with _pytest.raises(cli.Stop):
+        cli._validate_export(out)
+
+
+def test_clearance_with_unreadable_policy_refused(cleared, monkeypatch):
+    from eav import sourcerights
+    out, doc, d = cleared()
+    monkeypatch.setattr(sourcerights, "POLICY", d / "gone.json")
+    with _pytest.raises(cli.Stop) as e:
+        cli._validate_export(out)
+    assert "policy" in e.value.args[0]
+
+
+def test_init_records_clearance_and_kind(cleared, tmp_path):
+    out, doc, _ = cleared()
+    root = tmp_path / "title"
+    code, text = run("init", out, "--root", root, "--slug", "the-giant")
+    assert code == 0, text
+    rec = Record.load(root)
+    assert rec.data["title_slug"] == "the-giant"
+    s = rec.data["source"]
+    assert s["clearance"]["basis"] == "owner_licence" and s["adapter"]["id"] == "text"
+    assert s["public_domain_evidence"] is False
+    ev = [e for e in rec.data["events"] if e.get("stage", e.get("kind")) == "init" or "source_kind" in json.dumps(e)]
+    assert any("\"source_kind\": \"text\"" in json.dumps(e) for e in ev)
+
+
+def test_init_maison_record_unchanged(tmp_path):
+    src = Path(__file__).resolve().parent / "fixtures" / "make" / "the-selfish-giant" / "source.json"
+    root = tmp_path / "title"
+    code, text = run("init", src, "--root", root)
+    assert code == 0, text
+    rec = Record.load(root)
+    s = rec.data["source"]
+    exp = json.loads(src.read_text(encoding="utf-8"))
+    assert set(s) == {"edition_id", "revision_id", "content_sha256", "language", "rights",
+                      "public_domain_evidence", "state", "export_sha256"}
+    assert s["public_domain_evidence"] is True and s["export_sha256"] == sha256_file(src)
+    assert (s["edition_id"], s["revision_id"], s["content_sha256"]) == (
+        exp["edition_id"], exp["revision_id"], exp["content_sha256"])
+    assert any("\"source_kind\": \"maison_export\"" in json.dumps(e) for e in rec.data["events"])

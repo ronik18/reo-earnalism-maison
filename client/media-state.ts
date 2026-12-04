@@ -97,6 +97,18 @@ export async function renewExpiredFilm(io: FilmRenewalIO): Promise<boolean> {
   } finally { io.renewing.current = false; }
 }
 
+const captionsPath = /^\/api\/v1\/content\/video-captions\/[0-9a-f-]+$/;
+/** The captions track source: only the authorized same-origin captions route, otherwise none. */
+export function captionsTrackURL(url: string | null | undefined): string | undefined {
+  return url && captionsPath.test(url) ? url : undefined;
+}
+/**
+ * Whether this part has no usable captions: an R2 film whose captions URL is missing, invalid or not the captions
+ * route counts as uncaptioned, so it shows the notice instead of silence. Stream films carry their own captions.
+ */
+export function uncaptionedPart(chapter: { provider?: string; captions_url?: string | null } | undefined): boolean {
+  return !!chapter && chapter.provider !== "stream" && !captionsTrackURL(chapter.captions_url);
+}
 /** The captions notice, only in the real cases: no captions for this part, or the captions file failed to load. */
 export function captionsNoticeKey(uncaptioned: boolean, loadFailed: boolean): "captions_unavailable" | "captions_failed" | undefined {
   return uncaptioned ? "captions_unavailable" : loadFailed ? "captions_failed" : undefined;

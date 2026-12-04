@@ -11,7 +11,10 @@ confirmed on 30 Nov 2026:
   A unit of one piece is that piece sample for sample; a unit of several pieces is joined with punctuation-sized
   room-tone seams (passages.seam_lengths, passages.join_passages); segment_gaps_ms records the seams.
 - Each take is voicechecked against its voice's profile, film/<target>/voice/takes/voicecheck-profile.<voice>.json,
-  measured from the first import and reused on every redo. The result lives at takes[].voicecheck.pass.
+  measured from the first import and reused on every redo, with the ElevenLabs limits (voicecheck engine "elevenlabs",
+  ruling 2 Dec 2026): only a wrong voice, clipping, a dropout, truncation, silent or corrupt audio blocks; pitch,
+  brightness, join and jumps beyond Parler's numbers are takes[].voicecheck.flags [{code, t_s, value}] for the owner's
+  listen. The result lives at takes[].voicecheck.pass.
 - All or nothing: a missing or invalid file, an unsettled take or a failed voicecheck files nothing (no job, no
   profile, no record row). A failed take is reported with the units of its scene it blocks and its codes; the
   other scenes passed. `--accept TAKE_ID=reason` records the owner's acceptance after listening.
@@ -31,14 +34,16 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from . import colab_jobs, eleven, passages, take, voicecheck
+from . import colab_jobs, eleven, languages, passages, take, voicecheck
 from .jobunits import V2
 from .record import sha256_file
-from .voice import CONTINUOUS, voice_units
+from .voice import TAKE_SCENE_PAUSE_MS, voice_units
 
 METHOD = "eav.take.slice_take+eav.passages.join_passages"
 ATEMPO_RANGE = (0.9, 1.2)
 MODEL = "eleven_v3"
+# the job's unit grid (review C1): the default voice units, the grid cast.json is annotated on and split-takes cuts
+UNIT_GRID = "eav.voice default sentence units, clause-split over MAX_UNIT_CHARS (the grid of cast.json and split-takes)"
 
 
 def piece_name(unit_key: str, segment: int) -> str:
@@ -127,7 +132,13 @@ def _voices(c, tplan, labels, lang):
 
 
 def _layout(c, rec, todo, lang, cast, tplan):
-    """(units [{unit_key, text, voice, segments}], pieces {name: {...}}, scene takes {scene: [take]})."""
+    """(units, pieces {name: {...}}, scene takes {scene: [take]}) on ONE unit grid: the default voice units
+    (eav.voice, clause-split over MAX_UNIT_CHARS), the grid cast.json is annotated on and split-takes cuts its
+    pieces from (eleven._pieces). Each unit: {unit_key, scene, text, voice, segments, edges, gap_after}; each
+    segment's text is its piece's text exactly. `edges` says whether the unit's head/tail is a take edge, and
+    `gap_after` {kind, ms} what follows it: "take" (0 ms, the take's own pause), "seam" (a take seam on a unit
+    edge: a punctuation-sized room-tone pause, passages.seam_lengths seeded with the take id, design §7) or
+    "scene" (TAKE_SCENE_PAUSE_MS of room tone); the last unit of the film has "end"."""
     cast_units = (cast or {}).get("units") or {}
     by_scene = {}
     for t in tplan.get("takes") or []:
@@ -156,13 +167,19 @@ def _layout(c, rec, todo, lang, cast, tplan):
         if set(owner) != set(at):
             raise c.Stop(f"the takes of scene {key} do not cover every piece of its text",
                          "Split the takes again for the current cast")
-        for u in voice_units(sc, {"description": ""}, None, lang, CONTINUOUS):
+        _, headings = c._scene_text(sc, lang)
+        mine = []
+        for u in voice_units(sc, {"description": ""}, None, lang):   # the grid of cast.json and split-takes
             segs = cast_units.get(u["unit_key"]) or [{"text": u["text"], "role": "narrator"}]
             row_segs = []
             for i, seg in enumerate(segs):
                 p = at.get((u["unit_key"], i))
                 if p is None:
                     raise c.Stop(f"unit {u['unit_key']} segment {i} has no piece", "Split the takes again")
+                body = text[p["start"]:p["end"]]
+                if seg["text"].strip() != body:
+                    raise c.Stop(f"unit {u['unit_key']} segment {i}: its text is not its piece's text",
+                                 "Split the takes again for the current cast and source")
                 t = owner[(u["unit_key"], i)]
                 name = piece_name(u["unit_key"], i)
                 role = seg.get("role", "narrator")
@@ -170,12 +187,29 @@ def _layout(c, rec, todo, lang, cast, tplan):
                 row.update({k: seg[k] for k in ("emotion",) if k in seg})
                 row.update(voice=t["voice"], take_id=t["take_id"], piece=name)
                 row_segs.append(row)
-                pieces[name] = {"text": text[p["start"]:p["end"]], "take_id": t["take_id"], "unit_key": u["unit_key"]}
+                pieces[name] = {"text": body, "take_id": t["take_id"], "unit_key": u["unit_key"]}
             if "".join(s["text"] for s in row_segs) != u["text"]:
                 raise c.Stop(f"unit {u['unit_key']}: its segments do not spell its text", "Check specs/cast.json")
             voice = "narrator" if any(s["voice"] == "narrator" for s in row_segs) else row_segs[0]["voice"]
-            units.append({"unit_key": u["unit_key"], "scene": key, "text": u["text"], "voice": voice,
-                          "segments": row_segs})
+            mine.append({"unit_key": u["unit_key"], "scene": key, "text": u["text"], "voice": voice,
+                         "segments": row_segs})
+        if "".join("".join(u["text"].split()) for u in mine) != "".join(text.split()):   # no dropped word
+            raise c.Stop(f"the units of scene {key} do not spell its text", "Report as a bug")
+        for i, u in enumerate(mine):
+            first, last = u["segments"][0]["take_id"], u["segments"][-1]["take_id"]
+            prev = mine[i - 1]["segments"][-1]["take_id"] if i else None
+            nxt = mine[i + 1]["segments"][0]["take_id"] if i + 1 < len(mine) else None
+            u["edges"] = {"head": prev != first, "tail": nxt != last}
+            if nxt is None:
+                u["gap_after"] = {"kind": "scene", "ms": TAKE_SCENE_PAUSE_MS}
+            elif nxt == last:
+                u["gap_after"] = {"kind": "take", "ms": 0}
+            else:
+                seam = passages.seam_lengths([u["text"], mine[i + 1]["text"]], [last], headings)[0]
+                u["gap_after"] = {"kind": "seam", "ms": int(round(seam * 1000))}
+        units += mine
+    if units:
+        units[-1]["gap_after"] = {"kind": "end", "ms": 0}
     return units, pieces, by_scene
 
 
@@ -227,10 +261,110 @@ def _atempo(src: Path, dst: Path, a: float):
                     "-c:a", "pcm_s16le", str(dst)], check=True, capture_output=True)
 
 
+ROOM_DB_RANGE = (-70.0, -45.0)   # a measured take floor outside this is not used as room tone (the default is)
+
+
+def _floor_db(path: Path):
+    """The median level (dBFS) of a take's quiet 10 ms frames (take._silences' rule), or None."""
+    import numpy as np
+    x, rate = take.decode(path)
+    hop = max(1, int(round(take.FRAME_S * rate)))
+    if len(x) < 2 * hop:
+        return None
+    db = take._frame_db(x, hop)
+    quiet = db[db < db.max() - take.SILENCE_REL_DB]
+    quiet = quiet[quiet > -100]   # digital zero is no room tone
+    return float(np.median(quiet)) if len(quiet) else None
+
+
+def measured_room_tone(levels: list):
+    """The room tone the takes give (median of their floors), or None when they give none usable."""
+    import statistics
+    got = [v for v in levels if v is not None and ROOM_DB_RANGE[0] <= v <= ROOM_DB_RANGE[1]]
+    if not got:
+        return None
+    from .jobunits import DEFAULT_ROOM_TONE
+    return {**DEFAULT_ROOM_TONE, "dbfs": round(statistics.median(got), 2),
+            "measured_from": "the median floor of the takes' quiet frames (eav.eleven_import._floor_db)"}
+
+
+VOICECHECK_RAN = ("duration", "pitch_median", "pitch_spread", "monotone", "no_breath", "tail", "clicks",
+                  "digital_zero", "clipping", "silent")
+
+
+def _ran(res: dict, prof: dict, prev) -> list:
+    """The voicecheck codes that actually ran on a take (ruling 30 Nov: voicecheck.ran)."""
+    ran = list(VOICECHECK_RAN)
+    if "brightness_db" in prof:
+        ran.append("brightness")
+    if "jump_rate" in prof:
+        ran.append("jumps")
+    if prev is not None:
+        ran.append("join")
+    if "words" not in (res.get("not_run") or []):
+        ran.append("words")
+    return sorted(ran, key=voicecheck.CODES.index)
+
+
+STAGE_PREFIX = ".take-"
+
+
+def _clean_stale_stages(root: Path):
+    """Remove staging folders a killed import left (its pid is gone, or it has none and is over an hour old)."""
+    import os
+    import time
+    for d in Path(root).glob(f"{STAGE_PREFIX}*"):
+        if not d.is_dir():
+            continue
+        pid_file = d / ".pid"
+        try:
+            pid = int(pid_file.read_text()) if pid_file.is_file() else None
+        except (OSError, ValueError):
+            pid = None
+        if pid is not None:
+            try:
+                os.kill(pid, 0)
+                continue          # still running
+            except ProcessLookupError:
+                pass
+            except PermissionError:
+                continue
+        elif time.time() - d.stat().st_mtime < 3600:
+            continue
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def frames_in_use(c, rec, job) -> dict:
+    """kind -> the spoken frame (title, author, closing) a v2 job uses now: its own, or a live redo's."""
+    if job is None or job.get("kind") != "narration" or job.get("redo") or job.get("chunk") or job.get("of") \
+            or job.get("inputs_zip") or not job.get("manifest"):
+        return {}
+    try:
+        if json.loads(Path(job["manifest"]).read_text(encoding="utf-8")).get("schema") != V2:
+            return {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+    out = {}
+    jobs = [job] + sorted((j for j in c._jobs(rec) if j["redo"] and j["redo"]["source_job_id"] == job["job_id"]
+                           and j["imported"] and not j["retired"]), key=lambda j: j["order"])
+    for j in jobs:
+        if not j.get("manifest") or j.get("inputs_zip"):
+            return {}
+        try:
+            m = json.loads(Path(j["manifest"]).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return out
+        if m.get("schema") != V2:
+            return {}
+        out.update({f["kind"]: f for f in m.get("frames") or []})
+    return out
+
+
 def import_manifest(c, args):
     Stop = c.Stop
     _flags(c, args)
     rec = c._record(args.root)
+    _clean_stale_stages(rec.root)
     plan = c._plan(rec)
     lang = plan["language"]
     tplan, tplan_sha = _takes_plan(c, args, rec)
@@ -248,24 +382,33 @@ def import_manifest(c, args):
                    "Split the takes again for the current cast")
     units, pieces, by_scene = _layout(c, rec, todo, lang, cast, tplan)
     plan_takes = [t for key, _ in todo for t in by_scene[key]]
+    plan_frames = [dict(f, voice="narrator") for f in tplan.get("frames") or []]
     voices, roster_sha = _voices(c, tplan, ["narrator"] + sorted({t["voice"] for t in plan_takes} - {"narrator"}), lang)
     scripts, audio = Path(args.scripts), Path(args.audio)
     for d, what in ((scripts, "--scripts"), (audio, "--audio")):
         if not d.is_dir():
             raise Stop(f"{what} {d} is not a folder", f"Pass {what} <folder>")
     redo = src = logical = None
-    eff_takes, eff_pieces = {}, {}
+    eff_takes, eff_pieces, eff_frames = {}, {}, {}
     if args.redo_of:
         src, logical, chain = _redo_source(c, rec, args, target, tplan_sha)
+        changed = sorted(k for k, v in voices.items()
+                         if v.get("post") != ((chain[0].get("voices") or {}).get(k) or {}).get("post"))
+        if changed:
+            raise Stop(f"the roster's post.atempo of {', '.join(changed)} changed since {src['job_id']} was imported; "
+                       "a redo would give its units another tempo than the rest of the title",
+                       "Restore the roster's post value, or import the whole title again as a new job")
         for m in chain:
             eff_takes.update({t["take_id"]: t for t in m["takes"]})
+            eff_frames.update({f["take_id"]: f for f in m.get("frames") or []})
             for u in m["units"]:
                 for s in u["segments"]:
                     eff_pieces[s["piece"].rsplit("/", 1)[-1][:-4]] = s
+        eff = {**eff_takes, **eff_frames}
         work = []
-        for t in plan_takes:
+        for t in plan_takes + plan_frames:
             f = _one_audio(c, audio, t["take_id"])
-            if f is not None and sha256_file(f) != (eff_takes.get(t["take_id"]) or {}).get("audio_sha256"):
+            if f is not None and sha256_file(f) != (eff.get(t["take_id"]) or {}).get("audio_sha256"):
                 work.append(t)
         if not work:
             raise Stop(f"no take in {audio} differs from the takes {args.redo_of} uses now; nothing to redo",
@@ -276,14 +419,15 @@ def import_manifest(c, args):
         if waiting:
             raise Stop(f"{target} has narration job(s) {', '.join(waiting)} built and not ended",
                        f"{c.PROG} supersede <job_id> --root {rec.root} --reason \"<why>\", then rerun import-take")
-        work = list(plan_takes)
+        work = list(plan_takes) + plan_frames
     rows = _ledger_rows(c, args.eleven_ledger, tplan)
     missing, found, settled = [], [], {}
     for t in work:
         tid = t["take_id"]
-        sp, f = scripts / f"{tid}.txt", _one_audio(c, audio, tid)
+        sp = scripts / "frames" / f"{t['frame']}.txt" if "frame" in t else scripts / f"{tid}.txt"
+        f = _one_audio(c, audio, tid)
         if not sp.is_file():
-            missing.append(f"{tid}: no tagged script {sp.name} in {scripts}")
+            missing.append(f"{tid}: no tagged script {sp.relative_to(scripts)} in {scripts}")
             continue
         if f is None:
             missing.append(f"{tid}: no take {tid}.mp3 (or .wav) in {audio}")
@@ -299,15 +443,15 @@ def import_manifest(c, args):
             missing.append(f"{tid}: the ledger row voiced {r.get('model')}/{r.get('voice_id')}, not the plan's "
                            f"{MODEL}/{voices[t['voice']]['voice_id']}")
             continue
-        old = (eff_takes.get(tid) or {}).get("generation") or {}
+        old = ({**eff_takes, **eff_frames}.get(tid) or {}).get("generation") or {}
         if src is not None and old.get("generation_id") == r.get("generation_id"):
             missing.append(f"{tid}: the ledger has no new generation (still {r.get('generation_id')})")
             continue
         settled[tid] = (r, sp, f)
     if missing:
         raise Stop("import refused, nothing was written: " + "; ".join(missing),
-                   "Reserve, generate and settle each listed take (eleven reserve/issue/settle) and download it as "
-                   "<take_id>.mp3, then rerun")
+                   "Reserve, generate and settle each listed take or frame (eleven reserve/issue/settle) and download "
+                   "it as <take_id>.mp3, then rerun")
     try:
         eleven.check_scripts(tplan, found)
     except ValueError as e:
@@ -334,20 +478,23 @@ def import_manifest(c, args):
     ledger = c._ledger(rec, args)
     rel = f"jobs/{job_id}"
     prof_dir = rec.root / "film" / target / "voice" / "takes"
-    stage = Path(tempfile.mkdtemp(dir=rec.root, prefix=".take-"))
+    stage = Path(tempfile.mkdtemp(dir=rec.root, prefix=STAGE_PREFIX))
     try:
+        import os
+        (stage / ".pid").write_text(str(os.getpid()))
         sj = stage / "job"
         (stage / "wav").mkdir()
         for sub in ("scripts", "takes", "post", "pieces", "voicecheck"):
             (sj / sub).mkdir(parents=True)
-        out_takes, srcs = [], {}
+        out_takes, out_frames, srcs, floors = [], [], {}, []
         for t in work:
             tid = t["take_id"]
             r, sp, f = settled[tid]
-            shutil.copy2(sp, sj / "scripts" / sp.name)
+            name = f"{tid}.txt"
+            shutil.copy2(sp, sj / "scripts" / name)
             shutil.copy2(f, sj / "takes" / f.name)
             a_sha = sha256_file(f)
-            if sha256_file(sj / "takes" / f.name) != a_sha or sha256_file(sj / "scripts" / sp.name) != sha256_file(sp):
+            if sha256_file(sj / "takes" / f.name) != a_sha or sha256_file(sj / "scripts" / name) != sha256_file(sp):
                 raise Stop(f"the copy of {tid} differs from its source", "Rerun import-take")
             body = sj / "takes" / f.name
             post = None
@@ -361,29 +508,44 @@ def import_manifest(c, args):
                                "Check it is the complete downloaded take, then rerun")
                 post = {"atempo": a, "source_audio_sha256": a_sha, "audio": f"{rel}/post/{tid}.wav",
                         "audio_sha256": sha256_file(body), "method": "ffmpeg atempo (pitch-preserving)"}
+            s_ = r.get("settings") or {}
+            entry = {"take_id": tid, "voice": t["voice"],
+                     "script": f"{rel}/scripts/{name}", "script_sha256": sha256_file(sp),
+                     "audio": f"{rel}/takes/{f.name}", "audio_sha256": a_sha,
+                     "chars_billed": r["chars"], "credits": r["credits"],
+                     "generation": {"flow_id": r.get("flow_id"), "session_id": r.get("session_id"),
+                                    "generation_id": r.get("generation_id"), "model_id": r.get("model"),
+                                    "voice_id": r.get("voice_id"), "speed": s_.get("speed", 1.0),
+                                    "generations_count": 1, "ledger_key": r.get("key"), "round": r.get("round"),
+                                    "reason": r.get("reason")},
+                     "post": post}
+            srcs[tid] = body
+            if "frame" in t:   # a spoken frame: not sliced, not a unit (ruling 30 Nov)
+                x, rate = take.decode(body)
+                out_frames.append({"kind": t["frame"], **entry, "rate": rate, "channels": int(x.shape[1]),
+                                   "samples": len(x)})
+                continue
             spans = [piece_name(s["unit_key"], s["segment"]) for s in t["spans"]]
             try:
                 info = take.slice_take(body, [{"unit_key": n, "text": pieces[n]["text"]} for n in spans], sj / "pieces")
             except (ValueError, subprocess.CalledProcessError) as e:
                 raise Stop(f"take {f.name} not sliced: {e}", "Check it is the complete downloaded take, then rerun")
-            srcs[tid] = body
-            s_ = r.get("settings") or {}
-            out_takes.append({
-                "take_id": tid, "scene": t["scene"], "voice": t["voice"], "role": t["role"], "speaker": t.get("speaker"),
-                "script": f"{rel}/scripts/{sp.name}", "script_sha256": sha256_file(sp),
-                "audio": f"{rel}/takes/{f.name}", "audio_sha256": a_sha,
-                "chars_billed": r["chars"], "credits": r["credits"],
-                "generation": {"flow_id": r.get("flow_id"), "session_id": r.get("session_id"),
-                               "generation_id": r.get("generation_id"), "model_id": r.get("model"),
-                               "voice_id": r.get("voice_id"), "speed": s_.get("speed", 1.0), "generations_count": 1,
-                               "ledger_key": r.get("key"), "round": r.get("round"), "reason": r.get("reason")},
-                "post": post, "spans": [{"unit_key": s["unit_key"], "segment": s["segment"]} for s in t["spans"]],
-                "rate": info["rate"], "channels": info["channels"], "samples": info["samples"],
-                "boundaries": info["boundaries"], "estimated": info["estimated"]})
-        # ---- voicecheck, per voice (design §9.1)
+            floors.append(_floor_db(body))
+            out_takes.append({**entry, "scene": t["scene"], "role": t["role"], "speaker": t.get("speaker"),
+                              "spans": [{"unit_key": s["unit_key"], "segment": s["segment"]} for s in t["spans"]],
+                              "rate": info["rate"], "channels": info["channels"], "samples": info["samples"],
+                              "boundaries": info["boundaries"], "estimated": info["estimated"]})
+            # the key order of design §8
+            out_takes[-1] = {k: out_takes[-1][k] for k in (
+                "take_id", "scene", "voice", "role", "speaker", "script", "script_sha256", "audio", "audio_sha256",
+                "chars_billed", "credits", "generation", "post", "spans", "rate", "channels", "samples",
+                "boundaries", "estimated")}
+        # ---- voicecheck, per voice (design §9.1); frames against the narrator's profile
         by_voice, profiles, new_profiles = {}, {}, {}
         for t in out_takes:
             by_voice.setdefault(t["voice"], []).append(t)
+        if out_frames:
+            by_voice.setdefault("narrator", [])
         for v, ts in by_voice.items():
             p = prof_dir / f"voicecheck-profile.{v}.json"
             if p.is_file():
@@ -391,26 +553,31 @@ def import_manifest(c, args):
                     profiles[v] = json.loads(p.read_text(encoding="utf-8"))
                 except (OSError, ValueError) as e:
                     raise Stop(f"{p} is not a readable voicecheck profile ({e})", f"Restore {p}")
-            elif src is not None:
+            elif src is not None or not ts:
                 raise Stop(f"{p} is missing; a redo is checked against the profile of the first import",
                            f"Restore {p}")
             else:
                 profiles[v] = new_profiles[v] = voicecheck.profile([srcs[t["take_id"]] for t in ts])
         lengths = {tid: m["samples"] / m["rate"] for tid, m in eff_takes.items()}
         lengths.update({t["take_id"]: t["samples"] / t["rate"] for t in out_takes})
-        chars = {t["take_id"]: t["chars"] for t in plan_takes}
-        expected, measured = {}, {}
+        chars = {t["take_id"]: t["chars"] for t in plan_takes + plan_frames}
+        expected, measured, rate_of = {}, {}, {}
         for v in by_voice:
             ids = [t["take_id"] for t in plan_takes if t["voice"] == v and t["take_id"] in lengths]
-            exp, ok = passages.expected_durations([chars[i] for i in ids], [lengths[i] for i in ids],
-                                                  tplan.get("cps") or passages.CPS_BN)
+            cps = tplan.get("cps") or languages.passage_cps(lang)
+            exp, ok = passages.expected_durations([chars[i] for i in ids], [lengths[i] for i in ids], cps)
             expected.update(zip(ids, exp))
             measured[v] = ok
+            rate_of[v] = (sum(chars[i] for i in ids) / sum(lengths[i] for i in ids)) if ids and ok else cps
+        for fr in out_frames:   # a frame's duration is a guess from the narrator's rate: a warning at most
+            expected[fr["take_id"]] = chars[fr["take_id"]] / rate_of["narrator"]
         failed, prev = {}, {}
-        for t in out_takes:
+        for t in out_takes + out_frames:
             tid, v = t["take_id"], t["voice"]
-            res = voicecheck.check(srcs[tid], expected[tid], profiles[v], prev.get((t["scene"], v)))
-            if not measured[v] and "duration" in res["failures"]:   # a guessed rate: a warning only
+            scene = t.get("scene", "frames")
+            pv = prev.get((scene, v)) if "scene" in t else None
+            res = voicecheck.check(srcs[tid], expected[tid], profiles[v], pv, engine="elevenlabs")
+            if ("kind" in t or not measured[v]) and "duration" in res["failures"]:   # a guessed rate: a warning only
                 res["failures"] = [x for x in res["failures"] if x != "duration"]
                 res["warnings"] = res.get("warnings", []) + ["duration"]
                 res["pass"] = False if res["failures"] else (None if res.get("not_run") else True)
@@ -418,19 +585,23 @@ def import_manifest(c, args):
             if res["failures"] and tid in accepts:   # the owner's acceptance after listening: recorded, never a pass
                 res["accepted"] = {"reason": accepts[tid], "failures": res["failures"]}
                 res["failures"], res["pass"] = [], None
+            res["ran"] = _ran(res, profiles[v], pv)
             (sj / "voicecheck" / f"{tid}.voicecheck.json").write_text(
                 json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+            # pass None (words not run) with no failure counts as passing (ruling 30 Nov): `passed`
             t["voicecheck"] = {"path": f"{rel}/voicecheck/{tid}.voicecheck.json", "pass": res["pass"],
+                               "passed": not res["failures"], "ran": res["ran"],
                                "failures": res["failures"], "warnings": res.get("warnings", []),
-                               "not_run": res.get("not_run", []),
+                               "flags": res.get("flags", []), "not_run": res.get("not_run", []),
                                **({"accepted": res["accepted"]} if res.get("accepted") else {})}
             if res["failures"]:
-                failed.setdefault(t["scene"], []).append(f"{tid} ({', '.join(res['failures'])})")
-            prev[(t["scene"], v)] = srcs[tid]
+                failed.setdefault(scene, []).append(f"{tid} ({', '.join(res['failures'])})")
+            prev[(scene, v)] = srcs[tid]
         if failed:
             listing = "; ".join(
-                f"scene {sc}: {', '.join(fs)} blocks unit(s) "
-                f"{', '.join(u['unit_key'] for u in units if u['scene'] == sc)}" for sc, fs in failed.items())
+                (f"scene {sc}: {', '.join(fs)} blocks unit(s) "
+                 f"{', '.join(u['unit_key'] for u in units if u['scene'] == sc)}") if sc != "frames" else
+                f"spoken frames: {', '.join(fs)}" for sc, fs in failed.items())
             raise Stop(f"take(s) failed voicecheck: {listing}. Every other scene passed. Nothing was imported (all or "
                        "nothing)", "Redo only the listed takes (eleven reserve --redo <take_id>=<codes>), download each "
                        "over its old file and rerun; or, after the owner listens, rerun with --accept <take_id>=\"<reason>\"")
@@ -457,9 +628,9 @@ def import_manifest(c, args):
             if len(paths) == 1:   # a unit of one piece is its slice, sample for sample
                 shutil.copyfile(paths[0], out)
                 u["segment_gaps_ms"] = []
-            else:
+            else:   # seams seeded with the take id before each seam (design §7)
                 seams = passages.seam_lengths([s["text"].strip() for s in u["segments"]],
-                                              [s["piece"] for s in u["segments"]])
+                                              [s["take_id"] for s in u["segments"]])
                 try:
                     u["join"] = passages.join_passages(paths, out, seams)
                 except (ValueError, subprocess.CalledProcessError) as e:
@@ -467,23 +638,27 @@ def import_manifest(c, args):
                 u["segment_gaps_ms"] = [int(round(x * 1000)) for x in seams]
             u["wav"], u["wav_sha256"] = f"narration/{job_id}/{u['unit_key']}.wav", sha256_file(out)
         estimated = [b for t in out_takes for b in t["estimated"]]
-        credits = sum(t["credits"] for t in out_takes)
+        credits = sum(t["credits"] for t in out_takes + out_frames)
+        room = (chain[0]["cast"].get("room_tone") if src is not None else measured_room_tone(floors))
         summary = {"schema": "eav.cast/1", "gated": True, "engine": "elevenlabs", "narrator_voice": "narrator",
-                   **({"tone": cast["tone"]} if cast and "tone" in cast else {})}
+                   **({"tone": cast["tone"]} if cast and "tone" in cast else {}),
+                   **({"room_tone": room} if room else {})}
         files = {u["wav"]: u["wav_sha256"] for u in units}
         for p in sorted(sj.rglob("*")):
             if p.is_file():
                 files[f"{rel}/{p.relative_to(sj).as_posix()}"] = sha256_file(p)
         manifest = {"schema": V2, "job_id": job_id, "kind": "narration", "target": target, "engine": "elevenlabs",
-                    "model": MODEL, "method": METHOD, "voice_style": dict(CONTINUOUS), "voices": voices,
+                    "model": MODEL, "method": METHOD, "voice_style": None, "unit_grid": UNIT_GRID, "voices": voices,
                     "roster_sha256": roster_sha, "cast_sha256": cast_sha, "cast_voices_sha256": cv_sha,
-                    "takes_plan_sha256": tplan_sha, "credits": credits, "takes": out_takes,
+                    "takes_plan_sha256": tplan_sha, "credits": credits, "takes": out_takes, "frames": out_frames,
                     "units": [{k: v for k, v in u.items() if k != "scene"} for u in units], "cast": summary,
                     "estimated_boundaries": estimated, "files": files}
         if src is not None:
             redo = {"source_job_id": src["job_id"], "unit_keys": [u["unit_key"] for u in units]}
-            manifest["redo"] = dict(redo, takes=sorted(redone))
-            manifest["replaced_takes"] = {tid: [eff_takes[tid]["audio_sha256"]] for tid in sorted(redone)}
+            redone_all = redone | {f["take_id"] for f in out_frames}
+            manifest["redo"] = dict(redo, takes=sorted(redone_all))
+            manifest["replaced_takes"] = {tid: [{**eff_takes, **eff_frames}[tid]["audio_sha256"]]
+                                          for tid in sorted(redone_all)}
         c._write_json(sj / "take-manifest.json", manifest)
     except BaseException:
         shutil.rmtree(stage, ignore_errors=True)
@@ -492,16 +667,12 @@ def import_manifest(c, args):
 
 
 def _file(c, rec, ledger, args, stage, job_id, target, manifest, voices, new_profiles, prof_dir, logical, redo):
-    """File the staged job all or nothing: folders, profiles and record rows; the 0 CU entry is settled either way."""
+    """File the staged job all or nothing: folders, profiles, record rows and, last, the 0 CU allowance entry (so a
+    failed filing leaves no ledger row)."""
     month = c._month()
     wav_dest, job_dest = rec.root / "narration" / job_id, rec.root / "jobs" / job_id
     edition_id = rec.data["source"].get("edition_id")
     here = Path(c.os.path.relpath(rec.root.resolve(), ledger.path.parent.resolve())).as_posix()
-    try:
-        ledger.reserve(rec.data["title_slug"], month, 0, job_id, edition_id=edition_id, root=here if edition_id else None)
-    except (ValueError, c.budget.BudgetExceeded) as e:
-        shutil.rmtree(stage, ignore_errors=True)
-        raise c.Stop(f"take job not filed: {e}", f"{c.PROG} status --root {rec.root}")
     snapshot = (list(rec.data["artifacts"]), list(rec.data["events"]))
     made = [p for p in (wav_dest.parent, job_dest.parent, prof_dir) if not p.exists()]
     written = []
@@ -522,7 +693,7 @@ def _file(c, rec, ledger, args, stage, job_id, target, manifest, voices, new_pro
                          {**meta, "forecast_units": 0.0, "month": month, "manifest": f"jobs/{job_id}/take-manifest.json",
                           "take_manifest": V2, **({"redo": redo} if redo else {})})
         rec.event("cli", "job_target", {"job_id": job_id, "target": target, "kind": "narration",
-                                        "voice_style": dict(CONTINUOUS), "engine": "elevenlabs", "model": MODEL,
+                                        "voice_style": None, "engine": "elevenlabs", "model": MODEL,
                                         "voice": nar["voice_name"], "voice_id": nar["voice_id"],
                                         "voices": {k: v["voice_id"] for k, v in voices.items()},
                                         "credits": manifest["credits"], "takes_plan_sha256": manifest["takes_plan_sha256"],
@@ -532,9 +703,12 @@ def _file(c, rec, ledger, args, stage, job_id, target, manifest, voices, new_pro
         for t in manifest["takes"]:
             rec.add_artifact("take_audio", rec.root / t["audio"], {**meta, "key": t["take_id"]})
             rec.add_artifact("take_script", rec.root / t["script"], {**meta, "key": t["take_id"]})
+        for f in manifest.get("frames") or []:
+            rec.add_artifact("take_audio", rec.root / f["audio"], {**meta, "key": f["take_id"], "frame": f["kind"]})
+            rec.add_artifact("take_script", rec.root / f["script"], {**meta, "key": f["take_id"], "frame": f["kind"]})
         for p in written:
             rec.add_artifact("voicecheck_profile", p, {**meta, "voice": p.name.split(".")[1]})
-        takes = manifest["takes"]
+        takes = manifest["takes"] + (manifest.get("frames") or [])
         rec.event("import", "takes_checked", {
             "job_id": job_id, "target": target, "model": MODEL, "credits": manifest["credits"],
             "takes": {t["take_id"]: t["audio_sha256"] for t in takes},
@@ -562,6 +736,12 @@ def _file(c, rec, ledger, args, stage, job_id, target, manifest, voices, new_pro
                     "original_sha256": sha256_file(original) if original.is_file() else None,
                     "previous_path": before[k]["path"] if k in before else f"narration/{src_id}/{k}.wav",
                     "takes": sorted({s["take_id"] for s in u["segments"]})})
+        try:   # last: the 0 CU allowance entry, so nothing before it can leave a ledger row behind
+            ledger.reserve(rec.data["title_slug"], month, 0, job_id, edition_id=edition_id,
+                           root=here if edition_id else None)
+        except (ValueError, c.budget.BudgetExceeded) as e:
+            raise c.Stop(f"take job not filed: {e}", f"{c.PROG} status --root {rec.root}")
+        ledger.settle(job_id, 0)
     except BaseException:
         try:
             rec.rollback(snapshot)
@@ -575,9 +755,7 @@ def _file(c, rec, ledger, args, stage, job_id, target, manifest, voices, new_pro
                     p.rmdir()
                 except OSError:
                     pass
-            ledger.settle(job_id, 0)
         raise
-    ledger.settle(job_id, 0)
     shutil.rmtree(stage, ignore_errors=True)
     n = len(manifest["takes"])
     what = (f"redo {job_id} of {redo['source_job_id']}: {n} redone take(s), unit(s) {', '.join(redo['unit_keys'])} "

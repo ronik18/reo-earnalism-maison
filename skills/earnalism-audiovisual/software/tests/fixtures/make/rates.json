@@ -1,0 +1,106 @@
+{
+ "narration": {
+  "s_per_step": 8.2,
+  "units_per_hour": 1.94,
+  "steps": 1,
+  "decode_s": 900,
+  "export_s": 120,
+  "source": "MEASURED \u2014 Modal L4, GitHub run 45825344446 (\u09ac\u09bf\u099a\u09be\u09b0\u0995 narration chunk narration-film-01-r3-c1of2-r1), 26 Nov 2026",
+  "basis": "54 voice units (batch 8, bf16, default attention) took 437.7 s of notebook time including model load: 8.1 s per unit, rounded up to 8.2. Units are now <= 200 characters (shorter than in that run), so this is conservative. decode_s 900 kept: the first Modal run spent ~915 s on image build, pip and model download before the clock; later runs reuse the cached weights. units_per_hour 1.94 is the Colab L4 rate (Colab CU accounting only; Modal is capped in dollars)."
+ },
+ "stills": {
+  "s_per_step": 3.0,
+  "units_per_hour": 1.94,
+  "steps": 4,
+  "decode_s": 900,
+  "export_s": 120,
+  "gate_setup_s": 300,
+  "gate_s_per_still": 6,
+  "gate_source": "ESTIMATE \u2014 the stills gate (pip install mediapipe, two MediaPipe files, OWLv2 + DINOv2 downloads and load: 300 s; face, hand, OWLv2 and DINOv2 per still: 6 s). Replace with measured values from the first gated run; forecast gate_s = gate_setup_s + gate_s_per_still x stills, added after the margin.",
+  "source": "MEASURED \u2014 Modal L40S, run of stills-film-01-r4-c1of2 (\u09ac\u09bf\u099a\u09be\u09b0\u0995 film stills chunk 1), 27 Nov 2026",
+  "basis": "39 stills (FLUX.1-schnell, 4 steps, guidance 0, 1344x768, enable_model_cpu_offload) took 519.9 s of notebook time including model load: 11.9 s per still including offload swaps, about 3.0 s per step at 4 steps. decode_s 900 and export_s 120 kept (the first run also paid image build, pip and weight download; later runs reuse the cached weights), so the forecast stays conservative. units_per_hour 1.94 is the Colab L4 rate (Colab CU accounting only; Modal is capped in dollars)."
+ },
+ "music": {
+  "s_per_step": 3.0,
+  "units_per_hour": 1.94,
+  "steps": 60,
+  "decode_s": 900,
+  "export_s": 60,
+  "source": "ESTIMATE \u2014 replace with measured values after the first run",
+  "basis": "ACE-Step v1 3.5B, 60 inference steps per cue (music_cell infer_step=60), up to 240 s cues on L4: no measured run in this repo. 3 s/step (180 s per cue) is a conservative allowance. decode_s covers pip install from git, weight download, hashing and load."
+ },
+ "reel_clips": {
+  "s_per_step": 31.0,
+  "units_per_hour": 1.94,
+  "steps": 24,
+  "decode_s": 180,
+  "export_s": 120,
+  "takes": 1,
+  "source": "MEASURED \u2014 skills/earnalism-video/software/WAN22_COLAB.md (l4-balanced-v2 end-to-end clip times)",
+  "basis": "Profile l4-balanced-v2 (512x896, 121 frames, 24 fps = 5.041667 s per clip, 24 steps, guidance 5). Since R20 the reel_clips forecast is clip_s x shots x 1.15 margin: clip_s 500 s is the measured end-to-end time per finished clip, rounded up from the slowest observation (476.34, 479.08, 484.71, 490.90, 495.04, 499.95 s). One batch holds at most 5 shots so it fits one Wan job's 2700 s wall. s_per_step 31.0, decode_s 180 and export_s 120 are the earlier step-based inputs, kept for the record and no longer used for reel_clips. takes 1: the wan22 batch contract allows one start per shot. units_per_hour 1.94 is the observed L4 session rate.",
+  "clip_s": 500.0
+ },
+ "retouch": {
+  "s_per_step": 1.0,
+  "units_per_hour": 1.94,
+  "steps": 30,
+  "decode_s": 900,
+  "export_s": 120,
+  "source": "ESTIMATE \u2014 replace with measured values after the first run",
+  "basis": "SDXL 1.0 inpainting fp16 + CLIPSeg masks at 1344x768 on L4/A100; 30 steps; see skills/earnalism-audiovisual/references/compute-budget.md"
+ },
+ "edit": {
+  "s_per_step": 10.0,
+  "units_per_hour": 1.94,
+  "steps": 40,
+  "decode_s": 1500,
+  "export_s": 120,
+  "source": "MEASURED 2026-11-26: ~400 s/image at 40 steps on L4 NF4 with offload (first run); A100 int8 assumed no faster until measured",
+  "basis": "Qwen-Image-Edit-2511, NF4 transformer + CPU offload on L4; ~58 GB download"
+ },
+ "film_clips": {
+  "clip_s_hd": 900,
+  "clip_s_hd_a100": 215,
+  "clip_s_sd": 435,
+  "units_per_hour_l4": 2.4,
+  "units_per_hour_a100": 4.5,
+  "decode_s": 900,
+  "export_s": 120,
+  "source": "MEASURED 26\u201327 Nov pilots",
+  "basis": "Wan 2.2 TI2V-5B, 121 frames at 24 fps, 24 steps, guidance 5: clip_s_hd is the end-to-end seconds per finished 1280x704 clip on L4 (215 on A100), clip_s_sd per 896x512 clip on L4 (the A100 standard-size clip is unmeasured and forecast at the L4 figure, which is conservative). The forecast is (HD clips x clip_s_hd + SD clips x clip_s_sd) x 1.15 margin + decode_s + export_s; the units rate follows the GPU (min_vram_gib above 24 means A100). decode_s and export_s are ESTIMATES borrowed from stills (pip install, ~33 GB weight download and load; final tar upload), not measured."
+ },
+ "units_per_hour_cpu": 0.07,
+ "units_per_hour_cpu_source": "MEASURED by the owner, 29 Nov 2026: Colab's resources panel on a connected CPU-only runtime showed about 0.07 compute units per hour.",
+ "film_max_wan_shots_per_scene": 1,
+ "film_max_wan_shots_per_scene_source": "owner, 29 Nov 2026 (\"Go with C plus B\"): films are mostly slow camera glides over stills with a Wan clip only for a scene's key beat, about US$1-2 a scene; plan-shots refuses a plan with more motion \"wan\" shots (R12) unless the owner overrides at that scene's approval (--allow-wan-over N --by --reason); a title's orchestrate.json max_wan_shots_per_scene may only lower this limit",
+ "modal_month_cap_usd": 42.5,
+ "modal_month_cap_usd_source": "owner, 29 Nov 2026: approved US$100; Modal's Starter plan allows a workspace limit of at most US$42.50",
+ "modal_title_cap_usd": 12,
+ "modal_title_cap_usd_source": "test fixture (the golden walk stays on the Modal route; production rates.json holds US$6)",
+ "modal_usd_per_hour": {
+  "L4": {
+   "usd_per_hour": 0.8,
+   "source": "modal.com/pricing per third-party summaries Nov 2026; confirm on modal.com"
+  },
+  "A100-40GB": {
+   "usd_per_hour": 2.1,
+   "source": "modal.com/pricing per third-party summaries Nov 2026; confirm on modal.com"
+  },
+  "A100-80GB": {
+   "usd_per_hour": 2.5,
+   "source": "modal.com/pricing per third-party summaries Nov 2026; confirm on modal.com"
+  },
+  "cpu_core": {
+   "usd_per_hour": 0.047,
+   "source": "modal.com/pricing per third-party summaries Nov 2026; confirm on modal.com"
+  },
+  "memory_gib_hour": {
+   "usd_per_hour": 0.012,
+   "source": "ESTIMATE (conservative), fix round 1, 29 Nov 2026: about 1.5x the ~US$0.008 per GiB-hour third-party summaries give for Modal memory; each GPU function requests 48 GiB; confirm on modal.com and replace with the measured bill"
+  },
+  "start_overhead": {
+   "seconds": 600,
+   "source": "ESTIMATE (conservative), fix round 1, 29 Nov 2026: container start and image load (torch and CUDA wheels) billed before the function's own clock; unmeasured; replace with the gap modal-reconcile shows"
+  }
+ }
+}

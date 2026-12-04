@@ -1,0 +1,35 @@
+{
+  "language": "bn",
+  "plan": {
+    "films": [
+      {
+        "scenes": [
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "The gate stood open at dawn। Come in and sit by the fire, said the boy। Not yet, the old one answered, the road is long। I will carry the lamp, said the rival। They waited together।"
+              }
+            ],
+            "scene_id": "f01s001",
+            "seconds": 30.0,
+            "text": "The gate stood open at dawn। Come in and sit by the fire, said the boy। Not yet, the old one answered, the road is long। I will carry the lamp, said the rival। They waited together।"
+          },
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "The house was quiet। Welcome home, said the mother। Rest here, said the old one। Morning came slowly।"
+              }
+            ],
+            "scene_id": "f01s002",
+            "seconds": 30.0,
+            "text": "The house was quiet। Welcome home, said the mother। Rest here, said the old one। Morning came slowly।"
+          }
+        ]
+      }
+    ]
+  },
+  "voice": {},
+  "wpm": 120
+}

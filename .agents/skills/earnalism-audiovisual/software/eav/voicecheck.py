@@ -29,9 +29,23 @@ calibrated limit for a code (profile key "calibrated_limits": {code: limit}, wri
 accepted v4 takes), exceeding it is a WARNING with the measured value and the limit ("warnings" and
 "warning_values"), never a redo, exactly like the words check's provisional ceiling. digital_zero and true_peak
 (signal facts) and the profile-relative checks stay redos.
+
+Engines. Every limit above is Parler's and `check(..., engine="parler")` (the default) applies them exactly. ElevenLabs
+v3 emotion tags move pitch and brightness by design (the 74 real takes of the calibration title: median pitch deviation 1.0 st, max 4.45;
+brightness up to 7 dB; provenance in references/calibration/voicecheck-limits.json), so `engine="elevenlabs"` splits the checks (owner ruling 2 Dec 2026, evidence in ELEVEN_LIMITS):
+- BLOCKS (failures, the redo gate) only what no listener forgives: a wrong voice (pitch_median beyond
+  ELEVEN_LIMITS["pitch_gross_st"]), clipping, a dropout (digital_zero), truncation or a runaway (duration far from the
+  characters' expected seconds), silent audio (silent) and unreadable audio (corrupt).
+- FLAGS (never a redo): pitch_median and brightness beyond Parler's numbers, jumps, join loudness/pitch. `result["flags"]`
+  is a list of {code, t_s, value}: t_s is seconds into the take (the 1 s window that deviates most; the first jump; 0.0
+  for a join), value the deviation (st, dB, jumps per s, LU or st). The owner's full listen is the gate and the mix
+  normalises loudness. A take with no voiced frame that has speech-level audio (a whisper) is a pitch_median flag with
+  value None. pitch_spread, monotone, no_breath, tail and clicks stay uncalibrated warnings as above.
 """
+import functools
 import hashlib
 import json
+import subprocess
 import unicodedata
 from pathlib import Path
 
@@ -43,22 +57,55 @@ HOP = 0.010
 WIN = 0.025
 NFFT = 2048
 MIN_VOICED_WIN = 60          # voiced 10 ms frames needed in a 2 s window to judge it
-LIMITS = {"duration_pct": 0.12, "pitch_median_st": 1.5, "pitch_spread_st": 3.0, "monotone_st": 1.5,
-          "monotone_frac": 0.20, "max_run_s": 9.0, "pause_s": 0.15, "tail_db": -50.0, "brightness_db": 2.0,
-          "jump_ratio": 1.5, "clicks_per_s": 0.2, "zero_run_s": 0.05, "join_lu": 1.5, "join_st": 1.5,
-          "true_peak_db": -0.1}
-# a jump-free profile (rate 0) would make "1.5x the profile" fail every later take; controller ruling R-a keeps this floor
-JUMP_FLOOR = 0.1
+CALIBRATION = Path(__file__).resolve().parents[2] / "references" / "calibration" / "voicecheck-limits.json"
+_LIMITS_SCHEMA = "eav.voicecheck-limits/1"
+_LIMIT_KEYS = ("duration_pct", "pitch_median_st", "pitch_spread_st", "monotone_st", "monotone_frac", "max_run_s",
+               "pause_s", "tail_db", "brightness_db", "jump_ratio", "clicks_per_s", "zero_run_s", "join_lu", "join_st",
+               "true_peak_db")
+_ELEVEN_KEYS = ("pitch_gross_st", "duration_long_ratio", "duration_long_s", "duration_short_ratio", "duration_short_s",
+                "zero_run_s", "clip_level", "clip_samples", "silent_level_db", "silent_speech_s")
+
+
+def load_limits(path=CALIBRATION) -> dict:
+    """The calibrated limits of the voice gate, read from the calibration file (eav.voicecheck-limits/1) and checked:
+    every key present and numeric, the schema named; a bad file is an error naming it."""
+    def bad(why):
+        raise ValueError(f"{path} is not a valid {_LIMITS_SCHEMA} calibration file: {why}")
+    try:
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise ValueError(f"cannot read the voicecheck calibration {path} ({e})") from e
+    if not isinstance(doc, dict) or doc.get("schema") != _LIMITS_SCHEMA:
+        bad(f"schema must be {_LIMITS_SCHEMA!r}")
+
+    def num(v):
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+    for group, keys in (("limits", _LIMIT_KEYS), ("eleven_limits", _ELEVEN_KEYS)):
+        g = doc.get(group)
+        if not isinstance(g, dict) or set(g) != set(keys) or not all(num(g[k]) for k in keys):
+            bad(f"{group!r} must hold exactly the numbers {', '.join(keys)}")
+    for k in ("words_margin", "words_ceiling", "words_min_takes", "jump_floor"):
+        if not num(doc.get(k)):
+            bad(f"{k!r} must be a number")
+    return doc
+
+
+_CAL = load_limits()
+LIMITS = _CAL["limits"].copy()
+# a jump-free profile (rate 0) would make "1.5x the profile" fail every later take: JUMP_FLOOR is the floor
+JUMP_FLOOR = _CAL["jump_floor"]
 CODES = ("duration", "pitch_median", "pitch_spread", "monotone", "no_breath", "tail", "brightness", "jumps",
-         "clicks", "digital_zero", "join", "true_peak", "words")
-# Word check. CER is the Whisper-vs-source edit distance over normalised characters / source length.
-# WORDS_MARGIN is an absolute CER added to the accepted takes' median (ESTIMATE: 0.05, five characters
-# per hundred; re-tune from the first accepted takes). WORDS_CEILING is the provisional absolute limit
-# used until WORDS_MIN_TAKES accepted takes give a median: a dropped sentence of a 20-30 s passage is
-# ~15-25% of its characters, Whisper's own Bengali misreads are well below that (ESTIMATE, uncalibrated).
-WORDS_MARGIN = 0.05
-WORDS_CEILING = 0.15
-WORDS_MIN_TAKES = 3
+         "clicks", "digital_zero", "join", "true_peak", "words", "clipping", "silent", "corrupt")
+ENGINES = ("parler", "elevenlabs")
+# ElevenLabs hard blocks (pitch_gross_st, duration_*, zero_run_s, clip_*, silent_*): the calibration file's
+# eleven_limits, with the distribution and margins they were chosen from in its provenance.
+ELEVEN_LIMITS = _CAL["eleven_limits"].copy()
+FLAG_WIN, FLAG_MIN_VOICED = 100, 20   # a flag is timed at the 1 s window (half overlap) that deviates most
+# Word check: CER is the Whisper-vs-source edit distance over normalised characters / source length (the limits and
+# their provenance are in the calibration file).
+WORDS_MARGIN = _CAL["words_margin"]
+WORDS_CEILING = _CAL["words_ceiling"]
+WORDS_MIN_TAKES = _CAL["words_min_takes"]
 TRANSCRIPT_SCHEMA = "earnalism.audiovisual-transcripts.v1"
 # code -> (LIMITS key, metrics key, "max" when a measured value above the limit fails, "min" when below)
 PROVISIONAL = {"pitch_spread": ("pitch_spread_st", "pitch_spread_st", "min"),
@@ -66,7 +113,28 @@ PROVISIONAL = {"pitch_spread": ("pitch_spread_st", "pitch_spread_st", "min"),
                "no_breath": ("max_run_s", "max_run_s", "max"),
                "tail": ("tail_db", "tail_dbfs", "max"),
                "clicks": ("clicks_per_s", "click_rate", "max")}
-_BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+
+
+class _DigitMap:
+    """str.translate table: every Unicode decimal digit (category Nd) to its ASCII digit; ASCII and every other
+    character stay as they are (Bengali digits map exactly as before)."""
+
+    @staticmethod
+    @functools.lru_cache(maxsize=None)
+    def _one(cp):
+        c = chr(cp)
+        if cp < 0x80 or unicodedata.category(c) != "Nd":
+            return None
+        return ord(str(unicodedata.decimal(c)))
+
+    def __getitem__(self, cp):
+        v = self._one(cp)
+        if v is None:
+            raise LookupError(cp)
+        return v
+
+
+_DIGITS = _DigitMap()
 
 
 def sha256_file(path: Path) -> str:
@@ -78,9 +146,9 @@ def sha256_file(path: Path) -> str:
 
 
 def normalise(text: str) -> str:
-    """NFC, lower case, Bengali digits to ASCII, ZWNJ/ZWJ and every punctuation mark (। ॥ quotes, dashes)
+    """NFC, lower case, every Unicode decimal digit (Bengali, Devanagari, ...) to ASCII, ZWNJ/ZWJ and every punctuation mark (। ॥ quotes, dashes)
     removed, whitespace collapsed to single spaces. Whisper and the book disagree on these, not on words."""
-    t = unicodedata.normalize("NFC", str(text)).lower().translate(_BN_DIGITS)
+    t = unicodedata.normalize("NFC", str(text)).lower().translate(_DIGITS)
     t = "".join(" " if c.isspace() else c for c in t if c not in "\u200c\u200d" and not unicodedata.category(c).startswith("P"))
     return " ".join(t.split())
 
@@ -259,13 +327,19 @@ def _pitch(x: np.ndarray):
     return st, ~np.isnan(st), med
 
 
-def measure(path: Path) -> dict:
-    """All per-take measurements the gate and profile use."""
+def measure(path: Path, detail: bool = False) -> dict:
+    """All per-take measurements the gate and profile use. With `detail` (the ElevenLabs engine) the result also holds
+    clipped_samples, level_dbfs (95th percentile frame level) and `_series`, the per-frame arrays the flags are timed
+    from (pop it before the result is written); the Parler measurements are the same with or without it."""
     x = read(path)
     dur = len(x) / SR
+    clipped = int(np.sum(np.abs(x) >= ELEVEN_LIMITS["clip_level"])) if detail else 0
     if len(x) < int(0.2 * SR):
-        return {"duration_s": dur, "empty": True, "true_peak_dbfs": _true_peak_db(x),
-                "zero_run_s": _zero_run_s(x), "tail_dbfs": -120.0}
+        out = {"duration_s": dur, "empty": True, "true_peak_dbfs": _true_peak_db(x),
+               "zero_run_s": _zero_run_s(x), "tail_dbfs": -120.0}
+        if detail:
+            out.update(clipped_samples=clipped, level_dbfs=-120.0, speech_s=0.0, _series={})
+        return out
     rms, ratio, band, flux = _spectral(x)
     m = _speech_mask(rms)
     n = len(rms)
@@ -302,8 +376,9 @@ def measure(path: Path) -> dict:
     med_f = np.median(fm) if len(fm) else 0.0
     mad = max(1.4826 * (np.median(np.abs(fm - med_f)) if len(fm) else 0.0), 0.1)
     z = (flux - med_f) / mad
-    jumps = sum(1 for i in range(2, n - 2) if m[i - 2] and m[i + 2] and z[i] > 6 and abs(rms[i] - rms[i - 1]) < 4)
-    return {
+    jump_at = [i for i in range(2, n - 2) if m[i - 2] and m[i + 2] and z[i] > 6 and abs(rms[i] - rms[i - 1]) < 4]
+    jumps = len(jump_at)
+    res = {
         "duration_s": dur, "speech_s": speech_s, "empty": False,
         "pitch_median_hz": med, "pitch_spread_st": spread, "monotone_frac": mono_frac, "monotone_windows": len(wins),
         "max_run_s": max_run, "rate": nuclei / speech_s,
@@ -312,6 +387,11 @@ def measure(path: Path) -> dict:
         "jump_rate": jumps / speech_s, "click_rate": _clicks(x) / speech_s,
         "zero_run_s": _zero_run_s(x), "true_peak_dbfs": _true_peak_db(x),
     }
+    if detail:
+        res.update(clipped_samples=clipped, level_dbfs=float(np.percentile(rms, 95)),
+                   _series={"st": st[:k], "voiced": vm, "ratio": ratio, "speech": m,
+                            "jumps_s": [round(float(i) * HOP, 3) for i in jump_at]})
+    return res
 
 
 def profile(takes: list[Path]) -> dict:
@@ -343,18 +423,54 @@ def _edge(path: Path, tail: bool):
     return loud, med
 
 
+def _worst_window(dev: np.ndarray, ok: np.ndarray) -> float:
+    """Start (s) of the 1 s window (half overlap, >= FLAG_MIN_VOICED usable frames) whose median |deviation| is the
+    largest: where the owner should listen for a flag; 0.0 when no window has enough frames."""
+    best, at = -1.0, 0.0
+    for a in range(0, max(1, len(dev) - FLAG_WIN + 1), FLAG_WIN // 2):
+        sel = ok[a:a + FLAG_WIN]
+        if sel.sum() >= FLAG_MIN_VOICED:
+            v = abs(float(np.median(dev[a:a + FLAG_WIN][sel])))
+            if v > best:
+                best, at = v, a * HOP
+    return round(at, 3)
+
+
+def _far(seconds: float, expected_s: float) -> bool:
+    """ElevenLabs duration block: a runaway (over 2 x expected + 4 s) or a truncation (under 0.55 x expected and at
+    least 1 s short). The additive 4 s is a short line's lead-in and tag pauses (8 characters took 2.4 s)."""
+    E = ELEVEN_LIMITS
+    return (seconds > E["duration_long_ratio"] * expected_s + E["duration_long_s"]
+            or (seconds < E["duration_short_ratio"] * expected_s and expected_s - seconds >= E["duration_short_s"]))
+
+
 def check(take: Path, expected_s: float, prof: dict, prev_tail: Path | None = None,
-          transcript: str | None = None, source: str | None = None) -> dict:
+          transcript: str | None = None, source: str | None = None, engine: str = "parler") -> dict:
     """Measure one take and list failure codes; pass is True when none fail. With a Whisper `transcript` of
     the take and the book's untagged `source` text, the CER is checked (`words`); without both the word check
     is not run: metrics.words.run is false, "not_run" lists it and `pass` is None (not True) when the
-    measured checks found nothing. A CER above the provisional ceiling is a warning, not a failure."""
+    measured checks found nothing. A CER above the provisional ceiling is a warning, not a failure.
+    engine="elevenlabs": the engine-aware split of the module docstring (blocks only for a wrong voice, clipping, a
+    dropout, truncation, silent or corrupt audio; the rest in the result's "flags" [{code, t_s, value}])."""
+    if engine not in ENGINES:
+        raise ValueError(f"engine {engine!r} is not one of {ENGINES}")
+    eleven = engine == "elevenlabs"
     take = Path(take)
-    m = measure(take)
+    if eleven:
+        try:
+            m = measure(take, detail=True)
+        except (subprocess.CalledProcessError, ValueError, OSError):
+            return {"pass": False, "failures": ["corrupt"], "flags": [], "engine": engine, "not_run": ["words"],
+                    "metrics": {"words": {"run": False, "reason": "the take could not be decoded"}}}
+    else:
+        m = measure(take)
+    series = m.pop("_series", {})
+    flags: list[dict] = []
     fails: list[str] = []
     warns: list[str] = []
     values: dict = {}
     L = LIMITS
+    E = ELEVEN_LIMITS
     calibrated = prof.get("calibrated_limits") if isinstance(prof.get("calibrated_limits"), dict) else {}
 
     def absolute(code: str) -> None:
@@ -368,24 +484,50 @@ def check(take: Path, expected_s: float, prof: dict, prev_tail: Path | None = No
             else:
                 warns.append(code)
                 values[code] = {"measured": round(float(v), 4), "limit": limit, "calibrated": False}
-    if abs(m["duration_s"] - expected_s) > L["duration_pct"] * expected_s:
+    silent = eleven and (m.get("empty") or m["level_dbfs"] < E["silent_level_db"] or m["speech_s"] < E["silent_speech_s"])
+    if silent:
+        fails.append("silent")
+    if (_far(m["duration_s"], expected_s) if eleven else abs(m["duration_s"] - expected_s) > L["duration_pct"] * expected_s):
         fails.append("duration")
     if not m.get("empty"):
         if m["pitch_median_hz"] is None:  # no voiced frame at all (noise, whisper, broken take)
-            fails.append("pitch_median")
-        elif "pitch_median_hz" in prof and abs(12 * np.log2(m["pitch_median_hz"] / prof["pitch_median_hz"])) > L["pitch_median_st"]:
-            fails.append("pitch_median")
+            if eleven:   # a whisper has no pitch to track: the owner listens (silent audio is blocked above)
+                if not silent:
+                    flags.append({"code": "pitch_median", "t_s": 0.0, "value": None})
+            else:
+                fails.append("pitch_median")
+        elif "pitch_median_hz" in prof:
+            dev = float(12 * np.log2(m["pitch_median_hz"] / prof["pitch_median_hz"]))
+            if eleven and abs(dev) > E["pitch_gross_st"]:
+                fails.append("pitch_median")
+            elif abs(dev) > L["pitch_median_st"]:
+                if not eleven:
+                    fails.append("pitch_median")
+                elif not silent:
+                    shift = float(12 * np.log2(m["pitch_median_hz"] / prof["pitch_median_hz"]))
+                    flags.append({"code": "pitch_median", "t_s": _worst_window(series["st"] + shift, series["voiced"]),
+                                  "value": round(dev, 2)})
         absolute("pitch_spread")
         absolute("monotone")
         absolute("no_breath")
     absolute("tail")
     if not m.get("empty"):
         if "brightness_db" in prof and m["brightness_db"] is not None and abs(m["brightness_db"] - prof["brightness_db"]) > L["brightness_db"]:
-            fails.append("brightness")
+            if not eleven:
+                fails.append("brightness")
+            elif not silent:
+                ratio, sp = series["ratio"], series["speech"]
+                flags.append({"code": "brightness", "t_s": _worst_window(ratio - prof["brightness_db"], sp),
+                              "value": round(float(m["brightness_db"] - prof["brightness_db"]), 2)})
         if "jump_rate" in prof and m["jump_rate"] > L["jump_ratio"] * max(prof["jump_rate"], JUMP_FLOOR):
-            fails.append("jumps")
+            if not eleven:
+                fails.append("jumps")
+            elif not silent:
+                at = series["jumps_s"]
+                flags.append({"code": "jumps", "t_s": float(at[0]) if at else 0.0,
+                              "value": round(float(m["jump_rate"]), 3)})
         absolute("clicks")
-    if m["zero_run_s"] > L["zero_run_s"]:
+    if m["zero_run_s"] > (E if eleven else L)["zero_run_s"]:
         fails.append("digital_zero")
     if prev_tail is not None and not m.get("empty"):
         pl, pp = _edge(Path(prev_tail), tail=True)
@@ -397,8 +539,15 @@ def check(take: Path, expected_s: float, prof: dict, prev_tail: Path | None = No
             join["st_diff"] = float(12 * np.log2(tp / pp))
         m["join"] = join
         if abs(join.get("lu_diff", 0)) > L["join_lu"] or abs(join.get("st_diff", 0)) > L["join_st"]:
-            fails.append("join")
-    if m["true_peak_dbfs"] >= L["true_peak_db"]:
+            if not eleven:
+                fails.append("join")
+            elif not silent:
+                v = join["lu_diff"] if abs(join.get("lu_diff", 0)) > L["join_lu"] else join["st_diff"]
+                flags.append({"code": "join", "t_s": 0.0, "value": round(float(v), 2)})
+    if eleven:
+        if m["clipped_samples"] > E["clip_samples"]:
+            fails.append("clipping")
+    elif m["true_peak_dbfs"] >= L["true_peak_db"]:
         fails.append("true_peak")
     not_run = []
     if transcript is not None and transcript.strip() and source is not None and source.strip():
@@ -420,4 +569,7 @@ def check(take: Path, expected_s: float, prof: dict, prev_tail: Path | None = No
         res["warnings"] = sorted(warns, key=CODES.index)
     if values:
         res["warning_values"] = values
+    if eleven:
+        res["engine"] = engine
+        res["flags"] = sorted(flags, key=lambda f: (f["t_s"], CODES.index(f["code"])))
     return res

@@ -117,10 +117,11 @@ class Title:
         shotplan.write(self.fdir, shotplan.approve(sp, "claude", "reviewer",
                                                    input_sha256=shotplan.input_sha256(paths["input"])))
 
-    def job(self, kind, sid, job_id=None, imported=False, items=None, files=None, orchestrated=True):
+    def job(self, kind, sid, job_id=None, imported=False, items=None, files=None, orchestrated=True, scenes=None):
         """A built job as the record sees it (and its open reservation on the ledger); imported if asked. By default
         built by orchestrate (its journal holds the `job ... --job-id <id>` step, exit 0); orchestrated=False is a job
-        the operator built by hand (I-A: never routed)."""
+        the operator built by hand (I-A: never routed). `scenes` makes it a film-wide job: its row lists those scenes
+        and has no "scene" (Task 2)."""
         rec = self.rec()
         self.n += 1
         job_id = job_id or f"{self.slug}-{kind.replace('_', '-')}-{sid}"   # orchestrate's own id form (I1)
@@ -137,11 +138,12 @@ class Title:
         rec.add_artifact("colab_job", jdir / f"{kind}.ipynb", {
             "job_id": job_id, "job_kind": kind, "forecast_units": 0.5, "month": MONTH,
             "inputs_zip": f"jobs/{job_id}/inputs.zip", "manifest": f"jobs/{job_id}/build-manifest.json"})
-        rec.event("cli", "job_target", {"job_id": job_id, "target": "film-01", "kind": kind, "scene": sid})
+        rec.event("cli", "job_target", {"job_id": job_id, "target": "film-01", "kind": kind,
+                                        **({"scenes": list(scenes)} if scenes else {"scene": sid})})
         budget.Ledger(self.ledger).reserve(self.slug, MONTH, 0.5, job_id, edition_id=f"e-{self.slug}")
         if orchestrated:
             rec.event("orchestrate", "step_finished", {
-                "run_id": "builder", "scene": sid, "state": f"{kind}_build", "exit": 0, "month": MONTH,
+                "run_id": "builder", "scene": None if scenes else sid, "state": f"{kind}_build", "exit": 0, "month": MONTH,
                 "argv": ["job", kind, "--root", str(self.root), "--film", "1", "--job-id", job_id]})
         out = self.root / kind / job_id
         out.mkdir(parents=True)
@@ -210,7 +212,8 @@ def title(tmp_path):
 
 
 REAL_ESTIMATE = {"test_film_hold_fails_closed", "test_film_fitting_at_start_is_not_held_after_its_own_spend",
-                 "test_incomplete_film_is_an_operator_wait_not_a_cap", "test_estimate_uses_orchestrate_config_candidates"}
+                 "test_incomplete_film_is_an_operator_wait_not_a_cap", "test_estimate_uses_orchestrate_config_candidates",
+                 "test_estimate_jobs_equal_built_ids"}
 
 
 @pytest.fixture(autouse=True)
@@ -421,36 +424,54 @@ def test_plan_shots_without_approve_only(title):
 
 
 def test_build_step_needs_the_operator_spec(title):
-    sid = title.sids[0]
-    for f in (title.voice, title.timing, title.paper_edit, title.approve):
-        f(sid)
-    step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
-    assert (step.state, step.waiting_on, step.argv) == ("stills_build", "operator", None)
-    assert f"specs/{sid}.stills.json" in step.text
-    spec = title.root / "specs" / f"{sid}.stills.json"
-    spec.parent.mkdir(parents=True, exist_ok=True)
+    """Every scene is ready but one has no stills spec: ONE operator step (scene None) names it; with every spec the
+    film's one job is built (--film-wide, the film's id)."""
+    _ready_scenes(title, spec=None)
+    first, last = title.sids[0], title.sids[-1]
+    for sid in title.sids[:-1]:
+        (title.root / "specs").mkdir(exist_ok=True)
+        (title.root / "specs" / f"{sid}.stills.json").write_text("{}")
+    [step] = [s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.state == "stills_build"]
+    assert (step.scene, step.waiting_on, step.argv) == (None, "operator", None)
+    assert f"specs/<scene>.stills.json for scene(s) {last}" in step.text and first not in step.text.split(". ")[0]
+    spec = title.root / "specs" / f"{last}.stills.json"
     spec.write_text("{}")
-    step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
-    assert step.argv == ["job", "stills", "--root", str(title.root), "--film", "1", "--rates", str(title.rates.resolve()),
-                         "--spec", str(spec), "--job-id", f"the-garden-stills-{sid}"]
+    [step] = [s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.state == "stills_build"]
+    assert step.scene is None and step.job_id == "the-garden-stills-f01"
+    assert step.argv == ["job", "stills", "--root", str(title.root), "--film", "1", "--rates",
+                         str(title.rates.resolve()), "--film-wide", "--job-id", "the-garden-stills-f01"]
 
 
 def test_used_job_id_is_held_never_rN(title):
-    sid = title.sids[0]
-    for f in (title.voice, title.timing, title.paper_edit, title.approve):
-        f(sid)
-    spec = title.root / "specs" / f"{sid}.stills.json"
-    spec.parent.mkdir(parents=True, exist_ok=True)
-    spec.write_text("{}")
-    job = title.stills(sid, imported=False)
-    run("supersede", job, "--root", title.root, "--reason", "wrong prompts")
-    step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
-    assert (step.state, step.waiting_on, step.argv) == ("held", "owner", None)
+    """The film's id is used once any attempt of it exists, closed or superseded included: held for the owner."""
+    _ready_scenes(title)
+    job = title.job("stills", None, job_id="the-garden-stills-f01", scenes=title.sids)
+    assert run("supersede", job, "--root", title.root, "--reason", "wrong prompts")[0] == 0
+    [step] = [s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.state == "held"]
+    assert (step.scene, step.waiting_on, step.argv) == (None, "owner", None)
     assert "a fix id needs the owner" in step.text
     runner = FakeRunner()
     orchestrate.run(title.root, title.config(), 2, runner=runner, now=lambda: NOW)
     assert not any(re.search(r"-r\d", a) for argv in runner.calls for a in argv)
     assert not any(argv[0] == "job" for argv in runner.calls)
+
+
+def test_film_ids_do_not_clash_with_per_scene_ids(title):
+    """thakurda-stills-f01s001 (a per-scene job of an older film) does not use the film's id thakurda-stills-f01 (the
+    id check is exact, plus -c/-r/-<k> suffixes), and a film-wide id is shaped <slug>-<kind>-fNN."""
+    assert orchestrate._film_job_id("thakurda", "stills", 1) == "thakurda-stills-f01"
+    assert orchestrate._film_job_id("thakurda", "film_clips", 1) == "thakurda-film-clips-f01"
+    assert orchestrate._film_job_id("thakurda", "film_clips", 12) == "thakurda-film-clips-f12"
+    assert modal_requests.valid_job_id(orchestrate._film_job_id("thakurda", "film_clips", 1))
+    sid = title.sids[0]
+    title.job("stills", sid, job_id=f"{title.slug}-stills-{sid}")
+    rec, ledger = title.rec(), budget.Ledger(title.ledger)
+    film = orchestrate._film_job_id(title.slug, "stills", 1)
+    assert not orchestrate._id_used(rec, ledger, film) and orchestrate._id_used(rec, ledger, f"{title.slug}-stills-{sid}")
+    for k, suffix in enumerate(("-c1of2", "-r1", "-3")):   # a chunk, a fix and a session of the film's own job
+        other = Title(title.d / f"t{k}", slug="the-garden")
+        other.job("stills", None, job_id=film + suffix, scenes=[sid])
+        assert orchestrate._id_used(other.rec(), budget.Ledger(other.ledger), film), suffix
 
 
 def test_cue_steps_pick_then_mix_and_stop_at_void_keeps(title):
@@ -544,16 +565,12 @@ def test_modal_route_files_a_request_and_never_pushes(title):
 
 
 def test_job_exit_3_becomes_cap_state(title):
-    sid = title.sids[0]
-    for f in (title.voice, title.timing, title.paper_edit, title.approve):
-        f(sid)
-    (title.root / "specs").mkdir(exist_ok=True)
-    (title.root / "specs" / f"{sid}.stills.json").write_text("{}")
+    _ready_scenes(title)
     runner = FakeRunner(codes={"job": 3})
     res = orchestrate.run(title.root, title.config(), 2, runner=runner, now=lambda: NOW)
     assert res["cap"] is True
-    st = next(s for s in res["waiting"] if s["scene"] == sid)
-    assert (st["state"], st["waiting_on"]) == ("cap", "owner")
+    st = next(s for s in res["waiting"] if s["state"] == "cap")
+    assert (st["state"], st["waiting_on"], st["scene"]) == ("cap", "owner", None)
     assert sum(1 for a in runner.calls if a[0] == "job") == 1
     # the next run the same month holds it too: never retried past a cap
     runner2 = FakeRunner(codes={"job": 3})
@@ -570,26 +587,18 @@ def test_two_titles_share_ledger_under_cap(tmp_path):
     pending row under the ledger lock). The caps allow one job's worst case only: exactly one is requested."""
     spec = lambda sid: json.dumps({"scene": sid, "items": [
         {"key": f"{sid}-1", "prompt": "a quiet room with a lamp", "seed": 1, "candidates": 2}]})
-    probe = Title(tmp_path / "probe", "probe")      # the same build elsewhere: its worst case sets the caps
-    psid = probe.sids[0]
-    (probe.root / "specs").mkdir()
-    (probe.root / "specs" / "p.json").write_text(spec(psid))
-    for f in (probe.voice, probe.timing, probe.paper_edit, probe.approve):
-        f(psid)
-    assert run("job", "stills", "--root", probe.root, "--film", 1, "--rates", probe.rates, "--spec",
-               probe.root / "specs" / "p.json", "--job-id", "probe-stills")[0] == 0
+    probe = Title(tmp_path / "probe", "probe")      # the same film-wide build elsewhere: its worst case sets the caps
+    _ready_scenes(probe, spec=spec)
+    assert run("job", "stills", "--root", probe.root, "--film", 1, "--rates", probe.rates, "--film-wide",
+               "--job-id", "probe-stills-f01")[0] == 0
     pjob = cli._jobs(probe.rec())[0]
     worst = cli.modal_run.plan(pjob["notebook"], pjob["inputs_zip"])["worst_usd"]
     a = Title(tmp_path, "garden-a")
     b = Title(tmp_path, "garden-b")
     rates = {**RATES, "modal_month_cap_usd": round(worst * 1.5, 4), "modal_title_cap_usd": round(worst * 1.2, 4)}
     a.rates.write_text(json.dumps(rates))
-    for t in (a, b):   # orchestrate builds each title's job itself, with its own <slug>-<kind>-<scene> id (I1)
-        sid = t.sids[0]
-        for f in (t.voice, t.timing, t.paper_edit, t.approve):
-            f(sid)
-        (t.root / "specs").mkdir(exist_ok=True)
-        (t.root / "specs" / f"{sid}.stills.json").write_text(spec(sid))
+    for t in (a, b):   # orchestrate builds each title's job itself, with its own <slug>-<kind>-fNN id (Task 2)
+        _ready_scenes(t, spec=spec)
     results = {}
 
     def go(t):
@@ -609,11 +618,11 @@ def test_two_titles_share_ledger_under_cap(tmp_path):
     requested = sorted(p.stem for p in modal_requests.requests_dir(a.root).glob("*.json"))
     assert len(requested) == 1
     built = sorted(j["job_id"] for t in (a, b) for j in cli._jobs(t.rec()))
-    assert built == ["garden-a-stills-f01s001", "garden-b-stills-f01s001"]   # no collision across titles
-    loser = b if rows[0]["job_id"] == f"{a.slug}-stills-{a.sids[0]}" else a
+    assert built == ["garden-a-stills-f01", "garden-b-stills-f01"]   # no collision across titles
+    loser = b if rows[0]["job_id"] == f"{a.slug}-stills-f01" else a
     summary = (loser.root / "orchestrate" / f"summary-{DAY}.md").read_text()
     owner = summary.split("## Caps")[0]
-    assert f"cap {loser.sids[0]} {loser.slug}-stills-{loser.sids[0]}" in owner, summary
+    assert f"cap title {loser.slug}-stills-f01" in owner, summary
 
 
 # ------------------------------------------------------------------------------- parallel, locks, journal, outputs
@@ -956,11 +965,7 @@ def test_slug_ids_keep_the_fix_rule_and_the_rerun_guard(title):
 
 def test_cap_hold_in_a_later_run_still_exits_3(title):
     """Minor: a run that only shows a held cap still reports cap (exit 3)."""
-    sid = title.sids[0]
-    for f in (title.voice, title.timing, title.paper_edit, title.approve):
-        f(sid)
-    (title.root / "specs").mkdir(exist_ok=True)
-    (title.root / "specs" / f"{sid}.stills.json").write_text("{}")
+    _ready_scenes(title)
     orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(codes={"job": 3}), now=lambda: NOW)
     res = orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: NOW)
     assert res["cap"] is True
@@ -976,10 +981,7 @@ def test_a_closed_legacy_id_holds_the_scene_for_the_owner(title):
     """N3: a legacy bare id (stills-f01s001) closed by the owner holds the scene: the owner names the fix id; no
     fresh <slug> build skips that decision. A legacy -rN id holds it too."""
     sid = title.sids[0]
-    for f in (title.voice, title.timing, title.paper_edit, title.approve):
-        f(sid)
-    (title.root / "specs").mkdir(exist_ok=True)
-    (title.root / "specs" / f"{sid}.stills.json").write_text("{}")
+    _ready_scenes(title)
     legacy = title.job("stills", sid, job_id=f"stills-{sid}")
     assert run("close", legacy, "--root", title.root, "--units", 0.2, "--reason", "lost download")[0] == 0
     step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
@@ -1163,38 +1165,66 @@ def test_orchestrate_runs_scene_voice():
 
 
 # ------------------------------------------------------------------------- Task 8 and 8b (owner, 30 Nov 2026)
-def _stills_ready(title):
-    sid = title.sids[0]
-    for f in (title.voice, title.timing, title.paper_edit, title.approve):
-        f(sid)
-    spec = title.root / "specs" / f"{sid}.stills.json"
-    spec.parent.mkdir(parents=True, exist_ok=True)
-    spec.write_text("{}")
-    return sid
+def _ready_scenes(title, only=None, spec="{}"):
+    """Scenes through voice, timing and an approved paper edit, each with its stills spec (`{}`: orchestrate only
+    checks the file exists; `job` reads it). The film's stills job waits until EVERY scene is ready (Task 2)."""
+    for sid in only or title.sids:
+        for f in (title.voice, title.timing, title.paper_edit, title.approve):
+            f(sid)
+        if spec is not None:
+            path = title.root / "specs" / f"{sid}.stills.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(spec(sid) if callable(spec) else spec)
+
+
+def _build(steps, kind="stills"):
+    """The film's one build step of `kind` (scene None)."""
+    [step] = [s for s in steps if s.argv and s.argv[:2] == ["job", kind]]
+    assert step.scene is None
+    return step
+
+
+def _stills_ready(title, only_first=False):
+    _ready_scenes(title, title.sids[:1] if only_first else None)
+    return title.sids[0]
+
+
+def _est(usd=7.2, cu=6.72, takes=2, **kw):
+    """A film estimate of the real shape: the first pass (usd, cu) and the figure with its 25 % reserve (US$9.00 /
+    8.40 CU by default)."""
+    reserve = {"share": 0.25, "usd": round(0.25 * usd, 4), "cu": round(0.25 * cu, 3)}
+    return {"usd": usd, "cu": cu, "reserve": reserve, "figure_usd": round(usd + reserve["usd"], 4),
+            "figure_cu": round(cu + reserve["cu"], 3), "takes": takes, "candidates": 3, "film": 1, **kw}
+
+
+def _decide(title, est, **kw):
+    title.rec().event("film_estimate", "owner_decided", {
+        "film": 1, "usd": est["usd"], "cu": est["cu"], "figure_usd": est["figure_usd"], "figure_cu": est["figure_cu"],
+        "takes": est["takes"], "candidates": est["candidates"], "wan_res": est.get("wan_res"),
+        "estimate_sha256": cli.filmestimate.sha256(est), "by": "owner", "quote": "Keep the caps; rest on Colab", **kw})
 
 
 def test_orchestrate_holds_over_cap_film(title):
-    sid = _stills_ready(title)
+    """The film's figure (first pass + the reserve), not its first pass alone, is what passes the cap and what the
+    owner decides. Fails if the hold still compares est["usd"]."""
+    _stills_ready(title)
     cfg = title.config()
-    est = {"usd": 9.0, "cu": 8.4, "candidates": 3, "film": 1}
+    est = _est(usd=4.4, cu=4.0)   # first pass US$4.40 fits the US$5.34 left; the figure US$5.50 does not
     with mock.patch.object(cli, "_film_estimate", return_value=est), \
             mock.patch.object(cli, "_modal_left", return_value=(6.0, 0.66, 5.34)), \
             mock.patch.object(cli, "_film_estimate_text", return_value="(the figure)"):
         steps = orchestrate.scan(title.root, cfg, now=NOW)
         caps = [s for s in steps if s.state == "cap"]
-        assert len(caps) == 1 and caps[0].waiting_on == "owner" and "US$9" in caps[0].text, caps
-        assert "US$5.34" in caps[0].text and "--record --by" in caps[0].text
+        assert len(caps) == 1 and caps[0].waiting_on == "owner" and "US$5.50" in caps[0].text, caps
+        assert "US$5.34" in caps[0].text and "--record --by" in caps[0].text and "passes the title's remaining" in caps[0].text
+        assert "CU of room" in caps[0].text   # the figure's CU against the title's room
         assert not [s for s in steps if s.argv and s.argv[0] == "job"]
-        title.rec().event("film_estimate", "owner_decided", {"film": 1, "usd": 9.0, "cu": 8.4, "candidates": 3,
-                                                             "estimate_sha256": "0" * 64, "by": "owner",
-                                                             "quote": "Keep the caps; rest on Colab"})
+        _decide(title, est, estimate_sha256="0" * 64)
         assert [s for s in orchestrate.scan(title.root, cfg, now=NOW) if s.state == "cap"]   # another estimate's sha
-        title.rec().event("film_estimate", "owner_decided", {"film": 1, "usd": 9.0, "cu": 8.4, "candidates": 3,
-                                                             "wan_res": None, "estimate_sha256": cli.filmestimate.sha256(est),
-                                                             "by": "owner", "quote": "Keep the caps; rest on Colab"})
+        _decide(title, est)
         steps = orchestrate.scan(title.root, cfg, now=NOW)
         assert not [s for s in steps if s.state == "cap"]
-        step = next(s for s in steps if s.scene == sid)
+        step = _build(steps)
         assert step.state == "stills_build" and step.argv[0] == "job"
 
 
@@ -1206,36 +1236,41 @@ def _held(steps):
 def test_film_hold_fails_closed(title):
     """Fix round 3 (review I1): any error while estimating or reading the decision holds the film's GPU jobs and
     names the error; a scene without timing leaves the estimate incomplete and holds them too."""
-    sid = _stills_ready(title)
+    _stills_ready(title)
     cfg = title.config()
-    # the estimate is incomplete while another scene has no timing
+    gone = cli._timing_path(title.fdir, title.sids[-1])   # a scene ready to build whose timing file is gone
+    gone.unlink()
     steps = orchestrate.scan(title.root, cfg, now=NOW)
     [hold] = _held(steps)
     assert hold.waiting_on == "operator" and "timing" in hold.text and "incomplete" in hold.text
     assert not [s for s in steps if s.argv and s.argv[0] == "job"]
     # every scene timed, but this fixture's rates.json has no film_clips rate: held, the cause named
-    for other in title.sids[1:]:
-        title.timing(other)
+    title.timing(title.sids[-1])
     steps = orchestrate.scan(title.root, cfg, now=NOW)
     [hold] = _held(steps)
     assert "film_clips" in hold.text and "could not" in hold.text, hold.text
     assert not [s for s in steps if s.argv and s.argv[0] == "job"]
     # a malformed owner decision is never a pass
     title.rec().event("film_estimate", "owner_decided", {"film": 1, "usd": "lots", "candidates": 3})
-    est = {"usd": 9.0, "cu": 8.4, "candidates": 3, "film": 1}
+    est = _est(usd=7.2, cu=6.72)
     with mock.patch.object(cli, "_film_estimate", return_value=est), \
             mock.patch.object(cli, "_modal_left", return_value=(6.0, 0.66, 5.34)), \
             mock.patch.object(cli, "_film_estimate_text", return_value="(the figure)"):
         [hold] = _held(orchestrate.scan(title.root, cfg, now=NOW))
         assert hold.state == "cap" and "US$9.00" in hold.text   # a malformed decision binds no estimate: held
         assert not [s for s in orchestrate.scan(title.root, cfg, now=NOW) if s.argv and s.argv[0] == "job"]
+    # an estimate without a figure (a stale shape) is held too, never read as zero
+    with mock.patch.object(cli, "_film_estimate", return_value={"usd": 1.0, "cu": 1.0, "candidates": 3, "film": 1}), \
+            mock.patch.object(cli, "_modal_left", return_value=(6.0, 0.0, 6.0)):
+        [hold] = _held(orchestrate.scan(title.root, cfg, now=NOW))
+        assert hold.state == "estimate_hold" and "figure_usd" in hold.text
 
 
 def test_stills_candidates_from_orchestrate_json(title):
     sid = _stills_ready(title)
-    step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
+    step = _build(orchestrate.scan(title.root, title.config(), now=NOW))
     assert "--candidates" not in step.argv   # the default 3: বিচারক and earlier titles unchanged
-    step = next(s for s in orchestrate.scan(title.root, title.config(stills_candidates=2), now=NOW) if s.scene == sid)
+    step = _build(orchestrate.scan(title.root, title.config(stills_candidates=2), now=NOW))
     assert step.argv[-2:] == ["--candidates", "2"]
     orchestrate.check_argv(step.argv)
 
@@ -1243,13 +1278,13 @@ def test_stills_candidates_from_orchestrate_json(title):
 def test_parler_title_defaults_to_one_candidate(title):
     sid = _stills_ready(title)
     assert len(title.sids) > 1
-    other = title.sids[-1]   # another scene's scene-voice manifest marks the title as a Parler film
-    (title.fdir / "voice").mkdir(parents=True, exist_ok=True)
-    (title.fdir / "voice" / f"{other}.scene-voice.json").write_text("{}", encoding="utf-8")
+    other = title.root / "film" / "film-02" / "voice"   # a scene-voice manifest (of any film) marks a Parler title
+    other.mkdir(parents=True, exist_ok=True)
+    (other / "f02s001.scene-voice.json").write_text("{}", encoding="utf-8")
     assert cli.stills_candidates(title.root) == 1
-    step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
+    step = _build(orchestrate.scan(title.root, title.config(), now=NOW))
     assert step.argv[-2:] == ["--candidates", "1"]
-    step = next(s for s in orchestrate.scan(title.root, title.config(stills_candidates=3), now=NOW) if s.scene == sid)
+    step = _build(orchestrate.scan(title.root, title.config(stills_candidates=3), now=NOW))
     assert step.argv[-2:] == ["--candidates", "3"]   # the title's own key wins
 
 
@@ -1263,31 +1298,38 @@ def test_bad_stills_candidates_refused(title):
 
 
 def test_film_fitting_at_start_is_not_held_after_its_own_spend(title):
-    """Fix round 3 (review I2): the film's figure is compared net of its own spend. A film estimated at US$5 with
-    US$6 of cap fits at the start; after US$2 of its own stills settle on Modal, only US$3 remains to spend against
-    US$4 left, so it is still not held. Another title's spend does count against what is left."""
-    a, b = title.sids[0], title.sids[1]
+    """Fix round 3 (review I2): the film's figure is compared net of its own spend. An older film with a figure of
+    US$5 and US$6 of cap fits at the start; after US$2 of its own stills settle on Modal (film-wide job, imported
+    and picked), only US$3 remains to spend against US$4 left, so the film_clips build is still not held. Another
+    title's spend does count against what is left."""
     _stills_ready(title)
-    for f in (title.voice, title.timing, title.paper_edit, title.approve):
-        f(b)
-    (title.root / "specs" / f"{b}.stills.json").write_text("{}")
     cfg = title.config()
-    est = {"usd": 5.0, "cu": 4.0, "candidates": 3, "film": 1}
+    est = _est(usd=4.0, cu=3.2)   # figure US$5.00 / 4.00 CU
+    assert est["figure_usd"] == 5.0
     with mock.patch.object(cli, "_film_estimate", return_value=est), \
             mock.patch.object(cli, "_film_estimate_text", return_value="(the figure)"):
         assert not _held(orchestrate.scan(title.root, cfg, now=NOW))
-        job = title.stills(a, imported=False)
+        film = orchestrate._film_job_id(title.slug, "stills", 1)
+
+        def files(out):
+            for sid in title.sids:
+                (out / f"{sid}-1--c2.png").write_bytes(b"still2")
+        job = title.job("stills", None, job_id=film, scenes=title.sids, imported=True, files=files)
+        for sid in title.sids:
+            choices = title.d / f"choices-{sid}.json"
+            choices.write_text(json.dumps({f"{sid}-1": 2}))
+            assert run("pick", "--root", title.root, "--job", job, "--choices", choices)[0] == 0
+            (title.root / "specs" / f"{sid}.film_clips.json").write_text("{}")
         led = budget.Ledger(title.ledger)
         led.record_modal_spend(MONTH, job, 2.0, 100.0, "ok", "2026-11-28T00:00:00+00:00")
         assert cli._film_modal_usd(title.rec(), budget.Ledger(title.ledger), "film-01") == 2.0
         steps = orchestrate.scan(title.root, cfg, now=NOW)
         assert not _held(steps), [s.text for s in _held(steps)]
-        assert [s for s in steps if s.scene == b and s.argv and s.argv[0] == "job"]
+        assert _build(steps, "film_clips").job_id == "the-garden-film-clips-f01"
         led.record_modal_spend(MONTH, "other-title-job", 1.5, 100.0, "ok", "2026-11-28T00:00:00+00:00")
         with mock.patch.object(cli, "_modal_left", return_value=(6.0, 4.5, 1.5)):
             [hold] = _held(orchestrate.scan(title.root, cfg, now=NOW))
             assert hold.waiting_on == "owner" and "US$3.00 still to spend" in hold.text
-
 
 
 def _summary(res):
@@ -1302,6 +1344,7 @@ def test_incomplete_film_is_an_operator_wait_not_a_cap(title):
     estimate_hold, listed only under the operator, and orchestrate does not report a cap (no exit 3). Only a priced
     figure past the cap without the owner's decision is the owner's cap (exit 3)."""
     _stills_ready(title)
+    cli._timing_path(title.fdir, title.sids[-1]).unlink()   # ready to build, but the estimate has no timing for it
     cfg = title.config()
     res = orchestrate.run(title.root, cfg, 2, runner=FakeRunner(), now=lambda: NOW)
     assert res["cap"] is False
@@ -1311,7 +1354,8 @@ def test_incomplete_film_is_an_operator_wait_not_a_cap(title):
     assert (hold.state, hold.waiting_on) == ("estimate_hold", "operator") and "film-estimate" in hold.text
     code, out = run("orchestrate", "--root", title.root)
     assert code == 0, out
-    est = {"usd": 9.0, "cu": 8.4, "candidates": 3, "film": 1}
+    title.timing(title.sids[-1])
+    est = _est(usd=7.2, cu=6.72)
     with mock.patch.object(cli, "_film_estimate", return_value=est), \
             mock.patch.object(cli, "_modal_left", return_value=(6.0, 0.66, 5.34)), \
             mock.patch.object(cli, "_film_estimate_text", return_value="(the figure)"):
@@ -1325,9 +1369,8 @@ def test_estimate_uses_orchestrate_config_candidates(title):
     """Final review minor 3: the hold prices the film at the candidate count the build uses, from orchestrate's
     --config file too: a Parler title (default 1) whose config says 3 is priced at 3."""
     sid = _stills_ready(title)
-    for other in title.sids[1:]:
-        title.timing(other)
-    (title.fdir / "voice" / f"{title.sids[-1]}.scene-voice.json").write_text("{}", encoding="utf-8")
+    (title.root / "film" / "film-02" / "voice").mkdir(parents=True)
+    (title.root / "film" / "film-02" / "voice" / "f02s001.scene-voice.json").write_text("{}", encoding="utf-8")
     assert cli.stills_candidates(title.root) == 1
     other_cfg = title.d / "other-orchestrate.json"
     title.config()
@@ -1337,14 +1380,14 @@ def test_estimate_uses_orchestrate_config_candidates(title):
     cfg = orchestrate.load_config(title.root, other_cfg)
     seen = []
 
-    def fake(plans, rates, candidates, wan_res):
+    def fake(plans, rates, candidates, wan_res, **film):   # film= and slug= (Task 1)
         seen.append(candidates)
-        return {"usd": 0.0, "cu": 0.0, "candidates": candidates, "jobs": []}
+        return {**_est(usd=0.0, cu=0.0, candidates=candidates), "jobs": []}
     with mock.patch.object(cli.filmestimate, "estimate", side_effect=fake), \
             mock.patch.object(cli, "_modal_left", return_value=(6.0, 0.0, 6.0)):
         steps = orchestrate.scan(title.root, cfg, now=NOW)
     assert seen and set(seen) == {3}, seen
-    step = next(s for s in steps if s.scene == sid)
+    step = _build(steps)
     assert step.argv[-2:] == ["--candidates", "3"]
 
 
@@ -1372,3 +1415,355 @@ def test_hold_reads_the_real_per_title_modal_cap_overrides(tmp_path):
         else:
             assert len(held) == 1 and held[0].state == "cap" and held[0].waiting_on == "owner", held[0].text
             assert "US$6.00" in held[0].text, held[0].text
+
+
+# ------------------------------------------------------------------------------ Task 2: the film-wide shape
+def test_orchestrate_builds_one_stills_job_per_film(title):
+    """Every scene at stills_build: ONE step (scene None) builds the film's one stills job; no per-scene job step. Fails
+    if orchestrate still emits <slug>-stills-<scene> per scene."""
+    _ready_scenes(title)
+    assert len(title.sids) > 1
+    steps = orchestrate.scan(title.root, title.config(), now=NOW)
+    builds = [s for s in steps if s.state == "stills_build" and s.argv]
+    assert [s.job_id for s in builds] == ["the-garden-stills-f01"] and builds[0].scene is None
+    assert not [s for s in steps if s.argv and any(sid in a for sid in title.sids for a in s.argv)]   # no scene id in argv
+    runner = FakeRunner()
+    orchestrate.run(title.root, title.config(), 2, runner=runner, now=lambda: NOW)
+    assert [a for a in runner.calls if a[0] == "job"] == [builds[0].argv]   # and it is run once
+
+
+def test_waits_until_every_scene_is_ready_to_build(title):
+    """One scene ready, the other still at its voice: nothing is built, and the ready scene says it waits for the
+    film's other scenes. Fails if a build is emitted for the ready scene alone."""
+    first = title.sids[0]
+    _ready_scenes(title, [first])
+    steps = orchestrate.scan(title.root, title.config(), now=NOW)
+    assert not [s for s in steps if s.argv and s.argv[0] == "job"]
+    [wait] = [s for s in steps if s.scene == first]
+    assert wait.state == "stills_build" and wait.argv is None and wait.waiting_on == ""
+    assert "waiting for the film's other scenes" in wait.text and title.sids[1] in wait.text
+    runner = FakeRunner()
+    orchestrate.run(title.root, title.config(), 2, runner=runner, now=lambda: NOW)
+    assert not [a for a in runner.calls if a[0] == "job"]
+    _ready_scenes(title, title.sids[1:])
+    assert _build(orchestrate.scan(title.root, title.config(), now=NOW)).job_id == "the-garden-stills-f01"
+
+
+def test_film_clips_wait_for_every_scenes_picks_then_build_once(title):
+    """The film's film_clips job waits while a scene's stills are unpicked and is then built once (<slug>-film-clips-fNN)."""
+    a, b = title.sids
+    _ready_scenes(title)
+    for sid in title.sids:
+        (title.root / "specs" / f"{sid}.film_clips.json").write_text("{}")
+    title.pick(a, title.stills(a))   # only scene a is picked: scene b is at stills_build
+    steps = orchestrate.scan(title.root, title.config(), now=NOW)
+    assert not [s for s in steps if s.argv and s.argv[:2] == ["job", "film_clips"]]
+    [wait] = [s for s in steps if s.scene == a]
+    assert wait.state == "clips_build" and "waiting for the film's other scenes" in wait.text
+    title.pick(b, title.stills(b))
+    step = _build(orchestrate.scan(title.root, title.config(), now=NOW), "film_clips")
+    assert step.job_id == "the-garden-film-clips-f01" and step.state == "clips_build"
+    assert step.argv[-3:] == ["--film-wide", "--job-id", "the-garden-film-clips-f01"] and "--candidates" not in step.argv
+
+
+def test_a_scene_with_nothing_to_build_does_not_hold_the_film(title):
+    """A scene that needs no stills job (its stills are picked already) is past the stills stage: the film's stills job
+    is still built for the scenes that need it (the film waits only for scenes still AHEAD of the stage)."""
+    a, b = title.sids
+    _ready_scenes(title)
+    title.pick(a, title.stills(a))   # scene a has its picks: it is at clips_build, not stills_build
+    assert title.state(a)[0] == "clips_build" and title.state(b)[0] == "stills_build"
+    step = _build(orchestrate.scan(title.root, title.config(), now=NOW))
+    assert step.job_id == "the-garden-stills-f01" and b in step.text and a not in step.text.split(": ", 1)[1]
+
+
+def test_no_build_without_owner_decision_even_when_modal_fits(title):
+    """D2: an episodic film (film/film-01/episodes.plan.json) builds nothing before the owner's decision on the figure,
+    whatever the Modal room; the cap step names the film-estimate command. An older film that fits still builds. Fails
+    if the fits-the-cap shortcut also applies to an episodic film."""
+    _ready_scenes(title)
+    cfg = title.config()
+    est = _est(usd=1.0, cu=1.0)   # US$1.25 figure: fits the US$6 title cap
+    with mock.patch.object(cli, "_film_estimate", return_value=est), \
+            mock.patch.object(cli, "_modal_left", return_value=(6.0, 0.0, 6.0)), \
+            mock.patch.object(cli, "_film_estimate_text", return_value="(the figure)"):
+        assert _build(orchestrate.scan(title.root, cfg, now=NOW)).job_id   # an older film that fits: built
+        (title.fdir / "episodes.plan.json").write_text("{}", encoding="utf-8")
+        steps = orchestrate.scan(title.root, cfg, now=NOW)
+        assert not [s for s in steps if s.state in orchestrate.BUILD and s.argv]
+        cap = next(s for s in steps if s.state == "cap")
+        assert cap.waiting_on == "owner" and "film-estimate" in cap.text and "--record --by" in cap.text
+        assert "US$1.25" in cap.text and "fits the title's remaining Modal cap" in cap.text
+        assert "before the owner's decision" in cap.text
+        runner = FakeRunner()
+        orchestrate.run(title.root, cfg, 2, runner=runner, now=lambda: NOW)
+        assert not [a for a in runner.calls if a[0] == "job"]
+        _decide(title, _est(usd=2.0, cu=1.0))   # the owner's decision on another figure binds nothing here
+        assert [s for s in orchestrate.scan(title.root, cfg, now=NOW) if s.state == "cap"]
+        _decide(title, est)
+        steps = orchestrate.scan(title.root, cfg, now=NOW)
+        assert not [s for s in steps if s.state == "cap"] and _build(steps).job_id == "the-garden-stills-f01"
+
+
+def test_the_figure_with_its_reserve_is_what_the_modal_room_is_compared_with(title):
+    """An older film whose first pass fits the Modal room but whose figure (with the 25 % reserve) does not is held:
+    est["usd"] US$4.80 fits US$5.34, the figure US$6.00 does not. Fails if the hold compares the first pass."""
+    _ready_scenes(title)
+    cfg = title.config()
+    est = _est(usd=4.8, cu=4.0)
+    assert est["figure_usd"] == 6.0
+    with mock.patch.object(cli, "_film_estimate", return_value=est), \
+            mock.patch.object(cli, "_modal_left", return_value=(6.0, 0.66, 5.34)), \
+            mock.patch.object(cli, "_film_estimate_text", return_value="(the figure)"):
+        steps = orchestrate.scan(title.root, cfg, now=NOW)
+    cap = next(s for s in steps if s.state == "cap")
+    assert "US$6.00" in cap.text and "passes the title's remaining" in cap.text
+    assert not [s for s in steps if s.argv and s.argv[0] == "job"]
+
+
+def test_estimate_jobs_equal_built_ids(tmp_path):
+    """D1: the figure prices exactly what orchestrate builds. The real estimate's job ids (chunk and session suffixes
+    stripped) are the ids of the stills and film_clips steps orchestrate emits for the same film, and the chunk /
+    session ids the estimate names are the ones `job` builds from them. Fails if either side names another shape."""
+    import copy
+    rates = copy.deepcopy(json.loads((Path(__file__).resolve().parents[4] / "production" / "audiovisual"
+                                      / "rates.json").read_text(encoding="utf-8")))
+    rates.pop("modal_title_cap_usd_overrides", None)   # they name titles that have no folder here
+    title = Title(tmp_path, rates=rates)
+    _ready_scenes(title)
+    cfg = title.config()
+    est = cli._film_estimate(title.rec(), 1, orchestrate._rates(cfg), cfg=cfg)
+    assert est is not None and est["shape"] == "film"
+    bases = {re.sub(r"(-c\d+of\d+|-\d+)$", "", j["job"]) for j in est["jobs"]}
+    built = {_build(orchestrate.scan(title.root, cfg, now=NOW), "stills").job_id}
+    assert built == {b for b in bases if "-stills-" in b}
+    for sid in title.sids:   # scene by scene the stills are picked: then the film's clips are the next build
+        title.pick(sid, title.stills(sid))
+        (title.root / "specs" / f"{sid}.film_clips.json").write_text("{}")
+    built |= {_build(orchestrate.scan(title.root, cfg, now=NOW), "film_clips").job_id}
+    assert built == bases == {"the-garden-stills-f01", "the-garden-film-clips-f01"}
+    assert all(j["scenes"] == sorted(title.sids) for j in est["jobs"])   # one job binds every scene
+
+
+def test_a_built_film_wide_job_waits_on_compute_once_not_once_per_scene(title):
+    """The film's built stills job is every scene's pending job: ONE run step (scene None), not one per scene."""
+    _ready_scenes(title)
+    job = title.job("stills", None, job_id="the-garden-stills-f01", scenes=title.sids)
+    steps = orchestrate.scan(title.root, title.config(modal=True), now=NOW)
+    runs = [s for s in steps if s.state == "stills_run"]
+    assert [(s.scene, s.job_id) for s in runs] == [(None, job)] and runs[0].waiting_on == "owner"
+    with mock.patch.object(orchestrate, "choose_route", return_value=("modal", "test")):
+        runner = FakeRunner()
+        orchestrate.run(title.root, title.config(modal=True), 2, runner=runner, now=lambda: NOW)
+    assert [a[1] for a in runner.calls if a[0] == "modal-request"] == [job]   # one request for the one job
+
+
+def test_sessions_of_a_split_film_clips_job_are_routed_not_held(title):
+    """`job film_clips` splits a film's clips into sessions <id>-<k>; orchestrate journalled only the unsplit id, but a
+    session of a job it built is its own (routed), not "built outside orchestrate". A look-alike id of another job is."""
+    _ready_scenes(title)
+    base = "the-garden-film-clips-f01"
+    for sid in title.sids:
+        (title.root / "specs" / f"{sid}.film_clips.json").write_text("{}")
+    for sid in title.sids:
+        title.pick(sid, title.stills(sid))
+    sessions = [title.job("film_clips", None, job_id=f"{base}-{k}", scenes=title.sids, orchestrated=False)
+                for k in (1, 2)]
+    title.rec().event("orchestrate", "step_finished", {
+        "run_id": "builder", "scene": None, "state": "clips_build", "exit": 0, "month": MONTH,
+        "argv": ["job", "film_clips", "--root", str(title.root), "--film", "1", "--job-id", base, "--film-wide"]})
+    with mock.patch.object(orchestrate, "choose_route", return_value=("modal", "test")):
+        steps = [s for s in orchestrate.scan(title.root, title.config(modal=True), now=NOW) if s.state == "clips_run"]
+    assert sorted(s.job_id for s in steps) == sorted(sessions) and all(s.scene is None for s in steps)
+    assert not [s for s in steps if s.state == "held"] and all(s.argv[0] == "modal-request" for s in steps)
+    assert orchestrate._built_by_us({"job_id": "the-garden-film-clips-f01s001-1", "kind": "film_clips"}, {base}) is False
+    assert orchestrate._built_by_us({"job_id": f"{base}-1", "kind": "stills"}, {base}) is False
+
+
+def test_summary_names_a_film_wide_step_as_the_title_not_none(title):
+    """A film-wide step has no scene: the summary says "title", never "None"."""
+    _ready_scenes(title)
+    est = _est(usd=7.2, cu=6.72)
+    with mock.patch.object(cli, "_film_estimate", return_value=est), \
+            mock.patch.object(cli, "_modal_left", return_value=(6.0, 0.66, 5.34)), \
+            mock.patch.object(cli, "_film_estimate_text", return_value="(the figure)"):
+        res = orchestrate.run(title.root, title.config(), 2, runner=FakeRunner(), now=lambda: NOW)
+    text = Path(res["summary"]).read_text(encoding="utf-8")
+    assert "None" not in text and "- cap title" in text
+
+
+# ------------------------------------------------------------------------------------------------- Task 7: one approval per title
+def _episodic(title, sids=None):
+    """film/film-01/episodes.plan.json for the title's scenes: one episode (the plan's lengths do not matter here)."""
+    sids = sids or title.sids
+    plan = {"schema": "eav.episodes-plan/1", "film": 1, "head_s": 4.0, "tail_s": 8.0, "acts": [],
+            "episodes": [{"n": 1, "act": None, "scenes": list(sids), "seconds": 160.0}],
+            "scenes": {s: {"episode": 1, "episode_end": s == sids[-1]} for s in sids}}
+    title.fdir.mkdir(parents=True, exist_ok=True)
+    (title.fdir / "episodes.plan.json").write_text(json.dumps(plan), encoding="utf-8")
+
+
+def _ready_title(title):
+    for sid in title.sids:
+        title.to_owner_review(sid)
+    _episodic(title)
+
+
+def _top(title, cfg=None):
+    return [s for s in orchestrate.scan(title.root, cfg or title.config(), now=NOW) if s.scene is None]
+
+
+def _whole_film(title, payload=b"the whole film"):
+    out = title.fdir / "film-01.mp4"
+    out.write_bytes(payload)
+    rec = title.rec()
+    rec.add_artifact("film", out, {"target": "film-01", "mode": "shots", "scenes": title.sids})
+    rec.event("film", "assembled", {"target": "film-01", "duration": 23.0, "mode": "shots"})
+    cue = title.fdir / "film.episodes.json"
+    cue.write_text("{}", encoding="utf-8")
+    rec.add_artifact("film_episodes", cue, {"target": "film-01", "mp4_sha256": sha256_file(out)})
+    return out
+
+
+def test_episodic_scene_needs_no_owner_scene_review(title):
+    sid = title.sids[0]
+    title.to_owner_review(sid)
+    assert title.state(sid)[0] == "owner_review"            # before the film has an episode plan
+    _episodic(title)
+    state, text = title.state(sid)
+    assert state == "scene_ready" and "--approve" in text and "episodes" in text
+    step = next(s for s in orchestrate.scan(title.root, title.config(), now=NOW) if s.scene == sid)
+    assert step.state == "scene_ready" and step.waiting_on == "" and step.argv is None
+    assert orchestrate.WAITS["scene_ready"] == ""
+
+
+def test_a_failing_qc_still_stops_an_episodic_scene(title):
+    sid = title.sids[0]
+    title.to_owner_review(sid)
+    _episodic(title)
+    title.qc(failed=[f"film-01/{sid}:loudness"])
+    assert title.state(sid)[0] == "qc_fix"
+
+
+def test_legacy_film_keeps_scene_review(title):
+    for sid in title.sids:
+        title.to_owner_review(sid)
+    assert not (title.fdir / "episodes.plan.json").exists()
+    cfg = title.config()
+    steps = orchestrate.scan(title.root, cfg, now=NOW)
+    assert {(s.scene, s.state, s.waiting_on) for s in steps} == {(sid, "owner_review", "owner") for sid in title.sids}
+    assert not any(s.state.startswith("title_") or s.state == "episodes_approve" for s in steps)
+
+
+def test_title_steps_wait_for_every_scene(title):
+    title.to_owner_review(title.sids[0])
+    _episodic(title)
+    cfg = title.config()
+    steps = orchestrate.scan(title.root, cfg, now=NOW)
+    assert [s.scene for s in steps if s.scene is None] == []     # the second scene is still being made
+
+
+def test_title_steps_in_order(title):
+    from tests.test_episodes import HEAD, TAIL                      # noqa: F401  (the contract's constants)
+    _ready_title(title)
+    cfg = title.config()
+    r = str(title.root)
+    # 1. every scene is scene_ready: the whole film is cut
+    (s,) = _top(title, cfg)
+    assert s.state == "title_film" and s.waiting_on == ""
+    assert s.argv[:6] == ["film", "--root", r, "--film", "1", "--shots"] and "--scene" not in s.argv
+    assert s.argv[s.argv.index("--logo") + 1] == cfg["logo"]
+    # 2. qc of the whole film
+    out = _whole_film(title)
+    (s,) = _top(title, cfg)
+    assert (s.state, s.argv) == ("title_qc", ["qc", "--root", r])
+    title.qc()
+    # 3. film-score
+    (s,) = _top(title, cfg)
+    assert (s.state, s.argv) == ("title_film_score", ["film-score", "film-01", "--root", r])
+    sha = sha256_file(out)
+    title.rec().event("quality", "film_scored", {"target": "film-01", "score": 91.0, "film_sha256": sha, "passed": True})
+    # 4. episodes --score
+    (s,) = _top(title, cfg)
+    assert (s.state, s.argv) == ("title_episodes_score", ["episodes", "--root", r, "--film", "1", "--score"])
+    assert run("episodes", "--root", title.root, "--film", 1, "--score")[0] == 0
+    # 5. the owner's one approval, with what he looks at, and no command orchestrate could run
+    (s,) = _top(title, cfg)
+    assert (s.state, s.waiting_on, s.argv) == ("episodes_approve", "owner", None)
+    assert s.paths[:3] == ["film/film-01/film-01.mp4", "film/film-01/film.episodes.json", "quality/episodes-01.json"]
+    assert "quality/film-01.json" in s.paths
+    assert "episodes --root" in s.text and "--approve --by" in s.text and "--quote" in s.text
+    # the same scan again changes nothing: the whole run never reaches --approve
+    assert [x.argv for x in orchestrate.scan(title.root, cfg, now=NOW) if x.argv] == []
+
+
+def test_a_scene_recut_after_the_whole_film_asks_for_the_whole_film_again(title):
+    _ready_title(title)
+    cfg = title.config()
+    _whole_film(title)
+    title.qc()
+    assert _top(title, cfg)[0].state == "title_film_score"
+    title.scene_film(title.sids[0])                 # a scene was filmed again after the whole film
+    assert _top(title, cfg) == []                   # and its own qc comes first
+    title.qc()
+    (s,) = _top(title, cfg)
+    assert s.state == "title_film" and s.argv[0] == "film"
+
+
+def test_a_failing_whole_film_qc_waits_on_the_operator(title):
+    _ready_title(title)
+    cfg = title.config()
+    _whole_film(title)
+    title.qc(failed=["film-01:loudness", "film-01:faces"])
+    (s,) = _top(title, cfg)
+    assert s.state == "title_qc_fix" and s.waiting_on == "operator" and s.argv is None and "loudness" in s.text
+
+
+def test_a_low_film_score_waits_on_the_owner_and_runs_nothing(title):
+    _ready_title(title)
+    cfg = title.config()
+    out = _whole_film(title)
+    title.qc()
+    title.rec().event("quality", "film_scored", {"target": "film-01", "score": 70.0, "film_sha256": sha256_file(out),
+                                                 "passed": False})
+    (s,) = _top(title, cfg)
+    assert s.state == "title_film_score_low" and s.waiting_on == "owner" and s.argv is None and "70" in s.text
+
+
+def test_an_approved_title_is_accepted_and_goes_on_to_rights(title):
+    _ready_title(title)
+    cfg = title.config()
+    out = _whole_film(title)
+    sha = sha256_file(out)
+    cue = title.fdir / "film.episodes.json"
+    rec = title.rec()
+    rec.event("episodes", "owner_approved", {"target": "film-01", "film": 1, "by": "owner", "quote": "yes",
+                                             "mp4_sha256": sha, "episodes_sha256": sha256_file(cue)})
+    assert {title.state(sid)[0] for sid in title.sids} == {"accepted"}
+    steps = orchestrate.scan(title.root, cfg, now=NOW)
+    assert [(s.state, s.waiting_on) for s in steps if s.scene is None] == [("bundle", "operator")]
+    cue.write_text('{"changed": true}')              # film --shots wrote another cue list after the approval
+    title.rec().add_artifact("film_episodes", cue, {"target": "film-01", "mp4_sha256": sha})
+    assert {title.state(sid)[0] for sid in title.sids} == {"scene_ready"}
+
+
+def test_orchestrate_never_approves(title):
+    _ready_title(title)
+    cfg = title.config()
+    out = _whole_film(title)
+    title.qc()
+    title.rec().event("quality", "film_scored", {"target": "film-01", "score": 91.0, "film_sha256": sha256_file(out),
+                                                 "passed": True})
+    assert run("episodes", "--root", title.root, "--film", 1, "--score")[0] == 0
+    fake = FakeRunner()
+    res = orchestrate.run(title.root, cfg, 2, runner=fake, now=lambda: NOW)
+    assert not any(a in ("--approve", "--by", "--quote", "--accept-episode-score", "--supersede")
+                   for argv in fake.calls for a in argv)
+    assert res["waiting"] and [w["state"] for w in res["waiting"] if w["scene"] is None] == ["episodes_approve"]
+    for argv in (["episodes", "--root", "r", "--film", "1", "--approve", "--by", "o", "--quote", "q"],
+                 ["episodes", "--root", "r", "--film", "1", "--by", "o"],
+                 ["episodes", "--root", "r", "--film", "1", "--accept-episode-score", "70"]):
+        with pytest.raises(ValueError):
+            orchestrate.check_argv(argv)
+    orchestrate.check_argv(["episodes", "--root", "r", "--film", "1", "--score"])
+    assert {"episodes", "film-score"} <= set(orchestrate.ALLOWED)

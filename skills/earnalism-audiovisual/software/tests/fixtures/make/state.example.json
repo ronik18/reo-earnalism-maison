@@ -1,0 +1,145 @@
+{
+  "edition_id": "e-0001",
+  "gates": {
+    "G1": {
+      "evidence": {
+        "at": "2026-12-02T00:00:00Z",
+        "result": "init",
+        "stage": "cli"
+      },
+      "standing": false,
+      "status": "passed"
+    },
+    "G2": {
+      "evidence": null,
+      "standing": false,
+      "status": "waiting"
+    },
+    "G3": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    },
+    "G4": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    },
+    "G5": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    },
+    "G6": {
+      "evidence": null,
+      "standing": false,
+      "status": "open"
+    }
+  },
+  "inputs": {
+    "cast": null,
+    "score_arc": null,
+    "style_pack": null,
+    "treatment": null
+  },
+  "langs": [
+    {
+      "ai_translation": false,
+      "label": null,
+      "lang": "en",
+      "role": "source"
+    },
+    {
+      "ai_translation": true,
+      "label": "AI translation",
+      "lang": "bn",
+      "role": "translation",
+      "status": "pending_p4"
+    }
+  ],
+  "mode": "real",
+  "quote": {
+    "basis": "provisional",
+    "complete": false,
+    "decided_sha256": null,
+    "path": "make/quote.json",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "run_id": "r1",
+  "schema": "eav.make-state/1",
+  "source": {
+    "adapter": null,
+    "kind": "maison_export",
+    "language": "en",
+    "path": "source.json",
+    "rights": {
+      "public_domain_evidence": true
+    },
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "stage": "quote",
+  "stages": {
+    "film": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "init": {
+      "at": "2026-12-02T00:00:00Z",
+      "attempts": 1,
+      "run_id": "r1",
+      "status": "done"
+    },
+    "narration": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "plan": {
+      "at": "2026-12-02T00:00:00Z",
+      "attempts": 1,
+      "run_id": "r1",
+      "status": "done"
+    },
+    "publish": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "quote": {
+      "at": "2026-12-02T00:00:00Z",
+      "attempts": 1,
+      "run_id": "r1",
+      "status": "waiting"
+    },
+    "source": {
+      "at": "2026-12-02T00:00:00Z",
+      "attempts": 1,
+      "run_id": "r1",
+      "status": "done"
+    },
+    "voice_listen": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    },
+    "watch": {
+      "at": null,
+      "attempts": 0,
+      "run_id": null,
+      "status": "pending"
+    }
+  },
+  "title_slug": "the-selfish-giant",
+  "updated_at": "2026-12-02T00:00:00Z",
+  "waiting": {
+    "gate": "G2",
+    "next": "eav make-quote --root R --record --sha <sha> --by <owner> --quote \"<owner's words>\"",
+    "on": "owner",
+    "stage": "quote"
+  }
+}

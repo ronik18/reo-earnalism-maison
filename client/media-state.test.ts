@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {approvedStreamURL, captionsNoticeKey, filmActionKey} from "./media-state";
+import {approvedStreamURL, captionsNoticeKey, captionsTrackURL, filmActionKey, uncaptionedPart} from "./media-state";
 const now = Date.parse("2026-11-18T12:00:00Z");
 const grant = {asset_id:"asset", edition_revision_id:"revision",transport:"stream_signed",content_type:"video/mp4",url:"https://iframe.videodelivery.net/approved-token",expires_at:"2026-11-18T12:01:30Z"};
 test("Video accepts only current exact-revision short-lived approved Stream grants", () => {
@@ -98,6 +98,24 @@ test("The captions notice shows only when captions are missing or failed to load
   assert.equal(captionsNoticeKey(false, false), undefined);
   assert.equal(captionsNoticeKey(true, false), "captions_unavailable");
   assert.equal(captionsNoticeKey(false, true), "captions_failed");
+});
+test("An invalid or non-matching captions URL is treated as no captions and shows the notice (Task 6 M6)", () => {
+  const good = "/api/v1/content/video-captions/0f8c1a2b-3c4d-4e5f-8a9b-0c1d2e3f4a5b";
+  assert.equal(captionsTrackURL(good), good);
+  assert.equal(uncaptionedPart({provider: "r2", captions_url: good}), false);
+  assert.equal(captionsNoticeKey(uncaptionedPart({provider: "r2", captions_url: good}), false), undefined);
+  for (const bad of ["https://evil.example/captions.vtt", "/api/v1/content/video-captions/../../admin", "/api/v1/content/local-assets/abc", good + "?x=1", " " + good, "javascript:alert(1)"]) {
+    assert.equal(captionsTrackURL(bad), undefined, bad);
+    assert.equal(uncaptionedPart({provider: "r2", captions_url: bad}), true, bad);
+    assert.equal(captionsNoticeKey(uncaptionedPart({provider: "r2", captions_url: bad}), false), "captions_unavailable", bad);
+  }
+  for (const missing of [null, undefined, ""]) {
+    assert.equal(captionsTrackURL(missing), undefined);
+    assert.equal(uncaptionedPart({provider: "r2", captions_url: missing}), true);
+  }
+  // A Stream film carries its own captions inside the iframe; no part selected yet shows no notice.
+  assert.equal(uncaptionedPart({provider: "stream", captions_url: null}), false);
+  assert.equal(uncaptionedPart(undefined), false);
 });
 test("The film button says Retry only after an error", () => {
   assert.equal(filmActionKey(false), "watch");

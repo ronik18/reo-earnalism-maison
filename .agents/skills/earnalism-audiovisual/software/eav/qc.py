@@ -8,6 +8,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from . import languages
+
 
 def _duration(video) -> float:
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -479,10 +481,10 @@ _CUE_TIME = re.compile(r"(\d+):(\d\d):(\d\d)[.,](\d{3})\s*-->\s*(\d+):(\d\d):(\d
 
 def check_captions(text: str, lang: str) -> list:
     """R5: re-check written captions (WebVTT or SRT) against film.captions' limits (film.CAP_*): at most 2 lines
-    of 42 visible characters, 1-7 s per cue, at most film.CAP_CPS[lang] characters/s (15 for bn), cues in order.
+    of 42 visible characters, 1-7 s per cue, at most languages.caption_cps(lang) characters/s, cues in order.
     Returns the problems found, empty when none."""
     from . import film
-    cps = film.CAP_CPS.get(lang, film.CAP_CPS_DEFAULT)
+    cps = languages.caption_cps(lang)
     problems, prev_end = [], 0.0
     for block in re.split(r"\n\s*\n", text.replace("\r\n", "\n").strip()):
         lines = block.split("\n")

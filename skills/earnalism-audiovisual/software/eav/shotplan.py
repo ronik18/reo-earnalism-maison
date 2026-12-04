@@ -28,7 +28,8 @@ Shots tile the beats in order; a cut
 falls in the middle of the pause between two beats, the first shot starts at 0 and the last ends
 where the narration ends.
 
-Rule codes returned by `validate`: R1, R2, R3 (hard), R12 (hard, only when `check`/`validate` is given a wan_limit:
+Rule codes returned by `validate`: R1, R2, R3 (hard), R13 (hard, only when `check` is given `shared`, the source
+language's picked media: a derived language's plan-shots proves the media cover its own timing),  R12 (hard, only when `check`/`validate` is given a wan_limit:
 the cheap-film limit on `motion: "wan"` shots per scene; plan-shots always passes it, `require_approved` never does, so
 an approved plan is not re-judged) and R11 (only with for_job=True). R7 and R8 are
 soft: they are returned as "R7?" / "R8?" (a trailing question mark means "the reviewer must look at
@@ -333,9 +334,44 @@ def wan_limit(title_config: dict, rates: dict) -> tuple:
     return (own, f"orchestrate.json {WAN_LIMIT_KEY}") if own < base[0] else base
 
 
-def check(sp: dict, for_job: bool = False, wan_limit: int = None) -> list:
+def _r13(shots: list, shared: dict) -> list:
+    """R13, the media coverage check of a derived language: its shots must be covered by the media the source
+    language picked (`shared` is langedit.parent_media: {shot n: {"motion", "still", "clip", "depth"}}). Every shot
+    exists in the source with the same motion (no shot is added or removed); a Wan shot renders no more frames than
+    its adopted chain plays, with the same CHAIN_MARGIN adoption demands; a glide or static shot has its picked still
+    and a layered glide its depth map. A glide or static shot may lengthen: it is rendered locally."""
+    out, need = [], render_frames(shots)
+    for s in shots:
+        n, m = s["n"], shared.get(s["n"])
+        if m is None:
+            out.append(("R13", f"shot {n} is not a shot of the source language: a derived language never adds a shot"))
+        elif m.get("motion") != s["motion"]:
+            out.append(("R13", f"shot {n} is {s['motion']} but the source language's shot {n} is {m.get('motion')}: the "
+                               "motion of a shot is never changed in a derived language"))
+        elif s["motion"] == "wan":
+            clip = m.get("clip")
+            if not clip:
+                out.append(("R13", f"wan shot {n} has no adopted clip in the source language"))
+            elif need[n] + CHAIN_MARGIN > clip["frames"]:
+                out.append(("R13", f"wan shot {n} renders {need[n]} frames ({need[n] / FPS:.2f} s) plus a {CHAIN_MARGIN}-frame "
+                                   f"margin but its source clip chain plays {clip['frames']} frames ({clip['frames'] / FPS:.2f} s): "
+                                   "the source media do not cover this timing; a longer clip is made in the source language"))
+        else:
+            if not m.get("still"):
+                out.append(("R13", f"shot {n} has no picked still in the source language"))
+            if s["motion"] == "glide" and not (s.get("camera") or {}).get("flat") and not m.get("depth"):
+                out.append(("R13", f"glide shot {n} has no depth map in the source language"))
+    mine = {s["n"] for s in shots}
+    out += [("R13", f"the source language's shot {n} is missing: a derived language never removes a shot")
+            for n in sorted(set(shared) - mine)]
+    return out
+
+
+def check(sp: dict, for_job: bool = False, wan_limit: int = None, shared: dict = None) -> list:
     """[(code, message)] for every violated rule; codes ending in '?' are soft warnings. `wan_limit` (plan-shots passes
-    it; a job never does, so an approved plan is not re-judged) adds R12: at most that many `motion: "wan"` shots."""
+    it; a job never does, so an approved plan is not re-judged) adds R12: at most that many `motion: "wan"` shots.
+    `shared` (a derived language's plan-shots passes langedit.parent_media of the source) adds R13; without it the
+    result is exactly what it was."""
     out, shots = [], sorted(sp.get("shots") or [], key=lambda s: s["start"])
     secs = max([s["end"] for s in shots] + [sp.get("seconds") or 0.0])
     # R1: never more than 6 s with neither a new shot nor a Wan beat
@@ -387,6 +423,8 @@ def check(sp: dict, for_job: bool = False, wan_limit: int = None) -> list:
         out.append(("R12", f"{len(wans)} wan shots (shots {', '.join(map(str, wans))}) exceed the film limit of {wan_limit} "
                            f"per scene; keep Wan for the key beat and make the other shots glide or static "
                            f"(cut to a new shot at least every {GAP_S:g} s so R1-R3 still hold)"))
+    if shared is not None:
+        out += _r13(shots, shared)
     # soft: R7 needs the reviewer's fidelity note, R8 needs a declared motif
     if not (sp.get("fidelity") or "").strip():
         out.append(("R7?", "no fidelity note: the reviewer checks every frame against this and the neighbouring scenes' text"))
@@ -394,6 +432,34 @@ def check(sp: dict, for_job: bool = False, wan_limit: int = None) -> list:
         out.append(("R8?", "no motif declared from an earlier scene"))
     if for_job and not _approved(sp):
         out.append(("R11", "the shot plan is not approved"))
+    return out
+
+
+def episode_advice(sp: dict, timing: list, first: bool, last: bool) -> list:
+    """Advice lines for an episode's FIRST scene (E1, the hook in the first 10 s) and LAST scene (E3, ends on a turn:
+    the peak at 75-85 % of the scene). Measurements for the planner, never a rule: they affect only the episode
+    score (episodic films design 7.2.2), so no scene is ever refused for them."""
+    out = []
+    if first:
+        shots = sorted(sp.get("shots") or [], key=lambda s: s["start"])
+        voice = min((c["start"] for c in timing or [] if isinstance(c.get("start"), (int, float))), default=None)
+        n10 = sum(1 for s in shots if s["start"] < 10.0 - 1e-9)
+        cuts = [s["start"] for s in shots if s["start"] > 1e-9]
+        cut = (f"first cut at {cuts[0]:.1f} s" + (" (over 5 s)" if cuts[0] > 5.0 + 1e-9 else "")) if cuts \
+            else "no cut in the scene (over 5 s)"
+        say = "narration timing not measured" if voice is None else (
+            f"narration starts {voice:.2f} s after the marker" + (" (over 2 s)" if voice > 2.0 + 1e-9 else ""))
+        out.append(f"E1: {say}; {n10} shot(s) in the first 10 s (two wanted); {cut}; the opening shot's hook "
+                   "is the reviewer's call (advice only, never a refusal)")
+    if last:
+        pk, secs = sp.get("peak"), sp.get("seconds")
+        if isinstance(pk, dict) and isinstance(pk.get("at"), (int, float)) and secs:
+            frac = pk["at"] / secs
+            ok = 0.75 - 1e-9 <= frac <= 0.85 + 1e-9
+            out.append(f"E3: the peak lands at {frac:.0%} of the scene, {'within' if ok else 'outside'} 75-85 % "
+                       "(advice only, never a refusal; R3's 70-85 % band still decides the plan)")
+        else:
+            out.append("E3: no peak marked, so its place in the scene cannot be measured (advice only)")
     return out
 
 
@@ -424,7 +490,8 @@ def input_sha256(path) -> str:
 
 
 def approve(sp: dict, by: str, reviewer: str, at: str = None, input_sha256: str = None,
-            timing_sha256: str = None, wan_limit: int = None, allow_wan_over: int = None, reason: str = None) -> dict:
+            timing_sha256: str = None, wan_limit: int = None, allow_wan_over: int = None, reason: str = None,
+            shared: dict = None) -> dict:
     """A copy of the plan carrying {approved: {by, at, reviewer, input_sha256}}. Refused when the two are the same
     person (owner decision 3: Claude plus an independent reviewer) or when a hard rule is violated. With a wan_limit
     (R12) a plan over it is refused unless the owner's override names the most Wan shots allowed (`allow_wan_over`, at
@@ -443,7 +510,8 @@ def approve(sp: dict, by: str, reviewer: str, at: str = None, input_sha256: str 
         if allow_wan_over > count:
             raise ValueError(f"--allow-wan-over {allow_wan_over} must equal the plan's {count} wan shots (the recorded "
                              "ceiling is exactly what the owner allowed)")
-    hard = [f"{c}: {m}" for c, m in check(sp, wan_limit=allow_wan_over if over and allow_wan_over is not None else wan_limit)
+    hard = [f"{c}: {m}" for c, m in check(sp, wan_limit=allow_wan_over if over and allow_wan_over is not None else wan_limit,
+                                          shared=shared)
             if not c.endswith("?")]
     if hard:
         raise ValueError("the plan violates " + "; ".join(hard)

@@ -226,6 +226,206 @@ class AudiobookMasterTests(unittest.TestCase):
                 tracemalloc.stop()
         self.assertLess(peak, whole // 3)
 
+    # ---- Owner Q1 = (b), 30 Nov 2026: a quiet bed THROUGHOUT, in addition to the opening/part/closing music ----
+    def under_bed(self, seconds=60, name="under-bed.wav", **kw):
+        """A bed at least as long as the chapter: a bed throughout is never looped (review of Tasks 3-4, I3)."""
+        path = self.d / name
+        m.noise_wav(path, seconds, **kw)
+        return path
+
+    def master_under(self, name="under.mp3", bed=None, **cues):
+        out = self.d / name
+        return mix.master_audiobook(self.narr, {"under": bed or self.under_bed(), **cues}, out), out
+
+    def test_under_bed_shorter_than_the_chapter_is_refused(self):
+        """I3: a bed that would loop under the chapter (a hard seam at its end) is refused, naming both durations."""
+        with self.assertRaises(ValueError) as e:
+            mix.master_audiobook(self.narr, {"under": self.bed, "opening": [self.title, self.author],
+                                             "closing": self.closing}, self.d / "short.mp3")   # 12 s bed, 34 s chapter
+        text = str(e.exception)
+        self.assertIn("score bed", text)
+        self.assertIn("12.0 s", text)
+        self.assertRegex(text, r"3\d\.\d s")      # the chapter's narration, 34 s and the lead-in
+        self.assertIn("loop", text)
+        self.assertFalse((self.d / "short.mp3").exists())
+
+    def test_under_bed_as_long_as_the_chapter_still_works(self):
+        info, out = self.master_under()
+        self.assertTrue(info["bed_throughout"])
+        self.assertTrue(out.is_file())
+
+    def test_under_bed_24lu_below_voice(self):
+        info, out = self.master_under(opening=[self.title, self.author], closing=self.closing)
+        self.assertGreaterEqual(info["bed_under_voice_lu"], 24.0)
+        stem = self.d / "ustem.wav"
+        retime.write(stem, self.stem(info))
+        self.assertGreaterEqual(mix.measure(out)["lufs"] - mix.measure(stem)["lufs"], 24.0)
+        x = self.stem(info)
+        # continuous: music in the middle of the chapter (where the part/intro/outro beds never play) ...
+        self.assertGreater(m.rms_db(x[int(20 * 48000):int(28 * 48000)]), -90)
+        # ... and in every second of the narration (10 s windows would hide a gap)
+        a = int((info["voice_offset_s"] + 1) * 48000)
+        for lo in range(a, a + 30 * 48000, 48000):
+            self.assertGreater(m.rms_db(x[lo:lo + 48000]), -90)
+        self.assertTrue(info["bed_throughout"])
+
+    def test_under_bed_never_under_title_or_author(self):
+        info, _ = self.master_under(opening=[self.title, self.author], closing=self.closing)
+        x = self.stem(info)
+        self.assertEqual(float(np.abs(x[:int((info["voice_offset_s"] - 0.1) * 48000)]).max()), 0.0)
+
+    def test_under_bed_ducks_6_db_under_speech(self):
+        m.noise_wav(self.bed, 40, colour="white")   # flat level over short windows (as long as the chapter): the difference is the ducking
+        narr = self.d / "long-pause.wav"
+        retime.write(narr, np.concatenate([_tone(3.0), _gap(6.0), _tone(3.0), _gap(6.0), _tone(3.0)]))
+        with mock.patch.object(mix, "LRA_LU", (0.0, 60.0)):
+            info = mix.master_audiobook(narr, {"under": self.bed}, self.d / "lp-under.mp3")
+        x = self.stem(info)
+        off = info["voice_offset_s"]
+        win = lambda a, b: m.rms_db(x[int((off + a) * 48000):int((off + b) * 48000)])
+        # speech 0-3 s, pause 3-9 s (hold 2 s, release 1.5 s: fully risen by 6.5 s), speech 9-12 s
+        self.assertAlmostEqual(win(7.0, 8.5) - win(1.0, 2.5), 6.0, delta=1.0)
+        self.assertAlmostEqual(win(7.0, 8.5) - win(10.0, 11.5), 6.0, delta=1.0)
+
+    def test_master_gates_still_hold(self):
+        for cues in ({}, {"opening": [self.title, self.author], "closing": self.closing},
+                     {"intro": self.bed, "outro": self.bed, "opening": [self.title, self.author],
+                      "closing": self.closing}):
+            with self.subTest(cues=sorted(cues)):
+                info, out = self.master_under(**cues)
+                got = mix.measure(out)
+                self.assertLessEqual(abs(got["lufs"] - (-18)), 1)
+                self.assertLessEqual(got["true_peak"], -2.0)
+                self.assertGreaterEqual(got["lra"], 4.0)
+                self.assertLessEqual(got["lra"], 8.0)
+                self.assertEqual(self.probe(out)["bit_rate"], "64000")
+
+    def test_under_bed_hands_over_to_the_intro_and_outro_without_a_gap_or_a_double(self):
+        m.noise_wav(self.bed, 12, colour="white")
+        info, _ = self.master_under(bed=self.under_bed(colour="white"), intro=self.bed, outro=self.bed, opening=[self.title, self.author],
+                                    closing=self.closing)
+        x = self.stem(info)
+        off = info["voice_offset_s"]
+        # around the end of the intro window (voice start + 4 s) and the start of the outro window
+        lvl = lambda a, b: m.rms_db(x[int(a * 48000):int(b * 48000)])
+        ref = lvl(off + 6, off + 7)   # an under-bed second after the intro window (ducked or not alike)
+        for t in (off + 3.0, off + 4.0, off + 5.0):
+            self.assertLess(abs(lvl(t, t + 0.5) - ref), 4.0, t)       # no dip and no +6 dB double bed
+        end = info["closing_start_s"]
+        for t in (end - 6, end - 4, end - 3):
+            self.assertLess(abs(lvl(t, t + 0.5) - ref), 4.0, t)
+
+    # ---- 2 Dec 2026 review: the bed's own head (opening chord and motif) is heard twice -------------------------
+    def marked_bed(self, seconds=70):
+        """A bed whose first 3 s is a loud 440 Hz chord and the rest a 1000 Hz drone: where 440 Hz is heard, the bed's head is."""
+        n = int(seconds * 48000)
+        t = np.arange(n) / 48000
+        y = 0.05 * np.sin(2 * np.pi * 1000 * t)
+        y[:3 * 48000] = 0.3 * np.sin(2 * np.pi * 440 * t[:3 * 48000])
+        path = self.d / "marked-bed.wav"
+        retime.write(path, y.astype(np.float32))
+        return path
+
+    def head_power(self, x, a, b):
+        """Share of the 440 Hz chord's power in stem seconds [a, b)."""
+        seg = x[int(a * 48000):int(b * 48000)] * np.hanning(int(b * 48000) - int(a * 48000))
+        f = np.abs(np.fft.rfft(seg)) ** 2
+        fr = np.fft.rfftfreq(len(seg), 1 / 48000)
+        near = lambda hz: f[(fr > hz - 25) & (fr < hz + 25)].sum()
+        return near(440) / (near(440) + near(1000) + 1e-12)
+
+    def marked_master(self):
+        bed = self.marked_bed()
+        info, _ = self.master_under(bed=bed, intro=bed, outro=bed, opening=[self.title, self.author], closing=self.closing)
+        return info, self.stem(info)
+
+    def test_bed_head_replay_is_the_opening_by_design_and_nothing_else(self):
+        """The intro cue IS the bed's head under the title and author (design): the chord is heard there."""
+        info, x = self.marked_master()
+        self.assertGreater(self.head_power(x, 0.2, 2.5), 0.9)
+
+    def test_bed_head_not_replayed_at_narration_start(self):
+        """After the intro window (voice start + 4 s) the under bed goes on from where the intro left off, not
+        from the bed's first sample again (the chord and motif a second time): the opening chord plays once."""
+        info, x = self.marked_master()
+        a = info["voice_offset_s"] + 4.0
+        self.assertLess(self.head_power(x, a + 0.1, a + 2.0), 0.2)
+        self.assertLess(self.head_power(x, a - 1.4, a), 0.2)     # nor in the crossfade (under bed starts 1.5 s before)
+        self.assertLess(self.head_power(x, a + 3.0, a + 8.0), 0.2)
+
+    def test_short_bed_refused_naming_required_length(self):
+        """With an intro window the under bed continues from it, so it must be at least (intro window + narration)
+        long; a shorter one is refused naming that length and its own, not the hard-seam message."""
+        bed = self.under_bed(30, "short-under.wav")        # the chapter is about 34 s of narration after 5.4 s of lead-in
+        out = self.d / "short-continue.mp3"
+        with self.assertRaises(ValueError) as e:
+            mix.master_audiobook(self.narr, {"under": bed, "intro": bed, "opening": [self.title, self.author],
+                                             "closing": self.closing}, out)
+        text = str(e.exception)
+        self.assertIn("intro window", text)
+        self.assertIn("narration", text)
+        self.assertIn("30.0 s", text)                          # the bed's own length
+        self.assertRegex(text, r"at least 3\d\.\d s")          # intro window + narration
+        self.assertNotIn("seam", text)
+        self.assertNotIn("loop", text)
+        self.assertFalse(out.exists())
+
+    def test_long_enough_bed_continues_after_the_intro_without_a_seam(self):
+        """A slow sweep bed (400 Hz rising 20 Hz a second, so every second has its own pitch): through the handover
+        from the intro window to the under bed the stem is the one bed going on, at the pitch the bed has at that
+        moment, with no second pitch (a restart or a seam) and no dip."""
+        n = 70 * 48000
+        t = np.arange(n) / 48000
+        path = self.d / "sweep-bed.wav"
+        retime.write(path, (0.1 * np.sin(2 * np.pi * (400 * t + 10 * t * t))).astype(np.float32))
+        info, _ = self.master_under(bed=path, intro=path, opening=[self.title, self.author])
+        x = self.stem(info)
+        off = info["voice_offset_s"]
+        for lo in (2.0, 3.0, 4.0):                                    # the crossfade is off+2.5 .. off+4.0
+            a, b = int((off + lo) * 48000), int((off + lo + 1.0) * 48000)
+            f = np.abs(np.fft.rfft(x[a:b].astype(np.float64) * np.hanning(b - a))) ** 2
+            fr = np.fft.rfftfreq(b - a, 1 / 48000)
+            want = 400 + 20 * (off + lo + 0.5)                        # the sweep's pitch at the window's middle
+            share = f[(fr > want - 30) & (fr < want + 30)].sum() / f.sum()
+            self.assertGreater(share, 0.9, lo)
+        lvl = lambda s: m.rms_db(x[int((off + s) * 48000):int((off + s + 0.4) * 48000)])
+        for s in (2.4, 3.0, 3.6, 4.2):                                # no dip in the crossfade
+            self.assertLess(abs(lvl(s) - lvl(5.0)), 3.0, s)
+
+    def test_closing_bookend_returns_the_opening_motif_quietly(self):
+        """DESIGN, not a defect: the outro cue plays the bed from its head, OUTRO_BED_BEFORE_S (2 s) before the
+        closing word, so the opening motif returns quietly under it (a bookend). Measured on the bed stem with the
+        marked bed: the chord is present in the 1.5 s before the closing word (>= 90 % of the tonal power) at
+        -41.0 dB rms, 3.8 dB under the opening's -37.1 dB (pinned within 1.5 dB)."""
+        info, x = self.marked_master()
+        c = info["closing_start_s"]
+        self.assertGreater(self.head_power(x, c - 1.5, c), 0.9)
+        level = m.rms_db(x[int((c - 1.5) * 48000):int(c * 48000)])
+        self.assertAlmostEqual(level, -41.0, delta=1.5)
+        opening = m.rms_db(x[int(0.2 * 48000):int(2.5 * 48000)])
+        self.assertAlmostEqual(opening - level, 3.8, delta=1.5)
+        self.assertLess(level, opening)                           # quiet: under the opening, not a second opening
+
+    def test_under_bed_memory_stays_chunked(self):
+        long_s = self.d / "ten.wav"
+        m.speech_gap_wav(long_s, 600, 3, 590)
+        whole = 600 * 48000 * 4
+        bed = self.under_bed(620, "long-bed.wav")   # the bed is as long as the chapter, and is held whole
+        with mock.patch.object(mix, "LRA_LU", (0.0, 20.0)):
+            tracemalloc.start()
+            try:
+                mix.master_audiobook(long_s, {"under": bed}, self.d / "ten.mp3")
+                peak = tracemalloc.get_traced_memory()[1]
+            finally:
+                tracemalloc.stop()
+        self.assertLess(peak, int(620 / 600 * whole) * 2 + whole // 3)   # two copies of the bed and the chunks
+
+    def test_without_under_nothing_changes(self):
+        info, _ = self.master_part()
+        self.assertFalse(info["bed_throughout"])
+        x = self.stem(info)
+        self.assertEqual(float(np.abs(x[int(20 * 48000):int(28 * 48000)]).max()), 0.0)
+
     def test_no_score_pumping_in_pauses(self):
         info, _ = self.master_part()
         x = self.stem(info)

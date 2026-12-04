@@ -1,15 +1,18 @@
-"""The film estimate (owner decision C, 30 Nov 2026): what a whole film's stills and film_clips cost before any GPU
-job runs, priced as the build makes and reserves them.
+"""The film estimate (owner decision C, 30 Nov 2026; film-wide shape and reserve, episodic films plan Task 1, D1 and D3):
+what a whole film's stills and film_clips cost before any GPU job runs, priced as the film-wide build makes and
+reserves them.
 
-orchestrate builds ONE job per scene and kind, <slug>-<kind>-<scene> (`job` binds a spec to one scene), so the estimate
-prices exactly those jobs, each with its own set-up (decode, export, the stills gate, the depth model): a scene's stills
-job (candidates x shots images), cut into chunks of at most colab_jobs.MAX_CHUNK_SECONDS as `job` cuts it
-(colab_jobs.chunk_sizes, each chunk derived as colab_jobs._chunk_plan derives it); and its film_clips job (every clip
-of every Wan shot, continuations included, and the depth map of every glide still), split into sessions of at most
-colab_jobs.FILM_SESSION_S as colab_jobs.split_film_spec splits it (whole chains in order, the depth stills in the first
-session). Nothing is batched across scenes. CU is budget.forecast of each job's compute block, US$ modal_run.usd_estimate
-of its budget.gpu_seconds. `split` puts the jobs on Modal in order while they fit the title's remaining Modal cap and
-the rest on Colab (the owner's 30 Nov "Keep the caps; rest on Colab"). Pure: reads nothing and writes nothing.
+The film is built as ONE stills job and ONE film_clips job (ids <slug>-stills-fNN and <slug>-film-clips-fNN): every
+scene's shots are stills of one job, cut into chunks of at most colab_jobs.MAX_CHUNK_SECONDS as `job` cuts it
+(colab_jobs.chunk_sizes, ids <id>-c<i>of<n>, each chunk derived as colab_jobs._chunk_plan derives it); every Wan shot is
+`takes` full chains of clips (continuations included; take 2 starts from the same still, key <shot>-t2) and every glide
+still has a depth map, all in film_clips sessions of at most colab_jobs.FILM_SESSION_S as colab_jobs.split_film_spec
+packs them (whole chains in order, the depth stills in the first session, ids <id>-<k>). One set-up (decode, export, the
+stills gate, the depth model) per job, not one per scene. CU is budget.forecast of each job's compute block, US$
+modal_run.usd_estimate of its budget.gpu_seconds. The owner's figure is that first pass plus a RESERVE of RESERVE_SHARE
+of it, in the same dict, so the sha256 the owner records covers it. `split` puts the first pass's jobs on Modal in order
+while they fit the title's remaining Modal cap and the rest on Colab (the owner's 30 Nov "Keep the caps; rest on
+Colab"). Pure: reads nothing and writes nothing.
 """
 import hashlib
 import json
@@ -17,6 +20,9 @@ import json
 from . import budget, colab_jobs, modal_run, shotplan
 
 GPU_NAMES = {"l4": "L4", "a100": "A100-40GB"}
+RESERVE_SHARE = 0.25   # owner answer 3 (2 Dec 2026): automatic remakes inside 25 % of the first pass
+WAN_TAKES = 2          # a Wan shot's first pass: two full chains (the recipe's lower bound of 2-3 seeds)
+MAX_TAKES = 3
 
 
 def _shots(plan: dict, wan_res: str) -> list:
@@ -28,32 +34,50 @@ def _shots(plan: dict, wan_res: str) -> list:
     return [(s, e, m, c, wan_res) for s, e, m, c in shots]
 
 
-def _price(job: dict, rates: dict, scene: str, name: str) -> dict:
+def router_worst_usd(job: dict, rates: dict) -> float:
+    """The worst case the router admits and modal-request reserves for a job of this compute (`job`, as
+    colab_jobs.derive_compute gives it), exactly as the build writes the job: colab_jobs.gpu_plan's hard stops (the spec
+    the estimate prices: no min_vram_gib of its own, so a film_clips job takes the L4 floor), then modal_run.plan's
+    worst_usd: modal_run.usd_forecast of the build manifest for a BUILD_GPU_KINDS job, else modal_run.modal_cost of the
+    hard stop plus TIMEOUT_MARGIN_S on the kind's GPU. ValueError when rates.json lacks a Modal rate."""
+    kind = job["kind"]
+    min_vram = colab_jobs.film_min_vram({}) if kind == "film_clips" else colab_jobs.min_vram_gib({})
+    gpu = colab_jobs.gpu_plan(kind, {}, min_vram, job, rates)
+    if kind in modal_run.BUILD_GPU_KINDS:
+        return modal_run.usd_forecast({"deadline_seconds": gpu["deadline_seconds"], "min_vram_gib": min_vram,
+                                       "gpu": {k: gpu[k] for k in ("preferred", "fallback", "l4_settings")}}, rates)
+    return modal_run.modal_cost(gpu["deadline_seconds"] + modal_run.TIMEOUT_MARGIN_S, modal_run.gpu_for_kind(kind))
+
+
+def _price(job: dict, rates: dict, scenes: list, name: str, worst: bool = False) -> dict:
     seconds = budget.gpu_seconds(job, rates)
     gpus = [GPU_NAMES[job.get("gpu", "l4")]]
-    return {"scene": scene, "job": name, "kind": job["kind"], "seconds": round(seconds, 1),
-            "usd": modal_run.usd_estimate(seconds, gpus, rates), "cu": budget.forecast(job, rates)}
+    out = {"scenes": scenes, "job": name, "kind": job["kind"], "seconds": round(seconds, 1),
+           "usd": modal_run.usd_estimate(seconds, gpus, rates), "cu": budget.forecast(job, rates)}
+    if worst:   # only on request: the estimate the owner's film-estimate decision binds never carries it
+        out["worst_usd"] = round(router_worst_usd(job, rates), 6)
+    return out
 
 
-def _stills_jobs(scene: str, images: int, rates: dict) -> list:
-    """One scene's stills job of `images` images, as `job stills` builds it: one job, or chunks of at most
+def _stills_jobs(scenes: list, images: int, rates: dict, name: str, worst: bool = False) -> list:
+    """The film's stills job of `images` images, as `job stills` builds it: one job, or chunks of at most
     MAX_CHUNK_SECONDS (chunk_sizes), each chunk's compute derived for its own item count (its own set-up)."""
     full = colab_jobs.derive_compute("stills", {}, rates, images)
     sizes = colab_jobs.chunk_sizes(full, rates)
-    name = f"stills-{scene}"
-    return [_price(colab_jobs.derive_compute("stills", {}, rates, k), rates, scene,
-                   name if len(sizes) == 1 else colab_jobs.chunk_job_id(name, i, len(sizes)))
+    return [_price(colab_jobs.derive_compute("stills", {}, rates, k), rates, scenes,
+                   name if len(sizes) == 1 else colab_jobs.chunk_job_id(name, i, len(sizes)), worst)
             for i, k in enumerate(sizes, 1)]
 
 
 def _clips_job(chains: list, depth: int, rates: dict) -> dict:
-    """One film_clips session: chains [(key, clips, wan_res)] and `depth` glide stills' depth maps, derived as
-    colab_jobs.derive_compute derives the session's spec (a depth-only session: its set-up and the maps, no clip)."""
+    """One film_clips session: chains [(key, clips, wan_res, image)] and `depth` glide stills' depth maps, derived as
+    colab_jobs.derive_compute derives the session's spec (a depth-only session: its set-up and the maps, no clip).
+    A second take names the first take's still as its image, so the still and its depth map count once."""
     items = []
-    for key, clips, res in chains:
+    for key, clips, res, image in chains:
         w, h = (int(x) for x in res.split("x"))
         for k in range(clips):
-            items.append({"key": key if k == 0 else f"{key}-c{k}", "image": f"{key}.png" if k == 0 else None,
+            items.append({"key": key if k == 0 else f"{key}-c{k}", "image": image if k == 0 else None,
                           "continue_from": None if k == 0 else (key if k == 1 else f"{key}-c{k - 1}"),
                           "seed": 0, "prompt": "x", "width": w, "height": h})
     film = colab_jobs.derive_compute("film_clips", {"items": items or [
@@ -68,9 +92,9 @@ def _clips_job(chains: list, depth: int, rates: dict) -> dict:
     return film
 
 
-def _clips_jobs(scene: str, chains: list, depth: int, rates: dict) -> list:
-    """One scene's film_clips job as `job film_clips` builds it (colab_jobs.split_film_spec): whole chains packed in
-    order into sessions of at most FILM_SESSION_S, the scene's depth stills in the first session; one session is
+def _clips_jobs(scenes: list, chains: list, depth: int, rates: dict, name: str, worst: bool = False) -> list:
+    """The film's film_clips job as `job film_clips` builds it (colab_jobs.split_film_spec): whole chains packed in
+    order into sessions of at most FILM_SESSION_S, the film's depth stills in the first session; one session is
     one job (<id>-<k> when split). ValueError when one chain alone does not fit a session, as the build refuses."""
     def secs(chs, first):
         return budget.gpu_seconds(_clips_job(chs, depth if first else 0, rates), rates)
@@ -84,45 +108,81 @@ def _clips_jobs(scene: str, chains: list, depth: int, rates: dict) -> list:
             cur = []
         cur.append(ch)
     sessions.append(cur)
-    name = f"film-clips-{scene}"
-    return [_price(_clips_job(chs, depth if k == 1 else 0, rates), rates, scene,
-                   name if len(sessions) == 1 else f"{name}-{k}") for k, chs in enumerate(sessions, 1)]
+    return [_price(_clips_job(chs, depth if k == 1 else 0, rates), rates, scenes,
+                   name if len(sessions) == 1 else f"{name}-{k}", worst) for k, chs in enumerate(sessions, 1)]
 
 
-def estimate(plans: dict, rates: dict, candidates: int = 3, wan_res: str = "896x512") -> dict:
-    """{stills_usd, clips_usd, usd, cu, stills_jobs, clips_jobs, shots, wan_shots, wan_clips, glides, candidates, jobs}
-    of a film: `plans` {scene_id: shot plan or R1-minimum plan}; every shot has one still of `candidates` images; a Wan
-    shot of an R1-minimum plan is priced at `wan_res`. `jobs` are the per-scene jobs the build makes, in scene order
-    (each scene's stills, then its film_clips), each {scene, job, kind, seconds, usd, cu}; the totals are their sums.
-    ValueError when rates.json lacks a measured rate or a Wan chain alone overruns a session."""
+def estimate(plans: dict, rates: dict, candidates: int = 1, wan_res: str = "896x512", takes: int = WAN_TAKES,
+             film: int = 1, slug: str = "", worst: bool = False) -> dict:
+    """{stills_usd, clips_usd, usd, cu, stills_jobs, clips_jobs, shots, wan_shots, wan_clips, glides, candidates, takes,
+    shape, reserve, figure_usd, figure_cu, wan_res, jobs} of film number `film`: `plans` {scene_id: shot plan or
+    R1-minimum plan}; every shot has one still of `candidates` images; a Wan shot is `takes` full chains of its clips
+    (`wan_clips` counts them all), a glide shot one depth map; a Wan shot of an R1-minimum plan is priced at `wan_res`.
+    `jobs` are the film-wide jobs the build makes (the stills job's chunks, then the film_clips sessions), each
+    {scenes, job, kind, seconds, usd, cu}, ids <slug>-stills-f<NN> and <slug>-film-clips-f<NN>; usd and cu are their
+    sums (the first pass). `reserve` {share, cu, usd} is RESERVE_SHARE of the first pass; figure_usd and figure_cu are
+    the first pass plus the reserve: the figure the owner decides on. With `worst`, each job also carries `worst_usd`
+    (router_worst_usd: what the router may reserve for it) and the estimate their sum `worst_usd`; without_worst gives
+    back the estimate without them (the same dict and sha256). ValueError when rates.json lacks a measured rate or a
+    Wan chain alone overruns a session."""
     if isinstance(candidates, bool) or not isinstance(candidates, int) or not 1 <= candidates <= colab_jobs.MAX_CANDIDATES:
         raise ValueError(f"candidates must be 1 to {colab_jobs.MAX_CANDIDATES}, not {candidates!r}")
+    if isinstance(takes, bool) or not isinstance(takes, int) or not 1 <= takes <= MAX_TAKES:
+        raise ValueError(f"takes must be 1 to {MAX_TAKES}, not {takes!r}")
     shots = wan_shots = wan_clips = glides = 0
-    jobs = []
-    for sid in sorted(plans):
+    chains, scenes = [], sorted(plans)
+    for sid in scenes:
         rows = _shots(plans[sid], wan_res)
-        chains = [(f"{sid}-{n}".lower(), clips, res) for n, (_, _, motion, clips, res) in enumerate(rows, 1)
-                  if motion == "wan"]
-        depth = sum(1 for r in rows if r[2] == "glide")
-        shots, wan_shots, glides = shots + len(rows), wan_shots + len(chains), glides + depth
-        wan_clips += sum(c for _, c, _ in chains)
-        if rows:
-            jobs += _stills_jobs(sid, candidates * len(rows), rates)
-        if chains or depth:   # a scene of glides only still runs one depth-only job
-            jobs += _clips_jobs(sid, chains, depth, rates)
+        for n, (_, _, motion, clips, res) in enumerate(rows, 1):
+            key = f"{sid}-{n}".lower()
+            if motion == "wan":
+                wan_shots += 1
+                chains += [(key if t == 1 else f"{key}-t2", clips, res, f"{key}.png") for t in range(1, takes + 1)]
+                wan_clips += takes * clips
+        glides += sum(1 for r in rows if r[2] == "glide")
+        shots += len(rows)
+    prefix = f"{slug}-" if slug else ""
+    jobs = []
+    if shots:
+        jobs += _stills_jobs(scenes, candidates * shots, rates, f"{prefix}stills-f{film:02d}", worst)
+    if chains or glides:   # a film of glides only still runs a depth-only film_clips job
+        jobs += _clips_jobs(scenes, chains, glides, rates, f"{prefix}film-clips-f{film:02d}", worst)
     stills = [j for j in jobs if j["kind"] == "stills"]
     clips = [j for j in jobs if j["kind"] == "film_clips"]
     out = {"stills_usd": round(sum(j["usd"] for j in stills), 4), "clips_usd": round(sum(j["usd"] for j in clips), 4),
            "stills_jobs": len(stills), "clips_jobs": len(clips), "shots": shots, "wan_shots": wan_shots,
-           "wan_clips": wan_clips, "glides": glides, "candidates": candidates, "wan_res": wan_res, "jobs": jobs}
+           "wan_clips": wan_clips, "glides": glides, "candidates": candidates, "takes": takes, "shape": "film",
+           "wan_res": wan_res, "jobs": jobs}
     out["usd"] = round(out["stills_usd"] + out["clips_usd"], 4)
     out["cu"] = round(sum(j["cu"] for j in jobs), 3)
+    out["reserve"] = {"share": RESERVE_SHARE, "cu": round(RESERVE_SHARE * out["cu"], 3),
+                      "usd": round(RESERVE_SHARE * out["usd"], 4)}
+    out["figure_usd"] = round(out["usd"] + out["reserve"]["usd"], 4)
+    out["figure_cu"] = round(out["cu"] + out["reserve"]["cu"], 3)
+    if worst:
+        out["worst_usd"] = round(sum(j["worst_usd"] for j in jobs), 4)
     return out
 
 
+def without_worst(est: dict) -> dict:
+    """The estimate without the router's worst case (estimate(worst=True)): exactly estimate(worst=False), so its sha256
+    is the one film-estimate and its owner decision bind."""
+    out = {k: v for k, v in est.items() if k != "worst_usd"}
+    out["jobs"] = [{k: v for k, v in j.items() if k != "worst_usd"} for j in est["jobs"]]
+    return out
+
+
+def at_worst(est: dict) -> dict:
+    """The estimate (worst=True) with each job priced at its worst_usd, the shape `split` reads: split then routes the
+    jobs as the router admits them (a job on Modal while its worst case fits what the title has left)."""
+    return {"jobs": [{**j, "usd": j["worst_usd"]} for j in est["jobs"]], "reserve": est["reserve"]}
+
+
 def split(est: dict, modal_left_usd: float) -> dict:
-    """The owner's route: jobs on Modal in order while they fit the title's remaining Modal cap, the rest on Colab.
-    {modal_usd, modal_jobs, colab_cu, colab_jobs}."""
+    """The owner's route for the figure: the first pass's jobs on Modal in order while they fit the title's remaining
+    Modal cap, the rest on Colab; then the reserve. A fix job is whole, so what Modal has left after the first pass
+    is usable only if all of the reserve fits it (reserve_on_modal_usd); otherwise the reserve's CU is Colab's
+    (the month check counts it). {modal_usd, modal_jobs, colab_cu, colab_jobs, reserve_on_modal_usd}."""
     modal, colab, spent = [], [], 0.0
     for j in est["jobs"]:
         if not colab and spent + j["usd"] <= modal_left_usd + 1e-9:
@@ -130,8 +190,11 @@ def split(est: dict, modal_left_usd: float) -> dict:
             spent += j["usd"]
         else:
             colab.append(j)
-    return {"modal_usd": round(spent, 4), "modal_jobs": len(modal), "colab_cu": round(sum(j["cu"] for j in colab), 3),
-            "colab_jobs": len(colab)}
+    reserve = est["reserve"]
+    on_modal = not colab and spent + reserve["usd"] <= modal_left_usd + 1e-9
+    return {"modal_usd": round(spent, 4), "modal_jobs": len(modal),
+            "colab_cu": round(sum(j["cu"] for j in colab) + (0.0 if on_modal else reserve["cu"]), 3),
+            "colab_jobs": len(colab), "reserve_on_modal_usd": reserve["usd"] if on_modal else 0.0}
 
 
 def sha256(est: dict) -> str:

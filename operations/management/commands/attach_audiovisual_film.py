@@ -3,6 +3,8 @@ fresh browser acceptance of that exact staged revision (owner decision 24 Nov 20
 private R2; Cloudflare Stream stays unprovisioned).
 
   attach_audiovisual_film stage <slug> --publisher <public_id> --bundle <dir> --evidence <docs/evidence/...json>
+  attach_audiovisual_film add-film <slug> --publisher <public_id> --bundle <dir> --evidence <docs/evidence/...json>
+  attach_audiovisual_film rollback-film <slug> --publisher <public_id> --evidence <docs/evidence/...json>
   attach_audiovisual_film publish <slug> --publisher <public_id> --browser-report <repo-relative json>
 
 The same audited path as attach_audiovisual_audio, whose Command this subclasses: a named active verified staff
@@ -15,7 +17,8 @@ Bundle layout (--bundle <dir>, written by `eav bundle-film`), nothing else is ac
   <dir>/film.json  {"schema": "earnalism.audiovisual-film-bundle.v1",
                     "units": [{"unit_id": "<live unit id>", "mp4": "film.mp4", "vtt": "film.vtt",
                                "mp4_sha256": <hex>, "vtt_sha256": <hex>, "duration_ms": <int>, "bytes": <int>,
-                               "timing": "film.timing.json", "timing_sha256": <hex>}]}   (last two optional, together)
+                               "timing": "film.timing.json", "timing_sha256": <hex>,     (optional, together)
+                               "episodes": "film.episodes.json", "episodes_sha256": <hex>}]}   (optional, together)
   <dir>/<mp4>      per unit: a faststart MP4 (top-level moov before mdat) of exactly one H.264 video stream and
                    one AAC audio stream, at most 1 073 741 824 bytes; the ffprobe-measured duration is stored,
                    the bundle's duration_ms claim is not.
@@ -30,6 +33,12 @@ Bundle layout (--bundle <dir>, written by `eav bundle-film`), nothing else is ac
                    stages exactly as before, without a map (Watch then falls back to the part start); an invalid map
                    refuses the whole film before any upload or write.
 
+  <dir>/<episodes> per unit, optional: film.episodes.json, the episode cue list (contracts/film-episodes.schema.json,
+                   earnalism.audiovisual-film-episodes.v1), parsed with library.film_episodes.read_film_episodes against the
+                   measured mp4 sha256 and duration before any upload; stored in the film's media_assets evidence (keys
+                   episodes, acts, episodes_sha256) and folded into bundle_sha256 only when present, so bundles without it
+                   keep their hash.
+
 Every hash and size is recomputed here; any mismatch refuses before mutation.
 
 --evidence: earnalism.audiovisual-clearance-evidence.v1 as for audio (owner_approval, live text hash, the active
@@ -43,10 +52,34 @@ copied cleared rights and add approved non-test video read rights for the whitel
 for every offered format bound to every ready asset hash (captions included). The draft stays a DRAFT with no
 browser evidence. Reruns report the same draft; once published they report already_live. Replacing a film that
 the live revision already carries is refused, and so is staging onto a live revision that already offers audio
-(the clone would offer it without its evidence): stage audio and film together from a reader-only live revision.
+(the clone would offer it without its evidence): stage audio and film together from a reader-only live revision,
+or use add-film below.
+
+add-film (episodic films design §7.8, owner answer 1 "Add-film step": audio goes live first): adds a film to an
+edition whose live revision offers owner-cleared audio and has no film. It refuses by default; before any clone,
+upload or write it checks: the live revision offers audio with audiovisual_audio evidence, carries no video or captions
+and denies video (a live film refuses and names the separate replace step), and has passing public-domain clearance;
+the live audio is complete (prepared_audio, media_assets, offline piece manifest, every timing map measured and bound
+to its sha256 and the live text, a paragraph map, clearance passing and covering audio, a complete sample when one is
+live); the bundle as stage reads it (timing geometry, episode cue list); the film evidence (reader and video) names the
+same narration {job_id, takes_set_sha256} as the evidence that cleared the live audio. It then works on a clone only:
+carry_audio carries the audio's evidence and every map with its chapters, the film is attached as stage attaches it,
+and the clearance carries audio's format_evidence from the live clearance. Before the draft is offered,
+verify_carried_audio checks the draft's audio equals the live audio (sha set, maps under the anchor translation,
+prepared copies, sample, access_policy.audio); any difference refuses and leaves the draft. The live revision is never
+written. Publishing it starts readers and listeners again from the beginning ("Start again"); nothing is deleted.
+
+rollback-film (design §7.8 Rollback): builds a reader-and-audio draft from a live revision that carries a film and
+owner-cleared audio: clone_revision with skip_kinds video and video_captions, the audio carried as add-film carries it,
+access video=deny, the copied reader and audio rights re-approved (video rights left unapproved) and reader and audio
+clearance from --evidence (an audio record: formats exactly reader and audio, audio_sha256 = the live chapter hashes,
+the narration the live audio was cleared with). verify_carried_audio runs before the draft is offered; publish then
+needs a browser report covering audio_playback (and audio_preview when a sample is carried). The film revision is
+retired by publish, never deleted, and its private objects stay, so the same bundle can be added again with add-film.
 
 publish: --browser-report {"sha256": <staged content_sha256>, "status": "pass", "scope": "...",
-"checks": {"video_playback": true, ...}} (plus audio_playback when audio is staged on the same draft).
+"checks": {"video_playback": true, ...}} (plus audio_playback when audio is staged or carried on the same draft, and
+audio_preview when a sample is).
 """
 import json
 import math
@@ -63,10 +96,11 @@ from django.utils import timezone
 from core.api import DomainError
 from core.services import audit
 from library import storage
+from library.film_episodes import FilmEpisodesError, MAX_BYTES as MAX_EPISODES_BYTES, read_film_episodes
 from library.film_timing import FilmTimingError, _check_shape, anchor_map_by_ordinal, film_timing_maps, read_film_timing, MAX_BYTES as MAX_TIMING_BYTES
 from library.models import Asset, Paragraph, Revision, TimingMap
 from library.timing import validated_segments
-from library.services import canonical_bytes, digest
+from library.services import canonical_bytes, clone_revision, digest
 from operations.management.commands import attach_audiovisual_audio as audio
 from operations.management.commands.export_audiovisual_source import has_public_domain_evidence
 from operations.management.commands.publish_cleared_editions import sha256, stable_id
@@ -74,6 +108,12 @@ from operations.management.commands.publish_cleared_editions import sha256, stab
 BUNDLE_SCHEMA = "earnalism.audiovisual-film-bundle.v1"
 UNIT_KEYS = {"unit_id", "mp4", "vtt", "mp4_sha256", "vtt_sha256", "duration_ms", "bytes"}
 TIMING_KEYS = {"timing", "timing_sha256"}  # optional, together: transition until every film is re-bundled with a map
+EPISODE_KEYS = {"episodes", "episodes_sha256"}  # optional, together: the episode cue list (contracts/film-episodes.schema.json)
+LABEL_KEYS = {"language", "ai_translation_label"}  # optional, together: a derived language's film (owner request R10)
+AI_TRANSLATION_LABEL = "AI translation"
+LANGUAGE_CODE = re.compile(r"[a-z]{2,3}(-[A-Za-z0-9]{2,8})*")
+ROW_KEY_SETS = tuple(UNIT_KEYS | extra for extra in (set(), TIMING_KEYS, EPISODE_KEYS, TIMING_KEYS | EPISODE_KEYS)
+                     for extra in (extra, extra | LABEL_KEYS))
 MAX_FILM_BYTES = 1_073_741_824
 MAX_VTT_BYTES = 1_048_576
 MAX_MANIFEST_BYTES = 1_048_576
@@ -152,17 +192,23 @@ def read_film_bundle(folder):
         if set(manifest) != {"schema", "units"} or manifest["schema"] != BUNDLE_SCHEMA or not isinstance(rows, list) or not rows:
             raise ValueError
         for row in rows:
-            if (not isinstance(row, dict) or set(row) not in (UNIT_KEYS, UNIT_KEYS | TIMING_KEYS) or not isinstance(row["unit_id"], str)
+            if (not isinstance(row, dict) or set(row) not in ROW_KEY_SETS or not isinstance(row["unit_id"], str)
                     or not _plain_name(row["mp4"], ".mp4") or not _plain_name(row["vtt"], ".vtt")
                     or ("timing" in row and (not _plain_name(row["timing"], ".json") or row["timing"] == "film.json"
                                              or not isinstance(row["timing_sha256"], str) or not HEX64.fullmatch(row["timing_sha256"])))
+                    or ("episodes" in row and (not _plain_name(row["episodes"], ".json") or row["episodes"] == "film.json"
+                                               or not isinstance(row["episodes_sha256"], str) or not HEX64.fullmatch(row["episodes_sha256"])))
+                    or ("language" in row and (not isinstance(row["language"], str) or not LANGUAGE_CODE.fullmatch(row["language"])
+                                               or row["ai_translation_label"] != AI_TRANSLATION_LABEL))
                     or not all(isinstance(row[k], str) and HEX64.fullmatch(row[k]) for k in ("mp4_sha256", "vtt_sha256"))
                     or not all(type(row[k]) is int for k in ("duration_ms", "bytes"))):
                 raise ValueError
     except (ValueError, KeyError, TypeError, UnicodeDecodeError):
         raise CommandError(f'film.json must be {{"schema": "{BUNDLE_SCHEMA}", "units": [{{{", ".join(sorted(UNIT_KEYS))}}}]}} '
-                           f'(plus {" and ".join(sorted(TIMING_KEYS))} together, optionally).') from None
-    names = [row["mp4"] for row in rows] + [row["vtt"] for row in rows] + [row["timing"] for row in rows if "timing" in row]
+                           f'(plus {" and ".join(sorted(TIMING_KEYS))} together, and {" and ".join(sorted(EPISODE_KEYS))} '
+                           f'together, optionally).') from None
+    names = ([row["mp4"] for row in rows] + [row["vtt"] for row in rows] + [row["timing"] for row in rows if "timing" in row]
+             + [row["episodes"] for row in rows if "episodes" in row])
     if len(set(names)) != len(names) or len({row["unit_id"] for row in rows}) != len(rows):
         raise CommandError("film.json must name distinct files, one film per distinct unit.")
     for entry in sorted(folder.iterdir()):
@@ -210,13 +256,34 @@ def read_film_bundle(folder):
             if sha256(timing_raw) != row["timing_sha256"]:
                 raise CommandError(f"film.json timing_sha256 differs from {row['timing']}.")
             timing = {"path": path, "sha256": row["timing_sha256"], "raw": timing_raw}
-        units.append({"unit_id": row["unit_id"], "timing": timing,
+        episodes = None
+        if "episodes" in row:
+            path = folder / row["episodes"]
+            if not path.is_file():
+                raise CommandError(f"Bundle lacks {row['episodes']}.")
+            if not 1 <= path.stat().st_size <= MAX_EPISODES_BYTES:
+                raise CommandError(f"{row['episodes']} must be 1..{MAX_EPISODES_BYTES} bytes.")
+            episodes_raw = path.read_bytes()
+            if sha256(episodes_raw) != row["episodes_sha256"]:
+                raise CommandError(f"film.json episodes_sha256 differs from {row['episodes']}.")
+            try:  # against the measured film, before any upload or write
+                parsed = read_film_episodes(episodes_raw, unit_id=row["unit_id"], mp4_sha256=mp4_sha,
+                                            duration_ms=measured["duration_ms"])
+            except FilmEpisodesError as exc:
+                raise CommandError(f"{row['episodes']} refused: {exc}") from None
+            episodes = {"sha256": row["episodes_sha256"], "parsed": parsed}
+        units.append({"unit_id": row["unit_id"], "timing": timing, "episodes": episodes,
+                      "language": row.get("language"), "ai_translation_label": row.get("ai_translation_label"),
                       "mp4": {"path": mp4, "sha256": mp4_sha, "bytes": size, **measured},
                       "vtt": {"path": vtt, "sha256": row["vtt_sha256"], "bytes": vtt_bytes}})
     fold = {"film_json_sha256": sha256(raw), "mp4": {u["unit_id"]: u["mp4"]["sha256"] for u in units},
             "vtt": {u["unit_id"]: u["vtt"]["sha256"] for u in units}}
     if any(u["timing"] for u in units):  # absent for a film without a map, so those bundles keep their old hash
         fold["timing"] = {u["unit_id"]: u["timing"]["sha256"] for u in units if u["timing"]}
+    if any(u["language"] for u in units):  # likewise: only a derived-language film binds its label into the bundle hash
+        fold["labels"] = {u["unit_id"]: [u["language"], u["ai_translation_label"]] for u in units if u["language"]}
+    if any(u["episodes"] for u in units):  # likewise: bundles without a cue list keep their old hash
+        fold["episodes"] = {u["unit_id"]: u["episodes"]["sha256"] for u in units if u["episodes"]}
     bundle_sha = digest(canonical_bytes(fold))
     return {"units": units, "bundle_sha256": bundle_sha}
 
@@ -240,6 +307,7 @@ class Command(audio.Command):
     FORMAT = "video"
     BUNDLE_HELP = "stage: directory holding film.json and its listed MP4 and VTT files only"
     REASON = "Owner-cleared full film with captions"
+    PHASES = audio.Command.PHASES + ("add-film", "rollback-film")
 
     def stage(self, actor, edition, live, options):
         slug = edition.slug
@@ -279,6 +347,9 @@ class Command(audio.Command):
         for item in bundle["units"]:
             if item["unit_id"] not in units:
                 raise CommandError(f"film.json unit {item['unit_id']} is not a unit of the live revision.")
+            if item["language"] and item["language"] == live.edition.locale:
+                raise CommandError(f"film.json unit {item['unit_id']} carries the AI translation label for the source language "
+                                   f"{item['language']}; a source-language film has neither key.")
             parsed = None
             if item["timing"]:
                 try:
@@ -332,7 +403,7 @@ class Command(audio.Command):
         except FilmTimingError as exc:
             raise CommandError(f"unit {draft_unit.ordinal} film timing refused: {exc}") from None
 
-    def attach(self, actor, live, draft, bundle, plan, evidence_ref):
+    def attach(self, actor, live, draft, bundle, plan, evidence_ref, carried=None):
         units = {u.ordinal: u for u in draft.units.all()}
         live_units = {u.ordinal: u for u in live.units.all()}
         prepared = []
@@ -375,6 +446,12 @@ class Command(audio.Command):
                     "codecs": ["h264", "aac"], "faststart": True, "captions_asset_id": str(captions.id), "prepared": True,
                     "measurement_evidence": f"audiovisual_film_bundle:{bundle['bundle_sha256']}/ffprobe:{mp4['measurement_sha256']}",
                     "actual_viewing": False}
+                if item["language"]:
+                    media[str(video.id)].update({"language": item["language"], "ai_translation_label": item["ai_translation_label"]})
+                if item["episodes"]:
+                    media[str(video.id)].update({"episodes": item["episodes"]["parsed"]["episodes"],
+                                                 "acts": item["episodes"]["parsed"]["acts"],
+                                                 "episodes_sha256": item["episodes"]["sha256"]})
                 media[str(captions.id)] = {"sha256": captions.sha256, "unit_id": str(unit.id), "video_asset_id": str(video.id),
                     "format": "webvtt", "prepared": True}
                 if item["timing_parsed"]:
@@ -393,4 +470,140 @@ class Command(audio.Command):
             current.access_policy = {**current.access_policy, "video": "free"}
             current.save()
             self.approve_rights(actor, live, current, evidence_ref, now)
-            self.record_clearance(actor, live, current, evidence_ref, now)
+            self.record_clearance(actor, live, current, evidence_ref, now, carried=carried)
+
+    # --- add-film: a film onto a revision whose audio is already live (design §7.8, owner answer 1) ----------------
+    def add_film(self, actor, edition, live, options):
+        """Refuses by default: design §7.8 items 1-4 are checked before any clone, upload or write. Then it works on a
+        clone only: the live audio is carried byte-for-byte (carry_audio), the film is attached as stage attaches it,
+        and verify_carried_audio proves the draft's audio equals the live audio before the draft is offered. The live
+        revision is never written. publish (unchanged) then needs a browser report covering audio_playback and
+        video_playback (and audio_preview when a sample is carried)."""
+        slug = edition.slug
+        bundle = read_film_bundle(options["bundle"])
+        doc, _, evidence_ref = audio.read_evidence(options["evidence"])
+        self.ignored_territories = audio.ignored_territories(doc)
+        shas = sorted(u["mp4"]["sha256"] for u in bundle["units"])
+        # 1. The live revision fits the case: audio live, no film.
+        if live.assets.filter(kind__in=["video", "video_captions"]).exists() or live.access_policy.get("video", "deny") != "deny":
+            live_video = sorted(live.assets.filter(kind="video").values_list("sha256", flat=True))
+            if live_video == shas and live.validation_evidence.get(self.MARKER, {}).get("bundle_sha256") == bundle["bundle_sha256"]:
+                return self.emit({"status": "already_live", "edition_id": str(edition.id), "revision_id": str(live.id),
+                                  "bundle_sha256": bundle["bundle_sha256"], "video_sha256": shas})
+            raise CommandError(f"{slug}: a film is live (or video is offered) on this edition; add-film only adds a film where "
+                               "none is live. Replacing a live film is the separate owner-approved replace step, not built here.")
+        if not has_public_domain_evidence(live):
+            raise CommandError(f"{slug}: live revision lacks passing public-domain publication clearance; refused.")
+        # 2. The live audio is complete (prepared, manifests, every map bound, clearance covering audio, sample).
+        audio.check_live_audio(slug, live)
+        # 4. The film evidence, and the same narration as the live audio.
+        check_film_evidence(doc, slug, live, bundle)
+        narration = audio.narration_of(doc)
+        if narration is None:
+            raise CommandError("Film clearance evidence must name its narration {job_id, takes_set_sha256} (eav bundle-film).")
+        if narration != audio.live_audio_narration(slug, live):
+            raise CommandError(f"{slug}: the film evidence names a different narration (job or approved take-set digest) "
+                               "from the one that cleared the live audio; refused.")
+        # 3. The bundle against the live text (timing geometry; episodes were checked against the measured film).
+        plan = self.preflight(live, bundle)
+        self.warn_without_timing(plan)
+        carried = {"audio": audio.clearance_refs(live)["audio"]}
+        draft = self.find_or_clone_for(actor, edition, live, "add-film", {"bundle_sha256": bundle["bundle_sha256"]})
+        if draft.state == "draft":
+            audio.carry_audio(live, draft, actor=actor)
+            if not draft.assets.filter(kind="video").exists():
+                self.attach(actor, live, draft, bundle, plan, evidence_ref, carried=carried)
+            audio.verify_carried_audio(live, draft)
+        draft.refresh_from_db()
+        self.emit({"status": "staged", "phase": "add-film", "edition_id": str(edition.id), "revision_id": str(draft.id),
+            "state": draft.state, "content_sha256": draft.content_sha256, "source_revision_id": str(live.id),
+            "bundle_sha256": bundle["bundle_sha256"], "evidence_ref": evidence_ref,
+            "asset_sha256": {str(a.id): a.sha256 for a in draft.assets.filter(state="ready")},
+            "browser_checks_required": self.required_checks(draft),
+            "audio": [{"unit_id": str(a.unit_id), "asset_id": str(a.id), "sha256": a.sha256, "duration_ms": a.duration_ms}
+                      for a in draft.assets.filter(kind="audio_chapter").order_by("unit__ordinal")],
+            "film": [{"unit_id": str(a.unit_id), "asset_id": str(a.id), "sha256": a.sha256, "duration_ms": a.duration_ms}
+                     for a in draft.assets.filter(kind="video").order_by("unit__ordinal")]})
+
+    @staticmethod
+    def required_checks(draft):
+        kinds = set(draft.assets.values_list("kind", flat=True))
+        checks = [check for kind, check in audio.STAGED_MEDIA.values() if kind in kinds]
+        return checks + (["audio_preview"] if "preview_audio" in kinds else [])
+
+    def find_or_clone_for(self, actor, edition, live, phase, extra):
+        """The add-film or rollback-film draft of this live revision (a rerun resumes it), else a fresh clone. Never
+        joins another command's draft. rollback-film clones without the film (clone_revision skip_kinds)."""
+        key = "audiovisual_rollback" if phase == "rollback-film" else self.MARKER
+        marker = {**extra, "phase": phase, "source_revision_id": str(live.id), "source_content_sha256": live.content_sha256}
+        found = Revision.objects.filter(edition=edition, state__in=["draft", "ready"],
+                                        **{f"validation_evidence__{key}__source_revision_id": marker["source_revision_id"],
+                                           f"validation_evidence__{key}__phase": phase})
+        for name, value in extra.items():
+            found = found.filter(**{f"validation_evidence__{key}__{name}": value})
+        draft = found.order_by("-created_at").first()
+        if draft is not None:
+            return draft
+        skip = ("video", "video_captions") if phase == "rollback-film" else ()
+        try:
+            clone = clone_revision(live.id, skip_kinds=skip)
+        except DomainError as exc:
+            raise CommandError(f"{exc.code}: {exc.message}") from None
+        with transaction.atomic():
+            current = Revision.objects.select_for_update().get(pk=clone.pk)
+            current.validation_evidence = {**current.validation_evidence, key: marker}
+            current.version += 1
+            current.save()
+            audit(actor, "revision.clone", current, {"source_revision_id": str(live.id), "phase": phase, "channel": "server_job"})
+        return current
+
+    # --- rollback-film: the live film revision back to reader and audio; nothing is deleted ---------------------
+    def rollback_film(self, actor, edition, live, options):
+        """Builds a reader-and-audio draft from the live film revision (design §7.8 Rollback): a clone without video
+        and captions, the audio carried as add-film carries it, access video=deny, reader and audio clearance from
+        --evidence. publish needs a browser report covering audio_playback (and audio_preview when a sample is
+        carried). The film revision is retired by publish, never deleted; its private objects stay."""
+        slug = edition.slug
+        doc, _, evidence_ref = audio.read_evidence(options["evidence"])
+        self.ignored_territories = audio.ignored_territories(doc)
+        if not live.assets.filter(kind="video").exists():
+            raise CommandError(f"{slug}: the live revision carries no film; there is nothing to roll back.")
+        if not has_public_domain_evidence(live):
+            raise CommandError(f"{slug}: live revision lacks passing public-domain publication clearance; refused.")
+        audio.check_live_audio(slug, live)
+        audio.check_approved(doc, slug)
+        audio.check_audio_formats(doc)
+        spoken = {live.content_sha256, live.validation_evidence["audiovisual_audio"].get("source_content_sha256")}
+        if doc.get("source_content_sha256") not in spoken:
+            raise CommandError("Clearance evidence names a different text hash from the one the live narration speaks.")
+        chapters = sorted(live.assets.filter(kind="audio_chapter", state="ready").values_list("sha256", flat=True))
+        if not isinstance(doc.get("audio_sha256"), list) or sorted(doc["audio_sha256"]) != chapters:
+            raise CommandError("Clearance evidence audio_sha256 differs from the live chapter MP3 hashes.")
+        audio.check_record_complete(doc)
+        live_narration = audio.narration_of(audio.evidence_file(audio.clearance_refs(live).get("audio")))
+        if live_narration is not None and audio.narration_of(doc) != live_narration:
+            raise CommandError(f"{slug}: the evidence names a different narration from the one that cleared the live audio.")
+        draft = self.find_or_clone_for(actor, edition, live, "rollback-film", {})
+        if draft.state == "draft":
+            audio.carry_audio(live, draft, actor=actor)
+            if "publication_clearance" not in draft.validation_evidence:
+                now = timezone.now()
+                with transaction.atomic():
+                    current = Revision.objects.select_for_update().get(pk=draft.pk)
+                    if current.state != "draft" or current.content_sha256 != draft.content_sha256:
+                        raise CommandError("Clone changed while clearing it; review the current draft.")
+                    current.access_policy = {**current.access_policy, "video": "deny"}
+                    current.save()
+                    self.approve_rights(actor, live, current, evidence_ref, now, formats={"reader", "audio"})
+                    self.record_clearance(actor, live, current, evidence_ref, now, carried={"audio": evidence_ref},
+                                          basis="owner_authorized_public_domain_term_evidence_rollback_film")
+            if draft.assets.filter(kind__in=["video", "video_captions"]).exists():
+                raise CommandError(f"The draft {draft.id} still carries film assets; it is left unpublished for review.")
+            audio.verify_carried_audio(live, draft)
+        draft.refresh_from_db()
+        self.emit({"status": "staged", "phase": "rollback-film", "edition_id": str(edition.id), "revision_id": str(draft.id),
+            "state": draft.state, "content_sha256": draft.content_sha256, "source_revision_id": str(live.id),
+            "evidence_ref": evidence_ref, "asset_sha256": {str(a.id): a.sha256 for a in draft.assets.filter(state="ready")},
+            "browser_checks_required": self.required_checks(draft),
+            "audio": [{"unit_id": str(a.unit_id), "asset_id": str(a.id), "sha256": a.sha256, "duration_ms": a.duration_ms}
+                      for a in draft.assets.filter(kind="audio_chapter").order_by("unit__ordinal")]})

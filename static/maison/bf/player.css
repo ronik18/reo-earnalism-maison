@@ -171,6 +171,8 @@ body:has(#persistent-media .pl-full)>footer{order:3}
 .pl .pl-cloth-film{padding:40px}
 .pl .pl-screen{position:relative;z-index:1;aspect-ratio:16/9;overflow:hidden;background:var(--pl-cloth);border:1px solid var(--pl-gold-on);outline:1px solid rgba(233,210,154,.45);outline-offset:8px;box-shadow:0 36px 70px -26px rgba(0,0,0,.8);border-radius:2px;color:var(--pl-paper)}
 .pl .pl-screen video,.pl .pl-screen iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:var(--pl-binding-deep);object-fit:contain}
+.pl .pl-screen>.film-stage{position:absolute;inset:0}.pl .pl-screen>.film-stage>video,.pl .pl-screen>.film-stage>iframe{position:absolute;inset:0}
+.pl.pl .episode-overlays button,.pl.pl .episode-overlays .button,.pl.pl .episode-overlays .button:hover,.pl.pl .episode-overlays button:hover{min-height:44px;padding:8px 16px;color:#fff !important;background:rgba(0,0,0,.6) !important;border:1px solid #fff;text-shadow:none}.pl.pl .episode-overlays .episode-countdown button[aria-pressed=true]{background:#fff;color:#000}
 .pl .pl-screen video::cue{background:rgba(10,3,6,.78);color:#FBF6EC;font:500 1.25rem/1.4 'DM Sans','Noto Sans Bengali',system-ui,sans-serif}
 .pl .pl-still{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5%;padding:0 7%;background:linear-gradient(90deg,rgba(42,8,18,.55),rgba(42,8,18,.1))}
 .pl .pl-still:not(:has(img)){grid-template-columns:minmax(0,1fr)}

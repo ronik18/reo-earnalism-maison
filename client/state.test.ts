@@ -523,6 +523,7 @@ test("Checkout reflects server terminal states without granting pending or refun
 import "./media-state.test.ts";
 import "./player-ui-state.test.ts";
 import "./story-state.test.ts";
+import "./episodes.test.ts";
 
 import { checkoutReturnPath } from "./commerce-state";
 test("Checkout retains exact content return in the shared English journey", () => {

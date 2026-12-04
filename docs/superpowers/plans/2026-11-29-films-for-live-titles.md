@@ -1,5 +1,12 @@
 # Films for the live Read/Listen titles: Implementation and Production Plan
 
+> **Superseded for films (amended 1 Dec 2026).** The owner's answer 2 on the episodic films design (30 Nov 2026) was "Switch now", recorded as: "paid film runs under the 29 Nov films plan pause, and anything that fits is reused. বিচারক gets a new episodic film on its ElevenLabs narration later." (`docs/OWNER_TASKS.md`, "Owner answers on the episodic films design").
+> - This plan is **superseded for films** by `docs/superpowers/specs/2026-11-30-episodic-films-design.md` (design §9) and its plan `docs/superpowers/plans/2026-12-01-episodic-films.md`.
+> - **Paid film runs under this plan are paused** until the episodic films pilot (that plan's Task 21) is owner-approved. Nothing below starts a paid stage.
+> - **Reusable inputs carry over** at 0 CU, where they fit: the world bibles and their look-books (`lookbook-check`); anchor specs, peak lists and music briefs (for example `thakurda/specs/stills-film-01-anchors.json`, `peaks.json`, `music-film-01.json`); and stills already made and owner-picked, adopted with `eav adopt` where an approved shot plan matches (`references/film-recipe.md:343-363`, as cited in design answer 2).
+> - **Not reused as they stand:** Parler-timed shot plans (for example `thakurda/specs/shot-plan-pilot/*`). They are re-timed on the owner-approved ElevenLabs narration, because their cut points sit on Parler's measured pauses.
+> - The text below is kept unchanged as the record of this plan as approved.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task by task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Make one owner-reviewable audiobook film (stills with slow camera glides, Earnalism Voice narration, score, subtitles, film score ≥ 80) for every LIVE Read/Listen title that has none. These are the 13 recast Bengali Tagore stories, **The Hungry Stone** (edition `793553c3-b137-481d-9d27-8aa309a9373e`) and **The Selfish Giant** (edition `55a3f5e3-f713-40b2-a873-942cd97bb1b7`). বিচারক is done and is skipped. Films stay private until the owner reviews them. They reach the edition's Watch only after the owner approves, the title's video clearance exists, and the owner instructs it.

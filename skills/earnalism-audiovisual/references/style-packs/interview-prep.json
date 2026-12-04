@@ -1,0 +1,143 @@
+{
+  "schema": "eav.style-pack/1",
+  "id": "interview-prep",
+  "version": "1",
+  "label": "Interview preparation",
+  "classifier": {
+    "source_kinds": [
+      "maison_export",
+      "text",
+      "series"
+    ],
+    "cues": {
+      "bn": [
+        "প্রশ্ন",
+        "উত্তর",
+        "সাক্ষাৎকার",
+        "চাকরি"
+      ],
+      "en": [
+        "question:",
+        "answer:",
+        "interview",
+        "tell me about",
+        "how would you",
+        "candidate"
+      ]
+    },
+    "features": {
+      "dialogue_share": 0.5,
+      "year_mentions": 0.0,
+      "question_share": 3.0,
+      "citations": 0.0,
+      "cue_hits": 2.0
+    }
+  },
+  "visual": {
+    "prompt_prefix": "Modern office and meeting-room scenes, soft window light, slate blue and warm grey palette, calm medium framing, smooth wood and fabric texture.",
+    "anchors": {
+      "palette": "slate blue, warm grey, soft white",
+      "light": "soft window light",
+      "framing": "calm medium shots, steady eye level",
+      "texture": "smooth wood and fabric"
+    }
+  },
+  "pacing": {
+    "shot_seconds_hint": [
+      3.0,
+      5.0
+    ],
+    "transitions": [
+      "cut",
+      "dissolve"
+    ],
+    "pauses": {
+      "sentence": 0.45,
+      "comma": 0.22,
+      "paragraph": 0.9
+    }
+  },
+  "voices": {
+    "narrator": {
+      "bn": [
+        "coach",
+        "friendly",
+        "clear"
+      ],
+      "en": [
+        "coach",
+        "friendly",
+        "clear"
+      ]
+    },
+    "roles": {
+      "protagonist": [
+        "confident",
+        "adult"
+      ],
+      "elder": [
+        "calm elder"
+      ],
+      "child": [
+        "young"
+      ],
+      "antagonist": [
+        "firm",
+        "adult"
+      ]
+    }
+  },
+  "score": {
+    "palette": {
+      "calm": {
+        "instrumentation": "soft piano with light harp",
+        "tempo_bpm": 72,
+        "mode": "ionian",
+        "tonic": "C"
+      },
+      "happy": {
+        "instrumentation": "bright piano phrases",
+        "tempo_bpm": 100,
+        "mode": "mixolydian",
+        "tonic": "G"
+      },
+      "sad": {
+        "instrumentation": "slow piano",
+        "tempo_bpm": 58,
+        "mode": "aeolian",
+        "tonic": "A"
+      },
+      "anger": {
+        "instrumentation": "steady low piano",
+        "tempo_bpm": 88,
+        "mode": "dorian",
+        "tonic": "D"
+      },
+      "fear": {
+        "instrumentation": "sparse harp",
+        "tempo_bpm": 62,
+        "mode": "phrygian",
+        "tonic": "E"
+      },
+      "surprise": {
+        "instrumentation": "quick piano phrase",
+        "tempo_bpm": 108,
+        "mode": "lydian",
+        "tonic": "F"
+      },
+      "disgust": {
+        "instrumentation": "muted piano",
+        "tempo_bpm": 68,
+        "mode": "dorian",
+        "tonic": "B"
+      }
+    },
+    "anchor": "light piano and harp, steady and encouraging, a short recurring motif",
+    "edges": {
+      "recap_bed_s": 10.0,
+      "cliffhanger_sting_s": 2.0,
+      "end_sting_s": 3.5
+    },
+    "route": "vcsl"
+  }
+}

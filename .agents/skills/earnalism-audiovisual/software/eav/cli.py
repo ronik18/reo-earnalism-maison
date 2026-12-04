@@ -12,6 +12,14 @@
                          [--film N | --reel N] [--spec <spec.json>] [--clause "..."]
                          (narration/stills forecast over 3600 s: built as chunks <id>-c<i>of<n>, each
                           its own job of <= 3600 s; the caps are checked once for the sum)
+  python3 -m eav.cli job <stills|film_clips> --root <dir> --rates <rates.json> --film N --film-wide
+                         --job-id <slug>-<kind>-fNN   (ONE job for the whole film: every scene's
+                         specs/<scene>.<kind>.json composed into jobs/<job id>.spec.json, keys <scene>-<n>; built
+                         once every scene is ready; or --spec with "scenes": [...]; the row lists the scenes)
+  python3 -m eav.cli job <stills|film_clips> ... --job-id <slug>-<kind>-fNN-rN --within-reserve <estimate sha256>
+                         (orchestrate's automatic film-level fix: refused with exit 3, nothing built or reserved, unless
+                         the owner decided that estimate and the whole forecast fits the reserve it recorded, less what
+                         the film's other fix jobs used; tested under the ledger lock; stills -r1/-r2, film_clips -r1)
   python3 -m eav.cli job sfx --root <dir> --rates <rates.json> [--film N] --spec <sfx.json> [--job-id <id>]
                          ({"sfx": {"<name>": "<search words>"}}: a CPU-only Colab job (its forecast CU is the CPU rate times its hard stop) that fetches CC0 or
                          author-released public-domain sounds from Wikimedia Commons into sfx/<job>/ with licences.json;
@@ -48,13 +56,31 @@
                          film/film-NN/shots/<scene>.timing.json; each clause boundary's pause is matched to its
                          punctuation by position, unpunctuated breaths stay inside their clauses, and a boundary
                          with no pause near its words stops)
+  python3 -m eav.cli episodes --root <dir> --film N --plan
+                         (3-5 minute episodes on scene ends, acts from chapter headings: film/film-NN/episodes.plan.json;
+                         film --shots then writes film.episodes.json, bundle-film carries it; refused once the owner
+                         approved the plan)
+  python3 -m eav.cli episodes --root <dir> --film N --score
+                         (the episode score E1-E4, gate 80: quality/episodes-NN.json from the cut, the shot plans, the shot
+                         scores and root's turn review; writes quality/episode-review-request-NN.json for root)
+  python3 -m eav.cli episodes --root <dir> --film N --approve --by <owner> --quote "<words>" [--accept-episode-score <n>]
+                         (the owner's ONE approval per title: records episodes/owner_approved bound to the mp4, film.episodes.json,
+                         the shot score report, the episode score and the spend; refuses on any stale hash or a film score
+                         below 80 not accepted; orchestrate never runs it)
+  python3 -m eav.cli episodes --root <dir> --film N --supersede --by <owner> --reason "<why>"
+                         (the owner withdraws that approval so the film may be re-planned)
+  python3 -m eav.cli shot-score --root <dir> --film N [--scene ID] | --request --kind stills|film_clips |
+                         --fix-spec --kind stills|film_clips --round N
+                         (the 0-100 shot score, pass 75: quality/shots/<scene>.json from the gates and root's adherence
+                         review; --request writes the contact sheets and review requests root answers; --fix-spec writes
+                         specs/fNN.<kind>-rN.json with only the shots to regenerate; free CPU, nothing is spent)
   python3 -m eav.cli film-estimate --root <dir> --film N --rates <rates.json> [--candidates 1|2|3]
                          [--wan-res 896x512] [--record --by <owner> --quote "<words>"]
                          (read-only: the film's R1-minimum plan priced batched; Modal within the title's remaining
                          cap, the rest in Colab CU against the title and month caps; --record is the owner's)
   python3 -m eav.cli scene-voice <narration job> --root <dir> --film N [--rates <rates.json>]
-                         (owner-approved Parler narration: the film's current job, freshly scored >= 80, named with
-                         its takes in docs/OWNER_TASKS.md; every scene sliced from the Listen track with a 0.85 s
+                         (owner-approved narration, any engine the quality gate holds: the film's current job, freshly
+                         scored >= 80, named with its takes in docs/OWNER_TASKS.md; every scene sliced from the Listen track with a 0.85 s
                          lead-in and a 2 s tail into film/film-NN/voice/<scene>.wav, its manifest and timing)
   python3 -m eav.cli job film_clips --root <dir> --rates <rates.json> --resume <job_id> [--from <partial download>]
                          (reserves the rest of a job a hard stop cut short, then writes its resume notebook)
@@ -275,7 +301,7 @@ The 60 CU title cap is lifetime (title-caps.json pinned at init, or beside/above
 the 100 CU cap is per calendar month; both are Colab-only.
 Modal (the one route: modal-request, the modal-jobs workflow, modal-run): modal_month_cap_usd of rates.json
 (US$42.50) per UTC month shared by every title, and modal_title_cap_usd (US$6) per title over its whole life (a
-title's modal_title_cap_usd_overrides entry replaces it: US$7 for atithi, samapti and megh-o-roudra), in
+title's entry replaces it, for the titles named in rates.json modal_title_cap_usd_overrides), in
 dollars only; both are read from --rates or the rates.json beside the ledger and never defaulted. Modal runs
 narration, stills, music, film_clips, retouch and edit (the last three on the GPU their build manifest prefers).
 """
@@ -296,10 +322,11 @@ import zlib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path, PureWindowsPath
 
+from . import languages
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
-from . import adopt, calibrate, cliptouch, cue, facegate, glide, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotplan, touchup, voicecheck
-from . import (cast, eleven, monthplan, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, narration_join, preview,
-               quality, social)
+from . import adopt, calibrate, cliptouch, compose, cue, facegate, glide, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotplan, touchup, voicecheck
+from . import (adherence, cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, monthplan,
+               narration_join, preview, quality, shotscore, social)
 from .record import Record, sha256_file
 from .text import estimate_seconds, sentences
 from .voice import CONTINUOUS, EXPRESSIVE, _segments, _style, block_parts, unit_anchors, voice_units
@@ -307,7 +334,7 @@ from .voice import CONTINUOUS, EXPRESSIVE, _segments, _style, block_parts, unit_
 PROG = "python3 -m eav.cli"
 ROSTER = (Path(__file__).resolve().parents[3] / "earnalism-audiobook-go-live" / "references"
           / "final-voice-roster.json")
-STORY_PROFILE = {"en": "en_tisha", "bn": "bn_arnav"}
+STORY_PROFILE = {c: languages.story_profile(c) for c in languages.codes()}   # references/languages.json
 STORYTELLER_ROSTER = Path(__file__).resolve().parents[2] / "references" / "storyteller-voices.json"
 OWNER_SELECTED = "OWNER_SELECTED"
 AUDITION_TARGET = "audition"
@@ -429,6 +456,14 @@ def _refuse_done(rec, ledger, job_id, kind, fix_of=None) -> None:
                f"Ask the owner before any re-run, and give it a new fix id: {hint}")
 
 
+def _chunk_groups(ids) -> list:
+    """The group ids whose chunks <group>-c1of<n>..<group>-c<n>of<n> are ALL among `ids` (a build is all or nothing,
+    so a group with a chunk missing was never built)."""
+    have = set(ids)
+    found = {m.group(1): int(m.group(3)) for i in have for m in [re.fullmatch(r"(.+)-c(\d+)of(\d+)", str(i))] if m}
+    return [g for g, n in sorted(found.items()) if all(f"{g}-c{k}of{n}" in have for k in range(1, n + 1))]
+
+
 def _require_fix_base(rec, ledger, job_id) -> None:
     """Owner, 29 Nov 2026: -r1 means a fix. A new -rN id needs an earlier job of its base (the id without -rN, or
     with -r(N-1)) on the ledger or in record.json; historical ids are left as they are."""
@@ -437,6 +472,7 @@ def _require_fix_base(rec, ledger, job_id) -> None:
         return
     title = rec.data["title_slug"]
     ids = [e["job_id"] for e in ledger._load() if e.get("title") == title] + [j["job_id"] for j in _jobs(rec)]
+    ids += _chunk_groups(ids)   # a first attempt built as chunks -c1ofN..-cNofN is its group's id, the fix base
     if budget.earlier_attempt(job_id, ids) is None:
         base, n = lineage
         looked = " or ".join(budget.first_attempts(job_id)
@@ -445,6 +481,49 @@ def _require_fix_base(rec, ledger, job_id) -> None:
                    f"or in {rec.root / 'record.json'}. {budget.FIRST_ATTEMPT_RULE}. Nothing was built or reserved.",
                    f"Build the first attempt as --job-id {budget.first_attempt_id(job_id)}; name a fix -rN only "
                    "after its earlier job exists")
+
+
+def _require_within_reserve(rec, ledger, args, kind, spec, units) -> None:
+    """`job --within-reserve <estimate sha256>` (orchestrate's automatic fix job, owner answer 3 of 30 Nov 2026): Stop
+    (exit 3, nothing built or reserved) unless ALL of these hold, tested again here under the ledger lock whatever the
+    scan that named the job saw:
+    - the id is the film-level fix lineage <slug>-<kind>-f<NN>-r<N> of THIS film (no tail), N within budget.FIX_ROUNDS,
+      and the job binds scenes of the film ("scenes", not one "scene");
+    - the owner decided the estimate with this sha256 for this film (film_estimate/owner_decided) and recorded its
+      reserve;
+    - the whole forecast (every chunk and session summed: a fix is never split to fit) is no more than the recorded
+      reserve's CU less what the film's other fix jobs used (budget.reserve_used: settled units, the forecast of the
+      open ones, Modal jobs by their forecast CU and rows in US$; the record's own jobs count too if the ledger lost
+      them)."""
+    slug, film_no = rec.data["title_slug"], args.film
+    job_id = spec.get("job_id") or ""
+    lineage = budget.fix_lineage(job_id)
+    stop = lambda why, code=3: Stop(f"Refused: {job_id or 'this job'} is not an automatic fix inside the reserve: {why}. "
+                                    "Nothing was built or reserved.", "The owner decides; orchestrate names a film-level "
+                                    "fix only inside the recorded reserve", code=code)
+    if kind not in budget.FIX_ROUNDS or lineage is None \
+            or job_id != f"{budget.film_job_id(slug, kind, film_no)}-r{lineage[1]}":
+        raise stop(f"only {budget.film_job_id(slug, kind or 'stills', film_no)}-r<N> of film {film_no} is a film-level fix id")
+    if not 1 <= lineage[1] <= budget.FIX_ROUNDS[kind]:
+        raise stop(f"{kind} has {budget.FIX_ROUNDS[kind]} automatic fix round(s); -r{lineage[1]} is the owner's")
+    if "scenes" not in spec or spec.get("scene"):
+        raise stop("a film-level fix binds the film's scenes (\"scenes\")")
+    decision = next((e for e in reversed(rec.data["events"])
+                     if e["stage"] == "film_estimate" and e["result"] == "owner_decided"
+                     and e["detail"].get("film") == film_no
+                     and e["detail"].get("estimate_sha256") == args.within_reserve), None)
+    if decision is None:
+        raise stop(f"no owner decision (film_estimate/owner_decided) on the estimate {str(args.within_reserve)[:12]} "
+                   f"of film {film_no}")
+    reserve = recorded_reserve(decision)
+    if reserve is None:
+        raise stop("the owner's decision records no usable reserve")
+    ids = budget.film_job_ids(slug, film_no)
+    used = budget.reserve_used(ledger, slug, ids, {j["job_id"]: j["forecast_units"] for j in _jobs(rec)})
+    if units > reserve["cu"] - used["cu"] + 1e-9:
+        raise stop(f"reserve used: this job forecasts {units:.2f} CU (all of it, never split) and the film's recorded "
+                   f"reserve is {reserve['cu']:.2f} CU with {used['cu']:.2f} CU used by its fix jobs "
+                   f"({max(reserve['cu'] - used['cu'], 0.0):.2f} left)")
 
 
 def _cap_note(ledger, title) -> str:
@@ -555,6 +634,8 @@ def _jobs(rec) -> list:
                     "style": details.get(jid, {}).get("voice_style"),
                     "voice": details.get(jid, {}).get("voice"),
                     "scene": details.get(jid, {}).get("scene"),   # the scene a cinematic job is bound to
+                    # a film-wide stills or film_clips job: every scene it binds (and then no "scene")
+                    "scenes": details.get(jid, {}).get("scenes"),
                     "via": details.get(jid, {}).get("via", "colab"),   # "modal" only on a record from the retired HTTPS route
                     "notebook": rec.root / a["path"] if colab else None,
                     "inputs_zip": rec.root / m["inputs_zip"] if colab else None,
@@ -673,7 +754,10 @@ def _unit_texts(rec, target) -> dict:
     m = re.fullmatch(r"film-0*([1-9][0-9]*)", str(target or ""))
     if not m:
         return {}
-    plan = _plan(rec)
+    try:
+        plan = _plan(rec)
+    except Stop:
+        return {}
     films = plan["plan"]["films"]
     n = int(m.group(1))
     if n > len(films):
@@ -1130,7 +1214,17 @@ def _measured_track(rec, units, job, out: Path):
                  for u in units]
         room = summary["expressive"]["room_tone"]
     tidied = {}
-    timing = film.narration_track(units, wav_dir, out, room=room, tidied=tidied)
+    take_room = None
+    if not room and any("gap_after" in r for r in rows.values()):
+        # an ElevenLabs v2 job: one continuous take, with §7 room-tone seams where a take seam is a unit edge
+        try:
+            take_room = jobunits.room_tone(summary, rec.root)
+        except ValueError as e:
+            raise Stop(f"the room tone of {job['job_id']} cannot be used: {e}",
+                       "Fix the room_tone of its take manifest cast, or drop it for the default")
+        timing = jobunits.take_track(units, rows, wav_dir, out, take_room)
+    else:
+        timing = film.narration_track(units, wav_dir, out, room=room, tidied=tidied)
     provenance = {"method": "eav.film.narration_track", "measured_with": "ffprobe",
                   "narration_job_id": job["job_id"],
                   "wav_sha256": {u["unit_key"]: sha256_file(film.unit_wav(wav_dir, u["unit_key"]))
@@ -1158,6 +1252,12 @@ def _measured_track(rec, units, job, out: Path):
                                      "take_ids": [s.get("take_id") for s in rows[u["unit_key"]]["segments"]]}
                      for u in units if len(rows.get(u["unit_key"], {}).get("segments") or []) > 1
                      and rows[u["unit_key"]].get("segment_gaps_ms")}
+            if take_room:
+                provenance["take_track"] = {
+                    "method": "eav.jobunits.take_track", "room_tone": take_room,
+                    "edge_keep_ms": round(passages.EDGE_KEEP_S * 1000),
+                    "gaps_ms": {u["unit_key"]: rows[u["unit_key"]]["gap_after"] for u in units[:-1]
+                                if (rows.get(u["unit_key"]) or {}).get("gap_after", {}).get("ms")}}
             if seams:
                 provenance["speaker_seams"] = seams
                 provenance["speaker_seams_rule"] = ("room tone joined at take seams inside the unit WAV "
@@ -1277,6 +1377,21 @@ def _expressive(rec, job) -> bool:
     return jobunits.expressive(summary)   # an ElevenLabs job is gated (cast.gated), never expressive
 
 
+def _engine(job) -> str:
+    """The engine of a narration job (a group's too): parler unless its job_target event names another."""
+    return (job or {}).get("engine") or "parler"
+
+
+def _gated(rec, job) -> bool:
+    """The job's takes are held by the quality gate (ElevenLabs plan Task 3): Parler's expressive layer, or an
+    ElevenLabs job (cast.gated: a v2 manifest, or a v1 one). The one gate helper:
+    _quality_state, the import's score and status all ask it. `_expressive` stays for what only Parler's expressive
+    layer does (_measured_track's tidy and levelling, the score's expressive argument)."""
+    # calibration: references/calibration/provenance.json "cli._gated"
+    _, summary = _job_units(rec, job)
+    return jobunits.gated(summary)
+
+
 def _takes_sha256(rec, job, keys, actual=False) -> dict:
     """unit_key -> sha256 of the take the mix uses now (redone takes included): as recorded at
     import (cheap: next/status), or of the files on disk (actual: the gates)."""
@@ -1290,6 +1405,12 @@ def _takes_sha256(rec, job, keys, actual=False) -> dict:
             out[k] = None
             continue
         out[k] = sha256_file(p) if actual else recorded.get(_rel(rec, p))
+    # an ElevenLabs v2 job's spoken frames count too (ruling 30 Nov): a frame redo voids an approval
+    for kind, f in eleven_import.frames_in_use(sys.modules[__name__], rec, job).items():
+        audio = (f.get("post") or {}).get("audio") or f["audio"]
+        want = (f.get("post") or {}).get("audio_sha256") or f["audio_sha256"]
+        p = rec.root / audio
+        out[f"frame:{kind}"] = (sha256_file(p) if p.is_file() else None) if actual else want
     return out
 
 
@@ -1316,6 +1437,63 @@ def _redo_history(rec, job):
     return rounds, pending
 
 
+def _redo_cap(job) -> dict:
+    """apply_redo_history's cap for the job: a Parler unit is redone MAX_REDO_ROUNDS times; an ElevenLabs line is a
+    take, and eleven reserve --redo refuses a fourth (eleven.MAX_ROUND takes = eleven.REDO_ROUNDS redo rounds)."""
+    if _engine(job) == "parler":
+        return {}
+    return {"max_rounds": eleven.REDO_ROUNDS,
+            "reason": f"take cap reached ({eleven.MAX_ROUND} takes): the owner listens"}
+
+
+def _take_manifests(rec, job) -> list:
+    """The take manifests (v1 or v2) an ElevenLabs job's takes are in now, oldest first: its own, then its live redo
+    jobs' (a redo job's take replaces the one with the same id). [] for a Parler job or a group."""
+    if job is None or job.get("kind") != "narration" or job.get("redo") or job.get("chunk") or job.get("of") \
+            or job.get("inputs_zip") or job.get("adopted") or not job.get("manifest"):
+        return []
+    out = []
+    jobs = [job] + sorted((j for j in _jobs(rec) if j["redo"] and j["redo"]["source_job_id"] == job["job_id"]
+                           and j["imported"] and not j["retired"]), key=lambda j: j["order"])
+    for j in jobs:
+        data = jobunits.manifest_data(j["manifest"]) if j.get("manifest") and not j.get("inputs_zip") else None
+        if data is None or data.get("schema") not in (jobunits.V1, jobunits.V2):
+            break
+        out.append(data)
+    return out
+
+
+def _voicecheck_state(rec, job) -> dict:
+    """The voicecheck of the takes of an ElevenLabs v2 job as it stands (jobunits.voicecheck_state): a take that
+    failed and was not accepted after listening holds the gate. Nothing to gate for Parler and v1 jobs."""
+    return jobunits.voicecheck_state(_take_manifests(rec, job) if _engine(job) != "parler" else [])
+
+
+def _pause_units(rec, job) -> set:
+    """The units of an ElevenLabs job that may hold the longer tagged silence (jobunits.pause_units): a pause tag
+    inside their words in the take script, or opening one of the film's headings."""
+    manifests = _take_manifests(rec, job)
+    if not manifests:
+        return set()
+    rows, _ = _job_units(rec, job)
+    headings = []
+    try:
+        plan = _plan(rec)
+        m = re.fullmatch(r"film-0*([1-9][0-9]*)", str(job.get("target") or ""))
+        for sc in plan["plan"]["films"][int(m.group(1)) - 1]["scenes"] if m else []:
+            headings += list(_scene_text(sc, plan["language"])[1])
+    except (Stop, OSError, KeyError, IndexError, ValueError):
+        headings = []
+    return jobunits.pause_units(manifests, rec.root, rows, headings)
+
+
+def _score_hint(job, r, redo=True) -> str:
+    """The command that scores a job again: Parler's builds its redo jobs with --rates/--redo; an ElevenLabs job has
+    no such builder (its redo is eleven reserve --redo, printed with the flagged lines)."""
+    return (f"{PROG} score {job['job_id']} {r}"
+            + (" --rates <rates.json>" + (" --redo" if redo else "") if _engine(job) == "parler" else ""))
+
+
 def _holders(rec, job, keys) -> dict:
     """unit_key -> the job or chunk whose take it is (what --redo-units names)."""
     return {k: next((c["job_id"] for c in job["chunks"]
@@ -1324,13 +1502,44 @@ def _holders(rec, job, keys) -> dict:
 
 
 def _redo_specs(rec, job, result) -> list:
-    """[(chunk id, [unit keys])]: one --redo-units per chunk holding redo lines."""
+    """[(chunk id, [unit keys])]: one --redo-units per chunk holding redo lines (a Parler job; an ElevenLabs job's
+    redo is a take, _redo_commands)."""
+    if _engine(job) != "parler":
+        return []
     keys = quality.redo_keys(result)
     holder = _holders(rec, job, keys)
     return [(c, [k for k in keys if holder[k] == c]) for c in dict.fromkeys(holder[k] for k in keys)]
 
 
+def _eleven_redo_commands(rec, job, result) -> list:
+    """The ElevenLabs redo of the flagged lines (ElevenLabs plan Task 3): a take is voiced again, never a unit. For
+    each take holding a line to redo, `eleven reserve --redo <take_id>=owner:score-<flagged categories>`, then the
+    redo import (import-take --manifest ... --redo-of <job>). A v1 job (one take per scene, no per-take record) has
+    no redo route: [] (the lines go to the owner's listen)."""
+    rows, _ = _job_units(rec, job)
+    takes = {}
+    for f in result["flagged"]:
+        if f["unit_key"] not in quality.redo_keys(result) or f.get("redo_rounds", 0) >= eleven.REDO_ROUNDS:
+            continue   # a line at the take cap is the owner's listen (eleven reserve --redo would STOP)
+        cats = {x["category"] for x in f["flags"]}
+        for seg in (rows.get(f["unit_key"]) or {}).get("segments") or []:
+            if seg.get("take_id"):
+                takes.setdefault(seg["take_id"], set()).update(cats)
+    if not takes:
+        return []
+    redo = " ".join(f"--redo {t}=owner:score-{'+'.join(sorted(c))}" for t, c in sorted(takes.items()))
+    m = re.fullmatch(r"film-0*([1-9][0-9]*)", str(job["target"] or ""))
+    film = f"film-{int(m.group(1)):02d}" if m else "<film-NN>"
+    return [f"{PROG} eleven reserve --ledger <elevenlabs-ledger.json> --plan <takes-plan.json> --scripts <scripts> "
+            f"--remaining <credits left> {redo}; generate and settle each, download it over its old file, then "
+            f"{PROG} import-take {film} --root {rec.root} --manifest <takes-plan.json> --scripts <scripts> "
+            f"--audio <audio> --engine elevenlabs --model eleven_v3 --eleven-ledger <elevenlabs-ledger.json> "
+            f"--redo-of {job['job_id']}"]
+
+
 def _redo_commands(rec, job, result) -> list:
+    if _engine(job) != "parler":
+        return _eleven_redo_commands(rec, job, result)
     return [f"{PROG} job narration --root {rec.root} --rates <rates.json> --redo-units {c}:{','.join(ks)}"
             for c, ks in _redo_specs(rec, job, result)]
 
@@ -1341,23 +1550,55 @@ def _latest_quality(rec, job_id):
                  and e["result"] == "scored" and e["detail"].get("job_id") == job_id), None)
 
 
+def _voicecheck_refusal(cmd, job, st, r) -> None:
+    """Refuse (exit 5) an ElevenLabs job with a take whose voicecheck failed and the owner did not accept after
+    listening (design §9.1): --accept-score never waives it; the take is voiced again, or the owner's --accept
+    (import-take, recorded) says it was heard."""
+    failed = ((st or {}).get("voicecheck") or {}).get("failed")
+    if failed:
+        listing = "; ".join(f"{f['take_id']} ({', '.join(f['failures'])})" for f in failed[:8])
+        raise Stop(f"QC failure: {cmd}: voicecheck failed on {len(failed)} take(s) of {job['job_id']}: {listing}",
+                   "Voice each again (eleven reserve --redo <take_id>=<codes>, then import-take --manifest "
+                   f"<takes-plan.json> --redo-of {job['job_id']}), or after the owner listens import it with "
+                   "--accept <take_id>=\"<reason>\"", code=5)
+
+
+# The one writer of a quality/accepted event is _quality_gate (the owner's --accept-score); it records `command` (the
+# command that ran it) and `by`. Only an event with one of these commands and exactly this `by` counts as the owner's
+# acceptance; any other event of that name (planted, hand-edited, from another tool) is ignored.
+QUALITY_ACCEPT_BY = "owner (--accept-score)"
+QUALITY_ACCEPT_COMMANDS = re.compile(r"film film-\d+|bundle-audio|preview|bundle-audio --narration-only(?: --review)?")
+
+
+def _owner_accept_event(e) -> bool:
+    """True for a quality/accepted event written by the owner's --accept-score (_quality_gate): a known command and `by`."""
+    d = e.get("detail")
+    if not isinstance(d, dict):
+        return False
+    c = d.get("command")
+    return d.get("by") == QUALITY_ACCEPT_BY and isinstance(c, str) and QUALITY_ACCEPT_COMMANDS.fullmatch(c) is not None
+
+
 def _quality_state(rec, job, actual=False):
-    """None for a job that is not expressive (never gated); else {event, fresh, score, passed,
-    accepted, result (the scored json with the redo history applied now), digest}."""
-    if not _expressive(rec, job):
+    """None for a job the quality gate does not hold (_gated: Parler's expressive layer or an ElevenLabs job); else
+    {event, fresh, score, passed, accepted, result (the scored json with the redo history applied now), digest,
+    voicecheck (an ElevenLabs v2 job's takes: {takes, failed, ran, words_not_run}; no failed take is the gate's)}.
+    `passed` needs a fresh score of at least QUALITY_MIN and no take whose voicecheck failed unaccepted."""
+    if not _gated(rec, job):
         return None
     rows, _ = _job_units(rec, job)
     digest = _takes_digest(_takes_sha256(rec, job, list(rows), actual))
     d = _latest_quality(rec, job["job_id"])
     st = {"event": d, "digest": digest, "fresh": bool(d) and d.get("takes_set_sha256") == digest,
-          "score": d.get("score") if d else None, "result": None, "accepted": False}
-    st["passed"] = st["fresh"] and quality.passed(st["score"])
+          "score": d.get("score") if d else None, "result": None, "accepted": False,
+          "voicecheck": _voicecheck_state(rec, job)}
+    st["passed"] = st["fresh"] and quality.passed(st["score"]) and not st["voicecheck"]["failed"]
     if st["fresh"]:
         try:
-            st["result"] = quality.apply_redo_history(_json(rec.root / d["path"]), *_redo_history(rec, job))
+            st["result"] = quality.apply_redo_history(_json(rec.root / d["path"]), *_redo_history(rec, job), **_redo_cap(job))
         except (OSError, ValueError, KeyError):
             st["fresh"] = st["passed"] = False
-        st["accepted"] = any(e["stage"] == "quality" and e["result"] == "accepted"
+        st["accepted"] = any(e["stage"] == "quality" and e["result"] == "accepted" and _owner_accept_event(e)
                              and e["detail"].get("job_id") == job["job_id"]
                              and e["detail"].get("takes_set_sha256") == digest
                              and e["detail"].get("score") == st["score"] for e in rec.data["events"])
@@ -1377,7 +1618,7 @@ _WITHDRAWN = re.compile(r"\s*-\s*withdrawn:\s*(.*)")   # the owner's record: "  
 
 def _owner_approval(root, job_id: str, digest: str) -> dict:
     """The one definition of "the owner approved these takes" (scene-voice refusals 4 and 5), shared by the gate
-    (_approved_take_set) and the cheap status reading (_parler_voice). Reads only:
+    (_approved_take_set) and the cheap status reading (_approved_voice). Reads only:
     {owner: the owner's record or None, line_ok: a line names job_id (whole id) with digest[:12], line_names: a line
     names job_id at all, file: maison/narration-only-approval.json exists, file_digests: the takes_set_sha256 it names
     for job_id (None when unreadable), ok: line_ok and (no file, or the file names exactly [digest]), exists: an
@@ -1428,13 +1669,41 @@ def _recorded_qc_accepted(rec, job_id: str, digest: str, keys: set) -> set:
     return out
 
 
+def _require_v2_listen(rec, cmd: str, job_id: str, digest: str) -> None:
+    """A non-Parler (ElevenLabs) narration is cut into scene voices only on maison/narration-only-approval.json of
+    schema v2 with owner_listen.listened_in_full true that names this job with the full takes digest (design §10;
+    review of ElevenLabs Tasks 3-4, I2). An owner-record line, a v1 file or a v2 file without the full listen is
+    refused. The bundle checks the rest of the file (mix hash, score bed, frames); this reads what scene-voice needs."""
+    from eav import narration_bundle
+    rel, v2 = narration_bundle.APPROVAL_REL, narration_bundle.APPROVAL_SCHEMA_V2
+    fix = (f"The owner's v2 approval: {rel} (schema {v2}, jobs [{job_id}: takes_set_sha256 {digest}], "
+           f"owner_listen.listened_in_full true after listening to the whole {PROG} bundle-audio --review file); "
+           "never written for the owner")
+    doc = narration_bundle._read_approval(rec)
+    if doc is None:
+        raise Stop(f"{cmd}: {job_id} is an ElevenLabs narration: it needs the owner's v2 approval, and {rel} is "
+                   f"missing or unreadable (a line in {OWNER_RECORD} alone never releases it)", fix)
+    if doc.get("schema") != v2:
+        raise Stop(f"{cmd}: {rel} has schema {doc.get('schema')!r}; an ElevenLabs narration needs {v2} "
+                   "(a v1 approval records no full listen)", fix)
+    listen = doc.get("owner_listen")
+    if not isinstance(listen, dict) or listen.get("listened_in_full") is not True:
+        raise Stop(f"{cmd}: {rel} has no owner_listen.listened_in_full true: the owner approves an ElevenLabs "
+                   "narration only after listening to the whole file", fix)
+    named = [j.get("takes_set_sha256") for j in doc.get("jobs") or [] if isinstance(j, dict) and j.get("job_id") == job_id]
+    if named != [digest]:
+        raise Stop(f"{cmd}: {rel} names {job_id} with takes {named or None}, not the current takes {digest}", fix)
+
+
 def _approved_take_set(rec, job_id: str, film: int, accept_qc=None) -> dict:
-    """The owner-approved Parler take set a film's scene voices are cut from (scene-voice, owner decision C,
-    30 Nov 2026): {job, digest, score, quality_path}. Refuses (exit 2, or 5 for a score below the gate) unless
-    job_id is the film's current narration, expressive, freshly scored at QUALITY_MIN or more on the actual takes
-    (redone units included), quality/<job>.json names the same takes_set_sha256, the owner's record has a line
-    with the job id and the digest's first 12 hex, and maison/narration-only-approval.json, when it exists,
-    names this job with the full digest. Nothing is written."""
+    """The owner-approved take set a film's scene voices are cut from (scene-voice, owner decision C, 30 Nov 2026;
+    any engine whose narration the quality gate holds: Parler's expressive layer or ElevenLabs takes): {job, digest,
+    score, quality_path}. Refuses (exit 2, or 5 for a score below the gate or a failed voicecheck) unless job_id is
+    the film's current narration, gated, freshly scored at QUALITY_MIN or more on the actual takes (redone units
+    included) with no take whose voicecheck failed unaccepted, quality/<job>.json names the same takes_set_sha256,
+    the owner's record has a line with the job id and the digest's first 12 hex, no `withdrawn: <job_id>` line
+    names it, and maison/narration-only-approval.json, when it exists, names this job with the full digest.
+    Loudness is the audiobook master's gate, not this one. Nothing is written."""
     from eav import narration_bundle  # lazy, as bundle-audio --narration-only dispatches to it
     target = _film_target(film)
     r = f"--root {rec.root}"
@@ -1447,17 +1716,18 @@ def _approved_take_set(rec, job_id: str, film: int, accept_qc=None) -> dict:
                    f"{PROG} scene-voice {job['job_id']} {r} --film {film}" if job else next_action(rec.root))
     st = _quality_state(rec, job, actual=True)
     if st is None:
-        raise Stop(f"{cmd}: narration {job_id} is not an expressive narration (no quality gate holds its "
-                   "takes): scene voices come only from the owner-approved Parler narration",
+        raise Stop(f"{cmd}: narration {job_id} is not a gated narration (no quality gate holds its "
+                   "takes): scene voices come only from an owner-approved, quality-gated narration",
                    f"Voice {target} with Eleven v4 (split-passages, import-take) instead")
     if not st["fresh"]:
         raise Stop(f"{cmd}: the quality score of {job_id} is "
                    + ("missing" if not st["event"] else
                       f"stale ({st['score']:.1f} was scored on other takes than the current ones)"),
-                   f"{PROG} score {job_id} {r} --rates <rates.json> --redo")
+                   _score_hint(job, r))
+    _voicecheck_refusal(cmd, job, st, r)
     if not st["passed"]:
         raise Stop(f"QC failure: {cmd}: narration quality {st['score']:.1f}/100 of {job_id} is below "
-                   f"{quality.QUALITY_MIN:g}", f"{PROG} score {job_id} {r} --rates <rates.json> --redo", code=5)
+                   f"{quality.QUALITY_MIN:g}", _score_hint(job, r), code=5)
     digest = st["digest"]
     qpath = rec.root / "quality" / f"{job_id}.json"
     try:
@@ -1466,7 +1736,7 @@ def _approved_take_set(rec, job_id: str, film: int, accept_qc=None) -> dict:
         qdigest = None
     if qdigest != digest:
         raise Stop(f"{cmd}: quality/{job_id}.json names takes_set_sha256 {qdigest!r}, not the current "
-                   f"takes {digest}", f"{PROG} score {job_id} {r} --rates <rates.json>")
+                   f"takes {digest}", _score_hint(job, r, redo=False))
     ask = (f"The owner approves the exact current takes first: a line in {OWNER_RECORD} naming {job_id} "
            f"with takes {digest[:12]}; never written for the owner")
     ap = _owner_approval(rec.root, job_id, digest)
@@ -1485,6 +1755,8 @@ def _approved_take_set(rec, job_id: str, film: int, accept_qc=None) -> dict:
                    f"The owner approves the exact current takes first: {narration_bundle.APPROVAL_REL} naming "
                    f"{job_id} with takes_set_sha256 {digest}, and a line in {OWNER_RECORD} naming it with "
                    f"takes {digest[:12]}; never written for the owner")
+    if _engine(job) != "parler":   # design §10: an ElevenLabs job is cut only on the owner's v2 full-listen approval
+        _require_v2_listen(rec, cmd, job_id, digest)
     # Listen's two truncation gates (PR #91 review I1), the bundle's own functions: a line the score flags
     # `truncation` and a qc.narration_suspects unit pass only when the owner accepted them after listening
     # (--accept-qc now, or recorded for exactly these takes by bundle-audio --narration-only or scene-voice)
@@ -1514,10 +1786,18 @@ def _score_job(rec, job) -> dict:
     rows, _ = _job_units(rec, job)
     if not rows:
         raise Stop(f"the job.json rows of {job['job_id']} cannot be read", "Report as a bug")
-    expressive_ = _expressive(rec, job)
+    textless = [k for k, r_ in rows.items() if not r_.get("text")]
+    if textless:   # a v1 take manifest keeps no unit text: it comes from plan.json (jobunits, via _unit_texts)
+        raise Stop(f"{job['job_id']}: {len(textless)} unit row(s) have no text ({', '.join(textless[:4])}"
+                   f"{'...' if len(textless) > 4 else ''}), so the score cannot measure their speaking rate; a "
+                   "take manifest v1 takes its unit text from plan.json",
+                   f"Restore plan.json for {job['target']} ({PROG} plan --root {rec.root}), then {PROG} score "
+                   f"{job['job_id']} --root {rec.root}")
+    expressive_, engine = _expressive(rec, job), _engine(job)
     wav_dir = _one_dir(rec, job)
-    result = quality.score_narration(list(rows.values()), wav_dir, _voices(rec, job), expressive_)
-    quality.apply_redo_history(result, *_redo_history(rec, job))
+    result = quality.score_narration(list(rows.values()), wav_dir, _voices(rec, job), expressive_, engine=engine,
+                                     pause_units=_pause_units(rec, job) if engine != "parler" else ())
+    quality.apply_redo_history(result, *_redo_history(rec, job), **_redo_cap(job))
     takes = _takes_sha256(rec, job, list(rows), actual=True)
     replaced = _replacements(rec, job)
     result.update(job_id=job["job_id"], chunk_job_ids=_chunk_ids(job), target=job["target"],
@@ -1560,7 +1840,30 @@ def _print_score(rec, job, result):
             print(f"    {f['unit_key']}" + (f" ({f['voice']})" if f.get("voice") else "")
                   + f": {f['chars']} chars; " + "; ".join(f"{x['category']}: {x['detail']}" for x in f["flags"])
                   + extra)
+    if _engine(job) != "parler":
+        vc = _voicecheck_state(rec, job)
+        if vc["takes"]:
+            print(f"  voicecheck: {vc['takes']} take(s), {len(vc['failed'])} failed"
+                  + (": " + "; ".join(f"{f['take_id']} ({', '.join(f['failures'])})" for f in vc["failed"][:8])
+                     if vc["failed"] else "")
+                  + (f"; the words check did not run on {len(vc['words_not_run'])} (the owner's full listen "
+                     "covers the words)" if vc["words_not_run"] else ""))
+        else:
+            print("  voicecheck: none on record (a take manifest v1 has no per-take voicecheck); the owner's full "
+                  "listen covers the takes")
+        for c in _redo_commands(rec, job, result) if not quality.passed(result["score"]) else []:
+            print(f"  to redo: {c}")
     print(f"  written: {rec.root / 'quality' / (job['job_id'] + '.json')}")
+
+
+def _voicecheck_next(job, st):
+    """The next step for an ElevenLabs job with a failed take (none: nothing failed)."""
+    failed = st["voicecheck"]["failed"]
+    if not failed:
+        return None
+    return (f"Voicecheck failed on {', '.join(f['take_id'] for f in failed[:8])}: voice each again "
+            f"(eleven reserve --redo <take_id>=<codes>, then import-take --manifest <takes-plan.json> --redo-of "
+            f"{job['job_id']}), or the owner listens and imports it with --accept <take_id>=\"<reason>\"")
 
 
 def _quality_next(rec, job, r, film_cmd=None):
@@ -1578,13 +1881,16 @@ def _quality_next(rec, job, r, film_cmd=None):
         if not st["fresh"]:
             return (f"{PROG} score {job['job_id']} {r} (the narration quality score, gate "
                     f"≥ {quality.QUALITY_MIN:g}, of the current takes; film, bundle-audio and preview "
-                    "refuse an expressive title without it)")
+                    "refuse a gated title without it)")
         cmds = _redo_commands(rec, job, st["result"])
         if cmds:
             return (f"Quality {st['score']:.1f}/100 is below {quality.QUALITY_MIN:g}: voice the flagged "
-                    f"lines again: {'; '.join(cmds)} (or {PROG} score {job['job_id']} {r} --rates "
-                    "<rates.json> --redo builds them); run and import them, then score again")
-        return None
+                    f"lines again: {'; '.join(cmds)}"
+                    + (f" (or {PROG} score {job['job_id']} {r} --rates <rates.json> --redo builds them)"
+                       if _engine(job) == "parler" else "") + "; run and import them, then score again")
+        return _voicecheck_next(job, st)
+    if st["voicecheck"]["failed"]:
+        return _voicecheck_next(job, st)
     n = len(st["result"]["flagged"])
     return (f"Quality {st['score']:.1f}/100 is below {quality.QUALITY_MIN:g} and none of its {n} flagged "
             f"line(s) is left to voice again (quality/{job['job_id']}.json). The owner listens to them; "
@@ -1592,9 +1898,10 @@ def _quality_next(rec, job, r, film_cmd=None):
 
 
 def _quality_gate(rec, job, args, cmd) -> dict:
-    """Refuse film/bundle-audio/preview of an expressive title whose narration has no current
-    score of at least QUALITY_MIN, unless the owner names the exact current score with
-    --accept-score (recorded). Titles without the expressive layer are never gated (None)."""
+    """Refuse film/bundle-audio/preview of a gated title (Parler's expressive layer, or ElevenLabs takes) whose
+    narration has no current score of at least QUALITY_MIN, or has a take whose voicecheck failed unaccepted
+    (never waived by --accept-score), unless the owner names the exact current score with --accept-score
+    (recorded). Other titles are never gated (None)."""
     given = getattr(args, "accept_score", None)
     st = _quality_state(rec, job, actual=True)
     if st is None:
@@ -1604,8 +1911,9 @@ def _quality_gate(rec, job, args, cmd) -> dict:
         raise Stop(f"{cmd}: narration {_used(job)} has "
                    + ("no quality score" if not st["event"] else
                       f"a quality score ({st['score']:.1f}) of other takes than the current ones")
-                   + f" (gate ≥ {quality.QUALITY_MIN:g} for an expressive title)",
-                   f"{PROG} score {job['job_id']} {r} --rates <rates.json> --redo")
+                   + f" (gate ≥ {quality.QUALITY_MIN:g} for a gated title)",
+                   _score_hint(job, r))
+    _voicecheck_refusal(cmd, job, st, r)
     if st["passed"]:
         if given is not None:
             raise Stop(f"--accept-score {given}: the current score {st['score']:.1f} already passes "
@@ -1616,13 +1924,13 @@ def _quality_gate(rec, job, args, cmd) -> dict:
         raise Stop(f"QC failure: {cmd}: narration quality {st['score']:.1f}/100 is below "
                    f"{quality.QUALITY_MIN:g}" + (f" (--accept-score {given} is not the current score)"
                                                  if given is not None else "")
-                   + f"; {len(redo)} chunk(s) with lines to redo (quality/{job['job_id']}.json)",
-                   f"{PROG} score {job['job_id']} {r} --rates <rates.json> --redo"
+                   + f"; {len(redo)} command(s) to redo lines (quality/{job['job_id']}.json)",
+                   _score_hint(job, r)
                    + ("" if redo else f" (nothing left to redo: the owner listens to the flagged lines "
                       f"and may pass --accept-score {st['score']:.1f})"), code=5)
     rec.event("quality", "accepted", {"job_id": job["job_id"], "score": st["score"],
                                       "takes_set_sha256": st["digest"], "command": cmd,
-                                      "by": "owner (--accept-score)"})
+                                      "by": QUALITY_ACCEPT_BY})
     print(f"{cmd}: quality {st['score']:.1f}/100 below {quality.QUALITY_MIN:g} accepted by the owner "
           "(--accept-score, recorded).")
     return {"score": st["score"], "takes_set_sha256": st["digest"], "accepted": True}
@@ -1638,6 +1946,13 @@ def cmd_score(args):
     if quality.passed(result["score"]):
         print(f"--redo: nothing to build, the score passes {quality.QUALITY_MIN:g}.")
         return
+    if _engine(job) != "parler":   # an ElevenLabs line is a take: eleven reserve --redo, not a unit-redo job
+        cmds = _redo_commands(rec, job, result)
+        raise Stop(f"--redo builds Parler narration jobs (job narration --redo-units); {job['job_id']} is "
+                   f"{_engine(job)}: a flagged line is voiced again as a take, never built here",
+                   "; ".join(cmds) if cmds else
+                   "No line has a take to voice again (a take manifest v1 has one take per scene): the owner "
+                   "listens to the flagged lines and re-imports the title as a v2 job if they need voicing again")
     specs = _redo_specs(rec, job, result)
     if not specs:
         print("--redo: no line is left to voice again (each is pending, capped at "
@@ -1713,15 +2028,37 @@ def _score_film_art(rec, art) -> dict:
     mp4 = rec.root / art["path"]
     folder = mp4.parent
     if not mp4.is_file() or not (folder / "timing.json").is_file():
-        raise Stop(f"{t}: {art['path']} or its timing.json is missing", f"{PROG} status --root {rec.root}")
+        raise Stop(f"{t}: {art['path']} or its timing.json is missing",
+                   f"{PROG} film --shots ... (a cut assembled before film-score covered it)"
+                   if art["meta"].get("mode") == "shots" else f"{PROG} status --root {rec.root}")
     sha = sha256_file(mp4)
     opt = lambda p: p if p.is_file() else None  # noqa: E731 (a missing one is unmeasured, never full points)
-    result = film_quality.score_film(
-        mp4, folder / "timing.json", films[n - 1]["scenes"],
-        (film_quality.stills_map(rec.root, art["meta"]["stills_by_key"]) if "stills_by_key" in art["meta"]
-         else _linked_stills(rec, t)),
-        mix_wav=opt(folder / "mix.wav"), narration_wav=opt(folder / "narration.wav"),
-        srt=opt(folder / f"{t}.srt"), size=tuple(art["meta"].get("size") or (1920, 1080)))
+    size = tuple(art["meta"].get("size") or (1920, 1080))
+    if art["meta"].get("mode") == "shots":
+        spans = art["meta"].get("shot_spans")
+        if not spans:
+            raise Stop(f"{t}: {art['path']} records no shot spans (assembled before film-score covered --shots cuts)",
+                       f"Assemble it again: {PROG} film --root {rec.root} --film {n} --shots --logo <lockup> --end-card "
+                       "<END> --title <T> --author <A>")
+        stills = {}
+        for m_ in art["meta"].get("face_media") or []:   # the stills the cut shows, as it recorded them
+            if m_["kind"] != "still":
+                continue
+            f = rec.root / m_["path"]
+            if not f.is_file():
+                raise Stop(f"{t}: the still {m_['key']} of the cut ({m_['path']}) is missing", f"{PROG} status --root {rec.root}")
+            stills[m_["key"]] = f
+        result = film_quality.score_film(
+            mp4, folder / "timing.json", films[n - 1]["scenes"], stills, mix_wav=opt(folder / "audio" / "film.mix.wav"),
+            narration_wav=opt(folder / "narration.wav"), srt=opt(folder / f"{t}.srt"), size=size,
+            mode="shots", shots=spans)
+    else:
+        result = film_quality.score_film(
+            mp4, folder / "timing.json", films[n - 1]["scenes"],
+            (film_quality.stills_map(rec.root, art["meta"]["stills_by_key"]) if "stills_by_key" in art["meta"]
+             else _linked_stills(rec, t)),
+            mix_wav=opt(folder / "mix.wav"), narration_wav=opt(folder / "narration.wav"),
+            srt=opt(folder / f"{t}.srt"), size=size)
     result.update(target=t, film_path=art["path"], film_sha256=sha)
     path = _write_json(rec.root / "quality" / f"{t}.json", result)
     fixes = {}
@@ -1796,7 +2133,7 @@ def _film_score_next(rec, t, r, low_only=False):
 
 
 def _film_score_gate(rec, args, cmd) -> dict:
-    """Refuse qc/social while the latest pre-cinematic film (not `--shots`) of a target has no film score of its current mp4
+    """Refuse qc/social while the latest film (also a `--shots` cut) of a target has no film score of its current mp4
     (sha256) of at least FILM_QUALITY_MIN, unless the owner names that exact score with
     --accept-film-score (recorded as quality/film_accepted). Returns target -> {score,
     film_sha256, accepted}."""
@@ -1806,9 +2143,6 @@ def _film_score_gate(rec, args, cmd) -> dict:
     for a in rec.data["artifacts"]:
         if a["kind"] == "film":
             latest[a["meta"]["target"]] = a
-    # A cinematic (`film --shots`) cut writes no film timing.json, so film-score cannot score it; qc's own film gates
-    # (R1-R10, faces, identity) gate it instead (merge of 29 Nov 2026).
-    latest = {t: a for t, a in latest.items() if a["meta"].get("mode") != "shots"}
     out, accept, used = {}, [], set()
     for t, art in sorted(latest.items()):
         st = _film_score_state(rec, art, actual=True)
@@ -1861,7 +2195,7 @@ def _import_quality(rec, job):
         else:
             logical = _source_logical(rec, job)
         if logical is None or not logical["imported"] or logical["retired"] \
-                or not str(logical["target"] or "").startswith("film-") or not _expressive(rec, logical):
+                or not str(logical["target"] or "").startswith("film-") or not _gated(rec, logical):
             return
         result = _score_job(rec, logical)
     except (Stop, OSError, KeyError, ValueError, subprocess.CalledProcessError) as e:
@@ -1885,8 +2219,8 @@ def _status_quality(rec):
         if st is None and d is None:
             continue
         head = f"  quality {g['job_id']} {g['target']}: "
-        if st is None:  # not expressive: never gated
-            print(head + f"{d['score']:.1f}/100 (not gated: no expressive layer)")
+        if st is None:  # not gated: neither Parler's expressive layer nor an ElevenLabs job
+            print(head + f"{d['score']:.1f}/100 (not gated: no expressive layer, not an ElevenLabs job)")
         elif not st["fresh"]:
             print(head + ("not scored yet" if d is None else f"{d['score']:.1f}/100 is STALE (the takes "
                           "changed since)") + f": {PROG} score {g['job_id']} --root {rec.root}")
@@ -2019,7 +2353,41 @@ def _colab_action(rec, job) -> str:
 # _scene_next's; after it: film --shots --scene, qc, the owner's review (`review`), accepted.
 PRE_MIX_STATES = ("voice", "timing", "paper_edit", "plan_review", "stills_build", "stills_run", "stills_pick",
                   "clips_build", "clips_run", "music_build", "music_run", "cue")
-POST_MIX_STATES = ("scene_film", "qc", "qc_fix", "owner_review", "owner_changes", "accepted")
+POST_MIX_STATES = ("scene_film", "qc", "qc_fix", "scene_ready", "owner_review", "owner_changes", "accepted")
+
+
+def _pick_holders(rec, jobs, want) -> list:
+    """[(job, [keys])]: which of the imported stills `jobs` (build order) holds each key of `want` (the latest job
+    wins, as in _scene_picks), in job order. A film-wide job cut into chunks keeps a scene's shots in whichever chunk
+    they fell; with no image on disk to say (or none of the keys found) the last job is named for every key."""
+    where = {}
+    for j in jobs:
+        try:
+            files = _stills_files(rec, j["job_id"], j["kind"])
+        except OSError:
+            continue
+        for stem in files:
+            key = colab_jobs.CANDIDATE_SUFFIX.sub("", stem)
+            if key in want:
+                where[key] = j
+    held = [(j, [k for k in want if where.get(k) is j]) for j in jobs]
+    held = [(j, keys) for j, keys in held if keys]
+    return held or [(jobs[-1], list(want))]
+
+
+def stills_pick_jobs(rec, root, i, sid) -> list:
+    """[(job, [keys])] of the imported stills jobs that hold the still shots of scene `sid` its owner has yet to pick
+    (what scene_state names at stills_pick); [] when the scene is not at a pick."""
+    t = _film_target(i)
+    try:
+        sp = shotplan.require_approved(Path(root) / "film" / t, sid)
+    except shotplan.NotApproved:
+        return []
+    picks = _scene_picks(rec, t, sid)
+    want = [f"{sid}-{s['n']}" for s in _still_shots(sp) if f"{sid}-{s['n']}" not in picks]
+    jobs = [j for j in _jobs(rec) if j["kind"] == "stills" and j["target"] == t and sid in _job_scenes(j)
+            and j["imported"] and not _ended(j) and not j["adopted"]]
+    return _pick_holders(rec, jobs, want) if want and jobs else []
 
 
 def _scene_next(rec, root, i, sid) -> str:
@@ -2030,9 +2398,17 @@ def _scene_next(rec, root, i, sid) -> str:
     return text if state in PRE_MIX_STATES else ""
 
 
+def _job_scenes(job) -> list:
+    """The scenes a job is bound to: a film-wide job's "scenes", or its one "scene" (a per-scene job), or []."""
+    if job.get("scenes"):
+        return list(job["scenes"])
+    return [job["scene"]] if job.get("scene") else []
+
+
 def _pending_scene_jobs(rec, t, sid, kind) -> list:
-    """Built jobs of one scene and kind that are neither imported nor ended (they wait on compute)."""
-    return [j for j in _jobs(rec) if j["kind"] == kind and j["target"] == t and j["scene"] == sid
+    """Built jobs of one scene and kind that are neither imported nor ended (they wait on compute); a film-wide job
+    is the job of every scene it binds."""
+    return [j for j in _jobs(rec) if j["kind"] == kind and j["target"] == t and sid in _job_scenes(j)
             and not j["imported"] and not _ended(j) and not j["adopted"]]
 
 
@@ -2044,14 +2420,14 @@ def scene_state(rec, root, i, sid) -> tuple:
     r, t = f"--root {root}", _film_target(i)
     film_dir = root / "film" / t
     voice = film_dir / "voice" / f"{sid}.wav"
-    pv = _parler_voice(rec, root, t)
+    pv = _approved_voice(rec, root, t)
     if pv is not None:
         cmd = f"{PROG} scene-voice {pv['job_id']} {r} --film {i}"
         why = ("" if pv["ok"] else
                f"; the owner's approval names other takes than the current ones (now {pv['current'][:12]}, approved "
                f"{(pv['approved'] or 'none')[:12]}): the owner approves the current takes first")
         if not voice.is_file():
-            return "voice", (f"{cmd} (owner-approved Parler narration, takes {pv['current'][:12]}){why}")
+            return "voice", (f"{cmd} (owner-approved narration, takes {pv['current'][:12]}){why}")
     man_path = _scene_voice_manifest_path(film_dir, sid)
     if voice.is_file() and man_path.is_file():
         try:
@@ -2063,7 +2439,7 @@ def scene_state(rec, root, i, sid) -> tuple:
         if not current:
             return "voice", (f"Rebuild scene {sid}'s voice: its scene-voice manifest names other takes or another wav "
                              "than the current ones; "
-                             + (f"{cmd} (owner-approved Parler narration, takes {pv['current'][:12]}){why}"
+                             + (f"{cmd} (owner-approved narration, takes {pv['current'][:12]}){why}"
                                 if pv is not None else f"{PROG} scene-voice <the film's current narration job> {r} "
                                 f"--film {i} once the owner approves its takes"))
     if not voice.is_file():
@@ -2092,14 +2468,16 @@ def scene_state(rec, root, i, sid) -> tuple:
     picks = _scene_picks(rec, t, sid)
     stills = [s for s in _still_shots(sp) if f"{sid}-{s['n']}" not in picks]
     if stills:
-        jobs = [j for j in _jobs(rec) if j["kind"] == "stills" and j["target"] == t and j["scene"] == sid
+        jobs = [j for j in _jobs(rec) if j["kind"] == "stills" and j["target"] == t and sid in _job_scenes(j)
                 and j["imported"] and not _ended(j) and not j["adopted"]]
         state = "stills_run" if _pending_scene_jobs(rec, t, sid, "stills") else "stills_pick" if jobs \
             else "stills_build"
-        if jobs:
-            return state, (f"Review the candidates of {jobs[-1]['job_id']} (contact sheets; the gate's verdicts), then "
-                    f"{PROG} pick {r} --job {jobs[-1]['job_id']} --choices <{{\"{sid}-<n>\": N}} json> for "
-                    + ", ".join(f"{sid}-{s['n']}" for s in stills))
+        if jobs:   # one job usually; a chunked film-wide job: each chunk that holds some of the scene's shots
+            held = _pick_holders(rec, jobs, [f"{sid}-{s['n']}" for s in stills])
+            return state, (f"Review the candidates of {' and '.join(j['job_id'] for j, _ in held)} (contact sheets; "
+                    f"the gate's verdicts), then " + "; then ".join(
+                        f"{PROG} pick {r} --job {j['job_id']} --choices <{{\"{sid}-<n>\": N}} json> for "
+                        + ", ".join(keys) for j, keys in held))
         try:
             n_cand = stills_candidates(root)
             flag = f" --candidates {n_cand}" if stills_candidates_set(root) else ""
@@ -2127,10 +2505,14 @@ def scene_state(rec, root, i, sid) -> tuple:
                 "clips.json (depth stills are filled in from the picks; split per 70-minute session; takes and depth "
                 f"maps that already exist: {PROG} adopt {r} --spec adopt.json, 0 CU)")
     if not (film_dir / "audio" / f"{sid}.mix.wav").is_file():
-        music = [j for j in _jobs(rec) if j["kind"] == "music" and j["target"] == t and j["scene"] == sid
+        music = [j for j in _jobs(rec) if j["kind"] == "music" and j["target"] == t and sid in _job_scenes(j)
                  and j["imported"] and not _ended(j)]
         if not music:
-            return "music_run" if _pending_scene_jobs(rec, t, sid, "music") else "music_build", (f"Write music.json for scene {sid} (\"scene\": \"{sid}\", stems with \"role\" drone, solo or phrase, "
+            arc = _arc_if_confirmed(rec, root)
+            scored = (f"The owner confirmed a score arc (route {arc['route']}): {PROG} score-arc {r} --film {i} "
+                      f"--write-specs writes scene {sid}'s music, cue and fx specs where absent; then " if _arc_scene_open(arc, sid)
+                      else "")
+            return "music_run" if _pending_scene_jobs(rec, t, sid, "music") else "music_build", (scored + f"Write music.json for scene {sid} (\"scene\": \"{sid}\", stems with \"role\" drone, solo or phrase, "
                     f"three seeds each; references/film-recipe.md), then {PROG} job music {r} --film {i} --rates "
                     f"<rates.json> --spec music.json (stems already made for this scene: {PROG} adopt {r} --spec "
                     "adopt.json, 0 CU)")
@@ -2194,6 +2576,15 @@ def _scene_after_mix(rec, root, i, sid) -> tuple:
     if failing:
         return "qc_fix", (f"Fix only the failing items of scene {sid} ({', '.join(failing)}; qc/report.json), "
                           f"re-assemble it ({PROG} film {r} --film {i} --scene {sid} --shots ...), then {PROG} qc {r}")
+    if episodes.plan_path(Path(root) / "film" / t).is_file():   # one owner approval per title (episodic films, D4)
+        whole, cues = _shots_film_art(rec, t), _artifacts(rec, "film_episodes", target=t)
+        held = episodes.approval_in_force(rec, t)
+        if whole and cues and episodes.approval_fresh(rec, t, whole["sha256"], cues[-1]["sha256"]):
+            return "accepted", (f"Scene {sid} is part of {t}, which the owner approved ({held.get('by')}): the film, its "
+                                f"episodes and their scores. The whole film: {PROG} status {r} (without --scene)")
+        return "scene_ready", (f"Scene {sid} is cut and passed qc ({art['path']}); nobody waits on it. The owner approves "
+                               f"the whole title once, after the whole-film cut, qc, film-score and episodes --score: "
+                               f"{PROG} episodes {r} --film {i} --approve --by <owner> --quote \"<words>\"")
     if verdict is None:
         return "owner_review", (
             f"Owner reviews scene {sid} ({art['path']}: picture, motion, sound; listening stays unassessed until "
@@ -2227,8 +2618,8 @@ def _scene_route(rec, root, sid) -> str:
     return scene_state(rec, root, i, sid)[1]
 
 
-def _parler_voice(rec, root, t):
-    """The owner-approved Parler narration of film t, read cheaply for status (scene-voice does the full gate on the
+def _approved_voice(rec, root, t):
+    """The owner-approved narration of film t (any engine the quality gate holds), read cheaply for status (scene-voice does the full gate on the
     actual takes): {"job_id", "current" (the digest of the takes as recorded at import, redone units included),
     "ok" (the owner approved exactly these takes: _owner_approval), "approved" (what the approval names, or None)}
     when an approval of the film's current narration is on record (_owner_approval "exists"); else None."""
@@ -2240,13 +2631,17 @@ def _parler_voice(rec, root, t):
     ap = _owner_approval(root, job["job_id"], current)
     if not ap["exists"]:
         return None
-    return {"job_id": job["job_id"], "current": current, "ok": ap["ok"], "approved": ap["approved"]}
+    return {"job_id": job["job_id"], "current": current, "ok": ap["ok"], "approved": ap["approved"],
+            "engine": _engine(job)}
+
+
+_parler_voice = _approved_voice   # the name before the narration became engine-neutral (ElevenLabs plan Task 3)
 
 
 def _scene_voice_argv(rec, root, i, t):
     """orchestrate's local scene-voice step of film i: its argv when the owner approved exactly the current takes,
-    else None (the owner approves first; without an approved Parler narration the voice is the operator's)."""
-    pv = _parler_voice(rec, root, t)
+    else None (the owner approves first; without an approved narration the voice is the operator's)."""
+    pv = _approved_voice(rec, root, t)
     if pv is None or not pv["ok"]:
         return None
     return ["scene-voice", pv["job_id"], "--root", str(root), "--film", str(i)]
@@ -2255,13 +2650,13 @@ def _scene_voice_argv(rec, root, i, t):
 def _cinematic(rec, root, t) -> bool:
     """Film t follows the cinematic flow (this branch: Eleven v4 passages, scene timing, shot plans, film --shots)
     once the title has chosen it: a voice.json, a shot plan or scene voice of the film, an imported take or a shots
-    film, or no imported narration yet (narration made stale by a rebase still counts as imported). A film whose imported Parler narration is current and has none of these follows
+    film, or no imported narration yet (narration made stale by a rebase still counts as imported). A film whose imported, approved-or-Parler narration is current and has none of these follows
     main's flow (quality score, stills, film, film score)."""
     film_dir = Path(root) / "film" / t
     if not _latest_job(rec, "narration", t) and not _stale_narration(rec, t):
         return True   # nothing narrated yet: the cinematic flow is the default (a rebase that made the imported
         # narration stale keeps the title on the flow it chose, below)
-    return (_parler_voice(rec, root, t) is not None   # owner decision C: films from the approved Parler narration
+    return (_approved_voice(rec, root, t) is not None   # owner decision C: films from the approved narration
             or (Path(root) / VOICE_SETTINGS).is_file() or (film_dir / "shots").is_dir()
             or (film_dir / "voice").is_dir()
             or any(a["kind"] == TAKE_JOB for a in rec.data["artifacts"])
@@ -2298,7 +2693,7 @@ def next_action(root, scene=None) -> str:
                        if g["kind"] == "stills" else "")
                     + f"To give the whole group up instead: {PROG} supersede {c['job_id']} --root {root} "
                     "--group --reason \"<why>\"")
-    pending = [j for j in jobs if not j["imported"] and not _ended(j) and (scene is None or j["scene"] == scene)]
+    pending = [j for j in jobs if not j["imported"] and not _ended(j) and (scene is None or scene in _job_scenes(j))]
     if pending:
         return _colab_action(rec, pending[0])
     if scene:
@@ -2431,6 +2826,56 @@ def next_action(root, scene=None) -> str:
 
 
 # ---------------------------------------------------------------- commands
+def _clearance_problems(src: dict) -> list[str]:
+    """Why an export's owner-verified `clearance` block does not hold (empty: it does). The block is
+    re-verified against the evidence file, the policy and the exact input as they are now."""
+    from . import sourcerights   # lazily: sources.py imports cli
+    c = src.get("clearance")
+    if not isinstance(c, dict):
+        return ["clearance is not an object"]
+    try:
+        reasons = list(sourcerights.verify_clearance(c, policy_path=sourcerights.POLICY))
+    except ValueError as e:
+        return [str(e)]
+    try:
+        want = sourcerights.active_regions(sourcerights.POLICY)[0]
+    except ValueError:
+        want = None
+    if want is not None and c.get("regions") != want:
+        reasons.append(f"clearance regions {c.get('regions')} do not cover every active region {want}")
+    if (c.get("basis") == "public_domain") is not (src.get("public_domain_evidence") is True):
+        reasons.append(f"public_domain_evidence {src.get('public_domain_evidence')!r} does not match "
+                       f"clearance basis {c.get('basis')!r}")
+    ad = src.get("adapter")
+    if not isinstance(ad, dict) or ad.get("input_sha256") != c.get("input_sha256"):
+        reasons.append("adapter.input_sha256 is not the input the clearance binds")
+    return reasons
+
+
+def _adapter_text_problem(src: dict) -> None:
+    """A clearance binds the INPUT's sha, not the export's text: re-run the adapter on the cleared input (same language
+    and slug) and require the export's units, content_sha256 and revision_id to be exactly what it emits. An export
+    that carries a cleared block over other text is refused (Stop)."""
+    from . import series, sources   # lazily: sources.py imports cli
+    ad, kind = src["adapter"], (src["adapter"].get("id"))
+    prefix = {"text": "x-text-", "series": "x-series-"}.get(kind)
+    eid = src.get("edition_id")
+    if prefix is None or not eid.startswith(prefix):
+        raise Stop(f"no cleared source: adapter {kind!r} and edition_id {eid!r} do not name a known adapter export",
+                   "Rebuild the export with `make` from the cleared input")
+    build = sources.build_text if kind == "text" else series.build_series
+    try:
+        rebuilt = build(ad.get("input_path") or "", slug=eid[len(prefix):], language=src["language"],
+                        rights_path=None)["doc"]
+    except (OSError, ValueError, TypeError) as e:
+        raise Stop(f"no cleared source: the cleared input {ad.get('input_path')!r} cannot be re-read to check the "
+                   f"text ({e})", "Restore the cleared input where the adapter block names it, then re-run make")
+    if (rebuilt["units"], rebuilt["content_sha256"], rebuilt["revision_id"]) != (
+            src["units"], src["content_sha256"], src["revision_id"]):
+        raise Stop("no cleared source: text differs from the cleared input (the clearance covers the input the adapter "
+                   "read, not this text)", "Rebuild the export with `make` from the cleared input")
+
+
 def _validate_export(src_path: Path) -> dict:
     """The checks init makes on a Maison export (rebase-source makes the same ones)."""
     try:
@@ -2439,7 +2884,7 @@ def _validate_export(src_path: Path) -> dict:
         raise Stop(f"no cleared source: cannot read {src_path}: {e}",
                    "Export it on the server: python manage.py export_audiovisual_source <slug> --out <path>")
     units = src.get("units") or []
-    if src.get("language") not in STORY_PROFILE or not units or not SHA.fullmatch(
+    if src.get("language") not in languages.codes() or not units or not SHA.fullmatch(
             str(src.get("content_sha256", ""))) or not src.get("revision_id") or any(
             not (p.get("text") or "").strip() for u in units for p in u.get("paragraphs") or [{}]):
         raise Stop("no cleared source: the export lacks language en/bn, units, paragraph text, "
@@ -2448,7 +2893,19 @@ def _validate_export(src_path: Path) -> dict:
     if not isinstance(src.get("edition_id"), str) or not src["edition_id"].strip():
         raise Stop("no cleared source: the export has no edition_id (the allowance is keyed by it)",
                    "Re-export it on the server: python manage.py export_audiovisual_source <slug> --out <path>")
-    if src.get("public_domain_evidence") is not True:
+    if src.get("derived_from") is not None:   # a lang-root child: its text is the parent's translations[lang]
+        from . import langtext
+        bad = langtext.derived_problems(src, src_path)
+        if bad:
+            raise Stop("no cleared source: " + "; ".join(bad), f"Rebuild it with {PROG} lang-root, never by hand")
+    if "clearance" in src:
+        reasons = _clearance_problems(src)
+        if reasons:
+            raise Stop("no cleared source: " + "; ".join(reasons),
+                       "The owner writes the rights evidence (references/sources.md), then re-run make")
+        if isinstance(src.get("adapter"), dict) and src.get("derived_from") is None:
+            _adapter_text_problem(src)
+    elif src.get("public_domain_evidence") is not True:
         raise Stop("the revision carries no passing public-domain publication clearance; "
                    "non-public-domain titles are out of scope for this skill",
                    "Hold the title. Clear the Reader edition first (`earnalism-book-production`)")
@@ -2477,8 +2934,10 @@ def cmd_init(args):
     rec = Record.create(root, slug, {
         "edition_id": src.get("edition_id"), "revision_id": src["revision_id"],
         "content_sha256": src["content_sha256"], "language": src["language"],
-        "rights": src.get("rights", {}), "public_domain_evidence": True,
-        "state": src.get("state"), "export_sha256": sha256_file(src_path)})
+        "rights": src.get("rights", {}),
+        "public_domain_evidence": src.get("public_domain_evidence") is True,
+        "state": src.get("state"), "export_sha256": sha256_file(src_path),
+        **{k: src[k] for k in ("clearance", "adapter") if k in src}})
     rec.data["ledger"] = Path(os.path.relpath(ledger, root.resolve())).as_posix()  # R17: relative pin
     caps = Path(args.title_caps).resolve() if args.title_caps else budget.caps_path(ledger)
     if caps is not None:   # G11: the caps the ledger is held to, pinned like the ledger
@@ -2487,7 +2946,8 @@ def cmd_init(args):
     shutil.copyfile(src_path, root / "source.json")
     rec.add_artifact("source", root / "source.json", {"revision_id": src["revision_id"]})
     audio_read = "read" in (src.get("rights") or {}).get("audio", [])
-    rec.event("init", "ok", {"slug": slug, "audio_rights_on_maison": audio_read})
+    rec.event("init", "ok", {"slug": slug, "audio_rights_on_maison": audio_read,
+                             "source_kind": (src.get("adapter") or {}).get("id", "maison_export")})
     print(f"Initialised {slug}: revision {src['revision_id']}, {len(units)} units, "
           f"language {src['language']}.")
     if not audio_read:
@@ -2681,7 +3141,13 @@ def cmd_rebase_source(args):
         shutil.copyfile(new_path, cur_path)
     rec.data["source"].update(revision_id=new_rev, content_sha256=new["content_sha256"],
                               state=new.get("state"), rights=new.get("rights", {}),
-                              export_sha256=sha256_file(cur_path), public_domain_evidence=True)
+                              export_sha256=sha256_file(cur_path),
+                              public_domain_evidence=new.get("public_domain_evidence") is True)
+    for k in ("clearance", "adapter"):
+        if k in new:
+            rec.data["source"][k] = new[k]
+        else:
+            rec.data["source"].pop(k, None)
     rec._save()
     rec.add_artifact("source_previous", backup, {"revision_id": old_rev})
     rec.add_artifact("source", cur_path, {"revision_id": new_rev, "rebased_from": old_rev})
@@ -2709,11 +3175,16 @@ def cmd_rebase_source(args):
           + (" Narration is rebuilt from the corrected text." if stale_text else ""))
 
 
+def _rebase_usage(root) -> str:
+    return f'{PROG} rebase-source <corrected export.json> --root {root} --reason "<why the text was corrected>"'
+
+
 def cmd_plan(args):
     rec = _record(args.root)
     if _jobs(rec):
         raise Stop("jobs were already built from the current plan; re-planning would desynchronise them",
-                   f"{PROG} status --root {rec.root}")
+                   f"Correct the text with {_rebase_usage(rec.root)} (the plan is kept by position); "
+                   f"{PROG} status --root {rec.root} shows where the title stands")
     src = _json(rec.root / "source.json")
     p = scenes.plan_film(src, wpm=args.wpm)
     anchors = [p_["anchor_id"] for u in src["units"] for p_ in u["paragraphs"]]
@@ -2786,7 +3257,8 @@ def _job_spec(rec, args, kind, target):
                        "Write it per references/film-recipe.md or references/reel-recipe.md")
         spec = _json(args.spec)
         cand = getattr(args, "candidates", None)
-        if cand is None and kind == "stills" and spec.get("scene") and isinstance(spec.get("items"), list):
+        if cand is None and kind == "stills" and (spec.get("scene") or spec.get("scenes")) \
+                and isinstance(spec.get("items"), list):
             try:   # fix round 3 (I3): a scene's stills job takes the title's count on every route, so a
                 if stills_candidates_set(rec.root):   # 1-candidate shot is still <key>--c1 and picked
                     cand = stills_candidates(rec.root)
@@ -2858,7 +3330,8 @@ def _scene_picks(rec, t, sid) -> dict:
     Nothing else is a cinematic still: no unpicked file, no base job, no older film's still with the same key (C2)."""
     out = {}
     for j in sorted(_jobs(rec), key=lambda j: j["order"]):
-        if j["kind"] not in PICK_KINDS or j["target"] != t or not j["imported"] or _ended(j) or j["scene"] != sid:
+        if j["kind"] not in PICK_KINDS or j["target"] != t or not j["imported"] or _ended(j) \
+                or sid not in _job_scenes(j):
             continue
         for key, c in (_latest_pick(rec, j["job_id"]) or {}).items():
             if key.rpartition("-")[0] != sid:
@@ -2926,6 +3399,8 @@ def _film_clips_scene_spec(rec, args, spec, t, approved):
         jj = _job_json(j)
         if jj.get("scene") == sid:
             covered |= {i.get("shot") for i in jj.get("items") or []}
+        elif sid in (jj.get("scenes") or []):   # a film-wide job: the items keyed <sid>-... are this scene's
+            covered |= {i.get("shot") for i in jj.get("items") or [] if str(i.get("key", "")).startswith(sid + "-")}
     if not spec.get("items") and not depth:
         raise Stop(f"nothing to build for scene {sid}: every Wan shot has a job and every glide still has a depth map",
                    next_action(rec.root))
@@ -2936,6 +3411,136 @@ def _film_clips_scene_spec(rec, args, spec, t, approved):
                    "shot's wan_res, chain continuations until each take covers its shot, and give every wan shot "
                    "at least one item")
     return spec
+
+
+FILM_WIDE_KINDS = ("stills", "film_clips")
+FILM_WIDE_BUILD = {"stills": "stills_build", "film_clips": "clips_build"}   # the scene state that needs the job
+
+
+def _spec_scenes(spec, kind, film_scenes=None) -> list:
+    """The scenes a stills/film_clips/music/retouch/edit spec binds: its "scene", or the "scenes" of a film-wide job
+    (stills and film_clips only; every one a scene of the film), else []. Stop for a malformed binding."""
+    if kind not in ("stills", "film_clips", "music", "retouch", "edit"):
+        return []   # (a narration spec's "scenes" are its scene texts)
+    if "scenes" not in spec:
+        return [spec["scene"]] if spec.get("scene") else []
+    got = spec["scenes"]
+    if kind not in FILM_WIDE_KINDS:
+        raise Stop(f"a {kind} job binds one scene (\"scene\"); \"scenes\" is for film-wide stills and film_clips jobs",
+                   f"Use \"scene\" in the {kind} spec")
+    if spec.get("scene"):
+        raise Stop("the spec has both \"scene\" and \"scenes\"", "A film-wide job lists \"scenes\" only")
+    if not isinstance(got, list) or not got or not all(isinstance(x, str) for x in got) or len(set(got)) != len(got):
+        raise Stop(f"\"scenes\" must be a list of distinct scene ids, not {got!r}", "Fix the spec's \"scenes\"")
+    unknown = [x for x in got if film_scenes is not None and x not in film_scenes]
+    if unknown:
+        raise Stop(f"scene(s) {', '.join(unknown)} are not scenes of this film", f"The film's scenes: "
+                   f"{', '.join(film_scenes)}")
+    return got
+
+
+def _film_wide_spec_path(rec, args, kind, target) -> Path:
+    """job stills|film_clips --film-wide: ONE spec composed from the specs/<sid>.<kind>.json of every scene of the
+    film that needs the job (the scenes in the state <kind>'s BUILD state), written beside the job as
+    jobs/<job id>.spec.json. Refused while any scene is still before that state (the film gets one job, built once
+    every scene is ready), naming the scenes whose spec file is missing, or whose specs disagree beyond their items."""
+    if kind not in FILM_WIDE_KINDS:
+        raise Stop(f"--film-wide is for stills and film_clips jobs, not {kind}", f"Drop --film-wide from the {kind} job")
+    if args.reel or args.spec:
+        raise Stop("--film-wide composes the spec itself from specs/<scene>.<kind>.json; it takes no --spec and no --reel",
+                   "Drop --spec (or pass a spec with \"scenes\": [...] and no --film-wide)")
+    if not args.job_id:
+        raise Stop("--film-wide needs --job-id <slug>-<kind>-fNN (the film's one job)", "Add --job-id")
+    films = _plan(rec)["plan"]["films"]
+    if not 1 <= args.film <= len(films):
+        raise Stop(f"film {args.film} is not in the plan ({len(films)} films)", f"{PROG} status --root {rec.root}")
+    scenes = [sc["scene_id"] for sc in films[args.film - 1]["scenes"]]
+    want = FILM_WIDE_BUILD[kind]
+    states = {sid: scene_state(rec, rec.root, args.film, sid) for sid in scenes}
+    early = [sid for sid in scenes if states[sid][0] in PRE_MIX_STATES
+             and PRE_MIX_STATES.index(states[sid][0]) < PRE_MIX_STATES.index(want)]
+    if early:
+        raise Stop(f"the film's {kind} job waits for every scene: {', '.join(f'{sid} ({states[sid][0]})' for sid in early)} "
+                   f"not ready yet; nothing was built", states[early[0]][1])
+    need = [sid for sid in scenes if states[sid][0] == want]
+    if not need:
+        raise Stop(f"no scene of film {args.film} is waiting for a {kind} job", next_action(rec.root))
+    files = {sid: rec.root / "specs" / f"{sid}.{kind}.json" for sid in need}
+    missing = [sid for sid, f in files.items() if not f.is_file()]
+    if missing:
+        raise Stop(f"scene(s) {', '.join(missing)} have no specs/<scene>.{kind}.json: the film-wide {kind} job needs "
+                   "every scene's spec; nothing was built", "Write them (references/film-recipe.md)")
+    base, items, sfx, depth = None, [], {}, None
+    for sid in need:
+        sp = dict(_json(files[sid]))
+        if sp.get("scene") not in (None, sid):
+            raise Stop(f"{files[sid].name} binds scene {sp['scene']!r}, not {sid}", "Fix the spec's \"scene\"")
+        for k in ("scene", "scenes", "job_id"):
+            sp.pop(k, None)
+        mine = sp.pop("items", None) or []
+        stray = [i.get("key") for i in mine if not str(i.get("key", "")).startswith(sid + "-")]
+        if stray:
+            raise Stop(f"{files[sid].name}: item key(s) {', '.join(map(str, stray))} are not <{sid}>-<n>",
+                       "Keys of a film-wide job stay <scene>-<n> so every scene finds its shots")
+        items += mine
+        sfx_i = sp.pop("sfx", None)
+        for name, query in (sfx_i or {}).items():
+            if sfx.setdefault(name, query) != query:
+                raise Stop(f"sound {name!r} has different search words in two scene specs", "Make them agree")
+        dep = sp.pop("depth_stills", None)
+        if dep is not None:
+            if depth is None:
+                depth = type(dep)()
+            if type(dep) is not type(depth):
+                raise Stop("depth_stills is a list in one scene spec and a map in another", "Drop depth_stills")
+            depth.update(dep) if isinstance(dep, dict) else depth.extend(dep)
+        if "art_dir" in sp:
+            art = sp["art_dir"]
+            resolve = lambda d: d if not isinstance(d, str) or Path(d).is_absolute() else str(
+                (files[sid].parent / d).resolve())
+            sp["art_dir"] = ([resolve(d) for d in art] if isinstance(art, list) else
+                             {k: resolve(v) for k, v in art.items()} if isinstance(art, dict) else resolve(art))
+        if base is None:
+            base = sp
+        elif sp != base:
+            diff = sorted(k for k in set(sp) | set(base) if sp.get(k) != base.get(k))
+            raise Stop(f"the specs of scene {need[0]} and scene {sid} differ in {', '.join(diff)} (apart from "
+                       "their items): one job has one set of options", "Make them agree, or build separate jobs")
+    spec = {**(base or {}), "scenes": need, "items": items, **({"sfx": sfx} if sfx else {}),
+            **({"depth_stills": depth} if depth is not None else {})}
+    out = rec.root / "jobs" / f"{args.job_id}.spec.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(spec, indent=1, ensure_ascii=False), encoding="utf-8")
+    return out
+
+
+def _film_clips_scenes_spec(rec, args, spec, t, approved):
+    """A film-wide film_clips spec ("scenes"): each scene's items (keys <sid>-...) and depth stills are bound to that
+    scene's approved plan exactly as a per-scene job (_film_clips_scene_spec: the picks fill the depth stills, every
+    take's chain covers its shot, every wan shot has an item or an earlier job), and the results are joined."""
+    scenes = spec["scenes"]
+    common = {k: v for k, v in spec.items() if k not in ("scenes", "items", "depth_stills")}
+    per = {sid: [] for sid in scenes}
+    for item in spec.get("items") or []:
+        sid = next((s for s in scenes if str(item.get("key", "")).startswith(s + "-")), None)
+        if sid is None:
+            raise Stop(f"job not built: film_clips item {item.get('key')!r} is not <scene>-... of this job's scenes "
+                       f"({', '.join(scenes)})", "Name the items <scene>-<n>... after their scene")
+        per[sid].append(item)
+    listed = spec.get("depth_stills")
+    items, depth = [], {}
+    for sid in scenes:
+        sub = {**common, "scene": sid, "items": per[sid]}
+        if listed is not None:
+            sub["depth_stills"] = ({n: v for n, v in listed.items() if n.startswith(sid + "-")} if isinstance(listed, dict)
+                                   else [n for n in listed if str(n).startswith(sid + "-")])
+        got = _film_clips_scene_spec(rec, args, sub, t, approved[sid])
+        items += got.get("items") or []
+        depth.update(got.get("depth_stills") or {})
+    out = {**common, "scenes": scenes, "items": items}
+    if depth:
+        out["depth_stills"] = depth
+    return out
 
 
 def _resume_film_clips(args, rec):
@@ -2970,7 +3575,11 @@ def _resume_film_clips(args, rec):
     with tempfile.TemporaryDirectory() as td, zipfile.ZipFile(job["inputs_zip"]) as z:
         for name in {i["image"] for i in left if i.get("image")} | set(depth):
             (Path(td) / name).write_bytes(z.read(name))
-        sub = {"art_dir": td, "items": left, "min_vram_gib": build.get("min_vram_gib", 0),
+        # a continuation whose head is finished starts from the head's last frame on Drive: priced as a clip with an
+        # image (one more depth map, conservative), since the forecast's spec needs every continue_from inside it
+        priced = [dict(i, continue_from=None, image=i.get("image") or "done-head.png")
+                  if i.get("continue_from") in done else i for i in left]
+        sub = {"art_dir": td, "items": priced, "min_vram_gib": build.get("min_vram_gib", 0),
                "gpu_fallback": "l4" if (build.get("gpu") or {}).get("fallback") else "none",
                **({"depth_stills": sorted(depth)} if depth else {}),
                **({"sfx": jj["sfx"]} if jj.get("sfx") and not (folder and (folder / "sfx-licences.json").is_file()) else {})}
@@ -3118,8 +3727,9 @@ def _replace_chunk(rec, args):
                    "Hold the job and ask the owner; never retry past a cap.", code=3)
     except (ValueError, FileExistsError, KeyError) as e:
         raise Stop(f"job not built: {e}", "Fix the input it names and rerun")
+    bound = {k: old[k] for k in ("scene", "scenes") if old.get(k)}   # the replacement is the same scenes' job
     rec.event("cli", "job_target", {"job_id": result["job_id"], "target": old["target"],
-                                    "kind": args.kind, "chunk": {**c, "replaces": old["job_id"]}})
+                                    "kind": args.kind, "chunk": {**c, "replaces": old["job_id"]}, **bound})
     print(f"Built {args.kind} job {result['job_id']} for {old['target']}: chunk {c['index']} of "
           f"{c['of']} of group {c['group']} again (replaces {old['job_id']}; the same "
           f"{compute['items']} items), forecast {units:.2f} CU reserved ({remaining - units:.2f} CU "
@@ -3410,33 +4020,33 @@ def _audition_report(rec, job):
               f"{voices_file}; no title's narration changed.")
 
 
-def cmd_job(args):
-    rec = _record(args.root)
-    kind = args.kind
-    if args.resume:
-        return _resume_film_clips(args, rec)
-    if args.redo_units:
-        return _redo_units(rec, args)
-    if args.replace_chunk:
-        return _replace_chunk(rec, args)
-    if kind == "reel_clips" and not args.reel:
-        raise Stop("reel_clips jobs belong to one reel", "Pass --reel <n>")
-    target = (AUDITION_TARGET if kind == "narration" and args.audition
-              else f"reel-{args.reel}" if args.reel else _film_target(args.film))
+def _job_plan(rec, args, kind, target) -> dict:
+    """The spec of a stills/film_clips/... job as `job` builds it, before anything is priced or reserved: {spec, items,
+    bound} (bound: the scenes it binds, every one with its approved plan, R11). Shared by `job` and by orchestrate's
+    forecast of a fix job, so the figure the reserve guard tests is the one `job` reserves."""
+    if getattr(args, "film_wide", False):   # one spec from every scene's specs/<sid>.<kind>.json
+        args.spec = str(_film_wide_spec_path(rec, args, kind, target))
     spec, items = _job_spec(rec, args, kind, target)
-    if kind in ("stills", "film_clips", "music", "retouch", "edit") and spec.get("scene"):  # R11: a shot-plan-driven job needs the approved paper edit
+    film_scenes = ([sc["scene_id"] for sc in _plan(rec)["plan"]["films"][args.film - 1]["scenes"]]
+                   if kind in FILM_WIDE_KINDS and "scenes" in spec and 1 <= args.film <= len(_plan(rec)["plan"]["films"])
+                   else None)
+    bound = _spec_scenes(spec, kind, film_scenes)
+    approved = {}
+    for sid in bound:   # R11: a shot-plan-driven job needs the approved paper edit, of every scene it binds
         try:
-            approved = shotplan.require_approved(rec.root / "film" / target, spec["scene"])
+            approved[sid] = shotplan.require_approved(rec.root / "film" / target, sid)
         except shotplan.NotApproved as e:
-            raise Stop(str(e), f"{PROG} plan-shots --root {rec.root} --film {args.film or '<n>'} --scene {spec['scene']}")
-        if kind == "film_clips":  # the approved plan limits what is built: its wan shots, at its wan_res
-            spec = _film_clips_scene_spec(rec, args, spec, target, approved)
-            items = colab_jobs.job_items(kind, spec)
-    if args.list_units:  # for writing directions.json: the keys this job would use; nothing built
-        for u in colab_jobs.narration_units(spec):
-            print(f"{u['unit_key']}\t{u['text']}")
-        return
-    rates = _json(args.rates)
+            raise Stop(str(e), f"{PROG} plan-shots --root {rec.root} --film {args.film or '<n>'} --scene {sid}")
+    if kind == "film_clips" and bound:   # the approved plan limits what is built: its wan shots, at its wan_res
+        spec = (_film_clips_scenes_spec(rec, args, spec, target, approved) if "scenes" in spec
+                else _film_clips_scene_spec(rec, args, spec, target, approved[bound[0]]))
+        items = colab_jobs.job_items(kind, spec)
+    return {"spec": spec, "items": items, "bound": bound}
+
+
+def _job_forecast(kind, spec, items, rates) -> dict:
+    """{specs, computes, compute, pairs, unchunkable, sizes, units}: the sessions or chunks a job is cut into and the CU
+    forecast of the whole job (the sum of every chunk's or session's), the one figure every cap is checked against."""
     specs = [spec]
     try:  # R21: items and steps come from the job itself, rates from the last measured run
         if kind == "film_clips":   # I5: one job per Colab session (70 min), split where needed
@@ -3459,15 +4069,167 @@ def cmd_job(args):
         except ValueError as e:
             pairs, unchunkable = [(items, items)], e
     sizes = [k for _, k in pairs] if pairs else []  # forecast items per chunk
+    units = (sum(budget.forecast({**compute, "items": k}, rates) for k in sizes) if len(sizes) > 1
+             else sum(budget.forecast(c, rates) for c in computes))
+    return {"specs": specs, "computes": computes, "compute": compute, "pairs": pairs, "unchunkable": unchunkable,
+            "sizes": sizes, "units": units}
+
+
+def cmd_job(args):
+    if getattr(args, "within_reserve", None):   # the reserve test and the reservation are one step under the ledger lock
+        rec = _record(args.root)
+        with _ledger(rec, args).locked():
+            return _cmd_job(args)
+    return _cmd_job(args)
+
+
+def _confirmed_input(rec, slot, *, needed=False, whole=False):
+    """The owner-confirmed input for a film-stage consumer (makeinputs.require): None when the title has no proposal
+    for the slot, or Stop naming the exact owner command when it is proposed and not confirmed (a proposal is never
+    used). makeinputs imports this module, so it is imported here."""
+    from . import makeinputs
+    try:
+        return makeinputs.require(rec, rec.root, slot, needed=needed, whole=whole)
+    except makeinputs.Unconfirmed as e:
+        raise Stop(str(e), e.command) from None
+
+
+def _arc_if_confirmed(rec, root):
+    """The confirmed score arc (route as the owner chose it) for step texts and orchestrate's argv: None when there is
+    no arc proposal or the owner has not confirmed it. Never a gate and never raises."""
+    from . import makeinputs
+    try:
+        if makeinputs.read_proposal(root, "score_arc")[0] is None:
+            return None
+        return makeinputs.resolved(rec, root, "score_arc")
+    except (ValueError, OSError, KeyError, TypeError):
+        return None
+
+
+def _arc_scene_open(arc, sid) -> bool:
+    """The confirmed arc scores scene `sid`: it is one of the arc's scenes and not already scored."""
+    return bool(arc) and sid in (arc.get("scenes") or {}) and sid not in (arc.get("skip_scenes") or [])
+
+
+def _music_route_gate(rec, spec_path):
+    """A Colab/Modal (ACE-Step) music job under a title that has a score arc: the arc must be confirmed, and while the
+    owner's confirmed route is the local one (vcsl, or existing: every scene already scored) no paid music job is
+    built, with or without a scene in its spec. Only the owner's re-confirmation of the arc with --choose ace-step
+    opens it. A title with no arc proposal is unchanged."""
+    arc = _confirmed_input(rec, "score_arc")
+    if arc and arc.get("route") in ("vcsl", "existing"):
+        try:
+            spec = _json(spec_path)
+        except (OSError, ValueError):
+            return          # an unreadable spec is refused by the plan, as before
+        sid = spec.get("scene") if isinstance(spec, dict) and isinstance(spec.get("scene"), str) else None
+        ofs = f" for scene {sid}" if sid else ""
+        choose = (f"; the owner re-confirms the arc with: {PROG} make-confirm --root {rec.root} --slot score_arc "
+                  f"--choose ace-step --record --sha <the arc's sha256> --by <owner> --quote \"<the owner's words>\""
+                  if arc.get("route") == "vcsl" else "; every scene already has a score, so there is no paid route to choose")
+        local = (f" (0 CU: {PROG} job music --root {rec.root} --film <n> --rates <rates.json> --spec "
+                 f"specs/{sid}.music.json --local)") if sid and arc.get("route") == "vcsl" else ""
+        raise Stop(f"job not built: the owner confirmed the {arc['route']} (local) score route{ofs}; a paid music job "
+                   f"would spend against it{local}{choose}",
+                   f"{PROG} make-confirm --root {rec.root} --slot score_arc --choose ace-step"
+                   if arc.get("route") == "vcsl" else "Score the film locally; no paid music job applies")
+
+
+def _local_music_job(rec, args):
+    """job music --local: the owner-confirmed arc's stems composed in-process from the CC0 VCSL samples
+    (compose.render) into jobs/<id>/outputs, as an inert music job with route "local". 0 CU and 0 US$: nothing is
+    reserved and no ledger row is written. `import` brings it in as it does any music job. The arc is
+    makeinputs.resolved(score_arc) (the route the owner confirmed), refused when it is only proposed. --spec:
+    {"scene", "seconds", "edges"?: [scorearc.edge_cues rows]}."""
+    if args.kind != "music":
+        raise Stop(f"--local composes a music job only, not {args.kind}", "Drop --local, or build a music job")
+    if not args.spec:
+        raise Stop("a local music job needs --spec", 'Write {"scene": "<scene id>", "seconds": <n>, "arc": "<arc.json>"}')
+    doc = _json(args.spec)
+    sid, seconds = doc.get("scene"), doc.get("seconds")
+    if "arc" in doc:
+        raise Stop("job not built: a local music spec names no arc: the arc composed is the owner's confirmed one",
+                   "Drop \"arc\" from the spec (score-arc --write-specs writes it without)")
+    arc = _confirmed_input(rec, "score_arc", needed=True)   # the owner's confirmed arc and route, never the proposal file
+    try:
+        compose.check_arc(arc, sid, seconds)
+    except (OSError, ValueError) as e:
+        raise Stop(f"job not built: {e}", "Pass the scene's seconds, a scene of the confirmed vcsl score arc")
+    errs = compose.check_kit()
+    if errs:
+        raise Stop("job not built: the VCSL sample kit does not verify: " + "; ".join(errs),
+                   "Restore skills/earnalism-video/software/assets/music/vcsl-piano-harp-v1 (never download samples)")
+    taken = {j["job_id"] for j in _jobs(rec)}
+    job_id = args.job_id or colab_jobs.new_job_id("music")
+    if job_id in taken:
+        raise Stop(f"--job-id {job_id} is already a job id in this record", "Pass a new --job-id (or none)")
+    if not isinstance(job_id, str) or not colab_jobs._SAFE.fullmatch(job_id):   # before any filesystem action
+        raise Stop(f"job not built: --job-id {job_id!r} must be lowercase letters, digits and hyphens "
+                   "(never a path, '..' or empty)", "Pass a plain --job-id (or none)")
+    jobs_dir = rec.root / "jobs"
+    job_dir = jobs_dir / job_id
+    if os.path.lexists(job_dir):
+        raise Stop(f"job not built: {job_dir} already exists; a job directory is never overwritten or deleted",
+                   "Pass a new --job-id (or none)")
+    snapshot = (list(rec.data["artifacts"]), list(rec.data["events"]))
+    try:
+        result = colab_jobs.build_job("music", rec, {"route": "local", "job_id": job_id, "scene": sid,
+                                                     "seconds": seconds, "arc": arc, "edges": doc.get("edges") or []},
+                                      None, None, rec.root / "jobs")
+        compose.render(arc, sid, seconds, rec.root / "jobs" / job_id / "outputs", edges=doc.get("edges"),
+                       job_id=job_id, input_zip_sha256=sha256_file(result["inputs_zip"]))
+    except (ValueError, FileExistsError, OSError) as e:
+        # job_dir did not exist when this call began, so anything there was created by it; still delete only a real
+        # directory that resolves strictly under <root>/jobs
+        real = job_dir.resolve()
+        if (job_dir.is_dir() and not job_dir.is_symlink() and real != jobs_dir.resolve()
+                and jobs_dir.resolve() in real.parents):
+            shutil.rmtree(real, ignore_errors=True)
+        rec.rollback(snapshot)
+        raise Stop(f"job not built: {e}", "Fix the spec and rerun")
+    rec.event("cli", "job_target", {"job_id": job_id, "target": _film_target(args.film), "kind": "music",
+                                    "scene": sid, "route": "local"})
+    print(f"Built music job {job_id} for {_film_target(args.film)} scene {sid}: composed locally from the CC0 VCSL samples "
+          f"(0 CU, 0 US$, no ledger row). Next: {PROG} import {job_id} --root {rec.root} --from "
+          f"{rec.root / 'jobs' / job_id / 'outputs'}")
+
+
+def _cmd_job(args):
+    rec = _record(args.root)
+    kind = args.kind
+    if args.resume:
+        return _resume_film_clips(args, rec)
+    if args.redo_units:
+        return _redo_units(rec, args)
+    if args.replace_chunk:
+        return _replace_chunk(rec, args)
+    if getattr(args, "local", False):
+        return _local_music_job(rec, args)
+    if kind == "reel_clips" and not args.reel:
+        raise Stop("reel_clips jobs belong to one reel", "Pass --reel <n>")
+    target = (AUDITION_TARGET if kind == "narration" and args.audition
+              else f"reel-{args.reel}" if args.reel else _film_target(args.film))
+    if kind == "music" and args.spec:
+        _music_route_gate(rec, args.spec)   # before the plan: a vcsl spec carries no items to plan
+    plan = _job_plan(rec, args, kind, target)
+    spec, items, bound = plan["spec"], plan["items"], plan["bound"]
+    if args.list_units:  # for writing directions.json: the keys this job would use; nothing built
+        for u in colab_jobs.narration_units(spec):
+            print(f"{u['unit_key']}\t{u['text']}")
+        return
+    rates = _json(args.rates)
+    u = _job_forecast(kind, spec, items, rates)
+    specs, computes, compute, pairs, unchunkable, sizes, units = (u[k] for k in (
+        "specs", "computes", "compute", "pairs", "unchunkable", "sizes", "units"))
     ledger, month = _ledger(rec, args), _month()
+    if getattr(args, "within_reserve", None):   # orchestrate's automatic fix: the reserve test, before anything else
+        _require_within_reserve(rec, ledger, args, kind, spec, units)
     for jid in [spec.get("job_id")] + [sp.get("job_id") for sp in specs]:   # before anything is reserved
         if jid:
             _refuse_done(rec, ledger, jid, kind, fix_of=spec.get("job_id"))
     if spec.get("job_id"):
         _require_fix_base(rec, ledger, spec["job_id"])
-    # the caps see the whole job: the sum of every chunk's (or session's) forecast, checked once
-    units = (sum(budget.forecast({**compute, "items": k}, rates) for k in sizes) if len(sizes) > 1
-             else sum(budget.forecast(c, rates) for c in computes))
+    # the caps see the whole job: the sum of every chunk's (or session's) forecast (units), checked once
     remaining = _remaining(ledger, rec, month)
     if units > remaining:
         hint = "Hold the job and ask the owner; never retry past a cap."
@@ -3493,6 +4255,8 @@ def cmd_job(args):
         extra["voice"] = args.voice
     if isinstance(spec.get("scene"), str):
         extra["scene"] = spec["scene"]
+    if kind in FILM_WIDE_KINDS and bound and "scenes" in spec:
+        extra["scenes"] = list(bound)   # a film-wide job: the row keeps the list and no "scene"
     if len(sizes) > 1:
         try:
             results = _build_chunks(rec, kind, spec, ledger, rates, month, [n for n, _ in pairs], target,
@@ -3628,6 +4392,14 @@ def _settled_as(ledger, job_id, units) -> str:
     return f"settled {units:g} CU"
 
 
+def _build_route(job) -> str:
+    """The route a built job's manifest names ("local" for a locally composed music job), else None."""
+    try:
+        return _json(job["manifest"]).get("route")
+    except (OSError, ValueError, TypeError, AttributeError):
+        return None
+
+
 def cmd_import(args):
     rec = _record(args.root)
     job = next((j for j in _jobs(rec) if j["job_id"] == args.job_id), None)
@@ -3641,9 +4413,13 @@ def cmd_import(args):
     extra = {}
     if job["kind"] == "reel_clips":
         extra = {"archive": Path(args.source), "archive_sha256": args.archive_sha256}
-    ledger = _ledger(rec, args)
-    _no_pending_modal(rec, ledger, args.job_id, "imported")
-    units = _modal_units(ledger, args.job_id, args.units)
+    local = job["kind"] == "music" and _build_route(job) == "local"   # composed on this machine: no ledger row
+    if local:
+        ledger, units = None, 0.0
+    else:
+        ledger = _ledger(rec, args)
+        _no_pending_modal(rec, ledger, args.job_id, "imported")
+        units = _modal_units(ledger, args.job_id, args.units)
     review = _redo_review(rec, job, Path(args.source)) if job["redo"] else None
     try:
         arts = importer.import_job(rec, {k: job[k] for k in ("job_id", "kind", "notebook",
@@ -3659,7 +4435,8 @@ def cmd_import(args):
                    f"{PROG} import {args.job_id} ...; never rebuild or rerun the job to get past it.",
                    code=4)
     print(f"Imported {len(arts)} verified file(s) from {job['kind']} job {args.job_id}; "
-          f"{_settled_as(ledger, args.job_id, units)}.")
+          + ("composed locally, 0 CU and 0 US$ (no ledger row)." if local else
+             f"{_settled_as(ledger, args.job_id, units)}."))
     if job["kind"] == "sfx":
         detail = next(e["detail"] for e in reversed(rec.data["events"]) if e["stage"] == "import")
         if detail.get("sfx_review"):
@@ -5972,6 +6749,27 @@ def _film_identity(rec, t, sids, face_media):
                    f"sha256>\"}}}}, key " + ", ".join(k for k, _ in fails), code=5)
 
 
+def _write_score_inputs(film_dir, scenes, scene_fr, timing) -> dict:
+    """film-score's inputs of a whole `film --shots` cut: film/film-NN/timing.json (the clause timing on the film's
+    timeline, offset film.TITLE_S) and narration.wav (the scenes' voices joined on the same frame-aligned starts as
+    the scene mixes; none when a scene's voice file is absent, which leaves the narration checks unmeasured).
+    Returns the sha256s for the cut's meta."""
+    path = _write_json(film_dir / "timing.json", {"units": [
+        {"unit_key": c["unit_key"], "start": round(film.TITLE_S + c["start"], 3),
+         "end": round(film.TITLE_S + c["end"], 3)} for c in timing]})
+    out = {"timing_sha256": sha256_file(path)}
+    narration = film_dir / "narration.wav"
+    voices = [film_dir / "voice" / f"{sid}.wav" for sid, _, _ in scenes]
+    if all(v.is_file() for v in voices):
+        film.join_scene_mixes(voices, scene_fr, narration)
+        out["narration_sha256"] = sha256_file(narration)
+    else:
+        narration.unlink(missing_ok=True)
+        print("NARRATION.WAV NOT WRITTEN: a scene has no voice file; film-score cannot measure sync and speech "
+              "intelligibility until every scene's voice is imported and the film is assembled again.")
+    return out
+
+
 def _film_shots(args, rec, plan, t, scs):
     """cinematic film: every scene's approved shot plan, rendered shot by shot (glide, Wan, static; cached),
     joined at 24 fps with the scene mixes, a captions track, the title and credit cards, the logo and the END."""
@@ -6017,6 +6815,7 @@ def _film_shots(args, rec, plan, t, scs):
     caption_top = []   # film-timeline spans of shots whose burned captions sit at the top (shot plan "caption")
     starts = [sum(scene_fr[:k]) / film.SHOT_FPS for k in range(len(scenes))]   # frame-aligned scene starts
     face_media, scene_picks = [], {}   # I3: the exact media of every shot, recorded for qc's face gate
+    shot_spans = []   # every shot's span on the film timeline (after the title card), recorded for film-score
     for (sid, sp, scene_mix), at in zip(scenes, starts):
         for i, c in enumerate(_scene_clauses(film_dir, sid), 1):
             key = f"{sid}-{i:03d}"
@@ -6026,6 +6825,10 @@ def _film_shots(args, rec, plan, t, scs):
             shots.append({**shot, "scene_id": sid})
             if shot.get("caption") == "top":
                 caption_top.append((round(film.TITLE_S + at + shot["start"], 3), round(film.TITLE_S + at + shot["end"], 3)))
+            shot_spans.append({"scene_id": sid, "n": shot["n"], "motion": shot["motion"],
+                               "start": round(film.TITLE_S + at + shot["start"], 3),
+                               "end": round(film.TITLE_S + at + shot["end"], 3),
+                               **({"key": f"{sid}-{shot['n']}"} if shot["motion"] != "wan" else {})})
             assets.append(_shot_assets(rec, t, sid, shot, clip_items, picks, stills_dir, depth_maps, review))
             face_media += _shot_face_media(rec, t, sid, shot, assets[-1], scene_picks)
         mixes.append(scene_mix)
@@ -6042,6 +6845,9 @@ def _film_shots(args, rec, plan, t, scs):
             raise Stop(f"scene {shot['scene_id']} shot {shot['n']}: {e}", "Fix the shot plan's camera or the inputs")
     mixed = film_dir / "audio" / (f"{stem}.film-mix.wav" if only else "film.mix.wav")
     film.join_scene_mixes(mixes, scene_fr, mixed)   # each mix held to its frame-aligned scene length
+    scored = {}   # what film-score reads of a whole film: its clause timing and its narration on the film's timeline
+    if not only:
+        scored = _write_score_inputs(film_dir, scenes, scene_fr, timing)
     try:
         vtt = film_dir / f"{stem}.vtt"
         vtt.write_text(film.captions(timing, units, lang, offset=film.TITLE_S), encoding="utf-8")
@@ -6050,10 +6856,11 @@ def _film_shots(args, rec, plan, t, scs):
     except ValueError as e:
         raise Stop(f"captions: {e}", "Re-time the narration or split the clause in the planner input")
     fonts = Path(args.fonts) if args.fonts else None
-    card = film.cards(args.title, args.author, film_dir / "cards", fonts)
+    label = _film_label(rec)
+    card = film.cards(args.title, args.author, film_dir / "cards", fonts, label=label, language=lang)
     common = dict(logo=Path(args.logo), end_card=Path(args.end_card), title_card=Path(card["cards"]["title"]),
                   credits_card=Path(card["cards"]["credits"]), captions_vtt=vtt, fonts_dir=fonts,
-                  caption_top=caption_top)
+                  caption_top=caption_top, label=label, label_lang=lang)
     out = film_dir / f"{stem}.mp4"
     info = film.assemble_shots(clips, lens, overlaps, mixed, out, **common)
     burned = None
@@ -6066,7 +6873,7 @@ def _film_shots(args, rec, plan, t, scs):
                    f"is {FILM_LUFS:g} +-{LUFS_TOL:g} LUFS and at most {film.SHOT_TP_MAX} dBTP",
                    "Re-balance the scene mixes (cue) and rerun film", code=5)
     meta = {"target": t, "mode": "shots", "lufs": m["lufs"], "true_peak": m["true_peak"], "stills": stills_info,
-            "motion_review": review, "face_media": face_media,
+            "motion_review": review, "face_media": face_media, "shot_spans": shot_spans, **scored,
             "scenes": [s for s, _, _ in scenes], "shots": len(shots), "cards_sha256": sha256_file(film_dir / "cards" / "cards.json"),
             "captions_sha256": sha256_file(vtt), **({"caption_top": caption_top} if caption_top else {}), **info}
     if only:   # a scene's own cut: its own artifact kinds, so the whole film's record (and bundle-film) never sees it
@@ -6088,6 +6895,8 @@ def _film_shots(args, rec, plan, t, scs):
                                         **({"burned": str(burned)} if burned else {})})
     print(f"Assembled {out}: {info['duration']:.1f} s, {len(shots)} shots at 24 fps, {m['lufs']:.1f} LUFS, "
           f"TP {m['true_peak']:.1f} dBTP, captions {vtt.name}" + (f", burned-in rendition {burned.name}" if burned else "") + ".")
+    if not only:
+        _write_film_episodes(rec, t, args.film, film_dir, out, scenes, starts, timing)
     for key, r in sorted(review.items()):
         print(f"MOTION REVIEW {r['scene']} shot {r['shot']} take {key}: {r['notes']}"
               + (f" (passed on the recorded override: {r['override']})" if r.get("override") else "")
@@ -6110,6 +6919,342 @@ def _film_shots(args, rec, plan, t, scs):
             print(f"FACE NOT JUDGED {sid} {x}: no eye on a face was found; look at it on the sheet")
 
 
+def _write_film_episodes(rec, t, film_n, film_dir, out, shot_scenes, starts, timing) -> str:
+    """After a whole-film `film --shots`: film/film-NN/film.episodes.json in the contract's shape, when the film has
+    an episodes.plan.json. `shot_scenes` is [(scene_id, shot plan, mix)], `starts` the frame-aligned scene starts and
+    `timing` the clause timing on the film's scene timeline (both without the title card). The cut is already
+    recorded, so a list that cannot be written is reported loudly and any older list removed; it never fails the
+    film. Returns "written", "no plan" or "not written: <why>"."""
+    plan = episodes.read_plan(film_dir)
+    if plan is None:
+        return "no plan"
+    stale = film_dir / "film.episodes.json"
+
+    def refuse(why):
+        stale.unlink(missing_ok=True)
+        print(f"EPISODES NOT WRITTEN: {why}. film.episodes.json is not written, so bundle-film will not ship episodes.")
+        return f"not written: {why}"
+    ids = [sid for sid, _, _ in shot_scenes]
+    order = [sid for e in plan["episodes"] for sid in e["scenes"]]
+    if ids != order:
+        return refuse(f"episodes.plan.json is for other scenes than this film's; rerun {PROG} episodes --root "
+                      f"{rec.root} --film {film_n} --plan")
+    names = {}
+    names_file = film_dir / "episode-names.json"
+    try:
+        if names_file.is_file():
+            raw = json.loads(names_file.read_text(encoding="utf-8"))
+            if not isinstance(raw, dict) or not all(isinstance(v, str) for v in raw.values()):
+                raise ValueError("it must be an object of episode number to phrase")
+            names = {int(k): v for k, v in raw.items()}
+    except (ValueError, OSError) as e:
+        return refuse(f"{names_file} is not usable ({e}); it holds {{\"1\": \"<phrase>\", ...}}")
+    try:
+        duration_ms = round(float(film_bundle.probe(out)["format"]["duration"]) * 1000)
+        mp4_sha = sha256_file(out)
+        plan_row = _plan(rec)["plan"]["films"][film_n - 1]
+        units = plan_row.get("unit_ids") or []
+        unit = units[0] if len(units) == 1 and re.fullmatch(episodes._UUID, str(units[0])) else episodes.NIL_UNIT
+        starts_ms = {sid: episodes._ms(plan["head_s"] + s) for sid, s in zip(ids, starts)}
+        bare = episodes.cue_list(plan, starts, duration_ms, unit, mp4_sha, names, [], {})
+        peaks = []
+        for e in plan["episodes"]:
+            at = [(starts_ms[sid] + episodes._ms(sp["peak"]["at"]) if isinstance(sp.get("peak"), dict)
+                   and isinstance(sp["peak"].get("at"), (int, float)) else None)
+                  for sid, sp, _ in shot_scenes if sid in e["scenes"]]
+            at = [a for a in at if a is not None]
+            peaks.append(at[-1] if at else None)
+        clauses = [(episodes._ms(plan["head_s"] + c["start"]), episodes._ms(plan["head_s"] + c["end"])) for c in timing]
+        recaps = episodes.snap_recaps([(x["start_ms"], x["end_ms"]) for x in bare["episodes"]], peaks, clauses)
+        doc = episodes.cue_list(plan, starts, duration_ms, unit, mp4_sha, names, episodes.acts_for(plan, starts), recaps)
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as e:
+        return refuse(f"{type(e).__name__}: {e}")
+    codes = episodes.validate(doc)
+    if codes:
+        lens = ", ".join(f"{(x['end_ms'] - x['start_ms']) / 1000:.0f}" for x in doc["episodes"])
+        return refuse(f"the cue list breaks the episodes contract ({', '.join(codes)}; episode lengths {lens} s on the "
+                      f"film timeline); rerun {PROG} episodes --root {rec.root} --film {film_n} --plan and re-assemble")
+    stale.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    rec.add_artifact("film_episodes", stale, {"target": t, "mp4_sha256": mp4_sha})
+    held = [e["n"] for e in doc["episodes"][1:] if e["recap"] is None]
+    print(f"Wrote {stale}: {len(doc['episodes'])} episodes, {len(doc['acts'])} act(s), {duration_ms} ms."
+          + (f" No recap span fits episode(s) {', '.join(map(str, held))} (recap null)." if held else "")
+          + (f" Episode name(s) {', '.join(map(str, episodes.placeholder_titles(doc)))} are still placeholders: root "
+             f"writes {names_file.name}; bundle-film refuses placeholders." if episodes.placeholder_titles(doc) else ""))
+    return "written"
+
+
+def _shots_film_art(rec, t):
+    """The latest whole-film `film --shots` cut of target t, or None."""
+    found = [a for a in _artifacts(rec, "film", target=t) if a["meta"].get("mode") == "shots"]
+    return found[-1] if found else None
+
+
+def cmd_episodes(args):
+    """eav episodes --film N: --plan partitions the film's scenes into 3-5 minute episodes (a run of whole scenes each)
+    on the measured scene timing, acts from chapter headings, and writes film/film-NN/episodes.plan.json; --score
+    scores the whole-film cut (E1-E4, gate 80); --approve is the owner's one approval of the title; --supersede
+    withdraws it so the film may be planned again."""
+    rec = _record(args.root)
+    modes = [m for m in ("plan", "score", "approve", "supersede") if getattr(args, m)]
+    if len(modes) != 1:
+        raise Stop("episodes takes exactly one mode: --plan, --score, --approve or --supersede",
+                   f"{PROG} episodes --root {rec.root} --film {args.film} --plan")
+    _plan(rec)
+    if not 1 <= args.film <= len(_plan(rec)["plan"]["films"]):
+        raise Stop(f"film {args.film} is not in the plan", f"{PROG} status --root {rec.root}")
+    t = _film_target(args.film)
+    return {"plan": _episodes_plan, "score": _episodes_score, "approve": _episodes_approve,
+            "supersede": _episodes_supersede}[modes[0]](rec, args, t)
+
+
+def _episodes_plan(rec, args, t):
+    held = episodes.approval_in_force(rec, t)
+    if held:
+        raise Stop(f"episodes --plan: the owner already approved {t}'s episodes ({held.get('by')}: \"{held.get('quote')}\"; "
+                   f"cut {str(held.get('mp4_sha256'))[:12]}); planning again would silently replace the plan that was approved",
+                   f"Only the owner may withdraw the approval: {PROG} episodes --root {rec.root} --film {args.film} "
+                   f"--supersede --by <owner> --reason \"<why>\"; then rerun --plan, film --shots, qc, film-score and "
+                   f"episodes --score, and approve the new cut")
+    try:
+        plan = episodes.plan_film(rec.root, args.film)
+    except episodes.HeadingInsideScene as e:
+        raise Stop(f"episodes --plan: scene {e.scene_id} has a chapter heading that is not its first line: a heading must "
+                   f"open a scene (an act starts at a scene start), so the title is re-scened at that heading",
+                   (f"Jobs are already built, so plan refuses; for scene {e.scene_id} use {_rebase_usage(rec.root)} "
+                    f"(the owner decides how the scene is split)" if _jobs(rec) else
+                   f"{PROG} plan --root {rec.root}   (no jobs are built yet, so this re-scenes the title at scene "
+                   f"{e.scene_id}'s heading)")
+                   + f"; then rerun {PROG} episodes --root {rec.root} --film {args.film} --plan") from None
+    except ValueError as e:
+        raise Stop(f"episodes --plan: {e}", f"Fix what it names (re-scene or scene-timing), then rerun "
+                   f"{PROG} episodes --root {rec.root} --film {args.film} --plan") from None
+    path = episodes.plan_path(rec.root / "film" / t)
+    rec.add_artifact("episodes_plan", path, {"target": t})
+    rec.event("episodes", "planned", {"target": t, "episodes": len(plan["episodes"]), "acts": len(plan["acts"])})
+    for e in plan["episodes"]:
+        print(f"Episode {e['n']}: {e['seconds']:.1f} s, act {e['act'] if e['act'] is not None else '-'}, "
+              f"scenes {e['scenes'][0]}-{e['scenes'][-1]}"
+              + ("" if episodes.TARGET_S[0] <= e["seconds"] <= episodes.TARGET_S[1] else " (outside 180-300 s: E4 loses points)"))
+    print(f"Planned {len(plan['episodes'])} episodes ({len(plan['acts'])} act(s)) for {t}: {path}. Then plan-shots for "
+          f"each scene (it prints E1/E3 advice for an episode's first and last scene).")
+    return 0
+
+
+def _episodes_inputs(rec, film_n, t, actual):
+    """(plan, whole-film art, its cue-list art, current binding hashes) of the film's cut; Stop naming the command to run
+    first when the plan, the cut or the cue list is missing or not of this cut. `actual`: hash the files now (approve)
+    instead of reading the recorded sha256 (orchestrate's scan)."""
+    film_dir = rec.root / "film" / t
+    r = f"--root {rec.root}"
+    plan = episodes.read_plan(film_dir)
+    if plan is None:
+        raise Stop(f"{t} has no episodes.plan.json", f"{PROG} episodes {r} --film {film_n} --plan")
+    art = _shots_film_art(rec, t)
+    if art is None:
+        raise Stop(f"{t} has no whole-film cut yet", f"{PROG} film {r} --film {film_n} --shots --logo <approved logo lockup> "
+                   "--end-card <approved END> --title <title> --author <author>, then qc, film-score and "
+                   f"{PROG} episodes {r} --film {film_n} --score")
+    mp4 = rec.root / art["path"]
+    if not mp4.is_file():
+        raise Stop(f"{art['path']} is missing", f"{PROG} film {r} --film {film_n} --shots ...")
+    cues = [a for a in _artifacts(rec, "film_episodes", target=t)]
+    cue = cues[-1] if cues else None
+    cue_file = film_dir / "film.episodes.json"
+    if cue is None or not cue_file.is_file():
+        raise Stop(f"{t} has no film.episodes.json from its last assembly", f"{PROG} film {r} --film {film_n} --shots ... "
+                   "(it writes film.episodes.json when the episodes plan is fine)")
+    cur = {"mp4_sha256": sha256_file(mp4) if actual else art["sha256"],
+           "episodes_sha256": sha256_file(cue_file) if actual else cue["sha256"],
+           "shot_score_report_sha256": episodes.shot_report_sha256(rec.root, film_n),
+           "review_sha256": episodes._sha(episodes.review_path(rec.root, film_n)),
+           "plan_sha256": episodes.plan_sha256(film_dir), **episodes.adopted_binding(rec.root, film_n)}
+    return plan, art, cue, cur
+
+
+def _episodes_score(rec, args, t):
+    n, r = args.film, f"--root {rec.root}"
+    plan, art, cue, cur = _episodes_inputs(rec, n, t, actual=True)
+    if cur["mp4_sha256"] != art["sha256"] or cue["meta"].get("mp4_sha256") != cur["mp4_sha256"]:
+        raise Stop(f"{art['path']} changed since film --shots made it, or film.episodes.json is not of it",
+                   f"{PROG} film {r} --film {n} --shots ...")
+    cut, scores, reviews, timing = episodes.gather(rec.root, n, plan)
+    cut["ends_with_credits"] = True   # film --shots always ends on the credits and the END card
+    out = episodes.score_path(rec.root, n)
+    doc = episodes.score(plan, cut, scores, reviews, timing, out=out, bind=cur)
+    req = episodes.write_request(rec.root, n, plan, cut)
+    rec.event("episodes", "scored", {"target": t, "film": n, "score": doc["score"], "passed": doc["passed"],
+                                     "worst_episode": doc["worst_episode"], "path": _rel(rec, out),
+                                     "json_sha256": sha256_file(out), **cur})
+    print(f"{t} episode score {doc['score']:.1f}/100 (lowest of {len(doc['episodes'])} episodes; "
+          + (f"≥{episodes.GATE} ok" if doc["passed"] else f"below {episodes.GATE}") + ")")
+    for e in doc["episodes"]:
+        print(f"  Episode {e['n']}: {e['total']:g}/100 (" + ", ".join(f"{c} {e[c]['points']:g}/{e[c]['max']}" for c in episodes.WEIGHTS) + ")")
+        for f in e["findings"]:
+            print(f"    {f}")
+    if not reviews:
+        print(f"  root's turn review is missing: root reads {_rel(rec, req)} and writes "
+              f"{_rel(rec, episodes.review_path(rec.root, n))} ({episodes.REVIEW_SCHEMA}); then rerun {PROG} episodes {r} --film {n} --score")
+    print(f"  written: {out}")
+    return 0
+
+
+def _spend_of(rec, n) -> dict:
+    """{figure, reserve, used}: the owner's recorded figure of the film (None when none was decided), its reserve, and
+    what the fix jobs have used of it on the ledger."""
+    ev = next((e["detail"] for e in reversed(rec.data["events"]) if e["stage"] == "film_estimate"
+               and e["result"] == "owner_decided" and e["detail"].get("film") == n), None)
+    slug = rec.data["title_slug"]
+    used = budget.reserve_used(_estimate_ledger(rec), slug, budget.film_job_ids(slug, n),
+                               {j["job_id"]: j["forecast_units"] for j in _jobs(rec)})
+    keep = ("usd", "cu", "figure_usd", "figure_cu", "takes", "candidates", "wan_res", "estimate_sha256")
+    return {"figure": {k: ev[k] for k in keep if k in ev} if ev else None,
+            "reserve": ev.get("reserve") if ev else None, "used": used}
+
+
+def _episodes_approve(rec, args, t):
+    n, r = args.film, f"--root {rec.root}"
+    if not ((args.by or "").strip() and (args.quote or "").strip()):
+        raise Stop("--approve is the owner's decision on the title: it needs --by <owner> and --quote \"<the owner's words>\"",
+                   "Add --by and --quote (the owner's own words); orchestrate never records it")
+    plan, art, cue, cur = _episodes_inputs(rec, n, t, actual=True)
+    if cur["mp4_sha256"] != art["sha256"]:
+        raise Stop(f"{art['path']} changed since film --shots made it", f"{PROG} film {r} --film {n} --shots ..., then qc, "
+                   f"film-score and episodes --score")
+    cue_doc = _json(rec.root / "film" / t / "film.episodes.json")
+    if cur["episodes_sha256"] != cue["sha256"] or cue["meta"].get("mp4_sha256") != cur["mp4_sha256"]:
+        raise Stop(f"film.episodes.json changed since film --shots wrote it, or it is not of this cut",
+                   f"{PROG} film {r} --film {n} --shots ... (it writes the cue list again)")
+    bad = episodes.validate(cue_doc)
+    if bad:
+        raise Stop(f"film.episodes.json breaks the episodes contract ({', '.join(bad)})", f"{PROG} episodes {r} --film {n} --plan, "
+                   "then film --shots")
+    ph = episodes.placeholder_titles(cue_doc)
+    if ph:
+        raise Stop(f"episode name(s) {', '.join(map(str, ph))} are still placeholders: the owner approves the names",
+                   f"Root writes {rec.root / 'film' / t / 'episode-names.json'} ({{\"1\": \"<phrase>\", ...}}), then film --shots, "
+                   f"qc, film-score, episodes --score")
+    fs = _film_score_state(rec, art, actual=True)
+    if not (fs["passed"] or fs["accepted"]):
+        raise Stop(f"{t} has no film-score of at least {film_quality.FILM_QUALITY_MIN:g} for this cut"
+                   + (f" (it scored {fs['score']:.1f}; the owner has not accepted it)" if fs["fresh"] else
+                      " (no film quality score of this exact cut)"),
+                   _film_score_next(rec, t, r) or f"{PROG} film-score {t} {r}")
+    ev = episodes.latest_scored(rec, t)
+    if ev is None:
+        raise Stop(f"{t} has no episode score", f"{PROG} episodes {r} --film {n} --score")
+    changed = [k for k in cur if ev.get(k) != cur[k]]
+    score_file = episodes.score_path(rec.root, n)
+    if not score_file.is_file() or sha256_file(score_file) != ev.get("json_sha256"):
+        changed.append("episode_score")
+    if changed:
+        raise Stop(f"the episode score of {t} is stale: {', '.join(changed)} changed since it was made",
+                   f"{PROG} episodes {r} --film {n} --score")
+    doc = _json(score_file)
+    given = args.accept_episode_score
+    accepted = None
+    if not episodes.passes(doc):
+        if given is None or round(float(given), 1) != round(float(doc["score"]), 1):
+            raise Stop(f"the episode score of {t} is {doc['score']:.1f}/100, below {episodes.GATE}"
+                       + (f" (--accept-episode-score {given:g} is not its exact score)" if given is not None else ""),
+                       f"Fix it (re-plan, re-plan the first and last scenes, root's review), or the owner accepts exactly "
+                       f"this score: {PROG} episodes {r} --film {n} --approve --by <owner> --quote \"<words>\" "
+                       f"--accept-episode-score {doc['score']:g}")
+        accepted = doc["score"]
+    elif given is not None:
+        raise Stop(f"--accept-episode-score {given:g}: the episode score is {doc['score']:.1f}, not below {episodes.GATE}",
+                   "Drop it and rerun")
+    spend = _spend_of(rec, n)
+    rec.event("episodes", "owner_approved", {
+        "target": t, "film": n, "by": args.by.strip(), "quote": args.quote.strip(), "episode_score": doc["score"],
+        "accepted_episode_score": accepted, "film_score": fs["score"], "film_score_accepted": fs["accepted"],
+        "mp4_sha256": cur["mp4_sha256"], "episodes_sha256": cur["episodes_sha256"],
+        "shot_score_report_sha256": cur["shot_score_report_sha256"],
+        "episode_score_sha256": ev["json_sha256"], "review_sha256": cur["review_sha256"], "plan_sha256": cur["plan_sha256"],
+        **{k: cur[k] for k in ("adopted_shot_scores_sha256",) if k in cur}, "spend": spend})
+    print(f"Recorded the owner's approval of {t} ({args.by.strip()}): the film {cur['mp4_sha256'][:12]}, its "
+          f"{len(plan['episodes'])} episodes, the shot score report and the episode score {doc['score']:.1f}"
+          + (" (accepted below the gate)" if accepted is not None else "")
+          + (f"; spend: figure US${spend['figure']['figure_usd']:.2f}, {spend['used']['cu']:.2f} CU of the reserve used"
+             if spend["figure"] else "; no film-estimate decision on record") + ".")
+    return 0
+
+
+def _episodes_supersede(rec, args, t):
+    if not ((args.by or "").strip() and (args.reason or "").strip()):
+        raise Stop("--supersede is the owner's decision: it needs --by <owner> and --reason \"<why>\"",
+                   f"{PROG} episodes --root {rec.root} --film {args.film} --supersede --by <owner> --reason \"<why>\"")
+    held = episodes.approval_in_force(rec, t)
+    if not held:
+        raise Stop(f"{t} has no approval of its episodes to supersede", f"{PROG} episodes --root {rec.root} --film {args.film} --plan")
+    rec.event("episodes", "approval_superseded", {"target": t, "film": args.film, "by": args.by.strip(),
+                                                  "reason": args.reason.strip(), "mp4_sha256": held.get("mp4_sha256"),
+                                                  "episodes_sha256": held.get("episodes_sha256")})
+    print(f"Withdrew the approval of {t} (by {args.by.strip()}). The film may be planned again: {PROG} episodes "
+          f"--root {rec.root} --film {args.film} --plan")
+    return 0
+
+
+def cmd_shot_score(args):
+    """eav shot-score --film N [--scene ID]: score the film's shots (free CPU gates plus root's recorded adherence review)
+    into quality/shots/<scene>.json. --request --kind K: write the contact sheets and review requests of the newest K
+    round for root. --fix-spec --kind K --round N: write specs/fNN.<kind>-rN.json (only the regenerate shots)."""
+    rec = _record(args.root)
+    if not 1 <= args.film <= len(_plan(rec)["plan"]["films"]):
+        raise Stop(f"film {args.film} is not in the plan", f"{PROG} status --root {rec.root}")
+    if args.request and args.fix_spec:
+        raise Stop("shot-score takes one mode: --request or --fix-spec", f"{PROG} shot-score --root {rec.root} --film {args.film}")
+    if args.request or args.fix_spec:
+        if not args.kind:
+            raise Stop("--kind stills|film_clips is needed", f"{PROG} shot-score --root {rec.root} --film {args.film} "
+                       f"{'--request' if args.request else '--fix-spec'} --kind stills")
+    if args.request:
+        family, files = shotscore.write_review_requests(rec, args.film, args.kind)
+        if family is None:
+            raise Stop(f"film {args.film} has no imported {args.kind} job to review", f"{PROG} status --root {rec.root}")
+        left = adherence.pending(rec.root, family)
+        print(f"Review request of {family}: {len(files)} batch(es) of up to {adherence.SHOTS_PER_BATCH} shots in "
+              f"{adherence.shots_dir(rec.root)} ({', '.join(p.name for p in files) or 'none: every shot reuses a review'}). "
+              f"Root reviews them and writes review-{family}-<k>.json; batches waiting: {left or 'none'}.")
+        return 0
+    if args.fix_spec:
+        if not args.round or args.round < 1:
+            raise Stop("--round N (1 or more) is needed with --fix-spec", f"{PROG} shot-score --root {rec.root} --film "
+                       f"{args.film} --fix-spec --kind {args.kind} --round 1")
+        skipped = []
+        try:
+            path = shotscore.fix_spec(rec.root, args.film, args.kind, args.round, rec.data["title_slug"], skipped)
+        except ValueError as e:
+            raise Stop(f"shot-score --fix-spec: {e}", f"{PROG} shot-score --root {rec.root} --film {args.film}") from None
+        spec = _json(path)
+        print(f"Wrote {path}: {len(spec['items'])} item(s) of {', '.join(spec['scenes'])} to regenerate with changed seeds "
+              f"(job {args.kind} --spec {path.name}; orchestrate builds it inside the recorded reserve).")
+        if skipped:
+            print(f"NOTE: the review's note was not appended for {', '.join(sorted(set(skipped)))}: the generator refuses "
+                  "negative or style words and over-long prompts; the seed still changes. Word the note positively "
+                  "(what is there) in the review record to have it appended.")
+        return 0
+    try:
+        res = shotscore.score_film(rec, args.film, only=[args.scene] if args.scene else None)
+    except (ValueError, OSError, Stop) as e:
+        raise Stop(f"shot-score: {e}", f"{PROG} status --root {rec.root}") from None
+    if args.scene and args.scene not in res:
+        raise Stop(f"scene {args.scene} has no shot plan (or is not in film {args.film})", f"{PROG} plan-shots --root {rec.root}")
+    n = {"pass": 0, "review": 0, "blocked": 0, "fail": 0}
+    for sid, r in res.items():
+        for key, sc in sorted(r["scores"].items()):
+            n[sc["status"]] += 1
+            if sc["status"] != "pass" or sc["verdict"] != "pass":
+                print(f"{key} ({sc['kind']}): {sc['total']:g} {sc['status']} -> {sc['verdict']}"
+                      + (f"; unmeasured: {', '.join(sc['unmeasured'])}" if sc["unmeasured"] else "")
+                      + (f"; blocked: {', '.join(sc['blocked'])}" if sc["blocked"] else ""))
+        for key, why in sorted(r["unscored"].items()):
+            print(f"{key}: not scored: {why}")
+    print(f"Scored {sum(n.values())} shot(s) of {len(res)} scene(s) (pass at {shotscore.THRESHOLD}): "
+          + ", ".join(f"{v} {k}" for k, v in n.items()) + f". Written to {adherence.shots_dir(rec.root)}.")
+    return 0
+
+
 def _patch_stills(rec, t) -> bool:
     """The film's stills come from picks and patches (this branch's route: candidates jobs, retouch, touchup or
     edit jobs, holds; _film_stills) rather than main's per-key rule (_stills_view, `retouch`)."""
@@ -6118,6 +7263,12 @@ def _patch_stills(rec, t) -> bool:
             if j["kind"] in PATCH_KINDS or _candidate_files(_stills_files(rec, j["job_id"], j["kind"])):
                 return True
     return bool(_held_keys(rec, t))
+
+
+def _film_label(rec):
+    """The AI-translation label of a derived language's film, from its record; there is no flag that drops it."""
+    from . import makestate
+    return makestate.AI_LABEL if rec.data["source"].get("ai_translation") is True else None
 
 
 def cmd_film(args):
@@ -6215,7 +7366,7 @@ def cmd_film(args):
                        "retouched_keys": sorted(k for k, v in have.items() if "retouch" in v)}
     info = film.assemble(plan["plan"], timing, stills_dir, out / "mix.wav",
                          Path(args.logo), Path(args.end_card), out / f"{t}.mp4",
-                         film=args.film - 1, language=lang, style=narr["style"])
+                         film=args.film - 1, language=lang, style=narr["style"], label=_film_label(rec))
     for kind, p in (("timing", out / "timing.json"), ("subtitles", out / f"{t}.srt"),
                     ("mix", out / "mix.wav")):
         rec.add_artifact(kind, p, {"target": t})
@@ -6389,6 +7540,12 @@ def cmd_pick(args):
         raise Stop("the gate does not pass: " + " | ".join(blocked),
                    "Pick a candidate whose gate passed, or look at it yourself and rerun with the "
                    "per-key override named above (the reason is recorded in the pick)")
+    kept = {}
+    if job.get("scenes"):   # a film-wide job is picked scene by scene: the picks of the other scenes stay
+        prior, prior_over = _latest_pick(rec, args.job) or {}, _latest_pick_overrides(rec, args.job)
+        kept = {k: v for k, v in prior.items() if k not in picked and k in cands}
+        overrides = {**{k: v for k, v in prior_over.items() if k in kept}, **overrides}
+        picked = {**kept, **picked}
     version = len(_artifacts(rec, "stills_pick", job_id=args.job)) + 1
     extra = {**({"overrides": overrides} if overrides else {}), **({"advisories": advisories} if advisories else {})}
     path = _write_json(rec.root / "picks" / f"{args.job}.pick-{version}.json",
@@ -6404,8 +7561,10 @@ def cmd_pick(args):
     for key, adv in sorted(advisories.items()):
         print(f"WARNING (advisory until {rec.root.name}/gate-calibration.json exists): {key} c{adv['candidate']}: "
               f"{adv['why']}")
-    print(f"Picked {len(picked)} still(s) of {args.job}: "
-          + ", ".join(f"{k} -> c{v['candidate']}" for k, v in sorted(picked.items()))
+    now = {k: v for k, v in picked.items() if k not in kept}
+    print(f"Picked {len(now)} still(s) of {args.job}: "
+          + ", ".join(f"{k} -> c{v['candidate']}" for k, v in sorted(now.items()))
+          + (f"; kept the earlier picks of {', '.join(sorted(kept))}" if kept else "")
           + ". The film uses only these candidates; a later pick replaces this one.")
 
 
@@ -7302,7 +8461,8 @@ def _qc_passed(rec) -> bool:
 
 
 def cmd_bundle_audio(args):
-    if getattr(args, "narration_only", False):  # owner decision 29 Nov 2026; logic in eav/narration_bundle.py
+    if getattr(args, "narration_only", False) or getattr(args, "review", False):
+        # owner decision 29 Nov 2026 (--review: ElevenLabs plan Task 4); logic in eav/narration_bundle.py
         from eav import narration_bundle
         return narration_bundle.cmd(args)
     rec = _record(args.root)
@@ -7397,6 +8557,8 @@ def _audiobook_cues(args, bed, n: int, count: int, unit: dict) -> dict:
             cues["part"] = bed
         if n == count:
             cues["outro"] = bed
+        if getattr(args, "bed_throughout", None) is True:
+            cues["under"] = bed   # owner Q1 = b (30 Nov 2026): also a quiet bed under the whole narration
     return cues
 
 
@@ -7592,6 +8754,10 @@ def _write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args):
                 _ff("-i", master, "-ar", 48000, "-ac", 2, "-c:a", "libmp3lame", "-b:a", "96k",
                     *film.disclosure_metadata(), mp3)
             dur_ms = round(film._duration(mp3) * 1000)
+            if isinstance(getattr(args, "unit_times", None), list):   # --review: each voice unit's place in the mix
+                args.unit_times += [{"unit_id": unit["unit_id"], "unit_key": t["unit_key"],
+                                     "start_s": round(t["start"] + offset, 3), "end_s": round(t["end"] + offset, 3)}
+                                    for t in timing]
             segs, sents, unmeasured, mapping = [], [], [], {}
             for p in unit["paragraphs"]:
                 times = [t for t, a in zip(timing, tags) if a == p["anchor_id"]]
@@ -7644,6 +8810,9 @@ def _write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args):
                 prov_units[unit["unit_id"]]["replaced_units"] = prov["replaced_units"]
                 run_ids += [v["job_id"] for v in prov["replaced_units"].values()
                             if v["job_id"] not in run_ids]
+    done = getattr(args, "after_chapters", None)   # narration_bundle: the review mix, or its check (before any record)
+    if callable(done) and done(bundle) is True:
+        return None
     ids = sorted(job_ids)
     provenance = {"method": "eav.film.narration_track" if ids else "eav.cli scene voices + scene-timing",
                   "measured_with": "ffprobe",
@@ -7654,7 +8823,10 @@ def _write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args):
                                               for k in FRAME_UNITS})
     timing_path = _write_json(bundle / "timing.json", {"units": rows, "provenance": provenance})
     audio = [v["mp3_sha256"] for v in prov_units.values()]
-    draft = _write_json(rec.root / "maison" / EVIDENCE_DRAFT, {
+    draft_path = rec.root / "maison" / EVIDENCE_DRAFT
+    kept = _json(draft_path) if draft_path.is_file() else {}   # what bundle-film (narration) or the owner wrote there
+    kept.pop("narration_only_release", None)   # this run's own key: stale once it is not a narration-only run
+    draft = _write_json(draft_path, {**kept,
         "schema": EVIDENCE_SCHEMA,
         "status": "DRAFT_NOT_APPROVED: complete territories, term per territory, text-source licence "
                   "and cover provenance, then obtain the owner's approval; this CLI never marks clearance",
@@ -7670,8 +8842,12 @@ def _write_audio_bundle(rec, plan, src, lang, bundle, scene_film, args):
         "dry_narration": bool(args.dry),
         "music": None if args.dry else {
             **_music_licence(args.score_route),
-            "mix": ("score bed at the opening, part changes and closing only, 24 LU under the voice, ducked "
-                    "6 dB with a 1.5 s release (eav.mix.master_audiobook, -18 LUFS)"
+            "mix": (("a quiet score bed throughout the narration (never under the title or author), and at the "
+                     "opening, part changes and closing, 24 LU under the voice, ducked a further 6 dB under "
+                     "speech with a 1.5 s release (eav.mix.master_audiobook, -18 LUFS)"
+                     if getattr(args, "bed_throughout", None) is True else
+                     "score bed at the opening, part changes and closing only, 24 LU under the voice, ducked "
+                     "6 dB with a 1.5 s release (eav.mix.master_audiobook, -18 LUFS)")
                     if args.profile == "audiobook" else
                     "per-chapter score bed, ducked under speech (eav.mix.duck_and_master, -16 LUFS)"),
             "score_sha256": {u: v["score_sha256"] for u, v in prov_units.items()}},
@@ -7900,6 +9076,28 @@ def _status_cast(rec):
               + f"; {len(c['segments'])} segmented unit(s)")
 
 
+def _film_narration(rec, t) -> dict | None:
+    """{"job_id", "takes_set_sha256"} named by every scene-voice manifest of film t, or None when it has none. Scenes
+    cut from different jobs or different takes never go into one film's evidence."""
+    seen = {}
+    for p in sorted((rec.root / "film" / t / "voice").glob("*.scene-voice.json")):
+        man = _json(p)
+        job, digest = man.get("job_id"), man.get("takes_set_sha256")
+        if not job or not digest:
+            raise Stop(f"the scene-voice manifest {p.name} of {t} names no narration job or takes digest",
+                       f"{PROG} scene-voice <narration job> --root {rec.root} --film {t[-2:].lstrip('0')}")
+        seen[p.name] = (job, digest)
+    if len(set(seen.values())) > 1:
+        raise Stop(f"the scene-voice manifests of {t} name different narrations: "
+                   + "; ".join(f"{n}: {j} {d[:12]}" for n, (j, d) in seen.items()),
+                   f"Rebuild every scene voice from the one approved narration: {PROG} scene-voice <job> "
+                   f"--root {rec.root} --film {t[-2:].lstrip('0')}")
+    if not seen:
+        return None
+    job, digest = next(iter(seen.values()))
+    return {"job_id": job, "takes_set_sha256": digest}
+
+
 def cmd_bundle_film(args):
     """Bundle one assembled, qc-passed film for Maison's private R2 delivery."""
     rec = _record(args.root)
@@ -7929,12 +9127,36 @@ def cmd_bundle_film(args):
     bundle = Path(args.out)
     if bundle.exists() and any(bundle.iterdir()):
         raise Stop(f"{bundle} is not empty", "Pass a new --out directory")
-    manifest = film_bundle.build(mp4, srt, args.unit_id, bundle)
+    eps_path = None
+    eps_arts = _artifacts(rec, "film_episodes", target=t)
+    if eps_arts:
+        eps_path = rec.root / eps_arts[-1]["path"]
+        if not eps_path.is_file() or sha256_file(eps_path) != eps_arts[-1]["sha256"]:
+            raise Stop(f"film.episodes.json of {t} changed since film --shots wrote it",
+                       f"{PROG} film --root {rec.root} --shots ... (it writes the list again)")
+    elif episodes.plan_path(rec.root / "film" / t).is_file():
+        raise Stop(f"{t} has an episode plan but no film.episodes.json from its last assembly (film --shots writes it "
+                   "only for a valid list)", f"Fix the cause it printed, then rerun {PROG} film --root {rec.root} --shots ...")
+    narration = _film_narration(rec, t)   # refuses scene voices of different takes before anything is written
+    label = _film_label(rec)
+    lang = rec.data["source"].get("language") if label else None   # the child record's language
+    if label and not lang:
+        raise Stop("the translated film's record names no language", "Record the child's language, then rerun")
+    manifest = film_bundle.build(mp4, srt, args.unit_id, bundle, episodes=eps_path, label=label, language=lang)
     u = manifest["units"][0]
+    if narration:
+        draft_path = rec.root / "maison" / EVIDENCE_DRAFT
+        draft = _json(draft_path) if draft_path.is_file() else {
+            "schema": EVIDENCE_SCHEMA, "edition_slug": rec.data["title_slug"],
+            "status": "DRAFT_NOT_APPROVED: the film's narration only; this CLI never marks clearance"}
+        draft["narration"] = narration
+        _write_json(draft_path, draft)
+        rec.add_artifact("evidence_draft", draft_path, {"bundle": str(bundle), "film": t})
     rec.event("bundle_film", "bundled", {"target": t, "bundle": str(bundle),
                                          "mp4_sha256": u["mp4_sha256"]})
-    print(f"Bundled {t}: {u['bytes']} bytes, {u['duration_ms']} ms, mp4 {u['mp4_sha256'][:12]}. "
-          f"Stage it with attach_audiovisual_film.")
+    n_eps = len(json.loads((bundle / "film.episodes.json").read_text(encoding="utf-8"))["episodes"]) if eps_path else 0
+    print(f"Bundled {t}: {u['bytes']} bytes, {u['duration_ms']} ms, mp4 {u['mp4_sha256'][:12]}"
+          + (f", {n_eps} episodes" if n_eps else "") + ". Stage it with attach_audiovisual_film.")
 
 
 def cmd_glide(args):
@@ -8067,7 +9289,7 @@ def cmd_lookbook_check(args):
     data = _json(bible)
     lexicon = periodcheck.load_lexicon()
     period = periodcheck.period_of(data, lexicon)
-    findings = periodcheck.check(periodcheck.bible_texts(data), lexicon, period)
+    findings = periodcheck.check(periodcheck.bible_texts(data, lexicon), lexicon, period)
     if findings:
         print(f"Look-book check ({period}): {len(findings)} period-wrong term(s) in {bible}:")
         print(periodcheck.describe(findings))
@@ -8264,7 +9486,7 @@ def cmd_cue(args):
     stems_dir = rec.root / "music" / args.stems
     if job is None or not stems_dir.is_dir():   # I9/F13: an imported music job, never a folder copied by hand
         raise Stop(f"{args.stems} is not an imported music job of this title", next_action(rec.root))
-    if job["scene"] != args.scene:              # one cue per scene: never another scene's stems
+    if _job_scenes(job) != [args.scene]:        # one cue per scene: never another scene's stems
         raise Stop(f"music job {args.stems} is " + (f"scene {job['scene']}'s own" if job["scene"] else
                                                     "not bound to a scene") + f", not scene {args.scene}'s",
                    f"Build scene {args.scene}'s own stems: {PROG} job music --root {rec.root} --film {args.film} "
@@ -8276,6 +9498,13 @@ def cmd_cue(args):
             raise Stop(f"scene {doc.get('scene')} already mixes stems of {args.stems}; a scene never borrows another "
                        "scene's cue", f"Build scene {args.scene}'s own music job")
     roles_of = _music_roles(job, stems_dir)
+    jj = _job_json(job)
+    composed = jj.get("route") == "local" or compose.COMPOSER in (jj.get("model"), jj.get("repo"))
+    unlicensed = cue.stem_licence_problems(stems_dir, composed=composed)   # R6: a composed job's records, re-verified here
+    if unlicensed:
+        raise Stop("music stems without a licence record cue accepts: " + " | ".join(unlicensed),
+                   "A locally composed cue needs its sample set, the CC0 source and each sample's sha256 "
+                   "(licences.json beside the stems, rule \"owned-composition\"); rebuild the job with job music --local")
     audio = film_dir / "audio"
     mix_wav = audio / f"{args.scene}.mix.wav"
     prev = _json(mix_wav.with_suffix(".json")) if mix_wav.with_suffix(".json").is_file() else {}
@@ -8338,7 +9567,7 @@ def cmd_cue(args):
     licences, refused = {}, []
     for e in (e for v in items.values() for e in v):   # I10: a licence on file for every sound, fail closed
         try:
-            licences[e["path"]] = cue.sound_licence(e["path"])
+            licences[e["path"]] = cue.sound_licence(e["path"], [stems_dir] if composed else [])
         except ValueError as err:
             refused.append(str(err))
     if refused:
@@ -8542,6 +9771,34 @@ def _print_forced_stretches(sp, timing, limit):
               "and R12; the owner decides")
 
 
+def _pace_notes(rec, sp) -> list:
+    """`P?` lines for plan-shots from the owner's confirmed style pack (stylepacks.pace_advice), [] for a title with no
+    pack proposal. A pack that is only proposed gives one line naming the owner's command and no advice: the
+    proposal is never used. Advice only: it changes no check or validate result and never refuses."""
+    from . import stylepacks
+    try:
+        pk = _confirmed_input(rec, "style_pack")
+    except Stop as e:
+        return [f"P?: the style pack is proposed, not confirmed, so there is no pace advice ({e.next_action})"]
+    return stylepacks.pace_advice(sp, pk["definition"]) if pk else []
+
+
+def _shared_media(rec, film_no, sid):
+    """None in a source root. In a derived language's child root (its source.json names `derived_from`), the media the
+    source language picked for the scene (langedit.parent_media), which R13 checks the derived timing against."""
+    src = rec.root / "source.json"
+    derived = _json(src).get("derived_from") if src.is_file() else None
+    if not derived:
+        return None
+    from . import langedit
+    try:
+        return langedit.parent_media(_record((rec.root / derived["root"]).resolve()), film_no, sid)
+    except (ValueError, KeyError, OSError) as e:
+        raise Stop(f"R13 cannot be checked: the source language has no usable media for scene {sid} ({e})",
+                   f"Finish the source language's film first (its stills picked, its clips imported), then rerun "
+                   f"{PROG} plan-shots --root {rec.root} --film {film_no} --scene {sid}") from None
+
+
 def cmd_plan_shots(args):
     rec = _record(args.root)
     if args.approve and not (args.by and args.reviewer):
@@ -8586,19 +9843,29 @@ def cmd_plan_shots(args):
         inp = {**inp, "timing": measured["timing"], **({} if "length_s" in inp else {"length_s": measured["length_s"]})}
         timing_sha = shotplan.input_sha256(tf)
     sp = shotplan.plan({**inp, "scene_id": args.scene, "text": scene["text"]}, inp.get("timing") or [], _json(bible))
+    shared = _shared_media(rec, args.film, args.scene)   # R13: a derived language's pictures are the source's
     if args.approve:
         try:
             sp = shotplan.approve(sp, args.by, args.reviewer, input_sha256=shotplan.input_sha256(paths["input"]),
                                   timing_sha256=timing_sha, wan_limit=limit, allow_wan_over=args.allow_wan_over,
-                                  reason=args.reason)
+                                  reason=args.reason, shared=shared)
         except ValueError as e:
             raise Stop(f"not approved: {e}", f"Fix {paths['input']} and rerun plan-shots without --approve")
     shotplan.write(film_dir, sp)
     over = (sp.get("approved") or {}).get("wan_over")
-    found = shotplan.check(sp, wan_limit=over["allowed"] if over else limit)
+    found = shotplan.check(sp, wan_limit=over["allowed"] if over else limit, shared=shared)
     for code, msg in found:
         print(f"{code}: {msg}")
     _print_forced_stretches(sp, inp.get("timing") or [], limit)
+    ep_plan = episodes.read_plan(film_dir)
+    if ep_plan and args.scene in ep_plan.get("scenes", {}):   # E1/E3: measured for the planner, never a refusal
+        mark = ep_plan["scenes"][args.scene]
+        ep = next((e for e in ep_plan["episodes"] if e["n"] == mark["episode"]), None)
+        for line in shotplan.episode_advice(sp, inp.get("timing") or [], bool(ep and ep["scenes"][0] == args.scene),
+                                            bool(mark.get("episode_end"))):
+            print(f"{line}.")
+    for line in _pace_notes(rec, sp):   # soft, like R7?: never a refusal, never part of `found`
+        print(line)
     hard = [c for c, _ in found if not c.endswith("?")]
     try:
         usd = (f"estimated Modal cost per scene: US${_scene_usd(sp, rates):.2f} "
@@ -8704,7 +9971,7 @@ def cmd_scene_timing(args):
     if not voice.is_file():
         raise Stop(f"scene {args.scene} has no voice {voice}", next_action(rec.root))
     sv = _scene_voice_manifest_path(film_dir, args.scene)
-    if sv.is_file():   # built by scene-voice from the owner-approved Parler narration
+    if sv.is_file():   # built by scene-voice from the owner-approved narration
         return _scene_timing_from_scene_voice(rec, plan, sc, t, args.film, voice, sv)
     manifest_path = film_dir / "voice" / f"{args.scene}.passages.json"
     rows, breaths, bounds_ = [], [], []
@@ -8954,7 +10221,7 @@ def _build_scene_voices(rec, plan, film_no: int, ok: dict, td: Path) -> tuple:
 
 def cmd_scene_voice(args):
     """eav scene-voice <narration job> --film N (owner decision C, 30 Nov 2026): every scene voice of a film and its
-    timing, cut from the owner-approved Parler narration (_approved_take_set). The whole film track is rendered once
+    timing, cut from the owner-approved narration (_approved_take_set; Parler's expressive layer or ElevenLabs takes). The whole film track is rendered once
     with _measured_track (Listen's bundle-audio function), each scene is sliced from its first unit's start to its
     last unit's end, sample for sample, with a 0.85 s room-tone lead-in and a 2 s tail (scenevoice.slice_scene), and
     timed per unit (scenevoice.unit_rows). Every scene is built and checked in a temporary folder before any file
@@ -8978,7 +10245,7 @@ def cmd_scene_voice(args):
                 shutil.copyfile(src, p)
     if getattr(args, "rates", None):   # the same line film-estimate prints, from the timing just built
         print(_film_estimate_lines(rec, args.film, _json(args.rates), None, FILM_ESTIMATE_WAN_RES))
-    line = (f"{len(scs)} scene voice(s) of {t} from {job['job_id']} (owner-approved Parler narration, takes "
+    line = (f"{len(scs)} scene voice(s) of {t} from {job['job_id']} (owner-approved narration, takes "
             f"{digest[:12]}, score {ok['score']:.1f})")
     if not changed:
         print(f"Scene voices unchanged: {line}; nothing rewritten.")
@@ -9002,8 +10269,9 @@ STILLS_CANDIDATES_KEY = "stills_candidates"
 def stills_candidates(root, cfg=None) -> int:
     """Candidates per shot of a scene stills job (Task 8b, owner 30 Nov 2026: "1 candidate per shot"): the title's
     orchestrate.json stills_candidates (a whole number 1 to 3), else 1 for a title whose films take the owner-approved
-    Parler narration (_parler_title), else STILLS_CANDIDATES_PER_SHOT (3: বিচারক and every earlier title unchanged).
+    narration (_approved_title), else STILLS_CANDIDATES_PER_SHOT (3, every earlier title unchanged).
     ValueError naming the key for any other value."""
+    # calibration: references/calibration/provenance.json "cli.stills_candidates"
     cfg = _title_config(root) if cfg is None else cfg
     if STILLS_CANDIDATES_KEY in cfg:
         n = cfg[STILLS_CANDIDATES_KEY]
@@ -9011,14 +10279,14 @@ def stills_candidates(root, cfg=None) -> int:
             raise ValueError(f"orchestrate.json {STILLS_CANDIDATES_KEY} must be a whole number from 1 to "
                              f"{STILLS_CANDIDATES_PER_SHOT}, not {n!r}")
         return n
-    if _parler_title(root):
+    if _approved_title(root):
         return 1
     return STILLS_CANDIDATES_PER_SHOT
 
 
-def _parler_title(root) -> bool:
-    """A title whose films take the owner-approved Parler narration: a scene-voice manifest exists, or a film's
-    current narration has an approval on record (_parler_voice), before scene-voice has run."""
+def _approved_title(root) -> bool:
+    """A title whose films take the owner-approved narration: a scene-voice manifest exists, or a film's
+    current narration has an approval on record (_approved_voice), before scene-voice has run."""
     root = Path(root)
     if any(root.glob("film/film-*/voice/*.scene-voice.json")):
         return True
@@ -9027,22 +10295,27 @@ def _parler_title(root) -> bool:
         films = _plan(rec)["plan"]["films"]
     except (OSError, ValueError, KeyError, Stop):
         return False
-    return any(_parler_voice(rec, root, _film_target(i)) is not None for i in range(1, len(films) + 1))
+    return any(_approved_voice(rec, root, _film_target(i)) is not None for i in range(1, len(films) + 1))
+
+
+_parler_title = _approved_title   # the name before the narration became engine-neutral
 
 
 def stills_candidates_set(root, cfg=None) -> bool:
-    """Whether the candidates per shot come from the title (its key, or the Parler default), not the default 3."""
+    """Whether the candidates per shot come from the title (its key, or the approved-narration default), not the default 3."""
     cfg = _title_config(root) if cfg is None else cfg
-    return STILLS_CANDIDATES_KEY in cfg or _parler_title(root)
+    return STILLS_CANDIDATES_KEY in cfg or _approved_title(root)
 
 
 def _film_estimate(rec, film_no: int, rates: dict, candidates=None, wan_res=FILM_ESTIMATE_WAN_RES, docs=None,
-                   cfg=None):
-    """The estimate of film film_no (filmestimate.estimate: the per-scene jobs orchestrate builds) over the R1-minimum plan of every scene
+                   cfg=None, worst=False):
+    """The estimate of film film_no (filmestimate.estimate: the film-wide batched jobs, 2 takes per Wan shot and the 25 % reserve) over the R1-minimum plan of every scene
     (scenevoice.r1_min over scenevoice.cut_candidates of its timing: the timing files, or `docs` {scene: timing
     document}), plus {film, scenes, infeasible: scenes with no plan meeting R1-R3 and R12}. None when a scene has no
     timing yet. ValueError when rates.json lacks a measured rate. `cfg` is the orchestrate config the build uses
-    (orchestrate's --config included; default <root>/orchestrate.json), so the candidates and Wan limit match it."""
+    (orchestrate's --config included; default <root>/orchestrate.json), so the candidates and Wan limit match it.
+    `worst` adds the router's worst case of each planned job (filmestimate.estimate(worst=True)); the estimate the owner's
+    decision binds is filmestimate.without_worst of it."""
     cfg = _title_config(rec.root) if cfg is None else cfg
     candidates = stills_candidates(rec.root, cfg) if candidates is None else candidates
     limit, _ = shotplan.wan_limit(cfg, rates)
@@ -9063,7 +10336,7 @@ def _film_estimate(rec, film_no: int, rates: dict, candidates=None, wan_res=FILM
             infeasible.append(sid)
         else:
             plans[sid] = got
-    est = filmestimate.estimate(plans, rates, candidates, wan_res)
+    est = filmestimate.estimate(plans, rates, candidates, wan_res, film=film_no, slug=rec.data["title_slug"], worst=worst)
     est.update(film=film_no, scenes=len(scs), infeasible=infeasible, wan_limit=limit)
     return est
 
@@ -9089,9 +10362,9 @@ def _film_modal_usd(rec, ledger, t) -> float:
 
 
 def _cu_over(est, sp, title_room, month_room) -> list:
-    """The CU caps the film passes: the title's by the whole film's CU (the ledger charges a Modal job's CU to the
-    title cap too), the month's by the Colab part only (Modal is outside the Colab month cap)."""
-    return [w for w, need, room in (("the title's", est["cu"], title_room), ("the month's", sp["colab_cu"], month_room))
+    """The CU caps the film passes: the title's by the whole figure's CU, first pass and reserve (the ledger charges a
+    Modal job's CU to the title cap too), the month's by the Colab part only (Modal is outside the Colab month cap)."""
+    return [w for w, need, room in (("the title's", est["figure_cu"], title_room), ("the month's", sp["colab_cu"], month_room))
             if need > room + 1e-9]
 
 
@@ -9104,18 +10377,21 @@ def _film_estimate_text(rec, est, rates, ledger) -> str:
     m_used = ledger.spent(None, month, colab_only=True)
     over = _cu_over(est, sp, t_cap - t_used, budget.MONTH_CAP - m_used)
     head = (f"{_film_target(est['film'])} estimate (R1-minimum plan, {est['candidates']} candidate(s) per shot, Wan "
-            f"{est['wan_res']}): {est['shots']} shots, {est['wan_shots']} Wan shot(s) / {est['wan_clips']} clip(s); "
-            f"US${est['usd']:.2f} all on Modal or {est['cu']:.1f} CU all on Colab (one job per scene and kind, each "
-            f"with its own set-up, as orchestrate builds them: {est['stills_jobs']} stills job(s), {est['clips_jobs']} "
-            "film_clips job(s)); the figure excludes music; a larger approved plan "
+            f"{est['wan_res']}, {est['takes']} take(s) per Wan shot): {est['shots']} shots, {est['wan_shots']} Wan "
+            f"shot(s) / {est['wan_clips']} clip(s) in all takes; first pass US${est['usd']:.2f} / {est['cu']:.1f} CU + "
+            f"{est['reserve']['share'] * 100:.0f} % reserve US${est['reserve']['usd']:.2f} / "
+            f"{est['reserve']['cu']:.1f} CU = figure US${est['figure_usd']:.2f} / {est['figure_cu']:.1f} CU, all on "
+            f"Modal or all on Colab (film-wide batched jobs, one set-up per job: {est['stills_jobs']} stills job(s), "
+            f"{est['clips_jobs']} film_clips job(s)); the figure excludes music; a larger approved plan "
             "may cost more (it prices the R1-minimum plan)")
     if est["infeasible"]:
         head += (f"; no plan meets R1-R3 and R12 (at most {est['wan_limit']} Wan shot(s) per scene) in "
                  + ", ".join(est["infeasible"]) + ": those scenes are not counted and the owner decides")
     route = (f"Modal: US${spent:.2f} spent of the title's US${cap:.2f} cap, US${max(left, 0.0):.2f} left: "
              f"US${sp['modal_usd']:.2f} on Modal ({sp['modal_jobs']} job(s)); the rest on Colab: "
-             f"{sp['colab_cu']:.1f} CU ({sp['colab_jobs']} job(s)) against the month's {budget.MONTH_CAP:g} CU "
-             f"({m_used:.1f} used, {month}); the whole film's {est['cu']:.1f} CU (Modal jobs included, as the ledger "
+             f"{sp['colab_cu']:.1f} CU ({sp['colab_jobs']} job(s), the reserve included unless Modal has room for all of it) "
+             f"against the month's {budget.MONTH_CAP:g} CU "
+             f"({m_used:.1f} used, {month}); the whole figure's {est['figure_cu']:.1f} CU (Modal jobs included, as the ledger "
              f"charges them) against the title's {t_cap:g} CU ({t_used:.1f} used)"
              + (f"; over {' and '.join(over)} CU cap: the owner decides" if over else ""))
     return head + ".\n" + route + "."
@@ -9157,9 +10433,9 @@ def cmd_film_estimate(args):
     film_dir = rec.root / "film" / _film_target(args.film)
     scs = films[args.film - 1]["scenes"]
     if not all(_timing_path(film_dir, sc["scene_id"]).is_file() for sc in scs):
-        pv = _parler_voice(rec, rec.root, _film_target(args.film))
+        pv = _approved_voice(rec, rec.root, _film_target(args.film))
         if pv is None:
-            raise Stop(f"a scene of {_film_target(args.film)} has no timing and the film has no owner-approved Parler "
+            raise Stop(f"a scene of {_film_target(args.film)} has no timing and the film has no owner-approved "
                        "narration to time it from", next_action(rec.root))
         ok = _approved_take_set(rec, pv["job_id"], args.film)
         with tempfile.TemporaryDirectory() as td:   # the scene-voice build in memory: nothing is written
@@ -9170,28 +10446,69 @@ def cmd_film_estimate(args):
         raise Stop(f"film-estimate: {e}", f"Fix the input it names: the measured rates.json, or "
                    f"{rec.root / 'orchestrate.json'} ({STILLS_CANDIDATES_KEY} 1 to 3, the Wan limit)") from None
     try:
+        if any((e["stage"], e["result"]) == ("make", "p6_aware") for e in rec.data["events"]):   # P6 (root ruling F6)
+            full = _film_estimate(rec, args.film, rates, args.candidates, args.wan_res, docs, worst=True)
+            print(f"{_film_target(args.film)} worst case US${full['worst_usd'] + full['reserve']['usd']:.2f} incl. "
+                  f"reserve (the router's worst case for the planned jobs, the most modal-request may reserve for them: "
+                  f"the figure the owner decides; the later paid jobs are re-priced on the approved shot plans); "
+                  f"the minimum plan's figure US${est['figure_usd']:.2f} / {est['figure_cu']:.1f} CU below is for "
+                  "information")
         print(_film_estimate_text(rec, est, rates, _estimate_ledger(rec)))
     except ValueError as e:
         raise Stop(f"film-estimate: {e}", "Fix rates.json (the Modal caps)") from None
     if args.record:
-        rec.event("film_estimate", "owner_decided", {
-            "film": args.film, "usd": est["usd"], "cu": est["cu"], "candidates": est["candidates"],
-            "wan_res": est["wan_res"], "estimate_sha256": filmestimate.sha256(est), "by": args.by.strip(),
-            "quote": args.quote.strip()})
-        print(f"Recorded the owner's decision on US${est['usd']:.2f} / {est['cu']:.1f} CU for "
+        record_film_estimate_decision(rec, args.film, est, args.by, args.quote)
+        print(f"Recorded the owner's decision on the figure US${est['figure_usd']:.2f} / {est['figure_cu']:.1f} CU "
+              f"(first pass US${est['usd']:.2f} / {est['cu']:.1f} CU + reserve) for "
               f"{_film_target(args.film)} (by {args.by.strip()}).")
     return 0
 
 
+def record_film_estimate_decision(rec, film_no: int, est: dict, by: str, quote: str) -> None:
+    """The one writer of film_estimate/owner_decided: the owner's decision on this exact figure. Called only by an
+    owner-run command with the owner's own --by and --quote (film-estimate --record, make-quote --record)."""
+    rec.event("film_estimate", "owner_decided", {
+        "film": film_no, "usd": est["usd"], "cu": est["cu"], "figure_usd": est["figure_usd"],
+        "figure_cu": est["figure_cu"], "reserve": est["reserve"], "takes": est["takes"],
+        "candidates": est["candidates"], "wan_res": est["wan_res"], "estimate_sha256": filmestimate.sha256(est),
+        "by": by.strip(), "quote": quote.strip()})
+
+
+def _film_estimate_decision(rec, film_no: int, est: dict):
+    """The latest owner event film_estimate/owner_decided that binds exactly this estimate (the same film, candidates,
+    takes, Wan resolution and estimate sha256), or None."""
+    sha = filmestimate.sha256(est)
+    found = [e for e in rec.data["events"]
+             if e["stage"] == "film_estimate" and e["result"] == "owner_decided"
+             and e["detail"].get("film") == film_no and e["detail"].get("candidates") == est["candidates"]
+             and e["detail"].get("takes") == est.get("takes")
+             and e["detail"].get("wan_res") == est.get("wan_res") and e["detail"].get("estimate_sha256") == sha]
+    return found[-1] if found else None
+
+
+def recorded_reserve(decision, est=None):
+    """{share, cu, usd} the owner's decision recorded as the reserve of the film's figure, or None (fail closed) when
+    the event has none, it is not a finite non-negative number, or it differs from `est`'s own reserve (the sha binds
+    the estimate, so a differing event was edited by hand)."""
+    r = (decision or {}).get("detail", {}).get("reserve")
+    if not isinstance(r, dict):
+        return None
+    try:
+        cu, usd = float(r["cu"]), float(r["usd"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if not all(math.isfinite(x) and x >= 0 for x in (cu, usd)) or isinstance(r["cu"], bool) or isinstance(r["usd"], bool):
+        return None
+    if est is not None and (r != est.get("reserve")):
+        return None
+    return {"share": r.get("share"), "cu": cu, "usd": usd}
+
+
 def film_estimate_decided(rec, film_no: int, est: dict) -> bool:
-    """An owner event film_estimate/owner_decided binds exactly this estimate: the same film, candidates and Wan
+    """An owner event film_estimate/owner_decided binds exactly this estimate: the same film, candidates, takes and Wan
     resolution, and the estimate's sha256 (PR #91 review M2: any other plan, cheaper ones included, is a new
     decision)."""
-    sha = filmestimate.sha256(est)
-    return any(e["stage"] == "film_estimate" and e["result"] == "owner_decided"
-               and e["detail"].get("film") == film_no and e["detail"].get("candidates") == est["candidates"]
-               and e["detail"].get("wan_res") == est.get("wan_res") and e["detail"].get("estimate_sha256") == sha
-               for e in rec.data["events"])
+    return _film_estimate_decision(rec, film_no, est) is not None
 
 
 # ---------------------------------------------------------------- adoption (G1)
@@ -9469,7 +10786,7 @@ def _adopt_music(spec, load):
     if src.kind != "music":
         raise adopt.Refused(f"music: {entry['job']} is a {src.kind} job, not a music job")
     lic = src.licence("music")
-    names = {Path(n).stem: n for n in src.files if Path(n).suffix.lower() in cue.STEM_EXTS}
+    names = {Path(n).stem: n for n in adopt.stems(src)}
     keys = entry.get("keys") or sorted(names)
     roles = entry.get("roles") or {}
     bad = [k for k in keys if k not in names] + [k for k in roles if k not in keys]
@@ -9490,6 +10807,10 @@ def _adopt_music(spec, load):
     binding = {"source": {k: src.prov.get(k) for k in ("origin", "record", "folder", "job_id", "input_zip_sha256",
                                                        "verified_against") if src.prov.get(k)},
                "stems": stems, "licence": lic}
+    if lic["model"] == compose.COMPOSER:   # the owned-composition records travel with the stems: cue re-verifies them
+        path, sha = src.file(adopt.LICENCES)
+        files.append((path, adopt.LICENCES, sha, "licences", None))
+        binding["licences_sha256"] = sha
     return binding, files, items
 
 
@@ -9615,7 +10936,10 @@ def cmd_adopt(args):
             groups.append(("clips", "film_clips", {"clips": clips, "depth": depth}, clip_files + depth_files,
                            {"scene": sid, "items": clip_items, **({"depth_stills": depth_stills} if depth_stills else {})}))
         if music:
-            groups.append(("music", "music", {"music": music}, music_files, {"scene": sid, "items": music_items}))
+            composed = {"route": "local", "model": compose.COMPOSER} if music["licence"]["model"] == compose.COMPOSER \
+                else {}   # what `cue` reads to re-verify an adopted composition's records (R6)
+            groups.append(("music", "music", {"music": music}, music_files,
+                           {"scene": sid, "items": music_items, **composed}))
         known = {j["job_id"] for j in _jobs(rec)}
         done, kept = [], []
         for tag, kind, binding, files, job in groups:
@@ -9868,13 +11192,149 @@ def cmd_retouch_undo(args):
           f"supplied by {_rel(rec, now['path'])}.")
 
 
-COMMANDS = {"init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
+def cmd_make_quote(args):
+    from . import makequote   # makequote imports this module
+    return makequote.cmd_make_quote(args)
+
+
+def cmd_make_review(args):
+    from . import makereview   # makereview imports this module
+    return makereview.cmd_make_review(args)
+
+
+def cmd_promo(args):
+    from . import promo   # promo imports this module
+    return promo.cmd_promo(args)
+
+
+def cmd_make_confirm(args):
+    from . import makeinputs   # makeinputs imports this module
+    return makeinputs.cmd_make_confirm(args)
+
+
+EDGE_FX_DB = cue.STEM_DB["phrase"]     # an edge sting sits at the level of the cue's own melodic stem
+
+
+def _measured_s(film_dir, sc) -> float:
+    """A scene's measured length (scene-timing, or its shot plan) when there is one, else the plan's estimate."""
+    return episodes._scene_seconds(film_dir, sc["scene_id"]) or float(sc["seconds"])
+
+
+def _arc_edges(films, film_dir, arc):
+    """[scorearc.edge_cues rows] of film `films`'s scenes on its episodes plan, each with the scene's start (s on
+    the scene timeline, no title card) and length; [] when the film has no episodes plan."""
+    from . import scorearc
+    eps = episodes.read_plan(film_dir)
+    if not eps:
+        return [], {}
+    secs = {sc["scene_id"]: _measured_s(film_dir, sc) for sc in films}
+    order = [sid for e in eps["episodes"] for sid in e["scenes"]]
+    starts, t = [], 0.0
+    for sid in order:
+        starts.append(t)
+        t += secs[sid]
+    rows = scorearc.edge_cues(arc, eps, starts, [secs[sid] for sid in order])
+    return rows, dict(zip(order, starts))
+
+
+def cmd_score_arc(args):
+    """score-arc --root R --film N [--write-specs]: the owner-confirmed score arc, scene by scene for film N. With
+    --write-specs, the scene's music spec (ACE-Step items, or the vcsl scene/seconds/edges for `job music --local`),
+    its cue spec (tonic from the motif) and its fx spec (the edge stings) are written, each only where the file is
+    absent. Refused without a confirmed arc. Never confirms, spends or composes anything."""
+    from . import scorearc
+    rec = _record(args.root)
+    arc = _confirmed_input(rec, "score_arc", needed=True)
+    films = _plan(rec)["plan"]["films"]
+    if not 1 <= args.film <= len(films):
+        raise Stop(f"film {args.film} is not in the plan ({len(films)} films)", f"{PROG} status --root {rec.root}")
+    scs = films[args.film - 1]["scenes"]
+    film_dir = rec.root / "film" / _film_target(args.film)
+    route, skip, motif = arc["route"], list(arc.get("skip_scenes") or []), arc["motif"]
+    print(f"Score arc (confirmed by the owner): route {route}, motif seed {motif['seed']}, {motif['tonic']} "
+          f"{motif['mode']} at {motif['tempo_bpm']:g} bpm.")
+    priced = None
+    if route == scorearc.ROUTE_PAID:   # the build prices the jobs with the very function the quote used
+        rates = _plan_rates(args, _title_config(rec.root))
+        if rates is None:
+            raise Stop("the ACE-Step route is paid and needs rates.json to price its music jobs",
+                       f"Pass --rates <rates.json> (or name it in orchestrate.json)")
+        try:
+            priced = scorearc.music_jobs(arc, _plan(rec), rates)
+        except ValueError as e:
+            raise Stop(str(e), "Record a measured music rate in rates.json, or the owner re-confirms the arc with --choose vcsl")
+        print(f"{len(priced)} ACE-Step music job(s), about US${sum(j['usd'] for j in priced):.2f} and "
+              f"{sum(j['cu'] for j in priced):.1f} CU (rates.json music, an ESTIMATE until measured).")
+    try:
+        edges, start_of = _arc_edges(scs, film_dir, arc)
+    except (KeyError, ValueError) as e:
+        raise Stop(f"the episode edges cannot be placed: {e}", f"{PROG} episodes --root {rec.root} --film {args.film}")
+    if skip:
+        print(f"Already scored, left alone: {', '.join(s_ for s_ in skip if s_ in {sc['scene_id'] for sc in scs}) or 'none in this film'}.")
+    from . import orchestrate
+    slug = rec.data["title_slug"]
+    wrote = []
+    for sc in scs:
+        sid, secs = sc["scene_id"], _measured_s(film_dir, sc)
+        if not _arc_scene_open(arc, sid):
+            print(f"  {sid}: " + ("already scored; the arc never touches it" if sid in skip else "not in the arc"))
+            continue
+        pal = arc["scenes"][sid]
+        mine = [e for e in edges if e["scene"] == sid]
+        print(f"  {sid}: {pal['mood']} ({pal['palette']['instrumentation']}, {pal['palette']['tonic']} "
+              f"{pal['palette']['mode']}, {pal['palette']['tempo_bpm']:g} bpm), {secs:g} s"
+              + (f"; edge: {', '.join(e['kind'] for e in mine)}" if mine else ""))
+        if not args.write_specs:
+            continue
+        specs = rec.root / "specs"
+        job = orchestrate._job_id(slug, "music", sid)
+        if route == scorearc.ROUTE_PAID:
+            music = scorearc.music_spec(arc, sid, float(sc["seconds"]))   # the seconds the quote and build price
+        else:
+            music = {"scene": sid, "seconds": secs, **({"edges": mine} if mine else {})}
+        files = {f"{sid}.music.json": music, f"{sid}.cue.json": {"tonic": motif["tonic"]}}
+        if mine and route == scorearc.ROUTE_LOCAL:   # the stings are composed by the local route into music/<job>/
+            files[f"{sid}.fx.json"] = {"foley": [
+                {"path": f"../music/{job}/{compose.edge_key(sid, e['kind'])}.wav", "at": round(e["at_s"] - start_of[sid], 6),
+                 "gain_db": EDGE_FX_DB, "fin": 0.0, "fout": 0.0} for e in mine]}
+            files[f"{sid}.cue.json"]["fx"] = f"specs/{sid}.fx.json"
+        for name, doc in files.items():
+            if (specs / name).exists():
+                print(f"    specs/{name} exists; left as it is")
+            else:
+                _write_json(specs / name, doc)
+                wrote.append(f"specs/{name}")
+    if args.write_specs:
+        print(f"Wrote {len(wrote)} file(s): {', '.join(wrote) or 'none'}.")
+    how = ("job music --local (0 CU, composed here from the CC0 VCSL samples)" if route == scorearc.ROUTE_LOCAL
+           else "job music --rates <rates.json> (the priced ACE-Step jobs above)")
+    print(f"Next: {PROG} " + (f"score-arc --root {rec.root} --film {args.film} --write-specs, then {PROG} " if not args.write_specs else "")
+          + f"{how} --root {rec.root} --film {args.film} --spec specs/<scene>.music.json for each scene")
+    return 0
+
+
+def cmd_make(args):
+    from . import make   # make imports this module
+    return make.cmd_make(args)
+
+
+def cmd_lang_root(args):
+    """The derived language's child title root: text from the export's translations only, never a translation."""
+    from . import langtext
+    return langtext.build_child(args.root, args.lang)
+
+
+SELF_NEXT = ("make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention",
+             "benchmark", "season", "analytics")   # these print their own single Next: line (main adds none)
+
+COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
             "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven,
+            "lang-root": cmd_lang_root,
             "supersede": cmd_supersede, "close": cmd_close, "pick": cmd_pick, "hold": cmd_hold, "touchup": cmd_touchup, "clip-touchup": cmd_clip_touchup, "glide": cmd_glide, "retime": cmd_retime, "voicecheck": cmd_voicecheck, "motiongate": cmd_motiongate, "facegate": cmd_facegate, "calibrate": cmd_calibrate, "fetch-models": cmd_fetch_models, "lookbook-check": cmd_lookbook_check, "cost-report": cmd_cost_report,
-            "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing,
-            "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate,
+            "cue": cmd_cue, "plan-shots": cmd_plan_shots, "scene-timing": cmd_scene_timing, "episodes": cmd_episodes, "shot-score": cmd_shot_score,
+            "scene-voice": cmd_scene_voice, "film-estimate": cmd_film_estimate, "make-quote": cmd_make_quote, "make-confirm": cmd_make_confirm, "make-review": cmd_make_review, "promo": cmd_promo, "score-arc": cmd_score_arc,
             "exchange-stage": cmd_exchange_stage, "exchange-collect": cmd_exchange_collect,
             "modal-reconcile": cmd_modal_reconcile, "plan-month": cmd_plan_month,
             "retouch": cmd_retouch, "retouch-undo": cmd_retouch_undo,
@@ -9886,7 +11346,20 @@ COMMANDS = {"init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_sour
             "bundle-audio": cmd_bundle_audio,
             "bundle-film": cmd_bundle_film, "adopt": cmd_adopt, "preview": cmd_preview, "social": cmd_social,
             "score": cmd_score, "film-score": cmd_film_score, "review": cmd_review,
-            "orchestrate": cmd_orchestrate}
+            "orchestrate": cmd_orchestrate,
+            "packaging": lambda a: _growth("packaging", "cmd_packaging", a),
+            "packaging-pick": lambda a: _growth("packaging", "cmd_packaging_pick", a),
+            "retention": lambda a: _growth("retention", "cmd_retention", a),
+            "benchmark": lambda a: _growth("benchmark", "cmd_benchmark", a),
+            "season": lambda a: _growth("season", "cmd_season", a),
+            "analytics": lambda a: _growth("analytics", "cmd_analytics", a)}
+
+
+def _growth(module, name, args):
+    """The growth engine commands (packaging, retention, benchmark, season, analytics): pure planners and checks that
+    write only under make/ and never post, publish, spend or call a provider."""
+    import importlib
+    return getattr(importlib.import_module(f"eav.{module}"), name)(args)
 
 
 def _parser():
@@ -9905,6 +11378,10 @@ def _parser():
     s.add_argument("--title-caps", help="the owner's title-caps.json to pin (default: the one beside the ledger, "
                                         "else the nearest one above it)")
     add("plan").add_argument("--wpm", type=float, default=120)
+    s = sub.add_parser("lang-root", help="a derived language's labelled child title root <root>/langs/<lang>/ from the "
+                                         "export's translations[lang] text; never translates, never overwrites")
+    s.add_argument("--root", required=True)
+    s.add_argument("--lang", required=True)
     s = add("rebase-source")
     s.add_argument("source", help="the corrected export of the same edition")
     s.add_argument("--reason", required=True, help="why the text was corrected (owner approval)")
@@ -9923,9 +11400,20 @@ def _parser():
     s.add_argument("--list-units", action="store_true",
                    help="narration: print the unit keys and texts this job would use; build nothing")
     s.add_argument("--job-id")
+    s.add_argument("--local", action="store_true",
+                   help="music: compose the scene's stems from the CC0 VCSL samples in-process (0 CU, 0 US$, no ledger "
+                        "row); --spec {\"scene\", \"seconds\", \"arc\"}; then import as usual")
+    s.add_argument("--film-wide", action="store_true",
+                   help="stills or film_clips: ONE job for the whole film, composed from every scene's "
+                        "specs/<scene>.<kind>.json (needs --job-id <slug>-<kind>-fNN; a spec with \"scenes\" "
+                        "does the same without this flag)")
     s.add_argument("--candidates", type=int, choices=(1, 2, 3),
                    help="stills: candidates per shot for every item (the title's stills_candidates; orchestrate "
                         "passes it)")
+    s.add_argument("--within-reserve", metavar="ESTIMATE_SHA256",
+                   help="orchestrate's automatic film-level fix job (<slug>-<kind>-fNN-rN): build it only if the owner "
+                        "decided that estimate (film_estimate/owner_decided) and the job's whole forecast fits the "
+                        "recorded 25 %% reserve less what the film's other fix jobs used; refused (exit 3) otherwise")
     s.add_argument("--redo-units", metavar="JOB_ID:UNIT_KEY[,UNIT_KEY...]",
                    help="narration only: redo just those units of an imported film narration job "
                         "(a chunk id for a chunked job) as <job_id>-u<k>, with its own settings; on "
@@ -9977,7 +11465,9 @@ def _parser():
     s.add_argument("--out", help="an empty folder for <take_id>.txt, frames/ and takes-plan.json")
     s.add_argument("--min-s", type=float, default=eleven.MIN_S, help="narrator take length, seconds")
     s.add_argument("--max-s", type=float, default=eleven.MAX_S, help="narrator take length, seconds")
-    s.add_argument("--cps", type=float, default=eleven.CPS, help="characters per second (English 10.4)")
+    s.add_argument("--cps", type=float, default=None,
+                   help="characters per second (default: the narrator's measured rate in voices-elevenlabs.json "
+                        "for the title's language)")
     s.add_argument("--assign-voices", action="store_true", help="write specs/cast-voices.json once (design 5.2)")
     s.add_argument("--title", help="the spoken title, exactly (default: the source's title)")
     s.add_argument("--author", help="the spoken author, exactly (required when the source names none)")
@@ -9994,6 +11484,9 @@ def _parser():
     r.add_argument("--explain", help="why a batch settled more than 2%% off its billed characters")
     r.add_argument("--reset-confirmed", action="store_true",
                    help="--remaining is above what the last settle left because the monthly credits reset")
+    r.add_argument("--order", metavar="ORDER.json",
+                   help="a narration order make wrote (make/narration/order-NNN.json): the batch must stay inside it "
+                        "(its takes, rounds, redo reasons and max_credits); with it --redo may be left out")
     for name, what in (("issue", "mark a reservation issued, immediately before its ElevenLabs call"),
                        ("release", "release an open reservation, with --reason"),
                        ("settle", "mark an open take generated with the credits billed")):
@@ -10173,7 +11666,7 @@ def _parser():
     s = sub.add_parser("cost-report", help="settled CU per job kind and per scene from the ledger, and an estimate "
                        "for N scenes (standalone: reads the ledger only)")
     s.add_argument("--ledger", required=True)
-    s.add_argument("--title", required=True, help="the title slug in the ledger, e.g. bicharak")
+    s.add_argument("--title", required=True, help="the title slug in the ledger, e.g. <slug>")
     s.add_argument("--scenes", type=int, help="scenes of the new title: prints N x the median settled cost per scene")
     s = add("lookbook-check", help="period check of the world bible before any stills (exit 1 on a finding)")
     s.add_argument("--bible", help="world bible (default <root>/specs/world-bible.json)")
@@ -10207,8 +11700,27 @@ def _parser():
     s.add_argument("--min-pause", type=float, default=TIMING_MIN_PAUSE_S,
                    help=f"shortest pause that ends a clause (default {TIMING_MIN_PAUSE_S:g} s)")
     s.add_argument("--threshold-db", type=float, default=-38.0, help="silence threshold (default -38 dBFS)")
-    s = add("scene-voice", help="every scene voice and its timing of a film, cut from the owner-approved Parler "
-                                "narration (no Eleven v4, no new takes)")
+    s = add("episodes", help="the film's 3-5 minute episodes on scene ends (acts from chapter headings): "
+                             "film/film-NN/episodes.plan.json")
+    s.add_argument("--film", type=int, required=True)
+    s.add_argument("--plan", action="store_true", help="partition the scenes (needs scene-timing for every scene)")
+    s.add_argument("--score", action="store_true", help="the episode score E1-E4 (gate 80) of the whole-film cut")
+    s.add_argument("--approve", action="store_true", help="the owner's one approval of the title (needs --by and --quote)")
+    s.add_argument("--supersede", action="store_true", help="the owner withdraws the approval (needs --by and --reason)")
+    s.add_argument("--by", help="with --approve or --supersede: the owner's name")
+    s.add_argument("--quote", help="with --approve: the owner's own words")
+    s.add_argument("--reason", help="with --supersede: why the approval is withdrawn")
+    s.add_argument("--accept-episode-score", type=float, help="with --approve: the exact score below the gate the owner accepts")
+    s = add("shot-score", help="the 0-100 shot score (pass 75) from the gates and root's adherence review; --request "
+                               "writes the review request, --fix-spec the fix round's spec (free CPU, nothing spent)")
+    s.add_argument("--film", type=int, required=True)
+    s.add_argument("--scene", help="score only this scene (default: every scene of the film)")
+    s.add_argument("--request", action="store_true", help="write the contact sheets and review requests of the newest round")
+    s.add_argument("--fix-spec", action="store_true", help="write specs/fNN.<kind>-rN.json from the regenerate verdicts")
+    s.add_argument("--kind", choices=shotscore.KINDS)
+    s.add_argument("--round", type=int, help="with --fix-spec: the fix round (stills 1-2, film_clips 1)")
+    s = add("scene-voice", help="every scene voice and its timing of a film, cut from the owner-approved "
+                                "narration, Parler or ElevenLabs (no Eleven v4, no new takes)")
     s.add_argument("job", help="the film's current narration job (redo takes are applied through it)")
     s.add_argument("--film", type=int, required=True)
     s.add_argument("--rates", help="the measured rates.json: also print the film estimate (film-estimate)")
@@ -10224,6 +11736,65 @@ def _parser():
     s.add_argument("--record", action="store_true", help="the owner's decision on this figure (needs --by, --quote)")
     s.add_argument("--by")
     s.add_argument("--quote")
+    s = add("make", help="the front door: init, plan, the whole-run quote, then the film stages until something waits "
+                         "on someone; always one Next: line (never runs an owner decision)")
+    s.add_argument("source", nargs="?", help="the cleared Maison export, a .md/.txt file or folder, or with --series "
+                                             "the outline (needed until record.json exists)")
+    s.add_argument("--series", action="store_true", help="the source is a series outline (.md) with episode scripts")
+    s.add_argument("--rights", help="the owner's eav.source-rights/1 evidence (text/series, before init; "
+                                    "references/sources.md); make never writes or infers it")
+    s.add_argument("--slug", help="the title slug (text/series, before init; never inferred)")
+    s.add_argument("--source-lang", dest="source_lang", choices=tuple(STORY_PROFILE),
+                   help="the source's language (text/series, before init; never inferred)")
+    s.add_argument("--langs", help="comma-separated en,bn (default: the source language)")
+    s.add_argument("--rates", help="the measured rates.json (default: the one orchestrate.json names)")
+    s.add_argument("--quote", action="store_true", help="print and write the whole-run quote only; runs nothing")
+    s.add_argument("--config", help="orchestrate.json (default: <root>/orchestrate.json)")
+    s.add_argument("--parallel", type=int, help="Modal requests at once, 1-4")
+    s.add_argument("--monthly-credits", type=int, help="the ElevenLabs plan's monthly credits")
+    s = add("make-quote", help="the whole-run quote (ElevenLabs credits, Colab CU, Modal US$); read-only unless the "
+                               "owner's --record")
+    s.add_argument("--rates", help="the measured rates.json (default: the one orchestrate.json names)")
+    s.add_argument("--langs", help="comma-separated languages (default: the source language)")
+    s.add_argument("--monthly-credits", type=int, help="the ElevenLabs plan's monthly credits (default eleven.MONTHLY_CREDITS)")
+    s.add_argument("--eleven-ledger", help="the ElevenLabs credit ledger (default elevenlabs-ledger.json beside the allowance ledger)")
+    s.add_argument("--record", action="store_true", help="the owner's decision on this quote (needs --sha, --by, --quote)")
+    s.add_argument("--sha", help="with --record: the quote's sha256 the owner read")
+    s.add_argument("--by")
+    s.add_argument("--quote")
+    s.add_argument("--accept-incomplete", action="store_true",
+                   help="with --record: the owner accepts a quote that leaves something unpriced (named in the refusal)")
+    s = add("make-confirm", help="the owner's confirmation of a proposed input (treatment+style_pack, cast, score_arc); "
+                                 "read-only unless --record")
+    s.add_argument("--slot", required=True, choices=("treatment+style_pack", "treatment", "style_pack", "cast", "score_arc"),
+                   help="the owner's step: treatment+style_pack is one approval of both (treatment and style_pack are aliases)")
+    s.add_argument("--record", action="store_true", help="the owner's confirmation of this proposal (needs --sha, --by, --quote)")
+    s.add_argument("--sha", help="with --record: the sha256 the owner read (printed by make-confirm)")
+    s.add_argument("--by")
+    s.add_argument("--quote")
+    s.add_argument("--choose", help="with --record: the owner's own pick where the proposal has none (a style pack id, "
+                                    "<speaker>=<roster label>,... for missing cast voices, or a score route)")
+    s = add("make-review", help="the owner's waiver of a blocking rubric item (--slot rubric) or review of the promo drafts "
+                                "(--slot promo); read-only unless --record")
+    s.add_argument("--slot", required=True, choices=("rubric", "promo"), help="rubric: a film's quality rubric report; promo: a language's draft")
+    s.add_argument("--target", help="--slot rubric: the film, e.g. film-01")
+    s.add_argument("--lang", help="the language of the report or the drafts (default: the title's source language)")
+    s.add_argument("--record", action="store_true", help="the owner's decision on this report or draft (needs --sha, --by, --quote)")
+    s.add_argument("--sha", help="with --record: the sha256 the owner read (printed by make-review)")
+    s.add_argument("--waive", help="--slot rubric with --record: ITEM[,ITEM], the blocking items the owner waives for this exact report")
+    s.add_argument("--by")
+    s.add_argument("--quote")
+    s.add_argument("--reason", help="with --waive: why (optional, recorded as given)")
+    s = add("promo", help="cut the local promo drafts (trailer, reel with soft captions, thumbnail) of a film the owner "
+                          "watched into a new make/promo/<lang>/draft-NNN; nothing is uploaded, staged or published")
+    s.add_argument("--lang", help="the root's language (default: the title root's own language)")
+    s.add_argument("--target", help="the film, e.g. film-01 (default: the first film)")
+    s = add("score-arc", help="the owner-confirmed score arc for one film: each scene's plan; --write-specs writes its "
+                              "music, cue and fx specs where absent (never overwrites)")
+    s.add_argument("--film", type=int, default=1)
+    s.add_argument("--write-specs", action="store_true", help="write specs/<scene>.music.json, .cue.json and .fx.json "
+                                                              "where the file is absent")
+    s.add_argument("--rates", help="rates.json (the ACE-Step route prices its music jobs; default: orchestrate.json's)")
     s = add("cue", help="per-scene music cue and film mix from ACE-Step stems (peak silence, smooth ducking)")
     s.add_argument("--film", type=int, default=1)
     s.add_argument("--scene")
@@ -10317,6 +11888,7 @@ def _parser():
                    help="expressive titles: the exact current narration quality score (below the "
                         "gate) the owner accepts after listening to its flagged lines")
     s.add_argument("--narration-only", action="store_true", help="owner-approved narration only (no films, qc or score bed): needs maison/narration-only-approval.json naming the current takes; see eav/narration_bundle.py")
+    s.add_argument("--review", action="store_true", help="the owner's full-listen mix (implies --narration-only): writes review-mix.mp3, its sha256 and review.json to --out, and no bundle or evidence draft; needs no approval; a v2 approval names this hash; below the gate it takes --accept-score <exact current score> (the owner's listen, recorded); see eav/narration_bundle.py")
     s = add("bundle-film")
     s.add_argument("--film", required=True, help="film id, e.g. film-01")
     s.add_argument("--unit-id", required=True, help="the Maison unit UUID the film belongs to")
@@ -10341,6 +11913,39 @@ def _parser():
     s.add_argument("--author", required=True)
     s.add_argument("--quote", action="append", help="exact words from the book; one card each")
     s.add_argument("--background", help="an imported still to darken behind quote cards")
+    # growth engine (design 2026-12-04): plans and checks only, nothing is posted
+    s = add("packaging", help="3 title options and 3 thumbnail variants with reasons and checks (make/packaging/<film>)")
+    s.add_argument("--film", required=True)
+    s.add_argument("--lang", required=True)
+    s.add_argument("--title", required=True, help="the film's title, exactly as the export gives it")
+    s.add_argument("--hook", required=True, help="the film's hook line")
+    s.add_argument("--still", action="append", help="a chosen still (repeat)")
+    s.add_argument("--subject", action="append", help="the one subject of each --still, in the same order")
+    s.add_argument("--options", help="an authored eav.packaging-input/1 file (3 titles, 3 thumbnails, reasons)")
+    s.add_argument("--fonts-dir")
+    s = add("packaging-pick", help="OWNER ONLY: record the owner's title and thumbnail pick (make never runs it)")
+    s.add_argument("--film", required=True)
+    s.add_argument("--title", type=int, required=True)
+    s.add_argument("--thumbnail", type=int, required=True)
+    s.add_argument("--by", required=True)
+    s.add_argument("--quote", required=True)
+    s.add_argument("--sha", required=True, help="the sha256 of the options.json the owner picked on")
+    s = add("retention", help="the retention plan of one film (make/retention/<film>.json)")
+    s.add_argument("--film", required=True)
+    s.add_argument("--input", required=True, help="the eav.retention-input/1 file")
+    s.add_argument("--shots-dir", help="default <root>/film/film-NN/shots")
+    s.add_argument("--loop-reuse-max", type=int, default=2, help="times one motion asset may appear (default 2)")
+    s = add("benchmark", help="compare a film with the observed reference targets (never proven)")
+    s.add_argument("--film", required=True)
+    s.add_argument("--metrics", help="a JSON of metrics measured elsewhere")
+    s = add("season", help="episodes, playlists, weekly slots and Shorts slots (make/season/season.json); a plan only")
+    s.add_argument("--input", required=True, help="the eav.season-input/1 file")
+    s.add_argument("--outline", help="take the episodes from a series outline")
+    s = add("analytics", help="a YouTube Studio CSV export into the weekly report and one decision")
+    s.add_argument("--csv", required=True)
+    s.add_argument("--signups", help="JSON {video id or title: signups} from funnel_report")
+    s.add_argument("--week", help="e.g. 2026-W49")
+    s.add_argument("--out")
     return p
 
 
@@ -10363,7 +11968,7 @@ def main(argv=None) -> int:
         print(f"Next: fix the input it names, then rerun; {PROG} status --root {args.root}"
               if hasattr(args, "root") else "Next: fix the input it names, then rerun")
         return 2
-    if hasattr(args, "root"):
+    if hasattr(args, "root") and args.command not in SELF_NEXT:
         print(f"Next: {next_action(args.root, _route_scene(args))}")
     return 0
 

@@ -1,0 +1,15 @@
+{
+ "schema": "eav.parler-speakers/1",
+ "source": "Indic Parler-TTS named speakers per language (ai4bharat/indic-parler-tts model card). The card states no English genders.",
+ "caveat": "English genders assumed (spec risk R4), confirmed by the audition.",
+ "speakers": {
+  "bn": {
+   "male": ["Arjun", "Tapan", "Arnav"],
+   "female": ["Aditi", "Rashmi", "Riya"]
+  },
+  "en": {
+   "male": ["Thoma", "Raghav", "Kabir"],
+   "female": ["Mary", "Tisha", "Priya"]
+  }
+ }
+}

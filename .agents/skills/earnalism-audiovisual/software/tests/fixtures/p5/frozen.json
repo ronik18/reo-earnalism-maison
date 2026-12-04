@@ -1,0 +1,1726 @@
+{
+ "bundle": {
+  "derived_extra": {
+   "ai_translation_label": "AI translation",
+   "language": "en"
+  },
+  "derived_keys": [
+   "ai_translation_label",
+   "bytes",
+   "duration_ms",
+   "language",
+   "mp4",
+   "mp4_sha256",
+   "unit_id",
+   "vtt",
+   "vtt_sha256"
+  ],
+  "label": "AI translation",
+  "refusals": {
+   "empty_language": [
+    "a labelled film names its language as a code such as 'bn', not ''",
+    false
+   ],
+   "label_without_language": [
+    "a labelled film names its language as a code such as 'bn', not None",
+    false
+   ],
+   "language_not_a_code": [
+    "a labelled film names its language as a code such as 'bn', not 'Bengali!'",
+    false
+   ],
+   "language_without_label": [
+    "the film's label must be exactly 'AI translation', not None",
+    false
+   ],
+   "number_language": [
+    "a labelled film names its language as a code such as 'bn', not 7",
+    false
+   ],
+   "wrong_case": [
+    "the film's label must be exactly 'AI translation', not 'ai translation'",
+    false
+   ],
+   "wrong_text": [
+    "the film's label must be exactly 'AI translation', not 'Machine translated'",
+    false
+   ]
+  },
+  "source_keys": [
+   "bytes",
+   "duration_ms",
+   "mp4",
+   "mp4_sha256",
+   "unit_id",
+   "vtt",
+   "vtt_sha256"
+  ],
+  "vtt": "WEBVTT\n\n1\n00:00:00.000 --> 00:00:01.500\nHello there.\n\n2\n00:00:01.500 --> 00:00:03.250\nSecond cue.\n",
+  "vtt_sha256": "f28425ec92720c768b78945fb27bc469daad9794aff057a20ffe01833e80995b"
+ },
+ "captions": {
+  "srt": "1\n00:00:00,500 --> 00:00:05,913\nEVERY afternoon, as they were coming\nfrom school, the children used to\n\n2\n00:00:05,913 --> 00:00:08,580\ngo and play in the Giant’s garden.\n\n3\n00:00:09,180 --> 00:00:15,558\nIt was a large lovely garden, with soft\ngreen grass. Here and there over the grass\n\n4\n00:00:15,558 --> 00:00:21,543\nstood beautiful flowers like stars, and\nthere were twelve peach-trees that in\n\n5\n00:00:21,543 --> 00:00:27,606\nthe spring-time broke out into delicate\nblossoms of pink and pearl, and in the\n\n6\n00:00:27,606 --> 00:00:33,433\nautumn bore rich fruit. The birds sat\non the trees and sang so sweetly that\n\n7\n00:00:33,433 --> 00:00:39,339\nthe children used to stop their games\nin order to listen to them. “How happy\n\n8\n00:00:39,339 --> 00:00:42,410\nwe are here!” they cried to each other.\n\n9\n00:00:43,010 --> 00:00:49,376\nOne day the Giant came back. He had been\nto visit his friend the Cornish ogre, and\n\n10\n00:00:49,376 --> 00:00:55,899\nhad stayed with him for seven years. After\nthe seven years were over he had said all\n\n11\n00:00:55,899 --> 00:01:02,187\nthat he had to say, for his conversation\nwas limited, and he determined to return\n\n12\n00:01:02,187 --> 00:01:08,160\nto his own castle. When he arrived he\nsaw the children playing in the garden.\n\n13\n00:01:08,760 --> 00:01:13,251\n“What are you doing here?” he\ncried in a very gruff voice,\n\n14\n00:01:13,251 --> 00:01:15,300\nand the children ran away.\n\n15\n00:01:15,900 --> 00:01:22,026\n“My own garden is my own garden,” said\nthe Giant; “any one can understand that,\n\n16\n00:01:22,026 --> 00:01:27,759\nand I will allow nobody to play in it\nbut myself.” So he built a high wall\n\n17\n00:01:27,759 --> 00:01:30,900\nall round it, and put up a notice-board.\n\n18\n00:01:31,500 --> 00:01:32,700\nTRESPASSERS\n",
+  "vtt": "WEBVTT\n\n00:00:00.500 --> 00:00:05.913\nEVERY afternoon, as they were coming\nfrom school, the children used to\n\n00:00:05.913 --> 00:00:08.580\ngo and play in the Giant’s garden.\n\n00:00:09.180 --> 00:00:15.558\nIt was a large lovely garden, with soft\ngreen grass. Here and there over the grass\n\n00:00:15.558 --> 00:00:21.543\nstood beautiful flowers like stars, and\nthere were twelve peach-trees that in\n\n00:00:21.543 --> 00:00:27.606\nthe spring-time broke out into delicate\nblossoms of pink and pearl, and in the\n\n00:00:27.606 --> 00:00:33.433\nautumn bore rich fruit. The birds sat\non the trees and sang so sweetly that\n\n00:00:33.433 --> 00:00:39.339\nthe children used to stop their games\nin order to listen to them. “How happy\n\n00:00:39.339 --> 00:00:42.410\nwe are here!” they cried to each other.\n\n00:00:43.010 --> 00:00:49.376\nOne day the Giant came back. He had been\nto visit his friend the Cornish ogre, and\n\n00:00:49.376 --> 00:00:55.899\nhad stayed with him for seven years. After\nthe seven years were over he had said all\n\n00:00:55.899 --> 00:01:02.187\nthat he had to say, for his conversation\nwas limited, and he determined to return\n\n00:01:02.187 --> 00:01:08.160\nto his own castle. When he arrived he\nsaw the children playing in the garden.\n\n00:01:08.760 --> 00:01:13.251\n“What are you doing here?” he\ncried in a very gruff voice,\n\n00:01:13.251 --> 00:01:15.300\nand the children ran away.\n\n00:01:15.900 --> 00:01:22.026\n“My own garden is my own garden,” said\nthe Giant; “any one can understand that,\n\n00:01:22.026 --> 00:01:27.759\nand I will allow nobody to play in it\nbut myself.” So he built a high wall\n\n00:01:27.759 --> 00:01:30.900\nall round it, and put up a notice-board.\n\n00:01:31.500 --> 00:01:32.700\nTRESPASSERS\n",
+  "vtt_offset": "WEBVTT\n\n00:00:04.500 --> 00:00:09.913\nEVERY afternoon, as they were coming\nfrom school, the children used to\n\n00:00:09.913 --> 00:00:12.580\ngo and play in the Giant’s garden.\n\n00:00:13.180 --> 00:00:19.558\nIt was a large lovely garden, with soft\ngreen grass. Here and there over the grass\n\n00:00:19.558 --> 00:00:25.543\nstood beautiful flowers like stars, and\nthere were twelve peach-trees that in\n\n00:00:25.543 --> 00:00:31.606\nthe spring-time broke out into delicate\nblossoms of pink and pearl, and in the\n\n00:00:31.606 --> 00:00:37.433\nautumn bore rich fruit. The birds sat\non the trees and sang so sweetly that\n\n00:00:37.433 --> 00:00:43.339\nthe children used to stop their games\nin order to listen to them. “How happy\n\n00:00:43.339 --> 00:00:46.410\nwe are here!” they cried to each other.\n\n00:00:47.010 --> 00:00:53.376\nOne day the Giant came back. He had been\nto visit his friend the Cornish ogre, and\n\n00:00:53.376 --> 00:00:59.899\nhad stayed with him for seven years. After\nthe seven years were over he had said all\n\n00:00:59.899 --> 00:01:06.187\nthat he had to say, for his conversation\nwas limited, and he determined to return\n\n00:01:06.187 --> 00:01:12.160\nto his own castle. When he arrived he\nsaw the children playing in the garden.\n\n00:01:12.760 --> 00:01:17.251\n“What are you doing here?” he\ncried in a very gruff voice,\n\n00:01:17.251 --> 00:01:19.300\nand the children ran away.\n\n00:01:19.900 --> 00:01:26.026\n“My own garden is my own garden,” said\nthe Giant; “any one can understand that,\n\n00:01:26.026 --> 00:01:31.759\nand I will allow nobody to play in it\nbut myself.” So he built a high wall\n\n00:01:31.759 --> 00:01:34.900\nall round it, and put up a notice-board.\n\n00:01:35.500 --> 00:01:36.700\nTRESPASSERS\n"
+ },
+ "cards": {
+  "png_sha256": {
+   "source_bn": {
+    "credits.png": "66ed87d9ded9387560c9adade39012d6f07a75ee3363676577de84f5216c1347",
+    "title.png": "bc9c811e8fe41a4202d6abc462d146cc89bd9bcd80f6f800a60744d1e598923a"
+   },
+   "source_en": {
+    "credits.png": "16b46a5e84272764da419cdbf5396ccabf4fba9c230d20565fa0707c3348b4ac",
+    "title.png": "916df88782ea38b731043f3304638cc09d79843fff6cbfe77dba3c5003194ae8"
+   },
+   "translation_en": {
+    "credits.png": "1d4a5975ad185db350e6d8f1f4817fd0c7144ed5bbef982fbfb0801ac0368627",
+    "title.png": "14ca5408b7d55cb3789ffd04badfe16a78c357ed252bdee1cb9b8effc9ec06f1"
+   }
+  },
+  "structure": {
+   "source_bn": {
+    "author": "রবীন্দ্রনাথ ঠাকুর",
+    "cards": {
+     "credits": "credits.png",
+     "title": "title.png"
+    },
+    "credits_lines": [
+     "রবীন্দ্রনাথ ঠাকুর"
+    ],
+    "engine": "pillow-raqm",
+    "fonts": {
+     "bengali_display": {
+      "file": "noto-serif-bengali-bengali-500-normal.woff2",
+      "sha256": "d0f1a7611e7ec04b8d15248b393c787583fc960242166d16c4e0909614d0b830"
+     },
+     "bengali_text": {
+      "file": "noto-sans-bengali-bengali-400-normal.woff2",
+      "sha256": "adb805ae2eb639cc5d7276ee0e3798a8092fbfe02a6e5a0e19d82587680b528c"
+     },
+     "latin_display": {
+      "file": "cormorant-garamond-latin-wght-normal.woff2",
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+     },
+     "latin_text": {
+      "file": "dm-sans-latin-standard-normal.woff2",
+      "sha256": "ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890"
+     }
+    },
+    "metadata_disclosure": "Illustrations and narration are AI-generated (Earnalism).",
+    "size": [
+     1920,
+     1080
+    ],
+    "title": "ঠাকুর্দ্দা",
+    "title_line": "ঠাকুর্দ্দা — রবীন্দ্রনাথ ঠাকুর"
+   },
+   "source_en": {
+    "author": "Oscar Wilde",
+    "cards": {
+     "credits": "credits.png",
+     "title": "title.png"
+    },
+    "credits_lines": [
+     "Oscar Wilde"
+    ],
+    "engine": "pillow-raqm",
+    "fonts": {
+     "bengali_display": {
+      "file": "noto-serif-bengali-bengali-500-normal.woff2",
+      "sha256": "d0f1a7611e7ec04b8d15248b393c787583fc960242166d16c4e0909614d0b830"
+     },
+     "bengali_text": {
+      "file": "noto-sans-bengali-bengali-400-normal.woff2",
+      "sha256": "adb805ae2eb639cc5d7276ee0e3798a8092fbfe02a6e5a0e19d82587680b528c"
+     },
+     "latin_display": {
+      "file": "cormorant-garamond-latin-wght-normal.woff2",
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+     },
+     "latin_text": {
+      "file": "dm-sans-latin-standard-normal.woff2",
+      "sha256": "ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890"
+     }
+    },
+    "metadata_disclosure": "Illustrations and narration are AI-generated (Earnalism).",
+    "size": [
+     1920,
+     1080
+    ],
+    "title": "The Selfish Giant",
+    "title_line": "The Selfish Giant — Oscar Wilde"
+   },
+   "translation_en": {
+    "author": "Oscar Wilde",
+    "cards": {
+     "credits": "credits.png",
+     "title": "title.png"
+    },
+    "credits_lines": [
+     "Oscar Wilde"
+    ],
+    "engine": "pillow-raqm",
+    "fonts": {
+     "bengali_display": {
+      "file": "noto-serif-bengali-bengali-500-normal.woff2",
+      "sha256": "d0f1a7611e7ec04b8d15248b393c787583fc960242166d16c4e0909614d0b830"
+     },
+     "bengali_text": {
+      "file": "noto-sans-bengali-bengali-400-normal.woff2",
+      "sha256": "adb805ae2eb639cc5d7276ee0e3798a8092fbfe02a6e5a0e19d82587680b528c"
+     },
+     "latin_display": {
+      "file": "cormorant-garamond-latin-wght-normal.woff2",
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+     },
+     "latin_text": {
+      "file": "dm-sans-latin-standard-normal.woff2",
+      "sha256": "ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890"
+     }
+    },
+    "label": "AI translation (en)",
+    "metadata_disclosure": "Illustrations and narration are AI-generated (Earnalism).",
+    "size": [
+     1920,
+     1080
+    ],
+    "title": "The Selfish Giant",
+    "title_line": "The Selfish Giant — Oscar Wilde"
+   }
+  },
+  "toolchain": {
+   "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+   "numpy": "2.5.3",
+   "pillow": {
+    "freetype": "2.14.3",
+    "fribidi": "1.0.13",
+    "harfbuzz": "14.5.0",
+    "pillow": "13.0.0",
+    "raqm": "0.11.0"
+   },
+   "python": "3.13"
+  }
+ },
+ "goldens": {
+  "series-tides": {
+   "langs": [
+    "en"
+   ],
+   "next_patterns": [
+    "The\\ reviewer\\ fact\\-checks\\ every\\ claim\\ and\\ writes\\ <TMP>/owner/factcheck\\.json\\ \\(schema\\ eav\\.series\\-factcheck/1,\\ scripts_sha256\\ [0-9a-f]{64},\\ role\\ reviewer,\\ by,\\ a\\ verdict\\ per\\ citation;\\ see\\ references/sources\\.md\\),\\ then\\ re\\-run\\ python3\\ \\-m\\ eav\\.cli\\ make\\ <TMP>/owner/outline\\.md\\ \\-\\-series\\ \\-\\-root\\ <ROOT>\\ \\-\\-langs\\ en\\ \\-\\-slug\\ series\\-tides\\ \\-\\-source\\-lang\\ en\\ \\(no\\ factcheck\\.json\\ beside\\ the\\ outline:\\ the\\ reviewer\\ fact\\-checks\\ every\\ claim\\ and\\ supplies\\ it\\ \\(schema\\ eav\\.series\\-factcheck/1,\\ scripts_sha256\\ [0-9a-f]{64}\\)\\)",
+    "The\\ owner\\ writes\\ the\\ script\\ sign\\-off\\ \\(basis\\ owned_original\\)\\ as\\ an\\ eav\\.source\\-rights/1\\ file\\ at\\ <ROOT>/make/rights/series\\-tides\\.json\\ \\(basis,\\ by,\\ quote,\\ at,\\ input_sha256\\ [0-9a-f]{64},\\ a\\ status\\ for\\ every\\ region\\ IN,\\ US,\\ GB,\\ SG,\\ PH,\\ TH,\\ the\\ evidence\\ files;\\ see\\ references/sources\\.md\\),\\ then\\ re\\-run\\ python3\\ \\-m\\ eav\\.cli\\ make\\ <TMP>/owner/outline\\.md\\ \\-\\-series\\ \\-\\-root\\ <ROOT>\\ \\-\\-langs\\ en\\ \\-\\-slug\\ series\\-tides\\ \\-\\-source\\-lang\\ en\\ \\-\\-rights\\ <ROOT>/make/rights/series\\-tides\\.json;\\ make\\ never\\ writes\\ it\\ or\\ infers\\ a\\ basis\\ \\(no\\ script\\ sign\\-off:\\ the\\ owner\\ signs\\ the\\ scripts\\ off\\ with\\ an\\ eav\\.source\\-rights/1\\ file\\ \\(basis\\ owned_original,\\ input_sha256\\ [0-9a-f]{64}\\)\\ and\\ passes\\ it\\ with\\ \\-\\-rights\\ \\(see\\ references/sources\\.md\\)\\)",
+    "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ the\\ style\\ pack\\ science\\-explainer\\ for\\ this\\ source\\ \\(genre\\ Science\\ explainer,\\ period\\ unstated\\);\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "The\\ owner\\ confirms\\ the\\ cast:\\ make\\ proposes\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "The\\ owner\\ confirms\\ the\\ score\\ arc:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 1052205313,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "Root\\ \\(the\\ integration\\ line\\)\\ generates\\ and\\ imports\\ the\\ narration\\ of\\ film\\-01\\ against\\ the\\ ElevenLabs\\ ledger\\ production/audiovisual/elevenlabs\\-ledger\\.json;\\ make\\ never\\ reserves,\\ issues\\ or\\ settles\\ ElevenLabs\\ credits",
+    "The\\ owner\\ listens\\ to\\ the\\ narration\\ takes\\ of\\ narration\\-series\\-tides\\-stub\\ and\\ records\\ the\\ approval\\ of\\ exactly\\ those\\ takes\\ \\(job\\ id\\ and\\ takes\\ digest\\ in\\ docs/OWNER_TASKS\\.md,\\ or\\ maison/narration\\-only\\-approval\\.json\\)",
+    "Write\\ the\\ paper\\ edit\\ of\\ scene\\ f01s001\\ into\\ <ROOT>/film/film\\-01/shots/f01s001\\.input\\.json\\ \\(Claude\\ with\\ an\\ independent\\ reviewer;\\ python3\\ \\-m\\ eav\\.cli\\ \\-\\-help,\\ plan\\-shots;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001",
+    "The\\ quote\\ changed\\ since\\ the\\ owner\\ decided\\ it\\ \\(film\\ 1\\ figure_usd\\ 3\\.2626\\ exceeds\\ the\\ decided\\ quote,\\ which\\ did\\ not\\ price\\ film\\ 1\\ \\(not\\ priced\\ until\\ timing\\ is\\ measured\\);\\ film\\ 1\\ figure_cu\\ 2\\.634\\ exceeds\\ the\\ decided\\ quote,\\ which\\ did\\ not\\ price\\ film\\ 1\\ \\(not\\ priced\\ until\\ timing\\ is\\ measured\\)\\);\\ The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>",
+    "Write\\ the\\ paper\\ edit\\ of\\ scene\\ f01s002\\ into\\ <ROOT>/film/film\\-01/shots/f01s002\\.input\\.json\\ \\(Claude\\ with\\ an\\ independent\\ reviewer;\\ python3\\ \\-m\\ eav\\.cli\\ \\-\\-help,\\ plan\\-shots;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002",
+    "python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>",
+    "Write\\ specs/<scene>\\.stills\\.json\\ for\\ scene\\(s\\)\\ f01s001,\\ f01s002\\ \\(the\\ operator's\\ creative\\ input\\);\\ the\\ film's\\ one\\ stills\\ job\\ series\\-tides\\-stills\\-f01\\ is\\ built\\ from\\ every\\ scene's\\ spec\\.\\ Write\\ stills\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\";\\ one\\ item\\ per\\ glide/static\\ shot,\\ key\\ f01s001\\-<n>,\\ \"candidates\":\\ 1;\\ references/film\\-recipe\\.md\\)\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22,\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ stills\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ stills\\.json\\ \\-\\-candidates\\ 1\\ \\(media\\ the\\ owner\\ already\\ picked:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json\\ instead,\\ 0\\ CU\\)",
+    "Modal\\ request\\ production/audiovisual/modal\\-requests/series\\-tides\\-stills\\-f01\\.json\\ is\\ requested\\ \\(the\\ modal\\-jobs\\ workflow\\ runs\\ it\\ from\\ a\\ push\\ to\\ the\\ integration\\ line\\)",
+    "film\\-01:\\ root\\ reviews\\ 2\\ batch\\(es\\)\\ of\\ series\\-tides\\-stills\\-f01\\ \\(1,\\ 2;\\ up\\ to\\ 36\\ shots\\ each\\)\\ and\\ writes\\ quality/shots/review\\-series\\-tides\\-stills\\-f01\\-<k>\\.json;\\ nothing\\ of\\ series\\-tides\\-stills\\-f01\\ is\\ scored\\ or\\ fixed\\ until\\ then",
+    "pick\\ the\\ stills\\ of\\ scene\\ f01s001\\ \\(contact\\ sheets\\ stills/series\\-tides\\-stills\\-f01/\\)\\.\\ Review\\ the\\ candidates\\ of\\ series\\-tides\\-stills\\-f01\\ \\(contact\\ sheets;\\ the\\ gate's\\ verdicts\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ pick\\ \\-\\-root\\ <ROOT>\\ \\-\\-job\\ series\\-tides\\-stills\\-f01\\ \\-\\-choices\\ <\\{\"f01s001\\-<n>\":\\ N\\}\\ json>\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22",
+    "Write\\ specs/<scene>\\.film_clips\\.json\\ for\\ scene\\(s\\)\\ f01s001,\\ f01s002\\ \\(the\\ operator's\\ creative\\ input\\);\\ the\\ film's\\ one\\ film_clips\\ job\\ series\\-tides\\-film\\-clips\\-f01\\ is\\ built\\ from\\ every\\ scene's\\ spec\\.\\ Write\\ clips\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\",\\ art_dir,\\ items\\ \\{key\\ f01s001\\-<n>\\.\\.\\.,\\ shot,\\ image,\\ width,\\ height,\\ seed,\\ prompt,\\ continue_from\\}\\};\\ references/film\\-recipe\\.md\\)\\ for\\ Wan\\ shot\\(s\\)\\ 1\\ \\(each\\ take\\ chained\\ to\\ cover\\ its\\ shot\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ film_clips\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ clips\\.json\\ \\(depth\\ stills\\ are\\ filled\\ in\\ from\\ the\\ picks;\\ split\\ per\\ 70\\-minute\\ session;\\ takes\\ and\\ depth\\ maps\\ that\\ already\\ exist:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json,\\ 0\\ CU\\)",
+    "Modal\\ request\\ production/audiovisual/modal\\-requests/series\\-tides\\-film\\-clips\\-f01\\.json\\ is\\ requested\\ \\(the\\ modal\\-jobs\\ workflow\\ runs\\ it\\ from\\ a\\ push\\ to\\ the\\ integration\\ line\\)",
+    "Write\\ specs/f01s001\\.music\\.json\\ \\(the\\ operator's\\ creative\\ input\\)\\.\\ The\\ owner\\ confirmed\\ a\\ score\\ arc\\ \\(route\\ vcsl\\):\\ python3\\ \\-m\\ eav\\.cli\\ score\\-arc\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-write\\-specs\\ writes\\ scene\\ f01s001's\\ music,\\ cue\\ and\\ fx\\ specs\\ where\\ absent;\\ then\\ Write\\ music\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\",\\ stems\\ with\\ \"role\"\\ drone,\\ solo\\ or\\ phrase,\\ three\\ seeds\\ each;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ music\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ music\\.json\\ \\(stems\\ already\\ made\\ for\\ this\\ scene:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json,\\ 0\\ CU\\)",
+    "film\\-01:\\ root\\ reviews\\ 1\\ batch\\(es\\)\\ of\\ series\\-tides\\-film\\-clips\\-f01\\ \\(1;\\ up\\ to\\ 36\\ shots\\ each\\)\\ and\\ writes\\ quality/shots/review\\-series\\-tides\\-film\\-clips\\-f01\\-<k>\\.json;\\ nothing\\ of\\ series\\-tides\\-film\\-clips\\-f01\\ is\\ scored\\ or\\ fixed\\ until\\ then",
+    "series\\-tides\\-music\\-f01s001\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ series\\-tides\\-music\\-f01s001\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/series\\-tides\\-music\\-f01s001/outputs\\);\\ orchestrate\\ never\\ imports",
+    "series\\-tides\\-music\\-f01s002\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ series\\-tides\\-music\\-f01s002\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/series\\-tides\\-music\\-f01s002/outputs\\);\\ orchestrate\\ never\\ imports",
+    "film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\.",
+    "Every\\ scene\\ is\\ accepted:\\ the\\ operator\\ bundles\\ the\\ audio\\ \\(python3\\ \\-m\\ eav\\.cli\\ bundle\\-audio\\ \\-\\-root\\ <ROOT>\\ \\-\\-out\\ <ROOT>/maison/bundle\\ \\.\\.\\.;\\ references/publishing\\.md\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make",
+    "The\\ owner\\ completes\\ and\\ approves\\ maison/audiovisual\\-clearance\\-evidence\\.draft\\.json\\ \\(territories,\\ terms,\\ text\\ and\\ cover\\ licences\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make"
+   ],
+   "rows": [
+    [
+     "source",
+     "G1",
+     "reviewer",
+     null
+    ],
+    [
+     "source",
+     "G1",
+     "owner",
+     null
+    ],
+    [
+     "quote",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "quote",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "quote",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "quote",
+     "G2",
+     "owner",
+     null
+    ],
+    [
+     "narration",
+     null,
+     "root",
+     null
+    ],
+    [
+     "voice_listen",
+     "G3",
+     "owner",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "quote",
+     "G2",
+     "owner",
+     null
+    ],
+    [
+     "film",
+     "G4",
+     "reviewer",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     "G4",
+     "reviewer",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "compute",
+     null
+    ],
+    [
+     "film",
+     null,
+     "root",
+     null
+    ],
+    [
+     "film",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "compute",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "root",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "watch",
+     "G5",
+     "owner",
+     null
+    ],
+    [
+     "publish",
+     "G6",
+     "operator",
+     null
+    ],
+    [
+     "publish",
+     "G6",
+     "owner",
+     null
+    ]
+   ],
+   "sha256": "26ca3cee8c58825a89d36fbbde370e08509213a53f6630e44405af475e3be43e"
+  },
+  "text-giant": {
+   "langs": [
+    "en"
+   ],
+   "next_patterns": [
+    "The\\ owner\\ writes\\ the\\ rights\\ evidence\\ as\\ an\\ eav\\.source\\-rights/1\\ file\\ at\\ <ROOT>/make/rights/text\\-giant\\.json\\ \\(basis,\\ by,\\ quote,\\ at,\\ input_sha256\\ [0-9a-f]{64},\\ a\\ status\\ for\\ every\\ region\\ IN,\\ US,\\ GB,\\ SG,\\ PH,\\ TH,\\ the\\ evidence\\ files;\\ see\\ references/sources\\.md\\),\\ then\\ re\\-run\\ python3\\ \\-m\\ eav\\.cli\\ make\\ <TMP>/owner/giant\\.md\\ \\-\\-root\\ <ROOT>\\ \\-\\-langs\\ en\\ \\-\\-slug\\ text\\-giant\\ \\-\\-source\\-lang\\ en\\ \\-\\-rights\\ <ROOT>/make/rights/text\\-giant\\.json;\\ make\\ never\\ writes\\ it\\ or\\ infers\\ a\\ basis\\ \\(no\\ rights\\ evidence:\\ the\\ owner\\ writes\\ an\\ eav\\.source\\-rights/1\\ file\\ and\\ passes\\ it\\ with\\ \\-\\-rights\\ \\(see\\ references/sources\\.md\\)\\)",
+    "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|science\\-explainer>",
+    "The\\ owner\\ confirms\\ the\\ cast:\\ make\\ proposes\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "The\\ owner\\ confirms\\ the\\ score\\ arc:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 1620287272,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "Root\\ \\(the\\ integration\\ line\\)\\ generates\\ and\\ imports\\ the\\ narration\\ of\\ film\\-01\\ against\\ the\\ ElevenLabs\\ ledger\\ production/audiovisual/elevenlabs\\-ledger\\.json;\\ make\\ never\\ reserves,\\ issues\\ or\\ settles\\ ElevenLabs\\ credits",
+    "The\\ owner\\ listens\\ to\\ the\\ narration\\ takes\\ of\\ narration\\-text\\-giant\\-stub\\ and\\ records\\ the\\ approval\\ of\\ exactly\\ those\\ takes\\ \\(job\\ id\\ and\\ takes\\ digest\\ in\\ docs/OWNER_TASKS\\.md,\\ or\\ maison/narration\\-only\\-approval\\.json\\)",
+    "Write\\ the\\ paper\\ edit\\ of\\ scene\\ f01s001\\ into\\ <ROOT>/film/film\\-01/shots/f01s001\\.input\\.json\\ \\(Claude\\ with\\ an\\ independent\\ reviewer;\\ python3\\ \\-m\\ eav\\.cli\\ \\-\\-help,\\ plan\\-shots;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001",
+    "The\\ quote\\ changed\\ since\\ the\\ owner\\ decided\\ it\\ \\(film\\ 1\\ figure_usd\\ 3\\.3596\\ exceeds\\ the\\ decided\\ quote,\\ which\\ did\\ not\\ price\\ film\\ 1\\ \\(not\\ priced\\ until\\ timing\\ is\\ measured\\);\\ film\\ 1\\ figure_cu\\ 2\\.734\\ exceeds\\ the\\ decided\\ quote,\\ which\\ did\\ not\\ price\\ film\\ 1\\ \\(not\\ priced\\ until\\ timing\\ is\\ measured\\)\\);\\ The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>",
+    "Write\\ the\\ paper\\ edit\\ of\\ scene\\ f01s002\\ into\\ <ROOT>/film/film\\-01/shots/f01s002\\.input\\.json\\ \\(Claude\\ with\\ an\\ independent\\ reviewer;\\ python3\\ \\-m\\ eav\\.cli\\ \\-\\-help,\\ plan\\-shots;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002",
+    "python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>",
+    "Write\\ specs/<scene>\\.stills\\.json\\ for\\ scene\\(s\\)\\ f01s001,\\ f01s002\\ \\(the\\ operator's\\ creative\\ input\\);\\ the\\ film's\\ one\\ stills\\ job\\ text\\-giant\\-stills\\-f01\\ is\\ built\\ from\\ every\\ scene's\\ spec\\.\\ Write\\ stills\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\";\\ one\\ item\\ per\\ glide/static\\ shot,\\ key\\ f01s001\\-<n>,\\ \"candidates\":\\ 1;\\ references/film\\-recipe\\.md\\)\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22,\\ f01s001\\-23,\\ f01s001\\-24,\\ f01s001\\-25,\\ f01s001\\-26,\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ stills\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ stills\\.json\\ \\-\\-candidates\\ 1\\ \\(media\\ the\\ owner\\ already\\ picked:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json\\ instead,\\ 0\\ CU\\)",
+    "Modal\\ request\\ production/audiovisual/modal\\-requests/text\\-giant\\-stills\\-f01\\.json\\ is\\ requested\\ \\(the\\ modal\\-jobs\\ workflow\\ runs\\ it\\ from\\ a\\ push\\ to\\ the\\ integration\\ line\\)",
+    "film\\-01:\\ root\\ reviews\\ 2\\ batch\\(es\\)\\ of\\ text\\-giant\\-stills\\-f01\\ \\(1,\\ 2;\\ up\\ to\\ 36\\ shots\\ each\\)\\ and\\ writes\\ quality/shots/review\\-text\\-giant\\-stills\\-f01\\-<k>\\.json;\\ nothing\\ of\\ text\\-giant\\-stills\\-f01\\ is\\ scored\\ or\\ fixed\\ until\\ then",
+    "pick\\ the\\ stills\\ of\\ scene\\ f01s001\\ \\(contact\\ sheets\\ stills/text\\-giant\\-stills\\-f01/\\)\\.\\ Review\\ the\\ candidates\\ of\\ text\\-giant\\-stills\\-f01\\ \\(contact\\ sheets;\\ the\\ gate's\\ verdicts\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ pick\\ \\-\\-root\\ <ROOT>\\ \\-\\-job\\ text\\-giant\\-stills\\-f01\\ \\-\\-choices\\ <\\{\"f01s001\\-<n>\":\\ N\\}\\ json>\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22,\\ f01s001\\-23,\\ f01s001\\-24,\\ f01s001\\-25,\\ f01s001\\-26",
+    "Write\\ specs/<scene>\\.film_clips\\.json\\ for\\ scene\\(s\\)\\ f01s001,\\ f01s002\\ \\(the\\ operator's\\ creative\\ input\\);\\ the\\ film's\\ one\\ film_clips\\ job\\ text\\-giant\\-film\\-clips\\-f01\\ is\\ built\\ from\\ every\\ scene's\\ spec\\.\\ Write\\ clips\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\",\\ art_dir,\\ items\\ \\{key\\ f01s001\\-<n>\\.\\.\\.,\\ shot,\\ image,\\ width,\\ height,\\ seed,\\ prompt,\\ continue_from\\}\\};\\ references/film\\-recipe\\.md\\)\\ for\\ Wan\\ shot\\(s\\)\\ 1\\ \\(each\\ take\\ chained\\ to\\ cover\\ its\\ shot\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ film_clips\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ clips\\.json\\ \\(depth\\ stills\\ are\\ filled\\ in\\ from\\ the\\ picks;\\ split\\ per\\ 70\\-minute\\ session;\\ takes\\ and\\ depth\\ maps\\ that\\ already\\ exist:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json,\\ 0\\ CU\\)",
+    "Modal\\ request\\ production/audiovisual/modal\\-requests/text\\-giant\\-film\\-clips\\-f01\\-1\\.json\\ is\\ requested\\ \\(the\\ modal\\-jobs\\ workflow\\ runs\\ it\\ from\\ a\\ push\\ to\\ the\\ integration\\ line\\)",
+    "Write\\ specs/f01s001\\.music\\.json\\ \\(the\\ operator's\\ creative\\ input\\)\\.\\ The\\ owner\\ confirmed\\ a\\ score\\ arc\\ \\(route\\ vcsl\\):\\ python3\\ \\-m\\ eav\\.cli\\ score\\-arc\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-write\\-specs\\ writes\\ scene\\ f01s001's\\ music,\\ cue\\ and\\ fx\\ specs\\ where\\ absent;\\ then\\ Write\\ music\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\",\\ stems\\ with\\ \"role\"\\ drone,\\ solo\\ or\\ phrase,\\ three\\ seeds\\ each;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ music\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ music\\.json\\ \\(stems\\ already\\ made\\ for\\ this\\ scene:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json,\\ 0\\ CU\\)",
+    "film\\-01:\\ root\\ reviews\\ 1\\ batch\\(es\\)\\ of\\ text\\-giant\\-film\\-clips\\-f01\\ \\(1;\\ up\\ to\\ 36\\ shots\\ each\\)\\ and\\ writes\\ quality/shots/review\\-text\\-giant\\-film\\-clips\\-f01\\-<k>\\.json;\\ nothing\\ of\\ text\\-giant\\-film\\-clips\\-f01\\ is\\ scored\\ or\\ fixed\\ until\\ then",
+    "text\\-giant\\-music\\-f01s001\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ text\\-giant\\-music\\-f01s001\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/text\\-giant\\-music\\-f01s001/outputs\\);\\ orchestrate\\ never\\ imports",
+    "text\\-giant\\-music\\-f01s002\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ text\\-giant\\-music\\-f01s002\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/text\\-giant\\-music\\-f01s002/outputs\\);\\ orchestrate\\ never\\ imports",
+    "film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\.",
+    "Every\\ scene\\ is\\ accepted:\\ the\\ operator\\ bundles\\ the\\ audio\\ \\(python3\\ \\-m\\ eav\\.cli\\ bundle\\-audio\\ \\-\\-root\\ <ROOT>\\ \\-\\-out\\ <ROOT>/maison/bundle\\ \\.\\.\\.;\\ references/publishing\\.md\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make",
+    "The\\ owner\\ completes\\ and\\ approves\\ maison/audiovisual\\-clearance\\-evidence\\.draft\\.json\\ \\(territories,\\ terms,\\ text\\ and\\ cover\\ licences\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make"
+   ],
+   "rows": [
+    [
+     "source",
+     "G1",
+     "owner",
+     null
+    ],
+    [
+     "quote",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "quote",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "quote",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "quote",
+     "G2",
+     "owner",
+     null
+    ],
+    [
+     "narration",
+     null,
+     "root",
+     null
+    ],
+    [
+     "voice_listen",
+     "G3",
+     "owner",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "quote",
+     "G2",
+     "owner",
+     null
+    ],
+    [
+     "film",
+     "G4",
+     "reviewer",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     "G4",
+     "reviewer",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "compute",
+     null
+    ],
+    [
+     "film",
+     null,
+     "root",
+     null
+    ],
+    [
+     "film",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "compute",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "root",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "watch",
+     "G5",
+     "owner",
+     null
+    ],
+    [
+     "publish",
+     "G6",
+     "operator",
+     null
+    ],
+    [
+     "publish",
+     "G6",
+     "owner",
+     null
+    ]
+   ],
+   "sha256": "2feb2000777461a713861a2859286c87067ea09399ca0bd48e059f6e47fe806c"
+  },
+  "thakurda": {
+   "langs": [
+    "bn",
+    "en"
+   ],
+   "next_patterns": [
+    "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ the\\ style\\ pack\\ classic\\-literature\\ for\\ this\\ source\\ \\(genre\\ Classic\\ literature,\\ period\\ unstated\\);\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "The\\ owner\\ confirms\\ the\\ cast:\\ make\\ proposes\\ bn:\\ narrator\\ narrator;\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "The\\ owner\\ confirms\\ the\\ score\\ arc:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 2482494832,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "Root\\ \\(the\\ integration\\ line\\)\\ generates\\ and\\ imports\\ the\\ narration\\ of\\ film\\-01\\ against\\ the\\ ElevenLabs\\ ledger\\ production/audiovisual/elevenlabs\\-ledger\\.json;\\ make\\ never\\ reserves,\\ issues\\ or\\ settles\\ ElevenLabs\\ credits",
+    "The\\ owner\\ listens\\ to\\ the\\ narration\\ takes\\ of\\ narration\\-thakurda\\-stub\\ and\\ records\\ the\\ approval\\ of\\ exactly\\ those\\ takes\\ \\(job\\ id\\ and\\ takes\\ digest\\ in\\ docs/OWNER_TASKS\\.md,\\ or\\ maison/narration\\-only\\-approval\\.json\\)",
+    "Write\\ the\\ paper\\ edit\\ of\\ scene\\ f01s001\\ into\\ <ROOT>/film/film\\-01/shots/f01s001\\.input\\.json\\ \\(Claude\\ with\\ an\\ independent\\ reviewer;\\ python3\\ \\-m\\ eav\\.cli\\ \\-\\-help,\\ plan\\-shots;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001",
+    "The\\ quote\\ changed\\ since\\ the\\ owner\\ decided\\ it\\ \\(film\\ 1\\ figure_usd\\ 3\\.4565\\ exceeds\\ the\\ decided\\ quote,\\ which\\ did\\ not\\ price\\ film\\ 1\\ \\(not\\ priced\\ until\\ timing\\ is\\ measured\\);\\ film\\ 1\\ figure_cu\\ 2\\.834\\ exceeds\\ the\\ decided\\ quote,\\ which\\ did\\ not\\ price\\ film\\ 1\\ \\(not\\ priced\\ until\\ timing\\ is\\ measured\\)\\);\\ The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>",
+    "Write\\ the\\ paper\\ edit\\ of\\ scene\\ f01s002\\ into\\ <ROOT>/film/film\\-01/shots/f01s002\\.input\\.json\\ \\(Claude\\ with\\ an\\ independent\\ reviewer;\\ python3\\ \\-m\\ eav\\.cli\\ \\-\\-help,\\ plan\\-shots;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002",
+    "python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>",
+    "Write\\ specs/<scene>\\.stills\\.json\\ for\\ scene\\(s\\)\\ f01s001,\\ f01s002\\ \\(the\\ operator's\\ creative\\ input\\);\\ the\\ film's\\ one\\ stills\\ job\\ thakurda\\-stills\\-f01\\ is\\ built\\ from\\ every\\ scene's\\ spec\\.\\ Write\\ stills\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\";\\ one\\ item\\ per\\ glide/static\\ shot,\\ key\\ f01s001\\-<n>,\\ \"candidates\":\\ 1;\\ references/film\\-recipe\\.md\\)\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22,\\ f01s001\\-23,\\ f01s001\\-24,\\ f01s001\\-25,\\ f01s001\\-26,\\ f01s001\\-27,\\ f01s001\\-28,\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ stills\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ stills\\.json\\ \\-\\-candidates\\ 1\\ \\(media\\ the\\ owner\\ already\\ picked:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json\\ instead,\\ 0\\ CU\\)",
+    "Modal\\ request\\ production/audiovisual/modal\\-requests/thakurda\\-stills\\-f01\\.json\\ is\\ requested\\ \\(the\\ modal\\-jobs\\ workflow\\ runs\\ it\\ from\\ a\\ push\\ to\\ the\\ integration\\ line\\)",
+    "film\\-01:\\ root\\ reviews\\ 2\\ batch\\(es\\)\\ of\\ thakurda\\-stills\\-f01\\ \\(1,\\ 2;\\ up\\ to\\ 36\\ shots\\ each\\)\\ and\\ writes\\ quality/shots/review\\-thakurda\\-stills\\-f01\\-<k>\\.json;\\ nothing\\ of\\ thakurda\\-stills\\-f01\\ is\\ scored\\ or\\ fixed\\ until\\ then",
+    "pick\\ the\\ stills\\ of\\ scene\\ f01s001\\ \\(contact\\ sheets\\ stills/thakurda\\-stills\\-f01/\\)\\.\\ Review\\ the\\ candidates\\ of\\ thakurda\\-stills\\-f01\\ \\(contact\\ sheets;\\ the\\ gate's\\ verdicts\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ pick\\ \\-\\-root\\ <ROOT>\\ \\-\\-job\\ thakurda\\-stills\\-f01\\ \\-\\-choices\\ <\\{\"f01s001\\-<n>\":\\ N\\}\\ json>\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22,\\ f01s001\\-23,\\ f01s001\\-24,\\ f01s001\\-25,\\ f01s001\\-26,\\ f01s001\\-27,\\ f01s001\\-28",
+    "Write\\ specs/<scene>\\.film_clips\\.json\\ for\\ scene\\(s\\)\\ f01s001,\\ f01s002\\ \\(the\\ operator's\\ creative\\ input\\);\\ the\\ film's\\ one\\ film_clips\\ job\\ thakurda\\-film\\-clips\\-f01\\ is\\ built\\ from\\ every\\ scene's\\ spec\\.\\ Write\\ clips\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\",\\ art_dir,\\ items\\ \\{key\\ f01s001\\-<n>\\.\\.\\.,\\ shot,\\ image,\\ width,\\ height,\\ seed,\\ prompt,\\ continue_from\\}\\};\\ references/film\\-recipe\\.md\\)\\ for\\ Wan\\ shot\\(s\\)\\ 1\\ \\(each\\ take\\ chained\\ to\\ cover\\ its\\ shot\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ film_clips\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ clips\\.json\\ \\(depth\\ stills\\ are\\ filled\\ in\\ from\\ the\\ picks;\\ split\\ per\\ 70\\-minute\\ session;\\ takes\\ and\\ depth\\ maps\\ that\\ already\\ exist:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json,\\ 0\\ CU\\)",
+    "Modal\\ request\\ production/audiovisual/modal\\-requests/thakurda\\-film\\-clips\\-f01\\.json\\ is\\ requested\\ \\(the\\ modal\\-jobs\\ workflow\\ runs\\ it\\ from\\ a\\ push\\ to\\ the\\ integration\\ line\\)",
+    "Write\\ specs/f01s001\\.music\\.json\\ \\(the\\ operator's\\ creative\\ input\\)\\.\\ The\\ owner\\ confirmed\\ a\\ score\\ arc\\ \\(route\\ vcsl\\):\\ python3\\ \\-m\\ eav\\.cli\\ score\\-arc\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-write\\-specs\\ writes\\ scene\\ f01s001's\\ music,\\ cue\\ and\\ fx\\ specs\\ where\\ absent;\\ then\\ Write\\ music\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\",\\ stems\\ with\\ \"role\"\\ drone,\\ solo\\ or\\ phrase,\\ three\\ seeds\\ each;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ music\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ music\\.json\\ \\(stems\\ already\\ made\\ for\\ this\\ scene:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json,\\ 0\\ CU\\)",
+    "film\\-01:\\ root\\ reviews\\ 1\\ batch\\(es\\)\\ of\\ thakurda\\-film\\-clips\\-f01\\ \\(1;\\ up\\ to\\ 36\\ shots\\ each\\)\\ and\\ writes\\ quality/shots/review\\-thakurda\\-film\\-clips\\-f01\\-<k>\\.json;\\ nothing\\ of\\ thakurda\\-film\\-clips\\-f01\\ is\\ scored\\ or\\ fixed\\ until\\ then",
+    "thakurda\\-music\\-f01s001\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ thakurda\\-music\\-f01s001\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/thakurda\\-music\\-f01s001/outputs\\);\\ orchestrate\\ never\\ imports",
+    "thakurda\\-music\\-f01s002\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ thakurda\\-music\\-f01s002\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/thakurda\\-music\\-f01s002/outputs\\);\\ orchestrate\\ never\\ imports",
+    "film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\.",
+    "Every\\ scene\\ is\\ accepted:\\ the\\ operator\\ bundles\\ the\\ audio\\ \\(python3\\ \\-m\\ eav\\.cli\\ bundle\\-audio\\ \\-\\-root\\ <ROOT>\\ \\-\\-out\\ <ROOT>/maison/bundle\\ \\.\\.\\.;\\ references/publishing\\.md\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make",
+    "The\\ owner\\ completes\\ and\\ approves\\ maison/audiovisual\\-clearance\\-evidence\\.draft\\.json\\ \\(territories,\\ terms,\\ text\\ and\\ cover\\ licences\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make"
+   ],
+   "rows": [
+    [
+     "quote",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "quote",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "quote",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "quote",
+     "G2",
+     "owner",
+     null
+    ],
+    [
+     "narration",
+     null,
+     "root",
+     null
+    ],
+    [
+     "voice_listen",
+     "G3",
+     "owner",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "quote",
+     "G2",
+     "owner",
+     null
+    ],
+    [
+     "film",
+     "G4",
+     "reviewer",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     "G4",
+     "reviewer",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "compute",
+     null
+    ],
+    [
+     "film",
+     null,
+     "root",
+     null
+    ],
+    [
+     "film",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "compute",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "root",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "watch",
+     "G5",
+     "owner",
+     null
+    ],
+    [
+     "publish",
+     "G6",
+     "operator",
+     null
+    ],
+    [
+     "publish",
+     "G6",
+     "owner",
+     null
+    ]
+   ],
+   "sha256": "af4997ed2725c67d1a67b2e059c75256a063c342cff7908cadc7cf5e6a9ec138"
+  },
+  "thakurda-bnen": {
+   "langs": [
+    "bn",
+    "en"
+   ],
+   "next_patterns": [
+    "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ the\\ style\\ pack\\ classic\\-literature\\ for\\ this\\ source\\ \\(genre\\ Classic\\ literature,\\ period\\ unstated\\);\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "The\\ owner\\ confirms\\ the\\ cast:\\ make\\ proposes\\ bn:\\ narrator\\ narrator;\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "The\\ owner\\ confirms\\ the\\ score\\ arc:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 2482494832,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "Root\\ \\(the\\ integration\\ line\\)\\ generates\\ and\\ imports\\ the\\ narration\\ of\\ film\\-01\\ against\\ the\\ ElevenLabs\\ ledger\\ production/audiovisual/elevenlabs\\-ledger\\.json;\\ make\\ never\\ reserves,\\ issues\\ or\\ settles\\ ElevenLabs\\ credits",
+    "The\\ owner\\ listens\\ to\\ the\\ narration\\ takes\\ of\\ narration\\-thakurda\\-bnen\\-stub\\ and\\ records\\ the\\ approval\\ of\\ exactly\\ those\\ takes\\ \\(job\\ id\\ and\\ takes\\ digest\\ in\\ docs/OWNER_TASKS\\.md,\\ or\\ maison/narration\\-only\\-approval\\.json\\)",
+    "Write\\ the\\ paper\\ edit\\ of\\ scene\\ f01s001\\ into\\ <ROOT>/film/film\\-01/shots/f01s001\\.input\\.json\\ \\(Claude\\ with\\ an\\ independent\\ reviewer;\\ python3\\ \\-m\\ eav\\.cli\\ \\-\\-help,\\ plan\\-shots;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001",
+    "The\\ quote\\ changed\\ since\\ the\\ owner\\ decided\\ it\\ \\(film\\ 1\\ figure_usd\\ 3\\.4565\\ exceeds\\ the\\ decided\\ quote,\\ which\\ did\\ not\\ price\\ film\\ 1\\ \\(not\\ priced\\ until\\ timing\\ is\\ measured\\);\\ film\\ 1\\ figure_cu\\ 2\\.834\\ exceeds\\ the\\ decided\\ quote,\\ which\\ did\\ not\\ price\\ film\\ 1\\ \\(not\\ priced\\ until\\ timing\\ is\\ measured\\)\\);\\ The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>",
+    "Write\\ the\\ paper\\ edit\\ of\\ scene\\ f01s002\\ into\\ <ROOT>/film/film\\-01/shots/f01s002\\.input\\.json\\ \\(Claude\\ with\\ an\\ independent\\ reviewer;\\ python3\\ \\-m\\ eav\\.cli\\ \\-\\-help,\\ plan\\-shots;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002",
+    "python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>",
+    "Write\\ specs/<scene>\\.stills\\.json\\ for\\ scene\\(s\\)\\ f01s001,\\ f01s002\\ \\(the\\ operator's\\ creative\\ input\\);\\ the\\ film's\\ one\\ stills\\ job\\ thakurda\\-bnen\\-stills\\-f01\\ is\\ built\\ from\\ every\\ scene's\\ spec\\.\\ Write\\ stills\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\";\\ one\\ item\\ per\\ glide/static\\ shot,\\ key\\ f01s001\\-<n>,\\ \"candidates\":\\ 1;\\ references/film\\-recipe\\.md\\)\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22,\\ f01s001\\-23,\\ f01s001\\-24,\\ f01s001\\-25,\\ f01s001\\-26,\\ f01s001\\-27,\\ f01s001\\-28,\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ stills\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ stills\\.json\\ \\-\\-candidates\\ 1\\ \\(media\\ the\\ owner\\ already\\ picked:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json\\ instead,\\ 0\\ CU\\)",
+    "Modal\\ request\\ production/audiovisual/modal\\-requests/thakurda\\-bnen\\-stills\\-f01\\.json\\ is\\ requested\\ \\(the\\ modal\\-jobs\\ workflow\\ runs\\ it\\ from\\ a\\ push\\ to\\ the\\ integration\\ line\\)",
+    "film\\-01:\\ root\\ reviews\\ 2\\ batch\\(es\\)\\ of\\ thakurda\\-bnen\\-stills\\-f01\\ \\(1,\\ 2;\\ up\\ to\\ 36\\ shots\\ each\\)\\ and\\ writes\\ quality/shots/review\\-thakurda\\-bnen\\-stills\\-f01\\-<k>\\.json;\\ nothing\\ of\\ thakurda\\-bnen\\-stills\\-f01\\ is\\ scored\\ or\\ fixed\\ until\\ then",
+    "pick\\ the\\ stills\\ of\\ scene\\ f01s001\\ \\(contact\\ sheets\\ stills/thakurda\\-bnen\\-stills\\-f01/\\)\\.\\ Review\\ the\\ candidates\\ of\\ thakurda\\-bnen\\-stills\\-f01\\ \\(contact\\ sheets;\\ the\\ gate's\\ verdicts\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ pick\\ \\-\\-root\\ <ROOT>\\ \\-\\-job\\ thakurda\\-bnen\\-stills\\-f01\\ \\-\\-choices\\ <\\{\"f01s001\\-<n>\":\\ N\\}\\ json>\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22,\\ f01s001\\-23,\\ f01s001\\-24,\\ f01s001\\-25,\\ f01s001\\-26,\\ f01s001\\-27,\\ f01s001\\-28",
+    "Write\\ specs/<scene>\\.film_clips\\.json\\ for\\ scene\\(s\\)\\ f01s001,\\ f01s002\\ \\(the\\ operator's\\ creative\\ input\\);\\ the\\ film's\\ one\\ film_clips\\ job\\ thakurda\\-bnen\\-film\\-clips\\-f01\\ is\\ built\\ from\\ every\\ scene's\\ spec\\.\\ Write\\ clips\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\",\\ art_dir,\\ items\\ \\{key\\ f01s001\\-<n>\\.\\.\\.,\\ shot,\\ image,\\ width,\\ height,\\ seed,\\ prompt,\\ continue_from\\}\\};\\ references/film\\-recipe\\.md\\)\\ for\\ Wan\\ shot\\(s\\)\\ 1\\ \\(each\\ take\\ chained\\ to\\ cover\\ its\\ shot\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ film_clips\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ clips\\.json\\ \\(depth\\ stills\\ are\\ filled\\ in\\ from\\ the\\ picks;\\ split\\ per\\ 70\\-minute\\ session;\\ takes\\ and\\ depth\\ maps\\ that\\ already\\ exist:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json,\\ 0\\ CU\\)",
+    "Modal\\ request\\ production/audiovisual/modal\\-requests/thakurda\\-bnen\\-film\\-clips\\-f01\\.json\\ is\\ requested\\ \\(the\\ modal\\-jobs\\ workflow\\ runs\\ it\\ from\\ a\\ push\\ to\\ the\\ integration\\ line\\)",
+    "Write\\ specs/f01s001\\.music\\.json\\ \\(the\\ operator's\\ creative\\ input\\)\\.\\ The\\ owner\\ confirmed\\ a\\ score\\ arc\\ \\(route\\ vcsl\\):\\ python3\\ \\-m\\ eav\\.cli\\ score\\-arc\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-write\\-specs\\ writes\\ scene\\ f01s001's\\ music,\\ cue\\ and\\ fx\\ specs\\ where\\ absent;\\ then\\ Write\\ music\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\",\\ stems\\ with\\ \"role\"\\ drone,\\ solo\\ or\\ phrase,\\ three\\ seeds\\ each;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ music\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ music\\.json\\ \\(stems\\ already\\ made\\ for\\ this\\ scene:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json,\\ 0\\ CU\\)",
+    "film\\-01:\\ root\\ reviews\\ 1\\ batch\\(es\\)\\ of\\ thakurda\\-bnen\\-film\\-clips\\-f01\\ \\(1;\\ up\\ to\\ 36\\ shots\\ each\\)\\ and\\ writes\\ quality/shots/review\\-thakurda\\-bnen\\-film\\-clips\\-f01\\-<k>\\.json;\\ nothing\\ of\\ thakurda\\-bnen\\-film\\-clips\\-f01\\ is\\ scored\\ or\\ fixed\\ until\\ then",
+    "thakurda\\-bnen\\-music\\-f01s001\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ thakurda\\-bnen\\-music\\-f01s001\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/thakurda\\-bnen\\-music\\-f01s001/outputs\\);\\ orchestrate\\ never\\ imports",
+    "thakurda\\-bnen\\-music\\-f01s002\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ thakurda\\-bnen\\-music\\-f01s002\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/thakurda\\-bnen\\-music\\-f01s002/outputs\\);\\ orchestrate\\ never\\ imports",
+    "film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\.",
+    "en\\ \\(AI\\ translation\\):\\ Root\\ \\(the\\ integration\\ line\\)\\ voices\\ order\\ make/narration/order\\-001\\.json\\ \\(7\\ take\\(s\\),\\ at\\ most\\ 1433\\ credits\\):\\ python3\\ \\-m\\ eav\\.cli\\ eleven\\ reserve\\ \\-\\-ledger\\ <elevenlabs\\-ledger\\.json>\\ \\-\\-plan\\ <ROOT>/langs/en/make/narration/takes\\-film\\-01/takes\\-plan\\.json\\ \\-\\-scripts\\ <scripts>\\ \\-\\-remaining\\ <credits\\ left>\\ \\-\\-order\\ <ROOT>/langs/en/make/narration/order\\-001\\.json;\\ then\\ issue,\\ generate\\ and\\ settle\\ each\\ take,\\ and\\ python3\\ \\-m\\ eav\\.cli\\ import\\-take\\ film\\-01\\ \\-\\-root\\ <ROOT>/langs/en\\ \\-\\-manifest\\ <ROOT>/langs/en/make/narration/takes\\-film\\-01/takes\\-plan\\.json\\ \\-\\-scripts\\ <scripts>\\ \\-\\-audio\\ <audio>\\ \\-\\-engine\\ elevenlabs\\ \\-\\-model\\ eleven_v3\\ \\-\\-eleven\\-ledger\\ <elevenlabs\\-ledger\\.json>\\.\\ make\\ never\\ reserves,\\ issues,\\ settles\\ or\\ imports",
+    "en\\ \\(AI\\ translation\\):\\ The\\ owner\\ listens\\ to\\ the\\ narration\\ takes\\ of\\ narration\\-elevenlabs\\-00000000\\ and\\ records\\ the\\ approval\\ of\\ exactly\\ those\\ takes\\ \\(job\\ id\\ and\\ takes\\ digest\\ in\\ docs/OWNER_TASKS\\.md,\\ or\\ maison/narration\\-only\\-approval\\.json\\)",
+    "en\\ \\(AI\\ translation\\):\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>/langs/en\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>",
+    "en\\ \\(AI\\ translation\\):\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>/langs/en\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>",
+    "en\\ \\(AI\\ translation\\):\\ the\\ operator\\ plans\\ the\\ en\\ film's\\ episodes\\ on\\ its\\ own\\ timing\\ \\(python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>/langs/en\\ \\-\\-film\\ 1\\ \\-\\-plan\\)\\ and\\ root\\ names\\ each\\ episode\\ in\\ en\\ \\(<ROOT>/langs/en/film/film\\-01/episode\\-names\\.json\\),\\ as\\ for\\ the\\ source\\ film",
+    "en\\ \\(AI\\ translation\\):\\ film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 80/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>/langs/en\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\.",
+    "Every\\ scene\\ is\\ accepted:\\ the\\ operator\\ bundles\\ the\\ audio\\ \\(python3\\ \\-m\\ eav\\.cli\\ bundle\\-audio\\ \\-\\-root\\ <ROOT>\\ \\-\\-out\\ <ROOT>/maison/bundle\\ \\.\\.\\.;\\ references/publishing\\.md\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make",
+    "en\\ \\(AI\\ translation\\):\\ Every\\ scene\\ is\\ accepted:\\ the\\ operator\\ bundles\\ the\\ audio\\ \\(python3\\ \\-m\\ eav\\.cli\\ bundle\\-audio\\ \\-\\-root\\ <ROOT>/langs/en\\ \\-\\-out\\ <ROOT>/langs/en/maison/bundle\\ \\.\\.\\.;\\ references/publishing\\.md\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make",
+    "The\\ owner\\ completes\\ and\\ approves\\ maison/audiovisual\\-clearance\\-evidence\\.draft\\.json\\ \\(territories,\\ terms,\\ text\\ and\\ cover\\ licences\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make"
+   ],
+   "rows": [
+    [
+     "quote",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "quote",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "quote",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "quote",
+     "G2",
+     "owner",
+     null
+    ],
+    [
+     "narration",
+     null,
+     "root",
+     null
+    ],
+    [
+     "voice_listen",
+     "G3",
+     "owner",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "quote",
+     "G2",
+     "owner",
+     null
+    ],
+    [
+     "film",
+     "G4",
+     "reviewer",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     "G4",
+     "reviewer",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "compute",
+     null
+    ],
+    [
+     "film",
+     null,
+     "root",
+     null
+    ],
+    [
+     "film",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "compute",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "root",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "watch",
+     "G5",
+     "owner",
+     null
+    ],
+    [
+     "narration",
+     null,
+     "root",
+     "en"
+    ],
+    [
+     "voice_listen",
+     "G3",
+     "owner",
+     "en"
+    ],
+    [
+     "film",
+     "G4",
+     "reviewer",
+     "en"
+    ],
+    [
+     "film",
+     "G4",
+     "reviewer",
+     "en"
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     "en"
+    ],
+    [
+     "watch",
+     "G5",
+     "owner",
+     "en"
+    ],
+    [
+     "publish",
+     "G6",
+     "operator",
+     null
+    ],
+    [
+     "publish",
+     "G6",
+     "operator",
+     "en"
+    ],
+    [
+     "publish",
+     "G6",
+     "owner",
+     null
+    ]
+   ],
+   "sha256": "aa512e6885f46c9f846f7177bafe90a760204b5f47e765ce8e8ba7ce8b990807"
+  },
+  "the-selfish-giant": {
+   "langs": [
+    "en"
+   ],
+   "next_patterns": [
+    "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|science\\-explainer>",
+    "The\\ owner\\ confirms\\ the\\ cast:\\ make\\ proposes\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "The\\ owner\\ confirms\\ the\\ score\\ arc:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 1332947073,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "Root\\ \\(the\\ integration\\ line\\)\\ generates\\ and\\ imports\\ the\\ narration\\ of\\ film\\-01\\ against\\ the\\ ElevenLabs\\ ledger\\ production/audiovisual/elevenlabs\\-ledger\\.json;\\ make\\ never\\ reserves,\\ issues\\ or\\ settles\\ ElevenLabs\\ credits",
+    "The\\ owner\\ listens\\ to\\ the\\ narration\\ takes\\ of\\ narration\\-the\\-selfish\\-giant\\-stub\\ and\\ records\\ the\\ approval\\ of\\ exactly\\ those\\ takes\\ \\(job\\ id\\ and\\ takes\\ digest\\ in\\ docs/OWNER_TASKS\\.md,\\ or\\ maison/narration\\-only\\-approval\\.json\\)",
+    "Write\\ the\\ paper\\ edit\\ of\\ scene\\ f01s001\\ into\\ <ROOT>/film/film\\-01/shots/f01s001\\.input\\.json\\ \\(Claude\\ with\\ an\\ independent\\ reviewer;\\ python3\\ \\-m\\ eav\\.cli\\ \\-\\-help,\\ plan\\-shots;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001",
+    "The\\ quote\\ changed\\ since\\ the\\ owner\\ decided\\ it\\ \\(film\\ 1\\ figure_usd\\ 3\\.3435\\ exceeds\\ the\\ decided\\ quote,\\ which\\ did\\ not\\ price\\ film\\ 1\\ \\(not\\ priced\\ until\\ timing\\ is\\ measured\\);\\ film\\ 1\\ figure_cu\\ 2\\.717\\ exceeds\\ the\\ decided\\ quote,\\ which\\ did\\ not\\ price\\ film\\ 1\\ \\(not\\ priced\\ until\\ timing\\ is\\ measured\\)\\);\\ The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+    "python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>",
+    "Write\\ the\\ paper\\ edit\\ of\\ scene\\ f01s002\\ into\\ <ROOT>/film/film\\-01/shots/f01s002\\.input\\.json\\ \\(Claude\\ with\\ an\\ independent\\ reviewer;\\ python3\\ \\-m\\ eav\\.cli\\ \\-\\-help,\\ plan\\-shots;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002",
+    "python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>",
+    "Write\\ specs/<scene>\\.stills\\.json\\ for\\ scene\\(s\\)\\ f01s001,\\ f01s002\\ \\(the\\ operator's\\ creative\\ input\\);\\ the\\ film's\\ one\\ stills\\ job\\ the\\-selfish\\-giant\\-stills\\-f01\\ is\\ built\\ from\\ every\\ scene's\\ spec\\.\\ Write\\ stills\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\";\\ one\\ item\\ per\\ glide/static\\ shot,\\ key\\ f01s001\\-<n>,\\ \"candidates\":\\ 1;\\ references/film\\-recipe\\.md\\)\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22,\\ f01s001\\-23,\\ f01s001\\-24,\\ f01s001\\-25,\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ stills\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ stills\\.json\\ \\-\\-candidates\\ 1\\ \\(media\\ the\\ owner\\ already\\ picked:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json\\ instead,\\ 0\\ CU\\)",
+    "Modal\\ request\\ production/audiovisual/modal\\-requests/the\\-selfish\\-giant\\-stills\\-f01\\.json\\ is\\ requested\\ \\(the\\ modal\\-jobs\\ workflow\\ runs\\ it\\ from\\ a\\ push\\ to\\ the\\ integration\\ line\\)",
+    "film\\-01:\\ root\\ reviews\\ 2\\ batch\\(es\\)\\ of\\ the\\-selfish\\-giant\\-stills\\-f01\\ \\(1,\\ 2;\\ up\\ to\\ 36\\ shots\\ each\\)\\ and\\ writes\\ quality/shots/review\\-the\\-selfish\\-giant\\-stills\\-f01\\-<k>\\.json;\\ nothing\\ of\\ the\\-selfish\\-giant\\-stills\\-f01\\ is\\ scored\\ or\\ fixed\\ until\\ then",
+    "pick\\ the\\ stills\\ of\\ scene\\ f01s001\\ \\(contact\\ sheets\\ stills/the\\-selfish\\-giant\\-stills\\-f01/\\)\\.\\ Review\\ the\\ candidates\\ of\\ the\\-selfish\\-giant\\-stills\\-f01\\ \\(contact\\ sheets;\\ the\\ gate's\\ verdicts\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ pick\\ \\-\\-root\\ <ROOT>\\ \\-\\-job\\ the\\-selfish\\-giant\\-stills\\-f01\\ \\-\\-choices\\ <\\{\"f01s001\\-<n>\":\\ N\\}\\ json>\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22,\\ f01s001\\-23,\\ f01s001\\-24,\\ f01s001\\-25",
+    "Write\\ specs/<scene>\\.film_clips\\.json\\ for\\ scene\\(s\\)\\ f01s001,\\ f01s002\\ \\(the\\ operator's\\ creative\\ input\\);\\ the\\ film's\\ one\\ film_clips\\ job\\ the\\-selfish\\-giant\\-film\\-clips\\-f01\\ is\\ built\\ from\\ every\\ scene's\\ spec\\.\\ Write\\ clips\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\",\\ art_dir,\\ items\\ \\{key\\ f01s001\\-<n>\\.\\.\\.,\\ shot,\\ image,\\ width,\\ height,\\ seed,\\ prompt,\\ continue_from\\}\\};\\ references/film\\-recipe\\.md\\)\\ for\\ Wan\\ shot\\(s\\)\\ 1\\ \\(each\\ take\\ chained\\ to\\ cover\\ its\\ shot\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ film_clips\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ clips\\.json\\ \\(depth\\ stills\\ are\\ filled\\ in\\ from\\ the\\ picks;\\ split\\ per\\ 70\\-minute\\ session;\\ takes\\ and\\ depth\\ maps\\ that\\ already\\ exist:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json,\\ 0\\ CU\\)",
+    "Modal\\ request\\ production/audiovisual/modal\\-requests/the\\-selfish\\-giant\\-film\\-clips\\-f01\\-1\\.json\\ is\\ requested\\ \\(the\\ modal\\-jobs\\ workflow\\ runs\\ it\\ from\\ a\\ push\\ to\\ the\\ integration\\ line\\)",
+    "Write\\ specs/f01s001\\.music\\.json\\ \\(the\\ operator's\\ creative\\ input\\)\\.\\ The\\ owner\\ confirmed\\ a\\ score\\ arc\\ \\(route\\ vcsl\\):\\ python3\\ \\-m\\ eav\\.cli\\ score\\-arc\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-write\\-specs\\ writes\\ scene\\ f01s001's\\ music,\\ cue\\ and\\ fx\\ specs\\ where\\ absent;\\ then\\ Write\\ music\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\",\\ stems\\ with\\ \"role\"\\ drone,\\ solo\\ or\\ phrase,\\ three\\ seeds\\ each;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ music\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ music\\.json\\ \\(stems\\ already\\ made\\ for\\ this\\ scene:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json,\\ 0\\ CU\\)",
+    "film\\-01:\\ root\\ reviews\\ 1\\ batch\\(es\\)\\ of\\ the\\-selfish\\-giant\\-film\\-clips\\-f01\\ \\(1;\\ up\\ to\\ 36\\ shots\\ each\\)\\ and\\ writes\\ quality/shots/review\\-the\\-selfish\\-giant\\-film\\-clips\\-f01\\-<k>\\.json;\\ nothing\\ of\\ the\\-selfish\\-giant\\-film\\-clips\\-f01\\ is\\ scored\\ or\\ fixed\\ until\\ then",
+    "the\\-selfish\\-giant\\-music\\-f01s001\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ the\\-selfish\\-giant\\-music\\-f01s001\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/the\\-selfish\\-giant\\-music\\-f01s001/outputs\\);\\ orchestrate\\ never\\ imports",
+    "the\\-selfish\\-giant\\-music\\-f01s002\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ the\\-selfish\\-giant\\-music\\-f01s002\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/the\\-selfish\\-giant\\-music\\-f01s002/outputs\\);\\ orchestrate\\ never\\ imports",
+    "film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\.",
+    "Every\\ scene\\ is\\ accepted:\\ the\\ operator\\ bundles\\ the\\ audio\\ \\(python3\\ \\-m\\ eav\\.cli\\ bundle\\-audio\\ \\-\\-root\\ <ROOT>\\ \\-\\-out\\ <ROOT>/maison/bundle\\ \\.\\.\\.;\\ references/publishing\\.md\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make",
+    "The\\ owner\\ completes\\ and\\ approves\\ maison/audiovisual\\-clearance\\-evidence\\.draft\\.json\\ \\(territories,\\ terms,\\ text\\ and\\ cover\\ licences\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make"
+   ],
+   "rows": [
+    [
+     "quote",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "quote",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "quote",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "quote",
+     "G2",
+     "owner",
+     null
+    ],
+    [
+     "narration",
+     null,
+     "root",
+     null
+    ],
+    [
+     "voice_listen",
+     "G3",
+     "owner",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "quote",
+     "G2",
+     "owner",
+     null
+    ],
+    [
+     "film",
+     "G4",
+     "reviewer",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     "G4",
+     "reviewer",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "compute",
+     null
+    ],
+    [
+     "film",
+     null,
+     "root",
+     null
+    ],
+    [
+     "film",
+     null,
+     "owner",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "compute",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "root",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "film",
+     null,
+     "operator",
+     null
+    ],
+    [
+     "watch",
+     "G5",
+     "owner",
+     null
+    ],
+    [
+     "publish",
+     "G6",
+     "operator",
+     null
+    ],
+    [
+     "publish",
+     "G6",
+     "owner",
+     null
+    ]
+   ],
+   "sha256": "f463d9690952a5551cc3d56460d21289fef55ffd213ff064df1a7440ec44789a"
+  }
+ },
+ "lists": {
+  "ai_label": "AI translation",
+  "make_allowed": [
+   "init",
+   "plan",
+   "split-takes",
+   "score",
+   "lang-root",
+   "adopt"
+  ],
+  "make_refused": [
+   "--approve",
+   "--by",
+   "--reviewer",
+   "--void-keeps",
+   "--feedback",
+   "--abandon",
+   "--reason",
+   "--discard-finished",
+   "--replace-chunk",
+   "--redo-units",
+   "--resume",
+   "--dry",
+   "--allow-wan-over",
+   "--choose",
+   "make-confirm",
+   "make-review",
+   "--redo",
+   "import-take",
+   "eleven",
+   "bundle-audio",
+   "--waive",
+   "social",
+   "bundle-film",
+   "r2-upload",
+   "r2-probe",
+   "--record",
+   "--quote"
+  ],
+  "orchestrate_allowed": [
+   "scene-voice",
+   "scene-timing",
+   "plan-shots",
+   "job",
+   "modal-request",
+   "cue",
+   "film",
+   "qc",
+   "shot-score",
+   "episodes",
+   "film-score"
+  ],
+  "step_stage": {
+   "bundle": [
+    "publish",
+    "G6"
+   ],
+   "episodes_approve": [
+    "watch",
+    "G5"
+   ],
+   "plan_review": [
+    "film",
+    "G4"
+   ],
+   "rights_clearance": [
+    "publish",
+    "G6"
+   ]
+  },
+  "waits": {
+   "accepted": "",
+   "adherence_review": "root",
+   "cue": "",
+   "episodes_approve": "owner",
+   "estimate_hold": "operator",
+   "owner_changes": "operator",
+   "owner_review": "owner",
+   "paper_edit": "operator",
+   "plan_review": "reviewer",
+   "qc": "",
+   "qc_fix": "operator",
+   "scene_film": "",
+   "scene_ready": "",
+   "stills_pick": "owner",
+   "timing": "",
+   "title_episodes_score": "",
+   "title_film": "",
+   "title_film_score": "",
+   "title_film_score_low": "owner",
+   "title_qc": "",
+   "title_qc_fix": "operator",
+   "voice": "operator"
+  }
+ },
+ "pack_shas": {
+  "classic-literature": "624668872a2b2f1de1793a9ab4967d0ccd32bfe9c929956e760a99ba8de06581",
+  "fable": "882d5924acd7415503e3fdd8786a4fb0462e3d43bfbd00ef5b628068db88b12b",
+  "history": "583996eed76c4edc1f3fe65e8777f4dd6d508f3cc0a63c905aea7d03e58ca6b8",
+  "interview-prep": "a03de4747c2c98c3c72412aaa3f29854e0f09733918190dcfc607526bf761865",
+  "science-explainer": "6571e5640730a191d65eb9233dababb8cb3cd6c22127cf3188828de9124ad807"
+ },
+ "quote": {
+  "series-tides": {
+   "complete": false,
+   "credits": 1080,
+   "langs": [
+    {
+     "ai_translation": false,
+     "credits": 1080,
+     "label": null,
+     "lang": "en",
+     "role": "source"
+    }
+   ],
+   "missing": [
+    "the spoken en closing",
+    "film figure: not priced until timing is measured (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002; their GPU cost is not counted)"
+   ],
+   "sha256": null
+  },
+  "text-giant": {
+   "complete": false,
+   "credits": 1210,
+   "langs": [
+    {
+     "ai_translation": false,
+     "credits": 1210,
+     "label": null,
+     "lang": "en",
+     "role": "source"
+    }
+   ],
+   "missing": [
+    "the spoken en closing",
+    "film figure: not priced until timing is measured (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002; their GPU cost is not counted)"
+   ],
+   "sha256": null
+  },
+  "thakurda": {
+   "complete": false,
+   "credits": 1414,
+   "langs": [
+    {
+     "ai_translation": false,
+     "credits": 1414,
+     "label": null,
+     "lang": "bn",
+     "role": "source"
+    },
+    {
+     "ai_translation": true,
+     "credits": null,
+     "label": "AI translation",
+     "lang": "en",
+     "role": "translation",
+     "status": "pending_p4"
+    }
+   ],
+   "missing": [
+    "the spoken bn closing",
+    "the en text (the AI translation, P4): its credits are not quoted",
+    "film figure: not priced until timing is measured (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002; their GPU cost is not counted)"
+   ],
+   "sha256": "8f3473f46151de235218a29fb66dab5a9554ac5b39815cd359d291663961ac97"
+  },
+  "thakurda-bnen": {
+   "complete": false,
+   "credits": 2847,
+   "langs": [
+    {
+     "ai_translation": false,
+     "credits": 1414,
+     "label": null,
+     "lang": "bn",
+     "role": "source"
+    },
+    {
+     "ai_translation": true,
+     "credits": 1433,
+     "label": "AI translation",
+     "lang": "en",
+     "role": "translation"
+    }
+   ],
+   "missing": [
+    "the spoken bn closing",
+    "film figure: not priced until timing is measured (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002; their GPU cost is not counted)"
+   ],
+   "sha256": "d78250cfb19b6026ee10606bfe843a6c6468cf6895cc8c0b5f4bb25c9817ec43"
+  },
+  "the-selfish-giant": {
+   "complete": false,
+   "credits": 1191,
+   "langs": [
+    {
+     "ai_translation": false,
+     "credits": 1191,
+     "label": null,
+     "lang": "en",
+     "role": "source"
+    }
+   ],
+   "missing": [
+    "the spoken en closing",
+    "film figure: not priced until timing is measured (film-01: no shot plan meets R1-R3 and R12 in scene(s) f01s001, f01s002; their GPU cost is not counted)"
+   ],
+   "sha256": "75178340f341f82386ebf2356895893b5712381b9ca0c9c8ecc059e5b1f120d5"
+  }
+ },
+ "reel": {
+  "caption_default_emoji": "Why Rich People Never Rest 📖\n\nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \ntail tail tail tail tail\n\n#earnalism #learnalism #theearnalism #garden\n\nAI-generated visuals and narration.",
+  "caption_plain": "Why Rich People Never Rest 📖\n\nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \ntail tail tail tail tail\n\n#earnalism #learnalism #theearnalism\n\nAI-generated visuals and narration.",
+  "caption_tagged": "Why Rich People Never Rest 🌸\n\nA quiet garden wakes 🌸 and the children come back.\nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \nword word word word word word word word word word \ntail tail tail tail tail\n\n#earnalism #learnalism #theearnalism #garden #spring\n\nAI-generated visuals and narration.",
+  "disclosure": {
+   "caption": "AI-generated visuals and narration.",
+   "meta": "Illustrations and narration are AI-generated (Earnalism).",
+   "metadata_argv": [
+    "-metadata",
+    "comment=Illustrations and narration are AI-generated (Earnalism).",
+    "-metadata",
+    "description=Illustrations and narration are AI-generated (Earnalism)."
+   ]
+  },
+  "shot_list": [
+   {
+    "id": "shot-01",
+    "line": "Why rich people never rest",
+    "seconds": 5.041666,
+    "shot": 1
+   },
+   {
+    "id": "shot-02",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 2
+   },
+   {
+    "id": "shot-03",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 3
+   },
+   {
+    "id": "shot-04",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 4
+   },
+   {
+    "id": "shot-05",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 5
+   },
+   {
+    "id": "shot-06",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 6
+   },
+   {
+    "id": "shot-07",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 7
+   },
+   {
+    "id": "shot-08",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 8
+   },
+   {
+    "id": "shot-09",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 9
+   },
+   {
+    "id": "shot-10",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 10
+   },
+   {
+    "id": "shot-11",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 11
+   },
+   {
+    "id": "shot-12",
+    "line": "tail tail tail tail tail",
+    "seconds": 3.041666,
+    "shot": 12
+   }
+  ],
+  "shot_list_120": [
+   {
+    "id": "shot-01",
+    "line": "Why rich people never rest",
+    "seconds": 5.041666,
+    "shot": 1
+   },
+   {
+    "id": "shot-02",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 2
+   },
+   {
+    "id": "shot-03",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 3
+   },
+   {
+    "id": "shot-04",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 4
+   },
+   {
+    "id": "shot-05",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 5
+   },
+   {
+    "id": "shot-06",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 6
+   },
+   {
+    "id": "shot-07",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 7
+   },
+   {
+    "id": "shot-08",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 8
+   },
+   {
+    "id": "shot-09",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 9
+   },
+   {
+    "id": "shot-10",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 10
+   },
+   {
+    "id": "shot-11",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 11
+   },
+   {
+    "id": "shot-12",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 12
+   },
+   {
+    "id": "shot-13",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 13
+   },
+   {
+    "id": "shot-14",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 14
+   },
+   {
+    "id": "shot-15",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 15
+   },
+   {
+    "id": "shot-16",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 16
+   },
+   {
+    "id": "shot-17",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 17
+   },
+   {
+    "id": "shot-18",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 18
+   },
+   {
+    "id": "shot-19",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 19
+   },
+   {
+    "id": "shot-20",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 20
+   },
+   {
+    "id": "shot-21",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 21
+   },
+   {
+    "id": "shot-22",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 22
+   },
+   {
+    "id": "shot-23",
+    "line": "word word word word word word word word word word ",
+    "seconds": 5.041666,
+    "shot": 23
+   },
+   {
+    "id": "shot-24",
+    "line": "tail tail tail tail tail",
+    "seconds": 2.541666,
+    "shot": 24
+   }
+  ]
+ },
+ "waiting": {
+  "thakurda-bnen": [
+   {
+    "gate": "G5",
+    "lang": null,
+    "next": "film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\.",
+    "stage": "watch",
+    "waiting": {
+     "gate": "G5",
+     "next": "film-01: the owner watches the whole film (film/film-01/film-01.mp4), its episode names and markers (film/film-01/film.episodes.json), the shot and episode score reports (episode score 100/100) and the spend, then approves the title once: python3 -m eav.cli episodes --root <ROOT> --film 1 --approve --by <owner> --quote \"<the owner's words>\".",
+     "on": "owner",
+     "stage": "watch"
+    },
+    "waiting_on": "owner"
+   },
+   {
+    "gate": "G5",
+    "lang": "en",
+    "next": "en\\ \\(AI\\ translation\\):\\ film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 80/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>/langs/en\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\.",
+    "stage": "watch",
+    "waiting": {
+     "gate": "G5",
+     "lang": "en",
+     "next": "en (AI translation): film-01: the owner watches the whole film (film/film-01/film-01.mp4), its episode names and markers (film/film-01/film.episodes.json), the shot and episode score reports (episode score 80/100) and the spend, then approves the title once: python3 -m eav.cli episodes --root <ROOT>/langs/en --film 1 --approve --by <owner> --quote \"<the owner's words>\".",
+     "on": "owner",
+     "stage": "watch"
+    },
+    "waiting_on": "owner"
+   },
+   {
+    "gate": "G6",
+    "lang": null,
+    "next": "Every\\ scene\\ is\\ accepted:\\ the\\ operator\\ bundles\\ the\\ audio\\ \\(python3\\ \\-m\\ eav\\.cli\\ bundle\\-audio\\ \\-\\-root\\ <ROOT>\\ \\-\\-out\\ <ROOT>/maison/bundle\\ \\.\\.\\.;\\ references/publishing\\.md\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make",
+    "stage": "publish",
+    "waiting": {
+     "gate": "G6",
+     "next": "Every scene is accepted: the operator bundles the audio (python3 -m eav.cli bundle-audio --root <ROOT> --out <ROOT>/maison/bundle ...; references/publishing.md); nothing is staged or published by make",
+     "on": "operator",
+     "stage": "publish"
+    },
+    "waiting_on": "operator"
+   },
+   {
+    "gate": "G6",
+    "lang": "en",
+    "next": "en\\ \\(AI\\ translation\\):\\ Every\\ scene\\ is\\ accepted:\\ the\\ operator\\ bundles\\ the\\ audio\\ \\(python3\\ \\-m\\ eav\\.cli\\ bundle\\-audio\\ \\-\\-root\\ <ROOT>/langs/en\\ \\-\\-out\\ <ROOT>/langs/en/maison/bundle\\ \\.\\.\\.;\\ references/publishing\\.md\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make",
+    "stage": "publish",
+    "waiting": {
+     "gate": "G6",
+     "lang": "en",
+     "next": "en (AI translation): Every scene is accepted: the operator bundles the audio (python3 -m eav.cli bundle-audio --root <ROOT>/langs/en --out <ROOT>/langs/en/maison/bundle ...; references/publishing.md); nothing is staged or published by make",
+     "on": "operator",
+     "stage": "publish"
+    },
+    "waiting_on": "operator"
+   },
+   {
+    "gate": "G6",
+    "lang": null,
+    "next": "The\\ owner\\ completes\\ and\\ approves\\ maison/audiovisual\\-clearance\\-evidence\\.draft\\.json\\ \\(territories,\\ terms,\\ text\\ and\\ cover\\ licences\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make",
+    "stage": "publish",
+    "waiting": {
+     "gate": "G6",
+     "next": "The owner completes and approves maison/audiovisual-clearance-evidence.draft.json (territories, terms, text and cover licences); nothing is staged or published by make",
+     "on": "owner",
+     "stage": "publish"
+    },
+    "waiting_on": "owner"
+   }
+  ],
+  "the-selfish-giant": [
+   {
+    "gate": "G5",
+    "lang": null,
+    "next": "film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\.",
+    "stage": "watch",
+    "waiting": {
+     "gate": "G5",
+     "next": "film-01: the owner watches the whole film (film/film-01/film-01.mp4), its episode names and markers (film/film-01/film.episodes.json), the shot and episode score reports (episode score 100/100) and the spend, then approves the title once: python3 -m eav.cli episodes --root <ROOT> --film 1 --approve --by <owner> --quote \"<the owner's words>\".",
+     "on": "owner",
+     "stage": "watch"
+    },
+    "waiting_on": "owner"
+   },
+   {
+    "gate": "G6",
+    "lang": null,
+    "next": "Every\\ scene\\ is\\ accepted:\\ the\\ operator\\ bundles\\ the\\ audio\\ \\(python3\\ \\-m\\ eav\\.cli\\ bundle\\-audio\\ \\-\\-root\\ <ROOT>\\ \\-\\-out\\ <ROOT>/maison/bundle\\ \\.\\.\\.;\\ references/publishing\\.md\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make",
+    "stage": "publish",
+    "waiting": {
+     "gate": "G6",
+     "next": "Every scene is accepted: the operator bundles the audio (python3 -m eav.cli bundle-audio --root <ROOT> --out <ROOT>/maison/bundle ...; references/publishing.md); nothing is staged or published by make",
+     "on": "operator",
+     "stage": "publish"
+    },
+    "waiting_on": "operator"
+   },
+   {
+    "gate": "G6",
+    "lang": null,
+    "next": "The\\ owner\\ completes\\ and\\ approves\\ maison/audiovisual\\-clearance\\-evidence\\.draft\\.json\\ \\(territories,\\ terms,\\ text\\ and\\ cover\\ licences\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make",
+    "stage": "publish",
+    "waiting": {
+     "gate": "G6",
+     "next": "The owner completes and approves maison/audiovisual-clearance-evidence.draft.json (territories, terms, text and cover licences); nothing is staged or published by make",
+     "on": "owner",
+     "stage": "publish"
+    },
+    "waiting_on": "owner"
+   }
+  ]
+ }
+}

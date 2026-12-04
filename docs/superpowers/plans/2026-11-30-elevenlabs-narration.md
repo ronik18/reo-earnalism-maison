@@ -479,3 +479,11 @@ Run titles serially. Before each title:
 - **Q2. বিচারক.** (a) The approved Subhajit-only take as it is (0 credits), or (b) annotate and re-voice only its dialogue with the character voices (about 1,500 credits). Either way it replaces the live Parler audio only after you approve the replace step.
 - **Q3. English titles.** Sakshi alone (proposed), or also audition English character voices (about 1,000 credits, next cycle)?
 - **Q4. Order.** Cheapest first, prominence as the tie-breaker: The Selfish Giant and ঠাকুর্দ্দা first, … সমাপ্তি last this month; প্রতিহিংসা, অতিথি, The Hungry Stone and মেঘ ও রৌদ্র after 23 Dec. Keep it, or name titles to move up?
+
+## Addendum, 1 Dec 2026: findings from Task 3 on real data
+
+- **বিচারক's `0bca7520` fails the new gate** (52.7/100: 16 redo and 5 listen units). It is also not film-01's current narration (that is the Parler job `narration-film-01-r4`). So বিচারক needs a **full new v2 narration job**, not only a dialogue re-voice. Credit estimate: about 17,000 (14,956 characters x 1.12 + 60, plus the 10% redo reserve), not the 1,500 planned.
+- **The Selfish Giant's `db5b38b5` scores 33.2** under the gate and v1 has no redo route, so it is re-imported as v2, as the plan already assumed.
+- **Credit impact (this cycle):** the plan's 11 titles use about 288,600 of the 321,600 credits left until the reset, plus about 1,900 for the audition. বিচারক's full job adds about 17,000, which does not fit above the 15,000-credit floor. **Ruling: বিচারক goes in after the reset, or সমাপ্তি (the last title this cycle) moves to after the reset. The owner picks when the order is presented.**
+- **Import does not score.** After `import-take --manifest`, run `eav score <job> --root R`.
+- **Redo route for ElevenLabs:** `eleven reserve --redo <take_id>=owner:score-<categories>`, then `import-take --manifest ... --redo-of <job>`. `score --redo` refuses ElevenLabs jobs.

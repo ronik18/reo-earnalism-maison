@@ -39,6 +39,12 @@ shared file, a provider job or a release, and updates its own row when its lane 
   `production/audiovisual/allowance-ledger.json`) before `orchestrate --run`, and commit and push the ledger right
   after; `orchestrate --run` prints this reminder whenever it reserved Colab CU.
 - **ElevenLabs.** Only the integration line, for narration. The audiovisual lane asks before generating any voice.
+  `make` only writes the order file `make/narration/order-NNN.json` (schema `eav.narration-order/1`) with its
+  `order-NNN.sha256` sidecar and waits; the integration line alone runs `eleven reserve --order <file>`, issue,
+  generate, settle and `import-take`, never past the order's `max_credits`; `make` never reserves, issues, settles or
+  imports. `eleven reserve --order` refuses on any mismatch with the sidecar, plan, title, edition, language, take, round
+  or redo reason, and every row it writes carries `order_sha256`. A sidecar with no order file is an unreadable order:
+  `make` waits for root to remove it.
 - **Ledger.** `production/audiovisual/allowance-ledger.json` exists on both lines. On merge, keep the **union of
   entries**, never one side's file. A job id appears once; when both sides hold the same id, keep the settled state.
 - **Render / Neon / Cloudflare.** Only the integration line deploys or changes provider settings, and only with the
@@ -92,3 +98,27 @@ Owner confirmed on 29 Nov in the integration session: "Yes, merge it after #85".
   narration plan's Tasks 2-4), so films need no second generation. The Eleven v4 passage route (`import-take`)
   stays for titles that use it. The film-estimate hold, 1 candidate per shot, shorter shots and the R1 minimum
   apply to every film.
+
+## Episodic films (owner, 30 Nov 2026: "Go with 'Episode markers on one film per title'")
+
+Recorded 1 Dec 2026 (episodic films design §9, `docs/superpowers/specs/2026-11-30-episodic-films-design.md`; plan
+`docs/superpowers/plans/2026-12-01-episodic-films.md`).
+- **Paid film runs are paused.** Owner answer 2, "Switch now" (recorded: "paid film runs under the 29 Nov films plan
+  pause, and anything that fits is reused."). No paid film stage runs under
+  `docs/superpowers/plans/2026-11-29-films-for-live-titles.md`, and no title starts its paid stages under the episodic
+  plan, until the episodic pilot (plan Task 21) is owner-approved. Reuse at 0 CU (`eav adopt`) is allowed where an
+  approved shot plan matches.
+- **Adherence review records: root writes, the audiovisual lane reads.** Owner answer 4, "Yes, count it" (recorded: "a
+  Claude review of each image against the story text counts in the shot score."). `orchestrate` (audiovisual lane)
+  writes the contact sheets and `quality/shots/review-request-<job>-<k>.json`; only the root session writes
+  `quality/shots/review-<job>-<k>.json`; the audiovisual lane only reads them (design §7.2.4). Files travel by the
+  branches' normal merge, and root tells the audiovisual lane when a review has landed.
+- **The episode cue list contract** is `contracts/film-episodes.schema.json` (`earnalism.audiovisual-film-episodes.v1`)
+  with its golden example and cases beside it. Root owns it; eav writes to it, library validates it, the player reads it.
+
+## Audiovisual make P5 hand-offs (owner requests R15, R16)
+
+- **Rubric report and promo drafts: the audiovisual lane's.** `make/review/rubric-<film>.json` and `make/promo/<lang>/draft-NNN/` are written by `eav make`; the lane edits `eav/rubric.py`, `eav/promo.py` and `eav/makereview.py`. The rubric is a proposal: the owner sees its items (R16) before it binds a real title.
+- **Waiver: owner only.** `eav make-review --slot rubric` records `make/rubric_waived` for a waivable item of exactly one report sha256; `make` never runs it or writes its events. A `label.*` item is never waivable.
+- **Promo review: per language.** `eav make-review --slot promo --lang L` records `make/promo_reviewed` bound to that draft manifest; one owner review per language blocks G6 and is not inherited.
+- **Drafts stay local.** Contract: `contracts/promo-draft.md` (R14). One draft set per film, named by film index: a single-film title's set stays at the top of `draft-NNN/`, a title of several films has `draft-NNN/film-NN/` per film under one manifest and one owner review per language. Any upload, staging or post of a draft is root's provider step after G6.

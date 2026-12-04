@@ -9,6 +9,8 @@ import {
   savePlayMode,
   handoverStart,
   hostMove,
+  releaseMove,
+  adoptsAnchor,
   handoverProceeds,
   islandView,
   type Mode,
@@ -118,6 +120,21 @@ test("hostMove: the island moves only when it is not already where the mode puts
   assert.equal(hostMove("release", { inPersistent: true, atAnchor: false }), "to_anchor");
   assert.equal(hostMove("release", { inPersistent: false, atAnchor: true }), "none");
   assert.equal(hostMove("continue_existing", { inPersistent: false, atAnchor: true }), "none");
+});
+
+test("releaseMove: Film goes back to the play page's place in <main>, never stays in the mini player (final review I1)", () => {
+  assert.equal(releaseMove({ anchorConnected: true, atAnchor: false }), "to_anchor");
+  assert.equal(releaseMove({ anchorConnected: true, atAnchor: true }), "none");
+  // The place was removed by a soft navigation and no new one was handed over: fall back to <main>, not "none".
+  assert.equal(releaseMove({ anchorConnected: false, atAnchor: false }), "to_main");
+});
+
+test("adoptsAnchor: back on the play page, the running story takes only its own story's new place", () => {
+  const boot = { edition_id: "e1", edition_revision_id: "r1" };
+  assert.equal(adoptsAnchor(boot, { editionId: "e1", revisionId: "r1" }), true);
+  assert.equal(adoptsAnchor(boot, { editionId: "e2", revisionId: "r1" }), false);
+  assert.equal(adoptsAnchor(boot, { editionId: "e1", revisionId: "r0" }), false);
+  assert.equal(adoptsAnchor(boot, undefined), false);
 });
 
 test("handoverProceeds: a screen-off switch needs an exact place; a manual switch always proceeds", () => {

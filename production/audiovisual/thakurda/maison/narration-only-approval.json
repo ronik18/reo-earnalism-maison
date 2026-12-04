@@ -1,22 +1,45 @@
 {
-  "schema": "earnalism.narration-only-approval.v1",
-  "edition_slug": "thakurda",
-  "jobs": [
-    {
-      "job_id": "narration-90d5e987",
-      "takes_set_sha256": "9a4960843607933425eb1ce307ff1602f70e89ae42e76bf075bad3e60116db4a",
-      "score": 97.9
-    }
-  ],
-  "narration_approval": {
-    "quote": "Approve all",
-    "recorded_in": "docs/OWNER_TASKS.md"
-  },
-  "release_decision": {
-    "quote": "Go with second",
-    "option": "bundle-audio has a narration-only mode, without the background music, so Listen could go out sooner; that changes the order the toolkit enforces",
-    "recorded_in": "docs/OWNER_TASKS.md"
-  },
-  "by": "owner (Earnalism)",
-  "at": "2026-11-29"
+ "schema": "earnalism.narration-only-approval.v2",
+ "edition_slug": "thakurda",
+ "jobs": [
+  {
+   "job_id": "narration-elevenlabs-4c5a4e84",
+   "takes_set_sha256": "148e3eb40c9647aa2240fcdb7b7917576be228f3c2f538cb8cd38ee66b76480d",
+   "score": 74.1
+  }
+ ],
+ "engine": "elevenlabs",
+ "voices": {
+  "female-1": "bAflOx3qWJ0dSskWpOUH",
+  "male-1": "2jEx4hVYePE2ZcBrZfqj",
+  "male-2": "713Bv3p3NNV0DJn7YgBo",
+  "narrator": "j5PhP1QJv2DvlhRv3mEv"
+ },
+ "score_bed": {
+  "route": "ace-step:music-8e657e0c",
+  "score_sha256": {
+   "56704ee3-26a0-4fce-8770-29e0b0d76069": "289420e210d9123e18ab2f311398d5b9d9454cab3c0883b5d70c2965d1698e35"
+  }
+ },
+ "frames": {
+  "title": "8a7e9a50b27bd692b6fa5ed3c859d542716a2447a0ea6f0b3d5e947262f32c02",
+  "author": "0f97258ace714d5d1da3e90edfb4888489809de6205a726efa8cce7a7d97c533",
+  "closing": "3baeae467612eae746560700d4bc2de5f517c13f9d7da8bdafab75a2d089436c"
+ },
+ "owner_listen": {
+  "listened_in_full": true,
+  "review_item": "owner chat, 2 Dec 2026: the themed scored review mix was sent to the owner as a file and approved",
+  "file_sha256": "93fc8a87e41dd312e982e74ba00d984c53ecd9af7da3a8f238a88f23a6e38b85"
+ },
+ "narration_approval": {
+  "quote": "Themed mix approved, build the bundle.",
+  "recorded_in": "docs/OWNER_TASKS.md"
+ },
+ "by": "owner (Earnalism)",
+ "at": "2026-12-02",
+ "release_decision": {
+  "quote": "Quiet bed throughout",
+  "option": "ElevenLabs narration plan answers, 30 Nov 2026: the before-film audiobook with a continuous ducked score under the narration. This record releases nothing: bundling, clearance, staging and publishing each stay on the owner's word.",
+  "recorded_in": "docs/OWNER_TASKS.md"
+ }
 }

@@ -15,6 +15,7 @@ track). Without one the DEFAULT_ROOM_TONE is used.
 """
 import json
 import math
+import re
 import zipfile
 from pathlib import Path
 
@@ -61,7 +62,7 @@ def job_units(job: dict, unit_texts=None) -> tuple:
             if unit_texts is not None:
                 try:
                     texts = unit_texts(data.get("target") or c.get("target")) or {}
-                except Exception:   # a title without a readable plan: rows without text
+                except (OSError, ValueError, KeyError):   # a title without a readable plan: rows without text
                     texts = {}
             for sc in data.get("scenes") or []:
                 for u in sc.get("units") or []:
@@ -143,3 +144,164 @@ def room_tone(summary, root=None, track=None, rate=None) -> dict:
         return dict(DEFAULT_ROOM_TONE, dbfs=_dbfs(_span(track, rate, rt["span_s"])),
                     source={"track_span_s": list(rt["span_s"])})
     raise ValueError(f"room_tone {rt!r} gives neither dbfs, a file nor a span_s")
+
+
+def take_track(units: list, rows: dict, wav_dir, out: Path, room: dict) -> list:
+    """The film/Listen track of an ElevenLabs v2 job (review I1): its unit WAVs in order, one continuous take.
+    Inside a take the units abut sample for sample (the take's own pauses). Where a unit edge is a take edge
+    (row `edges`), the take's edge silence is cut back to passages.EDGE_KEEP_S of the audible speech with room
+    tone laid under it, so no raw edge or digital zero remains; after the unit come row `gap_after` ms of room
+    tone (a §7 punctuation seam between two takes, TAKE_SCENE_PAUSE_MS after a scene). Room tone is
+    narration_join.room_tone at `room` (dbfs, fade_ms, smooth_ms), seeded per unit (expressive.gap_seed).
+    Writes `out` (mono, retime.SR) and returns [{"unit_key", "start", "end"}] in seconds, as film.narration_track."""
+    import numpy as np
+    from . import expressive, film, narration_join, passages, retime
+    if not units:
+        raise ValueError("no units")
+    sr, keep = retime.SR, int(round(passages.EDGE_KEEP_S * retime.SR))
+
+    def tone(n, key):   # exactly n samples (room_tone's smoothing kernel can outgrow a very short n)
+        return np.asarray(narration_join.room_tone(n, sr, room["dbfs"], expressive.gap_seed(key),
+                                                   room.get("fade_ms", 10), room.get("smooth_ms", 0.5)),
+                          dtype=np.float32)[:n]
+    parts, timing, t = [], [], 0
+    for i, u in enumerate(units):
+        k = u["unit_key"]
+        row = rows.get(k) or {}
+        x = retime.read(film.unit_wav(wav_dir, k))
+        edges = row.get("edges") or {}
+        a, b = passages._bounds(x)
+        lo = max(0, a - keep) if edges.get("head") else 0
+        hi = min(len(x), b + keep) if edges.get("tail") else len(x)
+        piece = x[lo:hi].copy()
+        if edges.get("head") and a > lo:
+            piece[:a - lo] += tone(a - lo, f"{k}:head")
+        if edges.get("tail") and hi > b:
+            piece[b - lo:] += tone(hi - b, f"{k}:tail")
+        timing.append({"unit_key": k, "start": round(t / sr, 6), "end": round((t + len(piece)) / sr, 6)})
+        parts.append(piece)
+        t += len(piece)
+        if i < len(units) - 1:
+            n = int(round((row.get("gap_after") or {}).get("ms", 0) / 1000 * sr))
+            if n > 0:
+                parts.append(tone(n, f"{k}:gap"))
+                t += n
+    retime.write(Path(out), np.concatenate(parts))
+    return timing
+
+
+def manifest_data(path):
+    """A take manifest's document (v1 or v2), or None when it cannot be read."""
+    return _manifest(path)
+
+
+# ---------------------------------------------------------------- the score gate on an ElevenLabs job (Task 3)
+def voicecheck_ok(vc) -> bool:
+    """A take's voicecheck as the gate reads it (ruling 30 Nov): it passes when no check failed, or the owner
+    accepted it after listening; `pass` None (the words check did not run) with no failure passes. A take with no
+    voicecheck record is unchecked: it does not pass."""
+    if not isinstance(vc, dict):
+        return False
+    if vc.get("accepted"):
+        return True
+    if vc.get("failures") or vc.get("pass") is False:
+        return False
+    return vc.get("pass") is True or (vc.get("pass") is None and vc.get("passed", True) is not False)
+
+
+def takes_in_use(manifests: list) -> dict:
+    """take_id -> the take (a frame too, marked "frame": its kind) of the v2 manifests oldest first: a redo job's take
+    replaces the one of its source with the same take id."""
+    out = {}
+    for m in manifests:
+        for t in m.get("takes") or []:
+            out[t["take_id"]] = t
+        for f in m.get("frames") or []:
+            out[f["take_id"]] = dict(f, frame=f.get("kind"))
+    return out
+
+
+def voicecheck_state(manifests: list) -> dict:
+    """{"takes": n checked, "failed": [{"take_id", "failures"}], "ran": the checks that ran on every take,
+    "words_not_run": take ids without the words check}: the voicecheck of the takes a v2 job uses now.
+    v1 manifests (one take per scene, no voicecheck) and Parler jobs give no takes: nothing to gate."""
+    taken = takes_in_use(manifests)
+    failed = [{"take_id": tid, "failures": list((t.get("voicecheck") or {}).get("failures") or [])
+               or ["not checked"]} for tid, t in taken.items() if not voicecheck_ok(t.get("voicecheck"))]
+    ran = [set((t.get("voicecheck") or {}).get("ran") or []) for t in taken.values()]
+    return {"takes": len(taken), "failed": failed,
+            "ran": sorted(set.intersection(*ran)) if ran else [],
+            "words_not_run": sorted(tid for tid, t in taken.items()
+                                    if "words" not in ((t.get("voicecheck") or {}).get("ran") or []))}
+
+
+_PAUSE_TAG = re.compile(r"\[\s*(short pause|long pause|pause)\s*\]", re.I)
+_ANY_TAG = re.compile(r"\[[^\[\]\n]*\]")
+
+
+def _nonspace(text: str) -> int:
+    return len("".join((text or "").split()))
+
+
+def _script_pauses(script: str) -> tuple:
+    """([characters of the book's text before each pause tag, ignoring spaces], the book characters in all)."""
+    out, n = [], 0
+    for part in re.split(r"(\[[^\[\]\n]*\])", script or ""):
+        if _PAUSE_TAG.fullmatch(part):
+            out.append(n)
+        elif not _ANY_TAG.fullmatch(part):
+            n += _nonspace(part)
+    return out, n
+
+
+def _inside(script_path, seq) -> set:
+    """The unit keys of seq ([(unit_key, text)] in the script's order) that hold a pause tag of the script strictly
+    inside their words. A tag between two units is the silence the cut splits at its middle: not an inner one.
+    Nothing when the script cannot be read or does not spell seq (the strict limit then applies)."""
+    try:
+        script = Path(script_path).read_text(encoding="utf-8")
+    except OSError:
+        return set()
+    at, total = _script_pauses(script)
+    if total != sum(_nonspace(t) for _, t in seq):
+        return set()
+    out, lo = set(), 0
+    for k, text in seq:
+        hi = lo + _nonspace(text)
+        if any(lo < p < hi for p in at):
+            out.add(k)
+        lo = hi
+    return out
+
+
+def pause_units(manifests: list, root, rows: dict, headings=()) -> set:
+    """The unit keys that may hold a longer inner silence (design §9: 4.0 s at a tagged pause or heading, else 2.5 s):
+    a [pause] / [short pause] / [long pause] tag inside the unit's words in its take script (v2: the takes' scripts,
+    a unit's segments in their takes; v1: the scene's script), or a unit that opens with one of the film's headings.
+    `rows` gives a v1 unit its text; root is the title root the manifests' paths are under."""
+    root, out = Path(root), set()
+    for m in manifests:
+        if m.get("schema") == V2:
+            by_unit = {u["unit_key"]: u for u in m.get("units") or []}
+            for t in m.get("takes") or []:
+                seq = []
+                for sp in t.get("spans") or []:
+                    u = by_unit.get(sp.get("unit_key"))
+                    segs = (u or {}).get("segments") or []
+                    if not (0 <= sp.get("segment", -1) < len(segs)):
+                        seq = None
+                        break
+                    seq.append((sp["unit_key"], segs[sp["segment"]]["text"]))
+                if seq:
+                    out |= _inside(root / t["script"], seq)
+        elif m.get("schema") == V1:
+            for sc in m.get("scenes") or []:
+                seq = [(u["unit_key"], (rows.get(u["unit_key"]) or {}).get("text")) for u in sc.get("units") or []]
+                if sc.get("script") and seq and all(t for _, t in seq):
+                    out |= _inside(root / sc["script"], seq)
+    heads = ["".join(h.split()) for h in headings or () if h and h.strip()]
+    for k, r in (rows or {}).items():
+        text = "".join((r.get("text") or "").split())
+        if text and any(text.startswith(h) for h in heads):
+            out.add(k)
+    return out

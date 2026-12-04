@@ -1,0 +1,55 @@
+{
+ "schema": "eav.quality/1",
+ "categories": {},
+ "lines": 12,
+ "minutes": 3.2,
+ "expressive": false,
+ "voice_medians": {
+  "narrator": {
+   "rate": 11.0,
+   "level": -22.0
+  }
+ },
+ "score": 74.0,
+ "flagged": [
+  {
+   "unit_key": "s01-001",
+   "voice": "narrator",
+   "chars": 120,
+   "rate": 11.0,
+   "flags": [
+    {
+     "category": "level",
+     "detail": "+8.5 dB jump from the previous line"
+    }
+   ],
+   "action": "listen"
+  },
+  {
+   "unit_key": "s01-002",
+   "voice": "narrator",
+   "chars": 120,
+   "rate": 11.0,
+   "flags": [
+    {
+     "category": "clipping",
+     "detail": "5 clipped samples"
+    }
+   ],
+   "action": "listen"
+  },
+  {
+   "unit_key": "s01-003",
+   "voice": "narrator",
+   "chars": 120,
+   "rate": 11.0,
+   "flags": [
+    {
+     "category": "edges",
+     "detail": "lead 1.1 s / trail 0.4 s"
+    }
+   ],
+   "action": "listen"
+  }
+ ]
+}

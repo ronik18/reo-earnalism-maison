@@ -1,9 +1,10 @@
 {
  "schema": "earnalism.audiovisual-gate-calibration.v1",
  "gate": "face",
+ "provenance": "28 Nov 2026, scene 14 v7: take f01s014-9p (the veiled mother, two pupils in her left eye) fails in 53 of 61 sampled frames (0-106, the owner's 0:51 is about frame 55); its start still pilot/v6/art/f01s014-9.png has the same double pupil (FLUX drew it, Wan kept it) and fails too; takes 12a, 13s, 13t, 14x and the scene's other picked stills raise nothing; the pale cyan LED of the original take 12a and of anchor-hem.png is a glow. False-positive sweep over 406 other stills and pilot takes of both titles (r9 candidates, pilot clips): see references/film-recipe.md. 28 Nov 2026 (hardening): the labelled scene 14 set references/calibration/scene14-labels.json (9p, 9q, start still 9 and Selfish Giant f01s002-2--c1 fail; the one-pupil still, 14y frames 66-70 and 9r frames 78-120 pass) is caught with no false alarm by these thresholds (eav calibrate, references/calibration/face-thresholds.json). Uncalibrated beyond that evidence.",
  "calibrated_on": "7c04f42b8ed6100695538248f45ac7a38196d03b638e4eded6099c9fe6d075ab",
  "labels": "references/calibration/scene14-labels.json",
- "code_sha256": "1c3b7124257686f2e8baac7b54964de6f1d9601a1f0d12793e0a8bd9d573e8c2",
+ "code_sha256": "1c5e9353313a4ec906b27028bd41180d6070fa8e8290b12952e880a0020f959c",
  "thresholds": {
   "step": 2,
   "sclera_max_sat": 70,

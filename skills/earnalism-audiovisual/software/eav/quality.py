@@ -51,6 +51,17 @@ DROPOUT_S = 1.6         # a silence this long inside a line (a pause no table as
 ABRUPT_END_DB = -28.0   # a take whose last frame is louder than this was cut mid-sound
 LEAD_S = 0.8            # more leading silence than this
 TRAIL_S = 1.5           # or more trailing silence than this
+# The limits that differ by engine (design 2026-11-30-elevenlabs-narration §9). An ElevenLabs take has no ~30 s
+# cut-off, and its tagged pauses ([pause], [long pause], a heading's pause) are silences the script asked for:
+# an inner silence over dropout_s is a fault, over dropout_tagged_s at a tagged pause or heading; its edges are
+# sliced at silence midpoints, so they run longer. Everything else (weights, QUALITY_MIN, the rate, level, clipping
+# and abrupt-end tests) is shared. Parler's numbers are the constants above, unchanged.
+ENGINE_LIMITS = {
+    "parler": {"truncation_cap_s": TRUNCATION_CAP_S, "dropout_s": DROPOUT_S, "dropout_tagged_s": DROPOUT_S,
+               "lead_s": LEAD_S, "trail_s": TRAIL_S},
+    "elevenlabs": {"truncation_cap_s": None, "dropout_s": 2.5, "dropout_tagged_s": 4.0,
+                   "lead_s": 1.2, "trail_s": 2.0},
+}
 
 
 def _load(path):
@@ -112,12 +123,17 @@ def _voice_of(row, info):
     return voice, heard
 
 
-def score_narration(units, wav_dir, voices, expressive: bool) -> dict:
+def score_narration(units, wav_dir, voices, expressive: bool, engine: str = "parler", pause_units=()) -> dict:
     """units: the job's unit rows in order (unit_key, text, voice, segments, segment_gaps_ms);
     wav_dir: a folder, a chunk group's folders or film.Takes (redone takes included); voices:
     cli._voices (unit_key -> voice, segments, segment_seconds, segment_gaps_ms), {} for a
-    single-voice job; expressive: measure as the expressive mix plays it (tidy + levelling)."""
+    single-voice job; expressive: measure as the expressive mix plays it (tidy + levelling);
+    engine: whose limits apply (ENGINE_LIMITS; an ElevenLabs job is measured raw); pause_units: the unit keys
+    whose script asks for a pause or that open a heading, which may hold the engine's longer tagged silence."""
     import numpy as np
+    if engine not in ENGINE_LIMITS:
+        raise ValueError(f"no quality limits for engine {engine!r} (known: {', '.join(ENGINE_LIMITS)})")
+    lim, pause_units = ENGINE_LIMITS[engine], set(pause_units or ())
     from .film import unit_wav
     from .narration_join import level_gain_db, segment_spans, tidy
     voices = voices or {}
@@ -176,7 +192,7 @@ def score_narration(units, wav_dir, voices, expressive: bool) -> dict:
             flags.append(("truncation", "no speech"))
         else:
             rate = r["chars"] / r["speech"]
-            if r["dur"] >= TRUNCATION_CAP_S:
+            if lim["truncation_cap_s"] is not None and r["dur"] >= lim["truncation_cap_s"]:
                 flags.append(("truncation", f"{r['dur']:.1f} s: at Parler's ~30 s cut-off"))
             ratio = rate / mv["rate"] if mv["rate"] else 1.0
             if r["chars"] >= RATE_MIN_CHARS and ratio > TRUNCATED_RATIO:
@@ -193,11 +209,14 @@ def score_narration(units, wav_dir, voices, expressive: bool) -> dict:
                 flags.append(("level", f"{r['level'] - prev['level']:+.1f} dB jump from the previous line"))
             if r["clip"] > CLIP_SAMPLES:
                 flags.append(("clipping", f"{r['clip']} clipped samples"))
-            if r["gap"] > DROPOUT_S:
-                flags.append(("dropout", f"{r['gap']:.1f} s silence inside the line"))
+            cap = lim["dropout_tagged_s"] if r["unit_key"] in pause_units else lim["dropout_s"]
+            if r["gap"] > cap:
+                flags.append(("dropout", f"{r['gap']:.1f} s silence inside the line"
+                              + ("" if engine == "parler" else f" (over {cap:.1f} s"
+                                 + (", a tagged pause or heading)" if r["unit_key"] in pause_units else ")"))))
             if r["last_frame_db"] > ABRUPT_END_DB:
                 flags.append(("abrupt_end", f"take ends at {r['last_frame_db']:.0f} dB (cut mid-sound)"))
-            if r["lead"] > LEAD_S or r["trail"] > TRAIL_S:
+            if r["lead"] > lim["lead_s"] or r["trail"] > lim["trail_s"]:
                 flags.append(("edges", f"lead {r['lead']:.1f} s / trail {r['trail']:.1f} s"))
             prev = r
         for c, _ in flags:
@@ -220,11 +239,13 @@ def score_narration(units, wav_dir, voices, expressive: bool) -> dict:
             "flagged": flagged}
 
 
-def apply_redo_history(result: dict, rounds: dict, pending: dict) -> dict:
+def apply_redo_history(result: dict, rounds: dict, pending: dict, max_rounds: int = MAX_REDO_ROUNDS,
+                       reason: str = None) -> dict:
     """The score's flagged lines with the record's redo history: rounds = unit_key -> redo rounds
     already made (imported redos plus pending redo jobs); pending = unit_key -> the pending redo
     job naming it. A redo line in a pending job keeps `redo` with `pending_redo` (never built
-    twice); a redo line past MAX_REDO_ROUNDS moves to `listen` ("redone 3 times"). Idempotent: the
+    twice); a redo line at max_rounds (default MAX_REDO_ROUNDS; an ElevenLabs job passes its take cap, eleven.REDO_ROUNDS)
+    moves to `listen` with `reason` (default "redone N times"). Idempotent: the
     action is derived from the line's flags again each time."""
     for f in result["flagged"]:
         f.pop("pending_redo", None)
@@ -235,9 +256,9 @@ def apply_redo_history(result: dict, rounds: dict, pending: dict) -> dict:
             continue
         if f["unit_key"] in pending:
             f["pending_redo"] = pending[f["unit_key"]]
-        elif f["redo_rounds"] >= MAX_REDO_ROUNDS:
+        elif f["redo_rounds"] >= max_rounds:
             f["action"] = "listen"
-            f["reason"] = f"redone {MAX_REDO_ROUNDS} times"
+            f["reason"] = reason or f"redone {max_rounds} times"
     return result
 
 

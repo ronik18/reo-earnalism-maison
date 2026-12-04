@@ -1,0 +1,25 @@
+--- a/contracts/api-contracts.md	2026-12-03 10:52:22.882731255 +0000
++++ b/contracts/api-contracts.md	2026-12-03 10:52:22.907650363 +0000
+@@ -74,6 +74,8 @@
+ 
+ Full audiovisual films are private R2 objects (progressive faststart MP4, owner decision 2026-11-24, cache policy `private_r2_film`). `grantMedia` for a `video` asset with `provider` r2 returns `transport` `r2_s3_presigned`, `content_type` `video/mp4`, a presigned GET of at most 120 seconds, `sha256`, `range_supported` true, `quality_kbps` null and `duration_ms`; when playback fails after the grant has expired, the player requests a fresh grant online and resumes at the same position. Captions come from `GET /content/video-captions/{asset_id}` (the video asset id): `text/vtt; charset=utf-8`, `Cache-Control: private, no-store, max-age=0`, `X-Content-Type-Options: nosniff`; 401 `authentication_required`, 404 `not_found` when no ready captions or no such video, 403 `rights_unavailable`/`entitlement_required` as for media grants, 503 `feature_disabled`. Service workers never cache film bytes, grants, captions or signed URLs.
+ 
++A film bundle unit of a derived language (an AI translation, never the source language) carries two further optional keys, both or neither: `language` (the language code of the film's narration and captions) and `ai_translation_label` (exactly `AI translation`). A unit without them is the source language's film and stays valid, so an older bundle still imports (additive field, no version bump; owner request R10, root applies). The importer refuses a unit with only one of the two keys, with a label other than `AI translation`, or with a label but a `language` equal to the revision's source language; it records both in the film's `media_assets` evidence, and a derived-language film is never published without the label being shown to the reader with the film. `eav bundle-film` refuses to bundle a derived-language film until this field is accepted, so the label cannot be lost.
++
+ Audio renditions are 48, 64 or 96 kbps: `MediaGrantInput.quality_kbps`, `MediaGrant.quality_kbps` and `AudioPreviewDescriptor.quality_kbps` accept 64 kbps for mono audiobook masters. The listener preference `audio_quality_kbps` stays 48 or 96; a 64 kbps asset is served as the one prepared rendition and does not change the preference.
+ 
+ Sentence timing: a `TimingMap` with `precision` `sentence` may carry several segments per `anchor_id`, each with an optional `sentence_index` (integer, zero-based, counted within that paragraph). Paragraph-precision maps omit it. Unmeasured sentences are never estimated.
+--- a/operations/management/commands/attach_audiovisual_film.py	2026-12-03 10:52:22.888767442 +0000
++++ b/operations/management/commands/attach_audiovisual_film.py	2026-12-03 10:52:22.907995284 +0000
+@@ -109,7 +109,10 @@
+ UNIT_KEYS = {"unit_id", "mp4", "vtt", "mp4_sha256", "vtt_sha256", "duration_ms", "bytes"}
+ TIMING_KEYS = {"timing", "timing_sha256"}  # optional, together: transition until every film is re-bundled with a map
+ EPISODE_KEYS = {"episodes", "episodes_sha256"}  # optional, together: the episode cue list (contracts/film-episodes.schema.json)
+-ROW_KEY_SETS = (UNIT_KEYS, UNIT_KEYS | TIMING_KEYS, UNIT_KEYS | EPISODE_KEYS, UNIT_KEYS | TIMING_KEYS | EPISODE_KEYS)
++LABEL_KEYS = {"language", "ai_translation_label"}  # optional, together: a derived language's film (owner request R10)
++AI_TRANSLATION_LABEL = "AI translation"
++ROW_KEY_SETS = tuple(UNIT_KEYS | extra for extra in (set(), TIMING_KEYS, EPISODE_KEYS, TIMING_KEYS | EPISODE_KEYS)
++                     for extra in (extra, extra | LABEL_KEYS))
+ MAX_FILM_BYTES = 1_073_741_824
+ MAX_VTT_BYTES = 1_048_576
+ MAX_MANIFEST_BYTES = 1_048_576

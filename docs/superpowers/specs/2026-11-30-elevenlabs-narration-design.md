@@ -176,7 +176,7 @@ Play story: Audio only now; Film | Audio only when the film is approved
 ### 5.1 Narrator voices and English tempo
 
 - **Bengali narrator:** Subhajit, `j5PhP1QJv2DvlhRv3mEv`, `eleven_v3`, default voice settings (as the approved sample). He narrates every Bengali title, including the seven whose `cast.json` names a female narrator. Those are all third-person tellings (rationales checked 30 Nov), so a male storyteller voice does not misgender a first-person speaker.
-- **English narrator:** Sakshi, `XdbTvfQSkW1sgZYKdZdF`, `eleven_v3`, with **`voice_settings.speed = 1.08`**.
+- **English narrator:** Sakshi, `XdbTvfQSkW1sgZYKdZdF`, `eleven_v3`, at the owner's chosen tempo **1.08 applied as `atempo` after recording** (owner, 1 Dec 2026; the connector exposes no `speed` setting for eleven_v3 or eleven_v4). The roster records it as `en.narrator.post.atempo = 1.08`. The "speed" reasoning below is superseded by this decision; `speed` is not used.
   - **Why speed and not atempo:**
     - `speed` re-synthesises the speech at the faster pace and keeps timbre, breaths and the model's own pauses natural.
     - `atempo` time-stretches the finished take, including its pauses and breaths, and can smear consonants.
@@ -204,7 +204,7 @@ Play story: Audio only now; Film | Audio only when the film is approved
    "bn": {"narrator": {"voice_id": "j5PhP1QJv2DvlhRv3mEv", "voice_name": "Subhajit – Grounded Bengali Storyteller", "settings": {}},
           "male":   [{"voice_id": "...", "voice_name": "...", "settings": {}}, {"voice_id": "...", "voice_name": "...", "settings": {}}],
           "female": [{"voice_id": "...", "voice_name": "...", "settings": {}}, {"voice_id": "...", "voice_name": "...", "settings": {}}]},
-   "en": {"narrator": {"voice_id": "XdbTvfQSkW1sgZYKdZdF", "voice_name": "Sakshi – Warm Bedtime Storyteller", "settings": {}, "post": {"atempo": "<owner pick from the tempo A/B: 1.05 | 1.08 | 1.12>"}},
+   "en": {"narrator": {"voice_id": "XdbTvfQSkW1sgZYKdZdF", "voice_name": "Sakshi – Warm Bedtime Storyteller", "settings": {}, "post": {"atempo": 1.08}},
           "male": [], "female": []}}
   ```
 
