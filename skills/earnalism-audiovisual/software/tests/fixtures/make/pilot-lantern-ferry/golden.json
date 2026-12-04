@@ -1,0 +1,1696 @@
+{
+ "schema": "eav.make-pilot/1",
+ "slug": "<SLUG>",
+ "langs": [
+  "en",
+  "bn"
+ ],
+ "legs": [
+  {
+   "leg": "mx",
+   "rows": 34
+  },
+  {
+   "leg": "text",
+   "rows": 3
+  },
+  {
+   "leg": "asr",
+   "rows": 7
+  }
+ ],
+ "transcript": [
+  {
+   "leg": "mx",
+   "stage": "setup",
+   "gate": null,
+   "waiting_on": "root",
+   "lang": null,
+   "next_pattern": "the\\ measured\\ rates\\ and\\ caps\\ \\(a\\ tmp\\ copy;\\ production's\\ is\\ never\\ written\\)",
+   "class": "setup",
+   "category": "setup:rates",
+   "acts": []
+  },
+  {
+   "leg": "mx",
+   "stage": "setup",
+   "gate": null,
+   "waiting_on": "root",
+   "lang": null,
+   "next_pattern": "the\\ Colab\\ per\\-title\\ cap\\ entry\\ \\(root's\\ config\\)",
+   "class": "setup",
+   "category": "setup:title-caps",
+   "acts": []
+  },
+  {
+   "leg": "mx",
+   "stage": "setup",
+   "gate": null,
+   "waiting_on": "operator",
+   "lang": null,
+   "next_pattern": "the\\ title's\\ logo\\ \\(a\\ stand\\-in\\ image\\)",
+   "class": "setup",
+   "category": "setup:orchestrate",
+   "acts": []
+  },
+  {
+   "leg": "mx",
+   "stage": "setup",
+   "gate": null,
+   "waiting_on": "operator",
+   "lang": null,
+   "next_pattern": "the\\ title's\\ end\\ card\\ \\(a\\ stand\\-in\\ image\\)",
+   "class": "setup",
+   "category": "setup:orchestrate",
+   "acts": []
+  },
+  {
+   "leg": "mx",
+   "stage": "setup",
+   "gate": null,
+   "waiting_on": "operator",
+   "lang": null,
+   "next_pattern": "the\\ title's\\ frames,\\ logo,\\ end\\ card,\\ Modal\\ route\\ and\\ parallelism\\ \\(hand\\-written\\ per\\ title\\)",
+   "class": "setup",
+   "category": "setup:orchestrate",
+   "acts": []
+  },
+  {
+   "leg": "mx",
+   "stage": "setup",
+   "gate": null,
+   "waiting_on": "root",
+   "lang": null,
+   "next_pattern": "the\\ fixture\\ ElevenLabs\\ roster\\ \\(a\\ copy;\\ the\\ real\\ one\\ is\\ never\\ read\\)",
+   "class": "setup",
+   "category": "setup:roster",
+   "acts": []
+  },
+  {
+   "leg": "mx",
+   "stage": "quote",
+   "gate": null,
+   "waiting_on": "owner",
+   "lang": null,
+   "next_pattern": "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|science\\-explainer>",
+   "class": "designed-gate",
+   "category": null,
+   "acts": [
+    {
+     "actor": "owner",
+     "what": "confirm treatment+style_pack",
+     "via": "cli",
+     "wrote": [
+      "production/audiovisual/<SLUG>/make/state.json",
+      "production/audiovisual/<SLUG>/record.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "quote",
+   "gate": null,
+   "waiting_on": "owner",
+   "lang": null,
+   "next_pattern": "The\\ owner\\ confirms\\ the\\ cast:\\ make\\ proposes\\ bn:\\ narrator\\ narrator;\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+   "class": "designed-gate",
+   "category": null,
+   "acts": [
+    {
+     "actor": "owner",
+     "what": "confirm cast",
+     "via": "cli",
+     "wrote": [
+      "production/audiovisual/<SLUG>/make/state.json",
+      "production/audiovisual/<SLUG>/record.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "quote",
+   "gate": null,
+   "waiting_on": "owner",
+   "lang": null,
+   "next_pattern": "The\\ owner\\ confirms\\ the\\ score\\ arc:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 2721894598,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+   "class": "designed-gate",
+   "category": null,
+   "acts": [
+    {
+     "actor": "owner",
+     "what": "confirm score_arc",
+     "via": "cli",
+     "wrote": [
+      "production/audiovisual/<SLUG>/make/state.json",
+      "production/audiovisual/<SLUG>/record.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "quote",
+   "gate": null,
+   "waiting_on": "operator",
+   "lang": null,
+   "next_pattern": "The\\ operator\\ writes\\ the\\ spoken\\ closing\\ words,\\ exactly\\ as\\ the\\ narrator\\ says\\ them,\\ as\\ \"closing\"\\ in\\ <ROOT>/orchestrate\\.json\\ \\(split\\-takes\\ never\\ invents\\ them;\\ \"title\"\\ and\\ \"author\"\\ there\\ too\\ when\\ the\\ source\\ does\\ not\\ name\\ them\\),\\ so\\ the\\ whole\\-run\\ quote\\ prices\\ them\\ before\\ the\\ owner\\ decides\\ it\\ \\(G2\\)",
+   "class": "hitm",
+   "category": "frames:closing",
+   "acts": [
+    {
+     "actor": "operator",
+     "what": "The operator writes the spoken closing words, exactly as the",
+     "via": "file",
+     "wrote": [
+      "production/audiovisual/<SLUG>/orchestrate.json"
+     ]
+    },
+    {
+     "actor": "operator",
+     "what": "closing",
+     "via": "file",
+     "wrote": []
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "quote",
+   "gate": "G2",
+   "waiting_on": "owner",
+   "lang": null,
+   "next_pattern": "The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+   "class": "designed-gate",
+   "category": null,
+   "acts": [
+    {
+     "actor": "owner",
+     "what": "G2",
+     "via": "cli",
+     "wrote": [
+      "production/audiovisual/<SLUG>/record.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "narration",
+   "gate": null,
+   "waiting_on": "root",
+   "lang": null,
+   "next_pattern": "Root\\ \\(the\\ integration\\ line\\)\\ voices\\ order\\ make/narration/order\\-001\\.json\\ \\(7\\ take\\(s\\),\\ at\\ most\\ 1368\\ credits\\):\\ python3\\ \\-m\\ eav\\.cli\\ eleven\\ reserve\\ \\-\\-ledger\\ <elevenlabs\\-ledger\\.json>\\ \\-\\-plan\\ <ROOT>/make/narration/takes\\-film\\-01/takes\\-plan\\.json\\ \\-\\-scripts\\ <scripts>\\ \\-\\-remaining\\ <credits\\ left>\\ \\-\\-order\\ <ROOT>/make/narration/order\\-001\\.json;\\ then\\ issue,\\ generate\\ and\\ settle\\ each\\ take,\\ and\\ python3\\ \\-m\\ eav\\.cli\\ import\\-take\\ film\\-01\\ \\-\\-root\\ <ROOT>\\ \\-\\-manifest\\ <ROOT>/make/narration/takes\\-film\\-01/takes\\-plan\\.json\\ \\-\\-scripts\\ <scripts>\\ \\-\\-audio\\ <audio>\\ \\-\\-engine\\ elevenlabs\\ \\-\\-model\\ eleven_v3\\ \\-\\-eleven\\-ledger\\ <elevenlabs\\-ledger\\.json>\\.\\ make\\ never\\ reserves,\\ issues,\\ settles\\ or\\ imports",
+   "class": "handoff-root",
+   "category": null,
+   "acts": [
+    {
+     "actor": "root",
+     "what": "order en 1",
+     "via": "stub",
+     "wrote": [
+      "eleven-audio-en/f01s001-t01.wav",
+      "eleven-audio-en/f01s001-t02.wav",
+      "eleven-audio-en/f01s002-t01.wav",
+      "eleven-audio-en/f01s002-t02.wav",
+      "eleven-audio-en/frame-author.wav",
+      "eleven-audio-en/frame-closing.wav",
+      "eleven-audio-en/frame-title.wav",
+      "production/audiovisual/allowance-ledger.json",
+      "production/audiovisual/allowance-ledger.json.lock",
+      "production/audiovisual/elevenlabs-ledger.json",
+      "production/audiovisual/elevenlabs-ledger.json.lock",
+      "production/audiovisual/<SLUG>/film/film-01/voice/takes/voicecheck-profile.narrator.json",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/pieces/f01s001-001#0.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/pieces/f01s001-002#0.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/pieces/f01s001-003#0.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/pieces/f01s001-004#0.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/pieces/f01s001-005#0.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/pieces/f01s002-001#0.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/pieces/f01s002-002#0.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/pieces/f01s002-003#0.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/pieces/f01s002-004#0.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/pieces/f01s002-005#0.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/pieces/f01s002-006#0.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/pieces/f01s002-007#0.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/pieces/f01s002-008#0.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/scripts/f01s001-t01.txt",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/scripts/f01s001-t02.txt",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/scripts/f01s002-t01.txt",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/scripts/f01s002-t02.txt",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/scripts/frame-author.txt",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/scripts/frame-closing.txt",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/scripts/frame-title.txt",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/take-manifest.json",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/takes/f01s001-t01.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/takes/f01s001-t02.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/takes/f01s002-t01.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/takes/f01s002-t02.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/takes/frame-author.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/takes/frame-closing.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/takes/frame-title.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/voicecheck/f01s001-t01.voicecheck.json",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/voicecheck/f01s001-t02.voicecheck.json",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/voicecheck/f01s002-t01.voicecheck.json",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/voicecheck/f01s002-t02.voicecheck.json",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/voicecheck/frame-author.voicecheck.json",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/voicecheck/frame-closing.voicecheck.json",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000/voicecheck/frame-title.voicecheck.json",
+      "production/audiovisual/<SLUG>/narration/narration-elevenlabs-00000000/f01s001-001.wav",
+      "production/audiovisual/<SLUG>/narration/narration-elevenlabs-00000000/f01s001-002.wav",
+      "production/audiovisual/<SLUG>/narration/narration-elevenlabs-00000000/f01s001-003.wav",
+      "production/audiovisual/<SLUG>/narration/narration-elevenlabs-00000000/f01s001-004.wav",
+      "production/audiovisual/<SLUG>/narration/narration-elevenlabs-00000000/f01s001-005.wav",
+      "production/audiovisual/<SLUG>/narration/narration-elevenlabs-00000000/f01s002-001.wav",
+      "production/audiovisual/<SLUG>/narration/narration-elevenlabs-00000000/f01s002-002.wav",
+      "production/audiovisual/<SLUG>/narration/narration-elevenlabs-00000000/f01s002-003.wav",
+      "production/audiovisual/<SLUG>/narration/narration-elevenlabs-00000000/f01s002-004.wav",
+      "production/audiovisual/<SLUG>/narration/narration-elevenlabs-00000000/f01s002-005.wav",
+      "production/audiovisual/<SLUG>/narration/narration-elevenlabs-00000000/f01s002-006.wav",
+      "production/audiovisual/<SLUG>/narration/narration-elevenlabs-00000000/f01s002-007.wav",
+      "production/audiovisual/<SLUG>/narration/narration-elevenlabs-00000000/f01s002-008.wav",
+      "production/audiovisual/<SLUG>/record.json",
+      "scripts-en-001/f01s001-t01.txt",
+      "scripts-en-001/f01s001-t02.txt",
+      "scripts-en-001/f01s002-t01.txt",
+      "scripts-en-001/f01s002-t02.txt",
+      "scripts-en-001/frames/author.txt",
+      "scripts-en-001/frames/closing.txt",
+      "scripts-en-001/frames/title.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "narration",
+   "gate": null,
+   "waiting_on": "root",
+   "lang": null,
+   "next_pattern": "Root\\ \\(the\\ integration\\ line\\)\\ voices\\ order\\ make/narration/order\\-002\\.json\\ \\(1\\ take\\(s\\),\\ at\\ most\\ 182\\ credits\\):\\ python3\\ \\-m\\ eav\\.cli\\ eleven\\ reserve\\ \\-\\-ledger\\ <elevenlabs\\-ledger\\.json>\\ \\-\\-plan\\ <ROOT>/make/narration/takes\\-film\\-01/takes\\-plan\\.json\\ \\-\\-scripts\\ <scripts>\\ \\-\\-remaining\\ <credits\\ left>\\ \\-\\-order\\ <ROOT>/make/narration/order\\-002\\.json;\\ then\\ issue,\\ generate\\ and\\ settle\\ each\\ take,\\ and\\ python3\\ \\-m\\ eav\\.cli\\ import\\-take\\ film\\-01\\ \\-\\-root\\ <ROOT>\\ \\-\\-manifest\\ <ROOT>/make/narration/takes\\-film\\-01/takes\\-plan\\.json\\ \\-\\-scripts\\ <scripts>\\ \\-\\-audio\\ <audio>\\ \\-\\-engine\\ elevenlabs\\ \\-\\-model\\ eleven_v3\\ \\-\\-eleven\\-ledger\\ <elevenlabs\\-ledger\\.json>\\ \\-\\-redo\\-of\\ narration\\-elevenlabs\\-00000000\\.\\ make\\ never\\ reserves,\\ issues,\\ settles\\ or\\ imports",
+   "class": "handoff-root",
+   "category": null,
+   "acts": [
+    {
+     "actor": "root",
+     "what": "order en 2",
+     "via": "stub",
+     "wrote": [
+      "eleven-audio-en/f01s001-t02.wav",
+      "production/audiovisual/allowance-ledger.json",
+      "production/audiovisual/elevenlabs-ledger.json",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000-u1/pieces/f01s001-004#0.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000-u1/pieces/f01s001-005#0.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000-u1/scripts/f01s001-t02.txt",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000-u1/take-manifest.json",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000-u1/takes/f01s001-t02.wav",
+      "production/audiovisual/<SLUG>/jobs/narration-elevenlabs-00000000-u1/voicecheck/f01s001-t02.voicecheck.json",
+      "production/audiovisual/<SLUG>/narration/narration-elevenlabs-00000000-u1/f01s001-004.wav",
+      "production/audiovisual/<SLUG>/narration/narration-elevenlabs-00000000-u1/f01s001-005.wav",
+      "production/audiovisual/<SLUG>/record.json",
+      "scripts-en-002/f01s001-t02.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "voice_listen",
+   "gate": "G3",
+   "waiting_on": "owner",
+   "lang": null,
+   "next_pattern": "The\\ owner\\ listens\\ to\\ the\\ narration\\ takes\\ of\\ narration\\-elevenlabs\\-00000000\\ and\\ records\\ the\\ approval\\ of\\ exactly\\ those\\ takes\\ \\(job\\ id\\ and\\ takes\\ digest\\ in\\ docs/OWNER_TASKS\\.md,\\ or\\ maison/narration\\-only\\-approval\\.json\\)",
+   "class": "designed-gate",
+   "category": null,
+   "acts": [
+    {
+     "actor": "owner",
+     "what": "G3",
+     "via": "file",
+     "wrote": [
+      "docs/OWNER_TASKS.md",
+      "production/audiovisual/<SLUG>/maison/narration-only-approval.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "lang": null,
+   "next_pattern": "Write\\ the\\ paper\\ edit\\ of\\ scene\\ f01s001\\ into\\ <ROOT>/film/film\\-01/shots/f01s001\\.input\\.json\\ \\(Claude\\ with\\ an\\ independent\\ reviewer;\\ python3\\ \\-m\\ eav\\.cli\\ \\-\\-help,\\ plan\\-shots;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001",
+   "class": "hitm",
+   "category": "paper-edit",
+   "acts": [
+    {
+     "actor": "operator",
+     "what": "Write the paper edit of scene f01s001 into <TMP>...",
+     "via": "file",
+     "wrote": [
+      "production/audiovisual/<SLUG>/film/film-01/shots/f01s001.input.json",
+      "production/audiovisual/<SLUG>/specs/world-bible.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "quote",
+   "gate": "G2",
+   "waiting_on": "owner",
+   "lang": null,
+   "next_pattern": "The\\ quote\\ changed\\ since\\ the\\ owner\\ decided\\ it\\ \\(film\\ 1\\ figure_usd\\ 3\\.3111\\ exceeds\\ the\\ decided\\ quote,\\ which\\ did\\ not\\ price\\ film\\ 1\\ \\(not\\ priced\\ until\\ timing\\ is\\ measured\\);\\ film\\ 1\\ figure_cu\\ 2\\.684\\ exceeds\\ the\\ decided\\ quote,\\ which\\ did\\ not\\ price\\ film\\ 1\\ \\(not\\ priced\\ until\\ timing\\ is\\ measured\\)\\);\\ The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+   "class": "designed-gate",
+   "category": null,
+   "acts": [
+    {
+     "actor": "owner",
+     "what": "G2",
+     "via": "cli",
+     "wrote": [
+      "production/audiovisual/<SLUG>/record.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "film",
+   "gate": "G4",
+   "waiting_on": "reviewer",
+   "lang": null,
+   "next_pattern": "python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>",
+   "class": "designed-gate",
+   "category": null,
+   "acts": [
+    {
+     "actor": "reviewer",
+     "what": "approve f01s001",
+     "via": "cli",
+     "wrote": [
+      "production/audiovisual/<SLUG>/film/film-01/shots/f01s001.av.md",
+      "production/audiovisual/<SLUG>/film/film-01/shots/f01s001.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "lang": null,
+   "next_pattern": "Write\\ the\\ paper\\ edit\\ of\\ scene\\ f01s002\\ into\\ <ROOT>/film/film\\-01/shots/f01s002\\.input\\.json\\ \\(Claude\\ with\\ an\\ independent\\ reviewer;\\ python3\\ \\-m\\ eav\\.cli\\ \\-\\-help,\\ plan\\-shots;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002",
+   "class": "hitm",
+   "category": "paper-edit",
+   "acts": [
+    {
+     "actor": "operator",
+     "what": "Write the paper edit of scene f01s002 into <TMP>...",
+     "via": "file",
+     "wrote": [
+      "production/audiovisual/<SLUG>/film/film-01/shots/f01s002.input.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "film",
+   "gate": "G4",
+   "waiting_on": "reviewer",
+   "lang": null,
+   "next_pattern": "python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>",
+   "class": "designed-gate",
+   "category": null,
+   "acts": [
+    {
+     "actor": "reviewer",
+     "what": "approve f01s002",
+     "via": "cli",
+     "wrote": [
+      "production/audiovisual/<SLUG>/film/film-01/shots/f01s002.av.md",
+      "production/audiovisual/<SLUG>/film/film-01/shots/f01s002.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "quote",
+   "gate": "G2",
+   "waiting_on": "owner",
+   "lang": null,
+   "next_pattern": "The\\ quote\\ changed\\ since\\ the\\ owner\\ decided\\ it\\ \\(film\\ 1:\\ the\\ approved\\ shot\\ plans'\\ worst\\ case\\ US\\$8\\.0631\\ exceeds\\ the\\ decided\\ US\\$4\\.4037\\ \\(re\\-priced\\ at\\ the\\ router's\\ worst\\ case\\ at\\ the\\ shot\\-plan\\ approval;\\ the\\ decided\\ figure\\ no\\ longer\\ bounds\\ the\\ spend\\)\\);\\ The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+   "class": "designed-gate",
+   "category": null,
+   "acts": [
+    {
+     "actor": "owner",
+     "what": "G2",
+     "via": "cli",
+     "wrote": [
+      "production/audiovisual/<SLUG>/record.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "lang": null,
+   "next_pattern": "Write\\ specs/<scene>\\.stills\\.json\\ for\\ scene\\(s\\)\\ f01s001,\\ f01s002\\ \\(the\\ operator's\\ creative\\ input\\);\\ the\\ film's\\ one\\ stills\\ job\\ <SLUG>\\-stills\\-f01\\ is\\ built\\ from\\ every\\ scene's\\ spec\\.\\ Write\\ stills\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\";\\ one\\ item\\ per\\ glide/static\\ shot,\\ key\\ f01s001\\-<n>,\\ \"candidates\":\\ 1;\\ references/film\\-recipe\\.md\\)\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22,\\ f01s001\\-23,\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ stills\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ stills\\.json\\ \\-\\-candidates\\ 1\\ \\(media\\ the\\ owner\\ already\\ picked:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json\\ instead,\\ 0\\ CU\\)",
+   "class": "hitm",
+   "category": "specs:stills",
+   "acts": [
+    {
+     "actor": "operator",
+     "what": "Write specs/<scene>.stills.json for scene(s) f01s001, f01s00",
+     "via": "file",
+     "wrote": [
+      "production/audiovisual/<SLUG>/film/film-01/episode-names.json",
+      "production/audiovisual/<SLUG>/film/film-01/episodes.plan.json",
+      "production/audiovisual/<SLUG>/record.json",
+      "production/audiovisual/<SLUG>/specs/f01s001.stills.json",
+      "production/audiovisual/<SLUG>/specs/f01s002.stills.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "compute",
+   "lang": null,
+   "next_pattern": "Modal\\ request\\ production/audiovisual/modal\\-requests/<SLUG>\\-stills\\-f01\\.json\\ is\\ requested\\ \\(the\\ modal\\-jobs\\ workflow\\ runs\\ it\\ from\\ a\\ push\\ to\\ the\\ integration\\ line\\)",
+   "class": "handoff-compute",
+   "category": null,
+   "acts": [
+    {
+     "actor": "compute",
+     "what": "<SLUG>-stills-f01",
+     "via": "stub",
+     "wrote": [
+      "production/audiovisual/modal-requests/<SLUG>-stills-f01.json",
+      "production/audiovisual/<SLUG>/record.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-10--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-10--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-11--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-11--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-12--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-12--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-13--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-13--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-14--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-14--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-15--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-15--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-16--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-16--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-17--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-17--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-18--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-18--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-19--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-19--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-2--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-2--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-20--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-20--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-21--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-21--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-22--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-22--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-23--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-23--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-3--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-3--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-4--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-4--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-5--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-5--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-6--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-6--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-7--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-7--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-8--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-8--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-9--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s001-9--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-1--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-1--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-10--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-10--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-11--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-11--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-12--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-12--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-13--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-13--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-14--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-14--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-15--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-15--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-16--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-16--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-17--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-17--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-18--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-18--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-19--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-19--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-20--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-20--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-21--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-21--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-22--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-22--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-23--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-23--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-24--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-24--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-25--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-25--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-26--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-26--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-27--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-27--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-28--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-28--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-29--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-29--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-3--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-3--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-4--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-4--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-5--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-5--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-6--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-6--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-7--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-7--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-8--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-8--c1.png",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-9--c1.gate.json",
+      "production/audiovisual/<SLUG>/stills/<SLUG>-stills-f01/f01s002-9--c1.png"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "root",
+   "lang": null,
+   "next_pattern": "film\\-01:\\ root\\ reviews\\ 2\\ batch\\(es\\)\\ of\\ <SLUG>\\-stills\\-f01\\ \\(1,\\ 2;\\ up\\ to\\ 36\\ shots\\ each\\)\\ and\\ writes\\ quality/shots/review\\-<SLUG>\\-stills\\-f01\\-<k>\\.json;\\ nothing\\ of\\ <SLUG>\\-stills\\-f01\\ is\\ scored\\ or\\ fixed\\ until\\ then",
+   "class": "handoff-root",
+   "category": null,
+   "acts": [
+    {
+     "actor": "root",
+     "what": "review <SLUG>-stills-f01",
+     "via": "file",
+     "wrote": [
+      "production/audiovisual/<SLUG>/quality/episode-review-01.json",
+      "production/audiovisual/<SLUG>/quality/shots/review-<SLUG>-stills-f01-1.json",
+      "production/audiovisual/<SLUG>/quality/shots/review-<SLUG>-stills-f01-2.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "owner",
+   "lang": null,
+   "next_pattern": "pick\\ the\\ stills\\ of\\ scene\\ f01s001\\ \\(contact\\ sheets\\ stills/<SLUG>\\-stills\\-f01/\\)\\.\\ Review\\ the\\ candidates\\ of\\ <SLUG>\\-stills\\-f01\\ \\(contact\\ sheets;\\ the\\ gate's\\ verdicts\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ pick\\ \\-\\-root\\ <ROOT>\\ \\-\\-job\\ <SLUG>\\-stills\\-f01\\ \\-\\-choices\\ <\\{\"f01s001\\-<n>\":\\ N\\}\\ json>\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22,\\ f01s001\\-23",
+   "class": "hitm",
+   "category": "owner:pick",
+   "acts": [
+    {
+     "actor": "owner",
+     "what": "pick <SLUG>-stills-f01",
+     "via": "cli",
+     "wrote": [
+      "choices-<SLUG>-stills-f01.json",
+      "production/audiovisual/<SLUG>/picks/<SLUG>-stills-f01.pick-1.json",
+      "production/audiovisual/<SLUG>/record.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "lang": null,
+   "next_pattern": "Write\\ specs/<scene>\\.film_clips\\.json\\ for\\ scene\\(s\\)\\ f01s001,\\ f01s002\\ \\(the\\ operator's\\ creative\\ input\\);\\ the\\ film's\\ one\\ film_clips\\ job\\ <SLUG>\\-film\\-clips\\-f01\\ is\\ built\\ from\\ every\\ scene's\\ spec\\.\\ Write\\ clips\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\",\\ art_dir,\\ items\\ \\{key\\ f01s001\\-<n>\\.\\.\\.,\\ shot,\\ image,\\ width,\\ height,\\ seed,\\ prompt,\\ continue_from\\}\\};\\ references/film\\-recipe\\.md\\)\\ for\\ Wan\\ shot\\(s\\)\\ 1\\ \\(each\\ take\\ chained\\ to\\ cover\\ its\\ shot\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ film_clips\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ clips\\.json\\ \\(depth\\ stills\\ are\\ filled\\ in\\ from\\ the\\ picks;\\ split\\ per\\ 70\\-minute\\ session;\\ takes\\ and\\ depth\\ maps\\ that\\ already\\ exist:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json,\\ 0\\ CU\\)",
+   "class": "hitm",
+   "category": "specs:film_clips",
+   "acts": [
+    {
+     "actor": "operator",
+     "what": "Write specs/<scene>.film_clips.json for scene(s) f01s001, f0",
+     "via": "file",
+     "wrote": [
+      "production/audiovisual/<SLUG>/specs/art/f01s001-1.png",
+      "production/audiovisual/<SLUG>/specs/art/f01s002-2.png",
+      "production/audiovisual/<SLUG>/specs/f01s001.film_clips.json",
+      "production/audiovisual/<SLUG>/specs/f01s002.film_clips.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "compute",
+   "lang": null,
+   "next_pattern": "Modal\\ request\\ production/audiovisual/modal\\-requests/<SLUG>\\-film\\-clips\\-f01\\.json\\ is\\ requested\\ \\(the\\ modal\\-jobs\\ workflow\\ runs\\ it\\ from\\ a\\ push\\ to\\ the\\ integration\\ line\\)",
+   "class": "handoff-compute",
+   "category": null,
+   "acts": [
+    {
+     "actor": "compute",
+     "what": "<SLUG>-film-clips-f01",
+     "via": "stub",
+     "wrote": [
+      "production/audiovisual/modal-requests/<SLUG>-film-clips-f01.json",
+      "production/audiovisual/<SLUG>/film_clips/<SLUG>-film-clips-f01/clips/f01s001-1a.mp4",
+      "production/audiovisual/<SLUG>/film_clips/<SLUG>-film-clips-f01/clips/f01s002-2a.mp4",
+      "production/audiovisual/<SLUG>/record.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "lang": null,
+   "next_pattern": "Write\\ specs/f01s001\\.music\\.json\\ \\(the\\ operator's\\ creative\\ input\\)\\.\\ The\\ owner\\ confirmed\\ a\\ score\\ arc\\ \\(route\\ vcsl\\):\\ python3\\ \\-m\\ eav\\.cli\\ score\\-arc\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-write\\-specs\\ writes\\ scene\\ f01s001's\\ music,\\ cue\\ and\\ fx\\ specs\\ where\\ absent;\\ then\\ Write\\ music\\.json\\ for\\ scene\\ f01s001\\ \\(\"scene\":\\ \"f01s001\",\\ stems\\ with\\ \"role\"\\ drone,\\ solo\\ or\\ phrase,\\ three\\ seeds\\ each;\\ references/film\\-recipe\\.md\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ job\\ music\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-rates\\ <rates\\.json>\\ \\-\\-spec\\ music\\.json\\ \\(stems\\ already\\ made\\ for\\ this\\ scene:\\ python3\\ \\-m\\ eav\\.cli\\ adopt\\ \\-\\-root\\ <ROOT>\\ \\-\\-spec\\ adopt\\.json,\\ 0\\ CU\\)",
+   "class": "hitm",
+   "category": "specs:music",
+   "acts": [
+    {
+     "actor": "operator",
+     "what": "Write specs/f01s001.music.json (the operator's creative inpu",
+     "via": "cli",
+     "wrote": [
+      "production/audiovisual/<SLUG>/specs/f01s001.cue.json",
+      "production/audiovisual/<SLUG>/specs/f01s001.music.json",
+      "production/audiovisual/<SLUG>/specs/f01s002.cue.json",
+      "production/audiovisual/<SLUG>/specs/f01s002.fx.json",
+      "production/audiovisual/<SLUG>/specs/f01s002.music.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "root",
+   "lang": null,
+   "next_pattern": "film\\-01:\\ root\\ reviews\\ 1\\ batch\\(es\\)\\ of\\ <SLUG>\\-film\\-clips\\-f01\\ \\(1;\\ up\\ to\\ 36\\ shots\\ each\\)\\ and\\ writes\\ quality/shots/review\\-<SLUG>\\-film\\-clips\\-f01\\-<k>\\.json;\\ nothing\\ of\\ <SLUG>\\-film\\-clips\\-f01\\ is\\ scored\\ or\\ fixed\\ until\\ then",
+   "class": "handoff-root",
+   "category": null,
+   "acts": [
+    {
+     "actor": "root",
+     "what": "review <SLUG>-film-clips-f01",
+     "via": "file",
+     "wrote": [
+      "production/audiovisual/<SLUG>/quality/shots/review-<SLUG>-film-clips-f01-1.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "lang": null,
+   "next_pattern": "<SLUG>\\-music\\-f01s001\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ <SLUG>\\-music\\-f01s001\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/<SLUG>\\-music\\-f01s001/outputs\\);\\ orchestrate\\ never\\ imports",
+   "class": "hitm",
+   "category": "import:local-music",
+   "acts": [
+    {
+     "actor": "operator",
+     "what": "<SLUG>-music-f01s001 was composed locally from ",
+     "via": "cli",
+     "wrote": [
+      "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-drone-2721894598.wav",
+      "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-phrase-2721894600.wav",
+      "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-solo-2721894599.wav",
+      "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/licences.json",
+      "production/audiovisual/<SLUG>/record.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "lang": null,
+   "next_pattern": "<SLUG>\\-music\\-f01s002\\ was\\ composed\\ locally\\ from\\ the\\ CC0\\ VCSL\\ samples\\ \\(0\\ CU,\\ 0\\ US\\$\\):\\ the\\ operator\\ imports\\ it\\ \\(python3\\ \\-m\\ eav\\.cli\\ import\\ <SLUG>\\-music\\-f01s002\\ \\-\\-root\\ <ROOT>\\ \\-\\-from\\ <ROOT>/jobs/<SLUG>\\-music\\-f01s002/outputs\\);\\ orchestrate\\ never\\ imports",
+   "class": "hitm",
+   "category": "import:local-music",
+   "acts": [
+    {
+     "actor": "operator",
+     "what": "<SLUG>-music-f01s002 was composed locally from ",
+     "via": "cli",
+     "wrote": [
+      "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-drone-2721894598.wav",
+      "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-end_sting.wav",
+      "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-phrase-2721894600.wav",
+      "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-solo-2721894599.wav",
+      "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/licences.json",
+      "production/audiovisual/<SLUG>/record.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "watch",
+   "gate": "G5",
+   "waiting_on": "owner",
+   "lang": null,
+   "next_pattern": "film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\.",
+   "class": "designed-gate",
+   "category": null,
+   "acts": [
+    {
+     "actor": "harness",
+     "what": "as_imported",
+     "via": "stub",
+     "wrote": [
+      "production/audiovisual/<SLUG>/film_clips/<SLUG>-film-clips-f01/clips/f01s001-1a.motion.json",
+      "production/audiovisual/<SLUG>/film_clips/<SLUG>-film-clips-f01/clips/f01s002-2a.motion.json",
+      "production/audiovisual/<SLUG>/record.json"
+     ]
+    },
+    {
+     "actor": "owner",
+     "what": "G5",
+     "via": "cli",
+     "wrote": [
+      "production/audiovisual/<SLUG>/record.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "narration",
+   "gate": null,
+   "waiting_on": "root",
+   "lang": "bn",
+   "next_pattern": "bn\\ \\(AI\\ translation\\):\\ Root\\ \\(the\\ integration\\ line\\)\\ voices\\ order\\ make/narration/order\\-001\\.json\\ \\(7\\ take\\(s\\),\\ at\\ most\\ 1285\\ credits\\):\\ python3\\ \\-m\\ eav\\.cli\\ eleven\\ reserve\\ \\-\\-ledger\\ <elevenlabs\\-ledger\\.json>\\ \\-\\-plan\\ <ROOT>/langs/bn/make/narration/takes\\-film\\-01/takes\\-plan\\.json\\ \\-\\-scripts\\ <scripts>\\ \\-\\-remaining\\ <credits\\ left>\\ \\-\\-order\\ <ROOT>/langs/bn/make/narration/order\\-001\\.json;\\ then\\ issue,\\ generate\\ and\\ settle\\ each\\ take,\\ and\\ python3\\ \\-m\\ eav\\.cli\\ import\\-take\\ film\\-01\\ \\-\\-root\\ <ROOT>/langs/bn\\ \\-\\-manifest\\ <ROOT>/langs/bn/make/narration/takes\\-film\\-01/takes\\-plan\\.json\\ \\-\\-scripts\\ <scripts>\\ \\-\\-audio\\ <audio>\\ \\-\\-engine\\ elevenlabs\\ \\-\\-model\\ eleven_v3\\ \\-\\-eleven\\-ledger\\ <elevenlabs\\-ledger\\.json>\\.\\ make\\ never\\ reserves,\\ issues,\\ settles\\ or\\ imports",
+   "class": "handoff-root",
+   "category": null,
+   "acts": [
+    {
+     "actor": "root",
+     "what": "order bn 1",
+     "via": "stub",
+     "wrote": [
+      "eleven-audio-bn/f01s001-t01.wav",
+      "eleven-audio-bn/f01s001-t02.wav",
+      "eleven-audio-bn/f01s002-t01.wav",
+      "eleven-audio-bn/f01s002-t02.wav",
+      "eleven-audio-bn/frame-author.wav",
+      "eleven-audio-bn/frame-closing.wav",
+      "eleven-audio-bn/frame-title.wav",
+      "production/audiovisual/<SLUG>/langs/allowance-ledger.json",
+      "production/audiovisual/<SLUG>/langs/allowance-ledger.json.lock",
+      "production/audiovisual/<SLUG>/langs/bn/film/film-01/voice/takes/voicecheck-profile.narrator.json",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/pieces/f01s001-001#0.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/pieces/f01s001-002#0.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/pieces/f01s001-003#0.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/pieces/f01s001-004#0.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/pieces/f01s001-005#0.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/pieces/f01s002-001#0.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/pieces/f01s002-002#0.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/pieces/f01s002-003#0.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/pieces/f01s002-004#0.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/pieces/f01s002-005#0.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/pieces/f01s002-006#0.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/pieces/f01s002-007#0.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/pieces/f01s002-008#0.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/scripts/f01s001-t01.txt",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/scripts/f01s001-t02.txt",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/scripts/f01s002-t01.txt",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/scripts/f01s002-t02.txt",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/scripts/frame-author.txt",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/scripts/frame-closing.txt",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/scripts/frame-title.txt",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/take-manifest.json",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/takes/f01s001-t01.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/takes/f01s001-t02.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/takes/f01s002-t01.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/takes/f01s002-t02.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/takes/frame-author.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/takes/frame-closing.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/takes/frame-title.wav",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/voicecheck/f01s001-t01.voicecheck.json",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/voicecheck/f01s001-t02.voicecheck.json",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/voicecheck/f01s002-t01.voicecheck.json",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/voicecheck/f01s002-t02.voicecheck.json",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/voicecheck/frame-author.voicecheck.json",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/voicecheck/frame-closing.voicecheck.json",
+      "production/audiovisual/<SLUG>/langs/bn/jobs/narration-elevenlabs-00000000/voicecheck/frame-title.voicecheck.json",
+      "production/audiovisual/<SLUG>/langs/bn/narration/narration-elevenlabs-00000000/f01s001-001.wav",
+      "production/audiovisual/<SLUG>/langs/bn/narration/narration-elevenlabs-00000000/f01s001-002.wav",
+      "production/audiovisual/<SLUG>/langs/bn/narration/narration-elevenlabs-00000000/f01s001-003.wav",
+      "production/audiovisual/<SLUG>/langs/bn/narration/narration-elevenlabs-00000000/f01s001-004.wav",
+      "production/audiovisual/<SLUG>/langs/bn/narration/narration-elevenlabs-00000000/f01s001-005.wav",
+      "production/audiovisual/<SLUG>/langs/bn/narration/narration-elevenlabs-00000000/f01s002-001.wav",
+      "production/audiovisual/<SLUG>/langs/bn/narration/narration-elevenlabs-00000000/f01s002-002.wav",
+      "production/audiovisual/<SLUG>/langs/bn/narration/narration-elevenlabs-00000000/f01s002-003.wav",
+      "production/audiovisual/<SLUG>/langs/bn/narration/narration-elevenlabs-00000000/f01s002-004.wav",
+      "production/audiovisual/<SLUG>/langs/bn/narration/narration-elevenlabs-00000000/f01s002-005.wav",
+      "production/audiovisual/<SLUG>/langs/bn/narration/narration-elevenlabs-00000000/f01s002-006.wav",
+      "production/audiovisual/<SLUG>/langs/bn/narration/narration-elevenlabs-00000000/f01s002-007.wav",
+      "production/audiovisual/<SLUG>/langs/bn/narration/narration-elevenlabs-00000000/f01s002-008.wav",
+      "production/audiovisual/<SLUG>/langs/bn/record.json",
+      "production/audiovisual/<SLUG>/langs/elevenlabs-ledger.json",
+      "production/audiovisual/<SLUG>/langs/elevenlabs-ledger.json.lock",
+      "scripts-bn-001/f01s001-t01.txt",
+      "scripts-bn-001/f01s001-t02.txt",
+      "scripts-bn-001/f01s002-t01.txt",
+      "scripts-bn-001/f01s002-t02.txt",
+      "scripts-bn-001/frames/author.txt",
+      "scripts-bn-001/frames/closing.txt",
+      "scripts-bn-001/frames/title.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "voice_listen",
+   "gate": "G3",
+   "waiting_on": "owner",
+   "lang": "bn",
+   "next_pattern": "bn\\ \\(AI\\ translation\\):\\ The\\ owner\\ listens\\ to\\ the\\ narration\\ takes\\ of\\ narration\\-elevenlabs\\-00000000\\ and\\ records\\ the\\ approval\\ of\\ exactly\\ those\\ takes\\ \\(job\\ id\\ and\\ takes\\ digest\\ in\\ docs/OWNER_TASKS\\.md,\\ or\\ maison/narration\\-only\\-approval\\.json\\)",
+   "class": "designed-gate",
+   "category": null,
+   "acts": [
+    {
+     "actor": "owner",
+     "what": "G3 bn",
+     "via": "file",
+     "wrote": [
+      "docs/OWNER_TASKS.md",
+      "production/audiovisual/<SLUG>/langs/bn/maison/narration-only-approval.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "film",
+   "gate": "G4",
+   "waiting_on": "reviewer",
+   "lang": "bn",
+   "next_pattern": "bn\\ \\(AI\\ translation\\):\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>/langs/bn\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s001;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>",
+   "class": "designed-gate",
+   "category": null,
+   "acts": [
+    {
+     "actor": "reviewer",
+     "what": "approve bn f01s001",
+     "via": "cli",
+     "wrote": [
+      "production/audiovisual/<SLUG>/langs/bn/film/film-01/shots/f01s001.av.md",
+      "production/audiovisual/<SLUG>/langs/bn/film/film-01/shots/f01s001.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "film",
+   "gate": "G4",
+   "waiting_on": "reviewer",
+   "lang": "bn",
+   "next_pattern": "bn\\ \\(AI\\ translation\\):\\ python3\\ \\-m\\ eav\\.cli\\ plan\\-shots\\ \\-\\-root\\ <ROOT>/langs/bn\\ \\-\\-film\\ 1\\ \\-\\-scene\\ f01s002;\\ once\\ rules\\ R1\\-R3\\ pass:\\ the\\ same\\ with\\ \\-\\-approve\\ \\-\\-by\\ <name>\\ \\-\\-reviewer\\ <independent\\ reviewer>",
+   "class": "designed-gate",
+   "category": null,
+   "acts": [
+    {
+     "actor": "reviewer",
+     "what": "approve bn f01s002",
+     "via": "cli",
+     "wrote": [
+      "production/audiovisual/<SLUG>/langs/bn/film/film-01/shots/f01s002.av.md",
+      "production/audiovisual/<SLUG>/langs/bn/film/film-01/shots/f01s002.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "film",
+   "gate": null,
+   "waiting_on": "operator",
+   "lang": "bn",
+   "next_pattern": "bn\\ \\(AI\\ translation\\):\\ the\\ operator\\ plans\\ the\\ bn\\ film's\\ episodes\\ on\\ its\\ own\\ timing\\ \\(python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>/langs/bn\\ \\-\\-film\\ 1\\ \\-\\-plan\\)\\ and\\ root\\ names\\ each\\ episode\\ in\\ bn\\ \\(<ROOT>/langs/bn/film/film\\-01/episode\\-names\\.json\\),\\ as\\ for\\ the\\ source\\ film",
+   "class": "hitm",
+   "category": "episodes:plan",
+   "acts": [
+    {
+     "actor": "operator",
+     "what": "bn (AI translation): the operator plans the bn film's episod",
+     "via": "cli",
+     "wrote": [
+      "production/audiovisual/<SLUG>/langs/bn/film/film-01/episode-names.json",
+      "production/audiovisual/<SLUG>/langs/bn/film/film-01/episodes.plan.json",
+      "production/audiovisual/<SLUG>/langs/bn/quality/episode-review-01.json",
+      "production/audiovisual/<SLUG>/langs/bn/record.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "watch",
+   "gate": "G5",
+   "waiting_on": "owner",
+   "lang": "bn",
+   "next_pattern": "bn\\ \\(AI\\ translation\\):\\ film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>/langs/bn\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\.",
+   "class": "designed-gate",
+   "category": null,
+   "acts": [
+    {
+     "actor": "owner",
+     "what": "G5 bn",
+     "via": "cli",
+     "wrote": [
+      "production/audiovisual/<SLUG>/langs/bn/record.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "publish",
+   "gate": "G6",
+   "waiting_on": "operator",
+   "lang": null,
+   "next_pattern": "Every\\ scene\\ is\\ accepted:\\ the\\ operator\\ bundles\\ the\\ audio\\ \\(python3\\ \\-m\\ eav\\.cli\\ bundle\\-audio\\ \\-\\-root\\ <ROOT>\\ \\-\\-out\\ <ROOT>/maison/bundle\\ \\.\\.\\.;\\ references/publishing\\.md\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make",
+   "class": "hitm",
+   "category": "bundle-audio",
+   "acts": [
+    {
+     "actor": "operator",
+     "what": "Every scene is accepted: the operator bundles the audio (pyt",
+     "via": "stub",
+     "wrote": [
+      "production/audiovisual/<SLUG>/maison/audiovisual-clearance-evidence.draft.json",
+      "production/audiovisual/<SLUG>/record.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "publish",
+   "gate": "G6",
+   "waiting_on": "operator",
+   "lang": "bn",
+   "next_pattern": "bn\\ \\(AI\\ translation\\):\\ Every\\ scene\\ is\\ accepted:\\ the\\ operator\\ bundles\\ the\\ audio\\ \\(python3\\ \\-m\\ eav\\.cli\\ bundle\\-audio\\ \\-\\-root\\ <ROOT>/langs/bn\\ \\-\\-out\\ <ROOT>/langs/bn/maison/bundle\\ \\.\\.\\.;\\ references/publishing\\.md\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make",
+   "class": "hitm",
+   "category": "bundle-audio",
+   "acts": [
+    {
+     "actor": "operator",
+     "what": "bn (AI translation): Every scene is accepted: the operator b",
+     "via": "stub",
+     "wrote": [
+      "production/audiovisual/<SLUG>/langs/bn/maison/audiovisual-clearance-evidence.draft.json",
+      "production/audiovisual/<SLUG>/langs/bn/record.json"
+     ]
+    }
+   ]
+  },
+  {
+   "leg": "mx",
+   "stage": "publish",
+   "gate": "G6",
+   "waiting_on": "owner",
+   "lang": null,
+   "next_pattern": "The\\ owner\\ completes\\ and\\ approves\\ maison/audiovisual\\-clearance\\-evidence\\.draft\\.json\\ \\(territories,\\ terms,\\ text\\ and\\ cover\\ licences\\);\\ nothing\\ is\\ staged\\ or\\ published\\ by\\ make",
+   "class": "designed-gate",
+   "category": null,
+   "acts": []
+  },
+  {
+   "leg": "text",
+   "stage": "setup",
+   "gate": null,
+   "waiting_on": "root",
+   "lang": null,
+   "next_pattern": "the\\ measured\\ rates\\ and\\ caps\\ \\(a\\ tmp\\ copy;\\ production's\\ is\\ never\\ written\\)",
+   "class": "setup",
+   "category": "setup:rates",
+   "acts": []
+  },
+  {
+   "leg": "text",
+   "stage": "setup",
+   "gate": null,
+   "waiting_on": "root",
+   "lang": null,
+   "next_pattern": "the\\ Colab\\ per\\-title\\ cap\\ entry\\ \\(root's\\ config\\)",
+   "class": "setup",
+   "category": "setup:title-caps",
+   "acts": []
+  },
+  {
+   "leg": "text",
+   "stage": "setup",
+   "gate": null,
+   "waiting_on": "operator",
+   "lang": null,
+   "next_pattern": "the\\ title's\\ logo\\ \\(a\\ stand\\-in\\ image\\)",
+   "class": "setup",
+   "category": "setup:orchestrate",
+   "acts": []
+  },
+  {
+   "leg": "text",
+   "stage": "setup",
+   "gate": null,
+   "waiting_on": "operator",
+   "lang": null,
+   "next_pattern": "the\\ title's\\ end\\ card\\ \\(a\\ stand\\-in\\ image\\)",
+   "class": "setup",
+   "category": "setup:orchestrate",
+   "acts": []
+  },
+  {
+   "leg": "text",
+   "stage": "setup",
+   "gate": null,
+   "waiting_on": "operator",
+   "lang": null,
+   "next_pattern": "the\\ title's\\ frames,\\ logo,\\ end\\ card,\\ Modal\\ route\\ and\\ parallelism\\ \\(hand\\-written\\ per\\ title\\)",
+   "class": "setup",
+   "category": "setup:orchestrate",
+   "acts": []
+  },
+  {
+   "leg": "text",
+   "stage": "setup",
+   "gate": null,
+   "waiting_on": "root",
+   "lang": null,
+   "next_pattern": "the\\ fixture\\ ElevenLabs\\ roster\\ \\(a\\ copy;\\ the\\ real\\ one\\ is\\ never\\ read\\)",
+   "class": "setup",
+   "category": "setup:roster",
+   "acts": []
+  },
+  {
+   "leg": "text",
+   "stage": "source",
+   "gate": "G1",
+   "waiting_on": "owner",
+   "lang": null,
+   "next_pattern": "The\\ owner\\ writes\\ the\\ rights\\ evidence\\ as\\ an\\ eav\\.source\\-rights/1\\ file\\ at\\ <ROOT>/make/rights/<SLUG>\\.json\\ \\(basis,\\ by,\\ quote,\\ at,\\ input_sha256\\ [0-9a-f]{64},\\ a\\ status\\ for\\ every\\ region\\ IN,\\ US,\\ GB,\\ SG,\\ PH,\\ TH,\\ the\\ evidence\\ files;\\ see\\ references/sources\\.md\\),\\ then\\ re\\-run\\ python3\\ \\-m\\ eav\\.cli\\ make\\ <TMP>/owner/pilot\\.md\\ \\-\\-root\\ <ROOT>\\ \\-\\-langs\\ en,bn\\ \\-\\-slug\\ <SLUG>\\ \\-\\-source\\-lang\\ en\\ \\-\\-rights\\ <ROOT>/make/rights/<SLUG>\\.json;\\ make\\ never\\ writes\\ it\\ or\\ infers\\ a\\ basis\\ \\(no\\ rights\\ evidence:\\ the\\ owner\\ writes\\ an\\ eav\\.source\\-rights/1\\ file\\ and\\ passes\\ it\\ with\\ \\-\\-rights\\ \\(see\\ references/sources\\.md\\)\\)",
+   "class": "designed-gate",
+   "category": null,
+   "acts": []
+  },
+  {
+   "leg": "text",
+   "stage": "source",
+   "gate": "G1",
+   "waiting_on": "owner",
+   "lang": null,
+   "next_pattern": "The\\ owner\\ writes\\ the\\ rights\\ evidence\\ as\\ an\\ eav\\.source\\-rights/1\\ file\\ at\\ <ROOT>/make/rights/<SLUG>\\.json\\ \\(basis,\\ by,\\ quote,\\ at,\\ input_sha256\\ [0-9a-f]{64},\\ a\\ status\\ for\\ every\\ region\\ IN,\\ US,\\ GB,\\ SG,\\ PH,\\ TH,\\ the\\ evidence\\ files;\\ see\\ references/sources\\.md\\),\\ then\\ re\\-run\\ python3\\ \\-m\\ eav\\.cli\\ make\\ <TMP>/owner/pilot\\.md\\ \\-\\-root\\ <ROOT>\\ \\-\\-langs\\ en,bn\\ \\-\\-slug\\ <SLUG>\\ \\-\\-source\\-lang\\ en\\ \\-\\-rights\\ <ROOT>/make/rights/<SLUG>\\.json;\\ make\\ never\\ writes\\ it\\ or\\ infers\\ a\\ basis\\ \\(no\\ rights\\ evidence:\\ the\\ owner\\ writes\\ an\\ eav\\.source\\-rights/1\\ file\\ and\\ passes\\ it\\ with\\ \\-\\-rights\\ \\(see\\ references/sources\\.md\\)\\)",
+   "class": "designed-gate",
+   "category": null,
+   "acts": []
+  },
+  {
+   "leg": "text",
+   "stage": "quote",
+   "gate": null,
+   "waiting_on": "owner",
+   "lang": null,
+   "next_pattern": "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|science\\-explainer>",
+   "class": "designed-gate",
+   "category": null,
+   "acts": []
+  },
+  {
+   "leg": "asr",
+   "stage": "quote",
+   "gate": null,
+   "waiting_on": "owner",
+   "lang": null,
+   "next_pattern": "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|science\\-explainer>",
+   "class": "designed-gate",
+   "category": null,
+   "acts": []
+  },
+  {
+   "leg": "asr",
+   "stage": "quote",
+   "gate": null,
+   "waiting_on": "owner",
+   "lang": null,
+   "next_pattern": "The\\ owner\\ confirms\\ the\\ cast:\\ make\\ proposes\\ bn:\\ narrator\\ narrator;\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+   "class": "designed-gate",
+   "category": null,
+   "acts": []
+  },
+  {
+   "leg": "asr",
+   "stage": "quote",
+   "gate": null,
+   "waiting_on": "owner",
+   "lang": null,
+   "next_pattern": "The\\ owner\\ confirms\\ the\\ score\\ arc:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 2721894598,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+   "class": "designed-gate",
+   "category": null,
+   "acts": []
+  },
+  {
+   "leg": "asr",
+   "stage": "quote",
+   "gate": null,
+   "waiting_on": "operator",
+   "lang": null,
+   "next_pattern": "The\\ operator\\ writes\\ the\\ spoken\\ closing\\ words,\\ exactly\\ as\\ the\\ narrator\\ says\\ them,\\ as\\ \"closing\"\\ in\\ <ROOT>/orchestrate\\.json\\ \\(split\\-takes\\ never\\ invents\\ them;\\ \"title\"\\ and\\ \"author\"\\ there\\ too\\ when\\ the\\ source\\ does\\ not\\ name\\ them\\),\\ so\\ the\\ whole\\-run\\ quote\\ prices\\ them\\ before\\ the\\ owner\\ decides\\ it\\ \\(G2\\)",
+   "class": "hitm",
+   "category": "frames:closing",
+   "acts": []
+  },
+  {
+   "leg": "asr",
+   "stage": "quote",
+   "gate": "G2",
+   "waiting_on": "owner",
+   "lang": null,
+   "next_pattern": "The\\ owner\\ reads\\ the\\ whole\\-run\\ quote\\ \\(python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\)\\ and\\ decides;\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-quote\\ \\-\\-root\\ <ROOT>\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+   "class": "designed-gate",
+   "category": null,
+   "acts": []
+  },
+  {
+   "leg": "asr",
+   "stage": "narration",
+   "gate": null,
+   "waiting_on": "root",
+   "lang": null,
+   "next_pattern": "Root\\ \\(the\\ integration\\ line\\)\\ voices\\ order\\ make/narration/order\\-001\\.json\\ \\(7\\ take\\(s\\),\\ at\\ most\\ 1368\\ credits\\):\\ python3\\ \\-m\\ eav\\.cli\\ eleven\\ reserve\\ \\-\\-ledger\\ <elevenlabs\\-ledger\\.json>\\ \\-\\-plan\\ <ROOT>/make/narration/takes\\-film\\-01/takes\\-plan\\.json\\ \\-\\-scripts\\ <scripts>\\ \\-\\-remaining\\ <credits\\ left>\\ \\-\\-order\\ <ROOT>/make/narration/order\\-001\\.json;\\ then\\ issue,\\ generate\\ and\\ settle\\ each\\ take,\\ and\\ python3\\ \\-m\\ eav\\.cli\\ import\\-take\\ film\\-01\\ \\-\\-root\\ <ROOT>\\ \\-\\-manifest\\ <ROOT>/make/narration/takes\\-film\\-01/takes\\-plan\\.json\\ \\-\\-scripts\\ <scripts>\\ \\-\\-audio\\ <audio>\\ \\-\\-engine\\ elevenlabs\\ \\-\\-model\\ eleven_v3\\ \\-\\-eleven\\-ledger\\ <elevenlabs\\-ledger\\.json>\\.\\ make\\ never\\ reserves,\\ issues,\\ settles\\ or\\ imports",
+   "class": "handoff-root",
+   "category": null,
+   "acts": []
+  },
+  {
+   "leg": "asr",
+   "stage": "narration",
+   "gate": null,
+   "waiting_on": "operator",
+   "lang": null,
+   "next_pattern": "The\\ operator\\ runs\\ the\\ words\\ cell\\ over\\ the\\ takes\\ of\\ narration\\-elevenlabs\\-00000000\\ and\\ files\\ make/narration/transcripts\\-narration\\-elevenlabs\\-00000000\\.json;\\ the\\ words\\ check\\ is\\ NOT\\ RUN\\ until\\ then",
+   "class": "hitm",
+   "category": "words",
+   "acts": []
+  }
+ ],
+ "owner_order": [
+  "confirm",
+  "confirm",
+  "confirm",
+  "G2",
+  "G3",
+  "G2",
+  "G2",
+  "pick",
+  "G5",
+  "G3 bn",
+  "G5 bn",
+  "G6"
+ ],
+ "owner_waits": [
+  {
+   "name": "confirm treatment+style_pack",
+   "stage": "quote",
+   "class": "designed-gate"
+  },
+  {
+   "name": "confirm cast",
+   "stage": "quote",
+   "class": "designed-gate"
+  },
+  {
+   "name": "confirm score_arc",
+   "stage": "quote",
+   "class": "designed-gate"
+  },
+  {
+   "name": "G2 (the provisional quote)",
+   "stage": "quote",
+   "class": "designed-gate"
+  },
+  {
+   "name": "G3",
+   "stage": "voice_listen",
+   "class": "designed-gate"
+  },
+  {
+   "name": "G2 (reopened: the measured quote)",
+   "stage": "quote",
+   "class": "designed-gate"
+  },
+  {
+   "name": "G2 (reopened: the approved shot plans' worst case)",
+   "stage": "quote",
+   "class": "designed-gate"
+  },
+  {
+   "name": "pick (the stills)",
+   "stage": "film",
+   "class": "hitm"
+  },
+  {
+   "name": "G5",
+   "stage": "watch",
+   "class": "designed-gate"
+  },
+  {
+   "name": "G3 bn",
+   "stage": "voice_listen",
+   "class": "designed-gate"
+  },
+  {
+   "name": "G5 bn",
+   "stage": "watch",
+   "class": "designed-gate"
+  },
+  {
+   "name": "G6 (the staged bundle awaiting the owner's clearance)",
+   "stage": "publish",
+   "class": "designed-gate"
+  }
+ ],
+ "counts": {
+  "make_runs": 45,
+  "rows": 34,
+  "rechecks": 11,
+  "owner": 12,
+  "reviewer": 4,
+  "root": 5,
+  "compute": 2,
+  "hitm": 12,
+  "rerun": 0,
+  "setup": 6
+ },
+ "hitm": [
+  {
+   "category": "setup:orchestrate",
+   "who": "operator",
+   "n": {
+    "mx:en": 3,
+    "text:en": 3
+   }
+  },
+  {
+   "category": "setup:title-caps",
+   "who": "root",
+   "n": {
+    "mx:en": 1,
+    "text:en": 1
+   }
+  },
+  {
+   "category": "setup:rates",
+   "who": "root",
+   "n": {
+    "mx:en": 1,
+    "text:en": 1
+   }
+  },
+  {
+   "category": "setup:roster",
+   "who": "root",
+   "n": {
+    "mx:en": 1,
+    "text:en": 1
+   }
+  },
+  {
+   "category": "frames:closing",
+   "who": "operator",
+   "n": {
+    "asr:en": 1,
+    "mx:en": 1
+   }
+  },
+  {
+   "category": "paper-edit",
+   "who": "operator",
+   "n": {
+    "mx:en": 2
+   }
+  },
+  {
+   "category": "specs:stills",
+   "who": "operator",
+   "n": {
+    "mx:en": 1
+   }
+  },
+  {
+   "category": "specs:film_clips",
+   "who": "operator",
+   "n": {
+    "mx:en": 1
+   }
+  },
+  {
+   "category": "specs:music",
+   "who": "operator",
+   "n": {
+    "mx:en": 1
+   }
+  },
+  {
+   "category": "import:local-music",
+   "who": "operator",
+   "n": {
+    "mx:en": 2
+   }
+  },
+  {
+   "category": "episodes:plan",
+   "who": "operator",
+   "n": {
+    "mx:bn": 1
+   }
+  },
+  {
+   "category": "bundle-audio",
+   "who": "operator",
+   "n": {
+    "mx:bn": 1,
+    "mx:en": 1
+   }
+  },
+  {
+   "category": "owner:pick",
+   "who": "owner",
+   "n": {
+    "mx:en": 1
+   }
+  },
+  {
+   "category": "rerun",
+   "who": "",
+   "n": {}
+  },
+  {
+   "category": "words",
+   "who": "operator",
+   "n": {
+    "asr:en": 1
+   }
+  }
+ ],
+ "hidden": [
+  {
+   "actor": "operator",
+   "role": "compute",
+   "file": "music media",
+   "lang": "en",
+   "n": 2
+  },
+  {
+   "actor": "operator",
+   "role": "root",
+   "file": "episode-names.json",
+   "lang": "bn",
+   "n": 1
+  },
+  {
+   "actor": "operator",
+   "role": "root",
+   "file": "episode-names.json",
+   "lang": "en",
+   "n": 1
+  },
+  {
+   "actor": "operator",
+   "role": "root",
+   "file": "episode-review-01.json",
+   "lang": "bn",
+   "n": 1
+  }
+ ],
+ "touches": {
+  "mx": {
+   "owner designed": 11,
+   "owner hitm": 1,
+   "reviewer": 4,
+   "root": 5,
+   "compute": 2,
+   "operator": 11,
+   "rerun": 0,
+   "setup": 6,
+   "hidden": 2
+  },
+  "text": {
+   "owner designed": 2,
+   "owner hitm": 0,
+   "reviewer": 0,
+   "root": 0,
+   "compute": 0,
+   "operator": 0,
+   "rerun": 0,
+   "setup": 6,
+   "hidden": 0
+  },
+  "asr": {
+   "owner designed": 4,
+   "owner hitm": 0,
+   "reviewer": 0,
+   "root": 1,
+   "compute": 0,
+   "operator": 2,
+   "rerun": 0,
+   "setup": 0,
+   "hidden": 0
+  }
+ },
+ "automation": [
+  {
+   "touch": "setup:orchestrate",
+   "rows": 3,
+   "verdict": "safe only as a proposal",
+   "why": "a proposal from the source's title and author and the house defaults (logo, end card, Modal route, parallelism) that the operator edits; no spend"
+  },
+  {
+   "touch": "setup:title-caps",
+   "rows": 1,
+   "verdict": "keep human",
+   "why": "shared budget config; the default applies with no per-title action, and changing it is root's or the owner's authority"
+  },
+  {
+   "touch": "setup:rates",
+   "rows": 1,
+   "verdict": "keep human",
+   "why": "shared rates and caps; no per-title action, and changing them is root's or the owner's authority"
+  },
+  {
+   "touch": "setup:roster",
+   "rows": 1,
+   "verdict": "keep human",
+   "why": "the voice roster carries each voice's rights notes; adding a voice is root's decision"
+  },
+  {
+   "touch": "frames:closing",
+   "rows": 1,
+   "verdict": "safe only if checked",
+   "why": "only when read from a `closing` field of the source (book production); never when make would invent the spoken words (author text and rights)"
+  },
+  {
+   "touch": "paper-edit",
+   "rows": 2,
+   "verdict": "safe only as a proposal",
+   "why": "a proposal from the measured timing and the style pack; the reviewer's G4 follows"
+  },
+  {
+   "touch": "specs:stills",
+   "rows": 1,
+   "verdict": "safe only as a proposal",
+   "why": "spend follows, bounded by the owner's G2 quote and the Modal title and month caps; root's adherence review and the owner's pick follow"
+  },
+  {
+   "touch": "specs:film_clips",
+   "rows": 1,
+   "verdict": "safe only as a proposal",
+   "why": "spend follows, bounded by the owner's G2 quote and the Modal title and month caps; root's adherence review and the owner's G5 follow"
+  },
+  {
+   "touch": "specs:music",
+   "rows": 1,
+   "verdict": "safe",
+   "why": "zero spend and deterministic: `score-arc --write-specs` from the owner-confirmed arc; adding it to `MAKE_ALLOWED` leaves the owner's G5 downstream"
+  },
+  {
+   "touch": "import:local-music",
+   "rows": 2,
+   "verdict": "safe",
+   "why": "a zero-spend import of make's own local CC0 composition"
+  },
+  {
+   "touch": "episodes:plan",
+   "rows": 1,
+   "verdict": "safe",
+   "why": "`episodes --plan` is deterministic from the measured timing and the owner sees it at G5; the episode names stay root's authored phrases (or a proposal root reviews)"
+  },
+  {
+   "touch": "bundle-audio",
+   "rows": 2,
+   "verdict": "safe only if checked",
+   "why": "only if it writes locally and uploads or stages nothing (to confirm before it joins `MAKE_ALLOWED`); the owner's G6 still follows"
+  },
+  {
+   "touch": "owner:pick",
+   "rows": 1,
+   "verdict": "keep human",
+   "why": "an owner decision outside G1–G6; automating it needs a standing owner decision, not code"
+  },
+  {
+   "touch": "rerun",
+   "rows": 0,
+   "verdict": "safe",
+   "why": "make carrying on past a hand-over nobody waits on spends nothing and skips no gate"
+  },
+  {
+   "touch": "words",
+   "rows": 0,
+   "verdict": "keep human",
+   "why": "the words cell is an operator Colab step with no `asr` rate (R9); a paid run needs its rate and the operator's dispatch"
+  },
+  {
+   "touch": "owner designed",
+   "rows": 11,
+   "verdict": "keep human",
+   "why": "the owner's designed gates (G1–G3, G5, G6 and the three confirms) are the owner's by design"
+  },
+  {
+   "touch": "reviewer",
+   "rows": 4,
+   "verdict": "keep human",
+   "why": "the independent reviewer's G4 per scene and language"
+  },
+  {
+   "touch": "root",
+   "rows": 5,
+   "verdict": "keep human",
+   "why": "root's ElevenLabs orders (spend, credentials, a root-only provider mutation) and root's adherence reviews (a quality gate; could be an agent step, not make's)"
+  },
+  {
+   "touch": "compute",
+   "rows": 2,
+   "verdict": "keep human",
+   "why": "compute dispatch is Modal spend through the integration line's modal-jobs workflow only"
+  }
+ ],
+ "handoffs": [
+  {
+   "stage": "narration",
+   "lang": "en",
+   "to": "root",
+   "act": "order en 1"
+  },
+  {
+   "stage": "narration",
+   "lang": "en",
+   "to": "root",
+   "act": "order en 2"
+  },
+  {
+   "stage": "film",
+   "lang": "en",
+   "to": "compute",
+   "act": "<SLUG>-stills-f01"
+  },
+  {
+   "stage": "film",
+   "lang": "en",
+   "to": "root",
+   "act": "review <SLUG>-stills-f01"
+  },
+  {
+   "stage": "film",
+   "lang": "en",
+   "to": "compute",
+   "act": "<SLUG>-film-clips-f01"
+  },
+  {
+   "stage": "film",
+   "lang": "en",
+   "to": "root",
+   "act": "review <SLUG>-film-clips-f01"
+  },
+  {
+   "stage": "narration",
+   "lang": "bn",
+   "to": "root",
+   "act": "order bn 1"
+  }
+ ],
+ "observed": {
+  "closing_before_first_g2": true,
+  "measured_quote_bounds_worst_case": true,
+  "derived_episode_score_equals_source": true,
+  "shotplan_reprice_reopens": 1,
+  "shotplan_total_over_cap_modal_share_within": true,
+  "text_source_carries_bn": false,
+  "hidden_acts": "4 acts: 2 write another person's file, 2 write compute media",
+  "make_writes_for_a_person": 6,
+  "redo_within_reserve": true,
+  "no_owner_colab_batch": true,
+  "bn_shot_plans_approved": true
+ },
+ "figures": {
+  "toolchain": {
+   "numpy": "2.5.3",
+   "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+   "python": "3.13"
+  },
+  "credits_en": 1310,
+  "credits_bn": 1117,
+  "modal_usd_measured": [
+   4.4037,
+   4.4037
+  ],
+  "film_seconds": {
+   "en": 204.917,
+   "bn": 198.542
+  }
+ }
+}

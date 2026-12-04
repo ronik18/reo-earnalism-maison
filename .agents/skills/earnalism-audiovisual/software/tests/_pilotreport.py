@@ -314,3 +314,171 @@ def hidden_acts(rows, slug=None) -> list:
                 if role != "make" and role != a["actor"]:
                     out.append((r["run"], a["actor"], p.replace(slug, "<SLUG>") if slug else p, role))
     return sorted(out)
+
+
+# ---------------------------------------------------------------- which touches could be automated (P6 Task 7)
+# The reasoning of the P6 Task 5 classification, per category of a human-in-the-middle, setup or re-run row and per
+# designed touch: (verdict, why). The report prints a row for each category the walk met (or pins at zero).
+SAFE, PROPOSAL, CHECKED, HUMAN = "safe", "safe only as a proposal", "safe only if checked", "keep human"
+VERDICTS = (SAFE, PROPOSAL, CHECKED, HUMAN)
+AUTOMATION = {
+    "specs:music": (SAFE, "zero spend and deterministic: `score-arc --write-specs` from the owner-confirmed arc; "
+                          "adding it to `MAKE_ALLOWED` leaves the owner's G5 downstream"),
+    "import:local-music": (SAFE, "a zero-spend import of make's own local CC0 composition"),
+    "episodes:plan": (SAFE, "`episodes --plan` is deterministic from the measured timing and the owner sees it at G5; "
+                            "the episode names stay root's authored phrases (or a proposal root reviews)"),
+    "rerun": (SAFE, "make carrying on past a hand-over nobody waits on spends nothing and skips no gate"),
+    "setup:orchestrate": (PROPOSAL, "a proposal from the source's title and author and the house defaults (logo, end "
+                                    "card, Modal route, parallelism) that the operator edits; no spend"),
+    "paper-edit": (PROPOSAL, "a proposal from the measured timing and the style pack; the reviewer's G4 follows"),
+    "specs:stills": (PROPOSAL, "spend follows, bounded by the owner's G2 quote and the Modal title and month caps; "
+                               "root's adherence review and the owner's pick follow"),
+    "specs:film_clips": (PROPOSAL, "spend follows, bounded by the owner's G2 quote and the Modal title and month caps; "
+                                   "root's adherence review and the owner's G5 follow"),
+    "bundle-audio": (CHECKED, "only if it writes locally and uploads or stages nothing (to confirm before it joins "
+                              "`MAKE_ALLOWED`); the owner's G6 still follows"),
+    "frames:closing": (CHECKED, "only when read from a `closing` field of the source (book production); never when "
+                                "make would invent the spoken words (author text and rights)"),
+    "owner:pick": (HUMAN, "an owner decision outside G1–G6; automating it needs a standing owner decision, not code"),
+    "setup:title-caps": (HUMAN, "shared budget config; the default applies with no per-title action, and changing it "
+                                "is root's or the owner's authority"),
+    "setup:rates": (HUMAN, "shared rates and caps; no per-title action, and changing them is root's or the owner's "
+                           "authority"),
+    "setup:roster": (HUMAN, "the voice roster carries each voice's rights notes; adding a voice is root's decision"),
+    "words": (HUMAN, "the words cell is an operator Colab step with no `asr` rate (R9); a paid run needs its rate "
+                     "and the operator's dispatch"),
+}
+DESIGNED_TOUCHES = {
+    "owner designed": (HUMAN, "the owner's designed gates (G1–G3, G5, G6 and the three confirms) are the owner's by "
+                              "design"),
+    "reviewer": (HUMAN, "the independent reviewer's G4 per scene and language"),
+    "root": (HUMAN, "root's ElevenLabs orders (spend, credentials, a root-only provider mutation) and root's adherence "
+                    "reviews (a quality gate; could be an agent step, not make's)"),
+    "compute": (HUMAN, "compute dispatch is Modal spend through the integration line's modal-jobs workflow only"),
+}
+
+# ---------------------------------------------------------------- the named findings of the dry run (P6 Task 7)
+# (id, what, observed key, expected value or None, status). The report prints what the walk shows for the key (from
+# pilot_doc's `observed`); a boolean that differs from its expectation prints as not as expected (re-open it).
+FIXED_EAV, FIXED_FIXTURE, OPEN = "fixed in eav", "fixed in the fixture", "open for root"
+FINDINGS = [
+    ("F2", "The spoken closing is asked before the first quote, so G2 is decided once before the first order (no "
+           "extra G2 round for the closing's characters)", "closing_before_first_g2", True, FIXED_EAV),
+    ("F6", "The decided quote bounds the router's worst case for the planned jobs (the minimum plan is printed for "
+           "information)", "measured_quote_bounds_worst_case", True, FIXED_EAV),
+    ("F7", "A derived language's episode score reads the adopted shots' source scores; the harness now leaves each "
+           "Wan take in its imported form before the source's shot-score, so the derived lane adopts the picture the "
+           "source scored", "derived_episode_score_equals_source", True, FIXED_EAV + " (and in the harness)"),
+    ("F6b", "The re-price at the shot-plan approval point reopens G2 once in the pilot: the approved shot plans' worst "
+            "case exceeds the figure the owner decided at the measured quote", "shotplan_reprice_reopens", None, OPEN),
+    ("F6b-cap", "Whether \"exceeds the title cap\" means the Modal share or the total: the re-priced total is over the "
+                "title cap while its Modal share fits (the rest is routed to Colab); under the total reading this "
+                "pilot would be refused", "shotplan_total_over_cap_modal_share_within", True, OPEN),
+    ("Q1", "A text-only source cannot reach a derived bn language: the text adapter carries no translations[bn] (the "
+           "walk shows whether leg A's source carries one), so bn would be held for want of text when the derived lane "
+           "starts; leg A stops before that (Open question 1)", "text_source_carries_bn", False, OPEN),
+    ("A4-2", "Hidden acts: a person's file written inside another person's act (listed above)", "hidden_acts", None,
+     OPEN),
+    ("A4-3", "The derived lane's paper edits, world bible and cue and fx specs are written by make in its own run "
+             "(derived from the source's), with no operator act in bn", "make_writes_for_a_person", None, OPEN),
+    ("F1", "The redo of the faulted take fits the owner's redo reserve at production's share",
+     "redo_within_reserve", True, FIXED_FIXTURE),
+    ("F3", "No film job goes to an owner Colab batch over the title cap", "no_owner_colab_batch", True,
+     FIXED_FIXTURE),
+    ("F5", "The bn text has each en sentence's beats, so the reviewer approves bn's derived shot plans",
+     "bn_shot_plans_approved", True, FIXED_FIXTURE),
+]
+
+
+def _shows(value, expected) -> str:
+    if isinstance(value, bool):
+        txt = "yes" if value else "no"
+        return txt if expected is None or value == expected else f"{txt} (NOT as expected: re-open this finding)"
+    return str(value)
+
+
+# ---------------------------------------------------------------- render
+LEG_NAMES = {"mx": "B: the Maison export with translations[bn], en and bn to the owner's G6",
+             "text": "A: the text front door, to the first confirm",
+             "asr": "words variant: leg B's title with an asr rate, to the words cell's wait"}
+CLASS_NAMES = {"designed-gate": "designed gate", "handoff-root": "hand-off to root",
+               "handoff-compute": "hand-off to compute", "hitm": "human in the middle", "rerun": "re-run",
+               "setup": "setup"}
+
+
+def _cell(t) -> str:
+    return str(t).replace("|", "\\|").replace("\n", " ")
+
+
+def render(doc) -> str:
+    """The pilot report (Markdown) from a pilot_doc: deterministic, with no media-derived number, date, path, sha,
+    title or slug (the slug and title appear only as the <SLUG> and <TITLE> tokens)."""
+    legs = [lg["leg"] for lg in doc["legs"]]
+    c, obs = doc["counts"], doc["observed"]
+    out = ["# The eav make pilot: who acts, and where", "",
+           "Generated by `tests/test_make_pilot.py` from one dry, offline walk (no provider call, no spend, nothing "
+           "staged or published); regenerate it as the last section says, never edit it by hand. It certifies the "
+           "order of the waits and who acts on each, not providers, quality, rights or cost.", "",
+           "## What ran", "",
+           f"One command, `eav make <source>`, for one synthetic title in {' and '.join(doc['langs'])} (en the "
+           f"source, bn the derived language labelled AI translation). Leg B ran `make` {c['make_runs']} times: "
+           f"{c['rows']} runs the walk acted on, and {c['rechecks']} re-checks at the owner's waits, each of which "
+           "printed the identical wait and wrote nothing of the owner's.", "",
+           "| Leg | What it walks | Rows |", "|---|---|---|"]
+    out += [f"| `{lg['leg']}` | {_cell(LEG_NAMES[lg['leg']])} | {lg['rows']} |" for lg in doc["legs"]]
+    out += ["", "## Owner gates met", "", "In walk order (leg B); a derived language's wait carries its code.", "",
+            "| # | Wait | Stage | Class |", "|---|---|---|---|"]
+    out += [f"| {n} | {_cell(w['name'])} | {w['stage']} | {CLASS_NAMES[w['class']]} |"
+            for n, w in enumerate(doc["owner_waits"], 1)]
+    out += ["", "## Human-in-the-middle steps", "",
+            "Every row where someone other than the designed owner and reviewer gates must act, with the setup the "
+            "harness places as a person's before the first run. Counts are rows of the walk per leg (and language); "
+            "a zero is a category the plan expected that this walk did not meet.", "",
+            "| Category | Who | " + " | ".join(f"`{lg}`" + (" en | `mx` bn" if lg == "mx" else "") for lg in legs)
+            + " | What the tooling lacks |",
+            "|---|---|" + "---|" * (len(legs) + 1) + "---|"]
+    for h in doc["hitm"]:
+        cells = [str(h["n"].get(f"{lg}:en", 0)) + " | " + str(h["n"].get(f"{lg}:bn", 0)) if lg == "mx"
+                 else str(h["n"].get(f"{lg}:en", 0) + h["n"].get(f"{lg}:bn", 0)) for lg in legs]
+        out.append(f"| `{h['category']}` | {h['who'] or '—'} | " + " | ".join(cells) + f" | {_cell(GAPS[h['category']])} |")
+    out += ["", "### Hidden acts", "",
+            "A file one person authors, written inside another person's act (leg B). Each is a human step the "
+            "wait text does not name.", "", "| Act by | File authored by | File | Language | Acts |",
+            "|---|---|---|---|---|"]
+    out += [f"| {x['actor']} | {x['role']} | `{x['file']}` | {x['lang']} | {x['n']} |" for x in doc["hidden"]]
+    out += ["", "## Human touches per leg", "",
+            "How many times each actor must act (`human_touches`): one touch per wait, the same wait printed again "
+            "being the same touch; `hidden` counts the hidden acts once per act.", "",
+            "| Touch | " + " | ".join(f"`{lg}`" for lg in legs) + " |", "|---|" + "---|" * len(legs)]
+    for b in TOUCH_BUCKETS:
+        out.append(f"| {b} | " + " | ".join(str(doc["touches"][lg][b]) for lg in legs) + " |")
+    out += ["", "## Which touches could be automated", "",
+            f"Verdicts: {', '.join(VERDICTS)}. A row per category the walk met (or pins at zero) and per designed "
+            "touch.", "", "| Touch | Leg B rows | Verdict | Why |", "|---|---|---|---|"]
+    for a in doc["automation"]:
+        out.append(f"| `{a['touch']}` | {a['rows']} | {a['verdict']} | {_cell(a['why'])} |")
+    rerun = [h for h in doc["hitm"] if h["category"] == "rerun"]
+    n_rerun = sum(rerun[0]["n"].values()) if rerun else 0
+    out += ["", "## Re-run rows", "",
+            (f"{n_rerun} row(s) where make stopped after a hand-over nobody waits on." if n_rerun else
+             "None in this walk: no row stopped after a hand-over nobody waits on.") +
+            f" Every row still needs someone to run `make` again after acting ({_cell(GAPS['rerun'])}).", "",
+            "## Designed hand-offs", "", "Root's steps and compute, in leg B order.", "",
+            "| Stage | Language | Hand-off to | Act |", "|---|---|---|---|"]
+    out += [f"| {x['stage']} | {x['lang']} | {x['to']} | {_cell(x['act'])} |" for x in doc["handoffs"]]
+    out += ["", "## Stub stand-ins", "", "| Stand-in | What the real provider or command does instead |",
+            "|---|---|"]
+    out += [f"| `{k}` | {_cell(v)} |" for k, v in STANDINS.items()]
+    out += ["", "## Findings from the pilot", "",
+            "What the dry run surfaced; the middle column is read from the walk.", "",
+            "| Finding | What | The walk shows | Status |", "|---|---|---|---|"]
+    for fid, what, key, expected, status in FINDINGS:
+        out.append(f"| {fid} | {_cell(what)} | {_cell(_shows(obs[key], expected))} | {status} |")
+    out += ["", "## What this pilot cannot prove offline", ""]
+    out += [f"- {line}" for line in CANNOT_PROVE]
+    out += ["", "## How to regenerate", "",
+            "From the skill's `software` folder: `python -m pytest -q tests/test_make_pilot.py` compares this report "
+            "and the pilot golden byte for byte. `EAV_UPDATE_GOLDENS=1 python -m pytest -q tests/test_make_pilot.py` "
+            "rewrites only these two (refused under CI); read the new report against the plan's expected "
+            "human-in-the-middle set before keeping it, and report any surprising row as a finding.", ""]
+    return "\n".join(out)

@@ -10,14 +10,16 @@ from pathlib import Path
 
 import pytest
 
-from eav import budget, cli, compose, eleven, make, makequote, makestate, narrorder
+from eav import budget, cli, compose, eleven, langtext, make, makequote, makestate, narrorder
 from eav.record import Record
 
 from tests._makeharness import FIXTURES, OWNER, REPO, REPO_AV, Harness, network_blocked
-from tests._pilotlegs import leg_a, pilot_harness, words_variant
-from tests._pilotreport import (CLASSES, GAPS, HITM_CATEGORIES, STANDINS, category, classify, diff, hidden_acts,
-                                human_touches, role_of, setup_rows, snapshot, via_of)
-from tests.test_make_golden import assert_matches_golden, tree_hashes
+from tests._pilotlegs import leg_a_walk, pilot_harness, words_walk
+from tests._media import skip_unless_recorded_toolchain, toolchain_fingerprint
+from tests._pilotreport import (AUTOMATION, CANNOT_PROVE, CLASSES, DESIGNED_TOUCHES, FINDINGS, GAPS, HITM_CATEGORIES,
+                                STANDINS, VERDICTS, category, classify, diff, hidden_acts, human_touches, render,
+                                role_of, setup_rows, snapshot, via_of)
+from tests.test_make_golden import assert_matches_golden, pattern_of, tree_hashes, update_requested
 
 PILOT = "pilot-lantern-ferry"
 FRAMES_PILOT = {k: v for k, v in json.loads((FIXTURES / PILOT / "frames.json").read_text(encoding="utf-8")).items()
@@ -329,10 +331,10 @@ def other_legs(tmp_path_factory):
     """Leg A (the text front door, "text", with its harness's setup rows) and the words variant ("asr"), walked once for
     the module (a few seconds; tests/_pilotlegs.py). The asr variant is leg B's title with an asr rate: no setup rows."""
     with network_blocked():
-        text = leg_a(tmp_path_factory.mktemp("pilot-lega"))
-        asr = words_variant(tmp_path_factory.mktemp("pilot-asr"))
+        ha, text = leg_a_walk(tmp_path_factory.mktemp("pilot-lega"))
+        hw, asr = words_walk(tmp_path_factory.mktemp("pilot-asr"))
     placed = pilot_harness(tmp_path_factory.mktemp("pilot-lega-setup"), "text").setup
-    return [*setup_rows(placed, "text"), *text, *asr]
+    return {"rows": [*setup_rows(placed, "text"), *text, *asr], "harnesses": {"text": ha, "asr": hw}}
 
 
 @pytest.fixture(scope="module")
@@ -341,7 +343,8 @@ def piloted(leg_b, other_legs):
     its run, row and reason (no xfail: the walk is unblocked since P6 Task 3c)."""
     b = leg_b["blocked"]
     assert b is None, f"leg B blocked at run {b['run']} ({proj(b['row'])[:4]}): {b['why']}\n{b['row']['next']}"
-    return {**leg_b, "all_rows": [*leg_b["all_rows"], *other_legs]}
+    return {**leg_b, "all_rows": [*leg_b["all_rows"], *other_legs["rows"]],
+            "harnesses": {LEG_B: leg_b["h"], **other_legs["harnesses"]}}
 
 
 # Findings the walk met and the fixture fixed, so leg B reaches G6 (each pinned by a test so it cannot come back):
@@ -588,8 +591,9 @@ def test_role_of_every_written_file(piloted):
 # and turn review inside the operator's episodes act: in en the names come with the operator's stills-specs act (Actors.write_specs plans the
 # episodes first) and root's turn review with root's own adherence review (not hidden); in bn both come with the
 # operator's episodes act. Also: the operator's zero-spend import copies the music make composed locally (from the
-# VCSL samples) into music/<job>/, and the harness's as_imported stand-in rewrites the source's Wan takes at the G5
-# (what the real import leaves, so bn can adopt them).
+# VCSL samples) into music/<job>/. The harness's as_imported stand-in no longer rewrites the source's Wan takes at the
+# G5 (P6 Task 7, the F7 harness residual): the stub compute leaves them in their imported form before the source's
+# shot-score, so as_imported only records them (test_derived_episode_score_equals_the_source_score).
 EXPECTED_HIDDEN = [
     (22, "operator", "production/audiovisual/<SLUG>/film/film-01/episode-names.json", "root"),
     (31, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-drone-2721894598.wav", "compute"),
@@ -601,8 +605,6 @@ EXPECTED_HIDDEN = [
     (32, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-phrase-2721894600.wav", "compute"),
     (32, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-solo-2721894599.wav", "compute"),
     (32, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/licences.json", "compute"),
-    (33, "harness", "production/audiovisual/<SLUG>/film_clips/<SLUG>-film-clips-f01/clips/f01s001-1a.mp4", "compute"),
-    (33, "harness", "production/audiovisual/<SLUG>/film_clips/<SLUG>-film-clips-f01/clips/f01s002-2a.mp4", "compute"),
     (40, "operator", "production/audiovisual/<SLUG>/langs/bn/film/film-01/episode-names.json", "root"),
     (40, "operator", "production/audiovisual/<SLUG>/langs/bn/quality/episode-review-01.json", "root"),
 ]
@@ -721,3 +723,256 @@ def test_the_walk_uses_only_declared_standins(piloted):
 def test_human_touches_per_title(piloted):
     for leg, want in TOUCHES.items():
         assert human_touches([r for r in piloted["all_rows"] if r["leg"] == leg]) == want, leg
+
+
+# ------------------------------------------------------------------------------------------------ the F7 harness residual
+def _episode_scores(root) -> tuple:
+    from eav import episodes as episodes_mod
+    doc = json.loads(episodes_mod.score_path(root, 1).read_text(encoding="utf-8"))
+    return doc["score"], [(e["n"], e["total"], e["E1"]["points"], e["E2"]["points"]) for e in doc["episodes"]]
+
+
+def test_derived_episode_score_equals_the_source_score(piloted):
+    """F7's harness residual fixed: the stub compute leaves each Wan take in its imported form before the source's
+    shot-score runs, so bn adopts the very picture en scored and its episode score reads the source's shot scores
+    (E1 hook, E2 strength). The two lanes' computed scores are compared; no figure is typed."""
+    h = piloted["h"]
+    assert _episode_scores(h.root_of("bn")) == _episode_scores(h.root)
+    bn = json.loads((h.root_of("bn") / "quality" / "episodes-01.json").read_text(encoding="utf-8"))
+    assert not [f for e in bn["episodes"] for f in e["findings"] if "not the picture the source scored" in str(f)]
+
+
+# ------------------------------------------------------------------------------------------------ Task 7: golden, report
+# The pilot golden (schema eav.make-pilot/1) and the generated report. Both are written only by
+# EAV_UPDATE_GOLDENS=1 (refused under CI, test_make_golden.update_requested) and compared byte for byte otherwise. The
+# golden's `figures` (credits, the measured Modal figure, the films' seconds) depend on the generated media, so they
+# are compared only on the toolchain that recorded them; the report holds none of them.
+FX = FIXTURES / PILOT
+GOLDEN = FX / "golden.json"
+SKILL = Path(__file__).resolve().parents[2]
+REPORT = SKILL / "references" / "pilot" / "pilot-report.md"
+LEGS = (LEG_B, "text", "asr")
+
+
+def _masks(h, title):
+    """(mask, pattern) for one leg's harness: `mask` a plain text (root, checkout, any 64-hex sha, a checkout path cut
+    short at the end of an operator's 60-character note, the slug and the title as tokens); `pattern` a wait text
+    as test_make_golden.pattern_of makes it, with the <SLUG> and <TITLE> tokens."""
+    root, base = str(h.root), str(h.d)
+
+    def mask(t):
+        t = re.sub(r"[0-9a-f]{64}", "<SHA>", str(t).replace(root, "<ROOT>").replace(base, "<TMP>"))
+        for k in range(len(base), 1, -1):
+            if t.endswith(base[:k]):
+                t = t[:-k] + "<TMP>..."
+                break
+        return t.replace(h.slug, "<SLUG>").replace(title, "<TITLE>")
+
+    def pattern(t):
+        return pattern_of(t, h.root, h.d).replace(re.escape(h.slug), "<SLUG>").replace(re.escape(title), "<TITLE>")
+    return mask, pattern
+
+
+def _owner_wait_name(r, mask) -> str:
+    name = pilot_owner_waits([r])[0]
+    gate = name.split()[0]
+    if gate == "confirm":
+        return mask(next(a["what"] for a in r["acts"] if a["actor"] == "owner"))
+    if gate == "G2":
+        why = ("reopened: the approved shot plans' worst case" if REPRICE_REOPEN in r["next"] else
+               "reopened: the measured quote" if "The quote changed since the owner decided it" in r["next"] else
+               "the provisional quote")
+        return f"{name} ({why})"
+    if gate == "G6":
+        return "G6 (the staged bundle awaiting the owner's clearance)"
+    return {"pick": "pick (the stills)"}.get(name, name)
+
+
+def _hidden_rows(rows, slug) -> list:
+    got = {}
+    for run, actor, path, role in hidden_acts(rows, slug):
+        kind = next((k for k in ("stills", "film_clips", "music") if f"/{k}/" in f"/{path}"), None)
+        f = f"{kind} media" if role == "compute" and kind else path.rsplit("/", 1)[-1]
+        got.setdefault((actor, role, f, "bn" if "/langs/bn/" in path else "en"), set()).add(run)
+    return [{"actor": a, "role": r, "file": f, "lang": lang, "n": len(runs)}
+            for (a, r, f, lang), runs in sorted(got.items())]
+
+
+def _credits(h, lang) -> int:
+    root = h.root_of(lang)
+    shas = {s for _, s in narrorder.read_all(root)}
+    led = eleven._load(make._eleven_ledger(Record.load(root)))["rows"]
+    return sum(r["chars"] for r in led if r["order_sha256"] in shas)
+
+
+def _observed(piloted) -> dict:
+    """What the walk shows for each named finding (_pilotreport.FINDINGS): booleans and counts, no figure."""
+    h, rows = piloted["h"], piloted["rows"]
+    g2 = [i for i, r in enumerate(rows) if r["gate"] == "G2" and r["waiting_on"] == "owner" and r["lang"] is None]
+    closing = [i for i, r in enumerate(rows) if CLOSING_WAIT in r["next"]]
+    decided = [e["detail"] for e in Record.load(h.root).data["events"] if (e["stage"], e["result"]) == make.QUOTE_EVENT]
+    measured = [d for d in decided if quote_basis(d) == "measured"]
+    sp = decided[-1]["films"][0].get("shotplan") or {}
+    rates = json.loads(h.rates.read_text(encoding="utf-8"))
+    cap = budget.modal_title_cap(rates, h.slug, budget.known_title_slugs(h.av))
+    split = sp.get("split") or {}
+    orders = [d for d, _ in narrorder.read_all(h.root)]
+    shas = {o["n"]: s for o, s in narrorder.read_all(h.root)}
+    led = eleven._load(make._eleven_ledger(Record.load(h.root)))["rows"]
+    text_src = piloted["harnesses"]["text"].root / "source.json"
+    bn_g4 = [r for r in rows if r["lang"] == "bn" and r["gate"] == "G4"]
+    hidden = hidden_acts(rows, h.slug)
+    return {
+        "closing_before_first_g2": bool(closing and g2 and closing[0] < g2[0]),
+        "measured_quote_bounds_worst_case": bool(measured) and all(
+            f.get("worst_usd", 0) >= f["figure_usd"] > 0 for d in measured for f in d["films"]),
+        "derived_episode_score_equals_source": _episode_scores(h.root_of("bn")) == _episode_scores(h.root),
+        "shotplan_reprice_reopens": len([r for r in rows if REPRICE_REOPEN in r["next"]]),
+        "shotplan_total_over_cap_modal_share_within": bool(sp) and sp["worst_usd"] > cap and (
+            split.get("modal_usd", 0) + sp.get("reserve_usd", 0) <= cap),
+        "text_source_carries_bn": langtext.translation(cli._json(text_src), "bn") is not None,
+        "hidden_acts": "{} acts: {} write another person's file, {} write compute media".format(
+            len({(run, a) for run, a, _, _ in hidden}), len({(run, a) for run, a, _, role in hidden if role in PERSON_ROLES}),
+            len({(run, a) for run, a, _, role in hidden if role == "compute"})),
+        "make_writes_for_a_person": len([p for r in rows for p in r["make_wrote"] if role_of(p) not in ("make",)]),
+        "redo_within_reserve": [o["kind"] for o in orders] == ["first", "redo"] and all(
+            sum(x["chars"] for x in led if x["order_sha256"] == shas[o["n"]]) <= o["max_credits"] for o in orders),
+        "no_owner_colab_batch": not [r for r in rows if "Colab batch" in r["next"]],
+        "bn_shot_plans_approved": bool(bn_g4) and all(a["actor"] == "reviewer" for r in bn_g4 for a in r["acts"])
+                                  and proj(rows[-1])[:4] == G6_END,
+    }
+
+
+def pilot_doc(piloted) -> dict:
+    """The pilot golden (schema eav.make-pilot/1) of the walk: every leg's rows with their class, category and acts
+    (paths, shas, the slug and the title masked), the owner's waits, the counts, the human touches, the automation
+    verdicts, the hidden acts, the findings' observations and (toolchain-gated) the figures."""
+    h, rows, title = piloted["h"], piloted["rows"], json.loads((FX / "frames.json").read_text(encoding="utf-8"))["title"]
+    masks = {lg: _masks(piloted["harnesses"][lg], title) for lg in LEGS}
+    transcript = []
+    for r in piloted["all_rows"]:
+        mask, pattern = masks[r["leg"]]
+        transcript.append({
+            "leg": r["leg"], "stage": r["stage"], "gate": r["gate"], "waiting_on": r["waiting_on"], "lang": r["lang"],
+            "next_pattern": pattern(r["next"]), "class": classify(r), "category": category(r),
+            "acts": [{"actor": a["actor"], "what": mask(a["what"]), "via": a["via"],
+                      "wrote": [mask(p) for p in a["wrote"]]} for a in r.get("acts", ())]})
+    b_all = [r for r in piloted["all_rows"] if r["leg"] == LEG_B]
+    kinds = Counter(classify(r) for r in b_all)
+    hitm = Counter((r["leg"], category(r), r["lang"] or "en") for r in piloted["all_rows"]
+                   if classify(r) in ("hitm", "rerun", "setup"))
+    who = {}
+    for r in piloted["all_rows"]:
+        if classify(r) in ("hitm", "rerun", "setup"):
+            who.setdefault(category(r), set()).add(r["waiting_on"])
+    touches = {lg: human_touches([r for r in piloted["all_rows"] if r["leg"] == lg]) for lg in LEGS}
+    automation = [{"touch": c, "rows": sum(n for (lg, cat, _), n in hitm.items() if lg == LEG_B and cat == c),
+                   "verdict": AUTOMATION[c][0], "why": AUTOMATION[c][1]} for c in HITM_CATEGORIES]
+    automation += [{"touch": b, "rows": touches[LEG_B][b], "verdict": v, "why": why}
+                   for b, (v, why) in DESIGNED_TOUCHES.items()]
+    mask_b = masks[LEG_B][0]
+    return {
+        "schema": "eav.make-pilot/1", "slug": "<SLUG>", "langs": list(h.langs),
+        "legs": [{"leg": lg, "rows": len([r for r in piloted["all_rows"] if r["leg"] == lg and not r.get("setup")])}
+                 for lg in LEGS],
+        "transcript": transcript,
+        "owner_order": pilot_owner_waits(rows),
+        "owner_waits": [{"name": _owner_wait_name(r, mask_b), "stage": r["stage"], "class": classify(r)}
+                        for r in rows if r["waiting_on"] == "owner"],
+        "counts": {"make_runs": len(rows) + piloted["rechecked"], "rows": len(rows), "rechecks": piloted["rechecked"],
+                   "owner": len([r for r in rows if r["waiting_on"] == "owner"]),
+                   "reviewer": len([r for r in rows if r["waiting_on"] == "reviewer"]),
+                   "root": kinds["handoff-root"], "compute": kinds["handoff-compute"], "hitm": kinds["hitm"],
+                   "rerun": kinds["rerun"], "setup": kinds["setup"]},
+        "hitm": [{"category": c, "who": ", ".join(sorted(who.get(c, ()))),
+                  "n": {f"{lg}:{lang}": n for (lg, cat, lang), n in sorted(hitm.items()) if cat == c}}
+                 for c in HITM_CATEGORIES],
+        "hidden": _hidden_rows(rows, h.slug),
+        "touches": touches,
+        "automation": automation,
+        "handoffs": [{"stage": r["stage"], "lang": r["lang"] or "en", "to": classify(r).split("-", 1)[1],
+                      "act": "; ".join(mask_b(a["what"]) for a in r["acts"])}
+                     for r in rows if classify(r).startswith("handoff-")],
+        "observed": _observed(piloted),
+        "figures": {"toolchain": toolchain_fingerprint(), "credits_en": _credits(h, "en"),
+                    "credits_bn": _credits(h, "bn"),
+                    "modal_usd_measured": [d["modal_usd"] for d in
+                                           [e["detail"] for e in Record.load(h.root).data["events"]
+                                            if (e["stage"], e["result"]) == make.QUOTE_EVENT]
+                                           if quote_basis(d) == "measured"],
+                    "film_seconds": {lang: sum(e["seconds"] for e in json.loads(
+                        (h.root_of(lang) / "quality" / "episodes-01.json").read_text(encoding="utf-8"))["episodes"])
+                        for lang in h.langs}},
+    }
+
+
+def assert_matches_pilot_golden(piloted, golden):
+    """The walk's pilot_doc equals the golden in everything but the toolchain-gated figures."""
+    doc = pilot_doc(piloted)
+    assert golden["schema"] == doc["schema"]
+    for k in doc:
+        if k != "figures":
+            assert doc[k] == golden[k], k
+
+
+def test_pilot_golden_and_report_written_only_on_request(piloted):
+    doc = pilot_doc(piloted)
+    text = render(doc)
+    if update_requested():                            # EAV_UPDATE_GOLDENS=1; pytest.fail under CI
+        GOLDEN.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        REPORT.parent.mkdir(exist_ok=True)
+        REPORT.write_text(text, encoding="utf-8")
+    assert text == REPORT.read_text(encoding="utf-8")
+    assert_matches_pilot_golden(piloted, json.loads(GOLDEN.read_text(encoding="utf-8")))   # figures excluded
+
+
+def test_pilot_figures_pin_is_toolchain_gated(piloted):
+    g = json.loads(GOLDEN.read_text(encoding="utf-8"))["figures"]
+    skip_unless_recorded_toolchain(g["toolchain"])
+    assert {k: v for k, v in pilot_doc(piloted)["figures"].items() if k != "toolchain"} == \
+        {k: v for k, v in g.items() if k != "toolchain"}
+
+
+def test_report_has_no_title_path_sha_or_date():
+    text = REPORT.read_text(encoding="utf-8")
+    title = json.loads((FX / "frames.json").read_text())["title"]
+    assert title not in text and PILOT not in text and "/tmp" not in text and str(REPO) not in text
+    assert not re.search(r"[0-9a-f]{64}|\b20\d\d-\d\d-\d\d\b", text)
+    rest = text
+    for line in CANNOT_PROVE:   # the plan's verbatim list names the US$6 title cap; nothing else carries a figure
+        rest = rest.replace(line, "")
+    assert not re.search(r"US\$\s*\d|\d\s*CU\b|\d+(\.\d+)?\s*s\b|credits? \d", rest)   # no cost, credit or duration
+
+
+def test_report_lists_every_hitm_row_and_cannot_prove():
+    text = REPORT.read_text(encoding="utf-8")
+    for _, cat, _ in KNOWN_HITM:
+        assert f"`{cat}`" in text
+    for line in CANNOT_PROVE:
+        assert line in text
+    assert "## Human-in-the-middle steps" in text and "## What this pilot cannot prove offline" in text
+
+
+def test_report_carries_touches_automation_and_findings():
+    text = REPORT.read_text(encoding="utf-8")
+    for h in ("## Human touches per leg", "## Which touches could be automated", "## Findings from the pilot"):
+        assert h in text
+    for fid, *_ in FINDINGS:
+        assert f"| {fid} |" in text
+    assert "NOT as expected" not in text   # every finding's observation is as its status says
+    assert {v for v in VERDICTS if v in text} == set(VERDICTS)
+
+
+def test_report_update_refused_under_ci(monkeypatch):
+    monkeypatch.setenv("CI", "true")
+    monkeypatch.setenv("EAV_UPDATE_GOLDENS", "1")
+    with pytest.raises(pytest.fail.Exception, match="not allowed under CI"):
+        update_requested()
+
+
+def test_update_writes_only_the_pilot_golden_and_the_report():
+    """The update helper of this module writes GOLDEN and REPORT and no other golden or frozen file."""
+    import inspect
+    src = inspect.getsource(test_pilot_golden_and_report_written_only_on_request)
+    assert re.findall(r"(\w+)\.write_text", src) == ["GOLDEN", "REPORT"]
+    assert GOLDEN.parent.name == PILOT and REPORT.name == "pilot-report.md"

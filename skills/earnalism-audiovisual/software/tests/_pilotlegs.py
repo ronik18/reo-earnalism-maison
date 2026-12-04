@@ -26,12 +26,17 @@ def pilot_harness(tmp_path, source_kind="maison_export") -> Harness:
 def leg_a(tmp_path) -> list:
     """`make <owner>/pilot.md` with no --rights: G1 waits on the owner, a re-run does not move it, the scripted owner
     (stand-in) writes the evidence, the next run passes G1 and stops at the first make-confirm wait."""
+    return leg_a_walk(tmp_path)[1]
+
+
+def leg_a_walk(tmp_path):
+    """(harness, rows) of leg_a."""
     h = pilot_harness(tmp_path, "text")
     rows = [tag("text", h.step()), tag("text", h.step())]   # the wait, then the unmoved re-run
     assert rows[0]["gate"] == rows[1]["gate"] == "G1" and rows[0]["waiting_on"] == "owner"
     h.actors.owner("G1")
     rows.append(tag("text", h.step()))
-    return rows
+    return h, rows
 
 
 def words_walk(tmp_path):
