@@ -1,4 +1,5 @@
 """The skill text: frontmatter, references, stage-skill delegation and the byte-identical mirror."""
+import json
 import re
 import unittest
 from pathlib import Path
@@ -50,9 +51,14 @@ class DeletedModalCommandDocsTests(unittest.TestCase):
 
 class ModalCapDocsTests(unittest.TestCase):
     def test_docs_name_the_configured_cap(self):
+        rates = json.loads((CANONICAL.parents[1] / "production" / "audiovisual" / "rates.json").read_text(encoding="utf-8"))
+        month, title = float(rates["modal_month_cap_usd"]), float(rates["modal_title_cap_usd"])
         for rel in ("SKILL.md", "references/modal-route.md", "references/new-title-runbook.md"):
             text = " ".join((CANONICAL / rel).read_text(encoding="utf-8").split())
-            self.assertIn("US$42.50", text, rel)
+            self.assertIn(f"US${title:g}", text, f"{rel}: the title cap in rates.json")
+        for rel in ("SKILL.md", "references/modal-route.md", "references/new-title-runbook.md"):
+            text = " ".join((CANONICAL / rel).read_text(encoding="utf-8").split())
+            self.assertIn(f"US${month:.2f}", text, rel)   # the docs follow rates.json, never the other way round
             self.assertIn("modal_month_cap_usd", text, rel)
             for old in ("refuses past US$100", "hard cap US$100", "US$100 a month)"):
                 self.assertNotIn(old, text, f"{rel}: {old}")
