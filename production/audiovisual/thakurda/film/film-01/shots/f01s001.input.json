@@ -1,0 +1,313 @@
+{
+ "spine": "Nayanjor's old babus won the title by a lavish, theatrical extravagance no one today would attempt: tearing the borders off their saris, marrying a kitten for a lakh of rupees, and lighting a thousand lamps to turn night into day.",
+ "fidelity": "Checked against the scene text only (neighbours f01s002 not yet reviewed): no person is drawn, so no character may appear; every image is an object, a place or a pair of hands; the festival is the text's reported hearsay ('kathito achhe') and is drawn as an imagined shot bracketed by the unlit courtyard; 1880s Bengal, oil lamps only, nothing modern and no lettering on the petition.",
+ "motifs": [
+  "the lamp-lit mansion of Nayanjor (the later scenes return to its glory and its ruin)",
+  "the lamps that burn themselves out in feasting (f01s002's many-wicked lamp that burns its own oil)"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    1
+   ],
+   "subject": "the great pillared mansion of Nayanjor glowing gold at dusk, its arched balconies hung with garlands and oil lamps, a gravel drive running up to the steps",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "temple bell"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    3
+   ],
+   "subject": "a carpeted divan in the mansion's hall with a silver albola hookah, a thread of smoke curling up beside bolsters of fine silk",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "the mansion's empty durbar hall: gilded pillars, a chandelier of cut glass, a long white-sheeted carpet laid for a gathering that has not yet begun",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    6
+   ],
+   "subject": "the new age of titles: a gilded petition and a hand pressing a purse of coins across a lacquered table, racehorses and a dancer's whirling skirt in the lamplit background",
+   "framing": "medium wide",
+   "motion": "glide",
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "crowd murmur"
+    ],
+    "music": "phrase"
+   },
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   }
+  },
+  {
+   "beats": [
+    7,
+    7
+   ],
+   "subject": "a single lamp-lit corner of the old mansion where a worn silk fan and a folded gilded sash lie waiting on a chest, the title of babu unclaimed",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    8,
+    9
+   ],
+   "subject": "a pair of hands tearing the red woven border from a fine white Dhakai sari in a lamplit chamber, the muslin floating soft as mist",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "cloth tearing"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    12
+   ],
+   "subject": "an extreme close-up of a coarse red sari border beside smooth muslin, a gold-ringed hand drawing back from its roughness",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    13,
+    13
+   ],
+   "subject": "a white kitten in gold bridal jewellery and a red silk veil on a silver cushion under a flower-hung wedding canopy, a heap of silver rupees beside it",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "shehnai"
+    ],
+    "music": "phrase"
+   }
+  },
+  {
+   "beats": [
+    14,
+    14
+   ],
+   "subject": "the mansion's courtyard in deep night, the ranks of clay lamp-stands still unlit under a black sky",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.02,
+    "pan_x": -0.03,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "night crickets"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    15,
+    15
+   ],
+   "subject": "the courtyard, balconies and roof-edges of the mansion catching alight as countless clay lamps flare up row on row until the night glows gold as day",
+   "framing": "wide",
+   "motion": "wan",
+   "layer": "imagined",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamps catching"
+    ],
+    "music": "phrase"
+   },
+   "wan_res": "896x512",
+   "actions": [
+    "row upon row of clay lamps flare into flame across the courtyard, balconies and parapets, the night turning to gold",
+    "the glow climbs the pillars and the whole mansion blazes like noon"
+   ],
+   "plants": [
+    9
+   ]
+  },
+  {
+   "beats": [
+    16,
+    16
+   ],
+   "subject": "a shower of silver zari threads falling like sunbeams through the lamplight over the stone courtyard, each strand catching the glow",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "silver threads falling"
+    ],
+    "music": "phrase"
+   }
+  },
+  {
+   "beats": [
+    17,
+    17
+   ],
+   "subject": "silver threads settling over the courtyard flagstones, a slow rain of glitter in lamplight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "phrase"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "the courtyard after the festival, the last lamps still burning and silver threads lying on the stones in the first grey light of morning",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.02,
+    "pan_x": -0.03,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 10,
+  "at": 50.0
+ }
+}
