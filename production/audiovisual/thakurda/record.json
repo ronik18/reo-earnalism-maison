@@ -18478,6 +18478,20 @@
       },
       "path": "jobs/stills-f0b285c2/stills.ipynb",
       "sha256": "fcd663dd7ebc4f5fb0bf77ef7f051a95595fff746d4347163d8f8a0ebf399beb"
+    },
+    {
+      "bytes": 58073,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.0498633333333331,
+        "inputs_zip": "jobs/stills-fafc74ea/inputs.zip",
+        "job_id": "stills-fafc74ea",
+        "job_kind": "stills",
+        "manifest": "jobs/stills-fafc74ea/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/stills-fafc74ea/stills.ipynb",
+      "sha256": "e289d26aca3c5b2bd3c86b67dffeea9c8dca6d606691dd0d9ceff9ea35b49488"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -23352,6 +23366,26 @@
         "job_id": "stills-f0b285c2",
         "kind": "stills",
         "scene": "f01s003",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-05T07:55:52.563764+00:00",
+      "detail": {
+        "forecast_units": 1.0498633333333331,
+        "job_id": "stills-fafc74ea",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T07:55:52.586207+00:00",
+      "detail": {
+        "job_id": "stills-fafc74ea",
+        "kind": "stills",
         "target": "film-01"
       },
       "result": "job_target",
