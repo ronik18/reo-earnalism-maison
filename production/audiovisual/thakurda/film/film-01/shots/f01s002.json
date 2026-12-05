@@ -1,0 +1,361 @@
+{
+  "scene_id": "f01s002",
+  "spine": "Kailas babu, last of the Nayanjor babus, was born when the family's oil had already sunk to the bottom of the lamp; his father's grand funeral rites were its last blaze, then it was snuffed out and everything was sold for debt.",
+  "seconds": 53.752,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 6.551,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a long hall of the mansion of Nayanjor with a row of gilded chairs receding into the distance, one for each generation, the nearest chair bright and the far ones fading",
+      "bible_refs": [],
+      "sound": {
+        "vo": "ইহা হইতেই সকলে বুঝিবেন সেকালে বাবুদের বাবুয়ানা বংশানুক্রমে স্থায়ী",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 6.551,
+      "end": 8.15,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a single gilded chair, its gold leaf flaking, alone in the lamplit hall",
+      "bible_refs": [],
+      "sound": {
+        "vo": "হইতে পারিত না।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
+      "start": 8.15,
+      "end": 13.116,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a many-wicked brass lamp with every wick burning bright, its bowl brimming with oil, on a carved stand in the mansion hall",
+      "bible_refs": [],
+      "sound": {
+        "vo": "বহু-বর্ত্তিকা-বিশিষ্ট প্রদীপের মত নিজের তৈল নিজে",
+        "sfx": [
+          "lamp flame"
+        ],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 13.116,
+      "end": 16.3,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the same many-wicked lamp in close-up, its flames leaping high while the oil in the bowl sinks to the last dregs and the wicks begin to smoke",
+      "bible_refs": [],
+      "sound": {
+        "vo": "অল্পকালে ধুমধামেই নিঃশেষ করিয়া দিত।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "cut"
+    },
+    {
+      "n": 5,
+      "start": 16.3,
+      "end": 19.135,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu, thin and upright in his spotless white dhoti and mirzai jacket, standing in a brick lane before the weathered gate of the old mansion of Nayanjor",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "আমাদের কৈলাসচন্দ্র রায় চৌধুরী সেই",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 6,
+      "start": 19.135,
+      "end": 23.381,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a snuffed clay oil lamp on a cracked stone step, a last curl of smoke rising from its blackened wick",
+      "bible_refs": [],
+      "sound": {
+        "vo": "প্রখ্যাতযশ নয়নজোড়ের একটি নির্ব্বাপিত বাবু।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 23.381,
+      "end": 26.446,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "an empty carved wooden cradle in a dim room, a small brass lamp beside it burning low",
+      "bible_refs": [],
+      "sound": {
+        "vo": "ইনি যখন জন্মগ্রহণ করিয়াছিলেন তৈল তখন",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 8,
+      "start": 26.446,
+      "end": 29.631,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the brass lamp's shallow base seen from above, only a finger's depth of oil shining at the bottom",
+      "bible_refs": [],
+      "sound": {
+        "vo": "প্রদীপের তলদেশে আসিয়া ঠেকিয়াছিল;—",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
+      "start": 29.631,
+      "end": 39.517,
+      "framing": "wide",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "wan",
+      "wan_res": "896x512",
+      "subject": "the courtyard of the mansion lit for the old master's funeral rites, brass trays and mounds of food, a last great blaze of lamps and gifts",
+      "bible_refs": [],
+      "sound": {
+        "vo": "ইহার পিতার মৃত্যু হইলে পর নয়নজোড়ের বাবুয়ানা গোটাকতক অসাধারণ শ্রাদ্ধশান্তিতে অন্তিম দীপ্তি প্রকাশ করিয়া",
+        "sfx": [
+          "crowd murmur"
+        ],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "cut",
+      "actions": [
+        "lamps blaze up row on row across the courtyard as brass trays heaped with food are carried in",
+        "the flames shrink and gutter, and only a few still burn as the last tray is set down"
+      ]
+    },
+    {
+      "n": 10,
+      "start": 39.517,
+      "end": 45.425,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the tall lamp-stand of the mansion hall with every flame suddenly out, a last wisp of smoke over the dark empty hall",
+      "bible_refs": [],
+      "sound": {
+        "vo": "হঠাৎ নিবিয়া গেল। সমস্ত বিষয় আশয় ঋণের দায়ে বিক্রয় হইল—",
+        "sfx": [
+          "lamp snuffed"
+        ],
+        "music": "phrase"
+      },
+      "layer": "memory",
+      "transition_in": "cut",
+      "plants": [
+        9
+      ]
+    },
+    {
+      "n": 11,
+      "start": 45.425,
+      "end": 48.005,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a small brass-bound wooden chest standing in an almost bare room, its lid open on a few old silver pieces",
+      "bible_refs": [],
+      "sound": {
+        "vo": "যে অল্প অবশিষ্ট রহিল তাহাতে",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 12,
+      "start": 48.005,
+      "end": 50.005,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a bare wall of the old mansion with a nail and a faded garland where a portrait once hung, dust on the floor beneath",
+      "bible_refs": [],
+      "sound": {
+        "vo": "পূর্ব্বপুরুষের খ্যাতি",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "cut"
+    },
+    {
+      "n": 13,
+      "start": 50.005,
+      "end": 52.052,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the great gate of Nayanjor shut with a chain and padlock, grass between the steps",
+      "bible_refs": [],
+      "sound": {
+        "vo": "রক্ষা করা অসম্ভব।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 14,
+      "start": 52.052,
+      "end": 53.752,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a single small clay lamp on the gate step, its flame low, the wick nearly out of oil",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "dissolve"
+    }
+  ],
+  "peak": {
+    "shot": 10,
+    "at": 40.0
+  },
+  "motifs": [
+    "the lamp-lit mansion of Nayanjor (the later scenes return to its glory and its ruin)",
+    "the lamps that burn themselves out in feasting (f01s002's many-wicked lamp that burns its own oil)",
+    "the old brass-bound chest of treasures (opened again in f01s007)"
+  ],
+  "fidelity": "Checked against the scene text only (f01s003 not yet reviewed): Kailas babu appears once, as the neat old gentleman of the bible (everyday dress), with no face crowded or named in the pictures; the father and the funeral crowd are not drawn, only the lit courtyard and trays; the lamp is the text's simile and runs as the scene's through-line; the cradle is empty, no infant is drawn; no lettering anywhere; early-1890s Calcutta, oil lamps only.",
+  "speech_end": 51.752,
+  "compute": {
+    "stills": 14,
+    "wan_shots": 1,
+    "wan_clips": 2,
+    "cu": 0.611
+  }
+}

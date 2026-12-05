@@ -1,0 +1,330 @@
+{
+ "spine": "Kailas babu, last of the Nayanjor babus, was born when the family's oil had already sunk to the bottom of the lamp; his father's grand funeral rites were its last blaze, then it was snuffed out and everything was sold for debt.",
+ "fidelity": "Checked against the scene text only (f01s003 not yet reviewed): Kailas babu appears once, as the neat old gentleman of the bible (everyday dress), with no face crowded or named in the pictures; the father and the funeral crowd are not drawn, only the lit courtyard and trays; the lamp is the text's simile and runs as the scene's through-line; the cradle is empty, no infant is drawn; no lettering anywhere; early-1890s Calcutta, oil lamps only.",
+ "motifs": [
+  "the lamp-lit mansion of Nayanjor (the later scenes return to its glory and its ruin)",
+  "the lamps that burn themselves out in feasting (f01s002's many-wicked lamp that burns its own oil)",
+  "the old brass-bound chest of treasures (opened again in f01s007)"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "a long hall of the mansion of Nayanjor with a row of gilded chairs receding into the distance, one for each generation, the nearest chair bright and the far ones fading",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    1
+   ],
+   "subject": "a single gilded chair, its gold leaf flaking, alone in the lamplit hall",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "a many-wicked brass lamp with every wick burning bright, its bowl brimming with oil, on a carved stand in the mansion hall",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    4
+   ],
+   "subject": "the same many-wicked lamp in close-up, its flames leaping high while the oil in the bowl sinks to the last dregs and the wicks begin to smoke",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "Kailas babu, thin and upright in his spotless white dhoti and mirzai jacket, standing in a brick lane before the weathered gate of the old mansion of Nayanjor",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    6
+   ],
+   "subject": "a snuffed clay oil lamp on a cracked stone step, a last curl of smoke rising from its blackened wick",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    7
+   ],
+   "subject": "an empty carved wooden cradle in a dim room, a small brass lamp beside it burning low",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    8,
+    8
+   ],
+   "subject": "the brass lamp's shallow base seen from above, only a finger's depth of oil shining at the bottom",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    9
+   ],
+   "subject": "the courtyard of the mansion lit for the old master's funeral rites, brass trays and mounds of food, a last great blaze of lamps and gifts",
+   "framing": "wide",
+   "motion": "wan",
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "crowd murmur"
+    ],
+    "music": "drone"
+   },
+   "wan_res": "896x512",
+   "actions": [
+    "lamps blaze up row on row across the courtyard as brass trays heaped with food are carried in",
+    "the flames shrink and gutter, and only a few still burn as the last tray is set down"
+   ]
+  },
+  {
+   "beats": [
+    10,
+    11
+   ],
+   "subject": "the tall lamp-stand of the mansion hall with every flame suddenly out, a last wisp of smoke over the dark empty hall",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamp snuffed"
+    ],
+    "music": "phrase"
+   },
+   "plants": [
+    9
+   ]
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "a small brass-bound wooden chest standing in an almost bare room, its lid open on a few old silver pieces",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    13,
+    13
+   ],
+   "subject": "a bare wall of the old mansion with a nail and a faded garland where a portrait once hung, dust on the floor beneath",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    14,
+    14
+   ],
+   "subject": "the great gate of Nayanjor shut with a chain and padlock, grass between the steps",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "a single small clay lamp on the gate step, its flame low, the wick nearly out of oil",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 10,
+  "at": 40.0
+ }
+}
