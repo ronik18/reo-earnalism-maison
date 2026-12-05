@@ -1,0 +1,455 @@
+{
+  "scene_id": "f01s003",
+  "spine": "Kailas babu left ruined Nayanjor for Calcutta, his son died leaving a daughter, and the narrator, a self-made man's son next door, proudly prefers his father's iron safe of Company paper to a bankrupt line of babus.",
+  "seconds": 69.648,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 5.051,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu in his plain white dhoti, a small bundle in his hand, walking away from the great gate of Nayanjor on a dusty country road in grey-green daylight, seen from behind, a second long shadow beside his own",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "সেই জন্য নয়নজোড় ত্যাগ করিয়া পুত্রকে সঙ্গে লইয়া কৈলাস",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 5.051,
+      "end": 7.921,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a narrow North Calcutta brick lane of lime-plastered houses with flat roofs and louvred shutters in early morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "বাবু কলিকাতায় আসিয়া বাস করিলেন—",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 3,
+      "start": 7.921,
+      "end": 10.949,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a small pair of brass child's anklets lying on the whitewashed sill of an iron-barred window, morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "পুত্রটিও একটি কন্যামাত্র রাখিয়া",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 10.949,
+      "end": 16.1,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a single small clay lamp burning on the window ledge of a whitewashed lodging at dusk, a plain wooden stool left empty beside it",
+      "bible_refs": [],
+      "sound": {
+        "vo": "এই হতগৌরব সংসার পরিত্যাগ করিয়া পরলোকে গমন করিলেন।",
+        "sfx": [
+          "lamp flame"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 5,
+      "start": 16.1,
+      "end": 21.062,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.03,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "two houses side by side in a North Calcutta lane at midday: Kailas babu's small whitewashed lodging and, next to it, a large plain solid house with high windows",
+      "bible_refs": [],
+      "sound": {
+        "vo": "আমরা তাঁহার কলিকাতার প্রতিবেশী। আমাদের ইতিহাসটা তাঁহাদের",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 6,
+      "start": 21.062,
+      "end": 23.533,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a heavy teak desk with an open ledger and a brass balance in the plain high-ceilinged room of the narrator's house, bare of any ornament, in clear daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "হইতে সম্পূর্ণ বিপরীত। আমার",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 23.533,
+      "end": 27.695,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a merchant's counting-room with stacked ledgers, sacks of grain and a brass weighing scale on a teak table in clear morning light, no one present",
+      "bible_refs": [],
+      "sound": {
+        "vo": "পিতা নিজের চেষ্টায় ধন উপার্জ্জন করিয়াছিলেন।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 8,
+      "start": 27.695,
+      "end": 30.768,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.02,
+        "pan_x": -0.03,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a plain short white dhoti hanging on a wooden peg, its hem well above the floor, beside a reed pen and a ledger",
+      "bible_refs": [],
+      "sound": {
+        "vo": "তিনি কখনও হাঁটুর নিম্নে কাপড় পরিতেন না,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
+      "start": 30.768,
+      "end": 35.083,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a ledger open on a teak desk, neat columns of figures in a clean hand, a reed pen laid across it and a small stack of copper coins counted into tidy rows",
+      "bible_refs": [],
+      "sound": {
+        "vo": "কড়াক্রান্তির হিসাব রাখিতেন, এবং বাবু উপাধি লাভের জন্য",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "cut"
+    },
+    {
+      "n": 10,
+      "start": 35.083,
+      "end": 39.692,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a plain teak desk with only an inkwell, a ledger and a brass lamp, a gilded ceremonial sash hanging unused on a hook behind it",
+      "bible_refs": [],
+      "sound": {
+        "vo": "তাঁহার লালসা ছিল না। সে জন্য আমি তাঁহার একমাত্র",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "cut"
+    },
+    {
+      "n": 11,
+      "start": 39.692,
+      "end": 42.038,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator, a handsome young Bengali gentleman in a fine white dhoti and cream panjabi, standing with his head slightly bowed before the plain desk, seen from behind in quiet gratitude",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "পুত্র তাঁহার নিকট কৃতজ্ঞ আছি।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 12,
+      "start": 42.038,
+      "end": 44.806,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a wooden shelf of printed Bengali books and a brass inkstand in the narrator's house, a lit lamp beside them",
+      "bible_refs": [],
+      "sound": {
+        "vo": "আমি যে লেখা পড়া শিখিয়াছি এবং",
+        "sfx": [
+          "lamp flame"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 13,
+      "start": 44.806,
+      "end": 50.803,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator's heavy black iron safe standing with its door ajar, neat bags of coins and bundles of tied papers on its shelves, in steady lamplight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "নিজের প্রাণ ও মান রক্ষার উপযোগী যথেষ্ট অর্থ বিনা চেষ্টায় প্রাপ্ত",
+        "sfx": [
+          "lamp flame"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 14,
+      "start": 50.803,
+      "end": 55.258,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator, a handsome young Bengali gentleman in cream panjabi, seated upright at his teak desk beside the open iron safe, a faint complacent smile of pride",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "হইয়াছি, ইহাই আমি পরম গৌরবের বিষয় বলিয়া জ্ঞান করি—",
+        "sfx": [],
+        "music": "phrase"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "plants": [
+        13
+      ]
+    },
+    {
+      "n": 15,
+      "start": 55.258,
+      "end": 60.24,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "an empty storeroom with open bare chests and a faded garland on the wall, a single shaft of light on the dusty shelves",
+      "bible_refs": [],
+      "sound": {
+        "vo": "শূন্য ভাণ্ডারে পৈতৃক বাবুয়ানার উজ্জ্বল ইতিহাসের অপেক্ষা",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 16,
+      "start": 60.24,
+      "end": 64.177,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the iron safe's shelf with neat folded sheets of Company paper tied in bundles with red tape, a brass lock beside them",
+      "bible_refs": [],
+      "sound": {
+        "vo": "লোহার সিন্দুকের মধ্যে পৈতৃক কোম্পানির কাগজ আমার",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 17,
+      "start": 64.177,
+      "end": 67.948,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.03,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "an old brass balance on the teak desk: one pan holding a faded gilded garland, the other holding a bundle of Company papers and sinking lower",
+      "bible_refs": [],
+      "sound": {
+        "vo": "নিকট অনেক বেশী মূল্যবান বলিয়া মনে হয়।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 18,
+      "start": 67.948,
+      "end": 69.648,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the iron safe with its door closed, a lamp's glow on its black surface",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [
+          "lamp flame"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 14,
+    "at": 52.0
+  },
+  "motifs": [
+    "the lamps that burn themselves out in feasting (f01s002's many-wicked lamp that burns its own oil)",
+    "the narrator's iron safe and teak desk (the desk where the plan is drawn up in f01s017)",
+    "the brass balance (a title weighed against paper)"
+  ],
+  "fidelity": "Checked against the scene text and f01s001-f01s002: the narrator's father is not drawn (his anchor is deferred, so only his dhoti, ledger and desk appear); the son and the daughter are not drawn (anklets and a lamp stand for them); Kailas babu appears once, from behind, in everyday dress; the narrator appears twice, in his bible dress; no lettering anywhere; early-1890s Calcutta, oil lamps only.",
+  "speech_end": 67.648,
+  "compute": {
+    "stills": 18,
+    "wan_shots": 0,
+    "wan_clips": 0,
+    "cu": 0
+  }
+}
