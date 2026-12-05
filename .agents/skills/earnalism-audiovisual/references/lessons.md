@@ -70,3 +70,5 @@ advice (L1-L11) and print when `plan-shots` runs.
   wires across the sky and a modern streetlamp. A street lamp or bracket invites wires: leave lamps out of exterior street views, and
   describe the roofline ("straight roof edges against a clear empty sky"). Look at a failed redo before the next round (one image).
 - Settle a batch's observed CU pro rata to the reservations when Colab shows only the total balance drop; say so in the report.
+- Redo round 2 worked once the lamp was gone and 3 candidates were drawn: of 9 stills, 4 had no hard anachronism (every shot had one).
+  Three candidates per redo shot is the default for a hard-fail redo; one candidate is a coin toss the gate loses about half the time.
