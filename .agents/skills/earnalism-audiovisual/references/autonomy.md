@@ -74,10 +74,20 @@ taste or cannot be undone, ask; otherwise decide.
    done by hand, as `stills_specs.py` and `gate_summary.py --redo` did); (c) one `lessons.md` entry with the numbers (counts, CU, fail
    rates); (d) fix any rule the round proved wrong (for example the first deputy-spectacles exemption was too wide). Then tell the owner
    in one line what got faster. A round with no retro is not finished.
-7. **Slow-path check:** if root is about to do the same multi-step job by hand a second time (spec writing, redo sets, fetching,
+7. **Hand-over gate:** before telling the owner to start any Colab batch, run `scripts/handover_check.py` (zip sizes under 95 MB, Codex prompt
+   names every job, nothing unpushed) and apply `references/colab-operations.md` section 3 (keep the 25 % reserve). The owner's time is the scarce resource: every
+   avoidable rework round, oversize zip or failed allocation is a retro item.
+8. **Slow-path check:** if root is about to do the same multi-step job by hand a second time (spec writing, redo sets, fetching,
    settling, pricing), build the script or brief first.
 
 ## Honesty
 
 A decision made under this delegation is recorded as the delegation's, never as the owner's words. A `breath_min` reason
 or an approval quotes the owner only when the owner said it for that case.
+
+## Owner working preferences observed (Dec 2026)
+
+- One pasted line per Colab batch (`Follow the Codex prompt ...`); the owner runs it, Claude does the rest.
+- Speed and accuracy of the next film matter more than polish of this round's process notes; improvements go into the skill the same turn.
+- Plain instructions adopt recommendations wholesale ("from the recommended picks", "rebuild in five groups"); decisions the skill reserves for the owner (certain gate fails, deputy spectacles, spend past a cap) are still listed back, not assumed.
+- Colab CU is rationed across months (title cap 130 CU for Thakurda, month cap 100 CU, spread across months): plan builds to leave the reserve.

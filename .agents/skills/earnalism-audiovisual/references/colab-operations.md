@@ -1,0 +1,78 @@
+# Colab operations playbook: bottlenecks of the manual run and how to shrink them
+
+Written from Thakurda film 1 (Dec 2026), the first title taken from approved plans to a clip build. Facts are marked **measured**
+(ledger, rates.json, the owner's balances), **derived** (arithmetic on measured rates) or **open** (not yet known: ask or measure,
+never assume). Read it before building any batch of Colab jobs, and add a line after every round (retro rule 6, `autonomy.md`).
+
+## 1. Where the owner's hands go (the bottleneck map)
+
+Colab is run by the owner, one notebook at a time, so every build decision is also a decision about the owner's time.
+
+| Cost of a manual session | What it is | Measured / derived |
+|---|---|---|
+| Finding a GPU | Opening the notebook, getting an A100 or an L4 with at least 22 GiB (`gpu chosen:` in the GPU cell); a T4 has 15 GiB and is refused before any download | Stuck allocations and failed T4 attempts cost **1.47 CU of the 2.77 CU** the 51-shot redo really used (measured, owner balances) |
+| Fixed set-up per session | Model load and install, about 300 s of a stills session; clips add `decode_s` 900 s and `export_s` 120 s | a 2-still job cost 0.82 CU, mostly set-up (measured) |
+| Session count | One session per job, 70 min hard stop for clips, 3600 s for stills/narration chunks | film 1: 4 first-pass stills chunks, 6 rework/gap stills sessions, then **37 clip sessions** (about 43 hours of sequential GPU time if each uses its 4200 s: derived; whether a second Colab runtime can run alongside the first is **open**, ask the owner) |
+| Hand-over message | The owner pastes one line: `Follow the Codex prompt <path> on branch <branch> of <repo>`; Codex opens the notebooks, sets `RUN = True`, runs and fetches | the prompt reaches Codex only once pushed (`handover_check.py` warns) |
+| Fetch and import | Drive folder to `import` | haiku sub-agents, one per chunk, `briefs/drive-fetch.md`; imports run one at a time (the record is one file) |
+| Settling | CU from the owner's before/after balances | reports sometimes arrive without the final balance or for a job already imported: settle approximately, say so, correct when the next balance arrives |
+
+## 2. The levers, in order of how much manual effort each removes
+
+1. **Do not generate rework.** Film 1's stills: 5 of 9 imported sessions and 3.37 of 7.29 CU spent were redo and gap rounds (measured).
+   Causes and the fix are in `lessons.md` (wire and spectacle prompts, per-shot census, scene specs that skipped shots). Before a first
+   pass: run `stills_specs.py` for every scene (it writes every plan shot), apply the lessons' prompt rules, then **count plan shots
+   against stills and picks** before reporting a stage done. A rework round costs the owner a full hand-over for 2 to 24 stills.
+2. **Take an A100 when Colab offers one.** Per HD clip: L4 900 s at 2.4 CU/h = **0.60 CU**; A100 215 s at 4.5 CU/h = **0.27 CU**, so 4.2x
+   faster and 2.2x cheaper per clip (derived from `rates.json film_clips`, measured in the 26-27 Nov pilots; the A100 standard-size
+   clip is unmeasured and forecast at the L4 figure). Jobs already carry an L4 fallback and reserve the dearer run, so a faster
+   A100 session settles under its reservation. Ask the owner to try an A100 first and fall back to L4 only when none is offered.
+3. **Fewer, larger sessions, within the 70-minute stop.** The builder splits a film-wide spec into sessions of at most 4200 s; set-up is paid
+   once per session, so scene batching beats one job per scene (`_scene_usd`: per-scene jobs each pay `decode_s`). Group specs
+   (`film-clips-NN-gK.json`) keep that and also keep each inputs.zip under the git limit (section 4).
+4. **Make a failed or slow allocation cheap.** The owner should stop the runtime at once when the GPU cell logs less than 22 GiB or no GPU,
+   and retry later instead of letting a T4 session idle: an attempt that is not stopped burns CU (measured above). The notebooks hard
+   stop at their forecast seconds, so a stuck session is bounded, never open-ended.
+5. **Move the heaviest manual sessions to Modal when the caps allow (root runs these through the `modal-jobs` workflow only).** A100-40GB
+   is US$2.1/h (`rates.json modal_usd_per_hour`, third-party figure, confirm on modal.com): an HD clip is about US$0.125 of GPU time
+   plus US$0.35 container start per job (derived). One hundred HD clips would be about US$12.5 before decode, export and depth, over
+   Thakurda's **US$10 title cap**, so Modal can take only part of a film's clips (roughly half the first pass) and the rest stays
+   on Colab. Never raise a cap or add a provider without the owner's number. Stills and narration chunks are the likelier Modal fit (no 70-minute clip
+   wall, and stills rework is the largest source of extra hand-overs); price them with `plan-month` before proposing it. Modal rates for
+   stills are unmeasured until the first real run sets them.
+6. **Candidate, not built: depth maps on CPU in the container.** Session 1 of a film-wide clip build shipped all 346 glide stills (342 MB) only to
+   be depth-mapped on the GPU runtime at about 4 s each (about 23 minutes). Depth Anything V2 Small is a small model and the glide
+   already runs on CPU; computing the maps here would remove the stills from every zip and about 0.9 CU. It needs a builder
+   change and an HF model fetch through the proxy (**unverified**); write it as an improvement request before building it.
+
+## 3. Reserve and caps: do not spend the month on the first pass
+
+A film-wide `job film_clips` reserves every session at once. Thakurda's 37 sessions reserved **80.12 of 86.68 CU**, leaving 6.55 CU,
+while the recipe wants a 25 % reserve (about 20 CU) for takes that fail the motion gate and for fixes. Rule: run
+`clip_specs.py ... --price rates.json` first, keep the reserve, and build only as many groups as leave it, in order of the
+film's need; the rest waits for the next month's headroom (the title cap is 130 CU, the month cap 100 CU across titles). A group
+that is reserved but not yet run can be superseded at 0 CU, so the cost of building early is only headroom, never money.
+
+## 4. Hand-over checklist (what the owner should never have to discover)
+
+1. Specs from the plans and the recorded picks (`stills_specs.py`, `clip_specs.py`), never hand-typed.
+2. Build in groups; run `python3 scripts/handover_check.py TITLE_ROOT JOB_ID...` : every `inputs.zip` under 95 MB, notebook present,
+   a Codex prompt names each job, nothing unpushed. GitHub rejects a file over 100 MB (the first clip build produced a 342 MB zip and
+   the push failed); the fix after the fact was superseding 37 never-run jobs and rebuilding, which is avoidable.
+3. One Codex prompt per batch (`colab_prompt.py`), at most about 7 sessions each so a prompt is one sitting; push it with `record.json`.
+4. Tell the owner, in the same message: the one line to paste, the GPU to ask for (A100 first), the order of the batches, and what
+   to send back (the final Colab balance per job).
+5. Verify before importing: the Drive folder exists and its file count matches the manifest; the report may name a job already imported.
+6. Settle from balances and note approximate figures in `decisions.jsonl`.
+
+## 5. Process lessons from the same round (not Colab, but they cost real time)
+
+- Git here is large (`.git` about 8 GB): `git status` and `git commit` take minutes and `git ls-tree -r -l` far longer. Check new blob sizes with
+  `git rev-list --objects A..B | git cat-file --batch-check='%(objectsize) %(rest)' | sort -n -r | head`.
+- Never commit a generated file over 95 MB; a pushed commit cannot be fixed without rewriting history, which is not allowed. If a
+  local commit holds one, build a clean commit on the last pushed base (detach to it, `git checkout <bad commit> -- .`, commit, `git checkout -B <branch>`), keep the big
+  file on disk and add its path to `.git/info/exclude`.
+- A background command's `until` loop needs a bounded filter; a Monitor that matches nothing just expires. Prefer `run_in_background` and its completion notice.
+- The owner's wording shortcuts decisions: "from the recommended picks" adopted `recommended.json` wholesale, while the picks the gate
+  forbids (certain fails, deputy spectacles) stay the owner's; list those in the same reply.
+- A gate rule copied into a helper must be the tool's own rule (`pass is False and not needs_review`), or the helper recommends what `pick` then refuses.

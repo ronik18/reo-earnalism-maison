@@ -97,7 +97,7 @@ with OpenCV (fill along a direction, or inpaint; no model, 0 CU) into a NEW clip
 reason and the sha256 of source and output, and the motion gate runs on the touched clip → look at
 `<key>.before/after/mask.png` → `adopt` with `"clips": {"<n>": {"job": "<ID>", "takes": ["<key>"]}}`.
 
-Recipes: [film](references/film-recipe.md), [house visual style](references/visual-style.md), [reels](references/reel-recipe.md), [voice](references/earnalism-voice.md), [free stack](references/free-stack.md), [budget](references/compute-budget.md), [record](references/production-record.md), [publishing](references/publishing.md), [Colab R2 exchange](references/colab-exchange.md), [Modal route](references/modal-route.md), [new-title runbook](references/new-title-runbook.md). Pressure scenarios this skill must pass: [references/pressure-tests.md](references/pressure-tests.md).
+Recipes: [film](references/film-recipe.md), [house visual style](references/visual-style.md), [reels](references/reel-recipe.md), [voice](references/earnalism-voice.md), [free stack](references/free-stack.md), [budget](references/compute-budget.md), [record](references/production-record.md), [publishing](references/publishing.md), [Colab R2 exchange](references/colab-exchange.md), [Colab operations playbook (bottlenecks of the manual run, A100 first, group builds, hand-over checklist)](references/colab-operations.md), [Modal route](references/modal-route.md), [new-title runbook](references/new-title-runbook.md). Pressure scenarios this skill must pass: [references/pressure-tests.md](references/pressure-tests.md).
 
 ## Growth engine (plans and checks only; [growth engine](references/growth-engine.md))
 
