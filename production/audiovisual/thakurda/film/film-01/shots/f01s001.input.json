@@ -1,6 +1,6 @@
 {
- "spine": "Nayanjor's old babus won the title by a lavish, theatrical extravagance no one today would attempt: tearing the borders off their saris, marrying a kitten for a lakh of rupees, and lighting a thousand lamps to turn night into day.",
- "fidelity": "Checked against the scene text only (neighbours f01s002 not yet reviewed): no person is drawn, so no character may appear; every image is an object, a place or a pair of hands; the festival is the text's reported hearsay ('kathito achhe') and is drawn as an imagined shot bracketed by the unlit courtyard; 1880s Bengal, oil lamps only, nothing modern and no lettering on the petition.",
+ "spine": "Nayanjor's old babus won the title by a lavish, theatrical extravagance no one today would attempt: tearing the borders off their Dhaka muslin dhotis and chadars, marrying a kitten for a lakh of rupees, and lighting a thousand lamps to turn night into day.",
+ "fidelity": "Checked against the scene text only (neighbours f01s002 not yet reviewed): no person is drawn, so no character may appear; every image is an object, a place or a pair of hands; the festival is the text's reported hearsay ('kathito achhe') and is drawn as an imagined shot bracketed by the unlit courtyard; 1880s Bengal, oil lamps only, nothing modern and no lettering on any scroll or coin (blank or worn).",
  "motifs": [
   "the lamp-lit mansion of Nayanjor (the later scenes return to its glory and its ruin)",
   "the lamps that burn themselves out in feasting (f01s002's many-wicked lamp that burns its own oil)"
@@ -11,7 +11,7 @@
     0,
     1
    ],
-   "subject": "the great pillared mansion of Nayanjor glowing gold at dusk, its arched balconies hung with garlands and oil lamps, a gravel drive running up to the steps",
+   "subject": "the great pillared mansion of Nayanjor in the flat last light of late afternoon, shuttered arches and bare garland hooks, its oil lamps not yet lit, a gravel drive running up to the steps",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -57,7 +57,7 @@
     4,
     4
    ],
-   "subject": "the mansion's empty durbar hall: gilded pillars, a chandelier of cut glass, a long white-sheeted carpet laid for a gathering that has not yet begun",
+   "subject": "the mansion's empty durbar hall in cool grey daylight from tall shuttered windows: gilded pillars, an unlit chandelier of cut glass, a long white-sheeted carpet laid for a gathering that has not yet begun",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -79,7 +79,7 @@
     5,
     5
    ],
-   "subject": "the new age of titles: a gilded petition on a lacquered table and a hand pressing a heavy purse of coins across it",
+   "subject": "the new age of titles: a rolled scroll sealed with red wax and a gilded ceremonial sash laid on a lacquered table, the scroll unlettered",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -92,9 +92,7 @@
    "transition_in": "dissolve",
    "bible_refs": [],
    "sound": {
-    "sfx": [
-     "coins clinking"
-    ],
+    "sfx": [],
     "music": "phrase"
    }
   },
@@ -103,7 +101,7 @@
     6,
     7
    ],
-   "subject": "a dancer's skirt whirling in lamplight and racehorses thundering past a wide window, the glitter of a title-hunter's feast",
+   "subject": "a dancer's bare feet, anklets and whirling skirt on a lamplit marble floor, brass feast-dishes at the edge of the frame, the glitter of a title-hunter's feast",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -127,7 +125,7 @@
     8,
     8
    ],
-   "subject": "a lamp-lit corner of the old mansion where a worn silk fan and a folded gilded sash lie waiting on a chest, the title of babu still unclaimed",
+   "subject": "a lamp-lit corner of the old mansion where a fine silk fan and a folded gilded sash lie neatly on a carved chest, waiting to be worn",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -149,8 +147,8 @@
     9,
     9
    ],
-   "subject": "a long file of palanquin bearers as dark silhouettes crossing a moonlit gravel drive toward the lit mansion, a labour of devotion to the title",
-   "framing": "wide",
+   "subject": "the worn stone steps and threshold of the mansion at dusk, a pair of dust-grey sandals left at the door and a single lamp in the doorway, the toil of winning a title",
+   "framing": "medium shot",
    "motion": "glide",
    "camera": {
     "move": "push_in",
@@ -162,9 +160,7 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [
-     "bearers' chant"
-    ],
+    "sfx": [],
     "music": "drone"
    }
   },
@@ -173,7 +169,7 @@
     10,
     11
    ],
-   "subject": "a pair of hands tearing the red woven border from a fine white Dhakai sari in a lamplit chamber, the muslin floating soft as mist",
+   "subject": "a pair of hands tearing the woven coloured border from a fine white Dhaka muslin dhoti in a lamplit chamber, the muslin floating soft as mist",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -197,8 +193,8 @@
     12,
     14
    ],
-   "subject": "an extreme close-up of a coarse red sari border beside smooth muslin, a gold-ringed hand drawing back from its roughness",
-   "framing": "close-up",
+   "subject": "a heap of torn-off coloured borders on the chamber floor, a gold-ringed hand letting the last coarse strip fall beside the smooth muslin",
+   "framing": "medium shot",
    "motion": "glide",
    "camera": {
     "move": "drift",
@@ -219,7 +215,7 @@
     15,
     15
    ],
-   "subject": "a white kitten in gold bridal jewellery and a red silk veil on a silver cushion under a flower-hung wedding canopy, a heap of silver rupees beside it",
+   "subject": "a white kitten in gold bridal jewellery and a red silk veil on a silver cushion under a flower-hung wedding canopy, a heap of blank silver coins beside it",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -233,7 +229,8 @@
    "bible_refs": [],
    "sound": {
     "sfx": [
-     "shehnai"
+     "shehnai",
+     "night crickets"
     ],
     "music": "phrase"
    }
@@ -336,7 +333,7 @@
   },
   {
    "beats": "tail",
-   "subject": "the courtyard after the festival, the last lamps still burning and silver threads lying on the stones in the first grey light of morning",
+   "subject": "the courtyard late in the night, a many-wicked brass lamp guttering low on its last oil, silver threads lying on the stones around it",
    "framing": "wide",
    "motion": "glide",
    "camera": {
