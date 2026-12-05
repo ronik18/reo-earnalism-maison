@@ -37,6 +37,15 @@ Root runs these without asking while every figure fits the caps; each is logged 
   a cap hold (`cap`, exit 3) names a figure root cannot bring under the cap by cheaper settings; a Modal run fails twice for the same reason (diagnose, do not re-spend); the shared ledger and the bill disagree.
 - Never run a job to "use the budget": caps are ceilings. A failed or superseded job is closed or retired on record, never left open.
 
+## Colab hand-overs always carry a Codex prompt (owner, 5 December 2026: "Remember to give me a Codex prompt in all such cases of colab run from now onwards.")
+
+Whenever a Colab job is handed to the owner (any kind, built by orchestrate or by hand, redo or fix), the same message includes the
+path of a Codex prompt for the owner's browser agent, written with `software/scripts/colab_prompt.py TITLE_ROOT SLUG JOB_ID...
+[--forecast JOB=CU]` into `production/audiovisual/codex-prompts/owner-colab-batch-<date>-<time>-<slug>-<n>.md`, committed and pushed
+at once (Codex reads it only once pushed), with a line telling the owner to paste "Follow the Codex prompt
+`<path>` on branch `<branch>`" into Codex, plus the two lines the owner needs: what the batch redoes and the CU reserved. The
+owner's own manual steps stay in the message too. The prompt holds no signed URL, no `exchange.json`, no secret.
+
 ## Still the owner's (stop, say what is needed, carry on with everything else)
 
 - Spending beyond the Modal/Colab delegation below: a job past a cap (Modal US$10 a title, US$42.50 a month), `--allow-wan-over`,
