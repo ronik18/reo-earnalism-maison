@@ -201,6 +201,21 @@ def wan_clips_needed(sp: dict) -> dict:
     return {s["n"]: clips_for(need[s["n"]]) for s in sp.get("shots") or [] if s["motion"] == "wan"}
 
 
+def _cut(next_shot: dict, n: int, before: dict, after: dict) -> float:
+    """The cut time between two beats: the middle of the measured pause between them, unless the shot that starts
+    there records `cut_at` (a time inside that same pause, so no word is cut; used where the middle would leave
+    the shot before it a few milliseconds over R1)."""
+    mid = round((before["end"] + after["start"]) / 2, 3)
+    at = next_shot.get("cut_at")
+    if at is None:
+        return mid
+    if not _num(at) or not before["end"] - 1e-9 <= at <= after["start"] + 1e-9:
+        raise ValueError(f"shot {n} cut_at {at!r} must be a time inside the measured pause "
+                         f"{before['end']:g}-{after['start']:g} s that precedes it (no word is ever cut)")
+    return round(float(at), 3)
+
+
+
 def plan(scene: dict, timing: list, bible: dict) -> dict:
     """Lay the planner input out on the measured timing. Raises ValueError for input the layout cannot honour."""
     bm = scene.get("breath_min")
@@ -261,9 +276,12 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
             shots[-1]["end"] = start
             end, vo = float(total), ""
         else:
-            start = 0.0 if i == 1 else round((bt[b[0] - 1]["end"] + bt[b[0]]["start"]) / 2, 3)
+            start = 0.0 if i == 1 else _cut(shots_in[i - 1], i, bt[b[0] - 1], bt[b[0]])
             last = b[1] == len(bt) - 1
-            end = bt[-1]["end"] if last else round((bt[b[1]]["end"] + bt[b[1] + 1]["start"]) / 2, 3)
+            if last:
+                end = bt[-1]["end"]
+            else:   # the next shot's own `cut_at` moves this boundary too: both sides of a cut agree
+                end = _cut(shots_in[i] if i < len(shots_in) else {}, i + 1, bt[b[1]], bt[b[1] + 1])
             vo = " ".join(x["text"] for x in bt[b[0]:b[1] + 1])
         shot = {"n": i, "start": start, "end": end, "framing": _need(si, i, "framing"), "camera": _camera(si, i),
                 "motion": motion, "wan_res": res, "subject": _need(si, i, "subject"), "bible_refs": list(refs),

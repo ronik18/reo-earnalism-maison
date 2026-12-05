@@ -203,7 +203,9 @@
                               "bible_refs": [character keys], "camera": {"move","zoom","pan_x","ease"} (glide),
                               "wan_res": "1280x704"|"896x512" (wan), "actions": [one per 6 s] (a wan shot over 6 s),
                               "sound": {"sfx": [...], "music"},
-                              "plants": [earlier shot n] (the peak shot)}]}
+                              "plants": [earlier shot n] (the peak shot),
+                              "cut_at": seconds (optional: the cut before this shot, inside the measured pause that
+                                precedes it, instead of the pause's middle)}]}
                          R12 (the cheap-film limit, owner 29 Nov 2026): at most max_wan_shots_per_scene wan shots (the
                          title's orchestrate.json, else rates.json film_max_wan_shots_per_scene, else 1); the line printed
                          also gives the scene's estimated US$ (Modal rates of --rates or the rates.json orchestrate.json

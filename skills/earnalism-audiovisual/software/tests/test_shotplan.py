@@ -1021,3 +1021,21 @@ def test_plan_shots_cli_in_a_derived_root_refuses_to_approve_uncovered_shots(tmp
                     "--reviewer", "rev")
     assert code == 0 and "R13" not in out, out
     assert "approved" in json.loads((root / "film" / "film-01" / "shots" / "f01s014.json").read_text(encoding="utf-8"))
+
+def test_a_shot_may_cut_off_the_pause_middle_but_only_inside_the_pause():
+    base = _plan()
+    s = _scene()
+    first = base["shots"][1]   # shot 2 starts at the midpoint of the pause before its first beat
+    bt = shotplan.beats(" ".join(r["text"] for r in FIX["timing"]), FIX["timing"])
+    b0 = s["shots"][1]["beats"][0]
+    lo, hi = bt[b0 - 1]["end"], bt[b0]["start"]
+    assert lo < first["start"] < hi
+    at = round(lo + (first["start"] - lo) / 2, 3)   # earlier in the same pause
+    s["shots"][1]["cut_at"] = at
+    p = shotplan.plan(s, FIX["timing"], FIX["bible"])
+    assert p["shots"][1]["start"] == at and p["shots"][0]["end"] == at   # both sides of the cut agree
+    assert [x["start"] for x in p["shots"][2:]] == [x["start"] for x in base["shots"][2:]]
+    for bad in (lo - 0.01, hi + 0.01, "x"):
+        s["shots"][1]["cut_at"] = bad
+        with pytest.raises(ValueError, match="cut_at"):
+            shotplan.plan(s, FIX["timing"], FIX["bible"])
