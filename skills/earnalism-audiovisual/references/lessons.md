@@ -96,4 +96,10 @@ advice (L1-L11) and print when `plan-shots` runs.
   deputy shot f01s018-14, were sky-and-roof views ("a low angle upward", "far down its length", "a bare empty lane") that draw wires:
   describe the roofline ("straight roof edges against a clear empty sky") and hard sunlight, never an empty lane or an upward angle.
   "an old man" draws spectacles; "a bare-faced grey-haired man" does not.
+- **Redo rounds 2 and 3.** Rewording the sky ("a clear empty sky", no empty lane) rescued 2 of 4 shots; the two exterior views with a
+  large sky (f01s012-18 lodging front, f01s020-4 midday lane) drew wires in 13 of 13 candidates over three rounds. When a shot has failed
+  twice, stop rewording the sky: change the composition so the sky is out of frame ("tall whitewashed walls filling the frame to the
+  top edge", "wall filling the frame"). Plan subjects stay as approved; only the prompt changes. Colab balances drift more than the
+  forecast (the 51-shot redo cost 2.77 CU against 3.22 forecast, but 1.47 CU of that was failed T4 attempts and stuck allocations):
+  record the owner's balance after every batch and settle from that, not from elapsed time.
 
