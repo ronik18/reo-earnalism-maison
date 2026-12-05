@@ -1,9 +1,9 @@
 {
  "spine": "Opening the second chapter, the narrator analyses his old malice toward Kailas babu and says there was a second, hidden reason, which he sets out by praising himself: a rich man's son who passed his M.A. in due time, kept clear of bad company and vile amusements, stayed steady after becoming master of his house, and whose good looks he can call pride but not falsehood.",
- "fidelity": "Checked against the scene text and the neighbours f01s005 (narrator in bible dress, present layer, morning light, teak desk, iron safe, brass balance) and f01s014: only the narrator and, once, Kailas babu seen through the narrator's barred window are drawn; the guardian/father of the text is not drawn (his death is carried by the empty master's chair and the keys); the second chapter heading is carried by an establishing picture with no lettering anywhere, the certificate, inkwell sheet and desk are blank and unmarked; the bad company is shown by scattered cards, dice and a decanter on a mat with no people; pale morning light throughout with no lamps; the narrator's looks (the peak) are a plain portrait with no mirror. Shot 7 (beat 14, 27.56-34.98 s, 7.4 s with no 0.15 s pause at -38 dB) cannot be cut legally: it is left as one glide, so R1 fails on it until the owner decides a breath_min cut at the -30 dB pause 31.34-31.57 s.",
+ "fidelity": "Applied the independent review. Shot 5: the unestablished university portico and black gown are replaced by the narrator in his own room (bible dress) with a rolled blank certificate, so the M.A. is shown without a new place or a layer flip (R7, L2). Shot 10: balance now carries one plain weight in each pan, so it is a true measure and no longer a copy of f01s005 shot 2 (R8). Shot 6: playing cards written as face-down with plain patterned backs (no index glyphs); composition changed to side-on through a doorway so it no longer repeats f01s014 shot 2. Shot 3: Kailas now stands at his clothes rack (not seated on the divan, which repeated f01s005/f01s012) and a light clause is added. Shot 9: camera flat for the face (no neck shear); kept as a glide, Wan not spent. Shots 1 and 8: narrator's door is now a double-leaf teak door, not Kailas's arched doorway of f01s012. Sound: lane ambience is a continuous quiet bed on all shots (the window opens on the lane); footsteps on brick on the two striding shots 6 and 8. Peak unchanged at 38.2 s (83.9 percent, on the face at 'nij mukhe', planted by shot 8); the true punchline 'mithyabad hoy na' falls at 92-95 percent, outside the window, and shot 10 pays it off. Shot 7 (beat 14, 27.56-34.98 s, 7.4 s) is still one shot: the only pause is 31.344-31.570 s at -30 dB (not at -38 dB), so R1 fails on it until the owner grants a breath_min cut there; the reviewer's proposed split is 7a 27.56-31.34 empty chair, keys and safe (push_in), 7b 31.34-34.98 the narrator seated upright in the teak chair, hands on its arms beside the keys (pull_out zoom0 1.17).",
  "motifs": [
   "the narrator's iron safe and teak desk (the desk of f01s004 and f01s005, now the seat of the self-portrait)",
-  "the brass balance (f01s003-f01s005), here resting level as the sign that the narrator's self-praise is not a lie, before f01s014 weighs the marriage offers on it",
+  "the brass balance (f01s003-f01s005), here resting level with a plain weight in each pan as the sign that the narrator's self-praise is true measure, before f01s014 weighs the marriage offers on it",
   "Kailas babu's brass hookah and whitewashed room (f01s005), here seen only across the lane through the narrator's bars"
  ],
  "shots": [
@@ -12,7 +12,7 @@
     0,
     1
    ],
-   "subject": "the narrator's large plain lime-plastered house at the end of a narrow North Calcutta brick lane, flat roof with parapet, a tall arched doorway, in pale early-morning light",
+   "subject": "the narrator's large plain lime-plastered house at the end of a narrow North Calcutta brick lane, flat roof with parapet, a tall double-leaf teak door under a plain lintel, in pale early-morning light",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -51,7 +51,9 @@
     "narrator"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
@@ -60,7 +62,7 @@
     5,
     6
    ],
-   "subject": "through the narrator's iron-barred window, small next door, Kailas babu in white seated on the chouki divan of his whitewashed room beside a brass hookah, the dark bars filling the foreground",
+   "subject": "Kailas babu standing at his wooden clothes rack in his whitewashed room, smoothing a folded white chadar, seen small and sidelong through the narrator's dark window bars filling the foreground, in pale morning light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -75,7 +77,9 @@
     "kailas"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
@@ -97,7 +101,9 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
@@ -106,7 +112,7 @@
     9,
     11
    ],
-   "subject": "the narrator, a handsome young Bengali gentleman in a black academic gown over a white dhoti, holding a rolled blank certificate tied with red ribbon, before the white-columned portico of a university hall, in clear morning light",
+   "subject": "the narrator, a handsome young Bengali gentleman, standing beside a tall shelf of cloth-bound unmarked books in his high-ceilinged room, holding a rolled blank certificate tied with red ribbon against his chest, a quiet pleased look, in clear morning light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -122,7 +128,9 @@
     "narrator"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
@@ -131,7 +139,7 @@
     12,
     13
    ],
-   "subject": "the narrator seen from behind striding on along a brick lane in a cream panjabi, past the open door of a dim verandah where playing cards, dice and a cut-glass decanter lie scattered on a rumpled mat, in morning light",
+   "subject": "the open door of a dim verandah, face-down playing cards with plain patterned backs, dice and a cut-glass decanter scattered on a rumpled mat, and in the sunlit lane beyond the doorway the narrator in his cream panjabi passing at the frame edge, eyes ahead, in morning light",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -147,7 +155,8 @@
    ],
    "sound": {
     "sfx": [
-     "lane ambience"
+     "lane ambience",
+     "footsteps on brick"
     ],
     "music": "drone"
    }
@@ -170,7 +179,9 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
@@ -179,7 +190,7 @@
     15,
     16
    ],
-   "subject": "the narrator in a long cream silk panjabi and cream shawl and polished black pumps, stepping out through the arched doorway of his house into the sunlit lane, head held high, seen full length at an angle",
+   "subject": "the narrator in a long cream silk panjabi and cream shawl and polished black pumps, stepping out through a tall double-leaf teak door under a plain lintel into the sunlit lane, head held high, seen full length at an angle",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -195,7 +206,8 @@
    ],
    "sound": {
     "sfx": [
-     "lane ambience"
+     "lane ambience",
+     "footsteps on brick"
     ],
     "music": "drone"
    }
@@ -212,7 +224,8 @@
     "move": "push_in",
     "zoom": 0.05,
     "pan_x": 0.0,
-    "ease": "both"
+    "ease": "both",
+    "flat": true
    },
    "layer": "present",
    "transition_in": "cut",
@@ -220,7 +233,9 @@
     "narrator"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "phrase"
    },
    "plants": [
@@ -232,7 +247,7 @@
     18,
     18
    ],
-   "subject": "a brass balance with two empty pans resting level and still on a clean teak desk, in clear morning light",
+   "subject": "a brass balance with one plain unmarked round brass weight in each pan, the beam level and still, on a clean teak desk, in clear morning light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -246,7 +261,9 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
@@ -265,7 +282,9 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   }

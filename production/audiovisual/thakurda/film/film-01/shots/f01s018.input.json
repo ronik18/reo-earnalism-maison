@@ -1,6 +1,6 @@
 {
  "spine": "The neighbours' flatterers invent tall tales to please the old man: the retired deputy magistrate swears the Lieutenant-Governor asks after Nayanjor, Kailas babu glows and asks after the Governor's family in return, and the deputy privately knows the famous carriage will never be ready in any Governor's time.",
- "fidelity": "Checked against the scene text and f01s017: no Lieutenant-Governor or Viceroy is drawn (the deputy's tale is shown by an empty chair of state, a palace front and Nayanjor's lit courtyard in the imagined layer; the governors who change are a row of top hats); the deputy babu is the bible's pensioned deputy magistrate (portly, spectacles, chapkan, cane) and is the only named speaker on screen; the neighbours are an unanchored group; Kailas babu is in everyday white dress (formal dress is only for f01s020-f01s022); the narrator does not appear; daylight only, soft morning, with the lit courtyard only inside the imagined layer; no lettering or numerals anywhere. The scene is habitual, told in the narrator's past tense, so it runs in the present layer with the deputy's tale and the carriage that never comes as imagined inserts; the stretches over 6 s inside one clause are listed in the report to the root.",
+ "fidelity": "Checked against the scene text and f01s017: no Lieutenant-Governor or Viceroy is drawn (the deputy's tale is shown by an empty chair of state, a palace front and Nayanjor's lit courtyard in the imagined layer; the governors who change are a row of top hats); the deputy babu is the bible's pensioned deputy magistrate (portly, spectacles, chapkan, cane) and is the only named speaker on screen; the neighbours are an unanchored group; Kailas babu is in everyday white dress (formal dress is only for f01s020-f01s022); the narrator does not appear; daylight only, soft morning, with the lit courtyard only inside the imagined layer; no lettering or numerals anywhere. The scene is habitual, told in the narrator's past tense, so it runs in the present layer with the deputy's tale and the carriage that never comes as imagined inserts; the stretches over 6 s inside one clause are listed in the report to the root. Review fixes: the Wan shot moved to shot 12 (the deputy's knowing smile, the 'কিন্তু… নিশ্চয় জানিতেন' turn, a face, so 1280x704) which keeps the peak shot whole and removes the R1 stretch there; peak moved to 54.8 s (82.8%) on the measured 54.80-55.00 pause, planted by the straight-faced shot 10;  lane ambience now runs on every shot as one bed with no on/off flicker (the sound mix should duck it under the imagined shots 4-6 and 13-14, the planner has no duck field); shots 1 and 15 no longer repeat f01s005 (new camera, pumps on the threshold); shot 7 moved to the doorway, beaming with clasped hands, so the head-back laugh stays for f01s019; shot 9 swapped the whitewashed wall for the blurred lane to avoid echoing f01s019 shot 2; hands, 'glinting', 'Government House' and 'four-horse' wording changed for FLUX prompt-ability; shots 10 and 11 camera changed to break the push/drift alternation. Three R1 stretches (shots 2, 8, 11) still need an owner breath_min.",
  "motifs": [
   "Kailas babu's brass hookah and spotless white chadar in the whitewashed room (f01s005), now with the folded chadar left on the divan",
   "the lamp-lit mansion of Nayanjor (f01s001-f01s002), now only the deputy's flattering picture of it",
@@ -16,16 +16,19 @@
    "framing": "close-up",
    "motion": "glide",
    "camera": {
-    "move": "drift",
-    "zoom": 0.03,
-    "pan_x": -0.05,
-    "ease": "both"
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
    },
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
@@ -34,7 +37,7 @@
     1,
     1
    ],
-   "subject": "three moustached neighbours in white dhotis and cotton shirts standing close together at a lane corner, heads inclined toward one another with sly pleased smiles, a whitewashed wall behind, in pale morning light",
+   "subject": "three moustached neighbours in white dhotis and cotton shirts at a lane corner, standing a pace apart in a loose row, each turned slightly toward the next, sly pleased smiles, a whitewashed wall behind, in pale morning light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -60,7 +63,7 @@
     2,
     3
    ],
-   "subject": "the deputy babu, portly with round steel-rimmed spectacles, grey side-whiskers and a bald crown, in a black chapkan coat, leaning on his walking cane with one forefinger raised pompously as he speaks, in the sunlit lane",
+   "subject": "the deputy babu, portly with round steel-rimmed spectacles, grey side-whiskers and a bald crown, in a black chapkan coat, both hands resting on the top of his walking cane planted before him, chin lifted pompously, mouth open mid-sentence, in the sunlit lane",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -86,7 +89,7 @@
     4,
     5
    ],
-   "subject": "an imagined grand hall of Government House, a tall carved armchair with a crimson velvet seat on a low dais under a canopy, empty, tall pillars and a polished floor, in golden hazy light",
+   "subject": "an imagined grand hall of state, a tall carved armchair with a crimson velvet seat on a low dais under a canopy, empty, tall pillars and a polished floor, in golden hazy light",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -99,7 +102,9 @@
    "transition_in": "dissolve",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
@@ -108,7 +113,7 @@
     6,
     8
    ],
-   "subject": "an imagined broad white pillared front of a great Raja's palace with wide steps and carved arches, its tall gate standing open and its steps empty, in golden hazy light",
+   "subject": "an imagined broad white pillared front of a great Raja's palace with wide steps and carved arches and a plain unlettered pediment, its tall gate standing open and its steps empty, in golden hazy light",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -121,7 +126,9 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
@@ -145,6 +152,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [
+     "lane ambience",
      "lamp flame"
     ],
     "music": "drone"
@@ -155,7 +163,7 @@
     10,
     11
    ],
-   "subject": "Kailas babu seated on the low wooden chouki divan of his whitewashed room, laughing softly with delight, eyes bright, head tilted slightly back, seen from the side, in soft morning light",
+   "subject": "Kailas babu beaming at the arched doorway of his lodging, hands clasped before him, deeply pleased, bright eyes, in soft morning light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -170,7 +178,9 @@
     "kailas"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
@@ -206,7 +216,7 @@
     13,
     14
    ],
-   "subject": "Kailas babu's earnest lined face in three-quarter close-up, eyebrows lifted, bright eager eyes, asking a question, a whitewashed wall behind, in soft morning light",
+   "subject": "Kailas babu's earnest lined face in three-quarter close-up, eyebrows lifted, bright eager eyes, asking a question, the sunlit lane softly blurred behind him, in soft morning light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -236,10 +246,11 @@
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
-    "move": "drift",
-    "zoom": 0.03,
-    "pan_x": 0.05,
-    "ease": "both"
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
    },
    "layer": "present",
    "transition_in": "cut",
@@ -258,13 +269,13 @@
     17,
     17
    ],
-   "subject": "Kailas babu at his arched doorway, one hand lifted toward the far end of the sunlit lane as if planning his visit, hopeful bright eyes, the lane stretching behind him in morning light",
+   "subject": "Kailas babu at his arched doorway, chin lifted, eyes on the far end of the sunlit lane, one hand on the edge of the door-frame, hopeful bright eyes, in morning light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
-    "move": "push_in",
+    "move": "drift",
     "zoom": 0.03,
-    "pan_x": 0.0,
+    "pan_x": -0.04,
     "ease": "both"
    },
    "layer": "present",
@@ -284,15 +295,9 @@
     18,
     18
    ],
-   "subject": "the deputy babu's round spectacled face in close-up, a knowing sideways smile breaking, one eyebrow raised, spectacles glinting, in soft morning light",
+   "subject": "the deputy babu's round spectacled face in close-up, a small knowing sideways smile, one eyebrow raised, head still, in soft morning light",
    "framing": "close-up",
-   "motion": "glide",
-   "camera": {
-    "move": "push_in",
-    "zoom": 0.05,
-    "pan_x": 0.0,
-    "ease": "both"
-   },
+   "motion": "wan",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [
@@ -306,6 +311,11 @@
    },
    "plants": [
     10
+   ],
+   "wan_res": "1280x704",
+   "actions": [
+    "his straight grave face slowly loosens as one corner of his mouth curls into a knowing sideways smile and his right eyebrow rises, head held still",
+    "his eyes slide slowly to one side and he gives one small slow nod, smile held, spectacles steady on his nose"
    ]
   },
   {
@@ -313,7 +323,7 @@
     19,
     19
    ],
-   "subject": "an imagined old high-wheeled four-horse carriage standing in a shuttered coach house, its harness traces slack on the floor, thick dust and cobwebs on its faded lacquer, one pale shaft of light",
+   "subject": "an imagined old high-wheeled coach with a long pole for four horses, no horses, four leather traces slack on the floor of a shuttered coach house, plain unlettered lacquer, thick dust, one pale shaft of light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -326,7 +336,9 @@
    "transition_in": "dissolve",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
@@ -349,19 +361,21 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
   {
    "beats": "tail",
-   "subject": "the arched doorway of Kailas babu's lodging, empty, the sunlit lane still beyond it, in pale morning light",
+   "subject": "the arched doorway of Kailas babu's lodging, a pair of old pumps set neatly on the threshold, otherwise empty, the sunlit lane still beyond it, in pale morning light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
-    "move": "push_in",
+    "move": "drift",
     "zoom": 0.03,
-    "pan_x": 0.0,
+    "pan_x": -0.04,
     "ease": "both"
    },
    "layer": "present",
@@ -377,6 +391,6 @@
  ],
  "peak": {
   "shot": 12,
-  "at": 54.5
+  "at": 54.8
  }
 }

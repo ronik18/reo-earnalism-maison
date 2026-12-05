@@ -1,10 +1,10 @@
 {
  "spine": "At the narrator's lamplit desk his eyes open at last: Kusum, whom he had priced like reserved goods awaiting a buyer's choice, has a whole human heart reaching between an unknowable past and an unimaginable future, and a heart cannot be weighed by dowry and the measure of nose and eyes.",
- "fidelity": "Checked against the scene text and the neighbouring scenes (f01s024 ends in low late-afternoon light at the narrator's house, f01s026 opens on the sleepless night): the scene is the narrator's evening reflection at home, dusk lamplight, a narrator who has just wronged Kusum; the narrator appears in his bible dress in his own room only, Kusum and her grandfather are drawn only as bible characters (Kusum three times, Kailas babu not at all, his chadar and dhoti stand for him); the 'protected goods' of beat 4 and the 'unclaimed bundle' of beat 6-7 are drawn as objects, never a girl on sale; the two 'infinite realms' of beats 12-13 are a lamp between two skies and a wide river, no persons; one imagined block (beats 3 to 13) is bracketed by the narrator's face before and after; coins are blank-faced and nothing carries lettering. Honest limits: beat 4 (7.7-13.7 s, 6.01 s) and beat 11 (29.3-36.5 s, 7.14 s) have no 0.15 s pause at -38 dB, so each stays one shot for an owner breath_min decision (no Wan is spent on them); the peak is the lamp between two skies, the moral of the scene, at 40 s (72 %).",
+ "fidelity": "Checked against the scene text and the neighbouring scenes (f01s024 ends in low late-afternoon light at the narrator's house, f01s026 opens on the sleepless night): the scene is the narrator's evening reflection at home, dusk lamplight, a narrator who has just wronged Kusum; the narrator appears in his bible dress in his own room and once walking away from a lodging door (beat 5, imagined); Kusum and her grandfather are drawn only as bible characters (Kusum four times, Kailas babu not at all, his folded chadar and dhoti stand for him); the 'protected goods' of beat 4 is a cloth parcel on a shelf and the 'left lying' of beats 6-7 an empty clay oil dish on a doorstep, objects never a girl on sale; the two 'infinite realms' of beats 12-13 are a lamp between two skies and a low river view, no persons; one imagined block (beats 3 to 13) is bracketed by the narrator's face before and after; coins are blank-faced and nothing carries lettering. Review fixes applied: the scene's one Wan shot moved from none to beat 11 (shot 8, 7.1 s, 1280x704 for face and hands), which removes that R1 stretch and plants the peak; the text names no gesture, so laying out the old man's clothes is an illustration from the bible (Kusum's daily care of Kailas), not from the words; shot 9 (peak) is a match cut from shot 8 with the lamp at the same screen position; shot 8 no longer names Kailas babu; shot 6 shows the lamp and its flame; the bundle of shot 5 became an empty clay oil dish (no foundling reading, no echo of f01s026-f01s027's bundle); lamp flame sfx kept only where a lit lamp is in frame (shots 1, 6, 8, 9, 13), water lapping added to the river shot; shot 12 swapped so the coins ride high and the cloth hangs low (a heart outweighs the dowry; check the still, FLUX may reverse the tilt); shot 10 low river view, shot 13 a low desk angle, shot 2 hands folded, shot 4 a plain walking stride. Honest limits: beat 4 (7.7-13.7 s, shot 3) is 6.01 s, 0.011 s over R1, no 0.15 s pause at -38 dB inside, so it stays one shot for an owner breath_min decision; the peak is the lamp between two skies, the moral of the scene, at 40 s (72 %, shot 9 of 5.7 s).",
  "motifs": [
   "the narrator's iron safe and teak desk by lamplight (f01s003, f01s005, f01s017), now the desk where his eyes are opened",
   "the brass balance (f01s004, f01s005), now weighing a girl's cloth against dowry silver",
-  "the lamp-lit window of the lodging next door (f01s004), now Kusum's own lamp behind her sari"
+  "the lamp-lit window of the lodging next door (f01s004), now Kusum's own lamp beside her as she lays out her grandfather's cloth"
  ],
  "shots": [
   {
@@ -38,7 +38,7 @@
     3,
     3
    ],
-   "subject": "Kusum, a slender young woman in a faded blue cotton sari, seated demurely on the low chouki of a whitewashed room, her eyes lowered to the floor, her long black plait over one shoulder, in dim even light",
+   "subject": "Kusum, a slender young woman in a faded blue cotton sari, seated upright on the low chouki of a whitewashed room, hands folded in her lap, her eyes lowered to the floor, her long black plait over one shoulder, in dim even light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -85,7 +85,7 @@
     5,
     5
    ],
-   "subject": "the narrator, a handsome young Bengali gentleman in a cream shawl, seen from behind with his chin lifted, strolling past an arched lodging doorway with a careless air, in dim even light",
+   "subject": "the narrator, a handsome young Bengali gentleman in a cream shawl, seen from behind with his chin lifted, walking away from an arched lodging doorway with an easy upright stride, one hand loose at his side, in dim even light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -109,7 +109,7 @@
     6,
     7
    ],
-   "subject": "one small bundle of white cloth tied with red thread lying unclaimed on a worn stone doorstep at the edge of a lane, a long shadow across it, in dim even light",
+   "subject": "a small empty clay oil dish, dry and dark, on a worn stone doorstep at the edge of a lane, one soft shadow beside it, in dim even light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -131,7 +131,7 @@
     8,
     9
    ],
-   "subject": "a faded blue cotton sari hanging on a wooden peg in a plain inner room, the glow of a small brass lamp showing through its thin cloth from behind, in dim even light",
+   "subject": "a faded blue cotton sari hanging on a wooden peg against a plain wall of a small inner room, a small brass lamp burning on a shelf beside it, warm glow on the folds",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -155,7 +155,7 @@
     10,
     10
    ],
-   "subject": "Kusum, a slender young woman with large dark eyes and a faded blue cotton sari end over her head, her calm face in close-up, lamplight on her cheek and a tear at the lashes",
+   "subject": "Kusum, a slender young woman with large dark eyes and a faded blue cotton sari end over her head, her calm face in close-up, warm glow on her cheek and a tear at the lashes",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -170,9 +170,7 @@
     "kusum"
    ],
    "sound": {
-    "sfx": [
-     "lamp flame"
-    ],
+    "sfx": [],
     "music": "drone"
    }
   },
@@ -181,15 +179,9 @@
     11,
     11
    ],
-   "subject": "Kusum in her faded blue sari kneeling beside the low chouki to lay out Kailas babu's folded white chadar and dhoti with quiet tenderness, a small brass lamp glowing beside her, in warm lamplight",
+   "subject": "Kusum kneeling beside a low wooden chouki, her hands resting on a neatly folded white chadar and dhoti on the white sheet, a small brass lamp glowing at the right of the frame beside her, warm lamplight",
    "framing": "medium shot",
-   "motion": "glide",
-   "camera": {
-    "move": "drift",
-    "zoom": 0.03,
-    "pan_x": -0.05,
-    "ease": "both"
-   },
+   "motion": "wan",
    "layer": "imagined",
    "transition_in": "cut",
    "bible_refs": [
@@ -200,14 +192,19 @@
      "lamp flame"
     ],
     "music": "drone"
-   }
+   },
+   "wan_res": "1280x704",
+   "actions": [
+    "she smooths the folded white chadar flat with one palm",
+    "she lifts her eyes to the lamp beside her and the flame sways"
+   ]
   },
   {
    "beats": [
     12,
     12
    ],
-   "subject": "a small brass lamp burning on a flat roof's parapet at dusk, the sky pale gold on one side and deep indigo on the other, the dim roofs of North Calcutta below",
+   "subject": "a small brass lamp burning at the right of the frame on a flat roof's parapet at dusk, the sky pale gold on one side and deep indigo on the other, the dim roofs of North Calcutta below",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -217,7 +214,7 @@
     "ease": "both"
    },
    "layer": "imagined",
-   "transition_in": "cut",
+   "transition_in": "match",
    "bible_refs": [],
    "sound": {
     "sfx": [
@@ -234,7 +231,7 @@
     13,
     13
    ],
-   "subject": "the broad river at dusk spreading to a pale far horizon, one country boat with a furled sail drifting, the far bank low and dim",
+   "subject": "the broad river at dusk seen from a low water-level view, one country boat with a furled sail drifting on the still water toward a pale far horizon, the far bank low and dim",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -248,7 +245,9 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "water lapping"
+    ],
     "music": "drone"
    }
   },
@@ -272,9 +271,7 @@
     "narrator"
    ],
    "sound": {
-    "sfx": [
-     "lamp flame"
-    ],
+    "sfx": [],
     "music": "drone"
    }
   },
@@ -283,7 +280,7 @@
     16,
     16
    ],
-   "subject": "a brass balance on a teak desk, one pan heaped with blank-faced silver rupee coins sinking low and the other holding a small folded blue cotton sari cloth lifted high, in lamp glow at dusk",
+   "subject": "a brass balance on a teak desk, one pan heaped with blank-faced silver rupee coins lifted high and the other holding a small folded blue cotton sari cloth hanging low, in warm dusk light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -297,15 +294,13 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [
-     "lamp flame"
-    ],
+    "sfx": [],
     "music": "drone"
    }
   },
   {
    "beats": "tail",
-   "subject": "the narrator's brass lamp still burning on the teak desk in the dark high-ceilinged room, the heavy iron safe a black shape behind it, night deep at the barred window",
+   "subject": "a low close view across the teak desk top, a brass lamp's small flame in the foreground, the heavy iron safe a black shape far behind it, night deep at the barred window",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {

@@ -16,7 +16,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrator, seen from behind in his cream silk panjabi and white dhoti, hurrying down a narrow whitewashed passage toward a far doorway, one hand pressed to his ribs, bright midday light behind him",
+      "subject": "the narrator, seen from behind in his cream silk panjabi and white dhoti, hurrying down a narrow whitewashed passage in cool shade toward a far doorway of bright midday light, one hand pressed to his ribs",
       "bible_refs": [
         "narrator"
       ],
@@ -42,7 +42,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrator's face thrown back in a great open-mouthed laugh, eyes crinkled shut, white teeth showing, against a plain whitewashed wall in a patch of midday light",
+      "subject": "the narrator's face thrown back in a great open-mouthed laugh, eyes crinkled shut, white teeth showing, just inside a dim far room against a plain whitewashed wall, a thin bar of light on his face",
       "bible_refs": [
         "narrator"
       ],
@@ -73,7 +73,9 @@
       ],
       "sound": {
         "vo": "হঠাৎ দেখি, একটি বালিকা",
-        "sfx": [],
+        "sfx": [
+          "soft sobbing"
+        ],
         "music": "drone"
       },
       "layer": "present",
@@ -92,7 +94,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kusum lying face down on the plank bed with her long black plait over her shoulder, her bangled hand gripping the thin mat, her back shaking with sobs, in the dim light of the shuttered window",
+      "subject": "close on Kusum's bangled hand gripping the crumpled thin mat of the plank bed, her long black plait lying across it, her knuckles pale, in the dim light of the shuttered window",
       "bible_refs": [
         "kusum"
       ],
@@ -138,14 +140,15 @@
       "end": 25.667,
       "framing": "medium shot",
       "camera": {
-        "move": "push_in",
-        "zoom": 0.05,
+        "move": "drift",
+        "zoom": 0.03,
         "pan_x": 0.0,
-        "ease": "both"
+        "ease": "both",
+        "pan_y": 0.04
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kusum springing up from the plank bed, caught mid-motion with the thin mat crumpled, her long plait swinging and the end of her faded blue sari flying",
+      "subject": "Kusum just risen beside the plank bed, one knee still on the crumpled mat, her long black plait fallen forward over her shoulder, her faded blue sari gathered in one hand",
       "bible_refs": [
         "kusum"
       ],
@@ -163,14 +166,14 @@
       "end": 29.714,
       "framing": "medium shot",
       "camera": {
-        "move": "drift",
+        "move": "push_in",
         "zoom": 0.03,
         "pan_x": -0.04,
         "ease": "both"
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kusum standing rigid beside the plank bed, tears running down her cheeks, chin lifted, fists clenched at her sides, her plain faded blue sari straight in the shutter light",
+      "subject": "Kusum standing rigid beside the plank bed, mouth open in a cry of rage, tears running down her cheeks, chin lifted, fists clenched at her sides, her plain faded blue sari straight in the shutter light",
       "bible_refs": [
         "kusum"
       ],
@@ -221,8 +224,8 @@
         "ease": "none"
       },
       "motion": "wan",
-      "wan_res": "896x512",
-      "subject": "Kusum in her faded blue sari standing in front of the plank bed with a tear-streaked face, turned to the narrator who stands frozen in the doorway in his cream silk panjabi, the dim room with one bar of light between them",
+      "wan_res": "1280x704",
+      "subject": "Kusum in her faded blue sari stands before the plank bed facing us, the narrator in his cream panjabi seen from behind in the doorway, the dim room with one bar of light between them",
       "bible_refs": [
         "kusum",
         "narrator"
@@ -235,11 +238,12 @@
       "layer": "present",
       "transition_in": "cut",
       "plants": [
-        5
+        6,
+        8
       ],
       "actions": [
-        "Kusum swings round and fixes her tear-filled flashing eyes on the narrator, her chin lifted and her fists clenched, taking one sharp step toward him",
-        "Kusum thrusts one arm out toward the narrator and speaks sharply, her whole body trembling, while the narrator stands frozen in the doorway"
+        "Kusum, tear-filled eyes fixed on the narrator, lifts her chin, her fists clenched, and takes one step toward him",
+        "Kusum's lips move as she speaks fiercely, one arm lifted toward the narrator, her shoulders shaking; the narrator stays motionless in the doorway"
       ]
     },
     {
@@ -256,15 +260,13 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "seen through the dim arched doorway, Kailas babu small in white jamajora and pagri at the far front door in blazing midday light, bowing to the empty lane, a dark inner wall framing him on both sides",
+      "subject": "Kailas babu in a white jamajora coat and pagri, centred in the arched front doorway seen from the bright lane, his face in smiling three-quarter view, palms joined in a last courteous bow toward a pair-horse carriage small and far down the lane, a little dust settling behind it, the dim passage dark behind him",
       "bible_refs": [
         "kailas"
       ],
       "sound": {
         "vo": "কেন তোমরা তাঁকে ঠকাতে এসেচ—",
-        "sfx": [
-          "lane ambience"
-        ],
+        "sfx": [],
         "music": "drone"
       },
       "layer": "present",
@@ -274,7 +276,7 @@
       "n": 11,
       "start": 42.005,
       "end": 43.876,
-      "framing": "close-up",
+      "framing": "medium shot",
       "camera": {
         "move": "push_in",
         "zoom": 0.05,
@@ -284,7 +286,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrator's laughter gone, his face frozen and pale, eyes wide and shocked, the end of a grin still on his lips, in dim side light",
+      "subject": "the narrator in his cream silk panjabi, seen in three-quarter back view in the doorway of the dim inner room, one hand still pressed to his ribs, his shoulders gone still, a bar of light on the floor beside him",
       "bible_refs": [
         "narrator"
       ],
@@ -336,7 +338,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kusum seen from behind, head bowed, the end of her faded blue sari drawn up over her face, her shoulders heaving with sobs, the shuttered window's bar of light across the plank bed",
+      "subject": "Kusum standing with her back to us at the shuttered window, the end of her faded blue sari drawn over her bowed head, a bar of light on her plait and shoulders, her shoulders heaving with sobs",
       "bible_refs": [
         "kusum"
       ],
@@ -363,11 +365,13 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a pair of polished black pumps standing still on the threshold of the dim inner room, a bar of bright light across the red-oxide floor",
+      "subject": "a pair of polished black pumps and the hem of a white dhoti, planted motionless on the threshold of the dim inner room, a bar of bright light across the red-oxide floor",
       "bible_refs": [],
       "sound": {
         "vo": "",
-        "sfx": [],
+        "sfx": [
+          "soft sobbing"
+        ],
         "music": "drone"
       },
       "layer": "present",
@@ -383,12 +387,12 @@
     "the whitewashed room's single bar of light through a barred or shuttered window (f01s005, f01s021), now falling on Kusum",
     "the narrator's polished black pumps and cream panjabi (f01s003-f01s004), now stopped at a threshold"
   ],
-  "fidelity": "Checked against the scene text, f01s022 (the narrator hidden in a side room, shaking with suppressed laughter; the chouki left bare) and f01s024's text (the laughter gone, the narrator slips out in shame): Kusum is the bible's grown young woman in her plain faded blue sari (calm anchor not used: she is tearful throughout), shown from behind, in close-ups and in dignified medium shots only; the narrator in his cream panjabi, white dhoti and pumps; the grandfather appears once, small and far, through a doorway, still happily bowing (he knows nothing); the inner room is the bible's: plank bed, shuttered window with one bar of light, plain wall; midday outside, dim shuttered light inside; no lettering; peaks.json names the beat 'Kusum springs up and turns her flashing eyes on the laughing narrator' (23-36 s, 44-69%), which lies before R3's 70-85% window, so the springing up is a glide (shot 6) and the Wan peak shot holds the turn of her eyes and her first words (32.4-39.4 s, peak 37.4 s = 71%); the first stretch (beat 0, 7.7 s) exceeds R1 and is reported for the owner's breath_min decision; the narrator's laughter is not sounded (the narrator's own voice is the narration); soft sobbing is Kusum's visible weeping.",
+  "fidelity": "Checked against the scene text, f01s022 (the narrator hidden in a side room, shaking with suppressed laughter; the chouki left bare) and f01s024 (the laughter gone, the narrator slips out in shame, the carriage still small and far in the lane): Kusum is the bible's grown young woman in her plain faded blue sari (calm anchor not used: she is tearful throughout), shown from behind, in close-ups and in dignified medium shots only; the narrator in his cream panjabi, white dhoti and pumps, drawn from behind in the Wan shot so his face stays out of that prompt; the grandfather appears once, front-facing and smiling in his jamajora and pagri (bible formal dress, widened to f01s023), bowing to the carriage that is a speck down the lane, as in f01s024's carriage shot (he knows nothing); the speck carriage is not sounded; the inner room is the bible's: plank bed, shuttered window with one bar of light, plain wall; midday outside, dim shuttered light inside. Review fixes applied: Wan shot 9 restated so the first frame already holds Kusum facing the narrator (actions: chin lift and one step; fierce speech with one arm lifted), 1280x704 for face and hands; shot 6 rewritten as a still-safe risen pose with a tilt-up (pan_y) carrying the rise; sobbing added to shot 3 as a J-cut; shot 4 a hand-and-mat detail; shot 7 mouth open; shot 11 a back view of the narrator, hand to ribs (calls back to shot 1), leaving the face close-up to f01s024 shot 1; shot 13 a standing back view at the window (differs from f01s024's seated Kusum); shot 14 pumps and dhoti hem on the threshold, with the soft sobbing carried into it and on into f01s024's first shot; lane ambience dropped (no flicker); peak plants the spring (shot 6) and the eyes (shot 8). Peak: peaks.json names the spring-up beat (23-36 s, 44-69%), which lies before R3's 70-85% window and is spoken at 23.0-25.3 s (44-48%), so the springing up is a glide (shot 6) and the Wan peak shot holds the turn of her eyes and her first words (32.4-39.4 s, peak 37.4 s = 71%); the owner may wish to amend peaks.json to the accusation beat. The peak sits about 5 s into a 6.95 s Wan shot, possibly near the clip-1/clip-2 seam. R1: the first stretch (beat 0, 7.7 s, no pause inside) exceeds R1 and is reported for the owner's breath_min decision (reviewer's split at 3.13 s). Soft sobbing is Kusum's visible weeping; the narrator's laughter is not sounded (his own voice is the narration).",
   "speech_end": 50.444,
   "compute": {
     "stills": 14,
     "wan_shots": 1,
     "wan_clips": 2,
-    "cu": 0.611
+    "cu": 1.2
   }
 }

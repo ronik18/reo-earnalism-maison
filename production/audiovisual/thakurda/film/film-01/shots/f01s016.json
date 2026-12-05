@@ -33,7 +33,7 @@
       "n": 2,
       "start": 5.09,
       "end": 9.445,
-      "framing": "wide",
+      "framing": "medium shot",
       "camera": {
         "move": "drift",
         "zoom": 0.03,
@@ -42,7 +42,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "seen through the narrator's iron-barred window, Kusum small and ordinary in a faded blue cotton sari carrying a brass water pot along the sunlit lane, the dark bars filling the foreground",
+      "subject": "seen through the narrator's iron-barred window, Kusum in a faded blue cotton sari with a narrow white border carrying a brass water pot on her hip along the sunlit lane, three-quarter view, her face calm and unremarkable, the dark bars filling the foreground",
       "bible_refs": [
         "kusum"
       ],
@@ -75,7 +75,9 @@
       ],
       "sound": {
         "vo": "ভ্রম হয় নাই। সুতরাং তাহাকে বিবাহ করিবার কল্পনাও আমার মনে উদিত হয় নাই।",
-        "sfx": [],
+        "sfx": [
+          "lane ambience"
+        ],
         "music": "drone"
       },
       "layer": "present",
@@ -94,7 +96,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrator in a cream panjabi and shawl at the arched doorway of his house, seen from behind and the side, looking expectantly across the lane toward the small whitewashed lodging opposite, in warm afternoon light",
+      "subject": "the narrator in a cream panjabi and shawl at the arched doorway of his house, seen from behind and the side, leaning slightly forward, head turned toward the small whitewashed lodging beside his house, in warm afternoon light",
       "bible_refs": [
         "narrator"
       ],
@@ -154,7 +156,9 @@
       ],
       "sound": {
         "vo": "কারণ, আমি ভাল ছেলে।",
-        "sfx": [],
+        "sfx": [
+          "lane ambience"
+        ],
         "music": "drone"
       },
       "layer": "present",
@@ -173,7 +177,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrator's heavy iron-bound front door and its empty doorstep, the lane beyond quiet and empty, in warm late-afternoon light",
+      "subject": "the narrator's heavy iron-bound front door and its empty doorstep, the lane beyond quiet and empty, in warm afternoon light",
       "bible_refs": [],
       "sound": {
         "vo": "কিন্তু তিনি তাহা করিলেন না।",
@@ -198,13 +202,15 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kailas babu seated upright on his chouki divan in profile, one palm raised gently in dignified refusal, a faint proud smile, in soft afternoon light",
+      "subject": "Kailas babu seated upright on his chouki divan in profile, head held high, both hands resting on his knees, a faint proud smile, gazing toward the window light, in soft afternoon light",
       "bible_refs": [
         "kailas"
       ],
       "sound": {
         "vo": "শুনিতে পাইলাম, আমার কোন বন্ধুকে তিনি বলিয়াছিলেন, নয়নজোড়ের বাবুরা কখনও",
-        "sfx": [],
+        "sfx": [
+          "lane ambience"
+        ],
         "music": "drone"
       },
       "layer": "present",
@@ -224,7 +230,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the grand columned courtyard of Nayanjor mansion in gold lamplight, rows of clay lamps glowing, a plump zamindar babu of old in white Dhaka muslin standing upright on the marble steps, hands clasped behind him, chin high",
+      "subject": "the grand columned courtyard of Nayanjor mansion in gold lamplight, a plump zamindar babu of old in white Dhaka muslin standing alone and upright on the marble steps, hands clasped behind him, the rows of clay lamps glowing below him",
       "bible_refs": [
         "nayanjor_babus"
       ],
@@ -254,13 +260,15 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kusum's plain gentle oval face in close-up beside the barred window of the whitewashed inner room, a long black plait over her shoulder and thin glass bangles, large dark eyes lowered, in quiet golden light",
+      "subject": "Kusum's plain gentle oval face in close-up beside the shuttered window of the inner room, a long black plait over her shoulder, large dark eyes lowered, hands out of frame, in quiet golden light",
       "bible_refs": [
         "kusum"
       ],
       "sound": {
         "vo": "কন্যা যদি চিরকুমারী হইয়া থাকে",
-        "sfx": [],
+        "sfx": [
+          "lane ambience"
+        ],
         "music": "drone"
       },
       "layer": "present",
@@ -279,13 +287,15 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kailas babu standing straight at the arched doorway of his lodging, hands behind his back, chin raised, looking firmly down the lane in golden late-afternoon light",
+      "subject": "Kailas babu standing straight at the arched doorway of his lodging, one hand resting on the door frame, chin raised, looking firmly down the lane in golden late-afternoon light",
       "bible_refs": [
         "kailas"
       ],
       "sound": {
         "vo": "তথাপি সে কুলপ্রথা তিনি ভঙ্গ করিতে পারিবেন না।",
-        "sfx": [],
+        "sfx": [
+          "lane ambience"
+        ],
         "music": "drone"
       },
       "layer": "present",
@@ -297,18 +307,20 @@
       "end": 48.634,
       "framing": "medium shot",
       "camera": {
-        "move": "push_in",
+        "move": "drift",
         "zoom": 0.03,
-        "pan_x": 0.0,
+        "pan_x": -0.04,
         "ease": "both"
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the shut wooden door of Kailas babu's small whitewashed lodging in its arch, the last gold sunlight on the step",
+      "subject": "the shut plain unlettered wooden door of Kailas babu's small whitewashed lodging in its arch, the last gold sunlight on the step",
       "bible_refs": [],
       "sound": {
         "vo": "",
-        "sfx": [],
+        "sfx": [
+          "lane ambience"
+        ],
         "music": "drone"
       },
       "layer": "present",
@@ -317,14 +329,14 @@
   ],
   "peak": {
     "shot": 9,
-    "at": 38.0
+    "at": 38.3
   },
   "motifs": [
     "Kailas babu's whitewashed lodging, chouki divan and arched doorway (f01s002, f01s005)",
     "the lamps of Nayanjor in glory (f01s001, f01s002), here the lit courtyard of the babus who never begged",
     "the narrator's iron-bound door and the offerings he expected (f01s015's worship, now unanswered)"
   ],
-  "fidelity": "Checked against the scene text and f01s015/f01s017: Kusum (bible entry, anchor not yet drawn) appears as the plain young granddaughter the narrator never noticed (never glamorised, dignified medium shots and close-ups only); the narrator appears in his bible dress; Kailas babu in everyday white dress; the narrator's expectation (beat 9) is an imagined insert and the babus of Nayanjor (beats 13-14) a memory insert in the established gold lamplit courtyard, both bracketed by present shots; the narrator's friend who heard the remark is not drawn (his bible entry is the disguised friend of later scenes), Kailas babu is shown speaking in profile; light moves from afternoon to the late gold that opens f01s017's dusk; no lettering anywhere; the father is not drawn. R1: every glide is under 6 s on the measured pauses; word positions in the 'position' rows are estimated, so pictures may sit up to about 1 s off their words.",
+  "fidelity": "Checked against the scene text and f01s015/f01s017 after review: Kusum (bible entry, anchor not yet drawn) is a plain young granddaughter the narrator never noticed, in dignified medium shots and close-ups only (shot 2 changed from wide to medium shot, the bible allows no small wide figure); the narrator in his bible dress; Kailas babu in everyday white; the narrator's expectation (beat 9) is an imagined insert and the babus of Nayanjor (beats 13-14) a memory insert in the gold lamplit courtyard, both bracketed by present shots; the narrator's friend who heard the remark is not drawn (his bible entry is the disguised friend of later scenes), so shot 8 is Kailas seated in profile, hands on knees, not addressing a listener; the lodging is 'beside' the narrator's house as in f01s012/f01s017; light moves from afternoon (shot 7 now plain afternoon) to gold from shot 10 to the end, opening f01s017's dusk; lane ambience runs on every exterior/lane shot 2-4, 6-8, 10-12 and drops only in the room (1) and the inserts (5, 9), lamp flame only under the visible lamps of shot 9; no lettering anywhere (door of shot 12 stated plain unlettered); the father is not drawn. Peak moved to 38.3 s (78.8%), on the measured breath before 'প্রার্থনা করে নাই'; it stays the pride image because the human-cost beat, Kusum at 'চিরকুমারী' (40.4 s, 83%), is a 2.7 s shot, under the 4 s minimum. R1: every glide is under 6 s on measured pauses; word positions in the position rows are estimated, so pictures may sit up to about 1 s off their words.",
   "speech_end": 46.634,
   "compute": {
     "stills": 12,

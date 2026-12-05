@@ -1,9 +1,9 @@
 {
  "spine": "The narrator assures the old man there is no need to worry about English and that the Lieutenant-Governor wants no one else present; at the sleeping noon hour a carriage draws up, the peon announces the visitor, and Kailas babu, dressed in his old white jamajora and pagri with Ganesh in his own clothes, runs panting and trembling to the door and bows again and again as he leads the disguised friend in.",
- "fidelity": "Checked against the scene text, f01s019 (the old man's worry over seating, welcome and English; the morning talk) and the bible (formal dress for Kailas babu and Ganesh only on this visit day, f01s020-f01s022; the disguised friend with his tall hat kept on; the peon as an unanchored back view and a badge close-up with no face framed, bible_refs chaprasi): the narrator speaks once in the whitewashed room in the morning; the text's interpreter and the Lieutenant-Governor are never drawn (the interpreter's promise is shown only by Kailas babu's relief and the narrator's reassuring gesture, the secrecy by a bolted door); the neighbourhood asleep is an empty noon lane in flat white light, the carriage is a pair of bay horses drawing up as the text says (juri); the Wan shot is the specs/peaks.json beat (the old man running panting and trembling to the door and bowing again and again), with only Kailas babu in frame, and the still bow of shot 10 and the friend's entrance of shot 11 follow the text's 'led in'; no lettering or numerals anywhere; the morning-to-noon change is the text's own cut at 'মধ্যাহ্ন' and no oil lamp appears. Stretches over 6 s inside one clause (shots 4 and 8) are listed in the report to the root.",
+ "fidelity": "Rewritten after the independent review. Order of shots 1-2 swapped so the narrator's 'no need to worry' is the narrator at the door (continuing f01s019's last shot) and Kailas's brow clears on 'an interpreter always comes'; shot 2 is the face only, since he is in everyday dress until shot 8. Shot 3 is pale morning light (the words are still the morning talk) on the arched door, matching the doorway of shots 7-12. Shot 4 keeps one 8.4 s stretch (no breath_min granted): the lane carries a closed shutter, bolted door and a sleeping dog so it holds; the negation 'nobody in sight' is replaced by 'a bare empty lane'. Shot 5 is a low three-quarter front view with a named coachman (the f01s019 carriage was a wide lane view). Shot 6 is a blank oval badge, no head possible. Shot 7 has the peon in the doorway facing the interior, since the text has him announce to the house. Shot 8 is one 13.1 s shot for the same reason (Kailas and Ganesh in white, camera pushing from one to the other, peak plants it); the review's three-way split needs a breath_min and is reported to the root. Wan shot 9 stays on the specs/peaks.json beat and is the peak (at 50.0 s, on 'panting'; the bows at 54.7 s fall past the 85% window edge and are the Wan clip's second action); the start still has Kailas alone at the far end of the room so there is room to run, the 'trembling hands' micro-motion is dropped (Wan would jitter it), wan_res 1280x704 for face, hands and climax, footsteps added as the visible source. Shot 10 is the reverse exterior angle of the bow; shot 11 shows the friend alone with only Kailas's pagri at the frame edge to fit the prompt budget; shot 12 is the empty doorway, not the horses again. One continuous noon hush bed runs over shots 4-12 with no on/off flicker; harness stamp added on the horses. Neighbouring anchors (Kailas formal, friend, peon) are not yet drawn; the friend's look set here carries into f01s021-f01s022.",
  "motifs": [
   "the shut door and empty noon lane of f01s018-f01s019 (the pair-horse carriage imagined at noon in f01s019, now really at the door)",
-  "Kailas babu's whitewashed room, chouki divan and arched doorway (f01s005, f01s019), now the stage of the visit",
+  "Kailas babu's whitewashed room and arched doorway (f01s005, f01s019), now the stage of the visit",
   "the row of black silk top hats (f01s018's imagined governors), now one real tall black hat on the disguised friend"
  ],
  "shots": [
@@ -11,6 +11,30 @@
    "beats": [
     0,
     0
+   ],
+   "subject": "the narrator in his cream silk panjabi with a calm easy smile, waving a worry aside with an open palm, standing at the open arched doorway of the whitewashed room, in pale morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    1
    ],
    "subject": "Kailas babu's worried brow clearing into relief as he nods, lined face in close-up, a whitewashed wall behind, in pale morning light",
    "framing": "close-up",
@@ -33,34 +57,10 @@
   },
   {
    "beats": [
-    1,
-    1
-   ],
-   "subject": "the narrator in his cream silk panjabi with a calm easy smile, waving aside a worry with an open palm, standing in the whitewashed room, in pale morning light",
-   "framing": "medium shot",
-   "motion": "glide",
-   "camera": {
-    "move": "drift",
-    "zoom": 0.03,
-    "pan_x": -0.05,
-    "ease": "both"
-   },
-   "layer": "present",
-   "transition_in": "cut",
-   "bible_refs": [
-    "narrator"
-   ],
-   "sound": {
-    "sfx": [],
-    "music": "drone"
-   }
-  },
-  {
-   "beats": [
     2,
     2
    ],
-   "subject": "the shut wooden door of Kailas babu's whitewashed room, a plain brass latch bolted across, a thin bar of white noon light along the red-oxide floor at its foot",
+   "subject": "the shut arched wooden door of Kailas babu's whitewashed room, a plain iron bolt shot across it, a thin bar of pale morning light along the red-oxide floor at its foot",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -83,7 +83,7 @@
     3,
     3
    ],
-   "subject": "the narrow brick lane of North Calcutta at midday, every door and shutter closed, flat bright white light with sharp short shadows, empty and asleep, nobody in sight",
+   "subject": "the narrow brick lane of North Calcutta at midday, every door and louvred shutter closed and bolted, a stray brown dog curled asleep in a strip of shade, flat bright white light with sharp short shadows, a bare empty lane",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -97,7 +97,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [
-     "lane ambience"
+     "noon hush (distant crow, cicada)"
     ],
     "music": "drone"
    }
@@ -107,7 +107,7 @@
     4,
     4
    ],
-   "subject": "a glossy black carriage drawn by two bay horses drawing up and halting at the arched doorway of Kailas babu's lodging, dust settling on the bricks of the empty bright noon lane",
+   "subject": "two bay horses in brass harness drawing up, seen from a low three-quarter front angle at the threshold, their heads and the black carriage filling the frame, a coachman in a red turban small on the box, bright noon light",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -121,7 +121,8 @@
    "bible_refs": [],
    "sound": {
     "sfx": [
-     "carriage wheels and hooves"
+     "carriage wheels and hooves",
+     "noon hush (distant crow, cicada)"
     ],
     "music": "drone"
    }
@@ -131,7 +132,7 @@
     5,
     6
    ],
-   "subject": "a polished plain brass badge plate on a red shoulder belt over a white tunic with a red sash, a liveried peon seen from the chest down, in bright noon light",
+   "subject": "a smooth blank oval brass badge plate, plain unengraved metal, on a red shoulder belt across a white tunic with a red sash, chest-height close-up of a liveried peon, bright noon light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -146,7 +147,9 @@
     "chaprasi"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "noon hush (distant crow, cicada)"
+    ],
     "music": "drone"
    }
   },
@@ -155,7 +158,7 @@
     7,
     8
    ],
-   "subject": "the liveried peon in a red turban and long white tunic, seen from behind, standing at the arched doorway of the lodging with one arm extended toward the waiting carriage in the bright lane",
+   "subject": "the liveried peon in a red turban and long white tunic, seen from behind, standing in the arched doorway facing the dim interior, one arm lifted with open palm, bright noon lane at his back",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -171,7 +174,7 @@
    ],
    "sound": {
     "sfx": [
-     "lane ambience"
+     "noon hush (distant crow, cicada)"
     ],
     "music": "drone"
    }
@@ -181,13 +184,13 @@
     9,
     9
    ],
-   "subject": "Kailas babu upright in his old-fashioned white silk jamajora coat and white folded pagri, beside him Ganesh, wiry and grey-stubbled, in a clean white dhoti, white shirt and white chadar, both standing ready and solemn in the whitewashed room, in bright noon light through the barred window",
+   "subject": "Kailas babu upright in his old white silk jamajora coat and white folded pagri, solemn, with Ganesh in a clean white dhoti, shirt and chadar standing stiffly a step behind him, the whitewashed room, the arched doorway bright at one side",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
     "move": "push_in",
     "zoom": 0.03,
-    "pan_x": 0.0,
+    "pan_x": 0.03,
     "ease": "both"
    },
    "layer": "present",
@@ -197,7 +200,9 @@
     "ganesh"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "noon hush (distant crow, cicada)"
+    ],
     "music": "drone"
    }
   },
@@ -206,7 +211,7 @@
     10,
     11
    ],
-   "subject": "Kailas babu in his white silk jamajora coat and white folded pagri, breathless, standing alone in the whitewashed room before an open arched doorway full of bright noon light",
+   "subject": "Kailas babu in his white silk jamajora coat and white folded pagri, standing at the far end of the whitewashed room, the open arched doorway full of bright noon light across the red-oxide floor from him, he alone in the room",
    "framing": "medium shot",
    "motion": "wan",
    "layer": "present",
@@ -215,13 +220,16 @@
     "kailas"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "hurried footsteps on bare floor",
+     "noon hush (distant crow, cicada)"
+    ],
     "music": "phrase"
    },
-   "wan_res": "896x512",
+   "wan_res": "1280x704",
    "actions": [
-    "Kailas babu, panting, with trembling hands, hurries across the room toward the open arched doorway",
-    "Kailas babu stops in the doorway and bows low with joined palms, straightens, and bows low again"
+    "Kailas babu starts, lifts his head toward the doorway, then walks quickly across the room with short hurried steps, chest heaving, arms swinging",
+    "Kailas babu reaches the doorway, bows low from the waist with joined palms, rises, and bows low again"
    ],
    "plants": [
     8
@@ -232,7 +240,7 @@
     12,
     12
    ],
-   "subject": "Kailas babu bent low in a deep salaam at the arched doorway, seen from behind and slightly above, his white pagri dipping, the carriage waiting in the bright lane beyond",
+   "subject": "Kailas babu bowing low with joined palms in the arched doorway, seen from the lane at a low angle, his white pagri dipping, the dim room behind him",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -248,7 +256,7 @@
    ],
    "sound": {
     "sfx": [
-     "lane ambience"
+     "noon hush (distant crow, cicada)"
     ],
     "music": "drone"
    }
@@ -258,7 +266,7 @@
     13,
     14
    ],
-   "subject": "the disguised friend, tall and solemn in a black frock coat with a high white collar, a black silk top hat kept on, a full black beard and white gloves, stepping stiffly through the arched doorway into the whitewashed room while Kailas babu in his white jamajora bows low beside him",
+   "subject": "the disguised friend, tall and solemn in a black frock coat with a high white collar, a black silk top hat kept on, a full black beard and white gloves, stepping stiffly through the arched doorway into the whitewashed room, a white folded pagri bowed low at the frame edge",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -271,17 +279,18 @@
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [
-    "friend",
-    "kailas"
+    "friend"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "noon hush (distant crow, cicada)"
+    ],
     "music": "drone"
    }
   },
   {
    "beats": "tail",
-   "subject": "the two bay horses standing patient in the bright empty lane, the black carriage behind them, the shuttered houses asleep, in flat white noon light",
+   "subject": "the empty arched doorway of the lodging, the door ajar into the dim room, the black carriage and bay horses waiting in the bright lane beyond, flat white noon light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -295,7 +304,8 @@
    "bible_refs": [],
    "sound": {
     "sfx": [
-     "lane ambience"
+     "horse stamp and harness",
+     "noon hush (distant crow, cicada)"
     ],
     "music": "drone"
    }

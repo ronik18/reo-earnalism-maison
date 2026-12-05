@@ -1,10 +1,10 @@
 {
  "spine": "The narrator's laughter dies as he sees the blow he has dealt Kusum and her grandfather, and he slips out of the room in shame, asking what harm the old man's harmless pride ever did and why his own pride took so savage a shape.",
- "fidelity": "Checked against the scene text and the neighbouring texts (f01s022 ends with the hoax carried off, f01s023 with Kusum on the plank bed turning on the laughing narrator and hiding her face in her cloth, f01s025 with the narrator's lamplit reflection): the scene stays in the day of the hoax, midday light into low late-afternoon light, oil lamps not needed; the narrator appears in his bible dress, Kusum from behind or in the Wan shot only, Kailas babu once in everyday white (the bible keeps the formal jamajora to f01s020-f01s022; reviewer to confirm he has changed back); the friend and the peons are not drawn, only the carriage; the 'kicked dog' is a simile and is drawn as an imagined shot between two dissolves; nothing carries lettering. Honest limits: beat 4 (11.4-18.1 s) and beat 5 (18.1-24.8 s) are each over 6 s with no 0.15 s pause at -38 dB; beat 5 is the scene's one Wan shot, beat 4 is left as one shot for an owner breath_min decision; the peak (38 s, 82 %) is the old man's harmless pride, because the true turning point (the narrator's flight, 25-32 s) falls before the 70 % mark.",
+ "fidelity": "Checked against the scene text and the neighbouring texts (f01s022 ends with the hoax carried off, f01s023 with Kusum on the plank bed turning on the laughing narrator and hiding her face in her cloth, f01s025 with the narrator's lamplit reflection): the scene stays in the day of the hoax, midday light into low late-afternoon light, oil lamps not needed; the narrator appears in his bible dress, Kusum only with her face hidden, Kailas babu once, in the same jamajora and pagri as f01s023 (bible formal_when widened to f01s024 for this: the pride the narrator mocked, the same midday, no unmotivated change of dress); the friend and the peons are not drawn, only the carriage, a speck down the lane as in f01s023 shot 10; the 'kicked dog' is a simile and is drawn as an imagined shot between two dissolves; nothing carries lettering. Review fixes applied: shot 3 is now the old chest standing open and empty (the review found no chair in Kailas's room and the chest carries 'it had not entered my head' via the earlier full chest of f01s007); shot 4 is the crumpled sari end with a damp patch (no near-copy of f01s023's Kusum from behind); Wan shot 5 restated with the narrator's hand already on the door frame and Kusum bowed under her sari end, actions only shoulders and head, 1280x704 for his face; soft sobbing on shots 1, 4 and 5 so f01s023's sobbing is not cut to silence (shot 2 and 3 are silent, the house is elsewhere), lane ambience dropped from shot 7 (a sleeping lane, no flicker); shot 8 pipe coiled and still, no smoke (motif changed from f01s005); safe drawn with a plain unmarked door; flat on the opening close-up. Honest limits: beat 4 (11.4-18.1 s) has no 0.15 s pause at -38 dB and is left one shot for an owner breath_min decision (it shows the sari end for the whole 6.7 s until then); beat 5 (18.1-24.8 s) is the scene's one Wan shot; the peak moved from 38.0 s to 38.9 s (83.6 %, inside the window, shot 9 of 5.0 s), onto the estimated syllable position of 'প্রাণীকে' (the creature) with the sparrow in frame; the true turning point (the narrator's flight, 25-32 s) falls before the 70 % mark; the two layer flips of shots 6 and 7 inside 7.4 s are the simile's dissolves in and out.",
  "motifs": [
   "Kailas babu's brass hookah, white-sheeted chouki and whitewashed room (f01s005), now the picture of what the narrator wronged",
   "the narrator's iron safe and teak desk (f01s003, f01s005), now a looming shadow of his pride",
-  "the old brass-bound chest and bare chair of the saved finery (f01s007), now stripped by the hoax"
+  "the old brass-bound chest of the saved finery (f01s007), full and open then, now open and empty, stripped by the hoax"
  ],
  "shots": [
   {
@@ -19,7 +19,8 @@
     "move": "push_in",
     "zoom": 0.04,
     "pan_x": 0.0,
-    "ease": "both"
+    "ease": "both",
+    "flat": true
    },
    "layer": "present",
    "transition_in": "cut",
@@ -27,7 +28,9 @@
     "narrator"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "soft sobbing"
+    ],
     "music": "drone"
    }
   },
@@ -36,7 +39,7 @@
     1,
     2
    ],
-   "subject": "a pair-horse carriage rolling away down the bright empty brick lane between shuttered houses, small and far, a little dust rising behind its wheels, in flat white midday light",
+   "subject": "a pair-horse carriage a tiny dark shape rolling away down the bright empty brick lane between shuttered houses, small and far, a little dust hanging behind its wheels, in flat white midday light",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -61,7 +64,7 @@
     3,
     3
    ],
-   "subject": "a bare wooden chair with an empty seat beside an old brass-bound wooden chest standing shut, in Kailas babu's whitewashed room with its red-oxide floor, in flat midday light",
+   "subject": "the old brass-bound wooden chest standing open and empty in the corner of the whitewashed room, its lid thrown back, only a plain folded white cloth lying in the bottom, on the red-oxide floor, in flat midday light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -83,22 +86,22 @@
     4,
     4
    ],
-   "subject": "Kusum, a slender young woman in a faded blue cotton sari, seen from behind on a plank bed with a thin mat in the small inner room, her long black plait over one shoulder and the sari end drawn over her bowed head, shoulders bent, in soft midday light through a shuttered window",
-   "framing": "medium shot",
+   "subject": "a faded blue cotton sari end lying crumpled on the thin mat of the plank bed, a dark damp patch spreading in the cloth, one bar of light across it, in soft midday light",
+   "framing": "close-up",
    "motion": "glide",
    "camera": {
     "move": "push_in",
-    "zoom": 0.03,
+    "zoom": 0.04,
     "pan_x": 0.0,
     "ease": "both"
    },
    "layer": "present",
    "transition_in": "cut",
-   "bible_refs": [
-    "kusum"
-   ],
+   "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "soft sobbing"
+    ],
     "music": "drone"
    }
   },
@@ -107,7 +110,7 @@
     5,
     5
    ],
-   "subject": "the narrator, a handsome young Bengali gentleman in a cream panjabi, stands just inside the doorway of the small inner room; across the room Kusum in her faded blue sari sits bowed on the plank bed, her face in her cloth; bars of midday light from the shuttered window cross the red-oxide floor",
+   "subject": "the narrator, a handsome young Bengali gentleman in a cream panjabi, stands just inside the doorway of the small inner room, one hand resting on the door frame; across the room Kusum in her faded blue sari sits on the plank bed, head bowed low, the sari end drawn over her head; bars of midday light from the shuttered window cross the red-oxide floor",
    "framing": "medium shot",
    "motion": "wan",
    "layer": "present",
@@ -117,13 +120,15 @@
     "kusum"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "soft sobbing"
+    ],
     "music": "drone"
    },
-   "wan_res": "896x512",
+   "wan_res": "1280x704",
    "actions": [
-    "The narrator's raised hand slides slowly down the door frame and falls to his side, his shoulders sinking, while Kusum on the plank bed stays bowed with her face in her cloth",
-    "The narrator lowers his head and takes one slow step back toward the door, while Kusum's shoulders shake gently on the plank bed"
+    "The narrator's shoulders slowly sink and his head bows, his eyes lowered to the floor, while Kusum on the plank bed stays bowed and still",
+    "The narrator's head turns slowly away from her toward the floor, while Kusum's bowed shoulders rise and fall gently"
    ]
   },
   {
@@ -169,9 +174,7 @@
     "narrator"
    ],
    "sound": {
-    "sfx": [
-     "lane ambience"
-    ],
+    "sfx": [],
     "music": "drone"
    }
   },
@@ -180,7 +183,7 @@
     9,
     9
    ],
-   "subject": "a brass hookah on its stand beside a low wooden chouki with a smooth white sheet, a thin curl of smoke rising, in soft midday light, everything neat",
+   "subject": "a brass hookah on its stand beside a low wooden chouki with a smooth white sheet, its long pipe coiled and still, the bowl cold, a shaft of midday light across the white sheet, everything neat",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -202,7 +205,7 @@
     10,
     11
    ],
-   "subject": "Kailas babu, thin and upright, seated on the low chouki of his whitewashed room with an easy proud lift of the chin and a gentle smile, a small sparrow perched on the iron-barred window sill beside him, in soft midday light",
+   "subject": "Kailas babu in a white jamajora coat and pagri, thin and upright, seated on the low chouki of his whitewashed room with an easy proud lift of the chin and a gentle smile, a small sparrow perched on the iron-barred window sill beside him, in soft midday light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -231,7 +234,7 @@
     12,
     12
    ],
-   "subject": "the narrator's heavy black iron safe standing shut beside a teak desk in his high-ceilinged room, a long dark shadow falling across the floor, in low late-afternoon light",
+   "subject": "the narrator's heavy black iron safe with a plain smooth unmarked door standing shut beside a teak desk in his high-ceilinged room, a long dark shadow falling across the floor, in low late-afternoon light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -270,6 +273,6 @@
  ],
  "peak": {
   "shot": 9,
-  "at": 38.0
+  "at": 38.9
  }
 }

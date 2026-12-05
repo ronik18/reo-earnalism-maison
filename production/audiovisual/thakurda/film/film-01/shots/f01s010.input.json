@@ -1,6 +1,6 @@
 {
  "spine": "When the neighbours rise to leave, Kailas babu invites them to dine and they always defer the day to the weather; they humour his small lodging and the 'no big house to be had' pretence, and he answers with a smile that the nearness of friends is his happiness while Nayanjor's big house lies empty.",
- "fidelity": "Checked against the scene text, f01s008 and f01s009: Kailas babu appears in everyday white dress in the same warm-daylight room as f01s008-f01s009, softened to grey rain light from beat 13; the neighbours are an unanchored group with no single face and no invented names (the text names none); the narrator is not on screen (reported speech); no lettering anywhere; the only long clause (beat 22, 7.4 s, no punctuation inside) is the scene's one Wan shot, taken together with the preceding clause 'nobody had any doubt'; Nayanjor's mansion is shown only as the ruined big house that 'lies there' (memory layer, dissolve in and out); the invitation, the deferral to the weather and the closing line are shown by faces and weather, with no invented event.",
+ "fidelity": "Checked against the scene text, f01s008-f01s009 and f01s011 (review fixes applied 5 Dec 2026): Kailas babu in everyday white dress in the warm room of f01s008-f01s009 (shots 1-4), then hot hazy daylight (5-6), then one grey rain light from shot 7 to the end (rain clouds gather in 5, rain falls in 7; 10-14 are indoors/roof views in soft grey rain light with rain on the roof sounding throughout, so no weather flip); shot 2 shows the backs of three neighbours (f01s009 ends on three pairs of sandals), shot 4 two neighbours as an over-the-shoulder pair; the neighbours are an unanchored group with no invented names; the narrator is not on screen (reported speech); no lettering anywhere; the only long clause (beat 22, 9.6 s with the preceding clause, no punctuation inside) is the scene's one Wan shot at 1280x704 (faces): the neighbours shake their heads, Kailas babu nods and lowers his gaze, no hands, no touching; the Wan shot is the plant for the peak shot 14; peak: the true turn (the words at 76.8-81 s, 'Nayanjor lies empty / but who can rest there') lies outside the 70-85% window, so the peak is Kailas babu's gentle face-landing on 'but never mind, brother' with peak.at 68.8 s, inside the real music silence (67.84-69.14 s, before the narrator tag, not under speech); shot 16 (Nayanjor's empty mansion) is a memory layer between two dissolves, kept short; shot 18 hands off to f01s011's sunlit bar after rain (rain thinning, a glint of sun on the wet step). TIMING CAVEAT: the rows 8.29-10.21, 32.15-35.57, 36.05-39.22, 47.33-53.04, 58.98-60.49, 75.08-76.05 and 79.5-80.98 are position-split from estimated word positions, so the cuts at 35.81 (inside the verb 'smaran | karaiya') and 58.90 (a 0.16 s breath) may sit up to about 1 s off their words.",
  "motifs": [
   "Kailas babu's brass hookah and whitewashed room (f01s005, f01s008-f01s009), now the room his guests politely leave",
   "Nayanjor's shuttered mansion in grey-green daylight (f01s001-f01s003), now the big house that 'lies there'",
@@ -12,13 +12,13 @@
     0,
     0
    ],
-   "subject": "Kailas babu, thin and upright, seated on the low wooden chouki divan of his whitewashed room, the brass hookah pipe-stem in his hand, a thin curl of smoke, a faint amused smile and lowered gaze, in warm daylight",
+   "subject": "Kailas babu, thin and upright, seated on the low wooden chouki divan of his whitewashed room, the brass hookah pipe-stem resting across his knee, a thin curl of smoke from the hookah beside him, a faint amused smile and lowered gaze, in warm daylight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
-    "move": "push_in",
-    "zoom": 0.04,
-    "pan_x": 0.0,
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
     "ease": "both"
    },
    "layer": "present",
@@ -27,7 +27,9 @@
     "kailas"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "hookah bubbling"
+    ],
     "music": "drone"
    }
   },
@@ -36,7 +38,7 @@
     1,
     2
    ],
-   "subject": "Kailas babu's small whitewashed room, two moustached neighbours in white dhotis leaving through the arched doorway into the sunlit lane, the thin old man half-risen from his divan with one finger lifted as if struck by a thought",
+   "subject": "Kailas babu's small whitewashed room, the backs of three neighbours in white dhotis at the arched doorway, the last stepping into the sunlit lane, the thin old man half-risen from his divan with one finger lifted as if struck by a thought",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -86,7 +88,7 @@
     5,
     7
    ],
-   "subject": "three moustached neighbours in white dhotis smiling and nodding, one with a palm raised in easy farewell, seen over the white-chadared shoulder of Kailas babu from inside his room, the sunlit lane behind them",
+   "subject": "two moustached neighbours in white dhotis smiling and nodding, one turning toward the doorway in easy farewell, seen over the white-chadared shoulder of Kailas babu from inside his room, the sunlit lane behind them",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -111,7 +113,7 @@
     8,
     10
    ],
-   "subject": "heavy dark rain clouds gathering over flat rooftops and parapets beyond an iron-barred window, a brass tumbler of water on the sill, the air still and sultry in the heat",
+   "subject": "a hazy white sky over flat rooftops and parapets beyond an iron-barred window, one small cloud far on the horizon, a brass tumbler of water on the sill, the air still and sultry",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -133,7 +135,7 @@
     11,
     12
    ],
-   "subject": "Kailas babu seated on his divan slowly fanning himself with a palm-leaf hand fan, a faint sheen on his brow, serene and smiling, in warm daylight",
+   "subject": "Kailas babu seated on his divan slowly fanning himself with a palm-leaf hand fan, a faint sheen on his brow, serene and smiling, in hot hazy daylight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -234,7 +236,7 @@
     17,
     17
    ],
-   "subject": "the cramped little whitewashed room seen from its doorway, a low divan filling half the red-oxide floor, a wooden clothes rack of folded white cloths crowded against the wall, a brass hookah in the corner, everything spotless but small",
+   "subject": "the cramped little whitewashed room seen from its doorway, a low divan filling half the red-oxide floor, a wooden clothes rack of folded white cloths crowded against the wall, a brass hookah in the corner, everything spotless but small, in soft grey rain light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -248,7 +250,9 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "rain and wind"
+    ],
     "music": "drone"
    }
   },
@@ -257,7 +261,7 @@
     18,
     19
    ],
-   "subject": "Kailas babu seated on his divan in profile with a calm small smile, two moustached neighbours on a mat before him nodding with grave sympathetic faces, in warm daylight",
+   "subject": "a moustached neighbour of about forty seated on a woven mat, brow furrowed in grave sympathy, a slow regretful nod, the divan edge at frame side, in soft grey rain light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -269,11 +273,12 @@
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [
-    "kailas",
     "neighbours"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "rain and wind"
+    ],
     "music": "drone"
    }
   },
@@ -282,7 +287,7 @@
     20,
     20
    ],
-   "subject": "a view over the crowded flat roofs and parapets of North Calcutta in hazy afternoon light, houses pressed shoulder to shoulder to the far horizon, thin cooking smoke rising, every roof taken",
+   "subject": "a view over the crowded flat roofs and parapets of North Calcutta under low grey rain clouds, wet parapets glistening, houses pressed shoulder to shoulder to the far horizon, thin cooking smoke rising, every roof taken",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -295,7 +300,9 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "rain and wind"
+    ],
     "music": "drone"
    }
   },
@@ -304,7 +311,7 @@
     21,
     22
    ],
-   "subject": "Kailas babu seated on his divan and two moustached neighbours seated on a mat facing him, all three in frame, in warm daylight",
+   "subject": "two moustached neighbours in white dhotis seated on a woven mat facing Kailas babu on his low divan, in soft grey rain light, all three in frame",
    "framing": "medium shot",
    "motion": "wan",
    "layer": "present",
@@ -314,13 +321,15 @@
     "neighbours"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "rain and wind"
+    ],
     "music": "drone"
    },
-   "wan_res": "896x512",
+   "wan_res": "1280x704",
    "actions": [
-    "One moustached neighbour slowly shakes his head and spreads both open palms, and the neighbour beside him shakes his head too, while Kailas babu listens",
-    "Kailas babu nods slowly with a gentle sympathetic smile and lifts one hand in a small shrug"
+    "One moustached neighbour slowly shakes his head, and the neighbour beside him shakes his head too, while Kailas babu listens",
+    "Kailas babu nods slowly, his smile softening, and lowers his gaze"
    ]
   },
   {
@@ -328,7 +337,7 @@
     23,
     24
    ],
-   "subject": "Kailas babu's kind lined face in close-up, a gentle patient smile with a trace of wistfulness, eyes soft and bright, white moustache, in soft daylight from the doorway",
+   "subject": "Kailas babu's kind lined face in close-up, a closed-lip gentle smile, eyebrows lifted slightly, eyes glistening, gaze lowered, white moustache, in soft grey rain light from the doorway",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -343,7 +352,9 @@
     "kailas"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "rain and wind"
+    ],
     "music": "phrase"
    },
    "plants": [
@@ -393,7 +404,9 @@
    "transition_in": "dissolve",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "rain and wind"
+    ],
     "music": "drone"
    }
   },
@@ -425,7 +438,7 @@
   },
   {
    "beats": "tail",
-   "subject": "the arched doorway of Kailas babu's lodging, empty, rain dripping from its eave onto the wet brick step, the grey lane beyond",
+   "subject": "the arched doorway of Kailas babu's lodging, empty, the rain thinning to a few drops from the eave, a thin glint of sun on the wet brick step, the lane beyond",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -439,7 +452,7 @@
    "bible_refs": [],
    "sound": {
     "sfx": [
-     "rain and wind"
+     "light rain drip"
     ],
     "music": "drone"
    }
@@ -447,6 +460,6 @@
  ],
  "peak": {
   "shot": 14,
-  "at": 70.0
+  "at": 68.8
  }
 }

@@ -1,6 +1,6 @@
 {
  "spine": "The narrator sometimes longs to blow the old man's false fortress apart with two cannon-shots, as a hunter longs to shoot a bird sitting at ease and a boy to kick a poised boulder down the slope, because things that are about to fall yet hold on tempt the onlooker to complete them, and only idleness and common custom stop him.",
- "fidelity": "Checked against the scene text and f01s011: the narrator and Kailas babu appear in the same warm afternoon daylight as f01s010-f01s011 (everyday white dress, the narrator in his bible dress); no boy, hunter or other person is drawn, because they are the narrator's similes and not bible characters: the hunter's wish is the barrel of an old gun, the boy's wish is a small bare footprint beside the boulder, then a Wan boulder that tips and rolls; the cannon, bird, boulder, clay saucers, cracked wall and cockerel are marked imagined, one run bracketed by dissolves from 9.1 s to 55.3 s, with Kailas babu's lies drawn as a stack of clay saucers and a cracked wall and the true gun as an old gun barrel; the narrator's fierce narrowed eyes are the peak (the impulse), his sprawled idleness and the open unclenched hand are the restraint; no lettering.",
+ "fidelity": "Checked against the scene text and f01s011 (review fixes applied 5 Dec 2026): the narrator and Kailas babu appear in the afternoon daylight of f01s011 (f01s010's rain ended before f01s011, which reset the light; everyday white dress, the narrator in his bible dress incl. polished black pumps); shot 1 now shows the narrator at his desk so it does not repeat f01s011's narrator-at-window frame, and shot 2 shows Kailas babu's barred window standing ajar with a white cloth on the sill, matching f01s011 shot 20; no boy, hunter or other person is drawn, because they are the narrator's similes and not bible characters: the hunter's wish is the barrel of an old gun, the boy's wish is a small bare footprint beside the boulder, then the scene's one Wan shot (shot 11, 896x512, no face or hand: the boulder tips at once and tumbles, the camera locked); the cannon, bird, boulder, saucer stack (unlit clay lamp saucers, echoing f01s011), cracked wall and cockerel are marked imagined, one run bracketed by dissolves from 9.1 s to 55.3 s in one soft grey daylight; Kailas babu's lies are drawn as the saucers and a cracked wall and the true gun as an old gun barrel; peak: the narrator's one-eye-narrowed face is shot 15 (planted by the cockerel before the gun, shot 14) at 58.6 s (83.2%), where the silence meets the word for the impulse; the idleness that ends it ('alasya', 60.7 s) falls outside the window; shots 16-17 show his sprawled idleness and relaxed open hand; the cannon sfx starts at the scene's cut (9.10 s) while the spoken 'two cannon-shots' falls near 11 s, which the sound cue may offset. No timing caveat from the plan itself: the position rows at shots 4, 5 and 9 sit on measured pauses.",
  "motifs": [
   "the narrator's clenched fist on his teak desk (f01s004), now an eye narrowed along an imagined gun and then an open, unclenched hand",
   "the narrator's and Kailas babu's houses side by side in the lane (f01s003, f01s004), now one door shut and one door open",
@@ -12,7 +12,7 @@
     0,
     0
    ],
-   "subject": "the narrator, a handsome young Bengali gentleman, standing at his barred window in warm afternoon daylight with a tight faint smile, a hard glint in his eyes, looking next door",
+   "subject": "the narrator, a handsome young Bengali gentleman, leaning back in a chair at his teak desk in warm afternoon daylight with a tight faint smile, a hard glint in his eyes, gazing toward the barred window",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -36,7 +36,7 @@
     1,
     1
    ],
-   "subject": "Kailas babu's small whitewashed lodging seen across the lane in afternoon sun, the parapet of its flat roof like the wall of a little fort, its barred window shut",
+   "subject": "Kailas babu's small whitewashed lodging seen across the lane in afternoon sun, the parapet of its flat roof like the wall of a little fort, its barred window standing ajar, a white cloth drying on the sill",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -82,7 +82,7 @@
     3,
     3
    ],
-   "subject": "two black iron cannon on wooden wheels firing white clouds of smoke toward a thin whitewashed plaster fort wall that crumbles into dust, in grey daylight",
+   "subject": "two black iron cannon on wooden wheels, white smoke billowing from their muzzles, aimed at a thin whitewashed plaster fort wall with a great breach blown through it, plaster dust hanging in the air, in soft grey daylight",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -107,7 +107,7 @@
     4,
     4
    ],
-   "subject": "one small brown bird perched comfortably on a leafy branch in warm light, its head tilted, at ease",
+   "subject": "one small brown bird perched comfortably on a leafy branch, its head tilted, at ease, in soft grey daylight",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -120,7 +120,9 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "bird chirp"
+    ],
     "music": "drone"
    }
   },
@@ -129,7 +131,7 @@
     5,
     5
    ],
-   "subject": "the long black barrel of an old muzzle-loading gun levelled at a leafy branch where one small bird sits",
+   "subject": "the long black barrel of an old muzzle-loading gun levelled at a leafy branch where one small bird sits, in soft grey daylight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -196,7 +198,7 @@
     8,
     9
    ],
-   "subject": "a few loose pebbles trickling down a steep dusty slope away from a poised boulder, dust lifting",
+   "subject": "a few loose pebbles trickling down a steep dusty slope away from a poised boulder, dust lifting, in soft grey daylight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -218,7 +220,7 @@
     10,
     10
    ],
-   "subject": "a single thin tree root gripping the rock face and holding a boulder in place at the edge of the slope",
+   "subject": "a thin tree root wrapped around the base of a grey boulder tilted on the brink of a rock edge, in soft grey daylight",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -240,20 +242,22 @@
     11,
     11
    ],
-   "subject": "a grey boulder balanced on the lip of a steep rocky hillside, a thin root at its base, loose pebbles around it, in grey daylight",
+   "subject": "a grey boulder balanced on the lip of a steep rocky hillside, a thin root at its base, loose pebbles around it, the whole slope falling away below it in view, in grey daylight",
    "framing": "medium shot",
    "motion": "wan",
    "layer": "imagined",
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "rockfall"
+    ],
     "music": "drone"
    },
    "wan_res": "896x512",
    "actions": [
-    "The boulder rocks slightly on the lip as loose pebbles trickle past it down the slope",
-    "The boulder tips over the edge and rolls down the steep slope, dust rising behind it"
+    "The boulder rocks on the lip, then tips forward over the edge and begins to roll, loose pebbles skittering ahead of it.",
+    "The boulder tumbles down the steep slope, bouncing, dust and pebbles streaming behind it, then settles at the bottom."
    ]
   },
   {
@@ -261,7 +265,7 @@
     12,
     12
    ],
-   "subject": "a tall wobbling stack of small clay saucers balanced on bare dusty ground, leaning slightly, in grey daylight",
+   "subject": "a tall wobbling stack of small unlit clay oil-lamp saucers on bare dusty ground, leaning, in soft grey daylight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -283,7 +287,7 @@
     13,
     13
    ],
-   "subject": "a thin whitewashed plaster wall with a crack running up it, loose bricks and crumbs of lime at its base",
+   "subject": "a thin whitewashed plaster wall with a crack running up it, loose bricks and crumbs of lime at its base, in soft grey daylight",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -305,7 +309,7 @@
     14,
     14
    ],
-   "subject": "a brown cockerel strutting with its chest puffed out and its head high before the black muzzle of an old gun",
+   "subject": "a brown cockerel strutting with its chest puffed out and its head high before the black muzzle of an old gun, in soft grey daylight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -328,7 +332,7 @@
     15,
     15
    ],
-   "subject": "the narrator's face in close-up, eyes fierce and narrowed as if sighting along a gun barrel, jaw set hard, daylight from a barred window on one cheek",
+   "subject": "the narrator's face in close-up, left eye narrowed almost shut, right eye wide and fixed straight ahead, brows lowered, jaw set hard, daylight from a barred window on one cheek",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -355,7 +359,7 @@
     16,
     16
    ],
-   "subject": "the narrator seated sprawled back in a cane armchair with one slippered foot swinging, a lazy half-lidded look, a palm-leaf fan idle on his knee",
+   "subject": "the narrator seated sprawled back in a cane armchair with one polished black pump swinging, a lazy half-lidded look, a palm-leaf fan idle on his knee",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -379,7 +383,7 @@
     17,
     17
    ],
-   "subject": "the narrator's hand unclenching and lying open on a teak desk beside a brass inkstand, fingers loose and calm, in clear daylight",
+   "subject": "the narrator's open hand lying palm-up and relaxed on a teak desk, fingers loosely curled, beside a brass inkstand, cream panjabi cuff, in clear daylight",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -400,7 +404,7 @@
   },
   {
    "beats": "tail",
-   "subject": "two houses side by side in the sunlit lane, the narrator's large plain house with its heavy door shut and Kailas babu's small lodging beside it with its arched door standing open",
+   "subject": "Kailas babu's whitewashed lodging unbroken in afternoon sun at lane level, its flat parapet intact, its arched door standing open, a low angle upward",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -420,6 +424,6 @@
  ],
  "peak": {
   "shot": 15,
-  "at": 57.5
+  "at": 58.6
  }
 }

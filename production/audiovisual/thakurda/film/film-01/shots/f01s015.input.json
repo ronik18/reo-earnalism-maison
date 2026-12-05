@@ -1,10 +1,10 @@
 {
  "spine": "Quoting the verse that another like him may be born in boundless time and a vast earth, but is doubtful in little Bengal, the narrator tells how the fathers of marriageable daughters flattered and worshipped him, how he took it as his due like a god's, and how a godlike feeling grew in him.",
- "fidelity": "Checked against the scene text and f01s014 (ends on the narrator's palm-leaf bundle and the roof parapet) and f01s016: the narrator is drawn in his bible dress, present layer, clear midday light, no lamps; the verse beats are pictures of the vast earth and little Bengal with no lettering; the fathers of the daughters are not in the bible, so the Wan shot uses the bible group 'neighbours' (older men in white dhotis, no single face) as stand-ins for them: reviewer to confirm or ask the root to add a group entry; the daughters themselves are not drawn; offerings are brass trays, garlands and sweets; the deity images are clay figures only (no person), with no lettering. Beats 6-7 (14.25-23.56 s, 9.3 s) are the Wan shot (two actions). The scene's true emotional centre is the closing godlike feeling (beats 18-19, from 44.57 s = 85.2 %), just outside the 70-85 % window, so the peak is the narrator enthroned like an idol on the 'gods' line (beats 14-15, 36.8 s = 70.4 %).",
+ "fidelity": "Applied the independent review. Shot 5 (Wan, 1280x704 for hands and faces): the stand-ins are now the new bible group 'suppliants' (two gentlemen of 50 and 58), not the 'neighbours' who humour Kailas; the narrator sits on a dais (also plants shot 8). Actions rewritten as two filmable gestures (both bow and straighten; the right man holds the garland out while the left keeps palms joined), garland and palms already in frame at start, no touching, no entering. Shot 2 is now the vast earth (mountains, plain, sea) so it contrasts with shot 3 little Bengal; I kept shots 2-3 in the present layer (the verse pictures, no dissolve) to avoid two layer flips in 10 s (L2). Peak stays shot 8 at 36.8 s (70.4 percent, window opens 36.6 s, margin 0.2 s): the only legal beat (shots 9-10 are under 4 s, shot 11 starts at 85.1 percent); I did not move it to the word 'devata' because only phrase-level timing exists here, so the margin is not proven to widen. The true centre, the godlike feeling at 44.57 s, lies just outside the window and is kept in shots 11-12. Peak picture differentiated from shots 11-12: eyes open and fixed ahead like a painted idol, hands on knees, trays at the dais foot. Shot 6 eyes open (eye gate, no repeated smile) and pull_out; shot 7 now many offerings and drift pan -0.05. Light unified to warm late-morning (bridges s014 pigeons at late morning and s016 afternoon, and fits the short shadows); shot 12 now shows a small figure and a wall shadow beside a chair, shot 11 has side rim light so the face stays readable. Shot 4 profile, complacent half-smile (no raised eyebrow). Shot 9 cool shade and a clean dark wick (no flame); shot 10 is the same clay figure as 9, closer. Fidelity correction: f01s014 ends on pigeons on the parapet, not the palm-leaf bundle.",
  "motifs": [
   "the narrator's high-ceilinged room and iron safe (f01s004, f01s005, f01s013), now an alcove of garlands",
   "brass trays of food set out in rows (f01s002's funeral rites), here offered to the narrator",
-  "the narrator's roof and window over the lane (f01s014's last shots), now showing the vast sky"
+  "the narrator's roof and window over the lane (f01s014's last pigeon-and-parapet picture), now showing the vast sky and earth"
  ],
  "shots": [
   {
@@ -12,7 +12,7 @@
     0,
     0
    ],
-   "subject": "the narrator seen from behind on the flat roof of his house in a cream panjabi and shawl, hands clasped behind his back, looking out over the white rooftops and parapets of North Calcutta, in clear midday light",
+   "subject": "the narrator seen from behind on the flat roof of his house in a cream panjabi and shawl, hands clasped behind his back, looking out over the white rooftops and parapets of North Calcutta, in warm late-morning light",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -36,7 +36,7 @@
     1,
     2
    ],
-   "subject": "a vast Bengal plain of green rice-fields and the broad slow Hooghly river stretching to a far horizon under towering white clouds, in bright midday light",
+   "subject": "a vast sweep of the earth from a great height: blue mountain ranges, a wide river plain and a shining sea at the far horizon under towering white clouds",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -59,7 +59,7 @@
     3,
     3
    ],
-   "subject": "a small Bengal hamlet of thatched mud huts and banana trees around a still pond, tiny under an enormous sky, in hazy midday light",
+   "subject": "a small Bengal hamlet of thatched mud huts and banana trees around a still pond, tiny under an enormous sky, in hazy late-morning light",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -81,7 +81,7 @@
     4,
     5
    ],
-   "subject": "the narrator's face in close-up with a raised eyebrow and a sceptical half-smile, head tilted slightly back, in clear midday light",
+   "subject": "the narrator's face in profile close-up, gazing far into the distance, a faint complacent half-smile, chin lifted, in warm late-morning light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -105,23 +105,23 @@
     6,
     7
    ],
-   "subject": "the narrator seated cross-legged on a cushioned white-sheeted seat, two older Bengali gentlemen in white dhotis and chadars standing before him with joined palms, a brass tray of sweets and marigold garlands on the floor between them, in warm midday light",
+   "subject": "the narrator facing us, seated on a low raised gold-brocade cushioned dais; two Bengali gentlemen in white dhotis and chadars at left and right foreground, seen from behind and the side, the left with palms joined, the right holding a marigold garland across both outstretched hands; a brass tray of sweets on the floor before the dais, in warm late-morning light",
    "framing": "medium shot",
    "motion": "wan",
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [
     "narrator",
-    "neighbours"
+    "suppliants"
    ],
    "sound": {
     "sfx": [],
     "music": "drone"
    },
-   "wan_res": "896x512",
+   "wan_res": "1280x704",
    "actions": [
-    "The two older men bow low from the waist with joined palms before the seated narrator, who inclines his head once, graciously.",
-    "One of the men lifts a marigold garland from the tray and holds it out; the narrator lifts his chin with a pleased smile."
+    "Both men bow low from the waist toward the narrator and straighten; he tilts his head back slightly with a pleased smile.",
+    "The right-hand man holds the garland out toward the narrator and bows his head, the left keeps his palms joined at his chest; the narrator lifts his chin."
    ]
   },
   {
@@ -129,14 +129,15 @@
     8,
     10
    ],
-   "subject": "the narrator reclining against a white bolster with a marigold garland on his chest, a pleased lazy smile, eyes half closed, in warm midday light",
+   "subject": "the narrator reclining against a white bolster with a marigold garland on his chest, a pleased lazy smile, eyes open and gazing up at the ceiling, in warm late-morning light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
-    "move": "drift",
-    "zoom": 0.03,
-    "pan_x": 0.05,
-    "ease": "both"
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
    },
    "layer": "present",
    "transition_in": "cut",
@@ -153,13 +154,13 @@
     11,
     13
    ],
-   "subject": "a row of brass trays heaped with sweets, fruit and marigold garlands set on a bright red-oxide floor, in warm midday light",
+   "subject": "offerings set out on a bright red-oxide floor: a brass tray of sweets, a basket of mangoes, a clay pot of curd tied with cloth, a bunch of bananas on a leaf and a silver plate with a marigold garland, in warm late-morning light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
-    "move": "push_in",
-    "zoom": 0.04,
-    "pan_x": 0.0,
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
     "ease": "both"
    },
    "layer": "present",
@@ -175,7 +176,7 @@
     14,
     15
    ],
-   "subject": "the narrator seated upright and serene on a raised cushioned dais like an idol on its pedestal, a marigold garland round his neck, eyes closed in a pleased smile, an alcove hung with garlands behind him",
+   "subject": "the narrator seated upright on a raised cushioned dais, a marigold garland round his neck, eyes open and fixed straight ahead like a painted idol, hands resting on his knees, brass trays at the foot of the dais, an alcove hung with garlands behind him, in warm late-morning light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -202,7 +203,7 @@
     16,
     16
    ],
-   "subject": "a household shrine alcove with a small clay image of a deity, its brass offering plate bare, dry marigold petals scattered and the small brass lamp unlit, in dim midday light",
+   "subject": "a household shrine alcove with a small painted clay image of a deity, its brass offering plate bare, dry marigold petals scattered and the small brass lamp with a dark clean wick, in cool shade",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -225,7 +226,7 @@
     17,
     17
    ],
-   "subject": "a painted clay image of a deity with wide glaring eyes and a stern furrowed brow, in sharp side light",
+   "subject": "the same small painted clay image of a deity from the shrine alcove, closer, wide glaring eyes and a stern furrowed brow, in sharp side light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -247,7 +248,7 @@
     18,
     18
    ],
-   "subject": "the narrator seen from a low angle standing tall in a cream panjabi and shawl against a bright sky, chin high, the sun behind his head like a halo",
+   "subject": "the narrator seen from a low angle standing tall in a cream panjabi and shawl against a bright sky, chin high, the sun high at his side rim-lighting his hair and shoulders, a glow of bright sky around him",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -272,7 +273,7 @@
     19,
     19
    ],
-   "subject": "the narrator's shadow thrown huge across a whitewashed wall by the midday sun through a barred window, towering over an empty teak chair below it",
+   "subject": "the narrator seen from behind, small at the lower edge in a cream panjabi, his enormous dark shadow climbing a whitewashed wall beside an empty teak chair, light through an iron-barred window",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -293,7 +294,7 @@
   },
   {
    "beats": "tail",
-   "subject": "marigold petals scattered on the bright red-oxide floor in a bar of midday sunlight",
+   "subject": "marigold petals scattered on the bright red-oxide floor in a bar of late-morning sunlight",
    "framing": "close-up",
    "motion": "glide",
    "camera": {

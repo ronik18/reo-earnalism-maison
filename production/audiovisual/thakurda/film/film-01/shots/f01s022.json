@@ -16,7 +16,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the disguised friend sitting upright on the shawl-covered chouki in a black frock coat and a tall black silk top hat, a full black beard, nodding his head very gravely, white gloves resting on his knees, in bright midday light",
+      "subject": "the disguised friend seen from slightly below at a low three-quarter angle, a black frock coat, a tall black silk top hat tipping forward in a very grave nod, a full black beard, white gloves resting on his knees, in bright midday light",
       "bible_refs": [
         "friend"
       ],
@@ -41,7 +41,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a bare wooden wall peg on a whitewashed wall, a shaft of midday light falling beside it",
+      "subject": "an empty wooden wall peg on a whitewashed wall, a shaft of midday light falling beside it",
       "bible_refs": [],
       "sound": {
         "vo": "লাগিলেন। ইংরাজ কায়দা-অনুসারে এরূপ",
@@ -91,7 +91,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kailas babu's lined face in a white pagri, shining with reverent delight, eyes bright and trusting, looking up at his guest, in midday light",
+      "subject": "Kailas babu's lined face in a white pagri, shining with reverent delight, eyes bright and trusting, looking up at his guest, a tall black top hat at the edge of the frame, in midday light",
       "bible_refs": [
         "kailas"
       ],
@@ -117,7 +117,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Ganesh, a wiry old servant in a clean white dhoti and shirt, chin lifted proudly, standing at attention behind Kailas babu in his white jamajora and pagri, who bows with joined palms, in midday light",
+      "subject": "Ganesh, a wiry old servant in a clean white dhoti and shirt, a cut-glass and silver rose-water sprinkler in his right hand against his chest and a small silver perfume box in his left, chin lifted proudly, standing at attention behind Kailas babu in his white jamajora and pagri, who bows with joined palms, in midday light",
       "bible_refs": [
         "ganesh",
         "kailas"
@@ -143,7 +143,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the disguised friend rising stiffly from the shawl-covered chouki in his tall black top hat, the shawl rumpled behind him, Kailas babu in white jamajora and pagri bowing at one side, in bright midday light",
+      "subject": "the disguised friend rising stiffly from the shawl-covered chouki in his tall black top hat, the shawl rumpled beneath and behind him, Kailas babu in white jamajora and pagri bowing at one side, in bright midday light",
       "bible_refs": [
         "friend",
         "kailas"
@@ -169,7 +169,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a gold plate with a coiled necklace of old gold coins being lifted from the chouki by two hands in red-cuffed white sleeves, in bright midday light",
+      "subject": "a gold plate with a coiled necklace of blank-faced old gold coins, lifted from the chouki by two hands in long white tunic sleeves, a red sash at the waist, in bright midday light",
       "bible_refs": [],
       "sound": {
         "vo": "এবং পূর্ব্বশিক্ষামত চাপ্‌রাসিগণ সোনার রেকাবীসুদ্ধ আসরফির মালা,",
@@ -192,7 +192,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a fine old cashmere shawl lifted by its corners from the chouki, its folds falling, a bare white sheet beneath, in bright midday light",
+      "subject": "a fine old cashmere shawl with a woven paisley border sliding from the corner of the chouki, its folds falling toward the red floor, the bare white sheet beneath, in bright midday light",
       "bible_refs": [],
       "sound": {
         "vo": "চৌকি হইতে সেই শাল,",
@@ -214,26 +214,28 @@
         "ease": "none"
       },
       "motion": "wan",
-      "wan_res": "896x512",
-      "subject": "two liveried peons in red turbans and long white tunics with red sashes, seen from behind at the arched doorway of a lodging, carrying a folded shawl, a gold plate and a rose-water sprinkler toward a waiting pair-horse carriage in the sunlit lane, in bright midday light",
+      "wan_res": "1280x704",
+      "subject": "two liveried peons in red turbans and long white tunics with red sashes, seen from behind at the arched doorway of a lodging, one behind the other, the front one carrying a folded shawl with a gold plate laid flat on top, the second a rose-water sprinkler and a small silver perfume box, a glossy black carriage with two bay horses waiting in the sunlit lane beyond",
       "bible_refs": [
         "chaprasi"
       ],
       "sound": {
         "vo": "এবং ভৃত্যের হাত হইতে গোলাপপাশ এবং আতরদান সংগ্রহ করিয়া ছদ্মবেশীর গাড়িতে তুলিয়া দিল—",
         "sfx": [
-          "lane ambience"
+          "noon hush (distant crow, cicada)",
+          "horse harness jingle"
         ],
         "music": "phrase"
       },
       "layer": "present",
       "transition_in": "cut",
       "plants": [
-        7
+        7,
+        8
       ],
       "actions": [
-        "The two peons walk out through the arched doorway one behind the other, the front one carrying the folded shawl and the gold plate, the second the rose-water sprinkler",
-        "The front peon lifts the bundle up onto the seat of the waiting carriage and the second peon sets the sprinkler beside it"
+        "The two peons walk out of the arched doorway one behind the other toward the waiting carriage, the front one carrying a folded shawl with a gold plate laid flat on top, the second one a rose-water sprinkler and a small silver perfume box",
+        "The front peon bends forward at the carriage step holding the bundle out over its seat; the second peon waits one pace behind; one of the two bay horses shakes its head"
       ]
     },
     {
@@ -250,14 +252,14 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kailas babu at the arched doorway of his lodging in white jamajora and pagri, seen from behind in three-quarter view, standing straight with a calm satisfied nod and joined palms, watching the carriage go down the sunlit lane",
+      "subject": "Kailas babu in three-quarter profile at the arched doorway, his lined face calm and relieved, a slow nod of understanding, joined palms at his chest, the bright sunlit lane soft behind him",
       "bible_refs": [
         "kailas"
       ],
       "sound": {
         "vo": "কৈলাস বাবু বুঝিলেন ইহাই ছোটলাটের প্রথা।",
         "sfx": [
-          "lane ambience"
+          "noon hush (distant crow, cicada)"
         ],
         "music": "drone"
       },
@@ -283,7 +285,9 @@
       ],
       "sound": {
         "vo": "আমি গোপনে এক পাশের ঘরে লুকাইয়া দেখিতেছিলাম",
-        "sfx": [],
+        "sfx": [
+          "noon hush (distant crow, cicada)"
+        ],
         "music": "drone"
       },
       "layer": "present",
@@ -320,10 +324,11 @@
       "end": 60.963,
       "framing": "wide",
       "camera": {
-        "move": "push_in",
-        "zoom": 0.03,
+        "move": "pull_out",
+        "zoom": -0.05,
         "pan_x": 0.0,
-        "ease": "both"
+        "ease": "both",
+        "zoom0": 1.17
       },
       "motion": "glide",
       "wan_res": null,
@@ -340,19 +345,19 @@
   ],
   "peak": {
     "shot": 9,
-    "at": 44.0
+    "at": 45.4
   },
   "motifs": [
     "Kailas babu's low chouki divan with its white sheet (f01s005), now stripped of the shawl and left bare",
     "the gold plate with the old gold mohur necklace and the brass-bound chest's treasures (f01s002, f01s021), now carried off",
-    "the narrator's cream panjabi and polished pumps (f01s003-f01s005) shown only in part while he hides"
+    "the narrator's cream panjabi (f01s003-f01s005) shown only in part while he hides"
   ],
-  "fidelity": "Checked against the scene text, f01s021 (the shawl on the chouki, the gold plate and necklace, Ganesh with the sprinkler and perfume box; Kailas in formal dress) and f01s023's first line (the narrator runs to a far room): the friend keeps his tall hat on in every shot and is shown only as the bible describes; Kailas and Ganesh are the only two shown trusting him; the peons are seen from behind or as hands only (a pair at a distance, no face, no anchor needed); the narrator is not seen in the front room, only through a door gap (POV) and as a torso in his cream panjabi; the objects taken are the same ones set out in f01s021 (shawl, plate with necklace, sprinkler, perfume box), so the chouki ends bare; midday light throughout; no lettering; the stretches of beats 3, 6 (and 10, which is the scene's Wan) exceed R1, see the report for the breath_min candidates; the peak is the plunder (Wan, 71-75% of the scene), because Kailas's own acceptance ('this is the custom', 47-49 s) is only 3.9 s long, under R3's 4 s minimum.",
+  "fidelity": "Checked against the scene text, f01s021 (the shawl on the chouki, the gold plate and necklace, Ganesh with the sprinkler and perfume box; Kailas in formal dress) and f01s023's first line (the narrator runs to a far room): the friend keeps his tall hat on in every shot and is shown only as the bible describes; Kailas and Ganesh are the only two shown trusting him; the peons are seen from behind or as hands only (a pair, no face, no anchor needed); the narrator is not seen in the front room, only through a door gap (POV) and as a torso in his cream panjabi; the objects taken are the ones set out in f01s021 (shawl, plate with necklace, sprinkler, perfume box), so the chouki ends bare; midday light throughout; no lettering. Changed after review: shot 5 Ganesh now holds the sprinkler and perfume box as in f01s021 (the text takes them from his hand in shot 9); Wan shot 9 (wan_res 1280x704, peons carrying the shawl-and-plate bundle and the sprinkler and box, then the front peon holds it out over the carriage seat while a horse shakes its head, no placing or touching) names the black carriage and two bay horses of f01s020; peak moved from 44.0 to 45.4 s (74.5%) so it falls inside the clip and in the measured 0.43 s silence after 'তুলিয়া দিল—', plants now shots 7 and 8; Kailas's 'custom' line (47.6-49.5) is the better dramatic beat but its shot is 3.9 s (the planner cuts at the pause midpoint, a 49.55 cut would give 4.06 s, an owner/root override), so the peak stays on the Wan loot; Kailas is not added to the Wan frame (a third figure with a second bible line would break the prompt budget), his face is carried by shot 10, now a three-quarter relieved nod instead of a third back view; shots 7 and 8 fixed for lettering (blank-faced coins) and invented 'red-cuffs' (white sleeves, red sash) and the floating shawl (now sliding off the chouki); shot 1 low three-quarter angle against f01s021's frame; shot 4 shows a tall hat at the edge of the frame because his face arrives 1.4 s before his name; shot 13 pull_out (was a second push_in); noon hush bed carried on shots 9-11. Open R1: shots 3 (7.9 s) and 5 (8.6 s) need a breath_min for this scene; see the root report.",
   "speech_end": 58.963,
   "compute": {
     "stills": 13,
     "wan_shots": 1,
     "wan_clips": 2,
-    "cu": 0.611
+    "cu": 1.2
   }
 }

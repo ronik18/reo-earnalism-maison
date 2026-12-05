@@ -16,7 +16,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kusum, a slender young Bengali woman in a faded blue cotton sari with a long plait, seated on a plank bed beside Kailas babu in white, who tells his tale with one raised hand, she gazing up at him with tender, bright, encouraging eyes, in pale early-morning light",
+      "subject": "Kusum, a slender young Bengali woman in a faded blue cotton sari with a long plait, seated on the edge of the low chouki beside Kailas babu in white, who talks with his hands resting on his knees, she gazing up at him with tender, bright, encouraging eyes, in pale early-morning light",
       "bible_refs": [
         "kusum",
         "kailas"
@@ -42,7 +42,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kusum's gentle oval face in close-up, a warm bright smile held steady, her large dark eyes glistening with a hidden sorrow, in soft light from a shuttered window",
+      "subject": "Kusum's gentle oval face in close-up, a warm bright smile held steady, her large dark eyes glistening with unshed tears, in soft pale early-morning light from a shuttered window",
       "bible_refs": [
         "kusum"
       ],
@@ -92,7 +92,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrator seated silent on a low wooden stool in a whitewashed outer room, head bowed, hands resting on his knees, a bar of pale morning light from an iron-barred window lying across the red-oxide floor",
+      "subject": "the narrator seated silent on a low cane stool in a whitewashed outer room, head bowed, hands resting on his knees, a plain white cloth bundle on the floor beside him, a bar of pale morning light from an iron-barred window lying across the red-oxide floor",
       "bible_refs": [
         "narrator"
       ],
@@ -143,7 +143,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "two arms in cream silk sleeves cradling a plain white cloth bundle, the neck of a cut-glass and silver rose-water sprinkler and the rim of a gold plate showing at its mouth, a small silver perfume box tucked beside them, in the empty whitewashed outer room in pale morning light",
+      "subject": "a cream silk chest and forearms holding a plain white cloth bundle against him, hands hidden beneath it, head out of frame, the neck of a cut-glass and silver rose-water sprinkler and the rim of a gold plate showing at the bundle's open mouth, in the empty whitewashed outer room in pale morning light",
       "bible_refs": [
         "narrator"
       ],
@@ -168,7 +168,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrator seen from behind standing at the low doorway of a small inner room, the white bundle in his arms, his head bowed, Kusum a small figure in a faded blue sari seated on the plank bed beyond, in soft morning light",
+      "subject": "the narrator seen from behind standing at the low doorway of a small inner room, the white bundle with its mouth open in his arms, his head bowed, Kusum a small figure in a faded blue sari seated on the plank bed beyond, in pale early-morning light",
       "bible_refs": [
         "narrator",
         "kusum"
@@ -190,11 +190,12 @@
         "move": "push_in",
         "zoom": 0.04,
         "pan_x": 0.0,
-        "ease": "both"
+        "ease": "both",
+        "pan_y": -0.04
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a silver rose-water sprinkler, a small silver perfume box, a gold plate, a folded cashmere shawl and a necklace of old blank-faced gold coins laid in a neat row on a thin mat on the red-oxide floor before a plank bed, in pale morning light",
+      "subject": "a silver rose-water sprinkler, a small silver perfume box, a gold plate, a folded cashmere shawl and a necklace of old blank-faced gold coins laid in a neat row on a thin mat on the red-oxide floor before a plank bed, in pale early-morning light",
       "bible_refs": [],
       "sound": {
         "vo": "সম্মুখে সমস্ত রাখিয়া বাহিরে চলিয়া আসিলাম।",
@@ -217,7 +218,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrator in his cream silk panjabi striding past Kailas babu, who sits on his doorstep beside a brass hookah looking up with a hopeful smile, the narrator's chin lifted and eyes ahead, in clear morning light on the lane",
+      "subject": "the narrator in his cream silk panjabi striding past Kailas babu, who sits on the raised doorstep of his lodging looking up with a hopeful smile, the narrator's chin lifted and eyes ahead, in soft morning light on the lane",
       "bible_refs": [
         "narrator",
         "kailas"
@@ -235,8 +236,8 @@
     {
       "n": 10,
       "start": 35.946,
-      "end": 40.994,
-      "framing": "medium shot",
+      "end": 38.181,
+      "framing": "close-up",
       "camera": {
         "move": "push_in",
         "zoom": 0.04,
@@ -245,13 +246,13 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrator bowing low with joined palms at his chest before Kailas babu, who stands upright in white with eyebrows raised in pleased surprise, at the arched doorway of the lodging, in clear morning light",
+      "subject": "Kailas babu on the raised doorstep of his lodging in close-up, a hopeful half-smile fading as he looks after the passing narrator, whose cream silk back leaves the frame, in soft morning light",
       "bible_refs": [
-        "narrator",
-        "kailas"
+        "kailas",
+        "narrator"
       ],
       "sound": {
-        "vo": "প্রকার অভিবাদন করিতাম না— আজ তাঁহাকে প্রণাম করিলাম।",
+        "vo": "প্রকার অভিবাদন করিতাম না—",
         "sfx": [
           "lane ambience"
         ],
@@ -262,6 +263,34 @@
     },
     {
       "n": 11,
+      "start": 38.181,
+      "end": 40.994,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator bowing low with joined palms at his chest before Kailas babu, who stands upright in white with eyebrows raised in pleased surprise, at the arched doorway of the lodging, in soft morning light",
+      "bible_refs": [
+        "narrator",
+        "kailas"
+      ],
+      "sound": {
+        "vo": "আজ তাঁহাকে প্রণাম করিলাম।",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 12,
       "start": 40.994,
       "end": 50.094,
       "framing": "medium shot",
@@ -274,20 +303,22 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kailas babu beaming in warm satisfaction, chin lifted, eyes shining, nodding slowly with a proud smile under his white moustache, his hands folded behind his back, in soft morning light",
+      "subject": "Kailas babu standing at the arched doorway of his lodging beaming in warm satisfaction, chin lifted, eyes shining, nodding slowly with a proud smile under his white moustache, his hands folded behind his back, in soft morning light",
       "bible_refs": [
         "kailas"
       ],
       "sound": {
         "vo": "বৃদ্ধ নিশ্চয় মনে ভাবিলেন, গতকল্য ছোট লাট তাঁহার বাড়িতে আসাতেই সহসা তাঁহার প্রতি আমার ভক্তির উদ্রেক হইয়াছে।",
-        "sfx": [],
+        "sfx": [
+          "lane ambience"
+        ],
         "music": "drone"
       },
       "layer": "present",
       "transition_in": "cut"
     },
     {
-      "n": 12,
+      "n": 13,
       "start": 50.094,
       "end": 58.574,
       "framing": "medium shot",
@@ -298,8 +329,8 @@
         "ease": "none"
       },
       "motion": "wan",
-      "wan_res": "896x512",
-      "subject": "Kailas babu seated on the low chouki divan of his whitewashed room telling a tale with sweeping hands and a beaming smile, the narrator seated beside him listening, both in soft morning light",
+      "wan_res": "1280x704",
+      "subject": "Kailas babu seated on the low chouki divan of his whitewashed room telling a tale with sweeping hands and a beaming smile, the narrator seated beside him smiling, an open hand resting on his knee, both in soft morning light",
       "bible_refs": [
         "kailas",
         "narrator"
@@ -312,16 +343,16 @@
       "layer": "present",
       "transition_in": "cut",
       "plants": [
-        10,
-        11
+        11,
+        12
       ],
       "actions": [
         "Kailas babu, beaming, sweeps one arm wide as if describing a grand scene while the narrator seated beside him listens with a gentle smile",
-        "the narrator nods slowly and smiles, and Kailas babu laughs and pats the narrator's knee warmly"
+        "the narrator nods, smiles and lifts one open hand as if adding a detail to the tale, and Kailas babu throws back his head laughing and nods eagerly"
       ]
     },
     {
-      "n": 13,
+      "n": 14,
       "start": 58.574,
       "end": 65.239,
       "framing": "medium shot",
@@ -333,14 +364,14 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "three moustached neighbours in white dhotis and cotton shirts standing in a loose row at an arched lane doorway, listening with amused sideways smiles and raised eyebrows, one holding a paper-wrapped tobacco packet, in warm morning light",
+      "subject": "three moustached neighbours seated on cane stools in a loose half-circle in Kailas babu's whitewashed room, amused sideways smiles, raised eyebrows, one holding a plain unprinted paper-wrapped tobacco packet, in soft morning light",
       "bible_refs": [
         "neighbours"
       ],
       "sound": {
         "vo": "বাহিরের অন্য লোক যাহারা শুনিল তাহারা এ কথাটাকে আদ্যোপান্ত গল্প বলিয়া স্থির করিল,",
         "sfx": [
-          "crowd murmur"
+          "low men's chuckles"
         ],
         "music": "drone"
       },
@@ -348,7 +379,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 14,
+      "n": 15,
       "start": 65.239,
       "end": 69.864,
       "framing": "close-up",
@@ -360,20 +391,22 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "one moustached neighbour's cheerful face in close-up, a wide amused grin, head tilted in easy agreement, in warm morning light",
+      "subject": "one moustached neighbour's cheerful face in close-up, a wide amused grin, head tilted in easy agreement, in soft morning light",
       "bible_refs": [
         "neighbours"
       ],
       "sound": {
         "vo": "এবং সকৌতুকে বৃদ্ধের সহিত সকল কথায় সায় দিয়া গেল।",
-        "sfx": [],
+        "sfx": [
+          "low men's chuckles"
+        ],
         "music": "drone"
       },
       "layer": "present",
       "transition_in": "cut"
     },
     {
-      "n": 15,
+      "n": 16,
       "start": 69.864,
       "end": 71.564,
       "framing": "medium shot",
@@ -385,7 +418,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the low wooden chouki divan with its clean white sheet and the brass hookah on its stand, empty, a bar of pale morning light across the red-oxide floor of the whitewashed room",
+      "subject": "the low wooden chouki divan with its clean white sheet and the brass hookah on its stand, empty, cane stools pushed back from it, a bar of pale morning light across the red-oxide floor of the whitewashed room",
       "bible_refs": [],
       "sound": {
         "vo": "",
@@ -397,20 +430,20 @@
     }
   ],
   "peak": {
-    "shot": 12,
-    "at": 54.0
+    "shot": 13,
+    "at": 55.1
   },
   "motifs": [
     "the treasures of Kailas babu's brass-bound chest (golappash, attardan, gold plate, shawl, mohur necklace), now laid out on the floor as a gift returned",
     "Kailas babu's white-sheeted chouki divan and brass hookah (f01s005), now empty at the scene's end",
-    "the neighbours in a loose row at the arched doorway (f01s005), now amused listeners to the old man's tale"
+    "the neighbours in a loose row at the arched doorway (f01s005), now seated amused listeners to the old man's tale"
   ],
-  "fidelity": "Checked against the scene text and f01s026 (dawn, the narrator overhearing the girl and her grandfather in the next room): same pale early-morning light throughout, no lamp or flame, no lettering or numerals anywhere (the bundle is plain white cloth, the coins blank-faced, the treasures are objects named in the bible); Kusum is drawn as the grown young woman of the bible in medium shots and close-ups only; Kailas babu in his everyday white dress, the neighbours an unanchored group, the narrator in his bible dress, no invented named persons; the narrator's tears are shown only as brimming eyes, nothing hand-to-face; the habitual 'other days' of beat 10-11 is drawn as one present-layer picture (no flashback), since the text frames it as a contrast with today. Three stretches have no cut the plan can make: beat 15 (40.99-50.09 s, 9.1 s, shot 11), beat 16 is the Wan shot 12, and beat 17 (58.57-65.24 s, 6.7 s, shot 13); see the report for the silence candidates. Seen from the previous scene's text only: f01s026 has no AV script yet, so its last picture could not be matched.",
+  "fidelity": "Checked against the scene text, f01s026 as now planned and f01s028: f01s026 ends on the narrator's pumps at the threshold with the bundle held low and Kusum seated on the edge of the chouki beside Kailas babu, so shot 1 puts both on the chouki (plank bed stays the inner room, shots 7-8), shot 4 shows the bundle on the floor beside the narrator and the bundle's mouth is open in both shots 6 and 7; pale early-morning light for shots 1-8, soft morning light for 9-16, no lamp or flame, lane ambience only on the outdoor run 9-12, low chuckles over the two neighbour shots; no lettering or numerals (bundle plain white cloth, coins blank-faced); Kusum in medium shots and close-ups only; Kailas in everyday white, neighbours an unanchored group, no invented named persons; tears are brimming eyes only; the habitual 'other days' of beats 10-11 is one present-layer picture. Applied from review: new shot 10 splits the legal 0.92 s dash pause (37.72-38.64 s) so the bow is on screen only from about 38.18 s, after 'I never greeted him'; Wan action 2 no longer touches the knee (the narrator lifts an open hand), the Wan is 1280x704, and the peak moves to 55.1 s, the dash/'আমিও' hinge (77%); neighbours seated on cane stools in the room (not at a lane doorway) and the tail shows the stools pushed back, bridging into f01s028; stools are 'cane' in 27 and 28. Honest limits (owner breath_min needed): beat 15 (40.99-50.09 s, 9.1 s, shot 12) and beat 17 (58.57-65.24 s, 6.7 s, shot 14) have no pause of 0.15 s inside; beat 16 is the Wan shot. Candidate cuts: 46.30-46.36 s (0.054-0.067 s) in beat 15, 62.53-62.66 s (about 0.12 s, cut at 62.60) between 'এ কথাটাকে' and 'আদ্যোপান্ত' in beat 17.",
   "speech_end": 69.564,
   "compute": {
-    "stills": 15,
+    "stills": 16,
     "wan_shots": 1,
     "wan_clips": 2,
-    "cu": 0.611
+    "cu": 1.2
   }
 }

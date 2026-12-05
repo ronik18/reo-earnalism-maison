@@ -1,6 +1,6 @@
 {
  "spine": "Kailas babu, taking the disguised friend for the Lieutenant-Governor, seats him on his one precious shawl, reads him a long humble speech in Urdu, offers the heirloom gold-mohur necklace on a gold plate, and laments that in Calcutta, far from Nayanjor, he is helpless to host him as he should.",
- "fidelity": "Checked against the scene text, f01s020's text (midday, the friend led in, Kailas in jamajora and pagri, Ganesh dressed in his master's clothes) and f01s022's first line (the friend nodding gravely in his tall hat): Kailas appears in the bible's formal dress (jamajora and pagri, no shawl because the shawl lies on the chouki), the friend keeps his top hat and is never shown unmasked, Ganesh in the clothes his master gave him; the gold plate, the old gold mohur necklace, the rose-water sprinkler and the perfume box are the bible's treasures; the Urdu speech is shown by posture (reading from a plain blank sheet), its words are not drawn; Nayanjor's lit courtyard is Kailas's imagined welcome (imagined layer, dissolve in and out), the dry fish is his own simile 'a fish out of water' (imagined); the scene's first stretch (beat 0, 6.4 s) is over R1 and is reported for the owner's breath_min decision; no lettering anywhere (the speech sheet is blank); midday interior light throughout, with the imagined shots in lamp gold and flat sunlight.",
+ "fidelity": "Checked against the scene text, f01s020's text (midday, the friend led in, Kailas in jamajora and pagri, Ganesh in his master's clothes) and f01s022's first line (the friend nodding gravely in his tall hat): Kailas is in the bible's formal dress, the friend keeps his top hat and is never shown unmasked, Ganesh in the clothes his master gave him; the gold plate, the old gold mohur necklace, the rose-water sprinkler and the perfume box are the bible's treasures; the Urdu speech is shown by posture (reading from a blank sheet held back-to-camera), its words are not drawn; Nayanjor's lit courtyard is Kailas's imagined welcome (imagined, dissolve in and out), the fish is his own simile 'a fish out of water' (imagined). Changed after review: the peak shot 8 no longer says 'alone' or 'bare' (the friend sits on the chouki and Ganesh stands by it for the whole scene), so the frame holds Kailas with the shawl-covered chouki at the edge, and its light is a soft pool on the pagri instead of a repeated beam; peak moved from 41.4 to 41.8 s onto 'প্রবাসী' (83%), the exile line is the best honest beat in the window. Wan shot 2 start frame is a left/right split (Kailas in profile, friend seated facing the viewer) to stop beard and hat bleed, wan_res raised to 1280x704 for faces, hands and a bow, actions cut to single filmable gestures (no 'lips moving', the friend stays still). Shot 1 is a drift (push_in was in 5 of 9 glides), shot 10 a drift with a rear view over the shoulder so it differs from shot 2, shot 6 'lips slightly parted' for mouth garble, shot 5 hand positions fixed, shot 4 white silk sleeves. Declined: making shot 9 (the fish) a present-layer picture, because the words are the simile itself (R7) and the lint raises no L2 flip count; the owner may rule on it. The bible's formal line ends 'a fine old cashmere shawl' and will put a shawl on Kailas in shots 2, 4, 6, 8 and 10 while the shawl also lies on the chouki: root to strip or override it. Shot 1 is 6.4 s with no legal cut (R1, owner breath_min); the Parler/Flux title for the shot 2 still should run 3 candidates since it is the Wan start frame.",
  "motifs": [
   "the lamp-lit mansion of Nayanjor (f01s001-f01s002), now only Kailas babu's imagined welcome, empty and waiting",
   "the old brass-bound chest of treasures (f01s002), opened again to bring out the gold plate",
@@ -16,9 +16,9 @@
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
-    "move": "push_in",
-    "zoom": 0.04,
-    "pan_x": 0.0,
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
     "ease": "both"
    },
    "layer": "present",
@@ -34,7 +34,7 @@
     1,
     1
    ],
-   "subject": "Kailas babu in his white silk jamajora coat and white pagri, standing humbly with a plain blank sheet of paper in both hands before the disguised friend, who sits upright on the shawl-covered chouki in a black top hat and frock coat, in bright midday light",
+   "subject": "Kailas babu stands at left in profile facing right, holding a blank sheet of paper at chest height with its blank back toward the camera; the disguised friend sits upright at right on a shawl-draped low chouki, facing the viewer, top hat on, in bright midday light",
    "framing": "medium shot",
    "motion": "wan",
    "layer": "present",
@@ -47,10 +47,10 @@
     "sfx": [],
     "music": "drone"
    },
-   "wan_res": "896x512",
+   "wan_res": "1280x704",
    "actions": [
-    "Kailas babu holds the plain sheet before him and reads from it with his head bowed humbly, his lips moving, while the seated friend in the top hat sits stiffly still",
-    "Kailas babu lowers the sheet, opens one hand in a slow courteous sweep and bows from the waist"
+    "Kailas babu holds the blank sheet at chest height, his head dipping slightly in time as he reads; the friend sits perfectly still",
+    "Kailas babu's right hand opens outward in one slow sweep, the other hand still holding the sheet, then he bows his head and shoulders low"
    ]
   },
   {
@@ -80,7 +80,7 @@
     3,
     3
    ],
-   "subject": "two thin aged hands holding out a gold plate on which lies a coiled necklace of blank-faced old gold mohur coins, the gold catching bright midday light",
+   "subject": "two thin aged hands in white silk sleeves holding out a gold plate on which lies a coiled necklace of blank-faced old gold mohur coins, the gold catching bright midday light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -104,7 +104,7 @@
     4,
     5
    ],
-   "subject": "Ganesh, a wiry old servant in a clean white dhoti, white shirt and white chadar, standing stiffly proud beside the chouki, holding a cut-glass and silver rose-water sprinkler in one hand and a small silver perfume box in the other, in midday light",
+   "subject": "Ganesh, a wiry old servant in a clean white dhoti, white shirt and white chadar, standing stiffly proud beside the chouki, a cut-glass and silver rose-water sprinkler held in his right hand against his chest, a small silver perfume box on his open left palm, in midday light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -129,7 +129,7 @@
     6,
     6
    ],
-   "subject": "Kailas babu's lined face in a white pagri, brows drawn together in earnest regret, eyes lifted, mouth open as if speaking, in soft midday light from the barred window",
+   "subject": "Kailas babu's lined face in a white pagri, brows drawn together in earnest regret, eyes lifted, lips slightly parted as if speaking, in soft midday light from the barred window",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -178,7 +178,7 @@
     9,
     11
    ],
-   "subject": "Kailas babu in his white jamajora and pagri standing alone in the middle of his bare whitewashed room, head lowered, both hands open and empty at his sides, a single beam of midday light from the barred window across the red floor",
+   "subject": "Kailas babu in his white jamajora and pagri standing in the middle of his whitewashed room, head lowered, arms hanging at his sides with palms turned slightly forward, the corner of the shawl-covered chouki at the frame edge, a soft pool of midday light from the barred window on his pagri",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -228,13 +228,13 @@
     13,
     13
    ],
-   "subject": "Kailas babu seen from behind in his white jamajora and pagri, bowing low with joined palms before the disguised friend, who sits upright in his black top hat on the shawl-covered chouki, in midday light from the barred window",
+   "subject": "Kailas babu seen from behind in white jamajora and pagri, head dipped low, hands joined in front of him, the friend's top-hatted figure seated on the shawl-covered chouki beyond, in midday light from the barred window",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
-    "move": "push_in",
+    "move": "drift",
     "zoom": 0.03,
-    "pan_x": 0.0,
+    "pan_x": -0.05,
     "ease": "both"
    },
    "layer": "present",
@@ -251,6 +251,6 @@
  ],
  "peak": {
   "shot": 8,
-  "at": 41.4
+  "at": 41.8
  }
 }
