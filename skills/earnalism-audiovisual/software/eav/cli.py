@@ -324,7 +324,7 @@ from pathlib import Path, PureWindowsPath
 
 from . import languages
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
-from . import adopt, calibrate, cliptouch, compose, cue, facegate, glide, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotplan, touchup, voicecheck
+from . import adopt, calibrate, cliptouch, compose, cue, facegate, glide, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, touchup, voicecheck
 from . import (adherence, cast, eleven, eleven_import, episodes, expressive, jobunits, film_quality, filmestimate, modal_requests, modal_run, monthplan,
                narration_join, preview, quality, shotscore, social)
 from .record import Record, sha256_file
@@ -9901,6 +9901,8 @@ def cmd_plan_shots(args):
             print(f"{line}.")
     for line in _pace_notes(rec, sp):   # soft, like R7?: never a refusal, never part of `found`
         print(line)
+    for code, msg in shotlint.lint(sp):   # soft L? advice from recurring reviewer findings: never a refusal
+        print(f"{code}: {msg}")
     hard = [c for c, _ in found if not c.endswith("?")]
     try:
         usd = (f"estimated Modal cost per scene: US${_scene_usd(sp, rates):.2f} "

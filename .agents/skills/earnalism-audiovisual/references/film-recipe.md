@@ -143,7 +143,7 @@ approved, is re-run only to be changed); a re-plan of scene 14 needs the overrid
 Layer grades: each shot is colour-graded by its `layer` after it is rendered (`film.render_shot`, filters in
 `references/layer-grades.json`): present is the house look and is left alone, memory is muted and warm, imagined is
 cooler and lifted. The looks are the implementer's defaults, not yet reviewed by the owner; changing a filter
-re-renders that layer's cached shots. The grade applies to still, glide and Wan shots alike; the reviewer still checks the light. The `?`-suffixed codes (`R7?`, `R8?`) are
+re-renders that layer's cached shots. The grade applies to still, glide and Wan shots alike; the reviewer still checks the light. `plan-shots` also prints advice-only `L1?`–`L7?` lines from recurring reviewer findings (`software/eav/shotlint.py`; never a refusal): L1 dissolve only between layers and a layer change needs one; L2 more than one layer flip per 12 s; L3 a lettered object (ledger, petition, cheque…) with no plain/unlettered qualifier; L4 the same camera move three shots running, or fewer than 3 distinct moves in 8+ glides; L5 a visible flame with no flame sound; L6 a person word with empty `bible_refs`; L7 neighbouring shots whose subjects overlap by half or more. The `?`-suffixed codes (`R7?`, `R8?`) are
 reviewer flags, never refusals. Every enforced rule is a refusal: do not rewrite the plan's numbers to pass,
 change the shot.
 
