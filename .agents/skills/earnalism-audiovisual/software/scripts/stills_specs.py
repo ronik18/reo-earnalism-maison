@@ -39,7 +39,7 @@ def light_of(text):
 
 def tail(s, short):
     t = s["subject"].lower()
-    if s["layer"] == "memory" or "nayanjor" in t:
+    if s["layer"] == "memory" or "nayanjor" in t or "mansion" in t:
         m = style["memory"]; sub = m["grey"] if any(w in t for w in m["grey"]["words"]) else m["gold"]
         return f"{m['place']} {sub['light']}" if short else f"{m['place']} {sub['palette']} {sub['light']}"
     p = style["present"]

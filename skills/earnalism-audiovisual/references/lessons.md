@@ -102,4 +102,9 @@ advice (L1-L11) and print when `plan-shots` runs.
   top edge", "wall filling the frame"). Plan subjects stay as approved; only the prompt changes. Colab balances drift more than the
   forecast (the 51-shot redo cost 2.77 CU against 3.22 forecast, but 1.47 CU of that was failed T4 attempts and stuck allocations):
   record the owner's balance after every batch and settle from that, not from elapsed time.
+- **Close every stills round with a per-shot census, not per job**: count the plan's shots against the stills present and their gates
+  (`gate_summary.py` per-shot line, plus a shots-with-no-still check). The film-1 census found two Wan shots (f01s001-12, f01s002-9)
+  that no job had ever drawn, because the hand-written scene-1/2 specs skipped them; `stills_specs.py` writes every shot of an
+  approved plan, so use it for early scenes too (its tail rule treats "mansion" as Nayanjor). A 2-still job costs 0.82 CU, mostly the
+  300 s setup: batch stray stills into the next stills job when one is due.
 
