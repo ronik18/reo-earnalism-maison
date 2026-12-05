@@ -18,6 +18,13 @@ stills, music, film_clips, retouch and edit; US$42.50 a month shared by all titl
 an existing Earnalism skill, every gate is enforced by the `eav` CLI, and the CLI's
 `Next:` line is the only next step. Read it, do it, run `status` again.
 
+**Autonomy (owner, 5 Dec 2026, [autonomy](references/autonomy.md)):** root decides, records and carries on wherever the work
+needs only judgement: plan approvals after an independent review, a scene's `breath_min` and `cut_at`, Wan beat and resolution, peaks,
+review fixes, sound names, consistency edits, tooling. Spending, publishing, provider or account changes, rights, the owner's own
+picks and reviews, design-baseline changes and anything hard to reverse stay the owner's: stop there, name what is needed, do the
+rest. Every autonomous decision goes in `<title root>/decisions.jsonl` (`software/scripts/decide.py`); recurring review findings
+become lessons ([lessons](references/lessons.md)) and `shotlint` advice. The sub-agent briefs are in `references/briefs/`.
+
 Binding authority: `docs/superpowers/specs/2026-11-27-earnalism-cinematic-film-design.md` (the film,
 narration and score standard; rules R1–R11), `docs/superpowers/specs/2026-11-23-earnalism-audiovisual-design.md`,
 `docs/EARNALISM_AUDIOVISUAL_PIPELINE.md`, `AGENTS.md`. They win over anything here.

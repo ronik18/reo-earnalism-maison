@@ -9,6 +9,12 @@ changes a hard rule. Each line is a measurable proxy; the reviewer still looks a
   L5  a visible flame or lamp with no flame sound
   L6  a person word in the subject with no `bible_refs` (a drawn person must be a bible character)
   L7  two neighbouring shots whose subjects share half their content words (a repeated composition)
+  L8  a negative word in a picture subject (the stills prompt is positive-only: "no", "not", "without", "never")
+  L9  a sound bed (ambience, room tone, rain, birdsong) on the shots either side of a shot that lacks it (a flicker)
+  L10 a still prompt FLUX draws badly: reflections or mirrors, or a hand put to a face
+  L11 the light family flips and flips back inside one layer (morning, midday, afternoon, dusk, night, rain)
+L8-L11 (5 Dec 2026) come from the faults the 24 independent reviews of f01s006-f01s028 raised again and again; see
+references/lessons.md.
 """
 import re
 
@@ -22,6 +28,16 @@ PERSON = ("man", "woman", "gentleman", "silhouette", "silhouettes", "dancer", "b
           "people", "crowd", "bearers", "servant")
 STOP = frozenset("a an the of in on at to by with and or its his her their one two for from beside near over under as is are "
                  "while then that this it into onto across against upon each every".split())
+NEGATIVE = ("no", "not", "without", "never", "nobody", "nothing", "none")
+BEDS = ("ambience", "room tone", "rain", "birdsong", "lane", "murmur", "hush", "wind")
+GARBLE = ("reflection", "reflections", "reflected", "mirror", "mirrors", "mirrored", "glint", "glinting", "glints")
+HAND_FACE = re.compile(r"\bhands?\b[^.,;]{0,24}\b(?:to|against|over|covering|at)\b[^.,;]{0,12}\b(?:face|mouth|cheek|cheeks|eyes|lips|chin|nose)\b")
+LIGHTS = (("rain", ("rain light", "grey rain", "rain clouds", "grey daylight")),
+          ("night", ("night", "lamplight", "oil-lamp", "lamp-lit", "lamplit")),
+          ("dusk", ("dusk", "evening", "twilight", "sunset")),
+          ("afternoon", ("afternoon",)),
+          ("midday", ("midday", "noon", "bright white")),
+          ("morning", ("morning", "first light", "dawn", "sunrise")))
 FLIP_S = 12.0
 REPEAT = 0.5
 MIN_MOVES = 3
@@ -63,6 +79,26 @@ def lint(sp) -> list:
             a, b = _words(subj), _words(shots[i - 1].get("subject"))
             if len(a & b) / len(a | b) >= REPEAT:
                 out.append(("L7?", f"shot {s['n']}: nearly the same picture as shot {shots[i - 1]['n']} (new subject, action or composition?)"))
+    for i, s in enumerate(shots):
+        subj = s.get("subject") or ""
+        if _has(subj, NEGATIVE):
+            out.append(("L8?", f"shot {s['n']}: a negative word in the picture (say what is there, not what is not)"))
+        if _has(subj, GARBLE) or HAND_FACE.search(re.sub(r"[^a-z ,.;-]", " ", subj.lower())):
+            out.append(("L10?", f"shot {s['n']}: a reflection, mirror or hand to the face: the still will garble it"))
+        if 0 < i < len(shots) - 1:
+            def bed(x):
+                return {b for sf in (x.get("sound") or {}).get("sfx") or [] for b in BEDS if b in sf.lower()}
+            lost = bed(shots[i - 1]) & bed(shots[i + 1]) - bed(s)
+            if lost:
+                out.append(("L9?", f"shot {s['n']}: the {'/'.join(sorted(lost))} bed runs either side of it but not on it (a flicker)"))
+    fam = []
+    for s in shots:
+        low = (s.get("subject") or "").lower()
+        fam.append(next((name for name, ws in LIGHTS if any(w in low for w in ws)), None))
+    for i in range(1, len(shots) - 1):
+        a, b, c = fam[i - 1], fam[i], fam[i + 1]
+        if a and c and b and a == c != b and shots[i - 1].get("layer") == shots[i].get("layer") == shots[i + 1].get("layer"):
+            out.append(("L11?", f"shot {shots[i]['n']}: the light goes {a}, {b}, {a} inside one layer (one light family per run)"))
     secs = sp.get("seconds") or (shots[-1]["end"] if shots else 0.0)
     if flips > secs / FLIP_S + 1:
         out.append(("L2?", f"{flips} layer changes in {secs:.0f} s (more than one per {FLIP_S:g} s plus one): group the layers"))

@@ -59,3 +59,31 @@ def test_l4_camera_monotony():
     assert "L4?" in codes(run)
     alt = [shot(i + 1, i * 5, i * 5 + 5, f"thing number {i}x", move=("push_in", "drift")[i % 2]) for i in range(8)]
     assert "L4?" in codes(alt)      # alternating but only two moves in eight glides
+
+
+def test_l8_negative_words_in_a_picture():
+    assert codes([shot(1, 0, 5, "a street with no stalls")]) == ["L8?"]
+    assert codes([shot(1, 0, 5, "an empty street at noon")]) == []
+
+
+def test_l9_a_sound_bed_must_not_flicker():
+    a = shot(1, 0, 5, "a lane", sfx=["lane ambience"])
+    b = shot(2, 5, 10, "a stool", move="drift")
+    c = shot(3, 10, 15, "a door", move="pull_out", sfx=["lane ambience"])
+    assert codes([a, b, c]) == ["L9?"]
+    b["sound"] = {"sfx": ["lane ambience"]}
+    assert codes([a, b, c]) == []
+
+
+def test_l10_reflections_and_hands_to_faces():
+    assert codes([shot(1, 0, 5, "a brass pot with a bright reflection")]) == ["L10?"]
+    assert codes([shot(1, 0, 5, "a man with one hand to his face", refs=["x"])]) == ["L10?"]
+    assert codes([shot(1, 0, 5, "a man with both hands on his knees", refs=["x"])]) == []
+
+
+def test_l11_light_must_not_flip_back_inside_a_layer():
+    s = [shot(1, 0, 5, "a stool in morning light"), shot(2, 5, 10, "a window at dusk", move="drift"),
+         shot(3, 10, 15, "a door in morning light", move="pull_out")]
+    assert codes(s) == ["L11?"]
+    s[1]["layer"] = "memory"; s[1]["transition_in"] = "dissolve"; s[2]["layer"] = "memory"
+    assert "L11?" not in codes(s)
