@@ -59,6 +59,21 @@ for j in jobs:
         print("  BIBLE-SPECTACLES" if false_pos else "  HARD", k, "; ".join(n)[:140])
         (owner if false_pos else redo).append(shot)
 
+# a shot is only a problem when EVERY candidate of it hard-failed (pick takes a clean one)
+by_shot = {}
+for j in jobs:
+    for f in glob.glob(f"{root}/stills/{j}/*.gate.json"):
+        k = f.rsplit("/", 1)[1].split(".gate")[0]
+        g = json.load(open(f))
+        bad = bool(g.get("anachronisms") or g.get("hands_detached") or g.get("eyes") not in (0, 2, None))
+        by_shot.setdefault(k.split("--")[0], []).append(bad)
+multi = {k: v for k, v in by_shot.items() if len(v) > 1}
+if multi:
+    allbad = sorted(k for k, v in multi.items() if all(v))
+    print(f"{len(multi)} shots with several candidates: {len(multi) - len(allbad)} have a candidate without a hard fail; "
+          f"all candidates hard-failed: {', '.join(allbad) or 'none'}")
+    redo = [k for k in redo if k not in multi or k in allbad]
+
 if "--redo" in opts:
     spec = json.load(open(opts["--redo"]))
     add = int(opts.get("--seed-add", 7000))

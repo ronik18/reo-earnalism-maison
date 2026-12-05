@@ -91,4 +91,9 @@ advice (L1-L11) and print when `plan-shots` runs.
   from the elapsed time or pro rata, say it is approximate, and correct the ledger when the owner's next balance arrives.
 - **`film-estimate` prices the R1-minimum plan, not the approved plans** (film 1: 26 CU against 121 CU for the approved plans with 25 Wan shots).
   Before quoting a film's price, total the approved plans (stills + film_clips) and say which figure is which; never `--record` the minimum.
+- **Redo round 1 result: 48 of 51 shots got a clean candidate from 3 draws (94%).** `gate_summary.py` now prints the per-shot
+  outcome (a shot is only open when every candidate hard-failed) and takes only those into `--redo`. The three left, and the
+  deputy shot f01s018-14, were sky-and-roof views ("a low angle upward", "far down its length", "a bare empty lane") that draw wires:
+  describe the roofline ("straight roof edges against a clear empty sky") and hard sunlight, never an empty lane or an upward angle.
+  "an old man" draws spectacles; "a bare-faced grey-haired man" does not.
 
