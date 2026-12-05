@@ -72,3 +72,23 @@ advice (L1-L11) and print when `plan-shots` runs.
 - Settle a batch's observed CU pro rata to the reservations when Colab shows only the total balance drop; say so in the report.
 - Redo round 2 worked once the lamp was gone and 3 candidates were drawn: of 9 stills, 4 had no hard anachronism (every shot had one).
   Three candidates per redo shot is the default for a hard-fail redo; one candidate is a coin toss the gate loses about half the time.
+- **Film-wide stills round (5 Dec 2026, scenes 4-28, 350 stills, 4 chunks, 3.9 CU).** Build every scene's spec from the approved plans with
+  `scripts/stills_specs.py` (appearance lines, subject, framing, place, palette, light; token-checked with the builder's own
+  estimator). Hand-writing 350 prompts is the slow path. Three things that cost a round trip:
+  - The builder's limit is 180 tokens **including the house style (about 63) and the confirmed style pack prefix (29 for Thakurda)**:
+    an item has about 88. Check with `stills_specs.py` before `job stills`; 45 plan subjects (of 350) were too long and were shortened
+    once in `specs/stills-subject-fixes.json`. Shorten the subject (who, the one action, the setting, the light), never the plan.
+  - Period words clash with objects: a coach's "pole" is refused by the period check (use "shaft"). Rewrite in the prompt only.
+  - Ask for the film's one stills job with `--spec specs/stills-film-NN-rest.json` (a `"scenes"` list plus all items): it splits into
+    chunks by itself (350 stills = 4 chunks, 1.73 CU forecast each, actual 0.76-1.34).
+- **Gate round for the same job: 55 of 350 hard fails (16%).** Causes: wires/spotlight/AC/gas cylinder in lamp, dusk and sunlit-lane shots
+  (about 30), "modern eyeglasses" on old men (about 15; 4 were the deputy's bible spectacles), detached hands (a few). The deputy exemption
+  applies only when "modern eyeglasses" is the **only** anachronism: f01s018-14 also had a spotlight and needs a redo. Let
+  `gate_summary.py ... --redo SPEC --out OUT` write the redo set (it applies that rule); do not classify by hand.
+  A redo of all hard fails at 3 candidates and new seeds costs about 3 CU for 50 shots: cheap against the owner's time.
+- **Drive fetch** goes to haiku sub-agents, one per chunk, in parallel (`briefs/drive-fetch.md`); their listings page unreliably, so
+  every brief demands count checks. Import chunks one at a time. A finished run's report from the owner may omit the final balance: settle
+  from the elapsed time or pro rata, say it is approximate, and correct the ledger when the owner's next balance arrives.
+- **`film-estimate` prices the R1-minimum plan, not the approved plans** (film 1: 26 CU against 121 CU for the approved plans with 25 Wan shots).
+  Before quoting a film's price, total the approved plans (stills + film_clips) and say which figure is which; never `--record` the minimum.
+

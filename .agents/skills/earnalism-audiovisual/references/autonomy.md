@@ -69,6 +69,13 @@ taste or cannot be undone, ask; otherwise decide.
 3. A recurring finding a program can measure becomes a `shotlint` advice code (with a test); one it cannot becomes a brief line.
 4. Log decisions, then log what came of them (`decide.py --kind outcome`): a reversed or regretted decision is a lesson.
 5. Keep the skill and its `.agents` mirror identical in the same commit.
+6. **Round retro (every finished batch, before reporting):** (a) what cost a round trip or a rework this round; (b) is there a script
+   that would have removed it (write it into `software/scripts/`, run it on the round's real data and check it reproduces what was
+   done by hand, as `stills_specs.py` and `gate_summary.py --redo` did); (c) one `lessons.md` entry with the numbers (counts, CU, fail
+   rates); (d) fix any rule the round proved wrong (for example the first deputy-spectacles exemption was too wide). Then tell the owner
+   in one line what got faster. A round with no retro is not finished.
+7. **Slow-path check:** if root is about to do the same multi-step job by hand a second time (spec writing, redo sets, fetching,
+   settling, pricing), build the script or brief first.
 
 ## Honesty
 

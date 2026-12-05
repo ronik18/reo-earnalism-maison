@@ -23,7 +23,7 @@ needs only judgement: plan approvals after an independent review, a scene's `bre
 review fixes, sound names, consistency edits, tooling. Spending, publishing, provider or account changes, rights, the owner's own
 picks and reviews, design-baseline changes and anything hard to reverse stay the owner's: stop there, name what is needed, do the
 rest. Modal jobs (workflow route) and Colab job preparation are root's within the caps. Every Colab hand-over to the owner carries a Codex prompt (`software/scripts/colab_prompt.py`, [autonomy](references/autonomy.md)). Every autonomous decision goes in `<title root>/decisions.jsonl` (`software/scripts/decide.py`); recurring review findings
-become lessons ([lessons](references/lessons.md)) and `shotlint` advice. The sub-agent briefs are in `references/briefs/`.
+become lessons ([lessons](references/lessons.md)) and `shotlint` advice. The sub-agent briefs are in `references/briefs/` (paper edit, review, apply-review, drive-fetch). Stills at film scale: `software/scripts/stills_specs.py` (plans to token-checked specs) and `software/scripts/gate_summary.py --redo` (redo set); every finished round ends with a retro ([autonomy](references/autonomy.md) item 6).
 
 Binding authority: `docs/superpowers/specs/2026-11-27-earnalism-cinematic-film-design.md` (the film,
 narration and score standard; rules R1–R11), `docs/superpowers/specs/2026-11-23-earnalism-audiovisual-design.md`,
