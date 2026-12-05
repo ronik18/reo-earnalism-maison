@@ -1,0 +1,277 @@
+{
+ "spine": "Opening the second chapter, the narrator analyses his old malice toward Kailas babu and says there was a second, hidden reason, which he sets out by praising himself: a rich man's son who passed his M.A. in due time, kept clear of bad company and vile amusements, stayed steady after becoming master of his house, and whose good looks he can call pride but not falsehood.",
+ "fidelity": "Checked against the scene text and the neighbours f01s005 (narrator in bible dress, present layer, morning light, teak desk, iron safe, brass balance) and f01s014: only the narrator and, once, Kailas babu seen through the narrator's barred window are drawn; the guardian/father of the text is not drawn (his death is carried by the empty master's chair and the keys); the second chapter heading is carried by an establishing picture with no lettering anywhere, the certificate, inkwell sheet and desk are blank and unmarked; the bad company is shown by scattered cards, dice and a decanter on a mat with no people; pale morning light throughout with no lamps; the narrator's looks (the peak) are a plain portrait with no mirror. Shot 7 (beat 14, 27.56-34.98 s, 7.4 s with no 0.15 s pause at -38 dB) cannot be cut legally: it is left as one glide, so R1 fails on it until the owner decides a breath_min cut at the -30 dB pause 31.34-31.57 s.",
+ "motifs": [
+  "the narrator's iron safe and teak desk (the desk of f01s004 and f01s005, now the seat of the self-portrait)",
+  "the brass balance (f01s003-f01s005), here resting level as the sign that the narrator's self-praise is not a lie, before f01s014 weighs the marriage offers on it",
+  "Kailas babu's brass hookah and whitewashed room (f01s005), here seen only across the lane through the narrator's bars"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    1
+   ],
+   "subject": "the narrator's large plain lime-plastered house at the end of a narrow North Calcutta brick lane, flat roof with parapet, a tall arched doorway, in pale early-morning light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    4
+   ],
+   "subject": "the narrator, a handsome young Bengali gentleman, seated at a teak desk beside a heavy black iron safe, gazing thoughtfully at an iron-barred window, in pale morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    6
+   ],
+   "subject": "through the narrator's iron-barred window, small next door, Kailas babu in white seated on the chouki divan of his whitewashed room beside a brass hookah, the dark bars filling the foreground",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    8
+   ],
+   "subject": "a brass inkwell and a reed pen laid on a blank unmarked sheet on a teak desk, in pale morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    11
+   ],
+   "subject": "the narrator, a handsome young Bengali gentleman in a black academic gown over a white dhoti, holding a rolled blank certificate tied with red ribbon, before the white-columned portico of a university hall, in clear morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    12,
+    13
+   ],
+   "subject": "the narrator seen from behind striding on along a brick lane in a cream panjabi, past the open door of a dim verandah where playing cards, dice and a cut-glass decanter lie scattered on a rumpled mat, in morning light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    14,
+    14
+   ],
+   "subject": "the master's high-backed teak chair at the head of the narrator's high-ceilinged room, a ring of brass keys on its arm, the heavy black iron safe against the plain wall, in a bar of clear morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    15,
+    16
+   ],
+   "subject": "the narrator in a long cream silk panjabi and cream shawl and polished black pumps, stepping out through the arched doorway of his house into the sunlit lane, head held high, seen full length at an angle",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    17,
+    17
+   ],
+   "subject": "the narrator's handsome face in close-up, fair oval face with a thin black moustache, eyes bright and level, chin lifted a little, a faint satisfied smile, in clear soft morning light from a window",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "phrase"
+   },
+   "plants": [
+    8
+   ]
+  },
+  {
+   "beats": [
+    18,
+    18
+   ],
+   "subject": "a brass balance with two empty pans resting level and still on a clean teak desk, in clear morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "bars of morning sunlight from an iron-barred window falling across the plain red-oxide floor and the foot of a teak desk, dust in the light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 9,
+  "at": 38.2
+ }
+}

@@ -1,0 +1,318 @@
+{
+ "spine": "Quoting the verse that another like him may be born in boundless time and a vast earth, but is doubtful in little Bengal, the narrator tells how the fathers of marriageable daughters flattered and worshipped him, how he took it as his due like a god's, and how a godlike feeling grew in him.",
+ "fidelity": "Checked against the scene text and f01s014 (ends on the narrator's palm-leaf bundle and the roof parapet) and f01s016: the narrator is drawn in his bible dress, present layer, clear midday light, no lamps; the verse beats are pictures of the vast earth and little Bengal with no lettering; the fathers of the daughters are not in the bible, so the Wan shot uses the bible group 'neighbours' (older men in white dhotis, no single face) as stand-ins for them: reviewer to confirm or ask the root to add a group entry; the daughters themselves are not drawn; offerings are brass trays, garlands and sweets; the deity images are clay figures only (no person), with no lettering. Beats 6-7 (14.25-23.56 s, 9.3 s) are the Wan shot (two actions). The scene's true emotional centre is the closing godlike feeling (beats 18-19, from 44.57 s = 85.2 %), just outside the 70-85 % window, so the peak is the narrator enthroned like an idol on the 'gods' line (beats 14-15, 36.8 s = 70.4 %).",
+ "motifs": [
+  "the narrator's high-ceilinged room and iron safe (f01s004, f01s005, f01s013), now an alcove of garlands",
+  "brass trays of food set out in rows (f01s002's funeral rites), here offered to the narrator",
+  "the narrator's roof and window over the lane (f01s014's last shots), now showing the vast sky"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "the narrator seen from behind on the flat roof of his house in a cream panjabi and shawl, hands clasped behind his back, looking out over the white rooftops and parapets of North Calcutta, in clear midday light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    2
+   ],
+   "subject": "a vast Bengal plain of green rice-fields and the broad slow Hooghly river stretching to a far horizon under towering white clouds, in bright midday light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "a small Bengal hamlet of thatched mud huts and banana trees around a still pond, tiny under an enormous sky, in hazy midday light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    5
+   ],
+   "subject": "the narrator's face in close-up with a raised eyebrow and a sceptical half-smile, head tilted slightly back, in clear midday light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    7
+   ],
+   "subject": "the narrator seated cross-legged on a cushioned white-sheeted seat, two older Bengali gentlemen in white dhotis and chadars standing before him with joined palms, a brass tray of sweets and marigold garlands on the floor between them, in warm midday light",
+   "framing": "medium shot",
+   "motion": "wan",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator",
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   },
+   "wan_res": "896x512",
+   "actions": [
+    "The two older men bow low from the waist with joined palms before the seated narrator, who inclines his head once, graciously.",
+    "One of the men lifts a marigold garland from the tray and holds it out; the narrator lifts his chin with a pleased smile."
+   ]
+  },
+  {
+   "beats": [
+    8,
+    10
+   ],
+   "subject": "the narrator reclining against a white bolster with a marigold garland on his chest, a pleased lazy smile, eyes half closed, in warm midday light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    11,
+    13
+   ],
+   "subject": "a row of brass trays heaped with sweets, fruit and marigold garlands set on a bright red-oxide floor, in warm midday light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    14,
+    15
+   ],
+   "subject": "the narrator seated upright and serene on a raised cushioned dais like an idol on its pedestal, a marigold garland round his neck, eyes closed in a pleased smile, an alcove hung with garlands behind him",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "phrase"
+   },
+   "plants": [
+    5
+   ]
+  },
+  {
+   "beats": [
+    16,
+    16
+   ],
+   "subject": "a household shrine alcove with a small clay image of a deity, its brass offering plate bare, dry marigold petals scattered and the small brass lamp unlit, in dim midday light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    17,
+    17
+   ],
+   "subject": "a painted clay image of a deity with wide glaring eyes and a stern furrowed brow, in sharp side light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    18,
+    18
+   ],
+   "subject": "the narrator seen from a low angle standing tall in a cream panjabi and shawl against a bright sky, chin high, the sun behind his head like a halo",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    19,
+    19
+   ],
+   "subject": "the narrator's shadow thrown huge across a whitewashed wall by the midday sun through a barred window, towering over an empty teak chair below it",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "marigold petals scattered on the bright red-oxide floor in a bar of midday sunlight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 8,
+  "at": 36.8
+ }
+}

@@ -1,0 +1,300 @@
+{
+  "scene_id": "f01s013",
+  "spine": "Opening the second chapter, the narrator analyses his old malice toward Kailas babu and says there was a second, hidden reason, which he sets out by praising himself: a rich man's son who passed his M.A. in due time, kept clear of bad company and vile amusements, stayed steady after becoming master of his house, and whose good looks he can call pride but not falsehood.",
+  "seconds": 45.541,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 3.163,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator's large plain lime-plastered house at the end of a narrow North Calcutta brick lane, flat roof with parapet, a tall arched doorway, in pale early-morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "দ্বিতীয় পরিচ্ছেদ। নিজের",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 3.163,
+      "end": 8.358,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator, a handsome young Bengali gentleman, seated at a teak desk beside a heavy black iron safe, gazing thoughtfully at an iron-barred window, in pale morning light",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "অতীত মনোভাব বিশ্লেষণ করিয়া যতটা মনে পড়ে তাহাতে মনে হয়,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
+      "start": 8.358,
+      "end": 13.397,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "through the narrator's iron-barred window, small next door, Kailas babu in white seated on the chouki divan of his whitewashed room beside a brass hookah, the dark bars filling the foreground",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "কৈলাস বাবুর প্রতি আমার আন্তরিক বিদ্বেষের আর একটি গূঢ় কারণ ছিল।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 13.397,
+      "end": 16.949,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a brass inkwell and a reed pen laid on a blank unmarked sheet on a teak desk, in pale morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "তাহা একটু বিবৃত করিয়া বলা আবশ্যক।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 5,
+      "start": 16.949,
+      "end": 22.422,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator, a handsome young Bengali gentleman in a black academic gown over a white dhoti, holding a rolled blank certificate tied with red ribbon, before the white-columned portico of a university hall, in clear morning light",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "আমি বড়মানুষের ছেলে হইয়াও যথাকালে এম্‌, এ, পাস্‌ করিয়াছি,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 22.422,
+      "end": 27.556,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator seen from behind striding on along a brick lane in a cream panjabi, past the open door of a dim verandah where playing cards, dice and a cut-glass decanter lie scattered on a rumpled mat, in morning light",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "যৌবন সত্ত্বেও কোন প্রকার কুসংসর্গ কুৎসিত আমোদে যোগ দিই নাই,",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 27.556,
+      "end": 34.976,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the master's high-backed teak chair at the head of the narrator's high-ceilinged room, a ring of brass keys on its arm, the heavy black iron safe against the plain wall, in a bar of clear morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "এবং অভিভাবকের মৃত্যুর পরে স্বয়ং কর্ত্তা হইয়াও আমার স্বভাবের কোন প্রকার বিকৃতি উপস্থিত হয় নাই।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 8,
+      "start": 34.976,
+      "end": 37.587,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator in a long cream silk panjabi and cream shawl and polished black pumps, stepping out through the arched doorway of his house into the sunlit lane, head held high, seen full length at an angle",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "তাহা ছাড়া চেহারাটা এমন যে,",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
+      "start": 37.587,
+      "end": 41.88,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator's handsome face in close-up, fair oval face with a thin black moustache, eyes bright and level, chin lifted a little, a faint satisfied smile, in clear soft morning light from a window",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "তাহাকে আমি নিজ মুখে সুশ্রী বলিলে অহঙ্কার হইতে পারে কিন্তু",
+        "sfx": [],
+        "music": "phrase"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "plants": [
+        8
+      ]
+    },
+    {
+      "n": 10,
+      "start": 41.88,
+      "end": 43.841,
+      "framing": "close-up",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a brass balance with two empty pans resting level and still on a clean teak desk, in clear morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "মিথ্যাবাদ হয় না।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 11,
+      "start": 43.841,
+      "end": 45.541,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "bars of morning sunlight from an iron-barred window falling across the plain red-oxide floor and the foot of a teak desk, dust in the light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 9,
+    "at": 38.2
+  },
+  "motifs": [
+    "the narrator's iron safe and teak desk (the desk of f01s004 and f01s005, now the seat of the self-portrait)",
+    "the brass balance (f01s003-f01s005), here resting level as the sign that the narrator's self-praise is not a lie, before f01s014 weighs the marriage offers on it",
+    "Kailas babu's brass hookah and whitewashed room (f01s005), here seen only across the lane through the narrator's bars"
+  ],
+  "fidelity": "Checked against the scene text and the neighbours f01s005 (narrator in bible dress, present layer, morning light, teak desk, iron safe, brass balance) and f01s014: only the narrator and, once, Kailas babu seen through the narrator's barred window are drawn; the guardian/father of the text is not drawn (his death is carried by the empty master's chair and the keys); the second chapter heading is carried by an establishing picture with no lettering anywhere, the certificate, inkwell sheet and desk are blank and unmarked; the bad company is shown by scattered cards, dice and a decanter on a mat with no people; pale morning light throughout with no lamps; the narrator's looks (the peak) are a plain portrait with no mirror. Shot 7 (beat 14, 27.56-34.98 s, 7.4 s with no 0.15 s pause at -38 dB) cannot be cut legally: it is left as one glide, so R1 fails on it until the owner decides a breath_min cut at the -30 dB pause 31.34-31.57 s.",
+  "speech_end": 43.541,
+  "compute": {
+    "stills": 11,
+    "wan_shots": 0,
+    "wan_clips": 0,
+    "cu": 0
+  }
+}

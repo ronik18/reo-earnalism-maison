@@ -1,0 +1,247 @@
+{
+ "spine": "Sure that his price in Bengal's matchmaking market is very high, the narrator resolves to collect it in full, imagines an ideal rich, beautiful, learned only daughter, and coolly weighs the dowry offers that pour in from everywhere, finding none his equal.",
+ "fidelity": "Checked against the scene text and f01s013/f01s015: only the narrator is drawn, in his bible dress, present layer, morning light; the matchmaking market (ঘট্‌কালির হাট) is a metaphor shown by an empty bazaar lane with a brass balance, the ideal daughter is never drawn (an imagined room of objects stands for her: sari, veena, plain cloth-bound books), the marriage offers are plain folded sheets and blank silver coins with no lettering or numerals; Bhavabhuti (a named poet, not a bible character) is not drawn, the beat is a bundle of blank palm leaves; the Wan shot is the weighing of the offers on the brass balance (beats 9-10, 30.94-40.21 s, 9.3 s, two actions) and is also the peak; the owner-facing item is shot 7 (beat 8, 23.75-30.94 s, 7.2 s, no 0.15 s pause at -38 dB) which is left as a single glide.",
+ "motifs": [
+  "the brass balance (f01s003-f01s005), now weighing marriage offers instead of a title against paper",
+  "the narrator's teak desk (f01s004, f01s005, f01s013), where the offers are weighed",
+  "the empty-pan balance resting level (f01s013's last picture) now tilting under the offers"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "an empty morning bazaar lane of canvas-awninged stalls heaped with fruit and grain in baskets, a brass weighing balance hanging at the nearest stall, in pale morning light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    2
+   ],
+   "subject": "the narrator seen from behind, in a cream panjabi with a cream shawl over one shoulder, walking confidently down a sunlit brick lane, head high",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "a brass balance hanging at a bazaar stall, one pan sinking under a heap of blank-faced silver coins, the other pan empty and high, in morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "the narrator at an iron-barred window of his high-ceilinged room, in profile, hands clasped behind his back, jaw set, looking out resolutely at the lane, in clear morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    6
+   ],
+   "subject": "an imagined drawing room in a soft golden glow: a carved teak chair with a rich red silk sari with a gold border draped over it, a veena leaning beside it and a small shelf of cloth-bound unmarked books",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "imagined",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    7
+   ],
+   "subject": "the narrator's face in close-up turned upward, eyes half closed in a dreamy smile, golden light on his cheek, a thin black moustache",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    8,
+    8
+   ],
+   "subject": "a heap of plain folded sheets tied with red cloth strings beside a brass tray heaped with blank-faced silver coins on a low carved stool in a high-ceilinged room, in morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    10
+   ],
+   "subject": "the narrator seated at his teak desk, a brass balance with two empty pans before him, a stack of plain folded sheets at his elbow, calm and unsmiling, in clear morning light",
+   "framing": "medium shot",
+   "motion": "wan",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "phrase"
+   },
+   "wan_res": "896x512",
+   "actions": [
+    "The narrator takes a plain folded sheet from the stack and sets it on one pan of the brass balance; the pan sinks and the beam tips, and he watches without expression.",
+    "He lifts the sheet off the pan between two fingers and drops it aside with a slow shake of his head; the balance swings back to level."
+   ],
+   "plants": [
+    3
+   ]
+  },
+  {
+   "beats": [
+    11,
+    11
+   ],
+   "subject": "a bundle of blank unmarked palm leaves tied between two carved wooden boards on a cloth-covered teak desk, in clear morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "two white pigeons on a plastered parapet against a pale morning sky",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 8,
+  "at": 37.5
+ }
+}

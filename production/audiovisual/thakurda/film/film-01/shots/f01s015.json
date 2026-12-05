@@ -1,0 +1,348 @@
+{
+  "scene_id": "f01s015",
+  "spine": "Quoting the verse that another like him may be born in boundless time and a vast earth, but is doubtful in little Bengal, the narrator tells how the fathers of marriageable daughters flattered and worshipped him, how he took it as his due like a god's, and how a godlike feeling grew in him.",
+  "seconds": 52.293,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 3.404,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator seen from behind on the flat roof of his house in a cream panjabi and shawl, hands clasped behind his back, looking out over the white rooftops and parapets of North Calcutta, in clear midday light",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "কি জানি জন্মিতে পারে মম সমতুল,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 3.404,
+      "end": 6.63,
+      "framing": "wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a vast Bengal plain of green rice-fields and the broad slow Hooghly river stretching to a far horizon under towering white clouds, in bright midday light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "অসীম সময় আছে, বসুধা বিপুল।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
+      "start": 6.63,
+      "end": 10.047,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a small Bengal hamlet of thatched mud huts and banana trees around a still pond, tiny under an enormous sky, in hazy midday light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "কিন্তু বর্ত্তমান কালে এবং ক্ষুদ্র বঙ্গদেশে",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 10.047,
+      "end": 14.25,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator's face in close-up with a raised eyebrow and a sceptical half-smile, head tilted slightly back, in clear midday light",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "সেই অসম্ভব দুর্লভ পদার্থ জন্মিয়াছে কি না সন্দেহ।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 5,
+      "start": 14.25,
+      "end": 23.555,
+      "framing": "medium shot",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "wan",
+      "wan_res": "896x512",
+      "subject": "the narrator seated cross-legged on a cushioned white-sheeted seat, two older Bengali gentlemen in white dhotis and chadars standing before him with joined palms, a brass tray of sweets and marigold garlands on the floor between them, in warm midday light",
+      "bible_refs": [
+        "narrator",
+        "neighbours"
+      ],
+      "sound": {
+        "vo": "কন্যাদায়গ্রস্তগণ প্রতিনিয়ত নানা ছলে আমার স্তবস্তুতি এবং বিবিধোপচারে আমার পূজা করিতে লাগিল।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "actions": [
+        "The two older men bow low from the waist with joined palms before the seated narrator, who inclines his head once, graciously.",
+        "One of the men lifts a marigold garland from the tray and holds it out; the narrator lifts his chin with a pleased smile."
+      ]
+    },
+    {
+      "n": 6,
+      "start": 23.555,
+      "end": 28.7,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator reclining against a white bolster with a marigold garland on his chest, a pleased lazy smile, eyes half closed, in warm midday light",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "কন্যা পছন্দ হউক বা না হউক, এই পূজা আমার মন্দ লাগিল না।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 28.7,
+      "end": 32.896,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a row of brass trays heaped with sweets, fruit and marigold garlands set on a bright red-oxide floor, in warm midday light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "ভাল ছেলে বলিয়া, কন্যার পিতৃগণের এই পূজা আমার",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 8,
+      "start": 32.896,
+      "end": 38.465,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator seated upright and serene on a raised cushioned dais like an idol on its pedestal, a marigold garland round his neck, eyes closed in a pleased smile, an alcove hung with garlands behind him",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "উচিতপ্রাপ্য স্থির করিয়াছিলাম। শাস্ত্রে পড়া যায়, দেবতা বর দিন্",
+        "sfx": [],
+        "music": "phrase"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "plants": [
+        5
+      ]
+    },
+    {
+      "n": 9,
+      "start": 38.465,
+      "end": 42.059,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a household shrine alcove with a small clay image of a deity, its brass offering plate bare, dry marigold petals scattered and the small brass lamp unlit, in dim midday light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "আর না দিন্‌, যথাবিধি পূজা না পাইলে",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 10,
+      "start": 42.059,
+      "end": 44.568,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a painted clay image of a deity with wide glaring eyes and a stern furrowed brow, in sharp side light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "বিষম ক্রুদ্ধ হইয়া উঠেন।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 11,
+      "start": 44.568,
+      "end": 48.447,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator seen from a low angle standing tall in a cream panjabi and shawl against a bright sky, chin high, the sun behind his head like a halo",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "নিয়মিত পূজা পাইয়া আমারও মনে সেইরূপ অত্যুচ্চ",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 12,
+      "start": 48.447,
+      "end": 50.593,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator's shadow thrown huge across a whitewashed wall by the midday sun through a barred window, towering over an empty teak chair below it",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "দেবভাব জন্মিয়াছিল।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 13,
+      "start": 50.593,
+      "end": 52.293,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "marigold petals scattered on the bright red-oxide floor in a bar of midday sunlight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 8,
+    "at": 36.8
+  },
+  "motifs": [
+    "the narrator's high-ceilinged room and iron safe (f01s004, f01s005, f01s013), now an alcove of garlands",
+    "brass trays of food set out in rows (f01s002's funeral rites), here offered to the narrator",
+    "the narrator's roof and window over the lane (f01s014's last shots), now showing the vast sky"
+  ],
+  "fidelity": "Checked against the scene text and f01s014 (ends on the narrator's palm-leaf bundle and the roof parapet) and f01s016: the narrator is drawn in his bible dress, present layer, clear midday light, no lamps; the verse beats are pictures of the vast earth and little Bengal with no lettering; the fathers of the daughters are not in the bible, so the Wan shot uses the bible group 'neighbours' (older men in white dhotis, no single face) as stand-ins for them: reviewer to confirm or ask the root to add a group entry; the daughters themselves are not drawn; offerings are brass trays, garlands and sweets; the deity images are clay figures only (no person), with no lettering. Beats 6-7 (14.25-23.56 s, 9.3 s) are the Wan shot (two actions). The scene's true emotional centre is the closing godlike feeling (beats 18-19, from 44.57 s = 85.2 %), just outside the 70-85 % window, so the peak is the narrator enthroned like an idol on the 'gods' line (beats 14-15, 36.8 s = 70.4 %).",
+  "speech_end": 50.293,
+  "compute": {
+    "stills": 13,
+    "wan_shots": 1,
+    "wan_clips": 2,
+    "cu": 0.611
+  }
+}
