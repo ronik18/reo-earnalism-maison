@@ -11359,7 +11359,7 @@ def cmd_lang_root(args):
     return langtext.build_child(args.root, args.lang)
 
 
-SELF_NEXT = ("make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention",
+SELF_NEXT = ("make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention", "identity-film",
              "benchmark", "season", "analytics", "critique", "critique-loop")   # these print their own single Next: line (main adds none)
 
 COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
@@ -11385,6 +11385,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "packaging": lambda a: _growth("packaging", "cmd_packaging", a),
             "packaging-pick": lambda a: _growth("packaging", "cmd_packaging_pick", a),
             "retention": lambda a: _growth("retention", "cmd_retention", a),
+            "identity-film": lambda a: _growth("identityfilm", "cmd_identity_film", a),
             "benchmark": lambda a: _growth("benchmark", "cmd_benchmark", a),
             "season": lambda a: _growth("season", "cmd_season", a),
             "analytics": lambda a: _growth("analytics", "cmd_analytics", a),
@@ -11975,6 +11976,7 @@ def _parser():
     s.add_argument("--input", required=True, help="the eav.retention-input/1 file")
     s.add_argument("--shots-dir", help="default <root>/film/film-NN/shots")
     s.add_argument("--loop-reuse-max", type=int, default=2, help="times one motion asset may appear (default 2)")
+    add("identity-film", help="roll the per-scene identity reports up per character over the whole film (qc/identity-film.json); advice only")
     s = add("benchmark", help="compare a film with the observed reference targets (never proven)")
     s.add_argument("--film", required=True)
     s.add_argument("--metrics", help="a JSON of metrics measured elsewhere")

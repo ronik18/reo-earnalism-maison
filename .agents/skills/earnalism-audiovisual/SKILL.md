@@ -119,7 +119,7 @@ sheet and the cut itself at full size, paused, shot by shot:
 - [ ] **Jewellery and costume**: earrings, bangles, bindi or bare forehead, sari border colour as the bible says, the
   same in every shot. The `identity` gate (in `qc` and before `film --shots` renders) fails a shot whose earring size
   or torso red is off against the bible anchor and most of the character's other shots in the scene; its sheet
-  `qc/identity/<scene>-<character>.jpg` shows each shot's ears and torso.
+  `qc/identity/<scene>-<character>.jpg` shows each shot's ears and torso; `identity-film` flags whole-scene drift.
 - [ ] **Background**: no glows or LEDs (`faces` lists cyan glows), no text, numbers or letters, no wires, no modern
   objects.
 - [ ] **Objects**: nothing duplicated (two pots, a second hand), nothing melting or morphing.
