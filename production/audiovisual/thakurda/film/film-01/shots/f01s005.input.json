@@ -1,6 +1,6 @@
 {
  "spine": "The narrator, now older, thinks his old anger at Kailas babu's pride was pointless, and recalls that the whole lane loved the harmless old man, who greeted every neighbour with a long chain of kind questions after their families.",
- "fidelity": "Checked against the scene text and f01s004: the narrator appears once, from behind, in his bible dress (younger self, memory layer), his father is not drawn; Kailas babu appears in everyday white dress as in f01s003-f01s004, and the neighbours are an unanchored group; no lettering or numerals anywhere (the desk is bare); the reported questions are answered only by the neighbours' faces and by objects (empty chair, water pot), not by invented named persons; the two long clauses (beats 12 and 19) are split on pauses measured at -30 dB with word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words; midday light for the lane, oil lamps only in the dusk shots.",
+ "fidelity": "Checked against the scene text and f01s004: the narrator appears once, from behind, in his bible dress (his younger self in story time, present layer as in f01s004), his father is not drawn; Kailas babu appears in everyday white dress as in f01s003-f01s004, and the neighbours are an unanchored group; no lettering or numerals anywhere (the desk is bare); the reported questions are answered only by the neighbours' faces and by objects (empty chair, water pot), not by invented named persons; the two long clauses (beats 12 and 19) are split on pauses measured at -30 dB with word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words; midday light for the lane, oil lamps only in the dusk shots. Independent review a94043980e4a513a6 (read-only) fixes applied: no invented deafness, Wan actions simplified to one gesture each with both figures already in frame, one dusk shot then a morning run then midday, no almsgiving image, a blank coin.",
  "motifs": [
   "the brass balance (a title weighed against paper), now resting level",
   "the narrator's iron safe and teak desk (the desk where the plan is drawn up in f01s017)",
@@ -12,7 +12,7 @@
     0,
     2
    ],
-   "subject": "the narrator, a handsome young Bengali gentleman, seen from behind pacing a high-ceilinged room past a heavy black iron safe, hands clasped behind his back, in dusk lamplight",
+   "subject": "the narrator, a handsome young Bengali gentleman, seen from behind pacing a high-ceilinged room past a heavy black iron safe, hands clasped behind his back, a brass lamp burning on a wall bracket, in dusk lamplight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -21,7 +21,7 @@
     "pan_x": 0.05,
     "ease": "both"
    },
-   "layer": "memory",
+   "layer": "present",
    "transition_in": "cut",
    "bible_refs": [
     "narrator"
@@ -48,7 +48,7 @@
     "ease": "both"
    },
    "layer": "present",
-   "transition_in": "dissolve",
+   "transition_in": "cut",
    "bible_refs": [],
    "sound": {
     "sfx": [],
@@ -82,7 +82,7 @@
     8,
     9
    ],
-   "subject": "Kailas babu, thin and upright, seated content on the low wooden chouki divan of his whitewashed room, a brass hookah on its stand beside him, a small smile, in soft dusk lamplight",
+   "subject": "Kailas babu, thin and upright, seated content on the low wooden chouki divan of his whitewashed room, hands resting on his knees, a small smile, in soft morning light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -97,9 +97,7 @@
     "kailas"
    ],
    "sound": {
-    "sfx": [
-     "lamp flame"
-    ],
+    "sfx": [],
     "music": "drone"
    }
   },
@@ -108,7 +106,7 @@
     10,
     10
    ],
-   "subject": "one small worn copper coin lying on a clean teak desk top in morning light, nothing else on the desk",
+   "subject": "one blank-faced, unmarked, worn copper coin lying on a clean teak desk top in morning light, nothing else on the desk",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -130,13 +128,13 @@
     11,
     11
    ],
-   "subject": "a plain wooden bowl of cooked rice set on a clean doorstep in clear morning light, a clean brass tumbler beside it",
-   "framing": "medium shot",
+   "subject": "a brass hookah on its stand beside a low wooden chouki divan with a clean white sheet, a thin curl of smoke rising, in soft morning light",
+   "framing": "close-up",
    "motion": "glide",
    "camera": {
-    "move": "push_in",
-    "zoom": 0.04,
-    "pan_x": 0.0,
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
     "ease": "both"
    },
    "layer": "present",
@@ -152,7 +150,7 @@
     12,
     12
    ],
-   "subject": "the narrow brick lane at dusk, every doorway lit by one small clay lamp, a row of warm glowing doorways receding",
+   "subject": "the narrow brick lane in early morning, every doorway with a small clay lamp still burning at its threshold after the dawn prayers, pale warm sunlight, a row of glowing doorways receding",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -177,7 +175,7 @@
     13,
     13
    ],
-   "subject": "the last barred window at the end of the dusk lane, dark, one unlit lamp on its sill",
+   "subject": "one barred window left dark, a plain bare sill, at the end of a lane of lit doorways, in pale early-morning light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -199,7 +197,7 @@
     14,
     17
    ],
-   "subject": "Kailas babu's spotless folded white chadar laid on the wooden clothes rack beside the brass hookah in his whitewashed room, everything neat, in clear morning light",
+   "subject": "Kailas babu's spotless folded white chadar laid alone on the wooden clothes rack of his whitewashed room, everything neat, in clear morning light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -221,7 +219,7 @@
     18,
     18
    ],
-   "subject": "Kailas babu among three moustached neighbours in white dhotis at an arched lane doorway hung with marigold garlands, one neighbour's hand held in both of his, in warm midday light",
+   "subject": "Kailas babu at an arched lane doorway hung with marigold garlands, smiling warmly at three moustached neighbours in white dhotis standing in a loose row facing him, his joined palms raised at his chest, in warm midday light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -248,7 +246,7 @@
     19,
     19
    ],
-   "subject": "Kailas babu in his white dhoti and chadar at the arched lane doorway, smiling, greeting passers-by in warm midday light",
+   "subject": "Kailas babu in white dhoti and chadar at the arched lane doorway, smiling, a young lad and an old man with a bamboo stick standing near him in warm midday light",
    "framing": "medium shot",
    "motion": "wan",
    "layer": "present",
@@ -265,8 +263,8 @@
    },
    "wan_res": "896x512",
    "actions": [
-    "Kailas babu joins his hands and bows with a smile to a young neighbour hurrying past, who stops and bows back",
-    "an old neighbour with a bamboo stick comes up and Kailas babu clasps his hand warmly in both of his"
+    "Kailas babu bends slightly toward the young lad, smiling, and rests a hand lightly on the lad's shoulder; the lad grins",
+    "Kailas babu turns to the old man and joins his palms in namaskar; the old man nods and smiles"
    ]
   },
   {
@@ -290,7 +288,7 @@
    ],
    "sound": {
     "sfx": [
-     "crowd murmur"
+     "lane ambience"
     ],
     "music": "drone"
    }
@@ -300,20 +298,22 @@
     21,
     21
    ],
-   "subject": "a row of lane doorsteps, each with a brass water pot and a green tulsi plant in a clay pedestal, receding down the sunlit brick lane",
-   "framing": "medium shot",
+   "subject": "one green tulsi plant in a clay pedestal beside a brass water pot on a lane doorstep, in warm midday light",
+   "framing": "close-up",
    "motion": "glide",
    "camera": {
     "move": "drift",
     "zoom": 0.03,
-    "pan_x": -0.05,
+    "pan_x": 0.05,
     "ease": "both"
    },
    "layer": "present",
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
@@ -322,7 +322,7 @@
     22,
     23
    ],
-   "subject": "Kailas babu seen from behind in his white chadar, walking down the sunlit lane at midday",
+   "subject": "Kailas babu in his white chadar approaching a neighbour's doorstep, seen at an angle from the side as he raises one hand in greeting, in midday light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -337,7 +337,9 @@
     "kailas"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
@@ -346,7 +348,7 @@
     24,
     24
    ],
-   "subject": "Kailas babu and one moustached neighbour face to face in the arched lane doorway, both talking with open hands, the neighbour's paper-wrapped tobacco packet in his fist, in midday light",
+   "subject": "Kailas babu leaning slightly forward with a smile, a moustached neighbour answering, standing a pace apart in the arched doorway, a paper-wrapped tobacco packet tucked at the neighbour's waist, in midday light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -363,7 +365,7 @@
    ],
    "sound": {
     "sfx": [
-     "crowd murmur"
+     "lane ambience"
     ],
     "music": "drone"
    }
@@ -373,7 +375,7 @@
     25,
     28
    ],
-   "subject": "Kailas babu's kind smiling lined face in close-up, head tilted, one hand cupped behind his ear to catch the answer, in soft warm light from the doorway",
+   "subject": "Kailas babu's kind smiling lined face in close-up, head tilted slightly forward, eyebrows lifted in warm concern, eyes bright, listening for the answer, in soft warm light from the doorway",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -388,7 +390,9 @@
     "kailas"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "phrase"
    },
    "plants": [
@@ -416,7 +420,9 @@
     "neighbours"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
@@ -425,7 +431,7 @@
     31,
     32
    ],
-   "subject": "an empty cane chair on a lane verandah with a brass hookah left on the floor beside it, in still midday light",
+   "subject": "an empty cane chair on a lane verandah with a clean brass tumbler on the floor beside it, in still midday light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -438,7 +444,9 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
@@ -460,7 +468,9 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
@@ -486,7 +496,7 @@
    ],
    "sound": {
     "sfx": [
-     "crowd murmur"
+     "lane ambience"
     ],
     "music": "drone"
    }
@@ -506,7 +516,9 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   }
