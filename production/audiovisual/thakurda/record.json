@@ -28870,6 +28870,20 @@
       },
       "path": "jobs/stills-8952ce07/stills.ipynb",
       "sha256": "7a6680d801beef4d3f270bc23b428ff52de68e9ec724352aaf84a94b3c41bc6b"
+    },
+    {
+      "bytes": 58073,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.8578033333333333,
+        "inputs_zip": "jobs/stills-af8e54ba/inputs.zip",
+        "job_id": "stills-af8e54ba",
+        "job_kind": "stills",
+        "manifest": "jobs/stills-af8e54ba/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/stills-af8e54ba/stills.ipynb",
+      "sha256": "823306943150a99a4a10412d4406554214afd5abf3e6057005ab9739e8e74190"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -34278,6 +34292,45 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-05T09:31:57.584186+00:00",
+      "detail": {
+        "forecast_units": 0.8578033333333333,
+        "job_id": "stills-af8e54ba",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T09:31:57.622131+00:00",
+      "detail": {
+        "job_id": "stills-af8e54ba",
+        "kind": "stills",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-05T09:32:03.248970+00:00",
+      "detail": {
+        "job_id": "stills-af8e54ba",
+        "reason": "duplicate build of stills-8952ce07 (same anchors redo spec) made by mistake; never ran",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T09:32:03.307256+00:00",
+      "detail": {
+        "job_id": "stills-af8e54ba",
+        "reason": "duplicate build of stills-8952ce07 (same anchors redo spec) made by mistake; never ran"
+      },
+      "result": "superseded",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",
