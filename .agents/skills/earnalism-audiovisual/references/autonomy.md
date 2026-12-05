@@ -18,6 +18,7 @@ check still passes, every approval still needs its independent review.
 | Applying review fixes, peak beat, Wan beat and its resolution (1280x704 for faces, hands or a climax) | Within R12's limit and the caps; the reviewer's evidence wins over taste |
 | Re-planning an approved scene to fix a real defect | Edit, re-plan, review the change, approve again; log the reason |
 | New sound names, bible consistency edits that follow the book's own text (a missing group, a dress that contradicts a scene) | Never changes the approved design baseline |
+| Redo of a hard-failed still (`anachronism:`, eyes, detached hand) and of an unusable anchor | New `job stills` per scene with positive wording and 3 candidates inside the reserve (`lessons.md`); the owner runs Colab and picks |
 | Tooling: planner options, lint checks, briefs, the lessons file | With tests; mirrored into `.agents/skills/earnalism-audiovisual` |
 | Which of several equal fixes to take, ordering, parallel agents | Prefer the cheapest in tokens and time that meets the bar |
 

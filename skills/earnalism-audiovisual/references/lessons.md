@@ -52,3 +52,17 @@ advice (L1-L11) and print when `plan-shots` runs.
   the same way: say what is visible ("closed-lip smiles", "a deep blue square of dusk sky", the pole resting on the floor).
   A crop is stated by what fills the frame ("the frame ending at his ankles"), not by what is absent.
 - Do not re-plan a scene whose stills are already generated for a lint nicety: the stills bind to the shot's words.
+
+## From the first stills round (film 1, 5 Dec 2026: 68 stills, gate fails measured by software/scripts/gate_summary.py)
+
+- Of 44 scene stills, 5 hard-failed (an `anachronism:` note, not `possible anachronism:`): exterior street and house views drew
+  electric cables, lamp "threads" read as cables, a brass bowl on its side read as a gas cylinder. Name the period object
+  exactly and give the sky and walls: "bare lime-plastered walls, open clear sky above the roof edges, an iron oil street lamp
+  on a bracket"; "short curled pieces of silver zari thread"; "a wide shallow brass lamp dish with a ring of wick-cups".
+- `possible anachronism:` notes (spotlight on a lamp, plastic) are advice for the pick, not a redo. Redo only a hard fail.
+- A hard `modern eyeglasses` note on a character whose bible entry lists spectacles is a false positive: leave the bible
+  alone and tell the owner at the pick (a gate override is the owner's).
+- Anchors: run `software/scripts/anchor_check.py` before the owner picks. A candidate with no detected face makes the identity
+  gate `not_run`; frame anchors facing the viewer, chest-up, hands out of frame (hand-detached notes came from hands on canes).
+- A redo is a new stills job per scene (a film-wide job reads one spec per scene), 3 candidates, new seeds, same bible lines;
+  a spec in `specs/stills-<scene>-redo*.json`. Never edit a shot's words for it when its stills exist: the stills bind to the plan.

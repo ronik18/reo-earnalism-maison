@@ -28828,6 +28828,48 @@
       },
       "path": "stills/stills-fafc74ea/anchor-narrator-1--c3.png",
       "sha256": "22ebe86924e1469d08d812bc9c812d6efdbab20c4bc6ebdfd1ecb5c5137be07f"
+    },
+    {
+      "bytes": 58073,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.8257933333333333,
+        "inputs_zip": "jobs/stills-05ee86cf/inputs.zip",
+        "job_id": "stills-05ee86cf",
+        "job_kind": "stills",
+        "manifest": "jobs/stills-05ee86cf/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/stills-05ee86cf/stills.ipynb",
+      "sha256": "588a7d6ac3d12e14bc3ac7504c0e0ac84e3af0f70c1d19748f1857848fab833b"
+    },
+    {
+      "bytes": 58073,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.8151233333333332,
+        "inputs_zip": "jobs/stills-32209ec9/inputs.zip",
+        "job_id": "stills-32209ec9",
+        "job_kind": "stills",
+        "manifest": "jobs/stills-32209ec9/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/stills-32209ec9/stills.ipynb",
+      "sha256": "5a3be9fa29bb73b33ad1915d4fe8ecc6a79c5cd40f4f67d156f1f5c87eaa28ee"
+    },
+    {
+      "bytes": 58073,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.8578033333333333,
+        "inputs_zip": "jobs/stills-8952ce07/inputs.zip",
+        "job_id": "stills-8952ce07",
+        "job_kind": "stills",
+        "manifest": "jobs/stills-8952ce07/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/stills-8952ce07/stills.ipynb",
+      "sha256": "7a6680d801beef4d3f270bc23b428ff52de68e9ec724352aaf84a94b3c41bc6b"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -34174,6 +34216,68 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-05T09:29:10.987882+00:00",
+      "detail": {
+        "forecast_units": 0.8257933333333333,
+        "job_id": "stills-05ee86cf",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T09:29:11.025373+00:00",
+      "detail": {
+        "job_id": "stills-05ee86cf",
+        "kind": "stills",
+        "scene": "f01s003",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-05T09:29:34.838209+00:00",
+      "detail": {
+        "forecast_units": 0.8151233333333332,
+        "job_id": "stills-32209ec9",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T09:29:34.901088+00:00",
+      "detail": {
+        "job_id": "stills-32209ec9",
+        "kind": "stills",
+        "scene": "f01s002",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-05T09:29:58.909883+00:00",
+      "detail": {
+        "forecast_units": 0.8578033333333333,
+        "job_id": "stills-8952ce07",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T09:29:58.957986+00:00",
+      "detail": {
+        "job_id": "stills-8952ce07",
+        "kind": "stills",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
