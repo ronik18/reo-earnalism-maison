@@ -22,7 +22,7 @@ an existing Earnalism skill, every gate is enforced by the `eav` CLI, and the CL
 needs only judgement: plan approvals after an independent review, a scene's `breath_min` and `cut_at`, Wan beat and resolution, peaks,
 review fixes, sound names, consistency edits, tooling. Spending, publishing, provider or account changes, rights, the owner's own
 picks and reviews, design-baseline changes and anything hard to reverse stay the owner's: stop there, name what is needed, do the
-rest. Every autonomous decision goes in `<title root>/decisions.jsonl` (`software/scripts/decide.py`); recurring review findings
+rest. Modal jobs (workflow route) and Colab job preparation are root's within the caps. Every autonomous decision goes in `<title root>/decisions.jsonl` (`software/scripts/decide.py`); recurring review findings
 become lessons ([lessons](references/lessons.md)) and `shotlint` advice. The sub-agent briefs are in `references/briefs/`.
 
 Binding authority: `docs/superpowers/specs/2026-11-27-earnalism-cinematic-film-design.md` (the film,

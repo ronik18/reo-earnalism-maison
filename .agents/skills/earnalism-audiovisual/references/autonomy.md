@@ -21,14 +21,29 @@ check still passes, every approval still needs its independent review.
 | Tooling: planner options, lint checks, briefs, the lessons file | With tests; mirrored into `.agents/skills/earnalism-audiovisual` |
 | Which of several equal fixes to take, ordering, parallel agents | Prefer the cheapest in tokens and time that meets the bar |
 
+## GPU jobs: Modal and Colab (owner, 5 December 2026: "Yes, also take over Modal and Colab jobs within the caps")
+
+Root runs these without asking while every figure fits the caps; each is logged (`decide.py --kind compute`) with the priced figure.
+
+- **Modal:** only through the one route, `modal-request` and the `modal-jobs` workflow (`references/modal-route.md`), and only
+  after the film is priced. Root may record the film's estimate (`film-estimate --record --by Claude`, a delegation, not the
+  owner's quote) when the first pass plus its 25 % reserve fits the title's US$10 and the month's US$42.50 left after
+  the shared ledger (`modal-reconcile`, `modal-settle`). Cheapest sufficient GPU and fewest takes; stills 1 candidate, Wan 2 takes per shot as the recipe says; fixes only inside the reserve.
+- **Colab:** root builds the job, the notebook and the import. A Colab session runs in the owner's own signed-in Colab Pro account, which
+  this environment cannot open, so a Colab job is prepared completely (`job ... --spec`, exchange staged, `import` command ready) and
+  the owner is told once, in one line, to run it; nothing else waits on it. Colab compute units come out of the plan the owner already pays for (`compute-budget.md`), within its reserve.
+- **Stop and ask when:** a figure is over a cap or the month's remainder; a job would need a new provider, plan or an `--allow-wan-over`;
+  a cap hold (`cap`, exit 3) names a figure root cannot bring under the cap by cheaper settings; a Modal run fails twice for the same reason (diagnose, do not re-spend); the shared ledger and the bill disagree.
+- Never run a job to "use the budget": caps are ceilings. A failed or superseded job is closed or retired on record, never left open.
+
 ## Still the owner's (stop, say what is needed, carry on with everything else)
 
-- Spending: any new spend, `film-estimate --record`, a job past a cap (Modal US$10 a title, US$42.50 a month), `--allow-wan-over`,
-  a new paid provider or plan. Caps are ceilings, never targets.
+- Spending beyond the Modal/Colab delegation below: a job past a cap (Modal US$10 a title, US$42.50 a month), `--allow-wan-over`,
+  a new paid provider or plan, ElevenLabs or any other provider's spend. Caps are ceilings, never targets.
 - Publishing or posting anything, staging on Maison, social accounts, and any provider or account mutation.
 - Rights and clearance: source clearance, the publication policy, `publication_clearance`, narration approval and `--accept-*`.
 - The owner's own watch and taste: `pick`, `packaging-pick`, `review`, `episodes --approve`, `make-quote` and `make-confirm`
-  `--record`. (If the owner later hands one of these over, add a row above with their words.)
+  `--record` (the Modal/Colab delegation above covers the film estimate's `--record` only). (If the owner later hands one of these over, add a row above with their words.)
 - Deviation from the approved HLD, technical solution, LLD, contracts or Maison visual design (AGENTS.md); scope, availability
   or cost assumptions; the active regions (IN, US, GB, SG, PH, TH).
 - Destructive or hard-to-reverse actions: deleting history or assets, force pushes, `git reset`, stashes; never commit
