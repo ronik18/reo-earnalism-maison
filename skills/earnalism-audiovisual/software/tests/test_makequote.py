@@ -165,8 +165,8 @@ def test_caps_read_from_files(t, tmp_path, eled):
     (t.av / "title-caps.json").write_text(json.dumps({t.slug: 33}), encoding="utf-8")
     got = q(t, eled)
     assert got["modal"]["title_cap"] == 3 and got["modal"]["month_cap"] == 20 and got["colab"]["title_cap"] == 33
-    t.rates.write_text(json.dumps(rates_copy(modal_title_cap_usd_overrides={t.slug: 7})), encoding="utf-8")
-    assert q(t, eled)["modal"]["title_cap"] == 7
+    t.rates.write_text(json.dumps(rates_copy(modal_title_cap_usd_overrides={t.slug: 12})), encoding="utf-8")
+    assert q(t, eled)["modal"]["title_cap"] == 12
     lines = " ".join(makequote.text_lines(got))
     assert "rates.json modal_title_cap_usd" in lines and "title-caps.json" in lines and "eleven.MONTHLY_CREDITS" in lines
 
