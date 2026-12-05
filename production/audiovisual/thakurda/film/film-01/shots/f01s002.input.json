@@ -12,6 +12,28 @@
     0,
     0
    ],
+   "subject": "the grand hall of the mansion of Nayanjor in its glory, garlanded pillars, a carpeted divan and a thousand lit lamps",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    1
+   ],
    "subject": "a long hall of the mansion of Nayanjor with a row of gilded chairs receding into the distance, one for each generation, the nearest chair bright and the far ones fading",
    "framing": "wide",
    "motion": "glide",
@@ -31,8 +53,8 @@
   },
   {
    "beats": [
-    1,
-    1
+    2,
+    2
    ],
    "subject": "a single gilded chair, its gold leaf flaking, alone in the lamplit hall",
    "framing": "medium shot",
@@ -53,8 +75,8 @@
   },
   {
    "beats": [
-    2,
-    2
+    3,
+    3
    ],
    "subject": "a many-wicked brass lamp with every wick burning bright, its bowl brimming with oil, on a carved stand in the mansion hall",
    "framing": "medium shot",
@@ -77,8 +99,8 @@
   },
   {
    "beats": [
-    3,
-    4
+    4,
+    5
    ],
    "subject": "the same many-wicked lamp in close-up, its flames leaping high while the oil in the bowl sinks to the last dregs and the wicks begin to smoke",
    "framing": "close-up",
@@ -99,8 +121,8 @@
   },
   {
    "beats": [
-    5,
-    5
+    6,
+    6
    ],
    "subject": "Kailas babu, thin and upright in his spotless white dhoti and mirzai jacket, standing in a brick lane before the weathered gate of the old mansion of Nayanjor",
    "framing": "wide",
@@ -123,8 +145,8 @@
   },
   {
    "beats": [
-    6,
-    6
+    7,
+    7
    ],
    "subject": "a snuffed clay oil lamp on a cracked stone step, a last curl of smoke rising from its blackened wick",
    "framing": "close-up",
@@ -145,8 +167,8 @@
   },
   {
    "beats": [
-    7,
-    7
+    8,
+    8
    ],
    "subject": "an empty carved wooden cradle in a dim room, a small brass lamp beside it burning low",
    "framing": "medium shot",
@@ -167,8 +189,8 @@
   },
   {
    "beats": [
-    8,
-    8
+    9,
+    9
    ],
    "subject": "the brass lamp's shallow base seen from above, only a finger's depth of oil shining at the bottom",
    "framing": "close-up",
@@ -189,8 +211,8 @@
   },
   {
    "beats": [
-    9,
-    9
+    10,
+    10
    ],
    "subject": "the courtyard of the mansion lit for the old master's funeral rites, brass trays and mounds of food, a last great blaze of lamps and gifts",
    "framing": "wide",
@@ -212,8 +234,8 @@
   },
   {
    "beats": [
-    10,
-    11
+    11,
+    12
    ],
    "subject": "the tall lamp-stand of the mansion hall with every flame suddenly out, a last wisp of smoke over the dark empty hall",
    "framing": "wide",
@@ -234,13 +256,13 @@
     "music": "phrase"
    },
    "plants": [
-    9
+    10
    ]
   },
   {
    "beats": [
-    12,
-    12
+    13,
+    13
    ],
    "subject": "a small brass-bound wooden chest standing in an almost bare room, its lid open on a few old silver pieces",
    "framing": "medium shot",
@@ -261,8 +283,8 @@
   },
   {
    "beats": [
-    13,
-    13
+    14,
+    14
    ],
    "subject": "a bare wall of the old mansion with a nail and a faded garland where a portrait once hung, dust on the floor beneath",
    "framing": "medium shot",
@@ -283,8 +305,8 @@
   },
   {
    "beats": [
-    14,
-    14
+    15,
+    15
    ],
    "subject": "the great gate of Nayanjor shut with a chain and padlock, grass between the steps",
    "framing": "wide",
@@ -324,7 +346,126 @@
   }
  ],
  "peak": {
-  "shot": 10,
+  "shot": 11,
   "at": 40.0
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 3.304,
+   "text": "ইহা হইতেই সকলে বুঝিবেন",
+   "split": "position",
+   "unit_key": "f01s002-001"
+  },
+  {
+   "start": 3.507,
+   "end": 6.431,
+   "text": "সেকালে বাবুদের বাবুয়ানা বংশানুক্রমে স্থায়ী",
+   "split": "position",
+   "unit_key": "f01s002-001"
+  },
+  {
+   "start": 6.671,
+   "end": 8.15,
+   "text": "হইতে পারিত না।",
+   "split": "position",
+   "unit_key": "f01s002-001"
+  },
+  {
+   "start": 8.15,
+   "end": 13.03,
+   "text": "বহু-বর্ত্তিকা-বিশিষ্ট প্রদীপের মত নিজের তৈল নিজে",
+   "split": "pause",
+   "unit_key": "f01s002-002"
+  },
+  {
+   "start": 13.202,
+   "end": 14.676,
+   "text": "অল্পকালে ধুমধামেই",
+   "split": "position",
+   "unit_key": "f01s002-002"
+  },
+  {
+   "start": 14.864,
+   "end": 16.3,
+   "text": "নিঃশেষ করিয়া দিত।",
+   "split": "position",
+   "unit_key": "f01s002-002"
+  },
+  {
+   "start": 16.3,
+   "end": 18.982,
+   "text": "আমাদের কৈলাসচন্দ্র রায় চৌধুরী সেই",
+   "split": "pause",
+   "unit_key": "f01s002-003"
+  },
+  {
+   "start": 19.288,
+   "end": 22.93,
+   "text": "প্রখ্যাতযশ নয়নজোড়ের একটি নির্ব্বাপিত বাবু।",
+   "split": "position",
+   "unit_key": "f01s002-003"
+  },
+  {
+   "start": 23.832,
+   "end": 26.315,
+   "text": "ইনি যখন জন্মগ্রহণ করিয়াছিলেন তৈল তখন",
+   "split": "pause",
+   "unit_key": "f01s002-004"
+  },
+  {
+   "start": 26.576,
+   "end": 29.26,
+   "text": "প্রদীপের তলদেশে আসিয়া ঠেকিয়াছিল;—",
+   "split": "position",
+   "unit_key": "f01s002-004"
+  },
+  {
+   "start": 30.001,
+   "end": 39.424,
+   "text": "ইহার পিতার মৃত্যু হইলে পর নয়নজোড়ের বাবুয়ানা গোটাকতক অসাধারণ শ্রাদ্ধশান্তিতে অন্তিম দীপ্তি প্রকাশ করিয়া",
+   "split": "pause",
+   "unit_key": "f01s002-004"
+  },
+  {
+   "start": 39.609,
+   "end": 40.932,
+   "text": "হঠাৎ নিবিয়া গেল।",
+   "split": "position",
+   "unit_key": "f01s002-004"
+  },
+  {
+   "start": 40.932,
+   "end": 45.13,
+   "text": "সমস্ত বিষয় আশয় ঋণের দায়ে বিক্রয় হইল—",
+   "split": "pause",
+   "unit_key": "f01s002-005"
+  },
+  {
+   "start": 45.721,
+   "end": 47.883,
+   "text": "যে অল্প অবশিষ্ট রহিল তাহাতে",
+   "split": "pause",
+   "unit_key": "f01s002-005"
+  },
+  {
+   "start": 48.126,
+   "end": 49.882,
+   "text": "পূর্ব্বপুরুষের খ্যাতি",
+   "split": "position",
+   "unit_key": "f01s002-005"
+  },
+  {
+   "start": 50.128,
+   "end": 51.752,
+   "text": "রক্ষা করা অসম্ভব।",
+   "split": "position",
+   "unit_key": "f01s002-005"
+  }
+ ],
+ "length_s": 53.752,
+ "breath_min": {
+  "seconds": 0.15,
+  "reason": "Owner, 5 Dec 2026 (\"Yes, set breath_min for f01s002\"): cut on the measured 0.20 s pause inside the unpunctuated first clause of f01s002 (3.30-3.51 s), measured on voice/f01s002.wav with ffmpeg silencedetect at -30 dB; the standard 0.15 s floor at -38 dBFS stays for every other scene."
  }
 }

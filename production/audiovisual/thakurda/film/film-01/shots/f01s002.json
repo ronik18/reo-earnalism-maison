@@ -6,6 +6,29 @@
     {
       "n": 1,
       "start": 0.0,
+      "end": 3.405,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the grand hall of the mansion of Nayanjor in its glory, garlanded pillars, a carpeted divan and a thousand lit lamps",
+      "bible_refs": [],
+      "sound": {
+        "vo": "ইহা হইতেই সকলে বুঝিবেন",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 3.405,
       "end": 6.551,
       "framing": "wide",
       "camera": {
@@ -19,7 +42,7 @@
       "subject": "a long hall of the mansion of Nayanjor with a row of gilded chairs receding into the distance, one for each generation, the nearest chair bright and the far ones fading",
       "bible_refs": [],
       "sound": {
-        "vo": "ইহা হইতেই সকলে বুঝিবেন সেকালে বাবুদের বাবুয়ানা বংশানুক্রমে স্থায়ী",
+        "vo": "সেকালে বাবুদের বাবুয়ানা বংশানুক্রমে স্থায়ী",
         "sfx": [],
         "music": "drone"
       },
@@ -27,7 +50,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 2,
+      "n": 3,
       "start": 6.551,
       "end": 8.15,
       "framing": "medium shot",
@@ -50,7 +73,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 3,
+      "n": 4,
       "start": 8.15,
       "end": 13.116,
       "framing": "medium shot",
@@ -75,7 +98,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 4,
+      "n": 5,
       "start": 13.116,
       "end": 16.3,
       "framing": "close-up",
@@ -98,7 +121,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 5,
+      "n": 6,
       "start": 16.3,
       "end": 19.135,
       "framing": "wide",
@@ -123,7 +146,7 @@
       "transition_in": "dissolve"
     },
     {
-      "n": 6,
+      "n": 7,
       "start": 19.135,
       "end": 23.381,
       "framing": "close-up",
@@ -146,7 +169,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 7,
+      "n": 8,
       "start": 23.381,
       "end": 26.446,
       "framing": "medium shot",
@@ -169,7 +192,7 @@
       "transition_in": "dissolve"
     },
     {
-      "n": 8,
+      "n": 9,
       "start": 26.446,
       "end": 29.631,
       "framing": "close-up",
@@ -192,7 +215,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 9,
+      "n": 10,
       "start": 29.631,
       "end": 39.517,
       "framing": "wide",
@@ -221,7 +244,7 @@
       ]
     },
     {
-      "n": 10,
+      "n": 11,
       "start": 39.517,
       "end": 45.425,
       "framing": "wide",
@@ -245,11 +268,11 @@
       "layer": "memory",
       "transition_in": "cut",
       "plants": [
-        9
+        10
       ]
     },
     {
-      "n": 11,
+      "n": 12,
       "start": 45.425,
       "end": 48.005,
       "framing": "medium shot",
@@ -272,7 +295,7 @@
       "transition_in": "dissolve"
     },
     {
-      "n": 12,
+      "n": 13,
       "start": 48.005,
       "end": 50.005,
       "framing": "medium shot",
@@ -295,7 +318,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 13,
+      "n": 14,
       "start": 50.005,
       "end": 52.052,
       "framing": "wide",
@@ -318,7 +341,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 14,
+      "n": 15,
       "start": 52.052,
       "end": 53.752,
       "framing": "close-up",
@@ -342,7 +365,7 @@
     }
   ],
   "peak": {
-    "shot": 10,
+    "shot": 11,
     "at": 40.0
   },
   "motifs": [
@@ -351,9 +374,13 @@
     "the old brass-bound chest of treasures (opened again in f01s007)"
   ],
   "fidelity": "Checked against the scene text only (f01s003 not yet reviewed): Kailas babu appears once, as the neat old gentleman of the bible (everyday dress), with no face crowded or named in the pictures; the father and the funeral crowd are not drawn, only the lit courtyard and trays; the lamp is the text's simile and runs as the scene's through-line; the cradle is empty, no infant is drawn; no lettering anywhere; early-1890s Calcutta, oil lamps only.",
+  "breath_min": {
+    "seconds": 0.15,
+    "reason": "Owner, 5 Dec 2026 (\"Yes, set breath_min for f01s002\"): cut on the measured 0.20 s pause inside the unpunctuated first clause of f01s002 (3.30-3.51 s), measured on voice/f01s002.wav with ffmpeg silencedetect at -30 dB; the standard 0.15 s floor at -38 dBFS stays for every other scene."
+  },
   "speech_end": 51.752,
   "compute": {
-    "stills": 14,
+    "stills": 15,
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 0.611
