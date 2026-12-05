@@ -1,0 +1,357 @@
+{
+  "scene_id": "f01s025",
+  "spine": "At the narrator's lamplit desk his eyes open at last: Kusum, whom he had priced like reserved goods awaiting a buyer's choice, has a whole human heart reaching between an unknowable past and an unimaginable future, and a heart cannot be weighed by dowry and the measure of nose and eyes.",
+  "seconds": 55.857,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 5.368,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator, a handsome young Bengali gentleman in a cream panjabi, seated at his teak desk in his high-ceilinged room, his head lifted and his eyes wide as if startled awake in thought, a brass lamp burning on the wall bracket beside the iron safe, in dusk lamplight",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "তাহা ছাড়া আর একটি বিষয়ে আজ হঠাৎ দৃষ্টি খুলিয়া গেল।",
+        "sfx": [
+          "lamp flame"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 5.368,
+      "end": 7.692,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kusum, a slender young woman in a faded blue cotton sari, seated demurely on the low chouki of a whitewashed room, her eyes lowered to the floor, her long black plait over one shoulder, in dim even light",
+      "bible_refs": [
+        "kusum"
+      ],
+      "sound": {
+        "vo": "এতদিন আমি কুসুমমণিকে,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 3,
+      "start": 7.692,
+      "end": 13.703,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a quiet shop's high wooden shelf with one cloth-wrapped parcel tied with red thread set apart under a muslin cover, a shaft of dusty light falling on it, the other shelves bare",
+      "bible_refs": [],
+      "sound": {
+        "vo": "কোন অবিবাহিত পাত্রের প্রসন্ন দৃষ্টিপাতের প্রতীক্ষায় সংরক্ষিত পণ্য-পদার্থের",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 13.703,
+      "end": 18.081,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator, a handsome young Bengali gentleman in a cream shawl, seen from behind with his chin lifted, strolling past an arched lodging doorway with a careless air, in dim even light",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "মত দেখিতাম— ভাবিতাম, আমি পছন্দ করি নাই বলিয়া ও",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 5,
+      "start": 18.081,
+      "end": 22.378,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "one small bundle of white cloth tied with red thread lying unclaimed on a worn stone doorstep at the edge of a lane, a long shadow across it, in dim even light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "পড়িয়া আছে, দৈবাৎ যাহার পছন্দ হইবে ও তাহারই হইবে।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 22.378,
+      "end": 26.842,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a faded blue cotton sari hanging on a wooden peg in a plain inner room, the glow of a small brass lamp showing through its thin cloth from behind, in dim even light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "আজ দেখিলাম এই গৃহকোণে, ঐ বালিকামূর্ত্তির অন্তরালে",
+        "sfx": [
+          "lamp flame"
+        ],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 26.842,
+      "end": 29.308,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kusum, a slender young woman with large dark eyes and a faded blue cotton sari end over her head, her calm face in close-up, lamplight on her cheek and a tear at the lashes",
+      "bible_refs": [
+        "kusum"
+      ],
+      "sound": {
+        "vo": "একটি মানব হৃদয় আছে।",
+        "sfx": [
+          "lamp flame"
+        ],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 8,
+      "start": 29.308,
+      "end": 36.454,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kusum in her faded blue sari kneeling beside the low chouki to lay out Kailas babu's folded white chadar and dhoti with quiet tenderness, a small brass lamp glowing beside her, in warm lamplight",
+      "bible_refs": [
+        "kusum"
+      ],
+      "sound": {
+        "vo": "তাহার নিজের সুখ দুঃখ অনুরাগ বিরাগ লইয়া একটি অন্তঃকরণ একদিকে অজ্ঞেয় অতীত আর",
+        "sfx": [
+          "lamp flame"
+        ],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
+      "start": 36.454,
+      "end": 42.124,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a small brass lamp burning on a flat roof's parapet at dusk, the sky pale gold on one side and deep indigo on the other, the dim roofs of North Calcutta below",
+      "bible_refs": [],
+      "sound": {
+        "vo": "একদিকে অভাবনীয় ভবিষ্যৎ নামক দুই অনন্ত রহস্যরাজ্যের দিকে পূর্ব্বে",
+        "sfx": [
+          "lamp flame"
+        ],
+        "music": "phrase"
+      },
+      "layer": "imagined",
+      "transition_in": "cut",
+      "plants": [
+        8
+      ]
+    },
+    {
+      "n": 10,
+      "start": 42.124,
+      "end": 45.337,
+      "framing": "wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the broad river at dusk spreading to a pale far horizon, one country boat with a furled sail drifting, the far bank low and dim",
+      "bible_refs": [],
+      "sound": {
+        "vo": "পশ্চিমে প্রসারিত হইয়া রহিয়াছে।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "cut"
+    },
+    {
+      "n": 11,
+      "start": 45.337,
+      "end": 48.314,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator, a handsome young Bengali gentleman, close on his face half in lamplight, his brow drawn and his eyes lifted in a troubled question, in dusk lamplight",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "যে মানুষের মধ্যে হৃদয় আছে সে কি কেবল",
+        "sfx": [
+          "lamp flame"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 12,
+      "start": 48.314,
+      "end": 54.157,
+      "framing": "close-up",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a brass balance on a teak desk, one pan heaped with blank-faced silver rupee coins sinking low and the other holding a small folded blue cotton sari cloth lifted high, in lamp glow at dusk",
+      "bible_refs": [],
+      "sound": {
+        "vo": "পণের টাকা এবং নাক চোখের পরিমাণ মাপিয়া পছন্দ করিয়া লইবার যোগ্য?",
+        "sfx": [
+          "lamp flame"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 13,
+      "start": 54.157,
+      "end": 55.857,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator's brass lamp still burning on the teak desk in the dark high-ceilinged room, the heavy iron safe a black shape behind it, night deep at the barred window",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [
+          "lamp flame"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 9,
+    "at": 40.0
+  },
+  "motifs": [
+    "the narrator's iron safe and teak desk by lamplight (f01s003, f01s005, f01s017), now the desk where his eyes are opened",
+    "the brass balance (f01s004, f01s005), now weighing a girl's cloth against dowry silver",
+    "the lamp-lit window of the lodging next door (f01s004), now Kusum's own lamp behind her sari"
+  ],
+  "fidelity": "Checked against the scene text and the neighbouring scenes (f01s024 ends in low late-afternoon light at the narrator's house, f01s026 opens on the sleepless night): the scene is the narrator's evening reflection at home, dusk lamplight, a narrator who has just wronged Kusum; the narrator appears in his bible dress in his own room only, Kusum and her grandfather are drawn only as bible characters (Kusum three times, Kailas babu not at all, his chadar and dhoti stand for him); the 'protected goods' of beat 4 and the 'unclaimed bundle' of beat 6-7 are drawn as objects, never a girl on sale; the two 'infinite realms' of beats 12-13 are a lamp between two skies and a wide river, no persons; one imagined block (beats 3 to 13) is bracketed by the narrator's face before and after; coins are blank-faced and nothing carries lettering. Honest limits: beat 4 (7.7-13.7 s, 6.01 s) and beat 11 (29.3-36.5 s, 7.14 s) have no 0.15 s pause at -38 dB, so each stays one shot for an owner breath_min decision (no Wan is spent on them); the peak is the lamp between two skies, the moral of the scene, at 40 s (72 %).",
+  "speech_end": 53.857,
+  "compute": {
+    "stills": 13,
+    "wan_shots": 0,
+    "wan_clips": 0,
+    "cu": 0
+  }
+}

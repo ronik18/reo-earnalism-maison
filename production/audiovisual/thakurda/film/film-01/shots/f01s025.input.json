@@ -1,0 +1,332 @@
+{
+ "spine": "At the narrator's lamplit desk his eyes open at last: Kusum, whom he had priced like reserved goods awaiting a buyer's choice, has a whole human heart reaching between an unknowable past and an unimaginable future, and a heart cannot be weighed by dowry and the measure of nose and eyes.",
+ "fidelity": "Checked against the scene text and the neighbouring scenes (f01s024 ends in low late-afternoon light at the narrator's house, f01s026 opens on the sleepless night): the scene is the narrator's evening reflection at home, dusk lamplight, a narrator who has just wronged Kusum; the narrator appears in his bible dress in his own room only, Kusum and her grandfather are drawn only as bible characters (Kusum three times, Kailas babu not at all, his chadar and dhoti stand for him); the 'protected goods' of beat 4 and the 'unclaimed bundle' of beat 6-7 are drawn as objects, never a girl on sale; the two 'infinite realms' of beats 12-13 are a lamp between two skies and a wide river, no persons; one imagined block (beats 3 to 13) is bracketed by the narrator's face before and after; coins are blank-faced and nothing carries lettering. Honest limits: beat 4 (7.7-13.7 s, 6.01 s) and beat 11 (29.3-36.5 s, 7.14 s) have no 0.15 s pause at -38 dB, so each stays one shot for an owner breath_min decision (no Wan is spent on them); the peak is the lamp between two skies, the moral of the scene, at 40 s (72 %).",
+ "motifs": [
+  "the narrator's iron safe and teak desk by lamplight (f01s003, f01s005, f01s017), now the desk where his eyes are opened",
+  "the brass balance (f01s004, f01s005), now weighing a girl's cloth against dowry silver",
+  "the lamp-lit window of the lodging next door (f01s004), now Kusum's own lamp behind her sari"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    2
+   ],
+   "subject": "the narrator, a handsome young Bengali gentleman in a cream panjabi, seated at his teak desk in his high-ceilinged room, his head lifted and his eyes wide as if startled awake in thought, a brass lamp burning on the wall bracket beside the iron safe, in dusk lamplight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "Kusum, a slender young woman in a faded blue cotton sari, seated demurely on the low chouki of a whitewashed room, her eyes lowered to the floor, her long black plait over one shoulder, in dim even light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "dissolve",
+   "bible_refs": [
+    "kusum"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "a quiet shop's high wooden shelf with one cloth-wrapped parcel tied with red thread set apart under a muslin cover, a shaft of dusty light falling on it, the other shelves bare",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "the narrator, a handsome young Bengali gentleman in a cream shawl, seen from behind with his chin lifted, strolling past an arched lodging doorway with a careless air, in dim even light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    7
+   ],
+   "subject": "one small bundle of white cloth tied with red thread lying unclaimed on a worn stone doorstep at the edge of a lane, a long shadow across it, in dim even light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    8,
+    9
+   ],
+   "subject": "a faded blue cotton sari hanging on a wooden peg in a plain inner room, the glow of a small brass lamp showing through its thin cloth from behind, in dim even light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "Kusum, a slender young woman with large dark eyes and a faded blue cotton sari end over her head, her calm face in close-up, lamplight on her cheek and a tear at the lashes",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kusum"
+   ],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    11,
+    11
+   ],
+   "subject": "Kusum in her faded blue sari kneeling beside the low chouki to lay out Kailas babu's folded white chadar and dhoti with quiet tenderness, a small brass lamp glowing beside her, in warm lamplight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kusum"
+   ],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "a small brass lamp burning on a flat roof's parapet at dusk, the sky pale gold on one side and deep indigo on the other, the dim roofs of North Calcutta below",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "phrase"
+   },
+   "plants": [
+    8
+   ]
+  },
+  {
+   "beats": [
+    13,
+    13
+   ],
+   "subject": "the broad river at dusk spreading to a pale far horizon, one country boat with a furled sail drifting, the far bank low and dim",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    14,
+    15
+   ],
+   "subject": "the narrator, a handsome young Bengali gentleman, close on his face half in lamplight, his brow drawn and his eyes lifted in a troubled question, in dusk lamplight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    16,
+    16
+   ],
+   "subject": "a brass balance on a teak desk, one pan heaped with blank-faced silver rupee coins sinking low and the other holding a small folded blue cotton sari cloth lifted high, in lamp glow at dusk",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "the narrator's brass lamp still burning on the teak desk in the dark high-ceilinged room, the heavy iron safe a black shape behind it, night deep at the barred window",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 9,
+  "at": 40.0
+ }
+}
