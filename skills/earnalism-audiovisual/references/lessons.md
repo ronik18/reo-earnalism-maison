@@ -108,3 +108,5 @@ advice (L1-L11) and print when `plan-shots` runs.
   approved plan, so use it for early scenes too (its tail rule treats "mansion" as Nayanjor). A 2-still job costs 0.82 CU, mostly the
   300 s setup: batch stray stills into the next stills job when one is due.
 
+
+- Pick sheets: `scripts/contact_sheets.py TITLE_ROOT FILM_N` renders the whole film's stills (8 shots per page, all candidates, gate colour border, ★ = suggested newest non-hard-fail) in under a minute into `picks/sheets/` with `index.md` and a draft `recommended.json` for `eav pick`. Build them as soon as the last redo is imported so the owner never waits on picks. Deputy-spectacles shots carry no ★: the override is the owner's.
