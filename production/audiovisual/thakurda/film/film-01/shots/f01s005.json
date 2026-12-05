@@ -152,7 +152,7 @@
     {
       "n": 7,
       "start": 25.712,
-      "end": 31.718,
+      "end": 28.095,
       "framing": "wide",
       "camera": {
         "move": "pull_out",
@@ -163,10 +163,10 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrow brick lane at dusk, every doorway lit by one small clay lamp, only the last barred window at the end dark",
+      "subject": "the narrow brick lane at dusk, every doorway lit by one small clay lamp, a row of warm glowing doorways receding",
       "bible_refs": [],
       "sound": {
-        "vo": "ইহাও দেখা গিয়াছে আমি ব্যতীত আর কেহ কৈলাস বাবুর উপর রাগ করিত না।",
+        "vo": "ইহাও দেখা গিয়াছে আমি",
         "sfx": [
           "lamp flame"
         ],
@@ -177,6 +177,29 @@
     },
     {
       "n": 8,
+      "start": 28.095,
+      "end": 31.718,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the last barred window at the end of the dusk lane, dark, one unlit lamp on its sill",
+      "bible_refs": [],
+      "sound": {
+        "vo": "ব্যতীত আর কেহ কৈলাস বাবুর উপর রাগ করিত না।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
       "start": 31.718,
       "end": 36.751,
       "framing": "close-up",
@@ -199,7 +222,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 9,
+      "n": 10,
       "start": 36.751,
       "end": 42.038,
       "framing": "medium shot",
@@ -227,7 +250,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 10,
+      "n": 11,
       "start": 42.038,
       "end": 49.309,
       "framing": "medium shot",
@@ -259,9 +282,9 @@
       ]
     },
     {
-      "n": 11,
+      "n": 12,
       "start": 49.309,
-      "end": 56.613,
+      "end": 52.29,
       "framing": "wide",
       "camera": {
         "move": "push_in",
@@ -276,7 +299,7 @@
         "kailas"
       ],
       "sound": {
-        "vo": "যেখানে যাহার যে কেহ আছে সকলেরই কুশলসংবাদ জিজ্ঞাসা করিয়া হবে তাঁহার শিষ্টতা বিরাম লাভ করিত।",
+        "vo": "যেখানে যাহার যে কেহ আছে সকলেরই",
         "sfx": [
           "crowd murmur"
         ],
@@ -286,7 +309,30 @@
       "transition_in": "cut"
     },
     {
-      "n": 12,
+      "n": 13,
+      "start": 52.29,
+      "end": 56.613,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a row of lane doorsteps, each with a brass water pot and a green tulsi plant in a clay pedestal, receding down the sunlit brick lane",
+      "bible_refs": [],
+      "sound": {
+        "vo": "কুশলসংবাদ জিজ্ঞাসা করিয়া হবে তাঁহার শিষ্টতা বিরাম লাভ করিত।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 14,
       "start": 56.613,
       "end": 58.798,
       "framing": "medium shot",
@@ -311,7 +357,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 13,
+      "n": 15,
       "start": 58.798,
       "end": 64.441,
       "framing": "medium shot",
@@ -339,7 +385,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 14,
+      "n": 16,
       "start": 64.441,
       "end": 70.056,
       "framing": "close-up",
@@ -363,11 +409,11 @@
       "layer": "present",
       "transition_in": "cut",
       "plants": [
-        13
+        15
       ]
     },
     {
-      "n": 15,
+      "n": 17,
       "start": 70.056,
       "end": 75.361,
       "framing": "medium shot",
@@ -393,7 +439,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 16,
+      "n": 18,
       "start": 75.361,
       "end": 80.921,
       "framing": "medium shot",
@@ -416,7 +462,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 17,
+      "n": 19,
       "start": 80.921,
       "end": 83.106,
       "framing": "medium shot",
@@ -439,7 +485,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 18,
+      "n": 20,
       "start": 83.106,
       "end": 88.889,
       "framing": "wide",
@@ -467,7 +513,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 19,
+      "n": 21,
       "start": 88.889,
       "end": 90.589,
       "framing": "medium shot",
@@ -491,7 +537,7 @@
     }
   ],
   "peak": {
-    "shot": 14,
+    "shot": 16,
     "at": 67.0
   },
   "motifs": [
@@ -499,10 +545,14 @@
     "the narrator's iron safe and teak desk (the desk where the plan is drawn up in f01s017)",
     "Kailas babu's brass hookah and spotless white chadar in the whitewashed room"
   ],
-  "fidelity": "Checked against the scene text and f01s004: the narrator appears once, from behind, in his bible dress (younger self, memory layer), his father is not drawn; Kailas babu appears in everyday white dress as in f01s003-f01s004, and the neighbours are an unanchored group; no lettering or numerals anywhere (the desk is bare); the reported questions are answered only by the neighbours' faces and by objects (empty chair, water pot), not by invented named persons; midday light for the lane, oil lamps only in the dusk shots.",
+  "fidelity": "Checked against the scene text and f01s004: the narrator appears once, from behind, in his bible dress (younger self, memory layer), his father is not drawn; Kailas babu appears in everyday white dress as in f01s003-f01s004, and the neighbours are an unanchored group; no lettering or numerals anywhere (the desk is bare); the reported questions are answered only by the neighbours' faces and by objects (empty chair, water pot), not by invented named persons; the two long clauses (beats 12 and 19) are split on pauses measured at -30 dB with word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words; midday light for the lane, oil lamps only in the dusk shots.",
+  "breath_min": {
+    "seconds": 0.15,
+    "reason": "Owner, 5 Dec 2026 (\"Yes, set breath_min 0.15 for f01s005\"): cut on the 0.15 s pauses inside the unpunctuated clauses 'ইহাও দেখা গিয়াছে আমি ... না' (28.02-28.17 s) and 'যেখানে যাহার ... করিত' (52.21-52.37 s), measured on voice/f01s005.wav with ffmpeg silencedetect at -30 dB; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
   "speech_end": 88.589,
   "compute": {
-    "stills": 19,
+    "stills": 21,
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 0.611
