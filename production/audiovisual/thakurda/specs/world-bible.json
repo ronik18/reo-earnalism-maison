@@ -14,7 +14,7 @@
       "description": "Kailaschandra Roy Chowdhury (Thakurda), the impoverished last babu of Nayanjor, about 70, gentle and courteous, scrupulously neat",
       "appearance": "Kailas babu, a gentle 70-year-old Bengali gentleman, thin and upright, kind smiling lined face, smooth clean-shaven chin, short neat white hair and a white moustache, a spotless pleated white dhoti, a crisp white cotton mirzai jacket and a neatly folded white chadar over one shoulder",
       "appearance_formal": "Kailas babu, a gentle 70-year-old Bengali gentleman, thin and upright, kind smiling lined face, smooth clean-shaven chin, short neat white hair and a white moustache, an old-fashioned white silk jamajora coat to the knee, a white folded pagri turban, a fine old cashmere shawl",
-      "formal_when": "only on the day of the fake Lieutenant-Governor's visit (scenes f01s020-f01s022) and in the f01s007 inventory of saved finery",
+      "formal_when": "only on the day of the fake Lieutenant-Governor's visit and its aftermath (scenes f01s020-f01s023; f01s024 where the text keeps him in the same dress) and in the f01s007 inventory of saved finery",
       "anchor": "anchor-kailas-1 (everyday), anchor-kailas-2 (formal jamajora and pagri)",
       "anchor_file": null,
       "seed_family": "1100 series"
@@ -70,9 +70,17 @@
       "speaker": "পাড়ার লোকেরা",
       "description": "the men of the neighbourhood who humour the old man",
       "appearance": "three Bengali neighbourhood men of 30 to 60, moustached, in white dhotis, white cotton shirts and chadars, one with a paper-wrapped packet of tobacco",
-      "anchor": "none: a group, drawn without bible_refs to any one face",
+      "anchor": "none: a group, drawn with bible_refs [\"neighbours\"] only for the three men together; no single face is anchored",
       "anchor_file": null,
       "seed_family": "8100 series"
+    },
+    "suppliants": {
+      "speaker": "কন্যাদায়গ্রস্ত পিতারা",
+      "description": "two Bengali gentlemen, fathers with daughters to marry, who pay court to the narrator in f01s015; a separate group from the neighbours",
+      "appearance": "two Bengali gentlemen of about 50 and 58, eager and respectful, grey-flecked moustaches, clean white dhotis, white cotton coats, folded white chadars, thin gold rings",
+      "anchor": "none: a group, drawn without any single anchored face",
+      "anchor_file": null,
+      "seed_family": "8200 series"
     },
     "father": {
       "description": "the narrator's late father, a self-made man who wore his dhoti above the knee and kept accounts to the last cowrie (memory, f01s003-f01s004 only)",

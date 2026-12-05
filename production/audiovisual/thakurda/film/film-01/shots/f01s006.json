@@ -31,7 +31,7 @@
     {
       "n": 2,
       "start": 5.273,
-      "end": 11.625,
+      "end": 9.018,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -41,10 +41,10 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a white cotton jacket, a folded white chadar and a white shirt laid in a tidy row on the white-sheeted wooden chouki divan, in warm daylight through the barred window",
+      "subject": "a white cotton jacket, a folded white chadar and a white shirt laid in a tidy row on a plain wooden shelf, in warm daylight through the barred window",
       "bible_refs": [],
       "sound": {
-        "vo": "কিন্তু মেরজাইটি চাদরটি জামাটি, এমন কি, বিছানায় পাতিবার একটি",
+        "vo": "কিন্তু মেরজাইটি চাদরটি জামাটি, এমন কি,",
         "sfx": [],
         "music": "drone"
       },
@@ -53,6 +53,29 @@
     },
     {
       "n": 3,
+      "start": 9.018,
+      "end": 11.625,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the white-sheeted wooden chouki divan with its sheet stretched smooth and a plain white bolster at its head, in warm daylight through the barred window",
+      "bible_refs": [],
+      "sound": {
+        "vo": "বিছানায় পাতিবার একটি",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
       "start": 11.625,
       "end": 15.025,
       "framing": "close-up",
@@ -75,7 +98,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 4,
+      "n": 5,
       "start": 15.025,
       "end": 19.709,
       "framing": "medium shot",
@@ -105,7 +128,7 @@
       ]
     },
     {
-      "n": 5,
+      "n": 6,
       "start": 19.709,
       "end": 22.843,
       "framing": "medium shot",
@@ -128,7 +151,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 6,
+      "n": 7,
       "start": 22.843,
       "end": 25.666,
       "framing": "close-up",
@@ -151,7 +174,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 7,
+      "n": 8,
       "start": 25.666,
       "end": 30.495,
       "framing": "medium shot",
@@ -177,7 +200,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 8,
+      "n": 9,
       "start": 30.495,
       "end": 36.19,
       "framing": "wide",
@@ -199,11 +222,11 @@
       "layer": "present",
       "transition_in": "cut",
       "plants": [
-        6
+        7
       ]
     },
     {
-      "n": 9,
+      "n": 10,
       "start": 36.19,
       "end": 40.11,
       "framing": "close-up",
@@ -226,7 +249,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 10,
+      "n": 11,
       "start": 40.11,
       "end": 41.81,
       "framing": "medium shot",
@@ -251,7 +274,7 @@
     }
   ],
   "peak": {
-    "shot": 8,
+    "shot": 9,
     "at": 34.35
   },
   "motifs": [
@@ -259,10 +282,14 @@
     "Kailas babu's brass hookah on its stand and the white-sheeted chouki in the whitewashed room (f01s005), now the room seen whole and shining",
     "the empty arched doorway of his lodging (f01s005), now with him seated in it"
   ],
-  "fidelity": "Checked against the scene text and f01s005 (ends on his empty arched doorway in clear daylight) and f01s007 (the chest and the treasures it keeps): Kailas babu appears in everyday dress only (bible appearance; the formal jamajora and pagri belong to f01s007), alone in every picture; no other person is drawn; the garments are plain white and unmarked; the chest is shown shut only, so f01s007's reveal stays intact; one daylight family throughout, no lamps; shot 4 is the only Wan (the airing and hanging of the rug), its two actions split on the text's two verbs. The text frames his habits as general, so every picture is present-layer. Beat 2 (5.45-11.44 s) is a 6.0 s clause with no 0.15 s pause at -38 dB, so shot 2 runs 6.35 s: an owner breath_min decision (see report), not worked around. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review a55996c35f15fc66c (read-only) fixes applied: a small neat stack (not tall), a one-clip rug shake as the Wan shot with the hanging rug as its own still, the peak moved onto the measured pause before 'সমুজ্জ্বল' (34.35 s), a second room glimpsed instead of repeating the shut chest. Shot 2 (5.27-11.62 s) still fails R1 pending an owner breath_min for a cut at 9.02 s (pause 8.948-9.087 s, 0.139 s at -38 dB). The word 'তুলিয়া' (23.2-23.4 s) is nearly inaudible in the voice take.",
+  "fidelity": "Checked against the scene text and f01s005 (ends on his empty arched doorway in clear daylight) and f01s007 (the chest and the treasures it keeps): Kailas babu appears in everyday dress only (bible appearance; the formal jamajora and pagri belong to f01s007), alone in every picture; no other person is drawn; the garments are plain white and unmarked; the chest is shown shut only, so f01s007's reveal stays intact; one daylight family throughout, no lamps; shot 4 is the only Wan (the airing and hanging of the rug), its two actions split on the text's two verbs. The text frames his habits as general, so every picture is present-layer. Beat 2 (5.45-11.44 s) was a 6.0 s clause with no 0.15 s pause at -38 dB: the owner granted breath_min 0.13 for this scene (\"Yes, grant breath_min for f01s006\"), so it is cut at the 0.139 s pause at 8.948-9.087 s (shots 2 and 3, the garments in a row, then the smoothed chouki). The split row's word position is estimated, so shot 3 may sit about 1 s off its words. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review a55996c35f15fc66c (read-only) fixes applied: a small neat stack (not tall), a one-clip rug shake as the Wan shot with the hanging rug as its own still, the peak moved onto the measured pause before 'সমুজ্জ্বল' (34.35 s), a second room glimpsed instead of repeating the shut chest. The word 'তুলিয়া' (23.2-23.4 s) is nearly inaudible in the voice take.",
+  "breath_min": {
+    "seconds": 0.13,
+    "reason": "Owner, 5 Dec 2026 (\"Yes, grant breath_min for f01s006\"): cut on the 0.139 s pause at 8.948-9.087 s inside the unpunctuated clause 'কিন্তু মেরজাইটি চাদরটি জামাটি, এমন কি, বিছানায় পাতিবার একটি', measured on voice/f01s006.wav with ffmpeg silencedetect at -38 dB; the standard stays 0.15 s at -38 dBFS for every other scene. The word position of the split row is estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
   "speech_end": 39.81,
   "compute": {
-    "stills": 10,
+    "stills": 11,
     "wan_shots": 1,
     "wan_clips": 1,
     "cu": 0.305
