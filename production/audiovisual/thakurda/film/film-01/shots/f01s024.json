@@ -83,20 +83,21 @@
     {
       "n": 4,
       "start": 11.365,
-      "end": 18.057,
+      "end": 15.27,
       "framing": "close-up",
       "camera": {
-        "move": "push_in",
-        "zoom": 0.04,
+        "move": "pull_out",
+        "zoom": -0.04,
         "pan_x": 0.0,
-        "ease": "both"
+        "ease": "both",
+        "zoom0": 1.17
       },
       "motion": "glide",
       "wan_res": null,
       "subject": "a faded blue cotton sari end lying crumpled on the thin mat of the plank bed, a dark damp patch spreading in the cloth, one bar of light across it, in soft midday light",
       "bible_refs": [],
       "sound": {
-        "vo": "হঠাৎ দেখিলাম অত্যন্ত কোমল স্থানে অত্যন্ত কঠিন আঘাত করিয়াছি;",
+        "vo": "হঠাৎ দেখিলাম অত্যন্ত কোমল স্থানে",
         "sfx": [
           "soft sobbing"
         ],
@@ -107,6 +108,33 @@
     },
     {
       "n": 5,
+      "start": 15.27,
+      "end": 18.057,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kusum seen from behind on the plank bed, her bowed head and shoulders under the end of her faded blue cotton sari drawn over her head, one bar of light on the cloth, in soft midday light",
+      "bible_refs": [
+        "kusum"
+      ],
+      "sound": {
+        "vo": "অত্যন্ত কঠিন আঘাত করিয়াছি;",
+        "sfx": [
+          "soft sobbing"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
       "start": 18.057,
       "end": 24.807,
       "framing": "medium shot",
@@ -138,7 +166,7 @@
       ]
     },
     {
-      "n": 6,
+      "n": 7,
       "start": 24.807,
       "end": 28.94,
       "framing": "medium shot",
@@ -161,7 +189,7 @@
       "transition_in": "dissolve"
     },
     {
-      "n": 7,
+      "n": 8,
       "start": 28.94,
       "end": 32.202,
       "framing": "medium shot",
@@ -187,7 +215,7 @@
       "transition_in": "dissolve"
     },
     {
-      "n": 8,
+      "n": 9,
       "start": 32.202,
       "end": 35.557,
       "framing": "close-up",
@@ -210,7 +238,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 9,
+      "n": 10,
       "start": 35.557,
       "end": 40.572,
       "framing": "medium shot",
@@ -236,11 +264,11 @@
       "layer": "present",
       "transition_in": "cut",
       "plants": [
-        8
+        9
       ]
     },
     {
-      "n": 10,
+      "n": 11,
       "start": 40.572,
       "end": 44.872,
       "framing": "medium shot",
@@ -263,7 +291,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 11,
+      "n": 12,
       "start": 44.872,
       "end": 46.572,
       "framing": "medium shot",
@@ -287,7 +315,7 @@
     }
   ],
   "peak": {
-    "shot": 9,
+    "shot": 10,
     "at": 38.9
   },
   "motifs": [
@@ -295,10 +323,14 @@
     "the narrator's iron safe and teak desk (f01s003, f01s005), now a looming shadow of his pride",
     "the old brass-bound chest of the saved finery (f01s007), full and open then, now open and empty, stripped by the hoax"
   ],
-  "fidelity": "Checked against the scene text and the neighbouring texts (f01s022 ends with the hoax carried off, f01s023 with Kusum on the plank bed turning on the laughing narrator and hiding her face in her cloth, f01s025 with the narrator's lamplit reflection): the scene stays in the day of the hoax, midday light into low late-afternoon light, oil lamps not needed; the narrator appears in his bible dress, Kusum only with her face hidden, Kailas babu once, in the same jamajora and pagri as f01s023 (bible formal_when widened to f01s024 for this: the pride the narrator mocked, the same midday, no unmotivated change of dress); the friend and the peons are not drawn, only the carriage, a speck down the lane as in f01s023 shot 10; the 'kicked dog' is a simile and is drawn as an imagined shot between two dissolves; nothing carries lettering. Review fixes applied: shot 3 is now the old chest standing open and empty (the review found no chair in Kailas's room and the chest carries 'it had not entered my head' via the earlier full chest of f01s007); shot 4 is the crumpled sari end with a damp patch (no near-copy of f01s023's Kusum from behind); Wan shot 5 restated with the narrator's hand already on the door frame and Kusum bowed under her sari end, actions only shoulders and head, 1280x704 for his face; soft sobbing on shots 1, 4 and 5 so f01s023's sobbing is not cut to silence (shot 2 and 3 are silent, the house is elsewhere), lane ambience dropped from shot 7 (a sleeping lane, no flicker); shot 8 pipe coiled and still, no smoke (motif changed from f01s005); safe drawn with a plain unmarked door; flat on the opening close-up. Honest limits: beat 4 (11.4-18.1 s) has no 0.15 s pause at -38 dB and is left one shot for an owner breath_min decision (it shows the sari end for the whole 6.7 s until then); beat 5 (18.1-24.8 s) is the scene's one Wan shot; the peak moved from 38.0 s to 38.9 s (83.6 %, inside the window, shot 9 of 5.0 s), onto the estimated syllable position of 'প্রাণীকে' (the creature) with the sparrow in frame; the true turning point (the narrator's flight, 25-32 s) falls before the 70 % mark; the two layer flips of shots 6 and 7 inside 7.4 s are the simile's dissolves in and out.",
+  "fidelity": "Checked against the scene text and the neighbouring texts (f01s022 ends with the hoax carried off, f01s023 with Kusum on the plank bed turning on the laughing narrator and hiding her face in her cloth, f01s025 with the narrator's lamplit reflection): the scene stays in the day of the hoax, midday light into low late-afternoon light, oil lamps not needed; the narrator appears in his bible dress, Kusum only with her face hidden, Kailas babu once, in the same jamajora and pagri as f01s023 (bible formal_when widened to f01s024 for this: the pride the narrator mocked, the same midday, no unmotivated change of dress); the friend and the peons are not drawn, only the carriage, a speck down the lane as in f01s023 shot 10; the 'kicked dog' is a simile and is drawn as an imagined shot between two dissolves; nothing carries lettering. Review fixes applied: shot 3 is now the old chest standing open and empty (the review found no chair in Kailas's room and the chest carries 'it had not entered my head' via the earlier full chest of f01s007); shot 4 is the crumpled sari end with a damp patch; Wan shot 5 restated with the narrator's hand already on the door frame and Kusum bowed under her sari end, actions only shoulders and head, 1280x704 for his face; soft sobbing on shots 1, 4 and 5 so f01s023's sobbing is not cut to silence (shot 2 and 3 are silent, the house is elsewhere), lane ambience dropped from shot 7 (a sleeping lane, no flicker); shot 8 pipe coiled and still, no smoke (motif changed from f01s005); safe drawn with a plain unmarked door; flat on the opening close-up. R1: beat 4 (11.9-18.1 s) is cut in two at the measured pause 15.07-15.47 s on the owner's breath_min grant (5 Dec 2026, 0.15 s): shot 4 the crumpled sari end with a damp patch (\"on a very tender spot\"), shot 5 Kusum from behind, bowed under her sari end (\"I had struck a hard blow\"); the word position inside the split row was estimated at an even rate, so the pictures may sit up to about 1 s off their words. Shot 5 and the Wan shot 6 both show Kusum bowed under her sari end (back view close, then the room with the narrator at the door); accepted, the reviewer asked for the back view. Other limits: beat 6 (18.1-24.8 s) is the scene's one Wan shot; the peak moved from 38.0 s to 38.9 s (83.6 %, inside the window, shot 10 of 5.0 s), onto the estimated syllable position of 'প্রাণীকে' (the creature) with the sparrow in frame; the true turning point (the narrator's flight, 25-32 s) falls before the 70 % mark; the two layer flips of shots 7 and 8 inside 7.4 s are the simile's dissolves in and out.",
+  "breath_min": {
+    "seconds": 0.15,
+    "reason": "Owner, 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): cut on the measured pauses 15.07-15.47 s inside unpunctuated clauses, measured on voice/f01s024.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
   "speech_end": 44.572,
   "compute": {
-    "stills": 11,
+    "stills": 12,
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 1.2

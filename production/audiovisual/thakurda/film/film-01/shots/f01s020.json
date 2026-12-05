@@ -80,7 +80,7 @@
     {
       "n": 4,
       "start": 13.201,
-      "end": 21.581,
+      "end": 17.18,
       "framing": "wide",
       "camera": {
         "move": "push_in",
@@ -90,10 +90,10 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrow brick lane of North Calcutta at midday, every door and louvred shutter closed and bolted, a stray brown dog curled asleep in a strip of shade, flat bright white light with sharp short shadows, a bare empty lane",
+      "subject": "the narrow brick lane of North Calcutta at midday seen far down its length, whitewashed house walls on both sides, flat bright white light with sharp short shadows, a bare empty lane",
       "bible_refs": [],
       "sound": {
-        "vo": "মধ্যাহ্ন পাড়ার অধিকাংশ লোক যখন আপিসে গিয়াছে এবং অবশিষ্ট অংশ দ্বার রুদ্ধ করিয়া নিদ্রামগ্ন তখন",
+        "vo": "মধ্যাহ্ন পাড়ার অধিকাংশ লোক যখন আপিসে গিয়াছে",
         "sfx": [
           "noon hush (distant crow, cicada)"
         ],
@@ -104,6 +104,31 @@
     },
     {
       "n": 5,
+      "start": 17.18,
+      "end": 21.581,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a closed louvred shutter and a bolted door at a doorstep, a stray brown dog curled asleep in the strip of shade, flat bright noon light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "এবং অবশিষ্ট অংশ দ্বার রুদ্ধ করিয়া নিদ্রামগ্ন তখন",
+        "sfx": [
+          "noon hush (distant crow, cicada)"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
       "start": 21.581,
       "end": 26.261,
       "framing": "wide",
@@ -129,7 +154,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 6,
+      "n": 7,
       "start": 26.261,
       "end": 28.456,
       "framing": "close-up",
@@ -156,7 +181,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 7,
+      "n": 8,
       "start": 28.456,
       "end": 32.995,
       "framing": "medium shot",
@@ -183,8 +208,62 @@
       "transition_in": "cut"
     },
     {
-      "n": 8,
+      "n": 9,
       "start": 32.995,
+      "end": 38.502,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu in his old white silk jamajora coat and white folded pagri, standing upright and solemn in the whitewashed room, the arched doorway bright at one side",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "ঠাকুর্দ্দা প্রাচীনকাল-প্রচলিত শুভ্র জামাযোড়া এবং পাগ্‌ড়ি পরিয়া",
+        "sfx": [
+          "noon hush (distant crow, cicada)"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 10,
+      "start": 38.502,
+      "end": 44.146,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Ganesh, wiry and grey-stubbled, in a clean white dhoti, white cotton shirt and white chadar hanging a little loose on his frame, standing stiffly in the whitewashed room",
+      "bible_refs": [
+        "ganesh"
+      ],
+      "sound": {
+        "vo": "প্রস্তুত হইয়াছিলেন তাঁহার পুরাতন ভৃত্য গণেশটিকেও তাহার নিজের ধুতি চাদর জামা",
+        "sfx": [
+          "noon hush (distant crow, cicada)"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 11,
+      "start": 44.146,
       "end": 46.125,
       "framing": "medium shot",
       "camera": {
@@ -201,7 +280,7 @@
         "ganesh"
       ],
       "sound": {
-        "vo": "ঠাকুর্দ্দা প্রাচীনকাল-প্রচলিত শুভ্র জামাযোড়া এবং পাগ্‌ড়ি পরিয়া প্রস্তুত হইয়াছিলেন তাঁহার পুরাতন ভৃত্য গণেশটিকেও তাহার নিজের ধুতি চাদর জামা পরাইয়া ঠিক ঠাক করিয়া",
+        "vo": "পরাইয়া ঠিক ঠাক করিয়া",
         "sfx": [
           "noon hush (distant crow, cicada)"
         ],
@@ -211,7 +290,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 9,
+      "n": 12,
       "start": 46.125,
       "end": 54.631,
       "framing": "medium shot",
@@ -238,7 +317,7 @@
       "layer": "present",
       "transition_in": "cut",
       "plants": [
-        8
+        11
       ],
       "actions": [
         "Kailas babu starts, lifts his head toward the doorway, then walks quickly across the room with short hurried steps, chest heaving, arms swinging",
@@ -246,7 +325,7 @@
       ]
     },
     {
-      "n": 10,
+      "n": 13,
       "start": 54.631,
       "end": 58.554,
       "framing": "medium shot",
@@ -273,7 +352,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 11,
+      "n": 14,
       "start": 58.554,
       "end": 62.636,
       "framing": "medium shot",
@@ -301,7 +380,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 12,
+      "n": 15,
       "start": 62.636,
       "end": 64.336,
       "framing": "medium shot",
@@ -328,7 +407,7 @@
     }
   ],
   "peak": {
-    "shot": 9,
+    "shot": 12,
     "at": 50.0
   },
   "motifs": [
@@ -336,10 +415,14 @@
     "Kailas babu's whitewashed room and arched doorway (f01s005, f01s019), now the stage of the visit",
     "the row of black silk top hats (f01s018's imagined governors), now one real tall black hat on the disguised friend"
   ],
-  "fidelity": "Rewritten after the independent review. Order of shots 1-2 swapped so the narrator's 'no need to worry' is the narrator at the door (continuing f01s019's last shot) and Kailas's brow clears on 'an interpreter always comes'; shot 2 is the face only, since he is in everyday dress until shot 8. Shot 3 is pale morning light (the words are still the morning talk) on the arched door, matching the doorway of shots 7-12. Shot 4 keeps one 8.4 s stretch (no breath_min granted): the lane carries a closed shutter, bolted door and a sleeping dog so it holds; the negation 'nobody in sight' is replaced by 'a bare empty lane'. Shot 5 is a low three-quarter front view with a named coachman (the f01s019 carriage was a wide lane view). Shot 6 is a blank oval badge, no head possible. Shot 7 has the peon in the doorway facing the interior, since the text has him announce to the house. Shot 8 is one 13.1 s shot for the same reason (Kailas and Ganesh in white, camera pushing from one to the other, peak plants it); the review's three-way split needs a breath_min and is reported to the root. Wan shot 9 stays on the specs/peaks.json beat and is the peak (at 50.0 s, on 'panting'; the bows at 54.7 s fall past the 85% window edge and are the Wan clip's second action); the start still has Kailas alone at the far end of the room so there is room to run, the 'trembling hands' micro-motion is dropped (Wan would jitter it), wan_res 1280x704 for face, hands and climax, footsteps added as the visible source. Shot 10 is the reverse exterior angle of the bow; shot 11 shows the friend alone with only Kailas's pagri at the frame edge to fit the prompt budget; shot 12 is the empty doorway, not the horses again. One continuous noon hush bed runs over shots 4-12 with no on/off flicker; harness stamp added on the horses. Neighbouring anchors (Kailas formal, friend, peon) are not yet drawn; the friend's look set here carries into f01s021-f01s022.",
+  "fidelity": "Rewritten after the independent review. Order of shots 1-2 swapped so the narrator's 'no need to worry' is the narrator at the door (continuing f01s019's last shot) and Kailas's brow clears on 'an interpreter always comes'; shot 2 is the face only, since he is in everyday dress until shot 8. Shot 3 is pale morning light (the words are still the morning talk) on the arched door, matching the doorway of shots 7-12. Shot 4 is split into 4a (the bare empty lane, 13.2-17.1 s, 'most people have gone to office') and 4b (closed louvred shutter, bolted door, sleeping dog, 17.26-21.38 s, 'the rest asleep behind shut doors') at the pause 17.10-17.26; the negation 'nobody in sight' is replaced by 'a bare empty lane'. Shot 5 is a low three-quarter front view with a named coachman (the f01s019 carriage was a wide lane view). Shot 6 is a blank oval badge, no head possible. Shot 7 has the peon in the doorway facing the interior, since the text has him announce to the house. The old 13.1 s shot 8 is now three: 8a Kailas alone (33.7-38.42 s), 8b Ganesh alone (38.58-44.08 s), 8c the two-shot (44.22-45.88 s), cut at the pauses 38.42-38.59 and 44.08-44.22; the peak plants 8c (shot 11), and each prompt carries one character line. Wan shot 9 stays on the specs/peaks.json beat and is the peak (at 50.0 s, on 'panting'; the bows at 54.7 s fall past the 85% window edge and are the Wan clip's second action); the start still has Kailas alone at the far end of the room so there is room to run, the 'trembling hands' micro-motion is dropped (Wan would jitter it), wan_res 1280x704 for face, hands and climax, footsteps added as the visible source. Shot 10 is the reverse exterior angle of the bow; shot 11 shows the friend alone with only Kailas's pagri at the frame edge to fit the prompt budget; shot 12 is the empty doorway, not the horses again. One continuous noon hush bed runs over shots 4-12 with no on/off flicker; harness stamp added on the horses. Neighbouring anchors (Kailas formal, friend, peon) are not yet drawn; the friend's look set here carries into f01s021-f01s022. Owner grant 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): breath_min 0.13 s (smallest cut pause 0.139 s) covers all three cuts; shot 13 and 14 numbers moved by the splits. The helper's word split puts the first pause after 'পরিয়া' and the second after 'জামা' (the review guessed after 'হইয়াছিলেন' and 'পরাইয়া'); I kept the helper's because an even-rate character count places those words within about 0.25 s of the measured pauses, against 0.8-1.5 s for the review's guess, but there is no word-level alignment, so the pictures may sit up to about 1 s off their words (8a/8b is Kailas then Ganesh either way).",
+  "breath_min": {
+    "seconds": 0.13,
+    "reason": "Owner, 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): cut on the measured pauses 17.0987-17.2621 s, 38.4189-38.5849 s, 44.076-44.2154 s inside unpunctuated clauses, measured on voice/f01s020.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
   "speech_end": 62.336,
   "compute": {
-    "stills": 12,
+    "stills": 15,
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 1.2

@@ -1,6 +1,6 @@
 {
  "spine": "Opening the second chapter, the narrator analyses his old malice toward Kailas babu and says there was a second, hidden reason, which he sets out by praising himself: a rich man's son who passed his M.A. in due time, kept clear of bad company and vile amusements, stayed steady after becoming master of his house, and whose good looks he can call pride but not falsehood.",
- "fidelity": "Applied the independent review. Shot 5: the unestablished university portico and black gown are replaced by the narrator in his own room (bible dress) with a rolled blank certificate, so the M.A. is shown without a new place or a layer flip (R7, L2). Shot 10: balance now carries one plain weight in each pan, so it is a true measure and no longer a copy of f01s005 shot 2 (R8). Shot 6: playing cards written as face-down with plain patterned backs (no index glyphs); composition changed to side-on through a doorway so it no longer repeats f01s014 shot 2. Shot 3: Kailas now stands at his clothes rack (not seated on the divan, which repeated f01s005/f01s012) and a light clause is added. Shot 9: camera flat for the face (no neck shear); kept as a glide, Wan not spent. Shots 1 and 8: narrator's door is now a double-leaf teak door, not Kailas's arched doorway of f01s012. Sound: lane ambience is a continuous quiet bed on all shots (the window opens on the lane); footsteps on brick on the two striding shots 6 and 8. Peak unchanged at 38.2 s (83.9 percent, on the face at 'nij mukhe', planted by shot 8); the true punchline 'mithyabad hoy na' falls at 92-95 percent, outside the window, and shot 10 pays it off. Shot 7 (beat 14, 27.56-34.98 s, 7.4 s) is still one shot: the only pause is 31.344-31.570 s at -30 dB (not at -38 dB), so R1 fails on it until the owner grants a breath_min cut there; the reviewer's proposed split is 7a 27.56-31.34 empty chair, keys and safe (push_in), 7b 31.34-34.98 the narrator seated upright in the teak chair, hands on its arms beside the keys (pull_out zoom0 1.17).",
+ "fidelity": "Applied the independent review. Shot 5: the unestablished university portico and black gown are replaced by the narrator in his own room (bible dress) with a rolled blank certificate, so the M.A. is shown without a new place or a layer flip (R7, L2). Shot 10: balance now carries one plain weight in each pan, so it is a true measure and no longer a copy of f01s005 shot 2 (R8). Shot 6: playing cards written as face-down with plain patterned backs (no index glyphs); composition changed to side-on through a doorway so it no longer repeats f01s014 shot 2. Shot 3: Kailas now stands at his clothes rack (not seated on the divan, which repeated f01s005/f01s012) and a light clause is added. Shot 9: camera flat for the face (no neck shear); kept as a glide, Wan not spent. Shots 1 and 8: narrator's door is now a double-leaf teak door, not Kailas's arched doorway of f01s012. Sound: lane ambience is a continuous quiet bed on all shots (the window opens on the lane); footsteps on brick on the two striding shots 6 and 8. Peak unchanged at 38.2 s (83.9 percent, on the face at 'nij mukhe', planted by shot 8); the true punchline 'mithyabad hoy na' falls at 92-95 percent, outside the window, and shot 10 pays it off. Shot 7 (old beat 14, 27.56-34.98 s, 7.4 s) is now two shots on the owner-granted breath_min (0.15 s) cut at the measured pause 31.344-31.570 s (-30 dB): 7a 27.56-31.34 close-up of the brass keys on the arm of the empty chair with the safe behind (push_in; framed tighter than the reviewer's wide-ish chair so 7b does not read as the same picture, L7), 7b 31.57-34.98 the narrator seated upright in the teak chair, hands on its arms beside the keys (pull_out). The word position of the pause is estimated from the envelope (two ~0.35 s syllable groups follow it, so it sits before 'amar svababer', after 'hoiyao'); the picture change may sit up to about 1 s off the words. All later shots and the peak (now shot 10, still 38.2 s, planted by shot 9) shifted by one.",
  "motifs": [
   "the narrator's iron safe and teak desk (the desk of f01s004 and f01s005, now the seat of the self-portrait)",
   "the brass balance (f01s003-f01s005), here resting level with a plain weight in each pan as the sign that the narrator's self-praise is true measure, before f01s014 weighs the marriage offers on it",
@@ -166,8 +166,8 @@
     14,
     14
    ],
-   "subject": "the master's high-backed teak chair at the head of the narrator's high-ceilinged room, a ring of brass keys on its arm, the heavy black iron safe against the plain wall, in a bar of clear morning light",
-   "framing": "medium shot",
+   "subject": "a ring of brass keys lying on the carved arm of an empty high-backed teak chair, the heavy black iron safe against the plain wall softly behind it, in a bar of clear morning light",
+   "framing": "close-up",
    "motion": "glide",
    "camera": {
     "move": "push_in",
@@ -188,7 +188,34 @@
   {
    "beats": [
     15,
-    16
+    15
+   ],
+   "subject": "the narrator, a handsome young Bengali gentleman, seated upright and calm in the high-backed teak chair at the head of his high-ceilinged room, both hands resting on its arms beside a ring of brass keys, the heavy black iron safe against the plain wall, in a bar of clear morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    16,
+    17
    ],
    "subject": "the narrator in a long cream silk panjabi and cream shawl and polished black pumps, stepping out through a tall double-leaf teak door under a plain lintel into the sunlit lane, head held high, seen full length at an angle",
    "framing": "wide",
@@ -214,8 +241,8 @@
   },
   {
    "beats": [
-    17,
-    17
+    18,
+    18
    ],
    "subject": "the narrator's handsome face in close-up, fair oval face with a thin black moustache, eyes bright and level, chin lifted a little, a faint satisfied smile, in clear soft morning light from a window",
    "framing": "close-up",
@@ -239,13 +266,13 @@
     "music": "phrase"
    },
    "plants": [
-    8
+    9
    ]
   },
   {
    "beats": [
-    18,
-    18
+    19,
+    19
    ],
    "subject": "a brass balance with one plain unmarked round brass weight in each pan, the beam level and still, on a clean teak desk, in clear morning light",
    "framing": "close-up",
@@ -290,7 +317,154 @@
   }
  ],
  "peak": {
-  "shot": 9,
+  "shot": 10,
   "at": 38.2
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 2.687,
+   "text": "দ্বিতীয় পরিচ্ছেদ।",
+   "split": "pause",
+   "unit_key": "f01s013-001"
+  },
+  {
+   "start": 2.687,
+   "end": 3.069,
+   "text": "নিজের",
+   "split": "pause",
+   "unit_key": "f01s013-002"
+  },
+  {
+   "start": 3.258,
+   "end": 5.442,
+   "text": "অতীত মনোভাব বিশ্লেষণ করিয়া",
+   "split": "position",
+   "unit_key": "f01s013-002"
+  },
+  {
+   "start": 5.599,
+   "end": 6.961,
+   "text": "যতটা মনে পড়ে তাহাতে",
+   "split": "position",
+   "unit_key": "f01s013-002"
+  },
+  {
+   "start": 7.453,
+   "end": 8.279,
+   "text": "মনে হয়,",
+   "split": "position",
+   "unit_key": "f01s013-002"
+  },
+  {
+   "start": 8.437,
+   "end": 11.118,
+   "text": "কৈলাস বাবুর প্রতি আমার আন্তরিক বিদ্বেষের",
+   "split": "pause",
+   "unit_key": "f01s013-002"
+  },
+  {
+   "start": 11.398,
+   "end": 13.397,
+   "text": "আর একটি গূঢ় কারণ ছিল।",
+   "split": "position",
+   "unit_key": "f01s013-002"
+  },
+  {
+   "start": 13.397,
+   "end": 14.044,
+   "text": "তাহা একটু",
+   "split": "pause",
+   "unit_key": "f01s013-003"
+  },
+  {
+   "start": 14.22,
+   "end": 16.437,
+   "text": "বিবৃত করিয়া বলা আবশ্যক।",
+   "split": "position",
+   "unit_key": "f01s013-003"
+  },
+  {
+   "start": 17.461,
+   "end": 20.323,
+   "text": "আমি বড়মানুষের ছেলে হইয়াও যথাকালে এম্‌,",
+   "split": "pause",
+   "unit_key": "f01s013-004"
+  },
+  {
+   "start": 20.475,
+   "end": 20.863,
+   "text": "এ,",
+   "split": "pause",
+   "unit_key": "f01s013-004"
+  },
+  {
+   "start": 21.016,
+   "end": 22.093,
+   "text": "পাস্‌ করিয়াছি,",
+   "split": "pause",
+   "unit_key": "f01s013-004"
+  },
+  {
+   "start": 22.75,
+   "end": 24.109,
+   "text": "যৌবন সত্ত্বেও কোন",
+   "split": "pause",
+   "unit_key": "f01s013-004"
+  },
+  {
+   "start": 24.301,
+   "end": 27.556,
+   "text": "প্রকার কুসংসর্গ কুৎসিত আমোদে যোগ দিই নাই,",
+   "split": "position",
+   "unit_key": "f01s013-004"
+  },
+  {
+   "start": 27.556,
+   "end": 31.344,
+   "text": "এবং অভিভাবকের মৃত্যুর পরে স্বয়ং কর্ত্তা হইয়াও",
+   "split": "pause",
+   "unit_key": "f01s013-005"
+  },
+  {
+   "start": 31.57,
+   "end": 34.976,
+   "text": "আমার স্বভাবের কোন প্রকার বিকৃতি উপস্থিত হয় নাই।",
+   "split": "position",
+   "unit_key": "f01s013-005"
+  },
+  {
+   "start": 34.976,
+   "end": 35.603,
+   "text": "তাহা ছাড়া",
+   "split": "pause",
+   "unit_key": "f01s013-006"
+  },
+  {
+   "start": 35.801,
+   "end": 37.485,
+   "text": "চেহারাটা এমন যে,",
+   "split": "position",
+   "unit_key": "f01s013-006"
+  },
+  {
+   "start": 37.688,
+   "end": 41.588,
+   "text": "তাহাকে আমি নিজ মুখে সুশ্রী বলিলে অহঙ্কার হইতে পারে কিন্তু",
+   "split": "pause",
+   "unit_key": "f01s013-006"
+  },
+  {
+   "start": 42.172,
+   "end": 43.541,
+   "text": "মিথ্যাবাদ হয় না।",
+   "split": "position",
+   "unit_key": "f01s013-006"
+  }
+ ],
+ "length_s": 45.541,
+ "breath_min": {
+  "seconds": 0.15,
+  "reason": "Owner, 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): cut on the measured pauses 31.344-31.57 s inside unpunctuated clauses, measured on voice/f01s013.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
  }
 }

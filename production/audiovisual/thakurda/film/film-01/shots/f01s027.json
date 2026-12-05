@@ -292,7 +292,7 @@
     {
       "n": 12,
       "start": 40.994,
-      "end": 50.094,
+      "end": 46.33,
       "framing": "medium shot",
       "camera": {
         "move": "pull_out",
@@ -308,7 +308,7 @@
         "kailas"
       ],
       "sound": {
-        "vo": "বৃদ্ধ নিশ্চয় মনে ভাবিলেন, গতকল্য ছোট লাট তাঁহার বাড়িতে আসাতেই সহসা তাঁহার প্রতি আমার ভক্তির উদ্রেক হইয়াছে।",
+        "vo": "বৃদ্ধ নিশ্চয় মনে ভাবিলেন, গতকল্য ছোট লাট তাঁহার বাড়িতে আসাতেই",
         "sfx": [
           "lane ambience"
         ],
@@ -319,6 +319,33 @@
     },
     {
       "n": 13,
+      "start": 46.33,
+      "end": 50.094,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator in profile at the arched doorway of the lodging in his cream silk panjabi, head lowered and eyes cast down, a faint rueful smile, palms joined at his chest, in soft morning light",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "সহসা তাঁহার প্রতি আমার ভক্তির উদ্রেক হইয়াছে।",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 14,
       "start": 50.094,
       "end": 58.574,
       "framing": "medium shot",
@@ -352,9 +379,9 @@
       ]
     },
     {
-      "n": 14,
+      "n": 15,
       "start": 58.574,
-      "end": 65.239,
+      "end": 62.595,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -369,7 +396,7 @@
         "neighbours"
       ],
       "sound": {
-        "vo": "বাহিরের অন্য লোক যাহারা শুনিল তাহারা এ কথাটাকে আদ্যোপান্ত গল্প বলিয়া স্থির করিল,",
+        "vo": "বাহিরের অন্য লোক যাহারা শুনিল তাহারা এ কথাটাকে",
         "sfx": [
           "low men's chuckles"
         ],
@@ -379,10 +406,10 @@
       "transition_in": "cut"
     },
     {
-      "n": 15,
-      "start": 65.239,
-      "end": 69.864,
-      "framing": "close-up",
+      "n": 16,
+      "start": 62.595,
+      "end": 65.239,
+      "framing": "medium shot",
       "camera": {
         "move": "push_in",
         "zoom": 0.04,
@@ -391,7 +418,35 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "one moustached neighbour's cheerful face in close-up, a wide amused grin, head tilted in easy agreement, in soft morning light",
+      "subject": "one older moustached neighbour in profile in medium close-up, raised eyebrows and a knowing sideways smile, glancing toward a second neighbour half seen beside him, in soft morning light",
+      "bible_refs": [
+        "neighbours"
+      ],
+      "sound": {
+        "vo": "আদ্যোপান্ত গল্প বলিয়া স্থির করিল,",
+        "sfx": [
+          "low men's chuckles"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 17,
+      "start": 65.239,
+      "end": 69.864,
+      "framing": "close-up",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a younger moustached neighbour's cheerful face seen from the front in close-up, a wide amused grin, head tilted in easy agreement, in soft morning light",
       "bible_refs": [
         "neighbours"
       ],
@@ -406,7 +461,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 16,
+      "n": 18,
       "start": 69.864,
       "end": 71.564,
       "framing": "medium shot",
@@ -430,7 +485,7 @@
     }
   ],
   "peak": {
-    "shot": 13,
+    "shot": 14,
     "at": 55.1
   },
   "motifs": [
@@ -438,10 +493,14 @@
     "Kailas babu's white-sheeted chouki divan and brass hookah (f01s005), now empty at the scene's end",
     "the neighbours in a loose row at the arched doorway (f01s005), now seated amused listeners to the old man's tale"
   ],
-  "fidelity": "Checked against the scene text, f01s026 as now planned and f01s028: f01s026 ends on the narrator's pumps at the threshold with the bundle held low and Kusum seated on the edge of the chouki beside Kailas babu, so shot 1 puts both on the chouki (plank bed stays the inner room, shots 7-8), shot 4 shows the bundle on the floor beside the narrator and the bundle's mouth is open in both shots 6 and 7; pale early-morning light for shots 1-8, soft morning light for 9-16, no lamp or flame, lane ambience only on the outdoor run 9-12, low chuckles over the two neighbour shots; no lettering or numerals (bundle plain white cloth, coins blank-faced); Kusum in medium shots and close-ups only; Kailas in everyday white, neighbours an unanchored group, no invented named persons; tears are brimming eyes only; the habitual 'other days' of beats 10-11 is one present-layer picture. Applied from review: new shot 10 splits the legal 0.92 s dash pause (37.72-38.64 s) so the bow is on screen only from about 38.18 s, after 'I never greeted him'; Wan action 2 no longer touches the knee (the narrator lifts an open hand), the Wan is 1280x704, and the peak moves to 55.1 s, the dash/'আমিও' hinge (77%); neighbours seated on cane stools in the room (not at a lane doorway) and the tail shows the stools pushed back, bridging into f01s028; stools are 'cane' in 27 and 28. Honest limits (owner breath_min needed): beat 15 (40.99-50.09 s, 9.1 s, shot 12) and beat 17 (58.57-65.24 s, 6.7 s, shot 14) have no pause of 0.15 s inside; beat 16 is the Wan shot. Candidate cuts: 46.30-46.36 s (0.054-0.067 s) in beat 15, 62.53-62.66 s (about 0.12 s, cut at 62.60) between 'এ কথাটাকে' and 'আদ্যোপান্ত' in beat 17.",
+  "fidelity": "Checked against the scene text, f01s026 as now planned and f01s028: f01s026 ends on the narrator's pumps at the threshold with the bundle held low and Kusum seated on the edge of the chouki beside Kailas babu, so shot 1 puts both on the chouki (plank bed stays the inner room, shots 7-8), shot 4 shows the bundle on the floor beside the narrator and the bundle's mouth is open in both shots 6 and 7; pale early-morning light for shots 1-8, soft morning light for 9-16, no lamp or flame, lane ambience only on the outdoor run 9-13, low chuckles over the two neighbour shots; no lettering or numerals (bundle plain white cloth, coins blank-faced); Kusum in medium shots and close-ups only; Kailas in everyday white, neighbours an unanchored group, no invented named persons; tears are brimming eyes only; the habitual 'other days' of beats 10-11 is one present-layer picture. Applied from review: new shot 10 splits the legal 0.92 s dash pause (37.72-38.64 s) so the bow is on screen only from about 38.18 s, after 'I never greeted him'; Wan action 2 no longer touches the knee (the narrator lifts an open hand), the Wan is 1280x704, and the peak moves to 55.1 s, the dash/'আমিও' hinge (77%); neighbours seated on cane stools in the room (not at a lane doorway) and the tail shows the stools pushed back, bridging into f01s028; stools are 'cane' in 27 and 28. Owner grant (5 Dec 2026, \"Grant breath_min for the open R1 stretches\"): breath_min 0.05 s, cuts inside two unpunctuated stretches on measured pauses, 46.30-46.36 s (about 0.06 s at -30 dB; read 0.097 s at 46.27-46.37 s on a second pass) and 62.53-62.66 s (about 0.13 s), with the Wan shot 14 (50.09-58.57 s) and the peak at 55.1 s unchanged. Shot 12 is split into 12 (40.99-46.33 s, Kailas beaming, 'the old man must have thought ... came to his house') and 13 (46.33-50.09 s, the narrator's lowered rueful face in profile, palms joined, on 'sudden devotion has arisen in me', his own mock-piety); shot 15 (old 14) is split into 15 (58.57-62.59 s, the neighbours seated, 'the outsiders who heard it took this') and 16 (62.59-65.24 s, one older neighbour's raised eyebrows and knowing sideways smile on 'a tale from start to finish'), so the old close-up neighbour grin (now shot 17) becomes a younger man seen from the front with a pull_out to keep the two faces and moves distinct. Word positions in the two split rows are estimated at an even rate, not from word-level alignment: the first cut is placed after 'আসাতেই' (about 5.3 s into a 9.1 s line, checked against a syllable count at roughly 4.9 syllables per second) and the second after 'কথাটাকে', so the pictures may sit up to about 1 s off their words; check both by ear. Shots after the splits renumbered (Wan 13 to 14, tail 16 to 18, peak shot 14 at 55.1 s, 77%).",
+  "breath_min": {
+    "seconds": 0.05,
+    "reason": "Owner, 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): cut on the measured pauses 46.3-46.36 s, 62.53-62.66 s inside unpunctuated clauses, measured on voice/f01s027.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
   "speech_end": 69.564,
   "compute": {
-    "stills": 16,
+    "stills": 18,
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 1.2

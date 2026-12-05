@@ -1,6 +1,6 @@
 {
  "spine": "Kailas babu, taking the disguised friend for the Lieutenant-Governor, seats him on his one precious shawl, reads him a long humble speech in Urdu, offers the heirloom gold-mohur necklace on a gold plate, and laments that in Calcutta, far from Nayanjor, he is helpless to host him as he should.",
- "fidelity": "Checked against the scene text, f01s020's text (midday, the friend led in, Kailas in jamajora and pagri, Ganesh in his master's clothes) and f01s022's first line (the friend nodding gravely in his tall hat): Kailas is in the bible's formal dress, the friend keeps his top hat and is never shown unmasked, Ganesh in the clothes his master gave him; the gold plate, the old gold mohur necklace, the rose-water sprinkler and the perfume box are the bible's treasures; the Urdu speech is shown by posture (reading from a blank sheet held back-to-camera), its words are not drawn; Nayanjor's lit courtyard is Kailas's imagined welcome (imagined, dissolve in and out), the fish is his own simile 'a fish out of water' (imagined). Changed after review: the peak shot 8 no longer says 'alone' or 'bare' (the friend sits on the chouki and Ganesh stands by it for the whole scene), so the frame holds Kailas with the shawl-covered chouki at the edge, and its light is a soft pool on the pagri instead of a repeated beam; peak moved from 41.4 to 41.8 s onto 'প্রবাসী' (83%), the exile line is the best honest beat in the window. Wan shot 2 start frame is a left/right split (Kailas in profile, friend seated facing the viewer) to stop beard and hat bleed, wan_res raised to 1280x704 for faces, hands and a bow, actions cut to single filmable gestures (no 'lips moving', the friend stays still). Shot 1 is a drift (push_in was in 5 of 9 glides), shot 10 a drift with a rear view over the shoulder so it differs from shot 2, shot 6 'lips slightly parted' for mouth garble, shot 5 hand positions fixed, shot 4 white silk sleeves. Declined: making shot 9 (the fish) a present-layer picture, because the words are the simile itself (R7) and the lint raises no L2 flip count; the owner may rule on it. The bible's formal line ends 'a fine old cashmere shawl' and will put a shawl on Kailas in shots 2, 4, 6, 8 and 10 while the shawl also lies on the chouki: root to strip or override it. Shot 1 is 6.4 s with no legal cut (R1, owner breath_min); the Parler/Flux title for the shot 2 still should run 3 candidates since it is the Wan start frame.",
+ "fidelity": "Checked against the scene text, f01s020's text (midday, the friend led in, Kailas in jamajora and pagri, Ganesh in his master's clothes) and f01s022's first line (the friend nodding gravely in his tall hat): Kailas is in the bible's formal dress, the friend keeps his top hat and is never shown unmasked, Ganesh in the clothes his master gave him; the gold plate, the old gold mohur necklace, the rose-water sprinkler and the perfume box are the bible's treasures; the Urdu speech is shown by posture (reading from a blank sheet held back-to-camera), its words are not drawn; Nayanjor's lit courtyard is Kailas's imagined welcome (imagined, dissolve in and out), the fish is his own simile 'a fish out of water' (imagined). Changed after review: the peak shot 8 no longer says 'alone' or 'bare' (the friend sits on the chouki and Ganesh stands by it for the whole scene), so the frame holds Kailas with the shawl-covered chouki at the edge, and its light is a soft pool on the pagri instead of a repeated beam; peak moved from 41.4 to 41.8 s onto 'প্রবাসী' (83%), the exile line is the best honest beat in the window. Wan shot 2 start frame is a left/right split (Kailas in profile, friend seated facing the viewer) to stop beard and hat bleed, wan_res raised to 1280x704 for faces, hands and a bow, actions cut to single filmable gestures (no 'lips moving', the friend stays still). Shot 1a is a drift (push_in was in 5 of 9 glides), shot 10 a drift with a rear view over the shoulder so it differs from shot 2, shot 6 'lips slightly parted' for mouth garble, shot 5 hand positions fixed, shot 4 white silk sleeves. Declined: making shot 9 (the fish) a present-layer picture, because the words are the simile itself (R7) and the lint raises no L2 flip count; the owner may rule on it. The bible's formal line ends 'a fine old cashmere shawl' and will put a shawl on Kailas in shots 2, 4, 6, 8 and 10 while the shawl also lies on the chouki: root to strip or override it. The Parler/Flux title for the Wan start frame (now shot 3) should run 3 candidates. Owner grant 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): old shot 1 (0-6.4 s) is now 1a, the chouki on a plain white sheet (0-2.54 s, 'there on the chouki, his'), and 1b, a close-up of the cashmere shawl with an indigo and old-gold border on a white sheet (2.54-6.4 s, 'only precious shawl spread'), cut at the pause 2.43-2.64 s; breath_min 0.15 s (the pause is 0.21 s, the cap is 0.15). The split falls after 'তাঁহার' by an even-rate estimate with no word-level alignment, so the cut may sit up to about 1 s off its word; the shawl is moved out of 1a so the picture is never ahead of the words. Later shot numbers moved up by one; the peak is now shot 9 and plants shot 5.",
  "motifs": [
   "the lamp-lit mansion of Nayanjor (f01s001-f01s002), now only Kailas babu's imagined welcome, empty and waiting",
   "the old brass-bound chest of treasures (f01s002), opened again to bring out the gold plate",
@@ -12,7 +12,7 @@
     0,
     0
    ],
-   "subject": "a low wooden chouki seat in a whitewashed room with a fine old cashmere shawl spread smooth and square across its white sheet, a barred window beside it laying sharp midday light across the red-oxide floor",
+   "subject": "a low wooden chouki seat spread with a plain white sheet in a whitewashed room, a barred window beside it laying sharp midday light across the red-oxide floor",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -33,6 +33,28 @@
    "beats": [
     1,
     1
+   ],
+   "subject": "a fine old cashmere shawl with a plain woven border in indigo and old gold, spread smooth on a white sheet, in bright midday light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
    ],
    "subject": "Kailas babu stands at left in profile facing right, holding a blank sheet of paper at chest height with its blank back toward the camera; the disguised friend sits upright at right on a shawl-draped low chouki, facing the viewer, top hat on, in bright midday light",
    "framing": "medium shot",
@@ -55,8 +77,8 @@
   },
   {
    "beats": [
-    2,
-    2
+    3,
+    3
    ],
    "subject": "the old brass-bound wooden chest standing open in a corner of the whitewashed room, a gold plate gleaming on folded white cloth inside it, in bright midday light",
    "framing": "close-up",
@@ -77,8 +99,8 @@
   },
   {
    "beats": [
-    3,
-    3
+    4,
+    4
    ],
    "subject": "two thin aged hands in white silk sleeves holding out a gold plate on which lies a coiled necklace of blank-faced old gold mohur coins, the gold catching bright midday light",
    "framing": "close-up",
@@ -101,8 +123,8 @@
   },
   {
    "beats": [
-    4,
-    5
+    5,
+    6
    ],
    "subject": "Ganesh, a wiry old servant in a clean white dhoti, white shirt and white chadar, standing stiffly proud beside the chouki, a cut-glass and silver rose-water sprinkler held in his right hand against his chest, a small silver perfume box on his open left palm, in midday light",
    "framing": "medium shot",
@@ -126,8 +148,8 @@
   },
   {
    "beats": [
-    6,
-    6
+    7,
+    7
    ],
    "subject": "Kailas babu's lined face in a white pagri, brows drawn together in earnest regret, eyes lifted, lips slightly parted as if speaking, in soft midday light from the barred window",
    "framing": "close-up",
@@ -151,8 +173,8 @@
   },
   {
    "beats": [
-    7,
-    8
+    8,
+    9
    ],
    "subject": "the great columned courtyard of Nayanjor glowing with rows of clay lamps in warm gold, a white cloth runner laid from the arched gate to the hall, marigold garlands on the pillars, the courtyard empty and waiting",
    "framing": "wide",
@@ -175,8 +197,8 @@
   },
   {
    "beats": [
-    9,
-    11
+    10,
+    12
    ],
    "subject": "Kailas babu in his white jamajora and pagri standing in the middle of his whitewashed room, head lowered, arms hanging at his sides with palms turned slightly forward, the corner of the shawl-covered chouki at the frame edge, a soft pool of midday light from the barred window on his pagri",
    "framing": "medium shot",
@@ -197,13 +219,13 @@
     "music": "phrase"
    },
    "plants": [
-    4
+    5
    ]
   },
   {
    "beats": [
-    12,
-    12
+    13,
+    13
    ],
    "subject": "a small silver fish lying on dry cracked clay beside a tipped-over empty brass water pot, a few last drops glinting on its scales, in flat midday sunlight",
    "framing": "close-up",
@@ -225,8 +247,8 @@
   },
   {
    "beats": [
-    13,
-    13
+    14,
+    14
    ],
    "subject": "Kailas babu seen from behind in white jamajora and pagri, head dipped low, hands joined in front of him, the friend's top-hatted figure seated on the shawl-covered chouki beyond, in midday light from the barred window",
    "framing": "medium shot",
@@ -250,7 +272,119 @@
   }
  ],
  "peak": {
-  "shot": 8,
+  "shot": 9,
   "at": 41.8
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 2.42981,
+   "text": "সেখানে চৌকির উপরে তাঁহার",
+   "split": "pause",
+   "unit_key": "f01s021-001"
+  },
+  {
+   "start": 2.6425,
+   "end": 6.069,
+   "text": "একমাত্র বহুমূল্য শালটি পাতিয়া রাখিয়াছিলেন",
+   "split": "position",
+   "unit_key": "f01s021-001"
+  },
+  {
+   "start": 6.732,
+   "end": 13.87,
+   "text": "তাহারই উপর কৃত্রিম ছোটলাটকে বসাইয়া উর্দ্দুভাষায় এক অতি বিনীত সুদীর্ঘ বক্তৃতা পাঠ করিলেন,",
+   "split": "position",
+   "unit_key": "f01s021-001"
+  },
+  {
+   "start": 13.87,
+   "end": 19.006,
+   "text": "এবং নজরের স্বরূপে স্বর্ণ রেকাবীতে তাঁহাদের বহুকষ্টরক্ষিত",
+   "split": "pause",
+   "unit_key": "f01s021-002"
+  },
+  {
+   "start": 19.172,
+   "end": 22.605,
+   "text": "কুলক্রমাগত এক আস্‌রফির মালা ধরিলেন।",
+   "split": "position",
+   "unit_key": "f01s021-002"
+  },
+  {
+   "start": 22.605,
+   "end": 26.981,
+   "text": "প্রাচীন ভৃত্য গণেশ গোলাপপাশ এবং আতরদান লইয়া",
+   "split": "pause",
+   "unit_key": "f01s021-003"
+  },
+  {
+   "start": 27.278,
+   "end": 28.13,
+   "text": "উপস্থিত ছিল।",
+   "split": "position",
+   "unit_key": "f01s021-003"
+  },
+  {
+   "start": 29.044,
+   "end": 33.476,
+   "text": "কৈলাস বাবু বারম্বার আক্ষেপ করিতে লাগিলেন যে, তাঁহাদের নয়নজাড়ের",
+   "split": "pause",
+   "unit_key": "f01s021-004"
+  },
+  {
+   "start": 33.782,
+   "end": 36.011,
+   "text": "বাড়িতে হজুর বাহাদুরের পদধূলি",
+   "split": "position",
+   "unit_key": "f01s021-004"
+  },
+  {
+   "start": 36.163,
+   "end": 37.513,
+   "text": "পড়িলে তাঁহাদের",
+   "split": "position",
+   "unit_key": "f01s021-004"
+  },
+  {
+   "start": 37.825,
+   "end": 40.244,
+   "text": "যথাসাধ্য যথোচিত আতিথ্যের আয়োজন করিতে",
+   "split": "position",
+   "unit_key": "f01s021-004"
+  },
+  {
+   "start": 40.619,
+   "end": 41.0,
+   "text": "পারিতেন—",
+   "split": "position",
+   "unit_key": "f01s021-004"
+  },
+  {
+   "start": 41.0,
+   "end": 42.448,
+   "text": "কলিকাতায় তিনি প্রবাসী—",
+   "split": "pause",
+   "unit_key": "f01s021-005"
+  },
+  {
+   "start": 43.209,
+   "end": 47.088,
+   "text": "এখানে তিনি জলহীন মীনের ন্যায় সর্ব্ব বিষয়েই অক্ষম—",
+   "split": "pause",
+   "unit_key": "f01s021-005"
+  },
+  {
+   "start": 47.8,
+   "end": 48.285,
+   "text": "ইত্যাদি।",
+   "split": "pause",
+   "unit_key": "f01s021-005"
+  }
+ ],
+ "length_s": 50.285,
+ "breath_min": {
+  "seconds": 0.15,
+  "reason": "Owner, 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): cut on the measured pauses 2.42981-2.6425 s inside unpunctuated clauses, measured on voice/f01s021.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
  }
 }

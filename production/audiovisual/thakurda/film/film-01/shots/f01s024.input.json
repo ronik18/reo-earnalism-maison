@@ -1,6 +1,6 @@
 {
  "spine": "The narrator's laughter dies as he sees the blow he has dealt Kusum and her grandfather, and he slips out of the room in shame, asking what harm the old man's harmless pride ever did and why his own pride took so savage a shape.",
- "fidelity": "Checked against the scene text and the neighbouring texts (f01s022 ends with the hoax carried off, f01s023 with Kusum on the plank bed turning on the laughing narrator and hiding her face in her cloth, f01s025 with the narrator's lamplit reflection): the scene stays in the day of the hoax, midday light into low late-afternoon light, oil lamps not needed; the narrator appears in his bible dress, Kusum only with her face hidden, Kailas babu once, in the same jamajora and pagri as f01s023 (bible formal_when widened to f01s024 for this: the pride the narrator mocked, the same midday, no unmotivated change of dress); the friend and the peons are not drawn, only the carriage, a speck down the lane as in f01s023 shot 10; the 'kicked dog' is a simile and is drawn as an imagined shot between two dissolves; nothing carries lettering. Review fixes applied: shot 3 is now the old chest standing open and empty (the review found no chair in Kailas's room and the chest carries 'it had not entered my head' via the earlier full chest of f01s007); shot 4 is the crumpled sari end with a damp patch (no near-copy of f01s023's Kusum from behind); Wan shot 5 restated with the narrator's hand already on the door frame and Kusum bowed under her sari end, actions only shoulders and head, 1280x704 for his face; soft sobbing on shots 1, 4 and 5 so f01s023's sobbing is not cut to silence (shot 2 and 3 are silent, the house is elsewhere), lane ambience dropped from shot 7 (a sleeping lane, no flicker); shot 8 pipe coiled and still, no smoke (motif changed from f01s005); safe drawn with a plain unmarked door; flat on the opening close-up. Honest limits: beat 4 (11.4-18.1 s) has no 0.15 s pause at -38 dB and is left one shot for an owner breath_min decision (it shows the sari end for the whole 6.7 s until then); beat 5 (18.1-24.8 s) is the scene's one Wan shot; the peak moved from 38.0 s to 38.9 s (83.6 %, inside the window, shot 9 of 5.0 s), onto the estimated syllable position of 'প্রাণীকে' (the creature) with the sparrow in frame; the true turning point (the narrator's flight, 25-32 s) falls before the 70 % mark; the two layer flips of shots 6 and 7 inside 7.4 s are the simile's dissolves in and out.",
+ "fidelity": "Checked against the scene text and the neighbouring texts (f01s022 ends with the hoax carried off, f01s023 with Kusum on the plank bed turning on the laughing narrator and hiding her face in her cloth, f01s025 with the narrator's lamplit reflection): the scene stays in the day of the hoax, midday light into low late-afternoon light, oil lamps not needed; the narrator appears in his bible dress, Kusum only with her face hidden, Kailas babu once, in the same jamajora and pagri as f01s023 (bible formal_when widened to f01s024 for this: the pride the narrator mocked, the same midday, no unmotivated change of dress); the friend and the peons are not drawn, only the carriage, a speck down the lane as in f01s023 shot 10; the 'kicked dog' is a simile and is drawn as an imagined shot between two dissolves; nothing carries lettering. Review fixes applied: shot 3 is now the old chest standing open and empty (the review found no chair in Kailas's room and the chest carries 'it had not entered my head' via the earlier full chest of f01s007); shot 4 is the crumpled sari end with a damp patch; Wan shot 5 restated with the narrator's hand already on the door frame and Kusum bowed under her sari end, actions only shoulders and head, 1280x704 for his face; soft sobbing on shots 1, 4 and 5 so f01s023's sobbing is not cut to silence (shot 2 and 3 are silent, the house is elsewhere), lane ambience dropped from shot 7 (a sleeping lane, no flicker); shot 8 pipe coiled and still, no smoke (motif changed from f01s005); safe drawn with a plain unmarked door; flat on the opening close-up. R1: beat 4 (11.9-18.1 s) is cut in two at the measured pause 15.07-15.47 s on the owner's breath_min grant (5 Dec 2026, 0.15 s): shot 4 the crumpled sari end with a damp patch (\"on a very tender spot\"), shot 5 Kusum from behind, bowed under her sari end (\"I had struck a hard blow\"); the word position inside the split row was estimated at an even rate, so the pictures may sit up to about 1 s off their words. Shot 5 and the Wan shot 6 both show Kusum bowed under her sari end (back view close, then the room with the narrator at the door); accepted, the reviewer asked for the back view. Other limits: beat 6 (18.1-24.8 s) is the scene's one Wan shot; the peak moved from 38.0 s to 38.9 s (83.6 %, inside the window, shot 10 of 5.0 s), onto the estimated syllable position of 'প্রাণীকে' (the creature) with the sparrow in frame; the true turning point (the narrator's flight, 25-32 s) falls before the 70 % mark; the two layer flips of shots 7 and 8 inside 7.4 s are the simile's dissolves in and out.",
  "motifs": [
   "Kailas babu's brass hookah, white-sheeted chouki and whitewashed room (f01s005), now the picture of what the narrator wronged",
   "the narrator's iron safe and teak desk (f01s003, f01s005), now a looming shadow of his pride",
@@ -90,10 +90,11 @@
    "framing": "close-up",
    "motion": "glide",
    "camera": {
-    "move": "push_in",
-    "zoom": 0.04,
+    "move": "pull_out",
+    "zoom": -0.04,
     "pan_x": 0.0,
-    "ease": "both"
+    "ease": "both",
+    "zoom0": 1.17
    },
    "layer": "present",
    "transition_in": "cut",
@@ -109,6 +110,32 @@
    "beats": [
     5,
     5
+   ],
+   "subject": "Kusum seen from behind on the plank bed, her bowed head and shoulders under the end of her faded blue cotton sari drawn over her head, one bar of light on the cloth, in soft midday light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kusum"
+   ],
+   "sound": {
+    "sfx": [
+     "soft sobbing"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    6
    ],
    "subject": "the narrator, a handsome young Bengali gentleman in a cream panjabi, stands just inside the doorway of the small inner room, one hand resting on the door frame; across the room Kusum in her faded blue sari sits on the plank bed, head bowed low, the sari end drawn over her head; bars of midday light from the shuttered window cross the red-oxide floor",
    "framing": "medium shot",
@@ -133,8 +160,8 @@
   },
   {
    "beats": [
-    6,
-    7
+    7,
+    8
    ],
    "subject": "a lean brown stray dog slinking along the foot of a plastered wall with its tail tucked low and its head hanging, in flat midday light, a few loose stones on the dusty ground",
    "framing": "medium shot",
@@ -155,8 +182,8 @@
   },
   {
    "beats": [
-    8,
-    8
+    9,
+    9
    ],
    "subject": "the narrator, a handsome young Bengali gentleman, seen from behind slipping out through an arched lodging doorway into the bright lane, head bowed, his cream shawl drawn about his shoulders, in flat midday light",
    "framing": "medium shot",
@@ -180,8 +207,8 @@
   },
   {
    "beats": [
-    9,
-    9
+    10,
+    10
    ],
    "subject": "a brass hookah on its stand beside a low wooden chouki with a smooth white sheet, its long pipe coiled and still, the bowl cold, a shaft of midday light across the white sheet, everything neat",
    "framing": "close-up",
@@ -202,8 +229,8 @@
   },
   {
    "beats": [
-    10,
-    11
+    11,
+    12
    ],
    "subject": "Kailas babu in a white jamajora coat and pagri, thin and upright, seated on the low chouki of his whitewashed room with an easy proud lift of the chin and a gentle smile, a small sparrow perched on the iron-barred window sill beside him, in soft midday light",
    "framing": "medium shot",
@@ -226,13 +253,13 @@
     "music": "phrase"
    },
    "plants": [
-    8
+    9
    ]
   },
   {
    "beats": [
-    12,
-    12
+    13,
+    13
    ],
    "subject": "the narrator's heavy black iron safe with a plain smooth unmarked door standing shut beside a teak desk in his high-ceilinged room, a long dark shadow falling across the floor, in low late-afternoon light",
    "framing": "medium shot",
@@ -272,7 +299,112 @@
   }
  ],
  "peak": {
-  "shot": 9,
+  "shot": 10,
   "at": 38.9
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 3.157,
+   "text": "কোথায় গেল আমার হাস্যাবেগ!",
+   "split": "pause",
+   "unit_key": "f01s024-001"
+  },
+  {
+   "start": 3.157,
+   "end": 5.243,
+   "text": "আমি যে কাজটি করিয়াছি তাহার",
+   "split": "pause",
+   "unit_key": "f01s024-002"
+  },
+  {
+   "start": 5.616,
+   "end": 8.051,
+   "text": "মধ্যে কৌতুক ছাড়া আর যে কিছু ছিল এতক্ষণ",
+   "split": "position",
+   "unit_key": "f01s024-002"
+  },
+  {
+   "start": 8.956,
+   "end": 10.851,
+   "text": "তাহা আমার মাথায় আসে নাই—",
+   "split": "position",
+   "unit_key": "f01s024-002"
+  },
+  {
+   "start": 11.879,
+   "end": 15.07,
+   "text": "হঠাৎ দেখিলাম অত্যন্ত কোমল স্থানে",
+   "split": "pause",
+   "unit_key": "f01s024-002"
+  },
+  {
+   "start": 15.47,
+   "end": 18.057,
+   "text": "অত্যন্ত কঠিন আঘাত করিয়াছি;",
+   "split": "position",
+   "unit_key": "f01s024-002"
+  },
+  {
+   "start": 18.057,
+   "end": 24.502,
+   "text": "হঠাৎ আমার কৃত কার্য্যের বীভৎস নিষ্ঠুরতা আমার সম্মুখে দেদীপ্যমান হইয়া উঠিল—",
+   "split": "pause",
+   "unit_key": "f01s024-003"
+  },
+  {
+   "start": 25.112,
+   "end": 25.255,
+   "text": "লজ্জায়",
+   "split": "pause",
+   "unit_key": "f01s024-003"
+  },
+  {
+   "start": 25.422,
+   "end": 28.793,
+   "text": "এবং অনুতাপে পদাহত কুক্কুরের ন্যায় ঘর",
+   "split": "position",
+   "unit_key": "f01s024-003"
+  },
+  {
+   "start": 29.087,
+   "end": 32.202,
+   "text": "হইতে নিঃশব্দে বাহির হইয়া গেলাম।",
+   "split": "position",
+   "unit_key": "f01s024-003"
+  },
+  {
+   "start": 32.202,
+   "end": 35.557,
+   "text": "বৃদ্ধ আমার কাছে কি দোষ করিয়াছিল?",
+   "split": "pause",
+   "unit_key": "f01s024-004"
+  },
+  {
+   "start": 35.557,
+   "end": 36.201,
+   "text": "তাহার",
+   "split": "pause",
+   "unit_key": "f01s024-005"
+  },
+  {
+   "start": 36.372,
+   "end": 40.572,
+   "text": "নিরীহ অহঙ্কার ত কখন কোন প্রাণীকে আঘাত করে নাই।",
+   "split": "position",
+   "unit_key": "f01s024-005"
+  },
+  {
+   "start": 40.572,
+   "end": 44.572,
+   "text": "আমার অহঙ্কার কেন এমন হিংস্রমুর্ত্তি ধারণ করিল?",
+   "split": "pause",
+   "unit_key": "f01s024-006"
+  }
+ ],
+ "length_s": 46.572,
+ "breath_min": {
+  "seconds": 0.15,
+  "reason": "Owner, 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): cut on the measured pauses 15.07-15.47 s inside unpunctuated clauses, measured on voice/f01s024.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
  }
 }

@@ -1,6 +1,6 @@
 {
  "spine": "With the neighbours gone, the humbled narrator shyly offers himself as Kusum's husband, and the old man, weeping with joy, clasps him to his chest, admits for the first time that he is poor and that Nayanjor's honour is not lowered by the match, while the narrator remembers the plot he once laid against him.",
- "fidelity": "Checked against the scene text, f01s027's tail and f01s026-f01s027 as now planned: f01s027 ends on the empty chouki with cane stools pushed back, so shot 1 opens on the narrator at the threshold with low cane stools pushed out of line behind him; same soft morning light throughout (warm only at the peak balance), no flame, no lettering or numerals (the balance holds a faded garland and a bundle of plain cream paper, the desk sheet is blank); Kailas babu in everyday white (jamajora and pagri only as relics on the chest), the narrator in bible dress, Kusum never shown in person (her folded sari and bangles stand for her), no invented named persons; layers all present, the 'plotting' shot is the f01s017 desk as an object. Peak call: the embrace Wan shot (specs/peaks.json) is kept as the Wan beat because the embrace, the old man's joy and the 'আলিঙ্গন' words are the story's resolution, but its text lies at 22-34% of the scene, outside R3's 70-85% window; re-showing it later would break R7. The in-window peak is therefore the admission shot 11 ('Nayanjor's honour is not lowered', 50.1-55.8 s, 76%), planted by the balance (shot 3) and the empty hands (shot 10), with a 'brass chain settling' sfx on the mark; the stronger irony of 62.5-67.6 s (90-97%) is also outside. Applied from review: the Wan is 1280x704 with two single gestures (rise and clasp by about 19-21 s, then a joyful laugh), tears left to shot 7 where the text puts them (34-39 s); the old man sits on the edge of the chouki with the narrator seen from behind (no touching shown beyond the clasp, fall back to the rise only if it garbles); shot 3 balance pans hang low/high instead of sinking/rising; shot 5 one hand raised; shot 10 cropped to hands and knees; shot 12 is now the narrator's lowered face; shot 7 drifts; Kusum's sari is 'spare'; the marigold garland is not 'fresh'; 'low cane stools' used in f01s027 and here. Timing cautions: the words 'তাঁহার' (13 ms) and 'পূর্ব্বপুরুষদের' (79 ms) at 41.34-43.11 s are very short or soft and should be checked by ear; the 43.02 cut sits in the legal 42.92-43.11 breath; the ambience enters only for the last 1.7 s (its source, the lane beyond the doorway, is visible). Honest limit (owner breath_min needed): shot 1 holds 6.46 s; the 0.27 s dip at 2.67-2.94 s after 'সকলে উঠিয়া গেলে' is the real cut point (2.40-2.47 s is only a 0.06 s blip and 4.50-4.83 s has a voiced blip).",
+ "fidelity": "Checked against the scene text, f01s027's tail and f01s026-f01s027 as now planned: f01s027 ends on the empty chouki with cane stools pushed back, so shot 1 opens on the narrator at the threshold with low cane stools pushed out of line behind him; same soft morning light throughout (warm only at the peak balance), no flame, no lettering or numerals (the balance holds a faded garland and a bundle of plain cream paper, the desk sheet is blank); Kailas babu in everyday white (jamajora and pagri only as relics on the chest), the narrator in bible dress, Kusum never shown in person (her folded sari and bangles stand for her), no invented named persons; layers all present, the 'plotting' shot is the f01s017 desk as an object. Peak call: the embrace Wan shot (specs/peaks.json) is kept as the Wan beat because the embrace, the old man's joy and the 'আলিঙ্গন' words are the story's resolution, but its text lies at 22-34% of the scene, outside R3's 70-85% window; re-showing it later would break R7. The in-window peak is therefore the admission shot 11 ('Nayanjor's honour is not lowered', 50.1-55.8 s, 76%), planted by the balance (shot 3) and the empty hands (shot 10), with a 'brass chain settling' sfx on the mark; the stronger irony of 62.5-67.6 s (90-97%) is also outside. Applied from review: the Wan is 1280x704 with two single gestures (rise and clasp by about 19-21 s, then a joyful laugh), tears left to shot 7 where the text puts them (34-39 s); the old man sits on the edge of the chouki with the narrator seen from behind (no touching shown beyond the clasp, fall back to the rise only if it garbles); shot 3 balance pans hang low/high instead of sinking/rising; shot 5 one hand raised; shot 10 cropped to hands and knees; shot 12 is now the narrator's lowered face; shot 7 drifts; Kusum's sari is 'spare'; the marigold garland is not 'fresh'; 'low cane stools' used in f01s027 and here. Timing cautions: the words 'তাঁহার' (13 ms) and 'পূর্ব্বপুরুষদের' (79 ms) at 41.34-43.11 s are very short or soft and should be checked by ear; the 43.02 cut sits in the legal 42.92-43.11 breath; the ambience enters only for the last 1.7 s (its source, the lane beyond the doorway, is visible). Owner grant (5 Dec 2026, \"Grant breath_min for the open R1 stretches\"): breath_min 0.15 s (the cap; the pause is 0.27 s), cut on the measured dip 2.67-2.94 s after 'সকলে উঠিয়া গেলে', measured on voice/f01s028.wav with ffmpeg silencedetect at -30 dB (the 0.06 s blip at 2.40-2.47 s and the voiced blip at 4.50-4.83 s were not used). Shot 1 is split into 1 (0-2.80 s, the stools pushed out of line on the floor with a brass tumbler, the empty doorway, bridging from f01s027's emptied room; no people, no flame) and 2 (2.80-6.46 s, the narrator at the threshold as before). The row split is placed after 'গেলে' by the reviewer's reading and a syllable count (about 8.5 syllables into the line at roughly 4.9 syllables per second), not word-level alignment, so the cut may sit up to about 1 s off its word; check by ear. Shot numbers in the notes above are the pre-split numbers: every number from old 2 onward is now one higher (Wan 5, the balance 4, the level balance and peak 12 at 53.0 s, the empty hands 11, tail 16); the Wan (the embrace) and the peak shot are unchanged, plants now [4, 11].",
  "motifs": [
   "the brass balance (f01s003 garland sinking under Company paper; f01s005 resting level), now the garland sinks and then rests level against the narrator's cream shawl",
   "the narrator's teak desk where the plan was drawn up (f01s017), now with the plain sheet and pen put aside",
@@ -12,6 +12,28 @@
    "beats": [
     0,
     0
+   ],
+   "subject": "low cane stools pushed out of line on a red-oxide floor, a brass tumbler beside them, an empty doorway beyond, in soft morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    1
    ],
    "subject": "the narrator in his cream silk panjabi and cream shawl standing at the threshold of Kailas babu's whitewashed room, head bowed, eyes lowered, hands joined low at his waist, shy and humble, low cane stools pushed out of line on the red-oxide floor behind him, in soft morning light",
    "framing": "medium shot",
@@ -34,8 +56,8 @@
   },
   {
    "beats": [
-    1,
-    2
+    2,
+    3
    ],
    "subject": "Kailas babu's kind lined face in close-up, head tilted a little, white hair and white moustache, listening with gentle attention, in soft morning light",
    "framing": "close-up",
@@ -58,8 +80,8 @@
   },
   {
    "beats": [
-    3,
-    4
+    4,
+    5
    ],
    "subject": "an old brass balance on a teak desk, its left pan hanging low holding a faded gilded garland, its right pan hanging high holding a bundle of plain cream paper tied with red tape, in soft morning light",
    "framing": "close-up",
@@ -80,8 +102,8 @@
   },
   {
    "beats": [
-    5,
-    6
+    6,
+    7
    ],
    "subject": "Kailas babu seated on the edge of the low chouki divan, feet on the floor, in soft morning light; the narrator in cream silk panjabi standing close before him, seen from behind and a little to one side, head bowed, medium-close two-shot",
    "framing": "medium shot",
@@ -104,8 +126,8 @@
   },
   {
    "beats": [
-    7,
-    9
+    8,
+    10
    ],
    "subject": "Kailas babu standing with one hand raised, palm open, in delighted wonder, laughing and speaking, his white head tilted back a little, in soft morning light",
    "framing": "medium shot",
@@ -129,8 +151,8 @@
   },
   {
    "beats": [
-    10,
-    11
+    11,
+    12
    ],
    "subject": "a spare faded blue cotton sari with a narrow white border folded on a plank bed, a pair of thin glass bangles resting on top, a bar of soft light from a shuttered window across it",
    "framing": "close-up",
@@ -151,8 +173,8 @@
   },
   {
    "beats": [
-    12,
-    13
+    13,
+    14
    ],
    "subject": "Kailas babu's lined face in close-up, tears running down his cheeks into his white moustache while he smiles broadly, eyes shining, in soft morning light",
    "framing": "close-up",
@@ -175,8 +197,8 @@
   },
   {
    "beats": [
-    14,
-    17
+    15,
+    18
    ],
    "subject": "an old brass-bound wooden chest with its lid shut in the corner of a whitewashed room, a folded white silk jamajora coat and a white pagri resting on the lid, a faded gilded garland hanging on the wall above, in soft morning light",
    "framing": "medium shot",
@@ -198,8 +220,8 @@
   },
   {
    "beats": [
-    18,
-    18
+    19,
+    19
    ],
    "subject": "the narrator seen in profile standing with his head bowed and his cream shawl slipping from one shoulder, listening in humble silence, in soft morning light",
    "framing": "medium shot",
@@ -222,8 +244,8 @@
   },
   {
    "beats": [
-    19,
-    20
+    20,
+    21
    ],
    "subject": "two thin lined hands lying open and empty, palms up, on the knees of a spotless white dhoti, cropped to the hands and knees with no face in frame, in soft morning light",
    "framing": "close-up",
@@ -247,8 +269,8 @@
   },
   {
    "beats": [
-    21,
-    21
+    22,
+    22
    ],
    "subject": "the same old brass balance on a teak desk now resting level, a faded gilded garland in one pan and a folded plain cream silk shawl in the other, the pans even, in warm morning light",
    "framing": "close-up",
@@ -269,14 +291,14 @@
     "music": "phrase"
    },
    "plants": [
-    3,
-    10
+    4,
+    11
    ]
   },
   {
    "beats": [
-    22,
-    22
+    23,
+    23
    ],
    "subject": "the narrator's face in close-up, eyes cast down, a faint flush on his cheeks, lips pressed together, in soft morning light",
    "framing": "close-up",
@@ -299,8 +321,8 @@
   },
   {
    "beats": [
-    23,
-    23
+    24,
+    24
    ],
    "subject": "a teak desk with one sheet of plain blank paper, a brass inkpot and a reed pen laid down beside it, in soft morning light",
    "framing": "close-up",
@@ -321,8 +343,8 @@
   },
   {
    "beats": [
-    24,
-    25
+    25,
+    26
    ],
    "subject": "Kailas babu seated cross-legged on the low chouki divan, eyes closed, palms joined at his chest, a faint hopeful smile, in soft morning light",
    "framing": "medium shot",
@@ -367,7 +389,203 @@
   }
  ],
  "peak": {
-  "shot": 11,
+  "shot": 12,
   "at": 53.0
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 2.67,
+   "text": "সকলে উঠিয়া গেলে",
+   "split": "pause",
+   "unit_key": "f01s028-001"
+  },
+  {
+   "start": 2.94,
+   "end": 6.342,
+   "text": "আমি অত্যন্ত সলজ্জ মুখে দীনভাবে বৃদ্ধের নিকট একটি",
+   "split": "position",
+   "unit_key": "f01s028-001"
+  },
+  {
+   "start": 6.568,
+   "end": 8.07,
+   "text": "প্রস্তাব করিলাম।",
+   "split": "position",
+   "unit_key": "f01s028-001"
+  },
+  {
+   "start": 8.07,
+   "end": 8.974,
+   "text": "বলিলাম,",
+   "split": "pause",
+   "unit_key": "f01s028-002"
+  },
+  {
+   "start": 9.357,
+   "end": 14.471,
+   "text": "যদিও নয়নজোড়ের বাবুদের সহিত আমাদের বংশমর্যাদার তুলনাই হইতে পারে না",
+   "split": "pause",
+   "unit_key": "f01s028-002"
+  },
+  {
+   "start": 14.756,
+   "end": 15.03,
+   "text": "তথাপি—",
+   "split": "position",
+   "unit_key": "f01s028-002"
+  },
+  {
+   "start": 15.03,
+   "end": 15.724,
+   "text": "প্রস্তাবটা শেষ",
+   "split": "pause",
+   "unit_key": "f01s028-003"
+  },
+  {
+   "start": 16.762,
+   "end": 23.326,
+   "text": "হইবামাত্র বৃদ্ধ আমাকে বক্ষে আলিঙ্গন করিয়া ধরিলেন, এবং আনন্দবেগে বলিয়া উঠিলেন—",
+   "split": "position",
+   "unit_key": "f01s028-003"
+  },
+  {
+   "start": 24.083,
+   "end": 24.865,
+   "text": "আমি গরীব—",
+   "split": "pause",
+   "unit_key": "f01s028-003"
+  },
+  {
+   "start": 25.12,
+   "end": 27.24,
+   "text": "আমার যে এমন সৌভাগ্য হবে তা",
+   "split": "pause",
+   "unit_key": "f01s028-003"
+  },
+  {
+   "start": 27.461,
+   "end": 28.651,
+   "text": "আমি জানতুম ভাই—",
+   "split": "position",
+   "unit_key": "f01s028-003"
+  },
+  {
+   "start": 29.559,
+   "end": 31.551,
+   "text": "আমার কুসুম অনেক পুণ্য করেছে",
+   "split": "pause",
+   "unit_key": "f01s028-003"
+  },
+  {
+   "start": 32.104,
+   "end": 33.456,
+   "text": "তাই তুমি আজ ধরা দিলে!",
+   "split": "position",
+   "unit_key": "f01s028-003"
+  },
+  {
+   "start": 34.801,
+   "end": 36.147,
+   "text": "বলিতে বলিতে বৃদ্ধের",
+   "split": "pause",
+   "unit_key": "f01s028-004"
+  },
+  {
+   "start": 36.39,
+   "end": 39.411,
+   "text": "চক্ষু দিয়া জল পড়িতে লাগিল।",
+   "split": "position",
+   "unit_key": "f01s028-004"
+  },
+  {
+   "start": 39.411,
+   "end": 40.782,
+   "text": "বৃদ্ধ, আজ এই প্রথম,",
+   "split": "pause",
+   "unit_key": "f01s028-005"
+  },
+  {
+   "start": 41.344,
+   "end": 41.357,
+   "text": "তাঁহার",
+   "split": "position",
+   "unit_key": "f01s028-005"
+  },
+  {
+   "start": 41.57,
+   "end": 42.521,
+   "text": "মহিমান্বিত",
+   "split": "position",
+   "unit_key": "f01s028-005"
+  },
+  {
+   "start": 42.839,
+   "end": 42.918,
+   "text": "পূর্ব্বপুরুষদের",
+   "split": "position",
+   "unit_key": "f01s028-005"
+  },
+  {
+   "start": 43.112,
+   "end": 45.903,
+   "text": "প্রতি কর্ত্তব্য বিস্মৃত হইয়া স্বীকার",
+   "split": "position",
+   "unit_key": "f01s028-005"
+  },
+  {
+   "start": 46.447,
+   "end": 48.347,
+   "text": "করিলেন যে, তিনি গরীব,",
+   "split": "position",
+   "unit_key": "f01s028-005"
+  },
+  {
+   "start": 48.949,
+   "end": 49.713,
+   "text": "স্বীকার করিলেন যে,",
+   "split": "pause",
+   "unit_key": "f01s028-005"
+  },
+  {
+   "start": 50.502,
+   "end": 55.796,
+   "text": "আমাকে লাভ করিয়া নয়নজোড় বংশের গৌরব হানি হয় নাই।",
+   "split": "pause",
+   "unit_key": "f01s028-005"
+  },
+  {
+   "start": 55.796,
+   "end": 56.495,
+   "text": "আমি যখন বৃদ্ধকে",
+   "split": "pause",
+   "unit_key": "f01s028-006"
+  },
+  {
+   "start": 58.326,
+   "end": 62.0,
+   "text": "অপদস্থ করিবার জন্য চক্রান্ত করিতেছিলাম তখন",
+   "split": "position",
+   "unit_key": "f01s028-006"
+  },
+  {
+   "start": 62.547,
+   "end": 65.287,
+   "text": "বৃদ্ধ আমাকে পরম সৎপাত্র জানিয়া",
+   "split": "position",
+   "unit_key": "f01s028-006"
+  },
+  {
+   "start": 65.73,
+   "end": 67.601,
+   "text": "একান্তমনে কামনা করিতেছিলেন।",
+   "split": "position",
+   "unit_key": "f01s028-006"
+  }
+ ],
+ "length_s": 69.601,
+ "breath_min": {
+  "seconds": 0.15,
+  "reason": "Owner, 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): cut on the measured pauses 2.67-2.94 s inside unpunctuated clauses, measured on voice/f01s028.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
  }
 }

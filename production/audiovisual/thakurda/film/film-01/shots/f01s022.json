@@ -54,6 +54,31 @@
     {
       "n": 3,
       "start": 8.677,
+      "end": 11.339,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.03,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the disguised friend seated in side profile, the tall black silk top hat sitting square on his head, heavy black beard, stiff high white collar, black frock coat, in bright midday light",
+      "bible_refs": [
+        "friend"
+      ],
+      "sound": {
+        "vo": "স্থলে মাথায় টুপি না থাকিবার কথা",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 11.339,
       "end": 16.584,
       "framing": "close-up",
       "camera": {
@@ -70,7 +95,7 @@
         "friend"
       ],
       "sound": {
-        "vo": "স্থলে মাথায় টুপি না থাকিবার কথা কিন্তু আমার বন্ধু ধরা পড়িবার ভয়ে যথাসম্ভব আচ্ছন্ন থাকিবার চেষ্টায়",
+        "vo": "কিন্তু আমার বন্ধু ধরা পড়িবার ভয়ে যথাসম্ভব আচ্ছন্ন থাকিবার চেষ্টায়",
         "sfx": [],
         "music": "drone"
       },
@@ -78,7 +103,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 4,
+      "n": 5,
       "start": 16.584,
       "end": 18.618,
       "framing": "close-up",
@@ -104,9 +129,9 @@
       "transition_in": "cut"
     },
     {
-      "n": 5,
+      "n": 6,
       "start": 18.618,
-      "end": 27.227,
+      "end": 23.162,
       "framing": "medium shot",
       "camera": {
         "move": "pull_out",
@@ -123,7 +148,7 @@
         "kailas"
       ],
       "sound": {
-        "vo": "এবং তাঁহার গর্ব্বান্ধ প্রাচীন ভৃত্যটি ছাড়া আর সকলেই মুহূর্ত্তের মধ্যেই বাঙ্গালীর এই ছদ্মবেশ ধরিতে পারিত।",
+        "vo": "এবং তাঁহার গর্ব্বান্ধ প্রাচীন ভৃত্যটি ছাড়া আর সকলেই",
         "sfx": [],
         "music": "drone"
       },
@@ -131,7 +156,32 @@
       "transition_in": "cut"
     },
     {
-      "n": 6,
+      "n": 7,
+      "start": 23.162,
+      "end": 27.227,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "through an iron-barred window the sleeping noon lane, every shutter closed, a black carriage and two bay horses waiting at an arched doorway, a bare empty lane in flat white noon light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "মুহূর্ত্তের মধ্যেই বাঙ্গালীর এই ছদ্মবেশ ধরিতে পারিত।",
+        "sfx": [
+          "horse stamp and harness"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 8,
       "start": 27.227,
       "end": 31.628,
       "framing": "medium shot",
@@ -157,7 +207,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 7,
+      "n": 9,
       "start": 31.628,
       "end": 36.769,
       "framing": "close-up",
@@ -180,7 +230,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 8,
+      "n": 10,
       "start": 36.769,
       "end": 38.348,
       "framing": "close-up",
@@ -203,7 +253,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 9,
+      "n": 11,
       "start": 38.348,
       "end": 45.542,
       "framing": "wide",
@@ -230,8 +280,8 @@
       "layer": "present",
       "transition_in": "cut",
       "plants": [
-        7,
-        8
+        9,
+        10
       ],
       "actions": [
         "The two peons walk out of the arched doorway one behind the other toward the waiting carriage, the front one carrying a folded shawl with a gold plate laid flat on top, the second one a rose-water sprinkler and a small silver perfume box",
@@ -239,7 +289,7 @@
       ]
     },
     {
-      "n": 10,
+      "n": 12,
       "start": 45.542,
       "end": 49.463,
       "framing": "medium shot",
@@ -267,7 +317,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 11,
+      "n": 13,
       "start": 49.463,
       "end": 53.366,
       "framing": "medium shot",
@@ -294,7 +344,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 12,
+      "n": 14,
       "start": 53.366,
       "end": 59.263,
       "framing": "close-up",
@@ -319,7 +369,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 13,
+      "n": 15,
       "start": 59.263,
       "end": 60.963,
       "framing": "wide",
@@ -344,7 +394,7 @@
     }
   ],
   "peak": {
-    "shot": 9,
+    "shot": 11,
     "at": 45.4
   },
   "motifs": [
@@ -352,10 +402,14 @@
     "the gold plate with the old gold mohur necklace and the brass-bound chest's treasures (f01s002, f01s021), now carried off",
     "the narrator's cream panjabi (f01s003-f01s005) shown only in part while he hides"
   ],
-  "fidelity": "Checked against the scene text, f01s021 (the shawl on the chouki, the gold plate and necklace, Ganesh with the sprinkler and perfume box; Kailas in formal dress) and f01s023's first line (the narrator runs to a far room): the friend keeps his tall hat on in every shot and is shown only as the bible describes; Kailas and Ganesh are the only two shown trusting him; the peons are seen from behind or as hands only (a pair, no face, no anchor needed); the narrator is not seen in the front room, only through a door gap (POV) and as a torso in his cream panjabi; the objects taken are the ones set out in f01s021 (shawl, plate with necklace, sprinkler, perfume box), so the chouki ends bare; midday light throughout; no lettering. Changed after review: shot 5 Ganesh now holds the sprinkler and perfume box as in f01s021 (the text takes them from his hand in shot 9); Wan shot 9 (wan_res 1280x704, peons carrying the shawl-and-plate bundle and the sprinkler and box, then the front peon holds it out over the carriage seat while a horse shakes its head, no placing or touching) names the black carriage and two bay horses of f01s020; peak moved from 44.0 to 45.4 s (74.5%) so it falls inside the clip and in the measured 0.43 s silence after 'তুলিয়া দিল—', plants now shots 7 and 8; Kailas's 'custom' line (47.6-49.5) is the better dramatic beat but its shot is 3.9 s (the planner cuts at the pause midpoint, a 49.55 cut would give 4.06 s, an owner/root override), so the peak stays on the Wan loot; Kailas is not added to the Wan frame (a third figure with a second bible line would break the prompt budget), his face is carried by shot 10, now a three-quarter relieved nod instead of a third back view; shots 7 and 8 fixed for lettering (blank-faced coins) and invented 'red-cuffs' (white sleeves, red sash) and the floating shawl (now sliding off the chouki); shot 1 low three-quarter angle against f01s021's frame; shot 4 shows a tall hat at the edge of the frame because his face arrives 1.4 s before his name; shot 13 pull_out (was a second push_in); noon hush bed carried on shots 9-11. Open R1: shots 3 (7.9 s) and 5 (8.6 s) need a breath_min for this scene; see the root report.",
+  "fidelity": "Checked against the scene text, f01s021 (the shawl on the chouki, the gold plate and necklace, Ganesh with the sprinkler and perfume box; Kailas in formal dress) and f01s023's first line (the narrator runs to a far room): the friend keeps his tall hat on in every shot and is shown only as the bible describes; Kailas and Ganesh are the only two shown trusting him; the peons are seen from behind or as hands only (a pair, no face, no anchor needed); the narrator is not seen in the front room, only through a door gap (POV) and as a torso in his cream panjabi; the objects taken are the ones set out in f01s021 (shawl, plate with necklace, sprinkler, perfume box), so the chouki ends bare; midday light throughout; no lettering. Changed after review: shot 5 Ganesh now holds the sprinkler and perfume box as in f01s021 (the text takes them from his hand in shot 9); Wan shot 9 (wan_res 1280x704, peons carrying the shawl-and-plate bundle and the sprinkler and box, then the front peon holds it out over the carriage seat while a horse shakes its head, no placing or touching) names the black carriage and two bay horses of f01s020; peak moved from 44.0 to 45.4 s (74.5%) so it falls inside the clip and in the measured 0.43 s silence after 'তুলিয়া দিল—', plants now shots 7 and 8; Kailas's 'custom' line (47.6-49.5) is the better dramatic beat but its shot is 3.9 s (the planner cuts at the pause midpoint, a 49.55 cut would give 4.06 s, an owner/root override), so the peak stays on the Wan loot; Kailas is not added to the Wan frame (a third figure with a second bible line would break the prompt budget), his face is carried by shot 10, now a three-quarter relieved nod instead of a third back view; shots 7 and 8 fixed for lettering (blank-faced coins) and invented 'red-cuffs' (white sleeves, red sash) and the floating shawl (now sliding off the chouki); shot 1 low three-quarter angle against f01s021's frame; shot 4 shows a tall hat at the edge of the frame because his face arrives 1.4 s before his name; shot 13 pull_out (was a second push_in); noon hush bed carried on shots 9-11. Former open R1 shots 3 (7.9 s) and 5 (8.6 s) are now split, see the grant line below; shot numbers after 3 moved by the splits (the Wan clip is shot 11, the peak plants shots 9 and 10). Owner grant 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): breath_min 0.15 s for both cuts, measured on voice/f01s022.wav with silencedetect -30 dB at 11.24-11.44 s (0.20 s) and 23.08-23.25 s (0.17 s). 3a is the tall top hat on the friend's head, bearded, high white collar (8.76-11.34 s, 'in such a place no hat on the head by custom'), 3b the nervous eyes (11.34-16.5 s, 'but my friend, for fear of being caught, tried to stay hidden'); 5a is Ganesh and Kailas as before (18.73-23.16 s, 'except Kailas babu and his proud old servant'), 5b the sleeping noon lane through the iron-barred window with the carriage waiting (23.16-26.77 s, 'everyone else would catch the disguise at once'; 'nobody in sight' rewritten as 'a bare empty lane'). The row texts are split by the helper's even-rate position estimate and both splits fall on clause seams, but there is no word-level alignment, so the cuts may sit up to about 1 s off their words; 5b carries a horse stamp and harness sfx for the visible horses only.",
+  "breath_min": {
+    "seconds": 0.15,
+    "reason": "Owner, 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): cut on the measured pauses 11.2388-11.4391 s, 23.0775-23.2457 s inside unpunctuated clauses, measured on voice/f01s022.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
   "speech_end": 58.963,
   "compute": {
-    "stills": 13,
+    "stills": 15,
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 1.2

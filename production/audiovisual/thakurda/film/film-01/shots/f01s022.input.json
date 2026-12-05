@@ -1,6 +1,6 @@
 {
  "spine": "The disguised friend nods gravely in his top hat for ten minutes, then rises, and the peons carry the shawl, the gold plate, the sprinkler and the perfume box out to his carriage while Kailas babu takes it for the Lieutenant-Governor's custom and the narrator, hidden in a side room, nearly bursts with suppressed laughter.",
- "fidelity": "Checked against the scene text, f01s021 (the shawl on the chouki, the gold plate and necklace, Ganesh with the sprinkler and perfume box; Kailas in formal dress) and f01s023's first line (the narrator runs to a far room): the friend keeps his tall hat on in every shot and is shown only as the bible describes; Kailas and Ganesh are the only two shown trusting him; the peons are seen from behind or as hands only (a pair, no face, no anchor needed); the narrator is not seen in the front room, only through a door gap (POV) and as a torso in his cream panjabi; the objects taken are the ones set out in f01s021 (shawl, plate with necklace, sprinkler, perfume box), so the chouki ends bare; midday light throughout; no lettering. Changed after review: shot 5 Ganesh now holds the sprinkler and perfume box as in f01s021 (the text takes them from his hand in shot 9); Wan shot 9 (wan_res 1280x704, peons carrying the shawl-and-plate bundle and the sprinkler and box, then the front peon holds it out over the carriage seat while a horse shakes its head, no placing or touching) names the black carriage and two bay horses of f01s020; peak moved from 44.0 to 45.4 s (74.5%) so it falls inside the clip and in the measured 0.43 s silence after 'তুলিয়া দিল—', plants now shots 7 and 8; Kailas's 'custom' line (47.6-49.5) is the better dramatic beat but its shot is 3.9 s (the planner cuts at the pause midpoint, a 49.55 cut would give 4.06 s, an owner/root override), so the peak stays on the Wan loot; Kailas is not added to the Wan frame (a third figure with a second bible line would break the prompt budget), his face is carried by shot 10, now a three-quarter relieved nod instead of a third back view; shots 7 and 8 fixed for lettering (blank-faced coins) and invented 'red-cuffs' (white sleeves, red sash) and the floating shawl (now sliding off the chouki); shot 1 low three-quarter angle against f01s021's frame; shot 4 shows a tall hat at the edge of the frame because his face arrives 1.4 s before his name; shot 13 pull_out (was a second push_in); noon hush bed carried on shots 9-11. Open R1: shots 3 (7.9 s) and 5 (8.6 s) need a breath_min for this scene; see the root report.",
+ "fidelity": "Checked against the scene text, f01s021 (the shawl on the chouki, the gold plate and necklace, Ganesh with the sprinkler and perfume box; Kailas in formal dress) and f01s023's first line (the narrator runs to a far room): the friend keeps his tall hat on in every shot and is shown only as the bible describes; Kailas and Ganesh are the only two shown trusting him; the peons are seen from behind or as hands only (a pair, no face, no anchor needed); the narrator is not seen in the front room, only through a door gap (POV) and as a torso in his cream panjabi; the objects taken are the ones set out in f01s021 (shawl, plate with necklace, sprinkler, perfume box), so the chouki ends bare; midday light throughout; no lettering. Changed after review: shot 5 Ganesh now holds the sprinkler and perfume box as in f01s021 (the text takes them from his hand in shot 9); Wan shot 9 (wan_res 1280x704, peons carrying the shawl-and-plate bundle and the sprinkler and box, then the front peon holds it out over the carriage seat while a horse shakes its head, no placing or touching) names the black carriage and two bay horses of f01s020; peak moved from 44.0 to 45.4 s (74.5%) so it falls inside the clip and in the measured 0.43 s silence after 'তুলিয়া দিল—', plants now shots 7 and 8; Kailas's 'custom' line (47.6-49.5) is the better dramatic beat but its shot is 3.9 s (the planner cuts at the pause midpoint, a 49.55 cut would give 4.06 s, an owner/root override), so the peak stays on the Wan loot; Kailas is not added to the Wan frame (a third figure with a second bible line would break the prompt budget), his face is carried by shot 10, now a three-quarter relieved nod instead of a third back view; shots 7 and 8 fixed for lettering (blank-faced coins) and invented 'red-cuffs' (white sleeves, red sash) and the floating shawl (now sliding off the chouki); shot 1 low three-quarter angle against f01s021's frame; shot 4 shows a tall hat at the edge of the frame because his face arrives 1.4 s before his name; shot 13 pull_out (was a second push_in); noon hush bed carried on shots 9-11. Former open R1 shots 3 (7.9 s) and 5 (8.6 s) are now split, see the grant line below; shot numbers after 3 moved by the splits (the Wan clip is shot 11, the peak plants shots 9 and 10). Owner grant 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): breath_min 0.15 s for both cuts, measured on voice/f01s022.wav with silencedetect -30 dB at 11.24-11.44 s (0.20 s) and 23.08-23.25 s (0.17 s). 3a is the tall top hat on the friend's head, bearded, high white collar (8.76-11.34 s, 'in such a place no hat on the head by custom'), 3b the nervous eyes (11.34-16.5 s, 'but my friend, for fear of being caught, tried to stay hidden'); 5a is Ganesh and Kailas as before (18.73-23.16 s, 'except Kailas babu and his proud old servant'), 5b the sleeping noon lane through the iron-barred window with the carriage waiting (23.16-26.77 s, 'everyone else would catch the disguise at once'; 'nobody in sight' rewritten as 'a bare empty lane'). The row texts are split by the helper's even-rate position estimate and both splits fall on clause seams, but there is no word-level alignment, so the cuts may sit up to about 1 s off their words; 5b carries a horse stamp and harness sfx for the visible horses only.",
  "motifs": [
   "Kailas babu's low chouki divan with its white sheet (f01s005), now stripped of the shawl and left bare",
   "the gold plate with the old gold mohur necklace and the brass-bound chest's treasures (f01s002, f01s021), now carried off",
@@ -58,6 +58,30 @@
     3,
     3
    ],
+   "subject": "the disguised friend seated in side profile, the tall black silk top hat sitting square on his head, heavy black beard, stiff high white collar, black frock coat, in bright midday light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.03,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "friend"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
    "subject": "the eyes of the disguised friend cast sideways nervously beneath the shadowed brim of his tall black top hat, full black beard, stiff high white collar, in bright midday light",
    "framing": "close-up",
    "motion": "glide",
@@ -80,8 +104,8 @@
   },
   {
    "beats": [
-    4,
-    5
+    5,
+    6
    ],
    "subject": "Kailas babu's lined face in a white pagri, shining with reverent delight, eyes bright and trusting, looking up at his guest, a tall black top hat at the edge of the frame, in midday light",
    "framing": "close-up",
@@ -105,8 +129,8 @@
   },
   {
    "beats": [
-    6,
-    6
+    7,
+    7
    ],
    "subject": "Ganesh, a wiry old servant in a clean white dhoti and shirt, a cut-glass and silver rose-water sprinkler in his right hand against his chest and a small silver perfume box in his left, chin lifted proudly, standing at attention behind Kailas babu in his white jamajora and pagri, who bows with joined palms, in midday light",
    "framing": "medium shot",
@@ -131,8 +155,32 @@
   },
   {
    "beats": [
-    7,
-    7
+    8,
+    8
+   ],
+   "subject": "through an iron-barred window the sleeping noon lane, every shutter closed, a black carriage and two bay horses waiting at an arched doorway, a bare empty lane in flat white noon light",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "horse stamp and harness"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    9
    ],
    "subject": "the disguised friend rising stiffly from the shawl-covered chouki in his tall black top hat, the shawl rumpled beneath and behind him, Kailas babu in white jamajora and pagri bowing at one side, in bright midday light",
    "framing": "medium shot",
@@ -156,8 +204,8 @@
   },
   {
    "beats": [
-    8,
-    8
+    10,
+    10
    ],
    "subject": "a gold plate with a coiled necklace of blank-faced old gold coins, lifted from the chouki by two hands in long white tunic sleeves, a red sash at the waist, in bright midday light",
    "framing": "close-up",
@@ -178,8 +226,8 @@
   },
   {
    "beats": [
-    9,
-    9
+    11,
+    11
    ],
    "subject": "a fine old cashmere shawl with a woven paisley border sliding from the corner of the chouki, its folds falling toward the red floor, the bare white sheet beneath, in bright midday light",
    "framing": "close-up",
@@ -200,8 +248,8 @@
   },
   {
    "beats": [
-    10,
-    10
+    12,
+    12
    ],
    "subject": "two liveried peons in red turbans and long white tunics with red sashes, seen from behind at the arched doorway of a lodging, one behind the other, the front one carrying a folded shawl with a gold plate laid flat on top, the second a rose-water sprinkler and a small silver perfume box, a glossy black carriage with two bay horses waiting in the sunlit lane beyond",
    "framing": "wide",
@@ -224,14 +272,14 @@
     "The front peon bends forward at the carriage step holding the bundle out over its seat; the second peon waits one pace behind; one of the two bay horses shakes its head"
    ],
    "plants": [
-    7,
-    8
+    9,
+    10
    ]
   },
   {
    "beats": [
-    11,
-    13
+    13,
+    15
    ],
    "subject": "Kailas babu in three-quarter profile at the arched doorway, his lined face calm and relieved, a slow nod of understanding, joined palms at his chest, the bright sunlit lane soft behind him",
    "framing": "medium shot",
@@ -257,8 +305,8 @@
   },
   {
    "beats": [
-    14,
-    14
+    16,
+    16
    ],
    "subject": "a narrow slit of a half-open wooden door seen from a dim side room, a sliver of the bright sunlit front room beyond with Kailas babu small in white at the far doorway",
    "framing": "medium shot",
@@ -283,8 +331,8 @@
   },
   {
    "beats": [
-    15,
-    15
+    17,
+    17
    ],
    "subject": "a young man's side in a cream silk panjabi, one hand pressed hard against his ribs, the fabric wrinkling as his shoulders shake with silent laughter, in the cool shade of a side room",
    "framing": "close-up",
@@ -327,7 +375,140 @@
   }
  ],
  "peak": {
-  "shot": 9,
+  "shot": 11,
   "at": 45.4
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 5.692,
+   "text": "আমার বন্ধু দীর্ঘ হ্যাট্‌ সমেত অত্যন্ত গম্ভীরভাবে মাথা নাড়িতে",
+   "split": "pause",
+   "unit_key": "f01s022-001"
+  },
+  {
+   "start": 6.258,
+   "end": 6.61,
+   "text": "লাগিলেন।",
+   "split": "position",
+   "unit_key": "f01s022-001"
+  },
+  {
+   "start": 6.61,
+   "end": 8.592,
+   "text": "ইংরাজ কায়দা-অনুসারে এরূপ",
+   "split": "pause",
+   "unit_key": "f01s022-002"
+  },
+  {
+   "start": 8.761,
+   "end": 11.2388,
+   "text": "স্থলে মাথায় টুপি না থাকিবার কথা",
+   "split": "position",
+   "unit_key": "f01s022-002"
+  },
+  {
+   "start": 11.4391,
+   "end": 16.504,
+   "text": "কিন্তু আমার বন্ধু ধরা পড়িবার ভয়ে যথাসম্ভব আচ্ছন্ন থাকিবার চেষ্টায়",
+   "split": "position",
+   "unit_key": "f01s022-002"
+  },
+  {
+   "start": 16.665,
+   "end": 17.95,
+   "text": "টুপি খোলেন নাই।",
+   "split": "position",
+   "unit_key": "f01s022-002"
+  },
+  {
+   "start": 17.95,
+   "end": 18.502,
+   "text": "কৈলাসবাবু",
+   "split": "pause",
+   "unit_key": "f01s022-003"
+  },
+  {
+   "start": 18.734,
+   "end": 23.0775,
+   "text": "এবং তাঁহার গর্ব্বান্ধ প্রাচীন ভৃত্যটি ছাড়া আর সকলেই",
+   "split": "position",
+   "unit_key": "f01s022-003"
+  },
+  {
+   "start": 23.2457,
+   "end": 26.77,
+   "text": "মুহূর্ত্তের মধ্যেই বাঙ্গালীর এই ছদ্মবেশ ধরিতে পারিত।",
+   "split": "position",
+   "unit_key": "f01s022-003"
+  },
+  {
+   "start": 27.683,
+   "end": 31.521,
+   "text": "দশমিনিট কাল ঘাড় নাড়িয়া আমার বন্ধু গাত্রোত্থান করিলেন",
+   "split": "pause",
+   "unit_key": "f01s022-004"
+  },
+  {
+   "start": 31.735,
+   "end": 36.613,
+   "text": "এবং পূর্ব্বশিক্ষামত চাপ্‌রাসিগণ সোনার রেকাবীসুদ্ধ আসরফির মালা,",
+   "split": "position",
+   "unit_key": "f01s022-004"
+  },
+  {
+   "start": 36.924,
+   "end": 38.348,
+   "text": "চৌকি হইতে সেই শাল,",
+   "split": "pause",
+   "unit_key": "f01s022-004"
+  },
+  {
+   "start": 38.348,
+   "end": 45.326,
+   "text": "এবং ভৃত্যের হাত হইতে গোলাপপাশ এবং আতরদান সংগ্রহ করিয়া ছদ্মবেশীর গাড়িতে তুলিয়া দিল—",
+   "split": "pause",
+   "unit_key": "f01s022-005"
+  },
+  {
+   "start": 45.758,
+   "end": 45.983,
+   "text": "কৈলাস",
+   "split": "pause",
+   "unit_key": "f01s022-005"
+  },
+  {
+   "start": 46.171,
+   "end": 47.328,
+   "text": "বাবু বুঝিলেন",
+   "split": "position",
+   "unit_key": "f01s022-005"
+  },
+  {
+   "start": 47.631,
+   "end": 49.463,
+   "text": "ইহাই ছোটলাটের প্রথা।",
+   "split": "position",
+   "unit_key": "f01s022-005"
+  },
+  {
+   "start": 49.463,
+   "end": 53.257,
+   "text": "আমি গোপনে এক পাশের ঘরে লুকাইয়া দেখিতেছিলাম",
+   "split": "pause",
+   "unit_key": "f01s022-006"
+  },
+  {
+   "start": 53.475,
+   "end": 58.963,
+   "text": "এবং রুদ্ধ হাস্যবেগে আমার পঞ্জর বিদীর্ণ হইবার উপক্রম হইতেছিল।",
+   "split": "position",
+   "unit_key": "f01s022-006"
+  }
+ ],
+ "length_s": 60.963,
+ "breath_min": {
+  "seconds": 0.15,
+  "reason": "Owner, 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): cut on the measured pauses 11.2388-11.4391 s, 23.0775-23.2457 s inside unpunctuated clauses, measured on voice/f01s022.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
  }
 }

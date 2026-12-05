@@ -6,6 +6,29 @@
     {
       "n": 1,
       "start": 0.0,
+      "end": 2.805,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "low cane stools pushed out of line on a red-oxide floor, a brass tumbler beside them, an empty doorway beyond, in soft morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "সকলে উঠিয়া গেলে",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 2.805,
       "end": 6.455,
       "framing": "medium shot",
       "camera": {
@@ -21,7 +44,7 @@
         "narrator"
       ],
       "sound": {
-        "vo": "সকলে উঠিয়া গেলে আমি অত্যন্ত সলজ্জ মুখে দীনভাবে বৃদ্ধের নিকট একটি",
+        "vo": "আমি অত্যন্ত সলজ্জ মুখে দীনভাবে বৃদ্ধের নিকট একটি",
         "sfx": [],
         "music": "drone"
       },
@@ -29,7 +52,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 2,
+      "n": 3,
       "start": 6.455,
       "end": 9.165,
       "framing": "close-up",
@@ -54,7 +77,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 3,
+      "n": 4,
       "start": 9.165,
       "end": 15.03,
       "framing": "close-up",
@@ -77,7 +100,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 4,
+      "n": 5,
       "start": 15.03,
       "end": 23.704,
       "framing": "medium shot",
@@ -107,7 +130,7 @@
       ]
     },
     {
-      "n": 5,
+      "n": 6,
       "start": 23.704,
       "end": 29.105,
       "framing": "medium shot",
@@ -133,7 +156,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 6,
+      "n": 7,
       "start": 29.105,
       "end": 34.129,
       "framing": "close-up",
@@ -156,7 +179,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 7,
+      "n": 8,
       "start": 34.129,
       "end": 39.411,
       "framing": "close-up",
@@ -181,7 +204,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 8,
+      "n": 9,
       "start": 39.411,
       "end": 43.015,
       "framing": "medium shot",
@@ -205,7 +228,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 9,
+      "n": 10,
       "start": 43.015,
       "end": 46.175,
       "framing": "medium shot",
@@ -230,7 +253,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 10,
+      "n": 11,
       "start": 46.175,
       "end": 50.108,
       "framing": "close-up",
@@ -256,7 +279,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 11,
+      "n": 12,
       "start": 50.108,
       "end": 55.796,
       "framing": "close-up",
@@ -280,12 +303,12 @@
       "layer": "present",
       "transition_in": "cut",
       "plants": [
-        3,
-        10
+        4,
+        11
       ]
     },
     {
-      "n": 12,
+      "n": 13,
       "start": 55.796,
       "end": 57.41,
       "framing": "close-up",
@@ -310,7 +333,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 13,
+      "n": 14,
       "start": 57.41,
       "end": 62.273,
       "framing": "close-up",
@@ -333,7 +356,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 14,
+      "n": 15,
       "start": 62.273,
       "end": 67.901,
       "framing": "medium shot",
@@ -359,7 +382,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 15,
+      "n": 16,
       "start": 67.901,
       "end": 69.601,
       "framing": "medium shot",
@@ -385,7 +408,7 @@
     }
   ],
   "peak": {
-    "shot": 11,
+    "shot": 12,
     "at": 53.0
   },
   "motifs": [
@@ -394,10 +417,14 @@
     "Kailas babu's arched lodging doorway (f01s005 tail, empty), now hung with a marigold garland",
     "the old brass-bound chest with the finery of Nayanjor (f01s007), now closed and quiet"
   ],
-  "fidelity": "Checked against the scene text, f01s027's tail and f01s026-f01s027 as now planned: f01s027 ends on the empty chouki with cane stools pushed back, so shot 1 opens on the narrator at the threshold with low cane stools pushed out of line behind him; same soft morning light throughout (warm only at the peak balance), no flame, no lettering or numerals (the balance holds a faded garland and a bundle of plain cream paper, the desk sheet is blank); Kailas babu in everyday white (jamajora and pagri only as relics on the chest), the narrator in bible dress, Kusum never shown in person (her folded sari and bangles stand for her), no invented named persons; layers all present, the 'plotting' shot is the f01s017 desk as an object. Peak call: the embrace Wan shot (specs/peaks.json) is kept as the Wan beat because the embrace, the old man's joy and the 'আলিঙ্গন' words are the story's resolution, but its text lies at 22-34% of the scene, outside R3's 70-85% window; re-showing it later would break R7. The in-window peak is therefore the admission shot 11 ('Nayanjor's honour is not lowered', 50.1-55.8 s, 76%), planted by the balance (shot 3) and the empty hands (shot 10), with a 'brass chain settling' sfx on the mark; the stronger irony of 62.5-67.6 s (90-97%) is also outside. Applied from review: the Wan is 1280x704 with two single gestures (rise and clasp by about 19-21 s, then a joyful laugh), tears left to shot 7 where the text puts them (34-39 s); the old man sits on the edge of the chouki with the narrator seen from behind (no touching shown beyond the clasp, fall back to the rise only if it garbles); shot 3 balance pans hang low/high instead of sinking/rising; shot 5 one hand raised; shot 10 cropped to hands and knees; shot 12 is now the narrator's lowered face; shot 7 drifts; Kusum's sari is 'spare'; the marigold garland is not 'fresh'; 'low cane stools' used in f01s027 and here. Timing cautions: the words 'তাঁহার' (13 ms) and 'পূর্ব্বপুরুষদের' (79 ms) at 41.34-43.11 s are very short or soft and should be checked by ear; the 43.02 cut sits in the legal 42.92-43.11 breath; the ambience enters only for the last 1.7 s (its source, the lane beyond the doorway, is visible). Honest limit (owner breath_min needed): shot 1 holds 6.46 s; the 0.27 s dip at 2.67-2.94 s after 'সকলে উঠিয়া গেলে' is the real cut point (2.40-2.47 s is only a 0.06 s blip and 4.50-4.83 s has a voiced blip).",
+  "fidelity": "Checked against the scene text, f01s027's tail and f01s026-f01s027 as now planned: f01s027 ends on the empty chouki with cane stools pushed back, so shot 1 opens on the narrator at the threshold with low cane stools pushed out of line behind him; same soft morning light throughout (warm only at the peak balance), no flame, no lettering or numerals (the balance holds a faded garland and a bundle of plain cream paper, the desk sheet is blank); Kailas babu in everyday white (jamajora and pagri only as relics on the chest), the narrator in bible dress, Kusum never shown in person (her folded sari and bangles stand for her), no invented named persons; layers all present, the 'plotting' shot is the f01s017 desk as an object. Peak call: the embrace Wan shot (specs/peaks.json) is kept as the Wan beat because the embrace, the old man's joy and the 'আলিঙ্গন' words are the story's resolution, but its text lies at 22-34% of the scene, outside R3's 70-85% window; re-showing it later would break R7. The in-window peak is therefore the admission shot 11 ('Nayanjor's honour is not lowered', 50.1-55.8 s, 76%), planted by the balance (shot 3) and the empty hands (shot 10), with a 'brass chain settling' sfx on the mark; the stronger irony of 62.5-67.6 s (90-97%) is also outside. Applied from review: the Wan is 1280x704 with two single gestures (rise and clasp by about 19-21 s, then a joyful laugh), tears left to shot 7 where the text puts them (34-39 s); the old man sits on the edge of the chouki with the narrator seen from behind (no touching shown beyond the clasp, fall back to the rise only if it garbles); shot 3 balance pans hang low/high instead of sinking/rising; shot 5 one hand raised; shot 10 cropped to hands and knees; shot 12 is now the narrator's lowered face; shot 7 drifts; Kusum's sari is 'spare'; the marigold garland is not 'fresh'; 'low cane stools' used in f01s027 and here. Timing cautions: the words 'তাঁহার' (13 ms) and 'পূর্ব্বপুরুষদের' (79 ms) at 41.34-43.11 s are very short or soft and should be checked by ear; the 43.02 cut sits in the legal 42.92-43.11 breath; the ambience enters only for the last 1.7 s (its source, the lane beyond the doorway, is visible). Owner grant (5 Dec 2026, \"Grant breath_min for the open R1 stretches\"): breath_min 0.15 s (the cap; the pause is 0.27 s), cut on the measured dip 2.67-2.94 s after 'সকলে উঠিয়া গেলে', measured on voice/f01s028.wav with ffmpeg silencedetect at -30 dB (the 0.06 s blip at 2.40-2.47 s and the voiced blip at 4.50-4.83 s were not used). Shot 1 is split into 1 (0-2.80 s, the stools pushed out of line on the floor with a brass tumbler, the empty doorway, bridging from f01s027's emptied room; no people, no flame) and 2 (2.80-6.46 s, the narrator at the threshold as before). The row split is placed after 'গেলে' by the reviewer's reading and a syllable count (about 8.5 syllables into the line at roughly 4.9 syllables per second), not word-level alignment, so the cut may sit up to about 1 s off its word; check by ear. Shot numbers in the notes above are the pre-split numbers: every number from old 2 onward is now one higher (Wan 5, the balance 4, the level balance and peak 12 at 53.0 s, the empty hands 11, tail 16); the Wan (the embrace) and the peak shot are unchanged, plants now [4, 11].",
+  "breath_min": {
+    "seconds": 0.15,
+    "reason": "Owner, 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): cut on the measured pauses 2.67-2.94 s inside unpunctuated clauses, measured on voice/f01s028.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
   "speech_end": 67.601,
   "compute": {
-    "stills": 15,
+    "stills": 16,
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 1.2

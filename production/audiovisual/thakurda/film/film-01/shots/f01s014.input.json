@@ -1,6 +1,6 @@
 {
  "spine": "Sure that his price in Bengal's matchmaking market is very high, the narrator resolves to collect it in full, imagines an ideal rich, beautiful, learned only daughter, and coolly weighs the dowry offers that pour in from everywhere, finding none his equal.",
- "fidelity": "Applied the independent review. Peak shot 8 (Wan, 37.5 s, 79 percent, 0.07 s after 'konotai' begins; no better beat in the window): the old picture (a balance swinging level, a sheet outweighing an empty pan) said the opposite of 'none was my equal'; now the coin tray (his price, planted in shot 3) is the heavy pan and the offer sheet hangs high, outweighed. Actions cut to two simple gestures (a tremble that settles; one hand lifts the sheet straight up), with the sheet and the hand already in frame; Wan at 1280x704 for the face and hand. Reject stills where the beam is level. Plants [3,7]. Shot 7 (beat 8, 23.75-30.94 s, 7.2 s) stays one shot: the only real gap is 28.915-29.021 s at -38 dB (a -32 dB dip near 28.80 may fall on voice), so R1 fails on it until the owner grants a breath_min cut at about 28.97 s, probably after 'hoite'; proposed pictures 7a the coin tray on its low stool (push_in), 7b the tall heap of folded sheets tied with red cloth strings (pull_out). Subject text now shows both, and shot 8's stack matches the tied bundle. Shot 10: pale sky changed to bright late-morning (the scene ran pale, clear, pale; f01s015 opens in clear midday) with a visible-source pigeon sfx. Shot 2 replaced (it repeated f01s013 shot 6/8 striding); now standing square at the lane mouth, pull_out; I gave it no footsteps because he stands still. Ambience renamed 'distant morning birds, quiet lane' and run over shots 1-3. Shot 6 light is warm morning sunlight, not golden. Shot 3 coins plain smooth discs, balance creak added; balance dropped from shot 1 (L7). Shot 4: arms folded and 'through the bars' (not the lane). Shot 5 shelf is red cloth bundles (no spine text). Shot 9 pull_out. Timing caveat: the timing rows start 0.7 s before speech at 15.18 and 0.3 s at 40.206 (speech begins about 15.90 and 40.52), so captions lead by that; both cuts fall in real silence.",
+ "fidelity": "Applied the independent review. Peak shot 8 (Wan, 37.5 s, 79 percent, 0.07 s after 'konotai' begins; no better beat in the window): the old picture (a balance swinging level, a sheet outweighing an empty pan) said the opposite of 'none was my equal'; now the coin tray (his price, planted in shot 3) is the heavy pan and the offer sheet hangs high, outweighed. Actions cut to two simple gestures (a tremble that settles; one hand lifts the sheet straight up), with the sheet and the hand already in frame; Wan at 1280x704 for the face and hand. Reject stills where the beam is level. Plants [3,8] after the split. Shot 7 (old beat 8, 23.75-30.94 s, 7.2 s) is now two shots on the owner-granted breath_min (0.10 s) cut at the measured pause 28.915-29.021 s (-38 dB; speech ends about 28.72 and a faint breath fills 28.74-28.90, so the cut at about 28.97 falls in real silence): 7a 23.75-28.97 close-up of the brass tray of plain silver rupee discs on the low carved stool (push_in), 7b 28.97-30.94 the tall heap of plain folded sheets tied with red cloth strings beside the coin tray (pull_out); shot 8's stack still matches the tied bundle. The word position of the cut is judged after 'hoite' (a closure dip at 28.49-28.56 fits the 't' of 'hoite', and 'amar sambandha asite lagil' fits the 1.54 s of speech after it), not heard by ear, so the picture change may sit up to about 1 s off the words. The Wan shot and peak are now shots 9 (peak at 37.5 s unchanged), planted by shots 3 and 8 (the offers, 7b). Shot 10: pale sky changed to bright late-morning (the scene ran pale, clear, pale; f01s015 opens in clear midday) with a visible-source pigeon sfx. Shot 2 replaced (it repeated f01s013 shot 6/8 striding); now standing square at the lane mouth, pull_out; I gave it no footsteps because he stands still. Ambience renamed 'distant morning birds, quiet lane' and run over shots 1-3. Shot 6 light is warm morning sunlight, not golden. Shot 3 coins plain smooth discs, balance creak added; balance dropped from shot 1 (L7). Shot 4: arms folded and 'through the bars' (not the lane). Shot 5 shelf is red cloth bundles (no spine text). Shot 9 pull_out. Timing caveat: the timing rows start 0.7 s before speech at 15.18 and 0.3 s at 40.206 (speech begins about 15.90 and 40.52), so captions lead by that; both cuts fall in real silence.",
  "motifs": [
   "the brass balance (f01s003-f01s005), now weighing marriage offers instead of a title against paper",
   "the narrator's teak desk (f01s004, f01s005, f01s013), where the offers are weighed",
@@ -159,13 +159,13 @@
     8,
     8
    ],
-   "subject": "a tall heap of plain folded sheets tied with red cloth strings beside a brass tray heaped with plain smooth silver rupee discs on a low carved stool in a high-ceilinged room, in clear morning light",
-   "framing": "medium shot",
+   "subject": "a brass tray heaped with plain smooth silver rupee discs on a low carved stool in a high-ceilinged room, in clear morning light",
+   "framing": "close-up",
    "motion": "glide",
    "camera": {
-    "move": "drift",
-    "zoom": 0.03,
-    "pan_x": 0.05,
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
     "ease": "both"
    },
    "layer": "present",
@@ -179,7 +179,30 @@
   {
    "beats": [
     9,
-    10
+    9
+   ],
+   "subject": "a tall heap of plain folded sheets tied with red cloth strings beside the brass coin tray on its low carved stool, in clear morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    11
    ],
    "subject": "the narrator seated at his teak desk, a small brass balance before him, its left pan low under a heap of plain silver rupee discs, one plain folded sheet lying in the right pan which hangs high, a stack of plain folded sheets tied with red cloth strings at his elbow with a few loose sheets on top, his right hand resting on the desk, calm and unsmiling, in clear morning light",
    "framing": "medium shot",
@@ -202,13 +225,13 @@
    ],
    "plants": [
     3,
-    7
+    8
    ]
   },
   {
    "beats": [
-    11,
-    11
+    12,
+    12
    ],
    "subject": "a bundle of blank unmarked palm leaves tied between two carved wooden boards on a cloth-covered teak desk, in clear morning light",
    "framing": "close-up",
@@ -251,7 +274,105 @@
   }
  ],
  "peak": {
-  "shot": 8,
+  "shot": 9,
   "at": 37.5
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 5.544,
+   "text": "অতএব বাঙ্গলা দেশে ঘট্‌কালির হাটে আমার দাম যে অত্যন্ত বেশী",
+   "split": "pause",
+   "unit_key": "f01s014-001"
+  },
+  {
+   "start": 6.168,
+   "end": 7.243,
+   "text": "তাহাতে আর সন্দেহ",
+   "split": "position",
+   "unit_key": "f01s014-001"
+  },
+  {
+   "start": 7.724,
+   "end": 8.015,
+   "text": "নাই-এই",
+   "split": "position",
+   "unit_key": "f01s014-001"
+  },
+  {
+   "start": 8.17,
+   "end": 11.818,
+   "text": "হাটে আমার সেই দাম আমি পুরা আদায় করিয়া লইব,",
+   "split": "position",
+   "unit_key": "f01s014-001"
+  },
+  {
+   "start": 12.551,
+   "end": 15.18,
+   "text": "এইরূপ দৃঢ়প্রতিজ্ঞা করিয়াছিলাম।",
+   "split": "pause",
+   "unit_key": "f01s014-001"
+  },
+  {
+   "start": 15.18,
+   "end": 17.756,
+   "text": "ধনী পিতার পরম রূপবতী একমাত্র",
+   "split": "pause",
+   "unit_key": "f01s014-002"
+  },
+  {
+   "start": 17.988,
+   "end": 19.776,
+   "text": "বিদূষী কন্যা আমার",
+   "split": "position",
+   "unit_key": "f01s014-002"
+  },
+  {
+   "start": 19.973,
+   "end": 23.25,
+   "text": "কল্পনায় আদর্শরূপে বিরাজ করিতেছিল।",
+   "split": "position",
+   "unit_key": "f01s014-002"
+  },
+  {
+   "start": 24.246,
+   "end": 28.915,
+   "text": "দশ হাজার বিশ হাজার টাকা পণের প্রস্তাব করিয়া দেশ বিদেশ হইতে",
+   "split": "pause",
+   "unit_key": "f01s014-003"
+  },
+  {
+   "start": 29.021,
+   "end": 30.936,
+   "text": "আমার সম্বন্ধ আসিতে লাগিল।",
+   "split": "position",
+   "unit_key": "f01s014-003"
+  },
+  {
+   "start": 30.936,
+   "end": 36.752,
+   "text": "আমি অবিচলিতচিত্তে নিক্তি ধরিয়া তাহাদের যোগ্যতাযোগ্যতা ওজন করিয়া লইতেছিলাম,",
+   "split": "pause",
+   "unit_key": "f01s014-004"
+  },
+  {
+   "start": 37.433,
+   "end": 40.206,
+   "text": "কোনটাই আমার সমযোগ্য বোধ হয় নাই।",
+   "split": "pause",
+   "unit_key": "f01s014-004"
+  },
+  {
+   "start": 40.206,
+   "end": 45.206,
+   "text": "অবশেষে ভবভূতির ন্যায় আমার ধারণা হইয়াছিল যে,—",
+   "split": "pause",
+   "unit_key": "f01s014-005"
+  }
+ ],
+ "length_s": 47.206,
+ "breath_min": {
+  "seconds": 0.1,
+  "reason": "Owner, 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): cut on the measured pauses 28.915-29.021 s inside unpunctuated clauses, measured on voice/f01s014.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
  }
 }

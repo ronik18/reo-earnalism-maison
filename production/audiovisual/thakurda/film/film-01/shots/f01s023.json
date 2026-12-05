@@ -6,7 +6,7 @@
     {
       "n": 1,
       "start": 0.0,
-      "end": 7.69,
+      "end": 3.135,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
@@ -16,12 +16,12 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrator, seen from behind in his cream silk panjabi and white dhoti, hurrying down a narrow whitewashed passage in cool shade toward a far doorway of bright midday light, one hand pressed to his ribs",
+      "subject": "the narrator seen from behind in his cream silk panjabi and white dhoti, bursting out of a side room's half-open door into a narrow whitewashed passage, one hand pressed to his ribs, cool shade",
       "bible_refs": [
         "narrator"
       ],
       "sound": {
-        "vo": "অবশেষে কিছুতে আর থাকিতে না পারিয়া ছুটিয়া কিঞ্চিৎদূরবর্ত্তী এক ঘরের মধ্যে গিয়া প্রকাশ করিলাম—",
+        "vo": "অবশেষে কিছুতে আর থাকিতে না পারিয়া",
         "sfx": [],
         "music": "drone"
       },
@@ -30,6 +30,32 @@
     },
     {
       "n": 2,
+      "start": 3.135,
+      "end": 7.69,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.04,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator seen from behind in his cream silk panjabi and white dhoti, hurrying down the whitewashed passage toward a far doorway, bright midday light ahead, one hand pressed to his ribs",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "ছুটিয়া কিঞ্চিৎদূরবর্ত্তী এক ঘরের মধ্যে গিয়া প্রকাশ করিলাম—",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
       "start": 7.69,
       "end": 11.465,
       "framing": "close-up",
@@ -55,7 +81,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 3,
+      "n": 4,
       "start": 11.465,
       "end": 14.138,
       "framing": "wide",
@@ -82,7 +108,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 4,
+      "n": 5,
       "start": 14.138,
       "end": 19.185,
       "framing": "close-up",
@@ -109,7 +135,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 5,
+      "n": 6,
       "start": 19.185,
       "end": 22.88,
       "framing": "close-up",
@@ -135,7 +161,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 6,
+      "n": 7,
       "start": 22.88,
       "end": 25.667,
       "framing": "medium shot",
@@ -161,7 +187,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 7,
+      "n": 8,
       "start": 25.667,
       "end": 29.714,
       "framing": "medium shot",
@@ -186,7 +212,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 8,
+      "n": 9,
       "start": 29.714,
       "end": 32.417,
       "framing": "close-up",
@@ -213,7 +239,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 9,
+      "n": 10,
       "start": 32.417,
       "end": 39.367,
       "framing": "medium shot",
@@ -238,8 +264,8 @@
       "layer": "present",
       "transition_in": "cut",
       "plants": [
-        6,
-        8
+        7,
+        9
       ],
       "actions": [
         "Kusum, tear-filled eyes fixed on the narrator, lifts her chin, her fists clenched, and takes one step toward him",
@@ -247,7 +273,7 @@
       ]
     },
     {
-      "n": 10,
+      "n": 11,
       "start": 39.367,
       "end": 42.005,
       "framing": "wide",
@@ -273,7 +299,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 11,
+      "n": 12,
       "start": 42.005,
       "end": 43.876,
       "framing": "medium shot",
@@ -299,7 +325,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 12,
+      "n": 13,
       "start": 43.876,
       "end": 46.184,
       "framing": "close-up",
@@ -325,7 +351,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 13,
+      "n": 14,
       "start": 46.184,
       "end": 50.744,
       "framing": "medium shot",
@@ -353,7 +379,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 14,
+      "n": 15,
       "start": 50.744,
       "end": 52.444,
       "framing": "close-up",
@@ -379,7 +405,7 @@
     }
   ],
   "peak": {
-    "shot": 9,
+    "shot": 10,
     "at": 37.4
   },
   "motifs": [
@@ -387,10 +413,14 @@
     "the whitewashed room's single bar of light through a barred or shuttered window (f01s005, f01s021), now falling on Kusum",
     "the narrator's polished black pumps and cream panjabi (f01s003-f01s004), now stopped at a threshold"
   ],
-  "fidelity": "Checked against the scene text, f01s022 (the narrator hidden in a side room, shaking with suppressed laughter; the chouki left bare) and f01s024 (the laughter gone, the narrator slips out in shame, the carriage still small and far in the lane): Kusum is the bible's grown young woman in her plain faded blue sari (calm anchor not used: she is tearful throughout), shown from behind, in close-ups and in dignified medium shots only; the narrator in his cream panjabi, white dhoti and pumps, drawn from behind in the Wan shot so his face stays out of that prompt; the grandfather appears once, front-facing and smiling in his jamajora and pagri (bible formal dress, widened to f01s023), bowing to the carriage that is a speck down the lane, as in f01s024's carriage shot (he knows nothing); the speck carriage is not sounded; the inner room is the bible's: plank bed, shuttered window with one bar of light, plain wall; midday outside, dim shuttered light inside. Review fixes applied: Wan shot 9 restated so the first frame already holds Kusum facing the narrator (actions: chin lift and one step; fierce speech with one arm lifted), 1280x704 for face and hands; shot 6 rewritten as a still-safe risen pose with a tilt-up (pan_y) carrying the rise; sobbing added to shot 3 as a J-cut; shot 4 a hand-and-mat detail; shot 7 mouth open; shot 11 a back view of the narrator, hand to ribs (calls back to shot 1), leaving the face close-up to f01s024 shot 1; shot 13 a standing back view at the window (differs from f01s024's seated Kusum); shot 14 pumps and dhoti hem on the threshold, with the soft sobbing carried into it and on into f01s024's first shot; lane ambience dropped (no flicker); peak plants the spring (shot 6) and the eyes (shot 8). Peak: peaks.json names the spring-up beat (23-36 s, 44-69%), which lies before R3's 70-85% window and is spoken at 23.0-25.3 s (44-48%), so the springing up is a glide (shot 6) and the Wan peak shot holds the turn of her eyes and her first words (32.4-39.4 s, peak 37.4 s = 71%); the owner may wish to amend peaks.json to the accusation beat. The peak sits about 5 s into a 6.95 s Wan shot, possibly near the clip-1/clip-2 seam. R1: the first stretch (beat 0, 7.7 s, no pause inside) exceeds R1 and is reported for the owner's breath_min decision (reviewer's split at 3.13 s). Soft sobbing is Kusum's visible weeping; the narrator's laughter is not sounded (his own voice is the narration).",
+  "fidelity": "Checked against the scene text, f01s022 (the narrator hidden in a side room, shaking with suppressed laughter; the chouki left bare) and f01s024 (the laughter gone, the narrator slips out in shame, the carriage still small and far in the lane): Kusum is the bible's grown young woman in her plain faded blue sari (calm anchor not used: she is tearful throughout), shown from behind, in close-ups and in dignified medium shots only; the narrator in his cream panjabi, white dhoti and pumps, drawn from behind in the Wan shot so his face stays out of that prompt; the grandfather appears once, front-facing and smiling in his jamajora and pagri (bible formal dress, widened to f01s023), bowing to the carriage that is a speck down the lane, as in f01s024's carriage shot (he knows nothing); the speck carriage is not sounded; the inner room is the bible's: plank bed, shuttered window with one bar of light, plain wall; midday outside, dim shuttered light inside. Review fixes applied: Wan shot 9 restated so the first frame already holds Kusum facing the narrator (actions: chin lift and one step; fierce speech with one arm lifted), 1280x704 for face and hands; shot 6 rewritten as a still-safe risen pose with a tilt-up (pan_y) carrying the rise; sobbing added to shot 3 as a J-cut; shot 4 a hand-and-mat detail; shot 7 mouth open; shot 11 a back view of the narrator, hand to ribs (calls back to shot 1), leaving the face close-up to f01s024 shot 1; shot 13 a standing back view at the window (differs from f01s024's seated Kusum); shot 14 pumps and dhoti hem on the threshold, with the soft sobbing carried into it and on into f01s024's first shot; lane ambience dropped (no flicker); peak plants the spring (shot 7) and the eyes (shot 9). Peak: peaks.json names the spring-up beat (23-36 s, 44-69%), which lies before R3's 70-85% window and is spoken at 23.0-25.3 s (44-48%), so the springing up is a glide (shot 6) and the Wan peak shot holds the turn of her eyes and her first words (32.4-39.4 s, peak 37.4 s = 71%); the owner may wish to amend peaks.json to the accusation beat. The peak sits about 5 s into a 6.95 s Wan shot, possibly near the clip-1/clip-2 seam. R1: the first stretch (0.85-7.69 s) is cut in two at the measured pause 3.03-3.24 s on the owner's breath_min grant (5 Dec 2026, 0.15 s): shot 1 the narrator bursting out of a side room's half-open door, hand to his ribs, cool shade; shot 2 hurrying down the whitewashed passage toward the bright far doorway. The cut sits between \"unable to hold on any longer\" and \"I ran\"; the word position inside the first row was estimated at an even rate, so the pictures may sit up to about 1 s off their words. Soft sobbing is Kusum's visible weeping; the narrator's laughter is not sounded (his own voice is the narration).",
+  "breath_min": {
+    "seconds": 0.15,
+    "reason": "Owner, 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): cut on the measured pauses 3.03-3.24 s inside unpunctuated clauses, measured on voice/f01s023.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
   "speech_end": 50.444,
   "compute": {
-    "stills": 14,
+    "stills": 15,
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 1.2

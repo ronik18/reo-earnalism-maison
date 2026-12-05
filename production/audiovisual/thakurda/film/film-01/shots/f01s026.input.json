@@ -1,6 +1,6 @@
 {
  "spine": "Sleepless, the narrator carries the old man's stolen treasures at dawn to his lodging like a thief and, unable to find the servant, overhears Kusum tenderly asking her grandfather what the Lat sahib said and Kailas babu happily inventing the governor's praise of Nayanjor while she cheers.",
- "fidelity": "Checked against the scene text, f01s025 (ends at the narrator's low lamp at night) and f01s027 as now planned (opens on Kailas and Kusum seated together on the chouki, the narrator holding the bundle in the whitewashed outer room until he lays it before Kusum): night lamplight for shot 1, pale first light for the lane and doorway (2-4), soft pale-gold early-morning light from 5 on, so f01s027's pale light follows without a warm/pale flip; lane ambience carried through the three outdoor shots; the whitewashed outer room of the bible replaces the earlier verandah, passage and plank door; the narrator is drawn from behind or in profile in his bible dress, Kusum and Kailas babu in everyday dress (Kailas back in everyday white); the servant is never seen; the voices heard through the door are shown by Kusum and the old man in the Wan shot; the stolen valuables are one plain white cloth bundle, nothing named is drawn separately; no lettering. Applied from review: shot 12 no longer sets the bundle down (it is laid before Kusum only in f01s027 shot 8), it now ends on the narrator's pumps with the bundle held low; shot 3 shows the narrator from behind instead of a bare shadow; shot 9 states where hands rest, Kusum sits beside him on the chouki (as f01s027 shot 1), her clap carries the sfx; shot 10 is now the narrator's listening profile instead of a repeat of shot 6; shot 11 hands rest in the lap. Honest limits: beat 1 (3.25-12.94 s, 9.7 s, 'next dawn ... went to Thakurda's lodging') has only a 0.129 s pause at 8.63-8.76 s and is left as one shot for an owner breath_min decision (proposed split: 2a 'the narrator slipping out of his family house's plain doorway at first light, the bundle at his chest', 2b the creeping along the wall); the cut at 14.53 s sits in a 0.166 s breath but splits 'ইচ্ছা | ছিল', a position-matched split to check by ear; the peak (43.0 s, 77% of the scene) is the invented praise, and the clap may land a moment after the mark since the second Wan clip starts near 43.6 s; Nayanjor himself is not shown (a 2.2 s imagined shot would cost two layer flips).",
+ "fidelity": "Checked against the scene text, f01s025 (ends at the narrator's low lamp at night) and f01s027 as now planned (opens on Kailas and Kusum seated together on the chouki, the narrator holding the bundle in the whitewashed outer room until he lays it before Kusum): night lamplight for shot 1, pale first light for the lane and doorway (2-5), soft pale-gold early-morning light from 6 on, so f01s027's pale light follows without a warm/pale flip; lane ambience carried through the four outdoor shots (2-5); the whitewashed outer room of the bible replaces the earlier verandah, passage and plank door; the narrator is drawn from behind or in profile in his bible dress, Kusum and Kailas babu in everyday dress (Kailas back in everyday white); the servant is never seen; the voices heard through the door are shown by Kusum and the old man in the Wan shot; the stolen valuables are one plain white cloth bundle, nothing named is drawn separately; no lettering. Applied from review: shot 13 no longer sets the bundle down (it is laid before Kusum only in f01s027 shot 8), it now ends on the narrator's pumps with the bundle held low; shot 4 shows the narrator from behind instead of a bare shadow; shot 10 states where hands rest, Kusum sits beside him on the chouki (as f01s027 shot 1), her clap carries the sfx; shot 11 is now the narrator's listening profile instead of a repeat of shot 7; shot 12 hands rest in the lap. R1: beat 1 (3.25-12.57 s) is cut in two at the measured pause 8.63-8.76 s on the owner's breath_min grant (5 Dec 2026, 0.13 s, the pause being only 0.13 s): shot 2 the narrator slipping out of his house's doorway at first light with the bundle at his chest (\"next dawn, taking all the old man's stolen valuables\"), shot 3 creeping along the lane wall (\"like a thief, stealthily to Thakurda's lodging\"); the split-row word position was estimated at an even rate, so the pictures may sit up to about 1 s off their words. Other limits: the cut at 14.53 s sits in a 0.166 s breath but splits 'ইচ্ছা | ছিল', a position-matched split to check by ear; the peak (43.0 s, 77% of the scene) is the invented praise, and the clap may land a moment after the mark since the second Wan clip starts near 43.6 s; Nayanjor himself is not shown (a 2.2 s imagined shot would cost two layer flips).",
  "motifs": [
   "Kailas babu's whitewashed room, white chadar and chouki (f01s005), now the room where he happily tells his tale",
   "the narrator's lamp at night (f01s004, f01s017), now burning low through a sleepless night",
@@ -38,7 +38,34 @@
     1,
     1
    ],
-   "subject": "the narrator, a handsome young Bengali gentleman with a cream shawl, creeping along the wall of a narrow brick lane in the pale first light of dawn, a bulky bundle tied in white cloth held against his chest, his head low, glancing back over his shoulder",
+   "subject": "a plain arched house doorway at first light, the narrator in his cream shawl seen from behind stepping over its threshold, a bulky white cloth bundle held against his chest, a sleeping brick lane beyond",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.04,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "a narrow brick lane in pale first light of dawn, the narrator a small cream-shawled figure far down it, creeping along the plastered wall, head low, glancing back over his shoulder, a bulky white bundle at his chest",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -61,8 +88,8 @@
   },
   {
    "beats": [
-    2,
-    2
+    3,
+    3
    ],
    "subject": "the narrator seen from behind in his cream shawl, one foot over the worn threshold of the arched lodging doorway, the white bundle held to his chest, pale first light",
    "framing": "medium shot",
@@ -87,8 +114,8 @@
   },
   {
    "beats": [
-    3,
-    3
+    4,
+    4
    ],
    "subject": "the narrator, a handsome young Bengali gentleman in a cream shawl, standing close beside a small shut wooden side door of the lodging, holding the bulky white cloth bundle ready in both arms as if to pass it quietly through, in pale first light",
    "framing": "medium shot",
@@ -114,8 +141,8 @@
   },
   {
    "beats": [
-    4,
-    4
+    5,
+    5
    ],
    "subject": "the empty whitewashed outer room of the lodging, a cotton cloth hanging from a wooden clothes rack and a brass water pot on the red-oxide floor, an open doorway at one side, soft pale-gold early-morning light",
    "framing": "medium shot",
@@ -136,8 +163,8 @@
   },
   {
    "beats": [
-    5,
-    5
+    6,
+    6
    ],
    "subject": "the narrator, a handsome young Bengali gentleman, seen from behind standing still in the whitewashed outer room of the lodging, the white bundle held to his chest, his head turned toward a half-open inner door, a slit of soft pale-gold early-morning light across the red-oxide floor",
    "framing": "medium shot",
@@ -161,8 +188,8 @@
   },
   {
    "beats": [
-    6,
-    6
+    7,
+    7
    ],
    "subject": "Kusum, a slender young woman in a faded blue cotton sari with a small black bindi, her face in close-up in three-quarter view, eyes lifted and to the left, speaking with a sweet tender smile, soft pale-gold early-morning light",
    "framing": "close-up",
@@ -185,8 +212,8 @@
   },
   {
    "beats": [
-    7,
-    8
+    8,
+    9
    ],
    "subject": "Kailas babu, thin and upright in his everyday white dhoti and chadar, seated on the low chouki of his whitewashed room, his head lifting and his eyes brightening, soft pale-gold early-morning light",
    "framing": "medium shot",
@@ -209,8 +236,8 @@
   },
   {
    "beats": [
-    9,
-    10
+    10,
+    11
    ],
    "subject": "Kailas babu in his white dhoti and chadar seated on the low chouki of his whitewashed room, beaming, his right hand resting open on his knee, Kusum in her faded blue sari seated beside him on the edge of the chouki, her face turned up to him, her hands resting in her lap, soft pale-gold early-morning light",
    "framing": "medium shot",
@@ -233,13 +260,13 @@
     "Kusum raises her hands and claps them together softly twice, her shoulders lifting with delight, while Kailas babu nods proudly"
    ],
    "plants": [
-    8
+    9
    ]
   },
   {
    "beats": [
-    11,
-    11
+    12,
+    12
    ],
    "subject": "the narrator in close-up, his face in profile, brow drawn, lips parted, listening with a bemused tender look, soft pale-gold early-morning light on his cheek",
    "framing": "close-up",
@@ -262,8 +289,8 @@
   },
   {
    "beats": [
-    12,
-    12
+    13,
+    13
    ],
    "subject": "Kusum in her faded blue sari seated on the edge of the low chouki, her glass bangles catching the light, her hands resting in her lap, her face lifted and shining with delight, soft pale-gold early-morning light",
    "framing": "medium shot",
@@ -307,7 +334,112 @@
   }
  ],
  "peak": {
-  "shot": 9,
+  "shot": 10,
   "at": 43.0
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 3.25,
+   "text": "সমস্ত রাত্রি নিদ্রা হইল না।",
+   "split": "pause",
+   "unit_key": "f01s026-001"
+  },
+  {
+   "start": 3.25,
+   "end": 8.63,
+   "text": "পরদিন প্রত্যুষে বৃদ্ধের সমস্ত অপহৃত বহুমূল্য দ্রব্যগুলি লইয়া",
+   "split": "pause",
+   "unit_key": "f01s026-002"
+  },
+  {
+   "start": 8.76,
+   "end": 12.574,
+   "text": "চোরের ন্যায় চুপি চুপি ঠাকুর্দ্দার বাসায় গিয়া",
+   "split": "position",
+   "unit_key": "f01s026-002"
+  },
+  {
+   "start": 13.313,
+   "end": 14.447,
+   "text": "প্রবেশ করিলাম-ইচ্ছা",
+   "split": "position",
+   "unit_key": "f01s026-002"
+  },
+  {
+   "start": 14.614,
+   "end": 20.025,
+   "text": "ছিল কাহাকেও কিছু না বলিয়া গোপনে চাকরের হাতে সমস্ত দিয়া আসিব।",
+   "split": "position",
+   "unit_key": "f01s026-002"
+  },
+  {
+   "start": 20.025,
+   "end": 24.527,
+   "text": "চাকরকে দেখিতে না পাইয়া ইতস্ততঃ করিতেছি এমন সময়",
+   "split": "pause",
+   "unit_key": "f01s026-003"
+  },
+  {
+   "start": 24.811,
+   "end": 30.22,
+   "text": "অদূরবর্ত্তী ঘরে বৃদ্ধের সহিত বালিকার কথোপকথন শুনিতে পাইলাম।",
+   "split": "position",
+   "unit_key": "f01s026-003"
+  },
+  {
+   "start": 30.22,
+   "end": 34.285,
+   "text": "বালিকা সুমিষ্ট সস্নেহ স্বরে জিজ্ঞাসা করিতেছিল,",
+   "split": "pause",
+   "unit_key": "f01s026-004"
+  },
+  {
+   "start": 34.881,
+   "end": 35.746,
+   "text": "দাদা মশায়,",
+   "split": "pause",
+   "unit_key": "f01s026-004"
+  },
+  {
+   "start": 36.019,
+   "end": 38.224,
+   "text": "কাল লাট সাহেব তোমাকে কি বল্লেন?",
+   "split": "pause",
+   "unit_key": "f01s026-004"
+  },
+  {
+   "start": 38.963,
+   "end": 39.662,
+   "text": "ঠাকুর্দ্দা",
+   "split": "pause",
+   "unit_key": "f01s026-005"
+  },
+  {
+   "start": 39.817,
+   "end": 46.954,
+   "text": "অত্যন্ত হর্ষিত চিত্তে লাট সাহেবের মুখে প্রাচীন নয়নজোড় বংশের বিস্তর কাল্পনিক",
+   "split": "position",
+   "unit_key": "f01s026-005"
+  },
+  {
+   "start": 47.135,
+   "end": 49.258,
+   "text": "গুণানুবাদ বসাইতেছিলেন।",
+   "split": "position",
+   "unit_key": "f01s026-005"
+  },
+  {
+   "start": 49.258,
+   "end": 53.603,
+   "text": "বালিকা তাহাই শুনিয়া মহোৎসাহ প্রকাশ করিতেছিল।",
+   "split": "pause",
+   "unit_key": "f01s026-006"
+  }
+ ],
+ "length_s": 55.603,
+ "breath_min": {
+  "seconds": 0.13,
+  "reason": "Owner, 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): cut on the measured pauses 8.63-8.76 s inside unpunctuated clauses, measured on voice/f01s026.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
  }
 }

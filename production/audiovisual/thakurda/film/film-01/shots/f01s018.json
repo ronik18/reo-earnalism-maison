@@ -32,7 +32,7 @@
     {
       "n": 2,
       "start": 2.22,
-      "end": 8.795,
+      "end": 6.18,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
@@ -47,7 +47,7 @@
         "neighbours"
       ],
       "sound": {
-        "vo": "বৃদ্ধকে সন্তুষ্ট করিবার জন্য নানা লোকে নানা মিথ্যা কথার সৃজন করিত।",
+        "vo": "বৃদ্ধকে সন্তুষ্ট করিবার জন্য নানা লোকে নানা মিথ্যা",
         "sfx": [
           "lane ambience"
         ],
@@ -58,6 +58,34 @@
     },
     {
       "n": 3,
+      "start": 6.18,
+      "end": 8.795,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "one moustached neighbour in a white dhoti and cotton shirt leaning toward the viewer with a sly pleased smile, mouth open mid-sentence, two other neighbours softly blurred behind him, a whitewashed wall, in pale morning light",
+      "bible_refs": [
+        "neighbours"
+      ],
+      "sound": {
+        "vo": "কথার সৃজন করিত।",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
       "start": 8.795,
       "end": 14.066,
       "framing": "medium shot",
@@ -84,7 +112,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 4,
+      "n": 5,
       "start": 14.066,
       "end": 19.333,
       "framing": "wide",
@@ -109,7 +137,7 @@
       "transition_in": "dissolve"
     },
     {
-      "n": 5,
+      "n": 6,
       "start": 19.333,
       "end": 24.684,
       "framing": "wide",
@@ -134,7 +162,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 6,
+      "n": 7,
       "start": 24.684,
       "end": 28.239,
       "framing": "wide",
@@ -161,7 +189,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 7,
+      "n": 8,
       "start": 28.239,
       "end": 31.445,
       "framing": "medium shot",
@@ -188,9 +216,9 @@
       "transition_in": "dissolve"
     },
     {
-      "n": 8,
+      "n": 9,
       "start": 31.445,
-      "end": 37.879,
+      "end": 36.42,
       "framing": "wide",
       "camera": {
         "move": "drift",
@@ -206,7 +234,7 @@
         "deputy"
       ],
       "sound": {
-        "vo": "ভূতপূর্ব্ব ডেপুটি বাবুর সহিত সাক্ষাৎ হইলে অন্যান্য কুশলসংবাদের সহিত জিজ্ঞাসা করিতেন—",
+        "vo": "ভূতপূর্ব্ব ডেপুটি বাবুর সহিত সাক্ষাৎ হইলে অন্যান্য কুশলসংবাদের সহিত",
         "sfx": [
           "lane ambience"
         ],
@@ -216,7 +244,36 @@
       "transition_in": "cut"
     },
     {
-      "n": 9,
+      "n": 10,
+      "start": 36.42,
+      "end": 37.879,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu leaning forward eagerly with lifted eyebrows and bright eyes, seen over the black-coated shoulder of the portly deputy babu, the sunlit lane behind him, in morning light",
+      "bible_refs": [
+        "kailas",
+        "deputy"
+      ],
+      "sound": {
+        "vo": "জিজ্ঞাসা করিতেন—",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 11,
       "start": 37.879,
       "end": 41.928,
       "framing": "close-up",
@@ -243,7 +300,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 10,
+      "n": 12,
       "start": 41.928,
       "end": 45.415,
       "framing": "medium shot",
@@ -271,9 +328,9 @@
       "transition_in": "cut"
     },
     {
-      "n": 11,
+      "n": 13,
       "start": 45.415,
-      "end": 51.477,
+      "end": 47.34,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -288,7 +345,7 @@
         "kailas"
       ],
       "sound": {
-        "vo": "সাহেবের সহিত শীঘ্র একদিন সাক্ষাৎ করিতে যাইবেন এমন ইচ্ছাও প্রকাশ করিতেন।",
+        "vo": "সাহেবের সহিত শীঘ্র",
         "sfx": [
           "lane ambience"
         ],
@@ -298,7 +355,35 @@
       "transition_in": "cut"
     },
     {
-      "n": 12,
+      "n": 14,
+      "start": 47.34,
+      "end": 51.477,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the sunlit brick lane, Kailas babu at his arched doorway speaking eagerly with one hand lifted a little, the portly deputy babu below him in the lane seen from behind, nodding on his cane, in morning light",
+      "bible_refs": [
+        "kailas",
+        "deputy"
+      ],
+      "sound": {
+        "vo": "একদিন সাক্ষাৎ করিতে যাইবেন এমন ইচ্ছাও প্রকাশ করিতেন।",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 15,
       "start": 51.477,
       "end": 57.605,
       "framing": "close-up",
@@ -324,7 +409,7 @@
       "layer": "present",
       "transition_in": "cut",
       "plants": [
-        10
+        12
       ],
       "actions": [
         "his straight grave face slowly loosens as one corner of his mouth curls into a knowing sideways smile and his right eyebrow rises, head held still",
@@ -332,7 +417,7 @@
       ]
     },
     {
-      "n": 13,
+      "n": 16,
       "start": 57.605,
       "end": 61.579,
       "framing": "medium shot",
@@ -357,7 +442,7 @@
       "transition_in": "dissolve"
     },
     {
-      "n": 14,
+      "n": 17,
       "start": 61.579,
       "end": 64.482,
       "framing": "wide",
@@ -383,7 +468,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 15,
+      "n": 18,
       "start": 64.482,
       "end": 66.182,
       "framing": "medium shot",
@@ -409,7 +494,7 @@
     }
   ],
   "peak": {
-    "shot": 12,
+    "shot": 15,
     "at": 54.8
   },
   "motifs": [
@@ -417,10 +502,14 @@
     "the lamp-lit mansion of Nayanjor (f01s001-f01s002), now only the deputy's flattering picture of it",
     "the arched doorway of Kailas babu's lodging (f01s005's closing shot), empty again, now waiting for a visitor"
   ],
-  "fidelity": "Checked against the scene text and f01s017: no Lieutenant-Governor or Viceroy is drawn (the deputy's tale is shown by an empty chair of state, a palace front and Nayanjor's lit courtyard in the imagined layer; the governors who change are a row of top hats); the deputy babu is the bible's pensioned deputy magistrate (portly, spectacles, chapkan, cane) and is the only named speaker on screen; the neighbours are an unanchored group; Kailas babu is in everyday white dress (formal dress is only for f01s020-f01s022); the narrator does not appear; daylight only, soft morning, with the lit courtyard only inside the imagined layer; no lettering or numerals anywhere. The scene is habitual, told in the narrator's past tense, so it runs in the present layer with the deputy's tale and the carriage that never comes as imagined inserts; the stretches over 6 s inside one clause are listed in the report to the root. Review fixes: the Wan shot moved to shot 12 (the deputy's knowing smile, the 'কিন্তু… নিশ্চয় জানিতেন' turn, a face, so 1280x704) which keeps the peak shot whole and removes the R1 stretch there; peak moved to 54.8 s (82.8%) on the measured 54.80-55.00 pause, planted by the straight-faced shot 10;  lane ambience now runs on every shot as one bed with no on/off flicker (the sound mix should duck it under the imagined shots 4-6 and 13-14, the planner has no duck field); shots 1 and 15 no longer repeat f01s005 (new camera, pumps on the threshold); shot 7 moved to the doorway, beaming with clasped hands, so the head-back laugh stays for f01s019; shot 9 swapped the whitewashed wall for the blurred lane to avoid echoing f01s019 shot 2; hands, 'glinting', 'Government House' and 'four-horse' wording changed for FLUX prompt-ability; shots 10 and 11 camera changed to break the push/drift alternation. Three R1 stretches (shots 2, 8, 11) still need an owner breath_min.",
+  "fidelity": "Checked against the scene text and f01s017: no Lieutenant-Governor or Viceroy is drawn (the deputy's tale is shown by an empty chair of state, a palace front and Nayanjor's lit courtyard in the imagined layer; the governors who change are a row of top hats); the deputy babu is the bible's pensioned deputy magistrate (portly, spectacles, chapkan, cane) and is the only named speaker on screen; the neighbours are an unanchored group; Kailas babu is in everyday white dress (formal dress is only for f01s020-f01s022); the narrator does not appear; daylight only, soft morning, with the lit courtyard only inside the imagined layer; no lettering or numerals anywhere. The scene is habitual, told in the narrator's past tense, so it runs in the present layer with the deputy's tale and the carriage that never comes as imagined inserts; the stretches over 6 s inside one clause are listed in the report to the root. Review fixes: the Wan shot moved to shot 12 (the deputy's knowing smile, the 'কিন্তু… নিশ্চয় জানিতেন' turn, a face, so 1280x704) which keeps the peak shot whole and removes the R1 stretch there; peak moved to 54.8 s (82.8%) on the measured 54.80-55.00 pause, planted by the straight-faced shot 10;  lane ambience now runs on every shot as one bed with no on/off flicker (the sound mix should duck it under the imagined shots 4-6 and 13-14, the planner has no duck field); shots 1 and 15 no longer repeat f01s005 (new camera, pumps on the threshold); shot 7 moved to the doorway, beaming with clasped hands, so the head-back laugh stays for f01s019; shot 9 swapped the whitewashed wall for the blurred lane to avoid echoing f01s019 shot 2; hands, 'glinting', 'Government House' and 'four-horse' wording changed for FLUX prompt-ability; shots 10 and 11 camera changed to break the push/drift alternation. Shots 2, 8 and 11 (old numbering, 6.57, 6.43 and 6.07 s) are now two shots each on the owner-granted breath_min (0.14 s, the smallest of the three pauses) cut on the measured pauses 6.09-6.27, 36.30-36.54 and 47.27-47.41 s: 2a the neighbours in a loose row / 2b one speaker leaning toward the viewer; 8a the bow to the deputy / 8b Kailas leaning forward eagerly over the deputy's shoulder (the eager question; a different composition from the close face of the next shot); 11a Kailas at his doorway looking down the lane / 11b the wide lane with Kailas speaking and the deputy nodding. Word positions: 8 and 11 sit at 'sahit | jijnasa' and 'sighra | ekdin' (about 7 syllables per second on both sides); the pause in shot 2 is judged to fall after 'mithya', not after 'loke' as the even-rate split put it (the 0.63, 0.95 and 0.13 s groups after the pause fit 'kathar srijan karito'), estimated from the envelope, not heard, so the picture changes may sit up to about 1 s off their words. Wan shot and peak are now shot 15 (peak 54.8 s unchanged, planted by shot 12, the straight-faced deputy); every later shot number moved.",
+  "breath_min": {
+    "seconds": 0.14,
+    "reason": "Owner, 5 Dec 2026 (\"Grant breath_min for the open R1 stretches\"): cut on the measured pauses 6.09-6.27 s, 36.3-36.54 s, 47.27-47.41 s inside unpunctuated clauses, measured on voice/f01s018.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
   "speech_end": 64.182,
   "compute": {
-    "stills": 15,
+    "stills": 18,
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 1.2
