@@ -127,3 +127,13 @@ def test_cli_smoke(tmp_path):
     inp.write_text(json.dumps(good_input(film="film-02")))
     code, out = run("retention", "--root", root, "--film", "1", "--input", inp)
     assert code == 2 and "film-02" in out
+
+
+def test_motif_chain_needs_an_earlier_scenes_motif():
+    mk = lambda sid, *m: {"scene_id": sid, "motifs": list(m)}
+    ok = retention.motif_chain([mk("a", "the empty bed"), mk("b", "The  empty bed", "slats"), mk("c", "slats")])
+    assert ok["ok"] and ok["scenes_checked"] == 2 and not ok["unchained"] and not ok["undeclared"]
+    bad = retention.motif_chain([mk("a", "the empty bed"), mk("b", "a kite"), mk("c"), mk("d", "a kite")])
+    assert not bad["ok"] and bad["unchained"] == ["b"] and bad["undeclared"] == ["c"]   # d reuses b's kite: chained
+    assert retention.motif_chain([mk("a", "x")])["ok"]   # one scene: nothing to reuse yet
+    assert retention.motif_chain([])["ok"]

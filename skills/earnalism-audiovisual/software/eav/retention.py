@@ -202,6 +202,26 @@ def parallax_share(shot_plans) -> dict:
             "ok": share is None or share >= PARALLAX_MIN_SHARE}
 
 
+def motif_chain(shot_plans) -> dict:
+    """R8 across the film: every scene after the first should reuse a motif an earlier scene declared (case and spacing
+    ignored). `unchained` lists the scene ids that declare motifs none of which an earlier scene declared; `undeclared`
+    those that declare none. The first scene only seeds the set. Advice only: whether a motif is *changed* is the
+    reviewer's call, this checks only that the thread is there."""
+    seen, unchained, undeclared, n = set(), [], [], 0
+    for i, sp in enumerate(shot_plans):
+        mine = {" ".join(str(m).lower().split()) for m in (sp.get("motifs") or []) if str(m).strip()}
+        sid = sp.get("scene_id") or str(i + 1)
+        if i:
+            n += 1
+            if not mine:
+                undeclared.append(sid)
+            elif not mine & seen:
+                unchained.append(sid)
+        seen |= mine
+    return {"scenes_checked": n, "unchained": unchained, "undeclared": undeclared,
+            "ok": not unchained and not undeclared}
+
+
 def cmd_retention(args):
     from .packaging import film_id
     target = film_id(args.film)
@@ -217,6 +237,11 @@ def cmd_retention(args):
     if not px["ok"]:   # advice only: the depth move is a house target, not a fail
         print(f"warn  parallax: {px['layered']} of {px['still_shots']} still shots move in depth "
               f"({px['share']:.0%}; target {PARALLAX_MIN_SHARE:.0%}): add layered glides with depth maps")
+    mc = motif_chain(plans)
+    if not mc["ok"]:   # advice only: the reviewer judges whether a reused motif is changed
+        print(f"warn  motifs (R8): {len(mc['unchained'])} scene(s) declare no motif an earlier scene had"
+              f"{' (' + ', '.join(map(str, mc['unchained'])) + ')' if mc['unchained'] else ''}, "
+              f"{len(mc['undeclared'])} declare none{' (' + ', '.join(map(str, mc['undeclared'])) + ')' if mc['undeclared'] else ''}")
     for f in doc["findings"]:
         print(f"{f['status']:4}  {f['rule']}: {f['detail']}")
     print(f"Wrote {p} ({len(doc['beats'])} beats over {doc['duration_s']:g} s).")
