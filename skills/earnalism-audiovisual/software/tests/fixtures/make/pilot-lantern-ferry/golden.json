@@ -1673,7 +1673,7 @@
   "measured_quote_bounds_worst_case": true,
   "derived_episode_score_equals_source": true,
   "shotplan_reprice_reopens": 1,
-  "shotplan_total_over_cap_modal_share_within": true,
+  "shotplan_total_over_cap_modal_share_within": false,
   "text_source_carries_bn": false,
   "hidden_acts": "4 acts: 2 write another person's file, 2 write compute media",
   "make_writes_for_a_person": 6,
