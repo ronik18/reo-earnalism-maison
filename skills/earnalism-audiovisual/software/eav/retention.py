@@ -26,6 +26,7 @@ SCHEMA = "eav.retention-plan/1"
 INPUT_SCHEMA = "eav.retention-input/1"
 DIR = Path("make") / "retention"
 COLD_OPEN_MAX_S = 30.0
+HOOK_WINDOW_S = 10.0   # advice: the strongest line lands inside the opening seconds a scrolling viewer decides in
 REHOOK_MAX_S = 180.0
 CHAPTER_S = (180.0, 360.0)
 LOOP_REUSE_MAX = 2
@@ -222,6 +223,15 @@ def motif_chain(shot_plans) -> dict:
             "ok": not unchained and not undeclared}
 
 
+def hook_window(doc, window_s=HOOK_WINDOW_S) -> dict:
+    """Advice stricter than the cold_open rule (30 s): is the cold-open line inside the first `window_s` seconds?
+    {at_s, line, window_s, ok}; at_s None when the plan has no cold open. A house target, observed and unproven."""
+    co = next((b for b in doc.get("beats", []) if b.get("kind") == "cold_open"), None)
+    at = None if co is None else float(co["at_s"])
+    return {"at_s": at, "line": None if co is None else co.get("line"), "window_s": window_s,
+            "ok": at is not None and at <= window_s + 1e-9}
+
+
 def cmd_retention(args):
     from .packaging import film_id
     target = film_id(args.film)
@@ -237,6 +247,10 @@ def cmd_retention(args):
     if not px["ok"]:   # advice only: the depth move is a house target, not a fail
         print(f"warn  parallax: {px['layered']} of {px['still_shots']} still shots move in depth "
               f"({px['share']:.0%}; target {PARALLAX_MIN_SHARE:.0%}): add layered glides with depth maps")
+    hw = hook_window(doc)
+    if not hw["ok"] and hw["at_s"] is not None:   # advice only: the 30 s cold_open rule above is the gate
+        print(f"warn  hook: the cold-open line lands at {hw['at_s']:g} s (house target: inside the first "
+              f"{hw['window_s']:g} s): open on the strongest line or move it forward")
     mc = motif_chain(plans)
     if not mc["ok"]:   # advice only: the reviewer judges whether a reused motif is changed
         print(f"warn  motifs (R8): {len(mc['unchained'])} scene(s) declare no motif an earlier scene had"

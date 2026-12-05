@@ -137,3 +137,12 @@ def test_motif_chain_needs_an_earlier_scenes_motif():
     assert not bad["ok"] and bad["unchained"] == ["b"] and bad["undeclared"] == ["c"]   # d reuses b's kite: chained
     assert retention.motif_chain([mk("a", "x")])["ok"]   # one scene: nothing to reuse yet
     assert retention.motif_chain([])["ok"]
+
+
+def test_hook_window_is_advice_on_the_cold_open_time():
+    mk = lambda at: {"beats": [{"at_s": at, "kind": "cold_open", "line": "x"}, {"at_s": 90.0, "kind": "rehook", "line": "y"}]}
+    assert retention.hook_window(mk(4.0))["ok"] and retention.hook_window(mk(10.0))["ok"]
+    late = retention.hook_window(mk(10.5))
+    assert not late["ok"] and late["at_s"] == 10.5 and late["window_s"] == 10.0
+    assert not retention.hook_window({"beats": []})["ok"] and retention.hook_window({"beats": []})["at_s"] is None
+    assert retention.hook_window(mk(20.0), window_s=30.0)["ok"]
