@@ -1,6 +1,6 @@
 {
  "spine": "Kailas babu boasts of Nayanjor as a duty to his ancestors; the neighbourhood humours him, calls him Thakurdamashai, crowds his room, and, mindful of his poverty, keeps bringing him tobacco to try.",
- "fidelity": "Checked against the scene text and f01s005-f01s007 (his whitewashed room, brass hookah and white-sheeted chouki; daylight): Kailas babu appears in everyday dress; the neighbours are a loose group with no single face, and the lad is one of them (no named person); the painted portrait stands for the ancestors (bible nayanjor_babus, a group without an anchor, no lettering on the frame); his poverty is told by an almost empty tobacco box, not by a person; the only Wan shot (shot 7, beat 9) is the peak: the gift of tobacco, with both figures already in frame and no touch. Beat 9 (29.9-36.36 s, 6.47 s) has no 0.15 s pause at -38 dB, so the Wan shot is its R1 answer. The text frames only habit, so all shots are present-layer, daylight, no lamps. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words.",
+ "fidelity": "Checked against the scene text and f01s005-f01s007 (his whitewashed room, brass hookah and white-sheeted chouki; daylight): Kailas babu appears in everyday dress; the neighbours are a loose group with no single face, (no named person, no lad: the bible's neighbours are men of 30 to 60); the plain framed portrait stands for the ancestors (no bible ref: the bible's nayanjor_babus group is imagined memory only and is not drawn as a single face; the portrait is an addition to Kailas babu's room that the owner may veto); his poverty is told by an almost empty tobacco box, not by a person; the only Wan shot (shot 7, beat 9) is the peak: the gift of tobacco, with both figures already in frame and no touch. Beat 9 (29.9-36.36 s, 6.47 s) has no 0.15 s pause at -38 dB, so the Wan shot is its R1 answer. The text frames only habit, so all shots are present-layer, daylight, no lamps. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review aa520f9b0f7b0a8ea (read-only) fixes applied: Wan at 1280x704 with mock-solemn gesture actions, no boy, no garland or flowers, a tight row of backs instead of a crowd, a neighbour close-up on the quoted line.",
  "motifs": [
   "Kailas babu's brass hookah and white-sheeted chouki (f01s005-f01s007), now ready for the gift of tobacco",
   "the neighbour's paper-wrapped tobacco packet tucked at his waist (f01s005), now held out to Kailas babu",
@@ -36,7 +36,7 @@
     1,
     2
    ],
-   "subject": "a large faded painted portrait of a plump zamindar with a curled moustache and heavy gold rings, hung on a whitewashed wall, a fresh marigold garland draped over its plain frame, a small brass bowl of flowers beneath, in warm daylight",
+   "subject": "a large faded painted portrait of a plump moustached zamindar in a plain wooden frame, hung high on the whitewashed wall above the white-sheeted chouki, a bar of warm daylight across it",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -47,9 +47,7 @@
    },
    "layer": "present",
    "transition_in": "cut",
-   "bible_refs": [
-    "nayanjor_babus"
-   ],
+   "bible_refs": [],
    "sound": {
     "sfx": [],
     "music": "drone"
@@ -84,7 +82,7 @@
     5,
     6
    ],
-   "subject": "a young lad in a plain white shirt grinning up at Kailas babu, who smiles down kindly from his chouki, seen over the lad's shoulder, in warm daylight",
+   "subject": "a moustached neighbour of about forty grinning warmly, mouth open mid-greeting, seen from behind his shoulder looking up at Kailas babu, who smiles down kindly from his chouki, in warm daylight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -109,7 +107,7 @@
     7,
     7
    ],
-   "subject": "a wide view from the arched doorway into the small whitewashed room, many neighbours in white seated on the mat and standing along the walls in loose groups, Kailas babu small on his chouki at the far end",
+   "subject": "seen from the arched doorway, a tight row of white-clad backs seated on the woven mat and two men standing against the wall, facing a white-sheeted chouki at the far end where a small white-haired figure sits, in warm daylight",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -150,7 +148,9 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "crowd murmur"
+    ],
     "music": "drone"
    }
   },
@@ -159,7 +159,7 @@
     9,
     9
    ],
-   "subject": "a moustached neighbour in a white dhoti and cotton shirt standing in the whitewashed room, holding a paper-wrapped packet of tobacco out toward Kailas babu seated on the white-sheeted chouki, both smiling, in warm daylight",
+   "subject": "a moustached neighbour in a white dhoti and cotton shirt standing at left in profile, a thick plain brown-paper-wrapped bundle of tobacco held at chest height, Kailas babu seated at right on the white-sheeted chouki facing him, a clear gap between them, both smiling, in warm daylight",
    "framing": "medium shot",
    "motion": "wan",
    "layer": "present",
@@ -169,13 +169,15 @@
     "neighbours"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "paper rustle"
+    ],
     "music": "drone"
    },
-   "wan_res": "896x512",
+   "wan_res": "1280x704",
    "actions": [
-    "the neighbour lifts the paper-wrapped tobacco packet toward Kailas babu with a friendly smile",
-    "Kailas babu leans forward to smell the packet, then nods with raised eyebrows"
+    "the neighbour dips his head in a respectful half-bow, eyebrows raised in a mock-solemn request; Kailas babu draws himself up, eyebrows lifting, then breaks into a pleased smile",
+    "Kailas babu nods slowly, still smiling; the neighbour nods back"
    ],
    "plants": [
     6
@@ -186,7 +188,7 @@
     10,
     10
    ],
-   "subject": "a paper-wrapped packet of fresh dark-brown tobacco leaf lying open on the white-sheeted chouki, golden daylight on the leaves",
+   "subject": "a moustached neighbour of about forty in close-up, speaking encouragingly, a warm coaxing smile, in warm daylight",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -197,7 +199,9 @@
    },
    "layer": "present",
    "transition_in": "cut",
-   "bible_refs": [],
+   "bible_refs": [
+    "neighbours"
+   ],
    "sound": {
     "sfx": [],
     "music": "drone"

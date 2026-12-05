@@ -1,6 +1,6 @@
 {
  "spine": "Kailas babu praises the neighbours' gift tobacco and spins the tale of his rare costly tobacco, offering a taste; everyone knows the key will be lost and old Ganesh will meekly take the blame, so they answer with one voice that their own will do.",
- "fidelity": "Checked against the scene text and f01s008 (the gift packet; his room, hookah and chouki, daylight): Kailas babu appears in everyday dress; the neighbours are a group with no single face; Ganesh appears from shot 8 as his bible entry describes him (coarse white dhoti, checked gamchha) and nowhere before his name in the text; the key and the tale of the costly tobacco are told by objects and a gesture (a padlocked chest, a pinched finger and thumb, a jumbled floor and shelf), so no price numeral or lettering appears anywhere; the tale is shown as Kailas babu's gesture in the present layer, not a flashback, so no dissolve; the sound is room tone plus the crowd in the one wide shot; the only Wan shot (shot 10, beat 12) is the peak: Ganesh's silent acceptance of the blame, one figure and one gesture. The text's last clause ('ours is good') is answered by the humble hookah. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words.",
+ "fidelity": "Checked against the scene text and f01s008 (the gift packet; his room, hookah and chouki, daylight): Kailas babu appears in everyday dress; the neighbours are a group with no single face; Ganesh appears from shot 8 as his bible entry describes him (coarse white dhoti, checked gamchha) and nowhere before his name in the text; the key and the tale of the costly tobacco are told by objects and a gesture (a padlocked chest, a pinched finger and thumb, a jumbled floor and shelf), so no price numeral or lettering appears anywhere; the tale is shown as Kailas babu's gesture in the present layer, not a flashback, so no dissolve; the sound is room tone plus the crowd in the one wide shot; the only Wan shot (shot 10, beat 12) is the peak: Ganesh's silent acceptance of the blame, one figure and one gesture. The text's last clause ('ours is good') is answered by the humble hookah. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review a0ca2b30d5005fd66 (read-only) fixes applied: Wan at 1280x704 with one slow nod and no meeting hands, the gift packet shown in shot 1, a key shelf instead of a second jumble, fewer people and hand poses for stills; the reviewer's light worry about f01s010 does not hold (f01s010 shot 1 is warm daylight), so the threshold stays sunlit. The 5.0 s Wan shot costs two clips (planner estimate); the owner may accept or re-time.",
  "motifs": [
   "Kailas babu's brass hookah (f01s005-f01s008), now drawn on, then set against the neighbours' humbler hookah",
   "the brass-bound wooden chest (f01s006-f01s007), now padlocked with its key lost",
@@ -12,7 +12,7 @@
     0,
     0
    ],
-   "subject": "Kailas babu seated on the white-sheeted chouki drawing on the long pipe of his brass hookah, his eyes closed in savouring, a thin curl of smoke rising, in warm daylight",
+   "subject": "Kailas babu seated on the white-sheeted chouki, the pipe-stem of his brass hookah held loosely in his lowered hand, a thin curl of smoke rising from his lips, eyes closed in savouring, a small open paper packet of plain unmarked dark tobacco on the white sheet beside him, in warm daylight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -27,7 +27,9 @@
     "kailas"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "hookah bubbling"
+    ],
     "music": "drone"
    }
   },
@@ -60,7 +62,7 @@
     3,
     3
    ],
-   "subject": "Kailas babu gazing upward with a proud faraway smile, his finger and thumb pinched together at chest height as though holding a precious pinch of rare tobacco, in warm daylight",
+   "subject": "Kailas babu gazing upward with a proud faraway smile, a small knotted cloth pouch held up on his open palm at chest height, in warm daylight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -85,7 +87,7 @@
     4,
     4
    ],
-   "subject": "over the backs of three neighbours seated on a woven mat, Kailas babu leaning forward from his chouki with raised eyebrows and one palm turned up in friendly invitation, in warm daylight",
+   "subject": "over the backs of two neighbours seated on a woven mat, Kailas babu leaning forward from his chouki with raised eyebrows and one palm turned up in friendly invitation, in warm daylight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -110,7 +112,7 @@
     5,
     5
    ],
-   "subject": "three moustached neighbours in white exchanging knowing smiles, eyes twinkling, one gently shaking his head, in warm daylight",
+   "subject": "three moustached neighbours in white seen from the side, exchanging knowing smiles, eyes twinkling, a bar of sun through the barred window falling across the mat",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -156,7 +158,7 @@
     7,
     7
    ],
-   "subject": "a jumble of folded cloths, a brass pot and small tin boxes pulled out and spread over the red-oxide floor, a search left half done, in warm daylight",
+   "subject": "a jumble of folded cloths and a brass pot pulled out and spread over the red-oxide floor, a search left half done, in warm daylight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -203,7 +205,7 @@
     10,
     11
    ],
-   "subject": "a crowded wooden shelf of mismatched brass pots, tin boxes and cloth bundles stacked at odd angles in a corner, in warm daylight",
+   "subject": "a small iron key lying forgotten on a dusty wooden shelf behind a stack of plain unmarked tin boxes and cloth bundles, a dim corner of the whitewashed room",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -225,7 +227,7 @@
     12,
     12
    ],
-   "subject": "Ganesh, wiry and grey-stubbled, standing alone in the whitewashed room with a meek resigned face, in warm daylight",
+   "subject": "Ganesh, wiry and grey-stubbled, standing alone and upright in the whitewashed room, a blank patient face, his arms hanging at his sides, in warm daylight",
    "framing": "medium shot",
    "motion": "wan",
    "layer": "present",
@@ -237,9 +239,9 @@
     "sfx": [],
     "music": "phrase"
    },
-   "wan_res": "896x512",
+   "wan_res": "1280x704",
    "actions": [
-    "Ganesh slowly bows his head and joins his palms at his chest in meek acceptance"
+    "Ganesh slowly lowers his chin and eyes, his shoulders sink, and he gives one small slow nod, his arms hanging loosely"
    ],
    "plants": [
     8
@@ -266,9 +268,7 @@
     "neighbours"
    ],
    "sound": {
-    "sfx": [
-     "crowd murmur"
-    ],
+    "sfx": [],
     "music": "drone"
    }
   },
@@ -277,7 +277,7 @@
     14,
     15
    ],
-   "subject": "one moustached neighbour of about forty with a warm apologetic smile, his palm raised politely, in warm daylight",
+   "subject": "one moustached neighbour of about forty with a warm apologetic smile, his right hand resting flat on his chest, in warm daylight",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
