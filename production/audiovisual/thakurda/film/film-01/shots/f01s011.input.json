@@ -1,0 +1,498 @@
+{
+ "spine": "The narrator believes Kailas babu knew that everyone saw through his Nayanjor pretence and that the mutual make-believe was only friendship, but young and irritated he could not bear the harmless pride, for the old man, wise in practical matters, had no sense of proportion about Nayanjor and swallowed every flattering exaggeration unsuspecting.",
+ "fidelity": "Checked against the scene text, f01s010 and f01s012: this is the narrator's reflection, so Kailas babu and the neighbours appear in the same warm-daylight room as f01s008-f01s010 (everyday white dress) and the narrator appears three times in his bible dress, in daylight at his own house (profile, hands, from behind at his window); the two imagined inserts (Nayanjor's lamp-lit courtyard as Kailas babu's pretence of a living house, the tipped balance for 'stupidity outweighs a thousand graver faults') are marked imagined and bracketed by dissolves; the exaggerating neighbour is one anonymous member of the neighbours group; no lettering; the long clause 'when other people, in jest or to please him ... exaggeration' (beat 19, 7.6 s, no punctuation inside) is the scene's one Wan shot and the peak, planted by the huge shadow of Kailas babu thrown by the low afternoon sun (his lack of proportion).",
+ "motifs": [
+  "the narrator at his barred window looking next door (f01s004-f01s005), now tight-jawed and then seen from behind with folded arms",
+  "the brass balance (f01s003-f01s005), now tipped so that a single small pot outweighs a heap of chains",
+  "Nayanjor's courtyard of countless clay lamps (f01s001), now only Kailas babu's pretence of a living house",
+  "the brass-bound wooden chest of finery (f01s002, f01s009), now standing open"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "Kailas babu, thin and upright, seated alone on the low chouki divan in his small bare whitewashed room, hands folded in his lap, a calm knowing look, a bar of sunlight from the iron-barred window across the red-oxide floor",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    1
+   ],
+   "subject": "the great columned courtyard of Nayanjor glowing gold with rows of clay lamps on every balcony and step, as bright as if the house still lived",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "two moustached neighbours in white dhotis nodding along with raised palms of agreement and warm smiles, seen across the small whitewashed room in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "Kailas babu's gentle lined face in close-up, eyes lowered, a quiet knowing half-smile under the white moustache, in soft daylight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    5
+   ],
+   "subject": "Kailas babu sitting shoulder to shoulder with two moustached neighbours on the divan, all three smiling warmly at one another, in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    6
+   ],
+   "subject": "the narrator's handsome young face in profile, a frown deepening between his brows, jaw tight, thin black moustache, daylight from a barred window on his cheek",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    8
+   ],
+   "subject": "a young man's fingers drumming restlessly on a teak desk, a cream panjabi cuff, beside a brass inkstand, in clear daylight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    9
+   ],
+   "subject": "a brass balance on a teak desk, one pan sagging low under a single small clay pot while the other pan, heaped with iron chains, floats high, in clear daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    11
+   ],
+   "subject": "Kailas babu listening with sharp thoughtful eyes, brow slightly furrowed, head tilted attentively, in warm daylight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "two moustached neighbours bending earnestly toward seated Kailas babu, who raises one thoughtful finger to give his counsel, in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    13,
+    14
+   ],
+   "subject": "Kailas babu standing with his chin high and one arm sweeping wide as if showing a great estate, two moustached neighbours listening politely, in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    15,
+    15
+   ],
+   "subject": "the old brass-bound wooden chest standing open in the swept whitewashed room, a cut-glass rose-water sprinkler and a small silver perfume box glinting on its lid, in warm daylight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    16,
+    16
+   ],
+   "subject": "three moustached neighbours in white dhotis sitting in a row with fond amused smiles, eyes twinkling, none speaking, in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    17,
+    17
+   ],
+   "subject": "Kailas babu mid-story with one hand lifted, a moustached neighbour opposite listening with a perfectly straight face and pressed lips, in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    18,
+    18
+   ],
+   "subject": "a huge shadow of a thin standing man thrown across a whitewashed wall by the low afternoon sun through the doorway, the shadow towering to the ceiling",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    19,
+    19
+   ],
+   "subject": "Kailas babu seated on his divan and one moustached neighbour seated on a mat facing him, both in frame, in warm daylight",
+   "framing": "medium shot",
+   "motion": "wan",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "phrase"
+   },
+   "wan_res": "896x512",
+   "actions": [
+    "The moustached neighbour spreads both arms wide to show something enormous, eyes wide and eager, while Kailas babu listens, beaming",
+    "The neighbour flings one arm high toward the ceiling, and Kailas babu nods eagerly, delighted, one hand on his knee"
+   ],
+   "plants": [
+    15
+   ]
+  },
+  {
+   "beats": [
+    20,
+    21
+   ],
+   "subject": "Kailas babu seated on his divan, beaming with childlike trust, nodding, hands open on his knees, in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    22,
+    22
+   ],
+   "subject": "Kailas babu asleep on his divan under a white sheet, a peaceful smile on his lined face, a bar of afternoon sunlight lying across the sheet",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    23,
+    23
+   ],
+   "subject": "the narrator, a handsome young Bengali gentleman, seen from behind at his barred window with arms folded, looking across at the window of Kailas babu's lodging next door, in warm afternoon daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "the open iron-barred window of Kailas babu's small lodging, a spotless white cloth drying on its sill, in warm afternoon daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 16,
+  "at": 70.0
+ }
+}

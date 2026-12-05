@@ -1,0 +1,425 @@
+{
+ "spine": "The narrator sometimes longs to blow the old man's false fortress apart with two cannon-shots, as a hunter longs to shoot a bird sitting at ease and a boy to kick a poised boulder down the slope, because things that are about to fall yet hold on tempt the onlooker to complete them, and only idleness and common custom stop him.",
+ "fidelity": "Checked against the scene text and f01s011: the narrator and Kailas babu appear in the same warm afternoon daylight as f01s010-f01s011 (everyday white dress, the narrator in his bible dress); no boy, hunter or other person is drawn, because they are the narrator's similes and not bible characters: the hunter's wish is the barrel of an old gun, the boy's wish is a small bare footprint beside the boulder, then a Wan boulder that tips and rolls; the cannon, bird, boulder, clay saucers, cracked wall and cockerel are marked imagined, one run bracketed by dissolves from 9.1 s to 55.3 s, with Kailas babu's lies drawn as a stack of clay saucers and a cracked wall and the true gun as an old gun barrel; the narrator's fierce narrowed eyes are the peak (the impulse), his sprawled idleness and the open unclenched hand are the restraint; no lettering.",
+ "motifs": [
+  "the narrator's clenched fist on his teak desk (f01s004), now an eye narrowed along an imagined gun and then an open, unclenched hand",
+  "the narrator's and Kailas babu's houses side by side in the lane (f01s003, f01s004), now one door shut and one door open",
+  "Kailas babu's swept whitewashed room and divan (f01s005, f01s008), now the calm of a man the narrator will not shoot down"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "the narrator, a handsome young Bengali gentleman, standing at his barred window in warm afternoon daylight with a tight faint smile, a hard glint in his eyes, looking next door",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    1
+   ],
+   "subject": "Kailas babu's small whitewashed lodging seen across the lane in afternoon sun, the parapet of its flat roof like the wall of a little fort, its barred window shut",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "Kailas babu seated serenely on the divan of his swept room, hands resting on his knees, an untroubled secure smile, sunlight from the barred window on his white sheet",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "two black iron cannon on wooden wheels firing white clouds of smoke toward a thin whitewashed plaster fort wall that crumbles into dust, in grey daylight",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "imagined",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "cannon fire"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "one small brown bird perched comfortably on a leafy branch in warm light, its head tilted, at ease",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "the long black barrel of an old muzzle-loading gun levelled at a leafy branch where one small bird sits",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    6
+   ],
+   "subject": "a rounded grey boulder balanced on the edge of a ledge high on a steep rocky mountainside under a grey sky, tiny in the wide view",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    7
+   ],
+   "subject": "small bare footprints pressed in the dust at the foot of a boulder, one fresh footprint pointing toward it",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    8,
+    9
+   ],
+   "subject": "a few loose pebbles trickling down a steep dusty slope away from a poised boulder, dust lifting",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "a single thin tree root gripping the rock face and holding a boulder in place at the edge of the slope",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    11,
+    11
+   ],
+   "subject": "a grey boulder balanced on the lip of a steep rocky hillside, a thin root at its base, loose pebbles around it, in grey daylight",
+   "framing": "medium shot",
+   "motion": "wan",
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   },
+   "wan_res": "896x512",
+   "actions": [
+    "The boulder rocks slightly on the lip as loose pebbles trickle past it down the slope",
+    "The boulder tips over the edge and rolls down the steep slope, dust rising behind it"
+   ]
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "a tall wobbling stack of small clay saucers balanced on bare dusty ground, leaning slightly, in grey daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    13,
+    13
+   ],
+   "subject": "a thin whitewashed plaster wall with a crack running up it, loose bricks and crumbs of lime at its base",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    14,
+    14
+   ],
+   "subject": "a brown cockerel strutting with its chest puffed out and its head high before the black muzzle of an old gun",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    15,
+    15
+   ],
+   "subject": "the narrator's face in close-up, eyes fierce and narrowed as if sighting along a gun barrel, jaw set hard, daylight from a barred window on one cheek",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "phrase"
+   },
+   "plants": [
+    14
+   ]
+  },
+  {
+   "beats": [
+    16,
+    16
+   ],
+   "subject": "the narrator seated sprawled back in a cane armchair with one slippered foot swinging, a lazy half-lidded look, a palm-leaf fan idle on his knee",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    17,
+    17
+   ],
+   "subject": "the narrator's hand unclenching and lying open on a teak desk beside a brass inkstand, fingers loose and calm, in clear daylight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "two houses side by side in the sunlit lane, the narrator's large plain house with its heavy door shut and Kailas babu's small lodging beside it with its arched door standing open",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 15,
+  "at": 57.5
+ }
+}
