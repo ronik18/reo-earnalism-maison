@@ -114,7 +114,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "one blank-faced, unmarked, worn copper coin lying on a clean teak desk top in morning light, nothing else on the desk",
+      "subject": "one blank-faced, unmarked, worn copper coin lying alone on a clean teak desk top in morning light",
       "bible_refs": [],
       "sound": {
         "vo": "তাহাতে আমার ত শিকি পয়সার লোকসান নাই,",
@@ -557,7 +557,7 @@
     "the narrator's iron safe and teak desk (the desk where the plan is drawn up in f01s017)",
     "Kailas babu's brass hookah and spotless white chadar in the whitewashed room"
   ],
-  "fidelity": "Checked against the scene text and f01s004: the narrator appears once, from behind, in his bible dress (his younger self in story time, present layer as in f01s004), his father is not drawn; Kailas babu appears in everyday white dress as in f01s003-f01s004, and the neighbours are an unanchored group; no lettering or numerals anywhere (the desk is bare); the reported questions are answered only by the neighbours' faces and by objects (empty chair, water pot), not by invented named persons; the two long clauses (beats 12 and 19) are split on pauses measured at -30 dB with word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words; midday light for the lane, oil lamps only in the dusk shots. Independent review a94043980e4a513a6 (read-only) fixes applied: no invented deafness, Wan actions simplified to one gesture each with both figures already in frame, one dusk shot then a morning run then midday, no almsgiving image, a blank coin.",
+  "fidelity": "Checked against the scene text and f01s004: the narrator appears once, from behind, in his bible dress (his younger self in story time, present layer as in f01s004), his father is not drawn; Kailas babu appears in everyday white dress as in f01s003-f01s004, and the neighbours are an unanchored group; no lettering or numerals anywhere (the desk is bare); the reported questions are answered only by the neighbours' faces and by objects (empty chair, water pot), not by invented named persons; the two long clauses (beats 12 and 19) are split on pauses measured at -30 dB with word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words; midday light for the lane, oil lamps only in the dusk shots. Independent review a94043980e4a513a6 (read-only) fixes applied: no invented deafness, Wan actions simplified to one gesture each with both figures already in frame, one dusk shot then a morning run then midday, no almsgiving image, a blank coin. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
   "breath_min": {
     "seconds": 0.15,
     "reason": "Owner, 5 Dec 2026 (\"Yes, set breath_min 0.15 for f01s005\"): cut on the 0.15 s pauses inside the unpunctuated clauses 'ইহাও দেখা গিয়াছে আমি ... না' (28.02-28.17 s) and 'যেখানে যাহার ... করিত' (52.21-52.37 s), measured on voice/f01s005.wav with ffmpeg silencedetect at -30 dB; the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
@@ -571,10 +571,10 @@
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-12-05T08:17:12+00:00",
-    "reviewer": "independent review agent a94043980e4a513a6 (read-only; fixes applied)",
-    "plan_sha256": "86f6dce4042371cd0ce353a8856e59475b02d816d15482dd5dec55a2d17691b7",
-    "input_sha256": "1761b0e402f16f2f587221a07ff16ddc37ebcf259cefdada0bbc0a6d514db837",
+    "at": "2026-12-05T09:25:39+00:00",
+    "reviewer": "independent review agent a6fbd62070237ddcf (read-only; fixes applied)",
+    "plan_sha256": "dc93dad4f2e77c0a10fb9d7f408d19e1402f5372c31c70b161301c56ec73aa0a",
+    "input_sha256": "9f74678709177542e143487427609e1577a53a13c55593b670d648f1f4fc2f43",
     "wan_shots": [
       11
     ]

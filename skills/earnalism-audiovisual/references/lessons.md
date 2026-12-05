@@ -47,3 +47,8 @@ advice (L1-L11) and print when `plan-shots` runs.
 - Draft in parallel, review independently, apply fixes, re-plan, approve: about 6 sonnet agents per 20 scenes covers a film.
 - Re-planning an approved scene drops its approval: never re-run plan-shots on an approved scene without meaning to.
 - Keep briefs and scripts in the skill (`references/briefs/`, `software/scripts/`), not in a scratch folder.
+
+- Swapping a negative for another word that cannot be drawn ("silent", "dark blue", "no horses" -> still names horses) fails
+  the same way: say what is visible ("closed-lip smiles", "a deep blue square of dusk sky", the pole resting on the floor).
+  A crop is stated by what fills the frame ("the frame ending at his ankles"), not by what is absent.
+- Do not re-plan a scene whose stills are already generated for a lint nicety: the stills bind to the shot's words.

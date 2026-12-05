@@ -115,7 +115,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a cut-glass and silver rose-water sprinkler, a small silver perfume box and a gold plate set together on a white cloth spread over the chouki, glinting in warm window light",
+      "subject": "a cut-glass and silver rose-water sprinkler, a small silver perfume box and a gold plate set together on a white cloth spread over the chouki, gleaming in warm window light",
       "bible_refs": [],
       "sound": {
         "vo": "কিন্তু একটি বহুমূল্য গোলাপপাশ, আতরদান, একটি সোনার রেকাবী,",
@@ -279,7 +279,7 @@
     "Kailas babu's silver albola hookah, a brass hookah in f01s005-f01s006, now the saved silver one on a tray",
     "the folded white chadar on his rack (f01s005-f01s006), now pressed with his own hands behind a shut door"
   ],
-  "fidelity": "Checked against the scene text and f01s006 (the chest is shown shut there) and f01s008 (his room again, daylight): Kailas babu appears twice (shots 1 and 8), in everyday dress (the jamajora, pagri and shawl are shown only as objects: bible formal_when lists f01s007's inventory, but the formal-dress figure is kept for f01s020-f01s022); no other person is drawn; the papers are plain, unmarked and wrapped in cloth, the treasures are those of the bible's `treasures` list the text names (sprinkler, perfume box, gold plate, silver albola, shawl, jamajora, pagri; the asrafi mala is omitted as the text omits it) in the chest the bible names; the lost estates are told by an object (dusty tied papers), not by a flashback, so all shots are present layer and no dissolve is needed; no lamps, soft window light throughout. Shot 1 is the only Wan; it is the scene's R1 answer for the 7.55 s opening clause (0-7.55 s, no legal cut), whose two actions follow the narrated dhoti and pleating. The peak (the treasures coming out) falls at 40.0 s (84%); the narration's final turn, the glory kept (beat 13), falls after the window. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review a834456fa83893005 (read-only) fixes applied: Wan at 1280x704 with single-gesture actions, a person shot before the peak, no levitating coat, fewer repeats of the shut chest.",
+  "fidelity": "Checked against the scene text and f01s006 (the chest is shown shut there) and f01s008 (his room again, daylight): Kailas babu appears twice (shots 1 and 8), in everyday dress (the jamajora, pagri and shawl are shown only as objects: bible formal_when lists f01s007's inventory, but the formal-dress figure is kept for f01s020-f01s022); no other person is drawn; the papers are plain, unmarked and wrapped in cloth, the treasures are those of the bible's `treasures` list the text names (sprinkler, perfume box, gold plate, silver albola, shawl, jamajora, pagri; the asrafi mala is omitted as the text omits it) in the chest the bible names; the lost estates are told by an object (dusty tied papers), not by a flashback, so all shots are present layer and no dissolve is needed; no lamps, soft window light throughout. Shot 1 is the only Wan; it is the scene's R1 answer for the 7.55 s opening clause (0-7.55 s, no legal cut), whose two actions follow the narrated dhoti and pleating. The peak (the treasures coming out) falls at 40.0 s (84%); the narration's final turn, the glory kept (beat 13), falls after the window. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review a834456fa83893005 (read-only) fixes applied: Wan at 1280x704 with single-gesture actions, a person shot before the peak, no levitating coat, fewer repeats of the shut chest. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
   "speech_end": 45.589,
   "compute": {
     "stills": 11,
@@ -289,10 +289,10 @@
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-12-05T09:05:52+00:00",
-    "reviewer": "independent review agent a834456fa83893005 (read-only; fixes applied)",
-    "plan_sha256": "fc20571c7a9c92d84d91cd5ee096708dece139704cb52039d51caad3e7ee804b",
-    "input_sha256": "72712d41b17f979ff4fe97ac7c54ea3f8d997dd4fca454ffdce83df33983bf39",
+    "at": "2026-12-05T09:25:39+00:00",
+    "reviewer": "independent review agent a6fbd62070237ddcf (read-only; fixes applied)",
+    "plan_sha256": "865c2b4beb1dec9c827b8dcee1807e259fd659cb5c12ae971af25589f1db16d3",
+    "input_sha256": "274b87191982d3bc2126271243eb554fab18aa4a620a9743110130c652fbbd49",
     "timing_sha256": "5f6a59afc5c4f515786b0df72cd3179a3e307f695090efe4ed8e279d525a3c07",
     "wan_shots": [
       1

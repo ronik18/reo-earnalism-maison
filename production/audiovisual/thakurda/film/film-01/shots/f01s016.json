@@ -131,7 +131,9 @@
       ],
       "sound": {
         "vo": "স্বয়ং পৌত্রীটিকে অর্ঘ্য দিবার মানসে আমার পূজার বোধন করিতে আসিবেন,",
-        "sfx": [],
+        "sfx": [
+          "lane ambience"
+        ],
         "music": "drone"
       },
       "layer": "imagined",
@@ -237,7 +239,8 @@
       "sound": {
         "vo": "কোন বিষয়ে অগ্রসর হইয়া কাহারও নিকটে প্রার্থনা করে নাই—",
         "sfx": [
-          "lamp flame"
+          "lamp flame",
+          "lane ambience"
         ],
         "music": "phrase"
       },
@@ -336,7 +339,7 @@
     "the lamps of Nayanjor in glory (f01s001, f01s002), here the lit courtyard of the babus who never begged",
     "the narrator's iron-bound door and the offerings he expected (f01s015's worship, now unanswered)"
   ],
-  "fidelity": "Checked against the scene text and f01s015/f01s017 after review: Kusum (bible entry, anchor not yet drawn) is a plain young granddaughter the narrator never noticed, in dignified medium shots and close-ups only (shot 2 changed from wide to medium shot, the bible allows no small wide figure); the narrator in his bible dress; Kailas babu in everyday white; the narrator's expectation (beat 9) is an imagined insert and the babus of Nayanjor (beats 13-14) a memory insert in the gold lamplit courtyard, both bracketed by present shots; the narrator's friend who heard the remark is not drawn (his bible entry is the disguised friend of later scenes), so shot 8 is Kailas seated in profile, hands on knees, not addressing a listener; the lodging is 'beside' the narrator's house as in f01s012/f01s017; light moves from afternoon (shot 7 now plain afternoon) to gold from shot 10 to the end, opening f01s017's dusk; lane ambience runs on every exterior/lane shot 2-4, 6-8, 10-12 and drops only in the room (1) and the inserts (5, 9), lamp flame only under the visible lamps of shot 9; no lettering anywhere (door of shot 12 stated plain unlettered); the father is not drawn. Peak moved to 38.3 s (78.8%), on the measured breath before 'প্রার্থনা করে নাই'; it stays the pride image because the human-cost beat, Kusum at 'চিরকুমারী' (40.4 s, 83%), is a 2.7 s shot, under the 4 s minimum. R1: every glide is under 6 s on measured pauses; word positions in the position rows are estimated, so pictures may sit up to about 1 s off their words.",
+  "fidelity": "Checked against the scene text and f01s015/f01s017 after review: Kusum (bible entry, anchor not yet drawn) is a plain young granddaughter the narrator never noticed, in dignified medium shots and close-ups only (shot 2 changed from wide to medium shot, the bible allows no small wide figure); the narrator in his bible dress; Kailas babu in everyday white; the narrator's expectation (beat 9) is an imagined insert and the babus of Nayanjor (beats 13-14) a memory insert in the gold lamplit courtyard, both bracketed by present shots; the narrator's friend who heard the remark is not drawn (his bible entry is the disguised friend of later scenes), so shot 8 is Kailas seated in profile, hands on knees, not addressing a listener; the lodging is 'beside' the narrator's house as in f01s012/f01s017; light moves from afternoon (shot 7 now plain afternoon) to gold from shot 10 to the end, opening f01s017's dusk; lane ambience runs on every exterior/lane shot 2-4, 6-8, 10-12 and drops only in the room (1) and the inserts (5, 9), lamp flame only under the visible lamps of shot 9; no lettering anywhere (door of shot 12 stated plain unlettered); the father is not drawn. Peak moved to 38.3 s (78.8%), on the measured breath before 'প্রার্থনা করে নাই'; it stays the pride image because the human-cost beat, Kusum at 'চিরকুমারী' (40.4 s, 83%), is a 2.7 s shot, under the 4 s minimum. R1: every glide is under 6 s on measured pauses; word positions in the position rows are estimated, so pictures may sit up to about 1 s off their words. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
   "speech_end": 46.634,
   "compute": {
     "stills": 12,
@@ -346,10 +349,10 @@
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-12-05T09:07:00+00:00",
-    "reviewer": "independent review agent a1ca5ce8426e6670b (read-only; fixes applied)",
-    "plan_sha256": "3d792ec1aa07190fccc1e90898e5972efe3e2e5aafc8b3bef94aed5872d24499",
-    "input_sha256": "2a0ca7245975a0c78560aaed77a8ce5a21c5bc545123984e74ba0a46c7b1aa8f",
+    "at": "2026-12-05T09:25:41+00:00",
+    "reviewer": "independent review agent a6fbd62070237ddcf (read-only; fixes applied)",
+    "plan_sha256": "26b26bc455b35f9e06ba2e1fb721a3c5feec9e8d5b0ba56e1acbba421b4d5e81",
+    "input_sha256": "96a70d63fc28151f7fc2f492bc1da5b40576af562e0c197a1ead195c8407c074",
     "timing_sha256": "d00e05638a15260531bcbe9f0b8de3256e382d5d6aff2f508e9ee2a750fa932f",
     "wan_shots": []
   }

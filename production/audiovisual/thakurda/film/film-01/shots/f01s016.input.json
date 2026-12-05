@@ -1,6 +1,6 @@
 {
  "spine": "The narrator never thought Kailas babu's granddaughter beautiful or a bride, yet he took for granted that the old man would bring her to him as an offering to open his worship; Kailas babu did not, and let it be known that the babus of Nayanjor never advanced to beg of anyone, even if the girl stayed unmarried for ever.",
- "fidelity": "Checked against the scene text and f01s015/f01s017 after review: Kusum (bible entry, anchor not yet drawn) is a plain young granddaughter the narrator never noticed, in dignified medium shots and close-ups only (shot 2 changed from wide to medium shot, the bible allows no small wide figure); the narrator in his bible dress; Kailas babu in everyday white; the narrator's expectation (beat 9) is an imagined insert and the babus of Nayanjor (beats 13-14) a memory insert in the gold lamplit courtyard, both bracketed by present shots; the narrator's friend who heard the remark is not drawn (his bible entry is the disguised friend of later scenes), so shot 8 is Kailas seated in profile, hands on knees, not addressing a listener; the lodging is 'beside' the narrator's house as in f01s012/f01s017; light moves from afternoon (shot 7 now plain afternoon) to gold from shot 10 to the end, opening f01s017's dusk; lane ambience runs on every exterior/lane shot 2-4, 6-8, 10-12 and drops only in the room (1) and the inserts (5, 9), lamp flame only under the visible lamps of shot 9; no lettering anywhere (door of shot 12 stated plain unlettered); the father is not drawn. Peak moved to 38.3 s (78.8%), on the measured breath before 'প্রার্থনা করে নাই'; it stays the pride image because the human-cost beat, Kusum at 'চিরকুমারী' (40.4 s, 83%), is a 2.7 s shot, under the 4 s minimum. R1: every glide is under 6 s on measured pauses; word positions in the position rows are estimated, so pictures may sit up to about 1 s off their words.",
+ "fidelity": "Checked against the scene text and f01s015/f01s017 after review: Kusum (bible entry, anchor not yet drawn) is a plain young granddaughter the narrator never noticed, in dignified medium shots and close-ups only (shot 2 changed from wide to medium shot, the bible allows no small wide figure); the narrator in his bible dress; Kailas babu in everyday white; the narrator's expectation (beat 9) is an imagined insert and the babus of Nayanjor (beats 13-14) a memory insert in the gold lamplit courtyard, both bracketed by present shots; the narrator's friend who heard the remark is not drawn (his bible entry is the disguised friend of later scenes), so shot 8 is Kailas seated in profile, hands on knees, not addressing a listener; the lodging is 'beside' the narrator's house as in f01s012/f01s017; light moves from afternoon (shot 7 now plain afternoon) to gold from shot 10 to the end, opening f01s017's dusk; lane ambience runs on every exterior/lane shot 2-4, 6-8, 10-12 and drops only in the room (1) and the inserts (5, 9), lamp flame only under the visible lamps of shot 9; no lettering anywhere (door of shot 12 stated plain unlettered); the father is not drawn. Peak moved to 38.3 s (78.8%), on the measured breath before 'প্রার্থনা করে নাই'; it stays the pride image because the human-cost beat, Kusum at 'চিরকুমারী' (40.4 s, 83%), is a 2.7 s shot, under the 4 s minimum. R1: every glide is under 6 s on measured pauses; word positions in the position rows are estimated, so pictures may sit up to about 1 s off their words. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
  "motifs": [
   "Kailas babu's whitewashed lodging, chouki divan and arched doorway (f01s002, f01s005)",
   "the lamps of Nayanjor in glory (f01s001, f01s002), here the lit courtyard of the babus who never begged",
@@ -132,7 +132,9 @@
     "kusum"
    ],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lane ambience"
+    ],
     "music": "drone"
    }
   },
@@ -234,7 +236,8 @@
    ],
    "sound": {
     "sfx": [
-     "lamp flame"
+     "lamp flame",
+     "lane ambience"
     ],
     "music": "phrase"
    },

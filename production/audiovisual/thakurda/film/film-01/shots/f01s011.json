@@ -48,7 +48,8 @@
       "sound": {
         "vo": "এবং যখন তিনি ভূতপূর্ব্ব নয়নজোড়কে বর্ত্তমান বলিয়া ভান",
         "sfx": [
-          "lamp flame"
+          "lamp flame",
+          "day room tone"
         ],
         "music": "drone"
       },
@@ -340,7 +341,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "three moustached neighbours in white dhotis sitting in a row with fond amused smiles, eyes twinkling, none speaking, in warm daylight",
+      "subject": "three moustached neighbours in white dhotis sitting in a row with fond closed-lip amused smiles, eyes twinkling, in warm daylight",
       "bible_refs": [
         "neighbours"
       ],
@@ -560,7 +561,7 @@
     "Nayanjor's courtyard of countless clay lamps (f01s001), now only Kailas babu's pretence of a living house",
     "the brass-bound wooden chest of finery (f01s002, f01s009), now standing open"
   ],
-  "fidelity": "Checked against the scene text, f01s010 and f01s012 (review fixes applied 5 Dec 2026): this is the narrator's reflection, so Kailas babu and the neighbours appear in the same everyday white dress as f01s008-f01s010; light resets from f01s010's grey rain to a pale bar of sunlight after rain (shot 1) and then warm afternoon daylight, with the day room tone under every present shot; the narrator appears three times in his bible dress (profile, hands, from behind at his window); the two imagined inserts (Nayanjor's courtyard ablaze with lit lamps and deserted, the tipped balance for 'stupidity outweighs a thousand graver faults') are bracketed by dissolves; the shadow in shot 15 carries no bible_refs so that only a shadow is drawn (the metaphor for his lost proportion); the exaggerating neighbour is one anonymous member of the neighbours group, and the neighbours bible line says three men, so group shots say three (four figures with Kailas babu) and the close-ups of one neighbour rest on a root decision about that count; shot 14 is a close-up of one blank-faced neighbour, shot 17 a close-up of Kailas babu so that the two-shot is not repeated; shot 18 shows him dozing upright against a bolster (no sheet); the long clause 'when other people, in jest or to please him ... exaggeration' (beat 19, 8.1 s, no punctuation inside) is the scene's one Wan shot at 1280x704 (faces, hands, climax): the neighbour spreads his arms then raises one arm high while Kailas babu beams, all figures in frame from the first frame; it is the peak at 70.0 s (82.9%), planted by the shadow (shot 15); the truer climax, Kailas babu's trusting acceptance (85-97%), lies outside the 70-85% window, so the in-window exaggeration beat is the peak; shot 20 ends on the barred window standing ajar with a white cloth on the sill, matched by f01s012 shot 2. TIMING CAVEAT: the cuts at 11.07 and 14.13 rest on position-split rows, so pictures may sit about 1 s off their words; the cuts at 25.28, 35.07, 43.55 and 52.47 sit on abutting unit rows with no measured pause.",
+  "fidelity": "Checked against the scene text, f01s010 and f01s012 (review fixes applied 5 Dec 2026): this is the narrator's reflection, so Kailas babu and the neighbours appear in the same everyday white dress as f01s008-f01s010; light resets from f01s010's grey rain to a pale bar of sunlight after rain (shot 1) and then warm afternoon daylight, with the day room tone under every present shot; the narrator appears three times in his bible dress (profile, hands, from behind at his window); the two imagined inserts (Nayanjor's courtyard ablaze with lit lamps and deserted, the tipped balance for 'stupidity outweighs a thousand graver faults') are bracketed by dissolves; the shadow in shot 15 carries no bible_refs so that only a shadow is drawn (the metaphor for his lost proportion); the exaggerating neighbour is one anonymous member of the neighbours group, and the neighbours bible line says three men, so group shots say three (four figures with Kailas babu) and the close-ups of one neighbour rest on a root decision about that count; shot 14 is a close-up of one blank-faced neighbour, shot 17 a close-up of Kailas babu so that the two-shot is not repeated; shot 18 shows him dozing upright against a bolster (no sheet); the long clause 'when other people, in jest or to please him ... exaggeration' (beat 19, 8.1 s, no punctuation inside) is the scene's one Wan shot at 1280x704 (faces, hands, climax): the neighbour spreads his arms then raises one arm high while Kailas babu beams, all figures in frame from the first frame; it is the peak at 70.0 s (82.9%), planted by the shadow (shot 15); the truer climax, Kailas babu's trusting acceptance (85-97%), lies outside the 70-85% window, so the in-window exaggeration beat is the peak; shot 20 ends on the barred window standing ajar with a white cloth on the sill, matched by f01s012 shot 2. TIMING CAVEAT: the cuts at 11.07 and 14.13 rest on position-split rows, so pictures may sit about 1 s off their words; the cuts at 25.28, 35.07, 43.55 and 52.47 sit on abutting unit rows with no measured pause. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
   "speech_end": 82.455,
   "compute": {
     "stills": 20,
@@ -570,10 +571,10 @@
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-12-05T09:06:57+00:00",
-    "reviewer": "independent review agent af6ca8e6d4af45802 (read-only; fixes applied)",
-    "plan_sha256": "32b57a5e644a6a453e50f8703c3ef299b9aeb213b2659afdfe2907a3d077893f",
-    "input_sha256": "4e94cfd7d37912574ee508adbc70e3546f6760c3f2d0b266ebb983ae8260a199",
+    "at": "2026-12-05T09:25:40+00:00",
+    "reviewer": "independent review agent a6fbd62070237ddcf (read-only; fixes applied)",
+    "plan_sha256": "c3fc427339cc411a6e53e91f52fecfefa39555f1025431ac07b4d781e6d42a31",
+    "input_sha256": "231895b65a1b696012d4c5ed27db5faf238e3db9a3731fe76f246bb7033b34fe",
     "timing_sha256": "7328f6346e261eb10abb79cd6ac3c810f50190c0e2b39ba3f230610636d2fc04",
     "wan_shots": [
       16

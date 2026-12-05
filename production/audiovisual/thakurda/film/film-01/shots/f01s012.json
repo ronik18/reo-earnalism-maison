@@ -16,7 +16,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrator, a handsome young Bengali gentleman, leaning back in a chair at his teak desk in warm afternoon daylight with a tight faint smile, a hard glint in his eyes, gazing toward the barred window",
+      "subject": "the narrator, a handsome young Bengali gentleman, leaning back in a chair at his teak desk in warm afternoon daylight with a tight faint smile, eyes narrowed, gazing toward the barred window",
       "bible_refs": [
         "narrator"
       ],
@@ -453,7 +453,7 @@
     "the narrator's and Kailas babu's houses side by side in the lane (f01s003, f01s004), now one door shut and one door open",
     "Kailas babu's swept whitewashed room and divan (f01s005, f01s008), now the calm of a man the narrator will not shoot down"
   ],
-  "fidelity": "Checked against the scene text and f01s011 (review fixes applied 5 Dec 2026): the narrator and Kailas babu appear in the afternoon daylight of f01s011 (f01s010's rain ended before f01s011, which reset the light; everyday white dress, the narrator in his bible dress incl. polished black pumps); shot 1 now shows the narrator at his desk so it does not repeat f01s011's narrator-at-window frame, and shot 2 shows Kailas babu's barred window standing ajar with a white cloth on the sill, matching f01s011 shot 20; no boy, hunter or other person is drawn, because they are the narrator's similes and not bible characters: the hunter's wish is the barrel of an old gun, the boy's wish is a small bare footprint beside the boulder, then the scene's one Wan shot (shot 11, 896x512, no face or hand: the boulder tips at once and tumbles, the camera locked); the cannon, bird, boulder, saucer stack (unlit clay lamp saucers, echoing f01s011), cracked wall and cockerel are marked imagined, one run bracketed by dissolves from 9.1 s to 55.3 s in one soft grey daylight; Kailas babu's lies are drawn as the saucers and a cracked wall and the true gun as an old gun barrel; peak: the narrator's one-eye-narrowed face is shot 15 (planted by the cockerel before the gun, shot 14) at 58.6 s (83.2%), where the silence meets the word for the impulse; the idleness that ends it ('alasya', 60.7 s) falls outside the window; shots 16-17 show his sprawled idleness and relaxed open hand; the cannon sfx starts at the scene's cut (9.10 s) while the spoken 'two cannon-shots' falls near 11 s, which the sound cue may offset. No timing caveat from the plan itself: the position rows at shots 4, 5 and 9 sit on measured pauses.",
+  "fidelity": "Checked against the scene text and f01s011 (review fixes applied 5 Dec 2026): the narrator and Kailas babu appear in the afternoon daylight of f01s011 (f01s010's rain ended before f01s011, which reset the light; everyday white dress, the narrator in his bible dress incl. polished black pumps); shot 1 now shows the narrator at his desk so it does not repeat f01s011's narrator-at-window frame, and shot 2 shows Kailas babu's barred window standing ajar with a white cloth on the sill, matching f01s011 shot 20; no boy, hunter or other person is drawn, because they are the narrator's similes and not bible characters: the hunter's wish is the barrel of an old gun, the boy's wish is a small bare footprint beside the boulder, then the scene's one Wan shot (shot 11, 896x512, no face or hand: the boulder tips at once and tumbles, the camera locked); the cannon, bird, boulder, saucer stack (unlit clay lamp saucers, echoing f01s011), cracked wall and cockerel are marked imagined, one run bracketed by dissolves from 9.1 s to 55.3 s in one soft grey daylight; Kailas babu's lies are drawn as the saucers and a cracked wall and the true gun as an old gun barrel; peak: the narrator's one-eye-narrowed face is shot 15 (planted by the cockerel before the gun, shot 14) at 58.6 s (83.2%), where the silence meets the word for the impulse; the idleness that ends it ('alasya', 60.7 s) falls outside the window; shots 16-17 show his sprawled idleness and relaxed open hand; the cannon sfx starts at the scene's cut (9.10 s) while the spoken 'two cannon-shots' falls near 11 s, which the sound cue may offset. No timing caveat from the plan itself: the position rows at shots 4, 5 and 9 sit on measured pauses. Lint sweep 5 Dec 2026 (root, standing delegation): picture wording and sound beds adjusted only; no change of beats, cuts, layers, peaks or Wan.",
   "speech_end": 68.45,
   "compute": {
     "stills": 18,
@@ -463,10 +463,10 @@
   },
   "approved": {
     "by": "Claude",
-    "at": "2026-12-05T09:06:58+00:00",
-    "reviewer": "independent review agent a5efd36c151308dd4 (read-only; fixes applied)",
-    "plan_sha256": "a1a33e41dfb80560ba834c5bdb345a215fe965050bb98cde42d8c21890f67778",
-    "input_sha256": "420da90c4c25836e5ea19b35f38bda839bb59f15b70cbaa9bc9b50d6bd9dd3de",
+    "at": "2026-12-05T09:25:41+00:00",
+    "reviewer": "independent review agent a6fbd62070237ddcf (read-only; fixes applied)",
+    "plan_sha256": "03f3ec8fa6e8ea21212090e53ac301cc8ede6aa58e688442ca44d9c507a407fb",
+    "input_sha256": "d357a10b7238e3cb36b1d4775358bc1d6a7c24965c817dd9e1016c458407a45d",
     "timing_sha256": "a59c3a027a51fc057b294b692bd29dce2eb1ac2daf07ba1e178ab0bda54798f8",
     "wan_shots": [
       11
