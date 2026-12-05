@@ -12,7 +12,7 @@
     0,
     1
    ],
-   "subject": "the narrator's barred window at dusk, across the lane the lamp-lit window of Kailas babu's small whitewashed lodging",
+   "subject": "the narrator's barred window at dusk, next door at an angle the lamp-lit window of Kailas babu's small whitewashed lodging",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -36,7 +36,7 @@
     2,
     2
    ],
-   "subject": "a grand marble-columned bank building in Calcutta with its shutters closed and a chain and padlock across its great door, in grey-green daylight",
+   "subject": "a drawn-down brass teller's grille and an empty counter in a dusty pale hall, a plain wall behind it",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -58,7 +58,7 @@
     3,
     3
    ],
-   "subject": "a lean old hand holding up a long strip of plain paper with a red wax seal, a gold ring on one finger, in warm lamplight",
+   "subject": "a lean old hand holding up a long strip of plain paper in warm lamplight",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -69,7 +69,9 @@
    },
    "layer": "imagined",
    "transition_in": "cut",
-   "bible_refs": [],
+   "bible_refs": [
+    "kailas"
+   ],
    "sound": {
     "sfx": [],
     "music": "drone"
@@ -80,7 +82,7 @@
     4,
     4
    ],
-   "subject": "the narrator, a handsome young Bengali gentleman, standing at his barred window with his jaw tight, looking across at the lit lodging, in dusk light",
+   "subject": "the narrator, a handsome young Bengali gentleman, standing at his barred window with his jaw tight, looking next door at the lit lodging, in dusk light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -104,14 +106,15 @@
     5,
     6
    ],
-   "subject": "Kailas babu, thin and upright in his spotless white dhoti, seen across the lane through iron window bars, standing at his doorway with his chin slightly raised, as the narrator imagines him",
+   "subject": "Kailas babu, thin and upright in his spotless white dhoti, seen at an angle from the narrator's window next door, standing at his doorway folding a white cloth, calm and gentle",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
-    "move": "push_in",
-    "zoom": 0.03,
-    "pan_x": 0.02,
-    "ease": "both"
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
    },
    "layer": "present",
    "transition_in": "cut",
@@ -154,7 +157,7 @@
     9,
     9
    ],
-   "subject": "a brass balance standing level on a teak desk, its two empty pans swinging slightly, in clear light",
+   "subject": "a brass balance swinging gently to rest on a teak desk, its two empty pans level, in lamp glow at dusk",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -198,14 +201,15 @@
     11,
     11
    ],
-   "subject": "a plain wooden bowl and a single brass cup on a stool in a narrow whitewashed room in clear morning light",
+   "subject": "a plain wooden bowl and a single brass cup on a stool in the corner of a bare counting-room in clear morning light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
-    "move": "push_in",
-    "zoom": 0.04,
+    "move": "pull_out",
+    "zoom": -0.05,
     "pan_x": 0.0,
-    "ease": "both"
+    "ease": "both",
+    "zoom0": 1.17
    },
    "layer": "memory",
    "transition_in": "cut",
@@ -220,7 +224,7 @@
     12,
     12
    ],
-   "subject": "a gilded sash and a garland lying on a stool beside a plain closed door, untouched and gathering dust, in pale light",
+   "subject": "a folded unused silk turban and a gilded sash laid on a stool beside a closed door, untouched, dust on them, in pale light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -242,11 +246,11 @@
     13,
     13
    ],
-   "subject": "a plain teak desk with a steady brass lamp in a narrow room, a storm lashing the shuttered window",
+   "subject": "a rain-streaked shuttered window filling the frame in a narrow room, a steady brass lamp on the edge of a plain teak desk below it",
    "framing": "medium shot",
    "motion": "wan",
-   "layer": "memory",
-   "transition_in": "cut",
+   "layer": "imagined",
+   "transition_in": "dissolve",
    "bible_refs": [],
    "sound": {
     "sfx": [
@@ -256,7 +260,7 @@
    },
    "wan_res": "896x512",
    "actions": [
-    "wind and rain batter the shuttered window and rattle the plain teak desk while the brass lamp's flame leans but stays lit",
+    "wind and rain batter the shuttered window while the brass lamp's flame leans but stays lit",
     "the wind drops, the shutters swing open on clear morning light and the lamp burns straight and steady"
    ]
   },
@@ -265,7 +269,7 @@
     14,
     14
    ],
-   "subject": "a hand sweeping scattered copper and silver coins into one neat heap on a teak table in clear morning light",
+   "subject": "silver coins sliding and tumbling into one neat heap on a teak table beside a plain leather bag, no hand in frame, in clear morning light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -274,11 +278,13 @@
     "pan_x": -0.05,
     "ease": "both"
    },
-   "layer": "memory",
+   "layer": "imagined",
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "coins clinking"
+    ],
     "music": "drone"
    }
   },
@@ -287,20 +293,23 @@
     15,
     15
    ],
-   "subject": "a tall pyramid of silver rupee coins stacked in neat even layers on a teak table, the top coin catching the light",
+   "subject": "a tall pyramid of blank-faced silver rupee coins stacked in neat even layers on a teak table, the top coin catching the light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
-    "move": "push_in",
-    "zoom": 0.05,
+    "move": "pull_out",
+    "zoom": -0.05,
     "pan_x": 0.0,
-    "ease": "both"
+    "ease": "both",
+    "zoom0": 1.17
    },
-   "layer": "memory",
+   "layer": "imagined",
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "coins clinking"
+    ],
     "music": "phrase"
    },
    "plants": [
@@ -312,7 +321,7 @@
     16,
     16
    ],
-   "subject": "a pair of lean weathered hands resting on a teak table beside the silver coin pyramid, one brass lamp glowing",
+   "subject": "one brass lamp glowing beside the silver coin pyramid on the teak table, an empty stool at its side",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -321,11 +330,13 @@
     "pan_x": 0.04,
     "ease": "both"
    },
-   "layer": "memory",
+   "layer": "imagined",
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lamp flame"
+    ],
     "music": "drone"
    }
   },
@@ -334,20 +345,19 @@
     17,
     17
    ],
-   "subject": "the narrator, a handsome young Bengali gentleman, standing proud with his jaw set and one hand on the black iron safe, in warm afternoon light",
+   "subject": "a short plain white dhoti hanging on a wooden peg, its hem well above the floor, in lamp glow at dusk",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
-    "move": "push_in",
-    "zoom": 0.04,
+    "move": "pull_out",
+    "zoom": -0.05,
     "pan_x": 0.0,
-    "ease": "both"
+    "ease": "both",
+    "zoom0": 1.17
    },
    "layer": "present",
    "transition_in": "dissolve",
-   "bible_refs": [
-    "narrator"
-   ],
+   "bible_refs": [],
    "sound": {
     "sfx": [],
     "music": "drone"
@@ -355,7 +365,7 @@
   },
   {
    "beats": "tail",
-   "subject": "the narrator's lit barred window and across the lane Kailas babu's lit window, both lamps burning in the dusk",
+   "subject": "the narrator's lit barred window and next door Kailas babu's lit window, both lamps burning in the dusk",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -377,7 +387,7 @@
  ],
  "peak": {
   "shot": 13,
-  "at": 53.0
+  "at": 54.0
  },
  "timing": [
   {
