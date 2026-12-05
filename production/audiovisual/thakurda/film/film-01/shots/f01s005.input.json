@@ -1,0 +1,474 @@
+{
+ "spine": "The narrator, now older, thinks his old anger at Kailas babu's pride was pointless, and recalls that the whole lane loved the harmless old man, who greeted every neighbour with a long chain of kind questions after their families.",
+ "fidelity": "Checked against the scene text and f01s004: the narrator appears once, from behind, in his bible dress (younger self, memory layer), his father is not drawn; Kailas babu appears in everyday white dress as in f01s003-f01s004, and the neighbours are an unanchored group; no lettering or numerals anywhere (the desk is bare); the reported questions are answered only by the neighbours' faces and by objects (empty chair, water pot), not by invented named persons; midday light for the lane, oil lamps only in the dusk shots.",
+ "motifs": [
+  "the brass balance (a title weighed against paper), now resting level",
+  "the narrator's iron safe and teak desk (the desk where the plan is drawn up in f01s017)",
+  "Kailas babu's brass hookah and spotless white chadar in the whitewashed room"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    2
+   ],
+   "subject": "the narrator, a handsome young Bengali gentleman, seen from behind pacing a high-ceilinged room past a heavy black iron safe, hands clasped behind his back, in dusk lamplight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    5
+   ],
+   "subject": "a brass balance resting level on a clean teak desk, its two empty pans still, in calm morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    7
+   ],
+   "subject": "the narrator's heavy black iron safe standing shut against a plain wall beside a teak desk, a brass key on the desk, in morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    8,
+    9
+   ],
+   "subject": "Kailas babu, thin and upright, seated content on the low wooden chouki divan of his whitewashed room, a brass hookah on its stand beside him, a small smile, in soft dusk lamplight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "one small worn copper coin lying on a clean teak desk top in morning light, nothing else on the desk",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    11,
+    11
+   ],
+   "subject": "a plain wooden bowl of cooked rice set on a clean doorstep in clear morning light, a clean brass tumbler beside it",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "the narrow brick lane at dusk, every doorway lit by one small clay lamp, only the last barred window at the end dark",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    13,
+    16
+   ],
+   "subject": "Kailas babu's spotless folded white chadar laid on the wooden clothes rack beside the brass hookah in his whitewashed room, everything neat, in clear morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    17,
+    17
+   ],
+   "subject": "Kailas babu among three moustached neighbours in white dhotis at an arched lane doorway hung with marigold garlands, one neighbour's hand held in both of his, in warm midday light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [
+     "crowd murmur"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    18,
+    18
+   ],
+   "subject": "Kailas babu in his white dhoti and chadar at the arched lane doorway, smiling, greeting passers-by in warm midday light",
+   "framing": "medium shot",
+   "motion": "wan",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [
+     "crowd murmur"
+    ],
+    "music": "drone"
+   },
+   "wan_res": "896x512",
+   "actions": [
+    "Kailas babu joins his hands and bows with a smile to a young neighbour hurrying past, who stops and bows back",
+    "an old neighbour with a bamboo stick comes up and Kailas babu clasps his hand warmly in both of his"
+   ]
+  },
+  {
+   "beats": [
+    19,
+    19
+   ],
+   "subject": "a sunlit brick lane with a row of open doorways, Kailas babu small in white at the far end, walking from one doorway to the next",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [
+     "crowd murmur"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    20,
+    21
+   ],
+   "subject": "Kailas babu seen from behind in his white chadar, walking down the sunlit lane at midday",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    22,
+    22
+   ],
+   "subject": "Kailas babu and one moustached neighbour face to face in the arched lane doorway, both talking with open hands, the neighbour's paper-wrapped tobacco packet in his fist, in midday light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [
+     "crowd murmur"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    23,
+    26
+   ],
+   "subject": "Kailas babu's kind smiling lined face in close-up, head tilted, one hand cupped behind his ear to catch the answer, in soft warm light from the doorway",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "phrase"
+   },
+   "plants": [
+    13
+   ]
+  },
+  {
+   "beats": [
+    27,
+    28
+   ],
+   "subject": "a moustached neighbour of about 40 in a white dhoti and cotton shirt, nodding with a relieved smile, seen over Kailas babu's white-chadared shoulder in soft midday light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    29,
+    30
+   ],
+   "subject": "an empty cane chair on a lane verandah with a brass hookah left on the floor beside it, in still midday light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    31,
+    31
+   ],
+   "subject": "the open front door of a lane house, a brass water pot and washed white cloths on a line in the courtyard beyond, in warm midday light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    32,
+    33
+   ],
+   "subject": "Kailas babu a small white figure walking away down the long sunlit lane, one hand raised as if still asking",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [
+     "crowd murmur"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "the arched doorway of Kailas babu's lodging, empty, the sunlit lane still beyond it",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 14,
+  "at": 67.0
+ }
+}
