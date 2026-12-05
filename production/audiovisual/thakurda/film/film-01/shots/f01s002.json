@@ -7,20 +7,22 @@
       "n": 1,
       "start": 0.0,
       "end": 3.405,
-      "framing": "medium shot",
+      "framing": "close-up",
       "camera": {
-        "move": "drift",
-        "zoom": 0.03,
-        "pan_x": 0.04,
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
         "ease": "both"
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the grand hall of the mansion of Nayanjor in its glory, garlanded pillars, a carpeted divan and a thousand lit lamps",
+      "subject": "the many-wicked brass lamp of Nayanjor guttering low on its last oil in the grey-gold dusk of the courtyard, silver threads lying on the stones around it",
       "bible_refs": [],
       "sound": {
         "vo": "ইহা হইতেই সকলে বুঝিবেন",
-        "sfx": [],
+        "sfx": [
+          "lamp flame"
+        ],
         "music": "drone"
       },
       "layer": "memory",
@@ -29,20 +31,20 @@
     {
       "n": 2,
       "start": 3.405,
-      "end": 6.551,
+      "end": 8.15,
       "framing": "wide",
       "camera": {
-        "move": "push_in",
-        "zoom": 0.04,
-        "pan_x": 0.0,
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
         "ease": "both"
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a long hall of the mansion of Nayanjor with a row of gilded chairs receding into the distance, one for each generation, the nearest chair bright and the far ones fading",
+      "subject": "a long hall of the mansion in gold lamplight, the nearest gilded chair with its gold leaf flaking and the row of chairs behind it standing bare and empty into the distance",
       "bible_refs": [],
       "sound": {
-        "vo": "সেকালে বাবুদের বাবুয়ানা বংশানুক্রমে স্থায়ী",
+        "vo": "সেকালে বাবুদের বাবুয়ানা বংশানুক্রমে স্থায়ী হইতে পারিত না।",
         "sfx": [],
         "music": "drone"
       },
@@ -51,41 +53,18 @@
     },
     {
       "n": 3,
-      "start": 6.551,
-      "end": 8.15,
-      "framing": "medium shot",
-      "camera": {
-        "move": "drift",
-        "zoom": 0.03,
-        "pan_x": 0.04,
-        "ease": "both"
-      },
-      "motion": "glide",
-      "wan_res": null,
-      "subject": "a single gilded chair, its gold leaf flaking, alone in the lamplit hall",
-      "bible_refs": [],
-      "sound": {
-        "vo": "হইতে পারিত না।",
-        "sfx": [],
-        "music": "drone"
-      },
-      "layer": "memory",
-      "transition_in": "cut"
-    },
-    {
-      "n": 4,
       "start": 8.15,
       "end": 13.116,
       "framing": "medium shot",
       "camera": {
         "move": "push_in",
-        "zoom": 0.04,
-        "pan_x": 0.0,
+        "zoom": 0.05,
+        "pan_x": -0.02,
         "ease": "both"
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a many-wicked brass lamp with every wick burning bright, its bowl brimming with oil, on a carved stand in the mansion hall",
+      "subject": "a many-wicked brass lamp with every wick burning bright, its bowl brimming with oil, on a carved stand in the mansion hall in gold lamplight",
       "bible_refs": [],
       "sound": {
         "vo": "বহু-বর্ত্তিকা-বিশিষ্ট প্রদীপের মত নিজের তৈল নিজে",
@@ -98,42 +77,44 @@
       "transition_in": "cut"
     },
     {
-      "n": 5,
+      "n": 4,
       "start": 13.116,
       "end": 16.3,
       "framing": "close-up",
       "camera": {
         "move": "drift",
-        "zoom": 0.03,
-        "pan_x": -0.04,
+        "zoom": 0.04,
+        "pan_x": -0.05,
         "ease": "both"
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the same many-wicked lamp in close-up, its flames leaping high while the oil in the bowl sinks to the last dregs and the wicks begin to smoke",
+      "subject": "the same many-wicked lamp in close-up, the flames leaping high and one wick beginning to smoke, the oil still half full in the brass bowl",
       "bible_refs": [],
       "sound": {
         "vo": "অল্পকালে ধুমধামেই নিঃশেষ করিয়া দিত।",
-        "sfx": [],
+        "sfx": [
+          "lamp flame"
+        ],
         "music": "drone"
       },
       "layer": "memory",
       "transition_in": "cut"
     },
     {
-      "n": 6,
+      "n": 5,
       "start": 16.3,
       "end": 19.135,
       "framing": "wide",
       "camera": {
         "move": "push_in",
-        "zoom": 0.04,
-        "pan_x": 0.0,
+        "zoom": 0.03,
+        "pan_x": 0.02,
         "ease": "both"
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kailas babu, thin and upright in his spotless white dhoti and mirzai jacket, standing in a brick lane before the weathered gate of the old mansion of Nayanjor",
+      "subject": "Kailas babu, thin and upright in his spotless white dhoti, mirzai jacket and chadar, standing at the arched doorway of his small whitewashed lodging in a North Calcutta lane in pale early-morning light, seen from a distance",
       "bible_refs": [
         "kailas"
       ],
@@ -146,19 +127,19 @@
       "transition_in": "dissolve"
     },
     {
-      "n": 7,
+      "n": 6,
       "start": 19.135,
       "end": 23.381,
       "framing": "close-up",
       "camera": {
         "move": "drift",
-        "zoom": 0.03,
-        "pan_x": 0.04,
+        "zoom": 0.02,
+        "pan_x": 0.03,
         "ease": "both"
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a snuffed clay oil lamp on a cracked stone step, a last curl of smoke rising from its blackened wick",
+      "subject": "a snuffed clay oil lamp on the sill of the iron-barred window of his swept whitewashed lodging, a last curl of smoke rising from its blackened wick",
       "bible_refs": [],
       "sound": {
         "vo": "প্রখ্যাতযশ নয়নজোড়ের একটি নির্ব্বাপিত বাবু।",
@@ -169,7 +150,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 8,
+      "n": 7,
       "start": 23.381,
       "end": 26.446,
       "framing": "medium shot",
@@ -181,24 +162,26 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "an empty carved wooden cradle in a dim room, a small brass lamp beside it burning low",
+      "subject": "a tiny folded kantha quilt in a carved wooden cradle in a dim room, a small brass lamp burning low on a stool beside it, gold lamplight",
       "bible_refs": [],
       "sound": {
         "vo": "ইনি যখন জন্মগ্রহণ করিয়াছিলেন তৈল তখন",
-        "sfx": [],
+        "sfx": [
+          "lamp flame"
+        ],
         "music": "drone"
       },
       "layer": "memory",
       "transition_in": "dissolve"
     },
     {
-      "n": 9,
+      "n": 8,
       "start": 26.446,
       "end": 29.631,
       "framing": "close-up",
       "camera": {
         "move": "push_in",
-        "zoom": 0.05,
+        "zoom": 0.06,
         "pan_x": 0.0,
         "ease": "both"
       },
@@ -215,7 +198,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 10,
+      "n": 9,
       "start": 29.631,
       "end": 39.517,
       "framing": "wide",
@@ -227,7 +210,7 @@
       },
       "motion": "wan",
       "wan_res": "896x512",
-      "subject": "the courtyard of the mansion lit for the old master's funeral rites, brass trays and mounds of food, a last great blaze of lamps and gifts",
+      "subject": "the courtyard of the mansion lit for the old master's funeral rites in gold lamplight, brass trays of food already set out in rows",
       "bible_refs": [],
       "sound": {
         "vo": "ইহার পিতার মৃত্যু হইলে পর নয়নজোড়ের বাবুয়ানা গোটাকতক অসাধারণ শ্রাদ্ধশান্তিতে অন্তিম দীপ্তি প্রকাশ করিয়া",
@@ -239,24 +222,24 @@
       "layer": "memory",
       "transition_in": "cut",
       "actions": [
-        "lamps blaze up row on row across the courtyard as brass trays heaped with food are carried in",
-        "the flames shrink and gutter, and only a few still burn as the last tray is set down"
+        "lamps blaze up row on row across the courtyard around the rows of brass trays",
+        "the blaze reaches its fullest, every lamp burning at once over the set trays"
       ]
     },
     {
-      "n": 11,
+      "n": 10,
       "start": 39.517,
       "end": 45.425,
       "framing": "wide",
       "camera": {
         "move": "push_in",
-        "zoom": 0.05,
+        "zoom": 0.06,
         "pan_x": 0.0,
         "ease": "both"
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the tall lamp-stand of the mansion hall with every flame suddenly out, a last wisp of smoke over the dark empty hall",
+      "subject": "the same many-wicked brass lamp on its carved stand with every wick out, one thread of smoke rising over the dark hall, pale rectangles on the floor where the carpet and the gilded chair stood",
       "bible_refs": [],
       "sound": {
         "vo": "হঠাৎ নিবিয়া গেল। সমস্ত বিষয় আশয় ঋণের দায়ে বিক্রয় হইল—",
@@ -268,23 +251,23 @@
       "layer": "memory",
       "transition_in": "cut",
       "plants": [
-        10
+        9
       ]
     },
     {
-      "n": 12,
+      "n": 11,
       "start": 45.425,
       "end": 48.005,
       "framing": "medium shot",
       "camera": {
-        "move": "drift",
+        "move": "push_in",
         "zoom": 0.03,
-        "pan_x": 0.04,
+        "pan_x": 0.0,
         "ease": "both"
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a small brass-bound wooden chest standing in an almost bare room, its lid open on a few old silver pieces",
+      "subject": "a small brass-bound wooden chest standing in a swept whitewashed room in pale morning light, its lid open on a silver attardan and a cut-glass and silver golappash",
       "bible_refs": [],
       "sound": {
         "vo": "যে অল্প অবশিষ্ট রহিল তাহাতে",
@@ -295,56 +278,33 @@
       "transition_in": "dissolve"
     },
     {
-      "n": 13,
+      "n": 12,
       "start": 48.005,
-      "end": 50.005,
-      "framing": "medium shot",
+      "end": 52.052,
+      "framing": "wide",
       "camera": {
         "move": "drift",
-        "zoom": 0.03,
-        "pan_x": -0.04,
+        "zoom": 0.02,
+        "pan_x": -0.03,
         "ease": "both"
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a bare wall of the old mansion with a nail and a faded garland where a portrait once hung, dust on the floor beneath",
+      "subject": "the great gate of Nayanjor in grey-green daylight, shut with a chain and padlock, a faded garland still hanging from its arch and grass growing between the steps",
       "bible_refs": [],
       "sound": {
-        "vo": "পূর্ব্বপুরুষের খ্যাতি",
+        "vo": "পূর্ব্বপুরুষের খ্যাতি রক্ষা করা অসম্ভব।",
         "sfx": [],
         "music": "drone"
       },
       "layer": "memory",
-      "transition_in": "cut"
+      "transition_in": "dissolve"
     },
     {
-      "n": 14,
-      "start": 50.005,
-      "end": 52.052,
-      "framing": "wide",
-      "camera": {
-        "move": "push_in",
-        "zoom": 0.04,
-        "pan_x": 0.0,
-        "ease": "both"
-      },
-      "motion": "glide",
-      "wan_res": null,
-      "subject": "the great gate of Nayanjor shut with a chain and padlock, grass between the steps",
-      "bible_refs": [],
-      "sound": {
-        "vo": "রক্ষা করা অসম্ভব।",
-        "sfx": [],
-        "music": "drone"
-      },
-      "layer": "present",
-      "transition_in": "cut"
-    },
-    {
-      "n": 15,
+      "n": 13,
       "start": 52.052,
       "end": 53.752,
-      "framing": "close-up",
+      "framing": "medium shot",
       "camera": {
         "move": "push_in",
         "zoom": 0.03,
@@ -353,19 +313,19 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a single small clay lamp on the gate step, its flame low, the wick nearly out of oil",
+      "subject": "the dry brass bowl of the many-wicked lamp lying on its side on the gate step in grey-green daylight, the wicks black, one thread of smoke rising",
       "bible_refs": [],
       "sound": {
         "vo": "",
         "sfx": [],
         "music": "drone"
       },
-      "layer": "present",
-      "transition_in": "dissolve"
+      "layer": "memory",
+      "transition_in": "cut"
     }
   ],
   "peak": {
-    "shot": 11,
+    "shot": 10,
     "at": 40.0
   },
   "motifs": [
@@ -380,9 +340,19 @@
   },
   "speech_end": 51.752,
   "compute": {
-    "stills": 15,
+    "stills": 13,
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 0.611
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-05T07:44:10+00:00",
+    "reviewer": "independent review agent a662311181be86a1d (read-only; fixes applied)",
+    "plan_sha256": "e2a64ae0de267fb4be32576dc64acc0a274224c00972e6a06d3c3faee94553b7",
+    "input_sha256": "c1400ab4b5baebfb8fe77c7405b99612aa71094f01b1efd0a57009810d0b131f",
+    "wan_shots": [
+      9
+    ]
   }
 }

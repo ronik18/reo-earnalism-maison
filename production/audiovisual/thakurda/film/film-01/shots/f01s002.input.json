@@ -12,74 +12,8 @@
     0,
     0
    ],
-   "subject": "the grand hall of the mansion of Nayanjor in its glory, garlanded pillars, a carpeted divan and a thousand lit lamps",
-   "framing": "medium shot",
-   "motion": "glide",
-   "camera": {
-    "move": "drift",
-    "zoom": 0.03,
-    "pan_x": 0.04,
-    "ease": "both"
-   },
-   "layer": "memory",
-   "transition_in": "cut",
-   "bible_refs": [],
-   "sound": {
-    "sfx": [],
-    "music": "drone"
-   }
-  },
-  {
-   "beats": [
-    1,
-    1
-   ],
-   "subject": "a long hall of the mansion of Nayanjor with a row of gilded chairs receding into the distance, one for each generation, the nearest chair bright and the far ones fading",
-   "framing": "wide",
-   "motion": "glide",
-   "camera": {
-    "move": "push_in",
-    "zoom": 0.04,
-    "pan_x": 0.0,
-    "ease": "both"
-   },
-   "layer": "memory",
-   "transition_in": "cut",
-   "bible_refs": [],
-   "sound": {
-    "sfx": [],
-    "music": "drone"
-   }
-  },
-  {
-   "beats": [
-    2,
-    2
-   ],
-   "subject": "a single gilded chair, its gold leaf flaking, alone in the lamplit hall",
-   "framing": "medium shot",
-   "motion": "glide",
-   "camera": {
-    "move": "drift",
-    "zoom": 0.03,
-    "pan_x": 0.04,
-    "ease": "both"
-   },
-   "layer": "memory",
-   "transition_in": "cut",
-   "bible_refs": [],
-   "sound": {
-    "sfx": [],
-    "music": "drone"
-   }
-  },
-  {
-   "beats": [
-    3,
-    3
-   ],
-   "subject": "a many-wicked brass lamp with every wick burning bright, its bowl brimming with oil, on a carved stand in the mansion hall",
-   "framing": "medium shot",
+   "subject": "the many-wicked brass lamp of Nayanjor guttering low on its last oil in the grey-gold dusk of the courtyard, silver threads lying on the stones around it",
+   "framing": "close-up",
    "motion": "glide",
    "camera": {
     "move": "push_in",
@@ -99,16 +33,16 @@
   },
   {
    "beats": [
-    4,
-    5
+    1,
+    2
    ],
-   "subject": "the same many-wicked lamp in close-up, its flames leaping high while the oil in the bowl sinks to the last dregs and the wicks begin to smoke",
-   "framing": "close-up",
+   "subject": "a long hall of the mansion in gold lamplight, the nearest gilded chair with its gold leaf flaking and the row of chairs behind it standing bare and empty into the distance",
+   "framing": "wide",
    "motion": "glide",
    "camera": {
     "move": "drift",
     "zoom": 0.03,
-    "pan_x": -0.04,
+    "pan_x": 0.05,
     "ease": "both"
    },
    "layer": "memory",
@@ -121,16 +55,64 @@
   },
   {
    "beats": [
+    3,
+    3
+   ],
+   "subject": "a many-wicked brass lamp with every wick burning bright, its bowl brimming with oil, on a carved stand in the mansion hall in gold lamplight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": -0.02,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    5
+   ],
+   "subject": "the same many-wicked lamp in close-up, the flames leaping high and one wick beginning to smoke, the oil still half full in the brass bowl",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.04,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
     6,
     6
    ],
-   "subject": "Kailas babu, thin and upright in his spotless white dhoti and mirzai jacket, standing in a brick lane before the weathered gate of the old mansion of Nayanjor",
+   "subject": "Kailas babu, thin and upright in his spotless white dhoti, mirzai jacket and chadar, standing at the arched doorway of his small whitewashed lodging in a North Calcutta lane in pale early-morning light, seen from a distance",
    "framing": "wide",
    "motion": "glide",
    "camera": {
     "move": "push_in",
-    "zoom": 0.04,
-    "pan_x": 0.0,
+    "zoom": 0.03,
+    "pan_x": 0.02,
     "ease": "both"
    },
    "layer": "present",
@@ -148,13 +130,13 @@
     7,
     7
    ],
-   "subject": "a snuffed clay oil lamp on a cracked stone step, a last curl of smoke rising from its blackened wick",
+   "subject": "a snuffed clay oil lamp on the sill of the iron-barred window of his swept whitewashed lodging, a last curl of smoke rising from its blackened wick",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
     "move": "drift",
-    "zoom": 0.03,
-    "pan_x": 0.04,
+    "zoom": 0.02,
+    "pan_x": 0.03,
     "ease": "both"
    },
    "layer": "present",
@@ -170,7 +152,7 @@
     8,
     8
    ],
-   "subject": "an empty carved wooden cradle in a dim room, a small brass lamp beside it burning low",
+   "subject": "a tiny folded kantha quilt in a carved wooden cradle in a dim room, a small brass lamp burning low on a stool beside it, gold lamplight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -183,7 +165,9 @@
    "transition_in": "dissolve",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lamp flame"
+    ],
     "music": "drone"
    }
   },
@@ -197,7 +181,7 @@
    "motion": "glide",
    "camera": {
     "move": "push_in",
-    "zoom": 0.05,
+    "zoom": 0.06,
     "pan_x": 0.0,
     "ease": "both"
    },
@@ -214,7 +198,7 @@
     10,
     10
    ],
-   "subject": "the courtyard of the mansion lit for the old master's funeral rites, brass trays and mounds of food, a last great blaze of lamps and gifts",
+   "subject": "the courtyard of the mansion lit for the old master's funeral rites in gold lamplight, brass trays of food already set out in rows",
    "framing": "wide",
    "motion": "wan",
    "layer": "memory",
@@ -228,8 +212,8 @@
    },
    "wan_res": "896x512",
    "actions": [
-    "lamps blaze up row on row across the courtyard as brass trays heaped with food are carried in",
-    "the flames shrink and gutter, and only a few still burn as the last tray is set down"
+    "lamps blaze up row on row across the courtyard around the rows of brass trays",
+    "the blaze reaches its fullest, every lamp burning at once over the set trays"
    ]
   },
   {
@@ -237,12 +221,12 @@
     11,
     12
    ],
-   "subject": "the tall lamp-stand of the mansion hall with every flame suddenly out, a last wisp of smoke over the dark empty hall",
+   "subject": "the same many-wicked brass lamp on its carved stand with every wick out, one thread of smoke rising over the dark hall, pale rectangles on the floor where the carpet and the gilded chair stood",
    "framing": "wide",
    "motion": "glide",
    "camera": {
     "move": "push_in",
-    "zoom": 0.05,
+    "zoom": 0.06,
     "pan_x": 0.0,
     "ease": "both"
    },
@@ -256,7 +240,7 @@
     "music": "phrase"
    },
    "plants": [
-    10
+    9
    ]
   },
   {
@@ -264,13 +248,13 @@
     13,
     13
    ],
-   "subject": "a small brass-bound wooden chest standing in an almost bare room, its lid open on a few old silver pieces",
+   "subject": "a small brass-bound wooden chest standing in a swept whitewashed room in pale morning light, its lid open on a silver attardan and a cut-glass and silver golappash",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
-    "move": "drift",
+    "move": "push_in",
     "zoom": 0.03,
-    "pan_x": 0.04,
+    "pan_x": 0.0,
     "ease": "both"
    },
    "layer": "present",
@@ -284,15 +268,34 @@
   {
    "beats": [
     14,
-    14
+    15
    ],
-   "subject": "a bare wall of the old mansion with a nail and a faded garland where a portrait once hung, dust on the floor beneath",
-   "framing": "medium shot",
+   "subject": "the great gate of Nayanjor in grey-green daylight, shut with a chain and padlock, a faded garland still hanging from its arch and grass growing between the steps",
+   "framing": "wide",
    "motion": "glide",
    "camera": {
     "move": "drift",
+    "zoom": 0.02,
+    "pan_x": -0.03,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "the dry brass bowl of the many-wicked lamp lying on its side on the gate step in grey-green daylight, the wicks black, one thread of smoke rising",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
     "zoom": 0.03,
-    "pan_x": -0.04,
+    "pan_x": 0.0,
     "ease": "both"
    },
    "layer": "memory",
@@ -302,51 +305,10 @@
     "sfx": [],
     "music": "drone"
    }
-  },
-  {
-   "beats": [
-    15,
-    15
-   ],
-   "subject": "the great gate of Nayanjor shut with a chain and padlock, grass between the steps",
-   "framing": "wide",
-   "motion": "glide",
-   "camera": {
-    "move": "push_in",
-    "zoom": 0.04,
-    "pan_x": 0.0,
-    "ease": "both"
-   },
-   "layer": "present",
-   "transition_in": "cut",
-   "bible_refs": [],
-   "sound": {
-    "sfx": [],
-    "music": "drone"
-   }
-  },
-  {
-   "beats": "tail",
-   "subject": "a single small clay lamp on the gate step, its flame low, the wick nearly out of oil",
-   "framing": "close-up",
-   "motion": "glide",
-   "camera": {
-    "move": "push_in",
-    "zoom": 0.03,
-    "pan_x": 0.0,
-    "ease": "both"
-   },
-   "layer": "present",
-   "transition_in": "dissolve",
-   "bible_refs": [],
-   "sound": {
-    "sfx": [],
-    "music": "drone"
-   }
   }
  ],
  "peak": {
-  "shot": 11,
+  "shot": 10,
   "at": 40.0
  },
  "timing": [
