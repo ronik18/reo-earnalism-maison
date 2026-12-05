@@ -76,3 +76,10 @@ that is reserved but not yet run can be superseded at 0 CU, so the cost of build
 - The owner's wording shortcuts decisions: "from the recommended picks" adopted `recommended.json` wholesale, while the picks the gate
   forbids (certain fails, deputy spectacles) stay the owner's; list those in the same reply.
 - A gate rule copied into a helper must be the tool's own rule (`pass is False and not needs_review`), or the helper recommends what `pick` then refuses.
+
+## 6. Current Thakurda film-1 state (5 Dec 2026)
+
+Groups 1 to 3 of the clip build are live (scenes f01s001-f01s019 with Wan shots; 19 sessions, 41.5 CU). Groups 4 and 5 (scenes f01s020-f01s028) were superseded at
+0 CU to keep the fix reserve (December headroom 45.15 CU); rebuild them from `specs/film-clips-01-g4.json` and `-g5.json` (re-run `clip_specs.py`
+first if any pick changed) once the first groups are imported and their motion gate shows how much reserve the fixes need. Scenes f01s017 and f01s018
+still wait for the owner (gap stills `stills-9a43086c` to run and pick; deputy-spectacles override for f01s018-15).

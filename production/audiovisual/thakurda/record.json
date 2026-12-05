@@ -127860,6 +127860,348 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-05T20:48:34.200662+00:00",
+      "detail": {
+        "job_id": "film-clips-dd596d69",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:34.361711+00:00",
+      "detail": {
+        "job_id": "film-clips-dd596d69",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:34.815767+00:00",
+      "detail": {
+        "job_id": "film-clips-624dcaba",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:34.959147+00:00",
+      "detail": {
+        "job_id": "film-clips-624dcaba",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:35.472155+00:00",
+      "detail": {
+        "job_id": "film-clips-106e0064",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:35.645518+00:00",
+      "detail": {
+        "job_id": "film-clips-106e0064",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:36.117544+00:00",
+      "detail": {
+        "job_id": "film-clips-01730268",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:36.260850+00:00",
+      "detail": {
+        "job_id": "film-clips-01730268",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:36.730414+00:00",
+      "detail": {
+        "job_id": "film-clips-14883594",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:36.904492+00:00",
+      "detail": {
+        "job_id": "film-clips-14883594",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:37.441655+00:00",
+      "detail": {
+        "job_id": "film-clips-9339ecba",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:37.663594+00:00",
+      "detail": {
+        "job_id": "film-clips-9339ecba",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:38.257208+00:00",
+      "detail": {
+        "job_id": "film-clips-61711c45",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:38.455968+00:00",
+      "detail": {
+        "job_id": "film-clips-61711c45",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:39.029744+00:00",
+      "detail": {
+        "job_id": "film-clips-c9b12d4a",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:39.205001+00:00",
+      "detail": {
+        "job_id": "film-clips-c9b12d4a",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:39.718547+00:00",
+      "detail": {
+        "job_id": "film-clips-9589b4a8",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:39.858350+00:00",
+      "detail": {
+        "job_id": "film-clips-9589b4a8",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:40.309085+00:00",
+      "detail": {
+        "job_id": "film-clips-33d8c0cf",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:40.457414+00:00",
+      "detail": {
+        "job_id": "film-clips-33d8c0cf",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:40.898554+00:00",
+      "detail": {
+        "job_id": "film-clips-2deeb5ed",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:41.038064+00:00",
+      "detail": {
+        "job_id": "film-clips-2deeb5ed",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:41.471039+00:00",
+      "detail": {
+        "job_id": "film-clips-9ce48179",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:41.611208+00:00",
+      "detail": {
+        "job_id": "film-clips-9ce48179",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:42.075320+00:00",
+      "detail": {
+        "job_id": "film-clips-068ad2a9",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:42.214941+00:00",
+      "detail": {
+        "job_id": "film-clips-068ad2a9",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:42.643366+00:00",
+      "detail": {
+        "job_id": "film-clips-eba2b318",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:42.781768+00:00",
+      "detail": {
+        "job_id": "film-clips-eba2b318",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:43.242754+00:00",
+      "detail": {
+        "job_id": "film-clips-d5f6c27f",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:43.379950+00:00",
+      "detail": {
+        "job_id": "film-clips-d5f6c27f",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:43.824577+00:00",
+      "detail": {
+        "job_id": "film-clips-7af45469",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:43.964828+00:00",
+      "detail": {
+        "job_id": "film-clips-7af45469",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:44.406991+00:00",
+      "detail": {
+        "job_id": "film-clips-10e28e7f",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:44.570083+00:00",
+      "detail": {
+        "job_id": "film-clips-10e28e7f",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:44.985589+00:00",
+      "detail": {
+        "job_id": "film-clips-79cc67fa",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows.",
+        "units": 0
+      },
+      "result": "superseding",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-05T20:48:45.137954+00:00",
+      "detail": {
+        "job_id": "film-clips-79cc67fa",
+        "reason": "Never run: held back to keep the 25% fix reserve in December (owner, 5 Dec 2026: supersede the later clip groups); groups 4 and 5 (scenes f01s020-f01s028) are rebuilt from specs/film-clips-01-g4.json and g5.json when the headroom allows."
+      },
+      "result": "superseded",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",
