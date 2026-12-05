@@ -23228,6 +23228,29 @@
       },
       "result": "recorded",
       "stage": "pick"
+    },
+    {
+      "at": "2026-12-05T07:48:02.282363+00:00",
+      "detail": {
+        "by": "owner",
+        "candidates": 1,
+        "cu": 21.118,
+        "estimate_sha256": "f8ccc54328ee648c0bd40b924a5a9bf8ab3681e3dd0cd2298d76996759ab11bb",
+        "figure_cu": 26.397,
+        "figure_usd": 25.9848,
+        "film": 1,
+        "quote": "film-estimate --record for thakurda film 1.",
+        "reserve": {
+          "cu": 5.279,
+          "share": 0.25,
+          "usd": 5.197
+        },
+        "takes": 2,
+        "usd": 20.7878,
+        "wan_res": "896x512"
+      },
+      "result": "owner_decided",
+      "stage": "film_estimate"
     }
   ],
   "ledger": "../allowance-ledger.json",
