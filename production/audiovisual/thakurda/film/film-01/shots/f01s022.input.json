@@ -1,0 +1,328 @@
+{
+ "spine": "The disguised friend nods gravely in his top hat for ten minutes, then rises, and the peons carry the shawl, the gold plate, the sprinkler and the perfume box out to his carriage while Kailas babu takes it for the Lieutenant-Governor's custom and the narrator, hidden in a side room, nearly bursts with suppressed laughter.",
+ "fidelity": "Checked against the scene text, f01s021 (the shawl on the chouki, the gold plate and necklace, Ganesh with the sprinkler and perfume box; Kailas in formal dress) and f01s023's first line (the narrator runs to a far room): the friend keeps his tall hat on in every shot and is shown only as the bible describes; Kailas and Ganesh are the only two shown trusting him; the peons are seen from behind or as hands only (a pair at a distance, no face, no anchor needed); the narrator is not seen in the front room, only through a door gap (POV) and as a torso in his cream panjabi; the objects taken are the same ones set out in f01s021 (shawl, plate with necklace, sprinkler, perfume box), so the chouki ends bare; midday light throughout; no lettering; the stretches of beats 3, 6 (and 10, which is the scene's Wan) exceed R1, see the report for the breath_min candidates; the peak is the plunder (Wan, 71-75% of the scene), because Kailas's own acceptance ('this is the custom', 47-49 s) is only 3.9 s long, under R3's 4 s minimum.",
+ "motifs": [
+  "Kailas babu's low chouki divan with its white sheet (f01s005), now stripped of the shawl and left bare",
+  "the gold plate with the old gold mohur necklace and the brass-bound chest's treasures (f01s002, f01s021), now carried off",
+  "the narrator's cream panjabi and polished pumps (f01s003-f01s005) shown only in part while he hides"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "the disguised friend sitting upright on the shawl-covered chouki in a black frock coat and a tall black silk top hat, a full black beard, nodding his head very gravely, white gloves resting on his knees, in bright midday light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "friend"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    2
+   ],
+   "subject": "a bare wooden wall peg on a whitewashed wall, a shaft of midday light falling beside it",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "the eyes of the disguised friend cast sideways nervously beneath the shadowed brim of his tall black top hat, full black beard, stiff high white collar, in bright midday light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "friend"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    5
+   ],
+   "subject": "Kailas babu's lined face in a white pagri, shining with reverent delight, eyes bright and trusting, looking up at his guest, in midday light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "flat": true
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    6
+   ],
+   "subject": "Ganesh, a wiry old servant in a clean white dhoti and shirt, chin lifted proudly, standing at attention behind Kailas babu in his white jamajora and pagri, who bows with joined palms, in midday light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "ganesh",
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    7
+   ],
+   "subject": "the disguised friend rising stiffly from the shawl-covered chouki in his tall black top hat, the shawl rumpled behind him, Kailas babu in white jamajora and pagri bowing at one side, in bright midday light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "friend",
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    8,
+    8
+   ],
+   "subject": "a gold plate with a coiled necklace of old gold coins being lifted from the chouki by two hands in red-cuffed white sleeves, in bright midday light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    9
+   ],
+   "subject": "a fine old cashmere shawl lifted by its corners from the chouki, its folds falling, a bare white sheet beneath, in bright midday light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "two liveried peons in red turbans and long white tunics with red sashes, seen from behind at the arched doorway of a lodging, carrying a folded shawl, a gold plate and a rose-water sprinkler toward a waiting pair-horse carriage in the sunlit lane, in bright midday light",
+   "framing": "wide",
+   "motion": "wan",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "chaprasi"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "phrase"
+   },
+   "wan_res": "896x512",
+   "actions": [
+    "The two peons walk out through the arched doorway one behind the other, the front one carrying the folded shawl and the gold plate, the second the rose-water sprinkler",
+    "The front peon lifts the bundle up onto the seat of the waiting carriage and the second peon sets the sprinkler beside it"
+   ],
+   "plants": [
+    7
+   ]
+  },
+  {
+   "beats": [
+    11,
+    13
+   ],
+   "subject": "Kailas babu at the arched doorway of his lodging in white jamajora and pagri, seen from behind in three-quarter view, standing straight with a calm satisfied nod and joined palms, watching the carriage go down the sunlit lane",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [
+     "lane ambience"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    14,
+    14
+   ],
+   "subject": "a narrow slit of a half-open wooden door seen from a dim side room, a sliver of the bright sunlit front room beyond with Kailas babu small in white at the far doorway",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    15,
+    15
+   ],
+   "subject": "a young man's side in a cream silk panjabi, one hand pressed hard against his ribs, the fabric wrinkling as his shoulders shake with silent laughter, in the cool shade of a side room",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "the bare low wooden chouki with only its white sheet on it, a single beam of midday light across the red floor of the empty room",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 9,
+  "at": 44.0
+ }
+}

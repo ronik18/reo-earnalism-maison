@@ -1,0 +1,394 @@
+{
+  "scene_id": "f01s023",
+  "spine": "Unable to hold his laughter, the narrator bursts into a far room and finds Kusum sobbing face down on the plank bed; she springs up and turns her tear-filled, flashing eyes on him, asks what her grandfather ever did to them, and, speechless, hides her face in her sari and weeps.",
+  "seconds": 52.444,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 7.69,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator, seen from behind in his cream silk panjabi and white dhoti, hurrying down a narrow whitewashed passage toward a far doorway, one hand pressed to his ribs, bright midday light behind him",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "অবশেষে কিছুতে আর থাকিতে না পারিয়া ছুটিয়া কিঞ্চিৎদূরবর্ত্তী এক ঘরের মধ্যে গিয়া প্রকাশ করিলাম—",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 7.69,
+      "end": 11.465,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator's face thrown back in a great open-mouthed laugh, eyes crinkled shut, white teeth showing, against a plain whitewashed wall in a patch of midday light",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "এবং সেখানে হাসির উচ্ছ্বাস উন্মুক্ত করিয়া দিয়া",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
+      "start": 11.465,
+      "end": 14.138,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the small inner room seen from its doorway, a wooden plank bed against a plain wall, a shuttered window letting in one thin bar of light, a young woman in a faded blue cotton sari lying face down on the bed",
+      "bible_refs": [
+        "kusum"
+      ],
+      "sound": {
+        "vo": "হঠাৎ দেখি, একটি বালিকা",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 14.138,
+      "end": 19.185,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kusum lying face down on the plank bed with her long black plait over her shoulder, her bangled hand gripping the thin mat, her back shaking with sobs, in the dim light of the shuttered window",
+      "bible_refs": [
+        "kusum"
+      ],
+      "sound": {
+        "vo": "তক্তপোষের উপর উপুড় হইয়া পড়িয়া ফুলিয়া ফুলিয়া কাঁদিতেছে।",
+        "sfx": [
+          "soft sobbing"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 5,
+      "start": 19.185,
+      "end": 22.88,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kusum lifting her tear-streaked face from the mat, large dark eyes wide with startled hurt, a wet strand of hair stuck to her cheek, in the dim light of the shuttered window",
+      "bible_refs": [
+        "kusum"
+      ],
+      "sound": {
+        "vo": "আমাকে হঠাৎ ঘরে প্রবেশ করিয়া হাসিতে দেখিয়া সে",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 22.88,
+      "end": 25.667,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kusum springing up from the plank bed, caught mid-motion with the thin mat crumpled, her long plait swinging and the end of her faded blue sari flying",
+      "bible_refs": [
+        "kusum"
+      ],
+      "sound": {
+        "vo": "তৎক্ষণাৎ তক্তা ছাড়িয়া দাঁড়াইল—",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 25.667,
+      "end": 29.714,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kusum standing rigid beside the plank bed, tears running down her cheeks, chin lifted, fists clenched at her sides, her plain faded blue sari straight in the shutter light",
+      "bible_refs": [
+        "kusum"
+      ],
+      "sound": {
+        "vo": "এবং অশ্রুরুদ্ধ কণ্ঠে রোষের গর্জ্জন আনিয়া",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 8,
+      "start": 29.714,
+      "end": 32.417,
+      "framing": "close-up",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17,
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "extreme close-up of Kusum's large dark tear-filled eyes flashing with anger, lashes wet, a single bar of light across them",
+      "bible_refs": [
+        "kusum"
+      ],
+      "sound": {
+        "vo": "আমার মুখের উপর সজল বিপুল কৃষ্ণচক্ষের",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
+      "start": 32.417,
+      "end": 39.367,
+      "framing": "medium shot",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "wan",
+      "wan_res": "896x512",
+      "subject": "Kusum in her faded blue sari standing in front of the plank bed with a tear-streaked face, turned to the narrator who stands frozen in the doorway in his cream silk panjabi, the dim room with one bar of light between them",
+      "bible_refs": [
+        "kusum",
+        "narrator"
+      ],
+      "sound": {
+        "vo": "সুতীক্ষ্ণ বিদ্যুৎ বর্ষণ করিয়া কহিল— “আমার দাদামশায় তোমাদের কি করেছেন—",
+        "sfx": [],
+        "music": "phrase"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "plants": [
+        5
+      ],
+      "actions": [
+        "Kusum swings round and fixes her tear-filled flashing eyes on the narrator, her chin lifted and her fists clenched, taking one sharp step toward him",
+        "Kusum thrusts one arm out toward the narrator and speaks sharply, her whole body trembling, while the narrator stands frozen in the doorway"
+      ]
+    },
+    {
+      "n": 10,
+      "start": 39.367,
+      "end": 42.005,
+      "framing": "wide",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "seen through the dim arched doorway, Kailas babu small in white jamajora and pagri at the far front door in blazing midday light, bowing to the empty lane, a dark inner wall framing him on both sides",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "কেন তোমরা তাঁকে ঠকাতে এসেচ—",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 11,
+      "start": 42.005,
+      "end": 43.876,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator's laughter gone, his face frozen and pale, eyes wide and shocked, the end of a grin still on his lips, in dim side light",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "কেন এসেচ তোমরা”—",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 12,
+      "start": 43.876,
+      "end": 46.184,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "close-up of Kusum's trembling lips and a single tear sliding down to her chin, her jaw tight, unable to speak, in dim shutter light",
+      "bible_refs": [
+        "kusum"
+      ],
+      "sound": {
+        "vo": "অবশেষে আর কোন কথা জুটিল না—",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 13,
+      "start": 46.184,
+      "end": 50.744,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kusum seen from behind, head bowed, the end of her faded blue sari drawn up over her face, her shoulders heaving with sobs, the shuttered window's bar of light across the plank bed",
+      "bible_refs": [
+        "kusum"
+      ],
+      "sound": {
+        "vo": "বাক্‌রুদ্ধ হইয়া মুখে কাপড় দিয়া কঁদিয়া উঠিল।",
+        "sfx": [
+          "soft sobbing"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 14,
+      "start": 50.744,
+      "end": 52.444,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a pair of polished black pumps standing still on the threshold of the dim inner room, a bar of bright light across the red-oxide floor",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 9,
+    "at": 37.4
+  },
+  "motifs": [
+    "the narrator's sly grin at his desk (f01s017), now thrown open into a great laugh and then frozen on his face",
+    "the whitewashed room's single bar of light through a barred or shuttered window (f01s005, f01s021), now falling on Kusum",
+    "the narrator's polished black pumps and cream panjabi (f01s003-f01s004), now stopped at a threshold"
+  ],
+  "fidelity": "Checked against the scene text, f01s022 (the narrator hidden in a side room, shaking with suppressed laughter; the chouki left bare) and f01s024's text (the laughter gone, the narrator slips out in shame): Kusum is the bible's grown young woman in her plain faded blue sari (calm anchor not used: she is tearful throughout), shown from behind, in close-ups and in dignified medium shots only; the narrator in his cream panjabi, white dhoti and pumps; the grandfather appears once, small and far, through a doorway, still happily bowing (he knows nothing); the inner room is the bible's: plank bed, shuttered window with one bar of light, plain wall; midday outside, dim shuttered light inside; no lettering; peaks.json names the beat 'Kusum springs up and turns her flashing eyes on the laughing narrator' (23-36 s, 44-69%), which lies before R3's 70-85% window, so the springing up is a glide (shot 6) and the Wan peak shot holds the turn of her eyes and her first words (32.4-39.4 s, peak 37.4 s = 71%); the first stretch (beat 0, 7.7 s) exceeds R1 and is reported for the owner's breath_min decision; the narrator's laughter is not sounded (the narrator's own voice is the narration); soft sobbing is Kusum's visible weeping.",
+  "speech_end": 50.444,
+  "compute": {
+    "stills": 14,
+    "wan_shots": 1,
+    "wan_clips": 2,
+    "cu": 0.611
+  }
+}

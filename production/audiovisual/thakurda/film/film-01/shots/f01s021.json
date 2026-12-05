@@ -1,0 +1,280 @@
+{
+  "scene_id": "f01s021",
+  "spine": "Kailas babu, taking the disguised friend for the Lieutenant-Governor, seats him on his one precious shawl, reads him a long humble speech in Urdu, offers the heirloom gold-mohur necklace on a gold plate, and laments that in Calcutta, far from Nayanjor, he is helpless to host him as he should.",
+  "seconds": 50.285,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 6.401,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a low wooden chouki seat in a whitewashed room with a fine old cashmere shawl spread smooth and square across its white sheet, a barred window beside it laying sharp midday light across the red-oxide floor",
+      "bible_refs": [],
+      "sound": {
+        "vo": "সেখানে চৌকির উপরে তাঁহার একমাত্র বহুমূল্য শালটি পাতিয়া রাখিয়াছিলেন",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 6.401,
+      "end": 13.87,
+      "framing": "medium shot",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "wan",
+      "wan_res": "896x512",
+      "subject": "Kailas babu in his white silk jamajora coat and white pagri, standing humbly with a plain blank sheet of paper in both hands before the disguised friend, who sits upright on the shawl-covered chouki in a black top hat and frock coat, in bright midday light",
+      "bible_refs": [
+        "kailas",
+        "friend"
+      ],
+      "sound": {
+        "vo": "তাহারই উপর কৃত্রিম ছোটলাটকে বসাইয়া উর্দ্দুভাষায় এক অতি বিনীত সুদীর্ঘ বক্তৃতা পাঠ করিলেন,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "actions": [
+        "Kailas babu holds the plain sheet before him and reads from it with his head bowed humbly, his lips moving, while the seated friend in the top hat sits stiffly still",
+        "Kailas babu lowers the sheet, opens one hand in a slow courteous sweep and bows from the waist"
+      ]
+    },
+    {
+      "n": 3,
+      "start": 13.87,
+      "end": 19.089,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the old brass-bound wooden chest standing open in a corner of the whitewashed room, a gold plate gleaming on folded white cloth inside it, in bright midday light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "এবং নজরের স্বরূপে স্বর্ণ রেকাবীতে তাঁহাদের বহুকষ্টরক্ষিত",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 19.089,
+      "end": 22.605,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "two thin aged hands holding out a gold plate on which lies a coiled necklace of blank-faced old gold mohur coins, the gold catching bright midday light",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "কুলক্রমাগত এক আস্‌রফির মালা ধরিলেন।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 5,
+      "start": 22.605,
+      "end": 28.587,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Ganesh, a wiry old servant in a clean white dhoti, white shirt and white chadar, standing stiffly proud beside the chouki, holding a cut-glass and silver rose-water sprinkler in one hand and a small silver perfume box in the other, in midday light",
+      "bible_refs": [
+        "ganesh"
+      ],
+      "sound": {
+        "vo": "প্রাচীন ভৃত্য গণেশ গোলাপপাশ এবং আতরদান লইয়া উপস্থিত ছিল।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 28.587,
+      "end": 33.629,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "flat": true
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu's lined face in a white pagri, brows drawn together in earnest regret, eyes lifted, mouth open as if speaking, in soft midday light from the barred window",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "কৈলাস বাবু বারম্বার আক্ষেপ করিতে লাগিলেন যে, তাঁহাদের নয়নজাড়ের",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 33.629,
+      "end": 37.669,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the great columned courtyard of Nayanjor glowing with rows of clay lamps in warm gold, a white cloth runner laid from the arched gate to the hall, marigold garlands on the pillars, the courtyard empty and waiting",
+      "bible_refs": [],
+      "sound": {
+        "vo": "বাড়িতে হজুর বাহাদুরের পদধূলি পড়িলে তাঁহাদের",
+        "sfx": [
+          "lamp flame"
+        ],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 8,
+      "start": 37.669,
+      "end": 42.829,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu in his white jamajora and pagri standing alone in the middle of his bare whitewashed room, head lowered, both hands open and empty at his sides, a single beam of midday light from the barred window across the red floor",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "যথাসাধ্য যথোচিত আতিথ্যের আয়োজন করিতে পারিতেন— কলিকাতায় তিনি প্রবাসী—",
+        "sfx": [],
+        "music": "phrase"
+      },
+      "layer": "present",
+      "transition_in": "dissolve",
+      "plants": [
+        4
+      ]
+    },
+    {
+      "n": 9,
+      "start": 42.829,
+      "end": 47.444,
+      "framing": "close-up",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a small silver fish lying on dry cracked clay beside a tipped-over empty brass water pot, a few last drops glinting on its scales, in flat midday sunlight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "এখানে তিনি জলহীন মীনের ন্যায় সর্ব্ব বিষয়েই অক্ষম—",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "imagined",
+      "transition_in": "dissolve"
+    },
+    {
+      "n": 10,
+      "start": 47.444,
+      "end": 50.285,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu seen from behind in his white jamajora and pagri, bowing low with joined palms before the disguised friend, who sits upright in his black top hat on the shawl-covered chouki, in midday light from the barred window",
+      "bible_refs": [
+        "kailas",
+        "friend"
+      ],
+      "sound": {
+        "vo": "ইত্যাদি।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "dissolve"
+    }
+  ],
+  "peak": {
+    "shot": 8,
+    "at": 41.4
+  },
+  "motifs": [
+    "the lamp-lit mansion of Nayanjor (f01s001-f01s002), now only Kailas babu's imagined welcome, empty and waiting",
+    "the old brass-bound chest of treasures (f01s002), opened again to bring out the gold plate",
+    "Kailas babu's whitewashed room and low chouki divan (f01s005), now draped with his one precious shawl"
+  ],
+  "fidelity": "Checked against the scene text, f01s020's text (midday, the friend led in, Kailas in jamajora and pagri, Ganesh dressed in his master's clothes) and f01s022's first line (the friend nodding gravely in his tall hat): Kailas appears in the bible's formal dress (jamajora and pagri, no shawl because the shawl lies on the chouki), the friend keeps his top hat and is never shown unmasked, Ganesh in the clothes his master gave him; the gold plate, the old gold mohur necklace, the rose-water sprinkler and the perfume box are the bible's treasures; the Urdu speech is shown by posture (reading from a plain blank sheet), its words are not drawn; Nayanjor's lit courtyard is Kailas's imagined welcome (imagined layer, dissolve in and out), the dry fish is his own simile 'a fish out of water' (imagined); the scene's first stretch (beat 0, 6.4 s) is over R1 and is reported for the owner's breath_min decision; no lettering anywhere (the speech sheet is blank); midday interior light throughout, with the imagined shots in lamp gold and flat sunlight.",
+  "speech_end": 48.285,
+  "compute": {
+    "stills": 10,
+    "wan_shots": 1,
+    "wan_clips": 2,
+    "cu": 0.611
+  }
+}
