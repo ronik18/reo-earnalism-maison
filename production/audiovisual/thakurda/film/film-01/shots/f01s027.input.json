@@ -1,0 +1,182 @@
+{
+ "spine": "Moved to tears by Kusum's tender make-believe for her grandfather, the narrator silently lays the stolen treasures before her, then humbles himself by bowing to the old man and joins in his inflated stories while the neighbours take it all for a tale.",
+ "fidelity": "Checked against the scene text and f01s026 (dawn, the narrator overhearing the girl and her grandfather in the next room): same pale early-morning light throughout, no lamp or flame, no lettering or numerals anywhere (the bundle is plain white cloth, the coins blank-faced, the treasures are objects named in the bible); Kusum is drawn as the grown young woman of the bible in medium shots and close-ups only; Kailas babu in his everyday white dress, the neighbours an unanchored group, the narrator in his bible dress, no invented named persons; the narrator's tears are shown only as brimming eyes, nothing hand-to-face; the habitual 'other days' of beat 10-11 is drawn as one present-layer picture (no flashback), since the text frames it as a contrast with today. Three stretches have no cut the plan can make: beat 15 (40.99-50.09 s, 9.1 s, shot 11), beat 16 is the Wan shot 12, and beat 17 (58.57-65.24 s, 6.7 s, shot 13); see the report for the silence candidates. Seen from the previous scene's text only: f01s026 has no AV script yet, so its last picture could not be matched.",
+ "motifs": [
+  "the treasures of Kailas babu's brass-bound chest (golappash, attardan, gold plate, shawl, mohur necklace), now laid out on the floor as a gift returned",
+  "Kailas babu's white-sheeted chouki divan and brass hookah (f01s005), now empty at the scene's end",
+  "the neighbours in a loose row at the arched doorway (f01s005), now amused listeners to the old man's tale"
+ ],
+ "shots": [
+  {
+   "beats": [0, 0],
+   "subject": "Kusum, a slender young Bengali woman in a faded blue cotton sari with a long plait, seated on a plank bed beside Kailas babu in white, who tells his tale with one raised hand, she gazing up at him with tender, bright, encouraging eyes, in pale early-morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {"move": "drift", "zoom": 0.03, "pan_x": 0.04, "ease": "both"},
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": ["kusum", "kailas"],
+   "sound": {"sfx": [], "music": "drone"}
+  },
+  {
+   "beats": [1, 1],
+   "subject": "Kusum's gentle oval face in close-up, a warm bright smile held steady, her large dark eyes glistening with a hidden sorrow, in soft light from a shuttered window",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {"move": "push_in", "zoom": 0.05, "pan_x": 0.0, "ease": "both"},
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": ["kusum"],
+   "sound": {"sfx": [], "music": "drone"}
+  },
+  {
+   "beats": [2, 3],
+   "subject": "the narrator half in shadow at the edge of a doorway, his eyes bright and brimming with tears, lips pressed together, in pale morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {"move": "push_in", "zoom": 0.05, "pan_x": 0.0, "ease": "both"},
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": ["narrator"],
+   "sound": {"sfx": [], "music": "drone"}
+  },
+  {
+   "beats": [4, 4],
+   "subject": "the narrator seated silent on a low wooden stool in a whitewashed outer room, head bowed, hands resting on his knees, a bar of pale morning light from an iron-barred window lying across the red-oxide floor",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {"move": "drift", "zoom": 0.03, "pan_x": -0.05, "ease": "both"},
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": ["narrator"],
+   "sound": {"sfx": [], "music": "drone"}
+  },
+  {
+   "beats": [5, 5],
+   "subject": "Kailas babu in his white dhoti and chadar at the doorway of the inner room, finishing his story with a satisfied smile and one hand lifted in a closing flourish, glowing with contentment, in soft morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {"move": "pull_out", "zoom": -0.05, "pan_x": 0.0, "ease": "both", "zoom0": 1.17},
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": ["kailas"],
+   "sound": {"sfx": [], "music": "drone"}
+  },
+  {
+   "beats": [6, 7],
+   "subject": "two arms in cream silk sleeves cradling a plain white cloth bundle, the neck of a cut-glass and silver rose-water sprinkler and the rim of a gold plate showing at its mouth, a small silver perfume box tucked beside them, in the empty whitewashed outer room in pale morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {"move": "push_in", "zoom": 0.04, "pan_x": 0.0, "ease": "both"},
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": ["narrator"],
+   "sound": {"sfx": [], "music": "drone"}
+  },
+  {
+   "beats": [8, 8],
+   "subject": "the narrator seen from behind standing at the low doorway of a small inner room, the white bundle in his arms, his head bowed, Kusum a small figure in a faded blue sari seated on the plank bed beyond, in soft morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {"move": "drift", "zoom": 0.03, "pan_x": 0.05, "ease": "both"},
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": ["narrator", "kusum"],
+   "sound": {"sfx": [], "music": "drone"}
+  },
+  {
+   "beats": [9, 9],
+   "subject": "a silver rose-water sprinkler, a small silver perfume box, a gold plate, a folded cashmere shawl and a necklace of old blank-faced gold coins laid in a neat row on a thin mat on the red-oxide floor before a plank bed, in pale morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {"move": "push_in", "zoom": 0.04, "pan_x": 0.0, "ease": "both"},
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {"sfx": [], "music": "drone"}
+  },
+  {
+   "beats": [10, 11],
+   "subject": "the narrator in his cream silk panjabi striding past Kailas babu, who sits on his doorstep beside a brass hookah looking up with a hopeful smile, the narrator's chin lifted and eyes ahead, in clear morning light on the lane",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {"move": "drift", "zoom": 0.03, "pan_x": -0.04, "ease": "both"},
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": ["narrator", "kailas"],
+   "sound": {"sfx": ["lane ambience"], "music": "drone"}
+  },
+  {
+   "beats": [12, 14],
+   "subject": "the narrator bowing low with joined palms at his chest before Kailas babu, who stands upright in white with eyebrows raised in pleased surprise, at the arched doorway of the lodging, in clear morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {"move": "push_in", "zoom": 0.04, "pan_x": 0.0, "ease": "both"},
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": ["narrator", "kailas"],
+   "sound": {"sfx": ["lane ambience"], "music": "drone"}
+  },
+  {
+   "beats": [15, 15],
+   "subject": "Kailas babu beaming in warm satisfaction, chin lifted, eyes shining, nodding slowly with a proud smile under his white moustache, his hands folded behind his back, in soft morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {"move": "pull_out", "zoom": -0.05, "pan_x": 0.0, "ease": "both", "zoom0": 1.17},
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": ["kailas"],
+   "sound": {"sfx": [], "music": "drone"}
+  },
+  {
+   "beats": [16, 16],
+   "subject": "Kailas babu seated on the low chouki divan of his whitewashed room telling a tale with sweeping hands and a beaming smile, the narrator seated beside him listening, both in soft morning light",
+   "framing": "medium shot",
+   "motion": "wan",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": ["kailas", "narrator"],
+   "sound": {"sfx": [], "music": "phrase"},
+   "wan_res": "896x512",
+   "actions": [
+    "Kailas babu, beaming, sweeps one arm wide as if describing a grand scene while the narrator seated beside him listens with a gentle smile",
+    "the narrator nods slowly and smiles, and Kailas babu laughs and pats the narrator's knee warmly"
+   ],
+   "plants": [10, 11]
+  },
+  {
+   "beats": [17, 17],
+   "subject": "three moustached neighbours in white dhotis and cotton shirts standing in a loose row at an arched lane doorway, listening with amused sideways smiles and raised eyebrows, one holding a paper-wrapped tobacco packet, in warm morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {"move": "drift", "zoom": 0.03, "pan_x": 0.05, "ease": "both"},
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": ["neighbours"],
+   "sound": {"sfx": ["crowd murmur"], "music": "drone"}
+  },
+  {
+   "beats": [18, 19],
+   "subject": "one moustached neighbour's cheerful face in close-up, a wide amused grin, head tilted in easy agreement, in warm morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {"move": "push_in", "zoom": 0.04, "pan_x": 0.0, "ease": "both"},
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": ["neighbours"],
+   "sound": {"sfx": [], "music": "drone"}
+  },
+  {
+   "beats": "tail",
+   "subject": "the low wooden chouki divan with its clean white sheet and the brass hookah on its stand, empty, a bar of pale morning light across the red-oxide floor of the whitewashed room",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {"move": "drift", "zoom": 0.03, "pan_x": -0.05, "ease": "both"},
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {"sfx": [], "music": "drone"}
+  }
+ ],
+ "peak": {"shot": 12, "at": 54.0}
+}

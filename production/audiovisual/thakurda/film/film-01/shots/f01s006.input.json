@@ -1,0 +1,219 @@
+{
+ "spine": "Kailas babu is scrupulously clean: his few clothes and bedding he airs, shakes out, folds and shelves with his own hands, so he always looks ready and his bare room shines as if he had much more.",
+ "fidelity": "Checked against the scene text and f01s005 (ends on his empty arched doorway in clear daylight) and f01s007 (the chest and the treasures it keeps): Kailas babu appears in everyday dress only (bible appearance; the formal jamajora and pagri belong to f01s007), alone in every picture; no other person is drawn; the garments are plain white and unmarked; the chest is shown shut only, so f01s007's reveal stays intact; one daylight family throughout, no lamps; shot 4 is the only Wan (the airing and hanging of the rug), its two actions split on the text's two verbs. The text frames his habits as general, so every picture is present-layer. Beat 2 (5.45-11.44 s) is a 6.0 s clause with no 0.15 s pause at -38 dB, so shot 2 runs 6.35 s: an owner breath_min decision (see report), not worked around. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words.",
+ "motifs": [
+  "Kailas babu's spotless folded white chadar on the wooden clothes rack (f01s005), now the whole stack and the man beside it",
+  "Kailas babu's brass hookah on its stand and the white-sheeted chouki in the whitewashed room (f01s005), now the room seen whole and shining",
+  "the empty arched doorway of his lodging (f01s005), now with him seated in it"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    1
+   ],
+   "subject": "Kailas babu, thin and upright in spotless white, standing beside a wooden clothes rack that holds only a few folded white garments, in his whitewashed room, in clear warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "a white cotton jacket, a folded white chadar and a white shirt laid in a tidy row on the white-sheeted wooden chouki divan, in soft warm window light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "an old grey woollen wrapper folded square with a plain white pillow-case on top, resting on a low wooden stool, in warm daylight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    5
+   ],
+   "subject": "Kailas babu in his white dhoti and chadar standing on the sunlit flat roof of his lodging beside a cotton clothes line, holding a small striped rug by its edges, in bright warm sunlight",
+   "framing": "medium shot",
+   "motion": "wan",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   },
+   "wan_res": "896x512",
+   "actions": [
+    "Kailas babu shakes the small striped rug by its edges so that it ripples in the sun",
+    "Kailas babu drapes the rug over the cotton clothes line and smooths it flat with one hand"
+   ]
+  },
+  {
+   "beats": [
+    6,
+    8
+   ],
+   "subject": "a tall neat stack of folded white garments on the shelf of a wooden clothes rack, edges crisp, in a whitewashed room in warm daylight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    9
+   ],
+   "subject": "seen through the open arched doorway from the lane, Kailas babu seated upright on the white-sheeted chouki in a crisp white jacket with a folded chadar on his shoulder, composed and ready for guests, in clear warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "the whole whitewashed room shining: the red-oxide floor gleaming, the white-sheeted chouki divan, a brass hookah on its stand and bright bars of sunlight from the barred window across the clean walls",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "phrase"
+   },
+   "plants": [
+    5
+   ]
+  },
+  {
+   "beats": [
+    11,
+    11
+   ],
+   "subject": "the old brass-bound wooden chest standing shut in the corner of the whitewashed room, its brass corners and lock gleaming, in soft warm light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "bars of sunlight lying across the clean red-oxide floor of the whitewashed room, the edge of the white-sheeted chouki at the side of the frame",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 7,
+  "at": 33.0
+ }
+}

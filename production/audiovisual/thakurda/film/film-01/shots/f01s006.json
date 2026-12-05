@@ -1,0 +1,245 @@
+{
+  "scene_id": "f01s006",
+  "spine": "Kailas babu is scrupulously clean: his few clothes and bedding he airs, shakes out, folds and shelves with his own hands, so he always looks ready and his bare room shines as if he had much more.",
+  "seconds": 41.81,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 5.273,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu, thin and upright in spotless white, standing beside a wooden clothes rack that holds only a few folded white garments, in his whitewashed room, in clear warm daylight",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "লোকটি ভারি পরিষ্কার পরিচ্ছন্ন। কাপড় চোপড় অধিক ছিল না,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 5.273,
+      "end": 11.625,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a white cotton jacket, a folded white chadar and a white shirt laid in a tidy row on the white-sheeted wooden chouki divan, in soft warm window light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "কিন্তু মেরজাইটি চাদরটি জামাটি, এমন কি, বিছানায় পাতিবার একটি",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
+      "start": 11.625,
+      "end": 15.025,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "an old grey woollen wrapper folded square with a plain white pillow-case on top, resting on a low wooden stool, in warm daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "পুরাতন র‍্যাপার, বালিশের ওয়াড়,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 15.025,
+      "end": 22.843,
+      "framing": "medium shot",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "wan",
+      "wan_res": "896x512",
+      "subject": "Kailas babu in his white dhoti and chadar standing on the sunlit flat roof of his lodging beside a cotton clothes line, holding a small striped rug by its edges, in bright warm sunlight",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "একটি ক্ষুদ্র সতরঞ্চ সমস্ত স্বহস্তে রৌদ্রে দিয়া ঝাড়িয়া দড়িতে খাটাইয়া ভাঁজ করিয়া আলনায়",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "actions": [
+        "Kailas babu shakes the small striped rug by its edges so that it ripples in the sun",
+        "Kailas babu drapes the rug over the cotton clothes line and smooths it flat with one hand"
+      ]
+    },
+    {
+      "n": 5,
+      "start": 22.843,
+      "end": 25.666,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a tall neat stack of folded white garments on the shelf of a wooden clothes rack, edges crisp, in a whitewashed room in warm daylight",
+      "bible_refs": [],
+      "sound": {
+        "vo": "তুলিয়া পরিপাটি করিয়া রাখিতেন। যখন",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 25.666,
+      "end": 30.495,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "seen through the open arched doorway from the lane, Kailas babu seated upright on the white-sheeted chouki in a crisp white jacket with a folded chadar on his shoulder, composed and ready for guests, in clear warm daylight",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "তাঁহাকে দেখা যাইত তখনি মনে হইত যেন তিনি সুসজ্জিত প্রস্তুত হইয়া আছেন।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 30.495,
+      "end": 36.19,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the whole whitewashed room shining: the red-oxide floor gleaming, the white-sheeted chouki divan, a brass hookah on its stand and bright bars of sunlight from the barred window across the clean walls",
+      "bible_refs": [],
+      "sound": {
+        "vo": "অল্পস্বল্প সামান্য আস্‌বাবেও তাঁহার ঘরদ্বার সমুজ্জ্বল হইয়া থাকিত।",
+        "sfx": [],
+        "music": "phrase"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "plants": [
+        5
+      ]
+    },
+    {
+      "n": 8,
+      "start": 36.19,
+      "end": 40.11,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the old brass-bound wooden chest standing shut in the corner of the whitewashed room, its brass corners and lock gleaming, in soft warm light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "মনে হইত যেন তাঁহার আরও অনেক আছে।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
+      "start": 40.11,
+      "end": 41.81,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "bars of sunlight lying across the clean red-oxide floor of the whitewashed room, the edge of the white-sheeted chouki at the side of the frame",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 7,
+    "at": 33.0
+  },
+  "motifs": [
+    "Kailas babu's spotless folded white chadar on the wooden clothes rack (f01s005), now the whole stack and the man beside it",
+    "Kailas babu's brass hookah on its stand and the white-sheeted chouki in the whitewashed room (f01s005), now the room seen whole and shining",
+    "the empty arched doorway of his lodging (f01s005), now with him seated in it"
+  ],
+  "fidelity": "Checked against the scene text and f01s005 (ends on his empty arched doorway in clear daylight) and f01s007 (the chest and the treasures it keeps): Kailas babu appears in everyday dress only (bible appearance; the formal jamajora and pagri belong to f01s007), alone in every picture; no other person is drawn; the garments are plain white and unmarked; the chest is shown shut only, so f01s007's reveal stays intact; one daylight family throughout, no lamps; shot 4 is the only Wan (the airing and hanging of the rug), its two actions split on the text's two verbs. The text frames his habits as general, so every picture is present-layer. Beat 2 (5.45-11.44 s) is a 6.0 s clause with no 0.15 s pause at -38 dB, so shot 2 runs 6.35 s: an owner breath_min decision (see report), not worked around. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words.",
+  "speech_end": 39.81,
+  "compute": {
+    "stills": 9,
+    "wan_shots": 1,
+    "wan_clips": 2,
+    "cu": 0.611
+  }
+}

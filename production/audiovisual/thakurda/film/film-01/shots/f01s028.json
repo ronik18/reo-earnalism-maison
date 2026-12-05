@@ -1,0 +1,400 @@
+{
+  "scene_id": "f01s028",
+  "spine": "With the neighbours gone, the humbled narrator shyly offers himself as Kusum's husband, and the old man, weeping with joy, clasps him to his chest, admits for the first time that he is poor and that Nayanjor's honour is not lowered by the match, while the narrator remembers the plot he once laid against him.",
+  "seconds": 69.601,
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 6.455,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator in his cream silk panjabi and cream shawl standing at the threshold of Kailas babu's whitewashed room, head bowed, eyes lowered, hands joined low at his waist, shy and humble, cane stools pushed back in the emptied room behind him, in pale morning light",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "সকলে উঠিয়া গেলে আমি অত্যন্ত সলজ্জ মুখে দীনভাবে বৃদ্ধের নিকট একটি",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 2,
+      "start": 6.455,
+      "end": 9.165,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu's kind lined face in close-up, head tilted a little, white hair and white moustache, listening with gentle attention, in soft morning light",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "প্রস্তাব করিলাম। বলিলাম,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 3,
+      "start": 9.165,
+      "end": 15.03,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "an old brass balance on a teak desk, one pan holding a faded gilded garland and sinking lower, the other pan holding a plain bundle of unmarked paper tied with red tape and rising, in soft morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "যদিও নয়নজোড়ের বাবুদের সহিত আমাদের বংশমর্যাদার তুলনাই হইতে পারে না তথাপি—",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 4,
+      "start": 15.03,
+      "end": 23.704,
+      "framing": "medium shot",
+      "camera": {
+        "move": "none",
+        "zoom": 0.0,
+        "pan_x": 0.0,
+        "ease": "none"
+      },
+      "motion": "wan",
+      "wan_res": "896x512",
+      "subject": "Kailas babu seated on the low chouki divan of his whitewashed room, the narrator in his cream silk panjabi standing before him with a bowed head, in soft morning light",
+      "bible_refs": [
+        "kailas",
+        "narrator"
+      ],
+      "sound": {
+        "vo": "প্রস্তাবটা শেষ হইবামাত্র বৃদ্ধ আমাকে বক্ষে আলিঙ্গন করিয়া ধরিলেন, এবং আনন্দবেগে বলিয়া উঠিলেন—",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "actions": [
+        "Kailas babu's face lights up with joy and he rises from the divan to his feet with both arms opening wide",
+        "Kailas babu clasps the narrator to his chest with both arms and holds him close, tears running down his cheeks, while the narrator's head rests on his shoulder"
+      ]
+    },
+    {
+      "n": 5,
+      "start": 23.704,
+      "end": 29.105,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu standing with both hands raised and open in delighted wonder, laughing and speaking, his white head tilted back a little, in soft morning light",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "আমি গরীব— আমার যে এমন সৌভাগ্য হবে তা আমি জানতুম ভাই—",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
+      "start": 29.105,
+      "end": 34.129,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a faded blue cotton sari with a narrow white border folded on a plank bed, a pair of thin glass bangles resting on top, a bar of soft light from a shuttered window across it",
+      "bible_refs": [],
+      "sound": {
+        "vo": "আমার কুসুম অনেক পুণ্য করেছে তাই তুমি আজ ধরা দিলে!",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 7,
+      "start": 34.129,
+      "end": 39.411,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.05,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu's lined face in close-up, tears running down his cheeks into his white moustache while he smiles broadly, eyes shining, in soft morning light",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "বলিতে বলিতে বৃদ্ধের চক্ষু দিয়া জল পড়িতে লাগিল।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 8,
+      "start": 39.411,
+      "end": 43.015,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "an old brass-bound wooden chest with its lid shut in the corner of a whitewashed room, a folded white silk jamajora coat and a white pagri resting on the lid, a faded gilded garland hanging on the wall above, in soft morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "বৃদ্ধ, আজ এই প্রথম, তাঁহার মহিমান্বিত পূর্ব্বপুরুষদের",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
+      "start": 43.015,
+      "end": 46.175,
+      "framing": "medium shot",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the narrator seen in profile standing with his head bowed and his cream shawl slipping from one shoulder, listening in humble silence, in soft morning light",
+      "bible_refs": [
+        "narrator"
+      ],
+      "sound": {
+        "vo": "প্রতি কর্ত্তব্য বিস্মৃত হইয়া স্বীকার",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 10,
+      "start": 46.175,
+      "end": 50.108,
+      "framing": "close-up",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "two thin lined hands lying open and empty, palms up, on the knees of a spotless white dhoti, in soft morning light",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "করিলেন যে, তিনি গরীব, স্বীকার করিলেন যে,",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 11,
+      "start": 50.108,
+      "end": 55.796,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the same old brass balance on a teak desk now resting level, a faded gilded garland in one pan and a folded plain cream silk shawl in the other, the pans even, in warm morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "আমাকে লাভ করিয়া নয়নজোড় বংশের গৌরব হানি হয় নাই।",
+        "sfx": [],
+        "music": "phrase"
+      },
+      "layer": "present",
+      "transition_in": "cut",
+      "plants": [
+        3
+      ]
+    },
+    {
+      "n": 12,
+      "start": 55.796,
+      "end": 57.41,
+      "framing": "close-up",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.05,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a pair of polished black pumps beside a pair of worn leather sandals on a red-oxide floor, the toes almost touching, in soft morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "আমি যখন বৃদ্ধকে",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 13,
+      "start": 57.41,
+      "end": 62.273,
+      "framing": "close-up",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a teak desk with one sheet of plain blank paper, a brass inkpot and a reed pen laid down beside it, in pale morning light",
+      "bible_refs": [],
+      "sound": {
+        "vo": "অপদস্থ করিবার জন্য চক্রান্ত করিতেছিলাম তখন",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 14,
+      "start": 62.273,
+      "end": 67.901,
+      "framing": "medium shot",
+      "camera": {
+        "move": "pull_out",
+        "zoom": -0.05,
+        "pan_x": 0.0,
+        "ease": "both",
+        "zoom0": 1.17
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu seated cross-legged on the low chouki divan, eyes closed, palms joined at his chest, a faint hopeful smile, in quiet morning light",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "বৃদ্ধ আমাকে পরম সৎপাত্র জানিয়া একান্তমনে কামনা করিতেছিলেন।",
+        "sfx": [],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 15,
+      "start": 67.901,
+      "end": 69.601,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.03,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the arched doorway of Kailas babu's lodging hung with a fresh marigold garland, the lane beyond bright in morning sun",
+      "bible_refs": [],
+      "sound": {
+        "vo": "",
+        "sfx": [
+          "lane ambience"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    }
+  ],
+  "peak": {
+    "shot": 11,
+    "at": 53.0
+  },
+  "motifs": [
+    "the brass balance (f01s003 garland sinking under Company paper; f01s005 resting level), now the garland sinks and then rests level against the narrator's cream shawl",
+    "the narrator's teak desk where the plan was drawn up (f01s017), now with the plain sheet and pen put aside",
+    "Kailas babu's arched lodging doorway (f01s005 tail, empty), now hung with a marigold garland",
+    "the old brass-bound chest with the finery of Nayanjor (f01s007), now closed and quiet"
+  ],
+  "fidelity": "Checked against the scene text and f01s027 (same pale early-morning light, no flame anywhere, everyone gone from the whitewashed room): no lettering or numerals in any picture (the balance holds a faded gilded garland and a bundle of plain unmarked paper, the desk sheet is plain blank paper, the chest is closed); Kailas babu in his everyday white dress (the jamajora and pagri appear only as folded relics on the chest, as in the bible's treasures), the narrator in his bible dress, Kusum is not shown in person: her folded sari and bangles stand for her because the text puts her only in the old man's words, and the old man's embrace, tears and admission are drawn exactly as the text states them; no invented named persons. Layers are all present; the 'plotting' shot is a present-layer object (the desk of f01s017), not a flashback. Two timing points need the root: shot 1 holds 6.5 s (beat 0 has one 0.35 s silence at 4.49-4.83 s inside its single timing row), and the embrace of the Wan shot (15.0-23.7 s, 22-34% of the scene) lies outside the R3 window of 70-85%, so the peak is the admission shot 11, not the Wan shot as specs/peaks.json wants.",
+  "speech_end": 67.601,
+  "compute": {
+    "stills": 15,
+    "wan_shots": 1,
+    "wan_clips": 2,
+    "cu": 0.611
+  }
+}

@@ -1,0 +1,230 @@
+{
+ "spine": "Kailas babu boasts of Nayanjor as a duty to his ancestors; the neighbourhood humours him, calls him Thakurdamashai, crowds his room, and, mindful of his poverty, keeps bringing him tobacco to try.",
+ "fidelity": "Checked against the scene text and f01s005-f01s007 (his whitewashed room, brass hookah and white-sheeted chouki; daylight): Kailas babu appears in everyday dress; the neighbours are a loose group with no single face, and the lad is one of them (no named person); the painted portrait stands for the ancestors (bible nayanjor_babus, a group without an anchor, no lettering on the frame); his poverty is told by an almost empty tobacco box, not by a person; the only Wan shot (shot 7, beat 9) is the peak: the gift of tobacco, with both figures already in frame and no touch. Beat 9 (29.9-36.36 s, 6.47 s) has no 0.15 s pause at -38 dB, so the Wan shot is its R1 answer. The text frames only habit, so all shots are present-layer, daylight, no lamps. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words.",
+ "motifs": [
+  "Kailas babu's brass hookah and white-sheeted chouki (f01s005-f01s007), now ready for the gift of tobacco",
+  "the neighbour's paper-wrapped tobacco packet tucked at his waist (f01s005), now held out to Kailas babu",
+  "the marigold garland on the arched doorway (f01s005), now draped over the ancestor's portrait"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "Kailas babu seated on the white-sheeted chouki, a gentle proud smile, one hand lifted in a grand sweeping gesture as he holds forth, in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    2
+   ],
+   "subject": "a large faded painted portrait of a plump zamindar with a curled moustache and heavy gold rings, hung on a whitewashed wall, a fresh marigold garland draped over its plain frame, a small brass bowl of flowers beneath, in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "nayanjor_babus"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    4
+   ],
+   "subject": "two moustached neighbours in white dhotis and cotton shirts seated on a woven mat, chuckling warmly with twinkling eyes, faces turned toward the chouki, in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    6
+   ],
+   "subject": "a young lad in a plain white shirt grinning up at Kailas babu, who smiles down kindly from his chouki, seen over the lad's shoulder, in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    7
+   ],
+   "subject": "a wide view from the arched doorway into the small whitewashed room, many neighbours in white seated on the mat and standing along the walls in loose groups, Kailas babu small on his chouki at the far end",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [
+     "crowd murmur"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    8,
+    8
+   ],
+   "subject": "a small round brass tobacco box standing open on the red-oxide floor beside a woven mat, holding only a few dry brown shreds, in warm daylight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    9
+   ],
+   "subject": "a moustached neighbour in a white dhoti and cotton shirt standing in the whitewashed room, holding a paper-wrapped packet of tobacco out toward Kailas babu seated on the white-sheeted chouki, both smiling, in warm daylight",
+   "framing": "medium shot",
+   "motion": "wan",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   },
+   "wan_res": "896x512",
+   "actions": [
+    "the neighbour lifts the paper-wrapped tobacco packet toward Kailas babu with a friendly smile",
+    "Kailas babu leans forward to smell the packet, then nods with raised eyebrows"
+   ],
+   "plants": [
+    6
+   ]
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "a paper-wrapped packet of fresh dark-brown tobacco leaf lying open on the white-sheeted chouki, golden daylight on the leaves",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "a brass hookah on its stand beside the white-sheeted chouki, its coiled pipe laid ready, in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 7,
+  "at": 33.2
+ }
+}

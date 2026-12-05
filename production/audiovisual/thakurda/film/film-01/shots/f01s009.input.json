@@ -1,0 +1,346 @@
+{
+ "spine": "Kailas babu praises the neighbours' gift tobacco and spins the tale of his rare costly tobacco, offering a taste; everyone knows the key will be lost and old Ganesh will meekly take the blame, so they answer with one voice that their own will do.",
+ "fidelity": "Checked against the scene text and f01s008 (the gift packet; his room, hookah and chouki, daylight): Kailas babu appears in everyday dress; the neighbours are a group with no single face; Ganesh appears from shot 8 as his bible entry describes him (coarse white dhoti, checked gamchha) and nowhere before his name in the text; the key and the tale of the costly tobacco are told by objects and a gesture (a padlocked chest, a pinched finger and thumb, a jumbled floor and shelf), so no price numeral or lettering appears anywhere; the tale is shown as Kailas babu's gesture in the present layer, not a flashback, so no dissolve; the sound is room tone plus the crowd in the one wide shot; the only Wan shot (shot 10, beat 12) is the peak: Ganesh's silent acceptance of the blame, one figure and one gesture. The text's last clause ('ours is good') is answered by the humble hookah. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words.",
+ "motifs": [
+  "Kailas babu's brass hookah (f01s005-f01s008), now drawn on, then set against the neighbours' humbler hookah",
+  "the brass-bound wooden chest (f01s006-f01s007), now padlocked with its key lost",
+  "the neighbour's paper-wrapped tobacco packet (f01s008), now the gift he praises and then declines to taste more of"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    0
+   ],
+   "subject": "Kailas babu seated on the white-sheeted chouki drawing on the long pipe of his brass hookah, his eyes closed in savouring, a thin curl of smoke rising, in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    1,
+    2
+   ],
+   "subject": "Kailas babu's smiling lined face in close-up, nodding approval, a wisp of smoke by his white moustache, in warm daylight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "Kailas babu gazing upward with a proud faraway smile, his finger and thumb pinched together at chest height as though holding a precious pinch of rare tobacco, in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "over the backs of three neighbours seated on a woven mat, Kailas babu leaning forward from his chouki with raised eyebrows and one palm turned up in friendly invitation, in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    5
+   ],
+   "subject": "three moustached neighbours in white exchanging knowing smiles, eyes twinkling, one gently shaking his head, in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    6,
+    6
+   ],
+   "subject": "the old brass-bound wooden chest with a heavy brass padlock hanging shut, its keyhole dark, the bare red-oxide floor around it, in warm daylight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    7
+   ],
+   "subject": "a jumble of folded cloths, a brass pot and small tin boxes pulled out and spread over the red-oxide floor, a search left half done, in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    8,
+    9
+   ],
+   "subject": "Ganesh, a wiry old servant in a coarse white dhoti and a checked gamchha, standing in the arched doorway with a blank puzzled look, his hands hanging at his sides, in warm daylight",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "ganesh"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    11
+   ],
+   "subject": "a crowded wooden shelf of mismatched brass pots, tin boxes and cloth bundles stacked at odd angles in a corner, in warm daylight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "Ganesh, wiry and grey-stubbled, standing alone in the whitewashed room with a meek resigned face, in warm daylight",
+   "framing": "medium shot",
+   "motion": "wan",
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "ganesh"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "phrase"
+   },
+   "wan_res": "896x512",
+   "actions": [
+    "Ganesh slowly bows his head and joins his palms at his chest in meek acceptance"
+   ],
+   "plants": [
+    8
+   ]
+  },
+  {
+   "beats": [
+    13,
+    13
+   ],
+   "subject": "a wide view from the arched doorway of the whitewashed room, neighbours in white seated on the mat all turned toward Kailas babu on his chouki, a few raising a palm together in polite refusal",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas",
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [
+     "crowd murmur"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    14,
+    15
+   ],
+   "subject": "one moustached neighbour of about forty with a warm apologetic smile, his palm raised politely, in warm daylight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "neighbours"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    16,
+    16
+   ],
+   "subject": "a humble coconut-shell and clay hookah resting on a bare woven mat, ordinary and well used, in warm daylight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "three pairs of worn sandals left at the sunlit threshold of the arched doorway, the lane beyond",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "pull_out",
+    "zoom": -0.05,
+    "pan_x": 0.0,
+    "ease": "both",
+    "zoom0": 1.17
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 10,
+  "at": 38.5
+ }
+}
