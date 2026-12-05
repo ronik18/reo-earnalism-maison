@@ -1,6 +1,6 @@
 {
  "spine": "Kailas babu left ruined Nayanjor for Calcutta, his son died leaving a daughter, and the narrator, a self-made man's son next door, proudly prefers his father's iron safe of Company paper to a bankrupt line of babus.",
- "fidelity": "Checked against the scene text and f01s001-f01s002: the narrator's father is not drawn (his anchor is deferred, so only his dhoti, ledger and desk appear); the son and the daughter are not drawn (anklets and a lamp stand for them); Kailas babu appears once, from behind, in everyday dress; the narrator appears twice, in his bible dress; no lettering anywhere; early-1890s Calcutta, oil lamps only.",
+ "fidelity": "Checked against the scene text and f01s001-f01s002: the narrator's father is not drawn (his anchor is deferred, so only his dhoti, ledger and desk appear); the son and the daughter are not drawn (anklets and a lamp stand for them); Kailas babu appears once, from behind, in everyday dress; the narrator appears twice, in his bible dress; no lettering or numerals anywhere (pages, spines and papers are unmarked); early-1890s Calcutta, oil lamps only.",
  "motifs": [
   "the lamps that burn themselves out in feasting (f01s002's many-wicked lamp that burns its own oil)",
   "the narrator's iron safe and teak desk (the desk where the plan is drawn up in f01s017)",
@@ -12,7 +12,7 @@
     0,
     2
    ],
-   "subject": "Kailas babu in his plain white dhoti, a small bundle in his hand, walking away from the great gate of Nayanjor on a dusty country road in grey-green daylight, seen from behind, a second long shadow beside his own",
+   "subject": "Kailas babu in his plain white dhoti, a small bundle in his hand, walking away from the great gate of Nayanjor on a dusty country road in grey-green daylight, seen from behind, his own long shadow and two sets of footprints in the dust",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -80,7 +80,7 @@
     5,
     6
    ],
-   "subject": "a single small clay lamp burning on the window ledge of a whitewashed lodging at dusk, a plain wooden stool left empty beside it",
+   "subject": "a single small clay lamp burning on the step of a whitewashed arched doorway in a Calcutta lane at dusk, a closed louvred shutter beside it",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -114,7 +114,7 @@
     "ease": "both"
    },
    "layer": "present",
-   "transition_in": "dissolve",
+   "transition_in": "cut",
    "bible_refs": [],
    "sound": {
     "sfx": [],
@@ -126,7 +126,7 @@
     9,
     10
    ],
-   "subject": "a heavy teak desk with an open ledger and a brass balance in the plain high-ceilinged room of the narrator's house, bare of any ornament, in clear daylight",
+   "subject": "the plain high-windowed front of the narrator's solid house in clear daylight, its heavy iron-bound door shut, the corner of a black iron safe just visible through an open ground-floor window",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -148,7 +148,7 @@
     11,
     11
    ],
-   "subject": "a merchant's counting-room with stacked ledgers, sacks of grain and a brass weighing scale on a teak table in clear morning light, no one present",
+   "subject": "a counting-room with stacked cloth-bound ledgers with unmarked spines, a brass weighing scale and a bare teak table in clear morning light, no one present",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -170,7 +170,7 @@
     12,
     12
    ],
-   "subject": "a plain short white dhoti hanging on a wooden peg, its hem well above the floor, beside a reed pen and a ledger",
+   "subject": "a short plain white dhoti hanging on a wooden rack beside a long fine pleated one, the short one's hem well above the long one's, in plain morning light",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -192,7 +192,7 @@
     13,
     13
    ],
-   "subject": "a ledger open on a teak desk, neat columns of figures in a clean hand, a reed pen laid across it and a small stack of copper coins counted into tidy rows",
+   "subject": "a single copper coin resting in one pan of a small brass balance on a bare teak table, the pan level, in clear morning light",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -214,7 +214,7 @@
     14,
     15
    ],
-   "subject": "a plain teak desk with only an inkwell, a ledger and a brass lamp, a gilded ceremonial sash hanging unused on a hook behind it",
+   "subject": "a plain teak desk with only an inkwell, a ledger of ruled red-lined unmarked pages and a brass lamp, a bare hook on the wall behind it",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -227,7 +227,9 @@
    "transition_in": "cut",
    "bible_refs": [],
    "sound": {
-    "sfx": [],
+    "sfx": [
+     "lamp flame"
+    ],
     "music": "drone"
    }
   },
@@ -260,7 +262,7 @@
     18,
     19
    ],
-   "subject": "a wooden shelf of printed Bengali books and a brass inkstand in the narrator's house, a lit lamp beside them",
+   "subject": "a wooden shelf of cloth-bound books with blank spines and a brass inkstand in the narrator's house, a lit lamp beside them",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -284,7 +286,7 @@
     20,
     20
    ],
-   "subject": "the narrator's heavy black iron safe standing with its door ajar, neat bags of coins and bundles of tied papers on its shelves, in steady lamplight",
+   "subject": "the narrator's heavy black iron safe standing with its door ajar, neat bags of coins and bundles of plain unlettered paper tied in tape on its shelves, in steady lamplight",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -308,13 +310,13 @@
     21,
     21
    ],
-   "subject": "the narrator, a handsome young Bengali gentleman in cream panjabi, seated upright at his teak desk beside the open iron safe, a faint complacent smile of pride",
+   "subject": "the narrator, a handsome young Bengali gentleman in cream panjabi, seated upright at his teak desk beside the open iron safe, his gaze level and his chin lifted in quiet pride",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
-    "move": "push_in",
+    "move": "drift",
     "zoom": 0.03,
-    "pan_x": 0.0,
+    "pan_x": -0.04,
     "ease": "both"
    },
    "layer": "present",
@@ -335,7 +337,7 @@
     22,
     22
    ],
-   "subject": "an empty storeroom with open bare chests and a faded garland on the wall, a single shaft of light on the dusty shelves",
+   "subject": "Nayanjor's shuttered storehouse in grey-green daylight, bare shelves and peeling plaster, a faded garland hanging from a nail",
    "framing": "wide",
    "motion": "glide",
    "camera": {
@@ -357,7 +359,7 @@
     23,
     23
    ],
-   "subject": "the iron safe's shelf with neat folded sheets of Company paper tied in bundles with red tape, a brass lock beside them",
+   "subject": "the iron safe's shelf with folded sheets of plain unlettered paper tied in bundles with red tape, a brass lock beside them",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -398,7 +400,7 @@
   },
   {
    "beats": "tail",
-   "subject": "the iron safe with its door closed, a lamp's glow on its black surface",
+   "subject": "a steady lamp flame on the plain teak desk, its light on an unmarked ledger",
    "framing": "close-up",
    "motion": "glide",
    "camera": {
@@ -420,6 +422,6 @@
  ],
  "peak": {
   "shot": 14,
-  "at": 52.0
+  "at": 52.6
  }
 }

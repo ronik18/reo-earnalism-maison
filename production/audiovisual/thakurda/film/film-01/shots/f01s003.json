@@ -16,7 +16,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kailas babu in his plain white dhoti, a small bundle in his hand, walking away from the great gate of Nayanjor on a dusty country road in grey-green daylight, seen from behind, a second long shadow beside his own",
+      "subject": "Kailas babu in his plain white dhoti, a small bundle in his hand, walking away from the great gate of Nayanjor on a dusty country road in grey-green daylight, seen from behind, his own long shadow and two sets of footprints in the dust",
       "bible_refs": [
         "kailas"
       ],
@@ -87,7 +87,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a single small clay lamp burning on the window ledge of a whitewashed lodging at dusk, a plain wooden stool left empty beside it",
+      "subject": "a single small clay lamp burning on the step of a whitewashed arched doorway in a Calcutta lane at dusk, a closed louvred shutter beside it",
       "bible_refs": [],
       "sound": {
         "vo": "এই হতগৌরব সংসার পরিত্যাগ করিয়া পরলোকে গমন করিলেন।",
@@ -120,7 +120,7 @@
         "music": "drone"
       },
       "layer": "present",
-      "transition_in": "dissolve"
+      "transition_in": "cut"
     },
     {
       "n": 6,
@@ -135,7 +135,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a heavy teak desk with an open ledger and a brass balance in the plain high-ceilinged room of the narrator's house, bare of any ornament, in clear daylight",
+      "subject": "the plain high-windowed front of the narrator's solid house in clear daylight, its heavy iron-bound door shut, the corner of a black iron safe just visible through an open ground-floor window",
       "bible_refs": [],
       "sound": {
         "vo": "হইতে সম্পূর্ণ বিপরীত। আমার",
@@ -158,7 +158,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a merchant's counting-room with stacked ledgers, sacks of grain and a brass weighing scale on a teak table in clear morning light, no one present",
+      "subject": "a counting-room with stacked cloth-bound ledgers with unmarked spines, a brass weighing scale and a bare teak table in clear morning light, no one present",
       "bible_refs": [],
       "sound": {
         "vo": "পিতা নিজের চেষ্টায় ধন উপার্জ্জন করিয়াছিলেন।",
@@ -181,7 +181,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a plain short white dhoti hanging on a wooden peg, its hem well above the floor, beside a reed pen and a ledger",
+      "subject": "a short plain white dhoti hanging on a wooden rack beside a long fine pleated one, the short one's hem well above the long one's, in plain morning light",
       "bible_refs": [],
       "sound": {
         "vo": "তিনি কখনও হাঁটুর নিম্নে কাপড় পরিতেন না,",
@@ -204,7 +204,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a ledger open on a teak desk, neat columns of figures in a clean hand, a reed pen laid across it and a small stack of copper coins counted into tidy rows",
+      "subject": "a single copper coin resting in one pan of a small brass balance on a bare teak table, the pan level, in clear morning light",
       "bible_refs": [],
       "sound": {
         "vo": "কড়াক্রান্তির হিসাব রাখিতেন, এবং বাবু উপাধি লাভের জন্য",
@@ -227,11 +227,13 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a plain teak desk with only an inkwell, a ledger and a brass lamp, a gilded ceremonial sash hanging unused on a hook behind it",
+      "subject": "a plain teak desk with only an inkwell, a ledger of ruled red-lined unmarked pages and a brass lamp, a bare hook on the wall behind it",
       "bible_refs": [],
       "sound": {
         "vo": "তাঁহার লালসা ছিল না। সে জন্য আমি তাঁহার একমাত্র",
-        "sfx": [],
+        "sfx": [
+          "lamp flame"
+        ],
         "music": "drone"
       },
       "layer": "memory",
@@ -275,7 +277,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a wooden shelf of printed Bengali books and a brass inkstand in the narrator's house, a lit lamp beside them",
+      "subject": "a wooden shelf of cloth-bound books with blank spines and a brass inkstand in the narrator's house, a lit lamp beside them",
       "bible_refs": [],
       "sound": {
         "vo": "আমি যে লেখা পড়া শিখিয়াছি এবং",
@@ -300,7 +302,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrator's heavy black iron safe standing with its door ajar, neat bags of coins and bundles of tied papers on its shelves, in steady lamplight",
+      "subject": "the narrator's heavy black iron safe standing with its door ajar, neat bags of coins and bundles of plain unlettered paper tied in tape on its shelves, in steady lamplight",
       "bible_refs": [],
       "sound": {
         "vo": "নিজের প্রাণ ও মান রক্ষার উপযোগী যথেষ্ট অর্থ বিনা চেষ্টায় প্রাপ্ত",
@@ -318,14 +320,14 @@
       "end": 55.258,
       "framing": "medium shot",
       "camera": {
-        "move": "push_in",
+        "move": "drift",
         "zoom": 0.03,
-        "pan_x": 0.0,
+        "pan_x": -0.04,
         "ease": "both"
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the narrator, a handsome young Bengali gentleman in cream panjabi, seated upright at his teak desk beside the open iron safe, a faint complacent smile of pride",
+      "subject": "the narrator, a handsome young Bengali gentleman in cream panjabi, seated upright at his teak desk beside the open iron safe, his gaze level and his chin lifted in quiet pride",
       "bible_refs": [
         "narrator"
       ],
@@ -353,7 +355,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "an empty storeroom with open bare chests and a faded garland on the wall, a single shaft of light on the dusty shelves",
+      "subject": "Nayanjor's shuttered storehouse in grey-green daylight, bare shelves and peeling plaster, a faded garland hanging from a nail",
       "bible_refs": [],
       "sound": {
         "vo": "শূন্য ভাণ্ডারে পৈতৃক বাবুয়ানার উজ্জ্বল ইতিহাসের অপেক্ষা",
@@ -376,7 +378,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the iron safe's shelf with neat folded sheets of Company paper tied in bundles with red tape, a brass lock beside them",
+      "subject": "the iron safe's shelf with folded sheets of plain unlettered paper tied in bundles with red tape, a brass lock beside them",
       "bible_refs": [],
       "sound": {
         "vo": "লোহার সিন্দুকের মধ্যে পৈতৃক কোম্পানির কাগজ আমার",
@@ -422,7 +424,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the iron safe with its door closed, a lamp's glow on its black surface",
+      "subject": "a steady lamp flame on the plain teak desk, its light on an unmarked ledger",
       "bible_refs": [],
       "sound": {
         "vo": "",
@@ -437,19 +439,28 @@
   ],
   "peak": {
     "shot": 14,
-    "at": 52.0
+    "at": 52.6
   },
   "motifs": [
     "the lamps that burn themselves out in feasting (f01s002's many-wicked lamp that burns its own oil)",
     "the narrator's iron safe and teak desk (the desk where the plan is drawn up in f01s017)",
     "the brass balance (a title weighed against paper)"
   ],
-  "fidelity": "Checked against the scene text and f01s001-f01s002: the narrator's father is not drawn (his anchor is deferred, so only his dhoti, ledger and desk appear); the son and the daughter are not drawn (anklets and a lamp stand for them); Kailas babu appears once, from behind, in everyday dress; the narrator appears twice, in his bible dress; no lettering anywhere; early-1890s Calcutta, oil lamps only.",
+  "fidelity": "Checked against the scene text and f01s001-f01s002: the narrator's father is not drawn (his anchor is deferred, so only his dhoti, ledger and desk appear); the son and the daughter are not drawn (anklets and a lamp stand for them); Kailas babu appears once, from behind, in everyday dress; the narrator appears twice, in his bible dress; no lettering or numerals anywhere (pages, spines and papers are unmarked); early-1890s Calcutta, oil lamps only.",
   "speech_end": 67.648,
   "compute": {
     "stills": 18,
     "wan_shots": 0,
     "wan_clips": 0,
     "cu": 0
+  },
+  "approved": {
+    "by": "Claude",
+    "at": "2026-12-05T07:51:46+00:00",
+    "reviewer": "independent review agent adea745e1ac143e59 (read-only; fixes applied)",
+    "plan_sha256": "54932fc7e8c024a979e8a7ebdb2ab14c50c2cadfdb3378415a6bad63200cdedf",
+    "input_sha256": "cb2abe44a96aa4ebfab33ccd88e3835f954f7d6158002ad6ad73350af3ab466e",
+    "timing_sha256": "2adf55a738b5bfe86b7dc0fbd2da376bee4e1ca5c15ac0585d1d301db135847e",
+    "wan_shots": []
   }
 }
