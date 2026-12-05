@@ -9790,6 +9790,7 @@ def _print_forced_stretches(sp, timing, limit):
     if not stretches or not timing:
         return
     cands = scenevoice.cut_candidates({"timing": timing, "length_s": sp["seconds"],
+                                       "breath_min_s": (sp.get("breath_min") or {}).get("seconds"),
                                        "speech_end": sp.get("speech_end", sp["seconds"])})
     forced = 0
     for a, b in stretches:

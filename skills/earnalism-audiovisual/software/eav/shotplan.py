@@ -70,6 +70,7 @@ _WORDS = re.compile(r"\s+")
 _MARKS = (",", ".", ";", ":", "!", "?", "\u0964", "\u0965", "\u2014", "\u2013", "\u2026")  # , . ; : ! ? । ॥ — – …
 _CLOSERS = " \"'\u201c\u201d\u2018\u2019)]"
 BREATH_MIN_S = 0.15  # an unpunctuated pause shorter than this is not a legal cut
+BREATH_FLOOR_S = 0.05   # the lowest a scene's recorded `breath_min` override may go (owner, 5 Dec 2026)
 
 
 class NotApproved(ValueError):
@@ -84,12 +85,12 @@ def _ends_punct(text: str) -> bool:
     return text.rstrip().rstrip(_CLOSERS).endswith(_MARKS)
 
 
-def beats(scene_text: str, timing: list) -> list:
+def beats(scene_text: str, timing: list, breath_min: float = BREATH_MIN_S) -> list:
     """The narration beats with their measured times: [{n, start, end, text, pause_after, kind}].
     `timing` must spell exactly the scene text (spacing aside). Each boundary between two timing entries is
     "punct" when the text before it ends with sentence or clause punctuation, otherwise "breath". A "punct"
     boundary is always a legal cut point; a "breath" boundary only when its measured pause is at least
-    BREATH_MIN_S, otherwise the two entries are merged into one beat. `kind` is the kind of the boundary that
+    `breath_min` (BREATH_MIN_S unless the scene records its own), otherwise the two entries are merged into one beat. `kind` is the kind of the boundary that
     ends the beat ("end" for the last beat); `pause_after` is the measured pause that follows it."""
     if not timing:
         raise ValueError("timing is empty: import the narration first")
@@ -104,7 +105,7 @@ def beats(scene_text: str, timing: list) -> list:
             gap = round(s - prev_end, 3)
             if _ends_punct(out[-1]["text"]):
                 out[-1].update(kind="punct", pause_after=gap)
-            elif gap >= BREATH_MIN_S - 1e-9:
+            elif gap >= breath_min - 1e-9:
                 out[-1].update(kind="breath", pause_after=gap)
             else:  # an unpunctuated gap too short to cut on: one beat
                 out[-1].update(end=float(e), text=out[-1]["text"] + " " + txt.strip())
@@ -202,7 +203,14 @@ def wan_clips_needed(sp: dict) -> dict:
 
 def plan(scene: dict, timing: list, bible: dict) -> dict:
     """Lay the planner input out on the measured timing. Raises ValueError for input the layout cannot honour."""
-    bt = beats(scene["text"], timing)
+    bm = scene.get("breath_min")
+    if bm is not None:   # a scene's own recorded floor for cutting on a short measured pause (owner, 5 Dec 2026)
+        if (not isinstance(bm, dict) or not isinstance(bm.get("seconds"), (int, float)) or isinstance(bm.get("seconds"), bool)
+                or not BREATH_FLOOR_S - 1e-9 <= bm["seconds"] <= BREATH_MIN_S + 1e-9
+                or not isinstance(bm.get("reason"), str) or not bm["reason"].strip()):
+            raise ValueError(f"breath_min needs seconds between {BREATH_FLOOR_S:g} and {BREATH_MIN_S:g} and a reason "
+                             "(who allowed cutting on a shorter measured pause, and how the pauses were measured)")
+    bt = beats(scene["text"], timing, BREATH_MIN_S if bm is None else float(bm["seconds"]))
     chars = set((bible or {}).get("characters") or {})
     shots_in = scene.get("shots")
     if not isinstance(shots_in, list) or not shots_in:
@@ -288,6 +296,8 @@ def plan(scene: dict, timing: list, bible: dict) -> dict:
     sp = {"scene_id": scene["scene_id"], "spine": scene.get("spine") or "",
           "seconds": seconds, "shots": shots, "peak": scene.get("peak"),
           "motifs": list(scene.get("motifs") or []), "fidelity": scene.get("fidelity") or ""}
+    if bm is not None:
+        sp["breath_min"] = {"seconds": float(bm["seconds"]), "reason": bm["reason"].strip()}
     if total is not None:
         sp["speech_end"] = bt[-1]["end"]
     clips = wan_clips_needed(sp)   # continuations count (F15): each clip of a chain is generated

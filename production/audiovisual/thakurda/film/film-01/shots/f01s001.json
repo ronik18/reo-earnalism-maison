@@ -77,22 +77,22 @@
     {
       "n": 4,
       "start": 12.481,
-      "end": 21.627,
-      "framing": "medium wide",
+      "end": 16.621,
+      "framing": "medium shot",
       "camera": {
-        "move": "drift",
-        "zoom": 0.03,
-        "pan_x": 0.04,
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
         "ease": "both"
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "the new age of titles: a gilded petition and a hand pressing a purse of coins across a lacquered table, racehorses and a dancer's whirling skirt in the lamplit background",
+      "subject": "the new age of titles: a gilded petition on a lacquered table and a hand pressing a heavy purse of coins across it",
       "bible_refs": [],
       "sound": {
-        "vo": "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে অনেককে খানা নাচ ঘোড়দৌড় এবং সেলাম সুপারিসের শ্রাদ্ধ করিতে হয়, তখনও",
+        "vo": "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে অনেককে",
         "sfx": [
-          "crowd murmur"
+          "coins clinking"
         ],
         "music": "phrase"
       },
@@ -101,8 +101,33 @@
     },
     {
       "n": 5,
+      "start": 16.621,
+      "end": 21.627,
+      "framing": "wide",
+      "camera": {
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": 0.04,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a dancer's skirt whirling in lamplight and racehorses thundering past a wide window, the glitter of a title-hunter's feast",
+      "bible_refs": [],
+      "sound": {
+        "vo": "খানা নাচ ঘোড়দৌড় এবং সেলাম সুপারিসের শ্রাদ্ধ করিতে হয়, তখনও",
+        "sfx": [
+          "crowd murmur"
+        ],
+        "music": "phrase"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 6,
       "start": 21.627,
-      "end": 28.737,
+      "end": 25.27,
       "framing": "medium shot",
       "camera": {
         "move": "drift",
@@ -112,10 +137,10 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a single lamp-lit corner of the old mansion where a worn silk fan and a folded gilded sash lie waiting on a chest, the title of babu unclaimed",
+      "subject": "a lamp-lit corner of the old mansion where a worn silk fan and a folded gilded sash lie waiting on a chest, the title of babu still unclaimed",
       "bible_refs": [],
       "sound": {
-        "vo": "সাধারণের নিকট হইতে বাবু উপাধি লাভ করিতে বিস্তর দুঃসাধ্য তপশ্চরণ করিতে হইত।",
+        "vo": "সাধারণের নিকট হইতে বাবু উপাধি লাভ করিতে",
         "sfx": [],
         "music": "drone"
       },
@@ -123,7 +148,32 @@
       "transition_in": "dissolve"
     },
     {
-      "n": 6,
+      "n": 7,
+      "start": 25.27,
+      "end": 28.737,
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "a long file of palanquin bearers as dark silhouettes crossing a moonlit gravel drive toward the lit mansion, a labour of devotion to the title",
+      "bible_refs": [],
+      "sound": {
+        "vo": "বিস্তর দুঃসাধ্য তপশ্চরণ করিতে হইত।",
+        "sfx": [
+          "bearers' chant"
+        ],
+        "music": "drone"
+      },
+      "layer": "memory",
+      "transition_in": "cut"
+    },
+    {
+      "n": 8,
       "start": 28.737,
       "end": 34.617,
       "framing": "close-up",
@@ -148,7 +198,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 7,
+      "n": 9,
       "start": 34.617,
       "end": 40.323,
       "framing": "close-up",
@@ -171,7 +221,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 8,
+      "n": 10,
       "start": 40.323,
       "end": 44.758,
       "framing": "medium shot",
@@ -196,7 +246,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 9,
+      "n": 11,
       "start": 44.758,
       "end": 46.178,
       "framing": "wide",
@@ -221,7 +271,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 10,
+      "n": 12,
       "start": 46.178,
       "end": 53.078,
       "framing": "wide",
@@ -245,7 +295,7 @@
       "layer": "imagined",
       "transition_in": "dissolve",
       "plants": [
-        9
+        11
       ],
       "actions": [
         "row upon row of clay lamps flare into flame across the courtyard, balconies and parapets, the night turning to gold",
@@ -253,7 +303,7 @@
       ]
     },
     {
-      "n": 11,
+      "n": 13,
       "start": 53.078,
       "end": 57.921,
       "framing": "wide",
@@ -278,7 +328,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 12,
+      "n": 14,
       "start": 57.921,
       "end": 59.942,
       "framing": "close-up",
@@ -301,7 +351,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 13,
+      "n": 15,
       "start": 59.942,
       "end": 61.642,
       "framing": "wide",
@@ -325,7 +375,7 @@
     }
   ],
   "peak": {
-    "shot": 10,
+    "shot": 12,
     "at": 50.0
   },
   "motifs": [
@@ -333,9 +383,13 @@
     "the lamps that burn themselves out in feasting (f01s002's many-wicked lamp that burns its own oil)"
   ],
   "fidelity": "Checked against the scene text only (neighbours f01s002 not yet reviewed): no person is drawn, so no character may appear; every image is an object, a place or a pair of hands; the festival is the text's reported hearsay ('kathito achhe') and is drawn as an imagined shot bracketed by the unlit courtyard; 1880s Bengal, oil lamps only, nothing modern and no lettering on the petition.",
+  "breath_min": {
+    "seconds": 0.07,
+    "reason": "Owner, 5 Dec 2026 (\"Go with option 2\"): cut on the short measured pauses inside two unpunctuated clauses of f01s001 (16.58-16.66 s and 25.22-25.32 s, 0.08 and 0.11 s), measured on voice/f01s001.wav with ffmpeg silencedetect at -30 dB, at least 0.05 s; the standard stays 0.15 s at -38 dBFS for every other scene."
+  },
   "speech_end": 59.642,
   "compute": {
-    "stills": 13,
+    "stills": 15,
     "wan_shots": 1,
     "wan_clips": 2,
     "cu": 0.611

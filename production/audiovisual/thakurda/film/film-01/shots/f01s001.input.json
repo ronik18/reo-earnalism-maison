@@ -77,33 +77,57 @@
   {
    "beats": [
     5,
-    6
+    5
    ],
-   "subject": "the new age of titles: a gilded petition and a hand pressing a purse of coins across a lacquered table, racehorses and a dancer's whirling skirt in the lamplit background",
-   "framing": "medium wide",
+   "subject": "the new age of titles: a gilded petition on a lacquered table and a hand pressing a heavy purse of coins across it",
+   "framing": "medium shot",
    "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
    "layer": "present",
    "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "coins clinking"
+    ],
+    "music": "phrase"
+   }
+  },
+  {
+   "beats": [
+    6,
+    7
+   ],
+   "subject": "a dancer's skirt whirling in lamplight and racehorses thundering past a wide window, the glitter of a title-hunter's feast",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
    "bible_refs": [],
    "sound": {
     "sfx": [
      "crowd murmur"
     ],
     "music": "phrase"
-   },
-   "camera": {
-    "move": "drift",
-    "zoom": 0.03,
-    "pan_x": 0.04,
-    "ease": "both"
    }
   },
   {
    "beats": [
-    7,
-    7
+    8,
+    8
    ],
-   "subject": "a single lamp-lit corner of the old mansion where a worn silk fan and a folded gilded sash lie waiting on a chest, the title of babu unclaimed",
+   "subject": "a lamp-lit corner of the old mansion where a worn silk fan and a folded gilded sash lie waiting on a chest, the title of babu still unclaimed",
    "framing": "medium shot",
    "motion": "glide",
    "camera": {
@@ -122,8 +146,32 @@
   },
   {
    "beats": [
-    8,
+    9,
     9
+   ],
+   "subject": "a long file of palanquin bearers as dark silhouettes crossing a moonlit gravel drive toward the lit mansion, a labour of devotion to the title",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "bearers' chant"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    11
    ],
    "subject": "a pair of hands tearing the red woven border from a fine white Dhakai sari in a lamplit chamber, the muslin floating soft as mist",
    "framing": "close-up",
@@ -146,8 +194,8 @@
   },
   {
    "beats": [
-    10,
-    12
+    12,
+    14
    ],
    "subject": "an extreme close-up of a coarse red sari border beside smooth muslin, a gold-ringed hand drawing back from its roughness",
    "framing": "close-up",
@@ -168,8 +216,8 @@
   },
   {
    "beats": [
-    13,
-    13
+    15,
+    15
    ],
    "subject": "a white kitten in gold bridal jewellery and a red silk veil on a silver cushion under a flower-hung wedding canopy, a heap of silver rupees beside it",
    "framing": "medium shot",
@@ -192,8 +240,8 @@
   },
   {
    "beats": [
-    14,
-    14
+    16,
+    16
    ],
    "subject": "the mansion's courtyard in deep night, the ranks of clay lamp-stands still unlit under a black sky",
    "framing": "wide",
@@ -216,8 +264,8 @@
   },
   {
    "beats": [
-    15,
-    15
+    17,
+    17
    ],
    "subject": "the courtyard, balconies and roof-edges of the mansion catching alight as countless clay lamps flare up row on row until the night glows gold as day",
    "framing": "wide",
@@ -237,13 +285,13 @@
     "the glow climbs the pillars and the whole mansion blazes like noon"
    ],
    "plants": [
-    9
+    11
    ]
   },
   {
    "beats": [
-    16,
-    16
+    18,
+    18
    ],
    "subject": "a shower of silver zari threads falling like sunbeams through the lamplight over the stone courtyard, each strand catching the glow",
    "framing": "wide",
@@ -266,8 +314,8 @@
   },
   {
    "beats": [
-    17,
-    17
+    19,
+    19
    ],
    "subject": "silver threads settling over the courtyard flagstones, a slow rain of glitter in lamplight",
    "framing": "close-up",
@@ -307,7 +355,154 @@
   }
  ],
  "peak": {
-  "shot": 10,
+  "shot": 12,
   "at": 50.0
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 2.391,
+   "text": "প্রথম পরিচ্ছেদ।",
+   "split": "pause",
+   "unit_key": "f01s001-001"
+  },
+  {
+   "start": 2.391,
+   "end": 2.93,
+   "text": "নয়নজোড়ের",
+   "split": "pause",
+   "unit_key": "f01s001-002"
+  },
+  {
+   "start": 3.104,
+   "end": 4.433,
+   "text": "জমিদারের এককালে",
+   "split": "position",
+   "unit_key": "f01s001-002"
+  },
+  {
+   "start": 4.897,
+   "end": 8.346,
+   "text": "বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন।",
+   "split": "position",
+   "unit_key": "f01s001-002"
+  },
+  {
+   "start": 8.346,
+   "end": 12.481,
+   "text": "তখনকার কালের বাবুয়ানার আদর্শ বড় সহজ ছিল না।",
+   "split": "pause",
+   "unit_key": "f01s001-003"
+  },
+  {
+   "start": 12.481,
+   "end": 16.58,
+   "text": "এখন যেমন রাজা রায়বাহাদুর খেতাব অর্জ্জন করিতে অনেককে",
+   "split": "pause",
+   "unit_key": "f01s001-004"
+  },
+  {
+   "start": 16.662,
+   "end": 21.012,
+   "text": "খানা নাচ ঘোড়দৌড় এবং সেলাম সুপারিসের শ্রাদ্ধ করিতে হয়,",
+   "split": "pause",
+   "unit_key": "f01s001-004"
+  },
+  {
+   "start": 21.354,
+   "end": 21.544,
+   "text": "তখনও",
+   "split": "pause",
+   "unit_key": "f01s001-004"
+  },
+  {
+   "start": 21.711,
+   "end": 25.217,
+   "text": "সাধারণের নিকট হইতে বাবু উপাধি লাভ করিতে",
+   "split": "position",
+   "unit_key": "f01s001-004"
+  },
+  {
+   "start": 25.323,
+   "end": 28.346,
+   "text": "বিস্তর দুঃসাধ্য তপশ্চরণ করিতে হইত।",
+   "split": "position",
+   "unit_key": "f01s001-004"
+  },
+  {
+   "start": 29.128,
+   "end": 31.441,
+   "text": "আমাদের নয়নজোড়ের বাবুরা পাড়",
+   "split": "pause",
+   "unit_key": "f01s001-005"
+  },
+  {
+   "start": 31.627,
+   "end": 34.379,
+   "text": "ছিঁড়িয়া ফেলিয়া ঢাকাই কাপড় পরিতেন,",
+   "split": "position",
+   "unit_key": "f01s001-005"
+  },
+  {
+   "start": 34.856,
+   "end": 35.511,
+   "text": "কারণ পাড়ের",
+   "split": "pause",
+   "unit_key": "f01s001-005"
+  },
+  {
+   "start": 35.69,
+   "end": 38.789,
+   "text": "কর্কশতায় তাঁহাদের সুকোমল বাবুয়ানা",
+   "split": "position",
+   "unit_key": "f01s001-005"
+  },
+  {
+   "start": 38.976,
+   "end": 40.323,
+   "text": "ব্যথিত হইত।",
+   "split": "position",
+   "unit_key": "f01s001-005"
+  },
+  {
+   "start": 40.323,
+   "end": 44.554,
+   "text": "তাঁহারা লক্ষ টাকা দিয়া বিড়ালশাবকের বিবাহ দিতেন",
+   "split": "pause",
+   "unit_key": "f01s001-006"
+  },
+  {
+   "start": 44.963,
+   "end": 46.178,
+   "text": "এবং কথিত আছে,",
+   "split": "position",
+   "unit_key": "f01s001-006"
+  },
+  {
+   "start": 46.178,
+   "end": 52.973,
+   "text": "একবার কোন উৎসব উপলক্ষে রাত্রিকে দিন করিবার প্রতিজ্ঞা করিয়া অসংখ্য দীপ জ্বালাইয়া",
+   "split": "pause",
+   "unit_key": "f01s001-007"
+  },
+  {
+   "start": 53.182,
+   "end": 57.766,
+   "text": "সূর্য্যকিরণের অনুকরণে তাঁহারা সাঁচ্চা রূপার জরি উপর হইতে",
+   "split": "position",
+   "unit_key": "f01s001-007"
+  },
+  {
+   "start": 58.076,
+   "end": 59.642,
+   "text": "বর্ষণ করাইয়াছিলেন।",
+   "split": "position",
+   "unit_key": "f01s001-007"
+  }
+ ],
+ "length_s": 61.642,
+ "breath_min": {
+  "seconds": 0.07,
+  "reason": "Owner, 5 Dec 2026 (\"Go with option 2\"): cut on the short measured pauses inside two unpunctuated clauses of f01s001 (16.58-16.66 s and 25.22-25.32 s, 0.08 and 0.11 s), measured on voice/f01s001.wav with ffmpeg silencedetect at -30 dB, at least 0.05 s; the standard stays 0.15 s at -38 dBFS for every other scene."
  }
 }
