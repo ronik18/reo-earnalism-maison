@@ -1,0 +1,161 @@
+{
+  "_note": "Plan sound name -> job sfx name (lowercase, hyphens) and Commons search words ('|' = alternatives, one or two words each; CirrusSearch ANDs every word). Chosen by root under the 5 Dec 2026 delegation; a fetched sound is still listened to before cue --fx.",
+  "sfx": {
+    "bird chirp": {
+      "name": "bird-chirp",
+      "words": "bird chirp|sparrow"
+    },
+    "brass balance creak": {
+      "name": "brass-balance-creak",
+      "words": "creak|wooden creak"
+    },
+    "brass chain settling": {
+      "name": "brass-chain-settling",
+      "words": "chain rattle|chain"
+    },
+    "cannon fire": {
+      "name": "cannon-fire",
+      "words": "cannon boom|artillery shot|cannon"
+    },
+    "carriage wheels": {
+      "name": "carriage-wheels",
+      "words": "carriage wheels|cart wheels"
+    },
+    "carriage wheels and hooves": {
+      "name": "carriage-wheels-and-hooves",
+      "words": "horse carriage|hooves"
+    },
+    "cloth flap": {
+      "name": "cloth-flap",
+      "words": "cloth flap|flag flapping"
+    },
+    "cloth tearing": {
+      "name": "cloth-tearing",
+      "words": "cloth tearing|fabric tear"
+    },
+    "coins clinking": {
+      "name": "coins-clinking",
+      "words": "coins clinking|coins"
+    },
+    "crowd murmur": {
+      "name": "crowd-murmur",
+      "words": "crowd murmur|crowd"
+    },
+    "day room tone": {
+      "name": "day-room-tone",
+      "words": "room tone|indoor ambience"
+    },
+    "distant morning birds, quiet lane": {
+      "name": "distant-morning-birds-quiet-lane",
+      "words": "morning birds|dawn chorus"
+    },
+    "distant thunder": {
+      "name": "distant-thunder",
+      "words": "distant thunder|thunder"
+    },
+    "fingers tapping wood": {
+      "name": "fingers-tapping-wood",
+      "words": "finger tapping|knocking wood"
+    },
+    "footsteps on brick": {
+      "name": "footsteps-on-brick",
+      "words": "footsteps brick|footsteps"
+    },
+    "hookah bubbling": {
+      "name": "hookah-bubbling",
+      "words": "hookah|bubbling water"
+    },
+    "horse harness jingle": {
+      "name": "horse-harness-jingle",
+      "words": "harness|horse bells"
+    },
+    "horse stamp and harness": {
+      "name": "horse-stamp-and-harness",
+      "words": "horse stamp|hoof"
+    },
+    "hurried footsteps on bare floor": {
+      "name": "hurried-footsteps-on-bare-floor",
+      "words": "running footsteps|footsteps floor"
+    },
+    "lamp flame": {
+      "name": "lamp-flame",
+      "words": "candle flame|flame"
+    },
+    "lamp snuffed": {
+      "name": "lamp-snuffed",
+      "words": "blowing candle|candle blow"
+    },
+    "lamps catching": {
+      "name": "lamps-catching",
+      "words": "match strike|lighting match"
+    },
+    "lane ambience": {
+      "name": "lane-ambience",
+      "words": "village ambience|street ambience"
+    },
+    "light rain drip": {
+      "name": "light-rain-drip",
+      "words": "rain drip|dripping"
+    },
+    "low men's chuckles": {
+      "name": "low-men-s-chuckles",
+      "words": "men laughing|chuckle"
+    },
+    "night crickets": {
+      "name": "night-crickets",
+      "words": "crickets night|crickets"
+    },
+    "noon hush (distant crow, cicada)": {
+      "name": "noon-hush",
+      "words": "cicada|crow cawing"
+    },
+    "paper rustle": {
+      "name": "paper-rustle",
+      "words": "paper rustle|paper"
+    },
+    "pen scratching": {
+      "name": "pen-scratching",
+      "words": "pen scratching|writing pen"
+    },
+    "pigeons cooing": {
+      "name": "pigeons-cooing",
+      "words": "pigeons cooing|pigeons"
+    },
+    "rain and wind": {
+      "name": "rain-and-wind",
+      "words": "rain wind|rain"
+    },
+    "rockfall": {
+      "name": "rockfall",
+      "words": "rockfall|falling rocks"
+    },
+    "shehnai": {
+      "name": "shehnai",
+      "words": "shehnai|indian oboe"
+    },
+    "silver threads falling": {
+      "name": "silver-threads-falling",
+      "words": "tinkling|small bells"
+    },
+    "soft hand claps": {
+      "name": "soft-hand-claps",
+      "words": "hand claps|applause"
+    },
+    "soft sobbing": {
+      "name": "soft-sobbing",
+      "words": "woman sobbing|crying"
+    },
+    "sparrow chirping": {
+      "name": "sparrow-chirping",
+      "words": "sparrow chirping|sparrow"
+    },
+    "temple bell": {
+      "name": "temple-bell",
+      "words": "temple bell|bell ringing"
+    },
+    "water lapping": {
+      "name": "water-lapping",
+      "words": "water lapping|lapping waves"
+    }
+  }
+}
