@@ -1,0 +1,515 @@
+{
+ "spine": "Kailas babu's cheques on his family's failed bank gall the narrator, who imagines contempt for his father's self-made fortune and argues that a man who built a silver pyramid alone, by hard self-denial, was no lesser for wearing his dhoti above the knee.",
+ "fidelity": "Checked against the scene text and f01s003: the narrator's father is not drawn (anchor deferred; sandals, bowl, hands and objects stand for him); Kailas babu appears once, in everyday dress, as the narrator imagines him; the narrator appears three times in his bible dress; cheques and papers are plain, unlettered; the bank is the text's metaphor and runs as an imagined insert bracketed by the narrator's window; word-level timing does not exist for the long closing sentence, so its shots are placed by pauses measured in the voice and word positions are estimated at an even rate (about 0.7 s a word): the pictures may sit up to about 1.5 s off their words; early-1890s Calcutta, oil lamps only.",
+ "motifs": [
+  "the lamps that burn themselves out in feasting (f01s002's many-wicked lamp that burns its own oil)",
+  "the narrator's iron safe and teak desk (the desk where the plan is drawn up in f01s017)",
+  "the brass balance (a title weighed against paper)"
+ ],
+ "shots": [
+  {
+   "beats": [
+    0,
+    1
+   ],
+   "subject": "the narrator's barred window at dusk, across the lane the lamp-lit window of Kailas babu's small whitewashed lodging",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    2,
+    2
+   ],
+   "subject": "a grand marble-columned bank building in Calcutta with its shutters closed and a chain and padlock across its great door, in grey-green daylight",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    3,
+    3
+   ],
+   "subject": "a lean old hand holding up a long strip of plain paper with a red wax seal, a gold ring on one finger, in warm lamplight",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "imagined",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    4,
+    4
+   ],
+   "subject": "the narrator, a handsome young Bengali gentleman, standing at his barred window with his jaw tight, looking across at the lit lodging, in dusk light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": -0.04,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    5,
+    6
+   ],
+   "subject": "Kailas babu, thin and upright in his spotless white dhoti, seen across the lane through iron window bars, standing at his doorway with his chin slightly raised, as the narrator imagines him",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.03,
+    "pan_x": 0.02,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "kailas"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    7,
+    8
+   ],
+   "subject": "the narrator's clenched fist on a teak desk beside an iron safe, a brass lamp's glow on his cream panjabi sleeve",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.04,
+    "pan_x": 0.05,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    9,
+    9
+   ],
+   "subject": "a brass balance standing level on a teak desk, its two empty pans swinging slightly, in clear light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    10,
+    10
+   ],
+   "subject": "a pair of worn plain leather sandals on a clean doorstep in clear morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.02,
+    "pan_x": -0.03,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "dissolve",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    11,
+    11
+   ],
+   "subject": "a plain wooden bowl and a single brass cup on a stool in a narrow whitewashed room in clear morning light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    12,
+    12
+   ],
+   "subject": "a gilded sash and a garland lying on a stool beside a plain closed door, untouched and gathering dust, in pale light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    13,
+    13
+   ],
+   "subject": "a plain teak desk with a steady brass lamp in a narrow room, a storm lashing the shuttered window",
+   "framing": "medium shot",
+   "motion": "wan",
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "rain and wind"
+    ],
+    "music": "drone"
+   },
+   "wan_res": "896x512",
+   "actions": [
+    "wind and rain batter the shuttered window and rattle the plain teak desk while the brass lamp's flame leans but stays lit",
+    "the wind drops, the shutters swing open on clear morning light and the lamp burns straight and steady"
+   ]
+  },
+  {
+   "beats": [
+    14,
+    14
+   ],
+   "subject": "a hand sweeping scattered copper and silver coins into one neat heap on a teak table in clear morning light",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.04,
+    "pan_x": -0.05,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    15,
+    15
+   ],
+   "subject": "a tall pyramid of silver rupee coins stacked in neat even layers on a teak table, the top coin catching the light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.05,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "phrase"
+   },
+   "plants": [
+    12
+   ]
+  },
+  {
+   "beats": [
+    16,
+    16
+   ],
+   "subject": "a pair of lean weathered hands resting on a teak table beside the silver coin pyramid, one brass lamp glowing",
+   "framing": "close-up",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.03,
+    "pan_x": 0.04,
+    "ease": "both"
+   },
+   "layer": "memory",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": [
+    17,
+    17
+   ],
+   "subject": "the narrator, a handsome young Bengali gentleman, standing proud with his jaw set and one hand on the black iron safe, in warm afternoon light",
+   "framing": "medium shot",
+   "motion": "glide",
+   "camera": {
+    "move": "push_in",
+    "zoom": 0.04,
+    "pan_x": 0.0,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "dissolve",
+   "bible_refs": [
+    "narrator"
+   ],
+   "sound": {
+    "sfx": [],
+    "music": "drone"
+   }
+  },
+  {
+   "beats": "tail",
+   "subject": "the narrator's lit barred window and across the lane Kailas babu's lit window, both lamps burning in the dusk",
+   "framing": "wide",
+   "motion": "glide",
+   "camera": {
+    "move": "drift",
+    "zoom": 0.02,
+    "pan_x": -0.03,
+    "ease": "both"
+   },
+   "layer": "present",
+   "transition_in": "cut",
+   "bible_refs": [],
+   "sound": {
+    "sfx": [
+     "lamp flame"
+    ],
+    "music": "drone"
+   }
+  }
+ ],
+ "peak": {
+  "shot": 13,
+  "at": 53.0
+ },
+ "timing": [
+  {
+   "start": 0.85,
+   "end": 2.533,
+   "text": "বোধ করি সেই কারণেই,",
+   "split": "pause",
+   "unit_key": "f01s004-001"
+  },
+  {
+   "start": 2.711,
+   "end": 3.696,
+   "text": "কৈলাসবাবু",
+   "split": "position",
+   "unit_key": "f01s004-001"
+  },
+  {
+   "start": 3.81,
+   "end": 8.457,
+   "text": "তাঁহাদের পূর্ব্বগৌরবের ফেল্‌-করা ব্যাঙ্কের উপর যখন দেদার লম্বাচৌড়া চেক্",
+   "split": "position",
+   "unit_key": "f01s004-001"
+  },
+  {
+   "start": 8.779,
+   "end": 11.545,
+   "text": "চালাইতেন তখন তাহা আমার এত অসহ্য ঠেকিত।",
+   "split": "position",
+   "unit_key": "f01s004-001"
+  },
+  {
+   "start": 11.545,
+   "end": 17.327,
+   "text": "আমার মনে হইত, আমার পিতা স্বহস্তে অর্থ উপার্জ্জন করিয়াছেন",
+   "split": "pause",
+   "unit_key": "f01s004-002"
+  },
+  {
+   "start": 17.51,
+   "end": 20.416,
+   "text": "বলিয়া কৈলাসবাবু বুঝি মনে মনে",
+   "split": "position",
+   "unit_key": "f01s004-002"
+  },
+  {
+   "start": 20.681,
+   "end": 22.238,
+   "text": "আমাদের প্রতি অবজ্ঞা",
+   "split": "position",
+   "unit_key": "f01s004-002"
+  },
+  {
+   "start": 23.306,
+   "end": 24.72,
+   "text": "অনুভব করিতেছেন।",
+   "split": "position",
+   "unit_key": "f01s004-002"
+  },
+  {
+   "start": 24.72,
+   "end": 25.89,
+   "text": "আমি রাগ করিতাম এবং",
+   "split": "pause",
+   "unit_key": "f01s004-003"
+  },
+  {
+   "start": 26.109,
+   "end": 27.81,
+   "text": "ভাবিতাম অবজ্ঞার যোগ্য কে?",
+   "split": "position",
+   "unit_key": "f01s004-003"
+  },
+  {
+   "start": 28.646,
+   "end": 29.614,
+   "text": "যে লোক",
+   "split": "position",
+   "unit_key": "f01s004-004"
+  },
+  {
+   "start": 29.808,
+   "end": 35.132,
+   "text": "সমস্ত জীবন কঠোর ত্যাগস্বীকার করিয়া, নানা প্রলোভন",
+   "split": "position",
+   "unit_key": "f01s004-005"
+  },
+  {
+   "start": 35.239,
+   "end": 38.048,
+   "text": "অতিক্রম করিয়া, লোকমুখের তুচ্ছ",
+   "split": "position",
+   "unit_key": "f01s004-005"
+  },
+  {
+   "start": 38.177,
+   "end": 44.906,
+   "text": "খ্যাতি অবহেলা করিয়া, অশ্রান্ত এবং সতর্ক বুদ্ধিকৌশলে সমস্ত প্রতিকূল বাধা",
+   "split": "position",
+   "unit_key": "f01s004-005"
+  },
+  {
+   "start": 45.026,
+   "end": 50.42,
+   "text": "প্রতিহত করিয়া সমস্ত অনুকূল অবসরগুলিকে আপনার আয়ত্তগত করিয়া",
+   "split": "position",
+   "unit_key": "f01s004-005"
+  },
+  {
+   "start": 50.754,
+   "end": 55.889,
+   "text": "একটি একটি রৌপ্যের স্তরে সম্পদের একটি সমুচ্চ পিরামি্ড্‌",
+   "split": "position",
+   "unit_key": "f01s004-005"
+  },
+  {
+   "start": 56.752,
+   "end": 59.323,
+   "text": "একাকী স্বহস্তে নির্মাণ করিয়া গিয়াছেন,",
+   "split": "position",
+   "unit_key": "f01s004-006"
+  },
+  {
+   "start": 59.7,
+   "end": 61.751,
+   "text": "তিনি হাঁটুর নীচে কাপড় পরিতেন না বলিয়া যে কম লোক ছিলেন তাহা নয়!",
+   "split": "pause",
+   "unit_key": "f01s004-007"
+  }
+ ],
+ "length_s": 63.751,
+ "breath_min": {
+  "seconds": 0.1,
+  "reason": "Owner, 5 Dec 2026 (\"Yes, set breath_min 0.10 for f01s004 and use the Wan shot\"): cut on the short measured pauses (0.10-0.19 s) inside the unpunctuated long sentence and first clause of f01s004, measured on voice/f01s004.wav with ffmpeg silencedetect at -30 dB, at least 0.10 s; the standard stays 0.15 s at -38 dBFS for every other scene."
+ }
+}
