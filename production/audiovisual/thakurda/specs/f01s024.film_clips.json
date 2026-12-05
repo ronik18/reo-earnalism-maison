@@ -1,0 +1,46 @@
+{
+ "scene": "f01s024",
+ "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s024-6",
+   "shot": 6,
+   "image": "f01s024-6.png",
+   "continue_from": null,
+   "seed": 73424,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The narrator's shoulders slowly sink and his head bows, his eyes lowered to the floor, while Kusum on the plank bed stays bowed and still. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s024-6-c1",
+   "shot": 6,
+   "image": null,
+   "continue_from": "f01s024-6",
+   "seed": 73425,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The narrator's head turns slowly away from her toward the floor, while Kusum's bowed shoulders rise and fall gently. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s024-6-t2",
+   "shot": 6,
+   "image": "f01s024-6.png",
+   "continue_from": null,
+   "seed": 73426,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The narrator's shoulders slowly sink and his head bows, his eyes lowered to the floor, while Kusum on the plank bed stays bowed and still. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s024-6-t2-c1",
+   "shot": 6,
+   "image": null,
+   "continue_from": "f01s024-6-t2",
+   "seed": 73427,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The narrator's head turns slowly away from her toward the floor, while Kusum's bowed shoulders rise and fall gently. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

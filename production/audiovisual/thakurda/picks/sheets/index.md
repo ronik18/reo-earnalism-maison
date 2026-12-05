@@ -65,4 +65,4 @@
 - [f01s028-p1.jpg](f01s028-p1.jpg): f01s028-1 to f01s028-8 (8 shots)
 - [f01s028-p2.jpg](f01s028-p2.jpg): f01s028-9 to f01s028-16 (8 shots)
 
-410 shots; recommended.json holds 406 suggested picks (not recorded). Record with `eav pick --job J --choices FILE` per job (owner's call).
+410 shots; recommended.json holds 405 suggested picks (not recorded). Record with `eav pick --job J --choices FILE` per job (owner's call).

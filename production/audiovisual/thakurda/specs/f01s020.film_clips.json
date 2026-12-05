@@ -1,0 +1,46 @@
+{
+ "scene": "f01s020",
+ "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s020-12",
+   "shot": 12,
+   "image": "f01s020-12.png",
+   "continue_from": null,
+   "seed": 73048,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu starts, lifts his head toward the doorway, then walks quickly across the room with short hurried steps, chest heaving, arms swinging. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s020-12-c1",
+   "shot": 12,
+   "image": null,
+   "continue_from": "f01s020-12",
+   "seed": 73049,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu reaches the doorway, bows low from the waist with joined palms, rises, and bows low again. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s020-12-t2",
+   "shot": 12,
+   "image": "f01s020-12.png",
+   "continue_from": null,
+   "seed": 73050,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu starts, lifts his head toward the doorway, then walks quickly across the room with short hurried steps, chest heaving, arms swinging. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s020-12-t2-c1",
+   "shot": 12,
+   "image": null,
+   "continue_from": "f01s020-12-t2",
+   "seed": 73051,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu reaches the doorway, bows low from the waist with joined palms, rises, and bows low again. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

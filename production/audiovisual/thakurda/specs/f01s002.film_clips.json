@@ -1,0 +1,46 @@
+{
+ "scene": "f01s002",
+ "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s002-9",
+   "shot": 9,
+   "image": "f01s002-9.png",
+   "continue_from": null,
+   "seed": 71236,
+   "width": 896,
+   "height": 512,
+   "prompt": "lamps blaze up row on row across the courtyard around the rows of brass trays. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s002-9-c1",
+   "shot": 9,
+   "image": null,
+   "continue_from": "f01s002-9",
+   "seed": 71237,
+   "width": 896,
+   "height": 512,
+   "prompt": "the blaze reaches its fullest, every lamp burning at once over the set trays. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s002-9-t2",
+   "shot": 9,
+   "image": "f01s002-9.png",
+   "continue_from": null,
+   "seed": 71238,
+   "width": 896,
+   "height": 512,
+   "prompt": "lamps blaze up row on row across the courtyard around the rows of brass trays. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s002-9-t2-c1",
+   "shot": 9,
+   "image": null,
+   "continue_from": "f01s002-9-t2",
+   "seed": 71239,
+   "width": 896,
+   "height": 512,
+   "prompt": "the blaze reaches its fullest, every lamp burning at once over the set trays. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

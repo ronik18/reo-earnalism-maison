@@ -1,0 +1,46 @@
+{
+ "scene": "f01s022",
+ "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s022-11",
+   "shot": 11,
+   "image": "f01s022-11.png",
+   "continue_from": null,
+   "seed": 73244,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The two peons walk out of the arched doorway one behind the other toward the waiting carriage, the front one carrying a folded shawl with a gold plate laid flat on top, the second one a rose-water sprinkler and a small silver perfume box. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s022-11-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s022-11",
+   "seed": 73245,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The front peon bends forward at the carriage step holding the bundle out over its seat; the second peon waits one pace behind; one of the two bay horses shakes its head. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s022-11-t2",
+   "shot": 11,
+   "image": "f01s022-11.png",
+   "continue_from": null,
+   "seed": 73246,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The two peons walk out of the arched doorway one behind the other toward the waiting carriage, the front one carrying a folded shawl with a gold plate laid flat on top, the second one a rose-water sprinkler and a small silver perfume box. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s022-11-t2-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s022-11-t2",
+   "seed": 73247,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The front peon bends forward at the carriage step holding the bundle out over its seat; the second peon waits one pace behind; one of the two bay horses shakes its head. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

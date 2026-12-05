@@ -1,0 +1,46 @@
+{
+ "scene": "f01s001",
+ "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s001-12",
+   "shot": 12,
+   "image": "f01s001-12.png",
+   "continue_from": null,
+   "seed": 71148,
+   "width": 896,
+   "height": 512,
+   "prompt": "row upon row of clay lamps flare into flame across the courtyard, balconies and parapets, the night turning to gold. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s001-12-c1",
+   "shot": 12,
+   "image": null,
+   "continue_from": "f01s001-12",
+   "seed": 71149,
+   "width": 896,
+   "height": 512,
+   "prompt": "the glow climbs the pillars and the whole mansion blazes like noon. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s001-12-t2",
+   "shot": 12,
+   "image": "f01s001-12.png",
+   "continue_from": null,
+   "seed": 71150,
+   "width": 896,
+   "height": 512,
+   "prompt": "row upon row of clay lamps flare into flame across the courtyard, balconies and parapets, the night turning to gold. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s001-12-t2-c1",
+   "shot": 12,
+   "image": null,
+   "continue_from": "f01s001-12-t2",
+   "seed": 71151,
+   "width": 896,
+   "height": 512,
+   "prompt": "the glow climbs the pillars and the whole mansion blazes like noon. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

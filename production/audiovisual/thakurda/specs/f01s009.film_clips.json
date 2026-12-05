@@ -1,0 +1,46 @@
+{
+ "scene": "f01s009",
+ "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s009-10",
+   "shot": 10,
+   "image": "f01s009-10.png",
+   "continue_from": null,
+   "seed": 71940,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Ganesh slowly lowers his chin and eyes, his shoulders sink, and he gives one small slow nod, his arms hanging loosely. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s009-10-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s009-10",
+   "seed": 71941,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Ganesh slowly lowers his chin and eyes, his shoulders sink, and he gives one small slow nod, his arms hanging loosely; the movement settles gently. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s009-10-t2",
+   "shot": 10,
+   "image": "f01s009-10.png",
+   "continue_from": null,
+   "seed": 71942,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Ganesh slowly lowers his chin and eyes, his shoulders sink, and he gives one small slow nod, his arms hanging loosely. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s009-10-t2-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s009-10-t2",
+   "seed": 71943,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Ganesh slowly lowers his chin and eyes, his shoulders sink, and he gives one small slow nod, his arms hanging loosely; the movement settles gently. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

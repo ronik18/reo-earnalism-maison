@@ -1,0 +1,46 @@
+{
+ "scene": "f01s007",
+ "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s007-1",
+   "shot": 1,
+   "image": "f01s007-1.png",
+   "continue_from": null,
+   "seed": 71704,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu draws both hands slowly along the white cloth across his knees, smoothing it flat. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s007-1-c1",
+   "shot": 1,
+   "image": null,
+   "continue_from": "f01s007-1",
+   "seed": 71705,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu lifts the pleated end of the cloth and lays it down neatly across his knee. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s007-1-t2",
+   "shot": 1,
+   "image": "f01s007-1.png",
+   "continue_from": null,
+   "seed": 71706,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu draws both hands slowly along the white cloth across his knees, smoothing it flat. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s007-1-t2-c1",
+   "shot": 1,
+   "image": null,
+   "continue_from": "f01s007-1-t2",
+   "seed": 71707,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu lifts the pleated end of the cloth and lays it down neatly across his knee. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

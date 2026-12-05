@@ -1,0 +1,46 @@
+{
+ "scene": "f01s011",
+ "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s011-16",
+   "shot": 16,
+   "image": "f01s011-16.png",
+   "continue_from": null,
+   "seed": 72164,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The neighbour leans toward Kailas babu and slowly spreads both arms wide, hands open, lips moving in eager talk; Kailas babu sits still and smiles, hands on his knees. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s011-16-c1",
+   "shot": 16,
+   "image": null,
+   "continue_from": "f01s011-16",
+   "seed": 72165,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The neighbour slowly raises one arm high above his head, palm open, the other hand dropping to his knee; Kailas babu's smile widens and his head tilts, delighted, both hands staying on his knees. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s011-16-t2",
+   "shot": 16,
+   "image": "f01s011-16.png",
+   "continue_from": null,
+   "seed": 72166,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The neighbour leans toward Kailas babu and slowly spreads both arms wide, hands open, lips moving in eager talk; Kailas babu sits still and smiles, hands on his knees. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s011-16-t2-c1",
+   "shot": 16,
+   "image": null,
+   "continue_from": "f01s011-16-t2",
+   "seed": 72167,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The neighbour slowly raises one arm high above his head, palm open, the other hand dropping to his knee; Kailas babu's smile widens and his head tilts, delighted, both hands staying on his knees. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

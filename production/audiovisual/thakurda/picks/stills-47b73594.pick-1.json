@@ -1,0 +1,21 @@
+{
+  "advisories": {
+    "f01s002-9": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: spotlight"
+    }
+  },
+  "choices": {
+    "f01s001-12": {
+      "candidate": 1,
+      "file": "stills/stills-47b73594/f01s001-12--c1.png",
+      "sha256": "fb42edc945d98074225ffb208114c021ecad2432ddb2a0e1469d7bed6e776d83"
+    },
+    "f01s002-9": {
+      "candidate": 1,
+      "file": "stills/stills-47b73594/f01s002-9--c1.png",
+      "sha256": "2d91d3ed19ac91075c006a4640632cbb4c24f24640c25d2b2bb31e6fdfa7c89f"
+    }
+  },
+  "job_id": "stills-47b73594"
+}

@@ -1,0 +1,46 @@
+{
+ "scene": "f01s015",
+ "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s015-5",
+   "shot": 5,
+   "image": "f01s015-5.png",
+   "continue_from": null,
+   "seed": 72520,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Both men bow low from the waist toward the narrator and straighten; he tilts his head back slightly with a pleased smile.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s015-5-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s015-5",
+   "seed": 72521,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The right-hand man holds the garland out toward the narrator and bows his head, the left keeps his palms joined at his chest; the narrator lifts his chin.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s015-5-t2",
+   "shot": 5,
+   "image": "f01s015-5.png",
+   "continue_from": null,
+   "seed": 72522,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Both men bow low from the waist toward the narrator and straighten; he tilts his head back slightly with a pleased smile.. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s015-5-t2-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s015-5-t2",
+   "seed": 72523,
+   "width": 1280,
+   "height": 704,
+   "prompt": "The right-hand man holds the garland out toward the narrator and bows his head, the left keeps his palms joined at his chest; the narrator lifts his chin.. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

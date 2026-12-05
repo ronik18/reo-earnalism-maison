@@ -1,0 +1,43 @@
+{
+  "advisories": {
+    "f01s017-1": {
+      "candidate": 1,
+      "why": "no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+    },
+    "f01s017-2": {
+      "candidate": 1,
+      "why": "no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+    },
+    "f01s017-6": {
+      "candidate": 1,
+      "why": "no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+    },
+    "f01s017-7": {
+      "candidate": 1,
+      "why": "no gate result for this candidate although the job's gate was intended (it was skipped, ran out of time or failed)"
+    }
+  },
+  "choices": {
+    "f01s017-1": {
+      "candidate": 1,
+      "file": "stills/stills-aa0a82b3/f01s017-1--c1.png",
+      "sha256": "610765ed6f65fed3baaee96c9b7af4c4e5ee4d99f8a482b6578ab96f779dd65f"
+    },
+    "f01s017-2": {
+      "candidate": 1,
+      "file": "stills/stills-aa0a82b3/f01s017-2--c1.png",
+      "sha256": "74ac00d8af215235bf7d56dfd375a2282bfda3958119274defe0c0042788276c"
+    },
+    "f01s017-6": {
+      "candidate": 1,
+      "file": "stills/stills-aa0a82b3/f01s017-6--c1.png",
+      "sha256": "cff5e9d23edc6475e090898966cbb6c3d7ec1f9de4ecd4fb3f7620df1d31c471"
+    },
+    "f01s017-7": {
+      "candidate": 1,
+      "file": "stills/stills-aa0a82b3/f01s017-7--c1.png",
+      "sha256": "23cbc209fefb992570921a4e0fe3d61e1cb4ab4c3dd7661df0da307bfded7ed7"
+    }
+  },
+  "job_id": "stills-aa0a82b3"
+}

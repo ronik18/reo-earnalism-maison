@@ -47,7 +47,7 @@ for j in jobs:
         g = json.load(open(f))
         key = f.rsplit("/", 1)[1].split(".gate")[0]
         notes = g.get("notes") or []
-        if g.get("anachronisms") or g.get("hands_detached") or g.get("eyes") not in (0, 2, None):
+        if g.get("pass") is False and not g.get("needs_review"):  # the rule `eav pick` applies
             hard.append((key, notes, g))
         elif not g.get("pass"):
             soft += 1
@@ -65,7 +65,7 @@ for j in jobs:
     for f in glob.glob(f"{root}/stills/{j}/*.gate.json"):
         k = f.rsplit("/", 1)[1].split(".gate")[0]
         g = json.load(open(f))
-        bad = bool(g.get("anachronisms") or g.get("hands_detached") or g.get("eyes") not in (0, 2, None))
+        bad = g.get("pass") is False and not g.get("needs_review")
         by_shot.setdefault(k.split("--")[0], []).append(bad)
 multi = {k: v for k, v in by_shot.items() if len(v) > 1}
 if multi:

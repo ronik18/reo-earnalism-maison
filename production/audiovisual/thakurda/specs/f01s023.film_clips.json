@@ -1,0 +1,46 @@
+{
+ "scene": "f01s023",
+ "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s023-10",
+   "shot": 10,
+   "image": "f01s023-10.png",
+   "continue_from": null,
+   "seed": 73340,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum, tear-filled eyes fixed on the narrator, lifts her chin, her fists clenched, and takes one step toward him. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s023-10-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s023-10",
+   "seed": 73341,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum's lips move as she speaks fiercely, one arm lifted toward the narrator, her shoulders shaking; the narrator stays motionless in the doorway. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s023-10-t2",
+   "shot": 10,
+   "image": "f01s023-10.png",
+   "continue_from": null,
+   "seed": 73342,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum, tear-filled eyes fixed on the narrator, lifts her chin, her fists clenched, and takes one step toward him. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s023-10-t2-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s023-10-t2",
+   "seed": 73343,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum's lips move as she speaks fiercely, one arm lifted toward the narrator, her shoulders shaking; the narrator stays motionless in the doorway. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

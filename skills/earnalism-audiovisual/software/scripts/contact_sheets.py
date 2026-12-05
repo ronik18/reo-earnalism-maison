@@ -55,10 +55,11 @@ for rank, j in enumerate(order):
             st = "none"
         else:
             g = json.load(open(gp))
-            hard = bool(g.get("anachronisms") or g.get("hands_detached") or g.get("eyes") not in (0, 2, None))
+            # same rule as `eav pick`: a certain fail is pass false with needs_review false
+            hard = g.get("pass") is False and not g.get("needs_review")
             if hard:
                 st = "spectacles" if (key in spectacled and g.get("anachronisms") == ["modern eyeglasses"]
-                                      and not g.get("hands_detached") and g.get("eyes") in (0, 2, None)) else "hard"
+                                      and not g.get("hands_detached") and g.get("eyes") in (0, 2, None) and len(g.get("notes") or []) <= 1) else "hard"
             else:
                 st = "clean" if g.get("pass") and not g.get("notes") else "advice"
         cands.setdefault(key, []).append((j, n, png, st))

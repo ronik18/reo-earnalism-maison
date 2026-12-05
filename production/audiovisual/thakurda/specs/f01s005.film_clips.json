@@ -1,0 +1,46 @@
+{
+ "scene": "f01s005",
+ "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s005-11",
+   "shot": 11,
+   "image": "f01s005-11.png",
+   "continue_from": null,
+   "seed": 71544,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu bends slightly toward the young lad, smiling, and rests a hand lightly on the lad's shoulder; the lad grins. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s005-11-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s005-11",
+   "seed": 71545,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu turns to the old man and joins his palms in namaskar; the old man nods and smiles. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s005-11-t2",
+   "shot": 11,
+   "image": "f01s005-11.png",
+   "continue_from": null,
+   "seed": 71546,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu bends slightly toward the young lad, smiling, and rests a hand lightly on the lad's shoulder; the lad grins. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s005-11-t2-c1",
+   "shot": 11,
+   "image": null,
+   "continue_from": "f01s005-11-t2",
+   "seed": 71547,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu turns to the old man and joins his palms in namaskar; the old man nods and smiles. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

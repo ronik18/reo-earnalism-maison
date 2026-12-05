@@ -1,0 +1,69 @@
+{
+  "advisories": {
+    "f01s002-11": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: plastic"
+    },
+    "f01s002-5": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: electric cable, gas cylinder, spotlight"
+    },
+    "f01s002-8": {
+      "candidate": 1,
+      "why": "gate needs review: possible anachronism: spotlight"
+    }
+  },
+  "choices": {
+    "f01s002-10": {
+      "candidate": 1,
+      "file": "stills/stills-c6f3e085/f01s002-10--c1.png",
+      "sha256": "9c019f48f9f957a75e70ab5c0bd8bede5731ceff8e52a2c9625ed68729808760"
+    },
+    "f01s002-11": {
+      "candidate": 1,
+      "file": "stills/stills-c6f3e085/f01s002-11--c1.png",
+      "sha256": "fec4ae9ddd33e4d34fe5ce1780065adcfce72e22253ff00a0fb086f3ced28807"
+    },
+    "f01s002-12": {
+      "candidate": 1,
+      "file": "stills/stills-c6f3e085/f01s002-12--c1.png",
+      "sha256": "b801f5c8956d1a4340ace549d0ab978a76fd4c01a0991ce027cb75e9cb9ad3f7"
+    },
+    "f01s002-2": {
+      "candidate": 1,
+      "file": "stills/stills-c6f3e085/f01s002-2--c1.png",
+      "sha256": "93399a7931fcd5328293e73f92ec391e90dd066f259aef2bc6116d641d3ded18"
+    },
+    "f01s002-3": {
+      "candidate": 1,
+      "file": "stills/stills-c6f3e085/f01s002-3--c1.png",
+      "sha256": "eb366ecb693e6fede7898867dff289a7e759a4f68671d93470f4120322a80b3a"
+    },
+    "f01s002-4": {
+      "candidate": 1,
+      "file": "stills/stills-c6f3e085/f01s002-4--c1.png",
+      "sha256": "733ebf2e0cdc6b4d5b22c6c3da34f1c07934ac69b84111abc439a0f7c193495b"
+    },
+    "f01s002-5": {
+      "candidate": 1,
+      "file": "stills/stills-c6f3e085/f01s002-5--c1.png",
+      "sha256": "ac08a6a8c5d9942da92e191ca451dc908a7d5f98b0b2dd186590068c35d5a1c5"
+    },
+    "f01s002-6": {
+      "candidate": 1,
+      "file": "stills/stills-c6f3e085/f01s002-6--c1.png",
+      "sha256": "c72f54c200f0939588786b3d5b7636572137f241330d8db27a006f925107e602"
+    },
+    "f01s002-7": {
+      "candidate": 1,
+      "file": "stills/stills-c6f3e085/f01s002-7--c1.png",
+      "sha256": "ee6e0b01824b0e3f6277adee9398cf0adbf1c430d6d2866c30ca1478465a0332"
+    },
+    "f01s002-8": {
+      "candidate": 1,
+      "file": "stills/stills-c6f3e085/f01s002-8--c1.png",
+      "sha256": "be96a5141f7f7f3dc1f7de24ebc878c5f76231d18c52d1033685e55b5ac57b63"
+    }
+  },
+  "job_id": "stills-c6f3e085"
+}

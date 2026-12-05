@@ -1,0 +1,26 @@
+{
+ "scene": "f01s006",
+ "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s006-5",
+   "shot": 5,
+   "image": "f01s006-5.png",
+   "continue_from": null,
+   "seed": 71620,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu holds up the small striped rug by two corners and shakes it so it ripples in the sun. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s006-5-t2",
+   "shot": 5,
+   "image": "f01s006-5.png",
+   "continue_from": null,
+   "seed": 71622,
+   "width": 896,
+   "height": 512,
+   "prompt": "Kailas babu holds up the small striped rug by two corners and shakes it so it ripples in the sun. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

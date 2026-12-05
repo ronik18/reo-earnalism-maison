@@ -1,0 +1,46 @@
+{
+ "scene": "f01s026",
+ "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s026-10",
+   "shot": 10,
+   "image": "f01s026-10.png",
+   "continue_from": null,
+   "seed": 73640,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu lifts his right hand in a grand sweeping arc as he speaks, his chin lifted; Kusum tilts her head and widens her shining eyes. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s026-10-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s026-10",
+   "seed": 73641,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum raises her hands and claps them together softly twice, her shoulders lifting with delight, while Kailas babu nods proudly. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s026-10-t2",
+   "shot": 10,
+   "image": "f01s026-10.png",
+   "continue_from": null,
+   "seed": 73642,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu lifts his right hand in a grand sweeping arc as he speaks, his chin lifted; Kusum tilts her head and widens her shining eyes. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s026-10-t2-c1",
+   "shot": 10,
+   "image": null,
+   "continue_from": "f01s026-10-t2",
+   "seed": 73643,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kusum raises her hands and claps them together softly twice, her shoulders lifting with delight, while Kailas babu nods proudly. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}

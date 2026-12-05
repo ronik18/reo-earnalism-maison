@@ -1,0 +1,21 @@
+{
+  "advisories": {
+    "f01s018-14": {
+      "candidate": 2,
+      "why": "gate needs review: possible anachronism: modern eyeglasses"
+    }
+  },
+  "choices": {
+    "f01s005-11": {
+      "candidate": 3,
+      "file": "stills/stills-6aff4b67/f01s005-11--c3.png",
+      "sha256": "d6d41088b3fabe8a4302f3076b349e54c7bb23bfacf3b112199426fdf19adbe6"
+    },
+    "f01s018-14": {
+      "candidate": 2,
+      "file": "stills/stills-6aff4b67/f01s018-14--c2.png",
+      "sha256": "0fa19393a458406a2ceb2e54f73091eb7016004b82bf2e180a0cd31620db40c3"
+    }
+  },
+  "job_id": "stills-6aff4b67"
+}

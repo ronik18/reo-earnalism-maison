@@ -1,0 +1,46 @@
+{
+ "scene": "f01s028",
+ "art_dir": "../../../production/audiovisual/thakurda/clip-sources",
+ "items": [
+  {
+   "key": "f01s028-5",
+   "shot": 5,
+   "image": "f01s028-5.png",
+   "continue_from": null,
+   "seed": 73820,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu's face breaks into joy; he rises from the edge of the divan, feet on the floor, and folds both arms around the narrator's back, chin over the narrator's shoulder, eyes shining. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s028-5-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s028-5",
+   "seed": 73821,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu throws his head back in a joyful laugh, eyes shining, the narrator's bowed head against his shoulder. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s028-5-t2",
+   "shot": 5,
+   "image": "f01s028-5.png",
+   "continue_from": null,
+   "seed": 73822,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu's face breaks into joy; he rises from the edge of the divan, feet on the floor, and folds both arms around the narrator's back, chin over the narrator's shoulder, eyes shining. Static locked-off camera, smooth natural motion."
+  },
+  {
+   "key": "f01s028-5-t2-c1",
+   "shot": 5,
+   "image": null,
+   "continue_from": "f01s028-5-t2",
+   "seed": 73823,
+   "width": 1280,
+   "height": 704,
+   "prompt": "Kailas babu throws his head back in a joyful laugh, eyes shining, the narrator's bowed head against his shoulder. Static locked-off camera, smooth natural motion."
+  }
+ ]
+}
