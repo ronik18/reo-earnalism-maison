@@ -2230,8 +2230,8 @@
     "job_id": "stills-05ee86cf",
     "title": "thakurda",
     "month": "2026-12",
-    "units": 0.8257933333333333,
-    "state": "reserved",
+    "units": 1.6,
+    "state": "settled",
     "forecast_units": 0.8257933333333333,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda"
@@ -2240,8 +2240,8 @@
     "job_id": "stills-32209ec9",
     "title": "thakurda",
     "month": "2026-12",
-    "units": 0.8151233333333332,
-    "state": "reserved",
+    "units": 1.58,
+    "state": "settled",
     "forecast_units": 0.8151233333333332,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda"
@@ -2250,8 +2250,8 @@
     "job_id": "stills-8952ce07",
     "title": "thakurda",
     "month": "2026-12",
-    "units": 0.8578033333333333,
-    "state": "reserved",
+    "units": 1.65,
+    "state": "settled",
     "forecast_units": 0.8578033333333333,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda"
@@ -2263,6 +2263,16 @@
     "units": 0,
     "state": "settled",
     "forecast_units": 0.8578033333333333,
+    "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+    "root": "thakurda"
+  },
+  {
+    "job_id": "stills-a5edeb91",
+    "title": "thakurda",
+    "month": "2026-12",
+    "units": 0.8898133333333332,
+    "state": "reserved",
+    "forecast_units": 0.8898133333333332,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda"
   },

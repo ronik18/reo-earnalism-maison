@@ -65,4 +65,8 @@ advice (L1-L11) and print when `plan-shots` runs.
 - Anchors: run `software/scripts/anchor_check.py` before the owner picks. A candidate with no detected face makes the identity
   gate `not_run`; frame anchors facing the viewer, chest-up, hands out of frame (hand-detached notes came from hands on canes).
 - A redo is a new stills job per scene (a film-wide job reads one spec per scene), 3 candidates, new seeds, same bible lines;
-  a spec in `specs/stills-<scene>-redo*.json`. Never edit a shot's words for it when its stills exist: the stills bind to the plan.
+  a spec in `specs/stills-<scene>-redo*.json`; ask for 3 candidates with `job stills --candidates 3` (an item's own `candidates` key is ignored, and a one-candidate redo that fails again wastes the round). Never edit a shot's words for it when its stills exist: the stills bind to the plan.
+- Redo round 1 (5 Dec 2026) failed again for f01s003 shots 2, 5, 6: I had added "an iron oil street lamp on a bracket", and the still drew
+  wires across the sky and a modern streetlamp. A street lamp or bracket invites wires: leave lamps out of exterior street views, and
+  describe the roofline ("straight roof edges against a clear empty sky"). Look at a failed redo before the next round (one image).
+- Settle a batch's observed CU pro rata to the reservations when Colab shows only the total balance drop; say so in the report.
