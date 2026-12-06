@@ -91,6 +91,14 @@ class ImporterTests(unittest.TestCase):
             self.run_import()
         self.assert_nothing_changed()
 
+    def test_film_clips_resume_journal_is_not_an_extra_file(self):
+        # done.json (and its .tmp) is the film_clips notebook's resume journal: present in every Drive or Modal download
+        # of a finished job (6 Dec 2026, the first imported clip job), never an output and never listed in the manifest
+        self.download()
+        (self.dl / "done.json").write_text("{}")
+        (self.dl / "done.json.tmp").write_text("{}")
+        self.run_import()
+
     def test_hash_mismatch_holds(self):
         self.download()
         (self.dl / "a.png").write_bytes(b"tampered")

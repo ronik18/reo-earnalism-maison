@@ -2781,7 +2781,7 @@
     "title": "thakurda",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 1.6203333333333332,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
     "root": "thakurda",
@@ -2789,7 +2789,9 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-06T04:26:25+00:00",
-    "modal_runs_issued": 2
+    "modal_runs_issued": 2,
+    "usd": 1.313506,
+    "cu_equivalent": 13.14
   },
   {
     "job_id": "film-clips-3bbd6a97",

@@ -19,7 +19,7 @@ from .colab_jobs import _load_wan_batch
 from .record import sha256_file
 
 OUTPUTS_SCHEMA = "earnalism.audiovisual-outputs.v1"
-BOOKKEEPING = ("progress.jsonl", "sessions.jsonl")
+BOOKKEEPING = ("progress.jsonl", "sessions.jsonl", "done.json", "done.json.tmp")
 _NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 _SHA = re.compile(r"[0-9a-f]{64}")
 
