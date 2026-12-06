@@ -2780,31 +2780,46 @@
     "job_id": "film-clips-1731d48a",
     "title": "thakurda",
     "month": "2026-12",
-    "units": 1.6203333333333332,
+    "units": 0.0,
     "state": "reserved",
     "forecast_units": 1.6203333333333332,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
-    "root": "thakurda"
+    "root": "thakurda",
+    "reserved_units": 1.6203333333333332,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-06T04:26:25+00:00",
+    "modal_runs_issued": 1
   },
   {
     "job_id": "film-clips-3bbd6a97",
     "title": "thakurda",
     "month": "2026-12",
-    "units": 2.128,
+    "units": 0.0,
     "state": "reserved",
     "forecast_units": 2.128,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
-    "root": "thakurda"
+    "root": "thakurda",
+    "reserved_units": 2.128,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-06T04:26:29+00:00",
+    "modal_runs_issued": 1
   },
   {
     "job_id": "film-clips-5f6ca5c7",
     "title": "thakurda",
     "month": "2026-12",
-    "units": 2.128,
+    "units": 0.0,
     "state": "reserved",
     "forecast_units": 2.128,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
-    "root": "thakurda"
+    "root": "thakurda",
+    "reserved_units": 2.128,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-06T04:26:30+00:00",
+    "modal_runs_issued": 1
   },
   {
     "job_id": "film-clips-243e17a2",
@@ -3893,6 +3908,30 @@
         "at": "2026-12-04T15:03:03+00:00",
         "status": "ok",
         "settled_at": "2026-12-04T15:12:42.676834+00:00"
+      },
+      {
+        "run_id": "film-clips-1731d48a#1",
+        "job_id": "film-clips-1731d48a",
+        "usd": 2.134208333333333,
+        "seconds": 0.0,
+        "at": "2026-12-06T04:26:25+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "film-clips-3bbd6a97#1",
+        "job_id": "film-clips-3bbd6a97",
+        "usd": 2.5480166666666664,
+        "seconds": 0.0,
+        "at": "2026-12-06T04:26:29+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "film-clips-5f6ca5c7#1",
+        "job_id": "film-clips-5f6ca5c7",
+        "usd": 2.5480166666666664,
+        "seconds": 0.0,
+        "at": "2026-12-06T04:26:30+00:00",
+        "status": "pending"
       }
     ]
   }

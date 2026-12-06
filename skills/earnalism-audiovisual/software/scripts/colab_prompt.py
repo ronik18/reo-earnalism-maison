@@ -43,7 +43,7 @@ Forecast {fc.get(j, 'under 1')} compute units, hard stop about {mins} minutes. T
 1. In Google Drive open `{drive}/` (My Drive). It must hold `inputs.zip` and `{b['kind']}.ipynb`. If either is missing, download it from
    https://github.com/{gh}/blob/{branch}/{rel}/ (`inputs.zip`, `{b['kind']}.ipynb`; use the Download raw file button, sign in as the owner) and upload it
    into that Drive folder (create the folder path if absent). Change nothing else in Drive.
-2. Open `{b['kind']}.ipynb` from that folder in Colab. Runtime → Change runtime type → **{gpu} GPU** ({'an A100 only if no L4 is offered' if gpu == 'L4' else 'A100 if offered, else L4'}). Save.
+2. Open `{b['kind']}.ipynb` from that folder in Colab. Runtime → Change runtime type → **{'A100' if b['kind'] == 'film_clips' else gpu} GPU** ({'A100 first, L4 only if no A100 is offered; an A100 finishes a clip about 4x faster and costs less' if b['kind'] == 'film_clips' else 'an A100 only if no L4 is offered' if gpu == 'L4' else 'A100 if offered, else L4'}). Save.
 3. Open the resources panel (Runtime → View resources) and write down the **compute units balance**.
 4. In the **first cell** change `RUN = False` to `RUN = True`. Change nothing else.
 5. Runtime → Run all. Allow the Google Drive mount for the owner's account if asked.

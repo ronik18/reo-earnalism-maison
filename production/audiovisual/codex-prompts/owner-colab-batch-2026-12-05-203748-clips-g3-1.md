@@ -15,7 +15,7 @@ Forecast under 1 compute units, hard stop about 58 minutes. The notebook downloa
 1. In Google Drive open `earnalism-audiovisual/thakurda/film-clips-44dd9b19/` (My Drive). It must hold `inputs.zip` and `film_clips.ipynb`. If either is missing, download it from
    https://github.com/ronik18/reo-earnalism-maison/blob/claude/wonderful-bardeen-s9k90x/production/audiovisual/thakurda/jobs/film-clips-44dd9b19/ (`inputs.zip`, `film_clips.ipynb`; use the Download raw file button, sign in as the owner) and upload it
    into that Drive folder (create the folder path if absent). Change nothing else in Drive.
-2. Open `film_clips.ipynb` from that folder in Colab. Runtime → Change runtime type → **L4 GPU** (an A100 only if no L4 is offered). Save.
+2. Open `film_clips.ipynb` from that folder in Colab. Runtime → Change runtime type → **A100 GPU** (L4 only if no A100 is offered; an A100 finishes a clip about 4x faster and costs less). Save.
 3. Open the resources panel (Runtime → View resources) and write down the **compute units balance**.
 4. In the **first cell** change `RUN = False` to `RUN = True`. Change nothing else.
 5. Runtime → Run all. Allow the Google Drive mount for the owner's account if asked.
@@ -30,7 +30,7 @@ Forecast under 1 compute units, hard stop about 53 minutes. The notebook downloa
 1. In Google Drive open `earnalism-audiovisual/thakurda/film-clips-2d9da625/` (My Drive). It must hold `inputs.zip` and `film_clips.ipynb`. If either is missing, download it from
    https://github.com/ronik18/reo-earnalism-maison/blob/claude/wonderful-bardeen-s9k90x/production/audiovisual/thakurda/jobs/film-clips-2d9da625/ (`inputs.zip`, `film_clips.ipynb`; use the Download raw file button, sign in as the owner) and upload it
    into that Drive folder (create the folder path if absent). Change nothing else in Drive.
-2. Open `film_clips.ipynb` from that folder in Colab. Runtime → Change runtime type → **L4 GPU** (an A100 only if no L4 is offered). Save.
+2. Open `film_clips.ipynb` from that folder in Colab. Runtime → Change runtime type → **A100 GPU** (L4 only if no A100 is offered; an A100 finishes a clip about 4x faster and costs less). Save.
 3. Open the resources panel (Runtime → View resources) and write down the **compute units balance**.
 4. In the **first cell** change `RUN = False` to `RUN = True`. Change nothing else.
 5. Runtime → Run all. Allow the Google Drive mount for the owner's account if asked.
@@ -45,7 +45,7 @@ Forecast under 1 compute units, hard stop about 53 minutes. The notebook downloa
 1. In Google Drive open `earnalism-audiovisual/thakurda/film-clips-5a7097aa/` (My Drive). It must hold `inputs.zip` and `film_clips.ipynb`. If either is missing, download it from
    https://github.com/ronik18/reo-earnalism-maison/blob/claude/wonderful-bardeen-s9k90x/production/audiovisual/thakurda/jobs/film-clips-5a7097aa/ (`inputs.zip`, `film_clips.ipynb`; use the Download raw file button, sign in as the owner) and upload it
    into that Drive folder (create the folder path if absent). Change nothing else in Drive.
-2. Open `film_clips.ipynb` from that folder in Colab. Runtime → Change runtime type → **L4 GPU** (an A100 only if no L4 is offered). Save.
+2. Open `film_clips.ipynb` from that folder in Colab. Runtime → Change runtime type → **A100 GPU** (L4 only if no A100 is offered; an A100 finishes a clip about 4x faster and costs less). Save.
 3. Open the resources panel (Runtime → View resources) and write down the **compute units balance**.
 4. In the **first cell** change `RUN = False` to `RUN = True`. Change nothing else.
 5. Runtime → Run all. Allow the Google Drive mount for the owner's account if asked.
@@ -60,7 +60,7 @@ Forecast under 1 compute units, hard stop about 53 minutes. The notebook downloa
 1. In Google Drive open `earnalism-audiovisual/thakurda/film-clips-b467db8b/` (My Drive). It must hold `inputs.zip` and `film_clips.ipynb`. If either is missing, download it from
    https://github.com/ronik18/reo-earnalism-maison/blob/claude/wonderful-bardeen-s9k90x/production/audiovisual/thakurda/jobs/film-clips-b467db8b/ (`inputs.zip`, `film_clips.ipynb`; use the Download raw file button, sign in as the owner) and upload it
    into that Drive folder (create the folder path if absent). Change nothing else in Drive.
-2. Open `film_clips.ipynb` from that folder in Colab. Runtime → Change runtime type → **L4 GPU** (an A100 only if no L4 is offered). Save.
+2. Open `film_clips.ipynb` from that folder in Colab. Runtime → Change runtime type → **A100 GPU** (L4 only if no A100 is offered; an A100 finishes a clip about 4x faster and costs less). Save.
 3. Open the resources panel (Runtime → View resources) and write down the **compute units balance**.
 4. In the **first cell** change `RUN = False` to `RUN = True`. Change nothing else.
 5. Runtime → Run all. Allow the Google Drive mount for the owner's account if asked.
@@ -75,7 +75,7 @@ Forecast under 1 compute units, hard stop about 53 minutes. The notebook downloa
 1. In Google Drive open `earnalism-audiovisual/thakurda/film-clips-c2cc3e2f/` (My Drive). It must hold `inputs.zip` and `film_clips.ipynb`. If either is missing, download it from
    https://github.com/ronik18/reo-earnalism-maison/blob/claude/wonderful-bardeen-s9k90x/production/audiovisual/thakurda/jobs/film-clips-c2cc3e2f/ (`inputs.zip`, `film_clips.ipynb`; use the Download raw file button, sign in as the owner) and upload it
    into that Drive folder (create the folder path if absent). Change nothing else in Drive.
-2. Open `film_clips.ipynb` from that folder in Colab. Runtime → Change runtime type → **L4 GPU** (an A100 only if no L4 is offered). Save.
+2. Open `film_clips.ipynb` from that folder in Colab. Runtime → Change runtime type → **A100 GPU** (L4 only if no A100 is offered; an A100 finishes a clip about 4x faster and costs less). Save.
 3. Open the resources panel (Runtime → View resources) and write down the **compute units balance**.
 4. In the **first cell** change `RUN = False` to `RUN = True`. Change nothing else.
 5. Runtime → Run all. Allow the Google Drive mount for the owner's account if asked.
