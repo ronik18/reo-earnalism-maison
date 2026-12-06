@@ -118,3 +118,15 @@ advice (L1-L11) and print when `plan-shots` runs.
   A100 first (HD clip 0.27 CU in 215 s against 0.60 CU in 900 s on an L4), stop a stuck or sub-22 GiB allocation at once (failed T4 attempts were 1.47 of
   2.77 CU in one redo), group builds under 95 MB zips with `scripts/handover_check.py`, keep the 25 % reserve when reserving a month (all 37 clip sessions took 80.12 of
   86.68 CU, leaving 6.55 CU: reserve less next time), rework was 5 of 9 stills sessions, and Modal can take only part of a film's clips under a US$10 title cap.
+
+## Learning loop: picks that came back (6 Dec 2026)
+
+- Evidence of what happened to root's autonomous picks (owner overrules, rework from later gates, qc, film scores and critique findings: `eav retro`,
+  `references/choose.md`) may tune the pick judge, only inside the hard bounds in `policy_tune.py`, one step per accepted change, and only when
+  the backtest does not get worse. Tuning only tightens (a higher margin or minimum dimension, weight moved toward the dimension a low score predicted trouble in).
+- The judge never decides alone on a certain fail: a gate fail, a failed motion gate or a red face or identity gate stays ineligible however
+  the policy is tuned, and `--override-fail` stays the owner's.
+- Every accepted change is logged as a `kind: tooling` row in `decisions.jsonl` (`scripts/decide.py --kind tooling` when done by hand; `evolve`
+  appends the same row itself) and is a new `choose-policy.json` version, mirrored under `.agents/` in the same commit.
+- A pattern seen in two or more picks is a lesson candidate from `retro`; it becomes a line here, or a `shotlint` advice code with a test when
+  a program can measure it.

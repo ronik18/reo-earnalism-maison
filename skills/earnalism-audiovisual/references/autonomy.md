@@ -80,7 +80,10 @@ taste or cannot be undone, ask; otherwise decide.
 2. After each batch of independent reviews, add the findings that recurred (twice or more) to `lessons.md`.
 3. A recurring finding a program can measure becomes a `shotlint` advice code (with a test); one it cannot becomes a brief line.
 4. Log decisions, then log what came of them (`decide.py --kind outcome`): a reversed or regretted decision is a lesson.
-5. Keep the skill and its `.agents` mirror identical in the same commit.
+5. Keep the skill and its `.agents` mirror identical in the same commit. Picks root made become evidence: `retro --film N` records what
+   became of each (owner overrules, rework, defects) in `learning/ledger.jsonl`; bounded tuning of `choose-policy.json` and the
+   build, critique, retro, tune loop are `eav evolve` (`references/choose.md`), which accepts at most one change a round, logs it as
+   kind `tooling`, and stops on a named reason, never on its own satisfaction. A `met` stop approves nothing.
 6. **Round retro (every finished batch, before reporting):** (a) what cost a round trip or a rework this round; (b) is there a script
    that would have removed it (write it into `software/scripts/`, run it on the round's real data and check it reproduces what was
    done by hand, as `stills_specs.py` and `gate_summary.py --redo` did); (c) one `lessons.md` entry with the numbers (counts, CU, fail

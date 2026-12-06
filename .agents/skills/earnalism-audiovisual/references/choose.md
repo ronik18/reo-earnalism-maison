@@ -59,7 +59,7 @@ composition 0.20, anatomy 0.25, period 0.20, identity 0.15, motion 0.10, story 0
 renormalised). Scores are whole numbers 0 to 4 and any score under 3 needs evidence. Reviewer names must differ; reviews must all
 answer one request. A key with no reviews yet is reported as waiting and left alone.
 
-Policy changes (`eav evolve` or by hand) are version-stamped. `references/choose-policy.json` exists in two trees, `skills/earnalism-audiovisual/references/`
+Policy changes (`eav evolve`, which is the only command that tunes, or by hand) are version-stamped. `references/choose-policy.json` exists in two trees, `skills/earnalism-audiovisual/references/`
 and `.agents/skills/earnalism-audiovisual/references/`: mirror it to both and commit both in the same commit (`test_mirror_identical` checks), then rerun
 `choose --backtest`, because `choose-state.json` names the policy version it was written for and stills apply stays off until it matches.
 
@@ -85,6 +85,90 @@ and `.agents/skills/earnalism-audiovisual/references/`: mirror it to both and co
 `choose --revert KEY` restores the state before root's pick (a new pick file for stills, the previous `clip-picks.json` entry
 for a clip), logs an `outcome` row and touches nothing else. It only reverts a pick that root made and the owner has not changed since;
 otherwise it refuses and nothing changes. The next assembly re-renders only that shot.
+
+## Retro: what became of root's picks (`eav retro --root R --film N`)
+
+Code: `software/eav/learn_ledger.py`. `--film` is required. It reads only what already exists: the film's `decided_by: root-autonomous`
+`pick` and `only_eligible` rows of `<title root>/decisions.jsonl`, each pick's `report.json` (the prediction), the record's later events
+(`quality/film_scored`, `qc`, `critique/round`, `film/scene_assembled`), `qc/report.json`, the critique rounds' `findings.json`, the
+stills pick files and `film/film-NN/clip-picks.json`. It calls no model, provider or network. A finding is linked to a pick only when it
+names the shot (the still key, or `<scene>-<n>` for a clip) as a whole token in its fix, key, detail or evidence.
+
+It appends one row per pick to `<title root>/learning/ledger.jsonl` (append-only; running it twice adds nothing). Row keys: `scope`, `key`,
+`decided_at`, `overruled`, `rework`, `scores` (the winner's mean score per dimension over the critics: the prediction), plus `winner`,
+`policy_version`, `overall`, `status`, `defects`, `superseded`, `observed_at`.
+
+- `overruled`: the pick or clip-pick in place is not root's winner and the latest change to it was the owner's, or unknown (an old pick
+  file has no author). Root's own later pick, root's revert, or the owner choosing root's winner again is not an overrule; an unreadable
+  `clip-picks.json` is not one either.
+- `rework`: something later named the shot and asked for work: a gate, qc, film-score or critique finding, a re-render of its scene, or a revert.
+- `status`: `pending` (nothing later checked, named or changed it; pending is not good) or `observed`. `superseded`: root decided the same
+  scope again, so the old row is history and is not judged.
+- The ledger refuses a row that rewrites the prediction (winner, policy version, scores), a row observed earlier than the decision's latest
+  row, and any write while a line is damaged; the refusal is printed and the other rows are still appended.
+
+It prints the overrule and rework rates, a per-dimension predictiveness (P(defect | score under 3) minus P(defect | score 3 or more), positive
+means a low score predicted trouble) and a lesson candidate for every pattern seen in two or more picks. Root decides whether a candidate
+becomes a `lessons.md` line or a `shotlint` advice code.
+
+## Bounded tuning (`software/eav/policy_tune.py`, run only by `evolve`)
+
+There is no tune command. `propose` reads the ledger and the policy; `accept` returns the next policy. Hard limits in code, which the
+policy file's own `bounds` can only narrow: `margin` 0.2 to 1.0, `min_dimension` 2 to 3, each weight 0.05 to 0.40, `min_reviewers` at
+least 2 (a policy below that is refused, not tuned around). Tuning only tightens: it never lowers `margin` or `min_dimension`.
+
+| Evidence (judged rows only) | Change, one step |
+| --- | --- |
+| one or more owner overrules | `margin` + 0.1 |
+| two or more owner overrules | `min_dimension` + 1 |
+| at least 5 judged rows and a rework rate of 0.4 or more | `margin` + 0.1 |
+| at least 5 judged rows and a predictiveness gap of 0.25 or more between the most and least predictive dimension | 0.05 of weight moves from the least to the most predictive; the sum stays 1 |
+
+Judged rows are the newest line of each decision, minus superseded and pending rows and rows decided under any other policy version than the
+one being tuned, so one old overrule cannot keep raising a threshold after each accepted version. `accept` refuses a stale change (`old` is
+not the policy's value), more than one step, a value outside the bounds, any other field, and a backtest that got worse or is not a number.
+
+`evolve` takes at most one change a round: it runs the backtest on the current policy and on the candidate (the judge's agreement with the
+owner's recorded stills picks, with the reviews already on disk), accepts only when the candidate is not worse, writes `references/choose-policy.json`
+with `version` + 1 and appends a `kind: tooling` row to `decisions.jsonl` (authority: standing delegation, owner, 5 Dec 2026). A backtest
+that cannot run (fewer than the needed sets, a set without its reviews, stale data) accepts nothing and says why in the state notes.
+
+Nothing reverts a tuning automatically. To undo one, write the earlier values into `choose-policy.json` as a new, higher `version`, mirror it,
+rerun `choose --backtest`, and log the reason with `scripts/decide.py --kind outcome`.
+
+## Evolve (`eav evolve --root R --film N [--max-rounds 3]`)
+
+Code: `software/eav/evolve.py`. A round runs `orchestrate --run`, `critique-loop --film N --max-rounds 2` and `retro --film N`, reads the
+result from disk (`make/critique/report.json` and the film's latest film-score event), and may accept one tuning change. It does not run
+`choose`: the judge's reviewers are root's, so picks happen outside the loop and `retro` learns from them on the next round. It never
+calls a provider and spends nothing of its own; modal filing within the caps is orchestrate's existing route.
+
+It stops with exactly one of these, printed with a `Next:` line. Exit code 0 only for `met`, otherwise 2.
+
+| Stop | Meaning | Who acts |
+| --- | --- | --- |
+| `met` | the critique verdict is met, no open blocker or major finding, and the film score is at or above 80 (`FILM_QUALITY_MIN`) | the owner watches the film (G5); `met` approves nothing |
+| `round_limit` | `--max-rounds` judged rounds done, counted across restarts | root reviews the rounds; a higher `--max-rounds` continues |
+| `no_progress` | two judged rounds in a row without gain (fewer open blocker and major findings; the film score breaks a tie) | root reads the critique report: the fix route is not working |
+| `over_reserve_or_cap` | orchestrate exited 3, or the critique stopped on a cap | the owner decides the spend; nothing was built |
+| `needs_owner` | a Colab batch was handed over, or the critique stopped needing the owner | the owner runs the Colab prompt and imports it |
+| `needs_root` | a Modal request was filed and waits, orchestrate failed, or critique-loop failed or left its report unchanged | root pushes the Modal request or reads the notes |
+
+Rounds that only waited (a handover, a filed Modal request, a failed critique) are not counted as judged rounds and are not flat. A critique-loop
+exit of 0, 2 or 3 is a normal stop; any other exit, or a critique report that did not change, is `needs_root` and is never scored.
+
+State is `<title root>/evolve/state.json` (schema `eav.evolve-state/2`), one entry per film under `films`; other films' entries are kept. It is
+written after every round and survives restarts: run `evolve` again after the owner's Colab run or root's Modal push and it resumes with the
+rounds, flat count and Colab prompt it had. A damaged, old-shape or invalid entry starts fresh and says so in its notes.
+
+Only three argv shapes are ever issued: `orchestrate --root R --run`, `critique-loop --root R --film N --max-rounds 2`, `retro --root R --film N`.
+The check is an exact shape match, so every owner-only command or flag (`--override-fail`, `--approve`, `packaging-pick`, `review`,
+`make-quote`, `make-confirm`, and every spend or provider command) fails it before anything runs.
+
+Mirror rule: when a policy change is accepted, `evolve` has already rewritten `skills/earnalism-audiovisual/references/choose-policy.json`. Nothing
+copies it. Copy it by hand to `.agents/skills/earnalism-audiovisual/references/choose-policy.json`, commit both together, then rerun
+`choose --backtest`: `choose-state.json` names the policy version and stills apply stays off until it matches. `evolve` prints this as its
+`Next:` line and in the state notes.
 
 ## What stays with the owner
 
