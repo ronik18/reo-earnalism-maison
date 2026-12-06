@@ -142,12 +142,17 @@ Pack contents, exact lint rules, claims ledger schema and gate wiring, the seaso
 pilot's shot plan and narration, thumbnails, the estimate, and all tests. Builder must obey the mirrors, title-literal
 and 260-line rules and must not spend or publish.
 
-## 9. Open owner decisions
+## 9. Owner decisions (answered 6 Dec 2026, in the owner's words where quoted)
 
-1. **[owner]** US$10 per title: per episode or for the whole 16-episode series.
-2. **[owner]** Approval of hosted-model routing for hero beats (free-stack and R12 deviation), and the monthly vidIQ credit
-   budget for this series.
-3. **[owner]** Narration cost: about 230,000 characters of narration in total; confirm the ElevenLabs allowance and voice.
-4. **[owner]** Language order after English (Bengali is the standing plan; Hindi shows the strongest Indian demand).
-5. **[owner]** Whether YouTube is the free front door and the subscription lives on Earnalism (my assumption); episode
-   endings and the release pack depend on it.
+1. US$10 cap: **"Per film."** Each chapter film has its own US$10 Modal cap; the series total is the sum.
+2. Hosted-model routing and the monthly vidIQ credit budget: **"Nothing decided yet. Go with the need. Suggest me the
+   numbers."** Still open for approval; root proposes figures (see the session reply of 6 Dec 2026) and spends nothing
+   until approved.
+3. Narration: **"cost as per the need"; "a voice perfectly suited for a documentary film."** Voice not yet chosen; the
+   shipped English roster has one narrator (a gentle bedtime storyteller), so a documentary voice must be auditioned.
+4. Languages: **"english only."** The Bengali and Hindi follow-ups are dropped from this series for now.
+5. Subscription: **"lives in all 6 allowed territories"** (IN, US, GB, SG, PH, TH).
+6. Manuscript: **"It is final. Avoid confusion from book.json."** The text is final; `book.json`'s draft status is not
+   a reason to wait.
+7. Legal read: **"It can go together if does not incur more cost. Otherwise, later."** The sensitivity checklist and a
+   wording audit against the book run with the pilot's release pack at no cost; any paid legal review waits.
