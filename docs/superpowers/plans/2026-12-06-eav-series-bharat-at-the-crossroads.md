@@ -18,8 +18,9 @@
 
 ## Rulings (author's calls, to be checked by the owner)
 
-- R-1 Cap and records: one title record holds 16 films. Whether the US$10 cap is per film or per series is the owner's open decision 1; **no task here runs a paid or Modal job**, so the plan does not depend on it.
-- R-2 Pilot uses the existing free stack only. Hosted-model routing is a separate design and a separate plan.
+- R-1 Cap and records: one title record holds 16 films. Owner, 6 Dec 2026: the US$10 cap is **per film** (record it per film in `title-caps.json` when a film's jobs begin; no task here does). **No task here runs a paid or Modal job.**
+- R-2 Pilot uses the existing free stack only. Hosted-model routing is a separate design and plan; the owner has asked root to propose figures (900 vidIQ credits per film, 3,600 per month) and has not yet approved them.
+- R-9 Owner, 6 Dec 2026: **English only** for this series (no Bengali or Hindi); the manuscript text is **final** (ignore `book.json`'s draft status); the subscription lives in all six active regions (IN, US, GB, SG, PH, TH); the sensitivity checklist and a wording audit run with the pilot's release pack at no cost, and any paid legal review waits for the owner.
 - R-3 Spoken text is the book's own sentences, verbatim. Connective lines (promise at ~50 s, re-hooks, next-episode pointer) are `<!-- story -->` blocks in the script, signed off by the owner through the existing script sign-off. No new sign-off gate.
 - R-4 Scope: this plan = tooling + the pilot chapter's paper artifacts. Narration audio, shot plans (they need measured narration timing), `film-estimate`, stills and clips wait for owner decisions 1-3. Later chapters and the series trailer (episode 0) are separate plans.
 - R-5 The next-episode pointer names the next chronological chapter; whether it is published yet is flagged in the season file for the owner at upload.
@@ -29,6 +30,7 @@
 
 ## Global Constraints
 
+- Language `en` only; the six active regions are IN, US, GB, SG, PH, TH (`contracts/publication-policy.json`).
 - Branch `claude/wonderful-bardeen-s9k90x`; never run git reset/stash/force-push/delete; never commit `production/audiovisual/*.lock`; no PR.
 - Skill files live in `skills/earnalism-audiovisual/` and must be **byte-identical** to `.agents/skills/earnalism-audiovisual/` in the same commit (`tests/test_skill_files.py` enforces; copy every changed or new file, including tests and references).
 - `S/SKILL.md` must stay under 260 lines and is at 259: do **not** add lines; edit an existing line in place if a mention is needed. New documentation goes in `S/references/series-build.md` (created in Task 1; later tasks append a section).
@@ -203,7 +205,7 @@ This task is run by root with disposable sub-agents under the orchestration skil
 
 **Interfaces:** consumes every module above and `eav.packaging` (`default_options`, `build`, `check_title`), `scripts/decide.py`.
 
-- [ ] **Step 1:** Fetch the manuscript text file from the public library repository (`add_repo`, anonymous read) into the scratchpad; record its sha256 and the repository commit. Read its chapter-heading layout and pick the heading regex; log the choice with `decide.py --kind tooling`.
+- [ ] **Step 1:** Fetch the manuscript text file from the public library repository (`add_repo`, anonymous read) into the scratchpad; record its sha256 and the repository commit. The owner says the text is final; do not wait on `book.json`'s draft flag. Read its chapter-heading layout and pick the heading regex; log the choice with `decide.py --kind tooling`.
 - [ ] **Step 2:** Run `series-scaffold --only 14` into `series/` (chapter 14, Vajpayee: Pokhran, the Lahore bus, Kargil). If `series.build_series` or `season` cannot take a lone chapter numbered 14, STOP and report.
 - [ ] **Step 3:** A writer sub-agent drafts the `story` lines for chapter 14 (promise by about 50 s, a re-hook within every 180 s of narration at about 150 words per minute, a pointer to chapter 15's crossroad). Rule: only facts present in the book; each line short; no invented dialogue; no outrage framing. An independent reviewer sub-agent checks the lines against the chapter and the anti-goals in spec section 2; log the review.
 - [ ] **Step 4:** Draft `claims.json` for every date, number, quotation and map label the film's opening shots may carry, each with a verbatim cite; run `claims` (it will lack shot plans, so run `check` on the ledger alone and say so).
@@ -215,4 +217,5 @@ This task is run by root with disposable sub-agents under the orchestration skil
 ## Self-review notes
 
 - Spec coverage: 6.1 series record (Terms, Task 5, 9); 6.2 pack and gates (1, 2, 3); 6.3 claims ledger (4); 6.4 retention (Task 9 story lines; no code, by design); 6.5 packaging (9); 6.6 release order (6); 6.7 feedback loop (8); 6.8 cost shape (outside this plan, R-2, R-4); 6.9 sensitivity and platform (7). Open decisions 1-5 stay open and block only the later plans.
+- Owner answers of 6 Dec 2026 are folded in (R-1, R-9, Task 9 step 1); the only owner decisions still open are the hosted-routing figures and the documentary narrator voice (audition spend), and they block only later plans.
 - Gaps accepted: the series trailer (episode 0) and everything needing narration timing wait for later plans; `evolve` is not fed (R-7).
