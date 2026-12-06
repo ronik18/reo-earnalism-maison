@@ -7580,8 +7580,9 @@ def cmd_pick(args):
         picked = {**kept, **picked}
     version = len(_artifacts(rec, "stills_pick", job_id=args.job)) + 1
     extra = {**({"overrides": overrides} if overrides else {}), **({"advisories": advisories} if advisories else {})}
+    author = {"decided_by": args.decided_by} if getattr(args, "decided_by", None) else {}  # old picks carry none
     path = _write_json(rec.root / "picks" / f"{args.job}.pick-{version}.json",
-                       {"job_id": args.job, "choices": picked, **extra})
+                       {"job_id": args.job, "choices": picked, **extra, **author})
     rec.add_artifact("stills_pick", path, {"job_id": args.job, "choices": picked,
                                            "version": version, **extra})
     rec.event("pick", "recorded", {"job_id": args.job, "version": version,
@@ -7589,7 +7590,7 @@ def cmd_pick(args):
                                    **({"overrides": {k: v["reason"] for k, v in overrides.items()}}
                                       if overrides else {}),
                                    **({"advisories": {k: v["why"] for k, v in advisories.items()}}
-                                      if advisories else {})})
+                                      if advisories else {}), **author})
     for key, adv in sorted(advisories.items()):
         print(f"WARNING (advisory until {rec.root.name}/gate-calibration.json exists): {key} c{adv['candidate']}: "
               f"{adv['why']}")
