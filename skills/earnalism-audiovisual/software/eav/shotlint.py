@@ -1,5 +1,5 @@
 """shotlint: soft `L?` advice on an approved-to-be shot plan, from the faults independent reviewers found again and again
-in the first four thakurda paper edits (f01s001-f01s004). Advice only, like `R7?`/`R8?`/`P?`: it never refuses and never
+in the first four paper edits of one film (scenes 1-4). Advice only, like `R7?`/`R8?`/`P?`: it never refuses and never
 changes a hard rule. Each line is a measurable proxy; the reviewer still looks at the pictures.
 
   L1  a dissolve belongs between two layers and a layer change needs one (cut on the same layer)

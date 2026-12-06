@@ -1,4 +1,4 @@
-"""Character consistency across a whole film (owner, 5 Dec 2026: the finished bicharak film shows the mother's face, age
+"""Character consistency across a whole film (owner, 5 Dec 2026: a finished film showed the mother's face, age
 and build changing from scene to scene).
 
 `identitygate` judges one scene: a shot FAILS only when it is off against the bible anchor AND against most of its
