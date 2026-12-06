@@ -1,7 +1,13 @@
 # Series design: "Bharat at the Crossroads" as the first eav-built series (draft for owner approval, 6 Dec 2026)
 
-Status: DRAFT. Nothing in this document is built, priced, scheduled or published. Calls marked **[my call]** are the
+Status: APPROVED by the owner on 6 Dec 2026 (section 9 decisions stay open). Nothing in this document is built, priced, scheduled or published. Calls marked **[my call]** are the
 author's proposals, not the owner's decisions. Calls marked **[owner]** are the owner's own and stay open until answered.
+
+Terms (clarified when the plan was written, 6 Dec 2026): in this document an **episode** is one chapter film, an eav
+`film-NN`. eav's own `episodes` command cuts 3-5 minute parts inside a film; that gate is unchanged. The plan is
+`docs/superpowers/plans/2026-12-06-eav-series-bharat-at-the-crossroads.md`, which also records its rulings (R-1 to R-8).
+The claims ledger (6.3) sits beside the existing `series` adapter, which already requires a cited paragraph and a reviewer
+fact-check for the narration; the ledger covers the on-screen facts that adapter does not.
 
 ## 1. Intent and why
 
