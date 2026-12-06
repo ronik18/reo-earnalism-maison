@@ -1,13 +1,77 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 915858,
+      "path": "f01s001-5--c1.png",
+      "sha256": "ac0b0fbc52a3d851691ff20df5e519641341ffec153cdde481fdf421bf93cd03"
+    },
+    {
+      "bytes": 886273,
+      "path": "f01s001-5--c2.png",
+      "sha256": "4abcd97cf7dc52cdbffb5a75b33641737786bdae70764402afd84c16f9c359bc"
+    },
+    {
+      "bytes": 1070270,
+      "path": "f01s001-5--c3.png",
+      "sha256": "5292d0dbd0b61345a9d9f73f25de19d1c9cc2fc229419acbc2f6933339363934"
+    },
+    {
+      "bytes": 1094246,
+      "path": "f01s001-9--c1.png",
+      "sha256": "9e12a6d457584d19245d7f8c834bb99e79596e8ccd11f8a7d38bcd1f4c4ffe6a"
+    },
+    {
+      "bytes": 1094624,
+      "path": "f01s001-9--c2.png",
+      "sha256": "6531bddd4164d222f2b58102c5dcc199b29506cafd7e3c11c3748bfcdb5e9427"
+    },
+    {
+      "bytes": 1406187,
+      "path": "f01s001-9--c3.png",
+      "sha256": "f4e396f4a776c56c2c774fd05fd2e0f4269deffd769e4f8c9de7e8e805f4bbca"
+    },
+    {
+      "bytes": 6515,
+      "path": "inputs.zip",
+      "sha256": "6ab35bac0113e076054957fa7f6556646ded8ab75f2d80a2163f90bc2698b492"
+    },
+    {
+      "bytes": 2822,
+      "path": "manifest.json",
+      "sha256": "5958fb6b993666ea98f390861758703f1e17b646222398a282d4f87f19d6f76a"
+    },
+    {
+      "bytes": 1332,
+      "path": "progress.jsonl",
+      "sha256": "781b4d7e8c17d29b347be53b6d53282b90bb868c7033d65b3825d198b99a4c97"
+    },
+    {
+      "bytes": 538,
+      "path": "sessions.jsonl",
+      "sha256": "fc7250e20110aaccbbbc29132bb191d5fb039a5e72b7cd540186c68c10b08acc"
+    }
+  ],
+  "finished_at": "2026-12-06T18:47:50+00:00",
   "gpu": "L40S",
   "job_id": "stills-d72bb0dd",
+  "modal_contacted_at": "2026-12-06T18:46:04+00:00",
   "pending_run_id": "stills-d72bb0dd#1",
   "r2_prefix": "gpu-jobs/thakurda/stills-d72bb0dd/run-1/",
   "requested_at": "2026-12-06T18:42:28+00:00",
+  "run": {
+    "error": null,
+    "run_id": "stills-d72bb0dd#1",
+    "seconds": 86.25301748799998,
+    "status": "ok",
+    "usd": 0.05843641934811998
+  },
   "running_at": "2026-12-06T18:45:59+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 86.25301748799998,
+  "status": "done",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 0.05843641934811998,
   "worst_case_usd": 1.687652
 }
