@@ -59,6 +59,10 @@ composition 0.20, anatomy 0.25, period 0.20, identity 0.15, motion 0.10, story 0
 renormalised). Scores are whole numbers 0 to 4 and any score under 3 needs evidence. Reviewer names must differ; reviews must all
 answer one request. A key with no reviews yet is reported as waiting and left alone.
 
+Policy changes (`eav evolve` or by hand) are version-stamped. `references/choose-policy.json` exists in two trees, `skills/earnalism-audiovisual/references/`
+and `.agents/skills/earnalism-audiovisual/references/`: mirror it to both and commit both in the same commit (`test_mirror_identical` checks), then rerun
+`choose --backtest`, because `choose-state.json` names the policy version it was written for and stills apply stays off until it matches.
+
 ## First-use protocol
 
 1. Request: run `choose` for the scope. It prints a `Next:` line naming the folder. Root hands each reviewer

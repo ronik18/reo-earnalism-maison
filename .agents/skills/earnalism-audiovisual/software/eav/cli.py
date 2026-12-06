@@ -11381,7 +11381,10 @@ def cmd_retro(args):
 def cmd_evolve(args):
     """The bounded, resumable build -> critique -> retro -> tune driver (eav/evolve.py); it spends nothing and approves nothing."""
     from . import evolve   # imported here only, like cmd_retro
-    return evolve.run(args.root, args.film, args.max_rounds)
+    try:
+        return evolve.run(args.root, args.film, args.max_rounds)
+    except (ValueError, OSError) as e:   # a bad --max-rounds, no record.json, an unreadable file: a STOP, never a traceback
+        raise Stop(f"evolve: {type(e).__name__}: {e}", f"fix what it names, then {PROG} evolve --root {args.root} --film {args.film}") from e
 
 
 def cmd_make(args):

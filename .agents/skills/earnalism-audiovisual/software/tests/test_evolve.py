@@ -1,6 +1,7 @@
 """`eav evolve`: the bounded, resumable build -> critique -> retro -> tune driver, on synthetic roots with a fake runner
 that records every argv (nothing is built, called, spent or published)."""
 import copy
+import itertools
 import json
 
 import pytest
@@ -9,6 +10,7 @@ from eav import choose_policy, evolve
 from eav.record import Record
 
 FILM = 1
+SERIAL = itertools.count()      # every critique report differs, as a real one does (round numbers, sha256)
 
 
 class Fake:
@@ -25,16 +27,18 @@ class Fake:
             return orch
         if argv[0] == "critique-loop":
             s = self.step()
+            if s.get("norun"):
+                return s.get("crit_exit", 2), ""
             rem = [{"id": f"b{i}", "severity": "blocker"} for i in range(s.get("blockers", 0))]
             rem += [{"id": f"m{i}", "severity": "major"} for i in range(s.get("majors", 0))]
             rem += [{"id": "n", "severity": "minor"}]
             path = self.root / "make" / "critique" / "report.json"
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps({"stop": {"reason": s.get("stop", "round_limit"), "detail": "d"},
+            path.write_text(json.dumps({"call": next(SERIAL), "stop": {"reason": s.get("stop", "round_limit"), "detail": "d"},
                                         "verdict": "met" if s.get("stop") == "met" else "open", "remaining": rem}))
             if s.get("score") is not None:
                 Record.load(self.root).event("quality", "film_scored", {"target": "film-01", "score": s["score"]})
-            return 2, ""
+            return s.get("crit_exit", 2), ""
         return 0, ""
 
     def step(self):
@@ -50,8 +54,8 @@ def root(tmp_path):
     return tmp_path
 
 
-def state(root):
-    return json.loads((root / "evolve" / "state.json").read_text())
+def state(root, film=FILM):
+    return json.loads((root / "evolve" / "state.json").read_text())["films"][str(film)]
 
 
 def test_stops_met_when_no_blockers_and_score_at_least_80(root):
@@ -62,7 +66,7 @@ def test_stops_met_when_no_blockers_and_score_at_least_80(root):
     root2 = root / "b"
     Record.create(root2, "t", {})
     low = Fake(root2, [{"stop": "met", "score": 79.0}])
-    assert evolve.evolve(root2, FILM, low, max_rounds=1) != "met"
+    assert evolve.evolve(root2, FILM, low, max_rounds=1) == "round_limit"
 
 
 def test_stops_no_progress_after_two_flat_rounds(root):
@@ -130,10 +134,64 @@ def test_damaged_or_absent_state_starts_fresh_with_a_note(root):
     assert not list((root / "evolve").glob("*.tmp")) and not list((root / "evolve").glob(".*tmp"))
 
 
-def test_state_of_another_film_is_not_resumed(root):
-    assert evolve.evolve(root, 2, Fake(root, [{"blockers": 1}]), max_rounds=1) == "round_limit"
+def test_old_shape_or_invalid_state_starts_fresh_with_a_note(root):
+    (root / "evolve").mkdir()
+    (root / "evolve" / "state.json").write_text(json.dumps({"schema": "eav.evolve-state/1", "film": 1, "rounds": []}))
     assert evolve.evolve(root, FILM, Fake(root, [{"stop": "met", "score": 90.0}])) == "met"
-    assert state(root)["film"] == FILM and len(state(root)["rounds"]) == 1
+    assert any("older shape" in n for n in state(root)["notes"])
+    # a round entry without gain/flat is not resumed (never a KeyError)
+    doc = json.loads((root / "evolve" / "state.json").read_text())
+    del doc["films"]["1"]["rounds"][0]["gain"]
+    (root / "evolve" / "state.json").write_text(json.dumps(doc))
+    assert evolve.evolve(root, FILM, Fake(root, [{"stop": "met", "score": 90.0}])) == "met"
+    assert len(state(root)["rounds"]) == 1 and any("this film damaged" in n for n in state(root)["notes"])
+    doc["films"]["1"]["rounds"][0]["gain"] = True
+    del doc["films"]["1"]["flat"]
+    (root / "evolve" / "state.json").write_text(json.dumps(doc))
+    assert evolve.evolve(root, FILM, Fake(root, [{"stop": "met", "score": 90.0}])) == "met"
+
+
+def test_state_is_per_film_and_switching_films_keeps_other_counts(root):
+    assert evolve.evolve(root, 2, Fake(root, [{"blockers": 3}, {"blockers": 2}]), max_rounds=2) == "round_limit"
+    assert evolve.evolve(root, FILM, Fake(root, [{"stop": "met", "score": 90.0}])) == "met"
+    assert len(state(root, 2)["rounds"]) == 2 and len(state(root, FILM)["rounds"]) == 1
+    assert set(json.loads((root / "evolve" / "state.json").read_text())["films"]) == {"1", "2"}
+    again = Fake(root, [{"blockers": 1}])
+    assert evolve.evolve(root, 2, again, max_rounds=2) == "round_limit" and again.argvs == []     # film 2 still counts 2
+    assert len(state(root, FILM)["rounds"]) == 1
+
+
+def test_no_progress_counts_flat_rounds_across_a_restart(root):
+    flat = {"blockers": 2, "score": 50.0}
+    assert evolve.evolve(root, FILM, Fake(root, [{"blockers": 3, "score": 50.0}, flat]), max_rounds=2) == "round_limit"
+    assert state(root)["flat"] == 0
+    assert evolve.evolve(root, FILM, Fake(root, [flat, flat]), max_rounds=5) == "no_progress"
+    assert [r["gain"] for r in state(root)["rounds"]] == [True, True, False, False]
+
+
+def test_waiting_modal_request_stops_needs_root_uncounted(root):
+    text = ("  s1 compute: Modal request production/audiovisual/modal-requests/j1.json is requested (the modal-jobs "
+            "workflow runs it from a push to the integration line)\nSummary: x")
+    fake = Fake(root, [{"orch": (0, text)}, {"blockers": 1, "score": 50.0}])
+    assert evolve.evolve(root, FILM, fake) == "needs_root"
+    st = state(root)
+    assert st["requests"] == ["production/audiovisual/modal-requests/j1.json"] and st["flat"] == 0
+    assert st["rounds"][0]["gain"] is None and "critique-loop" not in fake.commands()
+    assert any("root pushes" in n for n in st["notes"])
+    # a later run, the request pushed and done: the round is judged and the waiting round was never counted
+    assert evolve.evolve(root, FILM, Fake(root, [{"blockers": 1, "score": 50.0}]), max_rounds=1) == "round_limit"
+    assert state(root)["requests"] == [] and len(state(root)["rounds"]) == 2
+
+
+def test_stale_or_failed_critique_report_is_not_scored(root):
+    fake = Fake(root, [{"blockers": 1, "score": 50.0}, {"norun": True}])
+    assert evolve.evolve(root, FILM, fake, max_rounds=5) == "needs_root"       # round 2 left round 1's report in place
+    st = state(root)
+    assert st["rounds"][1]["gain"] is None and st["flat"] == 0 and any("unchanged" in n for n in st["notes"])
+    bad = root / "x"
+    Record.create(bad, "t", {})
+    assert evolve.evolve(bad, FILM, Fake(bad, [{"blockers": 1, "crit_exit": 1}]), max_rounds=5) == "needs_root"
+    assert "retro" not in Fake(bad, []).commands() and state(bad)["rounds"][0]["gain"] is None
 
 
 def test_never_calls_provider(root):
@@ -142,10 +200,23 @@ def test_never_calls_provider(root):
     assert fake.argvs and set(fake.commands()) <= set(evolve.ALLOWED)
     assert not set(fake.commands()) & set(evolve.SPEND)
     assert all("--approve" not in a and "--by" not in a for a in fake.argvs)
+    for a in fake.argvs:
+        evolve.check_argv(a)                                       # each one is a TEMPLATES shape
+
+
+def test_real_runner_returns_the_whole_output(root, monkeypatch):
+    class P:
+        returncode, stdout, stderr = 0, "".join(f"line {i}\n" for i in range(90)) + "Colab batch p.md handed over; x\n", ""
+    monkeypatch.setattr(evolve.subprocess, "run", lambda *a, **k: P())
+    code, text = evolve.real_runner(["orchestrate", "--root", str(root), "--run"])
+    assert code == 0 and text.startswith("line 0") and evolve._COLAB.search(text)
 
 
 @pytest.mark.parametrize("argv", [["modal-request", "j1"], ["eleven", "x"], ["modal-run", "j"], ["job", "--spec", "s"],
-                                  ["orchestrate", "--root", "r", "--run", "--approve"], ["social"], []])
+                                  ["orchestrate", "--root", "r", "--run", "--approve"], ["social"], [],
+                                  ["orchestrate", "--root", "r", "--run", "--override-fail", "x"],
+                                  ["critique-loop", "--root", "r", "--film", "1", "--max-rounds", "9"],
+                                  ["retro", "--root", "r", "--film", "1", "--by", "owner"], ["orchestrate", "--root"]])
 def test_spend_and_unlisted_commands_are_refused_before_any_runner(root, argv):
     fake = Fake(root, [{}])
     with pytest.raises(ValueError):
@@ -186,6 +257,8 @@ def test_accepted_change_persists_policy_and_tooling_row(root, policy_file):
     assert [r["kind"] for r in rows] == ["tooling"] and "version 1 -> version 2" in rows[0]["what"]
     assert "retro" in fake.commands() and seen == [1, 2]
     assert state(root)["policy_version"] == 2
+    note = next(n for n in state(root)["notes"] if "version 1 -> 2" in n)
+    assert ".agents/skills/earnalism-audiovisual/references/choose-policy.json" in note and "choose --backtest" in note
 
 
 def test_worse_backtest_or_no_backtest_changes_nothing(root, policy_file):
@@ -202,8 +275,37 @@ def test_worse_backtest_or_no_backtest_changes_nothing(root, policy_file):
     assert policy_file.read_text() == before
 
 
-def test_default_backtest_without_owner_picks_is_unavailable(root):
-    assert evolve.default_backtest(root)(choose_policy.load_policy()) is None
+def test_accepted_change_next_line_names_both_copies(root, policy_file, capsys):
+    _ledger(root)
+    code = evolve.run(root, FILM, runner=Fake(root, [{"stop": "met", "score": 90.0}]), backtest=lambda p: 0.8,
+                      policy_path=policy_file)
+    out = capsys.readouterr().out
+    assert code == 0 and "a policy change was accepted" in out and "choose --backtest" in out
+    assert "skills/earnalism-audiovisual/references/choose-policy.json to .agents/skills/" in out
+
+
+def test_default_backtest_without_owner_picks_is_unavailable_with_a_reason(root):
+    notes = []
+    assert evolve.default_backtest(root, notes.append)(choose_policy.load_policy()) is None
+    assert notes and "no owner picks" in notes[0]
+
+
+def test_default_backtest_catches_data_errors_only(root, monkeypatch):
+    from eav import choose_backtest, choose_decide
+    unit = type("U", (), {"key": "j/k"})()
+    monkeypatch.setattr(choose_backtest, "_units", lambda cli, rec: ([("j", "k", {"candidate": 1}, unit)], []))
+    monkeypatch.setattr(choose_backtest, "_quorum", lambda u, p: True)
+    pol, notes = choose_policy.load_policy(), []
+
+    def boom(units, policy):
+        raise choose_decide.ReviewError("review of another request")
+    monkeypatch.setattr(choose_backtest, "judge_sets", boom)
+    assert evolve.default_backtest(root, notes.append)(pol) is None and "ReviewError" in notes[0]
+    monkeypatch.setattr(choose_backtest, "judge_sets", lambda units, policy: (_ for _ in ()).throw(RuntimeError("bug")))
+    with pytest.raises(RuntimeError):
+        evolve.default_backtest(root, notes.append)(pol)
+    monkeypatch.setattr(choose_backtest, "judge_sets", lambda units, policy: [{"name": "j/k", "owner": 1, "judge": 1}])
+    assert evolve.default_backtest(root)(pol) == 1.0
 
 
 def test_save_policy_validates_and_is_atomic(tmp_path):
@@ -218,6 +320,14 @@ def test_save_policy_validates_and_is_atomic(tmp_path):
 
 
 # --- the command ----------------------------------------------------------------------------
+def test_cmd_evolve_maps_bad_input_to_stop(tmp_path):
+    from argparse import Namespace
+    from eav import cli
+    for ns in (Namespace(root=tmp_path, film=1, max_rounds=0), Namespace(root=tmp_path / "none", film=1, max_rounds=1)):
+        with pytest.raises(cli.Stop):
+            cli.cmd_evolve(ns)
+
+
 def test_cli_wiring():
     from eav import cli
     assert "evolve" in cli.COMMANDS and "evolve" in cli.SELF_NEXT

@@ -76,7 +76,11 @@ def load_policy(path: Path | None = None) -> dict:
 
 
 def save_policy(policy: dict, path: Path | None = None) -> Path:
-    """Validate `policy`, then replace the file atomically (temp file + os.replace); ValueError and nothing written when invalid."""
+    """Validate `policy`, then replace the file atomically (temp file + os.replace); ValueError and nothing written when invalid.
+
+    Mirror rule: the default file is references/choose-policy.json, which exists twice (skills/earnalism-audiovisual/ and
+    .agents/skills/earnalism-audiovisual/). After a change, copy it to the other tree, commit both together, and rerun
+    `choose --backtest` (choose-state.json names the policy version and goes stale)."""
     path = Path(path) if path is not None else PATH
     _validate(policy, path)
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")

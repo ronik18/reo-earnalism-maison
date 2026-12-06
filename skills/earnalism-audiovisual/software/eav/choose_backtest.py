@@ -227,17 +227,26 @@ def run(cli, args):
     return _finish(cli, rec, policy, units, skipped)
 
 
+def judge_sets(units, policy) -> list:
+    """[{name, owner, judge, dec, reviews}] for each (job, key, owner entry, Unit): the blind judge's winner (None when it
+    names none) beside the owner's pick, under `policy`. Raises StaleRequest / ReviewError. Shared by `_finish` and evolve."""
+    out = []
+    for _job, _key, owner, u in units:
+        dec, reviews, *_ = choose_run._decide_unit(u, policy)
+        judge = int(dec.winner) if dec.status in ("pick", "only_eligible") and dec.winner is not None else None
+        out.append({"name": u.key, "owner": owner["candidate"], "judge": judge, "dec": dec, "reviews": reviews})
+    return out
+
+
 def _finish(cli, rec, policy, units, skipped) -> int:
     owner_map, judge_map, rows, abstained = {}, {}, [], []
-    for _job, key, owner, u in units:
-        dec, reviews, *_ = choose_run._decide_unit(u, policy)     # raises StaleRequest / ReviewError
-        name = u.key
-        owner_map[name] = owner["candidate"]
-        judge = int(dec.winner) if dec.status in ("pick", "only_eligible") and dec.winner is not None else None
+    for j in judge_sets(units, policy):
+        name, dec, reviews, judge = j["name"], j["dec"], j["reviews"], j["judge"]
+        owner_map[name] = j["owner"]
         judge_map[name] = judge
         if judge is None:
             abstained.append({"key": name, "status": dec.status, "reasons": list(dec.reasons)})
-        rows.append({"set": name, "owner": owner["candidate"], "judge": judge, "status": dec.status,
+        rows.append({"set": name, "owner": j["owner"], "judge": judge, "status": dec.status,
                      "margin": dec.margin, "scores": dec.scores, "reviewers": [r["reviewer"] for r in reviews],
                      "reasons": list(dec.reasons)})
     result = agreement(owner_map, judge_map)
