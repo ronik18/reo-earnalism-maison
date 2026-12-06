@@ -24,7 +24,7 @@ A scope is exactly one of `--job` or `--film` with `--shot`; `--apply` and `--re
 | Path | What |
 | --- | --- |
 | `stills-<job>/<key>/` or `film-<NN>-<scene>-<n>/` | one folder per still key (a key with two or more eligible candidates) or per clip shot |
-| `request.json` | schema `eav.choose-request/1`: labels A, B, C (shuffled), rubric, scale, `evidence_below`, sheets, the shot's words-only context. No gate level, motion note, candidate key, file name or hash |
+| `request.json` | schema `eav.choose-request/1`: labels A, B, C (shuffled), rubric, scale, `evidence_below`, sheets, the shot's words-only context, and `bindings_sha256`, an opaque digest of the label-to-file-hash map and of `labels.private.json`. No gate level, motion note, candidate key, file name or file hash |
 | `sheets/<label>.png` | one sheet per label: a still, or per-segment frame strips plus the frames around each join, first and last frame |
 | `labels.private.json`, `hashes.private.json` | label to candidate key, the ineligible candidates, the file hashes. Reviewers never read them |
 | `choose-review-NN-<reviewer>.json` | one review per reviewer, schema `eav.choose-review/1` (the brief gives the exact fields) |
@@ -32,20 +32,26 @@ A scope is exactly one of `--job` or `--film` with `--shot`; `--apply` and `--re
 | `choose-state.json` | written by `--backtest`: `stills_apply_enabled`, `backtest_rate`, `n`, `policy_version` |
 | `backtest/` | the backtest's blind requests (`<job>/<key>/`) and its `report.json` |
 
-A request is written again only when a candidate file or the context changed; reviews written for an older request are renamed
-`.stale` and never read. `--apply` re-hashes every candidate first: a changed file or request refuses the whole apply and
-nothing is written, recorded or logged.
+A request is written again only when a candidate file, the label map, the ineligible list or the context changed (all of them are inside
+`request_sha256` through `bindings_sha256`, so a candidate replaced under the same name changes the request); reviews written for an older
+request are renamed `.stale` and never read. `--apply` re-hashes every candidate and the private files first: a changed file, a hand-edited
+label map or a changed request refuses the whole apply and nothing is written, recorded or logged.
 
 ## Eligibility and statuses
 
-Machine evidence decides who may be picked. A candidate with a certain fail (gate `fail`, motion gate `pass: false`, red
-`facegate` or `identitygate`) is ineligible and can never win. A candidate that needs review (gate review, motion `needs_review`,
-amber face or identity) stays eligible: if it wins, the pick is recorded with `--override KEY=reason`, the reason carrying the gate's note and what
-the reviewers cited about it. `--override-fail` is never used.
+Machine evidence decides who may be picked, read from three places and the worst level wins: the still gate or the clip's motion gate
+(`<stem>.gate.json`, `<stem>.motion.json`), the face and eye gate (`<stem>.face.json` beside the file, written by `facegate`) and the identity
+gate (`qc/identity/<scene>.json`, found by the file's sha256 in a shot's media rows; the gate runs on the assembled cut, so most candidates are
+not covered). A candidate with a certain fail (gate `fail`, motion `pass: false`, red face, identity `fail`) is ineligible and can never win. A
+candidate that needs review (gate review, motion `needs_review`, amber face, identity `review`, or any sidecar that is unreadable, not a
+verdict, or recorded for another file by its sha256) stays eligible: if it wins a comparison, the pick needs a reviewer's written evidence
+about it (below) and is recorded with `--override KEY=reason`, the reason carrying the gate's note and what the reviewers cited. A face or
+identity gate that never ran says nothing. A lone eligible candidate that needs review is not recorded: it goes to the owner (`needs_owner`),
+because nobody compared it with anything. `--override-fail` is never used.
 
 | Status | Meaning | Recorded |
 | --- | --- | --- |
-| `only_eligible` | one eligible candidate, no review needed | yes (stills: only if enabled) |
+| `only_eligible` | one eligible candidate with a clean or absent gate verdict, no review needed | yes (stills: only if enabled) |
 | `no_pick_redo` | every candidate is a certain fail; redo the shot (`lessons.md`) | no, no report |
 | `pick` | the decision rule holds | yes (stills: only if enabled) |
 | `needs_owner` | any condition below failed; the reason is printed with the comparison sheets | no |
@@ -54,7 +60,10 @@ the reviewers cited about it. `--override-fail` is never used.
 
 A pick needs all of: at least `min_reviewers` (2) reviews with role `critic` (a devil's advocate never counts); all critics name
 the same winner; that winner is the weighted-score leader of the critics' mean scores and eligible; no critic and no advocate
-scored it under `min_dimension` (2) on any dimension, with evidence; the lead over the runner-up is at least `margin` (0.4). Weights:
+scored it under `min_dimension` (2) on any dimension, with evidence; the lead over the runner-up is at least `margin` (0.4); at least one
+review has role `devils_advocate` (without one, `--apply` waits for it); and when the winner's gate says review, a critic or the advocate
+wrote evidence about the winner (the request is blind, so the reviewers do not see the gate's note: the recorded reason joins it to
+what they wrote). Weights:
 composition 0.20, anatomy 0.25, period 0.20, identity 0.15, motion 0.10, story 0.10 (stills drop `motion` and the rest are
 renormalised). Scores are whole numbers 0 to 4 and any score under 3 needs evidence. Reviewer names must differ; reviews must all
 answer one request. A key with no reviews yet is reported as waiting and left alone.
@@ -67,7 +76,7 @@ and `.agents/skills/earnalism-audiovisual/references/`: mirror it to both and co
 
 1. Request: run `choose` for the scope. It prints a `Next:` line naming the folder. Root hands each reviewer
    `references/briefs/choose.md` and the request folder only; at least two critics and one devil's advocate write
-   `choose-review-NN-<reviewer>.json` there.
+   `choose-review-NN-<reviewer>.json` there (a pick without an advocate waits for one).
 2. `--apply`. **Clips** are recorded from the start (into `<root>/film/film-NN/clip-picks.json` as `"<scene>/<n>": "<take key>"`, with
    provenance in `clip-picks.provenance.json`). **Stills** are a recommendation only: `choose` stills apply stays disabled until
    `choose --backtest` writes `choose/choose-state.json` with `stills_apply_enabled: true`. That needs the judge to agree with
@@ -76,7 +85,10 @@ and `.agents/skills/earnalism-audiovisual/references/`: mirror it to both and co
    disabled and the comparison is printed; record it by hand with `pick --choices` or run the backtest. A judge that names no
    winner counts as a disagreement. Run `--backtest` once to write the backtest requests, have them reviewed, run it again to
    compare; any earlier report and state are renamed `.stale` while sets still lack reviews.
-3. Every autonomous pick is logged in `<title root>/decisions.jsonl` (kind `pick`, `decided_by: root-autonomous`, with the scope,
+3. Spot audit (the first film only; the design spec's default, no gate): one in four of that film's autonomous clip picks goes to the owner
+   as a one-line glance (winner, margin, sheet path). Clip `--apply` prints a reminder with the running count and says when the fourth is due;
+   root sends it and carries on, nothing is held. The rate is reviewed after the film's retro and drops to none when the overrule rate is low.
+4. Every autonomous pick is logged in `<title root>/decisions.jsonl` (kind `pick`, `decided_by: root-autonomous`, with the scope,
    status, winner, margin, scores, reviewers, policy version and report path). The stills pick file and the clip provenance carry the same
    author.
 
@@ -114,7 +126,7 @@ becomes a `lessons.md` line or a `shotlint` advice code.
 ## Bounded tuning (`software/eav/policy_tune.py`, run only by `evolve`)
 
 There is no tune command. `propose` reads the ledger and the policy; `accept` returns the next policy. Hard limits in code, which the
-policy file's own `bounds` can only narrow: `margin` 0.2 to 1.0, `min_dimension` 2 to 3, each weight 0.05 to 0.40, `min_reviewers` at
+policy file's own `bounds` can only narrow (`choose_policy` also refuses a file that widens them or sets `min_reviewers` under 2): `margin` 0.2 to 1.0, `min_dimension` 2 to 3, each weight 0.05 to 0.40, `min_reviewers` at
 least 2 (a policy below that is refused, not tuned around). Tuning only tightens: it never lowers `margin` or `min_dimension`.
 
 | Evidence (judged rows only) | Change, one step |
@@ -152,18 +164,22 @@ It stops with exactly one of these, printed with a `Next:` line. Exit code 0 onl
 | `no_progress` | two judged rounds in a row without gain (fewer open blocker and major findings; the film score breaks a tie) | root reads the critique report: the fix route is not working |
 | `over_reserve_or_cap` | orchestrate exited 3, or the critique stopped on a cap | the owner decides the spend; nothing was built |
 | `needs_owner` | a Colab batch was handed over, or the critique stopped needing the owner | the owner runs the Colab prompt and imports it |
-| `needs_root` | a Modal request was filed and waits, orchestrate failed, or critique-loop failed or left its report unchanged | root pushes the Modal request or reads the notes |
+| `needs_root` | a Modal request was filed and waits, a pick waits (a stills pick the owner has not made, or a clip shot with several takes and no pick), orchestrate failed, or critique-loop failed or wrote no new critique round | root pushes the Modal request, runs the `choose` scopes the note names, or reads the notes |
 
 Rounds that only waited (a handover, a filed Modal request, a failed critique) are not counted as judged rounds and are not flat. A critique-loop
-exit of 0, 2 or 3 is a normal stop; any other exit, or a critique report that did not change, is `needs_root` and is never scored.
+exit of 0, 2 or 3 is a normal stop; any other exit, or a critique-loop that wrote no new critique round and left its report unchanged, is `needs_root` and is never scored
+(a rerun that changes nothing but did run a round is scored, and is flat). A pick that waits is never critiqued unpicked: evolve stops `needs_root`, names each pending
+`choose --root R --job JOB` or `choose --root R --film N --shot SCENE/n` in the notes and the `Next:` line, and root runs it (reviews, then `--apply`) before running `evolve` again.
 
 State is `<title root>/evolve/state.json` (schema `eav.evolve-state/2`), one entry per film under `films`; other films' entries are kept. It is
-written after every round and survives restarts: run `evolve` again after the owner's Colab run or root's Modal push and it resumes with the
+written at the start and after every round and survives restarts (if a crash lost the write after a policy was saved, the next start sees the policy file at a newer
+version than the state's `policy_seen` and restores the mirror reminder; the tooling row is logged before the policy is saved): run `evolve` again after the owner's Colab run or root's Modal push and it resumes with the
 rounds, flat count and Colab prompt it had. A damaged, old-shape or invalid entry starts fresh and says so in its notes.
 
-Only three argv shapes are ever issued: `orchestrate --root R --run`, `critique-loop --root R --film N --max-rounds 2`, `retro --root R --film N`.
-The check is an exact shape match, so every owner-only command or flag (`--override-fail`, `--approve`, `packaging-pick`, `review`,
-`make-quote`, `make-confirm`, and every spend or provider command) fails it before anything runs.
+Only three argv shapes are ever issued by evolve itself: `orchestrate --root R --run`, `critique-loop --root R --film N --max-rounds 2`, `retro --root R --film N`.
+The check is an exact shape match on those three, so an owner-only command or flag (`--override-fail`, `--approve`, `packaging-pick`, `review`,
+`make-quote`, `make-confirm`, a spend or provider command) cannot be issued by evolve. It does not widen or narrow what `orchestrate` and
+`critique-loop` run inside their own steps: each keeps its own allow-list (orchestrate's step table, critique's `CRITIQUE_ALLOWED`).
 
 Mirror rule: when a policy change is accepted, `evolve` has already rewritten `skills/earnalism-audiovisual/references/choose-policy.json`. Nothing
 copies it. Copy it by hand to `.agents/skills/earnalism-audiovisual/references/choose-policy.json`, commit both together, then rerun

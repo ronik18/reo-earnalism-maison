@@ -71,7 +71,7 @@ def rows(root):
     return [json.loads(x) for x in p.read_text().splitlines()] if p.is_file() else []
 
 
-def review(scope_dir, nn, who, role="critic", best=None, flat=None):
+def review(scope_dir, nn, who, role="critic", best=None, flat=None, cite=None):
     """The fake reviewer: reads request.json and the private label map (a real reviewer sees only the sheets)."""
     req = json.loads((scope_dir / "request.json").read_text())
     priv = json.loads((scope_dir / "labels.private.json").read_text())["labels"]
@@ -81,15 +81,17 @@ def review(scope_dir, nn, who, role="critic", best=None, flat=None):
               for lab in req["labels"]}
     doc = {"schema": "eav.choose-review/1", "request_sha256": req["request_sha256"], "scope": req["scope"],
            "reviewer": who, "role": role, "winner": by_key[best] if best else req["labels"][0], "scores": scores,
-           "evidence": {}, "runner_up_wins_if": "the runner-up reads clearer at film size" if role != "critic" else ""}
+           "evidence": {by_key[best]: {"anatomy": cite}} if cite and best else {}, "runner_up_wins_if": "the runner-up reads clearer at film size" if role != "critic" else ""}
     path = scope_dir / f"choose-review-{nn:02d}-{who}.json"
     path.write_text(json.dumps(doc))
     return path
 
 
-def two_critics(scope_dir, best):
-    review(scope_dir, 1, "ada", best=best)
+def two_critics(scope_dir, best, cite=None):
+    """Two critics and the devil's advocate a pick needs; `cite`: ada's written look at the winner."""
+    review(scope_dir, 1, "ada", best=best, cite=cite)
     review(scope_dir, 2, "bo", best=best)
+    review(scope_dir, 3, "cy", role="devils_advocate", best=best)
 
 
 # --- stills --------------------------------------------------------------------------------------
@@ -117,7 +119,7 @@ def test_choose_writes_request_then_apply_records_pick(tmp_path, capsys):
     assert report["applied"]["recorded"] is True and report["reviewers"][0]["reviewer"] == "ada"
     assert {c["key"] for c in report["candidates"]} == {"1", "2", "3"}
     (row,) = rows(tmp_path)
-    assert row["scope"] == f"stills-{JOB}/{KEY}" and row["reviewers"] == ["ada", "bo"] and row["winner"] == "2"
+    assert row["scope"] == f"stills-{JOB}/{KEY}" and row["reviewers"] == ["ada", "bo", "cy"] and row["winner"] == "2"
     assert row["policy_version"] == 1 and row["report"] == f"choose/stills-{JOB}/{KEY}/report.json"
     assert "Next:" in out
 
@@ -147,6 +149,7 @@ def test_apply_needs_owner_records_nothing_and_prints_sheet_path(tmp_path, capsy
     scope = stills_scope(tmp_path)
     review(scope, 1, "ada", flat=3)
     review(scope, 2, "bo", flat=3)
+    review(scope, 3, "cy", role="devils_advocate", flat=3)
     rc, out = run(capsys, "--root", tmp_path, "--job", JOB, "--apply")
     assert rc == 0
     assert picks(tmp_path) == [] and rows(tmp_path) == []
@@ -273,11 +276,53 @@ def test_review_gate_winner_is_recorded_with_an_override_reason(tmp_path, capsys
     (tmp_path / "gate-calibration.json").write_text("{}")     # calibrated: a review verdict needs an override
     gate(tmp_path, JOB, KEY, 2, REVIEW)
     run(capsys, "--root", tmp_path, "--job", JOB)
-    two_critics(stills_scope(tmp_path), best="2")
+    two_critics(stills_scope(tmp_path), best="2", cite="the profile reads fine: the far eye is hidden by the nose")
     rc, out = run(capsys, "--root", tmp_path, "--job", JOB, "--apply")
     assert rc == 0, out
     over = pick_doc(tmp_path)["overrides"][KEY]
     assert over["candidate"] == 2 and "pick judge" in over["reason"] and "profile face" in over["reason"]
+    assert "far eye is hidden" in over["reason"]
+
+
+def test_review_gate_winner_without_reviewer_evidence_goes_to_the_owner(tmp_path, capsys):
+    make_job(tmp_path)
+    enable_stills(tmp_path)
+    (tmp_path / "gate-calibration.json").write_text("{}")
+    gate(tmp_path, JOB, KEY, 2, REVIEW)
+    run(capsys, "--root", tmp_path, "--job", JOB)
+    two_critics(stills_scope(tmp_path), best="2")                    # no reviewer wrote a word about the gate's concern
+    rc, out = run(capsys, "--root", tmp_path, "--job", JOB, "--apply")
+    assert rc == 0 and "needs_owner" in out and "no reviewer gave evidence" in out
+    assert picks(tmp_path) == [] and rows(tmp_path) == []
+
+
+def test_a_pick_without_a_devils_advocate_waits_for_one(tmp_path, capsys):
+    make_job(tmp_path)
+    enable_stills(tmp_path)
+    run(capsys, "--root", tmp_path, "--job", JOB)
+    review(stills_scope(tmp_path), 1, "ada", best="2")
+    review(stills_scope(tmp_path), 2, "bo", best="2")
+    rc, out = run(capsys, "--root", tmp_path, "--job", JOB, "--apply")
+    assert rc == 2 and "devil's advocate" in out and picks(tmp_path) == [] and rows(tmp_path) == []
+    review(stills_scope(tmp_path), 3, "cy", role="devils_advocate", best="2")
+    rc, out = run(capsys, "--root", tmp_path, "--job", JOB, "--apply")
+    assert rc == 0 and len(picks(tmp_path)) == 1
+
+
+def test_a_lone_eligible_candidate_that_needs_review_goes_to_the_owner_not_an_override(tmp_path, capsys):
+    make_job(tmp_path)
+    enable_stills(tmp_path)
+    (tmp_path / "gate-calibration.json").write_text("{}")
+    gate(tmp_path, JOB, KEY, 1, FAIL)
+    gate(tmp_path, JOB, KEY, 3, FAIL)
+    gate(tmp_path, JOB, KEY, 2, REVIEW)
+    rc, out = run(capsys, "--root", tmp_path, "--job", JOB)
+    assert rc == 0 and "needs review" in out and "the owner decides" in out
+    assert not (stills_scope(tmp_path) / "request.json").exists()
+    rc, out = run(capsys, "--root", tmp_path, "--job", JOB, "--apply")
+    assert "needs_owner" in out and "profile face" in out
+    assert picks(tmp_path) == [] and rows(tmp_path) == []
+    assert "Next: the owner decides" in out
 
 
 def test_apply_twice_is_idempotent(tmp_path, capsys):
@@ -341,7 +386,7 @@ def test_rewriting_a_changed_request_parks_the_old_reviews(tmp_path, capsys):
     before = (scope / "request.json").read_text()
     rc, out = run(capsys, "--root", tmp_path, "--job", JOB)
     assert (scope / "request.json").read_text() == before and "current" in out      # same files: nothing rewritten
-    assert len(list(scope.glob("choose-review-*.json"))) == 2
+    assert len(list(scope.glob("choose-review-*.json"))) == 3
     plan = tmp_path / "film" / "film-01" / "shots"
     plan.mkdir(parents=True)
     (plan / "s1.json").write_text(json.dumps({"scene_id": "s1", "spine": "new", "shots": [
@@ -350,7 +395,7 @@ def test_rewriting_a_changed_request_parks_the_old_reviews(tmp_path, capsys):
     run(capsys, "--root", tmp_path, "--job", JOB)
     assert (scope / "request.json").read_text() != before
     assert list(scope.glob("choose-review-*.json")) == []
-    assert len(list(scope.glob("choose-review-*.json.stale*"))) == 2
+    assert len(list(scope.glob("choose-review-*.json.stale*"))) == 3
 
 
 # --- clips ---------------------------------------------------------------------------------------
@@ -416,14 +461,14 @@ def test_clip_request_then_apply_records_a_root_clip_pick(tmp_path, capsys):
     prov = json.loads((tmp_path / "film" / "film-01" / "clip-picks.provenance.json").read_text())
     assert prov["sc1/1"][-1]["decided_by"] == "root-autonomous"
     (row,) = rows(tmp_path)
-    assert row["scope"] == "film-01-sc1-1" and row["winner"] == "sc1-2-c1" and row["reviewers"] == ["ada", "bo"]
+    assert row["scope"] == "film-01-sc1-1" and row["winner"] == "sc1-2-c1" and row["reviewers"] == ["ada", "bo", "cy"]
     assert json.loads((scope / "report.json").read_text())["applied"]["recorded"] is True
 
 
 def test_clip_apply_passes_the_winners_gate_level(tmp_path, capsys, monkeypatch):
     make_film(tmp_path, TAKES, motion={"sc1-2": {"pass": True, "needs_review": True, "notes": ["slight stutter"]}})
     run(capsys, "--root", tmp_path, *CLIP)
-    two_critics(clip_scope(tmp_path), best="sc1-2-c1")
+    two_critics(clip_scope(tmp_path), best="sc1-2-c1", cite="a slight stutter at the join, hidden by the cut")
     seen = {}
     real = choose_apply.apply_clip
 
@@ -524,3 +569,40 @@ def test_unknown_job_stops(tmp_path, capsys):
     make_job(tmp_path)
     rc, out = run(capsys, "--root", tmp_path, "--job", "nope")
     assert rc == 2 and out.startswith("STOP:")
+
+
+def test_a_changed_candidate_under_the_same_name_parks_the_old_reviews(tmp_path, capsys):
+    make_job(tmp_path)
+    run(capsys, "--root", tmp_path, "--job", JOB)
+    scope = stills_scope(tmp_path)
+    two_critics(scope, best="2")
+    before = (scope / "request.json").read_text()
+    Image.new("RGB", (16, 16), (250, 3, 3)).save(tmp_path / "stills" / JOB / f"{KEY}--c2.png")   # same name, new pixels
+    rc, out = run(capsys, "--root", tmp_path, "--job", JOB)
+    assert rc == 0 and "parked" in out
+    assert (scope / "request.json").read_text() != before
+    assert list(scope.glob("choose-review-*.json")) == []
+    assert len(list(scope.glob("choose-review-*.json.stale*"))) == 3
+    enable_stills(tmp_path)
+    rc, out = run(capsys, "--root", tmp_path, "--job", JOB, "--apply")
+    assert picks(tmp_path) == [] and "nothing to apply yet" in out
+
+
+def test_clip_apply_prints_the_spot_audit_reminder_and_holds_nothing(tmp_path, capsys):
+    make_film(tmp_path, TAKES)
+    run(capsys, "--root", tmp_path, *CLIP)
+    two_critics(clip_scope(tmp_path), best="sc1-2-c1")
+    rc, out = run(capsys, "--root", tmp_path, *CLIP, "--apply")
+    assert rc == 0 and clip_picks(tmp_path) == {"sc1/1": "sc1-2-c1"}
+    (line,) = [ln for ln in out.splitlines() if ln.startswith("Spot audit")]
+    assert "clip pick 1 of film-01" in line and "every 4th" in line and "due" not in line and "Nothing is held" in line
+    rc, out = run(capsys, "--root", tmp_path, *CLIP, "--apply")                # applying twice records nothing new
+    assert "Spot audit" not in out
+
+
+def test_the_fourth_clip_pick_is_due_for_the_owner(tmp_path):
+    for i in range(4):
+        choose_apply._append_row(tmp_path, {"kind": "pick", "decided_by": "root-autonomous", "scope": f"film-01-sc{i}-1"})
+    choose_apply._append_row(tmp_path, {"kind": "pick", "decided_by": "root-autonomous", "scope": "film-02-sc1-1"})
+    line = choose_run._spot_audit_line(tmp_path, "film-01-sc3-1")
+    assert "pick 4 of film-01" in line and "this one is due" in line

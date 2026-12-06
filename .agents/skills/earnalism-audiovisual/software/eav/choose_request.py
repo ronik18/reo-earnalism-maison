@@ -3,7 +3,9 @@
 A reviewer sees only labels A, B, C..., the sheets (one PNG per label), the rubric and the shot's context. No gate
 level, motion note, candidate key, file name or hash appears in `request.json`. The mapping label -> candidate key
 (and the ineligible candidates) is in `labels.private.json`, and the per-label file hashes in `hashes.private.json`;
-neither is referenced from the request. `verify_request` re-hashes the files before an answer is applied.
+neither is referenced from the request. The request does carry `bindings_sha256`, an opaque digest over the label ->
+file-hash map and the exact bytes of labels.private.json, inside `request_sha256`: a changed candidate file, label map or
+private file changes the request, so old reviews are parked. `verify_request` re-hashes the files before an answer is applied.
 
 ffmpeg is reached only through an injected `runner(cmd) -> None` (default: subprocess.run(check=True)) and the clip
 length through an injected `probe(path) -> seconds` (default: ffprobe), so tests run with fakes. Imports nothing
@@ -61,6 +63,14 @@ def _canonical(doc: dict) -> bytes:
 
 def _request_sha256(doc: dict) -> str:
     return hashlib.sha256(_canonical({k: v for k, v in doc.items() if k != "request_sha256"})).hexdigest()
+
+
+def _bindings_sha256(hashes_labels: dict, private_bytes: bytes) -> str:
+    """The opaque digest that binds a request to what it shows: sha256 over the sorted label -> {path: file sha256}
+    map plus the sha256 of labels.private.json exactly as written (so the key mapping and the ineligible list are
+    covered too). It is a one-way hash of data a reviewer never sees, so it reveals no key, path or file hash."""
+    return hashlib.sha256(_canonical({"files": hashes_labels,
+                                      "private": hashlib.sha256(private_bytes).hexdigest()})).hexdigest()
 
 
 def _atomic(p: Path, data: bytes) -> None:
@@ -235,10 +245,13 @@ def _write_staged(scope_dir, staging, scope, kind, candidates, context, policy, 
         hashes[label] = dict(cand.sha256)
 
     ineligible = [{"key": c.key, "level": c.level, "why": c.why} for c in candidates if not c.eligible]
+    private = _dump({"schema": PRIVATE_SCHEMA, "scope": scope, "kind": kind, "labels": label_key,
+                     "ineligible": ineligible})
     doc = {"schema": REQUEST_SCHEMA, "scope": scope, "kind": kind,
            "rubric": {dim: MEANINGS[dim] for dim in weights},
            "scale": list(policy["scale"]), "evidence_below": policy["evidence_below"],
-           "labels": labels, "sheets": sheets, "context": context}
+           "labels": labels, "sheets": sheets, "context": context,
+           "bindings_sha256": _bindings_sha256(hashes, private)}     # inside the hash: a changed file or key changes the request
     doc["request_sha256"] = _request_sha256(doc)
     # Everything is rendered; now swap. The old sheets are parked, restored if the swap fails, dropped otherwise.
     sheets_dir, parked = scope_dir / "sheets", scope_dir / ".sheets-old"
@@ -247,8 +260,7 @@ def _write_staged(scope_dir, staging, scope, kind, candidates, context, policy, 
         os.replace(sheets_dir, parked)
     try:
         os.replace(staging, sheets_dir)
-        _atomic(scope_dir / "labels.private.json", _dump(
-            {"schema": PRIVATE_SCHEMA, "scope": scope, "kind": kind, "labels": label_key, "ineligible": ineligible}))
+        _atomic(scope_dir / "labels.private.json", private)
         _atomic(scope_dir / "hashes.private.json", _dump({"schema": HASHES_SCHEMA, "labels": hashes}))
         path = scope_dir / "request.json"
         _atomic(path, _dump(doc))
@@ -275,6 +287,11 @@ def verify_request(scope_dir: Path, candidates: list) -> None:
     request = load("request.json")
     if not isinstance(request, dict) or request.get("request_sha256") != _request_sha256(request):
         raise StaleRequest("request.json changed after it was written; write the request again")
+    try:
+        private_bytes = (scope_dir / "labels.private.json").read_bytes()
+    except OSError as e:
+        raise StaleRequest(f"{scope_dir / 'labels.private.json'} cannot be read ({type(e).__name__}); "
+                           "write the request again") from e
     label_key = load("labels.private.json").get("labels")
     recorded = load("hashes.private.json").get("labels")
     if not isinstance(label_key, dict) or not isinstance(recorded, dict) or not label_key:
@@ -282,6 +299,10 @@ def verify_request(scope_dir: Path, candidates: list) -> None:
     # the private files are authoritative: the request's own label list must agree with them exactly
     if not (set(request.get("labels") or []) == set(label_key) == set(recorded)):
         raise StaleRequest("request.json and the private label files disagree on the labels; write the request again")
+    if not isinstance(request.get("bindings_sha256"), str) or \
+            request["bindings_sha256"] != _bindings_sha256(recorded, private_bytes):
+        raise StaleRequest("the private label files changed after the request was written (the label-to-candidate "
+                           "map, the ineligible list or the recorded file hashes); write the request again")
     by_key = {c.key: c for c in candidates}
     for label in sorted(label_key):
         cand = by_key.get(label_key.get(label))

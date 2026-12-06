@@ -9,8 +9,10 @@ score breaking a tie; two rounds without gain stop it. Target = FILM_QUALITY_MIN
 <root>/evolve/state.json, {"films": {"<film>": {...}}} (other films' entries are kept), written atomically after every
 round and resumed on restart; a damaged, old-shape or invalid entry starts fresh with a note. Only the three argv shapes
 in TEMPLATES are ever issued. Modal filing within caps is orchestrate's existing route and evolve never pushes: a filed
-request that waits stops the round as needs_root (root pushes it), uncounted. A critique report that did not change, or a
-critique-loop that failed, is never scored. `met` is a measured state and approves nothing: the owner's watch (G5) stays."""
+request that waits stops the round as needs_root (root pushes it), uncounted; so does a pick that waits (a stills pick
+the owner has not made, or a clip shot with several takes and no pick): the note and the `Next:` line name the `choose`
+scopes root runs first, and the film is not critiqued unpicked. A critique-loop that failed, or that wrote no new critique
+round and left its report unchanged, is never scored; a rerun that changed nothing but did run a round is scored. `met` is a measured state and approves nothing: the owner's watch (G5) stays."""
 import hashlib, json, math, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
@@ -33,6 +35,9 @@ CRITIQUE_EXIT = (0, 2, 3)                                  # critique.EXIT's val
 CRITIQUE_STOPS = {"needs_owner": "needs_owner", "needs_root": "needs_root", "needs_operator": "needs_root",
                   "over_reserve_or_cap": "over_reserve_or_cap"}
 _COLAB = re.compile(r"Colab batch prompt for the owner: (\S+)|Colab batch (\S+) handed over")
+_PICK_WAIT = re.compile(r"^(\S+) stills_pick \(waiting on owner\): (.*)$", re.M)      # orchestrate.status_lines
+_STILLS_DIR = re.compile(r"stills/([^/\s,)]+)/")
+_CLIP_WAIT = re.compile(r"^(\S+) \w+ \(waiting on \w+\): .*clip-picks\.json", re.M)
 _MODAL = re.compile(r"Modal request (\S+) is (?:requested|running) \(the modal-jobs workflow")
 POLICY_MIRROR = ("mirror skills/earnalism-audiovisual/references/choose-policy.json to .agents/skills/earnalism-audiovisual/"
                  "references/choose-policy.json, commit both together, then rerun choose --backtest (it makes choose-state "
@@ -80,14 +85,30 @@ def _atomic(path: Path, doc) -> None:
 
 
 def _fresh(film, note=None) -> dict:
-    return {"film": film, "rounds": [], "flat": 0, "stop": None, "prompt": None, "requests": [], "baseline": None,
-            "policy_version": None, "notes": [note] if note else []}
+    return {"film": film, "rounds": [], "flat": 0, "stop": None, "prompt": None, "requests": [], "picks": [],
+            "baseline": None, "policy_version": None, "policy_seen": None, "notes": [note] if note else []}
+
+
+def _num_or_none(v) -> bool:
+    return v is None or (isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v))
+
+
+def _strings(v) -> bool:
+    return isinstance(v, list) and all(isinstance(x, str) for x in v)
 
 
 def _valid(fs, film) -> bool:
-    return (isinstance(fs, dict) and fs.get("film") == film and isinstance(fs.get("notes"), list)
+    """An entry that can be resumed: right types everywhere the loop reads (a hand-edited null starts fresh)."""
+    if not (isinstance(fs, dict) and fs.get("film") == film and isinstance(fs.get("notes"), list)
             and isinstance(fs.get("flat"), int) and not isinstance(fs.get("flat"), bool) and isinstance(fs.get("rounds"), list)
-            and all(isinstance(r, dict) and all(k in r for k in ("n", "open", "score", "gain", "stop")) for r in fs["rounds"]))
+            and all(isinstance(r, dict) and all(k in r for k in ("n", "open", "score", "gain", "stop")) for r in fs["rounds"])):
+        return False
+    if not (_strings(fs.get("requests", [])) and _strings(fs.get("picks", []))):
+        return False
+    base = fs.get("baseline")       # None only before the first round; a started film always has its baseline
+    if base is None:
+        return not fs["rounds"]
+    return isinstance(base, dict) and _num_or_none(base.get("open")) and _num_or_none(base.get("score"))
 
 
 def load_state(root, film) -> tuple:
@@ -107,6 +128,7 @@ def load_state(root, film) -> tuple:
     if fs is None or not _valid(fs, film):
         fs = _fresh(film, note or (None if fs is None else "state of this film damaged; started fresh"))
     fs.setdefault("prompt", None), fs.setdefault("requests", []), fs.setdefault("policy_version", None)
+    fs.setdefault("picks", []), fs.setdefault("policy_seen", None)
     doc["films"][str(film)] = fs
     return doc, fs
 
@@ -161,6 +183,44 @@ def waiting_requests(root, text) -> list:
     return sorted(set(found))
 
 
+def pending_picks(root, film, text) -> list:
+    """The `choose` commands root runs before this film can be built further, from orchestrate's own status lines: a
+    stills pick that waits on the owner (one `--job` per stills folder it names), and a scene whose clip shots have
+    several takes and no entry in clip-picks.json (one `--film N --shot SCENE/n` per such shot; the scene alone when the
+    shots cannot be read)."""
+    root, base, out = Path(root), f"choose --root {Path(root)}", []
+    for m in _PICK_WAIT.finditer(text):
+        out += [f"{base} --job {job}" for job in _STILLS_DIR.findall(m.group(2))] or [
+            f"{base} --job <the stills job of scene {m.group(1)}>"]
+    scenes = sorted({m.group(1) for m in _CLIP_WAIT.finditer(text)})
+    if scenes:
+        shots = _unpicked_shots(root, film, scenes)
+        out += [f"{base} --film {int(film)} --shot {sid}/{n}" for sid, n in shots] or [
+            f"{base} --film {int(film)} --shot {sid}/<n>" for sid in scenes]
+    return list(dict.fromkeys(out))
+
+
+def _unpicked_shots(root, film, scenes) -> list:
+    """[(scene, shot)] of the given scenes whose imported takes are several and not named in clip-picks.json."""
+    try:
+        from eav import cli
+        target = f"film-{int(film):02d}"
+        items = [c["item"] for c in cli._film_clip_items(Record.load(root), target).values()]
+        picked = json.loads((root / "film" / target / "clip-picks.json").read_text("utf-8")) \
+            if (root / "film" / target / "clip-picks.json").is_file() else {}
+        out = []
+        for sid in scenes:
+            mine = [i for i in items if str(i.get("key", "")).startswith(sid + "-") and isinstance(i.get("shot"), int)]
+            for n in sorted({i["shot"] for i in mine}):
+                chain = [i for i in mine if i["shot"] == n]
+                continued = {i["continue_from"] for i in chain if i.get("continue_from")}
+                if len([i for i in chain if i["key"] not in continued]) > 1 and f"{sid}/{n}" not in (picked or {}):
+                    out.append((sid, n))
+        return out
+    except Exception:       # a root evolve cannot read this way: the caller names the scene instead
+        return []
+
+
 # --- tuning --------------------------------------------------------------------------------------
 def default_backtest(root, note=lambda _: None):
     """policy -> agreement rate of the judge with the owner's recorded stills picks (choose_backtest.judge_sets over the
@@ -183,8 +243,9 @@ def default_backtest(root, note=lambda _: None):
 
 
 def _tune(root, state, backtest, policy_path) -> None:
-    """Accept at most one bounded change per round, only when the backtest does not get worse; persist the policy
-    (choose_policy.save_policy) and its `decide.py --kind tooling` row (decisions.jsonl)."""
+    """Accept at most one bounded change per round, only when the backtest does not get worse; log its `decide.py --kind
+    tooling` row (decisions.jsonl) and then persist the policy (choose_policy.save_policy). evolve() reconciles the
+    version on the next start when a crash lost the state write between the save and the end of the round."""
     from eav import choose_apply, learn_ledger, policy_tune
     note = state["notes"].append
     try:
@@ -199,8 +260,8 @@ def _tune(root, state, backtest, policy_path) -> None:
         new = policy_tune.accept(change, policy, before, after) if after is not None else None
         if new is None:
             return note(f"{change['field']}: not accepted, the backtest could not be re-run")
-        choose_policy.save_policy(new, policy_path)
-        choose_apply._append_row(root, policy_tune.tooling_row(change, policy, new, before, after))
+        choose_apply._append_row(root, policy_tune.tooling_row(change, policy, new, before, after))   # logged first: a crash
+        choose_policy.save_policy(new, policy_path)               # after the save can never leave an unlogged change
         state["policy_version"] = new["version"]
         note(f"policy version {policy['version']} -> {new['version']}: {change['field']} {change['old']} -> {change['new']}; "
              + POLICY_MIRROR)
@@ -221,23 +282,31 @@ def run_round(rec, film, runner, state, *, backtest=None, policy_path=None) -> d
     state["rounds"].append(rnd)
     code, text = _call(runner, ["orchestrate", "--root", root, "--run"])
     colab, modal, state["requests"] = _COLAB.search(text), waiting_requests(root, text), []
+    picks = [] if colab or code == 3 or modal else pending_picks(root, film, text)
+    state["picks"] = picks
     if colab:
         state["prompt"], rnd["stop"] = colab.group(1) or colab.group(2), "needs_owner"
     elif code == 3:
         rnd["stop"] = "over_reserve_or_cap"
     elif modal:
         state["requests"], rnd["stop"] = modal, "needs_root"
-    elif code:
+    elif picks or code:
         rnd["stop"] = "needs_root"
     if rnd["stop"]:
         notes.append(f"round {n}: orchestrate stopped it ({rnd['stop']}; exit {code}): "
-                     + (f"Modal request(s) wait, root pushes {', '.join(modal)}" if modal else (text.strip().splitlines() or [''])[-1][:160]))
+                     + (f"Modal request(s) wait, root pushes {', '.join(modal)}" if modal else
+                        f"a pick waits, root runs {'; '.join(picks)} (then the reviews and --apply)" if picks else
+                        (text.strip().splitlines() or [''])[-1][:160]))
         return rnd
-    before = _sig(root / REPORT)
+    before, events = _sig(root / REPORT), _critique_events(root, film)
     code, _ = _call(runner, ["critique-loop", "--root", root, "--film", film, "--max-rounds", 2])    # 2: one fix round, then re-critique
-    if code not in CRITIQUE_EXIT or _sig(root / REPORT) == before:
-        notes.append(f"round {n}: critique-loop exited {code} and left {'no' if before is None else 'the old'} report unchanged; "
-                     "not scored")
+    if code not in CRITIQUE_EXIT:
+        notes.append(f"round {n}: critique-loop failed (exit {code}); not scored")
+        rnd["stop"] = "needs_root"
+        return rnd
+    if _sig(root / REPORT) == before and _critique_events(root, film) == events:
+        notes.append(f"round {n}: critique-loop exited {code} but wrote no new critique round and left "
+                     f"{'no' if before is None else 'the old'} report unchanged; not scored")
         rnd["stop"] = "needs_root"
         return rnd
     cur = measure(root, film)
@@ -258,6 +327,24 @@ def run_round(rec, film, runner, state, *, backtest=None, policy_path=None) -> d
     return rnd
 
 
+def _critique_events(root, film) -> int:
+    """How many critique rounds and stops the record holds for this film: critique-loop journals one per round it runs,
+    so a rerun that changed nothing still counts, while a critique-loop that never ran does not."""
+    target = f"film-{int(film):02d}"
+    try:
+        return sum(1 for e in Record.load(root).data["events"] if isinstance(e, dict) and e.get("stage") == "critique"
+                   and (e.get("detail") or {}).get("target") == target)
+    except (OSError, ValueError, KeyError, AttributeError):
+        return 0
+
+
+def _policy_version(policy_path):
+    try:
+        return choose_policy.load_policy(policy_path)["version"]
+    except (OSError, ValueError, KeyError):
+        return None
+
+
 def _target() -> float:
     from eav import film_quality
     return film_quality.FILM_QUALITY_MIN
@@ -272,11 +359,19 @@ def evolve(root, film, runner, max_rounds: int = MAX_ROUNDS, *, backtest=None, p
     if not state["rounds"]:
         base = measure(root, film)
         state["baseline"] = {"open": base["open"], "score": base["score"]}
+    seen, now = state.get("policy_seen"), _policy_version(policy_path)
+    if seen is not None and now is not None and now != seen:       # a policy was saved and the state write was lost
+        state["policy_version"] = now
+        state["notes"].append(f"policy file is at version {now}, the state last saw version {seen}: a change was saved "
+                              "before the state was; " + POLICY_MIRROR)
+    state["policy_seen"] = now if now is not None else seen
+    _atomic(root / STATE, doc)
     while True:
         if len(_counted(state)) >= max_rounds:
             state["stop"] = "round_limit"
             break
         rnd = run_round(Record.load(root), film, runner, state, backtest=backtest, policy_path=policy_path)
+        state["policy_seen"] = _policy_version(policy_path) or state["policy_seen"]
         state["stop"] = rnd["stop"] or ("round_limit" if len(_counted(state)) >= max_rounds else None)
         _atomic(root / STATE, doc)
         if state["stop"]:
@@ -301,7 +396,10 @@ def run(root, film, max_rounds=MAX_ROUNDS, runner=None, **kw) -> int:
     nxt = {"met": "the owner watches the film (G5) with make/critique/report.json attached; evolve approves nothing",
            "needs_owner": f"the owner runs the Colab batch prompt {st.get('prompt') or '(see orchestrate)'}, imports it, then {again}",
            "needs_root": (f"root pushes the Modal request(s) {', '.join(st['requests'])} on the integration line, then {again}"
-                          if st["requests"] else f"root reads the notes and make/critique/report.json, then {again}"),
+                          if st["requests"] else
+                          f"a pick waits: root runs {'; '.join(st['picks'])} (each prints its own next step; reviews, then "
+                          f"--apply), then {again}" if st["picks"] else
+                          f"root reads the notes and make/critique/report.json, then {again}"),
            "over_reserve_or_cap": "the owner decides the spend past the reserve or cap; nothing was built",
            "no_progress": "root reads make/critique/report.json: the same findings twice, so the fix route is not working",
            "round_limit": f"root reviews the rounds in {root / STATE}; a higher --max-rounds continues them"}[stop]

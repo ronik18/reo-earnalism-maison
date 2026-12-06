@@ -1,7 +1,8 @@
 """The pick-judge decision rule, read from references/choose-policy.json (schema eav.choose-policy/1).
 
 Weights, the per-dimension floor, the winning margin and the reviewer count live in data, never in code. The file
-carries its own `bounds`; a value outside them, a missing key or weights that do not sum to 1 is refused with an
+carries its own `bounds`, which may only narrow the pinned limits of policy_tune.HARD_BOUNDS (a wider one is refused);
+a value outside them, `min_reviewers` under 2, a missing key or weights that do not sum to 1 is refused with an
 error naming the field. Stills drop `motion` and renormalise the remaining weights."""
 import json
 import os
@@ -35,10 +36,14 @@ def _validate(doc, path):
     bounds = doc["bounds"]
     if not isinstance(bounds, dict):
         bad("bounds", "must be an object")
+    from eav import policy_tune          # the hard limits live there; imported here to avoid an import cycle
     for key in ("margin", "min_dimension", "weight"):
         rng = bounds.get(key)
         if not (isinstance(rng, list) and len(rng) == 2 and all(_num(x) for x in rng) and rng[0] <= rng[1]):
             bad(f"bounds.{key}", "must be [low, high] numbers")
+        hlo, hhi = policy_tune.HARD_BOUNDS[key]
+        if rng[0] < hlo or rng[1] > hhi:       # a file may narrow the pinned limits, never widen them
+            bad(f"bounds.{key}", f"{rng} is wider than the pinned limits [{hlo}, {hhi}]")
     scale = doc["scale"]
     if not (isinstance(scale, list) and len(scale) == 2 and all(_num(x) for x in scale) and scale[0] < scale[1]):
         bad("scale", "must be [low, high] numbers")
@@ -49,8 +54,8 @@ def _validate(doc, path):
         lo, hi = bounds[key]
         if not lo <= doc[key] <= hi:
             bad(key, f"{doc[key]} is outside its bounds [{lo}, {hi}]")
-    if doc["min_reviewers"] < 1 or doc["min_reviewers"] != int(doc["min_reviewers"]):
-        bad("min_reviewers", "must be a whole number of at least 1")
+    if doc["min_reviewers"] < policy_tune.MIN_REVIEWERS_FLOOR or doc["min_reviewers"] != int(doc["min_reviewers"]):
+        bad("min_reviewers", f"must be a whole number of at least {policy_tune.MIN_REVIEWERS_FLOOR}")
     weights = doc["weights"]
     if not isinstance(weights, dict) or set(weights) != set(DIMENSIONS):
         bad("weights", f"must have exactly the dimensions {', '.join(DIMENSIONS)}")

@@ -138,6 +138,7 @@ def test_backtest_with_few_sets_is_low_confidence_and_disabled(tmp_path, capsys)
     run(capsys, "--root", tmp_path, "--backtest")
     review(scope(tmp_path, 1), 1, "ada", best="2")
     review(scope(tmp_path, 1), 2, "bo", best="2")
+    review(scope(tmp_path, 1), 3, "cy", role="devils_advocate", best="2")
     rc, out = run(capsys, "--root", tmp_path, "--backtest")
     assert rc == 0, out
     state = json.loads((tmp_path / "choose" / "choose-state.json").read_text())
@@ -154,9 +155,22 @@ def test_backtest_refuses_other_scope_flags(tmp_path, capsys):
 
 # --- review quorum, stale results, carry-over, adopted jobs, anchors ----------------------------------
 def all_reviewed(root, count, best=(1, 2, 3, 1, 2)):
+    """`count` critics per set, plus the devil's advocate every pick needs."""
     for i in range(1, 6):
         for nn in range(1, count + 1):
             review(scope(root, i), nn, f"r{nn}", best=str(best[i - 1]))
+        review(scope(root, i), 9, "adv", role="devils_advocate", best=str(best[i - 1]))
+
+
+def test_critics_without_an_advocate_are_still_waiting(tmp_path, capsys):
+    build(tmp_path, [1, 2, 3, 1, 2])
+    run(capsys, "--root", tmp_path, "--backtest")
+    for i in range(1, 6):
+        for nn in (1, 2):
+            review(scope(tmp_path, i), nn, f"r{nn}", best=str((1, 2, 3, 1, 2)[i - 1]))
+    rc, out = run(capsys, "--root", tmp_path, "--backtest")
+    assert rc == 0 and "Waiting for reviews on 5 of 5" in out
+    assert not (tmp_path / "choose" / "choose-state.json").exists()
 
 
 def test_one_critic_per_set_is_still_waiting(tmp_path, capsys):
@@ -167,11 +181,7 @@ def test_one_critic_per_set_is_still_waiting(tmp_path, capsys):
     assert rc == 0 and out.count("Next:") == 1 and "Waiting for reviews on 5 of 5" in out
     assert not (tmp_path / "choose" / "backtest" / "report.json").exists()
     assert not (tmp_path / "choose" / "choose-state.json").exists()
-    # a devil's advocate is not a critic: one critic plus an advocate still waits
-    for i in range(1, 6):
-        review(scope(tmp_path, i), 2, "adv", role="devils_advocate", best=str((1, 2, 3, 1, 2)[i - 1]))
-    run(capsys, "--root", tmp_path, "--backtest")
-    assert not (tmp_path / "choose" / "choose-state.json").exists()
+    # a devil's advocate is not a critic: one critic plus an advocate (all_reviewed wrote both) still waits
     # the quorum is met everywhere but one set: still nothing written
     for i in range(1, 5):
         review(scope(tmp_path, i), 3, "r2", best=str((1, 2, 3, 1, 2)[i - 1]))

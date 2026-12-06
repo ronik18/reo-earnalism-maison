@@ -64,3 +64,33 @@ def test_missing_key_and_bad_weight_sum_and_weight_bound(tmp_path):
     doc["min_dimension"] = 4
     with pytest.raises(ValueError, match="min_dimension"):
         cp.load_policy(_write(tmp_path, doc))
+
+
+# --- the hard limits (final fix wave, I3) ---------------------------------------------------------------------
+@pytest.mark.parametrize("n", [1, 0, 1.5])
+def test_min_reviewers_under_two_is_refused(tmp_path, n):
+    doc = _doc()
+    doc["min_reviewers"] = n
+    with pytest.raises(ValueError, match="min_reviewers"):
+        cp.load_policy(_write(tmp_path, doc))
+    with pytest.raises(ValueError, match="min_reviewers"):
+        cp.save_policy(doc, tmp_path / "out.json")
+    assert not (tmp_path / "out.json").exists()
+
+
+@pytest.mark.parametrize("key,wide", [("margin", [0.1, 1.0]), ("margin", [0.2, 1.5]), ("min_dimension", [1, 3]),
+                                      ("min_dimension", [2, 4]), ("weight", [0.01, 0.40]), ("weight", [0.05, 0.60])])
+def test_a_file_cannot_widen_the_pinned_bounds(tmp_path, key, wide):
+    doc = _doc()
+    doc["bounds"][key] = wide
+    with pytest.raises(ValueError, match=f"bounds.{key}"):
+        cp.load_policy(_write(tmp_path, doc))
+
+
+def test_a_file_may_narrow_the_pinned_bounds(tmp_path):
+    doc = _doc()
+    doc["bounds"]["margin"] = [0.3, 0.8]
+    assert cp.load_policy(_write(tmp_path, doc))["bounds"]["margin"] == [0.3, 0.8]
+    doc["margin"] = 0.9                                         # inside the pinned limits, outside the narrowed ones
+    with pytest.raises(ValueError, match="margin"):
+        cp.load_policy(_write(tmp_path, doc))

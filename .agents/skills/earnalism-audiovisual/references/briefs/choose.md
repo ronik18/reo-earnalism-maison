@@ -23,7 +23,7 @@ Evidence: any score UNDER 3 needs an evidence line for that label and dimension:
 
 ## Your role
 - `critic`: judge all labels honestly and name the label you think best (`winner`). Two critics are needed; only critics count toward the quorum.
-- `devils_advocate`: name the RUNNER-UP (not the label you expect to lead) as `winner` and argue for it, but still score every label honestly. Fill `runner_up_wins_if` with what would have to be true for your label to win. An advocate never counts toward the quorum; its low scores on the leader still hold the pick back, so do not inflate or deflate any score to help your side.
+- `devils_advocate`: name the RUNNER-UP (not the label you expect to lead) as `winner` and argue for it, but still score every label honestly. Fill `runner_up_wins_if` with what would have to be true for your label to win. An advocate never counts toward the quorum, but a pick needs at least one; its low scores on the leader still hold the pick back, so do not inflate or deflate any score to help your side.
 
 Critics may also fill `runner_up_wins_if` (optional): what would have to be true for the runner-up to win.
 
@@ -49,6 +49,6 @@ Write exactly one file: `choose-review-NN-<reviewer>.json` inside the request fo
 }
 ```
 
-Rules the file must meet: `scores` has an entry for EVERY label with an integer for EVERY dimension of the rubric (stills: no `motion`); `winner` is one of the labels; `evidence` is keyed by label then dimension and only for scores under 3; `role` is `critic` or `devils_advocate`; a `devils_advocate` must give a non-empty `runner_up_wins_if`. Do not add machine scores, candidate keys or paths. A review that does not match the request (wrong hash or scope, unknown label, missing score) is refused and nothing is recorded.
+Rules the file must meet: `scores` has an entry for EVERY label with an integer for EVERY dimension of the rubric (stills: no `motion`); `winner` is one of the labels; `evidence` is keyed by label then dimension, required for scores under 3 and welcome for the label you name as `winner` even when its scores are high (a short look at its hands, eyes, join or period details: root may know of a machine concern about that candidate that you are not told, and a winner with such a concern is recorded only on a reviewer's written look at it); `role` is `critic` or `devils_advocate`; a `devils_advocate` must give a non-empty `runner_up_wins_if`. Do not add machine scores, candidate keys or paths. A review that does not match the request (wrong hash or scope, unknown label, missing score) is refused and nothing is recorded.
 
 Reply in at most 80 words: the file path, your winner, and the one defect that decided it.

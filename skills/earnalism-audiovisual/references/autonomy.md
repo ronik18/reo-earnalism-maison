@@ -49,8 +49,11 @@ owner's own manual steps stay in the message too. The prompt holds no signed URL
 ## Pick judge hand-over (owner, 6 Dec 2026: "I want to stop spending my own time - make the eav-skill self-sufficient, autonomous, continuous intelligence built up based upon critique's scrutiny, findings, learnings. ..." and, choosing between the pick judge and the learning loop, "Yes, go with A then B")
 
 This is the hand-over the last line of "Still the owner's" asked for. Root now makes `pick` for **stills and clip takes only**, through `choose`
-(`references/choose.md`, reviewers briefed by `references/briefs/choose.md`): after at least two independent blind critics and the decision rule agree,
-`choose --apply` records the winner (a lone eligible candidate is recorded with no review, as `only_eligible`). Clip apply is on from the start; stills apply is a recommendation only until `choose --backtest`
+(`references/choose.md`, reviewers briefed by `references/briefs/choose.md`): after at least two independent blind critics, a devil's advocate and the decision rule agree,
+`choose --apply` records the winner (a lone eligible candidate with a clean or absent gate verdict is recorded with no review, as `only_eligible`; a lone
+candidate whose gate says review, and a winner whose gate says review with no reviewer's written evidence about it, go to the owner as `needs_owner`).
+Spot audit, the first film only (the design spec's default): one in four of its autonomous clip picks is sent to the owner as a one-line glance; clip
+`--apply` prints the reminder with the count, root sends it and nothing is held. Clip apply is on from the start; stills apply is a recommendation only until `choose --backtest`
 enables it (agreement of at least 0.70 over at least 5 of the owner's own picks). Each autonomous pick is logged in `decisions.jsonl`
 (`decided_by: root-autonomous`) and the owner reverses any one with `choose --revert KEY`. Still owner-only inside this
 hand-over: a certain gate fail and `--override-fail`, deputy-spectacles, and any pick the owner already made (apply never overwrites it).

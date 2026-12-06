@@ -33,6 +33,7 @@ REPORT_SCHEMA = "eav.choose-report/1"
 INDEX_SCHEMA = "eav.choose-report-index/1"
 STATE = "choose-state.json"
 REVIEW_GLOB = "choose-review-*.json"
+SPOT_EVERY = 4      # the first film's spot audit: one autonomous clip pick in four goes to the owner as a one-line glance
 RUNNER = None     # test injection: runner(cmd) -> None for ffmpeg (None: subprocess)
 PROBE = None      # test injection: probe(path) -> seconds (None: ffprobe)
 
@@ -181,7 +182,8 @@ def _stills_scope(cli, rec, job_id, policy):
     if not files:
         raise ChooseStop(f"stills job {job_id} has no candidate files (<key>--cN.png)",
                          "build the redone shots with \"candidates\": N in the stills spec, import, then choose")
-    by_key = choose_evidence.stills_candidates(files, gated=cli._job_gated(rec, job_id))
+    by_key = choose_evidence.stills_candidates(files, gated=cli._job_gated(rec, job_id),
+                                               identity=choose_evidence.identity_index(rec.root / "qc" / "identity"))
     name = f"stills-{job_id}"
     folder = rec.root / "choose" / name
     picked = cli._latest_pick(rec, job_id) or {}
@@ -216,7 +218,7 @@ def _clip_scope(cli, rec, film_n, shot_arg):
         if gone:
             raise ChooseStop(f"take {end}: clip file {gone[0]} is missing", "restore the imported clip files, then rerun")
         chains.append(files)
-    cands = choose_evidence.clip_candidates(chains)
+    cands = choose_evidence.clip_candidates(chains, identity=choose_evidence.identity_index(rec.root / "qc" / "identity"))
     film_dir = rec.root / "film" / t
     name = f"film-{film_n:02d}-{sid}-{n}"
     plan = _plan(rec.root, t, sid)
@@ -292,12 +294,16 @@ def _current(unit: Unit) -> bool:
 def _request(cli, rec, args, scope, policy):
     print(f"Choose {scope.name} (policy v{policy['version']}), {len(scope.units)} "
           f"{'still key(s)' if scope.kind == 'still' else 'shot'}:")
-    need, redo = [], []
+    need, redo, lone = [], [], []
     for u in scope.units:
         elig = u.eligible
         if not elig:
             redo.append(u)
             print(f"  {u.key}: every candidate is a certain fail: redo the shot (see lessons.md); no request written")
+        elif len(elig) == 1 and elig[0].level == "review":
+            lone.append(u)
+            print(f"  {u.key}: only eligible candidate {elig[0].key} needs review ({elig[0].why}); no reviewer compares "
+                  "it, so the owner decides (--apply records nothing)")
         elif len(elig) == 1:
             print(f"  {u.key}: only eligible candidate {elig[0].key}; no review needed (--apply records it)")
         elif _current(u):
@@ -320,6 +326,9 @@ def _request(cli, rec, args, scope, policy):
               f"into {folders}, reading only request.json and sheets/; then run {scope.command} --apply")
     elif redo and len(redo) == len(scope.units):
         print(f"Next: redo the shot(s) {', '.join(u.key for u in redo)}: no candidate survives (see lessons.md)")
+    elif lone:
+        print(f"Next: the owner decides {', '.join(u.key for u in lone)}: the only eligible candidate needs review; "
+              f"look at it at full size, then {_owner_how(cli, rec, scope)}")
     else:
         print(f"Next: no review needed; run {scope.command} --apply to record the only eligible candidate(s)")
     return 0
@@ -342,6 +351,8 @@ def _decide_unit(unit: Unit, policy):
         return None, [f"no review files in {unit.dir}"]
     choose_request.verify_request(unit.dir, unit.cands)
     reviews = [choose_decide.load_review(p, request) for p in files]
+    if not any(r["role"] == "devils_advocate" for r in reviews):     # a pick needs one; it is cheap to add
+        return None, [f"no devil's advocate review yet in {unit.dir} (a pick needs at least one, role devils_advocate)"]
     labels = _load(unit.dir / "labels.private.json")["labels"]
     return choose_decide.decide(unit.cands, reviews, labels, policy, request["kind"]), reviews, labels, request
 
@@ -422,6 +433,8 @@ def _apply(cli, rec, args, scope, policy):
         print(_line(u, dec, reviews))
     notes = _record(cli, rec, scope, policy, out)
     held = _print_outcomes(out, notes)
+    if scope.kind == "clip" and any(n["recorded"] for n in notes.values()):
+        print(_spot_audit_line(rec.root, scope.name))
     for u, dec, reviews, labels, doc in out:     # the report ends up saying what was recorded
         if doc is not None:
             doc["applied"] = notes[u.key]
@@ -450,11 +463,8 @@ def _reason(unit, cand, dec, reviews, labels, policy) -> str:
     """The `--override KEY=reason` text for a winner whose gate verdict is `review`: the gate's own note plus what
     the reviewers cited about it."""
     why = f"pick judge (policy v{policy['version']}) over the gate advisory ({cand.why})"
-    if dec.status == "pick":
-        who = ", ".join(r["reviewer"] for r in reviews)
-        why += f": {who} named it the best of {len(unit.eligible)} (score {dec.scores.get(cand.key)}, margin {dec.margin})"
-    else:
-        why += ": the only eligible candidate"
+    who = ", ".join(r["reviewer"] for r in reviews)
+    why += f": {who} named it the best of {len(unit.eligible)} (score {dec.scores.get(cand.key)}, margin {dec.margin})"
     by_key = {k: lab for lab, k in labels.items()}
     cited = [f"{r['reviewer']} {dim}: {txt}" for r in reviews
              for dim, txt in ((r.get("evidence") or {}).get(by_key.get(cand.key)) or {}).items()]
@@ -538,11 +548,37 @@ def _print_outcomes(out, notes) -> list:
             for r in dec.reasons:
                 print(f"    reason: {r}")
             sheets = sorted((u.dir / "sheets").glob("*.png"))
-            print(f"    comparison sheets: {', '.join(str(s) for s in sheets) or 'none found'}")
-            print(f"    which label is which {what} is in {u.dir / 'report.json'}; nothing recorded")
+            if sheets:
+                print(f"    comparison sheets: {', '.join(str(s) for s in sheets)}")
+                print(f"    which label is which {what} is in {u.dir / 'report.json'}; nothing recorded")
+            else:
+                print(f"    no comparison sheets (nothing was compared): look at the {what}'s file(s) at full size; "
+                      "nothing recorded")
         else:
             print(f"    redo {u.key}: regenerate the shot; nothing recorded")
     return held
+
+
+def _spot_audit_line(root: Path, scope_name: str) -> str:
+    """One reminder, no gate: the first film's autonomous clip picks are spot-audited, every SPOT_EVERY-th one is sent to
+    the owner as a one-line glance (the pick, its two reviewers' reasons and the sheet path). Nothing here blocks."""
+    film, n = scope_name[:len("film-00")], 0
+    try:
+        for line in (Path(root) / "decisions.jsonl").read_text("utf-8").splitlines():
+            row = json.loads(line)
+            n += (isinstance(row, dict) and row.get("kind") == "pick" and row.get("decided_by") == choose_apply.AUTONOMOUS
+                  and str(row.get("scope", "")).startswith(film + "-"))
+    except (OSError, ValueError):
+        n = 0
+    due = n > 0 and n % SPOT_EVERY == 0
+    return (f"Spot audit (the first film only): this is root's autonomous clip pick {n} of {film}; every {SPOT_EVERY}th goes "
+            "to the owner as a one-line glance" + ("; this one is due: send it (the winner, the margin, the sheet path)"
+                                                   if due else "") + ". Nothing is held.")
+
+
+def _owner_how(cli, rec, scope) -> str:
+    return (f"{cli.PROG} pick --root {rec.root} --job {scope.job} --choices <file>" if scope.kind == "still"
+            else f"name the take in {scope.film_dir / 'clip-picks.json'} as {{\"{scope.entry}\": \"<take key>\"}}")
 
 
 def _finish(cli, rec, scope, out, waiting, held):
@@ -553,9 +589,7 @@ def _finish(cli, rec, scope, out, waiting, held):
               f"{', '.join(str(u.dir) for u, _ in waiting)}, then rerun {scope.command} --apply")
     elif any(dec.status == "needs_owner" for _, dec, *_ in out):
         keys = ", ".join(u.key for u, dec, *_ in out if dec.status == "needs_owner")
-        how = (f"{cli.PROG} pick --root {rec.root} --job {scope.job} --choices <file>" if scope.kind == "still"
-               else f"name the take in {scope.film_dir / 'clip-picks.json'} as {{\"{scope.entry}\": \"<take key>\"}}")
-        print(f"Next: the owner decides {keys}: look at the comparison sheets above, then {how}")
+        print(f"Next: the owner decides {keys}: look at the comparison sheets above, then {_owner_how(cli, rec, scope)}")
     elif held:
         print(f"Next: stills apply is disabled, so nothing was recorded; record the picks above with "
               f"{cli.PROG} pick --root {rec.root} --job {scope.job} --choices <file>, or enable stills apply "

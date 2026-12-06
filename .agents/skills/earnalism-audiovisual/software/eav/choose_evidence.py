@@ -3,8 +3,12 @@
 A Candidate is one thing a reviewer can pick: a still image (one `<key>--cN` image) or a clip take (a chain of
 segments, e.g. `X.mp4` then `X-c1.mp4`). Each carries the machine verdict read from the sidecar beside its
 file(s): level None (nothing to say, or ungated), "review" (advisory) or "fail" (a certain fail). Only "fail"
-makes a candidate ineligible. This module imports nothing from `cli`; the still semantics mirror `cli._gate_of`
-(a missing sidecar here means ungated, level None; an unreadable or invalid one is "review")."""
+makes a candidate ineligible. Three gates are read, the worst level wins: the still gate or the clip motion gate
+(`<stem>.gate.json`, `<stem>.motion.json`), the face and eye gate (`<stem>.face.json`, written by facegate beside the
+file) and the character-identity gate (`qc/identity/<scene>.json`, found by the media's sha256). Red is a certain fail,
+amber is "review", and a face or identity gate that never ran says nothing (level None). This module imports nothing
+from `cli`; the still semantics mirror `cli._gate_of` (a missing sidecar here means ungated, level None; an unreadable
+or invalid one is "review")."""
 import hashlib
 import json
 from dataclasses import dataclass
@@ -88,6 +92,65 @@ def clip_level(mp4: Path) -> tuple:
     return None, None
 
 
+def face_level(path: Path, digest: str | None = None) -> tuple:
+    """(level, why) from `<stem>.face.json` beside a still or a clip segment (facegate's own file name). Missing
+    file: (None, None), the gate never ran on this file. Unreadable or not a verdict: "review". A verdict whose
+    recorded `sha256` differs from the file's is the verdict of another file with this name: "review". pass false:
+    "fail". needs_review true: "review". A clean verdict, also one that judged no face: (None, None)."""
+    path = Path(path)
+    face = _read_verdict(path.with_name(path.stem + ".face.json"))
+    if face is None:
+        return None, None
+    if face == "unreadable":
+        return "review", "its face.json is unreadable"
+    recorded = face.get("sha256")
+    if recorded is not None and recorded != (digest or _sha256(path)):
+        return "review", "its face.json is the verdict of another file (sha256 differs)"
+    if face["pass"] is False:
+        return "fail", "face gate failed: " + _notes(face)
+    if face.get("needs_review"):
+        return "review", "face gate needs review: " + _notes(face)
+    return None, None
+
+
+def identity_index(identity_dir) -> dict:
+    """{media sha256: [(verdict, text)]} from the scene reports in `identity_dir` (qc/identity/*.json, schema
+    earnalism.audiovisual-identity.v1; identityfilm.load_scene_reports reads the same files). One entry per character
+    and shot row that lists the medium; text names the character, the shot and the gate's reasons. A missing folder,
+    an unreadable file, another schema or a `not_run` scene gives nothing."""
+    out = {}
+    d = Path(identity_dir) if identity_dir else None
+    for p in sorted(d.glob("*.json")) if d is not None and d.is_dir() else []:
+        try:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(doc, dict) or doc.get("schema") != "earnalism.audiovisual-identity.v1" or doc.get("not_run"):
+            continue
+        chars = doc.get("characters") if isinstance(doc.get("characters"), dict) else {}
+        for name, block in sorted(chars.items()):
+            for row in (block.get("shots") if isinstance(block, dict) else None) or []:
+                if not isinstance(row, dict) or row.get("verdict") not in ("pass", "review", "fail"):
+                    continue
+                why = "; ".join(str(r) for r in row.get("reasons") or []) or "no detail recorded"
+                text = f"{name}, shot {row.get('shot')} of scene {doc.get('scene')}: {why}"
+                for m in row.get("media") or []:
+                    if isinstance(m, dict) and isinstance(m.get("sha256"), str):
+                        out.setdefault(m["sha256"], []).append((row["verdict"], text))
+    return out
+
+
+def identity_level(digest: str, index: dict | None) -> tuple:
+    """(level, why) of the identity gate for the medium with this sha256: the worst row naming it, or (None, None)
+    when no scene report covers it (the gate runs on the assembled cut, so most candidates are not covered)."""
+    best = (None, None)
+    for verdict, text in (index or {}).get(digest, []):
+        level = {"pass": None, "review": "review", "fail": "fail"}[verdict]
+        if _RANK[level] > _RANK[best[0]]:
+            best = (level, f"identity gate {'failed' if level == 'fail' else 'needs review'} ({text})")
+    return best
+
+
 def _worst(verdicts):
     """(level, why) of the worst (level, why) pair; the first of equal rank wins."""
     best = (None, None)
@@ -97,37 +160,41 @@ def _worst(verdicts):
     return best
 
 
-def stills_candidates(files: dict, gated: bool = False) -> dict:
+def stills_candidates(files: dict, gated: bool = False, identity: dict | None = None) -> dict:
     """{key: {candidate number: path}} (the shape of cli._candidate_files) -> {key: [Candidate]} ordered by
     candidate number. A still's Candidate.key is str(candidate number). `gated`: the job's gate was intended, so a
-    missing gate.json is "review" (see still_level)."""
+    missing gate.json is "review" (see still_level). `identity`: identity_index(...) of the film's qc/identity."""
     out = {}
     for key, by_n in files.items():
         cands = []
         for n in sorted(by_n):
             path = Path(by_n[n])
-            level, why = still_level(path, gated)
+            digest = _sha256(path)
+            level, why = _worst([still_level(path, gated), face_level(path, digest),
+                                 identity_level(digest, identity)])
             cands.append(Candidate(key=str(n), label_hint=f"{key}--c{n}", files=[path],
-                                   sha256={str(path): _sha256(path)}, level=level, why=why,
+                                   sha256={str(path): digest}, level=level, why=why,
                                    eligible=level != "fail", kind="still"))
         out[key] = cands
     return out
 
 
-def clip_candidates(chains: list) -> list:
+def clip_candidates(chains: list, identity: dict | None = None) -> list:
     """One Candidate per take chain (segments in play order). key = the chain's last segment stem; the level is
-    the worst segment's (fail > review > None) and `why` names that segment."""
+    the worst of every segment's motion, face and identity verdicts (fail > review > None) and `why` names it."""
     out = []
     for chain in chains:
         segs = [Path(p) for p in chain]
         if not segs:
             continue
         verdicts = []
+        digests = {str(p): _sha256(p) for p in segs}
         for seg in segs:
-            level, why = clip_level(seg)
-            verdicts.append((level, f"{seg.stem}: {why}" if why else None))
+            digest = digests[str(seg)]
+            for level, why in (clip_level(seg), face_level(seg, digest), identity_level(digest, identity)):
+                verdicts.append((level, f"{seg.stem}: {why}" if why else None))
         level, why = _worst(verdicts)
         out.append(Candidate(key=segs[-1].stem, label_hint=segs[0].stem, files=segs,
-                             sha256={str(p): _sha256(p) for p in segs}, level=level, why=why,
+                             sha256=digests, level=level, why=why,
                              eligible=level != "fail", kind="clip"))
     return out

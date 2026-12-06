@@ -19,9 +19,10 @@ def request(labels=("A", "B", "C"), kind="still"):
             "request_sha256": SHA}
 
 
-def cand(key, eligible=True, kind="still"):
+def cand(key, eligible=True, kind="still", level=None):
+    level = level or (None if eligible else "fail")
     return Candidate(key=key, label_hint=f"j--c{key}", files=[Path(f"{key}.png")], sha256={},
-                     level=None if eligible else "fail", why=None if eligible else "gate fail",
+                     level=level, why=None if level is None else ("gate fail" if level == "fail" else "gate soft hands"),
                      eligible=eligible, kind=kind)
 
 
@@ -47,11 +48,12 @@ CANDS = [cand("k1"), cand("k2")]
 
 
 def test_clear_winner_two_reviewers_is_pick():
-    d = cd.decide(CANDS, [review("r1"), review("r2")], LABELS, POLICY, "still")
+    adv = review("adv", role="devils_advocate", winner="B")
+    d = cd.decide(CANDS, [review("r1"), review("r2"), adv], LABELS, POLICY, "still")
     assert d.status == "pick" and d.winner == "k1"
     assert d.scores == {"k1": 4.0, "k2": 2.0}
     assert d.margin == 2.0
-    assert d.reasons == []
+    assert d.reasons == ["devil's advocate adv (winner B): if the hands were fixed"]
 
 
 def test_single_reviewer_is_needs_owner():
@@ -116,7 +118,8 @@ def test_certain_fail_never_wins_even_if_scored_highest():
     assert d.status == "needs_owner" and d.winner is None
     assert "k3" not in d.scores
     # reviewers name an eligible winner: the certain-fail is ignored in the scores
-    rs = [review("r1", scores=scores, winner="A"), review("r2", scores=scores, winner="A")]
+    rs = [review("r1", scores=scores, winner="A"), review("r2", scores=scores, winner="A"),
+          review("adv", role="devils_advocate", scores=scores, winner="C")]
     d = cd.decide(cands, rs, labels, POLICY, "still")
     assert d.winner != "k3" and "k3" not in d.scores
     assert d.status == "pick" and d.winner == "k1"
@@ -330,3 +333,54 @@ def test_duplicate_reviewer_is_normalised():
 def test_labels_must_be_one_to_one():
     with pytest.raises(cd.ReviewError, match="k1"):
         cd.decide(CANDS, [review("r1"), review("r2")], {"A": "k1", "B": "k1"}, POLICY, "still")
+
+
+# --- a pick needs an advocate; a gate that asks for a look needs a reviewer's look (final fix wave, I2 and I4) ----
+def _advocate(name="adv", **kw):
+    return review(name, role="devils_advocate", winner="B", **kw)
+
+
+def test_two_critics_without_an_advocate_is_not_a_pick():
+    d = cd.decide(CANDS, [review("r1"), review("r2")], LABELS, POLICY, "still")
+    assert d.status == "needs_owner" and d.winner is None
+    assert "devil's advocate" in d.reasons[0]
+    d = cd.decide(CANDS, [review("r1"), review("r2"), _advocate()], LABELS, POLICY, "still")
+    assert d.status == "pick" and d.winner == "k1"
+
+
+def test_a_real_problem_is_named_before_the_missing_advocate():
+    d = cd.decide(CANDS, [review("r1", winner="A"), review("r2", winner="B")], LABELS, POLICY, "still")
+    assert d.status == "needs_owner" and "disagree" in d.reasons[0]
+
+
+def test_lone_eligible_candidate_that_needs_review_goes_to_the_owner():
+    d = cd.decide([cand("k1", level="review"), cand("k2", False)], [], {"A": "k1"}, POLICY, "still")
+    assert d.status == "needs_owner" and d.winner is None
+    assert "only eligible" in d.reasons[0] and "needs review" in d.reasons[0] and "soft hands" in d.reasons[0]
+    d = cd.decide([cand("solo", level="review")], [], {}, POLICY, "still")
+    assert d.status == "needs_owner"
+    d = cd.decide([cand("k1"), cand("k2", False)], [], {"A": "k1"}, POLICY, "still")
+    assert d.status == "only_eligible"                      # a clean or ungated lone candidate is unchanged
+
+
+def _review_cands():
+    return [cand("k1", level="review"), cand("k2")]
+
+
+def test_a_winner_that_needs_review_requires_reviewer_evidence_about_it():
+    rs = [review("r1"), review("r2"), _advocate()]
+    d = cd.decide(_review_cands(), rs, LABELS, POLICY, "still")
+    assert d.status == "needs_owner" and d.winner is None
+    assert "needs review" in d.reasons[0] and "soft hands" in d.reasons[0] and "evidence" in d.reasons[0]
+
+
+def test_evidence_about_the_review_winner_lets_the_pick_stand():
+    rs = [review("r1"), review("r2"), _advocate()]
+    rs[0]["evidence"] = {"A": {"anatomy": "the left hand reads soft at 0:00 but holds at film size"}}
+    d = cd.decide(_review_cands(), rs, LABELS, POLICY, "still")
+    assert d.status == "pick" and d.winner == "k1"
+    rs = [review("r1"), review("r2"), _advocate()]
+    rs[0]["evidence"] = {"B": {"anatomy": "evidence about another label is not about the winner"}}
+    assert cd.decide(_review_cands(), rs, LABELS, POLICY, "still").status == "needs_owner"
+    rs[0]["evidence"] = {"A": {"anatomy": "   "}}
+    assert cd.decide(_review_cands(), rs, LABELS, POLICY, "still").status == "needs_owner"

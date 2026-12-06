@@ -29,6 +29,9 @@ class Fake:
             s = self.step()
             if s.get("norun"):
                 return s.get("crit_exit", 2), ""
+            if s.get("same"):      # a rerun that changes nothing: the report is byte-identical, but a round ran
+                Record.load(self.root).event("critique", "round", {"round": 9, "target": "film-01", "verdict": "open"})
+                return s.get("crit_exit", 2), ""
             rem = [{"id": f"b{i}", "severity": "blocker"} for i in range(s.get("blockers", 0))]
             rem += [{"id": f"m{i}", "severity": "major"} for i in range(s.get("majors", 0))]
             rem += [{"id": "n", "severity": "minor"}]
@@ -194,7 +197,9 @@ def test_stale_or_failed_critique_report_is_not_scored(root):
     assert "retro" not in Fake(bad, []).commands() and state(bad)["rounds"][0]["gain"] is None
 
 
-def test_never_calls_provider(root):
+def test_evolve_itself_issues_only_its_three_templates(root):
+    # Claims only what evolve's own runner calls show: the argv evolve builds are the three TEMPLATES shapes. What
+    # orchestrate and critique-loop run inside their own steps is bounded by their own allow-lists, not by this test.
     fake = Fake(root, [{"blockers": 2, "score": 50.0}, {"blockers": 1, "score": 60.0}, {"blockers": 0, "score": 70.0}])
     evolve.evolve(root, FILM, fake)
     assert fake.argvs and set(fake.commands()) <= set(evolve.ALLOWED)
@@ -333,3 +338,112 @@ def test_cli_wiring():
     assert "evolve" in cli.COMMANDS and "evolve" in cli.SELF_NEXT
     args = cli._parser().parse_args(["evolve", "--root", "r", "--film", "2", "--max-rounds", "2"])
     assert args.command == "evolve" and args.film == 2 and args.max_rounds == 2
+
+
+
+# --- the final fix wave ----------------------------------------------------------------------
+def test_a_stills_pick_wait_stops_needs_root_naming_the_choose_scope(root, capsys):
+    text = ("Ran 2 step(s).\ns1 stills_pick (waiting on owner): pick the stills of scene s1 (contact sheets "
+            "stills/stills-0003/, stills/stills-0004/). x\nSummary: y")
+    fake = Fake(root, [{"orch": (0, text)}, {"blockers": 1, "score": 50.0}])
+    assert evolve.evolve(root, FILM, fake) == "needs_root"
+    st = state(root)
+    assert "critique-loop" not in fake.commands() and "retro" not in fake.commands()
+    assert st["rounds"][0]["gain"] is None and st["flat"] == 0 and st["requests"] == []
+    assert st["picks"] == [f"choose --root {root} --job stills-0003", f"choose --root {root} --job stills-0004"]
+    assert any("choose" in n and "stills-0003" in n for n in st["notes"])
+    evolve.run(root, FILM, runner=Fake(root, [{"orch": (0, text)}]))
+    out = capsys.readouterr().out
+    assert "Next: a pick waits: root runs" in out and "--job stills-0003" in out and "--job stills-0004" in out
+
+
+def test_a_pick_that_is_not_the_owners_yet_does_not_stop_it(root):
+    waiting_for_a_fix_round = "s1 stills_pick (waiting on nobody): waiting for the film's automatic still fix round"
+    fake = Fake(root, [{"orch": (0, waiting_for_a_fix_round), "blockers": 1, "score": 50.0}])
+    assert evolve.evolve(root, FILM, fake, max_rounds=1) == "round_limit" and "critique-loop" in fake.commands()
+
+
+def test_a_clip_pick_wait_stops_needs_root_naming_the_shot(root):
+    text = ("s1 scene_film (waiting on operator): film exited 1: Import the film_clips job for it (eav job film_clips) "
+            "or name the take in clip-picks.json\nSummary: y")
+    fake = Fake(root, [{"orch": (1, text)}])
+    assert evolve.evolve(root, FILM, fake) == "needs_root"
+    st = state(root)
+    assert "critique-loop" not in fake.commands()
+    assert len(st["picks"]) == 1 and f"choose --root {root} --film {FILM} --shot s1/" in st["picks"][0]
+
+
+def test_a_clip_pick_wait_names_the_shots_with_several_takes(root, monkeypatch):
+    from eav import cli
+    items = {k: {"job_id": "j", "item": {"key": k, "shot": n, **({"continue_from": c} if c else {})}}
+             for k, n, c in (("s1-1", 1, None), ("s1-2", 1, None), ("s1-3", 2, None), ("s1-4", 3, None),
+                             ("s1-5", 3, None), ("s2-1", 1, None), ("s2-2", 1, None))}
+    monkeypatch.setattr(cli, "_film_clip_items", lambda rec, t: items)
+    film_dir = root / "film" / "film-01"
+    film_dir.mkdir(parents=True)
+    (film_dir / "clip-picks.json").write_text(json.dumps({"s1/3": "s1-4"}))      # shot 3 is already picked
+    text = "s1 scene_film (waiting on operator): film exited 1: name the take in clip-picks.json"
+    assert evolve.evolve(root, FILM, Fake(root, [{"orch": (1, text)}])) == "needs_root"
+    assert state(root)["picks"] == [f"choose --root {root} --film {FILM} --shot s1/1"]
+
+
+def test_an_identical_critique_report_after_a_real_round_is_scored(root):
+    fake = Fake(root, [{"blockers": 1, "score": 50.0}, {"same": True}])
+    evolve.evolve(root, FILM, fake, max_rounds=2)
+    st = state(root)
+    assert st["rounds"][1]["gain"] is not None and st["rounds"][1]["stop"] != "needs_root"
+    assert not any("unchanged" in n for n in st["notes"])
+
+
+def test_a_critique_loop_that_wrote_nothing_is_not_scored_and_says_so_plainly(root):
+    evolve.evolve(root, FILM, Fake(root, [{"blockers": 1, "score": 50.0}, {"norun": True}]), max_rounds=5)
+    note = next(n for n in state(root)["notes"] if "unchanged" in n)
+    assert "no new critique round" in note and "not scored" in note
+
+
+@pytest.mark.parametrize("field,bad", [("requests", None), ("requests", "x"), ("requests", [3]), ("baseline", None),
+                                       ("baseline", "x"), ("baseline", [1]), ("baseline", {"open": "many", "score": 1})])
+def test_a_hand_edited_requests_or_baseline_starts_fresh_with_a_note(root, field, bad):
+    assert evolve.evolve(root, FILM, Fake(root, [{"blockers": 2, "score": 50.0}]), max_rounds=1) == "round_limit"
+    doc = json.loads((root / "evolve" / "state.json").read_text())
+    doc["films"]["1"][field] = bad
+    (root / "evolve" / "state.json").write_text(json.dumps(doc))
+    assert evolve.evolve(root, FILM, Fake(root, [{"stop": "met", "score": 90.0}])) == "met"
+    st = state(root)
+    assert len(st["rounds"]) == 1 and any("this film damaged" in n for n in st["notes"])
+
+
+def test_the_tooling_row_is_logged_before_the_policy_is_saved(root, policy_file, monkeypatch):
+    _ledger(root)
+    seen = {}
+    real = choose_policy.save_policy
+
+    def spy(policy, path=None):
+        seen["rows_before_save"] = (root / "decisions.jsonl").read_text() if (root / "decisions.jsonl").exists() else ""
+        return real(policy, path)
+    monkeypatch.setattr(choose_policy, "save_policy", spy)
+    evolve.evolve(root, FILM, Fake(root, [{"stop": "met", "score": 90.0}]), backtest=lambda p: 0.8, policy_path=policy_file)
+    assert '"kind": "tooling"' in seen["rows_before_save"] or '"kind":"tooling"' in seen["rows_before_save"]
+    assert choose_policy.load_policy(policy_file)["version"] == 2
+
+
+def test_a_crash_after_the_policy_was_saved_keeps_the_mirror_reminder(root, policy_file, monkeypatch, capsys):
+    _ledger(root)
+    real = evolve._atomic
+    calls = []
+
+    def crash_after_the_round(path, doc):
+        calls.append(path)
+        if len(calls) >= 2:               # the start-of-run write went through; the end-of-round write is lost
+            raise RuntimeError("crash")
+        return real(path, doc)
+    monkeypatch.setattr(evolve, "_atomic", crash_after_the_round)
+    with pytest.raises(RuntimeError):
+        evolve.evolve(root, FILM, Fake(root, [{"stop": "met", "score": 90.0}]), backtest=lambda p: 0.8, policy_path=policy_file)
+    monkeypatch.setattr(evolve, "_atomic", real)
+    assert choose_policy.load_policy(policy_file)["version"] == 2
+    assert evolve.run(root, FILM, runner=Fake(root, [{"stop": "met", "score": 90.0}]), backtest=lambda p: None,
+                      policy_path=policy_file) == 0
+    out = capsys.readouterr().out
+    assert "a policy change was accepted" in out and "choose --backtest" in out
+    assert any("version 1" in n and "version 2" in n and "mirror" in n for n in state(root)["notes"])

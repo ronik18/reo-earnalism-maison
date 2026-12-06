@@ -5,9 +5,12 @@ the rule from the spec and the policy (references/choose-policy.json) to the val
 
 - ineligible (certain-fail) candidates are removed: none left is `no_pick_redo`, one left is `only_eligible`
   (no reviews needed);
+- a single eligible candidate whose gate says "review" is `needs_owner` (nobody compared it with anything, and the
+  gate asks for a look): only an eligible candidate with a clean or absent verdict is `only_eligible`;
 - otherwise `pick` only when enough distinct critics answered, every critic names the same eligible winner, that
-  winner is the weighted-score leader, no reviewer scored it under `min_dimension` and its lead over the runner-up is
-  at least `margin`; anything else is `needs_owner` and `reasons[0]` names the failing condition.
+  winner is the weighted-score leader, no reviewer scored it under `min_dimension`, its lead over the runner-up is
+  at least `margin`, at least one devil's advocate review is present and, when the winner's gate says "review", a
+  reviewer gave evidence about it; anything else is `needs_owner` and `reasons[0]` names the failing condition.
 
 A candidate's score is the sum over the judged dimensions of weight * the mean of the critics' scores. Quorum
 (`min_reviewers`) counts critics only; a devil's advocate is an extra voice: it may name another winner and its note
@@ -133,9 +136,13 @@ def decide(candidates: list, reviews: list, labels: dict, policy: dict, kind: st
         return Decision("no_pick_redo", None, {}, None,
                         ["every candidate is a certain fail: nothing to pick, redo the shot (see lessons.md)"])
     if len(eligible) == 1:
-        only = eligible[0].key
-        return Decision("only_eligible", only, {}, None,
-                        [f"only one eligible candidate ({only}); no review needed"])
+        only = eligible[0]
+        if only.level == "review":
+            return Decision("needs_owner", None, {}, None,
+                            [f"the only eligible candidate ({only.key}) needs review ({only.why}); no reviewer "
+                             "compares it with another, so the owner decides"])
+        return Decision("only_eligible", only.key, {}, None,
+                        [f"only one eligible candidate ({only.key}); no review needed"])
 
     keys = {c.key for c in eligible}
     all_keys = {c.key for c in candidates}
@@ -210,4 +217,14 @@ def decide(candidates: list, reviews: list, labels: dict, policy: dict, kind: st
         return needs(*low)
     if margin + _EPS < policy["margin"]:
         return needs(f"the lead over the runner-up is {margin}, under the margin {policy['margin']}")
+    if not advocates:
+        return needs("a pick needs at least one devil's advocate review (role devils_advocate), and none answered")
+    won = next(c for c in eligible if c.key == leader)
+    if won.level == "review":
+        cited = [f"{r['reviewer']} {dim}: {txt}" for r in critics + advocates
+                 for dim, txt in ((r.get("evidence") or {}).get(label) or {}).items()
+                 if isinstance(txt, str) and txt.strip()]
+        if not cited:
+            return needs(f"the winner {label} needs review ({won.why}) and no reviewer gave evidence about it: "
+                         "a gate that asks for a look needs a reviewer's written look at that candidate")
     return Decision("pick", leader, scores, margin, notes)

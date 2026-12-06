@@ -140,7 +140,9 @@ def _units(cli, rec) -> tuple:
     for job_id, key, owner in historical_sets(rec):
         job = jobs[job_id]
         files = _job_files(cli, rec, job)
-        cands = choose_evidence.stills_candidates({key: files[key]}, gated=cli._job_gated(rec, job_id))[key]
+        cands = choose_evidence.stills_candidates(
+            {key: files[key]}, gated=cli._job_gated(rec, job_id),
+            identity=choose_evidence.identity_index(rec.root / "qc" / "identity"))[key]
         sid, _, n = key.rpartition("-")
         shot = int(n) if sid and n.isdigit() else None
         plan = choose_run._plan(rec.root, job["target"], sid) if shot else None
@@ -167,14 +169,16 @@ def _ensure_request(unit, policy) -> str:
 
 
 def _quorum(unit, policy) -> bool:
-    """Does the set hold the critics `choose_decide.decide` needs (min_reviewers reviews with role critic)? Read
-    leniently: a review still being written does not count and does not stop the run; `_decide_unit` validates."""
-    critics = 0
+    """Does the set hold the reviews `choose_decide.decide` needs (min_reviewers reviews with role critic and at least
+    one devils_advocate)? Read leniently: a review still being written does not count and does not stop the run;
+    `_decide_unit` validates."""
+    critics = advocates = 0
     for p in choose_run._reviews_in(unit.dir):
         doc = choose_run._load(p)
-        if isinstance(doc, dict) and doc.get("role") == "critic":
-            critics += 1
-    return critics >= int(policy["min_reviewers"])
+        if isinstance(doc, dict):
+            critics += doc.get("role") == "critic"
+            advocates += doc.get("role") == "devils_advocate"
+    return critics >= int(policy["min_reviewers"]) and advocates >= 1
 
 
 def _park_results(root: Path) -> list:

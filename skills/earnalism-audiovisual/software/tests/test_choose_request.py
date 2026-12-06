@@ -309,3 +309,64 @@ def test_context_naming_a_candidate_is_refused(tmp_path):
     assert not (tmp_path / "scope").exists()
     cr.write_request(tmp_path / "scope", "s", "clip", cands, {"note": "the night market, warm light"}, POLICY,
                      runner=FakeFfmpeg(), probe=lambda p: 2.0)
+
+
+# --- the request is bound to the candidate content and the private key (final fix wave, C1) -----------------------
+def test_request_carries_an_opaque_binding_digest(tmp_path):
+    (tmp_path / "src").mkdir()
+    cands = _stills(tmp_path / "src", 3)
+    p = _write(tmp_path / "scope", cands)
+    text = p.read_text("utf-8")
+    doc = json.loads(text)
+    assert isinstance(doc.get("bindings_sha256"), str) and len(doc["bindings_sha256"]) == 64
+    for c in cands:      # still no key, path or file hash a reviewer could read the mapping from
+        assert c.sha256[str(c.files[0])] not in text and str(c.files[0]) not in text
+
+
+def test_changed_candidate_content_under_the_same_name_changes_the_request_hash(tmp_path):
+    (tmp_path / "src").mkdir()
+    cands = _stills(tmp_path / "src", 3)
+    before = json.loads(_write(tmp_path / "scope", cands).read_text("utf-8"))["request_sha256"]
+    again = json.loads(_write(tmp_path / "scope", _stills(tmp_path / "src", 3)).read_text("utf-8"))["request_sha256"]
+    assert again == before                                             # the same files: the same request
+    Image.new("RGB", (40, 30), (200, 1, 1)).save(cands[0].files[0])    # same name, other pixels
+    changed = ce.stills_candidates({"k1": {i + 1: c.files[0] for i, c in enumerate(cands)}})["k1"]
+    after = json.loads(_write(tmp_path / "scope", changed).read_text("utf-8"))["request_sha256"]
+    assert after != before
+
+
+def _swap_private(scope, both=True):
+    lp, hp = scope / "labels.private.json", scope / "hashes.private.json"
+    ldoc, hdoc = json.loads(lp.read_text("utf-8")), json.loads(hp.read_text("utf-8"))
+    a, b = sorted(ldoc["labels"])[:2]
+    ldoc["labels"][a], ldoc["labels"][b] = ldoc["labels"][b], ldoc["labels"][a]
+    lp.write_text(json.dumps(ldoc), "utf-8")
+    if both:      # a consistent hand edit of both private files: the old per-file checks cannot see it
+        hdoc["labels"][a], hdoc["labels"][b] = hdoc["labels"][b], hdoc["labels"][a]
+        hp.write_text(json.dumps(hdoc), "utf-8")
+
+
+@pytest.mark.parametrize("both", [True, False])
+def test_a_hand_edited_label_swap_fails_verify(tmp_path, both):
+    (tmp_path / "src").mkdir()
+    cands = _stills(tmp_path / "src", 3)
+    scope = tmp_path / "scope"
+    _write(scope, cands)
+    cr.verify_request(scope, cands)
+    _swap_private(scope, both)
+    with pytest.raises(cr.StaleRequest):
+        cr.verify_request(scope, cands)
+
+
+def test_an_edited_private_file_without_a_label_change_fails_verify(tmp_path):
+    (tmp_path / "src").mkdir()
+    cands = _stills(tmp_path / "src", 3)
+    cands[2].eligible, cands[2].level, cands[2].why = False, "fail", "gate failed: two heads"
+    scope = tmp_path / "scope"
+    _write(scope, cands)
+    lp = scope / "labels.private.json"
+    doc = json.loads(lp.read_text("utf-8"))
+    doc["ineligible"][0]["why"] = "edited"
+    lp.write_text(json.dumps(doc), "utf-8")
+    with pytest.raises(cr.StaleRequest):
+        cr.verify_request(scope, cands)
