@@ -28,7 +28,7 @@ A scope is exactly one of `--job` or `--film` with `--shot`; `--apply` and `--re
 | `sheets/<label>.png` | one sheet per label: a still, or per-segment frame strips plus the frames around each join, first and last frame |
 | `labels.private.json`, `hashes.private.json` | label to candidate key, the ineligible candidates, the file hashes. Reviewers never read them |
 | `choose-review-NN-<reviewer>.json` | one review per reviewer, schema `eav.choose-review/1` (the brief gives the exact fields) |
-| `report.json` | every score, the evidence, the rule outcome and what was recorded; a stills job also has a scope-level index |
+| `report.json` | every score, the evidence, the rule outcome and what was recorded; a stills job also has an index `choose/stills-<job>/report.json` (schema `eav.choose-report-index/1`: status, winner and recorded flag per key) |
 | `choose-state.json` | written by `--backtest`: `stills_apply_enabled`, `backtest_rate`, `n`, `policy_version` |
 | `backtest/` | the backtest's blind requests (`<job>/<key>/`) and its `report.json` |
 
@@ -93,5 +93,6 @@ unchanged by this command.
 
 Only Claude sub-agents exist here, so reviewers differ by tier and role (critics plus a devil's advocate), not by model family.
 That is weaker than independent judges; the backtest, the blind request and the owner's overrule are the checks. Clip motion is
-judged from frame strips plus the `.motion.json` figures, so that dimension is partly machine. Local fixture agreement
+judged from the frame strips alone: the reviewers may not read the `.motion.json` sidecar. The motion gate acts only as
+eligibility (`pass: false` makes a take ineligible, `needs_review` means a winner needs an override), never as a score. Local fixture agreement
 certifies nothing about rights or release.

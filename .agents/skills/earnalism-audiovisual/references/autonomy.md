@@ -50,7 +50,7 @@ owner's own manual steps stay in the message too. The prompt holds no signed URL
 
 This is the hand-over the last line of "Still the owner's" asked for. Root now makes `pick` for **stills and clip takes only**, through `choose`
 (`references/choose.md`, reviewers briefed by `references/briefs/choose.md`): after at least two independent blind critics and the decision rule agree,
-`choose --apply` records the winner. Clip apply is on from the start; stills apply is a recommendation only until `choose --backtest`
+`choose --apply` records the winner (a lone eligible candidate is recorded with no review, as `only_eligible`). Clip apply is on from the start; stills apply is a recommendation only until `choose --backtest`
 enables it (agreement of at least 0.70 over at least 5 of the owner's own picks). Each autonomous pick is logged in `decisions.jsonl`
 (`decided_by: root-autonomous`) and the owner reverses any one with `choose --revert KEY`. Still owner-only inside this
 hand-over: a certain gate fail and `--override-fail`, deputy-spectacles, and any pick the owner already made (apply never overwrites it).
