@@ -2360,21 +2360,23 @@
     "job_id": "stills-47b73594",
     "title": "thakurda",
     "month": "2026-12",
-    "units": 0.19,
+    "units": 0.2971,
     "state": "settled",
     "forecast_units": 0.8151233333333332,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
-    "root": "thakurda"
+    "root": "thakurda",
+    "units_note": "owner balance 384.15 -> 383.57 (before the b1 batch) = 0.58 CU for stills-47b73594 and stills-9a43086c together, split by notebook seconds (approximate); was 0.19"
   },
   {
     "job_id": "stills-9a43086c",
     "title": "thakurda",
     "month": "2026-12",
-    "units": 0.22,
+    "units": 0.2829,
     "state": "settled",
     "forecast_units": 0.8578033333333333,
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
-    "root": "thakurda"
+    "root": "thakurda",
+    "units_note": "owner balance 384.15 -> 383.57 (before the b1 batch) = 0.58 CU for stills-47b73594 and stills-9a43086c together, split by notebook seconds (approximate); was 0.22"
   },
   {
     "job_id": "film-clips-cad81727",
