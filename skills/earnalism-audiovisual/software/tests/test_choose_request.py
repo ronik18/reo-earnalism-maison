@@ -227,3 +227,85 @@ def test_real_ffmpeg_default_runner(tmp_path):
     doc = json.loads(_write(scope, cands).read_text("utf-8"))
     img = Image.open(scope / doc["sheets"]["A"][0])
     assert img.size[0] > 64
+
+
+def _rewrite_request(p, mutate):
+    doc = json.loads(p.read_text("utf-8"))
+    doc.pop("request_sha256")
+    mutate(doc)
+    doc["request_sha256"] = cr._request_sha256(doc)
+    p.write_text(json.dumps(doc), "utf-8")
+
+
+def test_verify_uses_private_labels_not_the_request_label_list(tmp_path):
+    (tmp_path / "src").mkdir()
+    cands = _stills(tmp_path / "src", 3)
+    scope = tmp_path / "scope"
+    p = _write(scope, cands)
+    victim = cands[0].files[0]
+    victim.write_bytes(victim.read_bytes() + b"\0")
+    _rewrite_request(p, lambda d: d.update(labels=[]))               # hash recomputed: request looks untouched
+    with pytest.raises(cr.StaleRequest):
+        cr.verify_request(scope, cands)
+
+
+def test_verify_refuses_a_dropped_label_even_with_recomputed_hash(tmp_path):
+    (tmp_path / "src").mkdir()
+    cands = _stills(tmp_path / "src", 3)
+    scope = tmp_path / "scope"
+    p = _write(scope, cands)
+    _rewrite_request(p, lambda d: d.update(labels=d["labels"][:-1]))
+    with pytest.raises(cr.StaleRequest):
+        cr.verify_request(scope, cands)
+
+
+def test_rewrite_into_existing_scope_leaves_no_old_sheets(tmp_path):
+    (tmp_path / "src").mkdir()
+    scope = tmp_path / "scope"
+    cands = _stills(tmp_path / "src", 5)
+    _write(scope, cands)
+    assert sorted(x.name for x in (scope / "sheets").iterdir()) == [f"{c}.png" for c in "ABCDE"]
+    _write(scope, cands[:3])
+    assert sorted(x.name for x in (scope / "sheets").iterdir()) == ["A.png", "B.png", "C.png"]
+    assert sorted(x.name for x in scope.iterdir()) == ["hashes.private.json", "labels.private.json",
+                                                       "request.json", "sheets"]
+    cr.verify_request(scope, cands[:3])
+
+
+def test_failed_render_leaves_the_previous_request_intact(tmp_path):
+    (tmp_path / "src").mkdir()
+    scope = tmp_path / "scope"
+    old = ce.clip_candidates(_clip_files(tmp_path / "src", {"takeone": 2}))
+    _write(scope, old, runner=FakeFfmpeg(), probe=lambda p: 2.0)
+    before = {x.relative_to(scope).as_posix(): x.read_bytes() for x in scope.rglob("*") if x.is_file()}
+
+    class Boom(FakeFfmpeg):
+        def __call__(self, cmd):
+            if len(self.cmds) >= 15:
+                raise RuntimeError("ffmpeg died")
+            super().__call__(cmd)
+
+    new = ce.clip_candidates(_clip_files(tmp_path / "src", {"takethree": 1, "takefour": 1}))
+    with pytest.raises(RuntimeError):
+        _write(scope, new, runner=Boom(), probe=lambda p: 2.0)
+    after = {x.relative_to(scope).as_posix(): x.read_bytes() for x in scope.rglob("*") if x.is_file()}
+    assert after == before
+    cr.verify_request(scope, old)
+
+
+def test_context_naming_a_candidate_is_refused(tmp_path):
+    (tmp_path / "src").mkdir()
+    chains = _clip_files(tmp_path / "src", {"takeone": 2})
+    cands = ce.clip_candidates(chains)
+    c = cands[0]
+    bad = [{"note": "see takeone-c1 here"},                       # the candidate key
+           {"neighbour": str(c.files[0])},                        # a file path
+           {"neighbour": c.files[0].name},                        # a file name
+           {"deep": [{"x": next(iter(c.sha256.values()))}]}]      # a sha256, nested
+    for ctx in bad:
+        with pytest.raises(ValueError):
+            cr.write_request(tmp_path / "scope", "s", "clip", cands, ctx, POLICY, runner=FakeFfmpeg(),
+                             probe=lambda p: 2.0)
+    assert not (tmp_path / "scope").exists()
+    cr.write_request(tmp_path / "scope", "s", "clip", cands, {"note": "the night market, warm light"}, POLICY,
+                     runner=FakeFfmpeg(), probe=lambda p: 2.0)

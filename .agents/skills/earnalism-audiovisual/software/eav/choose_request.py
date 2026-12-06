@@ -197,36 +197,67 @@ def write_request(scope_dir: Path, scope: str, kind: str, candidates: list, cont
         raise ValueError("no eligible candidate: nothing to put in front of reviewers")
     if len(order) > len(LABELS):
         raise ValueError(f"{len(order)} eligible candidates; at most {len(LABELS)} can be labelled")
+    _check_context(context, candidates)
     runner = runner or _default_runner
     probe = probe or _default_probe
-    sheets_dir = scope_dir / "sheets"
-    sheets_dir.mkdir(parents=True, exist_ok=True)
+    scope_dir.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(dir=scope_dir, prefix=".sheets-new-"))   # swapped in only after every sheet renders
+    try:
+        return _write_staged(scope_dir, staging, scope, kind, candidates, context, policy, weights, order,
+                             runner, probe)
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
 
+
+def _check_context(context, candidates) -> None:
+    """The context is stored verbatim, so it must not name a candidate: key, file path or name, or sha256."""
+    text = json.dumps(context, ensure_ascii=False)
+    for c in candidates:
+        needles = [c.key] + [str(p) for p in c.files] + [Path(p).name for p in c.files] + list(c.sha256.values())
+        for n in needles:
+            if n and not (n.isdigit() and len(n) <= 3 and n == c.key) and n in text:
+                raise ValueError(f"context names a candidate ({n!r}): reviewers must stay blind; describe it "
+                                 "without keys, file names, paths or hashes")
+
+
+def _write_staged(scope_dir, staging, scope, kind, candidates, context, policy, weights, order, runner, probe):
     labels, sheets, label_key, hashes = [], {}, {}, {}
     for label, idx in zip(LABELS, order):
         cand = candidates[idx]
-        out = sheets_dir / f"{label}.png"
+        out = staging / f"{label}.png"
         if kind == "still":
             _still_sheet(cand, out)
         else:
             _clip_sheet(cand, out, runner, probe)
         labels.append(label)
-        sheets[label] = [out.relative_to(scope_dir).as_posix()]
+        sheets[label] = [f"sheets/{label}.png"]
         label_key[label] = cand.key
         hashes[label] = dict(cand.sha256)
 
     ineligible = [{"key": c.key, "level": c.level, "why": c.why} for c in candidates if not c.eligible]
-    _atomic(scope_dir / "labels.private.json", _dump(
-        {"schema": PRIVATE_SCHEMA, "scope": scope, "kind": kind, "labels": label_key, "ineligible": ineligible}))
-    _atomic(scope_dir / "hashes.private.json", _dump({"schema": HASHES_SCHEMA, "labels": hashes}))
-
     doc = {"schema": REQUEST_SCHEMA, "scope": scope, "kind": kind,
            "rubric": {dim: MEANINGS[dim] for dim in weights},
            "scale": list(policy["scale"]), "evidence_below": policy["evidence_below"],
            "labels": labels, "sheets": sheets, "context": context}
     doc["request_sha256"] = _request_sha256(doc)
-    path = scope_dir / "request.json"
-    _atomic(path, _dump(doc))
+    # Everything is rendered; now swap. The old sheets are parked, restored if the swap fails, dropped otherwise.
+    sheets_dir, parked = scope_dir / "sheets", scope_dir / ".sheets-old"
+    shutil.rmtree(parked, ignore_errors=True)
+    if sheets_dir.exists():
+        os.replace(sheets_dir, parked)
+    try:
+        os.replace(staging, sheets_dir)
+        _atomic(scope_dir / "labels.private.json", _dump(
+            {"schema": PRIVATE_SCHEMA, "scope": scope, "kind": kind, "labels": label_key, "ineligible": ineligible}))
+        _atomic(scope_dir / "hashes.private.json", _dump({"schema": HASHES_SCHEMA, "labels": hashes}))
+        path = scope_dir / "request.json"
+        _atomic(path, _dump(doc))
+    except BaseException:
+        if parked.exists():
+            shutil.rmtree(sheets_dir, ignore_errors=True)
+            os.replace(parked, sheets_dir)
+        raise
+    shutil.rmtree(parked, ignore_errors=True)
     return path
 
 
@@ -244,10 +275,15 @@ def verify_request(scope_dir: Path, candidates: list) -> None:
     request = load("request.json")
     if not isinstance(request, dict) or request.get("request_sha256") != _request_sha256(request):
         raise StaleRequest("request.json changed after it was written; write the request again")
-    label_key = load("labels.private.json").get("labels") or {}
-    recorded = load("hashes.private.json").get("labels") or {}
+    label_key = load("labels.private.json").get("labels")
+    recorded = load("hashes.private.json").get("labels")
+    if not isinstance(label_key, dict) or not isinstance(recorded, dict) or not label_key:
+        raise StaleRequest("the private label files are unreadable; write the request again")
+    # the private files are authoritative: the request's own label list must agree with them exactly
+    if not (set(request.get("labels") or []) == set(label_key) == set(recorded)):
+        raise StaleRequest("request.json and the private label files disagree on the labels; write the request again")
     by_key = {c.key: c for c in candidates}
-    for label in request.get("labels", []):
+    for label in sorted(label_key):
         cand = by_key.get(label_key.get(label))
         if cand is None:
             raise StaleRequest(f"label {label}: its candidate is no longer in the set; write the request again")
