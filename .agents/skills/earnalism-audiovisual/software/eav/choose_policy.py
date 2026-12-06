@@ -4,6 +4,8 @@ Weights, the per-dimension floor, the winning margin and the reviewer count live
 carries its own `bounds`; a value outside them, a missing key or weights that do not sum to 1 is refused with an
 error naming the field. Stills drop `motion` and renormalise the remaining weights."""
 import json
+import os
+import tempfile
 from pathlib import Path
 
 PATH = Path(__file__).resolve().parents[2] / "references" / "choose-policy.json"
@@ -71,6 +73,21 @@ def load_policy(path: Path | None = None) -> dict:
         raise ValueError(f"{path}: not valid JSON: {e}") from e
     _validate(doc, path)
     return doc
+
+
+def save_policy(policy: dict, path: Path | None = None) -> Path:
+    """Validate `policy`, then replace the file atomically (temp file + os.replace); ValueError and nothing written when invalid."""
+    path = Path(path) if path is not None else PATH
+    _validate(policy, path)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(json.dumps(policy, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+    return path
 
 
 def weights_for(policy: dict, kind: str) -> dict[str, float]:

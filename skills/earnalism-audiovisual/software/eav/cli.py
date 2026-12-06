@@ -11378,6 +11378,12 @@ def cmd_retro(args):
         raise Stop(str(e), e.next_action) from e
 
 
+def cmd_evolve(args):
+    """The bounded, resumable build -> critique -> retro -> tune driver (eav/evolve.py); it spends nothing and approves nothing."""
+    from . import evolve   # imported here only, like cmd_retro
+    return evolve.run(args.root, args.film, args.max_rounds)
+
+
 def cmd_make(args):
     from . import make   # make imports this module
     return make.cmd_make(args)
@@ -11390,7 +11396,7 @@ def cmd_lang_root(args):
 
 
 SELF_NEXT = ("make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention", "identity-film",
-             "benchmark", "season", "analytics", "critique", "critique-loop", "choose", "retro")   # these print their own single Next: line (main adds none)
+             "benchmark", "season", "analytics", "critique", "critique-loop", "choose", "retro", "evolve")   # these print their own single Next: line (main adds none)
 
 COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
@@ -11421,7 +11427,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "analytics": lambda a: _growth("analytics", "cmd_analytics", a),
             "critique": lambda a: _growth("critique", "cmd_critique", a),
             "critique-loop": lambda a: _growth("critique", "cmd_critique", a),
-            "choose": cmd_choose, "retro": cmd_retro}
+            "choose": cmd_choose, "retro": cmd_retro, "evolve": cmd_evolve}
 
 
 def _growth(module, name, args):
@@ -12021,6 +12027,11 @@ def _parser():
     s.add_argument("--out")
     from . import critique   # the critique step (critique, critique-loop): its own command, never run by make
     critique.add_parsers(add)
+    s = add("evolve", help="the bounded, resumable loop: orchestrate, critique, retro, accept one bounded policy change; stops "
+                           "on met, round_limit, no_progress, over_reserve_or_cap, needs_owner or needs_root; spends nothing "
+                           "of its own and approves nothing (eav/evolve.py)")
+    s.add_argument("--film", type=int, default=1)
+    s.add_argument("--max-rounds", type=int, default=3, help="judged rounds in all, across restarts (default 3)")
     s = add("choose", help="the pick judge: a blind request for root's reviewers, then --apply records the winner "
                            "(a stills job's candidates, or a Wan shot's takes)")
     s.add_argument("--job", help="an imported stills, retouch, touchup or edit job: one request per still key")
