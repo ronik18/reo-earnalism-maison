@@ -5,13 +5,14 @@ the rule from the spec and the policy (references/choose-policy.json) to the val
 
 - ineligible (certain-fail) candidates are removed: none left is `no_pick_redo`, one left is `only_eligible`
   (no reviews needed);
-- otherwise `pick` only when enough distinct reviewers answered, every critic names the same eligible winner, that
-  winner is the weighted-score leader, its weakest judged dimension is at least `min_dimension` and its lead over the
-  runner-up is at least `margin`; anything else is `needs_owner` and `reasons` names the first failing condition.
+- otherwise `pick` only when enough distinct critics answered, every critic names the same eligible winner, that
+  winner is the weighted-score leader, no reviewer scored it under `min_dimension` and its lead over the runner-up is
+  at least `margin`; anything else is `needs_owner` and `reasons[0]` names the failing condition.
 
-A candidate's score is the sum over the judged dimensions of weight * the mean of the critics' scores (a devil's
-advocate counts toward `min_reviewers` and may name another winner, but its scores do not enter the mean). A still
-does not judge `motion`."""
+A candidate's score is the sum over the judged dimensions of weight * the mean of the critics' scores. Quorum
+(`min_reviewers`) counts critics only; a devil's advocate is an extra voice: it may name another winner and its note
+is always recorded, but its scores do not enter the mean. Every critic's and the advocate's own score for the leader
+must reach `min_dimension` on every judged dimension. A still does not judge `motion`."""
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -21,6 +22,8 @@ from eav.choose_evidence import Candidate
 
 REVIEW_SCHEMA = "eav.choose-review/1"
 ROLES = ("critic", "devils_advocate")
+SCORE_MAX = 4          # scores are whole numbers 0..SCORE_MAX; pinned to the policy's scale by a test
+EVIDENCE_BELOW = 3     # a score under this needs evidence; pinned to the policy's evidence_below by a test
 _EPS = 1e-9
 
 
@@ -60,10 +63,15 @@ def load_review(path: Path, request: dict) -> dict:
         bad("review must be a JSON object")
     if doc.get("schema") != REVIEW_SCHEMA:
         bad(f"schema must be {REVIEW_SCHEMA!r}")
-    if doc.get("request_sha256") != request.get("request_sha256"):
+    for field in ("request_sha256", "scope"):
+        if not isinstance(request.get(field), str) or not request[field].strip():
+            bad(f"the request has no {field}")
+    if request.get("kind") not in choose_policy.KINDS:
+        bad(f"the request has no valid kind (one of {', '.join(choose_policy.KINDS)})")
+    if doc.get("request_sha256") != request["request_sha256"]:
         bad("request_sha256 does not match the request this review should answer")
-    if doc.get("scope") != request.get("scope"):
-        bad(f"scope {doc.get('scope')!r} is not the request's scope {request.get('scope')!r}")
+    if doc.get("scope") != request["scope"]:
+        bad(f"scope {doc.get('scope')!r} is not the request's scope {request['scope']!r}")
     if not isinstance(doc.get("reviewer"), str) or not doc["reviewer"].strip():
         bad("reviewer must be a non-empty string")
     if doc.get("role") not in ROLES:
@@ -76,9 +84,8 @@ def load_review(path: Path, request: dict) -> dict:
     labels = list(request.get("labels") or [])
     if doc.get("winner") not in labels:
         bad(f"winner {doc.get('winner')!r} is not a label of the request ({', '.join(labels)})")
-    lo, hi = request.get("scale", [0, 4])
-    below = request.get("evidence_below", 3)
-    dims = _dims(request.get("kind", "clip"))
+    lo, hi, below = 0, SCORE_MAX, EVIDENCE_BELOW
+    dims = _dims(request["kind"])
     scores, evidence = doc.get("scores"), doc.get("evidence", {})
     if not isinstance(scores, dict):
         bad("scores must be an object {label: {dimension: int}}")
@@ -110,10 +117,17 @@ def _mean(values) -> float:
     return sum(values) / len(values)
 
 
+def _norm(name: str) -> str:
+    return name.strip().casefold()
+
+
 def decide(candidates: list, reviews: list, labels: dict, policy: dict, kind: str) -> Decision:
     """Apply the decision rule. `labels` maps label -> candidate key (labels.private.json["labels"]); `reviews` are
     already validated by `load_review`. Never returns an ineligible candidate as the winner."""
     weights = choose_policy.weights_for(policy, kind)
+    keys_seen = list(labels.values())
+    for key in sorted({k for k in keys_seen if keys_seen.count(k) > 1}):
+        raise ReviewError(f"labels are not one-to-one: more than one label maps to candidate {key}")
     eligible = [c for c in candidates if c.eligible]
     if not eligible:
         return Decision("no_pick_redo", None, {}, None,
@@ -129,7 +143,10 @@ def decide(candidates: list, reviews: list, labels: dict, policy: dict, kind: st
     for c in eligible:
         if c.key not in by_key:
             raise ReviewError(f"eligible candidate {c.key} has no label in the request")
-    names = [r["reviewer"] for r in reviews]
+    for field in ("request_sha256", "scope"):
+        if len({r.get(field) for r in reviews}) > 1 or any(not r.get(field) for r in reviews):
+            raise ReviewError(f"the reviews do not all answer one request: {field} differs or is missing")
+    names = [_norm(r["reviewer"]) for r in reviews]
     dup = sorted({n for n in names if names.count(n) > 1})
     if dup:
         raise ReviewError(f"reviewer {', '.join(dup)} appears more than once: reviews must be independent")
@@ -142,31 +159,30 @@ def decide(candidates: list, reviews: list, labels: dict, policy: dict, kind: st
 
     critics = [r for r in reviews if r.get("role") == "critic"]
     advocates = [r for r in reviews if r.get("role") == "devils_advocate"]
-    reasons = []
-
-    def needs(why):
-        return Decision("needs_owner", None, scores, margin, reasons + [why])
-
+    notes = [f"devil's advocate {r['reviewer']} (winner {r['winner']}): {r.get('runner_up_wins_if', '').strip()}"
+             for r in advocates]
     scores, margin = {}, None
-    if critics:
-        for c in eligible:
-            label = by_key[c.key]
-            total = 0.0
-            for dim, w in weights.items():
-                try:
-                    total += w * _mean([r["scores"][label][dim] for r in critics])
-                except KeyError as e:
-                    raise ReviewError(f"a critic review has no score for label {label} dimension {dim}") from e
-            scores[c.key] = round(total, 4)
+
+    def needs(*why):
+        return Decision("needs_owner", None, scores, margin, list(why) + notes)
+
+    for c in eligible if critics else []:
+        label = by_key[c.key]
+        total = 0.0
+        for dim, w in weights.items():
+            try:
+                total += w * _mean([r["scores"][label][dim] for r in critics])
+            except KeyError as e:
+                raise ReviewError(f"a critic review has no score for label {label} dimension {dim}") from e
+        scores[c.key] = round(total, 4)
     ranked = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
     if len(ranked) >= 2:
         margin = round(ranked[0][1] - ranked[1][1], 4)
 
     n_min = int(policy["min_reviewers"])
-    if len(reviews) < n_min:
-        return needs(f"needs {n_min} independent reviewers (min_reviewers), got {len(reviews)}")
-    if not critics:
-        return needs("no critic review: a devil's advocate alone cannot score the candidates")
+    if len(critics) < n_min:
+        return needs(f"needs {n_min} independent critics (min_reviewers), got {len(critics)}; "
+                     f"a devil's advocate does not count")
     winners = {r["winner"] for r in critics}
     if len(winners) > 1:
         picks = ", ".join(f"{r['reviewer']} names {r['winner']}" for r in critics)
@@ -178,15 +194,20 @@ def decide(candidates: list, reviews: list, labels: dict, policy: dict, kind: st
     if labels[agreed] != leader:
         return needs(f"the critics' winner {agreed} is not the weighted-score leader ({by_key[leader]})")
     label = by_key[leader]
-    dim_means = {d: _mean([r["scores"][label][d] for r in critics]) for d in weights}
-    low_dim = min(dim_means, key=lambda d: (dim_means[d], d))
-    if dim_means[low_dim] + _EPS < policy["min_dimension"]:
-        return needs(f"the leader's lowest dimension {low_dim} is {round(dim_means[low_dim], 4)}, "
-                     f"under min_dimension {policy['min_dimension']}")
+    low = []
+    for r in critics + advocates:
+        who = "critic" if r["role"] == "critic" else "devil's advocate"
+        for dim in weights:
+            try:
+                v = r["scores"][label][dim]
+            except KeyError as e:
+                raise ReviewError(f"review by {r['reviewer']} has no score for label {label} dimension {dim}") from e
+            if v < policy["min_dimension"]:
+                cited = ((r.get("evidence") or {}).get(label) or {}).get(dim, "no evidence given")
+                low.append(f"{who} {r['reviewer']} scored the leader {label} {v} on {dim}, under min_dimension "
+                           f"{policy['min_dimension']}: {cited}")
+    if low:
+        return needs(*low)
     if margin + _EPS < policy["margin"]:
         return needs(f"the lead over the runner-up is {margin}, under the margin {policy['margin']}")
-    for r in advocates:
-        if r["winner"] != agreed:
-            reasons.append(f"devil's advocate {r['reviewer']} argued for {r['winner']}: "
-                           f"{r.get('runner_up_wins_if', '').strip()}")
-    return Decision("pick", leader, scores, margin, reasons)
+    return Decision("pick", leader, scores, margin, notes)

@@ -51,7 +51,7 @@ def test_clear_winner_two_reviewers_is_pick():
     assert d.status == "pick" and d.winner == "k1"
     assert d.scores == {"k1": 4.0, "k2": 2.0}
     assert d.margin == 2.0
-    assert d.reasons == [] or all(isinstance(r, str) for r in d.reasons)
+    assert d.reasons == []
 
 
 def test_single_reviewer_is_needs_owner():
@@ -80,6 +80,16 @@ def test_low_dimension_blocks_pick():
     assert d.scores["k1"] > d.scores["k2"] + POLICY["margin"]
     assert d.status == "needs_owner" and d.winner is None
     assert any("anatomy" in r and "min_dimension" in r for r in d.reasons)
+
+
+def test_one_critic_below_min_dimension_blocks_pick_even_if_mean_is_fine():
+    r1 = review("r1", scores={"A": (4, {"anatomy": 0}), "B": 2})
+    r2 = review("r2", scores={"A": 4, "B": 2})
+    d = cd.decide(CANDS, [r1, r2], LABELS, POLICY, "still")
+    assert d.status == "needs_owner" and d.winner is None
+    joined = " ".join(d.reasons)
+    assert "r1" in joined and "anatomy" in joined and "0" in joined and "anatomy problem in A" in joined
+    assert "r2" not in joined
 
 
 def test_all_certain_fail_is_no_pick_redo():
@@ -114,17 +124,35 @@ def test_certain_fail_never_wins_even_if_scored_highest():
 
 def test_devils_advocate_may_differ_and_is_recorded():
     rs = [review("r1"), review("r2"),
-          review("da", role="devils_advocate", winner="B", scores={"A": 1, "B": 4})]
+          review("da", role="devils_advocate", winner="B", scores={"A": 2, "B": 4})]
     d = cd.decide(CANDS, rs, LABELS, POLICY, "still")
     assert d.status == "pick" and d.winner == "k1"
     assert d.scores == {"k1": 4.0, "k2": 2.0}  # the advocate's scores do not enter the mean
-    assert any("if the hands were fixed" in r for r in d.reasons)
+    assert len(d.reasons) == 1 and "if the hands were fixed" in d.reasons[0] and "da" in d.reasons[0]
 
 
-def test_devils_advocate_counts_toward_min_reviewers():
-    rs = [review("r1"), review("da", role="devils_advocate", winner="B", scores={"A": 1, "B": 4})]
+def test_agreeing_advocate_note_is_still_recorded():
+    rs = [review("r1"), review("r2"), review("da", role="devils_advocate", winner="A")]
     d = cd.decide(CANDS, rs, LABELS, POLICY, "still")
-    assert d.status == "pick" and d.winner == "k1"
+    assert d.status == "pick"
+    assert len(d.reasons) == 1 and "if the hands were fixed" in d.reasons[0]
+
+
+def test_advocate_low_score_for_leader_blocks_pick():
+    rs = [review("r1"), review("r2"),
+          review("da", role="devils_advocate", winner="B", scores={"A": (4, {"anatomy": 1}), "B": 4})]
+    d = cd.decide(CANDS, rs, LABELS, POLICY, "still")
+    assert d.status == "needs_owner" and d.winner is None
+    joined = " ".join(d.reasons)
+    assert "da" in joined and "anatomy" in joined and "1" in joined and "anatomy problem in A" in joined
+    assert "if the hands were fixed" in joined
+
+
+def test_devils_advocate_does_not_count_toward_quorum():
+    rs = [review("r1"), review("da", role="devils_advocate", winner="B", scores={"A": 2, "B": 4})]
+    d = cd.decide(CANDS, rs, LABELS, POLICY, "still")
+    assert d.status == "needs_owner" and d.winner is None
+    assert "critic" in d.reasons[0] and "min_reviewers" in d.reasons[0]
 
 
 def test_only_advocates_is_needs_owner():
@@ -158,6 +186,10 @@ def test_module_is_pure():
     assert not imported & {"subprocess", "socket", "urllib", "requests", "shutil", "tempfile", "os"}
     calls = {n.func.attr for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)}
     assert not calls & {"write_text", "write_bytes", "mkdir", "open", "unlink"}
+    names = {n.func.id for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}
+    assert not names & {"open", "exec", "eval", "compile", "__import__"}
+    assert not [n for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+                and n.func.id == "print" and any(k.arg == "file" for k in n.keywords)]
 
 
 def write(tmp_path, doc):
@@ -244,3 +276,57 @@ def test_unreadable_file_is_review_error(tmp_path):
         cd.load_review(p, request(("A", "B")))
     with pytest.raises(cd.ReviewError):
         cd.load_review(tmp_path / "missing.json", request(("A", "B")))
+
+
+def test_request_must_carry_sha_scope_and_kind(tmp_path):
+    for key in ("request_sha256", "scope", "kind"):
+        req = request(("A", "B"))
+        req[key] = "" if key != "kind" else "movie"
+        with pytest.raises(cd.ReviewError, match=key):
+            cd.load_review(write(tmp_path, review("r1")), req)
+        del req[key]
+        with pytest.raises(cd.ReviewError, match=key):
+            cd.load_review(write(tmp_path, review("r1")), req)
+    # None == None must not pass
+    req = request(("A", "B"))
+    req["request_sha256"] = None
+    doc = review("r1")
+    doc["request_sha256"] = None
+    with pytest.raises(cd.ReviewError, match="request_sha256"):
+        cd.load_review(write(tmp_path, doc), req)
+
+
+def test_scale_and_evidence_threshold_are_constants_pinned_to_policy(tmp_path):
+    assert POLICY["scale"] == [0, cd.SCORE_MAX] and POLICY["evidence_below"] == cd.EVIDENCE_BELOW
+    req = request(("A", "B"))
+    req["scale"], req["evidence_below"] = [0, 9], 0   # a request cannot loosen the rules
+    doc = review("r1")
+    doc["scores"]["A"]["anatomy"] = 5
+    with pytest.raises(cd.ReviewError, match="A.*anatomy"):
+        cd.load_review(write(tmp_path, doc), req)
+    doc = review("r1")
+    del doc["evidence"]["B"]["composition"]
+    with pytest.raises(cd.ReviewError, match="B.*composition"):
+        cd.load_review(write(tmp_path, doc), req)
+
+
+def test_load_review_keeps_sha_and_scope(tmp_path):
+    doc = cd.load_review(write(tmp_path, review("r1")), request(("A", "B")))
+    assert doc["request_sha256"] == SHA and doc["scope"] == "job-1"
+
+
+def test_decide_rejects_reviews_of_different_requests():
+    with pytest.raises(cd.ReviewError, match="request_sha256"):
+        cd.decide(CANDS, [review("r1"), review("r2", request_sha256="0" * 64)], LABELS, POLICY, "still")
+    with pytest.raises(cd.ReviewError, match="scope"):
+        cd.decide(CANDS, [review("r1"), review("r2", scope="other")], LABELS, POLICY, "still")
+
+
+def test_duplicate_reviewer_is_normalised():
+    with pytest.raises(cd.ReviewError):
+        cd.decide(CANDS, [review("Claude "), review("claude")], LABELS, POLICY, "still")
+
+
+def test_labels_must_be_one_to_one():
+    with pytest.raises(cd.ReviewError, match="k1"):
+        cd.decide(CANDS, [review("r1"), review("r2")], {"A": "k1", "B": "k1"}, POLICY, "still")
