@@ -2804,7 +2804,7 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-06T04:26:29+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 2
   },
   {
     "job_id": "film-clips-5f6ca5c7",
@@ -2819,7 +2819,7 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-06T04:26:30+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 2
   },
   {
     "job_id": "film-clips-243e17a2",
@@ -3944,6 +3944,22 @@
         "at": "2026-12-06T04:54:49+00:00",
         "status": "ok",
         "settled_at": "2026-12-06T05:16:34.760636+00:00"
+      },
+      {
+        "run_id": "film-clips-3bbd6a97#2",
+        "job_id": "film-clips-3bbd6a97",
+        "usd": 2.5480166666666664,
+        "seconds": 0.0,
+        "at": "2026-12-06T05:19:41+00:00",
+        "status": "pending"
+      },
+      {
+        "run_id": "film-clips-5f6ca5c7#2",
+        "job_id": "film-clips-5f6ca5c7",
+        "usd": 2.5480166666666664,
+        "seconds": 0.0,
+        "at": "2026-12-06T05:19:41+00:00",
+        "status": "pending"
       }
     ]
   }
