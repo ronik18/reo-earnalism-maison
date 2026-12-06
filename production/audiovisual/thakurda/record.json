@@ -126912,6 +126912,65 @@
       },
       "path": "stills/stills-9a43086c/f01s017-8--c3.png",
       "sha256": "54e305e02b54a8c621db116266f4ec625e33a14fca3c8fa7654768af6492073a"
+    },
+    {
+      "bytes": 1924,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s001-stills-7881c43c94",
+        "job_kind": "stills",
+        "manifest": "jobs/adopt-f01s001-stills-7881c43c94/adoption.json",
+        "scene": "f01s001"
+      },
+      "path": "jobs/adopt-f01s001-stills-7881c43c94/adoption.json",
+      "sha256": "3d709523a36e796a3ced9619854b18d933dfbc5f9345af6a2bcc5ef53669707b"
+    },
+    {
+      "bytes": 1367252,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/touchups/f01s001-9-sleeve.png",
+        "job_id": "adopt-f01s001-stills-7881c43c94",
+        "job_kind": "stills",
+        "key": "f01s001-9"
+      },
+      "path": "stills/adopt-f01s001-stills-7881c43c94/f01s001-9--c1.png",
+      "sha256": "d936941b84aed4079d6e7d5aaada7c92134887b850a122a82c923c07c716237e"
+    },
+    {
+      "bytes": 293,
+      "kind": "stills_pick",
+      "meta": {
+        "adopted": true,
+        "choices": {
+          "f01s001-9": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s001-stills-7881c43c94/f01s001-9--c1.png",
+            "sha256": "d936941b84aed4079d6e7d5aaada7c92134887b850a122a82c923c07c716237e"
+          }
+        },
+        "job_id": "adopt-f01s001-stills-7881c43c94",
+        "version": 1
+      },
+      "path": "picks/adopt-f01s001-stills-7881c43c94.pick-1.json",
+      "sha256": "1fbe641bc26af9c32c4c8a552470a53928a9a2a6c31416635fd875b877faad1c"
+    },
+    {
+      "bytes": 58073,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 1.4149333333333334,
+        "inputs_zip": "jobs/stills-d72bb0dd/inputs.zip",
+        "job_id": "stills-d72bb0dd",
+        "job_kind": "stills",
+        "manifest": "jobs/stills-d72bb0dd/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/stills-d72bb0dd/stills.ipynb",
+      "sha256": "6894156f091f2bd36495f633feaf883239339cd8620122f32db40994dc530f57"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -140275,6 +140334,67 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-06T18:40:59.782996+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s001-stills-7881c43c94",
+        "kind": "stills",
+        "scene": "f01s001",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-06T18:41:00.054078+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "3d709523a36e796a3ced9619854b18d933dfbc5f9345af6a2bcc5ef53669707b",
+        "files": [
+          "stills/adopt-f01s001-stills-7881c43c94/f01s001-9--c1.png"
+        ],
+        "job_id": "adopt-f01s001-stills-7881c43c94",
+        "kind": "stills"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-06T18:41:00.383218+00:00",
+      "detail": {
+        "adopted": true,
+        "choices": {
+          "f01s001-9": 1
+        },
+        "job_id": "adopt-f01s001-stills-7881c43c94",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-06T18:42:24.848691+00:00",
+      "detail": {
+        "forecast_units": 1.4149333333333334,
+        "job_id": "stills-d72bb0dd",
+        "kind": "stills"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-06T18:42:25.009698+00:00",
+      "detail": {
+        "job_id": "stills-d72bb0dd",
+        "kind": "stills",
+        "scene": "f01s001",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
