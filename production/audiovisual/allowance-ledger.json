@@ -3959,10 +3959,11 @@
       {
         "run_id": "film-clips-5f6ca5c7#2",
         "job_id": "film-clips-5f6ca5c7",
-        "usd": 2.5480166666666664,
-        "seconds": 0.0,
+        "usd": 1.2813394893119527,
+        "seconds": 1759.499826866,
         "at": "2026-12-06T05:19:41+00:00",
-        "status": "pending"
+        "status": "ok",
+        "settled_at": "2026-12-06T06:26:43.621640+00:00"
       }
     ]
   }

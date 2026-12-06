@@ -1,13 +1,82 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 176,
+      "path": "done.json",
+      "sha256": "eea4741feca3d3c2274de2ed22a880972d971735883e92b42113ed475fc9346e"
+    },
+    {
+      "bytes": 640513,
+      "path": "f01s007-1-t2-c1.last-depth.png",
+      "sha256": "80e69ad0f3cf944f182cdced48c14d04ae7aa88bab5f5b1b90975a926564e305"
+    },
+    {
+      "bytes": 847092,
+      "path": "f01s007-1-t2-c1.last.png",
+      "sha256": "d79a8de01e09aa637678b328f84648e3476e2aefaef227a27a5b6099885ae397"
+    },
+    {
+      "bytes": 22729237,
+      "path": "f01s007-1-t2-c1.mp4",
+      "sha256": "f0142210a71020b69060d9ed53851fdb33c8f7ac2d184d5434033a630ade92a4"
+    },
+    {
+      "bytes": 648072,
+      "path": "f01s007-1-t2.last-depth.png",
+      "sha256": "1446b0e2b170403a47d169aaadb67bbc89676544a0d08bce6c73b9fab1114071"
+    },
+    {
+      "bytes": 852536,
+      "path": "f01s007-1-t2.last.png",
+      "sha256": "b726d241b876fa407effd6cfe7dc097597c49500604cdadec1d35a95c80e9317"
+    },
+    {
+      "bytes": 22120779,
+      "path": "f01s007-1-t2.mp4",
+      "sha256": "290fdea22714681c57342cebec4cce894614bc4bff3fd353ec5a29c1900ef596"
+    },
+    {
+      "bytes": 718647,
+      "path": "f01s007-1.depth.png",
+      "sha256": "cbd75651b27451b36743483ebbbe24c3e60d513b0b1d0b8dcdab2dc6a531a95b"
+    },
+    {
+      "bytes": 917038,
+      "path": "inputs.zip",
+      "sha256": "4b72e8bfd98836c77543723dddc47bfeb4ce9dfb5e9abe16a9901857bb84c6a2"
+    },
+    {
+      "bytes": 1874,
+      "path": "manifest.json",
+      "sha256": "560b6a66219c3a17713c6f611ca280c4cdabfb3bdcdd3932d60c52a5264de26e"
+    },
+    {
+      "bytes": 4344,
+      "path": "sessions.jsonl",
+      "sha256": "3fe2703244fbdd6c7e3d18ce06198b8cbe9370d4c28715b0cbe41a63a86fa1e0"
+    }
+  ],
+  "finished_at": "2026-12-06T06:27:03+00:00",
   "gpu": "L4",
   "job_id": "film-clips-5f6ca5c7",
+  "modal_contacted_at": "2026-12-06T05:57:19+00:00",
   "pending_run_id": "film-clips-5f6ca5c7#2",
   "r2_prefix": "gpu-jobs/thakurda/film-clips-5f6ca5c7/run-2/",
   "requested_at": "2026-12-06T05:19:41+00:00",
+  "run": {
+    "error": null,
+    "run_id": "film-clips-5f6ca5c7#2",
+    "seconds": 1759.499826866,
+    "status": "ok",
+    "usd": 1.2813394893119527
+  },
   "running_at": "2026-12-06T05:57:03+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 1759.499826866,
+  "status": "done",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 1.2813394893119527,
   "worst_case_usd": 2.548017
 }
