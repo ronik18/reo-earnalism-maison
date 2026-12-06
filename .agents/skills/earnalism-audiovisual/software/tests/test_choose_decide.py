@@ -1,0 +1,246 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from eav import choose_decide as cd
+from eav import choose_policy
+from eav.choose_evidence import Candidate
+
+POLICY = choose_policy.load_policy()
+SHA = "f" * 64
+STILL_DIMS = ("composition", "anatomy", "period", "identity", "story")
+ALL_DIMS = STILL_DIMS + ("motion",)
+
+
+def request(labels=("A", "B", "C"), kind="still"):
+    return {"schema": "eav.choose-request/1", "scope": "job-1", "kind": kind, "rubric": {},
+            "labels": list(labels), "sheets": {}, "context": {}, "scale": [0, 4], "evidence_below": 3,
+            "request_sha256": SHA}
+
+
+def cand(key, eligible=True, kind="still"):
+    return Candidate(key=key, label_hint=f"j--c{key}", files=[Path(f"{key}.png")], sha256={},
+                     level=None if eligible else "fail", why=None if eligible else "gate fail",
+                     eligible=eligible, kind=kind)
+
+
+def review(reviewer="r1", role="critic", winner="A", scores=None, kind="still", **over):
+    """scores: {label: int | (base, {dim: int})}; evidence is filled in for every score under 3."""
+    dims = STILL_DIMS if kind == "still" else ALL_DIMS
+    scores = scores or {"A": 4, "B": 2}
+    full, ev = {}, {}
+    for label, s in scores.items():
+        base, over_ = s if isinstance(s, tuple) else (s, {})
+        full[label] = {d: over_.get(d, base) for d in dims}
+        low = {d: f"{d} problem in {label}" for d, v in full[label].items() if v < 3}
+        if low:
+            ev[label] = low
+    doc = {"schema": cd.REVIEW_SCHEMA, "scope": "job-1", "request_sha256": SHA, "reviewer": reviewer, "role": role,
+           "scores": full, "evidence": ev, "winner": winner, "runner_up_wins_if": "if the hands were fixed"}
+    doc.update(over)
+    return doc
+
+
+LABELS = {"A": "k1", "B": "k2"}
+CANDS = [cand("k1"), cand("k2")]
+
+
+def test_clear_winner_two_reviewers_is_pick():
+    d = cd.decide(CANDS, [review("r1"), review("r2")], LABELS, POLICY, "still")
+    assert d.status == "pick" and d.winner == "k1"
+    assert d.scores == {"k1": 4.0, "k2": 2.0}
+    assert d.margin == 2.0
+    assert d.reasons == [] or all(isinstance(r, str) for r in d.reasons)
+
+
+def test_single_reviewer_is_needs_owner():
+    d = cd.decide(CANDS, [review("r1")], LABELS, POLICY, "still")
+    assert d.status == "needs_owner" and d.winner is None
+    assert any("reviewer" in r for r in d.reasons)
+
+
+def test_reviewers_disagree_is_needs_owner():
+    d = cd.decide(CANDS, [review("r1", winner="A"), review("r2", winner="B")], LABELS, POLICY, "still")
+    assert d.status == "needs_owner"
+    assert any("disagree" in r for r in d.reasons)
+
+
+def test_margin_too_small_is_needs_owner():
+    scores_b = {"A": (3, {"composition": 4}), "B": 3}  # A leads by 0.2222 only
+    d = cd.decide(CANDS, [review("r1", scores=scores_b), review("r2", scores=scores_b)], LABELS, POLICY, "still")
+    assert d.status == "needs_owner" and d.margin is not None and d.margin < POLICY["margin"]
+    assert any("margin" in r for r in d.reasons)
+
+
+def test_low_dimension_blocks_pick():
+    scores = {"A": (4, {"anatomy": 1}), "B": 2}
+    rs = [review("r1", scores=scores), review("r2", scores=scores)]
+    d = cd.decide(CANDS, rs, LABELS, POLICY, "still")
+    assert d.scores["k1"] > d.scores["k2"] + POLICY["margin"]
+    assert d.status == "needs_owner" and d.winner is None
+    assert any("anatomy" in r and "min_dimension" in r for r in d.reasons)
+
+
+def test_all_certain_fail_is_no_pick_redo():
+    d = cd.decide([cand("k1", False), cand("k2", False)], [], {}, POLICY, "still")
+    assert d.status == "no_pick_redo" and d.winner is None and d.margin is None
+    assert d.reasons
+
+
+def test_single_take_is_only_eligible():
+    d = cd.decide([cand("k1"), cand("k2", False)], [], {"A": "k1"}, POLICY, "still")
+    assert d.status == "only_eligible" and d.winner == "k1" and d.margin is None
+    assert d.reasons
+    d = cd.decide([cand("solo")], [], {}, POLICY, "still")
+    assert d.status == "only_eligible" and d.winner == "solo"
+
+
+def test_certain_fail_never_wins_even_if_scored_highest():
+    cands = [cand("k1"), cand("k2"), cand("k3", eligible=False)]
+    labels = {"A": "k1", "B": "k2", "C": "k3"}
+    scores = {"A": 3, "B": 2, "C": 4}
+    # reviewers name the certain-fail as winner: never a pick, never that winner
+    rs = [review("r1", scores=scores, winner="C"), review("r2", scores=scores, winner="C")]
+    d = cd.decide(cands, rs, labels, POLICY, "still")
+    assert d.status == "needs_owner" and d.winner is None
+    assert "k3" not in d.scores
+    # reviewers name an eligible winner: the certain-fail is ignored in the scores
+    rs = [review("r1", scores=scores, winner="A"), review("r2", scores=scores, winner="A")]
+    d = cd.decide(cands, rs, labels, POLICY, "still")
+    assert d.winner != "k3" and "k3" not in d.scores
+    assert d.status == "pick" and d.winner == "k1"
+
+
+def test_devils_advocate_may_differ_and_is_recorded():
+    rs = [review("r1"), review("r2"),
+          review("da", role="devils_advocate", winner="B", scores={"A": 1, "B": 4})]
+    d = cd.decide(CANDS, rs, LABELS, POLICY, "still")
+    assert d.status == "pick" and d.winner == "k1"
+    assert d.scores == {"k1": 4.0, "k2": 2.0}  # the advocate's scores do not enter the mean
+    assert any("if the hands were fixed" in r for r in d.reasons)
+
+
+def test_devils_advocate_counts_toward_min_reviewers():
+    rs = [review("r1"), review("da", role="devils_advocate", winner="B", scores={"A": 1, "B": 4})]
+    d = cd.decide(CANDS, rs, LABELS, POLICY, "still")
+    assert d.status == "pick" and d.winner == "k1"
+
+
+def test_only_advocates_is_needs_owner():
+    rs = [review("da1", role="devils_advocate"), review("da2", role="devils_advocate")]
+    d = cd.decide(CANDS, rs, LABELS, POLICY, "still")
+    assert d.status == "needs_owner"
+
+
+def test_clip_scores_motion_and_still_does_not():
+    rs = [review("r1", kind="clip", scores={"A": (4, {"motion": 1}), "B": 2}),
+          review("r2", kind="clip", scores={"A": (4, {"motion": 1}), "B": 2})]
+    cands = [cand("k1", kind="clip"), cand("k2", kind="clip")]
+    d = cd.decide(cands, rs, LABELS, POLICY, "clip")
+    assert d.status == "needs_owner"
+    assert any("motion" in r for r in d.reasons)
+    d = cd.decide(CANDS, [review("r1", scores={"A": 4, "B": 3}), review("r2", scores={"A": 4, "B": 3})],
+                  LABELS, POLICY, "still")
+    assert d.scores == {"k1": 4.0, "k2": 3.0}
+
+
+def test_duplicate_reviewer_rejected():
+    with pytest.raises(cd.ReviewError, match="r1"):
+        cd.decide(CANDS, [review("r1"), review("r1")], LABELS, POLICY, "still")
+
+
+def test_module_is_pure():
+    import ast
+    tree = ast.parse(Path(cd.__file__).read_text("utf-8"))
+    imported = {n.names[0].name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import)}
+    imported |= {n.module.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
+    assert not imported & {"subprocess", "socket", "urllib", "requests", "shutil", "tempfile", "os"}
+    calls = {n.func.attr for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)}
+    assert not calls & {"write_text", "write_bytes", "mkdir", "open", "unlink"}
+
+
+def write(tmp_path, doc):
+    p = tmp_path / "review.json"
+    p.write_text(json.dumps(doc), "utf-8")
+    return p
+
+
+def test_load_review_ok(tmp_path):
+    doc = review("r1")
+    assert cd.load_review(write(tmp_path, doc), request(("A", "B"))) == doc
+
+
+def test_missing_evidence_rejected_by_load_review(tmp_path):
+    doc = review("r1")
+    del doc["evidence"]["B"]["composition"]
+    with pytest.raises(cd.ReviewError, match="B.*composition"):
+        cd.load_review(write(tmp_path, doc), request(("A", "B")))
+    doc = review("r1")
+    doc["evidence"]["B"]["composition"] = "  "
+    with pytest.raises(cd.ReviewError, match="B.*composition"):
+        cd.load_review(write(tmp_path, doc), request(("A", "B")))
+
+
+def test_unknown_label_rejected(tmp_path):
+    doc = review("r1", scores={"A": 4, "B": 2, "Z": 4})
+    with pytest.raises(cd.ReviewError, match="Z"):
+        cd.load_review(write(tmp_path, doc), request(("A", "B")))
+    doc = review("r1", winner="Z")
+    with pytest.raises(cd.ReviewError, match="Z"):
+        cd.load_review(write(tmp_path, doc), request(("A", "B")))
+    doc = review("r1")
+    doc["evidence"]["Q"] = {"anatomy": "x"}
+    with pytest.raises(cd.ReviewError, match="Q"):
+        cd.load_review(write(tmp_path, doc), request(("A", "B")))
+
+
+def test_wrong_request_sha_rejected(tmp_path):
+    with pytest.raises(cd.ReviewError, match="request_sha256"):
+        cd.load_review(write(tmp_path, review("r1", request_sha256="0" * 64)), request(("A", "B")))
+
+
+def test_wrong_scope_or_schema_rejected(tmp_path):
+    with pytest.raises(cd.ReviewError, match="scope"):
+        cd.load_review(write(tmp_path, review("r1", scope="other")), request(("A", "B")))
+    with pytest.raises(cd.ReviewError, match="schema"):
+        cd.load_review(write(tmp_path, review("r1", schema="x/1")), request(("A", "B")))
+
+
+@pytest.mark.parametrize("bad", [5, -1, 2.5, True, "3"])
+def test_score_outside_scale_rejected(tmp_path, bad):
+    doc = review("r1")
+    doc["scores"]["A"]["anatomy"] = bad
+    with pytest.raises(cd.ReviewError, match="A.*anatomy"):
+        cd.load_review(write(tmp_path, doc), request(("A", "B")))
+
+
+def test_missing_dimension_rejected_and_kind_decides_motion(tmp_path):
+    doc = review("r1")
+    del doc["scores"]["A"]["story"]
+    with pytest.raises(cd.ReviewError, match="A.*story"):
+        cd.load_review(write(tmp_path, doc), request(("A", "B")))
+    # a clip needs motion, a still does not
+    with pytest.raises(cd.ReviewError, match="motion"):
+        cd.load_review(write(tmp_path, review("r1")), request(("A", "B"), kind="clip"))
+    cd.load_review(write(tmp_path, review("r1", kind="clip")), request(("A", "B"), kind="clip"))
+
+
+def test_role_reviewer_winner_required(tmp_path):
+    with pytest.raises(cd.ReviewError, match="role"):
+        cd.load_review(write(tmp_path, review("r1", role="judge")), request(("A", "B")))
+    with pytest.raises(cd.ReviewError, match="reviewer"):
+        cd.load_review(write(tmp_path, review("")), request(("A", "B")))
+    doc = review("r1")
+    del doc["winner"]
+    with pytest.raises(cd.ReviewError, match="winner"):
+        cd.load_review(write(tmp_path, doc), request(("A", "B")))
+
+
+def test_unreadable_file_is_review_error(tmp_path):
+    p = tmp_path / "r.json"
+    p.write_text("{nope", "utf-8")
+    with pytest.raises(cd.ReviewError):
+        cd.load_review(p, request(("A", "B")))
+    with pytest.raises(cd.ReviewError):
+        cd.load_review(tmp_path / "missing.json", request(("A", "B")))
