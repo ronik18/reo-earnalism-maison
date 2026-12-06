@@ -14,16 +14,17 @@ def _policy():
     return copy.deepcopy(choose_policy.load_policy())
 
 
-def _row(n, *, overruled=False, rework=False, scores=None, status="observed", superseded=False, scope="stills-j/s1"):
+def _row(n, *, overruled=False, rework=False, scores=None, status="observed", superseded=False, scope="stills-j/s1",
+         version=1):
     return {"scope": scope, "key": f"s1-{n}", "decided_at": f"2026-12-0{n % 9 + 1}T00:00:00+00:00",
             "overruled": overruled, "rework": rework,
             "scores": {d: 3.5 for d in DIMS} if scores is None else scores,
-            "winner": 1, "policy_version": 1, "overall": 3.4, "status": status, "defects": [],
+            "winner": 1, "policy_version": version, "overall": 3.4, "status": status, "defects": [],
             "superseded": superseded, "observed_at": "2026-12-06T00:00:00+00:00"}
 
 
-def _overruled_rows(n=4):
-    return [_row(i, overruled=True, rework=True) for i in range(1, n + 1)]
+def _overruled_rows(n=4, version=1):
+    return [_row(i, overruled=True, rework=True, version=version) for i in range(1, n + 1)]
 
 
 def _in_hard(policy):
@@ -39,7 +40,7 @@ def test_proposal_stays_inside_bounds():
     # an edited file that widens its own bounds and sits at the top: nothing proposed may leave the pinned bounds
     pol = _policy()
     pol["bounds"] = {"margin": [0.0, 5.0], "min_dimension": [0, 9], "weight": [0.0, 1.0]}
-    pol["margin"] = 0.95
+    pol["margin"] = 0.85
     pol["min_dimension"] = 3
     rows = _overruled_rows(6)
     changes = pt.propose(rows, pol)
@@ -47,36 +48,97 @@ def test_proposal_stays_inside_bounds():
     for c in changes:
         assert set(c) == {"field", "old", "new", "why"} and c["why"]
     margin = [c for c in changes if c["field"] == "margin"]
-    assert margin and margin[0]["new"] <= 1.0
+    assert margin and margin[0]["new"] == pytest.approx(0.95)
     assert not [c for c in changes if c["field"] == "min_dimension"]       # already at the pinned top
-    # walking propose -> accept repeatedly never leaves the pinned bounds nor widens `bounds`
-    cur = pol
-    for _ in range(12):
-        step = pt.propose(rows, cur)
-        if not step:
-            break
-        cur = pt.accept(step[0], cur, 0.5, 0.5)
-        _in_hard(cur)
-        assert cur["bounds"]["margin"][1] <= 1.0 and cur["bounds"]["weight"][1] <= 0.40
-    # weight shift: a heavily predictive dimension gains, inside [0.05, 0.40], sum stays 1
+    # evidence from v1 is spent once v2 is accepted: nothing more from the same rows, never past the pinned bounds
+    cur = pt.accept(margin[0], pol, 0.5, 0.5)
+    _in_hard(cur)
+    assert cur["bounds"]["margin"][1] <= 1.0 and cur["bounds"]["weight"][1] <= 0.40
+    assert pt.propose(rows, cur) == []
+    # fresh rows stamped with the new version propose again, up to the pinned top and no further
+    fresh = _overruled_rows(6, version=2)
+    again = pt.propose(fresh, cur)
+    assert [c["field"] for c in again] == ["margin"] and again[0]["new"] == 1.0
+    cur = pt.accept(again[0], cur, 0.5, 0.5)
+    assert cur["version"] == 3 and cur["margin"] == 1.0
+    assert pt.propose(_overruled_rows(6, version=3), cur) == []
+    # weight shift at a bound: story at 0.35 gains to 0.40 and stops, inside [0.05, 0.40], sum stays 1
     scored = []
     for i in range(1, 7):
         low = i <= 3
-        scored.append(_row(i, rework=low, scores={**{d: 3.5 for d in DIMS}, "anatomy": 1.0 if low else 3.5}))
+        scored.append(_row(i, rework=low, scores={**{d: 3.5 for d in DIMS}, "story": 1.0 if low else 3.5}))
     pol2 = _policy()
-    pol2["weights"] = {"composition": 0.20, "anatomy": 0.40, "period": 0.20, "identity": 0.05, "motion": 0.05,
-                       "story": 0.10}
+    pol2["weights"] = {"composition": 0.15, "anatomy": 0.20, "period": 0.15, "identity": 0.10, "motion": 0.05,
+                       "story": 0.35}
     wch = [c for c in pt.propose(scored, pol2) if c["field"] == "weights"]
+    assert wch and wch[0]["new"]["story"] == pytest.approx(0.40)
     for c in wch:
         assert all(0.05 - 1e-9 <= w <= 0.40 + 1e-9 for w in c["new"].values())
         assert abs(sum(c["new"].values()) - 1.0) < 1e-6
-    cur = pol2
-    for _ in range(6):
-        wch = [c for c in pt.propose(scored, cur) if c["field"] == "weights"]
-        if not wch:
-            break
-        cur = pt.accept(wch[0], cur, 0.5, 0.5)
-        _in_hard(cur)
+    cur = pt.accept(wch[0], pol2, 0.5, 0.5)
+    _in_hard(cur)
+    assert [c for c in pt.propose([_row(i, rework=i <= 3, version=2, scores={**{d: 3.5 for d in DIMS},
+            "story": 1.0 if i <= 3 else 3.5}) for i in range(1, 7)], cur) if c["field"] == "weights"] == []
+
+
+def test_weights_off_a_two_decimal_grid_still_tune():
+    rows = []
+    for i in range(1, 7):
+        low = i <= 3
+        rows.append(_row(i, rework=low, scores={**{d: 3.5 for d in DIMS}, "story": 1.0 if low else 3.5}))
+    pol = _policy()
+    pol["weights"] = {"composition": 0.123456, "anatomy": 0.226544, "period": 0.2, "identity": 0.15, "motion": 0.1,
+                      "story": 0.2}
+    ch = [c for c in pt.propose(rows, pol) if c["field"] == "weights"]
+    assert ch and abs(sum(ch[0]["new"].values()) - 1.0) < 1e-6
+    assert pt.accept(ch[0], pol, 0.5, 0.5)["version"] == 2
+
+
+def test_rows_of_another_policy_version_are_history():
+    pol = _policy()
+    assert pt.propose(_overruled_rows(6, version=2), pol) == []            # decided under a policy not being tuned
+    bad = _overruled_rows(6)
+    for r, v in zip(bad, (None, "1", True, 1.0, 0, "x")):
+        r["policy_version"] = v
+    assert pt.propose(bad, pol) == []
+    for r in bad:
+        del r["policy_version"]
+    assert pt.propose(bad, pol) == []
+    assert pt.propose(_overruled_rows(2, version=1), pol)
+
+
+def test_policy_without_a_whole_version_is_refused():
+    for v in (None, 1.5, True, "1", 0):
+        pol = _policy()
+        pol["version"] = v
+        with pytest.raises(pt.TuningRefused, match="version"):
+            pt.propose(_overruled_rows(), pol)
+        with pytest.raises(pt.TuningRefused, match="version"):
+            pt.accept({"field": "margin", "old": 0.4, "new": 0.5, "why": "x"}, pol, 0.5, 0.9)
+    pol = _policy()
+    del pol["version"]
+    with pytest.raises(pt.TuningRefused, match="version"):
+        pt.propose(_overruled_rows(), pol)
+
+
+def test_accept_takes_one_step_at_a_time():
+    pol = _policy()
+    for bad in ({"field": "margin", "old": 0.4, "new": 1.0, "why": "x"},
+                {"field": "margin", "old": 0.4, "new": 0.51, "why": "x"}):
+        with pytest.raises(pt.TuningRefused, match="step"):
+            pt.accept(bad, pol, 0.5, 0.9)
+    w = dict(pol["weights"])
+    for new in ({**w, "anatomy": 0.35, "composition": 0.10},                                   # 0.10 from one to one
+                {**w, "anatomy": 0.35, "composition": 0.15, "identity": 0.10}):                # two sources
+        assert abs(sum(new.values()) - 1.0) < 1e-9
+        with pytest.raises(pt.TuningRefused, match="one step"):
+            pt.accept({"field": "weights", "old": w, "new": new, "why": "x"}, pol, 0.5, 0.9)
+    small = {**w, "anatomy": 0.28, "composition": 0.17}                                         # a smaller step is allowed
+    assert pt.accept({"field": "weights", "old": w, "new": small, "why": "x"}, pol, 0.5, 0.9)["version"] == 2
+    pol4 = _policy()
+    pol4["min_dimension"] = 2
+    pol4["bounds"]["min_dimension"] = [2, 3]
+    assert pt.accept({"field": "min_dimension", "old": 2, "new": 3, "why": "x"}, pol4, 0.5, 0.9)["min_dimension"] == 3
 
 
 def test_proposal_widens_weight_toward_predictive_dimension():
@@ -156,7 +218,8 @@ def test_accept_increments_version():
         if k != ch["field"]:
             assert new[k] == (pol["bounds"] if k == "bounds" else pol[k])
     choose_policy._validate(new, "tuned")                  # the loader's own validation passes
-    again = pt.accept(pt.propose(_overruled_rows(), new)[0], new, 0.7, 0.7)
+    assert pt.propose(_overruled_rows(), new) == []       # v1 evidence is spent
+    again = pt.accept(pt.propose(_overruled_rows(version=2), new)[0], new, 0.7, 0.7)
     assert again["version"] == 3
 
 

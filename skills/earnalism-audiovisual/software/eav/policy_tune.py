@@ -9,8 +9,10 @@ each weight 0.05 to 0.40, and at least MIN_REVIEWERS_FLOOR reviewers. The file's
 or accepted value is clamped to the intersection, and the policy `accept` returns carries that intersection as its `bounds`. A
 policy whose `min_reviewers` is under the floor is refused outright (it is not tuned around).
 
-Evidence, from the ledger rows (`learn_ledger`'s row shape; only the newest line of each decision counts; superseded decisions
-and rows whose status is "pending" are not judged):
+Evidence, from the ledger rows (`learn_ledger`'s row shape; only the newest line of each decision counts; superseded decisions,
+rows whose status is "pending" and rows whose `policy_version` is not the version of the policy being tuned, or is missing or
+not a whole number, are not judged: a row decided under an older policy is history, so one overrule cannot keep raising a
+threshold after every accepted version):
   - an owner overrule is strong evidence and only ever tightens: one overruled pick raises `margin` by MARGIN_STEP, two or more
     raise `min_dimension` by one. Nothing here lowers `margin` or `min_dimension` below the policy it starts from.
   - with at least MIN_ROWS judged rows and a rework rate of REWORK_RATE or more, `margin` is raised the same way.
@@ -18,7 +20,8 @@ and rows whose status is "pending" are not judged):
     (`learn_ledger.dimension_predictiveness`) when the gap is at least PREDICT_GAP, keeping every weight inside its bounds
     and the sum at 1.
 
-`accept` refuses (TuningRefused) a backtest that got worse or is not a number, a stale change (`old` is not the policy's current
+Each change is one step: `accept` refuses a margin raise of more than MARGIN_STEP, a min_dimension raise of more than 1 and a weights
+change that is not WEIGHT_STEP (or less) moved from one dimension to another. `accept` refuses (TuningRefused) a backtest that got worse or is not a number, a stale change (`old` is not the policy's current
 value), a change that lowers `margin` or `min_dimension`, a field other than margin, min_dimension and weights, and a value
 outside the bounds. Nothing here reads or writes a file, calls a model, a provider or the network."""
 import copy
@@ -31,7 +34,8 @@ HARD_BOUNDS = {"margin": (0.2, 1.0), "min_dimension": (2, 3), "weight": (0.05, 0
 MIN_REVIEWERS_FLOOR = 2
 TUNABLE = ("margin", "min_dimension", "weights")
 DIMENSIONS = choose_policy.DIMENSIONS
-MARGIN_STEP = 0.1
+MARGIN_STEP = 0.1       # one change raises margin by at most this, min_dimension by at most 1, a weight pair by at most WEIGHT_STEP
+MIN_DIMENSION_STEP = 1
 WEIGHT_STEP = 0.05
 MIN_ROWS = 5            # judged rows needed before rework or predictiveness moves anything
 REWORK_RATE = 0.4
@@ -67,6 +71,9 @@ def _eff_bounds(policy: dict) -> dict:
 def _check_policy(policy) -> dict:
     if not isinstance(policy, dict):
         raise TuningRefused("the policy must be a JSON object")
+    v = policy.get("version")
+    if not isinstance(v, int) or isinstance(v, bool) or v < 1:
+        raise TuningRefused(f"version: must be a positive whole number, not {v!r}")
     mr = policy.get("min_reviewers")
     if not _num(mr) or mr < MIN_REVIEWERS_FLOOR:
         raise TuningRefused(f"min_reviewers: {mr!r} is under the floor of {MIN_REVIEWERS_FLOOR} that no tuning or file may lower")
@@ -81,13 +88,15 @@ def _check_policy(policy) -> dict:
     return _eff_bounds(policy)
 
 
-def _judged(rows) -> list:
-    """The newest line of each decision, minus superseded decisions and pending rows."""
+def _judged(rows, version) -> list:
+    """The newest line of each decision, minus superseded decisions, pending rows and rows decided under another policy version."""
     newest = {}
     for r in rows if isinstance(rows, (list, tuple)) else []:
         if isinstance(r, dict) and all(k in r for k in ("scope", "key", "decided_at")):
             newest[(r["scope"], r["key"], r["decided_at"])] = r
-    return [r for r in newest.values() if not r.get("superseded") and r.get("status") != "pending"]
+    return [r for r in newest.values() if not r.get("superseded") and r.get("status") != "pending"
+            and isinstance(r.get("policy_version"), int) and not isinstance(r.get("policy_version"), bool)
+            and r["policy_version"] == version]
 
 
 def _clamp(v, lo, hi):
@@ -97,7 +106,7 @@ def _clamp(v, lo, hi):
 def propose(ledger_rows: list, policy: dict) -> list:
     """Changes the ledger supports, each `{field, old, new, why}` and inside the bounds; [] when the evidence does not."""
     eff = _check_policy(policy)
-    rows = _judged(ledger_rows)
+    rows = _judged(ledger_rows, policy["version"])
     n = len(rows)
     over = [r for r in rows if r.get("overruled")]
     rework = [r for r in rows if r.get("rework")]
@@ -117,7 +126,7 @@ def propose(ledger_rows: list, policy: dict) -> list:
 
     dlo, dhi = eff["min_dimension"]
     old_d = policy["min_dimension"]
-    new_d = int(_clamp(old_d + 1, dlo, dhi))
+    new_d = int(_clamp(old_d + MIN_DIMENSION_STEP, dlo, dhi))
     if len(over) >= learn_ledger.MIN_PATTERN and new_d > old_d:
         changes.append({"field": "min_dimension", "old": old_d, "new": new_d,
                         "why": f"{len(over)} of {n} judged picks overruled by the owner: raise the per-dimension floor"})
@@ -144,8 +153,11 @@ def _weight_change(rows, weights, bounds):
     if pred.get(top, 0.0) <= 0 or gap < PREDICT_GAP:
         return None
     new = dict(weights)
-    new[top] = round(weights[top] + WEIGHT_STEP, 4)
-    new[bottom] = round(weights[bottom] - WEIGHT_STEP, 4)
+    new[top] = weights[top] + WEIGHT_STEP
+    new[bottom] = weights[bottom] - WEIGHT_STEP
+    tidy = {**new, top: round(new[top], 4), bottom: round(new[bottom], 4)}
+    if abs(sum(tidy.values()) - 1.0) <= _SUM_TOL:        # round only when that keeps the sum
+        new = tidy
     if not all(lo - _EPS <= v <= hi + _EPS for v in new.values()) or abs(sum(new.values()) - 1.0) > _SUM_TOL:
         return None
     return {"field": "weights", "old": dict(weights), "new": new,
@@ -182,6 +194,9 @@ def accept(change: dict, policy: dict, backtest_before: float, backtest_after: f
             raise TuningRefused(f"{field}: {old} -> {new} would loosen it; tuning only tightens")
         if abs(new - old) <= _EPS:
             raise TuningRefused(f"{field}: {new} changes nothing")
+        step = MARGIN_STEP if field == "margin" else MIN_DIMENSION_STEP
+        if new - old > step + _EPS:
+            raise TuningRefused(f"{field}: {old} -> {new} is more than one step ({step}); change it one step at a time")
         new = int(new) if field == "min_dimension" else new
     out = copy.deepcopy(policy)
     out[field] = copy.deepcopy(new)
@@ -206,8 +221,12 @@ def _check_weights(old, new, current, bounds):
         raise TuningRefused(f"weights.{bad[0]}: {new[bad[0]]} is outside its bounds [{lo}, {hi}]")
     if abs(sum(new.values()) - 1.0) > _SUM_TOL:
         raise TuningRefused(f"weights: must sum to 1.0, not {sum(new.values())}")
-    if all(abs(new[d] - old[d]) <= _EPS for d in DIMENSIONS):
+    moved = {d: new[d] - old[d] for d in DIMENSIONS if abs(new[d] - old[d]) > _EPS}
+    if not moved:
         raise TuningRefused("weights: the change changes nothing")
+    ups, downs = [d for d, v in moved.items() if v > 0], [d for d, v in moved.items() if v < 0]
+    if len(ups) != 1 or len(downs) != 1 or max(abs(v) for v in moved.values()) > WEIGHT_STEP + _EPS:
+        raise TuningRefused(f"weights: one step moves at most {WEIGHT_STEP} of weight from one dimension to one other")
 
 
 def tooling_row(change: dict, old_policy: dict, new_policy: dict, backtest_before: float, backtest_after: float,
