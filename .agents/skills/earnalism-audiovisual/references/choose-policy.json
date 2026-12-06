@@ -1,0 +1,22 @@
+{
+  "schema": "eav.choose-policy/1",
+  "version": 1,
+  "scale": [0, 4],
+  "weights": {
+    "composition": 0.20,
+    "anatomy": 0.25,
+    "period": 0.20,
+    "identity": 0.15,
+    "motion": 0.10,
+    "story": 0.10
+  },
+  "min_dimension": 2,
+  "margin": 0.4,
+  "min_reviewers": 2,
+  "evidence_below": 3,
+  "bounds": {
+    "margin": [0.2, 1.0],
+    "min_dimension": [2, 3],
+    "weight": [0.05, 0.40]
+  }
+}
