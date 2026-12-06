@@ -1,32 +1,12 @@
 {
   "colab_units": 0.0,
-  "error": "ImportError: cannot import name '_httpx_follow_hub_redirects_with_backoff' from 'huggingface_hub.utils._http' (/usr/local/lib/python3.12/site-packages/huggingface_hub/utils/_http.py)",
-  "files": [
-    {
-      "bytes": 85134718,
-      "path": "inputs.zip",
-      "sha256": "ec556b2148c77c2b2fd4c80d2e21a84a85437b0393b0c2cab1cfe698dbc8c7e3"
-    }
-  ],
-  "finished_at": "2026-12-06T04:46:53+00:00",
   "gpu": "L4",
   "job_id": "film-clips-1731d48a",
-  "modal_contacted_at": "2026-12-06T04:44:46+00:00",
-  "pending_run_id": "film-clips-1731d48a#1",
-  "r2_prefix": "gpu-jobs/thakurda/film-clips-1731d48a/run-1/",
-  "requested_at": "2026-12-06T04:26:25+00:00",
-  "run": {
-    "error": "ImportError: cannot import name '_httpx_follow_hub_redirects_with_backoff' from 'huggingface_hub.utils._http' (/usr/local/lib/python3.12/site-packages/huggingface_hub/utils/_http.py)",
-    "run_id": "film-clips-1731d48a#1",
-    "seconds": 113.853602846,
-    "status": "failed",
-    "usd": 0.3876621648788695
-  },
-  "running_at": "2026-12-06T04:44:40+00:00",
+  "pending_run_id": "film-clips-1731d48a#2",
+  "r2_prefix": "gpu-jobs/thakurda/film-clips-1731d48a/run-2/",
+  "requested_at": "2026-12-06T04:54:49+00:00",
   "schema": "earnalism.modal-request.v1",
-  "seconds": 113.853602846,
-  "status": "failed",
+  "status": "requested",
   "title_root": "production/audiovisual/thakurda",
-  "usd": 0.3876621648788695,
   "worst_case_usd": 2.134208
 }

@@ -2789,7 +2789,7 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-06T04:26:25+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 2
   },
   {
     "job_id": "film-clips-3bbd6a97",
@@ -3935,6 +3935,14 @@
         "at": "2026-12-06T04:26:30+00:00",
         "status": "failed",
         "settled_at": "2026-12-06T04:53:35.021454+00:00"
+      },
+      {
+        "run_id": "film-clips-1731d48a#2",
+        "job_id": "film-clips-1731d48a",
+        "usd": 2.134208333333333,
+        "seconds": 0.0,
+        "at": "2026-12-06T04:54:49+00:00",
+        "status": "pending"
       }
     ]
   }

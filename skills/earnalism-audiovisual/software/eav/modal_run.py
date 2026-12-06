@@ -8,6 +8,7 @@ The job folder it leaves behind is exactly what Colab would have written to Driv
 unchanged `eav import` accepts it. Nothing here touches the ledger, a record or any secret;
 Modal authentication comes from the environment the `modal` client reads.
 """
+import re
 import ast
 import hashlib
 import json
@@ -66,6 +67,18 @@ FUNCTION_TIMEOUT_S = 3 * 3600   # the longest Modal function timeout this route 
 GPU_IMAGE_PACKAGES = ("torch", "torchvision", "torchaudio", "transformers", "accelerate", "huggingface_hub",
                       "safetensors", "sentencepiece", "protobuf", "numpy", "scipy", "pillow", "soundfile",
                       "imageio", "imageio-ffmpeg", "opencv-python-headless")   # what Colab has preinstalled
+
+
+def image_extras(build) -> tuple:
+    """Packages a built job's notebook installs in its pip cell, put in the Modal image up front, in the same pip
+    resolution as GPU_IMAGE_PACKAGES. The cells run inside the function's own process, which has already imported
+    huggingface_hub; a pip cell that upgraded huggingface_hub on disk left the process with old and new modules mixed
+    (ImportError: cannot import name '_httpx_follow_hub_redirects_with_backoff', 6 Dec 2026, three film_clips runs).
+    With the pins installed at image build the cell's pip install changes nothing."""
+    pin = build.get("diffusers") if isinstance(build, dict) else None
+    if isinstance(pin, str) and re.fullmatch(r"diffusers==[0-9][0-9A-Za-z.]*", pin):
+        return (pin, "ftfy")
+    return ()
 
 
 def usd_rates(rates: dict) -> dict:
@@ -542,7 +555,7 @@ def run_modal(notebook, inputs_zip, download_dir, on_contact=None,
     app = modal.App(APP_NAME)
     image = (modal.Image.debian_slim(python_version=remote_python_version())
              .apt_install("git", "ffmpeg", "libsndfile1")  # git: the cells pip-install from GitHub
-             .pip_install(*(GPU_IMAGE_PACKAGES if built else ("torch", "soundfile", "huggingface_hub")))
+             .pip_install(*(GPU_IMAGE_PACKAGES + image_extras(build) if built else ("torch", "soundfile", "huggingface_hub")))
              .env({"HF_HOME": f"{VOLUME_MOUNT}/hf-cache"})
              .add_local_python_source("eav"))
     volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
