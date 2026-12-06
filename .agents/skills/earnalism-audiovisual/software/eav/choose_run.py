@@ -2,6 +2,7 @@
 that wrapper, and this module imports `cli` only inside functions).
 
     python3 -m eav.cli choose --root R (--job JOB | --film N --shot SCENE/N) [--apply] [--revert KEY]
+    python3 -m eav.cli choose --root R --backtest      (eav/choose_backtest.py: the judge against the owner's picks)
 
 Scopes. A stills job is `stills-<job>` (folder `<root>/choose/stills-<job>/`): one sub-request per still KEY with
 at least two eligible candidates, in `<scope folder>/<key>/` (its request scope string is `stills-<job>/<key>`); a key
@@ -108,6 +109,9 @@ def _check_args(cli, args):
 
 
 def _run(cli, args):
+    if getattr(args, "backtest", False):       # a mode of its own: the judge against the owner's historical picks
+        from eav import choose_backtest        # imported here only: choose_backtest imports this module
+        return choose_backtest.run(cli, args)
     _check_args(cli, args)
     rec = cli._record(args.root)
     policy = choose_policy.load_policy()

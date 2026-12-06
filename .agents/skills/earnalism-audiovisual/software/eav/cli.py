@@ -12021,6 +12021,9 @@ def _parser():
                    help="read choose-review-NN-<reviewer>.json, rule, write report.json and record the winner "
                         "(stills only once choose/choose-state.json enables it; otherwise a recommendation)")
     s.add_argument("--revert", metavar="KEY", help="undo root's pick of KEY (a still key, or SCENE/N for a clip shot)")
+    s.add_argument("--backtest", action="store_true",
+                   help="run the judge blind over the owner's own historical stills picks (three or more candidates), "
+                        "then write choose/backtest/report.json and choose/choose-state.json (eav/choose_backtest.py)")
     return p
 
 
