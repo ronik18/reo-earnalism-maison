@@ -7572,11 +7572,17 @@ def cmd_pick(args):
         raise Stop("the gate does not pass: " + " | ".join(blocked),
                    "Pick a candidate whose gate passed, or look at it yourself and rerun with the "
                    "per-key override named above (the reason is recorded in the pick)")
-    kept = {}
-    if job.get("scenes"):   # a film-wide job is picked scene by scene: the picks of the other scenes stay
+    kept, new_advisories = {}, dict(advisories)
+    # keep_prior (set by choose_apply only): a plain job also keeps the other keys' picks verbatim, not re-gated
+    keep_prior = bool(getattr(args, "keep_prior", False))
+    if job.get("scenes") or keep_prior:   # a film-wide job is picked scene by scene: the picks of the other scenes stay
         prior, prior_over = _latest_pick(rec, args.job) or {}, _latest_pick_overrides(rec, args.job)
         kept = {k: v for k, v in prior.items() if k not in picked and k in cands}
         overrides = {**{k: v for k, v in prior_over.items() if k in kept}, **overrides}
+        if keep_prior:
+            prior_adv = dict((_artifacts(rec, "stills_pick", job_id=args.job) or [{"meta": {}}])[-1]["meta"]
+                             .get("advisories") or {})
+            advisories = {**{k: v for k, v in prior_adv.items() if k in kept}, **advisories}
         picked = {**kept, **picked}
     version = len(_artifacts(rec, "stills_pick", job_id=args.job)) + 1
     extra = {**({"overrides": overrides} if overrides else {}), **({"advisories": advisories} if advisories else {})}
@@ -7591,7 +7597,7 @@ def cmd_pick(args):
                                       if overrides else {}),
                                    **({"advisories": {k: v["why"] for k, v in advisories.items()}}
                                       if advisories else {}), **author})
-    for key, adv in sorted(advisories.items()):
+    for key, adv in sorted(new_advisories.items()):
         print(f"WARNING (advisory until {rec.root.name}/gate-calibration.json exists): {key} c{adv['candidate']}: "
               f"{adv['why']}")
     now = {k: v for k, v in picked.items() if k not in kept}
