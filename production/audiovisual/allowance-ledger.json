@@ -4021,10 +4021,11 @@
       {
         "run_id": "film-clips-b5bf21fb#1",
         "job_id": "film-clips-b5bf21fb",
-        "usd": 1.4217194444444445,
-        "seconds": 0.0,
+        "usd": 0.35223545487235003,
+        "seconds": 48.61771741199999,
         "at": "2026-12-06T18:52:59+00:00",
-        "status": "pending"
+        "status": "ok",
+        "settled_at": "2026-12-06T18:57:11.986588+00:00"
       }
     ]
   }

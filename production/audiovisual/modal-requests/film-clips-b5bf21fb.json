@@ -1,13 +1,52 @@
 {
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 729882,
+      "path": "f01s001-5.depth.png",
+      "sha256": "6c9a53da3e0d8fd963903780ff0d5b1b2fa41cb99ea9929fd9054990e1703d9f"
+    },
+    {
+      "bytes": 880175,
+      "path": "f01s001-9.depth.png",
+      "sha256": "8f35faf0c643d092af0965f074e5955a6cb58e8e7104655b65c5240686ef1347"
+    },
+    {
+      "bytes": 2323280,
+      "path": "inputs.zip",
+      "sha256": "d0fa07f04c0dab1a01e45297bc329827f256832e3938db2dbc5d91c10b3851e5"
+    },
+    {
+      "bytes": 1270,
+      "path": "manifest.json",
+      "sha256": "e30b303b028d84d1094663986c07e7eb81c4993cc2bd71b6dd2abed008b7ba03"
+    },
+    {
+      "bytes": 96,
+      "path": "sessions.jsonl",
+      "sha256": "c683b33fa340cd96bc2a3f7fb9b296f22ad4020ad8fbd77a645fb22b18d86bb5"
+    }
+  ],
+  "finished_at": "2026-12-06T18:57:19+00:00",
   "gpu": "L4",
   "job_id": "film-clips-b5bf21fb",
+  "modal_contacted_at": "2026-12-06T18:56:19+00:00",
   "pending_run_id": "film-clips-b5bf21fb#1",
   "r2_prefix": "gpu-jobs/thakurda/film-clips-b5bf21fb/run-1/",
   "requested_at": "2026-12-06T18:52:59+00:00",
+  "run": {
+    "error": null,
+    "run_id": "film-clips-b5bf21fb#1",
+    "seconds": 48.61771741199999,
+    "status": "ok",
+    "usd": 0.35223545487235003
+  },
   "running_at": "2026-12-06T18:56:03+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 48.61771741199999,
+  "status": "done",
   "title_root": "production/audiovisual/thakurda",
+  "usd": 0.35223545487235003,
   "worst_case_usd": 1.421719
 }
