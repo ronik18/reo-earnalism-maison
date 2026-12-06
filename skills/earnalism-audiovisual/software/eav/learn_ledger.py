@@ -11,8 +11,8 @@ Row shape (the contract Task 11 reads; keys are exactly these, none removed):
     scope        the decision row's scope: `stills-<job id>/<still key>` or `film-<NN>-<scene>-<n>`
     key          the still key (`s1-1`) or the clip entry (`<scene>/<n>`)
     decided_at   the decision row's `at`
-    overruled    true when the current pick or clip-pick differs from the winner because the owner (or unknown, an old
-                 pick file has no author) changed it; false for root's own later pick, root's revert and a pick still in place
+    overruled    true when the pick or clip-pick in place is not the winner and the latest change to it was the owner's (or
+                 unknown: an old pick file has no author); an unreadable clip-picks.json is not an overrule; false for root's own later pick, root's revert and a pick still in place
     rework       true when anything later named the shot and asked for work: a gate, qc, film-score or critique finding, a
                  re-render of its scene, or a revert
     scores       the winner's mean score per dimension over the critics of the pick's report.json (the prediction), {} when
@@ -23,6 +23,9 @@ Row shape (the contract Task 11 reads; keys are exactly these, none removed):
                  critique round ran after the pick, or a defect, revert or overrule is recorded); pending is not "good"
     defects      [{"source": "gate"|"qc"|"film-score"|"critique"|"rerender"|"revert", "code", "detail", ...}]
     superseded   true when root decided the same scope again later: this row is history and is not judged
+                 (winner, policy_version, overall and scores are the prediction: taken from the decision's first ledger row once it
+             has one, because report.json is rewritten in place by each new decision; a superseded decision that already has
+             rows is carried forward unchanged, only marked superseded)
     observed_at  the latest timestamp among the decision and the evidence behind this row (deterministic: the same files
                  give the same row, so `retro` run twice appends nothing the second time)
 
@@ -195,20 +198,30 @@ def _json(path):
         return None
 
 
-def _decision_rows(root: Path) -> list:
-    out = []
+def _decision_rows(root: Path) -> tuple:
+    """(rows, the number of damaged lines skipped) of <title root>/decisions.jsonl; ([], 0) when it does not exist.
+    A file that cannot be read or decoded raises LedgerError: no outcome is guessed from half a log."""
+    path = root / "decisions.jsonl"
     try:
-        lines = (root / "decisions.jsonl").read_text("utf-8").splitlines()
-    except OSError:
-        return out
+        lines = path.read_text("utf-8").splitlines()
+    except FileNotFoundError:
+        return [], 0
+    except (OSError, UnicodeDecodeError) as e:
+        raise LedgerError(f"{path} cannot be read ({type(e).__name__}); retro learns from nothing it cannot read",
+                          f"restore {path} from git or its backup, then run retro again") from e
+    out, damaged = [], 0
     for line in lines:
+        if not line.strip():
+            continue
         try:
             row = json.loads(line)
         except ValueError:
-            continue
+            row = None
         if isinstance(row, dict):
             out.append(row)
-    return out
+        else:
+            damaged += 1
+    return out, damaged
 
 
 def _aliases(kind: str, key: str) -> set:
@@ -223,7 +236,7 @@ def _names(aliases: set, *texts) -> bool:
     """Does any text name one of the aliases as a whole token?"""
     for text in texts:
         for a in aliases:
-            if re.search(rf"(?<![\w\-/]){re.escape(a)}(?![\w\-/])", str(text)):
+            if re.search(rf"(?<![\w\-]){re.escape(a)}(?![\w\-/])", str(text)):
                 return True
     return False
 
@@ -323,9 +336,9 @@ def _critique(root, events, decided, target, aliases, hits) -> list:
 
 
 def _stills_state(rec, job, key, winner, superseded):
-    """(overruled, reverted) for a stills pick, from the job's pick files in order. Root's own later pick (an
-    autonomous file) and root's revert are not overrules; a later file by the owner (or without an author) that
-    changes or drops the key after root's pick is."""
+    """Is a stills pick overruled? True when the latest pick of the key is not root's winner and the latest change to
+    the key, after root's pick file, was made by a file that is neither root's autonomous pick nor root's revert (the
+    owner's, or one with no author). The owner choosing root's winner again is not an overrule."""
     docs = choose_apply._pick_docs(rec, job)
     start = None
     for i, d in enumerate(docs):
@@ -335,21 +348,26 @@ def _stills_state(rec, job, key, winner, superseded):
             start = i
     if start is None or superseded:
         return False
-    overruled = False
-    for i in range(start + 1, len(docs)):
+    last = choose_apply._candidate((docs[-1].get("choices") or {}).get(key))
+    if last is not None and str(last) == str(winner):
+        return False                                    # the pick in place is root's winner again
+    for i in range(len(docs) - 1, start, -1):           # who made the latest change to the key
         now = choose_apply._candidate((docs[i].get("choices") or {}).get(key))
         before = choose_apply._candidate((docs[i - 1].get("choices") or {}).get(key))
-        if now != before and docs[i].get("decided_by") not in (choose_apply.AUTONOMOUS, choose_apply.REVERTED):
-            overruled = True
-    return overruled
+        if now != before:
+            return docs[i].get("decided_by") not in (choose_apply.AUTONOMOUS, choose_apply.REVERTED)
+    return False
 
 
 def _clip_state(root: Path, target, entry, winner, superseded, reverted) -> bool:
-    """A clip pick is overruled when clip-picks.json no longer holds the winner and root did not revert or redecide it."""
+    """A clip pick is overruled when a readable clip-picks.json no longer holds the winner and root did not revert or
+    redecide it. A missing, damaged or non-object file is not an overrule (and observes nothing)."""
     if superseded or reverted:
         return False
     picks = _json(root / "film" / target / "clip-picks.json")
-    return not (isinstance(picks, dict) and picks.get(entry) == winner)
+    if not isinstance(picks, dict):     # missing, damaged or not an object: nothing shows the owner changed anything
+        return False
+    return picks.get(entry) != winner
 
 
 def collect_outcomes(rec, film) -> list:
@@ -357,7 +375,15 @@ def collect_outcomes(rec, film) -> list:
     root, target = Path(rec.root), f"film-{int(film):02d}"
     events = rec.data["events"]
     jobs = _job_targets(events)
-    rows = _decision_rows(root)
+    rows, _ = _decision_rows(root)
+    try:
+        ledger = read(root)
+    except LedgerError:
+        ledger = []                     # retro's append reports a damaged ledger; here it only means no prior rows
+    first, last = {}, {}
+    for lr in ledger:
+        first.setdefault(_ident(lr), lr)
+        last[_ident(lr)] = lr
     picks = []
     for r in rows:
         if r.get("decided_by") != choose_apply.AUTONOMOUS or r.get("kind") != "pick" \
@@ -373,7 +399,11 @@ def collect_outcomes(rec, film) -> list:
     out = []
     for i, (r, kind, job, key) in enumerate(picks):
         decided = r["at"]
+        ident = (r["scope"], key, decided)
         superseded = any(p[0]["scope"] == r["scope"] for p in picks[i + 1:])   # root decided it again, later in the log
+        if superseded and ident in last:     # history: its last row stands, only marked superseded (observed_at kept)
+            out.append({**last[ident], "superseded": True, "overruled": False})
+            continue
         aliases = _aliases(kind, key)
         reverts = [x for x in rows if x.get("kind") == "outcome" and x.get("outcome") == "reverted"
                    and _not_before(x.get("at"), decided)
@@ -397,10 +427,15 @@ def collect_outcomes(rec, film) -> list:
         overruled = (_stills_state(rec, job, key, r["winner"], superseded) if kind == "still"
                      else _clip_state(root, target, key, r["winner"], superseded, bool(reverts)))
         rework = bool(defects)
+        if ident in first:          # the prediction is what the first row recorded; report.json is rewritten per decision
+            f0 = first[ident]
+            pred = {k: f0.get(k) for k in ("winner", "policy_version", "overall", "scores")}
+        else:                       # a superseded decision never seen before: its report.json now holds a newer one
+            pred = {"winner": r["winner"], "policy_version": r.get("policy_version"),
+                    "overall": (r.get("scores") or {}).get(r["winner"]) if isinstance(r.get("scores"), dict) else None,
+                    "scores": {} if superseded else _predicted(root, r)}
         out.append({
-            "scope": r["scope"], "key": key, "decided_at": decided, "overruled": overruled, "rework": rework,
-            "scores": _predicted(root, r), "winner": r["winner"], "policy_version": r.get("policy_version"),
-            "overall": (r.get("scores") or {}).get(r["winner"]) if isinstance(r.get("scores"), dict) else None,
+            "scope": r["scope"], "key": key, "decided_at": decided, "overruled": overruled, "rework": rework, **pred,
             "status": "observed" if (hits or defects or overruled) else "pending",
             "defects": defects, "superseded": superseded,
             "observed_at": _latest(decided, *hits, *[d.get("at") for d in defects]) or decided})
@@ -459,6 +494,9 @@ def run(root, film) -> int:
     rec = Record.load(root)
     target = f"film-{int(film):02d}"
     rows = collect_outcomes(rec, film)
+    damaged = _decision_rows(root)[1]
+    if damaged:
+        print(f"  WARNING: {damaged} damaged line(s) in {root / 'decisions.jsonl'} were skipped; picks on them are not learned from")
     if not rows:
         print(f"retro {target}: no root-autonomous picks to learn from (decisions.jsonl has none for this film).")
         print(f"Next: {cli.PROG} choose --root {root} --job <stills job>   (or --film {int(film)} --shot SCENE/N), then --apply")

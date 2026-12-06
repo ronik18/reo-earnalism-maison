@@ -34,7 +34,7 @@ def root_pick(root, key="s1-1", cand=2, job=JOB, **kw):
     """Root's pick of `key` (a pick file by root-autonomous) and its decision row, as `choose --apply` leaves them."""
     pick(root, job, {key: cand}, decided_by=AUTO)
     dec = Decision("pick", str(cand), {str(cand): 3.4, "1": 2.0}, 1.4, ["ok"])
-    choose_apply.log_decision(root, f"{SCOPE}/{key}", dec, report(root, key, str(cand)), 1, reviewers=["a", "b"])
+    choose_apply.log_decision(root, f"{SCOPE}/{key}", dec, report(root, key, str(cand), **kw), 1, reviewers=["a", "b"])
 
 
 def decided_at(root, *stamps):
@@ -278,7 +278,7 @@ def test_retro_reports_a_refused_row_and_stops(root, capsys):
     assert cli.main(["retro", "--root", str(root), "--film", "1"]) == 0
     ledger = root / "learning" / "ledger.jsonl"
     row = json.loads(ledger.read_text())
-    row["scores"] = {"composition": 0.1}                    # the recorded prediction no longer matches report.json
+    row["observed_at"] = "2999-01-01T00:00:00+00:00"        # a recorded observation later than any evidence now
     ledger.write_text(json.dumps(row) + "\n")
     capsys.readouterr()
     assert cli.main(["retro", "--root", str(root), "--film", "1"]) == 2
@@ -288,3 +288,108 @@ def test_retro_reports_a_refused_row_and_stops(root, capsys):
 
 def test_retro_is_registered_beside_choose():
     assert cli.COMMANDS["retro"] is cli.cmd_retro and "retro" in cli.SELF_NEXT
+
+
+# --- review round 1 -----------------------------------------------------------------------------
+def retro(root, capsys):
+    rc = cli.main(["retro", "--root", str(root), "--film", "1"])
+    return rc, capsys.readouterr().out
+
+
+def test_redeciding_the_same_key_does_not_wedge_retro(root, capsys):
+    root_pick(root)
+    decided_at(root, "2026-12-06T10:00:00+00:00")
+    assert retro(root, capsys)[0] == 0
+    first = learn_ledger.read(root)[0]
+    root_pick(root, cand=3, critics=(("a", 1, 1), ("b", 1, 1)))      # choose_run rewrites report.json in place
+    decided_at(root, "2026-12-06T10:00:00+00:00", "2026-12-06T10:05:00+00:00")
+    assert retro(root, capsys)[0] == 0
+    rows = learn_ledger.read(root)
+    old = [r for r in rows if r["decided_at"] == "2026-12-06T10:00:00+00:00"]
+    assert old[-1]["superseded"] is True and old[-1]["scores"] == first["scores"] and old[-1]["winner"] == "2"
+    assert old[-1]["observed_at"] == first["observed_at"]
+    new = [r for r in rows if r["decided_at"] == "2026-12-06T10:05:00+00:00"]
+    assert new and new[0]["winner"] == "3" and new[0]["scores"] == {"anatomy": 1.0, "composition": 1.0}
+    before = (root / "learning" / "ledger.jsonl").read_bytes()
+    assert retro(root, capsys)[0] == 0
+    assert (root / "learning" / "ledger.jsonl").read_bytes() == before
+
+
+def test_a_superseded_decision_with_evidence_keeps_its_observation_time(root, capsys):
+    root_pick(root)
+    decided_at(root, "2026-12-06T10:00:00+00:00")
+    film_score(root, [finding("regenerate_still:s1-1")])
+    assert retro(root, capsys)[0] == 0
+    root_pick(root, cand=3)
+    decided_at(root, "2026-12-06T10:00:00+00:00", "2026-12-06T10:05:00+00:00")
+    assert retro(root, capsys)[0] == 0
+
+
+def test_owner_choosing_roots_winner_again_is_not_an_overrule(root):
+    root_pick(root)
+    owner_pick(root, "s1-1", 3)
+    assert collect(root)[0]["overruled"] is True
+    owner_pick(root, "s1-1", 2)
+    assert collect(root)[0]["overruled"] is False
+
+
+def test_revert_then_owner_picks_roots_own_winner_is_not_an_overrule(root):
+    root_pick(root)
+    choose_apply.revert(Record.load(root), SCOPE, "s1-1")
+    assert collect(root)[0]["overruled"] is False
+    owner_pick(root, "s1-1", 2)
+    assert collect(root)[0]["overruled"] is False
+
+
+def test_roots_revert_after_the_owners_change_is_not_an_overrule_of_its_own_undo(root):
+    root_pick(root)
+    owner_pick(root, "s1-1", 3)
+    root_pick(root, cand=2)                  # root decides again: the earlier row is superseded, the new one stands
+    rows = collect(root)
+    assert rows[0]["superseded"] is True and rows[1]["overruled"] is False
+
+
+@pytest.mark.parametrize("content", [None, "{broken", "[1, 2]", '"text"'])
+def test_unreadable_clip_picks_is_not_an_overrule(root, content):
+    film = root / "film" / "film-01"
+    film.mkdir(parents=True)
+    choose_apply.log_decision(root, "film-01-sc1-2", Decision("pick", "take-b", {"take-b": 3.0}, 1.0, []),
+                              root / "choose" / "r.json", 1)
+    if content is not None:
+        (film / "clip-picks.json").write_text(content)
+    (row,) = collect(root)
+    assert row["overruled"] is False and row["status"] == "pending"
+
+
+def test_a_damaged_decisions_line_is_counted_and_printed(root, capsys):
+    root_pick(root)
+    with open(root / "decisions.jsonl", "a") as f:
+        f.write('{"at": "2026-12-06T1\n')
+        f.write("[1]\n")
+    rc, out = retro(root, capsys)
+    assert rc == 0 and "2 damaged line(s)" in out and "1 autonomous pick(s)" in out
+
+
+def test_an_undecodable_decisions_file_stops_retro(root, capsys):
+    root_pick(root)
+    with open(root / "decisions.jsonl", "ab") as f:
+        f.write(b"\xff\xfe\n")
+    rc, out = retro(root, capsys)
+    assert rc == 2 and "STOP" in out and "decisions.jsonl" in out and "Next:" in out
+    assert not (root / "learning").exists()
+    with pytest.raises(learn_ledger.LedgerError):
+        collect(root)
+
+
+def test_a_finding_may_name_the_shot_inside_a_path(root):
+    root_pick(root)
+    rec = Record.load(root)
+    rd = root / "make" / "critique" / "round-01"
+    rd.mkdir(parents=True)
+    (rd / "findings.json").write_text(json.dumps({"findings": [
+        {"id": "a:b", "evidence": ["qc/faces/s1/s1-1.faces.png"], "measured": "", "fix": {"command": "", "argv": []}},
+        {"id": "c:d", "evidence": ["qc/faces/s1/s1-10.faces.png", "film-01-s1-1"], "measured": "",
+         "fix": {"command": "", "argv": []}}]}))
+    rec.event("critique", "round", {"round": 1, "target": "film-01", "verdict": "open"})
+    (row,) = collect(root)
+    assert [d["code"] for d in row["defects"]] == ["a:b"]
