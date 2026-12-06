@@ -11360,6 +11360,15 @@ def cmd_score_arc(args):
     return 0
 
 
+def cmd_choose(args):
+    """The pick judge: a blind request for root's reviewers, then --apply records the decision (eav/choose_run.py)."""
+    from . import choose_run   # imported here only: choose_run (and choose_apply) import this module inside functions
+    try:
+        return choose_run.run(args)
+    except choose_run.ChooseStop as e:   # raised as this module's own Stop, so main() catches it also as `python -m`
+        raise Stop(str(e), e.next_action, e.code) from e
+
+
 def cmd_make(args):
     from . import make   # make imports this module
     return make.cmd_make(args)
@@ -11372,7 +11381,7 @@ def cmd_lang_root(args):
 
 
 SELF_NEXT = ("make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention", "identity-film",
-             "benchmark", "season", "analytics", "critique", "critique-loop")   # these print their own single Next: line (main adds none)
+             "benchmark", "season", "analytics", "critique", "critique-loop", "choose")   # these print their own single Next: line (main adds none)
 
 COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
@@ -11402,7 +11411,8 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "season": lambda a: _growth("season", "cmd_season", a),
             "analytics": lambda a: _growth("analytics", "cmd_analytics", a),
             "critique": lambda a: _growth("critique", "cmd_critique", a),
-            "critique-loop": lambda a: _growth("critique", "cmd_critique", a)}
+            "critique-loop": lambda a: _growth("critique", "cmd_critique", a),
+            "choose": cmd_choose}
 
 
 def _growth(module, name, args):
@@ -12002,6 +12012,15 @@ def _parser():
     s.add_argument("--out")
     from . import critique   # the critique step (critique, critique-loop): its own command, never run by make
     critique.add_parsers(add)
+    s = add("choose", help="the pick judge: a blind request for root's reviewers, then --apply records the winner "
+                           "(a stills job's candidates, or a Wan shot's takes)")
+    s.add_argument("--job", help="an imported stills, retouch, touchup or edit job: one request per still key")
+    s.add_argument("--film", type=int, help="the film number of a clip shot (with --shot)")
+    s.add_argument("--shot", metavar="SCENE/N", help="the Wan shot whose takes are judged, e.g. s14/3 (with --film)")
+    s.add_argument("--apply", action="store_true",
+                   help="read choose-review-NN-<reviewer>.json, rule, write report.json and record the winner "
+                        "(stills only once choose/choose-state.json enables it; otherwise a recommendation)")
+    s.add_argument("--revert", metavar="KEY", help="undo root's pick of KEY (a still key, or SCENE/N for a clip shot)")
     return p
 
 
