@@ -127569,6 +127569,65 @@
       },
       "path": "film_clips/film-clips-b5bf21fb/depth/f01s001-9.depth.png",
       "sha256": "8f35faf0c643d092af0965f074e5955a6cb58e8e7104655b65c5240686ef1347"
+    },
+    {
+      "bytes": 1869,
+      "kind": "adopted_job",
+      "meta": {
+        "adopted": true,
+        "forecast_units": 0.0,
+        "job_id": "adopt-f01s001-stills-cdd9fc9926",
+        "job_kind": "stills",
+        "manifest": "jobs/adopt-f01s001-stills-cdd9fc9926/adoption.json",
+        "scene": "f01s001"
+      },
+      "path": "jobs/adopt-f01s001-stills-cdd9fc9926/adoption.json",
+      "sha256": "2392322bcc56871a3f8477c617dc2f3c1dd3554cbf6701c56f917cf411eb84f7"
+    },
+    {
+      "bytes": 1000996,
+      "kind": "stills",
+      "meta": {
+        "adopted": true,
+        "adopted_from": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/touchups/f01s001-5-calf.png",
+        "job_id": "adopt-f01s001-stills-cdd9fc9926",
+        "job_kind": "stills",
+        "key": "f01s001-5"
+      },
+      "path": "stills/adopt-f01s001-stills-cdd9fc9926/f01s001-5--c1.png",
+      "sha256": "1a0c588ae22a1ac5f537b5114b4118a7a8c92bf811a0cb584893dbf878237886"
+    },
+    {
+      "bytes": 293,
+      "kind": "stills_pick",
+      "meta": {
+        "adopted": true,
+        "choices": {
+          "f01s001-5": {
+            "candidate": 1,
+            "file": "stills/adopt-f01s001-stills-cdd9fc9926/f01s001-5--c1.png",
+            "sha256": "1a0c588ae22a1ac5f537b5114b4118a7a8c92bf811a0cb584893dbf878237886"
+          }
+        },
+        "job_id": "adopt-f01s001-stills-cdd9fc9926",
+        "version": 1
+      },
+      "path": "picks/adopt-f01s001-stills-cdd9fc9926.pick-1.json",
+      "sha256": "2d16f4269a33c14c7ea08b7eafd030c7735519b714e808e1ba9e030efd03cef3"
+    },
+    {
+      "bytes": 38176,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 0.9902222222222223,
+        "inputs_zip": "jobs/film-clips-47f43efe/inputs.zip",
+        "job_id": "film-clips-47f43efe",
+        "job_kind": "film_clips",
+        "manifest": "jobs/film-clips-47f43efe/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/film-clips-47f43efe/film_clips.ipynb",
+      "sha256": "8d8a05f38fbffa94ef7b382262f5c4cde07d8fdfd1c1d31f6e7c2c508bf689c1"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -141160,6 +141219,67 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-06T19:08:40.651785+00:00",
+      "detail": {
+        "adopted": true,
+        "job_id": "adopt-f01s001-stills-cdd9fc9926",
+        "kind": "stills",
+        "scene": "f01s001",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-06T19:08:40.981386+00:00",
+      "detail": {
+        "actual_units": 0,
+        "adopted": true,
+        "adoption_sha256": "2392322bcc56871a3f8477c617dc2f3c1dd3554cbf6701c56f917cf411eb84f7",
+        "files": [
+          "stills/adopt-f01s001-stills-cdd9fc9926/f01s001-5--c1.png"
+        ],
+        "job_id": "adopt-f01s001-stills-cdd9fc9926",
+        "kind": "stills"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-06T19:08:41.281820+00:00",
+      "detail": {
+        "adopted": true,
+        "choices": {
+          "f01s001-5": 1
+        },
+        "job_id": "adopt-f01s001-stills-cdd9fc9926",
+        "version": 1
+      },
+      "result": "recorded",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-12-06T19:08:54.388319+00:00",
+      "detail": {
+        "forecast_units": 0.9902222222222223,
+        "job_id": "film-clips-47f43efe",
+        "kind": "film_clips"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-06T19:08:54.510514+00:00",
+      "detail": {
+        "job_id": "film-clips-47f43efe",
+        "kind": "film_clips",
+        "scene": "f01s001",
+        "target": "film-01"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",

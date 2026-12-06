@@ -1,0 +1,53 @@
+{
+  "binding": {
+    "stills": {
+      "f01s001-5": {
+        "gate": {
+          "level": null,
+          "why": "hand-copied file with no gate result of its own"
+        },
+        "hand_copied": {
+          "declared_from": {
+            "file": "f01s001-5--c1.png",
+            "job_id": "stills-d72bb0dd",
+            "relation": "derived by hand, as the operator declares (not byte-identical; not verified)",
+            "sha256": "ac0b0fbc52a3d851691ff20df5e519641341ffec153cdde481fdf421bf93cd03"
+          },
+          "file": "touchups/f01s001-5-calf.png",
+          "reason": "Owner review of take 2 (6 Dec 2026): a pale stripe on the dancer's left shin read as a patch. Repaired locally (no model, no spend): the stripe is replaced with the shin's own tone and blended into the lit rim of the other leg; touchups/f01s001-5-calf.py. The picture is otherwise the picked candidate pixel for pixel.",
+          "sha256": "1a0c588ae22a1ac5f537b5114b4118a7a8c92bf811a0cb584893dbf878237886",
+          "traced": []
+        },
+        "licence": {
+          "licence": "Apache-2.0",
+          "model": "black-forest-labs/FLUX.1-schnell"
+        }
+      }
+    }
+  },
+  "files": {
+    "f01s001-5--c1.png": "1a0c588ae22a1ac5f537b5114b4118a7a8c92bf811a0cb584893dbf878237886"
+  },
+  "job": {
+    "items": [
+      {
+        "base": "f01s001-5",
+        "candidate": 1,
+        "key": "f01s001-5--c1"
+      }
+    ],
+    "scene": "f01s001"
+  },
+  "job_id": "adopt-f01s001-stills-cdd9fc9926",
+  "kind": "stills",
+  "motion_gates": {},
+  "plan_sha256": "996857661df535ddaadcce20abd905d45f4bc5d3171cc09203ae7dbadfd178f4",
+  "scene": "f01s001",
+  "schema": "earnalism.audiovisual-adoption.v1",
+  "spec": {
+    "path": "touchups/adopt-f01s001-5.json",
+    "sha256": "07a0404173d947aad933a6e7ccef8df208f65de792c6272c105be6f96b41d389"
+  },
+  "spent_cu": 0,
+  "target": "film-01"
+}
