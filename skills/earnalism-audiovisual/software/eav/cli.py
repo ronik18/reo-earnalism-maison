@@ -11369,6 +11369,15 @@ def cmd_choose(args):
         raise Stop(str(e), e.next_action, e.code) from e
 
 
+def cmd_retro(args):
+    """What happened to root's autonomous picks afterwards: outcome rows into learning/ledger.jsonl (eav/learn_ledger.py)."""
+    from . import learn_ledger   # imported here only, like cmd_choose
+    try:
+        return learn_ledger.run(args.root, args.film)
+    except learn_ledger.LedgerError as e:
+        raise Stop(str(e), e.next_action) from e
+
+
 def cmd_make(args):
     from . import make   # make imports this module
     return make.cmd_make(args)
@@ -11381,7 +11390,7 @@ def cmd_lang_root(args):
 
 
 SELF_NEXT = ("make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention", "identity-film",
-             "benchmark", "season", "analytics", "critique", "critique-loop", "choose")   # these print their own single Next: line (main adds none)
+             "benchmark", "season", "analytics", "critique", "critique-loop", "choose", "retro")   # these print their own single Next: line (main adds none)
 
 COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source": cmd_rebase_source, "job": cmd_job,
             "audition": cmd_audition, "import": cmd_import,
@@ -11412,7 +11421,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "plan": cmd_plan, "rebase-source
             "analytics": lambda a: _growth("analytics", "cmd_analytics", a),
             "critique": lambda a: _growth("critique", "cmd_critique", a),
             "critique-loop": lambda a: _growth("critique", "cmd_critique", a),
-            "choose": cmd_choose}
+            "choose": cmd_choose, "retro": cmd_retro}
 
 
 def _growth(module, name, args):
@@ -12024,6 +12033,9 @@ def _parser():
     s.add_argument("--backtest", action="store_true",
                    help="run the judge blind over the owner's own historical stills picks (three or more candidates), "
                         "then write choose/backtest/report.json and choose/choose-state.json (eav/choose_backtest.py)")
+    s = add("retro", help="what happened to root's autonomous picks afterwards: outcome rows into learning/ledger.jsonl, "
+                          "the overrule and rework rates, a lesson candidate for any pattern seen twice (eav/learn_ledger.py)")
+    s.add_argument("--film", type=int, required=True, help="the film number whose picks are read")
     return p
 
 
